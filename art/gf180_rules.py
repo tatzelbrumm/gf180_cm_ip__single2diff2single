@@ -50,8 +50,11 @@ def layer_rules():
         if L in WIDE_SPACE_IDS:
             e["s_wide"] = max(rule_values(WIDE_SPACE_IDS[L])); e["area"] = max(rule_values(AREA_IDS[L]))
         out[L] = e
-    # MetalTop table values for information (the 5LM stack may apply them to Metal5, see ART_NOTES.md)
-    out["MetalTop"] = {"w": max(rule_values("MT.1")), "s": max(rule_values("MT.2a"))}
+    # In the 5LM stack Metal5 is the top metal (rule_decks/layers_def.drc: top_metal = metal5), so the MetalTop table applies to it as well; for the 9K / 11K
+    # top metal of variant D it is 0.44 / 0.46 um (0.6 um to wide metal, minimum area 0.5625 um2), coarser than the generic Metal5 table.
+    m5 = out["Metal5"]
+    m5["w"] = max(m5["w"], max(rule_values("MT.1"))); m5["s"] = max(m5["s"], max(rule_values("MT.2a")))
+    m5["s_wide"] = max(m5["s_wide"], max(rule_values("MT.2b"))); m5["area"] = max(m5["area"], max(rule_values("MT.4")))
     return out
 
 

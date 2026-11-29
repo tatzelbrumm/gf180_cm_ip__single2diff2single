@@ -16,11 +16,11 @@ sys.path.insert(0, HERE)
 import gf180_rules as R, artlib as A, segment_card as S
 
 LAYER_OF = {"black": "Metal1", "brown": "Metal2", "grey": "Metal2", "yellow": "Metal3", "blue": "Metal3", "orange": "Metal4", "skin": "Metal5", "red": "Metal5"}
-KERNEL = {"Poly2": (8, 1), "Metal1": (9, 1), "Metal2": (9, 1), "Metal3": (9, 1), "Metal4": (9, 1), "Metal5": (9, 1)}   # (n, chamfer) cells of 0.05 um
+KERNEL = {"Poly2": (8, 1), "Metal1": (9, 1), "Metal2": (9, 1), "Metal3": (9, 1), "Metal4": (9, 1), "Metal5": (15, 1)}   # (n, chamfer) cells of 0.05 um; Metal5 = top metal, 0.44 / 0.46 / 0.6 um
 SLOT_WRAPPER = os.environ.get("SLOT16_WRAPPER", "/home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/gds/slot16_wrapper.gds")
 CELL = "aloisius_art"
 NDMY_TILE_MAX = 14500.0       # um2 (DE.3 allows 15000 um2 per NDMY shape)
-NDMY_GAP = 20.5               # um (DE.4: NDMY shapes closer than 20 um are merged)
+NDMY_GAP = 20.05              # um (DE.4: NDMY shapes closer than 20 um are merged)
 
 
 def slot_height_um():
@@ -79,7 +79,7 @@ def main():
         K = A.kernel(n, ch)
         flat = (n - 2 * ch) * A.G
         assert flat >= rules[L]["w"] + 0.01 and flat >= rules[L].get("s_wide", rules[L]["s"]) + 0.01, (L, flat)
-        m = A.conform(np.pad(per_layer[L], pad), K, min_cells=int(0.3 / A.G ** 2))[pad:-pad, pad:-pad]
+        m = A.conform(np.pad(per_layer[L], pad), K, min_cells=int(1.5 * rules[L].get("area", 0.2) / A.G ** 2))[pad:-pad, pad:-pad]
         reg = A.mask_to_region(m)
         w_um = rules[L]["w"]; s_um = max(rules[L]["s"], rules[L].get("s_wide", 0))
         reg, log = A.repair(reg, w_um, s_um)
