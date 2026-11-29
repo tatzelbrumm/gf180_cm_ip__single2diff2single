@@ -66,11 +66,11 @@ def mask_to_region(mask):
     return reg.merged()
 
 
-def repair(reg, w_um, s_um, margin_um=0.01, tries=25):
+def repair(reg, w_um, s_um, margin_um=0.01, tries=80):
     """Patch what the raster morphology leaves: necks and tips that the deck's Euclidean width / space check flags.  Every marker is covered with a
     box (marker + 75 nm, snapped outward to the 50 nm grid) and merged; repeated until the checks are empty."""
     w = int(round((w_um + margin_um) / DBU)); sp = int(round((s_um + margin_um) / DBU))
-    grid = int(round(G / DBU)); pad = 75
+    grid = int(round(G / DBU)); pad = 100
     log = []
     for _ in range(tries):
         bad = reg.width_check(w, False, db.Region.Euclidian)

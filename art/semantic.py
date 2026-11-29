@@ -158,21 +158,20 @@ def build(rgb, layers, cls=None):
     for c in FILLS:
         f = (gcls == FILLS.index(c) + 1) | under[c]
         if c == "blue":
-            # the wing is behind the figure: nothing of it lies on another object, and its outline is open where it disappears behind the shoulder
+            # the wing is behind the figure: nothing of it lies on another object
             other = (gcls != 0) & (gcls != -2) & (gcls != bi) & ~wing_inside
             sil = wing_sil & ~other
             sil = cv2.morphologyEx(sil.astype(np.uint8), cv2.MORPH_OPEN, _disk(2)) > 0
-            edge = sil & (cv2.erode(sil.astype(np.uint8), np.ones((3, 3), np.uint8)) == 0)
-            d_other = cv2.distanceTransform((~other).astype(np.uint8), cv2.DIST_L2, 5)
-            free = edge & (d_other > GROW + 1)
-            band = (cv2.dilate(free.astype(np.uint8), _disk(2 * HALF)) > 0) & sil        # outline, 2 x HALF wide, inside the silhouette
+            # each wing is one solid, contiguous shape (silhouette: the blue outline with everything it encloses); the feather lines drawn inside it
+            # become slots in the shape.  Slots are 7 px wide (0.66 um) and stay 6 px clear of the wing's edge, so the shape remains in one piece.
             from skimage.morphology import skeletonize
             inner = cv2.erode(sil.astype(np.uint8), _disk(2 * HALF + 4)) > 0
             sk = skeletonize(blue_cls & inner)
             n_, lab_, st_, _ = cv2.connectedComponentsWithStats(sk.astype(np.uint8), connectivity=8)
             keep = np.isin(lab_, np.where(st_[:, 4] >= 18)[0][1:]) if n_ > 1 else np.zeros_like(sk)
-            feathers = (cv2.dilate(keep.astype(np.uint8), _disk(3)) > 0) & sil           # feather lines, 7 px wide
-            f = band | feathers
+            slots = (cv2.dilate(keep.astype(np.uint8), _disk(3)) > 0) & (cv2.erode(sil.astype(np.uint8), _disk(6)) > 0)
+            f = sil & ~slots
+            out["_wing_slots"] = slots
             out["_wing_sil"] = sil
         f = f | ((cv2.dilate(f.astype(np.uint8), _disk(TRAP)) > 0) & sable)
         out[c] = f
