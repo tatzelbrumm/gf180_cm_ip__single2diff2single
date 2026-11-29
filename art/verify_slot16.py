@@ -16,13 +16,18 @@ import gf180_rules as R
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--skip-runs", action="store_true"); ap.add_argument("--work", default="/tmp/gf180_art_verify"); ap.add_argument("--art-dir", default=HERE)
+ap.add_argument("--orig", default=None, help="the GDS without the art (default: the wrapper named in floorplan.json)")
+ap.add_argument("--top", default=None, help="top cell of both files (default: floorplan.json)")
+ap.add_argument("--merged", default=None, help="the GDS with the art (default: <art-dir>/slot16_with_art.gds)")
+ap.add_argument("--placement", default=None, help="placement report of merge_slot16.py (default: <art-dir>/placement.json)")
+ap.add_argument("--report", default="verify_report", help="name of the report files in <art-dir>, without extension")
 a = ap.parse_args()
 fp = json.load(open(os.path.join(HERE, "floorplan.json")))
-ORIG = fp["slot_wrapper"]; TOPC = fp["slot_top_cell"]; MERGED = os.path.join(a.art_dir, "slot16_with_art.gds")
+ORIG = a.orig or fp["slot_wrapper"]; TOPC = a.top or fp["slot_top_cell"]; MERGED = a.merged or os.path.join(a.art_dir, "slot16_with_art.gds")
 PDK_DRC = R.PDK_DRC_DIR
 env = dict(os.environ, PDK_ROOT=os.path.abspath(os.path.join(PDK_DRC, "../../../../..")), PDK="gf180mcuD")
 os.makedirs(a.work, exist_ok=True)
-place = json.load(open(os.path.join(a.art_dir, "placement.json")))
+place = json.load(open(a.placement or os.path.join(a.art_dir, "placement.json")))
 rep = {}
 
 
@@ -94,7 +99,7 @@ def control_copy():
             li = ly.find_layer(l, d)
             if li is not None:
                 c.shapes(li).clear()
-    out = os.path.join(a.work, "slot16_with_art_nomarkers.gds"); ly.write(out); return out
+    out = os.path.join(a.work, "with_art_nomarkers.gds"); ly.write(out); return out
 
 
 def main():
@@ -105,11 +110,11 @@ def main():
     rep["drc"]["marker_count_changes"] = {k: [b.get(k, 0), m.get(k, 0)] for k in sorted(set(b) | set(m)) if b.get(k, 0) != m.get(k, 0)}
     boxes = {p["name"]: place["pieces"][i]["box_um"] for i, p in enumerate(fp["pieces"])}
     rep["fill"] = {"with_markers": fill("merged", MERGED, boxes), "control_no_markers": fill("nomarkers", control_copy(), boxes)}
-    json.dump(rep, open(os.path.join(a.art_dir, "verify_report.json"), "w"), indent=1)
-    L = ["# Verification report (verify_slot16.py)", "", "## XOR: merged with the art cells deleted vs the original slot16_wrapper.gds", "",
+    json.dump(rep, open(os.path.join(a.art_dir, a.report + ".json"), "w"), indent=1)
+    L = ["# Verification report (verify_slot16.py)", "", f"## XOR: {os.path.basename(MERGED)} with the art cells deleted vs {os.path.basename(ORIG)} (top cell {TOPC})", "",
          f"XOR polygons over {len(rep['xor']['layers'])} layer/datatypes: **{rep['xor']['total']}**", "",
          "## DRC (PDK run_drc.py --variant=D, density and antenna on)", "",
-         f"- original wrapper: {sorted(b)}", f"- merged: {sorted(m)}", f"- **rules newly violated because of the art: {rep['drc']['new_rules_violated_by_art']}**",
+         f"- without the art: {sorted(b)}", f"- with the art: {sorted(m)}", f"- **rules newly violated because of the art: {rep['drc']['new_rules_violated_by_art']}**",
          f"- marker count changes (original, merged): {rep['drc']['marker_count_changes']}", "",
          "## Dummy fill inside the art boxes (harness fill_all.rb)", ""]
     for k, v in rep["fill"].items():
@@ -117,7 +122,7 @@ def main():
         for pn, r in v.items():
             L.append(f"| {pn} | " + " | ".join(f"{x['shapes_inside']} ({x['area_um2']} um2)" for x in r.values()) + " |")
         L.append("")
-    open(os.path.join(a.art_dir, "verify_report.md"), "w").write("\n".join(L))
+    open(os.path.join(a.art_dir, a.report + ".md"), "w").write("\n".join(L))
     print("\n".join(L))
 
 

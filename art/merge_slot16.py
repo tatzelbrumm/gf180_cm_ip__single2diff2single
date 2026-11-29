@@ -14,10 +14,15 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--art-dir", default=HERE); ap.add_argument("--out", default=HERE)
+    ap.add_argument("--base", default=None, help="GDS the art is placed into (default: the wrapper named in floorplan.json)")
+    ap.add_argument("--top", default=None, help="its top cell (default: floorplan.json)")
+    ap.add_argument("--out-file", default=None, help="output GDS (default: <out>/slot16_with_art.gds)")
+    ap.add_argument("--placement", default=None, help="placement report (default: <out>/placement.json)")
     a = ap.parse_args()
     fp = json.load(open(os.path.join(HERE, "floorplan.json")))
-    lay = db.Layout(); lay.read(fp["slot_wrapper"])
-    top = lay.cell(fp["slot_top_cell"]); dbu = lay.dbu
+    lay = db.Layout(); lay.read(a.base or fp["slot_wrapper"])
+    top = lay.cell(a.top or fp["slot_top_cell"]); dbu = lay.dbu
+    assert top is not None, "top cell not found in the base GDS"
     slot = top.bbox()
     res = fp["circuit_reserve"]; em = fp["edge_margin_um"]
     wrap = db.Region()
@@ -65,10 +70,11 @@ def main():
             new.shapes(lay.layer(info.layer, info.datatype)).insert(ac.shapes(li))
         top.insert(db.CellInstArray(new.cell_index(), db.Trans(int(round(ox / dbu)), int(round(oy / dbu)))))
     opt = db.SaveLayoutOptions(); opt.format = "GDS2"; opt.gds2_max_vertex_count = 4000
-    lay.write(os.path.join(a.out, "slot16_with_art.gds"), opt)
+    lay.write(a.out_file or os.path.join(a.out, "slot16_with_art.gds"), opt)
     report["circuit_reserve_um"] = [res["x0"], res["y0"], res["x1"], res["y1"]]
     report["circuit_reserve_area_um2"] = (res["x1"] - res["x0"]) * (res["y1"] - res["y0"])
-    json.dump(report, open(os.path.join(a.out, "placement.json"), "w"), indent=1)
+    report["base"] = os.path.relpath(a.base or fp["slot_wrapper"], HERE); report["top_cell"] = top.name
+    json.dump(report, open(a.placement or os.path.join(a.out, "placement.json"), "w"), indent=1)
     print(json.dumps(report, indent=1))
 
 

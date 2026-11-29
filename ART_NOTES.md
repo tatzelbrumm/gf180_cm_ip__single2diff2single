@@ -112,6 +112,23 @@ each pair with the minimum gap of 20.05 um. In that gap COMP-only dummy squares 
 **All metal and poly dummy fill is excluded in the whole art boxes; COMP fill remains only in those two channels (19 and 6 squares, 440 and 120 um2).** A single NDMY over a whole box would break DE.3 (and the foundry's reason for it: large dummy-free areas harm planarity), so I did not do it.
 If you want even those squares gone: ask Tim Edwards / the foundry whether larger NDMY areas are acceptable for art, or shrink the pieces so that one NDMY tile covers each. Not verified: DRC of the filled GDS (the harness' `drc-final`).
 
+## Getting the art into a harness build (added 2026-11-29)
+
+The harness takes slot 16 from this repository: `scripts/get_project_gds.sh` of the harness looks for **`slot_16.gds` with top cell `slot_16`** in `final/gds/`, then `gds/`, of the checkout that
+`s16_source` / `s16_version` in its `config.txt` name, and places it over `slot16_wrapper`; the cells below the top cell get a unique prefix there, so the art cell names cannot collide.
+That file now exists on this branch: **`gds/slot_16.gds`** = the dummy slot of the harness fork (`tatzelbrumm/gf180mcu_ocd_chipalooza`, branch `custom_padframe` at `222528f`: every pin of the wrapper with the
+custom pads' pad-side pins, each with a 2 um stub; copies in `art/source/harness_custom_padframe/`) + `aloisius_art` at (70.0, 103.2) + `papst_text` at (232.0, 187.7). Made and checked by `art/make_slot16.sh`
+(`art/slot_16_verify_report.md`): XOR against the dummy with the art cells removed 0; DRC with and without the art the same eight chip-level density rules, nothing new; the fill script puts no metal or poly dummy
+shape into the art boxes. The nearest pin stub is more than 40 um from the Aloisius box.
+
+For a harness build that shows the art, in the harness fork (not done here: this session has no GF180 Magic PDK and treats the harness repository as read only):
+
+1. either set `s16_version:` in `config.txt` to `art/aloisius-qsl` and the commit that holds `gds/slot_16.gds`, then `make projects SLOTS=16` (or `projects-update`);
+   or, as `handoff/MINESWEEPING_NOTES.md` item 3 does with the plain dummy, copy `gds/slot_16.gds` of this branch to `dependencies/slot_16/gds/` after `make projects`;
+2. `make projects-gds SLOTS=16`, `make gds-prefill`, `make gds-final` (the fill).
+
+The circuit comes later into the same file: the art cells are instances in `slot_16`, the reserved zone (x 700-1262 um) is empty. `art/slot16_with_art.gds` (art in the bare wrapper of the harness' `main`) stays as the first check; it is not what the harness reads.
+
 ## Assumptions (all of them)
 
 1. "Half the height of slot 16" = the whole Aloisius artwork (ink box) is half of 412.71 um, not Aloisius alone. The text is a separate piece with its own size (cap height 36 um, "decent resolution": 720 cells on the 0.05 um grid, strokes about 7 um).
