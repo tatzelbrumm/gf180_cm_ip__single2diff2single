@@ -1,0 +1,15 @@
+{
+  "_comment": "Slot 16 floorplan (um, slot coordinates; origin = lower-left of slot16_wrapper). Edit the origins to move a piece; merge_slot16.py checks every rule below.",
+  "slot_wrapper": "/home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/gds/slot16_wrapper.gds",
+  "slot_top_cell": "slot16_wrapper",
+  "edge_margin_um": 20.0,
+  "circuit_reserve": {
+    "x0": 700.0, "y0": 12.0, "x1": 1262.0, "y1": 400.0,
+    "contents": "bias current generators, replica bias generators, analog switches, transmission-gate logic, routing to the slot pins on the right edge",
+    "estimate": "the five blocks of the IHP slot 7 (bandgap core, bias distribution, replica bias, control, dig_out pull-downs) total about 11.8k um2 in 130 nm; allowing 4x for 180 nm and 5 V devices gives about 47k um2 against the 218k um2 reserved here"
+  },
+  "pieces": [
+    {"name": "aloisius", "cell": "aloisius_art", "gds": "aloisius_art.gds", "origin_um": [70.0, 103.2]},
+    {"name": "papst_text", "cell": "papst_text", "gds": "papst_text.gds", "origin_um": [232.0, 187.7]}
+  ]
+}
