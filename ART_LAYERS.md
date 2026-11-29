@@ -71,7 +71,7 @@ on its arms (they meet on the chip and turn E into B) and the M 22 % wider (its 
 
 ## Closed metal loops (shorted turns)
 
-Counted per layer in `art/aloisius_stats.json` (`closed_loops` = holes in polygons): Metal1 3, Metal2 0, Metal3 0, Metal4 2, Metal5 56 (every closed outline and every letter with a counter is one).
+Counted per layer in `art/aloisius_stats.json` (`closed_loops` = holes in polygons): Metal1 3, Metal2 0, Metal3 0, Metal4 2, Metal5 54 (every closed outline and every letter with a counter is one).
 I did not break them, and recommend leaving them: (1) a closed outline is the point of the exercise; (2) the solid plates below them (bear, face, cap) carry eddy currents anyway, so
 opening the outlines would change little; (3) seal rings, guard rings and power rings are closed loops of far larger area on every chip; (4) the loops matter only for a magnetic field
 through them: an on-chip inductor or transformer next to the art. This slot has none planned (bias generators, replica bias, switches). **If an inductor is ever placed in the slot, keep
