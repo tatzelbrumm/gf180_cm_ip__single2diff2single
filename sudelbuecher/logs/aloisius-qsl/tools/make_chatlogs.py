@@ -20,6 +20,7 @@ sl = os.path.join(work, "slice.jsonl")
 counts = subprocess.run([sys.executable, "-I", os.path.join(here, "slice_transcript.py"), copy, start, sl], capture_output=True, text=True, check=True).stdout.strip()
 counts = json.loads(counts.replace("'", '"'))
 REDACT = re.compile(r"""(gmail\\\|)[^"' ]+""")
+REDACT_LINE = re.compile(r"""^.*findall\(.*'\+'.*$""", re.M)
 MODEL_LINE = re.compile(r"^Session `([^`]*)`, Claude \(configured model `[^`]*`; the serving model may differ\)\.$", re.M)
 
 
@@ -30,10 +31,12 @@ def export(tr, out, ttl, note, env=None):
     s, n = MODEL_LINE.subn(lambda m: f"Session `{m.group(1)}` (Claude Code cloud session), model as configured for the session (not named in the repository).", s, count=1)
     assert n == 1
     s, red = REDACT.subn(r"\1[pattern removed]", s)       # a search pattern in the session's own shell commands that held part of a private address
+    s, red2 = REDACT_LINE.subn("[line removed: it searched for part of a private address]", s)   # the checks for that pattern, which spell it in pieces
+    red += red2
     v = subprocess.run([sys.executable, "-I", os.path.join(here, "verify_export.py"), tr, out], capture_output=True, text=True)
     # the note goes in after the first check, then the log is checked again as written
     head, body = s.split("\n## Turn ", 1)
-    extra = f"\n- **Redacted:** in {red} place(s) inside shell commands a search pattern was replaced by `[pattern removed]`; it held part of a private e-mail address." if red else ""
+    extra = f"\n- **Redacted:** in {red} place(s) inside shell commands a search pattern, or a line that spelled it in pieces, was replaced by a bracketed note; it held part of a private e-mail address." if red else ""
     open(out, "w").write(head.rstrip() + "\n\n" + note(json.loads(v.stdout)).rstrip() + extra + "\n\n## Turn " + body)
     v = subprocess.run([sys.executable, "-I", os.path.join(here, "verify_export.py"), tr, out, out + ".check.json"], capture_output=True, text=True)
     print(os.path.basename(out), v.stdout.strip(), "exit", v.returncode)

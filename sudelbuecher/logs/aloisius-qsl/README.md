@@ -23,8 +23,11 @@ The chat log is `../../chatlog/2026-11-29_aloisius_qsl_layout_art_gf180.md`; the
 | 9 | 20:02-20:03 | re-run into an empty directory | `art/prepare_card.py`, `art/build_aloisius.py --out`, XOR against the committed `aloisius_art.gds` | **XOR 0** on all layers | `2026-11-29_rerun_prepare_card.out`, `2026-11-29_rerun_build.out` |
 | 10 | 20:01-20:04 | commits `904971d`, `d4e653d`, `8fad0df` pushed to `art/aloisius-qsl` | git | remote head `8fad0df` | |
 | 11 | 20:41 on | chat logs | `tools/make_chatlogs.py` | main log and two subagent logs, checks passed (counts in each `.check.json`) | `../../chatlog/2026-11-29_aloisius_qsl_layout_art_gf180*.md` |
+| 12 | 20:57-21:04 | text piece: the counter of the A in PAPST was filled (seen in a KLayout picture of `papst_text.gds`; cause: 0.46 um spacing in the morphology, 0.6 um in the repair, 81 repair passes) | `art/build_papst.py` with one spacing and a counter check; `art/merge_slot16.py`, `art/verify_slot16.py` | 5 counters kept, 3 repair passes; XOR 0, no rule newly violated, fill unchanged; commit `d552c9a` | `2026-11-29_merge_after_text_fix.out`, `2026-11-29_verify_after_text_fix.out` |
+| 13 | 21:01-21:05 | where the modified slot 16 pad-side connections are | `git ls-remote`, `git fetch` and `git show` on the harness fork (read only) | `tatzelbrumm/gf180mcu_ocd_chipalooza`, branch `custom_padframe` at `222528f`: `gds/slot16_wrapper.gds` (70 Metal3 shapes instead of 59, 13 of them on the left edge), `dummies/slot_16/gds/slot_16.gds`; the harness reads `slot_16.gds` (top cell `slot_16`) from `final/gds/` or `gds/` of the slot repository | session only |
+| 14 | 21:06-21:09 | the slot file the harness reads, with the art | `art/make_slot16.sh` (`merge_slot16.py --base` the fork's dummy slot, `verify_slot16.py`) | `gds/slot_16.gds`: XOR 0 against the dummy, DRC the same eight density rules with and without the art, no metal or poly dummy fill in the art boxes (COMP 19 + 6); commit `66716ff` | `2026-11-29_slot_16_verify_report.md` (= `art/slot_16_verify_report.md`) |
 
-Not run: the harness flow (`make gds-prefill`, `gds-final`, `drc-final`), LVS, PEX. The fill test ran the harness' `fill_all.rb` on the merged file only.
+Not run: the harness flow (`make projects-gds`, `gds-prefill`, `gds-final`, `drc-final`), LVS, PEX: the container of this session has no GF180 Magic PDK, and the harness repository was only read. The fill test ran the harness' `fill_all.rb` on the merged files only.
 
 ## Other files
 
