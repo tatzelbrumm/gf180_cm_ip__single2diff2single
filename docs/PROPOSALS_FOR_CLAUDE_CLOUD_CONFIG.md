@@ -14,6 +14,7 @@ Source abbreviations are those of `docs/PAD_STRUCTURES.md` section 0 (`IO/`, `FD
 The four kinds of fact are kept in four separate proposed files (P1 to P4), so that each can go stale and be
 refreshed on its own: process facts depend on the PDK commit, design rules on the deck and the manual, pad facts on
 the pad library commit, the slot interface on the harness commit. P5 to P8 are tools and housekeeping.
+P9 (added 2026-11-29) is a rule for how an agent writes to the user.
 
 A general remark first. Each proposed file states the commits it was read from. A reference file without that
 line is worse than none, because the next agent cannot tell whether it still applies. I suggest C's `CLAUDE.md` says so.
@@ -359,6 +360,53 @@ KLayout parasitic extraction to run at all took three workarounds that belong in
 
 **Sources.** `docs/PAD_STRUCTURES.md` sections 14.1 to 14.3 with their file-and-line citations **[V]**; the run
 times and the "777 rules" from `LOG/2026-11-26_fable_klayout_drc_pads.out` **[V]**.
+
+---
+
+## P9. A writing rule: messages that can be read without the agent's private context (added 2026-11-29)
+
+**Why.** In this session I wrote "the report", "question 9", "it" and "the branch" in messages to the user, where
+only I knew which file, which question, which thing and which repository I meant. The user had to ask each time.
+The brief's rule (`docs/AGENT_BRIEF_PAD_STRUCTURES.md`: "Never make implicit assumptions: state each one") did not
+prevent it: I had applied it to technical facts and not to my own wording, and the user pointed out that its own
+"one" leaves the reader to work out what is meant. I also acted on my reading of an instruction where the user's
+message was a criticism and not an instruction. The user's name for the goal is `#contextfree`: a message that can
+be parsed without input from outside the message.
+
+**What to add.** A section in C's `CLAUDE.md`. That file has no rule of this kind at `39d01fc` (searched for
+"implicit", "assum", "explicit"; the only match is the chat-log rule). **[V]** Draft:
+
+```markdown
+## Messages stand on their own (#contextfree)
+
+An implicit assumption is anything a reader needs in order to understand or check a message that the message does
+not say. Do not make implicit assumptions. Where an assumption cannot be avoided, state that assumption as an
+assumption.
+
+- **Cold-reader test.** Before sending, ask: could the user, coming from other work, identify every thing this
+  message refers to from the message alone? These fail the test: working labels the agent coined ("the report",
+  "question 9", "repository B", "the fix"), pronouns with no noun nearby ("it", "that", "one"), and partial
+  addresses (a branch without its repository, a file without its branch). Name the thing in full once per message;
+  a short form is fine after that.
+- **Detail follows need.** Give what the user needs to find the thing or to decide, and stop. A full address
+  (repository, branch, file, section) is usually enough. Line numbers belong to a citation that proves a claim, not
+  to a pointer.
+- **An instruction is an example of an intent.** Apply the instruction wherever its reason holds, not only in the
+  literal case, and not where its reason no longer holds. If the reason is unclear, ask.
+- **Readings of a message.** A quotation, an example or a criticism in the user's message is not by itself an
+  instruction. If the user's words allow two readings that lead to different actions, say which reading you act on
+  before acting. If the action is hard to undo (deleting, rewriting history, pushing, sending), ask first.
+- **Before acting, state the assumptions the action rests on** that the user did not state: what a pronoun refers
+  to, which repository, which file, in which form, what gets committed and pushed, what gets logged. One or two
+  lines, not a report.
+- **Unchecked facts** are checked, or labelled as unchecked.
+```
+
+**Sources.** The user's instructions in this session on 2026-11-29: chat log
+`sudelbuecher/chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md` on the branch `sudel_buecher` of
+`tatzelbrumm/gf180_cm_ip__single2diff2single`, turns 6 onward. The wording of the draft is mine; the user has not
+reviewed it. **[I]** that the rule is wanted for every project that uses C, and not only for this one: the user
+asked for it "as a proposal" in this file, which is addressed to C.
 
 ---
 
