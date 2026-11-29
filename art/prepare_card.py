@@ -34,8 +34,8 @@ LABEL_TEXT = "ALOISIUS"
 LABEL_JPG_X = (91, 154)          # horizontal extent of the band in JPG pixels; the cap spans x 88-195, so the band stays inside it (original label 87-150)
 LABEL_T = 54                     # band thickness in card pixels (original about 43; thicker for readability)
 LABEL_CAP = 0.58                 # cap height as a fraction of the band thickness
-LABEL_CONDENSE = 0.86            # horizontal squeeze of the letters (the band is short)
-LABEL_TRACK = 6                  # extra space between letters (card pixels): gaps must stay wider than the chip's minimum space
+LABEL_CONDENSE = 0.84            # horizontal squeeze of the letters (the band is short)
+LABEL_TRACK = 5                  # extra space between letters (card pixels): gaps must stay wider than the chip's minimum space
 LABEL_STROKE = 1                 # extra stroke (card pixels each side) so that the stems survive the chip's width rules (stems about 0.9 um)
 LABEL_FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 LABEL_YELLOW = (248, 214, 25)
@@ -136,7 +136,8 @@ def label_on_cap(out, jpg, M):
     s_ = np.concatenate([[0], np.cumsum(np.hypot(np.diff(px), np.diff(cy)))]); Ltot = s_[-1]
     em = int(LABEL_T * LABEL_CAP / 0.729)
     f = ImageFont.truetype(LABEL_FONT, em)
-    while LABEL_CONDENSE * sum(f.getlength(c) for c in LABEL_TEXT) + LABEL_TRACK * (len(LABEL_TEXT) - 1) > 0.92 * Ltot:
+    # at least 10 % of the band length stays yellow at each end: the width rules remove narrower margins and the last letter would be filled in
+    while LABEL_CONDENSE * sum(f.getlength(c) for c in LABEL_TEXT) + LABEL_TRACK * (len(LABEL_TEXT) - 1) > 0.80 * Ltot:
         em -= 1; f = ImageFont.truetype(LABEL_FONT, em)
     capb = f.getbbox("H"); capmid = (capb[1] + capb[3]) / 2
     total = LABEL_CONDENSE * sum(f.getlength(c) for c in LABEL_TEXT) + LABEL_TRACK * (len(LABEL_TEXT) - 1); pos = (Ltot - total) / 2
