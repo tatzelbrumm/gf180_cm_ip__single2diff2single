@@ -13,6 +13,7 @@ DBU = 0.001
 
 def kernel(n, c):
     """n x n square with 45-degree corner chamfers of c cells: every row and column keeps a flat of n - 2c cells."""
+    assert n % 2 == 1, "the kernel side must be odd: an even kernel has no centre cell, and every open / close pass then shifts the image by one cell"
     k = np.ones((n, n), np.uint8)
     for a in range(c):
         for b in range(c - a):

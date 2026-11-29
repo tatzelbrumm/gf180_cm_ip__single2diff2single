@@ -29,7 +29,7 @@ LAYER_OF = {"brown": "Metal1", "blue": "Metal1", "grey": "Metal1", "skin": "Meta
 TINCTURE = {"brown": "bear proper", "blue": "wings (azure outline)", "grey": "scroll undersides", "skin": "carnation", "orange": "gules (cap)", "red": "gules (pack, tongue)",
             "yellow": "or", "sable": "sable"}
 # (n, chamfer) cells of 0.05 um: body n, flat n - 2c.  Metal5 is the top metal (0.44 / 0.46 um; 0.6 um only next to metal wider than 10 um, which the line work has not)
-KERNEL = {"Poly2": (8, 1), "Metal1": (9, 1), "Metal2": (9, 1), "Metal3": (9, 1), "Metal4": (9, 1), "Metal5": (12, 1)}
+KERNEL = {"Poly2": (9, 1), "Metal1": (9, 1), "Metal2": (9, 1), "Metal3": (9, 1), "Metal4": (9, 1), "Metal5": (13, 1)}
 KERNEL_WIDE = {"Metal5": (15, 1)}
 SLOT_WRAPPER = os.environ.get("SLOT16_WRAPPER", "/home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/gds/slot16_wrapper.gds")
 CELL = "aloisius_art"
@@ -141,6 +141,8 @@ def main():
     stats["markers"] = {"PMNDMY": [0, 0, art_w, art_h], "NDMY_tiles": [list(t) for t in tiles]}
     opt = db.SaveLayoutOptions(); opt.format = "GDS2"; opt.gds2_max_vertex_count = 4000
     ly.write(os.path.join(a.out, "aloisius_art.gds"), opt)
+    for L, v in stats["layers"].items():
+        assert v["iou_with_source_mask"] > 0.85, f"{L}: the layer does not sit on its source mask (IoU {v['iou_with_source_mask']:.3f}): registration or processing error"
     json.dump(stats, open(os.path.join(a.out, "aloisius_stats.json"), "w"), indent=1)
     print(json.dumps({k: stats[k] for k in ("um_per_px", "art_size_um")}))
     for L, v in stats["layers"].items():

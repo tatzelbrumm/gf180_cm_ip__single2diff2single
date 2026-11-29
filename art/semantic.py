@@ -28,7 +28,7 @@ FILLS = ["brown", "blue", "grey", "skin", "orange", "red", "yellow"]
 # the red porter's cap and the red pack, then everything gold; the black line work is in front of all of them
 DEPTH = {"brown": 1, "blue": 1, "grey": 1, "skin": 2, "orange": 3, "red": 3, "yellow": 4}
 MIN_BROWN = 2000  # px: brown is the bear; smaller brown patches are dark shading strokes of the drawing and count as line work
-MIN_THICK = 4     # px: a colour region whose widest place is thinner than 2 x this is an anti-aliasing fringe, not an object
+MIN_THICK = 3     # px: a colour region whose widest place is thinner than 2 x this is an anti-aliasing fringe, not an object
 
 
 def _disk(r):
@@ -138,19 +138,34 @@ def build(rgb, layers, cls=None):
             under[y][y0:y1, x0:x1] |= cv2.dilate(sub, _disk(GROW + 2)) > 0
 
     # ---- 3. contours
+    # A contour goes around an object, not around what sits on it: the pack's outline is the outline of the whole plate, with its lettering (and the plate
+    # showing through the letters' counters) inside.  So contours are taken from each tincture's solid area including its underlay, piece by piece.
     contour = np.zeros((H, W), bool)
     dk = _disk(HALF)
+
+    def band_of(mask_u8, min_area):
+        n_c, lab_c, st_c, _ = cv2.connectedComponentsWithStats(mask_u8, connectivity=8)
+        for i in range(1, n_c):
+            if st_c[i, 4] < min_area:
+                continue
+            x_, y_, w_, h_ = st_c[i, 0], st_c[i, 1], st_c[i, 2], st_c[i, 3]
+            y0, y1, x0, x1 = max(y_ - 8, 0), y_ + h_ + 8, max(x_ - 8, 0), x_ + w_ + 8
+            sub = (lab_c[y0:y1, x0:x1] == i).astype(np.uint8)
+            contour[y0:y1, x0:x1] |= (cv2.dilate(sub, dk) > 0) & (cv2.erode(sub, dk, borderValue=0) == 0)
+    on_red = np.zeros((H, W), bool)                           # the gold lettering on the pack: no outline of its own
+    for k, y in sits_on.items():
+        if info[k][0] == "yellow" and y == "red":
+            on_red |= grown == k
+    for c in FILLS:
+        if c == "blue":
+            continue                                          # the wings have no black outline (they are solid shapes of their own, below)
+        m = ((gcls == FILLS.index(c) + 1) | under[c])
+        if c == "yellow":
+            m = m & ~on_red
+        band_of(cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, _disk(2)), MIN_CONTOUR)
     for k, (c, area) in info.items():
-        if c == "background" or c == "blue":
-            continue                                          # the wings are free strokes without outline, as in the source
-        if c == "argent" and (wing_inside & (grown == k)).any():
-            continue                                          # the white inside of a wing: outlined in blue, not in black (below)
-        if c in FILLS and (area < MIN_CONTOUR or (c == "yellow" and sits_on.get(k) == "red")):
-            continue                                          # specks; the gold lettering on the pack has no outline
-        x = (grown == k).astype(np.uint8)
-        ys, xs = np.where(x); y0, y1, x0, x1 = max(ys.min() - 8, 0), ys.max() + 9, max(xs.min() - 8, 0), xs.max() + 9
-        sub = x[y0:y1, x0:x1]
-        contour[y0:y1, x0:x1] |= (cv2.dilate(sub, dk) > 0) & (cv2.erode(sub, dk, borderValue=0) == 0)
+        if c == "argent" and not (wing_inside & (grown == k)).any():
+            band_of((grown == k).astype(np.uint8), MIN_WHITE)
     sable = ink | contour
 
     # ---- 5. areas with underlay and trap
