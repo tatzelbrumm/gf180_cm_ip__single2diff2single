@@ -115,12 +115,12 @@ sudelbuecher/logs/aloisius-qsl/2026-11-29_subagent_report_2_read_thoma_story_pdf
 sudelbuecher/logs/aloisius-qsl/README.md	2026-11-29T20:43:07Z	5090	run log and index, written in the session from the files named in it	-
 sudelbuecher/logs/aloisius-qsl/tools/slice_transcript.py	2026-11-29T20:39:46Z	1669	written in the session	-
 sudelbuecher/logs/aloisius-qsl/tools/verify_export.py	2026-11-29T20:41:06Z	4666	written in the session	-
-sudelbuecher/logs/aloisius-qsl/tools/make_chatlogs.py	2026-11-29T20:41:06Z	6648	written in the session	-
+sudelbuecher/logs/aloisius-qsl/tools/make_chatlogs.py	2026-11-29T20:45:05Z	7153	written in the session	-
 sudelbuecher/logs/aloisius-qsl/tools/manifest_rows.py	2026-11-29T20:44:06Z	3613	written in the session	-
 sudelbuecher/chatlog/ref/2026-11-29_aloisius_qsl_layout_art_gf180.md	2026-11-29T20:42:42Z	2353	written in the session	-
-sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180.md	2026-11-29T20:44:07Z	433513	logs/aloisius-qsl/tools/make_chatlogs.py on session e6fd502e (slice from 2026-11-29T17:09Z, live path)	-
-sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180.md.check.json	2026-11-29T20:44:07Z	346	check counts written by logs/aloisius-qsl/tools/verify_export.py	-
-sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180_subagent_1_describe_hb_emblem_on_stein.md	2026-11-29T20:44:07Z	2557	logs/aloisius-qsl/tools/make_chatlogs.py on session e6fd502e (slice from 2026-11-29T17:09Z, live path)	-
-sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180_subagent_1_describe_hb_emblem_on_stein.md.check.json	2026-11-29T20:44:07Z	336	check counts written by logs/aloisius-qsl/tools/verify_export.py	-
-sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180_subagent_2_read_thoma_story_pdf.md	2026-11-29T20:44:07Z	2206	logs/aloisius-qsl/tools/make_chatlogs.py on session e6fd502e (slice from 2026-11-29T17:09Z, live path)	-
-sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180_subagent_2_read_thoma_story_pdf.md.check.json	2026-11-29T20:44:07Z	336	check counts written by logs/aloisius-qsl/tools/verify_export.py	-
+sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180.md	2026-11-29T20:45:06Z	439218	logs/aloisius-qsl/tools/make_chatlogs.py on session e6fd502e (slice from 2026-11-29T17:09Z, live path)	-
+sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180.md.check.json	2026-11-29T20:45:06Z	346	check counts written by logs/aloisius-qsl/tools/verify_export.py	-
+sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180_subagent_1_describe_hb_emblem_on_stein.md	2026-11-29T20:45:06Z	2557	logs/aloisius-qsl/tools/make_chatlogs.py on session e6fd502e (slice from 2026-11-29T17:09Z, live path)	-
+sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180_subagent_1_describe_hb_emblem_on_stein.md.check.json	2026-11-29T20:45:06Z	336	check counts written by logs/aloisius-qsl/tools/verify_export.py	-
+sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180_subagent_2_read_thoma_story_pdf.md	2026-11-29T20:45:06Z	2206	logs/aloisius-qsl/tools/make_chatlogs.py on session e6fd502e (slice from 2026-11-29T17:09Z, live path)	-
+sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180_subagent_2_read_thoma_story_pdf.md.check.json	2026-11-29T20:45:06Z	336	check counts written by logs/aloisius-qsl/tools/verify_export.py	-

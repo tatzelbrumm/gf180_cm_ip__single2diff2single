@@ -3,7 +3,8 @@
 
   1. slice_transcript.py   cuts the stretch from <start> on out of a copy of the transcript and flags harness records
   2. chatlog/export_chatlog.py (this branch's exporter, unchanged), CHATLOG_COMPACT_INLINE=1
-  3. the header line that names the model is replaced (the model is not named in the repository) and a scope note is added
+  3. the header line that names the model is replaced (the model is not named in the repository), a scope note is added, and a search
+     pattern that held part of a private address is replaced by "[pattern removed]" in the shell commands
   4. verify_export.py      counts only; its result is written next to the log as <log>.check.json
 Subagent transcripts (<transcript dir>/<session id>/subagents/agent-*.jsonl) are copied aside and exported the same way; the message
 shown as "User" there is the brief written by the spawning session.
@@ -18,6 +19,7 @@ copy = os.path.join(work, "session_copy.jsonl"); shutil.copyfile(src, copy)
 sl = os.path.join(work, "slice.jsonl")
 counts = subprocess.run([sys.executable, "-I", os.path.join(here, "slice_transcript.py"), copy, start, sl], capture_output=True, text=True, check=True).stdout.strip()
 counts = json.loads(counts.replace("'", '"'))
+REDACT = re.compile(r"""(gmail\\\|)[^"' ]+""")
 MODEL_LINE = re.compile(r"^Session `([^`]*)`, Claude \(configured model `[^`]*`; the serving model may differ\)\.$", re.M)
 
 
@@ -27,10 +29,12 @@ def export(tr, out, ttl, note, env=None):
     s = open(out).read()
     s, n = MODEL_LINE.subn(lambda m: f"Session `{m.group(1)}` (Claude Code cloud session), model as configured for the session (not named in the repository).", s, count=1)
     assert n == 1
+    s, red = REDACT.subn(r"\1[pattern removed]", s)       # a search pattern in the session's own shell commands that held part of a private address
     v = subprocess.run([sys.executable, "-I", os.path.join(here, "verify_export.py"), tr, out], capture_output=True, text=True)
     # the note goes in after the first check, then the log is checked again as written
     head, body = s.split("\n## Turn ", 1)
-    open(out, "w").write(head.rstrip() + "\n\n" + note(json.loads(v.stdout)).rstrip() + "\n\n## Turn " + body)
+    extra = f"\n- **Redacted:** in {red} place(s) inside shell commands a search pattern was replaced by `[pattern removed]`; it held part of a private e-mail address." if red else ""
+    open(out, "w").write(head.rstrip() + "\n\n" + note(json.loads(v.stdout)).rstrip() + extra + "\n\n## Turn " + body)
     v = subprocess.run([sys.executable, "-I", os.path.join(here, "verify_export.py"), tr, out, out + ".check.json"], capture_output=True, text=True)
     print(os.path.basename(out), v.stdout.strip(), "exit", v.returncode)
     assert v.returncode == 0, "check failed"
