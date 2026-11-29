@@ -14,3 +14,10 @@ live path : texts 38 missing 3
 off the live path : texts 0 missing 0
 thinking blocks 176 with text 13 40-char windows checked 1906 found in the log 2
 (the note above on "found in the log 2" applies unchanged)
+
+resumed part (turns 6 onward), run of 2026-11-29T16:02:38Z: tools/resume_chatlog.py, then verify_chatlog.py on the transcript slice that starts with the message opening turn 6:
+turns 9 bytes 25827
+kept above the mark: 271613 bytes; file now 298107 bytes; first slice record 1309
+live path : texts 17 missing 0
+off the live path : texts 0 missing 0
+thinking blocks 16 with text 1 40-char windows checked 109 found in the log 0

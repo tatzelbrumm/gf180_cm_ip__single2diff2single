@@ -404,6 +404,27 @@ subsequent ones". Standing instruction for this work: every subagent's log is ex
 - This branch had moved on the remote in the meantime (other sessions' files); fast-forwarded before committing,
   nothing of theirs touched.
 
+## 24. Proposal P9 added; chat log and journal resumed (2026-11-29, afternoon)
+
+- Christoph told me to add the writing rule against implicit assumptions as a proposal. Done: "P9" in
+  `docs/PROPOSALS_FOR_CLAUDE_CLOUD_CONFIG.md` on the branch `pad_esd_exploration` of
+  `tatzelbrumm/gf180_cm_ip__single2diff2single`, commit `efb0490`. Addition only (48 lines added, none removed). The
+  wording of the draft rule is mine and is not reviewed.
+- Before that I had started to act on a message of his that was a criticism, not an instruction. He stopped me; I
+  listed nine assumptions; he then gave the instruction. Nothing had been written at that point.
+- Christoph told me to restore the full chat log and the log procedures from, and including, his message
+  "Implicit assumptions. Don't." (2026-11-29 16:46 Europe/Berlin). Done with a new tool, `tools/resume_chatlog.py`:
+  it copies the transcript records from that message on into a slice, runs `chatlog/export_chatlog.py` on the slice
+  (`CHATLOG_BODY_ONLY=1`, `CHATLOG_TURN_OFFSET=5`, `CHATLOG_COMPACT_INLINE=1`) and writes the turns below a marker
+  line in the chat log, with a note that says what is not logged. The part of the file above the marker is kept
+  byte for byte (first run: 271613 bytes kept, `git diff` shows additions only).
+- Check of the resumed part against the slice with `verify_chatlog.py`: appended to
+  `2026-11-26_fable_chatlog_verify.out` on every run.
+- The stretch of 2026-11-29 from 08:56 up to that message stays unlogged, here and in the chat log. One reply in
+  the resumed part (turn 10) names two of his instructions from that stretch by two or three quoted words each; it
+  is in the log because the log is verbatim.
+- The log always lacks the final reply of the turn in which it was built; the script is rerun in the next turn.
+
 ## Not checked (summary)
 
 No extraction or LVS of a pad cell. No ESD or clamp simulation. No layout dimensions of `comp018green_esd_cdm`, the
