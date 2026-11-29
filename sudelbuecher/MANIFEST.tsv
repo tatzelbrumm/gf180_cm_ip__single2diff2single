@@ -80,3 +80,4 @@ sudelbuecher/chatlog/2026-11-28_custom_pads_exploration.md.check.json	2026-11-28
 sudelbuecher/chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md	2026-11-29T08:06:56Z	271613	rebuilt 2026-11-29: chatlog/export_chatlog.py on the transcript of session 01XU3KH8 cut after the last record of 2026-11-26 (adds the IEEE question and answer; later part not logged on the user's instruction)	-
 sudelbuecher/logs/pad_esd_exploration/2026-11-26_fable_chatlog_verify.out	2026-11-29T08:07:27Z	846	rebuilt 2026-11-29: verify_chatlog.py on the rebuilt chat log against the same cut transcript	-
 sudelbuecher/logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md	2026-11-29T08:07:27Z	32794	work journal, entry 23 added	-
+sudelbuecher/logs/pad_esd_exploration/2026-11-26_fable_chatlog_verify.out	2026-11-29T08:14:56Z	1109	fourth-run counts restored from commit 08a54f8, fifth-run counts appended below them	-
