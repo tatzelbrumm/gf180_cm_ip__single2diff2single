@@ -1,0 +1,3 @@
+items reported in other cells: {'esd_sweep': {'DCF.1a': 11, 'PL.8': 1, 'M2.4': 1, 'M3.4': 1, 'M4.4': 1, 'M5.4': 1, 'MT.3': 1}}
+variants: 39 clean: 39
+number of variants per rule: {}
