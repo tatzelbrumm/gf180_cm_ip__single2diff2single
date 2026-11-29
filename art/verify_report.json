@@ -1,0 +1,169 @@
+{
+ "xor": {
+  "layers": {
+   "0/0": 0,
+   "34/0": 0,
+   "34/5": 0,
+   "36/0": 0,
+   "36/5": 0,
+   "42/0": 0,
+   "42/10": 0,
+   "46/0": 0,
+   "81/0": 0,
+   "81/10": 0,
+   "111/5": 0,
+   "152/5": 0
+  },
+  "total": 0
+ },
+ "drc": {
+  "original": {
+   "DCF.1b": 1,
+   "PL.8": 1,
+   "M1.4": 1,
+   "M2.4": 1,
+   "M3.4": 1,
+   "M4.4": 1,
+   "M5.4": 1,
+   "MT.3": 1
+  },
+  "merged": {
+   "DCF.1b": 1,
+   "PL.8": 1,
+   "M1.4": 1,
+   "M2.4": 1,
+   "M3.4": 1,
+   "M4.4": 1,
+   "M5.4": 1,
+   "MT.3": 1
+  },
+  "new_rules_violated_by_art": [],
+  "marker_count_changes": {}
+ },
+ "fill": {
+  "with_markers": {
+   "aloisius": {
+    "COMP": {
+     "shapes_inside": 19,
+     "area_um2": 440.0
+    },
+    "Poly2": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    },
+    "Metal1": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    },
+    "Metal2": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    },
+    "Metal3": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    },
+    "Metal4": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    },
+    "Metal5": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    }
+   },
+   "papst_text": {
+    "COMP": {
+     "shapes_inside": 6,
+     "area_um2": 119.8
+    },
+    "Poly2": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    },
+    "Metal1": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    },
+    "Metal2": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    },
+    "Metal3": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    },
+    "Metal4": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    },
+    "Metal5": {
+     "shapes_inside": 0,
+     "area_um2": 0.0
+    }
+   }
+  },
+  "control_no_markers": {
+   "aloisius": {
+    "COMP": {
+     "shapes_inside": 477,
+     "area_um2": 11169.3
+    },
+    "Poly2": {
+     "shapes_inside": 197,
+     "area_um2": 5455.6
+    },
+    "Metal1": {
+     "shapes_inside": 1417,
+     "area_um2": 5456.9
+    },
+    "Metal2": {
+     "shapes_inside": 1323,
+     "area_um2": 5088.9
+    },
+    "Metal3": {
+     "shapes_inside": 2169,
+     "area_um2": 8418.9
+    },
+    "Metal4": {
+     "shapes_inside": 2388,
+     "area_um2": 9290.8
+    },
+    "Metal5": {
+     "shapes_inside": 1577,
+     "area_um2": 6148.0
+    }
+   },
+   "papst_text": {
+    "COMP": {
+     "shapes_inside": 256,
+     "area_um2": 5567.1
+    },
+    "Poly2": {
+     "shapes_inside": 256,
+     "area_um2": 6969.2
+    },
+    "Metal1": {
+     "shapes_inside": 1791,
+     "area_um2": 6775.8
+    },
+    "Metal2": {
+     "shapes_inside": 1791,
+     "area_um2": 6779.7
+    },
+    "Metal3": {
+     "shapes_inside": 1790,
+     "area_um2": 6780.2
+    },
+    "Metal4": {
+     "shapes_inside": 410,
+     "area_um2": 1501.0
+    },
+    "Metal5": {
+     "shapes_inside": 264,
+     "area_um2": 962.5
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "slot_um": [
+  0.0,
+  0.0,
+  1274.27,
+  412.71000000000004
+ ],
+ "pieces": [
+  {
+   "name": "aloisius",
+   "origin_um": [
+    70.0,
+    103.2
+   ],
+   "size_um": [
+    137.2,
+    206.4
+   ],
+   "box_um": [
+    70.0,
+    103.2,
+    207.20000000000002,
+    309.6
+   ],
+   "nearest_wrapper_shape_within_um": 80,
+   "distance_to_circuit_reserve_um": 492.8
+  },
+  {
+   "name": "papst_text",
+   "origin_um": [
+    232.0,
+    187.7
+   ],
+   "size_um": [
+    455.25,
+    37.35
+   ],
+   "box_um": [
+    232.0,
+    187.70000000000002,
+    687.25,
+    225.05
+   ],
+   "nearest_wrapper_shape_within_um": 320,
+   "distance_to_circuit_reserve_um": 12.75
+  }
+ ],
+ "circuit_reserve_um": [
+  700.0,
+  12.0,
+  1262.0,
+  400.0
+ ],
+ "circuit_reserve_area_um2": 218056.0
+}

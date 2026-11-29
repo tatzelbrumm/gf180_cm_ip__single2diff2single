@@ -1,0 +1,192 @@
+{
+ "height_um_requested": 206.35500000000002,
+ "um_per_px": 0.09409712722298222,
+ "art_size_um": [
+  137.20000000000002,
+  206.4
+ ],
+ "ink_box_px": [
+  69,
+  32,
+  1527,
+  2225
+ ],
+ "layers": {
+  "Metal1": {
+   "gds": [
+    34,
+    0
+   ],
+   "colours": [
+    "black"
+   ],
+   "polygons": 83,
+   "vertices": 53944,
+   "area_um2": 2806.895,
+   "relief_cuts": 0,
+   "repair_marker_counts": [
+    107,
+    18,
+    24,
+    0,
+    0
+   ],
+   "iou_with_source_mask": 0.9312924825223023
+  },
+  "Metal2": {
+   "gds": [
+    36,
+    0
+   ],
+   "colours": [
+    "brown",
+    "grey"
+   ],
+   "polygons": 26,
+   "vertices": 12322,
+   "area_um2": 2263.4825,
+   "relief_cuts": 0,
+   "repair_marker_counts": [
+    75,
+    28,
+    25,
+    11,
+    9,
+    4,
+    6,
+    4,
+    4,
+    0,
+    0
+   ],
+   "iou_with_source_mask": 0.9852424269186612
+  },
+  "Metal3": {
+   "gds": [
+    42,
+    0
+   ],
+   "colours": [
+    "yellow",
+    "blue"
+   ],
+   "polygons": 20,
+   "vertices": 7956,
+   "area_um2": 635.9075,
+   "relief_cuts": 0,
+   "repair_marker_counts": [
+    33,
+    56,
+    30,
+    13,
+    12,
+    13,
+    10,
+    5,
+    4,
+    0,
+    0
+   ],
+   "iou_with_source_mask": 0.9616336633663366
+  },
+  "Metal4": {
+   "gds": [
+    46,
+    0
+   ],
+   "colours": [
+    "orange"
+   ],
+   "polygons": 5,
+   "vertices": 1160,
+   "area_um2": 274.84,
+   "relief_cuts": 0,
+   "repair_marker_counts": [
+    0,
+    0
+   ],
+   "iou_with_source_mask": 0.9877321256434041
+  },
+  "Metal5": {
+   "gds": [
+    81,
+    0
+   ],
+   "colours": [
+    "skin",
+    "red"
+   ],
+   "polygons": 25,
+   "vertices": 7172,
+   "area_um2": 1370.4575,
+   "relief_cuts": 0,
+   "repair_marker_counts": [
+    17,
+    5,
+    4,
+    5,
+    3,
+    1,
+    0,
+    0
+   ],
+   "iou_with_source_mask": 0.9234237027256712
+  }
+ },
+ "classes": {
+  "black": {
+   "area_um2_source": 2623.2986521506527,
+   "layer": "Metal1"
+  },
+  "brown": {
+   "area_um2_source": 2122.7579514343297,
+   "layer": "Metal2"
+  },
+  "red": {
+   "area_um2_source": 478.18367060348714,
+   "layer": "Metal5"
+  },
+  "yellow": {
+   "area_um2_source": 435.1165044772167,
+   "layer": "Metal3"
+  },
+  "orange": {
+   "area_um2_source": 271.3833556270948,
+   "layer": "Metal4"
+  },
+  "skin": {
+   "area_um2_source": 787.357047823288,
+   "layer": "Metal5"
+  },
+  "blue": {
+   "area_um2_source": 177.04996995495554,
+   "layer": "Metal3"
+  },
+  "grey": {
+   "area_um2_source": 109.19084964415441,
+   "layer": "Metal2"
+  }
+ },
+ "markers": {
+  "PMNDMY": [
+   0,
+   0,
+   137.20000000000002,
+   206.4
+  ],
+  "NDMY_tiles": [
+   [
+    0.0,
+    0.0,
+    137.20000000000002,
+    103.625
+   ],
+   [
+    0.0,
+    123.675,
+    137.20000000000002,
+    206.4
+   ]
+  ]
+ }
+}

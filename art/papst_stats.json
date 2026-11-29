@@ -1,0 +1,43 @@
+{
+ "text": "WIR SIND PAPST",
+ "layer": "Metal5",
+ "gds": [
+  81,
+  0
+ ],
+ "cap_height_um": 36.0,
+ "size_um": [
+  455.25,
+  37.35
+ ],
+ "polygons": 12,
+ "vertices": 12944,
+ "area_um2": 7896.277499999999,
+ "relief_cuts": 0,
+ "repair_marker_counts": [
+  0,
+  0
+ ],
+ "markers": {
+  "PMNDMY": [
+   0,
+   0,
+   455.25,
+   37.35
+  ],
+  "NDMY_tiles": [
+   [
+    0.0,
+    0.0,
+    260.27500000000003,
+    37.35
+   ],
+   [
+    280.32500000000005,
+    0.0,
+    455.25,
+    37.35
+   ]
+  ]
+ }
+}

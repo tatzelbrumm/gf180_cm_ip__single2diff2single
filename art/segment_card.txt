@@ -1,0 +1,25 @@
+um per pixel 0.08598
+paper    3296131 px     24368 um2
+black     296275 px      2190 um2
+brown     239744 px      1772 um2
+red        54006 px       399 um2
+yellow     49142 px       363 um2
+orange     30650 px       227 um2
+skin       88924 px       657 um2
+blue       19996 px       148 um2
+grey       12332 px        91 um2
+('black', 'brown') 66080
+('black', 'skin') 16530
+('black', 'red') 13471
+('red', 'yellow') 12919
+('brown', 'yellow') 10830
+('black', 'yellow') 9461
+('black', 'grey') 6969
+('yellow', 'orange') 3234
+('orange', 'skin') 2821
+('brown', 'red') 1592
+('brown', 'skin') 1396
+('brown', 'orange') 811
+('yellow', 'skin') 466
+('black', 'blue') 213
+('black', 'orange') 204
