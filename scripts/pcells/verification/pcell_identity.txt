@@ -1,0 +1,4 @@
+PCell esd_nmos defaults | XOR against comp018green_out_paddrv_4T_NMOS_GROUP : empty
+PCell esd_nmos {'w': 37.0, 'l': 0.8} | XOR against comp018green_out_paddrv_6T_NMOS_GROUP : empty
+PCell esd_pmos defaults | XOR against comp018green_out_paddrv_4T_PMOS_GROUP : empty
+PCell esd_pmos {'w': 60.0} | XOR against comp018green_out_paddrv_6T_PMOS_GROUP : empty

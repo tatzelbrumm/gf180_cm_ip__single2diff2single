@@ -14,8 +14,8 @@ import klayout.db as kdb
 import esd_pcells
 from esd_cells import template
 
-SWEEP = {"esd_nmos": {"w": [20, 30, 37, 38, 50, 60, 80], "l": [0.7, 0.8, 1.15, 2.0]},
-         "esd_pmos": {"w": [20, 30, 40, 50, 60, 80], "l": [0.7, 1.0, 2.0]}}
+SWEEP = {"esd_nmos": {"w": [20, 25, 30, 37, 38, 50, 60, 80], "l": [0.7, 0.8, 1.15, 2.0]},
+         "esd_pmos": {"w": [20, 25, 30, 40, 50, 60, 80], "l": [0.7, 1.0, 2.0]}}
 
 
 def structure(ly, c):

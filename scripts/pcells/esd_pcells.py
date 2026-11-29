@@ -6,7 +6,8 @@
   esd_pmos : output / clamp PMOS block (pfet_06v0_dss, 12 fingers)
 
 Parameters: finger width w, gate length l, template (which hand-drawn reference is stretched), metal3 (keep the
-Metal3 straps and Via2 that tie the block to the pad's supply rails). At the default parameters each cell is the
+Metal3 straps and Via2 that tie the block to the pad's supply rails), guideline (refuse sizes outside the foundry
+manual's rules for ESD transistors, which the DRC deck does not check). At the default parameters each cell is the
 PDK reference cell, shape for shape. See README.md.
 """
 import os, sys
@@ -32,6 +33,7 @@ class EsdBlock(pya.PCellDeclarationHelper):
         self.param("template", self.TypeString, "Template (reference cell that is stretched)", default="auto",
                    choices=[("auto: nearest in W", "auto")] + [(f"{t}: {c}", t) for t, c in FAMILIES[family]["templates"].items()])
         self.param("metal3", self.TypeBoolean, "Metal3 straps and Via2 to the pad rails", default=True)
+        self.param("guideline", self.TypeBoolean, "Refuse sizes outside the foundry's ESD transistor rules", default=True)
         self.param("nf", self.TypeInt, "Fingers", default=info["nf"], readonly=True)
         self.param("w_total", self.TypeDouble, "Total width (um)", default=info["w"] * info["nf"] / 1000, readonly=True)
         self.param("status", self.TypeString, "Status", default="ok", readonly=True)
@@ -43,14 +45,14 @@ class EsdBlock(pya.PCellDeclarationHelper):
         self.w = round(self.w / 0.005) * 0.005
         self.l = round(self.l / 0.005) * 0.005
         try:
-            _, meta = generate(self.family, self.w, self.l, self.template, self.metal3)
-            self.nf = meta["nf"]; self.w_total = meta["w_total_um"]; self.status = "ok, template " + meta["template"]
+            _, meta = generate(self.family, self.w, self.l, self.template, self.metal3, self.guideline)
+            self.nf = meta["nf"]; self.w_total = meta["w_total_um"]; self.status = "ok, template " + meta["template"] + ("; outside: " + "; ".join(meta["guideline_broken"]) if meta["guideline_broken"] else "")
         except StretchError as e:
             self.status = "refused: " + str(e)
 
     def produce_impl(self):
         try:
-            g, _ = generate(self.family, self.w, self.l, self.template, self.metal3)
+            g, _ = generate(self.family, self.w, self.l, self.template, self.metal3, self.guideline)
         except StretchError:
             return            # empty cell; the reason is in the status parameter
         to_cell(g, self.layout, self.cell)

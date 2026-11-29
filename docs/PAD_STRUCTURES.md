@@ -578,6 +578,8 @@ Things I would report as wrong or stale. I changed none of them.
    via-stack and bond-pad PCells that IHP has and GF180 lacks. Should I take that on for the whole PDK (as patches and
    proposals for upstream, starting with the diode-array PCell and the LVS deck change), restrict myself to what
    works today (KLayout DRC and parasitic extraction of the pads, no LVS), or leave KLayout aside?
+   **Answered in part on 2026-11-29:** the user asked for KLayout PCells of the protection structures and accepted
+   XOR, sweep and DRC as their verification (section 16). The LVS deck and the pad library's missing layers are still open.
 
 ## 12. Notes for parametric cells
 
@@ -1120,3 +1122,66 @@ Measured ESD levels of the pads; whether they were ever ESD-tested; pulsed oxide
 for this process; a sizing rule for the user's CDM network beyond the datasheet sentence and the foundry's own
 example; whether the shuttle includes the ESD implant; anything said about analog-pad ESD in the FOSSi/Chipalooza
 chat, the wafer.space chat or other closed archives, which cannot be searched from here.
+
+## 16. Gutted placeholder pads and parametric ESD cells (added 2026-11-29)
+
+On the user's instruction of 2026-11-29 the rule "you design and change nothing" of the brief was lifted for this
+step. Marks as in section 0.
+
+### 16.1 The placeholder pads without their logic
+
+The two placeholder pads of slot 16 are `gf180_cm_io__asig_in` (a copy of `gf180mcu_ocd_io__in_c`) and
+`gf180_cm_io__asig_out` (a copy of `gf180mcu_ocd_io__bi_24t`) in `custom_pads/gf180_cm_io` on the branch
+`custom_padframe` of `tatzelbrumm/gf180mcu_ocd_chipalooza`. **[V]** `custom_pads/README.md` and `config.txt` there.
+
+Gutted versions are in `layout/klayout/custom_pads/` of this branch, made by `scripts/pad_gut/gut_pad.py`. Kept: the
+pad frame, the output transistor block and the resistor-and-diode block. Removed: pre-drivers, level shifters, input
+receiver, pull-up and pull-down, gates, tie cells, the base cell's MOS capacitors and antenna diodes. 17 nets end as
+labelled Metal2 stubs: 8 NMOS gates, 8 PMOS gate groups, and the protected node behind the resistors. The full
+tables, the rule and the checks are in `scripts/pad_gut/README.md`. **[V]** contacts of the kept blocks on DVDD, DVSS,
+VSS and PAD identical before and after; KLayout DRC adds one die coverage violation and nothing else.
+
+### 16.2 Parametric cells
+
+`scripts/pcells/` holds the KLayout PCell library `gf180_cm_esd` with `esd_nmos` and `esd_pmos`: the output
+transistor blocks with finger width and gate length as parameters, made by stretching the PDK cells. **[V]** XOR
+against the four PDK cells empty; 33 sizes DRC clean (`scripts/pcells/README.md`, `scripts/pcells/verification/`).
+The foundry manual's size rules for ESD transistors are not in the DRC deck and are enforced by the cells themselves.
+
+### 16.3 Can the resistor-and-diode block move toward the bond pad?
+
+The user asked for the protection to sit at the bond pad end, as in the IHP pads, if the supply rails allow it. The
+output transistors already do: they occupy pad y 64 to 208 um, next to the bond pad (0 to 65 um). The
+resistor-and-diode block `comp018green_esd_cdm` sits at pad y 266.5 to 309.6 um, in the middle of the freed area.
+
+**As a rigid move it is not consistent with the rails.** Metal3 rails over the block's columns, pad coordinates **[V]**
+(extracted with the nets of the pad, `LOG/2026-11-29_fable_rail_map_asig_out.out`):
+
+| Net | y intervals (um) |
+| --- | --- |
+| PAD | 0 to 65.3 |
+| DVSS | 70-117, 126-133, 198-205, 230-245, 286-293, 302-309, 326-333, 342-348.4 |
+| DVDD | 118-125, 134-197, 206-229, 262-285, 294-301, 334-341 |
+| VSS | 246-253, 318-325 |
+| VDD | 254-261, 310-317 |
+
+The block has five supply parts that are joined only through the rails **[V]** (five separate nets when the block
+is extracted alone): from its lower edge upward DVDD (two parts under the rail 262-285), DVSS (286-293), DVDD
+(294-301), DVSS (302-309). Directly above the transistors (shift by -56 um) the first three parts would meet DVDD
+206-229 and DVSS 230-245 correctly, but the upper DVDD part would lie under the DVSS rail and the upper DVSS part
+under the VSS rail: two shorts. The only other place where the rail sequence fits, with the block turned over, is
+pad y 110 to 154 um, which the output transistors occupy. **[V]** for the rail intervals and the block's taps;
+**[I]** for "no other place", from comparing the sequence by hand.
+
+So moving the block needs its supply taps redrawn for the rails at the new place (two of five parts rerouted), or
+the block is dropped as in the IHP input pad, which has no secondary protection. That is a decision for the user;
+the block was left where it is.
+
+### 16.4 Sanity check against the slot 15 project and the manual
+
+Dimension table in `scripts/pcells/README.md`. In short **[V]**: the slot 15 clamp (3.3 V devices, hand-drawn) and the
+pad library's transistors (6 V devices) both use the manual's recommended drain-contact-to-gate distance for their
+device class (2, 4 and 3 um), 0.22 um from silicide block to contact, and contacts of 0.22 um at 0.47 um pitch. The
+check found one thing to correct in my own work: the first sweep contained finger widths of 20 and 80 um, which the
+DRC deck passes and the manual's rules `HVNESD.4/.6` and `HVPESD.4/.6` forbid; the cells now refuse them.
+

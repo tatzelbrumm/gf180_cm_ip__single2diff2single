@@ -21,7 +21,23 @@ FAMILIES = {
     "esd_pmos": {"templates": {"4T": "comp018green_out_paddrv_4T_PMOS_GROUP", "6T": "comp018green_out_paddrv_6T_PMOS_GROUP"},
                  "l_free": True},
 }
+# Foundry design manual (google/gf180mcu-pdk de3240d, docs/physical_verification/design_manual/tables_clear/
+# 58_HV_SAB_MOSFET_168.csv and 59_HV2_SAB_MOSFET_170.csv), rules HVNESD / HVPESD .3, .4(b), .4(c), .6(b), .6(c).
+# These rules are not in the KLayout DRC deck, so they are checked here. Lengths in um.
+GUIDELINE = {"esd_nmos": {"rule": "HVNESD", "l_min": 0.8, "w_min": 20, "w_max": 60, "total_min": 200, "total_max": 720, "w_rec": 25, "total_rec": 300},
+             "esd_pmos": {"rule": "HVPESD", "l_min": 0.7, "w_min": 20, "w_max": 60, "total_min": 300, "total_max": 720, "w_rec": 25, "total_rec": 450}}
 _cache = {}
+
+
+def guideline_check(family, w_um, l_um, nf):
+    """List of the manual's ESD transistor rules that a size breaks (empty list: inside the rules)."""
+    g = GUIDELINE[family]; r = g["rule"]; out = []
+    if l_um < g["l_min"]: out.append(f"G_{r}.3: channel length {l_um:g} < {g['l_min']:g}")
+    if w_um < g["w_min"]: out.append(f"{r}.4(b): finger width {w_um:g} < {g['w_min']:g}")
+    if w_um > g["w_max"]: out.append(f"{r}.4(c): finger width {w_um:g} > {g['w_max']:g}")
+    if w_um * nf < g["total_min"]: out.append(f"{r}.6(b): total width {w_um * nf:g} < {g['total_min']:g}")
+    if w_um * nf > g["total_max"]: out.append(f"{r}.6(c): total width {w_um * nf:g} > {g['total_max']:g}")
+    return out
 
 
 def template(family, name):
@@ -57,7 +73,7 @@ def nearest_template(family, w_um, l_um):
     return best[1] if best else None
 
 
-def generate(family, w_um=None, l_um=None, tmpl="auto", metal3=True):
+def generate(family, w_um=None, l_um=None, tmpl="auto", metal3=True, guideline=True):
     """Geometry of a cell of the family. None for w_um / l_um means the template's own value."""
     if tmpl == "auto":
         tmpl = nearest_template(family, w_um, l_um) if w_um is not None else sorted(FAMILIES[family]["templates"])[0]
@@ -70,6 +86,9 @@ def generate(family, w_um=None, l_um=None, tmpl="auto", metal3=True):
         raise StretchError("w and l must be multiples of 0.005 um")
     if l < info["l"]:
         raise StretchError(f"gate length {l / 1000:g} um is below template {tmpl}'s {info['l'] / 1000:g} um; gates are not shrunk")
+    broken = guideline_check(family, w / 1000, l / 1000, info["nf"])
+    if broken and guideline:
+        raise StretchError("outside the foundry's ESD transistor rules: " + "; ".join(broken))
     cuts = {}
     g, cuts["w"] = auto_stretch(geo, "y", info["y"][0], info["y"][1], w - info["w"])
     for (x0, x1) in sorted(info["gates"], reverse=True):       # from the right, so the gates further left stay put
@@ -78,5 +97,5 @@ def generate(family, w_um=None, l_um=None, tmpl="auto", metal3=True):
         g = drop_layers(g, {M3, V2})
     meta = {"family": family, "template": tmpl, "reference_cell": FAMILIES[family]["templates"][tmpl], "w_um": w / 1000, "l_um": l / 1000,
             "nf": info["nf"], "w_total_um": w * info["nf"] / 1000, "template_w_um": info["w"] / 1000, "template_l_um": info["l"] / 1000,
-            "origin_gate_corner": (info["gates"][0][0], info["y"][0]), "cuts": cuts}
+            "origin_gate_corner": (info["gates"][0][0], info["y"][0]), "cuts": cuts, "guideline_broken": broken}
     return g, meta

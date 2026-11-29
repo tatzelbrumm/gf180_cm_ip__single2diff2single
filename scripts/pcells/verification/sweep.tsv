@@ -1,8 +1,12 @@
 pcell	w_um	l_um	template	status	gates	gate_w_x_l_nm	sab_strip_widths_nm	sab_same_as_template	bbox_um	cell
 esd_nmos	20	0.7	-	refused: gate length 0.7 um is below that of every template of esd_nmos
-esd_nmos	20	0.8	6T	ok	8	[(20000, 800)]	[280, 3780]	yes	65.06 x 39.58	esd_nmos_w20_l0p8_6T
-esd_nmos	20	1.15	6T	ok	8	[(20000, 1150)]	[280, 3780]	yes	67.86 x 39.58	esd_nmos_w20_l1p15_6T
-esd_nmos	20	2.0	6T	ok	8	[(20000, 2000)]	[280, 3780]	yes	74.66 x 39.58	esd_nmos_w20_l2_6T
+esd_nmos	20	0.8	6T	refused: outside the foundry's ESD transistor rules: HVNESD.6(b): total width 160 < 200
+esd_nmos	20	1.15	6T	refused: outside the foundry's ESD transistor rules: HVNESD.6(b): total width 160 < 200
+esd_nmos	20	2.0	6T	refused: outside the foundry's ESD transistor rules: HVNESD.6(b): total width 160 < 200
+esd_nmos	25	0.7	-	refused: gate length 0.7 um is below that of every template of esd_nmos
+esd_nmos	25	0.8	6T	ok	8	[(25000, 800)]	[280, 3780]	yes	65.06 x 44.58	esd_nmos_w25_l0p8_6T
+esd_nmos	25	1.15	6T	ok	8	[(25000, 1150)]	[280, 3780]	yes	67.86 x 44.58	esd_nmos_w25_l1p15_6T
+esd_nmos	25	2.0	6T	ok	8	[(25000, 2000)]	[280, 3780]	yes	74.66 x 44.58	esd_nmos_w25_l2_6T
 esd_nmos	30	0.7	-	refused: gate length 0.7 um is below that of every template of esd_nmos
 esd_nmos	30	0.8	6T	ok	8	[(30000, 800)]	[280, 3780]	yes	65.06 x 49.58	esd_nmos_w30_l0p8_6T
 esd_nmos	30	1.15	6T	ok	8	[(30000, 1150)]	[280, 3780]	yes	67.86 x 49.58	esd_nmos_w30_l1p15_6T
@@ -24,12 +28,15 @@ esd_nmos	60	0.8	6T	ok	8	[(60000, 800)]	[280, 3780]	yes	65.06 x 79.58	esd_nmos_w6
 esd_nmos	60	1.15	4T	ok	8	[(60000, 1150)]	[280, 3780]	yes	67.48 x 77.32	esd_nmos_w60_l1p15_4T
 esd_nmos	60	2.0	4T	ok	8	[(60000, 2000)]	[280, 3780]	yes	74.28 x 77.32	esd_nmos_w60_l2_4T
 esd_nmos	80	0.7	-	refused: gate length 0.7 um is below that of every template of esd_nmos
-esd_nmos	80	0.8	6T	ok	8	[(80000, 800)]	[280, 3780]	yes	65.06 x 99.58	esd_nmos_w80_l0p8_6T
-esd_nmos	80	1.15	4T	ok	8	[(80000, 1150)]	[280, 3780]	yes	67.48 x 97.32	esd_nmos_w80_l1p15_4T
-esd_nmos	80	2.0	4T	ok	8	[(80000, 2000)]	[280, 3780]	yes	74.28 x 97.32	esd_nmos_w80_l2_4T
-esd_pmos	20	0.7	4T	ok	12	[(20000, 700)]	[280, 2780]	yes	69.61 x 63.07	esd_pmos_w20_l0p7_4T
-esd_pmos	20	1.0	4T	ok	12	[(20000, 1000)]	[280, 2780]	yes	73.21 x 63.07	esd_pmos_w20_l1_4T
-esd_pmos	20	2.0	4T	ok	12	[(20000, 2000)]	[280, 2780]	yes	85.21 x 63.07	esd_pmos_w20_l2_4T
+esd_nmos	80	0.8	6T	refused: outside the foundry's ESD transistor rules: HVNESD.4(c): finger width 80 > 60
+esd_nmos	80	1.15	4T	refused: outside the foundry's ESD transistor rules: HVNESD.4(c): finger width 80 > 60
+esd_nmos	80	2.0	4T	refused: outside the foundry's ESD transistor rules: HVNESD.4(c): finger width 80 > 60
+esd_pmos	20	0.7	4T	refused: outside the foundry's ESD transistor rules: HVPESD.6(b): total width 240 < 300
+esd_pmos	20	1.0	4T	refused: outside the foundry's ESD transistor rules: HVPESD.6(b): total width 240 < 300
+esd_pmos	20	2.0	4T	refused: outside the foundry's ESD transistor rules: HVPESD.6(b): total width 240 < 300
+esd_pmos	25	0.7	4T	ok	12	[(25000, 700)]	[280, 2780]	yes	69.61 x 68.07	esd_pmos_w25_l0p7_4T
+esd_pmos	25	1.0	4T	ok	12	[(25000, 1000)]	[280, 2780]	yes	73.21 x 68.07	esd_pmos_w25_l1_4T
+esd_pmos	25	2.0	4T	ok	12	[(25000, 2000)]	[280, 2780]	yes	85.21 x 68.07	esd_pmos_w25_l2_4T
 esd_pmos	30	0.7	4T	ok	12	[(30000, 700)]	[280, 2780]	yes	69.61 x 73.07	esd_pmos_w30_l0p7_4T
 esd_pmos	30	1.0	4T	ok	12	[(30000, 1000)]	[280, 2780]	yes	73.21 x 73.07	esd_pmos_w30_l1_4T
 esd_pmos	30	2.0	4T	ok	12	[(30000, 2000)]	[280, 2780]	yes	85.21 x 73.07	esd_pmos_w30_l2_4T
@@ -42,6 +49,6 @@ esd_pmos	50	2.0	6T	ok	12	[(50000, 2000)]	[280, 2780]	yes	87.29 x 73.07	esd_pmos_
 esd_pmos	60	0.7	6T	ok	12	[(60000, 700)]	[280, 2780]	yes	71.69 x 83.07	esd_pmos_w60_l0p7_6T
 esd_pmos	60	1.0	6T	ok	12	[(60000, 1000)]	[280, 2780]	yes	75.29 x 83.07	esd_pmos_w60_l1_6T
 esd_pmos	60	2.0	6T	ok	12	[(60000, 2000)]	[280, 2780]	yes	87.29 x 83.07	esd_pmos_w60_l2_6T
-esd_pmos	80	0.7	6T	ok	12	[(80000, 700)]	[280, 2780]	yes	71.69 x 103.07	esd_pmos_w80_l0p7_6T
-esd_pmos	80	1.0	6T	ok	12	[(80000, 1000)]	[280, 2780]	yes	75.29 x 103.07	esd_pmos_w80_l1_6T
-esd_pmos	80	2.0	6T	ok	12	[(80000, 2000)]	[280, 2780]	yes	87.29 x 103.07	esd_pmos_w80_l2_6T
+esd_pmos	80	0.7	6T	refused: outside the foundry's ESD transistor rules: HVPESD.4(c): finger width 80 > 60; HVPESD.6(c)
+esd_pmos	80	1.0	6T	refused: outside the foundry's ESD transistor rules: HVPESD.4(c): finger width 80 > 60; HVPESD.6(c)
+esd_pmos	80	2.0	6T	refused: outside the foundry's ESD transistor rules: HVPESD.4(c): finger width 80 > 60; HVPESD.6(c)
