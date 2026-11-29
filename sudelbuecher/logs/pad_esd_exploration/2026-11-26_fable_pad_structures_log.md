@@ -392,6 +392,18 @@ subsequent ones". Standing instruction for this work: every subagent's log is ex
 - Subagent 4's chat log and report are exported like the others (`2026-11-26_fable_subagent_chatlogs_verify.out`: all
   four logs 0 missing, 0 reasoning windows). Main chat log rebuilt (fourth run).
 
+## 23. Chat log completed to the end of 2026-11-26; later part of the session not logged (2026-11-29)
+
+- Main chat log rebuilt (fifth run) from the transcript cut after the last record of 2026-11-26. Against the fourth
+  run: Christoph's question about IEEE Xplore and my answer are added at the end, and one tool line gained its output
+  line count; nothing else differs (`diff` of the two files). Check: 3 texts missing (the subagent reports, as
+  before), the one folder-path overlap as before (`2026-11-26_fable_chatlog_verify.out`).
+- The session continued on 2026-11-29. Christoph told me not to log it from his first message of that day on. So the
+  chat log ends with 2026-11-26, and this journal has no entries for that work either. (The second half is my
+  reading of his instruction; he may want journal entries after all.)
+- This branch had moved on the remote in the meantime (other sessions' files); fast-forwarded before committing,
+  nothing of theirs touched.
+
 ## Not checked (summary)
 
 No extraction or LVS of a pad cell. No ESD or clamp simulation. No layout dimensions of `comp018green_esd_cdm`, the

@@ -4136,7 +4136,7 @@ grep -c 'not found' $L/2026-11-26_fable_esd_whitepaper_quotes.out || true; wc -l
 
 Section rewritten and pushed. Last step: exporting the new subagent's log (per your standing instruction), the journal entry and the rebuilt main log.
 
-*[Export the fourth subagent's log and report, add journal, index and manifest entries, rebuild the main log, commit and push (in the cloud container).]*
+*[Export the fourth subagent's log and report, add journal, index and manifest entries, rebuild the main log, commit and push (in the cloud container; 16 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -4197,3 +4197,37 @@ git push origin sudel_buecher 2>&1 | tail -1; git status -sb | head -2
 ```
 
 </details>
+
+**User (sent at 18:07 while the assistant was working):**
+
+What's the problem with the IEEE host? Do I need to log in via a university library login?
+
+**IEEE: it is not a login problem, and a university login would not fix it from here.** The host is reachable now, but IEEE Xplore answers a plain automated request for an abstract page with an empty response (HTTP 202); it only serves the page to a real browser. Abstracts need no login in a browser; a library login is only for the full texts. I cannot do an interactive library sign-in from this container, and I did not disguise the request as a browser: one such attempt was refused by the session's permission check, and I left it there.
+
+The numbers we want (pulsed current limits of metal lines, oxide breakdown under nanosecond pulses) are in the full texts anyway, so what would work is:
+
+- **You fetch the papers** through your library and put the PDFs in the repository or the session; I read them and extract the numbers with page references. The ones located are:
+  - Banerjee, Amerasekera et al., IRPS 1996 and IEEE EDL 1997 (metal lines under ESD pulses)
+  - Voldman et al., IRPS 1998 (aluminium and copper interconnects)
+  - Ille et al., EOS/ESD 2007 (gate oxide under ESD pulses)
+  - the GlobalFoundries 180 nm high-voltage paper, IRPS 2015
+- **Or leave them as leads.** They would refine margins; they would not replace the missing silicon data for these pads.
+
+`www.jedec.org` also refuses plain requests (403), but that did not matter: the Industry Council hosts the two white papers itself.
+
+**What the other two hosts gave.** I read both Industry Council white papers and the ESD Association's testing page and rewrote section 15.4 of the report from them, with page references:
+
+- **Recommended targets:** 1 kV HBM and 250 V CDM. The datasheet's 2 kV / 500 V are the older customary values, and its 200 V machine-model figure refers to a test these bodies no longer require.
+- **Discharge currents:** HBM is 0.67 A per kV with 2–10 ns rise (about 1.3 A at 2 kV). CDM is a few amperes within about a nanosecond; 2–6 A is what the paper calls practical for designs.
+- **Resistor ranges for this pad architecture** (pad diodes, rail clamp, second stage):
+  - 100–5000 Ω in front of receivers. The foundry's 110 Ω is at the low end; the proof of concept's 200 Ω is inside.
+  - An optional 5–100 Ω between a driver and the pad. This is a third option for the output-pad question; at the pad's 10 mA DC rating it costs 0.05 V to 1 V of swing.
+- **Condition for the primary path:** low voltage drop from the pad along the rails to a nearby clamp. That is exactly what I could not confirm for the slot 16 pads, where the nearest 5 V ring clamp is three and four pad positions away.
+
+**Housekeeping, all pushed:**
+- The four hosts are in the environment.
+- The subagent-log rule is in `CLAUDE.md` of `sudel_buecher`.
+- The fourth subagent (the failed IEEE fetch) has its log and report filed like the others; all four subagent logs pass the check cleanly.
+- The main chat log is rebuilt, but that build predates your IEEE question. Its check now counts 3 texts missing, the three subagent reports that arrived mid-turn; the single folder-path overlap is unchanged.
+
+The KLayout decision is still open and nothing has been built for it.

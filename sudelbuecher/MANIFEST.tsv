@@ -77,3 +77,6 @@ sudelbuecher/logs/pad_esd_exploration/2026-11-26_fable_esd_whitepaper_quotes.out
 CLAUDE.md	2026-11-26T17:02:56Z	3956	rule on subagent chat logs added in session 01XU3KH8 on Christoph's instruction	-
 sudelbuecher/chatlog/2026-11-28_custom_pads_exploration.md	2026-11-28T01:10:18Z	14019	chatlog_tools/session_chatlog.sh of the harness fork (branch sudel_buecher) on this session's transcript; header Branches line and Turn 1 note edited by hand, verify_chatlog.py rerun: missing 0, reasoning windows found 0	674a270
 sudelbuecher/chatlog/2026-11-28_custom_pads_exploration.md.check.json	2026-11-28T01:10:06Z	4714	written by verify_chatlog.py (session_chatlog.sh): the user messages and visible replies it checked, no reasoning	-
+sudelbuecher/chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md	2026-11-29T08:06:56Z	271613	rebuilt 2026-11-29: chatlog/export_chatlog.py on the transcript of session 01XU3KH8 cut after the last record of 2026-11-26 (adds the IEEE question and answer; later part not logged on the user's instruction)	-
+sudelbuecher/logs/pad_esd_exploration/2026-11-26_fable_chatlog_verify.out	2026-11-29T08:07:27Z	846	rebuilt 2026-11-29: verify_chatlog.py on the rebuilt chat log against the same cut transcript	-
+sudelbuecher/logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md	2026-11-29T08:07:27Z	32794	work journal, entry 23 added	-
