@@ -51,5 +51,7 @@
   1262.0,
   400.0
  ],
- "circuit_reserve_area_um2": 218056.0
+ "circuit_reserve_area_um2": 218056.0,
+ "base": "../../tatzelbrumm/gf180mcu_ocd_chipalooza/gds/slot16_wrapper.gds",
+ "top_cell": "slot16_wrapper"
 }

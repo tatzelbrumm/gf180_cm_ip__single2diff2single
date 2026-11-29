@@ -26,19 +26,25 @@
    455.25,
    37.35
   ],
-  "NDMY_tiles": [
-   [
-    0.0,
-    0.0,
-    260.27500000000003,
-    37.35
+  "active_background": {
+   "layer_COMP": [
+    22,
+    0
    ],
-   [
-    280.32500000000005,
-    0.0,
-    455.25,
-    37.35
+   "layer_Pplus": [
+    31,
+    0
+   ],
+   "square_um": 1.1,
+   "pitch_um": 2.0,
+   "columns": 227,
+   "rows": 18,
+   "squares": 4086,
+   "density_inside_the_grid": 0.3025,
+   "first_square_um": [
+    1.075,
+    1.125
    ]
-  ]
+  }
  }
 }

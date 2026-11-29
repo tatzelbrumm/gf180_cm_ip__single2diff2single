@@ -9,7 +9,7 @@ Two separate pieces of floating metal art for slot 16 of the Chipalooza GF180 ha
 | `slot16_with_art.gds` | a copy of the harness' `slot16_wrapper.gds` with both pieces placed per `floorplan.json` | | 1274.27 x 412.71 |
 | **`../gds/slot_16.gds`** (top cell `slot_16`) | **the file the harness reads for slot 16**: the harness fork's dummy slot (pin stubs for the `custom_padframe` wrapper) with both pieces placed; made and checked by `make_slot16.sh` (`slot_16_verify_report.md`). How to use it in a harness build: `ART_NOTES.md`, "Getting the art into a harness build" | | 1274.27 x 412.71 |
 
-Both pieces are floating (no vias, no labels, no connection to anything). Each carries its own dummy-fill exclusion markers (NDMY 111/5, PMNDMY 152/5).
+Both pieces are floating (no vias, no labels, no connection to anything). Each keeps the dummy fill out of its box by itself: a PMNDMY marker (152/5) for metal and poly fill, and a regular active background (p+ squares on COMP 22/0 / Pplus 31/0) for the dummy COMP; no NDMY.
 Reasons, numbers and every assumption: `ART_LAYERS.md`, `ART_NOTES.md` (repository root). Verification: `verify_report.md`, `fill_test` rows in it.
 
 ## Re-run

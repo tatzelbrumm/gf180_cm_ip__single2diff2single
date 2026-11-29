@@ -146,3 +146,34 @@ def relief_cuts(reg, cut_um=0.4, max_w_um=30.0, tries=8):
             ncut += 1
         reg = (reg - cuts).merged()
     return reg, ncut
+
+
+# ---- active background: the art's own regular COMP pattern instead of an NDMY marker
+COMP_LAYER = (22, 0)      # COMP (active); drawn, not dummy (22/4): the fill generator only keeps away from drawn COMP
+PPLUS_LAYER = (31, 0)     # Pplus: COMP not covered by an implant is forbidden (DF.12); p+ in the p substrate = substrate taps without contacts
+DOT_UM = 1.1              # side of one active square
+PITCH_UM = 2.0            # pitch of the square grid: 1.1^2 / 2.0^2 = 30 % active density (the deck wants 25 % to 70 % over the chip, DCF.1b / DCF.1d)
+EDGE_UM = 1.0             # the grid stays this far inside the art box; the Pplus rectangle 0.4 um inside it (0.6 um around the outer squares)
+
+
+def active_background(cell, ly, w_um, h_um):
+    """A regular grid of small p+ active squares over the art box w x h (um, cell frame), on COMP and Pplus.
+
+    Why not NDMY: the deck limits an NDMY shape to 15000 um2 (DE.3) and merges NDMY shapes closer than 20 um (DE.4), so a larger art box needs two NDMY
+    tiles with a 20 um gap, and in that gap the fill generator sets its 5 um dummy COMP squares: an interruption right across the picture.
+    The fill generator (filler_generation/fill_comp.rb) keeps 3.5 um away from drawn COMP and treats COMP shapes closer than 20 um as one block, so
+    this grid keeps every dummy COMP square out of the box, without a gap.  It also does the dummy fill's job itself: 30 % active density, evenly.
+    Under the metal it is hidden; where the art is bare (white areas, the background of the box) it is an even dot pattern.
+    Poly2 and metal fill are kept out by PMNDMY as before.  Returns a dict for the statistics file."""
+    u = lambda v: int(round(v / DBU))
+    nx = int((w_um - 2 * EDGE_UM - DOT_UM) // PITCH_UM) + 1; ny = int((h_um - 2 * EDGE_UM - DOT_UM) // PITCH_UM) + 1
+    x0 = (w_um - ((nx - 1) * PITCH_UM + DOT_UM)) / 2; y0 = (h_um - ((ny - 1) * PITCH_UM + DOT_UM)) / 2
+    g5 = lambda v: int(round(u(v) / 5.0)) * 5                                   # the deck's 5 nm grid
+    lc = ly.layer(*COMP_LAYER); sh = cell.shapes(lc)
+    for j in range(ny):
+        for i in range(nx):
+            x = g5(x0) + i * u(PITCH_UM); y = g5(y0) + j * u(PITCH_UM)
+            sh.insert(db.Box(x, y, x + u(DOT_UM), y + u(DOT_UM)))
+    cell.shapes(ly.layer(*PPLUS_LAYER)).insert(db.Box(u(0.4), u(0.4), g5(w_um - 0.4), g5(h_um - 0.4)))
+    return {"layer_COMP": list(COMP_LAYER), "layer_Pplus": list(PPLUS_LAYER), "square_um": DOT_UM, "pitch_um": PITCH_UM, "columns": nx, "rows": ny,
+            "squares": nx * ny, "density_inside_the_grid": round(DOT_UM ** 2 / PITCH_UM ** 2, 4), "first_square_um": [g5(x0) * DBU, g5(y0) * DBU]}

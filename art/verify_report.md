@@ -1,13 +1,13 @@
 # Verification report (verify_slot16.py)
 
-## XOR: merged with the art cells deleted vs the original slot16_wrapper.gds
+## XOR: slot16_with_art.gds with the art cells deleted vs slot16_wrapper.gds (top cell slot16_wrapper)
 
-XOR polygons over 12 layer/datatypes: **0**
+XOR polygons over 13 layer/datatypes: **0**
 
 ## DRC (PDK run_drc.py --variant=D, density and antenna on)
 
-- original wrapper: ['DCF.1b', 'M1.4', 'M2.4', 'M3.4', 'M4.4', 'M5.4', 'MT.3', 'PL.8']
-- merged: ['DCF.1b', 'M1.4', 'M2.4', 'M3.4', 'M4.4', 'M5.4', 'MT.3', 'PL.8']
+- without the art: ['DCF.1b', 'M1.4', 'M2.4', 'M3.4', 'M4.4', 'M5.4', 'MT.3', 'PL.8']
+- with the art: ['DCF.1b', 'M1.4', 'M2.4', 'M3.4', 'M4.4', 'M5.4', 'MT.3', 'PL.8']
 - **rules newly violated because of the art: []**
 - marker count changes (original, merged): {}
 
@@ -17,8 +17,8 @@ XOR polygons over 12 layer/datatypes: **0**
 
 | art | COMP | Poly2 | Metal1 | Metal2 | Metal3 | Metal4 | Metal5 |
 |---|---|---|---|---|---|---|---|
-| aloisius | 19 (440.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) |
-| papst_text | 6 (119.8 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) |
+| aloisius | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) |
+| papst_text | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) |
 
 ### control_no_markers
 

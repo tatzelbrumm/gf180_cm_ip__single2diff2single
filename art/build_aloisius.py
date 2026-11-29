@@ -35,24 +35,12 @@ KERNEL = {L: {"open": (9, 1), "close": (9, 1)} for L in ("Poly2", "Metal1", "Met
 KERNEL["Metal5"] = {"open": (11, 1), "close": (13, 1), "close_wide": (15, 1)}
 SLOT_WRAPPER = os.environ.get("SLOT16_WRAPPER", "/home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/gds/slot16_wrapper.gds")
 CELL = "aloisius_art"
-NDMY_TILE_MAX = 14500.0       # um2 (DE.3 allows 15000 um2 per NDMY shape)
-NDMY_GAP = 20.05              # um (DE.4: NDMY shapes closer than 20 um are merged)
 
 
 def slot_height_um():
     ly = db.Layout(); ly.read(SLOT_WRAPPER)
     top = ly.top_cells()[0]
     return top.bbox().height() * ly.dbu
-
-
-def ndmy_tiles(w, h, gap_y):
-    """NDMY boxes (um, cell frame) covering the art box w x h with at most NDMY_TILE_MAX each; one gap of NDMY_GAP um centred at gap_y."""
-    if w * h <= NDMY_TILE_MAX:
-        return [(0.0, 0.0, w, h)]
-    g0 = min(max(gap_y - NDMY_GAP / 2, 0.0), h - NDMY_GAP); g1 = g0 + NDMY_GAP
-    t = [(0.0, 0.0, w, g0), (0.0, g1, w, h)]
-    assert all((b[2] - b[0]) * (b[3] - b[1]) <= NDMY_TILE_MAX for b in t), "tiles too big: gap position gives an oversize NDMY"
-    return t
 
 
 def grid_masks(height_um):
@@ -133,20 +121,11 @@ def main():
                               "vertices": sum(p.num_points() for p in reg.each()), "area_um2": reg.area() * 1e-6, "relief_cuts": cuts,
                               "kernel_cells": {k: list(v) for k, v in kern.items() if k != "close_wide"}, "wider_than_10um": bool(wide), "closed_loops": int(loops),
                               "repair_marker_counts": log, "iou_with_source_mask": (reg & raster).area() / max(1, (reg | raster).area())}
-    # dummy-fill exclusion markers (ART_NOTES.md): PMNDMY over the art box, NDMY tiles with their gap where the art has least ink
-    anym = np.zeros((H, W), bool)
-    for m in masks.values():
-        anym |= m
-    row_ink = anym.sum(1)
-    mid = np.arange(H); band = (mid > 0.35 * H) & (mid < 0.65 * H)
-    k = int(NDMY_GAP / A.G)
-    gap_row = mid[band][np.argmin(np.convolve(row_ink, np.ones(k) / k, "same")[band])]
-    tiles = ndmy_tiles(art_w, art_h, art_h - gap_row * A.G)
+    # No dummy fill in the art box (ART_NOTES.md): PMNDMY keeps Poly2 and metal fill out; the art's own regular active pattern keeps the dummy COMP out
+    # (an NDMY marker of this size would have to be split, with a 20 um gap across the picture).
     mk = R.marker_layers()
     cell.shapes(ly.layer(*mk["PMNDMY"])).insert(db.Box(0, 0, int(round(art_w / A.DBU)), int(round(art_h / A.DBU))))
-    for t in tiles:
-        cell.shapes(ly.layer(*mk["NDMY"])).insert(db.Box(*[int(round(v / A.DBU)) for v in t]))
-    stats["markers"] = {"PMNDMY": [0, 0, art_w, art_h], "NDMY_tiles": [list(t) for t in tiles]}
+    stats["markers"] = {"PMNDMY": [0, 0, art_w, art_h], "active_background": A.active_background(cell, ly, art_w, art_h)}
     opt = db.SaveLayoutOptions(); opt.format = "GDS2"; opt.gds2_max_vertex_count = 4000
     ly.write(os.path.join(a.out, "aloisius_art.gds"), opt)
     for L, v in stats["layers"].items():

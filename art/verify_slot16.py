@@ -5,7 +5,7 @@ usage: verify_slot16.py [--skip-runs] [--work DIR]
  - XOR: merged GDS with the art cells deleted vs the original slot16_wrapper.gds, every layer/datatype, flattened.
  - DRC: PDK run_drc.py --variant=D (5 metals, 11K top metal) with density and antenna on, original and merged; rule sets and marker counts compared.
  - Fill: the harness' fill (gf180mcuD/libs.tech/klayout/tech/drc/filler_generation/fill_all.rb) on the merged GDS, and on a control copy whose art cells have their
-   dummy-exclusion markers (NDMY 111/5, PMNDMY 152/5) removed; dummy shapes (datatype 4 of COMP, Poly2, Metal1-5) inside each art box are counted.
+   the PMNDMY marker (152/5) and the active background (COMP 22/0, Pplus 31/0) removed; dummy shapes (datatype 4 of COMP, Poly2, Metal1-5) inside each art box are counted.
 Writes verify_report.md / verify_report.json.  LVS: the wrapper has no netlist and the art is floating, so none is run.
 """
 import argparse, json, os, subprocess, sys, shutil, glob, collections
@@ -95,7 +95,7 @@ def control_copy():
     ly = db.Layout(); ly.read(MERGED)
     for p in fp["pieces"]:
         c = ly.cell(p["cell"])
-        for (l, d) in ((111, 5), (152, 5)):
+        for (l, d) in ((111, 5), (152, 5), (22, 0), (31, 0)):      # markers and the active background: what the fill does without any protection
             li = ly.find_layer(l, d)
             if li is not None:
                 c.shapes(li).clear()

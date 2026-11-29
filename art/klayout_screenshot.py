@@ -3,8 +3,8 @@
 usage: klayout_screenshot.py file.gds out.png [x0 y0 x1 y1 (um)] [--width W]"""
 import sys
 import klayout.db as db, klayout.lay as lay
-COL = {(34, 0): 0x6b4a2b, (36, 0): 0xe8d8be, (42, 0): 0xd84a2a, (46, 0): 0xf8d619, (81, 0): 0x101010, (30, 0): 0x7a3db8}
-NAME = {(34, 0): "Metal1 34/0", (36, 0): "Metal2 36/0", (42, 0): "Metal3 42/0", (46, 0): "Metal4 46/0", (81, 0): "Metal5 81/0", (30, 0): "Poly2 30/0",
+COL = {(22, 0): 0xcfd6dc, (34, 0): 0x6b4a2b, (36, 0): 0xe8d8be, (42, 0): 0xd84a2a, (46, 0): 0xf8d619, (81, 0): 0x101010, (30, 0): 0x7a3db8}
+NAME = {(22, 0): "COMP 22/0 (active background)", (34, 0): "Metal1 34/0", (36, 0): "Metal2 36/0", (42, 0): "Metal3 42/0", (46, 0): "Metal4 46/0", (81, 0): "Metal5 81/0", (30, 0): "Poly2 30/0",
         (111, 5): "NDMY 111/5", (152, 5): "PMNDMY 152/5"}
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 width = int(sys.argv[sys.argv.index("--width") + 1]) if "--width" in sys.argv else 1600

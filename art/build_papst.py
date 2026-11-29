@@ -56,27 +56,15 @@ def main():
     w_um, h_um = W * A.G, H * A.G
     ln = R.layer_numbers(); ly = db.Layout(); ly.dbu = A.DBU; cell = ly.create_cell(CELL)
     cell.shapes(ly.layer(*ln[R.NAME_OF[a.layer]])).insert(reg)
-    # dummy-fill exclusion: PMNDMY over the text box, NDMY tiles (a gap of 20.5 um at a word space)
+    # no dummy fill in the text box: PMNDMY (Poly2 and metal fill) and the regular active background (dummy COMP), as for the Aloisius piece
     mk = R.marker_layers()
     cell.shapes(ly.layer(*mk["PMNDMY"])).insert(db.Box(0, 0, int(round(w_um / A.DBU)), int(round(h_um / A.DBU))))
-    col_ink = m.sum(0)
-    gap_cols = int(B.NDMY_GAP / A.G)
-    if w_um * h_um > B.NDMY_TILE_MAX:
-        lo, hi = int(0.35 * W), int(0.65 * W)
-        sm = np.convolve(col_ink, np.ones(gap_cols) / gap_cols, "same")
-        gx = (lo + int(np.argmin(sm[lo:hi]))) * A.G
-        g0 = min(max(gx - B.NDMY_GAP / 2, 0), w_um - B.NDMY_GAP); g1 = g0 + B.NDMY_GAP
-        tiles = [(0.0, 0.0, g0, h_um), (g1, 0.0, w_um, h_um)]
-        assert all((t[2] - t[0]) * (t[3] - t[1]) <= B.NDMY_TILE_MAX for t in tiles), tiles
-    else:
-        tiles = [(0.0, 0.0, w_um, h_um)]
-    for t in tiles:
-        cell.shapes(ly.layer(*mk["NDMY"])).insert(db.Box(*[int(round(v / A.DBU)) for v in t]))
+    background = A.active_background(cell, ly, w_um, h_um)
     opt = db.SaveLayoutOptions(); opt.format = "GDS2"; opt.gds2_max_vertex_count = 4000
     ly.write(os.path.join(a.out, "papst_text.gds"), opt)
     st = {"text": a.text, "layer": a.layer, "gds": list(ln[R.NAME_OF[a.layer]]), "cap_height_um": a.cap_um, "size_um": [w_um, h_um], "polygons": reg.count(),
           "vertices": sum(p.num_points() for p in reg.each()), "area_um2": reg.area() * 1e-6, "relief_cuts": cuts, "repair_marker_counts": log + log2,
-          "markers": {"PMNDMY": [0, 0, w_um, h_um], "NDMY_tiles": [list(t) for t in tiles]}}
+          "markers": {"PMNDMY": [0, 0, w_um, h_um], "active_background": background}}
     json.dump(st, open(os.path.join(a.out, "papst_stats.json"), "w"), indent=1)
     print(json.dumps({k: st[k] for k in ("size_um", "polygons", "vertices", "area_um2", "relief_cuts")}))
     Image.fromarray((m * 255).astype(np.uint8)).save(os.path.join(a.out, "papst_preview.png"))
