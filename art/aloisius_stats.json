@@ -5,7 +5,7 @@
   137.20000000000002,
   206.4
  ],
- "ink_box_px": [
+ "box_px": [
   69,
   32,
   1527,
@@ -17,154 +17,228 @@
     34,
     0
    ],
-   "colours": [
-    "black"
+   "tinctures": [
+    "brown",
+    "blue",
+    "grey"
    ],
-   "polygons": 83,
-   "vertices": 53944,
-   "area_um2": 2806.895,
+   "polygons": 5,
+   "vertices": 12018,
+   "area_um2": 3170.3374999999996,
    "relief_cuts": 0,
+   "kernel_cells": {
+    "open": [
+     9,
+     1
+    ],
+    "close": [
+     9,
+     1
+    ]
+   },
+   "wider_than_10um": true,
+   "closed_loops": 3,
    "repair_marker_counts": [
-    107,
+    19,
+    15,
     18,
+    23,
+    19,
+    14,
+    12,
     24,
+    17,
+    16,
+    17,
+    19,
+    23,
+    24,
+    19,
+    9,
+    11,
+    13,
+    5,
+    5,
+    8,
+    5,
+    6,
+    4,
+    4,
+    4,
+    9,
     0,
     0
    ],
-   "iou_with_source_mask": 0.9312924825223023
+   "iou_with_source_mask": 0.991615770853113
   },
   "Metal2": {
    "gds": [
     36,
     0
    ],
-   "colours": [
-    "brown",
-    "grey"
+   "tinctures": [
+    "skin"
    ],
-   "polygons": 26,
-   "vertices": 12322,
-   "area_um2": 2263.4825,
+   "polygons": 5,
+   "vertices": 4004,
+   "area_um2": 1468.0625,
    "relief_cuts": 0,
+   "kernel_cells": {
+    "open": [
+     9,
+     1
+    ],
+    "close": [
+     9,
+     1
+    ]
+   },
+   "wider_than_10um": true,
+   "closed_loops": 0,
    "repair_marker_counts": [
-    75,
-    28,
-    25,
-    11,
-    9,
-    4,
-    6,
-    4,
-    4,
     0,
     0
    ],
-   "iou_with_source_mask": 0.9852424269186612
+   "iou_with_source_mask": 0.9977260551223287
   },
   "Metal3": {
    "gds": [
     42,
     0
    ],
-   "colours": [
-    "yellow",
-    "blue"
+   "tinctures": [
+    "orange",
+    "red"
    ],
-   "polygons": 20,
-   "vertices": 7956,
-   "area_um2": 635.9075,
+   "polygons": 4,
+   "vertices": 1560,
+   "area_um2": 1192.4199999999998,
    "relief_cuts": 0,
+   "kernel_cells": {
+    "open": [
+     9,
+     1
+    ],
+    "close": [
+     9,
+     1
+    ]
+   },
+   "wider_than_10um": true,
+   "closed_loops": 0,
    "repair_marker_counts": [
-    33,
-    56,
-    30,
-    13,
-    12,
-    13,
-    10,
-    5,
-    4,
     0,
     0
    ],
-   "iou_with_source_mask": 0.9616336633663366
+   "iou_with_source_mask": 0.9985269496962751
   },
   "Metal4": {
    "gds": [
     46,
     0
    ],
-   "colours": [
-    "orange"
+   "tinctures": [
+    "yellow"
    ],
-   "polygons": 5,
-   "vertices": 1160,
-   "area_um2": 274.84,
+   "polygons": 10,
+   "vertices": 2694,
+   "area_um2": 615.81,
    "relief_cuts": 0,
+   "kernel_cells": {
+    "open": [
+     9,
+     1
+    ],
+    "close": [
+     9,
+     1
+    ]
+   },
+   "wider_than_10um": true,
+   "closed_loops": 2,
    "repair_marker_counts": [
     0,
     0
    ],
-   "iou_with_source_mask": 0.9877321256434041
+   "iou_with_source_mask": 0.9947319793169404
   },
   "Metal5": {
    "gds": [
     81,
     0
    ],
-   "colours": [
-    "skin",
-    "red"
+   "tinctures": [
+    "sable"
    ],
-   "polygons": 25,
-   "vertices": 7172,
-   "area_um2": 1370.4575,
+   "polygons": 66,
+   "vertices": 56854,
+   "area_um2": 3116.8075,
    "relief_cuts": 0,
+   "kernel_cells": {
+    "open": [
+     11,
+     1
+    ],
+    "close": [
+     13,
+     1
+    ]
+   },
+   "wider_than_10um": false,
+   "closed_loops": 54,
    "repair_marker_counts": [
-    17,
-    5,
-    4,
-    5,
+    16,
+    33,
+    6,
+    7,
     3,
-    1,
+    2,
     0,
     0
    ],
-   "iou_with_source_mask": 0.9234237027256712
+   "iou_with_source_mask": 0.9563352509827157
   }
  },
- "classes": {
-  "black": {
-   "area_um2_source": 2623.2986521506527,
-   "layer": "Metal1"
-  },
+ "tinctures": {
   "brown": {
-   "area_um2_source": 2122.7579514343297,
-   "layer": "Metal2"
-  },
-  "red": {
-   "area_um2_source": 478.18367060348714,
-   "layer": "Metal5"
-  },
-  "yellow": {
-   "area_um2_source": 435.1165044772167,
-   "layer": "Metal3"
-  },
-  "orange": {
-   "area_um2_source": 271.3833556270948,
-   "layer": "Metal4"
-  },
-  "skin": {
-   "area_um2_source": 787.357047823288,
-   "layer": "Metal5"
+   "layer": "Metal1",
+   "what": "bear proper",
+   "area_um2_source": 2647.2600000000007
   },
   "blue": {
-   "area_um2_source": 177.04996995495554,
-   "layer": "Metal3"
+   "layer": "Metal1",
+   "what": "wings (azure outline)",
+   "area_um2_source": 369.7325000000001
   },
   "grey": {
-   "area_um2_source": 109.19084964415441,
-   "layer": "Metal2"
+   "layer": "Metal1",
+   "what": "scroll undersides",
+   "area_um2_source": 137.25500000000002
+  },
+  "skin": {
+   "layer": "Metal2",
+   "what": "carnation",
+   "area_um2_source": 1468.4200000000003
+  },
+  "orange": {
+   "layer": "Metal3",
+   "what": "gules (cap)",
+   "area_um2_source": 429.9625000000001
+  },
+  "red": {
+   "layer": "Metal3",
+   "what": "gules (pack, tongue)",
+   "area_um2_source": 762.0650000000002
+  },
+  "yellow": {
+   "layer": "Metal4",
+   "what": "or",
+   "area_um2_source": 614.8000000000001
+  },
+  "sable": {
+   "layer": "Metal5",
+   "what": "sable",
+   "area_um2_source": 3024.6375000000007
   }
  },
  "markers": {

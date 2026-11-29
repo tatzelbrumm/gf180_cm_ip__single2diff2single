@@ -22,13 +22,13 @@ cr = np.clip((yy / PX / A.G).astype(int), 0, H - 1); cc = np.clip((xx / PX / A.G
 
 
 def raster(L):
+    """Layer L of the GDS as a pixel mask.  Polygons are split into trapezoids first: filling hulls and clearing holes would wipe out polygons that lie
+    inside the hole of another one (letters inside an outline)."""
     li = ly.find_layer(*ln[R.NAME_OF[L]]); m = np.zeros((Hp, Wp), np.uint8)
     if li is None:
         return m
-    for p in db.Region(cell.begin_shapes_rec(li)).each():
-        hull = np.array([[q.x * ly.dbu * PX, Hp - q.y * ly.dbu * PX] for q in p.each_point_hull()], np.int32); cv2.fillPoly(m, [hull], 255)
-        for h in range(p.holes()):
-            hp = np.array([[q.x * ly.dbu * PX, Hp - q.y * ly.dbu * PX] for q in p.each_point_hole(h)], np.int32); cv2.fillPoly(m, [hp], 0)
+    for p in db.Region(cell.begin_shapes_rec(li)).decompose_trapezoids_to_region().each():
+        cv2.fillPoly(m, [np.array([[q.x * ly.dbu * PX, Hp - q.y * ly.dbu * PX] for q in p.each_point_hull()], np.int32)], 255)
     return m
 
 

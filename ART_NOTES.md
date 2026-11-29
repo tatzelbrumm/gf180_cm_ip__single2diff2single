@@ -8,7 +8,7 @@ Two separate pieces of floating metal art, placed in a copy of the harness' `slo
 
 | piece | what | layers | size (um) | position of the lower-left corner |
 |---|---|---|---|---|
-| `aloisius_art` | the QSL card with **a winged Aloisius** (the wings from your JPG), the cap label "ALOISIUS" as an arched band inside the cap, the motto "O TEMPORA!  O MORES!" set along the curve of the scroll | Metal1-Metal5 | **137.2 x 206.4 = half the slot height (412.71 / 2 = 206.355 um)** | (70.0, 103.2) |
+| `aloisius_art` | the QSL card with **a winged Aloisius**, redrawn in ligne claire: cap label "ALOISIUS" as an arched band inside the cap, HB on the mug, the motto "O TEMPORA!  O MORES!" set along the curve of the scroll | Metal1-Metal5, in the picture's own depth order (`ART_LAYERS.md`) | **137.2 x 206.4 = half the slot height (412.71 / 2 = 206.355 um)** | (70.0, 103.2) |
 | `papst_text` | "WIR SIND PAPST", cap height 36 um, strokes about 7 um | Metal5 only (the 1.1 um top metal) | 455.25 x 37.35 | (232.0, 187.7) |
 
 Verified (details below): **XOR with the art cells removed against the untouched wrapper: 0 polygons. DRC (PDK deck, variant D, density and antenna on): no rule newly violated by the art.**
@@ -19,9 +19,13 @@ No LVS (the wrapper has no netlist, the art is floating).
 
 - **Do you lack other files with parts of the SVG picture?** No. `QSL.svg` contains everything it shows: the wing-less Aloisius and the "Luhja, sag i!" lettering as embedded base64 PNGs (197 x 274 and 242 x 55 pixels), the bear, the sign and the scroll as vector paths,
   and four live text objects. What I used besides it: your JPG with the wings (266 x 375 px; it matches the embedded figure at 3.6x with correlation 0.976, so the wings land exactly). Not needed: `Tatzelbrumm.svg`, `AloisiusInTerra.xcf`, `QSLback.svg`.
-  Nice to have: a larger scan of `Luhja.jpg`; the wings (the only part taken from the JPG) are the thinnest, roughest detail. The fonts "Bitstream Vera Serif Bold" (sign, motto) and sans-serif ("DM 6 ET") are not on this machine; the renderer substitutes a similar serif / sans face; the motto and the label are set in DejaVu Serif Bold / DejaVu Sans Bold, the descendants of the Bitstream Vera faces.
+  Nice to have: a larger scan of the "Luhja, sag i!" lettering (242 x 55 px), the only part that is still traced from a bitmap.
+  Not reachable from this container (network policy or the site itself): hofbraeuhaus-shop.de (403), duerager.at, the ARD Mediathek, eBay / Wikimedia pictures of Aloisius figurines. The HB emblem and the wings
+  are therefore drawn from the card, the JPG and what I know of the figure, not from those references; a photo attached to the chat would let me redraw them.
 - **How many metals with good enough resolution does gf180mcuD have?** Five (Metal1-Metal5; Metal5 is the 1.1 um top metal), minimum widths 0.23 (Metal1), 0.28 (Metal2-4), 0.44 (Metal5, the MetalTop rules apply to it).
-- **Do you need poly? How many poly do we have?** No. One poly (Poly2, 30/0; 0.18 / 0.24 um). Eight colours fit on five metals because the colours that share a layer never touch (`ART_LAYERS.md`).
+- **Do you need poly? How many poly do we have?** No. One poly (Poly2, 30/0; 0.18 / 0.24 um). Five metals carry the picture's five depths (`ART_LAYERS.md`).
+- **Closed metal loops (shorted turns):** counted (Metal5 has 54, every closed outline and letter counter is one) and left closed; reasons and the one case where I would cut them: `ART_LAYERS.md`, last section.
+- **Larger than half height?** Not needed. The resolution problem was not the size but the method (below); at half height ALOISIUS (letters 3.2 um high), HB and the motto (cap height 5.7 um) are open and readable on Metal5.
 
 ## Placement and room for the circuit
 
@@ -36,44 +40,67 @@ No LVS (the wrapper has no netlist, the art is floating).
 
 ## The artwork
 
-- **Winged Aloisius:** the embedded wing-less figure stays; the wings are cut from the JPG (blue pixels in two boxes) and drawn behind it; the JPG's cloud, drop shadow and caption are not used (he stands on the bear). White is paper (not drawn), so the white shirt, the beer foam and the wing highlights are empty.
-- **Motto on the scroll:** the two straight text lines of the SVG are removed. The centre line of the scroll is measured from its outline (a sixth-degree polynomial fit of the middle of its interior), and every letter of "O TEMPORA!   O MORES!" is placed on it, rotated to the local tangent, in DejaVu Serif Bold, 53 px cap height on a 150 px band.
-- **Label "ALOISIUS":** an arched yellow band whose lower edge is the top edge of the black brim (measured per column in the JPG, second-degree fit: peak at x = 124, about 6 JPG pixels lower at the ends), inside the red cap (an automatic check found 0 band pixels on paper), letters one by one along its centre line,
-  bold, condensed 0.84, with extra stroke and tracking, 80 % of the band length so that both ends keep a yellow margin. Earlier versions are in the history: a straight band (rejected), too much curvature (rejected), band beyond the cap (rejected), letters too close or too thin so that the width rules merged or removed them, and a last "S" filled in by the yellow band (fixed by the margin).
-- **Colours to layers:** `ART_LAYERS.md`. Shape fidelity (intersection over union with the source colour mask): Metal1 0.931, Metal2 0.985, Metal3 0.962, Metal4 0.988, Metal5 0.923.
+- **Layers = the picture's own layers** (your correction: "the layer assignment does not follow the assignment of layers in the picture"): bear, wings and scroll curls at the back (Metal1), skin (Metal2), red (Metal3),
+  gold (Metal4), all black line work on top (Metal5). What lies on something leaves that solid underneath, so backgrounds are contiguous and lettering sits above its background. `ART_LAYERS.md` has the table and the reasons.
+  `art/semantic.py` derives this from the card: regions per tincture, white objects enclosed by line work, "X sits on Y" (label band on cap, lettering on pack), closed outline bands generated from the regions.
+- **Aloisius is redrawn, not traced** (`art/aloisius_vector.py`; "take cartoon semantics into account, not just 1:1 rendering of a bitmap with bad resolution", "think Hergé ... ligne claire"): closed shapes drawn back to front,
+  one line weight of 0.75 um, flat areas, no hatching. Face, ear, arms, hands, legs: skin; nightshirt, foam: white with an outline; hair fringe, moustache, mouth, pupils, three buttons: spot blacks; nose, cheeks, lip, chin,
+  collar, folds, fingers: lines. The stubbly half-moon cheeks of the source are single curved lines. Proportions are the source's (coordinates read off the registered JPG, scale 3.600, correlation 0.976).
+- **Face:** one solid Metal2 plate; eyes, nose, moustache, mouth, hair and cap lie on it. The whites of the eyes therefore show the plate, not bare oxide.
+- **Wings:** solid shapes on Metal1 without outline; the feathers are slots 0.66 um wide (reverse lines), open at the trailing edge, running towards the wing root, so each wing stays one piece.
+- **Label "ALOISIUS":** an arched yellow band (Metal4) whose lower edge is the top edge of the black brim (measured per column in the JPG, second-degree fit), inside the red cap (automatic check: 0 band pixels on paper),
+  letters on Metal5 in a single-stroke alphabet, strokes exactly 0.66 um, gaps at least 0.85 um, each letter rotated to the arch. Earlier versions in the history: straight band, too much curvature, band beyond the cap (all rejected).
+- **HB on the mug:** "HB" between two arcs as in the cartoon (single-stroke letters 3.6 um high). Not the real Hofbräu emblem with its crown: the shop site could not be read.
+- **Motto on the scroll:** the two straight text lines of the SVG are removed; every letter of "O TEMPORA!  O MORES!" is placed on the centre line of the scroll (sixth-degree fit of the middle of its interior), rotated to the
+  local tangent. Face: DejaVu Serif Book instead of the card's bold (which closes up at this size), 30 % taller, E without the serif tips on its arms, M 22 % wider. Cap height 61 px = 5.7 um.
+- **Bear, pack, scroll, call sign:** from the SVG's vectors as before; their outlines are generated as closed bands. "Luhja, sag i!" is the embedded 242-pixel bitmap, traced.
 
-## Geometry (as in the IHP art project of this author)
+## Geometry: what changed against the IHP art project
 
-Source image resampled to a 0.05 um grid at the scale that makes the ink box 206.4 um tall (0.0941 um per source pixel); per layer a width floor along the strokes, closing and opening with a chamfered-square kernel (0.45 um body, 0.35 flat; Metal5 0.75 um body), 0 / 90 degree staircases on the 50 nm grid,
-a repair loop with the deck's own Euclidean width and space checks (rule + 0.01 um), and a relief-cut routine for MSLOT.1 (metal wider than 30 um in both directions; none needed: 0 cuts). A first pass with 45-degree outlines was not repeated here: it was rejected in the IHP project because two convex 45-degree turns over a short edge are reported as narrow width.
+Source image resampled to a 0.05 um grid at the scale that makes the ink box 206.4 um tall (0.0941 um per source pixel); 0 / 90 degree staircases on the 50 nm grid; a final repair loop with the deck's own Euclidean
+width and space checks (rule + 0.01 um); relief cuts for MSLOT.1 (none needed: 0 cuts). Three things had to change before small lettering survived the 0.44 / 0.46 um top metal (`art/artlib.py`):
 
-| layer | colours | polygons | vertices | area (um2) |
-|---|---|---|---|---|
-| Metal1 | black | 83 | 53,944 | 2,807 |
-| Metal2 | brown, grey | 26 | 12,322 | 2,263 |
-| Metal3 | yellow, blue | 20 | 7,956 | 636 |
-| Metal4 | orange | 5 | 1,160 | 275 |
-| Metal5 | skin, red | 25 | 7,172 | 1,370 |
-| Metal5 (text) | "WIR SIND PAPST" | 12 | 12,944 | 7,896 |
+1. **Strokes drawn at their true width.** An anti-aliased OpenCV line of thickness 7 comes out about 10 px wide after thresholding; letters drawn that way had 0.66 um gaps instead of 0.94 um. Strokes are now drawn 8x
+   oversampled without anti-aliasing, and the line work of everything this project draws itself (figure, label, HB, motto) is passed to the build as exact masks instead of being re-read from the colour picture.
+2. **Width floor only where needed.** Stamping the kernel on every skeleton pixel of a stroke that is "about" wide enough fattened every letter. Now the kernel is stamped only where it does not fit into the stroke.
+3. **Spacing without welding** (`conform_lines`). A square closing kernel must be larger than the minimum space (its flat has to reach the rule) and reaches 1.4 times further along the diagonals: it bridged perfectly legal gaps
+   between slanted strokes with thin slivers, which are width errors, and the repair then welded the letters into blobs. Now: runs of free cells up to the minimum space are filled along rows and columns (this also fills the
+   one-cell pits of rasterised curves, which the deck reports as notches); the square closing is applied only around places that are too narrow in the Euclidean sense. Legal gaps keep their drawn shape.
+   Markers left for the repair loop on Metal5 dropped from several hundred to 16 (at a handful of places: quote marks, the exclamation mark, blackletter corners).
+
+Tried and dropped on the way: cutting too-narrow gaps open instead of filling them (the cuts create notches of their own; cut and width floor chase each other), octagonal kernels (thousands of staircase markers),
+Petra Sancta hatching for the tinctures (you: "hatching is not a good idea for GDS art").
+A bug worth remembering: my first raster previews filled polygon hulls and then cleared holes, which wipes out polygons lying inside the hole of another one (letters inside an outline); previews now decompose into trapezoids first.
+
+| layer | tinctures | polygons | vertices | area (um2) | closed loops | IoU with the drawn mask |
+|---|---|---|---|---|---|---|
+| Metal1 | brown, blue, grey | 5 | 12,018 | 3,170 | 3 | 0.992 |
+| Metal2 | skin | 5 | 4,004 | 1,468 | 0 | 0.998 |
+| Metal3 | orange, red | 4 | 1,560 | 1,192 | 0 | 0.999 |
+| Metal4 | yellow | 10 | 2,694 | 616 | 2 | 0.995 |
+| Metal5 | sable | 66 | 56,854 | 3,117 | 54 | 0.956 |
+| Metal5 (text) | "WIR SIND PAPST" | 12 | 12,188 | 7,989 | | |
 
 (The GDS writer splits polygons above 4000 vertices; the reader may count more pieces.)
+Pictures: `art/aloisius_klayout.png` (KLayout's own rendering), `art/aloisius_side_by_side.png` (composed card next to the GDS), `art/aloisius_layers.png` (the five metals one by one), `art/slot16_overview.png`.
 
 ## Verification (`art/verify_report.md`, `art/verify_slot16.py`)
 
 - **XOR:** merged GDS with both art cells deleted vs `slot16_wrapper.gds`, all 12 layer/datatypes: 0 polygons.
 - **DRC:** PDK `run_drc.py --variant=D` (5LM, 11K top metal, MiM B) with density and antenna, on the untouched wrapper and on the merged file: both violate exactly `DCF.1b, M1.4, M2.4, M3.4, M4.4, M5.4, MT.3, PL.8`, the chip-level minimum densities of a bare slot (the harness fill meets them); **no rule is newly violated, no marker count changes.**
-  The first merged run did violate `MT.1` (492 markers) and `MT.2a` (228): in the 5LM stack Metal5 is the top metal, so its MetalTop rules (0.44 / 0.46 / 0.6 um, area 0.5625) apply, not the generic Metal5 table (0.28 / 0.28). `gf180_rules.py` now reads that; Metal5 was rebuilt.
+  (History: the very first merged run violated `MT.1` and `MT.2a`: in the 5LM stack Metal5 is the top metal, so its MetalTop rules (0.44 / 0.46 / 0.6 um, area 0.5625) apply, not the generic Metal5 table. `gf180_rules.py` reads that.)
+  These runs are of the current files (2026-11-29, after the ligne-claire redrawing).
 - **Fill test:** the harness' fill script (`gf180mcuD/libs.tech/klayout/tech/drc/filler_generation/fill_all.rb`) run on the merged GDS, and on a control copy whose art cells have their markers removed. Dummy shapes (datatype 4) inside the art boxes:
 
 | layer | Aloisius box with markers | control without markers | text box with markers | control |
 |---|---|---|---|---|
 | COMP | 19 (440 um2) | 477 (11,169 um2) | 6 (120 um2) | 256 (5,567 um2) |
-| Poly2 | **0** | 197 | **0** | 256 |
-| Metal1 | **0** | 1,417 | **0** | 1,791 |
-| Metal2 | **0** | 1,323 | **0** | 1,791 |
-| Metal3 | **0** | 2,169 | **0** | 1,790 |
-| Metal4 | **0** | 2,388 | **0** | 410 |
-| Metal5 | **0** | 1,577 | **0** | 264 |
+| Poly2 | **0** | 320 | **0** | 256 |
+| Metal1 | **0** | 2,078 | **0** | 1,791 |
+| Metal2 | **0** | 1,994 | **0** | 1,791 |
+| Metal3 | **0** | 2,401 | **0** | 1,790 |
+| Metal4 | **0** | 1,362 | **0** | 410 |
+| Metal5 | **0** | 874 | **0** | 265 |
 
 ## Fill exclusion: how it works, and what remains
 
@@ -88,8 +115,9 @@ If you want even those squares gone: ask Tim Edwards / the foundry whether large
 1. "Half the height of slot 16" = the whole Aloisius artwork (ink box) is half of 412.71 um, not Aloisius alone. The text is a separate piece with its own size (cap height 36 um, "decent resolution": 720 cells on the 0.05 um grid, strokes about 7 um).
 2. Slot 16 = `slot16_wrapper.gds` of `tatzelbrumm/gf180mcu_ocd_chipalooza` (commit `9dcda7e`, `config.txt`: slot_16 "Maier", `s16_source` = this repository). The harness repository is only read; no write access to it was needed or used.
 3. PDK = the wafer.space `gf180mcuD` (variant D) deck, which is the one the harness' fill script comes from; the Google/GF decks run_drc.py knows variants A-C only.
-4. Wings, no cloud: "Engel Aloisius braucht Flügel, der ist ja jetzt im Himmel" (his wings) and he stands on the bear as on the card.
-5. Colour-to-layer mapping, the paper rule and the Metal5 choice for skin/red/text are mine (`ART_LAYERS.md`).
+4. Wings, no cloud: "Engel Aloisius braucht Flügel, der ist ja jetzt im Himmel" (his wings) and he stands on the bear as on the card. Thoma's story gives him a harp and a cloud too; the card shows neither, so neither is drawn.
+5. Mine: the depth order of the tinctures (`ART_LAYERS.md`), white = no metal, the redrawing of the figure (every shape and line in `aloisius_vector.py`: three round buttons, two-lobed collar, one belly fold,
+   four-lobed wings with three slots, the handle of the mug, no toes), the single-stroke alphabet, the changes to the motto's face.
 6. The circuit reserve is an estimate, not a design; its position (next to the right-edge pins) and size can be changed in `floorplan.json`.
 7. All art is floating: no vias, no labels, no connection; no LVS.
 8. The art cells are named `aloisius_art` and `papst_text`; the harness may prefix cell names on import.

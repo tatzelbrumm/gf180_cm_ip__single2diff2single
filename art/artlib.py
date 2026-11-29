@@ -1,7 +1,8 @@
-"""Shared routines of the GF180 layout-art project (carried over from the IHP sg13cmos5l art project and adapted).
+"""Shared routines of the GF180 layout-art project (carried over from the IHP sg13cmos5l art project and reworked).
 
-raster (G = 0.05 um cells)  ->  width floor along the strokes, spacing closing, opening  ->  0/90-degree staircase polygons on the grid
-->  the deck's own Euclidean width / space check run on the Region, markers patched  ->  relief cuts for MSLOT.1 (metal wider than 30 um).
+raster (G = 0.05 um cells)  ->  conform_lines: width floor along the strokes, spacing without welding neighbours  ->  0/90-degree staircase polygons on
+the grid  ->  the deck's own Euclidean width / space check run on the Region, the few remaining markers patched  ->  relief cuts for MSLOT.1 (metal wider
+than 30 um).
 """
 import numpy as np, cv2
 from skimage.morphology import skeletonize
@@ -22,29 +23,55 @@ def kernel(n, c):
 
 
 def widen_to_min(mask, K):
-    """Every stroke at least as wide as K: stamp K on each skeleton pixel whose local half-width is smaller."""
-    n = K.shape[0]
-    dt = cv2.distanceTransform(mask.astype(np.uint8), cv2.DIST_L2, 5)
+    """Every stroke at least as wide as K: stamp K on each skeleton pixel where K does not fit into the stroke (the erosion by K is empty there).
+    Strokes that hold K already stay as they are; a too-thin stroke grows by the least that makes K fit, centred on its skeleton."""
+    fits = cv2.erode(mask.astype(np.uint8), K) > 0
     sk = skeletonize(mask)
-    pts = np.zeros(mask.shape, np.uint8)
-    pts[sk & (dt < n / 2 - 0.5)] = 1
+    pts = (sk & ~fits).astype(np.uint8)
     return mask | (cv2.dilate(pts, K) > 0)
 
 
-def conform(mask, K, min_cells):
-    """Width floor along the skeleton, then alternating closing (space) and opening (width) with the same kernel until stable."""
+def disc(r):
+    y, x = np.mgrid[-r:r + 1, -r:r + 1]
+    return (x * x + y * y <= r * r + r).astype(np.uint8)
+
+
+def conform_lines(mask, K, K_close, s_cells, min_cells, rounds=8):
+    """Raster mask -> mask that keeps the width floor (kernel K) and the spacing without welding neighbours together.
+
+    A square closing kernel reaches 1.4 times further along the diagonals than along the axes, and it has to be larger than the minimum space (its flat,
+    not its side, must reach the rule).  Applied everywhere, it bridges gaps that are perfectly legal (between the slanted strokes of neighbouring letters)
+    with thin slivers; those are width errors, and patching them welds the letters into blobs.  The spacing is therefore made in two exact steps:
+      1. along the axes: every run of free cells between metal in one row or one column that is at most s_cells long is filled (closing with a horizontal
+         and a vertical line).  This also fills the one-cell pits that rasterising a curve leaves, which the deck reports as notches;
+      2. along the diagonals: only where a disc of s_cells diameter cannot enter (a gap that is too narrow in the Euclidean sense), the square closing is
+         applied locally.
+    What these fills add is kept where it is wide enough (kernel K); thin leftovers are dropped.  Then the width floor again, until nothing changes."""
+    R = K_close.shape[0] // 2 + 1                                               # cells: how far around a narrow place the closing may add
+    D = disc((s_cells + 1) // 2)
+    n = s_cells + 1 + (s_cells % 2)                                             # odd line length: fills runs up to n - 1 cells
+    LH = np.ones((1, n), np.uint8); LV = np.ones((n, 1), np.uint8)
     m = widen_to_min(mask, K)
-    for _ in range(4):
+    m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, K) > 0
+    for _ in range(rounds):
         prev = m
-        m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, K)
-        m = cv2.morphologyEx(m, cv2.MORPH_OPEN, K).astype(bool)
+        u = m.astype(np.uint8)
+        c = m | (cv2.morphologyEx(u, cv2.MORPH_CLOSE, LH) > 0) | (cv2.morphologyEx(u, cv2.MORPH_CLOSE, LV) > 0)
+        u = c.astype(np.uint8)
+        F = (cv2.morphologyEx(u, cv2.MORPH_CLOSE, K_close) > 0) & ~c           # what the square closing would add
+        N = (cv2.morphologyEx(u, cv2.MORPH_CLOSE, D) > 0) & ~c                 # where a gap is still too narrow (diagonal)
+        if N.any():
+            near = cv2.dilate(N.astype(np.uint8), np.ones((2 * R + 1, 2 * R + 1), np.uint8)) > 0
+            n_, lab, st, _ = cv2.connectedComponentsWithStats((F & near).astype(np.uint8), connectivity=8)
+            seeds = np.unique(lab[N & (lab > 0)])
+            if len(seeds):
+                c = c | np.isin(lab, seeds)
+        m = m | (cv2.morphologyEx(c.astype(np.uint8), cv2.MORPH_OPEN, K) > 0)
         if (m == prev).all():
             break
-    m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, K)
-    n_, lab, st, _ = cv2.connectedComponentsWithStats(m, connectivity=4)
+    n_, lab, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8), connectivity=4)
     keep = np.zeros(m.shape, bool)
-    big = np.where(st[1:, 4] >= min_cells)[0] + 1
-    for i in big:
+    for i in np.where(st[1:, 4] >= min_cells)[0] + 1:
         keep |= lab == i
     return keep
 
@@ -69,7 +96,7 @@ def mask_to_region(mask):
 
 def repair(reg, w_um, s_um, margin_um=0.01, tries=80):
     """Patch what the raster morphology leaves: necks and tips that the deck's Euclidean width / space check flags.  Every marker is covered with a
-    box (marker + 75 nm, snapped outward to the 50 nm grid) and merged; repeated until the checks are empty."""
+    box (marker + 100 nm, snapped outward to the 50 nm grid) and merged; repeated until the checks are empty."""
     w = int(round((w_um + margin_um) / DBU)); sp = int(round((s_um + margin_um) / DBU))
     grid = int(round(G / DBU)); pad = 100
     log = []

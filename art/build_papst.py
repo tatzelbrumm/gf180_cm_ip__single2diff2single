@@ -35,8 +35,9 @@ def main():
     ys, xs = np.where(m); m = m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     H, W = m.shape
     rules = R.layer_rules()[a.layer]
-    K = A.kernel(*B.KERNEL[a.layer])
-    m = A.conform(np.pad(m, 60), K, min_cells=int(1.5 * rules.get("area", 0.2) / A.G ** 2))[60:-60, 60:-60]
+    K = A.kernel(*B.KERNEL[a.layer]["open"])
+    m = A.conform_lines(np.pad(m, 60), K, A.kernel(*B.KERNEL[a.layer]["close"]), int(np.ceil((rules["s"] + 0.01) / A.G - 1e-9)),
+                        int(1.5 * rules.get("area", 0.2) / A.G ** 2))[60:-60, 60:-60]
     reg = A.mask_to_region(m)
     reg, log = A.repair(reg, rules["w"], max(rules["s"], rules["s_wide"]))
     assert log[-1] == 0, log

@@ -5,14 +5,15 @@ usage: build_aloisius.py [--height-um H]      H = height of the whole art (defau
 
 The layers follow the layering of the picture itself (semantic.py), back to front, each tincture a solid, contiguous area:
 
-  Metal1  the rearmost things: the bear (proper), the wings (white feathers outlined in blue: outline and feather lines only), the shadowed undersides of the scroll
-  Metal2  Aloisius' skin
-  Metal3  gules: his red porter's cap, the pack on the bear, the bear's tongue
+  Metal1  the rearmost things: the bear (proper), the wings (solid shapes with feather slots), the shadowed undersides of the scroll
+  Metal2  Aloisius' skin; the face is one solid plate under all its features
+  Metal3  gules: his red porter's cap, the pack on the bear, the tongues
   Metal4  or: the label band on the cap, the beer, the lettering on the pack
-  Metal5  sable, the line work on top of everything: all contours (closed bands, generated from the object regions), hair, moustache, and every black lettering
+  Metal5  sable, the line work on top of everything: all outlines, hair, moustache, and every black lettering
           ("Luhja, sag i!", ALOISIUS, HB, the motto, DM 6 ET)
-  argent  (white: shirt, foam, scroll, eyes, the inside of the wings) is no metal at all, enclosed by its contour.
+  argent  (white: shirt, foam, scroll) is no metal at all, enclosed by its outline.
 
+Aloisius himself is not traced from the bitmap but redrawn in ligne claire (aloisius_vector.py); prepare_card.py composes him into the card.
 What lies on something else leaves that solid underneath: the cap runs through under the label band, the band under ALOISIUS, the pack under its lettering, the mug under HB.
 Cell frame: lower-left corner of the art's box = (0, 0).  Placement in slot 16: merge_slot16.py (floorplan.json).
 """
@@ -26,11 +27,12 @@ sys.path.insert(0, HERE)
 import gf180_rules as R, artlib as A, segment_card as S, semantic as SEM
 
 LAYER_OF = {"brown": "Metal1", "blue": "Metal1", "grey": "Metal1", "skin": "Metal2", "orange": "Metal3", "red": "Metal3", "yellow": "Metal4", "sable": "Metal5"}
-TINCTURE = {"brown": "bear proper", "blue": "wings (azure outline)", "grey": "scroll undersides", "skin": "carnation", "orange": "gules (cap)", "red": "gules (pack, tongue)",
+TINCTURE = {"brown": "bear proper", "blue": "wings", "grey": "scroll undersides", "skin": "carnation", "orange": "gules (cap)", "red": "gules (pack, tongue)",
             "yellow": "or", "sable": "sable"}
-# (n, chamfer) cells of 0.05 um: body n, flat n - 2c.  Metal5 is the top metal (0.44 / 0.46 um; 0.6 um only next to metal wider than 10 um, which the line work has not)
-KERNEL = {"Poly2": (9, 1), "Metal1": (9, 1), "Metal2": (9, 1), "Metal3": (9, 1), "Metal4": (9, 1), "Metal5": (13, 1)}
-KERNEL_WIDE = {"Metal5": (15, 1)}
+# Morphology kernels (n, chamfer) in cells of 0.05 um; a kernel's flat is n - 2c cells.  "open" sets the width floor (flat >= minimum width), "close" the
+# spacing (flat >= minimum space).  Metal5 is the top metal: 0.44 um wide, 0.46 um apart; 0.6 um apart only next to metal wider than 10 um ("close_wide").
+KERNEL = {L: {"open": (9, 1), "close": (9, 1)} for L in ("Poly2", "Metal1", "Metal2", "Metal3", "Metal4")}
+KERNEL["Metal5"] = {"open": (11, 1), "close": (13, 1), "close_wide": (15, 1)}
 SLOT_WRAPPER = os.environ.get("SLOT16_WRAPPER", "/home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/gds/slot16_wrapper.gds")
 CELL = "aloisius_art"
 NDMY_TILE_MAX = 14500.0       # um2 (DE.3 allows 15000 um2 per NDMY shape)
@@ -73,20 +75,26 @@ def grid_masks(height_um):
 
 
 def build_layer(mask, L, rules):
-    """Raster mask -> DRC-conform Region of layer L.  Returns (region, repair log, relief cuts, kernel used)."""
+    """Raster mask -> DRC-conform Region of layer L.  Returns (region, repair log, relief cuts, kernels used, wider than 10 um?)."""
     pad = 60
-    kern = KERNEL[L]
+    kern = dict(KERNEL[L])
+    Ko = A.kernel(*kern["open"]); flat_o = (kern["open"][0] - 2 * kern["open"][1]) * A.G
+    assert flat_o >= rules["w"] + 0.01 - 1e-9, (L, flat_o)
     for attempt in range(2):
-        n, ch = kern
-        K = A.kernel(n, ch); flat = (n - 2 * ch) * A.G
-        m = A.conform(np.pad(mask, pad), K, min_cells=int(1.5 * rules.get("area", 0.2) / A.G ** 2))[pad:-pad, pad:-pad]
+        n, ch = kern["close"]
+        flat = (n - 2 * ch) * A.G
+        s_um = max(rules["s"], rules.get("s_wide", 0)) if attempt else rules["s"]
+        m = A.conform_lines(np.pad(mask, pad), Ko, A.kernel(n, ch), int(np.ceil((s_um + 0.01) / A.G - 1e-9)),
+                            int(1.5 * rules.get("area", 0.2) / A.G ** 2))[pad:-pad, pad:-pad]
         reg = A.mask_to_region(m)
         wide = not A.wide_metal(reg, 10.0).is_empty()           # metal wider than 10 um in both directions: the "space to wide metal" rule applies
-        s_um = max(rules["s"], rules.get("s_wide", 0)) if wide else rules["s"]
-        if flat >= rules["w"] + 0.01 and flat >= s_um + 0.01:
+        if not wide or attempt:
             break
-        kern = KERNEL_WIDE[L]                                   # the fine kernel does not cover the wide-metal spacing: once more with the coarse one
-    assert flat >= rules["w"] + 0.01 and flat >= s_um + 0.01, (L, flat, s_um)
+        if max(rules["s"], rules.get("s_wide", 0)) <= rules["s"] and flat >= rules["s"] + 0.01 - 1e-9:
+            break
+        kern["close"] = kern.get("close_wide", kern["close"])   # once more with the wide-metal spacing
+    s_um = max(rules["s"], rules.get("s_wide", 0)) if wide else rules["s"]
+    assert (kern["close"][0] - 2 * kern["close"][1]) * A.G >= s_um + 0.01 - 1e-9, (L, kern, s_um)
     reg, log = A.repair(reg, rules["w"], s_um)
     assert log[-1] == 0, (L, log)
     cuts = 0
@@ -123,7 +131,7 @@ def main():
         loops = sum(p.holes() for p in reg.each())
         stats["layers"][L] = {"gds": list(ln[R.NAME_OF[L]]), "tinctures": [c for c, LL in LAYER_OF.items() if LL == L], "polygons": reg.count(),
                               "vertices": sum(p.num_points() for p in reg.each()), "area_um2": reg.area() * 1e-6, "relief_cuts": cuts,
-                              "kernel_cells": list(kern), "wider_than_10um": bool(wide), "closed_loops": int(loops),
+                              "kernel_cells": {k: list(v) for k, v in kern.items() if k != "close_wide"}, "wider_than_10um": bool(wide), "closed_loops": int(loops),
                               "repair_marker_counts": log, "iou_with_source_mask": (reg & raster).area() / max(1, (reg | raster).area())}
     # dummy-fill exclusion markers (ART_NOTES.md): PMNDMY over the art box, NDMY tiles with their gap where the art has least ink
     anym = np.zeros((H, W), bool)

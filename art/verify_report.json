@@ -110,28 +110,28 @@
      "area_um2": 11169.3
     },
     "Poly2": {
-     "shapes_inside": 197,
-     "area_um2": 5455.6
+     "shapes_inside": 320,
+     "area_um2": 9092.8
     },
     "Metal1": {
-     "shapes_inside": 1417,
-     "area_um2": 5456.9
+     "shapes_inside": 2078,
+     "area_um2": 8046.7
     },
     "Metal2": {
-     "shapes_inside": 1323,
-     "area_um2": 5088.9
+     "shapes_inside": 1994,
+     "area_um2": 7714.5
     },
     "Metal3": {
-     "shapes_inside": 2169,
-     "area_um2": 8418.9
+     "shapes_inside": 2401,
+     "area_um2": 9346.9
     },
     "Metal4": {
-     "shapes_inside": 2388,
-     "area_um2": 9290.8
+     "shapes_inside": 1362,
+     "area_um2": 5245.6
     },
     "Metal5": {
-     "shapes_inside": 1577,
-     "area_um2": 6148.0
+     "shapes_inside": 874,
+     "area_um2": 3370.4
     }
    },
    "papst_text": {
@@ -160,8 +160,8 @@
      "area_um2": 1501.0
     },
     "Metal5": {
-     "shapes_inside": 264,
-     "area_um2": 962.5
+     "shapes_inside": 265,
+     "area_um2": 966.5
     }
    }
   }

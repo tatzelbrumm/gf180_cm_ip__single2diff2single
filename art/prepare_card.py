@@ -3,10 +3,11 @@
 
 Inputs (art/source/): QSL.svg (Inkscape card; embeds the wing-less Aloisius PNG, the "Luhja, sag i!" lettering PNG, bear and banner as paths,
 text objects) and aloisius_with_wings_luhja.jpg (Aloisius with wings, cloud and caption).
-Steps: render the SVG (everything except the embedded Aloisius and the two straight motto texts; only the embedded Aloisius; only the scroll), register the JPG onto the embedded figure by
-template matching (scale and offset), cut the wings out of the JPG (blue pixels inside two wing boxes), draw wings under the original figure, then the
-rest of the card on top.  The cloud and the caption of the JPG are not used.
-usage: prepare_card.py [out_dir]      writes card_winged.png, card_layers.npz (rest alpha, figure alpha) to out_dir
+Steps: render the SVG without the embedded Aloisius and without the two straight motto texts; register the JPG onto the embedded figure by template matching
+(scale and offset); draw Aloisius, not from the bitmaps but as the ligne-claire redrawing of aloisius_vector.py (the registration gives it the curve of the cap's
+brim); the rest of the card on top (the pack hides his ankles); the motto set letter by letter along the scroll; the label band and ALOISIUS on the cap; the HB
+emblem on the mug.  The cloud and the caption of the JPG are not used.
+usage: prepare_card.py [out_dir]      writes card_winged.png and card_layers.npz (masks for segment_card.py / semantic.py) to out_dir
 """
 import re, sys, os, numpy as np, cv2, cairosvg
 import xml.etree.ElementTree as ET
@@ -16,8 +17,6 @@ SVG = os.path.join(HERE, "source/QSL.svg"); JPG = os.path.join(HERE, "source/alo
 OUT = sys.argv[1] if len(sys.argv) > 1 else HERE
 H = 2400                      # rendered card height in pixels
 ALO_ID = "image46515"         # embedded wing-less Aloisius
-# wing boxes in JPG pixels (x0, y0, x1, y1): left wing, right wing
-WING_BOXES = [(0, 60, 82, 142), (186, 22, 266, 128)]
 for k, v in [("", "http://www.w3.org/2000/svg"), ("xlink", "http://www.w3.org/1999/xlink"), ("inkscape", "http://www.inkscape.org/namespaces/inkscape"),
              ("sodipodi", "http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"), ("dc", "http://purl.org/dc/elements/1.1/"),
              ("cc", "http://creativecommons.org/ns#"), ("rdf", "http://www.w3.org/1999/02/22-rdf-syntax-ns#")]:
@@ -26,7 +25,10 @@ for k, v in [("", "http://www.w3.org/2000/svg"), ("xlink", "http://www.w3.org/19
 
 MOTTO_IDS = ("text44310", "text44310-4")          # the two straight "O TEMPORA!" / "O MORES!" text objects of the SVG
 BANNER_IDS = ("path44274", "path44276", "path44278")   # scroll (outline, fill, grey curls)
-MOTTO = "O TEMPORA!   O MORES!"
+MOTTO = "O TEMPORA!  O MORES!"
+MOTTO_TALL = 1.30                # the motto's letters are set 30 % taller than the font draws them: the gaps between the arms of E need it on the chip
+MOTTO_WIDE = {"M": 1.22}         # glyphs set wider than the font draws them: the slits between the stems and the diagonals of M close up otherwise
+MOTTO_TRIM = ("E",)              # glyphs whose arms lose the serif tips at their ends: on the chip the tips of E meet and turn it into a B
 # The "ALOISIUS" label on the cap is a tiny blurry raster in the JPG: a pale-yellow band that hugs the arched black brim, letters tilting slightly along the arch.
 # It is rebuilt sharp: the band's lower edge is measured in the JPG (x 80-160, y 18-44; 2nd-degree fit), the band is the strip of LABEL_T card pixels above that edge,
 # and the letters are set one by one along the strip's centre line, each rotated to the local tangent (as the motto on the scroll).
@@ -45,15 +47,19 @@ GLYPHS = {
     "L": (13, [[(0, 1), (0, 0), (13, 0)]]),
     "O": (16, [[(8 + 8 * np.cos(t), .5 + .5 * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 41)]]),
     "I": (0, [[(0, 0), (0, 1)]]),
-    "S": (15, [[(15, .9), (11, 1), (4, 1), (0, .88), (0, .62), (4, .5), (11, .5), (15, .38), (15, .12), (11, 0), (4, 0), (0, .1)]]),
+    "S": (15, [[(14, .95), (11, 1), (4, 1), (0, .88), (0, .62), (4, .5), (11, .5), (15, .38), (15, .12), (11, 0), (4, 0), (1, .05)]]),
     "U": (15, [[(0, 1), (0, .15), (4, 0), (11, 0), (15, .15), (15, 1)]]),
     "H": (15, [[(0, 0), (0, 1)], [(15, 0), (15, 1)], [(0, .5), (15, .5)]]),
     "B": (15, [[(0, 0), (0, 1)], [(0, 1), (10, 1), (15, .88), (15, .62), (10, .5), (0, .5)], [(0, .5), (10, .5), (15, .38), (15, .12), (10, 0), (0, 0)]]),
 }
 # "HB" on the beer mug (the Hofbraeu monogram, a blur in the source): centre and letter height in card pixels; the old blur inside EMBLEM is painted over
 HB_CENTRE = (835, 888); HB_H = 38; HB_WIDE = 1.25; EMBLEM = (835, 888, 50, 56)       # ellipse cx, cy, rx, ry; HB_WIDE widens the two letters (counters 0.9 um)
-MOTTO_TRACK = 6                  # extra px between the letters of the motto (the line-work layer closes gaps under 0.6 um)
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"   # descendant of the card's Bitstream Vera Serif Bold
+MOTTO_TRACK = 9                  # extra px between the letters of the motto
+# The card sets the motto in Bitstream Vera Serif Bold.  At 4.4 um cap height the bold face does not survive the line-work layer (0.44 um lines, 0.46 um gaps:
+# the arms of E, the bowls of R and P, the inside of M close up).  DejaVu Serif Book (same family, regular weight) keeps the serifs and stays open; its thin
+# strokes are raised to the layer's width floor anyway.  MOTTO_BOLD px of extra weight can be added (0: none; 1 closed E and M again in the tests).
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
+MOTTO_BOLD = 0
 
 
 def render(hide=None, only=None):
@@ -98,7 +104,7 @@ def motto_layer(banner):
     xs = np.linspace(x0, x1, 4000); ys = np.polyval(coef, xs)
     s = np.concatenate([[0], np.cumsum(np.hypot(np.diff(xs), np.diff(ys)))]); Ltot = s[-1]
     def slen(em):
-        f = ImageFont.truetype(FONT, em); return sum(f.getlength(c) for c in MOTTO) + MOTTO_TRACK * (len(MOTTO) - 1)
+        f = ImageFont.truetype(FONT, em); return sum(f.getlength(c) * MOTTO_WIDE.get(c, 1.0) for c in MOTTO) + MOTTO_TRACK * (len(MOTTO) - 1)
     em = 140
     while slen(em) > 0.97 * Ltot:
         em -= 1
@@ -106,19 +112,51 @@ def motto_layer(banner):
     layer = Image.new("L", (banner.shape[1], banner.shape[0]), 0)
     pos = (Ltot - slen(em)) / 2
     for ch in MOTTO:
-        adv = f.getlength(ch)
+        adv = f.getlength(ch) * MOTTO_WIDE.get(ch, 1.0)
         if ch != " ":
             i = min(max(np.searchsorted(s, pos + adv / 2), 1), len(s) - 1)
             px, py = xs[i], ys[i]
             j0, j1 = max(i - 20, 0), min(i + 20, len(xs) - 1)
             th = np.degrees(np.arctan2(ys[j1] - ys[j0], xs[j1] - xs[j0]))
             T = int(em * 2.2); tile = Image.new("L", (T, T), 0)
-            ImageDraw.Draw(tile).text((T / 2 - adv / 2, T / 2 - capmid), ch, font=f, fill=255)
+            ImageDraw.Draw(tile).text((T / 2 - f.getlength(ch) / 2, T / 2 - capmid), ch, font=f, fill=255)
+            if ch in MOTTO_TRIM:                          # keep, right of the stem, only the rows of the horizontal arms
+                a_ = np.array(tile); ys_, xs_ = np.where(a_ > 127)
+                col = (a_ > 127).sum(0); stem = int(np.argmax(col)); x_r = stem + max(3, em // 10)
+                run = (a_[:, x_r:] > 127).sum(1)
+                bars = run >= 0.6 * run.max()
+                bars = cv2.dilate(bars.astype(np.uint8)[:, None], np.ones((3, 1), np.uint8))[:, 0] > 0
+                a_[~bars, x_r:] = 0
+                tile = Image.fromarray(a_)
+            if ch in MOTTO_WIDE:
+                wd = int(round(T * MOTTO_WIDE[ch])); t2 = tile.resize((wd, T), Image.BICUBIC); o = (wd - T) // 2
+                tile = t2.crop((o, 0, o + T, T))
+            if MOTTO_TALL != 1.0:                         # stretch about the middle of the capitals
+                t2 = tile.resize((T, int(round(T * MOTTO_TALL))), Image.BICUBIC); o = (t2.height - T) // 2
+                tile = t2.crop((0, o, T, o + T))
             tile = tile.rotate(-th, resample=Image.BICUBIC, center=(T / 2, T / 2))
             layer.paste(255, (int(px - T / 2), int(py - T / 2)), tile)
         pos += adv + MOTTO_TRACK
     print(f"motto: em {em}px, cap height {capb[3]-capb[1]}px along {Ltot:.0f}px of scroll centre line")
-    return np.array(layer)
+    arr = np.array(layer)
+    if MOTTO_BOLD:
+        arr = cv2.dilate(arr, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * MOTTO_BOLD + 1, 2 * MOTTO_BOLD + 1)))
+    return arr
+
+
+def stroke_px(arr, polylines, width=None):
+    """Draw polylines (lists of (x, y) px) into the uint8 array with a stroke of exactly `width` px (default STROKE): drawn 8x oversampled without anti-aliasing
+    and averaged down.  cv2's anti-aliased line of thickness 7 comes out about 10 px wide after thresholding, which closes the gaps between letters on the chip."""
+    width = STROKE if width is None else width
+    ss = 8
+    big = np.zeros((arr.shape[0] * ss, arr.shape[1] * ss), np.uint8)
+    for pl in polylines:
+        pts = np.round(np.array(pl, np.float32) * ss).astype(np.int32)
+        cv2.polylines(big, [pts], False, 255, int(round(width * ss)), cv2.LINE_8)
+        for p in (pts[0], pts[-1]):
+            cv2.circle(big, tuple(int(v) for v in p), int(round(width * ss / 2)), 255, -1)      # round caps
+    small = cv2.resize(big, (arr.shape[1], arr.shape[0]), interpolation=cv2.INTER_AREA)
+    np.maximum(arr, small, out=arr)
 
 
 def glyph_tile(ch, h, wide=1.0):
@@ -128,9 +166,7 @@ def glyph_tile(ch, h, wide=1.0):
     T = int(max(w, h) * 2.2) + 4 * STROKE
     tile = np.zeros((T, T), np.uint8)
     ox, oy = T / 2 - w / 2, T / 2 + h / 2
-    for pl in lines:
-        pts = np.array([[ox + x, oy - y * h] for x, y in pl], np.float32)
-        cv2.polylines(tile, [np.round(pts * 16).astype(np.int32)], False, 255, STROKE, cv2.LINE_AA, shift=4)
+    stroke_px(tile, [[(ox + x, oy - y * h) for x, y in pl] for pl in lines])
     return Image.fromarray(tile), w + STROKE
 
 
@@ -150,10 +186,9 @@ def text_len(text, wide=1.0):
     return sum(GLYPHS[c][0] * wide + STROKE for c in text) + GAP * (len(text) - 1)
 
 
-def label_on_cap(out, jpg, M):
-    """Draw the arched yellow band on the cap and LABEL_TEXT on it (out = card as float array); returns (card, lettering mask)."""
-    from PIL import ImageDraw
-    # lower edge of the band = top edge of the black brim: first dark run (4 pixels) per JPG column, 2nd-degree fit
+def brim_fit(jpg, M):
+    """Upper edge of the black brim under the cap's label, measured in the JPG: first dark run (4 pixels) per JPG column, 2nd-degree fit.
+    Returns (coef in JPG pixels, brim(x) in card pixels)."""
     dark = jpg.astype(int).sum(2) < 210
     pts = []
     for x in range(LABEL_JPG_X[0] + 4, LABEL_JPG_X[1] - 6):
@@ -163,6 +198,14 @@ def label_on_cap(out, jpg, M):
                 pts.append((x, 24 + y)); break
     pts = np.array(pts)
     coef = np.polyfit(pts[:, 0], pts[:, 1], 2)
+    sc = float(M[0, 0]); ox = float(M[0, 2]); oy = float(M[1, 2])
+    return coef, (lambda x: sc * np.polyval(coef, (np.asarray(x, float) - ox) / sc) + oy)
+
+
+def label_on_cap(out, jpg, M):
+    """Draw the arched yellow band on the cap and LABEL_TEXT on it (out = card as float array); returns (card, lettering mask)."""
+    from PIL import ImageDraw
+    coef, _ = brim_fit(jpg, M)                         # lower edge of the band = top edge of the black brim
     sc = M[0, 0]
     Xc = np.linspace(LABEL_JPG_X[0], LABEL_JPG_X[1], 600)
     Yc = np.polyval(coef, Xc)
@@ -188,7 +231,7 @@ def label_on_cap(out, jpg, M):
     set_text(layer, LABEL_TEXT, LABEL_H, path, (Ltot - total) / 2)
     img.paste((5, 5, 5), (0, 0), layer)
     print(f"label: arched band {LABEL_T}px thick, single-stroke letters {LABEL_H}px high, {total}px along {Ltot:.0f}px")
-    return np.array(img).astype(np.float32), np.array(layer)
+    return np.array(img).astype(np.float32), np.array(layer), np.array(pm)
 
 
 def hb_on_mug(out):
@@ -206,8 +249,7 @@ def hb_on_mug(out):
     top, bot = HB_CENTRE[1] - HB_H / 2 - STROKE / 2, HB_CENTRE[1] + HB_H / 2 + STROKE / 2
     for sgn, y_end in ((-1, top - 10 - STROKE / 2 - 3), (1, bot + 10 + STROKE / 2 + 3)):      # arcs 10 px clear of the letters, bulging away from them
         xs = np.linspace(-36, 36, 60); ys = y_end + sgn * 9 * (1 - (xs / 36) ** 2)
-        pts = np.stack([HB_CENTRE[0] + xs, ys], 1).astype(np.float32)
-        cv2.polylines(arr, [np.round(pts * 16).astype(np.int32)], False, 255, STROKE, cv2.LINE_AA, shift=4)
+        stroke_px(arr, [list(zip(HB_CENTRE[0] + xs, ys))])
     img.paste((5, 5, 5), (0, 0), Image.fromarray(arr))
     print(f"mug: HB {HB_H}px high, {total}px wide, two arcs")
     return np.array(img).astype(np.float32), arr
@@ -239,33 +281,36 @@ def main():
     assert score > 0.9, "registration failed"
     M = np.array([[s, 0, lx - tx0 * s], [0, s, ly - ty0 * s]], np.float32)
     W, Hh = rest.shape[1], rest.shape[0]
-    jw = cv2.warpAffine(jpg, M, (W, Hh), flags=cv2.INTER_CUBIC, borderValue=(255, 255, 255))
-    # wing mask: blue pixels inside the wing boxes (in JPG coordinates, warped)
-    r_, g_, b_ = [jpg[..., i].astype(int) for i in range(3)]
-    blue = (b_ - r_ > 18) & (b_ > 150)
-    zone = np.zeros(blue.shape, bool)
-    for x0, y0, x1, y1 in WING_BOXES:
-        zone[y0:y1, x0:x1] = True
-    wm = (blue & zone).astype(np.uint8) * 255
-    wm = cv2.morphologyEx(wm, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
-    wm = cv2.warpAffine(wm, M, (W, Hh), flags=cv2.INTER_LINEAR, borderValue=0)
-    wm = cv2.GaussianBlur(wm, (0, 0), 1.2)
-    wings = np.dstack([jw, wm])
+    # the figure: not the bitmap but its ligne-claire redrawing (aloisius_vector.py); the registration places the cap's brim curve
+    import aloisius_vector as AV
+    _, brim = brim_fit(jpg, M)
+    fig = AV.draw((Hh, W), lambda x: brim(x) - 2)
     out = np.full((Hh, W, 3), 255, np.float32)
+    out[fig["alpha"]] = fig["rgb"][fig["alpha"]]
     def over(layer):
         al = layer[..., 3:4].astype(np.float32) / 255.0
         out[:] = out * (1 - al) + layer[..., :3].astype(np.float32) * al
-    over(wings); over(alo); over(rest)
+    over(rest)
+    front = rest[..., 3] > 128                           # the card's own objects in front of the figure (the pack hides the ankles)
+    fig_zone = fig["alpha"] & ~front
+    fig_ink = fig["ink"] & ~front
+    wm = ((fig["tinct"] == AV.TINCTURES.index("blue")) & ~front).astype(np.uint8) * 255
     out[:] = out * (1 - motto[..., None] / 255.0)       # motto letters in black on the scroll
-    card, lab_mask = label_on_cap(out, jpg, M); out[:] = card
+    card, lab_mask, lab_band = label_on_cap(out, jpg, M); out[:] = card
     card, hb_mask = hb_on_mug(out); out[:] = card
     # zones of lettering: white enclosures inside them are counters of letters, not objects (semantic.py)
     tz = (render(only={"text46731", "image46660"})[..., 3] > 40) | (motto > 40)
     text_zone = cv2.dilate(tz.astype(np.uint8), np.ones((21, 21), np.uint8)) > 0
     Image.fromarray(out.clip(0, 255).astype(np.uint8)).save(os.path.join(OUT, "card_winged.png"))
-    np.savez_compressed(os.path.join(OUT, "card_layers.npz"), rest_alpha=rest[..., 3], figure_alpha=alo[..., 3], wings_alpha=wm, motto=motto, grey=grey, text_zone=text_zone, small_lettering=(lab_mask > 127) | (hb_mask > 127),
+    lettering = (lab_mask > 127) | (hb_mask > 127)
+    emblem = np.zeros((Hh, W), np.uint8); cv2.ellipse(emblem, EMBLEM[:2], EMBLEM[2:], 0, 0, 360, 1, -1)
+    fig_ink = (fig_ink & ~(lab_band > 0) & ~(emblem > 0)) | lettering       # the label band and the emblem are painted over the figure
+    plates = {"plate_" + t: pm & ~front for t, pm in fig["plate"].items()}
+    np.savez_compressed(os.path.join(OUT, "card_layers.npz"), rest_alpha=rest[..., 3], figure_alpha=fig_zone.astype(np.uint8) * 255, figure_ink=fig_ink, **plates,
+                        wings_alpha=wm, motto=motto, grey=grey, text_zone=text_zone, small_lettering=lettering,
                         scale=s, corr=score)
     print("wrote", os.path.join(OUT, "card_winged.png"), out.shape)
 
 
-main()
+if __name__ == "__main__":
+    main()
