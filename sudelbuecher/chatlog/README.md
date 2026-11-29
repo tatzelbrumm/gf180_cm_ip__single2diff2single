@@ -52,3 +52,12 @@ One `[file](file)` + one sentence per log. The logs are made with [`export_chatl
   The files under `../logs/main/2026-11-28_{padframe_gds/,custom_padframe_*,custom_pads_trial_*}` named in this chat log
   and in the notes above were moved to `tatzelbrumm/gf180mcu_ocd_chipalooza`, branch `sudel_buecher`,
   `sudelbuecher/logs/custom_padframe/`, and this branch's history was rewritten: `../logs/main/2026-11-28_MOVED_TO_HARNESS_FORK.md`.
+
+[2026-11-29_aloisius_qsl_layout_art_gf180.md](2026-11-29_aloisius_qsl_layout_art_gf180.md)
+: Layout art for slot 16 (design branch `art/aloisius-qsl`), second project of the cloud session that made the IHP tughra art: the QSL card with a winged Aloisius at half the slot height and, as a separate piece, "WIR SIND PAPST" on Metal5, with fill-exclusion markers and a floorplan that keeps room for the circuit; first a colour-by-convenience layer mapping, then layers in the picture's own depth order (heraldic tinctures, contiguous plates, closed outlines), Aloisius redrawn in ligne claire instead of traced, and the reworked raster-to-polygon step that keeps small lettering readable on the top metal; KLayout screenshots, XOR / DRC / fill checks. Run log: `../logs/aloisius-qsl/README.md`.
+
+[2026-11-29_aloisius_qsl_layout_art_gf180_subagent_1_describe_hb_emblem_on_stein.md](2026-11-29_aloisius_qsl_layout_art_gf180_subagent_1_describe_hb_emblem_on_stein.md)
+: Subagent of that session (web fetch): asked to describe the HB emblem on a Stein from the Hofbräuhaus shop page; the page could not be read. The "User" message is the spawning session's brief.
+
+[2026-11-29_aloisius_qsl_layout_art_gf180_subagent_2_read_thoma_story_pdf.md](2026-11-29_aloisius_qsl_layout_art_gf180_subagent_2_read_thoma_story_pdf.md)
+: Subagent of that session (web fetch): asked to read the PDF of Thoma's "Ein Münchner im Himmel" the user linked; the host could not be reached. The "User" message is the spawning session's brief.

@@ -1,0 +1,14 @@
+{
+ "records_on_live_path": 1745,
+ "user_messages": 9,
+ "user_missing": 0,
+ "mid_turn_messages": 30,
+ "mid_turn_missing": 0,
+ "assistant_text_blocks": 100,
+ "assistant_missing": 0,
+ "tool_calls": 444,
+ "reasoning_blocks": 70,
+ "reasoning_windows_checked": 144,
+ "reasoning_windows_found": 1,
+ "of_these_inside_a_visible_reply_or_user_message": 1
+}

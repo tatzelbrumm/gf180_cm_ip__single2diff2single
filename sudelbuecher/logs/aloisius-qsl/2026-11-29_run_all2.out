@@ -1,0 +1,98 @@
+scroll seed (851, 1889) interior bbox 204 1391 1660 1962
+motto: em 73px, cap height 53px along 1097px of scroll centre line
+registration: scale 3.600, correlation 0.9763
+label band pixels on paper (outside the cap): 0
+label: arched band, thickness 54px, cap height 27px, text 209px along 231px
+wrote source/card_winged.png (2400, 1703, 3)
+{"um_per_px": 0.09409712722298222, "art_size_um": [137.20000000000002, 206.4]}
+Metal1  ['black'] polys 84 verts 54100 area 2812 cuts 0 IoU 0.931
+Metal2  ['brown', 'grey'] polys 26 verts 12322 area 2263 cuts 0 IoU 0.985
+Metal3  ['yellow', 'blue'] polys 21 verts 8258 area 626 cuts 0 IoU 0.968
+Metal4  ['orange'] polys 5 verts 1160 area 275 cuts 0 IoU 0.988
+Metal5  ['skin', 'red'] polys 25 verts 7172 area 1370 cuts 0 IoU 0.923
+{"size_um": [455.25, 37.35], "polygons": 12, "vertices": 12944, "area_um2": 7896.277499999999, "relief_cuts": 0}
+{
+ "slot_um": [
+  0.0,
+  0.0,
+  1274.27,
+  412.71000000000004
+ ],
+ "pieces": [
+  {
+   "name": "aloisius",
+   "origin_um": [
+    70.0,
+    103.2
+   ],
+   "size_um": [
+    137.2,
+    206.4
+   ],
+   "box_um": [
+    70.0,
+    103.2,
+    207.20000000000002,
+    309.6
+   ],
+   "nearest_wrapper_shape_within_um": 80,
+   "distance_to_circuit_reserve_um": 492.8
+  },
+  {
+   "name": "papst_text",
+   "origin_um": [
+    232.0,
+    187.7
+   ],
+   "size_um": [
+    455.25,
+    37.35
+   ],
+   "box_um": [
+    232.0,
+    187.70000000000002,
+    687.25,
+    225.05
+   ],
+   "nearest_wrapper_shape_within_um": 320,
+   "distance_to_circuit_reserve_um": 12.75
+  }
+ ],
+ "circuit_reserve_um": [
+  700.0,
+  12.0,
+  1262.0,
+  400.0
+ ],
+ "circuit_reserve_area_um2": 218056.0
+}
+wrote previews (2065, 1373, 3)
+# Verification report (verify_slot16.py)
+
+## XOR: merged with the art cells deleted vs the original slot16_wrapper.gds
+
+XOR polygons over 12 layer/datatypes: **0**
+
+## DRC (PDK run_drc.py --variant=D, density and antenna on)
+
+- original wrapper: ['DCF.1b', 'M1.4', 'M2.4', 'M3.4', 'M4.4', 'M5.4', 'MT.3', 'PL.8']
+- merged: ['DCF.1b', 'M1.4', 'M2.4', 'M3.4', 'M4.4', 'M5.4', 'MT.3', 'PL.8']
+- **rules newly violated because of the art: []**
+- marker count changes (original, merged): {}
+
+## Dummy fill inside the art boxes (harness fill_all.rb)
+
+### with_markers
+
+| art | COMP | Poly2 | Metal1 | Metal2 | Metal3 | Metal4 | Metal5 |
+|---|---|---|---|---|---|---|---|
+| aloisius | 19 (440.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) |
+| papst_text | 6 (119.8 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) |
+
+### control_no_markers
+
+| art | COMP | Poly2 | Metal1 | Metal2 | Metal3 | Metal4 | Metal5 |
+|---|---|---|---|---|---|---|---|
+| aloisius | 477 (11169.3 um2) | 196 (5424.3 um2) | 1416 (5452.9 um2) | 1323 (5088.9 um2) | 2169 (8418.9 um2) | 2388 (9290.8 um2) | 1577 (6148.0 um2) |
+| papst_text | 256 (5567.1 um2) | 256 (6969.2 um2) | 1791 (6775.8 um2) | 1791 (6779.7 um2) | 1790 (6780.2 um2) | 410 (1501.0 um2) | 264 (962.5 um2) |
+

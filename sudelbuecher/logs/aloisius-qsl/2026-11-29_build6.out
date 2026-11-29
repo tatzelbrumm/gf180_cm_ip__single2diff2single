@@ -1,0 +1,6 @@
+{"um_per_px": 0.09409712722298222, "art_size_um": [137.20000000000002, 206.4]}
+Metal1  ['brown', 'blue', 'grey'] polys 5 verts 11694 area 3167 cuts 0 loops 11 kernel [9, 1] wide True IoU 0.988
+Metal2  ['skin'] polys 8 verts 4988 area 1083 cuts 0 loops 4 kernel [9, 1] wide False IoU 0.994
+Metal3  ['orange', 'red'] polys 4 verts 1662 area 1211 cuts 0 loops 0 kernel [9, 1] wide True IoU 0.998
+Metal4  ['yellow'] polys 10 verts 3104 area 586 cuts 0 loops 4 kernel [9, 1] wide False IoU 0.995
+Metal5  ['sable'] polys 50 verts 54912 area 3736 cuts 0 loops 95 kernel [13, 1] wide False IoU 0.925
