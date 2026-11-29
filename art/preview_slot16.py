@@ -13,16 +13,16 @@ ly = db.Layout(); ly.read(os.path.join(D, "slot16_with_art.gds")); top = ly.cell
 bb = top.bbox(); PX = 1.5
 W, H = int(bb.width() * ly.dbu * PX) + 1, int(bb.height() * ly.dbu * PX) + 1
 img = np.full((H, W, 3), 255, np.uint8)
-COL = {"Metal1": (0, 0, 0), "Metal2": (85, 34, 1), "Metal3": (248, 214, 25), "Metal4": (222, 122, 70), "Metal5": (200, 160, 130)}
+# one colour per layer, drawn back to front: Metal1 bear / wings, Metal2 skin, Metal3 red, Metal4 gold, Metal5 black line work and the text
+COL = {"Metal1": (107, 74, 43), "Metal2": (232, 216, 190), "Metal3": (216, 74, 42), "Metal4": (248, 214, 25), "Metal5": (16, 16, 16)}
 art_cells = {p["cell"]: ly.cell(p["cell"]).cell_index() for p in fp["pieces"]}
 
 
 def raster(reg):
+    """Region -> pixel mask, via trapezoids (filling hulls and clearing holes would wipe out polygons inside the hole of another one)."""
     m = np.zeros((H, W), np.uint8)
-    for p in reg.each():
-        hull = np.array([[q.x * ly.dbu * PX, H - q.y * ly.dbu * PX] for q in p.each_point_hull()], np.int32); cv2.fillPoly(m, [hull], 255)
-        for k in range(p.holes()):
-            hp = np.array([[q.x * ly.dbu * PX, H - q.y * ly.dbu * PX] for q in p.each_point_hole(k)], np.int32); cv2.fillPoly(m, [hp], 0)
+    for p in reg.decompose_trapezoids_to_region().each():
+        cv2.fillPoly(m, [np.array([[q.x * ly.dbu * PX, H - q.y * ly.dbu * PX] for q in p.each_point_hull()], np.int32)], 255)
     return m
 # wrapper shapes (everything outside the art cells), grey
 for li in ly.layer_indexes():
