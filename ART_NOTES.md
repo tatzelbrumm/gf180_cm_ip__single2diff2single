@@ -79,9 +79,11 @@ A bug worth remembering: my first raster previews filled polygon hulls and then 
 | Metal3 | orange, red | 4 | 1,560 | 1,192 | 0 | 0.999 |
 | Metal4 | yellow | 10 | 2,694 | 616 | 2 | 0.995 |
 | Metal5 | sable | 66 | 56,854 | 3,117 | 54 | 0.956 |
-| Metal5 (text) | "WIR SIND PAPST" | 12 | 12,188 | 7,989 | | |
+| Metal5 (text) | "WIR SIND PAPST" | 12 | 12,876 | 7,895 | 5 (the counters of R, D, P, A, P) | |
 
 (The GDS writer splits polygons above 4000 vertices; the reader may count more pieces.)
+Text piece, fixed 2026-11-29 late: in the build of commit `904971d` the counter of the A in PAPST was filled and the R of WIR partly closed (the morphology used the 0.46 um spacing, the repair the 0.6 um
+wide-metal spacing, so the repair filled every acute inside corner pass by pass, 81 passes). Both steps now use 0.6 um (3 passes), and `build_papst.py` stops if the layout has not as many holes as the lettering has counters.
 Pictures: `art/aloisius_klayout.png` (KLayout's own rendering), `art/aloisius_side_by_side.png` (composed card next to the GDS), `art/aloisius_layers.png` (the five metals one by one), `art/slot16_overview.png`.
 
 ## Verification (`art/verify_report.md`, `art/verify_slot16.py`)

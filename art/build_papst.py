@@ -6,7 +6,7 @@ Vector font (DejaVu Sans Bold) rasterised on the 0.05 um grid, then the same wid
 Cell frame: lower-left corner of the text box = (0, 0).  Placement: merge_slot16.py.
 """
 import argparse, json, os, sys
-import numpy as np
+import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 import klayout.db as db
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -35,15 +35,24 @@ def main():
     ys, xs = np.where(m); m = m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     H, W = m.shape
     rules = R.layer_rules()[a.layer]
-    K = A.kernel(*B.KERNEL[a.layer]["open"])
-    m = A.conform_lines(np.pad(m, 60), K, A.kernel(*B.KERNEL[a.layer]["close"]), int(np.ceil((rules["s"] + 0.01) / A.G - 1e-9)),
+    # One spacing for both steps: the larger of the plain and the wide-metal value (0.6 um on Metal5), with the closing kernel that reaches it.
+    # (With 0.46 um in the morphology and 0.6 um in the repair, the repair filled every acute inside corner pass by pass: the counter of A closed.)
+    s_um = max(rules["s"], rules.get("s_wide", 0))
+    kern = B.KERNEL[a.layer]
+    kc = kern["close"] if (kern["close"][0] - 2 * kern["close"][1]) * A.G >= s_um + 0.01 - 1e-9 else kern["close_wide"]
+    assert (kc[0] - 2 * kc[1]) * A.G >= s_um + 0.01 - 1e-9, (kc, s_um)
+    counters = cv2.connectedComponents((~np.pad(m, 1)).astype(np.uint8), connectivity=4)[0] - 2       # enclosed white areas of the lettering
+    K = A.kernel(*kern["open"])
+    m = A.conform_lines(np.pad(m, 60), K, A.kernel(*kc), int(np.ceil((s_um + 0.01) / A.G - 1e-9)),
                         int(1.5 * rules.get("area", 0.2) / A.G ** 2))[60:-60, 60:-60]
     reg = A.mask_to_region(m)
-    reg, log = A.repair(reg, rules["w"], max(rules["s"], rules["s_wide"]))
+    reg, log = A.repair(reg, rules["w"], s_um)
     assert log[-1] == 0, log
     reg, cuts = A.relief_cuts(reg)
-    reg, log2 = A.repair(reg, rules["w"], max(rules["s"], rules["s_wide"]))
+    reg, log2 = A.repair(reg, rules["w"], s_um)
     assert log2[-1] == 0 and A.wide_metal(reg).is_empty()
+    holes = sum(q.holes() for q in reg.each())
+    assert holes == counters, f"the lettering has {counters} counters (the insides of A, D, P, R ...), the layout has {holes}: a counter was filled or split"
     w_um, h_um = W * A.G, H * A.G
     ln = R.layer_numbers(); ly = db.Layout(); ly.dbu = A.DBU; cell = ly.create_cell(CELL)
     cell.shapes(ly.layer(*ln[R.NAME_OF[a.layer]])).insert(reg)
