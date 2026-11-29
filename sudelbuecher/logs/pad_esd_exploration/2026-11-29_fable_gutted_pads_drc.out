@@ -1,0 +1,7 @@
+# KLayout DRC (PDK deck gf180mcu.drc, variant gf180mcuD, deep mode): violation counts per rule
+# gutted pads:
+drc_asig_out.lyrdb 2 {'DCF.1a': 1, 'PL.8': 1}
+drc_asig_in.lyrdb 2 {'DCF.1a': 1, 'PL.8': 1}
+# original pads (run of 2026-11-26):
+drc_bi_24t.lyrdb 1 {'PL.8': 1}
+drc_in_c.lyrdb 1 {'PL.8': 1}

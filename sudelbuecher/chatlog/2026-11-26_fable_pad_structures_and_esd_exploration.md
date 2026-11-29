@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-11-29 17:02; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-11-29 18:52; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -4585,7 +4585,7 @@ cd /home/user/gf180_cm_ip__single2diff2single_sudelbuecher/sudelbuecher; F=chatl
 
 </details>
 
-*[Add the index note, journal entry and manifest rows, rebuild and check the resumed part of the chat log, commit and push (in the cloud container).]*
+*[Add the index note, journal entry and manifest rows, rebuild and check the resumed part of the chat log, commit and push (in the cloud container; 15 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -4643,6 +4643,2528 @@ git add sudelbuecher; git commit -q -m "sudelbuecher : pad structures chat log r
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7; git log --oneline -1 | cut -c1-60
+```
+
+</details>
+
+Both instructions are done and pushed.
+
+**1. The proposal.** The writing rule against implicit assumptions is now proposal "P9" in the file `docs/PROPOSALS_FOR_CLAUDE_CLOUD_CONFIG.md` on the branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single` (commit `efb0490`).
+- It proposes a section for the file `CLAUDE.md` of `tatzelbrumm/claude-cloud-config`; nothing was pushed to that repository.
+- The draft rule says "state that assumption" where the brief says "state each one".
+- The wording is mine and you have not reviewed it.
+
+**2. Chat log and journal.** Both are resumed on the branch `sudel_buecher` of `tatzelbrumm/gf180_cm_ip__single2diff2single` (commit `f23da14`).
+- **Chat log:** the file `sudelbuecher/chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md` now continues with turn 6, which opens with your message "Implicit assumptions. Don't.", and runs through your latest message.
+- **Earlier part:** turns 1 to 5 are unchanged byte for byte. A note at the join says that the stretch of 2026-11-29 before turn 6 is not logged, on your instruction.
+- **Check:** the appended turns pass the log check: no text missing, no reasoning found in the log.
+- **Journal:** entry 24 in `sudelbuecher/logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md` records the proposal and the resumed logging.
+
+Two things you might not expect:
+
+- My reply in turn 10 names two of your instructions from the unlogged stretch by a few quoted words each ("do not log", "drop everything"). I left the reply in the log as written rather than edit it.
+- This reply is not in the chat log yet, because the log is built before the reply is sent. I add it at the start of the next turn.
+
+## Turn 15 — 2026-11-29 17:18
+
+**User:**
+
+Without me explicitly pointing you to repository, branch, and commit, can you find the choices your colleague and I used as placeholders for a modified pad frame that passed a mine sweeping run (#3)?
+
+**Assistant:**
+
+*[Bring the chat log up to date, then search the notes branch for the mine-sweeping run and the placeholder choices (in the cloud container; 51 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; S=/var/tmp/transcripts/resume
+cd $N/sudelbuecher; python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py $S/slice.jsonl | tail -1
+echo "== search of the notes branch"; cd $N; git fetch -q origin sudel_buecher; git log --oneline -1 origin/sudel_buecher | cut -c1-80
+grep -rIl -i 'mine.\?sweep\|minesweep' --exclude-dir=.git . | head -20
+echo "== placeholder / trial / custom_padframe"; grep -rIl -i 'placeholder' --exclude-dir=.git . | head -20; ls sudelbuecher/logs/main | tail -30
+```
+
+</details>
+
+*[Read the note on what moved to the harness fork and find mentions of the mine-sweeping runs and placeholders (in the cloud container; 62 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single_sudelbuecher/sudelbuecher; wc -l logs/main/2026-11-19_opus_padframe_minesweeping_log.md logs/main/2026-11-28_MOVED_TO_HARNESS_FORK.md logs/main/README.md chatlog/2026-11-28_custom_pads_exploration.md; cat logs/main/2026-11-28_MOVED_TO_HARNESS_FORK.md; echo =====; grep -n -i 'mine\|sweep\|#3\|run 3\|placeholder' logs/main/README.md | cut -c1-300; echo =====; grep -n -i 'mine.\?sweep\|placeholder\|#3\|run 3\|trial' chatlog/2026-11-28_custom_pads_exploration.md | cut -c1-300 | head -60
+```
+
+</details>
+
+*[Read the head and the closing part of the chat log of the custom pads session of 2026-11-28 (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single_sudelbuecher/sudelbuecher; sed -n 1,60p chatlog/2026-11-28_custom_pads_exploration.md | cut -c1-900; echo; echo ....; sed -n 190,286p chatlog/2026-11-28_custom_pads_exploration.md | cut -c1-1200
+```
+
+</details>
+
+## Turn 16 — 2026-11-29 17:18
+
+**User:**
+
+I mean the choices of pads.
+
+**Assistant:**
+
+*[Called Grep (11 lines of output).  
+Called Grep (1 lines of output).  
+Read 2026-11-28_custom_pads_exploration.md (in the cloud container; 42 lines of output).  
+Read 2026-11-28_custom_pads_exploration.md (in the cloud container; 95 lines of output).]*
+
+*[Fetch the custom pads branch of the design repository and list the branches of the harness fork (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git fetch -q origin custom_pads_exploration 2>&1 | tail -1; git log --oneline -3 FETCH_HEAD | cut -c1-110; git ls-tree -r --name-only FETCH_HEAD -- docs/custom_pads docs/CUSTOM_PADS_PLAN.md | head -40
+echo "===== harness fork"; cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza; git ls-remote origin 2>&1 | cut -c1-8,41- | head -20
+```
+
+</details>
+
+*[Fetch the harness fork's pad-frame and run-3 branches and compare the slot 16 pad entries in the harness configuration (in the cloud container; 75 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza; git fetch -q origin main custom_padframe custom_padframe_run3_tree chipalooza_artifacts_run3 sudel_buecher minesweeping 2>&1 | tail -2
+for b in custom_padframe custom_padframe_run3_tree chipalooza_artifacts_run3 main; do echo "== $b"; git log -4 --format='%h %ad %an %s' --date=short origin/$b | cut -c1-140; done
+echo "== relation"; git merge-base --is-ancestor origin/custom_padframe origin/custom_padframe_run3_tree && echo "custom_padframe is an ancestor of custom_padframe_run3_tree"; git rev-list --count origin/main..origin/custom_padframe; git rev-list --count origin/custom_padframe..origin/custom_padframe_run3_tree
+echo "== config.txt, slot 15-17, main vs custom_padframe"; for b in main custom_padframe custom_padframe_run3_tree; do echo "-- $b"; git show origin/$b:config.txt | grep -n -i -B2 -A6 'slot_16\|slot 16' | head -40; done
+```
+
+</details>
+
+**User (sent at 17:19 while the assistant was working):**
+
+this was a test build of gf180mcu_ocd_chipalooza
+
+*[Read which pad types the modified pad frame assigns to slot 16 and what the custom pad library contains (in the cloud container; 77 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza; b=origin/custom_padframe
+echo "== config.txt pad lines that are not the default pad type, and slot 16's"; git show $b:config.txt | grep -n 's16_\|gf180_cm_io\|custom' | cut -c1-160
+echo "== diff of the pad table main -> custom_padframe"; git diff origin/main $b -- config.txt | grep '^[-+]' | grep -v '^+#\|^-#' | cut -c1-160
+echo "== custom pad library"; git ls-tree -r --name-only $b -- custom_pads | head -40
+echo "== custom_pads README head"; git show $b:custom_pads/README.md 2>/dev/null | sed -n 1,45p | cut -c1-240
+```
+
+</details>
+
+*[Confirm the pad choices in the run-3 tree and find where the outcome of run 3 is recorded (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza; echo "== pad lines in the run-3 tree"; git show origin/custom_padframe_run3_tree:config.txt | grep -n '^s16_an'
+echo "== files of chipalooza_artifacts_run3 (top level and summaries)"; git ls-tree --name-only origin/chipalooza_artifacts_run3 | head -30; git ls-tree -r --name-only origin/chipalooza_artifacts_run3 | grep -i 'readme\|summary\|result\|STATUS\|\.md$' | head -20
+echo "== run 3 in the fork's notes branch"; git ls-tree -r --name-only origin/sudel_buecher | grep -i 'run.\?3\|minesweep' | head -20
+```
+
+</details>
+
+Found the pad choices; I'm reading the run-3 result summary to say accurately what "passed" covers.
+
+*[Read the summary of the run-3 results in the harness fork (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza; git show origin/chipalooza_artifacts_run3:README.txt | sed -n 1,25p | cut -c1-260; echo =====; git show origin/chipalooza_artifacts_run3:results/RUN3_RESULTS.md | sed -n 1,60p | cut -c1-320; echo =====; git show origin/chipalooza_artifacts_run3:BASE_COMMIT.txt | head -8 | cut -c1-200
+```
+
+</details>
+
+Yes. I found the pad choices by searching the notes branch `sudel_buecher` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, which led to the harness fork `tatzelbrumm/gf180mcu_ocd_chipalooza`.
+
+The placeholders for slot 16 are two renamed copies of **digital** pads from the pad library `gf180mcu_ocd_io`, in a new library `gf180_cm_io`:
+
+| Pad position | Placeholder cell | Copy of | Core-side pins |
+| --- | --- | --- | --- |
+| `s16_an[0]` (input) | `gf180_cm_io__asig_in` | `gf180mcu_ocd_io__in_c` (input pad) | `outp`, `outn`, `vcm`, `vref`, `iref`, `en_3v3`, `en_3v3_b` |
+| `s16_an[1]` (output) | `gf180_cm_io__asig_out` | `gf180mcu_ocd_io__bi_24t` (bidirectional pad, 24 mA) | `vinp`, `vinn`, `vref`, `iref`, `en_3v3`, `en_3v3_b` |
+
+- **Where:** branch `custom_padframe` of `tatzelbrumm/gf180mcu_ocd_chipalooza`. The assignment is in `config.txt`; the cells and the table above are in `custom_pads/` (`custom_pads/README.md`). On `main` of that fork both positions still use `gf180mcu_ocd_io__asig_5p0`.
+- **State of the cells:** the README says they are not for tapeout as they are. Each still contains the complete digital pad circuitry, and the new pins are Metal2 stubs at the core edge that connect to nothing inside the pad.
+- **Run 3:** I take "mine sweeping run (#3)" to be the test build recorded on branch `chipalooza_artifacts_run3` of the same fork (base commit `f279e08` of `custom_padframe`, seven projects placed). Its tree is on branch `custom_padframe_run3_tree`, and its `config.txt` has the same two pad lines.
+
+"Passed" needs a qualifier. According to `results/RUN3_RESULTS.md` on `chipalooza_artifacts_run3`, the build ran through to a final GDS and the final DRC finished, but several checks did not come out clean:
+
+- **Top-level LVS:** "Netlists do not match", 28 mismatch lines, as in runs 1 and 2. The placeholder pad cells match once netgen flattens them.
+- **Pad-frame LVS:** "Netlists do not match", 104 mismatch lines.
+- **Verilog LVS:** failed on slot 10, a known problem unrelated to slot 16.
+- **Final DRC:** 3296 violations in 18 rules (run 2 had 3163 in 13 rules).
+- **Schematic extraction:** 11 pin-direction errors on the new `s16_an_0_*` and `s16_an_1_*` pins.
+
+I read only that summary, not the run logs behind it.
+
+## Turn 17 — 2026-11-29 18:25
+
+**User:**
+
+Good enough. If I want to modify the pads like my sg13cmos5l versions thereof, but keep the transistors and diodes that second as ESD protection, what can I gut from the placeholder pads?
+Gut the pads, and make KLayout pcells from the protection structures that can represent but interpolate/extrapolate different areas and aspect ratios, preserving the essential ESD protection functionality.
+
+**Assistant:**
+
+Assumptions I am acting on, since you did not state them:
+
+- **"Placeholder pads"** are `gf180_cm_io__asig_in` (copy of `gf180mcu_ocd_io__in_c`) and `gf180_cm_io__asig_out` (copy of `gf180mcu_ocd_io__bi_24t`) on the branch `custom_padframe` of `tatzelbrumm/gf180mcu_ocd_chipalooza`.
+- **"My sg13cmos5l versions"** are the pads on the branch `claude/c3-s2d-pad-layout` of `tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`.
+- **This instruction lifts "you design and change nothing"** from the brief for this task, but not the push rule: I may not push to the harness fork, so the gutted cells and the PCells go on the branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single`.
+- **PCell form:** KLayout Python PCells in the style the GF180 PDK's own device PCells use, checked by XOR against the original cells at default parameters.
+
+*[Bring the chat log up to date and list the pad-related files on the IHP project's pad layout branch (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; S=/var/tmp/transcripts/resume
+cd $N/sudelbuecher; python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py $S/slice.jsonl | tail -1
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single; git fetch -q origin 'claude/c3-s2d-pad-layout' 2>&1 | tail -1; git log -1 --format='%h %ad %s' --date=short FETCH_HEAD | cut -c1-120; git ls-tree -r --name-only FETCH_HEAD | grep -i 'pad\|pcell\|pycell\|esd\|clamp\|diode' | grep -v '\.png$\|\.raw$' | head -80
+```
+
+</details>
+
+*[Loaded skill "anthropic-skills:ihp-flat-cell-to-pcell".  
+Read PAD_STRUCTURES.md (in the cloud container; 60 lines of output).]*
+
+*[Read what the IHP custom pads keep from the standard IHP pad (clamps, diodes, secondary protection) (in the cloud container; 109 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single; for m in sg13cmos5l_IOPadDiff2Single sg13cmos5l_IOPadSingle2Diff; do echo "######## $m"; git show FETCH_HEAD:macros/$m/README.md | grep -n -i 'clamp\|diode\|secondary\|esd\|gate\|level\|removed\|kept\|replace\|driver\|bond\|pad ' | cut -c1-330 | head -45; done; echo "######## pcells"; git ls-tree -r --name-only FETCH_HEAD | grep -i 'scripts/pcells' | head -30
+```
+
+</details>
+
+*[List the sub-cells of the two pad cells behind the placeholders, with their positions, from the pad library GDS (in the cloud container; 113 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; mkdir -p $S/gut/tools $S/gut/out; cat > $S/gut/tools/hier.py <<'EOF'
+import sys, klayout.db as kdb
+gds, top, depth = sys.argv[1], sys.argv[2], int(sys.argv[3])
+ly = kdb.Layout(); ly.read(gds); u = ly.dbu
+names = {}
+try:
+    for l in open(sys.argv[4]):
+        a = l.rstrip('\n').split('\t'); names[a[1]] = a[0]
+except Exception: pass
+def lname(li):
+    i = ly.get_info(li); k = f"{i.layer}/{i.datatype}"; return names.get(k, k)
+def own(c):
+    d = {}
+    for li in ly.layer_indexes():
+        n = c.shapes(li).size()
+        if n: d[lname(li)] = n
+    return d
+def walk(c, d, pre=""):
+    b = c.bbox()
+    print(f"{pre}{c.name}  bbox=({b.left*u:.2f},{b.bottom*u:.2f})-({b.right*u:.2f},{b.top*u:.2f})  own shapes: {sum(own(c).values())}  flat insts below: {c.hierarchy_levels()}")
+    if d == 0: return
+    seen = {}
+    for inst in c.each_inst():
+        seen.setdefault(inst.cell.name, []).append(inst)
+    for n, il in sorted(seen.items()):
+        bb = kdb.Box()
+        for i in il: bb += i.bbox()
+        na = sum(i.na*i.nb for i in il)
+        print(f"{pre}  [{len(il)} inst, {na} placements] union bbox=({bb.left*u:.2f},{bb.bottom*u:.2f})-({bb.right*u:.2f},{bb.top*u:.2f})")
+        walk(il[0].cell, d-1, pre + "    ")
+walk(ly.cell(top), depth)
+print("own shapes of top by layer:", own(ly.cell(top)))
+EOF
+G=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds; LT=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher/sudelbuecher/logs/pad_esd_exploration/tools/layers.tsv; head -3 $LT
+for c in gf180mcu_ocd_io__bi_24t gf180mcu_ocd_io__in_c; do echo "################ $c"; python3 -I $S/gut/tools/hier.py $G $c 3 $LT 2>&1 | cut -c1-200 | head -70; done
+```
+
+</details>
+
+*[List the full sub-hierarchy of the output transistor blocks and their devices in the netlist (in the cloud container; 78 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; G=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds; LT=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher/sudelbuecher/logs/pad_esd_exploration/tools/layers.tsv
+for c in comp018green_out_paddrv_24T comp018green_out_paddrv_16T; do echo "################ $c"; python3 -I $S/gut/tools/hier.py $G $c 6 $LT 2>&1 | cut -c1-190 | head -60; done
+echo "################ esd_cdm own"; python3 -I $S/gut/tools/hier.py $G comp018green_esd_cdm 1 $LT | tail -1 | cut -c1-900
+grep -n 'paddrv\|io_out\b\|io_out_24\|nfet_06v0_dss\|pfet_06v0_dss' /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/spice/gf180mcu_ocd_io.spice | cut -c1-230 | head -50
+```
+
+</details>
+
+*[Render the base cell of the bidirectional pad without the upper metal layers (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; G=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+cat > $S/gut/tools/render.py <<'EOF'
+import sys, klayout.db as kdb, klayout.lay as lay
+gds, cell, out, w, lyp = sys.argv[1:6]
+hide = sys.argv[6].split(',') if len(sys.argv) > 6 else []
+box = [float(x) for x in sys.argv[7].split(',')] if len(sys.argv) > 7 else None
+v = lay.LayoutView()
+v.load_layout(gds, True)
+v.load_layer_props(lyp)
+cv = v.active_cellview(); cv.cell = cv.layout().cell(cell)
+v.max_hier()
+it = v.begin_layers()
+while not it.at_end():
+    lp = it.current()
+    if f"{lp.source_layer}/{lp.source_datatype}" in hide: lp.visible = False
+    it.next()
+v.set_config("background-color", "#ffffff"); v.set_config("grid-visible", "false"); v.set_config("text-visible","false")
+if box: v.zoom_box(kdb.DBox(*box))
+else: v.zoom_fit()
+b = v.box(); h = int(int(w) * b.height() / b.width())
+v.save_image(out, int(w), h); print(out, w, h, b)
+EOF
+LYP=$(ls /foss/pdks/gf180mcuD/libs.tech/klayout/tech/*.lyp | head -1); echo $LYP
+cd $S/gut/out && python3 -I $S/gut/tools/render.py $G GF_NI_BI_24T_BASE $S/gut/out/bi24t_base_nometal.png 700 $LYP "42/0,46/0,81/0,36/0,38/0,35/0,40/0,41/0,82/0,53/0,36/10,81/10,34/10" 2>&1 | tail -2
+```
+
+</details>
+
+*[Render the upper half of the base cell (the logic area) up to Metal2 (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; G=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds; LYP=/foss/pdks/gf180mcuD/libs.tech/klayout/tech/gf180mcu.lyp
+sed -i 's/^b = v.box(); h = .*/b = kdb.DBox(*box) if box else v.box(); h = int(int(w) * b.height() \/ b.width())\nv.resize(int(w), h)\nif box: v.zoom_box(kdb.DBox(*box))/' $S/gut/tools/render.py
+python3 -I $S/gut/tools/render.py $G GF_NI_BI_24T_BASE $S/gut/out/bi24t_base_upper.png 1100 $LYP "42/0,46/0,81/0,40/0,41/0,82/0,53/0,36/10,81/10,34/10" "-1,140,77,290" 2>&1 | tail -1
+```
+
+</details>
+
+*[Read bi24t_base_upper.png (in the cloud container; image shown to the assistant).]*
+
+*[List the layer names and the shape counts per layer of the bidirectional pad's base cell (in the cloud container; 49 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; LT=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher/sudelbuecher/logs/pad_esd_exploration/tools/layers.tsv
+awk -F'\t' '{print $2"="$1}' $LT | tr '\n' ' ' | fold -w 230; echo
+cat /home/user/gf180_cm_ip__single2diff2single_sudelbuecher/sudelbuecher/logs/pad_esd_exploration/tools/gds_layers.py | head -30; python3 -I -c "
+import klayout.db as k
+ly=k.Layout(); ly.read('/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds')
+c=ly.cell('GF_NI_BI_24T_BASE'); 
+for li in ly.layer_indexes():
+    i=ly.get_info(li); n=c.shapes(li).size(); r=k.Region(c.begin_shapes_rec(li)); 
+    if r.count(): print(f'{i.layer}/{i.datatype}: own {n}, flat {r.count()}')
+"
+```
+
+</details>
+
+*[Extract the nets of the bidirectional pad's base cell and classify them by whether they touch the ESD blocks, the logic blocks, or both (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad
+cat > $S/gut/tools/nets.py <<'EOF'
+"""Classify the nets of a pad's base cell by which sub-cells they touch (kept = ESD devices, gut = logic)."""
+import sys, json, klayout.db as kdb
+gds, top, base, out = sys.argv[1:5]
+KEEP = ("comp018green_out_paddrv", "comp018green_esd_cdm")
+ly = kdb.Layout(); ly.read(gds); u = ly.dbu
+l2n = kdb.LayoutToNetlist(kdb.RecursiveShapeIterator(ly, ly.cell(top), []))
+def L(l, d, n): return l2n.make_polygon_layer(ly.layer(l, d), n)
+comp, poly, cont = L(22,0,"comp"), L(30,0,"poly"), L(33,0,"cont")
+m1, v1, m2, v2, m3, v3, m4, v4, m5 = L(34,0,"m1"), L(35,0,"v1"), L(36,0,"m2"), L(38,0,"v2"), L(42,0,"m3"), L(40,0,"v3"), L(46,0,"m4"), L(41,0,"v4"), L(81,0,"m5")
+resmk, sab = L(110,5,"resmk"), L(49,0,"sab")
+t2, t5 = l2n.make_text_layer(ly.layer(36,10), "t2"), l2n.make_text_layer(ly.layer(81,10), "t5")
+sd = comp - poly; l2n.register(sd, "sd")
+pc = poly - resmk; l2n.register(pc, "pc")
+cond = [sd, pc, cont, m1, v1, m2, v2, m3, v3, m4, v4, m5]
+for c in cond: l2n.connect(c)
+for a, b in [(sd,cont),(pc,cont),(cont,m1),(m1,v1),(v1,m2),(m2,v2),(v2,m3),(m3,v3),(v3,m4),(m4,v4),(v4,m5),(m2,t2),(m5,t5)]: l2n.connect(a, b)
+l2n.extract_netlist()
+nl = l2n.netlist()
+tc, bc = nl.circuit_by_name(top), nl.circuit_by_name(base)
+# names from the top level
+pinname = {}
+for sc in tc.each_subcircuit():
+    if sc.circuit_ref().name != base: continue
+    for p in bc.each_pin():
+        tn = sc.net_for_pin(p.id()); bn = bc.net_for_pin(p.id())
+        if tn is not None and bn is not None: pinname[bn.cluster_id] = tn.name or ""
+def klass(n): return "keep" if n.startswith(KEEP) else "gut"
+rows = []
+for net in bc.each_net():
+    kids = {}
+    for pr in net.each_subcircuit_pin():
+        n = pr.subcircuit().circuit_ref().name; kids[n] = kids.get(n, 0) + 1
+    own = {}; bb = kdb.Box()
+    for c in cond:
+        r = l2n.shapes_of_net(net, c, False)
+        if r.count(): own[l2n.layer_name(c)] = r.count(); bb += r.bbox()
+    ks = {klass(k) for k in kids}
+    cl = "both" if ks == {"keep","gut"} else ("keep" if ks == {"keep"} else ("gut" if ks == {"gut"} else "none"))
+    rows.append(dict(cls=cl, name=pinname.get(net.cluster_id, ""), is_pin=net.pin_count() > 0, kids=kids, own=own,
+                     bbox=[round(x*u,2) for x in (bb.left,bb.bottom,bb.right,bb.top)] if not bb.empty() else None, id=net.cluster_id))
+json.dump(rows, open(out, "w"), indent=0)
+from collections import Counter
+print(top, "base nets:", len(rows), dict(Counter(r["cls"] for r in rows)), "own shapes by class:",
+      {c: sum(sum(r["own"].values()) for r in rows if r["cls"] == c) for c in ("keep","gut","both","none")})
+for r in sorted(rows, key=lambda r: (r["cls"], r["name"])):
+    if r["cls"] in ("both",) or r["name"]:
+        k = ", ".join(f"{a.replace('comp018green_','')}x{b}" for a, b in sorted(r["kids"].items()))
+        print(f"  {r['cls']:4s} {r['name'] or '-':6s} own {sum(r['own'].values()):5d} bbox {r['bbox']}  touches: {k}"[:330])
+EOF
+G=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+python3 -I $S/gut/tools/nets.py $G gf180mcu_ocd_io__bi_24t GF_NI_BI_24T_BASE $S/gut/out/nets_bi24t.json 2>&1 | tail -45
+```
+
+</details>
+
+The net extraction works. Now reading the list of nets that connect the ESD blocks to the logic, which are the ones the gutting has to cut.
+
+*[Print the class counts and the nets that touch both the ESD blocks and the logic blocks (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; python3 -I - $S/gut/out/nets_bi24t.json <<'EOF'
+import json,sys
+from collections import Counter
+rows=json.load(open(sys.argv[1]))
+print(len(rows), dict(Counter(r["cls"] for r in rows)), {c: sum(sum(r["own"].values()) for r in rows if r["cls"]==c) for c in ("keep","gut","both","none")})
+for r in rows:
+    if r["cls"]=="both":
+        k=", ".join(f"{a.replace('comp018green_','')}x{b}" for a,b in sorted(r["kids"].items()))
+        print(f"  both {r['name'] or '-':5s} own {sum(r['own'].values()):5d} {r['own']} bbox {r['bbox']} touches: {k}"[:300])
+print("keep, unnamed with own shapes:", [(sum(r['own'].values()), r['bbox']) for r in rows if r['cls']=='keep' and not r['name'] and r['own']][:20])
+print("none, unnamed with own shapes:", len([1 for r in rows if r['cls']=='none' and not r['name']]), [(sum(r['own'].values()), r['bbox']) for r in rows if r['cls']=='none' and not r['name'] and r['own']][:12])
+EOF
+```
+
+</details>
+
+*[List the base cells' own well, implant, marker, diffusion and poly shapes by position (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; python3 -I - <<'EOF'
+import klayout.db as k
+ly=k.Layout(); ly.read('/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds'); u=ly.dbu
+for base in ('GF_NI_BI_24T_BASE','GF_NI_IN_C_BASE'):
+    c=ly.cell(base); print('#####',base)
+    for (l,d,n) in [(21,0,'Nwell'),(204,0,'LVPWELL'),(55,0,'Dualgate'),(23,5,'23/5'),(115,5,'DIODE_MK'),(166,5,'MOS_CAP_MK'),(22,0,'COMP'),(30,0,'Poly2'),(31,0,'Pplus'),(32,0,'Nplus')]:
+        sh=[s.bbox() for s in c.shapes(ly.layer(l,d)).each()]
+        sh.sort(key=lambda b:(b.bottom,b.left))
+        txt=' '.join(f"[{b.left*u:.1f},{b.bottom*u:.1f},{b.right*u:.1f},{b.top*u:.1f}]" for b in sh)
+        print(f"{n} ({len(sh)}): {txt}"[:1500])
+    for i in c.each_inst():
+        if i.cell.name.startswith(('comp018green_out_paddrv','comp018green_esd_cdm')):
+            b=i.bbox(); print('KEEP inst',i.cell.name,f"[{b.left*u:.2f},{b.bottom*u:.2f},{b.right*u:.2f},{b.top*u:.2f}]")
+EOF
+```
+
+</details>
+
+*[Write the gutting script and run it on the bidirectional pad (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /home/user/gf180_cm_ip__single2diff2single/scripts/pad_gut && cat > /home/user/gf180_cm_ip__single2diff2single/scripts/pad_gut/gut_pad.py <<'EOF'
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Gut a digital pad of gf180mcu_ocd_io: keep the ESD devices, remove the logic.
+
+Kept   : the pad frame (metal rails, bond pad), the output transistor block (comp018green_out_paddrv_*),
+         the resistor-and-diode block (comp018green_esd_cdm), and the wiring of the base cell that serves them.
+Removed: every other sub-cell of the base cell (pre-drivers, level shifters, input receiver, pull-up/down, gates,
+         tie cells) and the base cell's own shapes that belong to them.
+
+Rule for the base cell's own shapes, by extracted net (klayout LayoutToNetlist, connectivity only):
+  net touches kept sub-cells only          -> kept
+  net touches removed sub-cells only       -> removed
+  net touches both                         -> clipped to the keep window (kept blocks grown by MARGIN); pieces that
+                                              no longer reach a kept sub-cell are removed
+  net touches no sub-cell                  -> kept if it runs the full height of the base cell (edge straps), else removed
+Shapes on non-conductor layers (wells, implants, markers) are kept where they overlap a kept diffusion or poly shape.
+
+usage: gut_pad.py <pdk gds> <pad cell> <base cell> <new pad cell name> <out.gds> <report.json>
+"""
+import sys, json
+import klayout.db as kdb
+
+KEEP_PREFIX = ("comp018green_out_paddrv", "comp018green_esd_cdm")
+MARGIN = 2.0          # um, keep window around the kept blocks
+DIGITAL_PINS = {"A", "CS", "IE", "OE", "PD", "PU", "SL", "Y", "PDRV0", "PDRV1"}
+COND = [("comp", 22, 0), ("poly", 30, 0), ("cont", 33, 0), ("m1", 34, 0), ("v1", 35, 0), ("m2", 36, 0), ("v2", 38, 0),
+        ("m3", 42, 0), ("v3", 40, 0), ("m4", 46, 0), ("v4", 41, 0), ("m5", 81, 0)]
+STACK = ["sd", "cont", "m1", "v1", "m2", "v2", "m3", "v3", "m4", "v4", "m5"]
+VIAS = {"cont", "v1", "v2", "v3", "v4"}
+
+
+def extract(ly, top):
+    """Connectivity-only extraction. Returns (l2n, dict of layer regions)."""
+    l2n = kdb.LayoutToNetlist(kdb.RecursiveShapeIterator(ly, top, []))
+    R = {n: l2n.make_polygon_layer(ly.layer(l, d), n) for n, l, d in COND}
+    resmk = l2n.make_polygon_layer(ly.layer(110, 5), "resmk")
+    R["t2"] = l2n.make_text_layer(ly.layer(36, 10), "t2")
+    R["t5"] = l2n.make_text_layer(ly.layer(81, 10), "t5")
+    R["sd"] = R["comp"] - R["poly"]; l2n.register(R["sd"], "sd")      # source/drain and taps: diffusion outside gates
+    R["pc"] = R["poly"] - resmk; l2n.register(R["pc"], "pc")          # poly as a conductor: not through resistor bodies
+    for n in STACK + ["pc"]:
+        l2n.connect(R[n])
+    for a, b in zip(STACK, STACK[1:]):
+        l2n.connect(R[a], R[b])
+    l2n.connect(R["pc"], R["cont"]); l2n.connect(R["m2"], R["t2"]); l2n.connect(R["m5"], R["t5"])
+    l2n.extract_netlist()
+    return l2n, R
+
+
+def is_keep(name):
+    return name.startswith(KEEP_PREFIX)
+
+
+def top_names(l2n, top_name, base_name):
+    """Map: cluster id of a base-cell net -> name of the top-level net it is on."""
+    nl = l2n.netlist(); tc, bc = nl.circuit_by_name(top_name), nl.circuit_by_name(base_name)
+    m = {}
+    for sc in tc.each_subcircuit():
+        if sc.circuit_ref().name != base_name:
+            continue
+        for p in bc.each_pin():
+            tn, bn = sc.net_for_pin(p.id()), bc.net_for_pin(p.id())
+            if tn is not None and bn is not None:
+                m[bn.cluster_id] = tn.name or ""
+    return m
+
+
+def named_contacts(l2n, R, top_name, window):
+    """Per top-level net name: the contacts of that net (whole hierarchy) inside the window. The comparison of this
+    before and after gutting is the check that the kept devices sit on the same supplies and on the pad."""
+    out = {}
+    for net in l2n.netlist().circuit_by_name(top_name).each_net():
+        if not net.name:
+            continue
+        r = l2n.shapes_of_net(net, R["cont"], True) & window
+        out[net.name] = out.get(net.name, kdb.Region()) + r
+    return {k: v.merged() for k, v in out.items()}
+
+
+def group_of(net, drv_circuit):
+    """'N' / 'P' / '?' : which transistor group of the output block a base-cell net reaches."""
+    g = set()
+    for pr in net.each_subcircuit_pin():
+        sc = pr.subcircuit()
+        if sc.circuit_ref().name != drv_circuit.name:
+            continue
+        inner = drv_circuit.net_for_pin(pr.pin_id())
+        if inner is None:
+            continue
+        for pr2 in inner.each_subcircuit_pin():
+            n = pr2.subcircuit().circuit_ref().name
+            if "NMOS_GROUP" in n: g.add("N")
+            if "PMOS_GROUP" in n: g.add("P")
+    return "".join(sorted(g)) or "?"
+
+
+def main():
+    gds, pad, base, newpad, out_gds, out_json = sys.argv[1:7]
+    src = kdb.Layout(); src.read(gds)
+    ly = kdb.Layout(); ly.dbu = src.dbu; u = ly.dbu
+    top = ly.create_cell(pad); top.copy_tree(src.cell(pad))
+    bc = ly.cell(base)
+    report = {"source_cell": pad, "base_cell": base, "margin_um": MARGIN}
+
+    # ---- before: nets, classes, reference contacts
+    l2n, R = extract(ly, top)
+    names = top_names(l2n, pad, base)
+    binst = [i for i in top.each_inst() if i.cell.name == base][0]
+    keep_boxes = [i.bbox() for i in bc.each_inst() if is_keep(i.cell.name)]
+    grow = int(round(MARGIN / u))
+    window = kdb.Region()
+    for b in keep_boxes:
+        window.insert(b.enlarged(grow, grow))
+    window.merge()
+    window_top = window.transformed(binst.trans)
+    kept_top = kdb.Region()
+    for b in keep_boxes:
+        kept_top.insert(b)
+    kept_top = kept_top.transformed(binst.trans)
+    ref = named_contacts(l2n, R, pad, kept_top)
+    circ = l2n.netlist().circuit_by_name(base)
+    H = bc.bbox().height()
+    keep_reg = {n: kdb.Region() for n in STACK + ["pc"]}
+    counts = {"keep": 0, "gut": 0, "both": 0, "frame": 0, "none_removed": 0}
+    for net in circ.each_net():
+        kinds = {("keep" if is_keep(pr.subcircuit().circuit_ref().name) else "gut") for pr in net.each_subcircuit_pin()}
+        shapes = {n: l2n.shapes_of_net(net, R[n], False) for n in STACK + ["pc"]}
+        bb = kdb.Box()
+        for r in shapes.values():
+            bb += r.bbox()
+        if kinds == {"keep"}:
+            cls = "keep"
+        elif kinds == {"gut"}:
+            cls = "gut"
+        elif kinds == {"keep", "gut"}:
+            cls = "both"
+        else:
+            cls = "frame" if (not bb.empty() and bb.height() >= 0.9 * H) else "none_removed"
+        counts[cls] += 1
+        if cls in ("keep", "frame"):
+            for n, r in shapes.items():
+                keep_reg[n] += r
+        elif cls == "both":
+            for n, r in shapes.items():
+                keep_reg[n] += (r.inside(window) if n in VIAS else (r & window))
+    report["base_nets_by_class"] = counts
+
+    # ---- rebuild the base cell
+    own = {}
+    for li in ly.layer_indexes():
+        if bc.shapes(li).size():
+            info = ly.get_info(li); own[(info.layer, info.datatype)] = kdb.Region(bc.shapes(li))
+    removed_cells = {}
+    for inst in list(bc.each_inst()):
+        if not is_keep(inst.cell.name):
+            removed_cells[inst.cell.name] = removed_cells.get(inst.cell.name, 0) + 1
+            inst.delete()
+    report["removed_instances"] = removed_cells
+    report["kept_instances"] = sorted(i.cell.name for i in bc.each_inst())
+    for li in ly.layer_indexes():
+        bc.shapes(li).clear()
+    comp_keep = own.get((22, 0), kdb.Region()).interacting(keep_reg["sd"])
+    poly_keep = own.get((30, 0), kdb.Region()).interacting(keep_reg["pc"])
+    new = {(22, 0): comp_keep, (30, 0): poly_keep}
+    for n, l, d in COND:
+        if n in ("comp", "poly"):
+            continue
+        new[(l, d)] = keep_reg[n].merged()
+    anchor = comp_keep + poly_keep
+    for key, r in own.items():
+        if key in new:
+            continue
+        new[key] = r.interacting(anchor)
+    for (l, d), r in new.items():
+        if not r.is_empty():
+            bc.shapes(ly.layer(l, d)).insert(r)
+
+    # ---- top level: digital pin stubs and labels go
+    gone = []
+    for (l, d) in ((36, 10), (81, 10), (34, 10), (42, 10), (46, 10)):
+        sh = top.shapes(ly.layer(l, d))
+        for s in list(sh.each()):
+            if s.is_text() and s.text.string in DIGITAL_PINS:
+                p = kdb.Region(kdb.Box(s.text.x - 5, s.text.y - 5, s.text.x + 5, s.text.y + 5))
+                msh = top.shapes(ly.layer(l, 0))
+                for m in list(msh.each()):
+                    if not kdb.Region(m.polygon if not m.is_box() else kdb.Polygon(m.box)).interacting(p).is_empty():
+                        m.delete()
+                gone.append(s.text.string); s.delete()
+    report["removed_top_pins"] = sorted(set(gone))
+
+    # ---- drop pieces that no longer reach a kept sub-cell (repeat until stable)
+    for it in range(6):
+        l2n, R = extract(ly, top)
+        circ = l2n.netlist().circuit_by_name(base)
+        H = bc.bbox().height(); dropped = 0
+        for net in circ.each_net():
+            if any(True for _ in net.each_subcircuit_pin()):
+                continue
+            shapes = {n: l2n.shapes_of_net(net, R[n], False) for n in STACK + ["pc"]}
+            bb = kdb.Box()
+            for r in shapes.values():
+                bb += r.bbox()
+            if bb.empty() or bb.height() >= 0.9 * H:
+                continue
+            for n, r in shapes.items():
+                l, d = {"sd": (22, 0), "pc": (30, 0)}.get(n) or next((l, d) for nn, l, d in COND if nn == n)
+                li = ly.layer(l, d)
+                cur = kdb.Region(bc.shapes(li))
+                rem = cur.interacting(r) if n in ("sd", "pc") else (cur - r)
+                if n in ("sd", "pc"):
+                    rem = cur - cur.interacting(r)
+                bc.shapes(li).clear(); bc.shapes(li).insert(rem)
+            dropped += 1
+        if not dropped:
+            break
+    report["cleanup_passes"] = it + 1
+
+    # ---- after: check the kept devices' contacts net by net, list and label the open stubs
+    l2n, R = extract(ly, top)
+    names = top_names(l2n, pad, base)
+    chk = named_contacts(l2n, R, pad, kept_top)
+    report["check_named_contacts"] = {}
+    for k in sorted(set(ref) | set(chk)):
+        a, b = ref.get(k, kdb.Region()), chk.get(k, kdb.Region())
+        report["check_named_contacts"][k] = {"before": a.count(), "after": b.count(), "xor": (a ^ b).count()}
+    nl = l2n.netlist(); circ = nl.circuit_by_name(base)
+    drv = [c for c in nl.each_circuit() if c.name.startswith("comp018green_out_paddrv") and "GROUP" not in c.name][0]
+    stubs = []
+    for net in circ.each_net():
+        kids = sorted({pr.subcircuit().circuit_ref().name for pr in net.each_subcircuit_pin()})
+        if not kids or names.get(net.cluster_id, ""):
+            continue
+        bb = kdb.Box(); toplayer = None
+        for n in ("m1", "m2"):
+            r = l2n.shapes_of_net(net, R[n], False)
+            if r.count():
+                bb += r.bbox(); toplayer = n
+        stubs.append({"touches": kids, "group": group_of(net, drv) if any("paddrv" in k for k in kids) else "cdm",
+                      "bbox": [bb.left, bb.bottom, bb.right, bb.top] if not bb.empty() else None, "layer": toplayer,
+                      "id": net.cluster_id})
+    cnt = {}
+    for s in sorted(stubs, key=lambda s: (s["group"], (s["bbox"] or [0])[0])):
+        g = s["group"]; cnt[g] = cnt.get(g, 0) + 1
+        s["label"] = {"N": "ng", "P": "pg", "cdm": "ana"}.get(g, "x") + (str(cnt[g] - 1) if g != "cdm" or cnt[g] > 1 else "")
+        if s["bbox"]:
+            net = [n for n in circ.each_net() if n.cluster_id == s["id"]][0]
+            r = l2n.shapes_of_net(net, R[s["layer"]], False)
+            top_edge = max(p.bbox().top for p in r.each())
+            pb = [p.bbox() for p in r.each() if p.bbox().top == top_edge][0]
+            x, y = (pb.left + pb.right) // 2, pb.top - min(200, pb.height() // 2)
+            ll = ly.layer(36, 10) if s["layer"] == "m2" else ly.layer(34, 10)
+            bc.shapes(ll).insert(kdb.Text(s["label"], kdb.Trans(x, y)))
+            s["label_at_um"] = [round(x * u, 3), round(y * u, 3)]
+            s["bbox"] = [round(v * u, 3) for v in s["bbox"]]
+        del s["id"]
+    report["open_stubs"] = sorted(stubs, key=lambda s: s["label"])
+    b = bc.bbox()
+    free = kdb.Region(kdb.Box(b.left, b.bottom, b.right, b.top))
+    occupied = kdb.Region()
+    for li in ly.layer_indexes():
+        info = ly.get_info(li)
+        if (info.layer, info.datatype) in ((22, 0), (30, 0), (34, 0), (36, 0)):
+            occupied += kdb.Region(bc.begin_shapes_rec(li))
+    freed = (free - occupied.sized(grow)).merged()
+    big = max(freed.each(), key=lambda p: p.area(), default=None)
+    if big is not None:
+        bb = big.bbox(); report["largest_free_region_um"] = {"bbox": [round(v * u, 2) for v in (bb.left, bb.bottom, bb.right, bb.top)],
+                                                               "area_um2": round(big.area() * u * u, 1)}
+    newbase = newpad + "_base"
+    bc.name = newbase; top.name = newpad
+    report["new_cells"] = [newpad, newbase]
+    ly.write(out_gds)
+    json.dump(report, open(out_json, "w"), indent=1)
+    print(json.dumps({k: report[k] for k in ("base_nets_by_class", "removed_instances", "kept_instances", "removed_top_pins",
+                                             "cleanup_passes", "check_named_contacts", "largest_free_region_um")}, indent=None))
+    print("open stubs:", [(s["label"], s["group"], s["layer"], s["bbox"]) for s in report["open_stubs"]])
+
+
+if __name__ == "__main__":
+    main()
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; G=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+cd $S/gut/out && python3 -I /home/user/gf180_cm_ip__single2diff2single/scripts/pad_gut/gut_pad.py $G gf180mcu_ocd_io__bi_24t GF_NI_BI_24T_BASE gf180_cm_io__asig_out $S/gut/out/gf180_cm_io__asig_out.gds $S/gut/out/asig_out.json 2>&1 | cut -c1-1800 | tail -12
+```
+
+</details>
+
+*[Gut the input pad and render the gutted upper half of the output pad (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; G=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds; LYP=/foss/pdks/gf180mcuD/libs.tech/klayout/tech/gf180mcu.lyp
+cd $S/gut/out && python3 -I /home/user/gf180_cm_ip__single2diff2single/scripts/pad_gut/gut_pad.py $G gf180mcu_ocd_io__in_c GF_NI_IN_C_BASE gf180_cm_io__asig_in $S/gut/out/gf180_cm_io__asig_in.gds $S/gut/out/asig_in.json 2>&1 | python3 -I -c "
+import sys,json
+l=sys.stdin.read().splitlines(); r=json.loads(l[0])
+print({k:r[k] for k in ('base_nets_by_class','kept_instances','removed_top_pins','cleanup_passes','largest_free_region_um')})
+print({k:v for k,v in r['check_named_contacts'].items() if v['before'] or v['after']})
+print(l[1][:1500])"
+python3 -I $S/gut/tools/render.py $S/gut/out/gf180_cm_io__asig_out.gds gf180_cm_io__asig_out_base $S/gut/out/asig_out_base_upper.png 900 $LYP "42/0,46/0,81/0,40/0,41/0,82/0,53/0,81/10" "-1,128,77,290" | tail -1 | cut -c1-80
+```
+
+</details>
+
+**User (sent at 18:31 while the assistant was working):**
+
+Good calls.
+Yes, you found the correct placeholder pads.
+Yes, "you design and change nothing" is lifted. Put designs in pad_esd_exploration and/or custom_pads_exploration of tatzelbrumm/gf180_cm_ip__single2diff2single as you see fit.
+Yes, your proposed method to verify KLayout python PCells is a good one.
+Go ahead.
+
+*[Read asig_out_base_upper.png (in the cloud container; image shown to the assistant).]*
+
+*[Refine the rule so no half devices stay in the freed area, rerun both pads and render again (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/pad_gut && python3 -I - <<'EOF'
+p='gut_pad.py'; s=open(p).read()
+a='''        if cls in ("keep", "frame"):
+            for n, r in shapes.items():
+                keep_reg[n] += r
+        elif cls == "both":'''
+b='''        if cls == "frame":
+            for n, r in shapes.items():
+                keep_reg[n] += r
+        elif cls == "keep":
+            # metal 2 and above in full (supply risers to the rails); diffusion, poly, contacts, metal 1 and via 1
+            # only inside the keep window, so that no half device of the base cell stays behind in the freed area
+            for n, r in shapes.items():
+                keep_reg[n] += r if n in UPPER else (r.inside(window) if n in VIAS else (r & window))
+        elif cls == "both":'''
+assert s.count(a)==1; s=s.replace(a,b)
+a='VIAS = {"cont", "v1", "v2", "v3", "v4"}\n'; assert s.count(a)==1
+s=s.replace(a,a+'UPPER = {"m2", "v2", "m3", "v3", "m4", "v4", "m5"}\n')
+a='''  net touches kept sub-cells only          -> kept
+'''
+b='''  net touches kept sub-cells only          -> metal 2 and above kept in full, the layers below clipped to the keep window
+'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; G=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds; LYP=/foss/pdks/gf180mcuD/libs.tech/klayout/tech/gf180mcu.lyp; cd $S/gut/out
+for x in "bi_24t GF_NI_BI_24T_BASE out" "in_c GF_NI_IN_C_BASE in"; do set -- $x; python3 -I /home/user/gf180_cm_ip__single2diff2single/scripts/pad_gut/gut_pad.py $G gf180mcu_ocd_io__$1 $2 gf180_cm_io__asig_$3 $S/gut/out/gf180_cm_io__asig_$3.gds $S/gut/out/asig_$3.json 2>&1 | python3 -I -c "
+import sys,json
+l=sys.stdin.read().splitlines(); r=json.loads(l[0])
+print({k:r[k] for k in ('base_nets_by_class','cleanup_passes','largest_free_region_um')})
+print({k:v for k,v in r['check_named_contacts'].items() if v['before'] or v['after']}, 'stubs', len(l[1].split('), (')))"; done
+python3 -I $S/gut/tools/render.py $S/gut/out/gf180_cm_io__asig_out.gds gf180_cm_io__asig_out_base $S/gut/out/asig_out_base_upper.png 620 $LYP "42/0,46/0,81/0,40/0,41/0,82/0,53/0,81/10" "-1,128,77,290" | tail -1 | cut -c1-40
+```
+
+</details>
+
+*[Read asig_out_base_upper.png (in the cloud container; image shown to the assistant).]*
+
+Refining the gutting rule: one leftover tap block next to the resistor-and-diode block still needs to go. Then DRC on both gutted pads.
+
+*[Tighten the rule for diffusion shapes at the window edge, rerun both pads, and look up the DRC command used earlier (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/pad_gut && python3 -I - <<'EOF'
+p='gut_pad.py'; s=open(p).read()
+a='''    comp_keep = own.get((22, 0), kdb.Region()).interacting(keep_reg["sd"])
+    poly_keep = own.get((30, 0), kdb.Region()).interacting(keep_reg["pc"])
+    new = {(22, 0): comp_keep, (30, 0): poly_keep}
+    for n, l, d in COND:
+        if n in ("comp", "poly"):
+            continue
+        new[(l, d)] = keep_reg[n].merged()
+'''
+b='''    def mostly(shapes, kept):
+        """Own diffusion or poly shapes of which at least half the area is on a kept net (whole shapes, never cut)."""
+        out = kdb.Region()
+        for p in shapes.each():
+            r = kdb.Region(p)
+            if (r & kept).area() * 2 >= r.area():
+                out.insert(p)
+        return out
+    comp_keep = mostly(own.get((22, 0), kdb.Region()), keep_reg["sd"] + own.get((30, 0), kdb.Region()))
+    comp_keep = comp_keep.interacting(keep_reg["sd"])
+    poly_keep = mostly(own.get((30, 0), kdb.Region()), keep_reg["pc"])
+    new = {(22, 0): comp_keep, (30, 0): poly_keep}
+    for n, l, d in COND:
+        if n in ("comp", "poly"):
+            continue
+        new[(l, d)] = keep_reg[n].merged()
+    # own contacts must still land on diffusion or poly (kept own shapes or the kept sub-cells)
+    landing = comp_keep + poly_keep
+    for inst in bc.each_inst():
+        for (l, d) in ((22, 0), (30, 0)):
+            landing += kdb.Region(inst.cell.begin_shapes_rec(ly.layer(l, d))).transformed(inst.trans)
+    new[(33, 0)] = new[(33, 0)].inside(landing.merged())
+'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; G=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds; cd $S/gut/out
+for x in "bi_24t GF_NI_BI_24T_BASE out" "in_c GF_NI_IN_C_BASE in"; do set -- $x; python3 -I /home/user/gf180_cm_ip__single2diff2single/scripts/pad_gut/gut_pad.py $G gf180mcu_ocd_io__$1 $2 gf180_cm_io__asig_$3 $S/gut/out/gf180_cm_io__asig_$3.gds $S/gut/out/asig_$3.json 2>&1 | python3 -I -c "
+import sys,json
+l=sys.stdin.read().splitlines(); r=json.loads(l[0])
+print({k:r[k] for k in ('cleanup_passes','largest_free_region_um')}, {k:(v['before'],v['after'],v['xor']) for k,v in r['check_named_contacts'].items() if v['before'] or v['after']}, 'stubs', len(l[1].split('), (')))"; done
+cat /home/user/gf180_cm_ip__single2diff2single_sudelbuecher/sudelbuecher/logs/pad_esd_exploration/tools/klayout_drc_pads.sh | head -30
+```
+
+</details>
+
+*[Run the PDK's KLayout DRC on both gutted pads and compare the violation counts with the original pads (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; K=/foss/pdks/gf180mcuD/libs.tech/klayout/tech; W=$S/gut/out; cd $W
+cat > $S/gut/tools/lyrdb_counts.py <<'EOF'
+import sys, xml.etree.ElementTree as ET
+from collections import Counter
+for f in sys.argv[1:]:
+    c = Counter(i.find('category').text.strip("'") for i in ET.parse(f).getroot().find('items'))
+    print(f.split('/')[-1], sum(c.values()), dict(sorted(c.items())))
+EOF
+ls $S/kl/*.gds 2>/dev/null | head -3; ls $S/kl | grep -i 'bi_24t\|in_c' | head
+for c in asig_out asig_in; do n=gf180_cm_io__$c; ( klayout -b -r $K/drc/gf180mcu.drc -rd input=$W/$n.gds -rd topcell=$n -rd report=$W/drc_$c.lyrdb -rd variant=gf180mcuD -rd run_mode=deep -rd threads=2 > $W/drc_$c.log 2>&1 ) & done; wait
+python3 -I $S/gut/tools/lyrdb_counts.py $W/drc_asig_out.lyrdb $W/drc_asig_in.lyrdb
+for c in bi_24t in_c; do [ -f $S/kl/drc_$c.lyrdb ] && python3 -I $S/gut/tools/lyrdb_counts.py $S/kl/drc_$c.lyrdb; done
+```
+
+</details>
+
+*[File the gutted pad cells, their reports, the script and a README on the report branch, commit and push (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+set -e; A=/home/user/gf180_cm_ip__single2diff2single; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; O=$A/layout/klayout/custom_pads; mkdir -p $O
+for c in in out; do gzip -9 -n -c $S/gut/out/gf180_cm_io__asig_$c.gds > $O/gf180_cm_io__asig_$c.gds.gz; cp $S/gut/out/asig_$c.json $O/gf180_cm_io__asig_$c.gut_report.json; done; ls -la $O | cut -c20-
+python3 -I - $O <<'EOF'
+import json,sys
+for c in ('in','out'):
+    r=json.load(open(f"{sys.argv[1]}/gf180_cm_io__asig_{c}.gut_report.json"))
+    print(c, r['removed_instances'], r['removed_top_pins'])
+    print([(s['label'], s['label_at_um']) for s in r['open_stubs']])
+EOF
+cat > $A/scripts/pad_gut/README.md <<'EOF'
+# scripts/pad_gut: digital pads of `gf180mcu_ocd_io` with the logic removed
+
+`gut_pad.py` takes a digital pad cell of the pad library `gf180mcu_ocd_io` (PDK `gf180mcuD`) and writes a copy that
+keeps the pad frame and the ESD devices and has no logic. It was written on 2026-11-29 for the two placeholder pads of
+slot 16 (`custom_pads/gf180_cm_io` on the branch `custom_padframe` of `tatzelbrumm/gf180mcu_ocd_chipalooza`), which
+are still complete digital pads. The model is the IHP version of this project
+(`tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`, branch `claude/c3-s2d-pad-layout`), where the custom pads keep
+IHP's clamp transistors and diodes and replace everything else.
+
+| Result (in `layout/klayout/custom_pads/`) | Made from | Kept output transistor block |
+| --- | --- | --- |
+| `gf180_cm_io__asig_in.gds.gz` | `gf180mcu_ocd_io__in_c` | `comp018green_out_paddrv_16T`: 8 NMOS fingers of 38 um, 12 PMOS fingers of 40 um |
+| `gf180_cm_io__asig_out.gds.gz` | `gf180mcu_ocd_io__bi_24t` | `comp018green_out_paddrv_24T`: 8 NMOS fingers of 37 um, 12 PMOS fingers of 60 um |
+
+## What stays and what goes
+
+| Stays | Why |
+| --- | --- |
+| `5LM_METAL_RAIL_PAD_60` (rails on Metal3 to Metal5, bond pad) | pad frame, abutment |
+| `comp018green_out_paddrv_16T` / `_24T` | the output transistors (`nfet_06v0_dss`, `pfet_06v0_dss`, drain silicide block, guard rings, metal stacks): driver and primary ESD protection in one |
+| `comp018green_esd_cdm` | 4 poly resistors from the pad to the protected node, and the small diodes from that node to both rails |
+| base cell wiring on the pad net and on the supplies of the two blocks; the two VSS straps along the cell edges | connections of the kept blocks |
+
+| Goes | What it was |
+| --- | --- |
+| 4 x `comp018green_out_predrv` | pre-drivers of the output transistors |
+| `comp018green_out_sigbuf_a`, 3 x `comp018green_out_sigbuf_oe`, `comp018green_sigbuf_1` (each with `lvlshift_up`) | level shifters and buffers of the output path |
+| `comp018green_inpath_cms_smt` | input receiver, its driver, pull-up and pull-down |
+| 6 x `lv_inv`, 4 x `lv_nand`, `tie_poly_res` / `tie_poly_res2` | control gates, tie cell |
+| base cell: 12 MOS capacitors (8 in a row at the core edge, 4 next to the resistor block), 8 small diodes, all wiring of the above | supply decoupling and antenna diodes of the logic |
+| pad cell: the digital pin stubs and labels (`A CS IE OE PD PU SL Y`, as far as present) | pins of the removed logic |
+
+The rule is stated in the head of `gut_pad.py`: the base cell's nets are extracted (connectivity only) and each net is
+kept, removed or clipped according to whether it touches kept sub-cells, removed sub-cells, or both.
+
+## What is left open in the gutted cells
+
+17 nets end as Metal2 stubs, labelled in the base cell (`*_base`), positions in the `*.gut_report.json` files:
+
+- `ng0` .. `ng7`: gates of the 8 NMOS fingers. `pg0` .. `pg7`: gate groups of the 12 PMOS fingers. The stubs end 2 um
+  above the transistor block.
+- `ana`: the protected node behind the four resistors.
+
+**With open gates the cells are neither functional nor protective.** Each gate must be driven or tied off (in the IHP
+pads: the output stage's gates by the class-AB driver, the input pad's through a resistor to its rail).
+
+Free area in each base cell after gutting: x 2.6 to 72.7 um, y 149.4 to 287.6 um (base cell coordinates), about
+7500 um2 with the resistor-and-diode block standing in it. Metal3 to Metal5 above it are the supply rails.
+
+## Checks (2026-11-29)
+
+| Check | Result |
+| --- | --- |
+| contacts of the kept blocks, net by net, before and after (`check_named_contacts` in the report) | identical: `asig_in` DVDD 9883, DVSS 7370, PAD 854, VSS 532; `asig_out` DVDD 7461, DVSS 6335, PAD 1094, VSS 1156 |
+| KLayout DRC, PDK deck `gf180mcu.drc`, variant `gf180mcuD`, on each gutted pad | 2 violations each: `PL.8` (the original pads have the same one) and `DCF.1a`. Both are die coverage rules. No other rule fires |
+
+Not done: LVS (the PDK's KLayout LVS deck passes no pad cell, see `docs/PAD_STRUCTURES.md` section 14), Magic views,
+and the views the harness needs (`mag`, `lef`, `spice`, `verilog`). The harness fork still has the ungutted
+placeholders; nothing was pushed there.
+
+## Run
+
+```
+python3 -I scripts/pad_gut/gut_pad.py $PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds \
+    gf180mcu_ocd_io__in_c GF_NI_IN_C_BASE gf180_cm_io__asig_in asig_in.gds asig_in.json
+python3 -I scripts/pad_gut/gut_pad.py $PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds \
+    gf180mcu_ocd_io__bi_24t GF_NI_BI_24T_BASE gf180_cm_io__asig_out asig_out.gds asig_out.json
+```
+
+Needs the Python module `klayout` (0.30.12 used). PDK: open_pdks `e7a6777`, `gf180mcu_ocd_io` `6e0e354`.
+EOF
+cd $A; git add scripts/pad_gut layout/klayout/custom_pads; git commit -q -m "scripts/pad_gut, layout/klayout/custom_pads : gutted placeholder pads (logic removed, ESD devices kept), script, reports
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git log --oneline -1 | cut -c1-70
+~~~~
+
+</details>
+
+Gutted pads are pushed (commit `6123bfb` on `pad_esd_exploration`). Now starting the PCells: analysing the geometry of the output NMOS block in its two reference sizes.
+
+*[Dump the geometry of one NMOS leg cell in both reference sizes (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; mkdir -p $S/pc/tools $S/pc/out
+cat > $S/pc/tools/dump.py <<'EOF'
+"""Compact geometry dump of one cell: instances, and per layer the merged own polygons (arrays of equal boxes summarised)."""
+import sys, klayout.db as kdb
+from collections import defaultdict
+gds, name = sys.argv[1], sys.argv[2]; flat = len(sys.argv) > 3 and sys.argv[3] == "flat"
+N = {}
+for l in open(sys.argv[4]) if len(sys.argv) > 4 else []:
+    a = l.rstrip("\n").split("\t"); N[a[1]] = a[0]
+ly = kdb.Layout(); ly.read(gds); u = ly.dbu; c = ly.cell(name)
+f = lambda v: f"{v*u:.3f}".rstrip("0").rstrip(".")
+print("CELL", name, "bbox", [f(v) for v in (c.bbox().left, c.bbox().bottom, c.bbox().right, c.bbox().top)])
+for i in c.each_inst():
+    t = i.trans; print("  INST", i.cell.name, "at", f(t.disp.x), f(t.disp.y), "rot", t.rot, "mirror" if t.is_mirror() else "", f"array {i.na}x{i.nb} {f(i.a.x)},{f(i.b.y)}" if i.is_regular_array() else "")
+for li in ly.layer_indexes():
+    r = kdb.Region(c.begin_shapes_rec(li)) if flat else kdb.Region(c.shapes(li))
+    texts = [s.text for s in c.shapes(li).each() if s.is_text()]
+    if r.is_empty() and not texts: continue
+    r.merge(); info = ly.get_info(li); k = f"{info.layer}/{info.datatype}"
+    boxes = [p.bbox() for p in r.each() if p.is_box()]; polys = [p for p in r.each() if not p.is_box()]
+    print(f" {N.get(k,k)} ({k}): {len(boxes)} boxes, {len(polys)} polygons, bbox x {f(r.bbox().left)}..{f(r.bbox().right)} y {f(r.bbox().bottom)}..{f(r.bbox().top)}")
+    bysize = defaultdict(list)
+    for b in boxes: bysize[(b.width(), b.height())].append(b)
+    for (w, h), bl in sorted(bysize.items(), key=lambda kv: -len(kv[1])):
+        if len(bl) <= 6:
+            print("    box", f(w), "x", f(h), "at", " ".join(f"({f(b.left)},{f(b.bottom)})" for b in sorted(bl, key=lambda b: (b.left, b.bottom))))
+        else:
+            xs = sorted({b.left for b in bl}); ys = sorted({b.bottom for b in bl})
+            dx = sorted({b - a for a, b in zip(xs, xs[1:])}); dy = sorted({b - a for a, b in zip(ys, ys[1:])})
+            print(f"    box {f(w)} x {f(h)}: {len(bl)} = {len(xs)} cols x {len(ys)} rows{'' if len(xs)*len(ys)==len(bl) else ' (not a full grid)'}; x from {f(xs[0])} steps {[f(d) for d in dx][:6]} cols {[f(x) for x in xs][:14]}; y from {f(ys[0])} to {f(ys[-1])} steps {[f(d) for d in dy][:6]}")
+    for p in polys[:6]:
+        print("    poly", " ".join(f"({f(q.x)},{f(q.y)})" for q in p.each_point_hull())[:260], f"holes {p.holes()}" if p.holes() else "")
+    if len(polys) > 6: print("    ...", len(polys) - 6, "more polygons")
+    for t in texts[:8]: print("    text", t.string, f(t.x), f(t.y))
+EOF
+G=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds; LT=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher/sudelbuecher/logs/pad_esd_exploration/tools/layers.tsv
+for c in comp018green_out_drv_nleg_4T comp018green_out_drv_nleg_6T; do python3 -I $S/pc/tools/dump.py $G $c own $LT | cut -c1-330; done
+```
+
+</details>
+
+*[Dump the NMOS group cell (placements and own shapes) and its metal stack cell for the 4T reference (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; G=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds; LT=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher/sudelbuecher/logs/pad_esd_exploration/tools/layers.tsv
+python3 -I $S/pc/tools/dump.py $G comp018green_out_paddrv_4T_NMOS_GROUP own $LT | cut -c1-420; echo; python3 -I $S/pc/tools/dump.py $G nmos_4T_metal_stack own $LT | cut -c1-420
+```
+
+</details>
+
+*[Write the reference-data extractor and extract the flattened geometry of the protection cells (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=/home/user/gf180_cm_ip__single2diff2single; ls $A/scripts | head -20; mkdir -p $A/scripts/pcells/refdata
+cat > $A/scripts/pcells/extract_refdata.py <<'EOF'
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Extract the flattened geometry of reference cells of gf180mcu_ocd_io into refdata/<cell>.json.gz.
+
+Per layer: merged polygons (hull and holes, integer database units), except on the cut layers (contacts and vias),
+where every box is kept on its own. Texts are kept. The file records the sha256 of the source GDS.
+usage: extract_refdata.py <pdk gds> <out dir> <cell> [<cell> ...]
+"""
+import sys, json, gzip, hashlib
+import klayout.db as kdb
+
+CUT_LAYERS = {(33, 0), (35, 0), (38, 0), (40, 0), (41, 0), (82, 0)}   # Contact, Via1 .. Via5
+
+
+def extract(ly, name):
+    c = ly.cell(name)
+    out = {"cell": name, "dbu": ly.dbu, "layers": {}, "cuts": {}, "texts": {}}
+    for li in ly.layer_indexes():
+        info = ly.get_info(li); key = f"{info.layer}/{info.datatype}"
+        r = kdb.Region(c.begin_shapes_rec(li))
+        if not r.is_empty():
+            if (info.layer, info.datatype) in CUT_LAYERS:
+                boxes = sorted({(p.bbox().left, p.bbox().bottom, p.bbox().width(), p.bbox().height()) for p in r.each()})
+                assert all(p.is_box() for p in r.each()), key
+                out["cuts"][key] = boxes
+            else:
+                r.merge(); polys = []
+                for p in r.each():
+                    polys.append({"hull": [(q.x, q.y) for q in p.each_point_hull()],
+                                  "holes": [[(q.x, q.y) for q in p.each_point_hole(h)] for h in range(p.holes())]})
+                polys.sort(key=lambda p: (min(q[1] for q in p["hull"]), min(q[0] for q in p["hull"])))
+                out["layers"][key] = polys
+        tx = []
+        it = c.begin_shapes_rec(li)
+        while not it.at_end():
+            s = it.shape()
+            if s.is_text():
+                t = s.text.transformed(it.trans()); tx.append((t.string, t.x, t.y))
+            it.next()
+        if tx:
+            out["texts"][key] = sorted(tx)
+    return out
+
+
+def main():
+    gds, outdir = sys.argv[1], sys.argv[2]
+    sha = hashlib.sha256(open(gds, "rb").read()).hexdigest()
+    ly = kdb.Layout(); ly.read(gds)
+    for name in sys.argv[3:]:
+        d = extract(ly, name); d["source_sha256"] = sha; d["source"] = "gf180mcu_ocd_io.gds (libs.ref/gf180mcu_ocd_io/gds)"
+        with gzip.GzipFile(f"{outdir}/{name}.json.gz", "wb", mtime=0) as f:
+            f.write(json.dumps(d, separators=(",", ":")).encode())
+        print(name, "layers", len(d["layers"]), "polygons", sum(len(v) for v in d["layers"].values()),
+              "cut boxes", sum(len(v) for v in d["cuts"].values()))
+
+
+if __name__ == "__main__":
+    main()
+EOF
+G=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+python3 -I $A/scripts/pcells/extract_refdata.py $G $A/scripts/pcells/refdata comp018green_out_paddrv_4T_NMOS_GROUP comp018green_out_paddrv_6T_NMOS_GROUP comp018green_out_paddrv_4T_PMOS_GROUP comp018green_out_paddrv_6T_PMOS_GROUP comp018green_esd_cdm comp018green_esd_hbm; ls -la $A/scripts/pcells/refdata | cut -c24-
+```
+
+</details>
+
+*[Write the stretch engine, the cell-family definitions and the KLayout bridge; test that each template reproduces its PDK cell (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+A=/home/user/gf180_cm_ip__single2diff2single
+cat > $A/scripts/pcells/esd_stretch_engine.py <<'EOF'
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Template-stretch engine for the ESD cells of gf180mcu_ocd_io. Pure Python, integer database units, no klayout.
+
+A template is the flattened geometry of a reference cell (refdata/<cell>.json.gz, made by extract_refdata.py).
+A cell of another size is made by stretching the template along cut lines:
+
+  stretch(geo, axis, c, delta): every vertex with coordinate > c moves by delta along the axis. Shapes that cross
+  the cut line get longer or shorter, shapes beyond it move. With delta = 0 nothing changes, so a template with all
+  parameters at their reference values is the reference cell, shape for shape.
+
+Contacts and vias have a fixed size, so they are not stretched: boxes beyond the cut move, and where the cut passes
+through a regular row the gap that opens is filled at the row's own pitch (when shrinking, boxes in the removed band
+go, and one more if the seam would become tighter than the pitch).
+
+A shrink is refused if a polygon vertex lies in the band that would be removed: the band must be plain.
+"""
+import gzip, json, copy
+
+
+class StretchError(ValueError):
+    pass
+
+
+def load(path):
+    with gzip.open(path, "rb") as f:
+        d = json.loads(f.read().decode())
+    d["layers"] = {k: [{"hull": [tuple(p) for p in q["hull"]], "holes": [[tuple(p) for p in h] for h in q["holes"]]}
+                       for q in v] for k, v in d["layers"].items()}
+    d["cuts"] = {k: [tuple(b) for b in v] for k, v in d["cuts"].items()}
+    d["texts"] = {k: [tuple(t) for t in v] for k, v in d["texts"].items()}
+    return d
+
+
+def _mv(p, a, c, delta):
+    return (p[0] + delta, p[1]) if (a == 0 and p[0] > c) else ((p[0], p[1] + delta) if (a == 1 and p[1] > c) else p)
+
+
+def stretch(geo, axis, c, delta, skip_layers=()):
+    """Return a new geometry stretched by delta (database units, may be negative) at the cut line axis = c."""
+    if delta == 0:
+        return geo
+    a = 0 if axis == "x" else 1
+    out = copy.copy(geo)
+    out["layers"] = {}; out["cuts"] = {}; out["texts"] = {}
+    for k, polys in geo["layers"].items():
+        if k in skip_layers:
+            out["layers"][k] = polys; continue
+        new = []
+        for q in polys:
+            if delta < 0:
+                for p in q["hull"] + [x for h in q["holes"] for x in h]:
+                    if c + delta < p[a] <= c:
+                        raise StretchError(f"layer {k}: vertex at {p} lies in the band removed at {axis}={c} by {delta}")
+            new.append({"hull": [_mv(p, a, c, delta) for p in q["hull"]],
+                        "holes": [[_mv(p, a, c, delta) for p in h] for h in q["holes"]]})
+        out["layers"][k] = new
+    for k, boxes in geo["cuts"].items():
+        if k in skip_layers:
+            out["cuts"][k] = boxes; continue
+        rows = {}
+        for (x, y, w, h) in boxes:
+            pos, other = (x, y) if a == 0 else (y, x)
+            rows.setdefault((other, w, h), []).append(pos)
+        new = []
+        for (other, w, h), plist in rows.items():
+            plist.sort(); size = w if a == 0 else h
+            below = [p for p in plist if p <= c]; above = [p for p in plist if p > c]
+            pm = min((b2 - b1 for b1, b2 in zip(plist, plist[1:])), default=None)
+            same_run = bool(below and above and pm and (above[0] - below[-1]) * 2 <= 3 * pm)
+            pitch = (above[0] - below[-1]) if same_run else None
+            if delta < 0:
+                below = [p for p in below if p <= c + delta]
+            above = [p + delta for p in above]
+            if same_run and below and above:
+                if delta > 0:
+                    y = below[-1] + pitch
+                    while y + pitch <= above[0]:
+                        below.append(y); y += pitch
+                elif above[0] - below[-1] < pitch:
+                    above = above[1:]
+            elif delta < 0 and below and above and above[0] - below[-1] < size + (pm - size if pm else 0):
+                above = above[1:]
+            for p in below + above:
+                new.append((p, other, w, h) if a == 0 else (other, p, w, h))
+        out["cuts"][k] = sorted(new)
+    for k, tl in geo["texts"].items():
+        out["texts"][k] = [(s, x + delta if (a == 0 and x > c) else x, y + delta if (a == 1 and y > c) else y) for (s, x, y) in tl]
+    return out
+
+
+def drop_layers(geo, keys):
+    out = copy.copy(geo)
+    out["layers"] = {k: v for k, v in geo["layers"].items() if k not in keys}
+    out["cuts"] = {k: v for k, v in geo["cuts"].items() if k not in keys}
+    out["texts"] = {k: v for k, v in geo["texts"].items() if k not in keys}
+    return out
+
+
+def bbox(geo):
+    xs, ys = [], []
+    for polys in geo["layers"].values():
+        for q in polys:
+            xs += [p[0] for p in q["hull"]]; ys += [p[1] for p in q["hull"]]
+    for boxes in geo["cuts"].values():
+        for (x, y, w, h) in boxes:
+            xs += [x, x + w]; ys += [y, y + h]
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
+def boxes_of(geo, key):
+    """The polygons of a layer that are plain rectangles, as (x0, y0, x1, y1)."""
+    out = []
+    for q in geo["layers"].get(key, []):
+        if len(q["hull"]) == 4 and not q["holes"]:
+            xs = sorted({p[0] for p in q["hull"]}); ys = sorted({p[1] for p in q["hull"]})
+            if len(xs) == 2 and len(ys) == 2:
+                out.append((xs[0], ys[0], xs[1], ys[1]))
+    return out
+EOF
+cat > $A/scripts/pcells/esd_cells.py <<'EOF'
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""The ESD cell families: which reference cells are the templates, what their parameters are, where the cuts go.
+
+Pure Python (uses esd_stretch_engine only). Lengths in the interface are micrometres, inside database units (nm).
+Gates are found in the template itself: tall rectangles on Poly2 that cross a rectangle of COMP. The finger width W
+is the height of that COMP rectangle, the gate length L the width of the Poly2 rectangle.
+"""
+import os
+from esd_stretch_engine import load, stretch, drop_layers, boxes_of, StretchError
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+COMP, POLY, M3, V2 = "22/0", "30/0", "42/0", "38/0"
+GRID = 5   # nm
+
+FAMILIES = {
+    # output NMOS: nfet_06v0_dss, 4 legs of 2 fingers (shared drain in the middle of a leg), guard ring, metal stacks
+    "esd_nmos": {"templates": {"4T": "comp018green_out_paddrv_4T_NMOS_GROUP", "6T": "comp018green_out_paddrv_6T_NMOS_GROUP"},
+                 "l_free": True},
+    # output PMOS: pfet_06v0_dss, 12 fingers
+    "esd_pmos": {"templates": {"4T": "comp018green_out_paddrv_4T_PMOS_GROUP", "6T": "comp018green_out_paddrv_6T_PMOS_GROUP"},
+                 "l_free": True},
+}
+_cache = {}
+
+
+def template(family, name):
+    key = (family, name)
+    if key not in _cache:
+        geo = load(os.path.join(HERE, "refdata", FAMILIES[family]["templates"][name] + ".json.gz"))
+        _cache[key] = (geo, analyse(geo))
+    return _cache[key]
+
+
+def analyse(geo):
+    """Find the gates of a template: returns dict(w, l, gates=[x centre], ycut, comp=(x0,y0,x1,y1))."""
+    comps = boxes_of(geo, COMP)
+    gates = []
+    for (x0, y0, x1, y1) in boxes_of(geo, POLY):
+        if (y1 - y0) < 8 * (x1 - x0):
+            continue
+        cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
+        for c in comps:
+            if c[0] < x0 and x1 < c[2] and y0 < c[1] and c[3] < y1:
+                gates.append((x0, x1, c)); break
+    if not gates:
+        raise ValueError("no gate found in template")
+    ws = {g[2][3] - g[2][1] for g in gates}; ls = {g[1] - g[0] for g in gates}
+    assert len(ws) == 1 and len(ls) == 1, (ws, ls)
+    c = gates[0][2]
+    ycut = ((c[1] + c[3]) // 2) // GRID * GRID
+    return {"w": ws.pop(), "l": ls.pop(), "gates": sorted((g[0] + g[1]) // 2 // GRID * GRID for g in gates), "ycut": ycut,
+            "nf": len(gates)}
+
+
+def nearest_template(family, w_um, l_um):
+    """The template whose finger width is nearest (a tie goes to the wider one)."""
+    best = None
+    for name in FAMILIES[family]["templates"]:
+        _, info = template(family, name)
+        d = (abs(info["w"] - round(w_um * 1000)), -info["w"])
+        if best is None or d < best[0]:
+            best = (d, name)
+    return best[1]
+
+
+def generate(family, w_um=None, l_um=None, tmpl="auto", metal3=True):
+    """Geometry of a cell of the family. None for w_um / l_um means the template's own value."""
+    if tmpl == "auto":
+        tmpl = nearest_template(family, w_um, l_um) if w_um is not None else sorted(FAMILIES[family]["templates"])[0]
+    geo, info = template(family, tmpl)
+    w = info["w"] if w_um is None else int(round(w_um * 1000))
+    l = info["l"] if l_um is None else int(round(l_um * 1000))
+    if w % GRID or l % GRID:
+        raise StretchError("w and l must be multiples of 0.005 um")
+    g = stretch(geo, "y", info["ycut"], w - info["w"])
+    for gx in sorted(info["gates"], reverse=True):
+        g = stretch(g, "x", gx, l - info["l"])
+    if not metal3:
+        g = drop_layers(g, {M3, V2})
+    meta = {"family": family, "template": tmpl, "reference_cell": FAMILIES[family]["templates"][tmpl], "w_um": w / 1000, "l_um": l / 1000,
+            "nf": info["nf"], "w_total_um": w * info["nf"] / 1000, "template_w_um": info["w"] / 1000, "template_l_um": info["l"] / 1000}
+    return g, meta
+EOF
+cat > $A/scripts/pcells/esd_klayout.py <<'EOF'
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Bridge from the pure-Python geometry to klayout: write a geometry into a cell, turn a cell into regions."""
+import klayout.db as kdb
+
+
+def to_cell(geo, layout, cell):
+    for key, polys in geo["layers"].items():
+        l, d = (int(v) for v in key.split("/")); li = layout.layer(l, d)
+        for q in polys:
+            p = kdb.Polygon([kdb.Point(*pt) for pt in q["hull"]], True)   # raw: keep the points as they are
+            for h in q["holes"]:
+                p.insert_hole([kdb.Point(*pt) for pt in h], True)
+            cell.shapes(li).insert(p)
+    for key, boxes in geo["cuts"].items():
+        l, d = (int(v) for v in key.split("/")); li = layout.layer(l, d)
+        for (x, y, w, h) in boxes:
+            cell.shapes(li).insert(kdb.Box(x, y, x + w, y + h))
+    for key, tl in geo["texts"].items():
+        l, d = (int(v) for v in key.split("/")); li = layout.layer(l, d)
+        for (s, x, y) in tl:
+            cell.shapes(li).insert(kdb.Text(s, kdb.Trans(x, y)))
+
+
+def regions(layout, cell):
+    out = {}
+    for li in layout.layer_indexes():
+        r = kdb.Region(cell.begin_shapes_rec(li))
+        if not r.is_empty():
+            info = layout.get_info(li); out[f"{info.layer}/{info.datatype}"] = r.merged()
+    return out
+
+
+def xor_counts(ra, rb):
+    """Per layer: (polygon count, area in dbu2) of the XOR of two region dicts. Empty dict = identical."""
+    res = {}
+    for k in sorted(set(ra) | set(rb)):
+        x = ra.get(k, kdb.Region()) ^ rb.get(k, kdb.Region())
+        if not x.is_empty():
+            res[k] = (x.count(), x.area())
+    return res
+EOF
+cd $A/scripts/pcells && python3 -I - <<'EOF'
+import sys; sys.path.insert(0, '.')
+import klayout.db as kdb
+from esd_cells import *
+from esd_klayout import *
+G='/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds'
+src=kdb.Layout(); src.read(G)
+for fam in FAMILIES:
+    for t in FAMILIES[fam]["templates"]:
+        geo, info = template(fam, t); print(fam, t, {k: (v if k!='gates' else [x/1000 for x in v]) for k,v in info.items()})
+        g, meta = generate(fam, tmpl=t)
+        ly=kdb.Layout(); ly.dbu=src.dbu; c=ly.create_cell('x'); to_cell(g, ly, c)
+        print('   identity XOR vs PDK cell:', xor_counts(regions(ly,c), regions(src, src.cell(FAMILIES[fam]["templates"][t]))) or 'empty')
+EOF
+```
+
+</details>
+
+*[Record the gates in the reference data, then test identity for all templates and stretch each template to the other reference's size (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=/home/user/gf180_cm_ip__single2diff2single; cd $A/scripts/pcells && python3 -I - <<'EOF'
+p='extract_refdata.py'; s=open(p).read()
+a='''        if tx:
+            out["texts"][key] = sorted(tx)
+    return out
+'''
+b='''        if tx:
+            out["texts"][key] = sorted(tx)
+    # gates: tall rectangles of Poly2 over COMP, as (x0, y0, x1, y1); their height is the finger width, their width L
+    g = (kdb.Region(c.begin_shapes_rec(ly.layer(30, 0))) & kdb.Region(c.begin_shapes_rec(ly.layer(22, 0)))).merged()
+    out["gates"] = sorted((p.bbox().left, p.bbox().bottom, p.bbox().right, p.bbox().top) for p in g.each()
+                          if p.is_box() and p.bbox().height() >= 8 * p.bbox().width())
+    return out
+'''
+assert s.count(a)==1; open(p,'w').write(s.replace(a,b))
+p='esd_cells.py'; s=open(p).read()
+i=s.index('def analyse(geo):'); j=s.index('def nearest_template')
+new='''def analyse(geo):
+    """The gates of a template (recorded by extract_refdata.py): dict(w, l, gates=[x centre], ycut, nf)."""
+    gates = [tuple(g) for g in geo.get("gates", [])]
+    if not gates:
+        raise ValueError("no gate recorded in template")
+    ws = {g[3] - g[1] for g in gates}; ls = {g[2] - g[0] for g in gates}; ys = {(g[1], g[3]) for g in gates}
+    assert len(ws) == 1 and len(ls) == 1 and len(ys) == 1, (ws, ls, ys)
+    y0, y1 = ys.pop()
+    return {"w": ws.pop(), "l": ls.pop(), "gates": sorted((g[0] + g[2]) // 2 // GRID * GRID for g in gates),
+            "ycut": ((y0 + y1) // 2) // GRID * GRID, "nf": len(gates)}
+
+
+'''
+s=s[:i]+new+s[j:]
+s=s.replace('''Gates are found in the template itself: tall rectangles on Poly2 that cross a rectangle of COMP. The finger width W
+is the height of that COMP rectangle, the gate length L the width of the Poly2 rectangle.''','''The gates of a template are recorded in its reference data: the rectangles where Poly2 lies over COMP. The finger
+width W is their height, the gate length L their width.''')
+s=s.replace('from esd_stretch_engine import load, stretch, drop_layers, boxes_of, StretchError','from esd_stretch_engine import load, stretch, drop_layers, StretchError')
+open(p,'w').write(s)
+EOF
+G=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+python3 -I extract_refdata.py $G refdata comp018green_out_paddrv_4T_NMOS_GROUP comp018green_out_paddrv_6T_NMOS_GROUP comp018green_out_paddrv_4T_PMOS_GROUP comp018green_out_paddrv_6T_PMOS_GROUP comp018green_esd_cdm comp018green_esd_hbm >/dev/null
+python3 -I - <<'EOF'
+import sys; sys.path.insert(0, '.')
+import klayout.db as kdb
+from esd_cells import *
+from esd_klayout import *
+G='/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds'
+src=kdb.Layout(); src.read(G)
+def cell_of(g):
+    ly=kdb.Layout(); ly.dbu=src.dbu; c=ly.create_cell('x'); to_cell(g, ly, c); return regions(ly,c)
+for fam in FAMILIES:
+    for t in FAMILIES[fam]["templates"]:
+        geo, info = template(fam, t); print(fam, t, {k: (v if k!='gates' else [x/1000 for x in v]) for k,v in info.items()})
+        g, meta = generate(fam, tmpl=t)
+        print('   identity XOR vs PDK cell:', xor_counts(cell_of(g), regions(src, src.cell(FAMILIES[fam]["templates"][t]))) or 'empty')
+    # cross prediction: each template stretched to the other reference's W and L
+    names=list(FAMILIES[fam]["templates"])
+    for a,b in ((names[0],names[1]),(names[1],names[0])):
+        ib=template(fam,b)[1]
+        try:
+            g,_=generate(fam, w_um=ib['w']/1000, l_um=ib['l']/1000, tmpl=a)
+        except Exception as e:
+            print('   cross',a,'->',b,'FAILED',str(e)[:200]); continue
+        x=xor_counts(cell_of(g), regions(src, src.cell(FAMILIES[fam]["templates"][b])))
+        print('   cross',a,'->',b,{k:(n,round(ar*1e-6,2)) for k,(n,ar) in x.items()})
+EOF
+```
+
+</details>
+
+*[Let the engine choose its cut lines, add a verification script, and rerun identity and cross-prediction with the references aligned (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I - <<'EOF'
+p='esd_stretch_engine.py'; s=open(p).read()
+a='def drop_layers(geo, keys):'
+b='''def _gaps(geo, a, lo, hi):
+    """Vertex-free intervals of the polygon layers along the axis inside [lo, hi], widest first."""
+    vs = {lo, hi}
+    for polys in geo["layers"].values():
+        for q in polys:
+            for p in q["hull"]:
+                if lo < p[a] < hi:
+                    vs.add(p[a])
+            for h in q["holes"]:
+                for p in h:
+                    if lo < p[a] < hi:
+                        vs.add(p[a])
+    vs = sorted(vs)
+    return sorted(((v1 - v0, v0, v1) for v0, v1 in zip(vs, vs[1:])), reverse=True)
+
+
+def auto_stretch(geo, axis, lo, hi, delta, grid=5):
+    """Stretch by delta inside the range [lo, hi] of the axis, choosing the cut lines.
+
+    Growing: one cut in the middle of the widest vertex-free interval. Shrinking: the amount is taken from the
+    vertex-free intervals, widest first, each keeping at least one grid step; refused if they do not hold it.
+    Returns (geometry, list of (cut, delta) used)."""
+    a = 0 if axis == "x" else 1
+    if delta == 0:
+        return geo, []
+    gaps = _gaps(geo, a, lo, hi)
+    if delta > 0:
+        size, v0, v1 = gaps[0]
+        c = ((v0 + v1) // 2) // grid * grid
+        return stretch(geo, axis, c, delta), [(c, delta)]
+    need = -delta; plan = []
+    for size, v0, v1 in gaps:
+        take = min(need, (size - grid) // grid * grid)
+        if take > 0:
+            plan.append((v1 - grid, -take)); need -= take
+        if need == 0:
+            break
+    if need:
+        raise StretchError(f"cannot shrink by {-delta} along {axis} in [{lo}, {hi}]: the plain intervals hold only {-delta - need}")
+    for c, d in sorted(plan, reverse=True):          # from the far end, so that earlier cuts stay where they are
+        geo = stretch(geo, axis, c, d)
+    return geo, sorted(plan, reverse=True)
+
+
+def drop_layers(geo, keys):'''
+assert s.count(a)==1; open(p,'w').write(s.replace(a,b))
+p='esd_cells.py'; s=open(p).read()
+a='''    return {"w": ws.pop(), "l": ls.pop(), "gates": sorted((g[0] + g[2]) // 2 // GRID * GRID for g in gates),
+            "ycut": ((y0 + y1) // 2) // GRID * GRID, "nf": len(gates)}
+'''
+b='''    return {"w": ws.pop(), "l": ls.pop(), "gates": sorted((g[0], g[2]) for g in gates), "y": (y0, y1), "nf": len(gates)}
+'''
+assert s.count(a)==1; s=s.replace(a,b)
+a='''    g = stretch(geo, "y", info["ycut"], w - info["w"])
+    for gx in sorted(info["gates"], reverse=True):
+        g = stretch(g, "x", gx, l - info["l"])
+'''
+b='''    cuts = {}
+    g, cuts["w"] = auto_stretch(geo, "y", info["y"][0], info["y"][1], w - info["w"])
+    for (x0, x1) in sorted(info["gates"], reverse=True):       # from the right, so the gates further left stay put
+        g, cuts.setdefault("l", [None])[0] = auto_stretch(g, "x", x0, x1, l - info["l"])
+'''
+assert s.count(a)==1; s=s.replace(a,b)
+s=s.replace('from esd_stretch_engine import load, stretch, drop_layers, StretchError','from esd_stretch_engine import load, auto_stretch, drop_layers, StretchError')
+s=s.replace('''"template_l_um": info["l"] / 1000}''','''"template_l_um": info["l"] / 1000,
+            "origin_gate_corner": (info["gates"][0][0], info["y"][0]), "cuts": cuts}''')
+open(p,'w').write(s)
+EOF
+cat > verify_esd_cells.py <<'EOF'
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Checks of the ESD cell generator against the PDK cells.
+  identity : every template at its own W and L, XOR against the PDK cell (must be empty)
+  cross    : every template stretched to the other reference's W and L, XOR against that reference, the two aligned
+             at the lower left corner of the first gate (not expected to be empty: shows what differs between the
+             hand-drawn references beyond W and L)
+usage: verify_esd_cells.py <pdk gds> [identity|cross|all]
+"""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import klayout.db as kdb
+from esd_cells import FAMILIES, template, generate
+from esd_klayout import to_cell, regions, xor_counts
+
+
+def regs(g, dbu, shift=(0, 0)):
+    ly = kdb.Layout(); ly.dbu = dbu; c = ly.create_cell("x"); to_cell(g, ly, c)
+    r = regions(ly, c)
+    return {k: v.transformed(kdb.Trans(*shift)) for k, v in r.items()} if shift != (0, 0) else r
+
+
+def main():
+    gds = sys.argv[1]; what = sys.argv[2] if len(sys.argv) > 2 else "all"
+    src = kdb.Layout(); src.read(gds); ok = True
+    for fam, f in FAMILIES.items():
+        names = list(f["templates"])
+        if what in ("identity", "all"):
+            for t in names:
+                g, meta = generate(fam, tmpl=t)
+                x = xor_counts(regs(g, src.dbu), regions(src, src.cell(f["templates"][t])))
+                print(f"identity {fam} {t} (W {meta['w_um']} L {meta['l_um']} nf {meta['nf']}):", "XOR empty" if not x else f"DIFFERS {x}")
+                ok &= not x
+        if what in ("cross", "all") and len(names) == 2:
+            for a, b in ((names[0], names[1]), (names[1], names[0])):
+                gb, ib = template(fam, b)
+                try:
+                    g, meta = generate(fam, w_um=ib["w"] / 1000, l_um=ib["l"] / 1000, tmpl=a)
+                except Exception as e:
+                    print(f"cross {fam} {a} -> {b}: refused: {e}"); continue
+                oa = meta["origin_gate_corner"]; ob = (ib["gates"][0][0], ib["y"][0])
+                x = xor_counts(regs(g, src.dbu, (ob[0] - oa[0], ob[1] - oa[1])), regions(src, src.cell(f["templates"][b])))
+                print(f"cross {fam} {a} -> {b}:", {k: (n, round(ar * 1e-6, 2)) for k, (n, ar) in x.items()} or "XOR empty")
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    main()
+EOF
+python3 -I verify_esd_cells.py /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds 2>&1 | cut -c1-700
+```
+
+</details>
+
+**User (sent at 18:38 while the assistant was working):**
+
+like with the ihp pads, if consistent with the various and sundry power buses across the pads, the protection structures should move closer to the bondpad end of the custom pad.
+
+*[Write the KLayout PCell library and check, through the PCell path, that default and reference parameters reproduce the PDK cells (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/^import klayout.db as kdb$/try:\n    import pya as kdb          # inside the KLayout application\nexcept ImportError:\n    import klayout.db as kdb   # standalone Python module/' esd_klayout.py
+cat > esd_pcells.py <<'EOF'
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""KLayout PCell library gf180_cm_esd: the ESD transistor blocks of gf180mcu_ocd_io as parametric cells.
+
+  esd_nmos : output / clamp NMOS block (nfet_06v0_dss, 8 fingers, drain silicide block, guard ring, metal stacks)
+  esd_pmos : output / clamp PMOS block (pfet_06v0_dss, 12 fingers)
+
+Parameters: finger width w, gate length l, template (which hand-drawn reference is stretched), metal3 (keep the
+Metal3 straps and Via2 that tie the block to the pad's supply rails). At the default parameters each cell is the
+PDK reference cell, shape for shape. See README.md.
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    import pya
+except ImportError:
+    import klayout.db as pya
+from esd_cells import FAMILIES, template, generate
+from esd_stretch_engine import StretchError
+from esd_klayout import to_cell
+
+LIBRARY = "gf180_cm_esd"
+
+
+class EsdBlock(pya.PCellDeclarationHelper):
+    def __init__(self, family, default_template):
+        super().__init__()
+        self.family = family
+        _, info = template(family, default_template)
+        self.param("w", self.TypeDouble, "Finger width W (um)", default=info["w"] / 1000)
+        self.param("l", self.TypeDouble, "Gate length L (um)", default=info["l"] / 1000)
+        self.param("template", self.TypeString, "Template (reference cell that is stretched)", default="auto",
+                   choices=[("auto: nearest in W", "auto")] + [(f"{t}: {c}", t) for t, c in FAMILIES[family]["templates"].items()])
+        self.param("metal3", self.TypeBoolean, "Metal3 straps and Via2 to the pad rails", default=True)
+        self.param("nf", self.TypeInt, "Fingers", default=info["nf"], readonly=True)
+        self.param("w_total", self.TypeDouble, "Total width (um)", default=info["w"] * info["nf"] / 1000, readonly=True)
+        self.param("status", self.TypeString, "Status", default="ok", readonly=True)
+
+    def display_text_impl(self):
+        return f"{self.family} W={self.w:g} L={self.l:g} nf={self.nf} ({self.template})"
+
+    def coerce_parameters_impl(self):
+        self.w = round(self.w / 0.005) * 0.005
+        self.l = round(self.l / 0.005) * 0.005
+        try:
+            _, meta = generate(self.family, self.w, self.l, self.template, self.metal3)
+            self.nf = meta["nf"]; self.w_total = meta["w_total_um"]; self.status = "ok, template " + meta["template"]
+        except StretchError as e:
+            self.status = "refused: " + str(e)
+
+    def produce_impl(self):
+        try:
+            g, _ = generate(self.family, self.w, self.l, self.template, self.metal3)
+        except StretchError:
+            return            # empty cell; the reason is in the status parameter
+        to_cell(g, self.layout, self.cell)
+
+
+class EsdLibrary(pya.Library):
+    def __init__(self):
+        self.description = "ESD transistor blocks of gf180mcu_ocd_io, parametric (template stretch)"
+        self.layout().register_pcell("esd_nmos", EsdBlock("esd_nmos", "4T"))
+        self.layout().register_pcell("esd_pmos", EsdBlock("esd_pmos", "4T"))
+        self.register(LIBRARY)
+
+
+def load():
+    if pya.Library.library_by_name(LIBRARY) is None:
+        EsdLibrary()
+    return pya.Library.library_by_name(LIBRARY)
+
+
+if __name__ != "__main__":
+    pass
+EOF
+cat > load_esd_pcells.py <<'EOF'
+# Load the PCell library gf180_cm_esd into KLayout:  klayout -rm scripts/pcells/load_esd_pcells.py
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import esd_pcells
+esd_pcells.load()
+EOF
+python3 -I - <<'EOF'
+import sys; sys.path.insert(0,'.')
+import klayout.db as kdb, esd_pcells
+from esd_klayout import regions, xor_counts
+lib=esd_pcells.load(); print('library', lib.name(), [lib.layout().pcell_declaration(i).name() for i in lib.layout().pcell_ids()])
+src=kdb.Layout(); src.read('/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds')
+ly=kdb.Layout(); ly.dbu=src.dbu
+for pc,par,ref in [('esd_nmos',{},'comp018green_out_paddrv_4T_NMOS_GROUP'),('esd_nmos',{'w':37.0,'l':0.8},'comp018green_out_paddrv_6T_NMOS_GROUP'),
+                   ('esd_pmos',{},'comp018green_out_paddrv_4T_PMOS_GROUP'),('esd_pmos',{'w':60.0},'comp018green_out_paddrv_6T_PMOS_GROUP')]:
+    c=ly.create_cell(pc,'gf180_cm_esd',par); 
+    x=xor_counts(regions(ly,c), regions(src,src.cell(ref)))
+    print('PCell', pc, par or 'defaults', '->', c.name, c.pcell_parameters_by_name().get('status'), '| XOR vs', ref, ':', x or 'empty')
+EOF
+```
+
+</details>
+
+*[Sweep both PCells over finger width and gate length, check gate count, gate size and silicide-block widths, and write all variants into one GDS (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > sweep_esd_cells.py <<'EOF'
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Sweep the PCells of gf180_cm_esd over W and L, check each variant's structure, and write them into one GDS for DRC.
+
+Structure checks per variant (against the template it was made from):
+  gates  : number of gates, and that every gate is W x L
+  sab    : the set of widths of the silicide-block strips beside the gates (source side and drain side) is unchanged
+usage: sweep_esd_cells.py <out.gds> [<out.tsv>]
+"""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import klayout.db as kdb
+import esd_pcells
+from esd_cells import template
+
+SWEEP = {"esd_nmos": {"w": [20, 30, 37, 38, 50, 60, 80], "l": [0.7, 0.8, 1.15, 2.0]},
+         "esd_pmos": {"w": [20, 30, 40, 50, 60, 80], "l": [0.7, 1.0, 2.0]}}
+
+
+def structure(ly, c):
+    R = lambda l, d: kdb.Region(c.begin_shapes_rec(ly.layer(l, d))).merged()
+    comp, poly, sab = R(22, 0), R(30, 0), R(49, 0)
+    gates = [p.bbox() for p in (poly & comp).merged().each() if p.bbox().height() >= 8 * p.bbox().width()]
+    fingers = kdb.Region()
+    for g in gates:
+        fingers.insert(kdb.Box(g.left - 20000, g.bottom, g.right + 20000, g.top))
+    strips = ((sab & comp) - poly) & fingers.merged()
+    return (len(gates), sorted({(g.height(), g.width()) for g in gates}), sorted({p.bbox().width() for p in strips.each()}))
+
+
+def main():
+    out = sys.argv[1]; tsv = open(sys.argv[2], "w") if len(sys.argv) > 2 else None
+    esd_pcells.load()
+    ly = kdb.Layout(); ly.dbu = 0.001; top = ly.create_cell("esd_sweep")
+    x = 0; y = 0; rowh = 0; n = 0; bad = 0
+    hdr = "pcell\tw_um\tl_um\ttemplate\tstatus\tgates\tgate_w_x_l_nm\tsab_strip_widths_nm\tsab_same_as_template\tbbox_um"
+    print(hdr); tsv and tsv.write(hdr + "\n")
+    for pc, sw in SWEEP.items():
+        refs = {}
+        for t in ("4T", "6T"):
+            l0 = kdb.Layout(); l0.dbu = 0.001; c0 = l0.create_cell(pc, esd_pcells.LIBRARY, {"template": t, "w": template(pc, t)[1]["w"] / 1000, "l": template(pc, t)[1]["l"] / 1000})
+            refs[t] = structure(l0, c0)[2]
+        for w in sw["w"]:
+            for l in sw["l"]:
+                from esd_cells import generate, nearest_template
+                from esd_stretch_engine import StretchError
+                t = nearest_template(pc, w, l)
+                try:
+                    generate(pc, w, l, t); status = "ok"
+                except StretchError as e:
+                    status = "refused: " + str(e)[:90]
+                row = [pc, w, l, t, status]
+                if status == "ok":
+                    c = ly.create_cell(pc, esd_pcells.LIBRARY, {"w": float(w), "l": float(l), "template": t})
+                    ng, dims, sabw = structure(ly, c)
+                    good = dims == [(int(round(w * 1000)), int(round(l * 1000)))] and sabw == refs[t]
+                    bad += not good
+                    b = c.bbox()
+                    top.insert(kdb.CellInstArray(c.cell_index(), kdb.Trans(x - b.left, y - b.bottom)))
+                    x += b.width() + 20000; rowh = max(rowh, b.height()); n += 1
+                    if n % 6 == 0:
+                        x = 0; y += rowh + 20000; rowh = 0
+                    row += [ng, dims, sabw, "yes" if sabw == refs[t] else "NO", f"{b.width()/1000:.2f} x {b.height()/1000:.2f}"]
+                line = "\t".join(str(v) for v in row); print(line); tsv and tsv.write(line + "\n")
+    ly.write(out)
+    print("variants written:", n, "structure failures:", bad, "top cell esd_sweep ->", out)
+
+
+if __name__ == "__main__":
+    main()
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; python3 -I sweep_esd_cells.py $S/pc/out/esd_sweep.gds $S/pc/out/esd_sweep.tsv 2>&1 | cut -c1-250
+```
+
+</details>
+
+*[Run the PDK's KLayout DRC on the GDS with all 46 swept PCell variants (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; K=/foss/pdks/gf180mcuD/libs.tech/klayout/tech; cd $S/pc/out && t0=$(date +%s) && klayout -b -r $K/drc/gf180mcu.drc -rd input=$S/pc/out/esd_sweep.gds -rd topcell=esd_sweep -rd report=$S/pc/out/drc_esd_sweep.lyrdb -rd variant=gf180mcuD -rd run_mode=deep -rd threads=2 > $S/pc/out/drc_esd_sweep.log 2>&1; echo "rc $? time $(( $(date +%s) - t0 )) s"; python3 -I $S/gut/tools/lyrdb_counts.py $S/pc/out/drc_esd_sweep.lyrdb
+```
+
+</details>
+
+*[Map the supply rails on Metal3 above the resistor-and-diode block and find where the block connects to them (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; cat > $S/gut/tools/rails.py <<'EOF'
+"""Rail map of a pad: per supply net, the y intervals covered by Metal3 of the rail cell (pad coordinates),
+and the Metal3 shapes of the resistor-and-diode block with their nets."""
+import sys, klayout.db as kdb
+sys.path.insert(0, sys.argv[3])
+from gut_pad import extract
+gds, top = sys.argv[1], sys.argv[2]
+ly = kdb.Layout(); ly.read(gds); u = ly.dbu; tc = ly.cell(top)
+l2n, R = extract(ly, tc)
+f = lambda v: f"{v*u:.2f}"
+base = [i for i in tc.each_inst() if "BASE" in i.cell.name or i.cell.name.endswith("_base")][0]
+cdm = [i for i in base.cell.each_inst() if i.cell.name == "comp018green_esd_cdm"][0]
+cb = cdm.bbox().transformed(base.trans); print("cdm block in pad coordinates: y", f(cb.bottom), "..", f(cb.top), "x", f(cb.left), "..", f(cb.right), "| base origin y", f(base.trans.disp.y))
+win = kdb.Region(kdb.Box(cb.left, 0, cb.right, 400000000))
+for net in l2n.netlist().circuit_by_name(top).each_net():
+    if not net.name: continue
+    m3 = l2n.shapes_of_net(net, R["m3"], True)
+    col = (m3 & win).merged()
+    iv = sorted({(p.bbox().bottom, p.bbox().top) for p in col.each()})
+    mg = []
+    for a, b in iv:
+        if mg and a <= mg[-1][1]: mg[-1][1] = max(mg[-1][1], b)
+        else: mg.append([a, b])
+    print(f"{net.name:5s} Metal3 over the block's columns, y intervals:", " ".join(f"{f(a)}-{f(b)}" for a, b in mg)[:600])
+    inblk = (m3 & kdb.Region(cb)).merged()
+    v2 = (l2n.shapes_of_net(net, R["v2"], True) & kdb.Region(cb))
+    if not v2.is_empty(): print(f"      Via2 of {net.name} inside the block: {v2.count()} boxes, y {f(v2.bbox().bottom)}..{f(v2.bbox().top)}, x {f(v2.bbox().left)}..{f(v2.bbox().right)}")
+EOF
+python3 -I $S/gut/tools/rails.py $S/gut/out/gf180_cm_io__asig_out.gds gf180_cm_io__asig_out /home/user/gf180_cm_ip__single2diff2single/scripts/pad_gut 2>&1 | cut -c1-700
+```
+
+</details>
+
+*[Check whether the supply parts of the resistor-and-diode block are joined inside the block or only through the rails; look at the DRC job (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; python3 -I - <<'EOF'
+import sys; sys.path.insert(0,'/home/user/gf180_cm_ip__single2diff2single/scripts/pad_gut')
+import klayout.db as kdb
+from gut_pad import extract
+ly=kdb.Layout(); ly.read('/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds'); u=ly.dbu
+c=ly.cell('comp018green_esd_cdm'); l2n,R=extract(ly,c)
+print('block bbox y',c.bbox().bottom*u,c.bbox().top*u)
+for net in l2n.netlist().circuit_by_name(c.name).each_net():
+    v2=l2n.shapes_of_net(net,R['v2'],True); m2=l2n.shapes_of_net(net,R['m2'],True); m3=l2n.shapes_of_net(net,R['m3'],True)
+    if v2.count() or m2.count()>3:
+        ys=sorted({(p.bbox().bottom,p.bbox().top) for p in m3.merged().each()})
+        print(f"net {net.cluster_id}: via2 {v2.count()}, M3 pieces y {[(round(a*u,2),round(b*u,2)) for a,b in ys]}, M2 bbox y {m2.bbox().bottom*u:.2f}..{m2.bbox().top*u:.2f} x {m2.bbox().left*u:.2f}..{m2.bbox().right*u:.2f}, contacts {l2n.shapes_of_net(net,R['cont'],True).count()}")
+EOF
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/tasks/bxae5klon.output 2>/dev/null | tail -3 | cut -c1-600
+```
+
+</details>
+
+*[Check the progress of the DRC run on the sweep (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; tail -c 300 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/tasks/bxae5klon.output; echo; tail -2 $S/pc/out/drc_esd_sweep.log | cut -c1-200; grep -c 'Executing rule' $S/pc/out/drc_esd_sweep.log; ls -la $S/pc/out | cut -c24- | head
+```
+
+</details>
+
+*[Assign the DRC violations of the sweep to the individual variants (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I - <<'EOF'
+p='sweep_esd_cells.py'; s=open(p).read()
+a='''                    row += [ng, dims, sabw, "yes" if sabw == refs[t] else "NO", f"{b.width()/1000:.2f} x {b.height()/1000:.2f}"]'''
+b='''                    row += [ng, dims, sabw, "yes" if sabw == refs[t] else "NO", f"{b.width()/1000:.2f} x {b.height()/1000:.2f}",
+                            f"{px},{py},{px + b.width()},{py + b.height()}"]'''
+assert s.count(a)==1; s=s.replace(a,b)
+a='''                    top.insert(kdb.CellInstArray(c.cell_index(), kdb.Trans(x - b.left, y - b.bottom)))'''
+b='''                    top.insert(kdb.CellInstArray(c.cell_index(), kdb.Trans(x - b.left, y - b.bottom))); px, py = x, y'''
+assert s.count(a)==1; s=s.replace(a,b)
+s=s.replace('sab_same_as_template\\tbbox_um"','sab_same_as_template\\tbbox_um\\tplaced_at_nm"')
+open(p,'w').write(s)
+EOF
+cat > drc_by_variant.py <<'EOF'
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Assign the items of a KLayout DRC report of the sweep GDS to the swept variants (by position).
+usage: drc_by_variant.py <report.lyrdb> <sweep.tsv> [rule to list positions of]"""
+import sys, re, xml.etree.ElementTree as ET
+from collections import Counter, defaultdict
+rep, tsv = sys.argv[1], sys.argv[2]
+var = []
+for l in open(tsv).read().splitlines()[1:]:
+    f = l.split("\t")
+    if len(f) > 10:
+        x0, y0, x1, y1 = (int(v) for v in f[10].split(",")); var.append((f[0], f[1], f[2], f[3], x0, y0, x1, y1))
+per = defaultdict(Counter); glob = Counter()
+for it in ET.parse(rep).getroot().find("items"):
+    cat = it.find("category").text.strip("'")
+    m = re.search(r"\(?(-?[\d.]+),(-?[\d.]+)", it.find("values").find("value").text)
+    x, y = float(m.group(1)) * 1000, float(m.group(2)) * 1000
+    hit = [v for v in var if v[4] - 1 <= x <= v[6] + 1 and v[5] - 1 <= y <= v[7] + 1]
+    if hit: per[hit[0][:4]][cat] += 1
+    else: glob[cat] += 1
+print("not inside a variant (whole-layout rules):", dict(glob))
+clean = [k for k in (v[:4] for v in var) if not per.get(k)]
+print("variants:", len(var), "clean:", len(clean))
+for k in (v[:4] for v in var):
+    if per.get(k): print("  ", *k, dict(sorted(per[k].items())))
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; python3 -I sweep_esd_cells.py $S/pc/out/esd_sweep.gds $S/pc/out/esd_sweep.tsv | tail -1 | cut -c1-60; python3 -I drc_by_variant.py $S/pc/out/drc_esd_sweep.lyrdb $S/pc/out/esd_sweep.tsv | cut -c1-200
+```
+
+</details>
+
+*[Name each swept variant's cell, rerun the DRC and group the violations by variant (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I - <<'EOF'
+p='sweep_esd_cells.py'; s=open(p).read()
+a='''f"{px},{py},{px + b.width()},{py + b.height()}"]'''; assert s.count(a)==1
+s=s.replace(a,'''c.name]''')
+s=s.replace('; px, py = x, y','')
+s=s.replace('bbox_um\\tplaced_at_nm"','bbox_um\\tcell"')
+a='''                    c = ly.create_cell(pc, esd_pcells.LIBRARY, {"w": float(w), "l": float(l), "template": t})
+'''
+b='''                    c = ly.create_cell(pc, esd_pcells.LIBRARY, {"w": float(w), "l": float(l), "template": t})
+                    c = ly.cell(ly.convert_cell_to_static(c.cell_index()))
+                    c.name = f"{pc}_w{w:g}_l{l:g}_{t}".replace(".", "p")
+'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+p='drc_by_variant.py'; s=open(p).read()
+i=s.index('var = []'); 
+s=s[:i]+'''var = {}
+for l in open(tsv).read().splitlines()[1:]:
+    f = l.split("\\t")
+    if len(f) > 10:
+        var[f[10]] = tuple(f[:4])
+per = defaultdict(Counter); other = defaultdict(Counter)
+for it in ET.parse(rep).getroot().find("items"):
+    cat = it.find("category").text.strip("'"); cell = it.find("cell").text
+    (per[cell] if cell in var else other[cell])[cat] += 1
+print("items reported in other cells:", {k: dict(v) for k, v in other.items()})
+print("variants:", len(var), "clean:", sum(1 for c in var if not per.get(c)))
+tot = Counter()
+for c in var:
+    if per.get(c):
+        print("  ", c, dict(sorted(per[c].items()))); tot.update(per[c].keys())
+print("number of variants per rule:", dict(sorted(tot.items())))
+'''
+s=s.replace('(by position)','(by the cell the item is reported in)')
+open(p,'w').write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; K=/foss/pdks/gf180mcuD/libs.tech/klayout/tech; python3 -I sweep_esd_cells.py $S/pc/out/esd_sweep.gds $S/pc/out/esd_sweep.tsv | tail -1 | cut -c1-60
+cd $S/pc/out && klayout -b -r $K/drc/gf180mcu.drc -rd input=$S/pc/out/esd_sweep.gds -rd topcell=esd_sweep -rd report=$S/pc/out/drc_esd_sweep.lyrdb -rd variant=gf180mcuD -rd run_mode=deep -rd threads=2 > $S/pc/out/drc_esd_sweep.log 2>&1; python3 -I /home/user/gf180_cm_ip__single2diff2single/scripts/pcells/drc_by_variant.py $S/pc/out/drc_esd_sweep.lyrdb $S/pc/out/esd_sweep.tsv | cut -c1-260
+```
+
+</details>
+
+*[Read the rule texts and one example location for each violated rule (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; python3 -I - $S/pc/out/drc_esd_sweep.lyrdb <<'EOF'
+import sys, xml.etree.ElementTree as ET
+root=ET.parse(sys.argv[1]).getroot()
+desc={c.find('name').text: (c.find('description').text or '')[:150] for c in root.find('categories')}
+for k in ('CO.10','SB.4','SB.8','CO.6','CO.3','M1.2a','V2.4a','M3.1'): print(k, '=', desc.get(k))
+seen={}
+for it in root.find('items'):
+    cat=it.find('category').text.strip("'"); cell=it.find('cell').text
+    if (cat,cell) in seen or cell not in ('esd_nmos_w80_l2_4T','esd_nmos_w38_l0p8_4T','esd_nmos_w30_l0p8_6T'): continue
+    seen[(cat,cell)]=1; print(cell, cat, it.find('values').find('value').text[:110])
+EOF
+```
+
+</details>
+
+*[Fix the three causes in the stretch rules, then rerun identity, the sweep and its DRC (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/pcells && python3 -I - <<'EOF'
+p='esd_stretch_engine.py'; s=open(p).read()
+a='''            same_run = bool(below and above and pm and (above[0] - below[-1]) * 2 <= 3 * pm)'''
+b='''            # the cut passes through a regular row only if its two neighbours are at the row pitch and close together
+            same_run = bool(below and above and pm and (above[0] - below[-1]) * 2 <= 3 * pm and (above[0] - below[-1]) <= 4 * size)'''
+assert s.count(a)==1; s=s.replace(a,b)
+a='''                below = [p for p in below if p <= c + delta]'''
+b='''                below = [p for p in below if p + size <= c + delta]      # nothing that reaches into the removed band stays'''
+assert s.count(a)==1; s=s.replace(a,b)
+i=s.index('def auto_stretch('); j=s.index('def drop_layers(')
+new='''def auto_stretch(geo, axis, lo, hi, delta, keep=1000, grid=5):
+    """Stretch by delta inside the range [lo, hi] of the axis, choosing the cut lines.
+
+    Growing: one cut in the middle of the widest vertex-free interval. Shrinking: the amount is taken from the
+    vertex-free intervals, widest first; each keeps at least `keep` (so no sliver and no tight spacing is made) and
+    the removed band sits in the middle of its interval. Refused if the intervals do not hold the amount.
+    Returns (geometry, list of (cut, delta) used)."""
+    a = 0 if axis == "x" else 1
+    if delta == 0:
+        return geo, []
+    gaps = _gaps(geo, a, lo, hi)
+    if delta > 0:
+        size, v0, v1 = gaps[0]
+        c = ((v0 + v1) // 2) // grid * grid
+        return stretch(geo, axis, c, delta), [(c, delta)]
+    need = -delta; plan = []
+    for size, v0, v1 in gaps:
+        take = min(need, (size - keep) // grid * grid)
+        if take > 0:
+            c = (v1 - (size - take) // 2) // grid * grid
+            plan.append((c, -take)); need -= take
+        if need == 0:
+            break
+    if need:
+        raise StretchError(f"cannot shrink by {-delta / 1000:g} um along {axis}: the plain stretches of the template hold only "
+                           f"{(-delta - need) / 1000:g} um (each keeps {keep / 1000:g} um)")
+    for c, d in sorted(plan, reverse=True):          # from the far end, so that earlier cuts stay where they are
+        geo = stretch(geo, axis, c, d)
+    return geo, sorted(plan, reverse=True)
+
+
+'''
+s=s[:i]+new+s[j:]; open(p,'w').write(s)
+p='esd_cells.py'; s=open(p).read()
+i=s.index('def nearest_template('); j=s.index('def generate(')
+new='''def nearest_template(family, w_um, l_um):
+    """Among the templates whose gate is not longer than asked for (a gate is never shrunk), the one whose finger
+    width is nearest; a tie goes to the wider one. None if the gate length asked for is below every template's."""
+    best = None
+    for name in FAMILIES[family]["templates"]:
+        _, info = template(family, name)
+        if l_um is not None and info["l"] > round(l_um * 1000):
+            continue
+        d = (abs(info["w"] - round(w_um * 1000)), -info["w"])
+        if best is None or d < best[0]:
+            best = (d, name)
+    return best[1] if best else None
+
+
+'''
+s=s[:i]+new+s[j:]
+a='''    geo, info = template(family, tmpl)
+'''
+b='''    if tmpl is None:
+        raise StretchError(f"gate length {l_um:g} um is below that of every template of {family}")
+    geo, info = template(family, tmpl)
+'''
+assert s.count(a)==1; s=s.replace(a,b)
+a='''        raise StretchError("w and l must be multiples of 0.005 um")
+'''
+b='''        raise StretchError("w and l must be multiples of 0.005 um")
+    if l < info["l"]:
+        raise StretchError(f"gate length {l / 1000:g} um is below template {tmpl}'s {info['l'] / 1000:g} um; gates are not shrunk")
+'''
+assert s.count(a)==1; s=s.replace(a,b)
+a='''        g, cuts.setdefault("l", [None])[0] = auto_stretch(g, "x", x0, x1, l - info["l"])'''
+b='''        g, cuts["l"] = auto_stretch(g, "x", x0, x1, l - info["l"], keep=300)'''
+assert s.count(a)==1; s=s.replace(a,b)
+open(p,'w').write(s)
+p='sweep_esd_cells.py'; s=open(p).read()
+a='''                    generate(pc, w, l, t); status = "ok"'''
+assert s.count(a)==1
+s=s.replace(a,'''                    generate(pc, w, l, t if t else "auto"); status = "ok"''')
+s=s.replace('''                row = [pc, w, l, t, status]''','''                row = [pc, w, l, t or "-", status]''')
+open(p,'w').write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; K=/foss/pdks/gf180mcuD/libs.tech/klayout/tech; G=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+python3 -I verify_esd_cells.py $G identity; python3 -I sweep_esd_cells.py $S/pc/out/esd_sweep.gds $S/pc/out/esd_sweep.tsv | grep -v '	ok	' | cut -c1-230
+cd $S/pc/out && klayout -b -r $K/drc/gf180mcu.drc -rd input=$S/pc/out/esd_sweep.gds -rd topcell=esd_sweep -rd report=$S/pc/out/drc_esd_sweep.lyrdb -rd variant=gf180mcuD -rd run_mode=deep -rd threads=2 > $S/pc/out/drc_esd_sweep.log 2>&1; python3 -I /home/user/gf180_cm_ip__single2diff2single/scripts/pcells/drc_by_variant.py $S/pc/out/drc_esd_sweep.lyrdb $S/pc/out/esd_sweep.tsv | cut -c1-260
+```
+
+</details>
+
+**User (sent at 18:47 while the assistant was working):**
+
+Sanity check against https://gitea.osmocom.org/no2/gf180mcu_no2_chipalooza_3__usb_tests/
+
+*[Commit and push the PCell library with its verification outputs; list the foundry manual's tables on ESD transistors (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; A=/home/user/gf180_cm_ip__single2diff2single; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; G=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+mkdir -p $A/scripts/pcells/verification; cd $A/scripts/pcells
+python3 -I verify_esd_cells.py $G all > verification/identity_and_cross.txt 2>&1 || true
+cp $S/pc/out/esd_sweep.tsv verification/sweep.tsv
+python3 -I drc_by_variant.py $S/pc/out/drc_esd_sweep.lyrdb $S/pc/out/esd_sweep.tsv > verification/sweep_drc.txt
+rm -rf __pycache__; rm -f refdata/comp018green_esd_cdm.json.gz refdata/comp018green_esd_hbm.json.gz
+cd $A; git add scripts/pcells; git status -s | head -20; git commit -q -m "scripts/pcells : KLayout PCell library gf180_cm_esd (esd_nmos, esd_pmos) by template stretch; reference data, verification (identity XOR, sweep, DRC)
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git log --oneline -1 | cut -c1-80
+echo "== DRM tables on HV ESD devices"; ls /home/user/upstream/gf180mcu-pdk/docs/physical_verification/design_manual/tables_clear 2>/dev/null | grep -i 'sab\|esd' | head -20
+```
+
+</details>
+
+*[Read the foundry manual's guideline tables for 5 V and 6 V ESD transistors and measure the slot 15 ESD transistors in its GDS (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/home/user/upstream/gf180mcu-pdk/docs/physical_verification/design_manual/tables_clear; for f in 58_HV_SAB_MOSFET_168.csv 59_HV2_SAB_MOSFET_170.csv; do echo "== $f"; cut -c1-260 $D/$f | head -24; done
+echo "== slot 15 ESD transistors, measured in its GDS"; cd /home/user/gf180_cm_ip__single2diff2single/scripts/pcells && python3 -I - <<'EOF'
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read('/home/user/upstream/gf180mcu_no2_chipalooza_3__usb_tests/final/gds/slot_15.gds'); u=ly.dbu
+c=ly.cell('slot_15'); R=lambda l,d: kdb.Region(c.begin_shapes_rec(ly.layer(l,d))).merged()
+esd=R(24,5); comp,poly,sab,cont=R(22,0),R(30,0),R(49,0),R(33,0)
+print('ESD_MK shapes', esd.count(), [(round(p.bbox().width()*u,2), round(p.bbox().height()*u,2)) for p in esd.each()][:4])
+e0=kdb.Region(list(esd.each())[0].bbox())
+gates=[p.bbox() for p in ((poly&comp)&e0).merged().each()]
+dims=sorted({(g.width(),g.height()) for g in gates}); print('gates in one ESD block:', len(gates), 'sizes (nm):', dims)
+strips=((sab&comp)-poly)&e0
+print('silicide-block strip sizes beside gates (nm):', sorted({(p.bbox().width(),p.bbox().height()) for p in strips.each()}))
+cc=cont&e0; col={}
+for p in cc.each():
+    b=p.bbox(); col.setdefault(b.left if dims[0][0]<dims[0][1] else b.bottom,[]).append(b.bottom if dims[0][0]<dims[0][1] else b.left)
+pit=sorted({b-a for v in col.values() for a,b in zip(sorted(v),sorted(v)[1:])})
+print('contacts in block', cc.count(), 'size', sorted({(p.bbox().width(),p.bbox().height()) for p in cc.each()}), 'row pitches (nm)', pit[:5], 'per row', sorted({len(v) for v in col.values()}))
+EOF
+```
+
+</details>
+
+*[Read the remaining guideline rows (silicide block and contact distances) for 6 V and 3.3 V ESD transistors (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/home/user/upstream/gf180mcu-pdk/docs/physical_verification/design_manual/tables_clear; for f in 58_HV_SAB_MOSFET_168.csv 59_HV2_SAB_MOSFET_170.csv 57_LV_SAB_MOSFET_163.csv; do echo "== $f"; python3 -I -c "
+import csv,sys
+rows=list(csv.reader(open(sys.argv[1])))
+for r in rows:
+    k=r[0].replace('\n',' ')
+    if any(x in k for x in ('.8','.9','.10','.11','.12','.7')): print(' | '.join(c.replace('\n',' ')[:150] for c in r))" $D/$f; done
+```
+
+</details>
+
+*[Add the foundry manual's ESD transistor size rules to the PCells, then rerun identity, the sweep and its DRC (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I - <<'EOF'
+p='esd_cells.py'; s=open(p).read()
+a='''_cache = {}
+'''
+b='''# Foundry design manual (google/gf180mcu-pdk de3240d, docs/physical_verification/design_manual/tables_clear/
+# 58_HV_SAB_MOSFET_168.csv and 59_HV2_SAB_MOSFET_170.csv), rules HVNESD / HVPESD .3, .4(b), .4(c), .6(b), .6(c).
+# These rules are not in the KLayout DRC deck, so they are checked here. Lengths in um.
+GUIDELINE = {"esd_nmos": {"rule": "HVNESD", "l_min": 0.8, "w_min": 20, "w_max": 60, "total_min": 200, "total_max": 720, "w_rec": 25, "total_rec": 300},
+             "esd_pmos": {"rule": "HVPESD", "l_min": 0.7, "w_min": 20, "w_max": 60, "total_min": 300, "total_max": 720, "w_rec": 25, "total_rec": 450}}
+_cache = {}
+
+
+def guideline_check(family, w_um, l_um, nf):
+    """List of the manual's ESD transistor rules that a size breaks (empty list: inside the rules)."""
+    g = GUIDELINE[family]; r = g["rule"]; out = []
+    if l_um < g["l_min"]: out.append(f"G_{r}.3: channel length {l_um:g} < {g['l_min']:g}")
+    if w_um < g["w_min"]: out.append(f"{r}.4(b): finger width {w_um:g} < {g['w_min']:g}")
+    if w_um > g["w_max"]: out.append(f"{r}.4(c): finger width {w_um:g} > {g['w_max']:g}")
+    if w_um * nf < g["total_min"]: out.append(f"{r}.6(b): total width {w_um * nf:g} < {g['total_min']:g}")
+    if w_um * nf > g["total_max"]: out.append(f"{r}.6(c): total width {w_um * nf:g} > {g['total_max']:g}")
+    return out
+'''
+assert s.count(a)==1; s=s.replace(a,b)
+a='def generate(family, w_um=None, l_um=None, tmpl="auto", metal3=True):'
+assert s.count(a)==1; s=s.replace(a,'def generate(family, w_um=None, l_um=None, tmpl="auto", metal3=True, guideline=True):')
+a='''    cuts = {}
+'''
+b='''    broken = guideline_check(family, w / 1000, l / 1000, info["nf"])
+    if broken and guideline:
+        raise StretchError("outside the foundry's ESD transistor rules: " + "; ".join(broken))
+    cuts = {}
+'''
+assert s.count(a)==1; s=s.replace(a,b)
+s=s.replace('''"origin_gate_corner": (info["gates"][0][0], info["y"][0]), "cuts": cuts}''','''"origin_gate_corner": (info["gates"][0][0], info["y"][0]), "cuts": cuts, "guideline_broken": broken}''')
+open(p,'w').write(s)
+p='esd_pcells.py'; s=open(p).read()
+a='''        self.param("nf", self.TypeInt,'''
+b='''        self.param("guideline", self.TypeBoolean, "Refuse sizes outside the foundry's ESD transistor rules", default=True)
+        self.param("nf", self.TypeInt,'''
+assert s.count(a)==1; s=s.replace(a,b)
+s=s.replace('generate(self.family, self.w, self.l, self.template, self.metal3)','generate(self.family, self.w, self.l, self.template, self.metal3, self.guideline)')
+s=s.replace('''self.status = "ok, template " + meta["template"]''','''self.status = "ok, template " + meta["template"] + ("; outside: " + "; ".join(meta["guideline_broken"]) if meta["guideline_broken"] else "")''')
+s=s.replace('''Parameters: finger width w, gate length l, template (which hand-drawn reference is stretched), metal3 (keep the
+Metal3 straps and Via2 that tie the block to the pad's supply rails).''','''Parameters: finger width w, gate length l, template (which hand-drawn reference is stretched), metal3 (keep the
+Metal3 straps and Via2 that tie the block to the pad's supply rails), guideline (refuse sizes outside the foundry
+manual's rules for ESD transistors, which the DRC deck does not check).''')
+open(p,'w').write(s)
+p='sweep_esd_cells.py'; s=open(p).read()
+a='''SWEEP = {"esd_nmos": {"w": [20, 30, 37, 38, 50, 60, 80], "l": [0.7, 0.8, 1.15, 2.0]},
+         "esd_pmos": {"w": [20, 30, 40, 50, 60, 80], "l": [0.7, 1.0, 2.0]}}'''
+b='''SWEEP = {"esd_nmos": {"w": [20, 25, 30, 37, 38, 50, 60, 80], "l": [0.7, 0.8, 1.15, 2.0]},
+         "esd_pmos": {"w": [20, 25, 30, 40, 50, 60, 80], "l": [0.7, 1.0, 2.0]}}'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; K=/foss/pdks/gf180mcuD/libs.tech/klayout/tech; G=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+python3 -I verify_esd_cells.py $G identity | cut -c1-80; python3 -I sweep_esd_cells.py $S/pc/out/esd_sweep.gds $S/pc/out/esd_sweep.tsv > $S/pc/out/sweep.out; grep -c '	ok	' $S/pc/out/sweep.out; grep 'refused' $S/pc/out/sweep.out | cut -f1-3,5 | cut -c1-170 | sort -u -k4 | head -12; tail -1 $S/pc/out/sweep.out | cut -c1-60
+cd $S/pc/out && klayout -b -r $K/drc/gf180mcu.drc -rd input=$S/pc/out/esd_sweep.gds -rd topcell=esd_sweep -rd report=$S/pc/out/drc_esd_sweep.lyrdb -rd variant=gf180mcuD -rd run_mode=deep -rd threads=2 > $S/pc/out/drc_esd_sweep.log 2>&1; python3 -I /home/user/gf180_cm_ip__single2diff2single/scripts/pcells/drc_by_variant.py $S/pc/out/drc_esd_sweep.lyrdb $S/pc/out/esd_sweep.tsv | cut -c1-260
+```
+
+</details>
+
+All 33 in-rule sizes are DRC clean and out-of-rule sizes are refused. Writing the READMEs and the report section now, then journal, chat log and push.
+
+*[Refresh the verification outputs and write the README of the PCell library (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+set -e; A=/home/user/gf180_cm_ip__single2diff2single; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; G=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+cd $A/scripts/pcells; python3 -I verify_esd_cells.py $G all > verification/identity_and_cross.txt 2>&1 || true; cp $S/pc/out/esd_sweep.tsv verification/sweep.tsv; python3 -I drc_by_variant.py $S/pc/out/drc_esd_sweep.lyrdb $S/pc/out/esd_sweep.tsv > verification/sweep_drc.txt; rm -rf __pycache__
+cat > README.md <<'EOF'
+# scripts/pcells: KLayout PCell library `gf180_cm_esd`
+
+Parametric versions of the ESD transistor blocks of the pad library `gf180mcu_ocd_io` (PDK `gf180mcuD`), written on
+2026-11-29. These are the blocks that stay in the gutted pads of `scripts/pad_gut/`.
+
+| PCell | Device | Fingers | Templates (PDK cells) |
+| --- | --- | --- | --- |
+| `esd_nmos` | `nfet_06v0_dss`, 2 fingers per leg around a shared drain, drain silicide block, guard ring, metal stacks | 8 | `4T` = `comp018green_out_paddrv_4T_NMOS_GROUP` (W 38, L 1.15), `6T` = `comp018green_out_paddrv_6T_NMOS_GROUP` (W 37, L 0.8) |
+| `esd_pmos` | `pfet_06v0_dss` | 12 | `4T` = `comp018green_out_paddrv_4T_PMOS_GROUP` (W 40, L 0.7), `6T` = `comp018green_out_paddrv_6T_PMOS_GROUP` (W 60, L 0.7) |
+
+## Parameters
+
+| Parameter | Meaning | Range |
+| --- | --- | --- |
+| `w` | finger width in um; total width = fingers x `w`, so `w` sets area and aspect ratio | `esd_nmos` 25 to 60, `esd_pmos` 25 to 60 (from the rules below) |
+| `l` | gate length in um | from the smallest template's upward (`esd_nmos` 0.8, `esd_pmos` 0.7); a gate is never shrunk |
+| `template` | which hand-drawn PDK cell is stretched; `auto` = the nearest in W among those whose gate is not longer than `l` | `auto`, `4T`, `6T` |
+| `metal3` | keep the Metal3 straps and Via2 that tie the block to the supply rails of the pad frame | default on |
+| `guideline` | refuse sizes outside the foundry manual's ESD transistor rules | default on |
+
+The number of fingers is not a parameter yet.
+
+## How it works: template stretch
+
+The flattened geometry of each PDK cell is stored in `refdata/` (`extract_refdata.py`, with the sha256 of the source
+GDS). A cell of another size is the template stretched along cut lines (`esd_stretch_engine.py`, pure Python):
+vertices beyond a cut move, shapes across it get longer or shorter. Contacts and vias keep their size: those beyond
+the cut move, and rows that the cut passes through are refilled at their own pitch. The cut for `w` lies inside the
+fingers, the cuts for `l` inside each gate. Nothing else is touched, so everything the foundry drew for ESD stays as
+drawn at every size:
+
+- drain contact to gate distance 4.0 um (NMOS) and 3.0 um (PMOS), i.e. silicide block 3.78 / 2.78 um plus 0.22 um to
+  the contact; silicide block 0.28 um over the source side;
+- contact size 0.22 um and pitch 0.47 um, the metal stack on every source and drain, guard rings, `ESD_MK` and
+  `Latchup_MK`.
+
+At a template's own `w` and `l` the result is that PDK cell, shape for shape.
+
+## Checks (2026-11-29; outputs in `verification/`)
+
+| Check | Result |
+| --- | --- |
+| identity: each of the 4 templates at its own size, XOR against the PDK cell, all layers (`verify_esd_cells.py`) | empty for all 4 |
+| the same through the PCell library (`create_cell` with library `gf180_cm_esd`) | empty for all 4 |
+| sweep of `w` and `l` (`sweep_esd_cells.py`, `verification/sweep.tsv`): number of gates, every gate `w` x `l`, silicide-block widths beside the gates unchanged | 33 sizes made, 0 failures; 12 sizes refused (gate below the template's, or outside the rules below) |
+| KLayout DRC, PDK deck, variant `gf180mcuD`, on all 33 (`verification/sweep_drc.txt`) | all 33 clean; only die coverage rules fire, on the sweep's top cell |
+| cross: each template stretched to the other template's size, XOR against that cell (`verification/identity_and_cross.txt`) | not empty: the two hand-drawn cells of a family differ beyond W and L (guard ring distance, contact row phase). This is why the nearest template is used and not one template for all sizes |
+
+Sizes that were DRC clean but are now refused: an earlier sweep included fingers of 20 and 80 um. The DRC deck
+passed them, because it does not contain the manual's ESD transistor rules. They are checked in `esd_cells.py`:
+
+| Rule (foundry design manual, `google/gf180mcu-pdk` `de3240d`, tables `58_HV_SAB_MOSFET_168.csv`, `59_HV2_SAB_MOSFET_170.csv`) | NMOS | PMOS |
+| --- | --- | --- |
+| channel length, recommended minimum (`G_HVNESD.3`, `G_HVPESD.3`) | 0.8 | 0.7 |
+| finger width min / recommended / max (`.4`) | 20 / 25 / 60 | 20 / 25 / 60 |
+| total width min / recommended / max (`.6`) | 200 / 300 / 720 | 300 / 450 / 720 |
+| fingers per pick-up ring recommended / max (`.5`) | 12 / 18 | 18 / 24 |
+| drain contact to gate, min / recommended / max (`.8`) | 1 / 4 / 4 | 1 / 3 / 4 |
+
+## Sanity check against slot 15 and the manual
+
+The slot 15 project (`gitea.osmocom.org/no2/gf180mcu_no2_chipalooza_3__usb_tests`, commit `bb56245`) draws its own
+protection transistors by hand, in 3.3 V devices. Measured in its GDS and read from its schematic (its `LICENSE`
+reserves rights against AI use; only dimensions are stated here):
+
+| | Slot 15 clamp | `esd_nmos` (pad library) | `esd_pmos` (pad library) |
+| --- | --- | --- | --- |
+| device | `nfet_03v3_dss` | `nfet_06v0_dss` | `pfet_06v0_dss` |
+| fingers x width, total | 12 x 25 um, 300 um | 8 x 37 or 38 um, 296 or 304 um | 12 x 40 or 60 um, 480 or 720 um |
+| gate length | 0.3 um | 0.8 or 1.15 um | 0.7 um |
+| silicide block beside the gate, drain side | 1.78 um | 3.78 um | 2.78 um |
+| drain contact to gate (block + 0.22 um) | 2.0 um | 4.0 um | 3.0 um |
+| the manual's recommended value for that device | 2 (`G.LVESD.8(a)`) | 4 (`G.HVNESD.8(a)`) | 3 (`G.HVPESD.8(a)`) |
+| silicide block on the source side | none (drain only) | 0.28 um | 0.28 um |
+| contact size, pitch | 0.22, 0.47 um | 0.22, 0.47 um | 0.22, 0.47 um |
+
+All three follow the same recipe from the manual: the recommended drain-contact-to-gate distance of their device
+class, 0.22 um from silicide block to contact, the same contact pitch. Slot 15 uses the recommended finger width
+(25 um); the pad library uses wider fingers inside the allowed range, and the 24 mA pad's PMOS sits exactly at the
+maximum total width (720 um). The schemes differ: slot 15 protects to ground only, with a 3.3 V snapback clamp whose
+gates go to ground through poly resistors; these cells are 6 V devices between the pad and both 5 V rails.
+
+## Not done
+
+- LVS. The PDK's KLayout LVS deck does not recognise these transistors in the pad library (no `LVS_Source` layer in
+  its GDS, `docs/PAD_STRUCTURES.md` section 14.2); the manual's rules `HVNESD.11/.12` ask for that layer.
+- Number of fingers as a parameter; PCells for the resistor-and-diode block `comp018green_esd_cdm` and for the
+  analog pad's diodes `comp018green_esd_hbm`.
+- With `metal3` on, the Metal3 straps are stretched with the fingers. They were drawn for the rails of the pad frame
+  at the template's size, so at another `w` their positions must be checked against the rails, or `metal3` set off.
+- No ESD simulation or measurement: the PDK has no ESD models (`docs/PAD_STRUCTURES.md` section 7).
+
+## Use
+
+```
+klayout -rm scripts/pcells/load_esd_pcells.py          # library gf180_cm_esd appears in the Libraries panel
+python3 -I scripts/pcells/verify_esd_cells.py $PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+python3 -I scripts/pcells/sweep_esd_cells.py sweep.gds sweep.tsv
+klayout -b -r $PDK_ROOT/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc -rd input=sweep.gds -rd topcell=esd_sweep \
+    -rd report=sweep.lyrdb -rd variant=gf180mcuD -rd run_mode=deep
+python3 -I scripts/pcells/drc_by_variant.py sweep.lyrdb sweep.tsv
+```
+
+Python module `klayout` 0.30.12, PDK open_pdks `e7a6777`, `gf180mcu_ocd_io` `6e0e354`.
+EOF
+grep -c . verification/sweep_drc.txt; head -3 verification/sweep_drc.txt | cut -c1-160
+~~~~
+
+</details>
+
+*[Correct a count in the README, recheck identity through the PCell library, add section 16 to the report, commit and push (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; A=/home/user/gf180_cm_ip__single2diff2single; cd $A/scripts/pcells; sed -i 's/| 33 sizes made, 0 failures; 12 sizes refused (gate below/| 33 sizes made, 0 failures; 20 sizes refused (gate below/' README.md; grep -c '20 sizes refused' README.md
+python3 -I - <<'EOF' | tee verification/pcell_identity.txt
+import sys; sys.path.insert(0,'.')
+import klayout.db as kdb, esd_pcells
+from esd_klayout import regions, xor_counts
+esd_pcells.load()
+src=kdb.Layout(); src.read('/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds')
+ly=kdb.Layout(); ly.dbu=src.dbu
+for pc,par,ref in [('esd_nmos',{},'comp018green_out_paddrv_4T_NMOS_GROUP'),('esd_nmos',{'w':37.0,'l':0.8},'comp018green_out_paddrv_6T_NMOS_GROUP'),
+                   ('esd_pmos',{},'comp018green_out_paddrv_4T_PMOS_GROUP'),('esd_pmos',{'w':60.0},'comp018green_out_paddrv_6T_PMOS_GROUP')]:
+    c=ly.create_cell(pc,'gf180_cm_esd',par)
+    print('PCell', pc, par or 'defaults', '| XOR against', ref, ':', xor_counts(regions(ly,c), regions(src,src.cell(ref))) or 'empty')
+EOF
+rm -rf __pycache__; cd $A; python3 -I - <<'EOF'
+p='docs/PAD_STRUCTURES.md'; s=open(p).read()
+a="   works today (KLayout DRC and parasitic extraction of the pads, no LVS), or leave KLayout aside?\n"
+assert s.count(a)==1
+s=s.replace(a,a+"   **Answered in part on 2026-11-29:** the user asked for KLayout PCells of the protection structures and accepted\n   XOR, sweep and DRC as their verification (section 16). The LVS deck and the pad library's missing layers are still open.\n")
+s=s.rstrip('\n')+'''
+
+## 16. Gutted placeholder pads and parametric ESD cells (added 2026-11-29)
+
+On the user's instruction of 2026-11-29 the rule "you design and change nothing" of the brief was lifted for this
+step. Marks as in section 0.
+
+### 16.1 The placeholder pads without their logic
+
+The two placeholder pads of slot 16 are `gf180_cm_io__asig_in` (a copy of `gf180mcu_ocd_io__in_c`) and
+`gf180_cm_io__asig_out` (a copy of `gf180mcu_ocd_io__bi_24t`) in `custom_pads/gf180_cm_io` on the branch
+`custom_padframe` of `tatzelbrumm/gf180mcu_ocd_chipalooza`. **[V]** `custom_pads/README.md` and `config.txt` there.
+
+Gutted versions are in `layout/klayout/custom_pads/` of this branch, made by `scripts/pad_gut/gut_pad.py`. Kept: the
+pad frame, the output transistor block and the resistor-and-diode block. Removed: pre-drivers, level shifters, input
+receiver, pull-up and pull-down, gates, tie cells, the base cell's MOS capacitors and antenna diodes. 17 nets end as
+labelled Metal2 stubs: 8 NMOS gates, 8 PMOS gate groups, and the protected node behind the resistors. The full
+tables, the rule and the checks are in `scripts/pad_gut/README.md`. **[V]** contacts of the kept blocks on DVDD, DVSS,
+VSS and PAD identical before and after; KLayout DRC adds one die coverage violation and nothing else.
+
+### 16.2 Parametric cells
+
+`scripts/pcells/` holds the KLayout PCell library `gf180_cm_esd` with `esd_nmos` and `esd_pmos`: the output
+transistor blocks with finger width and gate length as parameters, made by stretching the PDK cells. **[V]** XOR
+against the four PDK cells empty; 33 sizes DRC clean (`scripts/pcells/README.md`, `scripts/pcells/verification/`).
+The foundry manual's size rules for ESD transistors are not in the DRC deck and are enforced by the cells themselves.
+
+### 16.3 Can the resistor-and-diode block move toward the bond pad?
+
+The user asked for the protection to sit at the bond pad end, as in the IHP pads, if the supply rails allow it. The
+output transistors already do: they occupy pad y 64 to 208 um, next to the bond pad (0 to 65 um). The
+resistor-and-diode block `comp018green_esd_cdm` sits at pad y 266.5 to 309.6 um, in the middle of the freed area.
+
+**As a rigid move it is not consistent with the rails.** Metal3 rails over the block's columns, pad coordinates **[V]**
+(extracted with the nets of the pad, `LOG/2026-11-29_fable_rail_map_asig_out.out`):
+
+| Net | y intervals (um) |
+| --- | --- |
+| PAD | 0 to 65.3 |
+| DVSS | 70-117, 126-133, 198-205, 230-245, 286-293, 302-309, 326-333, 342-348.4 |
+| DVDD | 118-125, 134-197, 206-229, 262-285, 294-301, 334-341 |
+| VSS | 246-253, 318-325 |
+| VDD | 254-261, 310-317 |
+
+The block has five supply parts that are joined only through the rails **[V]** (five separate nets when the block
+is extracted alone): from its lower edge upward DVDD (two parts under the rail 262-285), DVSS (286-293), DVDD
+(294-301), DVSS (302-309). Directly above the transistors (shift by -56 um) the first three parts would meet DVDD
+206-229 and DVSS 230-245 correctly, but the upper DVDD part would lie under the DVSS rail and the upper DVSS part
+under the VSS rail: two shorts. The only other place where the rail sequence fits, with the block turned over, is
+pad y 110 to 154 um, which the output transistors occupy. **[V]** for the rail intervals and the block's taps;
+**[I]** for "no other place", from comparing the sequence by hand.
+
+So moving the block needs its supply taps redrawn for the rails at the new place (two of five parts rerouted), or
+the block is dropped as in the IHP input pad, which has no secondary protection. That is a decision for the user;
+the block was left where it is.
+
+### 16.4 Sanity check against the slot 15 project and the manual
+
+Dimension table in `scripts/pcells/README.md`. In short **[V]**: the slot 15 clamp (3.3 V devices, hand-drawn) and the
+pad library's transistors (6 V devices) both use the manual's recommended drain-contact-to-gate distance for their
+device class (2, 4 and 3 um), 0.22 um from silicide block to contact, and contacts of 0.22 um at 0.47 um pitch. The
+check found one thing to correct in my own work: the first sweep contained finger widths of 20 and 80 um, which the
+DRC deck passes and the manual's rules `HVNESD.4/.6` and `HVPESD.4/.6` forbid; the cells now refuse them.
+'''
+open(p,'w').write(s+'\n')
+EOF
+git add docs/PAD_STRUCTURES.md scripts/pcells; git commit -q -m "scripts/pcells : foundry ESD transistor size rules enforced, README, verification outputs; docs/PAD_STRUCTURES.md section 16 (gutted pads, PCells, rail map, sanity check)
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git log --oneline -1 | cut -c1-70; git ls-remote origin refs/heads/pad_esd_exploration | cut -c1-7
+```
+
+</details>
+
+*[File the inspection tools and the evidence outputs (rail map, DRC counts, net classes) in the notes branch (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; A=/home/user/gf180_cm_ip__single2diff2single
+cd $N; git fetch -q origin sudel_buecher; git merge -q --ff-only origin/sudel_buecher; git log --oneline -1 | cut -c1-60
+cp $S/gut/tools/hier.py $L/tools/gds_hier.py; cp $S/gut/tools/nets.py $L/tools/pad_base_nets.py; cp $S/gut/tools/render.py $L/tools/klayout_render.py; cp $S/gut/tools/lyrdb_counts.py $L/tools/lyrdb_counts.py; cp $S/gut/tools/rails.py $L/tools/pad_rail_map.py; cp $S/pc/tools/dump.py $L/tools/gds_cell_dump.py
+D=2026-11-29_fable
+{ echo "# pad_rail_map.py on the gutted output pad (layout/klayout/custom_pads/gf180_cm_io__asig_out.gds.gz of branch pad_esd_exploration, unpacked)"; python3 -I $L/tools/pad_rail_map.py $S/gut/out/gf180_cm_io__asig_out.gds gf180_cm_io__asig_out $A/scripts/pad_gut; echo; echo "# comp018green_esd_cdm extracted alone (PDK GDS): its nets that carry Via2 or much Metal2, block coordinates"; python3 -I - <<'EOF'
+import sys; sys.path.insert(0,'/home/user/gf180_cm_ip__single2diff2single/scripts/pad_gut')
+import klayout.db as kdb
+from gut_pad import extract
+ly=kdb.Layout(); ly.read('/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds'); u=ly.dbu
+c=ly.cell('comp018green_esd_cdm'); l2n,R=extract(ly,c)
+print('block bbox y',c.bbox().bottom*u,c.bbox().top*u)
+for net in l2n.netlist().circuit_by_name(c.name).each_net():
+    v2=l2n.shapes_of_net(net,R['v2'],True); m2=l2n.shapes_of_net(net,R['m2'],True); m3=l2n.shapes_of_net(net,R['m3'],True)
+    if v2.count() or m2.count()>3:
+        ys=sorted({(p.bbox().bottom,p.bbox().top) for p in m3.merged().each()})
+        print(f"net {net.cluster_id}: via2 {v2.count()}, M3 pieces y {[(round(a*u,2),round(b*u,2)) for a,b in ys]}, M2 bbox y {m2.bbox().bottom*u:.2f}..{m2.bbox().top*u:.2f}, contacts {l2n.shapes_of_net(net,R['cont'],True).count()}")
+EOF
+} > $L/${D}_rail_map_asig_out.out 2>&1
+{ echo "# KLayout DRC (PDK deck gf180mcu.drc, variant gf180mcuD, deep mode): violation counts per rule"; echo "# gutted pads:"; python3 -I $L/tools/lyrdb_counts.py $S/gut/out/drc_asig_out.lyrdb $S/gut/out/drc_asig_in.lyrdb; echo "# original pads (run of 2026-11-26):"; python3 -I $L/tools/lyrdb_counts.py $S/kl/drc_bi_24t.lyrdb $S/kl/drc_in_c.lyrdb; } > $L/${D}_gutted_pads_drc.out
+{ echo "# base cell nets of gf180mcu_ocd_io__bi_24t by class, before gutting (pad_base_nets.py)"; python3 -I $L/tools/pad_base_nets.py /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds gf180mcu_ocd_io__bi_24t GF_NI_BI_24T_BASE $S/gut/out/nets_bi24t.json; } > $L/${D}_bi_24t_base_nets.out 2>&1
+wc -l $L/${D}_*.out | cut -c1-120
+```
+
+</details>
+
+Work is committed on `pad_esd_exploration`; now filing the journal entry, evidence and the updated chat log on `sudel_buecher`.
+
+*[Add the journal entry, index note and manifest rows, rebuild and check the resumed chat log, commit and push the notes branch (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; cd $N/sudelbuecher
+python3 -I - <<'EOF'
+import os,time
+p='logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md'; s=open(p).read()
+a="## Not checked (summary)"; assert s.count(a)==1
+e='''## 25. Gutted placeholder pads, PCell library, rail map, sanity check (2026-11-29, evening)
+
+- Christoph asked (without naming repository or branch) for the pad choices used as placeholders in the modified pad
+  frame of "mine sweeping run #3". Found by searching this branch, then the harness fork
+  `tatzelbrumm/gf180mcu_ocd_chipalooza`: branch `custom_padframe`, `config.txt` and `custom_pads/README.md`
+  (`s16_an[0]` = `gf180_cm_io__asig_in`, copy of `gf180mcu_ocd_io__in_c`; `s16_an[1]` = `gf180_cm_io__asig_out`, copy
+  of `gf180mcu_ocd_io__bi_24t`); run 3 on branch `chipalooza_artifacts_run3` (`results/RUN3_RESULTS.md`, read in part).
+- He then told me to gut the placeholder pads, keeping the transistors and diodes that double as ESD protection, and
+  to make KLayout PCells of the protection structures. He confirmed: the brief's "you design and change nothing" is
+  lifted; designs go on `pad_esd_exploration` and/or `custom_pads_exploration` of
+  `tatzelbrumm/gf180_cm_ip__single2diff2single`; verification by XOR, sweep and DRC is accepted.
+- Gutting: `scripts/pad_gut/gut_pad.py` on `pad_esd_exploration` (commit `6123bfb`), results in
+  `layout/klayout/custom_pads/`. Rule by extracted nets of the base cell (`2026-11-29_fable_bi_24t_base_nets.out`:
+  87 nets, 19 of them touch both kept and removed sub-cells). Three refinements after looking at renderings: metal 1
+  and below of kept nets clipped to the keep window (a MOS capacitor block had stayed without its gates), diffusion
+  shapes kept only if at least half is on a kept net (a tap block at the window edge had stayed), own contacts only
+  where diffusion or poly remains. Checks: contacts of the kept blocks per supply net identical before and after;
+  KLayout DRC `2026-11-29_fable_gutted_pads_drc.out` (PL.8 as before, plus DCF.1a).
+- PCells: `scripts/pcells/` (commits `1872090`, `cdca83c`). Method: stretch the flattened PDK cell along cut lines;
+  identity at the template's own size. First DRC of the sweep: 18 of 46 clean. Causes found and fixed: (1) two
+  contacts 39 um apart were taken for a row and "refilled" with a contact on a gate; (2) shrinking left 5 nm slivers
+  and vias reaching into the removed band; (3) gates shrunk below the template. After the fixes 39 of 39 clean.
+- Sanity check against the slot 15 repository (Christoph's instruction) and the foundry manual's tables for 6 V ESD
+  transistors: the sweep's 20 um and 80 um fingers are outside the manual's rules (not in the DRC deck). The cells
+  now refuse them; 33 sizes remain, all DRC clean.
+- Christoph asked for the protection to move toward the bond pad if the rails allow. Rail map and the block's taps:
+  `2026-11-29_fable_rail_map_asig_out.out`. A rigid move of `comp018green_esd_cdm` does not fit the rails; left in
+  place and reported (report section 16.3).
+- Not done: number of fingers as a parameter, PCells for `comp018green_esd_cdm` and `comp018green_esd_hbm`, LVS,
+  Magic and harness views of the gutted pads, anything in the harness fork.
+- Tools filed in `tools/`: `gds_hier.py`, `gds_cell_dump.py`, `pad_base_nets.py`, `pad_rail_map.py`,
+  `klayout_render.py`, `lyrdb_counts.py`.
+
+'''
+open(p,'w').write(s.replace(a,e+a))
+p='chatlog/README.md'; s=open(p).read()
+a="the part above the marker is not touched by that script."; assert s.count(a)==1
+s=s.replace(a,a+" The resumed part also covers the work of 2026-11-29 evening: gutting the slot 16 placeholder pads and the KLayout PCell library `gf180_cm_esd` (branch `pad_esd_exploration`).")
+open(p,'w').write(s)
+EOF
+T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; S=/var/tmp/transcripts/resume; F=chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md; V=logs/pad_esd_exploration/2026-11-26_fable_chatlog_verify.out
+python3 -I $L/tools/resume_chatlog.py "$T" $F chatlog/export_chatlog.py $S/slice.jsonl > $S/run.out; cat $S/run.out
+{ echo; echo "resumed part (turns 6 onward), run of $(date -u +%Y-%m-%dT%H:%M:%SZ): tools/resume_chatlog.py, then verify_chatlog.py on the transcript slice that starts with the message opening turn 6:"; cat $S/run.out; python3 -I /var/tmp/transcripts/verify_chatlog.py $S/slice.jsonl $F; } >> $V; tail -3 $V
+grep -c 'compacted automatically' $F || true; grep -n '^## Turn' $F | tail -4
+python3 -I - <<'EOF'
+import os,time,glob
+def row(f,note):
+    st=os.stat(f); return "sudelbuecher/%s\t%s\t%d\t%s\t-\n"%(f,time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime(st.st_mtime)),st.st_size,note)
+m=open('MANIFEST.tsv','a'); P='logs/pad_esd_exploration/'
+for f,n in [('tools/gds_hier.py','written in session 01XU3KH8: sub-cell tree of a GDS cell with positions'),('tools/gds_cell_dump.py','written in session 01XU3KH8: compact per-layer geometry dump of one cell'),
+            ('tools/pad_base_nets.py','written in session 01XU3KH8: nets of a pad base cell by the sub-cells they touch'),('tools/pad_rail_map.py','written in session 01XU3KH8: Metal3 rail intervals per supply net over the resistor-and-diode block'),
+            ('tools/klayout_render.py','written in session 01XU3KH8: PNG of a cell with the PDK layer properties'),('tools/lyrdb_counts.py','written in session 01XU3KH8: violation counts per rule of KLayout DRC reports'),
+            ('2026-11-29_fable_rail_map_asig_out.out','output of tools/pad_rail_map.py on the gutted output pad, and the nets of comp018green_esd_cdm extracted alone'),
+            ('2026-11-29_fable_gutted_pads_drc.out','tools/lyrdb_counts.py on the KLayout DRC reports of the gutted and the original pads'),
+            ('2026-11-29_fable_bi_24t_base_nets.out','output of tools/pad_base_nets.py on gf180mcu_ocd_io__bi_24t'),
+            ('2026-11-26_fable_pad_structures_log.md','work journal, entry 25 added'),('2026-11-26_fable_chatlog_verify.out','appended: run of resume_chatlog.py and verify_chatlog.py')]:
+    m.write(row(P+f,n))
+m.write(row('chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md','turns 6 onward regenerated by logs/pad_esd_exploration/tools/resume_chatlog.py; part above the marker unchanged'))
+m.close()
+EOF
+cd $N; git add sudelbuecher; git diff --cached --stat | tail -1; git commit -q -m "sudelbuecher : journal entry 25 (gutted pads, PCell library, rail map, sanity check), evidence, tools, chat log brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7; git log --oneline -1 | cut -c1-50
 ```
 
 </details>

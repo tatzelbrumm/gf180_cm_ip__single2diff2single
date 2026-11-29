@@ -21,3 +21,10 @@ kept above the mark: 271613 bytes; file now 298107 bytes; first slice record 130
 live path : texts 17 missing 0
 off the live path : texts 0 missing 0
 thinking blocks 16 with text 1 40-char windows checked 109 found in the log 0
+
+resumed part (turns 6 onward), run of 2026-11-29T17:52:25Z: tools/resume_chatlog.py, then verify_chatlog.py on the transcript slice that starts with the message opening turn 6:
+turns 12 bytes 170509
+kept above the mark: 271613 bytes; file now 442789 bytes; first slice record 1309
+live path : texts 33 missing 0
+off the live path : texts 0 missing 0
+thinking blocks 73 with text 8 40-char windows checked 1224 found in the log 0

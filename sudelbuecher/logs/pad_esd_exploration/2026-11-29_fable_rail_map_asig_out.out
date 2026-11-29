@@ -1,0 +1,25 @@
+# pad_rail_map.py on the gutted output pad (layout/klayout/custom_pads/gf180_cm_io__asig_out.gds.gz of branch pad_esd_exploration, unpacked)
+cdm block in pad coordinates: y 266.47 .. 309.63 x 21.73 .. 52.68 | base origin y 61.91
+PAD   Metal3 over the block's columns, y intervals: 0.00-65.33
+DVSS  Metal3 over the block's columns, y intervals: 70.00-117.00 126.00-133.00 198.00-205.00 230.00-245.00
+DVDD  Metal3 over the block's columns, y intervals: 118.00-125.00 134.00-197.00 206.00-229.00
+VSS   Metal3 over the block's columns, y intervals: 246.00-253.00 318.00-325.00
+VDD   Metal3 over the block's columns, y intervals: 254.00-261.00
+DVDD  Metal3 over the block's columns, y intervals: 262.00-285.00
+      Via2 of DVDD inside the block: 264 boxes, y 267.02..284.58, x 22.89..52.11
+DVSS  Metal3 over the block's columns, y intervals: 286.00-293.00 302.00-309.00 325.99-333.00
+      Via2 of DVSS inside the block: 174 boxes, y 286.08..306.25, x 22.89..52.11
+DVDD  Metal3 over the block's columns, y intervals: 293.99-301.00
+      Via2 of DVDD inside the block: 54 boxes, y 294.05..300.70, x 22.89..52.11
+VDD   Metal3 over the block's columns, y intervals: 310.00-317.00
+DVDD  Metal3 over the block's columns, y intervals: 334.00-341.00
+DVSS  Metal3 over the block's columns, y intervals: 342.00-348.39
+
+# comp018green_esd_cdm extracted alone (PDK GDS): its nets that carry Via2 or much Metal2, block coordinates
+block bbox y -0.43 42.735
+net 1: via2 54, M3 pieces y [(8.45, 15.21), (8.6, 13.95)], M2 bbox y 8.29..15.29, contacts 648
+net 2: via2 120, M3 pieces y [(2.9, 3.98), (4.63, 7.14)], M2 bbox y 2.90..12.56, contacts 392
+net 3: via2 0, M3 pieces y [], M2 bbox y 4.89..35.79, contacts 356
+net 4: via2 54, M3 pieces y [(16.41, 23.18), (17.82, 23.17)], M2 bbox y 16.30..23.30, contacts 648
+net 5: via2 96, M3 pieces y [(24.56, 28.49)], M2 bbox y 19.07..28.75, contacts 392
+net 6: via2 168, M3 pieces y [(32.45, 39.23), (40.45, 42.24)], M2 bbox y 32.42..42.27, contacts 560

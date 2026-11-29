@@ -1,0 +1,68 @@
+# base cell nets of gf180mcu_ocd_io__bi_24t by class, before gutting (pad_base_nets.py)
+gf180mcu_ocd_io__bi_24t base nets: 87 {'none': 8, 'keep': 15, 'both': 19, 'gut': 45} own shapes by class: {'keep': 506, 'gut': 2225, 'both': 1853, 'none': 2618}
+  both -      own    11 bbox [24.74, 132.16, 28.24, 153.45]  touches: out_paddrv_24Tx1, out_predrvx1
+  both -      own    13 bbox [22.36, 132.16, 37.1, 154.35]  touches: out_paddrv_24Tx2, out_predrvx1
+  both -      own    13 bbox [38.23, 132.16, 52.96, 154.35]  touches: out_paddrv_24Tx2, out_predrvx1
+  both -      own    11 bbox [47.08, 132.16, 50.58, 153.45]  touches: out_paddrv_24Tx1, out_predrvx1
+  both -      own    11 bbox [53.97, 132.16, 60.22, 154.35]  touches: out_paddrv_24Tx1, out_predrvx1
+  both -      own     8 bbox [5.04, 142.0, 7.72, 153.45]  touches: out_paddrv_24Tx1, out_predrvx1
+  both -      own     8 bbox [5.94, 142.0, 8.94, 153.45]  touches: out_paddrv_24Tx1, out_predrvx1
+  both -      own    14 bbox [6.83, 142.0, 33.06, 153.45]  touches: out_paddrv_24Tx1, out_predrvx1
+  both -      own    14 bbox [7.74, 142.0, 34.28, 153.45]  touches: out_paddrv_24Tx1, out_predrvx1
+  both -      own    12 bbox [11.7, 132.16, 19.44, 153.45]  touches: out_paddrv_24Tx2, out_predrvx1
+  both -      own    12 bbox [55.91, 132.16, 63.65, 153.45]  touches: out_paddrv_24Tx2, out_predrvx1
+  both -      own     8 bbox [67.6, 142.0, 69.39, 153.45]  touches: out_paddrv_24Tx1, out_predrvx1
+  both -      own    14 bbox [42.26, 142.0, 67.59, 153.45]  touches: out_paddrv_24Tx1, out_predrvx1
+  both -      own    14 bbox [43.48, 142.0, 68.5, 153.45]  touches: out_paddrv_24Tx1, out_predrvx1
+  both -      own     8 bbox [68.82, 142.0, 70.3, 153.45]  touches: out_paddrv_24Tx1, out_predrvx1
+  both -      own    11 bbox [15.1, 132.16, 21.37, 154.35]  touches: out_paddrv_24Tx1, out_predrvx1
+  both -      own    13 bbox [15.79, 230.1, 38.13, 247.81]  touches: esd_cdmx1, inpath_cms_smtx2
+  both DVDD   own  1498 bbox [2.43, 56.12, 74.17, 283.94]  touches: out_paddrv_24Tx1, out_predrvx4
+  both DVDD   own   160 bbox [10.56, 233.1, 44.08, 252.58]  touches: esd_cdmx1, inpath_cms_smtx2
+  gut  A      own    23 bbox [56.29, 198.66, 69.94, 287.85]  touches: lv_nandx1
+  gut  CS     own     1 bbox [3.52, 277.0, 3.9, 287.85]  touches: inpath_cms_smtx1
+  gut  DVDD   own    78 bbox [6.69, 196.02, 60.99, 201.74]  touches: out_sigbuf_ax2, out_sigbuf_oex6, sigbuf_1x2
+  gut  DVDD   own   109 bbox [9.18, 205.03, 18.79, 239.0]  touches: inpath_cms_smtx1
+  gut  DVDD   own    14 bbox [55.01, 235.55, 55.38, 238.77]  touches: inpath_cms_smtx1
+  gut  DVDD   own   364 bbox [23.87, 274.12, 63.79, 278.89]  touches: inpath_cms_smtx1
+  gut  DVSS   own   359 bbox [2.43, 166.41, 61.02, 240.23]  touches: out_predrvx4, out_sigbuf_ax2, out_sigbuf_oex6, sigbuf_1x2
+  gut  DVSS   own    21 bbox [53.91, 241.5, 54.29, 246.86]  touches: inpath_cms_smtx1
+  gut  DVSS   own   253 bbox [23.57, 263.07, 63.79, 271.39]  touches: inpath_cms_smtx2
+  gut  IE     own     1 bbox [11.54, 272.3, 11.93, 287.85]  touches: inpath_cms_smtx1
+  gut  OE     own   101 bbox [60.24, 193.53, 72.4, 287.85]  touches: lv_nandx4
+  gut  PD     own     2 bbox [10.49, 267.95, 11.73, 287.85]  touches: inpath_cms_smtx1
+  gut  PU     own     1 bbox [6.12, 277.0, 6.5, 287.85]  touches: inpath_cms_smtx1
+  gut  SL     own    25 bbox [55.68, 193.53, 69.21, 287.85]  touches: lv_invx1
+  gut  VDD    own    83 bbox [0.92, 192.0, 4.61, 275.85]  touches: inpath_cms_smtx1, tie_poly_res2x1
+  gut  VDD    own    36 bbox [63.98, 186.1, 72.64, 196.91]  touches: lv_invx6, lv_nandx5
+  gut  VDD    own    37 bbox [55.24, 219.68, 59.99, 249.56]  touches: inpath_cms_smtx1
+  gut  VDD    own     0 bbox None  touches: inpath_cms_smtx1
+  gut  VDD    own     0 bbox None  touches: inpath_cms_smtx1
+  gut  VSS    own    74 bbox [3.52, 184.0, 16.52, 266.76]  touches: inpath_cms_smtx1
+  gut  VSS    own    76 bbox [56.02, 184.0, 71.63, 231.22]  touches: inpath_cms_smtx1
+  gut  VSS    own    33 bbox [62.7, 187.77, 71.42, 200.81]  touches: lv_invx6, lv_nandx4
+  gut  VSS    own     0 bbox None  touches: inpath_cms_smtx1
+  gut  Y      own     1 bbox [71.02, 256.76, 71.4, 287.85]  touches: inpath_cms_smtx1
+  keep DVDD   own     4 bbox [64.73, 72.27, 64.94, 131.28]  touches: out_paddrv_24Tx1
+  keep DVDD   own     0 bbox None  touches: esd_cdmx1
+  keep DVDD   own     0 bbox None  touches: esd_cdmx1
+  keep DVDD   own     0 bbox None  touches: out_paddrv_24Tx1
+  keep DVDD   own     0 bbox None  touches: out_paddrv_24Tx1
+  keep DVDD   own     0 bbox None  touches: out_paddrv_24Tx1
+  keep DVDD   own     0 bbox None  touches: out_paddrv_24Tx1
+  keep DVDD   own     0 bbox None  touches: out_paddrv_24Tx1
+  keep DVSS   own   196 bbox [0.83, 8.0, 4.35, 183.0]  touches: out_paddrv_24Tx1
+  keep DVSS   own   305 bbox [45.74, 205.33, 73.39, 271.0]  touches: esd_cdmx2
+  keep DVSS   own     0 bbox None  touches: out_paddrv_24Tx1
+  keep DVSS   own     0 bbox None  touches: out_paddrv_24Tx1
+  keep DVSS   own     0 bbox None  touches: out_paddrv_24Tx1
+  keep DVSS   own     0 bbox None  touches: out_paddrv_24Tx1
+  keep PAD    own     1 bbox [36.66, 140.08, 38.66, 208.24]  touches: esd_cdmx1, out_paddrv_24Tx1
+  none DVDD   own    91 bbox [61.95, 207.74, 71.57, 215.58]  touches: 
+  none DVSS   own    22 bbox [9.43, 264.08, 9.81, 286.23]  touches: 
+  none DVSS   own  1491 bbox [11.65, 280.27, 73.67, 286.12]  touches: 
+  none VDD    own    53 bbox [54.86, 194.9, 58.13, 210.38]  touches: 
+  none VDD    own     1 bbox [8.86, 195.63, 9.23, 198.85]  touches: 
+  none VSS    own   480 bbox [0.0, 3.63, 4.21, 287.63]  touches: 
+  none VSS    own   479 bbox [70.74, 3.63, 75.32, 287.63]  touches: 
+  none VSS    own     1 bbox [50.12, 187.52, 55.48, 187.9]  touches: 

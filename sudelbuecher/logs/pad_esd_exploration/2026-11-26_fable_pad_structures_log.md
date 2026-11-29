@@ -425,6 +425,39 @@ subsequent ones". Standing instruction for this work: every subagent's log is ex
   is in the log because the log is verbatim.
 - The log always lacks the final reply of the turn in which it was built; the script is rerun in the next turn.
 
+## 25. Gutted placeholder pads, PCell library, rail map, sanity check (2026-11-29, evening)
+
+- Christoph asked (without naming repository or branch) for the pad choices used as placeholders in the modified pad
+  frame of "mine sweeping run #3". Found by searching this branch, then the harness fork
+  `tatzelbrumm/gf180mcu_ocd_chipalooza`: branch `custom_padframe`, `config.txt` and `custom_pads/README.md`
+  (`s16_an[0]` = `gf180_cm_io__asig_in`, copy of `gf180mcu_ocd_io__in_c`; `s16_an[1]` = `gf180_cm_io__asig_out`, copy
+  of `gf180mcu_ocd_io__bi_24t`); run 3 on branch `chipalooza_artifacts_run3` (`results/RUN3_RESULTS.md`, read in part).
+- He then told me to gut the placeholder pads, keeping the transistors and diodes that double as ESD protection, and
+  to make KLayout PCells of the protection structures. He confirmed: the brief's "you design and change nothing" is
+  lifted; designs go on `pad_esd_exploration` and/or `custom_pads_exploration` of
+  `tatzelbrumm/gf180_cm_ip__single2diff2single`; verification by XOR, sweep and DRC is accepted.
+- Gutting: `scripts/pad_gut/gut_pad.py` on `pad_esd_exploration` (commit `6123bfb`), results in
+  `layout/klayout/custom_pads/`. Rule by extracted nets of the base cell (`2026-11-29_fable_bi_24t_base_nets.out`:
+  87 nets, 19 of them touch both kept and removed sub-cells). Three refinements after looking at renderings: metal 1
+  and below of kept nets clipped to the keep window (a MOS capacitor block had stayed without its gates), diffusion
+  shapes kept only if at least half is on a kept net (a tap block at the window edge had stayed), own contacts only
+  where diffusion or poly remains. Checks: contacts of the kept blocks per supply net identical before and after;
+  KLayout DRC `2026-11-29_fable_gutted_pads_drc.out` (PL.8 as before, plus DCF.1a).
+- PCells: `scripts/pcells/` (commits `1872090`, `cdca83c`). Method: stretch the flattened PDK cell along cut lines;
+  identity at the template's own size. First DRC of the sweep: 18 of 46 clean. Causes found and fixed: (1) two
+  contacts 39 um apart were taken for a row and "refilled" with a contact on a gate; (2) shrinking left 5 nm slivers
+  and vias reaching into the removed band; (3) gates shrunk below the template. After the fixes 39 of 39 clean.
+- Sanity check against the slot 15 repository (Christoph's instruction) and the foundry manual's tables for 6 V ESD
+  transistors: the sweep's 20 um and 80 um fingers are outside the manual's rules (not in the DRC deck). The cells
+  now refuse them; 33 sizes remain, all DRC clean.
+- Christoph asked for the protection to move toward the bond pad if the rails allow. Rail map and the block's taps:
+  `2026-11-29_fable_rail_map_asig_out.out`. A rigid move of `comp018green_esd_cdm` does not fit the rails; left in
+  place and reported (report section 16.3).
+- Not done: number of fingers as a parameter, PCells for `comp018green_esd_cdm` and `comp018green_esd_hbm`, LVS,
+  Magic and harness views of the gutted pads, anything in the harness fork.
+- Tools filed in `tools/`: `gds_hier.py`, `gds_cell_dump.py`, `pad_base_nets.py`, `pad_rail_map.py`,
+  `klayout_render.py`, `lyrdb_counts.py`.
+
 ## Not checked (summary)
 
 No extraction or LVS of a pad cell. No ESD or clamp simulation. No layout dimensions of `comp018green_esd_cdm`, the
