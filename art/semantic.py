@@ -132,7 +132,7 @@ def build(rgb, layers, cls=None):
             continue
         vals, cnt = np.unique(rc, return_counts=True)
         top = vals[cnt.argmax()]
-        if top > 0 and cnt.max() >= 0.85 * len(rc) and DEPTH[FILLS[top - 1]] < DEPTH[c]:      # only a tincture further back can lie underneath
+        if top > 0 and cnt.max() >= 0.75 * len(rc) and DEPTH[FILLS[top - 1]] < DEPTH[c]:      # only a tincture further back can lie underneath
             y = FILLS[top - 1]
             sits_on[k] = y
             under[y][y0:y1, x0:x1] |= cv2.dilate(sub, _disk(GROW + 2)) > 0
@@ -152,9 +152,9 @@ def build(rgb, layers, cls=None):
             y0, y1, x0, x1 = max(y_ - 8, 0), y_ + h_ + 8, max(x_ - 8, 0), x_ + w_ + 8
             sub = (lab_c[y0:y1, x0:x1] == i).astype(np.uint8)
             contour[y0:y1, x0:x1] |= (cv2.dilate(sub, dk) > 0) & (cv2.erode(sub, dk, borderValue=0) == 0)
-    on_red = np.zeros((H, W), bool)                           # the gold lettering on the pack: no outline of its own
-    for k, y in sits_on.items():
-        if info[k][0] == "yellow" and y == "red":
+    on_red = np.zeros((H, W), bool)                           # gold that lies on something (the lettering on the pack, the label band on the cap): no outline of
+    for k, y in sits_on.items():                              # its own, as in the source; the lettering on it needs the clearance
+        if info[k][0] == "yellow":
             on_red |= grown == k
     for c in FILLS:
         if c == "blue":
@@ -188,6 +188,20 @@ def build(rgb, layers, cls=None):
             f = sil & ~slots
             out["_wing_slots"] = slots
             out["_wing_sil"] = sil
+        if c != "blue":
+            # the background runs through under what is drawn on it: holes of the area that are line work (letters with their counters, the moustache on
+            # the face, HB on the mug) are filled.  Holes that hold another object (the white of an eye, the gold lettering) stay.
+            fu = f.astype(np.uint8)
+            ffm = np.zeros((H + 2, W + 2), np.uint8); inv = (1 - fu).copy()
+            cv2.floodFill(inv, ffm, (0, 0), 2)
+            n_h, lab_h, st_h, _ = cv2.connectedComponentsWithStats((inv == 1).astype(np.uint8), connectivity=4)
+            for i in range(1, n_h):
+                x_, y_, w_, h_ = st_h[i, 0], st_h[i, 1], st_h[i, 2], st_h[i, 3]
+                comp = lab_h[y_:y_ + h_, x_:x_ + w_] == i
+                g = gcls[y_:y_ + h_, x_:x_ + w_][comp]
+                other = ((g != 0) & (g != FILLS.index(c) + 1)).mean()
+                if sable[y_:y_ + h_, x_:x_ + w_][comp].mean() >= 0.6 and other < 0.05:
+                    f[y_:y_ + h_, x_:x_ + w_] |= comp
         f = f | ((cv2.dilate(f.astype(np.uint8), _disk(TRAP)) > 0) & sable)
         out[c] = f
     out["_grown"] = grown; out["_info"] = info; out["_sits_on"] = sits_on; out["_contour"] = contour

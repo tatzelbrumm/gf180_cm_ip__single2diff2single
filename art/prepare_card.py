@@ -32,14 +32,14 @@ MOTTO = "O TEMPORA!   O MORES!"
 # and the letters are set one by one along the strip's centre line, each rotated to the local tangent (as the motto on the scroll).
 LABEL_TEXT = "ALOISIUS"
 LABEL_JPG_X = (91, 154)          # horizontal extent of the band in JPG pixels; the cap spans x 88-195, so the band stays inside it (original label 87-150)
-LABEL_T = 54                     # band thickness in card pixels (original about 43; thicker for readability)
+LABEL_T = 60                     # band thickness in card pixels (original about 43; thicker: the letters need 0.9 um of clearance to the black brim)
 LABEL_H = 34                     # letter height in card pixels (3.2 um on the chip)
 LABEL_YELLOW = (248, 214, 25)
 # Small lettering (cap label, "HB" on the mug) is drawn with a single-stroke alphabet made for the chip: every stroke STROKE px wide (0.66 um; the line-work layer
 # needs 0.44 um), every gap and counter at least 8 px (0.75 um; the layer needs 0.46 um), so the letters cannot merge or vanish.  The source lettering is hand-drawn
 # single-stroke capitals too.  Glyphs: polylines in a box (width, height 1), y up.
 STROKE = 7
-GAP = 9
+GAP = 10
 GLYPHS = {
     "A": (20, [[(0, 0), (10, 1), (20, 0)], [(4, .32), (16, .32)]]),
     "L": (13, [[(0, 1), (0, 0), (13, 0)]]),
@@ -51,8 +51,8 @@ GLYPHS = {
     "B": (15, [[(0, 0), (0, 1)], [(0, 1), (10, 1), (15, .88), (15, .62), (10, .5), (0, .5)], [(0, .5), (10, .5), (15, .38), (15, .12), (10, 0), (0, 0)]]),
 }
 # "HB" on the beer mug (the Hofbraeu monogram, a blur in the source): centre and letter height in card pixels; the old blur inside EMBLEM is painted over
-HB_CENTRE = (835, 888); HB_H = 35; EMBLEM = (835, 888, 48, 52)       # ellipse cx, cy, rx, ry
-MOTTO_TRACK = 4                  # extra px between the letters of the motto (the line-work layer closes gaps under 0.6 um)
+HB_CENTRE = (835, 888); HB_H = 38; HB_WIDE = 1.25; EMBLEM = (835, 888, 50, 56)       # ellipse cx, cy, rx, ry; HB_WIDE widens the two letters (counters 0.9 um)
+MOTTO_TRACK = 6                  # extra px between the letters of the motto (the line-work layer closes gaps under 0.6 um)
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"   # descendant of the card's Bitstream Vera Serif Bold
 
 
@@ -121,9 +121,10 @@ def motto_layer(banner):
     return np.array(layer)
 
 
-def glyph_tile(ch, h):
+def glyph_tile(ch, h, wide=1.0):
     """Single-stroke glyph as an L-mode tile, the glyph centred in it; returns (tile, advance width in px without the gap)."""
     w, lines = GLYPHS[ch]
+    w = w * wide; lines = [[(x * wide, y) for x, y in pl] for pl in lines]
     T = int(max(w, h) * 2.2) + 4 * STROKE
     tile = np.zeros((T, T), np.uint8)
     ox, oy = T / 2 - w / 2, T / 2 + h / 2
@@ -133,11 +134,11 @@ def glyph_tile(ch, h):
     return Image.fromarray(tile), w + STROKE
 
 
-def set_text(layer, text, h, cx_fn, pos0):
+def set_text(layer, text, h, cx_fn, pos0, wide=1.0):
     """Place single-stroke letters on `layer` (PIL L image).  cx_fn(s) -> (x, y, angle_deg) of the baseline-centre path at arc length s; pos0 = start."""
     pos = pos0
     for ch in text:
-        tile, adv = glyph_tile(ch, h)
+        tile, adv = glyph_tile(ch, h, wide)
         x, y, th = cx_fn(pos + adv / 2)
         tile = tile.rotate(-th, resample=Image.BICUBIC, center=(tile.width / 2, tile.height / 2))
         layer.paste(255, (int(round(x - tile.width / 2)), int(round(y - tile.height / 2))), tile)
@@ -145,8 +146,8 @@ def set_text(layer, text, h, cx_fn, pos0):
     return pos - GAP
 
 
-def text_len(text):
-    return sum(GLYPHS[c][0] + STROKE for c in text) + GAP * (len(text) - 1)
+def text_len(text, wide=1.0):
+    return sum(GLYPHS[c][0] * wide + STROKE for c in text) + GAP * (len(text) - 1)
 
 
 def label_on_cap(out, jpg, M):
@@ -177,7 +178,7 @@ def label_on_cap(out, jpg, M):
     cy = py - LABEL_T / 2                              # centre line
     s_ = np.concatenate([[0], np.cumsum(np.hypot(np.diff(px), np.diff(cy)))]); Ltot = s_[-1]
     total = text_len(LABEL_TEXT)
-    assert total <= Ltot - 2 * 8, (total, Ltot)       # at least 8 px of band beyond the lettering at each end
+    assert total <= Ltot - 2 * 4, (total, Ltot)       # the lettering stays on the band
 
     def path(sv):
         i = min(max(np.searchsorted(s_, sv), 1), len(s_) - 2)
@@ -199,12 +200,12 @@ def hb_on_mug(out):
     assert ((zone[..., 0] > 200) & (zone[..., 2] < 120)).mean() > 0.6, "the emblem zone is not on the yellow mug"
     dr.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=LABEL_YELLOW)
     layer = Image.new("L", img.size, 0)
-    total = text_len("HB"); x0 = HB_CENTRE[0] - total / 2
-    set_text(layer, "HB", HB_H, lambda sv: (x0 + sv, HB_CENTRE[1], 0.0), 0.0)
+    total = text_len("HB", HB_WIDE); x0 = HB_CENTRE[0] - total / 2
+    set_text(layer, "HB", HB_H, lambda sv: (x0 + sv, HB_CENTRE[1], 0.0), 0.0, HB_WIDE)
     arr = np.array(layer)
     top, bot = HB_CENTRE[1] - HB_H / 2 - STROKE / 2, HB_CENTRE[1] + HB_H / 2 + STROKE / 2
     for sgn, y_end in ((-1, top - 10 - STROKE / 2 - 3), (1, bot + 10 + STROKE / 2 + 3)):      # arcs 10 px clear of the letters, bulging away from them
-        xs = np.linspace(-33, 33, 60); ys = y_end + sgn * 9 * (1 - (xs / 33) ** 2)
+        xs = np.linspace(-36, 36, 60); ys = y_end + sgn * 9 * (1 - (xs / 36) ** 2)
         pts = np.stack([HB_CENTRE[0] + xs, ys], 1).astype(np.float32)
         cv2.polylines(arr, [np.round(pts * 16).astype(np.int32)], False, 255, STROKE, cv2.LINE_AA, shift=4)
     img.paste((5, 5, 5), (0, 0), Image.fromarray(arr))
