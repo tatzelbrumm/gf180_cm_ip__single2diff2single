@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Preview of aloisius_art.gds: each layer drawn in the colour of the source class it carries (upper layers over lower ones), next to the source card.
-usage: preview_aloisius.py [art_dir]  -> aloisius_preview.png, aloisius_side_by_side.png"""
+"""Previews of aloisius_art.gds, read from the GDS (not from the masks it was made of):
+  aloisius_preview.png        seen from above: Metal1 first, Metal5 last, each area in its tincture
+  aloisius_side_by_side.png   the composed card next to it
+  aloisius_layers.png         the five metal layers one by one (what is physically on each)
+usage: preview_aloisius.py [art_dir]"""
 import os, sys, json
 import numpy as np, cv2
 from PIL import Image
@@ -9,33 +12,50 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import gf180_rules as R, segment_card as S, build_aloisius as B, artlib as A
 D = sys.argv[1] if len(sys.argv) > 1 else HERE
 PX = 10    # preview pixels per um
+PAL = dict(S.PALETTE); PAL["grey"] = (165, 165, 165); PAL["sable"] = (0, 0, 0)
 st = json.load(open(os.path.join(D, "aloisius_stats.json")))
-cls, grid_cls, um_px, W, H, ink = B.grid_classes(st["height_um_requested"])
+masks, um_px, W, H, box = B.grid_masks(st["height_um_requested"])
 ly = db.Layout(); ly.read(os.path.join(D, "aloisius_art.gds")); cell = ly.cell("aloisius_art"); ln = R.layer_numbers()
 w_um, h_um = st["art_size_um"]; Wp, Hp = int(w_um * PX) + 1, int(h_um * PX) + 1
-img = np.full((Hp, Wp, 3), 255, np.uint8)
 yy, xx = np.mgrid[0:Hp, 0:Wp]
-cell_r = np.clip((yy / PX / A.G).astype(int), 0, H - 1); cell_c = np.clip((xx / PX / A.G).astype(int), 0, W - 1)
-lab = grid_cls[cell_r, cell_c]                       # class under each preview pixel (row 0 = top, as the grid)
-for L in R.ART_LAYERS:
-    li = ly.find_layer(*ln[R.NAME_OF[L]])
-    if li is None: continue
-    m = np.zeros((Hp, Wp), np.uint8)
+cr = np.clip((yy / PX / A.G).astype(int), 0, H - 1); cc = np.clip((xx / PX / A.G).astype(int), 0, W - 1)
+
+
+def raster(L):
+    li = ly.find_layer(*ln[R.NAME_OF[L]]); m = np.zeros((Hp, Wp), np.uint8)
+    if li is None:
+        return m
     for p in db.Region(cell.begin_shapes_rec(li)).each():
-        hull = np.array([[q.x * ly.dbu * PX, Hp - q.y * ly.dbu * PX] for q in p.each_point_hull()], np.int32)
-        cv2.fillPoly(m, [hull], 255)
+        hull = np.array([[q.x * ly.dbu * PX, Hp - q.y * ly.dbu * PX] for q in p.each_point_hull()], np.int32); cv2.fillPoly(m, [hull], 255)
         for h in range(p.holes()):
             hp = np.array([[q.x * ly.dbu * PX, Hp - q.y * ly.dbu * PX] for q in p.each_point_hole(h)], np.int32); cv2.fillPoly(m, [hp], 0)
+    return m
+
+
+def colour(L, m):
+    """Colour image of one layer: every pixel in the tincture whose mask is nearest (a layer can carry several tinctures, far apart from each other)."""
     cols = [c for c, LL in B.LAYER_OF.items() if LL == L]
-    pal = np.array([S.PALETTE.get(c, (150, 150, 150)) for c in S.CLASSES], np.uint8)
-    # pixel colour: its class if that class is on this layer, else the layer's first class
-    ok = np.isin(lab, [S.CLASSES.index(c) for c in cols])
-    first = np.array(S.PALETTE.get(cols[0], (150, 150, 150)), np.uint8)
-    col = np.where(ok[..., None], pal[lab], first)
-    img[m > 0] = col[m > 0]
-Image.fromarray(img).save(os.path.join(D, "aloisius_preview.png"))
-src = np.array(Image.open(os.path.join(HERE, "source/card_winged.png")).convert("RGB"))[ink[1]:ink[3], ink[0]:ink[2]]
+    out = np.full((Hp, Wp, 3), 255, np.uint8)
+    if len(cols) == 1:
+        out[m > 0] = PAL[cols[0]]; return out
+    d = np.stack([cv2.distanceTransform((~masks[c]).astype(np.uint8), cv2.DIST_L2, 3)[cr, cc] for c in cols])
+    pick = d.argmin(0)
+    pal = np.array([PAL[c] for c in cols], np.uint8)
+    out[m > 0] = pal[pick][m > 0]
+    return out
+
+
+comp = np.full((Hp, Wp, 3), 255, np.uint8); panels = []
+for L in ["Metal1", "Metal2", "Metal3", "Metal4", "Metal5"]:
+    m = raster(L); img = colour(L, m)
+    comp[m > 0] = img[m > 0]
+    p = cv2.resize(img, None, fx=0.45, fy=0.45, interpolation=cv2.INTER_AREA)
+    cv2.putText(p, L, (8, 26), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 0), 2)
+    cv2.rectangle(p, (0, 0), (p.shape[1] - 1, p.shape[0] - 1), (120, 120, 120), 1)
+    panels.append(p)
+Image.fromarray(comp).save(os.path.join(D, "aloisius_preview.png"))
+Image.fromarray(np.hstack(panels)).save(os.path.join(D, "aloisius_layers.png"))
+src = np.array(Image.open(os.path.join(HERE, "source/card_winged.png")).convert("RGB"))[box[1]:box[3], box[0]:box[2]]
 src = cv2.resize(src, (int(src.shape[1] * Hp / src.shape[0]), Hp), interpolation=cv2.INTER_AREA)
-side = np.hstack([src, np.full((Hp, 20, 3), 255, np.uint8), img])
-Image.fromarray(side).save(os.path.join(D, "aloisius_side_by_side.png"))
-print("wrote previews", img.shape)
+Image.fromarray(np.hstack([src, np.full((Hp, 20, 3), 255, np.uint8), comp])).save(os.path.join(D, "aloisius_side_by_side.png"))
+print("wrote previews", comp.shape)
