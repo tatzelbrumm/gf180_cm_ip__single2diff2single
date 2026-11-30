@@ -1,14 +1,14 @@
 {
- "records_on_live_path": 2118,
- "user_messages": 26,
+ "records_on_live_path": 2179,
+ "user_messages": 29,
  "user_missing": 0,
- "mid_turn_messages": 34,
+ "mid_turn_messages": 35,
  "mid_turn_missing": 0,
- "assistant_text_blocks": 120,
+ "assistant_text_blocks": 126,
  "assistant_missing": 0,
- "tool_calls": 524,
- "reasoning_blocks": 78,
- "reasoning_windows_checked": 161,
+ "tool_calls": 539,
+ "reasoning_blocks": 79,
+ "reasoning_windows_checked": 163,
  "reasoning_windows_found": 1,
  "of_these_inside_a_visible_reply_or_user_message": 1
 }

@@ -8,7 +8,7 @@ Session `e6fd502e-87f0-5439-9629-68298c405df2` (Claude Code cloud session), mode
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-11-30 03:44; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-11-30 04:01; later turns are not in this file.
 
 - **Scope:** the second project of this session, from the record stamped 2026-11-29T17:09:00Z (UTC) on. The first project of the same session (the tughra art for IHP
   slot 7, 2026-11-08 to 2026-11-11) is logged in `tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`, branch `art/tughra-metal-sudelbuecher`,
@@ -20,8 +20,8 @@ Times are Europe/Berlin. Exported through the record stamped 2026-11-30 03:44; l
   in Turn 1, and the pictures the assistant sent with `SendUserFile` (listed as "Called SendUserFile").
 - **Subagents:** [2026-11-29_aloisius_qsl_layout_art_gf180_subagent_1_describe_hb_emblem_on_stein.md](2026-11-29_aloisius_qsl_layout_art_gf180_subagent_1_describe_hb_emblem_on_stein.md) (Describe HB emblem on stein); [2026-11-29_aloisius_qsl_layout_art_gf180_subagent_2_read_thoma_story_pdf.md](2026-11-29_aloisius_qsl_layout_art_gf180_subagent_2_read_thoma_story_pdf.md) (Read Thoma story PDF). The message shown as **User** in those files is the brief written by this session, not a message of the user.
 - **Made by** `../logs/aloisius-qsl/tools/make_chatlogs.py` (slice, this branch's `export_chatlog.py`, header note, check). Check of this file, counts only
-  (`2026-11-29_aloisius_qsl_layout_art_gf180.md.check.json`): 26 messages of the user that opened a turn and 34 sent while the assistant was working, 120 visible replies, all present verbatim
-  (0 missing); 524 tool calls; 161 40-character windows of 78 reasoning blocks checked, 1 found,
+  (`2026-11-29_aloisius_qsl_layout_art_gf180.md.check.json`): 29 messages of the user that opened a turn and 35 sent while the assistant was working, 126 visible replies, all present verbatim
+  (0 missing); 539 tool calls; 163 40-character windows of 79 reasoning blocks checked, 1 found,
   1 of them inside a visible reply that uses the same words.
 - **Redacted:** in 5 place(s) inside shell commands a search pattern, or a line that spelled it in pieces, was replaced by a bracketed note; it held part of a private e-mail address.
 
@@ -9806,7 +9806,7 @@ for u in https://duerager.at/images/Ein_Muenchner_im_Himmel.pdf https://commons.
 
 </details>
 
-*[Ran a command (in the cloud container).]*
+*[Ran a command (in the cloud container; 11 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -9855,6 +9855,285 @@ for f in glob.glob('chatlog/2026-11-29_*')+glob.glob('logs/aloisius-qsl/*')+glob
 print('pattern occurrences in the current files:',n)
 EOF
 cd .. && git add -A && git commit -q -m "aloisius-qsl records: chat log brought up to date; run log rows 19 and 20 (network access for reference sites, the Thoma PDF read); reference list updated
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8HPNUSiZVY6k7ECtb" && for i in 1 2 3 4; do git push -u origin art/aloisius-qsl-sudelbuecher 2>&1 | tail -1 && break || sleep $((2**i)); done; git fetch origin art/aloisius-qsl-sudelbuecher 2>&1 | tail -1; git status -sb | head -1; git log --oneline | head -1 | cut -c1-60
+```
+
+</details>
+
+`duerager.at` is back: the PDF downloads again, and the other four hosts still answer. The records are updated and pushed.
+
+- **Notes branch** (`art/aloisius-qsl-sudelbuecher`, head `9b982ca`):
+  - **Chat log:** re-exported through the record just before this reply. The check found all 60 of your messages (26 turn-opening, 34 mid-turn) and all 120 of my visible replies verbatim, and no reasoning in the file.
+  - **Run log:** two new rows in `sudelbuecher/logs/aloisius-qsl/README.md`. One covers allowing `duerager.at` and reading the Thoma PDF. The other covers the Wikimedia, muenchenwiki and ARD Mediathek hosts: my request was rejected by the service, you added them yourself, `duerager.at` dropped off and you restored it.
+  - **Reference list:** now says the PDF was read and compared with the redrawn figure, and which sites are reachable but not yet used. The PDF itself is not copied into the repository.
+- **Design branch** (`art/aloisius-qsl`, head `713283a`): `ART_NOTES.md` had still said those sites were unreachable; it now states what the PDF showed and that nothing in the art was changed because of it.
+
+## Turn 27 — 2026-11-30 03:44
+
+**User:**
+
+Look up Aloisius figurines on Wikimedia Commons for the wings and buttons.
+
+**Assistant:**
+
+*[Ran a command (in the cloud container; 43 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/commons && cd /tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/commons && for q in "Engel Aloisius" "Münchner im Himmel" "Aloisius Hofbräuhaus" "Aloisius Dienstmann" "Aloisius Figur München" "Alois Hingerl"; do curl -sS -m 30 -G -A "layout-art-reference-lookup/1.0 (generic client)" "https://commons.wikimedia.org/w/api.php" --data-urlencode "action=query" --data-urlencode "format=json" --data-urlencode "generator=search" --data-urlencode "gsrnamespace=6" --data-urlencode "gsrlimit=20" --data-urlencode "gsrsearch=$q" --data-urlencode "prop=imageinfo" --data-urlencode "iiprop=url|size|mime" --data-urlencode "iiurlwidth=900" -o "s_$(echo $q | tr ' ' '_' | tr -cd 'A-Za-z_').json"; done; python3 -I - <<'EOF'
+import json, glob
+seen={}
+for f in sorted(glob.glob('s_*.json')):
+    try: d=json.load(open(f))
+    except Exception as e: print(f,'unreadable'); continue
+    pages=(d.get('query') or {}).get('pages') or {}
+    print(f, len(pages))
+    for p in pages.values():
+        ii=(p.get('imageinfo') or [{}])[0]
+        seen[p['title']]=(ii.get('mime'), ii.get('width'), ii.get('height'), ii.get('thumburl'))
+for t,v in sorted(seen.items()): print(t[:95], v[0], v[1], v[2])
+json.dump(seen, open('hits.json','w'))
+EOF
+```
+
+</details>
+
+**User (sent at 03:45 while the assistant was working):**
+
+even though the gds art is fine now.
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/commons && python3 -I - <<'EOF'
+import json, subprocess, re
+h=json.load(open('hits.json'))
+want=[t for t in h if re.search(r'Aloisius|Elisabethmarkt Muenchen Graffiti 1c|Ludwigsbrücke', t)]
+for i,t in enumerate(want):
+    url=h[t][3]
+    out=f'img_{i}.jpg'
+    r=subprocess.run(['curl','-sS','-m','60','-L','-A','layout-art-reference-lookup/1.0 (generic client)','-o',out,'-w','%{http_code} %{size_download}',url],capture_output=True,text=True)
+    print(out,'|',t,'|',r.stdout)
+EOF
+curl -sS -m 30 -G -A "layout-art-reference-lookup/1.0 (generic client)" "https://commons.wikimedia.org/w/api.php" --data-urlencode "action=query" --data-urlencode "format=json" --data-urlencode "list=categorymembers" --data-urlencode "cmtitle=Category:Engel Aloisius" --data-urlencode "cmlimit=50" | python3 -I -c "
+import json,sys
+d=json.load(sys.stdin); m=(d.get('query') or {}).get('categorymembers') or []
+print('category members',len(m)); [print('  ',x['title']) for x in m]"; curl -sS -m 30 -G -A "layout-art-reference-lookup/1.0 (generic client)" "https://commons.wikimedia.org/w/api.php" --data-urlencode "action=query" --data-urlencode "format=json" --data-urlencode "list=search" --data-urlencode "srnamespace=14" --data-urlencode "srsearch=Aloisius Münchner Himmel" | python3 -I -c "
+import json,sys
+d=json.load(sys.stdin); [print('cat:',x['title']) for x in (d.get('query') or {}).get('search',[])]"
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/commons && curl -sS -m 30 -G -A "layout-art-reference-lookup/1.0 (generic client)" "https://commons.wikimedia.org/w/api.php" --data-urlencode "action=query" --data-urlencode "format=json" --data-urlencode "titles=File:Hofbräuhaus München Aloisius (53324047512).jpg|File:Engel Aloisius, Detail Elisabethmark Muenchen Graffiti.jpg|File:Elisabethmarkt Muenchen Graffiti 1c.jpg|File:Unterführung Ludwigsbrücke München 5.jpg" --data-urlencode "prop=imageinfo" --data-urlencode "iiprop=url|size|extmetadata" --data-urlencode "iiurlwidth=960" -o info.json && python3 -I - <<'EOF'
+import json, subprocess, time
+d=json.load(open('info.json'))
+for i,p in enumerate(d['query']['pages'].values()):
+    ii=p['imageinfo'][0]; em=ii.get('extmetadata',{})
+    desc=(em.get('ImageDescription',{}).get('value') or '')[:200]
+    print(i, p['title'], ii['width'], ii['height'], '|', (em.get('LicenseShortName',{}).get('value')), '|', (em.get('Artist',{}).get('value') or '')[:60].replace('\n',' '))
+    print('    desc:', desc.replace('\n',' '))
+    out=f'img_{i}.jpg'
+    for attempt in range(3):
+        r=subprocess.run(['curl','-sS','-m','90','-L','-A','layout-art-reference-lookup/1.0 (generic client)','-o',out,'-w','%{http_code} %{size_download}',ii['thumburl']],capture_output=True,text=True)
+        print('    ',out,r.stdout,r.stderr.strip()[:120])
+        if r.stdout.startswith('200'): break
+        time.sleep(8)
+    time.sleep(3)
+EOF
+ls -la img_*.jpg | cut -c24-; file -b img_*.jpg | cut -c1-60
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/commons && head -c 600 info.json | sed 's/<[^>]*>/ /g' | tr -s ' \n' ' ' | cut -c1-500; echo; sed 's/<[^>]*>/ /g' img_1.jpg | tr -s ' \n' ' ' | cut -c1-500
+```
+
+</details>
+
+Wikimedia answered "too many requests" after my search burst; waiting and fetching the few relevant pictures one at a time.
+
+*[Ran a command (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/commons && sleep 75; i=0; for n in "Hofbräuhaus München Aloisius (53324047512).jpg" "Engel Aloisius, Detail Elisabethmark Muenchen Graffiti.jpg" "Elisabethmarkt Muenchen Graffiti 1c.jpg"; do i=$((i+1)); curl -sS -m 90 -L -G -A "layout-art-reference-lookup/1.0 (generic client)" "https://commons.wikimedia.org/wiki/Special:FilePath/$(python3 -I -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))" "$n")" --data-urlencode "width=960" -o "ref_$i.jpg" -w "$i: http %{http_code}, %{size_download} bytes\n" 2>&1 | tail -1; file -b "ref_$i.jpg" | cut -c1-50; sleep 25; done
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/commons && sleep 60; curl -sS -m 90 -L -A "layout-art-reference-lookup/1.0 (generic client)" "https://commons.wikimedia.org/wiki/Special:FilePath/Elisabethmarkt%20Muenchen%20Graffiti%201c.jpg?width=960" -o ref_3.jpg -w "http %{http_code}, %{size_download} bytes, final %{url_effective}\n" 2>&1 | tail -3 | cut -c1-300; file -b ref_3.jpg 2>/dev/null | cut -c1-60; tail -3 /root/.ccr/README.md 2>/dev/null | cut -c1-200
+```
+
+</details>
+
+Thumbnails come from a further host (`thumb.wikimedia.org`) that is not on the allow list; fetching the full-size originals from the allowed image host instead.
+
+*[Ran a command (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/commons && python3 -I - <<'EOF'
+import hashlib, urllib.parse, subprocess, time
+names=["Hofbräuhaus München Aloisius (53324047512).jpg","Engel Aloisius, Detail Elisabethmark Muenchen Graffiti.jpg","Elisabethmarkt Muenchen Graffiti 1c.jpg"]
+for i,n in enumerate(names,1):
+    u=n.replace(' ','_'); h=hashlib.md5(u.encode()).hexdigest()
+    url=f"https://upload.wikimedia.org/wikipedia/commons/{h[0]}/{h[:2]}/{urllib.parse.quote(u)}"
+    for attempt in range(3):
+        r=subprocess.run(['curl','-sS','-m','120','-A','layout-art-reference-lookup/1.0 (generic client)','-o',f'orig_{i}.jpg','-w','%{http_code} %{size_download}',url],capture_output=True,text=True)
+        print(i, r.stdout, r.stderr.strip()[:100], flush=True)
+        if r.stdout.startswith('200'): break
+        time.sleep(40)
+    time.sleep(20)
+EOF
+file -b orig_*.jpg | cut -c1-70
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/commons && sed 's/<style[^>]*>.*<\/style>//; s/<[^>]*>/ /g' orig_1.jpg | tr -s ' \n\t' ' ' | grep -o "Wikimedia Error.*" | sed 's/{[^}]*}//g' | tr -s ' ' | cut -c1-900
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__get_environment (1 lines of output).  
+Called mcp__claude-code-remote__update_environment (1 lines of output).]*
+
+*[Ran a command (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/commons && sleep 20; python3 -I - <<'EOF'
+import hashlib, urllib.parse, subprocess, time
+names=["Hofbräuhaus München Aloisius (53324047512).jpg","Engel Aloisius, Detail Elisabethmark Muenchen Graffiti.jpg","Elisabethmarkt Muenchen Graffiti 1c.jpg"]
+for i,n in enumerate(names,1):
+    u=n.replace(' ','_'); h=hashlib.md5(u.encode()).hexdigest(); q=urllib.parse.quote(u)
+    w=960 if i!=2 else 500      # standard thumbnail sizes; the second file is only 624 px wide
+    url=f"https://thumb.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{q}/{w}px-{q}"
+    for attempt in range(2):
+        r=subprocess.run(['curl','-sS','-m','120','-L','-A','layout-art-reference-lookup/1.0 (generic client)','-o',f'thumb_{i}.jpg','-w','%{http_code} %{size_download}',url],capture_output=True,text=True)
+        print(i, r.stdout, r.stderr.strip()[:100], flush=True)
+        if r.stdout.startswith('200'): break
+        time.sleep(35)
+    time.sleep(10)
+EOF
+file -b thumb_*.jpg | cut -c1-80
+```
+
+</details>
+
+Thumbnails load now. Looking at the three Aloisius pictures.
+
+*[Read thumb_1.jpg (in the cloud container; image shown to the assistant).  
+Read thumb_2.jpg (in the cloud container; image shown to the assistant).  
+Called SendUserFile (3 lines of output).]*
+
+Commons has no small figurines or key fobs of Aloisius, only two usable pictures: the large figure hanging in the Hofbräuhaus and a graffiti at the Elisabethmarkt. I sent you both. I changed nothing in the art.
+
+What they show for the two things you asked about:
+
+- **Wings:** both have small white wings with three or four rounded feather lobes along the trailing edge. That is the form our redrawn wings already have (four lobes with slots between the feathers); the difference is only that ours are solid metal shapes rather than white.
+- **Buttons:** neither shows any. The Hofbräuhaus figure wears a plain white gown and the graffiti a gown with a collar. The row of buttons comes from the film stills in the Thoma PDF and from the QSL source, which is where our three buttons come from.
+
+Other details, for what they are worth:
+
+- **Cap label:** the Hofbräuhaus figure has a red cap with a black visor and a yellow "ALOISIUS" band, as ours does.
+- **Cheeks:** round blush spots in both pictures, where ours are curved lines taken from the QSL card.
+- **Eyes:** the Hofbräuhaus figure looks straight ahead with centred pupils.
+- **What he carries:** in the Hofbräuhaus he holds the letter from the story, not a beer mug; in the graffiti a harp, and he sits on a cloud.
+
+To get the pictures I had to request one more host for the environment, `thumb.wikimedia.org`, which you approved: Wikimedia throttles full-size downloads and serves thumbnails from there.
+
+I looked at only two of the three relevant hits; the third is the whole graffiti wall that the detail is cut from. I could not read licence details for the files because the Commons API throttled my requests.
+
+Sources:
+- [Hofbräuhaus München Aloisius (53324047512).jpg](https://commons.wikimedia.org/wiki/File:Hofbr%C3%A4uhaus_M%C3%BCnchen_Aloisius_(53324047512).jpg)
+- [Engel Aloisius, Detail Elisabethmark Muenchen Graffiti.jpg](https://commons.wikimedia.org/wiki/File:Engel_Aloisius,_Detail_Elisabethmark_Muenchen_Graffiti.jpg)
+
+## Turn 28 — 2026-11-30 04:01
+
+**User:**
+
+Until I want to put something under WIR SIND PAPST, you're done for now. Good job!
+
+**Assistant:**
+
+Thank you. Everything is pushed, and when you want something under WIR SIND PAPST the text size is one option of `art/build_papst.py`.
+
+Two loose ends:
+
+- The records on the notes branch end before the Wikimedia Commons lookup, so that last step and the `thumb.wikimedia.org` host are not in the chat log or run log yet. Say the word and I will bring them up to date.
+- The minesweeping run with the art in slot 16 is yours to watch. The open point is how Magic handles the drawn COMP squares under Aloisius.
+
+## Turn 29 — 2026-11-30 04:01
+
+**User:**
+
+Update logs and chatlogs.
+
+**Assistant:**
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single_sudelbuecher/sudelbuecher && git status -sb | head -1 && python3 - <<'EOF'
+p='logs/aloisius-qsl/README.md'; s=open(p).read()
+old='\nDecision of the user, 2026-11-29: the fragment'
+new='''| 21 | 02:40-03:00 (2026-11-30) | Aloisius figurines on Wikimedia Commons, for wings and buttons (the user: "even though the gds art is fine now") | Commons search API (six queries), then `curl` for three files; `update_environment` (approved): `thumb.wikimedia.org` added | the search burst and the full-size files on `upload.wikimedia.org` were answered with HTTP 429 ("too many requests ... use thumbnail images"); thumbnails come from `thumb.wikimedia.org`, reachable after the host was added. No figurines or key fobs on Commons; two pictures viewed: the figure hanging in the Hofbräuhaus and a detail of the Elisabethmarkt graffiti. Wings: small, white, three or four rounded lobes, as redrawn; buttons: none in either (the three buttons come from the film stills and the QSL source). Nothing changed in the art. Licence data not read (API throttled) | session only (the pictures are not copied into the repository) |
+
+Decision of the user, 2026-11-29: the fragment'''
+assert old in s; open(p,'w').write(s.replace(old,new,1))
+r='chatlog/ref/2026-11-29_aloisius_qsl_layout_art_gf180.md'; t=open(r).read()
+old='pictures of Aloisius figurines and key fobs (Wikimedia Commons reachable since 2026-11-30,\n  not searched yet; eBay left out). Nothing in the design comes from them.'
+new='''pictures of Aloisius figurines and key fobs on eBay (left out at the user's wish). Nothing in the design comes from them.
+- Wikimedia Commons, searched on 2026-11-30 (no figurines there); two pictures viewed as 960 px / 500 px thumbnails, compared with the redrawn figure, nothing changed, not copied:
+  [Hofbräuhaus München Aloisius (53324047512).jpg](https://commons.wikimedia.org/wiki/File:Hofbr%C3%A4uhaus_M%C3%BCnchen_Aloisius_(53324047512).jpg) (the figure hanging in the Hofbräuhaus) and
+  [Engel Aloisius, Detail Elisabethmark Muenchen Graffiti.jpg](https://commons.wikimedia.org/wiki/File:Engel_Aloisius,_Detail_Elisabethmark_Muenchen_Graffiti.jpg). Their licences were not read.'''
+assert old in t, 'ref text'; open(r,'w').write(t.replace(old,new,1))
+EOF
+W=/tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/chatlog && python3 -I logs/aloisius-qsl/tools/make_chatlogs.py /root/.claude/projects/-home-user/e6fd502e-87f0-5439-9629-68298c405df2.jsonl 2026-11-29T17:09:00 $W chatlog 2026-11-29_aloisius_qsl_layout_art_gf180.md 'Aloisius QSL card as GF180 layout art for slot 16, and "WIR SIND PAPST"' | tail -2 | cut -c1-330 && python3 -I logs/aloisius-qsl/tools/manifest_rows.py && python3 -I - <<'EOF'
+import re, glob
+W='/tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/chatlog'
+old=open(W+'/old_log.md').read()
+tok=re.search(r'''gmail\\\|([^"' ]+)''', old).group(1); plain=tok.replace('\\','')
+n=0
+for f in glob.glob('chatlog/2026-11-29_*')+glob.glob('logs/aloisius-qsl/*')+glob.glob('logs/aloisius-qsl/tools/*')+['MANIFEST.tsv','chatlog/README.md']:
+    try: t=open(f).read()
+    except Exception: continue
+    n+=t.count(tok)+t.count(plain)
+print('pattern occurrences in the current files:',n)
+EOF
+cd .. && git add -A && git commit -q -m "aloisius-qsl records: chat log brought up to date; run log row 21 (Aloisius pictures on Wikimedia Commons, wings and buttons compared, nothing changed); reference list
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8HPNUSiZVY6k7ECtb" && for i in 1 2 3 4; do git push -u origin art/aloisius-qsl-sudelbuecher 2>&1 | tail -1 && break || sleep $((2**i)); done; git fetch origin art/aloisius-qsl-sudelbuecher 2>&1 | tail -1; git status -sb | head -1; git log --oneline | head -1 | cut -c1-60

@@ -19,6 +19,8 @@ SPDX-License-Identifier: Apache-2.0
 - <https://duerager.at/images/Ein_Muenchner_im_Himmel.pdf> (linked by the user): not reachable on 2026-11-29; the host was allowed on 2026-11-30 and the PDF read then (6 pages, the story after Thoma with
   stills of the Reiner film). Compared with the redrawn figure; nothing in the design was changed because of it. Not copied.
 - Linked or named by the user, **not read**: <https://www.hofbraeuhaus-shop.de/Glaeser-Kruege/> (host allowed, the site answers 403 to automated requests), the ARD Mediathek video
-  (the host `www.ardmediathek.de` is reachable since 2026-11-30; a video cannot be watched from the session), pictures of Aloisius figurines and key fobs (Wikimedia Commons reachable since 2026-11-30,
-  not searched yet; eBay left out). Nothing in the design comes from them.
+  (the host `www.ardmediathek.de` is reachable since 2026-11-30; a video cannot be watched from the session), pictures of Aloisius figurines and key fobs on eBay (left out at the user's wish). Nothing in the design comes from them.
+- Wikimedia Commons, searched on 2026-11-30 (no figurines there); two pictures viewed as 960 px / 500 px thumbnails, compared with the redrawn figure, nothing changed, not copied:
+  [Hofbräuhaus München Aloisius (53324047512).jpg](https://commons.wikimedia.org/wiki/File:Hofbr%C3%A4uhaus_M%C3%BCnchen_Aloisius_(53324047512).jpg) (the figure hanging in the Hofbräuhaus) and
+  [Engel Aloisius, Detail Elisabethmark Muenchen Graffiti.jpg](https://commons.wikimedia.org/wiki/File:Engel_Aloisius,_Detail_Elisabethmark_Muenchen_Graffiti.jpg). Their licences were not read.
 - Hergé's ligne claire and Uderzo, named by the user as the model for the redrawing: no source was read.
