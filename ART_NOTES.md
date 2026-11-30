@@ -23,7 +23,9 @@ No LVS (the wrapper has no netlist, the art is floating).
   Reference sites: the Hofbräuhaus shop still refuses automated requests (403), so the HB emblem is drawn from the card, not from a Stein photo; a photo attached to the chat would let me redraw it.
   `duerager.at` was allowed on 2026-11-30 and the PDF of "Ein Münchner im Himmel" read (6 pages, stills of the Reiner film): red cap with a dark band, white nightshirt with a row of buttons, bare feet, small lobed
   wings; this agrees with the redrawn figure. Differences: the wings there are white (here solid metal shapes, as asked), and he has a harp and a cloud, which the card does not show. Nothing was changed because of it.
-  Wikimedia Commons, muenchenwiki and the ARD Mediathek were allowed the same day and are reachable; they have not been used for the art. eBay was left out.
+  Wikimedia Commons was searched the same day for Aloisius figurines: none there; two pictures viewed (the figure hanging in the Hofbräuhaus, a graffiti at the Elisabethmarkt). Both have small white wings with
+  three or four rounded lobes, as redrawn here; neither shows buttons (the three buttons come from the film stills and the QSL source); both have round blush spots where this figure has curved cheek lines. Nothing was changed.
+  muenchenwiki and the ARD Mediathek are reachable and have not been used. eBay was left out.
 - **How many metals with good enough resolution does gf180mcuD have?** Five (Metal1-Metal5; Metal5 is the 1.1 um top metal), minimum widths 0.23 (Metal1), 0.28 (Metal2-4), 0.44 (Metal5, the MetalTop rules apply to it).
 - **Do you need poly? How many poly do we have?** No. One poly (Poly2, 30/0; 0.18 / 0.24 um). Five metals carry the picture's five depths (`ART_LAYERS.md`).
 - **Closed metal loops (shorted turns):** counted (Metal5 has 54, every closed outline and letter counter is one) and left closed; reasons and the one case where I would cut them: `ART_LAYERS.md`, last section.
