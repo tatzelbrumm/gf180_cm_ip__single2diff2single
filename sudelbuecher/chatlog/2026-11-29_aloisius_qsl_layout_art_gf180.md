@@ -8,7 +8,7 @@ Session `e6fd502e-87f0-5439-9629-68298c405df2` (Claude Code cloud session), mode
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-11-29 22:13; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-11-30 02:57; later turns are not in this file.
 
 - **Scope:** the second project of this session, from the record stamped 2026-11-29T17:09:00Z (UTC) on. The first project of the same session (the tughra art for IHP
   slot 7, 2026-11-08 to 2026-11-11) is logged in `tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`, branch `art/tughra-metal-sudelbuecher`,
@@ -20,12 +20,12 @@ Times are Europe/Berlin. Exported through the record stamped 2026-11-29 22:13; l
   in Turn 1, and the pictures the assistant sent with `SendUserFile` (listed as "Called SendUserFile").
 - **Subagents:** [2026-11-29_aloisius_qsl_layout_art_gf180_subagent_1_describe_hb_emblem_on_stein.md](2026-11-29_aloisius_qsl_layout_art_gf180_subagent_1_describe_hb_emblem_on_stein.md) (Describe HB emblem on stein); [2026-11-29_aloisius_qsl_layout_art_gf180_subagent_2_read_thoma_story_pdf.md](2026-11-29_aloisius_qsl_layout_art_gf180_subagent_2_read_thoma_story_pdf.md) (Read Thoma story PDF). The message shown as **User** in those files is the brief written by this session, not a message of the user.
 - **Made by** `../logs/aloisius-qsl/tools/make_chatlogs.py` (slice, this branch's `export_chatlog.py`, header note, check). Check of this file, counts only
-  (`2026-11-29_aloisius_qsl_layout_art_gf180.md.check.json`): 16 messages of the user that opened a turn and 32 sent while the assistant was working, 106 visible replies, all present verbatim
-  (0 missing); 478 tool calls; 154 40-character windows of 75 reasoning blocks checked, 1 found,
+  (`2026-11-29_aloisius_qsl_layout_art_gf180.md.check.json`): 21 messages of the user that opened a turn and 34 sent while the assistant was working, 115 visible replies, all present verbatim
+  (0 missing); 509 tool calls; 156 40-character windows of 76 reasoning blocks checked, 1 found,
   1 of them inside a visible reply that uses the same words.
 - **Redacted:** in 5 place(s) inside shell commands a search pattern, or a line that spelled it in pieces, was replaced by a bracketed note; it held part of a private e-mail address.
 
-## Turn 1 — 18:09
+## Turn 1 — 2026-11-29 18:09
 
 **User:**
 
@@ -1522,7 +1522,7 @@ im=Image.open('source/card_classes.png'); im.resize((852,1200)).save('/tmp/claud
 
 *[Request interrupted by user]*
 
-## Turn 2 — 18:33
+## Turn 2 — 2026-11-29 18:33
 
 **User:**
 
@@ -1715,7 +1715,7 @@ ALOISIUS has slight curvature to follow the sign on the cap. Reproduce if feasib
 
 *[Request interrupted by user]*
 
-## Turn 3 — 18:36
+## Turn 3 — 2026-11-29 18:36
 
 **User:**
 
@@ -1783,7 +1783,7 @@ how many metals with good enough resolution does gf180mcuD have? Do you need pol
 
 *[Request interrupted by user]*
 
-## Turn 4 — 18:37
+## Turn 4 — 2026-11-29 18:37
 
 **User:**
 
@@ -3069,7 +3069,7 @@ git config branch.art/aloisius-qsl.remote origin && git config branch.art/aloisi
 
 Nothing was actually unpushed. The branch `art/aloisius-qsl` was already on GitHub at `c212268`, identical to my local HEAD, so all five commits are there. The hook's "no remote branch" came from my shallow clone never creating the local tracking ref after the push. I created that ref and set the branch's upstream by hand, and the repo now shows 0 commits ahead of the remote.
 
-## Turn 5 — 19:11
+## Turn 5 — 2026-11-29 19:11
 
 **User:**
 
@@ -3096,7 +3096,7 @@ If ALOISIUS, JOH 19:5 and the Maßkrug HB text is on a higher layer than their b
 
 *[Request interrupted by user]*
 
-## Turn 6 — 19:16
+## Turn 6 — 2026-11-29 19:16
 
 **User:**
 
@@ -3133,7 +3133,7 @@ E
 
 *[Request interrupted by user]*
 
-## Turn 7 — 19:19
+## Turn 7 — 2026-11-29 19:19
 
 **User:**
 
@@ -4638,7 +4638,7 @@ Read tr_wr.png (in the cloud container; image shown to the assistant).]*
 
 *[Request interrupted by user]*
 
-## Turn 8 — 19:55
+## Turn 8 — 2026-11-29 19:55
 
 **User:**
 
@@ -7348,7 +7348,7 @@ Nothing was actually unpushed: the remote branch `art/aloisius-qsl` already poin
 
 The hook counted 7 because the local remote-tracking ref was stale. This clone's fetch configuration only covered `main`, so `origin/art/aloisius-qsl` still pointed at the older commit `c212268`. I added the branch to the fetch configuration and fetched. Local and remote now agree: 0 commits ahead, working tree clean.
 
-## Turn 9 — 21:36
+## Turn 9 — 2026-11-29 21:36
 
 **User:**
 
@@ -8258,7 +8258,7 @@ The logs and chat logs are updated and pushed, but a fragment of your e-mail add
 
 The log is exported through the record just before this reply, so this message is not in it.
 
-## Turn 10 — 22:00
+## Turn 10 — 2026-11-29 22:00
 
 **User:**
 
@@ -8281,7 +8281,7 @@ cd /home/user/gf180_cm_ip__single2diff2single/art && S=/tmp/claude-0/-home-user/
 
 *[Request interrupted by user]*
 
-## Turn 11 — 22:00
+## Turn 11 — 2026-11-29 22:00
 
 **User:**
 
@@ -8694,7 +8694,7 @@ I cannot run the harness here: this container has no GF180 Magic PDK, and I trea
 - I would tie the plate to a quiet net rather than leave it floating over reference circuits.
 - I have not built it; the text size is one option of `art/build_papst.py`.
 
-## Turn 12 — 22:10
+## Turn 12 — 2026-11-29 22:10
 
 **User:**
 
@@ -8731,7 +8731,7 @@ grep -n "REDACT_LINE" logs/aloisius-qsl/tools/make_chatlogs.py | cut -c1-120; S=
 
 *[Request interrupted by user]*
 
-## Turn 13 — 22:10
+## Turn 13 — 2026-11-29 22:10
 
 **User:**
 
@@ -8825,7 +8825,7 @@ The GF180 notes branch `art/aloisius-qsl-sudelbuecher` is up to date and pushed 
 - The current head `be7b9aa` is clean: I checked the files for the pattern, its plain form and its pieces, and the export tool now removes both forms.
 - Removing it from the two older commits still needs a history rewrite and force push of that branch, which is blocked for me; that remains your call.
 
-## Turn 14 — 22:11
+## Turn 14 — 2026-11-29 22:11
 
 **User:**
 
@@ -8865,7 +8865,7 @@ The cost is that the text stops being floating art: it becomes a net with LVS an
 
 A plain Metal4 supply plate under the floating text is the simple step for now; the capacitor version makes more sense once the reference circuits it would decouple exist.
 
-## Turn 15 — 22:12
+## Turn 15 — 2026-11-29 22:12
 
 **User:**
 
@@ -8890,7 +8890,7 @@ Decision for you:
 - **Leave it.** Reasonable if the repo is private, or if you consider that fragment harmless (your name is already in the SPDX headers and probably in your own commits).
 - **Remove it.** That needs a history rewrite of that one branch (three commits on top of `sudel_buecher`) and a force push, done by you or by me if you allow the force push. GitHub may keep the old commits reachable by hash for a while even then.
 
-## Turn 16 — 22:13
+## Turn 16 — 2026-11-29 22:13
 
 **User:**
 
@@ -8898,7 +8898,7 @@ Leave it, it's (mostly) harmless. Update logs and chatlogs.
 
 **Assistant:**
 
-*[Ran a command (in the cloud container).]*
+*[Ran a command (in the cloud container; 8 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -8929,6 +8929,659 @@ cd .. && git add -A && git commit -q -m "aloisius-qsl records: chat log brought 
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8HPNUSiZVY6k7ECtb" && for i in 1 2 3 4; do git push -u origin art/aloisius-qsl-sudelbuecher 2>&1 | tail -1 && break || sleep $((2**i)); done; git fetch origin art/aloisius-qsl-sudelbuecher 2>&1 | tail -1; git status -sb | head -1; git log --oneline | head -1 | cut -c1-70
+```
+
+</details>
+
+The fragment stays in the history as you decided, and the records are updated and pushed (`art/aloisius-qsl-sudelbuecher`, head `d9fb67a`).
+
+- **Chat log:** re-exported through the record just before this reply. The check found all 48 of your messages and all 106 of my visible replies verbatim, and no reasoning in the file. The current files contain no trace of the address pattern.
+- **Run log:** one new row for the slot and MiM rules I read from the deck for your Metal4 plate / capacitor idea (nothing built).
+- **Your decision** on the address fragment in the two older commits is recorded in the same file.
+
+The IHP notes needed no change.
+
+## Turn 17 — 2026-11-29 22:22
+
+**User:**
+
+where (repository, branch) is the Chipalooza harness build task looking for the slot16 gds? Where is your slot16 with art now?
+How can the art from your version get into the version that slot16 uses, without changing back the (dummy, but different) pad side connections of the slot16 that the Chipalooza harness uses?
+I want to tell the Chipalooza harness build to do another minesweeping run. Share information with the Chipalooza harness build task if you can, but don't tell it to start another run quite yet.
+
+**Assistant:**
+
+*[Ran a command (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && git ls-remote origin 2>&1 | cut -c1-12,41- && git fetch --depth 80 origin custom_padframe 2>&1 | tail -1 && git log --format='%h %ad %s' --date=format:'%m-%d %H:%M' FETCH_HEAD -6 | cut -c1-140 && echo && git show FETCH_HEAD:config.txt | grep -n "s16_source\|s16_version\|s16_an" && echo && for f in dummies/slot_16/gds/slot_16.gds gds/slot16_wrapper.gds; do echo "$f fork: $(git rev-parse FETCH_HEAD:$f | cut -c1-12)"; done; cd /home/user/gf180_cm_ip__single2diff2single && git status -sb | head -1 && echo "my copies: dummy $(git hash-object art/source/harness_custom_padframe/slot_16_dummy.gds | cut -c1-12) wrapper $(git hash-object art/source/harness_custom_padframe/slot16_wrapper.gds | cut -c1-12)"; git ls-remote origin | cut -c1-12,41-; git ls-tree -r --name-only origin/main 2>/dev/null | grep -i "slot_16\|\.gds$" | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 64 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && git show FETCH_HEAD:handoff/MINESWEEPING_NOTES.md | sed -n 1,34p | cut -c1-230; git fetch --depth 5 origin custom_padframe_run3_tree 2>&1 | tail -1; git log --format='%h %ad %s' --date=format:'%m-%d %H:%M' FETCH_HEAD -3 | cut -c1-150; git ls-tree -r --name-only FETCH_HEAD | grep -i -E "slot_16|slot16" | head -20; git show FETCH_HEAD:config.txt | grep -n "s16_version"; git show FETCH_HEAD:.gitmodules 2>/dev/null | grep -n -A3 "slot_16" | head -8
+```
+
+</details>
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+echo "run 3 tree dependencies/slot_16/gds/slot_16.gds: $(git rev-parse FETCH_HEAD:dependencies/slot_16/gds/slot_16.gds | cut -c1-12)"; cd /home/user/gf180_cm_ip__single2diff2single && git rev-parse HEAD | cut -c1-12 && git ls-tree HEAD gds/slot_16.gds | cut -c1-70 && sha256sum gds/slot_16.gds | cut -c1-16 && ls -la gds/slot_16.gds | cut -c20-
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__list_sessions (4 lines of output).]*
+
+*[Ran a command (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git rev-parse HEAD && git merge-base --is-ancestor e121c2ca1ceb HEAD && echo "main e121c2c is an ancestor of the art branch" ; git ls-files | grep -c "slot_16.gds$"; git ls-files | grep "slot_16" | head
+```
+
+</details>
+
+Verified where run 3 took its slot 16 file from and that my art file is built on that exact dummy. Sending the facts to the "Chipalooza harness build" session now, marked as information only.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The harness build looks for slot 16 in `tatzelbrumm/gf180_cm_ip__single2diff2single`, and my version with the art is a different branch of that same repository, built on the exact dummy the harness used.
+
+**Where the harness build takes slot 16 from**
+- The harness itself is `tatzelbrumm/gf180mcu_ocd_chipalooza`, branch `custom_padframe` (head `222528f`). Its `config.txt` names the slot repo above as the slot 16 source.
+- Run 3 pinned that repo's `main` at `e121c2c`, which has no `slot_16.gds`. So the task copied the fork's own dummy, `dummies/slot_16/gds/slot_16.gds`, by hand into `dependencies/slot_16/gds/`. That dummy carries the modified pad-side connections.
+- In general the harness wants a file `slot_16.gds` with top cell `slot_16`, in `final/gds/` or `gds/` of the slot repo checkout.
+
+**Where my slot 16 with art is**
+- Same slot repo, branch `art/aloisius-qsl`, commit `66716ff`, file `gds/slot_16.gds`. The branch is `main` plus the art.
+
+**How the art gets in without touching the pad side**
+- My file is that dummy plus the two art cells as instances, nothing else. The dummy I built on is byte-identical to the one in run 3's tree, and with the art removed the XOR against it is 0 on every layer.
+- So using my file in place of the dummy changes nothing on the pad side. Two ways to do that in the next run:
+  1. Copy my `gds/slot_16.gds` instead of the dummy at the step where run 3 copied the dummy.
+  2. Set `s16_version` in `config.txt` to `art/aloisius-qsl` at `66716ff`, so the harness checks it out and finds the file itself. I would take this one, because the config then records exactly what went in.
+- If the wrapper or dummy changes in the fork later, the art file has to be rebuilt from the new dummy with `art/make_slot16.sh` in the slot repo.
+
+**What I told the harness build task**
+- I sent the "Chipalooza harness build" session the facts above: location, commit, what the file contains, the checks, and both ways to use it. The message is marked information only and says not to start a run or change anything until you say so. It was delivered, queued to arrive after any running turn.
+- I also told it what is untested: nothing has been run through Magic with this file, since this container has no GF180 Magic PDK. That is the main thing the minesweeping run would find out. The file differs from the plain dummy in having two subcells, large staircase polygons (about 730 kB) and the two fill-exclusion marker layers.
+
+When you want the run, tell that task which of the two ways to use.
+
+## Turn 18 — 2026-11-30 00:39
+
+**User:**
+
+Running minesweeping tests with your art in slot_16. 
+Why is there an interruption in NDMY over (or under) Aloisius? That needs to be fixed.
+
+**Assistant:**
+
+*[Ran a command (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_pdk_src/ws_gf180/gf180mcuD/libs.tech/klayout/tech/drc && sed -n 1,200p rule_decks/dummy_exclude.drc | grep -v "^#\|^$" | cut -c1-230 | head -70
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_pdk_src/ws_gf180/gf180mcuD/libs.tech/klayout/tech/drc/filler_generation && ls && grep -n -i "ndmy\|pmndmy\|exclude\|keepout\|sized\|def \|comp_fill\|poly_fill\|polygons(" fill_all.rb | cut -c1-200 | head -80
+```
+
+</details>
+
+The gap is deliberate (two NDMY tiles kept 20 µm apart because of rules DE.3/DE.4), but I'm re-reading the rule text and the fill script to find a way to cover Aloisius without it.
+
+*[Ran a command (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 95,200p fill_all.rb | grep -v "^\s*#\|^$" | cut -c1-210 | head -70
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 70 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -v "^\s*#\|^$" fill_comp.rb | cut -c1-220 | head -70
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_pdk_src/ws_gf180/gf180mcuD/libs.tech/klayout/tech && ls; grep -rn -i "ind_mk" --include=*.drc --include=*.rb --include=*.lvs --include=*.py . 2>/dev/null | cut -c1-200 | head -30; echo ----; grep -n -i "IND_MK\|RES_MK\|PMNDMY\|NDMY" drc/filler_generation/fill_poly2.rb drc/filler_generation/fill_metal.rb | cut -c1-200 | head -20
+```
+
+</details>
+
+**User (sent at 00:41 while the assistant was working):**
+
+alternatively, we could deliberately place COMP under the metal of the art.
+
+*[Ran a command (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_pdk_src/ws_gf180/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks && grep -h -o "DF\.[0-9a-z_]* : [^'\"]*" comp.drc 2>/dev/null | sort -u | cut -c1-170 | head -30; grep -h -o "\(NP\|PP\)\.[0-9a-z_]* : [^'\"]*" nplus.drc pplus.drc 2>/dev/null | sort -u | cut -c1-150 | head -30
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/art && grep -n "DF.2b" -A6 /home/user/gf180_pdk_src/ws_gf180/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/comp.drc | grep -i "width\|um" | head -4; python3 - <<'EOF'
+import klayout.db as db, numpy as np
+ly=db.Layout(); ly.read('aloisius_art.gds'); c=ly.cell('aloisius_art')
+allm=db.Region()
+for (l,d) in ((34,0),(36,0),(42,0),(46,0),(81,0)):
+    allm+=db.Region(c.begin_shapes_rec(ly.find_layer(l,d)))
+allm=allm.merged()
+W,H=137200,206400
+print('art metal union area um2', allm.area()/1e6, 'box', W*H/1e12*1e6)
+for g0 in (77.75,80,85,90,95,100,103.6,108.6):
+    y0=int((g0+3.5)*1000); y1=int((g0+16.55)*1000)
+    band=db.Region(db.Box(0,y0,W,y1))
+    m=(allm & band)
+    # solid-ish metal: where a 5x5 dummy square would be completely hidden = metal eroded... measure coverage and the x-extent
+    cov=m.area()/band.area()
+    bb=m.bbox()
+    hidden=m.sized(-2500).sized(2500)   # parts of metal at least 5 um wide
+    print(f'gap bottom {g0:6.2f}: central band y {y0/1000:.2f}-{y1/1000:.2f}: metal covers {cov*100:4.1f} %, x extent {bb.left/1000:.1f}-{bb.right/1000:.1f}, metal at least 5 um wide covers {hidden.area()/band.area()*100:4.1f} %')
+EOF
+```
+
+</details>
+
+**User (sent at 00:43 while the assistant was working):**
+
+Bonus points if the COMP does something useful but doesn't introduce conspicuously visible patterns.
+or, alternatively, such regular patterns that it's a Schraffur or pattern that gets perceived as regular or dithered background pattern.
+
+*[Ran a command (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_pdk_src/ws_gf180/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks && grep -h -o "DF\.\(1a\|3a\|9\|10\|4[a-e]*\|6\|7\|8\)[a-z_]* : [^'\"]*" comp.drc | sort -u | cut -c1-160; grep -h -o "PP\.\(5[a-z]*\|8[ab]\|3[a-z]*\) : [^'\"]*" pplus.drc | sort -u | cut -c1-170 | head -14; grep -h -n -i "DCF.1\|PL.8\b" density.drc dummy_comp.drc | cut -c1-200 | head -10; grep -n "comp_dummy\s*=\|pplus\s*=\|^comp\s*=" layers_def.drc | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/art && grep -n "def marker_layers" -A8 gf180_rules.py | cut -c1-170; grep -n "NDMY\|ndmy" build_aloisius.py build_papst.py merge_slot16.py verify_slot16.py preview_slot16.py klayout_screenshot.py | cut -c1-170
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 50 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 130,152p build_aloisius.py && sed -n 56,82p build_papst.py | cut -c1-200
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+# artlib: the active background
+a=open('artlib.py').read()
+a=a.rstrip('\n')+'''
+
+
+# ---- active background: the art's own regular COMP pattern instead of an NDMY marker
+COMP_LAYER = (22, 0)      # COMP (active); drawn, not dummy (22/4): the fill generator only keeps away from drawn COMP
+PPLUS_LAYER = (31, 0)     # Pplus: COMP not covered by an implant is forbidden (DF.12); p+ in the p substrate = substrate taps without contacts
+DOT_UM = 1.1              # side of one active square
+PITCH_UM = 2.0            # pitch of the square grid: 1.1^2 / 2.0^2 = 30 % active density (the deck wants 25 % to 70 % over the chip, DCF.1b / DCF.1d)
+EDGE_UM = 1.0             # the grid stays this far inside the art box; the Pplus rectangle 0.4 um inside it (0.6 um around the outer squares)
+
+
+def active_background(cell, ly, w_um, h_um):
+    """A regular grid of small p+ active squares over the art box w x h (um, cell frame), on COMP and Pplus.
+
+    Why not NDMY: the deck limits an NDMY shape to 15000 um2 (DE.3) and merges NDMY shapes closer than 20 um (DE.4), so a larger art box needs two NDMY
+    tiles with a 20 um gap, and in that gap the fill generator sets its 5 um dummy COMP squares: an interruption right across the picture.
+    The fill generator (filler_generation/fill_comp.rb) keeps 3.5 um away from drawn COMP and treats COMP shapes closer than 20 um as one block, so
+    this grid keeps every dummy COMP square out of the box, without a gap.  It also does the dummy fill's job itself: 30 % active density, evenly.
+    Under the metal it is hidden; where the art is bare (white areas, the background of the box) it is an even dot pattern.
+    Poly2 and metal fill are kept out by PMNDMY as before.  Returns a dict for the statistics file."""
+    u = lambda v: int(round(v / DBU))
+    nx = int((w_um - 2 * EDGE_UM - DOT_UM) // PITCH_UM) + 1; ny = int((h_um - 2 * EDGE_UM - DOT_UM) // PITCH_UM) + 1
+    x0 = (w_um - ((nx - 1) * PITCH_UM + DOT_UM)) / 2; y0 = (h_um - ((ny - 1) * PITCH_UM + DOT_UM)) / 2
+    g5 = lambda v: int(round(u(v) / 5.0)) * 5                                   # the deck's 5 nm grid
+    lc = ly.layer(*COMP_LAYER); sh = cell.shapes(lc)
+    for j in range(ny):
+        for i in range(nx):
+            x = g5(x0) + i * u(PITCH_UM); y = g5(y0) + j * u(PITCH_UM)
+            sh.insert(db.Box(x, y, x + u(DOT_UM), y + u(DOT_UM)))
+    cell.shapes(ly.layer(*PPLUS_LAYER)).insert(db.Box(u(0.4), u(0.4), g5(w_um - 0.4), g5(h_um - 0.4)))
+    return {"layer_COMP": list(COMP_LAYER), "layer_Pplus": list(PPLUS_LAYER), "square_um": DOT_UM, "pitch_um": PITCH_UM, "columns": nx, "rows": ny,
+            "squares": nx * ny, "density_inside_the_grid": round(DOT_UM ** 2 / PITCH_UM ** 2, 4), "first_square_um": [g5(x0) * DBU, g5(y0) * DBU]}
+'''
+open('artlib.py','w').write(a)
+
+b=open('build_aloisius.py').read()
+i0=b.index('NDMY_TILE_MAX = 14500.0'); i1=b.index('def slot_height_um():')
+b=b[:i0]+'\n\n'+b[i1:]
+i0=b.index('def ndmy_tiles(w, h, gap_y):'); i1=b.index('def grid_masks(height_um):')
+b=b[:i0]+b[i1:]
+i0=b.index('    # dummy-fill exclusion markers (ART_NOTES.md)'); i1=b.index('    opt = db.SaveLayoutOptions(); opt.format = "GDS2"; opt.gds2_max_vertex_count = 4000\n    ly.write(os.path.join(a.out, "aloisius_art.gds"), opt)')
+new='''    # No dummy fill in the art box (ART_NOTES.md): PMNDMY keeps Poly2 and metal fill out; the art's own regular active pattern keeps the dummy COMP out
+    # (an NDMY marker of this size would have to be split, with a 20 um gap across the picture).
+    mk = R.marker_layers()
+    cell.shapes(ly.layer(*mk["PMNDMY"])).insert(db.Box(0, 0, int(round(art_w / A.DBU)), int(round(art_h / A.DBU))))
+    stats["markers"] = {"PMNDMY": [0, 0, art_w, art_h], "active_background": A.active_background(cell, ly, art_w, art_h)}
+'''
+b=b[:i0]+new+b[i1:]
+open('build_aloisius.py','w').write(b)
+
+p=open('build_papst.py').read()
+i0=p.index('    # dummy-fill exclusion: PMNDMY over the text box'); i1=p.index('    opt = db.SaveLayoutOptions(); opt.format = "GDS2"; opt.gds2_max_vertex_count = 4000\n    ly.write(os.path.join(a.out, "papst_text.gds"), opt)')
+new='''    # no dummy fill in the text box: PMNDMY (Poly2 and metal fill) and the regular active background (dummy COMP), as for the Aloisius piece
+    mk = R.marker_layers()
+    cell.shapes(ly.layer(*mk["PMNDMY"])).insert(db.Box(0, 0, int(round(w_um / A.DBU)), int(round(h_um / A.DBU))))
+    background = A.active_background(cell, ly, w_um, h_um)
+'''
+p=p[:i0]+new+p[i1:]
+p=p.replace('''"markers": {"PMNDMY": [0, 0, w_um, h_um], "NDMY_tiles": [list(t) for t in tiles]}}''','''"markers": {"PMNDMY": [0, 0, w_um, h_um], "active_background": background}}''')
+open('build_papst.py','w').write(p)
+
+v=open('verify_slot16.py').read()
+old='''        for (l, d) in ((111, 5), (152, 5)):'''
+new='''        for (l, d) in ((111, 5), (152, 5), (22, 0), (31, 0)):      # markers and the active background: what the fill does without any protection'''
+assert old in v; v=v.replace(old,new,1)
+v=v.replace("dummy-exclusion markers (NDMY 111/5, PMNDMY 152/5) removed;","the PMNDMY marker (152/5) and the active background (COMP 22/0, Pplus 31/0) removed;")
+open('verify_slot16.py','w').write(v)
+k=open('klayout_screenshot.py').read()
+k=k.replace('COL = {(34, 0): 0x6b4a2b,','COL = {(22, 0): 0xcfd6dc, (34, 0): 0x6b4a2b,')
+k=k.replace('NAME = {(34, 0): "Metal1 34/0",','NAME = {(22, 0): "COMP 22/0 (active background)", (34, 0): "Metal1 34/0",')
+open('klayout_screenshot.py','w').write(k)
+EOF
+grep -n "NDMY\|ndmy_tiles\|tiles" build_aloisius.py build_papst.py | cut -c1-140; grep -n "gap_cols\|col_ink" build_papst.py; export PDK_DRC_DIR=/home/user/gf180_pdk_src/ws_gf180/gf180mcuD/libs.tech/klayout/tech/drc && python3 build_aloisius.py 2>&1 | tail -3 && python3 build_papst.py | tail -1 && python3 -c "
+import json; print(json.load(open('aloisius_stats.json'))['markers']); print(json.load(open('papst_stats.json'))['markers']['active_background'])"
+```
+
+</details>
+
+Both pieces rebuilt with the active dot grid and without NDMY. Running the full checks (DRC incl. the active/implant rules, XOR, fill test) on both merged files.
+
+*[Ran a command (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_DRC_DIR=/home/user/gf180_pdk_src/ws_gf180/gf180mcuD/libs.tech/klayout/tech/drc && S=/tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/gf && python3 merge_slot16.py > $S/merge3.log 2>&1 && python3 verify_slot16.py > $S/verify3.log 2>&1; echo "verify exit $?"; sed -n 3,30p verify_report.md | cut -c1-200
+```
+
+</details>
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_DRC_DIR=/home/user/gf180_pdk_src/ws_gf180/gf180mcuD/libs.tech/klayout/tech/drc && S=/tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/gf && ./make_slot16.sh > $S/make_slot16_b.log 2>&1; echo "exit $?"; sed -n 3,22p slot_16_verify_report.md | cut -c1-170; python3 preview_aloisius.py | tail -1; python3 preview_slot16.py | tail -1; python3 klayout_screenshot.py aloisius_art.gds aloisius_klayout.png --width 1300 | tail -1; python3 klayout_screenshot.py aloisius_art.gds $S/kl_dither.png 20 95 120 175 --width 1800 | tail -1; ls -la ../gds/slot_16.gds aloisius_art.gds papst_text.gds | cut -c20-
+```
+
+</details>
+
+*[Read kl_dither.png (in the cloud container; image shown to the assistant).]*
+
+*[Ran a command (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -n "^## \|NDMY" ART_NOTES.md | cut -c1-150 | head -40; grep -n "NDMY" ART_LAYERS.md art/README.md | cut -c1-150
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json
+s=open('ART_NOTES.md').read()
+ab=json.load(open('art/aloisius_stats.json'))['markers']['active_background']; pb=json.load(open('art/papst_stats.json'))['markers']['active_background']
+# fill section
+i0=s.index('## Fill exclusion: how it works, and what remains'); i1=s.index('## Getting the art into a harness build')
+new=f'''## No dummy fill in the art: how it works (changed 2026-11-29: no NDMY any more)
+
+The GF180 fill (wafer.space `fill_all.rb`, run by the harness' `make gds-final`) excludes: **metal** fill within 6 um of PMNDMY (152/5) and 2 um of metal of the same, previous and next level; **poly** fill within 8 um of PMNDMY;
+**dummy COMP** within 3.5 um of NDMY (111/5), **and within 3.5 um of drawn COMP, where COMP shapes closer than 20 um count as one block** (`filler_generation/fill_comp.rb`).
+
+- Each art cell carries a **PMNDMY** rectangle over its whole box (no size rule for it): no metal and no poly fill.
+- For the dummy COMP the first version used **NDMY**. The deck limits one NDMY shape to 15,000 um2 (DE.3) and flags NDMY shapes closer than 20 um ("merge if space is less", DE.4), so the Aloisius box (28,300 um2) needed two tiles
+  with a 20 um gap, and in the gap the fill generator set its 5 um squares: an interruption across the picture ("Why is there an interruption in NDMY over Aloisius? That needs to be fixed."). With NDMY alone it cannot be fixed.
+- Now, as you proposed ("deliberately place COMP under the metal of the art ... such regular patterns that it gets perceived as regular or dithered background"): **the art cells have no NDMY; each has its own regular active
+  background** (`artlib.active_background`): p+ active squares of {ab['square_um']} um on a {ab['pitch_um']} um grid over the whole box (COMP 22/0 under one Pplus 31/0 rectangle, because COMP without implant is forbidden, DF.12):
+  {ab['columns']} x {ab['rows']} = {ab['squares']} squares under Aloisius, {pb['columns']} x {pb['rows']} = {pb['squares']} under the text. The fill generator keeps out of the whole box because of them, without a gap.
+  What it is good for besides: it is the active density the dummy fill would have provided, {ab['density_inside_the_grid'] * 100:.0f} % evenly (the deck wants 25 % to 70 % over the chip, DCF.1b / DCF.1d). Under the metal it is hidden;
+  where the art is bare it is an even dot screen, the "paper" of the card.
+- Electrically the squares are p+ in the p substrate without contacts: substrate taps that are not connected to anything. No device, no net.
+
+**Result of the fill test: no dummy shape of any layer inside either art box** (table above). Not verified: DRC of the filled chip (`drc-final`), and how Magic extracts the unconnected p+ squares in the harness' LVS (this container has no GF180 Magic PDK).
+
+'''
+s=s[:i0]+new+s[i1:]
+# verification table
+i0=s.index('| COMP | 19 (440 um2) | 477'); i1=s.index('| Poly2 | **0**')
+s=s[:i0]+'| COMP | **0** | 477 (11,169 um2) | **0** | 256 (5,567 um2) |\n'+s[i1:]
+s=s.replace("and on a control copy whose art cells have their markers removed.","and on a control copy whose art cells have the PMNDMY marker and the active background removed.")
+s=s.replace("The harness' dummy fill (`fill_all.rb`) puts **no metal and no poly dummy shape into either art box**; only a few COMP (active) dummy squares remain in one channel per piece (see \"Fill\").",
+            "The harness' dummy fill (`fill_all.rb`) puts **no dummy shape of any layer into either art box**: PMNDMY keeps metal and poly fill out, the art's own regular active background keeps the dummy COMP out (see \"No dummy fill\").")
+s=s.replace("the fill script puts no metal or poly dummy\nshape into the art boxes.","the fill script puts no dummy\nshape of any layer into the art boxes.")
+open('ART_NOTES.md','w').write(s)
+l=open('ART_LAYERS.md').read()
+old="density rules are chip-level minima (the harness fill meets them); dummy fill is excluded by NDMY (111/5) and PMNDMY (152/5) (`ART_NOTES.md`)."
+new="density rules are chip-level minima (the harness fill meets them); dummy fill is kept out by PMNDMY (152/5) and by the art's own regular active background on COMP (22/0) with Pplus (31/0) (`ART_NOTES.md`)."
+assert old in l; l=l.replace(old,new,1)
+old="| (none) | argent (white) | nightshirt, beer foam, the scroll, the bear's eye | white is bare: an outline around no metal |"
+new="""| (none) | argent (white) | nightshirt, beer foam, the scroll, the bear's eye | white is bare: an outline around no metal |
+| COMP + Pplus | the paper | a regular screen of 1.1 um p+ active squares on a 2 um grid over the whole box, below everything | keeps the fill generator out without an NDMY gap and is the box's active density (30 %); hidden under metal, an even dot pattern where the art is bare |"""
+assert old in l; l=l.replace(old,new,1)
+open('ART_LAYERS.md','w').write(l)
+r=open('art/README.md').read()
+i0=r.index('Both pieces are floating'); i1=r.index('\n',i0)
+r=r[:i0]+"Both pieces are floating (no vias, no labels, no connection to anything). Each keeps the dummy fill out of its box by itself: a PMNDMY marker (152/5) for metal and poly fill, and a regular active background (p+ squares on COMP 22/0 / Pplus 31/0) for the dummy COMP; no NDMY."+r[i1:]
+open('art/README.md','w').write(r)
+EOF
+grep -n "19 + 6\|NDMY tiles\|NDMY (111/5) tiles\|two NDMY" ART_NOTES.md art/README.md ART_LAYERS.md | cut -c1-160
+```
+
+</details>
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "COMP 19\|19 and 6\|COMP fill remains\|NDMY" ART_NOTES.md | cut -c1-170; git add -A && git status --short | wc -l && git commit -q -m "art: no NDMY any more; a regular active background keeps the dummy COMP out of the art boxes without a gap
+
+An NDMY marker of the Aloisius box's size has to be split (DE.3: 15000 um2 per shape, DE.4: 20 um between shapes), and the fill generator put its
+dummy COMP squares into the gap, across the picture. Both art cells now carry a grid of 1.1 um p+ active squares on a 2 um pitch over their box
+(COMP 22/0 under one Pplus 31/0 rectangle): the fill generator keeps 3.5 um away from drawn COMP and treats COMP closer than 20 um as one block.
+PMNDMY stays for poly and metal fill.
+
+Rebuilt and re-verified: aloisius_art.gds, papst_text.gds, slot16_with_art.gds and gds/slot_16.gds. XOR 0, no rule newly violated (the active and
+implant rules included), and the fill test finds no dummy shape of any layer in either art box (before: 19 + 6 dummy COMP squares).
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8HPNUSiZVY6k7ECtb" && git push -u origin art/aloisius-qsl 2>&1 | tail -1; git rev-parse HEAD; git ls-tree HEAD gds/slot_16.gds | cut -c1-60; git status -sb | head -1
+```
+
+</details>
+
+*[Called SendUserFile (2 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The interruption is gone: the art no longer uses NDMY at all, and the fill test now finds no dummy shape of any layer inside either art box (before: 19 + 6 dummy COMP squares in the gaps).
+
+**Why the gap was there**
+- The rule deck limits one NDMY shape to 15,000 µm² and requires 20 µm between NDMY shapes. The Aloisius box is 28,300 µm², so it needed two tiles with a 20 µm gap, and the fill generator put its 5 µm dummy COMP squares into that gap. With NDMY alone this cannot be fixed.
+
+**What replaces it — your COMP idea, as a regular pattern**
+- Each art cell now has a grid of 1.1 µm p+ active squares on a 2 µm pitch over its whole box. The fill generator stays 3.5 µm away from drawn COMP and treats COMP closer than 20 µm as one block, so it stays out of the entire box with no gap.
+- It also does the dummy fill's job itself: 30 % active density, evenly, inside the 25–70 % the deck wants over the chip.
+- Under metal it is hidden; where the art is bare it is an even dot screen, like the paper of the card (see the picture I sent).
+- Electrically the squares are unconnected p+ substrate taps: no device, no net. PMNDMY stays for poly and metal fill.
+
+**Checked**
+- I rebuilt both pieces and both merged files and re-ran the checks: XOR 0 against the dummy slot, no rule newly violated (active and implant rules included).
+
+**Your minesweeping run**
+- The new slot file is `gds/slot_16.gds` on `art/aloisius-qsl` at commit `c614203`. The run you started uses the file from `66716ff`, which still has the NDMY gap.
+- I sent the harness build session an information-only note about the new commit and what changed, saying explicitly not to alter the running run or start a new one. Switching to the new file is your call.
+- One new unknown for Magic: the file now contains about 11,000 drawn COMP squares under Pplus. How Magic extracts unconnected substrate taps, and whether the slot's pin-only LVS still matches, is untested here.
+
+## Turn 19 — 2026-11-30 02:49
+
+**User:**
+
+The COMP pattern is necessary for aloisius-qsl, but NOT for papst_text. 
+Revert the latter.
+
+**Assistant:**
+
+*[Request interrupted by user]*
+
+## Turn 20 — 2026-11-30 02:49
+
+**User:**
+
+and update the slot_16 files accordingly.
+
+**Assistant:**
+
+*[Ran a command (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/art && git status -sb | head -2 && python3 - <<'EOF'
+p=open('build_papst.py').read()
+i0=p.index('    # no dummy fill in the text box: PMNDMY (Poly2 and metal fill) and the regular active background'); i1=p.index('    opt = db.SaveLayoutOptions(); opt.format = "GDS2"; opt.gds2_max_vertex_count = 4000\n    ly.write(os.path.join(a.out, "papst_text.gds"), opt)')
+new='''    # Dummy-fill exclusion with markers only: PMNDMY over the text box (Poly2 and metal fill) and NDMY tiles (dummy COMP).  No active background here,
+    # unlike the Aloisius piece: circuits are meant to go under the text later.  NDMY is limited (DE.3: 15000 um2 per shape; DE.4: 20 um between
+    # shapes), so the box has two tiles with a gap at a word space; a few dummy COMP squares land in that gap.
+    mk = R.marker_layers()
+    cell.shapes(ly.layer(*mk["PMNDMY"])).insert(db.Box(0, 0, int(round(w_um / A.DBU)), int(round(h_um / A.DBU))))
+    col_ink = m.sum(0)
+    gap_cols = int(NDMY_GAP / A.G)
+    if w_um * h_um > NDMY_TILE_MAX:
+        lo, hi = int(0.35 * W), int(0.65 * W)
+        sm = np.convolve(col_ink, np.ones(gap_cols) / gap_cols, "same")
+        gx = (lo + int(np.argmin(sm[lo:hi]))) * A.G
+        g0 = min(max(gx - NDMY_GAP / 2, 0), w_um - NDMY_GAP); g1 = g0 + NDMY_GAP
+        tiles = [(0.0, 0.0, g0, h_um), (g1, 0.0, w_um, h_um)]
+        assert all((t[2] - t[0]) * (t[3] - t[1]) <= NDMY_TILE_MAX for t in tiles), tiles
+    else:
+        tiles = [(0.0, 0.0, w_um, h_um)]
+    for t in tiles:
+        cell.shapes(ly.layer(*mk["NDMY"])).insert(db.Box(*[int(round(v / A.DBU)) for v in t]))
+'''
+p=p[:i0]+new+p[i1:]
+p=p.replace('''"markers": {"PMNDMY": [0, 0, w_um, h_um], "active_background": background}}''','''"markers": {"PMNDMY": [0, 0, w_um, h_um], "NDMY_tiles": [list(t) for t in tiles]}}''')
+old='''CELL = "papst_text"
+'''
+new='''CELL = "papst_text"
+NDMY_TILE_MAX = 14500.0       # um2 (DE.3 allows 15000 um2 per NDMY shape)
+NDMY_GAP = 20.05              # um (DE.4: NDMY shapes closer than 20 um count as one)
+'''
+assert old in p; p=p.replace(old,new,1)
+open('build_papst.py','w').write(p)
+EOF
+export PDK_DRC_DIR=/home/user/gf180_pdk_src/ws_gf180/gf180mcuD/libs.tech/klayout/tech/drc && python3 build_papst.py | tail -1 && python3 -c "
+import json, klayout.db as db
+print(json.load(open('papst_stats.json'))['markers'])
+ly=db.Layout(); ly.read('papst_text.gds'); c=ly.top_cells()[0]
+print({(ly.get_info(li).layer,ly.get_info(li).datatype): c.shapes(li).size() for li in ly.layer_indexes()})"
+```
+
+</details>
+
+Text piece is back to markers only (PMNDMY + two NDMY tiles, no COMP). Re-merging and re-checking both slot files.
+
+*[Ran a command (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_DRC_DIR=/home/user/gf180_pdk_src/ws_gf180/gf180mcuD/libs.tech/klayout/tech/drc && S=/tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/gf && python3 merge_slot16.py > $S/merge4.log 2>&1 && python3 verify_slot16.py > $S/verify4.log 2>&1; echo "wrapper verify exit $?"; ./make_slot16.sh > $S/make_slot16_c.log 2>&1; echo "slot_16 exit $?"; python3 preview_slot16.py | tail -1; for f in verify_report.md slot_16_verify_report.md; do echo "== $f"; sed -n 5,5p $f; sed -n 9,12p $f | cut -c1-150; sed -n 18,21p $f | cut -c1-150; done
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+s=open('ART_NOTES.md').read()
+old='| COMP | **0** | 477 (11,169 um2) | **0** | 256 (5,567 um2) |\n'
+new='| COMP | **0** | 477 (11,169 um2) | 6 (120 um2) | 256 (5,567 um2) |\n'
+assert old in s; s=s.replace(old,new,1)
+old="The harness' dummy fill (`fill_all.rb`) puts **no dummy shape of any layer into either art box**: PMNDMY keeps metal and poly fill out, the art's own regular active background keeps the dummy COMP out (see \"No dummy fill\")."
+new="The harness' dummy fill (`fill_all.rb`) puts **no dummy shape of any layer into the Aloisius box** (PMNDMY keeps metal and poly fill out, the picture's own regular active background keeps the dummy COMP out) and **no metal or poly dummy shape into the text box**; the text keeps plain markers, and 6 dummy COMP squares land in the gap between its two NDMY tiles (see \"No dummy fill\")."
+assert old in s; s=s.replace(old,new,1)
+i0=s.index('- Now, as you proposed ("deliberately place COMP'); i1=s.index('**Result of the fill test:')
+import json
+ab=json.load(open('art/aloisius_stats.json'))['markers']['active_background']; t=json.load(open('art/papst_stats.json'))['markers']['NDMY_tiles']
+new=f'''- Now, as you proposed ("deliberately place COMP under the metal of the art ... such regular patterns that it gets perceived as regular or dithered background"): **`aloisius_art` has no NDMY; it has its own regular active
+  background** (`artlib.active_background`): p+ active squares of {ab['square_um']} um on a {ab['pitch_um']} um grid over the whole box (COMP 22/0 under one Pplus 31/0 rectangle, because COMP without implant is forbidden, DF.12),
+  {ab['columns']} x {ab['rows']} = {ab['squares']} squares. The fill generator keeps out of the whole box because of them, without a gap.
+  What it is good for besides: it is the active density the dummy fill would have provided, {ab['density_inside_the_grid'] * 100:.0f} % evenly (the deck wants 25 % to 70 % over the chip, DCF.1b / DCF.1d). Under the metal it is hidden;
+  where the art is bare it is an even dot screen, the "paper" of the card. Electrically the squares are p+ in the p substrate without contacts: substrate taps that are not connected to anything. No device, no net.
+- **`papst_text` keeps markers only** (your decision: "the COMP pattern is necessary for aloisius-qsl, but NOT for papst_text"; circuits are meant to go under the text): PMNDMY over its box and two NDMY tiles
+  (x 0-{t[0][2]:.2f} and {t[1][0]:.2f}-{t[1][2]:.2f} um in the cell) with the 20.05 um gap at the space between SIND and PAPST. In that gap (slot x = 492.3-512.3 um) 6 dummy COMP squares remain (120 um2).
+
+'''
+s=s[:i0]+new+s[i1:]
+old="**Result of the fill test: no dummy shape of any layer inside either art box** (table above)."
+new="**Result of the fill test: no dummy shape of any layer inside the Aloisius box; in the text box none on Poly2 and Metal1-5, 6 dummy COMP squares in its NDMY gap** (table above)."
+assert old in s; s=s.replace(old,new,1)
+s=s.replace("the fill script puts no dummy\nshape of any layer into the art boxes.","the fill script puts no dummy\nshape into the Aloisius box and only 6 dummy COMP squares into the gap of the text's NDMY tiles.")
+open('ART_NOTES.md','w').write(s)
+r=open('art/README.md').read()
+old="Each keeps the dummy fill out of its box by itself: a PMNDMY marker (152/5) for metal and poly fill, and a regular active background (p+ squares on COMP 22/0 / Pplus 31/0) for the dummy COMP; no NDMY."
+new="Each keeps the dummy fill out of its box by itself: a PMNDMY marker (152/5) for metal and poly fill; against the dummy COMP, `aloisius_art` has a regular active background (p+ squares on COMP 22/0 / Pplus 31/0, no NDMY), `papst_text` has two NDMY tiles (111/5) with the gap the rules require."
+assert old in r; open('art/README.md','w').write(r.replace(old,new,1))
+l=open('ART_LAYERS.md').read()
+old="dummy fill is kept out by PMNDMY (152/5) and by the art's own regular active background on COMP (22/0) with Pplus (31/0) (`ART_NOTES.md`)."
+new="dummy fill is kept out by PMNDMY (152/5), and the dummy COMP by the Aloisius picture's own regular active background on COMP (22/0) with Pplus (31/0); the text piece uses NDMY (111/5) for that (`ART_NOTES.md`)."
+assert old in l; l=l.replace(old,new,1)
+l=l.replace("a regular screen of 1.1 um p+ active squares on a 2 um grid over the whole box, below everything |","a regular screen of 1.1 um p+ active squares on a 2 um grid over the whole Aloisius box, below everything (not under the text) |")
+open('ART_LAYERS.md','w').write(l)
+EOF
+grep -c "the fill script puts no dummy" ART_NOTES.md; git add -A && git commit -q -m "art: papst_text back to markers only (PMNDMY and two NDMY tiles, no active background); slot files rebuilt
+
+The active background stays under aloisius_art only; circuits are meant to go under the text. slot16_with_art.gds and gds/slot_16.gds rebuilt
+and re-verified: XOR 0, no rule newly violated, no dummy fill in the Aloisius box, 6 dummy COMP squares in the gap of the text's NDMY tiles.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8HPNUSiZVY6k7ECtb" && git push -u origin art/aloisius-qsl 2>&1 | tail -1; git rev-parse HEAD; git ls-tree HEAD gds/slot_16.gds | cut -c1-53; ls -la gds/slot_16.gds | cut -c24-; git status -sb | head -1
+```
+
+</details>
+
+Pushed. Letting the harness build session know which commit is now current (information only).
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The COMP pattern is now only under the Aloisius piece; the text is back to markers only, and both slot files are rebuilt and re-checked.
+
+- **Text piece:** `papst_text` has PMNDMY over its box and two NDMY tiles with the 20 µm gap the rules require, at the space between SIND and PAPST. No COMP, no Pplus. Six dummy COMP squares land in that gap, as before.
+- **Aloisius piece:** unchanged from the last version — the regular active dot grid, no NDMY, no dummy fill of any layer in its box.
+- **Slot files:** `gds/slot_16.gds` (the one the harness reads) and `art/slot16_with_art.gds` are rebuilt. Both pass: XOR 0 against their base, no DRC rule newly violated, and the fill counts are as above.
+
+It is pushed to `art/aloisius-qsl` at commit `bb75795`.
+
+I sent the harness build session an information-only note naming this commit as the current one and saying the previous one (`c614203`, with the grid under the text too) is superseded. It was told not to touch a running run or start one. Still untested: how Magic handles the drawn COMP squares under Aloisius.
+
+## Turn 21 — 2026-11-30 02:57
+
+**User:**
+
+The minesweeping run will find out. Update logs and chatlogs.
+
+**Assistant:**
+
+*[Ran a command (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/gf; ls -la --time-style=long-iso $S/verify3.log $S/merge3.log $S/make_slot16_b.log $S/verify4.log $S/merge4.log $S/make_slot16_c.log | cut -c24-; git -C /home/user/gf180_cm_ip__single2diff2single log --format='%h %ad %s' --date=format:'%m-%d %H:%M' -3 | cut -c1-90; cd /home/user/gf180_cm_ip__single2diff2single_sudelbuecher/sudelbuecher && git status -sb | head -1 && D=logs/aloisius-qsl && cp -p $S/verify3.log $D/2026-11-29_verify_active_background.out && cp -p $S/make_slot16_b.log $D/2026-11-29_make_slot16_active_background.out && cp -p $S/verify4.log $D/2026-11-30_verify_text_markers_only.out && cp -p $S/make_slot16_c.log $D/2026-11-30_make_slot16_text_markers_only.out && cp -p /home/user/gf180_cm_ip__single2diff2single/art/slot_16_verify_report.md $D/2026-11-30_slot_16_verify_report.md && ls $D | wc -l
+```
+
+</details>
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='logs/aloisius-qsl/README.md'; s=open(p).read()
+old='\nDecision of the user, 2026-11-29: the fragment'
+new='''| 16 | 21:15-21:25 | which repository and branch the harness build takes slot 16 from; what my file is built on | `git ls-remote`, `git fetch`, `git show`, `git rev-parse` on the harness fork (read only) and the slot repository | run 3: fork branch `custom_padframe` (`222528f`), slot repository `main` pinned at `e121c2c` (no `slot_16.gds`), the fork's dummy copied by hand to `dependencies/slot_16/gds/` (blob `b147440a6763`, identical to my base copy and to the one in `custom_padframe_run3_tree`); information-only message sent to the session "Chipalooza harness build" | session only |
+| 17 | 23:30-23:51 | the interruption in NDMY over Aloisius: the deck's DE.3 (15000 um2 per NDMY shape) and DE.4 (20 um between shapes) force two tiles with a gap; `fill_comp.rb` read: dummy COMP also keeps 3.5 um from drawn COMP, COMP closer than 20 um counts as one block | `artlib.active_background` (1.1 um p+ squares on a 2 um pitch, COMP 22/0 under Pplus 31/0) in both art cells, NDMY removed; `build_aloisius.py`, `build_papst.py`, `merge_slot16.py`, `verify_slot16.py`, `make_slot16.sh` | XOR 0, no rule newly violated (active and implant rules included), dummy fill in both art boxes 0 on every layer (before: 19 + 6 dummy COMP squares); commit `c614203`; second information-only message to the harness build session | `2026-11-29_verify_active_background.out`, `2026-11-29_make_slot16_active_background.out` |
+| 18 | 01:46-01:55 (2026-11-30) | the active background only under Aloisius, the text back to markers (the user: circuits go under the text) | `build_papst.py` with PMNDMY and two NDMY tiles again; merge and checks for both slot files | XOR 0, no rule newly violated; Aloisius box: no dummy fill; text box: 6 dummy COMP squares in the NDMY gap, none on Poly2 and Metal1-5; commit `bb75795` (`gds/slot_16.gds` blob `a17433f8`); third information-only message to the harness build session, naming this commit as the current one | `2026-11-30_verify_text_markers_only.out`, `2026-11-30_make_slot16_text_markers_only.out`, `2026-11-30_slot_16_verify_report.md` (= `art/slot_16_verify_report.md` of `bb75795`) |
+
+Decision of the user, 2026-11-29: the fragment'''
+assert old in s; s=s.replace(old,new,1)
+s=s.replace("| `2026-11-29_slot_16_verify_report.md` (= `art/slot_16_verify_report.md`) |","| `2026-11-29_slot_16_verify_report.md` (= `art/slot_16_verify_report.md` of `66716ff`) |")
+s=s.replace("Not run: the harness flow (`make projects-gds`, `gds-prefill`, `gds-final`, `drc-final`), LVS, PEX: the container of this session has no GF180 Magic PDK, and the harness repository was only read.",
+"Not run here: the harness flow (`make projects-gds`, `gds-prefill`, `gds-final`, `drc-final`), LVS, PEX: the container of this session has no GF180 Magic PDK, and the harness repository was only read. The user started a minesweeping run with the art in the harness build session on 2026-11-29; its results are not in this record. Open there: how Magic reads and extracts the drawn COMP squares under Aloisius.")
+open(p,'w').write(s)
+m='logs/aloisius-qsl/tools/manifest_rows.py'; t=open(m).read()
+old='''    ("logs/aloisius-qsl/2026-11-29_subagent_report_1_describe_hb_emblem_on_stein.md",'''
+new='''    ("logs/aloisius-qsl/2026-11-29_verify_active_background.out", "art/verify_slot16.py with the active background in both art cells (scratch copy)", "c614203"),
+    ("logs/aloisius-qsl/2026-11-29_make_slot16_active_background.out", "art/make_slot16.sh with the active background in both art cells (scratch copy)", "c614203"),
+    ("logs/aloisius-qsl/2026-11-30_verify_text_markers_only.out", "art/verify_slot16.py, text piece back to markers (scratch copy)", "bb75795"),
+    ("logs/aloisius-qsl/2026-11-30_make_slot16_text_markers_only.out", "art/make_slot16.sh, text piece back to markers (scratch copy)", "bb75795"),
+    ("logs/aloisius-qsl/2026-11-30_slot_16_verify_report.md", "copy of art/slot_16_verify_report.md, written by art/make_slot16.sh", "bb75795"),
+    ("logs/aloisius-qsl/2026-11-29_subagent_report_1_describe_hb_emblem_on_stein.md",'''
+assert old in t; open(m,'w').write(t.replace(old,new,1))
+EOF
+grep -c "^| 1[678] " logs/aloisius-qsl/README.md; W=/tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/chatlog && python3 -I logs/aloisius-qsl/tools/make_chatlogs.py /root/.claude/projects/-home-user/e6fd502e-87f0-5439-9629-68298c405df2.jsonl 2026-11-29T17:09:00 $W chatlog 2026-11-29_aloisius_qsl_layout_art_gf180.md 'Aloisius QSL card as GF180 layout art for slot 16, and "WIR SIND PAPST"' | tail -2 | cut -c1-330 && python3 -I logs/aloisius-qsl/tools/manifest_rows.py && python3 -I - <<'EOF'
+import re, glob
+W='/tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/chatlog'
+old=open(W+'/old_log.md').read()
+tok=re.search(r'''gmail\\\|([^"' ]+)''', old).group(1); plain=tok.replace('\\','')
+n=0
+for f in glob.glob('chatlog/2026-11-29_*')+glob.glob('logs/aloisius-qsl/*')+glob.glob('logs/aloisius-qsl/tools/*')+['MANIFEST.tsv','chatlog/README.md']:
+    try: t=open(f).read()
+    except Exception: continue
+    n+=t.count(tok)+t.count(plain)
+print('pattern occurrences in the current files:',n)
+EOF
+grep -n "send_message\|Called mcp__claude-code-remote__send_message" chatlog/2026-11-29_aloisius_qsl_layout_art_gf180.md | head -4 | cut -c1-140
 ```
 
 </details>
