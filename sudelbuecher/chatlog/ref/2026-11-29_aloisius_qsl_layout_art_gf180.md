@@ -16,6 +16,9 @@ SPDX-License-Identifier: Apache-2.0
 - Ludwig Thoma, "Ein Münchner im Himmel" (1911): the story behind the figure. Read: search-result summaries of
   [muenchen.de](https://www.muenchen.de/leben/typisch-muenchen/muenchner-originale/muenchner-im-himmel.html), [muenchenwiki.de](https://www.muenchenwiki.de/wiki/Engel_Aloisius) and
   [freewalkingtour.com](https://freewalkingtour.com/de/blog/engel-aloisius-maskottchen-muenchen/) (the pages themselves are blocked from the container).
-- Asked for by the user but **not readable** from the container: <https://www.hofbraeuhaus-shop.de/Glaeser-Kruege/> (the site answers 403), <https://duerager.at/images/Ein_Muenchner_im_Himmel.pdf>,
-  the ARD Mediathek video, pictures of Aloisius figurines and key fobs (eBay, Wikimedia). Nothing in the design comes from them.
+- <https://duerager.at/images/Ein_Muenchner_im_Himmel.pdf> (linked by the user): not reachable on 2026-11-29; the host was allowed on 2026-11-30 and the PDF read then (6 pages, the story after Thoma with
+  stills of the Reiner film). Compared with the redrawn figure; nothing in the design was changed because of it. Not copied.
+- Linked or named by the user, **not read**: <https://www.hofbraeuhaus-shop.de/Glaeser-Kruege/> (host allowed, the site answers 403 to automated requests), the ARD Mediathek video
+  (the host `www.ardmediathek.de` is reachable since 2026-11-30; a video cannot be watched from the session), pictures of Aloisius figurines and key fobs (Wikimedia Commons reachable since 2026-11-30,
+  not searched yet; eBay left out). Nothing in the design comes from them.
 - Hergé's ligne claire and Uderzo, named by the user as the model for the redrawing: no source was read.

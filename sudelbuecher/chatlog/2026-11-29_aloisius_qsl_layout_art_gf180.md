@@ -8,7 +8,7 @@ Session `e6fd502e-87f0-5439-9629-68298c405df2` (Claude Code cloud session), mode
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-11-30 02:57; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-11-30 03:44; later turns are not in this file.
 
 - **Scope:** the second project of this session, from the record stamped 2026-11-29T17:09:00Z (UTC) on. The first project of the same session (the tughra art for IHP
   slot 7, 2026-11-08 to 2026-11-11) is logged in `tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`, branch `art/tughra-metal-sudelbuecher`,
@@ -20,8 +20,8 @@ Times are Europe/Berlin. Exported through the record stamped 2026-11-30 02:57; l
   in Turn 1, and the pictures the assistant sent with `SendUserFile` (listed as "Called SendUserFile").
 - **Subagents:** [2026-11-29_aloisius_qsl_layout_art_gf180_subagent_1_describe_hb_emblem_on_stein.md](2026-11-29_aloisius_qsl_layout_art_gf180_subagent_1_describe_hb_emblem_on_stein.md) (Describe HB emblem on stein); [2026-11-29_aloisius_qsl_layout_art_gf180_subagent_2_read_thoma_story_pdf.md](2026-11-29_aloisius_qsl_layout_art_gf180_subagent_2_read_thoma_story_pdf.md) (Read Thoma story PDF). The message shown as **User** in those files is the brief written by this session, not a message of the user.
 - **Made by** `../logs/aloisius-qsl/tools/make_chatlogs.py` (slice, this branch's `export_chatlog.py`, header note, check). Check of this file, counts only
-  (`2026-11-29_aloisius_qsl_layout_art_gf180.md.check.json`): 21 messages of the user that opened a turn and 34 sent while the assistant was working, 115 visible replies, all present verbatim
-  (0 missing); 509 tool calls; 156 40-character windows of 76 reasoning blocks checked, 1 found,
+  (`2026-11-29_aloisius_qsl_layout_art_gf180.md.check.json`): 26 messages of the user that opened a turn and 34 sent while the assistant was working, 120 visible replies, all present verbatim
+  (0 missing); 524 tool calls; 161 40-character windows of 78 reasoning blocks checked, 1 found,
   1 of them inside a visible reply that uses the same words.
 - **Redacted:** in 5 place(s) inside shell commands a search pattern, or a line that spelled it in pieces, was replaced by a bracketed note; it held part of a private e-mail address.
 
@@ -9541,7 +9541,7 @@ S=/tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/gf; l
 
 </details>
 
-*[Ran a command (in the cloud container).]*
+*[Ran a command (in the cloud container; 9 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -9582,6 +9582,282 @@ for f in glob.glob('chatlog/2026-11-29_*')+glob.glob('logs/aloisius-qsl/*')+glob
 print('pattern occurrences in the current files:',n)
 EOF
 grep -n "send_message\|Called mcp__claude-code-remote__send_message" chatlog/2026-11-29_aloisius_qsl_layout_art_gf180.md | head -4 | cut -c1-140
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I - <<'EOF'
+import json
+W='/tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/chatlog'
+out=['<!--','SPDX-FileCopyrightText: 2026 Christoph Maier','SPDX-License-Identifier: Apache-2.0','-->',
+     '# Messages sent from this session to the session "Chipalooza harness build"','',
+     'Verbatim, taken by script from the `send_message` tool calls in the session transcript (the chat log lists these calls without their text).',
+     'All three were sent with the instruction not to start or change a run; each arrived there as a message from a peer session, not from the user.','']
+n=0
+for l in open(W+'/slice.jsonl'):
+    r=json.loads(l)
+    if r.get('type')!='assistant': continue
+    for b in r['message'].get('content',[]):
+        if b.get('type')=='tool_use' and b['name'].endswith('send_message'):
+            n+=1; i=b['input']
+            out+=[f"## Message {n}, sent {r['timestamp'][:19]}Z (priority `{i.get('priority','default')}`)",'','~~~~text',i.get('message','').rstrip(),'~~~~','']
+open('logs/aloisius-qsl/2026-11-29_messages_to_harness_build_session.md','w').write('\n'.join(out))
+print('messages',n)
+EOF
+python3 - <<'EOF'
+p='logs/aloisius-qsl/README.md'; s=open(p).read()
+old="- `tools/slice_transcript.py`,"
+new="- `2026-11-29_messages_to_harness_build_session.md`: the three information-only messages this session sent to the harness build session (run log rows 16 to 18), verbatim.\n- `tools/slice_transcript.py`,"
+assert old in s; open(p,'w').write(s.replace(old,new,1))
+m='logs/aloisius-qsl/tools/manifest_rows.py'; t=open(m).read()
+old='''    ("logs/aloisius-qsl/README.md",'''
+new='''    ("logs/aloisius-qsl/2026-11-29_messages_to_harness_build_session.md", "send_message tool calls of the transcript slice, extracted by script, verbatim", "-"),
+    ("logs/aloisius-qsl/README.md",'''
+assert old in t; open(m,'w').write(t.replace(old,new,1))
+EOF
+python3 -I logs/aloisius-qsl/tools/manifest_rows.py && cd .. && git add -A && git commit -q -m "aloisius-qsl records: chat log brought up to date; run log rows 16 to 18 (where the harness reads slot 16, active background instead of NDMY under Aloisius, text back to markers) with their run files; the three messages to the harness build session verbatim
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8HPNUSiZVY6k7ECtb" && for i in 1 2 3 4; do git push -u origin art/aloisius-qsl-sudelbuecher 2>&1 | tail -1 && break || sleep $((2**i)); done; git fetch origin art/aloisius-qsl-sudelbuecher 2>&1 | tail -1; git status -sb | head -1; git log --oneline | head -1 | cut -c1-60
+```
+
+</details>
+
+The records are updated and pushed on `art/aloisius-qsl-sudelbuecher` (head `63b1ade`).
+
+- **Chat log:** re-exported through the record just before this reply. The check found all 55 of your messages (21 turn-opening, 34 mid-turn) and all 115 of my visible replies verbatim, and no reasoning in the file.
+- **Run log:** three new rows in `sudelbuecher/logs/aloisius-qsl/README.md`, with their run files next to it:
+  - where the harness build takes slot 16 from and what my file is built on;
+  - the active background replacing NDMY under Aloisius;
+  - the text piece going back to markers only.
+- **Messages to the harness build session:** the chat log only lists those three calls without their text, so I filed the messages verbatim in `2026-11-29_messages_to_harness_build_session.md` in the same folder.
+- **Open item recorded:** your minesweeping run and what Magic makes of the drawn COMP squares; its results are not in this record.
+
+The IHP notes needed no change.
+
+## Turn 22 — 2026-11-30 03:03
+
+**User:**
+
+subagents failed because they didn't have access rights to websites. How do we give them the rights?
+
+**Assistant:**
+
+*[Called mcp__claude-code-remote__read_documentation.  
+Called mcp__claude-code-remote__get_environment (1 lines of output).]*
+
+The subagents have no rights of their own: they run inside this session's cloud environment and are bound by its network settings. So the fix is on the environment, not on the subagents.
+
+Two different things went wrong:
+
+- **Blocked by the environment:** this session's environment (`sg13cmos5l`) has limited network access. Apart from package registries, it allows only `github.com`, `bitbucket.org`, `cmucsd.bitbucket.io`, `www.klayout.org`, `opencircuitdesign.com` and `www.hofbraeuhaus-shop.de`. `duerager.at`, eBay, Wikimedia, muenchenwiki and the ARD Mediathek are not on the list.
+- **Refused by the site itself:** `www.hofbraeuhaus-shop.de` is allowed (you approved it earlier), but the shop answers automated clients with 403. No setting here changes that.
+
+To allow more sites, either:
+
+1. **You change it:** open the cloud environment menu in the session's title bar, choose Edit, and under Network access either pick a broader access level or add the hosts under Allowed domains (leave "Allow package managers" ticked). Steps: https://code.claude.com/docs/en/cloud-environments#network-access
+2. **I request it:** tell me which sites, and I propose the exact hostnames; you approve on a card, and it takes effect in this session within seconds. I can only add exact hostnames, not wildcards. For pictures that usually means two hosts per site, the page and its image server.
+
+The change applies to every future session that uses this environment, not just this one.
+
+For sites that block bots, and for the video, the practical route is to attach the picture or PDF here in the chat; I can read those directly.
+
+## Turn 23 — 2026-11-30 03:04
+
+**User:**
+
+I think one access right has been granted, another one is still missing. What to I need to fix that one, too?
+
+**Assistant:**
+
+*[Called mcp__claude-code-remote__get_environment (1 lines of output).]*
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad && for u in "https://duerager.at/images/Ein_Muenchner_im_Himmel.pdf" "https://www.hofbraeuhaus-shop.de/Glaeser-Kruege/"; do echo "== $u"; curl -sS -m 25 -L -A "Mozilla/5.0" -o /dev/null -w "http %{http_code}, %{size_download} bytes\n" "$u" 2>&1 | tail -2; done
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__update_environment (1 lines of output).]*
+
+*[Ran a command (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/thoma_pdf && cd /tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/thoma_pdf && for i in 1 2; do curl -sS -m 40 -L -A "Mozilla/5.0" -o story.pdf -w "http %{http_code}, %{size_download} bytes, %{content_type}\n" "https://duerager.at/images/Ein_Muenchner_im_Himmel.pdf" 2>&1 | tail -1 | tee r.txt; grep -q "http 200" r.txt && break; sleep 30; done; file -b story.pdf 2>/dev/null | cut -c1-80
+```
+
+</details>
+
+*[Read story.pdf (in the cloud container; image shown to the assistant).]*
+
+That one is fixed now: you approved the card, `duerager.at` is on the environment's allow list, and the PDF you linked downloads (6 pages). There is nothing more for you to do for it.
+
+Where the two sites stand:
+
+- **`duerager.at`** — this was the missing right. It works now, for this session and for subagents.
+- **`www.hofbraeuhaus-shop.de`** — the right was already granted earlier, but the shop itself still answers automated requests with 403. No setting on our side changes that; a screenshot or photo attached here is the way around it.
+
+I read the PDF. Its illustrations agree with the redrawn Aloisius: red cap with a dark band, white nightshirt with a row of buttons, bare feet, and small lobed wings. Two differences from our version:
+
+- the wings there are white, where ours are solid metal shapes, as you asked;
+- he has a harp and a cloud there, which the QSL card does not show.
+
+The story also ends with him sitting in the Hofbräuhaus ordering one Maß after another, which fits the mug on the card. I have not changed the art because of it.
+
+Other sites from earlier (eBay, Wikimedia, muenchenwiki, the ARD Mediathek) are still blocked. Name any you want and I will request them the same way.
+
+## Turn 24 — 2026-11-30 03:06
+
+**User:**
+
+Allow Wikimedia, muenchenwiki, and ARD Mediathek. Let's skip eBay for now.
+
+**Assistant:**
+
+*[Called mcp__claude-code-remote__get_environment (1 lines of output).  
+Called mcp__claude-code-remote__update_environment (error).]*
+
+*[Ran a command (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for u in https://commons.wikimedia.org/wiki/Main_Page https://www.muenchenwiki.de/wiki/Engel_Aloisius https://www.ardmediathek.de/ https://duerager.at/; do printf "%s -> " "$u"; curl -sS -m 20 -o /dev/null -w "http %{http_code}\n" -A "Mozilla/5.0" "$u" 2>&1 | tail -1; done
+```
+
+</details>
+
+The three sites are still blocked: the environments service rejected my request, so nothing was changed. As far as I can tell that was the service refusing the edit, not you declining a card; it gave no reason.
+
+The allow list is as it was after the last change (`duerager.at` still works).
+
+You can add them yourself in the environment's settings: open the cloud environment menu in the session's title bar, choose Edit, and under Network access add these under Allowed domains, leaving "Allow package managers" ticked:
+
+- `commons.wikimedia.org`
+- `upload.wikimedia.org` (Wikimedia serves the pictures from this one)
+- `www.muenchenwiki.de`
+- `www.ardmediathek.de`
+
+Steps: https://code.claude.com/docs/en/cloud-environments#network-access
+
+For the ARD Mediathek, expect only the page text even once it is allowed: I cannot watch the video, and its description may be loaded from a further host that would then also need adding.
+
+Once you have added them, say so and I will check that they are reachable.
+
+## Turn 25 — 2026-11-30 03:42
+
+**User:**
+
+I added the hosts, check that they are reachable.
+
+**Assistant:**
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad && mkdir -p ref2 && cd ref2 && for u in "https://commons.wikimedia.org/w/index.php?search=Engel+Aloisius&title=Special:MediaSearch&type=image" "https://upload.wikimedia.org/" "https://www.muenchenwiki.de/wiki/Engel_Aloisius" "https://www.ardmediathek.de/" "https://duerager.at/"; do n=$(echo "$u" | sed 's|https://||; s|[/?&=:]|_|g' | cut -c1-40); printf "%s -> " "$u"; curl -sS -m 30 -L -o "$n.html" -w "http %{http_code}, %{size_download} bytes\n" -A "Mozilla/5.0" "$u" 2>&1 | tail -1; done
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__get_environment (1 lines of output).]*
+
+All four hosts you added are reachable now:
+
+| Host | Result |
+|---|---|
+| `commons.wikimedia.org` | reachable (HTTP 200) |
+| `upload.wikimedia.org` | reachable (HTTP 200) |
+| `www.muenchenwiki.de` | reachable (HTTP 200) |
+| `www.ardmediathek.de` | reachable (HTTP 200) |
+
+One side effect: `duerager.at` is no longer on the allow list and is blocked again. Your edit in the settings seems to have replaced the list from before I added that host. It does not matter for now, since I already downloaded and read the PDF. If you want it back, add `duerager.at` under Allowed domains as well, or tell me and I will request it again.
+
+The Hofbräuhaus shop is still on the list and still refuses automated requests itself.
+
+## Turn 26 — 2026-11-30 03:43
+
+**User:**
+
+duerager.at should be back. Update logs and chatlogs.
+
+**Assistant:**
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for u in https://duerager.at/images/Ein_Muenchner_im_Himmel.pdf https://commons.wikimedia.org/ https://www.muenchenwiki.de/wiki/Engel_Aloisius https://www.ardmediathek.de/; do printf "%s -> " "$u"; curl -sS -m 25 -L -o /dev/null -w "http %{http_code}, %{size_download} bytes\n" -A "Mozilla/5.0" "$u" 2>&1 | tail -1; done; ls -la --time-style=long-iso /tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/thoma_pdf/story.pdf | cut -c24-; sha256sum /tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/thoma_pdf/story.pdf | cut -c1-16
+```
+
+</details>
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+s=open('ART_NOTES.md').read()
+old=s[s.index('  Not reachable from this container (network policy or the site itself):'):s.index('- **How many metals with good enough resolution')]
+new='''  Reference sites: the Hofbräuhaus shop still refuses automated requests (403), so the HB emblem is drawn from the card, not from a Stein photo; a photo attached to the chat would let me redraw it.
+  `duerager.at` was allowed on 2026-11-30 and the PDF of "Ein Münchner im Himmel" read (6 pages, stills of the Reiner film): red cap with a dark band, white nightshirt with a row of buttons, bare feet, small lobed
+  wings; this agrees with the redrawn figure. Differences: the wings there are white (here solid metal shapes, as asked), and he has a harp and a cloud, which the card does not show. Nothing was changed because of it.
+  Wikimedia Commons, muenchenwiki and the ARD Mediathek were allowed the same day and are reachable; they have not been used for the art. eBay was left out.
+'''
+s=s.replace(old,new,1); open('ART_NOTES.md','w').write(s)
+EOF
+git add -A && git commit -q -m "ART_NOTES: reference sites as of 2026-11-30 (the Thoma PDF read and compared with the redrawn figure; other hosts allowed, not used)
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8HPNUSiZVY6k7ECtb" && git push -u origin art/aloisius-qsl 2>&1 | tail -1; git log --oneline | head -1 | cut -c1-70; cd /home/user/gf180_cm_ip__single2diff2single_sudelbuecher/sudelbuecher && python3 - <<'EOF'
+p='logs/aloisius-qsl/README.md'; s=open(p).read()
+old='\nDecision of the user, 2026-11-29: the fragment'
+new='''| 19 | 02:00-02:10 (2026-11-30) | network access for reference sites (the two web-fetch subagents of 2026-11-29 had failed) | `get_environment`; `update_environment` (approved by the user): `duerager.at` added to the environment `sg13cmos5l`; `curl` | `https://duerager.at/images/Ein_Muenchner_im_Himmel.pdf` downloaded (193589 bytes, 6 pages) and read: stills of the Reiner film; the redrawn figure agrees (cap with dark band, nightshirt with buttons, bare feet, lobed wings), nothing changed; the Hofbräuhaus shop host is allowed but the site answers 403 itself | session only (the PDF is not copied into the repository) |
+| 20 | 02:10-02:30 (2026-11-30) | Wikimedia, muenchenwiki, ARD Mediathek | `update_environment` with four hosts: rejected by the environments service, nothing changed; the user added them in the environment's settings himself (`commons.wikimedia.org`, `upload.wikimedia.org`, `www.muenchenwiki.de`, `www.ardmediathek.de`), which dropped `duerager.at` from the list; he added it again | `curl`: all five hosts answer HTTP 200; none of the four new ones has been used for the art; eBay left out at the user's wish | session only |
+
+Decision of the user, 2026-11-29: the fragment'''
+assert old in s; open(p,'w').write(s.replace(old,new,1))
+r='chatlog/ref/2026-11-29_aloisius_qsl_layout_art_gf180.md'; t=open(r).read()
+i0=t.index('- Asked for by the user but **not readable** from the container:'); i1=t.index('- Hergé')
+new='''- <https://duerager.at/images/Ein_Muenchner_im_Himmel.pdf> (linked by the user): not reachable on 2026-11-29; the host was allowed on 2026-11-30 and the PDF read then (6 pages, the story after Thoma with
+  stills of the Reiner film). Compared with the redrawn figure; nothing in the design was changed because of it. Not copied.
+- Linked or named by the user, **not read**: <https://www.hofbraeuhaus-shop.de/Glaeser-Kruege/> (host allowed, the site answers 403 to automated requests), the ARD Mediathek video
+  (the host `www.ardmediathek.de` is reachable since 2026-11-30; a video cannot be watched from the session), pictures of Aloisius figurines and key fobs (Wikimedia Commons reachable since 2026-11-30,
+  not searched yet; eBay left out). Nothing in the design comes from them.
+'''
+open(r,'w').write(t[:i0]+new+t[i1:])
+EOF
+grep -c "^| \(19\|20\) " logs/aloisius-qsl/README.md; W=/tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/chatlog && python3 -I logs/aloisius-qsl/tools/make_chatlogs.py /root/.claude/projects/-home-user/e6fd502e-87f0-5439-9629-68298c405df2.jsonl 2026-11-29T17:09:00 $W chatlog 2026-11-29_aloisius_qsl_layout_art_gf180.md 'Aloisius QSL card as GF180 layout art for slot 16, and "WIR SIND PAPST"' | tail -2 | cut -c1-330 && python3 -I logs/aloisius-qsl/tools/manifest_rows.py && python3 -I - <<'EOF'
+import re, glob
+W='/tmp/claude-0/-home-user/e6fd502e-87f0-5439-9629-68298c405df2/scratchpad/chatlog'
+old=open(W+'/old_log.md').read()
+tok=re.search(r'''gmail\\\|([^"' ]+)''', old).group(1); plain=tok.replace('\\','')
+n=0
+for f in glob.glob('chatlog/2026-11-29_*')+glob.glob('logs/aloisius-qsl/*')+glob.glob('logs/aloisius-qsl/tools/*')+['MANIFEST.tsv','chatlog/README.md']:
+    try: t=open(f).read()
+    except Exception: continue
+    n+=t.count(tok)+t.count(plain)
+print('pattern occurrences in the current files:',n)
+EOF
+cd .. && git add -A && git commit -q -m "aloisius-qsl records: chat log brought up to date; run log rows 19 and 20 (network access for reference sites, the Thoma PDF read); reference list updated
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8HPNUSiZVY6k7ECtb" && for i in 1 2 3 4; do git push -u origin art/aloisius-qsl-sudelbuecher 2>&1 | tail -1 && break || sleep $((2**i)); done; git fetch origin art/aloisius-qsl-sudelbuecher 2>&1 | tail -1; git status -sb | head -1; git log --oneline | head -1 | cut -c1-60
 ```
 
 </details>

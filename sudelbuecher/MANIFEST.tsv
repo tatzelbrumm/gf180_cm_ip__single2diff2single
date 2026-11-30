@@ -121,15 +121,15 @@ sudelbuecher/logs/aloisius-qsl/2026-11-30_slot_16_verify_report.md	2026-11-30T01
 sudelbuecher/logs/aloisius-qsl/2026-11-29_subagent_report_1_describe_hb_emblem_on_stein.md	2026-11-29T20:42:42Z	1746	logs/pad_esd_exploration/tools/extract_handbacks.py on the transcript slice; header comment adapted	-
 sudelbuecher/logs/aloisius-qsl/2026-11-29_subagent_report_2_read_thoma_story_pdf.md	2026-11-29T20:42:42Z	1527	logs/pad_esd_exploration/tools/extract_handbacks.py on the transcript slice; header comment adapted	-
 sudelbuecher/logs/aloisius-qsl/2026-11-29_messages_to_harness_build_session.md	2026-11-30T01:57:55Z	8465	send_message tool calls of the transcript slice, extracted by script, verbatim	-
-sudelbuecher/logs/aloisius-qsl/README.md	2026-11-30T01:57:55Z	9851	run log and index, written in the session from the files named in it	-
+sudelbuecher/logs/aloisius-qsl/README.md	2026-11-30T02:44:15Z	11006	run log and index, written in the session from the files named in it	-
 sudelbuecher/logs/aloisius-qsl/tools/slice_transcript.py	2026-11-29T20:39:46Z	1669	written in the session	-
 sudelbuecher/logs/aloisius-qsl/tools/verify_export.py	2026-11-29T20:41:06Z	4666	written in the session	-
 sudelbuecher/logs/aloisius-qsl/tools/make_chatlogs.py	2026-11-29T21:10:38Z	7418	written in the session	-
 sudelbuecher/logs/aloisius-qsl/tools/manifest_rows.py	2026-11-30T01:57:55Z	4975	written in the session	-
-sudelbuecher/chatlog/ref/2026-11-29_aloisius_qsl_layout_art_gf180.md	2026-11-29T20:42:42Z	2353	written in the session	-
-sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180.md	2026-11-30T01:57:41Z	532150	logs/aloisius-qsl/tools/make_chatlogs.py on session e6fd502e (slice from 2026-11-29T17:09Z, live path)	-
-sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180.md.check.json	2026-11-30T01:57:41Z	347	check counts written by logs/aloisius-qsl/tools/verify_export.py	-
-sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180_subagent_1_describe_hb_emblem_on_stein.md	2026-11-30T01:57:41Z	2557	logs/aloisius-qsl/tools/make_chatlogs.py on session e6fd502e (slice from 2026-11-29T17:09Z, live path)	-
-sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180_subagent_1_describe_hb_emblem_on_stein.md.check.json	2026-11-30T01:57:41Z	336	check counts written by logs/aloisius-qsl/tools/verify_export.py	-
-sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180_subagent_2_read_thoma_story_pdf.md	2026-11-30T01:57:41Z	2206	logs/aloisius-qsl/tools/make_chatlogs.py on session e6fd502e (slice from 2026-11-29T17:09Z, live path)	-
-sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180_subagent_2_read_thoma_story_pdf.md.check.json	2026-11-30T01:57:41Z	336	check counts written by logs/aloisius-qsl/tools/verify_export.py	-
+sudelbuecher/chatlog/ref/2026-11-29_aloisius_qsl_layout_art_gf180.md	2026-11-30T02:44:15Z	2811	written in the session	-
+sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180.md	2026-11-30T02:44:15Z	550298	logs/aloisius-qsl/tools/make_chatlogs.py on session e6fd502e (slice from 2026-11-29T17:09Z, live path)	-
+sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180.md.check.json	2026-11-30T02:44:16Z	347	check counts written by logs/aloisius-qsl/tools/verify_export.py	-
+sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180_subagent_1_describe_hb_emblem_on_stein.md	2026-11-30T02:44:15Z	2557	logs/aloisius-qsl/tools/make_chatlogs.py on session e6fd502e (slice from 2026-11-29T17:09Z, live path)	-
+sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180_subagent_1_describe_hb_emblem_on_stein.md.check.json	2026-11-30T02:44:15Z	336	check counts written by logs/aloisius-qsl/tools/verify_export.py	-
+sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180_subagent_2_read_thoma_story_pdf.md	2026-11-30T02:44:15Z	2206	logs/aloisius-qsl/tools/make_chatlogs.py on session e6fd502e (slice from 2026-11-29T17:09Z, live path)	-
+sudelbuecher/chatlog/2026-11-29_aloisius_qsl_layout_art_gf180_subagent_2_read_thoma_story_pdf.md.check.json	2026-11-30T02:44:15Z	336	check counts written by logs/aloisius-qsl/tools/verify_export.py	-
