@@ -2,7 +2,7 @@
 
 ## XOR: slot16_with_art.gds with the art cells deleted vs slot16_wrapper.gds (top cell slot16_wrapper)
 
-XOR polygons over 13 layer/datatypes: **0**
+XOR polygons over 14 layer/datatypes: **0**
 
 ## DRC (PDK run_drc.py --variant=D, density and antenna on)
 
@@ -18,7 +18,7 @@ XOR polygons over 13 layer/datatypes: **0**
 | art | COMP | Poly2 | Metal1 | Metal2 | Metal3 | Metal4 | Metal5 |
 |---|---|---|---|---|---|---|---|
 | aloisius | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) |
-| papst_text | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) |
+| papst_text | 6 (119.8 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) | 0 (0.0 um2) |
 
 ### control_no_markers
 

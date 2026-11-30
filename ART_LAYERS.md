@@ -15,7 +15,7 @@ uses Metal3 (42/0) pins on the left edge and Metal5 (81/0) pads on the right edg
 | Metal5 | 81/0 | **0.44** | **0.46** | **0.60** | **0.5625** | top metal: the MetalTop table (MT.1, MT.2a, MT.2b, MT.4 for 9K / 11K) applies, coarser than the generic Metal5 table (0.28 / 0.28) |
 
 Also: all edges 0 / 45 / 90 degrees, grid 5 nm; metal wider than 30 um in both directions needs slots (MSLOT.1; no art polygon contains a 30 x 30 um square, no slot was needed);
-density rules are chip-level minima (the harness fill meets them); dummy fill is kept out by PMNDMY (152/5) and by the art's own regular active background on COMP (22/0) with Pplus (31/0) (`ART_NOTES.md`).
+density rules are chip-level minima (the harness fill meets them); dummy fill is kept out by PMNDMY (152/5), and the dummy COMP by the Aloisius picture's own regular active background on COMP (22/0) with Pplus (31/0); the text piece uses NDMY (111/5) for that (`ART_NOTES.md`).
 
 ## The principle: the layers of the chip are the layers of the picture
 
@@ -30,7 +30,7 @@ everything. The metal stack follows that order, back to front, instead of handin
 | Metal4 | or (gold) | the label band on the cap, the beer in the mug, the lettering "IOH 19:5" on the pack | gold lies on gules: band on cap, lettering on pack |
 | Metal5 | sable (black) | **all line work**: every outline, hair, moustache, mouth, pupils, buttons, and every black lettering: "Luhja, sag i!", ALOISIUS, HB, the motto, DM 6 ET | line work is in front of everything it outlines; the thick top metal is the most visible layer |
 | (none) | argent (white) | nightshirt, beer foam, the scroll, the bear's eye | white is bare: an outline around no metal |
-| COMP + Pplus | the paper | a regular screen of 1.1 um p+ active squares on a 2 um grid over the whole box, below everything | keeps the fill generator out without an NDMY gap and is the box's active density (30 %); hidden under metal, an even dot pattern where the art is bare |
+| COMP + Pplus | the paper | a regular screen of 1.1 um p+ active squares on a 2 um grid over the whole Aloisius box, below everything (not under the text) | keeps the fill generator out without an NDMY gap and is the box's active density (30 %); hidden under metal, an even dot pattern where the art is bare |
 
 Consequences of that order, all wanted:
 

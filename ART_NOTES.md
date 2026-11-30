@@ -12,7 +12,7 @@ Two separate pieces of floating metal art, placed in a copy of the harness' `slo
 | `papst_text` | "WIR SIND PAPST", cap height 36 um, strokes about 7 um | Metal5 only (the 1.1 um top metal) | 455.25 x 37.35 | (232.0, 187.7) |
 
 Verified (details below): **XOR with the art cells removed against the untouched wrapper: 0 polygons. DRC (PDK deck, variant D, density and antenna on): no rule newly violated by the art.**
-The harness' dummy fill (`fill_all.rb`) puts **no dummy shape of any layer into either art box**: PMNDMY keeps metal and poly fill out, the art's own regular active background keeps the dummy COMP out (see "No dummy fill").
+The harness' dummy fill (`fill_all.rb`) puts **no dummy shape of any layer into the Aloisius box** (PMNDMY keeps metal and poly fill out, the picture's own regular active background keeps the dummy COMP out) and **no metal or poly dummy shape into the text box**; the text keeps plain markers, and 6 dummy COMP squares land in the gap between its two NDMY tiles (see "No dummy fill").
 No LVS (the wrapper has no netlist, the art is floating).
 
 ## Your questions
@@ -96,7 +96,7 @@ Pictures: `art/aloisius_klayout.png` (KLayout's own rendering), `art/aloisius_si
 
 | layer | Aloisius box with markers | control without markers | text box with markers | control |
 |---|---|---|---|---|
-| COMP | **0** | 477 (11,169 um2) | **0** | 256 (5,567 um2) |
+| COMP | **0** | 477 (11,169 um2) | 6 (120 um2) | 256 (5,567 um2) |
 | Poly2 | **0** | 320 | **0** | 256 |
 | Metal1 | **0** | 2,078 | **0** | 1,791 |
 | Metal2 | **0** | 1,994 | **0** | 1,791 |
@@ -112,14 +112,15 @@ The GF180 fill (wafer.space `fill_all.rb`, run by the harness' `make gds-final`)
 - Each art cell carries a **PMNDMY** rectangle over its whole box (no size rule for it): no metal and no poly fill.
 - For the dummy COMP the first version used **NDMY**. The deck limits one NDMY shape to 15,000 um2 (DE.3) and flags NDMY shapes closer than 20 um ("merge if space is less", DE.4), so the Aloisius box (28,300 um2) needed two tiles
   with a 20 um gap, and in the gap the fill generator set its 5 um squares: an interruption across the picture ("Why is there an interruption in NDMY over Aloisius? That needs to be fixed."). With NDMY alone it cannot be fixed.
-- Now, as you proposed ("deliberately place COMP under the metal of the art ... such regular patterns that it gets perceived as regular or dithered background"): **the art cells have no NDMY; each has its own regular active
-  background** (`artlib.active_background`): p+ active squares of 1.1 um on a 2.0 um grid over the whole box (COMP 22/0 under one Pplus 31/0 rectangle, because COMP without implant is forbidden, DF.12):
-  68 x 102 = 6936 squares under Aloisius, 227 x 18 = 4086 under the text. The fill generator keeps out of the whole box because of them, without a gap.
+- Now, as you proposed ("deliberately place COMP under the metal of the art ... such regular patterns that it gets perceived as regular or dithered background"): **`aloisius_art` has no NDMY; it has its own regular active
+  background** (`artlib.active_background`): p+ active squares of 1.1 um on a 2.0 um grid over the whole box (COMP 22/0 under one Pplus 31/0 rectangle, because COMP without implant is forbidden, DF.12),
+  68 x 102 = 6936 squares. The fill generator keeps out of the whole box because of them, without a gap.
   What it is good for besides: it is the active density the dummy fill would have provided, 30 % evenly (the deck wants 25 % to 70 % over the chip, DCF.1b / DCF.1d). Under the metal it is hidden;
-  where the art is bare it is an even dot screen, the "paper" of the card.
-- Electrically the squares are p+ in the p substrate without contacts: substrate taps that are not connected to anything. No device, no net.
+  where the art is bare it is an even dot screen, the "paper" of the card. Electrically the squares are p+ in the p substrate without contacts: substrate taps that are not connected to anything. No device, no net.
+- **`papst_text` keeps markers only** (your decision: "the COMP pattern is necessary for aloisius-qsl, but NOT for papst_text"; circuits are meant to go under the text): PMNDMY over its box and two NDMY tiles
+  (x 0-260.28 and 280.33-455.25 um in the cell) with the 20.05 um gap at the space between SIND and PAPST. In that gap (slot x = 492.3-512.3 um) 6 dummy COMP squares remain (120 um2).
 
-**Result of the fill test: no dummy shape of any layer inside either art box** (table above). Not verified: DRC of the filled chip (`drc-final`), and how Magic extracts the unconnected p+ squares in the harness' LVS (this container has no GF180 Magic PDK).
+**Result of the fill test: no dummy shape of any layer inside the Aloisius box; in the text box none on Poly2 and Metal1-5, 6 dummy COMP squares in its NDMY gap** (table above). Not verified: DRC of the filled chip (`drc-final`), and how Magic extracts the unconnected p+ squares in the harness' LVS (this container has no GF180 Magic PDK).
 
 ## Getting the art into a harness build (added 2026-11-29)
 
@@ -128,7 +129,7 @@ The harness takes slot 16 from this repository: `scripts/get_project_gds.sh` of 
 That file now exists on this branch: **`gds/slot_16.gds`** = the dummy slot of the harness fork (`tatzelbrumm/gf180mcu_ocd_chipalooza`, branch `custom_padframe` at `222528f`: every pin of the wrapper with the
 custom pads' pad-side pins, each with a 2 um stub; copies in `art/source/harness_custom_padframe/`) + `aloisius_art` at (70.0, 103.2) + `papst_text` at (232.0, 187.7). Made and checked by `art/make_slot16.sh`
 (`art/slot_16_verify_report.md`): XOR against the dummy with the art cells removed 0; DRC with and without the art the same eight chip-level density rules, nothing new; the fill script puts no dummy
-shape of any layer into the art boxes. The nearest pin stub is more than 40 um from the Aloisius box.
+shape into the Aloisius box and only 6 dummy COMP squares into the gap of the text's NDMY tiles. The nearest pin stub is more than 40 um from the Aloisius box.
 
 For a harness build that shows the art, in the harness fork (not done here: this session has no GF180 Magic PDK and treats the harness repository as read only):
 

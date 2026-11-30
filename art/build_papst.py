@@ -16,6 +16,8 @@ import build_aloisius as B
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 CAP = 0.729          # cap height of DejaVu Sans Bold in em
 CELL = "papst_text"
+NDMY_TILE_MAX = 14500.0       # um2 (DE.3 allows 15000 um2 per NDMY shape)
+NDMY_GAP = 20.05              # um (DE.4: NDMY shapes closer than 20 um count as one)
 
 
 def main():
@@ -56,15 +58,29 @@ def main():
     w_um, h_um = W * A.G, H * A.G
     ln = R.layer_numbers(); ly = db.Layout(); ly.dbu = A.DBU; cell = ly.create_cell(CELL)
     cell.shapes(ly.layer(*ln[R.NAME_OF[a.layer]])).insert(reg)
-    # no dummy fill in the text box: PMNDMY (Poly2 and metal fill) and the regular active background (dummy COMP), as for the Aloisius piece
+    # Dummy-fill exclusion with markers only: PMNDMY over the text box (Poly2 and metal fill) and NDMY tiles (dummy COMP).  No active background here,
+    # unlike the Aloisius piece: circuits are meant to go under the text later.  NDMY is limited (DE.3: 15000 um2 per shape; DE.4: 20 um between
+    # shapes), so the box has two tiles with a gap at a word space; a few dummy COMP squares land in that gap.
     mk = R.marker_layers()
     cell.shapes(ly.layer(*mk["PMNDMY"])).insert(db.Box(0, 0, int(round(w_um / A.DBU)), int(round(h_um / A.DBU))))
-    background = A.active_background(cell, ly, w_um, h_um)
+    col_ink = m.sum(0)
+    gap_cols = int(NDMY_GAP / A.G)
+    if w_um * h_um > NDMY_TILE_MAX:
+        lo, hi = int(0.35 * W), int(0.65 * W)
+        sm = np.convolve(col_ink, np.ones(gap_cols) / gap_cols, "same")
+        gx = (lo + int(np.argmin(sm[lo:hi]))) * A.G
+        g0 = min(max(gx - NDMY_GAP / 2, 0), w_um - NDMY_GAP); g1 = g0 + NDMY_GAP
+        tiles = [(0.0, 0.0, g0, h_um), (g1, 0.0, w_um, h_um)]
+        assert all((t[2] - t[0]) * (t[3] - t[1]) <= NDMY_TILE_MAX for t in tiles), tiles
+    else:
+        tiles = [(0.0, 0.0, w_um, h_um)]
+    for t in tiles:
+        cell.shapes(ly.layer(*mk["NDMY"])).insert(db.Box(*[int(round(v / A.DBU)) for v in t]))
     opt = db.SaveLayoutOptions(); opt.format = "GDS2"; opt.gds2_max_vertex_count = 4000
     ly.write(os.path.join(a.out, "papst_text.gds"), opt)
     st = {"text": a.text, "layer": a.layer, "gds": list(ln[R.NAME_OF[a.layer]]), "cap_height_um": a.cap_um, "size_um": [w_um, h_um], "polygons": reg.count(),
           "vertices": sum(p.num_points() for p in reg.each()), "area_um2": reg.area() * 1e-6, "relief_cuts": cuts, "repair_marker_counts": log + log2,
-          "markers": {"PMNDMY": [0, 0, w_um, h_um], "active_background": background}}
+          "markers": {"PMNDMY": [0, 0, w_um, h_um], "NDMY_tiles": [list(t) for t in tiles]}}
     json.dump(st, open(os.path.join(a.out, "papst_stats.json"), "w"), indent=1)
     print(json.dumps({k: st[k] for k in ("size_um", "polygons", "vertices", "area_um2", "relief_cuts")}))
     Image.fromarray((m * 255).astype(np.uint8)).save(os.path.join(a.out, "papst_preview.png"))

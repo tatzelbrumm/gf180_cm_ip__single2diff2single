@@ -11,6 +11,7 @@
    "46/0": 0,
    "81/0": 0,
    "81/10": 0,
+   "111/5": 0,
    "152/5": 0
   },
   "total": 0
@@ -73,8 +74,8 @@
    },
    "papst_text": {
     "COMP": {
-     "shapes_inside": 0,
-     "area_um2": 0.0
+     "shapes_inside": 6,
+     "area_um2": 119.8
     },
     "Poly2": {
      "shapes_inside": 0,
