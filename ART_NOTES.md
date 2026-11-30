@@ -20,8 +20,10 @@ No LVS (the wrapper has no netlist, the art is floating).
 - **Do you lack other files with parts of the SVG picture?** No. `QSL.svg` contains everything it shows: the wing-less Aloisius and the "Luhja, sag i!" lettering as embedded base64 PNGs (197 x 274 and 242 x 55 pixels), the bear, the sign and the scroll as vector paths,
   and four live text objects. What I used besides it: your JPG with the wings (266 x 375 px; it matches the embedded figure at 3.6x with correlation 0.976, so the wings land exactly). Not needed: `Tatzelbrumm.svg`, `AloisiusInTerra.xcf`, `QSLback.svg`.
   Nice to have: a larger scan of the "Luhja, sag i!" lettering (242 x 55 px), the only part that is still traced from a bitmap.
-  Not reachable from this container (network policy or the site itself): hofbraeuhaus-shop.de (403), duerager.at, the ARD Mediathek, eBay / Wikimedia pictures of Aloisius figurines. The HB emblem and the wings
-  are therefore drawn from the card, the JPG and what I know of the figure, not from those references; a photo attached to the chat would let me redraw them.
+  Reference sites: the Hofbräuhaus shop still refuses automated requests (403), so the HB emblem is drawn from the card, not from a Stein photo; a photo attached to the chat would let me redraw it.
+  `duerager.at` was allowed on 2026-11-30 and the PDF of "Ein Münchner im Himmel" read (6 pages, stills of the Reiner film): red cap with a dark band, white nightshirt with a row of buttons, bare feet, small lobed
+  wings; this agrees with the redrawn figure. Differences: the wings there are white (here solid metal shapes, as asked), and he has a harp and a cloud, which the card does not show. Nothing was changed because of it.
+  Wikimedia Commons, muenchenwiki and the ARD Mediathek were allowed the same day and are reachable; they have not been used for the art. eBay was left out.
 - **How many metals with good enough resolution does gf180mcuD have?** Five (Metal1-Metal5; Metal5 is the 1.1 um top metal), minimum widths 0.23 (Metal1), 0.28 (Metal2-4), 0.44 (Metal5, the MetalTop rules apply to it).
 - **Do you need poly? How many poly do we have?** No. One poly (Poly2, 30/0; 0.18 / 0.24 um). Five metals carry the picture's five depths (`ART_LAYERS.md`).
 - **Closed metal loops (shorted turns):** counted (Metal5 has 54, every closed outline and letter counter is one) and left closed; reasons and the one case where I would cut them: `ART_LAYERS.md`, last section.
