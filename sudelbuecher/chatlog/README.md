@@ -91,3 +91,6 @@ One `[file](file)` + one sentence per log. The logs are made with [`export_chatl
 
 [2026-12-01_opus_migration_l1-logic-macros.md](2026-12-01_opus_migration_l1-logic-macros.md)
 : Migration session l1-logic-macros (branch `claude/l1-logic-macros`): container repair, the glue library `macros/glue/` from the harness cells (biasgen xgate, level_shift_5v, hv_inv_1; analog_switches sw_lvl_shift, analog_switch_small / _med, analog_pswitch_small, gate_drive_3v3) and Avalon gates with taps, all through Magic DRC, netgen, KLayout DRC and LVS; testbenches over corners; the fail-safe answer; the row placer with two checked demo rows. Results: `docs/migration/l1-logic-macros/SUMMARY.md` and `macros/glue/README.md` on that branch, notes `../logs/migration/l1-logic-macros/`.
+
+[2026-12-01_opus_migration_h-harness.md](2026-12-01_opus_migration_h-harness.md)
+: Migration session h-harness (branch `claude/h-harness`): hand-off package `handoff/gf180_cm_slot16/` (art slot, gutted pads, provenance), slot checker with negative tests, test build in a scratch clone of the harness fork (config to gds-final, pad-frame LVS); found and fixed the point-label defect that dropped the 13 slot 16 pins; gutted pads fail the harness pad-frame LVS at cell level (split rail bands). Results: `docs/migration/h-harness/SUMMARY.md` on that branch, notes `../logs/migration/h-harness/`.
