@@ -21,7 +21,7 @@ Eleven sessions started from `migration` at `fa86b72` with the prompt of `COORDI
 | `l1-passives` | `claude/l1-passives` | Opus 5.5 / xhigh | `session_01XU3KH7CNTL6zGpgZqFcbwB` |
 | `l1-logic-macros` | `claude/l1-logic-macros` | Opus 5.5 / xhigh | `session_01XU3KH6qFhyAEUE5BXxRsEe` |
 
-Started later: `h-harness` (Opus 5.5 / high, `session_01XU3KH93H4vzCmnYLeojCq2`) at 17:32 UTC, when the gutted pads with their harness views were on `migration`. Not yet started (start condition in `COORDINATOR_TASK.md` section 2): `l2-input-pad`, `l2-output-pad`, `l2-slot`.
+Started later: `h-harness` (Opus 5.5 / high, `session_01XU3KH93H4vzCmnYLeojCq2`) at 17:32 UTC, when the gutted pads with their harness views were on `migration`; `l2-output-pad` (`session_01XU3KH8goWzmPrLvQxZr794`) and `l2-input-pad` (`session_01XU3KH9Y3CqVN3kg7ddedhE`), Opus 5.5 / xhigh, at 17:48 UTC, when both pads' device tables and primitives were on `migration` (`38f0272`). Not yet started: `l2-slot` (waits for `g2-slot` DEVICES.md v3).
 
 
 Owner changes to the launch files right after the start (on `migration`, sessions informed by message):
