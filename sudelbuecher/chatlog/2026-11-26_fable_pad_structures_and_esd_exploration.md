@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:32; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:38; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -10572,7 +10572,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git pu
 
 </details>
 
-*[Correct a count in the coordinator file, create the branch migration from the report branch, add the journal entry, update the chat log, push (in the cloud container).]*
+*[Correct a count in the coordinator file, create the branch migration from the report branch, add the journal entry, update the chat log, push (in the cloud container; 8 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -10623,6 +10623,108 @@ cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 37, 
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7
+```
+
+</details>
+
+The master task file for the coordinating session is:
+
+- **Repository:** `tatzelbrumm/gf180_cm_ip__single2diff2single`
+- **Branch:** `migration` (created just now from `pad_esd_exploration`; both are at the same commit)
+- **File:** `docs/launch/COORDINATOR_TASK.md`
+
+It is not `MIGRATION_ASSESSMENT_AND_PLAN.md`. That file grew through a day of decisions and contradicts itself in places; it now carries a note at the top saying it is history. The binding state is the folder `docs/launch/`: the coordinator file, `COMMON_RULES.md`, and eleven task files.
+
+## Review of the task files
+
+I found and removed these contradictions and leftovers:
+
+- **Common rules:** rewritten as one text in four sections, since they had accumulated history notes. They also still pointed to plan sections as binding and told sessions to call KLayout through my earlier scripts; the template's recipes replace that.
+- **Logic cells:** the three schematic task files still named the October enable cells and the IHP logic cells as starting points, against the later rule that logic comes from the macro library. Fixed.
+- **Slot task file:** items were numbered 1, 1b, 2 and it said "glue logic" without naming the library. Renumbered and named.
+- **Primitives task file:** it allowed Metal3 for "slot primitives", although primitives are now cut by device kind and shared between pads and slot. All primitives now use Metal1 and Metal2 only.
+- **Flow task file:** it still said the KLayout comparison runner cannot start. It can, with the one install command now in the common rules.
+
+One addition: a harness task file, `H_harness_TASK.md`, which had been missing.
+
+## Models and efforts
+
+No session runs on Fable. List prices per million tokens in / out, as of 2026-11-03: Opus 5.5 $4 / $20, Sonnet 5.5 $2 / $10.
+
+| Session | Model | Effort | Starts |
+| --- | --- | --- | --- |
+| Coordinator | Opus 5.5 | high | you start it |
+| KLayout flow and shared generator library | Opus 5.5 | high | at once |
+| Pads as schematic devices | Opus 5.5 | high | at once |
+| Test decks | Opus 5.5 | medium | at once |
+| Device characterisation | Sonnet 5.5 | high | at once |
+| Input pad schematic | Opus 5.5 | high | at once |
+| Output pad schematic | Opus 5.5 | high | at once |
+| Slot schematics | Opus 5.5 | high | at once |
+| PMOS matched arrays | Opus 5.5 | high | at once |
+| NMOS matched arrays | Opus 5.5 | high | at once |
+| Passives (resistors, capacitors, PNP array) | Sonnet 5.5 | high | at once |
+| Glue and test logic macro library | Sonnet 5.5 | high | at once |
+| Integration, one each for input pad, output pad, slot | Opus 5.5 | high | when a block's device table and primitives exist |
+| Harness and hand-off package | Sonnet 5.5 | medium | when the first block layout exists, at the latest 3 December |
+| Cloud-configuration update (separate) | Sonnet 5.5 | medium | whenever you like |
+
+The table is in the coordinator file as your instruction for the run; change it there or tell the coordinator.
+
+## Starting
+
+**Coordinator:** a new session on the repository above, branch `migration`, Opus 5.5 at high effort, with this first message:
+
+> Your task is in `docs/launch/COORDINATOR_TASK.md` on this branch. Read it completely and follow it.
+
+It then starts the eleven sessions itself, accepts their results by rerunning their checks, merges into `migration`, and reports to you at fixed decision points. Every push outside this repository and the choice of test modes stay with you.
+
+**Cloud-configuration update, fresh:** a new session on `tatzelbrumm/claude-cloud-config`, Sonnet 5.5 at medium effort, in the gf180mcuD environment, with the first message I gave before, without its last sentence about `multi-pdk`.
+
+I have started neither. Say the word if you want me to create them from here instead; otherwise this session stops here, with journal and chat log current on `sudel_buecher`.
+
+## Turn 38 — 2026-12-01 15:37
+
+**User:**
+
+what are the Sonnet tasks? Layout tasks need extra effort!
+
+**Assistant:**
+
+*[Move every layout session to Opus 5.5 at higher effort in the coordinator file, push to both branches, update the chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; cd /home/user/gf180_cm_ip__single2diff2single; python3 -I - <<'EOF'
+p='docs/launch/COORDINATOR_TASK.md'; s=open(p).read()
+pairs=[
+("| `g1-klayout-flow` | `G1_klayout_flow_TASK.md` | `claude/g1-klayout-flow` | Opus 5.5 | high |","| `g1-klayout-flow` | `G1_klayout_flow_TASK.md` | `claude/g1-klayout-flow` | Opus 5.5 | xhigh |"),
+("| `g1-pad-devices` | `G1_pad_devices_TASK.md` | `claude/g1-pad-devices` | Opus 5.5 | high |","| `g1-pad-devices` | `G1_pad_devices_TASK.md` | `claude/g1-pad-devices` | Opus 5.5 | xhigh |"),
+("| `l1-pmos-arrays` | `L1_primitives_TASK.md` | `claude/l1-pmos-arrays` | Opus 5.5 | high |","| `l1-pmos-arrays` | `L1_primitives_TASK.md` | `claude/l1-pmos-arrays` | Opus 5.5 | xhigh |"),
+("| `l1-nmos-arrays` | `L1_primitives_TASK.md` | `claude/l1-nmos-arrays` | Opus 5.5 | high |","| `l1-nmos-arrays` | `L1_primitives_TASK.md` | `claude/l1-nmos-arrays` | Opus 5.5 | xhigh |"),
+("| `l1-passives` | `L1_primitives_TASK.md` | `claude/l1-passives` | Sonnet 5.5 | high |","| `l1-passives` | `L1_primitives_TASK.md` | `claude/l1-passives` | Opus 5.5 | xhigh |"),
+("| `l1-logic-macros` | `L1_logic_macros_TASK.md` | `claude/l1-logic-macros` | Sonnet 5.5 | high |","| `l1-logic-macros` | `L1_logic_macros_TASK.md` | `claude/l1-logic-macros` | Opus 5.5 | xhigh |"),
+("| `l2-input-pad` | `L2_integration_TASK.md` | `claude/l2-input-pad` | Opus 5.5 | high |","| `l2-input-pad` | `L2_integration_TASK.md` | `claude/l2-input-pad` | Opus 5.5 | xhigh |"),
+("| `l2-output-pad` | `L2_integration_TASK.md` | `claude/l2-output-pad` | Opus 5.5 | high |","| `l2-output-pad` | `L2_integration_TASK.md` | `claude/l2-output-pad` | Opus 5.5 | xhigh |"),
+("| `l2-slot` | `L2_integration_TASK.md` | `claude/l2-slot` | Opus 5.5 | high |","| `l2-slot` | `L2_integration_TASK.md` | `claude/l2-slot` | Opus 5.5 | xhigh |"),
+("| `h-harness` | `H_harness_TASK.md` | `claude/h-harness` | Sonnet 5.5 | medium |","| `h-harness` | `H_harness_TASK.md` | `claude/h-harness` | Opus 5.5 | high |"),
+("Models and efforts below are the owner's instruction for this run; no session runs on a Fable\nmodel.",
+ "Models and efforts below are the owner's instruction for this run: no session runs on a Fable\nmodel, and every session that produces or changes layout runs on Opus 5.5 with effort above high (owner,\n2026-12-01: \"Layout tasks need extra effort\")."),
+]
+for a,b in pairs:
+    assert s.count(a)==1,(a[:50]); s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+grep -n '^| `' docs/launch/COORDINATOR_TASK.md | awk -F'|' '{printf "%-20s %-12s %s\n",$2,$5,$6}'
+git add docs; git commit -q -m "docs/launch/COORDINATOR_TASK.md : layout sessions on Opus 5.5 at effort xhigh, harness on Opus 5.5 (owner: layout tasks need extra effort)
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git push -q origin pad_esd_exploration:refs/heads/migration 2>&1 | tail -1; git ls-remote origin refs/heads/migration refs/heads/pad_esd_exploration | cut -c1-8,41-
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; cd $N; git fetch -q origin sudel_buecher; git merge -q --ff-only origin/sudel_buecher; ( cd sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1 ); git add sudelbuecher; git commit -q -m "sudelbuecher : pad structures chat log brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1
 ```
 
 </details>
