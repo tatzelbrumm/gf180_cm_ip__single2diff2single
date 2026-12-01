@@ -125,6 +125,23 @@ def main():
             rr = [r for r in ps if r['vdd'] == v]
             o.append('| %.1f | %s | %s | %s |' % (v, rng(rr, 'psrr_1k', 1, '%.1f'), rng(rr, 'psrr_100k', 1, '%.1f'), rng(rr, 'psrr_1M', 1, '%.1f')))
         o.append('')
+    vw = load('vref')
+    if vw:
+        o.append('### vref window (= input common mode; 5 MOS corners x 3 temperatures, typical resistors, vd +-1 V)\n')
+        o.append('Source: `verification/sim/results/vref.csv`. vref values (0.1 V grid) at which every corner meets the limit.\n')
+        o.append('| DVDD | INL <= 10 mV and gain 0.49 .. 0.51 | INL <= 2 mV |')
+        o.append('|---|---|---|')
+        for v in (3.0, 3.3, 5.0, 5.5):
+            out = []
+            for lim in (10e-3, 2e-3):
+                ok = []
+                for vr in sorted(set(r['vref'] for r in vw if r['vdd'] == v)):
+                    rr = [r for r in vw if r['vdd'] == v and r['vref'] == vr]
+                    if all(isinstance(r.get('inl'), float) and r['inl'] <= lim and 0.49 <= r['gain'] <= 0.51 for r in rr):
+                        ok.append(vr)
+                out.append('%.1f .. %.1f V' % (min(ok), max(ok)) if ok else 'none')
+            o.append('| %.1f | %s | %s |' % (v, out[0], out[1]))
+        o.append('')
     m = load('mc')
     if m:
         o.append('### Mismatch Monte Carlo (tt, 27 C, MOS mismatch of the PDK; no resistor mismatch model for ppolyf_u_1k_6p0)\n')

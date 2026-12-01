@@ -295,6 +295,19 @@ def g_psrr(j):
     write('psrr', pmap(f_psrr, cases, j))
 
 
+# ---------------------------------------------------------------- vref window
+def f_vref(c):
+    mos, t, vdd, vr = c
+    d = S.dc(mos=mos, temp=t, vdd=vdd, vref=vr)
+    return dict(mos=mos, temp=t, vdd=vdd, vref=vr, **{k: d.get(k) for k in ('gain', 'inl', 'offset_vd0', 'iq_p', 'error')})
+
+
+def g_vref(j):
+    cases = [(m, t, v, round(vr, 2)) for m in MOS for t in TEMPS for v in VDDS
+             for vr in np.arange(0.2, v - 0.7 + 1e-9, 0.1)]
+    write('vref', pmap(f_vref, cases, j))
+
+
 # ---------------------------------------------------------------- Monte Carlo
 def f_mc(c):
     seed, vdd = c
