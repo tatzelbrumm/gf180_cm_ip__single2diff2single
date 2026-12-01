@@ -42,6 +42,15 @@ and `DCF.1a`, `gut_pad.py` contact check identical for every named net. `pmos_un
 about 1.5 um side spacing; `pmos_unit_array6` (52.3 um) cannot fit beside the block in any horizontal position.
 Details: `macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md` section 6.
 
+## Added: rail straps (harness pad-frame LVS)
+
+Inside the gutted pads DVDD was 4 nets, DVSS 3, VDD 2 (gutting removed what joined the bands); the harness's plain
+extraction gave `DVDD_uq*` etc. Three Metal2 straps with Via2 now join each supply's bands, in the default layouts, the
+`cdm_right` variant and the harness views (`docs/ROOM_AND_LAYERS.md` section 7). [V]: one net per supply in all four
+layouts; Magic/netgen LVS match with and without `extract unique notopports` (plain extraction: one port per supply;
+the old layout gives DVDD x4, DVSS x3, VDD x2); KLayout DRC `PL.8` + `DCF.1a` only; contact check identical. My LVS
+script's `notopports` is therefore no longer needed for these pads (kept as the default, `NOTOPPORTS=0` for plain).
+
 ## Acceptance checks of the task file
 
 | Check | Command | Output file (branch `claude/g1-pad-devices`) | Result |
