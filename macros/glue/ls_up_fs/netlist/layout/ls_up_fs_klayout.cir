@@ -1,0 +1,24 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 18:14
+
+.SUBCKT ls_up_fs in out out_b vddh vss
+M$1 \$13 in vddh vddh pfet_06v0 L=20U W=0.5U AS=0.22P AD=0.13P PS=1.88U PD=1.02U
+M$2 \$14 in \$13 vddh pfet_06v0 L=20U W=0.5U AS=0.13P AD=0.13P PS=1.02U PD=1.02U
+M$3 \$15 in \$14 vddh pfet_06v0 L=20U W=0.5U AS=0.13P AD=0.13P PS=1.02U PD=1.02U
+M$4 \$16 in \$15 vddh pfet_06v0 L=20U W=0.5U AS=0.13P AD=0.13P PS=1.02U PD=1.02U
+M$5 \$12 in \$16 vddh pfet_06v0 L=20U W=0.5U AS=0.13P AD=0.22P PS=1.02U PD=1.88U
+M$6 \$8 in \$5 vddh pfet_06v0 L=20U W=0.5U AS=0.22P AD=0.13P PS=1.88U PD=1.02U
+M$7 \$9 in \$8 vddh pfet_06v0 L=20U W=0.5U AS=0.13P AD=0.13P PS=1.02U PD=1.02U
+M$8 \$10 in \$9 vddh pfet_06v0 L=20U W=0.5U AS=0.13P AD=0.13P PS=1.02U PD=1.02U
+M$9 \$11 in \$10 vddh pfet_06v0 L=20U W=0.5U AS=0.13P AD=0.13P PS=1.02U PD=1.02U
+M$10 \$12 in \$11 vddh pfet_06v0 L=20U W=0.5U AS=0.13P AD=0.22P PS=1.02U
++ PD=1.88U
+M$11 vddh \$4 \$5 vddh pfet_06v0 L=5U W=0.5U AS=0.22P AD=0.22P PS=1.88U PD=1.88U
+M$12 vddh \$5 vddh vddh pfet_06v0 L=4U W=4U AS=1.76P AD=1.76P PS=8.88U PD=8.88U
+M$13 vddh out_b out vddh pfet_06v0 L=1U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$14 vddh \$4 out_b vddh pfet_06v0 L=1U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$15 vddh \$5 \$4 vddh pfet_06v0 L=1U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$16 vss out_b out vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
+M$17 vss \$4 out_b vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
+M$18 vss \$5 \$4 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
+M$19 vss in \$5 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
+.ENDS ls_up_fs
