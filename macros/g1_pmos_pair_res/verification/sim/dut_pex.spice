@@ -1,0 +1,76 @@
+*********************************************************
+*** NGSPICE file created by KLayout-PEX 0.6.8
+*** -----------------------------------------------------
+***     Extraction Engine: KPEX/2.5D
+***     Technology: gf180mcud
+***     Date: 2026-12-01 15:35:37
+*********************************************************
+
+.subckt g1_pmos_pair_res G1 G2 D1 D2 S1 S2 B SUB
+X$1 S1 B B B pfet_06v0 l=1e-06 w=1e-05 as=4.4e-12 ad=2.6e-12 ps=2.088e-05
++ pd=1.052e-05
+X$2 D1 G1 S1 B pfet_06v0 l=1e-06 w=1e-05 as=2.6e-12 ad=2.6e-12 ps=1.052e-05
++ pd=1.052e-05
+X$3 D2 B D1 B pfet_06v0 l=1e-06 w=1e-05 as=2.6e-12 ad=2.6e-12 ps=1.052e-05
++ pd=1.052e-05
+X$4 S2 G2 D2 B pfet_06v0 l=1e-06 w=1e-05 as=2.6e-12 ad=2.6e-12 ps=1.052e-05
++ pd=1.052e-05
+X$5 D2 G2 S2 B pfet_06v0 l=1e-06 w=1e-05 as=2.6e-12 ad=2.6e-12 ps=1.052e-05
++ pd=1.052e-05
+X$6 D1 B D2 B pfet_06v0 l=1e-06 w=1e-05 as=2.6e-12 ad=2.6e-12 ps=1.052e-05
++ pd=1.052e-05
+X$7 S1 G1 D1 B pfet_06v0 l=1e-06 w=1e-05 as=2.6e-12 ad=2.6e-12 ps=1.052e-05
++ pd=1.052e-05
+X$8 B B S1 B pfet_06v0 l=1e-06 w=1e-05 as=2.6e-12 ad=4.4e-12 ps=1.052e-05
++ pd=2.088e-05
+X$9 S2 \$6 SUB ppolyf_u_1k_6p0 r_width=1e-06 r_length=3.75e-05
+X$10 \$4 \$6 SUB ppolyf_u_1k_6p0 r_width=1e-06 r_length=3.75e-05
+X$11 \$4 \$7 SUB ppolyf_u_1k_6p0 r_width=1e-06 r_length=3.75e-05
+X$12 S1 \$7 SUB ppolyf_u_1k_6p0 r_width=1e-06 r_length=3.75e-05
+Cext_1 \$4 S1 49.2835a
+Cext_2 \$4 S2 16.5155a
+Cext_3 \$4 SUB 33.452a
+Cext_4 \$4 SUB 644.415a
+Cext_5 \$6 \$7 11.1411a
+Cext_6 \$6 D1 0.100199a
+Cext_7 \$6 D2 1.24162a
+Cext_8 \$6 SUB 57.7779a
+Cext_9 \$6 SUB 633.497a
+Cext_10 \$7 SUB 67.959a
+Cext_11 \$7 SUB 623.682a
+Cext_12 B D1 1.5284f
+Cext_13 B D2 1.26471f
+Cext_14 B G1 2.2699f
+Cext_15 B G2 1.66736f
+Cext_16 B S1 2.08619f
+Cext_17 B S2 669.517a
+Cext_18 B SUB 388.257a
+Cext_19 B SUB 2.26516f
+Cext_20 D1 D2 1.40252f
+Cext_21 D1 G1 578.222a
+Cext_22 D1 G2 2.1382a
+Cext_23 D1 S1 543.258a
+Cext_24 D1 S2 36.5076a
+Cext_25 D1 SUB 72.8312a
+Cext_26 D1 SUB 588.196a
+Cext_27 D2 G1 2.09824a
+Cext_28 D2 G2 577.597a
+Cext_29 D2 S1 295.443a
+Cext_30 D2 S2 541.547a
+Cext_31 D2 SUB 72.8312a
+Cext_32 D2 SUB 622.256a
+Cext_33 G1 G2 953.622a
+Cext_34 G1 S1 577.591a
+Cext_35 G1 S2 1.08083a
+Cext_36 G1 SUB 85.921a
+Cext_37 G1 SUB 670.459a
+Cext_38 G2 S1 1.34701a
+Cext_39 G2 S2 576.641a
+Cext_40 G2 SUB 131.101a
+Cext_41 G2 SUB 751.293a
+Cext_42 S1 S2 886.004a
+Cext_43 S1 SUB 210.417a
+Cext_44 S1 SUB 1.67262f
+Cext_45 S2 SUB 20.0996a
+Cext_46 S2 SUB 1.1746f
+.ENDS g1_pmos_pair_res
