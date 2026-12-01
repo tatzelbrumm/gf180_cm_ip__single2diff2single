@@ -26,7 +26,7 @@ MAGICRC = f"{PDK_ROOT}/{PDK}/libs.tech/magic/{PDK}.magicrc"
 NETGEN_SETUP = f"{PDK_ROOT}/{PDK}/libs.tech/netgen/{PDK}_setup.tcl"
 KLAYOUT_DRC = f"{PDK_ROOT}/{PDK}/libs.tech/klayout/tech/drc/gf180mcu.drc"
 # whole-die rules that fire on any single cell (docs/PAD_STRUCTURES.md section 14.2)
-DIE_RULES = {"PL.8", "M1.4", "M2.4", "M3.4", "M4.4", "M5.4", "MT.3", "DCF.1a", "DCF.1b", "CO.12"}
+DIE_RULES = {"PL.8", "M1.4", "M2.4", "M3.4", "M4.4", "M5.4", "MT.3", "DCF.1a", "DCF.1b", "DCF.1d", "CO.12"}
 
 
 def run(cmd, cwd, log, timeout=1800, stdin=None):

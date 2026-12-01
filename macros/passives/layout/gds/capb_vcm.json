@@ -1,0 +1,48 @@
+{
+ "cell": "capb_vcm",
+ "gds": "macros/passives/layout/gds/capb_vcm.gds",
+ "device": "cap_nmos_06v0_b",
+ "W_um": 24.0,
+ "L_um": 24.0,
+ "caps": [
+  [
+   "vcm",
+   "vss"
+  ]
+ ],
+ "outline_um": [
+  0.0,
+  0.0,
+  30.44,
+  29.77
+ ],
+ "size_um": [
+  30.44,
+  29.77
+ ],
+ "area_um2": 906.2,
+ "gate_area_um2_each": 576.0,
+ "pins": {
+  "vcm": [
+   "Metal2",
+   15.22,
+   29.57
+  ],
+  "vss": [
+   "Metal1",
+   0.8,
+   14.885
+  ]
+ },
+ "gate_x_um": [
+  3.22
+ ],
+ "comp_y_um": [
+  3.0,
+  27.0
+ ],
+ "ports": [
+  "vcm",
+  "vss"
+ ]
+}
