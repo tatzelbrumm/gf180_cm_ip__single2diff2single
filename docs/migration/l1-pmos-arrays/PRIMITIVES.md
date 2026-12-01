@@ -170,3 +170,30 @@ combining: P0, its dummy, P2, P8, PO0..PO2, the end dummies); negative test: lab
 swap of two identical legs (`co1`, `co2`) would still match, correctly, since PO1 and PO2 are interchangeable.
 
 **Not in it:** the cascodes P0C, P2C, P8C, POC0..2 (next primitive), the BG legs PB / PBC, the series switches PS.
+
+## 3. `pmos_oa_cascodes`: the cascodes of the OA mirror (slot, under `papst_text`)
+
+Generator `scripts/primitives/pmos_slot.py` (`device_row`: separate devices sharing only the gate net and the
+n-well; `oa_cascodes` = the set below). Sizes from `g2-slot` DEVICES.md v1: cascode unit W 1 um, L 1 um, gate `vpc`,
+bulk `vdd`, the same current density in all.
+
+| Device | Fingers x width | Source | Drain |
+| --- | --- | --- | --- |
+| POC0, POC1, POC2 | 5 x 4 um | `co0`, `co1`, `co2` | `d0`, `d1`, `d2` |
+| P8C | 2 x 4 um | `c8` | `vnc` |
+| P0C (diode) | 1 x 1 um | `vpg` | `vpc` (= gate) |
+| P2C | 1 x 2 um | `c2` | `vbr` |
+
+![pmos_oa_cascodes](../../../macros/l1_pmos_primitives/render/img/pmos_oa_cascodes.png)
+
+**Outline:** x -1.82 to 38.86, y -2.56 to 7.24: **40.68 x 9.80 um** (399 um2). Metal1 / Metal2 only. One row, COMP
+tops aligned, gate straps on top joined by one Metal1 strap (`vpc`), one n-well with a closed n+ ring (`vdd`).
+Order left to right: POC0, POC1, P8C, P0C, P2C, POC2.
+
+**Pins** (Metal2 lines to the edges; x): top edge y 6.54: `vpc` 0.74, `d0` 4.74, `d1` 13.90, `vnc` 20.02, `vbr`
+27.70, `d2` 33.82; bottom edge y -1.86: `co0` 3.22, `co1` 12.38, `c8` 18.50, `vpg` 23.10, `c2` 26.18, `co2` 32.30.
+`vdd`: the ring (Metal1). The source pins face the mirror's drain nets (`pmos_oa_mirror` has them on its top edge
+at its right end); the integration routes between the two.
+
+**Checks** (`pmos_build.py pmos_oa_cascodes`): KLayout DRC 0 violations; KLayout LVS match (6 devices); negative
+test `d0` / `vnc` swapped fails. No dummies (the table asks for equal current density, not for matched cascodes).

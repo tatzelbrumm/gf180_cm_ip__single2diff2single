@@ -228,6 +228,97 @@ def mirror_array(devices, rows=3, w=4.0, l=4.0, gate="vpg", src="vdd", cell_name
     return ly, top, info, ports
 
 
+def device_row(devices, gate="vpc", bulk="vdd", l=1.0, gap=1.20, cell_name="pmos_device_row"):
+    """One row of separate PMOS devices sharing only the gate net (and the n-well = bulk), e.g. cascodes.
+
+    devices: list of (name, finger width, nf, source net, drain net). COMP tops aligned; gate straps on top joined by
+    one Metal1 strap (the gate net); drains up on Metal2 to a bar per device and on to the top edge; sources down on
+    Metal1 to a bar per device, then on Metal2 to the bottom edge. A device whose drain is the gate net (a diode)
+    gets a via from its drain line to the strap. One n-well with a closed n+ ring (bulk).
+    """
+    ly = new_layout()
+    top = ly.create_cell(cell_name)
+    g = Geo(ly, top)
+    wmax = max(d[1] for d in devices)
+    st1, st2 = wmax + 0.30, wmax + 0.70
+    db1, db2 = wmax + 1.00, wmax + 1.38          # drain bars (Metal2)
+    sb1, sb2 = -0.70, -0.32                      # source bars (Metal1)
+    x = 0.0
+    placed, devs = [], []
+    for name, wf, nf, sn, dn in devices:
+        f = fingers(g, x, wmax - wf, wf, l, nf, "p", "v", implant=False)
+        for (a, b) in f["gates"]:
+            g.box("poly", a, wmax, b, st2)
+        ga, gb = f["gates"][0][0], f["gates"][-1][1]
+        g.box("poly", ga, st1, gb, st2)
+        for xx in positions(ga, gb, R["co"], R["co_pitch"], R["co_enc"]):
+            g.box("contact", xx, (st1 + st2) / 2 - 0.11, xx + R["co"], (st1 + st2) / 2 + 0.11)
+        sc = [c for c, k in zip(f["sd_c"], f["kind"]) if k == "s"]
+        dc = [c for c, k in zip(f["sd_c"], f["kind"]) if k == "d"]
+        for c in sc:
+            g.box("m1", c - 0.19, sb1, c + 0.19, wmax - wf)
+        g.box("m1", sc[0] - 0.19, sb1, sc[-1] + 0.19, sb2)
+        for c in dc:
+            g.via_at(c, wmax - 0.19, m1=False, m2=False)
+            g.box("m2", c - 0.19, wmax - 0.38, c + 0.19, db2)
+            if dn == gate:
+                g.via_at(c, (st1 + st2) / 2, m1=False, m2=False)
+        g.box("m2", dc[0] - 0.19, db1, dc[-1] + 0.19, db2)
+        xs_pin = round((sc[0] + sc[-1]) / 2, 3)
+        xd_pin = round((dc[0] + dc[-1]) / 2, 3)
+        if abs(xs_pin - xd_pin) < 0.70:              # keep the two pin lines apart (single-finger devices)
+            xs_pin = sc[0]
+            xd_pin = dc[-1]
+        placed.append(dict(name=name, sn=sn, dn=dn, xs=xs_pin, xd=xd_pin, x1=x, x2=x + f["lu"], ga=ga, gb=gb))
+        devs.append((name, dn, gate, sn, bulk, wf * nf, l, nf))
+        x = round(x + f["lu"] + gap, 3)
+    xend = x - gap
+    g.box("m1", placed[0]["ga"], st1, placed[-1]["gb"], st2)          # gate strap
+    rin = (-0.80, sb1 - 0.40, round(xend + 0.80, 3), db2 + 0.40)
+    g.box("pplus", rin[0] + 0.20, rin[1] + 0.20, rin[2] - 0.20, rin[3] - 0.20)
+    ring = tap_ring(g, *rin, "p")
+    ytop, ybot = ring[3] + 0.6, ring[1] - 0.6
+    pins = []
+
+    def pin(lay, name, xx, yy):
+        g.label(lay + "_label", name, xx, yy)
+        pins.append(dict(name=name, layer=lay, x=round(xx, 3), y=round(yy, 3)))
+
+    for d in placed:
+        g.box("m2", d["xd"] - 0.19, db1, d["xd"] + 0.19, ytop)
+        g.via_at(d["xs"], (sb1 + sb2) / 2, m1=False, m2=False)
+        g.box("m2", d["xs"] - 0.19, ybot, d["xs"] + 0.19, (sb1 + sb2) / 2 + 0.19)
+        if d["dn"] != gate:
+            pin("m2", d["dn"], d["xd"], ytop - 0.2)
+        pin("m2", d["sn"], d["xs"], ybot + 0.2)
+    # gate net pin: a Metal2 line from the strap's left end to the top edge
+    xg = placed[0]["ga"] + 0.30
+    g.via_at(xg, (st1 + st2) / 2, m1=False, m2=False)
+    g.box("m2", xg - 0.19, (st1 + st2) / 2 - 0.19, xg + 0.19, ytop)
+    pin("m2", gate, xg, ytop - 0.2)
+    pin("m1", bulk, (ring[0] + ring[2]) / 2, ring[1] + R["ring_w"] / 2)
+    ne = R["nw_enc_n"]
+    g.box("dualgate", ring[0] - ne - 0.5, ybot - 0.5, ring[2] + ne + 0.5, ytop + 0.5)
+    ports = list(dict.fromkeys(p["name"] for p in pins))
+    bb = top.dbbox()
+    info = dict(cell=cell_name, kind="device_row", devices_spec=devices, l=l,
+                bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
+                size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
+                detail=[round(bb.left, 3), round(bb.bottom, 3), round(bb.left + 25.0, 3), round(bb.top, 3)])
+    return ly, top, info, ports
+
+
+# OA cascodes (g2-slot DEVICES.md v1): unit W 1 um L 1 um; P0C 1 (diode on vpc), P2C 2 (one 2 um finger),
+# P8C 8 (2 x 4 um), POC<j> 20 (5 x 4 um). Order: legs outside, core devices in the middle.
+OA_CASCODES = [("POC0", 4.0, 5, "co0", "d0"), ("POC1", 4.0, 5, "co1", "d1"), ("P8C", 4.0, 2, "c8", "vnc"),
+               ("P0C", 1.0, 1, "vpg", "vpc"), ("P2C", 2.0, 1, "c2", "vbr"), ("POC2", 4.0, 5, "co2", "d2")]
+
+
+def oa_cascodes(**kw):
+    kw.setdefault("cell_name", "pmos_oa_cascodes")
+    return device_row(OA_CASCODES, gate="vpc", **kw)
+
+
 OA_DEVICES = [("P0", "vpg", 1), ("P2", "c2", 2), ("P8", "c8", 8), ("PO0", "co0", 20), ("PO1", "co1", 20),
               ("PO2", "co2", 20)]
 
@@ -240,11 +331,11 @@ def main(argv=None):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from pmos_arrays import write_netlists
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("primitive", choices=["oa_mirror"])
+    ap.add_argument("primitive", choices=["oa_mirror", "oa_cascodes"])
     ap.add_argument("--rows", type=int, default=3)
     ap.add_argument("--outdir", default=".")
     a = ap.parse_args(argv)
-    ly, top, info, ports = oa_mirror(rows=a.rows)
+    ly, top, info, ports = oa_mirror(rows=a.rows) if a.primitive == "oa_mirror" else oa_cascodes()
     os.makedirs(a.outdir, exist_ok=True)
     base = os.path.join(a.outdir, info["cell"])
     ly.write(base + ".gds")
@@ -252,7 +343,7 @@ def main(argv=None):
     with open(base + ".json", "w") as f:
         json.dump(info, f, indent=1)
     print(f"{info['cell']}: {info['size'][0]} x {info['size'][1]} um -> {base}.gds")
-    for row in reversed(info["placement"]):
+    for row in reversed(info.get("placement", [])):
         print("   ", " ".join(f"{d:>4}" for d in row))
 
 
