@@ -39,11 +39,11 @@ Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_pri
 | `oa_triode_slot` | 113.62 x 7.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_d2s_pad` | 59.38 x 27.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `ncasc_d2s_pad` | 42.92 x 16.73 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nmirror_rb_slot` | 139.18 x 10.43 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_rb_slot` | 79.78 x 8.63 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_bd_slot` | 71.02 x 8.03 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nfold_rb_slot` | 40.98 x 18.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `oa_nsmall_slot` | 14.28 x 19.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nsw_rb_slot` | 9.96 x 10.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nfold_rb_slot` | 36.94 x 17.43 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `oa_nsmall_slot` | 14.58 x 19.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsw_rb_slot` | 11.16 x 10.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_s2d_pad` | 63.10 x 39.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_s2d_narrow` | 42.58 x 64.28 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `ncasc_s2d_pad` | 23.24 x 22.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
@@ -75,8 +75,8 @@ schematic sessions. What the layout contributes:
   The narrow form `nsink_s2d_narrow` (42.6 x 64.3 um) is still wider than the 37 um strip of the moved-block
   variant: 17 fingers of 6 / 6 um with end dummies do not fit there at L 6 um. Opening the west and east ring
   sides brings it to 40.1 um.
-- **Replica rows on hold.** `g2-slot` is redesigning the replica bias (`DEVICES.md` v3 pending): SH1/SH2, SY, CY
-  are dropped. `nmirror_rb_slot` and `nfold_rb_slot` will be redrawn from v3.
+- **Replica bias at `g2-slot` `DEVICES.md` v3** (c3268af): `nmirror_rb_slot` (NI, NBP, SF) and `nfold_rb_slot`
+  (F, BNC) are redrawn; the switches and SKS are at L 1 um. The OTA mirror `nmirror_bd_slot` is unchanged.
 - **Slot height.** All slot primitives are 7.5 to 19.3 um high, inside the 33 um target. The two longest are
   `nmirror_rb_slot` (139 um) and `nmirror_tree_slot` (138 um).
 - **Not yet drawn:**
@@ -84,9 +84,6 @@ schematic sessions. What the layout contributes:
   - the input pad's enable inverter IN and keeper KP (`s2d_en`; KP is 1 / 50 um).
 - **Input pad sinks.** In `nsink_s2d_pad` all five devices have odd finger counts, so no symmetric pattern centres
   them. A grid search does (`cc_grid`). The centroid offsets of SX and SY are listed in `PRIMITIVES.md`.
-- **Replica row offsets.** In `nmirror_rb_slot`, NI and SY have odd finger counts. Each therefore has one
-  finger next to the centre and sits about 2 um off the common centroid (`PRIMITIVES.md`, centroids).
-  SF has its own strip of 2 x 1.0 um.
 - **Antenna and density** rule decks are excluded, as in `FLOW.md`.
 
 ## Rerun

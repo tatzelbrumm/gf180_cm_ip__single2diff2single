@@ -84,11 +84,11 @@ labelled on 36/10, a JSON pin table per cell.
 | `nsink_d2s_pad` | `claude/g2-output-pad` `docs/migration/g2-output-pad/DEVICES.md`, XSX / XSY 36/6 um (group G4; nf 8 taken over from this session) | legs of 2 x 4.5 / 6 um, 4 each, on a 3 x 3 grid of legs with a dummy leg in the centre: both centred exactly |
 | `ncasc_d2s_pad` | the same, XCX / XCY 30/3 um nf 2 (group G5) | 4 fingers of 7.5 / 3 um each (**nf 4** instead of 2), `CX CX CY CY CY CY CX CX` |
 
-| `nmirror_rb_slot` | `claude/g2-slot` 0c6abd5, `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice` (provisional there): NI 6/6, NBP 2.4/6, SH1 + SH2 2 x 2.4/6, SY 6/6, SF 2/6 | fingers of 1.2 / 6 um: NI 5, NBP 2, SH 4, SY 5; SF 2 x 1.0 um own strip |
+| `nmirror_rb_slot` | `claude/g2-slot` c3268af (`DEVICES.md` v3), `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`: NI 6/6, NBP 2.4/6, SF 2/6 | fingers of 1.2 / 6 um: NI 5, NBP 2 as `IIPIPII` (both centred); SF 2 x 1.0 um own strip |
 | `nmirror_bd_slot` | the same, BD / BM 6/6 (`vcm_rb` OTA mirror) | legs of 2 x 1.5 / 6 um, 2 each |
-| `nfold_rb_slot` | the same, CY 10/2, F 40/2 nf 4, BNC 1/15 | fingers of 10 / 2 um: F 4, CY 1; BNC own strip |
-| `oa_nsmall_slot` | `macros/oa_core_pd/netlist/source/oa_core_pd.spice`: MC10 10/1, MS2 10/1, MS3 0.5/2, SKS 1/0.7 | one strip each, as in the schematic |
-| `nsw_rb_slot` | `pad_ref_rb.spice`: TGN, TDN, SPD (vcm), SPD (vref), 1/0.7 each | two strips |
+| `nfold_rb_slot` | the same (v3: CY dropped), F 40/2 nf 4, BNC 1/15 | 4 fingers of 10 / 2 um, end dummies on `vdd`; BNC own strip |
+| `oa_nsmall_slot` | `macros/oa_core_pd/netlist/source/oa_core_pd.spice` (v3): MC10 10/1, MS2 10/1, MS3 0.5/2, SKS 1/1 | one strip each, as in the schematic |
+| `nsw_rb_slot` | `pad_ref_rb.spice` (v3): TGN, TDN, SPD (vcm), SPD (vref), 1/1 each | two strips |
 
 | `nsink_s2d_pad`, `nsink_s2d_narrow` | `claude/g2-input-pad` `docs/migration/g2-input-pad/DEVICES.md` (group S): SX 30/6 nf 5, SY 30/6 nf 5, SXC 18/6 nf 3, SYC 18/6 nf 3, BN 6/6 | 17 fingers of 6 / 6 um placed by `cc_grid` (search for centred centroids, SX / SY weighted 10): 3 x 6 grid (zone D0), or 6 x 3 (narrow form) |
 | `ncasc_s2d_pad` | the same (group CN): CX, CY, CXC, CYC 10/2 nf 1 | one finger each, CXC CX CY CYC |

@@ -348,28 +348,17 @@ def oa_triode_slot(w=1.0, l=17.5, **k):
 # Replica bias of the slot (claude/g2-slot, macros/pad_ref_rb/netlist/source/pad_ref_rb.spice, DEVICES.md v2,
 # 0c6abd5; sizes provisional there: they copy the input pad).
 def nmirror_rb_slot(w=1.2, l=6.0, **k):
-    """Replica tree row on gate `ni` (`bias_tree_rb`, `vcm_rb`, `vref_s2d_rb`; L 6 um): NI (diode `ni`,
-    6 um), NBP (`vbp`, 2.4 um), SH1 + SH2 (both drain `gh`, 2 x 2.4 um), SY (`xp`, 6 um), in fingers of
-    1.2 um (the common unit of 6 and 2.4 um): NI 5, NBP 2, SH 4, SY 5 fingers. Legs (two fingers around
-    the drain) where the count allows, 1-D common centroid; the odd fingers of NI and SY sit next to the
-    centre, with a diffusion break each. SF (`vref`, 2 um) as its own strip of 2 x 1.0 um at the east
-    end. Source `vss`; dummies at both ends on `ni`."""
-    devs = dict(I=dict(s="vss", d="ni", g="ni"), P=dict(s="vss", d="vbp", g="ni"),
-                H=dict(s="vss", d="gh", g="ni"), Y=dict(s="vss", d="xp", g="ni"))
-    half = symmetric(dict(I=2, Y=2, H=2, P=1))        # legs
-    mid = len(half) // 2                              # the single P leg
-    seq = []
-    for k_, x in enumerate(half):
-        if k_ == mid:
-            seq += ["I", x, x, "Y"]                   # odd fingers of NI and SY around the centre leg
-        else:
-            seq += [x, x]
+    """Replica tree row on gate `ni` (`bias_tree_rb`, `vref_s2d_rb`; `g2-slot` DEVICES.md v3, L 6 um): NI
+    (diode `ni`, 6 um) and NBP (`vbp`, 2.4 um) in fingers of 1.2 um (their common unit): NI 5, NBP 2, in
+    the order NI NI NBP NI NBP NI NI, which centres both exactly (two diffusion breaks); SF (`vref`, 2 um) as
+    its own strip of 2 x 1.0 um at the east end. Source `vss`; dummies at both ends on `ni`."""
+    devs = dict(I=dict(s="vss", d="ni", g="ni"), P=dict(s="vss", d="vbp", g="ni"))
+    seq = list("IIPIPII")
     row = finger_row(seq, devs, dummy_gate="ni")
     row.append(Segment(["vss", "vref", "vss"], ["ni", "ni"], w=1.0))
     spec = ArraySpec(name="nmirror_rb_slot", rows=[row], w=w, l=l, polarity="n", ring_net="vss", **k)
     spec.meta = dict(kind="finger_row", pattern=["".join(seq) + " + SF"],
-                     legend=dict(NI="I", NBP="P", SH="H", SY="Y", SF="SF strip"),
-                     devices=dict(NI=devs["I"], NBP=devs["P"], SH=devs["H"], SY=devs["Y"]),
+                     legend=dict(NI="I", NBP="P", SF="SF strip"), devices=dict(NI=devs["I"], NBP=devs["P"]),
                      dummy_gate="ni", end_dummies=1)
     return spec
 
@@ -383,27 +372,25 @@ def nmirror_bd_slot(**k):
 
 
 def nfold_rb_slot(w=10.0, l=2.0, **k):
-    """Fold replicas of the replica bias on gate `vbnc`, drain `vdd`: CY (s `xp`, 10 / 2 um, one fold
-    cascode unit) and F (s `vref`, 40 / 2 um = 4 units), unit finger 10 / 2 um, pattern F F CY F F;
-    BNC (the `vbnc` diode, 1 / 15 um) as its own strip at the east end. Dummies on `vbnc`."""
-    devs = dict(F=dict(s="vref", d="vdd", g="vbnc"), C=dict(s="xp", d="vdd", g="vbnc"),
-                B=dict(s="vss", d="vbnc", g="vbnc", w=1.0, l=15.0))
-    seq = ["F", "F", "C", "F", "F"]
-    row = finger_row(seq, devs, dummy_gate="vbnc")
+    """Fold replica of the `vref` follower (`vref_s2d_rb`, `g2-slot` DEVICES.md v3): F (d `vdd`, g `vbnc`,
+    s `vref`, 40 / 2 um = 4 fingers of 10 um, the pad's fold cascode unit); BNC (the `vbnc` diode, 1 / 15 um)
+    as its own strip at the east end. End dummies on `vdd`."""
+    devs = dict(F=dict(s="vref", d="vdd", g="vbnc"))
+    row = finger_row(list("FFFF"), devs, dummy_gate="vbnc")
     row.append(Segment(["vss", "vbnc"], ["vbnc"], w=1.0, l=15.0))
     spec = ArraySpec(name="nfold_rb_slot", rows=[row], w=w, l=l, polarity="n", ring_net="vss", **k)
-    spec.meta = dict(kind="finger_row", pattern=["FFCFF + BNC"], legend=dict(F="F", CY="C", BNC="B"),
-                     devices=dict(F=devs["F"], CY=devs["C"], BNC=devs["B"]), dummy_gate="vbnc", end_dummies=1)
+    spec.meta = dict(kind="finger_row", pattern=["FFFF + BNC"], legend=dict(F="F", BNC="strip"),
+                     devices=dict(F=devs["F"]), dummy_gate="vbnc", end_dummies=1)
     return spec
 
 
 def oa_nsmall_slot(**k):
     """The small NMOS of the Oguey-Aebischer core (`oa_core_pd`, claude/g2-slot): MC10 (d `vpc`, g `vbr`,
     s `d10`, 10 / 1 um), MS2 (d `ks`, g `vbr`, s `vss`, 10 / 1 um), MS3 (d `vpc`, g `ks`, s `vss`,
-    0.5 / 2 um), SKS (d `ks`, g `en_b`, s `vss`, 1 / 0.7 um). Not matched: one strip each, no dummies."""
+    0.5 / 2 um), SKS (d `ks`, g `en_b`, s `vss`, 1 / 1 um, v3). Not matched: one strip each, no dummies."""
     segs = [Segment(["d10", "vpc"], ["vbr"], w=10.0, l=1.0),
             Segment(["vss", "ks"], ["vbr"], w=10.0, l=1.0),
-            Segment(["vss", "ks"], ["en_b"], w=1.0, l=0.7),
+            Segment(["vss", "ks"], ["en_b"], w=1.0, l=1.0),
             Segment(["vss", "vpc"], ["ks"], w=0.5, l=2.0)]
     spec = ArraySpec(name="oa_nsmall_slot", rows=[segs], w=10.0, l=1.0, polarity="n", ring_net="vss", **k)
     spec.meta = dict(kind="strips", pattern=["MC10 | MS2 | SKS | MS3"], legend={})
@@ -411,12 +398,12 @@ def oa_nsmall_slot(**k):
 
 
 def nsw_rb_slot(**k):
-    """NMOS switches of the replica bias (1 / 0.7 um each): TGN (`iref` - `ni`, gate `en`), TDN (`ni` -
+    """NMOS switches of the replica bias (1 / 1 um each, `g2-slot` DEVICES.md v3): TGN (`iref` - `ni`, gate `en`), TDN (`ni` -
     `vss`, gate `en_b`), SPD of `vcm_rb` (`vcm` - `vss`, `en_b`), SPD of `vref_s2d_rb` (`vref` - `vss`,
     `en_b`). Strips share a terminal where the nets allow."""
-    segs = [Segment(["iref", "ni", "vss", "vcm"], ["en", "en_b", "en_b"], w=1.0, l=0.7),
-            Segment(["vss", "vref"], ["en_b"], w=1.0, l=0.7)]
-    spec = ArraySpec(name="nsw_rb_slot", rows=[segs], w=1.0, l=0.7, polarity="n", ring_net="vss", **k)
+    segs = [Segment(["iref", "ni", "vss", "vcm"], ["en", "en_b", "en_b"], w=1.0, l=1.0),
+            Segment(["vss", "vref"], ["en_b"], w=1.0, l=1.0)]
+    spec = ArraySpec(name="nsw_rb_slot", rows=[segs], w=1.0, l=1.0, polarity="n", ring_net="vss", **k)
     spec.meta = dict(kind="strips", pattern=["TGN TDN SPDcm | SPDref"], legend={})
     return spec
 

@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:44
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:52
 
 .SUBCKT nsink_s2d_pad vbn vss x xc y yc
 M$1 vss vbn yc vss nfet_06v0 L=6U W=18U AS=6.48P AD=7.56P PS=26.16U PD=32.52U
