@@ -50,3 +50,29 @@ script's `src_apt` and `src_build` steps, unchanged (`tool_logs/2026-12-01_src_b
   matching.", KLayout "Netlists don't match"; pin labels a0/a1 swapped -> netgen "Netlists do not match.", KLayout
   "Netlists don't match". (A swap of a0/b0 matched, correctly: a resistor is symmetric.)
 - Pushed `5af8991` on `claude/l1-passives`.
+
+**15:41-17:00, stopped** on the account's usage limit (coordinator's message; all sessions).
+
+**17:06, resumed.** Merged `migration` (`160eb85`: shared library `scripts/primitives/gf180prim`, FLOW.md). Added the
+shared flow (`gf180prim.checks.run_all`: KLayout DRC without density decks, KLayout LVS `combine=true`, sak-drc,
+sak-lvs) to my runner; `deg_r6`, `deg_r4` pass it. Pushed `9bb475d`, coordinator told.
+
+**17:10-17:50, MOS capacitors and resistor pairs.** Device tables read: g2-input-pad v2 (CLP/CLN `cap_nmos_06v0`
+15 x 15; RN/RP 1 x 5 um; resistor stripes 1 x 36.3 um), g2-output-pad (CMA/CMB `cap_nmos_06v0_b` 20 x 20 in own
+wells; 2 kOhm 2 x 4 um series resistors), g2-slot v1 (bypass `cap_nmos_06v0_b` 36 x 36 and 24 x 24 outside the art,
+CB 12 x 12 under it; OA core without resistors; bandgap not designed yet).
+- `moscap.py`: first `capl_pair` failed KLayout LVS: the extracted netlist was empty. The PDK's own `cap_nmos` PCell
+  extracted (`C$1 g $1 cap_nmos_06v0 A=225P`); the difference was LVPWELL (204/0), which the PCell draws over the
+  COMP even outside DNWELL and which the deck uses as the second plate (`moscap_extraction.lvs:59`). Added; passes.
+- A shared S/D strip between two gates needs 0.52 um (CO.7 0.15 on both sides), not the PCell's 0.44 end strip;
+  fixed before the first run.
+- `DCF.1d` (70 % global COMP density) fires on the dense capacitor cells: a whole-die rule, added to the list.
+- `rpair.py` for `rser_pair`, `rtie_pair`; `deg_r` regenerated at L 36.3 um (tables).
+- All nine cells pass everything; pushed `a54726f`, `fe5bcd3`; coordinator told.
+
+**17:50-18:20, slot primitives.** `pnp8`: the PDK's fixed `pnp_05p00x05p00` cell (8.28 um square), 3 x 3 at 8.68 um,
+Q1 centre; 29.84 um square, passes everything at the first run. `bg_res`: interleaved chains of 10 kOhm unit stripes,
+provisional October values (R1A 360k, R0 100k, R1B 320k), 119.0 x 16.72 um, passes. Pushed `dd9ae0c`, `420a200`,
+`120b643`; coordinator told. SUMMARY.md pushed `1f3d7ed`.
+
+Tool logs of every cell: `tool_logs/<cell>/` (Magic DRC, extraction, netgen, KLayout DRC and LVS logs).
