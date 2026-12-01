@@ -27,8 +27,8 @@ before `scripts/primitives/gf180prim` existed); their checks call `gf180prim.che
 7. Not built: the two small diodes of the IHP `d2s_sp2k` next to the 2 kOhm resistors (a diode, not a passive of this
    list).
 8. **Input pad load capacitors 10 x 10 um** (g2-input-pad DEVICES.md v4, coordinator's decision for area).
-9. **`deg_r6_ab` / `deg_r4_ab`** (a pins top, b pins bottom) exist for the channel of l1-pmos-arrays' unit arrays; the
-   integration picks them or `deg_r6` / `deg_r4`.
+9. **`deg_r6_ab` / `deg_r4_ab`** (a pins top, b pins bottom) exist for the channel of l1-pmos-arrays' unit arrays,
+   **`deg_r3` / `deg_r2`** (one-sided blocks) for their compact stacks; the integration picks.
 
 ## Acceptance checks
 
@@ -43,6 +43,8 @@ Command for all rows: `source .designinit && bash scripts/primitives/passives/ru
 | `deg_r4` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
 | `deg_r6_ab` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
 | `deg_r4_ab` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
+| `deg_r3` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
+| `deg_r2` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
 | `capl_pair` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
 | `capm_pair` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
 | `capb_vref` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
@@ -122,7 +124,7 @@ cd <repository root>
 pip install --break-system-packages docopt-ng
 export USER=root
 source .designinit
-bash scripts/primitives/passives/run_all.sh            # all 13 cells: generate, check, draw (about 5 min)
+bash scripts/primitives/passives/run_all.sh            # all 15 cells: generate, check, draw (about 6 min)
 bash scripts/primitives/passives/run_all.sh deg_r6     # one cell
 ```
 

@@ -118,6 +118,20 @@ boundary and another cell's p+ implant, PP.2).
 
 ![deg_r6_ab](img/deg_r6_ab.png)
 
+### `deg_r3`, `deg_r2`: one-sided blocks of 3 and 2 units
+
+For l1-pmos-arrays' compact stacks `pmos_unit_stack6` / `pmos_unit_stack4` (their PRIMITIVES.md section 1b): one block
+above and one below the stack, pins facing it (the block above is the cell mirrored in y). Same stripes and pattern as
+`deg_r6`: d d | u0 u1 u2 | u2 u1 u0 | d d (common centroid within the block; units in different blocks match only as
+well as two blocks some 40 um apart do).
+
+| Cell | Size (um) | Pins on the top edge (x) |
+| --- | --- | --- |
+| `deg_r3` | 26.60 x 43.49 | a0 5.6, a1 8.4, a2 11.2, b2 14.0, b1 16.8, b0 19.6 |
+| `deg_r2` | 21.00 x 42.89 | a0 5.6, a1 8.4, b1 11.2, b0 14.0 |
+
+`vss`: ring, Metal1 label at (0.8, mid-height). Bodies on y 2.70 to 39.00. Checks: all pass (`summary.json`). **[V]**
+
 ![deg_r6](img/deg_r6.png)
 
 `deg_r4`: [img/deg_r4.png](img/deg_r4.png)
@@ -266,6 +280,7 @@ D2 / D3 17.75 x 47.25 um; variant `cdm_right`: D0' 37.25 x 137, D1' 32.75 x 54.7
 | --- | --- | --- |
 | `deg_r6_ab` / `deg_r6` (in) | 42.20 x 45.29 / 43.40 x 45.29 | D0; not D0' (wider than 37.25 either way) |
 | `deg_r4_ab` / `deg_r4` (out) | 31.00 x 44.09 / 32.20 x 44.09 | D0, D0', D1' |
+| `deg_r3` (in, x 2) / `deg_r2` (out, x 2) | 26.60 x 43.49 / 21.00 x 42.89 | D0, D0', D1', D2 / D3 rotated: no (17.75 um) |
 | `capl_pair` (in) | 25.76 x 15.77 | every zone (D2 / D3 rotated) |
 | `capm_pair` (out) | 50.68 x 26.37 | D0, D1; rotated D0' |
 | `rser_pair` (out) | 13.80 x 9.40 | every zone |
