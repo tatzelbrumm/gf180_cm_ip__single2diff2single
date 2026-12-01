@@ -1,0 +1,11 @@
+model,res_corner,temp_C,body_rsh_ohm_sq,two_heads_ohm_at_W10um,ratio_to_typical_27C
+ppolyf_u_1k,typical,-40,1071.63,29.08,1.0736
+ppolyf_u_1k,typical,27,998.13,16.88,1.0000
+ppolyf_u_1k,typical,125,931.20,10.85,0.9329
+ppolyf_u_1k,ss,-40,1285.97,29.02,1.2884
+ppolyf_u_1k,ss,27,1197.76,16.86,1.2000
+ppolyf_u_1k,ss,125,1117.44,10.86,1.1195
+ppolyf_u_1k,ff,-40,857.31,29.03,0.8589
+ppolyf_u_1k,ff,27,798.51,16.87,0.8000
+ppolyf_u_1k,ff,125,744.96,10.84,0.7464
+ppolyf_u_1k_6p0,typical,27,998.13,16.88,1.0000

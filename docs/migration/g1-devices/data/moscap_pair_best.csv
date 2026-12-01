@@ -1,0 +1,25 @@
+network,half_swing_V,variation_pm_pct_at_0V_offset,c_mean_at_0V,best_offset_V,variation_pm_pct_at_best_offset,c_mean_at_best
+single cap_nmos_06v0,1.0,96.605,0.4001,-3.50,0.000,0.037
+single cap_nmos_06v0,2.0,96.658,0.753,-3.50,0.000,0.037
+antiparallel 2 x cap_nmos_06v0,1.0,93.349,0.8003,-3.50,0.000,2.214
+antiparallel 2 x cap_nmos_06v0,2.0,93.448,1.506,-3.50,0.002,2.214
+single cap_pmos_06v0,1.0,95.484,0.1582,-3.50,0.000,2.177
+single cap_pmos_06v0,2.0,96.658,0.6209,+2.50,0.000,0.037
+antiparallel 2 x cap_pmos_06v0,1.0,91.353,0.3165,-3.50,0.000,2.214
+antiparallel 2 x cap_pmos_06v0,2.0,93.528,1.242,-3.50,0.034,2.214
+single cap_nmos_06v0_b,1.0,34.412,1.731,+3.50,0.047,2.156
+single cap_nmos_06v0_b,2.0,60.151,1.58,+3.50,0.388,2.154
+antiparallel 2 x cap_nmos_06v0_b,1.0,7.790,3.463,-3.50,0.683,2.595
+antiparallel 2 x cap_nmos_06v0_b,2.0,15.478,3.16,-3.50,4.672,2.62
+single cap_pmos_06v0_b,1.0,48.120,1.659,-3.50,0.009,2.19
+single cap_pmos_06v0_b,2.0,63.999,1.516,-3.50,0.150,2.189
+antiparallel 2 x cap_pmos_06v0_b,1.0,10.839,3.319,-3.50,0.086,2.651
+antiparallel 2 x cap_pmos_06v0_b,2.0,15.268,3.031,-3.50,1.404,2.657
+n+p same orientation cap_nmos_06v0 + cap_pmos_06v0,1.0,93.415,0.5584,-3.50,0.000,2.214
+n+p same orientation cap_nmos_06v0 + cap_pmos_06v0,2.0,93.513,1.374,+3.50,0.002,2.214
+n+p opposite orientation cap_nmos_06v0 + cap_pmos_06v0,1.0,96.124,0.5584,-3.50,0.000,0.074
+n+p opposite orientation cap_nmos_06v0 + cap_pmos_06v0,2.0,96.658,1.374,-3.50,0.000,0.074
+n+p same orientation cap_nmos_06v0_b + cap_pmos_06v0_b,1.0,12.280,3.391,+3.50,0.055,2.616
+n+p same orientation cap_nmos_06v0_b + cap_pmos_06v0_b,2.0,16.490,3.096,+3.50,1.235,2.622
+n+p opposite orientation cap_nmos_06v0_b + cap_pmos_06v0_b,1.0,41.020,3.391,+3.50,0.028,4.345
+n+p opposite orientation cap_nmos_06v0_b + cap_pmos_06v0_b,2.0,62.069,3.096,+3.50,0.268,4.343

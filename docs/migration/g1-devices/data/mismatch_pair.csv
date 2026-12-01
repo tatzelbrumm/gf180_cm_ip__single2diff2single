@@ -1,0 +1,12 @@
+case,device,W_total_um,L_um,instance_params,sw_stat_mismatch,runs,mean_dVth_mV,sigma_dVth_pair_sim_mV,sigma_dVth_pair_pelgrom_from_model_params_mV_for_par1,sigma_dId_over_Id_pct
+nf1_10x1,nfet_06v0,10,1,nf=1,1,400,0.147,4.727,4.602,4.579
+nf1_40x1,nfet_06v0,40,1,nf=1,1,400,-0.173,2.430,2.343,2.368
+nf1_10x4,nfet_06v0,10,4,nf=1,1,400,-0.151,1.852,1.879,1.592
+nf4_40x1,nfet_06v0,40,1,nf=4,1,400,0.290,2.488,2.343,2.411
+m4_10x1,nfet_06v0,10,1,nf=1 m=4,1,400,-0.419,4.395,4.602,4.262
+m4par4_10x1,nfet_06v0,10,1,nf=1 m=4 par=4,1,400,0.033,2.420,4.602,2.346
+off_10x1,nfet_06v0,10,1,nf=1,0,400,0.000,0.000,4.602,0.000
+pf1_10x1,pfet_06v0,10,1,nf=1,1,400,0.337,3.882,3.895,4.546
+pf1_40x1,pfet_06v0,40,1,nf=1,1,400,-0.153,1.951,1.976,2.294
+pf4_40x1,pfet_06v0,40,1,nf=4,1,400,0.064,1.953,1.976,2.286
+pm4par4_10x1,pfet_06v0,10,1,nf=1 m=4 par=4,1,400,0.010,2.039,3.895,2.381

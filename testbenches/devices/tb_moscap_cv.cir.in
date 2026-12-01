@@ -1,0 +1,21 @@
+* g1-devices item 4: C(V) of one 6 V MOS capacitor, AC small signal at 1 MHz at each DC point of a sweep
+* node 1 = gate, node 2 = bulk (xschem symbols of the PDK; v(1,2) = Vgb); W = L = 10 um
+* the placeholders between at-signs are filled in by run_moscap.py
+@HEADER@
+v1 g 0 dc 0 ac 1
+x1 g 0 @DEV@ c_width=10u c_length=10u
+.control
+set filetype=ascii
+shell rm -f @OUT@
+let npts = 221
+let k = 0
+while k < npts
+  let vv = -5.5 + 0.05*k
+  alter v1 dc = $&vv
+  ac lin 1 1meg 1meg
+  let cc = abs(imag(i(v1)[0]))/(2*pi*1meg)
+  echo $&vv $&cc >> @OUT@
+  let k = k + 1
+end
+.endc
+.end
