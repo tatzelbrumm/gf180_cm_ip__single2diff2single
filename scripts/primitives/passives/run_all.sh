@@ -53,4 +53,7 @@ sel capb_cb && gen capb_cb moscap --kind nb --w 12 --l 12 --caps vcm:vss
 sel rser_pair && gen rser_pair rpair --w 2 --l 4 --res pa:pad_a,pb:pad_b
 # Input pad: clamp gate ties RN (ng to DVSS) and RP (pg to DVDD), 1 x 5 um (g2-input-pad DEVICES.md v2)
 sel rtie_pair && gen rtie_pair rpair --w 1 --l 5 --res ng:dvss,pg:dvdd
+# Bandgap (slot, under the art): PNP array 1 : 8, 3 x 3 common centroid of pnp_05p00x05p00 (IHP bg_pnp_c; October GF180
+# ClassABBiasBG: Q1 m=1, Q2 m=8 of pnp_05p00x05p00)
+sel pnp8 && gen pnp8 pnp_array
 exit 0
