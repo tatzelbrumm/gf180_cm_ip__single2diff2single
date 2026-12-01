@@ -26,3 +26,18 @@ Session `g1-test-decks` of the gf180mcuD migration; design files on branch `clau
   Pushed 15:24 (feacdd8).
 - Output pad deck: ideal 114 pass; wrong (gain 0.4875) fails Gain (5 parameters) and Acl_dB. Pushed 15:31 (03186fa).
   The first wrong run errored everywhere: the recent_files race above.
+- 15:41 to 17:00: stopped by the account's usage limit (coordinator's message).
+- Before the stop: replica-bias deck (ideal 45 pass; wrong, vcm / vref 5 % low, 3 fail), enable-control deck (ideal
+  15 pass; wrong, fail-safe broken, 3 fail), round-trip deck (ideal 39 pass; wrong input pad, error 10.1 / 15.3 mV,
+  2 fail). 2 % on the replica would not fail: every IHP band of that block is wider (narrowest +-4 %); the output
+  pad's wrong model is 2.5 % because 2 % = 0.49 sits on the limit.
+- ngspice control language: `foreach` with `$&$q` does not work; a ternary on DC vectors is refused ("condition must
+  be scalar"); `meas ... when x=<expression>` needs a plain number (set a variable first).
+- 17:06: merged `migration` (160eb85); new task item 5. Built the matched-variation exploration
+  (`macros/slot_16/verification/acceptance/matched/`): detached reference mode `sel = 3` in iref_source.spice
+  (resistor at its own corner / temperature; agrees with the in-netlist one within 0.04 %: 5.00019 / 5.00033 uA
+  typical 27 C, 4.46739 / 4.46645 uA ss 125 C), k-dependent behavioural pads (assumptions in the model headers).
+  Result 37 s: matched 45/180 runs fail an overall limit, constant 5 uA 80/180, reference ss / pads ff 18/18.
+  Report `docs/migration/g1-test-decks/MATCHED_VARIATION*.md`.
+- Full rerun `bash scripts/acceptance/run_all_models.sh`: 8 min 25 s, counts as in SUMMARY.md (unchanged).
+- docs/SPEC.md generated from the decks (`scripts/acceptance/spec_table.py`), SUMMARY.md written.
