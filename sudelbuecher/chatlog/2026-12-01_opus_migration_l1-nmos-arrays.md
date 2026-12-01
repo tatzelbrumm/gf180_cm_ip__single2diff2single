@@ -8,7 +8,7 @@ Session `session_01XU3KH7CEmfZthdVDdKb9nL`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:19; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:30; later turns are not in this file.
 
 ## Turn 1 — 16:04
 
@@ -3011,7 +3011,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 
 </details>
 
-*[Export this session's chat log (in the cloud container).]*
+*[Export this session's chat log (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -3020,3 +3020,400 @@ cd /home/user/sudel/sudelbuecher && J=$(ls ~/.claude/projects/*/abfc769e-9eaa-5c
 ```
 
 </details>
+
+*[Update RUNLOG, add chat log, push sudel_buecher (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher && grep -n -i "api[_-]key\|token\|password\|@gmail" chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md | head -5; cat >> chatlog/README.md <<'EOF'
+
+[2026-12-01_opus_migration_l1-nmos-arrays.md](2026-12-01_opus_migration_l1-nmos-arrays.md)
+: Migration session `l1-nmos-arrays` (branch `claude/l1-nmos-arrays`): NMOS matching primitives for the slot (Oguey-Aebischer pair and triode pair, small core NMOS, tree, replica rows, fold replicas, switches) and the output pad (tree, fold sinks and cascodes), generator `scripts/primitives/nmos/`, checked with the PDK KLayout DRC/LVS decks, Magic DRC and netgen after the container repair; Python ports of DRC/LVS from before the repair. The first message, shown as "User", is the session's seed prompt from the coordinating session. Results `docs/migration/l1-nmos-arrays/SUMMARY.md` on that branch, run log `../logs/migration/l1-nmos-arrays/RUNLOG.md`.
+EOF
+cp /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/verification/summary.txt logs/migration/l1-nmos-arrays/outputs/summary_pdk_decks.txt; tail -2 /foss/repair.log > logs/migration/l1-nmos-arrays/outputs/repair_setup_tail.txt; grep -E "_OK|_FAILED|KLayout|magic|netgen" /foss/repair.log | head -12 >> logs/migration/l1-nmos-arrays/outputs/repair_setup_tail.txt; cat >> logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-01, 17:05 to about 18:00
+
+**Session stopped about 15:40 at the account's usage limit, resumed 17:05.** Coordinator messages read:
+- `scripts/env/repair_setup.sh` on `migration` (d20e6fe) repairs the container.
+- The Python re-implementations do not count as acceptance.
+- `gf180prim` is accepted on `migration` (3823e0e, then 160eb85).
+
+**Pushed what I had (a1d6036)**, merged `migration` (160eb85) and ran `bash scripts/env/repair_setup.sh`: 65 s,
+KLayout 0.30.12, magic 8.3.706, netgen 1.5.332, "magic+PDK tech: ok" (`outputs/repair_setup_tail.txt`). The
+permission check did not refuse it.
+
+**PDK decks.** Moved this session's files into `scripts/primitives/nmos/` to avoid colliding with `gf180prim` and with
+an `l1-pmos-arrays` file of the same name; `gf180prim` itself is untouched. `run_nmos.py` now writes both netlist
+dialects with `gf180prim.netlist` and calls `gf180prim.checks.run_all` (`FLOW.md`). Result for the six primitives:
+PDK KLayout DRC 743 rules, 0 violations; PDK KLayout LVS (`combine=true`, `check_ports=true`) "Netlists match";
+Magic DRC COUNT 0; netgen "Circuits match uniquely". I read each from its log (f6ebf43). The PDK LVS deck also
+rejects a Metal2 short, a cut gate and a missing via in `oa_npair_slot`
+(`macros/nmos_primitives/verification/negative_pdk_lvs.txt`).
+
+**Five more slot primitives** from `g2-slot` `DEVICES.md` v2 (0c6abd5): `nmirror_rb_slot`, `nmirror_bd_slot`,
+`nfold_rb_slot`, `oa_nsmall_slot`, `nsw_rb_slot`. All pass (cef528b; `outputs/summary_pdk_decks.txt`).
+`nmirror_rb_slot` was 243 um long with legs of 0.6 um fingers. I redrew it with 1.2 um fingers, with legs where the
+count allows and a diffusion break next to each odd finger: 139 um. For that, `finger_row` now looks one finger
+ahead when it chooses the orientation.
+
+Coordinator told (message): the primitives are ready for acceptance. Open question to them: should the geometry be
+moved onto `gf180prim.mos`?
+EOF
+cd /home/user/sudel && git add sudelbuecher && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (container repaired, PDK decks pass on eleven primitives); chat log exported
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; git push -q origin sudel_buecher 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Read input pad device table (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-input-pad && git ls-tree -r --name-only FETCH_HEAD | grep -E "DEVICES|netlist/source" ; git show FETCH_HEAD:docs/migration/g2-input-pad/DEVICES.md 2>/dev/null | grep -E "nfet_06v0|^## |match|G[0-9]+ " | head -40
+```
+
+</details>
+
+*[Add grid placement, input pad primitives, extra row (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/nmos_arrays.py'
+s=open(p).read()
+# 1. cc_grid placement
+old='''def legs_to_segment('''
+new='''def cc_grid(counts, nrows, ncols, weights=None, iters=60000, seed=1):
+    """Place single fingers on an nrows x ncols grid (rest: dummies '*') so that every device's centroid
+    is as close as possible to the grid centre (x in finger pitches, y in rows; y counts 2x, as a row is
+    about two finger pitches high), weighted by weights[device]; then, among equal centroids, as few
+    neighbours of different devices as possible (fewer diffusion breaks). Simulated annealing,
+    deterministic (seed). Returns the rows as lists of device names, west to east."""
+    import math
+    import random
+    rnd = random.Random(seed)
+    w = weights or {}
+    cells = [(r, c) for r in range(nrows) for c in range(ncols)]
+    fill = [d for d, n in counts.items() for _ in range(n)]
+    assert len(fill) <= len(cells), "grid too small"
+    fill += ["*"] * (len(cells) - len(fill))
+    rnd.shuffle(fill)
+    xc, yc = (ncols - 1) / 2, (nrows - 1) / 2
+
+    def cost(f):
+        acc = {}
+        for (r, c), d in zip(cells, f):
+            if d == "*":
+                continue
+            a = acc.setdefault(d, [0.0, 0.0, 0])
+            a[0] += c - xc; a[1] += 2 * (r - yc); a[2] += 1
+        cc = sum(w.get(d, 1.0) * ((a[0] / a[2]) ** 2 + (a[1] / a[2]) ** 2) for d, a in acc.items())
+        br = sum(1 for r in range(nrows) for c in range(ncols - 1)
+                 if f[r * ncols + c] != f[r * ncols + c + 1])
+        dummies_inside = sum(1 for r in range(nrows) for c in range(1, ncols - 1) if f[r * ncols + c] == "*")
+        return cc * 100 + br * 0.01 + dummies_inside * 0.05
+
+    cur = cost(fill); best = (cur, list(fill))
+    T = 1.0
+    for k in range(iters):
+        i, j = rnd.randrange(len(fill)), rnd.randrange(len(fill))
+        if fill[i] == fill[j]:
+            continue
+        fill[i], fill[j] = fill[j], fill[i]
+        new = cost(fill)
+        if new <= cur or rnd.random() < math.exp((cur - new) / max(T, 1e-9)):
+            cur = new
+            if cur < best[0]:
+                best = (cur, list(fill))
+        else:
+            fill[i], fill[j] = fill[j], fill[i]
+        T = 1.0 * (1 - k / iters) + 1e-4
+    f = best[1]
+    return [f[r * ncols:(r + 1) * ncols] for r in range(nrows)]
+
+
+def legs_to_segment('''
+assert old in s; s=s.replace(old,new,1)
+# 2. extra_row option in nmirror
+old='''            dummy_gate=None, end_dummies=1, ring=None, extra=None, **kw):'''
+new='''            dummy_gate=None, end_dummies=1, ring=None, extra=None, extra_row=False, **kw):'''
+assert old in s; s=s.replace(old,new)
+old='''    for dev, (dn, nfing, wx) in (extra or {}).items():
+        terms = [source]
+        gates = []
+        for k in range(nfing):
+            terms.append(dn if k % 2 == 0 else source); gates.append(gate)
+        rws[0].append(Segment(terms, gates, w=wx))'''
+new='''    if extra and extra_row:
+        rws.append([])
+    for dev, (dn, nfing, wx) in (extra or {}).items():
+        terms = [source]
+        gates = []
+        for k in range(nfing):
+            terms.append(dn if k % 2 == 0 else source); gates.append(gate)
+        (rws[-1] if extra_row else rws[0]).append(Segment(terms, gates, w=wx))'''
+assert old in s; s=s.replace(old,new)
+old='''    return nmirror(name="nmirror_tree_pad", rows=2, **args)'''
+new='''    args.setdefault("extra_row", True)
+    return nmirror(name="nmirror_tree_pad", rows=2, **args)'''
+assert old in s; s=s.replace(old,new)
+s=s.replace('''    """The same mirror, pad form: two rows, point-symmetric (2-D common centroid) for NI, NBP, NABP;
+    NBPC as its own strip at the east end of row 0."""''','''    """The same mirror, pad form: two rows, point-symmetric (2-D common centroid) for NI, NBP, NABP;
+    NBPC as its own strip in a third, short row (keeps the width near 70 um)."""''')
+# 3. input pad primitives
+old='''PRIMITIVES = {'''
+new='''# Input pad (claude/g2-input-pad, docs/migration/g2-input-pad/DEVICES.md, macros/gf180mcu_IOPadSingle2Diff/
+# netlist/source/s2d_mpdda.spice and s2d_pd.spice, 2026-12-01).
+def nsink_s2d_pad(rows=3, cols=6, **k):
+    """Matching group S of the input pad: 17 identical fingers 6 / 6 um on gate `vbn`, source `vss`:
+    SX 5 (`x`), SY 5 (`y`), SXC 3 (`xc`), SYC 3 (`yc`), BN 1 (the `vbn` diode). All counts are odd, so
+    no symmetric pattern centres them all; cc_grid places them on a 3 x 6 grid by search, SX and SY
+    weighted most (their difference sets the offset). Neighbours of different devices share their
+    source where the orientation allows, else the diffusion breaks. Dummies at the row ends on `vbn`."""
+    devs = dict(X=dict(s="vss", d="x", g="vbn"), Y=dict(s="vss", d="y", g="vbn"),
+                P=dict(s="vss", d="xc", g="vbn"), Q=dict(s="vss", d="yc", g="vbn"),
+                B=dict(s="vss", d="vbn", g="vbn"), **{"*": dict(s="vss", d="vss", g="vbn")})
+    grid = cc_grid(dict(X=5, Y=5, P=3, Q=3, B=1), rows, cols, weights=dict(X=10, Y=10, P=2, Q=2, B=1))
+    rws = [finger_row(q if r % 2 == 0 else q[::-1], devs, dummy_gate="vbn") for r, q in enumerate(grid)]
+    spec = ArraySpec(name="nsink_s2d_pad", rows=rws, w=6.0, l=6.0, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="cc_grid", pattern=["".join(q) for q in grid],
+                     legend=dict(SX="X", SY="Y", SXC="P", SYC="Q", BN="B"),
+                     devices=dict(SX=devs["X"], SY=devs["Y"], SXC=devs["P"], SYC=devs["Q"], BN=devs["B"]),
+                     dummy_gate="vbn", end_dummies=1)
+    return spec
+
+
+def ncasc_s2d_pad(**k):
+    """Fold cascodes of the input pad (group CN), 10 / 2 um, one finger each, gate `vbnc`: CX (`voutp`
+    from `x`), CY (`voutn` from `y`), CXC (`vcmfb` from `xc`), CYC (`vdd` from `yc`). Order
+    CXC CX CY CYC (the signal pair in the middle); the sources differ, so each is its own strip;
+    dummies at both row ends on `vbnc`."""
+    devs = dict(A=dict(s="xc", d="vcmfb", g="vbnc"), X=dict(s="x", d="voutp", g="vbnc"),
+                Y=dict(s="y", d="voutn", g="vbnc"), B=dict(s="yc", d="vdd", g="vbnc"))
+    row = finger_row(["A", "X", "Y", "B"], devs, dummy_gate="vbnc")
+    spec = ArraySpec(name="ncasc_s2d_pad", rows=[row], w=10.0, l=2.0, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="finger_row", pattern=["AXYB"], legend=dict(CXC="A", CX="X", CY="Y", CYC="B"),
+                     devices=dict(CXC=devs["A"], CX=devs["X"], CY=devs["Y"], CYC=devs["B"]),
+                     dummy_gate="vbnc", end_dummies=1)
+    return spec
+
+
+def nmirror_tree_s2d_pad(**k):
+    """Input pad tree on gate `ni` (`s2d_bias_tree`): NI (diode, 6 / 6 um) and NBP (`vbp`, 6 / 6 um) in legs of
+    2 x 1.5 um, two rows point-symmetric; NBPC (`vbpc`, 2.4 / 6 um) as a strip of 2 x 1.2 um in a third row."""
+    args = dict(legs=dict(NI=2, NBP=2), drains=dict(NI="ni", NBP="vbp"), extra=dict(NBPC=("vbpc", 2, 1.2)),
+                extra_row=True)
+    args.update(k)
+    return nmirror(name="nmirror_tree_s2d_pad", rows=2, **args)
+
+
+def nsw_s2d_pad(**k):
+    """Small NMOS of the input pad, not matched: TGN (`iref` - `ni`, gate `en_3v3`, 2 / 1 um), TDN (`ni` -
+    `vss`, `en_3v3_b`, 1 / 1 um), TPN / TNN (`voutp` / `voutn` - `vcm`, `en_3v3_b`, 1 / 1 um), BNC (the
+    `vbnc` diode, 1 / 15 um)."""
+    segs = [Segment(["iref", "ni"], ["en_3v3"], w=2.0, l=1.0),
+            Segment(["ni", "vss"], ["en_3v3_b"], w=1.0, l=1.0),
+            Segment(["voutp", "vcm", "voutn"], ["en_3v3_b", "en_3v3_b"], w=1.0, l=1.0),
+            Segment(["vss", "vbnc"], ["vbnc"], w=1.0, l=15.0)]
+    spec = ArraySpec(name="nsw_s2d_pad", rows=[segs], w=1.0, l=1.0, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="strips", pattern=["TGN | TDN | TPN TNN | BNC"], legend={})
+    return spec
+
+
+PRIMITIVES = {'''
+assert old in s; s=s.replace(old,new,1)
+s=s.replace('''    "nsw_rb_slot": nsw_rb_slot,
+}''','''    "nsw_rb_slot": nsw_rb_slot,
+    "nsink_s2d_pad": nsink_s2d_pad,
+    "ncasc_s2d_pad": ncasc_s2d_pad,
+    "nmirror_tree_s2d_pad": nmirror_tree_s2d_pad,
+    "nsw_s2d_pad": nsw_s2d_pad,
+}''')
+open(p,'w').write(s)
+EOF
+python3 -c "
+import sys; sys.path.insert(0,'scripts/primitives/nmos'); import nmos_arrays as n
+g=n.cc_grid(dict(X=5,Y=5,P=3,Q=3,B=1),3,6,weights=dict(X=10,Y=10,P=2,Q=2,B=1)); print(g)
+"
+```
+
+</details>
+
+*[Build and check input pad primitives (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/    rws = \[finger_row(q if r % 2 == 0 else q\[::-1\], devs, dummy_gate="vbn") for r, q in enumerate(grid)\]/    rws = [finger_row(q, devs, dummy_gate="vbn") for q in grid]          # grid rows are physical (west to east)/' scripts/primitives/nmos/nmos_arrays.py && grep -n "grid rows are physical" scripts/primitives/nmos/nmos_arrays.py && export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 2400 python3 scripts/primitives/nmos/run_nmos.py nsink_s2d_pad ncasc_s2d_pad nmirror_tree_s2d_pad nsw_s2d_pad nmirror_tree_pad 2>&1 | tail -6; python3 -c "
+import json; d=json.load(open('macros/nmos_primitives/layout/nsink_s2d_pad.json')); print(d['meta']['pattern']); print({k:(v['fingers'],v['dx_um'],v['drow']) for k,v in d['centroids'].items()})"
+```
+
+</details>
+
+*[Put end dummies on quiet nets and rebuild all (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/nmos_arrays.py'
+s=open(p).read()
+old='''def finger_row(seq, devs, dummy_gate, end_dummies=1):'''
+new='''def finger_row(seq, devs, dummy_gate, end_dummies=1, outer=("vss", "vdd")):'''
+assert old in s; s=s.replace(old,new)
+old='''    n = len(seq)
+    segs = []
+    cur = None          # (terms, gates, w, l)
+    for i, name in enumerate(seq):
+        d = devs[name]
+        w, l = d.get("w"), d.get("l")
+        if cur is not None and (cur[2], cur[3]) == (w, l) and cur[0][-1] in (d["s"], d["d"]):
+            other = d["d"] if cur[0][-1] == d["s"] else d["s"]
+            cur[0].append(other); cur[1].append(d["g"])
+            continue'''
+new='''    n = len(seq)
+    segs = []
+    cur = None          # (terms, gates, w, l)
+
+    def quiet(d):       # the device's terminal that may carry an end dummy (D = S on it): ground or supply
+        for o in outer:
+            if o in (d["s"], d["d"]):
+                return o
+        return None
+
+    for i, name in enumerate(seq):
+        d = devs[name]
+        w, l = d.get("w"), d.get("l")
+        if cur is not None and (cur[2], cur[3]) == (w, l) and cur[0][-1] in (d["s"], d["d"]):
+            other = d["d"] if cur[0][-1] == d["s"] else d["s"]
+            q = quiet(d)
+            if i == n - 1 and end_dummies and q is not None and other != q:
+                pass        # last finger would end on a signal net: start a new strip that ends on q
+            else:
+                cur[0].append(other); cur[1].append(d["g"])
+                continue'''
+assert old in s; s=s.replace(old,new)
+old='''        cur = ([a, b], [d["g"]], w, l)
+    segs.append(cur)'''
+new='''        q = quiet(d)
+        if end_dummies and q is not None:
+            if i == 0 and a != q:
+                a, b = b, a         # first finger of the row: the quiet terminal outward
+            if i == n - 1 and b != q:
+                a, b = b, a         # last finger of the row: the quiet terminal outward
+        cur = ([a, b], [d["g"]], w, l)
+    segs.append(cur)'''
+assert old in s; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 2400 python3 scripts/primitives/nmos/run_nmos.py all 2>&1 | tail -16; python3 - <<'EOF'
+import json,glob
+for f in sorted(glob.glob('macros/nmos_primitives/layout/*.json')):
+    d=json.load(open(f))
+    bad=[k for k in d['centroids'] if k.split()[0]==k.split()[2] and k.split()[0] not in ('vss','vdd')]
+    print(d['name'], 'dummies on signal nets:', bad)
+EOF
+```
+
+</details>
+
+*[Off-strip dummies for cascode rows and rebuild (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/nmos_arrays.py'
+s=open(p).read()
+old='''def finger_row(seq, devs, dummy_gate, end_dummies=1, outer=("vss", "vdd")):'''
+new='''def finger_row(seq, devs, dummy_gate, end_dummies=1, outer=("vss", "vdd"), dummy_strip=None):'''
+assert old in s; s=s.replace(old,new)
+old='''    out = [Segment(t, g, w, l) for (t, g, w, l) in segs]
+    for _ in range(end_dummies):'''
+new='''    out = [Segment(t, g, w, l) for (t, g, w, l) in segs]
+    if dummy_strip:      # end dummies as strips of their own, off: D = S = G = dummy_strip
+        w0, l0 = out[0].w, out[0].l
+        w1, l1 = out[-1].w, out[-1].l
+        for _ in range(end_dummies):
+            out.insert(0, Segment([dummy_strip, dummy_strip], [dummy_strip], w0, l0))
+            out.append(Segment([dummy_strip, dummy_strip], [dummy_strip], w1, l1))
+        return out
+    for _ in range(end_dummies):'''
+assert old in s; s=s.replace(old,new)
+s=s.replace('''    rows = [finger_row(seq, devs, dummy_gate="vbnc")]
+    spec = ArraySpec(name="ncasc_d2s_pad",''','''    rows = [finger_row(seq, devs, dummy_gate="vbnc", dummy_strip="vss")]
+    spec = ArraySpec(name="ncasc_d2s_pad",''')
+s=s.replace('''    row = finger_row(["A", "X", "Y", "B"], devs, dummy_gate="vbnc")''','''    row = finger_row(["A", "X", "Y", "B"], devs, dummy_gate="vbnc", dummy_strip="vss")''')
+s=s.replace('''(the sources differ, so the strips break between CX and CY); dummies at both ends on `vbnc`."""''','''(the sources differ, so the strips break between CX and CY); end dummies as strips of their own, off
+    (D = S = G = `vss`), so that no dummy loads the fold nodes `x`, `y`."""''')
+s=s.replace('''CXC CX CY CYC (the signal pair in the middle); the sources differ, so each is its own strip;
+    dummies at both row ends on `vbnc`."""''','''CXC CX CY CYC (the signal pair in the middle); the sources differ, so each is its own strip;
+    end dummies as strips of their own, off (D = S = G = `vss`)."""''')
+open(p,'w').write(s)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 1200 python3 scripts/primitives/nmos/run_nmos.py ncasc_d2s_pad ncasc_s2d_pad 2>&1 | tail -3; timeout 2400 python3 scripts/primitives/nmos/run_nmos.py all 2>&1 | grep -c "PASS         PASS         PASS       PASS"
+```
+
+</details>
+
+All 15 primitives pass the four checks. Updating the docs (input-pad sizes, the dummy rule), then commit and push.
+
+*[Update docs, commit and push fifteen primitives (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/doc_nmos.py'
+s=open(p).read()
+old='''Finger counts that differ from the schematics are layout decisions'''
+new='''| `nsink_s2d_pad` | `claude/g2-input-pad` `docs/migration/g2-input-pad/DEVICES.md` (group S): SX 30/6 nf 5, SY 30/6 nf 5, SXC 18/6 nf 3, SYC 18/6 nf 3, BN 6/6 | 17 fingers of 6 / 6 um on a 3 x 6 grid placed by `cc_grid` (search for centred centroids, SX / SY weighted 10) |
+| `ncasc_s2d_pad` | the same (group CN): CX, CY, CXC, CYC 10/2 nf 1 | one finger each, CXC CX CY CYC |
+| `nmirror_tree_s2d_pad` | the same (`s2d_bias_tree`): NI 6/6, NBP 6/6, NBPC 2.4/6 | legs of 2 x 1.5 / 6 um, two rows; NBPC 2 x 1.2 um in a third row |
+| `nsw_s2d_pad` | the same: TGN 2/1, TDN 1/1, TPN / TNN 1/1, BNC 1/15 | strips |
+
+**End dummies** sit on a quiet net: the outer finger of a row is turned so that its `vss` (or `vdd`) terminal faces
+outward, and the dummy has D = S on that net and its gate on the row's gate (as in IHP). Where a device has neither
+(the fold cascodes), the end dummies are strips of their own, off (D = S = G = `vss`). Exceptions, on bias nodes
+where extra capacitance does no harm: `oa_npair_slot` (dummies on `vres`), `oa_triode_slot` (on `vbr`).
+
+Finger counts that differ from the schematics are layout decisions'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+p='docs/migration/l1-nmos-arrays/SUMMARY.md'
+s=open(p).read()
+a=s.index("| Primitive | W x H (um) |"); b=s.index("All of these are verified")
+rows=["| Primitive | W x H (um) | PDK KLayout DRC | PDK KLayout LVS | Magic DRC | Magic + netgen | Doc + picture |","| --- | --- | --- | --- | --- | --- | --- |"]
+for ln in open('macros/nmos_primitives/verification/summary.txt').read().splitlines()[1:]:
+    f=ln.split()
+    rows.append(f"| `{f[0]}` | {f[1]} x {f[3]} | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |" if f[5:9]==['PASS']*4 else f"| `{f[0]}` | {f[1]} x {f[3]} | {f[5]} | {f[6]} | {f[7]} | {f[8]} | yes |")
+s=s[:a]+"\n".join(rows)+"\n\n"+s[b:]
+s=s.replace("""- **Width in the pads.** `nmirror_tree_pad` is 86.5 um wide, above the about 70 um of a pad, because L = 6 um
+  makes the fingers 6.6 um apart. Options: a third row, or the tree in the slot instead of in each pad.
+  `nsink_d2s_pad` is 72.6 um wide.""","""- **Width in the pads.** `nmirror_tree_pad` and `nsink_d2s_pad` are 72.6 um wide, slightly above the about
+  70 um of a pad: at L = 6 um the fingers are 6.6 um apart. Opening the west or east ring side for sharing saves
+  1.24 um per side.""")
+s=s.replace("""  - the input pad's devices (from `claude/g2-input-pad`);
+""","")
+s=s.replace("""  - the bandgap's NMOS pair (`g2-slot` `DEVICES.md` v2).""","""  - the bandgap's NMOS pair (`g2-slot` `DEVICES.md` v2);
+  - the input pad's enable inverter IN and keeper KP (`s2d_en`; KP is 1 / 50 um).
+- **Input pad sinks.** In `nsink_s2d_pad` all five devices have odd finger counts, so no symmetric pattern centres
+  them. A grid search does (`cc_grid`). The centroid offsets of SX and SY are listed in `PRIMITIVES.md`.""")
+open(p,'w').write(s)
+EOF
+python3 scripts/primitives/nmos/doc_nmos.py && git add -A scripts/primitives/nmos macros/nmos_primitives docs/migration/l1-nmos-arrays && git commit -q -m "nmos primitives : input pad (g2-input-pad DEVICES.md): sinks group S on a 3 x 6 grid by search (cc_grid), cascodes CN, tree, switches; output pad tree width 86.5 -> 72.6 um (NBPC strip in its own row); end dummies on quiet nets (outer finger turned source-out), off strips for cascode rows; fifteen primitives, all pass PDK KLayout DRC/LVS, Magic DRC, netgen
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do git push -q origin claude/l1-nmos-arrays 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
