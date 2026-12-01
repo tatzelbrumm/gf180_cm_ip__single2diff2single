@@ -1,0 +1,4 @@
+drc        PASS  743 rules, violations none
+lvs        PASS  match
+magic_drc  PASS  COUNT 0
+magic_lvs  PASS  verification/nen_s2d_pad/magic/nen_s2d_pad.magic_lvs.out

@@ -474,6 +474,20 @@ def nsw_s2d_pad(**k):
     return spec
 
 
+def nen_s2d_pad(**k):
+    """Enable devices of the input pad (`s2d_en`, `g2-input-pad`): IN (d `en_b`, g `en_3v3`, s `vss`, 2 / 1 um) and
+    the keeper KP (d `en_3v3`, g `en_b`, s `vss`, 1 / 50 um). Layout decision: KP is drawn as two fingers of
+    1 / 25 um in series (internal node `kpm`), one per row, so that the cell fits the 37 um strip; the
+    schematic should be back-annotated (two series devices, or L 50 um kept if the simulation shows no
+    difference)."""
+    r0 = [Segment(["vss", "en_b"], ["en_3v3"], w=2.0, l=1.0)]
+    r1 = [Segment(["en_3v3", "kpm"], ["en_b"], w=1.0, l=25.0)]
+    r2 = [Segment(["kpm", "vss"], ["en_b"], w=1.0, l=25.0)]
+    spec = ArraySpec(name="nen_s2d_pad", rows=[r0, r1, r2], w=1.0, l=25.0, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="strips", pattern=["IN", "KP (upper half)", "KP (lower half)"], legend={})
+    return spec
+
+
 def nab_d2s_pad(**k):
     """Class-AB NMOS of the output pad's DDA (`d2s_mpdda_pd`, `g2-output-pad`), L 1 um:
     row 0, group G10 (NCL = NCA, gate `vcn2`): NCL (d `l2`, s `ndl`) and NCA (d `a`, s `nda`), 8 um each as
@@ -553,6 +567,7 @@ PRIMITIVES = {
     "ncasc_s2d_pad": ncasc_s2d_pad,
     "nmirror_tree_s2d_pad": nmirror_tree_s2d_pad,
     "nsw_s2d_pad": nsw_s2d_pad,
+    "nen_s2d_pad": nen_s2d_pad,
     "nab_d2s_pad": nab_d2s_pad,
     "nmisc_d2s_pad": nmisc_d2s_pad,
     "bg_npair_slot": bg_npair_slot,
