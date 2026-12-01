@@ -40,3 +40,16 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   gf180_cm_io__asig_in; vendored and wrapped with the gate ties (s2d_pad_in). v1 runs stopped and moved to
   `v1_tails_L4/`; full rerun with `scripts/sim/run_all.sh` into `v2/`.
 - Schematics delegated to a sub-agent (xschem sheets from the source netlists, round-trip check).
+- 17:00 (after the usage-limit stop): merged migration; container repaired with scripts/env/repair_setup.sh (xschem
+  starts now). Fail-safe enable s2d_en added (g2-slot INTERFACE.md): off on en_3v3 low alone, ratioed inverter for
+  en_b on the ring, keeper pull-down KP on en_3v3 (<= 23 uA against the slot driver at 5.5 V ff -40 C).
+- Coordinator decisions applied (v4): tails L 4 um in the shared cell, load caps 10 x 10 um. Sinks L 4 um tried and
+  rejected: offset sigma 7.5 -> 10.4 mV, 100 seeds -30.4..+23.7 mV (IHP mismatch limit +-20 mV).
+  Caps 10x10: CM PM 71.3 deg at 0.5 pF, 50.5 deg at 50 fF (loopsweep, 5.5 V ff 125 C).
+- Pad cell now from macros/gf180_cm_io (migration), vendored copy removed.
+- Schematic sub-agent: 8 sheets, scripts/gen_xschem.py + check_xschem.py, 8/8 round-trip equal (check_xschem.log).
+  First run stopped on the usage limit; resumed. It removed a UTF-8 BOM from the old xschemrc (xschem failed silently).
+- Assumed resistor mismatch (A_R 1 %um, the PDK has none): gain sigma 0.0018, offset sigma 6.9 mV
+  (mc200_res_mismatch_assumed.txt).
+- vcm for g2-slot (vcmscan_v4_quick.txt): 1.0..1.25 V at 3.0 V, 1.0..1.5 at 3.3, 1.0..3.2 at 5.0, 1.0..3.6 at 5.5.
+- Area breakdown sent to the coordinator (must stay ~3190 um2 drawn; tree 381 and caps 200 could move).

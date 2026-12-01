@@ -30,23 +30,32 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   0.30.12, Magic 8.3.706 with PDK tech loading, netgen 1.5.332, xschem 3.4.8RC, CACE 2.11.0 (log `/foss/repair.log`).
   On `migration` at `d20e6fe` with a new bullet in `COMMON_RULES.md` section 3; all eleven sessions told to merge
   and run it. Python re-implementations of DRC/LVS do not count as acceptance.
-- 15:45: accepted `g1-klayout-flow` @ `4aec2da` by rerun (FLOW.md section 7; ACCEPTANCE.md), merged into `migration`
+- 15:40: accepted `g1-klayout-flow` @ `4aec2da` by rerun (FLOW.md section 7; ACCEPTANCE.md), merged into `migration`
   (`5678683`, `3823e0e`), told the primitive, macro and pad-device sessions.
 - 15:41 to 17:00: all sessions (and this one) stopped on the account's 5-hour usage limit. My worker restarted.
 - 17:05: owner asked (message to me) for a CACE test of matched variation, macro quantities free, overall spec
   checked, with attention to 6 V devices at 3 V: written as item 5 of `G1_test_decks_TASK.md` (`160eb85`), sent to
   `g1-test-decks`. Resumed the eight working sessions, `g1-klayout-flow` only to wrap up.
-- 17:20: accepted by rerun and merged: `g1-devices` @ `770d714` (16 CSVs reproduced byte for byte; `d2ea8d3`) and
+- 17:08: accepted by rerun and merged: `g1-devices` @ `770d714` (16 CSVs reproduced byte for byte; `d2ea8d3`) and
   `g1-pad-devices` @ `260830a` items 1 to 4 (netgen matches, negative test caught, DRC PL.8 + DCF.1a only, room map
   frame offset (-0.16, 62.00) documented; `121f434`). `migration` at `48f64ea`. Told pad, slot and primitive sessions.
-- 17:35: accepted and merged `g1-klayout-flow` 42e4e76, `l1-pmos-arrays` 15d88f3, `l1-passives` 9bb475d (baf432f).
-- 17:40: area risk: unit arrays 117 to 133 um tall, pad zones at most 54.75 um tall. Decided tails L 4 um for the
+- 17:11: accepted and merged `g1-klayout-flow` 42e4e76, `l1-pmos-arrays` 15d88f3, `l1-passives` 9bb475d (baf432f).
+- 17:12: area risk: unit arrays 117 to 133 um tall, pad zones at most 54.75 um tall. Decided tails L 4 um for the
   shared unit cell (COMMON_RULES, 36de556); asked for compact/split outlines, a moved resistor-and-diode block
   variant (g1-pad-devices), the input pad's next cuts. Told l1 array sessions once about the two separate
   generator cores (task asks for one shared): no rewrite now, common conventions instead.
-- 17:55: accepted and merged `l1-nmos-arrays` f6ebf43 (six primitives) and `l1-logic-macros` eb83fc1 (xgate,
+- 17:14: accepted and merged `l1-nmos-arrays` f6ebf43 (six primitives) and `l1-logic-macros` eb83fc1 (xgate,
   level_shift_5v, hv_inv_1) (`0affd34`). Fail-safe: harness shifters latch with vdd_3v3 off (l1-logic-macros and
   g2-slot independently); l1-logic-macros to port the IHP fail-safe shifter (authorized exception) first.
   Back-annotations passed: MCS/MCL nf 2, NBPC strip (g2-slot); SX/SY nf 8, CX/CY nf 4 (g2-output-pad).
   g2-slot DEVICES.md v2 (0c6abd5, bandgap added, under-art 16980/17000 um2) passed to the primitive sessions.
   Pending acceptance: g1-pad-devices item 5 (harness views, 70fe67a).
+- 17:16: accepted and merged `l1-pmos-arrays` 18558cb (`pmos_oa_mirror`, 104e899). `g1-test-decks` reports done
+  (f88a433): deck rerun running. `g1-pad-devices` reports done (2767149). Corrected the timestamps in my records:
+  several had been written 10 to 50 minutes ahead of the clock; the commit times are the truth.
+- 17:26: accepted and merged `g1-test-decks` f88a433 (all ten deck counts and summaries reproduced; 13 min) and
+  `l1-passives` fe5bcd3 (nine cells) (`619ef2f`). Told the three schematic sessions to run the decks with
+  `--model design`. `g1-test-decks` released. g2-input-pad DEVICES v4 (57651a3): tails L 4, caps 10 x 10; sinks
+  L 4 refused (offset sigma 7.5 -> 10.4 mV, beyond +-20 mV): accepted. g2-output-pad: about 13500 um2 against
+  7500 free. g1-pad-devices: block can move only horizontally; strip 37.7 x 137 um; array6 fits only if the block
+  is redrawn narrow or dropped (owner's call). Asked pad sessions for a slot/pad split with numbers.

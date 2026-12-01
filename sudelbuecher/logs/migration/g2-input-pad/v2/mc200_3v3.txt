@@ -1,0 +1,3 @@
+vos_mV: mean -0.0771 sigma 7.0727 min -21.4208 max 20.1040
+gain: mean 1.9983 sigma 0.0006 min 1.9968 max 2.0006
+cmerr_mV: mean 2.6770 sigma 12.8355 min -24.6580 max 38.4248

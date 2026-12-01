@@ -52,3 +52,25 @@ Recorded as a design weakness (junction leakage at 125 C).
 
 **15:50 Bandgap.** ClassABBiasBG ported to 6 V devices, ppolyf_u_1k, branch current 5 uA (resistors halved). First
 try: 5.26 uA but -9 % over temperature; R0 49.2 -> 34 um, R1 x 1.22: 4.88 .. 5.03 uA over -40 .. 125 C (typical, 3.3 V).
+
+**15:41 - 17:00 stopped** (account usage limit, all sessions; coordinator message of 17:06).
+
+**17:10 Resumed.** Merged `migration` (160eb85). Interim runs had finished: modes correct at 3.0 ss / 3.3 / 5.0 / 5.5 ff
+except `ext`, which aborted. Output pad (message 15:39) gave a preliminary vref window; input pad DEVICES.md v1 read.
+
+**17:20 Replica v2.** `pad_ref_rb` re-synced to the input pad's DEVICES.md v1 (tails 20u/4u nf2, CX 10u/2u, BP density,
+BNC 1u/15u). Resistors to `ppolyf_u_1k_6p0` (model identical to `ppolyf_u_1k`). `ext` case: nonlinear
+`cap_nmos_06v0_b` model stops the transient (timestep too small at the enable edge), max step and shunt values did not
+help; slot-level decks now inline the bypass as linear 2.0 fF/um2 capacitors (default case equal to 5 digits).
+
+**17:40 DEVICES.md v2** (0c6abd5): bandgap estimate 6.8k um2 pushed the under-art total to 18.5k; NA / NB 20u/20u ->
+10u/10u (DC unchanged to 0.1 %): 16980 um2 for 17000.
+
+**17:50 Checks.** Replica corners: vcm 1.10 .. 2.18 V, vref 0.48 .. 0.82 V; at 3.0 V vcm max 1.320 V is 20 mV above the
+output pad's preliminary edge (sf / ff, 125 C). Criterion 2 (`devv.py`): no device above 5.5 V; near-minimum-length
+switches saw the full supply -> all 6 V switches L = 1 um, rerun unchanged. Criterion 3 (`crit3.py`): unpowered slot,
+pad net at 5.5 V through 1 kOhm: 4.6 mA into the dead vdd_5v0 via switch diodes. Monte Carlo: OA sigma 9.9 % absolute,
+leg-to-leg 0.7 %; BG 1.5 %; replica vref sigma 30 mV OA-fed but 5.2 mV ideal-fed (it is the OA current's spread;
+enlarging the replica's BNC / SF / PBNC did not change it, 28.7 .. 29.8 mV).
+
+**18:10 SUMMARY.md** (44e64ff) with the first criteria, the acceptance table, open problems and the rerun commands.
