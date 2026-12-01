@@ -97,6 +97,12 @@ anonymously, read only. The plan, the owner's decisions and the pad constraints 
   resistor corners with them; temperatures -40, 27, 125 C; supplies 3.0, 3.3, 5.0, 5.5 V.
 - **Environment:** tools and PDK are installed in the container (`/foss/pdks/gf180mcuD`, `PDK=gf180mcuD`). In the
   repository root run `source .designinit` before `make`.
+- **First commands in every session** (two gaps of the environment, checked on 2026-12-01):
+  `pip install --break-system-packages docopt-ng` (the PDK's KLayout layout-versus-schematic runner `run_lvs.py`,
+  which `sak-lvs.sh -k` calls, needs the module `docopt`; with `docopt-ng` it starts) and `export USER=root` (the
+  PDK's KLayout PCell library fails to load without `USER`). Present: `sak-drc.sh`, `sak-lvs.sh`, `sak-pex.sh`, `kpex`,
+  `klayout`, `magic`, `netgen`, `xschem`, `ngspice`, `cace`. Missing: `gdsfill` (the template's fill targets) and
+  `iverilog`; neither is needed before the harness stage.
 
 ## What you leave behind
 
