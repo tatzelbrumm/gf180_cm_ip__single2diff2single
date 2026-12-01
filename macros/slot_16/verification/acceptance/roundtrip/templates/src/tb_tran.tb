@@ -1,0 +1,20 @@
+** INCLUDE head_rt.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-12 gmin=1e-12
+.option warn=1
+.control
+save v(pad_out)
+tran 2n 5u
+meas tran v0 find v(pad_out) at=0.99u
+meas tran v1 find v(pad_out) at=4.9u
+let vn = (v(pad_out) - v0)/(v1 - v0)
+meas tran vnmax max vn from=1u to=4.9u
+let Overshoot = vnmax - 1
+let er = abs(vn - 1)
+let tsr = 1u
+meas tran tsr when er=0.01 cross=last from=1u to=4.9u
+let t_settle = tsr - 1.0005u
+echo $&t_settle $&Overshoot > CACE{filename}_CACE{N}.data
+.endc

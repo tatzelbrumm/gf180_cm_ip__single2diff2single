@@ -1,0 +1,19 @@
+** INCLUDE head_rt.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15
+.option warn=1
+.control
+save v(pad_out)
+alter @Vpin[acmag] = 1
+ac dec 50 10 1G
+let A = mag(v(pad_out))
+meas ac a1k find A at=1k
+let adn = 20*log10(A/a1k)
+let f3dB = 1e12
+meas ac f3dB when adn=-3 fall=1
+meas ac Peak_dB max adn
+let Acl_dB = 20*log10(a1k)
+echo $&Acl_dB $&f3dB $&Peak_dB > CACE{filename}_CACE{N}.data
+.endc
