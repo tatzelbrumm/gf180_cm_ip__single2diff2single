@@ -8,6 +8,39 @@ Parametric versions of the ESD transistor blocks of the pad library `gf180mcu_oc
 | `esd_nmos` | `nfet_06v0_dss`, 2 fingers per leg around a shared drain, drain silicide block, guard ring, metal stacks | 8 | `4T` = `comp018green_out_paddrv_4T_NMOS_GROUP` (W 38, L 1.15), `6T` = `comp018green_out_paddrv_6T_NMOS_GROUP` (W 37, L 0.8) |
 | `esd_pmos` | `pfet_06v0_dss` | 12 | `4T` = `comp018green_out_paddrv_4T_PMOS_GROUP` (W 40, L 0.7), `6T` = `comp018green_out_paddrv_6T_PMOS_GROUP` (W 60, L 0.7) |
 
+| `esd_outdrv` | the whole output block of a pad: both groups and their wiring to the pad, **with replica legs** | 8 + 12 | `24T` = `comp018green_out_paddrv_24T`, `16T` = `comp018green_out_paddrv_16T` |
+
+## Replica legs (`esd_outdrv`, added 2026-12-01)
+
+For the class-AB output stage the owner decided on replica fingers inside the block, as in the IHP pad, and
+called this layout-driven: what the layout allows decides, schematics and specifications follow, and **this cell
+may change again**.
+
+A leg is two fingers around a shared drain: 4 NMOS legs and 6 PMOS legs, numbered from the left. In the PDK cell
+every drain reaches the pad through the Via1 array between its Metal1 plate and the Metal2 above it, and each of
+the 20 gates is a net of its own inside the block. A **replica leg** is a leg whose Via1 array is left out, so its
+drain is the Metal1 plate alone, off the pad. With `diode` on, the plate is also joined on Metal1 to the leg's two
+gate strips: the leg is then a diode-connected replica, and its terminal leaves the block through the gate wiring
+that is already there. Nothing else of the leg changes, so it matches its neighbours as drawn.
+
+| Parameter | Meaning |
+| --- | --- |
+| `template` | `24T` (output pad: NMOS legs 2 x 37 um, L 0.8; PMOS legs 2 x 60 um, L 0.7) or `16T` (input pad: 2 x 38 um, L 1.15; 2 x 40 um, L 0.7) |
+| `n_replica`, `p_replica` | which NMOS / PMOS legs are replicas, e.g. `1` or `0,3` |
+| `diode` | join each replica drain to its own gates (default on); off leaves the drain plate open for other wiring |
+
+What follows for the schematic: with one NMOS and one PMOS replica leg in the `24T` block the output stage is 3
+NMOS legs (222 um) and 5 PMOS legs (600 um), and the replicas are 74 um and 120 um, ratios 3 : 1 and 5 : 1. A
+replica is a whole leg; a single finger is not offered, because the two fingers of a leg share the drain.
+Known side effect: the replica's Metal1 drain plate lies under the pad's Metal2, so the replica node sees the pad
+through that capacitance (about 8 x 37 um resp. 6 x 60 um of overlap).
+
+Checks (`verify_outdrv.py`, `verification/outdrv_variants.txt`): without replicas the XOR against the PDK cell is
+empty for both templates. For five replica variants the extracted connectivity is as intended (each replica drain
+off the pad net; with `diode` both gates on the drain's net; every other leg's drain on the pad net and its gates
+on nets of their own), and the XOR touches only Via1 and Metal1. KLayout DRC of all seven variants: clean.
+Not done: placing a variant into the gutted output pad, and layout-versus-schematic.
+
 ## Parameters
 
 | Parameter | Meaning | Range |

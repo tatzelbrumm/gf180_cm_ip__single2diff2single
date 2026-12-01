@@ -297,3 +297,19 @@ Corrected in this file on the same day: the bandgap bullet in section 2 and the 
 task files `docs/launch/COMMON_RULES.md`, `G1_test_decks_TASK.md`, `G2_input_pad_TASK.md`, `G2_output_pad_TASK.md` and
 `G2_slot_TASK.md` carry the principle and the comparison.
 
+## 7.3 Replica fingers: decided, and layout-driven (owner, 2026-12-01)
+
+On the open point of section 4 (class-AB replicas) the owner decided: "Go for a variant of the PCell with one or
+several replica fingers. I think the IHP pad circuits ended up like this, too, by layout driven design: pick what
+works for the layout, backannotate schematics and maybe even specs." and added: "Building the replica fingers is
+layout driven design. PCells may change again."
+
+Done the same day: PCell `esd_outdrv` in `scripts/pcells/` (README section "Replica legs"). A replica is a whole leg
+(two fingers around one drain) whose Via1 array to the pad's Metal2 is left out and whose drain is, by default,
+joined to its own gates on Metal1. Connectivity checked by extraction, DRC clean **[V]**. With one replica leg of
+each kind in the output pad's block: output stage 222 um NMOS and 600 um PMOS, replicas 74 um and 120 um.
+
+Rule for all sessions that follows from this: where layout and schematic disagree on such a choice, the layout
+decides, the schematic is back-annotated, and a specification limit that the layout-driven choice cannot meet is
+reported with the numbers and proposed for change, not silently missed.
+

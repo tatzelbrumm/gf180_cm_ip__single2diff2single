@@ -1,0 +1,10 @@
+outdrv_24T_nx_px_diode: connectivity ok (20 checks); XOR against the PDK cell on layers none ok; Via1 removed 0
+outdrv_16T_nx_px_diode: connectivity ok (20 checks); XOR against the PDK cell on layers none ok; Via1 removed 0
+outdrv_24T_n1_p2_diode: connectivity ok (20 checks); XOR against the PDK cell on layers ['34/0', '35/0'] ok; Via1 removed 1737
+outdrv_24T_n0_3_p0_5_diode: connectivity ok (20 checks); XOR against the PDK cell on layers ['34/0', '35/0'] ok; Via1 removed 3474
+outdrv_24T_n1_p2_open: connectivity ok (20 checks); XOR against the PDK cell on layers ['35/0'] ok; Via1 removed 1737
+outdrv_16T_n2_p3_diode: connectivity ok (20 checks); XOR against the PDK cell on layers ['34/0', '35/0'] ok; Via1 removed 1433
+outdrv_16T_n1_p1_4_open: connectivity ok (20 checks); XOR against the PDK cell on layers ['35/0'] ok; Via1 removed 2073
+all ok -> outdrv_variants.gds
+
+KLayout DRC (PDK deck gf180mcu.drc, variant gf180mcuD, deep) on outdrv_variants.gds: no violation in any variant cell; on the top cell only die coverage rules (DCF.1a 6, M3.4 1, M4.4 1, M5.4 1, MT.3 1, PL.8 1).

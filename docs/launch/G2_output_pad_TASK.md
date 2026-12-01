@@ -18,7 +18,11 @@ testbenches. Pins: `DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b`.
 - **Output stage = the pad's output transistors** of `gf180mcu_ocd_io__bi_24t`: PMOS `pfet_06v0_dss`, 12 fingers of
   60 um, L 0.7 um, in gate groups `pg0`..`pg7`; NMOS `nfet_06v0_dss`, 8 fingers of 37 um, L 0.8 um, gates
   `ng0`..`ng7`. Take them from the PDK pad netlist (`io_out_24`) until the session `g1-pad-devices` publishes its
-  subcircuit and its proposal for the class-AB replicas; the session `g1-devices` reports whether the `_dss`
+  subcircuit. **The class-AB replicas are legs of this block** (owner's decision; PCell `esd_outdrv`,
+  `scripts/pcells/README.md` section "Replica legs"): by default one NMOS leg (2 x 37 um) and one PMOS leg
+  (2 x 60 um), diode-connected, leaving 3 NMOS legs (222 um) and 5 PMOS legs (600 um) as the output stage, replica
+  ratios 3 : 1 and 5 : 1. Design the class-AB control for these ratios; the layout decides the final choice and
+  the schematic is back-annotated from it; the session `g1-devices` reports whether the `_dss`
   models can be trusted in saturation. You may drive all groups together or leave some tied off as pure clamps;
   say which and why.
 - **Disabled, the gates go to the rails** so the transistors act as clamps again, as in the IHP pad.

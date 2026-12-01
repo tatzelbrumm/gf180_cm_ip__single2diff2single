@@ -99,3 +99,75 @@ def generate(family, w_um=None, l_um=None, tmpl="auto", metal3=True, guideline=T
             "nf": info["nf"], "w_total_um": w * info["nf"] / 1000, "template_w_um": info["w"] / 1000, "template_l_um": info["l"] / 1000,
             "origin_gate_corner": (info["gates"][0][0], info["y"][0]), "cuts": cuts, "guideline_broken": broken}
     return g, meta
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The whole output block (NMOS group + PMOS group + their wiring to the pad), with replica legs.
+#
+# A leg is two fingers around a shared drain. In the PDK cell every drain reaches the pad through the Via1 array
+# between its Metal1 plate and the Metal2 above. A replica leg is a leg whose Via1 array is left out: its drain is
+# then the Metal1 plate alone, off the pad. With `diode` the plate is also joined on Metal1 to the leg's own gate
+# strips, which makes the leg a diode-connected replica whose terminal is reachable through the gate wiring that
+# already leaves the block. Everything else of the leg (finger geometry, silicide block, contacts, source side,
+# guard ring) is untouched, so it matches its neighbours as drawn.
+#
+# This is layout-driven and expected to change with the pad layouts: which legs, how many, diode or not.
+
+OUTDRV = {"24T": "comp018green_out_paddrv_24T", "16T": "comp018green_out_paddrv_16T"}
+M1, V1, M1_LABEL = "34/0", "35/0", "34/10"
+BRIDGE_H = 1000      # nm, height of a Metal1 bridge between gate strip and drain plate
+BRIDGE_IN = 500      # nm, how far the bridge reaches into the drain plate
+
+
+def outdrv_legs(geo):
+    """Legs of an output block template: {'N': [(gate_a, gate_b), ...], 'P': [...]}, gates as (x0, y0, x1, y1),
+    left to right. The lower gate row is the NMOS, the upper the PMOS."""
+    rows = {}
+    for g in geo["gates"]:
+        rows.setdefault((g[1], g[3]), []).append(tuple(g))
+    ys = sorted(rows)
+    assert len(ys) == 2, ys
+    out = {}
+    for kind, y in zip("NP", ys):
+        gl = sorted(rows[y]); assert len(gl) % 2 == 0
+        out[kind] = list(zip(gl[0::2], gl[1::2]))
+    return out
+
+
+def generate_outdrv(tmpl="24T", n_replica=(), p_replica=(), diode=True):
+    """Geometry of the output block with the given NMOS and PMOS legs (indices from the left) made replicas."""
+    key = ("esd_outdrv", tmpl)
+    if key not in _cache:
+        _cache[key] = load(os.path.join(HERE, "refdata", OUTDRV[tmpl] + ".json.gz"))
+    geo = _cache[key]; legs = outdrv_legs(geo)
+    cuts = dict(geo["cuts"]); layers = dict(geo["layers"]); texts = dict(geo["texts"])
+    v1 = list(cuts[V1]); m1 = list(layers[M1]); labels = list(texts.get(M1_LABEL, []))
+    info = []
+    for kind, sel in (("N", n_replica), ("P", p_replica)):
+        for k in sorted(set(sel)):
+            if not 0 <= k < len(legs[kind]):
+                raise StretchError(f"{kind} leg {k} does not exist (template {tmpl} has {len(legs[kind])})")
+            a, b = legs[kind][k]
+            x0, x1, y0, y1 = a[2], b[0], a[1], a[3]          # the drain: between the two gates, over the finger width
+            before = len(v1)
+            v1 = [c for c in v1 if not (x0 <= c[0] and c[0] + c[2] <= x1 and y0 - 2000 <= c[1] <= y1 + 2000)]
+            name = f"{kind.lower()}rep{k}"
+            if diode:
+                ym = ((y0 + y1) // 2) // GRID * GRID
+                for (gx0, gx1, toward) in ((a[0], a[2], x0 + BRIDGE_IN), (b[0], b[2], x1 - BRIDGE_IN)):
+                    gc = ((gx0 + gx1) // 2) // GRID * GRID
+                    bx0, bx1 = sorted((gc, toward))
+                    m1.append({"hull": [(bx0, ym - BRIDGE_H // 2), (bx0, ym + BRIDGE_H // 2), (bx1, ym + BRIDGE_H // 2), (bx1, ym - BRIDGE_H // 2)], "holes": []})
+            labels.append((name, (x0 + x1) // 2, ((y0 + y1) // 2) + 3000))
+            info.append({"name": name, "kind": kind, "leg": k, "via1_removed": before - len(v1),
+                         "drain_plate_um": [x0 / 1000, y0 / 1000, x1 / 1000, y1 / 1000], "w_um": 2 * (y1 - y0) / 1000,
+                         "l_um": (a[2] - a[0]) / 1000, "diode": bool(diode)})
+    cuts[V1] = v1; layers[M1] = m1
+    if labels:
+        texts[M1_LABEL] = labels
+    out = dict(geo); out["cuts"] = cuts; out["layers"] = layers; out["texts"] = texts
+    meta = {"family": "esd_outdrv", "template": tmpl, "reference_cell": OUTDRV[tmpl], "replicas": info,
+            "legs": {k: len(v) for k, v in legs.items()},
+            "finger_w_um": {k: (v[0][0][3] - v[0][0][1]) / 1000 for k, v in legs.items()}}
+    return out, meta
+

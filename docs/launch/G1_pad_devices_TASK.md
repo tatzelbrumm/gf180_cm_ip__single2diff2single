@@ -19,11 +19,14 @@ and 16, and the pad library in the PDK: `$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_o
 2. **Layout-versus-schematic of the gutted pads with Magic and netgen** (the harness's tools): read each gutted GDS
    into Magic, extract, compare with the subcircuit of item 1. The PDK's KLayout LVS deck does not handle these
    pads; do not spend time on it.
-3. **The replica question.** The IHP output pad sets its class-AB quiescent current with replica fingers inside
-   the clamp frames. Here all drains of the output transistors are tied to the pad. Propose and prepare the
-   simplest arrangement that works: a separate replica device next to the block, drawn with the same finger
-   geometry (the PCell engine in `scripts/pcells/` can produce the finger), or a finger of the block with its
-   drain cut free. State the matching you expect and what the output pad session should put in its schematic.
+3. **Replica legs (decided by the owner, 2026-12-01): inside the block.** The PCell `esd_outdrv` in
+   `scripts/pcells/` (README section "Replica legs") produces the output block with chosen legs taken off the pad
+   and, by default, diode-connected through their own gates. Place such a variant into the gutted output pad in
+   place of the PDK block (same origin), choose the legs so that the replica terminals come out on gate stubs
+   that are not shared with output fingers (the base cell ties some PMOS gates into groups), relabel those stubs
+   (`nrep`, `prep`), and give the schematic subcircuit of item 1 the same split. This is layout-driven: if another
+   choice of legs, or no diode connection, suits the layout better, change the cell and say so; the output pad
+   session follows the layout.
 4. **Room and layers.** A drawing (PNG) and a table of the free zone of each pad in pad coordinates: usable
    rectangles on COMP / Poly2 / Metal1 / Metal2, where the supply rails on Metal3 can be tapped for `DVDD`, `DVSS`
    (and `VDD`, `VSS`), where the core-side pins must reach the pad edge, and the positions of the 17 stubs.

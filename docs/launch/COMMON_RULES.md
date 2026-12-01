@@ -44,6 +44,10 @@ anonymously, read only. The plan, the owner's decisions and the pad constraints 
   sizes, do not copy them blindly. Starting point for the shared unit cell (IHP `unit_r2`): PMOS pair `pfet_06v0`
   W 20 um, L 1 um, 2 fingers, split tails, 150 kOhm of `ppolyf_u_1k` between the sources. If you must depart from
   it, say so at the top of your summary, because the other pad and the replica bias use the same cell.
+- **Layout decides:** this is layout-driven design. Where a choice that works in the layout differs from the
+  schematic (which fingers are replicas, how devices are split, where a capacitor fits), the layout wins and the
+  schematic is back-annotated. If a specification limit cannot be met with the layout-driven choice, report it
+  with the numbers and propose the changed limit; do not miss it silently.
 - **Pads:** the circuits go into the gutted pads `gf180_cm_io__asig_in` / `_out` (`layout/klayout/custom_pads/`,
   `scripts/pad_gut/README.md`). Free area per pad about 70 x 138 um on Metal1 and Metal2 only; Metal3 to Metal5 are
   the supply rails. The resistor-and-diode block stays where it is. The output transistors of the pad are the
