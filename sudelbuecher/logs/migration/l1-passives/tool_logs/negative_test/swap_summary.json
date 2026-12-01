@@ -1,0 +1,26 @@
+{
+ "gds": "/var/tmp/claude-0/neg/swap/deg_r4.gds",
+ "cell": "deg_r4",
+ "reference": "macros/passives/netlist/source/deg_r4.spice",
+ "magic_drc_total": 0,
+ "magic_drc_rules": {},
+ "magic_drc_style": "drc(fast) drc(full) drc(routing) empty",
+ "magic_loaded": true,
+ "magic_drc_pass": true,
+ "lvs_final": "Netlists do not match.",
+ "lvs_property_errors": false,
+ "lvs_pass": false,
+ "lvs_pins_ok": true,
+ "klayout_drc_rules": {
+  "DCF.1b": 1,
+  "M1.4": 1,
+  "M2.4": 1,
+  "M3.4": 1,
+  "M4.4": 1,
+  "M5.4": 1,
+  "MT.3": 1
+ },
+ "klayout_drc_pass": true,
+ "klayout_lvs_pass": false,
+ "klayout_lvs_result": "ERROR : Netlists don't match"
+}
