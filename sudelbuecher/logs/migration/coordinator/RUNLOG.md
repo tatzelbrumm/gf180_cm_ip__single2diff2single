@@ -99,3 +99,10 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   at discretion). Written into PADFRAME_FILLER_TASK.md Limits (4977c1b: own branches from custom_padframe, no force
   push, no pushes to existing branches; upstream, slot 15 and the hand-off repo stay read only); padframe-fillers told.
   Chat log re-exported.
+- 22:13: padframe-fillers reported (claude/padframe-fillers 8c198c6): wide custom pads feasible, low risk, about
+  80 to 120 harness lines / 2 to 4 h, needs the harness maintainer; a 170 um pad gives about 33000 um2. Addendum
+  asked for: fewest fillers, parameter per pad and side.
+- 22:20: owner delegated the decision. Decided: wide pads, amplifiers whole in the pads, pin lists unchanged, slot
+  split dropped (COMMON_RULES section 2, 4dce405). Staged resume: padframe-fillers (harness patch on a fork branch),
+  g1-pad-devices (wide gutted pads, width as parameter). Next stage when the wide pads pass: l2-input-pad,
+  l2-output-pad, h-harness. Check-in re-enabled every 2 hours.
