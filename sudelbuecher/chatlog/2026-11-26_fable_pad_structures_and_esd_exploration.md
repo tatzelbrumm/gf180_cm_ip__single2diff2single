@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:17; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:32; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -10116,7 +10116,7 @@ echo "== trial: docopt-ng"; pip install --break-system-packages --quiet docopt-n
 Called mcp__claude-code-remote__get_session (4 lines of output).  
 Called mcp__claude-code-remote__get_session (4 lines of output).]*
 
-*[Put the two first commands into the common rules, update the cloud-config task file, record it in the journal, update the chat log, push both branches (in the cloud container).]*
+*[Put the two first commands into the common rules, update the cloud-config task file, record it in the journal, update the chat log, push both branches (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -10170,6 +10170,456 @@ open(p,'w').write(s.replace(a,e+a))
 EOF
 python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1
 cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 36, chat log brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7
+```
+
+</details>
+
+No preparatory update is needed before the design run. I checked what the sessions will hit in this environment, and the two real gaps are closed with two commands per session, which are now in the agents' common rules.
+
+**What I checked in the container**
+
+| Item | State | Consequence |
+| --- | --- | --- |
+| The check scripts the GF180 template's recipes call (`sak-drc.sh`, `sak-lvs.sh`, `sak-pex.sh`), `kpex`, KLayout, Magic, netgen, xschem, ngspice, CACE | present | none |
+| Python module `docopt`, which the PDK's KLayout layout-versus-schematic runner needs | missing | `pip install --break-system-packages docopt-ng` fixes it; I tried it and the runner then starts |
+| Environment variable `USER`, which the PDK's KLayout PCell library needs | unset | `export USER=root` |
+| `gdsfill`, which the template's fill targets call | missing | matters only at the harness stage, if at all |
+
+So the update can run in parallel and make these fixes permanent, but the run does not wait for it. My earlier advice stands: don't paste a changed setup script into the design environment before 4 December without having seen it finish.
+
+**The sleeping session.** I think you mean this one:
+
+- **"gf180mcuD claude-code-config setup.log file review"**, idle since 23 November. It has `tatzelbrumm/claude-cloud-config` on the branch `multi-pdk`, runs in the same gf180mcuD environment as this session, on Sonnet 5.5 at medium effort.
+
+A second idle session also has that repository attached: "SG13G2 environment derivation" (Opus 5.5, a different environment, idle since 28 November).
+
+**To wake the first one:** open it from your session list and send it this:
+
+> Your task is in the file `docs/launch/CLOUD_CONFIG_UPDATE_TASK.md` on the branch `pad_esd_exploration` of https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single. Clone that repository anonymously, read the file completely, and follow it. Keep working on your branch `multi-pdk`.
+
+The task file now includes today's findings (the `docopt-ng` trial, the missing `gdsfill`) and allows for a session that already has its own working branch.
+
+**Wake it or start fresh?** That session carries about 450,000 tokens of earlier context, which every turn re-reads. A fresh session with the same first message is cheaper per turn and starts clean; the old one knows the repository and its `multi-pdk` branch. If `multi-pdk` holds unmerged work the update should build on, wake it; otherwise I would start fresh.
+
+I sent nothing to either session. Journal and chat log are current; the eleven design sessions are still waiting for your go and the effort level.
+
+## Turn 37 — 2026-12-01 15:29
+
+**User:**
+
+re: Wake it or start fresh? That session carries about 450,000 tokens of earlier context, which every turn re-reads.
+Start fresh.
+
+ok looks like I need to get you going even without all the details sorted out — and get away from expensive Fable. 
+Give me repository, branch, and file of the master task file you're giving to the coordinating task (MIGRATION_ASSESSMENT_AND_PLAN.md ?) review the task files whether they carry information built up over time that may have become contradictory or redundant,
+and a list of models and efforts for the list of proposed tasks.
+
+**Assistant:**
+
+*[Update the chat log and print the common rules file as it stands, to review it for contradictions (in the cloud container; 137 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; ( cd $N && git fetch -q origin sudel_buecher && git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1 )
+wc -l docs/launch/*.md | cut -c1-60; echo "===== COMMON_RULES.md"; cat docs/launch/COMMON_RULES.md
+```
+
+</details>
+
+*[Rewrite the common rules as one consistent text, fix the contradictions in the task files, and mark the plan file as history (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; cd /home/user/gf180_cm_ip__single2diff2single; cat > docs/launch/COMMON_RULES.md <<'EOF'
+# Rules common to all sessions of the gf180mcuD migration
+
+Read this file completely, then your own task file in this folder, then `CLAUDE.md` in the repository root. This
+file and your task file are the binding state. Where an older document in the repository disagrees with them,
+including `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` (background and history of the decisions), these two win.
+
+## 1. The project
+
+`tatzelbrumm/gf180_cm_ip__single2diff2single` ports an analog design from IHP sg13cmos5l to GlobalFoundries
+gf180mcuD: a single-ended-to-differential input pad (gain 2) and a differential-to-single-ended output pad (gain
+1/2), built into custom I/O pad cells, with reference and replica bias circuits in the project slot (slot 16 of the
+Chipalooza #3 chip). The IHP original is finished and taped out. Its sources are public; clone them anonymously,
+read only: `https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single` (final design on branch
+`claude/c4-replica-bias`) and `https://github.com/tatzelbrumm/sg13cmos5l_cm_slot7` (the delivered slot).
+
+**A layout is due on 4 December 2026.** Results that are usable today beat results that are perfect on the 5th.
+
+## 2. Decisions of the owner
+
+**What is built**
+
+- **Devices:** the pad circuits use the 6 V transistors `nfet_06v0`, `pfet_06v0`, and the pad's own
+  `nfet_06v0_dss`, `pfet_06v0_dss`. References, replica bias and anything that must match the pads use the same
+  devices. The 5 V and 6 V transistors are one device that breaks down at 6 V at the shortest channel length: no
+  minimum length where a device can see the full supply.
+- **Supply:** the pad ring (`DVDD` / `DVSS` in the pad library) is nominally 5 V and may in practice be run at
+  3.3 V. Design range 3.0 to 5.5 V. State every voltage range per supply (3.3 V and 5.0 V). Logic towards the
+  harness is at 3.3 V levels.
+- **Process features:** no MIM capacitors, no deep n-well, no trim bits. Capacitors are MOS capacitors
+  (`cap_nmos_06v0`, `cap_pmos_06v0` and their `_b` variants). The high-ohmic poly resistor is the 1 kOhm/sq one:
+  `ppolyf_u_1k`, or `ppolyf_u_1k_6p0` where the model set asks for the 6 V variant. Not `ppolyf_u_2k` / `_3k` (the
+  October schematics use `_3k`; replace it).
+- **References:** the Oguey-Aebischer reference is the primary bias generator, the bandgap the fallback; logic in
+  the slot selects.
+- **Pads:** the circuits go into the gutted pads `gf180_cm_io__asig_in` / `_out` (`layout/klayout/custom_pads/`,
+  `scripts/pad_gut/README.md`). Free area per pad about 70 x 138 um on Metal1 and Metal2 only; Metal3 to Metal5 are
+  the supply rails. The resistor-and-diode block stays where it is unless a layout session must move it. The pad's
+  output transistors are the output stage of the output pad and the clamps of the input pad; the class-AB replicas
+  are legs of that block (`scripts/pcells/README.md`, "Replica legs").
+- **Glue and test logic** come from the macro library `macros/glue/` of the session `l1-logic-macros`, built from
+  the harness's own switch and level-shifter cells. Do not design logic cells. Which options and test modes ship
+  is decided by the owner near the end; keep mode inputs easy to reassign or tie off.
+
+**How it is judged**
+
+- **First criteria, in this order:** (1) headroom at 3.0 V; (2) the voltage every device sees at 5.5 V
+  (gate-source, gate-drain, drain-source); (3) what the pad pin does to the circuit when it is driven outside the
+  rails or the ring is unpowered. Report these three before any other result.
+- **The design principle, a main goal of the project:** the references are not trimmed or designed to an absolute
+  value. Their variation over process, temperature and supply is meant to **match** the variation of the pad
+  circuits they bias, so that the pads' overall behaviour holds (gain, bandwidth, usable swing, stability,
+  quiescent current). Therefore: reference and pads use the same devices and the same resistor; corners are always
+  applied jointly to reference and pads; limits apply to the pads' behaviour, never to a reference current by
+  itself. Every block that consumes `iref` reports its key quantities over the joint corners twice: with `iref`
+  varying with its own devices, and with a constant ideal 5 uA. That comparison is the proof of concept.
+- **Specification:** the IHP limits, with voltage ranges re-derived per supply (`docs/SPEC.md` once the session
+  `g1-test-decks` has written it; until then the limits in your task file).
+
+**How the work is done**
+
+- **Migrate, do not reinvent:** keep the IHP topology and block structure wherever the 6 V devices allow; re-derive
+  sizes. Shared unit cell (IHP `unit_r2`), starting point: PMOS pair `pfet_06v0` W 20 um, L 1 um, 2 fingers, split
+  tails, 150 kOhm of `ppolyf_u_1k` between the sources. Both pads and the replica bias use the same cell; if you
+  must depart from it, say so at the top of your summary.
+- **Bottom-up and layout-driven,** as in the IHP run. Schematics are brought to work roughly, then layout starts;
+  it does not wait for full verification. Layout has two stages: specialists build **matching primitives** with
+  good, possibly overdesigned, guard structures; one integration session per block combines them and lets
+  neighbours share guard rings, taps, wells and dummies where potentials agree (the owner calls this stretto).
+  Primitives are parametric generators: they start from provisional sizes and are regenerated when sizes change.
+- **Device tables:** a schematic session pushes `docs/migration/<session>/DEVICES.md` as soon as its sizes are
+  plausible, and again on every change: every device with type, W, L, fingers, current, and which devices must
+  match which. The layout sessions build from these files.
+- **Layout decides:** where a choice that works in the layout differs from the schematic (which legs are replicas,
+  how devices are split, where a capacitor fits), the layout wins and the schematic is back-annotated. If a limit
+  cannot be met with the layout-driven choice, report it with the numbers and propose the changed limit.
+- **Tools:** KLayout is primary (layout by Python, DRC, layout-versus-schematic and extraction for cells of plain
+  devices); Magic and netgen are secondary (cross-checks; any cell that contains the pad library's
+  silicide-blocked transistors or diodes, where the KLayout comparison is known to fail; the harness flow). The
+  commands are in `docs/migration/g1-klayout-flow/FLOW.md` once the session `g1-klayout-flow` has pushed it; until
+  then use the recipes of the template's Makefile (next point).
+- **Conventions:** macros follow the GF180 project template
+  `https://github.com/Belal-Elshinnawey/gf180mcu_chipalooza_analog_project` (clone anonymously, read only): folder
+  layout per macro (`schematic/xschem`, `layout`, `netlist`, `testbenches`, `verification`, `final`), file names, and
+  the Makefile targets `klayout-drc`, `klayout-lvs`, `klayout-pex`, `magic-drc`, `magic-lvs`, `magic-pex`.
+
+## 3. Working rules
+
+- **Branches:** start from `migration`. Push only to the branch named in your task file and to your notes folder
+  on `sudel_buecher` (section 4). Never push to `main`, to `migration` (only the coordinator does), to another
+  session's branch, or to any other repository. Never force-push, never rebase a pushed branch. To pick up what
+  others have delivered, merge `migration` into your branch.
+- **Makefiles** may be edited and created. When you take one from the template or from another macro, commit the
+  unchanged copy first and your changes in a second commit that says what changed.
+- **Evidence:** every number in your summary names the command and the output file it comes from. Mark statements
+  verified, inferred or unverified. Exit codes are not evidence; read the outputs. Never loosen a limit to make a
+  check pass: report the failure.
+- **Messages stand on their own:** name files with repository and branch once per message; no working labels the
+  reader cannot resolve.
+- **When blocked or unsure:** make the assumption that keeps you moving, write it at the top of your summary, and
+  carry on. Do not wait for an answer; nobody may be watching.
+- **Simulation:** models `sm141064.ngspice` of the installed PDK. The mismatch model ignores the multiplier `m`:
+  use fingers `nf`. Model bins end at W 100 um per device. Corners: typical, ff, ss, sf, fs, with the resistor
+  corners; temperatures -40, 27, 125 C; supplies 3.0, 3.3, 5.0, 5.5 V.
+- **Environment:** tools and PDK are installed (`/foss/pdks/gf180mcuD`, `PDK=gf180mcuD`); in the repository root
+  run `source .designinit` before `make`. **First commands in every session:**
+  `pip install --break-system-packages docopt-ng` (the PDK's KLayout layout-versus-schematic runner needs the
+  module `docopt`) and `export USER=root` (the PDK's KLayout PCell library needs `USER`). Not installed: `gdsfill`,
+  `iverilog`.
+
+## 4. What you leave behind
+
+1. On your branch: the design files, and `docs/migration/<your session name>/SUMMARY.md`: assumptions made; a
+   pass / fail table against the acceptance checks of your task file (command, output file, result); the three
+   first criteria; open problems; the exact commands to rerun everything.
+2. On `sudel_buecher`, only inside `sudelbuecher/logs/migration/<your session name>/`: `RUNLOG.md` (dated entries:
+   what you did, what failed, what you changed) and the tool outputs you cite. Use a second worktree for that
+   branch (`git worktree add ../sudel sudel_buecher`); never switch the main checkout to it. Before pushing: fetch,
+   merge (no rebase), push; retry on rejection.
+3. Your chat log: `sudelbuecher/chatlog/<date>_<model>_migration_<your session name>.md` on `sudel_buecher`, made
+   with `sudelbuecher/chatlog/export_chatlog.py` from your transcript (`~/.claude/projects/*/*.jsonl`), plus one
+   line for it in `sudelbuecher/chatlog/README.md`. Export it when you finish and whenever you have pushed a
+   milestone.
+4. Push early and often: after every milestone that passes a check. Work that is not pushed does not exist.
+
+End every commit message with the attribution lines your session's instructions give you.
+EOF
+python3 -I - <<'EOF'
+def sub(p, pairs):
+    s=open(p).read()
+    for a,b in pairs:
+        assert s.count(a)==1, (p,a[:70]); s=s.replace(a,b)
+    open(p,'w').write(s)
+sub('docs/launch/G1_klayout_flow_TASK.md',[
+("**Known from earlier work** (`docs/PAD_STRUCTURES.md` section 14 on this branch; tools under\n`sudelbuecher/logs/pad_esd_exploration/tools/` on `sudel_buecher`): the PDK's KLayout DRC deck runs as is; the LVS\ndeck must be called directly, because `run_lvs.py` needs the missing module `docopt`; xschem netlists go through\n`libs.tech/klayout/tech/lvs/gf180_xschem_klayout_spice_convert.py`; the PDK's KLayout PCell library\n(`gf180mcu_klayoutapi`, 31 device PCells) loads only with the environment variable `USER` set; `kpex --pdk gf180mcuD\n--2.5D` runs. The LVS deck fails on the pad library's cells; that is not your problem, plain devices are.",
+ "**Known from earlier work** (`docs/PAD_STRUCTURES.md` section 14): the PDK's KLayout DRC deck runs as is; the\nlayout-versus-schematic runner works once `docopt-ng` is installed (common rules, first commands); the PDK's\nKLayout PCell library (`gf180mcu_klayoutapi`, 31 device PCells) loads once `USER` is set; `kpex --pdk gf180mcuD\n--2.5D` runs. The comparison fails on the pad library's cells; that is not your problem, plain devices are."),
+])
+sub('docs/launch/L1_primitives_TASK.md',[
+("- Primitives for the pads use Metal1 and Metal2 only (the supply rails occupy Metal3 to Metal5 over the pad) and\n  must fit the free zone of the gutted pads, about 70 um wide; see `scripts/pad_gut/README.md` and, when published,\n  the room map of the session `g1-pad-devices`. Slot primitives may use Metal3.",
+ "- Every primitive uses Metal1 and Metal2 only and fits a width of about 70 um, so that the same primitive serves\n  in a pad (where Metal3 to Metal5 are the supply rails) and in the slot; see `scripts/pad_gut/README.md` and, when\n  published, the room map of the session `g1-pad-devices`."),
+])
+sub('docs/launch/G2_input_pad_TASK.md',[
+("In this repository: `macros/ClassABBias/` and `macros/PadEnable/` (October ports in 3.3 V devices, to be redone in 6 V\ndevices), `macros/gf180mcu_IOPadSingle2Diff/` (front end only).",
+ "In this repository: `macros/ClassABBias/` (October port of the bias trees in 3.3 V devices, to be redone in 6 V\ndevices), `macros/gf180mcu_IOPadSingle2Diff/` (front end only). Switches and enable logic: from the macro library\n`macros/glue/` (common rules); until it exists, use ideal switches and note where each sits."),
+])
+sub('docs/launch/G2_output_pad_TASK.md',[
+("- This repository: `macros/ClassABDriver/`, `macros/ClassABBias/`, `macros/PadEnable/`,\n  `macros/gf180mcu_IOPadDiff2Single/`",
+ "- This repository: `macros/ClassABDriver/`, `macros/ClassABBias/`, `macros/gf180mcu_IOPadDiff2Single/`"),
+("- The same unit cell and bias tree as the input pad (common rules).",
+ "- The same unit cell and bias tree as the input pad (common rules). Switches and enable logic: from the macro\n  library `macros/glue/`; until it exists, use ideal switches and note where each sits."),
+])
+p='docs/launch/G2_slot_TASK.md'; s=open(p).read()
+pairs=[
+("  corners +-1.7 %, resistor spread -19 / +36 %), `macros/OgueyAebischerBias/` (fails its supply rejection limit),\n  `macros/PadEnable/`.",
+ "  corners +-1.7 %, resistor spread -19 / +36 %), `macros/OgueyAebischerBias/` (03v3 and 06v0 variants; it missed\n  the limits that were set on the reference alone, which no longer decide: common rules, design principle)."),
+("1b. **Bandgap current reference, the fallback,**","2. **Bandgap current reference, the fallback,**"),
+("2. **Current distribution with reference selection**: glue logic","3. **Current distribution with reference selection**: logic from `macros/glue/`"),
+("3. **Replica bias**:","4. **Replica bias**:"),
+("4. **Enable and mode control** (which options and test modes ship is decided by the owner at short notice near\n   the end, so keep the mode decoding in one small block whose inputs can be reassigned or tied off late):",
+ "5. **Enable and mode control**, composed from the macros of `macros/glue/` (do not design logic cells; until the\n   library exists, use ideal switches and behavioural gates). Which options and test modes ship is decided by the\n   owner at short notice near the end, so keep the mode decoding in one small block whose inputs can be\n   reassigned or tied off late:"),
+("5. **Order under time pressure:** Oguey-Aebischer reference, distribution with selection, replica bias and\n   control first; the bandgap next.",
+ "6. **Order under time pressure:** Oguey-Aebischer reference, distribution with selection, replica bias and\n   control first; the bandgap next."),
+]
+for a,b in pairs:
+    assert s.count(a)==1,(a[:60]); s=s.replace(a,b)
+s=s.replace("  `macros/en_ctrl_3v3/`, `macros/hv_logic/`, `macros/oa_core_pd/`,","  `macros/en_ctrl_3v3/` (for the function, not the cells), `macros/oa_core_pd/`,")
+open(p,'w').write(s)
+p='docs/MIGRATION_ASSESSMENT_AND_PLAN.md'; s=open(p).read()
+a="Question asked:"; assert s.count(a)==1
+s=s.replace(a,"> **How to read this file (added 2026-12-01, evening).** It grew during one day of decisions and keeps its history.\n> The binding state for the sessions is in `docs/launch/`: `COORDINATOR_TASK.md`, `COMMON_RULES.md` and the task\n> files. In this file, sections 5 (stages), 6 (decisions asked) and 8 (first compressed schedule) are superseded\n> by sections 7 and 9; the model choice in section 8 is superseded by `docs/launch/COORDINATOR_TASK.md`.\n\nQuestion asked:")
+open(p,'w').write(s)
+EOF
+grep -n 'PadEnable\|hv_logic\|section 7.2\|sections 4, 6\|klayout_lvs_pad' docs/launch/*.md | cut -c1-140 || true; echo "(remaining mentions above, if any)"
+```
+
+</details>
+
+*[Write the coordinator's master task file with the session table and the harness task file, commit the reviewed task files and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; cd /home/user/gf180_cm_ip__single2diff2single; cat > docs/launch/H_harness_TASK.md <<'EOF'
+# Task H: harness views, slot layout, test build, hand-off package
+
+Session name `h-harness`. Branch `claude/h-harness`. Read `docs/launch/COMMON_RULES.md` first.
+
+**Goal:** what the harness reads for slot 16, built from the block layouts on `migration`, tried in a scratch copy
+of the harness, and laid out as a package the owner can hand off.
+
+**Inputs:** the pad and slot layouts and netlists on `migration`; the pad views of the session `g1-pad-devices`;
+the hand-off repository as it is (`https://github.com/tatzelbrumm/gf180_cm_slot16`, read only: its `README.md` says
+exactly which files the harness looks for and where); the harness fork
+`https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza` (read only), branch `custom_padframe`, with
+`custom_pads/README.md` and `handoff/MINESWEEPING_NOTES.md`; the GF180 project template's targets `top-schem` and
+`top-layout SLOT=16`, which sync a top cell to the slot wrapper's pins.
+
+**Deliver** in this repository under `handoff/gf180_cm_slot16/`, mirroring the hand-off repository's layout:
+
+1. `final/gds/slot_16.gds`, top cell `slot_16`, the slot wrapper's size and its 63 pins, containing the slot
+   circuits.
+2. `pads/<pad>/<pad>.gds.gz`, `.lef`, `.spice` for `gf180_cm_io__asig_in` and `gf180_cm_io__asig_out`, and `pads/pads.txt`.
+3. A test build in a scratch clone of the harness fork with these files: the quick steps (configuration,
+   pad frame, wrappers, project GDS, the pad-frame checks), not the hours-long full-chip DRC unless the
+   coordinator asks. Report by reading the logs, step by step.
+4. `README.md` of the package: provenance of every file (source path, commit, sha256), what is verified and what is
+   not, and the operating limits for the harness owner (`docs/OPERATING_LIMITS.md`, rewritten from the migrated
+   design's results).
+
+**Left to the very end, on the owner's word:** which options and test modes ship, and with them the tie-offs of
+unused inputs. Prepare them as a small, separate step.
+
+**Never push to the harness fork or to the hand-off repository.** The owner pushes, or tells the coordinator to
+ask him.
+
+**If the fallback is called** (coordinator's decision): the pads are the placeholders in
+`layout/klayout/custom_pads/placeholders_from_gf180_cm_slot16/`, with their digital control inputs tied off, and
+the slot carries the references, bias trees and replica bias on the analog buses.
+EOF
+cat > docs/launch/COORDINATOR_TASK.md <<'EOF'
+# Coordinator task: the gf180mcuD migration of single2diff2single, layout due 4 December 2026
+
+You coordinate a group of cloud sessions that migrate an analog design from IHP sg13cmos5l to gf180mcuD. You do
+not design circuits or layouts yourself. This file is your whole assignment; it was written on 2026-12-01 by the
+session that explored the pads and made the plan, which is not part of the run.
+
+## 1. Read first
+
+1. `docs/launch/COMMON_RULES.md`: the project, the owner's decisions, the working rules. Binding for you too.
+2. Every task file in `docs/launch/` (twelve files besides this one and the common rules; the one for
+   `tatzelbrumm/claude-cloud-config` is not yours).
+3. Background, only as needed: `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` (its section 9 is current, earlier sections
+   are history), `docs/PAD_STRUCTURES.md` section 16, `scripts/pad_gut/README.md`, `scripts/pcells/README.md`.
+
+## 2. The sessions
+
+All sessions work on `tatzelbrumm/gf180_cm_ip__single2diff2single`, start from the branch `migration`, and push to
+their own branch. Models and efforts below are the owner's instruction for this run; no session runs on a Fable
+model.
+
+| Session | Task file | Branch | Model | Effort | Start |
+| --- | --- | --- | --- | --- | --- |
+| `g1-klayout-flow` | `G1_klayout_flow_TASK.md` | `claude/g1-klayout-flow` | Opus 5.5 | high | at once |
+| `g1-pad-devices` | `G1_pad_devices_TASK.md` | `claude/g1-pad-devices` | Opus 5.5 | high | at once |
+| `g1-test-decks` | `G1_test_decks_TASK.md` | `claude/g1-test-decks` | Opus 5.5 | medium | at once |
+| `g1-devices` | `G1_devices_TASK.md` | `claude/g1-devices` | Sonnet 5.5 | high | at once |
+| `g2-input-pad` | `G2_input_pad_TASK.md` | `claude/g2-input-pad` | Opus 5.5 | high | at once |
+| `g2-output-pad` | `G2_output_pad_TASK.md` | `claude/g2-output-pad` | Opus 5.5 | high | at once |
+| `g2-slot` | `G2_slot_TASK.md` | `claude/g2-slot` | Opus 5.5 | high | at once |
+| `l1-pmos-arrays` | `L1_primitives_TASK.md` | `claude/l1-pmos-arrays` | Opus 5.5 | high | at once |
+| `l1-nmos-arrays` | `L1_primitives_TASK.md` | `claude/l1-nmos-arrays` | Opus 5.5 | high | at once |
+| `l1-passives` | `L1_primitives_TASK.md` | `claude/l1-passives` | Sonnet 5.5 | high | at once |
+| `l1-logic-macros` | `L1_logic_macros_TASK.md` | `claude/l1-logic-macros` | Sonnet 5.5 | high | at once |
+| `l2-input-pad` | `L2_integration_TASK.md` | `claude/l2-input-pad` | Opus 5.5 | high | when the input pad's device table and its primitives are on `migration` |
+| `l2-output-pad` | `L2_integration_TASK.md` | `claude/l2-output-pad` | Opus 5.5 | high | likewise for the output pad |
+| `l2-slot` | `L2_integration_TASK.md` | `claude/l2-slot` | Opus 5.5 | high | likewise for the slot |
+| `h-harness` | `H_harness_TASK.md` | `claude/h-harness` | Sonnet 5.5 | medium | when the first block layout is on `migration`, at the latest on 3 December |
+
+**Starting a session:** with the session-creation tool of your environment (`create_session`): source repository
+`https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single`, source revision `migration`, outcome branch as in
+the table, model and effort as in the table, a title that begins with the session name, and this prompt:
+
+> You are the session `<session name>` of the gf180mcuD migration. Read `docs/launch/COMMON_RULES.md` and then
+> `docs/launch/<task file>` on the branch `migration` of this repository, completely, and follow them. Create your
+> branch `<branch>` from `migration` and push only there and to your notes folder on `sudel_buecher`.
+
+If you have no such tool, say so to the owner at once and give him the table and the prompt; he then starts the
+sessions by hand.
+
+**If the account's usage limit makes sessions stall** (the limit is of the five-hour kind and all sessions draw on
+it together): keep these running first, in this order: `g1-klayout-flow`, `g1-pad-devices`, `g2-input-pad`,
+`g2-output-pad`, `g2-slot`, `l1-pmos-arrays`, `l1-nmos-arrays`, `l1-logic-macros`, `l1-passives`, `g1-test-decks`,
+`g1-devices`. Tell the owner when it happens.
+
+## 3. What you do while they run
+
+- **Watch** (list of your sessions, their state and last events). A session that waits for a question gets your
+  answer from the common rules, or the assumption that keeps it moving. A session that drifts from its task file
+  is told so once, plainly.
+- **Accept by rerunning.** When a session pushes a milestone, fetch its branch and rerun the acceptance commands of
+  its task file yourself. Record command, output file and result in `docs/migration/coordinator/ACCEPTANCE.md`.
+  Summaries and exit codes are not evidence.
+- **Merge** what passes into `migration` (a merge commit, never a rebase, never a force-push) and push. Only you
+  push to `migration`. Then tell the sessions that depend on it what is now there; they merge `migration` into
+  their branches.
+- **Keep the shared things single:** `docs/launch/` is edited only by you; `scripts/primitives/` belongs to
+  `g1-klayout-flow` until it is on `migration`, after that changes come through you; `macros/glue/` belongs to
+  `l1-logic-macros`. If two sessions need different things from the shared unit cell, decide, and write the
+  decision into `docs/launch/COMMON_RULES.md`.
+- **Carry device tables across:** when a schematic session changes `DEVICES.md`, the primitive sessions that build
+  those devices are told at once.
+- **Back-annotation:** when a layout session reports a forced change, the schematic session gets it and reruns its
+  checks.
+
+## 4. Timetable and decision points
+
+| When (UTC) | What must exist | If not |
+| --- | --- | --- |
+| 2 December, 06:00 | the KLayout flow decision; pad subcircuits and room map; first device tables of all three schematic sessions; one clean primitive from each array session; one switch and one level shifter in the macro library | find out why, give the blocked session the assumption it needs, and tell the owner |
+| 2 December, 18:00 | schematics pass their typical-corner checks; primitives regenerated from the device tables; the three integration sessions running | start the integration of whichever block is ready; do not wait for the others |
+| 3 December, 12:00 | per pad: an integrated layout that passes DRC, with layout-versus-schematic in reach | **decide per pad:** if a pad will not be clean by 4 December, that pad ships gutted with its gates tied off (a protected pad without amplifier) |
+| 3 December, 18:00 | slot layout assembled; harness session running with real files | if neither pad circuit is ready: the fallback of `H_harness_TASK.md` (placeholder pads, bias test structures in the slot) |
+| 4 December, 12:00 | hand-off package in `handoff/gf180_cm_slot16/`, test build read | report what is delivered and what is not verified |
+
+Full corners, mismatch after layout, the Oguey-Aebischer / bandgap comparison in full, and documentation continue
+after 4 December; do not let them delay the layout.
+
+## 5. What is reserved for the owner
+
+- Any push outside this repository (`tatzelbrumm/gf180mcu_ocd_chipalooza`, `tatzelbrumm/gf180_cm_slot16`): ask him
+  first, every time.
+- Which options and test modes ship, and the tie-offs that follow: he decides near the end, at short notice.
+- Changes of a specification limit: sessions propose with numbers, you collect them in
+  `docs/migration/coordinator/LIMIT_CHANGES.md`, he decides; work continues on the proposed value meanwhile.
+- Calling the fallbacks of section 4 is yours, but tell him at once, with the reason.
+
+## 6. How you report
+
+To the owner, in messages that stand on their own (name repository, branch and file once per message; no working
+labels): when all sessions are started; at each decision point of section 4, one short table "exists / missing";
+at every fallback decision; at the end. He is often away from the screen and reads late: write so that a message
+read alone, hours later, is enough.
+
+## 7. What you leave behind
+
+As the common rules, section 4, with the session name `coordinator`: `docs/migration/coordinator/` on `migration`
+(`ACCEPTANCE.md`, `LIMIT_CHANGES.md`, `STATUS.md` updated at each decision point), your `RUNLOG.md` and chat log on
+`sudel_buecher`.
+EOF
+git add docs; git commit -q -m "docs/launch : coordinator task file with the session table (models, efforts), harness task file; common rules rewritten as one consistent text; contradictions in the task files removed; plan marked as history
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git ls-remote origin refs/heads/pad_esd_exploration | cut -c1-7; ls docs/launch | tr '\n' ' '; wc -l docs/launch/*.md | tail -1
+```
+
+</details>
+
+*[Correct a count in the coordinator file, create the branch migration from the report branch, add the journal entry, update the chat log, push (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; cd /home/user/gf180_cm_ip__single2diff2single; python3 -I - <<'EOF'
+p='docs/launch/COORDINATOR_TASK.md'; s=open(p).read()
+a="2. Every task file in `docs/launch/` (twelve files besides this one and the common rules; the one for\n   `tatzelbrumm/claude-cloud-config` is not yours)."
+assert s.count(a)==1
+s=s.replace(a,"2. The eleven task files in `docs/launch/` that the table of section 2 names. (`CLOUD_CONFIG_UPDATE_TASK.md` is for a\n   separate session on another repository and is not yours.)")
+open(p,'w').write(s)
+EOF
+grep -c '_TASK.md` |' docs/launch/COORDINATOR_TASK.md; grep -o '`[A-Z0-9_a-z]*_TASK.md`' docs/launch/COORDINATOR_TASK.md | sort -u | tr '\n' ' '; echo
+git add docs; git commit -q -m "docs/launch/COORDINATOR_TASK.md : count of task files corrected
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1
+git push -q origin pad_esd_exploration:refs/heads/migration 2>&1 | tail -1; git ls-remote origin refs/heads/migration refs/heads/pad_esd_exploration | cut -c1-8,41-
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; cd $N; git fetch -q origin sudel_buecher; git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher
+python3 -I - <<'EOF'
+p='logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md'; s=open(p).read()
+a="## Not checked (summary)"; assert s.count(a)==1
+e='''## 37. Task files reviewed; coordinator task file; branch `migration` created (2026-12-01)
+
+- Christoph: start the cloud-configuration update in a fresh session; get the run going away from the Fable model;
+  he asked for the master task file's location, a review of the task files for contradictions and redundancy, and
+  a list of models and efforts per task.
+- Review, on `pad_esd_exploration` (commit `e5416ff` and the one after it):
+  - `docs/launch/COMMON_RULES.md` rewritten as one text in four sections. Removed: the pointer to plan sections as
+    binding, the history notes, the instruction to call the KLayout deck through my earlier scripts (the template's
+    recipes and `docopt-ng` replace it).
+  - Contradictions removed: the three schematic task files still named `macros/PadEnable/` and IHP `hv_logic` as
+    starting points for logic, against the later rule that logic comes from the macro library; the slot task file
+    numbered its items 1, 1b, 2 and said "glue logic" without naming the library; the primitives task file allowed
+    Metal3 for "slot primitives" although primitives are now cut by device kind and shared; the flow task file
+    still said the runner cannot start without `docopt`.
+  - `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` got a note at the top: history; sections 5, 6 and 8 superseded.
+- New: `docs/launch/COORDINATOR_TASK.md` (sessions with task file, branch, model, effort and start condition; how
+  to start them; acceptance by rerunning; merging; decision points with fallbacks; what is reserved for the owner)
+  and `docs/launch/H_harness_TASK.md`.
+- Created the branch `migration` on the remote from the tip of `pad_esd_exploration` (my reading of his answer
+  "work in gf180_cm_ip__single2diff2single branches for development"). No session started.
+
+'''
+open(p,'w').write(s.replace(a,e+a))
+EOF
+python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1
+cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 37, chat log brought up to date
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7

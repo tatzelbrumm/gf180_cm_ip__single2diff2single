@@ -611,6 +611,27 @@ subsequent ones". Standing instruction for this work: every subagent's log is ex
   medium effort) and "SG13G2 environment derivation" (idle since 2026-11-28, Opus 5.5, another environment, two
   repositories). Reported both; sent nothing to either.
 
+## 37. Task files reviewed; coordinator task file; branch `migration` created (2026-12-01)
+
+- Christoph: start the cloud-configuration update in a fresh session; get the run going away from the Fable model;
+  he asked for the master task file's location, a review of the task files for contradictions and redundancy, and
+  a list of models and efforts per task.
+- Review, on `pad_esd_exploration` (commit `e5416ff` and the one after it):
+  - `docs/launch/COMMON_RULES.md` rewritten as one text in four sections. Removed: the pointer to plan sections as
+    binding, the history notes, the instruction to call the KLayout deck through my earlier scripts (the template's
+    recipes and `docopt-ng` replace it).
+  - Contradictions removed: the three schematic task files still named `macros/PadEnable/` and IHP `hv_logic` as
+    starting points for logic, against the later rule that logic comes from the macro library; the slot task file
+    numbered its items 1, 1b, 2 and said "glue logic" without naming the library; the primitives task file allowed
+    Metal3 for "slot primitives" although primitives are now cut by device kind and shared; the flow task file
+    still said the runner cannot start without `docopt`.
+  - `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` got a note at the top: history; sections 5, 6 and 8 superseded.
+- New: `docs/launch/COORDINATOR_TASK.md` (sessions with task file, branch, model, effort and start condition; how
+  to start them; acceptance by rerunning; merging; decision points with fallbacks; what is reserved for the owner)
+  and `docs/launch/H_harness_TASK.md`.
+- Created the branch `migration` on the remote from the tip of `pad_esd_exploration` (my reading of his answer
+  "work in gf180_cm_ip__single2diff2single branches for development"). No session started.
+
 ## Not checked (summary)
 
 No extraction or LVS of a pad cell. No ESD or clamp simulation. No layout dimensions of `comp018green_esd_cdm`, the
