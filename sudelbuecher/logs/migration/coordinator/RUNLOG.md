@@ -119,3 +119,9 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   supply, DRC coverage only) (017469b). make_wide_pad.py GDS-property bug passed to padframe-fillers.
 - 22:42: stage 2 resumed: l2-output-pad, l2-input-pad (whole amplifiers in the wide pads), h-harness (test build on
   wide-custom-pads-cm). Others stay paused.
+- 22:36 to 22:55: l2-output-pad: whole amplifier fits the wide pad (about 15100 um2 of cells); its own M1/M2 redraw of
+  level_shift_5v accepted with conditions (same circuit, fail-safe rerun). padframe-fillers final (452c678): two
+  counts, overlap and ring-break refusals, byte-identical default, buses continuous (geometric), no ring break near
+  slot 15. Pushed to the owner's fork as new branches: wide-custom-pads-v2 @ 2b601e1 (on upstream fd1c3ba, for Tim),
+  wide-custom-pads-cm-v2 @ 26311f4 (on custom_padframe c66d733, slot 16 at 4,4), wide-custom-pads-asym-v1 @ 56c89a4
+  (history). Asked for one fix commit: make_wide_pad.py must keep the pad's GDS (instance it).
