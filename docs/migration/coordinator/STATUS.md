@@ -105,3 +105,12 @@ are built first):
   whole amplifier becomes a block `s2d_core` (about 10000 to 11000 um2) in the slot outside the art box.
 Fallback if the owner rejects moving circuits out of the pads: at 3 December 12:00 UTC a pad that has no clean
 layout ships gutted with its gates tied off (`COORDINATOR_TASK.md` section 4).
+
+## 2026-12-01 18:08 UTC: slot floorplan split
+
+`g2-slot`, from the drawn cells on `migration`: the slot's bare cells fill about 16000 of the 17004 um2 under
+`papst_text` (94 % before routing). Accepted (common rules: "where they fit", the bandgap first): under the art the
+Oguey-Aebischer core with its distribution legs, the replica tree / OTA / vref follower and the replica switches
+(about 9900 um2 of cells, 58 % fill); outside the box on low metals the whole bandgap (about 6150 um2) with `rvcm`
+and the bypass capacitors (proposed x 0 to 70 um, left of `aloisius_art`), the control row and the long start-up
+device cell. `l2-slot` makes the whole-slot floorplan, reserving room for the possible slot-side pad blocks.
