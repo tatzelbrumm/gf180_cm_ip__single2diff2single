@@ -1,0 +1,81 @@
+
+Circuit 1 cell ppolyf_u_1k_6p0 and Circuit 2 cell ppolyf_u_1k_6p0 are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
+
+Class deg_r4 (0):  Merged 3 parallel devices.
+Class deg_r4 (0):  Merged 12 series devices.
+Class deg_r4 (1):  Merged 3 parallel devices.
+Class deg_r4 (1):  Merged 12 series devices.
+Subcircuit summary:
+Circuit 1: deg_r4                          |Circuit 2: deg_r4                          
+-------------------------------------------|-------------------------------------------
+ppolyf_u_1k_6p0 (20->5)                    |ppolyf_u_1k_6p0 (20->5)                    
+Number of devices: 5                       |Number of devices: 5                       
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists do not match.
+   Networks match locally but not globally.
+   Probably connections are swapped.
+   Check the end of logfile /var/tmp/claude-0/neg/swap/chk/netgen_lvs.out for implicated nodes.
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: deg_r4                          |Circuit 2: deg_r4                          
+
+---------------------------------------------------------------------------------------
+Net: vss                                   |Net: vss                                   
+  ppolyf_u_1k_6p0/3 = 5                    |  ppolyf_u_1k_6p0/3 = 5                    
+  ppolyf_u_1k_6p0/(1|2) = 2                |  ppolyf_u_1k_6p0/(1|2) = 2                
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: b0                                    |Net: b0                                    
+  ppolyf_u_1k_6p0/(1|2) = 1                |  ppolyf_u_1k_6p0/(1|2) = 1                
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: a1                                    |Net: a1                                    
+  ppolyf_u_1k_6p0/(1|2) = 1                |  ppolyf_u_1k_6p0/(1|2) = 1                
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: a0                                    |Net: a0                                    
+  ppolyf_u_1k_6p0/(1|2) = 1                |  ppolyf_u_1k_6p0/(1|2) = 1                
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: b1                                    |Net: b1                                    
+  ppolyf_u_1k_6p0/(1|2) = 1                |  ppolyf_u_1k_6p0/(1|2) = 1                
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+
+Subcircuit pins:
+Circuit 1: deg_r4                          |Circuit 2: deg_r4                          
+-------------------------------------------|-------------------------------------------
+vss                                        |vss                                        
+b0                                         |b0                                         
+a1                                         |a1                                         
+b3                                         |b3                                         
+a0                                         |a0                                         
+b1                                         |b1                                         
+a3                                         |a3                                         
+b2                                         |b2                                         
+a2                                         |a2                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes deg_r4 and deg_r4 are equivalent.
+
+Final result: Netlists do not match.
+Port matching may fail to disambiguate symmetries.

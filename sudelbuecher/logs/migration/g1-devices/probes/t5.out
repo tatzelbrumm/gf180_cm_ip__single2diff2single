@@ -1,0 +1,12 @@
+x1.c_moscap_int1                             0
+x1.c_moscap_int2                             0
+v.x1.vcurrmeasc_moscap#branch                0
+v1#branch                                    0
+No. of Data Rows : 1008
+cm1                 =  2.65308e-14
+ca1                 =  2.65320e-14
+cm2                 =  1.82495e-13
+ca2                 =  1.82493e-13
+cm3                 =  2.11428e-13
+ca3                 =  2.11427e-13
+Note: Simulation executed from .control section 

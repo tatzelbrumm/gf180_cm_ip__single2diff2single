@@ -1,0 +1,42 @@
+# RUNLOG g2-input-pad
+
+Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`. Notes: this folder on `sudel_buecher`.
+
+## 2026-12-01
+
+- Branch `claude/g2-input-pad` created from `migration` (`b2d1429`). `docopt-ng` installed, `USER=root`.
+- IHP sources read (`sg13cmos5l_cm_ip__single2diff2single`, branch `claude/c4-replica-bias`): `s2d_mpdda.spice`,
+  `s2d_pd.spice`, top, `units.spice` (unit_r2), `bias_tree_noab_pd`.
+- Device characterisation (`scripts/sim/char_devices.py`, output `char_devices.txt` here): pfet_06v0 W20/L1 nf2 at
+  5 uA |Vgs| 0.99 V typ, 1.20 V ss -40 C; nfet_06v0 6/6 at 5 uA Vgs 1.01 V. pfet_06v0 W5/L6 at 5 uA vdsat 0.6 V:
+  about a quarter of sg13_hv_pmos' current factor, so PMOS widths x4.
+- First port, IHP sizes with PMOS x4: works. Loop gain measured 36 dB was a bench error (1 MH loop-break inductor,
+  6 MOhm at 1 Hz); with 1 TH: 69 dB.
+- Fold sinks at Vds 0.32 V (vdsat 0.28) -> near triode, gm/gds 20. BNC W1/L8 -> W1/L15, BPC W2/L4 -> W2/L6:
+  sinks at 0.49 V, gm/gds 155; CM error 18-27 mV -> 1-6 mV; gain 1.995 -> 1.998.
+- Area: first sizes about 5100 um2 of gate/resistor area against a 7500 um2 pad zone. Output branch 10 -> 5 uA
+  (sinks 30 -> 25 uA, loads W48 -> W24, cascodes W20 -> W10): loop gain 69.6 -> 69.8 dB, MC offset sigma 7.4 -> 6.4 mV.
+  Tails: W20/L6 nf2 sigma 6.4 mV, W20/L4 nf2 6.9 mV (window at 3.0 V wider), W16/L4 7.1, W10/L4 8.8, W10/L3 8.8.
+  Chosen W20/L4 nf2.
+- Corners (3.0, 3.3, 5.5 V; 5 corners; 3 temperatures): DC loop gain >= 60.8 dB, PM >= 88.9 deg (DM) /
+  75.5 deg (CM) at 0.5 pF, 63.0 deg CM with no external load (`loopsweep.py`, output `loopsweep_v1.txt`).
+- 3.0 V window limited by output floor (~0.75 V) and unit-gate ceiling (~1.45 V at ss -40 C): best vcm 1.1 V,
+  window -0.34 .. +0.39 V worst case (`grid.py`, `grid_3v0.txt`).
+- Milestone 1 pushed: netlists + `docs/migration/g2-input-pad/DEVICES.md` v1 (`claude/g2-input-pad`).
+- Note: the PDK models no local mismatch for ppolyf_u_1k(_6p0) (only global sw_stat_global). MC gain sigma is
+  FET-only and optimistic.
+- MC seeds were not reproducible (`set rndseed` in `.spiceinit` is ignored for `agauss` in `.param`); fixed with
+  `.options seed=N` in the deck. MC rerun: 200 seeds, offset sigma 7.2 mV, gain sigma 0.05 %, CM error sigma 12.6 mV
+  (v1, tails L 4).
+- First criteria on v1 (outputs in `v1_tails_L4/`): at 5.5 V, pad within the rails, every FET |Vgs|, |Vgd|, |Vds|
+  <= 5.50 V. Pad driven above the ring behind 1 kOhm: ana follows to DVDD + 0.7 V, the A1/A2 input devices see up to
+  6.23 V gate-drain (6.45 V with the ring floating). Ideal pad source made the shorted-ring case diverge (junction
+  models without series resistance): all criterion-3 runs use a 1 kOhm source.
+- Acceptance at 3.3 V (v1): all IHP limits pass over 45 joint corners (gain 1.997-1.999, INL <= 1.65 mV over +-0.5 V,
+  BW >= 1.34 MHz, noise <= 466 uV, off current <= 2.1 nA, enable <= 1.31 us).
+- Tracking (v1, 3.3 V): iref = 0.75 V / 150 kOhm spans 3.88-6.72 uA; the window shrinks to -0.35..+0.38 V and INL
+  over +-0.5 V reaches 4.3 mV at res_ff 125 C (6.72 uA): the larger current eats the headroom.
+- g2-output-pad's unit_r2 has tails L 6 um and 36.3 um segments; adopted (shared cell). g1-pad-devices published
+  gf180_cm_io__asig_in; vendored and wrapped with the gate ties (s2d_pad_in). v1 runs stopped and moved to
+  `v1_tails_L4/`; full rerun with `scripts/sim/run_all.sh` into `v2/`.
+- Schematics delegated to a sub-agent (xschem sheets from the source netlists, round-trip check).

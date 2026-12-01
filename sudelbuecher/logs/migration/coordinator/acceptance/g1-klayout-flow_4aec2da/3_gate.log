@@ -1,0 +1,5 @@
+wrote macros/g1_pmos_pair_res/layout/g1_pmos_pair_res_bad_gate.gds: outline 44.22 x 33.54 um, RS 150.0 kOhm, finger W 10.0 um
+wrote macros/g1_pmos_pair_res/netlist/schematic/g1_pmos_pair_res_bad_gate_klayout.cdl, macros/g1_pmos_pair_res/netlist/schematic/g1_pmos_pair_res_bad_gate_magic.spice
+drc        PASS  743 rules, violations none
+lvs        FAIL  mismatch
+magic_lvs  FAIL  /home/user/acc_flow/macros/g1_pmos_pair_res/verification/magic/g1_pmos_pair_res_bad_gate.magic_lvs.out

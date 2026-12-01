@@ -1,0 +1,21 @@
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.param sw_stat_mismatch=1
+vd1 d1 0 1.5
+vd2 d2 0 1.5
+vg g 0 0.9
+x1 d1 g 0 0 nfet_06v0 w=10u l=1u nf=1
+x2 d2 g 0 0 nfet_06v0 w=10u l=1u nf=1
+.control
+repeat 3
+ reset
+ op
+ print @m.x1.m0[vth] @m.x2.m0[vth]
+end
+echo --- no reset
+repeat 3
+ op
+ print @m.x1.m0[vth] @m.x2.m0[vth]
+end
+.endc
+.end
