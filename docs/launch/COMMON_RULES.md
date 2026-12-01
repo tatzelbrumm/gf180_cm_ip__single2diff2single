@@ -80,8 +80,11 @@ anonymously, read only. The plan, the owner's decisions and the pad constraints 
 - **Branches:** start from `migration`. Push only to the branch named in your task file and to your notes folder
   on `sudel_buecher` (below). Never push to `main`, `migration`, any other session's branch, or any other
   repository. Never force-push, never rebase a pushed branch.
-- **Do not edit Makefiles** (project rule, `HANDOVER_gf180_migration.md`). If a target is missing, run the tool
-  directly and record the command.
+- **Makefiles may be edited and created**, with the originals kept traceable in git: when you take a Makefile
+  from the template or from another macro, commit the unchanged copy first and your changes in a second commit
+  whose message says what changed. (An earlier version of these rules forbade editing Makefiles. That was a
+  misreading: the October sessions could not write them only because the file bridge to the owner's computer
+  refused Makefiles, `HANDOVER_gf180_migration.md` lines 117 and 172. The owner corrected it on 2026-12-01.)
 - **Evidence:** every number in your summary names the command and the output file it comes from. Mark statements
   verified, inferred or unverified. Exit codes are not evidence; read the outputs. Never loosen a limit to make a
   check pass: report the failure.
