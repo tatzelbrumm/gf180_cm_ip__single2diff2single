@@ -157,3 +157,10 @@ push itself; both branches checked against their remotes.
 series (node `kpm`), one per row, to fit the 37 um strip; this is a layout decision, passed on for
 back-annotation. Twenty-one primitives pass the four checks (145751a). Every NMOS of the three device tables now
 has a primitive, except SB (bulk `vsso`).
+
+## 2026-12-01, about 20:30: conventions agreed, session idle
+
+`l1-pmos-arrays` adopted this session's outline and pin conventions (944e980). Their PMOS cells have no substrate
+ring; their n-wells are at least 0.85 um inside the outline, which keeps 1.25 um to this session's p+ ring on
+abutment. Written into `PRIMITIVES.md` (2686c53). The coordinator asked this session to stay available for size
+changes and for the integration sessions, and otherwise to stop to save the shared budget.
