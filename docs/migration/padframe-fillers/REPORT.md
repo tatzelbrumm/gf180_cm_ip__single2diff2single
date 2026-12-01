@@ -9,13 +9,12 @@ named here, **[I]** inferred, **[U]** unverified.
 
 ## Answer: how difficult
 
-**Final state (2026-12-01, about 23:40 UTC): section 6.** Owner's requirements up to `82cfd31` on `migration`: two
-counts per pad, `absorb=<lo>,<hi>` (whole `fill10` stripes, pad-local low-x / high-x side), symmetric `4,4` for both
-slot 16 pads (155 um); bond pad in place; `make config` refuses overlapping runs and any absorption from a ring-break
-run; with no field the generated files are byte-identical to the original scripts' (`cmp`). Delivered as three
-`git format-patch` directories in `fork_patches/` (generic series on upstream `main` `fd1c3ba`, owner's setup on
-`custom_padframe` `c66d733`, and the first asymmetric version kept as history). Sections 2, 3 B and 5's pick describe
-earlier versions and are superseded.
+**Final state (2026-12-02, about 00:30 UTC): section 6.** The coordinator pushed my one-count bundles to the fork
+(`wide-custom-pads` @ `5405869` on upstream `fd1c3ba`, `wide-custom-pads-cm` @ `dc0a6f0` on `custom_padframe` `c66d733`);
+the final version is **new commits on top of those two heads** (section 6.5), delivered as bundles and patch series in
+`fork_patches/`. Two counts per pad `absorb=<lo>,<hi>` (`absorb=<n>` = `<n>,<n>`), refusal of overlapping runs and of
+ring-break runs, rails-only cell generated from the PDK at padframe time, `make_wide_pad.py` instancing the pad, slot 16
+at `4,4` (155 um), buses checked by Magic extraction. Sections 2, 3 B and 5's pick describe earlier versions.
 
 **Answer.** Making a custom pad wider by taking whole filler cells beside it is easy and low-risk for the harness. Every
 pad stands between plain filler runs (95 um on the left and right edges); the generator places cells one after another,
@@ -207,6 +206,20 @@ s16_an[1]:	gf180_cm_io__asig_out_w4_4	s16_an_1	absorb=4,4
   `Error:  spacer run 82 (left) holds the ring break brk5;  it separates supply domains and must not be absorbed:  ...`
   [V: overlap from a test `config.txt` with `absorb=5,5` on both slot 16 pads, `outputs4/overlap_config.log`; ring break
   from a direct call of `absorb_fillers()`, because no dedicated pad sits next to a `brk5` today].
+- `absorb=<n>` is accepted as short for `absorb=<n>,<n>` (the version the coordinator pushed first used one count).
+- **Rails-only cell generated, not committed** (coordinator's review point): `scripts/gen_fill10_rails.tcl` makes
+  `magic/gf180mcu_padframe_fill10_rails.mag` from the PDK's `fill10` (flatten, keep Metal3/Via3/Metal4/Via4/Metal5);
+  `gen_padframe.tcl` sources it before building the frame, only when a wide pad is declared, so the default output is
+  unchanged. Chosen because the committed cell was 712 KB GDS + a 29900-line `.mag` derived entirely from the PDK; the
+  generated cell equals it except for the timestamp [V]. Cost: one Magic step (seconds); the generated `.mag` must be
+  committed together with the frame's other generated `.mag` if those are committed.
+- **`make_wide_pad.py` instances the pad** (finding of `g1-pad-devices`): `<cell>_w<lo>_<hi>` = `use <cell> pad_0` plus the
+  stripes (referenced by a relative path to `magic/`), and the pad's port labels repeated as sticky boxes. Flat XOR of the
+  Magic-written wide cell against the gutted 75 um pads (GDS views from `macros/gf180_cm_io/harness/`) over the pad's
+  area: **0 on every mask layer, ESD_MK 24/5 included** (6687.7 / 7240.4 um2 in both); the only addition is the repeated
+  pin boxes on the label datatype 36/10 (4.3 / 3.6 um2, no mask layer); the stripes equal four `fill10`'s rails
+  [V, `prototype/xor_wide_vs_pad.txt`]. Point labels instead of boxes were tried and dropped: the frame generator paints
+  its Metal3 strap from the label box, and all 13 slot 16 pins vanished from the wrapper (as in `aeab8ef` of h-harness).
 - The template is not changed: the `place_spacers_<side>` line beside a wide pad is replaced in `gen_padframe.tcl` by the
   `place_pad_<side>` lines that procedure would run, with fewer `fill10`; the `fill5` / `fill1` always stay.
 - Size: `scripts/wide_pads.py` 179 lines (new), `parse_config.py` +20 / -2, `scripts/make_wide_pad.py` 63 lines (new),
@@ -240,6 +253,11 @@ y 1722 to 2157 (through both wide pads and runs 75, 74, 73) plus the two bond-pa
 unchanged frame gives the same 18 + 2. This is a geometric connectivity check of each bus layer (one polygon per band
 = one net per band), not a Magic netlist extraction (budget).
 
+**Extraction** [V, `prototype/bus_extraction.txt`, final version]: Magic `extract all` + `ext2spice lvs` of the same
+segment (19 cells, both wide pads built by the final `make_wide_pad.py`, about 5 min; the 136 extraction errors are
+inside the pads' base cells, as in `make extract-frame` on `main`): **DVDD, DVSS, VDD and VSS are one net each**, every
+one of the 19 cells on it (VSS merged with the substrate node).
+
 ### 6.4 Slot 15's cells and the ring breaks (owner item 7; nothing changed for slot 15)
 
 - **Next to slot 15's pads the pad frame has no ring break**: runs 71, 72, 73 are plain `9 x fill10 + fill5` [V,
@@ -258,17 +276,17 @@ unchanged frame gives the same 18 + 2. This is a geometric connectivity check of
   79 um strip, 8 stripes on one side of its pad (`absorb=8,0` for both pads, taking from runs 72 and 71), which the
   overlap check allows; that is slot 15's designer's decision.
 
-### 6.5 Patch series (owner item 5): `fork_patches/`
+### 6.5 Delivery: new commits on the pushed heads (`fork_patches/`)
 
-| Directory | Applies to | Commits (subject) |
-| --- | --- | --- |
-| `1-generic-on-upstream-main-fd1c3ba/` (for Tim) | `RTimothyEdwards/gf180mcu_ocd_chipalooza` `main` `fd1c3ba` | rails-only fill10 cell; `parse_config.py` + `wide_pads.py`; `make_wide_pad.py`; README + `config.txt` comment; `doc/WIDE_CUSTOM_PADS.md` (note for Tim, describing both series) |
-| `2-owner-setup-on-custom_padframe-c66d733/` | fork `custom_padframe` `c66d733` | the same five (hooks re-applied to that branch's `parse_config.py`), custom-pad checks for wide pads, slot 16 placeholder pads at `absorb=4,4` |
-| `0-history-asymmetric-first-version-on-custom_padframe-c66d733/` (kept as history, owner 22:27) | fork `custom_padframe` `c66d733` | first version (`absorb=<lo>,<hi>` with the template changed), slot 16 at `3,3` |
+| Fork branch | Pushed head (base) | New commits | Bundle / patch series |
+| --- | --- | --- | --- |
+| `wide-custom-pads` | `5405869` (on upstream `fd1c3ba`) | `3cba520` two counts, overlap and ring-break refusal, box check; `ab7a203` rails cell generated (`gen_fill10_rails.tcl`), committed cell removed; `0c6851f` `make_wide_pad.py` two counts, instancing the pad; `d3e4196` README, `config.txt` comment, note for Tim | `wide-custom-pads_on_5405869.bundle` (head `d3e4196`), `wide-custom-pads_on_5405869/` |
+| `wide-custom-pads-cm` | `dc0a6f0` (on `custom_padframe` `c66d733`) | `68a14b6`, `b2d7fe3`, `e8e40ae` (the same three, hooks adapted), `37b5d53` checks for two counts, `make_wide_pad.py` moved to `scripts/`; `80ccb6f` slot 16 placeholder pads at `absorb=4,4` replacing `3`; `c063b87` docs and note | `wide-custom-pads-cm_on_dc0a6f0.bundle` (head `c063b87`), `wide-custom-pads-cm_on_dc0a6f0/` |
 
-`git am` of each directory on its base reproduces the local branch's tree exactly [V]. The coordinator pushes them to
-new branches of the fork (this session's push access was refused). The interim one-count series (`absorb=<n>`) is not
-delivered; it is in this branch's history (`91eb182`).
+Push: `git fetch <bundle> <branch>` gives the exact commits (checked: heads `d3e4196`, `c063b87`), then fast-forward push;
+or `git am` the directory on the pushed head (trees identical, checked). `0-history-asymmetric-.../` (first version on
+`c66d733`) stays as history. The two-count series built earlier on the bare bases (`fd1c3ba`, `c66d733`; not pushed) is
+replaced by these and removed from `fork_patches/`.
 
 ### 6.6 Evidence
 
@@ -283,7 +301,12 @@ delivered; it is in this branch's history (`91eb182`).
 | wrapper labels slots 15/16/17 | sorted label diff | identical [V] |
 | custom-pad checks | `outputs4/abut.log`, `edge_asig_*.log` | `custom_bad 0`, `WIDE ... 4 + 4`; `EDGE_SUMMARY ok` [V] |
 | buses by abutment | `prototype/bus_continuity.txt` | 18 unbroken bands per layer, as unchanged frame [V] |
-| not run | frame LVS / extraction, DRC of a wide pad, full-chip DRC | |
+| final version, default byte for byte | the same `cmp` on the new heads (upstream with `fd1c3ba`'s `config.txt`; fork with `c66d733`'s) | identical [V] |
+| final version, 4,4 | config, padframe (rails cell generated inline), wrappers, both checks; `make config` on the head reproduces the committed generated files | pass [V, `outputs5/`] |
+| overlap refused (final) | `absorb=5,5`, `outputs5/overlap_config.log` | stops, run 74 and both pads named [V] |
+| buses, extraction | Magic extraction of the segment | one net per bus [V] |
+| wide cell vs pad | flat XOR, `prototype/xor_wide_vs_pad.txt` | 0 on mask layers, ESD_MK kept [V] |
+| not run | frame LVS, DRC of a wide pad, full-chip DRC | |
 
 ## Pass / fail (earlier versions; the final checks are in section 6.6)
 

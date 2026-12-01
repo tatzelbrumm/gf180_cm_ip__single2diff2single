@@ -1,0 +1,188 @@
+From 37b5d5330768d25f530813d3bda87d419d5d9e96 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 22:39:28 +0000
+Subject: [PATCH 4/6] custom_pads/tools: checks for two counts
+ (absorb=<lo>,<hi>);  make_wide_pad.py moved to scripts/
+
+pad_abutment_check_custom.tcl accepts (-10*lo, 0, 75+10*hi, 350) read from
+FIXED_BBOX (prints WIDE, skips *_rails);  pad_edge_check.py --absorb
+<lo>,<hi>.  custom_pads/tools/make_wide_pad.py is replaced by
+scripts/make_wide_pad.py.  custom_pads/README.md section updated.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT
+---
+ custom_pads/README.md                         | 10 +++++
+ custom_pads/tools/make_wide_pad.py            | 37 -------------------
+ .../tools/pad_abutment_check_custom.tcl       | 21 ++++++-----
+ custom_pads/tools/pad_edge_check.py           | 19 +++++-----
+ 4 files changed, 31 insertions(+), 56 deletions(-)
+ delete mode 100644 custom_pads/tools/make_wide_pad.py
+
+diff --git a/custom_pads/README.md b/custom_pads/README.md
+index 8c2bef1..9d0bc46 100644
+--- a/custom_pads/README.md
++++ b/custom_pads/README.md
+@@ -65,3 +65,13 @@ The make steps exit 0 even when something is wrong, so after `make clean-config
+   must end with `custom_bad 0`;
+ - `python3 -I custom_pads/tools/pad_edge_check.py --pins custom_pads/gf180_cm_io/gds/<cell>.gds.gz <cell>` must print
+   `EDGE_SUMMARY <cell> ok` (warnings about the Metal2 VSS rails shifted by 0.15 / 0.24 um come from the PDK pads).
++
++## Wide custom pads (`absorb=<lo>,<hi>`)
++
++A custom pad may take the room of whole `fill10` cells beside it (README, "Wide custom pads"; `scripts/wide_pads.py`):
++`config.txt` line ending in `absorb=<lo>,<hi>` (or `absorb=<n>` for `<n>,<n>`), cell made by `python3 scripts/make_wide_pad.py
++custom_pads/<lib>/mag/<cell>.mag <lo> <hi>` (`<cell>_w<lo>_<hi>`: the pad instanced unchanged, rails-only stripes beside
++it, the pad's port labels, the renamed verilog module). The rails cell `magic/gf180mcu_padframe_fill10_rails.mag` is made
++by `scripts/gen_fill10_rails.tcl` (sourced by `gen_padframe.tcl` when a wide pad is declared). Checks:
++`tools/pad_abutment_check_custom.tcl` accepts the box `(-10 lo, 0, 75 + 10 hi, 350)` (prints `WIDE`, skips `*_rails`);
++`tools/pad_edge_check.py --absorb <lo>,<hi>` compares an absorbed side edge with `fill10`'s rails.
+diff --git a/custom_pads/tools/make_wide_pad.py b/custom_pads/tools/make_wide_pad.py
+deleted file mode 100644
+index a6911c5..0000000
+--- a/custom_pads/tools/make_wide_pad.py
++++ /dev/null
+@@ -1,37 +0,0 @@
+-# SPDX-License-Identifier: Apache-2.0
+-# make_wide_pad.py --- a wide custom pad for config.txt "absorb=<n>" (scripts/wide_pads.py).
+-# usage: python3 -I make_wide_pad.py <custom pad lib dir> <cell> <n>
+-#   Writes <lib>/mag/<cell>_w<n>.mag: the 75 x 350 um pad's own .mag unchanged (pad-local coordinates, pins and bond pad
+-#   stay; pad at x 0..75) plus <n> instances of magic/gf180mcu_padframe_fill10_rails on each side (x -10n..0 and
+-#   75..75+10n): the pad ring's Metal3-5 rails, nothing below, so Metal1/Metal2 and devices there are free for the pad's
+-#   circuits.  Abutment box (-10n, 0, 75+10n, 350): the bond pad is centred.  Also <lib>/verilog/<cell>_w<n>.v, and a copy
+-#   of the rails cell in <lib>/mag/ (Magic resolves the subcell next to the pad).
+-import sys, os, re
+-lib, cell, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
+-new = f'{cell}_w{n}'
+-s = open(os.path.join(lib, 'mag', cell + '.mag')).read()
+-if 'string FIXED_BBOX 0 0 15000 70000' not in s:
+-    sys.exit(f'{cell}: abutment box is not 0 0 75 350')
+-s = re.sub(r'^string GDS_(START|END|FILE) .*\n', '', s, flags=re.M)   # Magic must write the cell from the .mag
+-xs = [-2000 * (k + 1) for k in range(n)] + [15000 + 2000 * k for k in range(n)]
+-uses = ''.join(f'use gf180mcu_padframe_fill10_rails  absorbed_{k}\ntimestamp 0\ntransform 1 0 {x} 0 1 0\n'
+-               f'box 0 0 2000 70000\n' for k, x in enumerate(xs))
+-key = '<< labels >>' if '<< labels >>' in s else '<< properties >>'
+-s = s.replace(key, uses + key, 1)
+-s = s.replace('string FIXED_BBOX 0 0 15000 70000', f'string FIXED_BBOX {-2000 * n} 0 {15000 + 2000 * n} 70000')
+-s = re.sub(r'(<< checkpaint >>\nrect) (-?\d+) (-?\d+) (-?\d+) (-?\d+)',
+-           lambda m: f'{m.group(1)} {int(m.group(2)) - 2000 * n} {m.group(3)} {int(m.group(4)) + 2000 * n} {m.group(5)}', s)
+-open(os.path.join(lib, 'mag', new + '.mag'), 'w').write(s)
+-# Magic looks for the subcell next to the pad (the instance carries the pad's path), so keep a copy there.
+-rails = 'gf180mcu_padframe_fill10_rails.mag'
+-here = os.path.join(lib, 'mag', rails)
+-if not os.path.isfile(here):
+-    top = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'magic', rails)
+-    open(here, 'w').write(open(top).read())
+-vtext = ''.join(open(os.path.join(lib, 'verilog', f)).read() for f in sorted(os.listdir(os.path.join(lib, 'verilog'))) if f.endswith('.v'))
+-m = re.search(r'^module[ \t]+' + re.escape(cell) + r'\b.*?^endmodule', vtext, re.M | re.S)
+-if not m: sys.exit(f'no verilog module {cell}')
+-open(os.path.join(lib, 'verilog', new + '.v'), 'w').write(
+-    f'// {new}: {cell} widened by {n} absorbed fill10 on each side (custom_pads/tools/make_wide_pad.py)\n'
+-    + re.sub(r'^module[ \t]+' + re.escape(cell), 'module ' + new, m.group(0)) + '\n')
+-print(new, 'abutment', -10 * n, 0, 75 + 10 * n, 350)
+diff --git a/custom_pads/tools/pad_abutment_check_custom.tcl b/custom_pads/tools/pad_abutment_check_custom.tcl
+index 4f1eaa5..eb28811 100644
+--- a/custom_pads/tools/pad_abutment_check_custom.tcl
++++ b/custom_pads/tools/pad_abutment_check_custom.tcl
+@@ -3,7 +3,7 @@
+ # 1. First-call abutment box of every gf180mcu_ocd_io__* pad cell AND of every custom pad *.mag in $CUSTOM_PAD_DIRS, read
+ #    the way scripts/gen_padframe_template.tcl reads it (getcell, identify, `instance list abutment`, units microns).
+ # 2. For each custom pad: its abutment box must equal that of gf180mcu_ocd_io__asig_5p0 (75 x 350 um), or be widened by
+-#    n fill10 on each side (wide pads, config.txt absorb=<n>), and it must have
++#    whole fill10 stripes on either side (wide pads, config.txt absorb=), and it must have
+ #    the ports DVDD DVSS VDD VSS and a bond pad port pad (or PAD); its other ports are listed (the core-side pins).
+ # usage: CUSTOM_PAD_DIRS="<dir> ..." PDK_ROOT=... PDK=gf180mcuD magic -dnull -noconsole \
+ #            -rcfile $PDK_ROOT/$PDK/libs.tech/magic/$PDK.magicrc pad_abutment_check_custom.tcl
+@@ -17,7 +17,7 @@ if {[info exists env(CUSTOM_PAD_DIRS)]} {set dirs $env(CUSTOM_PAD_DIRS)}
+ foreach d $dirs {addpath $d}
+ set files [lsort [glob $env(PDK_ROOT)/$env(PDK)/libs.ref/gf180mcu_ocd_io/mag/gf180mcu_ocd_io__*.mag]]
+ set custom {}
+-# *_rails.mag: rails-only fill10 copies used by wide pads, not pads
++# *_rails.mag are the rails-only filler stripes of the wide pads, not pads
+ foreach d $dirs {foreach f [lsort [glob -nocomplain $d/*.mag]] {lappend files $f; if {![string match *_rails [file rootname [file tail $f]]]} {lappend custom [file rootname [file tail $f]]}}}
+ # Ports read from the .mag text (label line followed by its "port <index> <dirs> <class> <use>" line).
+ # (Magic's own "port first/last" returned empty strings for these GDS-backed pad views in Magic 8.3.706.)
+@@ -55,17 +55,18 @@ foreach c $custom {
+     set p [ports_of $path($c)]
+     puts "PORTS $c: $p"
+     set why {}
+-    # A wide pad (config.txt absorb=<n>, scripts/wide_pads.py) has the abutment box (-10n, 0, 75+10n, 350): <n> fill10
+-    # on each side of the 75 x 350 um pad, bond pad centred.  Read from FIXED_BBOX in the .mag ("instance list
+-    # abutment" is relative to where getcell put the cell).
++    # A wide pad (config.txt absorb=<lo>,<hi>, scripts/make_wide_pad.py) has the abutment box
++    # (-10*lo, 0, 75+10*hi, 350): whole fill10 stripes on either side of the 75 x 350 pad.
++    # (read from FIXED_BBOX in the .mag: "instance list abutment" is relative to where getcell put the cell)
+     set fh [open $path($c) r]; set txt [read $fh]; close $fh
+     if {[regexp -line {^string FIXED_BBOX (-?\d+) (-?\d+) (-?\d+) (-?\d+)} $txt -> ax0 ay0 ax1 ay1]} {
+-        foreach v {ax0 ay0 ax1 ay1} {set $v [expr {[set $v] / 200.0}]}   ;# magscale 1 10: 200 units per um
++        # magscale 1 10: 200 internal units per um
++        foreach v {ax0 ay0 ax1 ay1} {set $v [expr {[set $v] / 200.0}]}
+     } else {lassign $abut($c) ax0 ay0 ax1 ay1}
+-    set nw [expr {-$ax0 / 10.0}]
+-    if {$ay0 != 0 || $ay1 != 350 || $nw < 0 || $nw != int($nw) || $ax1 != 75 + 10 * $nw} {
+-        lappend why "abutment $ax0 $ay0 $ax1 $ay1 is not (-10n, 0, 75+10n, 350)"
+-    } elseif {$nw > 0} {puts "WIDE $c absorbs [expr int($nw)] fill10 per side"}
++    set lo [expr {-$ax0 / 10.0}]; set hi [expr {($ax1 - 75) / 10.0}]
++    if {$ay0 != 0 || $ay1 != 350 || $lo < 0 || $hi < 0 || $lo != int($lo) || $hi != int($hi)} {
++        lappend why "abutment $abut($c) is not (-10*lo, 0, 75+10*hi, 350)"
++    } elseif {$lo > 0 || $hi > 0} {puts "WIDE $c absorbs [expr int($lo)] + [expr int($hi)] fill10"}
+     set names {}
+     foreach q $p {lappend names [lindex $q 0]}
+     foreach r {DVDD DVSS VDD VSS} {if {[lsearch -exact $names $r] < 0} {lappend why "no port $r"}}
+diff --git a/custom_pads/tools/pad_edge_check.py b/custom_pads/tools/pad_edge_check.py
+index 5c25a60..5c5e97e 100644
+--- a/custom_pads/tools/pad_edge_check.py
++++ b/custom_pads/tools/pad_edge_check.py
+@@ -1,8 +1,9 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # pad_edge_check.py --- compare the abutting-edge geometry of a custom pad cell with gf180mcu_ocd_io__asig_5p0.
+-# usage: python3 -I pad_edge_check.py [--pins] [--absorb <n>] <custom.gds> <cell> [<pdk gds>]
+-#   --absorb: a wide pad (config.txt absorb=<n>, custom_pads/tools/make_wide_pad.py): abutment box (-10n,0)-(75+10n,350);
+-#     its side edges are compared with gf180mcu_ocd_io__fill10's edge on the rail layers 42/0 46/0 81/0.
++# usage: python3 -I pad_edge_check.py [--pins] [--absorb <lo>,<hi>] <custom.gds> <cell> [<pdk gds>]
++#   --absorb: a wide pad (config.txt absorb=, scripts/make_wide_pad.py): abutment box (-10*lo,0)-(75+10*hi,350);
++#     a side edge with absorbed stripes is compared with gf180mcu_ocd_io__fill10's edge on the rail layers 42/0 46/0 81/0
++#     (the rails-only stripes carry nothing else), a side edge without them with the pad's as below.
+ #   --pins: a pad with labelled core-side pins (custom pad class of parse_config.py) instead of the asig-like class:
+ #     rule 3 becomes: every Metal2 label (36/10) at the core edge sits on Metal2 that reaches y = 350, unlabelled Metal2
+ #     at the core edge is only a warning, and no Metal3 at the core edge (label_*_signal paints Metal3 there).
+@@ -16,9 +17,9 @@
+ # It does not check nets (that needs extraction): the core-edge Metal2 must be the ASIG5V net, and that is LVS's job.
+ import sys, klayout.db as db
+ argv = sys.argv[1:]
+-nw = 0
++lo = hi = 0
+ if '--absorb' in argv:
+-    k = argv.index('--absorb'); nw = int(argv[k + 1]); del argv[k:k + 2]
++    k = argv.index('--absorb'); lo, hi = map(int, argv[k + 1].split(',')); del argv[k:k + 2]
+ args = [a for a in argv if a != '--pins']
+ pins_mode = '--pins' in sys.argv[1:]
+ cgds, cell = args[0], args[1]
+@@ -40,7 +41,7 @@ def spans(ly, c, layer, side, xw=0.0, xe=None):
+ lc, cc = load(cgds, cell); lp, cp = load(pdk, 'gf180mcu_ocd_io__asig_5p0')
+ bad = []
+ bb = cc.dbbox()
+-X0, X1 = (-10.0 * nw if nw else 0.0), 75.0 + 10.0 * nw   # (no '-0' in the boundary string)
++X0, X1 = (-10.0 * lo if lo else 0.0), 75.0 + 10.0 * hi   # (no '-0' in the boundary string)
+ lf, cf = load(pdk, 'gf180mcu_ocd_io__fill10')
+ if bb.left < X0 - 0.16 - e or bb.right > X1 + 0.16 + e or bb.bottom < -e or bb.top > 350 + e: bad.append(f'bbox {bb} outside ({X0 - 0.16:g},0;{X1 + 0.16:g},350)')
+ pr = [str(s.dbbox()) for s in cc.shapes(lc.find_layer(0, 0)).each()] if lc.find_layer(0, 0) is not None else []
+@@ -51,12 +52,12 @@ warn = []
+ for L in layers:
+     if L[1] != 0: continue   # text/label datatypes (36/10, 81/10, ...) are not geometry that abuts
+     for s in 'WE':
+-        if nw:
++        if (s == 'W' and lo) or (s == 'E' and hi):
+             if L not in ((42, 0), (46, 0), (81, 0)): continue
+             a, b = spans(lc, cc, L, s, X0, X1), spans(lf, cf, L, s, 0.0, 10.0)
+-            if a != b: bad.append(f'side {s} (absorbed fill10) layer {L[0]}/{L[1]}: {a[:6]} != fill10 {b[:6]}')
++            if a != b: bad.append(f'side {s} (absorbed stripes) layer {L[0]}/{L[1]}: {a[:6]} != fill10 {b[:6]}')
+             continue
+-        a, b = spans(lc, cc, L, s), spans(lp, cp, L, s)
++        a, b = spans(lc, cc, L, s, X0, X1), spans(lp, cp, L, s)
+         if a != b and L == (36, 0) and len(a) == len(b) and all(min(x1, y1) - max(x0, y0) > 6.5 for (x0, x1), (y0, y1) in zip(a, b)):
+             # The PDK's own pads differ here: bi_24t has its Metal2 VSS rails 0.24 um lower, in_c 0.15 um. Overlap suffices.
+             warn.append(f'side {s} layer 36/0 shifted but overlapping: {a} vs PDK {b}'); continue
+-- 
+2.43.0
+

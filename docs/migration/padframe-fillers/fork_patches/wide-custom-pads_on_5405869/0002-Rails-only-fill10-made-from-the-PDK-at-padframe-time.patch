@@ -1,0 +1,116 @@
+From ab7a2033be2b6e21e497ddf2cfb97ca6c00daf13 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 22:38:57 +0000
+Subject: [PATCH 2/4] Rails-only fill10 made from the PDK at padframe time, not
+ committed
+
+The 712 KB GDS and 29900-line .mag of gf180mcu_padframe_fill10_rails are
+removed.  scripts/gen_fill10_rails.tcl makes the cell in magic/ from the
+PDK's gf180mcu_ocd_io__fill10 (flatten, keep Metal3, Via3, Metal4, Via4,
+Metal5);  parse_config.py has gen_padframe.tcl source it before it builds
+the frame, only when a wide pad is declared (default output unchanged).
+It can also be run on its own from magic/.  The result equals the removed
+cell except for its timestamp.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT
+---
+ scripts/gen_fill10_rails.tcl | 42 ++++++++++++++++++++++++++++++++++++
+ scripts/parse_config.py      |  1 +
+ scripts/wide_pads.py         | 15 +++++++++++--
+ 3 files changed, 56 insertions(+), 2 deletions(-)
+ create mode 100644 scripts/gen_fill10_rails.tcl
+
+diff --git a/scripts/gen_fill10_rails.tcl b/scripts/gen_fill10_rails.tcl
+new file mode 100644
+index 0000000..0698977
+--- /dev/null
++++ b/scripts/gen_fill10_rails.tcl
+@@ -0,0 +1,42 @@
++# SPDX-License-Identifier: Apache-2.0
++#
++# gen_fill10_rails.tcl:  make gf180mcu_padframe_fill10_rails.mag in the current
++# directory from the PDK's gf180mcu_ocd_io__fill10:  the same 10 x 350 um cell
++# with only its Metal3, Via3, Metal4, Via4 and Metal5 (the pad ring's supply
++# rails), nothing below.  Wide custom pads (config.txt "absorb=", see
++# scripts/wide_pads.py) place it in the room of the fill10 cells they replace.
++#
++# Sourced by gen_padframe.tcl (in magic/) when config.txt declares a wide pad,
++# or run on its own from magic/:
++#	magic -dnull -noconsole -rcfile <pdk magicrc> ../scripts/gen_fill10_rails.tcl
++
++drc off
++crashbackups stop
++units microns
++snap internal
++load gf180mcu_ocd_io__fill10 -silent
++select top cell
++expand
++flatten gf180mcu_padframe_fill10_rails
++load gf180mcu_padframe_fill10_rails -silent
++select top cell
++box values -1 -1 11 351
++erase *,-m3,-via3,-m4,-via4,-m5
++foreach t {m1 m2 via1 via2} {catch {erase $t}}
++erase labels
++property FIXED_BBOX "0 0 10 350"
++save gf180mcu_padframe_fill10_rails
++# Device types (the fillers' MOS decoupling capacitors) that "erase" leaves
++# in the flattened cell are removed from the saved file.
++set fh [open gf180mcu_padframe_fill10_rails.mag r]; set text [read $fh]; close $fh
++set out {}; set keep 1
++foreach line [split $text "\n"] {
++    if {[regexp {^<< (.*) >>$} $line -> layer]} {
++	set keep [expr {[lsearch -exact {checkpaint metal3 via3 metal4 via4 metal5 properties end} $layer] >= 0}]
++    }
++    if {$keep || [regexp {^(magic|tech|magscale|timestamp)} $line]} {lappend out $line}
++}
++set fh [open gf180mcu_padframe_fill10_rails.mag w]; puts -nonewline $fh [join $out "\n"]; close $fh
++load gf180mcu_padframe_fill10_rails -silent
++puts stdout "gen_fill10_rails.tcl:  wrote gf180mcu_padframe_fill10_rails.mag"
++if {![info exists ::wide_pads_inline]} {quit -noprompt}
+diff --git a/scripts/parse_config.py b/scripts/parse_config.py
+index 4eae1ee..b0f5d28 100755
+--- a/scripts/parse_config.py
++++ b/scripts/parse_config.py
+@@ -466,6 +466,7 @@ with open(tcl_in_file, 'r') as ifile:
+ 
+ tcl_lines, errors = wide_pads.absorb_fillers(tcl_lines, padlist)
+ wide_pad_errors += errors
++tcl_lines = wide_pads.add_rails_cell(tcl_lines, padlist)
+ 
+ with open(tcl_out_file, 'w') as ofile:
+     for line in tcl_lines:
+diff --git a/scripts/wide_pads.py b/scripts/wide_pads.py
+index b824e67..76c6c50 100644
+--- a/scripts/wide_pads.py
++++ b/scripts/wide_pads.py
+@@ -15,8 +15,10 @@
+ # the bond pad stays exactly where the 75 um pad had it, and no other pad
+ # moves.  Whole fill10 cells only;  the fill5 and fill1 cells of every spacer
+ # run stay, so pads never abut.  The wide cell must carry the pad ring's
+-# Metal3-Metal5 rails over its whole width (magic/gf180mcu_padframe_fill10_rails
+-# is fill10 with only those rails).
++# Metal3-Metal5 rails over its whole width (magic/gf180mcu_padframe_fill10_rails,
++# fill10 with only those rails, made from the PDK's fill10 by
++# scripts/gen_fill10_rails.tcl, which gen_padframe.tcl sources when a wide pad
++# is declared;  scripts/make_wide_pad.py builds the wide cell).
+ #
+ # Refused (make config stops):  a spacer run from which the pads on its two
+ # sides take more fill10 together than it has (overlap), a run holding a ring
+@@ -179,3 +181,12 @@ def absorb_fillers(tcl_lines, padlist):
+         out += spacer_lines(side, idx, extra, total)
+     return out, errors
+ 
++
++def add_rails_cell(tcl_lines, padlist):
++    """If a wide pad is declared, have gen_padframe.tcl make magic/gf180mcu_padframe_fill10_rails.mag from the PDK's
++    fill10 (scripts/gen_fill10_rails.tcl) before it creates the pad frame.  Unchanged otherwise."""
++    if all(rec[2] == (0, 0) for rec in padlist.values()):
++        return tcl_lines
++    k = next(k for k, line in enumerate(tcl_lines) if line.startswith('load gf180mcu_padframe'))
++    return tcl_lines[:k] + ['# Rails-only fill10 for the wide custom pads (wide_pads.py)', 'set ::wide_pads_inline 1',
++                            'source ../scripts/gen_fill10_rails.tcl', ''] + tcl_lines[k:]
+-- 
+2.43.0
+

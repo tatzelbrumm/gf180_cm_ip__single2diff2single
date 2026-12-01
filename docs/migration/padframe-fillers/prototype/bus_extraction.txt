@@ -1,0 +1,6 @@
+Magic extraction (extract all, ext2spice lvs) of the frame segment vss3v3_5 .. s15_an[1] with both slot 16 pads at absorb=4,4
+instances: 19
+DVDD: 1 net(s) at the segment level: {'spacer_76j/DVDD': 19}
+DVSS: 1 net(s) at the segment level: {'spacer_76j/DVSS': 19}
+VDD: 1 net(s) at the segment level: {'spacer_76j/VDD': 19}
+VSS: 1 net(s) at the segment level: {'VSUBS': 19}
