@@ -1,0 +1,51 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* d2s_pad_c: the part of gf180mcu_IOPadDiff2Single that stays in the gutted pad gf180_cm_io__asig_out
+* (session l2-output-pad, assumption A1 of docs/migration/l2-output-pad/FLOORPLAN.md: split at the fold nodes x / y).
+* Same devices and sizes as netlist/source/d2s_mpdda_pd.spice and gf180mcu_IOPadDiff2Single.spice (g2-output-pad),
+* regrouped: in the pad the fold cascodes CX / CY, the cascoded PMOS mirror, the class-AB control, the disable
+* switches, the Miller capacitors with their 2 kOhm stages, the enable complement IEP / IEN and the pull-down
+* PDE1 / PDE2 (now on en_hv: the level shifter moves to the slot side, d2s_frontend).
+* Pins (core side): x y (fold nodes, current in), vfb (= ana, sense line out), vabp vabn (class-AB stack currents),
+* vbnc vbpc vcn2 (cascode gate lines), en_hv (ring-level enable, high = on); pad; rails DVDD DVSS VDD VSS.
+.subckt d2s_sp2k core vdd vss pad
+XR0 pad core vdd ppolyf_u_1k_6p0 r_width=2u r_length=4u
+D1 vss core diode_nd2ps_06v0 area=2e-12 pj=6e-6
+D0 core vdd diode_pd2nw_06v0 area=2e-12 pj=6e-6
+.ends d2s_sp2k
+
+.subckt d2s_pad_c DVDD DVSS VDD VSS pad x y vfb vabp vabn vbnc vbpc vcn2 en_hv
+Xpad pad vfb b b dabn b b b b a a a dabp a a a a DVDD DVSS VDD VSS gf180_cm_io__asig_out
+* fold cascodes (ncasc_d2s_pad: 4 fingers of 7.5 um each)
+XCX l1 vbnc x DVSS nfet_06v0 w=30u l=3u nf=4
+XCY b vbnc y DVSS nfet_06v0 w=30u l=3u nf=4
+* cascoded PMOS mirror (pmos_d2s_loads, pmos_d2s_load_cascodes)
+XPL pl l2 DVDD DVDD pfet_06v0 w=24u l=4u nf=4
+XPR pr l2 DVDD DVDD pfet_06v0 w=24u l=4u nf=4
+XPCL l2 vbpc pl DVDD pfet_06v0 w=30u l=3u nf=2
+XPCR a vbpc pr DVDD pfet_06v0 w=30u l=3u nf=2
+* class-AB control (nab_d2s_pad; ABP FPL RP2 in n-wells of their own)
+XFPL l1 vabp l2 l2 pfet_06v0 w=8u l=1u nf=1
+XNCL l2 vcn2 ndl DVSS nfet_06v0 w=8u l=1u nf=4
+XFNL ndl vabn l1 DVSS nfet_06v0 w=12u l=1u nf=3
+XABP b vabp a a pfet_06v0 w=8u l=1u nf=1
+XNCA a vcn2 nda DVSS nfet_06v0 w=8u l=1u nf=4
+XABN nda vabn b DVSS nfet_06v0 w=4u l=1u nf=1
+XRP2 vabp vabp dabp dabp pfet_06v0 w=6.5u l=1u nf=1
+XRN2 vabn vabn dabn DVSS nfet_06v0 w=3.25u l=1u nf=1
+* disable switches
+XSA a en_hv DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
+XSB b en_b DVSS DVSS nfet_06v0 w=2u l=0.7u nf=1
+XSABP vabp en_hv DVDD DVDD pfet_06v0 w=1u l=0.7u nf=1
+XSABN vabn en_b DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
+* enable: complement on the ring, weak pull-down on en_hv (an undriven en_hv reads low = disabled)
+XIEP en_b en_hv DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
+XIEN en_b en_hv DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
+XPDE1 en_hv en_hv pde DVSS nfet_06v0 w=0.5u l=50u nf=1
+XPDE2 pde en_hv DVSS DVSS nfet_06v0 w=0.5u l=50u nf=1
+* Miller capacitors and 2 kOhm stages
+XSPA pa DVDD DVSS pad d2s_sp2k
+XSPB pb DVDD DVSS pad d2s_sp2k
+XCMA a pa cap_nmos_06v0_b c_width=20u c_length=20u
+XCMB pb b cap_nmos_06v0_b c_width=20u c_length=20u
+.ends d2s_pad_c
