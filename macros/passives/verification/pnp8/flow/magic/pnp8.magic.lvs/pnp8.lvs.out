@@ -1,0 +1,39 @@
+
+Circuit 1 cell pnp_05p00x05p00 and Circuit 2 cell pnp_05p00x05p00 are black boxes.
+Warning: Equate pins:  cell pnp_05p00x05p00 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pnp_05p00x05p00 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pnp_05p00x05p00                 |Circuit 2: pnp_05p00x05p00                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pnp_05p00x05p00 and pnp_05p00x05p00 are equivalent.
+
+Class pnp8 (0):  Merged 7 parallel devices.
+Class pnp8 (1):  Merged 7 parallel devices.
+Subcircuit summary:
+Circuit 1: pnp8                            |Circuit 2: pnp8                            
+-------------------------------------------|-------------------------------------------
+pnp_05p00x05p00 (9->2)                     |pnp_05p00x05p00 (9->2)                     
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 3                          |Number of nets: 3                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: pnp8                            |Circuit 2: pnp8                            
+-------------------------------------------|-------------------------------------------
+ea                                         |ea                                         
+e2                                         |e2                                         
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pnp8 and pnp8 are equivalent.
+
+Final result: Circuits match uniquely.
+.

@@ -40,8 +40,8 @@ sel() { [ ${#CELLS[@]} -eq 0 ] && return 0; for c in "${CELLS[@]}"; do [ "$c" = 
 # stripe 1 x 36.3 um as in docs/migration/g2-input-pad/DEVICES.md v2 and g2-output-pad/DEVICES.md
 sel deg_r6 && gen deg_r6 deg_r --units 6 --l 36.3
 sel deg_r4 && gen deg_r4 deg_r --units 4 --l 36.3
-# MOS capacitors. Input pad load CLP / CLN: cap_nmos_06v0 15 x 15 (g2-input-pad DEVICES.md v2)
-sel capl_pair && gen capl_pair moscap --kind n --w 15 --l 15 --caps voutp:vss,voutn:vss
+# MOS capacitors. Input pad load CLP / CLN: cap_nmos_06v0 10 x 10 (g2-input-pad DEVICES.md v4; was 15 x 15)
+sel capl_pair && gen capl_pair moscap --kind n --w 10 --l 10 --caps voutp:vss,voutn:vss
 # Output pad Miller CMA (gate a, well pa) / CMB (gate pb, well b): cap_nmos_06v0_b 20 x 20 (g2-output-pad DEVICES.md)
 sel capm_pair && gen capm_pair moscap --kind nb --w 20 --l 20 --caps a:pa,pb:b
 # Slot replica bias (g2-slot DEVICES.md v1): bypass_rb XCBR (vref) 36 x 36 and XCBM (vcm) 24 x 24, outside the art;
@@ -53,4 +53,12 @@ sel capb_cb && gen capb_cb moscap --kind nb --w 12 --l 12 --caps vcm:vss
 sel rser_pair && gen rser_pair rpair --w 2 --l 4 --res pa:pad_a,pb:pad_b
 # Input pad: clamp gate ties RN (ng to DVSS) and RP (pg to DVDD), 1 x 5 um (g2-input-pad DEVICES.md v2)
 sel rtie_pair && gen rtie_pair rpair --w 1 --l 5 --res ng:dvss,pg:dvdd
+# Bandgap (slot, under the art): PNP array 1 : 8, 3 x 3 common centroid of pnp_05p00x05p00 (IHP bg_pnp_c; October GF180
+# ClassABBiasBG: Q1 m=1, Q2 m=8 of pnp_05p00x05p00)
+sel pnp8 && gen pnp8 pnp_array
+# Bandgap resistors of bg_core_pd (g2-slot DEVICES.md v2, branch claude/g2-slot 0c6abd5): ppolyf_u_1k_6p0 W 1 um,
+# R1A 216 (ea-vss), R1B 196 (eb-vss), R0 34 (eb-e2), RC 75 um (vpg-vpc). One unit stripe 1 x 6.63 um (7.01 kOhm):
+# R1A 32, R1B 29, R0 5, RC 11 stripes, the count set with the smallest ratio error (all within +-0.7 %, R1A/R1B 0.14 %).
+# Odd chains end on the bottom edge: eb (R1B, R0) and vpg there; ea, vssr, e2, vpc on the top edge.
+sel bg_res && gen bg_res bg_res --unit-l 6.63 --res R1A:ea:vssr:32,R1B:vssr:eb:29,R0:e2:eb:5,RC:vpc:vpg:11
 exit 0

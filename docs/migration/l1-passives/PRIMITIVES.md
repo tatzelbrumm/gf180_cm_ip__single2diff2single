@@ -156,3 +156,69 @@ Pictures: [capl_pair](img/capl_pair.png), [capm_pair](img/capm_pair.png), [capb_
 [rtie_pair](img/rtie_pair.png).
 
 ![capm_pair](img/capm_pair.png)
+
+---
+
+## 5. Slot primitives under `papst_text`: `pnp8`, `bg_res` (and `capb_cb`)
+
+The strip under the art is 37.35 um high (common rules, section 2); slot primitives are to be 33 um or less. All three
+are Metal1 / Metal2 only.
+
+| Cell | Height (um) | Width (um) | Fits 33 um |
+| --- | --- | --- | --- |
+| `pnp8` | 29.84 | 29.84 | yes, 3.2 um to spare |
+| `bg_res` | 16.72 | 119.00 | yes |
+| `capb_cb` | 17.77 | 18.44 | yes |
+
+### `pnp8`: bandgap PNP array 1 : 8
+
+Generator `pnp_array.py`. The device is the PDK's own fixed layout of `pnp_05p00x05p00` (emitter 5 x 5 um, n-well base
+ring, p+ collector ring, DRC_BJT and LVS_BJT markers; `libs.tech/klayout/tech/pymacros/klayout_api_cells/bjt/`),
+copied without its text labels, 3 x 3 at a pitch of 8.68 um: Q1 (net `ea`) in the centre, 8 x Q2 (net `e2`) around it,
+as the IHP `bg_pnp_c` and the October GF180 `ClassABBiasBG` (Q1 m=1, Q2 m=8). Base = collector = substrate, as in the
+Banba core: each base ring is joined to its collector ring by Metal1 at the four corners, all collector rings form one
+Metal1 grid, tied to an outer p+ ring.
+
+Metal2: `e2` as a "C" through the eight outer emitters, open between the bottom-left and bottom-centre devices; `ea`
+leaves the centre emitter downwards through that opening (over the bottom-centre emitter, no via there).
+
+Pins: `e2` Metal2 at (14.92, top = 29.84), `ea` Metal2 at (13.52, bottom = 0), `vss` ring (Metal1 label at (0.8,
+14.92)). Emitter centres (um): row y 6.24 / 14.92 / 23.60, column x 6.24 / 14.92 / 23.60; Q1 at (14.92, 14.92).
+
+If a 10 x 10 um emitter is wanted (`--device pnp_10p00x10p00`), the array grows to about 45 um and no longer fits the
+strip; a 1 x 9 row (Q2 Q2 Q2 Q2 Q1 Q2 Q2 Q2 Q2) would then be the way, common centroid in x only. Not built.
+
+### `bg_res`: bandgap resistors (provisional values)
+
+Generator `bg_res.py`: resistor chains of one unit stripe, interleaved in one matched row. A chain is made of pairs
+of adjacent stripes (Metal1 U-turn at the bottom); consecutive pairs of one resistor are joined by Metal2 tracks in
+the top channel, so both ends of every resistor are pins on the top edge. Pairs are split evenly into a left half that
+interleaves the resistors and a right half that mirrors it (an odd pair goes to the centre): every resistor has its
+centroid at the centre of the row; R1A and R1B match.
+
+**Provisional instance** (the GF180 bandgap is not designed yet; g2-slot DEVICES.md v1 says so): the October GF180
+`ClassABBiasBG` values (`macros/ClassABBias/scripts/bg_reference.spice`: `ppolyf_u_3k` W 1 um, R1A 118.1 um, R0
+32.8 um, R1B 107.4 um, about 354 / 98 / 322 kOhm) re-expressed in `ppolyf_u_1k_6p0` unit stripes of 1 x 9.53 um
+(10.0 kOhm typ, 25 C):
+
+| Resistor | Ends | Stripes | R (typ, 25 C) |
+| --- | --- | --- | --- |
+| R1A | ea - vssr | 36 | 359.9 kOhm |
+| R0 | eb - e2 | 10 | 100.0 kOhm |
+| R1B | eb - vssr | 32 | 319.9 kOhm |
+
+Size 119.00 x 16.72 um, 2 dummies per end, 3 track rows. Pins (Metal2, top edge y 16.72): ea 5.6, eb 16.8, e2 102.2,
+vssr 113.4; ring `sub` (Metal1 label at (0.8, 8.36)). `vssr` is the bottom end of R1A and R1B (`vss` in the core) and
+`sub` the substrate ring: separate pins here, one net in the slot. New values: change the `--res` spec in
+`run_all.sh` (name:start:end:pairs) and `--unit-l`, rerun.
+
+### Checks of section 5
+
+Both cells, `bash scripts/primitives/passives/run_all.sh pnp8 bg_res`: Magic DRC 0; netgen "Circuits match uniquely."
+(`pnp8`: 9 -> 2 devices after merging the 8 parallel Q2); KLayout DRC only die-coverage rules; KLayout LVS "Netlists
+match" (`pnp8`: nine `Q` devices, AE = 25 um2 each); shared flow of FLOW.md: DRC 743 rules no violation, LVS match,
+sak-drc COUNT 0, sak-lvs OK. **[V]** (`macros/passives/verification/{pnp8,bg_res}/summary.json`)
+
+![pnp8](img/pnp8.png)
+
+![bg_res](img/bg_res.png)
