@@ -1,0 +1,98 @@
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Build and check every PMOS primitive of session l1-pmos-arrays with one command.
+
+    python3 -I scripts/primitives/pmos_build.py [name ...]      (from the repository root; USER must be set)
+
+For each primitive: generate (pmos_arrays.py), KLayout DRC with the PDK deck, KLayout LVS against the generated
+reference netlist (check_ports and combine on), a negative LVS test (two pin labels swapped must fail), pictures.
+Outputs under macros/l1_pmos_primitives/: layout/<cell>.gds, netlist/schematic/<cell>.cdl|.spice,
+layout/<cell>.json (outline, pins), verification/drc/, verification/lvs/, render/img/<cell>*.png and
+verification/RESULTS.md (the table cited in docs/migration/l1-pmos-arrays/).
+"""
+import datetime
+import json
+import os
+import shutil
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import l1_checks  # noqa: E402
+import pmos_arrays  # noqa: E402
+import render  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+OUT = os.path.join(ROOT, "macros", "l1_pmos_primitives")
+
+# name: (generator, kwargs, negative-test label pair)
+PRIMITIVES = {
+    "pmos_unit_array6": (pmos_arrays.unit_array, dict(n_units=6, l_tail=4.0, cell_name="pmos_unit_array6"),
+                         ("u0_gp", "u0_gn")),
+    "pmos_unit_array4": (pmos_arrays.unit_array, dict(n_units=4, l_tail=6.0, cell_name="pmos_unit_array4"),
+                         ("u1_x", "u1_y")),
+}
+
+VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"
+
+
+def build(name):
+    gen, kw, neg = PRIMITIVES[name]
+    ly, top, info, ports = gen(**kw)
+    cell = info["cell"]
+    lay = os.path.join(OUT, "layout")
+    net = os.path.join(OUT, "netlist", "schematic")
+    img = os.path.join(OUT, "render", "img")
+    for d in (lay, net, img):
+        os.makedirs(d, exist_ok=True)
+    gds = os.path.join(lay, cell + ".gds")
+    ly.write(gds)
+    pmos_arrays.write_netlists(info, ports, os.path.join(net, cell))
+    with open(os.path.join(lay, cell + ".json"), "w") as f:
+        json.dump(info, f, indent=1)
+    vd = os.path.join(OUT, "verification", "drc")
+    vl = os.path.join(OUT, "verification", "lvs", cell)
+    vn = os.path.join(OUT, "verification", "lvs", cell + "_negative")
+    shutil.rmtree(os.path.join(vd, cell + ".klayout.drc"), ignore_errors=True)
+    n, per, rep = l1_checks.drc(gds, cell, vd)
+    ok, log = l1_checks.lvs(gds, cell, os.path.join(net, cell + ".cdl"), vl)
+    neg_ok, nlog = l1_checks.lvs_negative(gds, cell, os.path.join(net, cell + ".cdl"), vn, *neg)
+    os.remove(os.path.join(vn, cell + ".gds"))           # the deliberately wrong copy is not kept
+    lays = VIEW_LAYERS.split("=", 1)[1].split(",")
+    render.render(gds, os.path.join(img, cell + ".png"), 1000, lays)
+    if "detail" in info:                                  # close-up of the lower left corner of the upper half
+        render.render(gds, os.path.join(img, cell + "_detail.png"), 1000, lays, info["detail"])
+    line = l1_checks.summary_line(cell, n, per, ok, neg_ok)
+    print(line, flush=True)
+    rel = lambda p: os.path.relpath(p, ROOT)  # noqa: E731
+    return dict(cell=cell, size=info["size"], drc=n, drc_per=per, drc_report=rel(rep), lvs=ok, lvs_log=rel(log),
+                neg=neg_ok, neg_pair=neg, neg_log=rel(nlog), line=line)
+
+
+def main(names):
+    names = names or list(PRIMITIVES)
+    res = [build(n) for n in names]
+    path = os.path.join(OUT, "verification", "RESULTS.md")
+    old = {}
+    if os.path.exists(path):
+        for ln in open(path):
+            if ln.startswith("| `"):
+                old[ln.split("`")[1]] = ln
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    for r in res:
+        old[r["cell"]] = (f"| `{r['cell']}` | {r['size'][0]} x {r['size'][1]} | "
+                          f"{'clean' if r['drc'] == 0 else r['drc']} (`{r['drc_report']}`) | "
+                          f"{'match' if r['lvs'] else 'MISMATCH'} (`{r['lvs_log']}`) | "
+                          f"{'fails as expected' if r['neg'] else 'DID NOT FAIL'}, labels {r['neg_pair'][0]} <-> "
+                          f"{r['neg_pair'][1]} (`{r['neg_log']}`) | {stamp} |\n")
+    with open(path, "w") as f:
+        f.write("# Check results of the PMOS primitives (written by scripts/primitives/pmos_build.py)\n\n")
+        f.write("| Cell | Size um | KLayout DRC, PDK deck, level macro | KLayout LVS, check_ports, combine | "
+                "Negative LVS test | Run |\n| --- | --- | --- | --- | --- | --- |\n")
+        for k in sorted(old):
+            f.write(old[k])
+    return all(r["drc"] == 0 and r["lvs"] and r["neg"] for r in res)
+
+
+if __name__ == "__main__":
+    sys.exit(0 if main(sys.argv[1:]) else 1)

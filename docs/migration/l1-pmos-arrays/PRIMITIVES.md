@@ -1,0 +1,122 @@
+# PMOS primitives (session l1-pmos-arrays)
+
+Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l1-pmos-arrays`. Generators in
+`scripts/primitives/` (`pmos_draw.py` drawing core of this session, `pmos_arrays.py` PMOS cells, `pmos_build.py` build and checks).
+Generated cells, reference netlists, check reports and pictures in `macros/l1_pmos_primitives/`.
+
+Build and check everything with one command (repository root, about 35 s):
+
+```
+export USER=root
+python3 -I scripts/primitives/pmos_build.py            # or: ... pmos_build.py pmos_unit_array6
+```
+
+It prints one line per cell and rewrites `macros/l1_pmos_primitives/verification/RESULTS.md`. A single cell with
+other sizes: `python3 -I scripts/primitives/pmos_arrays.py unit_array --units 6 --l_tail 4 --r_gap 44 --outdir <dir>`.
+
+All primitives: `pfet_06v0` drawn directly (COMP, Poly2, Pplus, Nplus, Nwell, Dualgate, Contact), **Metal1 and
+Metal2 only** (no Via2 and above), everything inside one Dualgate box, no deep n-well. Coordinates in um.
+
+## 1. `pmos_unit_array6` / `pmos_unit_array4`: the PMOS devices of the units `unit_r2`
+
+What it holds, per unit `u<i>` (netlists `s2d_units.spice` of `claude/g2-input-pad`, `units.spice` of
+`claude/g2-output-pad`): input pair `Ma` (gate `gp`, drain `y`, source = bulk = `sa`) and `Mb` (`gn`, `x`, `sb`),
+`pfet_06v0` W 20 L 1, 2 fingers, **each in an n-well of its own on its source** (tub, with an n+ ring that is the
+source contact); the split tails `Ta` (drain `sa`) and `Tb` (drain `sb`), gate `vbp`, source = bulk = `vdd`, W 20,
+L 4 (6 units, input pad) or L 6 (4 units, output pad). The degeneration resistors are **not** in this cell: a
+channel is left free for the resistor array of `l1-passives` between the two halves, with the `sa` / `sb` pins of
+every unit on its edges.
+
+![pmos_unit_array6](../../../macros/l1_pmos_primitives/render/img/pmos_unit_array6.png)
+
+Close-up, lower left of the upper half (tubs with gate strap and drain on top, the tail row below with its
+horizontal gate bars, the `s` lines in Metal2 running down through the gaps between the tails to the channel):
+
+![detail](../../../macros/l1_pmos_primitives/render/img/pmos_unit_array6_detail.png)
+
+### Floorplan
+
+One column per unit, pitch **6.94 um** (tub n-well 5.24 + n-well space 1.70), all columns drawn identically; the
+upper half is mirrored to make the lower half. From top to bottom:
+
+| Band | Content | Height, 6 units (L tail 4) | Height, 4 units (L tail 6) |
+| --- | --- | --- | --- |
+| substrate ring | p+ ring, Metal1, pin `vss`, 1.0 um from the wells | 1.36 | 1.36 |
+| tub row | 6 (4) tubs: 2 fingers 10 x 1 um, S D S, gate strap on the outer side, n+ ring = source | 12.56 | 12.56 |
+| well space | | 1.70 | 1.70 |
+| tail row | 6 (4) tails in one n-well (`vdd`), 4 horizontal fingers of 5 x L, continuous gate bars = `vbp`, a dummy (1 um wide, same L, all terminals `vdd`, gate `vbp`) at each end, n+ ring = `vdd` | 20.28 | 26.28 |
+| **channel** | free, `r_gap` = 44 um (parameter) | 44 | 44 |
+| mirror image of the above | | | |
+
+Outline (cell origin at the channel centre, left edge of the outline arbitrary):
+
+| Cell | Outline x1, y1, x2, y2 | Size | Area |
+| --- | --- | --- | --- |
+| `pmos_unit_array6` | -6.53, -58.40, 45.79, 58.40 | 52.32 x 116.80 | 6111 um2 (of which channel 45.5 x 44 = 2000) |
+| `pmos_unit_array4` | -6.53, -66.40, 31.91, 66.40 | 38.44 x 132.80 | 5105 um2 (of which channel 31.6 x 44 = 1390) |
+
+Free channel for the resistors (inside the `vbp` lines, Metal2 spacing kept): x -3.10 to 42.36 (6 units) /
+-3.10 to 28.48 (4 units), y -22.0 to 22.0. Only Metal2 lines cross its left and right edges (`vdd`, `vbp`); nothing
+else of this cell is inside it. The substrate ring surrounds the channel too.
+
+### Pins (Metal2 unless stated; labels on 36/10, `vss` on 34/10)
+
+| Pin | Where | x (6 units) |
+| --- | --- | --- |
+| gate of the upper / lower tub of column k | top / bottom edge, line 0.38 wide | 2.71 + 6.94 k |
+| drain of the upper / lower tub of column k | top / bottom edge | 3.47 + 6.94 k |
+| source `sa` / `sb` of column k (tub ring = tail drain) | channel edge y = +22.0 (upper) / -22.0 (lower), line end | 5.75 + 6.94 k |
+| `vdd` | vertical lines over the tail rings, crossing the channel | -4.33 and 43.59 (4 units: 29.71) |
+| `vbp` | vertical lines over the gate heads, crossing the channel | -3.57 and 42.83 (4 units: 28.95) |
+| `vss` | substrate ring, Metal1 | whole ring |
+
+Which unit sits in which column and which half (`<cell>.json`, key `order`, as `[unit, flip]` per column; flip 0 =
+device a (`Ma`, `Ta`) in the upper half): 6 units `u4 u2 u0 | u1 u3 u5`, 4 units `u2 u0 | u1 u3`, the left half
+of the row flip 0, the right half flip 1. The full pin list with coordinates is in
+`macros/l1_pmos_primitives/layout/<cell>.json` (`pins`).
+
+### Matching
+
+- **Unit to unit:** all columns and both halves are the same drawing (mirror in y between halves); tubs, ring
+  distances, n-well edges and the Metal1 / Metal2 over every device are identical.
+- **a against b inside a unit:** both in the same column, so an x gradient gives no a/b mismatch.
+- **Common centroid:** units are taken in pairs `(u0, u1)`, `(u2, u3)`, `(u4, u5)` on mirror columns with opposite
+  halves, so a linear y gradient cancels in the sum of each pair and every pair has its centroid at the array
+  centre. Pair `(u0, u1)` is innermost. Suggested assignment, input pad: `A1, A2` = `u0, u1`, `F1, F2` = `u2, u3`,
+  `M1, M2` (CMFB) = `u4, u5`; output pad: `XA, XB` = `u0, u1`, `XC1, XC2` = `u2, u3`. The DDA balances on the sum
+  of all unit offsets (2u = 2(vin - vref) + sum of the four signal units' offsets), so pairwise cancellation is
+  what matters.
+- **Tails:** same orientation and current direction everywhere (translation within a row, the 4 fingers are
+  symmetric S D S D S), continuous poly gate bars (no gate contacts between tails), a narrow dummy at both row ends
+  at the regular tail-to-tail distance.
+- **No routing over channels:** the `s` lines run in the gaps between tails; the `g` / `d` lines leave each tub
+  over its own gate strap and drain end, not over a gate. Metal1 over the tails is the source buses only, the
+  same over every tail.
+- **Dummies:** tubs have none of their own (each tub is surrounded by its own ring at the same distance; no
+  dummy columns, they would cost 25 % of the width). Tail rows have a 1 um wide dummy at each end.
+
+### Guard structures
+
+Each tub: closed n+ ring in its own n-well, contacted at 0.5 um pitch, Metal1 over it, which is the source net.
+Tail row: closed n+ ring (`vdd`), same. Whole cell: closed p+ substrate ring (`vss`), 1.0 um outside all n-wells.
+Rings can be shared by the integration session by abutting: the outer ring is drawn in the top cell only, the
+halves (`<cell>_half`) carry the tubs and tail rows with their own rings.
+
+### Differences from the device tables (layout decides, schematics to follow)
+
+- Tails drawn as **4 fingers of 5 um** (W 20 total), not 2 fingers of 10 um: a 10 um finger does not fit the
+  column pitch. Same W and L; the netlist written here says `nf=4`.
+- No `BP`, `PBN`, `PBNC` (match group T of `g2-input-pad`): they belong to the bias tree, are not in this cell, and
+  can take the place of the end dummies of a tail row if the integration wants them matched to the tails (not done).
+
+### Checks (`macros/l1_pmos_primitives/verification/RESULTS.md`, run 2026-12-01)
+
+| Check | Command (inside `pmos_build.py`) | Result |
+| --- | --- | --- |
+| KLayout DRC, PDK deck, level `macro` (all rules but density and antenna) | `sak-drc.sh -d -k -l macro -w <dir> <cell>.gds` | 0 violations, both cells (743 rules executed, `verification/drc/<cell>.klayout.drc/*.lyrdb` and `.drc.log`) |
+| KLayout LVS against the generated `netlist/schematic/<cell>.cdl` | PDK `gf180mcu.lvs`, switches as `sak-lvs.sh` but `check_ports=true combine=true` | match, both cells (`verification/lvs/<cell>/<cell>.lvs.log`); extracted 24 (16) devices + the combined end dummies |
+| negative LVS: two pin labels swapped (`u0_gp` with `u0_gn`, `u1_x` with `u1_y`) | same | fails as expected (`verification/lvs/<cell>_negative/`) |
+
+Why `check_ports=true`: with `false` (as `sak-lvs.sh` runs it) the comparison is by topology only, and the swapped
+labels above still "match" (tried: `Congratulations! Netlists match.`). Why `combine=true`: the extracted fingers
+are separate devices, the reference has one device per `nf`.
