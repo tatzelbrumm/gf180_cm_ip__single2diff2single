@@ -12,7 +12,7 @@ against about 8000 um2 free (`docs/migration/coordinator/STATUS.md` on `migratio
 has 8 to 12 narrow filler cells between pads; if the pad-frame assembly could give a custom pad the width of some of
 its neighbouring fillers, a custom analog pad could be wide enough to hold a class-AB buffer amplifier.
 
-## Sources (clone anonymously, read only; never push to them)
+## Sources (clone anonymously; read only, except the owner's fork, see Limits)
 
 - The harness fork `https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza`, branch `custom_padframe` (its
   `custom_pads/README.md`, `handoff/MINESWEEPING_NOTES.md`, `config.txt`, `scripts/gen_padframe_template.tcl` and
@@ -34,7 +34,7 @@ its neighbouring fillers, a custom analog pad could be wide enough to hold a cla
    placement, the abutment / edge checks, the ring continuity (the supply rails Metal3 to Metal5 must run through the
    wider pad), wrappers and slot pin positions, LVS of the pad frame. Name files and functions, estimate the change
    in lines and the risk of breaking other slots.
-3. **Prototype, only if cheap (a few hours at most).** In a scratch clone: one wider custom pad (for example the
+3. **Prototype, only if cheap (a few hours at most).** On a branch of your own in the owner's fork (see Limits): one wider custom pad (for example the
    gutted `gf180_cm_io__asig_out` widened by the fillers beside it, rails continued) through `make padframe`, the
    wrappers and the pad-frame checks of the fork. Report step by step from the logs. No full-chip DRC.
 4. **Slot 15.** Whether the same mechanism lets slot 15's pad structures move from the slot into the pad frame,
@@ -54,6 +54,12 @@ Tell the coordinator session when the report is pushed.
 
 - Budget: the owner's usage quota is shared and nearly exhausted. Work economically: short tool outputs, no
   hours-long runs, no other sessions spawned.
-- Never push to the harness fork, upstream, slot 15's repository or the hand-off repository; the owner pushes.
+- **The owner's fork `tatzelbrumm/gf180mcu_ocd_chipalooza` may be written (owner, 2026-12-01 22:05)**, as long as
+  every change is tracked in git: work on new branches of your own (for example `padframe-fillers/<topic>`, created
+  from `custom_padframe`), never force-push, never rewrite or push to existing branches (`main`, `custom_padframe`),
+  and list every branch and commit you pushed there in the report. Attach the fork to your session with the
+  repository tool (`add_repo`, push access) before pushing.
+- Never push to upstream `RTimothyEdwards/gf180mcu_ocd_chipalooza`, slot 15's repository or the hand-off repository
+  `tatzelbrumm/gf180_cm_slot16`; the owner pushes there.
 - First commands as in `docs/launch/COMMON_RULES.md` section 3 (including `scripts/env/repair_setup.sh` if the
   container's setup failed).
