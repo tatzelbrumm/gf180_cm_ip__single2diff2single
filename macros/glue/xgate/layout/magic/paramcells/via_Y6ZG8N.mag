@@ -1,0 +1,21 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1792612534
+<< metal1 >>
+rect -201 28 201 29
+rect -201 -25 -189 28
+rect 189 -25 201 28
+rect -201 -26 201 -25
+<< via1 >>
+rect -189 -25 189 28
+<< metal2 >>
+rect -191 28 191 40
+rect -191 -25 -189 28
+rect 189 -25 191 28
+rect -191 -37 191 -25
+<< properties >>
+string gencell via
+string library gf180mcu
+string parameters metalbot metal1 metaltop metal2 nxcuts 4 nycuts 1 orient default pattern none
+<< end >>

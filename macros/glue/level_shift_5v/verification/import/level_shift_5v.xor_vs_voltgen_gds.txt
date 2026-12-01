@@ -1,0 +1,2 @@
+level_shift_5v: bbox 9.750 x 16.305 um, layers compared 16, layers differing 0
+texts: A 5, B 5, only A 0, only B 0
