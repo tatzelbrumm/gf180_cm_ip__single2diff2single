@@ -103,6 +103,15 @@ Source: `verification/sim/results/psrr.csv`.
 | 5.0 | 63.5 .. 65.3 | 24.7 .. 25.4 | 5.6 .. 6.2 |
 | 5.5 | 61.0 .. 65.2 | 24.7 .. 25.4 | 5.6 .. 6.2 |
 
+### Mismatch Monte Carlo (tt, 27 C, MOS mismatch of the PDK; no resistor mismatch model for ppolyf_u_1k_6p0)
+
+Source: `verification/sim/results/mc.csv`.
+
+| DVDD | runs | gain mean / sigma / min..max | offset mean / sigma (mV) / min..max | I_Q mean / sigma / min..max (uA) |
+|---|---|---|---|---|
+| 3.3 | 60 | 0.5000 / 0.0003 / 0.4994..0.5008 | -1.70 / 8.19 / -21.1..15.9 | 202 / 15.1 / 174..241 |
+| 3.0 | 60 | 0.5000 / 0.0003 / 0.4994..0.5005 | 0.98 / 7.99 / -18.4..24.2 | 198 / 14.7 / 153..243 |
+
 ### Miller capacitors over the linear output range (tt, 27 C, vref 1.0 V; `scripts/cmiller.py`, `results/cmiller.json`)
 
 | DVDD | pad range (V) | CMA min / at vd = 0 / max (pF) | CMB min / at vd = 0 / max (pF) |
