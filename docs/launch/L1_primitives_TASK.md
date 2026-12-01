@@ -27,9 +27,13 @@ change their device tables (`docs/migration/g2-*/DEVICES.md`).
 
 **Constraints:**
 
-- Every primitive uses Metal1 and Metal2 only and fits a width of about 70 um, so that the same primitive serves
+- Every primitive stays on Metal1 and Metal2 (guideline of the common rules, "Low interconnect layers") and fits a width of about 70 um, so that the same primitive serves
   in a pad (where Metal3 to Metal5 are the supply rails) and in the slot; see `scripts/pad_gut/README.md` and, when
   published, the room map of the session `g1-pad-devices`.
+- **Slot primitives** (references, distribution, replica bias, the bandgap's resistors and PNP array) are placed
+  under the `papst_text` art, a strip 37.35 um high and 455.25 um long, on low metals (common rules, section 2,
+  "Slot layout under the art"): Metal1 and Metal2, Metal3 only if unavoidable, never Metal4 (the shield) or Metal5 (the art). Give them outlines that tile in a row
+  inside that height, about 33 um or less so that supply rails fit beside them; any length.
 - 6 V devices need the thick-oxide layer (`Dualgate`) and the spacings of the 6 V rules; no deep n-well.
 - Matching: common centroid or interdigitated, same orientation and same current direction for matched devices,
   dummies on both ends, the same metal over matched devices, no routing over the channel of a matched pair.

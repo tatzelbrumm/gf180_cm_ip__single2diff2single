@@ -10,6 +10,16 @@ routed, checked, and matched to its schematic.
 generators (`scripts/primitives/`, `docs/migration/l1-*/PRIMITIVES.md`), for the pads the gutted pad and its room map
 (`layout/klayout/custom_pads/`, `docs/migration/g1-pad-devices/`), the flow (`docs/migration/g1-klayout-flow/FLOW.md`).
 
+**For `l2-slot`:** the references, the distribution, the replica bias, and the control logic and switches where they
+fit, go under the `papst_text` art, box (232.0,
+187.7) to (687.25, 225.05) um in `slot_16`, without Metal4 and Metal5, if possible without Metal3 (common rules,
+section 2, "Slot layout under the art"). Capacitors in the metal stack, if any, sit outside the box.
+Floorplan inside that strip; check with the art cells merged in (start from `final/gds/slot_16.gds` of
+`https://github.com/tatzelbrumm/gf180_cm_slot16`) that DRC stays clean and that nothing of the circuits lies on Metal4 or
+Metal5 in the box. **You draw the Metal4 shield** over the circuits in the box (common rules, section 2): tied to
+the ground of the circuits below (state which slot ground and why), within the Metal4 width and density rules,
+slotted if needed, with no via up to the art's Metal5 (the art stays floating). What does not fit may sit elsewhere in the slot, never inside `aloisius_art`.
+
 **Method:**
 
 1. Floorplan from the primitives' outlines; signal flow short, matched groups together, the pad's kept blocks and
