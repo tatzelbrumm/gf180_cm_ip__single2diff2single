@@ -59,3 +59,17 @@ State of the branches at 17:05 (commits ahead of `migration`): `g1-devices` 5, `
 replica legs, Magic/netgen LVS), `g1-test-decks` 5 (incl. slot round trip), `g2-input-pad` 2, `g2-output-pad` 5,
 `g2-slot` 4 (DEVICES.md v1), `l1-nmos-arrays` 2 (PRIMITIVES.md), `l1-passives` 1 (degeneration arrays),
 `l1-pmos-arrays` 1 (unit arrays, DRC/LVS), `l1-logic-macros` 0, `g1-klayout-flow` 1 (NMOS example).
+
+## 2026-12-01 17:40 UTC: area risk in the pads
+
+Accepted and merged since 17:10: `g1-devices`, `g1-pad-devices` items 1 to 4, `g1-klayout-flow` wrap-up,
+`l1-pmos-arrays` (`pmos_unit_array6/4`), `l1-passives` (`deg_r6/4`). `migration` at `36de556`.
+
+**Risk:** the pad circuits do not fit the pads' fragmented free zone as drawn. `pmos_unit_array6` 52.3 x 116.8 um
+(6111 um2, `deg_r6` inside its channel), `pmos_unit_array4` 38.4 x 132.8 um (5105 um2); free zones D0 70 x 54.75,
+D1 70 x 35, D2 / D3 17.75 x 47.25 um, 7960 um2 gross; `g2-input-pad` estimates 9000 to 11000 um2 of layout.
+Actions: tails of the shared unit cell L 4 um in both pads (`COMMON_RULES.md`, `36de556`); input pad takes its next
+cuts (load capacitors 10 x 10 um, sinks L 4 um) unless a limit breaks; `g1-pad-devices` prepares a variant with
+the resistor-and-diode block moved to free one contiguous region; the array sessions produce compact outlines for
+a 70 x about 95 um region and a split D0 / D1 variant. If a pad still does not fit, the 3 December 12:00 decision
+point applies (that pad ships gutted, protected, without amplifier).
