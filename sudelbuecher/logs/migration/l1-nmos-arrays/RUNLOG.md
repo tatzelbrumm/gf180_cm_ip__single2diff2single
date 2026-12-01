@@ -105,3 +105,17 @@ are separate off strips (D = S = G = `vss`). Left as they are, on bias nodes: `o
 
 **Result:** fifteen primitives, all pass the PDK KLayout DRC, the PDK KLayout LVS, Magic DRC and netgen (design
 branch ef34a7d; `outputs/summary_pdk_decks.txt`). Coordinator told.
+
+## 2026-12-01, about 18:40 to 19:20
+
+**Output pad** (`claude/g2-output-pad` 5336c22): its `DEVICES.md` has taken over this session's finger counts
+(SX / SY nf 8, CX / CY nf 4). Group G13 now includes BN, so BN, the `vbn` diode with its own gate, is in both
+tree primitives. `nmirror` takes a gate per device (`gates`) and devices in an extra row (`side`).
+
+**New primitives:**
+- `nab_d2s_pad`: G10 NCL / NCA common centroid; G9 FNL / ABN / RN2 as strips.
+- `nmisc_d2s_pad`: the 50 um-long PDE1 / PDE2 in rows of their own, which cut the width from 110 to 60 um.
+- `bg_npair_slot`, `bg_nsmall_slot`: the bandgap's NMOS (`claude/g2-slot` fde9cd5).
+
+**Result:** nineteen primitives, all pass the four checks (design branch b0002f3; `outputs/summary_pdk_decks.txt`).
+Not drawn: SB (bulk `vsso`) and the input pad's `s2d_en` IN / KP.

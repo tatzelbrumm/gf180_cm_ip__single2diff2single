@@ -8,7 +8,7 @@ Session `session_01XU3KH7CEmfZthdVDdKb9nL`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:30; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:39; later turns are not in this file.
 
 ## Turn 1 — 16:04
 
@@ -3409,6 +3409,311 @@ s=s.replace("""  - the bandgap's NMOS pair (`g2-slot` `DEVICES.md` v2).""","""  
 open(p,'w').write(s)
 EOF
 python3 scripts/primitives/nmos/doc_nmos.py && git add -A scripts/primitives/nmos macros/nmos_primitives docs/migration/l1-nmos-arrays && git commit -q -m "nmos primitives : input pad (g2-input-pad DEVICES.md): sinks group S on a 3 x 6 grid by search (cc_grid), cascodes CN, tree, switches; output pad tree width 86.5 -> 72.6 um (NBPC strip in its own row); end dummies on quiet nets (outer finger turned source-out), off strips for cascode rows; fifteen primitives, all pass PDK KLayout DRC/LVS, Magic DRC, netgen
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do git push -q origin claude/l1-nmos-arrays 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Update RUNLOG and chat log, push sudel_buecher (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher && git -C /home/user/sudel fetch -q origin sudel_buecher && git -C /home/user/sudel merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; cp /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/verification/summary.txt logs/migration/l1-nmos-arrays/outputs/summary_pdk_decks.txt && cat >> logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-01, about 18:00 to 18:40
+
+**Input pad** (`claude/g2-input-pad`, `docs/migration/g2-input-pad/DEVICES.md`):
+- `nsink_s2d_pad`: group S, 17 fingers 6/6 um, SX 5, SY 5, SXC 3, SYC 3, BN 1. All counts are odd, so no
+  symmetric pattern centres them. Added `cc_grid`, an annealing search on a 3 x 6 grid that minimises the
+  centroid error (SX and SY weighted 10) and then the number of diffusion breaks.
+- `ncasc_s2d_pad`, `nmirror_tree_s2d_pad`, `nsw_s2d_pad`.
+
+**Output pad tree.** `nmirror_tree_pad` went from 86.5 to 72.6 um wide: NBPC is now in its own short row.
+
+**End dummies.** They had inherited the row's outer terminal, so in the input sinks they sat on `x` and `y`: D = S on
+a high-impedance fold node, about 90 fF from a 6 x 6 um gate. `finger_row` now turns the outer finger so that `vss`
+or `vdd` faces outward, even at the cost of a diffusion break. The fold cascodes have neither, so their end dummies
+are separate off strips (D = S = G = `vss`). Left as they are, on bias nodes: `oa_npair_slot` on `vres`,
+`oa_triode_slot` on `vbr`.
+
+**Result:** fifteen primitives, all pass the PDK KLayout DRC, the PDK KLayout LVS, Magic DRC and netgen (design
+branch ef34a7d; `outputs/summary_pdk_decks.txt`). Coordinator told.
+EOF
+J=$(ls ~/.claude/projects/*/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl | head -1); python3 chatlog/export_chatlog.py "$J" chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL claude-opus-5-5 2>&1 | tail -1; cd /home/user/sudel && git add sudelbuecher && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (input pad, dummies on quiet nets, fifteen primitives pass the PDK decks); chat log updated
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; git push -q origin sudel_buecher 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Read output pad NMOS devices and groups (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-output-pad && git log --oneline -1 FETCH_HEAD && git show FETCH_HEAD:docs/migration/g2-output-pad/DEVICES.md | grep -E "nfet_06v0|^\| G[0-9]+|^## " | grep -v "Xd.X[AB]\.\|XC[12]\." | head -45
+```
+
+</details>
+
+*[Read output pad matching groups and area options (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:docs/migration/g2-output-pad/DEVICES.md | sed -n '/^## Matching groups/,/^## /p' | grep -E "G9|G10|G13|G4|G5" | head -10; git show FETCH_HEAD:docs/migration/g2-output-pad/AREA_OPTIONS.md | grep -i -E "tree|nmos|slot|move" | head -12
+```
+
+</details>
+
+*[Look up bandgap NMOS pair on g2-slot (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-slot && git log --oneline -1 FETCH_HEAD && git show FETCH_HEAD:docs/migration/g2-slot/DEVICES.md | grep -i -E "bandgap|bg_core|NA |NB |pair" | head -12; git ls-tree -r --name-only FETCH_HEAD macros | grep -i "bg_core\|bandgap" | head
+```
+
+</details>
+
+*[Read bandgap core NMOS devices (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:macros/bg_core_pd/netlist/source/bg_core_pd.spice | grep -E "nfet|^\.subckt|^\.param"
+```
+
+</details>
+
+*[Add tree BN, class-AB, misc and bandgap primitives (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/nmos_arrays.py'
+s=open(p).read()
+# per-device gates in legs_to_segment / nmirror
+old='''        else:
+            terms += [drains[dev], source]; gates += [gate, gate]'''
+new='''        else:
+            g = gate.get(dev) if isinstance(gate, dict) else gate
+            terms += [drains[dev], source]; gates += [g, g]'''
+assert old in s; s=s.replace(old,new)
+old='''            dummy_gate=None, end_dummies=1, ring=None, extra=None, extra_row=False, **kw):'''
+new='''            dummy_gate=None, end_dummies=1, ring=None, extra=None, extra_row=False, gates=None,
+            side=None, **kw):'''
+assert old in s; s=s.replace(old,new)
+old='''    seqs = cc_rows(legs, rows)
+    dg = dummy_gate or gate
+    rws = []
+    for r, q in enumerate(seqs):
+        q = q if r % 2 == 0 else q[::-1]
+        rws.append([legs_to_segment(q, drains, gate, source, dg, end_dummies)])
+    if extra and extra_row:
+        rws.append([])'''
+new='''    seqs = cc_rows(legs, rows)
+    dg = dummy_gate or gate
+    gmap = dict(gates or {})
+    for d in list(legs) + list(side or {}):
+        gmap.setdefault(d, gate)
+    rws = []
+    for r, q in enumerate(seqs):
+        q = q if r % 2 == 0 else q[::-1]
+        rws.append([legs_to_segment(q, drains, gmap, source, dg, end_dummies)])
+    if (extra and extra_row) or side:
+        rws.append([])
+    if side:      # devices of their own gate (e.g. a diode of another bias line) as legs in the extra row
+        q = symmetric(side)
+        rws[-1].append(legs_to_segment(q, drains, gmap, source, gmap[q[0]], end_dummies))'''
+assert old in s; s=s.replace(old,new)
+old='''        (rws[-1] if extra_row else rws[0]).append(Segment(terms, gates, w=wx))'''
+new='''        (rws[-1] if (extra_row or side) else rws[0]).append(Segment(terms, gates, w=wx))'''
+assert old in s; s=s.replace(old,new)
+s=s.replace('''                     extra={k: dict(drain=v[0], fingers=v[1], w=v[2]) for k, v in (extra or {}).items()})
+    return spec''','''                     extra={k: dict(drain=v[0], fingers=v[1], w=v[2]) for k, v in (extra or {}).items()},
+                     side=dict(side or {}), gates=gmap)
+    return spec''')
+# tree with BN (G13 of g2-output-pad)
+old='''TREE_LEGS = dict(NI=2, NBP=2, NABP=4)
+TREE_DRAINS = dict(NI="ni", NBP="vbp", NABP="vabp")'''
+new='''TREE_LEGS = dict(NI=2, NBP=2, NABP=4)
+TREE_DRAINS = dict(NI="ni", NBP="vbp", NABP="vabp", BN="vbn")'''
+assert old in s; s=s.replace(old,new)
+old='''    args = dict(legs=TREE_LEGS, drains=TREE_DRAINS, extra=TREE_EXTRA)
+    args.update(k)
+    return nmirror(name="nmirror_tree_slot", rows=1, **args)'''
+new='''    args = dict(legs=dict(TREE_LEGS, BN=2), drains=TREE_DRAINS, extra=TREE_EXTRA, gates=dict(BN="vbn"))
+    args.update(k)
+    return nmirror(name="nmirror_tree_slot", rows=1, **args)'''
+assert old in s; s=s.replace(old,new)
+old='''    args = dict(legs=TREE_LEGS, drains=TREE_DRAINS, extra=TREE_EXTRA)
+    args.update(k)
+    args.setdefault("extra_row", True)
+    return nmirror(name="nmirror_tree_pad", rows=2, **args)'''
+new='''    args = dict(legs=TREE_LEGS, drains=TREE_DRAINS, extra=TREE_EXTRA, side=dict(BN=2), gates=dict(BN="vbn"))
+    args.update(k)
+    args.setdefault("extra_row", True)
+    return nmirror(name="nmirror_tree_pad", rows=2, **args)'''
+assert old in s; s=s.replace(old,new)
+s=s.replace('''    legs of 2 x 1.5 um / 6 um (NI 6 um, NBP 6 um, NABP 12 um), common source `vss`; NBPC (`vbpc`,
+    2 x 1.2 um = 2.4 um) as its own strip at the east end. Slot form: one row, 1-D common centroid."""''','''    legs of 2 x 1.5 um / 6 um (NI 6 um, NBP 6 um, NABP 12 um), and BN (the `vbn` diode, own gate `vbn`,
+    6 um; matching group G13 of `g2-output-pad`), common source `vss`; NBPC (`vbpc`, 2 x 1.2 um = 2.4 um)
+    as its own strip at the east end. Slot form: one row, 1-D common centroid."""''')
+s=s.replace('''    NBPC as its own strip in a third, short row (keeps the width near 70 um)."""''','''    BN (2 legs, gate `vbn`) and NBPC (strip) in a third, short row (keeps the width near 70 um)."""''')
+# new primitives
+old='''PRIMITIVES = {'''
+new='''def nab_d2s_pad(**k):
+    """Class-AB NMOS of the output pad's DDA (`d2s_mpdda_pd`, `g2-output-pad`), L 1 um:
+    row 0, group G10 (NCL = NCA, gate `vcn2`): NCL (d `l2`, s `ndl`) and NCA (d `a`, s `nda`), 8 um each as
+    4 fingers of 2 um, NCL NCL NCA NCA NCA NCA NCL NCL (the sources differ: strips break between them);
+    row 1, group G9 (gate `vabn`): FNL (d `ndl`, s `l1`, 12 um, 3 fingers of 4 um), ABN (d `nda`, s `b`,
+    4 um), RN2 (the `vabn` diode, s `dabn`, 3.25 um), one strip each, ABN next to RN2. End dummies of both
+    rows are off strips on `vss`."""
+    d10 = dict(L=dict(s="ndl", d="l2", g="vcn2"), A=dict(s="nda", d="a", g="vcn2"))
+    r0 = finger_row(list("LLAAAALL"), d10, dummy_gate="vcn2", dummy_strip="vss")
+    r1 = [Segment(["vss", "vss"], ["vss"], w=4.0),
+          Segment(["l1", "ndl", "l1", "ndl"], ["vabn"] * 3, w=4.0),
+          Segment(["b", "nda"], ["vabn"], w=4.0),
+          Segment(["dabn", "vabn"], ["vabn"], w=3.25),
+          Segment(["vss", "vss"], ["vss"], w=3.25)]
+    spec = ArraySpec(name="nab_d2s_pad", rows=[r0, r1], w=2.0, l=1.0, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="rows", pattern=["LLAAAALL (NCL, NCA)", "FNL | ABN | RN2"],
+                     legend=dict(NCL="L", NCA="A"), devices=d10, dummy_gate="vss (off strips)", end_dummies=1)
+    return spec
+
+
+def nmisc_d2s_pad(**k):
+    """Small NMOS of the output pad, not matched (`g2-output-pad` DEVICES.md): row 0: tree switches TGN
+    (`iref` - `ni`, gate `en_hv`, 2 / 0.7 um), TDN (`ni` - `vss`, `en_b`, 1 / 0.7), SABN (`vabn` - `vss`, `en_b`,
+    1 / 0.7), IEN (`en_b` - `vss`, `en_hv`, 1 / 0.7), BNC (the `vbnc` diode, 1 / 12 um), the `vcn2` stack DC3,
+    DC2, DC1 (diodes 2 / 2 um in series `vcn2` - `dc2` - `dc1` - `vss`); row 1: the enable pull-down PDE1,
+    PDE2 (0.5 / 50 um in series, `en_3v3` - `pde` - `vss`, gates `en_3v3`). Not here: SB (bulk on `vsso`)."""
+    r0 = [Segment(["iref", "ni", "vss", "vabn"], ["en_hv", "en_b", "en_b"], w=2.0, l=0.7),
+          Segment(["vss", "en_b"], ["en_hv"], w=1.0, l=0.7),
+          Segment(["vss", "vbnc"], ["vbnc"], w=1.0, l=12.0),
+          Segment(["vss", "dc1", "dc2", "vcn2"], ["dc1", "dc2", "vcn2"], w=2.0, l=2.0)]
+    r1 = [Segment(["vss", "pde", "en_3v3"], ["en_3v3", "en_3v3"], w=0.5, l=50.0)]
+    spec = ArraySpec(name="nmisc_d2s_pad", rows=[r0, r1], w=1.0, l=0.7, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="strips", pattern=["TGN TDN SABN | IEN | BNC | DC1 DC2 DC3", "PDE2 PDE1"], legend={})
+    return spec
+
+
+# Bandgap of the slot (claude/g2-slot, macros/bg_core_pd/netlist/source/bg_core_pd.spice, fde9cd5).
+def bg_npair_slot(**k):
+    """Bandgap NMOS pair (`bg_core_pd`): NA (diode `g`, s `ea`) and NB (d `vpc`, g `g`, s `eb`), 10 / 10 um each
+    as 2 fingers of 5 um, interdigitated A B B A (sources differ: NA's fingers are single strips, NB's two a
+    leg); end dummies as off strips on `vss` (no load on the emitter nodes)."""
+    devs = dict(A=dict(s="ea", d="g", g="g"), B=dict(s="eb", d="vpc", g="g"))
+    row = finger_row(list("ABBA"), devs, dummy_gate="g", dummy_strip="vss")
+    spec = ArraySpec(name="bg_npair_slot", rows=[row], w=5.0, l=10.0, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="finger_row", pattern=["ABBA"], legend=dict(NA="A", NB="B"),
+                     devices=dict(NA=devs["A"], NB=devs["B"]), dummy_gate="vss (off strips)", end_dummies=1)
+    return spec
+
+
+def bg_nsmall_slot(**k):
+    """Small NMOS of the bandgap (`bg_core_pd`): MS2 (d `ks`, g `g`, s `vss`, 10 / 1 um), SKS (d `ks`, g `en_b`,
+    s `vss`, 1 / 1 um), MS3 (d `vpg`, g `ks`, s `vss`, 0.5 / 2 um). One strip each."""
+    segs = [Segment(["vss", "ks"], ["g"], w=10.0, l=1.0),
+            Segment(["vss", "ks"], ["en_b"], w=1.0, l=1.0),
+            Segment(["vss", "vpg"], ["ks"], w=0.5, l=2.0)]
+    spec = ArraySpec(name="bg_nsmall_slot", rows=[segs], w=10.0, l=1.0, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="strips", pattern=["MS2 | SKS | MS3"], legend={})
+    return spec
+
+
+PRIMITIVES = {'''
+assert old in s; s=s.replace(old,new,1)
+s=s.replace('''    "nsw_s2d_pad": nsw_s2d_pad,
+}''','''    "nsw_s2d_pad": nsw_s2d_pad,
+    "nab_d2s_pad": nab_d2s_pad,
+    "nmisc_d2s_pad": nmisc_d2s_pad,
+    "bg_npair_slot": bg_npair_slot,
+    "bg_nsmall_slot": bg_nsmall_slot,
+}''')
+open(p,'w').write(s)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 2400 python3 scripts/primitives/nmos/run_nmos.py nmirror_tree_slot nmirror_tree_pad nab_d2s_pad nmisc_d2s_pad bg_npair_slot bg_nsmall_slot 2>&1 | tail -7
+```
+
+</details>
+
+*[Split PDE devices into separate rows and recheck (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/nmos_arrays.py'
+s=open(p).read()
+old='''    r1 = [Segment(["vss", "pde", "en_3v3"], ["en_3v3", "en_3v3"], w=0.5, l=50.0)]
+    spec = ArraySpec(name="nmisc_d2s_pad", rows=[r0, r1], w=1.0, l=0.7, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="strips", pattern=["TGN TDN SABN | IEN | BNC | DC1 DC2 DC3", "PDE2 PDE1"], legend={})'''
+new='''    r1 = [Segment(["pde", "en_3v3"], ["en_3v3"], w=0.5, l=50.0)]
+    r2 = [Segment(["vss", "pde"], ["en_3v3"], w=0.5, l=50.0)]
+    spec = ArraySpec(name="nmisc_d2s_pad", rows=[r0, r1, r2], w=1.0, l=0.7, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="strips", pattern=["TGN TDN SABN | IEN | BNC | DC1 DC2 DC3", "PDE1", "PDE2"], legend={})'''
+assert old in s; s=s.replace(old,new)
+s=s.replace('''DC2, DC1 (diodes 2 / 2 um in series `vcn2` - `dc2` - `dc1` - `vss`); row 1: the enable pull-down PDE1,
+    PDE2 (0.5 / 50 um in series, `en_3v3` - `pde` - `vss`, gates `en_3v3`). Not here: SB (bulk on `vsso`)."""''','''DC2, DC1 (diodes 2 / 2 um in series `vcn2` - `dc2` - `dc1` - `vss`); rows 1 and 2: the enable pull-down
+    PDE1, PDE2 (0.5 / 50 um in series, `en_3v3` - `pde` - `vss`, gates `en_3v3`), one per row so that the
+    cell stays narrower than a pad. Not here: SB (bulk on `vsso`)."""''')
+open(p,'w').write(s)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 1200 python3 scripts/primitives/nmos/run_nmos.py nmisc_d2s_pad 2>&1 | tail -1
+```
+
+</details>
+
+Now 60.3 µm wide and passing. Full rebuild of all 19 primitives, docs, then commit and push.
+
+*[Rebuild all, update docs, commit and push (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 3000 python3 scripts/primitives/nmos/run_nmos.py all 2>&1 | tail -20 && python3 - <<'EOF'
+p='scripts/primitives/nmos/doc_nmos.py'
+s=open(p).read()
+old='''**End dummies** sit on a quiet net'''
+new='''| `nab_d2s_pad` | `claude/g2-output-pad` DEVICES.md (5336c22), groups G10 (NCL, NCA 8/1) and G9 (FNL 12/1 nf 3, ABN 4/1, RN2 3.25/1) | G10: 4 fingers of 2 um each, `LLAAAALL`; G9: one strip each |
+| `nmisc_d2s_pad` | the same: TGN 2/0.7, TDN, SABN, IEN 1/0.7, BNC 1/12, DC1-3 2/2, PDE1/2 0.5/50 | strips; PDE1 and PDE2 in rows of their own |
+| `bg_npair_slot` | `claude/g2-slot` (fde9cd5) `macros/bg_core_pd/netlist/source/bg_core_pd.spice`: NA, NB 10/10 nf 2 | 2 fingers of 5 / 10 um each, `ABBA` |
+| `bg_nsmall_slot` | the same: MS2 10/1, SKS 1/1, MS3 0.5/2 | strips |
+
+The tree primitives also hold BN (the `vbn` diode, 6 / 6 um, own gate `vbn`; group G13 of `g2-output-pad`): in the
+slot form in the common-centroid row, in the pad form in the third row.
+
+**End dummies** sit on a quiet net'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+p='docs/migration/l1-nmos-arrays/SUMMARY.md'
+s=open(p).read()
+a=s.index("| Primitive | W x H (um) |"); b=s.index("All of these are verified")
+rows=["| Primitive | W x H (um) | PDK KLayout DRC | PDK KLayout LVS | Magic DRC | Magic + netgen | Doc + picture |","| --- | --- | --- | --- | --- | --- | --- |"]
+for ln in open('macros/nmos_primitives/verification/summary.txt').read().splitlines()[1:]:
+    f=ln.split()
+    rows.append(f"| `{f[0]}` | {f[1]} x {f[3]} | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |" if f[5:9]==['PASS']*4 else f"| `{f[0]}` | {f[1]} x {f[3]} | {f[5]} | {f[6]} | {f[7]} | {f[8]} | yes |")
+s=s[:a]+"\n".join(rows)+"\n\n"+s[b:]
+s=s.replace("""  - the output pad's tree diodes BN, BNC and the DC stack, and its switches (SB, SABN, TGN, TDN);
+  - the bandgap's NMOS pair (`g2-slot` `DEVICES.md` v2);
+  - the input pad's enable inverter IN and keeper KP (`s2d_en`; KP is 1 / 50 um).""","""  - SB of the output pad: its bulk is `vsso`, so it belongs with the pad's output block, not in a `vss` ring;
+  - the input pad's enable inverter IN and keeper KP (`s2d_en`; KP is 1 / 50 um).""")
+s=s.replace("""- **Width in the pads.** `nmirror_tree_pad` and `nsink_d2s_pad` are 72.6 um wide, slightly above the about
+  70 um of a pad: at L = 6 um the fingers are 6.6 um apart. Opening the west or east ring side for sharing saves
+  1.24 um per side.""","""- **Width in the pads.** `nmirror_tree_pad` (73.4 um) and `nsink_d2s_pad` (72.6 um) are slightly above the
+  about 70 um of a pad: at L = 6 um the fingers are 6.6 um apart. Opening the west or east ring side for sharing
+  saves 1.24 um per side. `g2-output-pad` `AREA_OPTIONS.md` considers moving the tree to the slot.""")
+open(p,'w').write(s)
+EOF
+python3 scripts/primitives/nmos/doc_nmos.py && git add -A scripts/primitives/nmos macros/nmos_primitives docs/migration/l1-nmos-arrays && git commit -q -m "nmos primitives : BN in the trees (G13), output pad class-AB NMOS (G9, G10) and small NMOS, bandgap NMOS pair and small NMOS; nineteen primitives, all pass PDK KLayout DRC/LVS, Magic DRC, netgen
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do git push -q origin claude/l1-nmos-arrays 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1
