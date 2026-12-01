@@ -31,6 +31,20 @@ In this repository: the October decks under `macros/*/verification/cace/` and th
 4. For each deck an ideal behavioural model of the block (controlled sources) and a deliberately wrong one (gain
    off by 2 %).
 
+5. **Matched-variation exploration (owner, 2026-12-01).** A CACE deck that shows the design principle at work:
+   how far the individual macro quantities may vary while their variations stay matched, so that the overall
+   specification holds. Over the joint corners (process, resistor, temperature, supply 3.0 / 3.3 / 5.0 / 5.5 V) and
+   a mismatch Monte Carlo, record without limits each macro's own quantities: the reference current and its
+   product with the unit resistor, the replica bias `vcm` / `vref`, and the pads' gain, bandwidth, usable swing,
+   phase margin and quiescent current. Check only the overall behaviour (each pad with the slot's reference and
+   replica bias, and the round trip) against `docs/SPEC.md`. Then break the matching on purpose: reference and
+   replica bias at one corner, pads at another (for example reference ss / pads ff and the reverse, and supply or
+   temperature differing between them), to show which overall limits the matching is what keeps. Give special
+   attention to **3.0 V**: 6 V devices on a 3 V supply leave little headroom, so report there the usable swing, the
+   devices closest to leaving saturation, and the margin left. Output: one table per corner set (macro quantities
+   versus overall result) and a short plain-text conclusion. Not an acceptance gate for the other sessions; it
+   runs on behavioural models until the real netlists exist, and on the real ones afterwards.
+
 **Acceptance:** each deck passes on its ideal model and fails on the wrong one; the CACE summary files of both runs
 are committed. Push the two pad decks first, within four hours.
 
