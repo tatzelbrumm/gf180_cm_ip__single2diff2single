@@ -1,14 +1,25 @@
 """slot_16 with behavioural pads: every mode and power state (task acceptance 3). Typical corner unless given.
 Writes one line per case: control states, pad currents, vcm / vref, the round trip, supply currents."""
-import sys, os, json
+import sys, os, json, re
 sys.path.insert(0, os.path.dirname(__file__))
 from simlib import header, run_deck
+TMAX = "0.2u"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 AS = "/foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice"
+def _inline_linear_caps(path):
+    """The slot-level decks only: cap_nmos_06v0_b instances become linear capacitors of 2.0 fF/um2 x W x L (the model's
+    value between 0.5 and 1.5 V); the nonlinear model stops the transient at enable edges (timestep too small)."""
+    out = []
+    for l in open(path):
+        m = re.match(r"^(X\w+) (\S+) (\S+) cap_nmos_06v0_b c_width=([0-9.]+)u c_length=([0-9.]+)u", l)
+        out.append(f"C{m.group(1)[1:]} {m.group(2)} {m.group(3)} {2.0e-15*float(m.group(4))*float(m.group(5))}\n" if m else l)
+    return "".join(out)
+
 INC = (f".include {AS}\n.include {ROOT}/macros/slot_16/netlist/standins/analog_switch_small.spice\n"
        f".include {ROOT}/macros/slot_16/netlist/standins/pads_behavioural.spice\n"
        + "".join(f".include {ROOT}/macros/{m}/netlist/source/{m}.spice\n" for m in
-                 ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "pad_ref_rb", "s16_ctrl", "slot_16"]))
+                 ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "s16_ctrl", "slot_16"])
+       + _inline_linear_caps(f"{ROOT}/macros/pad_ref_rb/netlist/source/pad_ref_rb.spice"))
 
 # name: (enable, {dig_in bits}, v3 on, v5 on, ext drive on bus2/3)
 CASES = {
@@ -41,7 +52,7 @@ def deck(case, ring=3.3, corner="typical", temp=27, tstop=120e-6):
     if feed:
         L.append("Bf0 f0 0 V = { v(vcm_n) + 0.2 }\nBf1 f1 0 V = { v(vcm_n) - 0.2 }\nRf0 f0 bus0 1k\nRf1 f1 bus1 1k\n")
     if ext:
-        L.append("Ve2 e2 0 1.25\nVe3 e3 0 0.55\nRe2 e2 vcm_n 10k\nRe3 e3 vref_n 10k\n")
+        L.append("Ve2 e2 0 PWL(0 0 20u 0 25u 1.25)\nVe3 e3 0 PWL(0 0 20u 0 25u 0.55)\nRe2 e2 vcm_n 10k\nRe3 e3 vref_n 10k\n")
     L.append("XS v3 0 v5 0 enable d0 d1 d2 d3 d4 d5 d6 bus0 bus1 vcm_n vref_n "
              "outp outn vcm_s vref_s ir0 en0 en0b vinp vinn vref1 ir1 en1 en1b "
              + " ".join(f"do{k}" for k in range(12)) + " slot_16\n")
@@ -52,7 +63,7 @@ def deck(case, ring=3.3, corner="typical", temp=27, tstop=120e-6):
     meas = [("en3", "v(en0)"), ("en3b", "v(en0b)"), ("iref0", "i(vai0)"), ("iref1", "i(vai1)"), ("vcm", "v(vcm_n)"),
             ("vref", "v(vref_n)"), ("outp", "v(outp)"), ("outn", "v(outn)"), ("vinp", "v(vinp)"), ("vinn", "v(vinn)"),
             ("padout", "v(padout)"), ("bus0", "v(bus0)"), ("bus1", "v(bus1)"), ("i5", "i(v5)"), ("i3", "i(v3)")]
-    L.append(".option rshunt=1e12\n" + f".control\ntran 0.5u {tstop}\n" + "".join(
+    L.append(".option rshunt=1e12\n" + f".control\ntran 0.5u {tstop} 0 {TMAX}\n" + "".join(
         f"meas tran {n} avg {e} from={tstop*0.8} to={tstop}\necho MEAS {n} $&{n}\n" for n, e in meas) + ".endc\n.end\n")
     return "".join(L)
 

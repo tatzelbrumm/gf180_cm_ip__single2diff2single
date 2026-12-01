@@ -4,30 +4,30 @@
 * fallback reference of slot 16. Port of this repository's macros/ClassABBias ClassABBiasBG (October GF180 redesign
 * of the IHP bg_core, scripts/bg_reference.spice) with these changes:
 *  - nfet_03v3 / pfet_03v3 -> nfet_06v0 / pfet_06v0 (common rules: the pads' devices);
-*  - ppolyf_u_3k -> ppolyf_u_1k (common rules: the pads' unit resistor, so the current follows 1 / R of the pads);
+*  - ppolyf_u_3k -> ppolyf_u_1k_6p0 (common rules: the pads' unit resistor, the 6 V variant as the pads use, so the current follows 1 / R of the pads);
 *  - branch current 2.5 -> 5 uA, so the resistors halve (area under the papst_text art); every output leg is 1:1 with
 *    a branch (in bias_dist_pd, on vpg / vpc), the core has no output device of its own;
-*  - long NMOS pair (L 20 um) against the line sensitivity on vdd_5v0 (NB's V_DS follows vdd);
+*  - NMOS pair 10u / 10u (20u / 20u gave the same DC result; shrunk for the area under the art, g2-slot 2026-12-01);
 *  - resistors rebalanced for ppolyf_u_1k's temperature coefficient (R0 34 um, R1A / R1B 216 / 196 um, 1 um wide:
 *    typical, 3.3 V: 4.88 .. 5.03 uA over -40 .. 125 C; the 3k values gave -9 % over temperature).
 * Each branch carries V_BE1 / R1 + U_T ln 8 / R0 (Q2 = 8 x Q1); ea = eb forced by NA / NB; the PMOS mirror PA / PB with
 * the wide-swing cascode (PBC closes the diode, vpc = vpg - I RC) makes the branch currents equal.
 * Ports: vdd vss vpg vpc en en_b.  Disabled (en = 0): SPG pulls vpg to vdd, SKS pulls ks to vss, MS1 off.
 .subckt bg_core_pd vdd vss vpg vpc en en_b
-.param wpm=24u lpm=4u wpc=12u lpc=1u wn=20u lnp=20u rw=1u
+.param wpm=24u lpm=4u wpc=12u lpc=1u wn=10u lnp=10u rw=1u
 + r1a=216u r0=34u r1b=196u rc=75u
 XPB cb vpg vdd vdd pfet_06v0 W={wpm} L={lpm} nf=4
 XPBC vpg vpc cb vdd pfet_06v0 W={wpc} L={lpc} nf=2
 XPA ca vpg vdd vdd pfet_06v0 W={wpm} L={lpm} nf=4
 XPAC g vpc ca vdd pfet_06v0 W={wpc} L={lpc} nf=2
-XRC vpg vpc vss ppolyf_u_1k r_width={rw} r_length={rc}
+XRC vpg vpc vss ppolyf_u_1k_6p0 r_width={rw} r_length={rc}
 XNA g g ea vss nfet_06v0 W={wn} L={lnp} nf=2
 XNB vpc g eb vss nfet_06v0 W={wn} L={lnp} nf=2
 XQ1 vss vss ea pnp_05p00x05p00 m=1
-XR1A ea vss vss ppolyf_u_1k r_width={rw} r_length={r1a}
-XR0 eb e2 vss ppolyf_u_1k r_width={rw} r_length={r0}
+XR1A ea vss vss ppolyf_u_1k_6p0 r_width={rw} r_length={r1a}
+XR0 eb e2 vss ppolyf_u_1k_6p0 r_width={rw} r_length={r0}
 XQ2 vss vss e2 pnp_05p00x05p00 m=8
-XR1B eb vss vss ppolyf_u_1k r_width={rw} r_length={r1b}
+XR1B eb vss vss ppolyf_u_1k_6p0 r_width={rw} r_length={r1b}
 XMS1 ks en_b vdd vdd pfet_06v0 W=0.3u L=50u nf=1
 XMS2 ks g vss vss nfet_06v0 W=10u L=1u nf=1
 XMS3 vpg ks vss vss nfet_06v0 W=0.5u L=2u nf=1

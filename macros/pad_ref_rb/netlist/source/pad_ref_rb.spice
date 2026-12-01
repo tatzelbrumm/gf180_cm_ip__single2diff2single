@@ -4,10 +4,14 @@
 * port of the IHP macros/pad_ref_rb, vcm_rb, vref_s2d_rb (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, branch
 * claude/c4-replica-bias). Topology unchanged; sg13_hv_nmos / sg13_hv_pmos -> nfet_06v0 / pfet_06v0; switches at the
 * 6 V minimum lengths (NMOS 0.7 um, PMOS 0.6 um); bypass capacitors as cap_nmos_06v0_b (common rules: MOS capacitors; the _b type keeps 1.8 .. 2.1 fF/um2 from 0 to 1.5 V, cap_nmos_06v0 drops to 0.26 fF/um2 at vref = 0.5 V).
-* PROVISIONAL SIZES: the replicas copy the pad devices, which the sessions g2-input-pad / g2-output-pad are
-* re-deriving. Until they publish DEVICES.md, every replica device keeps its IHP size (W, L, fingers), which is
-* also the pads' starting point (common rules: "keep the IHP topology, re-derive sizes"). The shared unit cell's
-* input device (pfet_06v0 W 20u L 1u nf 2, common rules) is used as is. Re-sync the parameters below when the pads change.
+* SIZES copy the input pad's devices, docs/migration/g2-input-pad/DEVICES.md v1 (branch claude/g2-input-pad, e5ac3e4):
+*   unit tail pfet_06v0 20u/4u nf 2 (5 uA)      -> TR, BT, dummies MDT
+*   unit input pfet_06v0 20u/1u nf 2, own well  -> MR, BA, BB
+*   fold cascode CX nfet_06v0 10u/2u (5 uA)     -> CY (one CX), F (4 x CX at 1/3 of the current)
+*   sink finger nfet_06v0 6u/6u (5 uA)          -> SY;  tree NI 6u/6u, NBP / NBPC ratio 0.4 = 2.4u/6u
+*   tree BP 20u/4u nf 2 at 5 uA                 -> replica BP 8u/4u at 2 uA (same density, = the pad's PBNC)
+*   tree BNC 1u/15u at 2 uA                     -> BNC 1u/15u
+* Re-sync when the pads change (the replica is only as good as the copy).
 * Ports: vdd vss iref vcm vref en en_b
 *   vdd / vss: the slot's vdd_5v0 / vss_5v0 (= the pads' DVDD / DVSS behind the slot's power gate).
 *   iref: 5 uA SOURCED into the cell (bias_dist_pd output 0).  en / en_b: 5 V levels.
@@ -21,10 +25,10 @@ XTGP ni en_b iref vdd pfet_06v0 W=1u L=0.6u nf=1
 XTDN ni en_b vss vss nfet_06v0 W=1u L=0.7u nf=1
 XNI ni ni vss vss nfet_06v0 W=6u L=6u nf=1
 XNBP vbp ni vss vss nfet_06v0 W=2.4u L=6u nf=1
-XBP vbp vbp vdd vdd pfet_06v0 W=2u L=6u nf=1
-XPBNC vbnc vbp vdd vdd pfet_06v0 W=2u L=6u nf=1
-XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=8u nf=1
-XMDPBN vdd vbp vdd vdd pfet_06v0 W=5u L=6u nf=1
+XBP vbp vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
+XPBNC vbnc vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
+XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=15u nf=1
+XMDPBN vdd vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
 XMDTN6 vss ni vss vss nfet_06v0 W=2u L=6u nf=1
 XMDTN7 vss ni vss vss nfet_06v0 W=2.4u L=6u nf=1
 .ends bias_tree_rb
@@ -32,31 +36,31 @@ XMDTN7 vss ni vss vss nfet_06v0 W=2.4u L=6u nf=1
 * vcm_rb: centre of the band where both pads stay linear. gh = top-edge detector (unit tail + input follower),
 * xp = fold-node replica, m = average by three PMOS diodes, vcm = m buffered by a 5-transistor OTA of unit devices.
 .subckt vcm_rb vdd vss ni vbp vbnc vcm en_b
-XTR ts vbp vdd vdd pfet_06v0 W=5u L=6u nf=1
+XTR ts vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
 XMR gh gh ts ts pfet_06v0 W=20u L=1u nf=2
 XSH1 gh ni vss vss nfet_06v0 W=2.4u L=6u nf=1
 XSH2 gh ni vss vss nfet_06v0 W=2.4u L=6u nf=1
-XCY vdd vbnc xp vss nfet_06v0 W=15u L=3u nf=1
+XCY vdd vbnc xp vss nfet_06v0 W=10u L=2u nf=1
 XSY xp ni vss vss nfet_06v0 W=6u L=6u nf=1
 XSU m m gh gh pfet_06v0 W=1u L=4u nf=1
 XSL1 xp xp m m pfet_06v0 W=1u L=4u nf=1
 XSL2 xp xp m m pfet_06v0 W=1u L=4u nf=1
-XBT bt vbp vdd vdd pfet_06v0 W=5u L=6u nf=1
+XBT bt vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
 XBA bd m bt bt pfet_06v0 W=20u L=1u nf=2
 XBB vcm vcm bt bt pfet_06v0 W=20u L=1u nf=2
 XBD bd bd vss vss nfet_06v0 W=6u L=6u nf=1
 XBM vcm bd vss vss nfet_06v0 W=6u L=6u nf=1
 XCB vcm vss cap_nmos_06v0_b c_width=12u c_length=12u
 XSPD vcm en_b vss vss nfet_06v0 W=1u L=0.7u nf=1
-XMDT1 vdd vbp vdd vdd pfet_06v0 W=5u L=6u nf=1
-XMDT0 vdd vbp vdd vdd pfet_06v0 W=5u L=6u nf=1
+XMDT1 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
+XMDT0 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
 XMDM1 vss bd vss vss nfet_06v0 W=2u L=6u nf=1
 XMDM0 vss bd vss vss nfet_06v0 W=2u L=6u nf=1
 .ends vcm_rb
 
 * vref_s2d_rb: vref = vbnc - V_GS(F), an x-node replica at low current density.
 .subckt vref_s2d_rb vdd vss ni vbnc vref en_b
-XF vdd vbnc vref vss nfet_06v0 W=60u L=3u nf=4
+XF vdd vbnc vref vss nfet_06v0 W=40u L=2u nf=4
 XSF vref ni vss vss nfet_06v0 W=2u L=6u nf=1
 XSPD vref en_b vss vss nfet_06v0 W=1u L=0.7u nf=1
 .ends vref_s2d_rb

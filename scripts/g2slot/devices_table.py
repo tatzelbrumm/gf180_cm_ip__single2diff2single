@@ -22,7 +22,13 @@ def evalp(expr, params):
 
 def parse(path):
     subs, cur, params = {}, None, {}
+    joined = []
     for line in open(path):
+        if line.startswith("+") and joined:
+            joined[-1] = joined[-1].rstrip("\n") + " " + line[1:]
+        else:
+            joined.append(line)
+    for line in joined:
         line = line.strip()
         if line.lower().startswith(".subckt"):
             cur = line.split()[1]; subs[cur] = []; params = {}

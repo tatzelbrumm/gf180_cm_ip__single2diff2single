@@ -8,7 +8,7 @@ from simlib import header, run_deck, MOS_CORNERS, TEMPS
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../docs/migration/g2-slot/results"))
 
 def runit(corner, temp):
-    d = header(corner, temp=temp) + "V1 a 0 1\nXR a 0 0 ppolyf_u_1k r_width=1u r_length=150u\n.control\nop\necho MEAS i $&v1#branch\n.endc\n.end\n"
+    d = header(corner, temp=temp) + "V1 a 0 1\nXR a 0 0 ppolyf_u_1k_6p0 r_width=1u r_length=150u\n.control\nop\necho MEAS i $&v1#branch\n.endc\n.end\n"
     d = d.replace("$&v1#branch", "\"$&i(v1)\"") if False else d
     d = d.replace(".control\nop\necho MEAS i $&v1#branch\n", ".control\nop\nlet ii = -i(v1)\necho MEAS i $&ii\n")
     vals, out = run_deck(d)
