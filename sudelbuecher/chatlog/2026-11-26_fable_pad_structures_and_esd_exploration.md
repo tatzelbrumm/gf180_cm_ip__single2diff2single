@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 14:54; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:00; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -9679,7 +9679,7 @@ Tying off digital control inputs are an easy task towards the very end, as decis
 
 **Assistant:**
 
-*[Record that tie-offs and the choice of test modes come last; update the chat log; push both branches (in the cloud container).]*
+*[Record that tie-offs and the choice of test modes come last; update the chat log; push both branches (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -9707,6 +9707,216 @@ git add docs layout; git commit -q -m "docs : tie-offs of the pads' digital cont
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git ls-remote origin refs/heads/pad_esd_exploration | cut -c1-7
 N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; cd $N; git fetch -q origin sudel_buecher; git merge -q --ff-only origin/sudel_buecher; ( cd sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1 ); git add sudelbuecher; git commit -q -m "sudelbuecher : pad structures chat log brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7
+```
+
+</details>
+
+Agreed, and recorded: tying off the pads' digital control inputs, together with the choice of options and test modes, is now the last step of the harness stage and stays open until then (section 9.4 of `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` on the branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single`).
+
+The slot session's task file now says to keep the mode decoding in one small block whose inputs can be reassigned or tied off late, so a decision at short notice costs a small edit and not a redesign.
+
+Chat log is current. The ten sessions are still waiting for your go and the effort level.
+
+## Turn 33 — 2026-12-01 14:58
+
+**User:**
+
+You got the stretto idea. For IHP, there were agents for nmos and pmos matched arrays, probably with shared skills.
+As for making glue and test logic designable on short notice, select transmission gates and level shifters from harness infrastructure or others' designs and build a macro library, bottom-up, following the conventions in sg13cmos5l_chipalooza_analog_project and its counterpart for gf180 (can you find it in RTEdwards's github or related repositories?)
+
+**Assistant:**
+
+*[Update the chat log and search GitHub for the Chipalooza analog project templates (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; ( cd $N && git fetch -q origin sudel_buecher && git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1 )
+echo "== GitHub repository search"; for q in 'chipalooza in:name' 'chipalooza_analog_project' 'gf180mcu analog_project in:name' 'user:RTimothyEdwards gf180mcu'; do echo "-- $q"; gh api -X GET search/repositories -f q="$q" -f per_page=30 --jq '.items[] | "\(.full_name)  [\(.pushed_at[0:10])]  \(.description // "" | .[0:90])"' 2>&1 | head -30; done
+```
+
+</details>
+
+*[Clone the two project templates and the harness owner's switch and bias libraries read-only, and read the GF180 template's README and layout (in the cloud container; 75 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /home/user/upstream && cd /home/user/upstream; for r in Belal-Elshinnawey/gf180mcu_chipalooza_analog_project simi1505/sg13cmos5l_chipalooza_analog_project RTimothyEdwards/gf180mcu_ocd_ip__analog_switches RTimothyEdwards/gf180mcu_ocd_ip__biasgen; do d=$(basename $r); [ -d $d ] || git clone -q --depth 1 https://github.com/$r $d 2>&1 | tail -1; echo "===== $r @ $(git -C $d log -1 --format='%h %ad' --date=short)"; ls $d | tr '\n' ' '; echo; done
+echo "===== is the gf180 template a fork / who made it"; gh api repos/Belal-Elshinnawey/gf180mcu_chipalooza_analog_project --jq '{fork, parent: (.parent.full_name // null), license: (.license.spdx_id // null), created_at}' 2>&1 | head -5; gh api repos/simi1505/sg13cmos5l_chipalooza_analog_project --jq '{fork, parent: (.parent.full_name // null), license: (.license.spdx_id // null), created_at}' 2>&1 | head -5
+cd gf180mcu_chipalooza_analog_project; echo "===== gf180 template README (head)"; sed -n 1,60p README.md | cut -c1-200; echo "== tree (2 levels)"; find . -maxdepth 2 -not -path './.git*' | sort | head -60 | tr '\n' ' '
+```
+
+</details>
+
+*[Read the licences, the cell lists of the harness owner's switch and bias libraries, and the template's top cell and KLayout LVS recipe (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/upstream; for d in gf180mcu_chipalooza_analog_project sg13cmos5l_chipalooza_analog_project gf180mcu_ocd_ip__analog_switches gf180mcu_ocd_ip__biasgen; do echo "== $d LICENSE: $(head -3 $d/LICENSE | tr '\n' ' ' | cut -c1-110)"; done
+echo "== analog_switches README"; cut -c1-220 gf180mcu_ocd_ip__analog_switches/README | head -40; echo "-- xschem:"; ls gf180mcu_ocd_ip__analog_switches/xschem | grep '\.sch$' | tr '\n' ' '; echo; echo "-- magic:"; ls gf180mcu_ocd_ip__analog_switches/magic | grep '\.mag$' | head -40 | tr '\n' ' '
+echo; echo "== biasgen xschem:"; ls gf180mcu_ocd_ip__biasgen/xschem | grep '\.sch$' | tr '\n' ' '; echo; ls gf180mcu_ocd_ip__biasgen/doc gf180mcu_ocd_ip__biasgen/gds 2>/dev/null | head -20 | tr '\n' ' '
+echo; echo "== template: top cell, macros, klayout-lvs recipe"; cat gf180mcu_chipalooza_analog_project/.top_cell 2>/dev/null; ls gf180mcu_chipalooza_analog_project/macros/inverter gf180mcu_chipalooza_analog_project/macros/counter | tr '\n' ' '; echo; grep -n -A12 '^klayout-lvs:' gf180mcu_chipalooza_analog_project/Makefile | cut -c1-200 | head -24
+echo "== harness fork: mention of a project template"; grep -rn -i 'analog_project\|template' /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/README* 2>/dev/null | cut -c1-200 | head -8; grep -rn -i 'analog_switches\|biasgen\|ip__por' /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/.gitmodules /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/Makefile 2>/dev/null | cut -c1-160 | head -10
+```
+
+</details>
+
+*[Record the findings in the plan, recut the primitive sessions, add the macro-library task, update journal and chat log, push both branches (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; cd /home/user/gf180_cm_ip__single2diff2single; python3 -I - <<'EOF'
+def sub(p, pairs):
+    s=open(p).read()
+    for a,b in pairs:
+        assert s.count(a)==1, (p,a[:60]); s=s.replace(a,b)
+    open(p,'w').write(s)
+s=open('docs/MIGRATION_ASSESSMENT_AND_PLAN.md').read().rstrip('\n')
+s+='''
+
+### 9.6 Primitive sessions by device kind; a macro library for glue and test logic; the project template (owner, 2026-12-01)
+
+The owner confirmed the reading of stretto in 9.1 and added: for IHP "there were agents for nmos and pmos matched
+arrays, probably with shared skills", and: "As for making glue and test logic designable on short notice, select
+transmission gates and level shifters from harness infrastructure or others' designs and build a macro library,
+bottom-up, following the conventions in sg13cmos5l_chipalooza_analog_project and its counterpart for gf180".
+
+**Found [V]** (GitHub repository search, then read-only clones):
+
+| What | Where | Notes |
+| --- | --- | --- |
+| The IHP project template | `simi1505/sg13cmos5l_chipalooza_analog_project` (`c72f665`, 2026-08-28) | Solderpad 2.1; this repository's folder layout and Makefiles descend from it |
+| Its counterpart for GF180 | `Belal-Elshinnawey/gf180mcu_chipalooza_analog_project` (`7b6e5c6`, 2026-11-20), "Chipalooza template for gf180 submission" | Solderpad 2.1. Not in the harness owner's account. Top cell `slot_<N>` (file `.top_cell`), which is what the harness expects. Makefile targets for KLayout DRC, KLayout layout-versus-schematic (through `sak-lvs.sh -d -k`), KLayout extraction, the Magic equivalents, fill, and `top-schem` / `top-layout SLOT=<N>` that sync the top cell to a slot wrapper's pins. Example macros `inverter`, `counter` |
+| Harness infrastructure: switches | `RTimothyEdwards/gf180mcu_ocd_ip__analog_switches` (`c21d8c0`), a submodule of the harness | Apache 2.0. `analog_switch_small`, `analog_switch_med`, `analog_pswitch_small`, `sw_lvl_shift`, gate drives, `power_stage`; schematics and Magic layouts |
+| Harness infrastructure: bias and logic | `RTimothyEdwards/gf180mcu_ocd_ip__biasgen` (`96a93f8`), a submodule of the harness | Apache 2.0. `xgate`, `level_shift_5v`, `hv_inv_1`; also a bandgap, a bias generator, and class-AB buffers and folded cascodes in 3.3 V and 5 V versions, with GDS, LEF and CACE |
+
+I did not check which account the GF180 template was first published under or whether it is a fork (the GitHub
+interface refused that lookup for this session).
+
+**What changes:**
+
+- The primitive sessions are cut by device kind, with one shared generator library: `l1-nmos-arrays`,
+  `l1-pmos-arrays`, `l1-passives` (poly resistors, MOS capacitors, the bandgap's PNP array), and
+  `l1-logic-macros` (below). Eleven sessions then start together.
+- **Macro library for glue and test logic** (`l1-logic-macros`): transmission gates, level shifters, inverters and
+  the few gates the control needs, taken with their layouts from the two harness libraries above, checked, and
+  filed as macros in this repository in the template's form. The slot's control is then composed from these
+  macros, so a late decision on options and test modes is a recomposition, not a design.
+- **Conventions:** all sessions follow the GF180 template's folder layout, target names and file names for
+  macros. The flow session starts from the template's Makefile recipes instead of inventing commands.
+- **Top cell name:** the template and the hand-off repository both use `slot_16`. This supports resolving the
+  conflict noted in `CLAUDE.md` section 1 in favour of `slot_16` for what the harness reads; the owner decides.
+'''
+open('docs/MIGRATION_ASSESSMENT_AND_PLAN.md','w').write(s+'\n')
+sub('docs/launch/COMMON_RULES.md',[
+("- **Device tables:**",
+ "- **Conventions:** macros follow the GF180 project template `https://github.com/Belal-Elshinnawey/\n  gf180mcu_chipalooza_analog_project` (clone anonymously, read only): folder layout per macro (`schematic/xschem`,\n  `layout`, `netlist`, `testbenches`, `verification`, `final`), file names, and the names of its Makefile targets\n  (`klayout-drc`, `klayout-lvs`, `klayout-pex`, `magic-drc`, `magic-lvs`, `magic-pex`). Its recipes show the working\n  commands (for example KLayout layout-versus-schematic through `sak-lvs.sh -d -k`).\n- **Glue and test logic come from the macro library** of the session `l1-logic-macros` (`macros/glue/`), which is\n  built from the harness's own switch and level-shifter cells. Do not design logic cells of your own.\n- **Device tables:**"),
+])
+sub('docs/launch/G1_klayout_flow_TASK.md',[
+("**Known from earlier work**",
+ "**Start from the GF180 project template** (`https://github.com/Belal-Elshinnawey/gf180mcu_chipalooza_analog_project`,\nclone anonymously): its Makefile has working recipes for `klayout-drc`, `klayout-lvs` (through `sak-lvs.sh -d -k`),\n`klayout-pex`, `magic-drc`, `magic-lvs`, `magic-pex` and `gds-fill`, and its `macros/inverter` is a complete example.\nReproduce those recipes on your first cell before trying anything of your own; `FLOW.md` then documents the\ntemplate's commands as they run in this container, and what had to be changed, if anything.\n\n**Known from earlier work**"),
+])
+# primitive sessions by device kind
+p='docs/launch/L1_primitives_TASK.md'; s=open(p).read()
+i=s.index('Session names and branches:'); j=s.index('**Goal:**')
+s=s[:i]+'''Session names and branches: `l1-nmos-arrays` (`claude/l1-nmos-arrays`), `l1-pmos-arrays` (`claude/l1-pmos-arrays`),
+`l1-passives` (`claude/l1-passives`). Your first message says which one you are. Read `docs/launch/COMMON_RULES.md`
+first. (A fourth primitive session, `l1-logic-macros`, has its own task file.)
+
+The two array sessions share their skills: one generator for a matched transistor array, with the polarity as a
+parameter, in the shared library `scripts/primitives/` of the session `g1-klayout-flow`. Put what is specific to your
+polarity into a module of your own; when you must change the shared generator, say so at the top of your summary,
+because the other array session uses it too.
+
+'''+s[j:]
+i=s.index('| Session | Primitives | Provisional sizes |'); j=s.index('**Constraints:**')
+s=s[:i]+'''| Session | Primitives | Provisional sizes |
+| --- | --- | --- |
+| `l1-pmos-arrays` | the PMOS pairs of the unit cell of both pads (split tails), as an array of six (input pad) or four (output pad) identical units, common centroid, with room for the degeneration resistors of `l1-passives` between the sources; PMOS mirrors, cascodes and the cascoded diode of the common-mode feedback; PMOS switches of the power-down; the PMOS devices of the references and the replica bias | pair `pfet_06v0` W 20 um, L 1 um, 2 fingers each; the rest from IHP `macros/sg13cmos5l_IOPadSingle2Diff/netlist/source/s2d_mpdda.spice`, `macros/bias_tree_pd/netlist/source/`, L not below 1 um |
+| `l1-nmos-arrays` | NMOS mirrors and cascodes of the bias trees and of the folded cascode, ratios as parameters; the diode that receives `iref`; NMOS switches; the NMOS devices of the Oguey-Aebischer core and of the replica bias | from the same IHP netlists and `macros/OgueyAebischerBias/`, with `nfet_06v0`, L not below 1 um |
+| `l1-passives` | the degeneration resistor (150 kOhm of `ppolyf_u_1k` in four segments) as a matched array for six and for four units, with dummies; the bandgap's resistors; MOS capacitors (load and Miller) with their series resistors; the bandgap's PNP array 8 : 1 | capacitors about 250 um2 each; resistor values of the bandgap from `macros/ClassABBias/ClassABBiasBG`, re-expressed in `ppolyf_u_1k` |
+
+'''+s[j:]
+open(p,'w').write(s)
+EOF
+cat > docs/launch/L1_logic_macros_TASK.md <<'EOF'
+# Task L1-logic-macros: a macro library for glue and test logic, from the harness's own cells
+
+Session name `l1-logic-macros`. Branch `claude/l1-logic-macros`. Read `docs/launch/COMMON_RULES.md` first.
+
+**Goal:** a small library of ready, checked macros (transmission gates, level shifters, inverters, the few gates a
+mode decoder needs) so that the slot's glue and test logic can be composed, and recomposed at short notice, without
+designing a cell. The owner decides the options and test modes late; the library is what makes that cheap.
+
+**Take the cells, do not design them.** Sources, both submodules of the harness and under the Apache 2.0 licence
+(clone anonymously, read only; keep their copyright and licence notices with every file you take):
+
+- `https://github.com/RTimothyEdwards/gf180mcu_ocd_ip__analog_switches`: `analog_switch_small`, `analog_switch_med`,
+  `analog_pswitch_small`, `sw_lvl_shift`, `gate_drive_3v3` (xschem schematics, Magic layouts).
+- `https://github.com/RTimothyEdwards/gf180mcu_ocd_ip__biasgen`: `xgate`, `level_shift_5v`, `hv_inv_1` (xschem,
+  Magic).
+- For plain 3.3 V gates (inverter, NAND, NOR): the standard cell libraries installed with the PDK, or the
+  template's `macros/inverter`. Other participants' public designs only if these do not suffice, and only with a
+  licence that allows it; name source, commit and licence.
+
+**Deliver** in `macros/glue/`, one macro per cell in the form of the GF180 project template (common rules):
+
+1. For each cell: schematic and symbol (xschem), layout (the source's Magic layout converted to GDS, unchanged),
+   netlist, and a provenance line (repository, commit, path, licence, sha256 of the source file).
+2. Checks per cell: KLayout DRC with the PDK deck; layout-versus-schematic (the flow of the session
+   `g1-klayout-flow`; Magic and netgen if KLayout does not handle a cell); a testbench that shows the function at
+   3.0, 3.3, 5.0 and 5.5 V on the relevant supplies: on-resistance and leakage of the switches over the signal
+   range, thresholds and delays of the level shifters.
+3. `macros/glue/README.md`: one table of the library (cell, function, supplies and logic levels, size, pins, what
+   its output does when its supply is absent), and which cell to use for which job: a switch onto an analog bus, a
+   3.3 V to ring-supply level shift for `en_3v3` / `en_3v3_b`, a mode decoder input.
+4. The fail-safe question, answered by simulation: with the slot's supplies off and the pad ring up, what do the
+   level shifter's outputs do? The pads' enables must then be inactive. If no source cell does that, say so at
+   once; the IHP design solved it with a shifter that needs no low-voltage supply (`macros/en_ctrl_3v3` on branch
+   `claude/c4-replica-bias` of the IHP repository), and porting that one cell is then the single exception to
+   "do not design".
+5. A row placer: a script that places a list of library macros in a row with shared supply rails and writes the
+   GDS and the matching netlist, so that the slot session can compose its control block from a table.
+
+**Acceptance:** every cell of the README table passes its checks, with the report files cited; the row placer
+produces a DRC-clean row of at least three different macros whose layout-versus-schematic matches.
+
+**Order:** one transmission gate and one level shifter complete first, pushed within three hours.
+EOF
+git add docs; git commit -q -m "docs : primitive sessions by device kind, macro library for glue and test logic from the harness's cells, the GF180 project template as convention (plan 9.6, task files)
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git ls-remote origin refs/heads/pad_esd_exploration | cut -c1-7
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; cd $N; git fetch -q origin sudel_buecher; git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher
+python3 -I - <<'EOF'
+p='logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md'; s=open(p).read()
+a="## Not checked (summary)"; assert s.count(a)==1
+e='''## 34. Template and harness libraries found; primitive sessions recut; macro library task (2026-12-01)
+
+- Christoph: tie-offs and the choice of test modes come last; the IHP run had agents for NMOS and PMOS matched
+  arrays with shared skills; glue and test logic from a macro library built from harness cells, following the
+  project templates; could I find the GF180 template.
+- GitHub repository search (`gh api search/repositories`, four queries) found
+  `Belal-Elshinnawey/gf180mcu_chipalooza_analog_project` and `simi1505/sg13cmos5l_chipalooza_analog_project`, and in
+  the harness owner's account `gf180mcu_ocd_ip__analog_switches` and `gf180mcu_ocd_ip__biasgen`. Cloned all four
+  read-only (`7b6e5c6`, `c72f665`, `c21d8c0`, `96a93f8`); read licences, cell lists, the GF180 template's README head,
+  its `.top_cell` (`slot_1`) and its `klayout-lvs` recipe. The harness fork's `.gitmodules` lists the two libraries
+  as submodules. A lookup of fork status through the GitHub interface was refused for this session.
+- Plan section 9.6 and task files: primitive sessions `l1-nmos-arrays`, `l1-pmos-arrays`, `l1-passives`; new
+  `L1_logic_macros_TASK.md`; the template as convention in the common rules and as starting point of the flow
+  session. Eleven sessions would start together. Still not started.
+
+'''
+open(p,'w').write(s.replace(a,e+a))
+EOF
+python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1
+cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 34, chat log brought up to date
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7

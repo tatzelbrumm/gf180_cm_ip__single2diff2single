@@ -570,6 +570,21 @@ subsequent ones". Standing instruction for this work: every subagent's log is ex
 - Ten sessions would now start together. Not started: Christoph has commented on the plan section by section but
   has not said "go"; the effort level is also open.
 
+## 34. Template and harness libraries found; primitive sessions recut; macro library task (2026-12-01)
+
+- Christoph: tie-offs and the choice of test modes come last; the IHP run had agents for NMOS and PMOS matched
+  arrays with shared skills; glue and test logic from a macro library built from harness cells, following the
+  project templates; could I find the GF180 template.
+- GitHub repository search (`gh api search/repositories`, four queries) found
+  `Belal-Elshinnawey/gf180mcu_chipalooza_analog_project` and `simi1505/sg13cmos5l_chipalooza_analog_project`, and in
+  the harness owner's account `gf180mcu_ocd_ip__analog_switches` and `gf180mcu_ocd_ip__biasgen`. Cloned all four
+  read-only (`7b6e5c6`, `c72f665`, `c21d8c0`, `96a93f8`); read licences, cell lists, the GF180 template's README head,
+  its `.top_cell` (`slot_1`) and its `klayout-lvs` recipe. The harness fork's `.gitmodules` lists the two libraries
+  as submodules. A lookup of fork status through the GitHub interface was refused for this session.
+- Plan section 9.6 and task files: primitive sessions `l1-nmos-arrays`, `l1-pmos-arrays`, `l1-passives`; new
+  `L1_logic_macros_TASK.md`; the template as convention in the common rules and as starting point of the flow
+  session. Eleven sessions would start together. Still not started.
+
 ## Not checked (summary)
 
 No extraction or LVS of a pad cell. No ESD or clamp simulation. No layout dimensions of `comp018green_esd_cdm`, the
