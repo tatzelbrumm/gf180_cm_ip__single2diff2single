@@ -53,3 +53,9 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - 17:16: accepted and merged `l1-pmos-arrays` 18558cb (`pmos_oa_mirror`, 104e899). `g1-test-decks` reports done
   (f88a433): deck rerun running. `g1-pad-devices` reports done (2767149). Corrected the timestamps in my records:
   several had been written 10 to 50 minutes ahead of the clock; the commit times are the truth.
+- 17:26: accepted and merged `g1-test-decks` f88a433 (all ten deck counts and summaries reproduced; 13 min) and
+  `l1-passives` fe5bcd3 (nine cells) (`619ef2f`). Told the three schematic sessions to run the decks with
+  `--model design`. `g1-test-decks` released. g2-input-pad DEVICES v4 (57651a3): tails L 4, caps 10 x 10; sinks
+  L 4 refused (offset sigma 7.5 -> 10.4 mV, beyond +-20 mV): accepted. g2-output-pad: about 13500 um2 against
+  7500 free. g1-pad-devices: block can move only horizontally; strip 37.7 x 137 um; array6 fits only if the block
+  is redrawn narrow or dropped (owner's call). Asked pad sessions for a slot/pad split with numbers.
