@@ -1,0 +1,317 @@
+{
+ "nets": {
+  "co1": {
+   "terminals": 2,
+   "ok": true
+  },
+  "selbg_b": {
+   "terminals": 1,
+   "ok": true
+  },
+  "vpg_bg": {
+   "terminals": 1,
+   "ok": true
+  },
+  "co2": {
+   "terminals": 2,
+   "ok": true
+  },
+  "oa5": {
+   "terminals": 1,
+   "ok": true
+  },
+  "en5": {
+   "terminals": 1,
+   "ok": true
+  },
+  "ks_oa": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vdd": {
+   "terminals": 7,
+   "ok": true
+  },
+  "vcm_rb": {
+   "terminals": 4,
+   "ok": true
+  },
+  "en5_b": {
+   "terminals": 3,
+   "ok": true
+  },
+  "vref_rb": {
+   "terminals": 3,
+   "ok": true
+  },
+  "d0": {
+   "terminals": 2,
+   "ok": true
+  },
+  "d1": {
+   "terminals": 2,
+   "ok": true
+  },
+  "d2": {
+   "terminals": 2,
+   "ok": true
+  },
+  "iout0": {
+   "terminals": 3,
+   "ok": true
+  },
+  "ni": {
+   "terminals": 3,
+   "ok": true
+  },
+  "oa5_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "selbg": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vbr": {
+   "terminals": 3,
+   "ok": true
+  },
+  "vpc_bg": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vpcl": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vpg_oa": {
+   "terminals": 3,
+   "ok": true
+  },
+  "bd": {
+   "terminals": 2,
+   "ok": true
+  },
+  "bg5": {
+   "terminals": 1,
+   "ok": true
+  },
+  "bt": {
+   "terminals": 2,
+   "ok": true
+  },
+  "c2": {
+   "terminals": 2,
+   "ok": true
+  },
+  "c8": {
+   "terminals": 2,
+   "ok": true
+  },
+  "co0": {
+   "terminals": 2,
+   "ok": true
+  },
+  "d10": {
+   "terminals": 2,
+   "ok": true
+  },
+  "iout1": {
+   "terminals": 1,
+   "ok": true
+  },
+  "iout2": {
+   "terminals": 1,
+   "ok": true
+  },
+  "ivcm": {
+   "terminals": 1,
+   "ok": true
+  },
+  "vbnc": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vbp": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vnc": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vpc_oa": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vres": {
+   "terminals": 2,
+   "ok": true
+  },
+  "ms1": {
+   "terminals": 1,
+   "ok": true
+  }
+ },
+ "vss_stacks": 47,
+ "failed": [],
+ "vss_per_inst": {
+  "R1": 6,
+  "R2": 6,
+  "R3": 6,
+  "R7": 6,
+  "R4": 4,
+  "B": 6,
+  "G": 1,
+  "C": 6,
+  "D": 6
+ },
+ "order": [
+  "co1",
+  "selbg_b",
+  "vpg_bg",
+  "co2",
+  "oa5",
+  "en5",
+  "ks_oa",
+  "vdd",
+  "vcm_rb",
+  "en5_b",
+  "vref_rb",
+  "d0",
+  "d1",
+  "d2",
+  "iout0",
+  "ni",
+  "oa5_b",
+  "selbg",
+  "vbr",
+  "vpc_bg",
+  "vpcl",
+  "vpg_oa",
+  "bd",
+  "bg5",
+  "bt",
+  "c2",
+  "c8",
+  "co0",
+  "d10",
+  "iout1",
+  "iout2",
+  "ivcm",
+  "vbnc",
+  "vbp",
+  "vnc",
+  "vpc_oa",
+  "vres",
+  "ms1"
+ ],
+ "vss_per_strip": [
+  23,
+  24
+ ],
+ "ports": {
+  "selbg_b": 380.45,
+  "vpg_bg": 381.15,
+  "oa5": 381.85,
+  "en5": 115.15,
+  "vdd": 420.35,
+  "vcm_rb": 98.35,
+  "en5_b": 116.55,
+  "vref_rb": 59.85,
+  "d0": 337.75,
+  "d1": 338.45,
+  "d2": 340.55,
+  "oa5_b": 421.05,
+  "selbg": 421.75,
+  "vpc_bg": 422.45,
+  "vpcl": 423.15,
+  "bg5": 423.85,
+  "iout1": 341.25,
+  "iout2": 344.75,
+  "ivcm": 29.75
+ },
+ "time_s": 12.5,
+ "instances": {
+  "R1": {
+   "cell": "nmirror_rb_slot",
+   "x": 1.0,
+   "y": 0.6
+  },
+  "R2": {
+   "cell": "nmirror_bd_slot",
+   "x": 83.0,
+   "y": 0.6
+  },
+  "R5": {
+   "cell": "pmos_rb_tails",
+   "x": 1.0,
+   "y": 14.2
+  },
+  "R6": {
+   "cell": "pmos_rb_tubs",
+   "x": 27.0,
+   "y": 22.4
+  },
+  "R3": {
+   "cell": "nfold_rb_slot",
+   "x": 43.5,
+   "y": 19.4
+  },
+  "R7": {
+   "cell": "capb_cb",
+   "x": 83.0,
+   "y": 19.0
+  },
+  "R4": {
+   "cell": "nsw_rb_slot",
+   "x": 104.0,
+   "y": 22.0
+  },
+  "R8": {
+   "cell": "l2s_tgp",
+   "x": 118.0,
+   "y": 24.0
+  },
+  "A": {
+   "cell": "pmos_oa_mirror",
+   "x": 157.72,
+   "y": 0.4
+  },
+  "M": {
+   "cell": "l2s_su_oa",
+   "x": 160.0,
+   "y": 30.4
+  },
+  "B": {
+   "cell": "oa_triode_slot",
+   "x": 290.0,
+   "y": 0.6
+  },
+  "G": {
+   "cell": "l2s_tsn",
+   "x": 406.0,
+   "y": 0.6
+  },
+  "C": {
+   "cell": "oa_npair_slot",
+   "x": 290.0,
+   "y": 10.4
+  },
+  "D": {
+   "cell": "oa_nsmall_slot",
+   "x": 386.0,
+   "y": 10.4
+  },
+  "E": {
+   "cell": "pmos_oa_cascodes",
+   "x": 290.0,
+   "y": 27.2
+  },
+  "F": {
+   "cell": "pmos_slot_switches",
+   "x": 334.04,
+   "y": 27.5
+  }
+ }
+}
