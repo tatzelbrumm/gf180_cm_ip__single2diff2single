@@ -115,3 +115,7 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   wide-custom-pads @ 5405869 (on upstream main fd1c3ba) and wide-custom-pads-cm @ dc0a6f0 (on custom_padframe
   c66d733). Asked for the later points as new commits on top (two counts, no-overlap, ring breaks, abutment check,
   slot 15 classification, n = 4 for slot 16, lighter rails-only cell).
+- 22:40: accepted and merged g1-pad-devices f007ef2 (symmetric wide pads n = 4, 155 um; netgen match, one port per
+  supply, DRC coverage only) (017469b). make_wide_pad.py GDS-property bug passed to padframe-fillers.
+- 22:42: stage 2 resumed: l2-output-pad, l2-input-pad (whole amplifiers in the wide pads), h-harness (test build on
+  wide-custom-pads-cm). Others stay paused.
