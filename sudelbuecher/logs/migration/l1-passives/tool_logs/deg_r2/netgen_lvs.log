@@ -1,0 +1,56 @@
+Netgen 1.5.332 compiled on Tue Dec  1 15:23:39 UTC 2026
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+Warning: netgen command 'format' use fully-qualified name '::netgen::format'
+Reading netlist file /home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/deg_r2/deg_r2_ext.spice for /home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/deg_r2/deg_r2_ext.spice deg_r2
+Call to undefined subcircuit ppolyf_u_1k_6p0
+Creating placeholder cell definition.
+Reading netlist file /home/user/gf180_cm_ip__single2diff2single/macros/passives/netlist/source/deg_r2.spice for /home/user/gf180_cm_ip__single2diff2single/macros/passives/netlist/source/deg_r2.spice deg_r2
+Call to undefined subcircuit ppolyf_u_1k_6p0
+Creating placeholder cell definition.
+
+Reading setup file /foss/pdks/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl
+
+Model ppolyf_u_1k_6p0 pin 1 == 2
+No property par found for device ppolyf_u_1k_6p0
+No property pm found for device ppolyf_u_1k_6p0
+No property par found for device ppolyf_u_1k_6p0
+No property r found for device ppolyf_u_1k_6p0
+Model ppolyf_u_1k_6p0 pin 1 == 2
+No property par found for device ppolyf_u_1k_6p0
+No property pm found for device ppolyf_u_1k_6p0
+No property par found for device ppolyf_u_1k_6p0
+No property r found for device ppolyf_u_1k_6p0
+Comparison output logged to file /home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/deg_r2/netgen_lvs.out
+Logging to file "/home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/deg_r2/netgen_lvs.out" enabled
+Circuit ppolyf_u_1k_6p0 contains no devices.
+
+Contents of circuit 1:  Circuit: 'deg_r2'
+Circuit deg_r2 contains 12 device instances.
+  Class: ppolyf_u_1k_6p0       instances:  12
+Circuit contains 11 nets.
+Contents of circuit 2:  Circuit: 'deg_r2'
+Circuit deg_r2 contains 12 device instances.
+  Class: ppolyf_u_1k_6p0       instances:  12
+Circuit contains 11 nets.
+
+Circuit was modified by parallel/series device merging.
+New circuit summary:
+
+Contents of circuit 1:  Circuit: 'deg_r2'
+Circuit deg_r2 contains 3 device instances.
+  Class: ppolyf_u_1k_6p0       instances:   3
+Circuit contains 5 nets.
+Contents of circuit 2:  Circuit: 'deg_r2'
+Circuit deg_r2 contains 3 device instances.
+  Class: ppolyf_u_1k_6p0       instances:   3
+Circuit contains 5 nets.
+
+Circuit 1 contains 3 devices, Circuit 2 contains 3 devices.
+Circuit 1 contains 5 nets,    Circuit 2 contains 5 nets.
+
+
+Final result: 
+Circuits match uniquely.
+.
+Logging to file "/home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/deg_r2/netgen_lvs.out" disabled
+LVS Done.
