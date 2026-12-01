@@ -56,4 +56,8 @@ sel rtie_pair && gen rtie_pair rpair --w 1 --l 5 --res ng:dvss,pg:dvdd
 # Bandgap (slot, under the art): PNP array 1 : 8, 3 x 3 common centroid of pnp_05p00x05p00 (IHP bg_pnp_c; October GF180
 # ClassABBiasBG: Q1 m=1, Q2 m=8 of pnp_05p00x05p00)
 sel pnp8 && gen pnp8 pnp_array
+# Bandgap resistors, PROVISIONAL until g2-slot designs the bandgap: October GF180 ClassABBiasBG values (ppolyf_u_3k,
+# W 1: R1A 118.1, R0 32.8, R1B 107.4 um = 354 / 98 / 322 kOhm nominal) re-expressed in ppolyf_u_1k_6p0 unit stripes
+# of 1 x 9.53 um = 10.0 kOhm: R1A 36, R0 10, R1B 32 stripes. vssr is the bottom end of R1A / R1B (vss in the core)
+sel bg_res && gen bg_res bg_res --unit-l 9.53 --res R1A:ea:vssr:18,R0:eb:e2:5,R1B:eb:vssr:16
 exit 0
