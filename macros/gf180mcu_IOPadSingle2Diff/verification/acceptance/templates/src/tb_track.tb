@@ -1,0 +1,52 @@
+** INCLUDE head_s2d.inc
+** BLOCK NGSPICE
+* ---- tracking comparison (common rules, design principle): the key quantities in one run, for iref_sel = 0
+*      (constant ideal i_ref) and iref_sel = 1 (the slot reference or its placeholder), over the joint corners
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15
+.option warn=1
+.control
+save v(outp) v(outn) v(u) i(VDVDD) @b.xir.bout[i]
+op
+let Iref = @b.xir.bout[i]
+let Iq = -i(VDVDD)
+set s_iref = $&Iref
+set s_iq = $&Iq
+* ---- gain and usable input swing (linear to 1 mV input-referred) around pad = vref
+dc Vu CACE[-CACE{v_ref=1.2}] CACE[CACE{vdd} - CACE{v_ref=1.2}] 0.01
+let vd = v(outp) - v(outn)
+meas dc vdp find vd at=0.1
+meas dc vdm find vd at=-0.1
+meas dc vd0 find vd at=0
+let Gain = (vdp - vdm)/0.2
+let err = abs(vd - vd0 - Gain*v(u))/Gain
+let ulo = -CACE{v_ref=1.2}
+let uhi = CACE[CACE{vdd} - CACE{v_ref=1.2}]
+meas dc ulo when err=1m fall=last to=0
+meas dc uhi when err=1m rise=1 from=0
+let Swing = uhi - ulo
+set s_gain = $&Gain
+set s_swing = $&Swing
+* ---- bandwidth and equivalent phase margin
+alter @Vu[acmag] = 1
+ac dec 50 10 1G
+let H = v(outp) - v(outn)
+let A = mag(H)
+meas ac a1k find A at=1k
+let a3 = a1k/sqrt(2)
+let f3dB = 1e12
+meas ac f3dB when A=a3 fall=1
+let L = H/(2 - H)
+let Lm = mag(L)
+let Lp = 180/pi*cph(L)
+let fc = 1e12
+meas ac fc when Lm=1 fall=1
+meas ac lpc find Lp at=fc
+let PM_eq = 180 + lpc
+let Gain = $s_gain
+let Swing = $s_swing
+let Iq = $s_iq
+let Iref = $s_iref
+echo $&Gain $&f3dB $&Swing $&PM_eq $&Iq $&Iref > CACE{filename}_CACE{N}.data
+.endc

@@ -1,0 +1,19 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+*
+* acc_iref: the reference current for the acceptance decks (g1-test-decks).
+*   sel = 0  constant ideal current i0 (5 uA), sourced from vsup into out
+*   sel = 1  placeholder for the slot's reference until g2-slot delivers it: the current that a fixed voltage vu
+*            drives through the unit resistor (150 kOhm of ppolyf_u_1k, IHP unit_r2) of the SAME corner and
+*            temperature as the pads; vu is chosen so that typical / 27 C gives 5 uA (scripts/acceptance/README.md)
+*   sel = 2  the slot's real reference: reserved; when g2-slot publishes its netlist, replace the B source term
+*            for sel = 2 by its output (see README.md, "Hooking up the slot reference")
+*   on  = 0  the slot leg is off (high impedance, 0 A): power-down states
+* The source is ideal (no compliance limit), so the pad decides the node voltage of out.
+.subckt acc_iref out vsup vss sel=0 i0=5u vu=0.7603 on=1
+Vu ru vss dc {vu}
+Xru ru rb vss ppolyf_u_1k r_width=2e-6 r_length=300e-6
+Vrs rb vss dc 0
+Bout vsup out I = {on} * ( {sel} < 0.5 ? {i0} : i(Vrs) )
+Rpar out vss 1e15
+.ends acc_iref
