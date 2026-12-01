@@ -43,18 +43,18 @@ Circuit 1: ppolyf_u                        |Circuit 2: ppolyf_u
 Cell pin lists are equivalent.
 Device classes ppolyf_u and ppolyf_u are equivalent.
 
-Cell gf180_cm_io__asig_in_w (0) disconnected node: VDD
-Cell gf180_cm_io__asig_in_w (0) disconnected node: VSS
+Cell gf180_cm_io__asig_in_w4_4 (0) disconnected node: VDD
+Cell gf180_cm_io__asig_in_w4_4 (0) disconnected node: VSS
 Cell gf180_cm_io__asig_in (1) disconnected node: VDD
 Cell gf180_cm_io__asig_in (1) disconnected node: VSS
-Class gf180_cm_io__asig_in_w (0):  Merged 5 parallel devices.
+Class gf180_cm_io__asig_in_w4_4 (0):  Merged 5 parallel devices.
 Class gf180_cm_io__asig_in (1):  Merged 5 parallel devices.
-Cell gf180_cm_io__asig_in_w (0) disconnected node: VDD
-Cell gf180_cm_io__asig_in_w (0) disconnected node: VSS
+Cell gf180_cm_io__asig_in_w4_4 (0) disconnected node: VDD
+Cell gf180_cm_io__asig_in_w4_4 (0) disconnected node: VSS
 Cell gf180_cm_io__asig_in (1) disconnected node: VDD
 Cell gf180_cm_io__asig_in (1) disconnected node: VSS
 Subcircuit summary:
-Circuit 1: gf180_cm_io__asig_in_w          |Circuit 2: gf180_cm_io__asig_in            
+Circuit 1: gf180_cm_io__asig_in_w4_4       |Circuit 2: gf180_cm_io__asig_in            
 -------------------------------------------|-------------------------------------------
 pfet_06v0_dss (12)                         |pfet_06v0_dss (12)                         
 nfet_06v0_dss (8)                          |nfet_06v0_dss (8)                          
@@ -70,7 +70,7 @@ Resolving symmetries by net name.
 Netlists match with 4 symmetries.
 
 Subcircuit pins:
-Circuit 1: gf180_cm_io__asig_in_w          |Circuit 2: gf180_cm_io__asig_in            
+Circuit 1: gf180_cm_io__asig_in_w4_4       |Circuit 2: gf180_cm_io__asig_in            
 -------------------------------------------|-------------------------------------------
 ana                                        |ana                                        
 DVSS                                       |DVSS                                       
@@ -96,7 +96,7 @@ VDD                                        |VDD
 VSS                                        |VSS                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
-Device classes gf180_cm_io__asig_in_w and gf180_cm_io__asig_in are equivalent.
+Device classes gf180_cm_io__asig_in_w4_4 and gf180_cm_io__asig_in are equivalent.
 
 Final result: Circuits match uniquely.
 .

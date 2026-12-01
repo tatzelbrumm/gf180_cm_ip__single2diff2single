@@ -106,3 +106,16 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   split dropped (COMMON_RULES section 2, 4dce405). Staged resume: padframe-fillers (harness patch on a fork branch),
   g1-pad-devices (wide gutted pads, width as parameter). Next stage when the wide pads pass: l2-input-pad,
   l2-output-pad, h-harness. Check-in re-enabled every 2 hours.
+- 22:25 to 22:45: owner's refinements to the harness change (symmetric; default byte-identical; patch branch from
+  upstream main for Tim; whole filler stripes only; buses by abutment; ring breaks stay; two counts per pad with a
+  no-overlap check; keep the asymmetric commits). All written into PADFRAME_FILLER_TASK.md and sent to the sessions.
+  g1-pad-devices pushed a one-sided wide pair (d1c6569, kept); told to build the symmetric 4+4 pair on top.
+- 22:50: attached the owner's fork tatzelbrumm/gf180mcu_ocd_chipalooza (push access, owner's permission 22:05),
+  cloned to /home/user/gf180mcu_ocd_chipalooza; imported padframe-fillers' bundles and pushed unchanged:
+  wide-custom-pads @ 5405869 (on upstream main fd1c3ba) and wide-custom-pads-cm @ dc0a6f0 (on custom_padframe
+  c66d733). Asked for the later points as new commits on top (two counts, no-overlap, ring breaks, abutment check,
+  slot 15 classification, n = 4 for slot 16, lighter rails-only cell).
+- 22:40: accepted and merged g1-pad-devices f007ef2 (symmetric wide pads n = 4, 155 um; netgen match, one port per
+  supply, DRC coverage only) (017469b). make_wide_pad.py GDS-property bug passed to padframe-fillers.
+- 22:42: stage 2 resumed: l2-output-pad, l2-input-pad (whole amplifiers in the wide pads), h-harness (test build on
+  wide-custom-pads-cm). Others stay paused.
