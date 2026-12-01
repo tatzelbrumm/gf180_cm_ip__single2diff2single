@@ -7,9 +7,21 @@
   2. the 17 stub labels (Metal2 text 36/10: ng0..ng7, pg0..pg7, ana) move from the base cell to the pad's top cell,
      same positions, renamed where a stub carries a replica terminal (ng2, ng3 -> nrep; pg3 -> prep), so that they
      are top-level pins for extraction and for the harness;
-  3. the cells that gutting left unreferenced (extra top cells, and the replaced PDK block's tree) are deleted.
+  3. the cells that gutting left unreferenced (extra top cells, and the replaced PDK block's tree) are deleted;
+  4. rail straps (added 2026-12-01 after the harness's pad-frame LVS): gutting removed what joined the supply bands
+     of one net inside the pad, so DVDD fell into 4 groups, DVSS 3 and VDD 2 (scripts/rail_groups.py). Three vertical
+     Metal2 straps in the pad's top cell, each with Via2 under every Metal3 band of its net only, join them again:
+     VDD at the left edge, DVDD and DVSS at the right edge, outside the free zone (STRAPS below);
+  5. (--wide n, wide pads, docs/launch/COMMON_RULES.md "Wide pads", owner 2026-12-01 22:25) the pad grows
+     SYMMETRICALLY by n whole fill10 stripes on each side: rails-only copies of the PDK stripe gf180mcu_ocd_io__fill10
+     (Metal3, Via3, Metal4, Via4, Metal5 kept: the ring's rails continue; cell gf180_cm_io__fill10_rails) at pad-local
+     x -10(k+1) and 75+10k, k = 0..n-1. The pad itself is unchanged in its own coordinates (bond pad, stubs, replica
+     legs, resistor-and-diode block, rail straps, core-side pins); PR boundary (-10n, 0, 75+10n, 350); the top cell
+     is renamed <top>_w<n>_<n>, as custom_pads/tools/make_wide_pad.py of the harness patch (branch
+     claude/padframe-fillers, fork_patches/0001) names and builds it.
 
-usage: python3 -I make_pad_layouts.py <gutted.gds.gz> <top> <out.gds[.gz]> [<n_replica> <p_replica> [open]]
+usage: python3 -I make_pad_layouts.py <gutted.gds.gz> <top> <out.gds[.gz]> [<n_replica> <p_replica> [open]] [--no-straps]
+                                      [--wide <n>]
   e.g. ... gf180_cm_io__asig_out.gds.gz gf180_cm_io__asig_out out.gds.gz 1 2
 """
 import os
@@ -21,6 +33,37 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "../../../scripts/pcells"))
 STUBS = [f"ng{i}" for i in range(8)] + [f"pg{i}" for i in range(8)] + ["ana"]
 TXT = (36, 10)
+# rail straps, pad coordinates (um): net: (x0, x1, y0, y1, Metal3 bands of that net the strap taps)
+STRAPS = {
+    "VDD": (0.75, 1.95, 254.0, 317.0, [(254.0, 261.0), (310.0, 317.0)]),
+    "DVDD": (72.1, 72.9, 210.1, 341.0, [(206.0, 229.0), (262.0, 285.0), (294.0, 301.0), (334.0, 341.0)]),
+    "DVSS": (73.3, 74.1, 230.0, 348.39, [(230.0, 245.0), (286.0, 293.0), (302.0, 309.0), (326.0, 333.0),
+                                         (342.0, 348.39)]),
+}
+V2, V2PITCH, V2INSET = 0.26, 0.71, 0.3      # Via2 size and pitch as the pad library's arrays; inset from band edges
+
+
+def add_rail_straps(ly, top):
+    m2, v2 = ly.layer(36, 0), ly.layer(38, 0)
+    # the bands are not solid everywhere (notches); a Via2 goes only where Metal3 covers it by 0.06 um all round
+    m3 = kdb.Region(top.begin_shapes_rec(ly.layer(42, 0))).merged()
+    enc = int(round(0.06 / ly.dbu))
+    for net, (x0, x1, y0, y1, bands) in STRAPS.items():
+        top.shapes(m2).insert(kdb.DBox(x0, y0, x1, y1))
+        ncol = max(1, int((x1 - x0 - 2 * 0.06 + V2PITCH - V2) // V2PITCH))
+        xs = [(x0 + x1) / 2 + (k - (ncol - 1) / 2) * V2PITCH for k in range(ncol)]
+        nv = 0
+        for b0, b1 in bands:
+            lo, hi = max(b0, y0) + V2INSET, min(b1, y1) - V2INSET
+            y = lo
+            while y + V2 <= hi + 1e-9:
+                for xc in xs:
+                    vb = kdb.DBox(xc - V2 / 2, y, xc + V2 / 2, y + V2)
+                    if (kdb.Region(vb.to_itype(ly.dbu).enlarged(enc, enc)) - m3).is_empty():
+                        top.shapes(v2).insert(vb)
+                        nv += 1
+                y += V2PITCH
+        print(f"rail strap {net}: Metal2 x {x0}-{x1}, y {y0}-{y1}, {nv} Via2 under {len(bands)} bands")
 
 
 def replica_names(nrep, prep):
@@ -36,7 +79,50 @@ def replica_names(nrep, prep):
     return m
 
 
+RAIL_LAYERS = [(42, 0), (40, 0), (46, 0), (41, 0), (81, 0)]
+PDK_IO_GDS = os.path.join(os.environ.get("PDK_ROOT", "/foss/pdks"), os.environ.get("PDK", "gf180mcuD"),
+                          "libs.ref", "gf180mcu_ocd_io", "gds", "gf180mcu_ocd_io.gds")
+
+
+def rails_only_cell(ly, src, name, new_name):
+    """Flat copy of a PDK filler with only the rail layers (Metal3, Via3, Metal4, Via4, Metal5)."""
+    sc = src.cell(name)
+    c = ly.create_cell(new_name)
+    for l, d in RAIL_LAYERS:
+        it = sc.begin_shapes_rec(src.layer(l, d))
+        tl = ly.layer(l, d)
+        while not it.at_end():
+            sh = it.shape()
+            if sh.is_box():
+                c.shapes(tl).insert(sh.box.transformed(it.trans()))
+            elif not sh.is_text():
+                c.shapes(tl).insert(sh.polygon.transformed(it.trans()))
+            it.next()
+    return c
+
+
+def widen(ly, top, n):
+    src = kdb.Layout(); src.read(PDK_IO_GDS)
+    c10 = rails_only_cell(ly, src, "gf180mcu_ocd_io__fill10", "gf180_cm_io__fill10_rails")
+    u = 1.0 / ly.dbu
+    xs = [-10.0 * (k + 1) for k in range(n)] + [75.0 + 10.0 * k for k in range(n)]
+    for x in xs:
+        top.insert(kdb.CellInstArray(c10.cell_index(), kdb.Trans(int(round(x * u)), 0)))
+    top.shapes(ly.layer(0, 0)).clear()                                  # the 75 um boundary of the pad ...
+    top.shapes(ly.layer(0, 0)).insert(kdb.DBox(-10.0 * n, 0, 75.0 + 10.0 * n, 350.0))   # ... becomes the wide one
+    top.name = f"{top.name}_w{n}_{n}"
+    print(f"widened: {n} fill10_rails stripes on each side (x {-10 * n}-0 and 75-{75 + 10 * n}), cell {top.name}, "
+          f"abutment {-10 * n} 0 {75 + 10 * n} 350")
+
+
 def main():
+    straps = "--no-straps" not in sys.argv
+    sys.argv = [a for a in sys.argv if a != "--no-straps"]
+    wide = None
+    if "--wide" in sys.argv:
+        k = sys.argv.index("--wide")
+        wide = int(sys.argv[k + 1])
+        del sys.argv[k:k + 2]
     src, top_name, out = sys.argv[1:4]
     nrep = [int(v) for v in sys.argv[4].split(",") if v] if len(sys.argv) > 4 else []
     prep = [int(v) for v in sys.argv[5].split(",") if v] if len(sys.argv) > 5 else []
@@ -76,6 +162,10 @@ def main():
             base.shapes(li).erase(sh)
     for m in sorted(moved):
         print("label", *m)
+    if straps:
+        add_rail_straps(ly, top)
+    if wide:
+        widen(ly, top, wide)
     for c in [c for c in ly.top_cells() if c.cell_index() != top.cell_index()]:
         print("pruned unreferenced cell tree", c.name)
         c.prune_cell()

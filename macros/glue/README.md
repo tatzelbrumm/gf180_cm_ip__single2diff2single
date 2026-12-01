@@ -1,0 +1,170 @@
+<!--
+SPDX-FileCopyrightText: 2026 Christoph Maier
+SPDX-License-Identifier: Apache-2.0
+-->
+# Glue library: switches, level shifters and gates for the slot's glue and test logic
+
+Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l1-logic-macros` (session
+`l1-logic-macros`, task `docs/launch/L1_logic_macros_TASK.md` on `migration`). Every cell is a harness or PDK cell
+**taken unchanged**; nothing here is a new design. One macro per cell, in the folder form of the GF180 project
+template (`Makefile`, `schematic/xschem`, `layout`, `netlist`, `testbenches`, `verification`), with a
+`PROVENANCE.md` (repository, commit, path, licence, sha256 of every source file).
+
+Sources (Apache-2.0, `LICENSES/Apache-2.0.txt`; copyright Open Circuit Design, LLC):
+`RTimothyEdwards/gf180mcu_ocd_ip__biasgen` at `96a93f8`, `RTimothyEdwards/gf180mcu_ocd_ip__analog_switches` at
+`c21d8c0`; the Avalon 3.3 V standard cells `gf180mcu_as_sc_mcu7t3v3` of the installed PDK (open_pdks `e7a6777`).
+
+## 1. The library
+
+Supplies: `3.3 V` = slot `vdd_3v3` or the pads' always-on `VDD`; `5 V` = slot `vdd_5v0` or the ring `DVDD`, 3.0 to
+5.5 V. Grounds are one net in this harness. All numbers worst case over typical / ff / ss / fs / sf and -40 / 27 /
+125 C unless marked "typ" (typical, 27 C); every number is in the result file named in section 4.
+
+| cell | function | supplies, logic levels | size (um), metals | pins (schematic order) | output when its supply is absent | key results |
+| --- | --- | --- | --- | --- | --- | --- |
+| `xgate` | transmission gate, nfet_05v0 2/0.6 + pfet_05v0 2/0.5, no driver | `vdd` 3.0 .. 5.5 V; needs `ena` **and** `ena_b` at `vdd` levels | 6.67 x 4.90, M1 M2 | `ena_b vdd in out vss ena` | does **not** isolate: a pin driven to 3.3 V back-powers the dead `vdd` (2.4 V) and 0.26 mA crosses the gate (typ) [V] | Ron max 33.9k / 20.6k / 8.9k / 7.8k Ohm at 3.0 / 3.3 / 5.0 / 5.5 V (typ 13.4k / 10.3k / 5.0k / 4.4k); off leakage <= 1.42 nA |
+| `analog_switch_small` | complete switch: 3.3 V `enable` -> inverters (Avalon inv_4) -> `sw_lvl_shift` -> transmission gate 4 x 6 um each | `dvdd` 3.3 V logic; `avdd` 3.0 .. 5.5 V, signal 0 .. `avdd` | 46.93 x 14.36, M1 M2 M3 | `dvdd dvss avdd in avss enable out` | `avdd` off: does not isolate (7.0 mA at 3.3 V on `in`, typ) [V]; `dvdd` off with `avdd` on: holds its last state [I, from `sw_lvl_shift`] | Ron max 3.16k / 1.69k / 726 / 633 Ohm at avdd 3.0 / 3.3 / 5.0 / 5.5 V; leakage <= 15.4 nA |
+| `analog_switch_med` | as `analog_switch_small`, larger gate (gate_drive_med) | as above | 64.25 x 77.83, **M1 to M4** | `dvdd dvss avdd in avss enable out` | `avdd` off: 141 mA at 3.3 V on `in` (typ) [V] | Ron max 167 / 86.5 / 37 / 32 Ohm; leakage <= 292 nA |
+| `analog_pswitch_small` | PMOS-only switch (4 x 6 um), same enable path | as above; conducts only for signals above about 1 V | 31.14 x 14.30, M1 M2 M3 | `dvdd dvss avdd in avss enable out` | `avdd` off: 3.1 mA at 3.3 V (typ) [V] | Ron at `avdd` 252 .. 408 Ohm (typ); open below ~1 V; leakage <= 285 pA |
+| `level_shift_5v` | differential-input latch level shifter, 3.3 V -> `vdd` | `vdd` 3.0 .. 5.5 V only, inputs `in_p`/`in_n` complementary 3.3 V levels | 9.75 x 16.30, M1 M2 M3 | `in_n in_p out vdd vss` | `vdd` off: unpowered, about 0 V [I]; input drivers off: **holds its last state** (latch) [V] | input threshold (through two Avalon inverters) 1.17 .. 1.57 V; flips at `in_p` >= 1.45 V; delay <= 1.12 ns (20 fF); static <= 8.6 nA |
+| `sw_lvl_shift` | the analog switches' level shifter, outputs `out` and `outn` | `avdd` only, inputs as above | 10.77 x 13.02, M1 M2 M3 | `in_p in_n out outn avdd avss` (layout labels `vdd` / `vss`, section 5) | as `level_shift_5v` [V] | threshold 1.17 .. 1.57 V; flips at `in_p` >= 1.43 V; delay <= 1.87 ns; static <= 3.1 nA |
+| `hv_inv_1` | 5 V inverter pfet_05v0 2/0.5, nfet_05v0 1/0.6 | `vdd` 3.0 .. 5.5 V | 3.18 x 7.09, M1 | `vdd A X vss` | about 0 V [I] | threshold 1.15 .. 2.84 V (3.0 .. 5.5 V); delay <= 375 ps |
+| `gate_drive_3v3` | strong 3.3 V **inverting** driver (out = NOT in) | `dvdd` 3.0 .. 3.6 V | 44.70 x 5.11, M1 M2 | `dvdd dvss out in` | about 0 V [I] | delay <= 587 ps into 1 pF; static <= 77 nA |
+| `std_inv_2` | Avalon inv_2 + tap_2 | 3.0 .. 3.6 V | 4.22 x 4.78, M1 | `VDD VSS A Y` | rests <= 0.31 V when its supply is switched off (as the slot's `en_3v3` driver) [V] | threshold 1.15 .. 1.55 V; delay <= 124 ps (20 fF) |
+| `std_nand2_2` | Avalon nand2_2 + tap_2 | 3.0 .. 3.6 V | 5.90 x 4.78, M1 | `VDD VSS A B Y` | about 0 V [I] | delay <= 157 ps |
+| `std_nor2_2` | Avalon nor2_2 + tap_2 | 3.0 .. 3.6 V | 5.90 x 4.78, M1 | `VDD VSS A B Y` | about 0 V [I] | delay <= 269 ps |
+| `std_tiel_4` | tie-low (Avalon tiel_4 + tap_2) | 3.0 .. 3.6 V | 4.22 x 4.78, M1 | `VDD VSS ZERO` | 0 V either way | `ZERO` <= 2.4 mV with 1 uA in |
+| `std_tieh_4` | tie-high (Avalon tieh_4 + tap_2) | 3.0 .. 3.6 V | 4.22 x 4.78, M1 | `VDD VSS ONE` | about 0 V [I]: a tied-off mode bit reads 0 with the slot off | `ONE` >= VDD - 5 mV with 1 uA out |
+
+[V] simulated (file in section 4), [I] inferred, not simulated. Sizes are the GDS bounding boxes; metals from
+`cell_info.md` (`scripts/cell_info.py`).
+
+**Under the `papst_text` art** (common rules: no Metal4 / Metal5, if possible no Metal3; 37.35 um high): every cell
+except `analog_switch_med` (Metal4, 77.8 um high). Metal1 / Metal2 only: `xgate`, `hv_inv_1`, `gate_drive_3v3`, the
+five `std_` cells. Metal3 inside the cell (unchanged harness layouts): `level_shift_5v`, `sw_lvl_shift`,
+`analog_switch_small`, `analog_pswitch_small`.
+
+## 2. Which cell for which job
+
+- **A switch onto an analog bus** (`analog_bus0..3`, signals 0 .. `vdd_5v0`): `analog_switch_small`, enable at
+  3.3 V, `avdd` = slot `vdd_5v0`. It contains its own inverters and level shifter, so one 3.3 V logic bit drives it.
+  Ron <= 726 Ohm at 5.0 V and <= 3.2 kOhm at 3.0 V over the whole signal range; 46.9 x 14.4 um. For a lower Ron,
+  `analog_switch_med` (<= 167 Ohm at 3.0 V), but not under the art. `xgate` is the compact choice when the enable
+  and its complement already exist at the switch's supply level (Ron up to 33.9 kOhm at 3.0 V).
+  **Caution (criterion 3 of the common rules):** none of these isolates while its `avdd` is off. A pad output or bus
+  driven above about 0.6 V forward-biases the PMOS drain / n-well diode, back-powers the dead rail and the switch
+  conducts (milliamps for `analog_switch_small`, `results/*_unpowered.md`). g2-slot's note N1 asks for this.
+- **3.3 V to the ring for `en_3v3` / `en_3v3_b`:** in the scheme of `docs/migration/g2-slot/INTERFACE.md`
+  (branch `claude/g2-slot`) the pad makes it: `en_3v3` (weak pull-down) -> `std_inv_2` -> `in_n` -> `std_inv_2` ->
+  `in_p`, both inverters on the pads' **always-on** 3.3 V `VDD`, then `level_shift_5v` on `DVDD`. Simulated
+  fail-safe (section 3). Do **not** feed the shifter from inverters on the slot's switched 3.3 V: it is a latch and
+  keeps the pads enabled when the slot's supply goes off.
+- **A mode decoder input** (`dig_in`, `enable`, 3.3 V): `std_inv_2`, `std_nand2_2`, `std_nor2_2` on the slot's
+  `vdd_3v3`; `std_tiel_4` / `std_tieh_4` to tie off a mode input (a tie cell per input keeps the choice a one-cell
+  change). Into the 5 V domain: `level_shift_5v` or the level shifter inside `analog_switch_small`; logic on the 5 V
+  side: `hv_inv_1`. A strong 3.3 V line (large gate or long wire): `gate_drive_3v3` (inverting).
+
+## 3. The fail-safe question (task item 4)
+
+With the slot's supplies off and the pad ring up, what does the level shifter's output do? Answered for
+`level_shift_5v` and `sw_lvl_shift`, all corners and temperatures:
+
+| how the shifter is driven | slot 3.3 V switched off while enabled | ring powered up while the slot is off | file |
+| --- | --- | --- | --- |
+| inverters on the **slot's** 3.3 V (as inside `analog_switch_small`) | out **stays high** (15 of 15) | out came up **high** (15 of 15) | `level_shift_5v/.../level_shift_5v_failsafe.md`, `sw_lvl_shift/.../sw_lvl_shift_failsafe.md` |
+| inverters on the pads' **always-on** `VDD`, `en_3v3` from the slot's driver (g2-slot's scheme) | out = 0.000 V (30 of 30, with and without a 0.5/10 um pull-down on `en_3v3`) | out = 0.000 V (30 of 30) | `level_shift_5v/.../level_shift_5v_failsafe_padscheme.md` |
+
+So no source cell is fail-safe on its own, but `level_shift_5v` with two `std_inv_2` on an always-on 3.3 V supply
+is, and that is g2-slot's scheme. The IHP fail-safe shifter (`ls_up_fs`) was therefore **not** ported. It would
+only be needed if no always-on low-voltage supply existed at the pad.
+
+## 4. Checks, results and how to rerun them
+
+Environment: `source .designinit`, `export USER=root`, `pip install --break-system-packages docopt-ng` (common
+rules); in a container set up on 2026-12-01 first `bash scripts/env/repair_setup.sh` (from `migration`).
+
+| cell | Magic DRC | KLayout DRC | netgen LVS | KLayout LVS | testbench results |
+| --- | --- | --- | --- | --- | --- |
+| `xgate` | COUNT 0 | 0 violations | match | match | `results/xgate_switch.md`, `xgate_unpowered.md` |
+| `level_shift_5v` | COUNT 0 | 0 violations | match | match | `results/level_shift_5v_levelshift.md`, `_failsafe.md`, `_failsafe_padscheme.md` |
+| `hv_inv_1` | COUNT 0 | 0 violations | match | match | `results/hv_inv_1_gate.md` |
+| `sw_lvl_shift` | COUNT 0 | 0 violations | topology match, **pin names differ** (section 5) | **fails**, same pin names | `results/sw_lvl_shift_levelshift.md`, `_failsafe.md` |
+| `analog_switch_small` | COUNT 0 | 0 violations | match | match (flat) | `results/analog_switch_small_switch.md`, `_unpowered.md` |
+| `analog_switch_med` | COUNT 0 | 0 violations | match | match (flat) | `results/analog_switch_med_switch.md`, `_unpowered.md` |
+| `analog_pswitch_small` | COUNT 0 | 0 violations | match | match (flat) | `results/analog_pswitch_small_switch.md`, `_unpowered.md` |
+| `gate_drive_3v3` | COUNT 0 | 0 violations | match | match (flat) | `results/gate_drive_3v3_gate.md` |
+| `std_inv_2`, `std_nand2_2`, `std_nor2_2` | COUNT 0 | 0 violations | match | match (flat) | `results/<cell>_gate.md` |
+| `std_tiel_4`, `std_tieh_4` | COUNT 0 | 0 violations | match | match (flat) | `results/<cell>_tie.md` |
+
+Reports: `<cell>/verification/drc/<cell>.magic.drc/<cell>.magic.drc.rpt`, `.../<cell>.klayout.drc/`,
+`<cell>/verification/lvs/<cell>.magic.lvs/<cell>.lvs.out`, `.../<cell>.klayout.lvs/<cell>.lvsdb`; results under
+`<cell>/testbenches/spice/results/`. Logs (`*.log`) are ignored by git and filed on `sudel_buecher`.
+
+```
+cd macros/glue/<cell>
+make magic-drc magic-lvs klayout-drc klayout-lvs      # the template's targets, common.mk
+for t in testbenches/spice/run_*.py; do python3 $t; done
+```
+
+- KLayout DRC is the PDK deck with the template's switches (`sak-drc.sh -k -l macro`, 743 rules); KLayout LVS is
+  the PDK deck called directly with `combine=true`, `check_ports=true`
+  (`docs/migration/g1-klayout-flow/FLOW.md` 2.2, 2.3). "(flat)": `KLAYOUT_LVS_FLAT = 1` in the macro's Makefile
+  compares a flat copy without the subcells' labels (`scripts/flatten_gds.py`): the deck extracts the Avalon cells
+  with extra well pins, so its hierarchical comparison fails on them although the circuit is the same.
+- netgen: `sak-lvs.sh` with the xschem netlist; `common.mk` appends the Avalon library netlist
+  (`STD_CELL_LIBRARY = gf180mcu_as_sc_mcu7t3v3`), which `sak-lvs.sh` does not do for `-s <netlist>`.
+- Import of a harness cell: `scripts/import_cell.py <checkout> <cell>` (copies, converts the Magic layout to GDS with
+  Magic 8.3.706, writes `PROVENANCE.md`). The three biasgen GDS XOR to zero against the same cells in the author's
+  `gds/gf180mcu_ocd_ip__voltgen.gds.gz` (`<cell>/verification/import/*.xor_vs_voltgen_gds.txt`); the
+  analog_switches repository publishes no GDS to compare with. Avalon entries: `scripts/make_std_macro.py <gate>`.
+
+## 5. Known issues
+
+- **`sw_lvl_shift` pin names:** its Magic layout labels the supplies `vdd` / `vss`, its schematic calls them `avdd`
+  / `avss`. Both LVS tools report the circuits equal but the top-level pins different; with only those two names
+  changed in a copy of the netlist, netgen matches (`sw_lvl_shift/verification/lvs/diag_pin_rename/`). The author's
+  own `validate/analog_switch_small_comp.out` shows the same mismatch inside `analog_switch_small`, which matches.
+  Use `sw_lvl_shift` through `analog_switch_small`, or place it with `"pin_alias": {"avdd": "vdd", "avss": "vss"}`
+  in the row placer.
+- The analog switches' Ron numbers are with `dvdd` = 3.0 V; the level shifter inside drives the gates from `avdd`,
+  so `dvdd` does not set Ron.
+- `gate_drive_3v3` needed relaxed simulator tolerances (stated in its result file).
+
+## 6. Row placer
+
+`scripts/row_placer.py <row.json>` places library macros left to right with shared supply rails and writes
+`<name>.gds`, `<name>.spice` (netgen) and `<name>.cdl` (KLayout). The slot session composes its control block
+from such a table:
+
+```json
+{"name": "glue_two_domain_row",
+ "rails": {"top": ["vdd3", "vdd5"], "bottom": ["vss"]},
+ "gap": 2.0,
+ "instances": [
+  {"inst": "XI", "cell": "std_inv_2", "orient": "R0", "nets": {"VDD": "vdd3", "VSS": "vss", "A": "inv_a", "Y": "inv_y"}},
+  {"inst": "XS", "cell": "analog_switch_small", "orient": "MX",
+   "nets": {"dvdd": "vdd3", "dvss": "vss", "avdd": "vdd5", "avss": "vss", "enable": "sw_en", "in": "sw_in", "out": "sw_out"}}]}
+```
+
+- Rails: Metal2, 1.0 um, listed inner (nearest the cells) first per side. A pin whose net is a rail name is
+  strapped straight out of its cell on its own metal; the innermost rail is reached on Metal2, outer rails on Metal1
+  underneath the inner ones with Via1 pads. Pins on Metal3 step down to Metal2 just outside the cell. So the placer
+  adds Metal1 and Metal2 only (low interconnect layers); Metal3 appears only inside the unchanged harness cells.
+- The placer checks each strap's corridor against the cell's own shapes and the other straps, and refuses with a
+  message rather than draw a conflict. Orientation `MX` flips a cell top to bottom (e.g. `analog_switch_small` has
+  `avdd` at the bottom and `avss` at the top as drawn).
+- Signals are not routed: every signal pin gets a top-level label with its net name, and a signal net on two pins
+  is refused. The integration wires signals.
+- `scripts/check_cell.sh <dir> <name>` runs the four checks on the result.
+
+Demo rows (both pass all four checks, reports in `rows/*/verification/`):
+
+| row | macros | size (um) | Magic DRC | KLayout DRC | netgen LVS | KLayout LVS |
+| --- | --- | --- | --- | --- | --- | --- |
+| `rows/demo_row` | `xgate`, `level_shift_5v`, `hv_inv_1` on one 5 V rail | 25.59 x 22.30 | COUNT 0 | 0 violations | match, pin lists equivalent | match |
+| `rows/two_domain_row` | `std_inv_2`, `std_nand2_2`, `analog_switch_small` (MX), `gate_drive_3v3`; rails `vdd3`, `vdd5`, `vss` | 109.75 x 22.55 | COUNT 0 | 0 violations | match | match |
+
+```
+python3 macros/glue/scripts/row_placer.py macros/glue/rows/two_domain_row/two_domain_row.json
+macros/glue/scripts/check_cell.sh macros/glue/rows/two_domain_row glue_two_domain_row
+```

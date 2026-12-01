@@ -53,9 +53,13 @@ The integration sessions merge rings and route between primitives. These rules h
 | Pins | horizontal Metal2 buses over the whole width, ending 0.14 um inside the outline on the west and east edge (abutted cells do not short), labels on 36/10 0.2 um from each end; `layout/<name>.json`, key `pins`: net, layer, edge, x, y, width (um, cell coordinates) |
 | Inside | Metal1 and Metal2 only; nothing on Metal3 to Metal5; no metal over a channel |
 
-`l1-pmos-arrays` draws its own cells (`scripts/primitives/pmos_slot.py`, origin at the channel centre, p+ ring 1.36 um).
-Common to both: `PR_bndry` = outline, substrate ring on Metal1 with net `vss` labelled on 34/10, pins on Metal2
-labelled on 36/10, a JSON pin table per cell.
+Agreed with `l1-pmos-arrays` (their `docs/migration/l1-pmos-arrays/PRIMITIVES.md` section 0, branch
+`claude/l1-pmos-arrays` 944e980): both use `PR_bndry` = Dualgate box = outline with the origin at its lower-left
+corner, Metal1 and Metal2 only, labels on 34/10 and 36/10, pin lines ending 0.14 um inside the edge, and a JSON pin
+table per cell. Their PMOS cells have no substrate ring; they have n+ rings in n-wells (net `vdd` or the tub's
+source), which cannot be opened. Every n-well is at least 0.85 um inside their outline, half of NW.2b_MV. Their
+pins are on the N / S edges, these cells' pins on the W / E edges. Abutting a PMOS cell to an NMOS cell keeps
+n-well to the p+ ring 0.85 + 0.40 = 1.25 um apart (DF.16_MV / DF.17_MV hold).
 
 ## Sizes and where they come from
 
@@ -78,6 +82,7 @@ labelled on 36/10, a JSON pin table per cell.
 | `nmirror_tree_s2d_pad` | the same (`s2d_bias_tree`): NI 6/6, NBP 6/6, NBPC 2.4/6 | legs of 2 x 1.5 / 6 um, one per row, A B B A in four rows; NBPC 2 x 1.2 um in a fifth row |
 | `nsw_s2d_pad` | the same: TGN 2/1, TDN 1/1, TPN / TNN 1/1, BNC 1/15 | strips |
 
+| `nen_s2d_pad` | `claude/g2-input-pad` (ea1ed0b) `s2d_pd.spice`, `s2d_en`: IN 2/1, KP 1/50 | IN one strip; **KP as two fingers 1 / 25 um in series** (node `kpm`), one per row, for the 37 um strip |
 | `nab_d2s_pad` | `claude/g2-output-pad` DEVICES.md (5336c22), groups G10 (NCL, NCA 8/1) and G9 (FNL 12/1 nf 3, ABN 4/1, RN2 3.25/1) | G10: 4 fingers of 2 um each, `LLAAAALL`; G9: one strip each |
 | `nmisc_d2s_pad` | the same: TGN 2/0.7, TDN, SABN, IEN 1/0.7, BNC 1/12, DC1-3 2/2, PDE1/2 0.5/50 | strips; PDE1 and PDE2 in rows of their own |
 | `bg_npair_slot` | `claude/g2-slot` (fde9cd5) `macros/bg_core_pd/netlist/source/bg_core_pd.spice`: NA, NB 10/10 nf 2 | 2 fingers of 5 / 10 um each, `ABBA` |
@@ -114,6 +119,7 @@ nsink_s2d_narrow         42.58 x  64.28    2737.0  PASS         PASS         PAS
 ncasc_s2d_pad            23.24 x  22.83     530.6  PASS         PASS         PASS       PASS
 nmirror_tree_s2d_pad     32.20 x  26.63     857.5  PASS         PASS         PASS       PASS
 nsw_s2d_pad              29.18 x  13.93     406.5  PASS         PASS         PASS       PASS
+nen_s2d_pad              32.18 x  16.53     531.9  PASS         PASS         PASS       PASS
 nab_d2s_pad              25.46 x  23.18     590.2  PASS         PASS         PASS       PASS
 nmisc_d2s_pad            60.30 x  26.33    1587.7  PASS         PASS         PASS       PASS
 bg_npair_slot            71.50 x  14.23    1017.5  PASS         PASS         PASS       PASS
@@ -1008,6 +1014,61 @@ magic_drc  PASS  COUNT 0
 magic_lvs  PASS  verification/nsw_s2d_pad/magic/nsw_s2d_pad.magic_lvs.out
 ```
 - Files: `macros/nmos_primitives/layout/gds/nsw_s2d_pad.gds`, netlists `macros/nmos_primitives/netlist/schematic/nsw_s2d_pad_klayout.cdl` (KLayout LVS) and `nsw_s2d_pad_magic.spice` (netgen), reports `macros/nmos_primitives/verification/nsw_s2d_pad/`.
+
+## `nen_s2d_pad`
+
+Enable devices of the input pad (`s2d_en`, `g2-input-pad`): IN (d `en_b`, g `en_3v3`, s `vss`, 2 / 1 um) and
+the keeper KP (d `en_3v3`, g `en_b`, s `vss`, 1 / 50 um). Layout decision: KP is drawn as two fingers of
+1 / 25 um in series (internal node `kpm`), one per row, so that the cell fits the 37 um strip; the
+schematic should be back-annotated (two series devices, or L 50 um kept if the simulation shows no
+difference).
+
+- Outline (PR_bndry): **32.18 x 16.53 um**, area 531.94 um2, origin at the lower-left corner.
+- Device `nfet_06v0`, finger w = 1.0 um, l = 25.0 um; ring net `vss`, ring sides NSEW.
+- Metal1 straps in the east gap join the buses of: `en_b`, `en_3v3`, `kpm`.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `en_b en_3v3 vss` 1 fingers, dx -8.0 um, drow -1.0; `en_3v3 en_b kpm` 1 fingers, dx 4.0 um, drow 0.0; `kpm en_b vss` 1 fingers, dx 4.0 um, drow 1.0
+- Row 0 (up): COMP x 1.84 to 3.8 um, y 2.96 to 4.96 um; S/D buses (y um) `en_b` 2.09; gate buses `en_3v3` 5.54.
+- Row 1 (down): COMP x 1.84 to 27.8 um, y 7.22 to 8.22 um; S/D buses (y um) `en_3v3` 9.09, `kpm` 9.99; gate buses `en_b` 6.64.
+- Row 2 (up): COMP x 1.84 to 27.8 um, y 12.86 to 13.86 um; S/D buses (y um) `kpm` 11.99, `vss` 11.09; gate buses `en_b` 14.44.
+
+![nen_s2d_pad](../../../macros/nmos_primitives/render/nen_s2d_pad.png)
+
+Detail, west end: ![nen_s2d_pad detail](../../../macros/nmos_primitives/render/nen_s2d_pad_detail.png)
+
+Pins:
+
+| Net | Layer | Edge | x (um) | y (um) | width (um) |
+| --- | --- | --- | --- | --- | --- |
+| `en_b` | Metal2 | W | 0.140 | 2.090 | 0.5 |
+| `en_b` | Metal2 | E | 32.040 | 2.090 | 0.5 |
+| `en_3v3` | Metal2 | W | 0.140 | 5.540 | 0.5 |
+| `en_3v3` | Metal2 | E | 32.040 | 5.540 | 0.5 |
+| `en_3v3` | Metal2 | W | 0.140 | 9.090 | 0.5 |
+| `en_3v3` | Metal2 | E | 32.040 | 9.090 | 0.5 |
+| `kpm` | Metal2 | W | 0.140 | 9.990 | 0.5 |
+| `kpm` | Metal2 | E | 32.040 | 9.990 | 0.5 |
+| `en_b` | Metal2 | W | 0.140 | 6.640 | 0.5 |
+| `en_b` | Metal2 | E | 32.040 | 6.640 | 0.5 |
+| `kpm` | Metal2 | W | 0.140 | 11.990 | 0.5 |
+| `kpm` | Metal2 | E | 32.040 | 11.990 | 0.5 |
+| `vss` | Metal2 | W | 0.140 | 11.090 | 0.5 |
+| `vss` | Metal2 | E | 32.040 | 11.090 | 0.5 |
+| `en_b` | Metal2 | W | 0.140 | 14.440 | 0.5 |
+| `en_b` | Metal2 | E | 32.040 | 14.440 | 0.5 |
+| `vss` | Metal1 ring | S | 16.090 | 0.820 | 0.84 |
+| `vss` | Metal1 ring | N | 16.090 | 15.710 | 0.84 |
+| `vss` | Metal1 ring | W | 0.820 | 8.265 | 0.84 |
+| `vss` | Metal1 ring | E | 31.360 | 8.265 | 0.84 |
+
+- Checks (`macros/nmos_primitives/verification/nen_s2d_pad/summary.txt`):
+
+```
+drc        PASS  743 rules, violations none
+lvs        PASS  match
+magic_drc  PASS  COUNT 0
+magic_lvs  PASS  verification/nen_s2d_pad/magic/nen_s2d_pad.magic_lvs.out
+```
+- Files: `macros/nmos_primitives/layout/gds/nen_s2d_pad.gds`, netlists `macros/nmos_primitives/netlist/schematic/nen_s2d_pad_klayout.cdl` (KLayout LVS) and `nen_s2d_pad_magic.spice` (netgen), reports `macros/nmos_primitives/verification/nen_s2d_pad/`.
 
 ## `nab_d2s_pad`
 

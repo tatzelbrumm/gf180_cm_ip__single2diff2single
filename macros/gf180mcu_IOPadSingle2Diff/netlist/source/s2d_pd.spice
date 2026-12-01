@@ -53,5 +53,7 @@ XBPC vbpc vbpc vdd vdd pfet_06v0 W=2u L=6u nf=1
 .subckt s2d_en vdd vss en_3v3 en_b
 XIN en_b en_3v3 vss vss nfet_06v0 W=2u L=1u nf=1
 XIP en_b vss vdd vdd pfet_06v0 W=1u L=50u nf=1
-XKP en_3v3 en_b vss vss nfet_06v0 W=1u L=50u nf=1
+* KP as drawn (l1-nmos-arrays nen_s2d_pad, claude/l1-nmos-arrays 145751a): two W 1u L 25u in series, one per row
+XKP1 en_3v3 en_b kpm vss nfet_06v0 W=1u L=25u nf=1
+XKP2 kpm en_b vss vss nfet_06v0 W=1u L=25u nf=1
 .ends s2d_en

@@ -1,8 +1,6 @@
 * pmos_bg_cascodes: reference netlist written by scripts/primitives/pmos_arrays.py
-.subckt pmos_bg_cascodes d0 cb0 g ca vpg_bg cb d1 cb1 d2 cb2 vpc_bg vdd
-MPBC0 d0 vpc_bg cb0 vdd pfet_06v0 W=12u L=1u nf=2
+.subckt pmos_bg_cascodes g ca vpg_bg cb ivcm cbv vpc_bg vdd
 MPAC g vpc_bg ca vdd pfet_06v0 W=12u L=1u nf=2
 MPBC vpg_bg vpc_bg cb vdd pfet_06v0 W=12u L=1u nf=2
-MPBC1 d1 vpc_bg cb1 vdd pfet_06v0 W=12u L=1u nf=2
-MPBC2 d2 vpc_bg cb2 vdd pfet_06v0 W=12u L=1u nf=2
+MPBCV ivcm vpc_bg cbv vdd pfet_06v0 W=12u L=1u nf=2
 .ends

@@ -495,10 +495,10 @@ def tub_row(devices, cell_name="pmos_tub_row"):
     return ly, top, info, ports
 
 
-# slot replica bias, vcm_rb (g2-slot pad_ref_rb.spice, provisional): followers MR, BA, BB = the unit's input device
-# (W 20 L 1, 2 fingers), averaging diodes SU, SL1, SL2 (W 1 L 4); each in its own n-well, bulk = source
-RB_TUBS = [("MR", 20.0, 1.0, 2, True), ("BA", 20.0, 1.0, 2, False), ("BB", 20.0, 1.0, 2, True),
-           ("SU", 1.0, 4.0, 1, True), ("SL1", 1.0, 4.0, 1, True), ("SL2", 1.0, 4.0, 1, True)]
+# slot replica bias, vcm_rb (g2-slot DEVICES.md v3, pad_ref_rb.spice): OTA pair BA (gate ivcm, drain bd) and BB
+# (diode on vcm) = the unit's input device (W 20 L 1, 2 fingers), each in its own n-well, bulk = source (bt).
+# v1/v2 had also MR, SU, SL1, SL2 (dropped in v3).
+RB_TUBS = [("BA", 20.0, 1.0, 2, False), ("BB", 20.0, 1.0, 2, True)]
 
 
 def switch_row(devices, bulk="vdd", gap=1.20, cell_name="pmos_switch_row"):
@@ -529,6 +529,7 @@ def switch_row(devices, bulk="vdd", gap=1.20, cell_name="pmos_switch_row"):
         g.box("m1", min(xs_c[0] - 0.06, xg - 0.19), st1, xs_c[-1] + R["co"] + 0.06, st2)
         g.via_at(xg, (st1 + st2) / 2, m1=False, m2=False)
         g.via_at(xd, wmax - 0.19, m1=False, m2=False)
+        g.box("m1", xd - 0.19, wmax - 0.40, xd + 0.19, wmax)          # via landing and M1.3 area on narrow devices
         if sn == bulk:
             g.box("m1", xsrc - 0.19, sb1 - 0.40, xsrc + 0.19, wmax - w)      # to the ring's bottom side
         else:

@@ -3,6 +3,7 @@
 """Build and check every PMOS primitive of session l1-pmos-arrays with one command.
 
     python3 -I scripts/primitives/pmos_build.py [name ...]      (from the repository root; USER must be set)
+    python3 -I scripts/primitives/pmos_build.py --magic [name ...]   (cross-check: Magic DRC, Magic + netgen LVS)
 
 For each primitive: generate (pmos_arrays.py), KLayout DRC with the PDK deck, KLayout LVS against the generated
 reference netlist (check_ports and combine on), a negative LVS test (two pin labels swapped must fail), pictures.
@@ -67,33 +68,60 @@ PRIMITIVES = {
     "pmos_d2s_bias_tails": (functools.partial(pmos_slot.tail_row, [("BP", 5.0, "vbp"), ("PBN", 5.0, "vbn"),
                                                                    ("PBNC", 2.0, "vbnc")]),
                             dict(l=4.0, nf=4, cell_name="pmos_d2s_bias_tails"), ("vbn", "vbnc")),
-    # slot, replica bias (g2-slot pad_ref_rb.spice, provisional): BP, PBNC (W 8) and the replica tails TR, BT (W 20)
-    "pmos_rb_tails": (functools.partial(pmos_slot.tail_row, [("BP", 2.0, "vbp"), ("TR", 5.0, "ts"), ("BT", 5.0, "bt"),
+    # slot, replica bias (g2-slot DEVICES.md v3, pad_ref_rb.spice): BP, PBNC (W 8) and the replica tail BT (W 20, the
+    # pad's unit tail); TR dropped in v3
+    "pmos_rb_tails": (functools.partial(pmos_slot.tail_row, [("BP", 2.0, "vbp"), ("BT", 5.0, "bt"),
                                                              ("PBNC", 2.0, "vbnc")]),
-                      dict(l=4.0, nf=4, cell_name="pmos_rb_tails"), ("ts", "vbnc")),
-    # slot, replica bias: followers MR, BA, BB and averaging diodes SU, SL1, SL2, each in its own n-well
+                      dict(l=4.0, nf=4, cell_name="pmos_rb_tails"), ("bt", "vbnc")),
+    # slot, replica OTA pair BA, BB (v3; the unit's input device), each in its own n-well
     "pmos_rb_tubs": (functools.partial(pmos_slot.tub_row, pmos_slot.RB_TUBS), dict(cell_name="pmos_rb_tubs"),
-                     ("BA_g", "SU_d")),
+                     ("BA_g", "BB_d")),
     # slot, bandgap (g2-slot bg_core_pd.spice, bias_dist_pd.spice): core mirror PA, PB and the distribution's BG legs
     # PB0..PB2, all W 24 L 4 (4 fingers of 6 um), gate vpg_bg; 2 x 5 slots, PA / PB innermost
-    "pmos_bg_mirror": (functools.partial(pmos_slot.mirror_array, [("PA", "ca", 4), ("PB", "cb", 4), ("PB0", "cb0", 4),
-                                                                  ("PB1", "cb1", 4), ("PB2", "cb2", 4)]),
+    # (v3: + the vcm leg PBV, drain cbv); 2 x 6 slots, PA / PB innermost
+    "pmos_bg_mirror": (functools.partial(pmos_slot.mirror_array, [("PA", "ca", 4), ("PB", "cb", 4), ("PBV", "cbv", 4),
+                                                                  ("PB0", "cb0", 4), ("PB1", "cb1", 4),
+                                                                  ("PB2", "cb2", 4)]),
                        dict(rows=2, w=6.0, l=4.0, gate="vpg_bg", cell_name="pmos_bg_mirror"), ("ca", "vpg_bg")),
-    # slot, bandgap: cascodes PAC, PBC (PBC closes the diode: drain vpg_bg) and the legs' PBC0..2, W 12 L 1, 2 x 6 um
+    # slot, bandgap: core cascodes PAC, PBC (PBC closes the diode: drain vpg_bg) and the vcm leg's PBCV, gate vpc_bg,
+    # W 12 L 1, 2 x 6 um
     "pmos_bg_cascodes": (functools.partial(pmos_slot.device_row, [
-        ("PBC0", 6.0, 2, "cb0", "d0"), ("PAC", 6.0, 2, "ca", "g"), ("PBC", 6.0, 2, "cb", "vpg_bg"),
-        ("PBC1", 6.0, 2, "cb1", "d1"), ("PBC2", 6.0, 2, "cb2", "d2")]),
+        ("PAC", 6.0, 2, "ca", "g"), ("PBC", 6.0, 2, "cb", "vpg_bg"), ("PBCV", 6.0, 2, "cbv", "ivcm")]),
         dict(gate="vpc_bg", l=1.0, cell_name="pmos_bg_cascodes"), ("g", "vpc_bg")),
+    # slot, distribution (v3): the BG legs' cascodes PBC0..2 on the switched gate vpcl
+    "pmos_bg_leg_cascodes": (functools.partial(pmos_slot.device_row, [
+        ("PBC0", 6.0, 2, "cb0", "d0"), ("PBC1", 6.0, 2, "cb1", "d1"), ("PBC2", 6.0, 2, "cb2", "d2")]),
+        dict(gate="vpcl", l=1.0, cell_name="pmos_bg_leg_cascodes"), ("d0", "vpcl")),
     # input pad power-down (g2-input-pad s2d_pd): TPP, TNP tie the outputs to vcm while disabled, W 1 L 1
+    # + BPC, the cascode bias diode of the bias tree (W 2 L 6, gate = drain = vbpc, source vdd)
     "pmos_s2d_pd_switches": (functools.partial(pmos_slot.switch_row, [
-        ("TPP", 1.0, 1.0, "vcm", "voutp", "en_3v3"), ("TNP", 1.0, 1.0, "vcm", "voutn", "en_3v3")]),
+        ("TPP", 1.0, 1.0, "vcm", "voutp", "en_3v3"), ("TNP", 1.0, 1.0, "vcm", "voutn", "en_3v3"),
+        ("BPC", 2.0, 6.0, "vdd", "vbpc", "vbpc")]),
         dict(cell_name="pmos_s2d_pd_switches"), ("voutp", "en_3v3")),
+    # output pad (g2-output-pad DEVICES.md): XIEP, XSA, XSABP (gate en_hv, sources on DVDD = vdd = vddo, W 2 / 2 / 1,
+    # L 0.7 as the table) and XBPC (diode on vbpc, W 1 L 4)
+    "pmos_d2s_switches": (functools.partial(pmos_slot.switch_row, [
+        ("XIEP", 2.0, 0.7, "vdd", "en_b", "en_hv"), ("XSA", 2.0, 0.7, "vdd", "a", "en_hv"),
+        ("XSABP", 1.0, 0.7, "vdd", "vabp", "en_hv"), ("XBPC", 1.0, 4.0, "vdd", "vbpc", "vbpc")]),
+        dict(cell_name="pmos_d2s_switches"), ("en_b", "vbpc")),
+    # output pad class-AB devices (match group G8: ABP ~ RP2, FPL a copy), bulk = source, own n-wells
+    "pmos_d2s_classab_tubs": (functools.partial(pmos_slot.tub_row, [
+        ("FPL", 8.0, 1.0, 1, False), ("ABP", 8.0, 1.0, 1, False), ("RP2", 6.5, 1.0, 1, True)]),
+        dict(cell_name="pmos_d2s_classab_tubs"), ("ABP_g", "RP2_d")),
     # slot distribution: output switches PS0..2 (W 4 L 1, gate en<j>_b), OA core SVPG and BG core SPG (pull vpg to vdd)
     "pmos_slot_switches": (functools.partial(pmos_slot.switch_row, [
         ("PS0", 4.0, 1.0, "d0", "iout0", "en0_b"), ("PS1", 4.0, 1.0, "d1", "iout1", "en1_b"),
         ("PS2", 4.0, 1.0, "d2", "iout2", "en2_b"), ("SVPG", 1.0, 1.0, "vdd", "vpg", "en"),
-        ("SPG", 1.0, 1.0, "vdd", "vpg_bg", "en_bg")]),
+        ("SPG", 1.0, 1.0, "vdd", "vpg_bg", "en_bg"), ("TSP", 1.0, 1.0, "vpc_bg", "vpcl", "selbg_b"),
+        ("SPU", 1.0, 1.0, "vdd", "vpcl", "selbg")]),
         dict(cell_name="pmos_slot_switches"), ("iout0", "vpg")),
+    # slot start-up and misc (g2-slot v3): OA core MS1A / MS1B (W 0.5 L 50, in series vdd - ms1 - ks; MS1B drawn with
+    # source and drain swapped so that both ms1 pins are on the N edge), BG core MS1 (table W 0.3 L 50: drawn W 0.36
+    # L 60, the same W/L, because a 0.3 um COMP takes no contact without a dogbone), replica TGP
+    "pmos_slot_misc": (functools.partial(pmos_slot.switch_row, [
+        ("MS1A", 0.5, 50.0, "vdd", "ms1", "en_b"), ("MS1B", 0.5, 50.0, "ks", "ms1", "en_b"),
+        ("MS1", 0.36, 60.0, "vdd", "ks_bg", "en_b_bg"), ("TGP", 1.0, 1.0, "iref", "ni", "en_b_rb")]),
+        dict(cell_name="pmos_slot_misc"), ("ms1", "ks_bg")),
 }
 
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"
@@ -232,5 +260,30 @@ def main(names):
     return all(r["drc"] == 0 and r["lvs"] and r["neg"] for r in res)
 
 
+def magic_all(names):
+    """Secondary path on the built cells: Magic DRC and Magic + netgen LVS (FLOW.md section 4), results in
+    verification/RESULTS_MAGIC.md, reports in verification/magic/<cell>/."""
+    names = names or list(PRIMITIVES)
+    rel = lambda p: os.path.relpath(p, ROOT)  # noqa: E731
+    rows, good = [], True
+    for name in names:
+        gds = os.path.join(OUT, "layout", name + ".gds")
+        sp = os.path.join(OUT, "netlist", "schematic", name + ".spice")
+        wd = os.path.join(OUT, "verification", "magic", name)
+        shutil.rmtree(wd, ignore_errors=True)
+        n, ok, rpt, out = l1_checks.magic_netgen(gds, name, sp, wd)
+        print(f"{name}: Magic DRC {n}; netgen {'match' if ok else 'MISMATCH'}", flush=True)
+        good &= (n == 0 and ok)
+        rows.append(f"| `{name}` | {n} (`{rel(rpt)}`) | {'Circuits match uniquely' if ok else 'MISMATCH'} (`{rel(out)}`) |")
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    with open(os.path.join(OUT, "verification", "RESULTS_MAGIC.md"), "w") as f:
+        f.write(f"# Magic DRC and Magic + netgen LVS of the PMOS primitives ({stamp}; pmos_build.py --magic)\n\n")
+        f.write("| Cell | Magic DRC count (sak-drc.sh -m) | netgen (sak-lvs.sh) |\n| --- | --- | --- |\n")
+        f.write("\n".join(rows) + "\n")
+    return good
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--magic"]:
+        sys.exit(0 if magic_all(sys.argv[2:]) else 1)
     sys.exit(0 if main(sys.argv[1:]) else 1)
