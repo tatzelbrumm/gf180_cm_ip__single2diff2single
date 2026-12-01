@@ -4,6 +4,11 @@ Written 2026-12-01 on the branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_
 owner's request: assessment and plan first, the design task only after his go. **Nothing in this file has been
 started.**
 
+> **How to read this file (added 2026-12-01, evening).** It grew during one day of decisions and keeps its history.
+> The binding state for the sessions is in `docs/launch/`: `COORDINATOR_TASK.md`, `COMMON_RULES.md` and the task
+> files. In this file, sections 5 (stages), 6 (decisions asked) and 8 (first compressed schedule) are superseded
+> by sections 7 and 9; the model choice in section 8 is superseded by `docs/launch/COORDINATOR_TASK.md`.
+
 Question asked: can the design in `tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single` (pads) and
 `tatzelbrumm/sg13cmos5l_cm_slot7` (slot circuits) be migrated to gf180mcuD, from the concept schematic, improved
 for what the GF180 process offers, inside the constraint of the pad layout, mostly autonomously by a group of

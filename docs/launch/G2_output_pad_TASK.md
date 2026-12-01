@@ -8,8 +8,7 @@ class-AB output stage, migrated from the IHP pad and passing its checks at schem
 **Start from:**
 - IHP repository, branch `claude/c4-replica-bias`: `macros/sg13cmos5l_IOPadDiff2Single/README.md` and
   `netlist/source/` (`d2s_mpdda_pd.spice`, `d2s_out.spice`, `units.spice`, `ccomp.spice`), `macros/bias_tree_pd/`.
-- This repository: `macros/ClassABDriver/`, `macros/ClassABBias/`, `macros/PadEnable/`,
-  `macros/gf180mcu_IOPadDiff2Single/` (October port in 3.3 V devices: gain and quiescent current pass; INL fails at
+- This repository: `macros/ClassABDriver/`, `macros/ClassABBias/`, `macros/gf180mcu_IOPadDiff2Single/` (October port in 3.3 V devices: gain and quiescent current pass; INL fails at
   slow / 3.0 V / -40 C; phase margin 24.9 degrees at 1 nF).
 
 **Deliver** in `macros/gf180mcu_IOPadDiff2Single/` (and the shared cells it needs): schematics, symbols, netlists,
@@ -28,7 +27,8 @@ testbenches. Pins: `DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b`.
 - **Disabled, the gates go to the rails** so the transistors act as clamps again, as in the IHP pad.
 - Miller capacitors: MOS capacitors behind series resistors that also protect them (IHP: 2 kOhm stages); state the
   capacitance variation over the output swing.
-- The same unit cell and bias tree as the input pad (common rules).
+- The same unit cell and bias tree as the input pad (common rules). Switches and enable logic: from the macro
+  library `macros/glue/`; until it exists, use ideal switches and note where each sits.
 
 **First milestone, within hours, not days:** the circuit works roughly at the typical corner and at 3.0 V and
 5.5 V, and `docs/migration/g2-output-pad/DEVICES.md` is pushed (common rules). Layout starts from that file. Everything

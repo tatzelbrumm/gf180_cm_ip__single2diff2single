@@ -9,8 +9,9 @@ IHP pad and passing its checks at schematic level. This block does not exist for
 `macros/sg13cmos5l_IOPadSingle2Diff/README.md` and `netlist/source/` (`s2d_mpdda.spice`: the matched-pair
 differential-difference amplifier from six `unit_r2` cells, folded cascode, common-mode feedback; `s2d_bias.spice`,
 `s2d_pd.spice`), `macros/bias_tree_noab_pd/`, and the xschem sheets beside them.
-In this repository: `macros/ClassABBias/` and `macros/PadEnable/` (October ports in 3.3 V devices, to be redone in 6 V
-devices), `macros/gf180mcu_IOPadSingle2Diff/` (front end only).
+In this repository: `macros/ClassABBias/` (October port of the bias trees in 3.3 V devices, to be redone in 6 V
+devices), `macros/gf180mcu_IOPadSingle2Diff/` (front end only). Switches and enable logic: from the macro library
+`macros/glue/` (common rules); until it exists, use ideal switches and note where each sits.
 
 **Deliver** in `macros/gf180mcu_IOPadSingle2Diff/`: xschem schematics and symbols, the SPICE netlists, testbenches.
 Pins: `DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b`.

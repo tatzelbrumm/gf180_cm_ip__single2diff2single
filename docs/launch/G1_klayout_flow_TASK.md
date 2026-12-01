@@ -12,12 +12,10 @@ clone anonymously): its Makefile has working recipes for `klayout-drc`, `klayout
 Reproduce those recipes on your first cell before trying anything of your own; `FLOW.md` then documents the
 template's commands as they run in this container, and what had to be changed, if anything.
 
-**Known from earlier work** (`docs/PAD_STRUCTURES.md` section 14 on this branch; tools under
-`sudelbuecher/logs/pad_esd_exploration/tools/` on `sudel_buecher`): the PDK's KLayout DRC deck runs as is; the LVS
-deck must be called directly, because `run_lvs.py` needs the missing module `docopt`; xschem netlists go through
-`libs.tech/klayout/tech/lvs/gf180_xschem_klayout_spice_convert.py`; the PDK's KLayout PCell library
-(`gf180mcu_klayoutapi`, 31 device PCells) loads only with the environment variable `USER` set; `kpex --pdk gf180mcuD
---2.5D` runs. The LVS deck fails on the pad library's cells; that is not your problem, plain devices are.
+**Known from earlier work** (`docs/PAD_STRUCTURES.md` section 14): the PDK's KLayout DRC deck runs as is; the
+layout-versus-schematic runner works once `docopt-ng` is installed (common rules, first commands); the PDK's
+KLayout PCell library (`gf180mcu_klayoutapi`, 31 device PCells) loads once `USER` is set; `kpex --pdk gf180mcuD
+--2.5D` runs. The comparison fails on the pad library's cells; that is not your problem, plain devices are.
 
 **Deliver:**
 

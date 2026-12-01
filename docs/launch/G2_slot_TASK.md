@@ -8,13 +8,13 @@ checks at schematic level.
 **Start from:**
 - IHP repository, branch `claude/c4-replica-bias`: `macros/slot_7/` (README, `netlist/source/slot_7.spice`),
   `macros/bg_core_pd/`, `macros/bias_dist_pd/`, `macros/pad_ref_rb/` with `macros/vcm_rb/` and `macros/vref_s2d_rb/`,
-  `macros/en_ctrl_3v3/`, `macros/hv_logic/`, `macros/oa_core_pd/`, `docs/replica_bias/SUMMARY.md`,
+  `macros/en_ctrl_3v3/` (for the function, not the cells), `macros/oa_core_pd/`, `docs/replica_bias/SUMMARY.md`,
   `docs/slot7_hookup/`.
 - `https://github.com/tatzelbrumm/sg13cmos5l_cm_slot7`: `README.md`, `docs/FOR_TIM.md`, `docs/slot_7.md` (modes, pin
   use, expected values).
 - This repository: `macros/ClassABBias/ClassABBiasBG` (bandgap redesigned for GF180 in 3.3 V devices, 5.08 uA,
-  corners +-1.7 %, resistor spread -19 / +36 %), `macros/OgueyAebischerBias/` (fails its supply rejection limit),
-  `macros/PadEnable/`.
+  corners +-1.7 %, resistor spread -19 / +36 %), `macros/OgueyAebischerBias/` (03v3 and 06v0 variants; it missed
+  the limits that were set on the reference alone, which no longer decide: common rules, design principle).
 - The harness's slot interface: `CLAUDE.md` section 5 (slot 16: analog pins `s16_an[0]`, `s16_an[1]`; supplies
   `vdd_3v3 vss_3v3 vdd_5v0 vss_5v0`, switched per slot; `analog_bus0..3`, `vbias`, `ibias0`, `ibias1`; `dig_in`,
   `dig_out`, `enable`, `clk`, `reset`; all digital levels 3.3 V). The pad ring is not switched.
@@ -26,19 +26,21 @@ checks at schematic level.
    `macros/oa_core_pd/`. Its current follows the transistors (design principle in the common rules). Report its
    spread over corners, temperature and supply 3.0 to 5.5 V, its start-up, and its supply rejection; none of these
    is limited by itself, the pads' behaviour with it is.
-1b. **Bandgap current reference, the fallback,** in 6 V devices, about 5 uA, no trim, built on the same poly
+2. **Bandgap current reference, the fallback,** in 6 V devices, about 5 uA, no trim, built on the same poly
    resistor as the pads' unit cells so that its current follows that resistor. Same report.
-2. **Current distribution with reference selection**: glue logic selects the Oguey-Aebischer reference (default)
+3. **Current distribution with reference selection**: logic from `macros/glue/` selects the Oguey-Aebischer reference (default)
    or the bandgap; outputs for the replica bias and the `iref` of each pad (5 uA sourced into a diode in the pad),
    switchable off. The reference that is not selected is powered down.
-3. **Replica bias**: `vcm` for both pads and the input pad's `vref`, made from replicas of pad devices (the shared
+4. **Replica bias**: `vcm` for both pads and the input pad's `vref`, made from replicas of pad devices (the shared
    unit cell and bias tree of the common rules). The replicas run from the same supply as the pads; say which slot
    supply that is and what happens when it differs from the ring.
-4. **Enable and mode control** (which options and test modes ship is decided by the owner at short notice near
-   the end, so keep the mode decoding in one small block whose inputs can be reassigned or tied off late): 3.3 V logic from `enable` and a few `dig_in` bits as in slot 7 (key, modes), the
+5. **Enable and mode control**, composed from the macros of `macros/glue/` (do not design logic cells; until the
+   library exists, use ideal switches and behavioural gates). Which options and test modes ship is decided by the
+   owner at short notice near the end, so keep the mode decoding in one small block whose inputs can be
+   reassigned or tied off late: 3.3 V logic from `enable` and a few `dig_in` bits as in slot 7 (key, modes), the
    switches to the analog buses for monitoring and feeding, `dig_out` held low. `en_3v3` / `en_3v3_b` to the pads
    must be safe when the slot's supplies are off and the ring is up.
-5. **Order under time pressure:** Oguey-Aebischer reference, distribution with selection, replica bias and
+6. **Order under time pressure:** Oguey-Aebischer reference, distribution with selection, replica bias and
    control first; the bandgap next. If only one reference is ready in time, it is the Oguey-Aebischer one, and the
    selection input stays in place.
 
