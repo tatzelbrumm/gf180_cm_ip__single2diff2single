@@ -1,13 +1,6 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:46
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:53
 
-.SUBCKT pmos_rb_tubs BA_d BA_g BA_s BB_d BB_s MR_d MR_s SL1_d SL1_s SL2_d SL2_s
-+ SU_d SU_s
-M$1 BA_d SU_d BA_s BA_s pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
-M$3 BB_d BB_d BB_s BB_s pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
-M$5 SL1_d SL1_d SL1_s SL1_s pfet_06v0 L=4U W=1U AS=0.44P AD=0.44P PS=2.88U
-+ PD=2.88U
-M$6 BA_g BA_g SU_s SU_s pfet_06v0 L=4U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
-M$7 MR_d MR_d MR_s MR_s pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
-M$9 SL2_d SL2_d SL2_s SL2_s pfet_06v0 L=4U W=1U AS=0.44P AD=0.44P PS=2.88U
-+ PD=2.88U
+.SUBCKT pmos_rb_tubs BA_d BA_g BA_s BB_d BB_s
+M$1 BA_g BA_g BB_s BB_s pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$3 BA_d BB_d BA_s BA_s pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
 .ENDS pmos_rb_tubs
