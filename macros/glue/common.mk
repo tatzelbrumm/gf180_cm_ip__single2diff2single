@@ -3,8 +3,16 @@
 
 MAKEFILE_DIR := $(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 
-# Variables
-TOP = inverter
+# Shared Makefile of the glue library macros/glue/<cell>/. Each macro's Makefile sets TOP and includes this file:
+#   TOP = <cell>
+#   include ../common.mk
+# Changes against the template's macros/inverter/Makefile: TOP comes from the including Makefile; sim-cace and the
+# inverter-specific sim-all are replaced by sim-spice (plain ngspice decks in testbenches/spice/); the *-verify-all
+# targets verify the cells listed in VERIFY_CELLS (default: $(TOP)).
+ifndef TOP
+$(error TOP is not set: use this file through macros/glue/<cell>/Makefile)
+endif
+VERIFY_CELLS ?= $(TOP)
 
 .DEFAULT_GOAL := help
 
@@ -123,33 +131,16 @@ sim-view-xschem: ## Plot Xschem simulation results (usage: make sim-view-xschem 
 	SHOW_PLOTS=1 python3 $(SIM_PLOT_DIR)/$(SCRIPT).py
 .PHONY: sim-view-xschem
 
-sim-cace: ## Run CACE simulations and collect result plots
-	cd $(CACE_DIR) && \
-	mkdir -p results/inverter && \
-	\
-	cace inverter.yaml -p ac_mm_params --nofail && \
-	cp _runs/RUN_*/parameters/ac_mm_params/Adc_ol_dB_mm.png results/inverter/ && \
-	cp _runs/RUN_*/parameters/ac_mm_params/fcu_mm.png results/inverter/ && \
-	rm -rf _runs/RUN_* && \
-	\
-	cace inverter.yaml -p ac_mc_params --nofail && \
-	cp _runs/RUN_*/parameters/ac_mc_params/Adc_ol_dB_mc.png results/inverter/ && \
-	cp _runs/RUN_*/parameters/ac_mc_params/fcu_mc.png results/inverter/ && \
-	rm -rf _runs/RUN_* && \
-	\
-	cace inverter.yaml -p ac_params --nofail && \
-	cp _runs/RUN_*/parameters/ac_params/Adc_ol_dB_vs_vdd.png results/inverter/ && \
-	cp _runs/RUN_*/parameters/ac_params/fcu_vs_vdd.png results/inverter/ && \
-	rm -rf _runs/RUN_* && \
-	\
-	rm -rf _runs _docs netlist
-.PHONY: sim-cace
+sim-spice: ## Run the ngspice decks testbenches/spice/*.spice in batch mode; logs and data go to testbenches/spice/results/
+	mkdir -p testbenches/spice/results
+	cd testbenches/spice && for tb in *.spice; do \
+		echo "[INFO] ngspice -b $$tb"; \
+		ngspice -b $$tb > results/$${tb%.spice}.log 2>&1 || { echo "[ERROR] $$tb failed, see results/$${tb%.spice}.log"; exit 1; }; \
+	done
+.PHONY: sim-spice
 
-sim-all: ## Simulate the macro
-	$(MAKE) sim-xschem TB=inverter_tb_ac_ol
-	$(MAKE) sim-xschem TB=inverter_tb_tran
-	$(MAKE) sim-xschem TB=inverter_tb_dc_vout
-	$(MAKE) sim-cace
+sim-all: ## Simulate the macro (ngspice decks)
+	$(MAKE) sim-spice
 .PHONY: sim-all
 # ================================================================================================
 
@@ -290,8 +281,18 @@ klayout-lvs: ## Run KLayout LVS of the CELL cell (usage: make klayout-lvs [CELL=
 	$(MAKE) klayout-lvs-netlist CELL=$(CELL)
 	mkdir -p $(LVS_RPT_DIR)
 	mkdir -p $(NET_LAY_DIR)
-	sak-lvs.sh -d -k -w $(LVS_RPT_DIR) -s $(NET_SCH_DIR)/$(CELL)_klayout.cdl -l $(LAY_DIR)/$(CELL).$(_GDS_EXT) -c $(CELL)
-	mv $(LVS_RPT_DIR)/$(CELL).klayout.lvs/$(CELL)_extracted.cir $(NET_LAY_DIR)/$(CELL)_klayout.cir
+	mkdir -p $(LVS_RPT_DIR)/$(CELL).klayout.lvs
+	# The PDK deck called directly with the switches of sak-lvs.sh -k plus combine=true and check_ports=true
+	# (docs/migration/g1-klayout-flow/FLOW.md 2.2/2.3: without combine the deck does not merge fingers).
+	klayout -b -r $(PDKPATH)/libs.tech/klayout/tech/lvs/gf180mcu.lvs \
+		-rd input=$(abspath $(LAY_DIR))/$(CELL).$(_GDS_EXT) -rd topcell=$(CELL) -rd schematic=$(abspath $(NET_SCH_DIR))/$(CELL)_klayout.cdl \
+		-rd report=$(abspath $(LVS_RPT_DIR))/$(CELL).klayout.lvs/$(CELL).lvsdb \
+		-rd target_netlist=$(abspath $(LVS_RPT_DIR))/$(CELL).klayout.lvs/$(CELL)_extracted.cir -rd run_mode=deep \
+		-rd metal_top=11K -rd mim_option=B -rd metal_level=5LM -rd poly_res=1k -rd mim_cap=2 \
+		-rd spice_net_names=true -rd spice_comments=false -rd check_ports=true -rd combine=true \
+		> $(LVS_RPT_DIR)/$(CELL).klayout.lvs/$(CELL).lvs.log 2>&1; \
+	grep -E "Congratulations|ERROR" $(LVS_RPT_DIR)/$(CELL).klayout.lvs/$(CELL).lvs.log | tail -3
+	cp $(LVS_RPT_DIR)/$(CELL).klayout.lvs/$(CELL)_extracted.cir $(NET_LAY_DIR)/$(CELL)_klayout.cir
 .PHONY: klayout-lvs
 
 magic-lvs-netlist: ## Export SPICE schematic netlist from Xschem for Magic + Netgen LVS (usage: make magic-lvs-netlist [CELL=<cellname>] [EV_PRECISION=<digits>])
@@ -395,7 +396,7 @@ klayout-verify: ## Verify CELL cell with KLayout (usage: make klayout-verify [CE
 .PHONY: klayout-verify
 
 klayout-verify-all: ## Verify all main subcells with KLayout (DRC, LVS)
-	$(MAKE) klayout-verify CELL=inverter
+	for c in $(VERIFY_CELLS); do $(MAKE) klayout-verify CELL=$$c || exit 1; done
 .PHONY: klayout-verify-all
 
 magic-verify: ## Verify CELL cell with Magic (usage: make magic-verify [CELL=<cellname>])
@@ -405,7 +406,7 @@ magic-verify: ## Verify CELL cell with Magic (usage: make magic-verify [CELL=<ce
 .PHONY: magic-verify
 
 magic-verify-all: ## Verify all main subcells with Magic (DRC, LVS, PEX)
-	$(MAKE) magic-verify CELL=inverter
+	for c in $(VERIFY_CELLS); do $(MAKE) magic-verify CELL=$$c || exit 1; done
 .PHONY: magic-verify-all
 # ================================================================================================
 
@@ -430,6 +431,7 @@ clean: ## Delete all generated files and folders (final, netlists, render, DRC/L
 	rm -rf $(SIM_PLOT_DIR)/data $(SIM_PLOT_DIR)/figures $(SIM_PLOT_DIR)/__pycache__
 	rm -rf $(CACE_DIR)/_runs $(CACE_DIR)/_docs $(CACE_DIR)/netlist $(CACE_DIR)/results
 	rm -rf $(CACE_DIR)/templates/simulations
+	rm -rf testbenches/spice/results
 	rm -rf $(SCRIPTS_DIR)/__pycache__
 .PHONY: clean
 # ================================================================================================
