@@ -17,3 +17,19 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
 - Wrote `docs/migration/l2-input-pad/FLOORPLAN.md`: proposal 1 = amplifier block `s2d_core` beside the pad (slot or core
   margin), pad keeps CDM block + clamp gate ties + `ana` pin at the core edge. Pushed `claude/l2-input-pad`.
 - Assumption to keep moving: build `s2d_pad_in` (pad + ties, needed in every option) first, then `s2d_core` 70 um wide.
+
+## 2026-12-01 18:00-18:25 UTC: s2d_pad_in, s2d_core started
+
+- `s2d_pad_in` (`macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_pad_in.py`): pad + `rtie_pair`, ng/pg stub joins,
+  ties to the DVDD/DVSS rails, `ana` riser. First Magic LVS failed: Magic keeps a subcell's rail labels as
+  hierarchical non-port names, so the rail bands stayed apart; fixed by lifting the pad's labels into the top cell.
+  Then KLayout DRC 743 rules 0 items, all decks only PL.8/DCF.1a; netgen "Circuits match uniquely"; negative tests
+  open_pg / short fail; contact check (`check_pad_contacts.py`) PASS. Pushed `6e59537`.
+- Contact check first failed on DVDD/DVSS because they are several rail bands each; rewritten to compare net by net.
+- `gen_prims.py`: `pmos_unit_array6_g56` (56 um channel for the jogs to `deg_r6_ab`), `pmos_s2d_ip` (IP 1/50): DRC 0, LVS match.
+- `build_core.py` (s2d_core beside the pad) written, not run: superseded at 22:32 (wide pads, below).
+
+## 2026-12-01 22:32 UTC: resumed after the pause; plan changed by the coordinator
+
+- Wide pads (155 x 350 um, COMMON_RULES section 2 "Wide pads"): the whole amplifier goes into the pad, `ana` pin and
+  s2d_core split dropped. Merged `migration` @ 285e3be. Chat log exported (owner's request of 18:08).
