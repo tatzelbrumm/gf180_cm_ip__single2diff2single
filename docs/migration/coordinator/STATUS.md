@@ -32,7 +32,7 @@ Owner changes to the launch files right after the start (on `migration`, session
 - `70f1a1b`, `18a380e`: every slot circuit that fits goes under `papst_text`, no Metal4/Metal5, if possible no Metal3; metal-stack capacitors excepted and outside the box. Metal4 under `papst_text` is a shield over the circuits, drawn by `l2-slot`, tied to their ground
   (which ground: coordinator's assumption, `l2-slot` states its choice).
 
-## 2026-12-01 15:30 UTC: decisions
+## 2026-12-01 15:28 UTC: decisions
 
 - **Container repair:** every session's setup hit apt 503; `scripts/env/repair_setup.sh` (`d20e6fe`) restores
   KLayout 0.30.12, Tcl/Tk, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0. All sessions told to run it; checks made
@@ -46,7 +46,7 @@ Owner changes to the launch files right after the start (on `migration`, session
 - **Open for the owner:** `g2-slot` dropped IHP's spare 4th distribution output (area); to be revisited with the
   test-mode decision.
 
-## 2026-12-01 17:10 UTC: usage limit
+## 2026-12-01 17:06 UTC: usage limit
 
 All sessions stopped at about 15:41 UTC on the account's 5-hour usage limit ("resets 5pm (UTC)"); ten sessions
 used it up in about 40 minutes (about 13 USD of list price each). Resumed at 17:05 by message: `g1-klayout-flow`
@@ -60,9 +60,9 @@ replica legs, Magic/netgen LVS), `g1-test-decks` 5 (incl. slot round trip), `g2-
 `g2-slot` 4 (DEVICES.md v1), `l1-nmos-arrays` 2 (PRIMITIVES.md), `l1-passives` 1 (degeneration arrays),
 `l1-pmos-arrays` 1 (unit arrays, DRC/LVS), `l1-logic-macros` 0, `g1-klayout-flow` 1 (NMOS example).
 
-## 2026-12-01 17:40 UTC: area risk in the pads
+## 2026-12-01 17:12 UTC: area risk in the pads
 
-Accepted and merged since 17:10: `g1-devices`, `g1-pad-devices` items 1 to 4, `g1-klayout-flow` wrap-up,
+Accepted and merged since 17:06: `g1-devices`, `g1-pad-devices` items 1 to 4, `g1-klayout-flow` wrap-up,
 `l1-pmos-arrays` (`pmos_unit_array6/4`), `l1-passives` (`deg_r6/4`). `migration` at `36de556`.
 
 **Risk:** the pad circuits do not fit the pads' fragmented free zone as drawn. `pmos_unit_array6` 52.3 x 116.8 um
