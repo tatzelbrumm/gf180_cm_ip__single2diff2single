@@ -45,3 +45,17 @@ Owner changes to the launch files right after the start (on `migration`, session
   (the owner's rule says "where they fit").
 - **Open for the owner:** `g2-slot` dropped IHP's spare 4th distribution output (area); to be revisited with the
   test-mode decision.
+
+## 2026-12-01 17:10 UTC: usage limit
+
+All sessions stopped at about 15:41 UTC on the account's 5-hour usage limit ("resets 5pm (UTC)"); ten sessions
+used it up in about 40 minutes (about 13 USD of list price each). Resumed at 17:05 by message: `g1-klayout-flow`
+only to wrap up (its milestone is merged), the other eight to continue, `g1-test-decks` with the owner's new item 5
+(matched-variation exploration deck, `docs/launch/G1_test_decks_TASK.md`, `160eb85`). `g1-devices` reports its
+task complete (branch `claude/g1-devices` @ `770d714`, ngspice only), acceptance pending. Expect the next stop at
+about 17:45 and the next reset about 22:00 UTC.
+
+State of the branches at 17:05 (commits ahead of `migration`): `g1-devices` 5, `g1-pad-devices` 4 (subcircuits,
+replica legs, Magic/netgen LVS), `g1-test-decks` 5 (incl. slot round trip), `g2-input-pad` 2, `g2-output-pad` 5,
+`g2-slot` 4 (DEVICES.md v1), `l1-nmos-arrays` 2 (PRIMITIVES.md), `l1-passives` 1 (degeneration arrays),
+`l1-pmos-arrays` 1 (unit arrays, DRC/LVS), `l1-logic-macros` 0, `g1-klayout-flow` 1 (NMOS example).
