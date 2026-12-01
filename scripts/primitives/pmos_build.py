@@ -29,10 +29,17 @@ OUT = os.path.join(ROOT, "macros", "l1_pmos_primitives")
 
 # name: (generator, kwargs, negative-test label pair)
 PRIMITIVES = {
-    "pmos_unit_array6": (pmos_arrays.unit_array, dict(n_units=6, l_tail=4.0, cell_name="pmos_unit_array6"),
-                         ("u0_gp", "u0_gn")),
-    "pmos_unit_array4": (pmos_arrays.unit_array, dict(n_units=4, l_tail=6.0, cell_name="pmos_unit_array4"),
-                         ("u1_x", "u1_y")),
+    # unit arrays with the resistor channel inside; tails L 4 in both pads (coordinator, 2026-12-01 17:12); no outer
+    # substrate ring (the pad's guard structures and the integration's shared rings take its place)
+    "pmos_unit_array6": (pmos_arrays.unit_array, dict(n_units=6, l_tail=4.0, sub_ring=False,
+                                                      cell_name="pmos_unit_array6"), ("u0_gp", "u0_gn")),
+    "pmos_unit_array4": (pmos_arrays.unit_array, dict(n_units=4, l_tail=4.0, sub_ring=False,
+                                                      cell_name="pmos_unit_array4"), ("u1_x", "u1_y")),
+    # compact unit arrays: no channel, tails of both halves in one 8-finger stack, all pins on the outer edges,
+    # a unit's a and b in the same half (one-sided resistor arrays above and below)
+    "pmos_unit_stack6": (pmos_arrays.unit_stack, dict(n_units=6, cell_name="pmos_unit_stack6"), ("u0_gp", "u0_gn")),
+    "pmos_unit_stack4": (pmos_arrays.unit_stack, dict(n_units=4, cell_name="pmos_unit_stack4"), ("u0_gp", "u0_gn")),
+    "pmos_unit_stack2": (pmos_arrays.unit_stack, dict(n_units=2, cell_name="pmos_unit_stack2"), ("u1_x", "u1_y")),
     # slot, under papst_text: Oguey-Aebischer PMOS mirror P0 / P2 / P8 and the three distribution legs PO0..PO2
     "pmos_oa_mirror": (pmos_slot.oa_mirror, dict(rows=3, cell_name="pmos_oa_mirror"), ("c2", "c8")),
     # slot: the cascodes of that mirror, gate vpc (P0C diode), one row
@@ -59,7 +66,7 @@ PRIMITIVES = {
                             dict(l=4.0, nf=4, cell_name="pmos_s2d_bias_tails"), ("vbn", "vbnc")),
     "pmos_d2s_bias_tails": (functools.partial(pmos_slot.tail_row, [("BP", 5.0, "vbp"), ("PBN", 5.0, "vbn"),
                                                                    ("PBNC", 2.0, "vbnc")]),
-                            dict(l=6.0, nf=4, cell_name="pmos_d2s_bias_tails"), ("vbn", "vbnc")),
+                            dict(l=4.0, nf=4, cell_name="pmos_d2s_bias_tails"), ("vbn", "vbnc")),
     # slot, replica bias (g2-slot pad_ref_rb.spice, provisional): BP, PBNC (W 8) and the replica tails TR, BT (W 20)
     "pmos_rb_tails": (functools.partial(pmos_slot.tail_row, [("BP", 2.0, "vbp"), ("TR", 5.0, "ts"), ("BT", 5.0, "bt"),
                                                              ("PBNC", 2.0, "vbnc")]),

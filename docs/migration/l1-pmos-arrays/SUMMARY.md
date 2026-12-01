@@ -13,8 +13,7 @@ name of `l1-nmos-arrays`). The shared modules `gf180prim/*` are not changed by t
 1. The tails `Ta` / `Tb` belong to the unit array (they sit under the tubs of their own unit, one column per unit).
    `BP`, `PBN`, `PBNC` of the bias tree (same match group as the tails) are not in it.
 2. Tails are drawn as 4 fingers of 5 um (same W and L as the device tables, which say 2 fingers): 10 um fingers
-   do not fit a column. L 4 um for the input pad (`g2-input-pad` DEVICES.md v1), L 6 um for the output pad
-   (`g2-output-pad`, `units.spice`). The two pads' tables differ here; the generator takes either.
+   do not fit a column. L 4 um in both pads (coordinator's decision 2026-12-01 17:12).
 3. The channel for the degeneration resistors is 46.5 um high (parameter `r_gap`), to fit `deg_r6` / `deg_r4` of
    `l1-passives` (45.29 / 44.09 um high). Their pins are all on one edge, mine on both channel edges: open, see
    Open problems.
@@ -27,6 +26,9 @@ name of `l1-nmos-arrays`). The shared modules `gf180prim/*` are not changed by t
 | --- | --- | --- | --- | --- | --- | --- |
 | `pmos_unit_array6` | input pad: 6 units, input tubs + tails, resistor channel | 0 violations, `verification/drc/pmos_unit_array6.klayout.drc/pmos_unit_array6.lyrdb` | match, `verification/lvs/pmos_unit_array6/pmos_unit_array6.lvs.log` | fails as it should, `verification/lvs/pmos_unit_array6_negative/` | `PRIMITIVES.md` section 1 | **pass** |
 | `pmos_unit_array4` | output pad: 4 units | 0 violations, `verification/drc/pmos_unit_array4.klayout.drc/pmos_unit_array4.lyrdb` | match, `verification/lvs/pmos_unit_array4/pmos_unit_array4.lvs.log` | fails as it should, `verification/lvs/pmos_unit_array4_negative/` | `PRIMITIVES.md` section 1 | **pass** |
+| `pmos_unit_stack6` | compact: 6 units, no channel, pins on outer edges | 0 violations, `verification/drc/pmos_unit_stack6.klayout.drc/pmos_unit_stack6.lyrdb` | match, `verification/lvs/pmos_unit_stack6/pmos_unit_stack6.lvs.log` | fails as it should, `verification/lvs/pmos_unit_stack6_negative/` | `PRIMITIVES.md` section 1b | **pass** |
+| `pmos_unit_stack4` | compact: 4 units | 0 violations, `verification/drc/pmos_unit_stack4.klayout.drc/pmos_unit_stack4.lyrdb` | match, `verification/lvs/pmos_unit_stack4/pmos_unit_stack4.lvs.log` | fails as it should, `verification/lvs/pmos_unit_stack4_negative/` | `PRIMITIVES.md` section 1b | **pass** |
+| `pmos_unit_stack2` | compact: 2 units | 0 violations, `verification/drc/pmos_unit_stack2.klayout.drc/pmos_unit_stack2.lyrdb` | match, `verification/lvs/pmos_unit_stack2/pmos_unit_stack2.lvs.log` | fails as it should, `verification/lvs/pmos_unit_stack2_negative/` | `PRIMITIVES.md` section 1b | **pass** |
 | `pmos_oa_mirror` | slot: OA mirror P0/P2/P8 + legs PO0..2 | 0 violations, `verification/drc/pmos_oa_mirror.klayout.drc/pmos_oa_mirror.lyrdb` | match, `verification/lvs/pmos_oa_mirror/pmos_oa_mirror.lvs.log` | fails as it should, `verification/lvs/pmos_oa_mirror_negative/` | `PRIMITIVES.md` section 2 | **pass** |
 | `pmos_oa_cascodes` | slot: OA cascodes | 0 violations, `verification/drc/pmos_oa_cascodes.klayout.drc/pmos_oa_cascodes.lyrdb` | match, `verification/lvs/pmos_oa_cascodes/pmos_oa_cascodes.lvs.log` | fails as it should, `verification/lvs/pmos_oa_cascodes_negative/` | `PRIMITIVES.md` section 3 | **pass** |
 | `pmos_s2d_loads` | input pad: loads LP, LN, CMFB diode D | 0 violations, `verification/drc/pmos_s2d_loads.klayout.drc/pmos_s2d_loads.lyrdb` | match, `verification/lvs/pmos_s2d_loads/pmos_s2d_loads.lvs.log` | fails as it should, `verification/lvs/pmos_s2d_loads_negative/` | `PRIMITIVES.md` section 4 | **pass** |
