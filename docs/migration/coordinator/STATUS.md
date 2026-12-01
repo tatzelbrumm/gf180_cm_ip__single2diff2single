@@ -131,3 +131,13 @@ filler run beside them (parameter per pad and side, as few fillers as needed); t
 pads; pin lists unchanged; the slot-side split is dropped. Written into `docs/launch/COMMON_RULES.md` section 2
 ("Wide pads"). Needs the harness maintainer's acceptance of the pad-frame change (prepared on a branch of the
 owner's fork); fallback unchanged.
+
+## 2026-12-01 22:42 UTC: wide pads accepted, stage 2 resumed
+
+Symmetric wide gutted pads (4 fill10 stripes per side, 155 x 350 um) accepted by rerun and merged (`017469b`).
+Harness branches on the owner's fork: `wide-custom-pads` @ `5405869` (generic, on upstream `main` `fd1c3ba`, for the
+harness maintainer) and `wide-custom-pads-cm` @ `dc0a6f0` (on `custom_padframe`); the owner's later points (two
+counts per pad, no overlap, ring breaks, abutment check, n = 4, lighter rails cell, make_wide_pad.py keeping the
+pad's GDS) follow as new commits. Resumed: `l2-output-pad`, `l2-input-pad` (whole amplifiers in the wide pads, the
+slot split dropped), `h-harness` (test build on `wide-custom-pads-cm`). Still paused: the schematic, primitive,
+logic and slot sessions (called only when needed), `l2-slot`.
