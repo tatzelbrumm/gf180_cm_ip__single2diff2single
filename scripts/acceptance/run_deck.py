@@ -86,6 +86,14 @@ def main():
         cmd += ["-p"] + a.parameter
     if not a.plot:
         cmd += ["--no-plot"]
+    # Parallel xschem runs corrupt ~/.xschem/recent_files (Tcl_AppInit error "c_toolbar"), and every later
+    # netlist fails: point it at /dev/null (xschem only keeps its recent-files menu there)
+    rf = os.path.expanduser("~/.xschem/recent_files")
+    os.makedirs(os.path.dirname(rf), exist_ok=True)
+    if not os.path.islink(rf):
+        if os.path.exists(rf):
+            os.remove(rf)
+        os.symlink("/dev/null", rf)
     env = dict(os.environ)
     env["PYTHONPATH"] = os.path.join(HERE, "tkstub") + os.pathsep + env.get("PYTHONPATH", "")
     env.setdefault("USER", "root")
