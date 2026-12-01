@@ -74,3 +74,10 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   g2-input-pad 3d85f7d (accept.py 3.3 / 3.0 V reproduced; INL at 3.0 V up to 4.94 mV, open) (38f0272).
 - 17:48: started l2-output-pad and l2-input-pad (device tables and primitives on migration), each with a context
   message: present split first, report the shortfall with numbers for the owner's decision.
+- 17:55 to 18:01: merged h-harness aeab8ef (pad view label fix). Integration sessions report neither pad amplifier
+  fits (13910 / 12805 um2 against about 8000); working assumptions: output pad split at the fold nodes with a slot
+  block d2s_frontend, input pad amplifier as slot block s2d_core; reported to the owner (decision pending). vcm
+  window set per supply (1.03 to 1.15 V at 3.0 V, 1.03 to 1.25 V above). LIMIT_CHANGES: input window +-0.35 V,
+  replica supply current 35 uA, constant vs rising vcm (owner's choice).
+- 18:03: accepted and merged g2-slot ac06585 (v3), nmos dd3dc88, pmos e8f15e0, passives a242703 (e77327e).
+  18:01: started l2-slot with a context message. All fifteen planned sessions are started.
