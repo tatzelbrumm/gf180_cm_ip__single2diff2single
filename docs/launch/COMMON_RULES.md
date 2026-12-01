@@ -43,8 +43,9 @@ read only: `https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`
   `docs/migration/padframe-fillers/REPORT.md` on `claude/padframe-fillers`): the bond pad stays in place, the supply
   rails continue through the added width, no other pad moves. The amplifiers stay **whole in the pads**, the core-side
   pin lists stay as they are, and nothing of the pads moves into the slot (the `d2s_frontend` / `s2d_core` split of
-  the integration sessions is dropped). The number of absorbed filler cells is a **parameter per pad and side**, and
-  only as many as needed are taken (owner). The harness change lives on a branch of the owner's fork and needs the
+  the integration sessions is dropped). The number of absorbed filler cells is a **parameter per pad**, and only as
+  many as needed are taken (owner). **The widening is symmetric** around the pad (the same number of fillers on both
+  sides, the bond pad stays centred) and **some fillers stay between neighbouring pads** (owner, 22:25). The harness change lives on a branch of the owner's fork and needs the
   harness maintainer's acceptance; until he accepts it, the 75 um gutted pads remain the fallback (protected pad
   without amplifier, `COORDINATOR_TASK.md` section 4).
 - **Slot layout under the art (owner, 2026-12-01):** every slot circuit that can go under the art goes there: the

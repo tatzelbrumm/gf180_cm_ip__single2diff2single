@@ -68,3 +68,16 @@ Tell the coordinator session when the report is pushed.
   `tatzelbrumm/gf180_cm_slot16`; the owner pushes there.
 - First commands as in `docs/launch/COMMON_RULES.md` section 3 (including `scripts/env/repair_setup.sh` if the
   container's setup failed).
+
+## Owner's requirements for the harness change (2026-12-01 22:25 UTC)
+
+1. **Symmetric:** a wide custom pad absorbs the same number of filler cells on both sides; its bond pad stays
+   centred in the wide cell and at its original position. Some fillers stay between neighbouring pads.
+2. **One parameter, default unchanged:** the absorbed count per pad is a parameter, and its default (zero, or the
+   parameter absent) reproduces Tim's pad frame **byte for byte**. A run of the patched scripts on the unmodified
+   `config.txt` must generate exactly the files the original scripts generate: show it with a diff.
+3. **Easy to pull for Tim:** the change lives on a branch of the owner's fork that starts from **upstream
+   `RTimothyEdwards/gf180mcu_ocd_chipalooza` `main`** (not from `custom_padframe`), contains only the generic script
+   changes and the generic rails-only filler cells (no slot 16 or project-specific files), in small commits with
+   clear messages, so that Tim can `git pull` or cherry-pick it into his harness with minimal pain. A second branch on
+   top of `custom_padframe` may then apply it to the owner's custom pad setup. Describe both in the note for Tim.
