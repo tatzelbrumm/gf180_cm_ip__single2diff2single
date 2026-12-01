@@ -37,6 +37,16 @@ read only: `https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`
   the supply rails. The resistor-and-diode block stays where it is unless a layout session must move it. The pad's
   output transistors are the output stage of the output pad and the clamps of the input pad; the class-AB replicas
   are legs of that block (`scripts/pcells/README.md`, "Replica legs").
+- **Wide pads (coordinator's decision, 2026-12-01 22:20 UTC, delegated by the owner):** the pad circuits do not fit
+  the 75 um gutted pads (measured 12805 / 13910 um2 against about 8000 free). Instead of moving amplifier parts into
+  the slot, each custom pad is **widened into the pad-frame filler run beside it** (study:
+  `docs/migration/padframe-fillers/REPORT.md` on `claude/padframe-fillers`): the bond pad stays in place, the supply
+  rails continue through the added width, no other pad moves. The amplifiers stay **whole in the pads**, the core-side
+  pin lists stay as they are, and nothing of the pads moves into the slot (the `d2s_frontend` / `s2d_core` split of
+  the integration sessions is dropped). The number of absorbed filler cells is a **parameter per pad and side**, and
+  only as many as needed are taken (owner). The harness change lives on a branch of the owner's fork and needs the
+  harness maintainer's acceptance; until he accepts it, the 75 um gutted pads remain the fallback (protected pad
+  without amplifier, `COORDINATOR_TASK.md` section 4).
 - **Slot layout under the art (owner, 2026-12-01):** every slot circuit that can go under the art goes there: the
   current references (Oguey-Aebischer, bandgap), the current distribution, the replica bias (`vcm`, `vref`), and the
   control logic and switches where they fit. Those circuits use **no Metal4 and no Metal5, and if possible no

@@ -123,3 +123,11 @@ Side quest started: `padframe-fillers` (`session_01XU3KH6t685VSjQV4ALLhtT`, Opus
 `claude/padframe-fillers`, task `docs/launch/PADFRAME_FILLER_TASK.md`): whether the harness pad-frame scripts can
 absorb filler cells beside custom pads to make them wide enough for a class-AB buffer, and whether that moves slot
 15's pad structures into the frame; report on how difficult it is.
+
+## 2026-12-01 22:20 UTC: decision, wide pads
+
+The owner delegated the decision ("You know the details better than I do"). Decided: the pads are widened into the
+filler run beside them (parameter per pad and side, as few fillers as needed); the amplifiers stay whole in the
+pads; pin lists unchanged; the slot-side split is dropped. Written into `docs/launch/COMMON_RULES.md` section 2
+("Wide pads"). Needs the harness maintainer's acceptance of the pad-frame change (prepared on a branch of the
+owner's fork); fallback unchanged.
