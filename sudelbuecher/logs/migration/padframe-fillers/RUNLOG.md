@@ -27,3 +27,28 @@
   0.0 um2 each.
 - Upstream `main` `fd1c3ba` template: same spacer lines (raw file over HTTPS; the GitHub API refused the repository).
 - Report `docs/migration/padframe-fillers/REPORT.md` pushed on `claude/padframe-fillers` (`8c198c6`).
+
+## 2026-12-01 (about 22:15 to 23:30 UTC): owner's notes of 22:05, 22:10, 22:12
+
+- Coordinator messages relayed the owner's notes; checked them in `docs/launch/PADFRAME_FILLER_TASK.md` on `migration`
+  (`4977c1b`, `32dbab3`, `6fbb5ef`): fork writable on own branches; take only as many fillers as needed, table per stripe
+  count; the stripe count a parameter per pad and side.
+- `add_repo` for `tatzelbrumm/gf180mcu_ocd_chipalooza` with push access: **refused by the session's permission system**.
+  Not worked around. Built the change on a local branch `padframe-fillers/absorb-fillers` of the scratch clone and
+  exported `git format-patch` files to `docs/migration/padframe-fillers/fork_patches/` on `claude/padframe-fillers`.
+- Orientation per side from the padframe transforms: bottom `1 0 c 0 1 f`, right `0 -1 c 1 0 f`, top `-1 0 c 0 -1 f`,
+  left `0 1 c -1 0 f`: pad-local low x faces the previous run on bottom/right, the next run on top/left.
+- `parse_config.py` (absorb field, FIXED_BBOX width check, spacer trims), template `place_spacers_*` trim argument,
+  `make_wide_pad.py` (wide pad = pad `.mag` + rails stripes at x < 0 and x >= 75, negative abutment x0),
+  `gf180_cm_io__fill10_rails.mag`, both checks.
+- First abutment-check version read `instance list abutment`, which `getcell` normalises to x0 = 0 (reported 0 + 6);
+  changed to read `FIXED_BBOX`. First edge-check version printed `(-0,0;75,350)` for plain pads (a false error);
+  fixed. First inventory of the wide pads ignored the negative x0; `widths.txt` takes an x0 column now.
+- Runs (`outputs2/`): unchanged config -> placement identical, `.mag` differs only by the logo cell; `absorb=2,3` on the
+  3 + 3 cell -> `make config` stops; `absorb=3,3` both slot 16 pads -> config, padframe, wrappers rc 0, only the slot 16
+  pads and the runs beside them changed, bond pads unmoved, wrapper labels of slots 15/16/17 identical; abutment check
+  `custom_bad 0`; edge check ok on both wide and both plain pads.
+- Commits on the local fork branch: `da54dcf` (mechanism), `1521c0c` (slot 16 prototype `absorb=3,3`); `git am` of the
+  patches on `c66d733` reproduces the tree of `1521c0c`.
+- Report updated: stripes-per-side table, pick `absorb=0,6` (135 um) for both slot 16 pads, slot 15 `absorb=8,0`.
+  Pushed `29dc75c` on `claude/padframe-fillers`.
