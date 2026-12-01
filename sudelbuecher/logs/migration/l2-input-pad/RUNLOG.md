@@ -58,3 +58,21 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   (die coverage); LVS match; contact check PASS with `--internal ana`; check_conn 0 opens 0 shorts. Pushed 6cd311b.
 - PEX: pex_magic.sh (Magic, C and coupling C, no R): 592 capacitors. Deck at typical corner (deck_typ.py) on the
   extracted netlist (--model pex) and on the source netlist (--model src) started 23:10.
+
+## 2026-12-01 23:10-24:00 UTC: deck at the typical corner, extracted layout against source netlist
+
+- `scripts/layout/deck_typ.py` -> `verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml` (g1-test-decks' deck,
+  corners typical / 27 C, Monte Carlo parameters left out). Models `pex` (*@include of the extracted netlist) and
+  `src` (*@include of the source netlists + pad). `run_deck.py ... --model pex|src --tag typ`.
+- First PEX run: DC operating point did not converge: the pad's three Metal2 label pieces at the core edge are
+  nodes with capacitors only. pex_magic.sh now gives every capacitor-only node 1 TOhm to ground (Rfloat*).
+- Results (`results/{pex_typ,src_typ}/summary.md`, side by side in `docs/migration/l2-input-pad/deck_typ_pex_vs_src.md`,
+  `scripts/sim_l2/compare_decks.py`): both 79 pass / 7 not passed. DC identical to 3-4 digits (gain 1.99935, INL,
+  CM error, ring current 95.6-96.4 uA, input range). Closed-loop BW 7.5 MHz (src) -> 3.85 MHz (pex); PM CM 54.3 deg
+  (src, fails 55) -> 62.0 deg (pex). Both fail INL at 5.0/5.5 V (6.0-6.4 mV > 2 mV) and the input range at 5 V
+  (1.41 V < 1.515 V PROPOSED): design, not layout. src: step test simulation error; pex: enable test error.
+- Enable test on the extracted netlist: ngspice "Timestep too small" at 51 ps (vcm#branch) in every enable row.
+  Not fixed by: removing the caps on vcm, zeroing all caps, gmin, rshunt, hierarchical caps. The same testbench with
+  the extracted netlist without any capacitor runs (scratch run d): enable at 1 us, t1 (output settled) 1.824 us
+  -> 0.82 us, vd_end 0.5002 V, ring current 95.57 uA. Delta debugging over the 592 capacitors started 23:44.
+- Pushed 35fb8a5 (deck results, comparison, SUMMARY.md deck section).
