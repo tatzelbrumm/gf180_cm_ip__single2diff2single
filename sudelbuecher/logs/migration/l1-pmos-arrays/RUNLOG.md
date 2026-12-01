@@ -22,3 +22,13 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
 - 17:07 Merged `migration` 160eb85 (gf180prim library). Renamed own core `mos_array.py` to `pmos_draw.py`
   (l1-nmos-arrays has a different `mos_array.py`). Rebuilt and re-checked: same results. Pushed 15d88f3,
   coordinator informed for acceptance.
+- 17:10 Started the slot primitives on `g2-slot` DEVICES.md v1. `pmos_oa_mirror`: first DRC run 4 x M2.2a, drain
+  lines of the two rows on a shared track channel at the same x (they could even have merged into a short);
+  fixed with a 0.35 um jog in the strap zone (-0.35 'up' rows, +0.35 'down' rows). Then one V1.3a (a jogged via
+  left of the start of its track) and LVS mismatch (one PO0 slot unconnected); tracks extended. Clean, match.
+- 17:16 `pmos_oa_cascodes` (device_row): DRC clean and LVS match at the first run.
+- 17:18 Pad loads and load cascodes (4 cells): clean, match. Negative test lp / dd on the input loads still
+  matched, correctly (LP and D are the same device on the same gate); replaced by lp / vcmfb, which fails.
+- 17:21 `tail_row` (bias trees of both pads, slot replica tails): clean, match at the first run.
+- 17:25 `tub_row` (slot replica followers and averaging diodes): clean, match.
+- 17:27 12 cells pushed (4e84ec9); chat log exported.
