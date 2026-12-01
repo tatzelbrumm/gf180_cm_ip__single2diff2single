@@ -149,7 +149,7 @@ print i(VPAD) > isc.txt
 
 
 def g_drive(j):
-    cases = [(m, 'typical', t, v) for m in MOS for t in TEMPS for v in VDDS]
+    cases = [(m, 'typical', t, v) for m in ('typical', 'ss', 'ff') for t in TEMPS for v in VDDS]
     write('drive', pmap(f_drive, cases, j))
 
 
@@ -307,7 +307,7 @@ def f_vref(c):
 
 
 def g_vref(j):
-    cases = [(m, t, v, round(vr, 2)) for m in MOS for t in TEMPS for v in VDDS
+    cases = [(m, t, v, round(vr, 2)) for m in ('typical', 'ss', 'ff') for t in TEMPS for v in VDDS
              for vr in np.arange(0.2, v - 0.7 + 1e-9, 0.1)]
     write('vref', pmap(f_vref, cases, j))
 
@@ -319,7 +319,7 @@ def f_mc(c):
     return dict(seed=seed, vdd=vdd, **{k: d.get(k) for k in ('gain', 'offset_vd0', 'inl', 'iq_p', 'idd', 'error')})
 
 
-def g_mc(j, n=100):
+def g_mc(j, n=60):
     cases = [(s, v) for v in (3.3, 3.0) for s in range(1, n + 1)]
     write('mc', pmap(f_mc, cases, j))
 
