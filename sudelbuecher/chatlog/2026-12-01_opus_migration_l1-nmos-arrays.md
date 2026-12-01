@@ -8,7 +8,7 @@ Session `session_01XU3KH7CEmfZthdVDdKb9nL`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:54; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-01 19:00; later turns are not in this file.
 
 ## Turn 1 — 16:04
 
@@ -4159,5 +4159,132 @@ git log --oneline -2 && git status --short | head -5; git push -q origin claude/
 </details>
 
 Pushed (dd3dc88); only the final display command had failed. Telling the coordinator, then the run log.
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Update RUNLOG and chat log, push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher && git -C /home/user/sudel fetch -q origin sudel_buecher && git -C /home/user/sudel merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; cp /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/verification/summary.txt logs/migration/l1-nmos-arrays/outputs/summary_pdk_decks.txt && cat >> logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-01, about 19:50 to 20:10
+
+**`g2-slot` `DEVICES.md` v3** (c3268af): vcm is now bandgap current x RVCM; SH1/SH2, SY and CY are dropped.
+- `nmirror_rb_slot`: NI 5 and NBP 2 fingers of 1.2 um in the order `IIPIPII`, which centres both exactly with two
+  diffusion breaks; plus the SF strip. 79.8 x 8.6 um.
+- `nfold_rb_slot`: F only, end dummies on `vdd`, plus the BNC strip.
+- Switches and SKS at L 1 um.
+
+All twenty primitives pass the four checks (dd3dc88). On the first push of `sudel_buecher` this evening, my retry
+loop stopped after a rejected push: `git push | tail && break` tests tail's exit code, not push's. Fixed by testing
+push itself; both branches checked against their remotes.
+EOF
+J=$(ls ~/.claude/projects/*/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl | head -1); python3 chatlog/export_chatlog.py "$J" chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL claude-opus-5-5 2>&1 | tail -1; cd /home/user/sudel && git add sudelbuecher && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (replica bias at g2-slot v3); chat log updated
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4 5; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; if git push -q origin sudel_buecher 2>/dev/null; then echo pushed; break; fi; sleep $((2**i)); done
+```
+
+</details>
+
+*[Read input pad enable devices (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-input-pad && git log --oneline -1 FETCH_HEAD && git show FETCH_HEAD:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pd.spice | grep -E "XIN |XKP |^\.subckt s2d_en|XTGN|XTDN|XTPN|XTNN|XBNC"
+```
+
+</details>
+
+*[Recheck input pad NMOS sizes for changes (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:docs/migration/g2-input-pad/DEVICES.md | grep -E "^\| (SX|SXC|CX|CXC|CYC|NI|NBP|NBPC|BN|BNC|TGN|TDN|TPN|IN|KP) " | head -16
+```
+
+</details>
+
+No size changes in the input pad. Adding `nen_s2d_pad`: IN as one strip, and KP as two 1/25 µm fingers in series on two rows, joined through an internal node `kpm`.
+
+*[Add input pad enable primitive and check (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/nmos_arrays.py'
+s=open(p).read()
+old='''def nab_d2s_pad(**k):'''
+new='''def nen_s2d_pad(**k):
+    """Enable devices of the input pad (`s2d_en`, `g2-input-pad`): IN (d `en_b`, g `en_3v3`, s `vss`, 2 / 1 um) and
+    the keeper KP (d `en_3v3`, g `en_b`, s `vss`, 1 / 50 um). Layout decision: KP is drawn as two fingers of
+    1 / 25 um in series (internal node `kpm`), one per row, so that the cell fits the 37 um strip; the
+    schematic should be back-annotated (two series devices, or L 50 um kept if the simulation shows no
+    difference)."""
+    r0 = [Segment(["vss", "en_b"], ["en_3v3"], w=2.0, l=1.0)]
+    r1 = [Segment(["en_3v3", "kpm"], ["en_b"], w=1.0, l=25.0)]
+    r2 = [Segment(["kpm", "vss"], ["en_b"], w=1.0, l=25.0)]
+    spec = ArraySpec(name="nen_s2d_pad", rows=[r0, r1, r2], w=1.0, l=25.0, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="strips", pattern=["IN", "KP (upper half)", "KP (lower half)"], legend={})
+    return spec
+
+
+def nab_d2s_pad(**k):'''
+assert old in s; s=s.replace(old,new,1)
+s=s.replace('''    "nsw_s2d_pad": nsw_s2d_pad,''','''    "nsw_s2d_pad": nsw_s2d_pad,
+    "nen_s2d_pad": nen_s2d_pad,''')
+open(p,'w').write(s)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 1200 python3 scripts/primitives/nmos/run_nmos.py nen_s2d_pad 2>&1 | tail -1; cat macros/nmos_primitives/netlist/schematic/nen_s2d_pad_klayout.cdl
+```
+
+</details>
+
+Passes (32.2 × 16.5 µm). Rebuilding everything for the summary table, then docs, commit and push.
+
+*[Rebuild all, docs, commit and push 21 primitives (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/doc_nmos.py'
+s=open(p).read()
+old='''| `nab_d2s_pad` |'''
+new='''| `nen_s2d_pad` | `claude/g2-input-pad` (ea1ed0b) `s2d_pd.spice`, `s2d_en`: IN 2/1, KP 1/50 | IN one strip; **KP as two fingers 1 / 25 um in series** (node `kpm`), one per row, for the 37 um strip |
+| `nab_d2s_pad` |'''
+assert old in s; s=s.replace(old,new,1); open(p,'w').write(s)
+p='docs/migration/l1-nmos-arrays/SUMMARY.md'
+s=open(p).read()
+s=s.replace("""  - the input pad's enable inverter IN and keeper KP (`s2d_en`; KP is 1 / 50 um).
+""","")
+s=s.replace("""   - NBPC of the tree: its own strip of 2 x 1.2 um, outside the common centroid.""","""   - NBPC of the tree: its own strip of 2 x 1.2 um, outside the common centroid.
+   - KP of the input pad's enable: two fingers of 1 / 25 um in series instead of one of 1 / 50 um, so that the
+     cell fits the input pad's 37 um strip.""")
+open(p,'w').write(s)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 3000 python3 scripts/primitives/nmos/run_nmos.py all 2>&1 | grep -c "PASS         PASS         PASS       PASS" && python3 - <<'EOF'
+p='docs/migration/l1-nmos-arrays/SUMMARY.md'
+s=open(p).read()
+a=s.index("| Primitive | W x H (um) |"); b=s.index("All of these are verified")
+rows=["| Primitive | W x H (um) | PDK KLayout DRC | PDK KLayout LVS | Magic DRC | Magic + netgen | Doc + picture |","| --- | --- | --- | --- | --- | --- | --- |"]
+for ln in open('macros/nmos_primitives/verification/summary.txt').read().splitlines()[1:]:
+    f=ln.split()
+    rows.append(f"| `{f[0]}` | {f[1]} x {f[3]} | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |" if f[5:9]==['PASS']*4 else f"| `{f[0]}` | {f[1]} x {f[3]} | {f[5]} | {f[6]} | {f[7]} | {f[8]} | yes |")
+s=s[:a]+"\n".join(rows)+"\n\n"+s[b:]
+open(p,'w').write(s)
+EOF
+python3 scripts/primitives/nmos/doc_nmos.py && git add -A scripts/primitives/nmos macros/nmos_primitives docs/migration/l1-nmos-arrays && git commit -q -m "nmos primitives : nen_s2d_pad (input pad enable IN, keeper KP as 2 x 1 / 25 um in series for the 37 um strip); twenty-one primitives pass the PDK decks
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL"; git push -q origin claude/l1-nmos-arrays; echo push=$?; git fetch -q origin claude/l1-nmos-arrays; git rev-parse HEAD; git rev-parse origin/claude/l1-nmos-arrays
+```
+
+</details>
 
 *[Called mcp__claude-code-remote__send_message (1 lines of output).]*

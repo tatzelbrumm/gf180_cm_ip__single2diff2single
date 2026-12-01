@@ -150,3 +150,10 @@ written into `PRIMITIVES.md` and proposed to `l1-pmos-arrays`.
 All twenty primitives pass the four checks (dd3dc88). On the first push of `sudel_buecher` this evening, my retry
 loop stopped after a rejected push: `git push | tail && break` tests tail's exit code, not push's. Fixed by testing
 push itself; both branches checked against their remotes.
+
+## 2026-12-01, about 20:10 to 20:25
+
+`nen_s2d_pad`: the input pad's `s2d_en`, IN 2/1 um and keeper KP 1/50 um. KP is drawn as two fingers of 1/25 um in
+series (node `kpm`), one per row, to fit the 37 um strip; this is a layout decision, passed on for
+back-annotation. Twenty-one primitives pass the four checks (145751a). Every NMOS of the three device tables now
+has a primitive, except SB (bulk `vsso`).
