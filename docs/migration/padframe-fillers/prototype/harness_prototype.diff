@@ -1,0 +1,26 @@
+diff --git a/config.txt b/config.txt
+index f306bdb..3a6f937 100644
+--- a/config.txt
++++ b/config.txt
+@@ -174,7 +174,7 @@ s14_an[1]:	gf180mcu_ocd_io__asig_5p0		s14_an_1
+ s15_an[0]:	gf180mcu_ocd_io__asig_5p0		s15_an_0
+ s15_an[1]:	gf180mcu_ocd_io__asig_5p0		s15_an_1
+ s16_an[0]:	gf180_cm_io__asig_in		s16_an_0
+-s16_an[1]:	gf180_cm_io__asig_out		s16_an_1
++s16_an[1]:	gf180_cm_io__asig_out_w		s16_an_1
+ s17_an[0]:	gf180mcu_ocd_io__asig_5p0		s17_an_0
+ s17_an[1]:	gf180mcu_ocd_io__asig_5p0		s17_an_1
+ s18_an[0]:	gf180mcu_ocd_io__asig_5p0		s18_an_0
+diff --git a/scripts/gen_padframe_template.tcl b/scripts/gen_padframe_template.tcl
+index a5a1ee1..bc238d1 100755
+--- a/scripts/gen_padframe_template.tcl
++++ b/scripts/gen_padframe_template.tcl
+@@ -546,7 +546,7 @@ place_spacers_left 77
+ place_pad_left	 pad_s17_an_0	PAD_17_0_TYPE	 	 pad_73
+ place_spacers_left 76
+ place_pad_left	 pad_vss3v3_5	gf180mcu_ocd_io__vss	 pad_72
+-place_spacers_left 75
++# place_spacers_left 75  (absorbed by the 170 um wide pad s16_an[1], prototype padframe-fillers)
+ place_pad_left	 pad_s16_an_1	PAD_16_1_TYPE		 pad_71
+ place_spacers_left 74
+ place_pad_left	 pad_s16_an_0	PAD_16_0_TYPE	 	 pad_70
