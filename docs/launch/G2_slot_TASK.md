@@ -1,0 +1,48 @@
+# Task G2-slot: schematics of the slot circuits (reference, distribution, replica bias, control)
+
+Session name `g2-slot`. Branch `claude/g2-slot`. Read `docs/launch/COMMON_RULES.md` first.
+
+**Goal:** everything that sits in the slot and serves the two pads, migrated from the IHP slot 7 and passing its
+checks at schematic level.
+
+**Start from:**
+- IHP repository, branch `claude/c4-replica-bias`: `macros/slot_7/` (README, `netlist/source/slot_7.spice`),
+  `macros/bg_core_pd/`, `macros/bias_dist_pd/`, `macros/pad_ref_rb/` with `macros/vcm_rb/` and `macros/vref_s2d_rb/`,
+  `macros/en_ctrl_3v3/`, `macros/hv_logic/`, `macros/oa_core_pd/`, `docs/replica_bias/SUMMARY.md`,
+  `docs/slot7_hookup/`.
+- `https://github.com/tatzelbrumm/sg13cmos5l_cm_slot7`: `README.md`, `docs/FOR_TIM.md`, `docs/slot_7.md` (modes, pin
+  use, expected values).
+- This repository: `macros/ClassABBias/ClassABBiasBG` (bandgap redesigned for GF180 in 3.3 V devices, 5.08 uA,
+  corners +-1.7 %, resistor spread -19 / +36 %), `macros/OgueyAebischerBias/` (fails its supply rejection limit),
+  `macros/PadEnable/`.
+- The harness's slot interface: `CLAUDE.md` section 5 (slot 16: analog pins `s16_an[0]`, `s16_an[1]`; supplies
+  `vdd_3v3 vss_3v3 vdd_5v0 vss_5v0`, switched per slot; `analog_bus0..3`, `vbias`, `ibias0`, `ibias1`; `dig_in`,
+  `dig_out`, `enable`, `clk`, `reset`; all digital levels 3.3 V). The pad ring is not switched.
+
+**Deliver** as macros in this repository, with a top-level sheet `macros/slot_16/`:
+
+1. **Bandgap current reference** in 6 V devices, about 5 uA, no trim. State its spread over corners, resistor
+   corners, temperature and supply 3.0 to 5.5 V.
+2. **Current distribution**: one input, outputs for the replica bias and the `iref` of each pad (5 uA sourced into
+   a diode in the pad), switchable off.
+3. **Replica bias**: `vcm` for both pads and the input pad's `vref`, made from replicas of pad devices (the shared
+   unit cell and bias tree of the common rules). The replicas run from the same supply as the pads; say which slot
+   supply that is and what happens when it differs from the ring.
+4. **Enable and mode control**: 3.3 V logic from `enable` and a few `dig_in` bits as in slot 7 (key, modes), the
+   switches to the analog buses for monitoring and feeding, `dig_out` held low. `en_3v3` / `en_3v3_b` to the pads
+   must be safe when the slot's supplies are off and the ring is up.
+5. **Optional, only after 1 to 4 pass:** the Oguey-Aebischer reference in 6 V devices as a selectable second
+   source.
+
+**Acceptance (schematic level):**
+
+1. The three first criteria of the common rules for every block that touches a pad signal or the ring.
+2. Reference current within the IHP spread or better over MOS corners and supply; replica bias `vcm` and `vref`
+   with their spread and a mismatch Monte Carlo; total slot current stated.
+3. Modes and power-down simulated at the level of `macros/slot_16/` with behavioural pads (controlled sources with
+   the pads' pin lists) until the pad sessions publish their netlists.
+4. When the session `g1-test-decks` publishes decks for the replica bias, the control and the round trip, run them
+   and commit the summaries.
+
+**Interface file:** write `docs/migration/g2-slot/INTERFACE.md` first and push it within two hours: every net
+between slot and pads with direction, level and source, so the pad sessions can check their assumptions.

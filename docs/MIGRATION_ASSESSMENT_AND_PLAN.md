@@ -202,3 +202,47 @@ is the supply headroom at 5 V, the secondary protection of the input, and the si
 - The review date is not settled: the owner wrote 4 November 2027 and then 4 November 2026; the second lies before
   the day it was written (2026-12-01). Asked; no answer yet.
 
+## 8. Compressed schedule for a layout on 4 December 2026
+
+The owner stated on 2026-12-01 that a layout is needed on 4 December 2026 and that the flow established for the IHP
+run makes that possible. My assessment: the staged plan of section 5 does not fit into three days. A reduced first
+version might, with these changes, and I would not promise it: the IHP layout stages took about eleven days with
+finished schematics **[R7]**, and here the input amplifier, the replica bias and the slot control are not yet
+designed **[R5]**.
+
+**What changes against section 5:**
+
+- **No waiting between stages.** Foundations and concept schematics start together (six sessions, briefs in
+  `docs/launch/`). The schematic sessions begin from stated assumptions and switch to the foundation results as
+  they are pushed.
+- **The owner's design review does not block.** The coordinator publishes the table "achieved against limits" when
+  the integration runs; layout starts for each block as soon as its schematic passes, unless the owner stops it.
+- **Scope of the first version:** both pads with their circuits; in the slot the bandgap, the current
+  distribution, the replica bias and the control. The Oguey-Aebischer reference comes only if time remains, as in
+  the IHP run **[R7]**.
+- **Verification of the first version:** DRC, layout-versus-schematic with Magic and netgen, and the pads' decks on
+  the extracted netlists at the typical corner. Full corners, mismatch after layout, and the documentation stage
+  follow after 4 December.
+- **Models:** Opus 5.5 for all working sessions (the owner's rule: where thoroughness costs time, prefer the faster
+  model); the session that wrote this plan (Fable 5.2) coordinates and reviews the three concept schematics.
+
+**Timetable (days end at midnight UTC):**
+
+| Day | Work | Result |
+| --- | --- | --- |
+| 1 December | six sessions: `g1-devices`, `g1-pad-devices`, `g1-test-decks`, `g2-input-pad`, `g2-output-pad`, `g2-slot` | device tables, pad subcircuits and room map, decks; first schematics |
+| 2 December | schematics pass their decks; integration sheet of slot and pads; layout sessions start per block as schematics pass | "achieved against limits" at schematic level |
+| 3 December | layouts of both pads and the slot blocks; DRC, LVS, extraction; slot assembly | blocks pass post-layout at typical |
+| 4 December | harness views, test build, delivery to `tatzelbrumm/gf180_cm_slot16` (push only with the owner's consent), fixes | layout delivered, with a list of what is not verified |
+
+**Fallbacks, decided as the days go:**
+
+1. One pad's circuit is not ready: that pad ships gutted with its gates tied off (a protected analog pad without
+   amplifier) and the other pad ships complete.
+2. Neither pad's circuit is ready: the slot ships with the standard analog pads `gf180mcu_ocd_io__asig_5p0`, which
+   is what `main` of the harness fork has today, and the circuits that exist go into the slot.
+
+**Branches:** `migration` (integration, created from `pad_esd_exploration`), one `claude/g<stage>-<topic>` branch per
+session, notes under `sudelbuecher/logs/migration/` on `sudel_buecher`. This follows the owner's answer D4 ("work in
+gf180_cm_ip__single2diff2single branches for development") **[I]**.
+

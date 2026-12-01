@@ -1,0 +1,75 @@
+# Rules common to all working sessions of the gf180mcuD migration
+
+Read this file completely, then your own task file in this folder, then `CLAUDE.md` in the repository root. Where
+they disagree, this file and your task file win over older documents in the repository.
+
+## The project in five sentences
+
+`tatzelbrumm/gf180_cm_ip__single2diff2single` ports an analog design from IHP sg13cmos5l to GlobalFoundries
+gf180mcuD: a single-ended-to-differential input pad (gain 2) and a differential-to-single-ended output pad (gain
+1/2), built into custom I/O pad cells, with reference and replica bias circuits in the project slot (slot 16 of the
+Chipalooza #3 chip). The IHP original is finished and taped out; its sources are public:
+`https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single` (final design on branch
+`claude/c4-replica-bias`) and `https://github.com/tatzelbrumm/sg13cmos5l_cm_slot7` (delivered slot). Clone both
+anonymously, read only. The plan, the owner's decisions and the pad constraints are in
+`docs/MIGRATION_ASSESSMENT_AND_PLAN.md` (sections 4, 6, 7, 8) and `docs/PAD_STRUCTURES.md` (section 16).
+**A layout is due on 4 December 2026**, so results that are usable today beat results that are perfect on the 5th.
+
+## Decisions that bind every session (owner, 2026-12-01)
+
+- **Devices:** the pad circuits use the 6 V transistors `nfet_06v0`, `pfet_06v0` (and the pad's own
+  `nfet_06v0_dss`, `pfet_06v0_dss`). References, replica bias and anything that must match the pads use the same
+  devices. Logic that talks to the harness is at 3.3 V levels.
+- **Supply:** the pad ring (`DVDD` / `DVSS` in the pad library) is nominally 5 V and may in practice be run at
+  3.3 V. Design range 3.0 to 5.5 V. State every voltage range per supply (3.3 V and 5.0 V).
+- **First criteria, in this order:** (1) headroom at 3.0 V, (2) the voltage every device sees at 5.5 V
+  (gate-source, gate-drain, drain-source within the 6 V devices' limits), (3) what the pad pin does to the circuit
+  when it is driven outside the rails or the ring is unpowered. Report these three before any other result.
+- **Process features:** no MIM capacitors, no deep n-well, no trim bits. Capacitors are MOS capacitors
+  (`cap_nmos_06v0`, `cap_pmos_06v0` and their `_b` variants). The high-ohmic poly resistor `ppolyf_u_1k` is allowed;
+  do not use `ppolyf_u_2k` / `_3k`.
+- **Migrate, do not reinvent:** keep the IHP topology and block structure wherever the 6 V devices allow; re-derive
+  sizes, do not copy them blindly. Starting point for the shared unit cell (IHP `unit_r2`): PMOS pair `pfet_06v0`
+  W 20 um, L 1 um, 2 fingers, split tails, 150 kOhm of `ppolyf_u_1k` between the sources. If you must depart from
+  it, say so at the top of your summary, because the other pad and the replica bias use the same cell.
+- **Pads:** the circuits go into the gutted pads `gf180_cm_io__asig_in` / `_out` (`layout/klayout/custom_pads/`,
+  `scripts/pad_gut/README.md`). Free area per pad about 70 x 138 um on Metal1 and Metal2 only; Metal3 to Metal5 are
+  the supply rails. The resistor-and-diode block stays where it is. The output transistors of the pad are the
+  output stage of the output pad and the clamps of the input pad.
+
+## Working rules
+
+- **Branches:** start from `migration`. Push only to the branch named in your task file and to your notes folder
+  on `sudel_buecher` (below). Never push to `main`, `migration`, any other session's branch, or any other
+  repository. Never force-push, never rebase a pushed branch.
+- **Do not edit Makefiles** (project rule, `HANDOVER_gf180_migration.md`). If a target is missing, run the tool
+  directly and record the command.
+- **Evidence:** every number in your summary names the command and the output file it comes from. Mark statements
+  verified, inferred or unverified. Exit codes are not evidence; read the outputs. Never loosen a limit to make a
+  check pass: report the failure.
+- **Messages stand on their own:** name files with repository and branch once per message; no working labels the
+  reader cannot resolve (`docs/PROPOSALS_FOR_CLAUDE_CLOUD_CONFIG.md`, P9).
+- **When blocked or unsure:** make the assumption that keeps you moving, write it at the top of your summary, and
+  carry on. Do not wait for an answer; nobody may be watching.
+- **Simulation conventions:** models `sm141064.ngspice` of the installed PDK; the mismatch model ignores the
+  multiplier `m`, so use fingers `nf`; model bins end at W 100 um per device. Corners: typical, ff, ss, sf, fs;
+  resistor corners with them; temperatures -40, 27, 125 C; supplies 3.0, 3.3, 5.0, 5.5 V.
+- **Environment:** tools and PDK are installed in the container (`/foss/pdks/gf180mcuD`, `PDK=gf180mcuD`). In the
+  repository root run `source .designinit` before `make`.
+
+## What you leave behind
+
+1. On your branch: the design files, and `docs/migration/<your session name>/SUMMARY.md` with: assumptions made,
+   a pass / fail table against the acceptance checks of your task file (command, output file, result), the three
+   first criteria above, open problems, and the exact commands to rerun everything.
+2. On `sudel_buecher`, only inside `sudelbuecher/logs/migration/<your session name>/`: `RUNLOG.md` (dated entries:
+   what you did, what failed, what you changed) and the tool outputs you cite. Use a second worktree for that
+   branch (`git worktree add ../sudel sudel_buecher`); never switch the main checkout to it. Before pushing: fetch,
+   merge (no rebase), push; retry on rejection.
+3. Your chat log: `sudelbuecher/chatlog/<date>_<model>_migration_<your session name>.md` on `sudel_buecher`, made
+   with `sudelbuecher/chatlog/export_chatlog.py` from your transcript (`~/.claude/projects/*/*.jsonl`), plus one
+   line for it in `sudelbuecher/chatlog/README.md`. Export it when you finish and whenever you have pushed a
+   milestone.
+4. Push early and often: after every milestone that passes a check. Work that is not pushed does not exist.
+
+End every commit message with the attribution lines your session's instructions give you.
