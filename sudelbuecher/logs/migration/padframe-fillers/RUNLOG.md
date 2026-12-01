@@ -74,3 +74,20 @@
 - `add_repo` not retried (refused before). Branches delivered as bundles and format-patch series in
   `docs/migration/padframe-fillers/fork_patches/` (old one-sided patches removed); `git am` reproduces both trees.
 - Report section 6 (symmetric sizing, pick n = 3, parameter, branches, evidence). Pushed `91eb182`.
+
+## 2026-12-01 (about 22:30 to 23:45 UTC): owner's items 4 to 8 (two counts, no overlap, ring breaks, buses, patches)
+
+- Checked the owner's items in `PADFRAME_FILLER_TASK.md` on `migration` (`ba2b33e` .. `82cfd31`).
+- `brk5` vs `fill5` (KLayout, PDK GDS): `brk5` keeps only the two VSS bands on Metal3-5, cuts all DVDD/DVSS/VDD bands.
+  Ring breaks in the frame: runs 17 and 82 only; none next to slot 15 (runs 71-73 plain). Slot 15's kinked rails are its
+  own `pad_rails` / `pad_rails_shift` cells inside the slot.
+- `wide_pads.py` v2: `absorb=<lo>,<hi>`, box check (-10lo,0,75+10hi,350), per-run overlap check naming both pads,
+  ring-break refusal, expanded spacer lines (template untouched). Byte test identical on `fd1c3ba` and `c66d733`
+  (original and documented config). Overlap (`5,5`) refused; ring-break refusal by a direct call.
+- Generic series on `fd1c3ba`: rails cell, wide_pads + hooks, `scripts/make_wide_pad.py`, README/config comment, note.
+  Owner series on `c66d733`: the same, checks (from the first version), slot 16 `absorb=4,4`; config/padframe/wrappers
+  pass, placement and labels as expected, checks pass.
+- Bus continuity: segment `vss3v3_5`..`s15_an[1]` written to GDS by Magic from the padframe's use blocks; 18 unbroken
+  bands per layer on Metal3/4/5, same as the unchanged frame (`bus_continuity.txt`). Geometric, not a netlist extraction.
+- Three format-patch directories (history / generic / owner); `git am` reproduces each tree. Report section 6
+  rewritten; pushed `452c678`.
