@@ -76,3 +76,16 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   source on a forward junction diverged; rerun with 1 kOhm source resistance.
 - 17:14 `docs/migration/g1-pad-devices/SUMMARY.md` pushed (`2767149`). Chat log exported
   (`../../../chatlog/2026-12-01_opus_migration_g1-pad-devices.md`).
+- 17:16 Coordinator: items 1-4 accepted and merged into `migration` (48f64ea); new priority: the first pad-circuit
+  arrays (`pmos_unit_array6` 52.3 x 116.8, `pmos_unit_array4` 38.4 x 132.8 um) do not fit D0-D3; prepare a variant
+  with the resistor-and-diode block moved. Sent an early geometry answer: only a horizontal move keeps the block's
+  taps under the right rails; best is the block at a side edge, about 37.7 x 137 um free; array6 cannot fit beside it.
+- 17:25 `scripts/move_cdm.py`: block + its base-cell wiring moved +19.6 um, PAD strap rerouted with a Metal2 jog at
+  y 210.1-212.1. First run: strap not found (`Region.outside` needs whole polygons; changed to a boolean difference);
+  then the contact check flagged VSS (my shift-back window included the unmoved right VSS ring; window narrowed to the
+  block's own box). DRC then showed `V2.3b` 30: the base-cell Via2 of the block's DVSS tap at 326-333 had stayed
+  behind (LVS still matched: the tap is redundant); Via2 added to the moved layers. Final: LVS match, DRC `PL.8` +
+  `DCF.1a` only, contact check identical (`outputs/cdm_right_*`, `outputs/*.move_cdm.txt`). Free device rectangle
+  37.25 x 137.0 um, x 2.5-39.75. Pushed `c36e949`, reported.
+- 17:28 A command of mine wrote a stray file `/tmp_merge_out` (git merge output) at the container root; its removal
+  was blocked by the safety check and is left to the owner (harmless, ephemeral container).

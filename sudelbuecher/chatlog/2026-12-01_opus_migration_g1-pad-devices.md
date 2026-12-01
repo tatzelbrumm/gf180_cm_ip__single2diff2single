@@ -8,7 +8,7 @@ Session `session_01XU3KH5fDwG165z1ik4FxNH`, Claude (configured model `opus`; the
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:14; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:25; later turns are not in this file.
 
 ## Turn 1 — 16:03
 
@@ -2676,7 +2676,7 @@ cd /home/user/sudel/sudelbuecher/chatlog && sed -n 20,30p README.md | cut -c1-20
 
 </details>
 
-*[Export chat log with the repo's exporter (in the cloud container).]*
+*[Export chat log with the repo's exporter (in the cloud container; 24 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -2685,3 +2685,639 @@ cd /home/user/sudel/sudelbuecher/chatlog && OUT=2026-12-01_opus_migration_g1-pad
 ```
 
 </details>
+
+*[Add chatlog README entry, update RUNLOG, push sudel_buecher (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher && python3 - <<'EOF'
+p='chatlog/README.md'
+s=open(p).read()
+entry='''
+[2026-12-01_opus_migration_g1-pad-devices.md](2026-12-01_opus_migration_g1-pad-devices.md)
+: Migration session `g1-pad-devices` (branch `claude/g1-pad-devices`): the gutted slot 16 pads as schematic devices (`macros/gf180_cm_io`), Magic/netgen LVS of both pads, replica legs in the output pad, room-and-layers map, harness views. The first message, shown as "User", is the session's seed prompt from the coordinating session; the coordinator's later messages arrived as notifications and are summarized in the replies. Run log: `../logs/migration/g1-pad-devices/RUNLOG.md`.
+'''
+s=s.rstrip('\n')+'\n'+entry
+open(p,'w').write(s)
+p='logs/migration/g1-pad-devices/RUNLOG.md'
+s=open(p).read()
+s=s.replace('## 2026-12-01\n','## 2026-12-01 (times UTC)\n')
+s+='''- 15:41 Session stopped by the account's usage limit (coordinator's message); worker restarted at 17:06, container
+  and tools intact. Coordinator's three messages read: repair script (already run), FLOW.md on `migration` 3823e0e,
+  resume. Reported items 1-4 to the coordinator; merged `migration` 160eb85 (merge `ab3c1f2`).
+- 17:07 Item 5, harness views (`scripts/make_harness_views.py`, `macros/gf180_cm_io/harness/`). Faults found and
+  fixed on the way: `FIXED_BBOX` written in Magic's rescaled internal units gave a LEF of 750 x 3500 um; now written
+  into the saved `.mag` (0 0 15000 70000) and the LEF made in a second Magic run from the saved `.mag` files. A view
+  without `GDS_FILE` (or with a `.gds.gz`, which Magic does not copy from) writes our cells from the `.mag` geometry and
+  loses `ESD_MK` (24/5, 2754 um2) and some Metal2 pin geometry (`scripts/xor_gds.py`); hence uncompressed
+  `gds/<cell>.gds` with a relative `GDS_FILE`. Checks: round trip from another directory identical (flat XOR, all
+  layers and texts); Magic/netgen LVS of the view GDS against the spice view: match (`outputs/harness_*.lvs.out`);
+  KLayout DRC PL.8 + DCF.1a only (`outputs/drc_summary.txt`); fork's `pad_edge_check.py`: ok; fork's
+  `pad_abutment_check_custom.tcl`: `CUSTOM_OK` for both pads, `custom_bad 3` = the sub-cell views
+  (`outputs/abutment_check.txt`). Pushed `70fe67a`.
+- 17:12 First criteria by simulation (typical, 27 C): pad inside the rails, leakage only; ring 5.5 V: 0.10 mA at
+  -0.5 V, 4.8 uA at 6.0 V, 163 mA at 6.5 V (ideal source); ring tied to 0 V: pad clamped at 0.70-0.76 V; ring floating:
+  back-powered to 0.5 V below the pad (`outputs/tb_pad_*.txt`). First attempt of the unpowered case with an ideal
+  source on a forward junction diverged; rerun with 1 kOhm source resistance.
+- 17:14 `docs/migration/g1-pad-devices/SUMMARY.md` pushed (`2767149`). Chat log exported
+  (`../../../chatlog/2026-12-01_opus_migration_g1-pad-devices.md`).
+'''
+open(p,'w').write(s)
+EOF
+git add chatlog logs/migration/g1-pad-devices && git commit -q -m "chatlog + logs/migration/g1-pad-devices: chat log export, RUNLOG through item 5 and the summary
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && git fetch -q origin sudel_buecher && git merge --no-edit origin/sudel_buecher 2>&1 | tail -1 && git push origin sudel_buecher 2>&1 | tail -1
+```
+
+</details>
+
+*[Show merge conflict files (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | grep -v "^A \|^M " | head; git diff --name-only --diff-filter=U
+```
+
+</details>
+
+The push of the notes branch hit a merge conflict in `chatlog/README.md`: another session added its own entry at the end at the same time. Resolving by keeping both entries:
+
+*[Show the conflict region (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -n "^<<<<<<<\|^=======\|^>>>>>>>" sudelbuecher/chatlog/README.md; sed -n "$(grep -n '^<<<<<<<' sudelbuecher/chatlog/README.md | cut -d: -f1),\$p" sudelbuecher/chatlog/README.md | cut -c1-150
+```
+
+</details>
+
+*[Keep both README entries, commit merge, push (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && python3 - <<'EOF'
+p='sudelbuecher/chatlog/README.md'
+s=open(p).read()
+a=s.index('<<<<<<< HEAD\n'); m=s.index('=======\n',a); e=s.index('>>>>>>> origin/sudel_buecher\n',m)
+mine=s[a+len('<<<<<<< HEAD\n'):m].strip('\n'); theirs=s[m+len('=======\n'):e].strip('\n')
+s=s[:a]+theirs+'\n\n'+mine+'\n'+s[e+len('>>>>>>> origin/sudel_buecher\n'):]
+open(p,'w').write(s)
+EOF
+grep -c "<<<<<<<\|>>>>>>>" sudelbuecher/chatlog/README.md; tail -9 sudelbuecher/chatlog/README.md | cut -c1-90; git add sudelbuecher/chatlog/README.md && git commit -q --no-edit && git push origin sudel_buecher 2>&1 | tail -1
+```
+
+</details>
+
+Conflict resolved with all three entries kept, but another session pushed again in between. Fetching, merging and retrying:
+
+*[Retry fetch-merge-push of sudel_buecher (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge --no-edit origin/sudel_buecher > /tmp_merge_out 2>&1 || true; git diff --name-only --diff-filter=U; if git push origin sudel_buecher > /dev/null 2>&1; then echo "pushed on try $i"; break; fi; sleep $((i*3)); done; git log --oneline -3 | cat
+```
+
+</details>
+
+Another chat-log entry collided again, and my retry loop wrote a stray file `/tmp_merge_out` at the filesystem root by mistake. Removing it, then resolving with both sides kept:
+
+*[Remove stray file, resolve conflict keeping both, push (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+rm -f /tmp_merge_out; cd /home/user/sudel && git status --short | grep "^UU\|^AA" ; python3 - <<'EOF'
+import re
+p='sudelbuecher/chatlog/README.md'
+s=open(p).read()
+pat=re.compile(r'<<<<<<< [^\n]*\n(.*?)=======\n(.*?)>>>>>>> [^\n]*\n', re.S)
+s=pat.sub(lambda m: m.group(2).rstrip('\n')+'\n\n'+m.group(1).rstrip('\n')+'\n', s)
+open(p,'w').write(s)
+EOF
+grep -c "<<<<<<<\|>>>>>>>\|^=======$" sudelbuecher/chatlog/README.md; grep -o "^\[2026-12-01_[a-z]*_migration_[a-z0-9-]*" sudelbuecher/chatlog/README.md; git add sudelbuecher/chatlog/README.md && git commit -q --no-edit && git push origin sudel_buecher 2>&1 | tail -1
+```
+
+</details>
+
+*[Resolve README conflict keeping both, commit, push (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && python3 - <<'EOF'
+import re
+p='sudelbuecher/chatlog/README.md'
+s=open(p).read()
+pat=re.compile(r'<<<<<<< [^\n]*\n(.*?)=======\n(.*?)>>>>>>> [^\n]*\n', re.S)
+s=pat.sub(lambda m: m.group(2).rstrip('\n')+'\n\n'+m.group(1).rstrip('\n')+'\n', s)
+open(p,'w').write(s)
+EOF
+grep -c "<<<<<<<\|>>>>>>>\|^=======$" sudelbuecher/chatlog/README.md; grep -o "^\[2026-12-01_[a-z]*_migration_[a-z0-9-]*" sudelbuecher/chatlog/README.md; git add sudelbuecher/chatlog/README.md && git commit -q --no-edit && git push origin sudel_buecher 2>&1 | tail -1
+```
+
+</details>
+
+*[Retry merge-resolve-push loop for sudel_buecher (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad; cat > $S/resolve_readme.py <<'EOF'
+import re, sys
+p = sys.argv[1]
+s = open(p).read()
+pat = re.compile(r'<<<<<<< [^\n]*\n(.*?)=======\n(.*?)>>>>>>> [^\n]*\n', re.S)
+open(p, 'w').write(pat.sub(lambda m: m.group(2).rstrip('\n') + '\n\n' + m.group(1).rstrip('\n') + '\n', s))
+EOF
+cd /home/user/sudel && for i in 1 2 3 4 5; do git fetch -q origin sudel_buecher; if ! git merge --no-edit origin/sudel_buecher > $S/merge.log 2>&1; then U=$(git diff --name-only --diff-filter=U); if [ "$U" = "sudelbuecher/chatlog/README.md" ]; then python3 -I $S/resolve_readme.py $U && git add $U && git commit -q --no-edit; else echo "other conflicts: $U"; break; fi; fi; if git push origin sudel_buecher > $S/push.log 2>&1; then echo "pushed on try $i"; break; fi; sleep $((i*4)); done; git status --short | head -3; git log --oneline -2 | cat; grep -c "<<<<<<<" sudelbuecher/chatlog/README.md
+```
+
+</details>
+
+The notes branch is pushed. Final check of the design branch, then a last message to the coordinator:
+
+*[Verify design branch is clean and pushed (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -5; git fetch -q origin claude/g1-pad-devices && git log --oneline -1 origin/claude/g1-pad-devices | cat; git rev-parse HEAD
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 6 to completed.]*
+
+The two gutted pads are now usable in schematics, both match their layouts in Magic/netgen LVS, and all five items are pushed to `claude/g1-pad-devices` (head `2767149`). Everything is in `macros/gf180_cm_io/`, and the full report is `docs/migration/g1-pad-devices/SUMMARY.md`.
+
+**Acceptance checks (all pass):**
+
+| Check | Result |
+| --- | --- |
+| Magic/netgen LVS: input pad, output pad with replicas, plain gutted output pad | "Circuits match uniquely", no property errors. Also matches against the xschem netlists. Comparing the replica layout with the no-replica netlist fails, as it should. |
+| Free-zone table against the gut reports | All 17 stubs agree, in both pads. |
+| KLayout DRC with the PDK deck, on everything I changed | Only `PL.8` and `DCF.1a` (die-coverage rules), the same two the unmodified gutted pad shows. |
+
+**What was delivered:**
+- **Item 1, netlists and symbols:** one SPICE subcircuit per pad with one line per finger, plus xschem sheets and symbols; ports are `PAD ana`, the gate stubs, and `DVDD DVSS VDD VSS`. No gate stub is shared between two legs, so any leg can become a replica. The netlists carry the drain areas as drawn; the PDK netlist's formula values understate the drain on PAD about 20 times.
+- **Item 3, replica legs:** NMOS leg 1 (`ng2` and `ng3` become `nrep`) and PMOS leg 2 (`pg3` becomes `prep`), diode-connected and placed where the original block was. That leaves 222 µm NMOS and 600 µm PMOS in the output stage, ratios 3 : 1 and 5 : 1.
+- **Item 4, room and layers:** `docs/ROOM_AND_LAYERS.md` and the PNG drawings, with four free device rectangles around the resistor block, the Metal3 tap windows and the core-edge pin rules.
+- **Item 5, harness views:** `harness/gf180_cm_io/` with gds, mag, lef, spice and verilog in the fork's layout. Magic writes back the same GDS from these views, LVS of the view against its SPICE matches, and the fork's edge and abutment checks pass for both pads. Nothing was pushed to the fork.
+
+**First criteria** (typical corner, 27 °C only):
+1. **Headroom at 3.0 V:** at 100 µA the replicas need 0.84 V (NMOS) and 1.05 V (PMOS), leaving about 1.1 V for the class-AB control.
+2. **Voltages at 5.5 V:** with the pad inside the rails only leakage flows. The foundry drew these devices for the 5 V ring; no device sees more than the ring voltage while the gates are driven within the rails.
+3. **Pad outside the rails or ring unpowered:** clamping starts at −0.5 V and above 6.0 V. With the ring tied to 0 V the pad is held at 0.70–0.76 V. With the ring floating, the pad powers it up to about 0.5 V below the pad voltage.
+
+**Departures and open points:**
+- My LVS script differs from the standard `sak-lvs.sh` in two ways these pads need:
+  - **Supply rails:** the rail segments stay one net each; they join only through the pad ring outside the cell.
+  - **Mirrored finger pairs:** these are compared one by one instead of merged, which avoids false property errors and is the stricter check.
+- The harness views need the uncompressed GDS (about 19 MB in the repo). With a `.gds.gz`, Magic rebuilds the cells from its own views and drops the ESD marker layer.
+- I did not write a Makefile for the macro.
+- The fork's abutment check also flags the three sub-cell views as bad pads; they are not pads.
+- The free zone's substrate is tied to the 3.3 V core ground (`VSS`), so pad circuits meant to sit on the 5 V ground (`DVSS`) need their own taps.
+
+**Container:** Magic, netgen and xschem would not start (Tcl library missing) until I ran the coordinator's repair script. The permission check refused my earlier attempt to run Magic with libraries I had downloaded, and I did not retry it. The chat log, run log and tool outputs are on `sudel_buecher`. A stray file `/tmp_merge_out` (a few lines of git output) is left at the container root: the safety check blocked its removal, and it goes away with the container.
+
+## Turn 6 — 18:16
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+*[Inspect CDM block layers and base-cell wiring around it (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I - <<'EOF'
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read('macros/gf180_cm_io/layout/gf180_cm_io__asig_in.gds.gz')
+top=ly.cell('gf180_cm_io__asig_in'); base=ly.cell('gf180_cm_io__asig_in_base')
+bi=[i for i in top.each_inst() if i.cell_index==base.cell_index()][0]
+cdm=[i for i in base.each_inst() if i.cell.name=='comp018green_esd_cdm'][0]
+print('cdm trans in base', cdm.trans, 'bbox pad', cdm.bbox().transformed(bi.trans).to_dtype(ly.dbu))
+# which layers does the cdm cell contain (recursively)
+for li in ly.layer_indexes():
+    r=kdb.Region(cdm.cell.begin_shapes_rec(li))
+    if not r.is_empty(): print('  cdm layer', ly.get_info(li), r.count(), r.bbox().to_dtype(ly.dbu))
+# base-cell own shapes in the window of the cdm block (pad y 260..315)
+win=kdb.Box(int(15/ly.dbu),int((255-62)/ly.dbu),int(60/ly.dbu),int((315-62)/ly.dbu))
+for li in ly.layer_indexes():
+    r=kdb.Region(base.shapes(li)) & kdb.Region(win)
+    if not r.is_empty():
+        print('  base own', ly.get_info(li), r.count(), [ (round(b.left*ly.dbu-0.16,2),round(b.bottom*ly.dbu+62,2),round(b.right*ly.dbu-0.16,2),round(b.top*ly.dbu+62,2)) for b in [p.bbox() for p in r.merged().each()]][:8])
+EOF
+```
+
+</details>
+
+*[Trace PAD Metal2 above the output block and stub gaps (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I - <<'EOF'
+import klayout.db as kdb
+for cell,yo in (('gf180_cm_io__asig_in',62.0),('gf180_cm_io__asig_out',61.91)):
+    ly=kdb.Layout(); ly.read(f'macros/gf180_cm_io/layout/{cell}.gds.gz')
+    top=ly.cell(cell); top.flatten(True)
+    l2n=kdb.LayoutToNetlist(kdb.RecursiveShapeIterator(ly,top,[]))
+    L={n:l2n.make_polygon_layer(ly.layer(*d),n) for n,d in (('m1',(34,0)),('v1',(35,0)),('m2',(36,0)),('v2',(38,0)),('m3',(42,0)))}
+    t2=l2n.make_text_layer(ly.layer(81,10),'t5'); m5=l2n.make_polygon_layer(ly.layer(81,0),'m5'); v4=l2n.make_polygon_layer(ly.layer(41,0),'v4'); m4=l2n.make_polygon_layer(ly.layer(46,0),'m4'); v3=l2n.make_polygon_layer(ly.layer(40,0),'v3')
+    chain=[L['m1'],L['v1'],L['m2'],L['v2'],L['m3'],v3,m4,v4,m5]
+    for r in chain: l2n.connect(r)
+    for a,b in zip(chain,chain[1:]): l2n.connect(a,b)
+    l2n.connect(m5,t2); l2n.extract_netlist()
+    pad=[n for n in l2n.netlist().circuit_by_name(cell).each_net() if n.expanded_name()=='PAD'][0]
+    m2=l2n.shapes_of_net(pad,L['m2'],True).merged()
+    win=kdb.Region(kdb.DBox(0,175,75,275).to_itype(ly.dbu))
+    print(cell, 'PAD M2 in y175-275:', sorted((round(p.bbox().left*ly.dbu,2),round(p.bbox().bottom*ly.dbu,2),round(p.bbox().right*ly.dbu,2),round(p.bbox().top*ly.dbu,2)) for p in (m2&win).merged().each()))
+    allm2=kdb.Region(top.begin_shapes_rec(ly.layer(36,0))).merged() & kdb.Region(kdb.DBox(0,195,75,212).to_itype(ly.dbu))
+    xs=sorted((round(p.bbox().left*ly.dbu,2),round(p.bbox().right*ly.dbu,2),round(p.bbox().bottom*ly.dbu,2),round(p.bbox().top*ly.dbu,2)) for p in allm2.each())
+    print('  all M2 in y195-212 (x0,x1,y0,y1):', xs)
+EOF
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Read gut_pad named-contacts check (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 66,100p scripts/pad_gut/gut_pad.py
+```
+
+</details>
+
+*[Read gut_pad extraction setup and main start (in the cloud container; 49 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 30,52p scripts/pad_gut/gut_pad.py; sed -n 100,125p scripts/pad_gut/gut_pad.py
+```
+
+</details>
+
+*[List base-cell nets and shapes around the CDM block (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I - <<'EOF'
+import sys
+sys.path.insert(0,'scripts/pad_gut')
+import klayout.db as kdb
+import gut_pad
+for cell in ('gf180_cm_io__asig_in','gf180_cm_io__asig_out'):
+    ly=kdb.Layout(); ly.read(f'macros/gf180_cm_io/layout/{cell}.gds.gz')
+    top=ly.cell(cell); base=ly.cell(cell+'_base')
+    bi=[i for i in top.each_inst() if i.cell_index==base.cell_index()][0]
+    cdm=[i for i in base.each_inst() if i.cell.name=='comp018green_esd_cdm'][0]
+    win=cdm.bbox().enlarged(3000,3000)
+    l2n,R=gut_pad.extract(ly,top)
+    circ=l2n.netlist().circuit_by_name(base.name)
+    print(cell, 'cdm bbox base', cdm.bbox().to_dtype(ly.dbu))
+    for n in circ.each_net():
+        for lname in ('m1','v1','m2'):
+            r=l2n.shapes_of_net(n,R[lname],False)
+            near=r.interacting(kdb.Region(win))
+            if near.is_empty(): continue
+            inside=near.inside(kdb.Region(win))
+            bb=near.bbox()
+            print(f'  net {n.expanded_name() or n.cluster_id:>8} {lname}: {near.count():4d} shapes near, {inside.count():4d} fully inside; bbox(pad) {round(bb.left*ly.dbu-0.16,2)},{round(bb.bottom*ly.dbu+bi.trans.disp.y*ly.dbu,2)},{round(bb.right*ly.dbu-0.16,2)},{round(bb.top*ly.dbu+bi.trans.disp.y*ly.dbu,2)}; net extent {r.bbox().to_dtype(ly.dbu)}')
+    break
+EOF
+```
+
+</details>
+
+*[Wrote move_cdm.py (in the cloud container; 1 lines of output).]*
+
+*[Move the CDM block right by 19.6 um in both pads (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io && mkdir -p layout/variants/cdm_right && for c in gf180_cm_io__asig_in gf180_cm_io__asig_out; do echo "== $c"; python3 -I scripts/move_cdm.py layout/$c.gds.gz $c layout/variants/cdm_right/$c.gds.gz 19.6 2>&1 | tail -16; done
+```
+
+</details>
+
+The PAD strap is a single polygon only partly inside the window, so `outside()` (entire polygons only) missed it. Switching to a boolean difference:
+
+*[Fix strap detection and rerun the move (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/        if any(not r.interacting(win).is_empty() and not r.outside(win).is_empty() and/        if any(not r.interacting(win).is_empty() and not (r - win).is_empty() and/' scripts/move_cdm.py && for c in gf180_cm_io__asig_in gf180_cm_io__asig_out; do echo "== $c"; python3 -I scripts/move_cdm.py layout/$c.gds.gz $c layout/variants/cdm_right/$c.gds.gz 19.6 2>&1 | tail -16; done
+```
+
+</details>
+
+*[Show head of the contact check output (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I scripts/move_cdm.py layout/gf180_cm_io__asig_in.gds.gz gf180_cm_io__asig_in layout/variants/cdm_right/gf180_cm_io__asig_in.gds.gz 19.6 2>&1 | head -14
+```
+
+</details>
+
+*[Fix contact-check window and rerun move for both pads (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/    newbox = kdb.Region(cdm.bbox().transformed(bi.trans).enlarged(3000, 3000))/    newbox = kdb.Region(cdm.bbox().transformed(bi.trans))     # the block itself: base-cell shapes that moved carry no contacts/' scripts/move_cdm.py && grep -n "newbox =" scripts/move_cdm.py && mkdir -p verification/variants/cdm_right && for c in gf180_cm_io__asig_in gf180_cm_io__asig_out; do python3 -I scripts/move_cdm.py layout/$c.gds.gz $c layout/variants/cdm_right/$c.gds.gz 19.6 > verification/variants/cdm_right/$c.move_cdm.txt 2>&1; echo "$c exit $?"; grep -v "  [np]g\|nrep\|prep" verification/variants/cdm_right/$c.move_cdm.txt; done
+```
+
+</details>
+
+*[LVS and DRC of the moved-block variants (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK_ROOT=/foss/pdks PDK=gf180mcuD && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/var && mkdir -p $S && V=verification/variants/cdm_right && for c in gf180_cm_io__asig_in gf180_cm_io__asig_out; do scripts/lvs_magic.sh layout/variants/cdm_right/$c.gds.gz $c netlist/schematic/$c.spice $c $V/$c.magic.lvs; rm -f $V/$c.magic.lvs/*.log $V/$c.magic.lvs/*.tcl; gunzip -c layout/variants/cdm_right/$c.gds.gz > $S/$c.gds; klayout -b -r /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc -rd input=$S/$c.gds -rd topcell=$c -rd report=$PWD/$V/$c.klayout.lyrdb -rd variant=gf180mcuD -rd run_mode=deep > $S/drc_$c.log 2>&1; done; python3 -I scripts/drc_summary.py $V/*.lyrdb
+```
+
+</details>
+
+The safety check objected to an `rm` with unguarded shell variables. Rerunning without the cleanup (git already ignores those logs):
+
+*[LVS and DRC of the moved-block variants (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK_ROOT=/foss/pdks PDK=gf180mcuD && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/var && mkdir -p $S && V=verification/variants/cdm_right && for c in gf180_cm_io__asig_in gf180_cm_io__asig_out; do scripts/lvs_magic.sh layout/variants/cdm_right/$c.gds.gz $c netlist/schematic/$c.spice $c $V/$c.magic.lvs; gunzip -c layout/variants/cdm_right/$c.gds.gz > $S/$c.gds; klayout -b -r /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc -rd input=$S/$c.gds -rd topcell=$c -rd report=$PWD/$V/$c.klayout.lyrdb -rd variant=gf180mcuD -rd run_mode=deep > $S/drc_$c.log 2>&1; done; python3 -I scripts/drc_summary.py $V/*.lyrdb
+```
+
+</details>
+
+LVS matches for both moved variants. DRC adds 30 `V2.3b` violations (a Via2 rule) besides the two die-coverage rules. Looking at the rule and where they are:
+
+*[Find V2.3b rule text and violation locations (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn "V2.3b" /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/*.drc | head -5; python3 -I - <<'EOF'
+import xml.etree.ElementTree as ET, re
+root=ET.parse('verification/variants/cdm_right/gf180_cm_io__asig_in.klayout.lyrdb').getroot()
+pts=[]
+for it in root.iter('item'):
+    if 'V2.3b' in it.findtext('category'):
+        v=it.find('values').findtext('value')
+        nums=[float(x) for x in re.findall(r'-?\d+\.?\d*', v)]
+        xs,ys=nums[0::2],nums[1::2]
+        pts.append((round(min(xs),2),round(min(ys),2),round(max(xs),2),round(max(ys),2)))
+print(len(pts)); print(sorted(pts)[:30])
+EOF
+```
+
+</details>
+
+*[Read the V2.3b rule in the PDK deck (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rln "V2.3b" /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/ | head -3; f=$(grep -rln "V2.3b" /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/ | head -1); grep -n -B3 -A8 "V2.3b" $f | head -40
+```
+
+</details>
+
+*[Get the V2.3b rule description from the report (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rl "V2\.3" /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/ 2>/dev/null | head; grep -rn "V2.3b\|V2\.3b\|'V2.3" /foss/pdks/gf180mcuD/libs.tech/klayout/tech/ -r 2>/dev/null | head -5; python3 -I -c "
+import xml.etree.ElementTree as ET
+r=ET.parse('/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/verification/variants/cdm_right/gf180_cm_io__asig_in.klayout.lyrdb').getroot()
+for c in r.iter('category'):
+    n=c.findtext('name')
+    if n and 'V2.3b' in n: print(n, c.findtext('description'))
+"
+```
+
+</details>
+
+*[Locate the owner cell of the uncovered Via2 array (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I - <<'EOF'
+import klayout.db as kdb
+for f,tag in (('layout/gf180_cm_io__asig_in.gds.gz','orig'),('layout/variants/cdm_right/gf180_cm_io__asig_in.gds.gz','moved')):
+    ly=kdb.Layout(); ly.read(f); top=ly.cell('gf180_cm_io__asig_in')
+    for box in (kdb.DBox(26.0,263.5,28.3,271.5), kdb.DBox(45.6,263.5,47.9,271.5)):
+        it=top.begin_shapes_rec_touching(ly.layer(38,0), box.to_itype(ly.dbu))
+        cells={}
+        while not it.at_end():
+            cells[it.cell().name]=cells.get(it.cell().name,0)+1; it.next()
+        m2=kdb.Region(top.begin_shapes_rec_touching(ly.layer(36,0), box.to_itype(ly.dbu))) & kdb.Region(box.to_itype(ly.dbu))
+        m3=kdb.Region(top.begin_shapes_rec_touching(ly.layer(42,0), box.to_itype(ly.dbu))) & kdb.Region(box.to_itype(ly.dbu))
+        print(tag, box, 'V2 cells', cells, 'M2 area', round(m2.area()*ly.dbu**2,2), 'M3 area', round(m3.area()*ly.dbu**2,2))
+EOF
+```
+
+</details>
+
+*[Compare Via2 coverage by Metal2 before and after move (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I - <<'EOF'
+import klayout.db as kdb
+res={}
+for f,tag in (('layout/gf180_cm_io__asig_in.gds.gz','orig'),('layout/variants/cdm_right/gf180_cm_io__asig_in.gds.gz','moved')):
+    ly=kdb.Layout(); ly.read(f); top=ly.cell('gf180_cm_io__asig_in'); top.flatten(True)
+    v2=kdb.Region(top.begin_shapes_rec(ly.layer(38,0)))
+    m2=kdb.Region(top.begin_shapes_rec(ly.layer(36,0))).merged()
+    bad=v2-m2
+    bb=[p.bbox().to_dtype(ly.dbu) for p in bad.merged().each()]
+    print(tag,'V2 not covered by M2:', bad.count(), bb[:4])
+    res[tag]=(ly,top,m2)
+# M2 near (26.3..28, 264..271) in original: which shapes / nets
+ly,top,m2=res['orig']
+w=kdb.DBox(25.5,263.5,28.8,271.5).to_itype(ly.dbu)
+print('orig M2 pieces in window', [p.bbox().to_dtype(ly.dbu) for p in (m2&kdb.Region(w)).each()])
+ly2,top2,m22=res['moved']
+w2=kdb.DBox(45.1,263.5,48.4,271.5).to_itype(ly2.dbu)
+print('moved M2 pieces in shifted window', [p.bbox().to_dtype(ly2.dbu) for p in (m22&kdb.Region(w2)).each()])
+EOF
+```
+
+</details>
+
+*[Move base-cell Via2 with the block nets, rerun the move (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n '"v2"\|COND\s*=' ../../scripts/pad_gut/gut_pad.py | head -3 && sed -i 's/^L = {"m1": (34, 0), "v1": (35, 0), "m2": (36, 0)}/L = {"m1": (34, 0), "v1": (35, 0), "m2": (36, 0), "v2": (38, 0)}/' scripts/move_cdm.py && sed -i 's#^that belongs to a net touching the block other than PAD (the ana stub, the clipped wiring of the block.s own nets),#that belongs to a net touching the block other than PAD (the ana stub, the clipped wiring of the block'"'"'s own nets,\nincluding its Via2 taps to the rail bands above the block),#' scripts/move_cdm.py && sed -n 1,16p scripts/move_cdm.py | tail -8; grep -n "^L = " scripts/move_cdm.py; for c in gf180_cm_io__asig_in gf180_cm_io__asig_out; do python3 -I scripts/move_cdm.py layout/$c.gds.gz $c layout/variants/cdm_right/$c.gds.gz 19.6 > verification/variants/cdm_right/$c.move_cdm.txt 2>&1; echo "$c exit $?"; grep "moves\|CONTACT" verification/variants/cdm_right/$c.move_cdm.txt; done
+```
+
+</details>
+
+The 30 Via2 now move with their net. Rerunning LVS and DRC on both variants:
+
+*[Rerun LVS and DRC on the fixed variants (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK_ROOT=/foss/pdks PDK=gf180mcuD && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/var && V=verification/variants/cdm_right && for c in gf180_cm_io__asig_in gf180_cm_io__asig_out; do scripts/lvs_magic.sh layout/variants/cdm_right/$c.gds.gz $c netlist/schematic/$c.spice $c $V/$c.magic.lvs; gunzip -c layout/variants/cdm_right/$c.gds.gz > $S/$c.gds; klayout -b -r /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc -rd input=$S/$c.gds -rd topcell=$c -rd report=$PWD/$V/$c.klayout.lyrdb -rd variant=gf180mcuD -rd run_mode=deep > $S/drc_$c.log 2>&1; done; python3 -I scripts/drc_summary.py $V/*.lyrdb
+```
+
+</details>
+
+*[Free-zone analysis of the moved-block variants (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/free_zone.py'
+s=open(p).read()
+s=s.replace('''    # agreement with the gut report (base coordinates + offset)
+    rep = json.load(open(report))
+    agree = []
+    for s in rep["open_stubs"]:''','''    # agreement with the gut report (base coordinates + offset); report "-" skips it (layouts whose stub labels are
+    # no longer in the base cell, e.g. the variants of scripts/move_cdm.py)
+    rep = json.load(open(report)) if report != "-" else {"open_stubs": []}
+    agree = []
+    for s in rep["open_stubs"]:''')
+s=s.replace('''usage: python3 -I free_zone.py <pad.gds[.gz]> <top cell> <gut_report.json> <base y offset> <out prefix>''','''usage: python3 -I free_zone.py <pad.gds[.gz]> <top cell> <gut_report.json | -> <base y offset> <out prefix>''')
+open(p,'w').write(s)
+EOF
+mkdir -p docs/variants/cdm_right && for c in asig_in asig_out; do python3 -I scripts/free_zone.py layout/variants/cdm_right/gf180_cm_io__$c.gds.gz gf180_cm_io__$c - 0 docs/variants/cdm_right/free_zone_$c > /dev/null 2>&1; echo "== $c"; sed -n '/device (COMP/,/^## Metal1/p' docs/variants/cdm_right/free_zone_$c.md | grep "^| [0-9]"; sed -n '/^## Metal2/,/^## Metal3/p' docs/variants/cdm_right/free_zone_$c.md | grep "^| [0-4] "; done
+```
+
+</details>
+
+*[Document the variant and stage files (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> docs/ROOM_AND_LAYERS.md <<'EOF'
+
+## 6. Variant: resistor-and-diode block moved to the right edge (2026-12-01, not the default)
+
+Asked for by the coordinator because the first pad-circuit arrays (`pmos_unit_array6` 52.3 x 116.8 um,
+`pmos_unit_array4` 38.4 x 132.8 um) do not fit D0-D3. Layouts `layout/variants/cdm_right/<cell>.gds.gz`, made by
+`scripts/move_cdm.py layout/<cell>.gds.gz <cell> layout/variants/cdm_right/<cell>.gds.gz 19.6`.
+
+- **Only a horizontal move keeps the block on its rails.** Its five supply parts reach the Metal3 rails through its
+  own Via2/Metal3 and through base-cell Via2 (one DVSS part rises on Metal2 to the DVSS rail 326-333). The rails run
+  across the full width, so a move in x keeps every tap under the same rail; a move in y does not (section 16.3 of
+  `docs/PAD_STRUCTURES.md`).
+- Moved by +19.6 um: the block, the base cell's own Metal1/Via1/Metal2/Via2 of its nets (`ana` stub, the clipped
+  wiring of its supply parts, the 30 Via2 of the DVSS tap at 326-333), the `ana` label (now at x 57.075). The limit
+  is the moved Metal1 0.27 um from the right-edge VSS ring and the block's n-well 2.2 um from the edge.
+- **PAD strap rerouted on Metal2:** the old strap (x 36.5-38.5) is kept up to y 212.1; a 2 um jog at y 210.1-212.1
+  runs to x 56.1-58.1 and a new riser goes up into the moved block. Width 2 um as before.
+
+| Name | x0 | y0 | x1 | y1 | Size (um) |
+| --- | --- | --- | --- | --- | --- |
+| D0' (device zone, one rectangle) | 2.5 | 209.75 | 39.75 | 346.75 | 37.25 x 137.0 = 5103 um2 (both pads) |
+| D1' (below the block) | 39.75 | 209.75 | 72.5 | 264.5 | 32.75 x 54.75 |
+| D2' (above the block) | 39.75 | 311.75 | 72.5 | 346.75 | 32.75 x 35.0 |
+| Metal2 free, left strip | 2.25 | 212.5 | 39.0 | 350.0 | 36.75 x 137.5 (the jog takes y 210.1-212.1) |
+
+All with the 2 um device margin of section 1. The hard edges of the strip are the left-edge VSS tap ring (COMP at x
+about 0.5) and the moved block's n-well (x 41.9): 41.4 um. `pmos_unit_array4` (38.4 um) fits there only with about
+1.5 um on each side, e.g. by sharing the block's n-well (DVDD) or with the DRC deck's actual spacings, not with the 2
+um margins. **`pmos_unit_array6` (52.3 um) cannot fit beside the block in any horizontal position** (70 - 52.3 = 17.7
+< 30.3 um of block), nor above or below it (137 - 116.8 = 20 < 43.2 um). For it, the block would have to be re-laid
+as a narrow strip (about 15 um wide) or dropped.
+
+Checks [V] (`verification/variants/cdm_right/`): Magic/netgen LVS against the unchanged reference netlists: match,
+both pads (`<cell>.magic.lvs/<cell>.lvs.out`); KLayout DRC, PDK deck: `PL.8` 1 and `DCF.1a` 1 only
+(`<cell>.klayout.lyrdb`); contact check of `scripts/pad_gut/gut_pad.py` (`named_contacts`: every contact of every named
+net before and after, the moved ones shifted back): identical for DVDD, DVSS, PAD, VSS, `ana` and all stubs
+(`<cell>.move_cdm.txt`). A first run without the base-cell Via2 left 30 Via2 uncovered (`V2.3b`); LVS had still
+matched because that DVSS tap is redundant. Free zone: `docs/variants/cdm_right/free_zone_<pad>.{md,png}`.
+EOF
+python3 - <<'EOF'
+p='README.md'
+s=open(p).read()
+s=s.replace('''| `scripts/make_harness_views.py`, `scripts/xor_gds.py` |''','''| `layout/variants/cdm_right/`, `scripts/move_cdm.py`, `verification/variants/cdm_right/`, `docs/variants/cdm_right/` | variant (not the default): the resistor-and-diode block moved 19.6 um to the right, PAD strap rerouted; frees one 37.25 x 137 um device rectangle; `docs/ROOM_AND_LAYERS.md` section 6 |
+| `scripts/make_harness_views.py`, `scripts/xor_gds.py` |''')
+open(p,'w').write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180_cm_io && git status --short | head -30
+```
+
+</details>
+
+Before committing, a look at the variant's drawing to confirm the free strip and the rerouted strap read correctly:
+
+*[Read free_zone_asig_in.png (in the cloud container; image shown to the assistant).]*
+
+The drawing shows the strip D0' on the left, the moved block, and the PAD jog and riser into it. Committing and pushing:
+
+*[Commit and push the moved-block variant (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/g1-pad-devices/SUMMARY.md'
+s=open(p).read()
+s=s.replace('''## Acceptance checks of the task file''','''## Added on the coordinator's request: block moved to the right edge (variant, not the default)
+
+`macros/gf180_cm_io/layout/variants/cdm_right/` (`scripts/move_cdm.py ... 19.6`): resistor-and-diode block moved 19.6 um
+to the right (only a horizontal move keeps its taps on the right rails), its base-cell wiring and Via2 taps with it,
+PAD strap rerouted on Metal2 (jog at y 210.1-212.1). Free device rectangle **37.25 x 137.0 um** (x 2.5-39.75, y
+209.75-346.75, 2 um margins) in both pads [V]. Checks [V]: Magic/netgen LVS match (both pads), KLayout DRC only `PL.8`
+and `DCF.1a`, `gut_pad.py` contact check identical for every named net. `pmos_unit_array4` (38.4 um) fits only with
+about 1.5 um side spacing; `pmos_unit_array6` (52.3 um) cannot fit beside the block in any horizontal position.
+Details: `macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md` section 6.
+
+## Acceptance checks of the task file''')
+open(p,'w').write(s)
+EOF
+git add -A macros/gf180_cm_io docs/migration/g1-pad-devices && git commit -q -m "macros/gf180_cm_io: variant with the resistor-and-diode block moved 19.6 um right (coordinator's request)
+
+layout/variants/cdm_right/: block, its base-cell Metal1/Via1/Metal2/Via2 and the ana label moved;
+PAD strap rerouted on Metal2 (jog y 210.1-212.1, riser x 56.1-58.1). Frees one 37.25 x 137 um
+device rectangle (x 2.5-39.75) in both pads. Magic/netgen LVS match, KLayout DRC PL.8 + DCF.1a
+only, gut_pad contact check identical for every named net. Original layouts stay the default.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && git push origin claude/g1-pad-devices 2>&1 | tail -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*

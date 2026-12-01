@@ -1,0 +1,2 @@
+/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/verification/variants/cdm_right/gf180_cm_io__asig_in.klayout.lyrdb: 2 violations; DCF.1a 1, PL.8 1
+/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/verification/variants/cdm_right/gf180_cm_io__asig_out.klayout.lyrdb: 2 violations; DCF.1a 1, PL.8 1
