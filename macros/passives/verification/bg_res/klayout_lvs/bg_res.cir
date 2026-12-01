@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:31
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:40
 
 .SUBCKT bg_res e2 ea eb sub vpc vpg vssr
 R$1 sub sub sub 6630 ppolyf_u_1k_6p0 L=6.63U W=1U

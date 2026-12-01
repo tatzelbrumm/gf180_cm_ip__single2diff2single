@@ -40,6 +40,10 @@ sel() { [ ${#CELLS[@]} -eq 0 ] && return 0; for c in "${CELLS[@]}"; do [ "$c" = 
 # stripe 1 x 36.3 um as in docs/migration/g2-input-pad/DEVICES.md v2 and g2-output-pad/DEVICES.md
 sel deg_r6 && gen deg_r6 deg_r --units 6 --l 36.3
 sel deg_r4 && gen deg_r4 deg_r --units 4 --l 36.3
+# the same with a_u on the top edge and b_u on the bottom edge (b drops in the gap between the unit's last two
+# stripes), compact ring; for the channel of l1-pmos-arrays' pmos_unit_array6 / 4 (45.46 / 31.58 um wide, 45.3 high)
+sel deg_r6_ab && gen deg_r6_ab deg_r --units 6 --l 36.3 --ab
+sel deg_r4_ab && gen deg_r4_ab deg_r --units 4 --l 36.3 --ab
 # MOS capacitors. Input pad load CLP / CLN: cap_nmos_06v0 10 x 10 (g2-input-pad DEVICES.md v4; was 15 x 15)
 sel capl_pair && gen capl_pair moscap --kind n --w 10 --l 10 --caps voutp:vss,voutn:vss
 # Output pad Miller CMA (gate a, well pa) / CMB (gate pb, well b): cap_nmos_06v0_b 20 x 20 (g2-output-pad DEVICES.md)
