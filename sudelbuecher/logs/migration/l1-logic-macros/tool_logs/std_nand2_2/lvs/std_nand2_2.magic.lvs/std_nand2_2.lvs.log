@@ -1,0 +1,117 @@
+Netgen 1.5.332 compiled on Tue Dec  1 17:07:22 UTC 2026
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+Warning: netgen command 'format' use fully-qualified name '::netgen::format'
+Reading netlist file /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_nand2_2/verification/lvs/std_nand2_2.magic.lvs/std_nand2_2.ext.spc for /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_nand2_2/verification/lvs/std_nand2_2.magic.lvs/std_nand2_2.ext.spc std_nand2_2
+Call to undefined subcircuit pfet_03v3
+Creating placeholder cell definition.
+Call to undefined subcircuit nfet_03v3
+Creating placeholder cell definition.
+Reading netlist file /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_nand2_2/netlist/schematic/std_nand2_2_magic.spice for /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_nand2_2/netlist/schematic/std_nand2_2_magic.spice std_nand2_2
+Call to undefined subcircuit gf180mcu_as_sc_mcu7t3v3__nand2_2
+Creating placeholder cell definition.
+Call to undefined subcircuit gf180mcu_as_sc_mcu7t3v3__tap_2
+Creating placeholder cell definition.
+Call to undefined subcircuit pfet_03v3
+Creating placeholder cell definition.
+Call to undefined subcircuit nfet_03v3
+Creating placeholder cell definition.
+
+Reading setup file /foss/pdks/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl
+
+Model nfet_03v3 pin 1 == 3
+No property par found for device nfet_03v3
+No property NRD found for device nfet_03v3
+No property NRS found for device nfet_03v3
+No property par found for device nfet_03v3
+No property sa found for device nfet_03v3
+No property sb found for device nfet_03v3
+No property sd found for device nfet_03v3
+No property par found for device nfet_03v3
+No property dtemp found for device nfet_03v3
+No property nf found for device nfet_03v3
+No property $D found for device nfet_03v3
+No property $X found for device nfet_03v3
+No property $Y found for device nfet_03v3
+Model nfet_03v3 pin 1 == 3
+No property par found for device nfet_03v3
+No property NRD found for device nfet_03v3
+No property NRS found for device nfet_03v3
+No property par found for device nfet_03v3
+No property sa found for device nfet_03v3
+No property sb found for device nfet_03v3
+No property sd found for device nfet_03v3
+No property par found for device nfet_03v3
+No property dtemp found for device nfet_03v3
+No property nf found for device nfet_03v3
+No property $D found for device nfet_03v3
+No property $X found for device nfet_03v3
+No property $Y found for device nfet_03v3
+Model pfet_03v3 pin 1 == 3
+No property par found for device pfet_03v3
+No property NRD found for device pfet_03v3
+No property NRS found for device pfet_03v3
+No property par found for device pfet_03v3
+No property sa found for device pfet_03v3
+No property sb found for device pfet_03v3
+No property sd found for device pfet_03v3
+No property par found for device pfet_03v3
+No property dtemp found for device pfet_03v3
+No property nf found for device pfet_03v3
+No property $D found for device pfet_03v3
+No property $X found for device pfet_03v3
+No property $Y found for device pfet_03v3
+Model pfet_03v3 pin 1 == 3
+No property par found for device pfet_03v3
+No property NRD found for device pfet_03v3
+No property NRS found for device pfet_03v3
+No property par found for device pfet_03v3
+No property sa found for device pfet_03v3
+No property sb found for device pfet_03v3
+No property sd found for device pfet_03v3
+No property par found for device pfet_03v3
+No property dtemp found for device pfet_03v3
+No property nf found for device pfet_03v3
+No property $D found for device pfet_03v3
+No property $X found for device pfet_03v3
+No property $Y found for device pfet_03v3
+No property par found for device diode_nd2ps_03v3
+No property par found for device diode_pd2nw_03v3
+Comparison output logged to file /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_nand2_2/verification/lvs/std_nand2_2.magic.lvs/std_nand2_2.lvs.out
+Logging to file "/home/user/gf180_cm_ip__single2diff2single/macros/glue/std_nand2_2/verification/lvs/std_nand2_2.magic.lvs/std_nand2_2.lvs.out" enabled
+Circuit pfet_03v3 contains no devices.
+Circuit nfet_03v3 contains no devices.
+
+Contents of circuit 1:  Circuit: 'std_nand2_2'
+Circuit std_nand2_2 contains 8 device instances.
+  Class: nfet_03v3             instances:   4
+  Class: pfet_03v3             instances:   4
+Circuit contains 6 nets.
+Contents of circuit 2:  Circuit: 'std_nand2_2'
+Circuit std_nand2_2 contains 8 device instances.
+  Class: nfet_03v3             instances:   4
+  Class: pfet_03v3             instances:   4
+Circuit contains 6 nets.
+
+Circuit was modified by parallel/series device merging.
+New circuit summary:
+
+Contents of circuit 1:  Circuit: 'std_nand2_2'
+Circuit std_nand2_2 contains 4 device instances.
+  Class: nfet_03v3             instances:   2
+  Class: pfet_03v3             instances:   2
+Circuit contains 6 nets.
+Contents of circuit 2:  Circuit: 'std_nand2_2'
+Circuit std_nand2_2 contains 4 device instances.
+  Class: nfet_03v3             instances:   2
+  Class: pfet_03v3             instances:   2
+Circuit contains 6 nets.
+
+Circuit 1 contains 4 devices, Circuit 2 contains 4 devices.
+Circuit 1 contains 6 nets,    Circuit 2 contains 6 nets.
+
+
+Final result: 
+Circuits match uniquely.
+.
+Logging to file "/home/user/gf180_cm_ip__single2diff2single/macros/glue/std_nand2_2/verification/lvs/std_nand2_2.magic.lvs/std_nand2_2.lvs.out" disabled
+LVS Done.

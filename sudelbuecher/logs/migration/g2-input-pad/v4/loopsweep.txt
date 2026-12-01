@@ -1,0 +1,6 @@
+dm cl=0.001p: PM min 85.0 at (5.0, 'ff', 125) ; DC min 60.8 dB at (5.5, 'ss', -40) ; fc 5.64..10.35 MHz; GM min 27.6 ; n=60 err=0
+dm cl=0.5p: PM min 88.5 at (5.0, 'ff', 125) ; DC min 60.8 dB at (5.5, 'ss', -40) ; fc 1.88..3.03 MHz; GM min 38.2 ; n=60 err=0
+dm cl=2p: PM min 89.5 at (5.0, 'ff', 125) ; DC min 60.8 dB at (5.5, 'ss', -40) ; fc 0.63..0.97 MHz; GM min 48.1 ; n=60 err=0
+cm cl=0.001p: PM min 45.4 at (5.0, 'ff', 125) ; DC min 61.0 dB at (5.5, 'ss', -40) ; fc 5.04..8.13 MHz; GM min 24.0 ; n=60 err=0
+cm cl=0.5p: PM min 71.3 at (3.0, 'ff', 125) ; DC min 61.0 dB at (5.5, 'ss', -40) ; fc 1.86..2.91 MHz; GM min 33.0 ; n=60 err=0
+cm cl=2p: PM min 83.5 at (3.0, 'ff', 125) ; DC min 61.0 dB at (5.5, 'ss', -40) ; fc 0.63..0.97 MHz; GM min 42.9 ; n=60 err=0

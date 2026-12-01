@@ -1,0 +1,17 @@
+[INFO] Running DRC of </home/user/gf180_cm_ip__single2diff2single/macros/glue/rows/two_domain_row/glue_two_domain_row.gds>.
+[INFO] Results are put into </home/user/gf180_cm_ip__single2diff2single/macros/glue/rows/two_domain_row/verification/drc>.
+[INFO] Launching Magic DRC...
+---
+[INFO] Magic DRC is clean!
+---
+CONGRATULATIONS! No DRC errors in <glue_two_domain_row> found!
+      .-"""""-.
+    .'  _   _  '.
+   /   (o) (o)   \
+  |       <       |
+  |    \_____/    |
+   \             /
+    '.         .'
+      '-.....-'
+---
+[DONE] Bye!

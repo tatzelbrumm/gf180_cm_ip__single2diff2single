@@ -1,0 +1,73 @@
+
+Magic 8.3 revision 706 - Compiled on Tue Dec  1 17:07:10 UTC 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=20000]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology gf180mcuD ...
+10 Magic internal units = 1 Lambda
+Input style import: scaleFactor=10, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    obsactive mvobsactive filldiff fillpoly m1hole obsm1 fillm1 obsv1 m2hole obsm2 fillm2 obsv2 m3hole obsm3 fillm3 m4hole obsm4 fillm4 m5hole obsm5 fillm5 glass fillblock lvstext obscomment 
+Scaled tech values by 10 / 1 to match internal grid scaling
+Loading gf180mcuD Device Generator Menu ...
+Using technology "gf180mcuD", version 1.0.588-128-ge7a6777
+Cell analog_switch_med read from current working directory
+Cell via_Z29SAL read from path paramcells
+Cell gf180mcu_as_sc_mcu7t3v3__fillcap_4 read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/mag
+Cell gf180mcu_as_sc_mcu7t3v3__tap_2 read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/mag
+Cell gf180mcu_as_sc_mcu7t3v3__inv_4 read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/mag
+Cell via_Y6ZQ5N read from path paramcells
+Cell gf180mcu_as_sc_mcu7t3v3__diode_2 read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/mag
+Cell via_QZBZRE read from path paramcells
+Cell asw_via1_16cut read from path paramcells
+Cell asw_via1_2cut read from path paramcells
+Cell via_AWBR46 read from path paramcells
+Cell via_Z9R6XL read from path paramcells
+Cell gate_drive_med read from current working directory
+Cell via_Y6ZD6N read from path paramcells
+Cell via_Y6Z86N read from path paramcells
+Cell via_Y6Z2DQ_x2 read from path paramcells
+Cell via_Y6H96N read from path paramcells
+Cell via_Y2RFX7 read from path paramcells
+Cell via_Y2RFW7 read from path paramcells
+Cell pfet_06v0_2T3SUY read from path paramcells
+Cell pfet_05v0_KB9L9L read from path paramcells
+Cell nfet_05v0_C5JAWQ read from path paramcells
+Cell nfet_05v0_5HT2VB read from path paramcells
+Cell asw_via1_9cut read from path paramcells
+Cell asw_via1_3cut read from path paramcells
+Cell nfet_05v0_VPM4SY read from path paramcells
+Cell pfet_05v0_6SLWPD read from path paramcells
+   Generating output for cell via_Z29SAL
+   Generating output for cell gf180mcu_as_sc_mcu7t3v3__fillcap_4
+   Generating output for cell gf180mcu_as_sc_mcu7t3v3__tap_2
+   Generating output for cell gf180mcu_as_sc_mcu7t3v3__inv_4
+   Generating output for cell via_Y6ZQ5N
+   Generating output for cell gf180mcu_as_sc_mcu7t3v3__diode_2
+   Generating output for cell via_QZBZRE
+   Generating output for cell asw_via1_16cut
+   Generating output for cell asw_via1_2cut
+   Generating output for cell via_AWBR46
+   Generating output for cell via_Z9R6XL
+   Generating output for cell via_Y6ZD6N
+   Generating output for cell via_Y6Z86N
+   Generating output for cell via_Y6Z2DQ_x2
+   Generating output for cell via_Y6H96N
+   Generating output for cell via_Y2RFX7
+   Generating output for cell via_Y2RFW7
+   Generating output for cell pfet_06v0_2T3SUY
+   Generating output for cell pfet_05v0_KB9L9L
+   Generating output for cell nfet_05v0_C5JAWQ
+   Generating output for cell nfet_05v0_5HT2VB
+   Generating output for cell asw_via1_9cut
+   Generating output for cell asw_via1_3cut
+   Generating output for cell gate_drive_med
+   Generating output for cell nfet_05v0_VPM4SY
+   Generating output for cell pfet_05v0_6SLWPD
+   Generating output for cell analog_switch_med
