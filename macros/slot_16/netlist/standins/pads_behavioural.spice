@@ -1,0 +1,37 @@
+* Behavioural pads (g2-slot, 2026-12-01) with the pin lists of layout/klayout/custom_pads/placeholders_from_gf180_cm_slot16/
+* pads.txt, until the sessions g2-input-pad / g2-output-pad publish their netlists. Ideal amplifiers on the ring:
+*   S2D: outp - outn = 2 (pad - vref), output common mode vcm, 1 kOhm output resistance; disabled (en_3v3 low):
+*        outputs tied to vcm (IHP pad behaviour). iref sunk by an nfet_06v0 diode 10u / 4u, gate to DVSS when disabled.
+*   D2S: pad = vref + (vinp - vinn) / 2, 0.1 Ohm output resistance; disabled: 1 GOhm (open). iref as S2D.
+* Gate loads: 0.2 pF on vcm / vref / vinp / vinn. Enable rule of INTERFACE.md: on only with en_3v3 > VDD / 2 (en_3v3_b unused);
+* weak pull-down on en_3v3 (10 MOhm).
+.subckt s2d_beh DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b
+Rpd en_3v3 VSS 10Meg
+Bon on DVSS V = { 0.5*(1 + tanh(20*(v(en_3v3,VSS) - 0.5*v(VDD,VSS)))) }
+Bp op DVSS V = { v(vcm,DVSS) + v(on,DVSS)*(v(pad,DVSS) - v(vref,DVSS)) }
+Bn on2 DVSS V = { v(vcm,DVSS) - v(on,DVSS)*(v(pad,DVSS) - v(vref,DVSS)) }
+Rop op outp 1k
+Ron on2 outn 1k
+Cvc vcm DVSS 0.2p
+Cvr vref DVSS 0.2p
+Sdi iref ig on DVSS swon
+Sdo ig DVSS on DVSS swoff
+XNI iref ig DVSS DVSS nfet_06v0 W=10u L=4u nf=1
+.model swon sw vt=0.5 vh=0.1 ron=1k roff=1e12
+.model swoff sw vt=0.5 vh=-0.1 ron=1e12 roff=1k
+.ends s2d_beh
+.subckt d2s_beh DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b
+Rpd en_3v3 VSS 10Meg
+Bon on DVSS V = { 0.5*(1 + tanh(20*(v(en_3v3,VSS) - 0.5*v(VDD,VSS)))) }
+Bo o DVSS V = { v(vref,DVSS) + 0.5*(v(vinp,DVSS) - v(vinn,DVSS)) }
+So o pad on DVSS swon2
+Cvp vinp DVSS 0.2p
+Cvn vinn DVSS 0.2p
+Cvr vref DVSS 0.2p
+Sdi iref ig on DVSS swon
+Sdo ig DVSS on DVSS swoff
+XNI iref ig DVSS DVSS nfet_06v0 W=10u L=4u nf=1
+.model swon sw vt=0.5 vh=0.1 ron=1k roff=1e12
+.model swon2 sw vt=0.5 vh=0.1 ron=0.1 roff=1e9
+.model swoff sw vt=0.5 vh=-0.1 ron=1e12 roff=1k
+.ends d2s_beh

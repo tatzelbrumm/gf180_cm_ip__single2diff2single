@@ -1,0 +1,18 @@
+* oa_core_pd operating point, typical
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_typical
+.include ../../netlist/source/oa_core_pd.spice
+Vdd vdd 0 3.3
+Ven en 0 3.3
+Venb en_b 0 0
+Vout iout 0 1.0
+X1 vdd 0 iout en en_b oa_core_pd
+.control
+op
+print -i(vout) v(x1.vnc) v(x1.vres) v(x1.vbr) v(x1.vpg) v(x1.vpc) v(x1.ks) v(x1.d10)
+dc vdd 2.0 5.5 0.5
+print -i(vout)
+.endc
+.end
