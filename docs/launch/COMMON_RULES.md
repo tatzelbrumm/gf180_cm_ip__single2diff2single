@@ -43,8 +43,11 @@ read only: `https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`
   PAPST")** of the slot layout in `https://github.com/tatzelbrumm/gf180_cm_slot16` (`final/gds/slot_16.gds`, commit
   `0033b25`, read only). Its box in `slot_16` coordinates is (232.0, 187.7) to (687.25, 225.05) um: 455.25 x 37.35 um,
   about 17000 um2. The art is Metal5 only, with `PMNDMY` (152/5) over the box and two `NDMY` (111/5) tiles, x 232.0 to
-  492.275 um and 512.325 to 687.25 um, that keep the harness fill out. Metal5 inside that box belongs to the art
-  (a hard limit). Both art cells stay in `slot_16` unchanged and at their positions; the other one,
+  492.275 um and 512.325 to 687.25 um, that keep the harness fill out. Metal5 inside that box belongs to the art,
+  and **Metal4 inside that box is a shield** between the art and the circuits below (owner, 2026-12-01): a Metal4
+  structure over the circuits, tied to the ground of those circuits, drawn by the integration session `l2-slot`
+  within the Metal4 width and density rules (slotted if a solid plane violates them). Both are hard limits: the
+  circuits under the art use Metal1 to Metal3, preferably Metal1 and Metal2. Both art cells stay in `slot_16` unchanged and at their positions; the other one,
   `aloisius_art` at (70.0, 103.2) to (207.3, 310.0) um, occupies COMP and Metal1 to Metal5: nothing goes there.
 - **Glue and test logic** come from the macro library `macros/glue/` of the session `l1-logic-macros`, built from
   the harness's own switch and level-shifter cells. Do not design logic cells. Which options and test modes ship
@@ -86,7 +89,7 @@ read only: `https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`
   low-level layout sessions (primitives, macros) stay on low interconnect layers, Metal1 and Metal2, and leave the
   upper metals to integration, supply and the harness. Depart from it where a cell cannot reasonably be done
   otherwise, and say so with the reason in your summary. Hard limits are only the physical ones: Metal3 to Metal5
-  are the supply rails in the pads, and Metal5 under the `papst_text` art belongs to the art.
+  are the supply rails in the pads; under the `papst_text` art, Metal5 is the art and Metal4 its shield.
 - **Tools:** KLayout is primary (layout by Python, DRC, layout-versus-schematic and extraction for cells of plain
   devices); Magic and netgen are secondary (cross-checks; any cell that contains the pad library's
   silicide-blocked transistors or diodes, where the KLayout comparison is known to fail; the harness flow). The

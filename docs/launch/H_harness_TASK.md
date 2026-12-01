@@ -17,7 +17,7 @@ exactly which files the harness looks for and where); the harness fork
 1. `final/gds/slot_16.gds`, top cell `slot_16`, the slot wrapper's size and its 63 pins, containing the slot
    circuits. Start from the hand-off repository's `final/gds/slot_16.gds`: its two art cells (`aloisius_art`,
    `papst_text`) stay unchanged at their positions, and the references and replica bias sit under `papst_text` on low
-   metals (common rules, section 2, "Slot layout under the art").
+   metals, below the Metal4 shield of the session `l2-slot` (common rules, section 2, "Slot layout under the art").
 2. `pads/<pad>/<pad>.gds.gz`, `.lef`, `.spice` for `gf180_cm_io__asig_in` and `gf180_cm_io__asig_out`, and `pads/pads.txt`.
 3. A test build in a scratch clone of the harness fork with these files: the quick steps (configuration,
    pad frame, wrappers, project GDS, the pad-frame checks), not the hours-long full-chip DRC unless the

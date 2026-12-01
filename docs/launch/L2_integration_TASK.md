@@ -14,8 +14,10 @@ generators (`scripts/primitives/`, `docs/migration/l1-*/PRIMITIVES.md`), for the
 187.7) to (687.25, 225.05) um in `slot_16`, on low metals (common rules, section 2, "Slot layout under the art"; a
 guideline, report any departure).
 Floorplan inside that strip; check with the art cells merged in (start from `final/gds/slot_16.gds` of
-`https://github.com/tatzelbrumm/gf180_cm_slot16`) that DRC stays clean and that nothing of yours lies on Metal5 in the
-box. Logic and bus switches may sit elsewhere in the slot, never inside `aloisius_art`.
+`https://github.com/tatzelbrumm/gf180_cm_slot16`) that DRC stays clean and that nothing of the circuits lies on Metal4 or
+Metal5 in the box. **You draw the Metal4 shield** over the circuits in the box (common rules, section 2): tied to
+the ground of the circuits below (state which slot ground and why), within the Metal4 width and density rules,
+slotted if needed, with no via up to the art's Metal5 (the art stays floating). Logic and bus switches may sit elsewhere in the slot, never inside `aloisius_art`.
 
 **Method:**
 
