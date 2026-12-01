@@ -11,6 +11,7 @@ layout/<cell>.json (outline, pins), verification/drc/, verification/lvs/, render
 verification/RESULTS.md (the table cited in docs/migration/l1-pmos-arrays/).
 """
 import datetime
+import functools
 import json
 import os
 import shutil
@@ -34,6 +35,35 @@ PRIMITIVES = {
                          ("u1_x", "u1_y")),
     # slot, under papst_text: Oguey-Aebischer PMOS mirror P0 / P2 / P8 and the three distribution legs PO0..PO2
     "pmos_oa_mirror": (pmos_slot.oa_mirror, dict(rows=3, cell_name="pmos_oa_mirror"), ("c2", "c8")),
+    # slot: the cascodes of that mirror, gate vpc (P0C diode), one row
+    "pmos_oa_cascodes": (pmos_slot.oa_cascodes, dict(cell_name="pmos_oa_cascodes"), ("d0", "vnc")),
+    # input pad (g2-input-pad DEVICES.md v1): loads LP, LN and the CMFB diode D, W 24 L 4 as 4 fingers of 6 um,
+    # gate vcmfb, 2 x 3 slots, D in the middle pair, LP / LN on the diagonals
+    "pmos_s2d_loads": (functools.partial(pmos_slot.mirror_array, [("D", "dd", 4), ("LP", "lp", 4), ("LN", "ln", 4)]),
+                       dict(rows=2, w=6.0, l=4.0, gate="vcmfb", cell_name="pmos_s2d_loads"), ("lp", "vcmfb")),
+    # input pad: cascodes LPC, DC, LNC, W 10 L 2, gate vbpc (DC drain = vcmfb, the loads' gate)
+    "pmos_s2d_load_cascodes": (functools.partial(pmos_slot.device_row, [
+        ("LPC", 10.0, 1, "lp", "voutp"), ("DC", 10.0, 1, "dd", "vcmfb"), ("LNC", 10.0, 1, "ln", "voutn")]),
+        dict(gate="vbpc", l=2.0, cell_name="pmos_s2d_load_cascodes"), ("voutp", "vbpc")),
+    # output pad (g2-output-pad DEVICES.md): loads PL, PR, W 24 L 4 as 4 fingers of 6 um, gate l2, cross-coupled quad
+    "pmos_d2s_loads": (functools.partial(pmos_slot.mirror_array, [("PL", "pl", 4), ("PR", "pr", 4)]),
+                       dict(rows=2, w=6.0, l=4.0, gate="l2", cell_name="pmos_d2s_loads"), ("pl", "l2")),
+    # output pad: cascodes PCL (drain l2, low-voltage cascode diode of the loads), PCR (drain a), W 30 L 3, 2 x 15 um
+    "pmos_d2s_load_cascodes": (functools.partial(pmos_slot.device_row, [
+        ("PCL", 15.0, 2, "pl", "l2"), ("PCR", 15.0, 2, "pr", "a")]),
+        dict(gate="vbpc", l=3.0, cell_name="pmos_d2s_load_cascodes"), ("l2", "a")),
+    # bias trees of the pads: BP (diode), PBN, PBNC on vbp, drawn as tails (match group T of the pad tables:
+    # same 5 um horizontal fingers and orientation as the unit tails); PBNC W 8 = 4 fingers of 2 um
+    "pmos_s2d_bias_tails": (functools.partial(pmos_slot.tail_row, [("BP", 5.0, "vbp"), ("PBN", 5.0, "vbn"),
+                                                                   ("PBNC", 2.0, "vbnc")]),
+                            dict(l=4.0, nf=4, cell_name="pmos_s2d_bias_tails"), ("vbn", "vbnc")),
+    "pmos_d2s_bias_tails": (functools.partial(pmos_slot.tail_row, [("BP", 5.0, "vbp"), ("PBN", 5.0, "vbn"),
+                                                                   ("PBNC", 2.0, "vbnc")]),
+                            dict(l=6.0, nf=4, cell_name="pmos_d2s_bias_tails"), ("vbn", "vbnc")),
+    # slot, replica bias (g2-slot pad_ref_rb.spice, provisional): BP, PBNC (W 8) and the replica tails TR, BT (W 20)
+    "pmos_rb_tails": (functools.partial(pmos_slot.tail_row, [("BP", 2.0, "vbp"), ("TR", 5.0, "ts"), ("BT", 5.0, "bt"),
+                                                             ("PBNC", 2.0, "vbnc")]),
+                      dict(l=4.0, nf=4, cell_name="pmos_rb_tails"), ("ts", "vbnc")),
 }
 
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"

@@ -170,3 +170,80 @@ combining: P0, its dummy, P2, P8, PO0..PO2, the end dummies); negative test: lab
 swap of two identical legs (`co1`, `co2`) would still match, correctly, since PO1 and PO2 are interchangeable.
 
 **Not in it:** the cascodes P0C, P2C, P8C, POC0..2 (next primitive), the BG legs PB / PBC, the series switches PS.
+
+## 3. `pmos_oa_cascodes`: the cascodes of the OA mirror (slot, under `papst_text`)
+
+Generator `scripts/primitives/pmos_slot.py` (`device_row`: separate devices sharing only the gate net and the
+n-well; `oa_cascodes` = the set below). Sizes from `g2-slot` DEVICES.md v1: cascode unit W 1 um, L 1 um, gate `vpc`,
+bulk `vdd`, the same current density in all.
+
+| Device | Fingers x width | Source | Drain |
+| --- | --- | --- | --- |
+| POC0, POC1, POC2 | 5 x 4 um | `co0`, `co1`, `co2` | `d0`, `d1`, `d2` |
+| P8C | 2 x 4 um | `c8` | `vnc` |
+| P0C (diode) | 1 x 1 um | `vpg` | `vpc` (= gate) |
+| P2C | 1 x 2 um | `c2` | `vbr` |
+
+![pmos_oa_cascodes](../../../macros/l1_pmos_primitives/render/img/pmos_oa_cascodes.png)
+
+**Outline:** x -1.82 to 38.86, y -2.56 to 7.24: **40.68 x 9.80 um** (399 um2). Metal1 / Metal2 only. One row, COMP
+tops aligned, gate straps on top joined by one Metal1 strap (`vpc`), one n-well with a closed n+ ring (`vdd`).
+Order left to right: POC0, POC1, P8C, P0C, P2C, POC2.
+
+**Pins** (Metal2 lines to the edges; x): top edge y 6.54: `vpc` 0.74, `d0` 4.74, `d1` 13.90, `vnc` 20.02, `vbr`
+27.70, `d2` 33.82; bottom edge y -1.86: `co0` 3.22, `co1` 12.38, `c8` 18.50, `vpg` 23.10, `c2` 26.18, `co2` 32.30.
+`vdd`: the ring (Metal1). The source pins face the mirror's drain nets (`pmos_oa_mirror` has them on its top edge
+at its right end); the integration routes between the two.
+
+**Checks** (`pmos_build.py pmos_oa_cascodes`): KLayout DRC 0 violations; KLayout LVS match (6 devices); negative
+test `d0` / `vnc` swapped fails. No dummies (the table asks for equal current density, not for matched cascodes).
+
+## 4. Pad loads and their cascodes (same generators as sections 2 and 3)
+
+| Cell | Devices (from the pad tables) | Layout | Outline x1, y1, x2, y2 | Size um |
+| --- | --- | --- | --- | --- |
+| `pmos_s2d_loads` | input pad LP, LN (loads), D (CMFB diode, a replica of a load): `pfet_06v0` W 24 L 4, gate `vcmfb`, source = bulk `vdd`, drains `lp`, `ln`, `dd` | `mirror_array`, 4 fingers of 6 um each, 2 rows x 3 slots: `LN D LP` over `LP D LN` (D in the middle pair, LP / LN on the diagonals, common centroid), end dummies | -2.70, -1.42, 40.62, 22.44 | 43.32 x 23.86 |
+| `pmos_s2d_load_cascodes` | LPC, DC, LNC: W 10 L 2, 1 finger, gate `vbpc`; sources `lp`, `dd`, `ln`; drains `voutp`, `vcmfb`, `voutn` | `device_row` | -1.82, -2.56, 12.86, 13.24 | 14.68 x 15.80 |
+| `pmos_d2s_loads` | output pad PL, PR: W 24 L 4, gate `l2`, drains `pl`, `pr` | `mirror_array`, 4 fingers of 6 um, 2 x 2 slots, cross-coupled (`PR PL` over `PL PR`) | -2.70, -1.42, 30.88, 21.20 | 33.58 x 22.62 |
+| `pmos_d2s_load_cascodes` | PCL (drain `l2`), PCR (drain `a`): W 30 L 3, 2 fingers of 15 um, gate `vbpc`, sources `pl`, `pr` | `device_row` | -1.82, -2.56, 17.82, 18.24 | 19.64 x 20.80 |
+
+Pins (all Metal2 on the top / bottom edge, `vdd` on the ring; exact coordinates in `layout/<cell>.json`): mirrors
+have the gate net at the top left (x -1.00) and the drain nets at the top right; device rows have the gate net and
+the drains on the top edge, the sources on the bottom edge, each over its own device.
+
+Differences from the tables (layout decides): the input pad's loads are drawn as 4 fingers of 6 um (table: 2 of
+12 um), so that both pads use the same load fingers; same W and L.
+
+Checks (`pmos_build.py`, results in `verification/RESULTS.md`): all four DRC 0 violations and LVS match. Negative
+tests: `lp` / `vcmfb`, `voutp` / `vbpc`, `pl` / `l2`, `l2` / `a` swapped, each fails. (A swap of `lp` and `dd`
+still matches, correctly: LP and D are the same device on the same gate.)
+
+![pmos_s2d_loads](../../../macros/l1_pmos_primitives/render/img/pmos_s2d_loads.png)
+
+## 5. Tail rows: the pads' bias trees and the slot's replica tails (`pmos_slot.py`, `tail_row`)
+
+A row of PMOS current sources drawn **exactly like the tails of the unit array**: horizontal gates, 4 fingers
+stacked in y, continuous poly gate bars (`vbp`) across the row, source strips as Metal1 buses to the n+ ring
+(`vdd` = bulk), a 1 um dummy at each end at the regular 1.94 um distance, every drain on a Metal2 line in the gap to
+its right, down to the bottom edge. So `BP` and `PBN` match the 12 unit tails in finger width, length,
+orientation and current direction (match group T of the pad tables). A device's positions and a diode's drain
+are joined to the gate line by Metal2 below the ring.
+
+| Cell | Positions (finger width, drain) | L | Outline x1, y1, x2, y2 | Size um |
+| --- | --- | --- | --- | --- |
+| `pmos_s2d_bias_tails` | BP (5, `vbp`, diode), PBN (5, `vbn`), PBNC (2, `vbnc`) | 4 | -4.95, -1.89, 20.83, 21.38 | 25.78 x 23.27 |
+| `pmos_d2s_bias_tails` | the same | 6 | -4.95, -1.89, 20.83, 29.38 | 25.78 x 31.27 |
+| `pmos_rb_tails` (slot, provisional sizes of `pad_ref_rb.spice`) | BP (2, `vbp`, diode), TR (5, `ts`), BT (5, `bt`), PBNC (2, `vbnc`) | 4 | -4.95, -1.89, 24.77, 21.38 | 29.72 x 23.27 |
+
+W = 4 x finger width: BP, PBN, TR, BT 20 um; PBNC (and the slot's BP) 8 um. Pins: `vbp` on the top edge at the left
+end (x -3.35), drains on the bottom edge (y -0.40) at x 12.91 (`vbn` / `ts`: 9.91), 16.85 (`vbnc` / `bt`), 20.79
+(`vbnc` of `pmos_rb_tails`); `vdd` on the ring. `pmos_rb_tails` is 23.27 um high: fits the slot strip.
+
+Differences from the tables: the slot's BP and PBNC are W 8 as 4 fingers of 2 um, TR / BT as 4 fingers of 5 um (as
+the pad tails), L 4 um as in `pad_ref_rb.spice` (DEVICES.md v1 says "L 6 um row"; the replica copies the input pad,
+whose tails are L 4). Not drawn: `BPC` (W 1 to 2, L 4 to 6, diode on its own gate `vbpc`), the dummies `MDPBN`,
+`MDT0/1` of the slot netlist (the end dummies of the row take their place).
+
+Checks: all three DRC 0 violations, LVS match; negative tests `vbn` / `vbnc` and `ts` / `vbnc` swapped fail.
+
+![pmos_rb_tails](../../../macros/l1_pmos_primitives/render/img/pmos_rb_tails.png)
