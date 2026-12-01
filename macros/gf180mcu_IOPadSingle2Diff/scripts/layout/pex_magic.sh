@@ -49,6 +49,24 @@ ports = m.group(1).replace("\n+", " ").split()
 deck = "DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b".split()
 missing = [p for p in deck if p not in ports]
 body = re.sub(rf"^\.subckt\s+{top}\b", f".subckt {top}_pex", src, count=1, flags=re.M)
+# nodes that only capacitors touch (floating metal, e.g. the pad's three Metal2 label pieces at the core edge)
+# make the DC operating point singular: give each a 1 TOhm path to ground (no effect on AC / transient)
+import collections
+flat = src.replace("\n+", " ")
+capn, devn = collections.Counter(), collections.Counter()
+for l in flat.splitlines():
+    if not l or l[0] not in "XDRCM":
+        continue
+    t = l.split()
+    if l[0] == "C":
+        capn[t[1]] += 1; capn[t[2]] += 1
+    else:
+        for n in [x for x in t[1:] if "=" not in x][:-1]:
+            devn[n] += 1
+floating = [n for n in capn if devn[n] == 0 and n not in ports]
+if floating:
+    extra = "".join(f"Rfloat{k} {n} 0 1e12\n" for k, n in enumerate(floating))
+    body = re.sub(r"^\.ends", extra + ".ends", body, count=1, flags=re.M)
 ncap = len(re.findall(r"^C\d+", src, re.M))
 with open(f"{top}_pex.spice", "w") as f:
     f.write(f"* {top}: Magic extraction with parasitic C (pex_magic.sh), wrapped to the deck's pin order\n")
@@ -57,5 +75,6 @@ with open(f"{top}_pex.spice", "w") as f:
     conn = [p if p in deck else f"nc_{p}" for p in ports]
     f.write(f"Xpex {' '.join(conn)} {top}_pex\n.ends {top}\n\n")
     f.write(body)
-print(f"PEX {top}: {ncap} capacitors; ports {len(ports)}; deck pins missing in the layout: {missing}")
+print(f"PEX {top}: {ncap} capacitors; ports {len(ports)}; deck pins missing in the layout: {missing}; "
+      f"floating nodes tied by 1 TOhm: {floating}")
 PY
