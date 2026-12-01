@@ -1,0 +1,124 @@
+
+Circuit 1 cell ppolyf_u_1k_6p0 and Circuit 2 cell ppolyf_u_1k_6p0 are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Class g1_pmos_pair_res_bad_gate (0):  Merged 3 parallel devices.
+Class g1_pmos_pair_res_bad_gate (0):  Merged 3 series devices.
+Class g1_pmos_pair_res_bad_gate (1):  Merged 2 parallel devices.
+Class g1_pmos_pair_res_bad_gate (1):  Merged 3 series devices.
+Subcircuit summary:
+Circuit 1: g1_pmos_pair_res_bad_gate       |Circuit 2: g1_pmos_pair_res_bad_gate       
+-------------------------------------------|-------------------------------------------
+ppolyf_u_1k_6p0 (4->1)                     |ppolyf_u_1k_6p0 (4->1)                     
+pfet_06v0 (8->5)                           |pfet_06v0 (6->4) **Mismatch**              
+Number of devices: 6 **Mismatch**          |Number of devices: 5 **Mismatch**          
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: g1_pmos_pair_res_bad_gate       |Circuit 2: g1_pmos_pair_res_bad_gate       
+
+---------------------------------------------------------------------------------------
+Net: G1                                    |Net: G1                                    
+  pfet_06v0/2 = 1                          |  pfet_06v0/2 = 1                          
+                                           |                                           
+Net: S1                                    |Net: G2                                    
+  ppolyf_u_1k_6p0/(1|2) = 1                |  pfet_06v0/2 = 1                          
+  pfet_06v0/(1|3) = 3                      |                                           
+                                           |                                           
+Net: SUB                                   |Net: SUB                                   
+  ppolyf_u_1k_6p0/3 = 1                    |  ppolyf_u_1k_6p0/3 = 1                    
+                                           |                                           
+Net: B                                     |Net: B                                     
+  pfet_06v0/4 = 5                          |  pfet_06v0/4 = 4                          
+  pfet_06v0/(1|3) = 1                      |  pfet_06v0/(1|3) = 1                      
+  pfet_06v0/2 = 2                          |  pfet_06v0/2 = 2                          
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: D1                                    |Net: S1                                    
+  pfet_06v0/(1|3) = 3                      |  pfet_06v0/(1|3) = 2                      
+                                           |  ppolyf_u_1k_6p0/(1|2) = 1                
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: S2                                    |Net: S2                                    
+  ppolyf_u_1k_6p0/(1|2) = 1                |  ppolyf_u_1k_6p0/(1|2) = 1                
+  pfet_06v0/(1|3) = 1                      |  pfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: D2                                    |Net: D2                                    
+  pfet_06v0/(1|3) = 2                      |  pfet_06v0/(1|3) = 2                      
+                                           |                                           
+Net: G2                                    |Net: D1                                    
+  pfet_06v0/2 = 2                          |  pfet_06v0/(1|3) = 2                      
+---------------------------------------------------------------------------------------
+DEVICE mismatches: Class fragments follow (with node fanout counts):
+Circuit 1: g1_pmos_pair_res_bad_gate       |Circuit 2: g1_pmos_pair_res_bad_gate       
+
+---------------------------------------------------------------------------------------
+Instance: pfet_06v0:2                      |Instance: pfet_06v0:M2                     
+  (1,3) = (4,3)                            |  (1,3) = (2,2)                            
+  2 = 2                                    |  2 = 1                                    
+  4 = 8                                    |  4 = 7                                    
+                                           |                                           
+Instance: pfet_06v0:3                      |Instance: pfet_06v0:MD2                    
+  (1,3) = (2,2)                            |  (1,3) = (2,2)                            
+  2 = 2                                    |  2 = 7                                    
+  4 = 8                                    |  4 = 7                                    
+                                           |                                           
+Instance: pfet_06v0:6                      |(no matching instance)                     
+  (1,3) = (8,4)                            |                                           
+  2 = 8                                    |                                           
+  4 = 8                                    |                                           
+                                           |                                           
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Instance: ppolyf_u_1k_6p0:0                |Instance: ppolyf_u_1k_6p0:RS1              
+  (1,2) = (4,2)                            |  (1,2) = (3,2)                            
+  3 = 1                                    |  3 = 1                                    
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+
+Subcircuit pins:
+Circuit 1: g1_pmos_pair_res_bad_gate       |Circuit 2: g1_pmos_pair_res_bad_gate       
+-------------------------------------------|-------------------------------------------
+S1                                         |G1 **Mismatch**                            
+SUB                                        |G2 **Mismatch**                            
+G1                                         |SUB **Mismatch**                           
+B                                          |B                                          
+D1                                         |S1 **Mismatch**                            
+D2                                         |S2 **Mismatch**                            
+S2                                         |D2 **Mismatch**                            
+G2                                         |D1 **Mismatch**                            
+---------------------------------------------------------------------------------------
+Cell pin lists for g1_pmos_pair_res_bad_gate and g1_pmos_pair_res_bad_gate altered to match.
+
+Final result: Netlists do not match.
+Port matching may fail to disambiguate symmetries.
