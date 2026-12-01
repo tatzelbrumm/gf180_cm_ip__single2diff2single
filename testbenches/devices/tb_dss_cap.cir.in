@@ -1,0 +1,13 @@
+* g1-devices item 3: capacitance at the drain node of the transistor block, device off (gate and source at 0)
+* the placeholders between at-signs are filled in by run_dss.py
+@HEADER@
+vd d 0 dc @SGN@@VDC@ ac 1
+vg g 0 0
+@DEVICES@
+.control
+set filetype=ascii
+ac lin 1 10meg 10meg
+let c = abs(imag(-i(vd)))/(2*pi*10meg)
+wrdata @OUT@ c
+.endc
+.end

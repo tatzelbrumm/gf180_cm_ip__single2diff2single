@@ -1,0 +1,12 @@
+* g1-devices item 3: output-pad transistor block, DC sweep (source and bulk at 0, mirror-image bias for the PMOS)
+* the placeholders between at-signs are filled in by run_dss.py
+@HEADER@
+vd d 0 0
+vg g 0 0
+@DEVICES@
+.control
+set filetype=ascii
+dc vd @SGN@@VD0@ @SGN@@VDMAX@ @SGN@0.05 vg @SGN@@VG0@ @SGN@@VG1@ @SGN@@VGSTEP@
+wrdata @OUT@ i(vd)
+.endc
+.end
