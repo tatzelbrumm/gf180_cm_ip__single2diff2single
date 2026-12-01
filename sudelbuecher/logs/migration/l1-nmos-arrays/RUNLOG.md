@@ -86,3 +86,22 @@ ahead when it chooses the orientation.
 
 Coordinator told (message): the primitives are ready for acceptance. Open question to them: should the geometry be
 moved onto `gf180prim.mos`?
+
+## 2026-12-01, about 18:00 to 18:40
+
+**Input pad** (`claude/g2-input-pad`, `docs/migration/g2-input-pad/DEVICES.md`):
+- `nsink_s2d_pad`: group S, 17 fingers 6/6 um, SX 5, SY 5, SXC 3, SYC 3, BN 1. All counts are odd, so no
+  symmetric pattern centres them. Added `cc_grid`, an annealing search on a 3 x 6 grid that minimises the
+  centroid error (SX and SY weighted 10) and then the number of diffusion breaks.
+- `ncasc_s2d_pad`, `nmirror_tree_s2d_pad`, `nsw_s2d_pad`.
+
+**Output pad tree.** `nmirror_tree_pad` went from 86.5 to 72.6 um wide: NBPC is now in its own short row.
+
+**End dummies.** They had inherited the row's outer terminal, so in the input sinks they sat on `x` and `y`: D = S on
+a high-impedance fold node, about 90 fF from a 6 x 6 um gate. `finger_row` now turns the outer finger so that `vss`
+or `vdd` faces outward, even at the cost of a diffusion break. The fold cascodes have neither, so their end dummies
+are separate off strips (D = S = G = `vss`). Left as they are, on bias nodes: `oa_npair_slot` on `vres`,
+`oa_triode_slot` on `vbr`.
+
+**Result:** fifteen primitives, all pass the PDK KLayout DRC, the PDK KLayout LVS, Magic DRC and netgen (design
+branch ef34a7d; `outputs/summary_pdk_decks.txt`). Coordinator told.
