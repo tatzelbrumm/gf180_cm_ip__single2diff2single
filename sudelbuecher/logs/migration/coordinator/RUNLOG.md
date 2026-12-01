@@ -39,3 +39,8 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - 17:20: accepted by rerun and merged: `g1-devices` @ `770d714` (16 CSVs reproduced byte for byte; `d2ea8d3`) and
   `g1-pad-devices` @ `260830a` items 1 to 4 (netgen matches, negative test caught, DRC PL.8 + DCF.1a only, room map
   frame offset (-0.16, 62.00) documented; `121f434`). `migration` at `48f64ea`. Told pad, slot and primitive sessions.
+- 17:35: accepted and merged `g1-klayout-flow` 42e4e76, `l1-pmos-arrays` 15d88f3, `l1-passives` 9bb475d (baf432f).
+- 17:40: area risk: unit arrays 117 to 133 um tall, pad zones at most 54.75 um tall. Decided tails L 4 um for the
+  shared unit cell (COMMON_RULES, 36de556); asked for compact/split outlines, a moved resistor-and-diode block
+  variant (g1-pad-devices), the input pad's next cuts. Told l1 array sessions once about the two separate
+  generator cores (task asks for one shared): no rewrite now, common conventions instead.
