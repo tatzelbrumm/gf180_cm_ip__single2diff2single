@@ -1,0 +1,12 @@
+** sch_path: /home/user/gf180_cm_ip__single2diff2single/macros/glue/level_shift_5v/schematic/xschem/level_shift_5v.sch
+.subckt level_shift_5v in_n in_p out vdd vss
+*.PININFO in_n:I in_p:I out:O
+M8 net1 in_p vss vss nfet_05v0 L=0.6u W=4.0u nf=1 m=2
+M10 net1 S1_N vdd vdd pfet_05v0 L=0.5u W=1.0u nf=1 m=2
+M2 out S2_N vdd vdd pfet_05v0 L=0.5u W=2.0u nf=1 m=4
+M9 S1_N net1 vdd vdd pfet_05v0 L=0.5u W=1.0u nf=1 m=2
+M4 S2_N S1_N vdd vdd pfet_05v0 L=0.5u W=2.0u nf=1 m=2
+M1 S1_N in_n vss vss nfet_05v0 L=0.6u W=4.0u nf=1 m=2
+M3 S2_N S1_N vss vss nfet_05v0 L=0.6u W=1.0u nf=1 m=2
+M5 out S2_N vss vss nfet_05v0 L=0.6u W=1.0u nf=1 m=4
+.ends

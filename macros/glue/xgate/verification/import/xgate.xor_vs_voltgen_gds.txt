@@ -1,0 +1,2 @@
+xgate: bbox 6.665 x 4.900 um, layers compared 15, layers differing 0
+texts: A 12, B 12, only A 0, only B 0
