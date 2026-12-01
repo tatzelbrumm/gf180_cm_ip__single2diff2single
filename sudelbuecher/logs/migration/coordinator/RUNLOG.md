@@ -155,3 +155,9 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   s16_core under the art (claude/l2-slot cb12b00: 16 cells, 10473 um2 = 61.6 %, KLayout DRC 0, LVS match against
   g2-slot v4, wiring on Metal3 because the primitives fill M1/M2, Metal4 shield on vss_5v0; bandgap group below the
   box near x 540..690). Interrupted again for the quota; acceptance of cb12b00 after 03:00 UTC.
+- 23:50: owner wants the wide-pad harness build visible like runs 1-5 (full Magic and KLayout results with fill).
+  Asked h-harness for RUN 6 on the fork: custom_padframe_run6_tree, chipalooza_artifacts_run6, run folder on
+  chipalooza_logs, modelled on run 5 (b648d13 / 7745447); base slot16-wide-gutted-pads; all run 5 steps plus lvs-top
+  and drc-final. If its push is refused it delivers bundles on claude/h-harness-run6 and I push.
+  Owner's local fork clone: run 5 tree was checked out in his main directory; advised to switch it back to
+  custom_padframe and give run 5 its own worktree. His local artifacts_run5 worktree commit 8867432 is not on the fork.
