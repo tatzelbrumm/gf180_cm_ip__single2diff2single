@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 13:52; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 13:56; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -7936,7 +7936,7 @@ With a deadline days away, my opinion on models shifts in one respect: I would s
 
 **Assistant:**
 
-*[Record the two new answers in the plan file, add the journal entry, update the chat log, push both branches (in the cloud container).]*
+*[Record the two new answers in the plan file, add the journal entry, update the chat log, push both branches (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -7986,6 +7986,488 @@ open(p,'w').write(s.replace(a,e+a))
 EOF
 python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1
 cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 29, chat log brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7
+```
+
+</details>
+
+Both answers are recorded as section 7.1 of `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` on the branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single`; journal and chat log are current.
+
+- **Headroom and voltage/ESD stability first.** Every concept schematic will be judged first on three things: headroom at 3.0 V, the voltage each device sees at 5.5 V, and what the pad pin does to the circuit when it is driven outside the rails or the ring is unpowered. The integration stage reports these per block before anything else.
+- **High-ohmic poly resistor allowed.** The amplifier's unit cell keeps its IHP form. One caveat: only the 1 kΩ/sq variant is named for this shuttle in your process notes, while the October schematics use the 3 kΩ/sq variant in places. The agents will use 1 kΩ/sq unless the harness owner confirms the others.
+
+Three things are still open before I start any design session:
+
+1. **The review date.** "4 November 2026" was four weeks ago by this session's clock.
+2. **Your choice on models** (my proposal: Opus 5.5 at high effort for coordinating and most sessions, Fable 5.2 at high for the four concept and integration sessions, Sonnet 5.5 at medium for harness build and documentation).
+3. **The go.**
+
+## Turn 27 — 2026-12-01 13:52
+
+**User:**
+
+I need a layout on 4 December 2026. With the design flow established for IHP, this is possible.
+
+**Assistant:**
+
+*[Update the chat log; check that the report branch contains main; list the IHP source netlists and test decks the agents will start from (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; cd $N && git fetch -q origin sudel_buecher && git merge -q --ff-only origin/sudel_buecher; ( cd sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1 )
+cd /home/user/gf180_cm_ip__single2diff2single; git fetch -q origin main; git merge-base --is-ancestor origin/main HEAD && echo "main is contained in pad_esd_exploration" || { echo "main NOT contained; merge-base:"; git merge-base origin/main HEAD | cut -c1-7; git log --oneline HEAD..origin/main | head -5; }
+ls macros | tr '\n' ' '; echo; ls docs | tr '\n' ' '; echo; ls docs/launch 2>/dev/null; ls /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single/.git >/dev/null && cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && git ls-tree -r --name-only origin/claude/c4-replica-bias | grep -E '^macros/(sg13cmos5l_IOPad(Single2Diff|Diff2Single)|pad_ref_rb|bias_dist_pd|bg_core_pd|en_ctrl_3v3|slot_7|vcm_rb|vref_s2d_rb|bias_tree(_noab)?_pd)/(netlist/source|verification/cace)/[^/]*$' | head -70
+```
+
+</details>
+
+**User (sent at 13:53 while the assistant was working):**
+
+Let me take a look at your long form reports, IF I find them in the repositories and branches. Where, again, should I look for them?
+
+All on GitHub in `tatzelbrumm/gf180_cm_ip__single2diff2single`, two branches:
+
+**Branch `pad_esd_exploration`** (reports and designs):
+
+| File | What it is |
+| --- | --- |
+| [`docs/MIGRATION_ASSESSMENT_AND_PLAN.md`](https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single/blob/pad_esd_exploration/docs/MIGRATION_ASSESSMENT_AND_PLAN.md) | The migration assessment and plan. With little time, read sections 1, 6 and 7 |
+| [`docs/PAD_STRUCTURES.md`](https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single/blob/pad_esd_exploration/docs/PAD_STRUCTURES.md) | The pad and ESD report; section 16 covers the gutted pads, the PCells and the rail map |
+| [`scripts/pad_gut/README.md`](https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single/blob/pad_esd_exploration/scripts/pad_gut/README.md) | What was gutted from the placeholder pads and how it was checked |
+| [`scripts/pcells/README.md`](https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single/blob/pad_esd_exploration/scripts/pcells/README.md) | The PCell library, its checks, and the comparison with slot 15 |
+| [`docs/PROPOSALS_FOR_CLAUDE_CLOUD_CONFIG.md`](https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single/blob/pad_esd_exploration/docs/PROPOSALS_FOR_CLAUDE_CLOUD_CONFIG.md) | Proposals for the cloud configuration, including the writing rule (P9) |
+
+**Branch `sudel_buecher`** (notes and logs):
+
+| File | What it is |
+| --- | --- |
+| [`sudelbuecher/logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md`](https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single/blob/sudel_buecher/sudelbuecher/logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md) | Work journal, entries 1 to 29 |
+| [`sudelbuecher/chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md`](https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single/blob/sudel_buecher/sudelbuecher/chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md) | Chat log of this session |
+| `sudelbuecher/logs/pad_esd_exploration/2026-11-26_fable_subagent_report_5_*.md`, `_6_*.md`, `_7_*.md` in [that folder](https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single/tree/sudel_buecher/sudelbuecher/logs/pad_esd_exploration) | The three survey reports the plan rests on: GF180 port state, slot 7 repository, IHP design |
+
+I built these links from the repository, branch and path; I have not opened them in a browser.
+
+Meanwhile I am preparing the briefs for the first six working sessions and a compressed schedule for 4 December, so that your go starts them at once.
+
+*[Write the common rules and six task files for the first working sessions, add the compressed schedule to the plan, commit and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; cd /home/user/gf180_cm_ip__single2diff2single; mkdir -p docs/launch
+cat > docs/launch/COMMON_RULES.md <<'EOF'
+# Rules common to all working sessions of the gf180mcuD migration
+
+Read this file completely, then your own task file in this folder, then `CLAUDE.md` in the repository root. Where
+they disagree, this file and your task file win over older documents in the repository.
+
+## The project in five sentences
+
+`tatzelbrumm/gf180_cm_ip__single2diff2single` ports an analog design from IHP sg13cmos5l to GlobalFoundries
+gf180mcuD: a single-ended-to-differential input pad (gain 2) and a differential-to-single-ended output pad (gain
+1/2), built into custom I/O pad cells, with reference and replica bias circuits in the project slot (slot 16 of the
+Chipalooza #3 chip). The IHP original is finished and taped out; its sources are public:
+`https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single` (final design on branch
+`claude/c4-replica-bias`) and `https://github.com/tatzelbrumm/sg13cmos5l_cm_slot7` (delivered slot). Clone both
+anonymously, read only. The plan, the owner's decisions and the pad constraints are in
+`docs/MIGRATION_ASSESSMENT_AND_PLAN.md` (sections 4, 6, 7, 8) and `docs/PAD_STRUCTURES.md` (section 16).
+**A layout is due on 4 December 2026**, so results that are usable today beat results that are perfect on the 5th.
+
+## Decisions that bind every session (owner, 2026-12-01)
+
+- **Devices:** the pad circuits use the 6 V transistors `nfet_06v0`, `pfet_06v0` (and the pad's own
+  `nfet_06v0_dss`, `pfet_06v0_dss`). References, replica bias and anything that must match the pads use the same
+  devices. Logic that talks to the harness is at 3.3 V levels.
+- **Supply:** the pad ring (`DVDD` / `DVSS` in the pad library) is nominally 5 V and may in practice be run at
+  3.3 V. Design range 3.0 to 5.5 V. State every voltage range per supply (3.3 V and 5.0 V).
+- **First criteria, in this order:** (1) headroom at 3.0 V, (2) the voltage every device sees at 5.5 V
+  (gate-source, gate-drain, drain-source within the 6 V devices' limits), (3) what the pad pin does to the circuit
+  when it is driven outside the rails or the ring is unpowered. Report these three before any other result.
+- **Process features:** no MIM capacitors, no deep n-well, no trim bits. Capacitors are MOS capacitors
+  (`cap_nmos_06v0`, `cap_pmos_06v0` and their `_b` variants). The high-ohmic poly resistor `ppolyf_u_1k` is allowed;
+  do not use `ppolyf_u_2k` / `_3k`.
+- **Migrate, do not reinvent:** keep the IHP topology and block structure wherever the 6 V devices allow; re-derive
+  sizes, do not copy them blindly. Starting point for the shared unit cell (IHP `unit_r2`): PMOS pair `pfet_06v0`
+  W 20 um, L 1 um, 2 fingers, split tails, 150 kOhm of `ppolyf_u_1k` between the sources. If you must depart from
+  it, say so at the top of your summary, because the other pad and the replica bias use the same cell.
+- **Pads:** the circuits go into the gutted pads `gf180_cm_io__asig_in` / `_out` (`layout/klayout/custom_pads/`,
+  `scripts/pad_gut/README.md`). Free area per pad about 70 x 138 um on Metal1 and Metal2 only; Metal3 to Metal5 are
+  the supply rails. The resistor-and-diode block stays where it is. The output transistors of the pad are the
+  output stage of the output pad and the clamps of the input pad.
+
+## Working rules
+
+- **Branches:** start from `migration`. Push only to the branch named in your task file and to your notes folder
+  on `sudel_buecher` (below). Never push to `main`, `migration`, any other session's branch, or any other
+  repository. Never force-push, never rebase a pushed branch.
+- **Do not edit Makefiles** (project rule, `HANDOVER_gf180_migration.md`). If a target is missing, run the tool
+  directly and record the command.
+- **Evidence:** every number in your summary names the command and the output file it comes from. Mark statements
+  verified, inferred or unverified. Exit codes are not evidence; read the outputs. Never loosen a limit to make a
+  check pass: report the failure.
+- **Messages stand on their own:** name files with repository and branch once per message; no working labels the
+  reader cannot resolve (`docs/PROPOSALS_FOR_CLAUDE_CLOUD_CONFIG.md`, P9).
+- **When blocked or unsure:** make the assumption that keeps you moving, write it at the top of your summary, and
+  carry on. Do not wait for an answer; nobody may be watching.
+- **Simulation conventions:** models `sm141064.ngspice` of the installed PDK; the mismatch model ignores the
+  multiplier `m`, so use fingers `nf`; model bins end at W 100 um per device. Corners: typical, ff, ss, sf, fs;
+  resistor corners with them; temperatures -40, 27, 125 C; supplies 3.0, 3.3, 5.0, 5.5 V.
+- **Environment:** tools and PDK are installed in the container (`/foss/pdks/gf180mcuD`, `PDK=gf180mcuD`). In the
+  repository root run `source .designinit` before `make`.
+
+## What you leave behind
+
+1. On your branch: the design files, and `docs/migration/<your session name>/SUMMARY.md` with: assumptions made,
+   a pass / fail table against the acceptance checks of your task file (command, output file, result), the three
+   first criteria above, open problems, and the exact commands to rerun everything.
+2. On `sudel_buecher`, only inside `sudelbuecher/logs/migration/<your session name>/`: `RUNLOG.md` (dated entries:
+   what you did, what failed, what you changed) and the tool outputs you cite. Use a second worktree for that
+   branch (`git worktree add ../sudel sudel_buecher`); never switch the main checkout to it. Before pushing: fetch,
+   merge (no rebase), push; retry on rejection.
+3. Your chat log: `sudelbuecher/chatlog/<date>_<model>_migration_<your session name>.md` on `sudel_buecher`, made
+   with `sudelbuecher/chatlog/export_chatlog.py` from your transcript (`~/.claude/projects/*/*.jsonl`), plus one
+   line for it in `sudelbuecher/chatlog/README.md`. Export it when you finish and whenever you have pushed a
+   milestone.
+4. Push early and often: after every milestone that passes a check. Work that is not pushed does not exist.
+
+End every commit message with the attribution lines your session's instructions give you.
+EOF
+cat > docs/launch/G1_devices_TASK.md <<'EOF'
+# Task G1-devices: what the 6 V devices can do between 3.0 and 5.5 V
+
+Session name `g1-devices`. Branch `claude/g1-devices`. Read `docs/launch/COMMON_RULES.md` first.
+
+**Goal:** give the three schematic sessions (input pad, output pad, slot) the numbers they need, fast. Deliver the
+first table within two hours and push it; refine afterwards.
+
+**Deliver** in `docs/migration/g1-devices/` with the testbenches in `testbenches/devices/`:
+
+1. `nfet_06v0` and `pfet_06v0`: threshold, gm/Id against current density, saturation voltage, intrinsic gain and
+   output conductance for L = 0.7, 1, 2, 4 um, at -40 / 27 / 125 C and all MOS corners. One CSV per device and a
+   one-page summary: what overdrive and stack height fit under 3.0 V, and what that means for a folded cascode with
+   a PMOS input pair, a cascoded mirror load and a class-AB output stage.
+2. The voltage limits of the 6 V devices as the PDK and the foundry manual state them (gate oxide, junction, drain
+   to source at short L); the manual is public: `https://github.com/google/gf180mcu-pdk`, folder
+   `docs/physical_verification/design_manual/`. `docs/PAD_STRUCTURES.md` section 7 has what was found before.
+3. `nfet_06v0_dss` / `pfet_06v0_dss` against the plain devices at the sizes of the pad's output transistors (NMOS 8
+   fingers of 37 or 38 um, L 0.8 or 1.15 um; PMOS 12 fingers of 40 or 60 um, L 0.7 um): Id-Vds, gm, on-resistance,
+   and whether the models behave in saturation. Say whether the output pad session should simulate with the `_dss`
+   models or with plain devices plus series resistors (about 230 Ohm um on the drain side).
+4. MOS capacitors `cap_nmos_06v0`, `cap_pmos_06v0` and `_b`: capacitance against voltage from -5.5 to 5.5 V, and
+   the variation of two of them back to back over a +-2 V swing (the IHP Miller pair achieved +-3 %).
+5. `ppolyf_u_1k`: sheet resistance over corners and temperature, voltage coefficient if modelled, the mismatch
+   parameters, and the dimensions of a 150 kOhm resistor in four segments.
+6. The mismatch conventions in practice: a five-line recipe that makes a Monte Carlo run see mismatch on a pair.
+
+**Acceptance:** every table is produced by a script in the repository from a testbench in the repository; rerunning
+the script reproduces the CSV. The summary answers the questions of items 1, 3 and 4 in plain sentences.
+
+**Out of scope:** designing any circuit.
+EOF
+cat > docs/launch/G1_pad_devices_TASK.md <<'EOF'
+# Task G1-pad-devices: the gutted pads as schematic devices, with layout-versus-schematic
+
+Session name `g1-pad-devices`. Branch `claude/g1-pad-devices`. Read `docs/launch/COMMON_RULES.md` first.
+
+**Goal:** make the two gutted pads usable in schematics and checkable against them, and tell the layout sessions
+exactly what room and which layers they have.
+
+**Inputs:** `scripts/pad_gut/` (script, README), `layout/klayout/custom_pads/` (the gutted GDS and their reports with
+the 17 open stubs each: `ng0`..`ng7`, `pg0`..`pg7`, `ana`), `scripts/pcells/`, `docs/PAD_STRUCTURES.md` sections 3 to 6
+and 16, and the pad library in the PDK: `$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_io/` (`spice`, `mag`, `gds`, `lef`).
+
+**Deliver** in a new macro folder `macros/gf180_cm_io/`:
+
+1. **Netlists and symbols.** A SPICE subcircuit and an xschem symbol for what each gutted pad contains: the output
+   transistors with their gate groups as pins (which fingers and how much width each of `ng0`..`ng7` and
+   `pg0`..`pg7` controls), the four resistors and the diodes of the resistor-and-diode block with the node `ana`,
+   the supply pins `DVDD DVSS VDD VSS` and `PAD`. Take the devices from the PDK's pad netlist
+   (`io_out`, `io_out_24`, and the resistor and diode lines of `gf180mcu_ocd_io__in_c` and `__bi_24t`).
+2. **Layout-versus-schematic of the gutted pads with Magic and netgen** (the harness's tools): read each gutted GDS
+   into Magic, extract, compare with the subcircuit of item 1. The PDK's KLayout LVS deck does not handle these
+   pads; do not spend time on it.
+3. **The replica question.** The IHP output pad sets its class-AB quiescent current with replica fingers inside
+   the clamp frames. Here all drains of the output transistors are tied to the pad. Propose and prepare the
+   simplest arrangement that works: a separate replica device next to the block, drawn with the same finger
+   geometry (the PCell engine in `scripts/pcells/` can produce the finger), or a finger of the block with its
+   drain cut free. State the matching you expect and what the output pad session should put in its schematic.
+4. **Room and layers.** A drawing (PNG) and a table of the free zone of each pad in pad coordinates: usable
+   rectangles on COMP / Poly2 / Metal1 / Metal2, where the supply rails on Metal3 can be tapped for `DVDD`, `DVSS`
+   (and `VDD`, `VSS`), where the core-side pins must reach the pad edge, and the positions of the 17 stubs.
+5. **Harness views.** `mag`, `lef`, `spice` and `verilog` views of the two gutted pads with the pin lists of
+   `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` section 3 (input: `outp outn vcm vref iref en_3v3 en_3v3_b`; output:
+   `vinp vinn vref iref en_3v3 en_3v3_b`), in the form the harness fork expects (`custom_pads/README.md` on branch
+   `custom_padframe` of `https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza`, read only). The views live in
+   this repository; nothing is pushed to the fork.
+
+**Acceptance:** netgen reports a match for both gutted pads against item 1 (its output file filed and cited);
+item 4's table agrees with the gut reports; KLayout DRC of anything you draw shows no rule beyond the die coverage
+rules.
+
+**Order:** items 1 and 4 first and pushed within three hours, because three other sessions wait for them.
+EOF
+cat > docs/launch/G1_test_decks_TASK.md <<'EOF'
+# Task G1-test-decks: the acceptance decks for both pads and the slot
+
+Session name `g1-test-decks`. Branch `claude/g1-test-decks`. Read `docs/launch/COMMON_RULES.md` first.
+
+**Goal:** the CACE suites that decide whether a migrated block is accepted, ported from the IHP design, so that the
+design sessions are judged by the same checks.
+
+**Inputs (IHP repository, branch `claude/c4-replica-bias`):**
+`macros/sg13cmos5l_IOPadSingle2Diff/verification/cace/` (deck, templates `tb_dc tb_range tb_ac tb_tran tb_noise tb_pd
+tb_enable`, loop fixture), `macros/sg13cmos5l_IOPadDiff2Single/verification/cace/` (templates `tb_dc tb_ac tb_tran
+tb_thd tb_noise tb_drive tb_pd tb_enable`, loop fixture), `macros/pad_ref_rb/verification/cace/`,
+`macros/en_ctrl_3v3/verification/cace/`, and `docs/slot7_hookup/tier1/` for the slot-level round trip.
+In this repository: the October decks under `macros/*/verification/cace/` and the traps listed in
+`HANDOVER_gf180_migration.md` section 8 (CACE condition naming, gmin, the PDK guard).
+
+**Deliver:**
+
+1. `docs/SPEC.md`: one table per block with every limit, taken from the IHP decks. Gain, bandwidth (at least
+   1 MHz), linearity, noise, settling, phase margin, loads and leakage keep their IHP limits. Voltage ranges and
+   supply currents are given per supply (3.3 V and 5.0 V): at 3.3 V the IHP numbers, at 5.0 V scaled with the
+   supply and marked "proposed".
+2. CACE decks and templates for `macros/gf180mcu_IOPadSingle2Diff`, `macros/gf180mcu_IOPadDiff2Single`, the replica
+   bias, the enable control, and a slot-level round trip (input pad into output pad), using the pin lists of
+   `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` section 3, the corners of the common rules, and supplies 3.0 / 3.3 / 5.0 /
+   5.5 V.
+3. For each deck an ideal behavioural model of the block (controlled sources) and a deliberately wrong one (gain
+   off by 2 %).
+
+**Acceptance:** each deck passes on its ideal model and fails on the wrong one; the CACE summary files of both runs
+are committed. Push the two pad decks first, within four hours.
+
+**Out of scope:** designing the blocks.
+EOF
+cat > docs/launch/G2_input_pad_TASK.md <<'EOF'
+# Task G2-input-pad: schematic of the single-ended-to-differential input pad in 6 V devices
+
+Session name `g2-input-pad`. Branch `claude/g2-input-pad`. Read `docs/launch/COMMON_RULES.md` first.
+
+**Goal:** the input pad's circuit, `outp - outn = 2 (pad - vref)` with output common mode `vcm`, migrated from the
+IHP pad and passing its checks at schematic level. This block does not exist for gf180mcuD yet.
+
+**Start from (IHP repository, branch `claude/c4-replica-bias`):**
+`macros/sg13cmos5l_IOPadSingle2Diff/README.md` and `netlist/source/` (`s2d_mpdda.spice`: the matched-pair
+differential-difference amplifier from six `unit_r2` cells, folded cascode, common-mode feedback; `s2d_bias.spice`,
+`s2d_pd.spice`), `macros/bias_tree_noab_pd/`, and the xschem sheets beside them.
+In this repository: `macros/ClassABBias/` and `macros/PadEnable/` (October ports in 3.3 V devices, to be redone in 6 V
+devices), `macros/gf180mcu_IOPadSingle2Diff/` (front end only).
+
+**Deliver** in `macros/gf180mcu_IOPadSingle2Diff/`: xschem schematics and symbols, the SPICE netlists, testbenches.
+Pins: `DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b`.
+
+- The amplifier's input connects to the protected node `ana` of the pad's resistor-and-diode block (about 110 Ohm
+  and diodes to both rails), not to the pad itself. Model that block and the pad's clamp transistors from the PDK
+  pad netlist until the session `g1-pad-devices` publishes its subcircuit; then switch to it.
+- The clamp transistors' gates (`ng*`, `pg*`) must be tied so the transistors are off in operation and act as
+  clamps; follow the IHP input pad (gate ties through resistors to the rails).
+- `iref` is 5 uA sourced into the pad. `vcm` and `vref` are gate voltages from the slot. `en_3v3`, `en_3v3_b` are
+  3.3 V logic; the pad runs on the ring. Power-down must hold with the ring up and the slot's supplies off.
+- Load capacitors and any compensation: MOS capacitors.
+
+**Acceptance (schematic level):**
+
+1. The three first criteria of the common rules, as a table.
+2. The IHP limits at 3.3 V supply: gain 1.99 to 2.01, INL at most 2 mV over the input window, bandwidth at least
+   1 MHz with 0.5 pF per output, phase margin at least 60 degrees (differential) and 55 degrees (common mode),
+   integrated output noise at most 1 mV, off current at most 1 uA, enable time at most 3 us. State the input
+   window you reach at 3.0, 3.3, 5.0 and 5.5 V and the `vref` and `vcm` it assumes.
+3. All corners and temperatures of the common rules; a mismatch Monte Carlo of offset and gain.
+4. When the session `g1-test-decks` publishes its deck, run it and commit the summary.
+
+**If the topology does not fit under 3.0 V with 6 V devices:** say so early, with the numbers, and propose the
+smallest change (lower `vref` window, different pair polarity, fewer stacked devices). Keep the unit cell shared.
+
+**Area:** estimate the layout area of your devices and compare with the free zone (about 7500 um2 including the
+resistor-and-diode block). Report it; the output of `g1-pad-devices` item 4 is the reference once it exists.
+EOF
+cat > docs/launch/G2_output_pad_TASK.md <<'EOF'
+# Task G2-output-pad: schematic of the differential-to-single-ended output pad in 6 V devices
+
+Session name `g2-output-pad`. Branch `claude/g2-output-pad`. Read `docs/launch/COMMON_RULES.md` first.
+
+**Goal:** the output pad's circuit, `pad - vref = (vinp - vinn) / 2`, with the pad's own ESD transistors as the
+class-AB output stage, migrated from the IHP pad and passing its checks at schematic level.
+
+**Start from:**
+- IHP repository, branch `claude/c4-replica-bias`: `macros/sg13cmos5l_IOPadDiff2Single/README.md` and
+  `netlist/source/` (`d2s_mpdda_pd.spice`, `d2s_out.spice`, `units.spice`, `ccomp.spice`), `macros/bias_tree_pd/`.
+- This repository: `macros/ClassABDriver/`, `macros/ClassABBias/`, `macros/PadEnable/`,
+  `macros/gf180mcu_IOPadDiff2Single/` (October port in 3.3 V devices: gain and quiescent current pass; INL fails at
+  slow / 3.0 V / -40 C; phase margin 24.9 degrees at 1 nF).
+
+**Deliver** in `macros/gf180mcu_IOPadDiff2Single/` (and the shared cells it needs): schematics, symbols, netlists,
+testbenches. Pins: `DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b`.
+
+- **Output stage = the pad's output transistors** of `gf180mcu_ocd_io__bi_24t`: PMOS `pfet_06v0_dss`, 12 fingers of
+  60 um, L 0.7 um, in gate groups `pg0`..`pg7`; NMOS `nfet_06v0_dss`, 8 fingers of 37 um, L 0.8 um, gates
+  `ng0`..`ng7`. Take them from the PDK pad netlist (`io_out_24`) until the session `g1-pad-devices` publishes its
+  subcircuit and its proposal for the class-AB replicas; the session `g1-devices` reports whether the `_dss`
+  models can be trusted in saturation. You may drive all groups together or leave some tied off as pure clamps;
+  say which and why.
+- **Disabled, the gates go to the rails** so the transistors act as clamps again, as in the IHP pad.
+- Miller capacitors: MOS capacitors behind series resistors that also protect them (IHP: 2 kOhm stages); state the
+  capacitance variation over the output swing.
+- The same unit cell and bias tree as the input pad (common rules).
+
+**Acceptance (schematic level):**
+
+1. The three first criteria of the common rules, as a table. Include the pad driven to 0 V and to the supply by an
+   external source, and the short-circuit current.
+2. The IHP limits at 3.3 V supply: gain 0.49 to 0.51, INL at most 10 mV over +-1 V differential input, bandwidth at
+   least 1 MHz, phase margin at least 60 degrees at 100 pF and stated at 10 pF, 300 pF and 1 nF, quiescent current
+   of the output stage 150 to 300 uA, ring current at most 400 uA, short-circuit current at least 20 mA, off
+   leakage reported. Default load 1 kOhm parallel 100 pF. State the output range you reach at 3.0, 3.3, 5.0 and
+   5.5 V.
+3. All corners and temperatures of the common rules; a mismatch Monte Carlo of gain, offset and quiescent current.
+4. When the session `g1-test-decks` publishes its deck, run it and commit the summary.
+
+**Known weak points to address or document with numbers:** linear range at 3.0 V (the IHP pad reaches +-0.6 V
+instead of +-1 V), stability at 1 nF, supply rejection at 100 kHz.
+
+**Area:** as in the input pad task; the output transistors and the resistor-and-diode block are already there.
+EOF
+cat > docs/launch/G2_slot_TASK.md <<'EOF'
+# Task G2-slot: schematics of the slot circuits (reference, distribution, replica bias, control)
+
+Session name `g2-slot`. Branch `claude/g2-slot`. Read `docs/launch/COMMON_RULES.md` first.
+
+**Goal:** everything that sits in the slot and serves the two pads, migrated from the IHP slot 7 and passing its
+checks at schematic level.
+
+**Start from:**
+- IHP repository, branch `claude/c4-replica-bias`: `macros/slot_7/` (README, `netlist/source/slot_7.spice`),
+  `macros/bg_core_pd/`, `macros/bias_dist_pd/`, `macros/pad_ref_rb/` with `macros/vcm_rb/` and `macros/vref_s2d_rb/`,
+  `macros/en_ctrl_3v3/`, `macros/hv_logic/`, `macros/oa_core_pd/`, `docs/replica_bias/SUMMARY.md`,
+  `docs/slot7_hookup/`.
+- `https://github.com/tatzelbrumm/sg13cmos5l_cm_slot7`: `README.md`, `docs/FOR_TIM.md`, `docs/slot_7.md` (modes, pin
+  use, expected values).
+- This repository: `macros/ClassABBias/ClassABBiasBG` (bandgap redesigned for GF180 in 3.3 V devices, 5.08 uA,
+  corners +-1.7 %, resistor spread -19 / +36 %), `macros/OgueyAebischerBias/` (fails its supply rejection limit),
+  `macros/PadEnable/`.
+- The harness's slot interface: `CLAUDE.md` section 5 (slot 16: analog pins `s16_an[0]`, `s16_an[1]`; supplies
+  `vdd_3v3 vss_3v3 vdd_5v0 vss_5v0`, switched per slot; `analog_bus0..3`, `vbias`, `ibias0`, `ibias1`; `dig_in`,
+  `dig_out`, `enable`, `clk`, `reset`; all digital levels 3.3 V). The pad ring is not switched.
+
+**Deliver** as macros in this repository, with a top-level sheet `macros/slot_16/`:
+
+1. **Bandgap current reference** in 6 V devices, about 5 uA, no trim. State its spread over corners, resistor
+   corners, temperature and supply 3.0 to 5.5 V.
+2. **Current distribution**: one input, outputs for the replica bias and the `iref` of each pad (5 uA sourced into
+   a diode in the pad), switchable off.
+3. **Replica bias**: `vcm` for both pads and the input pad's `vref`, made from replicas of pad devices (the shared
+   unit cell and bias tree of the common rules). The replicas run from the same supply as the pads; say which slot
+   supply that is and what happens when it differs from the ring.
+4. **Enable and mode control**: 3.3 V logic from `enable` and a few `dig_in` bits as in slot 7 (key, modes), the
+   switches to the analog buses for monitoring and feeding, `dig_out` held low. `en_3v3` / `en_3v3_b` to the pads
+   must be safe when the slot's supplies are off and the ring is up.
+5. **Optional, only after 1 to 4 pass:** the Oguey-Aebischer reference in 6 V devices as a selectable second
+   source.
+
+**Acceptance (schematic level):**
+
+1. The three first criteria of the common rules for every block that touches a pad signal or the ring.
+2. Reference current within the IHP spread or better over MOS corners and supply; replica bias `vcm` and `vref`
+   with their spread and a mismatch Monte Carlo; total slot current stated.
+3. Modes and power-down simulated at the level of `macros/slot_16/` with behavioural pads (controlled sources with
+   the pads' pin lists) until the pad sessions publish their netlists.
+4. When the session `g1-test-decks` publishes decks for the replica bias, the control and the round trip, run them
+   and commit the summaries.
+
+**Interface file:** write `docs/migration/g2-slot/INTERFACE.md` first and push it within two hours: every net
+between slot and pads with direction, level and source, so the pad sessions can check their assumptions.
+EOF
+python3 -I - <<'EOF'
+p='docs/MIGRATION_ASSESSMENT_AND_PLAN.md'; s=open(p).read().rstrip('\n')
+s+='''
+
+## 8. Compressed schedule for a layout on 4 December 2026
+
+The owner stated on 2026-12-01 that a layout is needed on 4 December 2026 and that the flow established for the IHP
+run makes that possible. My assessment: the staged plan of section 5 does not fit into three days. A reduced first
+version might, with these changes, and I would not promise it: the IHP layout stages took about eleven days with
+finished schematics **[R7]**, and here the input amplifier, the replica bias and the slot control are not yet
+designed **[R5]**.
+
+**What changes against section 5:**
+
+- **No waiting between stages.** Foundations and concept schematics start together (six sessions, briefs in
+  `docs/launch/`). The schematic sessions begin from stated assumptions and switch to the foundation results as
+  they are pushed.
+- **The owner's design review does not block.** The coordinator publishes the table "achieved against limits" when
+  the integration runs; layout starts for each block as soon as its schematic passes, unless the owner stops it.
+- **Scope of the first version:** both pads with their circuits; in the slot the bandgap, the current
+  distribution, the replica bias and the control. The Oguey-Aebischer reference comes only if time remains, as in
+  the IHP run **[R7]**.
+- **Verification of the first version:** DRC, layout-versus-schematic with Magic and netgen, and the pads' decks on
+  the extracted netlists at the typical corner. Full corners, mismatch after layout, and the documentation stage
+  follow after 4 December.
+- **Models:** Opus 5.5 for all working sessions (the owner's rule: where thoroughness costs time, prefer the faster
+  model); the session that wrote this plan (Fable 5.2) coordinates and reviews the three concept schematics.
+
+**Timetable (days end at midnight UTC):**
+
+| Day | Work | Result |
+| --- | --- | --- |
+| 1 December | six sessions: `g1-devices`, `g1-pad-devices`, `g1-test-decks`, `g2-input-pad`, `g2-output-pad`, `g2-slot` | device tables, pad subcircuits and room map, decks; first schematics |
+| 2 December | schematics pass their decks; integration sheet of slot and pads; layout sessions start per block as schematics pass | "achieved against limits" at schematic level |
+| 3 December | layouts of both pads and the slot blocks; DRC, LVS, extraction; slot assembly | blocks pass post-layout at typical |
+| 4 December | harness views, test build, delivery to `tatzelbrumm/gf180_cm_slot16` (push only with the owner's consent), fixes | layout delivered, with a list of what is not verified |
+
+**Fallbacks, decided as the days go:**
+
+1. One pad's circuit is not ready: that pad ships gutted with its gates tied off (a protected analog pad without
+   amplifier) and the other pad ships complete.
+2. Neither pad's circuit is ready: the slot ships with the standard analog pads `gf180mcu_ocd_io__asig_5p0`, which
+   is what `main` of the harness fork has today, and the circuits that exist go into the slot.
+
+**Branches:** `migration` (integration, created from `pad_esd_exploration`), one `claude/g<stage>-<topic>` branch per
+session, notes under `sudelbuecher/logs/migration/` on `sudel_buecher`. This follows the owner's answer D4 ("work in
+gf180_cm_ip__single2diff2single branches for development") **[I]**.
+'''
+open(p,'w').write(s+'\n')
+EOF
+git add docs/launch docs/MIGRATION_ASSESSMENT_AND_PLAN.md; git commit -q -m "docs/launch : common rules and six task files for the first working sessions; plan section 8 (compressed schedule for 4 December 2026)
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git ls-remote origin refs/heads/pad_esd_exploration | cut -c1-7; wc -l docs/launch/*.md | tail -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__get_session (1 lines of output).]*
+
+*[Add the journal entry, update the chat log and push the notes branch (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; cd $N; git fetch -q origin sudel_buecher; git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher
+python3 -I - <<'EOF'
+p='logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md'; s=open(p).read()
+a="## Not checked (summary)"; assert s.count(a)==1
+e='''## 30. Deadline 4 December 2026; briefs for six working sessions prepared (2026-12-01)
+
+- Christoph: "I need a layout on 4 December 2026. With the design flow established for IHP, this is possible."
+  He also asked where the long reports are; answered with the file list of `pad_esd_exploration` and
+  `sudel_buecher`.
+- Wrote on `pad_esd_exploration` (commit `cdeb032`): `docs/launch/COMMON_RULES.md` and the task files
+  `G1_devices`, `G1_pad_devices`, `G1_test_decks`, `G2_input_pad`, `G2_output_pad`, `G2_slot` (310 lines together),
+  and section 8 of `docs/MIGRATION_ASSESSMENT_AND_PLAN.md`: compressed schedule, reduced scope of a first version,
+  two fallbacks. My stated assessment there: the reduced version might fit into three days; I would not promise it.
+- Not started: no session created, no branch `migration` yet. Christoph had said he would review the plan and
+  then give the go; he is looking at the reports now. His choice of models is also still open.
+
+'''
+open(p,'w').write(s.replace(a,e+a))
+EOF
+python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1
+cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 30, chat log brought up to date
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7

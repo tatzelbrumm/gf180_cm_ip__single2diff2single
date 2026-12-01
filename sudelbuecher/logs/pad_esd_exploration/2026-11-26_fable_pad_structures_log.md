@@ -507,6 +507,18 @@ subsequent ones". Standing instruction for this work: every subagent's log is ex
   poly resistor. Recorded as section 7.1 of `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` on `pad_esd_exploration`.
 - Open before any design session starts: the date, his choice on D8, and the go.
 
+## 30. Deadline 4 December 2026; briefs for six working sessions prepared (2026-12-01)
+
+- Christoph: "I need a layout on 4 December 2026. With the design flow established for IHP, this is possible."
+  He also asked where the long reports are; answered with the file list of `pad_esd_exploration` and
+  `sudel_buecher`.
+- Wrote on `pad_esd_exploration` (commit `cdeb032`): `docs/launch/COMMON_RULES.md` and the task files
+  `G1_devices`, `G1_pad_devices`, `G1_test_decks`, `G2_input_pad`, `G2_output_pad`, `G2_slot` (310 lines together),
+  and section 8 of `docs/MIGRATION_ASSESSMENT_AND_PLAN.md`: compressed schedule, reduced scope of a first version,
+  two fallbacks. My stated assessment there: the reduced version might fit into three days; I would not promise it.
+- Not started: no session created, no branch `migration` yet. Christoph had said he would review the plan and
+  then give the go; he is looking at the reports now. His choice of models is also still open.
+
 ## Not checked (summary)
 
 No extraction or LVS of a pad cell. No ESD or clamp simulation. No layout dimensions of `comp018green_esd_cdm`, the
