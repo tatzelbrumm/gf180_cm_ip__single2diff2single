@@ -418,6 +418,174 @@ def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94
     return ly, top, info, ports
 
 
+def tub_row(devices, cell_name="pmos_tub_row"):
+    """A row of PMOS devices, each in an n-well of its own whose n+ ring is the device's source (bulk = source),
+    drawn like the input tubs of the unit array. devices: list of (name, W, L, nf (1 or 2), diode).
+    Pins per device: `<name>_g` and `<name>_d` (one pin `<name>_d` for a diode, gate joined to drain) on Metal2 at
+    the top edge, `<name>_s` at the bottom edge. The nets between devices are joined by the integration.
+    """
+    ly = new_layout()
+    top = ly.create_cell(cell_name)
+    g = Geo(ly, top)
+    ne, rw, rg = R["nw_enc_n"], R["ring_w"], R["ring_gap"]
+    wmax = max(d[1] / d[3] for d in devices)
+    y_top = round(wmax + 1.00 + rw + ne + 0.60, 3)
+    y_bot = round(-0.52 - rw - ne - 0.60, 3)
+    x = 0.0
+    pins, devs = [], []
+
+    def pin(name, xx, yy):
+        g.label("m2_label", name, xx, yy)
+        pins.append(dict(name=name, layer="m2", x=round(xx, 3), y=round(yy, 3)))
+
+    for name, w, l, nf, diode in devices:
+        assert nf in (1, 2)
+        wf = w / nf
+        lu = 2 * R["sd_end"] + nf * l + (nf - 1) * R["sd_mid"]
+        x0 = round(x + rg + rw + ne, 3)
+        f = fingers(g, x0, 0.0, wf, l, nf, "p", "v", implant=False)
+        ga, gb = f["gates"][0][0], f["gates"][-1][1]
+        ys1, ys2 = wf + 0.30, wf + 0.70
+        for (a, b) in f["gates"]:
+            g.box("poly", a, wf, b, ys2)
+        g.box("poly", ga, ys1, gb, ys2)
+        xs_c = positions(ga, gb, R["co"], R["co_pitch"], R["co_enc"])
+        for xx in xs_c:
+            g.box("contact", xx, ys1 + 0.09, xx + R["co"], ys1 + 0.09 + R["co"])
+        g.box("m1", xs_c[0] - 0.06, ys1, xs_c[-1] + R["co"] + 0.06, ys2)
+        rin = (x0 - rg, -R["endcap"] - R["poly_comp"], x0 + lu + rg, wf + 0.70 + R["poly_comp"])
+        g.box("m1", rin[0], 0.0, f["sd_c"][0] + 0.19, wf)
+        if nf == 2:
+            g.box("m1", f["sd_c"][-1] - 0.19, 0.0, rin[2], wf)
+        g.box("pplus", rin[0] + 0.20, rin[1] + 0.20, rin[2] - 0.20, rin[3] - 0.20)
+        ring = tap_ring(g, *rin, "p")
+        xd = f["sd_c"][1]
+        yv = wf - 0.19
+        g.via_at(xd, yv, m1=False, m2=False)
+        g.box("m2", xd - 0.19, yv - 0.19, xd + 0.19, y_top)
+        xg = snap((f["gates"][0][0] + f["gates"][0][1]) / 2)
+        if nf == 1 and abs(xg - xd) < 0.70:
+            xg = round(xd - 0.70, 3)
+        yg = (ys1 + ys2) / 2
+        g.via_at(xg, yg, m1=False, m2=False)
+        g.box("m2", xg - 0.19, yg - 0.19, xg + 0.19, y_top)
+        xs = round(rin[2] + rw / 2, 3)
+        ysv = rin[1] - rw / 2
+        g.via_at(xs, ysv, m1=False, m2=False)
+        g.box("m2", xs - 0.19, y_bot, xs + 0.19, ysv + 0.19)
+        if diode:
+            g.box("m2", min(xg, xd) - 0.19, y_top - 0.38, max(xg, xd) + 0.19, y_top)
+            pin(f"{name}_d", xd, y_top - 0.2)
+            dn = gn = f"{name}_d"
+        else:
+            pin(f"{name}_g", xg, y_top - 0.2)
+            pin(f"{name}_d", xd, y_top - 0.2)
+            dn, gn = f"{name}_d", f"{name}_g"
+        pin(f"{name}_s", xs, y_bot + 0.2)
+        devs.append((name, dn, gn, f"{name}_s", f"{name}_s", w, l, nf))
+        x = round(ring[2] + ne + R["nw_sp"], 3)
+    bb0 = top.dbbox()
+    g.box("dualgate", bb0.left - 0.5, y_bot - 0.5, bb0.right + 0.5, y_top + 0.5)
+    ports = list(dict.fromkeys(p["name"] for p in pins))
+    bb = top.dbbox()
+    info = dict(cell=cell_name, kind="tub_row", devices_spec=devices,
+                bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
+                size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
+                detail=[round(bb.left, 3), round(bb.bottom, 3), round(bb.left + 25.0, 3), round(bb.top, 3)])
+    return ly, top, info, ports
+
+
+# slot replica bias, vcm_rb (g2-slot pad_ref_rb.spice, provisional): followers MR, BA, BB = the unit's input device
+# (W 20 L 1, 2 fingers), averaging diodes SU, SL1, SL2 (W 1 L 4); each in its own n-well, bulk = source
+RB_TUBS = [("MR", 20.0, 1.0, 2, True), ("BA", 20.0, 1.0, 2, False), ("BB", 20.0, 1.0, 2, True),
+           ("SU", 1.0, 4.0, 1, True), ("SL1", 1.0, 4.0, 1, True), ("SL2", 1.0, 4.0, 1, True)]
+
+
+def switch_row(devices, bulk="vdd", gap=1.20, cell_name="pmos_switch_row"):
+    """Single-finger PMOS switches in one n-well (bulk) with a closed n+ ring, each with its own gate.
+
+    devices: list of (name, W, L, source net, drain net, gate net). Gates and drains on Metal2 to the top edge,
+    sources to the bottom edge; a source on the bulk net is tied to the ring instead. Pins of the same net on one
+    edge are joined beyond that edge by a Metal1 bar (one level per net, Metal2 extensions with Via1).
+    """
+    ly = new_layout()
+    top = ly.create_cell(cell_name)
+    g = Geo(ly, top)
+    wmax = max(d[1] for d in devices)
+    st1, st2 = wmax + 0.30, wmax + 0.70
+    sb1, sb2 = -0.70, -0.32
+    x = 0.0
+    placed, devs = [], []
+    for name, w, l, sn, dn, gn in devices:
+        f = fingers(g, x, wmax - w, w, l, 1, "p", "v", implant=False)
+        (ga, gb), = f["gates"]
+        g.box("poly", ga, wmax, gb, st2)
+        g.box("poly", ga, st1, gb, st2)
+        xs_c = positions(ga, gb, R["co"], R["co_pitch"], R["co_enc"])
+        for xx in xs_c:
+            g.box("contact", xx, (st1 + st2) / 2 - 0.11, xx + R["co"], (st1 + st2) / 2 + 0.11)
+        xsrc, xd = f["sd_c"][0], f["sd_c"][1]
+        xg = min(round((ga + gb) / 2, 3), round(xd - 0.70, 3))
+        g.box("m1", min(xs_c[0] - 0.06, xg - 0.19), st1, xs_c[-1] + R["co"] + 0.06, st2)
+        g.via_at(xg, (st1 + st2) / 2, m1=False, m2=False)
+        g.via_at(xd, wmax - 0.19, m1=False, m2=False)
+        if sn == bulk:
+            g.box("m1", xsrc - 0.19, sb1 - 0.40, xsrc + 0.19, wmax - w)      # to the ring's bottom side
+        else:
+            g.box("m1", xsrc - 0.19, sb1, xsrc + 0.19, wmax - w)
+            g.via_at(xsrc, (sb1 + sb2) / 2, m1=False, m2=False)
+        placed.append(dict(name=name, sn=sn, dn=dn, gn=gn, xs=xsrc, xd=xd, xg=xg, yg=(st1 + st2) / 2))
+        devs.append((name, dn, gn, sn, bulk, w, l, 1))
+        x = round(x + f["lu"] + gap, 3)
+    xend = x - gap
+    rin = (round(min(-0.80, min(d["xg"] for d in placed) - 0.19 - 0.40), 3), sb1 - 0.40, round(xend + 0.80, 3),
+           st2 + 0.40)
+    g.box("pplus", rin[0] + 0.20, rin[1] + 0.20, rin[2] - 0.20, rin[3] - 0.20)
+    ring = tap_ring(g, *rin, "p")
+    ytop, ybot = ring[3] + 0.6, ring[1] - 0.6
+    pins = []
+    top_lines, bot_lines = [], []
+    for d in placed:
+        g.box("m2", d["xg"] - 0.19, d["yg"] - 0.19, d["xg"] + 0.19, ytop)
+        g.box("m2", d["xd"] - 0.19, wmax - 0.38, d["xd"] + 0.19, ytop)
+        top_lines += [(d["gn"], d["xg"]), (d["dn"], d["xd"])]
+        if d["sn"] != bulk:
+            g.box("m2", d["xs"] - 0.19, ybot, d["xs"] + 0.19, (sb1 + sb2) / 2 + 0.19)
+            bot_lines.append((d["sn"], d["xs"]))
+
+    def pin(lay, name, xx, yy):
+        g.label(lay + "_label", name, xx, yy)
+        pins.append(dict(name=name, layer=lay, x=round(xx, 3), y=round(yy, 3)))
+
+    for lines, y0, sgn in ((top_lines, ytop, 1), (bot_lines, ybot, -1)):
+        groups = {}
+        for net, xx in lines:
+            groups.setdefault(net, []).append(xx)
+        level = 0
+        for net, xl in groups.items():
+            pin("m2", net, xl[0], y0 - sgn * 0.2)
+            if len(xl) < 2:
+                continue
+            yb = y0 + sgn * (0.60 + 0.90 * level)
+            for xx in xl:
+                g.box("m2", xx - 0.19, min(y0, yb) - 0.19, xx + 0.19, max(y0, yb) + 0.19)
+                g.via_at(xx, yb, m1=False, m2=False)
+            g.box("m1", min(xl) - 0.19, yb - 0.19, max(xl) + 0.19, yb + 0.19)
+            level += 1
+    pin("m1", bulk, (ring[0] + ring[2]) / 2, ring[1] + R["ring_w"] / 2)
+    ne = R["nw_enc_n"]
+    bb0 = top.dbbox()
+    g.box("dualgate", min(bb0.left, ring[0] - ne) - 0.5, bb0.bottom - 0.5, max(bb0.right, ring[2] + ne) + 0.5,
+          bb0.top + 0.5)
+    ports = list(dict.fromkeys(p["name"] for p in pins))
+    bb = top.dbbox()
+    info = dict(cell=cell_name, kind="switch_row", devices_spec=devices,
+                bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
+                size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
+                detail=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)])
+    return ly, top, info, ports
+
+
 # OA cascodes (g2-slot DEVICES.md v1): unit W 1 um L 1 um; P0C 1 (diode on vpc), P2C 2 (one 2 um finger),
 # P8C 8 (2 x 4 um), POC<j> 20 (5 x 4 um). Order: legs outside, core devices in the middle.
 OA_CASCODES = [("POC0", 4.0, 5, "co0", "d0"), ("POC1", 4.0, 5, "co1", "d1"), ("P8C", 4.0, 2, "c8", "vnc"),
