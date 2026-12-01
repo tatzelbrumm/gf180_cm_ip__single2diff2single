@@ -8,7 +8,7 @@ Session `session_01XU3KH7CNTL6zGpgZqFcbwB`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:43; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:47; later turns are not in this file.
 
 ## Turn 1 — 16:04
 
@@ -3494,7 +3494,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for 
 
 Updating the notes branch (RUNLOG, tool logs) and re-exporting the chat log.
 
-*[Update RUNLOG, re-export chat log, push notes (in the cloud container).]*
+*[Update RUNLOG, re-export chat log, push notes (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -3525,3 +3525,321 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for 
 ```
 
 </details>
+
+The re-exported chat log contains the user's email address twice, and it went into the commit I just pushed. Finding where it comes from.
+
+*[Locate the email address in the chat log (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher/chatlog && grep -n "cm.hardware" 2026-12-01_opus_migration_l1-passives.md | cut -c1-300
+```
+
+</details>
+
+*[Check whether the full address appears (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher/chatlog && grep -c "gmail\|hardware.software" 2026-12-01_opus_migration_l1-passives.md; grep -o "cm.hardware[^ \"]*" 2026-12-01_opus_migration_l1-passives.md
+```
+
+</details>
+
+False alarm: the two hits are my own check command (`grep -c "cm.hardware"`), recorded verbatim in the log. The address itself isn't in the file (0 matches for the domain or the full local part), so nothing private was pushed.
+
+Since my last report I've handled all six coordination messages. All 13 cells pass every check, and everything is pushed: design branch `claude/l1-passives` at `433622e` (latest `migration` merged), notes branch `sudel_buecher` in sync. All 13 cells were regenerated and passed after the generator changes; after merging `migration` I re-ran one cell, which passed. To rerun everything (about 5 minutes): `source .designinit && bash scripts/primitives/passives/run_all.sh`.
+
+- **Bandgap resistors (`bg_res`)** now follow the bandgap the slot session finished. All four resistors (R1A, R1B, R0, RC) are chains of one 1 × 6.63 µm stripe: 32, 29, 5 and 11 stripes. That gives 224.3 / 203.2 / 35.0 / 77.1 kΩ, each within ±0.7 % of the schematic, and the R1A/R1B ratio is within 0.14 %. The cell is 117.6 × 17.41 µm, inside the strip under the art. I searched unit lengths from 6 to 25 µm; longer stripes push the ratio errors to several percent.
+- **Temperature caveat for the bandgap:** at 6.63 µm, about 2.5 % of each stripe's resistance is in its contact heads, which have a much steeper temperature coefficient in the model. The resistors' temperature coefficient comes out around −1.1e-3/K instead of −0.95e-3/K for the pads' long stripes. I told the coordinator the bandgap should be re-simulated with the drawn segments.
+- **PNP array (`pnp8`)** is unchanged, since the new bandgap still uses 1 : 8 of the same transistor.
+- **Input-pad load caps (`capl_pair`)** are now 10 × 10 µm, as the input-pad session decided; the cell is 25.76 × 15.77 µm.
+- **New `deg_r6_ab` / `deg_r4_ab`** for the PMOS-array session: the `a` pins are on the top edge and the `b` pins on the bottom edge. Each `b` end drops on a thin Metal2 line in the gap between two resistor stripes, so no metal runs over a resistor body. A tighter guard ring pays for the extra routing row. Sizes are 42.20 × 45.29 µm and 31.00 × 44.09 µm, inside the 45.46 / 31.58 µm wide and 45.3 µm high channel they left. The original `deg_r4` (32.20 µm wide) would not have fit that channel. I sent them the pin positions.
+- **Pad free-zone fit:** `PRIMITIVES.md` section 6 now says which zone of the pad room map each pad cell fits. `deg_r6` fits only the large zone D0, and `capm_pair` fits only when rotated in the alternative pad layout.
+
+`PRIMITIVES.md`, `SUMMARY.md`, the run log and the chat log are all updated.
+
+## Turn 6 — 18:43
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+*[Try 3- and 2-unit degeneration arrays (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit && export USER=root PYTHONPATH=scripts/primitives; T=/var/tmp/claude-0/t8; rm -rf $T; for u in 3 2; do python3 -m passives.deg_r --units $u --l 36.3 --out $T --name deg_r$u | cut -c1-200; done
+```
+
+</details>
+
+`deg_r3` 26.60 × 43.49 µm and `deg_r2` 21.00 × 42.89 µm, both within the 32.75 µm band. Adding them to `run_all.sh` and running the checks.
+
+*[Generate and check deg_r3 and deg_r2 (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/passives/run_all.sh'
+s=open(p).read()
+old='''sel deg_r4_ab && gen deg_r4_ab deg_r --units 4 --l 36.3 --ab'''
+new='''sel deg_r4_ab && gen deg_r4_ab deg_r --units 4 --l 36.3 --ab
+# one-sided blocks of 3 and 2 units for l1-pmos-arrays' pmos_unit_stack6 / 4 (a block above and one below the stack,
+# pins facing it; the block above is this cell mirrored in y)
+sel deg_r3 && gen deg_r3 deg_r --units 3 --l 36.3
+sel deg_r2 && gen deg_r2 deg_r --units 2 --l 36.3'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+source .designinit && export USER=root; bash scripts/primitives/passives/run_all.sh deg_r3 deg_r2 2>&1 | grep -v '^{'; python3 -c "
+import json
+for c in ('deg_r3','deg_r2'):
+    m=json.load(open(f'macros/passives/layout/gds/{c}.json')); print(c, m['size_um'], m['body_y_um'], {k:(v[1],v[2]) for k,v in m['pins'].items()})"
+```
+
+</details>
+
+*[Document deg_r3/deg_r2, commit and push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l1-passives/PRIMITIVES.md'
+s=open(p).read()
+anchor="![deg_r6](img/deg_r6.png)"
+add='''### `deg_r3`, `deg_r2`: one-sided blocks of 3 and 2 units
+
+For l1-pmos-arrays' compact stacks `pmos_unit_stack6` / `pmos_unit_stack4` (their PRIMITIVES.md section 1b): one block
+above and one below the stack, pins facing it (the block above is the cell mirrored in y). Same stripes and pattern as
+`deg_r6`: d d | u0 u1 u2 | u2 u1 u0 | d d (common centroid within the block; units in different blocks match only as
+well as two blocks some 40 um apart do).
+
+| Cell | Size (um) | Pins on the top edge (x) |
+| --- | --- | --- |
+| `deg_r3` | 26.60 x 43.49 | a0 5.6, a1 8.4, a2 11.2, b2 14.0, b1 16.8, b0 19.6 |
+| `deg_r2` | 21.00 x 42.89 | a0 5.6, a1 8.4, b1 11.2, b0 14.0 |
+
+`vss`: ring, Metal1 label at (0.8, mid-height). Bodies on y 2.70 to 39.00. Checks: all pass (`summary.json`). **[V]**
+
+'''
+assert anchor in s; s=s.replace(anchor, add+anchor,1)
+s=s.replace("""| `deg_r4_ab` / `deg_r4` (out) | 31.00 x 44.09 / 32.20 x 44.09 | D0, D0', D1' |""","""| `deg_r4_ab` / `deg_r4` (out) | 31.00 x 44.09 / 32.20 x 44.09 | D0, D0', D1' |
+| `deg_r3` (in, x 2) / `deg_r2` (out, x 2) | 26.60 x 43.49 / 21.00 x 42.89 | D0, D0', D1', D2 / D3 rotated: no (17.75 um) |""")
+open(p,'w').write(s)
+p='docs/migration/l1-passives/SUMMARY.md'
+s=open(p).read()
+s=s.replace("""| `deg_r4_ab` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |""","""| `deg_r4_ab` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
+| `deg_r3` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
+| `deg_r2` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |""")
+s=s.replace("""9. **`deg_r6_ab` / `deg_r4_ab`** (a pins top, b pins bottom) exist for the channel of l1-pmos-arrays' unit arrays; the
+   integration picks them or `deg_r6` / `deg_r4`.""","""9. **`deg_r6_ab` / `deg_r4_ab`** (a pins top, b pins bottom) exist for the channel of l1-pmos-arrays' unit arrays,
+   **`deg_r3` / `deg_r2`** (one-sided blocks) for their compact stacks; the integration picks.""")
+s=s.replace("all 13 cells: generate, check, draw (about 5 min)","all 15 cells: generate, check, draw (about 6 min)")
+open(p,'w').write(s)
+EOF
+git add -A macros/passives scripts/primitives/passives docs/migration/l1-passives && git commit -q -m "l1-passives: deg_r3 / deg_r2, one-sided 3- and 2-unit degeneration blocks for l1-pmos-arrays' stacks (26.60 x 43.49, 21.00 x 42.89 um), all checks pass
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for i in 1 2 3 4; do git push -q origin claude/l1-passives 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Check whether slot DEVICES.md v3 is out (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-slot && git show origin/claude/g2-slot:docs/migration/g2-slot/DEVICES.md | head -6; git show origin/claude/g2-slot:docs/migration/g2-slot/DEVICES.md | grep -n "RVCM\|XR1A\|XR1B\|XR0\|XRC\|XQ" | head
+```
+
+</details>
+
+*[Read v3 bandgap and RVCM values (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/claude/g2-slot:docs/migration/g2-slot/DEVICES.md | sed -n 125,140p; git show origin/claude/g2-slot:docs/migration/g2-slot/DEVICES.md | grep -n -B2 -A8 "RVCM" | grep "|" | grep -i "xrvcm\|rvcm.*ppolyf" ; git ls-tree -r --name-only origin/claude/g2-slot | grep -i "vcm_rb/netlist\|bg_core_pd/netlist"; git show origin/claude/g2-slot:macros/bg_core_pd/netlist/source/bg_core_pd.spice | grep -n "^\.param\|r1a=\|r1b=\|r0=\|rc=" | head
+```
+
+</details>
+
+v3 values (all W 1 µm): R1A 259, R1B 235, R0 24, RC 75 µm and RVCM 216 µm. Searching one unit stripe length and counts for all five, since RVCM must use the same segment.
+
+*[Search stripe counts for v3 bandgap and RVCM (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+PYTHONPATH=scripts/primitives python3 - <<'EOF'
+from passives import rstripes
+import itertools
+tgt = {'R1A':259,'R1B':235,'R0':24,'RC':75,'RVCM':216}
+R = {k: rstripes.r_seg(1.0, v) for k,v in tgt.items()}
+out=[]
+for n0 in range(1,9):
+    base = R['R0']/n0
+    cands = {k: [max(1,int(R[k]/base)+d) for d in (-1,0,1,2)] for k in ('R1A','R1B','RC','RVCM')}
+    for a,b,c,v in itertools.product(cands['R1A'],cands['R1B'],cands['RC'],cands['RVCM']):
+        n={'R1A':a,'R1B':b,'R0':n0,'RC':c,'RVCM':v}
+        keys=['R1A','R1B','R0','RVCM']    # RC not in the fit (compensation only)
+        rs = sum(R[k]*n[k]/R[k]**2 for k in keys)/sum(n[k]**2/R[k]**2 for k in keys)
+        Lu = (rs - 2*85.45/0.9704)*0.9704/1000
+        err = {k: n[k]*rs/R[k]-1 for k in n}
+        worst=max(abs(err[k]) for k in keys)
+        tot=a+b+n0+c+v
+        if 5 <= Lu <= 25:
+            out.append((round(worst*100,2), round(abs(err['RC'])*100,2), n0, a, b, c, v, tot, round(Lu,2), {k: round(100*e,2) for k,e in err.items()}))
+out.sort()
+for o in out[:12]: print(o)
+EOF
+```
+
+</details>
+
+*[Find the RVCM instance line and its nets (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -h -n "RVCM\|rvcm" origin/claude/g2-slot -- 'macros/*.spice' | grep -v "^[0-9]*:\*" | head -5; git grep -h -n "^\.subckt vcm_rb\|^\.subckt pad_ref_rb\|^\.subckt bypass_rb" origin/claude/g2-slot -- 'macros/*.spice' | head
+```
+
+</details>
+
+RVCM runs `ivcm`–`vss`. Generating `bg_res` with the v3 values and a separate `rvcm` cell (same 1 × 7.90 µm unit stripe, for outside the art box), then checking both.
+
+*[Regenerate bg_res (v3) and new rvcm, check them (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/passives/run_all.sh'
+s=open(p).read()
+a=s.index('# Bandgap resistors of bg_core_pd')
+b=s.index("sel bg_res && gen bg_res bg_res")
+e=s.index('\n', b)
+s=s[:a]+'''# Bandgap resistors of bg_core_pd and the vcm resistor RVCM (g2-slot DEVICES.md v3, 19:00 UTC): ppolyf_u_1k_6p0
+# W 1 um, R1A 259 (ea-vss), R1B 235 (eb-vss), R0 24 (eb-e2), RC 75 um (vpg-vpc); RVCM 216 um (ivcm-vss), same segment.
+# One unit stripe 1 x 7.90 um (8.32 kOhm): R1A 32, R1B 29, R0 3, RC 9, RVCM 27 stripes, the count set with the smallest
+# ratio error over R1A / R1B / R0 / RVCM (all within 0.8 %; RC -3.4 %, compensation only). Odd chains end on the bottom
+# edge: eb (R1B, R0), vpg; RVCM's vss end vssv. bg_res under the art, rvcm outside the box (DEVICES.md v3).
+sel bg_res && gen bg_res bg_res --unit-l 7.90 --res R1A:ea:vssr:32,R1B:vssr:eb:29,R0:e2:eb:3,RC:vpc:vpg:9
+sel rvcm && gen rvcm bg_res --unit-l 7.90 --res RVCM:ivcm:vssv:27'''+s[e:]
+open(p,'w').write(s)
+EOF
+source .designinit && export USER=root; bash scripts/primitives/passives/run_all.sh bg_res rvcm 2>&1 | grep -v '^{\|^R1A\|^RVCM'; python3 -c "
+import json
+for c in ('bg_res','rvcm'):
+    m=json.load(open(f'macros/passives/layout/gds/{c}.json')); print(c, m['size_um'], m['area_um2'], {k:(v['stripes'],v['R_ohm']) for k,v in m['resistors'].items()}, {k:(v[1],v[2]) for k,v in m['pins'].items()})"
+```
+
+</details>
+
+Both pass: `bg_res` 112.0 × 18.08 µm, `rvcm` 47.6 × 14.49 µm. Computing the exact deviations from the v3 schematic for the documentation.
+
+*[Compute drawn vs schematic resistance deviations (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+PYTHONPATH=scripts/primitives python3 -c "
+from passives import rstripes
+t={'R1A':(259,32),'R1B':(235,29),'R0':(24,3),'RC':(75,9),'RVCM':(216,27)}
+ru=rstripes.r_seg(1.0,7.90); print('unit',round(ru,1))
+for k,(L,n) in t.items():
+    rs=rstripes.r_seg(1.0,L); print(k, round(n*ru/1e3,2), round(rs/1e3,2), round(100*(n*ru/rs-1),2))
+print('R1A/R1B', round(100*((32/29)/(rstripes.r_seg(1,259)/rstripes.r_seg(1,235))-1),2), 'RVCM/R1A', round(100*((27/32)/(rstripes.r_seg(1,216)/rstripes.r_seg(1,259))-1),2))"
+```
+
+</details>
+
+*[Document v3 bandgap resistors and rvcm, push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l1-passives/PRIMITIVES.md'
+s=open(p).read()
+a=s.index("**Values:** the bandgap of g2-slot DEVICES.md v2")
+b=s.index("New values: change the `--res` spec (name:a:b:stripes) and `--unit-l` in `run_all.sh`, rerun.")
+b=b+len("New values: change the `--res` spec (name:a:b:stripes) and `--unit-l` in `run_all.sh`, rerun.")
+s=s[:a]+'''**Values:** g2-slot DEVICES.md v3 (branch `claude/g2-slot`, 19:00 UTC; `macros/bg_core_pd/netlist/source/bg_core_pd.spice`
+there: `r1a=259u r0=24u r1b=235u rc=75u`, W 1 um), and the vcm resistor RVCM of `vcm_rb` (1 x 216 um, `ivcm` to vss),
+which must use the same segment. All five are built from one unit stripe of 1 x 7.90 um (8.32 kOhm typ, 25 C); the
+counts are the integer set with the smallest ratio error over R1A, R1B, R0 and RVCM among unit lengths 5 to 25 um
+(search in the run log; the 5.86 um set is 0.36 % at worst but needs 134 stripes instead of 100).
+
+| Resistor | Cell | Ends (top / bottom edge) | Stripes | R drawn (typ, 25 C) | Schematic | Difference |
+| --- | --- | --- | --- | --- | --- | --- |
+| R1A | `bg_res` | ea / vssr, both top | 32 | 266.1 kOhm | 267.1 kOhm | -0.35 % |
+| R1B | `bg_res` | vssr (top) / eb (bottom) | 29 | 241.2 kOhm | 242.3 kOhm | -0.47 % |
+| R0 | `bg_res` | e2 (top) / eb (bottom) | 3 | 24.95 kOhm | 24.91 kOhm | +0.17 % |
+| RC | `bg_res` | vpc (top) / vpg (bottom) | 9 | 74.85 kOhm | 77.46 kOhm | -3.37 % (compensation only) |
+| RVCM | `rvcm` | ivcm (top) / vssv (bottom) | 27 | 224.6 kOhm | 222.8 kOhm | +0.81 % |
+
+Ratios: R1A / R1B +0.13 %, RVCM / R1A +1.16 %. Schematic values by the model formula (`rstripes.r_seg`) for one stripe
+of the schematic's length. **[V]** by formula. The schematic should be back-annotated to these segments.
+
+Note for the bandgap: a 7.90 um stripe carries 2.1 % of its resistance in the two heads, whose temperature coefficient
+in the model is -7.92e-3 / K against -0.94e-3 / K of the body (`sm141064.ngspice:38861-38866`), so the chains' first-
+order TC is about -1.09e-3 / K instead of -0.97e-3 / K of the pads' 36.3 um stripes. **[I]** The back-annotated
+simulation shows its effect.
+
+`bg_res`: 112.00 x 18.08 um (2025 um2), under the art; pins (Metal2) top edge (y 18.08): ea 5.6, vpc 16.8, e2 57.4,
+vssr 106.4; bottom edge (y 0): eb 54.6, vpg 56.0; ring `sub` (Metal1 label at (0.8, 9.04)).
+`rvcm`: 47.60 x 14.49 um (690 um2), outside the art box with the bypass (DEVICES.md v3); pins ivcm (5.6, top edge
+y 14.49), vssv (22.4, bottom edge); ring `sub`. Same stripe, orientation and pitch as `bg_res`; it matches `bg_res` as
+well as two separate rows can (the slot places them apart).
+`vssr`, `vssv` (to ground, `vss` in the slot) and `sub` (the rings) are separate pins, one net in the slot.
+New values: change the `--res` spec (name:a:b:stripes) and `--unit-l` in `run_all.sh`, rerun.'''+s[b:]
+s=s.replace("| `bg_res` | 17.41 | 117.60 | yes |","| `bg_res` | 18.08 | 112.00 | yes |\n| `rvcm` (outside the box) | 14.49 | 47.60 | yes |")
+s=s.replace("## 5. Slot primitives under `papst_text`: `pnp8`, `bg_res` (and `capb_cb`)","## 5. Slot primitives: `pnp8`, `bg_res`, `rvcm` (and `capb_cb`)")
+open(p,'w').write(s)
+p='docs/migration/l1-passives/SUMMARY.md'
+s=open(p).read()
+s=s.replace("""6. **Bandgap passives follow g2-slot DEVICES.md v2** (branch `claude/g2-slot`, `0c6abd5`): R1A / R1B / R0 / RC
+   built from one unit stripe of 1 x 6.63 um, 32 / 29 / 5 / 11 stripes (all within +-0.7 % of the schematic; the
+   schematic should be back-annotated to these segments); PNPs Q1 : Q2 = 1 : 8 `pnp_05p00x05p00`.""","""6. **Bandgap passives follow g2-slot DEVICES.md v3** (branch `claude/g2-slot`, 19:00 UTC): R1A / R1B / R0 / RC and
+   the vcm resistor RVCM built from one unit stripe of 1 x 7.90 um, 32 / 29 / 3 / 9 / 27 stripes (R1A, R1B, R0, RVCM
+   within 0.81 % of the schematic, RC -3.4 %; the schematic should be back-annotated to these segments); RVCM in its
+   own cell `rvcm` for outside the art box; PNPs Q1 : Q2 = 1 : 8 `pnp_05p00x05p00`.""")
+s=s.replace("""| `bg_res` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |""","""| `bg_res` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
+| `rvcm` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |""")
+s=s.replace("""| slot primitives under `papst_text` 33 um high or less | `pnp8` 29.84, `capb_cb` 17.77, `bg_res` 17.41 um **[V]**""","""| slot primitives under `papst_text` 33 um high or less | `pnp8` 29.84, `bg_res` 18.08 um **[V]**; `capb_cb` (17.77) and `rvcm` (14.49) now go outside the box (DEVICES.md v3)""")
+s=s.replace("""- **Bandgap:** `bg_res` uses 6.63 um unit stripes (the best ratio accuracy); their heads (2.5 % of the resistance,
+  TC -7.9e-3 / K in the model) make the chains' TC about -1.1e-3 / K instead of -0.95e-3 / K. The bandgap should be
+  re-simulated with the drawn segments.""","""- **Bandgap:** `bg_res` / `rvcm` use 7.90 um unit stripes; their heads (2.1 % of the resistance, TC -7.9e-3 / K in
+  the model) make the chains' TC about -1.09e-3 / K instead of -0.97e-3 / K of the pads' stripes. The bandgap and vcm
+  should be re-simulated with the drawn segments. RVCM in its own cell matches `bg_res` only as two separate rows do.""")
+s=s.replace("all 15 cells: generate, check, draw (about 6 min)","all 16 cells: generate, check, draw (about 6 min)")
+open(p,'w').write(s)
+EOF
+grep -c "rvcm" docs/migration/l1-passives/PRIMITIVES.md docs/migration/l1-passives/SUMMARY.md; git add -A macros/passives scripts/primitives/passives docs/migration/l1-passives && git commit -q -m "l1-passives: bg_res from g2-slot DEVICES.md v3 (R1A/R1B/R0/RC = 32/29/3/9 stripes of 1 x 7.90 um) and rvcm (RVCM 27 stripes, same segment), all within 0.81 % except RC; both pass all checks
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CNTL6zGpgZqFcbwB" && for i in 1 2 3 4; do git push -q origin claude/l1-passives 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*

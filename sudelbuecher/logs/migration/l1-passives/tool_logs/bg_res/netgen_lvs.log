@@ -25,13 +25,13 @@ Logging to file "/home/user/gf180_cm_ip__single2diff2single/macros/passives/veri
 Circuit ppolyf_u_1k_6p0 contains no devices.
 
 Contents of circuit 1:  Circuit: 'bg_res'
-Circuit bg_res contains 81 device instances.
-  Class: ppolyf_u_1k_6p0       instances:  81
-Circuit contains 80 nets.
+Circuit bg_res contains 77 device instances.
+  Class: ppolyf_u_1k_6p0       instances:  77
+Circuit contains 76 nets.
 Contents of circuit 2:  Circuit: 'bg_res'
-Circuit bg_res contains 81 device instances.
-  Class: ppolyf_u_1k_6p0       instances:  81
-Circuit contains 80 nets.
+Circuit bg_res contains 77 device instances.
+  Class: ppolyf_u_1k_6p0       instances:  77
+Circuit contains 76 nets.
 
 Circuit was modified by parallel/series device merging.
 New circuit summary:

@@ -93,3 +93,12 @@ Tool logs of every cell: `tool_logs/<cell>/` (Magic DRC, extraction, netgen, KLa
   Plain `deg_r4` (32.20) would not fit their 31.58 um. Pushed `c80d8d2`; told l1-pmos-arrays with pin positions.
 - All 13 cells regenerated with the changed engine: all pass. PRIMITIVES.md (zone fit table), SUMMARY.md updated;
   `migration` `afa32f0` merged, one cell rechecked after the merge. Pushed `433622e`; coordinator told.
+
+**19:00-19:25.**
+- l1-pmos-arrays changed to compact stacks with each unit's two sources on one edge: `deg_r3` / `deg_r2` (one-sided
+  blocks, 26.60 x 43.49 / 21.00 x 42.89 um), pass. Pushed `a2d5dd9`, told them (with the remark that 3 + 3 blocks
+  match across blocks only as two rows 40 um apart do).
+- g2-slot DEVICES.md v3: bandgap retuned (R1A 259, R1B 235, R0 24, RC 75 um) and RVCM 216 um (ivcm-vss), same segment.
+  Count search over R1A, R1B, R0, RVCM (RC excluded from the fit): 5.86 um unit 0.36 % worst but 134 stripes; chose
+  7.90 um: 32 / 29 / 3 / 9 / 27 stripes, 100 in all, worst 0.81 % (RVCM), RC -3.4 %. `bg_res` 112.00 x 18.08 um,
+  `rvcm` 47.60 x 14.49 um (outside the box), both pass. Pushed `a242703`, coordinator told.
