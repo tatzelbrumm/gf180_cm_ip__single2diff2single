@@ -43,6 +43,17 @@ Source: `verification/sim/results/stress.csv`. Current into the pad (mA; positiv
 - **off, DVDD 5.5 V**: pad -1.00 V: -254 .. -45.9; pad -0.50 V: -1.06 .. -0.00144; pad 0.00 V: -1.33e-06 .. -2.05e-07; pad 1.00 V: -1.6e-07 .. 6.07e-06; pad 2.75 V: -6.28e-08 .. 1.01e-05; pad 5.50 V: 8.8e-08 .. 1.93e-05; pad 6.00 V: 8.75e-06 .. 0.58; pad 6.50 V: 71.6 .. 334; `ana` -0.93 V .. 6.41
 - **unpowered, DVDD 0.0 V**: pad -1.00 V: -254 .. -45.9; pad -0.50 V: -1.06 .. -0.00144; pad 0.00 V: -6.29e-20 .. 4.04e-25; pad 1.00 V: 71.5 .. 334; pad 2.75 V: 1.32e+20 .. 1.3e+34; pad 5.50 V: 8.51e+54 .. 3.62e+93; pad 6.00 V: 1.82e+61 .. 2.33e+104; pad 6.50 V: 3.87e+67 .. 1.5e+115; `ana` -0.93 V .. 1.20
 
+### Ring unpowered and floating (1 MOhm from DVDD to ground, DVSS = 0, pad driven through 1 kOhm; tt / ff / ss x 3 temperatures)
+
+Source: `verification/sim/results/float.csv`. The pad back-powers the ring through the output PMOS drain diodes and the resistor-block diode:
+
+| source (V) | pad (V) | DVDD (V) | source current (mA) |
+|---|---|---|---|
+| 1.0 | 1.00 .. 1.00 | 0.51 .. 0.76 | 0.000508 .. 0.00077 |
+| 3.3 | 3.30 .. 3.30 | 2.67 .. 3.01 | 0.00267 .. 0.00302 |
+| 5.5 | 5.49 .. 5.50 | 4.85 .. 5.19 | 0.00485 .. 0.00521 |
+| 6.5 | 6.49 .. 6.49 | 5.84 .. 6.18 | 0.00584 .. 0.00621 |
+
 ### Device voltages at DVDD 5.5 V (enabled, vd = -3 / -1 / 0 / 1 / 3 V, tt / ff / ss, -40 / 125 C)
 
 Source: `verification/sim/results/devvolt_5v5_enabled.csv`. The ten largest, by max(|Vgs|, |Vds|, |Vgd|):
