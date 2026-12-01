@@ -21,3 +21,12 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - Owner: every circuit that can go under `papst_text` (except metal-stack capacitors) uses no Metal4/Metal5, if
   possible no Metal3. Broadened the rule from references/replica bias to every slot circuit that fits, control
   included (`18a380e`); messaged `g2-slot`, `l1-logic-macros` and the three primitive sessions.
+- 15:07: `g2-slot` pushed `docs/migration/g2-slot/INTERFACE.md` (branch `claude/g2-slot`); forwarded to
+  `l1-logic-macros` (fail-safe question) and `g1-test-decks`.
+- 15:14: `l1-nmos-arrays` reported a broken container: `/foss/setup.log` has `SRC_APT_FAILED`, `MAGIC_FAILED`,
+  `NETGEN_FAILED`, no `APT_OK` (archive.ubuntu.com 503 at setup time). Same in my container: no KLayout binary, no
+  Tcl/Tk, Magic 8.3.685 (refuses the PDK tech), no CACE. apt answered 200 again by 15:15. Wrote
+  `scripts/env/repair_setup.sh` (reruns the failed steps of the environment setup script), ran it here: KLayout
+  0.30.12, Magic 8.3.706 with PDK tech loading, netgen 1.5.332, xschem 3.4.8RC, CACE 2.11.0 (log `/foss/repair.log`).
+  On `migration` at `d20e6fe` with a new bullet in `COMMON_RULES.md` section 3; all eleven sessions told to merge
+  and run it. Python re-implementations of DRC/LVS do not count as acceptance.

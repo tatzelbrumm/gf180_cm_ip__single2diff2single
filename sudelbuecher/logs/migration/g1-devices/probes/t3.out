@@ -1,0 +1,11 @@
+Note: No compatibility mode selected!
+Circuit: * nf convention probe
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+Using SPARSE 1.3 as Direct Linear Solver
+No. of Data Rows : 1
+@m.x1.m0[id] = 2.598542e-04
+@m.x2.m0[id] = 5.189552e-04
+@m.x3.m0[id] = 2.606364e-04
+@m.x4.m0[id] = 5.197083e-04
+@m.x5.m0[id] = 5.197083e-04
+Note: Simulation executed from .control section 

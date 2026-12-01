@@ -1,0 +1,59 @@
+# RUNLOG g1-pad-devices
+
+Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pad-devices` of
+`tatzelbrumm/gf180_cm_ip__single2diff2single`, folder `macros/gf180_cm_io/`. Tool outputs cited below are in
+`outputs/` next to this file.
+
+## 2026-12-01
+
+- 15:00 Read `docs/launch/COMMON_RULES.md`, `docs/launch/G1_pad_devices_TASK.md`, `CLAUDE.md`, `scripts/pad_gut/README.md`,
+  `scripts/pcells/README.md`, `docs/PAD_STRUCTURES.md` sections 3-6 and 16, the gut reports, and the PDK pad netlist
+  (`gf180mcu_ocd_io.spice`: `io_out`, `io_out_24`, `drive_select`, `drive_select_24`, `in_c`, `bi_24t`).
+- 15:05 Magic, netgen, xschem could not start: `libtcl8.6.so` missing; `apt-get` over http got 503, `archive.ubuntu.com`
+  over https was reset by the proxy. Fetched Tcl/Tk and libGLU from conda-forge into `/opt/condalibs`; running Magic
+  with them via `LD_LIBRARY_PATH` was refused by the session's permission classifier. Did not retry. Continued without
+  Magic: wrote a KLayout-Python device extraction (`scripts/kl_extract_pad.py`) to get the gate groups.
+- 15:12 Gate groups (KLayout extraction, both pads): `ng0`..`ng7` one NMOS finger each; `pg0 pg3 pg4 pg7` the two
+  fingers of one PMOS leg each; `pg1`+`pg2`, `pg5`+`pg6` the two single-finger stubs of one leg each. No gate stub is
+  shared between legs. Matches the PDK netlist (per `drive_select`: two NMOS on own gates, one 2-finger PMOS, one
+  1-finger PMOS).
+- 15:15 Per-finger drain areas on PAD from the layout: 152 / 187 um2 (24T N / P), 156 / 124 um2 (16T N / P). The PDK
+  netlist's formula values (0.18 um diffusion, e.g. 6.7 um2) are about 20 x smaller; the reference netlists carry the
+  drawn values.
+- 15:18 Item 1: `scripts/make_pad_views.py` writes reference subcircuits, xschem label-draft sheets and symbols for
+  `gf180_cm_io__asig_in`, `__asig_out_norep`, `__asig_out` (replica legs N1, P2). ngspice operating point with the PDK
+  models: V_GS(nrep) 0.842 V, V_SG(prep) 1.048 V at 100 uA (`outputs/tb_op_gutted_pads.txt`). Python round trip of the
+  sheets: identical; KLayout-Python comparison against the gutted GDS: 28/28 devices (`outputs/*.kl_python.txt`).
+  Pushed (commit `92bbe8d`).
+- 15:28 Item 4: `scripts/free_zone.py`, `docs/ROOM_AND_LAYERS.md`, drawings. Stub extents and label positions agree
+  with both gut reports, 17 of 17 each (`outputs/free_zone_*.md`). First stub comparison used the merged Metal2 polygon
+  and disagreed; the gut report records the base cell's own Metal1+Metal2 shapes of each stub net, so the check now
+  uses that with hierarchical Metal1/Via1/Metal2 connectivity. Found: a VSS P+ tap ring along the top and side edges
+  around the free zone; the zone is outside both ISOSUB regions. Pushed (commit `17af2bc`).
+- 15:30 The coordinator's RUNLOG on this branch reports the same broken container and a repair script on `migration`
+  (`scripts/env/repair_setup.sh`, `d20e6fe`); `COMMON_RULES.md` now says to run it first and that Python
+  re-implementations do not count as acceptance. Merged `migration`, read the script, ran it: KLayout 0.30.12, Magic
+  8.3.706, netgen 1.5.332, xschem 3.4.8RC, CACE 2.11.0, `magic+PDK tech: ok` (`outputs/repair.log`).
+- 15:31 First Magic/netgen run with `sak-lvs.sh` on the gutted input pad: mismatch, for two reasons that are not device
+  errors: (1) the stub labels sit in the base cell, so after flattening they are hierarchical names, not pins; (2) the
+  DVDD/DVSS rail bands are separate pieces inside one pad (joined by the ring outside), and Magic renames them
+  `DVDD_uq0`... Fix: `scripts/make_pad_layouts.py` moves the stub labels to the pad's top cell (and removes cells left
+  over from gutting); `scripts/lvs_magic.sh` = the `sak-lvs.sh` steps plus `extract unique notopports`.
+- 15:33 Item 3: `make_pad_layouts.py` replaces `comp018green_out_paddrv_24T` in the output pad's base cell by a static
+  `esd_outdrv` 24T, `n_replica=1`, `p_replica=2`, `diode` on, same placement (r0 3.98, 7.325); labels `ng2`, `ng3` ->
+  `nrep`, `pg3` -> `prep`. Kept the default choice of the PCell README (variant already verified there): middle legs,
+  and the PMOS replica on a single wide stub (`pg3`, 7.7 um) in the middle of the pad.
+- 15:34 LVS then matched topologically but reported `s_sab`/`d_sab` property errors on the 2-finger PMOS groups:
+  netgen merges the two mirrored parallel fingers and keeps one finger's properties. `scripts/netgen_setup_pads.tcl`
+  = PDK setup + `parallel disable` for `*_dss` (both netlists have one device per finger, so this is stricter). First
+  attempt used `parallel none`, which is not valid per device (no effect, hidden by `catch`); `disable` works. Also
+  fixed `lvs_magic.sh` to count property errors as a mismatch.
+- 15:37 Magic/netgen LVS: circuits match uniquely, no property errors, for `asig_in`, `asig_out` (replicas),
+  `asig_out_norep`, against the reference netlists and against the xschem netlists of the sheets
+  (`outputs/*.lvs.out`). Negative test (replica layout vs norep netlist): mismatch. DVSS and VSS come out as separate
+  pins (Magic honours ISOSUB).
+- 15:37 KLayout DRC, PDK deck, variant gf180mcuD, deep: both delivered pads and the unmodified gutted output pad show
+  `PL.8` 1 and `DCF.1a` 1 only (`outputs/drc_summary.txt`).
+- 15:40 xschem batch netlists of the three sheets (template recipe): 28 devices each, no missing symbols; identical to
+  the reference netlists except that xschem omits `m=1` on resistors and diodes. Pushed items 2 and 3 (commit
+  `260830a`).
