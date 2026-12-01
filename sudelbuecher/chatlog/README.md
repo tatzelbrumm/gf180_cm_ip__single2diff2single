@@ -64,3 +64,6 @@ One `[file](file)` + one sentence per log. The logs are made with [`export_chatl
 
 [2026-12-01_sonnet_migration_g1-devices.md](2026-12-01_sonnet_migration_g1-devices.md)
 : Migration session g1-devices (branch `claude/g1-devices`): what the 6 V devices can do between 3.0 and 5.5 V; model sweeps, foundry limits, `_dss` against plain devices, MOS capacitors, `ppolyf_u_1k`, mismatch recipe. Results: `docs/migration/g1-devices/SUMMARY.md` on that branch, notes `../logs/migration/g1-devices/`.
+
+[2026-12-01_opus_migration_g1-klayout-flow.md](2026-12-01_opus_migration_g1-klayout-flow.md)
+: Migration session g1-klayout-flow (branch `claude/g1-klayout-flow`): container repair after the apt 503, the template's recipes reproduced, decision "KLayout LVS works for plain 6 V devices: yes (with `combine=true`)", the `gf180prim` layout library and the first cell `macros/g1_pmos_pair_res`. Results: `docs/migration/g1-klayout-flow/FLOW.md` and `SUMMARY.md` on that branch, notes `../logs/migration/g1-klayout-flow/`.
