@@ -4,7 +4,7 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/g2-inpu
 `macros/gf180mcu_IOPadSingle2Diff/netlist/source/` (`s2d_units.spice`, `s2d_mpdda.spice`, `s2d_pd.spice`,
 `s2d_pad_in.spice`, `gf180_cm_io__asig_in.spice` (vendored from g1-pad-devices), `gf180mcu_IOPadSingle2Diff.spice`). This file follows them; when they change, it changes.
 
-**Version 2, 2026-12-01** (v1 had tails L 4 um; v2 takes the shared unit cell exactly as the output pad has it, and the pad subcircuit of g1-pad-devices). Sizes are plausible (working at typical / ss / ff / sf / fs, -40 / 27 / 125 C, 3.0 to 5.5 V
+**Version 3, 2026-12-01** (v3: fail-safe enable `s2d_en`, section 4b; v1 had tails L 4 um; v2 took the shared unit cell exactly as the output pad has it, and the pad subcircuit of g1-pad-devices). Sizes are plausible (working at typical / ss / ff / sf / fs, -40 / 27 / 125 C, 3.0 to 5.5 V
 at schematic level; see `SUMMARY.md`), not final. Layout wins: tell this session (or write in your own notes) where a
 layout choice departs from this table, and the schematic is back-annotated.
 
@@ -74,6 +74,17 @@ IHP layout: "tub" wells). Tying the input bulks to `vdd` instead raises |Vth| by
 | BNC | nfet_06v0 | 1u | 15u | 1 | 2.0 | vbnc, vbnc, vss, vss | none (cascode bias) |
 | BPC | pfet_06v0 | 2u | 6u | 1 | 2.0 | vbpc, vbpc, vdd, vdd | none (cascode bias) |
 
+## 4b. `s2d_en` (one instance; fail-safe enable, new in v3)
+
+The pad is off whenever `en_3v3` is low (g2-slot `INTERFACE.md`). The complement `en_b` is made here; the port
+`en_3v3_b` is no longer used inside. `en_b` replaces `en_3v3_b` at TDN, TPN, TNN.
+
+| Device | Type | W | L | nf | Nets (D G S B) | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| IN | nfet_06v0 | 2u | 1u | 1 | en_b, en_3v3, vss, vss | ratioed inverter, pull-down |
+| IP | pfet_06v0 | 1u | 50u | 1 | en_b, vss, vdd, vdd | always-on load: 1 to 4 uA while enabled, 0 while disabled |
+| KP | nfet_06v0 | 1u | 50u | 1 | en_3v3, en_b, vss, vss | keeper pull-down on en_3v3, on only while disabled (at most 23 uA against the slot's driver) |
+
 ## 5. `s2d_pad_in` = `gf180_cm_io__asig_in` (g1-pad-devices, `claude/g1-pad-devices` `17af2bc`) + gate ties
 
 | Device | Type | Size | Nets | Notes |
@@ -111,8 +122,8 @@ Only RN and RP are new devices in the pad block; all other rows are already draw
 | N cascodes | 80 |
 | load capacitors CLP, CLN | 450 |
 | bias tree | 421 |
-| switches, gate ties RN / RP | 16 |
-| **total** | **about 4450** |
+| switches, gate ties RN / RP, enable cell | 118 |
+| **total** | **about 4550** |
 
 With a usual analog layout efficiency of 40 to 50 % (guard rings, 15 n-wells of which 12 are floating input tubs,
 6 V well spacings) this is about 9000 to 11000 um2, against about 7500 um2 free in the pad including the resistor-and-diode block (g1-pad-devices,

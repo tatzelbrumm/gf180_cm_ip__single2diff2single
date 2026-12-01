@@ -42,3 +42,16 @@ XBN vbn vbn vss vss nfet_06v0 W=6u L=6u nf=1
 XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=15u nf=1
 XBPC vbpc vbpc vdd vdd pfet_06v0 W=2u L=6u nf=1
 .ends s2d_bias_diodes
+
+* --- s2d_en: fail-safe enable (g2-slot docs/migration/g2-slot/INTERFACE.md on claude/g2-slot: the pad must switch off on
+*     en_3v3 low alone; en_3v3_b is also about 0 V when the slot is unpowered). The complement en_b is made here, on the
+*     ring, by a ratioed inverter: NMOS IN (gate en_3v3, 3.3 V logic) against a long PMOS load IP (gate on vss, always on).
+*     Enabled: IN pulls en_b to vss, static current through IP (about 1 to 5 uA from the ring). Disabled: IN off, no
+*     static current, en_b = vdd (ring). Keeper KP: a weak pull-down on en_3v3, gate en_b, on only while disabled, so it
+*     holds en_3v3 at vss when the slot's driver is unpowered and costs nothing while enabled. The slot's driver
+*     overrides it (KP about 5 to 20 uA at most).
+.subckt s2d_en vdd vss en_3v3 en_b
+XIN en_b en_3v3 vss vss nfet_06v0 W=2u L=1u nf=1
+XIP en_b vss vdd vdd pfet_06v0 W=1u L=50u nf=1
+XKP en_3v3 en_b vss vss nfet_06v0 W=1u L=50u nf=1
+.ends s2d_en
