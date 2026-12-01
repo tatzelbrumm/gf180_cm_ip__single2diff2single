@@ -10,7 +10,7 @@
 * inside (it is about 0 V when the slot is unpowered, so it cannot carry the off state).
 * Xp: the gutted pad gf180_cm_io__asig_in (g1-pad-devices) with its clamp gates tied off (s2d_pad_in.spice). The amplifier input is
 * the protected node ana, not the pad.
-* Includes: s2d_units.spice s2d_mpdda.spice s2d_pd.spice s2d_pad_in.spice gf180_cm_io__asig_in.spice
+* Includes: s2d_units.spice s2d_mpdda.spice s2d_pd.spice s2d_pad_in.spice ../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice
 .subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b
 Xp DVDD DVSS VDD VSS pad ana s2d_pad_in
 Xe DVDD DVSS en_3v3 en_b s2d_en

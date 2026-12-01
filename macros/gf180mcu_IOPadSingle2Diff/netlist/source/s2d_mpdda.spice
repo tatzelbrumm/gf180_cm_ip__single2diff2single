@@ -34,7 +34,7 @@ XCYC vdd vbnc yc vss nfet_06v0 W=10u L=2u nf=1
 * CMFB diode: replica of a load with its cascode (gate at the cascode's drain)
 XD dd vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=2
 XDC vcmfb vbpc dd vdd pfet_06v0 W=10u L=2u nf=1
-* --- built-in load: cap_nmos_06v0, gate on the output, 15 x 15 um = 0.49 pF above 1 V (2.18 fF/um2)
-XCLP voutp vss cap_nmos_06v0 c_width=15u c_length=15u
-XCLN voutn vss cap_nmos_06v0 c_width=15u c_length=15u
+* --- built-in load: cap_nmos_06v0, gate on the output, 10 x 10 um = 0.22 pF above 1 V (coordinator 2026-12-01, area; was 15 x 15) (2.18 fF/um2)
+XCLP voutp vss cap_nmos_06v0 c_width=10u c_length=10u
+XCLN voutn vss cap_nmos_06v0 c_width=10u c_length=10u
 .ends s2d_mpdda

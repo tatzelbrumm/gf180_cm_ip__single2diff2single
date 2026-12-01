@@ -1,7 +1,7 @@
 * SPDX-FileCopyrightText: 2026 Christoph Maier
 * SPDX-License-Identifier: Apache-2.0
-* s2d_pad_in: the gutted input pad gf180_cm_io__asig_in (session g1-pad-devices, gf180_cm_io__asig_in.spice here, a
-* vendored copy) with its clamp gates tied off, as in the IHP input pad (s2d_pad_esd: rppd gate ties RP / RN):
+* s2d_pad_in: the gutted input pad gf180_cm_io__asig_in (session g1-pad-devices,
+* macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice) with its clamp gates tied off, as in the IHP input pad (s2d_pad_esd: rppd gate ties RP / RN):
 *   - the 8 NMOS gate stubs ng0..ng7 joined (Metal2) to ng, through RN to DVSS;
 *   - the 8 PMOS gate stubs pg0..pg7 joined to pg, through RP to DVDD;
 *   RN, RP: ppolyf_u_1k_6p0 1u x 5u (about 5.3 kOhm). The output transistors are off in operation and act as clamps

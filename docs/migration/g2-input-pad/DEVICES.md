@@ -2,9 +2,10 @@
 
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/g2-input-pad`. Source netlists:
 `macros/gf180mcu_IOPadSingle2Diff/netlist/source/` (`s2d_units.spice`, `s2d_mpdda.spice`, `s2d_pd.spice`,
-`s2d_pad_in.spice`, `gf180_cm_io__asig_in.spice` (vendored from g1-pad-devices), `gf180mcu_IOPadSingle2Diff.spice`). This file follows them; when they change, it changes.
+`s2d_pad_in.spice`, `macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice` (g1-pad-devices), `gf180mcu_IOPadSingle2Diff.spice`). This file follows them; when they change, it changes.
 
-**Version 3, 2026-12-01** (v3: fail-safe enable `s2d_en`, section 4b; v1 had tails L 4 um; v2 took the shared unit cell exactly as the output pad has it, and the pad subcircuit of g1-pad-devices). Sizes are plausible (working at typical / ss / ff / sf / fs, -40 / 27 / 125 C, 3.0 to 5.5 V
+**Version 4, 2026-12-01** (v4, coordinator decisions: shared-cell tails L 4 um in both pads, load capacitors 10 x 10 um;
+sinks stay L 6 um, see section 7. v3: fail-safe enable `s2d_en`, section 4b; v1 had tails L 4 um; v2 took the shared unit cell exactly as the output pad has it, and the pad subcircuit of g1-pad-devices). Sizes are plausible (working at typical / ss / ff / sf / fs, -40 / 27 / 125 C, 3.0 to 5.5 V
 at schematic level; see `SUMMARY.md`), not final. Layout wins: tell this session (or write in your own notes) where a
 layout choice departs from this table, and the schematic is back-annotated.
 
@@ -22,7 +23,7 @@ Shared with the output pad and the replica bias (common rules); identical to `ma
 
 | Device | Type | W | L | nf | Id | Nets (D G S B) | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Ta, Tb | pfet_06v0 | 20u | 6u | 2 | 5.1 | sa/sb, vbp, vdd, vdd | split tails; match each other, all 12 tails, BP and PBN |
+| Ta, Tb | pfet_06v0 | 20u | 4u | 2 | 5.1 | sa/sb, vbp, vdd, vdd | split tails; match each other, all 12 tails, BP and PBN |
 | Ma | pfet_06v0 | 20u | 1u | 2 | 5.1 | y, gp, sa, **sa** | input; **bulk = source: own n-well** |
 | Mb | pfet_06v0 | 20u | 1u | 2 | 5.1 | x, gn, sb, **sb** | input; **bulk = source: own n-well** |
 | R3..R0 | ppolyf_u_1k_6p0 | 1u | 36.3u | - | - | sa-n1-n2-n3-sb, body vss | 4 segments in series, 37.5 kOhm each, 150 kOhm total |
@@ -49,7 +50,7 @@ IHP layout: "tub" wells). Tying the input bulks to `vdd` instead raises |Vth| by
 | D | pfet_06v0 | 24u | 4u | 2 | 5.1 | dd, vcmfb, vdd, vdd | L (CMFB diode, a replica of a load) |
 | LPC, LNC | pfet_06v0 | 10u | 2u | 1 | 5.1 | voutp / voutn, vbpc, lp / ln, vdd | CP |
 | DC | pfet_06v0 | 10u | 2u | 1 | 5.1 | vcmfb, vbpc, dd, vdd | CP |
-| CLP, CLN | cap_nmos_06v0 | 15u | 15u | - | - | voutp / voutn (gate), vss | C: 0.49 pF each above 1 V |
+| CLP, CLN | cap_nmos_06v0 | 10u | 10u | - | - | voutp / voutn (gate), vss | C: 0.22 pF each above 1 V |
 
 ## 3. `s2d_mpdda_pd` (core + output ties to `vcm` while disabled)
 
@@ -67,9 +68,9 @@ IHP layout: "tub" wells). Tying the input bulks to `vdd` instead raises |Vth| by
 | NI | nfet_06v0 | 6u | 6u | 1 | 5.0 | ni, ni, vss, vss | N (input diode) |
 | NBP | nfet_06v0 | 6u | 6u | 1 | 5.1 | vbp, ni, vss, vss | N |
 | NBPC | nfet_06v0 | 2.4u | 6u | 1 | 2.0 | vbpc, ni, vss, vss | N (ratio 0.4) |
-| PBN | pfet_06v0 | 20u | 6u | 2 | 5.1 | vbn, vbp, vdd, vdd | T (= a tail) |
-| PBNC | pfet_06v0 | 8u | 6u | 1 | 2.0 | vbnc, vbp, vdd, vdd | T (ratio 0.4) |
-| BP | pfet_06v0 | 20u | 6u | 2 | 5.1 | vbp, vbp, vdd, vdd | T (diode = a tail) |
+| PBN | pfet_06v0 | 20u | 4u | 2 | 5.1 | vbn, vbp, vdd, vdd | T (= a tail) |
+| PBNC | pfet_06v0 | 8u | 4u | 1 | 2.0 | vbnc, vbp, vdd, vdd | T (ratio 0.4) |
+| BP | pfet_06v0 | 20u | 4u | 2 | 5.1 | vbp, vbp, vdd, vdd | T (diode = a tail) |
 | BN | nfet_06v0 | 6u | 6u | 1 | 5.1 | vbn, vbn, vss, vss | S (diode = one sink finger) |
 | BNC | nfet_06v0 | 1u | 15u | 1 | 2.0 | vbnc, vbnc, vss, vss | none (cascode bias) |
 | BPC | pfet_06v0 | 2u | 6u | 1 | 2.0 | vbpc, vbpc, vdd, vdd | none (cascode bias) |
@@ -116,22 +117,24 @@ Only RN and RP are new devices in the pad block; all other rows are already draw
 
 | Block | Area um2 |
 | --- | --- |
-| 6 units (tails 6 x 240, inputs 6 x 40, resistors 6 x 145) | 2550 |
+| 6 units (tails 6 x 160, inputs 6 x 40, resistors 6 x 145) | 2070 |
 | sinks SX, SY, SXC, SYC | 576 |
 | loads LP, LN, D and P cascodes | 348 |
 | N cascodes | 80 |
-| load capacitors CLP, CLN | 450 |
-| bias tree | 421 |
+| load capacitors CLP, CLN | 200 |
+| bias tree | 381 |
 | switches, gate ties RN / RP, enable cell | 118 |
-| **total** | **about 4550** |
+| **total** | **about 3780** |
 
 With a usual analog layout efficiency of 40 to 50 % (guard rings, 15 n-wells of which 12 are floating input tubs,
 6 V well spacings) this is about 9000 to 11000 um2, against about 7500 um2 free in the pad including the resistor-and-diode block (g1-pad-devices,
 `macros/gf180_cm_io/docs/free_zone_asig_in.md` on `claude/g1-pad-devices`: COMP / Poly2 free rectangles 70 x 54.75,
 70 x 35, 2 x 17.75 x 47.25 um, 7960 um2 gross around the
-resistor-and-diode block. **Over budget by a factor of about 1.2 to 1.5.** The shared unit cell's L 6 um tails
-cost 480 um2 here against L 4 um (v1), for 0.03 V more window at 3.0 V and 0.5 mV less offset sigma; if the
-layout needs the room, L 4 um is the first proposal for the shared cell (agree with g2-output-pad). Candidates to cut, in order of least
-harm: load capacitors to 10 x 10 um each (-225 um2; CM phase margin without external load drops below 63 degrees,
-with the 0.5 pF load it stays above 55); sinks L 6 -> 4 um (-190 um2, more offset); tails W 20 -> 16 um (-100 um2,
-offset sigma rises by a few tenths of a mV). The layout sessions decide; tell this session.
+resistor-and-diode block. **v4:** tails L 4 um and load capacitors 10 x 10 um applied (coordinator); together -730 um2 against v3.
+**Sinks stay L 6 um:** with L 4 um (-204 um2) the mismatch offset sigma rose from 7.5 to 10.4 mV and the 100-seed range
+to -30.4 .. +23.7 mV, beyond the IHP mismatch limit of +-20 mV (`scripts/sim/mc.py 100 3.3`); with L 6 um: sigma 7.5 mV,
+200 seeds -23.5 .. +21.0 mV (also slightly beyond +-20, reported in SUMMARY.md). Load capacitors 10 x 10 um: CM phase
+margin >= 71.3 deg with the 0.5 pF load of the spec, 50.5 deg with only 50 fF outside (5.5 V, ff, 125 C).
+If it still does not fit: the next candidate is the bias tree (381 um2) moved to the slot, sending vbp vbn vbpc vbnc
+instead of iref (costs the pad's own power-down of the tree and adds four lines), then the load capacitors removed
+(-200 um2; needs >= 0.5 pF of slot load per output, CM margin 65 deg with 0.5 pF, 18 deg with 50 fF).

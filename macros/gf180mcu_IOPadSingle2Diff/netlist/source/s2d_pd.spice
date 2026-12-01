@@ -31,13 +31,13 @@ XTDN ni en_3v3_b vss vss nfet_06v0 W=1u L=1u nf=1
 XNI ni ni vss vss nfet_06v0 W=6u L=6u nf=1
 XNBP vbp ni vss vss nfet_06v0 W=6u L=6u nf=1
 XNBPC vbpc ni vss vss nfet_06v0 W=2.4u L=6u nf=1
-XPBN vbn vbp vdd vdd pfet_06v0 W=20u L=6u nf=2
-XPBNC vbnc vbp vdd vdd pfet_06v0 W=8u L=6u nf=1
+XPBN vbn vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
+XPBNC vbnc vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
 Xd vdd vss vbp vbn vbpc vbnc s2d_bias_diodes
 .ends s2d_bias_tree
 
 .subckt s2d_bias_diodes vdd vss vbp vbn vbpc vbnc
-XBP vbp vbp vdd vdd pfet_06v0 W=20u L=6u nf=2
+XBP vbp vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
 XBN vbn vbn vss vss nfet_06v0 W=6u L=6u nf=1
 XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=15u nf=1
 XBPC vbpc vbpc vdd vdd pfet_06v0 W=2u L=6u nf=1

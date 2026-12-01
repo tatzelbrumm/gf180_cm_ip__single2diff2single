@@ -6,12 +6,11 @@
 * Split tails Ta / Tb (5 uA each, gate vbp, mirrored from the bias diode BP of the same size),
 * 150 kOhm of ppolyf_u_1k_6p0 between the sources, as 4 segments 1u x 36.3u (sa -> n1 -> n2 -> n3 -> sb,
 * body terminal vss), input pair pfet_06v0 W 20u L 1u nf 2, bulk = source (each input device in its own n-well).
-* Tails: IHP 5u / 6u; here W 20u L 6u nf 2 (pfet_06v0 has about a quarter of sg13_hv_pmos' current factor).
-* Same cell as macros/gf180mcu_IOPadDiff2Single/netlist/source/units.spice of session g2-output-pad (branch
-* claude/g2-output-pad, 7638485): tails W 20u L 6u nf 2, segments 1u x 36.3u. Replace by an include of that file once merged.
+* Tails: IHP 5u / 6u; here W 20u L 4u nf 2 (pfet_06v0 has about a quarter of sg13_hv_pmos' current factor). L 4u by
+* coordinator decision 2026-12-01 (area; COMMON_RULES), in both pads. Segments 1u x 36.3u as in g2-output-pad.
 .subckt unit_r2 x y gp gn vdd vss vbp
-XTa sa vbp vdd vdd pfet_06v0 W=20u L=6u nf=2
-XTb sb vbp vdd vdd pfet_06v0 W=20u L=6u nf=2
+XTa sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
+XTb sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
 XR3 sa n1 vss ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
 XR2 n1 n2 vss ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
 XR1 n2 n3 vss ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
