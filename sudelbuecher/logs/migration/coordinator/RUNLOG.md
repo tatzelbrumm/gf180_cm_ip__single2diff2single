@@ -59,3 +59,9 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   L 4 refused (offset sigma 7.5 -> 10.4 mV, beyond +-20 mV): accepted. g2-output-pad: about 13500 um2 against
   7500 free. g1-pad-devices: block can move only horizontally; strip 37.7 x 137 um; array6 fits only if the block
   is redrawn narrow or dropped (owner's call). Asked pad sessions for a slot/pad split with numbers.
+- 17:27: vcm set to 1.15 V (1.1 to 1.2 V) as the interface value (LIMIT_CHANGES). Owner report with the pad-area
+  decision basis sent (STATUS 17:25).
+- 17:33: accepted and merged l1-nmos-arrays cef528b, l1-pmos-arrays b2e3e55, l1-logic-macros 5b01a50 (39e8076);
+  sw_lvl_shift fails netgen pin matching (vdd/vss vs avdd/avss): not cleared for use. Running: acceptance of
+  g1-pad-devices c36e949 (harness views, moved-block variant) and g2-slot fde9cd5 (typical sims), before starting
+  l2-slot and h-harness. l1-passives asked to regenerate bg_res from g2-slot's bg_core_pd.
