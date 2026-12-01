@@ -6,11 +6,10 @@
 *   sources, drawn as a chain of 4 segments sa -> n1 -> n2 -> n3 -> sb (as the IHP layout), body on vss.
 *   Ma / Mb in n-wells of their own on their sources (as IHP), no body effect.
 * Pins: x y gp gn vdd vss vbp. Device on gp drains to y, device on gn drains to x (x += f(gp - gn)).
-* Tails: pfet_06v0 W 20u L 6u 2 fingers (the October gf180 03v3 port's size; long L for headroom at 3.0 V and
-* matching). rl = segment length: 4 x 1u x 37.5u -> 4 x 38.7 kOhm (r_dw 14.8 nm) = 155 kOhm at 25 C, typical.
+* Tails: pfet_06v0 W 20u L 4u 2 fingers (L 4 um: common rules / coordinator decision 2026-12-01, area; was L 6u). rl = segment length: 4 x 1u x 37.5u -> 4 x 38.7 kOhm (r_dw 14.8 nm) = 155 kOhm at 25 C, typical.
 .subckt unit_r2 x y gp gn vdd vss vbp rl=36.3u
-XTa sa vbp vdd vdd pfet_06v0 w=20u l=6u nf=2
-XTb sb vbp vdd vdd pfet_06v0 w=20u l=6u nf=2
+XTa sa vbp vdd vdd pfet_06v0 w=20u l=4u nf=2
+XTb sb vbp vdd vdd pfet_06v0 w=20u l=4u nf=2
 XR3 sa n1 vss ppolyf_u_1k_6p0 r_width=1u r_length={rl}
 XR2 n1 n2 vss ppolyf_u_1k_6p0 r_width=1u r_length={rl}
 XR1 n2 n3 vss ppolyf_u_1k_6p0 r_width=1u r_length={rl}

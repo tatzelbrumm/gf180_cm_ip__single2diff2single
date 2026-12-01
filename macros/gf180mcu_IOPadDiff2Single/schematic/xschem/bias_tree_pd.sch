@@ -70,7 +70,7 @@ N 320 -10 360 -10 {lab=vss}
 C {devices/lab_pin.sym} 360 -10 0 1 {name=l69 sig_type=std_logic lab=vss}
 N 320 -40 360 -40 {lab=vss}
 C {devices/lab_pin.sym} 360 -40 0 1 {name=l71 sig_type=std_logic lab=vss}
-C {symbols/pfet_06v0.sym} 600 -40 0 0 {name=PBN L=6u W=20u nf=2 m=1 model=pfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
+C {symbols/pfet_06v0.sym} 600 -40 0 0 {name=PBN L=4u W=20u nf=2 m=1 model=pfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 620 -10 660 -10 {lab=vbn}
 C {devices/lab_pin.sym} 660 -10 0 1 {name=l74 sig_type=std_logic lab=vbn}
 N 580 -40 540 -40 {lab=vbp}
@@ -79,7 +79,7 @@ N 620 -70 660 -70 {lab=vdd}
 C {devices/lab_pin.sym} 660 -70 0 1 {name=l78 sig_type=std_logic lab=vdd}
 N 620 -40 660 -40 {lab=vdd}
 C {devices/lab_pin.sym} 660 -40 0 1 {name=l80 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 900 -40 0 0 {name=PBNC L=6u W=8u nf=1 m=1 model=pfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
+C {symbols/pfet_06v0.sym} 900 -40 0 0 {name=PBNC L=4u W=8u nf=1 m=1 model=pfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 920 -10 960 -10 {lab=vbnc}
 C {devices/lab_pin.sym} 960 -10 0 1 {name=l83 sig_type=std_logic lab=vbnc}
 N 880 -40 840 -40 {lab=vbp}
@@ -88,7 +88,7 @@ N 920 -70 960 -70 {lab=vdd}
 C {devices/lab_pin.sym} 960 -70 0 1 {name=l87 sig_type=std_logic lab=vdd}
 N 920 -40 960 -40 {lab=vdd}
 C {devices/lab_pin.sym} 960 -40 0 1 {name=l89 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1200 -40 0 0 {name=PABN L=6u W=40u nf=4 m=1 model=pfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
+C {symbols/pfet_06v0.sym} 1200 -40 0 0 {name=PABN L=4u W=40u nf=4 m=1 model=pfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 1220 -10 1260 -10 {lab=vabn}
 C {devices/lab_pin.sym} 1260 -10 0 1 {name=l92 sig_type=std_logic lab=vabn}
 N 1180 -40 1140 -40 {lab=vbp}
@@ -97,7 +97,7 @@ N 1220 -70 1260 -70 {lab=vdd}
 C {devices/lab_pin.sym} 1260 -70 0 1 {name=l96 sig_type=std_logic lab=vdd}
 N 1220 -40 1260 -40 {lab=vdd}
 C {devices/lab_pin.sym} 1260 -40 0 1 {name=l98 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1500 -40 0 0 {name=BP L=6u W=20u nf=2 m=1 model=pfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
+C {symbols/pfet_06v0.sym} 1500 -40 0 0 {name=BP L=4u W=20u nf=2 m=1 model=pfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 1520 -10 1560 -10 {lab=vbp}
 C {devices/lab_pin.sym} 1560 -10 0 1 {name=l101 sig_type=std_logic lab=vbp}
 N 1480 -40 1440 -40 {lab=vbp}
@@ -133,7 +133,7 @@ N 920 130 960 130 {lab=vdd}
 C {devices/lab_pin.sym} 960 130 0 1 {name=l132 sig_type=std_logic lab=vdd}
 N 920 160 960 160 {lab=vdd}
 C {devices/lab_pin.sym} 960 160 0 1 {name=l134 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 1200 160 0 0 {name=PCN2 L=6u W=8u nf=1 m=1 model=pfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
+C {symbols/pfet_06v0.sym} 1200 160 0 0 {name=PCN2 L=4u W=8u nf=1 m=1 model=pfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 1220 190 1260 190 {lab=vcn2}
 C {devices/lab_pin.sym} 1260 190 0 1 {name=l137 sig_type=std_logic lab=vcn2}
 N 1180 160 1140 160 {lab=vbp}

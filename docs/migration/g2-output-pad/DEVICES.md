@@ -11,24 +11,24 @@ in 6 V devices; the output stage is the pad's own output block with one replica 
 
 ## What the layout needs to know
 
-- **Output block** = `comp018green_out_paddrv_24T` as it stands in `gf180_cm_io__asig_out`, PCell `esd_outdrv`
-  (`scripts/pcells/README.md`, "Replica legs"): NMOS leg 1 of 4 (`n_replica`) and PMOS leg 1 of 6 (`p_replica`) as
-  diode-connected replicas (`diode` on). Which leg is the replica is free; the schematic assumes one leg each.
-  OP = 5 PMOS legs with all gates on net `a`; ON = 3 NMOS legs with all gates on net `b`; RP1 drain = gates = `dabp`,
-  RN1 drain = gates = `dabn`. All 8 NMOS gates `ng*` and 12 PMOS gate groups `pg*` are therefore wired as:
-  driven legs to `a` / `b`, replica legs to `dabp` / `dabn`.
+- **Output block** = the pad as a device, `gf180_cm_io__asig_out` (`macros/gf180_cm_io/netlist/schematic/`, session
+  g1-pad-devices), with the replica legs the layout chose: NMOS leg 1 (stubs `ng2`, `ng3` -> `nrep`) and PMOS leg 2
+  (`pg3` -> `prep`), diode-connected. Wiring: `ng0 ng1 ng4 ng5 ng6 ng7` -> `b` (ON, 6 x 37 um); `pg0 pg1 pg2 pg4 pg5
+  pg6 pg7` -> `a` (OP, 10 x 60 um); `nrep` -> `dabn` (RN1, 74 um); `prep` -> `dabp` (RP1, 120 um); `ana` -> `vfb`.
 - **Matching that matters for the quiescent current:** RP1 with OP (same block: done), RP2 with ABP (G8), RN1 with ON,
   RN2 with ABN (G9). ABP, FPL and RP2 sit in **n-wells of their own on their sources** (bulk = source).
 - **Unit cell** `unit_r2` (shared with the input pad and the replica bias, common rules): 2 x pfet_06v0 20/1 nf 2 in
-  n-wells on their sources, 2 tails pfet_06v0 20/6 nf 2, 4 segments ppolyf_u_1k_6p0 1 x 36.3 um in series
+  n-wells on their sources, 2 tails pfet_06v0 20/4 nf 2 (L 4 um, decision 2026-12-01), 4 segments ppolyf_u_1k_6p0 1 x 36.3 um in series
   (150 kOhm). The four units A, B, C1, C2 of the driver match one another.
 - **Miller capacitors** CMA, CMB: `cap_nmos_06v0_b` 20 x 20 um each (NMOS in n-well, accumulation). CMA: gate `a`,
   n-well `pa`; CMB: gate `pb`, n-well `b`. `pa`, `pb` each reach the pad through a 2 kOhm ppolyf_u_1k_6p0 (2 x 4 um)
   with two small diodes (`d2s_sp2k`).
-- **Resistor-and-diode block** (`comp018green_esd_cdm`, unchanged): the feedback tap `vfb` is its protected node
-  `ana`, no DC current flows there (Kelvin tap).
-- **Switches**: SA, SABP (PMOS, gate `en_hv`), SB, SABN, TDN, TGN (NMOS, gates `en_3v3_b` / `en_3v3`) are real MOS
-  devices in this netlist. `en_hv` comes from an ideal level shifter until `macros/glue` delivers one.
+- **Resistor-and-diode block** (`comp018green_esd_cdm`, part of the pad cell, unchanged): the feedback tap `vfb` is
+  its protected node `ana`, no DC current flows there (Kelvin tap).
+- **Fingers from layout (l1-nmos-arrays, 2026-12-01):** SX / SY nf 8, CX / CY nf 4, total W and L unchanged.
+- **Switches**: SA, SABP (PMOS, gate `en_hv`), SB, SABN, TDN (NMOS, gate `en_b`), TGN (NMOS, gate `en_hv`) are real
+  MOS devices. `en_hv` comes from an ideal level shifter of `en_3v3` until `macros/glue` delivers one; `en_b` is its
+  complement (XIEP / XIEN on the ring). XPDE1 / XPDE2: weak pull-down on `en_3v3`. Pin `en_3v3_b`: unused.
 - Supplies: everything on DVDD / DVSS (the ring). Nothing is on VDD / VSS except the placeholder level shifter.
 
 | instance | model | nets | W (um) | L (um) | nf | I 3.3 V (uA) | I 5.5 V (uA) | \|Vds\| 3.3 / 5.5 V | match |
@@ -43,97 +43,108 @@ in 6 V devices; the output stage is the pad's own output block with one replica 
 | Xd.XB | unit_r2 | x y vref vinn vdd vss vbp |  |  | 1 |  |  |  |  |
 | Xd.XC1 | unit_r2 | x y vref vfb vdd vss vbp |  |  | 1 |  |  |  |  |
 | Xd.XC2 | unit_r2 | x y vref vfb vdd vss vbp |  |  | 1 |  |  |  |  |
-| Xd.XSX | nfet_06v0 | x vbn vss vss | 36 | 6 | 6 | 30.3 | 31.8 | 0.42 / 0.43 | G4 |
-| Xd.XSY | nfet_06v0 | y vbn vss vss | 36 | 6 | 6 | 30.3 | 31.8 | 0.42 / 0.43 | G4 |
-| Xd.XCX | nfet_06v0 | l1 vbnc x vss | 30 | 3 | 2 | 9.99 | 10.5 | 0.37 / 0.37 | G5 |
-| Xd.XCY | nfet_06v0 | b vbnc y vss | 30 | 3 | 2 | 9.98 | 10.5 | 0.39 / 0.39 | G5 |
-| Xd.XPL | pfet_06v0 | pl l2 vdd vdd | 24 | 4 | 4 | 9.99 | 10.5 | 0.45 / 0.45 | G6 |
-| Xd.XPR | pfet_06v0 | pr l2 vdd vdd | 24 | 4 | 4 | 9.98 | 10.5 | 0.45 / 0.45 | G6 |
-| Xd.XPCL | pfet_06v0 | l2 vbpc pl vdd | 30 | 3 | 2 | 9.99 | 10.5 | 0.84 / 0.85 | G7 |
-| Xd.XPCR | pfet_06v0 | a vbpc pr vdd | 30 | 3 | 2 | 9.98 | 10.5 | 0.51 / 0.51 | G7 |
-| Xd.XFPL | pfet_06v0 | l1 vabp l2 l2 | 8 | 1 | 1 | 0.0864 | 0.0842 | 1.21 / 3.39 | G8 |
-| Xd.XNCL | nfet_06v0 | l2 vcn2 ndl vss | 8 | 1 | 1 | 9.9 | 10.4 | 0.21 / 2.00 | G10 |
-| Xd.XFNL | nfet_06v0 | ndl vabn l1 vss | 12 | 1 | 3 | 9.9 | 10.4 | 1.00 / 1.39 | G9 |
-| Xd.XABP | pfet_06v0 | b vabp a a | 8 | 1 | 1 | 7.48 | 8.02 | 1.53 / 3.71 | G8 |
-| Xd.XNCA | nfet_06v0 | a vcn2 nda vss | 8 | 1 | 1 | 2.51 | 2.46 | 0.46 / 2.26 | G10 |
-| Xd.XABN | nfet_06v0 | nda vabn b vss | 4 | 1 | 1 | 2.51 | 2.46 | 1.06 / 1.45 | G9 |
+| Xd.XSX | nfet_06v0 | x vbn vss vss | 36 | 6 | 8 | 30.5 | 32.1 | 0.42 / 0.44 | G4 |
+| Xd.XSY | nfet_06v0 | y vbn vss vss | 36 | 6 | 8 | 30.5 | 32.1 | 0.42 / 0.44 | G4 |
+| Xd.XCX | nfet_06v0 | l1 vbnc x vss | 30 | 3 | 4 | 10.2 | 10.7 | 0.37 / 0.37 | G5 |
+| Xd.XCY | nfet_06v0 | b vbnc y vss | 30 | 3 | 4 | 10.2 | 10.7 | 0.39 / 0.38 | G5 |
+| Xd.XPL | pfet_06v0 | pl l2 vdd vdd | 24 | 4 | 4 | 10.2 | 10.7 | 0.45 / 0.45 | G6 |
+| Xd.XPR | pfet_06v0 | pr l2 vdd vdd | 24 | 4 | 4 | 10.2 | 10.7 | 0.45 / 0.45 | G6 |
+| Xd.XPCL | pfet_06v0 | l2 vbpc pl vdd | 30 | 3 | 2 | 10.2 | 10.7 | 0.85 / 0.86 | G7 |
+| Xd.XPCR | pfet_06v0 | a vbpc pr vdd | 30 | 3 | 2 | 10.2 | 10.7 | 0.51 / 0.51 | G7 |
+| Xd.XFPL | pfet_06v0 | l1 vabp l2 l2 | 8 | 1 | 1 | 0.0799 | 0.0769 | 1.21 / 3.39 | G8 |
+| Xd.XNCL | nfet_06v0 | l2 vcn2 ndl vss | 8 | 1 | 1 | 10.1 | 10.6 | 0.20 / 2.00 | G10 |
+| Xd.XFNL | nfet_06v0 | ndl vabn l1 vss | 12 | 1 | 3 | 10.1 | 10.6 | 1.00 / 1.39 | G9 |
+| Xd.XABP | pfet_06v0 | b vabp a a | 8 | 1 | 1 | 7.56 | 8.1 | 1.53 / 3.72 | G8 |
+| Xd.XNCA | nfet_06v0 | a vcn2 nda vss | 8 | 1 | 1 | 2.6 | 2.58 | 0.46 / 2.26 | G10 |
+| Xd.XABN | nfet_06v0 | nda vabn b vss | 4 | 1 | 1 | 2.6 | 2.58 | 1.07 / 1.45 | G9 |
 | Xd.XRP2 | pfet_06v0 | vabp vabp dabp dabp | 6.5 | 1 | 1 | 10 | 10.3 | 1.22 / 1.22 | G8 |
-| Xd.XRN2 | nfet_06v0 | vabn vabn dabn vss | 3.25 | 1 | 1 | 10.1 | 10.7 | 1.22 / 1.23 | G9 |
-| Xd.XSA | pfet_06v0 | a en_hv vddo vddo | 2 | 0.7 | 1 | 1.31e-10 | 1.32e-10 | 0.96 / 0.97 |  |
+| Xd.XRN2 | nfet_06v0 | vabn vabn dabn vss | 3.25 | 1 | 1 | 10.2 | 10.7 | 1.22 / 1.23 | G9 |
+| Xd.XSA | pfet_06v0 | a en_hv vddo vddo | 2 | 0.7 | 1 | 1.31e-10 | 1.31e-10 | 0.96 / 0.96 |  |
 | Xd.XSB | nfet_06v0 | b en_b vsso vsso | 2 | 0.7 | 1 | 1.57e-08 | 1.58e-08 | 0.81 / 0.82 |  |
 | Xd.XSABP | pfet_06v0 | vabp en_hv vdd vdd | 1 | 0.7 | 1 | 9.48e-11 | 9.49e-11 | 2.09 / 2.10 |  |
 | Xd.XSABN | nfet_06v0 | vabn en_b vss vss | 1 | 0.7 | 1 | 1.56e-08 | 1.57e-08 | 1.93 / 1.94 |  |
-| Xd.XA.XTa | pfet_06v0 | sa vbp vdd vdd | 20 | 6 | 2 | 5.07 | 5.32 | 1.31 / 3.51 | G2 |
-| Xd.XA.XTb | pfet_06v0 | sb vbp vdd vdd | 20 | 6 | 2 | 5.07 | 5.32 | 1.31 / 3.51 | G2 |
+| Xd.XA.XTa | pfet_06v0 | sa vbp vdd vdd | 20 | 4 | 2 | 5.08 | 5.36 | 1.31 / 3.51 | G2 |
+| Xd.XA.XTb | pfet_06v0 | sb vbp vdd vdd | 20 | 4 | 2 | 5.08 | 5.36 | 1.31 / 3.51 | G2 |
 | Xd.XA.XR3 | ppolyf_u_1k_6p0 | sa n1 vss | 1 | 36.3 | 1 |  |  |  | G3 |
 | Xd.XA.XR2 | ppolyf_u_1k_6p0 | n1 n2 vss | 1 | 36.3 | 1 |  |  |  | G3 |
 | Xd.XA.XR1 | ppolyf_u_1k_6p0 | n2 n3 vss | 1 | 36.3 | 1 |  |  |  | G3 |
 | Xd.XA.XR0 | ppolyf_u_1k_6p0 | n3 sb vss | 1 | 36.3 | 1 |  |  |  | G3 |
-| Xd.XA.XMa | pfet_06v0 | y gp sa sa | 20 | 1 | 2 | 5.07 | 5.32 | 1.57 / 1.56 | G1 |
-| Xd.XA.XMb | pfet_06v0 | x gn sb sb | 20 | 1 | 2 | 5.07 | 5.32 | 1.57 / 1.56 | G1 |
-| Xd.XB.XTa | pfet_06v0 | sa vbp vdd vdd | 20 | 6 | 2 | 5.07 | 5.32 | 1.31 / 3.51 | G2 |
-| Xd.XB.XTb | pfet_06v0 | sb vbp vdd vdd | 20 | 6 | 2 | 5.07 | 5.32 | 1.31 / 3.51 | G2 |
+| Xd.XA.XMa | pfet_06v0 | y gp sa sa | 20 | 1 | 2 | 5.08 | 5.36 | 1.56 / 1.56 | G1 |
+| Xd.XA.XMb | pfet_06v0 | x gn sb sb | 20 | 1 | 2 | 5.08 | 5.36 | 1.56 / 1.56 | G1 |
+| Xd.XB.XTa | pfet_06v0 | sa vbp vdd vdd | 20 | 4 | 2 | 5.08 | 5.36 | 1.31 / 3.51 | G2 |
+| Xd.XB.XTb | pfet_06v0 | sb vbp vdd vdd | 20 | 4 | 2 | 5.08 | 5.36 | 1.31 / 3.51 | G2 |
 | Xd.XB.XR3 | ppolyf_u_1k_6p0 | sa n1 vss | 1 | 36.3 | 1 |  |  |  | G3 |
 | Xd.XB.XR2 | ppolyf_u_1k_6p0 | n1 n2 vss | 1 | 36.3 | 1 |  |  |  | G3 |
 | Xd.XB.XR1 | ppolyf_u_1k_6p0 | n2 n3 vss | 1 | 36.3 | 1 |  |  |  | G3 |
 | Xd.XB.XR0 | ppolyf_u_1k_6p0 | n3 sb vss | 1 | 36.3 | 1 |  |  |  | G3 |
-| Xd.XB.XMa | pfet_06v0 | y gp sa sa | 20 | 1 | 2 | 5.07 | 5.32 | 1.57 / 1.56 | G1 |
-| Xd.XB.XMb | pfet_06v0 | x gn sb sb | 20 | 1 | 2 | 5.07 | 5.32 | 1.57 / 1.56 | G1 |
-| Xd.XC1.XTa | pfet_06v0 | sa vbp vdd vdd | 20 | 6 | 2 | 5.07 | 5.32 | 1.31 / 3.51 | G2 |
-| Xd.XC1.XTb | pfet_06v0 | sb vbp vdd vdd | 20 | 6 | 2 | 5.07 | 5.32 | 1.31 / 3.51 | G2 |
+| Xd.XB.XMa | pfet_06v0 | y gp sa sa | 20 | 1 | 2 | 5.08 | 5.36 | 1.56 / 1.56 | G1 |
+| Xd.XB.XMb | pfet_06v0 | x gn sb sb | 20 | 1 | 2 | 5.08 | 5.36 | 1.56 / 1.56 | G1 |
+| Xd.XC1.XTa | pfet_06v0 | sa vbp vdd vdd | 20 | 4 | 2 | 5.08 | 5.36 | 1.31 / 3.51 | G2 |
+| Xd.XC1.XTb | pfet_06v0 | sb vbp vdd vdd | 20 | 4 | 2 | 5.08 | 5.36 | 1.31 / 3.51 | G2 |
 | Xd.XC1.XR3 | ppolyf_u_1k_6p0 | sa n1 vss | 1 | 36.3 | 1 |  |  |  | G3 |
 | Xd.XC1.XR2 | ppolyf_u_1k_6p0 | n1 n2 vss | 1 | 36.3 | 1 |  |  |  | G3 |
 | Xd.XC1.XR1 | ppolyf_u_1k_6p0 | n2 n3 vss | 1 | 36.3 | 1 |  |  |  | G3 |
 | Xd.XC1.XR0 | ppolyf_u_1k_6p0 | n3 sb vss | 1 | 36.3 | 1 |  |  |  | G3 |
-| Xd.XC1.XMa | pfet_06v0 | y gp sa sa | 20 | 1 | 2 | 5.07 | 5.32 | 1.57 / 1.56 | G1 |
-| Xd.XC1.XMb | pfet_06v0 | x gn sb sb | 20 | 1 | 2 | 5.07 | 5.32 | 1.57 / 1.56 | G1 |
-| Xd.XC2.XTa | pfet_06v0 | sa vbp vdd vdd | 20 | 6 | 2 | 5.07 | 5.32 | 1.31 / 3.51 | G2 |
-| Xd.XC2.XTb | pfet_06v0 | sb vbp vdd vdd | 20 | 6 | 2 | 5.07 | 5.32 | 1.31 / 3.51 | G2 |
+| Xd.XC1.XMa | pfet_06v0 | y gp sa sa | 20 | 1 | 2 | 5.08 | 5.36 | 1.56 / 1.56 | G1 |
+| Xd.XC1.XMb | pfet_06v0 | x gn sb sb | 20 | 1 | 2 | 5.08 | 5.36 | 1.56 / 1.56 | G1 |
+| Xd.XC2.XTa | pfet_06v0 | sa vbp vdd vdd | 20 | 4 | 2 | 5.08 | 5.36 | 1.31 / 3.51 | G2 |
+| Xd.XC2.XTb | pfet_06v0 | sb vbp vdd vdd | 20 | 4 | 2 | 5.08 | 5.36 | 1.31 / 3.51 | G2 |
 | Xd.XC2.XR3 | ppolyf_u_1k_6p0 | sa n1 vss | 1 | 36.3 | 1 |  |  |  | G3 |
 | Xd.XC2.XR2 | ppolyf_u_1k_6p0 | n1 n2 vss | 1 | 36.3 | 1 |  |  |  | G3 |
 | Xd.XC2.XR1 | ppolyf_u_1k_6p0 | n2 n3 vss | 1 | 36.3 | 1 |  |  |  | G3 |
 | Xd.XC2.XR0 | ppolyf_u_1k_6p0 | n3 sb vss | 1 | 36.3 | 1 |  |  |  | G3 |
-| Xd.XC2.XMa | pfet_06v0 | y gp sa sa | 20 | 1 | 2 | 5.07 | 5.32 | 1.57 / 1.56 | G1 |
-| Xd.XC2.XMb | pfet_06v0 | x gn sb sb | 20 | 1 | 2 | 5.07 | 5.32 | 1.57 / 1.56 | G1 |
+| Xd.XC2.XMa | pfet_06v0 | y gp sa sa | 20 | 1 | 2 | 5.08 | 5.36 | 1.56 / 1.56 | G1 |
+| Xd.XC2.XMb | pfet_06v0 | x gn sb sb | 20 | 1 | 2 | 5.08 | 5.36 | 1.56 / 1.56 | G1 |
 | Xt.XTGN | nfet_06v0 | iref en_hv ni vss | 2 | 0.7 | 1 | 5 | 5 | 0.01 / 0.01 |  |
 | Xt.XTDN | nfet_06v0 | ni en_b vss vss | 1 | 0.7 | 1 | 1.07e-08 | 1.07e-08 | 1.01 / 1.01 |  |
 | Xt.XNI | nfet_06v0 | ni ni vss vss | 6 | 6 | 1 | 5 | 5 | 1.01 / 1.01 | G13 |
-| Xt.XNBP | nfet_06v0 | vbp ni vss vss | 6 | 6 | 1 | 5.07 | 5.2 | 2.02 / 4.22 | G13 |
+| Xt.XNBP | nfet_06v0 | vbp ni vss vss | 6 | 6 | 1 | 5.07 | 5.2 | 2.10 / 4.30 | G13 |
 | Xt.XNBPC | nfet_06v0 | vbpc ni vss vss | 2.4 | 6 | 1 | 2.05 | 2.1 | 1.45 / 3.64 | G13 |
 | Xt.XNABP | nfet_06v0 | vabp ni vss vss | 12 | 6 | 2 | 10 | 10.3 | 1.21 / 3.40 | G13 |
-| Xt.XPBN | pfet_06v0 | vbn vbp vdd vdd | 20 | 6 | 2 | 5.11 | 5.36 | 2.29 / 4.48 |  |
-| Xt.XPBNC | pfet_06v0 | vbnc vbp vdd vdd | 8 | 6 | 1 | 2.04 | 2.14 | 1.87 / 4.05 |  |
-| Xt.XPABN | pfet_06v0 | vabn vbp vdd vdd | 40 | 6 | 4 | 10.1 | 10.7 | 1.37 / 3.56 |  |
-| Xt.XBP | pfet_06v0 | vbp vbp vdd vdd | 20 | 6 | 2 | 5.07 | 5.23 | 1.28 / 1.28 |  |
-| Xt.XBN | nfet_06v0 | vbn vbn vss vss | 6 | 6 | 1 | 5.11 | 5.36 | 1.01 / 1.02 | G13 |
-| Xt.XBNC | nfet_06v0 | vbnc vbnc vss vss | 1 | 12 | 1 | 2.04 | 2.14 | 1.43 / 1.45 |  |
+| Xt.XPBN | pfet_06v0 | vbn vbp vdd vdd | 20 | 4 | 2 | 5.13 | 5.39 | 2.29 / 4.48 |  |
+| Xt.XPBNC | pfet_06v0 | vbnc vbp vdd vdd | 8 | 4 | 1 | 2.04 | 2.15 | 1.87 / 4.05 |  |
+| Xt.XPABN | pfet_06v0 | vabn vbp vdd vdd | 40 | 4 | 4 | 10.2 | 10.7 | 1.37 / 3.56 |  |
+| Xt.XBP | pfet_06v0 | vbp vbp vdd vdd | 20 | 4 | 2 | 5.07 | 5.25 | 1.20 / 1.20 |  |
+| Xt.XBN | nfet_06v0 | vbn vbn vss vss | 6 | 6 | 1 | 5.13 | 5.4 | 1.01 / 1.02 | G13 |
+| Xt.XBNC | nfet_06v0 | vbnc vbnc vss vss | 1 | 12 | 1 | 2.04 | 2.15 | 1.43 / 1.45 |  |
 | Xt.XBPC | pfet_06v0 | vbpc vbpc vdd vdd | 1 | 4 | 1 | 2.05 | 2.1 | 1.85 / 1.86 |  |
-| Xt.XPCN2 | pfet_06v0 | vcn2 vbp vdd vdd | 8 | 6 | 1 | 0.484 | 2.1 | 0.04 / 1.76 |  |
-| Xt.XDC3 | nfet_06v0 | vcn2 vcn2 dc2 vss | 2 | 2 | 1 | 0.484 | 2.1 | 1.41 / 1.60 |  |
-| Xt.XDC2 | nfet_06v0 | dc2 dc2 dc1 vss | 2 | 2 | 1 | 0.484 | 2.1 | 1.08 / 1.24 |  |
-| Xt.XDC1 | nfet_06v0 | dc1 dc1 vss vss | 2 | 2 | 1 | 0.484 | 2.1 | 0.77 / 0.90 |  |
-| Xfp.XOP0 | pfet_06v0_dss | pad a vddo vddo | 120 | 0.7 | 2 | 42 | 48.1 | 2.30 / 4.50 | G11 |
-| Xfp.XOP1 | pfet_06v0_dss | pad a vddo vddo | 120 | 0.7 | 2 | 42 | 48.1 | 2.30 / 4.50 | G11 |
-| Xfp.XOP2 | pfet_06v0_dss | pad a vddo vddo | 120 | 0.7 | 2 | 42 | 48.1 | 2.30 / 4.50 | G11 |
-| Xfp.XOP3 | pfet_06v0_dss | pad a vddo vddo | 120 | 0.7 | 2 | 42 | 48.1 | 2.30 / 4.50 | G11 |
-| Xfp.XOP4 | pfet_06v0_dss | pad a vddo vddo | 120 | 0.7 | 2 | 42 | 48.1 | 2.30 / 4.50 | G11 |
-| Xfp.XRP1 | pfet_06v0_dss | dabp dabp vddo vddo | 120 | 0.7 | 2 | 10 | 10.3 | 0.88 / 0.88 | G11 |
-| Xfn.XON0 | nfet_06v0_dss | pad b vsso vsso | 74 | 0.8 | 2 | 69.9 | 80.4 | 1.00 / 1.00 | G12 |
-| Xfn.XON1 | nfet_06v0_dss | pad b vsso vsso | 74 | 0.8 | 2 | 69.9 | 80.4 | 1.00 / 1.00 | G12 |
-| Xfn.XON2 | nfet_06v0_dss | pad b vsso vsso | 74 | 0.8 | 2 | 69.9 | 80.4 | 1.00 / 1.00 | G12 |
-| Xfn.XRN1 | nfet_06v0_dss | dabn dabn vsso vsso | 74 | 0.8 | 2 | 10.1 | 10.7 | 0.70 / 0.71 | G12 |
+| Xt.XPCN2 | pfet_06v0 | vcn2 vbp vdd vdd | 8 | 4 | 1 | 0.496 | 2.11 | 0.03 / 1.76 |  |
+| Xt.XDC3 | nfet_06v0 | vcn2 vcn2 dc2 vss | 2 | 2 | 1 | 0.496 | 2.11 | 1.41 / 1.60 |  |
+| Xt.XDC2 | nfet_06v0 | dc2 dc2 dc1 vss | 2 | 2 | 1 | 0.496 | 2.11 | 1.08 / 1.24 |  |
+| Xt.XDC1 | nfet_06v0 | dc1 dc1 vss vss | 2 | 2 | 1 | 0.496 | 2.11 | 0.77 / 0.90 |  |
 | XSPA.XR0 | ppolyf_u_1k_6p0 | pad core vdd | 2 | 4 | 1 |  |  |  |  |
 | XSPA.D1 | diode_nd2ps_06v0 | vss core | area 2 um2 | pj 6 um | 1 |  |  |  |  |
 | XSPA.D0 | diode_pd2nw_06v0 | core vdd | area 2 um2 | pj 6 um | 1 |  |  |  |  |
 | XSPB.XR0 | ppolyf_u_1k_6p0 | pad core vdd | 2 | 4 | 1 |  |  |  |  |
 | XSPB.D1 | diode_nd2ps_06v0 | vss core | area 2 um2 | pj 6 um | 1 |  |  |  |  |
 | XSPB.D0 | diode_pd2nw_06v0 | core vdd | area 2 um2 | pj 6 um | 1 |  |  |  |  |
-| Xcdm.XR206 | ppolyf_u | pad ana dvdd | 2.5 | 2.8 | 1 |  |  |  |  |
-| Xcdm.XR207 | ppolyf_u | pad ana dvdd | 2.5 | 2.8 | 1 |  |  |  |  |
-| Xcdm.XR209 | ppolyf_u | pad ana dvdd | 2.5 | 2.8 | 1 |  |  |  |  |
-| Xcdm.XR1 | ppolyf_u | pad ana dvdd | 2.5 | 2.8 | 1 |  |  |  |  |
-| Xcdm.D3 | diode_nd2ps_06v0 | dvss ana | area 20 um2 | pj 42 um | 1 |  |  |  |  |
-| Xcdm.D2 | diode_pd2nw_06v0 | ana dvdd | area 20 um2 | pj 42 um | 1 |  |  |  |  |
+| Xpad | gf180_cm_io__asig_out | pad ana b b dabn b b b b a a a dabp a a a a DVDD DVSS VDD VSS | 37 / 60 | 0.8 / 0.7 | 8 + 12 fingers | ON 205, RN1 10.2 | ON 236, RN1 10.7 | | G11 / G12 |
+
+## Area against the room map (`macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md`: D0 70 x 54.75, D1 70 x 35, D2 / D3 17.75 x 47.25, about 7960 um2)
+
+Measured = layout of an l1 session on `migration`; estimate = sum over fingers of (W/nf + 1.2) x (L + 1.2) um,
+x 2 for wells, guard rings and routing (resistors (W + 1.6) x (L + 2) x 2, capacitors (W + 2.5) x (L + 2.5) x 1.2).
+
+| block | area (um2) | source |
+|---|---:|---|
+| 4 units, pairs + tails (`pmos_unit_array4`) | about 4400 | measured 38.4 x 132.8 = 5105 at tail L 6; L 4 saves about 700 (inferred) |
+| 4 units, resistors (`deg_r4`) | 1417 | measured 32.2 x 44.0 |
+| fold sinks SX / SY (`nsink_d2s_pad`) | 1379 | measured 72.6 x 19.0 (wider than the zone's 70 um) |
+| fold cascodes CX / CY (`ncasc_d2s_pad`) | 656 | measured 41.5 x 15.8 |
+| driver rest (mirror, cascodes, class-AB control, NCA / NCL, RP2 / RN2, switches) | 1491 | estimate |
+| bias tree (incl. vcn2 stack) | 1856 | estimate |
+| Miller capacitors (2 x 20 x 20 um) + two 2 kOhm stages | 1301 | estimate |
+| enable (inverter, pull-down; the level shifter itself not included) | 369 | estimate |
+| **total** | **about 12900** | 1.6 x the free zone; does not fit |
+
+Proposals, largest first (not applied; the owner / integration decides):
+1. Bias tree and enable cells next to the pad on the slot side of the core edge (-2200 um2). Costs six bias lines
+   instead of one current per pad across the pad edge; keeps them short if placed at the pad.
+2. Miller capacitors 20 x 20 -> 17 x 17 um (-360 um2; f_c 1.45 -> 1.8 MHz, PM at 100 pF 77 -> 72 deg, at 1 nF
+   38 -> 32 deg at tt).
+3. Fold sinks SX / SY L 6 -> 4 um at the same W/L ratio would shorten `nsink_d2s_pad` below 70 um (not simulated).
+Even with 1 and 2 the remainder (about 10300 um2) exceeds the zone: the units (5800 um2) need about three quarters of
+it alone. The pad cannot hold this driver unless part of it moves to the slot side.
 
 ## Matching groups
 
@@ -147,7 +158,6 @@ in 6 V devices; the output stage is the pad's own output block with one replica 
 - G8 class-AB P: ABP ~ RP2 (translinear loop with OP / RP1); FPL copy
 - G9 class-AB N: ABN ~ RN2 (translinear loop with ON / RN1); FNL copy
 - G10 cascodes NCA = NCL
-- G11 PMOS output legs: OP0..OP4 and the replica RP1 are legs of one block (5 : 1)
-- G12 NMOS output legs: ON0..ON2 and the replica RN1 are legs of one block (3 : 1)
+- G11 / G12 output block of the pad (gf180_cm_io__asig_out): OP 10 PMOS fingers + replica PMOS leg 2 (5 : 1), ON 6 NMOS fingers + replica NMOS leg 1 (3 : 1)
 - G13 NMOS mirror of iref (NI, NBP, NBPC, NABP) and BN
 - G14 Miller capacitors CMA = CMB

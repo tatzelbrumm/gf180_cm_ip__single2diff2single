@@ -60,8 +60,7 @@ GROUPS = [
     (r'X(ABP|RP2|FPL)$', 'G8 class-AB P: ABP ~ RP2 (translinear loop with OP / RP1); FPL copy'),
     (r'X(ABN|RN2|FNL)$', 'G9 class-AB N: ABN ~ RN2 (translinear loop with ON / RN1); FNL copy'),
     (r'XNC[AL]$', 'G10 cascodes NCA = NCL'),
-    (r'X(OP[0-4]|RP1)$', 'G11 PMOS output legs: OP0..OP4 and the replica RP1 are legs of one block (5 : 1)'),
-    (r'X(ON[0-2]|RN1)$', 'G12 NMOS output legs: ON0..ON2 and the replica RN1 are legs of one block (3 : 1)'),
+    (r'Xpad$', 'G11 / G12 output block of the pad (gf180_cm_io__asig_out): OP 10 PMOS fingers + replica PMOS leg 2 (5 : 1), ON 6 NMOS fingers + replica NMOS leg 1 (3 : 1)'),
     (r'X(NI|NBP|NBPC|NABP|BN)$', 'G13 NMOS mirror of iref (NI, NBP, NBPC, NABP) and BN'),
     (r'XCM[AB]$', 'G14 Miller capacitors CMA = CMB'),
 ]
@@ -76,22 +75,25 @@ def group(full):
 def main():
     rows = []
     rows += devices('gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single', '')
-    rows = [r for r in rows if not r[1] in ('d2s_mpdda_pd', 'bias_tree_pd', 'd2s_out_p', 'd2s_out_n', 'd2s_sp2k', 'pad_cdm_block', 'ls_ideal')]
+    rows = [r for r in rows if not r[1] in ('d2s_mpdda_pd', 'bias_tree_pd', 'gf180_cm_io__asig_out', 'd2s_sp2k', 'ls_ideal')]
     rows += devices('d2s_mpdda_pd.spice', 'd2s_mpdda_pd', 'Xd.')
     for u in ('XA', 'XB', 'XC1', 'XC2'):
         rows += devices('units.spice', 'unit_r2', 'Xd.%s.' % u)
     rows += devices('bias_tree_pd.spice', 'bias_tree_pd', 'Xt.')
-    rows += devices('d2s_out.spice', 'd2s_out_p', 'Xfp.')
-    rows += devices('d2s_out.spice', 'd2s_out_n', 'Xfn.')
     rows += devices('gf180mcu_IOPadDiff2Single.spice', 'd2s_sp2k', 'XSPA.')
     rows += devices('gf180mcu_IOPadDiff2Single.spice', 'd2s_sp2k', 'XSPB.')
-    rows += devices('gf180mcu_IOPadDiff2Single.spice', 'pad_cdm_block', 'Xcdm.')
     op3 = dump_op.op_table(vdd=3.3)
     op5 = dump_op.op_table(vdd=5.5)
     def cur(op, name):
         key = 'm.x1.' + name.lower() + '.m0'
         v = op.get(key)
         return v
+    NF = ['xmn0', 'xmn1', 'xmn4', 'xmn5', 'xmn6', 'xmn7']
+    def fmtI(op, fings):
+        def get(f):
+            k = ('m.x1.xpad.%s.m0' % f)[:20]
+            return [v for kk, v in op.items() if kk.startswith(k)][0]
+        return '%.3g' % (1e6 * sum(abs(get(f)['id']) for f in fings))
     lines = []
     for name, model, nets, w, l, nf in rows:
         o3, o5 = cur(op3, name), cur(op5, name)
@@ -113,7 +115,14 @@ def main():
         f.write(hdr)
         f.write('| instance | model | nets | W (um) | L (um) | nf | I 3.3 V (uA) | I 5.5 V (uA) | \\|Vds\\| 3.3 / 5.5 V | match |\n')
         f.write('|---|---|---|---:|---:|---:|---:|---:|---:|---|\n')
-        f.write('\n'.join(lines) + '\n\n## Matching groups\n\n')
+        f.write('\n'.join(lines) + '\n')
+        f.write('| Xpad | gf180_cm_io__asig_out | pad ana b b dabn b b b b a a a dabp a a a a DVDD DVSS VDD VSS | 37 / 60 | 0.8 / 0.7 | 8 + 12 fingers | '
+                'ON %s, RN1 %s | ON %s, RN1 %s | | G11 / G12 |\n' % (
+                    fmtI(op3, NF), fmtI(op3, ['xmnrep1_0', 'xmnrep1_1']), fmtI(op5, NF), fmtI(op5, ['xmnrep1_0', 'xmnrep1_1'])))
+        tail = os.path.join(S.MAC, 'scripts', 'DEVICES_tail.md')
+        if os.path.exists(tail):
+            f.write('\n' + open(tail).read())
+        f.write('\n## Matching groups\n\n')
         for rx, g in GROUPS:
             f.write('- %s\n' % g)
     print('wrote', OUT, len(lines), 'devices')

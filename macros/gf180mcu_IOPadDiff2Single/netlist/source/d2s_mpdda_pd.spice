@@ -17,11 +17,11 @@ XA x y vinp vref vdd vss vbp unit_r2
 XB x y vref vinn vdd vss vbp unit_r2
 XC1 x y vref vfb vdd vss vbp unit_r2
 XC2 x y vref vfb vdd vss vbp unit_r2
-* fold sinks (6 x BN = 30 uA each) and fold cascodes
-XSX x vbn vss vss nfet_06v0 w=36u l=6u nf=6
-XSY y vbn vss vss nfet_06v0 w=36u l=6u nf=6
-XCX l1 vbnc x vss nfet_06v0 w={wcn} l={lcn} nf=2
-XCY b vbnc y vss nfet_06v0 w={wcn} l={lcn} nf=2
+* fold sinks (6 x BN = 30 uA each) and fold cascodes; fingers as laid out (l1-nmos-arrays: SX / SY nf 8, CX / CY nf 4)
+XSX x vbn vss vss nfet_06v0 w=36u l=6u nf=8
+XSY y vbn vss vss nfet_06v0 w=36u l=6u nf=8
+XCX l1 vbnc x vss nfet_06v0 w={wcn} l={lcn} nf=4
+XCY b vbnc y vss nfet_06v0 w={wcn} l={lcn} nf=4
 * cascoded PMOS mirror
 XPL pl l2 vdd vdd pfet_06v0 w=24u l=4u nf=4
 XPR pr l2 vdd vdd pfet_06v0 w=24u l=4u nf=4

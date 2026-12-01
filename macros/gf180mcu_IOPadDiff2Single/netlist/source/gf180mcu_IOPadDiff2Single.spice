@@ -8,12 +8,14 @@
 * Blocks:
 *   Xt   bias_tree_pd: bias lines from iref
 *   Xd   d2s_mpdda_pd: front end, folded cascode, class-AB control, RP2 / RN2, power-down switches
-*   Xfp, Xfn  the pad's output block (comp018green_out_paddrv_24T) as output stage: OP / ON legs and the replica
-*        legs RP1 / RN1 (d2s_out.spice)
+*   Xpad the gutted pad as a device, gf180_cm_io__asig_out (macros/gf180_cm_io/netlist/schematic/, session
+*        g1-pad-devices): output block comp018green_out_paddrv_24T with the replica legs the layout chose (NMOS leg 1
+*        = ng2, ng3 -> nrep; PMOS leg 2 = pg3 -> prep, diode-connected), the 4 poly resistors pad -> ana and the
+*        diodes on ana. OP = 10 PMOS fingers (600 um, gates pg0 pg1 pg2 pg4 pg5 pg6 pg7 on a), ON = 6 NMOS fingers
+*        (222 um, ng0 ng1 ng4 ng5 ng6 ng7 on b); replicas RP1 = prep (120 um) on dabp, RN1 = nrep (74 um) on dabn.
 *   XCMA, XCMB  Miller capacitors, cap_nmos_06v0_b (NMOS in n-well, accumulation): CMA gate a, n-well on pa;
 *        CMB gate pb, n-well on b; pa / pb each behind a 2 kOhm stage d2s_sp2k from the pad
-*   Xcdm the pad's resistor-and-diode block (comp018green_esd_cdm, from gf180mcu_ocd_io__bi_24t): 4 x ppolyf_u
-*        2.5u x 2.8u in parallel pad -> ana, diodes ana -> both rails. vfb (Kelvin tap) is taken from ana.
+*   vfb (Kelvin tap) is the pad's protected node ana (no DC current flows there).
 *   XLS  placeholder for the level shifter of macros/glue: en_hv = ring-level copy of en_3v3 (ideal, behavioural,
 *        threshold 1.2 V above VSS); XIEP / XIEN make its complement en_b on the ring
 *   XPDE1, XPDE2 weak pull-down on en_3v3 (two diode-connected NMOS 0.5 x 50 um in series, about 1 uA from the slot's 3.3 V logic while enabled): the pad is disabled when
@@ -25,15 +27,6 @@ XR0 pad core vdd ppolyf_u_1k_6p0 r_width=2u r_length=4u
 D1 vss core diode_nd2ps_06v0 area=2e-12 pj=6e-6
 D0 core vdd diode_pd2nw_06v0 area=2e-12 pj=6e-6
 .ends d2s_sp2k
-
-.subckt pad_cdm_block pad ana dvdd dvss
-XR206 pad ana dvdd ppolyf_u r_width=2.5e-6 r_length=2.8e-6
-XR207 pad ana dvdd ppolyf_u r_width=2.5e-6 r_length=2.8e-6
-XR209 pad ana dvdd ppolyf_u r_width=2.5e-6 r_length=2.8e-6
-XR1 pad ana dvdd ppolyf_u r_width=2.5e-6 r_length=2.8e-6
-D3 dvss ana diode_nd2ps_06v0 area=20e-12 pj=42e-6 m=2
-D2 ana dvdd diode_pd2nw_06v0 area=20e-12 pj=42e-6 m=2
-.ends pad_cdm_block
 
 .subckt ls_ideal in out vdd vss dvdd dvss
 BLS out dvss v = v(dvdd,dvss) * 0.5 * (1 + tanh(40 * (v(in,vss) - 1.2)))
@@ -49,11 +42,9 @@ XPDE2 pde en_3v3 DVSS DVSS nfet_06v0 w=0.5u l=50u nf=1
 Xt DVDD DVSS iref vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b bias_tree_pd
 Xd DVDD DVSS DVDD DVSS vinp vinn vref ana a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b d2s_mpdda_pd
 + wab_p={wab_p} wab_n={wab_n} wrp2={wrp2} wrn2={wrn2} lab={lab} lcn={lcn} lcp={lcp} wcn={wcn} wcp={wcp}
-Xfp DVDD a pad dabp d2s_out_p
-Xfn DVSS b pad dabn d2s_out_n
+Xpad pad ana b b dabn b b b b a a a dabp a a a a DVDD DVSS VDD VSS gf180_cm_io__asig_out
 XSPA pa DVDD DVSS pad d2s_sp2k
 XSPB pb DVDD DVSS pad d2s_sp2k
 XCMA a pa cap_nmos_06v0_b c_width={wcm} c_length={lcm}
 XCMB pb b cap_nmos_06v0_b c_width={wcm} c_length={lcm}
-Xcdm pad ana DVDD DVSS pad_cdm_block
 .ends gf180mcu_IOPadDiff2Single

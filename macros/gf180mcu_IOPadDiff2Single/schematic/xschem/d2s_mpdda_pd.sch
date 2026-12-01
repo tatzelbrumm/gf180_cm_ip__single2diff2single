@@ -85,7 +85,7 @@ N 1940 -120 1940 -90 {lab=vss}
 C {devices/lab_pin.sym} 1940 -90 0 1 {name=l84 sig_type=std_logic lab=vss}
 N 1880 -170 1850 -170 {lab=vbp}
 C {devices/lab_pin.sym} 1850 -170 0 0 {name=l86 sig_type=std_logic lab=vbp}
-C {symbols/nfet_06v0.sym} 2540 -190 0 0 {name=SX L=6u W=36u nf=6 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
+C {symbols/nfet_06v0.sym} 2540 -190 0 0 {name=SX L=6u W=36u nf=8 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 2560 -220 2600 -220 {lab=x}
 C {devices/lab_pin.sym} 2600 -220 0 1 {name=l89 sig_type=std_logic lab=x}
 N 2520 -190 2480 -190 {lab=vbn}
@@ -94,7 +94,7 @@ N 2560 -160 2600 -160 {lab=vss}
 C {devices/lab_pin.sym} 2600 -160 0 1 {name=l93 sig_type=std_logic lab=vss}
 N 2560 -190 2600 -190 {lab=vss}
 C {devices/lab_pin.sym} 2600 -190 0 1 {name=l95 sig_type=std_logic lab=vss}
-C {symbols/nfet_06v0.sym} 300 60 0 0 {name=SY L=6u W=36u nf=6 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
+C {symbols/nfet_06v0.sym} 300 60 0 0 {name=SY L=6u W=36u nf=8 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 320 30 360 30 {lab=y}
 C {devices/lab_pin.sym} 360 30 0 1 {name=l98 sig_type=std_logic lab=y}
 N 280 60 240 60 {lab=vbn}
@@ -103,7 +103,7 @@ N 320 90 360 90 {lab=vss}
 C {devices/lab_pin.sym} 360 90 0 1 {name=l102 sig_type=std_logic lab=vss}
 N 320 60 360 60 {lab=vss}
 C {devices/lab_pin.sym} 360 60 0 1 {name=l104 sig_type=std_logic lab=vss}
-C {symbols/nfet_06v0.sym} 860 60 0 0 {name=CX L=3u W=30u nf=2 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
+C {symbols/nfet_06v0.sym} 860 60 0 0 {name=CX L=3u W=30u nf=4 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 880 30 920 30 {lab=l1}
 C {devices/lab_pin.sym} 920 30 0 1 {name=l107 sig_type=std_logic lab=l1}
 N 840 60 800 60 {lab=vbnc}
@@ -112,7 +112,7 @@ N 880 90 920 90 {lab=x}
 C {devices/lab_pin.sym} 920 90 0 1 {name=l111 sig_type=std_logic lab=x}
 N 880 60 920 60 {lab=vss}
 C {devices/lab_pin.sym} 920 60 0 1 {name=l113 sig_type=std_logic lab=vss}
-C {symbols/nfet_06v0.sym} 1420 60 0 0 {name=CY L=3u W=30u nf=2 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
+C {symbols/nfet_06v0.sym} 1420 60 0 0 {name=CY L=3u W=30u nf=4 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 1440 30 1480 30 {lab=b}
 C {devices/lab_pin.sym} 1480 30 0 1 {name=l116 sig_type=std_logic lab=b}
 N 1400 60 1360 60 {lab=vbnc}

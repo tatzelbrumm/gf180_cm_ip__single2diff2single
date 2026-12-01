@@ -11,23 +11,23 @@ in 6 V devices; the output stage is the pad's own output block with one replica 
 
 ## What the layout needs to know
 
-- **Output block** = `comp018green_out_paddrv_24T` as it stands in `gf180_cm_io__asig_out`, PCell `esd_outdrv`
-  (`scripts/pcells/README.md`, "Replica legs"): NMOS leg 1 of 4 (`n_replica`) and PMOS leg 1 of 6 (`p_replica`) as
-  diode-connected replicas (`diode` on). Which leg is the replica is free; the schematic assumes one leg each.
-  OP = 5 PMOS legs with all gates on net `a`; ON = 3 NMOS legs with all gates on net `b`; RP1 drain = gates = `dabp`,
-  RN1 drain = gates = `dabn`. All 8 NMOS gates `ng*` and 12 PMOS gate groups `pg*` are therefore wired as:
-  driven legs to `a` / `b`, replica legs to `dabp` / `dabn`.
+- **Output block** = the pad as a device, `gf180_cm_io__asig_out` (`macros/gf180_cm_io/netlist/schematic/`, session
+  g1-pad-devices), with the replica legs the layout chose: NMOS leg 1 (stubs `ng2`, `ng3` -> `nrep`) and PMOS leg 2
+  (`pg3` -> `prep`), diode-connected. Wiring: `ng0 ng1 ng4 ng5 ng6 ng7` -> `b` (ON, 6 x 37 um); `pg0 pg1 pg2 pg4 pg5
+  pg6 pg7` -> `a` (OP, 10 x 60 um); `nrep` -> `dabn` (RN1, 74 um); `prep` -> `dabp` (RP1, 120 um); `ana` -> `vfb`.
 - **Matching that matters for the quiescent current:** RP1 with OP (same block: done), RP2 with ABP (G8), RN1 with ON,
   RN2 with ABN (G9). ABP, FPL and RP2 sit in **n-wells of their own on their sources** (bulk = source).
 - **Unit cell** `unit_r2` (shared with the input pad and the replica bias, common rules): 2 x pfet_06v0 20/1 nf 2 in
-  n-wells on their sources, 2 tails pfet_06v0 20/6 nf 2, 4 segments ppolyf_u_1k_6p0 1 x 36.3 um in series
+  n-wells on their sources, 2 tails pfet_06v0 20/4 nf 2 (L 4 um, decision 2026-12-01), 4 segments ppolyf_u_1k_6p0 1 x 36.3 um in series
   (150 kOhm). The four units A, B, C1, C2 of the driver match one another.
 - **Miller capacitors** CMA, CMB: `cap_nmos_06v0_b` 20 x 20 um each (NMOS in n-well, accumulation). CMA: gate `a`,
   n-well `pa`; CMB: gate `pb`, n-well `b`. `pa`, `pb` each reach the pad through a 2 kOhm ppolyf_u_1k_6p0 (2 x 4 um)
   with two small diodes (`d2s_sp2k`).
-- **Resistor-and-diode block** (`comp018green_esd_cdm`, unchanged): the feedback tap `vfb` is its protected node
-  `ana`, no DC current flows there (Kelvin tap).
-- **Switches**: SA, SABP (PMOS, gate `en_hv`), SB, SABN, TDN, TGN (NMOS, gates `en_3v3_b` / `en_3v3`) are real MOS
-  devices in this netlist. `en_hv` comes from an ideal level shifter until `macros/glue` delivers one.
+- **Resistor-and-diode block** (`comp018green_esd_cdm`, part of the pad cell, unchanged): the feedback tap `vfb` is
+  its protected node `ana`, no DC current flows there (Kelvin tap).
+- **Fingers from layout (l1-nmos-arrays, 2026-12-01):** SX / SY nf 8, CX / CY nf 4, total W and L unchanged.
+- **Switches**: SA, SABP (PMOS, gate `en_hv`), SB, SABN, TDN (NMOS, gate `en_b`), TGN (NMOS, gate `en_hv`) are real
+  MOS devices. `en_hv` comes from an ideal level shifter of `en_3v3` until `macros/glue` delivers one; `en_b` is its
+  complement (XIEP / XIEN on the ring). XPDE1 / XPDE2: weak pull-down on `en_3v3`. Pin `en_3v3_b`: unused.
 - Supplies: everything on DVDD / DVSS (the ring). Nothing is on VDD / VSS except the placeholder level shifter.
 

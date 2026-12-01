@@ -14,6 +14,7 @@ MODELS = """
 .lib $::180MCU_MODELS/sm141064.ngspice res_typical
 .lib $::180MCU_MODELS/sm141064.ngspice moscap_typical
 .lib $::180MCU_MODELS/sm141064.ngspice diode_typical
+.include [file normalize [file dirname [info script]]/../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice]
 """
 STIM = """.option gmin=1e-12 abstol=1e-13 reltol=1e-4
 .temp 27
@@ -25,7 +26,7 @@ BREF vslot iref i = 5u * tanh(max(v(vslot)-v(iref),0)/0.1)
 CONTROL = {
     'tb_dc': """.control
 op
-let iq_p = @m.x1.xfp.xop0.m0[id]*5
+let iq_p = @m.x1.xpad.xmp0.m0[id]*10
 print iq_p
 print -i(VDVDD)
 print v(pad)

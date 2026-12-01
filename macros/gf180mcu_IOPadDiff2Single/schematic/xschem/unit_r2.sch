@@ -11,7 +11,7 @@ C {devices/ipin.sym} 0 -210 0 0 {name=p3 lab=gn}
 C {devices/iopin.sym} 0 -180 0 0 {name=p4 lab=vdd}
 C {devices/iopin.sym} 0 -150 0 0 {name=p5 lab=vss}
 C {devices/ipin.sym} 0 -120 0 0 {name=p6 lab=vbp}
-C {symbols/pfet_06v0.sym} 300 -240 0 0 {name=Ta L=6u W=20u nf=2 m=1 model=pfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
+C {symbols/pfet_06v0.sym} 300 -240 0 0 {name=Ta L=4u W=20u nf=2 m=1 model=pfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 320 -210 360 -210 {lab=sa}
 C {devices/lab_pin.sym} 360 -210 0 1 {name=l15 sig_type=std_logic lab=sa}
 N 280 -240 240 -240 {lab=vbp}
@@ -20,7 +20,7 @@ N 320 -270 360 -270 {lab=vdd}
 C {devices/lab_pin.sym} 360 -270 0 1 {name=l19 sig_type=std_logic lab=vdd}
 N 320 -240 360 -240 {lab=vdd}
 C {devices/lab_pin.sym} 360 -240 0 1 {name=l21 sig_type=std_logic lab=vdd}
-C {symbols/pfet_06v0.sym} 600 -240 0 0 {name=Tb L=6u W=20u nf=2 m=1 model=pfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
+C {symbols/pfet_06v0.sym} 600 -240 0 0 {name=Tb L=4u W=20u nf=2 m=1 model=pfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 620 -210 660 -210 {lab=sb}
 C {devices/lab_pin.sym} 660 -210 0 1 {name=l24 sig_type=std_logic lab=sb}
 N 580 -240 540 -240 {lab=vbp}

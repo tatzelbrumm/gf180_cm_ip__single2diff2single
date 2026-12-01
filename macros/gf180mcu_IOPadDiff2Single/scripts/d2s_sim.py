@@ -21,8 +21,13 @@ set ng_nomodcheck
 option noinit
 set num_threads=1
 """
-DUT_FILES = ['units.spice', 'bias_tree_pd.spice', 'd2s_mpdda_pd.spice', 'd2s_out.spice',
+DUT_FILES = ['units.spice', 'bias_tree_pd.spice', 'd2s_mpdda_pd.spice',
+             os.path.join(MAC, '..', 'gf180_cm_io', 'netlist', 'schematic', 'gf180_cm_io__asig_out.spice'),
              'gf180mcu_IOPadDiff2Single.spice']
+PFING = ['xmp0', 'xmp1', 'xmp2', 'xmp3', 'xmp6', 'xmp7', 'xmp8', 'xmp9', 'xmp10', 'xmp11']
+NFING = ['xmn0', 'xmn1', 'xmn4', 'xmn5', 'xmn6', 'xmn7']
+def isum(x, fings, prefix='x1'):
+    return ' + '.join('@m.%s.xpad.%s.m0[id]' % (prefix, f) for f in fings)
 RESLIB = {'typical': 'res_typical', 'ff': 'res_ff', 'ss': 'res_ss'}
 CAPLIB = {'typical': 'moscap_typical', 'ff': 'moscap_ff', 'ss': 'moscap_ss'}
 DIOLIB = {'typical': 'diode_typical', 'ff': 'diode_ff', 'ss': 'diode_ss'}
@@ -113,17 +118,17 @@ RL pad vref {load_r}
 .control
 {('setseed %d' % seed) if seed is not None else ''}
 op
-let iq_p = @m.x1.xfp.xop0.m0[id]*5
-let iq_n = @m.x1.xfn.xon0.m0[id]*3
+let iq_p = {isum(0, PFING)}
+let iq_n = {isum(0, NFING)}
 let idd = -i(VDVDD)
-let irp1 = @m.x1.xfp.xrp1.m0[id]
-let irn1 = @m.x1.xfn.xrn1.m0[id]
+let irp1 = @m.x1.xpad.xmprep2_0.m0[id] + @m.x1.xpad.xmprep2_1.m0[id]
+let irn1 = @m.x1.xpad.xmnrep1_0.m0[id] + @m.x1.xpad.xmnrep1_1.m0[id]
 print iq_p iq_n idd irp1 irn1 > op.txt
 print v(pad) v(x1.a) v(x1.b) v(x1.vabp) v(x1.vabn) v(x1.vcn2) v(x1.xd.nda) v(x1.xd.x) v(x1.xd.y) v(x1.xd.l1) v(x1.xd.l2) v(x1.vbp) v(x1.vbn) v(x1.vbpc) v(x1.vbnc) > opv.txt
 dc VD {-vdmax} {vdmax} 0.02
 let vo = v(pad)-v(vref)
-let ip = -@m.x1.xfp.xop0.m0[id]*5
-let in = @m.x1.xfn.xon0.m0[id]*3
+let ip = -({isum(0, PFING)})
+let in = {isum(0, NFING)}
 wrdata dc.txt vo ip in
 .endc
 .end

@@ -18,10 +18,7 @@ CELLS = [  # file, subckt, {port: dir}
     ('units.spice', 'unit_r2', dict(x='out', y='out')),
     ('bias_tree_pd.spice', 'bias_tree_pd', dict(vbp='out', vbn='out', vbpc='out', vbnc='out', vabp='out', vabn='out', vcn2='out')),
     ('d2s_mpdda_pd.spice', 'd2s_mpdda_pd', dict(a='out', b='out', dabp='inout', dabn='inout')),
-    ('d2s_out.spice', 'd2s_out_p', dict(pad='inout', dabp='out')),
-    ('d2s_out.spice', 'd2s_out_n', dict(pad='inout', dabn='out')),
     ('gf180mcu_IOPadDiff2Single.spice', 'd2s_sp2k', dict(core='out', pad='inout')),
-    ('gf180mcu_IOPadDiff2Single.spice', 'pad_cdm_block', dict(ana='out', pad='inout')),
     ('gf180mcu_IOPadDiff2Single.spice', 'ls_ideal', dict(out='out')),
     ('gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single', dict(pad='inout')),
 ]
@@ -227,8 +224,26 @@ def place_device(sh, d, x, y, subpins):
         raise SystemExit('no symbol for ' + m)
 
 
+PADNET = os.path.join(MAC, '..', 'gf180_cm_io', 'netlist', 'schematic', 'gf180_cm_io__asig_out.spice')
+
+
+def pad_symbol():
+    """Symbol of the pad device cell (session g1-pad-devices): type primitive, its subckt comes from the pad's SPICE
+    netlist (testbenches include it). Supplies top / bottom, gate stubs on the left, PAD / ana on the right."""
+    t = re.sub(r'\n\+', ' ', open(PADNET).read())
+    ports = re.search(r'^\.subckt gf180_cm_io__asig_out (.*)$', t, re.M).group(1).split()
+    dirs = {'PAD': 'inout', 'ana': 'out', 'nrep': 'out', 'prep': 'out'}
+    pos = write_sym('gf180_cm_io__asig_out', ports, dirs)
+    f = os.path.join(SCH, 'gf180_cm_io__asig_out.sym')
+    s = open(f).read().replace('K {type=subcircuit\nformat="@name @pinlist @symname"\ntemplate="name=x1"\n}',
+        'K {type=primitive\nformat="@name @pinlist gf180_cm_io__asig_out"\ntemplate="name=Xpad"\n'
+        'spice_sym_def="* subckt from macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice (include it)"\n}')
+    open(f, 'w').write(s)
+    return pos
+
+
 def main():
-    subpins = {}
+    subpins = {'gf180_cm_io__asig_out': pad_symbol()}
     for fn, sub, dirs in CELLS:
         ports, devs = parse(fn, sub)
         if sub != 'gf180mcu_IOPadDiff2Single' or True:
