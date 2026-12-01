@@ -341,19 +341,19 @@ Not applicable (no circuit changed). A wider pad changes no device voltage, only
 ## Rerun (final version)
 
 ```
-# generic series, on upstream main
-git clone https://github.com/RTimothyEdwards/gf180mcu_ocd_chipalooza up && cd up && git checkout fd1c3ba
-export PDK=gf180mcuD; make clean-config; make config; mkdir -p ../orig
-cp scripts/gen_padframe.tcl verilog/gl/gf180mcu_padframe.v verilog/gl/chipalooza_frame_wrapper.v ../orig/; git checkout -- .
-git checkout -b wide-custom-pads && git am <this repo>/docs/migration/padframe-fillers/fork_patches/1-generic-on-upstream-main-fd1c3ba/*.patch
-git show fd1c3ba:config.txt > config.txt; make clean-config; make config
-for f in scripts/gen_padframe.tcl verilog/gl/gf180mcu_padframe.v verilog/gl/chipalooza_frame_wrapper.v; do cmp ../orig/$(basename $f) $f; done
+# generic branch: pushed head 5405869 + the new commits
+git clone -b wide-custom-pads https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza up && cd up     # 5405869
+git fetch <this repo>/docs/migration/padframe-fillers/fork_patches/wide-custom-pads_on_5405869.bundle wide-custom-pads
+git merge --ff-only FETCH_HEAD                                                                     # d3e4196
+export PDK=gf180mcuD
+git show fd1c3ba:config.txt > config.txt; make clean-config; make config   # compare with the unpatched fd1c3ba run by cmp
+git checkout -- .
 
-# owner's setup
-git clone -b custom_padframe https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza cm && cd cm      # c66d733
-git checkout -b wide-custom-pads-cm && git am <this repo>/docs/migration/padframe-fillers/fork_patches/2-owner-setup-on-custom_padframe-c66d733/*.patch
+# owner's branch: pushed head dc0a6f0 + the new commits
+git clone -b wide-custom-pads-cm https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza cm && cd cm  # dc0a6f0
+git fetch <this repo>/docs/migration/padframe-fillers/fork_patches/wide-custom-pads-cm_on_dc0a6f0.bundle wide-custom-pads-cm
+git merge --ff-only FETCH_HEAD                                                                     # c063b87
 export PDK=gf180mcuD; make clean-config; make config; make padframe; make wrappers
-python3 -I <this repo>/docs/migration/padframe-fillers/prototype/inventory.py magic/gf180mcu_padframe.mag <this repo>/docs/migration/padframe-fillers/prototype/widths4.txt
 CUSTOM_PAD_DIRS=$PWD/custom_pads/gf180_cm_io/mag magic -dnull -noconsole -rcfile $PDK_ROOT/$PDK/libs.tech/magic/$PDK.magicrc \
     custom_pads/tools/pad_abutment_check_custom.tcl
 # overlap test: absorb=5,5 on both s16 lines -> make config stops naming run 74 and both pads
