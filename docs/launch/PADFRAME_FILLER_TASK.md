@@ -89,3 +89,10 @@ Tell the coordinator session when the report is pushed.
    session's push was refused). Deliver the commits as `git format-patch` files on your branch in this repository,
    one directory per fork branch, and say which upstream / fork commit each series applies to; the coordinator
    applies them with `git am` and pushes.
+6. **Power buses by abutment (owner, 22:35):** the pad-frame supply buses stay continuous **by abutment** only: the
+   rails-only stripes of a wide pad abut the pad and the remaining fillers exactly as the PDK fillers do; no extra
+   routing or straps between cells. Check it (extraction of the frame segment around each wide pad: one net per bus).
+7. **Slot 15's filler cells with kinks in the buses (owner, 22:35):** find the filler / ring-break cells next to slot
+   15's pads whose buses kink or break (for example `brk5`), say why the harness puts them there (which supply domain
+   they separate, from `config.txt` and the template), and whether they are actually necessary; if not, what removing
+   or moving them would change. Report with the evidence, change nothing for slot 15 without the owner.
