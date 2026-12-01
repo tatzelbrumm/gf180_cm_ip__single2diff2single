@@ -74,3 +74,21 @@ leg-to-leg 0.7 %; BG 1.5 %; replica vref sigma 30 mV OA-fed but 5.2 mV ideal-fed
 enlarging the replica's BNC / SF / PBNC did not change it, 28.7 .. 29.8 mV).
 
 **18:10 SUMMARY.md** (44e64ff) with the first criteria, the acceptance table, open problems and the rerun commands.
+
+**18:20 Glue cells.** `macros/glue` on `migration` (xgate, level_shift_5v, hv_inv_1, no README): `hv_inv_1` replaces my
+en_3v3 inverter stand-in (slot results unchanged); `level_shift_5v` is the same latch as `sw_lvl_shift`, so the
+fail-safe gap stays; `l1-logic-macros` told what the slot needs.
+
+**18:30 Start-up / PSRR, well leakage.** `startup_psrr.py` written. n-well junction leakage on the averaging node (old
+vcm design) at 125 C: -20.5 mV worst (`rb_well_leakage.txt`).
+
+**18:40 vcm redesign.** Coordinator's LIMIT_CHANGES (17:25): vcm constant 1.15 V, 1.1 .. 1.2 V over corners and
+3.0 .. 5.5 V. IHP band-centre replica gave 1.10 .. 2.18 V. New: vcm = I_BG x RVCM (216 um ppolyf_u_1k_6p0) via the
+unit OTA. Bandgap retuned for flat I x R_unit (R0 34 -> 24 um, R1 x 1.2: span 0.42 % over -40 .. 125 C). BG core always
+on; BG distribution legs switched by TSN / TSP / SPU; mode block gets `bs`. Result: vcm 1.118 .. 1.182 V over all 60
+joint corners (constant ideal 5 uA: 0.829 .. 1.432 V); BG tracking I x R_unit +-2.9 %. MC: vcm sigma 19.4 mV.
+
+**19:00 DEVICES.md v3** (c3268af): under-art 17.9k um2 -> RVCM and CB moved outside with the bypass: 16.6k um2.
+
+**19:15 SUMMARY.md rewritten** (ac06585). Not run: g1-test-decks' CACE decks (no CACE in this container; the
+pad_ref_rb deck's pin list lacks ivcm).
