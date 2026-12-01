@@ -3850,7 +3850,7 @@ The coordinator asked me to tell the harness session too; it is in the list as "
 
 Finally, the run log entry and a fresh chat-log export on `sudel_buecher`:
 
-*[Update run log, re-export chat log, push notes branch (in the cloud container).]*
+*[Update run log, re-export chat log, push notes branch (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -3875,6 +3875,57 @@ cd chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf1
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad && for i in 1 2 3 4 5; do git fetch -q origin sudel_buecher; if ! git merge --no-edit origin/sudel_buecher > $S/merge.log 2>&1; then U=$(git diff --name-only --diff-filter=U); if [ "$U" = "sudelbuecher/chatlog/README.md" ]; then python3 -I $S/resolve_readme.py $U && git add $U && git commit -q --no-edit; else echo "other conflicts: $U"; break; fi; fi; if git push origin sudel_buecher > $S/push.log 2>&1; then echo "pushed on try $i"; break; fi; sleep $((i*4)); done
+```
+
+</details>
+
+Both gutted pads now pass the harness's pad-frame extraction: each supply comes out as one port. The fix is pushed to `claude/g1-pad-devices` at `0615202`, and the coordinator and the harness session have both been told.
+
+**The problem:** gutting removed the logic that joined the supply bands inside each pad. DVDD had split into 4 separate nets, DVSS into 3 and VDD into 2. The harness extracts each pad as-is, so it saw extra ports and the pad cells failed LVS. My own LVS had hidden this because it merges same-named ports (`extract unique notopports`).
+
+**The fix:** three vertical Metal2 straps per pad, each with Via2 only under the Metal3 bands of its own net:
+
+| Net | Position | y range |
+| --- | --- | --- |
+| VDD | left edge, x 0.75–1.95 | 254–317 |
+| DVDD | right edge, x 72.1–72.9 | 210.1–341 |
+| DVSS | right edge, x 73.3–74.1 | 230–348.4 |
+
+The straps are in the default layouts, the moved-block (`cdm_right`) variant, and the regenerated harness views. The harness session's label fix to my view script is kept. The free device zones are unchanged; only the right-edge Metal2 routing lane now ends at x 71.8. Details are in `ROOM_AND_LAYERS.md` section 7.
+
+**Checks, all passing:**
+- **Supply ports:** extracting each pad alone the way the harness does gives one port each for DVDD, DVSS, VDD and VSS, and netgen matches, for both pads, the variant and the harness views. The same extraction on the old layout reproduces the harness's split exactly.
+- **Regression:** LVS with my original settings and against the xschem netlists still matches.
+- **DRC:** only the two die-coverage rules on all six layouts. A first pass had 5 Via2 violations where the DVDD bands have notches; vias are now placed only where the band fully covers them.
+- **Contacts:** `gut_pad.py`'s contact check is identical before and after the straps, and for the moved variant.
+- **Harness views:** the Magic round trip writes back an identical GDS, and the fork's edge check passes.
+
+The run log and chat log on `sudel_buecher` are updated. The stray `/tmp_merge_out` at the container root is still there; the safety check blocked my removal.
+
+## Turn 10 — 19:15
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Re-export chat log and push notes branch (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101.jsonl 2026-12-01_opus_migration_g1-pad-devices.md "Migration session g1-pad-devices: the gutted pads as schematic devices, LVS, replica legs, room map, harness views" session_01XU3KH5fDwG165z1ik4FxNH opus 2>&1 | tail -1; cd /home/user/sudel && git add sudelbuecher/chatlog && (git diff --cached --quiet || git commit -q -m "chatlog: g1-pad-devices re-exported
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH") && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad && for i in 1 2 3 4 5; do git fetch -q origin sudel_buecher; if ! git merge --no-edit origin/sudel_buecher > $S/merge.log 2>&1; then U=$(git diff --name-only --diff-filter=U); if [ "$U" = "sudelbuecher/chatlog/README.md" ]; then python3 -I $S/resolve_readme.py $U && git add $U && git commit -q --no-edit; else echo "other conflicts: $U"; break; fi; fi; if git push origin sudel_buecher > $S/push.log 2>&1; then echo "pushed on try $i"; break; fi; sleep $((i*4)); done; git log --oneline -1 | cat
 ```
 
 </details>
