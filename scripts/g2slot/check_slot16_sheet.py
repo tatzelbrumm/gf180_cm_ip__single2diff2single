@@ -12,8 +12,7 @@ sch = {}
 for l in read_lines(f"{out}/slot_16.spice"):
     t = l.split()
     if t and t[0][0] in "XV" and not l.startswith("*"):
-        name = t[0][1:] if t[0].startswith("XM") else t[0]
-        name = ("X" + name[1:]) if t[0].startswith("XM") else name
+        name = ("X" + t[0][2:]) if t[0].startswith(("XM", "XR")) and len(t[0]) > 2 and t[0][:2] in ("XM", "XR") and not t[0].startswith("XR1") else t[0]
         sch[name] = t
 src = {t[0]: t for t in instances(f"{ROOT}/macros/slot_16/netlist/source/slot_16.spice", "slot_16")}
 bad = 0
@@ -27,7 +26,7 @@ for n, t in src.items():
         nodes_sch = nodes_sch[:2]; nodes_src = nodes_src[:2]
     if nodes_src != nodes_sch:
         print("differs:", n, "\n  src", nodes_src, "\n  sch", nodes_sch); bad += 1
-    for k in ("W", "L", "nf"):
+    for k in ("W", "L", "nf", "r_width", "r_length"):
         a = re.search(rf"\b{k}=(\S+)", " ".join(t)); b = re.search(rf"\b{k}=(\S+)", " ".join(s))
         if a and (not b or a.group(1) != b.group(1)):
             print("param differs:", n, k, a.group(1), b and b.group(1)); bad += 1

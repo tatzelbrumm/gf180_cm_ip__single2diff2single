@@ -1,5 +1,5 @@
 """Tracking (task acceptance 2): the voltage the reference puts across a pad unit resistor, V = I_ref x R_unit,
-R_unit = 150 kOhm of ppolyf_u_1k (W 1 um, L 150 um; the shared unit cell of the common rules), every joint corner
+R_unit = the pads' unit resistor, 4 stripes of ppolyf_u_1k_6p0 1 x 36.3 um in series (about 150 kOhm; DEVICES.md of the pads), every joint corner
 (MOS corner + its resistor corner, temperature, supply), for iref from the Oguey-Aebischer chain, the bandgap chain and
 a constant ideal 5 uA. Reads results/dist_corners_{oa,bg}.json; simulates R_unit per corner / temperature."""
 import sys, os, json
@@ -8,7 +8,7 @@ from simlib import header, run_deck, MOS_CORNERS, TEMPS
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../docs/migration/g2-slot/results"))
 
 def runit(corner, temp):
-    d = header(corner, temp=temp) + "V1 a 0 1\nXR a 0 0 ppolyf_u_1k_6p0 r_width=1u r_length=150u\n.control\nop\necho MEAS i $&v1#branch\n.endc\n.end\n"
+    d = header(corner, temp=temp) + "V1 a 0 1\nXR1 a n1 0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u\nXR2 n1 n2 0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u\nXR3 n2 n3 0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u\nXR4 n3 0 0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u\n.control\nop\necho MEAS i $&v1#branch\n.endc\n.end\n"
     d = d.replace("$&v1#branch", "\"$&i(v1)\"") if False else d
     d = d.replace(".control\nop\necho MEAS i $&v1#branch\n", ".control\nop\nlet ii = -i(v1)\necho MEAS i $&ii\n")
     vals, out = run_deck(d)

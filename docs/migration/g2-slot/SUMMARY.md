@@ -57,9 +57,8 @@ pairs, OA selected, BG selected, disabled, slot 3.3 V off)
   the ring: the harness's own cell, for the glue library to judge.
 - Gate oxide: up to 5.5 V V_GS on pull-ups with V_DS = 0 (within the 6 V oxide).
 
-**(3) Pad nets outside the rails, ring up with the slot unpowered** (`crit3.txt`: each pad net forced through
-1 kOhm to -0.5 V or 5.5 V, behavioural pads removed, ring 5.0 V; run before the vcm redesign, the switch and leg
-structure on these nets is unchanged)
+**(3) Pad nets outside the rails, ring up with the slot unpowered** (`crit3.txt`: each pad net and each
+analog_bus pin forced through 1 kOhm to -0.5 V, 3.3 V (buses) or 5.5 V, behavioural pads removed, ring 5.0 V)
 
 | Slot state | Net forced | Current into the slot | Mechanism |
 | --- | --- | --- | --- |
@@ -71,6 +70,8 @@ structure on these nets is unchanged)
 | **unpowered** | outp, outn, vinp, vinn, vcm, vref to 5.5 V | **+4.6 mA** | PMOS drain-to-n-well diodes of the switches into the dead vdd_5v0 (back-powering it) |
 | unpowered | iref, en_3v3, en_3v3_b to 5.5 V | +0.42 .. +0.45 mA | the same diodes into the dead rails |
 | unpowered | any net to -0.5 V | <= 7 uA | NMOS junctions |
+| **unpowered, v4** | analog_bus0..3 driven to 3.3 / 5.5 V (another slot or the tester) | **+49 / +90 uA** (before the 50 kOhm bus resistors: milliamps; `analog_switch_small` alone about 7 mA, l1-logic-macros) | the same diodes, limited by RB0..RB3 |
+| powered, v4 | analog_bus0..3 forced to -0.5 / 3.3 / 5.5 V | <= 19 uA | through RB0..RB3 |
 
 In normal operation nothing drives these nets above the slot's rails (with the slot unpowered the pads are disabled
 and hold outp / outn at vcm = 0 V); the 4.6 mA case needs a faulty or externally driven pad.
@@ -81,10 +82,10 @@ and hold outp / outn at vcm = 0 V); the 4.6 mA case needs a faulty or externally
 | --- | --- | --- | --- | --- |
 | 1 | first criteria | | section 1 | see there |
 | 2a | OA reference, joint corners (5 MOS with their res / moscap corners, -40 / 27 / 125 C, 3.0 / 3.3 / 5.0 / 5.5 V) | `dist_sweep.py oa` | `dist_corners_oa.txt` | 4.334 .. 5.907 uA; typical 27 C 3.3 V 4.959 uA; supply 3.0 -> 5.5 V +0.3 .. +1.4 % |
-| 2b | BG reference, same | `dist_sweep.py bg` | `dist_corners_bg.txt` | 3.904 .. 7.136 uA (follows 1 / R_unit by design); supply +3.6 .. +3.8 % |
+| 2b | BG reference, same | `dist_sweep.py bg` | `dist_corners_bg.txt` | 3.893 .. 7.167 uA (follows 1 / R_unit by design); supply +3.6 .. +3.8 % |
 | 2c | start-up after a 1 us ramp, 5 MOS x 3 T x 3.0 / 5.5 V | `startup_psrr.py` | `startup_psrr.txt` | OA: 90 % within -0.41 .. +0.35 us of the ramp end; BG: -0.58 .. +0.44 us |
 | 2d | supply rejection, typical 27 C | `startup_psrr.py` | `startup_psrr.txt` | OA 0.27 / 9.1 / 10.1 %/V at 1 kHz / 100 kHz / 1 MHz (3.3 V); BG 1.5 / 1.9 / 9.1 %/V |
-| 2e | **tracking**: V = iref x R_unit (150 kOhm `ppolyf_u_1k_6p0`), joint corners | `tracking.py` | `tracking.txt` | **BG 0.777 .. 0.823 V (+-2.9 %), OA 0.654 .. 0.897 V (-12.8 .. +19.6 % of 0.75 V), constant ideal 5 uA 0.576 .. 0.995 V (-23 .. +33 %)** |
+| 2e | **tracking**: V = iref x R_unit (the pads' unit resistor: 4 x 36.3 um stripes of `ppolyf_u_1k_6p0`), joint corners | `tracking.py` | `tracking.txt` | **BG 0.754 .. 0.802 V (+-3.1 %), OA 0.643 .. 0.840 V (-14.2 .. +12.0 % of 0.75 V), constant ideal 5 uA 0.560 .. 0.968 V (-25 .. +29 %)**; the bandgap's 7.90 um stripes carry 2 % of their resistance in heads with a steeper TC, which costs about 1 % of tracking over temperature |
 | 2f | vcm, vref over joint corners, on-slot references vs ideal 5 uA | `rb_sweep.py oa / ideal` | `rb_corners_oa.txt`, `rb_corners_ideal.txt` | section 3 |
 | 2g | mismatch Monte Carlo, typical 27 C 3.3 V, 60 runs (`nf`, not `m`) | `mc.py` | `mc_oa.txt`, `mc_bg.txt`, `mc_rb.txt`, `mc_rb_idealfed.txt` | OA leg sigma 9.9 % abs., leg to leg 0.64 .. 0.74 %; BG sigma 1.67 %, leg to leg 0.78 %; vcm sigma 19.4 mV (1.089 .. 1.183 V); vref sigma 29 mV OA-fed, 5.2 mV with an ideal feed |
 | 2h | total slot current, `vdd_5v0`, slot_16 with behavioural pads | `slot_modes.py` | `slot_modes_*.txt` | OA selected 39.5 (3.0 V ss) / 44.3 (3.3 V) / 46.0 (5.0 V) / 53.4 uA (5.5 V ff); BG selected 34.5 / 42.2 / 44.0 / 56.4 uA; 10 uA of it into the pads; `vdd_3v3` 0.66 uA; disabled <= 0.01 uA |
@@ -97,16 +98,17 @@ and hold outp / outn at vcm = 0 V); the 4.6 mA case needs a faulty or externally
 
 (`rb_corners_oa.txt`, `rb_corners_ideal.txt`; joint corners per supply)
 
-| Ring | vcm, on-slot (BG x RVCM 209 um) | vcm if fed by a constant 5 uA | interface value | vref (input pad, replica) |
-| --- | --- | --- | --- | --- |
-| 3.0 V | 1.082 .. 1.102 V | 0.802 .. 1.385 V | 1.08 .. 1.15 V (1.12 V) | 0.475 .. 0.792 V |
-| 3.3 V | 1.088 .. 1.108 V | 0.802 .. 1.385 V | 1.08 .. 1.15 V (1.12 V) | 0.478 .. 0.795 V |
-| 5.0 V | 1.115 .. 1.135 V | 0.802 .. 1.385 V | 1.08 .. 1.15 V (1.12 V) | 0.493 .. 0.813 V |
-| 5.5 V | 1.123 .. 1.144 V | 0.802 .. 1.385 V | 1.08 .. 1.15 V (1.12 V) | 0.499 .. 0.820 V |
+| Ring | vcm, on-slot (BG x RVCM, 26 stripes) | window incl. 3 sigma (coordinator) | margins | vcm with a constant 5 uA | vref (input pad needs >= 0.45 V) |
+| --- | --- | --- | --- | --- | --- |
+| 3.0 V | 1.088 .. 1.107 V | 1.03 .. 1.15 V | +58 / +43 mV | 0.802 .. 1.399 V | 0.469 .. 0.776 V |
+| 3.3 V | 1.094 .. 1.113 V | 1.03 .. 1.25 V | +64 / +137 mV | | 0.472 .. 0.780 V |
+| 5.0 V | 1.120 .. 1.140 V | 1.03 .. 1.25 V | +90 / +110 mV | | 0.486 .. 0.797 V |
+| 5.5 V | 1.129 .. 1.149 V | 1.03 .. 1.25 V | +99 / +101 mV | 0.802 .. 1.399 V | 0.492 .. 0.806 V |
 
-All 60 joint corners inside the revised window 1.08 .. 1.15 V (LIMIT_CHANGES 17:57): 1.082 .. 1.144 V, margins
-+2.4 / +5.7 mV. The spread is mostly the bandgap's supply dependence (+3.7 % from 3.0 to 5.5 V). Mismatch sigma about
-19 mV (bandgap sigma 1.67 %) is not inside the window at 3 sigma. Halving it needs about twice the bandgap mirror area (open 3).
+(`rb_corners_oa.txt`, `rb_corners_ideal.txt`, with the bandgap resistors and RVCM as l1-passives' 7.90 um stripe chains.)
+Over temperature vcm is flat (typical 3.3 V: 1.102 / 1.104 / 1.102 V at -40 / 27 / 125 C): RVCM uses the bandgap's own
+stripe, so the stripe heads' steep TC cancels in the ratio. Mismatch sigma about 19 mV: at 3.0 V the 3-sigma band
+fits on the low side (58 mV margin) and exceeds the high side by about 14 mV.
 
 ## 4. Open problems
 
@@ -119,8 +121,10 @@ All 60 joint corners inside the revised window 1.08 .. 1.15 V (LIMIT_CHANGES 17:
 3. **vcm margins:** corners fit 1.08 .. 1.15 V with 2.4 / 5.7 mV to spare; mismatch sigma about 19 mV does not fit
    at 3 sigma. Reducing the bandgap's 3.7 % supply dependence would widen the margins (NB's V_DS follows vdd; a cascode
    does not fit the 3.0 V headroom).
-4. **Area:** under-art estimate about 16600 um2 for 17000 um2 with RVCM, CB, the bypass capacitors and the control
-   outside the box (`DEVICES.md` v3); no room to enlarge the bandgap mirror or the OA devices.
+4. **Area:** with the drawn cells my blocks are ~15700 um2 of bare cells for the 17004 um2 strip: does not fit. Accepted
+   by the coordinator: the bandgap (6150 um2 of cells) goes outside the box with RVCM and the bypass; under the art
+   about 9600 um2 of cells (`DEVICES.md` v4). Monitoring through the buses needs a meter >= 10 MOhm (50 kOhm bus resistors).
+9. Bandgap MS1: drawn 0.36 / 60 um, which no model bin covers; netlisted as 2 x 0.36 / 30 um in series, layout asked to match.
 5. **OA reference mismatch sigma 9.9 %** of its absolute current; leg to leg 0.7 %, so pads and replica tree track.
 6. IHP's spare fourth distribution output dropped; the bandgap now always runs (+15 uA in OA mode).
 7. Unused harness inputs (`dig_in7..23`, `clk`, `reset`, `ibias0/1`, `vbias`) open; tie-offs with the final modes.

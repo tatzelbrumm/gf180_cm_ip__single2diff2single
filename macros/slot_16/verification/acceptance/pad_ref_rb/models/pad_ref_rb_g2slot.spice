@@ -18,21 +18,92 @@
 * Each branch carries V_BE1 / R1 + U_T ln 8 / R0 (Q2 = 8 x Q1); ea = eb forced by NA / NB; the PMOS mirror PA / PB with
 * the wide-swing cascode (PBC closes the diode, vpc = vpg - I RC) makes the branch currents equal.
 * Ports: vdd vss vpg vpc en en_b.  Disabled (en = 0): SPG pulls vpg to vdd, SKS pulls ks to vss, MS1 off.
+* Resistors back-annotated to l1-passives' bg_res (claude/l1-passives, 2026-12-01): chains of 1 x 7.90 um stripes of
+* ppolyf_u_1k_6p0, R1A 32, R1B 29, R0 3, RC 9 stripes (each stripe's heads are in the model; they raise the TC).
 .subckt bg_core_pd vdd vss vpg vpc en en_b
 .param wpm=24u lpm=4u wpc=12u lpc=1u wn=10u lnp=10u rw=1u
-+ r1a=259u r0=24u r1b=235u rc=75u
+
 XPB cb vpg vdd vdd pfet_06v0 W={wpm} L={lpm} nf=4
 XPBC vpg vpc cb vdd pfet_06v0 W={wpc} L={lpc} nf=2
 XPA ca vpg vdd vdd pfet_06v0 W={wpm} L={lpm} nf=4
 XPAC g vpc ca vdd pfet_06v0 W={wpc} L={lpc} nf=2
-XRC vpg vpc vss ppolyf_u_1k_6p0 r_width={rw} r_length={rc}
+XRC_0 vpg rc_1 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRC_1 rc_1 rc_2 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRC_2 rc_2 rc_3 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRC_3 rc_3 rc_4 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRC_4 rc_4 rc_5 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRC_5 rc_5 rc_6 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRC_6 rc_6 rc_7 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRC_7 rc_7 rc_8 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRC_8 rc_8 vpc vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 XNA g g ea vss nfet_06v0 W={wn} L={lnp} nf=2
 XNB vpc g eb vss nfet_06v0 W={wn} L={lnp} nf=2
 XQ1 vss vss ea pnp_05p00x05p00 m=1
-XR1A ea vss vss ppolyf_u_1k_6p0 r_width={rw} r_length={r1a}
-XR0 eb e2 vss ppolyf_u_1k_6p0 r_width={rw} r_length={r0}
+XR1A_0 ea r1a_1 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_1 r1a_1 r1a_2 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_2 r1a_2 r1a_3 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_3 r1a_3 r1a_4 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_4 r1a_4 r1a_5 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_5 r1a_5 r1a_6 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_6 r1a_6 r1a_7 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_7 r1a_7 r1a_8 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_8 r1a_8 r1a_9 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_9 r1a_9 r1a_10 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_10 r1a_10 r1a_11 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_11 r1a_11 r1a_12 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_12 r1a_12 r1a_13 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_13 r1a_13 r1a_14 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_14 r1a_14 r1a_15 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_15 r1a_15 r1a_16 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_16 r1a_16 r1a_17 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_17 r1a_17 r1a_18 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_18 r1a_18 r1a_19 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_19 r1a_19 r1a_20 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_20 r1a_20 r1a_21 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_21 r1a_21 r1a_22 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_22 r1a_22 r1a_23 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_23 r1a_23 r1a_24 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_24 r1a_24 r1a_25 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_25 r1a_25 r1a_26 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_26 r1a_26 r1a_27 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_27 r1a_27 r1a_28 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_28 r1a_28 r1a_29 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_29 r1a_29 r1a_30 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_30 r1a_30 r1a_31 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1A_31 r1a_31 vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR0_0 eb r0_1 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR0_1 r0_1 r0_2 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR0_2 r0_2 e2 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 XQ2 vss vss e2 pnp_05p00x05p00 m=8
-XR1B eb vss vss ppolyf_u_1k_6p0 r_width={rw} r_length={r1b}
+XR1B_0 eb r1b_1 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_1 r1b_1 r1b_2 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_2 r1b_2 r1b_3 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_3 r1b_3 r1b_4 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_4 r1b_4 r1b_5 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_5 r1b_5 r1b_6 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_6 r1b_6 r1b_7 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_7 r1b_7 r1b_8 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_8 r1b_8 r1b_9 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_9 r1b_9 r1b_10 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_10 r1b_10 r1b_11 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_11 r1b_11 r1b_12 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_12 r1b_12 r1b_13 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_13 r1b_13 r1b_14 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_14 r1b_14 r1b_15 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_15 r1b_15 r1b_16 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_16 r1b_16 r1b_17 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_17 r1b_17 r1b_18 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_18 r1b_18 r1b_19 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_19 r1b_19 r1b_20 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_20 r1b_20 r1b_21 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_21 r1b_21 r1b_22 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_22 r1b_22 r1b_23 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_23 r1b_23 r1b_24 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_24 r1b_24 r1b_25 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_25 r1b_25 r1b_26 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_26 r1b_26 r1b_27 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_27 r1b_27 r1b_28 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XR1B_28 r1b_28 vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 XMS1 ks en_b vdd vdd pfet_06v0 W=0.3u L=50u nf=1
 XMS2 ks g vss vss nfet_06v0 W=10u L=1u nf=1
 XMS3 vpg ks vss vss nfet_06v0 W=0.5u L=2u nf=1
@@ -53,6 +124,8 @@ XSKS ks en_b vss vss nfet_06v0 W=1u L=1u nf=1
 *   sink finger nfet_06v0 6u/6u (5 uA)          -> SY;  tree NI 6u/6u, NBP / NBPC ratio 0.4 = 2.4u/6u
 *   tree BP 20u/4u nf 2 at 5 uA                 -> replica BP 8u/4u at 2 uA (same density, = the pad's PBNC)
 *   tree BNC 1u/15u at 2 uA                     -> BNC 1u/15u
+* Finger splits back-annotated from l1-nmos-arrays (nmirror_rb_slot, nmirror_bd_slot, 2026-12-01): NI nf 5, NBP nf 2,
+* SF nf 2, BD / BM nf 4 (total W, L unchanged).
 * Re-sync when the pads change (the replica is only as good as the copy).
 * Ports: vdd vss iref ivcm vcm vref en en_b (ivcm: the bandgap leg for vcm, sourced in; since 2026-12-01 18:40)
 *   vdd / vss: the slot's vdd_5v0 / vss_5v0 (= the pads' DVDD / DVSS behind the slot's power gate).
@@ -65,8 +138,8 @@ XSKS ks en_b vss vss nfet_06v0 W=1u L=1u nf=1
 XTGN iref en ni vss nfet_06v0 W=1u L=1u nf=1
 XTGP ni en_b iref vdd pfet_06v0 W=1u L=1u nf=1
 XTDN ni en_b vss vss nfet_06v0 W=1u L=1u nf=1
-XNI ni ni vss vss nfet_06v0 W=6u L=6u nf=1
-XNBP vbp ni vss vss nfet_06v0 W=2.4u L=6u nf=1
+XNI ni ni vss vss nfet_06v0 W=6u L=6u nf=5
+XNBP vbp ni vss vss nfet_06v0 W=2.4u L=6u nf=2
 XBP vbp vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
 XPBNC vbnc vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
 XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=15u nf=1
@@ -81,13 +154,38 @@ XMDTN7 vss ni vss vss nfet_06v0 W=2.4u L=6u nf=1
 * including its temperature coefficient: m is a resistor ratio times a bandgap voltage. vcm = m buffered by the
 * 5-transistor OTA of unit devices (pair 20u/1u nf 2 in own wells, tail 20u/4u nf 2 at vbp), as IHP.
 .subckt vcm_rb vdd vss vbp ivcm vcm en_b
-.param lvcm=209u
-XRVCM ivcm vss vss ppolyf_u_1k_6p0 r_width=1u r_length={lvcm}
+* RVCM: chain of the bandgap resistors' stripe (1 x 7.90 um), l1-passives' rvcm
+XRVCM_0 ivcm rvcm_1 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_1 rvcm_1 rvcm_2 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_2 rvcm_2 rvcm_3 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_3 rvcm_3 rvcm_4 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_4 rvcm_4 rvcm_5 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_5 rvcm_5 rvcm_6 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_6 rvcm_6 rvcm_7 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_7 rvcm_7 rvcm_8 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_8 rvcm_8 rvcm_9 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_9 rvcm_9 rvcm_10 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_10 rvcm_10 rvcm_11 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_11 rvcm_11 rvcm_12 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_12 rvcm_12 rvcm_13 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_13 rvcm_13 rvcm_14 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_14 rvcm_14 rvcm_15 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_15 rvcm_15 rvcm_16 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_16 rvcm_16 rvcm_17 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_17 rvcm_17 rvcm_18 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_18 rvcm_18 rvcm_19 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_19 rvcm_19 rvcm_20 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_20 rvcm_20 rvcm_21 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_21 rvcm_21 rvcm_22 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_22 rvcm_22 rvcm_23 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_23 rvcm_23 rvcm_24 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_24 rvcm_24 rvcm_25 vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XRVCM_25 rvcm_25 vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 XBT bt vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
 XBA bd ivcm bt bt pfet_06v0 W=20u L=1u nf=2
 XBB vcm vcm bt bt pfet_06v0 W=20u L=1u nf=2
-XBD bd bd vss vss nfet_06v0 W=6u L=6u nf=1
-XBM vcm bd vss vss nfet_06v0 W=6u L=6u nf=1
+XBD bd bd vss vss nfet_06v0 W=6u L=6u nf=4
+XBM vcm bd vss vss nfet_06v0 W=6u L=6u nf=4
 XCB vcm vss cap_nmos_06v0_b c_width=12u c_length=12u
 XSPD vcm en_b vss vss nfet_06v0 W=1u L=1u nf=1
 XMDT1 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
@@ -99,7 +197,7 @@ XMDM0 vss bd vss vss nfet_06v0 W=2u L=6u nf=1
 * vref_s2d_rb: vref = vbnc - V_GS(F), an x-node replica at low current density.
 .subckt vref_s2d_rb vdd vss ni vbnc vref en_b
 XF vdd vbnc vref vss nfet_06v0 W=40u L=2u nf=4
-XSF vref ni vss vss nfet_06v0 W=2u L=6u nf=1
+XSF vref ni vss vss nfet_06v0 W=2u L=6u nf=2
 XSPD vref en_b vss vss nfet_06v0 W=1u L=1u nf=1
 .ends vref_s2d_rb
 
