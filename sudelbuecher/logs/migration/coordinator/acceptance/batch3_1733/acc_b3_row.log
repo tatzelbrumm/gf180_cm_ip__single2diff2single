@@ -1,0 +1,5 @@
+glue_demo_row: 3 macros, 25.59 x 22.30 um, ports vdd vss en_b sig_in sig_out en ls_in_n ls_in_p ls_out inv_a inv_x
+magic DRC:   [INFO] COUNT: 0  (/home/user/acc_l1-logic-macros/macros/glue/rows/demo_row/verification/drc/glue_demo_row.magic.drc/glue_demo_row.magic.drc.rpt)
+KLayout DRC: DRC RESULT: SUCCESS (0 violations)  (/home/user/acc_l1-logic-macros/macros/glue/rows/demo_row/verification/drc/glue_demo_row.klayout.drc/)
+netgen LVS:  Final result: Circuits match uniquely.  (/home/user/acc_l1-logic-macros/macros/glue/rows/demo_row/verification/lvs/glue_demo_row.magic.lvs/glue_demo_row.lvs.out)
+KLayout LVS: Congratulations! Netlists match.  (/home/user/acc_l1-logic-macros/macros/glue/rows/demo_row/verification/lvs/glue_demo_row.klayout.lvs/glue_demo_row.lvs.log)

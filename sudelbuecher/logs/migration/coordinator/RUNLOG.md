@@ -81,3 +81,10 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   replica supply current 35 uA, constant vs rising vcm (owner's choice).
 - 18:03: accepted and merged g2-slot ac06585 (v3), nmos dd3dc88, pmos e8f15e0, passives a242703 (e77327e).
   18:01: started l2-slot with a context message. All fifteen planned sessions are started.
+- 18:05 check-in: no session failed; l1-pmos-arrays unblocked; acceptance batch 7 running (logic library 13 cells,
+  nmos 2686c53, pmos b801e2d, g2-slot 32d8ea1, g2-output-pad 7b4716a, g2-input-pad 5cb3d1d).
+- 18:02 to 18:08: unpowered harness analog switches back-power and conduct (7 / 141 mA, l1-logic-macros) -> g2-slot
+  simulates the shared-bus case and chooses a protection. Gutted pads fail the harness pad-frame LVS at cell level
+  (split rail bands, h-harness) -> g1-pad-devices adds straps inside the pads. MS1 drawn W 0.36 / L 60 (pmos) ->
+  g2-slot. Slot strip holds 94 % of bare cells -> bandgap moves outside the box (accepted, STATUS 18:08), l2-slot told.
+- 18:10: chat log exported (chatlog/2026-12-01_opus_migration_coordinator.md) at the owner's request.

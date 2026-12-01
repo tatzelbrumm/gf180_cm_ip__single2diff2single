@@ -1,0 +1,20 @@
+primitive                      W x H um  area um2  KLayout-DRC  KLayout-LVS  Magic-DRC  netgen-LVS
+nmirror_tree_slot       164.92 x  11.63    1918.0  PASS         PASS         PASS       PASS
+nmirror_tree_pad         73.36 x  22.43    1645.5  PASS         PASS         PASS       PASS
+oa_npair_slot            93.38 x  12.43    1160.7  PASS         PASS         PASS       PASS
+oa_triode_slot          113.62 x   7.53     855.6  PASS         PASS         PASS       PASS
+nsink_d2s_pad            72.58 x  18.98    1377.6  PASS         PASS         PASS       PASS
+ncasc_d2s_pad            42.92 x  16.73     718.0  PASS         PASS         PASS       PASS
+nmirror_rb_slot         139.18 x  10.43    1451.7  PASS         PASS         PASS       PASS
+nmirror_bd_slot          71.02 x   8.03     570.3  PASS         PASS         PASS       PASS
+nfold_rb_slot            40.98 x  18.33     751.2  PASS         PASS         PASS       PASS
+oa_nsmall_slot           14.28 x  19.23     274.6  PASS         PASS         PASS       PASS
+nsw_rb_slot               9.96 x  10.23     101.9  PASS         PASS         PASS       PASS
+nsink_s2d_pad            63.10 x  39.53    2494.3  PASS         PASS         PASS       PASS
+ncasc_s2d_pad            23.24 x  22.83     530.6  PASS         PASS         PASS       PASS
+nmirror_tree_s2d_pad     45.40 x  18.53     841.3  PASS         PASS         PASS       PASS
+nsw_s2d_pad              29.18 x  13.93     406.5  PASS         PASS         PASS       PASS
+nab_d2s_pad              25.46 x  23.18     590.2  PASS         PASS         PASS       PASS
+nmisc_d2s_pad            60.30 x  26.33    1587.7  PASS         PASS         PASS       PASS
+bg_npair_slot            71.50 x  14.23    1017.5  PASS         PASS         PASS       PASS
+bg_nsmall_slot           12.26 x  18.33     224.7  PASS         PASS         PASS       PASS

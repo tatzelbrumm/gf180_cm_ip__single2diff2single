@@ -94,3 +94,6 @@ One `[file](file)` + one sentence per log. The logs are made with [`export_chatl
 
 [2026-12-01_opus_migration_h-harness.md](2026-12-01_opus_migration_h-harness.md)
 : Migration session h-harness (branch `claude/h-harness`): hand-off package `handoff/gf180_cm_slot16/` (art slot, gutted pads, provenance), slot checker with negative tests, test build in a scratch clone of the harness fork (config to gds-final, pad-frame LVS); found and fixed the point-label defect that dropped the 13 slot 16 pins; gutted pads fail the harness pad-frame LVS at cell level (split rail bands). Results: `docs/migration/h-harness/SUMMARY.md` on that branch, notes `../logs/migration/h-harness/`.
+
+[2026-12-01_opus_migration_coordinator.md](2026-12-01_opus_migration_coordinator.md)
+: Coordinator of the gf180mcuD migration (`docs/launch/COORDINATOR_TASK.md` on `migration`): starting the fifteen sessions, the owner's art constraints (papst_text, low metals, Metal4 shield), the container repair script, the usage-limit stop, acceptance by rerun and merges into `migration`, the pad area shortfall and its decision basis, the vcm window, the slot floorplan split. Records: `docs/migration/coordinator/` on `migration`, notes `../logs/migration/coordinator/`.

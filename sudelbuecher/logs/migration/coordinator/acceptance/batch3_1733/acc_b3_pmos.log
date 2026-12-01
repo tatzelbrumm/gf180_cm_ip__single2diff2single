@@ -1,0 +1,11 @@
+pmos_unit_array6: DRC clean; LVS match; negative LVS test fails as expected
+pmos_unit_array4: DRC clean; LVS match; negative LVS test fails as expected
+pmos_oa_mirror: DRC clean; LVS match; negative LVS test fails as expected
+pmos_oa_cascodes: DRC clean; LVS match; negative LVS test fails as expected
+pmos_s2d_loads: DRC clean; LVS match; negative LVS test fails as expected
+pmos_s2d_load_cascodes: DRC clean; LVS match; negative LVS test fails as expected
+pmos_d2s_loads: DRC clean; LVS match; negative LVS test fails as expected
+pmos_d2s_load_cascodes: DRC clean; LVS match; negative LVS test fails as expected
+pmos_s2d_bias_tails: DRC clean; LVS match; negative LVS test fails as expected
+pmos_d2s_bias_tails: DRC clean; LVS match; negative LVS test fails as expected
+pmos_rb_tails: DRC clean; LVS match; negative LVS test fails as expected

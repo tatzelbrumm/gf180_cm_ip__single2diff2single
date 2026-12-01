@@ -1,0 +1,142 @@
+mkdir -p verification/drc
+sak-drc.sh -d -m -f "*" -w verification/drc layout/analog_switch_small.gds
+[INFO] DEBUG is enabled!
+[INFO] flag -m is set.
+[INFO] flag -f is set to <*>.
+[INFO] flag -w is set to <verification/drc>.
+[INFO] gf180mcu PDK selected.
+[INFO] Using layout file <layout/analog_switch_small.gds>.
+[INFO] Running DRC of <layout/analog_switch_small.gds>.
+[INFO] Results are put into </home/user/acc_l1-logic-macros/macros/glue/analog_switch_small/verification/drc>.
+[INFO] Launching Magic DRC...
+[INFO] Magic runs DRC on the .gds file.
+---
+[INFO] Magic DRC is clean!
+---
+CONGRATULATIONS! No DRC errors in <analog_switch_small> found!
+      .-"""""-.
+    .'  _   _  '.
+   /   (o) (o)   \
+  |       <       |
+  |    \_____/    |
+   \             /
+    '.         .'
+      '-.....-'
+---
+[DONE] Bye!
+mkdir -p verification/lvs
+mkdir -p netlist/layout
+make magic-lvs-netlist CELL=analog_switch_small
+make[1]: Entering directory '/home/user/acc_l1-logic-macros/macros/glue/analog_switch_small'
+mkdir -p netlist/schematic
+xschem -s -r -x -q --rcfile schematic/xschem/xschemrc --command ' \
+	set spiceprefix 1; \
+	set lvs_netlist 0; \
+	set top_is_subckt 1; \
+	set lvs_ignore 1; \
+	set ev_precision 5; \
+	set netlist_dir netlist/schematic; \
+	xschem set netlist_name [file tail [file rootname [xschem get current_name]]]_magic.spice; \
+	xschem netlist \
+' schematic/xschem/analog_switch_small.sch
+Using run time directory XSCHEM_SHAREDIR = /foss/tools/xschem/share/xschem
+Sourcing /foss/tools/xschem/share/xschem/xschemrc init file
+Sourcing schematic/xschem/xschemrc init file
+pdk installation: using /foss/pdks
+180MCU_MODELS: /foss/pdks/gf180mcuD/libs.tech/ngspice
+setup_tcp_bespice: success : listening to TCP port: 2022
+
+make[1]: Leaving directory '/home/user/acc_l1-logic-macros/macros/glue/analog_switch_small'
+# sak-lvs.sh appends the standard cell netlist only when it netlists the .sch itself, not for -s <netlist>: do it here.
+appended /foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice
+sak-lvs.sh -d -w verification/lvs -s netlist/schematic/analog_switch_small_magic.spice -l layout/analog_switch_small.gds -c analog_switch_small
+[INFO] DEBUG is enabled!
+[INFO] flag -w is set to <verification/lvs>.
+[INFO] flag -s is set to <netlist/schematic/analog_switch_small_magic.spice>.
+[INFO] flag -l is set to <layout/analog_switch_small.gds>.
+[INFO] flag -c is set to <analog_switch_small>.
+[INFO] gf180mcu PDK selected.
+[INFO] Using SPICE/CDL netlist file </home/user/acc_l1-logic-macros/macros/glue/analog_switch_small/netlist/schematic/analog_switch_small_magic.spice>.
+[INFO] Using layout file </home/user/acc_l1-logic-macros/macros/glue/analog_switch_small/layout/analog_switch_small.gds>.
+[INFO] Running LVS of </home/user/acc_l1-logic-macros/macros/glue/analog_switch_small/layout/analog_switch_small.gds> vs </home/user/acc_l1-logic-macros/macros/glue/analog_switch_small/netlist/schematic/analog_switch_small_magic.spice>.
+[INFO] Using SPICE/CDL netlist </home/user/acc_l1-logic-macros/macros/glue/analog_switch_small/netlist/schematic/analog_switch_small_magic.spice>...
+[INFO] Extracting netlist from layout </home/user/acc_l1-logic-macros/macros/glue/analog_switch_small/layout/analog_switch_small.gds>...
+[INFO] Run netgen...
+---
+[INFO] Magic+Netgen LVS is OK, schematic/netlist and layout match!
+---
+CONGRATULATIONS! LVS is OK, schematic/netlist and layout match!
+      .-"""""-.
+    .'  _   _  '.
+   /   (o) (o)   \
+  |       <       |
+  |    \_____/    |
+   \             /
+    '.         .'
+      '-.....-'
+---
+[DONE] Bye!
+mv verification/lvs/analog_switch_small.magic.lvs/analog_switch_small.ext.spc netlist/layout/analog_switch_small_magic.ext.spc
+mkdir -p verification/drc
+sak-drc.sh -d -k -l macro -w verification/drc layout/analog_switch_small.gds
+[INFO] DEBUG is enabled!
+[INFO] flag -k is set.
+[INFO] flag -l is set to <macro>.
+[INFO] flag -w is set to <verification/drc>.
+[INFO] gf180mcu PDK selected.
+[INFO] Using layout file <layout/analog_switch_small.gds>.
+[INFO] Running DRC of <layout/analog_switch_small.gds>.
+[INFO] Results are put into </home/user/acc_l1-logic-macros/macros/glue/analog_switch_small/verification/drc>.
+[INFO] Launching KLayout DRC...
+---
+[INFO] KLayout DRC is clean!
+---
+CONGRATULATIONS! No DRC errors in <analog_switch_small> found!
+      .-"""""-.
+    .'  _   _  '.
+   /   (o) (o)   \
+  |       <       |
+  |    \_____/    |
+   \             /
+    '.         .'
+      '-.....-'
+---
+[DONE] Bye!
+make klayout-lvs-netlist CELL=analog_switch_small
+make[1]: Entering directory '/home/user/acc_l1-logic-macros/macros/glue/analog_switch_small'
+mkdir -p netlist/schematic
+xschem -s -r -x -q --rcfile schematic/xschem/xschemrc --command ' \
+	set spiceprefix 1; \
+	set lvs_netlist 1; \
+	set top_is_subckt 1; \
+	set lvs_ignore 1; \
+	set ev_precision 5; \
+	set netlist_dir netlist/schematic; \
+	xschem set netlist_name [file tail [file rootname [xschem get current_name]]]_klayout.cdl; \
+	xschem netlist \
+' schematic/xschem/analog_switch_small.sch
+Using run time directory XSCHEM_SHAREDIR = /foss/tools/xschem/share/xschem
+Sourcing /foss/tools/xschem/share/xschem/xschemrc init file
+Sourcing schematic/xschem/xschemrc init file
+pdk installation: using /foss/pdks
+180MCU_MODELS: /foss/pdks/gf180mcuD/libs.tech/ngspice
+setup_tcp_bespice: success : listening to TCP port: 2022
+
+make[1]: Leaving directory '/home/user/acc_l1-logic-macros/macros/glue/analog_switch_small'
+mkdir -p verification/lvs
+mkdir -p netlist/layout
+mkdir -p verification/lvs/analog_switch_small.klayout.lvs
+# Append the standard cell CDL when the netlist instantiates its cells (as sak-lvs.sh -k does).
+appended /foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/cdl/gf180mcu_as_sc_mcu7t3v3.cdl
+# The PDK deck called directly with the switches of sak-lvs.sh -k plus combine=true and check_ports=true
+# (docs/migration/g1-klayout-flow/FLOW.md 2.2/2.3: without combine the deck does not merge fingers).
+klayout -b -r /foss/pdks/gf180mcuD/libs.tech/klayout/tech/lvs/gf180mcu.lvs \
+	-rd input=/home/user/acc_l1-logic-macros/macros/glue/analog_switch_small/layout/analog_switch_small.gds -rd topcell=analog_switch_small -rd schematic=/home/user/acc_l1-logic-macros/macros/glue/analog_switch_small/netlist/schematic/analog_switch_small_klayout.cdl \
+	-rd report=/home/user/acc_l1-logic-macros/macros/glue/analog_switch_small/verification/lvs/analog_switch_small.klayout.lvs/analog_switch_small.lvsdb \
+	-rd target_netlist=/home/user/acc_l1-logic-macros/macros/glue/analog_switch_small/verification/lvs/analog_switch_small.klayout.lvs/analog_switch_small_extracted.cir -rd run_mode=deep \
+	-rd metal_top=11K -rd mim_option=B -rd metal_level=5LM -rd poly_res=1k -rd mim_cap=2 \
+	-rd spice_net_names=true -rd spice_comments=false -rd check_ports=true -rd combine=true \
+	> verification/lvs/analog_switch_small.klayout.lvs/analog_switch_small.lvs.log 2>&1; \
+grep -E "Congratulations|ERROR" verification/lvs/analog_switch_small.klayout.lvs/analog_switch_small.lvs.log | tail -3
+2026-12-01 17:25:05 +0000: Memory Usage (807084K) : ERROR : Netlists don't match
+cp verification/lvs/analog_switch_small.klayout.lvs/analog_switch_small_extracted.cir netlist/layout/analog_switch_small_klayout.cir
