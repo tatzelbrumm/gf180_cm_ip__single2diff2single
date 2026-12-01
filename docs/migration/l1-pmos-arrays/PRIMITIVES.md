@@ -7,7 +7,7 @@ every cell). Outputs in `macros/l1_pmos_primitives/`.
 
 ```
 export USER=root
-python3 -I scripts/primitives/pmos_build.py                     # all 19 cells, about 5.5 min
+python3 -I scripts/primitives/pmos_build.py                     # all 20 cells, about 6 min
 python3 -I scripts/primitives/pmos_build.py pmos_unit_stack4     # one cell
 ```
 
@@ -50,12 +50,13 @@ below are rounded from it). Check results: `macros/l1_pmos_primitives/verificati
 | `pmos_d2s_load_cascodes` | output pad: PCL, PCR | 20.34 x 20.62 | 4 |
 | `pmos_s2d_bias_tails` | input pad: BP, PBN, PBNC | 26.48 x 22.52 | 5 |
 | `pmos_d2s_bias_tails` | output pad: BP, PBN, PBNC | 26.48 x 22.52 | 5 |
-| `pmos_rb_tails` | slot replica: BP, TR, BT, PBNC (provisional) | 30.42 x 22.52 | 5 |
-| `pmos_rb_tubs` | slot replica: MR, BA, BB, SU, SL1, SL2 (provisional, partly obsolete) | 46.08 x 14.26 | 6 |
-| `pmos_bg_mirror` | slot bandgap: PA, PB + BG legs | 63.50 x 26.60 | 7 |
-| `pmos_bg_cascodes` | slot bandgap cascodes | 26.14 x 11.62 | 7 |
+| `pmos_rb_tails` | slot replica: BP, BT, PBNC (v3) | 23.48 x 22.52 | 5 |
+| `pmos_rb_tubs` | slot replica OTA pair: BA, BB (v3) | 13.88 x 14.26 | 6 |
+| `pmos_bg_mirror` | slot bandgap: PA, PB, vcm leg PBV + BG legs PB0..2 | 73.24 x 27.84 | 7 |
+| `pmos_bg_cascodes` | slot bandgap cascodes PAC, PBC, PBCV (gate `vpc_bg`) | 16.94 x 11.62 | 7 |
+| `pmos_bg_leg_cascodes` | slot BG legs' cascodes PBC0..2 (gate `vpcl`) | 16.94 x 11.62 | 7 |
 | `pmos_s2d_pd_switches` | input pad: TPP, TNP | 9.30 x 6.70 | 8 |
-| `pmos_slot_switches` | slot: PS0..2, SVPG, SPG | 18.54 x 8.94 | 8 |
+| `pmos_slot_switches` | slot: PS0..2, SVPG, SPG, TSP, SPU | 24.70 x 9.32 | 8 |
 
 All slot cells are below 33 um high (strip under `papst_text`).
 
@@ -176,30 +177,31 @@ Input loads drawn as 4 fingers of 6 um (table: 2 of 12), so both pads use the sa
 bars, source buses to the n+ ring, 1 um end dummies at the regular distance), so BP and PBN match the unit tails
 in finger width, length, orientation and current direction (match group T). `pmos_s2d_bias_tails` and
 `pmos_d2s_bias_tails`: BP (5 um fingers, diode on `vbp`), PBN (5, `vbn`), PBNC (2, `vbnc`), L 4. `pmos_rb_tails`
-(slot, `pad_ref_rb.spice` provisional): BP (2), TR (5, `ts`), BT (5, `bt`), PBNC (2). Drains on the S edge, `vbp`
-on the N edge.
+(slot, `g2-slot` DEVICES.md v3, `pad_ref_rb.spice`): BP (2, diode), BT (5, `bt`, the pad's unit tail), PBNC (2);
+TR of v1/v2 dropped. Drains on the S edge, `vbp` on the N edge.
 
-**`g2-slot` DEVICES.md v3 (announced 17:29) drops TR and the averaging devices**; `pmos_rb_tails` and
-`pmos_rb_tubs` are to be regenerated from v3.
+## 6. `pmos_rb_tubs` (slot replica OTA pair, v3)
 
-## 6. `pmos_rb_tubs` (slot replica, provisional)
-
-`tub_row`: devices with bulk = source, each in its own n-well with an n+ ring = source: followers MR, BA, BB (the
-unit's input device), averaging diodes SU, SL1, SL2 (W 1 L 4). Pins per device terminal (`<dev>_g`, `_d`, `_s`).
+`tub_row`: devices with bulk = source, each in its own n-well with an n+ ring = source, drawn like the unit's input
+tubs: BA (gate `ivcm`, drain `bd`) and BB (diode on `vcm`), both sources `bt` (pins `BA_s`, `BB_s`, joined by the
+integration). Pins per device terminal (`<dev>_g`, `_d`, `_s`). v1/v2 also had MR, SU, SL1, SL2 (dropped in v3).
 
 ## 7. Bandgap PMOS (slot): `pmos_bg_mirror`, `pmos_bg_cascodes`
 
-From `claude/g2-slot` `bg_core_pd.spice` and `bias_dist_pd.spice`. Mirror: PA, PB (core) and the distribution's BG
-legs PB0..2, all W 24 L 4 as 4 fingers of 6 um on `vpg_bg`, 2 x 5 slots `PB2 PB0 PA PB PB1` / `PB1 PB PA PB0 PB2`
-(PA in the centre column, PB next to it, every device point-symmetric). Cascodes: PBC0, PAC, PBC (diode closure,
-drain `vpg_bg`), PBC1, PBC2, W 12 L 1 as 2 x 6 um, gate `vpc_bg`.
+From `claude/g2-slot` DEVICES.md v3, `bg_core_pd.spice` and `bias_dist_pd.spice`. Mirror: PA, PB (core), PBV (the
+vcm leg, drain `cbv`) and the distribution's BG legs PB0..2, all W 24 L 4 as 4 fingers of 6 um on `vpg_bg`,
+2 x 6 slots `PB2 PB0 PB PA PBV PB1` / `PB1 PBV PA PB PB0 PB2` (PA and PB cross-coupled in the centre, every device
+point-symmetric). Cascodes on `vpc_bg`: PAC, PBC (diode closure, drain `vpg_bg`), PBCV (drain `ivcm`); the legs'
+cascodes PBC0..2 are on the switched gate `vpcl` (v3), hence a second row `pmos_bg_leg_cascodes`. All W 12 L 1 as
+2 x 6 um.
 
 ## 8. Switches: `pmos_s2d_pd_switches`, `pmos_slot_switches`
 
 `switch_row`: single-finger switches with their own gates in one n-well; a source on `vdd` is tied to the ring;
 pins of one net on one edge are joined beyond the edge. Input pad TPP, TNP (W 1 L 1, gate `en_3v3`, source `vcm`).
 Slot PS0..2 (W 4 L 1, gates `en<j>_b`, sources `d<j>`, drains `iout<j>`), SVPG (`en`, drain `vpg`), SPG (`en_bg`,
-drain `vpg_bg`), all L 1. Not drawn: the output pad's switches (three different bulks), start-up devices MS1A/B,
+drain `vpg_bg`), and v3's TSP (`vpc_bg` to `vpcl`, gate `selbg_b`; drawn with source and drain swapped so that
+both `vpcl` pins are on the N edge and joined) and SPU (`vpcl` to `vdd`, gate `selbg`), all W 1 L 1 except PS. Not drawn: the output pad's switches (three different bulks), start-up devices MS1A/B,
 MS1, `BPC`, `TGP`.
 
 ## Checks (all cells)

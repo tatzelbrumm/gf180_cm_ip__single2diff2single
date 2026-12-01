@@ -67,23 +67,30 @@ PRIMITIVES = {
     "pmos_d2s_bias_tails": (functools.partial(pmos_slot.tail_row, [("BP", 5.0, "vbp"), ("PBN", 5.0, "vbn"),
                                                                    ("PBNC", 2.0, "vbnc")]),
                             dict(l=4.0, nf=4, cell_name="pmos_d2s_bias_tails"), ("vbn", "vbnc")),
-    # slot, replica bias (g2-slot pad_ref_rb.spice, provisional): BP, PBNC (W 8) and the replica tails TR, BT (W 20)
-    "pmos_rb_tails": (functools.partial(pmos_slot.tail_row, [("BP", 2.0, "vbp"), ("TR", 5.0, "ts"), ("BT", 5.0, "bt"),
+    # slot, replica bias (g2-slot DEVICES.md v3, pad_ref_rb.spice): BP, PBNC (W 8) and the replica tail BT (W 20, the
+    # pad's unit tail); TR dropped in v3
+    "pmos_rb_tails": (functools.partial(pmos_slot.tail_row, [("BP", 2.0, "vbp"), ("BT", 5.0, "bt"),
                                                              ("PBNC", 2.0, "vbnc")]),
-                      dict(l=4.0, nf=4, cell_name="pmos_rb_tails"), ("ts", "vbnc")),
-    # slot, replica bias: followers MR, BA, BB and averaging diodes SU, SL1, SL2, each in its own n-well
+                      dict(l=4.0, nf=4, cell_name="pmos_rb_tails"), ("bt", "vbnc")),
+    # slot, replica OTA pair BA, BB (v3; the unit's input device), each in its own n-well
     "pmos_rb_tubs": (functools.partial(pmos_slot.tub_row, pmos_slot.RB_TUBS), dict(cell_name="pmos_rb_tubs"),
-                     ("BA_g", "SU_d")),
+                     ("BA_g", "BB_d")),
     # slot, bandgap (g2-slot bg_core_pd.spice, bias_dist_pd.spice): core mirror PA, PB and the distribution's BG legs
     # PB0..PB2, all W 24 L 4 (4 fingers of 6 um), gate vpg_bg; 2 x 5 slots, PA / PB innermost
-    "pmos_bg_mirror": (functools.partial(pmos_slot.mirror_array, [("PA", "ca", 4), ("PB", "cb", 4), ("PB0", "cb0", 4),
-                                                                  ("PB1", "cb1", 4), ("PB2", "cb2", 4)]),
+    # (v3: + the vcm leg PBV, drain cbv); 2 x 6 slots, PA / PB innermost
+    "pmos_bg_mirror": (functools.partial(pmos_slot.mirror_array, [("PA", "ca", 4), ("PB", "cb", 4), ("PBV", "cbv", 4),
+                                                                  ("PB0", "cb0", 4), ("PB1", "cb1", 4),
+                                                                  ("PB2", "cb2", 4)]),
                        dict(rows=2, w=6.0, l=4.0, gate="vpg_bg", cell_name="pmos_bg_mirror"), ("ca", "vpg_bg")),
-    # slot, bandgap: cascodes PAC, PBC (PBC closes the diode: drain vpg_bg) and the legs' PBC0..2, W 12 L 1, 2 x 6 um
+    # slot, bandgap: core cascodes PAC, PBC (PBC closes the diode: drain vpg_bg) and the vcm leg's PBCV, gate vpc_bg,
+    # W 12 L 1, 2 x 6 um
     "pmos_bg_cascodes": (functools.partial(pmos_slot.device_row, [
-        ("PBC0", 6.0, 2, "cb0", "d0"), ("PAC", 6.0, 2, "ca", "g"), ("PBC", 6.0, 2, "cb", "vpg_bg"),
-        ("PBC1", 6.0, 2, "cb1", "d1"), ("PBC2", 6.0, 2, "cb2", "d2")]),
+        ("PAC", 6.0, 2, "ca", "g"), ("PBC", 6.0, 2, "cb", "vpg_bg"), ("PBCV", 6.0, 2, "cbv", "ivcm")]),
         dict(gate="vpc_bg", l=1.0, cell_name="pmos_bg_cascodes"), ("g", "vpc_bg")),
+    # slot, distribution (v3): the BG legs' cascodes PBC0..2 on the switched gate vpcl
+    "pmos_bg_leg_cascodes": (functools.partial(pmos_slot.device_row, [
+        ("PBC0", 6.0, 2, "cb0", "d0"), ("PBC1", 6.0, 2, "cb1", "d1"), ("PBC2", 6.0, 2, "cb2", "d2")]),
+        dict(gate="vpcl", l=1.0, cell_name="pmos_bg_leg_cascodes"), ("d0", "vpcl")),
     # input pad power-down (g2-input-pad s2d_pd): TPP, TNP tie the outputs to vcm while disabled, W 1 L 1
     "pmos_s2d_pd_switches": (functools.partial(pmos_slot.switch_row, [
         ("TPP", 1.0, 1.0, "vcm", "voutp", "en_3v3"), ("TNP", 1.0, 1.0, "vcm", "voutn", "en_3v3")]),
@@ -92,7 +99,8 @@ PRIMITIVES = {
     "pmos_slot_switches": (functools.partial(pmos_slot.switch_row, [
         ("PS0", 4.0, 1.0, "d0", "iout0", "en0_b"), ("PS1", 4.0, 1.0, "d1", "iout1", "en1_b"),
         ("PS2", 4.0, 1.0, "d2", "iout2", "en2_b"), ("SVPG", 1.0, 1.0, "vdd", "vpg", "en"),
-        ("SPG", 1.0, 1.0, "vdd", "vpg_bg", "en_bg")]),
+        ("SPG", 1.0, 1.0, "vdd", "vpg_bg", "en_bg"), ("TSP", 1.0, 1.0, "vpc_bg", "vpcl", "selbg_b"),
+        ("SPU", 1.0, 1.0, "vdd", "vpcl", "selbg")]),
         dict(cell_name="pmos_slot_switches"), ("iout0", "vpg")),
 }
 

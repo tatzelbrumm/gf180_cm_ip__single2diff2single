@@ -41,10 +41,11 @@ name of `l1-nmos-arrays`). The shared modules `gf180prim/*` are not changed by t
 | `pmos_d2s_load_cascodes` | output pad: PCL, PCR | 0 violations, `verification/drc/pmos_d2s_load_cascodes.klayout.drc/pmos_d2s_load_cascodes.lyrdb` | match, `verification/lvs/pmos_d2s_load_cascodes/pmos_d2s_load_cascodes.lvs.log` | fails as it should, `verification/lvs/pmos_d2s_load_cascodes_negative/` | `PRIMITIVES.md` section 4 | **pass** |
 | `pmos_s2d_bias_tails` | input pad: BP, PBN, PBNC | 0 violations, `verification/drc/pmos_s2d_bias_tails.klayout.drc/pmos_s2d_bias_tails.lyrdb` | match, `verification/lvs/pmos_s2d_bias_tails/pmos_s2d_bias_tails.lvs.log` | fails as it should, `verification/lvs/pmos_s2d_bias_tails_negative/` | `PRIMITIVES.md` section 5 | **pass** |
 | `pmos_d2s_bias_tails` | output pad: BP, PBN, PBNC | 0 violations, `verification/drc/pmos_d2s_bias_tails.klayout.drc/pmos_d2s_bias_tails.lyrdb` | match, `verification/lvs/pmos_d2s_bias_tails/pmos_d2s_bias_tails.lvs.log` | fails as it should, `verification/lvs/pmos_d2s_bias_tails_negative/` | `PRIMITIVES.md` section 5 | **pass** |
-| `pmos_rb_tails` | slot replica: BP, TR, BT, PBNC | 0 violations, `verification/drc/pmos_rb_tails.klayout.drc/pmos_rb_tails.lyrdb` | match, `verification/lvs/pmos_rb_tails/pmos_rb_tails.lvs.log` | fails as it should, `verification/lvs/pmos_rb_tails_negative/` | `PRIMITIVES.md` section 5 | **pass** |
-| `pmos_rb_tubs` | slot replica: MR, BA, BB, SU, SL1, SL2 | 0 violations, `verification/drc/pmos_rb_tubs.klayout.drc/pmos_rb_tubs.lyrdb` | match, `verification/lvs/pmos_rb_tubs/pmos_rb_tubs.lvs.log` | fails as it should, `verification/lvs/pmos_rb_tubs_negative/` | `PRIMITIVES.md` section 6 | **pass** |
-| `pmos_bg_mirror` | slot bandgap: PA, PB + BG legs PB0..2 | 0 violations, `verification/drc/pmos_bg_mirror.klayout.drc/pmos_bg_mirror.lyrdb` | match, `verification/lvs/pmos_bg_mirror/pmos_bg_mirror.lvs.log` | fails as it should, `verification/lvs/pmos_bg_mirror_negative/` | `PRIMITIVES.md` section 7 | **pass** |
-| `pmos_bg_cascodes` | slot bandgap: PAC, PBC + PBC0..2 | 0 violations, `verification/drc/pmos_bg_cascodes.klayout.drc/pmos_bg_cascodes.lyrdb` | match, `verification/lvs/pmos_bg_cascodes/pmos_bg_cascodes.lvs.log` | fails as it should, `verification/lvs/pmos_bg_cascodes_negative/` | `PRIMITIVES.md` section 7 | **pass** |
+| `pmos_rb_tails` | slot replica: BP, BT, PBNC (v3) | 0 violations, `verification/drc/pmos_rb_tails.klayout.drc/pmos_rb_tails.lyrdb` | match, `verification/lvs/pmos_rb_tails/pmos_rb_tails.lvs.log` | fails as it should, `verification/lvs/pmos_rb_tails_negative/` | `PRIMITIVES.md` section 5 | **pass** |
+| `pmos_rb_tubs` | slot replica: BA, BB (v3) | 0 violations, `verification/drc/pmos_rb_tubs.klayout.drc/pmos_rb_tubs.lyrdb` | match, `verification/lvs/pmos_rb_tubs/pmos_rb_tubs.lvs.log` | fails as it should, `verification/lvs/pmos_rb_tubs_negative/` | `PRIMITIVES.md` section 6 | **pass** |
+| `pmos_bg_mirror` | slot bandgap: PA, PB, PBV + BG legs PB0..2 | 0 violations, `verification/drc/pmos_bg_mirror.klayout.drc/pmos_bg_mirror.lyrdb` | match, `verification/lvs/pmos_bg_mirror/pmos_bg_mirror.lvs.log` | fails as it should, `verification/lvs/pmos_bg_mirror_negative/` | `PRIMITIVES.md` section 7 | **pass** |
+| `pmos_bg_cascodes` | slot bandgap: PAC, PBC, PBCV | 0 violations, `verification/drc/pmos_bg_cascodes.klayout.drc/pmos_bg_cascodes.lyrdb` | match, `verification/lvs/pmos_bg_cascodes/pmos_bg_cascodes.lvs.log` | fails as it should, `verification/lvs/pmos_bg_cascodes_negative/` | `PRIMITIVES.md` section 7 | **pass** |
+| `pmos_bg_leg_cascodes` | slot: BG legs' cascodes PBC0..2 (gate vpcl) | 0 violations, `verification/drc/pmos_bg_leg_cascodes.klayout.drc/pmos_bg_leg_cascodes.lyrdb` | match, `verification/lvs/pmos_bg_leg_cascodes/pmos_bg_leg_cascodes.lvs.log` | fails as it should, `verification/lvs/pmos_bg_leg_cascodes_negative/` | `PRIMITIVES.md` section 7 | **pass** |
 | `pmos_s2d_pd_switches` | input pad: TPP, TNP | 0 violations, `verification/drc/pmos_s2d_pd_switches.klayout.drc/pmos_s2d_pd_switches.lyrdb` | match, `verification/lvs/pmos_s2d_pd_switches/pmos_s2d_pd_switches.lvs.log` | fails as it should, `verification/lvs/pmos_s2d_pd_switches_negative/` | `PRIMITIVES.md` section 8 | **pass** |
 | `pmos_slot_switches` | slot: PS0..2, SVPG, SPG | 0 violations, `verification/drc/pmos_slot_switches.klayout.drc/pmos_slot_switches.lyrdb` | match, `verification/lvs/pmos_slot_switches/pmos_slot_switches.lvs.log` | fails as it should, `verification/lvs/pmos_slot_switches_negative/` | `PRIMITIVES.md` section 8 | **pass** |
 
@@ -70,8 +71,7 @@ These are properties of the circuits; a layout primitive does not change them ex
   22.54 x 68.58) and the resistor blocks do not fit with it; placement is the integration's / coordinator's call.
 - Not done yet: the output pad's switches (XSA, XSABP, XIEP: three different bulks), `BPC` (cascode bias diode),
   the slot's start-up devices MS1A/B, MS1, `TGP`.
-- Slot replica (`pad_ref_rb`): `g2-slot` DEVICES.md v3 (announced 17:29) drops TR and the averaging devices;
-  `pmos_rb_tails` / `pmos_rb_tubs` to be regenerated from v3.
+- Slot cells follow `g2-slot` DEVICES.md v3 (c3268af); regenerate on the next change.
 - Netgen cross-check (Magic extraction) not run; KLayout LVS works for these plain devices.
 - Area: `pmos_unit_array6` is 5899 um2 including a 2114 um2 resistor channel; the compact `pmos_unit_stack6` 3450 um2
   without resistors (`g2-input-pad` DEVICES.md section 7 already says the pad is over budget).
@@ -81,5 +81,5 @@ These are properties of the circuits; a layout primitive does not change them ex
 ```
 pip install --break-system-packages docopt-ng; export USER=root
 bash scripts/env/repair_setup.sh           # only in a container whose setup lost its apt step
-python3 -I scripts/primitives/pmos_build.py      # all 19 cells, about 5.5 min
+python3 -I scripts/primitives/pmos_build.py      # all 20 cells, about 6 min
 ```
