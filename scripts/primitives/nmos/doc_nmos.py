@@ -72,6 +72,16 @@ repaired) still run with `--ports`.
 | `oa_nsmall_slot` | `macros/oa_core_pd/netlist/source/oa_core_pd.spice`: MC10 10/1, MS2 10/1, MS3 0.5/2, SKS 1/0.7 | one strip each, as in the schematic |
 | `nsw_rb_slot` | `pad_ref_rb.spice`: TGN, TDN, SPD (vcm), SPD (vref), 1/0.7 each | two strips |
 
+| `nsink_s2d_pad` | `claude/g2-input-pad` `docs/migration/g2-input-pad/DEVICES.md` (group S): SX 30/6 nf 5, SY 30/6 nf 5, SXC 18/6 nf 3, SYC 18/6 nf 3, BN 6/6 | 17 fingers of 6 / 6 um on a 3 x 6 grid placed by `cc_grid` (search for centred centroids, SX / SY weighted 10) |
+| `ncasc_s2d_pad` | the same (group CN): CX, CY, CXC, CYC 10/2 nf 1 | one finger each, CXC CX CY CYC |
+| `nmirror_tree_s2d_pad` | the same (`s2d_bias_tree`): NI 6/6, NBP 6/6, NBPC 2.4/6 | legs of 2 x 1.5 / 6 um, two rows; NBPC 2 x 1.2 um in a third row |
+| `nsw_s2d_pad` | the same: TGN 2/1, TDN 1/1, TPN / TNN 1/1, BNC 1/15 | strips |
+
+**End dummies** sit on a quiet net: the outer finger of a row is turned so that its `vss` (or `vdd`) terminal faces
+outward, and the dummy has D = S on that net and its gate on the row's gate (as in IHP). Where a device has neither
+(the fold cascodes), the end dummies are strips of their own, off (D = S = G = `vss`). Exceptions, on bias nodes
+where extra capacitance does no harm: `oa_npair_slot` (dummies on `vres`), `oa_triode_slot` (on `vbr`).
+
 Finger counts that differ from the schematics are layout decisions (common rules: "Layout decides"); the total
 W and L are those of the schematics.
 """
