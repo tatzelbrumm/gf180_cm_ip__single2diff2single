@@ -25,6 +25,14 @@ anonymously, read only. The plan, the owner's decisions and the pad constraints 
 - **First criteria, in this order:** (1) headroom at 3.0 V, (2) the voltage every device sees at 5.5 V
   (gate-source, gate-drain, drain-source within the 6 V devices' limits), (3) what the pad pin does to the circuit
   when it is driven outside the rails or the ring is unpowered. Report these three before any other result.
+- **The design principle (a main goal of the project):** the references are not trimmed or designed to an
+  absolute value. Their variation over process, temperature and supply is meant to **match** the variation of the
+  pad circuits they bias, so that the pads' overall behaviour (gain, bandwidth, usable swing, stability, quiescent
+  current) holds. So: reference and pads use the same devices and the same resistor; corners are always applied
+  jointly to reference and pads; a reference current that follows the resistor corner is intended. Every block
+  that consumes `iref` reports how its key quantities move when `iref` and its own devices vary together, and how
+  they move with a constant ideal 5 uA instead; the comparison is the proof of concept
+  (`docs/MIGRATION_ASSESSMENT_AND_PLAN.md` section 7.2).
 - **Process features:** no MIM capacitors, no deep n-well, no trim bits. Capacitors are MOS capacitors
   (`cap_nmos_06v0`, `cap_pmos_06v0` and their `_b` variants). The high-ohmic poly resistor of this shuttle is the
   1 kOhm/sq one (`docs/GF180_PROCESS_OPTIONS.md`): `ppolyf_u_1k`, and `ppolyf_u_1k_6p0` where the model set asks for

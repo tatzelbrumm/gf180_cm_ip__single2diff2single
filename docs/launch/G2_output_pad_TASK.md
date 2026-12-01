@@ -36,7 +36,9 @@ testbenches. Pins: `DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b`.
    leakage reported. Default load 1 kOhm parallel 100 pF. State the output range you reach at 3.0, 3.3, 5.0 and
    5.5 V.
 3. All corners and temperatures of the common rules; a mismatch Monte Carlo of gain, offset and quiescent current.
-4. When the session `g1-test-decks` publishes its deck, run it and commit the summary.
+4. The tracking comparison of the common rules: your key quantities over the joint corners with `iref`
+   following the unit resistor (a fixed voltage across a resistor of the same corner) and with a constant 5 uA.
+5. When the session `g1-test-decks` publishes its deck, run it and commit the summary.
 
 **Known weak points to address or document with numbers:** linear range at 3.0 V (the IHP pad reaches +-0.6 V
 instead of +-1 V), stability at 1 nF, supply rejection at 100 kHz.

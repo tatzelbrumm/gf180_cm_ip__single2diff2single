@@ -23,7 +23,12 @@ In this repository: the October decks under `macros/*/verification/cace/` and th
    bias, the enable control, and a slot-level round trip (input pad into output pad), using the pin lists of
    `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` section 3, the corners of the common rules, and supplies 3.0 / 3.3 / 5.0 /
    5.5 V.
-3. For each deck an ideal behavioural model of the block (controlled sources) and a deliberately wrong one (gain
+3. A **tracking comparison** for each pad deck and for the round trip: the same checks run over the joint corners
+   once with the slot's reference (a netlist parameter selects it; until the slot session delivers, a current
+   equal to a fixed voltage across the unit resistor of the same corner) and once with a constant ideal 5 uA, and a
+   table of the spread of gain, bandwidth, usable swing, phase margin and quiescent current for both. The spread
+   of the reference current alone is reported, never limited.
+4. For each deck an ideal behavioural model of the block (controlled sources) and a deliberately wrong one (gain
    off by 2 %).
 
 **Acceptance:** each deck passes on its ideal model and fails on the wrong one; the CACE summary files of both runs

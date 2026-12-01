@@ -21,8 +21,9 @@ checks at schematic level.
 
 **Deliver** as macros in this repository, with a top-level sheet `macros/slot_16/`:
 
-1. **Bandgap current reference** in 6 V devices, about 5 uA, no trim. State its spread over corners, resistor
-   corners, temperature and supply 3.0 to 5.5 V.
+1. **Bandgap current reference** in 6 V devices, about 5 uA nominal, no trim, built on the same poly resistor as
+   the pads' unit cells, so that its current follows that resistor (design principle in the common rules). Report
+   its spread over corners, resistor corners, temperature and supply 3.0 to 5.5 V; the spread is not limited.
 2. **Current distribution**: one input, outputs for the replica bias and the `iref` of each pad (5 uA sourced into
    a diode in the pad), switchable off.
 3. **Replica bias**: `vcm` for both pads and the input pad's `vref`, made from replicas of pad devices (the shared
@@ -31,14 +32,18 @@ checks at schematic level.
 4. **Enable and mode control**: 3.3 V logic from `enable` and a few `dig_in` bits as in slot 7 (key, modes), the
    switches to the analog buses for monitoring and feeding, `dig_out` held low. `en_3v3` / `en_3v3_b` to the pads
    must be safe when the slot's supplies are off and the ring is up.
-5. **Optional, only after 1 to 4 pass:** the Oguey-Aebischer reference in 6 V devices as a selectable second
-   source.
+5. **Only after 1 to 4 pass:** the Oguey-Aebischer reference in 6 V devices as a selectable second source. It
+   follows the transistors where the bandgap follows the resistor; it is the second half of the proof of concept,
+   so prepare the selection input for it in the distribution even if the reference itself comes later.
 
 **Acceptance (schematic level):**
 
 1. The three first criteria of the common rules for every block that touches a pad signal or the ring.
-2. Reference current within the IHP spread or better over MOS corners and supply; replica bias `vcm` and `vref`
-   with their spread and a mismatch Monte Carlo; total slot current stated.
+2. **Tracking, not accuracy:** over the joint corners, the product of reference current and unit resistor (the
+   voltage the reference puts across a pad resistor) and the replica bias voltages `vcm`, `vref` relative to what
+   the pads need, with their spread and a mismatch Monte Carlo. Then the comparison of the common rules at slot
+   level with the pads (behavioural until their netlists exist, real afterwards): on-slot reference against a
+   constant ideal 5 uA. Total slot current stated.
 3. Modes and power-down simulated at the level of `macros/slot_16/` with behavioural pads (controlled sources with
    the pads' pin lists) until the pad sessions publish their netlists.
 4. When the session `g1-test-decks` publishes decks for the replica bias, the control and the round trip, run them

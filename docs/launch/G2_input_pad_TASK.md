@@ -32,7 +32,9 @@ Pins: `DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b`.
    integrated output noise at most 1 mV, off current at most 1 uA, enable time at most 3 us. State the input
    window you reach at 3.0, 3.3, 5.0 and 5.5 V and the `vref` and `vcm` it assumes.
 3. All corners and temperatures of the common rules; a mismatch Monte Carlo of offset and gain.
-4. When the session `g1-test-decks` publishes its deck, run it and commit the summary.
+4. The tracking comparison of the common rules: your key quantities over the joint corners with `iref`
+   following the unit resistor (a fixed voltage across a resistor of the same corner) and with a constant 5 uA.
+5. When the session `g1-test-decks` publishes its deck, run it and commit the summary.
 
 **If the topology does not fit under 3.0 V with 6 V devices:** say so early, with the numbers, and propose the
 smallest change (lower `vref` window, different pair polarity, fewer stacked devices). Keep the unit cell shared.
