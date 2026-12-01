@@ -1,0 +1,3 @@
+bg I(S2D leg) mean 5.027 uA sigma 1.48 % min 4.834 max 5.135 (n=60)
+  leg i1 vs i2: mean -0.115 % sigma 0.785 % extremes -1.85 / +1.70 %
+  leg i0 vs i1: mean +0.031 % sigma 0.778 % extremes -1.50 / +1.47 %
