@@ -4,7 +4,7 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/g2-inpu
 `macros/gf180mcu_IOPadSingle2Diff/netlist/source/` (`s2d_units.spice`, `s2d_mpdda.spice`, `s2d_pd.spice`,
 `s2d_pad_in.spice`, `macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice` (g1-pad-devices), `gf180mcu_IOPadSingle2Diff.spice`). This file follows them; when they change, it changes.
 
-**Version 4, 2026-12-01** (v4, coordinator decisions: shared-cell tails L 4 um in both pads, load capacitors 10 x 10 um;
+**Version 4.1, 2026-12-01** (v4.1: keeper KP as two 1u / 25u in series, layout back-annotation; v4, coordinator decisions: shared-cell tails L 4 um in both pads, load capacitors 10 x 10 um;
 sinks stay L 6 um, see section 7. v3: fail-safe enable `s2d_en`, section 4b; v1 had tails L 4 um; v2 took the shared unit cell exactly as the output pad has it, and the pad subcircuit of g1-pad-devices). Sizes are plausible (working at typical / ss / ff / sf / fs, -40 / 27 / 125 C, 3.0 to 5.5 V
 at schematic level; see `SUMMARY.md`), not final. Layout wins: tell this session (or write in your own notes) where a
 layout choice departs from this table, and the schematic is back-annotated.
@@ -84,7 +84,7 @@ The pad is off whenever `en_3v3` is low (g2-slot `INTERFACE.md`). The complement
 | --- | --- | --- | --- | --- | --- | --- |
 | IN | nfet_06v0 | 2u | 1u | 1 | en_b, en_3v3, vss, vss | ratioed inverter, pull-down |
 | IP | pfet_06v0 | 1u | 50u | 1 | en_b, vss, vdd, vdd | always-on load: 1 to 4 uA while enabled, 0 while disabled |
-| KP | nfet_06v0 | 1u | 50u | 1 | en_3v3, en_b, vss, vss | keeper pull-down on en_3v3, on only while disabled (at most 23 uA against the slot's driver) |
+| KP1, KP2 | nfet_06v0 | 1u | 25u | 1 each | en_3v3 - kpm - vss in series, gates en_b, bulk vss | keeper pull-down on en_3v3, on only while disabled (at most 23 uA against the slot's driver); as drawn by l1-nmos-arrays (`nen_s2d_pad`, `145751a`), one per row; was one 1u / 50u |
 
 ## 5. `s2d_pad_in` = `gf180_cm_io__asig_in` (g1-pad-devices, `claude/g1-pad-devices` `17af2bc`) + gate ties
 
