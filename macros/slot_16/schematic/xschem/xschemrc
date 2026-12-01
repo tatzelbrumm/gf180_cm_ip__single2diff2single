@@ -1,0 +1,8 @@
+# xschemrc of the slot_16 top sheet (g2-slot)
+set PDK_ROOT $env(PDK_ROOT)
+append XSCHEM_LIBRARY_PATH :$PDK_ROOT/gf180mcuD/libs.tech/xschem
+append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../oa_core_pd/schematic/xschem
+append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../bg_core_pd/schematic/xschem
+append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../bias_dist_pd/schematic/xschem
+append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../pad_ref_rb/schematic/xschem
+append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../s16_ctrl/schematic/xschem

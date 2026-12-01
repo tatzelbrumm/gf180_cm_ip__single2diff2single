@@ -124,7 +124,9 @@ All 60 joint corners inside the revised window 1.08 .. 1.15 V (LIMIT_CHANGES 17:
 5. **OA reference mismatch sigma 9.9 %** of its absolute current; leg to leg 0.7 %, so pads and replica tree track.
 6. IHP's spare fourth distribution output dropped; the bandgap now always runs (+15 uA in OA mode).
 7. Unused harness inputs (`dig_in7..23`, `clk`, `reset`, `ibias0/1`, `vbias`) open; tie-offs with the final modes.
-8. No xschem sheets yet (the netlists are the source).
+8. Sheets: the top-level sheet `macros/slot_16/schematic/xschem/slot_16.sch` exists (block level, generated from the
+   netlist; `check_slot16_sheet.py`: 28 instances, MISMATCHES 0). The blocks have symbols only; their transistor-level
+   sheets are not drawn yet (the netlists are the source). The sheet could not be rendered to an image here (no display).
 
 ## 5. Files
 
@@ -135,7 +137,7 @@ All 60 joint corners inside the revised window 1.08 .. 1.15 V (LIMIT_CHANGES 17:
 | distribution | `macros/bias_dist_pd/netlist/source/bias_dist_pd.spice` |
 | replica bias (vcm, vref) | `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice` |
 | control | `macros/s16_ctrl/netlist/source/s16_ctrl.spice` |
-| slot top | `macros/slot_16/netlist/source/slot_16.spice` (+ `netlist/standins/`) |
+| slot top | `macros/slot_16/netlist/source/slot_16.spice` (+ `netlist/standins/`); sheet `macros/slot_16/schematic/xschem/slot_16.sch` with block symbols `macros/<block>/schematic/xschem/<block>.sym` |
 | interface, devices | `docs/migration/g2-slot/INTERFACE.md`, `DEVICES.md` (v3) |
 
 ## 6. Rerun everything
@@ -153,6 +155,10 @@ python3 mc.py oa 60 3.3 $R/mc_oa.json > $R/mc_oa.txt   # also bg, rb
 python3 devv.py 5.5 ff -40 default,bg_select,disabled > $R/devv_5v5_ff_m40.txt
 python3 crit3.py $R/crit3.json > $R/crit3.txt
 python3 devices_table.py <the four block netlists>     # tables of DEVICES.md
+python3 gen_slot16_sheet.py && python3 check_slot16_sheet.py   # top sheet and symbols; MISMATCHES 0
+python3 make_deck_model.py                             # model for the g1-test-decks pad_ref_rb deck, then from the repo root:
+#   python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/pad_ref_rb/pad_ref_rb.yaml --model g2slot -j 4
+#   python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml --model g2slot -j 4
 ```
 
 ngspice of the container, models `/foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice`; `scripts/g2slot/simlib.py`

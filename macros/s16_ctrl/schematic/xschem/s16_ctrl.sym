@@ -1,0 +1,74 @@
+v {xschem version=3.4.8RC file_version=1.2}
+G {}
+K {type=primitive
+format="@name @pinlist @symname"
+template="name=X1"
+}
+V {}
+S {}
+E {}
+B 4 -200 -20 200 320 {}
+T {s16_ctrl} -60 -45 0 0 0.35 0.35 {}
+T {@name} -60 325 0 0 0.3 0.3 {}
+B 5 -202.5 -2.5 -197.5 2.5 {name=vdd3 dir=inout}
+T {vdd3} -190 -7 0 0 0.2 0.2 {}
+B 5 -202.5 17.5 -197.5 22.5 {name=vdd5 dir=inout}
+T {vdd5} -190 13 0 0 0.2 0.2 {}
+B 5 -202.5 37.5 -197.5 42.5 {name=vss dir=inout}
+T {vss} -190 33 0 0 0.2 0.2 {}
+B 5 -202.5 57.5 -197.5 62.5 {name=enable dir=inout}
+T {enable} -190 53 0 0 0.2 0.2 {}
+B 5 -202.5 77.5 -197.5 82.5 {name=d0 dir=inout}
+T {d0} -190 73 0 0 0.2 0.2 {}
+B 5 -202.5 97.5 -197.5 102.5 {name=d1 dir=inout}
+T {d1} -190 93 0 0 0.2 0.2 {}
+B 5 -202.5 117.5 -197.5 122.5 {name=d2 dir=inout}
+T {d2} -190 113 0 0 0.2 0.2 {}
+B 5 -202.5 137.5 -197.5 142.5 {name=d3 dir=inout}
+T {d3} -190 133 0 0 0.2 0.2 {}
+B 5 -202.5 157.5 -197.5 162.5 {name=d4 dir=inout}
+T {d4} -190 153 0 0 0.2 0.2 {}
+B 5 -202.5 177.5 -197.5 182.5 {name=d5 dir=inout}
+T {d5} -190 173 0 0 0.2 0.2 {}
+B 5 -202.5 197.5 -197.5 202.5 {name=d6 dir=inout}
+T {d6} -190 193 0 0 0.2 0.2 {}
+B 5 -202.5 217.5 -197.5 222.5 {name=en_3v3 dir=inout}
+T {en_3v3} -190 213 0 0 0.2 0.2 {}
+B 5 -202.5 237.5 -197.5 242.5 {name=en_3v3_b dir=inout}
+T {en_3v3_b} -190 233 0 0 0.2 0.2 {}
+B 5 -202.5 257.5 -197.5 262.5 {name=en5 dir=inout}
+T {en5} -190 253 0 0 0.2 0.2 {}
+B 5 -202.5 277.5 -197.5 282.5 {name=en5_b dir=inout}
+T {en5_b} -190 273 0 0 0.2 0.2 {}
+B 5 -202.5 297.5 -197.5 302.5 {name=oa5 dir=inout}
+T {oa5} -190 293 0 0 0.2 0.2 {}
+B 5 197.5 -2.5 202.5 2.5 {name=oa5_b dir=inout}
+T {oa5_b} 190 -7 0 1 0.2 0.2 {}
+B 5 197.5 17.5 202.5 22.5 {name=bg5 dir=inout}
+T {bg5} 190 13 0 1 0.2 0.2 {}
+B 5 197.5 37.5 202.5 42.5 {name=bg5_b dir=inout}
+T {bg5_b} 190 33 0 1 0.2 0.2 {}
+B 5 197.5 57.5 202.5 62.5 {name=bs5 dir=inout}
+T {bs5} 190 53 0 1 0.2 0.2 {}
+B 5 197.5 77.5 202.5 82.5 {name=bs5_b dir=inout}
+T {bs5_b} 190 73 0 1 0.2 0.2 {}
+B 5 197.5 97.5 202.5 102.5 {name=outp dir=inout}
+T {outp} 190 93 0 1 0.2 0.2 {}
+B 5 197.5 117.5 202.5 122.5 {name=outn dir=inout}
+T {outn} 190 113 0 1 0.2 0.2 {}
+B 5 197.5 137.5 202.5 142.5 {name=vinp dir=inout}
+T {vinp} 190 133 0 1 0.2 0.2 {}
+B 5 197.5 157.5 202.5 162.5 {name=vinn dir=inout}
+T {vinn} 190 153 0 1 0.2 0.2 {}
+B 5 197.5 177.5 202.5 182.5 {name=bus0 dir=inout}
+T {bus0} 190 173 0 1 0.2 0.2 {}
+B 5 197.5 197.5 202.5 202.5 {name=bus1 dir=inout}
+T {bus1} 190 193 0 1 0.2 0.2 {}
+B 5 197.5 217.5 202.5 222.5 {name=vcm_rb dir=inout}
+T {vcm_rb} 190 213 0 1 0.2 0.2 {}
+B 5 197.5 237.5 202.5 242.5 {name=vref_rb dir=inout}
+T {vref_rb} 190 233 0 1 0.2 0.2 {}
+B 5 197.5 257.5 202.5 262.5 {name=vcm_pad dir=inout}
+T {vcm_pad} 190 253 0 1 0.2 0.2 {}
+B 5 197.5 277.5 202.5 282.5 {name=vref_pad dir=inout}
+T {vref_pad} 190 273 0 1 0.2 0.2 {}
