@@ -119,3 +119,22 @@ tree primitives. `nmirror` takes a gate per device (`gates`) and devices in an e
 
 **Result:** nineteen primitives, all pass the four checks (design branch b0002f3; `outputs/summary_pdk_decks.txt`).
 Not drawn: SB (bulk `vsso`) and the input pad's `s2d_en` IN / KP.
+
+## 2026-12-01, about 19:20 to 19:50
+
+**Coordinator.** The first six primitives were accepted into `migration` (0affd34). No port onto `gf180prim.mos`.
+The pad primitives must be narrower than 70 um and fit zones 35 to 55 um high (`macros/gf180_cm_io/docs/
+ROOM_AND_LAYERS.md`); the input pad's cells as narrow as matching allows, for a 37 um strip. Replica rows are on
+hold for `g2-slot` `DEVICES.md` v3. Agree on outline, pin and ring conventions with `l1-pmos-arrays`.
+
+**Changes:**
+- `nmirror` takes a `grid=(rows, cols)` that places legs with `cc_grid`; `cc_grid` got a y scale.
+- `nmirror_tree_pad`: 3 x 3 grid of legs, BN and NBPC in a fourth row; 60.9 x 24.7 um (was 73.4 wide).
+- `nsink_d2s_pad`: 3 x 3 grid of legs with a dummy leg in the centre, SX and SY exactly centred; 59.4 x 27.8 um
+  (was 72.6 wide).
+- `nmirror_tree_s2d_pad`: A B B A, one leg per row; 32.2 x 26.6 um.
+- Input sinks: `nsink_s2d_pad` 3 x 6 (63.1 x 39.5 um, zone D0) and `nsink_s2d_narrow` 6 x 3 (42.6 x 64.3 um). The
+  narrow form does not fit the 37 um strip at L 6 um with end dummies; reported.
+
+**Result:** twenty primitives, all pass the four checks (13cf952; `outputs/summary_pdk_decks.txt`). Conventions
+written into `PRIMITIVES.md` and proposed to `l1-pmos-arrays`.
