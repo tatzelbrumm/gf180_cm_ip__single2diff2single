@@ -92,3 +92,6 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   cleared), nmos 2686c53 (21), pmos b801e2d (23), g2-slot 32d8ea1 (vcm 1.082 to 1.144 V reproduced), g2-output-pad
   7b4716a, g2-input-pad 5cb3d1d (INL +-0.5 V 4.0 mV at vcm 1.12, matches the reduced window). Dualgate-per-subcell
   rule added to COMMON_RULES (97a2943), told the three l2 sessions.
+- 18:16 to 22:00: all sessions (and this one) stopped on the usage limit; three hourly check-ins queued.
+- 22:02: owner: do not resume the sessions yet; side quest first. Disabled the hourly check-in. Wrote
+  docs/launch/PADFRAME_FILLER_TASK.md (9643a4e) and started padframe-fillers (session_01XU3KH6t685VSjQV4ALLhtT).
