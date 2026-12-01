@@ -105,3 +105,14 @@ shifter latch, open problem 1. Limits not changed.
 
 **19:55 vcm recentred.** LIMIT_CHANGES revised 17:57: vcm 1.12 V within 1.08 .. 1.15 V. RVCM 216 -> 209 um:
 1.082 .. 1.144 V over all joint corners (bbf8984).
+
+**20:20 Slot modes rerun** with vcm 1.12 V (default vcm 1.085 / 1.098 / 1.124 / 1.141 V at 3.0 ss / 3.3 / 5.0 / 5.5 ff;
+all modes as before; c68d11d).
+
+**20:35 Top sheet.** `scripts/g2slot/gen_slot16_sheet.py` writes block symbols and `macros/slot_16/schematic/xschem/
+slot_16.sch` from the netlist (labels on every pin, PDK nfet_06v0, 0 V same-net sources); `check_slot16_sheet.py`
+netlists it with xschem and compares: 28 instances, MISMATCHES 0 (32d8ea1). Headless SVG export gave an empty file (no
+display); not pursued.
+
+Open at this point: input pad's vref (asked), the shifter fail-safe (l1-logic-macros), vcm margin 2.4 / 5.7 mV, the
+round-trip deck with the real pads.

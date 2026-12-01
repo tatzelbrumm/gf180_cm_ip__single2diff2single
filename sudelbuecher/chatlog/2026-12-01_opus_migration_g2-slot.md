@@ -8,7 +8,7 @@ Session `session_01XU3KH6pTLucUWETDmtd5F9`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:58; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-01 19:04; later turns are not in this file.
 
 ## Turn 1 — 16:03
 
@@ -4577,7 +4577,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git 
 
 Updating the notes branch (RUNLOG, outputs, chat log) for this milestone.
 
-*[Update notes branch (in the cloud container).]*
+*[Update notes branch (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -4598,6 +4598,316 @@ shifter latch, open problem 1. Limits not changed.
 1.082 .. 1.144 V over all joint corners (bbf8984).
 EOF
 J=$(ls ~/.claude/projects/*/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 | tail -1; git add $D sudelbuecher/chatlog && git commit -q -m "logs/migration/g2-slot : RUNLOG to 19:55, deck summaries; chatlog export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin sudel_buecher 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+Rerunning the four slot-level mode simulations so their files reflect the recentred vcm.
+
+*[Rerun slot modes with recentred vcm (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && R=../../docs/migration/g2-slot/results && (python3 slot_modes.py 3.3 typical $R/slot_modes_3v3.json > $R/slot_modes_3v3.txt 2>&1 & python3 slot_modes.py 5.0 typical $R/slot_modes_5v0.json > $R/slot_modes_5v0.txt 2>&1 & python3 slot_modes.py 3.0 ss $R/slot_modes_3v0_ss.json > $R/slot_modes_3v0_ss.txt 2>&1 & python3 slot_modes.py 5.5 ff $R/slot_modes_5v5_ff.json > $R/slot_modes_5v5_ff.txt 2>&1 & wait); for f in $R/slot_modes_*.txt; do echo "$(basename $f): $(grep -c . $f) cases; default $(grep ^default $f | grep -o 'vcm=[0-9.]*') I5 $(grep ^default $f | grep -o 'I5= *[0-9.]*')"; done; grep -E "^(swap|feed|ext|disabled)" $R/slot_modes_3v3.txt | grep -o "^[a-z]*\|pad_out-vcm=[-+0-9.]*\|vcm=[0-9.]*" | paste - - -
+```
+
+</details>
+
+*[Commit refreshed slot mode results (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && sed -i 's/^State of 2026-12-01 20:00 UTC\./State of 2026-12-01 20:20 UTC./' docs/migration/g2-slot/SUMMARY.md && git add -A docs/migration/g2-slot && git commit -q -m "g2-slot: slot modes rerun with vcm 1.12 V (default vcm 1.085 / 1.098 / 1.124 / 1.141 V at 3.0 ss / 3.3 / 5.0 / 5.5 ff)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+*[Inspect PDK xschem symbols and rc (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls /foss/pdks/gf180mcuD/libs.tech/xschem/ 2>/dev/null | head; ls /foss/pdks/gf180mcuD/libs.tech/xschem/symbols 2>/dev/null | grep -E "^nfet_06v0.sym|^pfet_06v0"; grep -E "^format|^template" /foss/pdks/gf180mcuD/libs.tech/xschem/symbols/nfet_06v0.sym | cut -c1-200; cat macros/glue/xschemrc_glue.tcl 2>/dev/null | head -5; ls macros/OgueyAebischerBias/schematic/xschem | head -3
+```
+
+</details>
+
+*[Read nfet_06v0 symbol pins and template (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,200p /foss/pdks/gf180mcuD/libs.tech/xschem/symbols/nfet_06v0.sym | grep -v "^T\|^L\|^A\|^P" | head -30; grep "^B 5" /foss/pdks/gf180mcuD/libs.tech/xschem/symbols/nfet_06v0.sym
+```
+
+</details>
+
+*[Find xschem device symbols and pins (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=$(dirname $(find / -name lab_pin.sym -path "*devices*" 2>/dev/null | head -1)); echo $D; for s in lab_pin iopin vsource; do echo "== $s"; grep "^B 5\|^K\|format\|template" $D/$s.sym | head -6; done
+```
+
+</details>
+
+*[Generate sheet and netlist it with xschem (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot/gen_slot16_sheet.py <<'EOF'
+"""Writes the block symbols (macros/<block>/schematic/xschem/<block>.sym) and the top-level sheet
+macros/slot_16/schematic/xschem/slot_16.sch from the source netlists (g2-slot). Stub-free: every pin carries a
+net label (lab_pin) or a port (iopin) at its own coordinate. Block symbols are type=primitive with format
+'@name @pinlist @symname': the sheet's netlist instantiates the blocks, whose definitions are the source netlists
+(netlist/source/*.spice). Check: scripts/g2slot/check_slot16_sheet.py."""
+import os, re
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
+BLOCKS = ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "pad_ref_rb", "s16_ctrl"]
+HDR = "v {xschem version=3.4.8RC file_version=1.2}\nG {}\n"
+
+def read_lines(path):
+    out = []
+    for l in open(path):
+        l = l.rstrip("\n")
+        if l.startswith("+") and out:
+            out[-1] += " " + l[1:].strip()
+        else:
+            out.append(l)
+    return out
+
+def subckt_ports(path, name):
+    for l in read_lines(path):
+        t = l.split()
+        if len(t) > 1 and t[0].lower() == ".subckt" and t[1] == name:
+            return [x for x in t[2:] if "=" not in x]
+
+def instances(path, name):
+    inside, res = False, []
+    for l in read_lines(path):
+        t = l.split()
+        if not t or t[0].startswith("*"):
+            continue
+        if t[0].lower() == ".subckt":
+            inside = t[1] == name
+        elif t[0].lower() == ".ends":
+            inside = False
+        elif inside:
+            res.append(t)
+    return res
+
+def write_symbol(block, ports):
+    n = len(ports); left = ports[: (n + 1) // 2]; right = ports[(n + 1) // 2:]
+    h = max(len(left), len(right)) * 20
+    s = [HDR + f'K {{type=primitive\nformat="@name @pinlist @symname"\ntemplate="name=X1"\n}}\nV {{}}\nS {{}}\nE {{}}']
+    s.append(f"B 4 -200 -20 200 {h} {{}}")
+    s.append(f"T {{{block}}} -60 -45 0 0 0.35 0.35 {{}}\nT {{@name}} -60 {h + 5} 0 0 0.3 0.3 {{}}")
+    for i, p in enumerate(left):
+        y = i * 20
+        s.append(f"B 5 -202.5 {y-2.5} -197.5 {y+2.5} {{name={p} dir=inout}}\nT {{{p}}} -190 {y-7} 0 0 0.2 0.2 {{}}")
+    for i, p in enumerate(right):
+        y = i * 20
+        s.append(f"B 5 197.5 {y-2.5} 202.5 {y+2.5} {{name={p} dir=inout}}\nT {{{p}}} 190 {y-7} 0 1 0.2 0.2 {{}}")
+    d = f"{ROOT}/macros/{block}/schematic/xschem"; os.makedirs(d, exist_ok=True)
+    open(f"{d}/{block}.sym", "w").write("\n".join(s) + "\n")
+    return left, right
+
+def pin_xy(sym_left, sym_right, port, x0, y0):
+    if port in sym_left:
+        return x0 - 200, y0 + sym_left.index(port) * 20, 0
+    return x0 + 200, y0 + sym_right.index(port) * 20, 1
+
+if __name__ == "__main__":
+    syms = {}
+    for b in BLOCKS:
+        ports = subckt_ports(f"{ROOT}/macros/{b}/netlist/source/{b}.spice", b)
+        syms[b] = (ports, *write_symbol(b, ports))
+    top = f"{ROOT}/macros/slot_16/netlist/source/slot_16.spice"
+    tports = subckt_ports(top, "slot_16")
+    E = [HDR + "K {}\nV {}\nS {}\nE {}",
+         "T {slot_16: slot circuit of Chipalooza #3 slot 16 (gf180mcuD). Generated by scripts/g2slot/gen_slot16_sheet.py from "
+         "netlist/source/slot_16.spice; block definitions in macros/<block>/netlist/source/.} -1200 -700 0 0 0.4 0.4 {}"]
+    k = 0
+    def lab(x, y, net, flip):
+        global k
+        k += 1
+        E.append(f"C {{lab_pin.sym}} {x} {y} 0 {flip} {{name=l{k} sig_type=std_logic lab={net}}}")
+    # ports
+    for i, p in enumerate(tports):
+        E.append(f"C {{iopin.sym}} {-1200} {-600 + i*20} 0 1 {{name=p{i+1} lab={p}}}")
+    pos = {"XC": (-600, -560), "XOA": (0, -560), "XBG": (0, -300), "XD": (600, -560), "XR": (600, -100)}
+    other = []
+    for t in instances(top, "slot_16"):
+        name = t[0]; nodes = [x for x in t[1:] if "=" not in x]
+        cell = nodes[-1]
+        if cell in syms:
+            ports, left, right = syms[cell]
+            x0, y0 = pos[name]
+            E.append(f"C {{{cell}.sym}} {x0} {y0} 0 0 {{name={name}}}")
+            for p, net in zip(ports, nodes[:-1]):
+                x, y, f = pin_xy(left, right, p, x0, y0)
+                lab(x, y, net, f)
+        else:
+            other.append(t)
+    # loose devices and same-net sources in a column
+    for i, t in enumerate(other):
+        x0, y0 = 1200 + (i % 4) * 160, -560 + (i // 4) * 120
+        name = t[0]
+        if name.startswith("V"):
+            E.append(f"C {{vsource.sym}} {x0} {y0} 0 0 {{name={name} value=0 savecurrent=false}}")
+            lab(x0, y0 - 30, t[1], 0); lab(x0, y0 + 30, t[2], 0)
+        else:
+            kv = dict(re.findall(r"(\w+)=(\S+)", " ".join(t)))
+            E.append(f"C {{symbols/nfet_06v0.sym}} {x0} {y0} 0 0 {{name=M{name[1:]} L={kv['L']} W={kv['W']} nf={kv['nf']} "
+                     f"ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}}")
+            d, g, s, b = t[1:5]
+            lab(x0 + 20, y0 - 30, d, 1); lab(x0 - 20, y0, g, 0); lab(x0 + 20, y0 + 30, s, 1); lab(x0 + 20, y0, b, 1)
+    d = f"{ROOT}/macros/slot_16/schematic/xschem"; os.makedirs(d, exist_ok=True)
+    open(f"{d}/slot_16.sch", "w").write("\n".join(E) + "\n")
+    rc = ["# xschemrc of the slot_16 top sheet (g2-slot)", "set PDK_ROOT $env(PDK_ROOT)",
+          "append XSCHEM_LIBRARY_PATH :$PDK_ROOT/gf180mcuD/libs.tech/xschem"]
+    rc += [f"append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../{b}/schematic/xschem" for b in BLOCKS]
+    open(f"{d}/xschemrc", "w").write("\n".join(rc) + "\n")
+    print("wrote", d)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && python3 scripts/g2slot/gen_slot16_sheet.py && cd macros/slot_16/schematic/xschem && export PDK_ROOT=/foss/pdks && timeout 60 xschem -n -s -q -x --rcfile xschemrc -o /var/tmp/claude-0 slot_16.sch 2>&1 | tail -5; ls -la /var/tmp/claude-0/slot_16.spice 2>&1; grep -c "^X\|^V" /var/tmp/claude-0/slot_16.spice
+```
+
+</details>
+
+*[View xschem netlist of the sheet (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -v "^\*\*\|^$" /var/tmp/claude-0/slot_16.spice | cut -c1-160 | head -40
+```
+
+</details>
+
+*[Write and run sheet-vs-netlist check (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot/check_slot16_sheet.py <<'EOF'
+"""Netlists macros/slot_16/schematic/xschem/slot_16.sch with xschem and compares it, instance by instance and pin by
+pin, with the subckt slot_16 of netlist/source/slot_16.spice (names, cells, nodes, W / L / nf of the NMOS). Prints
+MISMATCHES <n>."""
+import os, re, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(__file__))
+from gen_slot16_sheet import ROOT, read_lines, instances
+d = f"{ROOT}/macros/slot_16/schematic/xschem"; out = tempfile.mkdtemp()
+env = dict(os.environ, PDK_ROOT=os.environ.get("PDK_ROOT", "/foss/pdks"))
+subprocess.run(["xschem", "-n", "-s", "-q", "-x", "--rcfile", f"{d}/xschemrc", "-o", out, f"{d}/slot_16.sch"],
+               cwd=d, env=env, capture_output=True, timeout=120)
+sch = {}
+for l in read_lines(f"{out}/slot_16.spice"):
+    t = l.split()
+    if t and t[0][0] in "XV" and not l.startswith("*"):
+        name = t[0][1:] if t[0].startswith("XM") else t[0]
+        name = ("X" + name[1:]) if t[0].startswith("XM") else name
+        sch[name] = t
+src = {t[0]: t for t in instances(f"{ROOT}/macros/slot_16/netlist/source/slot_16.spice", "slot_16")}
+bad = 0
+for n, t in src.items():
+    s = sch.get(n)
+    if s is None:
+        print("missing in sheet:", n); bad += 1; continue
+    nodes_src = [x for x in t[1:] if "=" not in x]
+    nodes_sch = [x for x in s[1:] if "=" not in x]
+    if n.startswith("V"):
+        nodes_sch = nodes_sch[:2]; nodes_src = nodes_src[:2]
+    if nodes_src != nodes_sch:
+        print("differs:", n, "\n  src", nodes_src, "\n  sch", nodes_sch); bad += 1
+    for k in ("W", "L", "nf"):
+        a = re.search(rf"\b{k}=(\S+)", " ".join(t)); b = re.search(rf"\b{k}=(\S+)", " ".join(s))
+        if a and (not b or a.group(1) != b.group(1)):
+            print("param differs:", n, k, a.group(1), b and b.group(1)); bad += 1
+for n in sch:
+    if n not in src:
+        print("extra in sheet:", n); bad += 1
+print("instances", len(src), "MISMATCHES", bad)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && python3 scripts/g2slot/check_slot16_sheet.py
+```
+
+</details>
+
+Sheet netlists back to the source with 0 mismatches over all 28 instances. A quick render to check it is readable.
+
+*[Render sheet to SVG (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/schematic/xschem && export PDK_ROOT=/foss/pdks && timeout 60 xvfb-run -a xschem -q -x --rcfile xschemrc --svg --plotfile /var/tmp/claude-0/slot_16.svg slot_16.sch >/dev/null 2>&1 || timeout 60 xschem -q -x --rcfile xschemrc --svg --plotfile /var/tmp/claude-0/slot_16.svg slot_16.sch > /dev/null 2>&1; ls -la /var/tmp/claude-0/slot_16.svg 2>&1 | cut -c1-80; python3 -c "
+import cairosvg" 2>/dev/null && echo cairo || (which rsvg-convert inkscape convert 2>/dev/null | head -2)
+```
+
+</details>
+
+*[Check SVG has content (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -c "<text\|<path\|<rect" /var/tmp/claude-0/slot_16.svg; grep -o "oa_core_pd\|XOA" /var/tmp/claude-0/slot_16.svg | head -2
+```
+
+</details>
+
+The headless render came out empty (no display in this container); the netlist round trip is the evidence for the sheet. Committing the sheet, symbols and check, and updating the summary.
+
+*[Read SUMMARY.md (in the cloud container; 40 lines of output).  
+Edited SUMMARY.md (in the cloud container; 1 lines of output).  
+Edited SUMMARY.md (in the cloud container; 1 lines of output).  
+Edited SUMMARY.md (in the cloud container; 1 lines of output).]*
+
+*[Commit top sheet and symbols (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros scripts docs/migration/g2-slot && git commit -q -m "macros/slot_16/schematic/xschem/slot_16.sch : block-level top sheet and block symbols, generated from the netlist; netlisted back: 28 instances, 0 mismatches
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+Final notes-branch update (RUNLOG and chat log export) for this state.
+
+*[Final RUNLOG and chatlog push (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; D=sudelbuecher/logs/migration/g2-slot; cp /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/slot_modes_*.txt $D/outputs/ && cat >> $D/RUNLOG.md <<'EOF'
+
+**20:20 Slot modes rerun** with vcm 1.12 V (default vcm 1.085 / 1.098 / 1.124 / 1.141 V at 3.0 ss / 3.3 / 5.0 / 5.5 ff;
+all modes as before; c68d11d).
+
+**20:35 Top sheet.** `scripts/g2slot/gen_slot16_sheet.py` writes block symbols and `macros/slot_16/schematic/xschem/
+slot_16.sch` from the netlist (labels on every pin, PDK nfet_06v0, 0 V same-net sources); `check_slot16_sheet.py`
+netlists it with xschem and compares: 28 instances, MISMATCHES 0 (32d8ea1). Headless SVG export gave an empty file (no
+display); not pursued.
+
+Open at this point: input pad's vref (asked), the shifter fail-safe (l1-logic-macros), vcm margin 2.4 / 5.7 mV, the
+round-trip deck with the real pads.
+EOF
+J=$(ls ~/.claude/projects/*/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 | tail -1; git add $D sudelbuecher/chatlog && git commit -q -m "logs/migration/g2-slot : RUNLOG to 20:35; chatlog export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin sudel_buecher 2>&1|tail -1; git log --oneline -1|cat
