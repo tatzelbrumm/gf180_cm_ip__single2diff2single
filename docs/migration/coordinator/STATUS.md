@@ -1,0 +1,33 @@
+# Coordinator status: gf180mcuD migration of single2diff2single
+
+Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `migration`. Updated at each decision point of
+`docs/launch/COORDINATOR_TASK.md` section 4.
+
+## 2026-12-01 15:00 UTC: sessions started
+
+Eleven sessions started from `migration` at `fa86b72` with the prompt of `COORDINATOR_TASK.md` section 2:
+
+| Session | Branch | Model / effort | Session id |
+| --- | --- | --- | --- |
+| `g1-klayout-flow` | `claude/g1-klayout-flow` | Opus 5.5 / xhigh | `session_01XU3KH9r6QXSVYCCsPUsmK9` |
+| `g1-pad-devices` | `claude/g1-pad-devices` | Opus 5.5 / xhigh | `session_01XU3KH5fDwG165z1ik4FxNH` |
+| `g1-test-decks` | `claude/g1-test-decks` | Opus 5.5 / medium | `session_01XU3KH5VcVZn4fAksGFB2A4` |
+| `g1-devices` | `claude/g1-devices` | Sonnet 5.5 / high | `session_01XU3KH9ZW1p2Q8NXuC4sYjQ` |
+| `g2-input-pad` | `claude/g2-input-pad` | Opus 5.5 / high | `session_01XU3KH9tDeSTYVyEJmYgyyg` |
+| `g2-output-pad` | `claude/g2-output-pad` | Opus 5.5 / high | `session_01XU3KH5Q76xzib2yN8ogsoQ` |
+| `g2-slot` | `claude/g2-slot` | Opus 5.5 / high | `session_01XU3KH6pTLucUWETDmtd5F9` |
+| `l1-pmos-arrays` | `claude/l1-pmos-arrays` | Opus 5.5 / xhigh | `session_01XU3KH8BuTYfMmpjvHrBBQD` |
+| `l1-nmos-arrays` | `claude/l1-nmos-arrays` | Opus 5.5 / xhigh | `session_01XU3KH7CEmfZthdVDdKb9nL` |
+| `l1-passives` | `claude/l1-passives` | Opus 5.5 / xhigh | `session_01XU3KH7CNTL6zGpgZqFcbwB` |
+| `l1-logic-macros` | `claude/l1-logic-macros` | Opus 5.5 / xhigh | `session_01XU3KH6qFhyAEUE5BXxRsEe` |
+
+Not yet started (start condition in `COORDINATOR_TASK.md` section 2): `l2-input-pad`, `l2-output-pad`, `l2-slot`,
+`h-harness`.
+
+Owner changes to the launch files right after the start (on `migration`, sessions informed by message):
+
+- `1bed62f`: slot references, distribution and replica bias laid out under the `papst_text` art of
+  `tatzelbrumm/gf180_cm_slot16` `final/gds/slot_16.gds` (box (232.0, 187.7) to (687.25, 225.05) um, 455.25 x 37.35 um).
+- `d9d9435`, `6563145`: low interconnect layers are a guideline for the bottom-up layout sessions, not a fixed rule.
+- `70f1a1b`: Metal4 under `papst_text` is a shield over the circuits, drawn by `l2-slot`, tied to their ground
+  (which ground: coordinator's assumption, `l2-slot` states its choice).
