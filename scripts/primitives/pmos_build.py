@@ -67,6 +67,16 @@ PRIMITIVES = {
     # slot, replica bias: followers MR, BA, BB and averaging diodes SU, SL1, SL2, each in its own n-well
     "pmos_rb_tubs": (functools.partial(pmos_slot.tub_row, pmos_slot.RB_TUBS), dict(cell_name="pmos_rb_tubs"),
                      ("BA_g", "SU_d")),
+    # slot, bandgap (g2-slot bg_core_pd.spice, bias_dist_pd.spice): core mirror PA, PB and the distribution's BG legs
+    # PB0..PB2, all W 24 L 4 (4 fingers of 6 um), gate vpg_bg; 2 x 5 slots, PA / PB innermost
+    "pmos_bg_mirror": (functools.partial(pmos_slot.mirror_array, [("PA", "ca", 4), ("PB", "cb", 4), ("PB0", "cb0", 4),
+                                                                  ("PB1", "cb1", 4), ("PB2", "cb2", 4)]),
+                       dict(rows=2, w=6.0, l=4.0, gate="vpg_bg", cell_name="pmos_bg_mirror"), ("ca", "vpg_bg")),
+    # slot, bandgap: cascodes PAC, PBC (PBC closes the diode: drain vpg_bg) and the legs' PBC0..2, W 12 L 1, 2 x 6 um
+    "pmos_bg_cascodes": (functools.partial(pmos_slot.device_row, [
+        ("PBC0", 6.0, 2, "cb0", "d0"), ("PAC", 6.0, 2, "ca", "g"), ("PBC", 6.0, 2, "cb", "vpg_bg"),
+        ("PBC1", 6.0, 2, "cb1", "d1"), ("PBC2", 6.0, 2, "cb2", "d2")]),
+        dict(gate="vpc_bg", l=1.0, cell_name="pmos_bg_cascodes"), ("g", "vpc_bg")),
 }
 
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"

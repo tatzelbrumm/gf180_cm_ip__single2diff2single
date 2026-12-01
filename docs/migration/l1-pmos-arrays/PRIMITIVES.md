@@ -272,3 +272,24 @@ integration (as the netlist of this cell says, with one net per pin).
 Checks: DRC 0 violations, LVS match, negative test `BA_g` / `SU_d` swapped fails.
 
 ![pmos_rb_tubs](../../../macros/l1_pmos_primitives/render/img/pmos_rb_tubs.png)
+
+## 7. Bandgap PMOS (slot, under `papst_text`): `pmos_bg_mirror`, `pmos_bg_cascodes`
+
+Sizes from `claude/g2-slot` `macros/bg_core_pd/netlist/source/bg_core_pd.spice` (core mirror PA, PB: W 24 L 4 nf 4;
+cascodes PAC, PBC: W 12 L 1 nf 2; PBC closes the diode, drain = `vpg`) and `bias_dist_pd.spice` (BG legs PB0..2 and
+PBC0..2, the same sizes, to match the core). Net names here: `vpg_bg`, `vpc_bg` (the core's `vpg`, `vpc`), `ca`,
+`cb`, `cb0..2`, `g`, `d0..2` (the drains shared with the OA legs' cascodes).
+
+| Cell | Content | Outline x1, y1, x2, y2 | Size um |
+| --- | --- | --- | --- |
+| `pmos_bg_mirror` | PA, PB, PB0, PB1, PB2 on `vpg_bg`, 4 fingers of 6 um each, 2 rows x 5 slots (`mirror_array`); placement `PB2 PB0 PA PB PB1` over `PB1 PB PA PB0 PB2`: PA in the centre column, PB next to it, every device point-symmetric | -2.70, -1.42, 60.10, 24.92 | 62.80 x 26.34 |
+| `pmos_bg_cascodes` | PBC0, PAC, PBC, PBC1, PBC2 on `vpc_bg`, 2 fingers of 6 um, L 1 (`device_row`) | -1.82, -2.56, 23.62, 9.24 | 25.44 x 11.80 |
+
+Pins: `pmos_bg_mirror` top edge y 24.22: `vpg_bg` x -1.00, `ca` 55.60, `cb` 56.30, `cb0` 57.00, `cb1` 57.70, `cb2`
+58.40. `pmos_bg_cascodes` top edge y 8.54: `vpc_bg` 0.74, `d0` 1.70, `g` 6.30, `vpg_bg` 10.90, `d1` 15.50, `d2`
+20.10; bottom edge y -1.86: `cb0` 0.18, `ca` 4.78, `cb` 9.38, `cb1` 13.98, `cb2` 18.58. `vdd` on the rings.
+
+Checks: both DRC 0 violations, LVS match; negative tests `ca` / `vpg_bg` and `g` / `vpc_bg` swapped fail (all five
+mirror devices are identical, so swapping two drains would still match, correctly).
+
+![pmos_bg_mirror](../../../macros/l1_pmos_primitives/render/img/pmos_bg_mirror.png)
