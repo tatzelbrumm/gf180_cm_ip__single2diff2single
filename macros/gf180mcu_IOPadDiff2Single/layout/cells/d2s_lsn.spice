@@ -1,0 +1,5 @@
+* d2s_lsn: reference netlist (M cards)
+.subckt d2s_lsn n1 en_hv en_3v3 en3b vss
+M0 en_hv en3b vss vss nfet_06v0 L=0.7u W=2u
+M1 n1 en_3v3 vss vss nfet_06v0 L=0.7u W=2u
+.ends d2s_lsn

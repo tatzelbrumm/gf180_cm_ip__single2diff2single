@@ -40,6 +40,11 @@ for c in ("d2s_pab_tubs", "d2s_psw", "d2s_nsw", "d2s_npde", "d2s_ncasc2", "d2s_c
     CELLS[c] = f"macros/gf180mcu_IOPadDiff2Single/layout/cells/{c}.gds"
 
 TOP = "gf180mcu_IOPadDiff2Single"
+PAD_CELL = "gf180_cm_io__asig_out"
+PAD_PROBE = (56.6, 230.0)          # a point on the PAD strap / riser (Metal2)
+GRID = (0.7, 209.7, 74.3, 350.0)   # router area x0 y0 x1 y1
+SUPPLIES = ("DVDD", "DVSS")
+PIN_VIAS = set()
 DV, DS = "DVDD", "DVSS"
 # instance, cell, x, y (lower-left of the placed bounding box), rotation (deg), {cell net: top net} (None: internal)
 PLACE = [
@@ -85,8 +90,8 @@ class Build:
         self.ly = db.Layout()
         self.ly.dbu = 0.001
         self.ly.read(PAD_GDS)
-        self.pad = self.ly.cell("gf180_cm_io__asig_out")
-        self.pad.name = "gf180_cm_io__asig_out_gutted"
+        self.pad = self.ly.cell(PAD_CELL)
+        self.pad.name = PAD_CELL + "_gutted"
         self.top = self.ly.create_cell(TOP)
         self.top.insert(db.CellInstArray(self.pad.cell_index(), db.Trans()))
         self.li = {k: self.ly.layer(*v) for k, v in L.items()}
@@ -101,7 +106,8 @@ class Build:
             while not it.at_end():
                 s = it.shape()
                 if s.is_text():
-                    out.append((s.text.string, "m1" if key == "m1_lbl" else "m2", it.trans() * s.text.trans.disp))
+                    d = s.text.trans.disp
+                    out.append((s.text.string, "m1" if key == "m1_lbl" else "m2", it.trans() * db.Point(d.x, d.y)))
                 it.next()
             if not keep:
                 for c in [cell.cell_index()] + list(cell.called_cells()):
@@ -132,8 +138,10 @@ class Build:
                     sh.erase(s)
         # PAD: the moved strap / riser (Metal2) is the terminal of net PAD
         m2 = db.Region(self.pad.begin_shapes_rec(self.li["m2"])).merged()
-        riser = m2.interacting(db.Region(db.Box(um(56.6), um(230), um(57.6), um(231))))
+        riser = m2.interacting(db.Region(db.Box(um(PAD_PROBE[0]), um(PAD_PROBE[1]), um(PAD_PROBE[0] + 0.2),
+                                                 um(PAD_PROBE[1] + 0.2))))
         self.add_term("PAD", "m2", riser)
+        self.top.shapes(self.li["m2_lbl"]).insert(db.Text("PAD", db.Trans(um(PAD_PROBE[0] + 0.1), um(PAD_PROBE[1] + 0.1))))
 
     def place(self):
         for inst, cname, x, y, rot, netmap in PLACE:
@@ -151,7 +159,16 @@ class Build:
                 if name not in netmap:
                     print(f"  {inst}: label {name} not mapped")
                     continue
-                self.add_term(netmap[name], lay, self.poly_at(c, lay, pt, itrans))
+                reg = self.poly_at(c, lay, pt, itrans)
+                net = netmap[name]
+                if inst in PIN_VIAS and lay == "m1" and net is not None and net not in SUPPLIES and net != "DVSS":
+                    p = itrans * pt
+                    pad = db.Box(p.x - um(0.19), p.y - um(0.19), p.x + um(0.19), p.y + um(0.19))
+                    self.top.shapes(self.li["via1"]).insert(db.Box(p.x - um(0.13), p.y - um(0.13), p.x + um(0.13), p.y + um(0.13)))
+                    self.top.shapes(self.li["m1"]).insert(pad)
+                    self.top.shapes(self.li["m2"]).insert(pad)
+                    reg, lay = db.Region(pad), "m2"
+                self.add_term(net, lay, reg)
             self.top.insert(db.DCellInstArray(c.cell_index(), t))
             print(f"{inst:8s} {cname:24s} at ({x:.2f}, {y:.2f}) rot {rot}: "
                   f"{bb.width():.2f} x {bb.height():.2f} -> x {x + bb.width():.2f}, y {y + bb.height():.2f}")
@@ -179,24 +196,59 @@ class Build:
     def obstacles(self):
         return {lay: db.Region(self.top.begin_shapes_rec(self.li[lay])).merged() for lay in ("m1", "m2")}
 
-    def route(self, nets=None):
-        g = RT.Grid(0.7, 209.7, 74.3, 350.0)
-        failed = self.supplies_direct()
-        rt = RT.Router(g, self.obstacles())
+    def route(self, nets=None, passes=3):
+        g = RT.Grid(*GRID)
+        failed_rings = self.supplies_direct()
+        order = list(nets or ROUTE_ORDER)
+        best = None
+        for it in range(passes):
+            rt = RT.Router(g, self.obstacles())
+            via2 = self.supplies_routed(rt, failed_rings)
+            ok, bad = [], []
+            for net in order:
+                t = self.terms.get(net, [])
+                if len(t) < 2:
+                    continue
+                p = rt.route(net, [(lay, reg) for lay, reg in t])
+                (ok if p else bad).append(net)
+            print(f"pass {it}: {len(ok)} nets routed, failed: {bad}")
+            bad = self.ripup_reroute(rt, bad)
+            print(f"pass {it} after rip-up: failed: {bad}")
+            if best is None or len(bad) < len(best[2]):
+                best = (rt, via2, bad)
+            if not bad:
+                break
+            order = bad + [n for n in order if n not in bad]
+        rt, via2, bad = best
         self.rt = rt
-        self.supplies_routed(rt, failed)
-        ok = []
-        for net in nets or ROUTE_ORDER:
-            t = self.terms.get(net, [])
-            if len(t) < 2:
-                print(f"route {net}: {len(t)} terminal(s), skipped")
-                continue
-            p = rt.route(net, [(lay, reg) for lay, reg in t])
-            print(f"route {net}: {'ok' if p else 'FAILED'} ({len(t)} terminals)")
-            ok.append((net, p is not None))
+        for bx in via2:
+            self.top.shapes(self.li["via2"]).insert(bx)
         for lay in ("m1", "m2", "via1"):
             self.top.shapes(self.li[lay]).insert(rt.wires[lay])
-        return ok
+        self.failed = bad
+        return bad
+
+    def ripup_reroute(self, rt, bad, rounds=3):
+        terms = lambda n: [(lay, reg) for lay, reg in self.terms.get(n, [])]
+        for _ in range(rounds):
+            if not bad:
+                break
+            still = []
+            for net in bad:
+                hit = rt.blockers(net, terms(net))
+                if hit is None:
+                    still.append(net)
+                    continue
+                for h in hit:
+                    rt.ripup(h)
+                p = rt.route(net, terms(net))
+                if not p:
+                    still.append(net)
+                for h in hit:
+                    if not rt.route(h, terms(h)):
+                        still.append(h)
+            bad = list(dict.fromkeys(still))
+        return bad
 
     def supply_rings(self, net):
         """The Metal1 terminals of a supply net, one merged polygon each (rings; Metal2 buses of the same net inside
@@ -214,12 +266,12 @@ class Build:
     def supplies_direct(self):
         """Each ring to its rail by a Via1 + Via2 stack on the ring where the rail of its net lies above."""
         failed, n_ok = [], 0
-        for net in (DV, DS):
+        for net in SUPPLIES:
             bands = [(y0, y1) for n, y0, y1 in RAILS if n == net]
             for pr in self.supply_rings(net):
                 done = False
                 for y0, y1 in bands:
-                    win = pr & db.Region(db.Box(um(0.7), um(y0 + 0.6), um(74.3), um(y1 - 0.6)))
+                    win = pr & db.Region(db.Box(um(GRID[0]), um(y0 + 0.6), um(GRID[2]), um(y1 - 0.6)))
                     for bx in [p.bbox() for p in win.each()]:
                         done = self.via_stack(None, net, "m1", bx)
                         if done:
@@ -233,9 +285,10 @@ class Build:
         return failed
 
     def supplies_routed(self, rt, failed):
+        via2 = []
         for net, pr in failed:
             bands = [(y0, y1) for n, y0, y1 in RAILS if n == net]
-            virt = [("m2", db.Region(db.Box(um(0.7), um(y0 + 0.6), um(74.3), um(y1 - 0.6)))) for y0, y1 in bands]
+            virt = [("m2", db.Region(db.Box(um(GRID[0]), um(y0 + 0.6), um(GRID[2]), um(y1 - 0.6)))) for y0, y1 in bands]
             paths = rt.route(net, [("m1", pr)], virtual=virt)
             if not paths:
                 print(f"  supply {net}: ring at {pr.bbox().to_dtype(0.001)} FAILED")
@@ -243,17 +296,18 @@ class Build:
             tg = set().union(*rt.last_virtual)
             end = paths[-1][-1] if paths[-1][-1] in tg else paths[-1][0]
             x, y = rt.g.xy(end[1], end[2])
-            self.top.shapes(self.li["via2"]).insert(db.Box(um(x - 0.13), um(y - 0.13), um(x + 0.13), um(y + 0.13)))
+            via2.append(db.Box(um(x - 0.13), um(y - 0.13), um(x + 0.13), um(y + 0.13)))
             pad = db.Box(um(x - 0.19), um(y - 0.19), um(x + 0.19), um(y + 0.19))
             rt.wires["m2"].insert(pad)
-            print(f"  supply {net}: ring at {pr.bbox().to_dtype(0.001)} routed to the rail at ({x}, {y})")
+            rt.netshapes.setdefault(net, {"m1": db.Region(), "m2": db.Region(), "via1": db.Region()})["m2"].insert(pad)
+        return via2
 
     def via_stack(self, rt, net, lay, bx):
         """Try Via1 (if the terminal is Metal1) + Via2 inside bx where Metal2 is free (0.3 um margin)."""
         m2 = db.Region(self.top.begin_shapes_rec(self.li["m2"])).merged()
         for _n, _t in self.terms.items():          # keep clear of every signal pin, too
             for _l, _r in _t:
-                if _l == "m2" and _n not in (DV, DS):
+                if _l == "m2" and _n not in SUPPLIES:
                     m2 += _r
         x0, y0, x1, y1 = bx.left, bx.bottom, bx.right, bx.top
         step = um(0.5)
@@ -288,7 +342,8 @@ def main():
     if not a.place_only:
         b.route()
         for line in b.rt.log:
-            print("  ", line)
+            if any(n in line for n in b.failed):
+                print("  ", line)
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     b.write(a.out)
     print("wrote", a.out)

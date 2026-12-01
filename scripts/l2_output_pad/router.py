@@ -17,10 +17,12 @@ import math
 import numpy as np
 import klayout.db as db
 
-PITCH = 0.35
-WIRE = 0.30
+PITCH = 0.29
+WIRE = 0.28
 VIA = 0.26
 VPAD = 0.38
+# clearance of a node from foreign metal: for a wire through the node (spacing + half wire) and for a via pad
+BLOAT_W = {"m1": 0.23 + 0.14 + 0.005, "m2": 0.28 + 0.14 + 0.005}
 BLOAT = {"m1": 0.23 + 0.19 + 0.005, "m2": 0.28 + 0.19 + 0.005}
 VIA_COST = 6.0
 DBU = 0.001
@@ -88,6 +90,57 @@ class Router:
                 nodes.add((layer, int(i), int(j)))
         return nodes
 
+    def rebuild(self):
+        for lay in ("m1", "m2", "via1"):
+            self.wires[lay] = db.Region()
+        for n, sh in self.netshapes.items():
+            for lay in ("m1", "m2", "via1"):
+                if lay in sh:
+                    self.wires[lay] += sh[lay]
+        for lay in ("m1", "m2", "via1"):
+            self.wires[lay].merge()
+
+    def ripup(self, net):
+        self.netshapes.pop(net, None)
+        self.rebuild()
+
+    def blockers(self, net, terminals):
+        """Nets whose wires lie on the path this net would take if no other wire existed."""
+        saved = self.wires
+        self.wires = {"m1": db.Region(), "m2": db.Region(), "via1": db.Region()}
+        keep = self.netshapes
+        self.netshapes = {}
+        try:
+            paths = self._route_paths(net, terminals)
+        finally:
+            self.wires, self.netshapes = saved, keep
+        if not paths:
+            return None
+        hw = WIRE / 2
+        probe = {"m1": db.Region(), "m2": db.Region()}
+        for path in paths:
+            for n in path:
+                x, y = self.g.xy(n[1], n[2])
+                b = BLOAT[n[0]]
+                probe[n[0]].insert(self.box(x - b, y - b, x + b, y + b))
+        hit = []
+        for other, sh in self.netshapes.items():
+            if other == net or other in ("DVDD", "DVSS", "VDD", "VSS"):
+                continue
+            for lay in ("m1", "m2"):
+                if lay in sh and not (sh[lay] & probe[lay]).is_empty():
+                    hit.append(other)
+                    break
+        return hit
+
+    def _route_paths(self, net, terminals):
+        """route() without emitting: returns the paths or None."""
+        emit, self.emit = self.emit, (lambda *a, **k: None)
+        try:
+            return self.route(net, terminals)
+        finally:
+            self.emit = emit
+
     def route(self, net, terminals, allow=None, virtual=None):
         """terminals: list of (layer, Region) of the net's own metal; virtual: list of (layer, Region) target areas
         that are not metal (rail windows): reached by any free node inside. Returns list of paths."""
@@ -97,15 +150,19 @@ class Router:
         if allow:
             for lay, reg in allow:
                 own[lay] += reg
-        blocked = {}
+        blocked, vblock = {}, {}
         for lay in ("m1", "m2"):
             foreign = (self.obst[lay] - own[lay]) + (self.wires[lay] - self.netshapes.get(net, {}).get(lay, db.Region()))
-            blocked[lay] = self.g.raster(foreign.sized(int(BLOAT[lay] / DBU)))
+            blocked[lay] = self.g.raster(foreign.sized(int(BLOAT_W[lay] / DBU)))
+            vblock[lay] = self.g.raster(foreign.sized(int(BLOAT[lay] / DBU)))
+        self._vblock = vblock
         tsets = []
         for lay, reg in terminals:
             ns = {n for n in self.terminal_nodes(lay, reg) if not blocked[n[0]][n[1], n[2]]}
             if not ns:
                 ns = self.terminal_nodes(lay, reg)   # terminal under its own bloat: allow it
+                if not ns:
+                    ns = self.terminal_nodes(lay, reg.sized(int(self.g.p / DBU)))
                 for n in ns:
                     blocked[n[0]][n[1], n[2]] = False
             tsets.append(ns)
@@ -138,6 +195,8 @@ class Router:
         return paths
 
     def astar(self, starts, targets, blocked):
+        if not targets or not starts:
+            return None
         tx = np.array([[n[1], n[2]] for n in targets])
 
         def h(n):
@@ -173,7 +232,7 @@ class Router:
                     gs[m], came[m] = ng, n
                     heapq.heappush(openq, (ng + h(m), ng, m))
             ol = "m2" if lay == "m1" else "m1"
-            if not blocked[ol][i, j]:
+            if not self._vblock[ol][i, j] and not self._vblock[lay][i, j]:
                 m = (ol, i, j)
                 ng = gc + VIA_COST
                 if ng < gs.get(m, 1e18):
@@ -182,7 +241,8 @@ class Router:
         return None
 
     def emit(self, net, paths):
-        ns = self.netshapes.setdefault(net, {"m1": db.Region(), "m2": db.Region()})
+        ns = self.netshapes.setdefault(net, {"m1": db.Region(), "m2": db.Region(), "via1": db.Region()})
+        ns.setdefault("via1", db.Region())
         hw = WIRE / 2
         for path in paths:
             k = 0
@@ -192,7 +252,7 @@ class Router:
                     x, y = self.g.xy(a[1], a[2])
                     v = self.box(x - VIA / 2, y - VIA / 2, x + VIA / 2, y + VIA / 2)
                     p = self.box(x - VPAD / 2, y - VPAD / 2, x + VPAD / 2, y + VPAD / 2)
-                    self.wires["via1"].insert(v)
+                    self.wires["via1"].insert(v); ns["via1"].insert(v)
                     for lay in ("m1", "m2"):
                         self.wires[lay].insert(p); ns[lay].insert(p)
                     k += 1

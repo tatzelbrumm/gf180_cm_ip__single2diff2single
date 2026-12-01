@@ -1,0 +1,5 @@
+* d2s_lsp: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt d2s_lsp en_hv n1 vdd
+XMP1 n1 en_hv vdd vdd pfet_06v0 W=1u L=2u nf=1
+XMP2 en_hv n1 vdd vdd pfet_06v0 W=1u L=2u nf=1
+.ends

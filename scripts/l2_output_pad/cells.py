@@ -63,8 +63,8 @@ def main():
                                             finger_row(["CY", "CY", "CX", "CX"], devs, dummy_gate="vbnc", dummy_strip="vss")],
                    w=7.5, l=3.0, polarity="n", ring_net="vss"))
     for name, caps in (("d2s_cma", [("a", "pa")]), ("d2s_cmb", [("pb", "b")])):
-        # 22 x 18.2 um (400 um2 as 20 x 20): 24.6 um wide, fits beside the moved resistor block
-        m = moscap.generate("nb", 22.0, 18.2, caps, OUT + "/_p", name)
+        # 20 x 20 um as capm_pair (wide pad: room enough)
+        m = moscap.generate("nb", 20.0, 20.0, caps, OUT + "/_p", name)
         os.replace(m["gds"], os.path.join(OUT, name + ".gds"))
         os.replace(OUT + f"/_p/layout/gds/{name}.json", os.path.join(OUT, name + ".json"))
         os.replace(OUT + f"/_p/netlist/source/{name}.spice", os.path.join(OUT, name + ".spice"))
@@ -75,6 +75,22 @@ def main():
         os.replace(OUT + f"/_p/layout/gds/{name}.json", os.path.join(OUT, name + ".json"))
         os.replace(OUT + f"/_p/netlist/source/{name}.spice", os.path.join(OUT, name + ".spice"))
         print(f"{name}: {m['size_um']}")
+
+
+def wide_extras():
+    """Cells for the wide pad that no l1 primitive holds: PABN / PCN2 (vbp mirror legs, drawn as the tails),
+    SB (NMOS switch on b), the level-shift latch (en_3v3 -> en_hv on the ring; replaces ls_ideal)."""
+    ly, top, info, ports = pmos_slot.tail_row([("PABN", 10.0, "vabn"), ("PCN2", 2.0, "vcn2")], l=4.0, nf=4,
+                                              gate="vbp", src="vdd", cell_name="d2s_ptails2")
+    base = os.path.join(OUT, "d2s_ptails2")
+    ly.write(base + ".gds"); write_netlists(info, ports, base); json.dump(info, open(base + ".json", "w"), indent=1)
+    print(f"d2s_ptails2: {info['size'][0]} x {info['size'][1]} um")
+    nmos(ArraySpec(name="d2s_nsb", rows=[[Segment(["vss", "b"], ["en_b"], w=2.0, l=0.7)]],
+                   w=2.0, l=0.7, polarity="n", ring_net="vss"))
+    nmos(ArraySpec(name="d2s_lsn", rows=[[Segment(["n1", "vss", "en_hv"], ["en_3v3", "en3b"], w=2.0, l=0.7)]],
+                   w=2.0, l=0.7, polarity="n", ring_net="vss"))
+    pmos("switch", pmos_slot.switch_row, [("MP1", 1.0, 2.0, "vdd", "n1", "en_hv"),
+                                          ("MP2", 1.0, 2.0, "vdd", "en_hv", "n1")], "d2s_lsp")
 
 
 def diodes():
@@ -103,3 +119,4 @@ def diodes():
 if __name__ == "__main__":
     main()
     diodes()
+    wide_extras()
