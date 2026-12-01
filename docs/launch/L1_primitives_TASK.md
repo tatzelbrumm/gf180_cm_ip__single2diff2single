@@ -1,8 +1,13 @@
 # Task L1: matching primitives (three sessions, one family each)
 
-Session names and branches: `l1-pad-primitives` (`claude/l1-pad-primitives`), `l1-mirror-primitives`
-(`claude/l1-mirror-primitives`), `l1-slot-primitives` (`claude/l1-slot-primitives`). Your first message says which one
-you are. Read `docs/launch/COMMON_RULES.md` first.
+Session names and branches: `l1-nmos-arrays` (`claude/l1-nmos-arrays`), `l1-pmos-arrays` (`claude/l1-pmos-arrays`),
+`l1-passives` (`claude/l1-passives`). Your first message says which one you are. Read `docs/launch/COMMON_RULES.md`
+first. (A fourth primitive session, `l1-logic-macros`, has its own task file.)
+
+The two array sessions share their skills: one generator for a matched transistor array, with the polarity as a
+parameter, in the shared library `scripts/primitives/` of the session `g1-klayout-flow`. Put what is specific to your
+polarity into a module of your own; when you must change the shared generator, say so at the top of your summary,
+because the other array session uses it too.
 
 **Goal:** layouts of the building blocks, optimised for matching, with dummies that cost little area and guard
 structures that may be overdesigned. A later integration session combines your primitives and merges what
@@ -16,9 +21,9 @@ change their device tables (`docs/migration/g2-*/DEVICES.md`).
 
 | Session | Primitives | Provisional sizes |
 | --- | --- | --- |
-| `l1-pad-primitives` | the unit cell of both pads: PMOS pair with split tails and the degeneration resistor between the sources, as an array of six (input pad) or four (output pad) identical units, common centroid; the MOS capacitors (load and Miller) with their series resistors | pair `pfet_06v0` W 20 um, L 1 um, 2 fingers each; resistor 150 kOhm of `ppolyf_u_1k` in four segments; capacitors about 250 um2 each |
-| `l1-mirror-primitives` | current mirrors and cascodes of the bias trees and of the folded cascode, NMOS and PMOS, with ratios as parameters; the diode that receives `iref`; power-down switches | take the device list of IHP `macros/bias_tree_pd/netlist/source/` and `macros/sg13cmos5l_IOPadSingle2Diff/netlist/source/s2d_mpdda.spice`, with `nfet_06v0` / `pfet_06v0`, L not below 1 um |
-| `l1-slot-primitives` | Oguey-Aebischer core devices; bandgap devices (PNP array 8 : 1, resistors); replica bias devices (the same unit cell and mirrors as the pads: reuse the other two sessions' generators, do not redraw); 3.3 V logic and transmission gates of the control | from `macros/OgueyAebischerBias/`, `macros/ClassABBias/ClassABBiasBG` and IHP `macros/pad_ref_rb/`, `macros/hv_logic/` |
+| `l1-pmos-arrays` | the PMOS pairs of the unit cell of both pads (split tails), as an array of six (input pad) or four (output pad) identical units, common centroid, with room for the degeneration resistors of `l1-passives` between the sources; PMOS mirrors, cascodes and the cascoded diode of the common-mode feedback; PMOS switches of the power-down; the PMOS devices of the references and the replica bias | pair `pfet_06v0` W 20 um, L 1 um, 2 fingers each; the rest from IHP `macros/sg13cmos5l_IOPadSingle2Diff/netlist/source/s2d_mpdda.spice`, `macros/bias_tree_pd/netlist/source/`, L not below 1 um |
+| `l1-nmos-arrays` | NMOS mirrors and cascodes of the bias trees and of the folded cascode, ratios as parameters; the diode that receives `iref`; NMOS switches; the NMOS devices of the Oguey-Aebischer core and of the replica bias | from the same IHP netlists and `macros/OgueyAebischerBias/`, with `nfet_06v0`, L not below 1 um |
+| `l1-passives` | the degeneration resistor (150 kOhm of `ppolyf_u_1k` in four segments) as a matched array for six and for four units, with dummies; the bandgap's resistors; MOS capacitors (load and Miller) with their series resistors; the bandgap's PNP array 8 : 1 | capacitors about 250 um2 each; resistor values of the bandgap from `macros/ClassABBias/ClassABBiasBG`, re-expressed in `ppolyf_u_1k` |
 
 **Constraints:**
 

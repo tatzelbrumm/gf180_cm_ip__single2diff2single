@@ -56,6 +56,13 @@ anonymously, read only. The plan, the owner's decisions and the pad constraints 
   transistors; the harness flow). The session `g1-klayout-flow` publishes the commands in
   `docs/migration/g1-klayout-flow/FLOW.md`; until then use the PDK deck directly as in
   `sudelbuecher/logs/pad_esd_exploration/tools/klayout_drc_pads.sh` and `klayout_lvs_pad.sh` on `sudel_buecher`.
+- **Conventions:** macros follow the GF180 project template `https://github.com/Belal-Elshinnawey/
+  gf180mcu_chipalooza_analog_project` (clone anonymously, read only): folder layout per macro (`schematic/xschem`,
+  `layout`, `netlist`, `testbenches`, `verification`, `final`), file names, and the names of its Makefile targets
+  (`klayout-drc`, `klayout-lvs`, `klayout-pex`, `magic-drc`, `magic-lvs`, `magic-pex`). Its recipes show the working
+  commands (for example KLayout layout-versus-schematic through `sak-lvs.sh -d -k`).
+- **Glue and test logic come from the macro library** of the session `l1-logic-macros` (`macros/glue/`), which is
+  built from the harness's own switch and level-shifter cells. Do not design logic cells of your own.
 - **Device tables:** a schematic session pushes `docs/migration/<session>/DEVICES.md` as soon as its sizes are
   plausible, and again on every change: every device with type, W, L, fingers, current, and which devices must
   match which. The layout sessions build from these files.

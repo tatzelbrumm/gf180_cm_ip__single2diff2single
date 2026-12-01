@@ -386,3 +386,36 @@ are kept open until then; the slot's control logic is built so that its mode inp
 | 3 December | Block layouts, checks, extraction; slot assembly |
 | 4 December | Harness views, test build, hand-off; or the fallback of 9.4 |
 
+### 9.6 Primitive sessions by device kind; a macro library for glue and test logic; the project template (owner, 2026-12-01)
+
+The owner confirmed the reading of stretto in 9.1 and added: for IHP "there were agents for nmos and pmos matched
+arrays, probably with shared skills", and: "As for making glue and test logic designable on short notice, select
+transmission gates and level shifters from harness infrastructure or others' designs and build a macro library,
+bottom-up, following the conventions in sg13cmos5l_chipalooza_analog_project and its counterpart for gf180".
+
+**Found [V]** (GitHub repository search, then read-only clones):
+
+| What | Where | Notes |
+| --- | --- | --- |
+| The IHP project template | `simi1505/sg13cmos5l_chipalooza_analog_project` (`c72f665`, 2026-08-28) | Solderpad 2.1; this repository's folder layout and Makefiles descend from it |
+| Its counterpart for GF180 | `Belal-Elshinnawey/gf180mcu_chipalooza_analog_project` (`7b6e5c6`, 2026-11-20), "Chipalooza template for gf180 submission" | Solderpad 2.1. Not in the harness owner's account. Top cell `slot_<N>` (file `.top_cell`), which is what the harness expects. Makefile targets for KLayout DRC, KLayout layout-versus-schematic (through `sak-lvs.sh -d -k`), KLayout extraction, the Magic equivalents, fill, and `top-schem` / `top-layout SLOT=<N>` that sync the top cell to a slot wrapper's pins. Example macros `inverter`, `counter` |
+| Harness infrastructure: switches | `RTimothyEdwards/gf180mcu_ocd_ip__analog_switches` (`c21d8c0`), a submodule of the harness | Apache 2.0. `analog_switch_small`, `analog_switch_med`, `analog_pswitch_small`, `sw_lvl_shift`, gate drives, `power_stage`; schematics and Magic layouts |
+| Harness infrastructure: bias and logic | `RTimothyEdwards/gf180mcu_ocd_ip__biasgen` (`96a93f8`), a submodule of the harness | Apache 2.0. `xgate`, `level_shift_5v`, `hv_inv_1`; also a bandgap, a bias generator, and class-AB buffers and folded cascodes in 3.3 V and 5 V versions, with GDS, LEF and CACE |
+
+I did not check which account the GF180 template was first published under or whether it is a fork (the GitHub
+interface refused that lookup for this session).
+
+**What changes:**
+
+- The primitive sessions are cut by device kind, with one shared generator library: `l1-nmos-arrays`,
+  `l1-pmos-arrays`, `l1-passives` (poly resistors, MOS capacitors, the bandgap's PNP array), and
+  `l1-logic-macros` (below). Eleven sessions then start together.
+- **Macro library for glue and test logic** (`l1-logic-macros`): transmission gates, level shifters, inverters and
+  the few gates the control needs, taken with their layouts from the two harness libraries above, checked, and
+  filed as macros in this repository in the template's form. The slot's control is then composed from these
+  macros, so a late decision on options and test modes is a recomposition, not a design.
+- **Conventions:** all sessions follow the GF180 template's folder layout, target names and file names for
+  macros. The flow session starts from the template's Makefile recipes instead of inventing commands.
+- **Top cell name:** the template and the hand-off repository both use `slot_16`. This supports resolving the
+  conflict noted in `CLAUDE.md` section 1 in favour of `slot_16` for what the harness reads; the owner decides.
+

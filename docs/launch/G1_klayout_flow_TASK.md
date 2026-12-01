@@ -6,6 +6,12 @@ Session name `g1-klayout-flow`. Branch `claude/g1-klayout-flow`. Read `docs/laun
 plain 6 V devices (DRC, layout-versus-schematic, extraction), publish the commands, and give the three primitive
 sessions a small library to build on. They start at the same time as you, so push early.
 
+**Start from the GF180 project template** (`https://github.com/Belal-Elshinnawey/gf180mcu_chipalooza_analog_project`,
+clone anonymously): its Makefile has working recipes for `klayout-drc`, `klayout-lvs` (through `sak-lvs.sh -d -k`),
+`klayout-pex`, `magic-drc`, `magic-lvs`, `magic-pex` and `gds-fill`, and its `macros/inverter` is a complete example.
+Reproduce those recipes on your first cell before trying anything of your own; `FLOW.md` then documents the
+template's commands as they run in this container, and what had to be changed, if anything.
+
 **Known from earlier work** (`docs/PAD_STRUCTURES.md` section 14 on this branch; tools under
 `sudelbuecher/logs/pad_esd_exploration/tools/` on `sudel_buecher`): the PDK's KLayout DRC deck runs as is; the LVS
 deck must be called directly, because `run_lvs.py` needs the missing module `docopt`; xschem netlists go through
