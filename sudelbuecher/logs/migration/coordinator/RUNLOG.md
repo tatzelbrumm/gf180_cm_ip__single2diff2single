@@ -65,3 +65,8 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   sw_lvl_shift fails netgen pin matching (vdd/vss vs avdd/avss): not cleared for use. Running: acceptance of
   g1-pad-devices c36e949 (harness views, moved-block variant) and g2-slot fde9cd5 (typical sims), before starting
   l2-slot and h-harness. l1-passives asked to regenerate bg_res from g2-slot's bg_core_pd.
+- 17:40: accepted and merged g1-pad-devices c36e949 (harness views, moved-block variant) and g2-slot fde9cd5
+  (device-table milestone; OA distribution reproduced) (173f8d9). Corrected an unverified "slot modes identical"
+  in my own acceptance row before it stood: compared against the committed files, they agree.
+- 17:32: started h-harness (session_01XU3KH93H4vzCmnYLeojCq2). l2-slot waits for g2-slot DEVICES.md v3
+  (replica redesign: vcm = I_BG x R, due within the hour).
