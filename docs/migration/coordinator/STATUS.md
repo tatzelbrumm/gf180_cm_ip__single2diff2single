@@ -73,3 +73,16 @@ cuts (load capacitors 10 x 10 um, sinks L 4 um) unless a limit breaks; `g1-pad-d
 the resistor-and-diode block moved to free one contiguous region; the array sessions produce compact outlines for
 a 70 x about 95 um region and a split D0 / D1 variant. If a pad still does not fit, the 3 December 12:00 decision
 point applies (that pad ships gutted, protected, without amplifier).
+
+## 2026-12-01 17:25 UTC: decision basis for the owner (pad area)
+
+Output pad (`docs/migration/g2-output-pad/AREA_OPTIONS.md` on `claude/g2-output-pad` @ `5336c22`, estimates):
+about 12900 um2 needed against 7960 um2 free (about 9600 with the resistor-and-diode block moved, inferred).
+Must stay in the pad: class-AB control, its resistors and cascodes (about 310 um2), disable switches (about 40),
+Miller capacitors with 2 kOhm stages (about 1300). Options and remaining shortfall with the block moved:
+present split about 3300 um2 short; bias tree and enable into the slot (6 more core-side pins: vbp vbn vbpc vbnc
+vabp vabn vcn2 replace iref) about 1100 short; plus Miller capacitors 17 x 17 um (phase margin 72 degrees at 100
+pF, 32 at 1 nF) about 750 short; whole front end into the slot (8 nets: a, b, vfb, vabp, vabn, vcn2, en_hv,
+en_b; a and b are high-impedance dominant-pole nodes) fits. Input pad (DEVICES.md v4 @ `57651a3`): about 3780
+um2 of drawn area; next steps bias tree into the slot (4 pins), then load capacitors; the six-unit array fits
+the moved-block zone only if the block is redrawn narrow or dropped. Owner's decisions requested.
