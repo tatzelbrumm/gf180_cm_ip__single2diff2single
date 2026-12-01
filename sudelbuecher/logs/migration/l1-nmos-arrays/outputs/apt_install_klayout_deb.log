@@ -1,0 +1,26 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Some packages could not be installed. This may mean that you have
+requested an impossible situation or if you are using the unstable
+distribution that some required packages have not yet been created
+or been moved out of Incoming.
+The following information may help to resolve the situation:
+
+The following packages have unmet dependencies:
+ klayout : Depends: libqt5core5t64 (>= 5.15.13) but it is not installable
+           Depends: libqt5designer5 (>= 5.15.13) but it is not installable
+           Depends: libqt5gui5t64 (>= 5.15.13) but it is not installable
+           Depends: libqt5multimedia5 (>= 5.15.13) but it is not installable
+           Depends: libqt5multimediawidgets5 (>= 5.15.13) but it is not installable
+           Depends: libqt5network5t64 (>= 5.15.13) but it is not installable
+           Depends: libqt5opengl5t64 (>= 5.15.13) but it is not installable
+           Depends: libqt5printsupport5t64 (>= 5.15.13) but it is not installable
+           Depends: libqt5sql5t64 (>= 5.15.13) but it is not installable
+           Depends: libqt5svg5 (>= 5.15.13) but it is not installable
+           Depends: libqt5widgets5t64 (>= 5.15.13) but it is not installable
+           Depends: libqt5xml5t64 (>= 5.15.13) but it is not installable
+           Depends: libqt5xmlpatterns5 (>= 5.15.13) but it is not installable
+           Depends: libgit2-1.7 (>= 1.7.2) but it is not installable
+           Depends: libruby3.2 (>= 3.2.3) but it is not installable
+E: Unable to correct problems, you have held broken packages.
