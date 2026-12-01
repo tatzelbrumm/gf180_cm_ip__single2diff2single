@@ -116,3 +116,13 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   boundary); shared sub-cells first pointed to the wide GDS (Magic keeps the last read) -> wide pads read first, so the
   75 um views stay byte-identical and self-contained; round trips identical for all four from another directory;
   the fork's edge/abutment checks reject `_w` only for the width. Pushed `d1c6569`, told the coordinator.
+- 22:26 Coordinator, three messages (owner's correction 22:25): the widening is SYMMETRIC, whole fill10 stripes only,
+  n = 4 per side for both pads, 155 x 350 um, abutment (-10n,0,75+10n,350) as padframe-fillers' `make_wide_pad.py`
+  (fork_patches/0001 on `claude/padframe-fillers`). My one-sided `d1c6569` crossed with it.
+- 22:40 `make_pad_layouts.py --wide n` rewritten (n stripes each side, cell `<pad>_w<n>_<n>`, no fill5); one-sided
+  files removed (`git rm`). n = 4: RAILS_JOINED, LVS match both modes, DRC only coverage rules (`DCF.1a` x3 now),
+  contact check identical; room: two strips 35.75 x 282 um. Harness views with `_w4_4` (ORIGIN 40 0, SIZE 155 x 350);
+  round trips identical; fork patch 0001 applied to a scratch copy of the fork: edge check `--absorb 4,4` ok, abutment
+  check WIDE 4+4 CUSTOM_OK (`outputs/wide_abutment_check_patched.txt`). Ran the patch's `make_wide_pad.py` on my 75 um
+  views and XORed against my `_w4_4`: its build loses ESD_MK (24/5, 2754 um2) and turns three 36/10 boxes into Metal2,
+  because it strips GDS_* of the top cell; reported. Pushed `f007ef2`.
