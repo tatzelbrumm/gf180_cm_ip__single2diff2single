@@ -68,5 +68,8 @@ One `[file](file)` + one sentence per log. The logs are made with [`export_chatl
 [2026-12-01_opus_migration_g1-klayout-flow.md](2026-12-01_opus_migration_g1-klayout-flow.md)
 : Migration session g1-klayout-flow (branch `claude/g1-klayout-flow`): container repair after the apt 503, the template's recipes reproduced, decision "KLayout LVS works for plain 6 V devices: yes (with `combine=true`)", the `gf180prim` layout library and the first cell `macros/g1_pmos_pair_res`. Results: `docs/migration/g1-klayout-flow/FLOW.md` and `SUMMARY.md` on that branch, notes `../logs/migration/g1-klayout-flow/`.
 
+[2026-12-01_opus_migration_g1-test-decks.md](2026-12-01_opus_migration_g1-test-decks.md)
+: Migration session g1-test-decks (branch `claude/g1-test-decks`): CACE acceptance decks for both pads, replica bias, enable control and the slot round trip, each with an ideal and a wrong behavioural model (ideal passes, wrong fails), `docs/SPEC.md`, the tracking comparison and the matched-variation exploration. Results `docs/migration/g1-test-decks/SUMMARY.md` on that branch, notes `../logs/migration/g1-test-decks/`.
+
 [2026-12-01_opus_migration_g1-pad-devices.md](2026-12-01_opus_migration_g1-pad-devices.md)
 : Migration session `g1-pad-devices` (branch `claude/g1-pad-devices`): the gutted slot 16 pads as schematic devices (`macros/gf180_cm_io`), Magic/netgen LVS of both pads, replica legs in the output pad, room-and-layers map, harness views. The first message, shown as "User", is the session's seed prompt from the coordinating session; the coordinator's later messages arrived as notifications and are summarized in the replies. Run log: `../logs/migration/g1-pad-devices/RUNLOG.md`.
