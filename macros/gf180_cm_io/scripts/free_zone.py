@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Room and layers of a gutted pad: free rectangles per layer, Metal3 rails and where they can be tapped, gate stubs.
 
-usage: python3 -I free_zone.py <pad.gds[.gz]> <top cell> <gut_report.json> <base y offset> <out prefix>
+usage: python3 -I free_zone.py <pad.gds[.gz]> <top cell> <gut_report.json | -> <base y offset> <out prefix>
 writes <out prefix>.md (tables), <out prefix>.json (numbers) and <out prefix>.png (drawing). Pad coordinates (um):
 origin at the chip-side corner of the pad, y = 0 chip edge (bond pad), y = 350 core edge.
 
@@ -203,8 +203,9 @@ def main(gds, top, report, yoff, prefix):
             st[k]["merged_m2_bbox"] = st[k]["bbox"]
             st[k]["bbox"] = v
     res["stubs"] = st
-    # agreement with the gut report (base coordinates + offset)
-    rep = json.load(open(report))
+    # agreement with the gut report (base coordinates + offset); report "-" skips it (layouts whose stub labels are
+    # no longer in the base cell, e.g. the variants of scripts/move_cdm.py)
+    rep = json.load(open(report)) if report != "-" else {"open_stubs": []}
     agree = []
     for s in rep["open_stubs"]:
         b = s["bbox"]
