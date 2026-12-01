@@ -34,6 +34,11 @@ horizontal gate bars, the `s` lines in Metal2 running down through the gaps betw
 
 ![detail](../../../macros/l1_pmos_primitives/render/img/pmos_unit_array6_detail.png)
 
+**Open with `l1-passives` (2026-12-01 17:35):** their `deg_r6` / `deg_r4` (branch `claude/l1-passives`) fit the
+channel (43.40 x 45.29 / 32.20 x 44.09 um), but have both ends of every resistor on their top edge, while this
+array has the upper sources on the channel's top edge and the lower sources on its bottom edge. Asked them for a
+variant with the `b` ends on the bottom edge; otherwise this array gets a one-sided variant.
+
 ### Floorplan
 
 One column per unit, pitch **6.94 um** (tub n-well 5.24 + n-well space 1.70), all columns drawn identically; the
@@ -45,18 +50,18 @@ upper half is mirrored to make the lower half. From top to bottom:
 | tub row | 6 (4) tubs: 2 fingers 10 x 1 um, S D S, gate strap on the outer side, n+ ring = source | 12.56 | 12.56 |
 | well space | | 1.70 | 1.70 |
 | tail row | 6 (4) tails in one n-well (`vdd`), 4 horizontal fingers of 5 x L, continuous gate bars = `vbp`, a dummy (1 um wide, same L, all terminals `vdd`, gate `vbp`) at each end, n+ ring = `vdd` | 20.28 | 26.28 |
-| **channel** | free, `r_gap` = 44 um (parameter) | 44 | 44 |
+| **channel** | free, `r_gap` = 46.5 um (parameter; fits `deg_r6` / `deg_r4` of `l1-passives`, 45.29 / 44.09 um high, with 0.6 um to the n-wells) | 46.5 | 46.5 |
 | mirror image of the above | | | |
 
 Outline (cell origin at the channel centre, left edge of the outline arbitrary):
 
 | Cell | Outline x1, y1, x2, y2 | Size | Area |
 | --- | --- | --- | --- |
-| `pmos_unit_array6` | -6.53, -58.40, 45.79, 58.40 | 52.32 x 116.80 | 6111 um2 (of which channel 45.5 x 44 = 2000) |
-| `pmos_unit_array4` | -6.53, -66.40, 31.91, 66.40 | 38.44 x 132.80 | 5105 um2 (of which channel 31.6 x 44 = 1390) |
+| `pmos_unit_array6` | -6.53, -59.65, 45.79, 59.65 | 52.32 x 119.30 | 6242 um2 (of which channel 45.5 x 46.5 = 2114) |
+| `pmos_unit_array4` | -6.53, -67.65, 31.91, 67.65 | 38.44 x 135.30 | 5201 um2 (of which channel 31.6 x 46.5 = 1468) |
 
 Free channel for the resistors (inside the `vbp` lines, Metal2 spacing kept): x -3.10 to 42.36 (6 units) /
--3.10 to 28.48 (4 units), y -22.0 to 22.0. Only Metal2 lines cross its left and right edges (`vdd`, `vbp`); nothing
+-3.10 to 28.48 (4 units), y -23.25 to 23.25. Only Metal2 lines cross its left and right edges (`vdd`, `vbp`); nothing
 else of this cell is inside it. The substrate ring surrounds the channel too.
 
 ### Pins (Metal2 unless stated; labels on 36/10, `vss` on 34/10)
@@ -65,7 +70,7 @@ else of this cell is inside it. The substrate ring surrounds the channel too.
 | --- | --- | --- |
 | gate of the upper / lower tub of column k | top / bottom edge, line 0.38 wide | 2.71 + 6.94 k |
 | drain of the upper / lower tub of column k | top / bottom edge | 3.47 + 6.94 k |
-| source `sa` / `sb` of column k (tub ring = tail drain) | channel edge y = +22.0 (upper) / -22.0 (lower), line end | 5.75 + 6.94 k |
+| source `sa` / `sb` of column k (tub ring = tail drain) | channel edge y = +23.25 (upper) / -23.25 (lower), line end | 5.75 + 6.94 k |
 | `vdd` | vertical lines over the tail rings, crossing the channel | -4.33 and 43.59 (4 units: 29.71) |
 | `vbp` | vertical lines over the gate heads, crossing the channel | -3.57 and 42.83 (4 units: 28.95) |
 | `vss` | substrate ring, Metal1 | whole ring |

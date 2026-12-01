@@ -46,7 +46,7 @@ def default_order(n):
 
 
 def unit_array(n_units=6, w_pair=20.0, l_pair=1.0, nf_pair=2, w_tail=20.0, l_tail=4.0, nf_tail=4, w_dum=1.0,
-               r_gap=44.0, sub_ring=True, order=None, names=None, cell_name=None):
+               r_gap=46.5, sub_ring=True, order=None, names=None, cell_name=None):
     order = order or default_order(n_units)
     names = names or [f"u{i}" for i in range(n_units)]
     assert nf_pair == 2, "tub device: 2 fingers (S D S) supported"
@@ -269,7 +269,7 @@ def main(argv=None):
     ap.add_argument("--w_tail", type=float, default=20.0)
     ap.add_argument("--l_tail", type=float, default=4.0)
     ap.add_argument("--nf_tail", type=int, default=4)
-    ap.add_argument("--r_gap", type=float, default=44.0)
+    ap.add_argument("--r_gap", type=float, default=46.5)
     ap.add_argument("--no_sub_ring", action="store_true")
     ap.add_argument("--cell", default=None)
     ap.add_argument("--outdir", default=".")

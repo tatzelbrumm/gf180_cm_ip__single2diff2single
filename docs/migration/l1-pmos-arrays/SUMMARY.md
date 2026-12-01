@@ -15,8 +15,9 @@ name of `l1-nmos-arrays`). The shared modules `gf180prim/*` are not changed by t
 2. Tails are drawn as 4 fingers of 5 um (same W and L as the device tables, which say 2 fingers): 10 um fingers
    do not fit a column. L 4 um for the input pad (`g2-input-pad` DEVICES.md v1), L 6 um for the output pad
    (`g2-output-pad`, `units.spice`). The two pads' tables differ here; the generator takes either.
-3. The channel for the degeneration resistors is 44 um high (parameter `r_gap`), from the input pad's segments
-   1 x 36.2 um plus heads; `l1-passives` had not published its array when this was written.
+3. The channel for the degeneration resistors is 46.5 um high (parameter `r_gap`), to fit `deg_r6` / `deg_r4` of
+   `l1-passives` (45.29 / 44.09 um high). Their pins are all on one edge, mine on both channel edges: open, see
+   Open problems.
 4. LVS runs the PDK's KLayout deck with `check_ports=true` and `combine=true`, not with `sak-lvs.sh`'s
    `check_ports=false`: with `false` a swapped pair of pin labels still matches (tried, see the run log).
 
@@ -55,8 +56,10 @@ These are properties of the circuits; a layout primitive does not change them ex
 
 ## Open problems
 
-- The resistor array of `l1-passives` must fit the channel (45.5 x 44 um for 6 units, 31.6 x 44 for 4), with its
-  ends at the `sa` / `sb` pins on the channel edges; not yet coordinated in geometry.
+- The resistor arrays `deg_r6` / `deg_r4` of `l1-passives` fit the channel (45.5 x 46.5 um / 31.6 x 46.5 um) but have
+  both ends of each resistor on their top edge; the lower half's source pins are on the channel's bottom edge.
+  Asked `l1-passives` for a variant with the `b` ends on the bottom edge (message 2026-12-01 17:35); fallback: a
+  one-sided variant of the unit array.
 - Not done yet: the power-down switches (small single devices), `BPC` (cascode bias diode), the bandgap's PMOS
   and the BG legs PB / PBC and series switches PS of the distribution, the slot's start-up devices MS1A/B.
 - Slot sizes of the replica (`pad_ref_rb`) are provisional in `g2-slot`; regenerate when they change.
