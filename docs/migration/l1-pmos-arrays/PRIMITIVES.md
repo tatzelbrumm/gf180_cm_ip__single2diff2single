@@ -7,7 +7,7 @@ every cell). Outputs in `macros/l1_pmos_primitives/`.
 
 ```
 export USER=root
-python3 -I scripts/primitives/pmos_build.py                     # all 20 cells, about 6 min
+python3 -I scripts/primitives/pmos_build.py                     # all 23 cells, about 7 min
 python3 -I scripts/primitives/pmos_build.py pmos_unit_stack4     # one cell
 ```
 
@@ -55,8 +55,11 @@ below are rounded from it). Check results: `macros/l1_pmos_primitives/verificati
 | `pmos_bg_mirror` | slot bandgap: PA, PB, vcm leg PBV + BG legs PB0..2 | 73.24 x 27.84 | 7 |
 | `pmos_bg_cascodes` | slot bandgap cascodes PAC, PBC, PBCV (gate `vpc_bg`) | 16.94 x 11.62 | 7 |
 | `pmos_bg_leg_cascodes` | slot BG legs' cascodes PBC0..2 (gate `vpcl`) | 16.94 x 11.62 | 7 |
-| `pmos_s2d_pd_switches` | input pad: TPP, TNP | 9.30 x 6.70 | 8 |
+| `pmos_s2d_pd_switches` | input pad: TPP, TNP, BPC | 17.38 x 8.60 | 8 |
+| `pmos_d2s_switches` | output pad: XIEP, XSA, XSABP, XBPC | 17.56 x 8.22 | 8 |
+| `pmos_d2s_classab_tubs` | output pad class-AB: FPL, ABP, RP2 (own n-wells) | 16.26 x 12.26 | 6 |
 | `pmos_slot_switches` | slot: PS0..2, SVPG, SPG, TSP, SPU | 24.70 x 9.32 | 8 |
+| `pmos_slot_misc` | slot: start-up MS1A, MS1B, MS1 (L 50 / 60), TGP | 172.46 x 7.22 | 8 |
 
 All slot cells are below 33 um high (strip under `papst_text`).
 
@@ -180,11 +183,14 @@ in finger width, length, orientation and current direction (match group T). `pmo
 (slot, `g2-slot` DEVICES.md v3, `pad_ref_rb.spice`): BP (2, diode), BT (5, `bt`, the pad's unit tail), PBNC (2);
 TR of v1/v2 dropped. Drains on the S edge, `vbp` on the N edge.
 
-## 6. `pmos_rb_tubs` (slot replica OTA pair, v3)
+## 6. Tub rows: `pmos_rb_tubs` (slot replica OTA pair, v3), `pmos_d2s_classab_tubs` (output pad)
 
 `tub_row`: devices with bulk = source, each in its own n-well with an n+ ring = source, drawn like the unit's input
 tubs: BA (gate `ivcm`, drain `bd`) and BB (diode on `vcm`), both sources `bt` (pins `BA_s`, `BB_s`, joined by the
 integration). Pins per device terminal (`<dev>_g`, `_d`, `_s`). v1/v2 also had MR, SU, SL1, SL2 (dropped in v3).
+`pmos_d2s_classab_tubs`: the output pad's class-AB PMOS with bulk = source (match group G8: ABP ~ RP2, FPL a copy):
+FPL (W 8 L 1, gate `vabp`, drain `l1`, source `l2`), ABP (W 8 L 1, `vabp`, `b`, `a`), RP2 (W 6.5 L 1, diode on
+`vabp`, source `dabp`), one finger each, same tub style and orientation.
 
 ## 7. Bandgap PMOS (slot): `pmos_bg_mirror`, `pmos_bg_cascodes`
 
@@ -201,8 +207,16 @@ cascodes PBC0..2 are on the switched gate `vpcl` (v3), hence a second row `pmos_
 pins of one net on one edge are joined beyond the edge. Input pad TPP, TNP (W 1 L 1, gate `en_3v3`, source `vcm`).
 Slot PS0..2 (W 4 L 1, gates `en<j>_b`, sources `d<j>`, drains `iout<j>`), SVPG (`en`, drain `vpg`), SPG (`en_bg`,
 drain `vpg_bg`), and v3's TSP (`vpc_bg` to `vpcl`, gate `selbg_b`; drawn with source and drain swapped so that
-both `vpcl` pins are on the N edge and joined) and SPU (`vpcl` to `vdd`, gate `selbg`), all W 1 L 1 except PS. Not drawn: the output pad's switches (three different bulks), start-up devices MS1A/B,
-MS1, `BPC`, `TGP`.
+both `vpcl` pins are on the N edge and joined) and SPU (`vpcl` to `vdd`, gate `selbg`), all W 1 L 1 except PS.
+A diode is a switch whose gate net is its drain net (pins joined on the N edge): the input pad's BPC (W 2 L 6) is in
+`pmos_s2d_pd_switches`, the output pad's XBPC (W 1 L 4) in `pmos_d2s_switches` with XIEP (drain `en_b`), XSA
+(`a`), XSABP (`vabp`), gate `en_hv`, W 2 / 2 / 1 L 0.7 as the table (in the output pad `vdd`, `vddo` and `DVDD` are
+one net, so one well). `pmos_slot_misc`: OA start-up MS1A, MS1B (W 0.5 L 50 in series, `vdd` - `ms1` - `ks`, gate
+`en_b`; MS1B drawn with source and drain swapped so that both `ms1` pins are on the N edge), BG start-up MS1 (table
+W 0.3 L 50; **drawn W 0.36 L 60**, the same W/L, because a 0.3 um COMP takes no contact without a dogbone; gate
+`en_b_bg`, drain `ks_bg`), replica TGP (W 1 L 1, `iref` to `ni`, gate `en_b_rb`); net names with `_bg` / `_rb`
+are this cell's, to keep the three blocks' local names apart. 172 um long because of the L 50 / 60 gates: better
+placed outside the art box (the control area) or in an L-shaped gap.
 
 ## Checks (all cells)
 

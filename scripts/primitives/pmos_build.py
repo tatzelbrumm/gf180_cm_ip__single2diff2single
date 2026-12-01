@@ -92,9 +92,21 @@ PRIMITIVES = {
         ("PBC0", 6.0, 2, "cb0", "d0"), ("PBC1", 6.0, 2, "cb1", "d1"), ("PBC2", 6.0, 2, "cb2", "d2")]),
         dict(gate="vpcl", l=1.0, cell_name="pmos_bg_leg_cascodes"), ("d0", "vpcl")),
     # input pad power-down (g2-input-pad s2d_pd): TPP, TNP tie the outputs to vcm while disabled, W 1 L 1
+    # + BPC, the cascode bias diode of the bias tree (W 2 L 6, gate = drain = vbpc, source vdd)
     "pmos_s2d_pd_switches": (functools.partial(pmos_slot.switch_row, [
-        ("TPP", 1.0, 1.0, "vcm", "voutp", "en_3v3"), ("TNP", 1.0, 1.0, "vcm", "voutn", "en_3v3")]),
+        ("TPP", 1.0, 1.0, "vcm", "voutp", "en_3v3"), ("TNP", 1.0, 1.0, "vcm", "voutn", "en_3v3"),
+        ("BPC", 2.0, 6.0, "vdd", "vbpc", "vbpc")]),
         dict(cell_name="pmos_s2d_pd_switches"), ("voutp", "en_3v3")),
+    # output pad (g2-output-pad DEVICES.md): XIEP, XSA, XSABP (gate en_hv, sources on DVDD = vdd = vddo, W 2 / 2 / 1,
+    # L 0.7 as the table) and XBPC (diode on vbpc, W 1 L 4)
+    "pmos_d2s_switches": (functools.partial(pmos_slot.switch_row, [
+        ("XIEP", 2.0, 0.7, "vdd", "en_b", "en_hv"), ("XSA", 2.0, 0.7, "vdd", "a", "en_hv"),
+        ("XSABP", 1.0, 0.7, "vdd", "vabp", "en_hv"), ("XBPC", 1.0, 4.0, "vdd", "vbpc", "vbpc")]),
+        dict(cell_name="pmos_d2s_switches"), ("en_b", "vbpc")),
+    # output pad class-AB devices (match group G8: ABP ~ RP2, FPL a copy), bulk = source, own n-wells
+    "pmos_d2s_classab_tubs": (functools.partial(pmos_slot.tub_row, [
+        ("FPL", 8.0, 1.0, 1, False), ("ABP", 8.0, 1.0, 1, False), ("RP2", 6.5, 1.0, 1, True)]),
+        dict(cell_name="pmos_d2s_classab_tubs"), ("ABP_g", "RP2_d")),
     # slot distribution: output switches PS0..2 (W 4 L 1, gate en<j>_b), OA core SVPG and BG core SPG (pull vpg to vdd)
     "pmos_slot_switches": (functools.partial(pmos_slot.switch_row, [
         ("PS0", 4.0, 1.0, "d0", "iout0", "en0_b"), ("PS1", 4.0, 1.0, "d1", "iout1", "en1_b"),
@@ -102,6 +114,13 @@ PRIMITIVES = {
         ("SPG", 1.0, 1.0, "vdd", "vpg_bg", "en_bg"), ("TSP", 1.0, 1.0, "vpc_bg", "vpcl", "selbg_b"),
         ("SPU", 1.0, 1.0, "vdd", "vpcl", "selbg")]),
         dict(cell_name="pmos_slot_switches"), ("iout0", "vpg")),
+    # slot start-up and misc (g2-slot v3): OA core MS1A / MS1B (W 0.5 L 50, in series vdd - ms1 - ks; MS1B drawn with
+    # source and drain swapped so that both ms1 pins are on the N edge), BG core MS1 (table W 0.3 L 50: drawn W 0.36
+    # L 60, the same W/L, because a 0.3 um COMP takes no contact without a dogbone), replica TGP
+    "pmos_slot_misc": (functools.partial(pmos_slot.switch_row, [
+        ("MS1A", 0.5, 50.0, "vdd", "ms1", "en_b"), ("MS1B", 0.5, 50.0, "ks", "ms1", "en_b"),
+        ("MS1", 0.36, 60.0, "vdd", "ks_bg", "en_b_bg"), ("TGP", 1.0, 1.0, "iref", "ni", "en_b_rb")]),
+        dict(cell_name="pmos_slot_misc"), ("ms1", "ks_bg")),
 }
 
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"
