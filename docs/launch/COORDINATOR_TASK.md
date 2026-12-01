@@ -15,26 +15,27 @@ session that explored the pads and made the plan, which is not part of the run.
 ## 2. The sessions
 
 All sessions work on `tatzelbrumm/gf180_cm_ip__single2diff2single`, start from the branch `migration`, and push to
-their own branch. Models and efforts below are the owner's instruction for this run; no session runs on a Fable
-model.
+their own branch. Models and efforts below are the owner's instruction for this run: no session runs on a Fable
+model, and every session that produces or changes layout runs on Opus 5.5 with effort above high (owner,
+2026-12-01: "Layout tasks need extra effort").
 
 | Session | Task file | Branch | Model | Effort | Start |
 | --- | --- | --- | --- | --- | --- |
-| `g1-klayout-flow` | `G1_klayout_flow_TASK.md` | `claude/g1-klayout-flow` | Opus 5.5 | high | at once |
-| `g1-pad-devices` | `G1_pad_devices_TASK.md` | `claude/g1-pad-devices` | Opus 5.5 | high | at once |
+| `g1-klayout-flow` | `G1_klayout_flow_TASK.md` | `claude/g1-klayout-flow` | Opus 5.5 | xhigh | at once |
+| `g1-pad-devices` | `G1_pad_devices_TASK.md` | `claude/g1-pad-devices` | Opus 5.5 | xhigh | at once |
 | `g1-test-decks` | `G1_test_decks_TASK.md` | `claude/g1-test-decks` | Opus 5.5 | medium | at once |
 | `g1-devices` | `G1_devices_TASK.md` | `claude/g1-devices` | Sonnet 5.5 | high | at once |
 | `g2-input-pad` | `G2_input_pad_TASK.md` | `claude/g2-input-pad` | Opus 5.5 | high | at once |
 | `g2-output-pad` | `G2_output_pad_TASK.md` | `claude/g2-output-pad` | Opus 5.5 | high | at once |
 | `g2-slot` | `G2_slot_TASK.md` | `claude/g2-slot` | Opus 5.5 | high | at once |
-| `l1-pmos-arrays` | `L1_primitives_TASK.md` | `claude/l1-pmos-arrays` | Opus 5.5 | high | at once |
-| `l1-nmos-arrays` | `L1_primitives_TASK.md` | `claude/l1-nmos-arrays` | Opus 5.5 | high | at once |
-| `l1-passives` | `L1_primitives_TASK.md` | `claude/l1-passives` | Sonnet 5.5 | high | at once |
-| `l1-logic-macros` | `L1_logic_macros_TASK.md` | `claude/l1-logic-macros` | Sonnet 5.5 | high | at once |
-| `l2-input-pad` | `L2_integration_TASK.md` | `claude/l2-input-pad` | Opus 5.5 | high | when the input pad's device table and its primitives are on `migration` |
-| `l2-output-pad` | `L2_integration_TASK.md` | `claude/l2-output-pad` | Opus 5.5 | high | likewise for the output pad |
-| `l2-slot` | `L2_integration_TASK.md` | `claude/l2-slot` | Opus 5.5 | high | likewise for the slot |
-| `h-harness` | `H_harness_TASK.md` | `claude/h-harness` | Sonnet 5.5 | medium | when the first block layout is on `migration`, at the latest on 3 December |
+| `l1-pmos-arrays` | `L1_primitives_TASK.md` | `claude/l1-pmos-arrays` | Opus 5.5 | xhigh | at once |
+| `l1-nmos-arrays` | `L1_primitives_TASK.md` | `claude/l1-nmos-arrays` | Opus 5.5 | xhigh | at once |
+| `l1-passives` | `L1_primitives_TASK.md` | `claude/l1-passives` | Opus 5.5 | xhigh | at once |
+| `l1-logic-macros` | `L1_logic_macros_TASK.md` | `claude/l1-logic-macros` | Opus 5.5 | xhigh | at once |
+| `l2-input-pad` | `L2_integration_TASK.md` | `claude/l2-input-pad` | Opus 5.5 | xhigh | when the input pad's device table and its primitives are on `migration` |
+| `l2-output-pad` | `L2_integration_TASK.md` | `claude/l2-output-pad` | Opus 5.5 | xhigh | likewise for the output pad |
+| `l2-slot` | `L2_integration_TASK.md` | `claude/l2-slot` | Opus 5.5 | xhigh | likewise for the slot |
+| `h-harness` | `H_harness_TASK.md` | `claude/h-harness` | Opus 5.5 | high | when the first block layout is on `migration`, at the latest on 3 December |
 
 **Starting a session:** with the session-creation tool of your environment (`create_session`): source repository
 `https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single`, source revision `migration`, outcome branch as in
