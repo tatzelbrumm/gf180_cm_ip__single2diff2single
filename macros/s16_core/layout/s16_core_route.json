@@ -1,6 +1,10 @@
 {
  "nets": {
-  "co1": {
+  "vpc_bg": {
+   "terminals": 2,
+   "ok": true
+  },
+  "vpcl": {
    "terminals": 2,
    "ok": true
   },
@@ -9,14 +13,6 @@
    "ok": true
   },
   "vpg_bg": {
-   "terminals": 1,
-   "ok": true
-  },
-  "co2": {
-   "terminals": 2,
-   "ok": true
-  },
-  "oa5": {
    "terminals": 1,
    "ok": true
   },
@@ -32,15 +28,19 @@
    "terminals": 7,
    "ok": true
   },
+  "en5_b": {
+   "terminals": 5,
+   "ok": true
+  },
   "vcm_rb": {
    "terminals": 4,
    "ok": true
   },
-  "en5_b": {
+  "vref_rb": {
    "terminals": 3,
    "ok": true
   },
-  "vref_rb": {
+  "bt": {
    "terminals": 3,
    "ok": true
   },
@@ -76,14 +76,6 @@
    "terminals": 3,
    "ok": true
   },
-  "vpc_bg": {
-   "terminals": 2,
-   "ok": true
-  },
-  "vpcl": {
-   "terminals": 2,
-   "ok": true
-  },
   "vpg_oa": {
    "terminals": 3,
    "ok": true
@@ -96,10 +88,6 @@
    "terminals": 1,
    "ok": true
   },
-  "bt": {
-   "terminals": 2,
-   "ok": true
-  },
   "c2": {
    "terminals": 2,
    "ok": true
@@ -109,6 +97,14 @@
    "ok": true
   },
   "co0": {
+   "terminals": 2,
+   "ok": true
+  },
+  "co1": {
+   "terminals": 2,
+   "ok": true
+  },
+  "co2": {
    "terminals": 2,
    "ok": true
   },
@@ -125,6 +121,10 @@
    "ok": true
   },
   "ivcm": {
+   "terminals": 1,
+   "ok": true
+  },
+  "oa5": {
    "terminals": 1,
    "ok": true
   },
@@ -167,17 +167,17 @@
   "D": 6
  },
  "order": [
-  "co1",
+  "vpc_bg",
+  "vpcl",
   "selbg_b",
   "vpg_bg",
-  "co2",
-  "oa5",
   "en5",
   "ks_oa",
   "vdd",
-  "vcm_rb",
   "en5_b",
+  "vcm_rb",
   "vref_rb",
+  "bt",
   "d0",
   "d1",
   "d2",
@@ -186,19 +186,19 @@
   "oa5_b",
   "selbg",
   "vbr",
-  "vpc_bg",
-  "vpcl",
   "vpg_oa",
   "bd",
   "bg5",
-  "bt",
   "c2",
   "c8",
   "co0",
+  "co1",
+  "co2",
   "d10",
   "iout1",
   "iout2",
   "ivcm",
+  "oa5",
   "vbnc",
   "vbp",
   "vnc",
@@ -211,27 +211,27 @@
   24
  ],
  "ports": {
+  "vpc_bg": 405.65,
+  "vpcl": 406.35,
   "selbg_b": 380.45,
   "vpg_bg": 381.15,
-  "oa5": 381.85,
   "en5": 115.15,
   "vdd": 420.35,
-  "vcm_rb": 98.35,
   "en5_b": 116.55,
+  "vcm_rb": 98.35,
   "vref_rb": 59.85,
   "d0": 337.75,
   "d1": 338.45,
   "d2": 340.55,
-  "oa5_b": 421.05,
-  "selbg": 421.75,
-  "vpc_bg": 422.45,
-  "vpcl": 423.15,
-  "bg5": 423.85,
+  "oa5_b": 385.35,
+  "selbg": 421.05,
+  "bg5": 381.85,
   "iout1": 341.25,
   "iout2": 344.75,
-  "ivcm": 29.75
+  "ivcm": 29.75,
+  "oa5": 382.55
  },
- "time_s": 12.5,
+ "time_s": 12.3,
  "instances": {
   "R1": {
    "cell": "nmirror_rb_slot",

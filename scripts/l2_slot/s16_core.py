@@ -156,7 +156,8 @@ def build(out_gds, report, first=()):
             bn = ins["nets"].get(pn, GROUND if pn in ("vss", "sub") else None)
             if bn is None:
                 raise SystemExit(f"{name}/{c}: pin {pn} has no block net")
-            nets.setdefault(bn, {}).setdefault(name, []).append((lay, poly.transformed(ins["trans"])))
+            nets.setdefault(bn, {}).setdefault(name if bn == GROUND else f"{name}.{pn}", []).append(
+                (lay, poly.transformed(ins["trans"])))
 
     # ---- net ids -------------------------------------------------------------------------------------------------
     names = sorted(nets) + [p for p in PORTS if p not in nets]
