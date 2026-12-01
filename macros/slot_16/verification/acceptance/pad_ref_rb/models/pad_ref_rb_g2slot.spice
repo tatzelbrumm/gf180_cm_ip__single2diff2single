@@ -81,7 +81,7 @@ XMDTN7 vss ni vss vss nfet_06v0 W=2.4u L=6u nf=1
 * including its temperature coefficient: m is a resistor ratio times a bandgap voltage. vcm = m buffered by the
 * 5-transistor OTA of unit devices (pair 20u/1u nf 2 in own wells, tail 20u/4u nf 2 at vbp), as IHP.
 .subckt vcm_rb vdd vss vbp ivcm vcm en_b
-.param lvcm=216u
+.param lvcm=209u
 XRVCM ivcm vss vss ppolyf_u_1k_6p0 r_width=1u r_length={lvcm}
 XBT bt vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
 XBA bd ivcm bt bt pfet_06v0 W=20u L=1u nf=2

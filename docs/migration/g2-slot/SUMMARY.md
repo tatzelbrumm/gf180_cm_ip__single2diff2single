@@ -10,10 +10,10 @@ layout. Two of the four `g1-test-decks` decks run on the design (section 2, item
 1. **Shared unit cell: not departed from.** The replica bias uses the input pad's unit devices of
    `docs/migration/g2-input-pad/DEVICES.md` v1 (branch `claude/g2-input-pad`, `e5ac3e4`): OTA pair `pfet_06v0`
    20u/1u nf 2 in own wells, tails 20u/4u nf 2; tree densities as the pad's.
-2. **vcm is not an IHP-style replica any more.** The coordinator set vcm as an interface value, 1.15 V within
-   1.1 .. 1.2 V over all corners and 3.0 .. 5.5 V (`docs/migration/coordinator/LIMIT_CHANGES.md`, 17:25 UTC). The IHP
+2. **vcm is not an IHP-style replica any more.** The coordinator set vcm as an interface value, now 1.12 V within
+   1.08 .. 1.15 V over all corners and 3.0 .. 5.5 V (`docs/migration/coordinator/LIMIT_CHANGES.md`, revised 17:57 UTC). The IHP
    band-centre detector tracks the ring (1.10 .. 2.18 V here), so vcm is now **a bandgap current times a
-   `ppolyf_u_1k_6p0` resistor** (RVCM 1u x 216u), buffered by the unit-device OTA: a resistor ratio times a bandgap
+   `ppolyf_u_1k_6p0` resistor** (RVCM 1u x 209u), buffered by the unit-device OTA: a resistor ratio times a bandgap
    voltage. Consequence: **the bandgap core runs whenever the slot is enabled**; reference selection switches the
    bandgap's distribution legs (TSN / TSP / SPU), and the Oguey-Aebischer core stays the default reference for the
    pads' `iref` and the replica tree. vref (input pad) is still the IHP-style fold-node replica; the input pad's need
@@ -42,7 +42,7 @@ layout. Two of the four `g1-test-decks` decks run on the design (section 2, item
 | --- | --- | --- |
 | OA core + legs | ss, -40 C | 4.334 uA at 3.0 V vs 4.396 uA at 5.5 V: -1.4 % |
 | BG core + legs | all | 3.0 -> 5.5 V: +3.6 .. +3.8 %, no collapse at 3.0 V |
-| vcm generator | all | 1.118 .. 1.139 V at 3.0 V (5.5 V: 1.160 .. 1.182 V) |
+| vcm generator | all | 1.082 .. 1.102 V at 3.0 V (5.5 V: 1.123 .. 1.144 V) |
 | vref replica | all | 0.475 .. 0.792 V at 3.0 V |
 | slot, behavioural pads | ss, 27 C, 3.0 V ring | every mode correct |
 
@@ -97,15 +97,16 @@ and hold outp / outn at vcm = 0 V); the 4.6 mA case needs a faulty or externally
 
 (`rb_corners_oa.txt`, `rb_corners_ideal.txt`; joint corners per supply)
 
-| Ring | vcm, on-slot (BG x RVCM) | vcm if fed by a constant 5 uA | interface value | vref (input pad, replica) |
+| Ring | vcm, on-slot (BG x RVCM 209 um) | vcm if fed by a constant 5 uA | interface value | vref (input pad, replica) |
 | --- | --- | --- | --- | --- |
-| 3.0 V | 1.118 .. 1.139 V | 0.829 .. 1.432 V | 1.1 .. 1.2 V | 0.475 .. 0.792 V |
-| 3.3 V | 1.125 .. 1.145 V | | | 0.478 .. 0.795 V |
-| 5.0 V | 1.152 .. 1.173 V | | | 0.493 .. 0.813 V |
-| 5.5 V | 1.160 .. 1.182 V | 0.829 .. 1.432 V | | 0.499 .. 0.820 V |
+| 3.0 V | 1.082 .. 1.102 V | 0.802 .. 1.385 V | 1.08 .. 1.15 V (1.12 V) | 0.475 .. 0.792 V |
+| 3.3 V | 1.088 .. 1.108 V | 0.802 .. 1.385 V | 1.08 .. 1.15 V (1.12 V) | 0.478 .. 0.795 V |
+| 5.0 V | 1.115 .. 1.135 V | 0.802 .. 1.385 V | 1.08 .. 1.15 V (1.12 V) | 0.493 .. 0.813 V |
+| 5.5 V | 1.123 .. 1.144 V | 0.802 .. 1.385 V | 1.08 .. 1.15 V (1.12 V) | 0.499 .. 0.820 V |
 
-All joint corners inside 1.1 .. 1.2 V (1.118 .. 1.182 V). With mismatch (sigma 19.4 mV, 60 runs: 1.089 .. 1.183 V at
-typical) the 3-sigma band reaches about 1.08 .. 1.21 V. Halving it needs about twice the bandgap mirror area (open 3).
+All 60 joint corners inside the revised window 1.08 .. 1.15 V (LIMIT_CHANGES 17:57): 1.082 .. 1.144 V, margins
++2.4 / +5.7 mV. The spread is mostly the bandgap's supply dependence (+3.7 % from 3.0 to 5.5 V). Mismatch sigma about
+19 mV (bandgap sigma 1.67 %) is not inside the window at 3 sigma. Halving it needs about twice the bandgap mirror area (open 3).
 
 ## 4. Open problems
 
@@ -115,7 +116,9 @@ typical) the 3-sigma band reaches about 1.08 .. 1.21 V. Halving it needs about t
    in the `en_ctrl` deck the control alone draws up to 66 uA from vdd_5v0 in that state.
    The pads stay disabled. Needs a shifter that resets low without `vdd_3v3` (asked of `l1-logic-macros`).
 2. **Input pad's vref:** replica 0.48 .. 0.82 V; the input pad's operating point uses 1.0 V; asked.
-3. **vcm mismatch:** sigma 19.4 mV (bandgap sigma 1.67 %); 3-sigma beyond the 1.1 .. 1.2 V window.
+3. **vcm margins:** corners fit 1.08 .. 1.15 V with 2.4 / 5.7 mV to spare; mismatch sigma about 19 mV does not fit
+   at 3 sigma. Reducing the bandgap's 3.7 % supply dependence would widen the margins (NB's V_DS follows vdd; a cascode
+   does not fit the 3.0 V headroom).
 4. **Area:** under-art estimate about 16600 um2 for 17000 um2 with RVCM, CB, the bypass capacitors and the control
    outside the box (`DEVICES.md` v3); no room to enlarge the bandgap mirror or the OA devices.
 5. **OA reference mismatch sigma 9.9 %** of its absolute current; leg to leg 0.7 %, so pads and replica tree track.
