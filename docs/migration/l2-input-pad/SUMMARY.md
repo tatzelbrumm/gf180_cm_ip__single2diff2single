@@ -11,14 +11,15 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l2-inpu
    M1 M2 (CMFB) in a 2-unit array in the right strip, about 110 um apart (the 6-unit array, 50.3 um wide, fits neither
    35.75 um strip). Each unit's own a/b matching is as in the primitive. [I] The output common mode no longer gets
    placement matching between the CMFB units and the signal units; to be checked by Monte Carlo on the layout.
-2. **The sink array is a stand-in:** `nsink_s2d_9x2` (35.26 x 91.73 um), made with `l1-nmos-arrays`' own generator
-   (`nsink_s2d_pad(rows=9, cols=2)`), all four of their checks pass. Their 9 x 2 pattern is a search result; its
-   centroid quality was not assessed here. Asked `l1-nmos-arrays` for their narrow form; it drops in when it lands
-   (`build_pad_wide.py --sink <gds>`).
+2. **Sink array:** `nsink_s2d_el` of `l1-nmos-arrays` (34.78 x 93.53 um, 9 x 2 grid, SX / SY centroids within
+   0.14 um; on `migration` at `fdb93f9`). Until it landed a stand-in from their generator (`nsink_s2d_9x2`) was used;
+   it stays in `layout/prims/` (`build_pad_wide.py --sink <gds>` takes either).
 3. **Metal3 is used for crossings** between the strips and the pad part: one 0.38 um wire in each 1 um gap between
-   the pad's rail bands (0.31 um from the bands), 66 shapes, 440 um2 in all. Metal1/Metal2 cannot cross the pad's
-   right edge at all and the left edge only at y 325-350 (tap ring and rail straps). No Metal4/Metal5 drawn.
-   Coordinator asked to confirm.
+   the pad's rail bands (0.31 um from the bands, never touching a band, ending inside the cell), 66 shapes, 440 um2 in
+   all. Metal1/Metal2 cannot cross the pad's right edge at all and the left edge only at y 325-350 (tap ring and rail
+   straps). No Metal4/Metal5 drawn. Confirmed by the coordinator with conditions (COMMON_RULES section 2, "Metal3
+   crossings in wide pads"); the high-impedance nets that cross are the outputs, their added capacitance is in
+   `BACKANNOTATION.md` (about 170 fF per output, 52 fF between them).
 4. **Core-side pins:** `vref` at the top of the left strip (x -2.96); `outp outn vcm iref en_3v3 en_3v3_b` at the top
    of the right strip (x 75.7-84); Metal2 shapes to y = 350 with labels on 36/10. Positions for `h-harness`.
 5. **Primitives flattened** into the top cell (the pad stays a subcell): Magic reads Dualgate per cell, and the unit
@@ -47,11 +48,51 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l2-inpu
 
 ## Deck (typical corner) on the extracted netlist, against the source netlist
 
-(filled in below when the runs finish)
+Command: `python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml
+--model pex --tag typ` (and `--model src`), deck = g1-test-decks' input pad deck with corners at typical / 27 C (all
+supplies, references, loads and states kept; Monte Carlo left out; `scripts/layout/deck_typ.py`). Summaries:
+`macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/{pex_typ,src_typ}/summary.md`; side by side:
+`docs/migration/l2-input-pad/deck_typ_pex_vs_src.md` (`scripts/sim_l2/compare_decks.py`). [V] for every number:
+
+| Quantity (3.0 / 3.3 V unless noted) | Source netlist | Extracted layout | Limit |
+| --- | --- | --- | --- |
+| Gain | 1.99935 | 1.99935 | 1.99 .. 2.01 |
+| INL (3.0 / 3.3 V) | 0.386 .. 1.109 mV | 0.386 .. 1.117 mV | 2 mV |
+| INL (5.0 / 5.5 V) | 6.0 .. 6.4 mV | 6.0 .. 6.4 mV | 2 mV: **fails in both** (design, not layout) |
+| Output CM error | -2.9 .. -1.5 mV | -2.9 .. -1.5 mV | +-30 mV |
+| Ring current | 95.6 .. 96.4 uA | 95.6 .. 96.4 uA | 135 uA |
+| Input range high end, 3.0 / 3.3 V | 1.081 .. 1.188 V | 1.080 .. 1.189 V | >= 1.0 V |
+| Input range high end, 5.0 / 5.5 V | 1.408 .. 1.421 V | 1.409 .. 1.422 V | >= 1.515 V (PROPOSED): **fails in both** |
+| Closed-loop bandwidth | 7.48 .. 7.60 MHz | 3.85 .. 3.89 MHz | >= 1 MHz |
+| Phase margin, differential (equivalent) | 86.8 .. 87.0 deg | 86.3 .. 86.4 deg | >= 60 deg |
+| Phase margin, common mode (equivalent) | 54.2 .. 54.6 deg (fails) | 61.9 .. 62.2 deg | >= 55 deg |
+| PSRR DVDD / DVSS at 1 kHz | 124 / 124 dB | 117 / 118 dB | >= 60 dB |
+| CMRR at 1 kHz | 118 dB | 113 dB | >= 70 dB |
+| Step: rise / settling to 1 % / overshoot / CM deviation | simulation error | 91 ns / 193 ns / 0 % / 41 mV | settling <= 1 us, overshoot <= 5 %, CM <= 50 mV |
+| Input noise at 1 kHz / 100 kHz | 552 / 136 nV/rtHz | 552 / 137 nV/rtHz | 1000 / 250 |
+| Off: ring current, pad leakage, outputs | 0.2 nA, -0.03 nA, 0 mV | 0.5 nA, -0.03 nA, 0 mV | 1 uA, 100 nA, 1 mV |
+| Enable time | 0.61 .. 0.68 us | **simulation error** (see below) | 3 us |
+| Fault: pad current, DVDD, outputs | same | same | report |
+
+Count: extracted 79 pass / 7 not passed (2 design fails shared with the source, 5 enable rows with a simulation
+error); source 79 / 7 (the same 2, the CM phase margin, 4 step rows with a simulation error).
+
+Reading [I]: the layout reproduces the source's DC behaviour to 3 to 4 digits. The wiring capacitance (about 170 fF
+per output, BACKANNOTATION.md) halves the bandwidth (7.5 -> 3.9 MHz, still 3.9 x the limit) and raises the CM phase
+margin above its limit. **Enable transient on the extracted netlist:** ngspice stops at 51 ps ("timestep too small",
+`vcm` source) in both runs; the same testbench on the extracted netlist without its capacitors runs and gives an
+enable time of 0.82 us, final differential output 0.500 V, ring current 95.6 uA (by hand, RUNLOG). Being narrowed
+down (a capacitor of the extraction); the source netlist passes this test.
 
 ## The three first criteria
 
-(filled in below)
+2. **Device voltages at 5.5 V** [V] (`python3 macros/gf180mcu_IOPadSingle2Diff/scripts/sim_l2/devvolt.py 5.5`, output
+   `verification/gf180mcu_IOPadSingle2Diff/devvolt_5v5.txt`; extracted layout, typical, 27 C, enabled, pad at 0, 1.0,
+   2.75, 5.5 V): the core devices see at most 5.5 V gate-to-source on `IP` (W 1 L 50, gate on DVSS, source DVDD: the
+   always-on load of the enable inverter, by design, not minimum length), 5.0 V drain-source on `CYC` (drain on DVDD,
+   L 2), 3.4 V gate-source otherwise; the pad's own clamps (`*_dss`) see the full 5.5 V gate-to-pad when the pad sits
+   at a rail (the PDK pad's design); MOS capacitors 3.4 V; poly resistors 0.2 V. Nothing above 5.5 V; all 6 V
+   devices. The joint-corner sweep of this is `g2-input-pad`'s (their SUMMARY.md); not repeated on the layout.
 
 ## Open problems
 
