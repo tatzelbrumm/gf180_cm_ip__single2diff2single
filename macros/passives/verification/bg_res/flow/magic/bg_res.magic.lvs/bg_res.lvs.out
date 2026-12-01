@@ -14,26 +14,29 @@ Cell pin lists are equivalent.
 Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
 
 Class bg_res (0):  Merged 3 parallel devices.
-Class bg_res (0):  Merged 75 series devices.
+Class bg_res (0):  Merged 73 series devices.
 Class bg_res (1):  Merged 3 parallel devices.
-Class bg_res (1):  Merged 75 series devices.
+Class bg_res (1):  Merged 73 series devices.
 Subcircuit summary:
 Circuit 1: bg_res                          |Circuit 2: bg_res                          
 -------------------------------------------|-------------------------------------------
-ppolyf_u_1k_6p0 (82->4)                    |ppolyf_u_1k_6p0 (82->4)                    
-Number of devices: 4                       |Number of devices: 4                       
-Number of nets: 5                          |Number of nets: 5                          
+ppolyf_u_1k_6p0 (81->5)                    |ppolyf_u_1k_6p0 (81->5)                    
+Number of devices: 5                       |Number of devices: 5                       
+Number of nets: 7                          |Number of nets: 7                          
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
+Resolving symmetries by pin name.
 Netlists match uniquely.
 
 Subcircuit pins:
 Circuit 1: bg_res                          |Circuit 2: bg_res                          
 -------------------------------------------|-------------------------------------------
+vssr                                       |vssr                                       
+eb                                         |eb                                         
 ea                                         |ea                                         
 e2                                         |e2                                         
-eb                                         |eb                                         
-vssr                                       |vssr                                       
+vpc                                        |vpc                                        
+vpg                                        |vpg                                        
 sub                                        |sub                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
