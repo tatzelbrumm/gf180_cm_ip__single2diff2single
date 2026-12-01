@@ -26,7 +26,8 @@ Evidence marks:
   standard pad's clamp transistors as the output stage **[R6][R7]**. The 1.2 V domain appears only as logic levels
   of the harness **[R7]**; in the GF180 harness the digital levels are 3.3 V (`CLAUDE.md` section 4), so the level
   shifters get simpler.
-- About a third of the schematic work exists as a proof of concept from October 2026 (section 3). The input pad's
+- Part of the schematic work exists as a proof of concept from October 2026 (section 3): driver, bias trees,
+  bandgap and enable cells. The input pad's
   amplifier, the replica bias, the slot control, the top level and every layout are missing **[R5]**.
 - The pad layout constraint is now known and workable: the gutted placeholder pads leave about 70 x 138 um below
   Metal3 per pad, with the output transistors and the resistor-and-diode block kept (`docs/PAD_STRUCTURES.md`
@@ -80,8 +81,9 @@ All of it assumes 3.3 V devices on a 3.3 V supply; "3.3 V assumed; 5 V optional 
 On `pad_esd_exploration` and `custom_pads_exploration` of the same repository, and on `custom_padframe` of
 `tatzelbrumm/gf180mcu_ocd_chipalooza`:
 
-- the pad frame accepts custom pads of the standard form factor (75 x 350 um); the placeholders passed test build
-  number 3 of the harness **[V]** (`results/RUN3_RESULTS.md` on branch `chipalooza_artifacts_run3`, read in part);
+- the pad frame accepts custom pads of the standard form factor (75 x 350 um); test build number 3 of the harness
+  ran through to a final GDS with the placeholders, with several LVS steps not matching, as in the builds before
+  **[V]** (`results/RUN3_RESULTS.md` on branch `chipalooza_artifacts_run3`, read in part);
 - the placeholders gutted to their ESD devices, with 16 gate stubs and the protected node open, and the output
   transistor blocks as KLayout PCells (`scripts/pad_gut/`, `scripts/pcells/`) **[V]**;
 - the pin lists of the two custom pads, taken from the IHP pads: input `outp outn vcm vref iref en_3v3 en_3v3_b`,
@@ -95,10 +97,10 @@ On `pad_esd_exploration` and `custom_pads_exploration` of the same repository, a
 | Capacitors | no MIM; MOS capacitors, +-3 % over the swing for the Miller pair **[R7]** | MIM 1, 1.5 and 2 fF/um2 in the models **[V]** (`sm141064.ngspice`), "2 fF/um2 type B" on this shuttle **[U]** | Linear capacitors for everything in the slot. **Inside the pad MIM is not available [I]:** type B sits between the upper metals, and Metal3 to Metal5 over the whole pad are the supply rails. The pad's Miller and load capacitors stay MOS capacitors unless stage G1 finds otherwise |
 | Resistors | `rhigh`, about 1.4 kOhm/sq; the bandgap relied on its temperature coefficient **[R6]** | `ppolyf_u_1k`, also 2k and 3k variants in the models **[V]** | Unit cell and bandgap re-derived, not transliterated; the bandgap is already redone **[R5]** |
 | Wells | no isolation used | deep n-well available **[V]** (layer and rule decks; on this shuttle per `docs/GF180_PROCESS_OPTIONS.md` **[U]**) | Isolated NMOS for the slot's reference and bias, against substrate noise from the digital pads. Not in the pad: the pad library uses none, and it sits next to the ESD devices |
-| Digital levels | 1.2 V, fail-safe shifters to 3.3 V **[R6]** | 3.3 V | With D1 = 5 V: one fail-safe 3.3 V to 5 V enable shifter replaces seven shifters. With D1 = 3.3 V: none |
+| Digital levels | 1.2 V, fail-safe shifters to 3.3 V **[R6]** | 3.3 V | With D1 = 5 V: the seven shifters reduce to a fail-safe 3.3 V to 5 V shifter in the enable path **[I]**. With D1 = 3.3 V: none |
 | Trimming | none | 24 digital inputs per slot (`CLAUDE.md` section 5) | A few trim bits for the bandgap current remove the -19 / +36 % spread (decision D6) |
 | Input protection | primary only **[R7]** | the kept resistor-and-diode block gives about 110 Ohm and diodes to both rails behind the pad **[V]** | The input amplifier connects to the protected node; 6 V gates add margin |
-| Output transistors | plain clamp fingers, replica fingers inside the frame **[R7]** | silicide-blocked fingers (ballast about 6 Ohm per finger side), all drains on the pad, gates in 8 + 8 groups **[V]**; models `nfet_06v0_dss`, `pfet_06v0_dss` exist **[V]** | The class-AB replicas cannot be fingers of the block as it is. Either separate replica devices next to it, or a variant of the PCell with a replica finger. How well the `_dss` models describe analog operation is unknown **[U]** |
+| Output transistors | plain clamp fingers, replica fingers inside the frame **[R7]** | silicide-blocked fingers (ballast about 6 Ohm per finger side **[I]**), all drains on the pad, gates in 8 + 8 groups **[V]**; models `nfet_06v0_dss`, `pfet_06v0_dss` exist **[V]** | The class-AB replicas cannot be fingers of the block as it is. Either separate replica devices next to it, or a variant of the PCell with a replica finger. How well the `_dss` models describe analog operation is unknown **[U]** |
 | Slot area | 537 x 273 um **[R6]** | 1274 x 413 um (`CLAUDE.md` section 5) | No area pressure in the slot |
 | Layout checks | KLayout DRC and LVS, Magic LVS **[R6]** | KLayout DRC works; the KLayout LVS deck fails on the pad library's devices; Magic and netgen are what the harness uses (`docs/PAD_STRUCTURES.md` section 14) **[V]** | LVS of the pads by Magic and netgen; KLayout LVS for slot blocks without silicide-blocked devices |
 | Simulation models | | mismatch model ignores the multiplier `m`, bins end at W 100 um **[R5]**; no ESD models **[V]** | Conventions for all agents; ESD stays a rule-based argument |
@@ -157,7 +159,7 @@ already finished.
 | | Decision | My recommendation |
 | --- | --- | --- |
 | **D1** | Supply and devices of the pad circuits: 5 V ring with 6 V devices, or 3.3 V with 3.3 V devices | 5 V ring with 6 V devices; the slot's reference stays at 3.3 V and delivers currents |
-| **D2** | Specification: keep the IHP limits (gain 2 and 1/2 within 0.5 %, at least 1 MHz, INL 2 mV and 10 mV, loads) and re-derive the voltage ranges for the decided supply | yes; ranges proposed in G2, frozen at the review after G3 |
+| **D2** | Specification: keep the IHP limits (gain 2 within 0.5 % and 1/2 within 2 %, at least 1 MHz, INL 2 mV and 10 mV, loads) and re-derive the voltage ranges for the decided supply | yes; ranges proposed in G2, frozen at the review after G3 |
 | **D3** | The resistor-and-diode block in the pads: keep in place, move (two supply taps redrawn), or drop | keep in place and use it as the input's secondary protection |
 | **D4** | Delivery form: a separate delivery repository with top cell `slot_16`, as for slot 7, or renaming in this repository | separate delivery repository |
 | **D5** | Who pushes pad views and configuration to `tatzelbrumm/gf180mcu_ocd_chipalooza` | the owner, from a branch the agents prepare in this repository |
