@@ -20,7 +20,9 @@ checkable against them. Session `g1-pad-devices` of the gf180mcuD migration, 202
 | `verification/lvs/*.kl_python.txt` | results of that comparison (interim, before Magic/netgen ran; not acceptance) |
 | `layout/gf180_cm_io__asig_in.gds.gz`, `layout/gf180_cm_io__asig_out.gds.gz` | delivered pad layouts: the gutted pads with the stub labels moved to the pad's top cell and the cells left over from gutting removed; the output pad with the replica block (item 3) |
 | `scripts/make_pad_layouts.py` | builds those two files from `layout/klayout/custom_pads/*.gds.gz` (and the PCell `esd_outdrv`) |
-| `scripts/lvs_magic.sh`, `scripts/netgen_setup_pads.tcl` | Magic + netgen LVS of a pad (item 2); differences from `sak-lvs.sh` in the script head |
+| `scripts/lvs_magic.sh`, `scripts/netgen_setup_pads.tcl` | Magic + netgen LVS of a pad (item 2); differences from `sak-lvs.sh` in the script head; `NOTOPPORTS=0` runs the plain extraction of the harness |
+| `scripts/rail_groups.py` | which supply bands of a pad are one net (the rail straps of `make_pad_layouts.py` step 4 join them; `docs/ROOM_AND_LAYERS.md` section 7) |
+| `verification/lvs/<cell>.plain.magic.lvs/`, `verification/variants/cdm_right/<cell>.plain.magic.lvs/` | LVS with plain extraction (no `notopports`): one port per supply |
 | `verification/lvs/<cell>[.sch].magic.lvs/` | netgen reports (`*.lvs.out`), extracted netlists (`*.ext.spc`); `.sch` = against the xschem netlist of the sheet |
 | `netlist/schematic/<cell>_magic.spice` | xschem netlists of the sheets (template recipe `magic-lvs-netlist`) |
 | `verification/drc/<cell>.klayout.lyrdb`, `scripts/drc_summary.py` | KLayout DRC, PDK deck `gf180mcu.drc`, variant `gf180mcuD`, deep |

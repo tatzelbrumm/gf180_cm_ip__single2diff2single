@@ -149,3 +149,25 @@ both pads (`<cell>.magic.lvs/<cell>.lvs.out`); KLayout DRC, PDK deck: `PL.8` 1 a
 net before and after, the moved ones shifted back): identical for DVDD, DVSS, PAD, VSS, `ana` and all stubs
 (`<cell>.move_cdm.txt`). A first run without the base-cell Via2 left 30 Via2 uncovered (`V2.3b`); LVS had still
 matched because that DVSS tap is redundant. Free zone: `docs/variants/cdm_right/free_zone_<pad>.{md,png}`.
+
+## 7. Rail straps (2026-12-01, in the default layouts and the variant)
+
+The harness's pad-frame LVS found that inside the gutted pads the supply bands of one net were no longer joined
+(gutting removed the logic that joined them): DVDD in 4 groups (bands up to 229 | 262-285 | 294-301 | 334-341), DVSS in
+3 (up to 245 | 286-293, 302-309, 326-333 | 342-348.39), VDD in 2 (254-261 | 310-317); VSS was whole. A plain Magic
+extraction then gives `DVDD_uq0..2`, `DVSS_uq0..1`, `VDD_uq0` [V] (`scripts/rail_groups.py`; plain extraction of the old
+layout). `scripts/make_pad_layouts.py` step 4 adds three vertical Metal2 straps in the pad's top cell, each with Via2
+under the Metal3 bands of its own net only (and only where the band's Metal3 covers the via by 0.06 um; the DVDD bands
+have notches near x 72.5):
+
+| Net | Metal2 strap x | y | Via2 |
+| --- | --- | --- | --- |
+| VDD | 0.75 - 1.95 | 254.0 - 317.0 | 36, under 254-261 and 310-317 |
+| DVDD | 72.1 - 72.9 | 210.1 - 341.0 | 70, under 206-229, 262-285, 294-301, 334-341 |
+| DVSS | 73.3 - 74.1 | 230.0 - 348.39 | 55, under 230-245, 286-293, 302-309, 326-333, 342-348.39 |
+
+They lie outside the device zone and outside the free Metal2 lanes of sections 2 and 6, except that Metal2 at the
+right edge is now taken from x 71.8 (default layouts: the Metal2 lane x 52.5-74.25 of section 2 ends at 71.8). [V]:
+every supply one net (`rail_groups.py`: RAILS_JOINED, all four layouts); Magic/netgen LVS match with and without
+`extract unique notopports`, one port per supply; KLayout DRC `PL.8` + `DCF.1a` only; `gut_pad.py` contact check
+identical before and after (default layouts) and for the moved variant.

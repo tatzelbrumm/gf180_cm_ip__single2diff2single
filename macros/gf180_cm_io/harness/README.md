@@ -21,13 +21,16 @@ placeholders, these views are not for tapeout as they are. They are regenerated 
 (`python3 -I scripts/make_harness_views.py harness/gf180_cm_io <scratch dir>` from `macros/gf180_cm_io`, needs Magic
 8.3.706 and the PDK).
 
+Regenerated after the rail straps (`docs/ROOM_AND_LAYERS.md` section 7), with the rectangle-label fix of h-harness
+(`aeab8ef`) in `scripts/make_harness_views.py`.
+
 ## Checks (2026-12-01)
 
 | Check | Result |
 | --- | --- |
 | Magic writes the GDS from the `.mag` views, from another working directory (`addpath .../mag`, `load`, `gds write`), flat XOR against `gds/<cell>.gds`, all layers and texts (`scripts/xor_gds.py`) | identical, both pads; all five own cells copied verbatim from `GDS_FILE` |
 | the same with a `.gds.gz` in `GDS_FILE`, or without `GDS_FILE` | **not** identical: Magic then writes the cells from the `.mag` geometry and loses `ESD_MK` (24/5) and some Metal2 pin geometry. Hence the uncompressed GDS |
-| Magic + netgen LVS of `gds/<cell>.gds` against `spice/gf180_cm_io.spice` (`scripts/lvs_magic.sh`) | match, both pads (`verification/lvs/harness_<cell>.magic.lvs/`) |
+| Magic + netgen LVS of `gds/<cell>.gds` against `spice/gf180_cm_io.spice` (`scripts/lvs_magic.sh`, since the rail straps with `NOTOPPORTS=0`, the harness's plain extraction) | match, both pads, one port each for DVDD DVSS VDD VSS (`verification/lvs/harness_<cell>.magic.lvs/`) |
 | KLayout DRC, PDK deck, gf180mcuD, deep | `PL.8` 1, `DCF.1a` 1 (die coverage), both pads (`verification/drc/harness_<cell>.klayout.lyrdb`) |
 | fork's `custom_pads/tools/pad_edge_check.py --pins` | `EDGE_SUMMARY ok` for both; the Metal2 VSS rail warnings are those its README attributes to the PDK pads |
 | fork's `custom_pads/tools/pad_abutment_check_custom.tcl` with `CUSTOM_PAD_DIRS=.../mag` | `CUSTOM_OK` for both pads (75 x 350 um, ports `DVDD DVSS VDD VSS pad` and the core pins with their directions); `custom_bad 3` are the three sub-cell views (base cells, replica block), which the script also takes for pads. Either the script skips `.mag` files without a Verilog module, or the sub-cells move to a second directory on the search path |
