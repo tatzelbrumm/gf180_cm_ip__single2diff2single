@@ -46,7 +46,7 @@ def default_order(n):
 
 
 def unit_array(n_units=6, w_pair=20.0, l_pair=1.0, nf_pair=2, w_tail=20.0, l_tail=4.0, nf_tail=4, w_dum=1.0,
-               r_gap=44.0, sub_ring=True, order=None, names=None, cell_name=None):
+               r_gap=46.5, sub_ring=True, order=None, names=None, cell_name=None):
     order = order or default_order(n_units)
     names = names or [f"u{i}" for i in range(n_units)]
     assert nf_pair == 2, "tub device: 2 fingers (S D S) supported"
@@ -244,6 +244,195 @@ def unit_array(n_units=6, w_pair=20.0, l_pair=1.0, nf_pair=2, w_tail=20.0, l_tai
     return ly, top, info, port_names
 
 
+def stack_order(n):
+    """Columns of unit_stack: [(unit, device) of the upper half, (unit, device) of the lower half] per column.
+    Pair i = units (2i, 2i+1) on the mirror columns (h-1-i, h+i), pair 0 innermost; unit 2i has a and b in the upper
+    half, unit 2i+1 in the lower half with a and b swapped (cross-coupled quad, centroid at the array centre)."""
+    assert n % 2 == 0
+    h = n // 2
+    cols = [None] * n
+    for i in range(h):
+        c1, c2 = h - 1 - i, h + i
+        u, v = 2 * i, 2 * i + 1
+        cols[c1] = [(u, "a"), (v, "b")]
+        cols[c2] = [(u, "b"), (v, "a")]
+    return cols
+
+
+def _tub(ly, name, w_pair, l_pair, nf_pair):
+    """One input tub (pfet, own n-well, n+ ring = source), column centre at x = 0, COMP bottom at y = 0; Metal2
+    lines from the gate strap, the drain and the source (over the ring's right side) up to y_pin = well top + 0.6.
+    Returns the cell and the x of the g, d, s lines and the y of the source via."""
+    c = ly.create_cell(name)
+    g = Geo(ly, c)
+    wf = w_pair / nf_pair
+    lx = 2 * R["sd_end"] + nf_pair * l_pair + (nf_pair - 1) * R["sd_mid"]
+    rg, rw = R["ring_gap"], R["ring_w"]
+    x0 = snap(-lx / 2)
+    f = fingers(g, x0, 0.0, wf, l_pair, nf_pair, "p", "v", implant=False)
+    ga, gb = f["gates"][0][0], f["gates"][-1][1]
+    ys1, ys2 = wf + 0.30, wf + 0.70
+    for (a, b) in f["gates"]:
+        g.box("poly", a, wf, b, ys2)
+    g.box("poly", ga, ys1, gb, ys2)
+    xs_c = positions(ga, gb, R["co"], R["co_pitch"], R["co_enc"])
+    for xx in xs_c:
+        g.box("contact", xx, ys1 + 0.09, xx + R["co"], ys1 + 0.09 + R["co"])
+    g.box("m1", xs_c[0] - 0.06, ys1, xs_c[-1] + R["co"] + 0.06, ys2)
+    rin = (x0 - rg, -R["endcap"] - R["poly_comp"], x0 + lx + rg, wf + 0.70 + R["poly_comp"])
+    g.box("m1", rin[0], 0.0, f["sd_c"][0] + 0.19, wf)
+    g.box("m1", f["sd_c"][-1] - 0.19, 0.0, rin[2], wf)
+    g.box("pplus", rin[0] + 0.20, rin[1] + 0.20, rin[2] - 0.20, rin[3] - 0.20)
+    tap_ring(g, *rin, "p")
+    y_pin = snap(rin[3] + rw + R["nw_enc_n"] + 0.60)
+    xd = f["sd_c"][1]
+    yv = wf - 0.19
+    g.via_at(xd, yv, m1=False, m2=False)
+    g.box("m2", xd - 0.19, yv - 0.19, xd + 0.19, y_pin)
+    xg = snap((f["gates"][0][0] + f["gates"][0][1]) / 2)
+    yg = (ys1 + ys2) / 2
+    g.via_at(xg, yg, m1=False, m2=False)
+    g.box("m2", xg - 0.19, yg - 0.19, xg + 0.19, y_pin)
+    xs = snap(rin[2] + rw / 2)
+    ysv = rin[1] - rw / 2
+    g.via_at(xs, ysv, m1=False, m2=False)
+    g.box("m2", xs - 0.19, ysv - 0.19, xs + 0.19, y_pin)
+    ne = R["nw_enc_n"]
+    well = (rin[0] - rw - ne, rin[1] - rw - ne, rin[2] + rw + ne, rin[3] + rw + ne)
+    return c, dict(xg=xg, xd=xd, xs=xs, ysv=ysv, well=well, lx=lx)
+
+
+def unit_stack(n_units=4, w_pair=20.0, l_pair=1.0, nf_pair=2, w_tail=20.0, l_tail=4.0, nf_tail=4, w_dum=1.0,
+               order=None, names=None, cell_name=None):
+    """Compact variant of unit_array (no resistor channel inside): per column an upper tub, a tail stack of
+    2 x nf_tail horizontal fingers in one n-well for the whole row (lower tail = fingers 1..nf_tail, upper tail = the
+    rest, sharing the middle source strip), and a mirrored lower tub. Every tub's gate, drain and source pins are
+    on its outer edge (upper tubs: top edge; lower tubs: bottom edge); vdd and vbp lines at both row ends reach both
+    edges. A unit's a and b devices are in the same half on mirror columns (stack_order), so its sa and sb pins are
+    on the same edge, as the one-sided resistor arrays of l1-passives need them.
+    """
+    order = order or stack_order(n_units)
+    names = names or [f"u{i}" for i in range(n_units)]
+    cell_name = cell_name or f"pmos_unit_stack{n_units}"
+    ly = new_layout()
+    top = ly.create_cell(cell_name)
+    g = Geo(ly, top)
+    wf_t = w_tail / nf_tail
+    nf = 2 * nf_tail
+    lx = 2 * R["sd_end"] + nf_pair * l_pair + (nf_pair - 1) * R["sd_mid"]
+    rg, rw, ne = R["ring_gap"], R["ring_w"], R["nw_enc_n"]
+    tub_well_w = lx + 2 * (rg + rw + ne)
+    pitch = snap(tub_well_w + R["nw_sp"])
+    x_s = snap(lx / 2 + rg + rw / 2)
+    m = snap((pitch - 0.38 - wf_t) / 2)
+    if m < 0.60:
+        raise ValueError(f"tail finger {wf_t} um too wide for column pitch {pitch} um")
+    # tail stack: y = 0 at the bottom of its n-well
+    lu = 2 * R["sd_end"] + nf * l_tail + (nf - 1) * R["sd_mid"]
+    ry1 = ne + rw
+    cy = ry1 + rg
+    ry2 = cy + lu + rg
+    well_top = ry2 + rw + ne
+    xc = [pitch * k + pitch / 2 for k in range(n_units)]
+    tail_x = [snap(c + x_s - pitch + 0.19 + m) for c in xc]
+    gap_t = snap(pitch - wf_t)
+    xdl = snap(tail_x[0] - gap_t - w_dum)
+    xdr = snap(tail_x[-1] + wf_t + gap_t)
+    xdr2 = snap(xdr + w_dum)
+    bar1, bar2 = snap(xdl - 0.59), snap(xdr2 + 0.59)
+    rx1, rx2 = snap(bar1 - 0.40), snap(bar2 + 0.40)
+    tails = [fingers(g, tail_x[k], cy, wf_t, l_tail, nf, "p", "h", implant=False) for k in range(n_units)]
+    dl = fingers(g, xdl, cy, w_dum, l_tail, nf, "p", "h", implant=False)
+    dr = fingers(g, xdr, cy, w_dum, l_tail, nf, "p", "h", implant=False)
+    t0 = tails[0]
+    for (ga, gb) in t0["gates"]:
+        g.box("poly", bar1, ga, bar2, gb)
+        for (h1, h2) in ((xdl - 0.61, xdl - 0.21), (xdr2 + 0.21, xdr2 + 0.61)):
+            g.box("m1", h1, ga + 0.22, h2, gb - 0.22)
+            cx = snap((h1 + h2) / 2 - R["co"] / 2)
+            for yy in positions(ga + 0.22, gb - 0.22, R["co"], R["co_pitch"], 0.06):
+                g.box("contact", cx, yy, cx + R["co"], yy + R["co"])
+            g.vias(h1, ga + 0.22, h2, gb - 0.22, enc=0.07, enc_y=0.06, max_x=1, max_y=None)
+    for i, (c, kind) in enumerate(zip(t0["sd_c"], t0["kind"])):
+        if kind == "s":
+            g.box("m1", rx1, c - 0.19, rx2, c + 0.19)
+            if i == 0:
+                g.box("m1", rx1, ry1, rx2, c)
+            if i == nf:
+                g.box("m1", rx1, c, rx2, ry2)
+    g.box("pplus", rx1 + 0.20, ry1 + 0.20, rx2 - 0.20, ry2 - 0.20)
+    tap_ring(g, rx1, ry1, rx2, ry2, "p")
+    vbp_x = (snap(xdl - 0.41), snap(xdr2 + 0.41))
+    vdd_x = (snap(rx1 - rw / 2), snap(rx2 + rw / 2))
+    for x in vdd_x:
+        g.vias(x - 0.18, ry1, x + 0.18, ry2, enc=0.05, enc_y=0.0, max_x=1, max_y=None)
+    for d, x1 in ((dl, xdl), (dr, xdr)):
+        xm = snap(x1 + w_dum / 2)
+        for i, (c, kind) in enumerate(zip(d["sd_c"], d["kind"])):
+            if kind == "d":
+                cs = d["sd_c"][i + 1]
+                g.via_at(xm, c, m1=False, m2=False)
+                g.via_at(xm, cs, m1=False, m2=False)
+                g.box("m2", xm - 0.19, min(c, cs) - 0.19, xm + 0.19, max(c, cs) + 0.19)
+    # tubs: upper (normal) and lower (mirrored), Metal2 lines to the outer edges
+    tub_cell, tb = _tub(ly, cell_name + "_tub", w_pair, l_pair, nf_pair)
+    y0_up = snap(well_top + R["nw_sp"] - tb["well"][1])          # COMP bottom of the upper tubs
+    y_edge_up = snap(y0_up + tb["well"][3] + 0.60)
+    y0_dn = snap(-R["nw_sp"] + tb["well"][1])                     # mirrored: COMP bottom maps to y0_dn
+    y_edge_dn = snap(y0_dn - tb["well"][3] - 0.60)
+    pins, devs = [], []
+
+    def pin(lay, name, x, y):
+        g.label(lay + "_label", name, x, y)
+        pins.append(dict(name=name, layer=lay, x=round(x, 3), y=round(y, 3)))
+
+    half_lo = list(range(1, nf_tail * 2, 2))                    # D strip indices of the stack
+    d_lo = [i for i in half_lo if i < nf_tail]                   # lower tail
+    d_hi = [i for i in half_lo if i > nf_tail]                   # upper tail
+    for k in range(n_units):
+        top.insert(kdb.DCellInstArray(tub_cell.cell_index(), kdb.DTrans(xc[k], y0_up)))
+        top.insert(kdb.DCellInstArray(tub_cell.cell_index(), kdb.DTrans(kdb.DTrans.M0, xc[k], y0_dn)))
+        xs = snap(xc[k] + x_s)
+        tl = tails[k]
+        sd = tl["sd_c"]
+        for idxs, sgn in ((d_hi, 1), (d_lo, -1)):
+            for i in idxs:
+                c = sd[i]
+                g.box("m1", tail_x[k] + wf_t - 0.1, c - 0.19, xs + 0.19, c + 0.19)
+                g.via_at(xs, c, m1=False, m2=False)
+        # s lines in the tail gap: upper from the highest upper-tail drain to the upper tub's source via, lower alike
+        ys_up = y0_up + tb["ysv"]
+        ys_dn = y0_dn - tb["ysv"]
+        g.box("m2", xs - 0.19, sd[d_hi[0]] - 0.19, xs + 0.19, ys_up + 0.19)
+        g.box("m2", xs - 0.19, ys_dn - 0.19, xs + 0.19, sd[d_lo[-1]] + 0.19)
+        (uu, du), (ul, dl_) = order[k]
+        for (u, dev), yy, sgn in (((uu, du), y_edge_up, 1), ((ul, dl_), y_edge_dn, -1)):
+            nm = names[u]
+            gn, dn, sn = (f"{nm}_gp", f"{nm}_y", f"{nm}_sa") if dev == "a" else (f"{nm}_gn", f"{nm}_x", f"{nm}_sb")
+            pin("m2", gn, xc[k] + tb["xg"], yy - sgn * 0.2)
+            pin("m2", dn, xc[k] + tb["xd"], yy - sgn * 0.2)
+            pin("m2", sn, xs, yy - sgn * 0.2)
+            devs.append((f"M{dev}_{nm}", dn, gn, sn, sn, w_pair, l_pair, nf_pair))
+            devs.append((f"T{dev}_{nm}", sn, "vbp", "vdd", "vdd", w_tail, l_tail, nf_tail))
+    for x in vbp_x + vdd_x:
+        g.box("m2", x - 0.19, y_edge_dn, x + 0.19, y_edge_up)
+    pin("m2", "vdd", vdd_x[0], y_edge_up - 0.2)
+    pin("m2", "vbp", vbp_x[0], y_edge_up - 0.2)
+    for i in range(2):
+        devs.append((f"TD{i}", "vdd", "vbp", "vdd", "vdd", w_dum * nf, l_tail, nf))
+    bb0 = top.dbbox()
+    g.box("dualgate", bb0.left - 0.5, y_edge_dn, bb0.right + 0.5, y_edge_up)
+    ports = list(dict.fromkeys(p["name"] for p in pins))
+    bb = top.dbbox()
+    info = dict(cell=cell_name, kind="unit_stack", n_units=n_units, order=order, names=names,
+                params=dict(w_pair=w_pair, l_pair=l_pair, nf_pair=nf_pair, w_tail=w_tail, l_tail=l_tail,
+                            nf_tail=nf_tail, w_dum=w_dum),
+                pitch=pitch, bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
+                size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
+                detail=[round(bb.left, 3), round(well_top - 3.0, 3), round(xc[0] + 2.0 * pitch, 3), round(bb.top, 3)])
+    return ly, top, info, ports
+
+
 def write_netlists(info, ports, path_base):
     cell = info["cell"]
     with open(path_base + ".cdl", "w") as f:       # KLayout LVS reference: M elements, W total, nf
@@ -269,7 +458,7 @@ def main(argv=None):
     ap.add_argument("--w_tail", type=float, default=20.0)
     ap.add_argument("--l_tail", type=float, default=4.0)
     ap.add_argument("--nf_tail", type=int, default=4)
-    ap.add_argument("--r_gap", type=float, default=44.0)
+    ap.add_argument("--r_gap", type=float, default=46.5)
     ap.add_argument("--no_sub_ring", action="store_true")
     ap.add_argument("--cell", default=None)
     ap.add_argument("--outdir", default=".")

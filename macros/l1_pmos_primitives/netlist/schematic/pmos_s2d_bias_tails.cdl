@@ -1,0 +1,8 @@
+* pmos_s2d_bias_tails: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt pmos_s2d_bias_tails vbn vbnc vbp vdd
+MBP_0 vbp vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MPBN_1 vbn vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MPBNC_2 vbnc vbp vdd vdd pfet_06v0 W=8u L=4u nf=4
+MTD0 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+MTD1 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+.ends

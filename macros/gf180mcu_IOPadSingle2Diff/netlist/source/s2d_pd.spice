@@ -1,0 +1,59 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* Power down for the gf180mcuD input pad. Port of IHP s2d_pd.spice (s2d_mpdda_pd) and bias_tree_noab_pd.
+* en_3v3 / en_3v3_b are 3.3 V logic from the slot; the pad runs on the ring (DVDD up to 5.5 V). Every switch here
+* is chosen so that it works with 3.3 V gate levels on a 3.0 to 5.5 V ring without a level shifter:
+*   - NMOS switches referenced to vss (gates en_3v3 / en_3v3_b, 0 / 3.3 V): always defined;
+*   - the two PMOS output-tie switches have their gate on en_3v3 and switch nodes at vcm +- 0.5 V, below 3.3 V,
+*     so en_3v3 = 3.3 V turns them off on any ring voltage.
+* No PMOS switch pulls a node to DVDD (it would need a DVDD-level gate). The IHP tree's pass gate XTGP and the
+* PMOS pull-ups are dropped: with iref cut and ni pulled to vss, every mirror output is off, and the PMOS diodes
+* vbp / vbpc drift to vdd by themselves (as in the IHP design).
+* Slot supplies off (en_3v3 = en_3v3_b = vcm = vref = iref = 0, ring up): XTGN is off, ni has no current and the
+* diode NI holds it at vss; the bias is off. That is the power-down case the task asks for.
+* Switches L = 1 um (not minimum length: the 6 V devices break down at 6 V at minimum L). These are single 6 V transistors in the analog cells (as in the IHP pad), not glue-library cells.
+
+* --- s2d_mpdda + output ties to vcm, on while disabled
+.subckt s2d_mpdda_pd vdd vss vin vref vcm voutp voutn vfbp vfbn vbp vbn vbpc vbnc en_3v3 en_3v3_b
+Xs vdd vss vin vref vcm voutp voutn vfbp vfbn vbp vbn vbpc vbnc s2d_mpdda
+XTPN voutp en_3v3_b vcm vss nfet_06v0 W=1u L=1u nf=1
+XTPP voutp en_3v3 vcm vdd pfet_06v0 W=1u L=1u nf=1
+XTNN voutn en_3v3_b vcm vss nfet_06v0 W=1u L=1u nf=1
+XTNP voutn en_3v3 vcm vdd pfet_06v0 W=1u L=1u nf=1
+.ends s2d_mpdda_pd
+
+* --- bias tree (IHP bias_tree_noab_pd), iref sourced into the pad (5 uA) -> NMOS diode NI
+*     NI mirrors into the PMOS diodes BP (vbp, 5 uA) and BPC (vbpc, 2 uA); BP mirrors into the NMOS diodes
+*     BN (vbn, 5 uA) and BNC (vbnc, 2 uA). BP = unit tail, BN = 1/6 of a fold sink.
+.subckt s2d_bias_tree vdd vss iref vbp vbn vbpc vbnc en_3v3 en_3v3_b
+XTGN iref en_3v3 ni vss nfet_06v0 W=2u L=1u nf=1
+XTDN ni en_3v3_b vss vss nfet_06v0 W=1u L=1u nf=1
+XNI ni ni vss vss nfet_06v0 W=6u L=6u nf=1
+XNBP vbp ni vss vss nfet_06v0 W=6u L=6u nf=1
+XNBPC vbpc ni vss vss nfet_06v0 W=2.4u L=6u nf=1
+XPBN vbn vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
+XPBNC vbnc vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
+Xd vdd vss vbp vbn vbpc vbnc s2d_bias_diodes
+.ends s2d_bias_tree
+
+.subckt s2d_bias_diodes vdd vss vbp vbn vbpc vbnc
+XBP vbp vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
+XBN vbn vbn vss vss nfet_06v0 W=6u L=6u nf=1
+XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=15u nf=1
+XBPC vbpc vbpc vdd vdd pfet_06v0 W=2u L=6u nf=1
+.ends s2d_bias_diodes
+
+* --- s2d_en: fail-safe enable (g2-slot docs/migration/g2-slot/INTERFACE.md on claude/g2-slot: the pad must switch off on
+*     en_3v3 low alone; en_3v3_b is also about 0 V when the slot is unpowered). The complement en_b is made here, on the
+*     ring, by a ratioed inverter: NMOS IN (gate en_3v3, 3.3 V logic) against a long PMOS load IP (gate on vss, always on).
+*     Enabled: IN pulls en_b to vss, static current through IP (about 1 to 5 uA from the ring). Disabled: IN off, no
+*     static current, en_b = vdd (ring). Keeper KP: a weak pull-down on en_3v3, gate en_b, on only while disabled, so it
+*     holds en_3v3 at vss when the slot's driver is unpowered and costs nothing while enabled. The slot's driver
+*     overrides it (KP about 5 to 20 uA at most).
+.subckt s2d_en vdd vss en_3v3 en_b
+XIN en_b en_3v3 vss vss nfet_06v0 W=2u L=1u nf=1
+XIP en_b vss vdd vdd pfet_06v0 W=1u L=50u nf=1
+* KP as drawn (l1-nmos-arrays nen_s2d_pad, claude/l1-nmos-arrays 145751a): two W 1u L 25u in series, one per row
+XKP1 en_3v3 en_b kpm vss nfet_06v0 W=1u L=25u nf=1
+XKP2 kpm en_b vss vss nfet_06v0 W=1u L=25u nf=1
+.ends s2d_en

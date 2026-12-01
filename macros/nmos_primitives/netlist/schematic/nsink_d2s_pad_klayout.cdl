@@ -1,6 +1,6 @@
 * reference netlist of nsink_d2s_pad for KLayout LVS (gf180prim)
 .SUBCKT nsink_d2s_pad x y vbn vss
-M0 vss vbn vss vss nfet_06v0 W=18u L=6u
+M0 vss vbn vss vss nfet_06v0 W=36u L=6u
 M1 vss vbn x vss nfet_06v0 W=36u L=6u
 M2 vss vbn y vss nfet_06v0 W=36u L=6u
 .ENDS nsink_d2s_pad

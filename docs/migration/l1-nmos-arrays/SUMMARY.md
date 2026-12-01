@@ -18,6 +18,8 @@ again at 160eb85). Running log: branch `sudel_buecher`, `sudelbuecher/logs/migra
    - `nsink_d2s_pad`: nf 8 instead of 6.
    - `ncasc_d2s_pad`: nf 4 instead of 2.
    - NBPC of the tree: its own strip of 2 x 1.2 um, outside the common centroid.
+   - KP of the input pad's enable: two fingers of 1 / 25 um in series instead of one of 1 / 50 um, so that the
+     cell fits the input pad's 37 um strip.
 
    Details are in `PRIMITIVES.md`, "Sizes and where they come from". The schematic sessions should back-annotate.
 3. **Tools.** Until 17:10 UTC the container could not run the PDK decks, because its setup had lost its apt step.
@@ -33,12 +35,28 @@ Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_pri
 
 | Primitive | W x H (um) | PDK KLayout DRC | PDK KLayout LVS | Magic DRC | Magic + netgen | Doc + picture |
 | --- | --- | --- | --- | --- | --- | --- |
-| `nmirror_tree_slot` | 137.74 x 9.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nmirror_tree_pad` | 86.50 x 15.68 | 0 | match | 0 | match | yes |
-| `oa_npair_slot` | 93.38 x 12.43 | 0 | match | 0 | match | yes |
-| `oa_triode_slot` | 113.62 x 7.53 | 0 | match | 0 | match | yes |
-| `nsink_d2s_pad` | 72.58 x 18.98 | 0 | match | 0 | match | yes |
-| `ncasc_d2s_pad` | 41.48 x 15.83 | 0 | match | 0 | match | yes |
+| `nmirror_tree_slot` | 164.92 x 11.63 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_tree_pad` | 60.88 x 24.68 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `oa_npair_slot` | 93.38 x 12.43 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `oa_triode_slot` | 113.62 x 7.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsink_d2s_pad` | 59.38 x 27.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `ncasc_d2s_pad` | 42.92 x 16.73 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_rb_slot` | 79.78 x 8.63 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_bd_slot` | 71.02 x 8.03 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nfold_rb_slot` | 36.94 x 17.43 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `oa_nsmall_slot` | 14.58 x 19.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsw_rb_slot` | 11.16 x 10.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsink_s2d_pad` | 63.10 x 39.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsink_s2d_narrow` | 42.58 x 65.18 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsink_s2d_el` | 34.78 x 93.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `ncasc_s2d_pad` | 23.24 x 22.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_tree_s2d_pad` | 32.20 x 26.63 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsw_s2d_pad` | 29.18 x 13.93 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nen_s2d_pad` | 32.18 x 16.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nab_d2s_pad` | 25.46 x 23.18 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmisc_d2s_pad` | 60.30 x 26.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `bg_npair_slot` | 71.50 x 14.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `bg_nsmall_slot` | 12.26 x 18.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 
 All of these are verified: they are read from the logs (`DRC RESULT: SUCCESS (0 violations)`,
 `Congratulations! Netlists match.`, `COUNT: 0`, `Circuits match uniquely`), not from exit codes. The LVS deck
@@ -56,18 +74,21 @@ schematic sessions. What the layout contributes:
 
 ## Open problems
 
-- **Width in the pads.** `nmirror_tree_pad` is 86.5 um wide, above the about 70 um of a pad, because L = 6 um
-  makes the fingers 6.6 um apart. Options: a third row, or the tree in the slot instead of in each pad.
-  `nsink_d2s_pad` is 72.6 um wide.
-- **Slot height.** All slot primitives are 7.5 to 12.4 um high, well inside the 33 um target. Their lengths:
-  `oa_npair_slot` 93 um, `oa_triode_slot` 114 um, `nmirror_tree_slot` 138 um.
+- **Pad zones** (`macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md`: D0 70 x 54.75, D1 70 x 35, D2 / D3 17.75 x 47.25 um).
+  Every output-pad primitive is narrower than 70 um. For the input pad, `nsink_s2d_pad` (63.1 x 39.5 um) fits D0,
+  and `nsink_s2d_el` (34.78 x 93.5 um, nine rows of two fingers) fits the 35 um side strip EL of the wide input
+  pad (request of `l2-input-pad`).
+  The narrow form `nsink_s2d_narrow` (42.6 x 64.3 um) is still wider than the 37 um strip of the moved-block
+  variant: 17 fingers of 6 / 6 um with end dummies do not fit there at L 6 um. Opening the west and east ring
+  sides brings it to 40.1 um.
+- **Replica bias at `g2-slot` `DEVICES.md` v3** (c3268af): `nmirror_rb_slot` (NI, NBP, SF) and `nfold_rb_slot`
+  (F, BNC) are redrawn; the switches and SKS are at L 1 um. The OTA mirror `nmirror_bd_slot` is unchanged.
+- **Slot height.** All slot primitives are 7.5 to 19.3 um high, inside the 33 um target. The two longest are
+  `nmirror_rb_slot` (139 um) and `nmirror_tree_slot` (138 um).
 - **Not yet drawn:**
-  - the OA core's small NMOS: MC10, MS2, MS3, SKS;
-  - the replica tree row (NI, NBP, SH1, SH2, SY, SF; provisional in `g2-slot`);
-  - the fold replicas CY and F;
-  - the input pad's devices (from `claude/g2-input-pad`);
-  - the NMOS switches (TGN, TDN, SPD);
-  - the tree diodes BN, BNC and the DC stack.
+  - SB of the output pad: its bulk is `vsso`, so it belongs with the pad's output block, not in a `vss` ring;
+- **Input pad sinks.** In `nsink_s2d_pad` all five devices have odd finger counts, so no symmetric pattern centres
+  them. A grid search does (`cc_grid`). The centroid offsets of SX and SY are listed in `PRIMITIVES.md`.
 - **Antenna and density** rule decks are excluded, as in `FLOW.md`.
 
 ## Rerun

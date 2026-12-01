@@ -1,0 +1,42 @@
+v {xschem version=3.4.8RC file_version=1.2}
+G {}
+K {type=primitive
+format="@name @pinlist @symname"
+template="name=X1"
+}
+V {}
+S {}
+E {}
+B 4 -200 -20 200 160 {}
+T {bias_dist_pd} -60 -45 0 0 0.35 0.35 {}
+T {@name} -60 165 0 0 0.3 0.3 {}
+B 5 -202.5 -2.5 -197.5 2.5 {name=vdd dir=inout}
+T {vdd} -190 -7 0 0 0.2 0.2 {}
+B 5 -202.5 17.5 -197.5 22.5 {name=vss dir=inout}
+T {vss} -190 13 0 0 0.2 0.2 {}
+B 5 -202.5 37.5 -197.5 42.5 {name=vpg_oa dir=inout}
+T {vpg_oa} -190 33 0 0 0.2 0.2 {}
+B 5 -202.5 57.5 -197.5 62.5 {name=vpc_oa dir=inout}
+T {vpc_oa} -190 53 0 0 0.2 0.2 {}
+B 5 -202.5 77.5 -197.5 82.5 {name=vpg_bg dir=inout}
+T {vpg_bg} -190 73 0 0 0.2 0.2 {}
+B 5 -202.5 97.5 -197.5 102.5 {name=vpc_bg dir=inout}
+T {vpc_bg} -190 93 0 0 0.2 0.2 {}
+B 5 -202.5 117.5 -197.5 122.5 {name=iout0 dir=inout}
+T {iout0} -190 113 0 0 0.2 0.2 {}
+B 5 -202.5 137.5 -197.5 142.5 {name=iout1 dir=inout}
+T {iout1} -190 133 0 0 0.2 0.2 {}
+B 5 197.5 -2.5 202.5 2.5 {name=iout2 dir=inout}
+T {iout2} 190 -7 0 1 0.2 0.2 {}
+B 5 197.5 17.5 202.5 22.5 {name=ivcm dir=inout}
+T {ivcm} 190 13 0 1 0.2 0.2 {}
+B 5 197.5 37.5 202.5 42.5 {name=en0_b dir=inout}
+T {en0_b} 190 33 0 1 0.2 0.2 {}
+B 5 197.5 57.5 202.5 62.5 {name=en1_b dir=inout}
+T {en1_b} 190 53 0 1 0.2 0.2 {}
+B 5 197.5 77.5 202.5 82.5 {name=en2_b dir=inout}
+T {en2_b} 190 73 0 1 0.2 0.2 {}
+B 5 197.5 97.5 202.5 102.5 {name=selbg dir=inout}
+T {selbg} 190 93 0 1 0.2 0.2 {}
+B 5 197.5 117.5 202.5 122.5 {name=selbg_b dir=inout}
+T {selbg_b} 190 113 0 1 0.2 0.2 {}

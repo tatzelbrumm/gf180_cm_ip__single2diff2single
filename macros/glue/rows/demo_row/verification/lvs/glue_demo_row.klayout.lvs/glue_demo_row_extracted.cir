@@ -1,0 +1,24 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:33
+
+.SUBCKT glue_demo_row en en_b inv_a inv_x ls_in_n ls_in_p ls_out sig_in sig_out
++ vdd vss
+M$1 vdd \$3 \$15 vdd pfet_05v0 L=0.5U W=4U AS=1.76P AD=1.04P PS=9.76U PD=5.04U
+M$2 ls_out \$15 vdd vdd pfet_05v0 L=0.5U W=8U AS=2.08P AD=2.8P PS=10.08U
++ PD=14.8U
+M$4 vdd \$3 \$9 vdd pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.52P PS=5.76U PD=3.04U
+M$5 \$3 \$9 vdd vdd pfet_05v0 L=0.5U W=2U AS=0.52P AD=0.88P PS=3.04U PD=5.76U
+M$11 inv_x inv_a vdd vdd pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
++ PD=4.88U
+M$12 sig_out en_b sig_in vdd pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U
++ PD=4.88U
+M$13 inv_x inv_a vss vss nfet_05v0 L=0.6U W=1U AS=0.44P AD=0.44P PS=2.88U
++ PD=2.88U
+M$14 ls_out \$15 vss vss nfet_05v0 L=0.6U W=4U AS=1.4P AD=1.4P PS=8.8U PD=8.8U
+M$16 \$15 \$3 vss vss nfet_05v0 L=0.6U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$20 sig_out en sig_in vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U
++ PD=4.88U
+M$21 \$9 ls_in_p vss vss nfet_05v0 L=0.6U W=8U AS=2.8P AD=2.08P PS=13.4U
++ PD=9.04U
+M$23 \$3 ls_in_n vss vss nfet_05v0 L=0.6U W=8U AS=2.08P AD=2.8P PS=9.04U
++ PD=13.4U
+.ENDS glue_demo_row

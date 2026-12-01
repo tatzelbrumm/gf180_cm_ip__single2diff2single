@@ -1,0 +1,7 @@
+* reference netlist of oa_nsmall_slot for KLayout LVS (gf180prim)
+.SUBCKT oa_nsmall_slot d10 vpc ks vbr en_b vss
+M0 d10 vbr vpc vss nfet_06v0 W=10u L=1u
+M1 ks en_b vss vss nfet_06v0 W=1u L=1u
+M2 ks vbr vss vss nfet_06v0 W=10u L=1u
+M3 vpc ks vss vss nfet_06v0 W=0.5u L=2u
+.ENDS oa_nsmall_slot

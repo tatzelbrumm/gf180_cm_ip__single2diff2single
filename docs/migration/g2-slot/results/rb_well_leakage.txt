@@ -1,0 +1,6 @@
+vcm shift from the n-well junctions of the replica's averaging wells (diode_nw2ps_06v0 area 120 um2, pj 44 um on m and on gh), OA-fed, rb_sweep deck:
+ss 125 C 3.0 V: 1.2071 -> 1.1866 V (-20.5 mV)
+ff 125 C 3.0 V: -0.1 mV
+typical 125 C 3.3 V: -0.1 mV
+ff 125 C 5.5 V: -0.0 mV
+(inline script in scripts/g2slot, 2026-12-01 18:30 UTC; deck: rb_sweep.deck with two D elements added)

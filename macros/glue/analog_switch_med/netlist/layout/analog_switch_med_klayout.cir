@@ -1,0 +1,48 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:30
+
+.SUBCKT analog_switch_med avdd avss dvdd dvss enable in out
+M$1 \$11 \$10 dvdd dvdd pfet_03v3 L=1.03U W=1.08U AS=0.4752P AD=0.5292P
++ PS=3.04U PD=3.14U
+M$2 \$9 \$13 dvdd dvdd pfet_03v3 L=0.28U W=5.52U AS=1.794P AD=1.6836P PS=9.5U
++ PD=9.34U
+M$6 \$13 enable dvdd dvdd pfet_03v3 L=0.28U W=5.52U AS=1.794P AD=1.6836P
++ PS=9.5U PD=9.34U
+M$10 \$21 \$20 dvdd dvdd pfet_03v3 L=1.03U W=1.08U AS=0.4752P AD=0.5292P
++ PS=3.04U PD=3.14U
+M$11 in \$6 out avdd pfet_05v0 L=0.5U W=468U AS=128.16P AD=128.16P PS=525.36U
++ PD=525.36U
+M$37 avdd \$12 \$4 avdd pfet_05v0 L=0.5U W=0.5U AS=0.22P AD=0.13P PS=1.88U
++ PD=1.02U
+M$38 \$12 \$4 avdd avdd pfet_05v0 L=0.5U W=0.5U AS=0.13P AD=0.22P PS=1.02U
++ PD=1.88U
+M$52 \$5 \$6 avdd avdd pfet_06v0 L=0.6U W=160U AS=43.4P AD=41.6P PS=178.68U
++ PD=168.32U
+M$68 \$6 \$2 avdd avdd pfet_06v0 L=0.6U W=160U AS=41.6P AD=41.6P PS=168.32U
++ PD=168.32U
+M$84 \$2 \$3 avdd avdd pfet_06v0 L=0.6U W=60U AS=15.6P AD=15.6P PS=63.12U
++ PD=63.12U
+M$90 \$3 \$4 avdd avdd pfet_06v0 L=0.6U W=20U AS=5.2P AD=7P PS=21.04U PD=31.4U
+M$92 dvss \$11 \$10 dvss nfet_03v3 L=1.03U W=1U AS=0.44P AD=0.49P PS=2.88U
++ PD=2.98U
+M$93 \$9 \$13 dvss dvss nfet_03v3 L=0.28U W=4U AS=1.3P AD=1.22P PS=7.6U PD=7.44U
+M$97 dvss \$21 \$20 dvss nfet_03v3 L=1.03U W=1U AS=0.44P AD=0.49P PS=2.88U
++ PD=2.98U
+M$98 \$13 enable dvss dvss nfet_03v3 L=0.28U W=4U AS=1.3P AD=1.22P PS=7.6U
++ PD=7.44U
+M$102 \$5 \$6 avss avss nfet_05v0 L=0.6U W=80U AS=21.7P AD=20.8P PS=93.68U
++ PD=88.32U
+M$118 \$6 \$2 avss avss nfet_05v0 L=0.6U W=80U AS=20.8P AD=20.8P PS=88.32U
++ PD=88.32U
+M$134 \$2 \$3 avss avss nfet_05v0 L=0.6U W=30U AS=7.8P AD=7.8P PS=33.12U
++ PD=33.12U
+M$140 \$3 \$4 avss avss nfet_05v0 L=0.6U W=10U AS=2.6P AD=3.5P PS=11.04U
++ PD=16.4U
+M$142 in \$5 out avss nfet_05v0 L=0.6U W=468U AS=128.16P AD=128.16P PS=525.36U
++ PD=525.36U
+M$181 avss \$13 \$4 avss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U
++ PD=4.88U
+M$182 avss \$9 \$12 avss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U
++ PD=4.88U
+D$183 dvss enable diode_nd2ps_03v3 A=0.209P P=1.83U
+D$184 enable dvdd diode_pd2nw_03v3 A=0.2295P P=1.93U
+.ENDS analog_switch_med

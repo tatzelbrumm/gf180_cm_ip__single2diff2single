@@ -1,0 +1,13 @@
+{"name": "glue_two_domain_row",
+ "rails": {"top": ["vdd3", "vdd5"], "bottom": ["vss"]},
+ "gap": 2.0,
+ "instances": [
+  {"inst": "XI", "cell": "std_inv_2", "orient": "R0",
+   "nets": {"VDD": "vdd3", "VSS": "vss", "A": "inv_a", "Y": "inv_y"}},
+  {"inst": "XN", "cell": "std_nand2_2", "orient": "R0",
+   "nets": {"VDD": "vdd3", "VSS": "vss", "A": "nand_a", "B": "nand_b", "Y": "nand_y"}},
+  {"inst": "XS", "cell": "analog_switch_small", "orient": "MX",
+   "nets": {"dvdd": "vdd3", "dvss": "vss", "avdd": "vdd5", "avss": "vss", "enable": "sw_en", "in": "sw_in", "out": "sw_out"}},
+  {"inst": "XD", "cell": "gate_drive_3v3", "orient": "R0",
+   "nets": {"dvdd": "vdd3", "dvss": "vss", "in": "drv_in", "out": "drv_out"}}
+ ]}

@@ -1,0 +1,121 @@
+# Slot 16 interface: every net between the slot and the two custom pads (g2-slot)
+
+Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/g2-slot`. Written 2026-12-01 15:10 UTC (updated 18:50 UTC: constant vcm) as
+the first deliverable of the session `g2-slot` (`docs/launch/G2_slot_TASK.md` on `migration`). Pad sessions: check
+your assumptions against this file; where you need something different, say so (message to the coordinator or a
+note in your SUMMARY) and this file is changed, not your pad silently.
+
+Labels: **[V]** verified in the named file, **[I]** inferred, **[A]** assumption of this session (decision that keeps
+work moving; may change).
+
+## 1. Supplies: who sits on what
+
+| Net | Where it comes from | Used by | Note |
+| --- | --- | --- | --- |
+| pad `DVDD` / `DVSS` | chip pins `vdd5v0` / `vss5v0`, one ring around the whole chip, **not switched** | both pads (amplifiers, output stage, ESD) | [V] `scripts/gf180mcu_padframe_template.v` lines 112-131 of `tatzelbrumm/gf180mcu_ocd_chipalooza` branch `custom_padframe` (PDK pads; the custom pads get the same, `custom_pads/README.md`: "supply pins DVDD DVSS VDD VSS, connected by the padframe template") |
+| pad `VDD` / `VSS` | chip `vddd` (housekeeping 3.3 V, **always on**) / `vss3v3` | the pads' 3.3 V side (enable input stage) | [V] same template lines (`.VDD(vddd)`); [I] that the custom pads get the same |
+| slot `vdd_5v0` / `vss_5v0` | the same chip `vdd5v0` through the slot's power gate (< 1 Ohm), register 0x51 bit 1 | **all analog in the slot**: references, distribution, replica bias, analog switches | [V] harness document `doc/gf180mcu_chipalooza_harness.pdf` (block diagram: `vdd5v0` -> power gate -> `vdd5v0_N`; "There is only one 5.0V power domain which is continuous around the padframe") |
+| slot `vdd_3v3` / `vss_3v3` | chip `vdd3v3` through the slot's power gate, register 0x51 bit 2 | mode logic (from `macros/glue/`), `en_3v3` drivers, `dig_out` hold-low | [V] same document |
+| grounds | `vss5v0` and `vss3v3` are **one net** in this harness | | [V] same document ("ground returns are not physically separate in this version") |
+
+**Consequence [A], decided here:** the slot's analog circuits run on the slot's `vdd_5v0`, which is the pads' `DVDD`
+behind a < 1 Ohm switch. The replica bias therefore sees the pads' supply to within the switch drop (at 100 uA
+slot current: < 0.1 mV). This is better than IHP slot 7, where the replicas ran on the slot's 3.3 V and not on the ring.
+When the slot's 5 V gate is off and the ring is up, the slot's analog is unpowered and every slot output to the
+pads is low or open (section 3); `en_3v3` is then held low (section 2).
+
+Ring voltage: nominal 5.0 V, may be run at 3.3 V; design range **3.0 to 5.5 V** (common rules). Every slot
+analog circuit is specified over that range on `vdd_5v0`. `vdd_3v3` is 3.3 V nominal (3.0 to 3.6 V [A]).
+
+## 2. Nets between slot and pads
+
+Slot pin names are those of `slot16_wrapper` (labels on layer 42/10 at x = 2.24 um, the slot's left edge, in
+`final/gds/slot_16.gds` of `tatzelbrumm/gf180_cm_slot16` at `0033b25`, read with KLayout) [V]. The pad pin is
+`<pin>` of the pad at `s16_an[k]`, `pads/pads.txt` [V]. Direction as seen from the **slot**.
+
+### Input pad `gf180_cm_io__asig_in` at `s16_an[0]`
+
+| Slot pin (y in slot) | Pad pin | Dir. (slot) | Level | Source / sink in the slot | Pad's load / drive (expected) | Slot supplies off, ring up |
+| --- | --- | --- | --- | --- | --- | --- |
+| `s16_an_0_outp` (312.165) | `outp` | in | analog, 0 .. DVDD; common mode `vcm` | loop switches to `s16_an_1_vinp`/`vinn`, monitor switches to `analog_bus0`/`1` (switch matrix, section 4) | pad drives; slot load per output: switches + route, **target <= 0.5 pF** [A] (IHP limit was 0.5 pF per output) | slot switches unpowered: their 6 V NMOS/PMOS gates at 0 V; drain-bulk diodes to `vdd_5v0` (= 0 V) conduct if `outp` > ~0.5 V. Pad should be disabled then (en low), so `outp` is pulled to rails by the pad's own off state, see note N1 |
+| `s16_an_0_outn` (307.165) | `outn` | in | as `outp` | as `outp` | as `outp` | as `outp` |
+| `s16_an_0_vcm` (302.165) | `vcm` | out | DC, gate voltage, **1.12 V, within 1.08 .. 1.15 V over all corners and 3.0 .. 5.5 V** (interface value set by the coordinator, `docs/migration/coordinator/LIMIT_CHANGES.md`, revised 17:57 UTC; slot: 1.082 .. 1.144 V over joint corners) | bandgap current x `ppolyf_u_1k_6p0` resistor, buffered by a unit-device OTA (same net as `s16_an_1_vref`), with bypass MOS capacitors in the slot; output resistance **<= 30 kOhm** [A] | gates only, no DC current [A] | 0 V (replica off: pulled to `vss`; unpowered: discharged through the slot's devices) |
+| `s16_an_0_vref` (297.165) | `vref` | out | DC, gate voltage, **0.48 .. 0.82 V** over joint corners (0.60 V typical 3.3 V), replica of the S2D fold node (input range from about 0 V, IHP choice); **open: the input pad's need** (asked 18:45 UTC) | replica bias `vref`, bypass capacitors in the slot, **<= 30 kOhm** | gates only | 0 V |
+| `s16_an_0_iref` (292.165) | `iref` | out (sources current) | **5 uA nominal** sourced into the pad; node voltage set by the pad's NMOS diode to `DVSS`, expected 0.7 .. 1.4 V | PMOS cascode mirror leg of the distribution on `vdd_5v0`; current follows the selected reference (Oguey-Aebischer default, bandgap fallback) | the pad sinks it in an NMOS diode (`nfet_06v0`) to `DVSS` | 0 A (the leg is off, high impedance). The pad must pull its diode gate to `DVSS` itself when disabled (as `PadEnable/BiasRefEnable`), not rely on the slot |
+| `s16_an_0_en_3v3` (287.165) | `en_3v3` | out | logic, 0 / `vdd_3v3`, active high | mode block (section 4), CMOS driver on `vdd_3v3` | gate input of the pad's level shifter / enable inverter on its `VDD` (`vddd`) | **low**: see the rule below |
+| `s16_an_0_en_3v3_b` (282.165) | `en_3v3_b` | out | logic, 0 / `vdd_3v3`, complement of `en_3v3` | same driver | gate input | **low as well** (no supply): see the rule below |
+
+### Output pad `gf180_cm_io__asig_out` at `s16_an[1]`
+
+| Slot pin (y in slot) | Pad pin | Dir. (slot) | Level | Source in the slot | Pad's load (expected) | Slot supplies off, ring up |
+| --- | --- | --- | --- | --- | --- | --- |
+| `s16_an_1_vinp` (142.165) | `vinp` | out | analog, around `vcm`, +-1 V differential | switch matrix: `s16_an_0_outp` (direct) or `outn` (swapped), or `analog_bus0` (feed) | gates of the D2S input pair (+ any input network the pad adds); **no DC current** [A] | open (switches off); the pad sees a floating node through off switches: see N1 |
+| `s16_an_1_vinn` (137.165) | `vinn` | out | as `vinp` | `outn` (direct), `outp` (swapped), or `analog_bus1` (feed) | as `vinp` | as `vinp` |
+| `s16_an_1_vref` (132.165) | `vref` | out | DC, **same net as `s16_an_0_vcm`** (the D2S output reference = the S2D output common mode, as in IHP) | replica bias `vcm` | gates only | 0 V |
+| `s16_an_1_iref` (127.165) | `iref` | out (sources) | 5 uA, as `s16_an_0_iref`, separate leg | distribution leg | NMOS diode to `DVSS` | 0 A |
+| `s16_an_1_en_3v3` (122.165) | `en_3v3` | out | as for the input pad, **same net** as `s16_an_0_en_3v3` | | | low |
+| `s16_an_1_en_3v3_b` (117.165) | `en_3v3_b` | out | as for the input pad, same net | | | low |
+
+### The enable rule (what the pads must do) [A]
+
+`en_3v3` is high only when **all** of these hold: harness `enable` = 1, the slot's `vdd_3v3` on, the slot's
+`vdd_5v0` on (the slot makes `en_3v3` from a signal of its 5 V domain, so it falls when that domain is off).
+With the slot's supplies off, **both** `en_3v3` and `en_3v3_b` sit near 0 V (undriven: held only by the output
+devices of an unpowered driver, between 0 and about one diode drop). Therefore:
+
+1. A pad is **disabled whenever `en_3v3` is low, whatever `en_3v3_b` does.** It must not need `en_3v3_b` high to
+   switch off (`en_3v3_b` low with `en_3v3` low is the unpowered state, not a contradiction).
+2. Each pad makes its own complement and level shift from `en_3v3` on its own always-on supplies (`VDD` = `vddd`
+   for the 3.3 V side, `DVDD` for the ring side), and puts a **weak pull-down to `VSS` on `en_3v3`** (for example
+   a long NMOS with its gate on `VDD`), so that an undriven `en_3v3` reads low.
+3. `en_3v3_b` stays a pin (IHP pin list) and is driven as the complement while the slot is powered; a pad may leave
+   it unused.
+
+## 3. What the slot guarantees in each state
+
+| State | `en_3v3` | `iref` (both) | `vcm`, `vref` | `vinp`, `vinn` | `outp`, `outn` load |
+| --- | --- | --- | --- | --- | --- |
+| slot powered, `enable` = 1 | high | 5 uA each, from the selected reference | replica values | driven by exactly one path (direct, swapped or feed) | loop switch to the D2S + optional monitor switch |
+| slot powered, `enable` = 0 | low | 0 (legs and reference off) | pulled to `vss` [A] | all switches open | all switches open |
+| slot 3.3 V off (5 V on) | low (undriven) | 0 | 0 V | open | open |
+| slot 5 V off (3.3 V on) | low (driven: made from the 5 V domain) | 0 | 0 V | open | open |
+| both off, ring up | low (undriven) | 0 | 0 V | open | open |
+
+Pads enabled while the slot is off cannot happen by this rule (`en_3v3` is low).
+
+## 4. Harness pins used by the slot [A] (as IHP slot 7, plus the reference select)
+
+| Harness pin | Use | Level |
+| --- | --- | --- |
+| `enable` | master enable of the slot and both pads | 3.3 V |
+| `dig_in[3]` = 1, `dig_in[4]` = 0 | key: the mode bits below count only with this key; any other key (e.g. all `dig_in` equal after a harness reset) gives the default | 3.3 V |
+| `dig_in[0]` swap | loop S2D -> D2S crossed | 3.3 V |
+| `dig_in[1]` mon | S2D `outp`/`outn` -> `analog_bus0`/`1` (loop stays on) | 3.3 V |
+| `dig_in[2]` feed | `analog_bus0`/`1` -> D2S `vinp`/`vinn`, loop off (wins over swap and mon) | 3.3 V |
+| `dig_in[5]` ext | slot replica bias disconnected from the pads, the pads take `vcm` / `vref` from `analog_bus2` / `3` | 3.3 V |
+| `dig_in[6]` refsel | **new:** 0 = Oguey-Aebischer reference (default), 1 = bandgap; the unselected reference is powered down | 3.3 V |
+| `analog_bus0` / `1` | monitor of the S2D outputs, or feed of the D2S inputs | 0 .. `vdd5v0` |
+| `analog_bus2` / `3` | `vcm` / `vref`, wired to the pads' nets (the harness's per-slot bus switch, register 0x51 bits 6 / 7, is the off switch), as in IHP slot 7 | 0 .. `vdd5v0` |
+| `dig_out[11:0]` | held low (NMOS to `vss_3v3`, gate on `vdd_3v3`) | 3.3 V |
+| `ibias0`, `ibias1`, `vbias`, `clk`, `reset`, `dig_in[7..23]` | unused [A]; candidates for test modes the owner may add late (the mode block keeps its inputs reassignable) | |
+
+Default with `enable` = 1 and no key: Oguey-Aebischer reference, replica bias on, loop direct, `analog_bus0`/`1`
+disconnected, `vcm` / `vref` on `analog_bus2` / `3`.
+
+## 5. Notes
+
+- **N1, pad pins seen by unpowered slot switches.** The slot's switches are 6 V transmission gates on `vdd_5v0`.
+  With that supply off, their PMOS drain/source-to-n-well diodes clamp `outp`, `outn` (and `vinp`, `vinn`,
+  `vcm`, `vref`) to about 0.5 V above the dead `vdd_5v0` rail. The S2D pad is disabled in that state (rule above), so
+  its outputs are at its off level; the pad sessions should state that level and say whether a diode current into
+  the slot's dead rail is possible (criterion 3 of the common rules). The slot session will report the current
+  with a pad output forced to 5.5 V and `vdd_5v0` = 0 V.
+- **N2, pin positions.** The pad nets enter the slot at its left edge (x = 2.24 um, y 117 .. 312 um); the
+  `papst_text` box where the references, distribution and replica bias sit is x 232 .. 687 um, y 187.7 .. 225.05 um.
+  The 13 nets run about 230 um to the box; the integration session routes them below Metal4.
+- **N3, iref compliance.** The slot's PMOS cascode legs keep 5 uA (within 1 % [A], to be verified) for pad-side node
+  voltages from 0 V up to `vdd_5v0` - 1.0 V at the worst corner [A, to be verified]; at 3.0 V ring that is >= 2.0 V,
+  well above the pad's diode voltage.
+- **N4, values in this file that are provisional:** the input pad's `vref`, the 0.5 pF load target, the output
+  resistance. `vcm` is fixed at 1.12 V (coordinator). The pin names, directions,
+  supplies and the enable rule are not provisional.

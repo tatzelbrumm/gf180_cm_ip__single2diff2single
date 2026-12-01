@@ -1,0 +1,12 @@
+default      en3=3.30 en3b=0.00 iref S2D= 4.667 D2S= 4.667uA vcm=1.085 vref=0.612 outp-outn=+0.200 vinp-vinn=+0.200 pad_out-vcm=+0.100 bus0=0.000 bus1=0.000 I5=  39.53uA I3=   0.66uA
+key_only     en3=3.30 en3b=0.00 iref S2D= 4.667 D2S= 4.667uA vcm=1.085 vref=0.612 outp-outn=+0.200 vinp-vinn=+0.200 pad_out-vcm=+0.100 bus0=0.000 bus1=0.000 I5=  39.53uA I3=   0.66uA
+bad_key      en3=3.30 en3b=0.00 iref S2D= 4.667 D2S= 4.667uA vcm=1.085 vref=0.612 outp-outn=+0.200 vinp-vinn=+0.200 pad_out-vcm=+0.100 bus0=0.000 bus1=0.000 I5=  39.53uA I3=   0.66uA
+swap         en3=3.30 en3b=0.00 iref S2D= 4.667 D2S= 4.667uA vcm=1.085 vref=0.612 outp-outn=+0.200 vinp-vinn=-0.200 pad_out-vcm=-0.100 bus0=0.000 bus1=0.000 I5=  39.53uA I3=   0.66uA
+mon          en3=3.30 en3b=0.00 iref S2D= 4.667 D2S= 4.667uA vcm=1.085 vref=0.612 outp-outn=+0.200 vinp-vinn=+0.200 pad_out-vcm=+0.100 bus0=1.184 bus1=0.984 I5=  39.53uA I3=   0.66uA
+feed         en3=3.30 en3b=0.00 iref S2D= 4.667 D2S= 4.667uA vcm=1.085 vref=0.612 outp-outn=+0.200 vinp-vinn=+0.400 pad_out-vcm=+0.200 bus0=1.284 bus1=0.885 I5=  39.53uA I3=   0.66uA
+ext          en3=3.30 en3b=0.00 iref S2D= 4.667 D2S= 4.667uA vcm=1.250 vref=0.550 outp-outn=+0.200 vinp-vinn=+0.200 pad_out-vcm=+0.100 bus0=0.000 bus1=0.000 I5=  39.53uA I3=   0.66uA
+bg_select    en3=3.30 en3b=0.00 iref S2D= 4.205 D2S= 4.205uA vcm=1.085 vref=0.583 outp-outn=+0.200 vinp-vinn=+0.200 pad_out-vcm=+0.100 bus0=0.000 bus1=0.000 I5=  34.47uA I3=   0.66uA
+disabled     en3=0.00 en3b=3.30 iref S2D= 0.000 D2S= 0.000uA vcm=0.000 vref=0.000 outp-outn=+0.000 vinp-vinn=+0.000 pad_out-vcm=-0.000 bus0=0.000 bus1=0.000 I5=   0.00uA I3=   0.00uA
+v3_off_en1   en3=-0.00 en3b=0.00 iref S2D= 0.000 D2S= 0.000uA vcm=1.086 vref=0.841 outp-outn=+0.000 vinp-vinn=+0.000 pad_out-vcm=-1.086 bus0=1.085 bus1=1.085 I5=  43.21uA I3=   0.00uA
+v5_off_en1   en3=0.00 en3b=3.30 iref S2D=-0.000 D2S=-0.000uA vcm=-0.000 vref=-0.000 outp-outn=+0.000 vinp-vinn=+0.000 pad_out-vcm=+0.000 bus0=0.000 bus1=0.000 I5=  -0.00uA I3=   0.00uA
+both_off     en3=-0.00 en3b=-0.00 iref S2D=-0.000 D2S=-0.000uA vcm=0.000 vref=0.000 outp-outn=+0.000 vinp-vinn=+0.000 pad_out-vcm=-0.000 bus0=0.000 bus1=0.000 I5=  -0.00uA I3=   0.00uA

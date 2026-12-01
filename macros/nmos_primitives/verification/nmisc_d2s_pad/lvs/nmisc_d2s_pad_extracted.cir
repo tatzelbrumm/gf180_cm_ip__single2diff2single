@@ -1,0 +1,16 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 22:44
+
+.SUBCKT nmisc_d2s_pad dc1 dc2 en_3v3 en_b en_hv iref ni pde vabn vbnc vcn2 vss
+M$1 pde en_3v3 vss vss nfet_06v0 L=50U W=0.5U AS=0.24P AD=0.24P PS=1.96U
++ PD=1.96U
+M$2 en_3v3 en_3v3 pde vss nfet_06v0 L=50U W=0.5U AS=0.24P AD=0.24P PS=1.96U
++ PD=1.96U
+M$3 en_b en_hv vss vss nfet_06v0 L=0.7U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
+M$4 ni en_hv iref vss nfet_06v0 L=0.7U W=2U AS=0.96P AD=0.6P PS=4.96U PD=2.6U
+M$5 vss en_b ni vss nfet_06v0 L=0.7U W=2U AS=0.6P AD=0.6P PS=2.6U PD=2.6U
+M$6 vabn en_b vss vss nfet_06v0 L=0.7U W=2U AS=0.6P AD=0.96P PS=2.6U PD=4.96U
+M$7 vbnc vbnc vss vss nfet_06v0 L=12U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
+M$8 dc1 dc1 vss vss nfet_06v0 L=2U W=2U AS=0.96P AD=0.6P PS=4.96U PD=2.6U
+M$9 dc2 dc2 dc1 vss nfet_06v0 L=2U W=2U AS=0.6P AD=0.6P PS=2.6U PD=2.6U
+M$10 vcn2 vcn2 dc2 vss nfet_06v0 L=2U W=2U AS=0.6P AD=0.96P PS=2.6U PD=4.96U
+.ENDS nmisc_d2s_pad

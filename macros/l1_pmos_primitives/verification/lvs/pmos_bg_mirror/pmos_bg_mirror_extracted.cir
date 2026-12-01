@@ -1,0 +1,15 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:53
+
+.SUBCKT pmos_bg_mirror ca cb cb0 cb1 cb2 cbv vdd vpg_bg
+M$1 vdd vdd vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$2 cb1 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=6.24P AD=6.24P PS=26.08U
++ PD=26.08U
+M$4 cbv vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=6.24P AD=6.24P PS=26.08U
++ PD=26.08U
+M$6 ca vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=6.24P AD=6.24P PS=26.08U PD=26.08U
+M$8 cb vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=6.24P AD=6.24P PS=26.08U PD=26.08U
+M$10 cb0 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=6.24P AD=6.24P PS=26.08U
++ PD=26.08U
+M$12 cb2 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=6.24P AD=6.24P PS=26.08U
++ PD=26.08U
+.ENDS pmos_bg_mirror

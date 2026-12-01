@@ -1,0 +1,115 @@
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Circuit 1 cell pfet_05v0 and Circuit 2 cell pfet_05v0 are black boxes.
+Warning: Equate pins:  cell pfet_05v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_05v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_05v0                       |Circuit 2: pfet_05v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_05v0 and pfet_05v0 are equivalent.
+
+Circuit 1 cell nfet_05v0 and Circuit 2 cell nfet_05v0 are black boxes.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_05v0                       |Circuit 2: nfet_05v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_05v0 and nfet_05v0 are equivalent.
+Flattening unmatched subcell std_inv_2 in circuit glue_two_domain_row (1)(1 instance)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__inv_2 in circuit glue_two_domain_row (1)(1 instance)
+Flattening unmatched subcell std_nand2_2 in circuit glue_two_domain_row (1)(1 instance)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__nand2_2 in circuit glue_two_domain_row (1)(1 instance)
+Flattening unmatched subcell analog_switch_small in circuit glue_two_domain_row (1)(1 instance)
+Flattening unmatched subcell sw_lvl_shift in circuit glue_two_domain_row (1)(1 instance)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__inv_4 in circuit glue_two_domain_row (1)(2 instances)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__diode_2 in circuit glue_two_domain_row (1)(1 instance)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__fillcap_4 in circuit glue_two_domain_row (1)(1 instance)
+Flattening unmatched subcell gate_drive_3v3 in circuit glue_two_domain_row (1)(1 instance)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__inv_2 in circuit glue_two_domain_row (1)(1 instance)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__diode_2 in circuit glue_two_domain_row (1)(1 instance)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__fillcap_4 in circuit glue_two_domain_row (1)(2 instances)
+
+Class glue_two_domain_row (0):  Merged 106 parallel devices.
+Class glue_two_domain_row (1):  Merged 20 parallel devices.
+Subcircuit summary:
+Circuit 1: glue_two_domain_row             |Circuit 2: glue_two_domain_row             
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (10->5)                          |nfet_05v0 (10->5)                          
+nfet_03v3 (59->11)                         |nfet_03v3 (21->11)                         
+pfet_03v3 (59->11)                         |pfet_03v3 (21->11)                         
+diode_nd2ps_03v3 (2)                       |diode_nd2ps_03v3 (2)                       
+pfet_05v0 (10->5)                          |pfet_05v0 (10->5)                          
+diode_pd2nw_03v3 (2)                       |diode_pd2nw_03v3 (2)                       
+Number of devices: 36                      |Number of devices: 36                      
+Number of nets: 28                         |Number of nets: 28                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 4 symmetries.
+
+Subcircuit pins:
+Circuit 1: glue_two_domain_row             |Circuit 2: glue_two_domain_row             
+-------------------------------------------|-------------------------------------------
+vdd5                                       |vdd5                                       
+vdd3                                       |vdd3                                       
+sw_en                                      |sw_en                                      
+drv_in                                     |drv_in                                     
+vss                                        |vss                                        
+nand_y                                     |nand_y                                     
+inv_a                                      |inv_a                                      
+inv_y                                      |inv_y                                      
+nand_a                                     |nand_a                                     
+nand_b                                     |nand_b                                     
+sw_in                                      |sw_in                                      
+sw_out                                     |sw_out                                     
+drv_out                                    |drv_out                                    
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes glue_two_domain_row and glue_two_domain_row are equivalent.
+
+Final result: Circuits match uniquely.
+.
