@@ -97,3 +97,6 @@ One `[file](file)` + one sentence per log. The logs are made with [`export_chatl
 
 [2026-12-01_opus_migration_coordinator.md](2026-12-01_opus_migration_coordinator.md)
 : Coordinator of the gf180mcuD migration (`docs/launch/COORDINATOR_TASK.md` on `migration`): starting the fifteen sessions, the owner's art constraints (papst_text, low metals, Metal4 shield), the container repair script, the usage-limit stop, acceptance by rerun and merges into `migration`, the pad area shortfall and its decision basis, the vcm window, the slot floorplan split. Records: `docs/migration/coordinator/` on `migration`, notes `../logs/migration/coordinator/`.
+
+[2026-12-01_opus_migration_g2-output-pad.md](2026-12-01_opus_migration_g2-output-pad.md)
+: Migration session g2-output-pad (`docs/launch/G2_output_pad_TASK.md` on `migration`): the output pad in 6 V devices (6 V netlist, DEVICES.md, the impact-ionization sign flip of the loop gain above 4.8 V and its cascode fix, draft xschem sheets verified by netlisting back, acceptance runs over corners, the en_3v3-low-alone disable, tails L 4 and the pad cell's replica legs, the area decision basis AREA_OPTIONS.md, the vcm window). Design on branch `claude/g2-output-pad`, notes `../logs/migration/g2-output-pad/`.
