@@ -34,7 +34,8 @@ checks at schematic level.
 3. **Replica bias**: `vcm` for both pads and the input pad's `vref`, made from replicas of pad devices (the shared
    unit cell and bias tree of the common rules). The replicas run from the same supply as the pads; say which slot
    supply that is and what happens when it differs from the ring.
-4. **Enable and mode control**: 3.3 V logic from `enable` and a few `dig_in` bits as in slot 7 (key, modes), the
+4. **Enable and mode control** (which options and test modes ship is decided by the owner at short notice near
+   the end, so keep the mode decoding in one small block whose inputs can be reassigned or tied off late): 3.3 V logic from `enable` and a few `dig_in` bits as in slot 7 (key, modes), the
    switches to the analog buses for monitoring and feeding, `dig_out` held low. `en_3v3` / `en_3v3_b` to the pads
    must be safe when the slot's supplies are off and the ring is up.
 5. **Order under time pressure:** Oguey-Aebischer reference, distribution with selection, replica bias and

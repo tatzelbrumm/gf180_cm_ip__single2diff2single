@@ -19,4 +19,5 @@ the gutted versions (logic removed). Do not mix the two sets in one layout.
 
 Open point for the fallback: in these placeholders the digital control inputs of the pads are no longer labelled
 and are not tied off (`custom_pads/README.md` on branch `custom_padframe` of
-`tatzelbrumm/gf180mcu_ocd_chipalooza`). A version that ships must tie them to defined levels.
+`tatzelbrumm/gf180mcu_ocd_chipalooza`). A version that ships must tie them to defined levels; the owner has put
+that step at the very end, when the options and test modes are decided.

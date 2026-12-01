@@ -371,8 +371,11 @@ If neither custom pad circuit is ready, the slot ships with the placeholder pads
 `gf180mcu_ocd_io__bi_24t`), and the slot carries bias test and characterisation structures: the references, the
 bias trees and the replica bias on the analog buses, as the test platform that was proposed and rejected for the
 early IHP slot 7 versions **[R6]**. The pad files are now also in this repository:
-`layout/klayout/custom_pads/placeholders_from_gf180_cm_slot16/` (byte copies, checksums, README). One point must be
-closed before such a version ships: the placeholders' digital control inputs are not tied off.
+`layout/klayout/custom_pads/placeholders_from_gf180_cm_slot16/` (byte copies, checksums, README). The placeholders'
+digital control inputs are not tied off yet. The owner (2026-12-01): tying them off is "an easy task towards the
+very end, as decisions what options and test modes can be implemented in time may get decided on very short
+notice." So the tie-offs, and with them the choice of options and test modes, are the last step of stage H and
+are kept open until then; the slot's control logic is built so that its mode inputs can be reassigned late.
 
 ### 9.5 Timetable now
 
