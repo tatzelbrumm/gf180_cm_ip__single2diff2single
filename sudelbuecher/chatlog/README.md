@@ -106,3 +106,6 @@ One `[file](file)` + one sentence per log. The logs are made with [`export_chatl
 
 [2026-12-01_opus_migration_l2-input-pad.md](2026-12-01_opus_migration_l2-input-pad.md)
 : Migration session l2-input-pad (`docs/launch/L2_integration_TASK.md` on `migration`): integration layout of the input pad: fit check (primitives 12805 um2 against 7960 free in the 75 um pad), s2d_pad_in (gutted pad + clamp gate ties, DRC/LVS/contact check), then the wide pad (155 um) with the whole amplifier. Design on branch `claude/l2-input-pad`, notes `../logs/migration/l2-input-pad/`.
+
+[2026-12-01_opus_migration_l2-output-pad.md](2026-12-01_opus_migration_l2-output-pad.md)
+: Migration session l2-output-pad (`docs/launch/L2_integration_TASK.md` on `migration`): integration layout of the output pad: fit check (13910 um2 of primitives against 7960 free in the 75 um pad), split A1 at the fold nodes (dropped), then the wide pad (155 um) with the whole amplifier; grid router `scripts/l2_output_pad/`. Design on branch `claude/l2-output-pad`, notes `../logs/migration/l2-output-pad/`.
