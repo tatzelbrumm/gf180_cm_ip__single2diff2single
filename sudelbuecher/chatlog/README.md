@@ -100,3 +100,6 @@ One `[file](file)` + one sentence per log. The logs are made with [`export_chatl
 
 [2026-12-01_opus_migration_g2-output-pad.md](2026-12-01_opus_migration_g2-output-pad.md)
 : Migration session g2-output-pad (`docs/launch/G2_output_pad_TASK.md` on `migration`): the output pad in 6 V devices (6 V netlist, DEVICES.md, the impact-ionization sign flip of the loop gain above 4.8 V and its cascode fix, draft xschem sheets verified by netlisting back, acceptance runs over corners, the en_3v3-low-alone disable, tails L 4 and the pad cell's replica legs, the area decision basis AREA_OPTIONS.md, the vcm window). Design on branch `claude/g2-output-pad`, notes `../logs/migration/g2-output-pad/`.
+
+[2026-12-01_opus_migration_padframe-fillers.md](2026-12-01_opus_migration_padframe-fillers.md)
+: Migration session padframe-fillers (`docs/launch/PADFRAME_FILLER_TASK.md` on `migration`): feasibility of wider custom pads absorbing the harness pad-frame fillers (filler inventory of all 80 pads, a 170 um wide prototype pad through make padframe/wrappers of the fork, required script changes, slot 15 transmitter cells, area for slot 16). Report on branch `claude/padframe-fillers`, notes `../logs/migration/padframe-fillers/`.
