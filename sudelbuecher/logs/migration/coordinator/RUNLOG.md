@@ -119,3 +119,17 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   supply, DRC coverage only) (017469b). make_wide_pad.py GDS-property bug passed to padframe-fillers.
 - 22:42: stage 2 resumed: l2-output-pad, l2-input-pad (whole amplifiers in the wide pads), h-harness (test build on
   wide-custom-pads-cm). Others stay paused.
+- 22:36 to 22:55: l2-output-pad: whole amplifier fits the wide pad (about 15100 um2 of cells); its own M1/M2 redraw of
+  level_shift_5v accepted with conditions (same circuit, fail-safe rerun). padframe-fillers final (452c678): two
+  counts, overlap and ring-break refusals, byte-identical default, buses continuous (geometric), no ring break near
+  slot 15. Pushed to the owner's fork as new branches: wide-custom-pads-v2 @ 2b601e1 (on upstream fd1c3ba, for Tim),
+  wide-custom-pads-cm-v2 @ 26311f4 (on custom_padframe c66d733, slot 16 at 4,4), wide-custom-pads-asym-v1 @ 56c89a4
+  (history). Asked for one fix commit: make_wide_pad.py must keep the pad's GDS (instance it).
+- 22:58: Metal3 crossings inside wide pads between the rail bands allowed with conditions (COMMON_RULES 07ccf7b).
+- 22:50: accepted l1-nmos-arrays 5378770 (nsink_s2d_el 34.78 x 93.53 um; 22 of 22 pass), merged (fdb93f9).
+- 23:00: pushed padframe-fillers' fast-forwards to the owner's fork: wide-custom-pads 5405869 -> d3e4196 and
+  wide-custom-pads-cm dc0a6f0 -> c063b87 (two counts, overlap/ring-break refusals, rails cell generated from the
+  PDK, make_wide_pad.py instancing the pad, slot 16 at 4,4). Found that the generic branch still carried the
+  committed rails cell (ab7a203 only added the generator): removed it myself in b4f39d2 (generic branch now 7 files,
+  404 lines). The -v2 / -asym-v1 branches stay as history; the branches to use are wide-custom-pads (for Tim) and
+  wide-custom-pads-cm (owner's setup).

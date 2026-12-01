@@ -1,0 +1,5 @@
+Wide pads from scripts/make_wide_pad.py (4,4) on the gutted pads of macros/gf180_cm_io/harness/ (GDS_FILE views), GDS written by Magic; flat XOR over the pad area
+asig_in: 29 layers; differences: [((36, 10), 4.256, 'extra in wide')]; ESD_MK 24/5 pad 6687.7 / wide 6687.7 um2
+   stripes (x -40..0, 75..115) vs 4 x PDK fill10 on 42/40/46/41/81: XOR 0
+asig_out: 29 layers; differences: [((36, 10), 3.648, 'extra in wide')]; ESD_MK 24/5 pad 7240.4 / wide 7240.4 um2
+   stripes (x -40..0, 75..115) vs 4 x PDK fill10 on 42/40/46/41/81: XOR 0

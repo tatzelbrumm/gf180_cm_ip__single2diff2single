@@ -8,7 +8,7 @@ Session `session_01XU3KH6t685VSjQV4ALLhtT`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 23:36; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-01 23:51; later turns are not in this file.
 
 ## Turn 1 — 23:02
 
@@ -3767,7 +3767,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT" && git 
 
 Pushed (`452c678`). Notes, chat log, and the message to the coordinator.
 
-*[Ran a command (in the cloud container).]*
+*[Ran a command (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -3792,6 +3792,1279 @@ N=/home/user/sudel/sudelbuecher/logs/migration/padframe-fillers; mkdir -p $N/out
   rewritten; pushed `452c678`.
 EOF
 cd /home/user/sudel/sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/4bf2b027-fd73-5fdb-9c96-e4efbfc67297.jsonl 2026-12-01_opus_migration_padframe-fillers.md "Migration session padframe-fillers" session_01XU3KH6t685VSjQV4ALLhtT claude-opus-5-5 | tail -1; cd /home/user/sudel && git add sudelbuecher && git commit -q -m "padframe-fillers: RUNLOG and outputs of the final absorb=<lo>,<hi> change, chat log update
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher 2>&1 | tail -1 && break; sleep 4; done; git status -sb | head -1; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The harness change is finished and delivered as three patch sets for the coordinator to apply with `git am` and push to your fork. With no `absorb=` field the scripts produce byte-identical output, and both slot 16 pads at 155 µm pass every harness step I ran. For your amplifier arrays, 4,4 is 0.42 µm short; I recommend 4,5 and 5,4 instead (details below).
+
+**How the setting works:** a custom pad's line in `config.txt` can end in `absorb=<lo>,<hi>`. That is the number of whole 10 µm filler cells (`fill10`) the pad takes on each side. The bond pad stays where it was, no other pad moves, and at least a 5 µm filler stays between neighbouring pads. `make config` stops with a clear message if:
+- the two pads beside one filler run take more than it holds. Tested with 5,5 on both slot 16 pads: it named run 74 and both pads.
+- a pad would take cells from a run that contains a ring break (`brk5`). No custom pad sits next to one today, so I tested this through a direct call to the script.
+- the pad cell's size doesn't match the counts.
+
+The pad-frame template itself is not changed.
+
+**Default unchanged:** I ran the original and the patched scripts on the unmodified `config.txt` and compared the three generated files with `cmp`. They are byte-identical, on both upstream `main` and your `custom_padframe`.
+
+**Slot 16 at 4,4 (155 µm wide):**
+- `make config`, `make padframe` and `make wrappers` pass.
+- Only the two pads and the filler runs beside them change; one `fill10` + `fill5` stays between them, and the bond pads don't move.
+- Slot 15/16/17 wrapper labels are unchanged, and both custom-pad checks pass.
+- The supply rails stay continuous: around the wide pads each of Metal3, Metal4 and Metal5 has 18 unbroken bands, the same as the unchanged frame. That was a geometry check per layer, not a full netlist extraction.
+- Free area is about 28,000 µm² per pad, about twice what the amplifiers need (estimate, not a layout).
+
+**Decision for you:** each pad gets two 36 µm strips. The 2-transistor stack (22.54 µm wide) fits, but the 4-unit array and 4-transistor stack (36.42 µm) miss by 0.42 µm. Two fixes:
+- **4,5 on `s16_an[1]` and 5,4 on `s16_an[0]` (165 µm, recommended):** the extra cell comes from the outer runs, and the shared run between the pads is unchanged.
+- **Keep 4,4:** relax one 2 µm margin, or drop the pad's inner tap ring. Either needs DRC.
+
+**Slot 15 and ring breaks (nothing changed there):**
+- There are no ring breaks next to slot 15's pads.
+- The frame's only two `brk5` cells separate the bottom edge's housekeeping supply from the project supply, sharing only the 3.3 V core ground. They are needed and stay, and the script refuses to take cells from them.
+- The kinked rails near slot 15 are its own rail copies inside its slot, not pad-frame cells.
+
+Not run: pad-frame LVS and DRC of a wide pad.
+
+The patch directories, each named with the commit it applies to (all three reproduce their branches exactly):
+- `1-generic-on-upstream-main-fd1c3ba`: the generic change for Tim, with `doc/WIDE_CUSTOM_PADS.md` as his note covering both sets.
+- `2-owner-setup-on-custom_padframe-c66d733`: the same plus the checks and slot 16 at 4,4.
+- `0-history-asymmetric-first-version-on-custom_padframe-c66d733`: the first version, kept as history as you asked.
+
+Report pushed at `452c678` on `claude/padframe-fillers` (section 6 is the final state). Run log and chat log are on `sudel_buecher`, the coordinator has been told, and I've stopped.
+
+Files are in `docs/migration/padframe-fillers/`:
+- `REPORT.md`
+- `SUMMARY.md`
+- `fork_patches/`
+
+## Turn 5 — 23:36
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+*[Ran a command (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/up && git checkout -q -b wcp3 wide-custom-pads && git log --oneline -1 && git checkout wide-custom-pads-v2 -- scripts/parse_config.py scripts/wide_pads.py scripts/make_wide_pad.py README config.txt && git status --short && python3 - <<'EOF'
+p='scripts/wide_pads.py'; s=open(p).read()
+o="""absorbrex = re.compile(r'^absorb=([0-9]+),([0-9]+)$')"""
+assert o in s
+s=s.replace(o,"""absorbrex = re.compile(r'^absorb=([0-9]+)(?:,([0-9]+))?$')    # absorb=<n> is short for absorb=<n>,<n>""")
+o2="""    return (int(amatch.group(1)), int(amatch.group(2)))"""
+s=s.replace(o2,"""    lo = int(amatch.group(1))
+    return (lo, int(amatch.group(2)) if amatch.group(2) is not None else lo)""")
+s=s.replace("        raise ValueError('bad field \"' + field + '\" (expected absorb=<lo>,<hi>)')","        raise ValueError('bad field \"' + field + '\" (expected absorb=<lo>,<hi> or absorb=<n>)')")
+s=s.replace("""# optional field "absorb=<lo>,<hi>":""","""# optional field "absorb=<lo>,<hi>" ("absorb=<n>" is short for "absorb=<n>,<n>"):""")
+open(p,'w').write(s)
+EOF
+python3 -I -c "
+import sys; sys.path.insert(0,'scripts'); import wide_pads as w
+print(w.parse_absorb('absorb=4'), w.parse_absorb('absorb=4,5'), w.parse_absorb(None))"
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/harness/gf180_cm_io/mag; awk '/^<< labels >>/{f=1;next} /^<</{f=0} f' $M/gf180_cm_io__asig_out.mag | head -6; awk '/^<< labels >>/{f=1;next} /^<</{f=0} f' $M/gf180_cm_io__asig_out.mag | awk '{print $1}' | sort | uniq -c; sed -n '/<< properties >>/,$p' $M/gf180_cm_io__asig_out.mag; awk '/^<< labels >>/{f=1;next} /^<</{f=0} f' /var/tmp/w/harness/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_out.mag | head -4
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/up && git rm -q magic/gf180mcu_padframe_fill10_rails.mag gds/gf180mcu_padframe_fill10_rails.gds && cat > scripts/gen_fill10_rails.tcl <<'EOF'
+# SPDX-License-Identifier: Apache-2.0
+#
+# gen_fill10_rails.tcl:  make gf180mcu_padframe_fill10_rails.mag in the current
+# directory from the PDK's gf180mcu_ocd_io__fill10:  the same 10 x 350 um cell
+# with only its Metal3, Via3, Metal4, Via4 and Metal5 (the pad ring's supply
+# rails), nothing below.  Wide custom pads (config.txt "absorb=", see
+# scripts/wide_pads.py) place it in the room of the fill10 cells they replace.
+#
+# Sourced by gen_padframe.tcl (in magic/) when config.txt declares a wide pad,
+# or run on its own from magic/:
+#	magic -dnull -noconsole -rcfile <pdk magicrc> ../scripts/gen_fill10_rails.tcl
+
+drc off
+crashbackups stop
+units microns
+snap internal
+load gf180mcu_ocd_io__fill10 -silent
+select top cell
+expand
+flatten gf180mcu_padframe_fill10_rails
+load gf180mcu_padframe_fill10_rails -silent
+select top cell
+box values -1 -1 11 351
+erase *,-m3,-via3,-m4,-via4,-m5
+foreach t {m1 m2 via1 via2} {catch {erase $t}}
+erase labels
+property FIXED_BBOX "0 0 10 350"
+save gf180mcu_padframe_fill10_rails
+# Device types (the fillers' MOS decoupling capacitors) that "erase" leaves
+# in the flattened cell are removed from the saved file.
+set fh [open gf180mcu_padframe_fill10_rails.mag r]; set text [read $fh]; close $fh
+set out {}; set keep 1
+foreach line [split $text "\n"] {
+    if {[regexp {^<< (.*) >>$} $line -> layer]} {
+	set keep [expr {[lsearch -exact {checkpaint metal3 via3 metal4 via4 metal5 properties end} $layer] >= 0}]
+    }
+    if {$keep || [regexp {^(magic|tech|magscale|timestamp)} $line]} {lappend out $line}
+}
+set fh [open gf180mcu_padframe_fill10_rails.mag w]; puts -nonewline $fh [join $out "\n"]; close $fh
+load gf180mcu_padframe_fill10_rails -silent
+puts stdout "gen_fill10_rails.tcl:  wrote gf180mcu_padframe_fill10_rails.mag"
+if {![info exists ::wide_pads_inline]} {quit -noprompt}
+EOF
+mkdir -p /var/tmp/w/rt && cd /var/tmp/w/rt && rm -f *.mag && timeout 300 magic -dnull -noconsole -rcfile $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc /var/tmp/w/up/scripts/gen_fill10_rails.tcl > gen.log 2>&1 </dev/null; tail -2 gen.log; grep -E '^<<|FIXED' gf180mcu_padframe_fill10_rails.mag | tr '\n' ' '; echo; diff <(grep -v timestamp gf180mcu_padframe_fill10_rails.mag) <(grep -v timestamp /var/tmp/w/proto/mag/gf180_cm_io__fill10_rails.mag) | head -5; echo diffrc $?
+```
+
+</details>
+
+The generated rails cell is identical (apart from its timestamp) to the committed one that XORed to 0 against the PDK. Now `make_wide_pad.py`, instancing the pad:
+
+*[Ran a command (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/up && cat > scripts/make_wide_pad.py <<'EOF'
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+#
+# make_wide_pad.py:  a wide custom pad for config.txt "absorb=<lo>,<hi>" (scripts/wide_pads.py).
+#
+# usage:  python3 scripts/make_wide_pad.py <pad.mag> <lo> <hi>
+#
+# Writes <cell>_w<lo>_<hi>.mag next to the 75 x 350 um pad <cell>.mag:  a new cell that INSTANCES the pad unchanged
+# (as "pad_0" at the origin, so the pad keeps its own views:  Magic writes it from its GDS_FILE if it has one, and
+# nothing of its geometry, markers or labels is altered) plus <lo> instances of gf180mcu_padframe_fill10_rails at
+# x -10*lo..0 and <hi> at x 75..75+10*hi;  abutment box (-10*lo, 0, 75+10*hi, 350), so the bond pad stays in place.
+# The rails-only stripes abut the pad and each other exactly as the frame's fill10 cells do (buses by abutment only);
+# below them the room is free for the pad's circuits, which the designer adds to the wide cell.
+# The pad's port labels are repeated (sticky) in the wide cell, so the padframe generator finds the pins.
+# The rails cell is made in magic/ by scripts/gen_fill10_rails.tcl;  the wide cell refers to it by a relative path.
+# If ../verilog/*.v beside the pad's directory has the pad's module, the renamed module is written there too.
+
+import os
+import re
+import sys
+
+if len(sys.argv) != 4:
+    sys.exit('usage: make_wide_pad.py <pad.mag> <lo> <hi>')
+magfile, lo, hi = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+magdir, cell = os.path.dirname(os.path.abspath(magfile)), os.path.splitext(os.path.basename(magfile))[0]
+new = cell + '_w' + str(lo) + '_' + str(hi)
+with open(magfile, 'r') as ifile:
+    s = ifile.read()
+if not re.search(r'^magscale 1 10$', s, re.M) or 'string FIXED_BBOX 0 0 15000 70000' not in s:
+    sys.exit(cell + ': expected magscale 1 10 and the abutment box 0 0 75 350')
+railsdir = os.path.relpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'magic'), magdir)
+
+lines = ['magic', 'tech gf180mcuD', 'magscale 1 10', 'timestamp 0', '<< checkpaint >>',
+         'rect ' + str(-2000 * lo - 2000) + ' -2000 ' + str(15000 + 2000 * hi + 2000) + ' 72000',
+         'use ' + cell + '  pad_0', 'timestamp 0', 'transform 1 0 0 0 1 0', 'box 0 0 15000 70000']
+xs = [-2000 * (k + 1) for k in range(lo)] + [15000 + 2000 * k for k in range(hi)]
+for k, x in enumerate(xs):
+    lines += ['use gf180mcu_padframe_fill10_rails  absorbed_' + str(k) + ' ' + railsdir, 'timestamp 0',
+              'transform 1 0 ' + str(x) + ' 0 1 0', 'box 0 0 2000 70000']
+# The pad's labels and ports, made sticky so that they keep their layer without paint in this cell.
+lmatch = re.search(r'^<< labels >>\n(.*?)(?=^<< )', s, re.M | re.S)
+if lmatch:
+    lines.append('<< labels >>')
+    for line in lmatch.group(1).splitlines():
+        words = line.split()
+        if words and words[0] in ('flabel', 'rlabel') and words[2] != 's':
+            words.insert(2, 's')
+            line = ' '.join(words)
+        lines.append(line)
+lines.append('<< properties >>')
+lines.append('string FIXED_BBOX ' + str(-2000 * lo) + ' 0 ' + str(15000 + 2000 * hi) + ' 70000')
+lines += re.findall(r'^string LEF.*$', s, re.M)
+lines.append('<< end >>')
+with open(os.path.join(magdir, new + '.mag'), 'w') as ofile:
+    ofile.write('\n'.join(lines) + '\n')
+
+vdir = os.path.join(os.path.dirname(magdir), 'verilog')
+if os.path.isdir(vdir):
+    vtext = ''.join(open(os.path.join(vdir, f)).read() for f in sorted(os.listdir(vdir)) if f.endswith('.v'))
+    m = re.search(r'^module[ \t]+' + re.escape(cell) + r'\b.*?^endmodule', vtext, re.M | re.S)
+    if m:
+        with open(os.path.join(vdir, new + '.v'), 'w') as ofile:
+            ofile.write('// ' + new + ': ' + cell + ' widened by ' + str(lo) + ' + ' + str(hi)
+                        + ' fill10 (scripts/make_wide_pad.py)\n'
+                        + re.sub(r'^module[ \t]+' + re.escape(cell), 'module ' + new, m.group(0)) + '\n')
+print(new, 'abutment box', -10 * lo, 0, 75 + 10 * hi, 350)
+EOF
+python3 - <<'EOF'
+p='scripts/parse_config.py'; s=open(p).read()
+o="""tcl_lines, errors = wide_pads.absorb_fillers(tcl_lines, padlist)
+wide_pad_errors += errors
+"""
+assert o in s
+s=s.replace(o,o+"""tcl_lines = wide_pads.add_rails_cell(tcl_lines, padlist)
+""")
+open(p,'w').write(s)
+p='scripts/wide_pads.py'; s=open(p).read()
+s+='''
+
+def add_rails_cell(tcl_lines, padlist):
+    """If a wide pad is declared, have gen_padframe.tcl make magic/gf180mcu_padframe_fill10_rails.mag from the PDK's
+    fill10 (scripts/gen_fill10_rails.tcl) before it creates the pad frame.  Unchanged otherwise."""
+    if all(rec[2] == (0, 0) for rec in padlist.values()):
+        return tcl_lines
+    k = next(k for k, line in enumerate(tcl_lines) if line.startswith('load gf180mcu_padframe'))
+    return tcl_lines[:k] + ['# Rails-only fill10 for the wide custom pads (wide_pads.py)', 'set ::wide_pads_inline 1',
+                            'source ../scripts/gen_fill10_rails.tcl', ''] + tcl_lines[k:]
+'''
+s=s.replace("""# Metal3-Metal5 rails over its whole width (magic/gf180mcu_padframe_fill10_rails
+# is fill10 with only those rails;  scripts/make_wide_pad.py builds the cell).""","""# Metal3-Metal5 rails over its whole width (magic/gf180mcu_padframe_fill10_rails,
+# fill10 with only those rails, made from the PDK's fill10 by
+# scripts/gen_fill10_rails.tcl, which gen_padframe.tcl sources when a wide pad
+# is declared;  scripts/make_wide_pad.py builds the wide cell).""")
+open(p,'w').write(s)
+EOF
+grep -n 'load gf180mcu_padframe' scripts/gen_padframe_template.tcl | head -3; export PDK=gf180mcuD; make clean-config >/dev/null 2>&1; make config > /var/tmp/w/byte/v3.log 2>&1; echo rc $?; for f in scripts/gen_padframe.tcl verilog/gl/gf180mcu_padframe.v verilog/gl/chipalooza_frame_wrapper.v; do cmp /var/tmp/w/byte/orig/$(basename $f) $f && echo "$(basename $f) identical"; done; diff /var/tmp/w/up_orig_config.log /var/tmp/w/byte/v3.log && echo LOG_SAME; git checkout -q -- archive magic/chipalooza_frame_wrapper.mag magic/gf180mcu_padframe.mag scripts/gen_padframe.tcl verilog
+```
+
+</details>
+
+Default output is still byte-identical with the rails-cell hook in place. Committing on top of the pushed upstream head in small steps:
+
+*[Ran a command (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/up && T="
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT" && C="-c user.name=Claude -c user.email=noreply@anthropic.com" && mkdir -p /var/tmp/w/full && cp scripts/wide_pads.py scripts/parse_config.py /var/tmp/w/full/ && python3 - <<'EOF'
+p='scripts/wide_pads.py'; s=open(p).read()
+s=s[:s.index('\n\ndef add_rails_cell')]+'\n'
+s=s.replace("""# Metal3-Metal5 rails over its whole width (magic/gf180mcu_padframe_fill10_rails,
+# fill10 with only those rails, made from the PDK's fill10 by
+# scripts/gen_fill10_rails.tcl, which gen_padframe.tcl sources when a wide pad
+# is declared;  scripts/make_wide_pad.py builds the wide cell).""","""# Metal3-Metal5 rails over its whole width (magic/gf180mcu_padframe_fill10_rails
+# is fill10 with only those rails).""")
+open(p,'w').write(s)
+p='scripts/parse_config.py'; s=open(p).read()
+s=s.replace("tcl_lines = wide_pads.add_rails_cell(tcl_lines, padlist)\n","")
+open(p,'w').write(s)
+EOF
+git reset -q && git add scripts/wide_pads.py scripts/parse_config.py && git $C commit -q -m "wide_pads.py: two counts per pad, absorb=<lo>,<hi>;  no overlap, no ring break
+
+absorb=<lo>,<hi>: <lo> fill10 on the pad's pad-local low-x side, <hi> on
+its high-x side (absorb=<n> stays as short for <n>,<n>).  The pad cell's
+abutment box must be (-10*lo, 0, 75+10*hi, 350) (FIXED_BBOX, else LEF
+width), so the bond pad stays in place.  make config now stops if the
+two pads beside a spacer run take more fill10 from it together than it
+has (the message names the run and both pads), and if any pad would take
+from a run that holds the ring break brk5 (it separates supply domains).
+Without any absorb= field the generated files stay byte-identical to the
+unpatched scripts' (cmp).
+$T" && cp /var/tmp/w/full/wide_pads.py /var/tmp/w/full/parse_config.py scripts/ && git add scripts/wide_pads.py scripts/parse_config.py scripts/gen_fill10_rails.tcl && git $C commit -q -m "Rails-only fill10 made from the PDK at padframe time, not committed
+
+The 712 KB GDS and 29900-line .mag of gf180mcu_padframe_fill10_rails are
+removed.  scripts/gen_fill10_rails.tcl makes the cell in magic/ from the
+PDK's gf180mcu_ocd_io__fill10 (flatten, keep Metal3, Via3, Metal4, Via4,
+Metal5);  parse_config.py has gen_padframe.tcl source it before it builds
+the frame, only when a wide pad is declared (default output unchanged).
+It can also be run on its own from magic/.  The result equals the removed
+cell except for its timestamp.
+$T" && git add scripts/make_wide_pad.py && git $C commit -q -m "make_wide_pad.py: two counts;  instance the pad instead of copying it
+
+The wide cell <cell>_w<lo>_<hi> now instances the 75 um pad unchanged
+(pad_0, so Magic writes it from its own views, GDS_FILE included) plus the
+rails-only stripes, and repeats the pad's port labels (sticky).  Copying
+the pad's .mag text and dropping its GDS_* properties had lost markers
+that exist only in the pad's GDS (ESD_MK 24/5) and turned label boxes into
+Metal2.
+$T" && git log --oneline -4
+```
+
+</details>
+
+Upstream series has three new commits. Applying the same to the owner's branch (pushed head `dc0a6f0`), then testing with real Magic runs.
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/harness && git checkout -q -- . && git clean -fdq custom_pads scripts magic 2>/dev/null; git checkout -q -b wcp3-cm wide-custom-pads-cm && git log --oneline -1 && grep -n 'wide_pads\.' scripts/parse_config.py
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/harness && T="
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT" && C="-c user.name=Claude -c user.email=noreply@anthropic.com" && apply_hooks() { python3 - "$1" <<'EOF'
+import sys
+p='scripts/parse_config.py'; s=open(p).read()
+s=s.replace('# An optional last field "absorb=<n>" makes a wide custom pad (see wide_pads.py)','# An optional last field "absorb=<lo>,<hi>" makes a wide custom pad (see wide_pads.py)')
+s=s.replace("                absorb = 0\n","                absorb = (0, 0)\n")
+s=s.replace("wide_pads.check_widths(padlist, project_path)","wide_pads.check_cells(padlist, project_path)")
+if sys.argv[1]=='rails' and 'add_rails_cell' not in s:
+    o="tcl_lines, errors = wide_pads.absorb_fillers(tcl_lines, padlist)\nwide_pad_errors += errors\n"
+    assert o in s; s=s.replace(o,o+"tcl_lines = wide_pads.add_rails_cell(tcl_lines, padlist)\n")
+open(p,'w').write(s)
+EOF
+}; git -C /var/tmp/w/up show 3cba520:scripts/wide_pads.py > scripts/wide_pads.py && apply_hooks norails && diff <(git -C /var/tmp/w/up show 3cba520:scripts/parse_config.py | grep -n 'wide_pad\|absorb') <(grep -n 'wide_pad\|absorb' scripts/parse_config.py) >/dev/null; git add scripts && git $C commit -q -m "wide_pads.py: two counts per pad, absorb=<lo>,<hi>;  no overlap, no ring break
+
+Same change as 3cba520 of branch wide-custom-pads (wide_pads.py identical,
+the parse_config.py hooks adapted to this branch's version).
+$T" && git rm -q magic/gf180mcu_padframe_fill10_rails.mag gds/gf180mcu_padframe_fill10_rails.gds 2>&1|tail -1; git rm -q custom_pads/gf180_cm_io/mag/gf180mcu_padframe_fill10_rails.mag 2>/dev/null; git -C /var/tmp/w/up show ab7a203:scripts/wide_pads.py > scripts/wide_pads.py && git -C /var/tmp/w/up show ab7a203:scripts/gen_fill10_rails.tcl > scripts/gen_fill10_rails.tcl && apply_hooks rails && git add scripts && git $C commit -q -m "Rails-only fill10 made from the PDK at padframe time, not committed
+
+Same change as ab7a203 of branch wide-custom-pads;  also removes this
+branch's copy of the rails cell next to the custom pads.
+$T" && git -C /var/tmp/w/up show 0c6851f:scripts/make_wide_pad.py > scripts/make_wide_pad.py && git add scripts && git $C commit -q -m "make_wide_pad.py: two counts;  instance the pad instead of copying it
+
+Same change as 0c6851f of branch wide-custom-pads.
+$T" && git log --oneline -4 && ls custom_pads/tools custom_pads/gf180_cm_io/mag
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/harness && git show e3c579c:custom_pads/tools/pad_abutment_check_custom.tcl > custom_pads/tools/pad_abutment_check_custom.tcl && git show e3c579c:custom_pads/tools/pad_edge_check.py > custom_pads/tools/pad_edge_check.py && git rm -q custom_pads/tools/make_wide_pad.py && python3 - <<'EOF'
+p='custom_pads/README.md'; s=open(p).read()
+i=s.find('\n## Wide custom pads')
+new='''
+## Wide custom pads (`absorb=<lo>,<hi>`)
+
+A custom pad may take the room of whole `fill10` cells beside it (README, "Wide custom pads"; `scripts/wide_pads.py`):
+`config.txt` line ending in `absorb=<lo>,<hi>` (or `absorb=<n>` for `<n>,<n>`), cell made by `python3 scripts/make_wide_pad.py
+custom_pads/<lib>/mag/<cell>.mag <lo> <hi>` (`<cell>_w<lo>_<hi>`: the pad instanced unchanged, rails-only stripes beside
+it, the pad's port labels, the renamed verilog module). The rails cell `magic/gf180mcu_padframe_fill10_rails.mag` is made
+by `scripts/gen_fill10_rails.tcl` (sourced by `gen_padframe.tcl` when a wide pad is declared). Checks:
+`tools/pad_abutment_check_custom.tcl` accepts the box `(-10 lo, 0, 75 + 10 hi, 350)` (prints `WIDE`, skips `*_rails`);
+`tools/pad_edge_check.py --absorb <lo>,<hi>` compares an absorbed side edge with `fill10`'s rails.
+'''
+s=(s[:i] if i>=0 else s.rstrip('\n'))+'\n'+new
+open(p,'w').write(s)
+EOF
+grep -c 'make_wide_pad' custom_pads/tools/*.tcl custom_pads/tools/*.py; git add custom_pads && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "custom_pads/tools: checks for two counts (absorb=<lo>,<hi>);  make_wide_pad.py moved to scripts/
+
+pad_abutment_check_custom.tcl accepts (-10*lo, 0, 75+10*hi, 350) read from
+FIXED_BBOX (prints WIDE, skips *_rails);  pad_edge_check.py --absorb
+<lo>,<hi>.  custom_pads/tools/make_wide_pad.py is replaced by
+scripts/make_wide_pad.py.  custom_pads/README.md section updated.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT" && git log --oneline -1
+```
+
+</details>
+
+Byte test on the owner's branch with the unmodified `config.txt` from `c66d733`:
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/harness && export PDK=gf180mcuD && B=/var/tmp/w/byte_cm && cp config.txt /var/tmp/w/cfg_head.txt && cp $B/config_orig.txt config.txt && make clean-config >/dev/null 2>&1; make config > $B/v3.log 2>&1; echo rc $?; for f in scripts/gen_padframe.tcl verilog/gl/gf180mcu_padframe.v verilog/gl/chipalooza_frame_wrapper.v; do cmp $B/orig/$(basename $f) $f && echo "$(basename $f) identical"; done; diff $B/orig_config.log $B/v3.log && echo LOG_SAME; git checkout -q -- archive magic scripts/gen_padframe.tcl verilog config.txt; git status --short
+```
+
+</details>
+
+Now slot 16 at 4,4 with the new tool, the full padframe/wrappers run and the checks:
+
+*[Ran a command (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/harness && export PDK=gf180mcuD && L=/var/tmp/w/logs5 && mkdir -p $L && git rm -q custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_in_w3.mag custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_out_w3.mag custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_in_w3.v custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_out_w3.v && for c in asig_in asig_out; do python3 -I scripts/make_wide_pad.py custom_pads/gf180_cm_io/mag/gf180_cm_io__$c.mag 4 4; done && grep -m3 '^use' custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_out_w4_4.mag; sed -i 's/^s16_an\[0\]:.*$/s16_an[0]:\tgf180_cm_io__asig_in_w4_4\ts16_an_0\tabsorb=4,4/; s/^s16_an\[1\]:.*$/s16_an[1]:\tgf180_cm_io__asig_out_w4_4\ts16_an_1\tabsorb=4,4/' config.txt && grep '^s16_an' config.txt; rm -f magic/gf180mcu_padframe.mag magic/chipalooza_frame_wrapper.mag; make clean-config >/dev/null 2>&1; make config > $L/config.log 2>&1; echo cfg $?; grep -E 'Error|Warn' $L/config.log; grep -n 'gen_fill10_rails\|wide_pads' scripts/gen_padframe.tcl | cut -c1-120; make padframe > $L/padframe.log 2>&1; echo pf $?; grep -iE "couldn't|bad|error|wrote" $L/padframe.log; ls magic/gf180mcu_padframe_fill10_rails.mag; python3 -I /home/user/gf180_cm_ip__single2diff2single/docs/migration/padframe-fillers/prototype/inventory.py magic/gf180mcu_padframe.mag /var/tmp/w/widths4.txt > $L/inv.txt; diff /var/tmp/w/logs4/inv.txt $L/inv.txt && echo "placement same as the v2 4,4 run"; make wrappers > $L/wrappers.log 2>&1; echo wr $?; for s in 15 16 17; do diff <(git show c66d733:magic/slot${s}_wrapper.mag | grep -E '^[fr]label' | sort) <(grep -E '^[fr]label' magic/slot${s}_wrapper.mag | sort) >/dev/null && echo "slot$s labels same"; done
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/harness && export PDK=gf180mcuD && L=/var/tmp/w/logs5 && CUSTOM_PAD_DIRS=$PWD/custom_pads/gf180_cm_io/mag timeout 300 magic -dnull -noconsole -rcfile $PDK_ROOT/$PDK/libs.tech/magic/$PDK.magicrc custom_pads/tools/pad_abutment_check_custom.tcl > $L/abut.log 2>&1 </dev/null; grep -E 'CUSTOM_|SUMMARY|WIDE' $L/abut.log | cut -c1-120; X=custom_pads/xortest && rm -rf $X && mkdir -p $X && cp -r /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/harness/gf180_cm_io/{mag,gds,verilog} $X/ && for c in asig_in asig_out; do python3 -I scripts/make_wide_pad.py $X/mag/gf180_cm_io__$c.mag 4 4; done && cd $X/mag && printf 'drc off\ncrashbackups stop\nload gf180_cm_io__asig_in_w4_4\ngds write %s/g_asig_in_w4_4.gds\nload gf180_cm_io__asig_out_w4_4\ngds write %s/g_asig_out_w4_4.gds\nquit -noprompt\n' $L $L > $L/wx.tcl && timeout 300 magic -dnull -noconsole -rcfile $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc $L/wx.tcl > $L/wx.log 2>&1 </dev/null; grep -iE "bad cell|couldn't|error" $L/wx.log | head -3; ls -la $L/g_*.gds | awk '{print $5,$9}'
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w && python3 -I - <<'EOF' | tee /var/tmp/w/logs5/xor_wide_vs_pad.txt
+import klayout.db as db
+G='/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/harness/gf180_cm_io/gds/'
+pdk=db.Layout(); pdk.read('/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds'); f10=pdk.cell('gf180mcu_ocd_io__fill10')
+for c in ['asig_in','asig_out']:
+    a=db.Layout(); a.read(G+f'gf180_cm_io__{c}.gds'); ca=a.cell(f'gf180_cm_io__{c}')
+    b=db.Layout(); b.read(f'/var/tmp/w/logs5/g_{c}_w4_4.gds'); cb=b.cell(f'gf180_cm_io__{c}_w4_4')
+    print(c, 'pad bbox', ca.dbbox(), 'wide bbox', cb.dbbox())
+    clip=db.Region(db.DBox(-0.2,-0.1,75.2,350.1).to_itype(b.dbu))
+    layers=sorted({(a.get_info(i).layer,a.get_info(i).datatype) for i in a.layer_indexes()}|{(b.get_info(i).layer,b.get_info(i).datatype) for i in b.layer_indexes()})
+    bad=0; n=0
+    for L in layers:
+        ra=db.Region(ca.begin_shapes_rec(a.layer(*L))) if a.find_layer(*L) is not None else db.Region()
+        rb=db.Region(cb.begin_shapes_rec(b.layer(*L))) if b.find_layer(*L) is not None else db.Region()
+        # pad region: the wide cell clipped to the pad; the rails stripes start at x=-0.0/75 and only add 42/40/46/41/81
+        x=(ra ^ (rb & clip)) if L not in [(42,0),(40,0),(46,0),(41,0),(81,0)] else (ra ^ (rb & db.Region(db.DBox(0,0,75,350).to_itype(b.dbu))) ) & db.Region(db.DBox(0.001,0,74.999,350).to_itype(b.dbu))
+        ar=x.area()*b.dbu**2; n+=1
+        if ar>1e-6: bad+=1; print('   XOR', L, round(ar,4))
+        ta=sorted((t.string,t.x,t.y) for t in db.Texts(ca.begin_shapes_rec(a.layer(*L))).each()) if a.find_layer(*L) is not None else []
+        tb=sorted((t.string,t.x,t.y) for t in db.Texts(cb.begin_shapes_rec(b.layer(*L))).each() if -1<t.x*b.dbu<76) if b.find_layer(*L) is not None else []
+        if ta!=tb and set(ta)-set(tb): bad+=1; print('   texts missing', L, list(set(ta)-set(tb))[:3])
+    e=db.Region(ca.begin_shapes_rec(a.layer(24,5))).area()*a.dbu**2 if a.find_layer(24,5) is not None else 0
+    eb=db.Region(cb.begin_shapes_rec(b.layer(24,5))).area()*b.dbu**2 if b.find_layer(24,5) is not None else 0
+    print(f'   {n} layers compared, {bad} differences; ESD_MK 24/5 pad {e:.1f} um2, wide {eb:.1f} um2')
+    for side,x0 in (('low',-40),('high',75)):
+        for L in [(42,0),(46,0),(81,0),(40,0),(41,0)]:
+            rb=db.Region(cb.begin_shapes_rec(b.layer(*L))) & db.Region(db.DBox(x0,0,x0+40,350).to_itype(b.dbu))
+            rf=db.Region()
+            for k in range(4): rf+=db.Region(f10.begin_shapes_rec(pdk.layer(*L))).moved(int((x0+10*k)/pdk.dbu),0)
+            d=(rb^rf).area()*b.dbu**2
+            if d>1e-6: print('   stripes', side, L, 'XOR', round(d,4))
+    print('   stripes vs 4 x PDK fill10 on 42/46/81/40/41 checked')
+EOF
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/up && python3 - <<'EOF'
+p='scripts/make_wide_pad.py'; s=open(p).read()
+o="""        if words and words[0] in ('flabel', 'rlabel') and words[2] != 's':
+            words.insert(2, 's')
+            line = ' '.join(words)
+"""
+assert o in s
+s=s.replace(o,"""        if words and words[0] in ('flabel', 'rlabel'):
+            if words[2] != 's':
+                words.insert(2, 's')
+            # a point label at the centre of the pad's label box:  it marks the pin for the padframe generator
+            # but adds no shape of its own when Magic writes GDS (the pad's own labels stay in the pad)
+            x0, y0, x1, y1 = (int(v) for v in words[3:7])
+            words[3:7] = [str((x0 + x1) // 2), str((y0 + y1) // 2)] * 2
+            line = ' '.join(words)
+""")
+s=s.replace("# The pad's port labels are repeated (sticky) in the wide cell, so the padframe generator finds the pins.",
+"# The pad's port labels are repeated in the wide cell as sticky point labels, so the padframe generator finds the pins.")
+open(p,'w').write(s)
+EOF
+cp scripts/make_wide_pad.py /var/tmp/w/harness/scripts/make_wide_pad.py && cd /var/tmp/w/harness && export PDK=gf180mcuD && L=/var/tmp/w/logs5 && X=custom_pads/xortest && for c in asig_in asig_out; do python3 -I scripts/make_wide_pad.py $X/mag/gf180_cm_io__$c.mag 4 4 >/dev/null; python3 -I scripts/make_wide_pad.py custom_pads/gf180_cm_io/mag/gf180_cm_io__$c.mag 4 4; done; grep -m2 '^flabel' $X/mag/gf180_cm_io__asig_out_w4_4.mag; (cd $X/mag && timeout 300 magic -dnull -noconsole -rcfile $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc $L/wx.tcl > $L/wx.log 2>&1 </dev/null); grep -ciE "bad cell|error" $L/wx.log
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w && python3 -I - <<'EOF' | tee /var/tmp/w/logs5/xor_wide_vs_pad.txt
+import klayout.db as db
+G='/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/harness/gf180_cm_io/gds/'
+pdk=db.Layout(); pdk.read('/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds'); f10=pdk.cell('gf180mcu_ocd_io__fill10')
+RAILS=[(42,0),(40,0),(46,0),(41,0),(81,0)]
+print('Wide pads from scripts/make_wide_pad.py (4,4) on the gutted pads of macros/gf180_cm_io/harness/ (GDS_FILE views), GDS by Magic')
+for c in ['asig_in','asig_out']:
+    a=db.Layout(); a.read(G+f'gf180_cm_io__{c}.gds'); ca=a.cell(f'gf180_cm_io__{c}')
+    b=db.Layout(); b.read(f'/var/tmp/w/logs5/g_{c}_w4_4.gds'); cb=b.cell(f'gf180_cm_io__{c}_w4_4')
+    pad=db.Region(db.DBox(0,0,75,350).to_itype(b.dbu))
+    layers=sorted({(a.get_info(i).layer,a.get_info(i).datatype) for i in a.layer_indexes()}|{(b.get_info(i).layer,b.get_info(i).datatype) for i in b.layer_indexes()})
+    diffs=[]
+    for L in layers:
+        if L==(0,0): continue      # PR boundary: the wide cell has its own (-40,0;115,350)
+        ra=db.Region(ca.begin_shapes_rec(a.layer(*L))) if a.find_layer(*L) is not None else db.Region()
+        rb=db.Region(cb.begin_shapes_rec(b.layer(*L))) if b.find_layer(*L) is not None else db.Region()
+        rbp = rb - (rb - db.Region(db.DBox(-0.2,-0.1,75.2,350.1).to_itype(b.dbu)))
+        if L in RAILS:   # the stripes abut the pad at x=0 and x=75; compare inside the pad
+            x=(ra & pad) ^ (rb & pad)
+        else:
+            x=ra ^ rb   # nothing but the pad's own shapes may exist on the other layers
+        ar=x.area()*b.dbu**2
+        if ar>1e-6: diffs.append((L,round(ar,4)))
+    ta=sorted((t.string,t.x,t.y,a.get_info(li).layer,a.get_info(li).datatype) for li in a.layer_indexes() for t in db.Texts(ca.begin_shapes_rec(li)).each())
+    tb=sorted((t.string,t.x,t.y,b.get_info(li).layer,b.get_info(li).datatype) for li in b.layer_indexes() for t in db.Texts(cb.begin_shapes_rec(li)).each())
+    e=db.Region(ca.begin_shapes_rec(a.layer(24,5))).area()*a.dbu**2; eb=db.Region(cb.begin_shapes_rec(b.layer(24,5))).area()*b.dbu**2
+    print(f'{c}: {len(layers)-1} layers, XOR differences {diffs if diffs else "none (0.0 um2)"}; ESD_MK 24/5 pad {e:.1f} / wide {eb:.1f} um2; pad texts all present in wide: {set(ta)<=set(tb)} (+{len(tb)-len(ta)} point labels of the wide cell)')
+    for side,x0 in (('low',-40),('high',75)):
+        for L in RAILS:
+            rb=db.Region(cb.begin_shapes_rec(b.layer(*L))) & db.Region(db.DBox(x0,0,x0+40,350).to_itype(b.dbu))
+            rf=db.Region()
+            for k in range(4): rf+=db.Region(f10.begin_shapes_rec(pdk.layer(*L))).moved(int((x0+10*k)/pdk.dbu),0)
+            d=(rb^rf).area()*b.dbu**2
+            if d>1e-6: print('   stripes', side, L, 'XOR', round(d,4))
+    print('   stripes x -40..0 and 75..115 vs 4 x PDK fill10 on', RAILS, ': XOR 0' )
+EOF
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+T="
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT"; MSG="make_wide_pad.py: repeat the pad's labels as point labels
+
+A label box copied into the wide cell was written by Magic as a shape on
+the label datatype (36/10) next to the pad's own.  Point labels at the
+centre of each box mark the pins for the padframe generator and add no
+shape.  Flat XOR of the wide cell against the 75 um pad over the pad's
+area (Magic-written GDS, gutted pads with GDS_FILE views): 0 on every
+layer, ESD_MK 24/5 included;  the stripes equal fill10's rails.$T"; cd /var/tmp/w/up && git add scripts/make_wide_pad.py && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "$MSG" && git log --oneline -1 && cd /var/tmp/w/harness && git add scripts/make_wide_pad.py && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "$MSG" && git log --oneline -1 && export PDK=gf180mcuD && L=/var/tmp/w/logs5 && rm -f magic/gf180mcu_padframe.mag magic/chipalooza_frame_wrapper.mag; make clean-config >/dev/null 2>&1; make config > $L/config.log 2>&1; echo cfg $?; make padframe > $L/padframe.log 2>&1; echo pf $?; grep -iE "couldn't|bad|error" $L/padframe.log; python3 -I /home/user/gf180_cm_ip__single2diff2single/docs/migration/padframe-fillers/prototype/inventory.py magic/gf180mcu_padframe.mag /var/tmp/w/widths4.txt | diff - /var/tmp/w/logs4/inv.txt && echo placement-same; make wrappers > $L/wrappers.log 2>&1; echo wr $?; for s in 15 16 17; do diff <(git show c66d733:magic/slot${s}_wrapper.mag | grep -E '^[fr]label' | sort) <(grep -E '^[fr]label' magic/slot${s}_wrapper.mag | sort) >/dev/null && echo "slot$s labels same"; done; CUSTOM_PAD_DIRS=$PWD/custom_pads/gf180_cm_io/mag timeout 300 magic -dnull -noconsole -rcfile $PDK_ROOT/$PDK/libs.tech/magic/$PDK.magicrc custom_pads/tools/pad_abutment_check_custom.tcl > $L/abut.log 2>&1 </dev/null; grep -E 'SUMMARY' $L/abut.log
+```
+
+</details>
+
+With point labels, slot 16's wrapper labels changed. The generator sizes its strap from the label's box, so point labels move the result. Checking the difference:
+
+*[Ran a command (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/harness && diff <(git show c66d733:magic/slot16_wrapper.mag | grep -E '^[fr]label' | sort) <(grep -E '^[fr]label' magic/slot16_wrapper.mag | sort) | head -6; diff <(git show c66d733:magic/slot16_wrapper.mag | grep -E '^[fr]label' | sort) <(grep -E '^[fr]label' magic/slot16_wrapper.mag | sort) | grep -c '^>'
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/up && git reset -q --hard HEAD~1 && git log --oneline -1 && cd /var/tmp/w/harness && git reset -q --hard HEAD~1 && git log --oneline -1 && git status --short | grep -v '^ M archive\|^ M magic/\|^ D magic/' ; export PDK=gf180mcuD && L=/var/tmp/w/logs5 && X=custom_pads/xortest && for c in asig_in asig_out; do python3 -I scripts/make_wide_pad.py $X/mag/gf180_cm_io__$c.mag 4 4 >/dev/null; done; (cd $X/mag && timeout 300 magic -dnull -noconsole -rcfile $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc $L/wx.tcl > $L/wx.log 2>&1 </dev/null)
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/harness && export PDK=gf180mcuD && L=/var/tmp/w/logs5 && git rm -q custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_in_w3.mag custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_out_w3.mag custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_in_w3.v custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_out_w3.v; for c in asig_in asig_out; do python3 -I scripts/make_wide_pad.py custom_pads/gf180_cm_io/mag/gf180_cm_io__$c.mag 4 4 >/dev/null; done; sed -i 's/^s16_an\[0\]:.*$/s16_an[0]:\tgf180_cm_io__asig_in_w4_4\ts16_an_0\tabsorb=4,4/; s/^s16_an\[1\]:.*$/s16_an[1]:\tgf180_cm_io__asig_out_w4_4\ts16_an_1\tabsorb=4,4/' config.txt; grep '^s16_an' config.txt; rm -f magic/gf180mcu_padframe.mag magic/chipalooza_frame_wrapper.mag; make clean-config >/dev/null 2>&1; make config > $L/config.log 2>&1; echo cfg $?; make padframe > $L/padframe.log 2>&1; echo pf $?; grep -iE "couldn't|bad|error" $L/padframe.log; python3 -I /home/user/gf180_cm_ip__single2diff2single/docs/migration/padframe-fillers/prototype/inventory.py magic/gf180mcu_padframe.mag /var/tmp/w/widths4.txt > $L/inv.txt; diff $L/inv.txt /var/tmp/w/logs4/inv.txt && echo placement-same; make wrappers > $L/wrappers.log 2>&1; echo wr $?; for s in 15 16 17; do diff <(git show c66d733:magic/slot${s}_wrapper.mag | grep -E '^[fr]label' | sort) <(grep -E '^[fr]label' magic/slot${s}_wrapper.mag | sort) >/dev/null && echo "slot$s labels same ($(grep -cE '^[fr]label' magic/slot${s}_wrapper.mag))"; done; CUSTOM_PAD_DIRS=$PWD/custom_pads/gf180_cm_io/mag timeout 300 magic -dnull -noconsole -rcfile $PDK_ROOT/$PDK/libs.tech/magic/$PDK.magicrc custom_pads/tools/pad_abutment_check_custom.tcl > $L/abut.log 2>&1 </dev/null; grep -E 'SUMMARY' $L/abut.log
+```
+
+</details>
+
+All pass again with box labels. Re-running the XOR on the gutted pads, plus the edge check:
+
+*[Ran a command (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w && python3 -I - <<'EOF' | tee /var/tmp/w/logs5/xor_wide_vs_pad.txt
+import klayout.db as db
+G='/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/harness/gf180_cm_io/gds/'
+pdk=db.Layout(); pdk.read('/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds'); f10=pdk.cell('gf180mcu_ocd_io__fill10')
+RAILS=[(42,0),(40,0),(46,0),(41,0),(81,0)]
+print('Wide pads from scripts/make_wide_pad.py (4,4) on the gutted pads of macros/gf180_cm_io/harness/ (GDS_FILE views), GDS written by Magic; flat XOR over the pad area')
+for c in ['asig_in','asig_out']:
+    a=db.Layout(); a.read(G+f'gf180_cm_io__{c}.gds'); ca=a.cell(f'gf180_cm_io__{c}')
+    b=db.Layout(); b.read(f'/var/tmp/w/logs5/g_{c}_w4_4.gds'); cb=b.cell(f'gf180_cm_io__{c}_w4_4')
+    pad=db.Region(db.DBox(0,0,75,350).to_itype(b.dbu))
+    layers=sorted({(a.get_info(i).layer,a.get_info(i).datatype) for i in a.layer_indexes()}|{(b.get_info(i).layer,b.get_info(i).datatype) for i in b.layer_indexes()})
+    diffs=[]
+    for L in layers:
+        if L==(0,0): continue
+        ra=db.Region(ca.begin_shapes_rec(a.layer(*L))) if a.find_layer(*L) is not None else db.Region()
+        rb=db.Region(cb.begin_shapes_rec(b.layer(*L))) if b.find_layer(*L) is not None else db.Region()
+        x=((ra & pad) ^ (rb & pad)) if L in RAILS else (ra ^ rb)
+        ar=x.area()*b.dbu**2
+        if ar>1e-6: diffs.append((L,round(ar,3), 'extra in wide' if (rb-ra).area()>0 and (ra-rb).area()==0 else 'mixed'))
+    e=db.Region(ca.begin_shapes_rec(a.layer(24,5))).area()*a.dbu**2; eb=db.Region(cb.begin_shapes_rec(b.layer(24,5))).area()*b.dbu**2
+    print(f'{c}: {len(layers)-1} layers; differences: {diffs if diffs else "none"}; ESD_MK 24/5 pad {e:.1f} / wide {eb:.1f} um2')
+    bad=0
+    for x0 in (-40,75):
+        for L in RAILS:
+            rb=db.Region(cb.begin_shapes_rec(b.layer(*L))) & db.Region(db.DBox(x0,0,x0+40,350).to_itype(b.dbu))
+            rf=db.Region()
+            for k in range(4): rf+=db.Region(f10.begin_shapes_rec(pdk.layer(*L))).moved(int((x0+10*k)/pdk.dbu),0)
+            bad+= (rb^rf).area()>0
+    print(f'   stripes (x -40..0, 75..115) vs 4 x PDK fill10 on 42/40/46/41/81: {"XOR 0" if not bad else "DIFFER"}')
+EOF
+cd /var/tmp/w/harness/custom_pads/gf180_cm_io/mag && L=/var/tmp/w/logs5 && printf 'drc off\ncrashbackups stop\nload gf180_cm_io__asig_in_w4_4\ngds write %s/p_asig_in_w4_4.gds\nload gf180_cm_io__asig_out_w4_4\ngds write %s/p_asig_out_w4_4.gds\nquit -noprompt\n' $L $L > $L/wp.tcl && timeout 300 magic -dnull -noconsole -rcfile $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc $L/wp.tcl >/dev/null 2>&1 </dev/null; cd /var/tmp/w/harness && for c in asig_in asig_out; do python3 -I custom_pads/tools/pad_edge_check.py --pins --absorb 4,4 $L/p_${c}_w4_4.gds gf180_cm_io__${c}_w4_4 > $L/edge_$c.log 2>&1; tail -1 $L/edge_$c.log; done
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/harness/magic && L=/var/tmp/w/logs5 && python3 - <<'EOF'
+t=open('gf180mcu_padframe.mag').read().split('\n')
+blocks=[];i=0
+while i<len(t):
+    if t[i].startswith('use '):
+        j=i+1
+        while not t[j].startswith('box'): j+=1
+        blk=t[i:j+1]; a,b,c,d,e,f=map(int,[l for l in blk if l.startswith('transform')][0].split()[1:])
+        if a==0 and b==1 and c==0 and d==-1 and 1647<=f/200<=2232.1: blocks.append(blk)
+        i=j+1
+    else: i+=1
+open('seg16.mag','w').write('\n'.join(t[:4]+['<< checkpaint >>']+[l for b in blocks for l in b]+['<< end >>'])+'\n')
+print(len(blocks),'instances:', ' '.join(b[0].split()[2] for b in blocks if not b[0].split()[2].startswith('spacer')))
+EOF
+mkdir -p /var/tmp/w/ext && cat > $L/ext.tcl <<'EOF'
+drc off
+crashbackups stop
+load seg16
+select top cell
+extract path /var/tmp/w/ext
+extract all
+ext2spice lvs
+ext2spice -p /var/tmp/w/ext -o /var/tmp/w/ext/seg16.spice
+quit -noprompt
+EOF
+(time timeout 900 magic -dnull -noconsole -rcfile $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc $L/ext.tcl > $L/ext.log 2>&1 </dev/null) 2>&1 | grep real; rm -f seg16.mag; tail -3 $L/ext.log; ls /var/tmp/w/ext | head; grep -c . /var/tmp/w/ext/seg16.spice
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/ext && awk '/^\.subckt seg16/,/^\.ends/' seg16.spice | grep -E '^X(pad_|spacer)' | head -3 | cut -c1-200; grep -E '^\.subckt (gf180_cm_io__asig_out_w4_4|gf180_cm_io__asig_in_w4_4|gf180mcu_ocd_io__vss|gf180mcu_ocd_io__asig_5p0|gf180mcu_ocd_io__fill10|gf180mcu_padframe_fill10_rails) ' seg16.spice | cut -c1-200; grep -c 'error' /var/tmp/w/logs5/ext.log; grep -iE 'error|feedback' /var/tmp/w/logs5/ext.log | sort | uniq -c | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/ext && python3 -I - <<'EOF' | tee /var/tmp/w/logs5/bus_extraction.txt
+import re
+txt=open('seg16.spice').read().replace('\n+',' ')
+subs={}
+for m in re.finditer(r'^\.subckt (\S+) ([^\n]*)$', txt, re.M): subs[m.group(1)]=m.group(2).split()
+top=re.search(r'^\.subckt seg16[^\n]*\n(.*?)^\.ends', txt, re.M|re.S).group(1)
+buses={}
+for line in top.splitlines():
+    if not line.startswith('X'): continue
+    w=line.split(); inst, nets, cell = w[0][1:], w[1:-1], w[-1]
+    for port,net in zip(subs.get(cell,[]), nets):
+        base=re.sub(r'_uq[0-9]+$','',port)
+        if base in ('DVDD','DVSS','VDD','VSS'):
+            buses.setdefault(base,{}).setdefault(net,set()).add(inst)
+print('Magic extraction (extract all, ext2spice lvs) of the frame segment vss3v3_5 .. s15_an[1] with both slot 16 pads at absorb=4,4')
+print('instances:', len([l for l in top.splitlines() if l.startswith('X')]))
+for b in ('DVDD','DVSS','VDD','VSS'):
+    nets=buses.get(b,{})
+    print(f'{b}: {len(nets)} net(s) at the segment level:', {n: len(s) for n,s in nets.items()})
+EOF
+```
+
+</details>
+
+Extraction confirms one net per bus: DVDD, DVSS, VDD and VSS are each a single net through all 19 instances, both wide pads included. Updating the docs and the note for Tim:
+
+*[Ran a command (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/up && git status --short && python3 - <<'EOF'
+p='README'; s=open(p).read()
+i=s.index('     Wide custom pads:'); j=s.index('match.  Without "absorb=" nothing changes (scripts/wide_pads.py).\n')+len('match.  Without "absorb=" nothing changes (scripts/wide_pads.py).\n')
+s=s[:i]+'''     Wide custom pads:  a custom pad may be wider than 75um by taking the
+     room of whole gf180mcu_ocd_io__fill10 cells beside it.  Its line in
+     config.txt then ends in "absorb=<lo>,<hi>" (fill10 cells on the pad's
+     own low-x and high-x side;  "absorb=<n>" is short for <n>,<n>), e.g.
+
+	s16_an[1]:	my_wide_pad		s16_an_1	absorb=4,4
+
+     The pad cell has the abutment box (-10*lo, 0, 75+10*hi, 350), so its
+     bond pad stays where the 75um pad had it and no other pad moves.  It
+     carries the ring's Metal3-Metal5 buses over its whole width by
+     abutment:  it places gf180mcu_padframe_fill10_rails (fill10 without
+     anything below the rails, made in magic/ from the PDK's fill10 by
+     scripts/gen_fill10_rails.tcl, which gen_padframe.tcl runs when a wide
+     pad is declared) in the absorbed room.  scripts/make_wide_pad.py builds
+     such a cell around a 75um pad.  The fill5 / fill1 of every spacer run
+     stay.  make config stops if the two pads beside a run take more from
+     it than it has, if a run with a ring break (brk5) would be absorbed
+     into, or if the cell's box does not match.  Without "absorb=" nothing
+     changes (scripts/wide_pads.py).
+'''+s[j:]
+open(p,'w').write(s)
+p='config.txt'; s=open(p).read()
+o=s[s.index('#    C. Optional, custom pads only:'):s.index('# Do *not* change the key values')]
+s=s.replace(o,'''#    C. Optional, custom pads only:  "absorb=<lo>,<hi>" makes a wide pad
+#	that takes the room of <lo> and <hi> gf180mcu_ocd_io__fill10 filler
+#	cells on its own low-x and high-x side (width 75 + 10*(lo+hi) um, bond
+#	pad in place, no other pad moves);  "absorb=<n>" is short for <n>,<n>.
+#	See README ("Wide custom pads") and scripts/wide_pads.py.
+#
+''')
+open(p,'w').write(s)
+EOF
+git diff --stat; sed -n '/C. Optional/,/^# Do/p' config.txt
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/up && python3 - <<'EOF'
+p='README'; s=open(p).read()
+o="     All pads in this library are the same size.\n"
+assert s.count(o)==1 and 'Wide custom pads' not in s
+s=s.replace(o,o+'''
+     Wide custom pads:  a custom pad may be wider than 75um by taking the
+     room of whole gf180mcu_ocd_io__fill10 cells beside it.  Its line in
+     config.txt then ends in "absorb=<lo>,<hi>" (fill10 cells on the pad's
+     own low-x and high-x side;  "absorb=<n>" is short for <n>,<n>), e.g.
+
+	s16_an[1]:	my_wide_pad		s16_an_1	absorb=4,4
+
+     The pad cell has the abutment box (-10*lo, 0, 75+10*hi, 350), so its
+     bond pad stays where the 75um pad had it and no other pad moves.  It
+     carries the ring's Metal3-Metal5 buses over its whole width by
+     abutment:  it places gf180mcu_padframe_fill10_rails (fill10 without
+     anything below the rails, made in magic/ from the PDK's fill10 by
+     scripts/gen_fill10_rails.tcl, which gen_padframe.tcl runs when a wide
+     pad is declared) in the absorbed room.  scripts/make_wide_pad.py builds
+     such a cell around a 75um pad.  The fill5 / fill1 of every spacer run
+     stay.  make config stops if the two pads beside a run take more from
+     it than it has, if a run with a ring break (brk5) would be absorbed
+     into, or if the cell's box does not match.  Without "absorb=" nothing
+     changes (scripts/wide_pads.py).
+''')
+open(p,'w').write(s)
+p='config.txt'; s=open(p).read()
+o=s[s.index('#    C. Optional, custom pads only:'):s.index('# Do *not* change the key values')]
+s=s.replace(o,'''#    C. Optional, custom pads only:  "absorb=<lo>,<hi>" makes a wide pad
+#	that takes the room of <lo> and <hi> gf180mcu_ocd_io__fill10 filler
+#	cells on its own low-x and high-x side (width 75 + 10*(lo+hi) um, bond
+#	pad in place, no other pad moves);  "absorb=<n>" is short for <n>,<n>.
+#	See README ("Wide custom pads") and scripts/wide_pads.py.
+#
+''')
+open(p,'w').write(s)
+EOF
+git diff --stat
+```
+
+</details>
+
+Now the updated note for Tim, then commits on both branches.
+
+*[Ran a command (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /var/tmp/w/up/doc/WIDE_CUSTOM_PADS.md <<'EOF'
+# Wide custom pads: a proposal for the harness
+
+For the harness maintainer, from the owner of slot 16 (fork `tatzelbrumm/gf180mcu_ocd_chipalooza`), 2026-12-01.
+Branch `wide-custom-pads` (generic, starts at upstream `main` `fd1c3ba`) and branch `wide-custom-pads-cm` (the owner's
+setup, on the fork's `custom_padframe`). The first commits of both introduced a one-count version (`absorb=<n>`); the
+later commits on top of them make it two counts per pad with the checks below. The history is kept as it was pushed.
+
+## What and why
+
+Slot 16's analog pads hold an amplifier each, which does not fit a 75 x 350 um pad (about 13900 um2 needed against
+about 8000 um2 free under the rails of a gutted `gf180mcu_ocd_io` pad). Every pad of the frame stands between spacer
+runs of filler cells (`9 x fill10 + fill5` = 95 um on the left and right edges, `12 x fill10 + fill5 + 2 x fill1` on top
+and bottom). Proposal: a custom pad may take the room of whole `fill10` cells beside it.
+
+- **One optional field** on the pad's `config.txt` line: `absorb=<lo>,<hi>`, the `fill10` count taken on the pad's own
+  low-x and high-x side (pad-local, as in the cell); `absorb=<n>` is short for `<n>,<n>`. Example:
+  `s16_an[1]:  my_pad  s16_an_1  absorb=4,4`.
+- The pad cell has the abutment box `(-10 lo, 0, 75 + 10 hi, 350)`: **its bond pad stays exactly where the 75 um pad had
+  it, and no other pad moves.** Whole `fill10` cells only; the `fill5` / `fill1` of every run stay, so pads never abut.
+- **Buses by abutment only:** the wide cell places `gf180mcu_padframe_fill10_rails` (the PDK `fill10` with only Metal3,
+  Via3, Metal4, Via4, Metal5) exactly where the `fill10` cells were; no straps. The rails cell is **generated** in
+  `magic/` from the PDK's `fill10` by `scripts/gen_fill10_rails.tcl` (sourced by `gen_padframe.tcl` only when a wide pad
+  is declared; also runnable alone), instead of committing a 712 KB GDS and a 29900-line `.mag`. If the generated
+  `magic/*.mag` of the frame are committed, commit `magic/gf180mcu_padframe_fill10_rails.mag` with them. Below the
+  rails the room is free for the pad's circuits; the absorbed fillers' MOS decoupling between the rails is lost.
+- `scripts/make_wide_pad.py <pad.mag> <lo> <hi>` builds `<cell>_w<lo>_<hi>`: it **instances** the 75 um pad unchanged
+  (so the pad keeps its own views and its GDS) plus the stripes, and repeats the pad's port labels (sticky boxes) so the
+  frame generator finds the pins.
+- `make config` **refuses**: two pads taking more from one run than it has (the message names the run and both pads);
+  any absorption from a run holding the ring break `brk5` (on Metal3-5 it keeps only the two VSS bands and cuts all
+  DVDD, DVSS and VDD bands: the two `brk5` of the frame, in runs 17 and 82, separate the bottom edge's housekeeping
+  domain from the project domain); a pad cell whose abutment box does not match the field (FIXED_BBOX of its `.mag` in
+  `magic/custom_io/`, else LEF width; a warning if no view exists yet); a malformed field.
+
+## How to review (generic branch)
+
+`scripts/wide_pads.py` (new) and three hooks in `scripts/parse_config.py`; `scripts/gen_fill10_rails.tcl` (new);
+`scripts/make_wide_pad.py` (new); README ("Wide custom pads") and a comment in the `config.txt` header. **The template
+is not changed**: the `place_spacers_<side>` line beside a wide pad is replaced in `gen_padframe.tcl` by the
+`place_pad_<side>` lines that procedure would run, with fewer `fill10`, so `wide_pads.py` repeats the composition of
+`place_spacers_*` (`FILL10_PER_RUN`, `spacer_lines()`), which must follow if the template's runs change.
+
+## Evidence (Magic 8.3.706, PDK gf180mcuD open_pdks e7a6777)
+
+- **Default byte for byte:** `make clean-config config` with the patched scripts on the unmodified `config.txt` writes
+  `scripts/gen_padframe.tcl`, `verilog/gl/gf180mcu_padframe.v` and `verilog/gl/chipalooza_frame_wrapper.v` identical
+  (`cmp`) to those of the unpatched scripts, same console output; on upstream `main` and on `custom_padframe`.
+- Refusals shown: `absorb=5,5` on two pads sharing a 9-cell run stops `make config` naming the run and both pads; a run
+  with `brk5` is refused (direct call; no dedicated pad is next to a `brk5` today).
+- Owner's setup (slot 16 at `absorb=4,4`, 155 um): `make config padframe wrappers` pass; only the two pads and the runs
+  beside them change, the bond pads stay, the wrapper labels of slots 15, 16 and 17 are unchanged, both custom-pad
+  checks pass. **Extraction** (Magic `extract all`, `ext2spice lvs`) of the frame segment from `vss3v3_5` to
+  `s15_an[1]` (19 cells, both wide pads): DVDD, DVSS, VDD and VSS are one net each across all 19 cells.
+- `make_wide_pad.py` on the gutted pads (with GDS views): flat XOR of the wide cell against the 75 um pad over the pad's
+  area is 0 on every mask layer (ESD_MK 24/5 included); only the repeated pin boxes appear on the label datatype 36/10;
+  the stripes equal four `fill10`'s rails.
+- Not run: frame LVS, DRC, full-chip DRC.
+EOF
+cd /var/tmp/w/up && T="
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT" && git add README config.txt doc/WIDE_CUSTOM_PADS.md && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "README, config.txt, doc/WIDE_CUSTOM_PADS.md: two counts, refusals, generated rails cell
+$T" && git log --oneline 5405869..HEAD && cd /var/tmp/w/harness && git fetch -q /var/tmp/w/up wcp3 && git -c user.name=Claude -c user.email=noreply@anthropic.com cherry-pick FETCH_HEAD 2>&1 | tail -1; git status --short | grep -v '^ M archive\|^ M magic/\|^ D magic/\|^??' | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/harness && git add config.txt scripts/gen_padframe.tcl verilog/gl/chipalooza_frame_wrapper.v verilog/gl/gf180mcu_padframe.v custom_pads/gf180_cm_io/mag/*_w4_4.mag custom_pads/gf180_cm_io/verilog/*_w4_4.v && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "Slot 16: wide placeholder pads at absorb=4,4 (155 um), replacing absorb=3
+
+gf180_cm_io__asig_in_w4_4 and gf180_cm_io__asig_out_w4_4, made by
+scripts/make_wide_pad.py (the placeholder pad instanced, rails-only
+stripes beside it);  the _w3 cells are removed.  With 3 per side the two
+strips per pad were 26 um wide, too narrow for the 36.4 um unit arrays;
+with 4 they are 36 um and 1 fill10 + fill5 stay between the two pads.
+make config regenerated gen_padframe.tcl (which now makes the rails cell
+first) and the two verilog/gl netlists.  make padframe / wrappers: only
+these pads and the runs beside them change, bond pads in place, slot
+15/16/17 wrapper labels unchanged;  Magic extraction of the segment
+vss3v3_5 .. s15_an[1]: one net per supply bus.  Placeholders, not for
+tapeout;  generated magic/*.mag not committed (no logo library here).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT" && git -c user.name=Claude -c user.email=noreply@anthropic.com cherry-pick d3e4196 2>&1 | tail -1; git log --oneline dc0a6f0..HEAD; git status --short | grep -v '^ M archive\|^ M magic/\|^ D magic/'
+```
+
+</details>
+
+Final consistency check on the owner's head: `make config` reproduces the committed generated files, and the overlap config is refused.
+
+*[Ran a command (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/harness && export PDK=gf180mcuD && L=/var/tmp/w/logs5 && make clean-config >/dev/null 2>&1; make config > $L/head_config.log 2>&1; echo rc $?; git diff --quiet HEAD -- scripts/gen_padframe.tcl verilog/gl && echo "generated files = committed"; cp config.txt /var/tmp/w/cfg44.txt; sed -i 's/absorb=4,4/absorb=5,5/' config.txt; make clean-config >/dev/null 2>&1; make config > $L/overlap_config.log 2>&1; echo "overlap rc $?"; grep Error $L/overlap_config.log; cp /var/tmp/w/cfg44.txt config.txt; git checkout -q -- archive magic scripts/gen_padframe.tcl verilog config.txt 2>/dev/null; cd /var/tmp/w/up && cp config.txt /var/tmp/w/cfgup.txt && git show fd1c3ba:config.txt > config.txt && make clean-config >/dev/null 2>&1; make config >/dev/null 2>&1; for f in scripts/gen_padframe.tcl verilog/gl/gf180mcu_padframe.v verilog/gl/chipalooza_frame_wrapper.v; do cmp /var/tmp/w/byte/orig/$(basename $f) $f && echo "upstream head: $(basename $f) identical"; done; git checkout -q -- .; git status --short
+```
+
+</details>
+
+Everything checks out. Packaging the new commits as bundles (and patch series) based on the two pushed heads:
+
+*[Ran a command (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+P=/home/user/gf180_cm_ip__single2diff2single/docs/migration/padframe-fillers/fork_patches && cd /var/tmp/w/up && git branch -f wide-custom-pads wcp3 && git bundle create -q /var/tmp/w/wcp.bundle 5405869..wide-custom-pads && cd /var/tmp/w/harness && git branch -f wide-custom-pads-cm wcp3-cm && git bundle create -q /var/tmp/w/wcpcm.bundle dc0a6f0..wide-custom-pads-cm && cd /home/user/gf180_cm_ip__single2diff2single && git rm -q -r docs/migration/padframe-fillers/fork_patches/1-generic-on-upstream-main-fd1c3ba docs/migration/padframe-fillers/fork_patches/2-owner-setup-on-custom_padframe-c66d733 && mkdir -p $P && cp /var/tmp/w/wcp.bundle $P/wide-custom-pads_on_5405869.bundle && cp /var/tmp/w/wcpcm.bundle $P/wide-custom-pads-cm_on_dc0a6f0.bundle && git -C /var/tmp/w/up format-patch -q --binary -o $P/wide-custom-pads_on_5405869 5405869..wide-custom-pads && git -C /var/tmp/w/harness format-patch -q --binary -o $P/wide-custom-pads-cm_on_dc0a6f0 dc0a6f0..wide-custom-pads-cm && for b in wide-custom-pads_on_5405869 wide-custom-pads-cm_on_dc0a6f0; do git bundle list-heads $P/$b.bundle; done; ls $P; du -sh $P; for spec in "up 5405869 wide-custom-pads_on_5405869 wide-custom-pads" "harness dc0a6f0 wide-custom-pads-cm_on_dc0a6f0 wide-custom-pads-cm"; do set -- $spec; R=/var/tmp/w/$1; git -C $R worktree add -q /var/tmp/w/at $2 2>/dev/null; (cd /var/tmp/w/at && git -c user.name=t -c user.email=t@t am -q $P/$3/*.patch && [ $(git rev-parse HEAD^{tree}) = $(git -C $R rev-parse $4^{tree}) ] && echo "$3 patches: tree identical"; git fetch -q $P/$3.bundle $4 && [ $(git rev-parse FETCH_HEAD) = $(git -C $R rev-parse $4) ] && echo "$3 bundle: head $(git rev-parse --short FETCH_HEAD)"); git -C $R worktree remove --force /var/tmp/w/at; done
+```
+
+</details>
+
+Both bundles reproduce the new heads (`d3e4196`, `c063b87`) on top of the pushed commits. Updating the report:
+
+*[Ran a command (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/padframe-fillers && cp /var/tmp/w/logs5/bus_extraction.txt /var/tmp/w/logs5/xor_wide_vs_pad.txt prototype/ && python3 - <<'EOF'
+p='REPORT.md'; s=open(p).read()
+# banner
+i=s.index('**Final state'); j=s.index('\n**Answer.**')
+s=s[:i]+'''**Final state (2026-12-02, about 00:30 UTC): section 6.** The coordinator pushed my one-count bundles to the fork
+(`wide-custom-pads` @ `5405869` on upstream `fd1c3ba`, `wide-custom-pads-cm` @ `dc0a6f0` on `custom_padframe` `c66d733`);
+the final version is **new commits on top of those two heads** (section 6.5), delivered as bundles and patch series in
+`fork_patches/`. Two counts per pad `absorb=<lo>,<hi>` (`absorb=<n>` = `<n>,<n>`), refusal of overlapping runs and of
+ring-break runs, rails-only cell generated from the PDK at padframe time, `make_wide_pad.py` instancing the pad, slot 16
+at `4,4` (155 um), buses checked by Magic extraction. Sections 2, 3 B and 5's pick describe earlier versions.
+'''+s[j:]
+# 6.1 additions
+o="- The template is not changed:"
+s=s.replace(o,"""- `absorb=<n>` is accepted as short for `absorb=<n>,<n>` (the version the coordinator pushed first used one count).
+- **Rails-only cell generated, not committed** (coordinator's review point): `scripts/gen_fill10_rails.tcl` makes
+  `magic/gf180mcu_padframe_fill10_rails.mag` from the PDK's `fill10` (flatten, keep Metal3/Via3/Metal4/Via4/Metal5);
+  `gen_padframe.tcl` sources it before building the frame, only when a wide pad is declared, so the default output is
+  unchanged. Chosen because the committed cell was 712 KB GDS + a 29900-line `.mag` derived entirely from the PDK; the
+  generated cell equals it except for the timestamp [V]. Cost: one Magic step (seconds); the generated `.mag` must be
+  committed together with the frame's other generated `.mag` if those are committed.
+- **`make_wide_pad.py` instances the pad** (finding of `g1-pad-devices`): `<cell>_w<lo>_<hi>` = `use <cell> pad_0` plus the
+  stripes (referenced by a relative path to `magic/`), and the pad's port labels repeated as sticky boxes. Flat XOR of the
+  Magic-written wide cell against the gutted 75 um pads (GDS views from `macros/gf180_cm_io/harness/`) over the pad's
+  area: **0 on every mask layer, ESD_MK 24/5 included** (6687.7 / 7240.4 um2 in both); the only addition is the repeated
+  pin boxes on the label datatype 36/10 (4.3 / 3.6 um2, no mask layer); the stripes equal four `fill10`'s rails
+  [V, `prototype/xor_wide_vs_pad.txt`]. Point labels instead of boxes were tried and dropped: the frame generator paints
+  its Metal3 strap from the label box, and all 13 slot 16 pins vanished from the wrapper (as in `aeab8ef` of h-harness).
+- The template is not changed:""",1)
+# 6.3 add extraction
+o="### 6.4 Slot 15"
+s=s.replace(o,"""**Extraction** [V, `prototype/bus_extraction.txt`, final version]: Magic `extract all` + `ext2spice lvs` of the same
+segment (19 cells, both wide pads built by the final `make_wide_pad.py`, about 5 min; the 136 extraction errors are
+inside the pads' base cells, as in `make extract-frame` on `main`): **DVDD, DVSS, VDD and VSS are one net each**, every
+one of the 19 cells on it (VSS merged with the substrate node).
+
+### 6.4 Slot 15""",1)
+# 6.5 replace
+i=s.index('### 6.5'); j=s.index('### 6.6')
+s=s[:i]+'''### 6.5 Delivery: new commits on the pushed heads (`fork_patches/`)
+
+| Fork branch | Pushed head (base) | New commits | Bundle / patch series |
+| --- | --- | --- | --- |
+| `wide-custom-pads` | `5405869` (on upstream `fd1c3ba`) | `3cba520` two counts, overlap and ring-break refusal, box check; `ab7a203` rails cell generated (`gen_fill10_rails.tcl`), committed cell removed; `0c6851f` `make_wide_pad.py` two counts, instancing the pad; `d3e4196` README, `config.txt` comment, note for Tim | `wide-custom-pads_on_5405869.bundle` (head `d3e4196`), `wide-custom-pads_on_5405869/` |
+| `wide-custom-pads-cm` | `dc0a6f0` (on `custom_padframe` `c66d733`) | `68a14b6`, `b2d7fe3`, `e8e40ae` (the same three, hooks adapted), `37b5d53` checks for two counts, `make_wide_pad.py` moved to `scripts/`; `80ccb6f` slot 16 placeholder pads at `absorb=4,4` replacing `3`; `c063b87` docs and note | `wide-custom-pads-cm_on_dc0a6f0.bundle` (head `c063b87`), `wide-custom-pads-cm_on_dc0a6f0/` |
+
+Push: `git fetch <bundle> <branch>` gives the exact commits (checked: heads `d3e4196`, `c063b87`), then fast-forward push;
+or `git am` the directory on the pushed head (trees identical, checked). `0-history-asymmetric-.../` (first version on
+`c66d733`) stays as history. The two-count series built earlier on the bare bases (`fd1c3ba`, `c66d733`; not pushed) is
+replaced by these and removed from `fork_patches/`.
+
+'''+s[j:]
+# 6.6 add rows
+o="| not run | frame LVS / extraction, DRC of a wide pad, full-chip DRC | |"
+s=s.replace(o,"""| final version, default byte for byte | the same `cmp` on the new heads (upstream with `fd1c3ba`'s `config.txt`; fork with `c66d733`'s) | identical [V] |
+| final version, 4,4 | config, padframe (rails cell generated inline), wrappers, both checks; `make config` on the head reproduces the committed generated files | pass [V, `outputs5/`] |
+| overlap refused (final) | `absorb=5,5`, `outputs5/overlap_config.log` | stops, run 74 and both pads named [V] |
+| buses, extraction | Magic extraction of the segment | one net per bus [V] |
+| wide cell vs pad | flat XOR, `prototype/xor_wide_vs_pad.txt` | 0 on mask layers, ESD_MK kept [V] |
+| not run | frame LVS, DRC of a wide pad, full-chip DRC | |""")
+open(p,'w').write(s)
+EOF
+grep -n '^### \|^## 6' REPORT.md | head; cd /home/user/gf180_cm_ip__single2diff2single && git add -A docs/migration/padframe-fillers && git commit -q -m "padframe-fillers: final commits on the pushed fork heads (two counts, refusals, generated rails cell, make_wide_pad instancing the pad, slot 16 4,4, bus extraction) as bundles and patches
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT" && git push -q origin claude/padframe-fillers 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/padframe-fillers && python3 - <<'EOF'
+p='REPORT.md'; s=open(p).read()
+i=s.index('## Rerun (final version)')
+s=s[:i]+'''## Rerun (final version)
+
+```
+# generic branch: pushed head 5405869 + the new commits
+git clone -b wide-custom-pads https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza up && cd up     # 5405869
+git fetch <this repo>/docs/migration/padframe-fillers/fork_patches/wide-custom-pads_on_5405869.bundle wide-custom-pads
+git merge --ff-only FETCH_HEAD                                                                     # d3e4196
+export PDK=gf180mcuD
+git show fd1c3ba:config.txt > config.txt; make clean-config; make config   # compare with the unpatched fd1c3ba run by cmp
+git checkout -- .
+
+# owner's branch: pushed head dc0a6f0 + the new commits
+git clone -b wide-custom-pads-cm https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza cm && cd cm  # dc0a6f0
+git fetch <this repo>/docs/migration/padframe-fillers/fork_patches/wide-custom-pads-cm_on_dc0a6f0.bundle wide-custom-pads-cm
+git merge --ff-only FETCH_HEAD                                                                     # c063b87
+export PDK=gf180mcuD; make clean-config; make config; make padframe; make wrappers
+CUSTOM_PAD_DIRS=$PWD/custom_pads/gf180_cm_io/mag magic -dnull -noconsole -rcfile $PDK_ROOT/$PDK/libs.tech/magic/$PDK.magicrc \\
+    custom_pads/tools/pad_abutment_check_custom.tcl
+# overlap test: absorb=5,5 on both s16 lines -> make config stops naming run 74 and both pads
+```
+'''
+open(p,'w').write(s)
+p='SUMMARY.md'; s=open(p).read()
+s=s.replace("the change as `git format-patch` directories in `fork_patches/` (one per fork branch, base\ncommit in the directory name).",
+"the final change as bundles and `git format-patch` directories in `fork_patches/`, new commits on the two\nfork heads the coordinator pushed (`wide-custom-pads` `5405869`, `wide-custom-pads-cm` `dc0a6f0`).")
+s=s.replace("- Generic series for the harness maintainer on upstream `main` `fd1c3ba`; owner's setup on `custom_padframe` `c66d733`\n  with slot 16 at `absorb=4,4` (155 um), tested through config / padframe / wrappers, both custom-pad checks and a bus\n  continuity check (18 unbroken bands per layer, as in the unchanged frame). First asymmetric version kept as history.",
+"- Generic branch (from upstream `main`) and owner's branch (on `custom_padframe`, slot 16 at `absorb=4,4`, 155 um),\n  tested through config / padframe / wrappers, both custom-pad checks and a Magic extraction of the frame segment (one\n  net per supply bus). The rails-only cell is generated from the PDK; `make_wide_pad.py` instances the pad (XOR 0 on\n  mask layers). First asymmetric version kept as history.")
+open(p,'w').write(s)
+EOF
+grep -c 'dc0a6f0' SUMMARY.md; cd /home/user/gf180_cm_ip__single2diff2single && git add -A docs/migration/padframe-fillers && git commit -q -m "padframe-fillers: rerun commands and summary for the final bundles
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT" && git push -q origin claude/padframe-fillers 2>&1|tail -1; git log --oneline -1; N=/home/user/sudel/sudelbuecher/logs/migration/padframe-fillers; mkdir -p $N/outputs5 && cp /var/tmp/w/logs5/*.log /var/tmp/w/logs5/*.txt $N/outputs5/ 2>/dev/null; rm -f $N/outputs5/wx.log; cat >> $N/RUNLOG.md <<'EOF'
+
+## 2026-12-02 (about 23:45 to 00:40 UTC): new commits on the pushed fork heads
+
+- The coordinator had pushed the one-count bundles (`wide-custom-pads` @ `5405869`, `wide-custom-pads-cm` @ `dc0a6f0`) and
+  asked for new commits on top: two counts (`absorb=<n>` as shorthand), refusals with tests, extraction of the frame
+  segment, slot 16 at 4,4, a decision on the committed rails cell, and (finding of g1-pad-devices) `make_wide_pad.py`
+  instancing the pad instead of copying its text.
+- Rails cell now generated by `scripts/gen_fill10_rails.tcl` (sourced by `gen_padframe.tcl` only when a wide pad is
+  declared); identical to the committed cell except the timestamp.
+- `make_wide_pad.py` instances the pad; XOR against the gutted pads over the pad area: 0 on all mask layers, ESD_MK kept,
+  only label-datatype 36/10 pin boxes added. Tried point labels: the frame generator lost all 13 slot 16 pins
+  (strap painted from the label box), so the unpushed point-label commits were dropped (local reset) and box labels kept.
+- Rails path from the wide cell to `magic/` relative: no `Bad cell path` warning.
+- Byte tests identical on both heads; 4,4: config / padframe / wrappers / checks pass; overlap 5,5 refused.
+- Magic extraction of the segment `vss3v3_5`..`s15_an[1]` (19 cells, 5 min): one net per DVDD, DVSS, VDD, VSS.
+- Bundles and patch series in `fork_patches/` (heads `d3e4196`, `c063b87`); the earlier unpushed two-count series on
+  the bare bases removed. Report pushed (`feaee05` and the follow-up).
+EOF
+cd /home/user/sudel/sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/4bf2b027-fd73-5fdb-9c96-e4efbfc67297.jsonl 2026-12-01_opus_migration_padframe-fillers.md "Migration session padframe-fillers" session_01XU3KH6t685VSjQV4ALLhtT claude-opus-5-5 | tail -1; cd /home/user/sudel && git add sudelbuecher && git commit -q -m "padframe-fillers: RUNLOG and outputs of the final commits on the pushed fork heads, chat log update
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher 2>&1 | tail -1 && break; sleep 4; done; git status -sb | head -1; git log --oneline -1
+~~~~
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The final harness change is ready as new commits on top of the two fork branches the coordinator already pushed. The coordinator can apply the bundles and push them; I haven't pushed anything to the fork myself.
+
+**What changed, per the coordinator's points:**
+- **Two counts per pad:** `absorb=<lo>,<hi>` takes that many 10 µm filler cells on each side of the pad; `absorb=<n>` still works as shorthand for `<n>,<n>`.
+- **Refusals:**
+  - Overlap: with 5,5 on both slot 16 pads, `make config` stops with "spacer run 74 (left) has 9 fill10, but s16_an[1] (5) and s16_an[0] (5) take 10 (the pads would overlap)".
+  - Ring breaks: absorbing from a run that contains one is refused too. No dedicated pad sits next to a ring break today, so I tested that through a direct call to the script.
+- **Supply buses stay connected:** a Magic extraction of the frame from `vss3v3_5` to `s15_an[1]` (19 cells, both wide pads) gives DVDD, DVSS, VDD and VSS as one net each.
+- **Slot 16 at 4,4:** the pads are 155 µm wide, with one 10 µm and one 5 µm filler left between them.
+  - `make config`, `make padframe` and `make wrappers` pass, and both custom-pad checks pass.
+  - The wrapper labels of slots 15, 16 and 17 are unchanged.
+- **The rails-only filler cell is now generated, not committed.** A short Magic script builds it from the PDK filler, and only when a wide pad is declared, so the default output is still byte-identical (re-checked on both branches). It replaces a 712 KB GDS and a 29,900-line `.mag`. If the frame's generated `magic/*.mag` files get committed, this cell has to be committed with them.
+- **`make_wide_pad.py` now places the original pad as an instance** instead of copying its text, fixing the g1-pad-devices finding.
+  - Against the gutted 75 µm pads, the wide cell is identical on every mask layer, and the ESD marker (24/5) is kept.
+  - The only addition is the repeated pin label boxes on the Metal2 label layer (36/10), which isn't a mask layer.
+  - I tried point labels to avoid even those, but then all 13 slot 16 pins disappeared from the wrapper, so I kept the boxes.
+
+**Slot 15 (report only, nothing changed):** there are no ring breaks next to its pads. The frame's two ring breaks separate the bottom-edge housekeeping supply from the project supply and stay where they are. The kinked rails near slot 15 are its own rail cells inside its slot, not pad-frame cells.
+
+Frame LVS and DRC of a wide pad were not run.
+
+**To push:** run `git fetch <bundle> <branch>`, then `git merge --ff-only FETCH_HEAD`, then push. The new branch heads are `d3e4196` (`wide-custom-pads`) and `c063b87` (`wide-custom-pads-cm`). The matching patch directories reproduce the same trees.
+
+The first one-sided version is kept as history. The two-count series I had built on the original bases, never pushed, has been removed so it can't be confused with these.
+
+The report is pushed at `f2f41b1` on `claude/padframe-fillers`. The run log and chat log are on `sudel_buecher`, the coordinator has been told, and I've stopped.
+
+Files are in `docs/migration/padframe-fillers/`:
+- `REPORT.md`
+- `SUMMARY.md`
+- `fork_patches/wide-custom-pads_on_5405869.bundle`
+- `fork_patches/wide-custom-pads-cm_on_dc0a6f0.bundle`
+
+## Turn 6 — 23:50
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Ran a command (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/up && git checkout -q wide-custom-pads-v2 && git status --short | head -3; git -C /var/tmp/w/up show 0c6851f:scripts/make_wide_pad.py > scripts/make_wide_pad.py && sed -i 's|^# The rails cell is made in magic/ by scripts/gen_fill10_rails.tcl;  the wide cell refers to it by a relative path.|# The rails cell is magic/gf180mcu_padframe_fill10_rails.mag;  the wide cell refers to it by a relative path.|' scripts/make_wide_pad.py && grep -n 'rails cell is' scripts/make_wide_pad.py && git add scripts/make_wide_pad.py && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "make_wide_pad.py: instance the pad instead of copying it
+
+The wide cell <cell>_w<lo>_<hi> now instances the 75 um pad unchanged
+(use <cell> pad_0 at 0 0, its .mag and GDS_FILE untouched, so Magic
+writes it from its own views) plus the rails-only stripes (referenced by
+a relative path to magic/), and repeats the pad's port labels as sticky
+boxes so the padframe generator finds the pins.  Copying the pad's .mag
+text and dropping its GDS_* properties had lost layers that exist only in
+the pad's GDS (ESD_MK 24/5) and turned label boxes into Metal2.  Flat XOR
+of the Magic-written wide cell against gf180_cm_io__asig_in / __asig_out
+(gutted pads with GDS views) over the pad area: 0 on every mask layer,
+ESD_MK included;  only the repeated pin boxes on the label datatype 36/10.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT" && git log --oneline -2
+```
+
+</details>
+
+Running the XOR on `gf180_cm_io__asig_out` (and `asig_in`) with exactly this tool on the v2 tree:
+
+*[Ran a command (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/up && L=/var/tmp/w/logs6 && mkdir -p $L && X=custom_pads/xt && rm -rf $X && mkdir -p $X && cp -r /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/harness/gf180_cm_io/{mag,gds,verilog} $X/ && grep -c GDS_FILE $X/mag/gf180_cm_io__asig_out.mag && for c in asig_in asig_out; do python3 -I scripts/make_wide_pad.py $X/mag/gf180_cm_io__$c.mag 4 4; done && (cd $X/mag && printf 'drc off\ncrashbackups stop\nload gf180_cm_io__asig_in_w4_4\ngds write %s/g_asig_in_w4_4.gds\nload gf180_cm_io__asig_out_w4_4\ngds write %s/g_asig_out_w4_4.gds\nquit -noprompt\n' $L $L > $L/w.tcl && timeout 300 magic -dnull -noconsole -rcfile $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc $L/w.tcl > $L/w.log 2>&1 </dev/null); grep -ciE "bad cell|couldn't|error" $L/w.log; rm -rf $X; sed 's#/var/tmp/w/logs5/#/var/tmp/w/logs6/#' > /var/tmp/w/xor6.py <<'EOF'
+import klayout.db as db
+G='/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/harness/gf180_cm_io/gds/'
+pdk=db.Layout(); pdk.read('/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds'); f10=pdk.cell('gf180mcu_ocd_io__fill10')
+RAILS=[(42,0),(40,0),(46,0),(41,0),(81,0)]
+print('make_wide_pad.py (instancing) 4,4 on the gutted pads of macros/gf180_cm_io/harness/ (GDS_FILE views), GDS written by Magic; flat XOR over the pad area')
+for c in ['asig_in','asig_out']:
+    a=db.Layout(); a.read(G+f'gf180_cm_io__{c}.gds'); ca=a.cell(f'gf180_cm_io__{c}')
+    b=db.Layout(); b.read(f'/var/tmp/w/logs5/g_{c}_w4_4.gds'); cb=b.cell(f'gf180_cm_io__{c}_w4_4')
+    pad=db.Region(db.DBox(0,0,75,350).to_itype(b.dbu))
+    layers=sorted({(a.get_info(i).layer,a.get_info(i).datatype) for i in a.layer_indexes()}|{(b.get_info(i).layer,b.get_info(i).datatype) for i in b.layer_indexes()})
+    diffs=[]
+    for L in layers:
+        if L==(0,0): continue
+        ra=db.Region(ca.begin_shapes_rec(a.layer(*L))) if a.find_layer(*L) is not None else db.Region()
+        rb=db.Region(cb.begin_shapes_rec(b.layer(*L))) if b.find_layer(*L) is not None else db.Region()
+        x=((ra & pad) ^ (rb & pad)) if L in RAILS else (ra ^ rb)
+        if x.area()>0: diffs.append((L,round(x.area()*b.dbu**2,3)))
+    e=db.Region(ca.begin_shapes_rec(a.layer(24,5))).area()*a.dbu**2; eb=db.Region(cb.begin_shapes_rec(b.layer(24,5))).area()*b.dbu**2
+    bad=0
+    for x0 in (-40,75):
+        for L in RAILS:
+            rb=db.Region(cb.begin_shapes_rec(b.layer(*L))) & db.Region(db.DBox(x0,0,x0+40,350).to_itype(b.dbu))
+            rf=db.Region()
+            for k in range(4): rf+=db.Region(f10.begin_shapes_rec(pdk.layer(*L))).moved(int((x0+10*k)/pdk.dbu),0)
+            bad+=(rb^rf).area()>0
+    print(f'{c}: {len(layers)-1} layers; XOR differences {diffs}; ESD_MK 24/5 pad {e:.1f} / wide {eb:.1f} um2; stripes vs 4 x fill10 rails: {"XOR 0" if not bad else "DIFFER"}')
+EOF
+python3 -I /var/tmp/w/xor6.py | tee $L/xor_wide_vs_pad_v2.txt
+```
+
+</details>
+
+Same result as before: 0 on every mask layer, ESD_MK kept, only the 36/10 pin boxes added. Now the owner's v2 branch: same tool, regenerated slot 16 cells, a frame build and the checks.
+
+*[Ran a command (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/harness && git checkout -q -- . && rm -rf custom_pads/xortest magic/gf180mcu_padframe_fill10_rails.mag && git checkout -q wide-custom-pads-cm2 && git status --short | grep -v '^ M archive' | head -3; cp /var/tmp/w/up/scripts/make_wide_pad.py scripts/make_wide_pad.py && git rm -q custom_pads/gf180_cm_io/mag/gf180mcu_padframe_fill10_rails.mag && for c in asig_in asig_out; do python3 -I scripts/make_wide_pad.py custom_pads/gf180_cm_io/mag/gf180_cm_io__$c.mag 4 4; done && grep -m2 '^use' custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_out_w4_4.mag && export PDK=gf180mcuD && L=/var/tmp/w/logs6 && rm -f magic/gf180mcu_padframe.mag magic/chipalooza_frame_wrapper.mag; make clean-config >/dev/null 2>&1; make config > $L/config.log 2>&1; echo cfg $?; git diff --quiet -- scripts/gen_padframe.tcl verilog/gl && echo "generated = committed"; make padframe > $L/padframe.log 2>&1; echo pf $?; grep -iE "couldn't|bad|error" $L/padframe.log; python3 -I /home/user/gf180_cm_ip__single2diff2single/docs/migration/padframe-fillers/prototype/inventory.py magic/gf180mcu_padframe.mag /var/tmp/w/widths4.txt | diff - /var/tmp/w/logs4/inv.txt && echo placement-same; make wrappers > $L/wrappers.log 2>&1; echo wr $?; for s in 15 16 17; do diff <(git show c66d733:magic/slot${s}_wrapper.mag | grep -E '^[fr]label' | sort) <(grep -E '^[fr]label' magic/slot${s}_wrapper.mag | sort) >/dev/null && echo "slot$s labels same"; done; CUSTOM_PAD_DIRS=$PWD/custom_pads/gf180_cm_io/mag timeout 300 magic -dnull -noconsole -rcfile $PDK_ROOT/$PDK/libs.tech/magic/$PDK.magicrc custom_pads/tools/pad_abutment_check_custom.tcl > $L/abut.log 2>&1 </dev/null; grep SUMMARY $L/abut.log
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/w/harness && git add scripts/make_wide_pad.py custom_pads/gf180_cm_io/mag/*_w4_4.mag && git status --short | grep -v '^ M archive\|^ M magic/\|^ D magic/'; git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "make_wide_pad.py: instance the pad instead of copying it;  slot 16 cells rebuilt
+
+Same make_wide_pad.py change as on wide-custom-pads-v2: the wide cell
+instances the 75 um pad unchanged (use <cell> pad_0 at 0 0, its .mag and
+GDS_FILE untouched) plus the rails-only stripes (relative path to
+magic/), with the pad's port labels repeated as sticky boxes.  The slot 16
+cells gf180_cm_io__asig_in_w4_4 / __asig_out_w4_4 are rebuilt with it; the
+copy of the rails cell next to them is removed (the stripes now refer to
+magic/gf180mcu_padframe_fill10_rails.mag).  make config reproduces the
+committed generated files;  padframe / wrappers pass, placement and the
+slot 15/16/17 wrapper labels unchanged;  custom-pad checks pass.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT" && git log --oneline -2 && git checkout -q -- . && rm -f magic/gf180mcu_padframe.mag.bak; P=/home/user/gf180_cm_ip__single2diff2single/docs/migration/padframe-fillers/fork_patches && git format-patch -q -o $P/fix_on_wide-custom-pads-cm-v2_26311f4 HEAD~1..HEAD && git -C /var/tmp/w/up format-patch -q -o $P/fix_on_wide-custom-pads-v2_2b601e1 HEAD~1..HEAD && ls $P/fix_*; cp /var/tmp/w/logs6/xor_wide_vs_pad_v2.txt /home/user/gf180_cm_ip__single2diff2single/docs/migration/padframe-fillers/prototype/
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+P=/home/user/gf180_cm_ip__single2diff2single/docs/migration/padframe-fillers/fork_patches; for spec in "up fcb3d2b fix_on_wide-custom-pads-v2_2b601e1 2efedce" "harness eafe8aa fix_on_wide-custom-pads-cm-v2_26311f4 cb5dcad"; do set -- $spec; R=/var/tmp/w/$1; git -C $R worktree add -q /var/tmp/w/at $2 2>/dev/null; (cd /var/tmp/w/at && git -c user.name=t -c user.email=t@t am -q $P/$3/*.patch && [ $(git rev-parse HEAD^{tree}) = $(git -C $R rev-parse $4^{tree}) ] && echo "$3: applies, tree identical"); git -C $R worktree remove --force /var/tmp/w/at; done; cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='docs/migration/padframe-fillers/REPORT.md'; s=open(p).read()
+i=s.index('### 6.6 Evidence')
+s=s[:i]+'''### 6.5a Fix for the v2 branches the coordinator pushed
+
+The coordinator also pushed the earlier patch series as `wide-custom-pads-v2` @ `2b601e1` (on `fd1c3ba`),
+`wide-custom-pads-cm-v2` @ `26311f4` (on `c66d733`) and `wide-custom-pads-asym-v1` @ `56c89a4`. One commit for each v2
+branch, in `fork_patches/fix_on_wide-custom-pads-v2_2b601e1/` and `fork_patches/fix_on_wide-custom-pads-cm-v2_26311f4/`
+(`git am` on the head; checked on identical trees): `make_wide_pad.py` instances the pad (`use <cell> pad_0` at 0 0, its
+`.mag` and `GDS_FILE` untouched) plus the stripes; on the cm branch the slot 16 cells `gf180_cm_io__asig_in_w4_4` /
+`__asig_out_w4_4` (the names of `g1-pad-devices`' views) are rebuilt with it and the rails copy beside them removed.
+XOR on the gutted `gf180_cm_io__asig_in` / `__asig_out` of `macros/gf180_cm_io/harness/`: 0 on every mask layer, ESD_MK
+24/5 kept, only the repeated pin boxes on 36/10 [V, `prototype/xor_wide_vs_pad_v2.txt`]; cm branch: `make config`
+reproduces the committed generated files, padframe / wrappers / checks pass, placement and labels unchanged [V].
+The same fix is in the bundles of section 6.5 (on the first heads, `0c6851f` / `e8e40ae`).
+
+'''+s[i:]
+open(p,'w').write(s)
+EOF
+git add -A docs/migration/padframe-fillers && git commit -q -m "padframe-fillers: make_wide_pad instancing fix as one commit on each pushed v2 branch
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT" && git push -q origin claude/padframe-fillers 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+N=/home/user/sudel/sudelbuecher/logs/migration/padframe-fillers; mkdir -p $N/outputs6 && cp /var/tmp/w/logs6/*.log /var/tmp/w/logs6/*.txt $N/outputs6/ 2>/dev/null; cat >> $N/RUNLOG.md <<'EOF'
+
+## 2026-12-02 (about 00:45 UTC): instancing fix on the pushed v2 branches
+
+- The coordinator had pushed the v2 series as `wide-custom-pads-v2` @ `2b601e1`, `wide-custom-pads-cm-v2` @ `26311f4`,
+  `wide-custom-pads-asym-v1` @ `56c89a4`, and asked for one commit on each v2 head with the instancing `make_wide_pad.py`.
+- Built on the local branches with identical trees (`fcb3d2b`, `eafe8aa`): `2efedce` and `cb5dcad` (cm: slot 16 `_w4_4`
+  cells rebuilt, rails copy beside them removed). XOR on the gutted pads: 0 on mask layers, ESD_MK kept, only 36/10 pin
+  boxes. cm: config reproduces committed generated files, padframe / wrappers / checks pass. Patches in
+  `fork_patches/fix_on_*`; report section 6.5a; pushed `fe9ddc6`.
+EOF
+cd /home/user/sudel/sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/4bf2b027-fd73-5fdb-9c96-e4efbfc67297.jsonl 2026-12-01_opus_migration_padframe-fillers.md "Migration session padframe-fillers" session_01XU3KH6t685VSjQV4ALLhtT claude-opus-5-5 | tail -1; cd /home/user/sudel && git add sudelbuecher && git commit -q -m "padframe-fillers: RUNLOG for the v2 instancing fix, chat log update
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher 2>&1 | tail -1 && break; sleep 4; done; git status -sb | head -1; git log --oneline -1
