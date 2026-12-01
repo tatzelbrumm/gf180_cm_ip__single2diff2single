@@ -288,6 +288,19 @@ or `git am` the directory on the pushed head (trees identical, checked). `0-hist
 `c66d733`) stays as history. The two-count series built earlier on the bare bases (`fd1c3ba`, `c66d733`; not pushed) is
 replaced by these and removed from `fork_patches/`.
 
+### 6.5a Fix for the v2 branches the coordinator pushed
+
+The coordinator also pushed the earlier patch series as `wide-custom-pads-v2` @ `2b601e1` (on `fd1c3ba`),
+`wide-custom-pads-cm-v2` @ `26311f4` (on `c66d733`) and `wide-custom-pads-asym-v1` @ `56c89a4`. One commit for each v2
+branch, in `fork_patches/fix_on_wide-custom-pads-v2_2b601e1/` and `fork_patches/fix_on_wide-custom-pads-cm-v2_26311f4/`
+(`git am` on the head; checked on identical trees): `make_wide_pad.py` instances the pad (`use <cell> pad_0` at 0 0, its
+`.mag` and `GDS_FILE` untouched) plus the stripes; on the cm branch the slot 16 cells `gf180_cm_io__asig_in_w4_4` /
+`__asig_out_w4_4` (the names of `g1-pad-devices`' views) are rebuilt with it and the rails copy beside them removed.
+XOR on the gutted `gf180_cm_io__asig_in` / `__asig_out` of `macros/gf180_cm_io/harness/`: 0 on every mask layer, ESD_MK
+24/5 kept, only the repeated pin boxes on 36/10 [V, `prototype/xor_wide_vs_pad_v2.txt`]; cm branch: `make config`
+reproduces the committed generated files, padframe / wrappers / checks pass, placement and labels unchanged [V].
+The same fix is in the bundles of section 6.5 (on the first heads, `0c6851f` / `e8e40ae`).
+
 ### 6.6 Evidence
 
 | Check | Command / file | Result |
