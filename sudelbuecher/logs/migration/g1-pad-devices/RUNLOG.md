@@ -103,3 +103,16 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   `PL.8` + `DCF.1a` only on all six GDS (`outputs/drc_summary.txt`); gut_pad contact check identical before/after the
   straps and for the move. Harness views regenerated (round trip identical, edge check ok). Pushed `0615202`, told
   the coordinator and h-harness.
+- 22:15 Coordinator: new task after the pause, wide pads (COMMON_RULES section 2 "Wide pads", `migration` 4dce405; study
+  `docs/migration/padframe-fillers/REPORT.md` on `claude/padframe-fillers`). Merged `migration`; read the decision and
+  the report (extension at pad-local x > 75, rails-only PDK filler copies, prototype `_w` cell).
+- 22:25 `make_pad_layouts.py --wide n10[,n5]`: rails-only `gf180_cm_io__fill10_rails` / `__fill5_rails` from the PDK GDS
+  (layers 42/0 40/0 46/0 41/0 81/0; XOR 0 against `gf180mcu_ocd_io__fill10`), placed at x 75.., PR boundary replaced
+  by 0 0 75+W 350 (first run added a second boundary; the fork's edge check showed two, fixed), cell renamed `_w`.
+  First pair `--wide 5` (125 um). Checks: RAILS_JOINED; LVS match both modes (`outputs/wide_plain_*.lvs.out`); DRC only
+  coverage rules, now also `DCF.1b`, `M1.4`, `M2.4` (cell density with the empty extension; `outputs/wide_drc_summary.txt`);
+  contact check 75 vs 125 um identical. `free_zone.py` got edge margins (2 um devices, 0.5 um metal at the side edges):
+  extension 45.75 x 282 um device rectangle. Harness views with `_w` cells (`FIXED_BBOX`/LEF width from the PR
+  boundary); shared sub-cells first pointed to the wide GDS (Magic keeps the last read) -> wide pads read first, so the
+  75 um views stay byte-identical and self-contained; round trips identical for all four from another directory;
+  the fork's edge/abutment checks reject `_w` only for the width. Pushed `d1c6569`, told the coordinator.
