@@ -1,0 +1,59 @@
+"""check_chip.py <chip gds> <package dir> <label>  (session h-harness)
+
+In a harness chip GDS (pre-fill or final): the cell slot_16 against <package dir>/final/gds/slot_16.gds (flat XOR,
+every layer), where it is placed, the two custom pads against <package dir>/pads/<pad>/<pad>.gds.gz, and the fill
+shapes (datatype 4) inside the two art boxes of slot_16."""
+import sys, klayout.db as db
+chip, pkg, tag = sys.argv[1:4]
+L = db.Layout(); L.read(chip)
+top = L.top_cell()
+print(tag, "top", top.name, "cells", L.cells())
+
+def flat(l, c):
+    m = {}
+    for li in l.layer_indexes():
+        i = l.get_info(li); r = db.Region(c.begin_shapes_rec(li))
+        if not r.is_empty(): m[(i.layer, i.datatype)] = r
+    return m
+
+def xor(la, ca, lb, cb):
+    a, b = flat(la, ca), flat(lb, cb); d = {}
+    for k in set(a) | set(b):
+        x = a.get(k, db.Region()) ^ b.get(k, db.Region())
+        if not x.is_empty(): d[k] = round(x.area() * la.dbu ** 2, 3)
+    return d
+
+def find(name):
+    c = L.cell(name)
+    if c: return c
+    cs = [c for c in L.each_cell() if c.name.endswith(name)]
+    return cs[0] if len(cs) == 1 else None
+
+# slot_16
+P = db.Layout(); P.read(pkg + "/final/gds/slot_16.gds")
+s = find("slot_16")
+print(tag, "slot_16 cell", s.name if s else None, "XOR vs package:", xor(L, s, P, P.cell("slot_16")) or 0)
+# where placed
+paths = []
+def walk(cell, t, depth):
+    for inst in cell.each_inst():
+        tt = t * inst.dcplx_trans
+        if inst.cell.name == s.name: paths.append(tt)
+        elif depth < 4: walk(inst.cell, tt, depth + 1)
+walk(top, db.DCplxTrans(), 0)
+print(tag, "slot_16 placements", [str(p) for p in paths])
+for pad in ("gf180_cm_io__asig_in", "gf180_cm_io__asig_out"):
+    Q = db.Layout(); Q.read(f"{pkg}/pads/{pad}/{pad}.gds.gz")
+    c = find(pad)
+    print(tag, pad, "cell", c.name if c else None, "XOR vs package:", xor(L, c, Q, Q.cell(pad)) if c else "MISSING")
+# fill inside the art boxes, in chip coordinates
+for p in paths:
+    for name, b in (("papst_text", (232.0, 187.7, 687.25, 225.05)), ("aloisius_art", (70.0, 103.2, 207.3, 310.0))):
+        box = db.Region(db.DBox(*b).transformed(p).to_itype(L.dbu))
+        cnt = {}
+        for li in L.layer_indexes():
+            i = L.get_info(li)
+            if i.datatype != 4: continue       # dummy / fill layers: <layer>/4
+            r = db.Region(top.begin_shapes_rec_overlapping(li, db.DBox(*b).transformed(p))) & box
+            if not r.is_empty(): cnt[f"{i.layer}/{i.datatype}"] = (r.count(), round(r.area() * L.dbu ** 2, 2))
+        print(tag, "fill (datatype 4) inside", name, "box:", cnt or 0)
