@@ -1,0 +1,28 @@
+v {xschem version=3.4.8RC file_version=1.2}
+G {}
+K {type=primitive
+format="@name @pinlist @symname"
+template="name=X1"
+}
+V {}
+S {}
+E {}
+B 4 -200 -20 200 80 {}
+T {pad_ref_rb} -60 -45 0 0 0.35 0.35 {}
+T {@name} -60 85 0 0 0.3 0.3 {}
+B 5 -202.5 -2.5 -197.5 2.5 {name=vdd dir=inout}
+T {vdd} -190 -7 0 0 0.2 0.2 {}
+B 5 -202.5 17.5 -197.5 22.5 {name=vss dir=inout}
+T {vss} -190 13 0 0 0.2 0.2 {}
+B 5 -202.5 37.5 -197.5 42.5 {name=iref dir=inout}
+T {iref} -190 33 0 0 0.2 0.2 {}
+B 5 -202.5 57.5 -197.5 62.5 {name=ivcm dir=inout}
+T {ivcm} -190 53 0 0 0.2 0.2 {}
+B 5 197.5 -2.5 202.5 2.5 {name=vcm dir=inout}
+T {vcm} 190 -7 0 1 0.2 0.2 {}
+B 5 197.5 17.5 202.5 22.5 {name=vref dir=inout}
+T {vref} 190 13 0 1 0.2 0.2 {}
+B 5 197.5 37.5 202.5 42.5 {name=en dir=inout}
+T {en} 190 33 0 1 0.2 0.2 {}
+B 5 197.5 57.5 202.5 62.5 {name=en_b dir=inout}
+T {en_b} 190 53 0 1 0.2 0.2 {}

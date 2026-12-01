@@ -1,7 +1,7 @@
 # Device table of the slot circuits (g2-slot)
 
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/g2-slot`. Version 3, 2026-12-01 19:00 UTC (v1: bf90c70, v2: 0c6abd5). **v3: vcm redesigned** to the coordinator's constant
-1.15 V (LIMIT_CHANGES.md): `vcm_rb` is now RVCM (`ppolyf_u_1k_6p0` 1u x 216u) fed by a bandgap leg, buffered by the
+1.15 V (LIMIT_CHANGES.md): `vcm_rb` is now RVCM (`ppolyf_u_1k_6p0` 1u x 209u; v3.1: recentred to vcm 1.12 V) fed by a bandgap leg, buffered by the
 unchanged OTA; the IHP detector / averaging devices (TR, MR, SH1, SH2, CY, SY, SU, SL1, SL2) are gone; the bandgap
 resistors are retuned (R0 24u, R1A 259u, R1B 235u); `bias_dist_pd` gains the vcm leg PBV / PBCV and the BG-leg
 select switches TSN / TSP / SPU. v2 notes: Changes in v2: replica rows copy the input pad's DEVICES.md v1;
@@ -64,7 +64,7 @@ Supplies: `vdd` = slot `vdd_5v0`, `vss` = `vss_5v0` for every block here.
 | replica tree | NI, NBP, SF (gate ni) | one NMOS row, L 6 um (the pad's sink finger 6u/6u), dummies at the ends |
 | replica tails | BT (W 20u L 4u nf 2 = the pad's unit tail) with BP, PBNC (8u/4u) | one PMOS row, L 4 um |
 | replica OTA pair | BA, BB (W 20 um, L 1 um, 2 fingers = the shared unit cell's input device) | own n-wells (bulk = source), one row |
-| vcm resistor | RVCM (1u x 216u) against the BG resistors R1A / R1B / R0 | same width, orientation and segment length as the BG resistors (the ratio sets vcm); may sit outside the box with the bypass |
+| vcm resistor | RVCM (1u x 209u) against the BG resistors R1A / R1B / R0 | same width, orientation and segment length as the BG resistors (the ratio sets vcm); may sit outside the box with the bypass |
 | BG mirror (v3) | add PBV (vcm leg, = PB) and PBCV (= PBC) to the BG mirror row | 1 : 1 with PB |
 | fold replica | F (W 40u L 2u nf 4) | the pad's fold cascode CX (10u / 2u) |
 
@@ -191,7 +191,7 @@ Device area 331 um2; block estimate x2.2 = **729 um2**.
 
 | Device | Type | W (um) | L (um) | nf | est. area (um2) |
 |---|---|---|---|---|---|
-| XRVCM | ppolyf_u_1k_6p0 | 1 | 216 | 1 | 436.0 |
+| XRVCM | ppolyf_u_1k_6p0 | 1 | 209 | 1 | 422.0 |
 | XBT | pfet_06v0 | 20 | 4 | 2 | 121.0 |
 | XBA | pfet_06v0 | 20 | 1 | 2 | 53.8 |
 | XBB | pfet_06v0 | 20 | 1 | 2 | 53.8 |
@@ -204,7 +204,7 @@ Device area 331 um2; block estimate x2.2 = **729 um2**.
 | XMDM1 | nfet_06v0 | 2 | 6 | 1 | 23.7 |
 | XMDM0 | nfet_06v0 | 2 | 6 | 1 | 23.7 |
 
-Device area 1114 um2; block estimate x2.2 = **2451 um2**.
+Device area 1100 um2; block estimate x2.2 = **2420 um2**.
 
 #### `vref_s2d_rb` (macros/pad_ref_rb/netlist/source/pad_ref_rb.spice)
 
@@ -230,8 +230,8 @@ Device area 1994 um2; block estimate x2.2 = **4387 um2**.
 | Device | Type | W (um) | L (um) | nf | est. area (um2) |
 |---|---|---|---|---|---|
 | Xt | instance of `bias_tree_rb` | | | | 331 |
-| Xc | instance of `vcm_rb` | | | | 1114 |
+| Xc | instance of `vcm_rb` | | | | 1100 |
 | Xr | instance of `vref_s2d_rb` | | | | 181 |
 | Xb | instance of `bypass_rb` | | | | 1994 |
 
-Device area 3620 um2; block estimate x2.2 = **7965 um2**.
+Device area 3606 um2; block estimate x2.2 = **7934 um2**.
