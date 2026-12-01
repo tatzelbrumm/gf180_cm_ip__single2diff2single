@@ -402,8 +402,12 @@ bottom-up, following the conventions in sg13cmos5l_chipalooza_analog_project and
 | Harness infrastructure: switches | `RTimothyEdwards/gf180mcu_ocd_ip__analog_switches` (`c21d8c0`), a submodule of the harness | Apache 2.0. `analog_switch_small`, `analog_switch_med`, `analog_pswitch_small`, `sw_lvl_shift`, gate drives, `power_stage`; schematics and Magic layouts |
 | Harness infrastructure: bias and logic | `RTimothyEdwards/gf180mcu_ocd_ip__biasgen` (`96a93f8`), a submodule of the harness | Apache 2.0. `xgate`, `level_shift_5v`, `hv_inv_1`; also a bandgap, a bias generator, and class-AB buffers and folded cascodes in 3.3 V and 5 V versions, with GDS, LEF and CACE |
 
-I did not check which account the GF180 template was first published under or whether it is a fork (the GitHub
-interface refused that lookup for this session).
+Checked afterwards through the repository search with forks included, and from the full commit histories **[V]**:
+the GF180 template is not a GitHub fork; it was created in `Belal-Elshinnawey`'s account on 2026-11-17 and has four
+commits, the first a bulk import named "public". The same account published a sky130 template two days later.
+The IHP template was created on 2026-08-25 by Simon Dorrer (20 commits) and has forks, one of them
+`tatzelbrumm/sg13cmos5l_chipalooza_analog_project`. That the GF180 template was derived from the IHP one is
+suggested by its identical structure and is not recorded in either repository **[I]**.
 
 **What changes:**
 
