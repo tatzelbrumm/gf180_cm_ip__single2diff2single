@@ -533,6 +533,24 @@ subsequent ones". Standing instruction for this work: every subagent's log is ex
   one after it on `pad_esd_exploration`): joint corners, limits on the pads' behaviour instead of on the reference
   current, and a comparison against a constant 5 uA as the proof of concept.
 
+## 32. Replica legs as a PCell; task file for the cloud configuration update (2026-12-01)
+
+- Christoph decided: replica fingers as a variant of the PCell, layout-driven; "PCells may change again."
+- Findings in the PDK output blocks (`scripts/pcells/outdrv_nets.py` on a flattened copy; a first run on the
+  hierarchical cell gave wrong gate groups, because net numbers of different sub-cells collide): 4 NMOS and 6 PMOS
+  legs of two fingers around a shared drain; inside the block all 20 gates are nets of their own; all drains are
+  one net, joined above Metal1 (cutting the Via1 to Metal2 separates each drain, cutting Via2 does not).
+- Built `esd_outdrv` (`scripts/pcells/esd_cells.py`, `esd_pcells.py`): replica leg = Via1 array of the leg's drain
+  left out, optional Metal1 bridges from the drain plate to both gate strips. `verify_outdrv.py`: 7 variants,
+  connectivity as intended, XOR only on Via1 and Metal1; KLayout DRC clean. Output in
+  `scripts/pcells/verification/outdrv_variants.txt` on `pad_esd_exploration`.
+- Not done: the variant is not yet placed into the gutted output pad; which PMOS legs have gate stubs of their own
+  at pad level is not determined (the base cell ties 12 PMOS gates into 8 groups).
+- Christoph asked how to start the update of `tatzelbrumm/claude-cloud-config` with the collected proposals. Wrote
+  the prompt for such a session as `docs/launch/CLOUD_CONFIG_UPDATE_TASK.md` on `pad_esd_exploration`; found while
+  reading that repository's README that its tool table and one variable name are out of date against its own
+  `parts/` (reported by survey 7, not rechecked by me). I do not push to that repository.
+
 ## Not checked (summary)
 
 No extraction or LVS of a pad cell. No ESD or clamp simulation. No layout dimensions of `comp018green_esd_cdm`, the
