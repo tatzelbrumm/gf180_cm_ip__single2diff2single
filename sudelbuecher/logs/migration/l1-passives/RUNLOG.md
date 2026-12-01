@@ -50,3 +50,55 @@ script's `src_apt` and `src_build` steps, unchanged (`tool_logs/2026-12-01_src_b
   matching.", KLayout "Netlists don't match"; pin labels a0/a1 swapped -> netgen "Netlists do not match.", KLayout
   "Netlists don't match". (A swap of a0/b0 matched, correctly: a resistor is symmetric.)
 - Pushed `5af8991` on `claude/l1-passives`.
+
+**15:41-17:00, stopped** on the account's usage limit (coordinator's message; all sessions).
+
+**17:06, resumed.** Merged `migration` (`160eb85`: shared library `scripts/primitives/gf180prim`, FLOW.md). Added the
+shared flow (`gf180prim.checks.run_all`: KLayout DRC without density decks, KLayout LVS `combine=true`, sak-drc,
+sak-lvs) to my runner; `deg_r6`, `deg_r4` pass it. Pushed `9bb475d`, coordinator told.
+
+**17:10-17:50, MOS capacitors and resistor pairs.** Device tables read: g2-input-pad v2 (CLP/CLN `cap_nmos_06v0`
+15 x 15; RN/RP 1 x 5 um; resistor stripes 1 x 36.3 um), g2-output-pad (CMA/CMB `cap_nmos_06v0_b` 20 x 20 in own
+wells; 2 kOhm 2 x 4 um series resistors), g2-slot v1 (bypass `cap_nmos_06v0_b` 36 x 36 and 24 x 24 outside the art,
+CB 12 x 12 under it; OA core without resistors; bandgap not designed yet).
+- `moscap.py`: first `capl_pair` failed KLayout LVS: the extracted netlist was empty. The PDK's own `cap_nmos` PCell
+  extracted (`C$1 g $1 cap_nmos_06v0 A=225P`); the difference was LVPWELL (204/0), which the PCell draws over the
+  COMP even outside DNWELL and which the deck uses as the second plate (`moscap_extraction.lvs:59`). Added; passes.
+- A shared S/D strip between two gates needs 0.52 um (CO.7 0.15 on both sides), not the PCell's 0.44 end strip;
+  fixed before the first run.
+- `DCF.1d` (70 % global COMP density) fires on the dense capacitor cells: a whole-die rule, added to the list.
+- `rpair.py` for `rser_pair`, `rtie_pair`; `deg_r` regenerated at L 36.3 um (tables).
+- All nine cells pass everything; pushed `a54726f`, `fe5bcd3`; coordinator told.
+
+**17:50-18:20, slot primitives.** `pnp8`: the PDK's fixed `pnp_05p00x05p00` cell (8.28 um square), 3 x 3 at 8.68 um,
+Q1 centre; 29.84 um square, passes everything at the first run. `bg_res`: interleaved chains of 10 kOhm unit stripes,
+provisional October values (R1A 360k, R0 100k, R1B 320k), 119.0 x 16.72 um, passes. Pushed `dd9ae0c`, `420a200`,
+`120b643`; coordinator told. SUMMARY.md pushed `1f3d7ed`.
+
+Tool logs of every cell: `tool_logs/<cell>/` (Magic DRC, extraction, netgen, KLayout DRC and LVS logs).
+
+**18:28-19:00, changes after the device tables moved.**
+- Bandgap designed (g2-slot DEVICES.md v2, `0c6abd5`): R1A 216, R1B 196, R0 34, RC 75 um of `ppolyf_u_1k_6p0`,
+  W 1. Searched unit lengths 6-25 um for the integer stripe counts with the smallest ratio error (script inline in the
+  session): best R1A/R1B/R0/RC = 32/29/5/11 stripes of 6.63 um, all within +-0.7 %, R1A/R1B 0.14 %; next best
+  (4: 26/23/9 at 8.26 um) has R1A/R1B 2.6 % off. `bg_res.py` reworked for odd chains (single stripe at the centre,
+  end pin on the bottom edge; ends chosen so that each net stays on one edge). 117.6 x 17.41 um, passes. `pnp8`
+  unchanged (still 1 : 8 `pnp_05p00x05p00`). Pushed `8518768`.
+- `capl_pair` to 10 x 10 (g2-input-pad v4): 25.76 x 15.77 um, passes.
+- l1-pmos-arrays asked for a variant with a pins on top and b pins at the bottom (channel 45.46 / 31.58 um wide,
+  45.3 um high). Four vertical stripes always end on the side they start, so each b end crosses to the bottom on a
+  0.28 um Metal2 line in the 0.4 um gap between the unit's last two stripes (no metal over a resistor body). First run
+  3 x M1.2a per unit (jog 0.21 um above the neighbouring head pad); crossing row raised 0.05 um; passes. Compact ring
+  (0.5 COMP, 0.9 gap, 0.3 margin) pays for the extra row: `deg_r6_ab` 42.20 x 45.29, `deg_r4_ab` 31.00 x 44.09 um.
+  Plain `deg_r4` (32.20) would not fit their 31.58 um. Pushed `c80d8d2`; told l1-pmos-arrays with pin positions.
+- All 13 cells regenerated with the changed engine: all pass. PRIMITIVES.md (zone fit table), SUMMARY.md updated;
+  `migration` `afa32f0` merged, one cell rechecked after the merge. Pushed `433622e`; coordinator told.
+
+**19:00-19:25.**
+- l1-pmos-arrays changed to compact stacks with each unit's two sources on one edge: `deg_r3` / `deg_r2` (one-sided
+  blocks, 26.60 x 43.49 / 21.00 x 42.89 um), pass. Pushed `a2d5dd9`, told them (with the remark that 3 + 3 blocks
+  match across blocks only as two rows 40 um apart do).
+- g2-slot DEVICES.md v3: bandgap retuned (R1A 259, R1B 235, R0 24, RC 75 um) and RVCM 216 um (ivcm-vss), same segment.
+  Count search over R1A, R1B, R0, RVCM (RC excluded from the fit): 5.86 um unit 0.36 % worst but 134 stripes; chose
+  7.90 um: 32 / 29 / 3 / 9 / 27 stripes, 100 in all, worst 0.81 % (RVCM), RC -3.4 %. `bg_res` 112.00 x 18.08 um,
+  `rvcm` 47.60 x 14.49 um (outside the box), both pass. Pushed `a242703`, coordinator told.
