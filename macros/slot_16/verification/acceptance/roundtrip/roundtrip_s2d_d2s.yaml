@@ -1,0 +1,799 @@
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+#--------------------------------------------------------------
+# CACE acceptance deck: roundtrip_s2d_d2s (input pad into output pad, the slot's default loop)
+# Written by gen_deck.py next to this file (g1-test-decks); edit the generator, not this file.
+#--------------------------------------------------------------
+# Ported from the IHP slot-level round trip docs/slot7_hookup/tier1 (run_tier1.py, results.txt; tatzelbrumm/
+# sg13cmos5l_cm_ip__single2diff2single, branch claude/c4-replica-bias): pad_out = vcm + (pad_in - vref), error
+# max over pad_in 0 ... 1 V with the output unloaded. Limits: docs/SPEC.md, "Round trip".
+# The DUT is a wrapper (models/roundtrip_s2d_d2s_*.spice): outp -> vinp, outn -> vinn, the output pad's vref = vcm.
+# Models: ideal (both pads ideal: must pass), wrong (input pad gain 1.96: must fail), netlists (the pads' design
+# netlists, as written by their own acceptance decks run with --model design).
+# The slot bias (vcm, vref) is ideal here (v_cm 1.25 V, v_ref 0.5 V as the IHP replica); the iref legs follow
+# iref_sel like the pad decks. When g2-slot publishes macros/slot_16, this deck can take the slot instead of the
+# wrapper (switch matrix, replica bias, reference): see docs/migration/g1-test-decks/SUMMARY.md, open problems.
+# 3.3 V group: pad_in 0 ... 1 V around vref 0.5 V (IHP); 5.0 / 5.5 V group: 0 ... 1.515 V around 0.758 V
+# (x 5.0/3.3, PROPOSED). Supply currents scaled likewise (PROPOSED).
+
+name: roundtrip_s2d_d2s
+
+description: 'Round trip: input pad (gain 2) into output pad (gain 1/2), acceptance deck'
+
+PDK: gf180mcuD
+
+cace_format: 5.2
+
+authorship:
+  designer: Christoph Maier
+  creation_date: December 1, 2026
+  license: Apache-2.0
+
+paths:
+  root: .
+  schematic: schematic
+  netlist: netlist
+  templates: templates
+  documentation: _docs
+  runs: runs
+
+pins:
+  DVDD:
+    description: Pad ring supply
+    type: power
+    direction: inout
+  DVSS:
+    description: Pad ring ground
+    type: ground
+    direction: inout
+  VDD:
+    description: Pads' 3.3 V supply
+    type: power
+    direction: inout
+  VSS:
+    description: Pads' 3.3 V ground
+    type: ground
+    direction: inout
+  pad_in:
+    description: Input pad
+    type: signal
+    direction: input
+  pad_out:
+    description: Output pad
+    type: signal
+    direction: output
+  vcm:
+    description: Common mode of both pads
+    type: signal
+    direction: input
+  vref:
+    description: Input pad's vref
+    type: signal
+    direction: input
+  iref_in:
+    description: Input pad's iref
+    type: signal
+    direction: input
+  iref_out:
+    description: Output pad's iref
+    type: signal
+    direction: input
+  en_3v3:
+    description: Enable
+    type: digital
+    direction: input
+  en_3v3_b:
+    description: Complement
+    type: digital
+    direction: input
+
+default_conditions:
+  vdd:
+    description: Ring supply DVDD
+    display: DVDD
+    unit: V
+    typical: 3.3
+  vddio:
+    description: Pads' 3.3 V supply
+    display: VDD
+    unit: V
+    typical: 3.3
+  v_cm:
+    description: vcm
+    display: Vcm
+    unit: V
+    typical: 1.25
+  v_ref:
+    description: Input pad's vref
+    display: Vref
+    unit: V
+    typical: 0.5
+  win_hi:
+    description: Top of the pad_in sweep
+    display: Win hi
+    unit: V
+    typical: 1.0
+  vin0:
+    description: pad_in DC
+    display: Vin
+    unit: V
+    typical: 0.5
+  vstep:
+    description: pad_in step
+    display: Vstep
+    unit: V
+    typical: 0
+  rsrc:
+    description: Source resistance
+    display: Rsrc
+    unit: "\u03A9"
+    typical: 50
+  rload:
+    description: Load at pad_out to vcm
+    display: Rload
+    unit: "\u03A9"
+    typical: 1000000000.0
+  cload:
+    description: Load capacitance at pad_out
+    display: Cload
+    unit: F
+    typical: 1.0e-12
+  vout_pd:
+    description: pad_out held at (pd)
+    display: Vout pd
+    unit: V
+    typical: 1.25
+  corner_mos:
+    description: MOS corner
+    display: Corner MOS
+    typical: typical
+  corner_r:
+    description: Resistor corner
+    display: Corner R
+    typical: typical
+  corner_cap:
+    description: MOS capacitor corner
+    display: Corner C
+    typical: typical
+  corner_dio:
+    description: Diode corner
+    display: Corner D
+    typical: typical
+  temp:
+    description: Temperature
+    display: Temperature
+    unit: "\xB0C"
+    typical: 27
+  iref_sel:
+    description: 'Reference current: 0 ideal, 1 slot reference (placeholder)'
+    display: Iref select
+    typical: 0
+  i_ref:
+    description: Ideal reference current
+    display: Iref
+    unit: A
+    typical: 5.0e-06
+  iref_on:
+    description: iref legs on
+    display: Iref on
+    typical: 1
+  mismatch:
+    description: Local mismatch on
+    display: Mismatch
+    typical: 0
+  ven:
+    description: en_3v3 level
+    display: en
+    unit: V
+    typical: 3.3
+  venb:
+    description: en_3v3_b level
+    display: enb
+    unit: V
+    typical: 0
+
+parameters:
+
+  dc_3v3_params:
+    spec:
+      Gain_rt:
+        display: Round-trip gain
+        description: d(pad_out)/d(pad_in) at vref +-0.1 V; limits = products of the pad limits
+        minimum:
+          value: 0.975
+        typical:
+          value: 1
+        maximum:
+          value: 1.025
+      Offset:
+        display: Round-trip offset at pad_in = vref
+        description: 'derived: input 1 mV x 1 + output 5 mV'
+        unit: mV
+        minimum:
+          value: -6
+        typical:
+          value: any
+        maximum:
+          value: 6
+      Err_max:
+        display: Round-trip error max over the window
+        description: '|pad_out - (vcm + pad_in - vref)|; IHP tier 1 worst case 6.49 mV'
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 6.5
+      Iring:
+        display: Ring current, both pads
+        description: sum of the pad limits 135 + 400 uA
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 535
+    tool:
+      ngspice:
+        template: tb_dc.sch
+        format: ascii
+        suffix: .data
+        variables: &id001
+        - Gain_rt
+        - Offset
+        - Err_max
+        - Iring
+    conditions:
+      corner_mos: &id002
+        enumerate:
+        - typical
+        - ff
+        - ss
+        - sf
+        - fs
+      corner_r: &id003
+        enumerate:
+        - typical
+        - ff
+        - ss
+      temp: &id004
+        enumerate:
+        - -40
+        - 27
+        - 125
+      vdd: &id005
+        enumerate:
+        - 3.0
+        - 3.3
+
+  dc_5v0_params:
+    spec:
+      Gain_rt:
+        display: Round-trip gain
+        description: d(pad_out)/d(pad_in) at vref +-0.1 V; limits = products of the pad limits
+        minimum:
+          value: 0.975
+        typical:
+          value: 1
+        maximum:
+          value: 1.025
+      Offset:
+        display: Round-trip offset at pad_in = vref
+        description: 'derived: input 1 mV x 1 + output 5 mV'
+        unit: mV
+        minimum:
+          value: -6
+        typical:
+          value: any
+        maximum:
+          value: 6
+      Err_max:
+        display: Round-trip error max over the window (window PROPOSED x 5.0/3.3)
+        description: '|pad_out - (vcm + pad_in - vref)|; IHP tier 1 worst case 6.49 mV'
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 6.5
+      Iring:
+        display: Ring current, both pads (PROPOSED x 5.0/3.3)
+        description: sum of the pad limits 135 + 400 uA
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 811
+    tool:
+      ngspice:
+        template: tb_dc.sch
+        format: ascii
+        suffix: .data
+        variables: *id001
+    conditions:
+      corner_mos: *id002
+      corner_r: *id003
+      temp: *id004
+      vdd: &id011
+        enumerate:
+        - 5.0
+        - 5.5
+      v_ref:
+        typical: 0.758
+      win_hi:
+        typical: 1.515
+
+  ac_params:
+    spec:
+      Acl_dB:
+        display: Round-trip gain at 1 kHz
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: 0
+        maximum:
+          value: any
+      f3dB:
+        display: Round-trip bandwidth
+        description: 'derived: two first-order 1 MHz stages'
+        unit: MHz
+        minimum:
+          value: 0.64
+        typical:
+          value: any
+        maximum:
+          value: any
+      Peak_dB:
+        display: Round-trip peaking
+        description: output pad limit
+        unit: dB
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 1
+    tool:
+      ngspice:
+        template: tb_ac.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Acl_dB
+        - f3dB
+        - Peak_dB
+    conditions:
+      corner_mos: *id002
+      corner_r: *id003
+      temp: *id004
+      vdd:
+        enumerate:
+        - 3.0
+        - 3.3
+        - 5.0
+        - 5.5
+      rload:
+        typical: 1000
+      cload:
+        typical: 1.0e-10
+
+  tran_params:
+    spec:
+      t_settle:
+        display: Round-trip settling to 1 %, 0.5 V step
+        description: 'derived: sum of the pad limits 1 + 1 us'
+        unit: us
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 2
+      Overshoot:
+        display: Round-trip overshoot
+        description: output pad limit
+        unit: '%'
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 15
+    tool:
+      ngspice:
+        template: tb_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - t_settle
+        - Overshoot
+    conditions:
+      vstep:
+        typical: 0.5
+      rload:
+        typical: 1000
+      cload:
+        typical: 1.0e-10
+      vdd:
+        enumerate:
+        - 3.0
+        - 5.5
+      corner_mos:
+        enumerate:
+        - ss
+        - typical
+        - ff
+      temp: *id004
+
+  pd_3v3_params:
+    spec:
+      Iring_pd:
+        display: Ring current, both pads off
+        description: sum of the pad limits
+        unit: nA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 2000
+      Ipad_in:
+        display: Input pad leakage, off
+        unit: nA
+        minimum:
+          value: -100
+        typical:
+          value: any
+        maximum:
+          value: 100
+      Ipad_out:
+        display: Output pad leakage, off
+        unit: nA
+        minimum:
+          value: -100
+        typical:
+          value: any
+        maximum:
+          value: 100
+    tool:
+      ngspice:
+        template: tb_pd.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Iring_pd
+        - Ipad_in
+        - Ipad_out
+    conditions:
+      ven: &id006
+        typical: 0
+      venb: &id007
+        typical: 3.3
+      iref_on: &id008
+        typical: 0
+      corner_mos: &id009
+        enumerate:
+        - typical
+        - ff
+      temp: &id010
+        enumerate:
+        - 27
+        - 125
+      vdd: *id005
+
+  pd_5v0_params:
+    spec:
+      Iring_pd:
+        display: Ring current, both pads off (PROPOSED x 5.0/3.3)
+        description: sum of the pad limits
+        unit: nA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 3030
+      Ipad_in:
+        display: Input pad leakage, off
+        unit: nA
+        minimum:
+          value: -100
+        typical:
+          value: any
+        maximum:
+          value: 100
+      Ipad_out:
+        display: Output pad leakage, off
+        unit: nA
+        minimum:
+          value: -100
+        typical:
+          value: any
+        maximum:
+          value: 100
+    tool:
+      ngspice:
+        template: tb_pd.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - Iring_pd
+        - Ipad_in
+        - Ipad_out
+    conditions:
+      ven: *id006
+      venb: *id007
+      iref_on: *id008
+      corner_mos: *id009
+      temp: *id010
+      vdd: *id011
+
+  track_ideal_3v3_params:
+    spec:
+      Gain_rt:
+        display: Round-trip gain, ideal 5 uA, 3.0 / 3.3 V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      f3dB:
+        display: Round-trip bandwidth, ideal 5 uA, 3.0 / 3.3 V
+        unit: MHz
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Swing:
+        display: Usable input swing (within 2 mV of the line), ideal 5 uA, 3.0 / 3.3 V
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iring:
+        display: Ring current, both pads, ideal 5 uA, 3.0 / 3.3 V
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iref:
+        display: Reference current itself, ideal 5 uA, 3.0 / 3.3 V (reported, never limited)
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_track.sch
+        format: ascii
+        suffix: .data
+        variables: &id012
+        - Gain_rt
+        - f3dB
+        - Swing
+        - Iring
+        - Iref
+    conditions:
+      corner_mos: *id002
+      corner_r: *id003
+      temp: *id004
+      iref_sel:
+        typical: 0
+      vdd: *id005
+      rload:
+        typical: 1000
+      cload:
+        typical: 1.0e-10
+
+  track_ref_3v3_params:
+    spec:
+      Gain_rt:
+        display: Round-trip gain, slot reference, 3.0 / 3.3 V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      f3dB:
+        display: Round-trip bandwidth, slot reference, 3.0 / 3.3 V
+        unit: MHz
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Swing:
+        display: Usable input swing (within 2 mV of the line), slot reference, 3.0 / 3.3 V
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iring:
+        display: Ring current, both pads, slot reference, 3.0 / 3.3 V
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iref:
+        display: Reference current itself, slot reference, 3.0 / 3.3 V (reported, never limited)
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_track.sch
+        format: ascii
+        suffix: .data
+        variables: *id012
+    conditions:
+      corner_mos: *id002
+      corner_r: *id003
+      temp: *id004
+      iref_sel:
+        typical: 1
+      vdd: *id005
+      rload:
+        typical: 1000
+      cload:
+        typical: 1.0e-10
+
+  track_ideal_5v0_params:
+    spec:
+      Gain_rt:
+        display: Round-trip gain, ideal 5 uA, 5.0 / 5.5 V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      f3dB:
+        display: Round-trip bandwidth, ideal 5 uA, 5.0 / 5.5 V
+        unit: MHz
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Swing:
+        display: Usable input swing (within 2 mV of the line), ideal 5 uA, 5.0 / 5.5 V
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iring:
+        display: Ring current, both pads, ideal 5 uA, 5.0 / 5.5 V
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iref:
+        display: Reference current itself, ideal 5 uA, 5.0 / 5.5 V (reported, never limited)
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_track.sch
+        format: ascii
+        suffix: .data
+        variables: *id012
+    conditions:
+      corner_mos: *id002
+      corner_r: *id003
+      temp: *id004
+      iref_sel:
+        typical: 0
+      vdd: *id011
+      rload:
+        typical: 1000
+      cload:
+        typical: 1.0e-10
+      v_ref: &id013
+        typical: 0.758
+
+  track_ref_5v0_params:
+    spec:
+      Gain_rt:
+        display: Round-trip gain, slot reference, 5.0 / 5.5 V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      f3dB:
+        display: Round-trip bandwidth, slot reference, 5.0 / 5.5 V
+        unit: MHz
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Swing:
+        display: Usable input swing (within 2 mV of the line), slot reference, 5.0 / 5.5 V
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iring:
+        display: Ring current, both pads, slot reference, 5.0 / 5.5 V
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iref:
+        display: Reference current itself, slot reference, 5.0 / 5.5 V (reported, never limited)
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_track.sch
+        format: ascii
+        suffix: .data
+        variables: *id012
+    conditions:
+      corner_mos: *id002
+      corner_r: *id003
+      temp: *id004
+      iref_sel:
+        typical: 1
+      vdd: *id011
+      rload:
+        typical: 1000
+      cload:
+        typical: 1.0e-10
+      v_ref: *id013

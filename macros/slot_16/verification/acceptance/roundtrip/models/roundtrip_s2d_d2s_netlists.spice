@@ -1,0 +1,12 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+*
+* roundtrip_s2d_d2s with the DESIGNS of both pads (run_deck.py --model netlists). The two includes are the
+* netlists CACE writes when the pads' own acceptance decks run on their schematics
+* (python3 scripts/acceptance/run_deck.py <pad deck> --model design). Run both pad decks first.
+.subckt roundtrip_s2d_d2s DVDD DVSS VDD VSS pad_in pad_out vcm vref iref_in iref_out en_3v3 en_3v3_b
+XS2D DVDD DVSS VDD VSS pad_in outp outn vcm vref iref_in en_3v3 en_3v3_b gf180mcu_IOPadSingle2Diff
+XD2S DVDD DVSS VDD VSS pad_out outp outn vcm iref_out en_3v3 en_3v3_b gf180mcu_IOPadDiff2Single
+.ends roundtrip_s2d_d2s
+*@include macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice
+*@include macros/gf180mcu_IOPadDiff2Single/verification/acceptance/netlist/schematic/gf180mcu_IOPadDiff2Single.spice

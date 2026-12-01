@@ -1,0 +1,24 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+*
+* acc_iref: the reference current for the acceptance decks (g1-test-decks).
+*   sel = 0  constant ideal current i0 (5 uA), sourced from vsup into out
+*   sel = 1  placeholder for the slot's reference until g2-slot delivers it: the current that a fixed voltage vu
+*            drives through the unit resistor (150 kOhm of ppolyf_u_1k, IHP unit_r2) of the SAME corner and
+*            temperature as the pads; vu is chosen so that typical / 27 C gives 5 uA (scripts/acceptance/README.md)
+*   sel = 2  the slot's real reference: reserved; when g2-slot publishes its netlist, replace the B source term
+*            for sel = 2 by its output (see README.md, "Hooking up the slot reference")
+*   sel = 3  DETACHED placeholder (matched-variation exploration): the same unit-resistor current, but with the
+*            resistor at its own corner and temperature, independent of the netlist's: I = vu / (R0 rc ft(tr)/ft(27)),
+*            R0 = 152.05 kOhm (res_typical, 27 C), ft(T) = 1 + tc1 (T - 25) + tc2 (T - 25)^2 (ppolyf_u_1k: tc1 -9.39e-4,
+*            tc2 2.51e-6); rc = 1 (res_typical), 1.2 (res_ss), 0.8 (res_ff), measured ratios 1.1999 and 0.8001
+*            (ngspice op of this file at 27 C, RUNLOG g1-test-decks 2026-12-01)
+*   on  = 0  the slot leg is off (high impedance, 0 A): power-down states
+* The source is ideal (no compliance limit), so the pad decides the node voltage of out.
+.subckt acc_iref out vsup vss sel=0 i0=5u vu=0.7603 on=1 rc=1 tr=27
+Vu ru vss dc {vu}
+Xru ru rb vss ppolyf_u_1k r_width=2e-6 r_length=300e-6
+Vrs rb vss dc 0
+Bout vsup out I = {on} * ( {sel} < 0.5 ? {i0} : ( {sel} > 2.5 ? {vu / (152.05e3 * rc * (1 - 9.39e-4*(tr - 25) + 2.51e-6*(tr - 25)*(tr - 25)) / (1 - 9.39e-4*2 + 2.51e-6*4))} : i(Vrs) ) )
+Rpar out vss 1e15
+.ends acc_iref

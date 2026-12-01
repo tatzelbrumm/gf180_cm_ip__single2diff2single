@@ -1,0 +1,37 @@
+** INCLUDE head_model.inc
+** BLOCK SOURCES
+* ---- power-down states (pdstate), ring up at vdd, pad held by a source at vpad_rel * vdd (no load):
+*   0  en_3v3 low, en_3v3_b high (slot powered, pad disabled); vref, vinp, vinn held
+*   1  slot vdd_3v3 off: en_3v3 = en_3v3_b = 0 (undriven, 1 MOhm to ground); vref, vinp, vinn held
+*   2  slot vdd_5v0 off: en_3v3 low, en_3v3_b high; vref = 0, vinp / vinn open (1 GOhm to ground), iref leg off
+*   3  both slot supplies off: en_3v3 = en_3v3_b = 0 undriven, vref = 0, vinp / vinn open
+* iref is 0 in every state (g2-slot INTERFACE.md section 3)
+.param pds=CACE{pdstate=0} vio=CACE{vddio=3.3}
+VDVDD dvdd 0 dc CACE{vdd}
+VDVSS dvss 0 dc 0
+VVDD vdd3 0 dc CACE{vddio=3.3}
+Ven en0 0 dc 0
+Ren en0 en 1e6
+Venb enb0 0 dc {((pds == 0) || (pds == 2)) ? vio : 0}
+Renb enb0 enb 1e6
+Vref vref 0 dc {(pds < 2) ? CACE{v_ref=1.65} : 0}
+Vic vic0 0 dc {(pds < 2) ? CACE{vicm=1.65} : 0}
+Ric vic0 vic {(pds < 2) ? 1e-3 : 1e9}
+Rip vic vinp 1e-3
+Rin vic vinn 1e-3
+Rir iref 0 1e12
+Vpad pad 0 dc CACE[CACE{vpad_rel=0.5}*CACE{vdd}]
+XDUT dvdd dvss vdd3 0 pad vinp vinn vref iref en enb gf180mcu_IOPadDiff2Single
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 rshunt=1e14
+.option warn=1
+.control
+save all
+op
+let Iio_pd = -i(VDVDD)
+let Icore_pd = -i(VVDD)
+let Ipad_pd = -i(Vpad)
+echo $&Iio_pd $&Icore_pd $&Ipad_pd > CACE{filename}_CACE{N}.data
+.endc
