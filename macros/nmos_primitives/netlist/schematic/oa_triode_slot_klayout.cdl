@@ -1,0 +1,6 @@
+* reference netlist of oa_triode_slot for KLayout LVS (gf180prim)
+.SUBCKT oa_triode_slot vbr vres vss
+M0 vbr vbr vbr vss nfet_06v0 W=2u L=17.5u
+M1 vbr vbr vss vss nfet_06v0 W=2u L=17.5u
+M2 vres vbr vss vss nfet_06v0 W=2u L=17.5u
+.ENDS oa_triode_slot
