@@ -57,8 +57,8 @@ checks at schematic level.
 4. When the session `g1-test-decks` publishes decks for the replica bias, the control and the round trip, run them
    and commit the summaries.
 
-**Layout budget (owner, 2026-12-01):** the references, the distribution and the replica bias are laid out on low
-metals under the `papst_text` art of the slot, a strip of 455.25 x 37.35 um (about 17000 um2; common rules,
+**Layout budget (owner, 2026-12-01):** the references, the distribution, the replica bias, and the control where it
+fits, are laid out without Metal4 and Metal5 (if possible without Metal3) under the `papst_text` art of the slot, a strip of 455.25 x 37.35 um (about 17000 um2; common rules,
 section 2, "Slot layout under the art"). Choose sizes with that in mind, estimate the layout area of these blocks with
 the device table, and if they will not fit, say so early with the numbers and propose what shrinks (the bandgap first).
 
