@@ -233,7 +233,7 @@ def deck():
     for sup, vv in (("3v3", V33), ("5v0", V50)):
         for sel, what in ((0, "ideal 5 uA"), (1, "slot reference")):
             P[f"track_{'ideal' if sel == 0 else 'ref'}_{sup}_params"] = param(
-                "tb_track.sch", trk_vars, trk(what),
+                "tb_track.sch", trk_vars, trk(what + ", " + ("3.0 / 3.3 V" if sup == "3v3" else "5.0 / 5.5 V")),
                 {"iref_sel": typ(sel), "vdd": vv, "corner_mos": MOS, "corner_r": RES, "temp": TEMP})
     return d
 

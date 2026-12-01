@@ -134,7 +134,7 @@ def deck():
     for sup, vv, extra in (("3v3", V33, {}), ("5v0", V50, {"v_ref": typ(round(0.5 * S, 3))})):
         for sel, what in ((0, "ideal 5 uA"), (1, "slot reference")):
             P[f"track_{'ideal' if sel == 0 else 'ref'}_{sup}_params"] = param(
-                "tb_track.sch", tv, trk(what),
+                "tb_track.sch", tv, trk(what + ", " + ("3.0 / 3.3 V" if sup == "3v3" else "5.0 / 5.5 V")),
                 dict(full, iref_sel=typ(sel), vdd=vv, rload=typ(1000), cload=typ(1e-10), **extra))
     return d
 

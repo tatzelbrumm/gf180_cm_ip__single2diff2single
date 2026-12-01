@@ -551,7 +551,7 @@ parameters:
   track_ideal_3v3_params:
     spec:
       Vcm:
-        display: Vcm, ideal 5 uA
+        display: Vcm, ideal 5 uA, 3.0 / 3.3 V
         unit: V
         minimum:
           value: any
@@ -560,7 +560,7 @@ parameters:
         maximum:
           value: any
       Vref:
-        display: Vref, ideal 5 uA
+        display: Vref, ideal 5 uA, 3.0 / 3.3 V
         unit: V
         minimum:
           value: any
@@ -569,7 +569,7 @@ parameters:
         maximum:
           value: any
       Ib:
-        display: Supply current, ideal 5 uA
+        display: Supply current, ideal 5 uA, 3.0 / 3.3 V
         unit: uA
         minimum:
           value: any
@@ -578,7 +578,7 @@ parameters:
         maximum:
           value: any
       Iref:
-        display: Reference current, ideal 5 uA (reported, never limited)
+        display: Reference current, ideal 5 uA, 3.0 / 3.3 V (reported, never limited)
         unit: uA
         minimum:
           value: any
@@ -606,7 +606,7 @@ parameters:
   track_ref_3v3_params:
     spec:
       Vcm:
-        display: Vcm, slot reference
+        display: Vcm, slot reference, 3.0 / 3.3 V
         unit: V
         minimum:
           value: any
@@ -615,7 +615,7 @@ parameters:
         maximum:
           value: any
       Vref:
-        display: Vref, slot reference
+        display: Vref, slot reference, 3.0 / 3.3 V
         unit: V
         minimum:
           value: any
@@ -624,7 +624,7 @@ parameters:
         maximum:
           value: any
       Ib:
-        display: Supply current, slot reference
+        display: Supply current, slot reference, 3.0 / 3.3 V
         unit: uA
         minimum:
           value: any
@@ -633,7 +633,7 @@ parameters:
         maximum:
           value: any
       Iref:
-        display: Reference current, slot reference (reported, never limited)
+        display: Reference current, slot reference, 3.0 / 3.3 V (reported, never limited)
         unit: uA
         minimum:
           value: any
@@ -658,7 +658,7 @@ parameters:
   track_ideal_5v0_params:
     spec:
       Vcm:
-        display: Vcm, ideal 5 uA
+        display: Vcm, ideal 5 uA, 5.0 / 5.5 V
         unit: V
         minimum:
           value: any
@@ -667,7 +667,7 @@ parameters:
         maximum:
           value: any
       Vref:
-        display: Vref, ideal 5 uA
+        display: Vref, ideal 5 uA, 5.0 / 5.5 V
         unit: V
         minimum:
           value: any
@@ -676,7 +676,7 @@ parameters:
         maximum:
           value: any
       Ib:
-        display: Supply current, ideal 5 uA
+        display: Supply current, ideal 5 uA, 5.0 / 5.5 V
         unit: uA
         minimum:
           value: any
@@ -685,7 +685,7 @@ parameters:
         maximum:
           value: any
       Iref:
-        display: Reference current, ideal 5 uA (reported, never limited)
+        display: Reference current, ideal 5 uA, 5.0 / 5.5 V (reported, never limited)
         unit: uA
         minimum:
           value: any
@@ -713,7 +713,7 @@ parameters:
   track_ref_5v0_params:
     spec:
       Vcm:
-        display: Vcm, slot reference
+        display: Vcm, slot reference, 5.0 / 5.5 V
         unit: V
         minimum:
           value: any
@@ -722,7 +722,7 @@ parameters:
         maximum:
           value: any
       Vref:
-        display: Vref, slot reference
+        display: Vref, slot reference, 5.0 / 5.5 V
         unit: V
         minimum:
           value: any
@@ -731,7 +731,7 @@ parameters:
         maximum:
           value: any
       Ib:
-        display: Supply current, slot reference
+        display: Supply current, slot reference, 5.0 / 5.5 V
         unit: uA
         minimum:
           value: any
@@ -740,7 +740,7 @@ parameters:
         maximum:
           value: any
       Iref:
-        display: Reference current, slot reference (reported, never limited)
+        display: Reference current, slot reference, 5.0 / 5.5 V (reported, never limited)
         unit: uA
         minimum:
           value: any

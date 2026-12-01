@@ -537,7 +537,7 @@ parameters:
   track_ideal_3v3_params:
     spec:
       Gain_rt:
-        display: Round-trip gain, ideal 5 uA
+        display: Round-trip gain, ideal 5 uA, 3.0 / 3.3 V
         minimum:
           value: any
         typical:
@@ -545,7 +545,7 @@ parameters:
         maximum:
           value: any
       f3dB:
-        display: Round-trip bandwidth, ideal 5 uA
+        display: Round-trip bandwidth, ideal 5 uA, 3.0 / 3.3 V
         unit: MHz
         minimum:
           value: any
@@ -554,7 +554,7 @@ parameters:
         maximum:
           value: any
       Swing:
-        display: Usable input swing (within 2 mV of the line), ideal 5 uA
+        display: Usable input swing (within 2 mV of the line), ideal 5 uA, 3.0 / 3.3 V
         unit: V
         minimum:
           value: any
@@ -563,7 +563,7 @@ parameters:
         maximum:
           value: any
       Iring:
-        display: Ring current, both pads, ideal 5 uA
+        display: Ring current, both pads, ideal 5 uA, 3.0 / 3.3 V
         unit: uA
         minimum:
           value: any
@@ -572,7 +572,7 @@ parameters:
         maximum:
           value: any
       Iref:
-        display: Reference current itself, ideal 5 uA (reported, never limited)
+        display: Reference current itself, ideal 5 uA, 3.0 / 3.3 V (reported, never limited)
         unit: uA
         minimum:
           value: any
@@ -606,7 +606,7 @@ parameters:
   track_ref_3v3_params:
     spec:
       Gain_rt:
-        display: Round-trip gain, slot reference
+        display: Round-trip gain, slot reference, 3.0 / 3.3 V
         minimum:
           value: any
         typical:
@@ -614,7 +614,7 @@ parameters:
         maximum:
           value: any
       f3dB:
-        display: Round-trip bandwidth, slot reference
+        display: Round-trip bandwidth, slot reference, 3.0 / 3.3 V
         unit: MHz
         minimum:
           value: any
@@ -623,7 +623,7 @@ parameters:
         maximum:
           value: any
       Swing:
-        display: Usable input swing (within 2 mV of the line), slot reference
+        display: Usable input swing (within 2 mV of the line), slot reference, 3.0 / 3.3 V
         unit: V
         minimum:
           value: any
@@ -632,7 +632,7 @@ parameters:
         maximum:
           value: any
       Iring:
-        display: Ring current, both pads, slot reference
+        display: Ring current, both pads, slot reference, 3.0 / 3.3 V
         unit: uA
         minimum:
           value: any
@@ -641,7 +641,7 @@ parameters:
         maximum:
           value: any
       Iref:
-        display: Reference current itself, slot reference (reported, never limited)
+        display: Reference current itself, slot reference, 3.0 / 3.3 V (reported, never limited)
         unit: uA
         minimum:
           value: any
@@ -670,7 +670,7 @@ parameters:
   track_ideal_5v0_params:
     spec:
       Gain_rt:
-        display: Round-trip gain, ideal 5 uA
+        display: Round-trip gain, ideal 5 uA, 5.0 / 5.5 V
         minimum:
           value: any
         typical:
@@ -678,7 +678,7 @@ parameters:
         maximum:
           value: any
       f3dB:
-        display: Round-trip bandwidth, ideal 5 uA
+        display: Round-trip bandwidth, ideal 5 uA, 5.0 / 5.5 V
         unit: MHz
         minimum:
           value: any
@@ -687,7 +687,7 @@ parameters:
         maximum:
           value: any
       Swing:
-        display: Usable input swing (within 2 mV of the line), ideal 5 uA
+        display: Usable input swing (within 2 mV of the line), ideal 5 uA, 5.0 / 5.5 V
         unit: V
         minimum:
           value: any
@@ -696,7 +696,7 @@ parameters:
         maximum:
           value: any
       Iring:
-        display: Ring current, both pads, ideal 5 uA
+        display: Ring current, both pads, ideal 5 uA, 5.0 / 5.5 V
         unit: uA
         minimum:
           value: any
@@ -705,7 +705,7 @@ parameters:
         maximum:
           value: any
       Iref:
-        display: Reference current itself, ideal 5 uA (reported, never limited)
+        display: Reference current itself, ideal 5 uA, 5.0 / 5.5 V (reported, never limited)
         unit: uA
         minimum:
           value: any
@@ -736,7 +736,7 @@ parameters:
   track_ref_5v0_params:
     spec:
       Gain_rt:
-        display: Round-trip gain, slot reference
+        display: Round-trip gain, slot reference, 5.0 / 5.5 V
         minimum:
           value: any
         typical:
@@ -744,7 +744,7 @@ parameters:
         maximum:
           value: any
       f3dB:
-        display: Round-trip bandwidth, slot reference
+        display: Round-trip bandwidth, slot reference, 5.0 / 5.5 V
         unit: MHz
         minimum:
           value: any
@@ -753,7 +753,7 @@ parameters:
         maximum:
           value: any
       Swing:
-        display: Usable input swing (within 2 mV of the line), slot reference
+        display: Usable input swing (within 2 mV of the line), slot reference, 5.0 / 5.5 V
         unit: V
         minimum:
           value: any
@@ -762,7 +762,7 @@ parameters:
         maximum:
           value: any
       Iring:
-        display: Ring current, both pads, slot reference
+        display: Ring current, both pads, slot reference, 5.0 / 5.5 V
         unit: uA
         minimum:
           value: any
@@ -771,7 +771,7 @@ parameters:
         maximum:
           value: any
       Iref:
-        display: Reference current itself, slot reference (reported, never limited)
+        display: Reference current itself, slot reference, 5.0 / 5.5 V (reported, never limited)
         unit: uA
         minimum:
           value: any

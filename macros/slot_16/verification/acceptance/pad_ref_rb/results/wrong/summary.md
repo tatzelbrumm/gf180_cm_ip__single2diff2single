@@ -34,20 +34,20 @@
 | Supply current, disabled | ngspice              | Ib                   |             any |   0.000 uA |          any |   0.000 uA |       0.1 uA |   0.000 uA |   Pass ✅    |
 | Vcm, mismatch        | ngspice              | Vcm                  |           1.2 V |    1.188 V |          any |    1.188 V |       1.32 V |    1.188 V |   Fail ❌    |
 | Vref, mismatch       | ngspice              | Vref                 |          0.47 V |    0.466 V |          any |    0.466 V |       0.52 V |    0.466 V |   Fail ❌    |
-| Vcm, ideal 5 uA      | ngspice              | Vcm                  |             any |    1.188 V |          any |    1.188 V |          any |    1.188 V |   Pass ✅    |
-| Vref, ideal 5 uA     | ngspice              | Vref                 |             any |    0.389 V |          any |    0.466 V |          any |    0.577 V |   Pass ✅    |
-| Supply current, ideal 5 uA | ngspice              | Ib                   |             any |  20.000 uA |          any |  20.000 uA |          any |  20.000 uA |   Pass ✅    |
-| Reference current, ideal 5 uA (reported, never limited) | ngspice              | Iref                 |             any |   5.000 uA |          any |   5.000 uA |          any |   5.000 uA |   Pass ✅    |
-| Vcm, slot reference  | ngspice              | Vcm                  |             any |    1.182 V |          any |    1.188 V |          any |    1.196 V |   Pass ✅    |
-| Vref, slot reference | ngspice              | Vref                 |             any |    0.385 V |          any |    0.466 V |          any |    0.587 V |   Pass ✅    |
-| Supply current, slot reference | ngspice              | Ib                   |             any |  15.521 uA |          any |  20.001 uA |          any |  26.800 uA |   Pass ✅    |
-| Reference current, slot reference (reported, never limited) | ngspice              | Iref                 |             any |   3.880 uA |          any |   5.000 uA |          any |   6.700 uA |   Pass ✅    |
-| Vcm, ideal 5 uA      | ngspice              | Vcm                  |             any |    1.188 V |          any |    1.188 V |          any |    1.188 V |   Pass ✅    |
-| Vref, ideal 5 uA     | ngspice              | Vref                 |             any |    0.389 V |          any |    0.466 V |          any |    0.577 V |   Pass ✅    |
-| Supply current, ideal 5 uA | ngspice              | Ib                   |             any |  20.000 uA |          any |  20.000 uA |          any |  20.000 uA |   Pass ✅    |
-| Reference current, ideal 5 uA (reported, never limited) | ngspice              | Iref                 |             any |   5.000 uA |          any |   5.000 uA |          any |   5.000 uA |   Pass ✅    |
-| Vcm, slot reference  | ngspice              | Vcm                  |             any |    1.182 V |          any |    1.188 V |          any |    1.196 V |   Pass ✅    |
-| Vref, slot reference | ngspice              | Vref                 |             any |    0.385 V |          any |    0.466 V |          any |    0.587 V |   Pass ✅    |
-| Supply current, slot reference | ngspice              | Ib                   |             any |  15.521 uA |          any |  20.001 uA |          any |  26.800 uA |   Pass ✅    |
-| Reference current, slot reference (reported, never limited) | ngspice              | Iref                 |             any |   3.880 uA |          any |   5.000 uA |          any |   6.700 uA |   Pass ✅    |
+| Vcm, ideal 5 uA, 3.0 / 3.3 V | ngspice              | Vcm                  |             any |    1.188 V |          any |    1.188 V |          any |    1.188 V |   Pass ✅    |
+| Vref, ideal 5 uA, 3.0 / 3.3 V | ngspice              | Vref                 |             any |    0.389 V |          any |    0.466 V |          any |    0.577 V |   Pass ✅    |
+| Supply current, ideal 5 uA, 3.0 / 3.3 V | ngspice              | Ib                   |             any |  20.000 uA |          any |  20.000 uA |          any |  20.000 uA |   Pass ✅    |
+| Reference current, ideal 5 uA, 3.0 / 3.3 V (reported, never limited) | ngspice              | Iref                 |             any |   5.000 uA |          any |   5.000 uA |          any |   5.000 uA |   Pass ✅    |
+| Vcm, slot reference, 3.0 / 3.3 V | ngspice              | Vcm                  |             any |    1.182 V |          any |    1.188 V |          any |    1.196 V |   Pass ✅    |
+| Vref, slot reference, 3.0 / 3.3 V | ngspice              | Vref                 |             any |    0.385 V |          any |    0.466 V |          any |    0.587 V |   Pass ✅    |
+| Supply current, slot reference, 3.0 / 3.3 V | ngspice              | Ib                   |             any |  15.521 uA |          any |  20.001 uA |          any |  26.800 uA |   Pass ✅    |
+| Reference current, slot reference, 3.0 / 3.3 V (reported, never limited) | ngspice              | Iref                 |             any |   3.880 uA |          any |   5.000 uA |          any |   6.700 uA |   Pass ✅    |
+| Vcm, ideal 5 uA, 5.0 / 5.5 V | ngspice              | Vcm                  |             any |    1.188 V |          any |    1.188 V |          any |    1.188 V |   Pass ✅    |
+| Vref, ideal 5 uA, 5.0 / 5.5 V | ngspice              | Vref                 |             any |    0.389 V |          any |    0.466 V |          any |    0.577 V |   Pass ✅    |
+| Supply current, ideal 5 uA, 5.0 / 5.5 V | ngspice              | Ib                   |             any |  20.000 uA |          any |  20.000 uA |          any |  20.000 uA |   Pass ✅    |
+| Reference current, ideal 5 uA, 5.0 / 5.5 V (reported, never limited) | ngspice              | Iref                 |             any |   5.000 uA |          any |   5.000 uA |          any |   5.000 uA |   Pass ✅    |
+| Vcm, slot reference, 5.0 / 5.5 V | ngspice              | Vcm                  |             any |    1.182 V |          any |    1.188 V |          any |    1.196 V |   Pass ✅    |
+| Vref, slot reference, 5.0 / 5.5 V | ngspice              | Vref                 |             any |    0.385 V |          any |    0.466 V |          any |    0.587 V |   Pass ✅    |
+| Supply current, slot reference, 5.0 / 5.5 V | ngspice              | Ib                   |             any |  15.521 uA |          any |  20.001 uA |          any |  26.800 uA |   Pass ✅    |
+| Reference current, slot reference, 5.0 / 5.5 V (reported, never limited) | ngspice              | Iref                 |             any |   3.880 uA |          any |   5.000 uA |          any |   6.700 uA |   Pass ✅    |
 

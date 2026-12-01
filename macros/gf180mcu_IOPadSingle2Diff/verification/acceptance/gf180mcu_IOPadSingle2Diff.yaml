@@ -1221,7 +1221,7 @@ parameters:
   track_ideal_3v3_params:
     spec:
       Gain:
-        display: Gain, ideal 5 uA
+        display: Gain, ideal 5 uA, 3.0 / 3.3 V
         minimum:
           value: any
         typical:
@@ -1229,7 +1229,7 @@ parameters:
         maximum:
           value: any
       f3dB:
-        display: Bandwidth, ideal 5 uA
+        display: Bandwidth, ideal 5 uA, 3.0 / 3.3 V
         unit: MHz
         minimum:
           value: any
@@ -1238,7 +1238,7 @@ parameters:
         maximum:
           value: any
       Swing:
-        display: Usable input swing (linear to 1 mV), ideal 5 uA
+        display: Usable input swing (linear to 1 mV), ideal 5 uA, 3.0 / 3.3 V
         unit: V
         minimum:
           value: any
@@ -1247,7 +1247,7 @@ parameters:
         maximum:
           value: any
       PM_eq:
-        display: Phase margin (equivalent), ideal 5 uA
+        display: Phase margin (equivalent), ideal 5 uA, 3.0 / 3.3 V
         unit: "\xB0"
         minimum:
           value: any
@@ -1256,7 +1256,7 @@ parameters:
         maximum:
           value: any
       Iq:
-        display: Ring current, ideal 5 uA
+        display: Ring current, ideal 5 uA, 3.0 / 3.3 V
         unit: uA
         minimum:
           value: any
@@ -1265,7 +1265,7 @@ parameters:
         maximum:
           value: any
       Iref:
-        display: Reference current itself, ideal 5 uA (reported, never limited)
+        display: Reference current itself, ideal 5 uA, 3.0 / 3.3 V (reported, never limited)
         unit: uA
         minimum:
           value: any
@@ -1296,7 +1296,7 @@ parameters:
   track_ref_3v3_params:
     spec:
       Gain:
-        display: Gain, slot reference
+        display: Gain, slot reference, 3.0 / 3.3 V
         minimum:
           value: any
         typical:
@@ -1304,7 +1304,7 @@ parameters:
         maximum:
           value: any
       f3dB:
-        display: Bandwidth, slot reference
+        display: Bandwidth, slot reference, 3.0 / 3.3 V
         unit: MHz
         minimum:
           value: any
@@ -1313,7 +1313,7 @@ parameters:
         maximum:
           value: any
       Swing:
-        display: Usable input swing (linear to 1 mV), slot reference
+        display: Usable input swing (linear to 1 mV), slot reference, 3.0 / 3.3 V
         unit: V
         minimum:
           value: any
@@ -1322,7 +1322,7 @@ parameters:
         maximum:
           value: any
       PM_eq:
-        display: Phase margin (equivalent), slot reference
+        display: Phase margin (equivalent), slot reference, 3.0 / 3.3 V
         unit: "\xB0"
         minimum:
           value: any
@@ -1331,7 +1331,7 @@ parameters:
         maximum:
           value: any
       Iq:
-        display: Ring current, slot reference
+        display: Ring current, slot reference, 3.0 / 3.3 V
         unit: uA
         minimum:
           value: any
@@ -1340,7 +1340,7 @@ parameters:
         maximum:
           value: any
       Iref:
-        display: Reference current itself, slot reference (reported, never limited)
+        display: Reference current itself, slot reference, 3.0 / 3.3 V (reported, never limited)
         unit: uA
         minimum:
           value: any
@@ -1365,7 +1365,7 @@ parameters:
   track_ideal_5v0_params:
     spec:
       Gain:
-        display: Gain, ideal 5 uA
+        display: Gain, ideal 5 uA, 5.0 / 5.5 V
         minimum:
           value: any
         typical:
@@ -1373,7 +1373,7 @@ parameters:
         maximum:
           value: any
       f3dB:
-        display: Bandwidth, ideal 5 uA
+        display: Bandwidth, ideal 5 uA, 5.0 / 5.5 V
         unit: MHz
         minimum:
           value: any
@@ -1382,7 +1382,7 @@ parameters:
         maximum:
           value: any
       Swing:
-        display: Usable input swing (linear to 1 mV), ideal 5 uA
+        display: Usable input swing (linear to 1 mV), ideal 5 uA, 5.0 / 5.5 V
         unit: V
         minimum:
           value: any
@@ -1391,7 +1391,7 @@ parameters:
         maximum:
           value: any
       PM_eq:
-        display: Phase margin (equivalent), ideal 5 uA
+        display: Phase margin (equivalent), ideal 5 uA, 5.0 / 5.5 V
         unit: "\xB0"
         minimum:
           value: any
@@ -1400,7 +1400,7 @@ parameters:
         maximum:
           value: any
       Iq:
-        display: Ring current, ideal 5 uA
+        display: Ring current, ideal 5 uA, 5.0 / 5.5 V
         unit: uA
         minimum:
           value: any
@@ -1409,7 +1409,7 @@ parameters:
         maximum:
           value: any
       Iref:
-        display: Reference current itself, ideal 5 uA (reported, never limited)
+        display: Reference current itself, ideal 5 uA, 5.0 / 5.5 V (reported, never limited)
         unit: uA
         minimum:
           value: any
@@ -1434,7 +1434,7 @@ parameters:
   track_ref_5v0_params:
     spec:
       Gain:
-        display: Gain, slot reference
+        display: Gain, slot reference, 5.0 / 5.5 V
         minimum:
           value: any
         typical:
@@ -1442,7 +1442,7 @@ parameters:
         maximum:
           value: any
       f3dB:
-        display: Bandwidth, slot reference
+        display: Bandwidth, slot reference, 5.0 / 5.5 V
         unit: MHz
         minimum:
           value: any
@@ -1451,7 +1451,7 @@ parameters:
         maximum:
           value: any
       Swing:
-        display: Usable input swing (linear to 1 mV), slot reference
+        display: Usable input swing (linear to 1 mV), slot reference, 5.0 / 5.5 V
         unit: V
         minimum:
           value: any
@@ -1460,7 +1460,7 @@ parameters:
         maximum:
           value: any
       PM_eq:
-        display: Phase margin (equivalent), slot reference
+        display: Phase margin (equivalent), slot reference, 5.0 / 5.5 V
         unit: "\xB0"
         minimum:
           value: any
@@ -1469,7 +1469,7 @@ parameters:
         maximum:
           value: any
       Iq:
-        display: Ring current, slot reference
+        display: Ring current, slot reference, 5.0 / 5.5 V
         unit: uA
         minimum:
           value: any
@@ -1478,7 +1478,7 @@ parameters:
         maximum:
           value: any
       Iref:
-        display: Reference current itself, slot reference (reported, never limited)
+        display: Reference current itself, slot reference, 5.0 / 5.5 V (reported, never limited)
         unit: uA
         minimum:
           value: any

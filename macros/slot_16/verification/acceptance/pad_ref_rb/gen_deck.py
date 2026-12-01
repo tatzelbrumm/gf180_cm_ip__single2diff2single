@@ -97,12 +97,13 @@ def deck():
                          "Vref": spec("Vref, mismatch", "V", 0.47, ANY, 0.52)},
         {"iterations": iterations(30), "mismatch": typ(1), "vdd": typ(3.3)}, collate="iterations")
     for sup, vv in (("3v3", enum(3.0, 3.3)), ("5v0", enum(5.0, 5.5))):
+        grp = "3.0 / 3.3 V" if sup == "3v3" else "5.0 / 5.5 V"
         for sel, what in ((0, "ideal 5 uA"), (1, "slot reference")):
             P[f"track_{'ideal' if sel == 0 else 'ref'}_{sup}_params"] = param(
                 "tb_dc.sch", v,
-                {"Vcm": spec("Vcm, " + what, "V"), "Vref": spec("Vref, " + what, "V"),
-                 "Ib": spec("Supply current, " + what, "uA"),
-                 "Iref": spec("Reference current, " + what + " (reported, never limited)", "uA")},
+                {"Vcm": spec("Vcm, " + what + ", " + grp, "V"), "Vref": spec("Vref, " + what + ", " + grp, "V"),
+                 "Ib": spec("Supply current, " + what + ", " + grp, "uA"),
+                 "Iref": spec("Reference current, " + what + ", " + grp + " (reported, never limited)", "uA")},
                 {"iref_sel": typ(sel), "vdd": vv, "corner_mos": MOS, "corner_r": RES, "temp": TEMP})
     return d
 

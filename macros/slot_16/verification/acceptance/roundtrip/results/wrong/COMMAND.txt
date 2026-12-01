@@ -1,2 +1,2 @@
 python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/roundtrip/roundtrip_s2d_d2s.yaml --model wrong
-started 2026-12-01T15:39:24+00:00, CACE exit code 0
+started 2026-12-01T15:48:36+00:00, CACE exit code 0

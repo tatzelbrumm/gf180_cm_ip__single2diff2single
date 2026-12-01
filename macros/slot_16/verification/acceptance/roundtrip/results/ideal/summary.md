@@ -24,24 +24,24 @@
 | Ring current, both pads off (PROPOSED x 5.0/3.3) | ngspice              | Iring_pd             |             any |   2.008 nA |          any |   2.018 nA |      3030 nA |   2.027 nA |   Pass ✅    |
 | Input pad leakage, off | ngspice              | Ipad_in              |         -100 nA |  -0.004 nA |          any |  -0.004 nA |       100 nA |  -0.004 nA |   Pass ✅    |
 | Output pad leakage, off | ngspice              | Ipad_out             |         -100 nA |  -0.003 nA |          any |  -0.003 nA |       100 nA |  -0.003 nA |   Pass ✅    |
-| Round-trip gain, ideal 5 uA | ngspice              | Gain_rt              |             any |      0.999 |          any |      0.999 |          any |      0.999 |   Pass ✅    |
-| Round-trip bandwidth, ideal 5 uA | ngspice              | f3dB                 |             any |  3.399 MHz |          any |  3.399 MHz |          any |  3.399 MHz |   Pass ✅    |
-| Usable input swing (within 2 mV of the line), ideal 5 uA | ngspice              | Swing                |             any |    1.557 V |          any |    1.557 V |          any |    1.557 V |   Pass ✅    |
-| Ring current, both pads, ideal 5 uA | ngspice              | Iring                |             any | 360.077 uA |          any | 360.080 uA |          any | 360.083 uA |   Pass ✅    |
-| Reference current itself, ideal 5 uA (reported, never limited) | ngspice              | Iref                 |             any |   5.000 uA |          any |   5.000 uA |          any |   5.000 uA |   Pass ✅    |
-| Round-trip gain, slot reference | ngspice              | Gain_rt              |             any |      0.999 |          any |      0.999 |          any |      0.999 |   Pass ✅    |
-| Round-trip bandwidth, slot reference | ngspice              | f3dB                 |             any |  2.638 MHz |          any |  3.399 MHz |          any |  4.556 MHz |   Pass ✅    |
-| Usable input swing (within 2 mV of the line), slot reference | ngspice              | Swing                |             any |    1.557 V |          any |    1.557 V |          any |    1.557 V |   Pass ✅    |
-| Ring current, both pads, slot reference | ngspice              | Iring                |             any | 279.457 uA |          any | 360.093 uA |          any | 482.483 uA |   Pass ✅    |
-| Reference current itself, slot reference (reported, never limited) | ngspice              | Iref                 |             any |   3.880 uA |          any |   5.000 uA |          any |   6.700 uA |   Pass ✅    |
-| Round-trip gain, ideal 5 uA | ngspice              | Gain_rt              |             any |   0.999005 |          any |   0.999005 |          any |   0.999005 |   Pass ✅    |
-| Round-trip bandwidth, ideal 5 uA | ngspice              | f3dB                 |             any |  3.399 MHz |          any |  3.399 MHz |          any |  3.399 MHz |   Pass ✅    |
-| Usable input swing (within 2 mV of the line), ideal 5 uA | ngspice              | Swing                |             any |    1.817 V |          any |    1.817 V |          any |    1.817 V |   Pass ✅    |
-| Ring current, both pads, ideal 5 uA | ngspice              | Iring                |             any | 360.002 uA |          any | 360.002 uA |          any | 360.002 uA |   Pass ✅    |
-| Reference current itself, ideal 5 uA (reported, never limited) | ngspice              | Iref                 |             any |   5.000 uA |          any |   5.000 uA |          any |   5.000 uA |   Pass ✅    |
-| Round-trip gain, slot reference | ngspice              | Gain_rt              |             any |   0.999005 |          any |   0.999005 |          any |   0.999005 |   Pass ✅    |
-| Round-trip bandwidth, slot reference | ngspice              | f3dB                 |             any |  2.638 MHz |          any |  3.399 MHz |          any |  4.556 MHz |   Pass ✅    |
-| Usable input swing (within 2 mV of the line), slot reference | ngspice              | Swing                |             any |    1.817 V |          any |    1.817 V |          any |    1.817 V |   Pass ✅    |
-| Ring current, both pads, slot reference | ngspice              | Iring                |             any | 279.382 uA |          any | 360.016 uA |          any | 482.402 uA |   Pass ✅    |
-| Reference current itself, slot reference (reported, never limited) | ngspice              | Iref                 |             any |   3.880 uA |          any |   5.000 uA |          any |   6.700 uA |   Pass ✅    |
+| Round-trip gain, ideal 5 uA, 3.0 / 3.3 V | ngspice              | Gain_rt              |             any |      0.999 |          any |      0.999 |          any |      0.999 |   Pass ✅    |
+| Round-trip bandwidth, ideal 5 uA, 3.0 / 3.3 V | ngspice              | f3dB                 |             any |  3.399 MHz |          any |  3.399 MHz |          any |  3.399 MHz |   Pass ✅    |
+| Usable input swing (within 2 mV of the line), ideal 5 uA, 3.0 / 3.3 V | ngspice              | Swing                |             any |    1.557 V |          any |    1.557 V |          any |    1.557 V |   Pass ✅    |
+| Ring current, both pads, ideal 5 uA, 3.0 / 3.3 V | ngspice              | Iring                |             any | 360.077 uA |          any | 360.080 uA |          any | 360.083 uA |   Pass ✅    |
+| Reference current itself, ideal 5 uA, 3.0 / 3.3 V (reported, never limited) | ngspice              | Iref                 |             any |   5.000 uA |          any |   5.000 uA |          any |   5.000 uA |   Pass ✅    |
+| Round-trip gain, slot reference, 3.0 / 3.3 V | ngspice              | Gain_rt              |             any |      0.999 |          any |      0.999 |          any |      0.999 |   Pass ✅    |
+| Round-trip bandwidth, slot reference, 3.0 / 3.3 V | ngspice              | f3dB                 |             any |  2.638 MHz |          any |  3.399 MHz |          any |  4.556 MHz |   Pass ✅    |
+| Usable input swing (within 2 mV of the line), slot reference, 3.0 / 3.3 V | ngspice              | Swing                |             any |    1.557 V |          any |    1.557 V |          any |    1.557 V |   Pass ✅    |
+| Ring current, both pads, slot reference, 3.0 / 3.3 V | ngspice              | Iring                |             any | 279.457 uA |          any | 360.093 uA |          any | 482.483 uA |   Pass ✅    |
+| Reference current itself, slot reference, 3.0 / 3.3 V (reported, never limited) | ngspice              | Iref                 |             any |   3.880 uA |          any |   5.000 uA |          any |   6.700 uA |   Pass ✅    |
+| Round-trip gain, ideal 5 uA, 5.0 / 5.5 V | ngspice              | Gain_rt              |             any |   0.999005 |          any |   0.999005 |          any |   0.999005 |   Pass ✅    |
+| Round-trip bandwidth, ideal 5 uA, 5.0 / 5.5 V | ngspice              | f3dB                 |             any |  3.399 MHz |          any |  3.399 MHz |          any |  3.399 MHz |   Pass ✅    |
+| Usable input swing (within 2 mV of the line), ideal 5 uA, 5.0 / 5.5 V | ngspice              | Swing                |             any |    1.817 V |          any |    1.817 V |          any |    1.817 V |   Pass ✅    |
+| Ring current, both pads, ideal 5 uA, 5.0 / 5.5 V | ngspice              | Iring                |             any | 360.002 uA |          any | 360.002 uA |          any | 360.002 uA |   Pass ✅    |
+| Reference current itself, ideal 5 uA, 5.0 / 5.5 V (reported, never limited) | ngspice              | Iref                 |             any |   5.000 uA |          any |   5.000 uA |          any |   5.000 uA |   Pass ✅    |
+| Round-trip gain, slot reference, 5.0 / 5.5 V | ngspice              | Gain_rt              |             any |   0.999005 |          any |   0.999005 |          any |   0.999005 |   Pass ✅    |
+| Round-trip bandwidth, slot reference, 5.0 / 5.5 V | ngspice              | f3dB                 |             any |  2.638 MHz |          any |  3.399 MHz |          any |  4.556 MHz |   Pass ✅    |
+| Usable input swing (within 2 mV of the line), slot reference, 5.0 / 5.5 V | ngspice              | Swing                |             any |    1.817 V |          any |    1.817 V |          any |    1.817 V |   Pass ✅    |
+| Ring current, both pads, slot reference, 5.0 / 5.5 V | ngspice              | Iring                |             any | 279.382 uA |          any | 360.016 uA |          any | 482.402 uA |   Pass ✅    |
+| Reference current itself, slot reference, 5.0 / 5.5 V (reported, never limited) | ngspice              | Iref                 |             any |   3.880 uA |          any |   5.000 uA |          any |   6.700 uA |   Pass ✅    |
 
