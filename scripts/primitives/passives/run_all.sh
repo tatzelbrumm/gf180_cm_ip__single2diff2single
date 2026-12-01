@@ -26,7 +26,7 @@ gen() {   # gen <cell> <python module> <args...>
 import json, sys
 s = json.load(open(sys.argv[1]))
 real = {k: v for k, v in s.get("klayout_drc_rules", {}).items()
-        if k not in {"PL.8", "M1.4", "M2.4", "M3.4", "M4.4", "M5.4", "MT.3", "DCF.1a", "DCF.1b", "CO.12"}}
+        if k not in {"PL.8", "M1.4", "M2.4", "M3.4", "M4.4", "M5.4", "MT.3", "DCF.1a", "DCF.1b", "DCF.1d", "CO.12"}}
 print(f"{s['cell']}: magic_drc {s['magic_drc_total']} | netgen lvs {s['lvs_final']} | klayout_drc beyond die rules {real or 0}"
       f" | klayout lvs {s.get('klayout_lvs_result', s.get('klayout_lvs'))}")
 print("  shared flow (FLOW.md): " + str(s.get("flow_summary", s.get("flow"))).replace("\n", "; "))
@@ -36,7 +36,21 @@ PY
 CELLS=("$@")
 sel() { [ ${#CELLS[@]} -eq 0 ] && return 0; for c in "${CELLS[@]}"; do [ "$c" = "$1" ] && return 0; done; return 1; }
 
-# degeneration resistors of the unit cell: 6 units (input pad), 4 units (output pad); 150 kOhm in 4 stripes each
-sel deg_r6 && gen deg_r6 deg_r --units 6
-sel deg_r4 && gen deg_r4 deg_r --units 4
+# degeneration resistors of the unit cell: 6 units (input pad), 4 units (output pad); 150 kOhm in 4 stripes each,
+# stripe 1 x 36.3 um as in docs/migration/g2-input-pad/DEVICES.md v2 and g2-output-pad/DEVICES.md
+sel deg_r6 && gen deg_r6 deg_r --units 6 --l 36.3
+sel deg_r4 && gen deg_r4 deg_r --units 4 --l 36.3
+# MOS capacitors. Input pad load CLP / CLN: cap_nmos_06v0 15 x 15 (g2-input-pad DEVICES.md v2)
+sel capl_pair && gen capl_pair moscap --kind n --w 15 --l 15 --caps voutp:vss,voutn:vss
+# Output pad Miller CMA (gate a, well pa) / CMB (gate pb, well b): cap_nmos_06v0_b 20 x 20 (g2-output-pad DEVICES.md)
+sel capm_pair && gen capm_pair moscap --kind nb --w 20 --l 20 --caps a:pa,pb:b
+# Slot replica bias (g2-slot DEVICES.md v1): bypass_rb XCBR (vref) 36 x 36 and XCBM (vcm) 24 x 24, outside the art;
+# vcm_rb XCB 12 x 12 under the art. cap_nmos_06v0_b, well on vss
+sel capb_vref && gen capb_vref moscap --kind nb --w 36 --l 36 --caps vref:vss
+sel capb_vcm && gen capb_vcm moscap --kind nb --w 24 --l 24 --caps vcm:vss
+sel capb_cb && gen capb_cb moscap --kind nb --w 12 --l 12 --caps vcm:vss
+# Resistor pairs. Output pad: 2 kOhm in series with the Miller wells pa / pb (2 x 4 um, g2-output-pad DEVICES.md)
+sel rser_pair && gen rser_pair rpair --w 2 --l 4 --res pa:pad_a,pb:pad_b
+# Input pad: clamp gate ties RN (ng to DVSS) and RP (pg to DVDD), 1 x 5 um (g2-input-pad DEVICES.md v2)
+sel rtie_pair && gen rtie_pair rpair --w 1 --l 5 --res ng:dvss,pg:dvdd
 exit 0

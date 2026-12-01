@@ -1,0 +1,1572 @@
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+#--------------------------------------------------------------
+# CACE deck: matched-variation exploration (docs/launch/G1_test_decks_TASK.md item 5). NOT an acceptance gate.
+# Written by gen_deck.py next to this file (g1-test-decks); edit the generator, not this file.
+#--------------------------------------------------------------
+# Records each macro's own quantities WITHOUT limits (reference current, I x R_unit at the pads' corner, replica
+# vcm / vref, input pad gain / bandwidth / usable swing / phase margin / ring current, output pad gain / phase margin /
+# output-stage quiescent current / ring current) and checks only the overall behaviour against docs/SPEC.md (pad
+# gains, bandwidth, phase margins, quiescent current of the output stage, round-trip gain and error).
+# Corner sets: matched (reference = unit-resistor current at the pads' corner), constant 5 uA, mismatch, and the
+# matching broken on purpose (reference resistor at ss with the pads at ff and the reverse, temperatures differing,
+# the replica's supply differing). 3.0 V gets its own set (headroom).
+# DUT models/matched_slot_behav.spice: behavioural pads with three ASSUMED dependencies on k = I x R_unit / 0.7603 V
+# (bandwidth ~ k, linear input range ~ k, output headroom ~ sqrt(iref)): see models/s2d_matched.inc. They show the
+# mechanism, not the design's numbers. With the real netlists: write models/matched_slot_netlists.spice (the pads'
+# and the slot's netlists) and run --model netlists; set probe_ip to the output device.
+# ref_sel: 0 constant 5 uA, 1 matched (unit resistor in the netlist, same corner), 3 detached (ref_rc 1 / 1.2 / 0.8 =
+# resistor typical / ss / ff, ref_temp its temperature; scripts/acceptance/iref_source.spice).
+
+name: matched_slot
+
+description: 'Matched-variation exploration: macro quantities over joint and broken corners, overall checks'
+
+PDK: gf180mcuD
+
+cace_format: 5.2
+
+authorship:
+  designer: Christoph Maier
+  creation_date: December 1, 2026
+  license: Apache-2.0
+
+paths:
+  root: .
+  schematic: schematic
+  netlist: netlist
+  templates: templates
+  documentation: _docs
+  runs: runs
+
+pins:
+  DVDD_IN:
+    description: DVDD_IN
+    type: signal
+    direction: inout
+  DVDD_OUT:
+    description: DVDD_OUT
+    type: signal
+    direction: inout
+  DVSS:
+    description: DVSS
+    type: signal
+    direction: inout
+  VDD:
+    description: VDD
+    type: signal
+    direction: inout
+  VSS:
+    description: VSS
+    type: signal
+    direction: inout
+  VDD_RB:
+    description: VDD_RB
+    type: signal
+    direction: inout
+  pad_in:
+    description: pad_in
+    type: signal
+    direction: inout
+  pad_out:
+    description: pad_out
+    type: signal
+    direction: inout
+  outp:
+    description: outp
+    type: signal
+    direction: inout
+  outn:
+    description: outn
+    type: signal
+    direction: inout
+  vcm:
+    description: vcm
+    type: signal
+    direction: inout
+  vref:
+    description: vref
+    type: signal
+    direction: inout
+  iref_in:
+    description: iref_in
+    type: signal
+    direction: inout
+  iref_out:
+    description: iref_out
+    type: signal
+    direction: inout
+  iref_rb:
+    description: iref_rb
+    type: signal
+    direction: inout
+  en_3v3:
+    description: en_3v3
+    type: signal
+    direction: inout
+  en_3v3_b:
+    description: en_3v3_b
+    type: signal
+    direction: inout
+
+default_conditions:
+  vdd:
+    description: Ring supply (pads)
+    display: DVDD
+    unit: V
+    typical: 3.3
+  vdd_rb:
+    description: Supply of the reference and replica; 0 = the ring
+    display: VDD ref
+    unit: V
+    typical: 0
+  vddio:
+    description: Pads' 3.3 V supply
+    display: VDD
+    unit: V
+    typical: 3.3
+  corner_mos:
+    description: MOS corner (all)
+    display: Corner MOS
+    typical: typical
+  corner_r:
+    description: Resistor corner of the netlist (pads; the reference too when ref_sel = 1)
+    display: Corner R
+    typical: typical
+  corner_cap:
+    description: MOS capacitor corner
+    display: Corner C
+    typical: typical
+  corner_dio:
+    description: Diode corner
+    display: Corner D
+    typical: typical
+  temp:
+    description: Temperature of the netlist
+    display: Temperature
+    unit: "\xB0C"
+    typical: 27
+  ref_sel:
+    description: 'Reference: 0 constant 5 uA, 1 matched, 3 detached'
+    display: Ref
+    typical: 1
+  ref_rc:
+    description: Detached reference resistor factor (1 typ, 1.2 ss, 0.8 ff)
+    display: Ref R corner
+    typical: 1
+  ref_temp:
+    description: Detached reference temperature
+    display: Ref temp
+    unit: "\xB0C"
+    typical: 27
+  mismatch:
+    description: Local mismatch on
+    display: Mismatch
+    typical: 0
+  probe_ip:
+    description: 'ngspice vector: PMOS output device current'
+    display: probe P
+    typical: '@b.xdut.xd2s.bsrc[i]'
+
+parameters:
+
+  matched_params:
+    spec:
+      Iref:
+        display: Reference current [matched]
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      IR:
+        display: I x R_unit at the pads' corner [matched]
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vcm:
+        display: Replica vcm [matched]
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vref:
+        display: Replica vref [matched]
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_s2d:
+        display: Input pad gain (SPEC) [matched]
+        minimum:
+          value: 1.99
+        typical:
+          value: 2
+        maximum:
+          value: 2.01
+      f3dB_s2d:
+        display: Input pad bandwidth (SPEC) [matched]
+        unit: MHz
+        minimum:
+          value: 1
+        typical:
+          value: any
+        maximum:
+          value: any
+      Swing_s2d:
+        display: Input pad usable swing in the 0-1 V window [matched]
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      PM_s2d:
+        display: Input pad phase margin, equivalent (SPEC) [matched]
+        unit: "\xB0"
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iq_s2d:
+        display: Input pad ring current [matched]
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_d2s:
+        display: Output pad gain (SPEC) [matched]
+        minimum:
+          value: 0.49
+        typical:
+          value: 0.5
+        maximum:
+          value: 0.51
+      PM_d2s:
+        display: Output pad phase margin, equivalent (SPEC) [matched]
+        unit: "\xB0"
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      IqP:
+        display: Output-stage quiescent current (SPEC) [matched]
+        unit: uA
+        minimum:
+          value: 150
+        typical:
+          value: any
+        maximum:
+          value: 300
+      Iq_d2s:
+        display: Output pad ring current [matched]
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_rt:
+        display: Round-trip gain (SPEC) [matched]
+        minimum:
+          value: 0.975
+        typical:
+          value: 1
+        maximum:
+          value: 1.025
+      f3dB_rt:
+        display: Round-trip bandwidth (SPEC) [matched]
+        unit: MHz
+        minimum:
+          value: 0.64
+        typical:
+          value: any
+        maximum:
+          value: any
+      Err_rt:
+        display: Round-trip error max, pad_in 0-1 V (SPEC) [matched]
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 6.5
+      Hdrm_s2d:
+        display: 'Input pad: supply minus its highest output in the window [matched]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_matched.sch
+        format: ascii
+        suffix: .data
+        variables: &id001
+        - Iref
+        - IR
+        - Vcm
+        - Vref
+        - Gain_s2d
+        - f3dB_s2d
+        - Swing_s2d
+        - PM_s2d
+        - Iq_s2d
+        - Gain_d2s
+        - PM_d2s
+        - IqP
+        - Iq_d2s
+        - Gain_rt
+        - f3dB_rt
+        - Err_rt
+        - Hdrm_s2d
+    conditions:
+      corner_mos: &id002
+        enumerate:
+        - typical
+        - ff
+        - ss
+        - sf
+        - fs
+      corner_r: &id003
+        enumerate:
+        - typical
+        - ff
+        - ss
+      temp: &id004
+        enumerate:
+        - -40
+        - 27
+        - 125
+      ref_sel:
+        typical: 1
+      vdd: &id005
+        enumerate:
+        - 3.0
+        - 3.3
+        - 5.0
+        - 5.5
+
+  const5u_params:
+    spec:
+      Iref:
+        display: Reference current [constant 5 uA]
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      IR:
+        display: I x R_unit at the pads' corner [constant 5 uA]
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vcm:
+        display: Replica vcm [constant 5 uA]
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vref:
+        display: Replica vref [constant 5 uA]
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_s2d:
+        display: Input pad gain (SPEC) [constant 5 uA]
+        minimum:
+          value: 1.99
+        typical:
+          value: 2
+        maximum:
+          value: 2.01
+      f3dB_s2d:
+        display: Input pad bandwidth (SPEC) [constant 5 uA]
+        unit: MHz
+        minimum:
+          value: 1
+        typical:
+          value: any
+        maximum:
+          value: any
+      Swing_s2d:
+        display: Input pad usable swing in the 0-1 V window [constant 5 uA]
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      PM_s2d:
+        display: Input pad phase margin, equivalent (SPEC) [constant 5 uA]
+        unit: "\xB0"
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iq_s2d:
+        display: Input pad ring current [constant 5 uA]
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_d2s:
+        display: Output pad gain (SPEC) [constant 5 uA]
+        minimum:
+          value: 0.49
+        typical:
+          value: 0.5
+        maximum:
+          value: 0.51
+      PM_d2s:
+        display: Output pad phase margin, equivalent (SPEC) [constant 5 uA]
+        unit: "\xB0"
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      IqP:
+        display: Output-stage quiescent current (SPEC) [constant 5 uA]
+        unit: uA
+        minimum:
+          value: 150
+        typical:
+          value: any
+        maximum:
+          value: 300
+      Iq_d2s:
+        display: Output pad ring current [constant 5 uA]
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_rt:
+        display: Round-trip gain (SPEC) [constant 5 uA]
+        minimum:
+          value: 0.975
+        typical:
+          value: 1
+        maximum:
+          value: 1.025
+      f3dB_rt:
+        display: Round-trip bandwidth (SPEC) [constant 5 uA]
+        unit: MHz
+        minimum:
+          value: 0.64
+        typical:
+          value: any
+        maximum:
+          value: any
+      Err_rt:
+        display: Round-trip error max, pad_in 0-1 V (SPEC) [constant 5 uA]
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 6.5
+      Hdrm_s2d:
+        display: 'Input pad: supply minus its highest output in the window [constant 5 uA]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_matched.sch
+        format: ascii
+        suffix: .data
+        variables: *id001
+    conditions:
+      corner_mos: *id002
+      corner_r: *id003
+      temp: *id004
+      ref_sel:
+        typical: 0
+      vdd: *id005
+
+  matched_3v0_params:
+    spec:
+      Iref:
+        display: Reference current [matched, 3.0 V]
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      IR:
+        display: I x R_unit at the pads' corner [matched, 3.0 V]
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vcm:
+        display: Replica vcm [matched, 3.0 V]
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vref:
+        display: Replica vref [matched, 3.0 V]
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_s2d:
+        display: Input pad gain (SPEC) [matched, 3.0 V]
+        minimum:
+          value: 1.99
+        typical:
+          value: 2
+        maximum:
+          value: 2.01
+      f3dB_s2d:
+        display: Input pad bandwidth (SPEC) [matched, 3.0 V]
+        unit: MHz
+        minimum:
+          value: 1
+        typical:
+          value: any
+        maximum:
+          value: any
+      Swing_s2d:
+        display: Input pad usable swing in the 0-1 V window [matched, 3.0 V]
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      PM_s2d:
+        display: Input pad phase margin, equivalent (SPEC) [matched, 3.0 V]
+        unit: "\xB0"
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iq_s2d:
+        display: Input pad ring current [matched, 3.0 V]
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_d2s:
+        display: Output pad gain (SPEC) [matched, 3.0 V]
+        minimum:
+          value: 0.49
+        typical:
+          value: 0.5
+        maximum:
+          value: 0.51
+      PM_d2s:
+        display: Output pad phase margin, equivalent (SPEC) [matched, 3.0 V]
+        unit: "\xB0"
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      IqP:
+        display: Output-stage quiescent current (SPEC) [matched, 3.0 V]
+        unit: uA
+        minimum:
+          value: 150
+        typical:
+          value: any
+        maximum:
+          value: 300
+      Iq_d2s:
+        display: Output pad ring current [matched, 3.0 V]
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_rt:
+        display: Round-trip gain (SPEC) [matched, 3.0 V]
+        minimum:
+          value: 0.975
+        typical:
+          value: 1
+        maximum:
+          value: 1.025
+      f3dB_rt:
+        display: Round-trip bandwidth (SPEC) [matched, 3.0 V]
+        unit: MHz
+        minimum:
+          value: 0.64
+        typical:
+          value: any
+        maximum:
+          value: any
+      Err_rt:
+        display: Round-trip error max, pad_in 0-1 V (SPEC) [matched, 3.0 V]
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 6.5
+      Hdrm_s2d:
+        display: 'Input pad: supply minus its highest output in the window [matched, 3.0 V]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_matched.sch
+        format: ascii
+        suffix: .data
+        variables: *id001
+    conditions:
+      corner_mos: *id002
+      corner_r: *id003
+      temp: *id004
+      ref_sel:
+        typical: 1
+      vdd:
+        typical: 3.0
+
+  mm_params:
+    spec:
+      Iref:
+        display: Reference current [matched, mismatch]
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      IR:
+        display: I x R_unit at the pads' corner [matched, mismatch]
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vcm:
+        display: Replica vcm [matched, mismatch]
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vref:
+        display: Replica vref [matched, mismatch]
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_s2d:
+        display: Input pad gain (SPEC) [matched, mismatch]
+        minimum:
+          value: 1.99
+        typical:
+          value: 2
+        maximum:
+          value: 2.01
+      f3dB_s2d:
+        display: Input pad bandwidth (SPEC) [matched, mismatch]
+        unit: MHz
+        minimum:
+          value: 1
+        typical:
+          value: any
+        maximum:
+          value: any
+      Swing_s2d:
+        display: Input pad usable swing in the 0-1 V window [matched, mismatch]
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      PM_s2d:
+        display: Input pad phase margin, equivalent (SPEC) [matched, mismatch]
+        unit: "\xB0"
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iq_s2d:
+        display: Input pad ring current [matched, mismatch]
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_d2s:
+        display: Output pad gain (SPEC) [matched, mismatch]
+        minimum:
+          value: 0.49
+        typical:
+          value: 0.5
+        maximum:
+          value: 0.51
+      PM_d2s:
+        display: Output pad phase margin, equivalent (SPEC) [matched, mismatch]
+        unit: "\xB0"
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      IqP:
+        display: Output-stage quiescent current (SPEC) [matched, mismatch]
+        unit: uA
+        minimum:
+          value: 150
+        typical:
+          value: any
+        maximum:
+          value: 300
+      Iq_d2s:
+        display: Output pad ring current [matched, mismatch]
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_rt:
+        display: Round-trip gain (SPEC) [matched, mismatch]
+        minimum:
+          value: 0.975
+        typical:
+          value: 1
+        maximum:
+          value: 1.025
+      f3dB_rt:
+        display: Round-trip bandwidth (SPEC) [matched, mismatch]
+        unit: MHz
+        minimum:
+          value: 0.64
+        typical:
+          value: any
+        maximum:
+          value: any
+      Err_rt:
+        display: Round-trip error max, pad_in 0-1 V (SPEC) [matched, mismatch]
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 6.5
+      Hdrm_s2d:
+        display: 'Input pad: supply minus its highest output in the window [matched, mismatch]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_matched.sch
+        format: ascii
+        suffix: .data
+        variables: *id001
+        collate: iterations
+    conditions:
+      iterations:
+        description: Iterations to run
+        display: Iterations
+        minimum: 1
+        maximum: 20
+        step: linear
+        stepsize: 1
+      mismatch:
+        typical: 1
+      ref_sel:
+        typical: 1
+
+  broken_refss_padff_params:
+    spec:
+      Iref:
+        display: 'Reference current [broken: ref ss, pads ff]'
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      IR:
+        display: 'I x R_unit at the pads'' corner [broken: ref ss, pads ff]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vcm:
+        display: 'Replica vcm [broken: ref ss, pads ff]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vref:
+        display: 'Replica vref [broken: ref ss, pads ff]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_s2d:
+        display: 'Input pad gain (SPEC) [broken: ref ss, pads ff]'
+        minimum:
+          value: 1.99
+        typical:
+          value: 2
+        maximum:
+          value: 2.01
+      f3dB_s2d:
+        display: 'Input pad bandwidth (SPEC) [broken: ref ss, pads ff]'
+        unit: MHz
+        minimum:
+          value: 1
+        typical:
+          value: any
+        maximum:
+          value: any
+      Swing_s2d:
+        display: 'Input pad usable swing in the 0-1 V window [broken: ref ss, pads ff]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      PM_s2d:
+        display: 'Input pad phase margin, equivalent (SPEC) [broken: ref ss, pads ff]'
+        unit: "\xB0"
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iq_s2d:
+        display: 'Input pad ring current [broken: ref ss, pads ff]'
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_d2s:
+        display: 'Output pad gain (SPEC) [broken: ref ss, pads ff]'
+        minimum:
+          value: 0.49
+        typical:
+          value: 0.5
+        maximum:
+          value: 0.51
+      PM_d2s:
+        display: 'Output pad phase margin, equivalent (SPEC) [broken: ref ss, pads ff]'
+        unit: "\xB0"
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      IqP:
+        display: 'Output-stage quiescent current (SPEC) [broken: ref ss, pads ff]'
+        unit: uA
+        minimum:
+          value: 150
+        typical:
+          value: any
+        maximum:
+          value: 300
+      Iq_d2s:
+        display: 'Output pad ring current [broken: ref ss, pads ff]'
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_rt:
+        display: 'Round-trip gain (SPEC) [broken: ref ss, pads ff]'
+        minimum:
+          value: 0.975
+        typical:
+          value: 1
+        maximum:
+          value: 1.025
+      f3dB_rt:
+        display: 'Round-trip bandwidth (SPEC) [broken: ref ss, pads ff]'
+        unit: MHz
+        minimum:
+          value: 0.64
+        typical:
+          value: any
+        maximum:
+          value: any
+      Err_rt:
+        display: 'Round-trip error max, pad_in 0-1 V (SPEC) [broken: ref ss, pads ff]'
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 6.5
+      Hdrm_s2d:
+        display: 'Input pad: supply minus its highest output in the window [broken: ref ss, pads ff]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_matched.sch
+        format: ascii
+        suffix: .data
+        variables: *id001
+    conditions:
+      ref_sel:
+        typical: 3
+      ref_rc:
+        typical: 1.2
+      corner_r:
+        typical: ff
+      corner_mos:
+        typical: ff
+      temp: *id004
+      ref_temp: *id004
+      vdd:
+        enumerate:
+        - 3.0
+        - 5.5
+
+  broken_refff_padss_params:
+    spec:
+      Iref:
+        display: 'Reference current [broken: ref ff, pads ss]'
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      IR:
+        display: 'I x R_unit at the pads'' corner [broken: ref ff, pads ss]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vcm:
+        display: 'Replica vcm [broken: ref ff, pads ss]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vref:
+        display: 'Replica vref [broken: ref ff, pads ss]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_s2d:
+        display: 'Input pad gain (SPEC) [broken: ref ff, pads ss]'
+        minimum:
+          value: 1.99
+        typical:
+          value: 2
+        maximum:
+          value: 2.01
+      f3dB_s2d:
+        display: 'Input pad bandwidth (SPEC) [broken: ref ff, pads ss]'
+        unit: MHz
+        minimum:
+          value: 1
+        typical:
+          value: any
+        maximum:
+          value: any
+      Swing_s2d:
+        display: 'Input pad usable swing in the 0-1 V window [broken: ref ff, pads ss]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      PM_s2d:
+        display: 'Input pad phase margin, equivalent (SPEC) [broken: ref ff, pads ss]'
+        unit: "\xB0"
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iq_s2d:
+        display: 'Input pad ring current [broken: ref ff, pads ss]'
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_d2s:
+        display: 'Output pad gain (SPEC) [broken: ref ff, pads ss]'
+        minimum:
+          value: 0.49
+        typical:
+          value: 0.5
+        maximum:
+          value: 0.51
+      PM_d2s:
+        display: 'Output pad phase margin, equivalent (SPEC) [broken: ref ff, pads ss]'
+        unit: "\xB0"
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      IqP:
+        display: 'Output-stage quiescent current (SPEC) [broken: ref ff, pads ss]'
+        unit: uA
+        minimum:
+          value: 150
+        typical:
+          value: any
+        maximum:
+          value: 300
+      Iq_d2s:
+        display: 'Output pad ring current [broken: ref ff, pads ss]'
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_rt:
+        display: 'Round-trip gain (SPEC) [broken: ref ff, pads ss]'
+        minimum:
+          value: 0.975
+        typical:
+          value: 1
+        maximum:
+          value: 1.025
+      f3dB_rt:
+        display: 'Round-trip bandwidth (SPEC) [broken: ref ff, pads ss]'
+        unit: MHz
+        minimum:
+          value: 0.64
+        typical:
+          value: any
+        maximum:
+          value: any
+      Err_rt:
+        display: 'Round-trip error max, pad_in 0-1 V (SPEC) [broken: ref ff, pads ss]'
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 6.5
+      Hdrm_s2d:
+        display: 'Input pad: supply minus its highest output in the window [broken: ref ff, pads ss]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_matched.sch
+        format: ascii
+        suffix: .data
+        variables: *id001
+    conditions:
+      ref_sel:
+        typical: 3
+      ref_rc:
+        typical: 0.8
+      corner_r:
+        typical: ss
+      corner_mos:
+        typical: ss
+      temp: *id004
+      ref_temp: *id004
+      vdd:
+        enumerate:
+        - 3.0
+        - 5.5
+
+  broken_temp_params:
+    spec:
+      Iref:
+        display: 'Reference current [broken: ref temp != pad temp, typical]'
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      IR:
+        display: 'I x R_unit at the pads'' corner [broken: ref temp != pad temp, typical]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vcm:
+        display: 'Replica vcm [broken: ref temp != pad temp, typical]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vref:
+        display: 'Replica vref [broken: ref temp != pad temp, typical]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_s2d:
+        display: 'Input pad gain (SPEC) [broken: ref temp != pad temp, typical]'
+        minimum:
+          value: 1.99
+        typical:
+          value: 2
+        maximum:
+          value: 2.01
+      f3dB_s2d:
+        display: 'Input pad bandwidth (SPEC) [broken: ref temp != pad temp, typical]'
+        unit: MHz
+        minimum:
+          value: 1
+        typical:
+          value: any
+        maximum:
+          value: any
+      Swing_s2d:
+        display: 'Input pad usable swing in the 0-1 V window [broken: ref temp != pad temp, typical]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      PM_s2d:
+        display: 'Input pad phase margin, equivalent (SPEC) [broken: ref temp != pad temp, typical]'
+        unit: "\xB0"
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iq_s2d:
+        display: 'Input pad ring current [broken: ref temp != pad temp, typical]'
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_d2s:
+        display: 'Output pad gain (SPEC) [broken: ref temp != pad temp, typical]'
+        minimum:
+          value: 0.49
+        typical:
+          value: 0.5
+        maximum:
+          value: 0.51
+      PM_d2s:
+        display: 'Output pad phase margin, equivalent (SPEC) [broken: ref temp != pad temp, typical]'
+        unit: "\xB0"
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      IqP:
+        display: 'Output-stage quiescent current (SPEC) [broken: ref temp != pad temp, typical]'
+        unit: uA
+        minimum:
+          value: 150
+        typical:
+          value: any
+        maximum:
+          value: 300
+      Iq_d2s:
+        display: 'Output pad ring current [broken: ref temp != pad temp, typical]'
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_rt:
+        display: 'Round-trip gain (SPEC) [broken: ref temp != pad temp, typical]'
+        minimum:
+          value: 0.975
+        typical:
+          value: 1
+        maximum:
+          value: 1.025
+      f3dB_rt:
+        display: 'Round-trip bandwidth (SPEC) [broken: ref temp != pad temp, typical]'
+        unit: MHz
+        minimum:
+          value: 0.64
+        typical:
+          value: any
+        maximum:
+          value: any
+      Err_rt:
+        display: 'Round-trip error max, pad_in 0-1 V (SPEC) [broken: ref temp != pad temp, typical]'
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 6.5
+      Hdrm_s2d:
+        display: 'Input pad: supply minus its highest output in the window [broken: ref temp != pad temp, typical]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_matched.sch
+        format: ascii
+        suffix: .data
+        variables: *id001
+    conditions:
+      ref_sel:
+        typical: 3
+      ref_rc:
+        typical: 1
+      temp:
+        enumerate:
+        - -40
+        - 125
+      ref_temp:
+        enumerate:
+        - -40
+        - 125
+      vdd:
+        enumerate:
+        - 3.0
+        - 5.5
+
+  broken_supply_params:
+    spec:
+      Iref:
+        display: 'Reference current [broken: replica supply != ring]'
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      IR:
+        display: 'I x R_unit at the pads'' corner [broken: replica supply != ring]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vcm:
+        display: 'Replica vcm [broken: replica supply != ring]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Vref:
+        display: 'Replica vref [broken: replica supply != ring]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_s2d:
+        display: 'Input pad gain (SPEC) [broken: replica supply != ring]'
+        minimum:
+          value: 1.99
+        typical:
+          value: 2
+        maximum:
+          value: 2.01
+      f3dB_s2d:
+        display: 'Input pad bandwidth (SPEC) [broken: replica supply != ring]'
+        unit: MHz
+        minimum:
+          value: 1
+        typical:
+          value: any
+        maximum:
+          value: any
+      Swing_s2d:
+        display: 'Input pad usable swing in the 0-1 V window [broken: replica supply != ring]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      PM_s2d:
+        display: 'Input pad phase margin, equivalent (SPEC) [broken: replica supply != ring]'
+        unit: "\xB0"
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      Iq_s2d:
+        display: 'Input pad ring current [broken: replica supply != ring]'
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_d2s:
+        display: 'Output pad gain (SPEC) [broken: replica supply != ring]'
+        minimum:
+          value: 0.49
+        typical:
+          value: 0.5
+        maximum:
+          value: 0.51
+      PM_d2s:
+        display: 'Output pad phase margin, equivalent (SPEC) [broken: replica supply != ring]'
+        unit: "\xB0"
+        minimum:
+          value: 60
+        typical:
+          value: any
+        maximum:
+          value: any
+      IqP:
+        display: 'Output-stage quiescent current (SPEC) [broken: replica supply != ring]'
+        unit: uA
+        minimum:
+          value: 150
+        typical:
+          value: any
+        maximum:
+          value: 300
+      Iq_d2s:
+        display: 'Output pad ring current [broken: replica supply != ring]'
+        unit: uA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+      Gain_rt:
+        display: 'Round-trip gain (SPEC) [broken: replica supply != ring]'
+        minimum:
+          value: 0.975
+        typical:
+          value: 1
+        maximum:
+          value: 1.025
+      f3dB_rt:
+        display: 'Round-trip bandwidth (SPEC) [broken: replica supply != ring]'
+        unit: MHz
+        minimum:
+          value: 0.64
+        typical:
+          value: any
+        maximum:
+          value: any
+      Err_rt:
+        display: 'Round-trip error max, pad_in 0-1 V (SPEC) [broken: replica supply != ring]'
+        unit: mV
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 6.5
+      Hdrm_s2d:
+        display: 'Input pad: supply minus its highest output in the window [broken: replica supply != ring]'
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: tb_matched.sch
+        format: ascii
+        suffix: .data
+        variables: *id001
+    conditions:
+      ref_sel:
+        typical: 1
+      vdd:
+        enumerate:
+        - 3.0
+        - 5.5
+      vdd_rb:
+        enumerate:
+        - 3.0
+        - 5.5

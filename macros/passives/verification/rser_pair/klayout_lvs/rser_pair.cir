@@ -1,0 +1,8 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:17
+
+.SUBCKT rser_pair pa pad_a pad_b pb vss
+R$1 vss vss vss 2000 ppolyf_u_1k_6p0 L=4U W=2U
+R$2 pb pad_b vss 2000 ppolyf_u_1k_6p0 L=4U W=2U
+R$3 vss vss vss 2000 ppolyf_u_1k_6p0 L=4U W=2U
+R$4 pa pad_a vss 2000 ppolyf_u_1k_6p0 L=4U W=2U
+.ENDS rser_pair
