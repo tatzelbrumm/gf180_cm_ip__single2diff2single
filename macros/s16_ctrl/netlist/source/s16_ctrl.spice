@@ -1,0 +1,82 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* s16_ctrl (gf180mcuD, g2-slot 2026-12-01): enable, mode decode and switch matrix of slot 16. Function of IHP slot 7's
+* s7_ctrl (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, branch claude/c4-replica-bias, macros/slot_7/netlist/
+* source/slot_7.spice) plus the reference select. Three parts, so that the mode set can be changed late:
+*   s16_mode  : the ONLY place where pins are mapped to functions (behavioural gates on vdd_3v3 until macros/glue/ has
+*               the cells; then gf180mcu_as_sc_mcu7t3v3 gates). Reassign or tie off modes here and nowhere else.
+*   s16_ls5   : 3.3 V -> vdd_5v0 level shift (stand-in: the harness's sw_lvl_shift, inputs from 3.3 V inverters).
+*   switches  : analog_switch_small of the harness (3.3 V enable, its own shift to vdd_5v0, 6 V transmission gate).
+* Modes (only with the key d3 = 1, d4 = 0; any other key = default; everything off while enable = 0):
+*   d0 swap: loop S2D -> D2S crossed.  d1 mon: S2D outp / outn -> analog_bus0 / 1 (loop stays on).
+*   d2 feed: analog_bus0 / 1 -> D2S vinp / vinn, loop off (wins over swap and mon).
+*   d5 ext : replica bias disconnected from the pads, which take vcm / vref from analog_bus2 / 3.
+*   d6 bg  : bandgap reference instead of the Oguey-Aebischer reference (the other one is powered down).
+* en_3v3 to the pads: made on vdd_3v3 from the 5 V-domain enable en5 by two 6 V inverters, so it is high only when
+* enable = 1 AND vdd_3v3 is on AND vdd_5v0 is on (docs/migration/g2-slot/INTERFACE.md, enable rule).
+
+* --- behavioural mode decoder (3.3 V logic on vdd3 / vss). Outputs 0 / v(vdd3) through 1 kOhm / 1 pF (1 ns edges);
+*     input threshold half of vdd3.
+.subckt s16_mode vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bg
+Ben en_r vss V = { (v(enable,vss) > 0.5*v(vdd3,vss)) ? v(vdd3,vss) : 0 }
+Ren en_r en 1k
+Cen en vss 1p
+Bld ld_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) && !((v(d2,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss))) && !((v(d0,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
+Rld ld_r ld 1k
+Cld ld vss 1p
+Blx lx_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) && !((v(d2,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss))) &&  ((v(d0,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
+Rlx lx_r lx 1k
+Clx lx vss 1p
+Bsb sb_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) && ((v(d1,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss))) && !((v(d2,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
+Rsb sb_r sb 1k
+Csb sb vss 1p
+Bbd bd_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) && ((v(d2,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
+Rbd bd_r bd 1k
+Cbd bd vss 1p
+Brc rc_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) && !((v(d5,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
+Rrc rc_r rc 1k
+Crc rc vss 1p
+Boa oa_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) && !((v(d6,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
+Roa oa_r oa 1k
+Coa oa vss 1p
+Bbg bg_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) &&  ((v(d6,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
+Rbg bg_r bg 1k
+Cbg bg vss 1p
+.ends s16_mode
+
+* --- 3.3 V -> 5 V level shift with complementary outputs (stand-in for the glue cell)
+.subckt s16_ls5 vdd3 vdd5 vss in out out_b
+XI1 vdd3 vdd3 vss vss inb in gf180mcu_as_sc_mcu7t3v3__inv_2
+XI2 vdd3 vdd3 vss vss inbb inb gf180mcu_as_sc_mcu7t3v3__inv_2
+XL inbb inb out out_b vdd5 vss sw_lvl_shift
+.ends s16_ls5
+
+* --- 6 V inverter on any supply up to 5.5 V (stand-in for the harness's hv_inv_1)
+.subckt hv_inv vdd vss a y
+XP y a vdd vdd pfet_06v0 W=2u L=0.5u nf=1
+XN y a vss vss nfet_06v0 W=1u L=0.7u nf=1
+.ends hv_inv
+
+.subckt s16_ctrl vdd3 vdd5 vss enable d0 d1 d2 d3 d4 d5 d6
++ en_3v3 en_3v3_b en5 en5_b oa5 oa5_b bg5 bg5_b
++ outp outn vinp vinn bus0 bus1 vcm_rb vref_rb vcm_pad vref_pad
+XM vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bg s16_mode
+* 5 V-domain enables: master (replica bias, distribution) and the two reference cores
+XLE vdd3 vdd5 vss en en5 en5_b s16_ls5
+XLO vdd3 vdd5 vss oa oa5 oa5_b s16_ls5
+XLB vdd3 vdd5 vss bg bg5 bg5_b s16_ls5
+* en_3v3 / en_3v3_b to the pads on vdd_3v3, from the 5 V domain (falls when either supply is off)
+XH1 vdd3 vss en5 en_3v3_b hv_inv
+XH2 vdd3 vss en_3v3_b en_3v3 hv_inv
+* switch matrix (analog_switch_small: dvdd dvss avdd in avss enable out)
+XT1 vdd3 vss vdd5 outp vss ld vinp analog_switch_small
+XT2 vdd3 vss vdd5 outn vss ld vinn analog_switch_small
+XT3 vdd3 vss vdd5 outp vss lx vinn analog_switch_small
+XT4 vdd3 vss vdd5 outn vss lx vinp analog_switch_small
+XT5 vdd3 vss vdd5 outp vss sb bus0 analog_switch_small
+XT6 vdd3 vss vdd5 outn vss sb bus1 analog_switch_small
+XT7 vdd3 vss vdd5 bus0 vss bd vinp analog_switch_small
+XT8 vdd3 vss vdd5 bus1 vss bd vinn analog_switch_small
+XT9 vdd3 vss vdd5 vcm_rb vss rc vcm_pad analog_switch_small
+XT10 vdd3 vss vdd5 vref_rb vss rc vref_pad analog_switch_small
+.ends s16_ctrl

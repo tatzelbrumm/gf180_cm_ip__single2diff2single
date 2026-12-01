@@ -14,22 +14,22 @@
 *   dropped for the area under the papst_text art, g2-slot 2026-12-01.)
 *   iout<j>: 5 uA sourced into an NMOS diode.  en<j>_b: 5 V levels.
 * Leg sizes: OA leg = 20 units of the OA core's P0 (unit W 4u L 4u, cascode unit W 1u L 1u);
-*            BG leg = 1 unit of the BG core's output (see bg_core_pd, params wbo/lbo/wbc/lbc).
+*            BG leg = one branch of the BG core (bg_core_pd PB / PBC: W 24u L 4u nf 4, cascode W 12u L 1u nf 2).
 .subckt bias_dist_pd vdd vss vpg_oa vpc_oa vpg_bg vpc_bg iout0 iout1 iout2 en0_b en1_b en2_b
-.param wpu=4u lpm=4u lpc=1u wbo=20u lbo=4u wbc=5u lbc=1u
+.param wpu=4u lpm=4u lpc=1u wbo=24u lbo=4u wbc=12u lbc=1u
 XPO0 co0 vpg_oa vdd vdd pfet_06v0 W={20*wpu} L={lpm} nf=20
 XPOC0 d0 vpc_oa co0 vdd pfet_06v0 W={5*wpu} L={lpc} nf=5
 XPB0 cb0 vpg_bg vdd vdd pfet_06v0 W={wbo} L={lbo} nf=4
-XPBC0 d0 vpc_bg cb0 vdd pfet_06v0 W={wbc} L={lbc} nf=1
+XPBC0 d0 vpc_bg cb0 vdd pfet_06v0 W={wbc} L={lbc} nf=2
 XPS0 iout0 en0_b d0 vdd pfet_06v0 W=4u L=1u nf=1
 XPO1 co1 vpg_oa vdd vdd pfet_06v0 W={20*wpu} L={lpm} nf=20
 XPOC1 d1 vpc_oa co1 vdd pfet_06v0 W={5*wpu} L={lpc} nf=5
 XPB1 cb1 vpg_bg vdd vdd pfet_06v0 W={wbo} L={lbo} nf=4
-XPBC1 d1 vpc_bg cb1 vdd pfet_06v0 W={wbc} L={lbc} nf=1
+XPBC1 d1 vpc_bg cb1 vdd pfet_06v0 W={wbc} L={lbc} nf=2
 XPS1 iout1 en1_b d1 vdd pfet_06v0 W=4u L=1u nf=1
 XPO2 co2 vpg_oa vdd vdd pfet_06v0 W={20*wpu} L={lpm} nf=20
 XPOC2 d2 vpc_oa co2 vdd pfet_06v0 W={5*wpu} L={lpc} nf=5
 XPB2 cb2 vpg_bg vdd vdd pfet_06v0 W={wbo} L={lbo} nf=4
-XPBC2 d2 vpc_bg cb2 vdd pfet_06v0 W={wbc} L={lbc} nf=1
+XPBC2 d2 vpc_bg cb2 vdd pfet_06v0 W={wbc} L={lbc} nf=2
 XPS2 iout2 en2_b d2 vdd pfet_06v0 W=4u L=1u nf=1
 .ends bias_dist_pd

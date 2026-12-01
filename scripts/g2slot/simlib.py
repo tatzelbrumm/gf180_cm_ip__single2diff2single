@@ -18,7 +18,7 @@ VDDS = [3.0, 3.3, 5.0, 5.5]
 def header(corner="typical", res=None, cap=None, temp=27, mc=False):
     res = res or RES_FOR[corner]
     cap = cap or CAP_FOR[corner]
-    s = [f".include {PDK}/design.ngspice"]
+    s = ["* g2-slot deck (title line)", f".include {PDK}/design.ngspice"]
     if mc:
         s.append(".param sw_stat_mismatch=1")
     s += [f".lib {PDK}/sm141064.ngspice {corner}",

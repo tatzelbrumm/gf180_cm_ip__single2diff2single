@@ -1,0 +1,29 @@
+default      en3=3.30 en3b=0.00 iref S2D= 4.960 D2S= 4.960uA vcm=1.131 vref=0.430 outp-outn=+0.200 vinp-vinn=+0.200 pad_out-vcm=+0.100 bus0=0.000 bus1=0.000 I5=  37.62uA I3=   0.66uA
+key_only     en3=3.30 en3b=0.00 iref S2D= 4.960 D2S= 4.960uA vcm=1.131 vref=0.430 outp-outn=+0.200 vinp-vinn=+0.200 pad_out-vcm=+0.100 bus0=0.000 bus1=0.000 I5=  37.62uA I3=   0.66uA
+bad_key      en3=3.30 en3b=0.00 iref S2D= 4.960 D2S= 4.960uA vcm=1.131 vref=0.430 outp-outn=+0.200 vinp-vinn=+0.200 pad_out-vcm=+0.100 bus0=0.000 bus1=0.000 I5=  37.62uA I3=   0.66uA
+swap         en3=3.30 en3b=0.00 iref S2D= 4.960 D2S= 4.960uA vcm=1.131 vref=0.430 outp-outn=+0.200 vinp-vinn=-0.200 pad_out-vcm=-0.100 bus0=0.000 bus1=0.000 I5=  37.62uA I3=   0.66uA
+mon          en3=3.30 en3b=0.00 iref S2D= 4.960 D2S= 4.960uA vcm=1.131 vref=0.430 outp-outn=+0.200 vinp-vinn=+0.200 pad_out-vcm=+0.100 bus0=1.230 bus1=1.030 I5=  37.63uA I3=   0.66uA
+feed         en3=3.30 en3b=0.00 iref S2D= 4.960 D2S= 4.960uA vcm=1.131 vref=0.430 outp-outn=+0.200 vinp-vinn=+0.400 pad_out-vcm=+0.200 bus0=1.330 bus1=0.930 I5=  37.63uA I3=   0.66uA
+ext          en3=0.00 en3b=0.00 iref S2D= 0.000 D2S= 0.000uA vcm=0.000 vref=0.000 outp-outn=+0.000 vinp-vinn=+0.000 pad_out-vcm=+0.000 bus0=0.000 bus1=0.000 I5=  -0.00uA I3=  -0.00uA
+bg_select    en3=3.30 en3b=0.00 iref S2D= 5.022 D2S= 5.022uA vcm=1.131 vref=0.432 outp-outn=+0.200 vinp-vinn=+0.200 pad_out-vcm=+0.100 bus0=0.000 bus1=0.000 I5=  45.44uA I3=   0.66uA
+disabled     en3=0.00 en3b=3.30 iref S2D= 0.000 D2S= 0.000uA vcm=0.000 vref=0.000 outp-outn=+0.000 vinp-vinn=+0.000 pad_out-vcm=-0.000 bus0=0.000 bus1=0.000 I5=  -0.00uA I3=   0.00uA
+Traceback (most recent call last):
+  File "/home/user/gf180_cm_ip__single2diff2single/scripts/g2slot/slot_modes.py", line 64, in <module>
+    vals, out = run_deck(deck(case, ring, corner))
+                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/gf180_cm_ip__single2diff2single/scripts/g2slot/simlib.py", line 38, in run_deck
+    r = subprocess.run(["ngspice", "-b", p], capture_output=True, text=True, timeout=timeout, cwd=d)
+  File "/usr/local/lib/python3.13/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1223, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 2156, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1270, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['ngspice', '-b', '/var/tmp/tmppy013znc/deck.spice']' timed out after 600 seconds
