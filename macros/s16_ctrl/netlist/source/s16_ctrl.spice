@@ -12,7 +12,7 @@
 *   d2 feed: analog_bus0 / 1 -> D2S vinp / vinn, loop off (wins over swap and mon).
 *   d5 ext : replica bias disconnected from the pads, which take vcm / vref from analog_bus2 / 3.
 *   d6 bg  : bandgap reference instead of the Oguey-Aebischer reference (the other one is powered down).
-* en_3v3 to the pads: made on vdd_3v3 from the 5 V-domain enable en5 by two 6 V inverters, so it is high only when
+* en_3v3 to the pads: made on vdd_3v3 from the 5 V-domain enable en5 by two hv_inv_1 of macros/glue (5 V devices), so it is high only when
 * enable = 1 AND vdd_3v3 is on AND vdd_5v0 is on (docs/migration/g2-slot/INTERFACE.md, enable rule).
 
 * --- behavioural mode decoder (3.3 V logic on vdd3 / vss). Outputs 0 / v(vdd3) through 1 kOhm / 1 pF (1 ns edges);
@@ -51,11 +51,6 @@ XI2 vdd3 vdd3 vss vss inbb inb gf180mcu_as_sc_mcu7t3v3__inv_2
 XL inbb inb out out_b vdd5 vss sw_lvl_shift
 .ends s16_ls5
 
-* --- 6 V inverter on any supply up to 5.5 V (stand-in for the harness's hv_inv_1)
-.subckt hv_inv vdd vss a y
-XP y a vdd vdd pfet_06v0 W=2u L=0.5u nf=1
-XN y a vss vss nfet_06v0 W=1u L=0.7u nf=1
-.ends hv_inv
 
 .subckt s16_ctrl vdd3 vdd5 vss enable d0 d1 d2 d3 d4 d5 d6
 + en_3v3 en_3v3_b en5 en5_b oa5 oa5_b bg5 bg5_b
@@ -66,8 +61,8 @@ XLE vdd3 vdd5 vss en en5 en5_b s16_ls5
 XLO vdd3 vdd5 vss oa oa5 oa5_b s16_ls5
 XLB vdd3 vdd5 vss bg bg5 bg5_b s16_ls5
 * en_3v3 / en_3v3_b to the pads on vdd_3v3, from the 5 V domain (falls when either supply is off)
-XH1 vdd3 vss en5 en_3v3_b hv_inv
-XH2 vdd3 vss en_3v3_b en_3v3 hv_inv
+XH1 vdd3 en5 en_3v3_b vss hv_inv_1
+XH2 vdd3 en_3v3_b en_3v3 vss hv_inv_1
 * switch matrix (analog_switch_small: dvdd dvss avdd in avss enable out)
 XT1 vdd3 vss vdd5 outp vss ld vinp analog_switch_small
 XT2 vdd3 vss vdd5 outn vss ld vinn analog_switch_small

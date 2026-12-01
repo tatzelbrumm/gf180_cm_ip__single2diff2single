@@ -17,6 +17,7 @@ def _inline_linear_caps(path):
 
 INC = (f".include {AS}\n.include {ROOT}/macros/slot_16/netlist/standins/analog_switch_small.spice\n"
        f".include {ROOT}/macros/slot_16/netlist/standins/pads_behavioural.spice\n"
+       f".include {ROOT}/macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_magic.spice\n"
        + "".join(f".include {ROOT}/macros/{m}/netlist/source/{m}.spice\n" for m in
                  ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "s16_ctrl", "slot_16"])
        + _inline_linear_caps(f"{ROOT}/macros/pad_ref_rb/netlist/source/pad_ref_rb.spice"))
