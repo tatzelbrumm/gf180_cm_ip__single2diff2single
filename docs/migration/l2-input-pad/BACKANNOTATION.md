@@ -23,3 +23,25 @@ LVS reference `macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/gf180mcu_IOPadSingle
 
 Not changed: every W, L and device count of the source netlist (the LVS reference instantiates the primitives' own
 netlists; their totals per device equal the source's).
+
+## Wiring capacitance of the nets that cross on Metal3 (coordinator's condition, COMMON_RULES section 2)
+
+Source: the layout's extraction (`scripts/layout/pex_magic.sh`, Magic, area + fringe + coupling capacitance, no
+resistance), file `macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/pex/gf180mcu_IOPadSingle2Diff.pex.spc`;
+sums of all extracted capacitors on a net (wiring of the whole net, not only its Metal3 part; device capacitances
+are in the device models, not here). Metal3 lengths from the builder's wire list. [V] for the numbers, [I] for the
+judgement.
+
+| Net | Impedance | Metal3 crossing (um) | Extracted wiring C (fF) | Largest parts |
+| --- | --- | --- | --- | --- |
+| outp (voutp) | high (output, dominant pole) | 189 | 169 | to outn 52, to DVSS 36, to DVDD 20 |
+| outn (voutn) | high (output, dominant pole) | 176 | 179 | to outp 52, to DVSS 26, to DVDD 20 |
+| vcm | gate input (driven from the slot) | 83 | 126 | to DVSS 21, to DVDD 20 |
+| vcmfb | CMFB node (diode-connected, low) | 94 | see .pex.spc | |
+| x, y, xc, yc | fold nodes (cascode sources, low) | 79 to 87 each | see .pex.spc | |
+| vbn, vbp, vbpc | bias lines (low) | 79 to 99 each | see .pex.spc | |
+
+For `g2-input-pad`: add about 170 fF per output to ground (split DVSS / DVDD as above) and 52 fF between the outputs
+to the load in the simulations (the deck's load is 0.5 pF per output; the built-in load capacitors 0.22 pF each). [I]
+For a load-compensated single stage this lowers the bandwidth by roughly the ratio of the loads (about 20 % against
+0.72 pF) and does not lower the phase margin; the deck on the extracted netlist measures it (SUMMARY.md, "Deck").
