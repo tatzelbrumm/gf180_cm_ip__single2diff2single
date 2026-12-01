@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:35
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:50
 
 .SUBCKT oa_triode_slot vbr vres vss
 M$1 vbr vbr vbr vss nfet_06v0 L=17.5U W=2U AS=0.78P AD=0.78P PS=4.56U PD=4.56U
