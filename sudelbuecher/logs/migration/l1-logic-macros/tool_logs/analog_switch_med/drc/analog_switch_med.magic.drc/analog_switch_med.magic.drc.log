@@ -1,0 +1,80 @@
+
+Magic 8.3 revision 706 - Compiled on Tue Dec  1 17:07:10 UTC 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=20000]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology gf180mcuD ...
+10 Magic internal units = 1 Lambda
+Input style import: scaleFactor=10, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    obsactive mvobsactive filldiff fillpoly m1hole obsm1 fillm1 obsv1 m2hole obsm2 fillm2 obsv2 m3hole obsm3 fillm3 m4hole obsm4 fillm4 m5hole obsm5 fillm5 glass fillblock lvstext obscomment 
+Scaled tech values by 10 / 1 to match internal grid scaling
+Loading gf180mcuD Device Generator Menu ...
+Loading "/home/user/gf180_cm_ip__single2diff2single/macros/glue/analog_switch_med/verification/drc/analog_switch_med.magic.drc/drc_analog_switch_med.tcl" from command line.
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 3.0
+Library name: analog_switch_med
+Reading "via_Z29SAL".
+Saving contents of cell via_Z29SAL
+Reading "gf180mcu_as_sc_mcu7t3v3__fillcap_4".
+Saving contents of cell gf180mcu_as_sc_mcu7t3v3__fillcap_4
+Reading "gf180mcu_as_sc_mcu7t3v3__tap_2".
+Saving contents of cell gf180mcu_as_sc_mcu7t3v3__tap_2
+Reading "gf180mcu_as_sc_mcu7t3v3__inv_4".
+CIF file read warning: CIF style import: units rescaled by factor of 5 / 1
+Saving contents of cell gf180mcu_as_sc_mcu7t3v3__inv_4
+Reading "via_Y6ZQ5N".
+Saving contents of cell via_Y6ZQ5N
+Reading "gf180mcu_as_sc_mcu7t3v3__diode_2".
+Saving contents of cell gf180mcu_as_sc_mcu7t3v3__diode_2
+Reading "via_QZBZRE".
+Saving contents of cell via_QZBZRE
+Reading "asw_via1_16cut".
+Saving contents of cell asw_via1_16cut
+Reading "asw_via1_2cut".
+Saving contents of cell asw_via1_2cut
+Reading "via_AWBR46".
+Saving contents of cell via_AWBR46
+Reading "via_Z9R6XL".
+Saving contents of cell via_Z9R6XL
+Reading "via_Y6ZD6N".
+Saving contents of cell via_Y6ZD6N
+Reading "via_Y6Z86N".
+Saving contents of cell via_Y6Z86N
+Reading "via_Y6Z2DQ_x2".
+Saving contents of cell via_Y6Z2DQ_x2
+Reading "via_Y6H96N".
+Saving contents of cell via_Y6H96N
+Reading "via_Y2RFX7".
+Saving contents of cell via_Y2RFX7
+Reading "via_Y2RFW7".
+Saving contents of cell via_Y2RFW7
+Reading "pfet_06v0_2T3SUY".
+Saving contents of cell pfet_06v0_2T3SUY
+Reading "pfet_05v0_KB9L9L".
+Saving contents of cell pfet_05v0_KB9L9L
+Reading "nfet_05v0_C5JAWQ".
+Saving contents of cell nfet_05v0_C5JAWQ
+Reading "nfet_05v0_5HT2VB".
+Saving contents of cell nfet_05v0_5HT2VB
+Reading "asw_via1_9cut".
+Saving contents of cell asw_via1_9cut
+Reading "asw_via1_3cut".
+Saving contents of cell asw_via1_3cut
+Reading "gate_drive_med".
+Saving contents of cell gate_drive_med
+Reading "nfet_05v0_VPM4SY".
+Saving contents of cell nfet_05v0_VPM4SY
+Reading "pfet_05v0_6SLWPD".
+Saving contents of cell pfet_05v0_6SLWPD
+Reading "analog_switch_med".
+Saving contents of cell analog_switch_med
+DRC style is now "drc(full)"
+Loading DRC CIF style.
+No errors found.
