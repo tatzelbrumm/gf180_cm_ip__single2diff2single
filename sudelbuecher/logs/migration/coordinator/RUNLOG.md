@@ -88,3 +88,7 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   (split rail bands, h-harness) -> g1-pad-devices adds straps inside the pads. MS1 drawn W 0.36 / L 60 (pmos) ->
   g2-slot. Slot strip holds 94 % of bare cells -> bandgap moves outside the box (accepted, STATUS 18:08), l2-slot told.
 - 18:10: chat log exported (chatlog/2026-12-01_opus_migration_coordinator.md) at the owner's request.
+- 18:12: batch 7 accepted and merged (f5e41bb): l1-logic-macros 3e782f6 (12 of 13 cells, sw_lvl_shift still not
+  cleared), nmos 2686c53 (21), pmos b801e2d (23), g2-slot 32d8ea1 (vcm 1.082 to 1.144 V reproduced), g2-output-pad
+  7b4716a, g2-input-pad 5cb3d1d (INL +-0.5 V 4.0 mV at vcm 1.12, matches the reduced window). Dualgate-per-subcell
+  rule added to COMMON_RULES (97a2943), told the three l2 sessions.
