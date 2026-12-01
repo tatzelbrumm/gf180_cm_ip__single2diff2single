@@ -1,0 +1,23 @@
+* Gutted output pad (with replica legs), output transistors off (NMOS gates DVSS, PMOS gates DVDD), replicas
+* biased with 100 uA each. (1) ring powered at 5.5 V: pad current and ana when the pad is driven to -1 .. 6.5 V.
+* (2) this deck: ring unpowered. Pad driven through 1 kOhm; DVDD tied to 0 V, then DVDD floating (1 MOhm to 0).
+* run: ngspice -b tb_pad_outside_rails.spice   (typical models, 27 C)
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
+.include ../../netlist/schematic/gf180_cm_io__asig_out.spice
+VSRC src 0 0
+RSRC src pad 1k
+VDVSS dvss 0 0
+VVSS vss 0 0
+VVDD vdd 0 0
+Xo pad ana dvss dvss nrep dvss dvss dvss dvss dvdd dvdd dvdd prep dvdd dvdd dvdd dvdd dvdd dvss vdd vss gf180_cm_io__asig_out
+Rana ana 0 1G
+VDVDD dvdd 0 0
+.control
+dc vsrc 0 5 1.65
+print v(src) v(pad) i(vsrc) v(ana)
+alter vdvdd dc=0
+.endc
+.end
