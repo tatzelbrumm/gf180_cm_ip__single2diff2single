@@ -12,7 +12,8 @@ Vvref vref 0 {vref}
 Ven en_3v3 0 3.3
 Venb en_3v3_b 0 0
 Vpad pad 0 {vref}
-Xp DVDD 0 pad ana s2d_pad_in
+Xp DVDD 0 VDD 0 pad ana s2d_pad_in
+Vvdd VDD 0 3.3
 Xt DVDD 0 iref vbp vbn vbpc vbnc en_3v3 en_3v3_b s2d_bias_tree
 Xa DVDD 0 ana vref vcm outp outn vfbp vfbn vbp vbn vbpc vbnc en_3v3 en_3v3_b s2d_mpdda_pd
 Clp outp 0 {cl}

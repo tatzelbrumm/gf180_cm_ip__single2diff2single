@@ -4,7 +4,7 @@ from ng import TMP, os, tempfile
 def dc(vdd=3.3, vcm=1.2, vref=1.0, corner='typical', temp=27, span=0.8, step=0.005, iref='5u', res=None, extra='', seed=None):
     d=tempfile.mkdtemp(dir=TMP)
     ctl=f"dc Vpad {vref-span} {vref+span} {step}\nwrdata {d}/dc.txt v(outp) v(outn) i(Vdvdd)\n"
-    v,o=run(bench(vdd,vcm,vref,iref=iref,extra=extra),ctl,corner,temp,res=res,keep=d,seed=seed,extra=('.param sw_stat_mismatch=1' if seed is not None else ''))
+    v,o=run(bench(vdd,vcm,vref,iref=iref,extra=extra),ctl,corner,temp,res=res,keep=d,seed=seed,extra=(f'.param sw_stat_mismatch=1\n.options seed={seed}' if seed is not None else ''))
     try: a=np.loadtxt(f'{d}/dc.txt')
     except Exception: print(o[-2000:]); raise
     vp=a[:,0]; op=a[:,1]; on=a[:,3]; idd=-a[:,5]

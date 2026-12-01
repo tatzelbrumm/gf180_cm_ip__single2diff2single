@@ -4,9 +4,10 @@ import re, sys
 from tb import *
 SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','netlist','source')
 subs={}
-for f in ['s2d_units.spice','s2d_mpdda.spice','s2d_pd.spice','s2d_pad_in.spice','gf180mcu_IOPadSingle2Diff.spice']:
+for f in ['s2d_units.spice','s2d_mpdda.spice','s2d_pd.spice','s2d_pad_in.spice','gf180_cm_io__asig_in.spice','gf180mcu_IOPadSingle2Diff.spice']:
     cur=None
-    for l in open(f'{SRC}/{f}'):
+    txt=open(f'{SRC}/{f}').read().replace('\n+',' ')
+    for l in txt.split('\n'):
         l=l.strip()
         if l.lower().startswith('.subckt'):
             p=l.split(); cur=p[1]; subs[cur]={'pins':[x for x in p[2:] if '=' not in x],'lines':[]}

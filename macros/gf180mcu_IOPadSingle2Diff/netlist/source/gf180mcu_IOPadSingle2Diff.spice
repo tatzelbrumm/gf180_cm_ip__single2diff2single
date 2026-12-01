@@ -6,11 +6,11 @@
 * (3.0 to 5.5 V). VDD / VSS: the pad library's core ring; VDD is not connected inside, VSS joins DVSS through the
 * substrate (Rsub, 1 Ohm, a stand-in, lvs_ignore). iref: 5 uA sourced into the pad. vcm, vref: gates only.
 * en_3v3 / en_3v3_b: 3.3 V logic, active high / low.
-* Xp: the gutted pad's resistor-and-diode block and clamps (provisional model, s2d_pad_in.spice). The amplifier input is
+* Xp: the gutted pad gf180_cm_io__asig_in (g1-pad-devices) with its clamp gates tied off (s2d_pad_in.spice). The amplifier input is
 * the protected node ana, not the pad.
-* Includes: s2d_units.spice s2d_mpdda.spice s2d_pd.spice s2d_pad_in.spice
+* Includes: s2d_units.spice s2d_mpdda.spice s2d_pd.spice s2d_pad_in.spice gf180_cm_io__asig_in.spice
 .subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b
-Xp DVDD DVSS pad ana s2d_pad_in
+Xp DVDD DVSS VDD VSS pad ana s2d_pad_in
 Xt DVDD DVSS iref vbp vbn vbpc vbnc en_3v3 en_3v3_b s2d_bias_tree
 Xa DVDD DVSS ana vref vcm outp outn outp outn vbp vbn vbpc vbnc en_3v3 en_3v3_b s2d_mpdda_pd
 Rsub DVSS VSS 1

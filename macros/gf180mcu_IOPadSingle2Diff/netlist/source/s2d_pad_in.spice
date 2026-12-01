@@ -1,24 +1,16 @@
 * SPDX-FileCopyrightText: 2026 Christoph Maier
 * SPDX-License-Identifier: Apache-2.0
-* s2d_pad_in: what the gutted pad gf180_cm_io__asig_in (layout/klayout/custom_pads/, scripts/pad_gut/README.md) keeps,
-* modelled from the PDK pad netlist (libs.ref/gf180mcu_ocd_io/spice/gf180mcu_ocd_io.spice, gf180mcu_ocd_io__in_c and
-* its io_out / drive_select), PROVISIONAL until the session g1-pad-devices publishes its subcircuit:
-*   - comp018green_esd_cdm: 4 x ppolyf_u 2.5u x 2.8u in parallel from PAD to ana (about 110 Ohm), diodes
-*     diode_nd2ps_06v0 DVSS -> ana and diode_pd2nw_06v0 ana -> DVDD, 20u x 1u, m = 2 each (XR206 XR207 XR209 XR1 D3 D2);
-*   - comp018green_out_paddrv_16T: 8 NMOS fingers nfet_06v0_dss W 38u L 1.15u (PAD -> DVSS) and 12 PMOS fingers
-*     pfet_06v0_dss W 40u L 0.7u (PAD -> DVDD), here lumped per type with m (gates ng0..7 / pg0..7 all tied; the model bins end at W 100 um per device, so nf would not bin).
-* Clamp gates tied off as in the IHP input pad (s2d_pad_esd: rppd gate ties RP / RN): ng* through RN to DVSS, pg* through
-* RP to DVDD, ppolyf_u_1k_6p0 1u x 5u (about 5.3 kOhm). The transistors are off in operation and act as clamps.
-* Ports: DVDD DVSS PAD ana. ana is the protected node; the amplifier's input gates connect there.
-.subckt s2d_pad_in DVDD DVSS PAD ana
-XR206 PAD ana DVDD ppolyf_u r_width=2.5e-6 r_length=2.8e-6
-XR207 PAD ana DVDD ppolyf_u r_width=2.5e-6 r_length=2.8e-6
-XR209 PAD ana DVDD ppolyf_u r_width=2.5e-6 r_length=2.8e-6
-XR1 PAD ana DVDD ppolyf_u r_width=2.5e-6 r_length=2.8e-6
-D3 DVSS ana diode_nd2ps_06v0 area='20u * 1u' pj='2*20u + 2*1u' m=2
-D2 ana DVDD diode_pd2nw_06v0 area='20u * 1u' pj='2*20u + 2*1u' m=2
-XMCN PAD ng DVSS DVSS nfet_06v0_dss W=38u L=1.15u nf=1 m=8
-XMCP PAD pg DVDD DVDD pfet_06v0_dss W=40u L=0.7u nf=1 m=12
+* s2d_pad_in: the gutted input pad gf180_cm_io__asig_in (session g1-pad-devices, gf180_cm_io__asig_in.spice here, a
+* vendored copy) with its clamp gates tied off, as in the IHP input pad (s2d_pad_esd: rppd gate ties RP / RN):
+*   - the 8 NMOS gate stubs ng0..ng7 joined (Metal2) to ng, through RN to DVSS;
+*   - the 8 PMOS gate stubs pg0..pg7 joined to pg, through RP to DVDD;
+*   RN, RP: ppolyf_u_1k_6p0 1u x 5u (about 5.3 kOhm). The output transistors are off in operation and act as clamps
+*   (gate-coupled through the resistors during a fast edge).
+* The amplifier's input is the protected node ana (behind the pad's four ppolyf_u resistors, about 110 Ohm, and the
+* diodes to both rails), not the pad.
+* Ports: DVDD DVSS VDD VSS PAD ana.
+.subckt s2d_pad_in DVDD DVSS VDD VSS PAD ana
+Xpad PAD ana ng ng ng ng ng ng ng ng pg pg pg pg pg pg pg pg DVDD DVSS VDD VSS gf180_cm_io__asig_in
 XRN ng DVSS DVSS ppolyf_u_1k_6p0 r_width=1u r_length=5u
 XRP pg DVDD DVSS ppolyf_u_1k_6p0 r_width=1u r_length=5u
 .ends s2d_pad_in

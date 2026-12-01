@@ -2,9 +2,9 @@
 
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/g2-input-pad`. Source netlists:
 `macros/gf180mcu_IOPadSingle2Diff/netlist/source/` (`s2d_units.spice`, `s2d_mpdda.spice`, `s2d_pd.spice`,
-`s2d_pad_in.spice`, `gf180mcu_IOPadSingle2Diff.spice`). This file follows them; when they change, it changes.
+`s2d_pad_in.spice`, `gf180_cm_io__asig_in.spice` (vendored from g1-pad-devices), `gf180mcu_IOPadSingle2Diff.spice`). This file follows them; when they change, it changes.
 
-**Version 1, 2026-12-01.** Sizes are plausible (working at typical / ss / ff / sf / fs, -40 / 27 / 125 C, 3.0 to 5.5 V
+**Version 2, 2026-12-01** (v1 had tails L 4 um; v2 takes the shared unit cell exactly as the output pad has it, and the pad subcircuit of g1-pad-devices). Sizes are plausible (working at typical / ss / ff / sf / fs, -40 / 27 / 125 C, 3.0 to 5.5 V
 at schematic level; see `SUMMARY.md`), not final. Layout wins: tell this session (or write in your own notes) where a
 layout choice departs from this table, and the schematic is back-annotated.
 
@@ -18,14 +18,14 @@ All transistors are 6 V devices (`pfet_06v0`, `nfet_06v0`, pad: `*_06v0_dss`). R
 
 ## 1. Unit cell `unit_r2` (6 instances: A1, A2, F1, F2 signal; M1, M2 common-mode feedback)
 
-Shared with the output pad and the replica bias (common rules). Pins `x y gp gn vdd vss vbp`.
+Shared with the output pad and the replica bias (common rules); identical to `macros/gf180mcu_IOPadDiff2Single/netlist/source/units.spice` on `claude/g2-output-pad` (`7638485`). Pins `x y gp gn vdd vss vbp`.
 
 | Device | Type | W | L | nf | Id | Nets (D G S B) | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Ta, Tb | pfet_06v0 | 20u | 4u | 2 | 5.1 | sa/sb, vbp, vdd, vdd | split tails; match each other, all 12 tails, BP and PBN |
+| Ta, Tb | pfet_06v0 | 20u | 6u | 2 | 5.1 | sa/sb, vbp, vdd, vdd | split tails; match each other, all 12 tails, BP and PBN |
 | Ma | pfet_06v0 | 20u | 1u | 2 | 5.1 | y, gp, sa, **sa** | input; **bulk = source: own n-well** |
 | Mb | pfet_06v0 | 20u | 1u | 2 | 5.1 | x, gn, sb, **sb** | input; **bulk = source: own n-well** |
-| R3..R0 | ppolyf_u_1k_6p0 | 1u | 36.2u | - | - | sa-n1-n2-n3-sb, body vss | 4 segments in series, 37.5 kOhm each, 150 kOhm total |
+| R3..R0 | ppolyf_u_1k_6p0 | 1u | 36.3u | - | - | sa-n1-n2-n3-sb, body vss | 4 segments in series, 37.5 kOhm each, 150 kOhm total |
 
 Each unit therefore needs **three n-wells**: one for Ta + Tb on `vdd`, one for Ma on `sa`, one for Mb on `sb` (as the
 IHP layout: "tub" wells). Tying the input bulks to `vdd` instead raises |Vth| by about 0.2 to 0.3 V and costs the
@@ -67,24 +67,24 @@ IHP layout: "tub" wells). Tying the input bulks to `vdd` instead raises |Vth| by
 | NI | nfet_06v0 | 6u | 6u | 1 | 5.0 | ni, ni, vss, vss | N (input diode) |
 | NBP | nfet_06v0 | 6u | 6u | 1 | 5.1 | vbp, ni, vss, vss | N |
 | NBPC | nfet_06v0 | 2.4u | 6u | 1 | 2.0 | vbpc, ni, vss, vss | N (ratio 0.4) |
-| PBN | pfet_06v0 | 20u | 4u | 2 | 5.1 | vbn, vbp, vdd, vdd | T (= a tail) |
-| PBNC | pfet_06v0 | 8u | 4u | 1 | 2.0 | vbnc, vbp, vdd, vdd | T (ratio 0.4) |
-| BP | pfet_06v0 | 20u | 4u | 2 | 5.1 | vbp, vbp, vdd, vdd | T (diode = a tail) |
+| PBN | pfet_06v0 | 20u | 6u | 2 | 5.1 | vbn, vbp, vdd, vdd | T (= a tail) |
+| PBNC | pfet_06v0 | 8u | 6u | 1 | 2.0 | vbnc, vbp, vdd, vdd | T (ratio 0.4) |
+| BP | pfet_06v0 | 20u | 6u | 2 | 5.1 | vbp, vbp, vdd, vdd | T (diode = a tail) |
 | BN | nfet_06v0 | 6u | 6u | 1 | 5.1 | vbn, vbn, vss, vss | S (diode = one sink finger) |
 | BNC | nfet_06v0 | 1u | 15u | 1 | 2.0 | vbnc, vbnc, vss, vss | none (cascode bias) |
 | BPC | pfet_06v0 | 2u | 6u | 1 | 2.0 | vbpc, vbpc, vdd, vdd | none (cascode bias) |
 
-## 5. `s2d_pad_in` (the gutted pad's kept devices; PROVISIONAL model until g1-pad-devices publishes its subcircuit)
+## 5. `s2d_pad_in` = `gf180_cm_io__asig_in` (g1-pad-devices, `claude/g1-pad-devices` `17af2bc`) + gate ties
 
 | Device | Type | Size | Nets | Notes |
 | --- | --- | --- | --- | --- |
-| R206, R207, R209, R1 | ppolyf_u | 2.5u x 2.8u, in parallel | PAD to ana (body DVDD) | in the pad (comp018green_esd_cdm), about 110 Ohm |
-| D3 | diode_nd2ps_06v0 | 20u x 1u, m 2 | DVSS to ana | in the pad |
-| D2 | diode_pd2nw_06v0 | 20u x 1u, m 2 | ana to DVDD | in the pad |
-| MCN | nfet_06v0_dss | 8 fingers 38u, L 1.15u | PAD, ng, DVSS | in the pad (paddrv_16T); gates ng0..ng7 |
-| MCP | pfet_06v0_dss | 12 fingers 40u, L 0.7u | PAD, pg, DVDD | in the pad; gates pg0..pg7 |
-| **RN** | ppolyf_u_1k_6p0 | 1u x 5u (5.3 kOhm) | ng0..ng7 to DVSS | **new, ours**: clamp gate tie (IHP: rppd RN) |
-| **RP** | ppolyf_u_1k_6p0 | 1u x 5u (5.3 kOhm) | pg0..pg7 to DVDD | **new, ours**: clamp gate tie (IHP: rppd RP) |
+| R1..R4 | ppolyf_u | 2.5u x 2.8u, in parallel | PAD to ana (body DVDD) | in the pad (comp018green_esd_cdm), about 110 Ohm |
+| DN1, DN2 | diode_nd2ps_06v0 | 20u x 1u each | DVSS to ana | in the pad |
+| DP1, DP2 | diode_pd2nw_06v0 | 20u x 1u each | ana to DVDD | in the pad |
+| MN0..MN7 | nfet_06v0_dss | 8 fingers 38u, L 1.15u | PAD, ng0..ng7, DVSS | in the pad (paddrv_16T); all ng* joined to `ng` |
+| MP0..MP11 | pfet_06v0_dss | 12 fingers 40u, L 0.7u | PAD, pg0..pg7, DVDD | in the pad; all pg* joined to `pg` |
+| **RN** | ppolyf_u_1k_6p0 | 1u x 5u (5.3 kOhm) | ng (= ng0..ng7, joined on Metal2) to DVSS | **new, ours**: clamp gate tie (IHP: rppd RN) |
+| **RP** | ppolyf_u_1k_6p0 | 1u x 5u (5.3 kOhm) | pg (= pg0..pg7, joined) to DVDD | **new, ours**: clamp gate tie (IHP: rppd RP) |
 
 Only RN and RP are new devices in the pad block; all other rows are already drawn in the gutted pad.
 
@@ -105,18 +105,22 @@ Only RN and RP are new devices in the pad block; all other rows are already draw
 
 | Block | Area um2 |
 | --- | --- |
-| 6 units (tails 6 x 160, inputs 6 x 40, resistors 6 x 145) | 2070 |
+| 6 units (tails 6 x 240, inputs 6 x 40, resistors 6 x 145) | 2550 |
 | sinks SX, SY, SXC, SYC | 576 |
 | loads LP, LN, D and P cascodes | 348 |
 | N cascodes | 80 |
 | load capacitors CLP, CLN | 450 |
-| bias tree | 341 |
+| bias tree | 421 |
 | switches, gate ties RN / RP | 16 |
-| **total** | **about 3900** |
+| **total** | **about 4450** |
 
 With a usual analog layout efficiency of 40 to 50 % (guard rings, 15 n-wells of which 12 are floating input tubs,
-6 V well spacings) this is about 8000 to 10000 um2, against about 7500 um2 free in the pad including the
-resistor-and-diode block. **Over budget by a factor of about 1.2 to 1.5.** Candidates to cut, in order of least
+6 V well spacings) this is about 9000 to 11000 um2, against about 7500 um2 free in the pad including the resistor-and-diode block (g1-pad-devices,
+`macros/gf180_cm_io/docs/free_zone_asig_in.md` on `claude/g1-pad-devices`: COMP / Poly2 free rectangles 70 x 54.75,
+70 x 35, 2 x 17.75 x 47.25 um, 7960 um2 gross around the
+resistor-and-diode block. **Over budget by a factor of about 1.2 to 1.5.** The shared unit cell's L 6 um tails
+cost 480 um2 here against L 4 um (v1), for 0.03 V more window at 3.0 V and 0.5 mV less offset sigma; if the
+layout needs the room, L 4 um is the first proposal for the shared cell (agree with g2-output-pad). Candidates to cut, in order of least
 harm: load capacitors to 10 x 10 um each (-225 um2; CM phase margin without external load drops below 63 degrees,
 with the 0.5 pF load it stays above 55); sinks L 6 -> 4 um (-190 um2, more offset); tails W 20 -> 16 um (-100 um2,
-offset sigma 6.9 -> 7.1 mV). The layout sessions decide; tell this session.
+offset sigma rises by a few tenths of a mV). The layout sessions decide; tell this session.
