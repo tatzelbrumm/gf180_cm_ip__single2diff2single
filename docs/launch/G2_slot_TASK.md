@@ -21,20 +21,25 @@ checks at schematic level.
 
 **Deliver** as macros in this repository, with a top-level sheet `macros/slot_16/`:
 
-1. **Bandgap current reference** in 6 V devices, about 5 uA nominal, no trim, built on the same poly resistor as
-   the pads' unit cells, so that its current follows that resistor (design principle in the common rules). Report
-   its spread over corners, resistor corners, temperature and supply 3.0 to 5.5 V; the spread is not limited.
-2. **Current distribution**: one input, outputs for the replica bias and the `iref` of each pad (5 uA sourced into
-   a diode in the pad), switchable off.
+1. **Oguey-Aebischer current reference, the primary bias generator,** in the pads' 6 V devices, about 5 uA
+   nominal, no trim, no resistor. Start from `macros/OgueyAebischerBias/` (its 6 V variant) and the IHP
+   `macros/oa_core_pd/`. Its current follows the transistors (design principle in the common rules). Report its
+   spread over corners, temperature and supply 3.0 to 5.5 V, its start-up, and its supply rejection; none of these
+   is limited by itself, the pads' behaviour with it is.
+1b. **Bandgap current reference, the fallback,** in 6 V devices, about 5 uA, no trim, built on the same poly
+   resistor as the pads' unit cells so that its current follows that resistor. Same report.
+2. **Current distribution with reference selection**: glue logic selects the Oguey-Aebischer reference (default)
+   or the bandgap; outputs for the replica bias and the `iref` of each pad (5 uA sourced into a diode in the pad),
+   switchable off. The reference that is not selected is powered down.
 3. **Replica bias**: `vcm` for both pads and the input pad's `vref`, made from replicas of pad devices (the shared
    unit cell and bias tree of the common rules). The replicas run from the same supply as the pads; say which slot
    supply that is and what happens when it differs from the ring.
 4. **Enable and mode control**: 3.3 V logic from `enable` and a few `dig_in` bits as in slot 7 (key, modes), the
    switches to the analog buses for monitoring and feeding, `dig_out` held low. `en_3v3` / `en_3v3_b` to the pads
    must be safe when the slot's supplies are off and the ring is up.
-5. **Only after 1 to 4 pass:** the Oguey-Aebischer reference in 6 V devices as a selectable second source. It
-   follows the transistors where the bandgap follows the resistor; it is the second half of the proof of concept,
-   so prepare the selection input for it in the distribution even if the reference itself comes later.
+5. **Order under time pressure:** Oguey-Aebischer reference, distribution with selection, replica bias and
+   control first; the bandgap next. If only one reference is ready in time, it is the Oguey-Aebischer one, and the
+   selection input stays in place.
 
 **Acceptance (schematic level):**
 
@@ -48,6 +53,9 @@ checks at schematic level.
    the pads' pin lists) until the pad sessions publish their netlists.
 4. When the session `g1-test-decks` publishes decks for the replica bias, the control and the round trip, run them
    and commit the summaries.
+
+**Device table:** push `docs/migration/g2-slot/DEVICES.md` as soon as sizes are plausible (common rules); the
+primitive layout sessions wait for it.
 
 **Interface file:** write `docs/migration/g2-slot/INTERFACE.md` first and push it within two hours: every net
 between slot and pads with direction, level and source, so the pad sessions can check their assumptions.

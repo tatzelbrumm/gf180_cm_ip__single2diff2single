@@ -313,3 +313,73 @@ Rule for all sessions that follows from this: where layout and schematic disagre
 decides, the schematic is back-annotated, and a specification limit that the layout-driven choice cannot meet is
 reported with the numbers and proposed for change, not silently missed.
 
+## 9. Revised stages, tools, reference priority and fallback (owner, 2026-12-01)
+
+The owner corrected sections 5 and 8. His statements, then what replaces what. Where this section and an earlier
+one disagree, this section holds.
+
+**Method (as in the IHP run):** "bottom-up layout driven design: After getting schematics and their simulations
+to work roughly, move on to layout, to a bottom-up two stage layout design process (agents for MATCHING primitives
+with good, maybe overdesigned, guard structures, an agent on top of this that combines primitives and simplifies
+them as applicably by stretto techniques borrowed from Baroque composition)". And: "I am convinced that time can be
+saved by going to layout primitives early."
+
+**Tools:** "if feasible in time, I would like to use KLayout as primary and Magic as secondary design tools."
+
+**References:** "aim for Oguey-Aebischer as primary bias generator, bandgap as fallback, switch glue logic to
+choose between them this time."
+
+**Fallback:** not the standard analog pads. "the slot ships with the non-analog pads selected in the
+hand-off-repository for slot 16 (move this choice back into your design environment), electrically, this would be
+bias test and characterization structures in the block, as suggested and rejected for IHP slot 7 early versions."
+
+### 9.1 Stages now
+
+| Stage | Sessions | Work | Leaves |
+| --- | --- | --- | --- |
+| **S Schematics, roughly working** | `g2-input-pad`, `g2-output-pad`, `g2-slot` | Each block works at the typical corner and at the supply extremes; a device table (`DEVICES.md`: every device with type, W, L, fingers, current, and the groups that must match) is pushed as soon as the sizes are plausible, and again whenever they change. Corners, mismatch and the tracking comparison continue while layout runs | device tables; netlists |
+| **F Foundations** | `g1-devices`, `g1-pad-devices`, `g1-test-decks`, `g1-klayout-flow` | As before, plus the KLayout flow: DRC, layout-versus-schematic and extraction with KLayout on plain 6 V devices, and the shared generator library the primitive sessions build on | data, pad subcircuits, decks, the flow |
+| **L1 Matching primitives** | `l1-pad-primitives`, `l1-mirror-primitives`, `l1-slot-primitives` | Specialists. Each primitive is a **parametric generator**, so it starts from provisional sizes at once and is regenerated when a device table changes. Matching first: common centroid or interdigitated, dummies, identical surroundings, guard structures that may be overdesigned | DRC-clean, schematic-matched primitives with their sizes |
+| **L2 Integration, stretto** | one per block: input pad, output pad, slot | Combines the primitives of a block and simplifies where neighbours allow it: guard rings, taps, wells and dummies that two primitives can share are merged, as voices overlap in a stretto **[I]** (my reading of the owner's term). Routing, block-level checks, extraction, the block's deck on the extracted netlist | block layouts |
+| **H Harness and hand-off** | 1 | Pad views, slot GDS with top cell `slot_16`, test build, hand-off to `tatzelbrumm/gf180_cm_slot16` (push only with the owner's consent) | delivery |
+
+S, F and L1 start together. L2 starts per block when its primitives exist. There is no blocking review between
+them; the coordinator publishes results as they come and the owner can stop or redirect at any time.
+
+### 9.2 Tools
+
+KLayout is the primary tool: layout generation by Python (as the PCells of `scripts/pcells/`), DRC with the PDK deck,
+layout-versus-schematic with the PDK's KLayout deck for cells of plain devices, extraction with `kpex`. Magic and
+netgen are secondary: cross-checks, and the places where KLayout is known not to work, which today are
+layout-versus-schematic of anything containing the pad library's silicide-blocked transistors or substrate diodes
+(`docs/PAD_STRUCTURES.md` section 14.2 **[V]**), and the harness's own flow. "If feasible in time" is decided by the
+session `g1-klayout-flow` within its first hours: if KLayout layout-versus-schematic does not pass a first
+primitive by then, the primitive sessions fall back to Magic and netgen for that check and keep KLayout for the rest.
+
+### 9.3 References
+
+The Oguey-Aebischer reference is the primary bias generator, the bandgap the fallback, selected by glue logic in
+the slot. Both in the pads' 6 V devices. The October Oguey-Aebischer port (3.3 V and 6 V variants) fails its supply
+rejection limit and its leg matching **[R5]**; under section 7.2 a limit on the reference alone no longer decides,
+so the port is re-judged by what the pads do with it, and reworked where that is not enough.
+
+### 9.4 Fallback, replacing fallback 2 of section 8
+
+If neither custom pad circuit is ready, the slot ships with the placeholder pads selected in
+`tatzelbrumm/gf180_cm_slot16` (`main` at `0033b25` **[V]**: `gf180_cm_io__asig_in`, a copy of the digital input pad
+`gf180mcu_ocd_io__in_c`, and `gf180_cm_io__asig_out`, a copy of the digital bidirectional pad
+`gf180mcu_ocd_io__bi_24t`), and the slot carries bias test and characterisation structures: the references, the
+bias trees and the replica bias on the analog buses, as the test platform that was proposed and rejected for the
+early IHP slot 7 versions **[R6]**. The pad files are now also in this repository:
+`layout/klayout/custom_pads/placeholders_from_gf180_cm_slot16/` (byte copies, checksums, README). One point must be
+closed before such a version ships: the placeholders' digital control inputs are not tied off.
+
+### 9.5 Timetable now
+
+| Day | Work |
+| --- | --- |
+| 1 December | S, F and L1 start together (ten sessions). First device tables, the KLayout flow decision, first DRC-clean primitives from provisional sizes |
+| 2 December | Sizes consolidate; primitives regenerated and matched against the schematics; L2 integration starts per block |
+| 3 December | Block layouts, checks, extraction; slot assembly |
+| 4 December | Harness views, test build, hand-off; or the fallback of 9.4 |
+

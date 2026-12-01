@@ -24,6 +24,10 @@ Pins: `DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b`.
   3.3 V logic; the pad runs on the ring. Power-down must hold with the ring up and the slot's supplies off.
 - Load capacitors and any compensation: MOS capacitors.
 
+**First milestone, within hours, not days:** the circuit works roughly at the typical corner and at 3.0 V and
+5.5 V, and `docs/migration/g2-input-pad/DEVICES.md` is pushed (common rules). Layout starts from that file. Everything
+below continues in parallel and feeds corrections back into the device table.
+
 **Acceptance (schematic level):**
 
 1. The three first criteria of the common rules, as a table.

@@ -40,10 +40,25 @@ anonymously, read only. The plan, the owner's decisions and the pad constraints 
 - **Voltage limit of the 6 V devices** (harness owner, `docs/GF180_PROCESS_OPTIONS.md`): the 5 V and 6 V transistors
   are one device, and at the shortest channel length it breaks down at 6 V. Do not use minimum length where a
   device can see the full supply.
+- **References:** the Oguey-Aebischer reference is the primary bias generator, the bandgap the fallback; glue
+  logic in the slot selects.
 - **Migrate, do not reinvent:** keep the IHP topology and block structure wherever the 6 V devices allow; re-derive
   sizes, do not copy them blindly. Starting point for the shared unit cell (IHP `unit_r2`): PMOS pair `pfet_06v0`
   W 20 um, L 1 um, 2 fingers, split tails, 150 kOhm of `ppolyf_u_1k` between the sources. If you must depart from
   it, say so at the top of your summary, because the other pad and the replica bias use the same cell.
+- **Method:** bottom-up, layout-driven, as in the IHP run. Schematics are brought to work roughly, then layout
+  starts; it does not wait for full verification. Layout has two stages: specialists build **matching
+  primitives** with good, possibly overdesigned, guard structures; an integration session per block combines them
+  and simplifies where neighbours can share a guard ring, a tap, a well or a dummy (the owner calls this stretto).
+  Primitives are parametric generators, so they start from provisional sizes and are regenerated when sizes change.
+- **Tools:** KLayout is primary (layout by Python, DRC, layout-versus-schematic and extraction for cells of plain
+  devices), Magic and netgen secondary (cross-checks; cells containing the pad library's silicide-blocked
+  transistors; the harness flow). The session `g1-klayout-flow` publishes the commands in
+  `docs/migration/g1-klayout-flow/FLOW.md`; until then use the PDK deck directly as in
+  `sudelbuecher/logs/pad_esd_exploration/tools/klayout_drc_pads.sh` and `klayout_lvs_pad.sh` on `sudel_buecher`.
+- **Device tables:** a schematic session pushes `docs/migration/<session>/DEVICES.md` as soon as its sizes are
+  plausible, and again on every change: every device with type, W, L, fingers, current, and which devices must
+  match which. The layout sessions build from these files.
 - **Layout decides:** this is layout-driven design. Where a choice that works in the layout differs from the
   schematic (which fingers are replicas, how devices are split, where a capacitor fits), the layout wins and the
   schematic is back-annotated. If a specification limit cannot be met with the layout-driven choice, report it

@@ -1,0 +1,30 @@
+# Task L2: block integration by stretto (one session per block)
+
+Session names and branches: `l2-input-pad` (`claude/l2-input-pad`), `l2-output-pad` (`claude/l2-output-pad`), `l2-slot`
+(`claude/l2-slot`). Your first message says which one you are. Read `docs/launch/COMMON_RULES.md` first.
+
+**Goal:** the layout of one block from the primitives of the L1 sessions, simplified where neighbours allow it,
+routed, checked, and matched to its schematic.
+
+**Inputs:** the block's schematic and device table (`macros/…`, `docs/migration/g2-*/DEVICES.md`), the primitive
+generators (`scripts/primitives/`, `docs/migration/l1-*/PRIMITIVES.md`), for the pads the gutted pad and its room map
+(`layout/klayout/custom_pads/`, `docs/migration/g1-pad-devices/`), the flow (`docs/migration/g1-klayout-flow/FLOW.md`).
+
+**Method:**
+
+1. Floorplan from the primitives' outlines; signal flow short, matched groups together, the pad's kept blocks and
+   stubs as fixed points.
+2. **Stretto:** where two primitives meet, let their boundary structures overlap instead of standing side by side:
+   one shared guard ring segment instead of two, one shared row of taps, merged wells of the same potential,
+   dummies that serve both neighbours. Do this only where the potentials agree and matching is not disturbed, and
+   list every merge with the area it saved.
+3. Routing on the allowed layers; supply taps to the rails at the positions of the room map.
+4. Where the layout forces a change (a size, a split, a replica choice), make it, and write it into
+   `docs/migration/<session>/BACKANNOTATION.md` for the schematic session.
+
+**Acceptance:** DRC with the PDK deck shows nothing beyond the die coverage rules; layout-versus-schematic matches
+(Magic and netgen for the pads, because of the pad library's devices); extraction done and the block's test deck
+run on the extracted netlist at the typical corner, results in the summary; for the pads, the contacts of the
+kept ESD blocks are on the same nets as in the gutted pad (the check of `scripts/pad_gut/gut_pad.py`).
+
+**If the block does not fit:** say so with the numbers as soon as you know, and propose what moves or shrinks.
