@@ -1,0 +1,33 @@
+* testbench of g1_pmos_pair_res: extracted
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.include /home/user/gf180_cm_ip__single2diff2single/macros/g1_pmos_pair_res/verification/sim/dut_pex.spice
+.option scale=1
+.temp 27
+VDD vdd 0 5.0
+VSUB sub 0 0
+I1 vdd s1 10u
+I2 vdd s2 10u
+VCM cm 0 2.5
+EP g1 cm vin 0 0.5
+EN g2 cm vin 0 -0.5
+VIN vin 0 0 AC 1
+VD1 d1 0 1.0
+VD2 d2 0 1.0
+X1 g1 g2 d1 d2 s1 s2 vdd sub g1_pmos_pair_res
+.control
+op
+let id1 = -i(VD1)
+let id2 = -i(VD2)
+print id1
+print id2
+print v(s1)
+print v(s2)
+ac dec 20 1k 10G
+let gmd = mag(i(VD2) - i(VD1))
+meas ac gm1k find gmd at=1k
+meas ac gm10meg find gmd at=10e6
+meas ac gm1g find gmd at=1e9
+.endc
+.end
