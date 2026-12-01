@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Output pad layout: the gutted pad gf180_cm_io__asig_out (variant cdm_right: resistor-and-diode block moved 19.6 um
+right, macros/gf180_cm_io/layout/variants/cdm_right/) with the pad part d2s_pad_c of gf180mcu_IOPadDiff2Single placed
+and routed in its free zone (session l2-output-pad, assumption A1: split at the fold nodes).
+
+    export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD
+    python3 scripts/l2_output_pad/cells.py          # the cells no l1 session drew
+    python3 scripts/l2_output_pad/build_pad.py [--place-only]
+
+Writes macros/gf180mcu_IOPadDiff2Single/layout/gds/gf180mcu_IOPadDiff2Single.gds (top cell gf180mcu_IOPadDiff2Single:
+the pad cell and the circuit, flat routing in the top cell) and a picture.
+
+Cells: l1 primitives from macros/{nmos_primitives,l1_pmos_primitives}/layout and this session's cells from
+macros/gf180mcu_IOPadDiff2Single/layout/cells. Each cell's own labels are read for its pin metal and then removed
+(only the top cell carries labels: the ports). Placement: lower-left corner of the cell's bounding box, rotation.
+"""
+import argparse
+import json
+import os
+import sys
+
+import klayout.db as db
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+R = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, HERE)
+import router as RT
+
+MAC = os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single")
+PAD_GDS = os.path.join(R, "macros", "gf180_cm_io", "layout", "variants", "cdm_right", "gf180_cm_io__asig_out.gds.gz")
+CELLS = {
+    "nab_d2s_pad": "macros/nmos_primitives/layout/gds/nab_d2s_pad.gds",
+    "pmos_d2s_loads": "macros/l1_pmos_primitives/layout/pmos_d2s_loads.gds",
+    "pmos_d2s_load_cascodes": "macros/l1_pmos_primitives/layout/pmos_d2s_load_cascodes.gds",
+}
+for c in ("d2s_pab_tubs", "d2s_psw", "d2s_nsw", "d2s_npde", "d2s_ncasc2", "d2s_cma", "d2s_cmb", "d2s_rsa", "d2s_rsb",
+          "d2s_dio"):
+    CELLS[c] = f"macros/gf180mcu_IOPadDiff2Single/layout/cells/{c}.gds"
+
+TOP = "gf180mcu_IOPadDiff2Single"
+DV, DS = "DVDD", "DVSS"
+# instance, cell, x, y (lower-left of the placed bounding box), rotation (deg), {cell net: top net} (None: internal)
+PLACE = [
+    ("Xnab", "nab_d2s_pad", 2.5, 213.0, 0,
+     dict(a="a", b="b", dabn="dabn", l1="l1", l2="l2", nda=None, ndl=None, vabn="vabn", vcn2="vcn2", vss=DS)),
+    ("Xtubs", "d2s_pab_tubs", 29.0, 213.0, 0,
+     dict(ABP_g="vabp", ABP_d="b", ABP_s="a", FPL_g="vabp", FPL_d="l1", FPL_s="l2", RP2_d="vabp", RP2_s="dabp")),
+    ("Xnsw", "d2s_nsw", 29.6, 226.0, 0, dict(b="b", en_b="en_b", vabn="vabn", en_hv="en_hv", vss=DS)),
+    ("Xpsw", "d2s_psw", 42.2, 226.0, 0, dict(a="a", vabp="vabp", en_b="en_b", en_hv="en_hv", vdd=DV)),
+    ("Xloads", "pmos_d2s_loads", 2.5, 238.6, 0, dict(l2="l2", pl="pl", pr="pr", vdd=DV)),
+    ("Xrsa", "d2s_rsa", 58.8, 213.0, 0, dict(pa="pa", pad="PAD", vss=DS)),
+    ("Xrsb", "d2s_rsb", 65.8, 213.0, 0, dict(pb="pb", pad="PAD", vss=DS)),
+    ("Xdio", "d2s_dio", 58.6, 223.6, 90, dict(pa="pa", pb="pb", vss=DS, vdd=DV)),
+    ("Xpde", "d2s_npde", 62.2, 227.4, 90, dict(en_hv="en_hv", pde=None, vss=DS)),
+    ("Xlcasc", "pmos_d2s_load_cascodes", 2.5, 265.2, 0,
+     dict(a="a", l2="l2", pl="pl", pr="pr", vbpc="vbpc", vdd=DV)),
+    ("Xcmb", "d2s_cmb", 2.5, 287.0, 0, dict(pb="pb", b="b", vss=DS)),
+    ("Xncasc", "d2s_ncasc2", 2.5, 316.2, 0, dict(x="x", y="y", vbnc="vbnc", l1="l1", b="b", vss=DS)),
+    ("Xcma", "d2s_cma", 40.0, 314.0, 0, dict(a="a", pa="pa", vss=DS)),
+]
+# pad stubs -> nets (pad cell labels on 36/10)
+STUBS = dict(ng0="b", ng1="b", ng4="b", ng5="b", ng6="b", ng7="b", nrep="dabn", prep="dabp", ana="vfb",
+             pg0="a", pg1="a", pg2="a", pg4="a", pg5="a", pg6="a", pg7="a")
+# core-side pins: Metal2 stubs y 348.4 .. 350 (harness convention), x centre
+PORTS = [("x", 40.0), ("y", 41.4), ("vbnc", 42.8), ("vbpc", 44.2), ("vabp", 45.6), ("vabn", 47.0), ("vcn2", 48.4),
+         ("en_hv", 49.8), ("vfb", 57.0)]
+# Metal3 rails (room map, both variants): (net, y0, y1)
+RAILS = [(DS, 198.0, 205.0), (DV, 206.0, 229.0), (DS, 230.0, 245.0), ("VSS", 246.0, 253.0), ("VDD", 254.0, 261.0),
+         (DV, 262.0, 285.0), (DS, 286.0, 293.0), (DV, 294.0, 301.0), (DS, 302.0, 309.0), ("VDD", 310.0, 317.0),
+         ("VSS", 318.0, 325.0), (DS, 326.0, 333.0), (DV, 334.0, 341.0), (DS, 342.0, 348.39)]
+ROUTE_ORDER = ["dabn", "dabp", "b", "a", "x", "y", "vbnc", "vabn", "vcn2", "l1", "l2", "pl", "pr", "pa", "pb", "PAD",
+               "en_b", "en_hv", "vabp", "vbpc", "vfb"]
+L = {"m1": (34, 0), "m2": (36, 0), "via1": (35, 0), "via2": (38, 0), "m1_lbl": (34, 10), "m2_lbl": (36, 10),
+     "m3": (42, 0)}
+
+
+def um(v):
+    return int(round(v / 0.001))
+
+
+class Build:
+    def __init__(self):
+        self.ly = db.Layout()
+        self.ly.dbu = 0.001
+        self.ly.read(PAD_GDS)
+        self.pad = self.ly.cell("gf180_cm_io__asig_out")
+        self.pad.name = "gf180_cm_io__asig_out_gutted"
+        self.top = self.ly.create_cell(TOP)
+        self.top.insert(db.CellInstArray(self.pad.cell_index(), db.Trans()))
+        self.li = {k: self.ly.layer(*v) for k, v in L.items()}
+        self.terms = {}            # net -> list of (layer, Region)
+        self.stub_terms()
+
+    def texts(self, cell, keep=False):
+        """(text, layer key, point) for every text on 34/10, 36/10 in cell (recursive); removes them unless keep."""
+        out = []
+        for key in ("m1_lbl", "m2_lbl"):
+            it = cell.begin_shapes_rec(self.li[key])
+            while not it.at_end():
+                s = it.shape()
+                if s.is_text():
+                    out.append((s.text.string, "m1" if key == "m1_lbl" else "m2", it.trans() * s.text.trans.disp))
+                it.next()
+            if not keep:
+                for c in [cell.cell_index()] + list(cell.called_cells()):
+                    self.ly.cell(c).shapes(self.li[key]).clear()
+        return out
+
+    def poly_at(self, cell, layer, pt, trans):
+        """The merged metal polygon of `cell` (flat) on layer containing point pt (cell coordinates), in top coords."""
+        reg = db.Region(cell.begin_shapes_rec(self.li[layer])).merged()
+        hit = reg.interacting(db.Region(db.Box(pt.x - 5, pt.y - 5, pt.x + 5, pt.y + 5)))
+        return hit.transformed(trans)
+
+    def add_term(self, net, layer, region):
+        if net is None or region.is_empty():
+            return
+        self.terms.setdefault(net, []).append((layer, region))
+
+    def stub_terms(self):
+        for name, lay, pt in self.texts(self.pad):
+            if name in STUBS:
+                self.add_term(STUBS[name], lay, self.poly_at(self.pad, lay, pt, db.Trans()))
+        # remove the stub labels from the pad cell (they would become ports); keep PAD and the rails
+        keep = []
+        for key in ("m1_lbl", "m2_lbl"):
+            sh = self.pad.shapes(self.li[key])
+            for s in list(sh.each()):
+                if s.is_text() and s.text.string in STUBS:
+                    sh.erase(s)
+        # PAD: the moved strap / riser (Metal2) is the terminal of net PAD
+        m2 = db.Region(self.pad.begin_shapes_rec(self.li["m2"])).merged()
+        riser = m2.interacting(db.Region(db.Box(um(56.6), um(230), um(57.6), um(231))))
+        self.add_term("PAD", "m2", riser)
+
+    def place(self):
+        for inst, cname, x, y, rot, netmap in PLACE:
+            src = db.Layout()
+            src.read(os.path.join(R, CELLS[cname]))
+            sc = src.top_cells()[0]
+            # copy the cell into our layout
+            c = self.ly.create_cell(inst + "_" + cname)
+            c.copy_tree(sc)
+            ct = db.DCplxTrans(1.0, rot, False, 0, 0)
+            bb = c.dbbox().transformed(ct)
+            t = db.DCplxTrans(1.0, rot, False, x - bb.left, y - bb.bottom)
+            itrans = db.ICplxTrans(t, self.ly.dbu)
+            for name, lay, pt in self.texts(c):
+                if name not in netmap:
+                    print(f"  {inst}: label {name} not mapped")
+                    continue
+                self.add_term(netmap[name], lay, self.poly_at(c, lay, pt, itrans))
+            self.top.insert(db.DCellInstArray(c.cell_index(), t))
+            print(f"{inst:8s} {cname:24s} at ({x:.2f}, {y:.2f}) rot {rot}: "
+                  f"{bb.width():.2f} x {bb.height():.2f} -> x {x + bb.width():.2f}, y {y + bb.height():.2f}")
+
+    def prewire(self):
+        """Hand-drawn: the a bus on Metal1 just above the PMOS gate stubs (pg0..pg2, pg4..pg7; pg3 is the replica
+        leg prep), under the PAD jog (Metal2). Each stub's Metal1 strap is extended up into the bus."""
+        straps = [(11.54, 19.28), (20.4, 21.21), (24.64, 28.08), (38.07, 45.79), (46.915, 50.37), (53.81, 54.62),
+                  (55.745, 63.485)]
+        m1 = self.top.shapes(self.li["m1"])
+        bus = db.Box(um(11.54), um(209.65), um(63.485), um(210.15))
+        m1.insert(bus)
+        for x1, x2 in straps:
+            m1.insert(db.Box(um(x1), um(209.2), um(x2), um(209.7)))
+        self.terms["a"] = [t for t in self.terms["a"] if not (t[0] == "m2" and t[1].bbox().top < um(209.7))]
+        self.add_term("a", "m1", db.Region(bus))
+
+    def ports(self):
+        for net, x in PORTS:
+            b = db.Box(um(x - 0.25), um(348.4), um(x + 0.25), um(350.0))
+            self.top.shapes(self.li["m2"]).insert(b)
+            self.top.shapes(self.li["m2_lbl"]).insert(db.Text(net, db.Trans(um(x), um(349.6))))
+            self.add_term(net, "m2", db.Region(b))
+
+    def obstacles(self):
+        return {lay: db.Region(self.top.begin_shapes_rec(self.li[lay])).merged() for lay in ("m1", "m2")}
+
+    def route(self, nets=None):
+        g = RT.Grid(0.7, 209.7, 74.3, 350.0)
+        failed = self.supplies_direct()
+        rt = RT.Router(g, self.obstacles())
+        self.rt = rt
+        self.supplies_routed(rt, failed)
+        ok = []
+        for net in nets or ROUTE_ORDER:
+            t = self.terms.get(net, [])
+            if len(t) < 2:
+                print(f"route {net}: {len(t)} terminal(s), skipped")
+                continue
+            p = rt.route(net, [(lay, reg) for lay, reg in t])
+            print(f"route {net}: {'ok' if p else 'FAILED'} ({len(t)} terminals)")
+            ok.append((net, p is not None))
+        for lay in ("m1", "m2", "via1"):
+            self.top.shapes(self.li[lay]).insert(rt.wires[lay])
+        return ok
+
+    def supply_rings(self, net):
+        """The Metal1 terminals of a supply net, one merged polygon each (rings; Metal2 buses of the same net inside
+        NMOS cells are tied to their ring by the cell itself)."""
+        seen, out = [], []
+        for lay, reg in self.terms.get(net, []):
+            if lay != "m1":
+                continue
+            for poly in reg.each_merged():
+                key = str(poly.bbox())
+                if key not in seen:
+                    seen.append(key); out.append(db.Region(poly))
+        return out
+
+    def supplies_direct(self):
+        """Each ring to its rail by a Via1 + Via2 stack on the ring where the rail of its net lies above."""
+        failed, n_ok = [], 0
+        for net in (DV, DS):
+            bands = [(y0, y1) for n, y0, y1 in RAILS if n == net]
+            for pr in self.supply_rings(net):
+                done = False
+                for y0, y1 in bands:
+                    win = pr & db.Region(db.Box(um(0.7), um(y0 + 0.6), um(74.3), um(y1 - 0.6)))
+                    for bx in [p.bbox() for p in win.each()]:
+                        done = self.via_stack(None, net, "m1", bx)
+                        if done:
+                            break
+                    if done:
+                        break
+                n_ok += done
+                if not done:
+                    failed.append((net, pr))
+        print(f"supplies: {n_ok} rings tapped in place, {len(failed)} to route")
+        return failed
+
+    def supplies_routed(self, rt, failed):
+        for net, pr in failed:
+            bands = [(y0, y1) for n, y0, y1 in RAILS if n == net]
+            virt = [("m2", db.Region(db.Box(um(0.7), um(y0 + 0.6), um(74.3), um(y1 - 0.6)))) for y0, y1 in bands]
+            paths = rt.route(net, [("m1", pr)], virtual=virt)
+            if not paths:
+                print(f"  supply {net}: ring at {pr.bbox().to_dtype(0.001)} FAILED")
+                continue
+            tg = set().union(*rt.last_virtual)
+            end = paths[-1][-1] if paths[-1][-1] in tg else paths[-1][0]
+            x, y = rt.g.xy(end[1], end[2])
+            self.top.shapes(self.li["via2"]).insert(db.Box(um(x - 0.13), um(y - 0.13), um(x + 0.13), um(y + 0.13)))
+            pad = db.Box(um(x - 0.19), um(y - 0.19), um(x + 0.19), um(y + 0.19))
+            rt.wires["m2"].insert(pad)
+            print(f"  supply {net}: ring at {pr.bbox().to_dtype(0.001)} routed to the rail at ({x}, {y})")
+
+    def via_stack(self, rt, net, lay, bx):
+        """Try Via1 (if the terminal is Metal1) + Via2 inside bx where Metal2 is free (0.3 um margin)."""
+        m2 = db.Region(self.top.begin_shapes_rec(self.li["m2"])).merged()
+        for _n, _t in self.terms.items():          # keep clear of every signal pin, too
+            for _l, _r in _t:
+                if _l == "m2" and _n not in (DV, DS):
+                    m2 += _r
+        x0, y0, x1, y1 = bx.left, bx.bottom, bx.right, bx.top
+        step = um(0.5)
+        for yy in range(y0 + um(0.25), y1 - um(0.25), step):
+            for xx in range(x0 + um(0.25), x1 - um(0.25), step):
+                pad = db.Box(xx - um(0.19), yy - um(0.19), xx + um(0.19), yy + um(0.19))
+                if lay == "m1":
+                    if not (m2 & db.Region(pad.enlarged(um(0.29), um(0.29)))).is_empty():
+                        continue
+                    self.top.shapes(self.li["via1"]).insert(db.Box(xx - um(0.13), yy - um(0.13), xx + um(0.13), yy + um(0.13)))
+                    self.top.shapes(self.li["m2"]).insert(pad)
+                    self.top.shapes(self.li["m1"]).insert(pad)
+                self.top.shapes(self.li["via2"]).insert(db.Box(xx - um(0.13), yy - um(0.13), xx + um(0.13), yy + um(0.13)))
+                self.top.shapes(self.li["m2"]).insert(pad)
+                return True
+        return False
+
+    def write(self, path):
+        self.top.flatten(-1, False) if False else None
+        self.ly.write(path)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--place-only", action="store_true")
+    ap.add_argument("--out", default=os.path.join(MAC, "layout", "gds", TOP + ".gds"))
+    a = ap.parse_args()
+    b = Build()
+    b.place()
+    b.prewire()
+    b.ports()
+    if not a.place_only:
+        b.route()
+        for line in b.rt.log:
+            print("  ", line)
+    os.makedirs(os.path.dirname(a.out), exist_ok=True)
+    b.write(a.out)
+    print("wrote", a.out)
+    json.dump({n: [(l, str(r.bbox().to_dtype(0.001))) for l, r in t] for n, t in b.terms.items()},
+              open(a.out.replace(".gds", ".terms.json"), "w"), indent=1)
+
+
+if __name__ == "__main__":
+    main()

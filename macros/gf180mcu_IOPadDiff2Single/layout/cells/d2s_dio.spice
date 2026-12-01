@@ -1,0 +1,6 @@
+.subckt d2s_dio pa pb vdd vss
+D0 vss pa diode_nd2ps_06v0 area=2e-12 pj=6e-6
+D1 pa vdd diode_pd2nw_06v0 area=2e-12 pj=6e-6
+D2 vss pb diode_nd2ps_06v0 area=2e-12 pj=6e-6
+D3 pb vdd diode_pd2nw_06v0 area=2e-12 pj=6e-6
+.ends d2s_dio

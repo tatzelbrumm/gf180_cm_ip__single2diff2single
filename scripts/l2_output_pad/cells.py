@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Cells of the output pad that no l1 session drew, made with the l1 generators (not modified, only called):
+    d2s_pab_tubs  ABP, FPL, RP2: pfet_06v0 in n-wells of their own on their sources (pmos_slot.tub_row)
+    d2s_psw       SA, SABP, IEP: PMOS switches in one n-well on DVDD (pmos_slot.switch_row)
+    d2s_nsw       SB, SABN, IEN: NMOS switches (nmos/mos_array)
+    d2s_npde      PDE1, PDE2: the weak pull-down on en_hv, 0.5 / 50 um each (nmos/mos_array)
+    d2s_cma, d2s_cmb  Miller capacitors cap_nmos_06v0_b 20 x 20 um, one each (passives/moscap)
+    d2s_rsa, d2s_rsb  the 2 kOhm resistors of the two 2 kOhm stages, ppolyf_u_1k_6p0 2 x 4 um (passives/rpair)
+Output: macros/gf180mcu_IOPadDiff2Single/layout/cells/<cell>.gds, .json (outline, pins), .spice (reference).
+    export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD
+    python3 scripts/l2_output_pad/cells.py
+"""
+import json, os, sys
+R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+P = os.path.join(R, "scripts", "primitives")
+sys.path.insert(0, P); sys.path.insert(0, os.path.join(P, "nmos"))
+OUT = os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "layout", "cells")
+import pmos_slot
+from pmos_arrays import write_netlists
+from mos_array import ArraySpec, Segment, MosArray
+from passives import moscap, rpair
+
+
+def pmos(kind, fn, args, name):
+    ly, top, info, ports = fn(args, cell_name=name) if kind != "switch" else fn(args, bulk="vdd", cell_name=name)
+    base = os.path.join(OUT, name)
+    ly.write(base + ".gds"); write_netlists(info, ports, base)
+    json.dump(info, open(base + ".json", "w"), indent=1)
+    print(f"{name}: {info['size'][0]} x {info['size'][1]} um")
+
+
+def nmos(spec):
+    arr = MosArray(spec)
+    base = os.path.join(OUT, spec.name)
+    arr.ly.write(base + ".gds")
+    open(base + ".spice", "w").write(f"* {spec.name}: reference netlist (M cards)\n" + arr.spice("M"))
+    json.dump(arr.info, open(base + ".json", "w"), indent=1, default=str)
+    print(f"{spec.name}: {arr.info['width']:.2f} x {arr.info['height']:.2f} um")
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    pmos("tub", pmos_slot.tub_row, [("ABP", 8.0, 1.0, 2, False), ("FPL", 8.0, 1.0, 2, False),
+                                     ("RP2", 6.5, 1.0, 1, True)], "d2s_pab_tubs")
+    pmos("switch", pmos_slot.switch_row, [("SA", 2.0, 0.7, "vdd", "a", "en_hv"),
+                                          ("SABP", 1.0, 0.7, "vdd", "vabp", "en_hv"),
+                                          ("IEP", 2.0, 0.7, "vdd", "en_b", "en_hv")], "d2s_psw")
+    nmos(ArraySpec(name="d2s_nsw", rows=[[Segment(["b", "vss"], ["en_b"], w=2.0, l=0.7),
+                                          Segment(["vss", "vabn"], ["en_b"], w=1.0, l=0.7),
+                                          Segment(["vss", "en_b"], ["en_hv"], w=1.0, l=0.7)]],
+                   w=1.0, l=0.7, polarity="n", ring_net="vss"))
+    # PDE1 / PDE2: L 30 um instead of 50 (layout decision, BACKANNOTATION.md): the cell must fit 37 um
+    nmos(ArraySpec(name="d2s_npde", rows=[[Segment(["en_hv", "pde"], ["en_hv"], w=0.5, l=30.0)],
+                                          [Segment(["vss", "pde"], ["en_hv"], w=0.5, l=30.0)]],
+                   w=0.5, l=30.0, polarity="n", ring_net="vss"))
+    # fold cascodes CX / CY in two rows (point-symmetric), 2 legs of 2 x 7.5 / 3 um each (ncasc_d2s_pad in one row
+    # is 42.9 um wide: too wide for the strip beside the moved resistor block)
+    from nmos_arrays import finger_row
+    devs = dict(CX=dict(s="x", d="l1", g="vbnc"), CY=dict(s="y", d="b", g="vbnc"))
+    nmos(ArraySpec(name="d2s_ncasc2", rows=[finger_row(["CX", "CX", "CY", "CY"], devs, dummy_gate="vbnc", dummy_strip="vss"),
+                                            finger_row(["CY", "CY", "CX", "CX"], devs, dummy_gate="vbnc", dummy_strip="vss")],
+                   w=7.5, l=3.0, polarity="n", ring_net="vss"))
+    for name, caps in (("d2s_cma", [("a", "pa")]), ("d2s_cmb", [("pb", "b")])):
+        # 22 x 18.2 um (400 um2 as 20 x 20): 24.6 um wide, fits beside the moved resistor block
+        m = moscap.generate("nb", 22.0, 18.2, caps, OUT + "/_p", name)
+        os.replace(m["gds"], os.path.join(OUT, name + ".gds"))
+        os.replace(OUT + f"/_p/layout/gds/{name}.json", os.path.join(OUT, name + ".json"))
+        os.replace(OUT + f"/_p/netlist/source/{name}.spice", os.path.join(OUT, name + ".spice"))
+        print(f"{name}: {m['size_um']}")
+    for name, res in (("d2s_rsa", [("pa", "pad")]), ("d2s_rsb", [("pb", "pad")])):
+        m = rpair.generate(2.0, 4.0, res, OUT + "/_p", name, n_dummy=0)
+        os.replace(m["gds"], os.path.join(OUT, name + ".gds"))
+        os.replace(OUT + f"/_p/layout/gds/{name}.json", os.path.join(OUT, name + ".json"))
+        os.replace(OUT + f"/_p/netlist/source/{name}.spice", os.path.join(OUT, name + ".spice"))
+        print(f"{name}: {m['size_um']}")
+
+
+def diodes():
+    """d2s_dio: the four diodes of the two 2 kOhm stages (PDK PCells diode_nd2ps / diode_pd2nw, 5/6V, 1 x 2 um:
+    area 2 um2, perimeter 6 um, as d2s_sp2k), with labels: pa / pb on the diode COMP, vss / vdd on the taps."""
+    sys.path.insert(0, P)
+    from gf180prim import pdk_pcells, geom
+    b = geom.Builder("d2s_dio")
+    x = 0.0
+    for core in ("pa", "pb"):
+        pdk_pcells.place(b, "diode_nd2ps", {"volt": "5/6V", "w": 1.0, "l": 2.0, "pcmpgr": 0}, x, 0.0)
+        b.label("m1_label", x + 1.34, 1.0, core); b.label("m1_label", x + 0.18, 1.0, "vss")
+        x += 4.0
+        pdk_pcells.place(b, "diode_pd2nw", {"volt": "5/6V", "w": 1.0, "l": 2.0, "pcmpgr": 0}, x, 0.0)
+        b.label("m1_label", x + 1.34, 1.0, core); b.label("m1_label", x + 0.18, 1.0, "vdd")
+        x += 5.0
+    # flatten the PCell variants into the cell (one GDS cell, no library proxies)
+    b.cell.flatten(True)
+    b.write(os.path.join(OUT, "d2s_dio.gds"))
+    open(os.path.join(OUT, "d2s_dio.spice"), "w").write(
+        ".subckt d2s_dio pa pb vdd vss\nD0 vss pa diode_nd2ps_06v0 area=2e-12 pj=6e-6\nD1 pa vdd diode_pd2nw_06v0 area=2e-12 pj=6e-6\n"
+        "D2 vss pb diode_nd2ps_06v0 area=2e-12 pj=6e-6\nD3 pb vdd diode_pd2nw_06v0 area=2e-12 pj=6e-6\n.ends d2s_dio\n")
+    print("d2s_dio:", b.cell.dbbox())
+
+
+if __name__ == "__main__":
+    main()
+    diodes()
