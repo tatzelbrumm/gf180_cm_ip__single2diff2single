@@ -11,6 +11,7 @@ layout/<cell>.json (outline, pins), verification/drc/, verification/lvs/, render
 verification/RESULTS.md (the table cited in docs/migration/l1-pmos-arrays/).
 """
 import datetime
+import functools
 import json
 import os
 import shutil
@@ -36,6 +37,21 @@ PRIMITIVES = {
     "pmos_oa_mirror": (pmos_slot.oa_mirror, dict(rows=3, cell_name="pmos_oa_mirror"), ("c2", "c8")),
     # slot: the cascodes of that mirror, gate vpc (P0C diode), one row
     "pmos_oa_cascodes": (pmos_slot.oa_cascodes, dict(cell_name="pmos_oa_cascodes"), ("d0", "vnc")),
+    # input pad (g2-input-pad DEVICES.md v1): loads LP, LN and the CMFB diode D, W 24 L 4 as 4 fingers of 6 um,
+    # gate vcmfb, 2 x 3 slots, D in the middle pair, LP / LN on the diagonals
+    "pmos_s2d_loads": (functools.partial(pmos_slot.mirror_array, [("D", "dd", 4), ("LP", "lp", 4), ("LN", "ln", 4)]),
+                       dict(rows=2, w=6.0, l=4.0, gate="vcmfb", cell_name="pmos_s2d_loads"), ("lp", "vcmfb")),
+    # input pad: cascodes LPC, DC, LNC, W 10 L 2, gate vbpc (DC drain = vcmfb, the loads' gate)
+    "pmos_s2d_load_cascodes": (functools.partial(pmos_slot.device_row, [
+        ("LPC", 10.0, 1, "lp", "voutp"), ("DC", 10.0, 1, "dd", "vcmfb"), ("LNC", 10.0, 1, "ln", "voutn")]),
+        dict(gate="vbpc", l=2.0, cell_name="pmos_s2d_load_cascodes"), ("voutp", "vbpc")),
+    # output pad (g2-output-pad DEVICES.md): loads PL, PR, W 24 L 4 as 4 fingers of 6 um, gate l2, cross-coupled quad
+    "pmos_d2s_loads": (functools.partial(pmos_slot.mirror_array, [("PL", "pl", 4), ("PR", "pr", 4)]),
+                       dict(rows=2, w=6.0, l=4.0, gate="l2", cell_name="pmos_d2s_loads"), ("pl", "l2")),
+    # output pad: cascodes PCL (drain l2, low-voltage cascode diode of the loads), PCR (drain a), W 30 L 3, 2 x 15 um
+    "pmos_d2s_load_cascodes": (functools.partial(pmos_slot.device_row, [
+        ("PCL", 15.0, 2, "pl", "l2"), ("PCR", 15.0, 2, "pr", "a")]),
+        dict(gate="vbpc", l=3.0, cell_name="pmos_d2s_load_cascodes"), ("l2", "a")),
 }
 
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"

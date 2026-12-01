@@ -1,0 +1,6 @@
+* pmos_s2d_load_cascodes: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt pmos_s2d_load_cascodes voutp lp vcmfb dd voutn ln vbpc vdd
+XLPC voutp vbpc lp vdd pfet_06v0 W=10u L=2u nf=1
+XDC vcmfb vbpc dd vdd pfet_06v0 W=10u L=2u nf=1
+XLNC voutn vbpc ln vdd pfet_06v0 W=10u L=2u nf=1
+.ends

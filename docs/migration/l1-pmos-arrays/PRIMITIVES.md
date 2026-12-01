@@ -197,3 +197,25 @@ at its right end); the integration routes between the two.
 
 **Checks** (`pmos_build.py pmos_oa_cascodes`): KLayout DRC 0 violations; KLayout LVS match (6 devices); negative
 test `d0` / `vnc` swapped fails. No dummies (the table asks for equal current density, not for matched cascodes).
+
+## 4. Pad loads and their cascodes (same generators as sections 2 and 3)
+
+| Cell | Devices (from the pad tables) | Layout | Outline x1, y1, x2, y2 | Size um |
+| --- | --- | --- | --- | --- |
+| `pmos_s2d_loads` | input pad LP, LN (loads), D (CMFB diode, a replica of a load): `pfet_06v0` W 24 L 4, gate `vcmfb`, source = bulk `vdd`, drains `lp`, `ln`, `dd` | `mirror_array`, 4 fingers of 6 um each, 2 rows x 3 slots: `LN D LP` over `LP D LN` (D in the middle pair, LP / LN on the diagonals, common centroid), end dummies | -2.70, -1.42, 40.62, 22.44 | 43.32 x 23.86 |
+| `pmos_s2d_load_cascodes` | LPC, DC, LNC: W 10 L 2, 1 finger, gate `vbpc`; sources `lp`, `dd`, `ln`; drains `voutp`, `vcmfb`, `voutn` | `device_row` | -1.82, -2.56, 12.86, 13.24 | 14.68 x 15.80 |
+| `pmos_d2s_loads` | output pad PL, PR: W 24 L 4, gate `l2`, drains `pl`, `pr` | `mirror_array`, 4 fingers of 6 um, 2 x 2 slots, cross-coupled (`PR PL` over `PL PR`) | -2.70, -1.42, 30.88, 21.20 | 33.58 x 22.62 |
+| `pmos_d2s_load_cascodes` | PCL (drain `l2`), PCR (drain `a`): W 30 L 3, 2 fingers of 15 um, gate `vbpc`, sources `pl`, `pr` | `device_row` | -1.82, -2.56, 17.82, 18.24 | 19.64 x 20.80 |
+
+Pins (all Metal2 on the top / bottom edge, `vdd` on the ring; exact coordinates in `layout/<cell>.json`): mirrors
+have the gate net at the top left (x -1.00) and the drain nets at the top right; device rows have the gate net and
+the drains on the top edge, the sources on the bottom edge, each over its own device.
+
+Differences from the tables (layout decides): the input pad's loads are drawn as 4 fingers of 6 um (table: 2 of
+12 um), so that both pads use the same load fingers; same W and L.
+
+Checks (`pmos_build.py`, results in `verification/RESULTS.md`): all four DRC 0 violations and LVS match. Negative
+tests: `lp` / `vcmfb`, `voutp` / `vbpc`, `pl` / `l2`, `l2` / `a` swapped, each fails. (A swap of `lp` and `dd`
+still matches, correctly: LP and D are the same device on the same gate.)
+
+![pmos_s2d_loads](../../../macros/l1_pmos_primitives/render/img/pmos_s2d_loads.png)
