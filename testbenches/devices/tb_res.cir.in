@@ -1,0 +1,13 @@
+* g1-devices item 5: ppolyf_u_1k, resistance from a DC operating point at a given terminal voltage
+* the placeholders between at-signs are filled in by run_res.py
+@HEADER@
+v1 a 0 @V@
+x1 a 0 0 @MODEL@ r_length=@L@u r_width=@W@u
+.control
+set filetype=ascii
+op
+print -i(v1)
+let r = @V@ / -i(v1)
+echo $&r > @OUT@
+.endc
+.end
