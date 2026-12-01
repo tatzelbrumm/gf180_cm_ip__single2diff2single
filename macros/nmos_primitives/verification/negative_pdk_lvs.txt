@@ -1,0 +1,6 @@
+Negative test of the PDK KLayout LVS deck (gf180mcu.lvs, combine=true, check_ports=true) on oa_npair_slot,
+2026-12-01. Layouts mutated by scripts/primitives/nmos/ports/test_lvs_port.py (mutate_layout), checked with
+gf180prim.checks.lvs against netlist/schematic/oa_npair_slot_klayout.cdl. Expected: no match.
+short   (Metal2 bridge between the two lowest buses)       : NO MATCH
+gatecut (one finger of row 0 cut off its gate head)        : NO MATCH
+novia   (Via1 of one drain strip removed)                  : NO MATCH
