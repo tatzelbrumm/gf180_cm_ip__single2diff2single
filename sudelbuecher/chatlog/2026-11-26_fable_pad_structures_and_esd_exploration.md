@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 14:35; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 14:50; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -9164,7 +9164,7 @@ EOF
 
 </details>
 
-*[File the replica PCell with its checks and README, update the task files and the plan, add the journal entry, update the chat log, push both branches (in the cloud container).]*
+*[File the replica PCell with its checks and README, update the task files and the plan, add the journal entry, update the chat log, push both branches (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -9282,6 +9282,365 @@ open(p,'w').write(s.replace(a,e+a))
 EOF
 python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1
 cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 32, chat log brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7
+```
+
+</details>
+
+Both are done: the replica legs exist as a PCell, and the cloud-configuration update has a ready task file. I take "claude-code-config" to mean `tatzelbrumm/claude-cloud-config`.
+
+## Replica legs
+
+The PCell `esd_outdrv` is in `scripts/pcells/` on the branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single` (README section "Replica legs").
+
+- **What a replica is:** a whole leg, two fingers around one shared drain. Its via array to the pad's Metal2 is left out, so its drain is off the pad. By default the drain is joined on Metal1 to the leg's own two gates, which makes it a diode-connected replica whose terminal leaves the block through the existing gate wiring.
+- **What stays:** everything else of the leg (finger geometry, silicide block, contacts, guard ring), so it matches its neighbours as drawn.
+- **Parameters:** which NMOS legs (of 4) and which PMOS legs (of 6) are replicas, and diode connection on or off.
+- **Numbers for the output pad:** with one replica leg of each kind, the output stage is 222 µm NMOS and 600 µm PMOS, and the replicas are 74 µm and 120 µm (ratios 3 : 1 and 5 : 1). A single finger cannot be a replica, because the two fingers of a leg share the drain.
+- **Checks:** connectivity by extraction is as intended for five replica variants, the cell without replicas is identical to the PDK cell, and KLayout DRC is clean.
+- **Not done yet:** placing a variant into the gutted output pad. The pad's base wiring ties the 12 PMOS gates into 8 groups, so which PMOS legs have gate stubs of their own there is still to be determined. That is in the task file of the pads session.
+- **One side effect:** the replica's drain plate lies under the pad's Metal2, so the replica node sees the pad through that capacitance.
+
+Your "layout decides" principle is now a rule for all sessions: the schematic is back-annotated from the layout, and a limit the layout-driven choice cannot meet is reported with numbers and a proposed new limit.
+
+## How to start the cloud-configuration update
+
+I may not push to that repository, so it runs as a separate session that you start:
+
+1. At claude.ai/code, start a new session with the repository `tatzelbrumm/claude-cloud-config` (only that one) and your gf180mcuD environment, so the session can test the regenerated setup script where the tools are.
+2. Give it this as the first message:
+   > Your task is in the file `docs/launch/CLOUD_CONFIG_UPDATE_TASK.md` on the branch `pad_esd_exploration` of https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single. Clone that repository anonymously, read the file completely, and follow it.
+3. The session works on a branch `claude/proposals-2026-12` and leaves a summary; you review and merge.
+4. Only if its summary says the generated `setup-gf180mcuD.sh` changed: paste the new script into the environment's Setup script field (the caret after the session title, then Edit cloud environment, then Setup script, then Save changes, as that repository's README describes). The variable `USER=root` goes into the environment variables in the same dialog.
+
+The task file orders the nine proposals by risk: the writing rule and README corrections first, the reference pages next, anything touching the setup script last, with tool versions and PDK commits left untouched.
+
+**My advice with the deadline in view:** let that session run, but do not paste a changed setup script into the environment the design sessions use before 4 December. A failing setup script stops sessions from starting, and none of the proposals is needed by the six design sessions; their rules come from `docs/launch/COMMON_RULES.md` in the design repository.
+
+If you would rather have me start that session for you, say so.
+
+Journal and chat log are current. The six design sessions are still waiting for your go and the effort level.
+
+## Turn 31 — 2026-12-01 14:47
+
+**User:**
+
+Stages: For IHP, I did bottom-up layout driven design: After getting schematics and their simulations to work roughly, move on to layout, to a bottom-up two stage layout design process (agents for MATCHING primitives with good, maybe overdesigned, guard structures, an agent on top of this that combines primitives and simplifies them as applicably by stretto techniques borrowed from Baroque composition)
+
+G1 Foundations: if feasible in time, I would like to use KLayout as primary and Magic as secondary design tools.
+G2c slot: aim for Oguey-Aebischer as primary bias generator, bandgap as fallback, switch glue logic to choose between them this time. Kicking Oguey-Aebischer off was an emergency decision due to gatekeeper vogons enforcing schedules.
+
+Timetable: Go to bottom-up layout as soon as possible.
+As soon as transistor sizes are consolidated in schematics, have specialist agents lay out the primitives optimized for matching and area-saving dummies, with guard structures.
+These will be integrated and simplified by a higher level layout agent.
+
+Fallback:
+Neither pad's circuit is ready: the slot ships with the standard analog pads gf180mcu_ocd_io__asig_5p0, which is what main of the harness fork has today, and the circuits that exist go into the slot.
+No, the slot ships with the non-analog pads selected in the hand-off-repository for slot 16 (move this choice back into your design environment), electrically, this would be bias test and characterization structures in the block, as suggested and rejected for IHP slot 7 early versions.
+
+**Assistant:**
+
+*[Update the chat log; read what the delivery repository for slot 16 contains and which pads the harness fork selects for slot 16 (in the cloud container; 71 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; ( cd $N && git fetch -q origin sudel_buecher && git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1 )
+cd /home/user/tatzelbrumm; [ -d gf180_cm_slot16 ] || git clone -q https://github.com/tatzelbrumm/gf180_cm_slot16 gf180_cm_slot16; cd gf180_cm_slot16; git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'; git branch -r | tr '\n' ' '; echo; git log -3 --format='%h %ad %an %s' --date=short origin/main | cut -c1-120; git ls-tree -r --name-only origin/main | head -40; echo "== README"; git show origin/main:README.md 2>/dev/null | head -45 | cut -c1-260
+echo "== slot 16 pad lines in the harness fork"; cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza; git fetch -q origin main custom_padframe 2>/dev/null; for b in main custom_padframe; do echo "-- $b $(git log -1 --format='%h %ad' --date=short origin/$b)"; git show origin/$b:config.txt | grep -n '^s16_' | cut -c1-110; done
+```
+
+</details>
+
+**User (sent at 14:47 while the assistant was working):**
+
+I am convinced that time can be saved by going to layout primitives early.
+
+*[Copy the hand-off repository's pad choice into the design repository; rewrite the plan's stages, tools, reference priority and fallback; add task files for the KLayout flow, the primitive sessions and the integration sessions; commit and push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; A=/home/user/gf180_cm_ip__single2diff2single; H=/home/user/tatzelbrumm/gf180_cm_slot16; cd $A
+# the hand-off repository's pad choice, copied into the design repository with provenance
+P=layout/klayout/custom_pads/placeholders_from_gf180_cm_slot16; mkdir -p $P
+for f in pads/pads.txt pads/gf180_cm_io__asig_in/gf180_cm_io__asig_in.gds.gz pads/gf180_cm_io__asig_in/gf180_cm_io__asig_in.lef pads/gf180_cm_io__asig_in/gf180_cm_io__asig_in.spice pads/gf180_cm_io__asig_out/gf180_cm_io__asig_out.gds.gz pads/gf180_cm_io__asig_out/gf180_cm_io__asig_out.lef pads/gf180_cm_io__asig_out/gf180_cm_io__asig_out.spice; do git -C $H show origin/main:$f > $P/$(basename $f); done
+( cd $P && sha256sum * > SHA256SUMS && cat > README.md <<'EOF'
+# Placeholder pads of slot 16, as selected in the hand-off repository
+
+Byte copies of `pads/` of `tatzelbrumm/gf180_cm_slot16`, `main` at `0033b25` (2026-11-30), brought into the design
+repository on 2026-12-01 at the owner's request ("move this choice back into your design environment").
+Checksums: `SHA256SUMS`. Provenance of the files themselves: that repository's `README.md`.
+
+| Pad position | Cell | What it is |
+| --- | --- | --- |
+| `s16_an[0]` | `gf180_cm_io__asig_in` | copy of the PDK digital input pad `gf180mcu_ocd_io__in_c` |
+| `s16_an[1]` | `gf180_cm_io__asig_out` | copy of the PDK digital bidirectional pad `gf180mcu_ocd_io__bi_24t` |
+
+These are the **ungutted** placeholders: complete digital pads whose new core-side pins are stubs that connect to
+nothing inside the pad. They are the pads of the fallback in `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` section 9: if
+neither custom pad circuit is ready, the slot ships with these pads and carries bias test and characterisation
+structures.
+
+The cells in the folder above this one (`layout/klayout/custom_pads/*.gds.gz`) have the **same cell names** and are
+the gutted versions (logic removed). Do not mix the two sets in one layout.
+
+Open point for the fallback: in these placeholders the digital control inputs of the pads are no longer labelled
+and are not tied off (`custom_pads/README.md` on branch `custom_padframe` of
+`tatzelbrumm/gf180mcu_ocd_chipalooza`). A version that ships must tie them to defined levels.
+EOF
+)
+ls $P | tr '\n' ' '; echo
+python3 -I - <<'EOF'
+def sub(p, pairs):
+    s=open(p).read()
+    for a,b in pairs:
+        assert s.count(a)==1, (p,a[:60]); s=s.replace(a,b)
+    open(p,'w').write(s)
+s=open('docs/MIGRATION_ASSESSMENT_AND_PLAN.md').read().rstrip('\n')
+s+='''
+
+## 9. Revised stages, tools, reference priority and fallback (owner, 2026-12-01)
+
+The owner corrected sections 5 and 8. His statements, then what replaces what. Where this section and an earlier
+one disagree, this section holds.
+
+**Method (as in the IHP run):** "bottom-up layout driven design: After getting schematics and their simulations
+to work roughly, move on to layout, to a bottom-up two stage layout design process (agents for MATCHING primitives
+with good, maybe overdesigned, guard structures, an agent on top of this that combines primitives and simplifies
+them as applicably by stretto techniques borrowed from Baroque composition)". And: "I am convinced that time can be
+saved by going to layout primitives early."
+
+**Tools:** "if feasible in time, I would like to use KLayout as primary and Magic as secondary design tools."
+
+**References:** "aim for Oguey-Aebischer as primary bias generator, bandgap as fallback, switch glue logic to
+choose between them this time."
+
+**Fallback:** not the standard analog pads. "the slot ships with the non-analog pads selected in the
+hand-off-repository for slot 16 (move this choice back into your design environment), electrically, this would be
+bias test and characterization structures in the block, as suggested and rejected for IHP slot 7 early versions."
+
+### 9.1 Stages now
+
+| Stage | Sessions | Work | Leaves |
+| --- | --- | --- | --- |
+| **S Schematics, roughly working** | `g2-input-pad`, `g2-output-pad`, `g2-slot` | Each block works at the typical corner and at the supply extremes; a device table (`DEVICES.md`: every device with type, W, L, fingers, current, and the groups that must match) is pushed as soon as the sizes are plausible, and again whenever they change. Corners, mismatch and the tracking comparison continue while layout runs | device tables; netlists |
+| **F Foundations** | `g1-devices`, `g1-pad-devices`, `g1-test-decks`, `g1-klayout-flow` | As before, plus the KLayout flow: DRC, layout-versus-schematic and extraction with KLayout on plain 6 V devices, and the shared generator library the primitive sessions build on | data, pad subcircuits, decks, the flow |
+| **L1 Matching primitives** | `l1-pad-primitives`, `l1-mirror-primitives`, `l1-slot-primitives` | Specialists. Each primitive is a **parametric generator**, so it starts from provisional sizes at once and is regenerated when a device table changes. Matching first: common centroid or interdigitated, dummies, identical surroundings, guard structures that may be overdesigned | DRC-clean, schematic-matched primitives with their sizes |
+| **L2 Integration, stretto** | one per block: input pad, output pad, slot | Combines the primitives of a block and simplifies where neighbours allow it: guard rings, taps, wells and dummies that two primitives can share are merged, as voices overlap in a stretto **[I]** (my reading of the owner's term). Routing, block-level checks, extraction, the block's deck on the extracted netlist | block layouts |
+| **H Harness and hand-off** | 1 | Pad views, slot GDS with top cell `slot_16`, test build, hand-off to `tatzelbrumm/gf180_cm_slot16` (push only with the owner's consent) | delivery |
+
+S, F and L1 start together. L2 starts per block when its primitives exist. There is no blocking review between
+them; the coordinator publishes results as they come and the owner can stop or redirect at any time.
+
+### 9.2 Tools
+
+KLayout is the primary tool: layout generation by Python (as the PCells of `scripts/pcells/`), DRC with the PDK deck,
+layout-versus-schematic with the PDK's KLayout deck for cells of plain devices, extraction with `kpex`. Magic and
+netgen are secondary: cross-checks, and the places where KLayout is known not to work, which today are
+layout-versus-schematic of anything containing the pad library's silicide-blocked transistors or substrate diodes
+(`docs/PAD_STRUCTURES.md` section 14.2 **[V]**), and the harness's own flow. "If feasible in time" is decided by the
+session `g1-klayout-flow` within its first hours: if KLayout layout-versus-schematic does not pass a first
+primitive by then, the primitive sessions fall back to Magic and netgen for that check and keep KLayout for the rest.
+
+### 9.3 References
+
+The Oguey-Aebischer reference is the primary bias generator, the bandgap the fallback, selected by glue logic in
+the slot. Both in the pads' 6 V devices. The October Oguey-Aebischer port (3.3 V and 6 V variants) fails its supply
+rejection limit and its leg matching **[R5]**; under section 7.2 a limit on the reference alone no longer decides,
+so the port is re-judged by what the pads do with it, and reworked where that is not enough.
+
+### 9.4 Fallback, replacing fallback 2 of section 8
+
+If neither custom pad circuit is ready, the slot ships with the placeholder pads selected in
+`tatzelbrumm/gf180_cm_slot16` (`main` at `0033b25` **[V]**: `gf180_cm_io__asig_in`, a copy of the digital input pad
+`gf180mcu_ocd_io__in_c`, and `gf180_cm_io__asig_out`, a copy of the digital bidirectional pad
+`gf180mcu_ocd_io__bi_24t`), and the slot carries bias test and characterisation structures: the references, the
+bias trees and the replica bias on the analog buses, as the test platform that was proposed and rejected for the
+early IHP slot 7 versions **[R6]**. The pad files are now also in this repository:
+`layout/klayout/custom_pads/placeholders_from_gf180_cm_slot16/` (byte copies, checksums, README). One point must be
+closed before such a version ships: the placeholders' digital control inputs are not tied off.
+
+### 9.5 Timetable now
+
+| Day | Work |
+| --- | --- |
+| 1 December | S, F and L1 start together (ten sessions). First device tables, the KLayout flow decision, first DRC-clean primitives from provisional sizes |
+| 2 December | Sizes consolidate; primitives regenerated and matched against the schematics; L2 integration starts per block |
+| 3 December | Block layouts, checks, extraction; slot assembly |
+| 4 December | Harness views, test build, hand-off; or the fallback of 9.4 |
+'''
+open('docs/MIGRATION_ASSESSMENT_AND_PLAN.md','w').write(s+'\n')
+sub('docs/launch/COMMON_RULES.md',[
+("- **Layout decides:** this is layout-driven design.",
+ "- **Method:** bottom-up, layout-driven, as in the IHP run. Schematics are brought to work roughly, then layout\n  starts; it does not wait for full verification. Layout has two stages: specialists build **matching\n  primitives** with good, possibly overdesigned, guard structures; an integration session per block combines them\n  and simplifies where neighbours can share a guard ring, a tap, a well or a dummy (the owner calls this stretto).\n  Primitives are parametric generators, so they start from provisional sizes and are regenerated when sizes change.\n- **Tools:** KLayout is primary (layout by Python, DRC, layout-versus-schematic and extraction for cells of plain\n  devices), Magic and netgen secondary (cross-checks; cells containing the pad library's silicide-blocked\n  transistors; the harness flow). The session `g1-klayout-flow` publishes the commands in\n  `docs/migration/g1-klayout-flow/FLOW.md`; until then use the PDK deck directly as in\n  `sudelbuecher/logs/pad_esd_exploration/tools/klayout_drc_pads.sh` and `klayout_lvs_pad.sh` on `sudel_buecher`.\n- **Device tables:** a schematic session pushes `docs/migration/<session>/DEVICES.md` as soon as its sizes are\n  plausible, and again on every change: every device with type, W, L, fingers, current, and which devices must\n  match which. The layout sessions build from these files.\n- **Layout decides:** this is layout-driven design."),
+("- **Migrate, do not reinvent:**","- **References:** the Oguey-Aebischer reference is the primary bias generator, the bandgap the fallback; glue\n  logic in the slot selects.\n- **Migrate, do not reinvent:**"),
+])
+sub('docs/launch/G2_slot_TASK.md',[
+("1. **Bandgap current reference** in 6 V devices, about 5 uA nominal, no trim, built on the same poly resistor as\n   the pads' unit cells, so that its current follows that resistor (design principle in the common rules). Report\n   its spread over corners, resistor corners, temperature and supply 3.0 to 5.5 V; the spread is not limited.",
+ "1. **Oguey-Aebischer current reference, the primary bias generator,** in the pads' 6 V devices, about 5 uA\n   nominal, no trim, no resistor. Start from `macros/OgueyAebischerBias/` (its 6 V variant) and the IHP\n   `macros/oa_core_pd/`. Its current follows the transistors (design principle in the common rules). Report its\n   spread over corners, temperature and supply 3.0 to 5.5 V, its start-up, and its supply rejection; none of these\n   is limited by itself, the pads' behaviour with it is.\n1b. **Bandgap current reference, the fallback,** in 6 V devices, about 5 uA, no trim, built on the same poly\n   resistor as the pads' unit cells so that its current follows that resistor. Same report."),
+("2. **Current distribution**: one input, outputs for the replica bias and the `iref` of each pad (5 uA sourced into\n   a diode in the pad), switchable off.",
+ "2. **Current distribution with reference selection**: glue logic selects the Oguey-Aebischer reference (default)\n   or the bandgap; outputs for the replica bias and the `iref` of each pad (5 uA sourced into a diode in the pad),\n   switchable off. The reference that is not selected is powered down."),
+("5. **Only after 1 to 4 pass:** the Oguey-Aebischer reference in 6 V devices as a selectable second source. It\n   follows the transistors where the bandgap follows the resistor; it is the second half of the proof of concept,\n   so prepare the selection input for it in the distribution even if the reference itself comes later.",
+ "5. **Order under time pressure:** Oguey-Aebischer reference, distribution with selection, replica bias and\n   control first; the bandgap next. If only one reference is ready in time, it is the Oguey-Aebischer one, and the\n   selection input stays in place."),
+("**Interface file:**","**Device table:** push `docs/migration/g2-slot/DEVICES.md` as soon as sizes are plausible (common rules); the\nprimitive layout sessions wait for it.\n\n**Interface file:**"),
+])
+for f in ('docs/launch/G2_input_pad_TASK.md','docs/launch/G2_output_pad_TASK.md'):
+    n='g2-input-pad' if 'input' in f else 'g2-output-pad'
+    sub(f,[("**Acceptance (schematic level):**",
+            f"**First milestone, within hours, not days:** the circuit works roughly at the typical corner and at 3.0 V and\n5.5 V, and `docs/migration/{n}/DEVICES.md` is pushed (common rules). Layout starts from that file. Everything\nbelow continues in parallel and feeds corrections back into the device table.\n\n**Acceptance (schematic level):**")])
+EOF
+cat > docs/launch/G1_klayout_flow_TASK.md <<'EOF'
+# Task G1-klayout-flow: KLayout as the primary layout tool, and the shared generator library
+
+Session name `g1-klayout-flow`. Branch `claude/g1-klayout-flow`. Read `docs/launch/COMMON_RULES.md` first.
+
+**Goal:** within the first three hours, decide by trial whether KLayout can be the primary tool for cells of
+plain 6 V devices (DRC, layout-versus-schematic, extraction), publish the commands, and give the three primitive
+sessions a small library to build on. They start at the same time as you, so push early.
+
+**Known from earlier work** (`docs/PAD_STRUCTURES.md` section 14 on this branch; tools under
+`sudelbuecher/logs/pad_esd_exploration/tools/` on `sudel_buecher`): the PDK's KLayout DRC deck runs as is; the LVS
+deck must be called directly, because `run_lvs.py` needs the missing module `docopt`; xschem netlists go through
+`libs.tech/klayout/tech/lvs/gf180_xschem_klayout_spice_convert.py`; the PDK's KLayout PCell library
+(`gf180mcu_klayoutapi`, 31 device PCells) loads only with the environment variable `USER` set; `kpex --pdk gf180mcuD
+--2.5D` runs. The LVS deck fails on the pad library's cells; that is not your problem, plain devices are.
+
+**Deliver:**
+
+1. `docs/migration/g1-klayout-flow/FLOW.md`: the exact commands for DRC, layout-versus-schematic and extraction of
+   one cell, with the options that matter, and how to read a pass. Demonstrated on a first cell: one `pfet_06v0`
+   pair with a `ppolyf_u_1k` resistor, generated by script, with a guard ring; DRC clean, layout-versus-schematic
+   matching its netlist, extraction producing a netlist that simulates. Include one deliberately wrong layout that
+   the comparison catches.
+2. `scripts/primitives/`: a Python library, usable without the KLayout window, with the building blocks the
+   primitive sessions need: placing the PDK's device PCells (or drawing the devices directly if the PCells are too
+   limiting), rows of fingers with dummies, guard rings (p+ substrate ring; n-well ring with n+ tap), Metal1 /
+   Metal2 straps and via stacks, labels, and a wrapper that runs the checks of item 1 on a generated cell and
+   returns pass or fail with the report paths. Keep it small and documented; the other sessions will extend it.
+3. The same checks with Magic and netgen as the secondary path (`FLOW.md`, second half), on the same first cell.
+
+**Decision to publish within three hours** (top of `FLOW.md`): "KLayout layout-versus-schematic works for plain
+6 V devices: yes / no". If no, say what fails, and the primitive sessions use Magic and netgen for that check.
+
+**Acceptance:** the commands of `FLOW.md` rerun on the first cell give the stated results; the wrong layout fails.
+EOF
+cat > docs/launch/L1_primitives_TASK.md <<'EOF'
+# Task L1: matching primitives (three sessions, one family each)
+
+Session names and branches: `l1-pad-primitives` (`claude/l1-pad-primitives`), `l1-mirror-primitives`
+(`claude/l1-mirror-primitives`), `l1-slot-primitives` (`claude/l1-slot-primitives`). Your first message says which one
+you are. Read `docs/launch/COMMON_RULES.md` first.
+
+**Goal:** layouts of the building blocks, optimised for matching, with dummies that cost little area and guard
+structures that may be overdesigned. A later integration session combines your primitives and merges what
+neighbours can share; make that easy (regular outlines, guard rings that can be opened or shared on any side,
+pins on the edges, documented).
+
+**Each primitive is a parametric generator** in `scripts/primitives/` (Python, on the library of the session
+`g1-klayout-flow`; until that exists, start from `scripts/pcells/esd_klayout.py` and the PDK's device PCells). Sizes
+are parameters. Start **now** from the provisional sizes below; regenerate when the schematic sessions push or
+change their device tables (`docs/migration/g2-*/DEVICES.md`).
+
+| Session | Primitives | Provisional sizes |
+| --- | --- | --- |
+| `l1-pad-primitives` | the unit cell of both pads: PMOS pair with split tails and the degeneration resistor between the sources, as an array of six (input pad) or four (output pad) identical units, common centroid; the MOS capacitors (load and Miller) with their series resistors | pair `pfet_06v0` W 20 um, L 1 um, 2 fingers each; resistor 150 kOhm of `ppolyf_u_1k` in four segments; capacitors about 250 um2 each |
+| `l1-mirror-primitives` | current mirrors and cascodes of the bias trees and of the folded cascode, NMOS and PMOS, with ratios as parameters; the diode that receives `iref`; power-down switches | take the device list of IHP `macros/bias_tree_pd/netlist/source/` and `macros/sg13cmos5l_IOPadSingle2Diff/netlist/source/s2d_mpdda.spice`, with `nfet_06v0` / `pfet_06v0`, L not below 1 um |
+| `l1-slot-primitives` | Oguey-Aebischer core devices; bandgap devices (PNP array 8 : 1, resistors); replica bias devices (the same unit cell and mirrors as the pads: reuse the other two sessions' generators, do not redraw); 3.3 V logic and transmission gates of the control | from `macros/OgueyAebischerBias/`, `macros/ClassABBias/ClassABBiasBG` and IHP `macros/pad_ref_rb/`, `macros/hv_logic/` |
+
+**Constraints:**
+
+- Primitives for the pads use Metal1 and Metal2 only (the supply rails occupy Metal3 to Metal5 over the pad) and
+  must fit the free zone of the gutted pads, about 70 um wide; see `scripts/pad_gut/README.md` and, when published,
+  the room map of the session `g1-pad-devices`. Slot primitives may use Metal3.
+- 6 V devices need the thick-oxide layer (`Dualgate`) and the spacings of the 6 V rules; no deep n-well.
+- Matching: common centroid or interdigitated, same orientation and same current direction for matched devices,
+  dummies on both ends, the same metal over matched devices, no routing over the channel of a matched pair.
+- Guard structures: a substrate ring around NMOS groups and an n-well ring around PMOS groups, contacted densely.
+
+**Acceptance per primitive:** generated by one command; KLayout DRC with the PDK deck shows nothing beyond the die
+coverage rules; layout-versus-schematic matches the primitive's netlist (KLayout if the flow session says it
+works, Magic and netgen otherwise); the outline, pin positions and area are in
+`docs/migration/<session>/PRIMITIVES.md`, with a picture.
+
+**Order:** one complete primitive first (generated, clean, matched, documented, pushed), then the next. A clean
+primitive today is worth more than five unfinished ones.
+EOF
+cat > docs/launch/L2_integration_TASK.md <<'EOF'
+# Task L2: block integration by stretto (one session per block)
+
+Session names and branches: `l2-input-pad` (`claude/l2-input-pad`), `l2-output-pad` (`claude/l2-output-pad`), `l2-slot`
+(`claude/l2-slot`). Your first message says which one you are. Read `docs/launch/COMMON_RULES.md` first.
+
+**Goal:** the layout of one block from the primitives of the L1 sessions, simplified where neighbours allow it,
+routed, checked, and matched to its schematic.
+
+**Inputs:** the block's schematic and device table (`macros/…`, `docs/migration/g2-*/DEVICES.md`), the primitive
+generators (`scripts/primitives/`, `docs/migration/l1-*/PRIMITIVES.md`), for the pads the gutted pad and its room map
+(`layout/klayout/custom_pads/`, `docs/migration/g1-pad-devices/`), the flow (`docs/migration/g1-klayout-flow/FLOW.md`).
+
+**Method:**
+
+1. Floorplan from the primitives' outlines; signal flow short, matched groups together, the pad's kept blocks and
+   stubs as fixed points.
+2. **Stretto:** where two primitives meet, let their boundary structures overlap instead of standing side by side:
+   one shared guard ring segment instead of two, one shared row of taps, merged wells of the same potential,
+   dummies that serve both neighbours. Do this only where the potentials agree and matching is not disturbed, and
+   list every merge with the area it saved.
+3. Routing on the allowed layers; supply taps to the rails at the positions of the room map.
+4. Where the layout forces a change (a size, a split, a replica choice), make it, and write it into
+   `docs/migration/<session>/BACKANNOTATION.md` for the schematic session.
+
+**Acceptance:** DRC with the PDK deck shows nothing beyond the die coverage rules; layout-versus-schematic matches
+(Magic and netgen for the pads, because of the pad library's devices); extraction done and the block's test deck
+run on the extracted netlist at the typical corner, results in the summary; for the pads, the contacts of the
+kept ESD blocks are on the same nets as in the gutted pad (the check of `scripts/pad_gut/gut_pad.py`).
+
+**If the block does not fit:** say so with the numbers as soon as you know, and propose what moves or shrinks.
+EOF
+git add docs layout/klayout/custom_pads/placeholders_from_gf180_cm_slot16; git commit -q -m "docs : plan section 9 (bottom-up layout-driven stages, KLayout primary, Oguey-Aebischer primary, corrected fallback); task files for the KLayout flow, primitives and integration; placeholder pads copied from the hand-off repository
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git ls-remote origin refs/heads/pad_esd_exploration | cut -c1-7; ls docs/launch | tr '\n' ' '
+```
+
+</details>
+
+*[Add the journal entry, update the chat log and push the notes branch (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; cd $N; git fetch -q origin sudel_buecher; git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher
+python3 -I - <<'EOF'
+p='logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md'; s=open(p).read()
+a="## Not checked (summary)"; assert s.count(a)==1
+e='''## 33. Plan revised to the owner's method (2026-12-01)
+
+- Christoph corrected the plan: bottom-up layout-driven design in two layout stages (specialists for matching
+  primitives with guard structures; an integration agent that combines and simplifies them, which he calls
+  stretto); KLayout primary and Magic secondary if feasible in time; Oguey-Aebischer reference primary, bandgap
+  fallback, with selection logic; layout primitives as early as possible; and a different fallback: the slot ships
+  with the non-analog pads selected in the hand-off repository, with bias test and characterisation structures in
+  the slot. He added that he is convinced early primitive layout saves time.
+- Read `tatzelbrumm/gf180_cm_slot16` (`main` at `0033b25`, made on 2026-11-30 by another cloud session): a dummy
+  slot with 63 pins and two art cells, and the two placeholder pads (copies of the digital pads `in_c` and
+  `bi_24t`). Took "the hand-off repository" to be this one. Copied its `pads/` files byte for byte into
+  `layout/klayout/custom_pads/placeholders_from_gf180_cm_slot16/` on `pad_esd_exploration`, with checksums and a
+  README that warns that the gutted cells in the folder above carry the same cell names.
+- Plan section 9 written (stages S, F, L1, L2, H; tools; references; fallback; timetable). Common rules and the
+  three schematic task files updated (rough schematics first, device tables, Oguey-Aebischer primary). New task
+  files: `G1_klayout_flow`, `L1_primitives` (three sessions), `L2_integration` (one per block). Commit `e075322`.
+- Ten sessions would now start together. Not started: Christoph has commented on the plan section by section but
+  has not said "go"; the effort level is also open.
+
+'''
+open(p,'w').write(s.replace(a,e+a))
+EOF
+python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1
+cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 33, chat log brought up to date
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7

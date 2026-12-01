@@ -551,6 +551,25 @@ subsequent ones". Standing instruction for this work: every subagent's log is ex
   reading that repository's README that its tool table and one variable name are out of date against its own
   `parts/` (reported by survey 7, not rechecked by me). I do not push to that repository.
 
+## 33. Plan revised to the owner's method (2026-12-01)
+
+- Christoph corrected the plan: bottom-up layout-driven design in two layout stages (specialists for matching
+  primitives with guard structures; an integration agent that combines and simplifies them, which he calls
+  stretto); KLayout primary and Magic secondary if feasible in time; Oguey-Aebischer reference primary, bandgap
+  fallback, with selection logic; layout primitives as early as possible; and a different fallback: the slot ships
+  with the non-analog pads selected in the hand-off repository, with bias test and characterisation structures in
+  the slot. He added that he is convinced early primitive layout saves time.
+- Read `tatzelbrumm/gf180_cm_slot16` (`main` at `0033b25`, made on 2026-11-30 by another cloud session): a dummy
+  slot with 63 pins and two art cells, and the two placeholder pads (copies of the digital pads `in_c` and
+  `bi_24t`). Took "the hand-off repository" to be this one. Copied its `pads/` files byte for byte into
+  `layout/klayout/custom_pads/placeholders_from_gf180_cm_slot16/` on `pad_esd_exploration`, with checksums and a
+  README that warns that the gutted cells in the folder above carry the same cell names.
+- Plan section 9 written (stages S, F, L1, L2, H; tools; references; fallback; timetable). Common rules and the
+  three schematic task files updated (rough schematics first, device tables, Oguey-Aebischer primary). New task
+  files: `G1_klayout_flow`, `L1_primitives` (three sessions), `L2_integration` (one per block). Commit `e075322`.
+- Ten sessions would now start together. Not started: Christoph has commented on the plan section by section but
+  has not said "go"; the effort level is also open.
+
 ## Not checked (summary)
 
 No extraction or LVS of a pad cell. No ESD or clamp simulation. No layout dimensions of `comp018green_esd_cdm`, the
