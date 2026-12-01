@@ -102,6 +102,10 @@ read only: `https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`
   silicide-blocked transistors or diodes, where the KLayout comparison is known to fail; the harness flow). The
   commands are in `docs/migration/g1-klayout-flow/FLOW.md` once the session `g1-klayout-flow` has pushed it; until
   then use the recipes of the template's Makefile (next point).
+- **Dualgate in every subcell (found by `l1-pmos-arrays`, 2026-12-01):** Magic extracts each cell on its own, so a
+  subcell that holds 6 V devices but not its own `Dualgate` shape is extracted as `pfet_03v3` / `nfet_03v3`, while
+  KLayout (flat) still matches. Give every cell with 6 V devices its own `Dualgate` over them, or write primitives
+  flat, and run the Magic/netgen check on hierarchical layouts.
 - **Conventions:** macros follow the GF180 project template
   `https://github.com/Belal-Elshinnawey/gf180mcu_chipalooza_analog_project` (clone anonymously, read only): folder
   layout per macro (`schematic/xschem`, `layout`, `netlist`, `testbenches`, `verification`, `final`), file names, and
