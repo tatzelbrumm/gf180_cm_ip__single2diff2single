@@ -78,3 +78,24 @@ def lvs_negative(gds, cell, cdl, outdir, a, b):
 def summary_line(name, drc_n, drc_per, lvs_ok, neg_ok):
     d = "clean" if drc_n == 0 else (f"{drc_n} violations {drc_per}" if drc_n is not None else "no report")
     return f"{name}: DRC {d}; LVS {'match' if lvs_ok else 'MISMATCH'}; negative LVS test {'fails as expected' if neg_ok else 'DID NOT FAIL'}"
+
+
+def magic_netgen(gds, cell, spice, outdir):
+    """Secondary path (docs/migration/g1-klayout-flow/FLOW.md section 4): Magic DRC and Magic extraction + netgen LVS,
+    as sak-drc.sh -m / sak-lvs.sh run them. Returns (magic DRC count or None, netgen match, report paths)."""
+    gds, spice, outdir = os.path.abspath(gds), os.path.abspath(spice), os.path.abspath(outdir)
+    os.makedirs(outdir, exist_ok=True)
+    env = dict(os.environ, USER=os.environ.get("USER", "root") or "root")
+    subprocess.run(["sak-drc.sh", "-m", "-f", "*", "-w", outdir, gds], env=env, stdout=subprocess.PIPE,
+                   stderr=subprocess.STDOUT, check=False)
+    rpt = os.path.join(outdir, f"{cell}.magic.drc", f"{cell}.magic.drc.rpt")
+    count = None
+    if os.path.exists(rpt):
+        m = re.search(r"COUNT:\s*(\d+)", open(rpt).read())
+        count = int(m.group(1)) if m else None
+    r = subprocess.run(["sak-lvs.sh", "-w", outdir, "-s", spice, "-l", gds, "-c", cell], env=env,
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False, text=True)
+    out = os.path.join(outdir, f"{cell}.magic.lvs", f"{cell}.lvs.out")
+    txt = open(out).read() if os.path.exists(out) else ""
+    ok = "Circuits match uniquely" in txt and "Magic+Netgen LVS is OK" in r.stdout
+    return count, ok, rpt, out

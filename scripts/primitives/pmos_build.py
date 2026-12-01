@@ -3,6 +3,7 @@
 """Build and check every PMOS primitive of session l1-pmos-arrays with one command.
 
     python3 -I scripts/primitives/pmos_build.py [name ...]      (from the repository root; USER must be set)
+    python3 -I scripts/primitives/pmos_build.py --magic [name ...]   (cross-check: Magic DRC, Magic + netgen LVS)
 
 For each primitive: generate (pmos_arrays.py), KLayout DRC with the PDK deck, KLayout LVS against the generated
 reference netlist (check_ports and combine on), a negative LVS test (two pin labels swapped must fail), pictures.
@@ -259,5 +260,30 @@ def main(names):
     return all(r["drc"] == 0 and r["lvs"] and r["neg"] for r in res)
 
 
+def magic_all(names):
+    """Secondary path on the built cells: Magic DRC and Magic + netgen LVS (FLOW.md section 4), results in
+    verification/RESULTS_MAGIC.md, reports in verification/magic/<cell>/."""
+    names = names or list(PRIMITIVES)
+    rel = lambda p: os.path.relpath(p, ROOT)  # noqa: E731
+    rows, good = [], True
+    for name in names:
+        gds = os.path.join(OUT, "layout", name + ".gds")
+        sp = os.path.join(OUT, "netlist", "schematic", name + ".spice")
+        wd = os.path.join(OUT, "verification", "magic", name)
+        shutil.rmtree(wd, ignore_errors=True)
+        n, ok, rpt, out = l1_checks.magic_netgen(gds, name, sp, wd)
+        print(f"{name}: Magic DRC {n}; netgen {'match' if ok else 'MISMATCH'}", flush=True)
+        good &= (n == 0 and ok)
+        rows.append(f"| `{name}` | {n} (`{rel(rpt)}`) | {'Circuits match uniquely' if ok else 'MISMATCH'} (`{rel(out)}`) |")
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    with open(os.path.join(OUT, "verification", "RESULTS_MAGIC.md"), "w") as f:
+        f.write(f"# Magic DRC and Magic + netgen LVS of the PMOS primitives ({stamp}; pmos_build.py --magic)\n\n")
+        f.write("| Cell | Magic DRC count (sak-drc.sh -m) | netgen (sak-lvs.sh) |\n| --- | --- | --- |\n")
+        f.write("\n".join(rows) + "\n")
+    return good
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--magic"]:
+        sys.exit(0 if magic_all(sys.argv[2:]) else 1)
     sys.exit(0 if main(sys.argv[1:]) else 1)
