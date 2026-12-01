@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:42; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:44; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -10757,7 +10757,7 @@ Show me the updated table from https://github.com/tatzelbrumm/gf180_cm_ip__singl
 
 **Assistant:**
 
-*[Update the chat log and print the session table exactly as it stands in the coordinator file (in the cloud container).]*
+*[Update the chat log and print the session table exactly as it stands in the coordinator file (in the cloud container; 18 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -10767,6 +10767,64 @@ cd /home/user/gf180_cm_ip__single2diff2single; N=/home/user/gf180_cm_ip__single2
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1 )
 git show origin/pad_esd_exploration:docs/launch/COORDINATOR_TASK.md | sed -n '/^| Session/,/^$/p'
+```
+
+</details>
+
+This is the table as it stands in `docs/launch/COORDINATOR_TASK.md` on the branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, with the session names unchanged and a column added for you on what each session does. All task files are in `docs/launch/`.
+
+| Session | Task file | Model | Effort | Starts | What it does |
+| --- | --- | --- | --- | --- | --- |
+| `g1-klayout-flow` | `G1_klayout_flow_TASK.md` | Opus 5.5 | xhigh | at once | Proves within hours that KLayout can do DRC, layout-versus-schematic and extraction for plain 6 V devices, using the GF180 template's recipes. Publishes the commands and writes the shared Python library the layout sessions build on (device rows, dummies, guard rings, straps). |
+| `g1-pad-devices` | `G1_pad_devices_TASK.md` | Opus 5.5 | xhigh | at once | Turns the two gutted pads into things a schematic can use: symbols and netlists of the kept output transistors and resistor-and-diode block. Puts the replica legs into the output pad, checks the pads with Magic and netgen, maps the free room and rail taps, and prepares the pad views the harness needs. |
+| `g1-test-decks` | `G1_test_decks_TASK.md` | Opus 5.5 | medium | at once | Ports the IHP acceptance simulations (CACE) for both pads, the replica bias, the control and the round trip. Writes the specification table per supply and adds the comparison "on-slot reference against constant 5 µA". |
+| `g1-devices` | `G1_devices_TASK.md` | Sonnet 5.5 | high | at once | Simulation tables only, no design: what the 6 V transistors can do between 3.0 and 5.5 V, whether the pad's silicide-blocked transistors model well as analog devices, how linear the MOS capacitors are, and how the 1 kΩ/sq resistor behaves. |
+| `g2-input-pad` | `G2_input_pad_TASK.md` | Opus 5.5 | high | at once | Designs the input pad's amplifier (gain 2) in 6 V devices from the IHP circuit, connected behind the pad's protection. Gets it working roughly, publishes its device table for layout, then continues with corners and mismatch. |
+| `g2-output-pad` | `G2_output_pad_TASK.md` | Opus 5.5 | high | at once | Reworks the October class-AB driver (gain 1/2) into 6 V devices, with the pad's own transistors as output stage and the replica legs setting the quiescent current. Publishes its device table. |
+| `g2-slot` | `G2_slot_TASK.md` | Opus 5.5 | high | at once | Designs what sits in the slot: Oguey-Aebischer reference (primary), bandgap (fallback), the selection between them, current distribution, replica bias for `vcm` and `vref`, and the enable and mode control composed from library macros. |
+| `l1-pmos-arrays` | `L1_primitives_TASK.md` | Opus 5.5 | xhigh | at once | Layout generators for matched PMOS groups: the unit-cell pairs of both pads in common centroid, PMOS mirrors and cascodes, switches. With dummies and guard rings; starts from provisional sizes. |
+| `l1-nmos-arrays` | `L1_primitives_TASK.md` | Opus 5.5 | xhigh | at once | The same for NMOS: mirrors and cascodes of the bias trees and folded cascode, the diode receiving `iref`, the NMOS devices of the Oguey-Aebischer core. Shares one array generator with the PMOS session. |
+| `l1-passives` | `L1_primitives_TASK.md` | Opus 5.5 | xhigh | at once | Layout generators for the matched degeneration resistors, the bandgap's resistors, the MOS capacitors with their series resistors, and the bandgap's PNP array. |
+| `l1-logic-macros` | `L1_logic_macros_TASK.md` | Opus 5.5 | xhigh | at once | Builds the macro library for glue and test logic from Tim Edwards' switch and level-shifter cells, with their layouts unchanged, checked and documented. Answers whether a level shifter keeps the pads disabled when the slot is unpowered, and provides a row placer so the control can be recomposed late. |
+| `l2-input-pad` | `L2_integration_TASK.md` | Opus 5.5 | xhigh | when the input pad's device table and its primitives are on `migration` | Assembles the input pad's layout from the primitives inside the gutted pad, merging guard rings, taps and dummies between neighbours (stretto). Routes it, checks it, extracts it, and reports changes the layout forced back to the schematic. |
+| `l2-output-pad` | `L2_integration_TASK.md` | Opus 5.5 | xhigh | likewise for the output pad | The same for the output pad. |
+| `l2-slot` | `L2_integration_TASK.md` | Opus 5.5 | xhigh | likewise for the slot | The same for the slot: references, distribution, replica bias and control into one slot layout. |
+| `h-harness` | `H_harness_TASK.md` | Opus 5.5 | high | when the first block layout is on `migration`, at the latest on 3 December | Produces what the harness reads: slot GDS with top cell `slot_16`, pad files, a test build in a scratch copy of the harness, and the hand-off package with provenance. Pushes nothing outside this repository. |
+
+Two sessions are not in that table because the coordinator does not start them: the coordinator itself (Opus 5.5, high) and the separate cloud-configuration update (Sonnet 5.5, medium).
+
+## Turn 40 — 2026-12-01 15:44
+
+**User:**
+
+The schedule seems way conservative to me. Should be just worst case.
+Your table is unreadable. the important information is tl;dr in a too narrow right column.
+
+**Assistant:**
+
+*[Mark the coordinator's timetable as worst case with steps starting as soon as inputs exist, push to both branches, update the chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; cd /home/user/gf180_cm_ip__single2diff2single; python3 -I - <<'EOF'
+p='docs/launch/COORDINATOR_TASK.md'; s=open(p).read()
+a="## 4. Timetable and decision points\n"
+assert s.count(a)==1
+b="## 4. Latest dates (worst case) and decision points\n\n**These are the latest acceptable times, not targets** (owner, 2026-12-01: the schedule \"should be just worst\ncase\"). Every next step starts as soon as its inputs exist: an integration session the moment a block's device\ntable and primitives are on `migration`, the harness session the moment a first block layout is there, even on\n1 December. Do not hold anything back to match a row of this table; use the rows only to decide when a fallback\nmust be called.\n"
+s=s.replace(a,b)
+a="| When (UTC) | What must exist | If not |"; assert s.count(a)==1
+s=s.replace(a,"| At the latest (UTC) | What must exist | If not |")
+open(p,'w').write(s)
+EOF
+git add docs; git commit -q -m "docs/launch/COORDINATOR_TASK.md : the timetable is the worst case, not the target; every step starts as soon as its inputs exist
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git push -q origin pad_esd_exploration:refs/heads/migration 2>&1 | tail -1; git ls-remote origin refs/heads/migration refs/heads/pad_esd_exploration | cut -c1-8,41-
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; cd $N; git fetch -q origin sudel_buecher; git merge -q --ff-only origin/sudel_buecher; ( cd sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1 ); git add sudelbuecher; git commit -q -m "sudelbuecher : pad structures chat log brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1
 ```
 
 </details>
