@@ -58,3 +58,31 @@ That is an observation about the PDK PCell, not about the primitives.
 **Device tables appeared** on `claude/g2-slot` (`docs/migration/g2-slot/DEVICES.md`) and `claude/g2-output-pad`
 (`docs/migration/g2-output-pad/DEVICES.md`). Next: regenerate the tree from the GF180 sizes; Oguey-Aebischer
 NMOS pair M10/M11 and triode pair MCS/MCL (slot); output-pad sinks SX/SY and cascodes CX/CY.
+
+## 2026-12-01, 17:05 to about 18:00
+
+**Session stopped about 15:40 at the account's usage limit, resumed 17:05.** Coordinator messages read:
+- `scripts/env/repair_setup.sh` on `migration` (d20e6fe) repairs the container.
+- The Python re-implementations do not count as acceptance.
+- `gf180prim` is accepted on `migration` (3823e0e, then 160eb85).
+
+**Pushed what I had (a1d6036)**, merged `migration` (160eb85) and ran `bash scripts/env/repair_setup.sh`: 65 s,
+KLayout 0.30.12, magic 8.3.706, netgen 1.5.332, "magic+PDK tech: ok" (`outputs/repair_setup_tail.txt`). The
+permission check did not refuse it.
+
+**PDK decks.** Moved this session's files into `scripts/primitives/nmos/` to avoid colliding with `gf180prim` and with
+an `l1-pmos-arrays` file of the same name; `gf180prim` itself is untouched. `run_nmos.py` now writes both netlist
+dialects with `gf180prim.netlist` and calls `gf180prim.checks.run_all` (`FLOW.md`). Result for the six primitives:
+PDK KLayout DRC 743 rules, 0 violations; PDK KLayout LVS (`combine=true`, `check_ports=true`) "Netlists match";
+Magic DRC COUNT 0; netgen "Circuits match uniquely". I read each from its log (f6ebf43). The PDK LVS deck also
+rejects a Metal2 short, a cut gate and a missing via in `oa_npair_slot`
+(`macros/nmos_primitives/verification/negative_pdk_lvs.txt`).
+
+**Five more slot primitives** from `g2-slot` `DEVICES.md` v2 (0c6abd5): `nmirror_rb_slot`, `nmirror_bd_slot`,
+`nfold_rb_slot`, `oa_nsmall_slot`, `nsw_rb_slot`. All pass (cef528b; `outputs/summary_pdk_decks.txt`).
+`nmirror_rb_slot` was 243 um long with legs of 0.6 um fingers. I redrew it with 1.2 um fingers, with legs where the
+count allows and a diffusion break next to each odd finger: 139 um. For that, `finger_row` now looks one finger
+ahead when it chooses the orientation.
+
+Coordinator told (message): the primitives are ready for acceptance. Open question to them: should the geometry be
+moved onto `gf180prim.mos`?

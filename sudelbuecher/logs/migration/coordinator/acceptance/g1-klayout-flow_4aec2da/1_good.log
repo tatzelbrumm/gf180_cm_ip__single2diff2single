@@ -1,0 +1,11 @@
+wrote macros/g1_pmos_pair_res/layout/g1_pmos_pair_res.gds: outline 44.22 x 33.54 um, RS 150.0 kOhm, finger W 10.0 um
+wrote macros/g1_pmos_pair_res/netlist/schematic/g1_pmos_pair_res_klayout.cdl, macros/g1_pmos_pair_res/netlist/schematic/g1_pmos_pair_res_magic.spice
+drc        PASS  743 rules, violations none
+lvs        PASS  match
+pex        PASS  /home/user/acc_flow/macros/g1_pmos_pair_res/verification/pex/g1_pmos_pair_res_kpex25d_CC.spice
+magic_drc  PASS  COUNT 0
+magic_lvs  PASS  /home/user/acc_flow/macros/g1_pmos_pair_res/verification/magic/g1_pmos_pair_res.magic_lvs.out
+
+real	0m31.170s
+user	0m12.544s
+sys	0m5.043s

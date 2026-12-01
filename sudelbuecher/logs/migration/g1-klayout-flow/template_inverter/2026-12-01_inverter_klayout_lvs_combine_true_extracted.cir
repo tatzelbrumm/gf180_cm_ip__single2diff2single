@@ -1,0 +1,7 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 15:15
+
+.SUBCKT inverter
+M$1 \$3 \$4 SUB SUB nfet_03v3 L=2.5U W=20U AS=5.9P AD=5.9P PS=27.9U PD=27.9U
+M$11 \$3 \$4 \$2 \$2 pfet_03v3 L=2.5U W=20U AS=5.98P AD=5.98P PS=27.98U
++ PD=27.98U
+.ENDS inverter

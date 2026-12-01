@@ -1,0 +1,15 @@
+macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml ideal  pass  92  fail   0  error/skip   0
+macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml wrong  pass  89  fail   3  error/skip   0
+macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml ideal  pass 114  fail   0  error/skip   0
+macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml wrong  pass 108  fail   6  error/skip   0
+macros/slot_16/verification/acceptance/pad_ref_rb/pad_ref_rb.yaml           ideal  pass  45  fail   0  error/skip   0
+macros/slot_16/verification/acceptance/pad_ref_rb/pad_ref_rb.yaml           wrong  pass  42  fail   3  error/skip   0
+macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml                 ideal  pass  15  fail   0  error/skip   0
+macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml                 wrong  pass  12  fail   3  error/skip   0
+macros/slot_16/verification/acceptance/roundtrip/roundtrip_s2d_d2s.yaml     ideal  pass  39  fail   0  error/skip   0
+macros/slot_16/verification/acceptance/roundtrip/roundtrip_s2d_d2s.yaml     wrong  pass  37  fail   2  error/skip   0
+wrote docs/migration/g1-test-decks/TRACKING_ideal.md
+
+real	8m25.332s
+user	21m3.818s
+sys	2m51.271s

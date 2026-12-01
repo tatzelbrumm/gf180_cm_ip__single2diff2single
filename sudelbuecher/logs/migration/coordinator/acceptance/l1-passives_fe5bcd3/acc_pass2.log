@@ -1,0 +1,31 @@
+{"cell": "deg_r6", "gds": "macros/passives/layout/gds/deg_r6.gds", "device": "ppolyf_u_1k_6p0", "W_um": 1.0, "L_um": 36.3, "R_unit_ohm": 150333.2, "size_um": [43.4, 45.29], "area_um2": 1965.6}
+deg_r6: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_pass2/macros/passives/verification/deg_r6/flow/magic/deg_r6.magic_lvs.out
+{"cell": "deg_r4", "gds": "macros/passives/layout/gds/deg_r4.gds", "device": "ppolyf_u_1k_6p0", "W_um": 1.0, "L_um": 36.3, "R_unit_ohm": 150333.2, "size_um": [32.2, 44.09], "area_um2": 1419.7}
+deg_r4: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_pass2/macros/passives/verification/deg_r4/flow/magic/deg_r4.magic_lvs.out
+{"cell": "capl_pair", "device": "cap_nmos_06v0", "W_um": 15.0, "L_um": 15.0, "size_um": [35.76, 20.77], "area_um2": 742.7}
+capl_pair: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_pass2/macros/passives/verification/capl_pair/flow/magic/capl_pair.magic_lvs.out
+{"cell": "capm_pair", "device": "cap_nmos_06v0_b", "W_um": 20.0, "L_um": 20.0, "size_um": [50.68, 26.37], "area_um2": 1336.4}
+capm_pair: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_pass2/macros/passives/verification/capm_pair/flow/magic/capm_pair.magic_lvs.out
+{"cell": "capb_vref", "device": "cap_nmos_06v0_b", "W_um": 36.0, "L_um": 36.0, "size_um": [42.44, 41.77], "area_um2": 1772.7}
+capb_vref: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_pass2/macros/passives/verification/capb_vref/flow/magic/capb_vref.magic_lvs.out
+{"cell": "capb_vcm", "device": "cap_nmos_06v0_b", "W_um": 24.0, "L_um": 24.0, "size_um": [30.44, 29.77], "area_um2": 906.2}
+capb_vcm: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_pass2/macros/passives/verification/capb_vcm/flow/magic/capb_vcm.magic_lvs.out
+{"cell": "capb_cb", "device": "cap_nmos_06v0_b", "W_um": 12.0, "L_um": 12.0, "size_um": [18.44, 17.77], "area_um2": 327.7}
+capb_cb: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_pass2/macros/passives/verification/capb_cb/flow/magic/capb_cb.magic_lvs.out
+{"cell": "rser_pair", "device": "ppolyf_u_1k_6p0", "W_um": 2.0, "L_um": 4.0, "R_ohm": 2116.7, "size_um": [13.8, 9.4], "area_um2": 129.7}
+rser_pair: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_pass2/macros/passives/verification/rser_pair/flow/magic/rser_pair.magic_lvs.out
+{"cell": "rtie_pair", "device": "ppolyf_u_1k_6p0", "W_um": 1.0, "L_um": 5.0, "R_ohm": 5328.5, "size_um": [9.8, 10.4], "area_um2": 101.9}
+rtie_pair: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_pass2/macros/passives/verification/rtie_pair/flow/magic/rtie_pair.magic_lvs.out
+
+real	3m8.462s
+user	2m15.978s
+sys	0m45.603s

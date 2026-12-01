@@ -1,0 +1,146 @@
+
+Circuit 1 cell ppolyf_u and Circuit 2 cell ppolyf_u are black boxes.
+Warning: Equate pins:  cell ppolyf_u is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u                        |Circuit 2: ppolyf_u                        
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u and ppolyf_u are equivalent.
+
+Circuit 1 cell pfet_06v0_dss and Circuit 2 cell pfet_06v0_dss are black boxes.
+Warning: Equate pins:  cell pfet_06v0_dss is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0_dss is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0_dss                   |Circuit 2: pfet_06v0_dss                   
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0_dss and pfet_06v0_dss are equivalent.
+
+Circuit 1 cell nfet_06v0_dss and Circuit 2 cell nfet_06v0_dss are black boxes.
+Warning: Equate pins:  cell nfet_06v0_dss is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0_dss is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0_dss                   |Circuit 2: nfet_06v0_dss                   
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0_dss and nfet_06v0_dss are equivalent.
+
+Cell gf180_cm_io__asig_out (0) disconnected node: VDD
+Cell gf180_cm_io__asig_out (0) disconnected node: VSS
+Cell gf180_cm_io__asig_out_norep (1) disconnected node: VDD
+Cell gf180_cm_io__asig_out_norep (1) disconnected node: VSS
+Class gf180_cm_io__asig_out (0):  Merged 5 parallel devices.
+Class gf180_cm_io__asig_out_norep (1):  Merged 5 parallel devices.
+Cell gf180_cm_io__asig_out (0) disconnected node: VDD
+Cell gf180_cm_io__asig_out (0) disconnected node: VSS
+Cell gf180_cm_io__asig_out_norep (1) disconnected node: VDD
+Cell gf180_cm_io__asig_out_norep (1) disconnected node: VSS
+Subcircuit summary:
+Circuit 1: gf180_cm_io__asig_out           |Circuit 2: gf180_cm_io__asig_out_norep     
+-------------------------------------------|-------------------------------------------
+ppolyf_u (4->1)                            |ppolyf_u (4->1)                            
+pfet_06v0_dss (12)                         |pfet_06v0_dss (12)                         
+nfet_06v0_dss (8)                          |nfet_06v0_dss (8)                          
+diode_pd2nw_06v0 (2->1)                    |diode_pd2nw_06v0 (2->1)                    
+diode_nd2ps_06v0 (2->1)                    |diode_nd2ps_06v0 (2->1)                    
+Number of devices: 23                      |Number of devices: 23                      
+Number of nets: 19 **Mismatch**            |Number of nets: 20 **Mismatch**            
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: gf180_cm_io__asig_out           |Circuit 2: gf180_cm_io__asig_out_norep     
+
+---------------------------------------------------------------------------------------
+Net: PAD                                   |Net: PAD                                   
+  nfet_06v0_dss/(1|3) = 6                  |  nfet_06v0_dss/(1|3) = 8                  
+  pfet_06v0_dss/(1|3) = 10                 |  pfet_06v0_dss/(1|3) = 12                 
+  ppolyf_u/(1|2) = 1                       |  ppolyf_u/(1|2) = 1                       
+                                           |                                           
+Net: pg0                                   |Net: pg0                                   
+  pfet_06v0_dss/2 = 2                      |  pfet_06v0_dss/2 = 2                      
+                                           |                                           
+Net: pg7                                   |Net: pg7                                   
+  pfet_06v0_dss/2 = 2                      |  pfet_06v0_dss/2 = 2                      
+                                           |                                           
+Net: pg4                                   |Net: pg4                                   
+  pfet_06v0_dss/2 = 2                      |  pfet_06v0_dss/2 = 2                      
+                                           |                                           
+Net: prep                                  |Net: ng2                                   
+  pfet_06v0_dss/(1|3) = 2                  |  nfet_06v0_dss/2 = 1                      
+  pfet_06v0_dss/2 = 2                      |                                           
+                                           |                                           
+Net: nrep                                  |Net: ng3                                   
+  nfet_06v0_dss/2 = 2                      |  nfet_06v0_dss/2 = 1                      
+  nfet_06v0_dss/(1|3) = 2                  |                                           
+                                           |                                           
+Net: ng6                                   |Net: ng6                                   
+  nfet_06v0_dss/2 = 1                      |  nfet_06v0_dss/2 = 1                      
+                                           |                                           
+Net: ng1                                   |Net: ng1                                   
+  nfet_06v0_dss/2 = 1                      |  nfet_06v0_dss/2 = 1                      
+                                           |                                           
+Net: ng7                                   |Net: ng7                                   
+  nfet_06v0_dss/2 = 1                      |  nfet_06v0_dss/2 = 1                      
+                                           |                                           
+Net: ng0                                   |Net: ng0                                   
+  nfet_06v0_dss/2 = 1                      |  nfet_06v0_dss/2 = 1                      
+                                           |                                           
+Net: ng5                                   |Net: ng5                                   
+  nfet_06v0_dss/2 = 1                      |  nfet_06v0_dss/2 = 1                      
+                                           |                                           
+Net: ng4                                   |Net: ng4                                   
+  nfet_06v0_dss/2 = 1                      |  nfet_06v0_dss/2 = 1                      
+                                           |                                           
+(no matching net)                          |Net: pg3                                   
+                                           |  pfet_06v0_dss/2 = 2                      
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+
+Subcircuit pins:
+Circuit 1: gf180_cm_io__asig_out           |Circuit 2: gf180_cm_io__asig_out_norep     
+-------------------------------------------|-------------------------------------------
+PAD                                        |pg0 **Mismatch**                           
+pg0                                        |pg3 **Mismatch**                           
+pg7                                        |pg4 **Mismatch**                           
+pg4                                        |pg7 **Mismatch**                           
+prep                                       |ng0 **Mismatch**                           
+nrep                                       |ng1 **Mismatch**                           
+ng6                                        |ng2 **Mismatch**                           
+ng1                                        |ng3 **Mismatch**                           
+ng7                                        |ng4 **Mismatch**                           
+ng0                                        |ng5 **Mismatch**                           
+ng5                                        |ng6 **Mismatch**                           
+ng4                                        |ng7 **Mismatch**                           
+pg2                                        |pg1 **Mismatch**                           
+pg1                                        |pg2 **Mismatch**                           
+pg5                                        |pg5                                        
+pg6                                        |pg6                                        
+DVSS                                       |DVSS                                       
+DVDD                                       |DVDD                                       
+ana                                        |ana                                        
+VDD                                        |VDD                                        
+VSS                                        |VSS                                        
+(no pin, node is ng4)                      |PAD                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for gf180_cm_io__asig_out and gf180_cm_io__asig_out_norep altered to match.
+
+Final result: Netlists do not match.
+Port matching may fail to disambiguate symmetries.

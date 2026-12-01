@@ -4,7 +4,7 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
 `tatzelbrumm/gf180_cm_ip__single2diff2single`, folder `macros/gf180_cm_io/`. Tool outputs cited below are in
 `outputs/` next to this file.
 
-## 2026-12-01
+## 2026-12-01 (times UTC)
 
 - 15:00 Read `docs/launch/COMMON_RULES.md`, `docs/launch/G1_pad_devices_TASK.md`, `CLAUDE.md`, `scripts/pad_gut/README.md`,
   `scripts/pcells/README.md`, `docs/PAD_STRUCTURES.md` sections 3-6 and 16, the gut reports, and the PDK pad netlist
@@ -57,3 +57,22 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
 - 15:40 xschem batch netlists of the three sheets (template recipe): 28 devices each, no missing symbols; identical to
   the reference netlists except that xschem omits `m=1` on resistors and diodes. Pushed items 2 and 3 (commit
   `260830a`).
+- 15:41 Session stopped by the account's usage limit (coordinator's message); worker restarted at 17:06, container
+  and tools intact. Coordinator's three messages read: repair script (already run), FLOW.md on `migration` 3823e0e,
+  resume. Reported items 1-4 to the coordinator; merged `migration` 160eb85 (merge `ab3c1f2`).
+- 17:07 Item 5, harness views (`scripts/make_harness_views.py`, `macros/gf180_cm_io/harness/`). Faults found and
+  fixed on the way: `FIXED_BBOX` written in Magic's rescaled internal units gave a LEF of 750 x 3500 um; now written
+  into the saved `.mag` (0 0 15000 70000) and the LEF made in a second Magic run from the saved `.mag` files. A view
+  without `GDS_FILE` (or with a `.gds.gz`, which Magic does not copy from) writes our cells from the `.mag` geometry and
+  loses `ESD_MK` (24/5, 2754 um2) and some Metal2 pin geometry (`scripts/xor_gds.py`); hence uncompressed
+  `gds/<cell>.gds` with a relative `GDS_FILE`. Checks: round trip from another directory identical (flat XOR, all
+  layers and texts); Magic/netgen LVS of the view GDS against the spice view: match (`outputs/harness_*.lvs.out`);
+  KLayout DRC PL.8 + DCF.1a only (`outputs/drc_summary.txt`); fork's `pad_edge_check.py`: ok; fork's
+  `pad_abutment_check_custom.tcl`: `CUSTOM_OK` for both pads, `custom_bad 3` = the sub-cell views
+  (`outputs/abutment_check.txt`). Pushed `70fe67a`.
+- 17:12 First criteria by simulation (typical, 27 C): pad inside the rails, leakage only; ring 5.5 V: 0.10 mA at
+  -0.5 V, 4.8 uA at 6.0 V, 163 mA at 6.5 V (ideal source); ring tied to 0 V: pad clamped at 0.70-0.76 V; ring floating:
+  back-powered to 0.5 V below the pad (`outputs/tb_pad_*.txt`). First attempt of the unpowered case with an ideal
+  source on a forward junction diverged; rerun with 1 kOhm source resistance.
+- 17:14 `docs/migration/g1-pad-devices/SUMMARY.md` pushed (`2767149`). Chat log exported
+  (`../../../chatlog/2026-12-01_opus_migration_g1-pad-devices.md`).
