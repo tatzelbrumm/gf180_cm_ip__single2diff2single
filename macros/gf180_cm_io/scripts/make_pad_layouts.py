@@ -11,9 +11,17 @@
   4. rail straps (added 2026-12-01 after the harness's pad-frame LVS): gutting removed what joined the supply bands
      of one net inside the pad, so DVDD fell into 4 groups, DVSS 3 and VDD 2 (scripts/rail_groups.py). Three vertical
      Metal2 straps in the pad's top cell, each with Via2 under every Metal3 band of its net only, join them again:
-     VDD at the left edge, DVDD and DVSS at the right edge, outside the free zone (STRAPS below).
+     VDD at the left edge, DVDD and DVSS at the right edge, outside the free zone (STRAPS below);
+  5. (--wide n, wide pads, docs/launch/COMMON_RULES.md "Wide pads", owner 2026-12-01 22:25) the pad grows
+     SYMMETRICALLY by n whole fill10 stripes on each side: rails-only copies of the PDK stripe gf180mcu_ocd_io__fill10
+     (Metal3, Via3, Metal4, Via4, Metal5 kept: the ring's rails continue; cell gf180_cm_io__fill10_rails) at pad-local
+     x -10(k+1) and 75+10k, k = 0..n-1. The pad itself is unchanged in its own coordinates (bond pad, stubs, replica
+     legs, resistor-and-diode block, rail straps, core-side pins); PR boundary (-10n, 0, 75+10n, 350); the top cell
+     is renamed <top>_w<n>_<n>, as custom_pads/tools/make_wide_pad.py of the harness patch (branch
+     claude/padframe-fillers, fork_patches/0001) names and builds it.
 
 usage: python3 -I make_pad_layouts.py <gutted.gds.gz> <top> <out.gds[.gz]> [<n_replica> <p_replica> [open]] [--no-straps]
+                                      [--wide <n>]
   e.g. ... gf180_cm_io__asig_out.gds.gz gf180_cm_io__asig_out out.gds.gz 1 2
 """
 import os
@@ -71,9 +79,50 @@ def replica_names(nrep, prep):
     return m
 
 
+RAIL_LAYERS = [(42, 0), (40, 0), (46, 0), (41, 0), (81, 0)]
+PDK_IO_GDS = os.path.join(os.environ.get("PDK_ROOT", "/foss/pdks"), os.environ.get("PDK", "gf180mcuD"),
+                          "libs.ref", "gf180mcu_ocd_io", "gds", "gf180mcu_ocd_io.gds")
+
+
+def rails_only_cell(ly, src, name, new_name):
+    """Flat copy of a PDK filler with only the rail layers (Metal3, Via3, Metal4, Via4, Metal5)."""
+    sc = src.cell(name)
+    c = ly.create_cell(new_name)
+    for l, d in RAIL_LAYERS:
+        it = sc.begin_shapes_rec(src.layer(l, d))
+        tl = ly.layer(l, d)
+        while not it.at_end():
+            sh = it.shape()
+            if sh.is_box():
+                c.shapes(tl).insert(sh.box.transformed(it.trans()))
+            elif not sh.is_text():
+                c.shapes(tl).insert(sh.polygon.transformed(it.trans()))
+            it.next()
+    return c
+
+
+def widen(ly, top, n):
+    src = kdb.Layout(); src.read(PDK_IO_GDS)
+    c10 = rails_only_cell(ly, src, "gf180mcu_ocd_io__fill10", "gf180_cm_io__fill10_rails")
+    u = 1.0 / ly.dbu
+    xs = [-10.0 * (k + 1) for k in range(n)] + [75.0 + 10.0 * k for k in range(n)]
+    for x in xs:
+        top.insert(kdb.CellInstArray(c10.cell_index(), kdb.Trans(int(round(x * u)), 0)))
+    top.shapes(ly.layer(0, 0)).clear()                                  # the 75 um boundary of the pad ...
+    top.shapes(ly.layer(0, 0)).insert(kdb.DBox(-10.0 * n, 0, 75.0 + 10.0 * n, 350.0))   # ... becomes the wide one
+    top.name = f"{top.name}_w{n}_{n}"
+    print(f"widened: {n} fill10_rails stripes on each side (x {-10 * n}-0 and 75-{75 + 10 * n}), cell {top.name}, "
+          f"abutment {-10 * n} 0 {75 + 10 * n} 350")
+
+
 def main():
     straps = "--no-straps" not in sys.argv
     sys.argv = [a for a in sys.argv if a != "--no-straps"]
+    wide = None
+    if "--wide" in sys.argv:
+        k = sys.argv.index("--wide")
+        wide = int(sys.argv[k + 1])
+        del sys.argv[k:k + 2]
     src, top_name, out = sys.argv[1:4]
     nrep = [int(v) for v in sys.argv[4].split(",") if v] if len(sys.argv) > 4 else []
     prep = [int(v) for v in sys.argv[5].split(",") if v] if len(sys.argv) > 5 else []
@@ -115,6 +164,8 @@ def main():
         print("label", *m)
     if straps:
         add_rail_straps(ly, top)
+    if wide:
+        widen(ly, top, wide)
     for c in [c for c in ly.top_cells() if c.cell_index() != top.cell_index()]:
         print("pruned unreferenced cell tree", c.name)
         c.prune_cell()

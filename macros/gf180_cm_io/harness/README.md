@@ -21,6 +21,13 @@ placeholders, these views are not for tapeout as they are. They are regenerated 
 (`python3 -I scripts/make_harness_views.py harness/gf180_cm_io <scratch dir>` from `macros/gf180_cm_io`, needs Magic
 8.3.706 and the PDK).
 
+Wide pads `gf180_cm_io__asig_in_w4_4` / `__asig_out_w4_4` (4 fill10 stripes on each side, 155 x 350 um, abutment
+-40 0 115 350, `docs/ROOM_AND_LAYERS.md` section 8) are in the library next to the 75 um cells, which stay as the
+fallback; the shared sub-cells copy from the 75 um GDS files. With the harness patch 0001 of
+`docs/migration/padframe-fillers/fork_patches/` (branch `claude/padframe-fillers`): edge check `--absorb 4,4` ok,
+abutment check `WIDE ... absorbs 4 + 4`, `CUSTOM_OK`; without it the fork's checks reject them for the width only.
+These views keep `GDS_FILE`; the patch's `make_wide_pad.py` would drop it for the top cell (section 8 there).
+
 Regenerated after the rail straps (`docs/ROOM_AND_LAYERS.md` section 7), with the rectangle-label fix of h-harness
 (`aeab8ef`) in `scripts/make_harness_views.py`.
 

@@ -10,6 +10,8 @@ Free zone rules (stated, not DRC):
   device (COMP / Poly2): 2.0 um from every existing COMP, Poly2, Nwell, Nplus/Pplus, SAB, ISOSUB, ESD_MK, Latchup_MK,
                          DIODE_MK, RES_MK, V5_XTOR shape (the margin of scripts/pad_gut); Dualgate is not an obstacle
   Metal1, Metal2:        0.3 um from existing Metal1 resp. Metal2 (rules M1.2a 0.23, M2.2a 0.28)
+  cell edges:            devices 2 um from the side and core edges, Metal1/Metal2 0.5 um from the side edges (the
+                         neighbouring cells are not in the layout; added for the wide pads, no change for 75 um pads)
 Area under the bond pad (y < 66) is excluded. Rectangles: greedy largest-empty-rectangle on a 0.25 um raster (a cell counts as free only if it is free entirely),
 reported down to 25 um2 and 2 um minimum side.
 """
@@ -173,12 +175,18 @@ def main(gds, top, report, yoff, prefix):
     box = reg(ly, c, "bnd").bbox()
     R = {k: reg(ly, c, k) for k in LY if not k.endswith("t")}
     boxr = kdb.Region(box) - kdb.Region(kdb.Box(box.left, box.bottom, box.right, int(66.0 / dbu)))  # not under the bond pad
+    # edges of the cell: the neighbours (PDK fillers with MOS caps on COMP/Poly2 from x 1.33 um of their edge, Metal1
+    # overhanging 0.16 um) are not in this layout: devices keep 2 um from the side and core edges, Metal1/Metal2
+    # 0.5 um from the side edges (the core-side pins must still reach y = 350)
+    m = int(round(2.0 / dbu)); mm = int(round(0.5 / dbu))
+    dev_box = kdb.Region(kdb.Box(box.left + m, box.bottom, box.right - m, box.top - m))
+    met_box = kdb.Region(kdb.Box(box.left + mm, box.bottom, box.right - mm, box.top))
     dev_obst = kdb.Region()
     for k in DEV_OBST:
         dev_obst += R[k]
-    free = {"device (COMP/Poly2)": boxr - dev_obst.sized(int(2.0 / dbu)),
-            "Metal1": boxr - R["m1"].sized(int(0.3 / dbu)),
-            "Metal2": boxr - R["m2"].sized(int(0.3 / dbu))}
+    free = {"device (COMP/Poly2)": (boxr & dev_box) - dev_obst.sized(int(2.0 / dbu)),
+            "Metal1": (boxr & met_box) - R["m1"].sized(int(0.3 / dbu)),
+            "Metal2": (boxr & met_box) - R["m2"].sized(int(0.3 / dbu))}
     res = {"cell": top, "gds": gds, "box_um": [box.left * dbu, box.bottom * dbu, box.right * dbu, box.top * dbu]}
     res["free_rects"] = {k: rects(v, box, dbu) for k, v in free.items()}
     rl = rails(ly, c)
