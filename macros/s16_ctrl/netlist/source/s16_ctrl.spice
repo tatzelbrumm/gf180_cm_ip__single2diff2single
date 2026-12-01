@@ -13,6 +13,8 @@
 *   d5 ext : replica bias disconnected from the pads, which take vcm / vref from analog_bus2 / 3.
 *   d6 bg  : bandgap reference instead of the Oguey-Aebischer one for the pads' iref and the replica tree (the OA core
 *            is powered down; the bandgap core runs whenever the slot is enabled, because it makes vcm).
+*            bs (bandgap legs selected) does not depend on enable (g1-test-decks' en_ctrl convention; harmless:
+*            with enable = 0 both cores are off).
 * en_3v3 to the pads: made on vdd_3v3 from the 5 V-domain enable en5 by two hv_inv_1 of macros/glue (5 V devices), so it is high only when
 * enable = 1 AND vdd_3v3 is on AND vdd_5v0 is on (docs/migration/g2-slot/INTERFACE.md, enable rule).
 
@@ -43,7 +45,7 @@ Coa oa vss 1p
 Bbg bg_r vss V = { (v(enable,vss) > 0.5*v(vdd3,vss)) ? v(vdd3,vss) : 0 }
 Rbg bg_r bg 1k
 Cbg bg vss 1p
-Bbs bs_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) &&  ((v(d6,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
+Bbs bs_r vss V = { (((v(d6,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
 Rbs bs_r bs 1k
 Cbs bs vss 1p
 .ends s16_mode

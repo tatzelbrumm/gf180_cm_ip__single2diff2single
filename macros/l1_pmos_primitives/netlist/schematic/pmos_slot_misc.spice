@@ -1,0 +1,7 @@
+* pmos_slot_misc: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt pmos_slot_misc en_b ms1 en_b_bg ks_bg en_b_rb ni ks iref vdd
+XMS1A ms1 en_b vdd vdd pfet_06v0 W=0.5u L=50u nf=1
+XMS1B ms1 en_b ks vdd pfet_06v0 W=0.5u L=50u nf=1
+XMS1 ks_bg en_b_bg vdd vdd pfet_06v0 W=0.36u L=60u nf=1
+XTGP ni en_b_rb iref vdd pfet_06v0 W=1u L=1u nf=1
+.ends

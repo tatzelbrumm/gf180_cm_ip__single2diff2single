@@ -1,5 +1,6 @@
 * pmos_s2d_pd_switches: reference netlist written by scripts/primitives/pmos_arrays.py
-.subckt pmos_s2d_pd_switches en_3v3 voutp voutn vcm vdd
+.subckt pmos_s2d_pd_switches en_3v3 voutp voutn vbpc vcm vdd
 XTPP voutp en_3v3 vcm vdd pfet_06v0 W=1u L=1u nf=1
 XTNP voutn en_3v3 vcm vdd pfet_06v0 W=1u L=1u nf=1
+XBPC vbpc vbpc vdd vdd pfet_06v0 W=2u L=6u nf=1
 .ends

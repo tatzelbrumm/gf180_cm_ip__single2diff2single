@@ -1,17 +1,19 @@
 * pmos_bg_mirror: reference netlist written by scripts/primitives/pmos_arrays.py
-.subckt pmos_bg_mirror vpg_bg ca cb cb0 cb1 cb2 vdd
+.subckt pmos_bg_mirror vpg_bg ca cb cbv cb0 cb1 cb2 vdd
 XPB1_r0c0 cb1 vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
-XPB_r0c1 cb vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPBV_r0c1 cbv vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
 XPA_r0c2 ca vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
-XPB0_r0c3 cb0 vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
-XPB2_r0c4 cb2 vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPB_r0c3 cb vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPB0_r0c4 cb0 vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPB2_r0c5 cb2 vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
 XDE0_r0 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
-XDE11_r0 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+XDE13_r0 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
 XPB2_r1c0 cb2 vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
 XPB0_r1c1 cb0 vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
-XPA_r1c2 ca vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
-XPB_r1c3 cb vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
-XPB1_r1c4 cb1 vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPB_r1c2 cb vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPA_r1c3 ca vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPBV_r1c4 cbv vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
+XPB1_r1c5 cb1 vpg_bg vdd vdd pfet_06v0 W=12u L=4u nf=2
 XDE0_r1 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
-XDE11_r1 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
+XDE13_r1 vdd vdd vdd vdd pfet_06v0 W=6u L=4u nf=1
 .ends

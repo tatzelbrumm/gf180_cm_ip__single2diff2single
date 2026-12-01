@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:49
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 22:40
 
 .SUBCKT nmirror_tree_pad ni vabp vbn vbp vbpc vss
 M$1 vbpc ni vss vss nfet_06v0 L=6U W=2.4U AS=0.936P AD=0.936P PS=5.16U PD=5.16U

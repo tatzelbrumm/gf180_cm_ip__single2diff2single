@@ -41,17 +41,33 @@
    "vdd",
    "vpg_bg",
    "en_bg"
+  ],
+  [
+   "TSP",
+   1.0,
+   1.0,
+   "vpc_bg",
+   "vpcl",
+   "selbg_b"
+  ],
+  [
+   "SPU",
+   1.0,
+   1.0,
+   "vdd",
+   "vpcl",
+   "selbg"
   ]
  ],
  "bbox": [
   0.0,
   0.0,
-  18.54,
-  8.94
+  24.7,
+  9.32
  ],
  "size": [
-  18.54,
-  8.94
+  24.7,
+  9.32
  ],
  "pins": [
   {
@@ -125,6 +141,27 @@
    "edge": "N"
   },
   {
+   "name": "selbg_b",
+   "layer": "m2",
+   "x": 18.51,
+   "y": 8.33,
+   "edge": "N"
+  },
+  {
+   "name": "vpcl",
+   "layer": "m2",
+   "x": 19.27,
+   "y": 8.33,
+   "edge": "N"
+  },
+  {
+   "name": "selbg",
+   "layer": "m2",
+   "x": 21.59,
+   "y": 8.33,
+   "edge": "N"
+  },
+  {
    "name": "d0",
    "layer": "m2",
    "x": 2.35,
@@ -146,9 +183,16 @@
    "edge": "S"
   },
   {
+   "name": "vpc_bg",
+   "layer": "m2",
+   "x": 17.75,
+   "y": 0.61,
+   "edge": "S"
+  },
+  {
    "name": "vdd",
    "layer": "m1",
-   "x": 9.27,
+   "x": 12.35,
    "y": 1.19
   }
  ],
@@ -202,13 +246,33 @@
    1.0,
    1.0,
    1
+  ],
+  [
+   "TSP",
+   "vpcl",
+   "selbg_b",
+   "vpc_bg",
+   "vdd",
+   1.0,
+   1.0,
+   1
+  ],
+  [
+   "SPU",
+   "vpcl",
+   "selbg",
+   "vdd",
+   "vdd",
+   1.0,
+   1.0,
+   1
   ]
  ],
  "detail": [
   0.35,
   -0.09,
-  18.19,
-  9.03
+  24.35,
+  9.82
  ],
  "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
 }

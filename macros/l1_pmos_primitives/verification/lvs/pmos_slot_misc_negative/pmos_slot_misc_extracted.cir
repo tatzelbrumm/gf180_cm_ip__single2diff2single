@@ -1,0 +1,10 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:57
+
+.SUBCKT pmos_slot_misc en_b en_b_bg en_b_rb iref ks ks_bg ms1 ni vdd
+M$1 ni en_b_rb iref vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
+M$2 ms1 en_b_bg vdd vdd pfet_06v0 L=60U W=0.36U AS=0.1584P AD=0.1584P PS=1.6U
++ PD=1.6U
+M$3 ks_bg en_b ks vdd pfet_06v0 L=50U W=0.5U AS=0.22P AD=0.22P PS=1.88U PD=1.88U
+M$4 ks_bg en_b vdd vdd pfet_06v0 L=50U W=0.5U AS=0.22P AD=0.22P PS=1.88U
++ PD=1.88U
+.ENDS pmos_slot_misc

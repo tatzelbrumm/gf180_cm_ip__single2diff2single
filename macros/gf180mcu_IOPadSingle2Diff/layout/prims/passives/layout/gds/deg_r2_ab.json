@@ -1,0 +1,103 @@
+{
+ "cell": "deg_r2_ab",
+ "gds": "/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/layout/prims/passives/layout/gds/deg_r2_ab.gds",
+ "device": "ppolyf_u_1k_6p0",
+ "W_um": 1.0,
+ "L_um": 36.3,
+ "stripes": 10,
+ "segments_per_unit": 4,
+ "units": 2,
+ "dummies_per_end": 1,
+ "R_stripe_ohm": 37583.3,
+ "R_unit_ohm": 150333.2,
+ "outline_um": [
+  0.0,
+  0.0,
+  17.0,
+  42.89
+ ],
+ "size_um": [
+  17.0,
+  42.89
+ ],
+ "area_um2": 729.1,
+ "pins": {
+  "a0": [
+   "Metal2",
+   3.6,
+   42.69
+  ],
+  "a1": [
+   "Metal2",
+   6.4,
+   42.69
+  ],
+  "b0": [
+   "Metal2",
+   12.7,
+   0.2
+  ],
+  "b1": [
+   "Metal2",
+   9.9,
+   0.2
+  ],
+  "vss": [
+   "Metal1",
+   0.55,
+   21.445
+  ]
+ },
+ "stripe_owner": [
+  "dummy",
+  "u0.s0",
+  "u0.s1",
+  "u1.s0",
+  "u1.s1",
+  "u1.s3",
+  "u1.s2",
+  "u0.s3",
+  "u0.s2",
+  "dummy"
+ ],
+ "stripe_x_um": [
+  1.7,
+  3.1,
+  4.5,
+  5.9,
+  7.3,
+  8.7,
+  10.1,
+  11.5,
+  12.9,
+  14.3
+ ],
+ "pitch_um": 1.4,
+ "tracks_top": {
+  "u0_n2": [
+   40.3,
+   [
+    2,
+    8
+   ]
+  ],
+  "u1_n2": [
+   40.9,
+   [
+    4,
+    6
+   ]
+  ]
+ },
+ "ports": [
+  "a0",
+  "b0",
+  "a1",
+  "b1",
+  "vss"
+ ],
+ "body_y_um": [
+  2.25,
+  38.55
+ ]
+}

@@ -21,7 +21,7 @@ Eleven sessions started from `migration` at `fa86b72` with the prompt of `COORDI
 | `l1-passives` | `claude/l1-passives` | Opus 5.5 / xhigh | `session_01XU3KH7CNTL6zGpgZqFcbwB` |
 | `l1-logic-macros` | `claude/l1-logic-macros` | Opus 5.5 / xhigh | `session_01XU3KH6qFhyAEUE5BXxRsEe` |
 
-Started later: `h-harness` (Opus 5.5 / high, `session_01XU3KH93H4vzCmnYLeojCq2`) at 17:32 UTC, when the gutted pads with their harness views were on `migration`; `l2-output-pad` (`session_01XU3KH8goWzmPrLvQxZr794`) and `l2-input-pad` (`session_01XU3KH9Y3CqVN3kg7ddedhE`), Opus 5.5 / xhigh, at 17:48 UTC, when both pads' device tables and primitives were on `migration` (`38f0272`). Not yet started: `l2-slot` (waits for `g2-slot` DEVICES.md v3).
+Started later: `h-harness` (Opus 5.5 / high, `session_01XU3KH93H4vzCmnYLeojCq2`) at 17:32 UTC, when the gutted pads with their harness views were on `migration`; `l2-output-pad` (`session_01XU3KH8goWzmPrLvQxZr794`) and `l2-input-pad` (`session_01XU3KH9Y3CqVN3kg7ddedhE`), Opus 5.5 / xhigh, at 17:48 UTC, when both pads' device tables and primitives were on `migration` (`38f0272`). `l2-slot` (`session_01XU3KH7nU4Eg7tuD35SU8t5`, Opus 5.5 / xhigh) at 18:01 UTC, from `g2-slot` DEVICES.md v3 and the slot primitives on `migration` (`e77327e`). All fifteen sessions of the plan are now started.
 
 
 Owner changes to the launch files right after the start (on `migration`, sessions informed by message):
@@ -105,3 +105,39 @@ are built first):
   whole amplifier becomes a block `s2d_core` (about 10000 to 11000 um2) in the slot outside the art box.
 Fallback if the owner rejects moving circuits out of the pads: at 3 December 12:00 UTC a pad that has no clean
 layout ships gutted with its gates tied off (`COORDINATOR_TASK.md` section 4).
+
+## 2026-12-01 18:08 UTC: slot floorplan split
+
+`g2-slot`, from the drawn cells on `migration`: the slot's bare cells fill about 16000 of the 17004 um2 under
+`papst_text` (94 % before routing). Accepted (common rules: "where they fit", the bandgap first): under the art the
+Oguey-Aebischer core with its distribution legs, the replica tree / OTA / vref follower and the replica switches
+(about 9900 um2 of cells, 58 % fill); outside the box on low metals the whole bandgap (about 6150 um2) with `rvcm`
+and the bypass capacitors (proposed x 0 to 70 um, left of `aloisius_art`), the control row and the long start-up
+device cell. `l2-slot` makes the whole-slot floorplan, reserving room for the possible slot-side pad blocks.
+
+## 2026-12-01 22:03 UTC: paused at the owner's word; side quest
+
+All migration sessions stopped on the usage limit between 18:16 and 19:10 UTC and stay idle. On the owner's word
+(22:00) they are not resumed until he decides after the side quest; the coordinator's hourly check-in is disabled.
+Side quest started: `padframe-fillers` (`session_01XU3KH6t685VSjQV4ALLhtT`, Opus 5.5, branch
+`claude/padframe-fillers`, task `docs/launch/PADFRAME_FILLER_TASK.md`): whether the harness pad-frame scripts can
+absorb filler cells beside custom pads to make them wide enough for a class-AB buffer, and whether that moves slot
+15's pad structures into the frame; report on how difficult it is.
+
+## 2026-12-01 22:20 UTC: decision, wide pads
+
+The owner delegated the decision ("You know the details better than I do"). Decided: the pads are widened into the
+filler run beside them (parameter per pad and side, as few fillers as needed); the amplifiers stay whole in the
+pads; pin lists unchanged; the slot-side split is dropped. Written into `docs/launch/COMMON_RULES.md` section 2
+("Wide pads"). Needs the harness maintainer's acceptance of the pad-frame change (prepared on a branch of the
+owner's fork); fallback unchanged.
+
+## 2026-12-01 22:42 UTC: wide pads accepted, stage 2 resumed
+
+Symmetric wide gutted pads (4 fill10 stripes per side, 155 x 350 um) accepted by rerun and merged (`017469b`).
+Harness branches on the owner's fork: `wide-custom-pads` @ `5405869` (generic, on upstream `main` `fd1c3ba`, for the
+harness maintainer) and `wide-custom-pads-cm` @ `dc0a6f0` (on `custom_padframe`); the owner's later points (two
+counts per pad, no overlap, ring breaks, abutment check, n = 4, lighter rails cell, make_wide_pad.py keeping the
+pad's GDS) follow as new commits. Resumed: `l2-output-pad`, `l2-input-pad` (whole amplifiers in the wide pads, the
+slot split dropped), `h-harness` (test build on `wide-custom-pads-cm`). Still paused: the schematic, primitive,
+logic and slot sessions (called only when needed), `l2-slot`.
