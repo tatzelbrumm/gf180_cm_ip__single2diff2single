@@ -32,3 +32,13 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
 - 17:21 `tail_row` (bias trees of both pads, slot replica tails): clean, match at the first run.
 - 17:25 `tub_row` (slot replica followers and averaging diodes): clean, match.
 - 17:27 12 cells pushed (4e84ec9); chat log exported.
+- 17:30 to 17:40 Coordinator: pads' free zone is a 37.25 x 137 um strip plus 32.75 um bands; tails L 4 in both
+  pads. Unit arrays with L 4 and no outer substrate ring: 35.72 x 116.58 (4 units). New `unit_stack` (no channel,
+  8-finger tail stacks, all pins on the outer edges, a unit's a/b in one half): stack4 35.72 x 68.08 um, DRC clean
+  and LVS match at the first run.
+- 17:45 Outline convention of l1-nmos-arrays adopted in `pmos_build.finalize()`. First full rebuild: the two
+  channel unit arrays LVS MISMATCH: the pin extension had stretched the inside `vdd` / `vbp` pins sideways to the
+  nearest edge and shorted `vbp` to `vdd`. Fixed (only pins within 1.5 um of the N/S edge are extended); all 19
+  cells clean and matched again. `OUTLINES.md` generated from the JSON files; PRIMITIVES.md rewritten.
+- 17:55 l1-passives delivered `deg_r6_ab` / `deg_r4_ab` (a ends top, b ends bottom) and one-sided `deg_r3` /
+  `deg_r2`; pairing written into PRIMITIVES.md. Conventions agreed with l1-nmos-arrays.
