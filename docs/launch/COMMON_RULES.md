@@ -75,6 +75,12 @@ read only: `https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`
   sizes. Shared unit cell (IHP `unit_r2`), starting point: PMOS pair `pfet_06v0` W 20 um, L 1 um, 2 fingers, split
   tails, 150 kOhm of `ppolyf_u_1k` between the sources. Both pads and the replica bias use the same cell; if you
   must depart from it, say so at the top of your summary.
+  **Coordinator's decision, 2026-12-01 17:40 UTC (area):** the tails of the shared unit cell are **L 4 um** in both
+  pads and the replica bias (the October and v2 schematics had L 6 um). Reason: the first layouts
+  (`pmos_unit_array6` 52.3 x 116.8 um, `pmos_unit_array4` 38.4 x 132.8 um, on `migration`) do not fit the pads' free
+  zones (`macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md`: D0 70 x 54.75, D1 70 x 35, D2 / D3 17.75 x 47.25 um), and
+  `g2-input-pad` names L 4 um as its first cut (0.03 V less input window at 3.0 V, about 0.5 mV more offset sigma).
+  A pad session that loses a limit by it reports the numbers; it is then reconsidered.
 - **Bottom-up and layout-driven,** as in the IHP run. Schematics are brought to work roughly, then layout starts;
   it does not wait for full verification. Layout has two stages: specialists build **matching primitives** with
   good, possibly overdesigned, guard structures; one integration session per block combines them and lets
