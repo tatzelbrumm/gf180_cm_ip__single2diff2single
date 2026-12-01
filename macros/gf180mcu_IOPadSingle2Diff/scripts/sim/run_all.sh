@@ -22,5 +22,6 @@ python3 accept.py 5.5 1.6 1.6 "$O/accept_5v5.json"        > "$O/accept_5v5.txt"
 python3 track.py 3.3 1.2 1.0 "$O/track_3v3.json"          > "$O/track_3v3.txt"
 python3 track.py 3.0 1.1 1.0 "$O/track_3v0.json"          > "$O/track_3v0.txt"
 python3 track.py 5.5 1.6 1.6 "$O/track_5v5.json"          > "$O/track_5v5.txt"
+python3 vcmscan.py 0.45,1.0                              > "$O/vcmscan.txt"
 rm -rf run
 echo "all done"
