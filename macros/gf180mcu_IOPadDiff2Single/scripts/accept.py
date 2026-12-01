@@ -196,6 +196,34 @@ wrdata ps.txt i(VPAD) v(x1.a) v(x1.b) v(x1.ana)
     return r
 
 
+def f_float(c):
+    """Ring unpowered and floating (1 MOhm to ground, DVSS = 0), pad driven through 1 kOhm: back-powering of the ring."""
+    mos, t = c
+    deck = S.head(mos, 'typical', t) + S.bench(0.0, 0.0, 'ideal', en=False, vcore=0.0).replace(
+        'VSLOT vslot 0 3.3', 'VSLOT vslot 0 0').replace('VDVDD DVDD 0 0.0', 'RDVDD DVDD 0 1meg') + """
+VSRC src 0 0
+RS src pad 1k
+.control
+dc VSRC 0 6.5 0.1
+wrdata fl.txt v(pad) v(DVDD) i(VSRC) v(x1.a) v(x1.b)
+.endc
+.end
+"""
+    d, o = S.run(deck, 'fl')
+    a = np.loadtxt(os.path.join(d, 'fl.txt'))
+    r = dict(mos=mos, temp=t)
+    for vs in (1.0, 3.3, 5.5, 6.5):
+        i = np.argmin(np.abs(a[:, 0] - vs))
+        r['vsrc_%.1f_vpad' % vs] = a[i, 1]
+        r['vsrc_%.1f_vdvdd' % vs] = a[i, 3]
+        r['vsrc_%.1f_isrc_mA' % vs] = -a[i, 5] * 1e3
+    return r
+
+
+def g_float(j):
+    write('float', pmap(f_float, [(m, t) for m in ('typical', 'ff', 'ss') for t in TEMPS], j))
+
+
 def g_stress(j):
     cases = [(m, t, v, st) for m in ('typical', 'ff', 'ss') for t in TEMPS for v in (3.3, 5.5) for st in ('on', 'off')]
     cases += [(m, t, 0.0, 'unpowered') for m in ('typical', 'ff', 'ss') for t in TEMPS]

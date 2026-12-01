@@ -11,7 +11,9 @@ mkdir -p $V/drc $V/lvs/$C.klayout.lvs
 sak-drc.sh -m -f "*" -w $V/drc $D/$C.gds > $V/drc/$C.magic.stdout 2>&1
 sak-drc.sh -k -l macro -w $V/drc $D/$C.gds > $V/drc/$C.klayout.stdout 2>&1
 STD_CELL_LIBRARY=gf180mcu_as_sc_mcu7t3v3 sak-lvs.sh -w $V/lvs -s $D/$C.spice -l $D/$C.gds -c $C > $V/lvs/$C.magic.stdout 2>&1
-klayout -b -r $K/lvs/gf180mcu.lvs -rd input=$D/$C.gds -rd topcell=$C -rd schematic=$D/$C.cdl \
+# KLayout LVS on a flat copy without subcell labels (scripts/flatten_gds.py; see common.mk KLAYOUT_LVS_FLAT)
+python3 $(dirname $0)/flatten_gds.py $D/$C.gds $V/lvs/$C.klayout.lvs/${C}_flat.gds
+klayout -b -r $K/lvs/gf180mcu.lvs -rd input=$V/lvs/$C.klayout.lvs/${C}_flat.gds -rd topcell=$C -rd schematic=$D/$C.cdl \
   -rd report=$V/lvs/$C.klayout.lvs/$C.lvsdb -rd target_netlist=$V/lvs/$C.klayout.lvs/${C}_extracted.cir \
   -rd run_mode=deep -rd metal_top=11K -rd mim_option=B -rd metal_level=5LM -rd poly_res=1k -rd mim_cap=2 \
   -rd spice_net_names=true -rd spice_comments=false -rd check_ports=true -rd combine=true \

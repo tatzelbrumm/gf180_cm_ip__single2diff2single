@@ -22,8 +22,11 @@ STDCELLS = os.path.join(PDK_ROOT, PDK, "libs.ref", "gf180mcu_as_sc_mcu7t3v3", "s
 
 
 def models(corner="typical"):
+    """FET corner plus the diode section of the same direction (the Avalon diode_2 cell needs diode models)."""
+    dio = {"ff": "diode_ff", "ss": "diode_ss"}.get(corner, "diode_typical")
     return (f".include {NGDIR}/design.ngspice\n"
-            f".lib {NGDIR}/sm141064.ngspice {corner}\n")
+            f".lib {NGDIR}/sm141064.ngspice {corner}\n"
+            f".lib {NGDIR}/sm141064.ngspice {dio}\n")
 
 
 def netlist(cell):
