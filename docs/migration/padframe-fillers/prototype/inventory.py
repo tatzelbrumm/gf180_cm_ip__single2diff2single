@@ -9,8 +9,9 @@ for l in f:
 # lambda 0.05um? magscale a b: internal unit = lambda*a/b ; gf180 lambda=0.05um
 u=0.005
 W={l.split()[0].split('__')[-1]:float(l.split()[1]) for l in open(sys.argv[2])}
+X0={l.split()[0].split('__')[-1]:float(l.split()[2]) for l in open(sys.argv[2]) if len(l.split())>2}  # abutment box x0 (wide pads)
 for i in insts:
-    a1,b1,c,d,e,f2=i['t'];cn=i['cell'].split('__')[-1]; x0,y0,x1,y1=0,0,W.get(cn,75)*200,(355 if cn=='cor' else 350)*200
+    a1,b1,c,d,e,f2=i['t'];cn=i['cell'].split('__')[-1]; x0,y0,x1,y1=X0.get(cn,0)*200,0,(X0.get(cn,0)+W.get(cn,75))*200,(355 if cn=='cor' else 350)*200
     xs=[a1*x+b1*y+c for x,y in((x0,y0),(x1,y1))];ys=[d*x+e*y+f2 for x,y in((x0,y0),(x1,y1))]
     i['bb']=[min(xs)*u,min(ys)*u,max(xs)*u,max(ys)*u]
 pads=[i for i in insts if 'gf180' in i['cell'] or 'cm_io' in i['cell']]

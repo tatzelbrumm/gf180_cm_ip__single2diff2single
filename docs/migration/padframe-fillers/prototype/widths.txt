@@ -18,3 +18,5 @@ gf180mcu_ocd_io__vss 75.000
 gf180_cm_io__asig_in 75
 gf180_cm_io__asig_out 75
 gf180_cm_io__asig_out_w 170
+gf180_cm_io__asig_in_w3_3 135 -30
+gf180_cm_io__asig_out_w3_3 135 -30
