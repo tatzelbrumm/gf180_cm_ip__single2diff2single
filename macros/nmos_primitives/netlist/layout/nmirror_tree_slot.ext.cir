@@ -11,14 +11,14 @@
 * net 3 vbp
 * net 4 ni
 * net 5 vss
-* device instance $1 r0 *1 3.48,4.57 nfet_06v0
+* device instance $1 r0 *1 5.32,6.41 nfet_06v0
 M$1 5 4 5 5 nfet_06v0 L=6U W=3U AS=1.17P AD=1.17P PS=6.06U PD=6.06U
-* device instance $2 r0 *1 10.08,4.57 nfet_06v0
+* device instance $2 r0 *1 11.92,6.41 nfet_06v0
 M$2 4 4 5 5 nfet_06v0 L=6U W=6U AS=1.8P AD=1.8P PS=8.4U PD=8.4U
-* device instance $4 r0 *1 23.28,4.57 nfet_06v0
+* device instance $4 r0 *1 25.12,6.41 nfet_06v0
 M$4 3 4 5 5 nfet_06v0 L=6U W=6U AS=1.8P AD=1.8P PS=8.4U PD=8.4U
-* device instance $6 r0 *1 36.48,4.57 nfet_06v0
+* device instance $6 r0 *1 38.32,6.41 nfet_06v0
 M$6 2 4 5 5 nfet_06v0 L=6U W=6U AS=1.8P AD=1.8P PS=8.4U PD=8.4U
-* device instance $8 r0 *1 49.68,4.57 nfet_06v0
+* device instance $8 r0 *1 51.52,6.41 nfet_06v0
 M$8 1 4 5 5 nfet_06v0 L=6U W=3U AS=0.9P AD=0.9P PS=4.2U PD=4.2U
 .ENDS nmirror_tree_slot

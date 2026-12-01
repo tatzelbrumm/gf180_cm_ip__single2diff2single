@@ -380,6 +380,19 @@ class MosArray:
             self.box("nwell", ox0, oy0, ox1, oy1)
         self.box("dualgate", ox0, oy0, ox1, oy1)
         self.box("prbnd", ox0, oy0, ox1, oy1)
+        # origin at the lower-left corner of the outline
+        dx, dy = -ox0, -oy0
+        self.cell.transform(kdb.Trans(dx, dy))
+        for pn in self.info["pins"]:
+            pn["x"] = round(pn["x"] + dx / 1000, 3); pn["y"] = round(pn["y"] + dy / 1000, 3)
+        for f in self.info["fingers"]:
+            f["x"] = round(f["x"] + dx / 1000, 3)
+        for rw in self.info["rows"]:
+            rw["comp_y"] = tuple(round(v + dy / 1000, 3) for v in rw["comp_y"])
+            rw["sd_buses"] = {k: round(v + dy / 1000, 3) for k, v in rw["sd_buses"].items()}
+            rw["gate_buses"] = {k: round(v + dy / 1000, 3) for k, v in rw["gate_buses"].items()}
+            rw["comp_x"] = (round(dx / 1000, 3), round(rw["length"] + dx / 1000, 3))
+        ox0, oy0, ox1, oy1 = 0, 0, ox1 + dx, oy1 + dy
         self.info.update(outline=(ox0 / 1000, oy0 / 1000, ox1 / 1000, oy1 / 1000),
                          width=(ox1 - ox0) / 1000, height=(oy1 - oy0) / 1000,
                          area=round((ox1 - ox0) * (oy1 - oy0) / 1e6, 2), straps=list(straps),

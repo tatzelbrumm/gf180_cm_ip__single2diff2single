@@ -126,11 +126,22 @@ def nmirror(name="nmirror", legs=None, drains=None, gate="ni", source="vss", w=1
     return spec
 
 
+def nmirror_tree_slot(**k):
+    """NMOS mirror of the bias tree (`bias_tree_pd`): the diode NI that receives `iref` (drain = gate
+    `ni`) and the sinks NBP (`vbp`), NABP (`vabp`), NBPC (`vbpc`), common source `vss`. Slot form: one
+    row, 1-D common centroid, for the strip under the `papst_text` art (height <= 33 um)."""
+    return nmirror(name="nmirror_tree_slot", rows=1, **k)
+
+
+def nmirror_tree_pad(**k):
+    """The same mirror, pad form: two rows, point-symmetric (2-D common centroid), for the about 70 um
+    wide free area of a pad. NBPC has one leg, so it cannot be centred in two rows (offset below)."""
+    return nmirror(name="nmirror_tree_pad", rows=2, **k)
+
+
 PRIMITIVES = {
-    # bias tree NMOS mirror (input side NI + sinks NBP, NABP, NBPC), slot form: one row
-    "nmirror_tree_slot": lambda **k: nmirror(name="nmirror_tree_slot", rows=1, **k),
-    # the same, pad form: two rows (2-D common centroid), narrower
-    "nmirror_tree_pad": lambda **k: nmirror(name="nmirror_tree_pad", rows=2, **k),
+    "nmirror_tree_slot": nmirror_tree_slot,
+    "nmirror_tree_pad": nmirror_tree_pad,
 }
 
 
