@@ -30,3 +30,9 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   0.30.12, Magic 8.3.706 with PDK tech loading, netgen 1.5.332, xschem 3.4.8RC, CACE 2.11.0 (log `/foss/repair.log`).
   On `migration` at `d20e6fe` with a new bullet in `COMMON_RULES.md` section 3; all eleven sessions told to merge
   and run it. Python re-implementations of DRC/LVS do not count as acceptance.
+- 15:45: accepted `g1-klayout-flow` @ `4aec2da` by rerun (FLOW.md section 7; ACCEPTANCE.md), merged into `migration`
+  (`5678683`, `3823e0e`), told the primitive, macro and pad-device sessions.
+- 15:41 to 17:00: all sessions (and this one) stopped on the account's 5-hour usage limit. My worker restarted.
+- 17:05: owner asked (message to me) for a CACE test of matched variation, macro quantities free, overall spec
+  checked, with attention to 6 V devices at 3 V: written as item 5 of `G1_test_decks_TASK.md` (`160eb85`), sent to
+  `g1-test-decks`. Resumed the eight working sessions, `g1-klayout-flow` only to wrap up.
