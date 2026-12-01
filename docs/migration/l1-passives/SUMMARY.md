@@ -21,9 +21,10 @@ before `scripts/primitives/gf180prim` existed); their checks call `gf180prim.che
    beside the ring `sub`. Integration joins them.
 5. **`cap_nmos_06v0` gets LVPWELL over its COMP** (as the PDK PCell draws it outside DNWELL too); otherwise the
    KLayout LVS deck does not extract it.
-6. **Bandgap passives follow g2-slot DEVICES.md v2** (branch `claude/g2-slot`, `0c6abd5`): R1A / R1B / R0 / RC
-   built from one unit stripe of 1 x 6.63 um, 32 / 29 / 5 / 11 stripes (all within +-0.7 % of the schematic; the
-   schematic should be back-annotated to these segments); PNPs Q1 : Q2 = 1 : 8 `pnp_05p00x05p00`.
+6. **Bandgap passives follow g2-slot DEVICES.md v3** (branch `claude/g2-slot`, 19:00 UTC): R1A / R1B / R0 / RC and
+   the vcm resistor RVCM built from one unit stripe of 1 x 7.90 um, 32 / 29 / 3 / 9 / 27 stripes (R1A, R1B, R0, RVCM
+   within 0.81 % of the schematic, RC -3.4 %; the schematic should be back-annotated to these segments); RVCM in its
+   own cell `rvcm` for outside the art box; PNPs Q1 : Q2 = 1 : 8 `pnp_05p00x05p00`.
 7. Not built: the two small diodes of the IHP `d2s_sp2k` next to the 2 kOhm resistors (a diode, not a passive of this
    list).
 8. **Input pad load capacitors 10 x 10 um** (g2-input-pad DEVICES.md v4, coordinator's decision for area).
@@ -54,6 +55,7 @@ Command for all rows: `source .designinit && bash scripts/primitives/passives/ru
 | `rtie_pair` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
 | `pnp8` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
 | `bg_res` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
+| `rvcm` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
 
 Die-coverage rules (whole-die density, reported on any single cell, `docs/PAD_STRUCTURES.md` 14.2): `DCF.1b`, `DCF.1d`,
 `PL.8`, `M1.4` to `M5.4`, `MT.3`. The shared flow runs the deck without the density deck and reports 743 rules with no
@@ -71,7 +73,7 @@ Constraints of the task file:
 | --- | --- |
 | Metal1 / Metal2 only | all cells **[V]** (layers of every GDS file read back) |
 | width about 70 um for pad primitives | widest pad primitive `capm_pair` 50.68 um, `deg_r6` 43.40 um; fit in the pads' free zones D0-D3: `PRIMITIVES.md` section 6 **[V]** |
-| slot primitives under `papst_text` 33 um high or less | `pnp8` 29.84, `capb_cb` 17.77, `bg_res` 17.41 um **[V]**; `capb_vref` / `capb_vcm` go outside the art box (g2-slot), 41.77 / 29.77 um |
+| slot primitives under `papst_text` 33 um high or less | `pnp8` 29.84, `bg_res` 18.08 um **[V]**; `capb_cb` (17.77) and `rvcm` (14.49) now go outside the box (DEVICES.md v3); `capb_vref` / `capb_vcm` go outside the art box (g2-slot), 41.77 / 29.77 um |
 | Dualgate, 6 V spacings, no deep n-well | Dualgate over every cell except `pnp8` (the PDK's PNP cell has none; the device has no 6 V variant, and both LVS decks extract it as `pnp_05p00x05p00`); no DNWELL and no Via2 / Metal3 to Metal5 in any cell (checked on the GDS files) **[V]** |
 | common centroid / interdigitated, dummies at both ends, same orientation and current direction | `deg_r6`/`deg_r4`, `bg_res`: common centroid in x, mirrored current direction, 2 dummies per end; `rser_pair`, `rtie_pair`: 1 dummy per end; `pnp8`: 3 x 3 centroid; `capl_pair` / `capm_pair`: mirror-symmetric pairs **[V]** by construction (`PRIMITIVES.md`) |
 | no routing over matched devices | no metal over resistor bodies or PNP emitters other than their own; the `ea` strip of `pnp8` crosses the bottom-centre Q2 emitter on Metal2 (no via) **[V]** |
@@ -99,9 +101,9 @@ noted.
 
 ## Open problems
 
-- **Bandgap:** `bg_res` uses 6.63 um unit stripes (the best ratio accuracy); their heads (2.5 % of the resistance,
-  TC -7.9e-3 / K in the model) make the chains' TC about -1.1e-3 / K instead of -0.95e-3 / K. The bandgap should be
-  re-simulated with the drawn segments. A 10 x 10 um emitter would not fit the strip as 3 x 3.
+- **Bandgap:** `bg_res` / `rvcm` use 7.90 um unit stripes; their heads (2.1 % of the resistance, TC -7.9e-3 / K in
+  the model) make the chains' TC about -1.09e-3 / K instead of -0.97e-3 / K of the pads' stripes. The bandgap and vcm
+  should be re-simulated with the drawn segments. RVCM in its own cell matches `bg_res` only as two separate rows do. A 10 x 10 um emitter would not fit the strip as 3 x 3.
 - **Resistor matching cannot be simulated:** the PDK's `ppolyf_u_1k` model has no mismatch parameters
   (`sm141064.ngspice`: `mc_rsh_ppolyf_u_1k = 0`, `mc_dw_ppolyf_u_1k = 0`; only global corners). Matching of the
   degeneration resistors is by layout only. **[V]** for the model, **[I]** for the consequence.
@@ -124,7 +126,7 @@ cd <repository root>
 pip install --break-system-packages docopt-ng
 export USER=root
 source .designinit
-bash scripts/primitives/passives/run_all.sh            # all 15 cells: generate, check, draw (about 6 min)
+bash scripts/primitives/passives/run_all.sh            # all 16 cells: generate, check, draw (about 6 min)
 bash scripts/primitives/passives/run_all.sh deg_r6     # one cell
 ```
 

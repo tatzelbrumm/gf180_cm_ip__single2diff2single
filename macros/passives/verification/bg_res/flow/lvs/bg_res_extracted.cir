@@ -1,9 +1,9 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:40
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:46
 
 .SUBCKT bg_res e2 ea eb sub vpc vpg vssr
-R$1 sub sub sub 1657.5 ppolyf_u_1k_6p0 L=6.63U W=4U
-R$40 eb e2 sub 33150 ppolyf_u_1k_6p0 L=33.15U W=1U
-R$52 vpg vpc sub 72930 ppolyf_u_1k_6p0 L=72.93U W=1U
-R$70 eb vssr sub 192270 ppolyf_u_1k_6p0 L=192.27U W=1U
-R$78 vssr ea sub 212160 ppolyf_u_1k_6p0 L=212.16U W=1U
+R$1 sub sub sub 1975 ppolyf_u_1k_6p0 L=7.9U W=4U
+R$37 eb vssr sub 229100 ppolyf_u_1k_6p0 L=229.1U W=1U
+R$38 eb e2 sub 23700 ppolyf_u_1k_6p0 L=23.7U W=1U
+R$50 vpg vpc sub 71100 ppolyf_u_1k_6p0 L=71.1U W=1U
+R$74 vssr ea sub 252800 ppolyf_u_1k_6p0 L=252.8U W=1U
 .ENDS bg_res

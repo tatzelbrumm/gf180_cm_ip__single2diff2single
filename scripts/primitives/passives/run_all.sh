@@ -64,9 +64,11 @@ sel rtie_pair && gen rtie_pair rpair --w 1 --l 5 --res ng:dvss,pg:dvdd
 # Bandgap (slot, under the art): PNP array 1 : 8, 3 x 3 common centroid of pnp_05p00x05p00 (IHP bg_pnp_c; October GF180
 # ClassABBiasBG: Q1 m=1, Q2 m=8 of pnp_05p00x05p00)
 sel pnp8 && gen pnp8 pnp_array
-# Bandgap resistors of bg_core_pd (g2-slot DEVICES.md v2, branch claude/g2-slot 0c6abd5): ppolyf_u_1k_6p0 W 1 um,
-# R1A 216 (ea-vss), R1B 196 (eb-vss), R0 34 (eb-e2), RC 75 um (vpg-vpc). One unit stripe 1 x 6.63 um (7.01 kOhm):
-# R1A 32, R1B 29, R0 5, RC 11 stripes, the count set with the smallest ratio error (all within +-0.7 %, R1A/R1B 0.14 %).
-# Odd chains end on the bottom edge: eb (R1B, R0) and vpg there; ea, vssr, e2, vpc on the top edge.
-sel bg_res && gen bg_res bg_res --unit-l 6.63 --res R1A:ea:vssr:32,R1B:vssr:eb:29,R0:e2:eb:5,RC:vpc:vpg:11
+# Bandgap resistors of bg_core_pd and the vcm resistor RVCM (g2-slot DEVICES.md v3, 19:00 UTC): ppolyf_u_1k_6p0
+# W 1 um, R1A 259 (ea-vss), R1B 235 (eb-vss), R0 24 (eb-e2), RC 75 um (vpg-vpc); RVCM 216 um (ivcm-vss), same segment.
+# One unit stripe 1 x 7.90 um (8.32 kOhm): R1A 32, R1B 29, R0 3, RC 9, RVCM 27 stripes, the count set with the smallest
+# ratio error over R1A / R1B / R0 / RVCM (all within 0.8 %; RC -3.4 %, compensation only). Odd chains end on the bottom
+# edge: eb (R1B, R0), vpg; RVCM's vss end vssv. bg_res under the art, rvcm outside the box (DEVICES.md v3).
+sel bg_res && gen bg_res bg_res --unit-l 7.90 --res R1A:ea:vssr:32,R1B:vssr:eb:29,R0:e2:eb:3,RC:vpc:vpg:9
+sel rvcm && gen rvcm bg_res --unit-l 7.90 --res RVCM:ivcm:vssv:27
 exit 0

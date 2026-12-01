@@ -193,7 +193,7 @@ Pictures: [capl_pair](img/capl_pair.png), [capm_pair](img/capm_pair.png), [capb_
 
 ---
 
-## 5. Slot primitives under `papst_text`: `pnp8`, `bg_res` (and `capb_cb`)
+## 5. Slot primitives: `pnp8`, `bg_res`, `rvcm` (and `capb_cb`)
 
 The strip under the art is 37.35 um high (common rules, section 2); slot primitives are to be 33 um or less. All three
 are Metal1 / Metal2 only.
@@ -201,7 +201,8 @@ are Metal1 / Metal2 only.
 | Cell | Height (um) | Width (um) | Fits 33 um |
 | --- | --- | --- | --- |
 | `pnp8` | 29.84 | 29.84 | yes, 3.2 um to spare |
-| `bg_res` | 17.41 | 117.60 | yes |
+| `bg_res` | 18.08 | 112.00 | yes |
+| `rvcm` (outside the box) | 14.49 | 47.60 | yes |
 | `capb_cb` | 17.77 | 18.44 | yes |
 
 ### `pnp8`: bandgap PNP array 1 : 8
@@ -231,30 +232,34 @@ single stripe whose far end is a pin on the bottom edge. Pairs are split evenly 
 resistors and a right half that mirrors it; odd pairs and the single stripes go to the centre: every resistor has
 its centroid at the centre of the row; R1A and R1B are interdigitated.
 
-**Values:** the bandgap of g2-slot DEVICES.md v2 (branch `claude/g2-slot`, `0c6abd5`,
-`macros/bg_core_pd/netlist/source/bg_core_pd.spice`): `ppolyf_u_1k_6p0` W 1 um, R1A 216 um, R1B 196 um, R0 34 um,
-RC 75 um. All four are built from one unit stripe of 1 x 6.63 um (7.01 kOhm typ, 25 C); the counts are the integer set
-with the smallest ratio error among unit lengths 6 to 25 um (search in the run log); longer units cost several percent
-in the ratios.
+**Values:** g2-slot DEVICES.md v3 (branch `claude/g2-slot`, 19:00 UTC; `macros/bg_core_pd/netlist/source/bg_core_pd.spice`
+there: `r1a=259u r0=24u r1b=235u rc=75u`, W 1 um), and the vcm resistor RVCM of `vcm_rb` (1 x 216 um, `ivcm` to vss),
+which must use the same segment. All five are built from one unit stripe of 1 x 7.90 um (8.32 kOhm typ, 25 C); the
+counts are the integer set with the smallest ratio error over R1A, R1B, R0 and RVCM among unit lengths 5 to 25 um
+(search in the run log; the 5.86 um set is 0.36 % at worst but needs 134 stripes instead of 100).
 
-| Resistor | Ends (top / bottom edge) | Stripes | R drawn (typ, 25 C) | Schematic | Difference |
-| --- | --- | --- | --- | --- | --- |
-| R1A | ea / vssr, both top | 32 | 224.3 kOhm | 222.8 kOhm | +0.67 % |
-| R1B | vssr (top) / eb (bottom) | 29 | 203.2 kOhm | 202.2 kOhm | +0.54 % |
-| R0 | e2 (top) / eb (bottom) | 5 | 35.04 kOhm | 35.21 kOhm | -0.49 % |
-| RC | vpc (top) / vpg (bottom) | 11 | 77.09 kOhm | 77.46 kOhm | -0.48 % |
+| Resistor | Cell | Ends (top / bottom edge) | Stripes | R drawn (typ, 25 C) | Schematic | Difference |
+| --- | --- | --- | --- | --- | --- | --- |
+| R1A | `bg_res` | ea / vssr, both top | 32 | 266.1 kOhm | 267.1 kOhm | -0.35 % |
+| R1B | `bg_res` | vssr (top) / eb (bottom) | 29 | 241.2 kOhm | 242.3 kOhm | -0.47 % |
+| R0 | `bg_res` | e2 (top) / eb (bottom) | 3 | 24.95 kOhm | 24.91 kOhm | +0.17 % |
+| RC | `bg_res` | vpc (top) / vpg (bottom) | 9 | 74.85 kOhm | 77.46 kOhm | -3.37 % (compensation only) |
+| RVCM | `rvcm` | ivcm (top) / vssv (bottom) | 27 | 224.6 kOhm | 222.8 kOhm | +0.81 % |
 
-R1A / R1B ratio: 0.14 % from the schematic. Schematic values by the same model formula (`rstripes.r_seg`) for one
-stripe of the schematic's length. **[V]** by formula.
+Ratios: R1A / R1B +0.13 %, RVCM / R1A +1.16 %. Schematic values by the model formula (`rstripes.r_seg`) for one stripe
+of the schematic's length. **[V]** by formula. The schematic should be back-annotated to these segments.
 
-Note for the bandgap: a 6.63 um stripe carries 2.5 % of its resistance in the two heads, whose temperature coefficient
-in the model is -7.92e-3 / K against -0.94e-3 / K of the body (`sm141064.ngspice:38861-38866`), so the chain's first-
-order TC is about -1.1e-3 / K instead of -0.95e-3 / K of a long stripe like the pads' 36.3 um. A simulation with the
-drawn segments (schematic back-annotated to 32 / 29 / 5 / 11 segments of 6.63 um) shows its effect. **[I]**
+Note for the bandgap: a 7.90 um stripe carries 2.1 % of its resistance in the two heads, whose temperature coefficient
+in the model is -7.92e-3 / K against -0.94e-3 / K of the body (`sm141064.ngspice:38861-38866`), so the chains' first-
+order TC is about -1.09e-3 / K instead of -0.97e-3 / K of the pads' 36.3 um stripes. **[I]** The back-annotated
+simulation shows its effect.
 
-Size 117.60 x 17.41 um (2047 um2), 2 dummies per end, 8 track rows on top, 1 on the bottom. Pins (Metal2): top edge
-(y 17.41) ea 5.6, vpc 11.2, e2 30.8, vssr 112.0; bottom edge (y 0) eb 57.4, vpg 58.8; ring `sub` (Metal1 label at
-(0.8, 8.7)). `vssr` (R1A / R1B to ground, `vss` in the core) and `sub` (the ring) are separate pins, one net in the slot.
+`bg_res`: 112.00 x 18.08 um (2025 um2), under the art; pins (Metal2) top edge (y 18.08): ea 5.6, vpc 16.8, e2 57.4,
+vssr 106.4; bottom edge (y 0): eb 54.6, vpg 56.0; ring `sub` (Metal1 label at (0.8, 9.04)).
+`rvcm`: 47.60 x 14.49 um (690 um2), outside the art box with the bypass (DEVICES.md v3); pins ivcm (5.6, top edge
+y 14.49), vssv (22.4, bottom edge); ring `sub`. Same stripe, orientation and pitch as `bg_res`; it matches `bg_res` as
+well as two separate rows can (the slot places them apart).
+`vssr`, `vssv` (to ground, `vss` in the slot) and `sub` (the rings) are separate pins, one net in the slot.
 New values: change the `--res` spec (name:a:b:stripes) and `--unit-l` in `run_all.sh`, rerun.
 
 ### Checks of section 5
