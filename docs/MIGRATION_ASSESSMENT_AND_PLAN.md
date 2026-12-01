@@ -166,3 +166,24 @@ already finished.
 | **D6** | Trim bits for the bandgap on digital inputs | yes, with a default code that works untrimmed |
 | **D7** | Facts to obtain from the harness owner: which MIM (metal pair) is on the shuttle, top metal thickness, deep n-well in a slot, tapeout date | the owner asks; G1 starts without them, G2c needs the first three |
 | **D8** | Who coordinates, and with which model and effort the sessions run | a fresh coordinating session started from this file; model and effort are the owner's choice |
+
+## 7. Decisions of 2026-12-01
+
+The owner answered section 6 on 2026-12-01 (chat log of the session on `sudel_buecher`). His answers, and what
+follows from each; where a consequence is my reading, it is marked **[I]** and open to correction.
+
+| | Answer | Consequence for the plan |
+| --- | --- | --- |
+| D1 | "yes, 5V devices, although in practice this ring may be operated at 3.3V" | 6 V devices (`*_06v0`) in the pads. The circuits must work with the ring at 3.3 V as well as at 5 V **[I]**: design supply range 3.0 to 5.5 V, voltage ranges stated per supply. The October schematics (3.3 V devices) are reworked |
+| D2 | "yes in a first shot" | IHP limits kept; ranges re-derived in G2 |
+| D3 | "keep in place unless you have to move them out of the way of your layout agents" | resistor-and-diode block stays; moving it is a layout-stage option, with its supply taps redrawn |
+| D4 | "eventually, yes: https://github.com/tatzelbrumm/gf180_cm_slot16/. But work in gf180_cm_ip__single2diff2single branches for development" | development on branches of this repository; delivery to `tatzelbrumm/gf180_cm_slot16` (exists, `main` at `0033b25` **[V]**) at stage G5 |
+| D5 | "ask me when you want to push yourself" | no push to `tatzelbrumm/gf180mcu_ocd_chipalooza` or `tatzelbrumm/gf180_cm_slot16` without asking first |
+| D6 | "no trim bits for the bandgap, but an optional Oguey-Aebischer reference. Both should match the devices used for input and output pads, and the devices used in input and output pads should match where feasible" | G2c: bandgap and Oguey-Aebischer reference both in 6 V devices, selectable; no trim. G2a / G2b share unit cells and device sizes; the references and the replica bias use the same devices. The October Oguey-Aebischer port fails its supply rejection limit **[R5]** and is redone |
+| D7 | "when in doubt, don't use extra process features. Makes the pad design more portable across process options. Final review date is 4 November 2027." | no MIM, no deep n-well. **[I]** this also argues for the plain poly resistor `ppolyf_u` (350 Ohm/sq) over the optional `ppolyf_u_1k`; the unit cell's degeneration resistor then needs about three times the squares, which costs pad area. G1b quantifies it before the choice is fixed |
+| D8 | asked for my opinion on model and effort; see the session's reply of 2026-12-01 | open until the owner decides |
+
+Changes to section 5.2 that follow: stage G1a characterises the 6 V devices at 3.3 V and at 5 V supply; the
+improvement list of section 4 loses MIM, deep n-well and trimming; what remains as improvement over the IHP design
+is the supply headroom at 5 V, the secondary protection of the input, and the simpler level shifting.
+
