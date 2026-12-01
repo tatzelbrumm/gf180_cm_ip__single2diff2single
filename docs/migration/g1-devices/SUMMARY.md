@@ -3,7 +3,7 @@
 Session `g1-devices`, branch `claude/g1-devices` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, 2026-12-01.
 Testbenches and drivers: `testbenches/devices/`. Tables (CSV): `docs/migration/g1-devices/data/`.
 Models: `/foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice` (`design.ngspice` included first), ngspice-47.
-Foundry numbers: `google/gf180mcu-pdk`, `docs/physical_verification/design_manual/` (cloned read only; commit not recorded,
+Foundry numbers: `google/gf180mcu-pdk`, `docs/physical_verification/design_manual/` (cloned read only, commit `de3240d7529a6970437ac3344820aaae7839f215`,
 checked 2026-12-01) and `docs/analog/spice/elec_specs/tables_clear/` of the same repository.
 
 Status tags: **[V]** verified by a simulation or by reading the cited file in this session, **[I]** inferred, **[U]** unverified.
@@ -258,7 +258,6 @@ Note: the statement in `docs/launch/COMMON_RULES.md` that the mismatch model "ig
 * The IHP Miller pair's +-3 % is not reproduced (section 5); the swing it needs does not fit a 3.0 V supply in a symmetric arrangement.
 * The `_dss` simulation is DC and drain capacitance only; the transient behaviour of the output stage with the pad is the output pad session's job. No simulation of reverse conduction (source and drain swapped) was done.
 * Operating-point self-heating is not modelled; the DC sweeps of the 296 um NMOS reach 100 mA and more.
-* The manual folder commit of `google/gf180mcu-pdk` was not recorded (shallow sparse clone, 2026-12-01).
 * Hot-carrier lifetime at 5.5 V for L = 0.7 .. 1 um is not quantified by the PDK (no aging model, no HCI tables found in the manual); the manual's guidance is qualitative.
 
 ## 10. Rerun everything
