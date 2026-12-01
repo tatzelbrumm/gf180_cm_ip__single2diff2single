@@ -52,3 +52,25 @@
   patches on `c66d733` reproduces the tree of `1521c0c`.
 - Report updated: stripes-per-side table, pick `absorb=0,6` (135 um) for both slot 16 pads, slot 15 `absorb=8,0`.
   Pushed `29dc75c` on `claude/padframe-fillers`.
+
+## 2026-12-01 (about 22:20 to 23:10 UTC): owner's requirements of 22:25 (symmetric, byte-identical default, upstream-based branch)
+
+- Coordinator messages relayed the decision (COMMON_RULES section 2 "Wide pads", `4dce405`) and the owner's 22:25
+  requirements (`PADFRAME_FILLER_TASK.md`, `cf15893`); checked in the files on `migration`.
+- Upstream `main` `fd1c3ba` cloned: no `custom_pads/`, custom pads come through `setup_custom.sh` into `magic/custom_io/`;
+  its `parse_config.py` has no custom pad types ("Bad pad type gf180_cm_io__*" on its own `config.txt`, pre-existing).
+- Design: template untouched; `scripts/wide_pads.py` replaces the spacer lines beside a wide pad with explicit
+  `place_pad_<side>` lines (n fewer fill10), so absent fields leave the output byte-identical.
+- Upstream branch `wide-custom-pads`: `eeb6596`, `135b8ad`, `5719015`, `5405869`. Byte test: original vs patched
+  scripts on unmodified and comment-patched `config.txt`: `gen_padframe.tcl`, `gf180mcu_padframe.v`,
+  `chipalooza_frame_wrapper.v` identical (`cmp`), logs identical.
+- Fork branch `wide-custom-pads-cm` on `c66d733`: cherry-picks, hooks re-applied (`a221c6b`; byte test identical),
+  checks + `make_wide_pad.py` (`035b4f2`), slot 16 `absorb=3` (`ce71601`), note (`dc0a6f0`).
+- First padframe run printed `Bad cell path` for the rails cell (the instance inherits the pad's path); fixed by copying
+  the rails cell next to the wide pad in `make_wide_pad.py`. Rerun clean (only the known logo line).
+- Tests: placement (only slot 16 pads and the runs beside them change, bond pads in place), wrapper labels of slots
+  15/16/17 identical, abutment check `custom_bad 0`, edge check ok, width mismatch stops `make config`, `absorb=1` on a
+  plain right-edge pad shifts the following pads by 10 / 20 um (composition reproduced).
+- `add_repo` not retried (refused before). Branches delivered as bundles and format-patch series in
+  `docs/migration/padframe-fillers/fork_patches/` (old one-sided patches removed); `git am` reproduces both trees.
+- Report section 6 (symmetric sizing, pick n = 3, parameter, branches, evidence). Pushed `91eb182`.
