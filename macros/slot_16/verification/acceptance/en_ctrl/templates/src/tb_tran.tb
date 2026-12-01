@@ -1,0 +1,33 @@
+** INCLUDE head_model.inc
+** BLOCK SOURCES
+* ---- tran_en: enable 0 -> 3.3 V at 1 us, back at 2 us (both supplies up)
+*      tran_vdd5 (scen = 1): enable high, the slot's vdd_5v0 ramps to 0 V from 1 us to 2 us (power gate opened);
+*      en_3v3 must fall (fail-safe, driven low from the 3.3 V side)
+.param scen=CACE{scenario=0} v3=CACE{vdd3=3.3} v5=CACE{vdd=5.0}
+V3 vdd3 0 dc {v3}
+V5 vdd5 0 dc {v5} pwl(0 {v5} 1u {v5} 2u {(scen > 0.5) ? 0 : v5} 10u {(scen > 0.5) ? 0 : v5})
+Ven enable 0 dc 0 pwl(0 {(scen > 0.5) ? 3.3 : 0} 1u {(scen > 0.5) ? 3.3 : 0} 1.001u 3.3 2u 3.3 2.001u {(scen > 0.5) ? 3.3 : 0} 10u {(scen > 0.5) ? 3.3 : 0})
+Vrs refsel 0 dc 0
+Cen en_3v3 0 CACE[CACE{cload=50}*1e-15]
+Rpd en_3v3 0 1e9
+Cenb en_3v3_b 0 CACE[CACE{cload=50}*1e-15]
+Csel sel_bg 0 50f
+XDUT vdd3 vdd5 0 enable refsel en_3v3 en_3v3_b sel_bg en_ctrl
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12
+.option warn=1
+.control
+save v(enable) v(en_3v3)
+tran 0.5n 5u
+let ven = v(en_3v3)
+let ton = 1.0005u
+let toff = 2.0005u
+meas tran ton when ven=CACE[CACE{vdd3=3.3}/2] rise=1 from=1u
+meas tran toff when ven=CACE[CACE{vdd3=3.3}/2] fall=1 from=1u
+let td_on = ton - 1.0005u
+let td_off = toff - 2.0005u
+meas tran Ven_end find ven at=5u
+echo $&td_on $&td_off $&Ven_end > CACE{filename}_CACE{N}.data
+.endc
