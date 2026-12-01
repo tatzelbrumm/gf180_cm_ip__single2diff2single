@@ -1,35 +1,23 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:15
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:30
 
 .SUBCKT gate_drive_3v3 dvdd dvss in out
-X$1 dvdd \$2 in dvss dvdd dvss dvss gf180mcu_as_sc_mcu7t3v3__inv_2
-X$2 in dvdd dvss dvdd dvss gf180mcu_as_sc_mcu7t3v3__diode_2
-X$3 dvdd dvss dvdd dvss dvss gf180mcu_as_sc_mcu7t3v3__fillcap_4
-X$4 dvdd dvss gf180mcu_as_sc_mcu7t3v3__tap_2
-X$5 dvdd dvss dvdd dvss dvss gf180mcu_as_sc_mcu7t3v3__fillcap_4
-X$6 dvdd dvss gf180mcu_as_sc_mcu7t3v3__tap_2
-M$1 \$3 \$2 dvdd dvdd pfet_03v3 L=0.28U W=11.04U AS=3.1188P AD=3.45P PS=16.94U
-+ PD=17.42U
-M$9 out \$3 dvdd dvdd pfet_03v3 L=0.28U W=44.16U AS=11.73P AD=12.0612P
-+ PS=62.54U PD=63.02U
-M$41 out \$3 dvss dvss nfet_03v3 L=0.28U W=32U AS=8.5P AD=8.74P PS=50U PD=50.48U
-M$73 \$3 \$2 dvss dvss nfet_03v3 L=0.28U W=8U AS=2.26P AD=2.5P PS=13.52U PD=14U
-D$81 dvss in diode_nd2ps_03v3 A=0.209P P=1.83U
-D$82 in dvdd diode_pd2nw_03v3 A=0.2295P P=1.93U
-.ENDS gate_drive_3v3
-
-.SUBCKT gf180mcu_as_sc_mcu7t3v3__diode_2 DIODE VDD VSS \$4 \$5
-.ENDS gf180mcu_as_sc_mcu7t3v3__diode_2
-
-.SUBCKT gf180mcu_as_sc_mcu7t3v3__fillcap_4 VDD VSS \$5 \$6 SUB
-M$1 VDD \$3 \$1 \$5 pfet_03v3 L=1.03U W=1.08U AS=0.5292P AD=0.4752P PS=3.14U
+M$1 dvdd \$8 \$7 dvdd pfet_03v3 L=1.03U W=1.08U AS=0.5292P AD=0.4752P PS=3.14U
 + PD=3.04U
-M$2 \$3 \$1 VSS SUB nfet_03v3 L=1.03U W=1U AS=0.49P AD=0.44P PS=2.98U PD=2.88U
-.ENDS gf180mcu_as_sc_mcu7t3v3__fillcap_4
-
-.SUBCKT gf180mcu_as_sc_mcu7t3v3__inv_2 VDD Y A VSS \$5 \$6 SUB
-M$1 Y A VDD \$5 pfet_03v3 L=0.28U W=2.76U AS=0.966P AD=0.966P PS=5.54U PD=5.54U
-M$3 Y A VSS SUB nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
-.ENDS gf180mcu_as_sc_mcu7t3v3__inv_2
-
-.SUBCKT gf180mcu_as_sc_mcu7t3v3__tap_2 VDD VSS
-.ENDS gf180mcu_as_sc_mcu7t3v3__tap_2
+M$2 out \$6 dvdd dvdd pfet_03v3 L=0.28U W=44.16U AS=11.73P AD=12.0612P
++ PS=62.54U PD=63.02U
+M$34 \$6 \$5 dvdd dvdd pfet_03v3 L=0.28U W=11.04U AS=3.1188P AD=3.45P PS=16.94U
++ PD=17.42U
+M$42 \$5 in dvdd dvdd pfet_03v3 L=0.28U W=2.76U AS=0.966P AD=0.966P PS=5.54U
++ PD=5.54U
+M$44 dvdd \$3 \$2 dvdd pfet_03v3 L=1.03U W=1.08U AS=0.5292P AD=0.4752P PS=3.14U
++ PD=3.04U
+M$45 \$8 \$7 dvss dvss nfet_03v3 L=1.03U W=1U AS=0.49P AD=0.44P PS=2.98U
++ PD=2.88U
+M$46 out \$6 dvss dvss nfet_03v3 L=0.28U W=32U AS=8.5P AD=8.74P PS=50U PD=50.48U
+M$78 \$6 \$5 dvss dvss nfet_03v3 L=0.28U W=8U AS=2.26P AD=2.5P PS=13.52U PD=14U
+M$86 \$5 in dvss dvss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$88 \$3 \$2 dvss dvss nfet_03v3 L=1.03U W=1U AS=0.49P AD=0.44P PS=2.98U
++ PD=2.88U
+D$89 dvss in diode_nd2ps_03v3 A=0.209P P=1.83U
+D$90 in dvdd diode_pd2nw_03v3 A=0.2295P P=1.93U
+.ENDS gate_drive_3v3
