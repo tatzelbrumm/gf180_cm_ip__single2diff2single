@@ -1,62 +1,62 @@
-typical    -40  3.0 vcm=1.1010 vref=0.5009 gh=1.8153 xp=0.4124 vdd-vbp=1.243 iref=5.000uA idd=24.98uA
-typical    -40  3.3 vcm=1.2492 vref=0.5035 gh=2.1147 xp=0.4149 vdd-vbp=1.244 iref=5.000uA idd=25.05uA
-typical    -40  5.0 vcm=1.8022 vref=0.5177 gh=3.3458 xp=0.4395 vdd-vbp=1.248 iref=5.000uA idd=25.60uA
-typical    -40  5.5 vcm=1.8298 vref=0.5234 gh=3.4037 xp=0.4462 vdd-vbp=1.250 iref=5.000uA idd=25.96uA
-typical     27  3.0 vcm=1.1662 vref=0.6008 gh=1.8705 xp=0.4962 vdd-vbp=1.198 iref=5.000uA idd=25.00uA
-typical     27  3.3 vcm=1.3137 vref=0.6037 gh=2.1695 xp=0.4990 vdd-vbp=1.199 iref=5.000uA idd=25.06uA
-typical     27  5.0 vcm=1.8678 vref=0.6190 gh=3.4226 xp=0.5265 vdd-vbp=1.203 iref=5.000uA idd=25.53uA
-typical     27  5.5 vcm=1.8981 vref=0.6252 gh=3.4860 xp=0.5339 vdd-vbp=1.205 iref=5.000uA idd=25.85uA
-typical    125  3.0 vcm=1.2554 vref=0.7371 gh=1.9501 xp=0.6094 vdd-vbp=1.129 iref=5.000uA idd=25.03uA
-typical    125  3.3 vcm=1.3994 vref=0.7403 gh=2.2470 xp=0.6127 vdd-vbp=1.129 iref=5.000uA idd=25.09uA
-typical    125  5.0 vcm=1.9476 vref=0.7571 gh=3.5083 xp=0.6440 vdd-vbp=1.133 iref=5.000uA idd=25.48uA
-typical    125  5.5 vcm=1.9811 vref=0.7643 gh=3.5785 xp=0.6524 vdd-vbp=1.135 iref=5.000uA idd=25.75uA
-ff         -40  3.0 vcm=1.1551 vref=0.4761 gh=1.9528 xp=0.3909 vdd-vbp=1.108 iref=5.000uA idd=25.24uA
-ff         -40  3.3 vcm=1.2957 vref=0.4786 gh=2.2480 xp=0.3938 vdd-vbp=1.108 iref=5.000uA idd=25.32uA
-ff         -40  5.0 vcm=1.6464 vref=0.4926 gh=3.0518 xp=0.4183 vdd-vbp=1.112 iref=5.000uA idd=25.88uA
-ff         -40  5.5 vcm=1.6734 vref=0.4988 gh=3.1074 xp=0.4255 vdd-vbp=1.114 iref=5.000uA idd=26.27uA
-ff          27  3.0 vcm=1.2166 vref=0.5701 gh=2.0092 xp=0.4697 vdd-vbp=1.060 iref=5.000uA idd=25.26uA
-ff          27  3.3 vcm=1.3499 vref=0.5728 gh=2.2999 xp=0.4734 vdd-vbp=1.061 iref=5.000uA idd=25.33uA
-ff          27  5.0 vcm=1.7038 vref=0.5878 gh=3.1162 xp=0.5000 vdd-vbp=1.065 iref=5.000uA idd=25.81uA
-ff          27  5.5 vcm=1.7336 vref=0.5947 gh=3.1776 xp=0.5080 vdd-vbp=1.067 iref=5.000uA idd=26.16uA
-ff         125  3.0 vcm=1.2957 vref=0.6976 gh=2.0873 xp=0.5756 vdd-vbp=0.988 iref=5.000uA idd=25.29uA
-ff         125  3.3 vcm=1.4215 vref=0.7006 gh=2.3716 xp=0.5804 vdd-vbp=0.988 iref=5.000uA idd=25.35uA
-ff         125  5.0 vcm=1.7713 vref=0.7171 gh=3.1837 xp=0.6096 vdd-vbp=0.992 iref=5.000uA idd=25.76uA
-ff         125  5.5 vcm=1.8048 vref=0.7250 gh=3.2528 xp=0.6189 vdd-vbp=0.995 iref=5.000uA idd=26.06uA
-ss         -40  3.0 vcm=1.1835 vref=0.5269 gh=1.6773 xp=0.4347 vdd-vbp=1.378 iref=5.000uA idd=24.71uA
-ss         -40  3.3 vcm=1.1992 vref=0.5296 gh=1.9768 xp=0.4374 vdd-vbp=1.378 iref=5.000uA idd=24.79uA
-ss         -40  5.0 vcm=1.9254 vref=0.5441 gh=3.5621 xp=0.4602 vdd-vbp=1.382 iref=5.000uA idd=25.33uA
-ss         -40  5.5 vcm=1.9839 vref=0.5494 gh=3.6939 xp=0.4680 vdd-vbp=1.384 iref=5.000uA idd=25.66uA
-ss          27  3.0 vcm=1.1324 vref=0.6330 gh=1.7299 xp=0.5239 vdd-vbp=1.335 iref=5.000uA idd=24.74uA
-ss          27  3.3 vcm=1.2613 vref=0.6360 gh=2.0293 xp=0.5268 vdd-vbp=1.335 iref=5.000uA idd=24.81uA
-ss          27  5.0 vcm=1.9845 vref=0.6516 gh=3.6157 xp=0.5520 vdd-vbp=1.339 iref=5.000uA idd=25.26uA
-ss          27  5.5 vcm=2.0601 vref=0.6574 gh=3.7876 xp=0.5610 vdd-vbp=1.341 iref=5.000uA idd=25.55uA
-ss         125  3.0 vcm=1.2041 vref=0.7786 gh=1.8061 xp=0.6453 vdd-vbp=1.268 iref=5.000uA idd=24.78uA
-ss         125  3.3 vcm=1.3533 vref=0.7819 gh=2.1055 xp=0.6485 vdd-vbp=1.269 iref=5.000uA idd=24.84uA
-ss         125  5.0 vcm=2.0617 vref=0.7992 gh=3.6830 xp=0.6771 vdd-vbp=1.272 iref=5.000uA idd=25.21uA
-ss         125  5.5 vcm=2.1549 vref=0.8057 gh=3.8966 xp=0.6877 vdd-vbp=1.274 iref=5.000uA idd=25.46uA
-fs         -40  3.0 vcm=1.1057 vref=0.4817 gh=1.7201 xp=0.3955 vdd-vbp=1.337 iref=5.000uA idd=25.10uA
-fs         -40  3.3 vcm=1.1950 vref=0.4842 gh=2.0196 xp=0.3980 vdd-vbp=1.337 iref=5.000uA idd=25.19uA
-fs         -40  5.0 vcm=1.8716 vref=0.4980 gh=3.5062 xp=0.4211 vdd-vbp=1.341 iref=5.000uA idd=25.76uA
-fs         -40  5.5 vcm=1.9060 vref=0.5032 gh=3.5809 xp=0.4276 vdd-vbp=1.343 iref=5.000uA idd=26.12uA
-fs          27  3.0 vcm=1.1075 vref=0.5771 gh=1.7732 xp=0.4754 vdd-vbp=1.294 iref=5.000uA idd=25.13uA
-fs          27  3.3 vcm=1.2568 vref=0.5799 gh=2.0726 xp=0.4780 vdd-vbp=1.294 iref=5.000uA idd=25.19uA
-fs          27  5.0 vcm=1.9318 vref=0.5946 gh=3.5758 xp=0.5036 vdd-vbp=1.298 iref=5.000uA idd=25.69uA
-fs          27  5.5 vcm=1.9728 vref=0.6003 gh=3.6657 xp=0.5109 vdd-vbp=1.300 iref=5.000uA idd=26.00uA
-fs         125  3.0 vcm=1.1932 vref=0.7068 gh=1.8502 xp=0.5825 vdd-vbp=1.226 iref=5.000uA idd=25.17uA
-fs         125  3.3 vcm=1.3416 vref=0.7098 gh=2.1492 xp=0.5855 vdd-vbp=1.227 iref=5.000uA idd=25.22uA
-fs         125  5.0 vcm=2.0039 vref=0.7259 gh=3.6520 xp=0.6146 vdd-vbp=1.231 iref=5.000uA idd=25.63uA
-fs         125  5.5 vcm=2.0535 vref=0.7324 gh=3.7617 xp=0.6230 vdd-vbp=1.233 iref=5.000uA idd=25.90uA
-sf         -40  3.0 vcm=1.1553 vref=0.5207 gh=1.9092 xp=0.4296 vdd-vbp=1.151 iref=5.000uA idd=24.85uA
-sf         -40  3.3 vcm=1.3014 vref=0.5234 gh=2.2076 xp=0.4324 vdd-vbp=1.151 iref=5.000uA idd=24.93uA
-sf         -40  5.0 vcm=1.7271 vref=0.5382 gh=3.1714 xp=0.4582 vdd-vbp=1.155 iref=5.000uA idd=25.45uA
-sf         -40  5.5 vcm=1.7537 vref=0.5444 gh=3.2259 xp=0.4654 vdd-vbp=1.157 iref=5.000uA idd=25.80uA
-sf          27  3.0 vcm=1.2229 vref=0.6253 gh=1.9661 xp=0.5175 vdd-vbp=1.104 iref=5.000uA idd=24.87uA
-sf          27  3.3 vcm=1.3647 vref=0.6282 gh=2.2622 xp=0.5208 vdd-vbp=1.104 iref=5.000uA idd=24.93uA
-sf          27  5.0 vcm=1.7943 vref=0.6441 gh=3.2458 xp=0.5494 vdd-vbp=1.108 iref=5.000uA idd=25.38uA
-sf          27  5.5 vcm=1.8235 vref=0.6510 gh=3.3058 xp=0.5575 vdd-vbp=1.110 iref=5.000uA idd=25.70uA
-sf         125  3.0 vcm=1.3142 vref=0.7684 gh=2.0469 xp=0.6370 vdd-vbp=1.031 iref=5.000uA idd=24.90uA
-sf         125  3.3 vcm=1.4485 vref=0.7717 gh=2.3380 xp=0.6413 vdd-vbp=1.032 iref=5.000uA idd=24.96uA
-sf         125  5.0 vcm=1.8764 vref=0.7893 gh=3.3281 xp=0.6734 vdd-vbp=1.035 iref=5.000uA idd=25.33uA
-sf         125  5.5 vcm=1.9091 vref=0.7973 gh=3.3950 xp=0.6827 vdd-vbp=1.038 iref=5.000uA idd=25.60uA
-VCM min 1.1010 max 2.1549
+typical    -40  3.0 vcm=1.1548 vref=0.5009 vdd-vbp=1.243 iref=5.000uA idd=20.92uA
+typical    -40  3.3 vcm=1.1548 vref=0.5035 vdd-vbp=1.244 iref=5.000uA idd=20.99uA
+typical    -40  5.0 vcm=1.1548 vref=0.5177 vdd-vbp=1.248 iref=5.000uA idd=21.39uA
+typical    -40  5.5 vcm=1.1549 vref=0.5234 vdd-vbp=1.250 iref=5.000uA idd=21.61uA
+typical     27  3.0 vcm=1.0751 vref=0.6008 vdd-vbp=1.198 iref=5.000uA idd=20.94uA
+typical     27  3.3 vcm=1.0751 vref=0.6037 vdd-vbp=1.199 iref=5.000uA idd=21.00uA
+typical     27  5.0 vcm=1.0751 vref=0.6190 vdd-vbp=1.203 iref=5.000uA idd=21.35uA
+typical     27  5.5 vcm=1.0751 vref=0.6252 vdd-vbp=1.205 iref=5.000uA idd=21.54uA
+typical    125  3.0 vcm=1.0026 vref=0.7371 vdd-vbp=1.129 iref=5.000uA idd=20.96uA
+typical    125  3.3 vcm=1.0026 vref=0.7403 vdd-vbp=1.129 iref=5.000uA idd=21.02uA
+typical    125  5.0 vcm=1.0027 vref=0.7571 vdd-vbp=1.133 iref=5.000uA idd=21.32uA
+typical    125  5.5 vcm=1.0027 vref=0.7643 vdd-vbp=1.135 iref=5.000uA idd=21.49uA
+ff         -40  3.0 vcm=0.9243 vref=0.4761 vdd-vbp=1.108 iref=5.000uA idd=21.14uA
+ff         -40  3.3 vcm=0.9243 vref=0.4786 vdd-vbp=1.108 iref=5.000uA idd=21.20uA
+ff         -40  5.0 vcm=0.9243 vref=0.4926 vdd-vbp=1.112 iref=5.000uA idd=21.62uA
+ff         -40  5.5 vcm=0.9244 vref=0.4988 vdd-vbp=1.114 iref=5.000uA idd=21.87uA
+ff          27  3.0 vcm=0.8604 vref=0.5701 vdd-vbp=1.060 iref=5.000uA idd=21.14uA
+ff          27  3.3 vcm=0.8604 vref=0.5728 vdd-vbp=1.061 iref=5.000uA idd=21.20uA
+ff          27  5.0 vcm=0.8604 vref=0.5878 vdd-vbp=1.065 iref=5.000uA idd=21.57uA
+ff          27  5.5 vcm=0.8604 vref=0.5947 vdd-vbp=1.067 iref=5.000uA idd=21.80uA
+ff         125  3.0 vcm=0.8023 vref=0.6976 vdd-vbp=0.988 iref=5.000uA idd=21.17uA
+ff         125  3.3 vcm=0.8023 vref=0.7006 vdd-vbp=0.988 iref=5.000uA idd=21.22uA
+ff         125  5.0 vcm=0.8023 vref=0.7171 vdd-vbp=0.992 iref=5.000uA idd=21.54uA
+ff         125  5.5 vcm=0.8023 vref=0.7250 vdd-vbp=0.995 iref=5.000uA idd=21.74uA
+ss         -40  3.0 vcm=1.3854 vref=0.5269 vdd-vbp=1.378 iref=5.000uA idd=20.70uA
+ss         -40  3.3 vcm=1.3854 vref=0.5296 vdd-vbp=1.378 iref=5.000uA idd=20.78uA
+ss         -40  5.0 vcm=1.3854 vref=0.5441 vdd-vbp=1.382 iref=5.000uA idd=21.17uA
+ss         -40  5.5 vcm=1.3854 vref=0.5494 vdd-vbp=1.384 iref=5.000uA idd=21.36uA
+ss          27  3.0 vcm=1.2898 vref=0.6330 vdd-vbp=1.335 iref=5.000uA idd=20.73uA
+ss          27  3.3 vcm=1.2898 vref=0.6360 vdd-vbp=1.335 iref=5.000uA idd=20.79uA
+ss          27  5.0 vcm=1.2898 vref=0.6516 vdd-vbp=1.339 iref=5.000uA idd=21.13uA
+ss          27  5.5 vcm=1.2898 vref=0.6574 vdd-vbp=1.341 iref=5.000uA idd=21.30uA
+ss         125  3.0 vcm=1.2030 vref=0.7786 vdd-vbp=1.268 iref=5.000uA idd=20.76uA
+ss         125  3.3 vcm=1.2030 vref=0.7819 vdd-vbp=1.269 iref=5.000uA idd=20.82uA
+ss         125  5.0 vcm=1.2030 vref=0.7992 vdd-vbp=1.272 iref=5.000uA idd=21.11uA
+ss         125  5.5 vcm=1.2030 vref=0.8057 vdd-vbp=1.274 iref=5.000uA idd=21.25uA
+fs         -40  3.0 vcm=1.1545 vref=0.4817 vdd-vbp=1.337 iref=5.000uA idd=21.01uA
+fs         -40  3.3 vcm=1.1545 vref=0.4842 vdd-vbp=1.337 iref=5.000uA idd=21.08uA
+fs         -40  5.0 vcm=1.1545 vref=0.4980 vdd-vbp=1.341 iref=5.000uA idd=21.49uA
+fs         -40  5.5 vcm=1.1545 vref=0.5032 vdd-vbp=1.343 iref=5.000uA idd=21.70uA
+fs          27  3.0 vcm=1.0747 vref=0.5771 vdd-vbp=1.294 iref=5.000uA idd=21.02uA
+fs          27  3.3 vcm=1.0747 vref=0.5799 vdd-vbp=1.294 iref=5.000uA idd=21.09uA
+fs          27  5.0 vcm=1.0748 vref=0.5946 vdd-vbp=1.298 iref=5.000uA idd=21.44uA
+fs          27  5.5 vcm=1.0748 vref=0.6003 vdd-vbp=1.300 iref=5.000uA idd=21.63uA
+fs         125  3.0 vcm=1.0022 vref=0.7068 vdd-vbp=1.226 iref=5.000uA idd=21.05uA
+fs         125  3.3 vcm=1.0022 vref=0.7098 vdd-vbp=1.227 iref=5.000uA idd=21.11uA
+fs         125  5.0 vcm=1.0022 vref=0.7259 vdd-vbp=1.231 iref=5.000uA idd=21.41uA
+fs         125  5.5 vcm=1.0022 vref=0.7324 vdd-vbp=1.233 iref=5.000uA idd=21.58uA
+sf         -40  3.0 vcm=1.1551 vref=0.5207 vdd-vbp=1.151 iref=5.000uA idd=20.84uA
+sf         -40  3.3 vcm=1.1551 vref=0.5234 vdd-vbp=1.151 iref=5.000uA idd=20.91uA
+sf         -40  5.0 vcm=1.1552 vref=0.5382 vdd-vbp=1.155 iref=5.000uA idd=21.30uA
+sf         -40  5.5 vcm=1.1552 vref=0.5444 vdd-vbp=1.157 iref=5.000uA idd=21.52uA
+sf          27  3.0 vcm=1.0755 vref=0.6253 vdd-vbp=1.104 iref=5.000uA idd=20.85uA
+sf          27  3.3 vcm=1.0755 vref=0.6282 vdd-vbp=1.104 iref=5.000uA idd=20.91uA
+sf          27  5.0 vcm=1.0755 vref=0.6441 vdd-vbp=1.108 iref=5.000uA idd=21.25uA
+sf          27  5.5 vcm=1.0755 vref=0.6510 vdd-vbp=1.110 iref=5.000uA idd=21.45uA
+sf         125  3.0 vcm=1.0030 vref=0.7684 vdd-vbp=1.031 iref=5.000uA idd=20.87uA
+sf         125  3.3 vcm=1.0030 vref=0.7717 vdd-vbp=1.032 iref=5.000uA idd=20.92uA
+sf         125  5.0 vcm=1.0031 vref=0.7893 vdd-vbp=1.035 iref=5.000uA idd=21.22uA
+sf         125  5.5 vcm=1.0031 vref=0.7973 vdd-vbp=1.038 iref=5.000uA idd=21.40uA
+VCM min 0.8023 max 1.3854
 VREF min 0.4761 max 0.8057

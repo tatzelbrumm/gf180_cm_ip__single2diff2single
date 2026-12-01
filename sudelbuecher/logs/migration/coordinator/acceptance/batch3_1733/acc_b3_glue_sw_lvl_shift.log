@@ -1,0 +1,77 @@
+mkdir -p verification/drc
+sak-drc.sh -d -m -f "*" -w verification/drc layout/sw_lvl_shift.gds
+[INFO] DEBUG is enabled!
+[INFO] flag -m is set.
+[INFO] flag -f is set to <*>.
+[INFO] flag -w is set to <verification/drc>.
+[INFO] gf180mcu PDK selected.
+[INFO] Using layout file <layout/sw_lvl_shift.gds>.
+[INFO] Running DRC of <layout/sw_lvl_shift.gds>.
+[INFO] Results are put into </home/user/acc_l1-logic-macros/macros/glue/sw_lvl_shift/verification/drc>.
+[INFO] Launching Magic DRC...
+[INFO] Magic runs DRC on the .gds file.
+---
+[INFO] Magic DRC is clean!
+---
+CONGRATULATIONS! No DRC errors in <sw_lvl_shift> found!
+      .-"""""-.
+    .'  _   _  '.
+   /   (o) (o)   \
+  |       <       |
+  |    \_____/    |
+   \             /
+    '.         .'
+      '-.....-'
+---
+[DONE] Bye!
+mkdir -p verification/lvs
+mkdir -p netlist/layout
+make magic-lvs-netlist CELL=sw_lvl_shift
+make[1]: Entering directory '/home/user/acc_l1-logic-macros/macros/glue/sw_lvl_shift'
+mkdir -p netlist/schematic
+xschem -s -r -x -q --rcfile schematic/xschem/xschemrc --command ' \
+	set spiceprefix 1; \
+	set lvs_netlist 0; \
+	set top_is_subckt 1; \
+	set lvs_ignore 1; \
+	set ev_precision 5; \
+	set netlist_dir netlist/schematic; \
+	xschem set netlist_name [file tail [file rootname [xschem get current_name]]]_magic.spice; \
+	xschem netlist \
+' schematic/xschem/sw_lvl_shift.sch
+Using run time directory XSCHEM_SHAREDIR = /foss/tools/xschem/share/xschem
+Sourcing /foss/tools/xschem/share/xschem/xschemrc init file
+Sourcing schematic/xschem/xschemrc init file
+pdk installation: using /foss/pdks
+180MCU_MODELS: /foss/pdks/gf180mcuD/libs.tech/ngspice
+setup_tcp_bespice: success : listening to TCP port: 2022
+
+make[1]: Leaving directory '/home/user/acc_l1-logic-macros/macros/glue/sw_lvl_shift'
+# sak-lvs.sh appends the standard cell netlist only when it netlists the .sch itself, not for -s <netlist>: do it here.
+sak-lvs.sh -d -w verification/lvs -s netlist/schematic/sw_lvl_shift_magic.spice -l layout/sw_lvl_shift.gds -c sw_lvl_shift
+[INFO] DEBUG is enabled!
+[INFO] flag -w is set to <verification/lvs>.
+[INFO] flag -s is set to <netlist/schematic/sw_lvl_shift_magic.spice>.
+[INFO] flag -l is set to <layout/sw_lvl_shift.gds>.
+[INFO] flag -c is set to <sw_lvl_shift>.
+[INFO] gf180mcu PDK selected.
+[INFO] Using SPICE/CDL netlist file </home/user/acc_l1-logic-macros/macros/glue/sw_lvl_shift/netlist/schematic/sw_lvl_shift_magic.spice>.
+[INFO] Using layout file </home/user/acc_l1-logic-macros/macros/glue/sw_lvl_shift/layout/sw_lvl_shift.gds>.
+[INFO] Running LVS of </home/user/acc_l1-logic-macros/macros/glue/sw_lvl_shift/layout/sw_lvl_shift.gds> vs </home/user/acc_l1-logic-macros/macros/glue/sw_lvl_shift/netlist/schematic/sw_lvl_shift_magic.spice>.
+[INFO] Using SPICE/CDL netlist </home/user/acc_l1-logic-macros/macros/glue/sw_lvl_shift/netlist/schematic/sw_lvl_shift_magic.spice>...
+[INFO] Extracting netlist from layout </home/user/acc_l1-logic-macros/macros/glue/sw_lvl_shift/layout/sw_lvl_shift.gds>...
+[INFO] Run netgen...
+---
+[INFO] Magic+Netgen LVS errors found! Please check </home/user/acc_l1-logic-macros/macros/glue/sw_lvl_shift/verification/lvs/sw_lvl_shift.magic.lvs/sw_lvl_shift.lvs.out>!
+---
+LVS ERRORS FOUND! Please check the report(s) above!
+      .-"""""-.
+    .'  _   _  '.
+   /   (o) (o)   \
+  |       <       |
+  |     _____     |
+   \             /
+    '.         .'
+      '-.....-'
+---
+make: *** [../common.mk:326: magic-lvs] Error 1

@@ -74,3 +74,45 @@ leg-to-leg 0.7 %; BG 1.5 %; replica vref sigma 30 mV OA-fed but 5.2 mV ideal-fed
 enlarging the replica's BNC / SF / PBNC did not change it, 28.7 .. 29.8 mV).
 
 **18:10 SUMMARY.md** (44e64ff) with the first criteria, the acceptance table, open problems and the rerun commands.
+
+**18:20 Glue cells.** `macros/glue` on `migration` (xgate, level_shift_5v, hv_inv_1, no README): `hv_inv_1` replaces my
+en_3v3 inverter stand-in (slot results unchanged); `level_shift_5v` is the same latch as `sw_lvl_shift`, so the
+fail-safe gap stays; `l1-logic-macros` told what the slot needs.
+
+**18:30 Start-up / PSRR, well leakage.** `startup_psrr.py` written. n-well junction leakage on the averaging node (old
+vcm design) at 125 C: -20.5 mV worst (`rb_well_leakage.txt`).
+
+**18:40 vcm redesign.** Coordinator's LIMIT_CHANGES (17:25): vcm constant 1.15 V, 1.1 .. 1.2 V over corners and
+3.0 .. 5.5 V. IHP band-centre replica gave 1.10 .. 2.18 V. New: vcm = I_BG x RVCM (216 um ppolyf_u_1k_6p0) via the
+unit OTA. Bandgap retuned for flat I x R_unit (R0 34 -> 24 um, R1 x 1.2: span 0.42 % over -40 .. 125 C). BG core always
+on; BG distribution legs switched by TSN / TSP / SPU; mode block gets `bs`. Result: vcm 1.118 .. 1.182 V over all 60
+joint corners (constant ideal 5 uA: 0.829 .. 1.432 V); BG tracking I x R_unit +-2.9 %. MC: vcm sigma 19.4 mV.
+
+**19:00 DEVICES.md v3** (c3268af): under-art 17.9k um2 -> RVCM and CB moved outside with the bypass: 16.6k um2.
+
+**19:15 SUMMARY.md rewritten** (ac06585). Not run: g1-test-decks' CACE decks (no CACE in this container; the
+pad_ref_rb deck's pin list lacks ivcm).
+
+**19:30 Environment repair.** `bash scripts/env/repair_setup.sh` (coordinator's script, read first): APT_OK, MAGIC_OK,
+NETGEN_OK, CACE_OK (2.11.0), REPAIR_DONE 62 s.
+
+**19:35 g1-test-decks decks on the design.** `pad_ref_rb`: first run all "Error" (the deck header loads no bipolar
+models; the bandgap in my wrapper needs them) -> `.lib ... bjt_typical` in the generated model; rerun: vcm passes all
+IHP bands; fails: Ib 32 uA vs 25 uA (wrapper includes the bandgap core), vref IHP temperature bands, mismatch rows (IHP
+vcm band). `en_ctrl`: sel_bg failed in case 3 (deck: selection independent of enable) -> `bs` no longer gated by
+enable (harmless); rerun: all functional rows pass; static current in case 4 (vdd_3v3 off, vdd_5v0 on) 66 uA: the
+shifter latch, open problem 1. Limits not changed.
+
+**19:55 vcm recentred.** LIMIT_CHANGES revised 17:57: vcm 1.12 V within 1.08 .. 1.15 V. RVCM 216 -> 209 um:
+1.082 .. 1.144 V over all joint corners (bbf8984).
+
+**20:20 Slot modes rerun** with vcm 1.12 V (default vcm 1.085 / 1.098 / 1.124 / 1.141 V at 3.0 ss / 3.3 / 5.0 / 5.5 ff;
+all modes as before; c68d11d).
+
+**20:35 Top sheet.** `scripts/g2slot/gen_slot16_sheet.py` writes block symbols and `macros/slot_16/schematic/xschem/
+slot_16.sch` from the netlist (labels on every pin, PDK nfet_06v0, 0 V same-net sources); `check_slot16_sheet.py`
+netlists it with xschem and compares: 28 instances, MISMATCHES 0 (32d8ea1). Headless SVG export gave an empty file (no
+display); not pursued.
+
+Open at this point: input pad's vref (asked), the shifter fail-safe (l1-logic-macros), vcm margin 2.4 / 5.7 mV, the
+round-trip deck with the real pads.

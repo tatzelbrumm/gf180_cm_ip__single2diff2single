@@ -32,3 +32,28 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
 - 17:21 `tail_row` (bias trees of both pads, slot replica tails): clean, match at the first run.
 - 17:25 `tub_row` (slot replica followers and averaging diodes): clean, match.
 - 17:27 12 cells pushed (4e84ec9); chat log exported.
+- 17:30 to 17:40 Coordinator: pads' free zone is a 37.25 x 137 um strip plus 32.75 um bands; tails L 4 in both
+  pads. Unit arrays with L 4 and no outer substrate ring: 35.72 x 116.58 (4 units). New `unit_stack` (no channel,
+  8-finger tail stacks, all pins on the outer edges, a unit's a/b in one half): stack4 35.72 x 68.08 um, DRC clean
+  and LVS match at the first run.
+- 17:45 Outline convention of l1-nmos-arrays adopted in `pmos_build.finalize()`. First full rebuild: the two
+  channel unit arrays LVS MISMATCH: the pin extension had stretched the inside `vdd` / `vbp` pins sideways to the
+  nearest edge and shorted `vbp` to `vdd`. Fixed (only pins within 1.5 um of the N/S edge are extended); all 19
+  cells clean and matched again. `OUTLINES.md` generated from the JSON files; PRIMITIVES.md rewritten.
+- 17:55 l1-passives delivered `deg_r6_ab` / `deg_r4_ab` (a ends top, b ends bottom) and one-sided `deg_r3` /
+  `deg_r2`; pairing written into PRIMITIVES.md. Conventions agreed with l1-nmos-arrays.
+- 18:05 `g2-slot` DEVICES.md v3 (c3268af): regenerated `pmos_rb_tails` (BP, BT, PBNC), `pmos_rb_tubs` (BA, BB),
+  `pmos_bg_mirror` (+ PBV, 2 x 6 slots), split the BG cascodes by gate (`pmos_bg_cascodes` on vpc_bg,
+  `pmos_bg_leg_cascodes` on vpcl), switches + TSP, SPU. All clean and matched at the first run.
+- 18:15 Remaining small PMOS: `pmos_d2s_switches` (XIEP, XSA, XSABP, XBPC), BPC into `pmos_s2d_pd_switches`,
+  `pmos_d2s_classab_tubs` (FPL, ABP, RP2), `pmos_slot_misc` (MS1A, MS1B, MS1, TGP). `pmos_slot_misc` first run:
+  V1.3a + M1.3 + LVS mismatch: MS1's 0.3 um COMP holds no contact (0.22 + 2 x 0.07 = 0.36 needed), so its drain
+  was unconnected, and the narrow drain strip had no via landing. Fixed: Metal1 landing pad under every switch
+  drain via; MS1 drawn W 0.36 L 60 (same W/L), noted for back-annotation. 23 cells clean and matched.
+- 18:20 Full rebuild of all 23 cells (7 min): KLayout DRC 0, KLayout LVS match, negative tests fail, all 23.
+- 18:30 Secondary path added (`pmos_build.py --magic`, FLOW.md section 4). First run: Magic DRC 0 on all 23,
+  netgen match on 18, MISMATCH on the five unit arrays: Magic extracted 4 of their devices as `pfet_03v3`
+  (`pfet_03v3 (8->4)` in the netgen report). Cause: the tub / half subcells had no Dualgate of their own; Magic
+  extracts each cell alone, while KLayout's deep extraction used the parent's Dualgate. Fixed by writing every
+  primitive flat (`finalize()`); rebuilt the five, rerun: Magic DRC 0 and "Circuits match uniquely" on all 23.
+  Pushed ff6264e. Session work complete; staying available for the l2 sessions.

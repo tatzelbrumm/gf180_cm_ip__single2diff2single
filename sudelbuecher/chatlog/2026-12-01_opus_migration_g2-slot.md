@@ -8,7 +8,7 @@ Session `session_01XU3KH6pTLucUWETDmtd5F9`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:22; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-01 19:04; later turns are not in this file.
 
 ## Turn 1 — 16:03
 
@@ -3511,12 +3511,1406 @@ Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git 
 
 </details>
 
-*[Export chat log (in the cloud container).]*
+*[Export chat log (in the cloud container; 8 lines of output).]*
 
 <details><summary>command</summary>
 
 ```sh
 cd /home/user/sudel && J=$(ls ~/.claude/projects/*/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl) && O=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" $O "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 2>&1 | tail -2; wc -c $O; tail -5 sudelbuecher/chatlog/README.md
+```
+
+</details>
+
+*[Add chatlog README line and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -q "migration_g2-slot" sudelbuecher/chatlog/README.md || printf '\n[2026-12-01_opus_migration_g2-slot.md](2026-12-01_opus_migration_g2-slot.md)\n: Migration session `g2-slot` (branch `claude/g2-slot`): slot 16 circuits at schematic level: slot-pad interface, Oguey-Aebischer and bandgap references in 6 V devices, distribution with reference selection, replica bias (vcm, vref), control with harness stand-ins, slot_16 top with behavioural pads; corners, tracking, Monte Carlo, first criteria. The first message, shown as "User", is the session seed from the coordinating session. Results `docs/migration/g2-slot/SUMMARY.md` on that branch, run log `../logs/migration/g2-slot/RUNLOG.md`.\n' >> sudelbuecher/chatlog/README.md; git add sudelbuecher/chatlog && git commit -q -m "chatlog : migration g2-slot (export at 18:15 UTC)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && (git push -q origin sudel_buecher 2>&1 || (git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher && git push -q origin sudel_buecher)) | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+Milestone pushed on both branches. Checking whether `g1-test-decks`' decks or the pad netlists have reached `migration`.
+
+*[Check migration for test decks (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin && git log --oneline -8 origin/migration | cat; git ls-tree -r --name-only origin/migration | grep -c "slot_16/verification/acceptance"
+```
+
+</details>
+
+`macros/glue/` is on `migration` now (xgate, level_shift_5v, hv_inv_1). Merging and reading its README (cell pins, and the fail-safe answer).
+
+*[Merge migration, read glue README (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge -q --no-edit origin/migration 2>&1|tail -1; ls macros/glue; sed -n 1,200p macros/glue/README.md | grep -v "^$" | head -70
+```
+
+</details>
+
+*[Inspect glue cells (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue && ls */ | head -30; for c in xgate level_shift_5v hv_inv_1; do f=$(ls $c/netlist/*/*.spice $c/netlist/*.spice 2>/dev/null | head -1); echo "== $c $f"; grep -i "subckt\|^X\|^M" $f | cut -c1-110 | head -12; done; ls */README* 2>/dev/null
+```
+
+</details>
+
+*[Use glue hv_inv_1 in s16_ctrl and test (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='macros/s16_ctrl/netlist/source/s16_ctrl.spice'
+s=open(p).read()
+i=s.index("* --- 6 V inverter on any supply up to 5.5 V (stand-in for the harness's hv_inv_1)"); j=s.index(".ends hv_inv")+len(".ends hv_inv\n")
+s=s[:i]+s[j:]
+s=s.replace("XH1 vdd3 vss en5 en_3v3_b hv_inv\nXH2 vdd3 vss en_3v3_b en_3v3 hv_inv",
+"XH1 vdd3 en5 en_3v3_b vss hv_inv_1\nXH2 vdd3 en_3v3_b en_3v3 vss hv_inv_1")
+s=s.replace("* en_3v3 to the pads: made on vdd_3v3 from the 5 V-domain enable en5 by two 6 V inverters,",
+"* en_3v3 to the pads: made on vdd_3v3 from the 5 V-domain enable en5 by two hv_inv_1 of macros/glue (5 V devices),")
+open(p,'w').write(s)
+p='scripts/g2slot/slot_modes.py'
+s=open(p).read()
+s=s.replace('f".include {ROOT}/macros/slot_16/netlist/standins/pads_behavioural.spice\\n"','f".include {ROOT}/macros/slot_16/netlist/standins/pads_behavioural.spice\\n"\n       f".include {ROOT}/macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_magic.spice\\n"')
+open(p,'w').write(s)
+p='scripts/g2slot/devv.py'
+s=open(p).read()
+s=s.replace('FILES.append(f"{ROOT}/macros/slot_16/netlist/standins/analog_switch_small.spice")','FILES.append(f"{ROOT}/macros/slot_16/netlist/standins/analog_switch_small.spice")\nFILES.append(f"{ROOT}/macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_magic.spice")')
+s=s.replace('DEV = ("nfet_", "pfet_", "ppolyf", "cap_", "pnp_")','DEV = ("nfet_", "pfet_", "ppolyf", "cap_", "pnp_")')
+open(p,'w').write(s)
+EOF
+grep -n "hv_inv" macros/s16_ctrl/netlist/source/s16_ctrl.spice scripts/g2slot/slot_modes.py | head; grep -c "^\.end$" macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_magic.spice; cd scripts/g2slot && python3 -c "
+from slot_modes import *
+for c in ['default','disabled','v5_off_en1']:
+    vals,out=run_deck(deck(c,3.3)); print(c, vals.get('en3'), vals.get('en3b'), vals.get('vcm'), vals.get('iref0'))
+"
+```
+
+</details>
+
+Works with the glue cell. Committing, and telling `l1-logic-macros` exactly what the slot needs from the fail-safe shifter.
+
+*[Commit glue hv_inv_1 use (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/s16_ctrl scripts/g2slot && git commit -q -m "s16_ctrl : en_3v3 drivers are macros/glue hv_inv_1 (merged migration 1ad455a)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 2 to completed.  
+Set task 6 to completed.  
+Set task 5 to completed.  
+Set task 3 to in_progress.]*
+
+*[Find n-well diode model name (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "model diode_nw2ps_06v0\|subckt diode_nw2ps_06v0\|^\.model nw2ps\|diode_nw2ps_06v0" /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice | head -5
+```
+
+</details>
+
+*[Simulate vcm shift from n-well leakage at 125 C (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 - <<'EOF'
+import sys; sys.path.insert(0,'.')
+import rb_sweep
+from simlib import run_deck
+# n-well of SL1 / SL2 (bulk m) and of SU (bulk gh): about 12 x 10 um each (two 1u/4u PMOS + spacing, estimate)
+for c,t,v in [('ss',125,3.0),('ff',125,3.0),('typical',125,3.3),('ff',125,5.5)]:
+    out=[]
+    for leak in (0,1):
+        d=rb_sweep.deck(c,t,v,'oa')
+        if leak:
+            d=d.replace("XR vdd 0 irr","Dwm 0 xr.xc.m diode_nw2ps_06v0 area=120e-12 pj=44e-6\nDwg 0 xr.xc.gh diode_nw2ps_06v0 area=120e-12 pj=44e-6\nXR vdd 0 irr",1)
+        vals,o=run_deck(d); out.append(vals.get('vcm'))
+    print(c,t,v,'vcm no-leak %.4f with well diodes %.4f  shift %+.1f mV'%(out[0],out[1],1e3*(out[1]-out[0])))
+EOF
+```
+
+</details>
+
+*[Write start-up/PSRR script, spot test (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='docs/migration/g2-slot/SUMMARY.md'
+s=open(p).read()
+a=s.index("2. **The replica's averaging node `m`**"); b=s.index("3. **vcm at 3.0 V**")
+s=s[:a]+"""2. **The replica's averaging node `m`** (three PMOS diodes in series between gh and xp) is high-impedance with 6 V
+   devices at a 3.0 V ring: a 10 GOhm simulator shunt moved vcm by 160 mV at ss / 3.0 V. With the real n-well-to-
+   substrate junctions of the SU and SL wells (`diode_nw2ps_06v0`, 120 um2 / 44 um each, estimated) at 125 C the shift
+   is -20.5 mV at ss / 3.0 V and <= 0.1 mV at ff / 3.0 V, typical / 3.3 V, ff / 5.5 V (`results/rb_well_leakage.txt`).
+   Acceptable against the windows known so far; a bias current through the stack would remove it.
+"""+s[b:]
+open(p,'w').write(s)
+EOF
+printf "vcm shift from the n-well junctions of the replica's averaging wells (diode_nw2ps_06v0 area 120 um2, pj 44 um on m and on gh), OA-fed, rb_sweep deck:\nss 125 C 3.0 V: 1.2071 -> 1.1866 V (-20.5 mV)\nff 125 C 3.0 V: -0.1 mV\ntypical 125 C 3.3 V: -0.1 mV\nff 125 C 5.5 V: -0.0 mV\n(inline script in scripts/g2slot, 2026-12-01 18:30 UTC; deck: rb_sweep.deck with two D elements added)\n" > docs/migration/g2-slot/results/rb_well_leakage.txt; cat > scripts/g2slot/startup_psrr.py <<'EOF'
+"""Start-up and supply rejection of the two references with the distribution (iout = S2D leg into an NMOS diode).
+Start-up: vdd and enable ramp 0 -> V in 1 us; t90 = time after the ramp end at which iout first reaches 90 % of its
+settled value. Supply rejection: vdd = V + 0.1 V sin(2 pi f t); peak-to-peak of iout over the last 4 periods,
+reported as (delta I / I) / delta V in %/V at 1 kHz, 100 kHz, 1 MHz. Typical unless stated."""
+import sys, os, json
+sys.path.insert(0, os.path.dirname(__file__))
+from simlib import header, run_deck, MOS_CORNERS, TEMPS
+import dist_sweep
+
+def startup(ref, c, t, v):
+    d = dist_sweep.deck(c, t, v, ref=ref, tstop=60e-6)
+    d = d.replace(f"PWL(0 0 5u {v})", f"PWL(0 0 1u {v})")
+    d = d.replace("echo MEAS idd $&idd", "echo MEAS idd $&idd\nlet i90 = 0.9*i1\nmeas tran t90 when i(vam1)=$&i90 cross=1\necho MEAS t90 $&t90")
+    vals, _ = run_deck(d)
+    return vals.get("i1"), vals.get("t90", float("nan")) - 1e-6
+
+def psrr(ref, v, f):
+    per = 1.0 / f
+    tstop = 60e-6 + 6 * per
+    d = dist_sweep.deck("typical", 27, v, ref=ref, tstop=tstop)
+    d = d.replace(f"Vdd vdd 0 PWL(0 0 5u {v})", f"Vdd vdd 0 SIN({v} 0.1 {f} 60u)")
+    d = d.replace("tran 0.2u", f"tran {min(per/50, 0.2e-6):.3g}")
+    d = d.replace("echo MEAS idd $&idd", f"meas tran imax max i(vam1) from={tstop-4*per} to={tstop}\nmeas tran imin min i(vam1) from={tstop-4*per} to={tstop}\necho MEAS imax $&imax\necho MEAS imin $&imin")
+    vals, _ = run_deck(d)
+    i0 = (vals["imax"] + vals["imin"]) / 2
+    return (vals["imax"] - vals["imin"]) / i0 / 0.2 * 100
+
+if __name__ == "__main__":
+    lines = []
+    for ref in ("oa", "bg"):
+        ts = []
+        for c in MOS_CORNERS:
+            for t in TEMPS:
+                for v in (3.0, 5.5):
+                    i, t90 = startup(ref, c, t, v)
+                    ts.append(t90)
+                    lines.append(f"{ref} startup {c:8s} {t:4d} C {v} V: iout {i*1e6:.3f} uA, t90 after ramp {t90*1e6:.2f} us")
+        lines.append(f"{ref} START-UP t90 after a 1 us ramp: {min(ts)*1e6:.2f} .. {max(ts)*1e6:.2f} us over 5 MOS corners x 3 T x 3.0 / 5.5 V")
+        for v in (3.3, 5.0):
+            r = [psrr(ref, v, f) for f in (1e3, 1e5, 1e6)]
+            lines.append(f"{ref} SUPPLY at {v} V (typical, 27 C): {r[0]:.3f} / {r[1]:.3f} / {r[2]:.3f} %/V at 1 kHz / 100 kHz / 1 MHz")
+        print("\n".join(lines[-3:]), flush=True)
+    open(sys.argv[1], "w").write("\n".join(lines) + "\n")
+EOF
+cd scripts/g2slot && python3 -c "
+from startup_psrr import *
+print(startup('oa','typical',27,3.3), startup('bg','ss',-40,3.0))
+print(psrr('oa',3.3,1e5))
+"
+```
+
+</details>
+
+*[Run start-up and PSRR checks (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 startup_psrr.py ../../docs/migration/g2-slot/results/startup_psrr.txt
+```
+
+</details>
+
+While that runs, checking whether the pad sessions have published corner-checked windows or netlists I can wire into `slot_16`.
+
+*[Check pad branches for windows/netlists (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git fetch -q origin && for b in g2-input-pad g2-output-pad; do echo "== $b"; git log --oneline -3 origin/claude/$b | cat; done; git show origin/claude/g2-output-pad:docs/migration/g2-output-pad/SUMMARY.md 2>/dev/null | grep -i -A8 "vref window\|window" | head -30
+```
+
+</details>
+
+`g1-test-decks` appears merged into `migration`, and the output pad wrote `AREA_OPTIONS.md` (what could move from the pad into the slot — that would hit my area budget). Checking both.
+
+*[Check migration decks and output pad area options (in the cloud container; 65 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -3 origin/migration | cat; git ls-tree -r --name-only origin/migration | grep "slot_16/verification/acceptance" | grep -v "results\|templates" ; git show origin/claude/g2-output-pad:docs/migration/g2-output-pad/AREA_OPTIONS.md | head -40
+```
+
+</details>
+
+The coordinator has set limits in `LIMIT_CHANGES.md`: "vcm set to 1.15 V (1.1 to 1.2 V)", plus vref and offset. That directly changes my replica target. Reading it.
+
+*[Merge migration, read LIMIT_CHANGES (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge -q --no-edit origin/migration 2>&1|tail -1; cat docs/migration/coordinator/LIMIT_CHANGES.md | head -80
+```
+
+</details>
+
+*[Check input pad's vref/vcm statements (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/claude/g2-input-pad:docs/migration/g2-input-pad/DEVICES.md | grep -i -n "vref\|vcm" | head -20; git ls-tree -r --name-only origin/claude/g2-input-pad | grep "g2-input-pad/"
+```
+
+</details>
+
+*[Tune BG for flat I times R over temperature (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && cat > /var/tmp/claude-0/bgtune2.py <<'EOF'
+import sys; sys.path.insert(0,'/home/user/gf180_cm_ip__single2diff2single/scripts/g2slot')
+from dist_sweep import *
+from tracking import runit
+R={t:runit('typical',t) for t in (-40,27,125)}
+def run(r0, r1s, temps=(-40,27,125)):
+    out=[]
+    for t in temps:
+        d=deck('typical',t,3.3,ref='bg').replace('bg_core_pd\n', f'bg_core_pd r0={r0}u r1a={216*r1s}u r1b={196*r1s}u\n',1)
+        vals,_=run_deck(d); out.append(vals.get('i1')*R[t])
+    return out
+for r0,r1s in [(34,1.0),(28,1.0),(24,1.0),(24,1.2),(20,1.3)]:
+    v=run(r0,r1s); print(r0,r1s,['%.4f'%x for x in v], 'span %.2f %%'%((max(v)-min(v))/v[1]*100))
+EOF
+python3 /var/tmp/claude-0/bgtune2.py
+```
+
+</details>
+
+*[Implement vcm redesign in BG, dist, replica (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+import re
+# 1. bandgap
+p='macros/bg_core_pd/netlist/source/bg_core_pd.spice'; s=open(p).read()
+s=s.replace("+ r1a=216u r0=34u r1b=196u rc=75u","+ r1a=259u r0=24u r1b=235u rc=75u")
+s=re.sub(r"\*  - resistors rebalanced for ppolyf_u_1k's temperature coefficient.*?over temperature\)\.\n",
+"""*  - resistors balanced so that the current follows the unit resistor including its temperature coefficient
+*    (design principle: I x R_unit flat): R0 24 um, R1A / R1B 259 / 235 um, 1 um wide; typical 3.3 V:
+*    I x R_unit(150 um) = 0.785 / 0.788 / 0.789 V at -40 / 27 / 125 C (I = 5.10 uA at 27 C). The same product makes
+*    vcm in pad_ref_rb (a resistor ratio times a bandgap voltage).
+""", s, flags=re.S)
+open(p,'w').write(s)
+# 2. distribution
+p='macros/bias_dist_pd/netlist/source/bias_dist_pd.spice'; s=open(p).read()
+s=s.replace(".subckt bias_dist_pd vdd vss vpg_oa vpc_oa vpg_bg vpc_bg iout0 iout1 iout2 en0_b en1_b en2_b",
+".subckt bias_dist_pd vdd vss vpg_oa vpc_oa vpg_bg vpc_bg iout0 iout1 iout2 ivcm en0_b en1_b en2_b selbg selbg_b")
+s=s.replace("""* Ports: vdd vss vpg_oa vpc_oa vpg_bg vpc_bg iout0 iout1 iout2 iout3 en0_b en1_b en2_b en3_b""","""* Change 2026-12-01 18:40 (coordinator: vcm constant 1.15 V): the bandgap core runs whenever the slot is enabled,
+* because it makes vcm; so its three output legs get their own cascode gate line vpcl, connected to vpc_bg by the
+* transmission gate TSN / TSP while selbg = 1, pulled to vdd by SPU otherwise. A fourth BG-only leg ivcm (always on
+* with the BG core) feeds the vcm resistor in pad_ref_rb. selbg / selbg_b: 5 V levels.
+* Ports: vdd vss vpg_oa vpc_oa vpg_bg vpc_bg iout0 iout1 iout2 ivcm en0_b en1_b en2_b selbg selbg_b""")
+s=s.replace("vpc_bg cb0","vpcl cb0").replace("vpc_bg cb1","vpcl cb1").replace("vpc_bg cb2","vpcl cb2")
+s=s.replace(".ends bias_dist_pd","""XTSN vpc_bg selbg vpcl vss nfet_06v0 W=1u L=1u nf=1
+XTSP vpc_bg selbg_b vpcl vdd pfet_06v0 W=1u L=1u nf=1
+XSPU vpcl selbg vdd vdd pfet_06v0 W=1u L=1u nf=1
+XPBV cbv vpg_bg vdd vdd pfet_06v0 W={wbo} L={lbo} nf=4
+XPBCV ivcm vpc_bg cbv vdd pfet_06v0 W={wbc} L={lbc} nf=2
+.ends bias_dist_pd""")
+open(p,'w').write(s)
+# 3. replica
+p='macros/pad_ref_rb/netlist/source/pad_ref_rb.spice'; s=open(p).read()
+a=s.index("* vcm_rb: centre of the band"); b=s.index(".ends vcm_rb")+len(".ends vcm_rb\n")
+s=s[:a]+"""* vcm_rb (g2-slot 2026-12-01 18:40, replaces the IHP band-centre detector): the coordinator set vcm as an interface
+* value, 1.15 V within 1.1 .. 1.2 V over all corners and 3.0 .. 5.5 V (docs/migration/coordinator/LIMIT_CHANGES.md).
+* m = I_vcm x RVCM, where I_vcm is a bandgap leg (bias_dist_pd ivcm) whose current follows 1 / R of ppolyf_u_1k_6p0
+* including its temperature coefficient: m is a resistor ratio times a bandgap voltage. vcm = m buffered by the
+* 5-transistor OTA of unit devices (pair 20u/1u nf 2 in own wells, tail 20u/4u nf 2 at vbp), as IHP.
+.subckt vcm_rb vdd vss vbp ivcm vcm en_b
+.param lvcm=219u
+XRVCM ivcm vss vss ppolyf_u_1k_6p0 r_width=1u r_length={lvcm}
+XBT bt vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
+XBA bd ivcm bt bt pfet_06v0 W=20u L=1u nf=2
+XBB vcm vcm bt bt pfet_06v0 W=20u L=1u nf=2
+XBD bd bd vss vss nfet_06v0 W=6u L=6u nf=1
+XBM vcm bd vss vss nfet_06v0 W=6u L=6u nf=1
+XCB vcm vss cap_nmos_06v0_b c_width=12u c_length=12u
+XSPD vcm en_b vss vss nfet_06v0 W=1u L=1u nf=1
+XMDT1 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
+XMDT0 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
+XMDM1 vss bd vss vss nfet_06v0 W=2u L=6u nf=1
+XMDM0 vss bd vss vss nfet_06v0 W=2u L=6u nf=1
+.ends vcm_rb
+"""+s[b:]
+s=s.replace(".subckt pad_ref_rb vdd vss iref vcm vref en en_b",".subckt pad_ref_rb vdd vss iref ivcm vcm vref en en_b")
+s=s.replace("Xc vdd vss ni vbp vbnc vcm en_b vcm_rb","Xc vdd vss vbp ivcm vcm en_b vcm_rb")
+s=s.replace("* Ports: vdd vss iref vcm vref en en_b","* Ports: vdd vss iref ivcm vcm vref en en_b (ivcm: the bandgap leg for vcm, sourced in; since 2026-12-01 18:40)")
+open(p,'w').write(s)
+EOF
+grep -n "subckt\|XRVCM" macros/pad_ref_rb/netlist/source/pad_ref_rb.spice macros/bias_dist_pd/netlist/source/bias_dist_pd.spice
+```
+
+</details>
+
+Now the mode block (bandgap always on with the master enable; a new `bs` = bandgap-selected output and its level shift) and the `slot_16` wiring, plus the test decks' port lists.
+
+*[Update mode block, top and test decks (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='macros/s16_ctrl/netlist/source/s16_ctrl.spice'; s=open(p).read()
+s=s.replace(".subckt s16_mode vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bg",".subckt s16_mode vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bg bs")
+import re
+i=s.index("Bbg bg_r vss"); j=s.index("\n",s.index("Cbg bg vss"))+1
+s=s[:i]+"""Bbg bg_r vss V = { (v(enable,vss) > 0.5*v(vdd3,vss)) ? v(vdd3,vss) : 0 }
+Rbg bg_r bg 1k
+Cbg bg vss 1p
+Bbs bs_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) &&  ((v(d6,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
+Rbs bs_r bs 1k
+Cbs bs vss 1p
+"""+s[j:]
+s=s.replace("*   d6 bg  : bandgap reference instead of the Oguey-Aebischer reference (the other one is powered down).",
+"*   d6 bg  : bandgap reference instead of the Oguey-Aebischer one for the pads' iref and the replica tree (the OA core\n*            is powered down; the bandgap core runs whenever the slot is enabled, because it makes vcm).")
+s=s.replace("+ en_3v3 en_3v3_b en5 en5_b oa5 oa5_b bg5 bg5_b\n+ outp","+ en_3v3 en_3v3_b en5 en5_b oa5 oa5_b bg5 bg5_b bs5 bs5_b\n+ outp")
+s=s.replace("XM vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bg s16_mode","XM vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bg bs s16_mode")
+s=s.replace("XLB vdd3 vdd5 vss bg bg5 bg5_b s16_ls5","XLB vdd3 vdd5 vss bg bg5 bg5_b s16_ls5\nXLS vdd3 vdd5 vss bs bs5 bs5_b s16_ls5")
+open(p,'w').write(s)
+p='macros/slot_16/netlist/source/slot_16.spice'; s=open(p).read()
+s=s.replace("+ en_3v3 en_3v3_b en5 en5_b oa5 oa5_b bg5 bg5_b\n","+ en_3v3 en_3v3_b en5 en5_b oa5 oa5_b bg5 bg5_b bs5 bs5_b\n")
+s=s.replace("XD vdd_5v0 vss_5v0 vpg_oa vpc_oa vpg_bg vpc_bg irb s16_an_0_iref s16_an_1_iref en5_b en5_b en5_b bias_dist_pd",
+"XD vdd_5v0 vss_5v0 vpg_oa vpc_oa vpg_bg vpc_bg irb s16_an_0_iref s16_an_1_iref ivcm en5_b en5_b en5_b bs5 bs5_b bias_dist_pd")
+s=s.replace("XR vdd_5v0 vss_5v0 irb vcm_rb vref_rb en5 en5_b pad_ref_rb","XR vdd_5v0 vss_5v0 irb ivcm vcm_rb vref_rb en5 en5_b pad_ref_rb")
+s=s.replace("*   oa_core_pd (Oguey-Aebischer, default) / bg_core_pd (bandgap, d6 with the key) -> bias_dist_pd","*   oa_core_pd (Oguey-Aebischer, default) / bg_core_pd (bandgap, d6 with the key; it always runs for vcm) -> bias_dist_pd")
+open(p,'w').write(s)
+p='scripts/g2slot/dist_sweep.py'; s=open(p).read()
+s=s.replace('XD vdd 0 vpg vpc vdd vdd o0 o1 o2 z z z bias_dist_pd','XD vdd 0 vpg vpc vdd vdd o0 o1 o2 ov z z z z vdd bias_dist_pd')
+s=s.replace('XD vdd 0 vdd vdd vpg vpc o0 o1 o2 z z z bias_dist_pd','XD vdd 0 vdd vdd vpg vpc o0 o1 o2 ov z z z vdd z bias_dist_pd')
+s=s.replace('""" + "".join(f"Vam{j}','XLV ov ov 0 0 nfet_06v0 W=10u L=4u nf=1\n""" + "".join(f"Vam{j}')
+open(p,'w').write(s)
+p='scripts/g2slot/rb_sweep.py'; s=open(p).read()
+s=s.replace('src = ("XC vdd 0 vpg vpc en en_b oa_core_pd\\nXD vdd 0 vpg vpc vdd vdd ir o1 o2 z z z bias_dist_pd\\n"',
+ 'src = ("XC vdd 0 vpg vpc en en_b oa_core_pd\\nXB vdd 0 bpg bpc en en_b bg_core_pd\\nXD vdd 0 vpg vpc bpg bpc ir o1 o2 ivcm z z z z vdd bias_dist_pd\\n"')
+s=s.replace('''+ "".join(f"XL{j} o{j} o{j} 0 0 nfet_06v0 W=10u L=4u nf=1\\n" for j in (1, 2))) if mode == "oa" else "Iref vdd ir DC 5u\\n"''',
+ '''+ "".join(f"XL{j} o{j} o{j} 0 0 nfet_06v0 W=10u L=4u nf=1\\n" for j in (1, 2))) if mode == "oa" else ("Iref vdd ir DC 5u\\nIvcm vdd ivcm DC 5.25u\\n")''')
+s=s.replace('XR vdd 0 irr vcm vref en en_b pad_ref_rb','XR vdd 0 irr ivcm vcm vref en en_b pad_ref_rb')
+s=s.replace('INC = "".join(f".include {ROOT}/macros/{m}/netlist/source/{m}.spice\\n" for m in ["oa_core_pd", "bias_dist_pd", "pad_ref_rb"])',
+ 'INC = "".join(f".include {ROOT}/macros/{m}/netlist/source/{m}.spice\\n" for m in ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "pad_ref_rb"])')
+s=s.replace('("gh", "v(xr.xc.gh)"), ("xp", "v(xr.xc.xp)"), ','')
+s=s.replace(" gh={r['gh']:.4f} xp={r['xp']:.4f}","").replace('["vcm", "vref", "gh", "xp", "vbnc", "vbp", "iref"]','["vcm", "vref", "vbnc", "vbp", "iref"]')
+open(p,'w').write(s)
+EOF
+grep -n "XD\|XB \|Ivcm\|INC" scripts/g2slot/rb_sweep.py scripts/g2slot/dist_sweep.py | cut -c1-200
+```
+
+</details>
+
+*[Test new vcm generator and dist (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && sed -i 's/Ivcm vdd ivcm DC 5.25u/Ivcm vdd ivcm DC 5u/' rb_sweep.py && python3 -c "
+from rb_sweep import *
+for c,t,v in [('typical',27,3.3),('typical',-40,3.0),('typical',125,5.5),('ss',-40,3.0),('ff',125,5.5),('sf',125,3.0)]:
+    a,_=run_deck(deck(c,t,v,'oa')); b,_=run_deck(deck(c,t,v,'ideal'))
+    print(c,t,v,'vcm %.4f (ideal 5uA: %.4f) vref %.4f iref %.3f idd %.1f'%(a.get('vcm'),b.get('vcm'),a.get('vref'),a.get('iref')*1e6,-a.get('idd')*1e6))
+"; python3 -c "
+from dist_sweep import *
+for r in ['oa','bg']:
+    vals,_=run_deck(deck('typical',27,3.3,ref=r)); print(r, vals.get('i0'), vals.get('i1'), vals.get('i2'))
+"
+```
+
+</details>
+
+*[Centre vcm; run full sweeps in background (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && sed -i 's/^\.param lvcm=219u/.param lvcm=216u/' macros/pad_ref_rb/netlist/source/pad_ref_rb.spice && grep -c "lvcm=216u" macros/pad_ref_rb/netlist/source/pad_ref_rb.spice && cd scripts/g2slot && R=../../docs/migration/g2-slot/results && (python3 rb_sweep.py oa $R/rb_corners_oa.json > $R/rb_corners_oa.txt 2>&1 & python3 rb_sweep.py ideal $R/rb_corners_ideal.json > $R/rb_corners_ideal.txt 2>&1 & python3 dist_sweep.py $R/dist_corners_bg.json bg > $R/dist_corners_bg.txt 2>&1 & python3 dist_sweep.py $R/dist_corners_oa.json oa > $R/dist_corners_oa.txt 2>&1 & wait; python3 tracking.py >/dev/null 2>&1; python3 slot_modes.py 3.3 typical $R/slot_modes_3v3.json > $R/slot_modes_3v3.txt 2>&1 & python3 slot_modes.py 5.0 typical $R/slot_modes_5v0.json > $R/slot_modes_5v0.txt 2>&1 & python3 slot_modes.py 3.0 ss $R/slot_modes_3v0_ss.json > $R/slot_modes_3v0_ss.txt 2>&1 & python3 slot_modes.py 5.5 ff $R/slot_modes_5v5_ff.json > $R/slot_modes_5v5_ff.txt 2>&1 & wait; python3 startup_psrr.py $R/startup_psrr.txt > /dev/null 2>&1 & python3 mc.py bg 60 3.3 $R/mc_bg.json > $R/mc_bg.txt 2>&1 & python3 mc.py rb 60 3.3 $R/mc_rb.json > $R/mc_rb.txt 2>&1 & python3 devv.py 5.5 ff -40 default,bg_select,disabled > $R/devv_5v5_ff_m40.txt 2>&1 & wait; echo done) > /var/tmp/claude-0/big.log 2>&1 &
+echo started
+```
+
+</details>
+
+While that runs: informing the coordinator and asking the input pad for its vref need.
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+While the sweeps run: updating `INTERFACE.md` for the constant vcm.
+
+*[Update INTERFACE.md for constant vcm (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='docs/migration/g2-slot/INTERFACE.md'; s=open(p).read()
+s=s.replace("| `s16_an_0_vcm` (302.165) | `vcm` | out | DC, gate voltage, provisional **1.2 .. 1.6 V** [A], tracks the pads (replica) | replica bias `vcm` (same net as `s16_an_1_vref`), with bypass MOS capacitors in the slot; output resistance **<= 30 kOhm** [A] (IHP: 22 .. 35 kOhm) |",
+"| `s16_an_0_vcm` (302.165) | `vcm` | out | DC, gate voltage, **1.15 V, within 1.1 .. 1.2 V over all corners and 3.0 .. 5.5 V** (interface value set by the coordinator, `docs/migration/coordinator/LIMIT_CHANGES.md`; since 18:40 UTC) | bandgap current x `ppolyf_u_1k_6p0` resistor, buffered by a unit-device OTA (same net as `s16_an_1_vref`), with bypass MOS capacitors in the slot; output resistance **<= 30 kOhm** [A] |")
+s=s.replace("| `s16_an_0_vref` (297.165) | `vref` | out | DC, gate voltage, provisional **0.5 .. 0.7 V** [A] (IHP 0.44 .. 0.60 V), replica of the S2D input edge |",
+"| `s16_an_0_vref` (297.165) | `vref` | out | DC, gate voltage, **0.48 .. 0.82 V** over joint corners (0.60 V typical 3.3 V), replica of the S2D fold node (input range from about 0 V, IHP choice); **open: the input pad's need** (asked 18:45 UTC) |")
+s=s.replace("- **N4, values in this file that are provisional:** the `vcm` / `vref` windows (they follow the pad designs, the\n  slot replicates what the pads need), the 0.5 pF load target, the output resistance.",
+"- **N4, values in this file that are provisional:** the input pad's `vref`, the 0.5 pF load target, the output\n  resistance. `vcm` is fixed at 1.15 V (coordinator).")
+s=s.replace("Written 2026-12-01 15:10 UTC as\nthe first deliverable","Written 2026-12-01 15:10 UTC (updated 18:50 UTC: constant vcm) as\nthe first deliverable")
+open(p,'w').write(s)
+EOF
+grep -c "1.15 V" docs/migration/g2-slot/INTERFACE.md
+```
+
+</details>
+
+*[Wait for sweeps, show results (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q done /var/tmp/claude-0/big.log 2>/dev/null || [ $(ls /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/slot_modes_5v5_ff.txt -t 2>/dev/null | wc -l) -gt 5 ]; do sleep 15; done; cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results; tail -n 2 rb_corners_oa.txt rb_corners_ideal.txt dist_corners_bg.txt; tail -n 3 tracking.txt
+```
+
+</details>
+
+*[Commit vcm redesign milestone (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros scripts docs/migration/g2-slot && git commit -q -m "g2-slot: vcm = bandgap current x ppolyf_u_1k_6p0 (coordinator's 1.15 V, 1.1..1.2 V): 1.118..1.183 V over all joint corners; bandgap retuned for flat I x R_unit; BG legs switched, BG core always on; INTERFACE.md updated
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+Regenerating `DEVICES.md` v3 (replica detector/averaging rows gone; RVCM, the vcm leg and the leg-select switches added).
+
+*[Regenerate tables for v3 (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/g2slot/devices_table.py macros/oa_core_pd/netlist/source/oa_core_pd.spice macros/bg_core_pd/netlist/source/bg_core_pd.spice macros/bias_dist_pd/netlist/source/bias_dist_pd.spice macros/pad_ref_rb/netlist/source/pad_ref_rb.spice > /var/tmp/claude-0/devtab.md && grep -E "####|Device area" /var/tmp/claude-0/devtab.md | paste - - | sed 's/(macros[^)]*)//' | grep -o "\`[a-z_]*\`.*block estimate x2.2 = \*\*[0-9]*" | sed 's/Device area//'
+```
+
+</details>
+
+*[Write DEVICES.md v3 (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/g2-slot/DEVICES.md'; s=open(p).read()
+s=s[:s.index("## Device tables")]
+s=s.replace("Version 2, 2026-12-01 17:40 UTC (v1: bf90c70).","Version 3, 2026-12-01 19:00 UTC (v1: bf90c70, v2: 0c6abd5). **v3: vcm redesigned** to the coordinator's constant\n1.15 V (LIMIT_CHANGES.md): `vcm_rb` is now RVCM (`ppolyf_u_1k_6p0` 1u x 216u) fed by a bandgap leg, buffered by the\nunchanged OTA; the IHP detector / averaging devices (TR, MR, SH1, SH2, CY, SY, SU, SL1, SL2) are gone; the bandgap\nresistors are retuned (R0 24u, R1A 259u, R1B 235u); `bias_dist_pd` gains the vcm leg PBV / PBCV and the BG-leg\nselect switches TSN / TSP / SPU. v2 notes:")
+s=s.replace("| replica tails | TR, BT (W 20u L 4u nf 2 = the pad's unit tail) with BP, PBNC (8u/4u) | one PMOS row, L 4 um |","| replica tails | BT (W 20u L 4u nf 2 = the pad's unit tail) with BP, PBNC (8u/4u) | one PMOS row, L 4 um |")
+s=s.replace("| replica tree | NI, NBP, SH1, SH2, SY, SF (gate ni) | one NMOS row, L 6 um (the pad's sink finger 6u/6u), dummies at the ends |","| replica tree | NI, NBP, SF (gate ni) | one NMOS row, L 6 um (the pad's sink finger 6u/6u), dummies at the ends |")
+s=s.replace("| replica followers | MR, BA, BB (W 20 um, L 1 um, 2 fingers = the shared unit cell's input device) | own n-wells (bulk = source), one row |","| replica OTA pair | BA, BB (W 20 um, L 1 um, 2 fingers = the shared unit cell's input device) | own n-wells (bulk = source), one row |\n| vcm resistor | RVCM (1u x 216u) against the BG resistors R1A / R1B / R0 | same width, orientation and segment length as the BG resistors (the ratio sets vcm); may sit outside the box with the bypass |\n| BG mirror (v3) | add PBV (vcm leg, = PB) and PBCV (= PBC) to the BG mirror row | 1 : 1 with PB |")
+s=s.replace("| averaging diodes | SU, SL1, SL2 (W 1 um, L 4 um) | three identical devices, own wells (SU in gh, SL1 / SL2 in m) |\n","")
+s=s.replace("| fold replicas | CY (W 10u L 2u), F (W 40u L 2u nf 4) | the pad's fold cascode CX (10u / 2u), one row |","| fold replica | F (W 40u L 2u nf 4) | the pad's fold cascode CX (10u / 2u) |")
+i=s.index("| Block | Device area (um2)"); j=s.index("**Does not fit as a whole**")
+s=s[:i]+"""| Block | Device area (um2) | Block estimate (um2) | Where |
+| --- | --- | --- | --- |
+| `oa_core_pd` | 1282 | 2820 | under the art |
+| `bg_core_pd` (NMOS pair 10u/10u; resistors 593 um of 1 um strip) | 2561 | 5635 | under the art |
+| `bias_dist_pd` (3 outputs with OA + BG legs, vcm leg, BG-leg select) | 2686 | 5909 | under the art |
+| `pad_ref_rb` cores without bypass, RVCM and CB (`bias_tree_rb` 331, OTA 511, `vref_s2d_rb` 181) | 1023 | 2251 | under the art |
+| **subtotal under the art** | 7552 | **about 16600** | fits, about 400 um2 to spare (estimate) |
+| RVCM (434 um2) + CB (169 um2) | 603 | 1327 | outside the box, with the bypass (they hang on `ivcm` / `vcm` only) |
+| `bypass_rb` (vcm 576 um2 + vref 1296 um2 of `cap_nmos_06v0_b`) | 1994 | 4387 | outside the box (coordinator: accepted), next to the pad-side edge where `vcm` / `vref` leave the slot |
+| control: 10 switches (`analog_switch_small`, about 47 x 14 um each) + level shifters + gates | | about 8000 | outside the box (coordinator: accepted) |
+
+"""+s[j:]
+s=s.replace("| | SH1 + SH2 / TR / MR (top-edge detector) | 4 uA |\n| | SY / CY (fold replica) | 5 uA minus the averaging stack's current |\n","| | PBV / PBCV -> RVCM (vcm leg, bandgap) | 5.1 uA, whenever the slot is enabled |\n")
+s=s.replace("| `bg_core_pd` (when selected) | PB / PBC, PA / PAC, NA / NB, Q1 / Q2 branches | 5 uA each |","| `bg_core_pd` (on whenever the slot is enabled: it makes vcm) | PB / PBC, PA / PAC, NA / NB, Q1 / Q2 branches | 5.1 uA each (typical 27 C; follows 1 / R_unit) |")
+open(p,'w').write(s+"## Device tables\n\n"+open('/var/tmp/claude-0/devtab.md').read())
+EOF
+grep -n "Version 3\|about 16600" docs/migration/g2-slot/DEVICES.md | cut -c1-120
+```
+
+</details>
+
+*[Commit DEVICES v3 (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "total slot analog" docs/migration/g2-slot/DEVICES.md | cut -c1-80; git add docs/migration/g2-slot/DEVICES.md && git commit -q -m "docs/migration/g2-slot/DEVICES.md v3 : vcm from bandgap x RVCM, detector / averaging rows dropped, BG retuned; area 16600 um2 under the art (RVCM, CB outside with the bypass)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q 2>&1|tail -1; git log --oneline -1|cat; cat /var/tmp/claude-0/big.log
+```
+
+</details>
+
+*[Read slot modes, MC, startup, devv results (in the cloud container; 71 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results && for f in slot_modes_3v0_ss.txt slot_modes_3v3.txt slot_modes_5v0.txt slot_modes_5v5_ff.txt; do echo "== $f"; awk '{print $1,$5,$6,$7,$8,$9,$11,$12,$13,$(NF-2),$(NF-1)}' $f; done 2>&1 | cut -c1-170; cat mc_bg.txt mc_rb.txt; grep -E "START|SUPPLY" startup_psrr.txt; grep -A1 "^##" devv_5v5_ff_m40.txt | cut -c1-110
+```
+
+</details>
+
+*[Per-supply vcm/vref table for summary (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json
+a=json.load(open('rb_corners_oa.json')); b=json.load(open('rb_corners_ideal.json'))
+for v in [3.0,3.3,5.0,5.5]:
+    xa=[r['vcm'] for r in a if r['vdd']==v]; xb=[r['vcm'] for r in b if r['vdd']==v]; xr=[r['vref'] for r in a if r['vdd']==v]
+    print(v,'vcm %.3f..%.3f ideal %.3f..%.3f vref %.3f..%.3f'%(min(xa),max(xa),min(xb),max(xb),min(xr),max(xr)))
+EOF
+tail -n 2 dist_corners_oa.txt
+```
+
+</details>
+
+*[Wrote SUMMARY.md (in the cloud container; error).]*
+
+*[Commit and push rewritten SUMMARY (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A docs/migration/g2-slot scripts && git commit -q -m "docs/migration/g2-slot/SUMMARY.md : rewritten for the constant-vcm design; results rerun (modes, start-up, PSRR, MC, device voltages)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+*[Read SUMMARY.md (in the cloud container; 3 lines of output).]*
+
+*[No-op before rewrite (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+echo ready
+```
+
+</details>
+
+*[Wrote SUMMARY.md (in the cloud container; 1 lines of output).]*
+
+*[Commit and push rewritten SUMMARY (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A docs/migration/g2-slot scripts && git commit -q -m "docs/migration/g2-slot/SUMMARY.md : rewritten for the constant-vcm design; results rerun (modes, start-up, PSRR, MC, device voltages)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+Pushed. Updating the RUNLOG, outputs and chat log on the notes branch.
+
+*[Update RUNLOG, outputs, chatlog on notes branch (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; D=sudelbuecher/logs/migration/g2-slot; cp /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/*.txt $D/outputs/ && cat >> $D/RUNLOG.md <<'EOF'
+
+**18:20 Glue cells.** `macros/glue` on `migration` (xgate, level_shift_5v, hv_inv_1, no README): `hv_inv_1` replaces my
+en_3v3 inverter stand-in (slot results unchanged); `level_shift_5v` is the same latch as `sw_lvl_shift`, so the
+fail-safe gap stays; `l1-logic-macros` told what the slot needs.
+
+**18:30 Start-up / PSRR, well leakage.** `startup_psrr.py` written. n-well junction leakage on the averaging node (old
+vcm design) at 125 C: -20.5 mV worst (`rb_well_leakage.txt`).
+
+**18:40 vcm redesign.** Coordinator's LIMIT_CHANGES (17:25): vcm constant 1.15 V, 1.1 .. 1.2 V over corners and
+3.0 .. 5.5 V. IHP band-centre replica gave 1.10 .. 2.18 V. New: vcm = I_BG x RVCM (216 um ppolyf_u_1k_6p0) via the
+unit OTA. Bandgap retuned for flat I x R_unit (R0 34 -> 24 um, R1 x 1.2: span 0.42 % over -40 .. 125 C). BG core always
+on; BG distribution legs switched by TSN / TSP / SPU; mode block gets `bs`. Result: vcm 1.118 .. 1.182 V over all 60
+joint corners (constant ideal 5 uA: 0.829 .. 1.432 V); BG tracking I x R_unit +-2.9 %. MC: vcm sigma 19.4 mV.
+
+**19:00 DEVICES.md v3** (c3268af): under-art 17.9k um2 -> RVCM and CB moved outside with the bypass: 16.6k um2.
+
+**19:15 SUMMARY.md rewritten** (ac06585). Not run: g1-test-decks' CACE decks (no CACE in this container; the
+pad_ref_rb deck's pin list lacks ivcm).
+EOF
+J=$(ls ~/.claude/projects/*/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 | tail -1; git add $D sudelbuecher/chatlog && git commit -q -m "logs/migration/g2-slot : RUNLOG to 19:15, outputs; chatlog export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin sudel_buecher 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+Both branches are up to date. Next: the acceptance decks need CACE, which the coordinator's repair script installs. Reading that script before running it.
+
+*[Inspect repair script and CACE availability (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls scripts/env/ && wc -l scripts/env/repair_setup.sh && cat scripts/env/repair_setup.sh | head -60; which cace; python3 -c "import cace" 2>&1 | tail -1
+```
+
+</details>
+
+*[Check CACE and xschem availability (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cace --version 2>&1 | tail -1; which xschem; timeout 10 xschem --version 2>&1 | head -1; tail -3 /foss/repair.log 2>/dev/null; cd /home/user/gf180_cm_ip__single2diff2single && sed -n 1,40p scripts/acceptance/run_deck.py | grep -i "usage\|model\|argv" | head
+```
+
+</details>
+
+CACE and xschem are broken here (no Tcl/Tk), exactly the failure the coordinator's repair script addresses; it only reinstalls the environment's own tools. Running it in the background.
+
+*[Run the environment repair script (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+bash scripts/env/repair_setup.sh > /var/tmp/claude-0/repair.out 2>&1; tail -8 /var/tmp/claude-0/repair.out
+```
+
+</details>
+
+*[Read pad_ref_rb deck testbench and limits (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/pad_ref_rb && cat templates/src/tb_dc.tb | head -40; grep -n "limit\|minimum\|maximum\|spec" pad_ref_rb.yaml | head -30
+```
+
+</details>
+
+*[Read deck limits block (in the cloud container; 56 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 110,165p pad_ref_rb.yaml
+```
+
+</details>
+
+*[Generate deck model wrapper (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && mkdir -p scripts/g2slot && cat > scripts/g2slot/make_deck_model.py <<'EOF'
+"""Writes macros/slot_16/verification/acceptance/pad_ref_rb/models/pad_ref_rb_g2slot.spice: the g2-slot design behind
+the pin list the g1-test-decks deck assumes (pad_ref_rb vdd vss iref vcm vref en_3v3 en_3v3_b). Inside: the bandgap
+core and one bandgap leg (vcm needs it: vcm = I_BG x RVCM), the design's pad_ref_rb (renamed pad_ref_rb_g2), and a
+behavioural 3.3 V -> vdd level shift of the enable (in the slot the shifters of s16_ctrl do that). The deck's supply
+current Ib therefore includes the bandgap core (about 15 uA) and its vcm leg (5 uA)."""
+import os, re
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
+src = lambda m: open(f"{ROOT}/macros/{m}/netlist/source/{m}.spice").read()
+rb = re.sub(r"\bpad_ref_rb\b", "pad_ref_rb_g2", src("pad_ref_rb"))
+out = ["* GENERATED by scripts/g2slot/make_deck_model.py (g2-slot); do not edit.", src("bg_core_pd"), rb, """
+.subckt pad_ref_rb vdd vss iref vcm vref en_3v3 en_3v3_b
+Ben5 en5 vss V = { v(vdd,vss) * 0.5 * (1 + tanh(20 * (v(en_3v3,vss) - 1.65))) }
+Benb5 enb5 vss V = { v(vdd,vss) - v(en5,vss) }
+XBG vdd vss bpg bpc en5 enb5 bg_core_pd
+XPBV cbv bpg vdd vdd pfet_06v0 W=24u L=4u nf=4
+XPBCV ivcm bpc cbv vdd pfet_06v0 W=12u L=1u nf=2
+XRB vdd vss iref ivcm vcm vref en5 enb5 pad_ref_rb_g2
+Rgen en_3v3 vss 1e12
+Rgenb en_3v3_b vss 1e12
+.ends pad_ref_rb
+"""]
+p = f"{ROOT}/macros/slot_16/verification/acceptance/pad_ref_rb/models/pad_ref_rb_g2slot.spice"
+open(p, "w").write("\n".join(out))
+print(p)
+EOF
+python3 scripts/g2slot/make_deck_model.py; tail -3 /var/tmp/claude-0/repair.out 2>/dev/null; tail -2 /foss/repair.log
+```
+
+</details>
+
+*[Wait for repair to finish (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q REPAIR_DONE /foss/repair.log; do sleep 10; done; grep -E "_OK|FAILED|REPAIR|cace|xschem" /foss/repair.log | tail -10
+```
+
+</details>
+
+Repair done (CACE 2.11.0, Tcl/Tk, Magic, netgen). Running `g1-test-decks`' `pad_ref_rb` deck on my design model.
+
+*[Run pad_ref_rb acceptance deck on design model (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; export USER=root; timeout 3000 python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/pad_ref_rb/pad_ref_rb.yaml --model g2slot -j 4 > /var/tmp/claude-0/deck_rb.log 2>&1; echo exit $?; tail -5 /var/tmp/claude-0/deck_rb.log; ls macros/slot_16/verification/acceptance/pad_ref_rb/results/
+```
+
+</details>
+
+While that runs: looking at the `en_ctrl` deck's assumed pin list, to wrap my control the same way.
+
+*[Read en_ctrl deck model and tb (in the cloud container; 58 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/en_ctrl && head -30 models/en_ctrl_ideal.spice; grep -v "^\*\*" templates/src/tb_tran.tb | head -30
+```
+
+</details>
+
+Writing the `en_ctrl` model the same way: my `s16_ctrl` behind the deck's pins (`refsel` → `dig_in6` with the key tied valid, `sel_bg` → the bandgap-select 5 V output).
+
+*[Write en_ctrl model wrapper (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && cat > macros/slot_16/verification/acceptance/en_ctrl/models/en_ctrl_g2slot.spice <<'EOF'
+* en_ctrl model of the g2-slot design (written by g2-slot, 2026-12-01): s16_ctrl of macros/s16_ctrl behind the pin
+* list the deck assumes. refsel drives dig_in6 with the mode key held valid (dig_in3 = vdd3, dig_in4 = 0), so it acts
+* directly; sel_bg = bs5 (the 5 V-level bandgap select); the switch-matrix and other mode outputs end on dummy nodes.
+* en_3v3 is made from the 5 V domain (hv_inv_1 on vdd3), so it is low whenever vdd_3v3 or vdd_5v0 is down.
+* Parts: s16_ctrl (mode decoder behavioural), harness sw_lvl_shift / analog_switch_small stand-ins, glue hv_inv_1.
+.include /foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice
+*@include macros/slot_16/netlist/standins/analog_switch_small.spice
+*@include macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_magic.spice
+*@include macros/s16_ctrl/netlist/source/s16_ctrl.spice
+.subckt en_ctrl vdd3 vdd5 vss enable refsel en_3v3 en_3v3_b sel_bg
+XC vdd3 vdd5 vss enable vss vss vss vdd3 vss vss refsel
++ en_3v3 en_3v3_b en5 en5_b oa5 oa5_b bg5 bg5_b sel_bg bs5_b
++ outp outn vinp vinn bus0 bus1 vcmrb vrefrb vcmp vrefp s16_ctrl
+Rd1 outp vss 1e9
+Rd2 outn vss 1e9
+Rd3 vinp vss 1e9
+Rd4 vinn vss 1e9
+Rd5 bus0 vss 1e9
+Rd6 bus1 vss 1e9
+Rd7 vcmrb vss 1e9
+Rd8 vrefrb vss 1e9
+Rd9 vcmp vss 1e9
+Rd10 vrefp vss 1e9
+.ends en_ctrl
+EOF
+grep -n "include\|expand" ../../../../../scripts/acceptance/run_deck.py 2>/dev/null | head -5; grep -n "def expand\|@include" scripts/acceptance/run_deck.py | head
+```
+
+</details>
+
+*[Wait for rb deck and show summary (in the cloud container; 63 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -s /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/tasks/b4su5wkcp.output ]; do sleep 15; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/tasks/b4su5wkcp.output; cat /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/pad_ref_rb/results/g2slot/summary.md 2>/dev/null | head -60
+```
+
+</details>
+
+Every row reports "Error" — the simulations themselves failed, not the limits. Finding one generated run deck and running it by hand.
+
+*[Locate CACE run directories (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=$(ls -d /var/tmp/*/runs 2>/dev/null; find / -path /proc -prune -o -type d -name "RUN_*" -newer macros/slot_16/verification/acceptance/pad_ref_rb/models/pad_ref_rb_g2slot.spice -print 2>/dev/null | head -3); echo "$D"; grep -n "runs\|tmp\|workdir" scripts/acceptance/run_deck.py | head
+```
+
+</details>
+
+*[Inspect CACE run logs (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/pad_ref_rb/_work/g2slot/runs/RUN_2026-12-01_17-43-41 && ls | head; f=$(find . -name "*.spice" | head -1); echo $f; find . -name "*.log" | head -2 | xargs -I{} sh -c 'echo == {}; grep -i -m5 "error\|fatal" {}'
+```
+
+</details>
+
+The deck's model header doesn't load the bipolar models (the IHP replica had no PNP). Adding the BJT library line to my model file and rerunning.
+
+*[Add BJT lib to model and rerun deck (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && cat macros/slot_16/verification/acceptance/pad_ref_rb/templates/src/head_model.inc | grep -v "^\*" ; python3 - <<'EOF'
+p='scripts/g2slot/make_deck_model.py'; s=open(p).read()
+s=s.replace('out = ["* GENERATED by scripts/g2slot/make_deck_model.py (g2-slot); do not edit.",','out = ["* GENERATED by scripts/g2slot/make_deck_model.py (g2-slot); do not edit.",\n       "* the deck header loads no bipolar models; the bandgap needs them (typical BJT corner):",\n       ".lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical",')
+open(p,'w').write(s)
+EOF
+python3 scripts/g2slot/make_deck_model.py >/dev/null && head -4 macros/slot_16/verification/acceptance/pad_ref_rb/models/pad_ref_rb_g2slot.spice && rm -rf macros/slot_16/verification/acceptance/pad_ref_rb/_work/g2slot && export USER=root && timeout 3000 python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/pad_ref_rb/pad_ref_rb.yaml --model g2slot -j 4 > /var/tmp/claude-0/deck_rb.log 2>&1; tail -3 /var/tmp/claude-0/deck_rb.log; grep -c "Error" macros/slot_16/verification/acceptance/pad_ref_rb/results/g2slot/summary.md
+```
+
+</details>
+
+*[Show deck summary compactly (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/pad_ref_rb/results/g2slot && awk -F'|' 'NR>5{gsub(/ +/," "); print $2"|"$5"|"$6"|"$9"|"$10"|"$11}' summary.md | sed 's/\xe2\x80\x8b//g' | head -50
+```
+
+</details>
+
+*[Show deck summary compactly (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/pad_ref_rb/results/g2slot && awk -F'|' 'NR>5{for(i=2;i<=11;i++){gsub(/^ +| +$/,"",$i)}; print $2" | min "$5" got "$6" | max "$9" got "$10" | "$11}' summary.md | sed 's/\xe2\x80\x8b//g'
+```
+
+</details>
+
+*[Run en_ctrl deck on design model (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export USER=root && timeout 3000 python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml --model g2slot -j 4 > /var/tmp/claude-0/deck_en.log 2>&1; tail -2 /var/tmp/claude-0/deck_en.log; awk -F'|' 'NR>5{for(i=2;i<=11;i++){gsub(/^ +| +$/,"",$i)}; print $2" | min "$5" got "$6" | max "$9" got "$10" | "$11}' macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md | sed 's/\xe2\x80\x8b//g'
+```
+
+</details>
+
+*[Read en_ctrl DC conditions (in the cloud container; 69 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/en_ctrl && grep -n "params:\|description\|cases\|case\b\|vdd3:\|vdd:" en_ctrl.yaml | sed -n 1,200p | grep -v "pins" | head -40; grep -v "^\*\*" templates/src/tb_dc.tb | head -30
+```
+
+</details>
+
+*[Drop enable gating of bs, rerun en_ctrl deck (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='macros/s16_ctrl/netlist/source/s16_ctrl.spice'; s=open(p).read()
+old="Bbs bs_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) &&  ((v(d6,vss)"
+assert old in s
+s=s.replace(old,"Bbs bs_r vss V = { (((v(d6,vss)")
+s=s.replace("*            is powered down; the bandgap core runs whenever the slot is enabled, because it makes vcm).",
+"*            is powered down; the bandgap core runs whenever the slot is enabled, because it makes vcm).\n*            bs (bandgap legs selected) does not depend on enable (g1-test-decks' en_ctrl convention; harmless:\n*            with enable = 0 both cores are off).")
+open(p,'w').write(s)
+EOF
+grep -n "^Bbs" macros/s16_ctrl/netlist/source/s16_ctrl.spice | cut -c1-150; export USER=root && rm -rf macros/slot_16/verification/acceptance/en_ctrl/_work/g2slot && timeout 3000 python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml --model g2slot -j 4 > /var/tmp/claude-0/deck_en.log 2>&1; awk -F'|' 'NR>7{for(i=2;i<=11;i++){gsub(/^ +| +$/,"",$i)}; print $2" | max "$9" got "$10" | "$11}' macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md | sed 's/\xe2\x80\x8b//g' | grep -v "^ |"
+```
+
+</details>
+
+All functional rows pass now. The remaining fail is the static current in the PVT group (66 µA from `vdd_5v0`, 0.92 µA from `vdd_3v3`). Finding which case and corner produces it.
+
+*[Find worst static-current case (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/en_ctrl/_work/g2slot/runs && R=$(ls -d RUN_* | tail -1); for d in $R/parameters/pvt_params/run_*; do f=$(ls $d/*.data 2>/dev/null | head -1); [ -n "$f" ] && echo "$(cat $f) $(grep -o "param cs=[0-9]*\|\.lib [^ ]* [a-z]*$\|\.temp [-0-9]*\|dc [0-9.]*\*" $d/*.spice | tr '\n' ' ' | head -c 200)"; done | sort -g -k5 | tail -5
+```
+
+</details>
+
+*[Record deck results in SUMMARY, commit, push (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && rm -rf macros/slot_16/verification/acceptance/*/_work && python3 - <<'EOF'
+p='docs/migration/g2-slot/SUMMARY.md'; s=open(p).read()
+old=s[s.index("| 4 | decks of `g1-test-decks`"):s.index("\n",s.index("| 4 | decks of `g1-test-decks`"))]
+new="""| 4a | `g1-test-decks` deck `pad_ref_rb` on the design (model `models/pad_ref_rb_g2slot.spice`, generated by `scripts/g2slot/make_deck_model.py`: bandgap core + vcm leg + `pad_ref_rb` + behavioural 3.3 -> 5 V enable shift behind the deck's pin list) | `python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/pad_ref_rb/pad_ref_rb.yaml --model g2slot -j 4` | `macros/slot_16/verification/acceptance/pad_ref_rb/results/g2slot/summary.md` | **vcm passes every IHP band at every supply (1.118 .. 1.183 V)**; disabled state passes. **Fail:** supply current 32.2 uA vs 25 uA at 3.0 / 3.3 V (includes the bandgap core and vcm leg, about 20 uA, which the IHP replica did not have; 5 V limit 38 uA passes); vref above the IHP temperature bands (27 C: 0.570 .. 0.657 V vs 0.47 .. 0.51 V; the input pad's need is open); mismatch rows against the IHP vcm band 1.2 .. 1.32 V (now 1.1 .. 1.2 V by LIMIT_CHANGES: 1.082 .. 1.164 V) and vref band. Limits not changed |
+| 4b | `g1-test-decks` deck `en_ctrl` on the design (model `models/en_ctrl_g2slot.spice`: `s16_ctrl` behind the deck's pins, refsel = dig_in6 with the key held valid) | `python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml --model g2slot -j 4` | `macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md` | **pass**: en_3v3 / en_3v3_b / sel_bg in every case incl. supplies off, delays 1.1 .. 2.4 ns, en_3v3 low 3 us after vdd_5v0 goes off. **Fail:** static current in case 4 (slot 3.3 V off, 5 V on): 66 uA from vdd_5v0 (sf, 125 C), 0.92 uA from vdd_3v3 (limits 364 / 240 nA): the shifter latches (open problem 1) |
+| 4c | decks `roundtrip`, `matched` | | | not run (need the pad netlists in the slot; next step) |"""
+s=s.replace(old,new)
+s=s.replace("State of 2026-12-01 19:15 UTC.","State of 2026-12-01 20:00 UTC.")
+s=s.replace("layout; the CACE decks of `g1-test-decks` have not been run here (section 2, item 4).","layout. Two of the four `g1-test-decks` decks run on the design (section 2, item 4).")
+s=s.replace("   references on (43 .. 64 uA) and monitor switches closed onto `analog_bus0/1` (`slot_modes_*.txt`, `v3_off_en1`).","   references on (43 .. 64 uA) and monitor switches closed onto `analog_bus0/1` (`slot_modes_*.txt`, `v3_off_en1`);\n   in the `en_ctrl` deck the control alone draws up to 66 uA from vdd_5v0 in that state.")
+open(p,'w').write(s)
+EOF
+git add -A macros/slot_16/verification macros/s16_ctrl scripts docs/migration/g2-slot && git status --short | head; git commit -q -m "g2-slot: g1-test-decks decks pad_ref_rb and en_ctrl run on the design (models *_g2slot), summaries committed; bs independent of enable
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+*[Confirm pad_ref_rb deck results committed (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-files macros/slot_16/verification/acceptance/pad_ref_rb/results/g2slot | head; git status --short | head -3
+```
+
+</details>
+
+Both deck results are committed. Next would be the round-trip with the real pads; checking whether their netlists are on `migration` and whether any messages arrived.
+
+*[Check pad netlists on migration and roundtrip model (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin && git log --oneline -5 origin/migration | cat; git ls-tree -r --name-only origin/migration | grep -E "IOPad(Single2Diff|Diff2Single)/netlist/source/.*\.spice" | head; sed -n 1,12p macros/slot_16/verification/acceptance/roundtrip/models/roundtrip_s2d_d2s_netlists.spice
+```
+
+</details>
+
+*[Recentre vcm to 1.12 V and rerun corners (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge -q --no-edit origin/migration 2>&1|tail -1; grep "vcm target revised\|1.12 V" docs/migration/coordinator/LIMIT_CHANGES.md | cut -c1-400; sed -i 's/^\.param lvcm=216u/.param lvcm=209u/' macros/pad_ref_rb/netlist/source/pad_ref_rb.spice && grep -n "lvcm=" macros/pad_ref_rb/netlist/source/pad_ref_rb.spice && cd scripts/g2slot && R=../../docs/migration/g2-slot/results && (python3 rb_sweep.py oa $R/rb_corners_oa.json > $R/rb_corners_oa.txt 2>&1 & python3 rb_sweep.py ideal $R/rb_corners_ideal.json > $R/rb_corners_ideal.txt 2>&1 & wait) ; tail -n 2 $R/rb_corners_oa.txt
+```
+
+</details>
+
+vcm now 1.082–1.144 V over all 60 joint corners: inside 1.08–1.15 V, with 2.4 mV / 5.7 mV margin. Updating the per-supply table and the documents.
+
+*[Update docs for vcm 1.12 V recentre (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results && python3 - <<'EOF'
+import json
+a=json.load(open('rb_corners_oa.json')); b=json.load(open('rb_corners_ideal.json'))
+rows=[]
+for v in [3.0,3.3,5.0,5.5]:
+    xa=[r['vcm'] for r in a if r['vdd']==v]; xb=[r['vcm'] for r in b if r['vdd']==v]
+    rows.append((v,min(xa),max(xa),min(xb),max(xb)))
+    print(v,'%.3f..%.3f ideal %.3f..%.3f'%rows[-1][1:])
+import re
+p='../SUMMARY.md'; s=open(p).read()
+t=s.index("| Ring | vcm, on-slot (BG x RVCM)"); u=s.index("All joint corners inside")
+tab="| Ring | vcm, on-slot (BG x RVCM 209 um) | vcm if fed by a constant 5 uA | interface value | vref (input pad, replica) |\n| --- | --- | --- | --- | --- |\n"
+vr={3.0:"0.475 .. 0.792",3.3:"0.478 .. 0.795",5.0:"0.493 .. 0.813",5.5:"0.499 .. 0.820"}
+for v,a1,a2,b1,b2 in rows:
+    tab+=f"| {v} V | {a1:.3f} .. {a2:.3f} V | {b1:.3f} .. {b2:.3f} V | 1.08 .. 1.15 V (1.12 V) | {vr[v]} V |\n"
+s=s[:t]+tab+"\n"+s[u:]
+s=s.replace("All joint corners inside 1.1 .. 1.2 V (1.118 .. 1.182 V). With mismatch (sigma 19.4 mV, 60 runs: 1.089 .. 1.183 V at\ntypical) the 3-sigma band reaches about 1.08 .. 1.21 V. Halving it needs about twice the bandgap mirror area (open 3).",
+"All 60 joint corners inside the revised window 1.08 .. 1.15 V (LIMIT_CHANGES 17:57): 1.082 .. 1.144 V, margins\n+2.4 / +5.7 mV. The spread is mostly the bandgap's supply dependence (+3.7 % from 3.0 to 5.5 V). Mismatch sigma about\n19 mV (bandgap sigma 1.67 %) is not inside the window at 3 sigma. Halving it needs about twice the bandgap mirror area (open 3).")
+s=s.replace("2. **vcm is not an IHP-style replica any more.** The coordinator set vcm as an interface value, 1.15 V within\n   1.1 .. 1.2 V over all corners and 3.0 .. 5.5 V (`docs/migration/coordinator/LIMIT_CHANGES.md`, 17:25 UTC).",
+"2. **vcm is not an IHP-style replica any more.** The coordinator set vcm as an interface value, now 1.12 V within\n   1.08 .. 1.15 V over all corners and 3.0 .. 5.5 V (`docs/migration/coordinator/LIMIT_CHANGES.md`, revised 17:57 UTC).")
+s=s.replace("(RVCM 1u x 216u)","(RVCM 1u x 209u)")
+s=s.replace("| vcm generator | all | 1.118 .. 1.139 V at 3.0 V (5.5 V: 1.160 .. 1.182 V) |",f"| vcm generator | all | {rows[0][1]:.3f} .. {rows[0][2]:.3f} V at 3.0 V (5.5 V: {rows[3][1]:.3f} .. {rows[3][2]:.3f} V) |")
+s=s.replace("3. **vcm mismatch:** sigma 19.4 mV (bandgap sigma 1.67 %); 3-sigma beyond the 1.1 .. 1.2 V window.","3. **vcm margins:** corners fit 1.08 .. 1.15 V with 2.4 / 5.7 mV to spare; mismatch sigma about 19 mV does not fit\n   at 3 sigma. Reducing the bandgap's 3.7 % supply dependence would widen the margins (NB's V_DS follows vdd; a cascode\n   does not fit the 3.0 V headroom).")
+open(p,'w').write(s)
+p='../INTERFACE.md'; s=open(p).read()
+s=s.replace("**1.15 V, within 1.1 .. 1.2 V over all corners and 3.0 .. 5.5 V** (interface value set by the coordinator, `docs/migration/coordinator/LIMIT_CHANGES.md`; since 18:40 UTC)",
+"**1.12 V, within 1.08 .. 1.15 V over all corners and 3.0 .. 5.5 V** (interface value set by the coordinator, `docs/migration/coordinator/LIMIT_CHANGES.md`, revised 17:57 UTC; slot: 1.082 .. 1.144 V over joint corners)")
+s=s.replace("`vcm` is fixed at 1.15 V (coordinator).","`vcm` is fixed at 1.12 V (coordinator).")
+open(p,'w').write(s)
+p='../DEVICES.md'; s=open(p).read()
+s=s.replace("RVCM (`ppolyf_u_1k_6p0` 1u x 216u)","RVCM (`ppolyf_u_1k_6p0` 1u x 209u; v3.1: recentred to vcm 1.12 V)").replace("| vcm resistor | RVCM (1u x 216u)","| vcm resistor | RVCM (1u x 209u)")
+open(p,'w').write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && python3 scripts/g2slot/devices_table.py macros/oa_core_pd/netlist/source/oa_core_pd.spice macros/bg_core_pd/netlist/source/bg_core_pd.spice macros/bias_dist_pd/netlist/source/bias_dist_pd.spice macros/pad_ref_rb/netlist/source/pad_ref_rb.spice > /var/tmp/claude-0/devtab.md && python3 -c "
+p='docs/migration/g2-slot/DEVICES.md'; s=open(p).read(); s=s[:s.index('## Device tables')]+'## Device tables\n\n'+open('/var/tmp/claude-0/devtab.md').read(); open(p,'w').write(s)"; python3 scripts/g2slot/make_deck_model.py > /dev/null; grep -c "209u" docs/migration/g2-slot/DEVICES.md macros/slot_16/verification/acceptance/pad_ref_rb/models/pad_ref_rb_g2slot.spice
+```
+
+</details>
+
+*[Commit vcm recentre (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A macros scripts docs/migration/g2-slot && git commit -q -m "g2-slot: vcm recentred to the revised interface value 1.12 V (RVCM 209 um): 1.082 .. 1.144 V over all joint corners, window 1.08 .. 1.15 V
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Updating the notes branch (RUNLOG, outputs, chat log) for this milestone.
+
+*[Update notes branch (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; D=sudelbuecher/logs/migration/g2-slot; cp /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/*.txt $D/outputs/; mkdir -p $D/outputs/decks && cp /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/pad_ref_rb/results/g2slot/summary.md $D/outputs/decks/pad_ref_rb_g2slot_summary.md && cp /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md $D/outputs/decks/en_ctrl_g2slot_summary.md && cat >> $D/RUNLOG.md <<'EOF'
+
+**19:30 Environment repair.** `bash scripts/env/repair_setup.sh` (coordinator's script, read first): APT_OK, MAGIC_OK,
+NETGEN_OK, CACE_OK (2.11.0), REPAIR_DONE 62 s.
+
+**19:35 g1-test-decks decks on the design.** `pad_ref_rb`: first run all "Error" (the deck header loads no bipolar
+models; the bandgap in my wrapper needs them) -> `.lib ... bjt_typical` in the generated model; rerun: vcm passes all
+IHP bands; fails: Ib 32 uA vs 25 uA (wrapper includes the bandgap core), vref IHP temperature bands, mismatch rows (IHP
+vcm band). `en_ctrl`: sel_bg failed in case 3 (deck: selection independent of enable) -> `bs` no longer gated by
+enable (harmless); rerun: all functional rows pass; static current in case 4 (vdd_3v3 off, vdd_5v0 on) 66 uA: the
+shifter latch, open problem 1. Limits not changed.
+
+**19:55 vcm recentred.** LIMIT_CHANGES revised 17:57: vcm 1.12 V within 1.08 .. 1.15 V. RVCM 216 -> 209 um:
+1.082 .. 1.144 V over all joint corners (bbf8984).
+EOF
+J=$(ls ~/.claude/projects/*/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 | tail -1; git add $D sudelbuecher/chatlog && git commit -q -m "logs/migration/g2-slot : RUNLOG to 19:55, deck summaries; chatlog export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin sudel_buecher 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+Rerunning the four slot-level mode simulations so their files reflect the recentred vcm.
+
+*[Rerun slot modes with recentred vcm (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && R=../../docs/migration/g2-slot/results && (python3 slot_modes.py 3.3 typical $R/slot_modes_3v3.json > $R/slot_modes_3v3.txt 2>&1 & python3 slot_modes.py 5.0 typical $R/slot_modes_5v0.json > $R/slot_modes_5v0.txt 2>&1 & python3 slot_modes.py 3.0 ss $R/slot_modes_3v0_ss.json > $R/slot_modes_3v0_ss.txt 2>&1 & python3 slot_modes.py 5.5 ff $R/slot_modes_5v5_ff.json > $R/slot_modes_5v5_ff.txt 2>&1 & wait); for f in $R/slot_modes_*.txt; do echo "$(basename $f): $(grep -c . $f) cases; default $(grep ^default $f | grep -o 'vcm=[0-9.]*') I5 $(grep ^default $f | grep -o 'I5= *[0-9.]*')"; done; grep -E "^(swap|feed|ext|disabled)" $R/slot_modes_3v3.txt | grep -o "^[a-z]*\|pad_out-vcm=[-+0-9.]*\|vcm=[0-9.]*" | paste - - -
+```
+
+</details>
+
+*[Commit refreshed slot mode results (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && sed -i 's/^State of 2026-12-01 20:00 UTC\./State of 2026-12-01 20:20 UTC./' docs/migration/g2-slot/SUMMARY.md && git add -A docs/migration/g2-slot && git commit -q -m "g2-slot: slot modes rerun with vcm 1.12 V (default vcm 1.085 / 1.098 / 1.124 / 1.141 V at 3.0 ss / 3.3 / 5.0 / 5.5 ff)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+*[Inspect PDK xschem symbols and rc (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls /foss/pdks/gf180mcuD/libs.tech/xschem/ 2>/dev/null | head; ls /foss/pdks/gf180mcuD/libs.tech/xschem/symbols 2>/dev/null | grep -E "^nfet_06v0.sym|^pfet_06v0"; grep -E "^format|^template" /foss/pdks/gf180mcuD/libs.tech/xschem/symbols/nfet_06v0.sym | cut -c1-200; cat macros/glue/xschemrc_glue.tcl 2>/dev/null | head -5; ls macros/OgueyAebischerBias/schematic/xschem | head -3
+```
+
+</details>
+
+*[Read nfet_06v0 symbol pins and template (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,200p /foss/pdks/gf180mcuD/libs.tech/xschem/symbols/nfet_06v0.sym | grep -v "^T\|^L\|^A\|^P" | head -30; grep "^B 5" /foss/pdks/gf180mcuD/libs.tech/xschem/symbols/nfet_06v0.sym
+```
+
+</details>
+
+*[Find xschem device symbols and pins (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=$(dirname $(find / -name lab_pin.sym -path "*devices*" 2>/dev/null | head -1)); echo $D; for s in lab_pin iopin vsource; do echo "== $s"; grep "^B 5\|^K\|format\|template" $D/$s.sym | head -6; done
+```
+
+</details>
+
+*[Generate sheet and netlist it with xschem (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot/gen_slot16_sheet.py <<'EOF'
+"""Writes the block symbols (macros/<block>/schematic/xschem/<block>.sym) and the top-level sheet
+macros/slot_16/schematic/xschem/slot_16.sch from the source netlists (g2-slot). Stub-free: every pin carries a
+net label (lab_pin) or a port (iopin) at its own coordinate. Block symbols are type=primitive with format
+'@name @pinlist @symname': the sheet's netlist instantiates the blocks, whose definitions are the source netlists
+(netlist/source/*.spice). Check: scripts/g2slot/check_slot16_sheet.py."""
+import os, re
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
+BLOCKS = ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "pad_ref_rb", "s16_ctrl"]
+HDR = "v {xschem version=3.4.8RC file_version=1.2}\nG {}\n"
+
+def read_lines(path):
+    out = []
+    for l in open(path):
+        l = l.rstrip("\n")
+        if l.startswith("+") and out:
+            out[-1] += " " + l[1:].strip()
+        else:
+            out.append(l)
+    return out
+
+def subckt_ports(path, name):
+    for l in read_lines(path):
+        t = l.split()
+        if len(t) > 1 and t[0].lower() == ".subckt" and t[1] == name:
+            return [x for x in t[2:] if "=" not in x]
+
+def instances(path, name):
+    inside, res = False, []
+    for l in read_lines(path):
+        t = l.split()
+        if not t or t[0].startswith("*"):
+            continue
+        if t[0].lower() == ".subckt":
+            inside = t[1] == name
+        elif t[0].lower() == ".ends":
+            inside = False
+        elif inside:
+            res.append(t)
+    return res
+
+def write_symbol(block, ports):
+    n = len(ports); left = ports[: (n + 1) // 2]; right = ports[(n + 1) // 2:]
+    h = max(len(left), len(right)) * 20
+    s = [HDR + f'K {{type=primitive\nformat="@name @pinlist @symname"\ntemplate="name=X1"\n}}\nV {{}}\nS {{}}\nE {{}}']
+    s.append(f"B 4 -200 -20 200 {h} {{}}")
+    s.append(f"T {{{block}}} -60 -45 0 0 0.35 0.35 {{}}\nT {{@name}} -60 {h + 5} 0 0 0.3 0.3 {{}}")
+    for i, p in enumerate(left):
+        y = i * 20
+        s.append(f"B 5 -202.5 {y-2.5} -197.5 {y+2.5} {{name={p} dir=inout}}\nT {{{p}}} -190 {y-7} 0 0 0.2 0.2 {{}}")
+    for i, p in enumerate(right):
+        y = i * 20
+        s.append(f"B 5 197.5 {y-2.5} 202.5 {y+2.5} {{name={p} dir=inout}}\nT {{{p}}} 190 {y-7} 0 1 0.2 0.2 {{}}")
+    d = f"{ROOT}/macros/{block}/schematic/xschem"; os.makedirs(d, exist_ok=True)
+    open(f"{d}/{block}.sym", "w").write("\n".join(s) + "\n")
+    return left, right
+
+def pin_xy(sym_left, sym_right, port, x0, y0):
+    if port in sym_left:
+        return x0 - 200, y0 + sym_left.index(port) * 20, 0
+    return x0 + 200, y0 + sym_right.index(port) * 20, 1
+
+if __name__ == "__main__":
+    syms = {}
+    for b in BLOCKS:
+        ports = subckt_ports(f"{ROOT}/macros/{b}/netlist/source/{b}.spice", b)
+        syms[b] = (ports, *write_symbol(b, ports))
+    top = f"{ROOT}/macros/slot_16/netlist/source/slot_16.spice"
+    tports = subckt_ports(top, "slot_16")
+    E = [HDR + "K {}\nV {}\nS {}\nE {}",
+         "T {slot_16: slot circuit of Chipalooza #3 slot 16 (gf180mcuD). Generated by scripts/g2slot/gen_slot16_sheet.py from "
+         "netlist/source/slot_16.spice; block definitions in macros/<block>/netlist/source/.} -1200 -700 0 0 0.4 0.4 {}"]
+    k = 0
+    def lab(x, y, net, flip):
+        global k
+        k += 1
+        E.append(f"C {{lab_pin.sym}} {x} {y} 0 {flip} {{name=l{k} sig_type=std_logic lab={net}}}")
+    # ports
+    for i, p in enumerate(tports):
+        E.append(f"C {{iopin.sym}} {-1200} {-600 + i*20} 0 1 {{name=p{i+1} lab={p}}}")
+    pos = {"XC": (-600, -560), "XOA": (0, -560), "XBG": (0, -300), "XD": (600, -560), "XR": (600, -100)}
+    other = []
+    for t in instances(top, "slot_16"):
+        name = t[0]; nodes = [x for x in t[1:] if "=" not in x]
+        cell = nodes[-1]
+        if cell in syms:
+            ports, left, right = syms[cell]
+            x0, y0 = pos[name]
+            E.append(f"C {{{cell}.sym}} {x0} {y0} 0 0 {{name={name}}}")
+            for p, net in zip(ports, nodes[:-1]):
+                x, y, f = pin_xy(left, right, p, x0, y0)
+                lab(x, y, net, f)
+        else:
+            other.append(t)
+    # loose devices and same-net sources in a column
+    for i, t in enumerate(other):
+        x0, y0 = 1200 + (i % 4) * 160, -560 + (i // 4) * 120
+        name = t[0]
+        if name.startswith("V"):
+            E.append(f"C {{vsource.sym}} {x0} {y0} 0 0 {{name={name} value=0 savecurrent=false}}")
+            lab(x0, y0 - 30, t[1], 0); lab(x0, y0 + 30, t[2], 0)
+        else:
+            kv = dict(re.findall(r"(\w+)=(\S+)", " ".join(t)))
+            E.append(f"C {{symbols/nfet_06v0.sym}} {x0} {y0} 0 0 {{name=M{name[1:]} L={kv['L']} W={kv['W']} nf={kv['nf']} "
+                     f"ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}}")
+            d, g, s, b = t[1:5]
+            lab(x0 + 20, y0 - 30, d, 1); lab(x0 - 20, y0, g, 0); lab(x0 + 20, y0 + 30, s, 1); lab(x0 + 20, y0, b, 1)
+    d = f"{ROOT}/macros/slot_16/schematic/xschem"; os.makedirs(d, exist_ok=True)
+    open(f"{d}/slot_16.sch", "w").write("\n".join(E) + "\n")
+    rc = ["# xschemrc of the slot_16 top sheet (g2-slot)", "set PDK_ROOT $env(PDK_ROOT)",
+          "append XSCHEM_LIBRARY_PATH :$PDK_ROOT/gf180mcuD/libs.tech/xschem"]
+    rc += [f"append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../{b}/schematic/xschem" for b in BLOCKS]
+    open(f"{d}/xschemrc", "w").write("\n".join(rc) + "\n")
+    print("wrote", d)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && python3 scripts/g2slot/gen_slot16_sheet.py && cd macros/slot_16/schematic/xschem && export PDK_ROOT=/foss/pdks && timeout 60 xschem -n -s -q -x --rcfile xschemrc -o /var/tmp/claude-0 slot_16.sch 2>&1 | tail -5; ls -la /var/tmp/claude-0/slot_16.spice 2>&1; grep -c "^X\|^V" /var/tmp/claude-0/slot_16.spice
+```
+
+</details>
+
+*[View xschem netlist of the sheet (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -v "^\*\*\|^$" /var/tmp/claude-0/slot_16.spice | cut -c1-160 | head -40
+```
+
+</details>
+
+*[Write and run sheet-vs-netlist check (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot/check_slot16_sheet.py <<'EOF'
+"""Netlists macros/slot_16/schematic/xschem/slot_16.sch with xschem and compares it, instance by instance and pin by
+pin, with the subckt slot_16 of netlist/source/slot_16.spice (names, cells, nodes, W / L / nf of the NMOS). Prints
+MISMATCHES <n>."""
+import os, re, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(__file__))
+from gen_slot16_sheet import ROOT, read_lines, instances
+d = f"{ROOT}/macros/slot_16/schematic/xschem"; out = tempfile.mkdtemp()
+env = dict(os.environ, PDK_ROOT=os.environ.get("PDK_ROOT", "/foss/pdks"))
+subprocess.run(["xschem", "-n", "-s", "-q", "-x", "--rcfile", f"{d}/xschemrc", "-o", out, f"{d}/slot_16.sch"],
+               cwd=d, env=env, capture_output=True, timeout=120)
+sch = {}
+for l in read_lines(f"{out}/slot_16.spice"):
+    t = l.split()
+    if t and t[0][0] in "XV" and not l.startswith("*"):
+        name = t[0][1:] if t[0].startswith("XM") else t[0]
+        name = ("X" + name[1:]) if t[0].startswith("XM") else name
+        sch[name] = t
+src = {t[0]: t for t in instances(f"{ROOT}/macros/slot_16/netlist/source/slot_16.spice", "slot_16")}
+bad = 0
+for n, t in src.items():
+    s = sch.get(n)
+    if s is None:
+        print("missing in sheet:", n); bad += 1; continue
+    nodes_src = [x for x in t[1:] if "=" not in x]
+    nodes_sch = [x for x in s[1:] if "=" not in x]
+    if n.startswith("V"):
+        nodes_sch = nodes_sch[:2]; nodes_src = nodes_src[:2]
+    if nodes_src != nodes_sch:
+        print("differs:", n, "\n  src", nodes_src, "\n  sch", nodes_sch); bad += 1
+    for k in ("W", "L", "nf"):
+        a = re.search(rf"\b{k}=(\S+)", " ".join(t)); b = re.search(rf"\b{k}=(\S+)", " ".join(s))
+        if a and (not b or a.group(1) != b.group(1)):
+            print("param differs:", n, k, a.group(1), b and b.group(1)); bad += 1
+for n in sch:
+    if n not in src:
+        print("extra in sheet:", n); bad += 1
+print("instances", len(src), "MISMATCHES", bad)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && python3 scripts/g2slot/check_slot16_sheet.py
+```
+
+</details>
+
+Sheet netlists back to the source with 0 mismatches over all 28 instances. A quick render to check it is readable.
+
+*[Render sheet to SVG (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/schematic/xschem && export PDK_ROOT=/foss/pdks && timeout 60 xvfb-run -a xschem -q -x --rcfile xschemrc --svg --plotfile /var/tmp/claude-0/slot_16.svg slot_16.sch >/dev/null 2>&1 || timeout 60 xschem -q -x --rcfile xschemrc --svg --plotfile /var/tmp/claude-0/slot_16.svg slot_16.sch > /dev/null 2>&1; ls -la /var/tmp/claude-0/slot_16.svg 2>&1 | cut -c1-80; python3 -c "
+import cairosvg" 2>/dev/null && echo cairo || (which rsvg-convert inkscape convert 2>/dev/null | head -2)
+```
+
+</details>
+
+*[Check SVG has content (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -c "<text\|<path\|<rect" /var/tmp/claude-0/slot_16.svg; grep -o "oa_core_pd\|XOA" /var/tmp/claude-0/slot_16.svg | head -2
+```
+
+</details>
+
+The headless render came out empty (no display in this container); the netlist round trip is the evidence for the sheet. Committing the sheet, symbols and check, and updating the summary.
+
+*[Read SUMMARY.md (in the cloud container; 40 lines of output).  
+Edited SUMMARY.md (in the cloud container; 1 lines of output).  
+Edited SUMMARY.md (in the cloud container; 1 lines of output).  
+Edited SUMMARY.md (in the cloud container; 1 lines of output).]*
+
+*[Commit top sheet and symbols (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros scripts docs/migration/g2-slot && git commit -q -m "macros/slot_16/schematic/xschem/slot_16.sch : block-level top sheet and block symbols, generated from the netlist; netlisted back: 28 instances, 0 mismatches
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+Final notes-branch update (RUNLOG and chat log export) for this state.
+
+*[Final RUNLOG and chatlog push (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; D=sudelbuecher/logs/migration/g2-slot; cp /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/slot_modes_*.txt $D/outputs/ && cat >> $D/RUNLOG.md <<'EOF'
+
+**20:20 Slot modes rerun** with vcm 1.12 V (default vcm 1.085 / 1.098 / 1.124 / 1.141 V at 3.0 ss / 3.3 / 5.0 / 5.5 ff;
+all modes as before; c68d11d).
+
+**20:35 Top sheet.** `scripts/g2slot/gen_slot16_sheet.py` writes block symbols and `macros/slot_16/schematic/xschem/
+slot_16.sch` from the netlist (labels on every pin, PDK nfet_06v0, 0 V same-net sources); `check_slot16_sheet.py`
+netlists it with xschem and compares: 28 instances, MISMATCHES 0 (32d8ea1). Headless SVG export gave an empty file (no
+display); not pursued.
+
+Open at this point: input pad's vref (asked), the shifter fail-safe (l1-logic-macros), vcm margin 2.4 / 5.7 mV, the
+round-trip deck with the real pads.
+EOF
+J=$(ls ~/.claude/projects/*/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 | tail -1; git add $D sudelbuecher/chatlog && git commit -q -m "logs/migration/g2-slot : RUNLOG to 20:35; chatlog export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin sudel_buecher 2>&1|tail -1; git log --oneline -1|cat
 ```
 
 </details>

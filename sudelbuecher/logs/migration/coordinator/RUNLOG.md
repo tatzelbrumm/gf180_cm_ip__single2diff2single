@@ -59,3 +59,36 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   L 4 refused (offset sigma 7.5 -> 10.4 mV, beyond +-20 mV): accepted. g2-output-pad: about 13500 um2 against
   7500 free. g1-pad-devices: block can move only horizontally; strip 37.7 x 137 um; array6 fits only if the block
   is redrawn narrow or dropped (owner's call). Asked pad sessions for a slot/pad split with numbers.
+- 17:27: vcm set to 1.15 V (1.1 to 1.2 V) as the interface value (LIMIT_CHANGES). Owner report with the pad-area
+  decision basis sent (STATUS 17:25).
+- 17:33: accepted and merged l1-nmos-arrays cef528b, l1-pmos-arrays b2e3e55, l1-logic-macros 5b01a50 (39e8076);
+  sw_lvl_shift fails netgen pin matching (vdd/vss vs avdd/avss): not cleared for use. Running: acceptance of
+  g1-pad-devices c36e949 (harness views, moved-block variant) and g2-slot fde9cd5 (typical sims), before starting
+  l2-slot and h-harness. l1-passives asked to regenerate bg_res from g2-slot's bg_core_pd.
+- 17:40: accepted and merged g1-pad-devices c36e949 (harness views, moved-block variant) and g2-slot fde9cd5
+  (device-table milestone; OA distribution reproduced) (173f8d9). Corrected an unverified "slot modes identical"
+  in my own acceptance row before it stood: compared against the committed files, they agree.
+- 17:32: started h-harness (session_01XU3KH93H4vzCmnYLeojCq2). l2-slot waits for g2-slot DEVICES.md v3
+  (replica redesign: vcm = I_BG x R, due within the hour).
+- 17:50: accepted and merged pmos 359ab65, nmos b0002f3, passives 8518768, g2-output-pad b3a6510 (m1.py reproduced),
+  g2-input-pad 3d85f7d (accept.py 3.3 / 3.0 V reproduced; INL at 3.0 V up to 4.94 mV, open) (38f0272).
+- 17:48: started l2-output-pad and l2-input-pad (device tables and primitives on migration), each with a context
+  message: present split first, report the shortfall with numbers for the owner's decision.
+- 17:55 to 18:01: merged h-harness aeab8ef (pad view label fix). Integration sessions report neither pad amplifier
+  fits (13910 / 12805 um2 against about 8000); working assumptions: output pad split at the fold nodes with a slot
+  block d2s_frontend, input pad amplifier as slot block s2d_core; reported to the owner (decision pending). vcm
+  window set per supply (1.03 to 1.15 V at 3.0 V, 1.03 to 1.25 V above). LIMIT_CHANGES: input window +-0.35 V,
+  replica supply current 35 uA, constant vs rising vcm (owner's choice).
+- 18:03: accepted and merged g2-slot ac06585 (v3), nmos dd3dc88, pmos e8f15e0, passives a242703 (e77327e).
+  18:01: started l2-slot with a context message. All fifteen planned sessions are started.
+- 18:05 check-in: no session failed; l1-pmos-arrays unblocked; acceptance batch 7 running (logic library 13 cells,
+  nmos 2686c53, pmos b801e2d, g2-slot 32d8ea1, g2-output-pad 7b4716a, g2-input-pad 5cb3d1d).
+- 18:02 to 18:08: unpowered harness analog switches back-power and conduct (7 / 141 mA, l1-logic-macros) -> g2-slot
+  simulates the shared-bus case and chooses a protection. Gutted pads fail the harness pad-frame LVS at cell level
+  (split rail bands, h-harness) -> g1-pad-devices adds straps inside the pads. MS1 drawn W 0.36 / L 60 (pmos) ->
+  g2-slot. Slot strip holds 94 % of bare cells -> bandgap moves outside the box (accepted, STATUS 18:08), l2-slot told.
+- 18:10: chat log exported (chatlog/2026-12-01_opus_migration_coordinator.md) at the owner's request.
+- 18:12: batch 7 accepted and merged (f5e41bb): l1-logic-macros 3e782f6 (12 of 13 cells, sw_lvl_shift still not
+  cleared), nmos 2686c53 (21), pmos b801e2d (23), g2-slot 32d8ea1 (vcm 1.082 to 1.144 V reproduced), g2-output-pad
+  7b4716a, g2-input-pad 5cb3d1d (INL +-0.5 V 4.0 mV at vcm 1.12, matches the reduced window). Dualgate-per-subcell
+  rule added to COMMON_RULES (97a2943), told the three l2 sessions.
