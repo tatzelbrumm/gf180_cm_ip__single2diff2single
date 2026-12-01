@@ -1,0 +1,4 @@
+/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/verification/wide/gf180_cm_io__asig_in_w.klayout.lyrdb: 6 violations; DCF.1a 2, DCF.1b 1, M1.4 1, M2.4 1, PL.8 1
+/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/verification/wide/gf180_cm_io__asig_out_w.klayout.lyrdb: 6 violations; DCF.1a 2, DCF.1b 1, M1.4 1, M2.4 1, PL.8 1
+/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/verification/drc/harness_gf180_cm_io__asig_in_w.klayout.lyrdb: 6 violations; DCF.1a 2, DCF.1b 1, M1.4 1, M2.4 1, PL.8 1
+/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/verification/drc/harness_gf180_cm_io__asig_out_w.klayout.lyrdb: 6 violations; DCF.1a 2, DCF.1b 1, M1.4 1, M2.4 1, PL.8 1
