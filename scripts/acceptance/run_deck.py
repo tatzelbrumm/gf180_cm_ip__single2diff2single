@@ -6,8 +6,9 @@
     run_deck.py DECK.yaml [--model design|ideal|wrong] [-p PARAM ...] [-j JOBS] [--tag TAG]
 
 design  the block's own schematic (CACE netlists paths.schematic/<name>.sch as usual)
-ideal   models/<name>_ideal.spice next to the deck, used as the DUT netlist (no schematic needed)
-wrong   models/<name>_wrong.spice (deliberately wrong: gain off by 2 %, see the header of that file)
+<m>     models/<name>_<m>.spice next to the deck, used as the DUT netlist (no schematic needed); lines
+        '*@include <repo-relative path>' in it are replaced by that file. Every deck has 'ideal' (must pass) and
+        'wrong' (must fail; see the header of that file for what is wrong).
 
 The summary CACE writes is copied to <deck dir>/results/<model>[_<tag>]/summary.md, together with the
 command line and the CACE log. Exit codes are not evidence: read the summary.
@@ -28,10 +29,28 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
+
+
+def expand(path):
+    """Model text with every line '*@include <repo-relative path>' replaced by that file (recursively), so that
+    composite models (the round trip) carry their parts into the run directory."""
+    out = []
+    for line in open(path):
+        if line.startswith("*@include "):
+            inc = os.path.join(REPO, line.split()[1])
+            out.append(f"* ---- begin {line.split()[1]}\n")
+            out.append(expand(inc))
+            out.append(f"* ---- end {line.split()[1]}\n")
+        else:
+            out.append(line)
+    return "".join(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("deck")
-    ap.add_argument("--model", default="design", choices=["design", "ideal", "wrong"])
+    ap.add_argument("--model", default="design", help="design (the schematic) or the suffix of a file models/<name>_<model>.spice")
     ap.add_argument("-p", "--parameter", nargs="+", default=None)
     ap.add_argument("-j", "--jobs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--tag", default=None, help="suffix for the results folder")
@@ -69,7 +88,8 @@ def main():
                 f.write(f"B 5 -42.5 {-2.5 + 10 * i} -37.5 {2.5 + 10 * i} {{name={pin} dir={d}}}\n")
         nl = os.path.join(work, "netlist", "schematic")
         os.makedirs(nl)
-        shutil.copy(model, os.path.join(nl, name + ".spice"))
+        with open(os.path.join(nl, name + ".spice"), "w") as f:
+            f.write(expand(model))
         root = os.path.normpath(os.path.join(deckdir, ds["paths"].get("root", ".")))
         ds["paths"]["schematic"] = os.path.relpath(os.path.join(work, "no_schematic"), root)
         ds["paths"]["netlist"] = os.path.relpath(os.path.join(work, "netlist"), root)

@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Writes pad_ref_rb.yaml, the acceptance deck of the replica bias (g1-test-decks). Limits: docs/SPEC.md, "Replica bias"."""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5, "scripts", "acceptance"))
+from deckgen import ANY, spec, param, enum, typ, iterations, cond, write  # noqa: E402
+
+MOS = enum("typical", "ff", "ss", "sf", "fs")
+MOS3 = enum("ss", "typical", "ff")
+RES = enum("typical", "ff", "ss")
+TEMP = enum(-40, 27, 125)
+VALL = enum(3.0, 3.3, 5.0, 5.5)
+S = 5.0 / 3.3
+
+HEADER = """# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+#--------------------------------------------------------------
+# CACE acceptance deck: pad_ref_rb (replica bias: vcm of both pads = the output pad's vref, and the input pad's vref)
+# Written by gen_deck.py next to this file (g1-test-decks); edit the generator, not this file.
+#--------------------------------------------------------------
+# Ported from the IHP deck macros/pad_ref_rb/verification/cace/pad_ref_rb.yaml (tatzelbrumm/
+# sg13cmos5l_cm_ip__single2diff2single, branch claude/c4-replica-bias). Limits: docs/SPEC.md, "Replica bias".
+# DUT NAME AND PINS ARE AN ASSUMPTION of g1-test-decks (IHP name and pin order): pad_ref_rb vdd vss iref vcm vref
+# en_3v3 en_3v3_b, on the slot's vdd_5v0 (= the ring behind its switch, g2-slot INTERFACE.md). When g2-slot names
+# its block, change "name", "pins", paths.schematic and the XDUT line of templates/src/tb_dc.tb.
+# vcm and vref are device-referred bias voltages (replicas of pad devices), not supply-referred ranges: their IHP
+# bands hold at every supply; only the supply current is scaled by 5.0/3.3 at 5.0 / 5.5 V (PROPOSED).
+# The IHP bands were set for IHP devices; the real criterion is the round trip (../roundtrip) and the pads' decks
+# run with the vcm / vref this block makes.
+"""
+
+
+def deck():
+    d = {
+        "name": "pad_ref_rb",
+        "description": "Replica bias of the pads (vcm, vref), acceptance deck",
+        "PDK": "gf180mcuD",
+        "cace_format": 5.2,
+        "authorship": {"designer": "Christoph Maier", "creation_date": "December 1, 2026", "license": "Apache-2.0"},
+        "paths": {"root": ".", "schematic": "schematic", "netlist": "netlist", "templates": "templates",
+                  "documentation": "_docs", "runs": "runs"},
+        "pins": {
+            "vdd": {"description": "Slot vdd_5v0 (3.0 ... 5.5 V)", "type": "power", "direction": "inout"},
+            "vss": {"description": "Ground", "type": "ground", "direction": "inout"},
+            "iref": {"description": "Reference current, 5 uA sourced in", "type": "signal", "direction": "input"},
+            "vcm": {"description": "Common mode of both pads (input pad vcm, output pad vref)", "type": "signal",
+                    "direction": "output"},
+            "vref": {"description": "Input pad's vref", "type": "signal", "direction": "output"},
+            "en_3v3": {"description": "Enable, 3.3 V logic", "type": "digital", "direction": "input"},
+            "en_3v3_b": {"description": "Complement", "type": "digital", "direction": "input"},
+        },
+        "default_conditions": {
+            "vdd": cond("Slot vdd_5v0", "VDD", 3.3, "V"),
+            "corner_mos": cond("MOS corner", "Corner MOS", "typical"),
+            "corner_r": cond("Resistor corner", "Corner R", "typical"),
+            "corner_cap": cond("MOS capacitor corner", "Corner C", "typical"),
+            "corner_dio": cond("Diode corner", "Corner D", "typical"),
+            "temp": cond("Temperature", "Temperature", 27, "°C"),
+            "iref_sel": cond("Reference current: 0 ideal, 1 slot reference (placeholder)", "Iref select", 0),
+            "i_ref": cond("Ideal reference current", "Iref", 5e-06, "A"),
+            "iref_on": cond("iref leg on", "Iref on", 1),
+            "mismatch": cond("Local mismatch on", "Mismatch", 0),
+            "ven": cond("en_3v3 level", "en", 3.3, "V"),
+            "venb": cond("en_3v3_b level", "enb", 0, "V"),
+        },
+        "parameters": {},
+    }
+    P = d["parameters"]
+    v = ["Vcm", "Vref", "Ib", "Iref"]
+
+    def sp(vcm=(ANY, ANY), vref=(ANY, ANY), ib=25, tag="", itag=""):
+        return {"Vcm": spec("Vcm" + tag, "V", vcm[0], ANY, vcm[1]),
+                "Vref": spec("Vref" + tag, "V", vref[0], ANY, vref[1]),
+                "Ib": spec("Supply current, without the reference" + itag, "uA", ANY, ANY, ib),
+                "Iref": spec("Reference current (reported, never limited)", "uA")}
+    full = {"corner_mos": MOS, "corner_r": RES, "temp": TEMP}
+    P["vcm_3v3_params"] = param("tb_dc.sch", v, sp(vcm=(1.031, 1.53), tag=", 3.3 V"), dict(full, vdd=typ(3.3)))
+    P["vcm_3v0_params"] = param("tb_dc.sch", v, sp(vcm=(1.031, 1.262), tag=", 3.0 V"), dict(full, vdd=typ(3.0)))
+    P["vcm_5v0_params"] = param("tb_dc.sch", v,
+                                sp(vcm=(1.031, 1.53), ib=round(25 * S), tag=", 5.0 / 5.5 V (IHP band, not scaled)",
+                                   itag=" (PROPOSED 25 uA x 5.0/3.3)"), dict(full, vdd=enum(5.0, 5.5)))
+    for name, t, lo, hi in (("room", 27, 0.47, 0.51), ("hot", 125, 0.55, 0.7), ("cold", -40, 0.35, 0.5)):
+        P[f"vref_{name}_params"] = param(
+            "tb_dc.sch", v, sp(vref=(lo, hi), ib=ANY, tag=f" at {t} C"),
+            {"vdd": VALL, "corner_mos": MOS, "corner_r": RES, "temp": typ(t)})
+    P["pd_params"] = param(
+        "tb_dc.sch", v, {"Vcm": spec("Vcm, disabled", "V", ANY, ANY, 0.001),
+                         "Vref": spec("Vref, disabled", "V", ANY, ANY, 0.001),
+                         "Ib": spec("Supply current, disabled", "uA", ANY, ANY, 0.1)},
+        {"ven": typ(0), "venb": typ(3.3), "iref_on": typ(0), "vdd": enum(3.6, 5.5), "corner_mos": enum("typical", "ff"),
+         "temp": enum(27, 125)})
+    P["mm_params"] = param(
+        "tb_dc.sch", v, {"Vcm": spec("Vcm, mismatch", "V", 1.2, ANY, 1.32),
+                         "Vref": spec("Vref, mismatch", "V", 0.47, ANY, 0.52)},
+        {"iterations": iterations(30), "mismatch": typ(1), "vdd": typ(3.3)}, collate="iterations")
+    for sup, vv in (("3v3", enum(3.0, 3.3)), ("5v0", enum(5.0, 5.5))):
+        for sel, what in ((0, "ideal 5 uA"), (1, "slot reference")):
+            P[f"track_{'ideal' if sel == 0 else 'ref'}_{sup}_params"] = param(
+                "tb_dc.sch", v,
+                {"Vcm": spec("Vcm, " + what, "V"), "Vref": spec("Vref, " + what, "V"),
+                 "Ib": spec("Supply current, " + what, "uA"),
+                 "Iref": spec("Reference current, " + what + " (reported, never limited)", "uA")},
+                {"iref_sel": typ(sel), "vdd": vv, "corner_mos": MOS, "corner_r": RES, "temp": TEMP})
+    return d
+
+
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    write(os.path.join(here, "pad_ref_rb.yaml"), HEADER, deck())

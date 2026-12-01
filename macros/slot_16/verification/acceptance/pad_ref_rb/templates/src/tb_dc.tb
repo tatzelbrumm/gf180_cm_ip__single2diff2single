@@ -1,0 +1,27 @@
+** INCLUDE head_model.inc
+** BLOCK SOURCES
+* ---- slot supply vdd_5v0 (= the ring, 3.0 ... 5.5 V); the DUT has its own source Vb so its current is measured
+*      without the reference current it takes
+Vs vs 0 dc CACE{vdd}
+Vb vb 0 dc CACE{vdd}
+Xir iref vs 0 acc_iref sel=CACE{iref_sel=0} i0=CACE{i_ref=5e-6} on=CACE{iref_on=1}
+Ven en 0 dc CACE{ven=3.3}
+Venb enb 0 dc CACE{venb=0}
+* ---- loads: the pads' gates and routing (assumption: 2 pF each) and the bypass the slot may add
+Cvcm vcm 0 2p
+Cvref vref 0 2p
+XDUT vb 0 iref vcm vref en enb pad_ref_rb
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
+.option warn=1
+.control
+save all @b.xir.bout[i]
+op
+let Vcm = v(vcm)
+let Vref = v(vref)
+let Ib = -i(Vb)
+let Iref = @b.xir.bout[i]
+echo $&Vcm $&Vref $&Ib $&Iref > CACE{filename}_CACE{N}.data
+.endc
