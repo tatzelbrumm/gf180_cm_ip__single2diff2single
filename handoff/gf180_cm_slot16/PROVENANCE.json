@@ -19,7 +19,7 @@
    "how": "gzip -9, mtime 0, no name",
    "made_from": {
     "blob_at_commit": "34d8838e9069cd09c296b0369650c4e23965cb06",
-    "commit": "afa32f01d4fadfe6dc2ed99f916443a8113487e5",
+    "commit": "b288e3927803967d52d47af7499d5365ee448b9d",
     "path": "macros/gf180_cm_io/harness/gf180_cm_io/gds/gf180_cm_io__asig_in.gds",
     "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
     "sha256": "e1acb5d13ec513f30d00beab5e237917cd6043dac6c655cfc880244b9eab6a42",
@@ -31,7 +31,7 @@
    "how": "byte copy",
    "made_from": {
     "blob_at_commit": "caa7f47d83be78df1133c43053de0b99621fd7e8",
-    "commit": "afa32f01d4fadfe6dc2ed99f916443a8113487e5",
+    "commit": "b288e3927803967d52d47af7499d5365ee448b9d",
     "path": "macros/gf180_cm_io/harness/gf180_cm_io/lef/gf180_cm_io__asig_in.lef",
     "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
     "sha256": "a2468dda6a5ab6b5e960c38f60eed32114d38de4ea9753b8f4c033ffbe14e316",
@@ -43,7 +43,7 @@
    "how": "header comment lines + .subckt gf180_cm_io__asig_in block",
    "made_from": {
     "blob_at_commit": "6cac057c2c7bc37ac2b49a1915395d4ac30697fe",
-    "commit": "afa32f01d4fadfe6dc2ed99f916443a8113487e5",
+    "commit": "b288e3927803967d52d47af7499d5365ee448b9d",
     "path": "macros/gf180_cm_io/harness/gf180_cm_io/spice/gf180_cm_io.spice",
     "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
     "sha256": "854231019999a610cb8ddda3ee9fccb4df7d8d945333cfa55a6fcc89013b44bd",
@@ -55,7 +55,7 @@
    "how": "gzip -9, mtime 0, no name",
    "made_from": {
     "blob_at_commit": "9a7a87f1d8fd98faac8b4229e9e0b5c76c796cc1",
-    "commit": "afa32f01d4fadfe6dc2ed99f916443a8113487e5",
+    "commit": "b288e3927803967d52d47af7499d5365ee448b9d",
     "path": "macros/gf180_cm_io/harness/gf180_cm_io/gds/gf180_cm_io__asig_out.gds",
     "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
     "sha256": "b81085103e345aeddee1ffd399f1d4334fd6fba36ac18cfdf21ca4f1efa882ef",
@@ -67,7 +67,7 @@
    "how": "byte copy",
    "made_from": {
     "blob_at_commit": "11472e616a6463ffd85794f673df4a418523ea13",
-    "commit": "afa32f01d4fadfe6dc2ed99f916443a8113487e5",
+    "commit": "b288e3927803967d52d47af7499d5365ee448b9d",
     "path": "macros/gf180_cm_io/harness/gf180_cm_io/lef/gf180_cm_io__asig_out.lef",
     "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
     "sha256": "4c837d861e359aae742791210d1b42cca1531491dc48ea429338a9bf53cd8c1a",
@@ -79,7 +79,7 @@
    "how": "header comment lines + .subckt gf180_cm_io__asig_out block",
    "made_from": {
     "blob_at_commit": "6cac057c2c7bc37ac2b49a1915395d4ac30697fe",
-    "commit": "afa32f01d4fadfe6dc2ed99f916443a8113487e5",
+    "commit": "b288e3927803967d52d47af7499d5365ee448b9d",
     "path": "macros/gf180_cm_io/harness/gf180_cm_io/spice/gf180_cm_io.spice",
     "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
     "sha256": "854231019999a610cb8ddda3ee9fccb4df7d8d945333cfa55a6fcc89013b44bd",
@@ -91,7 +91,7 @@
    "how": "port order of the verilog modules, checked against .spice and .lef",
    "made_from": {
     "blob_at_commit": "9593d423169cd01364884d090d2e93901fc5c66d",
-    "commit": "afa32f01d4fadfe6dc2ed99f916443a8113487e5",
+    "commit": "b288e3927803967d52d47af7499d5365ee448b9d",
     "path": "macros/gf180_cm_io/harness/gf180_cm_io/verilog/gf180_cm_io.v",
     "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
     "sha256": "f2dafb391b8829cfd4da06eed19fadf779ba2b40ed087d4861e039fc90bb0fcc",
@@ -100,7 +100,17 @@
    "sha256": "0246fd940f228c558d4a30d8ee56ff71072e09ea0a5a33840dde3cc57568b327"
   }
  },
- "inputs": {},
+ "inputs": {
+  "blocks": {
+   "blob_at_commit": "624afd6645490f97cf3c08c0d23a847b406e7927",
+   "commit": "b288e3927803967d52d47af7499d5365ee448b9d",
+   "file": "handoff/slot_blocks.json",
+   "path": "handoff/slot_blocks.json",
+   "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
+   "sha256": "1bb18af0dd8d5eae6d6ba9a75e46872253292e95cc363401eb7b58047d049bd2",
+   "uncommitted_changes": false
+  }
+ },
  "pad_pin_checks": "ok: core pins of spice = verilog = lef order",
  "slot_checks": {
   "lines": [
