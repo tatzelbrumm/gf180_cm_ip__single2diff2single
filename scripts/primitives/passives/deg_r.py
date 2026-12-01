@@ -55,8 +55,9 @@ def pattern(U, S, n_dummy=2, sub="vss"):
     return stripes, owner, pins
 
 
-def generate(units=6, segs=4, r_unit=150e3, W=1.0, n_dummy=2, hv=True, out="macros/passives", name=None):
-    L = rstripes.l_for_r(r_unit / segs, W)
+def generate(units=6, segs=4, r_unit=150e3, W=1.0, n_dummy=2, hv=True, out="macros/passives", name=None, L=None):
+    """L (um) given: use it (the device tables of the pad sessions say 36.3); else from r_unit by the model."""
+    L = L if L else rstripes.l_for_r(r_unit / segs, W)
     name = name or f"deg_r{units}"
     stripes, owner, pins = pattern(units, segs, n_dummy)
     ly = kdb.Layout()
@@ -97,10 +98,11 @@ if __name__ == "__main__":
     ap.add_argument("--segs", type=int, default=4)
     ap.add_argument("--r-unit", type=float, default=150e3)
     ap.add_argument("--w", type=float, default=1.0)
+    ap.add_argument("--l", type=float, default=None, help="stripe body length (um); default: from --r-unit")
     ap.add_argument("--dummies", type=int, default=2)
     ap.add_argument("--lv", action="store_true", help="3.3 V variant ppolyf_u_1k (no Dualgate)")
     ap.add_argument("--out", default="macros/passives")
     ap.add_argument("--name", default=None)
     a = ap.parse_args()
-    m = generate(a.units, a.segs, a.r_unit, a.w, a.dummies, not a.lv, a.out, a.name)
+    m = generate(a.units, a.segs, a.r_unit, a.w, a.dummies, not a.lv, a.out, a.name, a.l)
     print(json.dumps({k: m[k] for k in ("cell", "gds", "device", "W_um", "L_um", "R_unit_ohm", "size_um", "area_um2")}))

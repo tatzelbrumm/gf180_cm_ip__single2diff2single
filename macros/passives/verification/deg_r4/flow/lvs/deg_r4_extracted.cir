@@ -1,9 +1,9 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:08
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:16
 
 .SUBCKT deg_r4 a0 a1 a2 a3 b0 b1 b2 b3 vss
-R$2 b0 a0 vss 144880 ppolyf_u_1k_6p0 L=144.88U W=1U
-R$5 vss vss vss 9055 ppolyf_u_1k_6p0 L=36.22U W=4U
-R$7 b3 a3 vss 144880 ppolyf_u_1k_6p0 L=144.88U W=1U
-R$12 a1 b1 vss 144880 ppolyf_u_1k_6p0 L=144.88U W=1U
-R$13 b2 a2 vss 144880 ppolyf_u_1k_6p0 L=144.88U W=1U
+R$1 vss vss vss 9075 ppolyf_u_1k_6p0 L=36.3U W=4U
+R$4 b1 a1 vss 145200 ppolyf_u_1k_6p0 L=145.2U W=1U
+R$5 b2 a2 vss 145200 ppolyf_u_1k_6p0 L=145.2U W=1U
+R$6 b3 a3 vss 145200 ppolyf_u_1k_6p0 L=145.2U W=1U
+R$15 a0 b0 vss 145200 ppolyf_u_1k_6p0 L=145.2U W=1U
 .ENDS deg_r4
