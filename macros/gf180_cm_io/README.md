@@ -24,6 +24,8 @@ checkable against them. Session `g1-pad-devices` of the gf180mcuD migration, 202
 | `verification/lvs/<cell>[.sch].magic.lvs/` | netgen reports (`*.lvs.out`), extracted netlists (`*.ext.spc`); `.sch` = against the xschem netlist of the sheet |
 | `netlist/schematic/<cell>_magic.spice` | xschem netlists of the sheets (template recipe `magic-lvs-netlist`) |
 | `verification/drc/<cell>.klayout.lyrdb`, `scripts/drc_summary.py` | KLayout DRC, PDK deck `gf180mcu.drc`, variant `gf180mcuD`, deep |
+| `harness/gf180_cm_io/{gds,mag,lef,spice,verilog}`, `harness/README.md` | item 5: views of the two pads in the form of the harness fork's `custom_pads/gf180_cm_io`, with their checks |
+| `scripts/make_harness_views.py`, `scripts/xor_gds.py` | writes the harness views; flat XOR of two GDS (round-trip check) |
 | `docs/ROOM_AND_LAYERS.md`, `docs/free_zone_*.{md,json,png}` | item 4: free zone per layer, Metal3 rails and tap windows, core-side pin edge, the 17 stubs |
 | `scripts/free_zone.py` | writes the `docs/free_zone_*` files from a pad GDS and its gut report |
 
