@@ -1,0 +1,17 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+*
+* matched_slot: the pads and the slot's replica bias in the default loop, for the matched-variation exploration
+* (g1-test-decks, task item 5). The reference current legs are in the testbench (acc_iref), so that the reference
+* can sit at the pads' corner (sel 1) or at a corner of its own (sel 3).
+* Behavioural: s2d_matched.inc, d2s_matched.inc (k-dependent pads), pad_ref_rb ideal model (replica bias).
+* Pins: DVDD_IN DVDD_OUT DVSS VDD VSS VDD_RB pad_in pad_out outp outn vcm vref iref_in iref_out iref_rb en_3v3 en_3v3_b
+.subckt matched_slot DVDD_IN DVDD_OUT DVSS VDD VSS VDD_RB pad_in pad_out outp outn vcm vref iref_in iref_out iref_rb
++ en_3v3 en_3v3_b
+XS2D DVDD_IN DVSS VDD VSS pad_in outp outn vcm vref iref_in en_3v3 en_3v3_b gf180mcu_IOPadSingle2Diff
+XD2S DVDD_OUT DVSS VDD VSS pad_out outp outn vcm iref_out en_3v3 en_3v3_b gf180mcu_IOPadDiff2Single
+XRB VDD_RB DVSS iref_rb vcm vref en_3v3 en_3v3_b pad_ref_rb
+.ends matched_slot
+*@include macros/slot_16/verification/acceptance/matched/models/s2d_matched.inc
+*@include macros/slot_16/verification/acceptance/matched/models/d2s_matched.inc
+*@include macros/slot_16/verification/acceptance/pad_ref_rb/models/pad_ref_rb_ideal.spice

@@ -138,6 +138,11 @@ def main():
         print(log[-4000:])
         sys.exit("no summary.md written")
     shutil.copy(summaries[-1], os.path.join(out, "summary.md"))
+    # per-parameter tables (every run with its conditions and results)
+    for ss in glob.glob(os.path.join(os.path.dirname(summaries[-1]), "parameters", "*", "simulation_summary.md")):
+        pdir = os.path.join(out, "parameters")
+        os.makedirs(pdir, exist_ok=True)
+        shutil.copy(ss, os.path.join(pdir, os.path.basename(os.path.dirname(ss)) + ".md"))
     # keep the plots, if any
     for png in glob.glob(os.path.join(os.path.dirname(summaries[-1]), "**", "*.png"), recursive=True):
         shutil.copy(png, out)
