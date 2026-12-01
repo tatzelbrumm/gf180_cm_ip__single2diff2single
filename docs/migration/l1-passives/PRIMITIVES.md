@@ -98,6 +98,40 @@ labels a0 and a1 swapped: netgen "Netlists do not match.", KLayout "Netlists don
 (`gf180mcuD-cifout.tech:861-884`); the PCell position fails it with 80 errors on `deg_r4`. The KLayout deck accepts
 both. **[V]**
 
+### `deg_r6_ab`, `deg_r4_ab`: a pins on the top edge, b pins on the bottom edge
+
+For the channel that `l1-pmos-arrays` leaves between the two halves of `pmos_unit_array6` / `pmos_unit_array4`
+(45.46 / 31.58 um wide, 46.5 um high with 0.6 um to its n-wells on both sides): same stripes, pattern and resistance
+as `deg_r6` / `deg_r4`, but each unit's b end (top of its last stripe) drops to the bottom edge on a 0.28 um Metal2
+line in the 0.40 um gap between that stripe and its pair partner (0.06 um clear of both poly edges, over no resistor
+body), reached by a Metal1 jog and a Via1 at the lowest row of the top channel. Compact ring: COMP 0.5 um, 0.9 um from
+the stripes, 1.45 um below the bottom heads, boundary 0.3 um beyond the ring COMP (keep about 0.4 um between this
+boundary and another cell's p+ implant, PP.2).
+
+| Cell | Size (um) | Top edge pins (x) | Bottom edge pins (x) |
+| --- | --- | --- | --- |
+| `deg_r6_ab` | 42.20 x 45.29 | a0 5.0, a1 7.8, a2 10.6, a3 13.4, a4 16.2, a5 19.0 | b5 22.5, b4 25.3, b3 28.1, b2 30.9, b1 33.7, b0 36.5 |
+| `deg_r4_ab` | 31.00 x 44.09 | a0 5.0, a1 7.8, a2 10.6, a3 13.4 | b3 16.9, b2 19.7, b1 22.5, b0 25.3 |
+
+`vss`: ring, Metal1 label at (0.55, mid-height). Resistor bodies on y 2.25 to 38.55 um. Checks as for all cells
+(section 4 and `summary.json`): Magic DRC 0, netgen and KLayout LVS match, shared flow pass. **[V]**
+
+![deg_r6_ab](img/deg_r6_ab.png)
+
+### `deg_r3`, `deg_r2`: one-sided blocks of 3 and 2 units
+
+For l1-pmos-arrays' compact stacks `pmos_unit_stack6` / `pmos_unit_stack4` (their PRIMITIVES.md section 1b): one block
+above and one below the stack, pins facing it (the block above is the cell mirrored in y). Same stripes and pattern as
+`deg_r6`: d d | u0 u1 u2 | u2 u1 u0 | d d (common centroid within the block; units in different blocks match only as
+well as two blocks some 40 um apart do).
+
+| Cell | Size (um) | Pins on the top edge (x) |
+| --- | --- | --- |
+| `deg_r3` | 26.60 x 43.49 | a0 5.6, a1 8.4, a2 11.2, b2 14.0, b1 16.8, b0 19.6 |
+| `deg_r2` | 21.00 x 42.89 | a0 5.6, a1 8.4, b1 11.2, b0 14.0 |
+
+`vss`: ring, Metal1 label at (0.8, mid-height). Bodies on y 2.70 to 39.00. Checks: all pass (`summary.json`). **[V]**
+
 ![deg_r6](img/deg_r6.png)
 
 `deg_r4`: [img/deg_r4.png](img/deg_r4.png)
@@ -119,7 +153,7 @@ over the COMP, Dualgate over the cell. No metal over the gate except its head.
 
 | Cell | Use (device table) | Device | Gate W x L (um) | Size (um) | Area (um2) | Pins (x, y) |
 | --- | --- | --- | --- | --- | --- | --- |
-| `capl_pair` | input pad CLP, CLN (g2-input-pad v2) | `cap_nmos_06v0` x 2 | 15 x 15 | 35.76 x 20.77 | 743 | voutp (10.12, top), voutn (25.64, top); S/D on `vss` (ring) |
+| `capl_pair` | input pad CLP, CLN (g2-input-pad v4; 15 x 15 until v3) | `cap_nmos_06v0` x 2 | 10 x 10 | 25.76 x 15.77 | 406 | voutp (7.62, top), voutn (18.14, top); S/D on `vss` (ring) |
 | `capm_pair` | output pad Miller CMA (gate a, well pa), CMB (gate pb, well b) (g2-output-pad) | `cap_nmos_06v0_b` x 2 | 20 x 20 | 50.68 x 26.37 | 1336 | a (13.22, top), pb (37.46, top), pa (13.22, bottom), b (37.46, bottom) |
 | `capb_vref` | slot bypass XCBR, outside the art (g2-slot v1) | `cap_nmos_06v0_b` | 36 x 36 | 42.44 x 41.77 | 1773 | vref (21.22, top); well on `vss` |
 | `capb_vcm` | slot bypass XCBM, outside the art (g2-slot v1) | `cap_nmos_06v0_b` | 24 x 24 | 30.44 x 29.77 | 906 | vcm (15.22, top); well on `vss` |
@@ -159,7 +193,7 @@ Pictures: [capl_pair](img/capl_pair.png), [capm_pair](img/capm_pair.png), [capb_
 
 ---
 
-## 5. Slot primitives under `papst_text`: `pnp8`, `bg_res` (and `capb_cb`)
+## 5. Slot primitives: `pnp8`, `bg_res`, `rvcm` (and `capb_cb`)
 
 The strip under the art is 37.35 um high (common rules, section 2); slot primitives are to be 33 um or less. All three
 are Metal1 / Metal2 only.
@@ -167,7 +201,8 @@ are Metal1 / Metal2 only.
 | Cell | Height (um) | Width (um) | Fits 33 um |
 | --- | --- | --- | --- |
 | `pnp8` | 29.84 | 29.84 | yes, 3.2 um to spare |
-| `bg_res` | 16.72 | 119.00 | yes |
+| `bg_res` | 18.08 | 112.00 | yes |
+| `rvcm` (outside the box) | 14.49 | 47.60 | yes |
 | `capb_cb` | 17.77 | 18.44 | yes |
 
 ### `pnp8`: bandgap PNP array 1 : 8
@@ -188,29 +223,44 @@ Pins: `e2` Metal2 at (14.92, top = 29.84), `ea` Metal2 at (13.52, bottom = 0), `
 If a 10 x 10 um emitter is wanted (`--device pnp_10p00x10p00`), the array grows to about 45 um and no longer fits the
 strip; a 1 x 9 row (Q2 Q2 Q2 Q2 Q1 Q2 Q2 Q2 Q2) would then be the way, common centroid in x only. Not built.
 
-### `bg_res`: bandgap resistors (provisional values)
+### `bg_res`: bandgap resistors of `bg_core_pd`
 
 Generator `bg_res.py`: resistor chains of one unit stripe, interleaved in one matched row. A chain is made of pairs
 of adjacent stripes (Metal1 U-turn at the bottom); consecutive pairs of one resistor are joined by Metal2 tracks in
-the top channel, so both ends of every resistor are pins on the top edge. Pairs are split evenly into a left half that
-interleaves the resistors and a right half that mirrors it (an odd pair goes to the centre): every resistor has its
-centroid at the centre of the row; R1A and R1B match.
+the top channel. With an even stripe count both ends are pins on the top edge; with an odd count the chain ends in a
+single stripe whose far end is a pin on the bottom edge. Pairs are split evenly into a left half that interleaves the
+resistors and a right half that mirrors it; odd pairs and the single stripes go to the centre: every resistor has
+its centroid at the centre of the row; R1A and R1B are interdigitated.
 
-**Provisional instance** (the GF180 bandgap is not designed yet; g2-slot DEVICES.md v1 says so): the October GF180
-`ClassABBiasBG` values (`macros/ClassABBias/scripts/bg_reference.spice`: `ppolyf_u_3k` W 1 um, R1A 118.1 um, R0
-32.8 um, R1B 107.4 um, about 354 / 98 / 322 kOhm) re-expressed in `ppolyf_u_1k_6p0` unit stripes of 1 x 9.53 um
-(10.0 kOhm typ, 25 C):
+**Values:** g2-slot DEVICES.md v3 (branch `claude/g2-slot`, 19:00 UTC; `macros/bg_core_pd/netlist/source/bg_core_pd.spice`
+there: `r1a=259u r0=24u r1b=235u rc=75u`, W 1 um), and the vcm resistor RVCM of `vcm_rb` (1 x 216 um, `ivcm` to vss),
+which must use the same segment. All five are built from one unit stripe of 1 x 7.90 um (8.32 kOhm typ, 25 C); the
+counts are the integer set with the smallest ratio error over R1A, R1B, R0 and RVCM among unit lengths 5 to 25 um
+(search in the run log; the 5.86 um set is 0.36 % at worst but needs 134 stripes instead of 100).
 
-| Resistor | Ends | Stripes | R (typ, 25 C) |
-| --- | --- | --- | --- |
-| R1A | ea - vssr | 36 | 359.9 kOhm |
-| R0 | eb - e2 | 10 | 100.0 kOhm |
-| R1B | eb - vssr | 32 | 319.9 kOhm |
+| Resistor | Cell | Ends (top / bottom edge) | Stripes | R drawn (typ, 25 C) | Schematic | Difference |
+| --- | --- | --- | --- | --- | --- | --- |
+| R1A | `bg_res` | ea / vssr, both top | 32 | 266.1 kOhm | 267.1 kOhm | -0.35 % |
+| R1B | `bg_res` | vssr (top) / eb (bottom) | 29 | 241.2 kOhm | 242.3 kOhm | -0.47 % |
+| R0 | `bg_res` | e2 (top) / eb (bottom) | 3 | 24.95 kOhm | 24.91 kOhm | +0.17 % |
+| RC | `bg_res` | vpc (top) / vpg (bottom) | 9 | 74.85 kOhm | 77.46 kOhm | -3.37 % (compensation only) |
+| RVCM | `rvcm` | ivcm (top) / vssv (bottom) | 27 | 224.6 kOhm | 222.8 kOhm | +0.81 % |
 
-Size 119.00 x 16.72 um, 2 dummies per end, 3 track rows. Pins (Metal2, top edge y 16.72): ea 5.6, eb 16.8, e2 102.2,
-vssr 113.4; ring `sub` (Metal1 label at (0.8, 8.36)). `vssr` is the bottom end of R1A and R1B (`vss` in the core) and
-`sub` the substrate ring: separate pins here, one net in the slot. New values: change the `--res` spec in
-`run_all.sh` (name:start:end:pairs) and `--unit-l`, rerun.
+Ratios: R1A / R1B +0.13 %, RVCM / R1A +1.16 %. Schematic values by the model formula (`rstripes.r_seg`) for one stripe
+of the schematic's length. **[V]** by formula. The schematic should be back-annotated to these segments.
+
+Note for the bandgap: a 7.90 um stripe carries 2.1 % of its resistance in the two heads, whose temperature coefficient
+in the model is -7.92e-3 / K against -0.94e-3 / K of the body (`sm141064.ngspice:38861-38866`), so the chains' first-
+order TC is about -1.09e-3 / K instead of -0.97e-3 / K of the pads' 36.3 um stripes. **[I]** The back-annotated
+simulation shows its effect.
+
+`bg_res`: 112.00 x 18.08 um (2025 um2), under the art; pins (Metal2) top edge (y 18.08): ea 5.6, vpc 16.8, e2 57.4,
+vssr 106.4; bottom edge (y 0): eb 54.6, vpg 56.0; ring `sub` (Metal1 label at (0.8, 9.04)).
+`rvcm`: 47.60 x 14.49 um (690 um2), outside the art box with the bypass (DEVICES.md v3); pins ivcm (5.6, top edge
+y 14.49), vssv (22.4, bottom edge); ring `sub`. Same stripe, orientation and pitch as `bg_res`; it matches `bg_res` as
+well as two separate rows can (the slot places them apart).
+`vssr`, `vssv` (to ground, `vss` in the slot) and `sub` (the rings) are separate pins, one net in the slot.
+New values: change the `--res` spec (name:a:b:stripes) and `--unit-l` in `run_all.sh`, rerun.
 
 ### Checks of section 5
 
@@ -222,3 +272,21 @@ sak-drc COUNT 0, sak-lvs OK. **[V]** (`macros/passives/verification/{pnp8,bg_res
 ![pnp8](img/pnp8.png)
 
 ![bg_res](img/bg_res.png)
+
+---
+
+## 6. Fit in the pads' free zone
+
+Zones of `macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md` (branch `migration`, `48f64ea`): D0 70 x 54.75, D1 70 x 35,
+D2 / D3 17.75 x 47.25 um; variant `cdm_right`: D0' 37.25 x 137, D1' 32.75 x 54.75, D2' 32.75 x 35 um. Sizes as drawn
+(x by y), rotation by 90 degrees allowed. **[V]** by comparison of the numbers, not placed.
+
+| Cell (pad) | Size (um) | Fits |
+| --- | --- | --- |
+| `deg_r6_ab` / `deg_r6` (in) | 42.20 x 45.29 / 43.40 x 45.29 | D0; not D0' (wider than 37.25 either way) |
+| `deg_r4_ab` / `deg_r4` (out) | 31.00 x 44.09 / 32.20 x 44.09 | D0, D0', D1' |
+| `deg_r3` (in, x 2) / `deg_r2` (out, x 2) | 26.60 x 43.49 / 21.00 x 42.89 | D0, D0', D1', D2 / D3 rotated: no (17.75 um) |
+| `capl_pair` (in) | 25.76 x 15.77 | every zone (D2 / D3 rotated) |
+| `capm_pair` (out) | 50.68 x 26.37 | D0, D1; rotated D0' |
+| `rser_pair` (out) | 13.80 x 9.40 | every zone |
+| `rtie_pair` (in) | 9.80 x 10.40 | every zone |

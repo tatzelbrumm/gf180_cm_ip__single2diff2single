@@ -1,0 +1,4 @@
+drc        PASS  743 rules, violations none
+lvs        PASS  match
+magic_drc  PASS  COUNT 0
+magic_lvs  PASS  verification/nsink_s2d_narrow/magic/nsink_s2d_narrow.magic_lvs.out

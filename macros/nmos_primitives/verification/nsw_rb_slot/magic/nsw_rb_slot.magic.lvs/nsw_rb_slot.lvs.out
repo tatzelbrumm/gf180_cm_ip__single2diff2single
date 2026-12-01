@@ -32,8 +32,8 @@ en_b                                       |en_b
 vss                                        |vss                                        
 iref                                       |iref                                       
 en                                         |en                                         
-vcm                                        |vcm                                        
 vref                                       |vref                                       
+vcm                                        |vcm                                        
 ni                                         |ni                                         
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
