@@ -3,7 +3,7 @@
 
 Rerun: python3 testbenches/devices/run_moscap.py
 Testbench: tb_moscap_cv.cir.in (AC 1 MHz, DC sweep -5.5 .. 5.5 V, node 1 = gate, node 2 = bulk, W = L = 10 um).
-Writes docs/migration/g1-devices/data/moscap_cv.csv, moscap_pair_variation.csv, moscap_pair_best.csv
+Writes docs/migration/g1-devices/data/moscap_cv.csv, moscap_pair_variation.csv, moscap_pair_windows.csv
 """
 import sys, os, csv, itertools
 import numpy as np
@@ -65,16 +65,22 @@ def main():
                 if uc - sw < -5.5 or uc + sw > 5.5: continue
                 u = np.linspace(uc - sw, uc + sw, 81)
                 c = fn(u)
-                res.append((uc, var_pct(c), c.mean()))
+                res.append((uc, var_pct(c), c.mean(), c.min()))
                 rows.append([name, sw, uc, f"{var_pct(c):.3f}", f"{c.mean():.5g}", f"{c.min():.5g}", f"{c.max():.5g}"])
-            # at zero offset and the best offset
             r0 = [r for r in res if abs(r[0]) < 1e-9][0]
-            rb = min(res, key=lambda r: r[1])
-            best.append([name, sw, f"{r0[1]:.3f}", f"{r0[2]:.4g}", f"{rb[0]:+.2f}", f"{rb[1]:.3f}", f"{rb[2]:.4g}"])
+            # window: offsets where the variation is <= 3 % and the network is in its high-C state (smallest C over the swing >= 90 % of
+            # the best smallest-C over all offsets); report the window edge closest to 0 V
+            ref = max(r[3] for r in res)
+            win = [r for r in res if r[1] <= 3.0 and r[3] >= 0.9 * ref]
+            if win:
+                e = min(win, key=lambda r: abs(r[0]))
+                best.append([name, sw, f"{r0[1]:.3f}", f"{r0[2]:.4g}", f"{min(r[0] for r in win):+.2f}..{max(r[0] for r in win):+.2f}", f"{e[0]:+.2f}", f"{e[1]:.3f}", f"{e[2]:.4g}"])
+            else:
+                best.append([name, sw, f"{r0[1]:.3f}", f"{r0[2]:.4g}", "none", "", "", ""])
     with open(os.path.join(DATA, "moscap_pair_variation.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["network", "half_swing_V", "dc_offset_V", "variation_pm_pct", "c_mean_fF_um2_of_all_devices_in_network", "c_min", "c_max"]); w.writerows(rows)
-    with open(os.path.join(DATA, "moscap_pair_best.csv"), "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["network", "half_swing_V", "variation_pm_pct_at_0V_offset", "c_mean_at_0V", "best_offset_V", "variation_pm_pct_at_best_offset", "c_mean_at_best"]); w.writerows(best)
+    with open(os.path.join(DATA, "moscap_pair_windows.csv"), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["network", "half_swing_V", "variation_pm_pct_at_0V_offset", "c_mean_at_0V_fF_um2", "offsets_V_with_le_3pct_in_high_C_state", "window_edge_nearest_0V", "variation_pm_pct_at_edge", "c_mean_at_edge_fF_um2"]); w.writerows(best)
     for b in best:
         print(b)
 

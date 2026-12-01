@@ -12,7 +12,7 @@ x1 d1 g 0 0 @DEV@ w=@W@ l=@L@ @INST@
 x2 d2 g 0 0 @DEV@ w=@W@ l=@L@ @INST@
 .control
 set filetype=ascii
-set rndseed=@SEED@
+setseed @SEED@
 shell rm -f @OUT@
 let k = 0
 while k < @N@
