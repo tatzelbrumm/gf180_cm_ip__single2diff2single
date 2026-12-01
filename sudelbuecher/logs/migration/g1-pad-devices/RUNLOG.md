@@ -89,3 +89,17 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   37.25 x 137.0 um, x 2.5-39.75. Pushed `c36e949`, reported.
 - 17:28 A command of mine wrote a stray file `/tmp_merge_out` (git merge output) at the container root; its removal
   was blocked by the safety check and is left to the owner (harmless, ephemeral container).
+- 17:51 Coordinator (info): h-harness fixed the harness views' core pins (point labels -> rectangle labels, `aeab8ef`
+  in my `make_harness_views.py`); merged `migration` (fast-forward to 8150f4f), pushed.
+- 18:04 Coordinator, from h-harness: our pads fail the harness's pad-frame LVS at cell level (in 12 vs 10 nets, out
+  13 vs 11): the plain extraction leaves the rail bands as separate ports. Reproduced with `scripts/rail_groups.py`
+  (KLayout connectivity, no substrate): DVDD 4 groups, DVSS 3, VDD 2, VSS 1, both pads. Fix in
+  `make_pad_layouts.py` step 4: three vertical Metal2 straps in the top cell with Via2 under their own net's bands
+  (VDD left edge, DVDD and DVSS right edge, outside the free zone). First DRC: `V2.4a` 5 (vias where the DVDD bands
+  have notches near x 72.5); vias now placed only where Metal3 covers them by 0.06 um (DVDD 76 -> 70 vias). Then:
+  RAILS_JOINED in all four layouts; `lvs_magic.sh` got `NOTOPPORTS=0` (plain extraction): ports once each, netgen match
+  for defaults, variants and harness views (`outputs/straps_plain_*.lvs.out`, `outputs/harness_*.lvs.out`); the
+  pre-strap layout in that mode gives DVDD x4, DVSS x3, VDD x2; notopports and xschem-netlist LVS still match; DRC
+  `PL.8` + `DCF.1a` only on all six GDS (`outputs/drc_summary.txt`); gut_pad contact check identical before/after the
+  straps and for the move. Harness views regenerated (round trip identical, edge check ok). Pushed `0615202`, told
+  the coordinator and h-harness.
