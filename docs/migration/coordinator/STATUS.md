@@ -32,7 +32,7 @@ Owner changes to the launch files right after the start (on `migration`, session
 - `70f1a1b`, `18a380e`: every slot circuit that fits goes under `papst_text`, no Metal4/Metal5, if possible no Metal3; metal-stack capacitors excepted and outside the box. Metal4 under `papst_text` is a shield over the circuits, drawn by `l2-slot`, tied to their ground
   (which ground: coordinator's assumption, `l2-slot` states its choice).
 
-## 2026-12-01 15:30 UTC: decisions
+## 2026-12-01 15:28 UTC: decisions
 
 - **Container repair:** every session's setup hit apt 503; `scripts/env/repair_setup.sh` (`d20e6fe`) restores
   KLayout 0.30.12, Tcl/Tk, Magic 8.3.706, netgen 1.5.332, CACE 2.11.0. All sessions told to run it; checks made
@@ -45,3 +45,31 @@ Owner changes to the launch files right after the start (on `migration`, session
   (the owner's rule says "where they fit").
 - **Open for the owner:** `g2-slot` dropped IHP's spare 4th distribution output (area); to be revisited with the
   test-mode decision.
+
+## 2026-12-01 17:06 UTC: usage limit
+
+All sessions stopped at about 15:41 UTC on the account's 5-hour usage limit ("resets 5pm (UTC)"); ten sessions
+used it up in about 40 minutes (about 13 USD of list price each). Resumed at 17:05 by message: `g1-klayout-flow`
+only to wrap up (its milestone is merged), the other eight to continue, `g1-test-decks` with the owner's new item 5
+(matched-variation exploration deck, `docs/launch/G1_test_decks_TASK.md`, `160eb85`). `g1-devices` reports its
+task complete (branch `claude/g1-devices` @ `770d714`, ngspice only), acceptance pending. Expect the next stop at
+about 17:45 and the next reset about 22:00 UTC.
+
+State of the branches at 17:05 (commits ahead of `migration`): `g1-devices` 5, `g1-pad-devices` 4 (subcircuits,
+replica legs, Magic/netgen LVS), `g1-test-decks` 5 (incl. slot round trip), `g2-input-pad` 2, `g2-output-pad` 5,
+`g2-slot` 4 (DEVICES.md v1), `l1-nmos-arrays` 2 (PRIMITIVES.md), `l1-passives` 1 (degeneration arrays),
+`l1-pmos-arrays` 1 (unit arrays, DRC/LVS), `l1-logic-macros` 0, `g1-klayout-flow` 1 (NMOS example).
+
+## 2026-12-01 17:12 UTC: area risk in the pads
+
+Accepted and merged since 17:06: `g1-devices`, `g1-pad-devices` items 1 to 4, `g1-klayout-flow` wrap-up,
+`l1-pmos-arrays` (`pmos_unit_array6/4`), `l1-passives` (`deg_r6/4`). `migration` at `36de556`.
+
+**Risk:** the pad circuits do not fit the pads' fragmented free zone as drawn. `pmos_unit_array6` 52.3 x 116.8 um
+(6111 um2, `deg_r6` inside its channel), `pmos_unit_array4` 38.4 x 132.8 um (5105 um2); free zones D0 70 x 54.75,
+D1 70 x 35, D2 / D3 17.75 x 47.25 um, 7960 um2 gross; `g2-input-pad` estimates 9000 to 11000 um2 of layout.
+Actions: tails of the shared unit cell L 4 um in both pads (`COMMON_RULES.md`, `36de556`); input pad takes its next
+cuts (load capacitors 10 x 10 um, sinks L 4 um) unless a limit breaks; `g1-pad-devices` prepares a variant with
+the resistor-and-diode block moved to free one contiguous region; the array sessions produce compact outlines for
+a 70 x about 95 um region and a split D0 / D1 variant. If a pad still does not fit, the 3 December 12:00 decision
+point applies (that pad ships gutted, protected, without amplifier).

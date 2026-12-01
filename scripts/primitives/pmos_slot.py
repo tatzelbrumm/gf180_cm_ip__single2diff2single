@@ -1,0 +1,260 @@
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""PMOS primitives of the slot (session l1-pmos-arrays), for the strip under the papst_text art (33 um high or less,
+any length, Metal1 / Metal2 only). On pmos_draw.py.
+
+Primitive `mirror_array`: a PMOS current mirror whose devices share one gate net and one source net (= bulk) and
+differ only in their drain nets, e.g. the Oguey-Aebischer mirror of `g2-slot` (`oa_core_pd` P0, P2, P8 and the
+distribution legs `bias_dist_pd` PO0, PO1, PO2: unit W 4 um, L 4 um, 1 finger; 1 : 2 : 8 : 20 : 20 : 20).
+
+Structure: R rows of fingers on one diffusion each. Fingers come in pairs around a shared drain column
+(S G D G S); a pair slot belongs to one device. A device with an odd number of units gets one slot whose second
+finger is a dummy (gate on the source net, off). Each row has one dummy finger at both ends. Rows alternate
+orientation so that neighbours share either the source bus (Metal1, below / above the diffusion) or the drain
+track channel (one Metal1 track per drain net); drains go up / down to their track on Metal2, gates are joined by
+a poly strap per pair and a Metal1 strap per row on the track side. Net lines (Metal2) at the ends join the
+channels: gate net at the left end, drain nets at the right end, all with pins on the top edge.
+
+Common centroid: the slots are assigned in point-symmetric pairs about the array centre, ordered by distance from
+the centre and dealt to the devices by largest remaining share, so every device spreads over the whole array.
+Two devices with an odd number of slots share the most central symmetric pair.
+
+Usage: python3 -I scripts/primitives/pmos_slot.py oa_mirror --outdir <dir>
+"""
+import argparse
+import json
+import math
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pmos_draw import Geo, R, fingers, new_layout, positions, snap, tap_ring  # noqa: E402
+
+TRACK_W, TRACK_P = 0.38, 0.62          # Metal1 drain tracks: width, pitch (space 0.24)
+
+
+def cc_assign(rows, cols, need):
+    """need: {device: number of pair slots}. Returns {(r, c): device}. Point symmetry (r, c) <-> (R-1-r, C-1-c)."""
+    cr, cc = (rows - 1) / 2, (cols - 1) / 2
+    pairs, seen = [], set()
+    for r in range(rows):
+        for c in range(cols):
+            p, q = (r, c), (rows - 1 - r, cols - 1 - c)
+            if p in seen:
+                continue
+            seen.update({p, q})
+            d = math.hypot((r - cr) * 1.6, c - cc)    # rows are about 1.6 slot widths apart
+            pairs.append((d, p, q))
+    pairs.sort()
+    assert sum(need.values()) == rows * cols, f"{sum(need.values())} slots for {rows} x {cols}"
+    odd = [k for k, v in need.items() if v % 2]
+    out = {}
+    rest = dict(need)
+    k = 0
+    while len(odd) >= 2:                           # odd devices pairwise on the most central symmetric pairs
+        _, p, q = pairs[k]
+        a, b = odd.pop(0), odd.pop(0)
+        out[p], out[q] = a, b
+        rest[a] -= 1
+        rest[b] -= 1
+        k += 1
+    if odd:
+        raise ValueError("an odd number of devices with an odd slot count cannot be placed point-symmetrically")
+    rem = pairs[k:]
+    tot = {d: v // 2 for d, v in rest.items() if v}
+    got = {d: 0 for d in tot}
+    n = len(rem)
+    order = list(tot)
+    for i, (_, p, q) in enumerate(rem):
+        dev = max(order, key=lambda d: (tot[d] * (i + 1) / n - got[d], tot[d]))
+        out[p] = out[q] = dev
+        got[dev] += 1
+    return out
+
+
+def mirror_array(devices, rows=3, w=4.0, l=4.0, gate="vpg", src="vdd", cell_name="pmos_oa_mirror"):
+    """devices: list of (name, drain net, units); units of W w, L l, 1 finger each."""
+    need, dummy_of = {}, {}
+    for name, drain, units in devices:
+        need[name] = (units + 1) // 2
+        if units % 2:
+            dummy_of[name] = True
+    nslots = sum(need.values())
+    assert nslots % rows == 0, f"{nslots} pair slots do not fill {rows} rows"
+    cols = nslots // rows
+    place = cc_assign(rows, cols, need)
+    drain_of = {name: drain for name, drain, _ in devices}
+    nets = [gate] + [d for _, d, _ in devices if d != gate]
+    nets = list(dict.fromkeys(nets))                # track order: gate net first (it is also P0's drain)
+    ntr = len(nets)
+
+    ly = new_layout()
+    top = ly.create_cell(cell_name)
+    g = Geo(ly, top)
+    nf = 2 * cols + 2
+    lu = 2 * R["sd_end"] + nf * l + (nf - 1) * R["sd_mid"]
+    bus_lo, bus_hi = 0.70, 1.40                     # source bus: distance below the diffusion
+    tr0 = w + 1.00                                  # first track above the diffusion (relative)
+    tr_h = tr0 + (ntr - 1) * TRACK_P + TRACK_W - w  # channel height above the diffusion top
+    # row stack, y of the diffusion bottom; rows alternate 'down' (tracks below) and 'up' (tracks above).
+    # Row 2i+1 ('up') shares its source bus with row 2i ('down') and its track channel with row 2i+2 ('down').
+    gap_tr = 2 * (tr0 - w) + (ntr - 1) * TRACK_P + TRACK_W     # diffusion to diffusion across a shared channel
+    ys, orient = [], []
+    for r in range(rows):
+        o = "down" if r % 2 == 0 else "up"
+        orient.append(o)
+        if r == 0:
+            y = tr_h
+        elif o == "up":
+            y = ys[-1] + w + bus_lo + bus_hi
+        else:
+            y = ys[-1] + w + gap_tr
+        ys.append(round(y, 3))
+    # track channels: channel 0 below row 0; channel j (j >= 1) above row 2j-1 and below row 2j.
+    # One net order per channel, the same for both rows that use it.
+    chan_y = {0: [round(ys[0] - (tr0 - w) - TRACK_W - i * TRACK_P, 3) for i in range(ntr)]}
+    for r in range(1, rows, 2):
+        chan_y[(r + 1) // 2] = [round(ys[r] + tr0 + i * TRACK_P, 3) for i in range(ntr)]
+    row_tracks = [chan_y[(r + 1) // 2] for r in range(rows)]
+    y_top = ys[-1] + w + (bus_hi if orient[-1] == "down" else tr_h)
+    x_gate = -1.00                                  # gate net line (Metal2) at the left end
+    x_net = [round(lu + 1.00 + i * 0.70, 3) for i in range(ntr - 1)]   # drain net lines at the right end
+    rin = (snap(x_gate - 0.19 - 0.06 - 0.23 - 0.20), -0.40, snap((x_net[-1] if x_net else lu) + 0.19 + 0.06 + 0.23 + 0.20),
+           round(y_top + 0.40, 3))
+    devs = []
+    used_tracks = {}
+    for r in range(rows):
+        yb, up = ys[r], orient[r] == "up"
+        s = 1 if up else -1                           # direction of the track side
+        f = fingers(g, 0.0, yb, w, l, nf, "p", "v", implant=False)
+        gates, cols_c = f["gates"], f["sd_c"]
+        yt_edge = yb + w if up else yb                # diffusion edge on the track side
+        yb_edge = yb if up else yb + w                # diffusion edge on the bus side
+        # source bus on the bus side
+        b1, b2 = sorted((yb_edge - s * bus_lo, yb_edge - s * bus_hi))
+        g.box("m1", rin[0], b1, rin[2], b2)
+        # gate strap (Metal1) on the track side over all real fingers
+        st1, st2 = sorted((yt_edge + s * 0.30, yt_edge + s * 0.70))
+        real = list(range(1, nf - 1))
+        g.box("m1", x_gate - 0.19, st1, gates[nf - 2][1], st2)
+        g.via_at(x_gate, (st1 + st2) / 2, m1=False, m2=False)
+        dummies = [0, nf - 1]
+        for c in range(cols):
+            dev = place[(r, c)]
+            ga, gb = 1 + 2 * c, 2 + 2 * c
+            fing = [ga, gb] if not dummy_of.get(dev) else [ga]
+            if dummy_of.get(dev):
+                dummies.append(gb)
+            # poly: real gates extended to the strap, strap segment per slot, contacts
+            for i in fing:
+                g.box("poly", gates[i][0], min(yt_edge, yt_edge + s * 0.70), gates[i][1], max(yt_edge, yt_edge + s * 0.70))
+            x1, x2 = gates[fing[0]][0], gates[fing[-1]][1]
+            g.box("poly", x1, st1, x2, st2)
+            for xx in positions(x1, x2, R["co"], R["co_pitch"], R["co_enc"]):
+                g.box("contact", xx, (st1 + st2) / 2 - 0.11, xx + R["co"], (st1 + st2) / 2 + 0.11)
+            # drain column 2c+2: via at the diffusion edge on the track side, Metal2 to the device's track
+            xd = cols_c[2 + 2 * c]
+            net = drain_of[dev]
+            ty = row_tracks[r][nets.index(net)]
+            # rows on both sides of a shared channel have drain columns at the same x: their Metal2 lines jog in
+            # the strap zone (off the diffusion) by -0.35 ('up' rows) / +0.35 ('down' rows), 0.70 apart
+            yv = yt_edge - s * 0.19
+            yj = yt_edge + s * 0.50
+            xl = round(xd + (-0.35 if up else 0.35), 3)
+            yc = ty + TRACK_W / 2
+            g.via_at(xd, yv, m1=False, m2=False)
+            g.via_at(xl, yc, m1=False, m2=False)
+            g.box("m2", xd - 0.19, min(yv, yj) - 0.19, xd + 0.19, max(yv, yj) + 0.19)
+            g.box("m2", min(xd, xl) - 0.19, yj - 0.19, max(xd, xl) + 0.19, yj + 0.19)
+            g.box("m2", xl - 0.19, min(yj, yc) - 0.19, xl + 0.19, max(yj, yc) + 0.19)
+            nunits = 1 if dummy_of.get(dev) else 2
+            devs.append((f"{dev}_r{r}c{c}", net, gate, src, src, w * nunits, l, nunits))
+            if dummy_of.get(dev):
+                devs.append((f"D{dev}_r{r}c{c}", net, src, src, src, w, l, 1))
+        # source columns (odd columns and both end columns) to the bus
+        for i, c in enumerate(cols_c):
+            if i % 2 == 1 or i in (0, nf):
+                g.box("m1", c - 0.19, min(yb_edge, b1, b2), c + 0.19, max(yb_edge, b1, b2))
+        # dummy fingers: poly head with contacts on the bus side, Metal1 to the bus
+        for i in dummies:
+            x1, x2 = gates[i]
+            h1, h2 = sorted((yb_edge - s * 0.30, yb_edge - s * 0.66))
+            g.box("poly", x1, min(yb_edge, h1), x2, max(yb_edge, h2))
+            xs = positions(x1, x2, R["co"], R["co_pitch"], 0.20)
+            for xx in xs:
+                g.box("contact", xx, (h1 + h2) / 2 - 0.11, xx + R["co"], (h1 + h2) / 2 + 0.11)
+            g.box("m1", cols_c[i] - 0.19, min(h1, b1), cols_c[i + 1] + 0.19, max(h2, b2))
+        for i in (0, nf - 1):
+            devs.append((f"DE{i}_r{r}", src, src, src, src, w, l, 1))
+        # tracks of this row's channel (drawn once per channel)
+        key = round(row_tracks[r][0], 3)
+        if key not in used_tracks:
+            used_tracks[key] = True
+            for k, net in enumerate(nets):
+                ty = row_tracks[r][k]
+                xa = x_gate - 0.19 if net == gate else cols_c[2] - 0.35 - 0.25
+                xb = cols_c[nf - 2] + 0.35 + 0.25 if net == gate else x_net[k - 1] + 0.19
+                g.box("m1", xa, ty, xb, ty + TRACK_W)
+                if net == gate:
+                    g.via_at(x_gate, ty + TRACK_W / 2, m1=False, m2=False)
+                else:
+                    g.via_at(x_net[k - 1], ty + TRACK_W / 2, m1=False, m2=False)
+    # implant, ring, well, dual gate
+    g.box("pplus", rin[0] + 0.20, rin[1] + 0.20, rin[2] - 0.20, rin[3] - 0.20)
+    ring = tap_ring(g, *rin, "p")
+    y_pin = ring[3] + 0.6
+    g.box("m2", x_gate - 0.19, 0.0, x_gate + 0.19, y_pin)
+    for x in x_net:
+        g.box("m2", x - 0.19, 0.0, x + 0.19, y_pin)
+    ne = R["nw_enc_n"]
+    g.box("dualgate", ring[0] - ne - 0.5, ring[1] - ne - 0.5, ring[2] + ne + 0.5, max(ring[3] + ne, y_pin) + 0.5)
+    pins = []
+
+    def pin(lay, name, x, yy):
+        g.label(lay + "_label", name, x, yy)
+        pins.append(dict(name=name, layer=lay, x=round(x, 3), y=round(yy, 3)))
+
+    pin("m2", gate, x_gate, y_pin - 0.2)
+    for k, net in enumerate(nets[1:]):
+        pin("m2", net, x_net[k], y_pin - 0.2)
+    pin("m1", src, (ring[0] + ring[2]) / 2, ring[1] + R["ring_w"] / 2)
+    ports = list(dict.fromkeys(p["name"] for p in pins))
+    bb = top.dbbox()
+    grid = [[place[(r, c)] for c in range(cols)] for r in range(rows)]
+    info = dict(cell=cell_name, kind="mirror_array", devices_spec=devices, rows=rows, cols=cols, w=w, l=l,
+                placement=grid, bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
+                size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
+                detail=[round(bb.left, 3), round(bb.bottom, 3), round(bb.left + 40.0, 3), round(bb.top, 3)])
+    return ly, top, info, ports
+
+
+OA_DEVICES = [("P0", "vpg", 1), ("P2", "c2", 2), ("P8", "c8", 8), ("PO0", "co0", 20), ("PO1", "co1", 20),
+              ("PO2", "co2", 20)]
+
+
+def oa_mirror(**kw):
+    return mirror_array(OA_DEVICES, **kw)
+
+
+def main(argv=None):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from pmos_arrays import write_netlists
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("primitive", choices=["oa_mirror"])
+    ap.add_argument("--rows", type=int, default=3)
+    ap.add_argument("--outdir", default=".")
+    a = ap.parse_args(argv)
+    ly, top, info, ports = oa_mirror(rows=a.rows)
+    os.makedirs(a.outdir, exist_ok=True)
+    base = os.path.join(a.outdir, info["cell"])
+    ly.write(base + ".gds")
+    write_netlists(info, ports, base)
+    with open(base + ".json", "w") as f:
+        json.dump(info, f, indent=1)
+    print(f"{info['cell']}: {info['size'][0]} x {info['size'][1]} um -> {base}.gds")
+    for row in reversed(info["placement"]):
+        print("   ", " ".join(f"{d:>4}" for d in row))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,6 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:10
+
+.SUBCKT hv_inv_1 A X vdd vss
+M$1 X A vss vss nfet_05v0 L=0.6U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
+M$2 X A vdd vdd pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+.ENDS hv_inv_1

@@ -1,0 +1,4 @@
+drc        PASS  743 rules, violations none
+lvs        PASS  match
+magic_drc  PASS  COUNT 0
+magic_lvs  PASS  verification/oa_triode_slot/magic/oa_triode_slot.magic_lvs.out

@@ -1,0 +1,6 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:09
+
+.SUBCKT xgate ena ena_b in out vdd vss
+M$1 out ena in vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$2 out ena_b in vdd pfet_05v0 L=0.5U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+.ENDS xgate
