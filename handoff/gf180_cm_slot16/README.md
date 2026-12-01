@@ -65,7 +65,7 @@ written by `scripts/harness/make_readme_table.py`.
 | `make projects-gds SLOTS=16`, `make gds-prefill`, `make gds-final` | `slot_16` found at `final/gds/slot_16.gds`, placed once at (375.76, 1755.65) um; in the pre-fill and the final chip GDS the cell `slot_16` and both pad cells are identical to the files here (flat XOR 0); no fill inside the `aloisius_art` box; 5 COMP dummy squares inside the `papst_text` box, all in the 20 um gap between its two NDMY tiles |
 | fork's `pad_edge_check.py --pins` on `pads/*/*.gds.gz` | `EDGE_SUMMARY ok`, both pads (the Metal2 VSS rail warnings are those of the PDK pads) |
 | fork's `pad_abutment_check_custom.tcl` | `CUSTOM_OK` both pads; `custom_bad 3`: the script also takes the three sub-cell views (base cells, replica block) for pads |
-| pad-frame extraction and LVS (`make extract-padframe lvs-padframe`) | see `docs/migration/h-harness/SUMMARY.md` |
+| pad-frame extraction and LVS (`make extract-padframe lvs-padframe`) | top level as with the placeholder pads ("Netlists do not match", the same `vdd3v3` / `vss3v3` nets, not at slot 16); **the two gutted pad cells do not match at cell level**: their DVDD / DVSS / VDD rail bands are separate pieces inside the pad (`DVDD_uq*` ...), joined only through the neighbouring pads; netgen flattens them and the top level is unchanged |
 | Magic/netgen LVS of the pad GDS against the pad `.spice` | match, both pads (session `g1-pad-devices`, rerun by the coordinator, `docs/migration/coordinator/ACCEPTANCE.md`) |
 | KLayout PDK DRC of the pad GDS | only `PL.8` and `DCF.1a` (die coverage), both pads (same source) |
 
