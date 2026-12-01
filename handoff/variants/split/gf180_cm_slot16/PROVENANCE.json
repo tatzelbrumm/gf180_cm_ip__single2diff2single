@@ -1,0 +1,138 @@
+{
+ "files": {
+  "final/gds/slot_16.gds": {
+   "how": "KLayout: slot_src, pins replaced by those of the wrapper",
+   "made_from": {
+    "blocks": [],
+    "slot_src": {
+     "blob_at_commit": "a17433f89b6fdc7314229e005e98f4ad4aaf14e6",
+     "commit": "0033b252f692557745f122a4a7292470979a73c6",
+     "path": "final/gds/slot_16.gds",
+     "repo": "https://github.com/tatzelbrumm/gf180_cm_slot16",
+     "sha256": "fd2faa82e1756649dea371d83730ab52364ce8569015558f4a7af319d3bbc334",
+     "uncommitted_changes": false
+    }
+   },
+   "sha256": "8a1e0a562141aee6f7adc36a0c141403e015613de192bed3f709bea2f06b7710"
+  },
+  "pads/gf180_cm_io__asig_in/gf180_cm_io__asig_in.gds.gz": {
+   "how": "gzip -9, mtime 0, no name",
+   "made_from": {
+    "blob_at_commit": "HEAD:macros/gf180_cm_io/harness/variants/split/gf180_cm_io/gds/gf180_cm_io__asig_in.gds",
+    "commit": "68a78bfa54f88a4e55807853d82aff9a26134c58",
+    "path": "macros/gf180_cm_io/harness/variants/split/gf180_cm_io/gds/gf180_cm_io__asig_in.gds",
+    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
+    "sha256": "55f5f502a081942141e72ea408b8b31ca4c555aeaf35f18d7ff1fdf709cac1c9",
+    "uncommitted_changes": true
+   },
+   "sha256": "8b67b9103753955ab512f8741fd80ef3a043b7e46a8d5d63ecdf5f6e7122eb41"
+  },
+  "pads/gf180_cm_io__asig_in/gf180_cm_io__asig_in.lef": {
+   "how": "byte copy",
+   "made_from": {
+    "blob_at_commit": "HEAD:macros/gf180_cm_io/harness/variants/split/gf180_cm_io/lef/gf180_cm_io__asig_in.lef",
+    "commit": "68a78bfa54f88a4e55807853d82aff9a26134c58",
+    "path": "macros/gf180_cm_io/harness/variants/split/gf180_cm_io/lef/gf180_cm_io__asig_in.lef",
+    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
+    "sha256": "81df9197fd9146dc9b7fb529ea5b1cbe934d07c8c8db094a27e6aa3a07fdae81",
+    "uncommitted_changes": true
+   },
+   "sha256": "81df9197fd9146dc9b7fb529ea5b1cbe934d07c8c8db094a27e6aa3a07fdae81"
+  },
+  "pads/gf180_cm_io__asig_in/gf180_cm_io__asig_in.spice": {
+   "how": "header comment lines + .subckt gf180_cm_io__asig_in block",
+   "made_from": {
+    "blob_at_commit": "HEAD:macros/gf180_cm_io/harness/variants/split/gf180_cm_io/spice/gf180_cm_io.spice",
+    "commit": "68a78bfa54f88a4e55807853d82aff9a26134c58",
+    "path": "macros/gf180_cm_io/harness/variants/split/gf180_cm_io/spice/gf180_cm_io.spice",
+    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
+    "sha256": "da5ddee1a12d1a1c46e615cea9f2949d2d58fec2ace1908d9f3fa85ee96ecb8b",
+    "uncommitted_changes": true
+   },
+   "sha256": "ff39f494a1e5ae2cb73a13574730bc5b862bcbd43d197b4f57255aff93170dd2"
+  },
+  "pads/gf180_cm_io__asig_out/gf180_cm_io__asig_out.gds.gz": {
+   "how": "gzip -9, mtime 0, no name",
+   "made_from": {
+    "blob_at_commit": "HEAD:macros/gf180_cm_io/harness/variants/split/gf180_cm_io/gds/gf180_cm_io__asig_out.gds",
+    "commit": "68a78bfa54f88a4e55807853d82aff9a26134c58",
+    "path": "macros/gf180_cm_io/harness/variants/split/gf180_cm_io/gds/gf180_cm_io__asig_out.gds",
+    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
+    "sha256": "3f59123370f0c80be4fe3a42d952ca24ebc9f2d4f3521b0152ebec0ac4dcacc1",
+    "uncommitted_changes": true
+   },
+   "sha256": "a18095a058ac234c17cba3d7c8b752b8fe2ad928ffb89fc9260039dca6318861"
+  },
+  "pads/gf180_cm_io__asig_out/gf180_cm_io__asig_out.lef": {
+   "how": "byte copy",
+   "made_from": {
+    "blob_at_commit": "HEAD:macros/gf180_cm_io/harness/variants/split/gf180_cm_io/lef/gf180_cm_io__asig_out.lef",
+    "commit": "68a78bfa54f88a4e55807853d82aff9a26134c58",
+    "path": "macros/gf180_cm_io/harness/variants/split/gf180_cm_io/lef/gf180_cm_io__asig_out.lef",
+    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
+    "sha256": "3859100ca79a62b0417abe55a3326b7496e7ee79623f800a6549beffe10b6178",
+    "uncommitted_changes": true
+   },
+   "sha256": "3859100ca79a62b0417abe55a3326b7496e7ee79623f800a6549beffe10b6178"
+  },
+  "pads/gf180_cm_io__asig_out/gf180_cm_io__asig_out.spice": {
+   "how": "header comment lines + .subckt gf180_cm_io__asig_out block",
+   "made_from": {
+    "blob_at_commit": "HEAD:macros/gf180_cm_io/harness/variants/split/gf180_cm_io/spice/gf180_cm_io.spice",
+    "commit": "68a78bfa54f88a4e55807853d82aff9a26134c58",
+    "path": "macros/gf180_cm_io/harness/variants/split/gf180_cm_io/spice/gf180_cm_io.spice",
+    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
+    "sha256": "da5ddee1a12d1a1c46e615cea9f2949d2d58fec2ace1908d9f3fa85ee96ecb8b",
+    "uncommitted_changes": true
+   },
+   "sha256": "642f12486cffcc89c28b450b9f0d116a60fdf39e911ef8d1c3c22dc9d800b26b"
+  },
+  "pads/pads.txt": {
+   "how": "port order of the verilog modules, checked against .spice and .lef",
+   "made_from": {
+    "blob_at_commit": "HEAD:macros/gf180_cm_io/harness/variants/split/gf180_cm_io/verilog/gf180_cm_io.v",
+    "commit": "68a78bfa54f88a4e55807853d82aff9a26134c58",
+    "path": "macros/gf180_cm_io/harness/variants/split/gf180_cm_io/verilog/gf180_cm_io.v",
+    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
+    "sha256": "740274469cdbf800c01bc135bd3c37be6565487bce66b39a9ffdb8246d28faa3",
+    "uncommitted_changes": true
+   },
+   "sha256": "cf7600cc2f465fef46d80ece9ce4efeda6602660647bb1e9272b554e7359f859"
+  }
+ },
+ "inputs": {
+  "blocks": {
+   "blob_at_commit": "624afd6645490f97cf3c08c0d23a847b406e7927",
+   "commit": "68a78bfa54f88a4e55807853d82aff9a26134c58",
+   "file": "handoff/slot_blocks.json",
+   "path": "handoff/slot_blocks.json",
+   "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
+   "sha256": "1bb18af0dd8d5eae6d6ba9a75e46872253292e95cc363401eb7b58047d049bd2",
+   "uncommitted_changes": false
+  },
+  "wrapper": {
+   "blob_at_commit": "497224cda67f741f3b10b1d990bee4527b80b319",
+   "commit": "c66d733e78d7797712a7ebd4292f954f2dafda4d",
+   "file": "/var/tmp/hh_split/harness/gds/slot16_wrapper.gds",
+   "path": "gds/slot16_wrapper.gds",
+   "repo": "https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza",
+   "sha256": "b20a498eca775ab62c13993a3cccfa4832d4f2b3785b33036f57c4c30b65aaaa",
+   "uncommitted_changes": true
+  }
+ },
+ "pad_pin_checks": "ok: core pins of spice = verilog = lef order",
+ "slot_checks": {
+  "lines": [
+   "CHECK top        PASS  top cells ['slot_16'], bbox (0,0;1274.27,412.71)",
+   "CHECK pins       PASS  61 labels in slot_16, 61 asked for by the wrapper /var/tmp/hh_split/harness/gds/slot16_wrapper.gds; missing [], extra []; pin shapes as the wrapper rule: 61/61",
+   "CHECK art        PASS  papst_text at 232,187.7: XOR 0, texts same; aloisius_art at 70,103.2: XOR 0, texts same",
+   "CHECK source     PASS  slot without the 0 block instance(s) [] vs source, top-level pin layers left out: XOR 0",
+   "CHECK inside     PASS  no blocks",
+   "CHECK papst_m45  PASS  no blocks",
+   "CHECK papst_m3   PASS  no blocks",
+   "CHECK aloisius   PASS  no blocks",
+   "CHECK upper      PASS  no blocks"
+  ],
+  "ok": true
+ }
+}

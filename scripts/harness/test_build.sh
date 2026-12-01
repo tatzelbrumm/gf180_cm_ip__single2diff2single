@@ -4,6 +4,9 @@
 #   bash scripts/harness/test_build.sh <scratch dir> [phases]      phases: any of A B C (default: A B C)
 #
 # Run from the repository root after scripts/env/repair_setup.sh. Nothing is pushed anywhere.
+# Environment (pin-list variants): VIEWS = pad views folder (default macros/gf180_cm_io/harness/gf180_cm_io),
+# PKG = package folder (default handoff/gf180_cm_slot16). The package is copied into the local s16_source repository
+# at the start of phase B, so a variant package can be built from the wrapper of phase A in between.
 #   setup  clone tatzelbrumm/gf180mcu_ocd_chipalooza, branch custom_padframe (read only), into <scratch>/harness;
 #          PDK overlay with the logo library (handoff/MINESWEEPING_NOTES.md item 2 of the fork); replace
 #          custom_pads/gf180_cm_io/ by macros/gf180_cm_io/harness/gf180_cm_io/; make a local git repository of
@@ -16,6 +19,8 @@
 # (docs/migration/h-harness/SUMMARY.md says what to look for).
 set -u
 REPO=$(pwd)
+VIEWS=$(realpath ${VIEWS:-macros/gf180_cm_io/harness/gf180_cm_io})
+PKG=$(realpath ${PKG:-handoff/gf180_cm_slot16})
 S=$(realpath -m "${1:?scratch dir}")
 PHASES=${2:-"A B C"}
 H=$S/harness
@@ -30,14 +35,17 @@ if [ ! -d $H ]; then
     for d in /foss/pdks/gf180mcuD/libs.ref/*; do ln -s $d $O/gf180mcuD/libs.ref/; done
     ln -s $S/alpha/misc/magic $O/gf180mcuD/libs.ref/gf180mcu_ocd_alpha_misc/mag
     rm -rf $H/custom_pads/gf180_cm_io/*
-    cp -r $REPO/macros/gf180_cm_io/harness/gf180_cm_io/* $H/custom_pads/gf180_cm_io/
-    P=$S/pkgrepo
-    mkdir -p $P && cp -r $REPO/handoff/gf180_cm_slot16/. $P/ && cp $REPO/LICENSE $P/
+    cp -r $VIEWS/* $H/custom_pads/gf180_cm_io/
+    rm -f $H/custom_pads/gf180_cm_io/mag/*.log
+    cp $H/config.txt $S/logs/config.txt.orig
+    sed -i "s|^s16_source:.*|s16_source:\tfile://$S/pkgrepo|" $H/config.txt
+fi
+make_pkgrepo() {
+    local P=$S/pkgrepo
+    rm -rf $P; mkdir -p $P && cp -r $PKG/. $P/ && cp $REPO/LICENSE $P/
     git -C $P init -q -b main && git -C $P add -A &&
         git -C $P -c user.name=test -c user.email=test@invalid commit -qm "test package"
-    cp $H/config.txt $S/logs/config.txt.orig
-    sed -i "s|^s16_source:.*|s16_source:\tfile://$P|" $H/config.txt
-fi
+}
 cat > $S/tools/env.sh <<EOF
 export PDK_ROOT=$S/pdk_overlay PDK=gf180mcuD PDKPATH=$S/pdk_overlay/gf180mcuD USER=root
 export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=protocol.file.allow GIT_CONFIG_VALUE_0=always
@@ -54,7 +62,8 @@ step() {   # step <name> <command...>
 for ph in $PHASES; do case $ph in
 A)  step submodules git submodule update --init
     for st in check clean-config config padframe wrappers symbols gds-slots; do step $st make $st; done ;;
-B)  step projects make projects SLOTS=16
+B)  make_pkgrepo
+    step projects make projects SLOTS=16
     step setup-custom make setup-custom
     step projects-gds make projects-gds SLOTS=16
     step gds-prefill make gds-prefill

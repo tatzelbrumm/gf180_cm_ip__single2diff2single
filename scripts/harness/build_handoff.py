@@ -6,8 +6,13 @@ Usage (from the repository root, PDK environment not needed):
     python3 -I scripts/harness/build_handoff.py \
         --slot-src <hand-off repo>/final/gds/slot_16.gds \
         --pads-src macros/gf180_cm_io/harness/gf180_cm_io \
-        [--blocks handoff/slot_blocks.json] \
+        [--blocks handoff/slot_blocks.json] [--wrapper <slot16_wrapper.gds>] \
         --out handoff/gf180_cm_slot16
+
+Pin-list variant: --wrapper is the slot16_wrapper.gds the harness made (make config padframe wrappers gds-slots) with
+the variant's pad views; the slot's pins are then replaced by the wrapper's (rule of the fork's make_slot16_dummy.py:
+the wrapper's pin shape, 2 um further into the slot, same label). The pads' core-side pins come from the views given
+by --pads-src (their verilog), so a variant passes its own views folder.
 
 Writes, mirroring tatzelbrumm/gf180_cm_slot16:
 
@@ -80,13 +85,18 @@ def git_info(path):
                 "uncommitted_changes": None}
 
 
-def assemble_slot(slot_src, blocks, out_gds):
-    if not blocks:
+def assemble_slot(slot_src, blocks, out_gds, wrapper=None):
+    if not blocks and not wrapper:
         shutil.copyfile(slot_src, out_gds)
         return
     lay = db.Layout()
     lay.read(slot_src)
     top = lay.cell("slot_16")
+    if wrapper:
+        check_slot16.strip_pin_layers(lay, top)
+        for ml, ll, r, name, pt in check_slot16.pin_targets(wrapper):
+            top.shapes(lay.layer(*ml)).insert(r)
+            top.shapes(lay.layer(*ll)).insert(db.DText(name, db.DTrans(pt)))
     for b in blocks:
         blk = db.Layout()
         blk.read(b["gds"])
@@ -166,6 +176,7 @@ def main():
     ap.add_argument("--slot-src", required=True)
     ap.add_argument("--pads-src", required=True)
     ap.add_argument("--blocks")
+    ap.add_argument("--wrapper")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -184,12 +195,17 @@ def main():
             "role": b.get("role", "circuit")}
 
     slot_out = os.path.join(out, "final", "gds", "slot_16.gds")
-    assemble_slot(a.slot_src, blocks, slot_out)
+    assemble_slot(a.slot_src, blocks, slot_out, a.wrapper)
+    if a.wrapper:
+        prov["inputs"]["wrapper"] = {"file": os.path.abspath(a.wrapper), "sha256": sha256(a.wrapper),
+                                     **git_info(a.wrapper)}
     prov["files"]["final/gds/slot_16.gds"] = {
         "sha256": sha256(slot_out),
         "made_from": {"slot_src": {**git_info(a.slot_src), "sha256": sha256(a.slot_src)},
                       "blocks": [b["name"] for b in blocks]},
-        "how": "byte copy" if not blocks else "KLayout: slot_src + block instances in slot_16"}
+        "how": ("byte copy" if not blocks and not a.wrapper else
+                "KLayout: slot_src" + (", pins replaced by those of the wrapper" if a.wrapper else "") +
+                (" + block instances in slot_16" if blocks else ""))}
 
     # pads
     padtxt = ["# cell  config.txt-pad  core-side pins in order along the core edge "
@@ -232,7 +248,7 @@ def main():
                                       "how": "port order of the verilog modules, checked against .spice and .lef"}
 
     # slot checks
-    rep = check_slot16.check(slot_out, a.slot_src, blocks)
+    rep = check_slot16.check(slot_out, a.slot_src, blocks, a.wrapper)
     prov["slot_checks"] = rep
     prov["pad_pin_checks"] = problems or "ok: core pins of spice = verilog = lef order"
     with open(os.path.join(out, "PROVENANCE.json"), "w") as f:

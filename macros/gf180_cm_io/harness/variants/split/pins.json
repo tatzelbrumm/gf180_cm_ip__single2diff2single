@@ -1,0 +1,6 @@
+{
+ "_comment": "Pin-list variant 'split' (h-harness, 2026-12-01): working assumptions of l2-input-pad / l2-output-pad as relayed by the coordinator, 17:55 UTC; names and DIRECTIONS (as seen from the pad) are h-harness's assumptions until the two sessions send their lists. Input pad: CDM block and gate ties only, amplifier s2d_core in the slot, one core-side pin ana. Output pad: part of the amplifier stays, front end d2s_frontend in the slot.",
+ "gf180_cm_io__asig_in": [["ana", "inout"]],
+ "gf180_cm_io__asig_out": [["x", "input"], ["y", "input"], ["vfb", "output"], ["vabp", "input"], ["vabn", "input"],
+                           ["vbnc", "input"], ["vbpc", "input"], ["vcn2", "input"], ["en_3v3", "input"], ["en_3v3_b", "input"]]
+}

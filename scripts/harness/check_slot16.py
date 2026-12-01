@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """check_slot16.py: checks of an assembled slot_16.gds against the art slot it was built from (session h-harness).
 
-Usage:  python3 -I scripts/harness/check_slot16.py <slot_16.gds> <source slot_16.gds> [<blocks.json>]
+Usage:  python3 -I scripts/harness/check_slot16.py <slot_16.gds> <source slot_16.gds> [<blocks.json> [<slot16_wrapper.gds>]]
+
+With a wrapper (pin-list variant): the pins are compared with those the wrapper asks for (pin_targets()), and the
+source comparison leaves out the top-level pin layers (42/0, 42/10, 81/0, 81/10 of slot_16, which hold only pins).
 
 Checks (common rules section 2, "Slot layout under the art"; task H item 1):
 
@@ -26,6 +29,50 @@ PAPST_BOX = (232.0, 187.7, 687.25, 225.05)
 ALOIS_BOX = (70.0, 103.2, 207.3, 310.0)
 ART = ("papst_text", "aloisius_art")
 L = {"metal3": (42, 0), "via3": (40, 0), "metal4": (46, 0), "via4": (41, 0), "metal5": (81, 0)}
+
+
+PIN_LAYERS = [((42, 0), (42, 10)), ((81, 0), (81, 10))]
+STUB = 2.0  # um: as dummies/slot_16/make_slot16_dummy.py of the harness fork (branch custom_padframe)
+
+
+def pin_targets(wrapper_gds):
+    """[(shape layer, label layer, DBox, name, DPoint)] for every labelled pin of slot16_wrapper: the wrapper's pin
+    shape, reaching STUB um further into the slot, and its label (the rule of make_slot16_dummy.py)."""
+    w = db.Layout(); w.read(wrapper_gds)
+    wc = w.cell("slot16_wrapper")
+    bbox = wc.dbbox()
+    out = []
+    for (ml, md), (ll, ld) in PIN_LAYERS:
+        wm, wl = w.find_layer(ml, md), w.find_layer(ll, ld)
+        if wm is None or wl is None:
+            continue
+        rects = [it.shape().dbox.transformed(it.dtrans()) for it in wc.begin_shapes_rec(wm).each() if it.shape().is_box()]
+        for it in wc.begin_shapes_rec(wl).each():
+            sh = it.shape()
+            if not sh.is_text():
+                continue
+            t = sh.dtext.transformed(it.dtrans())
+            hit = [r for r in rects if r.contains(t.position())]
+            if len(hit) != 1:
+                raise SystemExit(f"wrapper label {t.string}: {len(hit)} pin shapes on {ml}/{md}")
+            r = hit[0]
+            if r.left <= bbox.left + 1e-6:
+                r = db.DBox(r.left, r.bottom, r.right + STUB, r.top)
+            elif r.right >= bbox.right - 0.05:
+                r = db.DBox(r.left - STUB, r.bottom, r.right, r.top)
+            else:
+                raise SystemExit(f"wrapper label {t.string}: pin shape {r} at neither edge")
+            out.append(((ml, md), (ll, ld), r, t.string, t.position()))
+    return out
+
+
+def strip_pin_layers(lay, cell):
+    """Remove the top-level shapes and labels of the pin layers of cell."""
+    for pair in PIN_LAYERS:
+        for k in pair:
+            li = lay.find_layer(*k)
+            if li is not None:
+                cell.shapes(li).clear()
 
 
 def dbox(lay, b):
@@ -64,7 +111,7 @@ def xor_layouts(la, ca, lb, cb):
     return diff
 
 
-def check(slot_gds, src_gds, blocks):
+def check(slot_gds, src_gds, blocks, wrapper_gds=None):
     lines, ok = [], True
 
     def rec(name, passed, detail, warn=False):
@@ -85,9 +132,23 @@ def check(slot_gds, src_gds, blocks):
     stop = src.cell("slot_16")
 
     # pins
-    ta, tb = texts(lay, top), texts(src, stop)
-    rec("pins", ta == tb, f"{len(ta)} labels in slot_16, {len(tb)} in source, "
-        f"missing {sorted(tb - ta)[:5]}, extra {sorted(ta - tb)[:5]}")
+    ta = texts(lay, top)
+    if wrapper_gds is None:
+        tb = texts(src, stop)
+        rec("pins", ta == tb, f"{len(ta)} labels in slot_16, {len(tb)} in source, "
+            f"missing {sorted(tb - ta)[:5]}, extra {sorted(ta - tb)[:5]}")
+    else:
+        tg = pin_targets(wrapper_gds)
+        tb = {(n, ll[0], ll[1], int(round(pt.x / lay.dbu)), int(round(pt.y / lay.dbu))) for _, ll, _, n, pt in tg}
+        shp_ok = []
+        for ml, _, r, n, _ in tg:
+            li = lay.find_layer(*ml)
+            have = [sh.dbox for sh in top.shapes(li).each() if sh.is_box() and sh.dbox == r] if li is not None else []
+            shp_ok.append(len(have) == 1)
+        rec("pins", ta == tb and all(shp_ok),
+            f"{len(ta)} labels in slot_16, {len(tb)} asked for by the wrapper {wrapper_gds}; missing "
+            f"{sorted(tb - ta)[:5]}, extra {sorted(ta - tb)[:5]}; pin shapes as the wrapper rule: "
+            f"{sum(shp_ok)}/{len(shp_ok)}")
 
     # art
     art_detail = []
@@ -114,8 +175,15 @@ def check(slot_gds, src_gds, blocks):
     names = [i.cell.name for i in blk_inst]
     for i in blk_inst:
         i.delete()
-    d = xor_layouts(cp, ct, src, stop)
-    rec("source", not d, f"slot without the {len(names)} block instance(s) {names} vs source: XOR {d or 0}")
+    note = ""
+    if wrapper_gds is not None:
+        src2 = db.Layout(); src2.read(src_gds)
+        strip_pin_layers(cp, ct); strip_pin_layers(src2, src2.cell("slot_16"))
+        d = xor_layouts(cp, ct, src2, src2.cell("slot_16"))
+        note = ", top-level pin layers left out"
+    else:
+        d = xor_layouts(cp, ct, src, stop)
+    rec("source", not d, f"slot without the {len(names)} block instance(s) {names} vs source{note}: XOR {d or 0}")
 
     # block geometry
     role_of = {b["cell"]: b.get("role", "circuit") for b in blocks}
@@ -178,7 +246,7 @@ def check(slot_gds, src_gds, blocks):
 
 def main():
     blocks = json.load(open(sys.argv[3])).get("blocks", []) if len(sys.argv) > 3 else []
-    rep = check(sys.argv[1], sys.argv[2], blocks)
+    rep = check(sys.argv[1], sys.argv[2], blocks, sys.argv[4] if len(sys.argv) > 4 else None)
     for ln in rep["lines"]:
         print(ln)
     print("CHECK_SLOT16", "ok" if rep["ok"] else "FAIL")
