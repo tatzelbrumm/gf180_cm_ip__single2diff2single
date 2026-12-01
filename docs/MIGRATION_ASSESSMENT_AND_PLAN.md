@@ -187,3 +187,18 @@ Changes to section 5.2 that follow: stage G1a characterises the 6 V devices at 3
 improvement list of section 4 loses MIM, deep n-well and trimming; what remains as improvement over the IHP design
 is the supply headroom at 5 V, the secondary protection of the input, and the simpler level shifting.
 
+### 7.1 Later on 2026-12-01
+
+- On D1 the owner confirmed my reading and added: "voltage/ESD stability and headroom is the biggest design problem
+  with these pads." Consequence: every concept schematic (G2) is judged first on headroom at the low end of the
+  supply range (3.0 V), on the voltage each device sees at the high end (5.5 V), and on what the pad pin does to
+  the circuit when it is driven outside the rails or when the ring is unpowered; the integration stage (G3)
+  reports these three per block before anything else.
+- On D7 he decided: "allow high poly resistors, so you can migrate as much of the schematics of ihp as possible."
+  Consequence: the high-ohmic poly resistor is allowed; the unit cell keeps its IHP form. Of the variants in the
+  models (`ppolyf_u_1k`, `_2k`, `_3k`), only `ppolyf_u_1k` is named for this shuttle in
+  `docs/GF180_PROCESS_OPTIONS.md` **[U]**; the October schematics use `ppolyf_u_3k` in places **[R5]**. G1a uses
+  `ppolyf_u_1k` unless the harness owner confirms the others.
+- The review date is not settled: the owner wrote 4 November 2027 and then 4 November 2026; the second lies before
+  the day it was written (2026-12-01). Asked; no answer yet.
+
