@@ -1,0 +1,51 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* gf180mcu_IOPadDiff2Single: differential-in, single-ended-out class-AB pad (gain 1/2), gf180mcuD, 6 V devices.
+* Port of IHP sg13cmos5l_IOPadDiff2Single (branch claude/c4-replica-bias) into the gutted pad gf180_cm_io__asig_out
+* (layout/klayout/custom_pads/, scripts/pad_gut/README.md): pad - vref = (vinp - vinn) / 2.
+* Pins: DVDD DVSS (ring, 3.0 ... 5.5 V), VDD VSS (core ring; VDD only references the placeholder level shifter),
+*   pad, vinp vinn vref (from the slot), iref (5 uA sourced into the pin), en_3v3 / en_3v3_b (3.3 V logic).
+* Blocks:
+*   Xt   bias_tree_pd: bias lines from iref
+*   Xd   d2s_mpdda_pd: front end, folded cascode, class-AB control, RP2 / RN2, power-down switches
+*   Xfp, Xfn  the pad's output block (comp018green_out_paddrv_24T) as output stage: OP / ON legs and the replica
+*        legs RP1 / RN1 (d2s_out.spice)
+*   XCMA, XCMB  Miller capacitors, cap_nmos_06v0_b (NMOS in n-well, accumulation): CMA gate a, n-well on pa;
+*        CMB gate pb, n-well on b; pa / pb each behind a 2 kOhm stage d2s_sp2k from the pad
+*   Xcdm the pad's resistor-and-diode block (comp018green_esd_cdm, from gf180mcu_ocd_io__bi_24t): 4 x ppolyf_u
+*        2.5u x 2.8u in parallel pad -> ana, diodes ana -> both rails. vfb (Kelvin tap) is taken from ana.
+*   XLS  placeholder for the level shifter of macros/glue: en_hv = ring-level copy of en_3v3 (ideal, behavioural)
+* Parameters: wab_p, wab_n, wrp2, wrn2 (class-AB control), wcm, lcm (Miller capacitors).
+.subckt d2s_sp2k core vdd vss pad
+XR0 pad core vdd ppolyf_u_1k_6p0 r_width=2u r_length=4u
+D1 vss core diode_nd2ps_06v0 area=2e-12 pj=6e-6
+D0 core vdd diode_pd2nw_06v0 area=2e-12 pj=6e-6
+.ends d2s_sp2k
+
+.subckt pad_cdm_block pad ana dvdd dvss
+XR206 pad ana dvdd ppolyf_u r_width=2.5e-6 r_length=2.8e-6
+XR207 pad ana dvdd ppolyf_u r_width=2.5e-6 r_length=2.8e-6
+XR209 pad ana dvdd ppolyf_u r_width=2.5e-6 r_length=2.8e-6
+XR1 pad ana dvdd ppolyf_u r_width=2.5e-6 r_length=2.8e-6
+D3 dvss ana diode_nd2ps_06v0 area=40e-12 pj=84e-6
+D2 ana dvdd diode_pd2nw_06v0 area=40e-12 pj=84e-6
+.ends pad_cdm_block
+
+.subckt ls_ideal in out vdd vss dvdd dvss
+BLS out dvss v = v(dvdd,dvss) * 0.5 * (1 + tanh(40 * (v(in,vss) - 0.5 * v(vdd,vss))))
+.ends ls_ideal
+
+.subckt gf180mcu_IOPadDiff2Single DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b
++ wab_p=8u wab_n=4u wrp2=6.5u wrn2=3.25u lab=1u lcn=3u lcp=3u wcn=30u wcp=30u wcm=20u lcm=20u
+XLS en_3v3 en_hv VDD VSS DVDD DVSS ls_ideal
+Xt DVDD DVSS iref vbp vbn vbpc vbnc vabp vabn vcn2 en_3v3 en_3v3_b bias_tree_pd
+Xd DVDD DVSS DVDD DVSS vinp vinn vref ana a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_3v3_b d2s_mpdda_pd
++ wab_p={wab_p} wab_n={wab_n} wrp2={wrp2} wrn2={wrn2} lab={lab} lcn={lcn} lcp={lcp} wcn={wcn} wcp={wcp}
+Xfp DVDD a pad dabp d2s_out_p
+Xfn DVSS b pad dabn d2s_out_n
+XSPA pa DVDD DVSS pad d2s_sp2k
+XSPB pb DVDD DVSS pad d2s_sp2k
+XCMA a pa cap_nmos_06v0_b c_width={wcm} c_length={lcm}
+XCMB pb b cap_nmos_06v0_b c_width={wcm} c_length={lcm}
+Xcdm pad ana DVDD DVSS pad_cdm_block
+.ends gf180mcu_IOPadDiff2Single
