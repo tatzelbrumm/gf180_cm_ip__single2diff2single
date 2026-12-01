@@ -96,3 +96,6 @@ Tell the coordinator session when the report is pushed.
    15's pads whose buses kink or break (for example `brk5`), say why the harness puts them there (which supply domain
    they separate, from `config.txt` and the template), and whether they are actually necessary; if not, what removing
    or moving them would change. Report with the evidence, change nothing for slot 15 without the owner.
+   **Ring breaks stay (owner, 22:38):** a ring break (`brk5` and the like) separates supply domains on purpose and
+   cannot be replaced by fillers. Classify each cell as ring break or plain filler; leave ring breaks where they are,
+   and make the script refuse any absorption that would remove or bridge one.
