@@ -29,7 +29,7 @@ SRC = {
     "pmos_unit_array2_g50": f"{OWN}/pmos_unit_array2_g50.spice",
     "deg_r4_ab": f"{M}/passives/netlist/source/deg_r4_ab.spice",
     "deg_r2_ab": f"{OWN}/passives/netlist/source/deg_r2_ab.spice",
-    "nsink_s2d_9x2": f"{OWN}/nmos/netlist/schematic/nsink_s2d_9x2_magic.spice",
+    "nsink_s2d_el": f"{M}/nmos_primitives/netlist/schematic/nsink_s2d_el_magic.spice",
     "capl_pair": f"{M}/passives/netlist/source/capl_pair.spice",
     "ncasc_s2d_pad": f"{M}/nmos_primitives/netlist/schematic/ncasc_s2d_pad_magic.spice",
     "nmirror_tree_s2d_pad": f"{M}/nmos_primitives/netlist/schematic/nmirror_tree_s2d_pad_magic.spice",
@@ -97,7 +97,7 @@ def main():
             rc[f"a{u[1]}"] = f"{tag}_{u}_sa"
             rc[f"b{u[1]}"] = f"{tag}_{u}_sb"
         L.append(inst("r" + tag, rcell, rc, blocks))
-    L.append(inst("sink", "nsink_s2d_9x2", dict(y="y", x="x", vbn="vbn", vss="DVSS", xc="xc", yc="yc"), blocks))
+    L.append(inst("sink", "nsink_s2d_el", dict(y="y", x="x", vbn="vbn", vss="DVSS", xc="xc", yc="yc"), blocks))
     L.append(inst("capl", "capl_pair", dict(voutp="outp", voutn="outn", vss="DVSS"), blocks))
     nets = {"voutp": "outp", "voutn": "outn"}
     L.append(inst("ncasc", "ncasc_s2d_pad", dict(xc="xc", vcmfb="vcmfb", x="x", voutp="outp", voutn="outn", y="y",

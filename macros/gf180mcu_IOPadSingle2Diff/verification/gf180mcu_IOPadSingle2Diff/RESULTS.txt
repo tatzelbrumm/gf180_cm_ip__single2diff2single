@@ -1,8 +1,6 @@
 drc (all but density/antenna): rules 743, items 0 {}
-drc (all decks): items 8 {'DCF.1a': 5, 'PL.8': 1, 'M1.4': 1, 'M2.4': 1}
+drc (all decks): items 7 {'DCF.1a': 4, 'PL.8': 1, 'M1.4': 1, 'M2.4': 1}
 magic+netgen: LVS gf180mcu_IOPadSingle2Diff vs gf180mcu_IOPadSingle2Diff: MATCH (/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/magic_lvs/gf180mcu_IOPadSingle2Diff.lvs.out)
-group ng: 8 stubs on 1 after net(s)
-group pg: 8 stubs on 1 after net(s)
-21 named nets of the gutted pad checked; 7 after nets
-CONTACT CHECK (--internal ana): PASS
+contacts (--internal ana): CONTACT CHECK: PASS
 CONN: 0 opens, 0 shorts
+PEX gf180mcu_IOPadSingle2Diff: 592 capacitors; ports 12; deck pins missing in the layout: []

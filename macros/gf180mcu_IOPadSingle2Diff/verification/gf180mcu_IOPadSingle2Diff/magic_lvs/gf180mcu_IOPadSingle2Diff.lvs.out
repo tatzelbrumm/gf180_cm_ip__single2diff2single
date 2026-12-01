@@ -105,7 +105,7 @@ Flattening unmatched subcell pmos_unit_array4_g53 in circuit gf180mcu_IOPadSingl
 Flattening unmatched subcell deg_r4_ab in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
 Flattening unmatched subcell pmos_unit_array2_g50 in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
 Flattening unmatched subcell deg_r2_ab in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
-Flattening unmatched subcell nsink_s2d_9x2 in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
+Flattening unmatched subcell nsink_s2d_el in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
 Flattening unmatched subcell capl_pair in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
 Flattening unmatched subcell ncasc_s2d_pad in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
 Flattening unmatched subcell nmirror_tree_s2d_pad in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
@@ -133,9 +133,9 @@ Subcircuit summary:
 Circuit 1: gf180mcu_IOPadSingle2Diff       |Circuit 2: gf180mcu_IOPadSingle2Diff       
 -------------------------------------------|-------------------------------------------
 pfet_06v0 (147->39)                        |pfet_06v0 (54->39)                         
+nfet_06v0 (68->23)                         |nfet_06v0 (23)                             
 ppolyf_u_1k_6p0 (34->10)                   |ppolyf_u_1k_6p0 (34->10)                   
 cap_nmos_06v0 (2)                          |cap_nmos_06v0 (2)                          
-nfet_06v0 (68->23)                         |nfet_06v0 (23)                             
 nfet_06v0_dss (8)                          |nfet_06v0_dss (8)                          
 pfet_06v0_dss (12)                         |pfet_06v0_dss (12)                         
 diode_nd2ps_06v0 (2->1)                    |diode_nd2ps_06v0 (2->1)                    
@@ -157,9 +157,9 @@ VSS                                        |VSS
 en_3v3                                     |en_3v3                                     
 vref                                       |vref                                       
 pad                                        |pad                                        
-vcm                                        |vcm                                        
 outn                                       |outn                                       
 outp                                       |outp                                       
+vcm                                        |vcm                                        
 DVSS                                       |DVSS                                       
 DVDD                                       |DVDD                                       
 VDD                                        |VDD                                        

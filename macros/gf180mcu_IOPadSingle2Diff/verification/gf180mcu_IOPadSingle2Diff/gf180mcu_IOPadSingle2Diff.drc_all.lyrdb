@@ -4774,18 +4774,6 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-40,88.77;-40,108.89;0,108.89;0,88.77)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'DCF.1a'</category>
-   <cell>gf180mcu_IOPadSingle2Diff</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
     <value>polygon: (21.8,207.53;21.8,225.4;0.465,225.4;0.465,311;21.325,311;21.325,292.415;21.34,292.415;21.34,265.56;53.66,265.56;53.66,292.415;53.675,292.415;53.675,311;74.535,311;74.535,207.53)</value>
    </values>
   </item>

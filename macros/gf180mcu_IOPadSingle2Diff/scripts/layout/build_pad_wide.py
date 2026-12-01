@@ -17,6 +17,7 @@ pad's left edge on Metal2 at y 337. Core-side pins (Metal2 to the core edge y = 
 outn, vcm, iref, en_3v3, en_3v3_b at the top of EH.
 
 usage: build_pad_wide.py [out.gds.gz] [--place-only] [--sink <gds>]
+(--sink: another form of the sink group S, e.g. the earlier stand-in layout/prims/nsink_s2d_9x2.gds)
 """
 import json
 import os
@@ -37,7 +38,7 @@ N = os.path.join(ROOT, "macros/nmos_primitives/layout/gds")
 PS = os.path.join(ROOT, "macros/passives/layout/gds")
 OWN = os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/prims")
 PAD = os.path.join(ROOT, "macros/gf180_cm_io/layout/gf180_cm_io__asig_in_w4_4.gds.gz")
-SINK_DEFAULT = os.path.join(OWN, "nsink_s2d_9x2.gds")
+SINK_DEFAULT = os.path.join(N, "nsink_s2d_el.gds")      # l1-nmos-arrays' narrow form for strip EL (migration fdb93f9)
 
 # Metal3 gap wires (centre y) between the rail bands, free over the whole 155 um (FLOORPLAN.md 0.1)
 GAP = {"vcm": 205.5, "vbp": 293.5,
@@ -145,7 +146,9 @@ class Wide:
         i["res4"] = res4 = Inst(b, "res4", os.path.join(PS, "deg_r4_ab.gds"),
                                 arr4.x + ch[0] + (ch[2] - ch[0] - rw) / 2, arr4.y + ch[1] + (ch[3] - ch[1] - rh) / 2,
                                 isosub=True)
-        i["sink"] = sink = Inst(b, "sink", self.sink_gds, -38.6, 109.89, isosub=True)
+        sink_h = R.read_pins(self.sink_gds)[1][1]
+        i["sink"] = sink = Inst(b, "sink", self.sink_gds, -38.6, 201.62 - sink_h, isosub=True)   # top 0.6 below H_B
+        assert sink.y > 88.5, sink.y
         i["capl"] = capl = Inst(b, "capl", os.path.join(PS, "capl_pair.gds"), -38.6, 72.0, mirror=True, isosub=True)
         # ---------------- EH (right-aligned)
         XN, XP = 113.4, 113.85
