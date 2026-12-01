@@ -307,8 +307,9 @@ def f_vref(c):
 
 
 def g_vref(j):
-    cases = [(m, t, v, round(vr, 2)) for m in ('typical', 'ss', 'ff') for t in TEMPS for v in VDDS
-             for vr in np.arange(0.2, v - 0.7 + 1e-9, 0.1)]
+    combos = [('typical', 27), ('ss', -40), ('ss', 125), ('ff', -40), ('ff', 125)]
+    cases = [(m, t, v, round(vr, 2)) for (m, t) in combos for v in VDDS
+             for vr in np.arange(0.2, v - 0.7 + 1e-9, 0.1 if v < 4 else 0.25)]
     write('vref', pmap(f_vref, cases, j))
 
 

@@ -127,7 +127,7 @@ def main():
         o.append('')
     vw = load('vref')
     if vw:
-        o.append('### vref window (= input common mode; 5 MOS corners x 3 temperatures, typical resistors, vd +-1 V)\n')
+        o.append('### vref window (= input common mode; tt 27 C, ss and ff at -40 and 125 C, typical resistors, vd +-1 V; grid 0.1 V at 3.x V, 0.25 V at 5.x V)\n')
         o.append('Source: `verification/sim/results/vref.csv`. vref values (0.1 V grid) at which every corner meets the limit.\n')
         o.append('| DVDD | INL <= 10 mV and gain 0.49 .. 0.51 | INL <= 2 mV |')
         o.append('|---|---|---|')
