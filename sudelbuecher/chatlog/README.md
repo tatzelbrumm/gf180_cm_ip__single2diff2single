@@ -61,3 +61,6 @@ One `[file](file)` + one sentence per log. The logs are made with [`export_chatl
   The files under `../logs/main/2026-11-28_{padframe_gds/,custom_padframe_*,custom_pads_trial_*}` named in this chat log
   and in the notes above were moved to `tatzelbrumm/gf180mcu_ocd_chipalooza`, branch `sudel_buecher`,
   `sudelbuecher/logs/custom_padframe/`, and this branch's history was rewritten: `../logs/main/2026-11-28_MOVED_TO_HARNESS_FORK.md`.
+
+[2026-12-01_sonnet_migration_g1-devices.md](2026-12-01_sonnet_migration_g1-devices.md)
+: Migration session g1-devices (branch `claude/g1-devices`): what the 6 V devices can do between 3.0 and 5.5 V; model sweeps, foundry limits, `_dss` against plain devices, MOS capacitors, `ppolyf_u_1k`, mismatch recipe. Results: `docs/migration/g1-devices/SUMMARY.md` on that branch, notes `../logs/migration/g1-devices/`.

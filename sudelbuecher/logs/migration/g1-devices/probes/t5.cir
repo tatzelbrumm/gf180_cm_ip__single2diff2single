@@ -1,0 +1,20 @@
+* tran behaviour of the behavioural moscap: compare i = C(v) dv/dt with i from the model
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_typical
+.temp 27
+v1 g 0 pwl(0 0 10u 1.0)
+x1 g 0 cap_nmos_06v0 c_width=10u c_length=10u
+.control
+tran 0.01u 10u
+let cmodel = 100e-12*(1.107e-3+1.07e-3*tanh(6.25*v(g)-4.1875))/1e-0
+* analytic C for area 100 um2 : C(F)=1e-12*100*(c1[fF/um2]) ; c_length*c_width = 1e-10 m2
+let cana = 1e-10*(0.001107+0.00107*tanh(6.25*v(g)-4.1875))
+let cmeas = -i(v1)/1e5   
+meas tran cm1 find cmeas at=5u
+meas tran ca1 find cana at=5u
+meas tran cm2 find cmeas at=8u
+meas tran ca2 find cana at=8u
+meas tran cm3 find cmeas at=9.5u
+meas tran ca3 find cana at=9.5u
+.endc
+.end
