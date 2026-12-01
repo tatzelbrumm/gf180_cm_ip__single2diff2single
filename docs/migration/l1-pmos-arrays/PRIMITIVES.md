@@ -82,8 +82,11 @@ each pair's sum, every pair's centroid is the array centre); pair (u0, u1) inner
 `u4 u2 u0 | u1 u3 u5`, left half a up, right half b up. Suggested roles: input pad `A1, A2` = `u0, u1`, `F1, F2` =
 `u2, u3`, `M1, M2` = `u4, u5`; output pad `XA, XB` = `u0, u1`, `XC1, XC2` = `u2, u3`.
 
-**Open with `l1-passives`:** `deg_r6` / `deg_r4` have both ends of each resistor on their top edge; this array has
-`sa` on one channel edge and `sb` on the other. Hence the compact variant of section 1b.
+**Resistors:** `l1-passives` made `deg_r6_ab` (42.20 x 45.29 um) and `deg_r4_ab` (31.00 x 44.09 um) for this
+channel (branch `claude/l1-passives` c80d8d2): one end of each resistor (`a_u`) on their top edge, the other (`b_u`)
+on their bottom edge, units interchangeable. They fit the channel (45.46 / 31.58 um wide between the `vdd` / `vbp`
+lines, 46.5 um high, no p+ implant of these cells inside it); the integration routes the upper source pins to the
+`a` pins and the lower ones to the `b` pins (a resistor has no orientation, so `sa` / `sb` may go to either end).
 
 Differences from the tables (layout decides): tails as 4 fingers of 5 um (tables: 2 of 10 um, which do not fit the
 column); no BP / PBN in the tail rows (they are in section 5, drawn identically).
@@ -105,6 +108,23 @@ each unit's `sa` and `sb` are on one edge, as `l1-passives`' one-sided resistor 
 u0, u2, u4, one below for u1, u3, u5).
 
 ![pmos_unit_stack4](../../../macros/l1_pmos_primitives/render/img/pmos_unit_stack4.png)
+
+**Expected effect on offset** (for a mismatch / gradient back-annotation by `g2-input-pad`): random mismatch is
+unchanged (same devices, same surroundings). A linear gradient of a device parameter, e.g. dVth/dx = g, gives each
+unit a systematic input offset eps_u = g * dx_u, with dx_u the distance between its a and b columns: 6.94 um for
+the innermost pair (u0, u1), 20.82 um for (u2, u3), 34.70 um for (u4, u5); the partner unit has -eps_u, so the sum
+over a pair is 0 to first order. The DDA balances on the sum of all signal units' offsets (2u = 2(vin - vref) +
+sum of eps over A1, A2, F1, F2; M1 + M2 set the common mode), so with A1/A2 and F1/F2 assigned as pairs the
+output offset from a linear gradient is 0, as in section 1; what remains is the second order (a quadratic gradient
+over the pair distance) and the per-unit gain difference g * dx_u / Vov (a few 0.1 % for mV-level gradients over
+these distances). In section 1 the per-unit term was 0 in x and cancelled pairwise in y; here it cancels pairwise
+in x and is 0 in y.
+
+**Resistors:** one-sided blocks of `l1-passives` (branch `claude/l1-passives` a2d5dd9) fit above and below:
+`deg_r3` (3 units, 26.60 x 43.49 um, all pins on its top edge; mirrored in y for the block above) and `deg_r2`
+(2 units, 21.00 x 42.89 um). Units u0, u2, u4 (pins on the N edge) to the block above, u1, u3, u5 to the block below.
+`l1-passives` notes that the two blocks are about 40 um apart, so resistor matching across them is only that of
+two blocks (common centroid holds inside each).
 
 In the input pad's strip (37.25 x 137): stack4 (A1, A2, F1, F2) 36.42 x 68.58 fits; stack2 (M1, M2) 22.54 x 68.58
 does not fit below it with routing room, nor in the 32.75 x 54.75 / 32.75 x 35 bands.
