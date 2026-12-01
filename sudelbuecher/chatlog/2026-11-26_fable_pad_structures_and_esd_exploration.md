@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:00; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:07; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -9766,7 +9766,7 @@ echo "== harness fork: mention of a project template"; grep -rn -i 'analog_proje
 
 </details>
 
-*[Record the findings in the plan, recut the primitive sessions, add the macro-library task, update journal and chat log, push both branches (in the cloud container).]*
+*[Record the findings in the plan, recut the primitive sessions, add the macro-library task, update journal and chat log, push both branches (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -9920,6 +9920,87 @@ cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 34, 
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7
+```
+
+</details>
+
+Yes, I found it, though not in the harness owner's account.
+
+**The templates**
+
+| What | Repository | Notes |
+| --- | --- | --- |
+| IHP template | `simi1505/sg13cmos5l_chipalooza_analog_project` | "Template for the Chipalooza Analog Project" |
+| Its GF180 counterpart | `Belal-Elshinnawey/gf180mcu_chipalooza_analog_project` | "Chipalooza template for gf180 submission", last pushed 2026-11-20 |
+
+The GF180 template helps in three ways:
+
+- Its Makefile has working recipes for KLayout DRC, KLayout layout-versus-schematic, KLayout extraction, the Magic equivalents and fill. That supports KLayout as the primary tool; the flow session now starts from those recipes.
+- Its top cell is `slot_<N>`, the same as in your hand-off repository `tatzelbrumm/gf180_cm_slot16`. That supports resolving the top-cell conflict noted in this project's `CLAUDE.md` in favour of `slot_16`; your decision.
+- It has targets that sync a top cell to a slot wrapper's pins.
+
+I could not check whether it is a fork or where it was first published; that lookup was refused for this session.
+
+**Harness infrastructure for the macro library**
+
+Both are submodules of the harness, by Tim Edwards, under Apache 2.0, with schematics and Magic layouts:
+
+- `RTimothyEdwards/gf180mcu_ocd_ip__analog_switches`: small and medium analog switches, a PMOS switch, a switch level shifter, gate drives, the power stage.
+- `RTimothyEdwards/gf180mcu_ocd_ip__biasgen`: a transmission gate, a 5 V level shifter, an inverter. It also contains a bandgap, a bias generator, and class-AB buffers and folded cascodes in 3.3 V and 5 V versions. I have not looked into those circuits, but they are worth a glance as a cross-check for the pad amplifiers.
+
+**What I changed in the plan and task files** (section 9.6 of `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` on the branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single`; task files in `docs/launch/`):
+
+- **Primitive sessions by device kind:** NMOS arrays, PMOS arrays (the two share one array generator with the polarity as a parameter), and passives (resistors, MOS capacitors, the bandgap's PNP array).
+- **New session for the macro library:** it takes the harness's switches, level shifters and inverter with their layouts, checks them, files them in the template's form, and adds a row placer so the slot's control can be composed from a table. Other sessions are told not to design logic cells.
+- **One question it must answer early by simulation:** what the level shifter's outputs do when the slot's supplies are off and the pad ring is up. If no harness cell keeps the pads' enables inactive then, porting the IHP fail-safe shifter is the single allowed exception to "take, do not design".
+- **Conventions:** every session follows the GF180 template's folder layout and target names.
+
+Eleven sessions would now start together: four foundation, three schematic, four primitive. They are still waiting for your go and the effort level.
+
+## Turn 34 — 2026-12-01 15:06
+
+**User:**
+
+I could not check whether it is a fork or where it was first published; that lookup was refused for this session.
+Tell me how to allow you lookup.
+
+**Assistant:**
+
+*[Called mcp__claude-code-remote__read_documentation (1 lines of output).]*
+
+*[Update the chat log; look up fork status through the repository search and read the full commit history of both templates (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; ( cd $N && git fetch -q origin sudel_buecher && git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1 )
+echo "== search, forks included"; for q in 'gf180mcu_chipalooza_analog_project in:name fork:true' 'sg13cmos5l_chipalooza_analog_project in:name fork:true' 'sky130_chipalooza_analog_project in:name fork:true'; do gh api -X GET search/repositories -f q="$q" -f per_page=20 --jq '.items[] | "\(.full_name)  fork=\(.fork)  created \(.created_at[0:10])  pushed \(.pushed_at[0:10])  forks \(.forks_count)  stars \(.stargazers_count)"' 2>&1 | head -12; done
+echo "== history of the GF180 template"; cd /home/user/upstream/gf180mcu_chipalooza_analog_project; git fetch -q --unshallow 2>&1 | tail -1; git rev-list --count HEAD; git log --reverse --format='%h %ad %an | %s' --date=short | head -6 | cut -c1-150; echo ...; git log --format='%an' | sort | uniq -c | sort -rn | head -6; git log -3 --format='%h %ad %an | %s' --date=short | cut -c1-150
+echo "== history of the IHP template"; cd ../sg13cmos5l_chipalooza_analog_project; git fetch -q --unshallow 2>&1 | tail -1; git rev-list --count HEAD; git log --reverse --format='%h %ad %an | %s' --date=short | head -3 | cut -c1-150; git log --format='%an' | sort | uniq -c | sort -rn | head -5
+```
+
+</details>
+
+*[Record the templates' origin in the plan, update the chat log, push both branches (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; cd /home/user/gf180_cm_ip__single2diff2single; python3 -I - <<'EOF'
+p='docs/MIGRATION_ASSESSMENT_AND_PLAN.md'; s=open(p).read()
+a="I did not check which account the GF180 template was first published under or whether it is a fork (the GitHub\ninterface refused that lookup for this session)."
+assert s.count(a)==1
+b="Checked afterwards through the repository search with forks included, and from the full commit histories **[V]**:\nthe GF180 template is not a GitHub fork; it was created in `Belal-Elshinnawey`'s account on 2026-11-17 and has four\ncommits, the first a bulk import named \"public\". The same account published a sky130 template two days later.\nThe IHP template was created on 2026-08-25 by Simon Dorrer (20 commits) and has forks, one of them\n`tatzelbrumm/sg13cmos5l_chipalooza_analog_project`. That the GF180 template was derived from the IHP one is\nsuggested by its identical structure and is not recorded in either repository **[I]**."
+open(p,'w').write(s.replace(a,b))
+EOF
+git add docs; git commit -q -m "docs/MIGRATION_ASSESSMENT_AND_PLAN.md : origin of the two project templates checked (search with forks, commit histories)
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git ls-remote origin refs/heads/pad_esd_exploration | cut -c1-7
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; cd $N; ( cd sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1 ); git add sudelbuecher; git commit -q -m "sudelbuecher : pad structures chat log brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1
 ```
 
 </details>
