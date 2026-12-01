@@ -95,3 +95,7 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - 18:16 to 22:00: all sessions (and this one) stopped on the usage limit; three hourly check-ins queued.
 - 22:02: owner: do not resume the sessions yet; side quest first. Disabled the hourly check-in. Wrote
   docs/launch/PADFRAME_FILLER_TASK.md (9643a4e) and started padframe-fillers (session_01XU3KH6t685VSjQV4ALLhtT).
+- 22:05: owner allows writing to his harness fork tatzelbrumm/gf180mcu_ocd_chipalooza (tracked in git, new branches
+  at discretion). Written into PADFRAME_FILLER_TASK.md Limits (4977c1b: own branches from custom_padframe, no force
+  push, no pushes to existing branches; upstream, slot 15 and the hand-off repo stay read only); padframe-fillers told.
+  Chat log re-exported.
