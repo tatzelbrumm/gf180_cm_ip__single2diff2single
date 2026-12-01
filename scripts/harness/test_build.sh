@@ -7,6 +7,8 @@
 # Environment (pin-list variants): VIEWS = pad views folder (default macros/gf180_cm_io/harness/gf180_cm_io),
 # PKG = package folder (default handoff/gf180_cm_slot16). The package is copied into the local s16_source repository
 # at the start of phase B, so a variant package can be built from the wrapper of phase A in between.
+# BRANCH = fork branch (default custom_padframe; wide pads: wide-custom-pads-cm). S16_AN0 / S16_AN1 = the config.txt
+# fields after the pad position, e.g. "gf180_cm_io__asig_in_w4_4 s16_an_0 absorb=4" (default: as the branch has them).
 #   setup  clone tatzelbrumm/gf180mcu_ocd_chipalooza, branch custom_padframe (read only), into <scratch>/harness;
 #          PDK overlay with the logo library (handoff/MINESWEEPING_NOTES.md item 2 of the fork); replace
 #          custom_pads/gf180_cm_io/ by macros/gf180_cm_io/harness/gf180_cm_io/; make a local git repository of
@@ -27,7 +29,7 @@ H=$S/harness
 mkdir -p $S/logs $S/tools
 
 if [ ! -d $H ]; then
-    git clone -q -b custom_padframe https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza $H
+    git clone -q -b ${BRANCH:-custom_padframe} https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza $H
     git clone -q https://github.com/RTimothyEdwards/gf180mcu_ocd_alpha $S/alpha && git -C $S/alpha checkout -q 0597ebd
     O=$S/pdk_overlay
     mkdir -p $O/gf180mcuD/libs.ref/gf180mcu_ocd_alpha_misc
@@ -39,6 +41,9 @@ if [ ! -d $H ]; then
     rm -f $H/custom_pads/gf180_cm_io/mag/*.log
     cp $H/config.txt $S/logs/config.txt.orig
     sed -i "s|^s16_source:.*|s16_source:\tfile://$S/pkgrepo|" $H/config.txt
+    [ -n "${S16_AN0:-}" ] && sed -i "s|^s16_an\[0\]:.*|s16_an[0]:\t$S16_AN0|" $H/config.txt
+    [ -n "${S16_AN1:-}" ] && sed -i "s|^s16_an\[1\]:.*|s16_an[1]:\t$S16_AN1|" $H/config.txt
+    diff $S/logs/config.txt.orig $H/config.txt > $S/logs/config.diff
 fi
 make_pkgrepo() {
     local P=$S/pkgrepo

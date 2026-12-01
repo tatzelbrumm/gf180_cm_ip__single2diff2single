@@ -7,6 +7,7 @@ Usage (from the repository root, PDK environment not needed):
         --slot-src <hand-off repo>/final/gds/slot_16.gds \
         --pads-src macros/gf180_cm_io/harness/gf180_cm_io \
         [--blocks handoff/slot_blocks.json] [--wrapper <slot16_wrapper.gds>] \
+        [--pad <cell>:<config.txt pad>[:<absorb>] --pad ...] \
         --out handoff/gf180_cm_slot16
 
 Pin-list variant: --wrapper is the slot16_wrapper.gds the harness made (make config padframe wrappers gds-slots) with
@@ -20,6 +21,9 @@ Writes, mirroring tatzelbrumm/gf180_cm_slot16:
     pads/<pad>/<pad>.gds.gz, .lef, .spice   the custom pads (harness views of macros/gf180_cm_io)
     pads/pads.txt                           pad -> config.txt position, core-side pins in order
     PROVENANCE.json                         source path, git commit and sha256 of every file written
+
+--pad (default: the two 75 um pads at s16_an[0] / s16_an[1]): the pad cells to package, e.g.
+gf180_cm_io__asig_in_w4_4:s16_an[0]:4 for a wide pad (absorb=4 in config.txt: the LEF width must be 75 + 20 x 4 um).
 
 Without --blocks (or with an empty block list) final/gds/slot_16.gds is a byte copy of --slot-src.
 
@@ -149,6 +153,14 @@ def verilog_ports(src, pad):
     return [p.strip() for p in m.group(1).split(",")]
 
 
+def lef_width(src):
+    for ln in open(src):
+        w = ln.split()
+        if w[:1] == ["SIZE"]:
+            return float(w[1])
+    return None
+
+
 def lef_core_pins(src):
     """Core-side pins (Metal2 rectangles reaching the top edge) sorted by x."""
     pins, cur, xs = [], None, []
@@ -177,6 +189,7 @@ def main():
     ap.add_argument("--pads-src", required=True)
     ap.add_argument("--blocks")
     ap.add_argument("--wrapper")
+    ap.add_argument("--pad", action="append")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -208,12 +221,16 @@ def main():
                 (" + block instances in slot_16" if blocks else ""))}
 
     # pads
-    padtxt = ["# cell  config.txt-pad  core-side pins in order along the core edge "
-              "(same as the port order of the .spice file)"]
+    pads = [tuple(x.split(":")) for x in a.pad] if a.pad else [(c, pos) for c, pos in PADS]
+    wide = any(len(x) > 2 for x in pads)
+    padtxt = ["# cell  config.txt-pad  " + ("absorb=<n> (config.txt field; pad width 75 + 20 n um)  " if wide else "") +
+              "core-side pins in order along the core edge (same as the port order of the .spice file)"]
     spice_src = os.path.join(a.pads_src, "spice", "gf180_cm_io.spice")
     vlog_src = os.path.join(a.pads_src, "verilog", "gf180_cm_io.v")
     problems = []
-    for pad, pos in PADS:
+    for pe in pads:
+        pad, pos = pe[0], pe[1]
+        absorb = int(pe[2]) if len(pe) > 2 else 0
         d = os.path.join(out, "pads", pad)
         os.makedirs(d, exist_ok=True)
         gsrc = os.path.join(a.pads_src, "gds", pad + ".gds")
@@ -233,7 +250,10 @@ def main():
         core_lef = lef_core_pins(lsrc)
         if not (core_sp == core_v == core_lef):
             problems.append(f"{pad}: core pins differ: spice {core_sp} verilog {core_v} lef {core_lef}")
-        padtxt.append(f"{pad:<22} {pos}  {' '.join(core_sp)}")
+        width = lef_width(lsrc)
+        if width is None or abs(width - (75 + 20 * absorb)) > 1e-6:
+            problems.append(f"{pad}: LEF width {width} um, absorb={absorb} asks for {75 + 20 * absorb} um")
+        padtxt.append(f"{pad:<26} {pos}  " + (f"absorb={absorb}  " if wide else "") + " ".join(core_sp))
         for v, s in (("gds.gz", gsrc), ("lef", lsrc), ("spice", spice_src)):
             rel = f"pads/{pad}/{pad}.{v}"
             prov["files"][rel] = {"sha256": sha256(os.path.join(out, rel)),

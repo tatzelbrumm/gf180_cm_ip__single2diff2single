@@ -3,9 +3,39 @@
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/h-harness` (from `migration` @ `afa32f0`).
 Task `docs/launch/H_harness_TASK.md` on `migration`. Run log and the tool outputs cited here:
 `sudelbuecher/logs/migration/h-harness/` on branch `sudel_buecher` (`RUNLOG.md`, `outputs/`). Marks: [V] verified by the
-named output, [I] inferred, [U] unverified. State: 2026-12-01, about 18:15 UTC.
+named output, [I] inferred, [U] unverified. State: 2026-12-01, about 23:00 UTC (wide pads); sections below the next one are the 18:15 state with the 75 um pads.
 
-## Assumptions and departures (read first)
+## 2026-12-01 23:00 UTC: wide pads (coordinator's plan of 22:32, `migration` 017469b)
+
+**Package now built with the wide pads** `gf180_cm_io__asig_in_w4_4` / `gf180_cm_io__asig_out_w4_4` (155 x 350 um,
+`absorb=4`, rail straps of `g1-pad-devices` included): `handoff/gf180_cm_slot16/`. The 75 um gutted pads are the
+fallback package `handoff/variants/fallback_75um/gf180_cm_slot16/` (same slot). The pin-list variant "split"
+(commit `c4f70cc`) is dropped and removed from the branch; its machinery stays (`make_harness_views.py --pins`,
+`build_handoff.py --wrapper`, re-pin rule reproduces the delivered art slot exactly).
+
+Test build: scratch clone of the fork's `wide-custom-pads-cm` @ `dc0a6f0`, `custom_pads/gf180_cm_io/` replaced by
+`macros/gf180_cm_io/harness/gf180_cm_io/` (merged `migration`), `config.txt` `s16_an[0/1]` = the `_w4_4` cells with
+`absorb=4`, `s16_source` = local copy of the package. Command: `BRANCH=wide-custom-pads-cm
+S16_AN0="gf180_cm_io__asig_in_w4_4<TAB>s16_an_0<TAB>absorb=4" S16_AN1="..." bash scripts/harness/test_build.sh <scratch>`.
+Outputs: `outputs/wide/` on `sudel_buecher`.
+
+| Step | Result |
+| --- | --- |
+| config, padframe, wrappers, symbols, gds-slots | rc 0; `config` accepts `absorb=4` (it checks the width); padframe places both `_w4_4` cells; no label moved; `slot16_wrapper` 63 labels identical to `slot_16.gds`: the widening moves no slot pin, no re-pin needed [V] |
+| fork's custom-pad checks (with the wide support of that branch) | abutment: `WIDE ... absorbs 4 fill10 per side`, `CUSTOM_OK`, both; edge check `--pins --absorb 4`: `EDGE_SUMMARY ok`, both; `custom_bad 3` = the known sub-cells [V] |
+| projects, setup-custom, projects-gds, gds-prefill (140 s), gds-final (74 s) | `setup-custom` finds the three views of both wide pads; `slot_16` placed once; `slot_16` and both pads XOR 0 against the package in pre-fill and final GDS; fill as before (none in the `aloisius_art` box, 5 COMP squares in the NDMY gap) [V]. `make projects` rc 2 "commit 112cd4e not found": the freeze hash of my aborted first attempt (it had cloned the old package; killed, cleaned with `make projects-clean`); the clone is on the right package (`_w4_4` pads present, XOR 0 in the chip) |
+| extract-padframe (751 s), lvs-padframe | **both wide pads match at cell level** ("match with 2 symmetries with property errors", nets 10 = 10, 11 = 11; plain extraction gives each rail once: the straps work). The property errors: netgen merges the `*_dss` fingers (12 -> 5, 8 -> 1), the false error `g1-pad-devices` diagnosed [I: not itemised in the netgen output]. Top level as run 4 with placeholders: 189 = 189 devices, 264 vs 265 nets, unmatched `vdd3v3` / `vss3v3` (not slot 16) [V] |
+
+**What the owner needs to push to the fork** (I did not): on `wide-custom-pads-cm`, (1) `custom_pads/gf180_cm_io/`
+replaced by `macros/gf180_cm_io/harness/gf180_cm_io/` of `migration` (without the two `make_harness_views.magic*.log`
+files of `mag/`); (2) `config.txt` lines `s16_an[0]: gf180_cm_io__asig_in_w4_4 s16_an_0 absorb=4` and
+`s16_an[1]: gf180_cm_io__asig_out_w4_4 s16_an_1 absorb=4`. And, to the delivery repository `tatzelbrumm/gf180_cm_slot16`,
+the content of `handoff/gf180_cm_slot16/` (its `slot_16.gds` is unchanged from that repository's).
+
+Not rerun: the 75 um fallback with the rail straps through the harness pad-frame LVS (its views are in the same
+folder; `g1-pad-devices` showed plain extraction gives each rail once for them too).
+
+## Assumptions and departures (read first, 18:15 state)
 
 1. **The slot carries no circuit yet.** No slot block layout exists on `migration` (`l2-slot` had not started), so
    `handoff/gf180_cm_slot16/final/gds/slot_16.gds` is a byte copy of the art slot of `tatzelbrumm/gf180_cm_slot16` @

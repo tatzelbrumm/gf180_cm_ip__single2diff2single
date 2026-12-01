@@ -42,7 +42,8 @@ def walk(cell, t, depth):
         elif depth < 4: walk(inst.cell, tt, depth + 1)
 walk(top, db.DCplxTrans(), 0)
 print(tag, "slot_16 placements", [str(p) for p in paths])
-for pad in ("gf180_cm_io__asig_in", "gf180_cm_io__asig_out"):
+import os
+for pad in sorted(d for d in os.listdir(pkg + "/pads") if os.path.isdir(f"{pkg}/pads/{d}")):
     Q = db.Layout(); Q.read(f"{pkg}/pads/{pad}/{pad}.gds.gz")
     c = find(pad)
     print(tag, pad, "cell", c.name if c else None, "XOR vs package:", xor(L, c, Q, Q.cell(pad)) if c else "MISSING")
