@@ -1,0 +1,35 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* bias_tree_pd for gf180mcuD, 6 V devices: port of IHP macros/bias_tree_pd (bias_ref_pd.spice, branch
+* claude/c4-replica-bias). One sourced reference current into iref (5 uA) -> NMOS input diode NI -> bias lines
+*   vbp  (5 uA, BP = copy of the unit tails; every PMOS on vbp has L 4 um like the tails)     vbn  (5 uA, BN; fold sinks)
+*   vbpc (2 uA, BPC; mirror cascodes)           vbnc (2 uA, BNC; fold cascodes)
+* and the two class-AB stack currents: NABP sinks iab from vabp, PABN sources iab into vabn (the stacks
+* RP2 on RP1 / RN2 on RN1 are in the pad: d2s_mpdda_pd and the output legs).
+* Power down: TGN (NMOS pass, gate en_hv) between iref and ni, TDN pulls ni to vss (gate en_b). en_hv / en_b are the
+* ring-level enable and its complement made in the pad top level. IHP's PMOS half TGP is left out: NMOS alone passes
+* iref (ni is about 1 V).
+* vcn2: gate line of the class-AB cascodes in d2s_mpdda_pd (PCN2 + DC1..DC3).
+* Class-AB stack current 10 uA each (NABP, PABN = 2 x the 5 uA mirror devices).
+.subckt bias_tree_pd vdd vss iref vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b lbnc=12u
+XTGN iref en_hv ni vss nfet_06v0 w=2u l=0.7u nf=1
+XTDN ni en_b vss vss nfet_06v0 w=1u l=0.7u nf=1
+XNI ni ni vss vss nfet_06v0 w=6u l=6u nf=1
+XNBP vbp ni vss vss nfet_06v0 w=6u l=6u nf=1
+XNBPC vbpc ni vss vss nfet_06v0 w=2.4u l=6u nf=1
+XNABP vabp ni vss vss nfet_06v0 w=12u l=6u nf=2
+XPBN vbn vbp vdd vdd pfet_06v0 w=20u l=4u nf=2
+XPBNC vbnc vbp vdd vdd pfet_06v0 w=8u l=4u nf=1
+XPABN vabn vbp vdd vdd pfet_06v0 w=40u l=4u nf=4
+* the four bias diodes
+XBP vbp vbp vdd vdd pfet_06v0 w=20u l=4u nf=2
+XBN vbn vbn vss vss nfet_06v0 w=6u l=6u nf=1
+XBNC vbnc vbnc vss vss nfet_06v0 w=1u l={lbnc} nf=1
+XBPC vbpc vbpc vdd vdd pfet_06v0 w=1u l=4u nf=1
+* gate line of the class-AB cascodes NCA / NCL: 2 uA into three stacked NMOS diodes (about 3.3 V); at a low ring
+* PCN2 runs out of headroom and vcn2 sits near vdd, which leaves the cascodes transparent
+XPCN2 vcn2 vbp vdd vdd pfet_06v0 w=8u l=4u nf=1
+XDC3 vcn2 vcn2 dc2 vss nfet_06v0 w=2u l=2u nf=1
+XDC2 dc2 dc2 dc1 vss nfet_06v0 w=2u l=2u nf=1
+XDC1 dc1 dc1 vss vss nfet_06v0 w=2u l=2u nf=1
+.ends bias_tree_pd

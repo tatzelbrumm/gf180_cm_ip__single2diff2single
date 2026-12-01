@@ -1,0 +1,22 @@
+* NGSPICE file created from nab_d2s_pad.ext - technology: gf180mcuD
+
+.subckt nab_d2s_pad vss ndl l2 nda a vcn2 l1 b dabn vabn
+X0 l2 vcn2 ndl vss nfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=1u
+X1 ndl vabn l1 vss nfet_06v0 ad=1.92p pd=8.96u as=1.2p ps=4.6u w=4u l=1u
+X2 vss vss vss vss nfet_06v0 ad=0.96p pd=4.96u as=10.8p ps=52.68u w=2u l=1u
+X3 vss vss vss vss nfet_06v0 ad=1.56p pd=7.46u as=0 ps=0 w=3.25u l=1u
+X4 ndl vcn2 l2 vss nfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=1u
+X5 nda vcn2 a vss nfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=1u
+X6 l1 vabn ndl vss nfet_06v0 ad=1.2p pd=4.6u as=1.2p ps=4.6u w=4u l=1u
+X7 vss vss vss vss nfet_06v0 ad=0.96p pd=4.96u as=0 ps=0 w=2u l=1u
+X8 l2 vcn2 ndl vss nfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=1u
+X9 a vcn2 nda vss nfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=1u
+X10 nda vabn b vss nfet_06v0 ad=1.92p pd=8.96u as=1.92p ps=8.96u w=4u l=1u
+X11 ndl vcn2 l2 vss nfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=1u
+X12 ndl vabn l1 vss nfet_06v0 ad=1.2p pd=4.6u as=1.92p ps=8.96u w=4u l=1u
+X13 vss vss vss vss nfet_06v0 ad=1.92p pd=8.96u as=0 ps=0 w=4u l=1u
+X14 a vcn2 nda vss nfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=1u
+X15 nda vcn2 a vss nfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=1u
+X16 vabn vabn dabn vss nfet_06v0 ad=1.56p pd=7.46u as=1.56p ps=7.46u w=3.25u l=1u
+.ends
+

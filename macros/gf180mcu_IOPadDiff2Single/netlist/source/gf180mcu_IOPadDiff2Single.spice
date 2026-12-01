@@ -1,0 +1,50 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* gf180mcu_IOPadDiff2Single: differential-in, single-ended-out class-AB pad (gain 1/2), gf180mcuD, 6 V devices.
+* Port of IHP sg13cmos5l_IOPadDiff2Single (branch claude/c4-replica-bias) into the gutted pad gf180_cm_io__asig_out
+* (layout/klayout/custom_pads/, scripts/pad_gut/README.md): pad - vref = (vinp - vinn) / 2.
+* Pins: DVDD DVSS (ring, 3.0 ... 5.5 V), VDD VSS (core ring; VDD only references the placeholder level shifter),
+*   pad, vinp vinn vref (from the slot), iref (5 uA sourced into the pin), en_3v3 / en_3v3_b (3.3 V logic).
+* Blocks:
+*   Xt   bias_tree_pd: bias lines from iref
+*   Xd   d2s_mpdda_pd: front end, folded cascode, class-AB control, RP2 / RN2, power-down switches
+*   Xpad the gutted pad as a device, gf180_cm_io__asig_out (macros/gf180_cm_io/netlist/schematic/, session
+*        g1-pad-devices): output block comp018green_out_paddrv_24T with the replica legs the layout chose (NMOS leg 1
+*        = ng2, ng3 -> nrep; PMOS leg 2 = pg3 -> prep, diode-connected), the 4 poly resistors pad -> ana and the
+*        diodes on ana. OP = 10 PMOS fingers (600 um, gates pg0 pg1 pg2 pg4 pg5 pg6 pg7 on a), ON = 6 NMOS fingers
+*        (222 um, ng0 ng1 ng4 ng5 ng6 ng7 on b); replicas RP1 = prep (120 um) on dabp, RN1 = nrep (74 um) on dabn.
+*   XCMA, XCMB  Miller capacitors, cap_nmos_06v0_b (NMOS in n-well, accumulation): CMA gate a, n-well on pa;
+*        CMB gate pb, n-well on b; pa / pb each behind a 2 kOhm stage d2s_sp2k from the pad
+*   vfb (Kelvin tap) is the pad's protected node ana (no DC current flows there).
+*   XLS  placeholder for the level shifter of macros/glue: en_hv = ring-level copy of en_3v3 (ideal, behavioural,
+*        threshold 1.2 V above VSS); XIEP / XIEN make its complement en_b on the ring
+*   XPDE1, XPDE2 weak pull-down on en_3v3 (two diode-connected NMOS 0.5 x 50 um in series, about 1 uA from the slot's 3.3 V logic while enabled): the pad is disabled when
+*        en_3v3 is low or floating, whatever en_3v3_b does (slot interface, session g2-slot, 2026-12-01: en_3v3_b is
+*        also near 0 V while the slot is unpowered). The pin en_3v3_b is kept and not connected inside.
+* Parameters: wab_p, wab_n, wrp2, wrn2 (class-AB control), wcm, lcm (Miller capacitors).
+.subckt d2s_sp2k core vdd vss pad
+XR0 pad core vdd ppolyf_u_1k_6p0 r_width=2u r_length=4u
+D1 vss core diode_nd2ps_06v0 area=2e-12 pj=6e-6
+D0 core vdd diode_pd2nw_06v0 area=2e-12 pj=6e-6
+.ends d2s_sp2k
+
+.subckt ls_ideal in out vdd vss dvdd dvss
+BLS out dvss v = v(dvdd,dvss) * 0.5 * (1 + tanh(40 * (v(in,vss) - 1.2)))
+.ends ls_ideal
+
+.subckt gf180mcu_IOPadDiff2Single DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b
++ wab_p=8u wab_n=4u wrp2=6.5u wrn2=3.25u lab=1u lcn=3u lcp=3u wcn=30u wcp=30u wcm=20u lcm=20u
+XLS en_3v3 en_hv VDD VSS DVDD DVSS ls_ideal
+XIEP en_b en_hv DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
+XIEN en_b en_hv DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
+XPDE1 en_3v3 en_3v3 pde DVSS nfet_06v0 w=0.5u l=50u nf=1
+XPDE2 pde en_3v3 DVSS DVSS nfet_06v0 w=0.5u l=50u nf=1
+Xt DVDD DVSS iref vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b bias_tree_pd
+Xd DVDD DVSS DVDD DVSS vinp vinn vref ana a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b d2s_mpdda_pd
++ wab_p={wab_p} wab_n={wab_n} wrp2={wrp2} wrn2={wrn2} lab={lab} lcn={lcn} lcp={lcp} wcn={wcn} wcp={wcp}
+Xpad pad ana b b dabn b b b b a a a dabp a a a a DVDD DVSS VDD VSS gf180_cm_io__asig_out
+XSPA pa DVDD DVSS pad d2s_sp2k
+XSPB pb DVDD DVSS pad d2s_sp2k
+XCMA a pa cap_nmos_06v0_b c_width={wcm} c_length={lcm}
+XCMB pb b cap_nmos_06v0_b c_width={wcm} c_length={lcm}
+.ends gf180mcu_IOPadDiff2Single

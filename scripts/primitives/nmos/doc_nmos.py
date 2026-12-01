@@ -56,21 +56,57 @@ repaired) still run with `--ports`.
 - Layers: COMP, Poly2, Nplus, Pplus, Dualgate, Contact, Metal1, Via1, Metal2, PR_bndry (0/0). No Metal3-5.
 - Origin: lower-left corner of the outline.
 
+## Conventions for the integration (outline, ring, pins)
+
+The integration sessions merge rings and route between primitives. These rules hold for every cell made by
+`scripts/primitives/nmos/mos_array.py`; the numbers are the defaults of `ArraySpec`.
+
+| Item | Convention |
+| --- | --- |
+| Outline | `PR_bndry` (0/0) box = Dualgate box = the cell's extent; origin at its lower-left corner |
+| Substrate ring | P+ COMP 0.84 um wide (two contact rows at 0.47 um pitch), Metal1 on exactly the same box; the COMP's outer edge is 0.40 um inside the outline; Pplus from 0.16 um inside the ring to the outline; net `vss`, labels on 34/10 at the middle of each bar |
+| Opened side | no bar on that side; the bars of the two adjacent sides run to the outline. Abutted to another opened side or to a closed ring, the bars meet or end 0.40 um apart (COMP space >= 0.36 um, DF.3a_MV); Pplus and Dualgate touch and merge |
+| Two closed rings abutted | 0.80 um between the bars; the integration may delete one bar and widen the other |
+| Pins | horizontal Metal2 buses over the whole width, ending 0.14 um inside the outline on the west and east edge (abutted cells do not short), labels on 36/10 0.2 um from each end; `layout/<name>.json`, key `pins`: net, layer, edge, x, y, width (um, cell coordinates) |
+| Inside | Metal1 and Metal2 only; nothing on Metal3 to Metal5; no metal over a channel |
+
+`l1-pmos-arrays` draws its own cells (`scripts/primitives/pmos_slot.py`, origin at the channel centre, p+ ring 1.36 um).
+Common to both: `PR_bndry` = outline, substrate ring on Metal1 with net `vss` labelled on 34/10, pins on Metal2
+labelled on 36/10, a JSON pin table per cell.
+
 ## Sizes and where they come from
 
 | Primitive | Source (branch, file, 2026-12-01) | As drawn |
 | --- | --- | --- |
-| `nmirror_tree_slot`, `nmirror_tree_pad` | `claude/g2-output-pad`, `macros/gf180mcu_IOPadDiff2Single/netlist/source/bias_tree_pd.spice`: NI 6/6, NBP 6/6, NABP 12/6, NBPC 2.4/6 um | legs of 2 x 1.5 / 6 um: NI 2, NBP 2, NABP 4; NBPC 2 fingers of 1.2 um as its own strip at the east end (not in the common centroid; a cascode bias) |
+| `nmirror_tree_slot`, `nmirror_tree_pad` | `claude/g2-output-pad`, `macros/gf180mcu_IOPadDiff2Single/netlist/source/bias_tree_pd.spice`: NI 6/6, NBP 6/6, NABP 12/6, NBPC 2.4/6, BN 6/6 um | legs of 2 x 1.5 / 6 um: NI 2, NBP 2, NABP 4, BN 2; NBPC 2 fingers of 1.2 um as its own strip (not in the common centroid; a cascode bias). Pad form: NI, NBP, NABP on a 3 x 3 grid of legs (`cc_grid`), BN and NBPC in a fourth row |
 | `oa_npair_slot` | `claude/g2-slot`, `macros/oa_core_pd/netlist/source/oa_core_pd.spice` and `docs/migration/g2-slot/DEVICES.md` (matching group "OA NMOS pair"): M11 9 x 5/2, M10 18 x 5/2 um | 27 fingers of 5 / 2 um, `ABAABAABA` x 3 in one row |
 | `oa_triode_slot` | the same, MCS and MCL 2/17.5 um, nf 1 | **nf 2**: 2 fingers of 1 / 17.5 um each, `MCS MCL MCL MCS` in one strip (layout decision, to be back-annotated) |
-| `nsink_d2s_pad` | `claude/g2-output-pad` `docs/migration/g2-output-pad/DEVICES.md`, XSX / XSY 36/6 um nf 6 (group G4) | legs of 2 x 4.5 / 6 um, 4 each (**nf 8** instead of 6), two rows |
+| `nsink_d2s_pad` | `claude/g2-output-pad` `docs/migration/g2-output-pad/DEVICES.md`, XSX / XSY 36/6 um (group G4; nf 8 taken over from this session) | legs of 2 x 4.5 / 6 um, 4 each, on a 3 x 3 grid of legs with a dummy leg in the centre: both centred exactly |
 | `ncasc_d2s_pad` | the same, XCX / XCY 30/3 um nf 2 (group G5) | 4 fingers of 7.5 / 3 um each (**nf 4** instead of 2), `CX CX CY CY CY CY CX CX` |
 
-| `nmirror_rb_slot` | `claude/g2-slot` 0c6abd5, `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice` (provisional there): NI 6/6, NBP 2.4/6, SH1 + SH2 2 x 2.4/6, SY 6/6, SF 2/6 | fingers of 1.2 / 6 um: NI 5, NBP 2, SH 4, SY 5; SF 2 x 1.0 um own strip |
+| `nmirror_rb_slot` | `claude/g2-slot` c3268af (`DEVICES.md` v3), `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`: NI 6/6, NBP 2.4/6, SF 2/6 | fingers of 1.2 / 6 um: NI 5, NBP 2 as `IIPIPII` (both centred); SF 2 x 1.0 um own strip |
 | `nmirror_bd_slot` | the same, BD / BM 6/6 (`vcm_rb` OTA mirror) | legs of 2 x 1.5 / 6 um, 2 each |
-| `nfold_rb_slot` | the same, CY 10/2, F 40/2 nf 4, BNC 1/15 | fingers of 10 / 2 um: F 4, CY 1; BNC own strip |
-| `oa_nsmall_slot` | `macros/oa_core_pd/netlist/source/oa_core_pd.spice`: MC10 10/1, MS2 10/1, MS3 0.5/2, SKS 1/0.7 | one strip each, as in the schematic |
-| `nsw_rb_slot` | `pad_ref_rb.spice`: TGN, TDN, SPD (vcm), SPD (vref), 1/0.7 each | two strips |
+| `nfold_rb_slot` | the same (v3: CY dropped), F 40/2 nf 4, BNC 1/15 | 4 fingers of 10 / 2 um, end dummies on `vdd`; BNC own strip |
+| `oa_nsmall_slot` | `macros/oa_core_pd/netlist/source/oa_core_pd.spice` (v3): MC10 10/1, MS2 10/1, MS3 0.5/2, SKS 1/1 | one strip each, as in the schematic |
+| `nsw_rb_slot` | `pad_ref_rb.spice` (v3): TGN, TDN, SPD (vcm), SPD (vref), 1/1 each | two strips |
+
+| `nsink_s2d_pad`, `nsink_s2d_narrow` | `claude/g2-input-pad` `docs/migration/g2-input-pad/DEVICES.md` (group S): SX 30/6 nf 5, SY 30/6 nf 5, SXC 18/6 nf 3, SYC 18/6 nf 3, BN 6/6 | 17 fingers of 6 / 6 um placed by `cc_grid` (search for centred centroids, SX / SY weighted 10): 3 x 6 grid (zone D0), or 6 x 3 (narrow form) |
+| `ncasc_s2d_pad` | the same (group CN): CX, CY, CXC, CYC 10/2 nf 1 | one finger each, CXC CX CY CYC |
+| `nmirror_tree_s2d_pad` | the same (`s2d_bias_tree`): NI 6/6, NBP 6/6, NBPC 2.4/6 | legs of 2 x 1.5 / 6 um, one per row, A B B A in four rows; NBPC 2 x 1.2 um in a fifth row |
+| `nsw_s2d_pad` | the same: TGN 2/1, TDN 1/1, TPN / TNN 1/1, BNC 1/15 | strips |
+
+| `nab_d2s_pad` | `claude/g2-output-pad` DEVICES.md (5336c22), groups G10 (NCL, NCA 8/1) and G9 (FNL 12/1 nf 3, ABN 4/1, RN2 3.25/1) | G10: 4 fingers of 2 um each, `LLAAAALL`; G9: one strip each |
+| `nmisc_d2s_pad` | the same: TGN 2/0.7, TDN, SABN, IEN 1/0.7, BNC 1/12, DC1-3 2/2, PDE1/2 0.5/50 | strips; PDE1 and PDE2 in rows of their own |
+| `bg_npair_slot` | `claude/g2-slot` (fde9cd5) `macros/bg_core_pd/netlist/source/bg_core_pd.spice`: NA, NB 10/10 nf 2 | 2 fingers of 5 / 10 um each, `ABBA` |
+| `bg_nsmall_slot` | the same: MS2 10/1, SKS 1/1, MS3 0.5/2 | strips |
+
+The tree primitives also hold BN (the `vbn` diode, 6 / 6 um, own gate `vbn`; group G13 of `g2-output-pad`): in the
+slot form in the common-centroid row, in the pad form in the third row.
+
+**End dummies** sit on a quiet net: the outer finger of a row is turned so that its `vss` (or `vdd`) terminal faces
+outward, and the dummy has D = S on that net and its gate on the row's gate (as in IHP). Where a device has neither
+(the fold cascodes), the end dummies are strips of their own, off (D = S = G = `vss`). Exceptions, on bias nodes
+where extra capacitance does no harm: `oa_npair_slot` (dummies on `vres`), `oa_triode_slot` (on `vbr`).
 
 Finger counts that differ from the schematics are layout decisions (common rules: "Layout decides"); the total
 W and L are those of the schematics.

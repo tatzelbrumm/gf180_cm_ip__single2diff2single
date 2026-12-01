@@ -29,10 +29,17 @@ OUT = os.path.join(ROOT, "macros", "l1_pmos_primitives")
 
 # name: (generator, kwargs, negative-test label pair)
 PRIMITIVES = {
-    "pmos_unit_array6": (pmos_arrays.unit_array, dict(n_units=6, l_tail=4.0, cell_name="pmos_unit_array6"),
-                         ("u0_gp", "u0_gn")),
-    "pmos_unit_array4": (pmos_arrays.unit_array, dict(n_units=4, l_tail=6.0, cell_name="pmos_unit_array4"),
-                         ("u1_x", "u1_y")),
+    # unit arrays with the resistor channel inside; tails L 4 in both pads (coordinator, 2026-12-01 17:12); no outer
+    # substrate ring (the pad's guard structures and the integration's shared rings take its place)
+    "pmos_unit_array6": (pmos_arrays.unit_array, dict(n_units=6, l_tail=4.0, sub_ring=False,
+                                                      cell_name="pmos_unit_array6"), ("u0_gp", "u0_gn")),
+    "pmos_unit_array4": (pmos_arrays.unit_array, dict(n_units=4, l_tail=4.0, sub_ring=False,
+                                                      cell_name="pmos_unit_array4"), ("u1_x", "u1_y")),
+    # compact unit arrays: no channel, tails of both halves in one 8-finger stack, all pins on the outer edges,
+    # a unit's a and b in the same half (one-sided resistor arrays above and below)
+    "pmos_unit_stack6": (pmos_arrays.unit_stack, dict(n_units=6, cell_name="pmos_unit_stack6"), ("u0_gp", "u0_gn")),
+    "pmos_unit_stack4": (pmos_arrays.unit_stack, dict(n_units=4, cell_name="pmos_unit_stack4"), ("u0_gp", "u0_gn")),
+    "pmos_unit_stack2": (pmos_arrays.unit_stack, dict(n_units=2, cell_name="pmos_unit_stack2"), ("u1_x", "u1_y")),
     # slot, under papst_text: Oguey-Aebischer PMOS mirror P0 / P2 / P8 and the three distribution legs PO0..PO2
     "pmos_oa_mirror": (pmos_slot.oa_mirror, dict(rows=3, cell_name="pmos_oa_mirror"), ("c2", "c8")),
     # slot: the cascodes of that mirror, gate vpc (P0C diode), one row
@@ -59,19 +66,91 @@ PRIMITIVES = {
                             dict(l=4.0, nf=4, cell_name="pmos_s2d_bias_tails"), ("vbn", "vbnc")),
     "pmos_d2s_bias_tails": (functools.partial(pmos_slot.tail_row, [("BP", 5.0, "vbp"), ("PBN", 5.0, "vbn"),
                                                                    ("PBNC", 2.0, "vbnc")]),
-                            dict(l=6.0, nf=4, cell_name="pmos_d2s_bias_tails"), ("vbn", "vbnc")),
+                            dict(l=4.0, nf=4, cell_name="pmos_d2s_bias_tails"), ("vbn", "vbnc")),
     # slot, replica bias (g2-slot pad_ref_rb.spice, provisional): BP, PBNC (W 8) and the replica tails TR, BT (W 20)
     "pmos_rb_tails": (functools.partial(pmos_slot.tail_row, [("BP", 2.0, "vbp"), ("TR", 5.0, "ts"), ("BT", 5.0, "bt"),
                                                              ("PBNC", 2.0, "vbnc")]),
                       dict(l=4.0, nf=4, cell_name="pmos_rb_tails"), ("ts", "vbnc")),
+    # slot, replica bias: followers MR, BA, BB and averaging diodes SU, SL1, SL2, each in its own n-well
+    "pmos_rb_tubs": (functools.partial(pmos_slot.tub_row, pmos_slot.RB_TUBS), dict(cell_name="pmos_rb_tubs"),
+                     ("BA_g", "SU_d")),
+    # slot, bandgap (g2-slot bg_core_pd.spice, bias_dist_pd.spice): core mirror PA, PB and the distribution's BG legs
+    # PB0..PB2, all W 24 L 4 (4 fingers of 6 um), gate vpg_bg; 2 x 5 slots, PA / PB innermost
+    "pmos_bg_mirror": (functools.partial(pmos_slot.mirror_array, [("PA", "ca", 4), ("PB", "cb", 4), ("PB0", "cb0", 4),
+                                                                  ("PB1", "cb1", 4), ("PB2", "cb2", 4)]),
+                       dict(rows=2, w=6.0, l=4.0, gate="vpg_bg", cell_name="pmos_bg_mirror"), ("ca", "vpg_bg")),
+    # slot, bandgap: cascodes PAC, PBC (PBC closes the diode: drain vpg_bg) and the legs' PBC0..2, W 12 L 1, 2 x 6 um
+    "pmos_bg_cascodes": (functools.partial(pmos_slot.device_row, [
+        ("PBC0", 6.0, 2, "cb0", "d0"), ("PAC", 6.0, 2, "ca", "g"), ("PBC", 6.0, 2, "cb", "vpg_bg"),
+        ("PBC1", 6.0, 2, "cb1", "d1"), ("PBC2", 6.0, 2, "cb2", "d2")]),
+        dict(gate="vpc_bg", l=1.0, cell_name="pmos_bg_cascodes"), ("g", "vpc_bg")),
+    # input pad power-down (g2-input-pad s2d_pd): TPP, TNP tie the outputs to vcm while disabled, W 1 L 1
+    "pmos_s2d_pd_switches": (functools.partial(pmos_slot.switch_row, [
+        ("TPP", 1.0, 1.0, "vcm", "voutp", "en_3v3"), ("TNP", 1.0, 1.0, "vcm", "voutn", "en_3v3")]),
+        dict(cell_name="pmos_s2d_pd_switches"), ("voutp", "en_3v3")),
+    # slot distribution: output switches PS0..2 (W 4 L 1, gate en<j>_b), OA core SVPG and BG core SPG (pull vpg to vdd)
+    "pmos_slot_switches": (functools.partial(pmos_slot.switch_row, [
+        ("PS0", 4.0, 1.0, "d0", "iout0", "en0_b"), ("PS1", 4.0, 1.0, "d1", "iout1", "en1_b"),
+        ("PS2", 4.0, 1.0, "d2", "iout2", "en2_b"), ("SVPG", 1.0, 1.0, "vdd", "vpg", "en"),
+        ("SPG", 1.0, 1.0, "vdd", "vpg_bg", "en_bg")]),
+        dict(cell_name="pmos_slot_switches"), ("iout0", "vpg")),
 }
 
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"
 
 
+def finalize(ly, top, info, margin=0.85, pin_in=0.14):
+    """Common outline convention (shared with l1-nmos-arrays): outline = PR_bndry (0/0) and Dualgate over the whole
+    outline, origin at its lower-left corner. Here the outline is the n-well bounding box grown by `margin` (half of
+    NW.2b_MV 1.70 um, so that any two of these cells can abut without a well-spacing violation), and at least the
+    bounding box of all shapes. Pin lines (Metal2, 0.38 wide) within 1.5 um of the top or bottom edge are extended to
+    `pin_in` inside that edge; pins further inside are left where they are."""
+    import klayout.db as kdb
+    dg = ly.layer(55, 0)
+    top.shapes(dg).clear()
+    for ci in top.called_cells():
+        ly.cell(ci).shapes(dg).clear()
+    nw = kdb.Region(top.begin_shapes_rec(ly.layer(21, 0)))
+    wb = nw.bbox().to_dtype(ly.dbu).enlarged(margin, margin)
+    ob = top.dbbox() + wb
+    ob = kdb.DBox(round(ob.left - 0.0, 3), round(ob.bottom, 3), round(ob.right, 3), round(ob.top, 3))
+    m2 = ly.layer(36, 0)
+    for p in info["pins"]:
+        if p["layer"] != "m2":
+            continue
+        x, y = p["x"], p["y"]
+        d = {"n": ob.top - y, "s": y - ob.bottom}
+        side = min(d, key=d.get)
+        if d[side] > 1.5:                 # an inside pin (e.g. on a line across the channel): leave it
+            continue
+        if side == "n":
+            top.shapes(m2).insert(kdb.DBox(x - 0.19, y, x + 0.19, ob.top - pin_in))
+        elif side == "s":
+            top.shapes(m2).insert(kdb.DBox(x - 0.19, ob.bottom + pin_in, x + 0.19, y))
+        elif side == "w":
+            top.shapes(m2).insert(kdb.DBox(ob.left + pin_in, y - 0.19, x, y + 0.19))
+        else:
+            top.shapes(m2).insert(kdb.DBox(x, y - 0.19, ob.right - pin_in, y + 0.19))
+        p["edge"] = side.upper()
+    top.shapes(dg).insert(ob)
+    top.shapes(ly.layer(0, 0)).insert(ob)
+    dx, dy = -ob.left, -ob.bottom
+    top.transform(kdb.DTrans(dx, dy))
+    for p in info["pins"]:
+        p["x"], p["y"] = round(p["x"] + dx, 3), round(p["y"] + dy, 3)
+    for key in ("channel", "detail"):
+        if info.get(key):
+            b = info[key]
+            info[key] = [round(b[0] + dx, 3), round(b[1] + dy, 3), round(b[2] + dx, 3), round(b[3] + dy, 3)]
+    info["bbox"] = [0.0, 0.0, round(ob.width(), 3), round(ob.height(), 3)]
+    info["size"] = [round(ob.width(), 3), round(ob.height(), 3)]
+    info["outline"] = "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+
+
 def build(name):
     gen, kw, neg = PRIMITIVES[name]
     ly, top, info, ports = gen(**kw)
+    finalize(ly, top, info)
     cell = info["cell"]
     lay = os.path.join(OUT, "layout")
     net = os.path.join(OUT, "netlist", "schematic")
@@ -102,9 +181,35 @@ def build(name):
                 neg=neg_ok, neg_pair=neg, neg_log=rel(nlog), line=line)
 
 
+def write_outlines():
+    """macros/l1_pmos_primitives/layout/OUTLINES.md: outline and pins of every cell, from the .json files."""
+    lay = os.path.join(OUT, "layout")
+    out = ["# Outlines and pins of the PMOS primitives (written by scripts/primitives/pmos_build.py)", "",
+           "Origin at the lower-left corner of the outline (PR_bndry 0/0 = Dualgate box). Coordinates in um. Pins are",
+           "Metal2 lines 0.38 um wide ending 0.14 um inside the edge given (N, S, W, E), label on 36/10; `vdd` on a",
+           "Metal1 ring is labelled on 34/10 (edge `-`: inside the cell).", ""]
+    for name in PRIMITIVES:
+        f = os.path.join(lay, name + ".json")
+        if not os.path.exists(f):
+            continue
+        d = json.load(open(f))
+        w, h = d["size"]
+        out += [f"## `{name}`: {w} x {h} um, {round(w * h)} um2", ""]
+        if d.get("channel"):
+            c = d["channel"]
+            out += [f"Free resistor channel: x {c[0]} to {c[2]}, y {c[1]} to {c[3]}.", ""]
+        out += ["| Pin | Layer | Edge | x | y |", "| --- | --- | --- | --- | --- |"]
+        for p in d["pins"]:
+            out.append(f"| `{p['name']}` | {p['layer']} | {p.get('edge', '-')} | {p['x']} | {p['y']} |")
+        out.append("")
+    with open(os.path.join(lay, "OUTLINES.md"), "w") as fo:
+        fo.write("\n".join(out))
+
+
 def main(names):
     names = names or list(PRIMITIVES)
     res = [build(n) for n in names]
+    write_outlines()
     path = os.path.join(OUT, "verification", "RESULTS.md")
     old = {}
     if os.path.exists(path):

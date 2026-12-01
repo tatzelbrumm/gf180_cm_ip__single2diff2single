@@ -5,8 +5,8 @@ from simlib import header, run_deck, joint_corners
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 
 def deck(corner, temp, vdd, tstop=100e-6, extra="", ref="oa", res=None):
-    core = ("XC vdd 0 vpg vpc en en_b oa_core_pd\nXD vdd 0 vpg vpc vdd vdd o0 o1 o2 z z z bias_dist_pd\n" if ref == "oa" else
-            "XC vdd 0 vpg vpc en en_b bg_core_pd\nXD vdd 0 vdd vdd vpg vpc o0 o1 o2 z z z bias_dist_pd\n")
+    core = ("XC vdd 0 vpg vpc en en_b oa_core_pd\nXD vdd 0 vpg vpc vdd vdd o0 o1 o2 ov z z z z vdd bias_dist_pd\n" if ref == "oa" else
+            "XC vdd 0 vpg vpc en en_b bg_core_pd\nXD vdd 0 vdd vdd vpg vpc o0 o1 o2 ov z z z vdd z bias_dist_pd\n")
     return header(corner, res=res, temp=temp) + f""".include {ROOT}/macros/oa_core_pd/netlist/source/oa_core_pd.spice
 .include {ROOT}/macros/bg_core_pd/netlist/source/bg_core_pd.spice
 .include {ROOT}/macros/bias_dist_pd/netlist/source/bias_dist_pd.spice
@@ -14,7 +14,8 @@ Vdd vdd 0 PWL(0 0 5u {vdd})
 Ven en 0 PWL(0 0 5u {vdd})
 Venb en_b 0 0
 Vz z 0 0
-{core}""" + "".join(f"Vam{j} o{j} n{j} 0\nXL{j} n{j} n{j} 0 0 nfet_06v0 W=10u L=4u nf=1\n" for j in range(3)) + extra + f"""
+{core}XLV ov ov 0 0 nfet_06v0 W=10u L=4u nf=1
+""" + "".join(f"Vam{j} o{j} n{j} 0\nXL{j} n{j} n{j} 0 0 nfet_06v0 W=10u L=4u nf=1\n" for j in range(3)) + extra + f"""
 .control
 tran 0.2u {tstop}
 """ + "".join(f"meas tran i{j} avg i(vam{j}) from={tstop*0.8} to={tstop}\necho MEAS i{j} $&i{j}\n" for j in range(3)) + f"""meas tran idd avg i(vdd) from={tstop*0.8} to={tstop}

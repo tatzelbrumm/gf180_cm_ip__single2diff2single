@@ -1,0 +1,17 @@
+[INFO] Running DRC of </home/user/gf180_cm_ip__single2diff2single/macros/passives/layout/gds/rvcm.gds>.
+[INFO] Results are put into </home/user/gf180_cm_ip__single2diff2single/macros/passives/verification/rvcm/flow/magic>.
+[INFO] Launching Magic DRC...
+---
+[INFO] Magic DRC is clean!
+---
+CONGRATULATIONS! No DRC errors in <rvcm> found!
+      .-"""""-.
+    .'  _   _  '.
+   /   (o) (o)   \
+  |       <       |
+  |    \_____/    |
+   \             /
+    '.         .'
+      '-.....-'
+---
+[DONE] Bye!

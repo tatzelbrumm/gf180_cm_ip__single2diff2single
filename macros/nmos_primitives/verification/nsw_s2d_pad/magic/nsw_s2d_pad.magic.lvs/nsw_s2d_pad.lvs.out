@@ -1,0 +1,45 @@
+
+Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0 and nfet_06v0 are equivalent.
+
+Subcircuit summary:
+Circuit 1: nsw_s2d_pad                     |Circuit 2: nsw_s2d_pad                     
+-------------------------------------------|-------------------------------------------
+nfet_06v0 (5)                              |nfet_06v0 (5)                              
+Number of devices: 5                       |Number of devices: 5                       
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: nsw_s2d_pad                     |Circuit 2: nsw_s2d_pad                     
+-------------------------------------------|-------------------------------------------
+vss                                        |vss                                        
+ni                                         |ni                                         
+vbnc                                       |vbnc                                       
+vcm                                        |vcm                                        
+en_3v3_b                                   |en_3v3_b                                   
+iref                                       |iref                                       
+en_3v3                                     |en_3v3                                     
+voutp                                      |voutp                                      
+voutn                                      |voutn                                      
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nsw_s2d_pad and nsw_s2d_pad are equivalent.
+
+Final result: Circuits match uniquely.
+.

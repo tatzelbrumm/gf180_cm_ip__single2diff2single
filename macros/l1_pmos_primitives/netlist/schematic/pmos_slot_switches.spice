@@ -1,0 +1,8 @@
+* pmos_slot_switches: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt pmos_slot_switches en0_b iout0 en1_b iout1 en2_b iout2 en vpg en_bg vpg_bg d0 d1 d2 vdd
+XPS0 iout0 en0_b d0 vdd pfet_06v0 W=4u L=1u nf=1
+XPS1 iout1 en1_b d1 vdd pfet_06v0 W=4u L=1u nf=1
+XPS2 iout2 en2_b d2 vdd pfet_06v0 W=4u L=1u nf=1
+XSVPG vpg en vdd vdd pfet_06v0 W=1u L=1u nf=1
+XSPG vpg_bg en_bg vdd vdd pfet_06v0 W=1u L=1u nf=1
+.ends
