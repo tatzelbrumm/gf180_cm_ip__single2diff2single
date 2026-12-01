@@ -18,3 +18,6 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   drawn by `l2-slot`, tied to the ground of the circuits below (my assumption; `l2-slot` states which ground)
   (`70f1a1b`); messaged the primitive sessions.
 - Coordinator records created on `migration` (`b2d1429`): `docs/migration/coordinator/{STATUS,ACCEPTANCE,LIMIT_CHANGES}.md`.
+- Owner: every circuit that can go under `papst_text` (except metal-stack capacitors) uses no Metal4/Metal5, if
+  possible no Metal3. Broadened the rule from references/replica bias to every slot circuit that fits, control
+  included (`18a380e`); messaged `g2-slot`, `l1-logic-macros` and the three primitive sessions.
