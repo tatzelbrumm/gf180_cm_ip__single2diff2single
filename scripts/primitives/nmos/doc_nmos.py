@@ -77,6 +77,14 @@ repaired) still run with `--ports`.
 | `nmirror_tree_s2d_pad` | the same (`s2d_bias_tree`): NI 6/6, NBP 6/6, NBPC 2.4/6 | legs of 2 x 1.5 / 6 um, two rows; NBPC 2 x 1.2 um in a third row |
 | `nsw_s2d_pad` | the same: TGN 2/1, TDN 1/1, TPN / TNN 1/1, BNC 1/15 | strips |
 
+| `nab_d2s_pad` | `claude/g2-output-pad` DEVICES.md (5336c22), groups G10 (NCL, NCA 8/1) and G9 (FNL 12/1 nf 3, ABN 4/1, RN2 3.25/1) | G10: 4 fingers of 2 um each, `LLAAAALL`; G9: one strip each |
+| `nmisc_d2s_pad` | the same: TGN 2/0.7, TDN, SABN, IEN 1/0.7, BNC 1/12, DC1-3 2/2, PDE1/2 0.5/50 | strips; PDE1 and PDE2 in rows of their own |
+| `bg_npair_slot` | `claude/g2-slot` (fde9cd5) `macros/bg_core_pd/netlist/source/bg_core_pd.spice`: NA, NB 10/10 nf 2 | 2 fingers of 5 / 10 um each, `ABBA` |
+| `bg_nsmall_slot` | the same: MS2 10/1, SKS 1/1, MS3 0.5/2 | strips |
+
+The tree primitives also hold BN (the `vbn` diode, 6 / 6 um, own gate `vbn`; group G13 of `g2-output-pad`): in the
+slot form in the common-centroid row, in the pad form in the third row.
+
 **End dummies** sit on a quiet net: the outer finger of a row is turned so that its `vss` (or `vdd`) terminal faces
 outward, and the dummy has D = S on that net and its gate on the row's gate (as in IHP). Where a device has neither
 (the fold cascodes), the end dummies are strips of their own, off (D = S = G = `vss`). Exceptions, on bias nodes

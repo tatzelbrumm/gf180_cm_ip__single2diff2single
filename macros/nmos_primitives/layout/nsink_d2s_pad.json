@@ -427,7 +427,12 @@
   ],
   "dummy_gate": "vbn",
   "end_dummies": 1,
-  "extra": {}
+  "extra": {},
+  "side": {},
+  "gates": {
+   "SX": "vbn",
+   "SY": "vbn"
+  }
  },
  "centroids": {
   "vss vbn vss": {

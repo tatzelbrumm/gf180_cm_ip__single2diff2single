@@ -33,8 +33,8 @@ Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_pri
 
 | Primitive | W x H (um) | PDK KLayout DRC | PDK KLayout LVS | Magic DRC | Magic + netgen | Doc + picture |
 | --- | --- | --- | --- | --- | --- | --- |
-| `nmirror_tree_slot` | 137.74 x 9.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nmirror_tree_pad` | 72.58 x 20.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_tree_slot` | 164.92 x 11.63 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_tree_pad` | 73.36 x 22.43 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `oa_npair_slot` | 93.38 x 12.43 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `oa_triode_slot` | 113.62 x 7.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_d2s_pad` | 72.58 x 18.98 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
@@ -48,6 +48,10 @@ Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_pri
 | `ncasc_s2d_pad` | 23.24 x 22.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_tree_s2d_pad` | 45.40 x 18.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsw_s2d_pad` | 29.18 x 13.93 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nab_d2s_pad` | 25.46 x 23.18 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmisc_d2s_pad` | 60.30 x 26.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `bg_npair_slot` | 71.50 x 14.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `bg_nsmall_slot` | 12.26 x 18.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 
 All of these are verified: they are read from the logs (`DRC RESULT: SUCCESS (0 violations)`,
 `Congratulations! Netlists match.`, `COUNT: 0`, `Circuits match uniquely`), not from exit codes. The LVS deck
@@ -65,14 +69,13 @@ schematic sessions. What the layout contributes:
 
 ## Open problems
 
-- **Width in the pads.** `nmirror_tree_pad` and `nsink_d2s_pad` are 72.6 um wide, slightly above the about
-  70 um of a pad: at L = 6 um the fingers are 6.6 um apart. Opening the west or east ring side for sharing saves
-  1.24 um per side.
+- **Width in the pads.** `nmirror_tree_pad` (73.4 um) and `nsink_d2s_pad` (72.6 um) are slightly above the
+  about 70 um of a pad: at L = 6 um the fingers are 6.6 um apart. Opening the west or east ring side for sharing
+  saves 1.24 um per side. `g2-output-pad` `AREA_OPTIONS.md` considers moving the tree to the slot.
 - **Slot height.** All slot primitives are 7.5 to 19.3 um high, inside the 33 um target. The two longest are
   `nmirror_rb_slot` (139 um) and `nmirror_tree_slot` (138 um).
 - **Not yet drawn:**
-  - the output pad's tree diodes BN, BNC and the DC stack, and its switches (SB, SABN, TGN, TDN);
-  - the bandgap's NMOS pair (`g2-slot` `DEVICES.md` v2);
+  - SB of the output pad: its bulk is `vsso`, so it belongs with the pad's output block, not in a `vss` ring;
   - the input pad's enable inverter IN and keeper KP (`s2d_en`; KP is 1 / 50 um).
 - **Input pad sinks.** In `nsink_s2d_pad` all five devices have odd finger counts, so no symmetric pattern centres
   them. A grid search does (`cc_grid`). The centroid offsets of SX and SY are listed in `PRIMITIVES.md`.
