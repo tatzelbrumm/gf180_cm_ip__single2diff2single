@@ -120,3 +120,53 @@ halves (`<cell>_half`) carry the tubs and tail rows with their own rings.
 Why `check_ports=true`: with `false` (as `sak-lvs.sh` runs it) the comparison is by topology only, and the swapped
 labels above still "match" (tried: `Congratulations! Netlists match.`). Why `combine=true`: the extracted fingers
 are separate devices, the reference has one device per `nf`.
+
+## 2. `pmos_oa_mirror`: Oguey-Aebischer PMOS mirror with the distribution legs (slot, under `papst_text`)
+
+Generator `scripts/primitives/pmos_slot.py` (`mirror_array`, any set of devices sharing one gate and one source
+net; `oa_mirror` = the set below). Sizes from `docs/migration/g2-slot/DEVICES.md` v1 (`claude/g2-slot`), netlists
+`macros/oa_core_pd/netlist/source/oa_core_pd.spice` and `macros/bias_dist_pd/netlist/source/bias_dist_pd.spice`:
+unit `pfet_06v0` W 4 um, L 4 um, 1 finger; gate `vpg`, source = bulk = `vdd`.
+
+| Device | Units | Drain net |
+| --- | --- | --- |
+| P0 (diode) | 1 (+ 1 dummy finger, gate `vdd`, in the same slot) | `vpg` |
+| P2 | 2 | `c2` |
+| P8 | 8 | `c8` |
+| PO0, PO1, PO2 (distribution legs) | 20 each | `co0`, `co1`, `co2` |
+
+![pmos_oa_mirror](../../../macros/l1_pmos_primitives/render/img/pmos_oa_mirror.png)
+
+![detail](../../../macros/l1_pmos_primitives/render/img/pmos_oa_mirror_detail.png)
+
+**Outline:** x -2.70 to 123.38, y -1.42 to 27.32 (Dualgate box): **126.08 x 28.74 um** (3624 um2), fits the 33 um
+strip with 4.3 um left for rails. Metal1 / Metal2 only.
+
+**Structure:** 3 rows of 12 finger-pair slots (S G D G S, the drain column shared by the two fingers of one device),
+one dummy finger (gate `vdd`) at each row end. Row 0 and row 2 have their drain-track channel below, row 1 above;
+rows 0 and 1 share the source bus, rows 1 and 2 the track channel (one Metal1 track per drain net, 0.38 wide,
+pitch 0.62). Drains go to their track on Metal2 with a 0.35 um jog in the gate-strap zone (rows on the two sides
+of a shared channel have drain columns at the same x); gates are joined per slot by a poly strap and per row by a
+Metal1 strap on the track side. One n-well (`vdd`) with a closed n+ ring around the whole array.
+
+**Placement (common centroid), row 2 on top, as written by the generator (`layout/pmos_oa_mirror.json`,
+`placement`):**
+
+```
+ PO2  PO2   P8  PO0  PO0  PO2  PO1   P8  PO2  PO2  PO1  PO1
+ PO0  PO0  PO1  PO1  PO0   P0   P2  PO0  PO1  PO1  PO0  PO0
+ PO1  PO1  PO2  PO2   P8  PO1  PO2  PO0  PO0   P8  PO2  PO2
+```
+
+Every slot of a device has its point-symmetric partner (about the array centre) in the same device, so P8 and
+the three legs have their centroid at the centre; P0 and P2 (one slot each) share the central symmetric pair.
+
+**Pins:** Metal2 lines ending on the top edge (y 26.62): `vpg` at x -1.00 (left end; joins the three gate straps and
+the `vpg` tracks, i.e. P0's drain), `c2` 118.88, `c8` 119.58, `co0` 120.28, `co1` 120.98, `co2` 121.68 (right end,
+each joining its tracks of both channels). `vdd`: the n+ ring (Metal1).
+
+**Checks** (`pmos_build.py pmos_oa_mirror`): KLayout DRC 0 violations; KLayout LVS match (9 extracted devices after
+combining: P0, its dummy, P2, P8, PO0..PO2, the end dummies); negative test: labels `c2` and `c8` swapped fails. A
+swap of two identical legs (`co1`, `co2`) would still match, correctly, since PO1 and PO2 are interchangeable.
+
+**Not in it:** the cascodes P0C, P2C, P8C, POC0..2 (next primitive), the BG legs PB / PBC, the series switches PS.
