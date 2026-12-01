@@ -81,3 +81,11 @@ Tell the coordinator session when the report is pushed.
    changes and the generic rails-only filler cells (no slot 16 or project-specific files), in small commits with
    clear messages, so that Tim can `git pull` or cherry-pick it into his harness with minimal pain. A second branch on
    top of `custom_padframe` may then apply it to the owner's custom pad setup. Describe both in the note for Tim.
+4. **Whole filler stripes only (owner, 22:30):** a wide pad substitutes entire filler cells (the frame's own filler
+   stripes); no interpolated widths, no new filler cells of odd width. The parameter is a count of whole stripes,
+   the same on both sides, and the wide pad cell is the pad plus that many rails-only copies of the stripe on each
+   side.
+5. **Pushing to the fork:** the coordinator session can push to `tatzelbrumm/gf180mcu_ocd_chipalooza` (this
+   session's push was refused). Deliver the commits as `git format-patch` files on your branch in this repository,
+   one directory per fork branch, and say which upstream / fork commit each series applies to; the coordinator
+   applies them with `git am` and pushes.
