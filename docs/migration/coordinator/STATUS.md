@@ -86,3 +86,22 @@ pF, 32 at 1 nF) about 750 short; whole front end into the slot (8 nets: a, b, vf
 en_b; a and b are high-impedance dominant-pole nodes) fits. Input pad (DEVICES.md v4 @ `57651a3`): about 3780
 um2 of drawn area; next steps bias tree into the slot (4 pins), then load capacitors; the six-unit array fits
 the moved-block zone only if the block is redrawn narrow or dropped. Owner's decisions requested.
+
+## 2026-12-01 17:58 UTC: integration confirms, neither pad amplifier fits its pad
+
+Measured from the primitives on `migration` (not estimates): output pad 13910 um2 before routing
+(`docs/migration/l2-output-pad/FLOORPLAN.md`, `scripts/l2_output_pad/area_budget.py` on `claude/l2-output-pad`),
+input pad 12805 um2 (`docs/migration/l2-input-pad/fit_check.txt`, `FLOORPLAN.md` on `claude/l2-input-pad`), against
+7960 um2 free in the default gutted pad and 8043 um2 in the moved-block variant. Cutting the bias tree, enable and
+load capacitors out still leaves the input pad at about 9150 um2 and its six-unit array fits no free rectangle.
+
+Working assumptions of the integration sessions (the owner decides; the pad parts are needed in every option and
+are built first):
+- Output pad: split at the fold nodes. In the pad (about 4900 um2): fold cascodes, PMOS mirror, class-AB control,
+  disable switches, Miller capacitors with 2 kOhm stages, enable. In the slot, outside the art box, a block
+  `d2s_frontend` (about 9000 um2): the four units with resistors, fold sinks, bias tree. Core-side nets of the pad:
+  x, y, vfb, vabp, vabn, vbnc, vbpc, vcn2, en_3v3, en_3v3_b (10 instead of 6); a / b (high impedance) stay in the pad.
+- Input pad: the pad keeps the resistor-and-diode block, the clamp gate ties and a new core-side pin `ana`; the
+  whole amplifier becomes a block `s2d_core` (about 10000 to 11000 um2) in the slot outside the art box.
+Fallback if the owner rejects moving circuits out of the pads: at 3 December 12:00 UTC a pad that has no clean
+layout ships gutted with its gates tied off (`COORDINATOR_TASK.md` section 4).
