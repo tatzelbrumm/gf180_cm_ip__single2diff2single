@@ -1,0 +1,6 @@
+wrote /var/tmp/acc_nmos/layout/g1_nmos_pair.gds: outline 16.64 x 20.54 um
+drc        PASS  743 rules, violations none
+lvs        PASS  match
+pex        PASS  /var/tmp/acc_nmos/verification/pex/g1_nmos_pair_kpex25d_CC.spice
+magic_drc  PASS  COUNT 0
+magic_lvs  PASS  /var/tmp/acc_nmos/verification/magic/g1_nmos_pair.magic_lvs.out

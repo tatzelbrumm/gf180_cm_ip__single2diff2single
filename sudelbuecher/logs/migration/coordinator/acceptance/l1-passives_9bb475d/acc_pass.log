@@ -1,0 +1,10 @@
+{"cell": "deg_r6", "gds": "macros/passives/layout/gds/deg_r6.gds", "device": "ppolyf_u_1k_6p0", "W_um": 1.0, "L_um": 36.22, "R_unit_ohm": 150003.4, "size_um": [43.4, 45.21], "area_um2": 1962.1}
+deg_r6: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/deg_r6/flow/magic/deg_r6.magic_lvs.out
+{"cell": "deg_r4", "gds": "macros/passives/layout/gds/deg_r4.gds", "device": "ppolyf_u_1k_6p0", "W_um": 1.0, "L_um": 36.22, "R_unit_ohm": 150003.4, "size_um": [32.2, 44.01], "area_um2": 1417.1}
+deg_r4: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/deg_r4/flow/magic/deg_r4.magic_lvs.out
+
+real	0m41.141s
+user	0m30.725s
+sys	0m10.969s
