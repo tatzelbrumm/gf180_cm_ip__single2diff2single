@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 13:46; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 13:50; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -7786,7 +7786,7 @@ cd $N; grep -rn -i 'sonnet\|opus\|fable' sudelbuecher/logs/main/README.md sudelb
 
 </details>
 
-*[Record the owner's decisions in the plan file, add the journal entry, update and check the chat log, push both branches (in the cloud container).]*
+*[Record the owner's decisions in the plan file, add the journal entry, update and check the chat log, push both branches (in the cloud container; 7 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -7855,6 +7855,58 @@ cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 28 (
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7
+```
+
+</details>
+
+Your decisions D1 to D7 are recorded as section 7 of `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` on the branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single`; journal and chat log are current. No design session has been started.
+
+## My opinion on D8
+
+**Fable 5.2 at high effort is overkill for coordinating, and worth it for four of the roughly fifteen working sessions.** Use Opus 5.5 for most of the rest.
+
+What this rests on:
+
+- **I have no measurement of Fable against Opus speed on this kind of work.** What I have is Anthropic's price list of 2026-11-03 (per million tokens in / out: Fable 5.2 $8 / $40, Opus 5.5 $4 / $20, Sonnet 5.5 $2 / $10) and its guidance that Fable's turns on hard tasks can run many minutes. If your sessions run on a subscription, read the prices as relative weight only.
+- **The model is not the bottleneck for elapsed time.** I expect simulation runs, DRC, LVS, extraction and your review points to dominate. A faster model shortens that little; running sessions in parallel shortens it a lot. This is my inference, not a measurement.
+- **Thoroughness pays where a mistake is found late.** A wrong topology or sizing decision surfaces after layout and costs a whole stage. A wrong layout step is caught by DRC and LVS within the same session.
+- **Project history:** Opus sessions did the October class-AB port and its simulation suites; a Fable session did the bandgap redesign. The survey reports a harness build session on Sonnet 5.5 at medium effort.
+
+| Role | Sessions | Model, effort | Why |
+| --- | --- | --- | --- |
+| Coordinator | 1, long-lived | Opus 5.5, high | Writes briefs from the plan, reruns acceptance commands, merges. Long context re-read every turn, so the cheaper model matters most here. Opus 5.5 defaults to medium effort, so high must be set explicitly |
+| Concept schematics (input pad, output pad, slot) and the integration before your design review | 4 | Fable 5.2, high | The hardest reasoning and the most expensive mistakes |
+| Device characterisation, test decks, pads as schematic devices | 3 | Opus 5.5, high | Careful but checkable work |
+| Layout, one per block | about 6 | Opus 5.5, high | Many tool iterations with objective checks. Escalate a block to Fable if it fails its checks twice; the IHP layout stage needed a second round |
+| Harness build, documentation | 2 to 3 | Sonnet 5.5, medium | Procedural |
+
+I would not use effort above high anywhere by default. When I create sessions I can set the model for each; I set an effort level only on your instruction, so tell me if you want the table's levels applied.
+
+## Three points in your answers I need to read correctly
+
+1. **The date.** You wrote that the final review is on 4 November 2027 and that time is critical. Eleven months is ample for this plan. Is the date right, or did you mean an earlier one? I plan with the date as written until you say otherwise.
+2. **D1, "may be operated at 3.3 V".** I read this as: the 6 V devices must work over a 3.0 to 5.5 V supply. That is a real constraint, because 6 V devices have little headroom at 3.0 V, which is where the IHP output pad already fell short.
+3. **D7, no extra process features.** I read this as also preferring the plain poly resistor (350 Ω/sq) over the optional 1 kΩ/sq one. The amplifier's unit resistor then takes about three times the squares, in a pad where area is tight. The foundations stage quantifies the cost before the choice is fixed.
+
+To start I need your choice on D8 and the go.
+
+## Turn 25 — 2026-12-01 13:49
+
+**User:**
+
+OOPS. final review is 4 November 2026.!
+
+**Assistant:**
+
+*[Bring the chat log up to date and push it; read the container's clock (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; cd $N && git fetch -q origin sudel_buecher && git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1; date -u +"container clock: %Y-%m-%d %H:%M UTC"; cd $N && git add sudelbuecher && git commit -q -m "sudelbuecher : pad structures chat log brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL" && git push -q origin sudel_buecher 2>&1 | tail -1; git log --oneline -1 | cut -c1-50
 ```
 
 </details>
