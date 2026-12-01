@@ -1,0 +1,13 @@
+* reference netlist of g1_pmos_pair_res_bad_short for KLayout LVS (gf180prim)
+.SUBCKT g1_pmos_pair_res_bad_short G1 G2 D1 D2 S1 S2 B SUB
+M1 D1 G1 S1 B pfet_06v0 W=20u L=1u
+M2 D2 G2 S2 B pfet_06v0 W=20u L=1u
+MD1 B B S1 B pfet_06v0 W=10u L=1u
+MD2 D1 B D2 B pfet_06v0 W=10u L=1u
+MD3 D2 B D1 B pfet_06v0 W=10u L=1u
+MD4 S1 B B B pfet_06v0 W=10u L=1u
+RS1 S1 RS_1 SUB ppolyf_u_1k_6p0 W=1u L=37.5u
+RS2 RS_1 RS_2 SUB ppolyf_u_1k_6p0 W=1u L=37.5u
+RS3 RS_2 RS_3 SUB ppolyf_u_1k_6p0 W=1u L=37.5u
+RS4 RS_3 S2 SUB ppolyf_u_1k_6p0 W=1u L=37.5u
+.ENDS g1_pmos_pair_res_bad_short
