@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import l1_checks  # noqa: E402
 import pmos_arrays  # noqa: E402
+import pmos_slot  # noqa: E402
 import render  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -31,6 +32,8 @@ PRIMITIVES = {
                          ("u0_gp", "u0_gn")),
     "pmos_unit_array4": (pmos_arrays.unit_array, dict(n_units=4, l_tail=6.0, cell_name="pmos_unit_array4"),
                          ("u1_x", "u1_y")),
+    # slot, under papst_text: Oguey-Aebischer PMOS mirror P0 / P2 / P8 and the three distribution legs PO0..PO2
+    "pmos_oa_mirror": (pmos_slot.oa_mirror, dict(rows=3, cell_name="pmos_oa_mirror"), ("c2", "c8")),
 }
 
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"
