@@ -47,7 +47,8 @@ Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_pri
 | `oa_nsmall_slot` | 14.58 x 19.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsw_rb_slot` | 11.16 x 10.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_s2d_pad` | 63.10 x 39.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nsink_s2d_narrow` | 42.58 x 64.28 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsink_s2d_narrow` | 42.58 x 65.18 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsink_s2d_el` | 34.78 x 93.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `ncasc_s2d_pad` | 23.24 x 22.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_tree_s2d_pad` | 32.20 x 26.63 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsw_s2d_pad` | 29.18 x 13.93 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
@@ -74,7 +75,9 @@ schematic sessions. What the layout contributes:
 ## Open problems
 
 - **Pad zones** (`macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md`: D0 70 x 54.75, D1 70 x 35, D2 / D3 17.75 x 47.25 um).
-  Every output-pad primitive is narrower than 70 um. For the input pad, `nsink_s2d_pad` (63.1 x 39.5 um) fits D0.
+  Every output-pad primitive is narrower than 70 um. For the input pad, `nsink_s2d_pad` (63.1 x 39.5 um) fits D0,
+  and `nsink_s2d_el` (34.78 x 93.5 um, nine rows of two fingers) fits the 35 um side strip EL of the wide input
+  pad (request of `l2-input-pad`).
   The narrow form `nsink_s2d_narrow` (42.6 x 64.3 um) is still wider than the 37 um strip of the moved-block
   variant: 17 fingers of 6 / 6 um with end dummies do not fit there at L 6 um. Opening the west and east ring
   sides brings it to 40.1 um.
