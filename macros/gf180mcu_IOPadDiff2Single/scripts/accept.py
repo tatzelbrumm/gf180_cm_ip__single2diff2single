@@ -269,6 +269,32 @@ def g_off(j):
     write('off', pmap(f_off, cases, j))
 
 
+# ---------------------------------------------------------------- supply rejection
+def f_psrr(c):
+    mos, t, vdd = c
+    deck = S.head(mos, 'typical', t) + S.bench(vdd, VREF, 'ideal').replace('VDVDD DVDD 0 %s' % vdd, 'VDVDD DVDD 0 %s ac 1' % vdd) + """
+RL pad vref 1k
+CL pad 0 100p
+.control
+op
+ac dec 20 10 1e7
+wrdata ps.txt db(v(pad))
+.endc
+.end
+"""
+    d, o = S.run(deck, 'psrr')
+    a = np.loadtxt(os.path.join(d, 'ps.txt'))
+    f, g = a[:, 0], a[:, 1]
+    # PSRR = closed-loop signal gain (0.5, -6.02 dB) over supply gain
+    return dict(mos=mos, temp=t, vdd=vdd, psrr_1k=-6.0206 - float(np.interp(3, np.log10(f), g)),
+                psrr_100k=-6.0206 - float(np.interp(5, np.log10(f), g)), psrr_1M=-6.0206 - float(np.interp(6, np.log10(f), g)))
+
+
+def g_psrr(j):
+    cases = [(m, t, v) for m in MOS for t in TEMPS for v in VDDS]
+    write('psrr', pmap(f_psrr, cases, j))
+
+
 # ---------------------------------------------------------------- Monte Carlo
 def f_mc(c):
     seed, vdd = c
