@@ -29897,6 +29897,6 @@ rect 1906 14192 2000 14248
 rect 0 14000 2000 14192
 << properties >>
 string GDS_END 9713370
-string GDS_FILE ../gds/gf180_cm_io__asig_out_w.gds
+string GDS_FILE ../gds/gf180_cm_io__asig_out_w4_4.gds
 string GDS_START 8998486
 << end >>

@@ -66,7 +66,7 @@ DP2 ana DVDD diode_pd2nw_06v0 area='20u * 1u ' pj='2*20u + 2*1u ' m=1
 * noconn vinp vinn vref iref en_3v3 en_3v3_b
 .ends
 
-.subckt gf180_cm_io__asig_in_w DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b
+.subckt gf180_cm_io__asig_in_w4_4 DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b
 XMN0 pad ng0 DVSS DVSS nfet_06v0_dss L=1.15u W=38u  nf=1 ad=156.18p as=30.02p pd=46.22u ps=77.58u  nrd=0 nrs=0 sa=0 sb=0 sd=0  d_sab=3.78u s_sab=0.28u  m=1 par=1
 XMN1 pad ng1 DVSS DVSS nfet_06v0_dss L=1.15u W=38u  nf=1 ad=156.18p as=23.18p pd=46.22u ps=39.22u  nrd=0 nrs=0 sa=0 sb=0 sd=0  d_sab=3.78u s_sab=0.28u  m=1 par=1
 XMN2 pad ng2 DVSS DVSS nfet_06v0_dss L=1.15u W=38u  nf=1 ad=156.18p as=23.18p pd=46.22u ps=39.22u  nrd=0 nrs=0 sa=0 sb=0 sd=0  d_sab=3.78u s_sab=0.28u  m=1 par=1
@@ -98,7 +98,7 @@ DP2 ana DVDD diode_pd2nw_06v0 area='20u * 1u ' pj='2*20u + 2*1u ' m=1
 * noconn outp outn vcm vref iref en_3v3 en_3v3_b
 .ends
 
-.subckt gf180_cm_io__asig_out_w DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b
+.subckt gf180_cm_io__asig_out_w4_4 DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b
 XMN0 pad ng0 DVSS DVSS nfet_06v0_dss L=0.8u W=37u  nf=1 ad=152.07p as=29.23p pd=45.22u ps=75.58u  nrd=0 nrs=0 sa=0 sb=0 sd=0  d_sab=3.78u s_sab=0.28u  m=1 par=1
 XMN1 pad ng1 DVSS DVSS nfet_06v0_dss L=0.8u W=37u  nf=1 ad=152.07p as=22.57p pd=45.22u ps=38.22u  nrd=0 nrs=0 sa=0 sb=0 sd=0  d_sab=3.78u s_sab=0.28u  m=1 par=1
 XMNREP1_0 nrep nrep DVSS DVSS nfet_06v0_dss L=0.8u W=37u  nf=1 ad=152.07p as=22.57p pd=45.22u ps=38.22u  nrd=0 nrs=0 sa=0 sb=0 sd=0  d_sab=3.78u s_sab=0.28u  m=1 par=1

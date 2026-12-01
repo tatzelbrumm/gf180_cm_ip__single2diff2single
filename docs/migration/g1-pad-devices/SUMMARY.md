@@ -51,13 +51,15 @@ layouts; Magic/netgen LVS match with and without `extract unique notopports` (pl
 the old layout gives DVDD x4, DVSS x3, VDD x2); KLayout DRC `PL.8` + `DCF.1a` only; contact check identical. My LVS
 script's `notopports` is therefore no longer needed for these pads (kept as the default, `NOTOPPORTS=0` for plain).
 
-## Added: wide pads (COMMON_RULES "Wide pads")
+## Added: wide pads (COMMON_RULES "Wide pads", symmetric)
 
-`make_pad_layouts.py --wide <n10>[,<n5>]`: the pads grow at pad-local x > 75 by rails-only PDK filler copies; first pair
-`--wide 5` (+50 um, 125 x 350 um), `macros/gf180_cm_io/layout/<pad>_w.gds.gz`, harness views included. New device
-rectangle 45.75 x 282 um (12902 um2) in the extension, pad part unchanged. [V]: rails XOR 0 against the PDK fillers;
-one net per supply; LVS match (both extraction modes); DRC only coverage rules (`PL.8`, `DCF.1a`, `DCF.1b`, `M1.4`,
-`M2.4`); contact check identical narrow/wide; harness round trip identical. `docs/ROOM_AND_LAYERS.md` section 8.
+`make_pad_layouts.py --wide n`: n whole rails-only fill10 stripes on each side, the 75 um pad unchanged and centred;
+n = 4: `macros/gf180_cm_io/layout/<pad>_w4_4.gds.gz`, 155 x 350 um, abutment -40 0 115 350 (the construction and names of
+the harness patch's `make_wide_pad.py`). Two device strips of 35.75 x 282 um (10082 um2 each). [V]: rails XOR 0
+against the PDK stripe; one net per supply; LVS match (both extraction modes); DRC only coverage rules; contact check
+identical 75/155 um; harness views with the `_w4_4` cells, round trip identical; the patched harness checks pass. The
+one-sided build of `d1c6569` (crossed with the owner's correction) is removed. Finding for the harness patch:
+`make_wide_pad.py` drops `GDS_FILE` of the pad's top cell, which loses `ESD_MK` (`docs/ROOM_AND_LAYERS.md` section 8).
 
 ## Acceptance checks of the task file
 

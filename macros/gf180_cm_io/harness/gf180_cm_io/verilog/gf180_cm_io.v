@@ -30,7 +30,7 @@ module gf180_cm_io__asig_out (DVDD, DVSS, VDD, VSS, pad, vinp, vinn, vref, iref,
     input en_3v3_b;
 endmodule
 
-module gf180_cm_io__asig_in_w (DVDD, DVSS, VDD, VSS, pad, outp, outn, vcm, vref, iref, en_3v3, en_3v3_b);
+module gf180_cm_io__asig_in_w4_4 (DVDD, DVSS, VDD, VSS, pad, outp, outn, vcm, vref, iref, en_3v3, en_3v3_b);
     inout DVDD;
     inout DVSS;
     inout VDD;
@@ -45,7 +45,7 @@ module gf180_cm_io__asig_in_w (DVDD, DVSS, VDD, VSS, pad, outp, outn, vcm, vref,
     input en_3v3_b;
 endmodule
 
-module gf180_cm_io__asig_out_w (DVDD, DVSS, VDD, VSS, pad, vinp, vinn, vref, iref, en_3v3, en_3v3_b);
+module gf180_cm_io__asig_out_w4_4 (DVDD, DVSS, VDD, VSS, pad, vinp, vinn, vref, iref, en_3v3, en_3v3_b);
     inout DVDD;
     inout DVSS;
     inout VDD;

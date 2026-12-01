@@ -28,7 +28,7 @@ checkable against them. Session `g1-pad-devices` of the gf180mcuD migration, 202
 | `verification/drc/<cell>.klayout.lyrdb`, `scripts/drc_summary.py` | KLayout DRC, PDK deck `gf180mcu.drc`, variant `gf180mcuD`, deep |
 | `harness/gf180_cm_io/{gds,mag,lef,spice,verilog}`, `harness/README.md` | item 5: views of the two pads in the form of the harness fork's `custom_pads/gf180_cm_io`, with their checks |
 | `layout/variants/cdm_right/`, `scripts/move_cdm.py`, `verification/variants/cdm_right/`, `docs/variants/cdm_right/` | variant (not the default): the resistor-and-diode block moved 19.6 um to the right, PAD strap rerouted; frees one 37.25 x 137 um device rectangle; `docs/ROOM_AND_LAYERS.md` section 6 |
-| `layout/<pad>_w.gds.gz`, `verification/wide/`, `docs/wide/` | wide pads (`make_pad_layouts.py --wide 5`: +50 um of rails-only filler at x 75-125), checks, room map; `docs/ROOM_AND_LAYERS.md` section 8 |
+| `layout/<pad>_w4_4.gds.gz`, `verification/wide/`, `docs/wide/` | wide pads (`make_pad_layouts.py --wide 4`: 4 rails-only fill10 stripes on each side, 155 x 350 um, abutment -40 0 115 350), checks, room map; `docs/ROOM_AND_LAYERS.md` section 8 |
 | `scripts/make_harness_views.py`, `scripts/xor_gds.py` | writes the harness views; flat XOR of two GDS (round-trip check) |
 | `docs/ROOM_AND_LAYERS.md`, `docs/free_zone_*.{md,json,png}` | item 4: free zone per layer, Metal3 rails and tap windows, core-side pin edge, the 17 stubs |
 | `scripts/free_zone.py` | writes the `docs/free_zone_*` files from a pad GDS and its gut report |
