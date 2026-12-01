@@ -597,6 +597,20 @@ subsequent ones". Standing instruction for this work: every subagent's log is ex
   in October; that is a limitation of that tool, not a rule, and does not apply to cloud sessions with git.
   Corrected in `docs/launch/COMMON_RULES.md`: Makefiles may be edited, unchanged copy committed first.
 
+## 36. Does the design run need a cloud-configuration update first? (2026-12-01)
+
+- Christoph asked whether a preparatory update of `tatzelbrumm/claude-cloud-config` is needed, and thought a
+  session for it already exists and sleeps.
+- Checked in this container: `sak-drc.sh`, `sak-lvs.sh`, `sak-pex.sh`, `kpex`, `klayout`, `magic`, `netgen`, `xschem`,
+  `ngspice`, `cace` present; `gdsfill` and `iverilog` missing; Python module `docopt` missing; `USER` unset.
+  `pip install --break-system-packages docopt-ng` installed, and `run_lvs.py --help` of the PDK then prints its
+  usage. (The plain `docopt` package had failed to build on 2026-11-26.)
+- So the run does not depend on the update: two commands per session, now in `docs/launch/COMMON_RULES.md`.
+- Session list read: "gf180mcuD claude-code-config setup.log file review" (idle since 2026-11-23, repository
+  `tatzelbrumm/claude-cloud-config` on branch `multi-pdk`, the same environment as this session, Sonnet 5.5 at
+  medium effort) and "SG13G2 environment derivation" (idle since 2026-11-28, Opus 5.5, another environment, two
+  repositories). Reported both; sent nothing to either.
+
 ## Not checked (summary)
 
 No extraction or LVS of a pad cell. No ESD or clamp simulation. No layout dimensions of `comp018green_esd_cdm`, the

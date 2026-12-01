@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:11; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:17; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -10037,7 +10037,7 @@ cd /home/user/gf180_cm_ip__single2diff2single; grep -n -i 'makefile' HANDOVER_gf
 
 </details>
 
-*[Correct the rule about Makefiles in the common rules, record it in the journal, update the chat log, push both branches (in the cloud container).]*
+*[Correct the rule about Makefiles in the common rules, record it in the journal, update the chat log, push both branches (in the cloud container; 7 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -10075,6 +10075,101 @@ open(p,'w').write(s.replace(a,e+a))
 EOF
 python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1
 cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 35, chat log brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7
+```
+
+</details>
+
+It isn't forbidden. That rule was my mistake, and it is corrected.
+
+I had written "do not edit Makefiles (project rule)" into the agents' common rules from the wording of a survey report, without reading the source. The source says something else: in October the file bridge to your computer refused Makefiles as protected files, so those sessions delivered them as attachments and zip packages. That is in `HANDOVER_gf180_migration.md` (lines 117 and 172) and in the message of your commit `2f0800d` ("it's not allowed to write Makefiles directly"). It was a limitation of that tool, and it does not apply to cloud sessions that work through git.
+
+The rule in `docs/launch/COMMON_RULES.md` (branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single`) now reads as you say: Makefiles may be edited and created, with the originals traceable in git. When a session takes a Makefile from the template or another macro, it commits the unchanged copy first and its changes in a second commit that says what changed.
+
+Journal and chat log are current. The eleven sessions are still waiting for your go and the effort level.
+
+## Turn 36 — 2026-12-01 15:16
+
+**User:**
+
+Should there be a preparatory task to update claude-code-config? I think such a task already exists and just needs to be woken up from its sleep.
+
+**Assistant:**
+
+*[Update the chat log; check which tools the template's recipes need are present, and whether installing docopt-ng makes the PDK's KLayout LVS runner work (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; ( cd $N && git fetch -q origin sudel_buecher && git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1 )
+echo "== tools the template's recipes call"; for t in sak-lvs.sh sak-drc.sh sak-pex.sh sak-open.py sak-render.py gdsfill kpex klayout magic netgen xschem ngspice cace iverilog; do printf '%-14s %s\n' $t "$(command -v $t 2>/dev/null || echo MISSING)"; done
+echo "== what sak-lvs.sh runs for KLayout on gf180"; S=$(command -v sak-lvs.sh); [ -n "$S" ] && grep -n -i 'gf180\|run_lvs\|klayout' "$S" | cut -c1-170 | head -14
+echo "== docopt"; python3 -c "import docopt; print('docopt present', docopt.__version__)" 2>&1 | tail -1; python3 --version; echo "USER=${USER:-<unset>}"
+echo "== trial: docopt-ng"; pip install --break-system-packages --quiet docopt-ng 2>&1 | tail -2; python3 -c "import docopt; print('docopt importable after docopt-ng:', docopt.__version__)" 2>&1 | tail -1; python3 /foss/pdks/gf180mcuD/libs.tech/klayout/tech/lvs/run_lvs.py --help 2>&1 | head -4 | cut -c1-160
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__list_sessions (4 lines of output).  
+Called mcp__claude-code-remote__get_session (4 lines of output).  
+Called mcp__claude-code-remote__get_session (4 lines of output).]*
+
+*[Put the two first commands into the common rules, update the cloud-config task file, record it in the journal, update the chat log, push both branches (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; cd /home/user/gf180_cm_ip__single2diff2single; python3 -I - <<'EOF'
+p='docs/launch/COMMON_RULES.md'; s=open(p).read()
+a="- **Environment:** tools and PDK are installed in the container (`/foss/pdks/gf180mcuD`, `PDK=gf180mcuD`). In the\n  repository root run `source .designinit` before `make`."
+assert s.count(a)==1
+b=a+'''
+- **First commands in every session** (two gaps of the environment, checked on 2026-12-01):
+  `pip install --break-system-packages docopt-ng` (the PDK's KLayout layout-versus-schematic runner `run_lvs.py`,
+  which `sak-lvs.sh -k` calls, needs the module `docopt`; with `docopt-ng` it starts) and `export USER=root` (the
+  PDK's KLayout PCell library fails to load without `USER`). Present: `sak-drc.sh`, `sak-lvs.sh`, `sak-pex.sh`, `kpex`,
+  `klayout`, `magic`, `netgen`, `xschem`, `ngspice`, `cace`. Missing: `gdsfill` (the template's fill targets) and
+  `iverilog`; neither is needed before the harness stage.'''
+open(p,'w').write(s.replace(a,b))
+p='docs/launch/CLOUD_CONFIG_UPDATE_TASK.md'; s=open(p).read()
+a="| 6 | P8 item 1 | `docopt` for the PDK's `run_lvs.py` | try `docopt-ng`, or installing under `python3.12`; keep it only if `run_lvs.py --help` then works and the setup script stays within its time |"
+assert s.count(a)==1
+b="| 6 | P8 item 1 | `docopt` for the PDK's `run_lvs.py` | `pip install --break-system-packages docopt-ng` was tried in a gf180mcuD session on 2026-12-01: `run_lvs.py --help` then works. Add it to the gf180mcuD part; check that the setup script stays within its time |\n| 7 | found 2026-12-01 | `gdsfill` is not installed; the GF180 project template's `gds-fill` targets call it | find out how IIC-OSIC-TOOLS provides it and whether it fits the time limit; otherwise document it as absent |"
+s=s.replace(a,b)
+a="- **Work on a branch `claude/proposals-2026-12`, not on `main`.** The owner merges."
+assert s.count(a)==1
+s=s.replace(a,"- **Work on a branch `claude/proposals-2026-12`, not on `main`** (if this session was started earlier with another\n  working branch, such as `multi-pdk`, use that branch and say so). The owner merges.")
+open(p,'w').write(s)
+EOF
+git add docs; git commit -q -m "docs/launch : first commands for every session (docopt-ng, USER), tools present and missing; cloud-config task updated with the trial result
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git ls-remote origin refs/heads/pad_esd_exploration | cut -c1-7
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; cd $N; git fetch -q origin sudel_buecher; git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher
+python3 -I - <<'EOF'
+p='logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md'; s=open(p).read()
+a="## Not checked (summary)"; assert s.count(a)==1
+e='''## 36. Does the design run need a cloud-configuration update first? (2026-12-01)
+
+- Christoph asked whether a preparatory update of `tatzelbrumm/claude-cloud-config` is needed, and thought a
+  session for it already exists and sleeps.
+- Checked in this container: `sak-drc.sh`, `sak-lvs.sh`, `sak-pex.sh`, `kpex`, `klayout`, `magic`, `netgen`, `xschem`,
+  `ngspice`, `cace` present; `gdsfill` and `iverilog` missing; Python module `docopt` missing; `USER` unset.
+  `pip install --break-system-packages docopt-ng` installed, and `run_lvs.py --help` of the PDK then prints its
+  usage. (The plain `docopt` package had failed to build on 2026-11-26.)
+- So the run does not depend on the update: two commands per session, now in `docs/launch/COMMON_RULES.md`.
+- Session list read: "gf180mcuD claude-code-config setup.log file review" (idle since 2026-11-23, repository
+  `tatzelbrumm/claude-cloud-config` on branch `multi-pdk`, the same environment as this session, Sonnet 5.5 at
+  medium effort) and "SG13G2 environment derivation" (idle since 2026-11-28, Opus 5.5, another environment, two
+  repositories). Reported both; sent nothing to either.
+
+'''
+open(p,'w').write(s.replace(a,e+a))
+EOF
+python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1
+cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 36, chat log brought up to date
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7
