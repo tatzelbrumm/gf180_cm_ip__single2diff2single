@@ -77,7 +77,7 @@ Numbers from `verification/sim/results/` (CSV per group, `scripts/accept.py <gro
 | 2 | output range at 3.0 / 3.3 / 5.0 / 5.5 V | state | linear (vref 1.0 V): 0.31 .. 1.69 / 0.05 .. 2.01 / 0.03 .. 2.05 / 0.03 .. 2.09 V; full overdrive into 1 kOhm: 0.03 .. 2.90 / 0.03 .. 3.20 / 0.02 .. 2.36 / 0.02 .. 2.86 V (at 5 V the high end is limited by the input common mode at vref 1.0 V; with vref = DVDD / 2 the linear range is 1.55 .. 3.53 V at 5.0 V) | reported | drive.csv |
 | 3 | all corners and temperatures | | 180 joint runs, 0 errors | done | corners.csv |
 | 3 | mismatch Monte Carlo | gain, offset, I_Q | 60 + 60 runs: gain sigma 0.0003, **offset sigma 8.0 .. 8.2 mV** (IHP about 5), I_Q sigma 15 uA | reported | mc.csv |
-| 4 | tracking comparison | report | gain / BW / PM spread the same with both references; **I_Q 139 .. 302 uA with the tracking reference vs 191 .. 212 uA with 5 uA** | reported (see open problem 3) | track.csv |
+| 4 | tracking comparison | report | gain / BW / PM spread the same with both references; **I_Q 139 .. 302 uA and ring current up to 434 uA at 3.3 V with the tracking reference vs 191 .. 212 uA / <= 310 uA with 5 uA** | reported; fails I_Q and ring limits at extreme joint corners (open problem 3) | track.csv |
 | 5 | g1-test-decks deck | its limits | see "Acceptance deck" below | | results/design/summary.md |
 | - | Miller capacitance over the output swing | state | CMA 0.71 .. 0.86 pF; CMB 0.17 .. 0.85 pF (drops when the pad falls below `b` ~ 0.8 V); PM at 100 pF stays >= 77 deg over the swing (tt) | reported | cmiller.json |
 | - | known weak points | numbers | 3.0 V range: above; 1 nF: PM 34 .. 41 deg; **PSRR at 100 kHz 24.7 .. 25.5 dB** (IHP 31 dB), 61 .. 65.5 dB at 1 kHz | reported | loads.csv, psrr.csv |
@@ -90,6 +90,24 @@ Numbers from `verification/sim/results/` (CSV per group, `scripts/accept.py <gro
 3. **Tracking:** with iref following the unit resistor, I_Q spreads 139 .. 302 uA (outside 150 .. 300 uA in 10 of 90
    joint cases: 139 .. 149 uA at res ss / -40 C, 302 uA at res ff / 125 C), with 5 uA ideal 191 .. 212 uA. The output stage's I_Q scales with iref; gain, BW and PM do not depend on
    it noticeably. The design principle (reference tracks the pad) holds for the loop, not for I_Q.
+   **Ring current too:** with the tracking reference the ring current at 3.3 V is 219 .. 434 uA (limit 400 uA), with
+   5 uA 293 .. 310 uA; the class-AB floor stays >= 53 uA (limit 30 uA) (`track.csv`, columns idd, imin_out).
+   Two ways out, for the owner (recorded open in `docs/migration/coordinator/LIMIT_CHANGES.md`):
+   - **(a) Widen the limits to the tracking spread:** I_Q 135 .. 310 uA and ring current <= 440 uA at 3.3 V
+     (proposal). No circuit or area change; first criteria unchanged (short-circuit current and swing are set by the
+     output fingers, not by I_Q; at I_Q 139 uA the class-AB floor is still 53 uA). Cost: up to 34 uA more ring current
+     at the hot / ff / low-resistance corner.
+   - **(b) Make I_Q follow a ratio of device parameters instead of iref's absolute value:** I_Q = (replica ratio) x
+     (stack current), and the stack currents (NABP / PABN, 10 uA each) are mirrored from iref. Feeding the two stacks
+     from a current set by the 6 V devices themselves (a beta-multiplier or specific-current cell of the
+     Oguey-Aebischer kind inside the pad, no resistor) would make I_Q follow mobility and the device ratios only, as the
+     gain / BW / PM already do. Schematic change: one small core (about 6 to 8 transistors, 300 .. 600 um2 [I], start-up
+     included) replacing NABP / PABN's gate line; no new pin. Effect on the first criteria: none expected at 3.0 V if
+     the core needs <= 2 V of headroom [I]; it adds one more circuit that must start and power down with `en_hv` / `en_b`.
+     Not designed or simulated (coordinator: do not change the circuit for it now). The expected spread of such a
+     core is mobility x U_T^2 (IHP OA core: 145 .. 276 uA I_Q over -40 .. 125 C, i.e. not narrower over temperature
+     than the resistor case) [I]: (b) narrows the corner spread but not the temperature spread, so (a) is the
+     realistic choice.
 4. **PSRR at 100 kHz** about 25 dB (the loop gain at 100 kHz); Miller compensation ties `a` / `b` to the pad, so DVDD
    noise reaches the output stage. A cascode (Ahuja) compensation would help; not attempted.
 5. **1 nF load:** PM 34 .. 41 deg, peaking up to 4.7 dB; larger Miller capacitors trade bandwidth (25 x 25 um: PM 48 deg
@@ -98,7 +116,10 @@ Numbers from `verification/sim/results/` (CSV per group, `scripts/accept.py <gro
    keep it within a few per cent; not applied.
 7. **Level shifter** for `en_hv` is ideal; the glue cell from l1-logic-macros is still to be placed.
 8. **vref upper end at 3.0 V / -40 C** is 1.1 .. 1.15 V; the slot's 1.15 V edge is marginal (INL 10.6 mV).
-9. The draft sheets are connectivity-exact but in label style; a hand-tidied drawing is not done. The October 03v3 CACE
+9. **Layout integration:** the whole amplifier is going into the 155 um wide pad (session l2-output-pad); its
+   back-annotation (with a redrawn level shifter, the circuit of level_shift_5v) is to be taken into the schematic when
+   it arrives. The area numbers of DEVICES.md / AREA_OPTIONS.md refer to the 75 um pad.
+10. The draft sheets are connectivity-exact but in label style; a hand-tidied drawing is not done. The October 03v3 CACE
    templates in `verification/cace/` place the old symbol and are superseded.
 
 ## Rerun everything
