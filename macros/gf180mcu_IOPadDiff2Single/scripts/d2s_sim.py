@@ -57,6 +57,15 @@ def iref_lines(mode, iref=5e-6):
     'ideal': constant 5 uA. 'track': 0.75 V across a ppolyf_u_1k_6p0 resistor of 150 kOhm (same corner and
     temperature as the pad's unit resistors), 5 uA at typical / 25 C."""
     s = "VSLOT vslot 0 3.3\n"
+    if mode == 'oa':
+        # the slot's real reference (g2-slot, on migration): Oguey-Aebischer core + distribution leg iout2 on DVDD
+        mroot = os.path.join(MAC, '..')
+        return (f".include {os.path.join(mroot, 'oa_core_pd', 'netlist', 'source', 'oa_core_pd.spice')}\n"
+                f".include {os.path.join(mroot, 'bias_dist_pd', 'netlist', 'source', 'bias_dist_pd.spice')}\n"
+                "EREFSUP dvddr 0 DVDD 0 1\n"
+                "XOA dvddr 0 vpg_oa vpc_oa dvddr 0 oa_core_pd\n"
+                "XDIST dvddr 0 vpg_oa vpc_oa dvddr dvddr io0 io1 iref ivcm 0 0 0 0 dvddr bias_dist_pd\n"
+                "VIO0 io0 0 1.0\nVIO1 io1 0 1.0\nVIVCM ivcm 0 1.0")
     if mode == 'ideal':
         s += f"BREF vslot iref i = {iref} * tanh(max(v(vslot)-v(iref),0)/0.1)"
         return s
