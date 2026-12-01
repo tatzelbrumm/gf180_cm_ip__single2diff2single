@@ -487,6 +487,15 @@ subsequent ones". Standing instruction for this work: every subagent's log is ex
   survey reports are marked as such and were not rechecked.
 - Nothing of the plan has been started. No design session was created.
 
+## 28. Christoph's decisions on the migration plan (2026-12-01)
+
+- He answered D1 to D7 of `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` and asked for my opinion on D8 (model and effort
+  of the coordinating and working sessions). Recorded with their consequences as section 7 of that file.
+- For the opinion I loaded the skill `claude-api` (its model and price table is dated 2026-11-03) and looked up
+  which models did the earlier work of this project (`sudelbuecher/logs/main/README.md`).
+- Checked: `tatzelbrumm/gf180_cm_slot16` exists (`main` at `0033b25`).
+- Still no design session started: D8 is open, and "the go" has not been given.
+
 ## Not checked (summary)
 
 No extraction or LVS of a pad cell. No ESD or clamp simulation. No layout dimensions of `comp018green_esd_cdm`, the

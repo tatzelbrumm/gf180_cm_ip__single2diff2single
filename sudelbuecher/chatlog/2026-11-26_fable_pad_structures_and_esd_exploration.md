@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 13:19; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 13:46; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -7632,7 +7632,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git pu
 
 </details>
 
-*[Correct wording in the plan and push it; file the subagent logs and reports, journal entry, index and manifest; update and check the chat log; push the notes branch (in the cloud container).]*
+*[Correct wording in the plan and push it; file the subagent logs and reports, journal entry, index and manifest; update and check the chat log; push the notes branch (in the cloud container; 8 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -7707,6 +7707,151 @@ m.write(row('logs/pad_esd_exploration/2026-11-26_fable_chatlog_verify.out','appe
 m.close()
 EOF
 cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : subagent logs and reports 5 to 7 (migration surveys), journal entry 27, chat log brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7
+```
+
+</details>
+
+The assessment and plan is written: file `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` on the branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single` (166 lines). Nothing of the plan has been started and no design session exists.
+
+**Answer: yes, the migration can run mostly autonomously,** with three review points for you and four things no agent can do.
+
+- **The concept carries over.** According to the survey reports, the IHP design uses only 3.3 V transistors, high-ohmic poly resistors, MOS capacitors, antenna diodes, a PNP for the bandgap, and the pad's own clamp transistors as output stage. gf180mcuD has an equivalent for each.
+- **Part of the schematics exists** from October 2026: driver, bias trees, bandgap, enable cells. Missing are the input pad's amplifier, the replica bias, the slot control, the top level and every layout.
+- **The pad constraint is workable but tight.** Each gutted pad frees about 7,500 µm² below the rails; the IHP pad circuits occupy about 6,800 µm² (input) and 4,900 µm² (output).
+- **Linear capacitors help in the slot only.** The MIM capacitor sits between the upper metals, which over the whole pad are the supply rails, so inside the pads the capacitors stay MOS capacitors. This is my inference; the plan has it checked first.
+- **Other improvements the plan uses:** supply headroom, trim bits for the bandgap on the slot's digital inputs, deep n-well isolation in the slot, and the kept resistor-and-diode block as the input protection the IHP pad lacks.
+
+**The plan:** a coordinating session starts about 15 working sessions in stages, each from a brief with acceptance checks that the coordinator reruns before merging.
+
+1. Decisions and specification.
+2. Foundations: device characterisation, the pads as schematic devices, test decks.
+3. Concept schematics: input pad, output pad, slot.
+4. Integration, then your design review.
+5. Layout, one session per block.
+6. Harness build, then your release decision.
+7. Documentation.
+
+My estimate is one to three weeks elapsed, with low confidence.
+
+**What agents cannot do:** confirm process options with the harness owner, verify ESD robustness (the PDK has no ESD models), push to the harness fork unless you grant it, and know the tapeout date, which I found in no file.
+
+**Decisions I need from you before the first stage** (section 6 of the file):
+
+| | Decision | My recommendation |
+| --- | --- | --- |
+| D1 | Pad circuits on the 5 V ring with 6 V devices, or at 3.3 V with 3.3 V devices | 5 V ring: keeps "clamp transistors = output stage", makes the pad 5 V capable, gives headroom. The catch: the October schematics are 3.3 V and get reworked |
+| D2 | Keep the IHP limits and re-derive only the voltage ranges | yes |
+| D3 | Resistor-and-diode block: keep in place, move, or drop | keep in place |
+| D4 | Separate delivery repository with top cell `slot_16`, as for slot 7 | yes |
+| D5 | Who pushes to `tatzelbrumm/gf180mcu_ocd_chipalooza` | you |
+| D6 | Trim bits for the bandgap | yes |
+| D7 | Ask the harness owner: MIM metal pair, top metal, deep n-well in a slot, tapeout date | you ask |
+| D8 | Who coordinates, and model and effort of the sessions | a fresh coordinating session started from the plan file; model and effort are yours to choose |
+
+D1 shapes everything after it; the others can be answered with "as recommended".
+
+Most statements about the IHP design, the slot 7 repository and the October port come from three read-only survey agents and are marked as such in the file; I did not recheck them. Their logs and reports, journal entry 27 and the chat log are on `sudel_buecher` of the same repository; the chat log lacks this reply, which I add at the next turn.
+
+## Turn 24 — 2026-12-01 13:45
+
+**User:**
+
+D1 yes, 5V devices, although in practice this ring may be operated at 3.3V.
+D2 yes in a first shot.
+D3 keep in place unless you have to move them out of the way of your layout agents.
+D4, eventually, yes: https://github.com/tatzelbrumm/gf180_cm_slot16/. But work in gf180_cm_ip__single2diff2single branches for development.
+D5 ask me when you want to push yourself.
+D6 no trim bits for the bandgap, but an optional Oguey-Aebischer reference. Both should match the devices used for input and output pads, and the devices used in input and output pads should match where feasible
+D7 when in doubt, don't use extra process features. Makes the pad design more portable across process options. Final review date is 4 November 2027. You can do it.
+D8 if Fable 5.2 High is overkill, let's set up a less expensive coordinating session. Also, time is critical. If Fable is more thorough but takes longer, then Opus may be the better choice.
+Give me your learned opinion.
+
+**Assistant:**
+
+*[Loaded skill "claude-api".]*
+
+*[Bring the chat log up to date, check that the delivery repository exists, and look up which models did the earlier work in this project (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl
+( cd $N/sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1 )
+git ls-remote https://github.com/tatzelbrumm/gf180_cm_slot16 2>&1 | cut -c1-8,41- | head -5
+cd $N; grep -rn -i 'sonnet\|opus\|fable' sudelbuecher/logs/main/README.md sudelbuecher/chatlog/README.md 2>/dev/null | cut -c1-200 | head -14
+```
+
+</details>
+
+*[Record the owner's decisions in the plan file, add the journal entry, update and check the chat log, push both branches (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; cd /home/user/gf180_cm_ip__single2diff2single && python3 -I - <<'EOF'
+p='docs/MIGRATION_ASSESSMENT_AND_PLAN.md'; s=open(p).read().rstrip('\n')
+s+='''
+
+## 7. Decisions of 2026-12-01
+
+The owner answered section 6 on 2026-12-01 (chat log of the session on `sudel_buecher`). His answers, and what
+follows from each; where a consequence is my reading, it is marked **[I]** and open to correction.
+
+| | Answer | Consequence for the plan |
+| --- | --- | --- |
+| D1 | "yes, 5V devices, although in practice this ring may be operated at 3.3V" | 6 V devices (`*_06v0`) in the pads. The circuits must work with the ring at 3.3 V as well as at 5 V **[I]**: design supply range 3.0 to 5.5 V, voltage ranges stated per supply. The October schematics (3.3 V devices) are reworked |
+| D2 | "yes in a first shot" | IHP limits kept; ranges re-derived in G2 |
+| D3 | "keep in place unless you have to move them out of the way of your layout agents" | resistor-and-diode block stays; moving it is a layout-stage option, with its supply taps redrawn |
+| D4 | "eventually, yes: https://github.com/tatzelbrumm/gf180_cm_slot16/. But work in gf180_cm_ip__single2diff2single branches for development" | development on branches of this repository; delivery to `tatzelbrumm/gf180_cm_slot16` (exists, `main` at `0033b25` **[V]**) at stage G5 |
+| D5 | "ask me when you want to push yourself" | no push to `tatzelbrumm/gf180mcu_ocd_chipalooza` or `tatzelbrumm/gf180_cm_slot16` without asking first |
+| D6 | "no trim bits for the bandgap, but an optional Oguey-Aebischer reference. Both should match the devices used for input and output pads, and the devices used in input and output pads should match where feasible" | G2c: bandgap and Oguey-Aebischer reference both in 6 V devices, selectable; no trim. G2a / G2b share unit cells and device sizes; the references and the replica bias use the same devices. The October Oguey-Aebischer port fails its supply rejection limit **[R5]** and is redone |
+| D7 | "when in doubt, don't use extra process features. Makes the pad design more portable across process options. Final review date is 4 November 2027." | no MIM, no deep n-well. **[I]** this also argues for the plain poly resistor `ppolyf_u` (350 Ohm/sq) over the optional `ppolyf_u_1k`; the unit cell's degeneration resistor then needs about three times the squares, which costs pad area. G1b quantifies it before the choice is fixed |
+| D8 | asked for my opinion on model and effort; see the session's reply of 2026-12-01 | open until the owner decides |
+
+Changes to section 5.2 that follow: stage G1a characterises the 6 V devices at 3.3 V and at 5 V supply; the
+improvement list of section 4 loses MIM, deep n-well and trimming; what remains as improvement over the IHP design
+is the supply headroom at 5 V, the secondary protection of the input, and the simpler level shifting.
+'''
+open(p,'w').write(s+'\n')
+EOF
+git add docs/MIGRATION_ASSESSMENT_AND_PLAN.md; git commit -q -m "docs/MIGRATION_ASSESSMENT_AND_PLAN.md : section 7, the owner's decisions of 2026-12-01 and their consequences
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git ls-remote origin refs/heads/pad_esd_exploration | cut -c1-7
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; S=/var/tmp/transcripts/resume; cd $N; git fetch -q origin sudel_buecher; git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher
+python3 -I - <<'EOF'
+import os,time
+p='logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md'; s=open(p).read()
+a="## Not checked (summary)"; assert s.count(a)==1
+e='''## 28. Christoph's decisions on the migration plan (2026-12-01)
+
+- He answered D1 to D7 of `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` and asked for my opinion on D8 (model and effort
+  of the coordinating and working sessions). Recorded with their consequences as section 7 of that file.
+- For the opinion I loaded the skill `claude-api` (its model and price table is dated 2026-11-03) and looked up
+  which models did the earlier work of this project (`sudelbuecher/logs/main/README.md`).
+- Checked: `tatzelbrumm/gf180_cm_slot16` exists (`main` at `0033b25`).
+- Still no design session started: D8 is open, and "the go" has not been given.
+
+'''
+open(p,'w').write(s.replace(a,e+a))
+EOF
+F=chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md; V=logs/pad_esd_exploration/2026-11-26_fable_chatlog_verify.out
+python3 -I $L/tools/resume_chatlog.py "$T" $F chatlog/export_chatlog.py $S/slice.jsonl > $S/run.out; tail -1 $S/run.out
+{ echo; echo "resumed part (turns 6 onward), run of $(date -u +%Y-%m-%dT%H:%M:%SZ):"; cat $S/run.out; python3 -I /var/tmp/transcripts/verify_chatlog.py $S/slice.jsonl $F; } >> $V; tail -3 $V | cut -c1-120
+python3 -I - <<'EOF'
+import os,time
+def row(f,note):
+    st=os.stat(f); return "sudelbuecher/%s\t%s\t%d\t%s\t-\n"%(f,time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime(st.st_mtime)),st.st_size,note)
+m=open('MANIFEST.tsv','a')
+m.write(row('logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md','work journal, entry 28 added'))
+m.write(row('chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md','turns 6 onward regenerated by logs/pad_esd_exploration/tools/resume_chatlog.py'))
+m.write(row('logs/pad_esd_exploration/2026-11-26_fable_chatlog_verify.out','appended: run of resume_chatlog.py and verify_chatlog.py'))
+m.close()
+EOF
+cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 28 (decisions on the migration plan), chat log brought up to date
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7
