@@ -8,7 +8,7 @@ Session `session_01XU3KH7CEmfZthdVDdKb9nL`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:47; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:54; later turns are not in this file.
 
 ## Turn 1 — 16:04
 
@@ -3953,7 +3953,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for 
 *[Called mcp__claude-code-remote__send_message.  
 Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
-*[Update RUNLOG and chat log, push (in the cloud container).]*
+*[Update RUNLOG and chat log, push (in the cloud container; 5 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -3986,3 +3986,178 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for 
 ```
 
 </details>
+
+The first push lost a race with another session's push, and my retry loop stopped too early because of the pipe. Retrying, this time checking git's own exit status.
+
+*[Retry sudel_buecher push with merge (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && for i in 1 2 3 4 5; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; if git push -q origin sudel_buecher 2>/var/tmp/claude-0/push.err; then echo pushed; break; else tail -1 /var/tmp/claude-0/push.err; sleep $((2**i)); fi; done; git status -sb | head -1
+```
+
+</details>
+
+Pushed. My design-branch pushes used the same loop, so I'm checking that the remote really has my latest commit.
+
+*[Verify design branch remote matches HEAD (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-nmos-arrays && git rev-parse HEAD origin/claude/l1-nmos-arrays && git status -sb | head -1
+```
+
+</details>
+
+The remote has all my commits. Checking for new messages, such as the replica redesign or a reply from `l1-pmos-arrays`.
+
+*[Called ReadNotifications (16 lines of output).]*
+
+That message was sent before my last push; both cells are already under 70 µm in 13cf952. Checking whether `g2-slot` has published `DEVICES.md` v3.
+
+*[Check g2-slot for DEVICES.md v3 (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-slot && git log --oneline -3 FETCH_HEAD && git show FETCH_HEAD:docs/migration/g2-slot/DEVICES.md | sed -n 3,4p
+```
+
+</details>
+
+*[Read v3 replica, bandgap and OA NMOS sizes (in the cloud container; 46 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:macros/pad_ref_rb/netlist/source/pad_ref_rb.spice | grep -E "nfet|^\.subckt" ; git show FETCH_HEAD:macros/bg_core_pd/netlist/source/bg_core_pd.spice | grep -E "nfet|^\.param"; git show FETCH_HEAD:macros/oa_core_pd/netlist/source/oa_core_pd.spice | grep -E "nfet|^\.param"; git show FETCH_HEAD:docs/migration/g2-slot/DEVICES.md | grep -E "^\| (replica|BG NMOS|OA NMOS|vref|tree|OTA)" | head
+```
+
+</details>
+
+*[Redraw replica primitives for g2-slot v3 and check (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/nmos_arrays.py'
+s=open(p).read()
+a=s.index("def nmirror_rb_slot(w=1.2, l=6.0, **k):")
+b=s.index("def nmirror_bd_slot(**k):")
+s=s[:a]+'''def nmirror_rb_slot(w=1.2, l=6.0, **k):
+    """Replica tree row on gate `ni` (`bias_tree_rb`, `vref_s2d_rb`; `g2-slot` DEVICES.md v3, L 6 um): NI
+    (diode `ni`, 6 um) and NBP (`vbp`, 2.4 um) in fingers of 1.2 um (their common unit): NI 5, NBP 2, in
+    the order NI NI NBP NI NBP NI NI, which centres both exactly (two diffusion breaks); SF (`vref`, 2 um) as
+    its own strip of 2 x 1.0 um at the east end. Source `vss`; dummies at both ends on `ni`."""
+    devs = dict(I=dict(s="vss", d="ni", g="ni"), P=dict(s="vss", d="vbp", g="ni"))
+    seq = list("IIPIPII")
+    row = finger_row(seq, devs, dummy_gate="ni")
+    row.append(Segment(["vss", "vref", "vss"], ["ni", "ni"], w=1.0))
+    spec = ArraySpec(name="nmirror_rb_slot", rows=[row], w=w, l=l, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="finger_row", pattern=["".join(seq) + " + SF"],
+                     legend=dict(NI="I", NBP="P", SF="SF strip"), devices=dict(NI=devs["I"], NBP=devs["P"]),
+                     dummy_gate="ni", end_dummies=1)
+    return spec
+
+
+'''+s[b:]
+a=s.index("def nfold_rb_slot(w=10.0, l=2.0, **k):")
+b=s.index("def oa_nsmall_slot(**k):")
+s=s[:a]+'''def nfold_rb_slot(w=10.0, l=2.0, **k):
+    """Fold replica of the `vref` follower (`vref_s2d_rb`, `g2-slot` DEVICES.md v3): F (d `vdd`, g `vbnc`,
+    s `vref`, 40 / 2 um = 4 fingers of 10 um, the pad's fold cascode unit); BNC (the `vbnc` diode, 1 / 15 um)
+    as its own strip at the east end. End dummies on `vdd`."""
+    devs = dict(F=dict(s="vref", d="vdd", g="vbnc"))
+    row = finger_row(list("FFFF"), devs, dummy_gate="vbnc")
+    row.append(Segment(["vss", "vbnc"], ["vbnc"], w=1.0, l=15.0))
+    spec = ArraySpec(name="nfold_rb_slot", rows=[row], w=w, l=l, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="finger_row", pattern=["FFFF + BNC"], legend=dict(F="F", BNC="strip"),
+                     devices=dict(F=devs["F"]), dummy_gate="vbnc", end_dummies=1)
+    return spec
+
+
+'''+s[b:]
+# v3: switches and SKS at L 1 um
+s=s.replace('''            Segment(["vss", "ks"], ["en_b"], w=1.0, l=0.7),
+            Segment(["vss", "vpc"], ["ks"], w=0.5, l=2.0)]
+    spec = ArraySpec(name="oa_nsmall_slot",''','''            Segment(["vss", "ks"], ["en_b"], w=1.0, l=1.0),
+            Segment(["vss", "vpc"], ["ks"], w=0.5, l=2.0)]
+    spec = ArraySpec(name="oa_nsmall_slot",''')
+s=s.replace('''    0.5 / 2 um), SKS (d `ks`, g `en_b`, s `vss`, 1 / 0.7 um). Not matched: one strip each, no dummies."""''','''    0.5 / 2 um), SKS (d `ks`, g `en_b`, s `vss`, 1 / 1 um, v3). Not matched: one strip each, no dummies."""''')
+s=s.replace('''    segs = [Segment(["iref", "ni", "vss", "vcm"], ["en", "en_b", "en_b"], w=1.0, l=0.7),
+            Segment(["vss", "vref"], ["en_b"], w=1.0, l=0.7)]
+    spec = ArraySpec(name="nsw_rb_slot", rows=[segs], w=1.0, l=0.7,''','''    segs = [Segment(["iref", "ni", "vss", "vcm"], ["en", "en_b", "en_b"], w=1.0, l=1.0),
+            Segment(["vss", "vref"], ["en_b"], w=1.0, l=1.0)]
+    spec = ArraySpec(name="nsw_rb_slot", rows=[segs], w=1.0, l=1.0,''')
+s=s.replace('''    """NMOS switches of the replica bias (1 / 0.7 um each):''','''    """NMOS switches of the replica bias (1 / 1 um each, `g2-slot` DEVICES.md v3):''')
+open(p,'w').write(s)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 2400 python3 scripts/primitives/nmos/run_nmos.py nmirror_rb_slot nfold_rb_slot oa_nsmall_slot nsw_rb_slot 2>&1 | tail -5; python3 -c "
+import json; d=json.load(open('macros/nmos_primitives/layout/nmirror_rb_slot.json')); print({k:(v['fingers'],v['dx_um']) for k,v in d['centroids'].items()})"
+```
+
+</details>
+
+All four pass. `nmirror_rb_slot` is now 79.8 × 8.6 µm (was 139.2 long), with NI and NBP within 0.36 µm of each other's centroid. Full rebuild, docs for v3, commit and push.
+
+*[Rebuild all, update docs for v3, commit and push (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/doc_nmos.py'
+s=open(p).read()
+import re
+s=s.replace('''| `nmirror_rb_slot` | `claude/g2-slot` 0c6abd5, `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice` (provisional there): NI 6/6, NBP 2.4/6, SH1 + SH2 2 x 2.4/6, SY 6/6, SF 2/6 | fingers of 1.2 / 6 um: NI 5, NBP 2, SH 4, SY 5; SF 2 x 1.0 um own strip |''','''| `nmirror_rb_slot` | `claude/g2-slot` c3268af (`DEVICES.md` v3), `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`: NI 6/6, NBP 2.4/6, SF 2/6 | fingers of 1.2 / 6 um: NI 5, NBP 2 as `IIPIPII` (both centred); SF 2 x 1.0 um own strip |''')
+s=s.replace('''| `nfold_rb_slot` | the same, CY 10/2, F 40/2 nf 4, BNC 1/15 | fingers of 10 / 2 um: F 4, CY 1; BNC own strip |''','''| `nfold_rb_slot` | the same (v3: CY dropped), F 40/2 nf 4, BNC 1/15 | 4 fingers of 10 / 2 um, end dummies on `vdd`; BNC own strip |''')
+s=s.replace('''| `oa_nsmall_slot` | `macros/oa_core_pd/netlist/source/oa_core_pd.spice`: MC10 10/1, MS2 10/1, MS3 0.5/2, SKS 1/0.7 | one strip each, as in the schematic |
+| `nsw_rb_slot` | `pad_ref_rb.spice`: TGN, TDN, SPD (vcm), SPD (vref), 1/0.7 each | two strips |''','''| `oa_nsmall_slot` | `macros/oa_core_pd/netlist/source/oa_core_pd.spice` (v3): MC10 10/1, MS2 10/1, MS3 0.5/2, SKS 1/1 | one strip each, as in the schematic |
+| `nsw_rb_slot` | `pad_ref_rb.spice` (v3): TGN, TDN, SPD (vcm), SPD (vref), 1/1 each | two strips |''')
+open(p,'w').write(s)
+p='docs/migration/l1-nmos-arrays/SUMMARY.md'
+s=open(p).read()
+i=s.index("- **Replica rows on hold.**"); j=s.index("\n- ", i+5)
+s=s[:i]+"""- **Replica bias at `g2-slot` `DEVICES.md` v3** (c3268af): `nmirror_rb_slot` (NI, NBP, SF) and `nfold_rb_slot`
+  (F, BNC) are redrawn; the switches and SKS are at L 1 um. The OTA mirror `nmirror_bd_slot` is unchanged."""+s[j:]
+i=s.index("- **Replica row offsets.**"); j=s.index("\n- ", i+5)
+s=s[:i]+s[j+1:]
+open(p,'w').write(s)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 3000 python3 scripts/primitives/nmos/run_nmos.py all 2>&1 | grep -c "PASS         PASS         PASS       PASS" && python3 - <<'EOF'
+p='docs/migration/l1-nmos-arrays/SUMMARY.md'
+s=open(p).read()
+a=s.index("| Primitive | W x H (um) |"); b=s.index("All of these are verified")
+rows=["| Primitive | W x H (um) | PDK KLayout DRC | PDK KLayout LVS | Magic DRC | Magic + netgen | Doc + picture |","| --- | --- | --- | --- | --- | --- | --- |"]
+for ln in open('macros/nmos_primitives/verification/summary.txt').read().splitlines()[1:]:
+    f=ln.split()
+    rows.append(f"| `{f[0]}` | {f[1]} x {f[3]} | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |" if f[5:9]==['PASS']*4 else f"| `{f[0]}` | {f[1]} x {f[3]} | {f[5]} | {f[6]} | {f[7]} | {f[8]} | yes |")
+s=s[:a]+"\n".join(rows)+"\n\n"+s[b:]
+open(p,'w').write(s)
+EOF
+python3 scripts/primitives/nmos/doc_nmos.py && git add -A scripts/primitives/nmos macros/nmos_primitives docs/migration/l1-nmos-arrays && git commit -q -m "nmos primitives : replica bias at g2-slot DEVICES.md v3 (c3268af): nmirror_rb_slot NI / NBP / SF (IIPIPII, both centred, 79.8 x 8.6 um), nfold_rb_slot F + BNC, switches and SKS at L 1 um; twenty primitives pass the PDK decks
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && git push -q origin claude/l1-nmos-arrays && git fetch -q origin claude/l1-nmos-arrays && git rev-parse --short HEAD origin/claude/l1-nmos-arrays
+```
+
+</details>
+
+Something in the command chain failed after the docs were written. Checking whether the commit and push happened.
+
+*[Check commit and push state (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -2 && git status --short | head -5; git push -q origin claude/l1-nmos-arrays; echo push=$?; git fetch -q origin claude/l1-nmos-arrays && git rev-parse HEAD && git rev-parse origin/claude/l1-nmos-arrays
+```
+
+</details>
+
+Pushed (dd3dc88); only the final display command had failed. Telling the coordinator, then the run log.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
