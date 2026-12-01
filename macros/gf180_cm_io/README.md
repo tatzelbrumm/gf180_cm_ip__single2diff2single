@@ -17,7 +17,13 @@ checkable against them. Session `g1-pad-devices` of the gf180mcuD migration, 202
 | `scripts/check_sch.py` | round trip `.sch` -> netlist -> compare with the `.spice`, without xschem |
 | `scripts/kl_extract_pad.py` | device extraction of a pad GDS with the KLayout Python module (hand-written recogniser, not the PDK deck) |
 | `scripts/compare_kl_extraction.py` | reference `.spice` against that extraction, device by device |
-| `verification/lvs/*.kl_python.txt` | results of that comparison |
+| `verification/lvs/*.kl_python.txt` | results of that comparison (interim, before Magic/netgen ran; not acceptance) |
+| `layout/gf180_cm_io__asig_in.gds.gz`, `layout/gf180_cm_io__asig_out.gds.gz` | delivered pad layouts: the gutted pads with the stub labels moved to the pad's top cell and the cells left over from gutting removed; the output pad with the replica block (item 3) |
+| `scripts/make_pad_layouts.py` | builds those two files from `layout/klayout/custom_pads/*.gds.gz` (and the PCell `esd_outdrv`) |
+| `scripts/lvs_magic.sh`, `scripts/netgen_setup_pads.tcl` | Magic + netgen LVS of a pad (item 2); differences from `sak-lvs.sh` in the script head |
+| `verification/lvs/<cell>[.sch].magic.lvs/` | netgen reports (`*.lvs.out`), extracted netlists (`*.ext.spc`); `.sch` = against the xschem netlist of the sheet |
+| `netlist/schematic/<cell>_magic.spice` | xschem netlists of the sheets (template recipe `magic-lvs-netlist`) |
+| `verification/drc/<cell>.klayout.lyrdb`, `scripts/drc_summary.py` | KLayout DRC, PDK deck `gf180mcu.drc`, variant `gf180mcuD`, deep |
 | `docs/ROOM_AND_LAYERS.md`, `docs/free_zone_*.{md,json,png}` | item 4: free zone per layer, Metal3 rails and tap windows, core-side pin edge, the 17 stubs |
 | `scripts/free_zone.py` | writes the `docs/free_zone_*` files from a pad GDS and its gut report |
 
@@ -27,7 +33,7 @@ Cells:
 | --- | --- | --- |
 | `gf180_cm_io__asig_in` | `layout/klayout/custom_pads/gf180_cm_io__asig_in.gds.gz` | `comp018green_out_paddrv_16T` |
 | `gf180_cm_io__asig_out_norep` | `layout/klayout/custom_pads/gf180_cm_io__asig_out.gds.gz` (cell `gf180_cm_io__asig_out`, before replica legs) | `comp018green_out_paddrv_24T` |
-| `gf180_cm_io__asig_out` | the output pad with replica legs (item 3; layout in `layout/` of this folder) | `esd_outdrv` 24T, NMOS leg 1 and PMOS leg 2 replicas |
+| `gf180_cm_io__asig_out` | `layout/gf180_cm_io__asig_out.gds.gz` of this folder: the output pad with replica legs (item 3) | `esd_outdrv` 24T, NMOS leg 1 and PMOS leg 2 replicas, static cell `gf180_cm_io__asig_out_outdrv_24T_n1_p2_diode` at the PDK block's placement (3.98, 7.325) in the base cell |
 
 ## Ports
 
@@ -88,7 +94,12 @@ so the replica node sees PAD through that overlap capacitance.
 | sheets against reference netlists | `python3 -I scripts/check_sch.py schematic/xschem/<cell>.sch schematic/xschem/<cell>.sym netlist/schematic/<cell>.spice` | identical for all three; a planted label error is reported |
 | reference netlists against the gutted GDS (KLayout Python) | `python3 -I scripts/compare_kl_extraction.py <gds.gz> <top> netlist/schematic/<cell>.spice` | match, 28 of 28 devices, for `asig_in` and `asig_out_norep` (`verification/lvs/*.kl_python.txt`) |
 | models load, replicas bias | `cd testbenches/spice && ngspice -b tb_op_gutted_pads.spice` | V_GS(nrep) 0.842 V, V_SG(prep) 1.048 V at 100 uA, typical, 27 C |
-| Magic + netgen LVS | see `docs/migration/g1-pad-devices/SUMMARY.md` | |
+| Magic + netgen LVS, layout vs reference netlist | `scripts/lvs_magic.sh layout/<cell>.gds.gz <cell> netlist/schematic/<cell>.spice <cell> verification/lvs/<cell>.magic.lvs` | "Circuits match uniquely", no property errors, for `asig_in`, `asig_out` (replicas) and `asig_out_norep` (plain gutted output pad, layout made by `make_pad_layouts.py` without replica arguments); 20 FET fingers, 4 resistors, 4 diodes each |
+| the same against the xschem netlists of the sheets | `... netlist/schematic/<cell>_magic.spice ... verification/lvs/<cell>.sch.magic.lvs` | match for all three |
+| negative test | replica layout against `asig_out_norep.spice` | mismatch, as it must |
+| xschem netlist vs reference netlist | xschem batch netlisting (template recipe), then device-by-device | identical except that xschem omits `m=1` on the resistors and diodes |
+| KLayout DRC, PDK deck | `klayout -b -r $PDK_ROOT/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc -rd input=<cell>.gds -rd topcell=<cell> -rd report=<cell>.klayout.lyrdb -rd variant=gf180mcuD -rd run_mode=deep` | `PL.8` 1 and `DCF.1a` 1 on both pads, the die coverage rules; the unmodified gutted output pad shows the same two; no other rule |
 
-Not checked with xschem itself: the xschem binary in this container cannot start (no `libtcl8.6`), so the sheets were
-netlisted by `scripts/check_sch.py`, which implements xschem's connectivity rules for these sheets only.
+The first `check_sch.py` and `compare_kl_extraction.py` results were made while Magic, netgen and xschem could not start
+in this container (no `libtcl8.6`; fixed by `scripts/env/repair_setup.sh`). They are kept as cross-checks; the
+acceptance results are the Magic/netgen and xschem rows above.
