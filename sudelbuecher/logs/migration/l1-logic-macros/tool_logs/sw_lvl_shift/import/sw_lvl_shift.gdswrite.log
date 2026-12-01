@@ -1,0 +1,39 @@
+
+Magic 8.3 revision 706 - Compiled on Tue Dec  1 17:07:10 UTC 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=20000]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology gf180mcuD ...
+10 Magic internal units = 1 Lambda
+Input style import: scaleFactor=10, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    obsactive mvobsactive filldiff fillpoly m1hole obsm1 fillm1 obsv1 m2hole obsm2 fillm2 obsv2 m3hole obsm3 fillm3 m4hole obsm4 fillm4 m5hole obsm5 fillm5 glass fillblock lvstext obscomment 
+Scaled tech values by 10 / 1 to match internal grid scaling
+Loading gf180mcuD Device Generator Menu ...
+Using technology "gf180mcuD", version 1.0.588-128-ge7a6777
+Cell sw_lvl_shift read from current working directory
+Cell asw_via1_3cut read from path paramcells
+Cell via_QP3U7V read from path paramcells
+Cell via_Y6ZD6N read from path paramcells
+Cell asw_via1_2cut read from path paramcells
+Cell nfet_05v0_C5JAWQ read from path paramcells
+Cell nfet_05v0_Q93XV3 read from path paramcells
+Cell via_Y6Z86N read from path paramcells
+Cell pfet_05v0_KB9L9L read from path paramcells
+Cell pfet_05v0_GAMEYB read from path paramcells
+   Generating output for cell asw_via1_3cut
+   Generating output for cell via_QP3U7V
+   Generating output for cell via_Y6ZD6N
+   Generating output for cell asw_via1_2cut
+   Generating output for cell nfet_05v0_C5JAWQ
+   Generating output for cell nfet_05v0_Q93XV3
+   Generating output for cell via_Y6Z86N
+   Generating output for cell pfet_05v0_KB9L9L
+   Generating output for cell pfet_05v0_GAMEYB
+   Generating output for cell sw_lvl_shift

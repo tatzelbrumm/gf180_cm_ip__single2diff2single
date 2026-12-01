@@ -1,0 +1,12 @@
+# vdd 5.5 V, vcm 1.6 V, vref 1.6 V; 45 joint corners (5 MOS x 3 resistor x 3 temperatures) per column
+| quantity | iref follows the resistor: min .. max | constant 5 uA: min .. max |
+| --- | --- | --- |
+| iref_uA | 3.884 .. 6.72 | 5 .. 5 |
+| gain | 1.999 .. 2 | 1.999 .. 2 |
+| inl_mV | 0.1111 .. 0.2699 | 0.1061 .. 0.1979 |
+| cmerr_mV | -8.968 .. 8.131 | -8.217 .. 6.906 |
+| idd_uA | 81.18 .. 138.1 | 101.3 .. 106.6 |
+| win_lo | -1 .. -0.71 | -1 .. -0.805 |
+| win_hi | 0.745 .. 0.91 | 0.755 .. 1 |
+| bw_MHz | 1.837 .. 3.175 | 1.881 .. 3.047 |
+| onoise_uV | 419.8 .. 521.4 | 404.8 .. 534.4 |

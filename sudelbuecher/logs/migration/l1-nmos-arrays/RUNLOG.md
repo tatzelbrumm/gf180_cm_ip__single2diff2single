@@ -105,3 +105,62 @@ are separate off strips (D = S = G = `vss`). Left as they are, on bias nodes: `o
 
 **Result:** fifteen primitives, all pass the PDK KLayout DRC, the PDK KLayout LVS, Magic DRC and netgen (design
 branch ef34a7d; `outputs/summary_pdk_decks.txt`). Coordinator told.
+
+## 2026-12-01, about 18:40 to 19:20
+
+**Output pad** (`claude/g2-output-pad` 5336c22): its `DEVICES.md` has taken over this session's finger counts
+(SX / SY nf 8, CX / CY nf 4). Group G13 now includes BN, so BN, the `vbn` diode with its own gate, is in both
+tree primitives. `nmirror` takes a gate per device (`gates`) and devices in an extra row (`side`).
+
+**New primitives:**
+- `nab_d2s_pad`: G10 NCL / NCA common centroid; G9 FNL / ABN / RN2 as strips.
+- `nmisc_d2s_pad`: the 50 um-long PDE1 / PDE2 in rows of their own, which cut the width from 110 to 60 um.
+- `bg_npair_slot`, `bg_nsmall_slot`: the bandgap's NMOS (`claude/g2-slot` fde9cd5).
+
+**Result:** nineteen primitives, all pass the four checks (design branch b0002f3; `outputs/summary_pdk_decks.txt`).
+Not drawn: SB (bulk `vsso`) and the input pad's `s2d_en` IN / KP.
+
+## 2026-12-01, about 19:20 to 19:50
+
+**Coordinator.** The first six primitives were accepted into `migration` (0affd34). No port onto `gf180prim.mos`.
+The pad primitives must be narrower than 70 um and fit zones 35 to 55 um high (`macros/gf180_cm_io/docs/
+ROOM_AND_LAYERS.md`); the input pad's cells as narrow as matching allows, for a 37 um strip. Replica rows are on
+hold for `g2-slot` `DEVICES.md` v3. Agree on outline, pin and ring conventions with `l1-pmos-arrays`.
+
+**Changes:**
+- `nmirror` takes a `grid=(rows, cols)` that places legs with `cc_grid`; `cc_grid` got a y scale.
+- `nmirror_tree_pad`: 3 x 3 grid of legs, BN and NBPC in a fourth row; 60.9 x 24.7 um (was 73.4 wide).
+- `nsink_d2s_pad`: 3 x 3 grid of legs with a dummy leg in the centre, SX and SY exactly centred; 59.4 x 27.8 um
+  (was 72.6 wide).
+- `nmirror_tree_s2d_pad`: A B B A, one leg per row; 32.2 x 26.6 um.
+- Input sinks: `nsink_s2d_pad` 3 x 6 (63.1 x 39.5 um, zone D0) and `nsink_s2d_narrow` 6 x 3 (42.6 x 64.3 um). The
+  narrow form does not fit the 37 um strip at L 6 um with end dummies; reported.
+
+**Result:** twenty primitives, all pass the four checks (13cf952; `outputs/summary_pdk_decks.txt`). Conventions
+written into `PRIMITIVES.md` and proposed to `l1-pmos-arrays`.
+
+## 2026-12-01, about 19:50 to 20:10
+
+**`g2-slot` `DEVICES.md` v3** (c3268af): vcm is now bandgap current x RVCM; SH1/SH2, SY and CY are dropped.
+- `nmirror_rb_slot`: NI 5 and NBP 2 fingers of 1.2 um in the order `IIPIPII`, which centres both exactly with two
+  diffusion breaks; plus the SF strip. 79.8 x 8.6 um.
+- `nfold_rb_slot`: F only, end dummies on `vdd`, plus the BNC strip.
+- Switches and SKS at L 1 um.
+
+All twenty primitives pass the four checks (dd3dc88). On the first push of `sudel_buecher` this evening, my retry
+loop stopped after a rejected push: `git push | tail && break` tests tail's exit code, not push's. Fixed by testing
+push itself; both branches checked against their remotes.
+
+## 2026-12-01, about 20:10 to 20:25
+
+`nen_s2d_pad`: the input pad's `s2d_en`, IN 2/1 um and keeper KP 1/50 um. KP is drawn as two fingers of 1/25 um in
+series (node `kpm`), one per row, to fit the 37 um strip; this is a layout decision, passed on for
+back-annotation. Twenty-one primitives pass the four checks (145751a). Every NMOS of the three device tables now
+has a primitive, except SB (bulk `vsso`).
+
+## 2026-12-01, about 20:30: conventions agreed, session idle
+
+`l1-pmos-arrays` adopted this session's outline and pin conventions (944e980). Their PMOS cells have no substrate
+ring; their n-wells are at least 0.85 um inside the outline, which keeps 1.25 um to this session's p+ ring on
+abutment. Written into `PRIMITIVES.md` (2686c53). The coordinator asked this session to stay available for size
+changes and for the integration sessions, and otherwise to stop to save the shared budget.

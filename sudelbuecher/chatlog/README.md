@@ -85,3 +85,9 @@ One `[file](file)` + one sentence per log. The logs are made with [`export_chatl
 
 [2026-12-01_opus_migration_l1-passives.md](2026-12-01_opus_migration_l1-passives.md)
 : Migration session l1-passives (branch `claude/l1-passives`): container repair after the apt 503, the passive primitive generators `scripts/primitives/passives/` and eleven cells: degeneration resistor arrays `deg_r6` / `deg_r4`, MOS capacitors (pad load and Miller caps, slot bypass caps), resistor pairs, the bandgap PNP array `pnp8` and the provisional bandgap resistors `bg_res`, all through Magic DRC, netgen and KLayout LVS and the PDK DRC deck. Results: `docs/migration/l1-passives/SUMMARY.md` and `PRIMITIVES.md` on that branch, notes `../logs/migration/l1-passives/`.
+
+[2026-12-01_opus_migration_g2-input-pad.md](2026-12-01_opus_migration_g2-input-pad.md)
+: Migration session g2-input-pad (branch `claude/g2-input-pad`): the input pad `gf180mcu_IOPadSingle2Diff` ported to 6 V devices; netlists, DEVICES.md v1..v4, fail-safe enable, xschem sheets, first criteria, IHP limits over joint corners, Monte Carlo, tracking comparison, vcm / vref windows for the slot. Results: `docs/migration/g2-input-pad/SUMMARY.md` on that branch, notes `../logs/migration/g2-input-pad/`.
+
+[2026-12-01_opus_migration_l1-logic-macros.md](2026-12-01_opus_migration_l1-logic-macros.md)
+: Migration session l1-logic-macros (branch `claude/l1-logic-macros`): container repair, the glue library `macros/glue/` from the harness cells (biasgen xgate, level_shift_5v, hv_inv_1; analog_switches sw_lvl_shift, analog_switch_small / _med, analog_pswitch_small, gate_drive_3v3) and Avalon gates with taps, all through Magic DRC, netgen, KLayout DRC and LVS; testbenches over corners; the fail-safe answer; the row placer with two checked demo rows. Results: `docs/migration/l1-logic-macros/SUMMARY.md` and `macros/glue/README.md` on that branch, notes `../logs/migration/l1-logic-macros/`.

@@ -1,0 +1,88 @@
+
+Magic 8.3 revision 706 - Compiled on Tue Dec  1 17:07:10 UTC 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=20000]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology gf180mcuD ...
+10 Magic internal units = 1 Lambda
+Input style import: scaleFactor=10, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    obsactive mvobsactive filldiff fillpoly m1hole obsm1 fillm1 obsv1 m2hole obsm2 fillm2 obsv2 m3hole obsm3 fillm3 m4hole obsm4 fillm4 m5hole obsm5 fillm5 glass fillblock lvstext obscomment 
+Scaled tech values by 10 / 1 to match internal grid scaling
+Loading gf180mcuD Device Generator Menu ...
+Loading "/home/user/gf180_cm_ip__single2diff2single/macros/glue/rows/two_domain_row/verification/drc/glue_two_domain_row.magic.drc/drc_glue_two_domain_row.tcl" from command line.
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 6.0
+Library name: LIB
+Reading "asw_via1_2cut".
+Saving contents of cell asw_via1_2cut
+Reading "asw_via1_3cut".
+Saving contents of cell asw_via1_3cut
+Reading "nfet_05v0_C5JAWQ".
+Saving contents of cell nfet_05v0_C5JAWQ
+Reading "nfet_05v0_Q93XV3".
+Saving contents of cell nfet_05v0_Q93XV3
+Reading "pfet_05v0_GAMEYB".
+Saving contents of cell pfet_05v0_GAMEYB
+Reading "pfet_05v0_KB9L9L".
+Saving contents of cell pfet_05v0_KB9L9L
+Reading "via_QP3U7V".
+Saving contents of cell via_QP3U7V
+Reading "via_Y6Z86N".
+Saving contents of cell via_Y6Z86N
+Reading "via_Y6ZD6N".
+Saving contents of cell via_Y6ZD6N
+Reading "gf180mcu_as_sc_mcu7t3v3__diode_2$1".
+CIF file read warning: CIF style import: units rescaled by factor of 5 / 1
+Saving contents of cell gf180mcu_as_sc_mcu7t3v3__diode_2$1
+Reading "gf180mcu_as_sc_mcu7t3v3__fillcap_4$1".
+Saving contents of cell gf180mcu_as_sc_mcu7t3v3__fillcap_4$1
+Reading "gf180mcu_as_sc_mcu7t3v3__inv_2$1".
+Saving contents of cell gf180mcu_as_sc_mcu7t3v3__inv_2$1
+Reading "gf180mcu_as_sc_mcu7t3v3__tap_2$3".
+Saving contents of cell gf180mcu_as_sc_mcu7t3v3__tap_2$3
+Reading "pfet_05v0_5EY6NQ".
+Saving contents of cell pfet_05v0_5EY6NQ
+Reading "via_NN8LKN".
+Saving contents of cell via_NN8LKN
+Reading "nfet_05v0_BXKAQ9".
+Saving contents of cell nfet_05v0_BXKAQ9
+Reading "asw_via1_10cut".
+Saving contents of cell asw_via1_10cut
+Reading "sw_lvl_shift".
+Saving contents of cell sw_lvl_shift
+Reading "gf180mcu_as_sc_mcu7t3v3__tap_2$2".
+Saving contents of cell gf180mcu_as_sc_mcu7t3v3__tap_2$2
+Reading "gf180mcu_as_sc_mcu7t3v3__inv_4".
+Saving contents of cell gf180mcu_as_sc_mcu7t3v3__inv_4
+Reading "gf180mcu_as_sc_mcu7t3v3__fillcap_4".
+Saving contents of cell gf180mcu_as_sc_mcu7t3v3__fillcap_4
+Reading "gf180mcu_as_sc_mcu7t3v3__diode_2".
+Saving contents of cell gf180mcu_as_sc_mcu7t3v3__diode_2
+Reading "gf180mcu_as_sc_mcu7t3v3__tap_2$1".
+Saving contents of cell gf180mcu_as_sc_mcu7t3v3__tap_2$1
+Reading "gf180mcu_as_sc_mcu7t3v3__nand2_2".
+Saving contents of cell gf180mcu_as_sc_mcu7t3v3__nand2_2
+Reading "gf180mcu_as_sc_mcu7t3v3__tap_2".
+Saving contents of cell gf180mcu_as_sc_mcu7t3v3__tap_2
+Reading "gf180mcu_as_sc_mcu7t3v3__inv_2".
+Saving contents of cell gf180mcu_as_sc_mcu7t3v3__inv_2
+Reading "gate_drive_3v3".
+Saving contents of cell gate_drive_3v3
+Reading "analog_switch_small".
+Saving contents of cell analog_switch_small
+Reading "std_nand2_2".
+Saving contents of cell std_nand2_2
+Reading "std_inv_2".
+Saving contents of cell std_inv_2
+Reading "glue_two_domain_row".
+Saving contents of cell glue_two_domain_row
+DRC style is now "drc(full)"
+Loading DRC CIF style.
+No errors found.

@@ -65,3 +65,19 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   sw_lvl_shift fails netgen pin matching (vdd/vss vs avdd/avss): not cleared for use. Running: acceptance of
   g1-pad-devices c36e949 (harness views, moved-block variant) and g2-slot fde9cd5 (typical sims), before starting
   l2-slot and h-harness. l1-passives asked to regenerate bg_res from g2-slot's bg_core_pd.
+- 17:40: accepted and merged g1-pad-devices c36e949 (harness views, moved-block variant) and g2-slot fde9cd5
+  (device-table milestone; OA distribution reproduced) (173f8d9). Corrected an unverified "slot modes identical"
+  in my own acceptance row before it stood: compared against the committed files, they agree.
+- 17:32: started h-harness (session_01XU3KH93H4vzCmnYLeojCq2). l2-slot waits for g2-slot DEVICES.md v3
+  (replica redesign: vcm = I_BG x R, due within the hour).
+- 17:50: accepted and merged pmos 359ab65, nmos b0002f3, passives 8518768, g2-output-pad b3a6510 (m1.py reproduced),
+  g2-input-pad 3d85f7d (accept.py 3.3 / 3.0 V reproduced; INL at 3.0 V up to 4.94 mV, open) (38f0272).
+- 17:48: started l2-output-pad and l2-input-pad (device tables and primitives on migration), each with a context
+  message: present split first, report the shortfall with numbers for the owner's decision.
+- 17:55 to 18:01: merged h-harness aeab8ef (pad view label fix). Integration sessions report neither pad amplifier
+  fits (13910 / 12805 um2 against about 8000); working assumptions: output pad split at the fold nodes with a slot
+  block d2s_frontend, input pad amplifier as slot block s2d_core; reported to the owner (decision pending). vcm
+  window set per supply (1.03 to 1.15 V at 3.0 V, 1.03 to 1.25 V above). LIMIT_CHANGES: input window +-0.35 V,
+  replica supply current 35 uA, constant vs rising vcm (owner's choice).
+- 18:03: accepted and merged g2-slot ac06585 (v3), nmos dd3dc88, pmos e8f15e0, passives a242703 (e77327e).
+  18:01: started l2-slot with a context message. All fifteen planned sessions are started.
