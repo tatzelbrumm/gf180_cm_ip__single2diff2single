@@ -1,0 +1,28 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+*
+* en_ctrl (slot enable and reference select), IDEAL behavioural model (g1-test-decks). Must pass the deck.
+* Function (g2-slot INTERFACE.md section 2, "The enable rule", and section 4):
+*   en_3v3   = vdd3 when enable is high AND the slot's vdd_3v3 AND vdd_5v0 are up, else 0 (fail-safe)
+*   en_3v3_b = complement while both supplies are up, else 0
+*   sel_bg   = vdd5 when refsel is high and vdd_5v0 is up (bandgap selected), else 0 (Oguey-Aebischer default)
+*   outputs through 1 kOhm, internal delay 10 ns (RC); 10 nA from each supply
+* Pins (assumption of g1-test-decks; g2-slot decides): vdd3 vdd5 vss enable refsel en_3v3 en_3v3_b sel_bg
+.subckt en_ctrl vdd3 vdd5 vss enable refsel en_3v3 en_3v3_b sel_bg
+.param need5=1
+Bp p 0 V = ( v(vdd3, vss) > 2.0 && ( need5 < 0.5 || v(vdd5, vss) > 2.0 ) ) ? 1 : 0
+Bp5 p5 0 V = ( v(vdd5, vss) > 2.0 ) ? 1 : 0
+Be e0 0 V = ( v(enable, vss) > 1.65 ) ? 1 : 0
+Rd e0 e1 10k
+Cd e1 0 1p
+Ben eno vss V = v(p) * v(e1) * v(vdd3, vss)
+Benb enbo vss V = v(p) * (1 - v(e1)) * v(vdd3, vss)
+Bsel selo vss V = v(p5) * (( v(refsel, vss) > 1.65 ) ? 1 : 0) * v(vdd5, vss)
+Ro1 eno en_3v3 1k
+Ro2 enbo en_3v3_b 1k
+Ro3 selo sel_bg 1k
+Bi3 vdd3 vss I = 10n
+Bi5 vdd5 vss I = 10n
+Rgi1 enable vss 1e12
+Rgi2 refsel vss 1e12
+.ends en_ctrl

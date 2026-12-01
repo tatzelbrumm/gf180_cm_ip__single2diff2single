@@ -10,6 +10,7 @@ Layer numbers: PDK file libs.tech/klayout/tech/gf180mcu.lyp. Rule numbers: the P
 COMP = (22, 0)
 NWELL = (21, 0)
 DNWELL = (12, 0)
+LVPWELL = (204, 0)
 DUALGATE = (55, 0)
 POLY2 = (30, 0)
 NPLUS = (32, 0)

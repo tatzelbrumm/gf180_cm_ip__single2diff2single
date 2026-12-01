@@ -1,0 +1,25 @@
+** INCLUDE head_d2s.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
+.option warn=1
+.control
+* ---- vd = vdamp sin(2 pi fin t); harmonics 2..7 of the pad voltage over the last 4 periods
+save v(pad)
+tran CACE[4/(1024*CACE{fin=10000})] CACE[6/CACE{fin=10000}] CACE[2/CACE{fin=10000}]
+linearize v(pad)
+let vv = v(pad)[0,1023]
+let ph = 2*pi*CACE{fin=10000}*(time[0,1023] - time[0])
+let h1 = 2*sqrt(mean(vv*cos(ph))^2 + mean(vv*sin(ph))^2)
+let hs = 1e-30
+let k = 2
+while k <= 7
+  let hk = 2*sqrt(mean(vv*cos(k*ph))^2 + mean(vv*sin(k*ph))^2)
+  let hs = hs + hk^2
+  let k = k + 1
+end
+let THD = 20*log10(sqrt(hs)/h1)
+let Vout_amp = h1
+echo $&THD $&Vout_amp > CACE{filename}_CACE{N}.data
+.endc

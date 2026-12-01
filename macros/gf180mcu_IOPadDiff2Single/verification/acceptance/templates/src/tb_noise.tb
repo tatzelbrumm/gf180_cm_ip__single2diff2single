@@ -1,0 +1,23 @@
+** INCLUDE head_d2s.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
+.option warn=1
+.control
+* ---- output-referred noise of the pad (load included)
+noise v(pad) Vd dec 10 1k 10k
+setplot noise1
+let en_1k = onoise_spectrum[0]
+set s_n1 = $&en_1k
+noise v(pad) Vd dec 10 100k 1meg
+setplot noise3
+let en_100k = onoise_spectrum[0]
+set s_n2 = $&en_100k
+noise v(pad) Vd dec 20 10 10meg
+setplot noise6
+let Vn_int = onoise_total
+let En_1k = $s_n1
+let En_100k = $s_n2
+echo $&En_1k $&En_100k $&Vn_int > CACE{filename}_CACE{N}.data
+.endc

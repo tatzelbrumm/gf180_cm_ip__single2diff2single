@@ -1,0 +1,59 @@
+** INCLUDE head_d2s.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
+.option warn=1
+.control
+save v(pad)
+* ---- closed loop: gain, -3 dB, peaking, equivalent phase margin from H = 0.5 L/(1 + L)
+alter @Vd[acmag] = 1
+ac dec 50 1 1G
+let adb = vdb(pad)
+meas ac Acl find adb at=1k
+let adn = adb - Acl
+let f3db = 1e12
+meas ac f3db when adn=-3 fall=1
+meas ac Apk max adn
+let H = v(pad)
+let L = H/(0.5 - H)
+let Lm = mag(L)
+let Lp = 180/pi*cph(L)
+let fc = 1e12
+meas ac fc when Lm=1 fall=1
+meas ac lpc find Lp at=fc
+let PM_eq = 180 + lpc
+set s_acl = $&Acl
+set s_f3db = $&f3db
+set s_pk = $&Apk
+set s_pm = $&PM_eq
+* ---- supply rejection (absolute, pad / DVDD), common mode, output impedance
+alter @Vd[acmag] = 0
+alter @VDVDD[acmag] = 1
+ac dec 50 1 1G
+let psr = -vdb(pad)
+meas ac PSRR_1k find psr at=1k
+meas ac PSRR_100k find psr at=100k
+set s_p1 = $&PSRR_1k
+set s_p2 = $&PSRR_100k
+alter @VDVDD[acmag] = 0
+alter @Vic[acmag] = 1
+ac dec 50 1 1G
+let cmdb = vdb(pad)
+meas ac Acm find cmdb at=1k
+set s_acm = $&Acm
+alter @Vic[acmag] = 0
+alter @Itest[acmag] = 1
+ac dec 50 1 1G
+let zo = mag(v(pad))
+meas ac Zout_1k find zo at=1k
+meas ac Zout_1M find zo at=1meg
+let Acl_dB = $s_acl
+let f3dB = $s_f3db
+let Peak_dB = $s_pk
+let PM_eq = $s_pm
+let PSRR_1k = $s_p1
+let PSRR_100k = $s_p2
+let CMRR_1k = $s_acl - $s_acm
+echo $&Acl_dB $&f3dB $&Peak_dB $&PM_eq $&PSRR_1k $&PSRR_100k $&CMRR_1k $&Zout_1k $&Zout_1M > CACE{filename}_CACE{N}.data
+.endc

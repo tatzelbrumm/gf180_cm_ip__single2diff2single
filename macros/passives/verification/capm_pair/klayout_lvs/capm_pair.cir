@@ -1,0 +1,6 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:16
+
+.SUBCKT capm_pair a b pa pb
+C$1 pb b 9.2e-13 cap_nmos_06v0_b A=400P P=80U
+C$2 a pa 9.2e-13 cap_nmos_06v0_b A=400P P=80U
+.ENDS capm_pair

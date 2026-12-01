@@ -1,0 +1,71 @@
+{
+ "cell": "capm_pair",
+ "gds": "macros/passives/layout/gds/capm_pair.gds",
+ "device": "cap_nmos_06v0_b",
+ "W_um": 20.0,
+ "L_um": 20.0,
+ "caps": [
+  [
+   "a",
+   "pa"
+  ],
+  [
+   "pb",
+   "b"
+  ]
+ ],
+ "outline_um": [
+  0.0,
+  0.0,
+  50.68,
+  26.37
+ ],
+ "size_um": [
+  50.68,
+  26.37
+ ],
+ "area_um2": 1336.4,
+ "gate_area_um2_each": 400.0,
+ "pins": {
+  "a": [
+   "Metal2",
+   13.22,
+   26.17
+  ],
+  "pb": [
+   "Metal2",
+   37.46,
+   26.17
+  ],
+  "pa": [
+   "Metal2",
+   13.22,
+   0.2
+  ],
+  "b": [
+   "Metal2",
+   37.46,
+   0.2
+  ],
+  "vss": [
+   "Metal1",
+   0.8,
+   13.185
+  ]
+ },
+ "gate_x_um": [
+  3.22,
+  27.46
+ ],
+ "comp_y_um": [
+  3.6,
+  23.6
+ ],
+ "ports": [
+  "a",
+  "pa",
+  "pb",
+  "b",
+  "vss"
+ ]
+}

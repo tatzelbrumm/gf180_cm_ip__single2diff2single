@@ -1,0 +1,42 @@
+
+Circuit 1 cell ppolyf_u_1k_6p0 and Circuit 2 cell ppolyf_u_1k_6p0 are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
+
+Class rtie_pair (0):  Merged 1 parallel devices.
+Class rtie_pair (1):  Merged 1 parallel devices.
+Subcircuit summary:
+Circuit 1: rtie_pair                       |Circuit 2: rtie_pair                       
+-------------------------------------------|-------------------------------------------
+ppolyf_u_1k_6p0 (4->3)                     |ppolyf_u_1k_6p0 (4->3)                     
+Number of devices: 3                       |Number of devices: 3                       
+Number of nets: 5                          |Number of nets: 5                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: rtie_pair                       |Circuit 2: rtie_pair                       
+-------------------------------------------|-------------------------------------------
+ng                                         |ng                                         
+dvss                                       |dvss                                       
+pg                                         |pg                                         
+dvdd                                       |dvdd                                       
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes rtie_pair and rtie_pair are equivalent.
+
+Final result: Circuits match uniquely.
+.

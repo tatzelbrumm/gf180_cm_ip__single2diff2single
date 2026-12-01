@@ -1,0 +1,318 @@
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+#--------------------------------------------------------------
+# CACE acceptance deck: en_ctrl (slot enable for both pads, fail-safe, and the reference select)
+# Written by gen_deck.py next to this file (g1-test-decks); edit the generator, not this file.
+#--------------------------------------------------------------
+# Ported from the IHP deck macros/en_ctrl_3v3/verification/cace/en_ctrl_3v3.yaml (branch claude/c4-replica-bias),
+# re-stated for the GF180 slot: no 1.2 V domain; the rule is g2-slot INTERFACE.md section 2 ("The enable rule"):
+# en_3v3 is high only when enable = 1 and the slot's vdd_3v3 and vdd_5v0 are both up; with a slot supply off it is
+# low (driven or undriven). Reference select (INTERFACE.md section 4, dig_in[6] refsel): sel_bg high = bandgap.
+# DUT NAME AND PINS ARE AN ASSUMPTION of g1-test-decks: en_ctrl vdd3 vdd5 vss enable refsel en_3v3 en_3v3_b sel_bg.
+# The mode block of g2-slot may differ (key, swap, mon, feed, ext): adapt "pins" and the XDUT lines, keep the checks.
+# Limits: IHP en_ctrl_3v3 (output error 0.1 V, static currents 240 nA on the 3.3 V domain, enable input 0.3 nA,
+# delays 40 / 410 ns); the 5 V domain's static current is scaled by 5.0/3.3 (PROPOSED).
+# The pads' weak pull-downs on en_3v3 are modelled as 1 GOhm (assumption), the gate load as 50 fF (IHP).
+
+name: en_ctrl
+
+description: Slot enable control (fail-safe en_3v3 for both pads, reference select), acceptance deck
+
+PDK: gf180mcuD
+
+cace_format: 5.2
+
+authorship:
+  designer: Christoph Maier
+  creation_date: December 1, 2026
+  license: Apache-2.0
+
+paths:
+  root: .
+  schematic: schematic
+  netlist: netlist
+  templates: templates
+  documentation: _docs
+  runs: runs
+
+pins:
+  vdd3:
+    description: Slot vdd_3v3
+    type: power
+    direction: inout
+  vdd5:
+    description: Slot vdd_5v0 (= ring behind its switch)
+    type: power
+    direction: inout
+  vss:
+    description: Ground
+    type: ground
+    direction: inout
+  enable:
+    description: Harness enable, 3.3 V
+    type: digital
+    direction: input
+  refsel:
+    description: Reference select (dig_in[6]), 1 = bandgap
+    type: digital
+    direction: input
+  en_3v3:
+    description: Enable to both pads
+    type: digital
+    direction: output
+  en_3v3_b:
+    description: Complement
+    type: digital
+    direction: output
+  sel_bg:
+    description: Bandgap selected, 5 V domain
+    type: digital
+    direction: output
+
+default_conditions:
+  vdd:
+    description: Slot vdd_5v0
+    display: VDD5
+    unit: V
+    typical: 5.0
+  vdd3:
+    description: Slot vdd_3v3
+    display: VDD3
+    unit: V
+    typical: 3.3
+  corner_mos:
+    description: MOS corner
+    display: Corner MOS
+    typical: typical
+  corner_r:
+    description: Resistor corner
+    display: Corner R
+    typical: typical
+  corner_cap:
+    description: MOS capacitor corner
+    display: Corner C
+    typical: typical
+  corner_dio:
+    description: Diode corner
+    display: Corner D
+    typical: typical
+  temp:
+    description: Temperature
+    display: Temperature
+    unit: "\xB0C"
+    typical: 27
+  mismatch:
+    description: Local mismatch on
+    display: Mismatch
+    typical: 0
+  case:
+    description: Supply / input case (see templates/src/tb_dc.tb)
+    display: Case
+    typical: 0
+  scenario:
+    description: 'Transient: 0 enable pulse, 1 vdd_5v0 switched off'
+    display: Scenario
+    typical: 0
+  cload:
+    description: Load per output
+    display: Cload
+    unit: fF
+    typical: 50
+
+parameters:
+
+  truth_params:
+    spec: &id001
+      Verr_en:
+        display: en_3v3 error
+        description: abs(en_3v3 - expected); expected 0 in every case with a slot supply off
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 0.1
+      Verr_enb:
+        display: en_3v3_b error (cases 0-3)
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 0.1
+      Verr_sel:
+        display: sel_bg error (cases 0-3)
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 0.1
+      I_vdd3:
+        display: Static current, vdd_3v3
+        unit: nA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 240
+      I_vdd5:
+        display: Static current, vdd_5v0 (PROPOSED 240 nA x 5.0/3.3)
+        unit: nA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 364
+      I_en:
+        display: Current into the enable input
+        unit: nA
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 0.3
+    tool:
+      ngspice:
+        template: tb_dc.sch
+        format: ascii
+        suffix: .data
+        variables: &id002
+        - Verr_en
+        - Verr_enb
+        - Verr_sel
+        - I_vdd3
+        - I_vdd5
+        - I_en
+    conditions:
+      case:
+        enumerate:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+      vdd:
+        enumerate:
+        - 3.3
+        - 5.0
+
+  pvt_params:
+    spec: *id001
+    tool:
+      ngspice:
+        template: tb_dc.sch
+        format: ascii
+        suffix: .data
+        variables: *id002
+    conditions:
+      case:
+        enumerate:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+      vdd:
+        enumerate:
+        - 3.0
+        - 5.5
+      vdd3:
+        enumerate:
+        - 3.0
+        - 3.6
+      corner_mos: &id003
+        enumerate:
+        - typical
+        - ff
+        - ss
+        - sf
+        - fs
+      temp:
+        enumerate:
+        - -40
+        - 125
+
+  tran_en_params:
+    spec:
+      td_on:
+        display: Delay, enable rise to en_3v3 rise (50 %)
+        unit: ns
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 40
+      td_off:
+        display: Delay, enable fall to en_3v3 fall (50 %)
+        unit: ns
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 410
+    tool:
+      ngspice:
+        template: tb_tran.sch
+        format: ascii
+        suffix: .data
+        variables: &id004
+        - td_on
+        - td_off
+        - Ven_end
+    conditions:
+      scenario:
+        typical: 0
+      vdd:
+        enumerate:
+        - 3.0
+        - 5.5
+      corner_mos: *id003
+      temp:
+        enumerate:
+        - -40
+        - 125
+
+  tran_vdd5_params:
+    spec:
+      Ven_end:
+        display: en_3v3 3 us after vdd_5v0 went off (enable held high)
+        unit: V
+        minimum:
+          value: any
+        typical:
+          value: any
+        maximum:
+          value: 0.1
+    tool:
+      ngspice:
+        template: tb_tran.sch
+        format: ascii
+        suffix: .data
+        variables: *id004
+    conditions:
+      scenario:
+        typical: 1
+      vdd:
+        enumerate:
+        - 3.0
+        - 5.5
+      corner_mos: *id003
+      temp:
+        enumerate:
+        - -40
+        - 125
