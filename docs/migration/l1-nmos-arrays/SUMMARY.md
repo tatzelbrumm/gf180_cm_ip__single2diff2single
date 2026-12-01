@@ -33,12 +33,25 @@ Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_pri
 
 | Primitive | W x H (um) | PDK KLayout DRC | PDK KLayout LVS | Magic DRC | Magic + netgen | Doc + picture |
 | --- | --- | --- | --- | --- | --- | --- |
-| `nmirror_tree_slot` | 137.74 x 9.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nmirror_tree_pad` | 86.50 x 15.68 | 0 | match | 0 | match | yes |
-| `oa_npair_slot` | 93.38 x 12.43 | 0 | match | 0 | match | yes |
-| `oa_triode_slot` | 113.62 x 7.53 | 0 | match | 0 | match | yes |
-| `nsink_d2s_pad` | 72.58 x 18.98 | 0 | match | 0 | match | yes |
-| `ncasc_d2s_pad` | 41.48 x 15.83 | 0 | match | 0 | match | yes |
+| `nmirror_tree_slot` | 164.92 x 11.63 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_tree_pad` | 73.36 x 22.43 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `oa_npair_slot` | 93.38 x 12.43 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `oa_triode_slot` | 113.62 x 7.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsink_d2s_pad` | 72.58 x 18.98 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `ncasc_d2s_pad` | 42.92 x 16.73 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_rb_slot` | 139.18 x 10.43 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_bd_slot` | 71.02 x 8.03 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nfold_rb_slot` | 40.98 x 18.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `oa_nsmall_slot` | 14.28 x 19.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsw_rb_slot` | 9.96 x 10.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsink_s2d_pad` | 63.10 x 39.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `ncasc_s2d_pad` | 23.24 x 22.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_tree_s2d_pad` | 45.40 x 18.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsw_s2d_pad` | 29.18 x 13.93 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nab_d2s_pad` | 25.46 x 23.18 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmisc_d2s_pad` | 60.30 x 26.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `bg_npair_slot` | 71.50 x 14.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `bg_nsmall_slot` | 12.26 x 18.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 
 All of these are verified: they are read from the logs (`DRC RESULT: SUCCESS (0 violations)`,
 `Congratulations! Netlists match.`, `COUNT: 0`, `Circuits match uniquely`), not from exit codes. The LVS deck
@@ -56,18 +69,19 @@ schematic sessions. What the layout contributes:
 
 ## Open problems
 
-- **Width in the pads.** `nmirror_tree_pad` is 86.5 um wide, above the about 70 um of a pad, because L = 6 um
-  makes the fingers 6.6 um apart. Options: a third row, or the tree in the slot instead of in each pad.
-  `nsink_d2s_pad` is 72.6 um wide.
-- **Slot height.** All slot primitives are 7.5 to 12.4 um high, well inside the 33 um target. Their lengths:
-  `oa_npair_slot` 93 um, `oa_triode_slot` 114 um, `nmirror_tree_slot` 138 um.
+- **Width in the pads.** `nmirror_tree_pad` (73.4 um) and `nsink_d2s_pad` (72.6 um) are slightly above the
+  about 70 um of a pad: at L = 6 um the fingers are 6.6 um apart. Opening the west or east ring side for sharing
+  saves 1.24 um per side. `g2-output-pad` `AREA_OPTIONS.md` considers moving the tree to the slot.
+- **Slot height.** All slot primitives are 7.5 to 19.3 um high, inside the 33 um target. The two longest are
+  `nmirror_rb_slot` (139 um) and `nmirror_tree_slot` (138 um).
 - **Not yet drawn:**
-  - the OA core's small NMOS: MC10, MS2, MS3, SKS;
-  - the replica tree row (NI, NBP, SH1, SH2, SY, SF; provisional in `g2-slot`);
-  - the fold replicas CY and F;
-  - the input pad's devices (from `claude/g2-input-pad`);
-  - the NMOS switches (TGN, TDN, SPD);
-  - the tree diodes BN, BNC and the DC stack.
+  - SB of the output pad: its bulk is `vsso`, so it belongs with the pad's output block, not in a `vss` ring;
+  - the input pad's enable inverter IN and keeper KP (`s2d_en`; KP is 1 / 50 um).
+- **Input pad sinks.** In `nsink_s2d_pad` all five devices have odd finger counts, so no symmetric pattern centres
+  them. A grid search does (`cc_grid`). The centroid offsets of SX and SY are listed in `PRIMITIVES.md`.
+- **Replica row offsets.** In `nmirror_rb_slot`, NI and SY have odd finger counts. Each therefore has one
+  finger next to the centre and sits about 2 um off the common centroid (`PRIMITIVES.md`, centroids).
+  SF has its own strip of 2 x 1.0 um.
 - **Antenna and density** rule decks are excluded, as in `FLOW.md`.
 
 ## Rerun

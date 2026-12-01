@@ -1,0 +1,26 @@
+* quick DC: transfer over vd = -1 ... +1 V, tt
+.include models_tt.inc
+.include dut.inc
+.param vdd=3.3 vrefv=1.1 vd=0
+VDVDD DVDD 0 {vdd}
+VVDD VDD 0 3.3
+VEN en 0 3.3
+VENB enb 0 0
+VREF vref 0 {vrefv}
+VINP vinp 0 {vrefv+vd/2}
+VINN vinn 0 {vrefv-vd/2}
+IREF DVDD iref 5u
+X1 DVDD 0 VDD 0 pad vinp vinn vref iref en enb gf180mcu_IOPadDiff2Single
+RL pad vref 1k
+CL pad 0 100p
+.control
+foreach sup 3.0 3.3 5.0 5.5
+  alterparam vdd=$sup
+  reset
+  op
+  echo "=== vdd=$sup"
+  print v(pad)-v(vref) -i(VDVDD) v(x1.a) v(x1.b) v(x1.vabp) v(x1.vabn) v(x1.dabp) v(x1.dabn) v(x1.vbp) v(x1.vbn) v(x1.vbpc) v(x1.vbnc)
+  print @m.x1.xfp.xop0.m0[id]*5 @m.x1.xfn.xon0.m0[id]*3 @m.x1.xfp.xrp1.m0[id]
+end
+.endc
+.end

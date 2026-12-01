@@ -14,13 +14,13 @@ Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0
 Cell pin lists are equivalent.
 Device classes nfet_06v0 and nfet_06v0 are equivalent.
 
-Class nmirror_tree_pad (0):  Merged 17 parallel devices.
+Class nmirror_tree_pad (0):  Merged 21 parallel devices.
 Subcircuit summary:
 Circuit 1: nmirror_tree_pad                |Circuit 2: nmirror_tree_pad                
 -------------------------------------------|-------------------------------------------
-nfet_06v0 (22->5)                          |nfet_06v0 (5)                              
-Number of devices: 5                       |Number of devices: 5                       
-Number of nets: 5                          |Number of nets: 5                          
+nfet_06v0 (28->7)                          |nfet_06v0 (7)                              
+Number of devices: 7                       |Number of devices: 7                       
+Number of nets: 6                          |Number of nets: 6                          
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Netlists match uniquely.
@@ -28,11 +28,12 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: nmirror_tree_pad                |Circuit 2: nmirror_tree_pad                
 -------------------------------------------|-------------------------------------------
+vbn                                        |vbn                                        
 vabp                                       |vabp                                       
 vbp                                        |vbp                                        
 vbpc                                       |vbpc                                       
-vss                                        |vss                                        
 ni                                         |ni                                         
+vss                                        |vss                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nmirror_tree_pad and nmirror_tree_pad are equivalent.

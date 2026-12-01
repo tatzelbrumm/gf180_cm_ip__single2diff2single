@@ -1,0 +1,20 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* unit_r2 for gf180mcuD, 6 V devices: the shared unit cell of both pads and the replica bias
+* (IHP sg13cmos5l_IOPadDiff2Single/netlist/source/units.spice, unit_r2). x += f(gp - gn).
+* Pins: x y gp gn vdd vss vbp. Device on gp drains to y, device on gn drains to x.
+* Split tails Ta / Tb (5 uA each, gate vbp, mirrored from the bias diode BP of the same size),
+* 150 kOhm of ppolyf_u_1k_6p0 between the sources, as 4 segments 1u x 36.3u (sa -> n1 -> n2 -> n3 -> sb,
+* body terminal vss), input pair pfet_06v0 W 20u L 1u nf 2, bulk = source (each input device in its own n-well).
+* Tails: IHP 5u / 6u; here W 20u L 4u nf 2 (pfet_06v0 has about a quarter of sg13_hv_pmos' current factor). L 4u by
+* coordinator decision 2026-12-01 (area; COMMON_RULES), in both pads. Segments 1u x 36.3u as in g2-output-pad.
+.subckt unit_r2 x y gp gn vdd vss vbp
+XTa sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
+XTb sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=2
+XR3 sa n1 vss ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+XR2 n1 n2 vss ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+XR1 n2 n3 vss ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+XR0 n3 sb vss ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+XMa y gp sa sa pfet_06v0 W=20u L=1u nf=2
+XMb x gn sb sb pfet_06v0 W=20u L=1u nf=2
+.ends unit_r2

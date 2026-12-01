@@ -1,0 +1,11 @@
+{"name": "glue_demo_row",
+ "rails": {"top": ["vdd"], "bottom": ["vss"]},
+ "gap": 2.0,
+ "instances": [
+  {"inst": "XG", "cell": "xgate", "orient": "R0",
+   "nets": {"vdd": "vdd", "vss": "vss", "in": "sig_in", "out": "sig_out", "ena": "en", "ena_b": "en_b"}},
+  {"inst": "XL", "cell": "level_shift_5v", "orient": "R0",
+   "nets": {"vdd": "vdd", "vss": "vss", "in_p": "ls_in_p", "in_n": "ls_in_n", "out": "ls_out"}},
+  {"inst": "XI", "cell": "hv_inv_1", "orient": "R0",
+   "nets": {"vdd": "vdd", "vss": "vss", "A": "inv_a", "X": "inv_x"}}
+ ]}

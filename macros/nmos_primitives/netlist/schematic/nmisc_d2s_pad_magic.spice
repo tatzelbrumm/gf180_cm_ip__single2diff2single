@@ -1,0 +1,13 @@
+* reference netlist of nmisc_d2s_pad for Magic + netgen LVS (gf180prim)
+.subckt nmisc_d2s_pad iref ni vabn en_b vbnc dc1 dc2 vcn2 en_hv pde en_3v3 vss
+XM0 dc1 dc1 vss vss nfet_06v0 L=2u W=2u nf=1 m=1
+XM1 dc1 dc2 dc2 vss nfet_06v0 L=2u W=2u nf=1 m=1
+XM2 dc2 vcn2 vcn2 vss nfet_06v0 L=2u W=2u nf=1 m=1
+XM3 en_3v3 en_3v3 pde vss nfet_06v0 L=50u W=0.5u nf=1 m=1
+XM4 en_b en_hv vss vss nfet_06v0 L=0.7u W=1u nf=1 m=1
+XM5 iref en_hv ni vss nfet_06v0 L=0.7u W=2u nf=1 m=1
+XM6 ni en_b vss vss nfet_06v0 L=0.7u W=2u nf=1 m=1
+XM7 pde en_3v3 vss vss nfet_06v0 L=50u W=0.5u nf=1 m=1
+XM8 vabn en_b vss vss nfet_06v0 L=0.7u W=2u nf=1 m=1
+XM9 vbnc vbnc vss vss nfet_06v0 L=12u W=1u nf=1 m=1
+.ends

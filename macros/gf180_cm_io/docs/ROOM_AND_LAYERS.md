@@ -112,3 +112,40 @@ at the top. All 17 agree with the gut reports in extent and label position withi
 Exact values per pad, including the label points, are in the `.md` / `.json` files next to this one. The NMOS stubs
 are 0.5 um wide at 0.9 um pitch in two groups at the side edges; the PMOS stubs are the wide Metal1/Metal2 straps over
 the PMOS row, all ending at the same height. Everything above the stub tops is free (section 1).
+
+## 6. Variant: resistor-and-diode block moved to the right edge (2026-12-01, not the default)
+
+Asked for by the coordinator because the first pad-circuit arrays (`pmos_unit_array6` 52.3 x 116.8 um,
+`pmos_unit_array4` 38.4 x 132.8 um) do not fit D0-D3. Layouts `layout/variants/cdm_right/<cell>.gds.gz`, made by
+`scripts/move_cdm.py layout/<cell>.gds.gz <cell> layout/variants/cdm_right/<cell>.gds.gz 19.6`.
+
+- **Only a horizontal move keeps the block on its rails.** Its five supply parts reach the Metal3 rails through its
+  own Via2/Metal3 and through base-cell Via2 (one DVSS part rises on Metal2 to the DVSS rail 326-333). The rails run
+  across the full width, so a move in x keeps every tap under the same rail; a move in y does not (section 16.3 of
+  `docs/PAD_STRUCTURES.md`).
+- Moved by +19.6 um: the block, the base cell's own Metal1/Via1/Metal2/Via2 of its nets (`ana` stub, the clipped
+  wiring of its supply parts, the 30 Via2 of the DVSS tap at 326-333), the `ana` label (now at x 57.075). The limit
+  is the moved Metal1 0.27 um from the right-edge VSS ring and the block's n-well 2.2 um from the edge.
+- **PAD strap rerouted on Metal2:** the old strap (x 36.5-38.5) is kept up to y 212.1; a 2 um jog at y 210.1-212.1
+  runs to x 56.1-58.1 and a new riser goes up into the moved block. Width 2 um as before.
+
+| Name | x0 | y0 | x1 | y1 | Size (um) |
+| --- | --- | --- | --- | --- | --- |
+| D0' (device zone, one rectangle) | 2.5 | 209.75 | 39.75 | 346.75 | 37.25 x 137.0 = 5103 um2 (both pads) |
+| D1' (below the block) | 39.75 | 209.75 | 72.5 | 264.5 | 32.75 x 54.75 |
+| D2' (above the block) | 39.75 | 311.75 | 72.5 | 346.75 | 32.75 x 35.0 |
+| Metal2 free, left strip | 2.25 | 212.5 | 39.0 | 350.0 | 36.75 x 137.5 (the jog takes y 210.1-212.1) |
+
+All with the 2 um device margin of section 1. The hard edges of the strip are the left-edge VSS tap ring (COMP at x
+about 0.5) and the moved block's n-well (x 41.9): 41.4 um. `pmos_unit_array4` (38.4 um) fits there only with about
+1.5 um on each side, e.g. by sharing the block's n-well (DVDD) or with the DRC deck's actual spacings, not with the 2
+um margins. **`pmos_unit_array6` (52.3 um) cannot fit beside the block in any horizontal position** (70 - 52.3 = 17.7
+< 30.3 um of block), nor above or below it (137 - 116.8 = 20 < 43.2 um). For it, the block would have to be re-laid
+as a narrow strip (about 15 um wide) or dropped.
+
+Checks [V] (`verification/variants/cdm_right/`): Magic/netgen LVS against the unchanged reference netlists: match,
+both pads (`<cell>.magic.lvs/<cell>.lvs.out`); KLayout DRC, PDK deck: `PL.8` 1 and `DCF.1a` 1 only
+(`<cell>.klayout.lyrdb`); contact check of `scripts/pad_gut/gut_pad.py` (`named_contacts`: every contact of every named
+net before and after, the moved ones shifted back): identical for DVDD, DVSS, PAD, VSS, `ana` and all stubs
+(`<cell>.move_cdm.txt`). A first run without the base-cell Via2 left 30 Via2 uncovered (`V2.3b`); LVS had still
+matched because that DVSS tap is redundant. Free zone: `docs/variants/cdm_right/free_zone_<pad>.{md,png}`.
