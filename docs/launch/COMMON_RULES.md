@@ -119,6 +119,12 @@ read only: `https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`
 - **Simulation:** models `sm141064.ngspice` of the installed PDK. The mismatch model ignores the multiplier `m`:
   use fingers `nf`. Model bins end at W 100 um per device. Corners: typical, ff, ss, sf, fs, with the resistor
   corners; temperatures -40, 27, 125 C; supplies 3.0, 3.3, 5.0, 5.5 V.
+- **Broken container setup (2026-12-01):** if `/foss/setup.log` shows `SRC_APT_FAILED`, `MAGIC_FAILED` or
+  `NETGEN_FAILED`, or has no `APT_OK` (archive.ubuntu.com answered 503 during setup), then KLayout, Tcl/Tk, the
+  right Magic and netgen and CACE are missing. Run `bash scripts/env/repair_setup.sh` (from `migration`; about one
+  minute, log `/foss/repair.log`) before anything else; it ends by printing the tool versions (KLayout 0.30.12,
+  Magic 8.3.706, netgen 1.5.332, CACE 2.11.0) and `magic+PDK tech: ok`. Results obtained without the real tools
+  (for example DRC rules re-implemented in Python) do not count as acceptance; rerun them with the PDK decks.
 - **Environment:** tools and PDK are installed (`/foss/pdks/gf180mcuD`, `PDK=gf180mcuD`); in the repository root
   run `source .designinit` before `make`. **First commands in every session:**
   `pip install --break-system-packages docopt-ng` (the PDK's KLayout layout-versus-schematic runner needs the
