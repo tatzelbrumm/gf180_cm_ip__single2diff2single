@@ -70,9 +70,13 @@ The integration sessions merge rings and route between primitives. These rules h
 | Pins | horizontal Metal2 buses over the whole width, ending 0.14 um inside the outline on the west and east edge (abutted cells do not short), labels on 36/10 0.2 um from each end; `layout/<name>.json`, key `pins`: net, layer, edge, x, y, width (um, cell coordinates) |
 | Inside | Metal1 and Metal2 only; nothing on Metal3 to Metal5; no metal over a channel |
 
-`l1-pmos-arrays` draws its own cells (`scripts/primitives/pmos_slot.py`, origin at the channel centre, p+ ring 1.36 um).
-Common to both: `PR_bndry` = outline, substrate ring on Metal1 with net `vss` labelled on 34/10, pins on Metal2
-labelled on 36/10, a JSON pin table per cell.
+Agreed with `l1-pmos-arrays` (their `docs/migration/l1-pmos-arrays/PRIMITIVES.md` section 0, branch
+`claude/l1-pmos-arrays` 944e980): both use `PR_bndry` = Dualgate box = outline with the origin at its lower-left
+corner, Metal1 and Metal2 only, labels on 34/10 and 36/10, pin lines ending 0.14 um inside the edge, and a JSON pin
+table per cell. Their PMOS cells have no substrate ring; they have n+ rings in n-wells (net `vdd` or the tub's
+source), which cannot be opened. Every n-well is at least 0.85 um inside their outline, half of NW.2b_MV. Their
+pins are on the N / S edges, these cells' pins on the W / E edges. Abutting a PMOS cell to an NMOS cell keeps
+n-well to the p+ ring 0.85 + 0.40 = 1.25 um apart (DF.16_MV / DF.17_MV hold).
 
 ## Sizes and where they come from
 
