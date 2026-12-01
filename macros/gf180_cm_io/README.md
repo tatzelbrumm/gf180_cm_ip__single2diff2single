@@ -18,6 +18,8 @@ checkable against them. Session `g1-pad-devices` of the gf180mcuD migration, 202
 | `scripts/kl_extract_pad.py` | device extraction of a pad GDS with the KLayout Python module (hand-written recogniser, not the PDK deck) |
 | `scripts/compare_kl_extraction.py` | reference `.spice` against that extraction, device by device |
 | `verification/lvs/*.kl_python.txt` | results of that comparison |
+| `docs/ROOM_AND_LAYERS.md`, `docs/free_zone_*.{md,json,png}` | item 4: free zone per layer, Metal3 rails and tap windows, core-side pin edge, the 17 stubs |
+| `scripts/free_zone.py` | writes the `docs/free_zone_*` files from a pad GDS and its gut report |
 
 Cells:
 
