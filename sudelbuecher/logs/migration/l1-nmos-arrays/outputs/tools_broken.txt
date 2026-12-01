@@ -1,0 +1,4 @@
+/foss/tools/magic/lib/magic/tcl/magicdnull: error while loading shared libraries: libtcl8.6.so: cannot open shared object file: No such file or directory
+/foss/tools/netgen/lib/netgen/tcl/netgenexec: error while loading shared libraries: libtcl8.6.so: cannot open shared object file: No such file or directory
+xschem: error while loading shared libraries: libtcl8.6.so: cannot open shared object file: No such file or directory
+klayout: not found

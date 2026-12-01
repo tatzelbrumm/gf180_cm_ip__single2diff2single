@@ -1,0 +1,75 @@
+# pad swept; current into the pad (positive = into the pad), protected node ana, DVDD, outputs; worst FET voltage
+# source behind 1 kOhm; src V = source voltage, pad V = pad node
+case|state|corner|T|src V|pad V|I(pad) mA|ana V|DVDD V|outp V|outn V|max FET |V| and where
+ring 5.5 V|enabled|typical|27|-1.00|-0.56|-0.440|-0.56|5.50|0.29|4.61|6.06 x1.xp.xmcp
+ring 5.5 V|enabled|typical|27|0.00|0.00|-0.000|0.00|5.50|0.32|2.22|5.50 x1.xp.xmcp
+ring 5.5 V|enabled|typical|27|5.50|5.50|0.000|5.50|5.50|3.95|0.29|5.50 x1.xp.xmcn
+ring 5.5 V|enabled|typical|27|6.50|6.18|0.325|6.17|5.50|3.95|0.29|6.18 x1.xp.xmcn
+ring 5.5 V|enabled|ff|125|-1.00|-0.45|-0.545|-0.45|5.50|0.37|4.42|5.95 x1.xp.xmcp
+ring 5.5 V|enabled|ff|125|0.00|0.00|-0.000|0.00|5.50|0.38|4.35|5.50 x1.xp.xmcp
+ring 5.5 V|enabled|ff|125|5.50|5.50|0.000|5.50|5.50|2.25|0.37|5.50 x1.xp.xmcn
+ring 5.5 V|enabled|ff|125|6.50|6.04|0.458|6.04|5.50|2.25|0.37|6.04 x1.xp.xmcn
+ring 5.5 V|enabled|ss|-40|-1.00|-0.48|-0.518|-0.48|5.50|0.22|4.77|5.98 x1.xp.xmcp
+ring 5.5 V|enabled|ss|-40|0.00|0.00|-0.000|0.00|5.50|0.29|2.22|5.50 x1.xp.xmcp
+ring 5.5 V|enabled|ss|-40|5.50|5.50|0.000|5.50|5.50|4.58|0.22|5.50 x1.xp.xmcn
+ring 5.5 V|enabled|ss|-40|6.50|6.28|0.222|6.28|5.50|4.58|0.22|6.28 x1.xp.xmcn
+ring 5.5 V|slot_off|typical|27|-1.00|-0.56|-0.440|-0.56|5.50|0.06|1.64|6.06 x1.xp.xmcp
+ring 5.5 V|slot_off|typical|27|0.00|0.00|-0.000|0.00|5.50|1.58|1.58|5.50 x1.xp.xmcp
+ring 5.5 V|slot_off|typical|27|5.50|5.50|0.000|5.50|5.50|1.64|0.06|5.50 x1.xp.xmcn
+ring 5.5 V|slot_off|typical|27|6.50|6.18|0.325|6.17|5.50|1.64|0.06|6.18 x1.xp.xmcn
+ring 5.5 V|slot_off|ff|125|-1.00|-0.45|-0.545|-0.45|5.50|0.03|0.08|5.95 x1.xp.xmcp
+ring 5.5 V|slot_off|ff|125|0.00|0.00|-0.000|0.00|5.50|0.05|0.05|5.50 x1.xp.xmcp
+ring 5.5 V|slot_off|ff|125|5.50|5.50|0.000|5.50|5.50|0.14|0.03|5.50 x1.xp.xmcn
+ring 5.5 V|slot_off|ff|125|6.50|6.04|0.458|6.04|5.50|0.14|0.03|6.04 x1.xp.xmcn
+ring 5.5 V|slot_off|ss|-40|-1.00|-0.48|-0.518|-0.48|5.50|0.60|1.80|5.98 x1.xp.xmcp
+ring 5.5 V|slot_off|ss|-40|0.00|0.00|-0.000|0.00|5.50|1.78|1.78|5.50 x1.xp.xmcp
+ring 5.5 V|slot_off|ss|-40|5.50|5.50|0.000|5.50|5.50|1.80|0.17|5.50 x1.xp.xmcn
+ring 5.5 V|slot_off|ss|-40|6.50|6.28|0.222|6.28|5.50|1.80|0.17|6.28 x1.xp.xmcn
+ring 3.0 V|enabled|typical|27|-1.00|-0.56|-0.440|-0.56|3.00|0.30|2.80|3.56 x1.xp.xmcp
+ring 3.0 V|enabled|typical|27|0.00|0.00|-0.000|0.00|3.00|0.32|2.77|3.00 x1.xp.xmcp
+ring 3.0 V|enabled|typical|27|3.00|3.00|0.000|3.00|3.00|2.72|0.30|3.00 x1.xa.xtnp
+ring 3.0 V|enabled|typical|27|4.00|3.68|0.325|3.67|3.00|2.72|0.30|3.68 x1.xp.xmcn
+ring 3.0 V|enabled|ff|125|-1.00|-0.45|-0.545|-0.45|3.00|0.38|2.66|3.45 x1.xp.xmcp
+ring 3.0 V|enabled|ff|125|0.00|0.00|-0.000|0.00|3.00|0.39|2.63|3.00 x1.xp.xmcp
+ring 3.0 V|enabled|ff|125|3.00|3.00|0.000|3.00|3.00|2.17|0.38|3.00 x1.xp.xmcn
+ring 3.0 V|enabled|ff|125|4.00|3.54|0.458|3.54|3.00|2.17|0.38|3.54 x1.xp.xmcn
+ring 3.0 V|enabled|ss|-40|-1.00|-0.48|-0.518|-0.48|3.00|0.23|2.87|3.48 x1.xp.xmcp
+ring 3.0 V|enabled|ss|-40|0.00|0.00|-0.000|0.00|3.00|0.29|2.79|3.01 x1.xa.xtpp
+ring 3.0 V|enabled|ss|-40|3.00|3.00|0.000|3.00|3.00|1.83|0.23|3.07 x1.xa.xtnp
+ring 3.0 V|enabled|ss|-40|4.00|3.78|0.222|3.78|3.00|1.83|0.23|3.78 x1.xp.xmcn
+ring 3.0 V|slot_off|typical|27|-1.00|-0.56|-0.440|-0.56|3.00|0.07|1.13|3.56 x1.xp.xmcp
+ring 3.0 V|slot_off|typical|27|0.00|0.00|-0.000|0.00|3.00|1.03|1.03|3.00 x1.xp.xmcp
+ring 3.0 V|slot_off|typical|27|3.00|3.00|0.000|3.00|3.00|1.13|0.06|3.00 x1.xp.xmcn
+ring 3.0 V|slot_off|typical|27|4.00|3.68|0.325|3.67|3.00|1.13|0.06|3.68 x1.xp.xmcn
+ring 3.0 V|slot_off|ff|125|-1.00|-0.45|-0.545|-0.45|3.00|0.03|0.07|3.45 x1.xp.xmcp
+ring 3.0 V|slot_off|ff|125|0.00|0.00|-0.000|0.00|3.00|0.04|0.04|3.00 x1.xp.xmcp
+ring 3.0 V|slot_off|ff|125|3.00|3.00|0.000|3.00|3.00|0.09|0.03|3.00 x1.xp.xmcn
+ring 3.0 V|slot_off|ff|125|4.00|3.54|0.458|3.54|3.00|0.09|0.03|3.54 x1.xp.xmcn
+ring 3.0 V|slot_off|ss|-40|-1.00|-0.48|-0.518|-0.48|3.00|0.76|1.31|3.48 x1.xp.xmcp
+ring 3.0 V|slot_off|ss|-40|0.00|0.00|-0.000|0.00|3.00|1.30|1.30|3.00 x1.xp.xmcp
+ring 3.0 V|slot_off|ss|-40|3.00|3.00|0.000|3.00|3.00|1.31|0.43|3.00 x1.xp.xmcn
+ring 3.0 V|slot_off|ss|-40|4.00|3.78|0.222|3.78|3.00|1.31|0.47|3.78 x1.xp.xmcn
+ring off, DVDD shorted to 0|slot_off|typical|27|-1.00|-0.56|-0.440|-0.56|0.00|0.00|-0.00|0.56 x1.xp.xmcn
+ring off, DVDD shorted to 0|slot_off|typical|27|0.00|0.00|0.000|0.00|0.00|-0.00|0.00|0.00 x1.xp.xmcn
+ring off, DVDD shorted to 0|slot_off|typical|27|3.30|0.87|2.433|0.81|0.00|0.00|0.00|0.87 x1.xp.xmcn
+ring off, DVDD shorted to 0|slot_off|typical|27|5.50|0.98|4.518|0.83|0.00|0.00|0.00|0.98 x1.xp.xmcn
+ring off, DVDD shorted to 0|slot_off|ff|125|-1.00|-0.45|-0.545|-0.45|0.00|-0.00|0.00|0.45 x1.xp.xmcn
+ring off, DVDD shorted to 0|slot_off|ff|125|0.00|-0.00|0.000|-0.00|0.00|-0.00|0.00|0.00 x1.xa.xs.xa1.xma
+ring off, DVDD shorted to 0|slot_off|ff|125|3.30|0.73|2.575|0.66|0.00|0.00|-0.00|0.73 x1.xp.xmcn
+ring off, DVDD shorted to 0|slot_off|ff|125|5.50|0.84|4.663|0.69|0.00|0.00|-0.00|0.84 x1.xp.xmcn
+ring off, DVDD shorted to 0|slot_off|ss|-40|-1.00|-0.48|-0.518|-0.48|0.00|-0.00|-0.00|0.48 x1.xp.xmcn
+ring off, DVDD shorted to 0|slot_off|ss|-40|0.00|0.00|0.000|0.00|0.00|0.00|0.00|0.00 x1.xa.xs.xa1.xma
+ring off, DVDD shorted to 0|slot_off|ss|-40|3.30|0.98|2.323|0.91|0.00|0.00|0.00|0.98 x1.xp.xmcn
+ring off, DVDD shorted to 0|slot_off|ss|-40|5.50|1.12|4.379|0.93|0.00|0.00|0.00|1.12 x1.xp.xmcn
+ring off, DVDD floating (1 MOhm, 1 nF)|slot_off|typical|27|-1.00|-0.56|-0.440|-0.56|-0.00|-0.00|-0.00|0.56 x1.xp.xmcn
+ring off, DVDD floating (1 MOhm, 1 nF)|slot_off|typical|27|0.00|0.00|0.000|0.00|-0.00|-0.00|0.00|0.00 x1.xa.xs.xf2.xma
+ring off, DVDD floating (1 MOhm, 1 nF)|slot_off|typical|27|3.30|3.30|0.003|3.30|2.81|1.08|0.06|3.30 x1.xp.xmcn
+ring off, DVDD floating (1 MOhm, 1 nF)|slot_off|typical|27|5.50|5.50|0.005|5.50|4.99|1.55|0.06|5.50 x1.xp.xmcn
+ring off, DVDD floating (1 MOhm, 1 nF)|slot_off|ff|125|-1.00|-0.45|-0.545|-0.45|-0.00|-0.00|-0.00|0.45 x1.xp.xmcn
+ring off, DVDD floating (1 MOhm, 1 nF)|slot_off|ff|125|0.00|0.00|-0.000|0.00|-0.00|-0.00|-0.00|0.00 x1.xa.xs.xlpc
+ring off, DVDD floating (1 MOhm, 1 nF)|slot_off|ff|125|3.30|3.30|0.003|3.30|2.99|0.09|0.03|3.30 x1.xp.xmcn
+ring off, DVDD floating (1 MOhm, 1 nF)|slot_off|ff|125|5.50|5.49|0.005|5.49|5.17|0.12|0.03|5.49 x1.xp.xmcn
+ring off, DVDD floating (1 MOhm, 1 nF)|slot_off|ss|-40|-1.00|-0.48|-0.518|-0.48|-0.00|-0.00|-0.00|0.48 x1.xp.xmcn
+ring off, DVDD floating (1 MOhm, 1 nF)|slot_off|ss|-40|0.00|0.00|0.000|0.00|0.00|-0.00|-0.00|0.00 x1.xa.xs.xa1.xma
+ring off, DVDD floating (1 MOhm, 1 nF)|slot_off|ss|-40|3.30|3.30|0.003|3.30|2.66|1.23|0.55|3.30 x1.xp.xmcn
+ring off, DVDD floating (1 MOhm, 1 nF)|slot_off|ss|-40|5.50|5.50|0.005|5.50|4.84|1.69|0.20|5.50 x1.xp.xmcn
