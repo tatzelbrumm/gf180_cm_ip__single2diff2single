@@ -40,10 +40,14 @@ def l_for_r(R, W, rsh=Ly.RSH_1K):
 
 
 def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True,
-          ring_sides="lrbt", ring_w=0.6, ring_gap_x=1.2, ring_min_gap_y=1.6, origin_ll=True):
+          ring_sides="lrbt", ring_w=0.6, ring_gap_x=1.2, ring_min_gap_y=1.6, origin_ll=True, margin=0.5,
+          crossings=None):
     """Draw the array. stripes: list of (bottom net, top net); pins: {net: 'top' | 'bottom'}.
 
     origin_ll: move the cell so that the lower-left corner of its outline (PR boundary) is at (0, 0).
+    margin: PR boundary beyond the ring's COMP (0.5 lets two such cells abut: PPlus 0.6 apart; 0.3 is the least).
+    crossings: {net: (i, "L" | "R")}: the net's head at the TOP end of stripe i drops to the BOTTOM edge on a Metal2
+    line (0.28 um) in the 0.40 um gap left or right of stripe i, not over any resistor body; pin on the bottom edge.
     Returns (Cell, info) with info = {'pins': {net: (layer, x, y)}, 'outline': (x1, y1, x2, y2), 'tracks': {...},
     'devices': [(name, a, b, sub, W, L)], 'stripe_x': [...]}.
     """
@@ -75,6 +79,8 @@ def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True
     # ---- routing per end. local coordinate u = distance beyond the body edge; y(u) maps it back.
     ends = {"bottom": (0, lambda u: -u), "top": (1, lambda u: L + u)}
     chan_extent = {}
+    crossings = crossings or {}
+    cross_lines = []
     for side, (k, Y) in ends.items():
         nets = {}
         for i, s in enumerate(stripes):
@@ -83,6 +89,8 @@ def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True
         for net, idx in nets.items():
             idx.sort()
             contiguous = idx == list(range(idx[0], idx[-1] + 1))
+            if side == "top" and net in crossings:
+                continue
             if net == sub:
                 # dummies: each contiguous run must touch the left or right end of the row; bar to the ring
                 runs, run = [], [idx[0]]
@@ -135,6 +143,18 @@ def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True
                 assign[net] = len(rows) - 1
         u0 = 1.0
         stub_top = {}
+        if side == "top" and crossings:
+            # crossing row at u 1.05: Metal1 jog from the head stub to the gap, Via1, Metal2 line down to the bottom.
+            # Tracks start 0.7 higher (the line's end stays 0.28 from the first track, M2.2a).
+            ux = u0 + 0.05       # jog 0.26 above the neighbouring head pads (M1.2a 0.23)
+            u0 = ux + 0.7
+            for net, (i, gs) in crossings.items():
+                gx = round(snap(xs[i] + W + space / 2 if gs == "R" else xs[i] - space / 2), 3)
+                stub_top[i] = max(stub_top.get(i, 0), ux + Ly.V1_SIZE / 2 + Ly.V1_ENC_EOL)
+                h = Ly.V1_SIZE / 2 + Ly.V1_ENC_EOL
+                c.box(Ly.METAL1, min(xc[i], gx) - h, Y(ux) - h, max(xc[i], gx) + h, Y(ux) + h)
+                via1(c, gx, Y(ux))
+                cross_lines.append((net, gx, Y(ux) + h))
         for net, idx in tracked:
             uc = u0 + assign[net] * TRK_P
             for i in idx:
@@ -160,7 +180,7 @@ def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True
     ry1, ry2 = -chan_extent["bottom"][0], L + chan_extent["top"][0]
     outer = p_ring(c, rx1, ry1, rx2, ry2, w=ring_w, sides=ring_sides)
     # dualgate over everything for the 6 V variant
-    marg = 0.2 + 0.3     # PPlus of the ring + margin
+    marg = margin        # PPlus of the ring (0.2) + space
     ox1, oy1, ox2, oy2 = outer[0] - marg, outer[1] - marg, outer[2] + marg, outer[3] + marg
     if hv:
         c.box(Ly.DUALGATE, ox1, oy1, ox2, oy2)
@@ -174,6 +194,10 @@ def build(layout, name, stripes, W, L, pins, space=Ly.HRES_S, sub="vss", hv=True
             ylab = edge - 0.2 if side == "top" else edge + 0.2
             c.label(Ly.METAL2_LABEL, net, xc[i], ylab)
             info["pins"][net] = ("Metal2", round(xc[i], 3), round(snap(ylab), 3))
+    for net, gx, ytop in cross_lines:
+        c.box(Ly.METAL2, gx - Ly.M2_W / 2, oy1, gx + Ly.M2_W / 2, ytop)
+        c.label(Ly.METAL2_LABEL, net, gx, oy1 + 0.2)
+        info["pins"][net] = ("Metal2", round(gx, 3), round(snap(oy1 + 0.2), 3))
     # substrate pin label on the ring (left side, middle)
     c.label(Ly.METAL1_LABEL, sub, snap(rx1 - ring_w / 2), snap((ry1 + ry2) / 2))
     info["pins"][sub] = ("Metal1", round(snap(rx1 - ring_w / 2), 3), round(snap((ry1 + ry2) / 2), 3))

@@ -1,7 +1,7 @@
 # Summary of session `l1-passives`
 
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l1-passives` (from `migration`, last merged at
-`160eb85`). Task `docs/launch/L1_primitives_TASK.md`, rules `docs/launch/COMMON_RULES.md`. Primitives, pins and
+`afa32f0`). Task `docs/launch/L1_primitives_TASK.md`, rules `docs/launch/COMMON_RULES.md`. Primitives, pins and
 pictures: [`PRIMITIVES.md`](PRIMITIVES.md). Run log and tool logs: branch `sudel_buecher`,
 `sudelbuecher/logs/migration/l1-passives/`.
 
@@ -21,16 +21,20 @@ before `scripts/primitives/gf180prim` existed); their checks call `gf180prim.che
    beside the ring `sub`. Integration joins them.
 5. **`cap_nmos_06v0` gets LVPWELL over its COMP** (as the PDK PCell draws it outside DNWELL too); otherwise the
    KLayout LVS deck does not extract it.
-6. **Bandgap resistor values are provisional** (October GF180 `ClassABBiasBG`, `ppolyf_u_3k`, re-expressed in
-   `ppolyf_u_1k`); the bandgap is not designed yet. The PNP array follows the IHP / October topology, Q1 : Q2 = 1 : 8,
-   `pnp_05p00x05p00`.
+6. **Bandgap passives follow g2-slot DEVICES.md v3** (branch `claude/g2-slot`, 19:00 UTC): R1A / R1B / R0 / RC and
+   the vcm resistor RVCM built from one unit stripe of 1 x 7.90 um, 32 / 29 / 3 / 9 / 27 stripes (R1A, R1B, R0, RVCM
+   within 0.81 % of the schematic, RC -3.4 %; the schematic should be back-annotated to these segments); RVCM in its
+   own cell `rvcm` for outside the art box; PNPs Q1 : Q2 = 1 : 8 `pnp_05p00x05p00`.
 7. Not built: the two small diodes of the IHP `d2s_sp2k` next to the 2 kOhm resistors (a diode, not a passive of this
-   list); the IHP `RC` of the October bandgap (not in the IHP Banba core).
+   list).
+8. **Input pad load capacitors 10 x 10 um** (g2-input-pad DEVICES.md v4, coordinator's decision for area).
+9. **`deg_r6_ab` / `deg_r4_ab`** (a pins top, b pins bottom) exist for the channel of l1-pmos-arrays' unit arrays,
+   **`deg_r3` / `deg_r2`** (one-sided blocks) for their compact stacks; the integration picks.
 
 ## Acceptance checks
 
 Command for all rows: `source .designinit && bash scripts/primitives/passives/run_all.sh` (repository root; about
-3 minutes); per cell: `bash scripts/primitives/passives/run_all.sh <cell>`. Output file of every row:
+5 minutes); per cell: `bash scripts/primitives/passives/run_all.sh <cell>`. Output file of every row:
 `macros/passives/verification/<cell>/summary.json` (keys `magic_drc_total`, `lvs_final`, `klayout_drc_rules`,
 `klayout_lvs_result`, `flow_summary`). **[V]** all rows, read from those files on 2026-12-01.
 
@@ -38,6 +42,10 @@ Command for all rows: `source .designinit && bash scripts/primitives/passives/ru
 | --- | --- | --- | --- | --- | --- | --- |
 | `deg_r6` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
 | `deg_r4` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
+| `deg_r6_ab` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
+| `deg_r4_ab` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
+| `deg_r3` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
+| `deg_r2` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
 | `capl_pair` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
 | `capm_pair` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
 | `capb_vref` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
@@ -47,6 +55,7 @@ Command for all rows: `source .designinit && bash scripts/primitives/passives/ru
 | `rtie_pair` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
 | `pnp8` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
 | `bg_res` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
+| `rvcm` | yes | 0 | match uniquely | die-coverage rules only | match | pass / pass / 0 / pass |
 
 Die-coverage rules (whole-die density, reported on any single cell, `docs/PAD_STRUCTURES.md` 14.2): `DCF.1b`, `DCF.1d`,
 `PL.8`, `M1.4` to `M5.4`, `MT.3`. The shared flow runs the deck without the density deck and reports 743 rules with no
@@ -63,8 +72,8 @@ Constraints of the task file:
 | Constraint | Status |
 | --- | --- |
 | Metal1 / Metal2 only | all cells **[V]** (layers of every GDS file read back) |
-| width about 70 um for pad primitives | widest pad primitive `capm_pair` 50.68 um, `deg_r6` 43.40 um **[V]** |
-| slot primitives under `papst_text` 33 um high or less | `pnp8` 29.84, `capb_cb` 17.77, `bg_res` 16.72 um **[V]**; `capb_vref` / `capb_vcm` go outside the art box (g2-slot), 41.77 / 29.77 um |
+| width about 70 um for pad primitives | widest pad primitive `capm_pair` 50.68 um, `deg_r6` 43.40 um; fit in the pads' free zones D0-D3: `PRIMITIVES.md` section 6 **[V]** |
+| slot primitives under `papst_text` 33 um high or less | `pnp8` 29.84, `bg_res` 18.08 um **[V]**; `capb_cb` (17.77) and `rvcm` (14.49) now go outside the box (DEVICES.md v3); `capb_vref` / `capb_vcm` go outside the art box (g2-slot), 41.77 / 29.77 um |
 | Dualgate, 6 V spacings, no deep n-well | Dualgate over every cell except `pnp8` (the PDK's PNP cell has none; the device has no 6 V variant, and both LVS decks extract it as `pnp_05p00x05p00`); no DNWELL and no Via2 / Metal3 to Metal5 in any cell (checked on the GDS files) **[V]** |
 | common centroid / interdigitated, dummies at both ends, same orientation and current direction | `deg_r6`/`deg_r4`, `bg_res`: common centroid in x, mirrored current direction, 2 dummies per end; `rser_pair`, `rtie_pair`: 1 dummy per end; `pnp8`: 3 x 3 centroid; `capl_pair` / `capm_pair`: mirror-symmetric pairs **[V]** by construction (`PRIMITIVES.md`) |
 | no routing over matched devices | no metal over resistor bodies or PNP emitters other than their own; the `ea` strip of `pnp8` crosses the bottom-centre Q2 emitter on Metal2 (no via) **[V]** |
@@ -92,8 +101,9 @@ noted.
 
 ## Open problems
 
-- **Bandgap:** `bg_res` values and `pnp8` device size are provisional until g2-slot designs the GF180 bandgap. The
-  generators take new values in one line of `run_all.sh`. A 10 x 10 um emitter would not fit the strip as 3 x 3.
+- **Bandgap:** `bg_res` / `rvcm` use 7.90 um unit stripes; their heads (2.1 % of the resistance, TC -7.9e-3 / K in
+  the model) make the chains' TC about -1.09e-3 / K instead of -0.97e-3 / K of the pads' stripes. The bandgap and vcm
+  should be re-simulated with the drawn segments. RVCM in its own cell matches `bg_res` only as two separate rows do. A 10 x 10 um emitter would not fit the strip as 3 x 3.
 - **Resistor matching cannot be simulated:** the PDK's `ppolyf_u_1k` model has no mismatch parameters
   (`sm141064.ngspice`: `mc_rsh_ppolyf_u_1k = 0`, `mc_dw_ppolyf_u_1k = 0`; only global corners). Matching of the
   degeneration resistors is by layout only. **[V]** for the model, **[I]** for the consequence.
@@ -116,7 +126,7 @@ cd <repository root>
 pip install --break-system-packages docopt-ng
 export USER=root
 source .designinit
-bash scripts/primitives/passives/run_all.sh            # all 11 cells: generate, check, draw (about 3 min)
+bash scripts/primitives/passives/run_all.sh            # all 16 cells: generate, check, draw (about 6 min)
 bash scripts/primitives/passives/run_all.sh deg_r6     # one cell
 ```
 

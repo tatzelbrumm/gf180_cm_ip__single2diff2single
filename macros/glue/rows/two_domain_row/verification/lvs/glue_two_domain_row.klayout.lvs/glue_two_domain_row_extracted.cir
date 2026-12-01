@@ -1,0 +1,63 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:32
+
+.SUBCKT glue_two_domain_row drv_in drv_out inv_a inv_y nand_a nand_b nand_y
++ sw_en sw_in sw_out vdd3 vdd5 vss
+M$1 \$18 \$12 vdd3 vdd3 pfet_03v3 L=1.03U W=1.08U AS=0.4752P AD=0.5292P
++ PS=3.04U PD=3.14U
+M$2 inv_y inv_a vdd3 vdd3 pfet_03v3 L=0.28U W=2.76U AS=0.966P AD=0.966P
++ PS=5.54U PD=5.54U
+M$4 nand_y nand_a vdd3 vdd3 pfet_03v3 L=0.28U W=2.76U AS=0.966P AD=0.7176P
++ PS=5.54U PD=3.8U
+M$6 nand_y nand_b vdd3 vdd3 pfet_03v3 L=0.28U W=2.76U AS=0.7176P AD=1.0764P
++ PS=3.8U PD=5.7U
+M$8 \$7 drv_in vdd3 vdd3 pfet_03v3 L=0.28U W=2.76U AS=0.966P AD=0.966P PS=5.54U
++ PD=5.54U
+M$10 \$15 \$7 vdd3 vdd3 pfet_03v3 L=0.28U W=11.04U AS=3.1188P AD=3.45P
++ PS=16.94U PD=17.42U
+M$18 drv_out \$15 vdd3 vdd3 pfet_03v3 L=0.28U W=44.16U AS=11.73P AD=12.0612P
++ PS=62.54U PD=63.02U
+M$50 \$22 \$23 vdd3 vdd3 pfet_03v3 L=0.28U W=5.52U AS=1.794P AD=1.6836P PS=9.5U
++ PD=9.34U
+M$54 \$23 sw_en vdd3 vdd3 pfet_03v3 L=0.28U W=5.52U AS=1.794P AD=1.6836P
++ PS=9.5U PD=9.34U
+M$58 vdd3 \$5 \$14 vdd3 pfet_03v3 L=1.03U W=1.08U AS=0.5292P AD=0.4752P
++ PS=3.14U PD=3.04U
+M$59 vdd3 \$8 \$16 vdd3 pfet_03v3 L=1.03U W=1.08U AS=0.5292P AD=0.4752P
++ PS=3.14U PD=3.04U
+M$60 \$24 \$27 vdd5 vdd5 pfet_05v0 L=0.5U W=4U AS=1.4P AD=1.04P PS=7.4U PD=5.04U
+M$62 \$32 \$24 vdd5 vdd5 pfet_05v0 L=0.5U W=4U AS=1.04P AD=1.4P PS=5.04U PD=7.4U
+M$64 sw_in \$24 sw_out vdd5 pfet_05v0 L=0.5U W=24U AS=7.32P AD=7.32P PS=32.44U
++ PD=32.44U
+M$68 vdd5 \$27 \$21 vdd5 pfet_05v0 L=0.5U W=0.5U AS=0.22P AD=0.13P PS=1.88U
++ PD=1.02U
+M$69 \$27 \$21 vdd5 vdd5 pfet_05v0 L=0.5U W=0.5U AS=0.13P AD=0.22P PS=1.02U
++ PD=1.88U
+M$70 inv_y inv_a vss vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$72 vss nand_a \$3 vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.52P PS=4.4U PD=3.04U
+M$74 nand_y nand_b \$3 vss nfet_03v3 L=0.28U W=2U AS=0.52P AD=0.775P PS=3.04U
++ PD=4.55U
+M$76 \$5 \$14 vss vss nfet_03v3 L=1.03U W=1U AS=0.49P AD=0.44P PS=2.98U PD=2.88U
+M$77 \$7 drv_in vss vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$79 \$15 \$7 vss vss nfet_03v3 L=0.28U W=8U AS=2.26P AD=2.5P PS=13.52U PD=14U
+M$87 drv_out \$15 vss vss nfet_03v3 L=0.28U W=32U AS=8.5P AD=8.74P PS=50U
++ PD=50.48U
+M$119 \$8 \$16 vss vss nfet_03v3 L=1.03U W=1U AS=0.49P AD=0.44P PS=2.98U
++ PD=2.88U
+M$120 vss \$18 \$12 vss nfet_03v3 L=1.03U W=1U AS=0.44P AD=0.49P PS=2.88U
++ PD=2.98U
+M$121 \$22 \$23 vss vss nfet_03v3 L=0.28U W=4U AS=1.3P AD=1.22P PS=7.6U PD=7.44U
+M$125 \$23 sw_en vss vss nfet_03v3 L=0.28U W=4U AS=1.3P AD=1.22P PS=7.6U
++ PD=7.44U
+M$129 sw_out \$32 sw_in vss nfet_05v0 L=0.6U W=24U AS=7.32P AD=7.32P PS=32.44U
++ PD=32.44U
+M$133 \$24 \$27 vss vss nfet_05v0 L=0.6U W=2U AS=0.7P AD=0.52P PS=4.4U PD=3.04U
+M$135 \$32 \$24 vss vss nfet_05v0 L=0.6U W=2U AS=0.52P AD=0.7P PS=3.04U PD=4.4U
+M$137 \$21 \$22 vss vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U
++ PD=4.88U
+M$138 \$27 \$23 vss vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U
++ PD=4.88U
+D$139 vss sw_en diode_nd2ps_03v3 A=0.209P P=1.83U
+D$140 vss drv_in diode_nd2ps_03v3 A=0.209P P=1.83U
+D$141 sw_en vdd3 diode_pd2nw_03v3 A=0.2295P P=1.93U
+D$142 drv_in vdd3 diode_pd2nw_03v3 A=0.2295P P=1.93U
+.ENDS glue_two_domain_row

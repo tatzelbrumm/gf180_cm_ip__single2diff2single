@@ -2,7 +2,7 @@
 * SPDX-License-Identifier: Apache-2.0
 * slot_16 (gf180mcuD, g2-slot 2026-12-01): the slot circuit of Chipalooza #3 slot 16, port of IHP slot_7.
 *   harness enable + dig_in0..6 -> s16_ctrl (mode decode, level shifts, switch matrix, en_3v3 to the pads)
-*   oa_core_pd (Oguey-Aebischer, default) / bg_core_pd (bandgap, d6 with the key) -> bias_dist_pd: iout0 -> pad_ref_rb, iout1 -> S2D iref,
+*   oa_core_pd (Oguey-Aebischer, default) / bg_core_pd (bandgap, d6 with the key; it always runs for vcm) -> bias_dist_pd: iout0 -> pad_ref_rb, iout1 -> S2D iref,
 *   iout2 -> D2S iref; pad_ref_rb -> vcm (S2D vcm = D2S vref) and vref (S2D vref) through switches T9 / T10;
 *   vcm / vref wired to analog_bus2 / 3 (the harness's per-slot bus switch is the off switch), as in IHP slot 7.
 * Supplies: every analog block on vdd_5v0 / vss_5v0 (= the pads' DVDD ring behind the slot's power gate), logic on
@@ -16,12 +16,12 @@
 + s16_an_1_vinp s16_an_1_vinn s16_an_1_vref s16_an_1_iref s16_an_1_en_3v3 s16_an_1_en_3v3_b
 + dig_out0 dig_out1 dig_out2 dig_out3 dig_out4 dig_out5 dig_out6 dig_out7 dig_out8 dig_out9 dig_out10 dig_out11
 XC vdd_3v3 vdd_5v0 vss_5v0 enable dig_in0 dig_in1 dig_in2 dig_in3 dig_in4 dig_in5 dig_in6
-+ en_3v3 en_3v3_b en5 en5_b oa5 oa5_b bg5 bg5_b
++ en_3v3 en_3v3_b en5 en5_b oa5 oa5_b bg5 bg5_b bs5 bs5_b
 + s16_an_0_outp s16_an_0_outn s16_an_1_vinp s16_an_1_vinn analog_bus0 analog_bus1 vcm_rb vref_rb vcm vref s16_ctrl
 XOA vdd_5v0 vss_5v0 vpg_oa vpc_oa oa5 oa5_b oa_core_pd
 XBG vdd_5v0 vss_5v0 vpg_bg vpc_bg bg5 bg5_b bg_core_pd
-XD vdd_5v0 vss_5v0 vpg_oa vpc_oa vpg_bg vpc_bg irb s16_an_0_iref s16_an_1_iref en5_b en5_b en5_b bias_dist_pd
-XR vdd_5v0 vss_5v0 irb vcm_rb vref_rb en5 en5_b pad_ref_rb
+XD vdd_5v0 vss_5v0 vpg_oa vpc_oa vpg_bg vpc_bg irb s16_an_0_iref s16_an_1_iref ivcm en5_b en5_b en5_b bs5 bs5_b bias_dist_pd
+XR vdd_5v0 vss_5v0 irb ivcm vcm_rb vref_rb en5 en5_b pad_ref_rb
 * pad-side vcm / vref pulled to vss while the slot is disabled (the switches T9 / T10 are open then, and nothing else
 * holds the pads' nets; in ext mode en5_b = 0, so the external feed on analog_bus2 / 3 is not loaded)
 XPDV vcm en5_b vss_5v0 vss_5v0 nfet_06v0 W=1u L=1u nf=1

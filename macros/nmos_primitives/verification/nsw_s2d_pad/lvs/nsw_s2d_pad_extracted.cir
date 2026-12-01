@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:37
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:58
 
 .SUBCKT nsw_s2d_pad en_3v3 en_3v3_b iref ni vbnc vcm voutn voutp vss
 M$1 ni en_3v3 iref vss nfet_06v0 L=1U W=2U AS=0.96P AD=0.96P PS=4.96U PD=4.96U

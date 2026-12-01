@@ -1,6 +1,6 @@
 # Slot 16 interface: every net between the slot and the two custom pads (g2-slot)
 
-Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/g2-slot`. Written 2026-12-01 15:10 UTC as
+Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/g2-slot`. Written 2026-12-01 15:10 UTC (updated 18:50 UTC: constant vcm) as
 the first deliverable of the session `g2-slot` (`docs/launch/G2_slot_TASK.md` on `migration`). Pad sessions: check
 your assumptions against this file; where you need something different, say so (message to the coordinator or a
 note in your SUMMARY) and this file is changed, not your pad silently.
@@ -39,8 +39,8 @@ Slot pin names are those of `slot16_wrapper` (labels on layer 42/10 at x = 2.24 
 | --- | --- | --- | --- | --- | --- | --- |
 | `s16_an_0_outp` (312.165) | `outp` | in | analog, 0 .. DVDD; common mode `vcm` | loop switches to `s16_an_1_vinp`/`vinn`, monitor switches to `analog_bus0`/`1` (switch matrix, section 4) | pad drives; slot load per output: switches + route, **target <= 0.5 pF** [A] (IHP limit was 0.5 pF per output) | slot switches unpowered: their 6 V NMOS/PMOS gates at 0 V; drain-bulk diodes to `vdd_5v0` (= 0 V) conduct if `outp` > ~0.5 V. Pad should be disabled then (en low), so `outp` is pulled to rails by the pad's own off state, see note N1 |
 | `s16_an_0_outn` (307.165) | `outn` | in | as `outp` | as `outp` | as `outp` | as `outp` |
-| `s16_an_0_vcm` (302.165) | `vcm` | out | DC, gate voltage, provisional **1.2 .. 1.6 V** [A], tracks the pads (replica) | replica bias `vcm` (same net as `s16_an_1_vref`), with bypass MOS capacitors in the slot; output resistance **<= 30 kOhm** [A] (IHP: 22 .. 35 kOhm) | gates only, no DC current [A] | 0 V (replica off: pulled to `vss`; unpowered: discharged through the slot's devices) |
-| `s16_an_0_vref` (297.165) | `vref` | out | DC, gate voltage, provisional **0.5 .. 0.7 V** [A] (IHP 0.44 .. 0.60 V), replica of the S2D input edge | replica bias `vref`, bypass capacitors in the slot, **<= 30 kOhm** | gates only | 0 V |
+| `s16_an_0_vcm` (302.165) | `vcm` | out | DC, gate voltage, **1.12 V, within 1.08 .. 1.15 V over all corners and 3.0 .. 5.5 V** (interface value set by the coordinator, `docs/migration/coordinator/LIMIT_CHANGES.md`, revised 17:57 UTC; slot: 1.082 .. 1.144 V over joint corners) | bandgap current x `ppolyf_u_1k_6p0` resistor, buffered by a unit-device OTA (same net as `s16_an_1_vref`), with bypass MOS capacitors in the slot; output resistance **<= 30 kOhm** [A] | gates only, no DC current [A] | 0 V (replica off: pulled to `vss`; unpowered: discharged through the slot's devices) |
+| `s16_an_0_vref` (297.165) | `vref` | out | DC, gate voltage, **0.48 .. 0.82 V** over joint corners (0.60 V typical 3.3 V), replica of the S2D fold node (input range from about 0 V, IHP choice); **open: the input pad's need** (asked 18:45 UTC) | replica bias `vref`, bypass capacitors in the slot, **<= 30 kOhm** | gates only | 0 V |
 | `s16_an_0_iref` (292.165) | `iref` | out (sources current) | **5 uA nominal** sourced into the pad; node voltage set by the pad's NMOS diode to `DVSS`, expected 0.7 .. 1.4 V | PMOS cascode mirror leg of the distribution on `vdd_5v0`; current follows the selected reference (Oguey-Aebischer default, bandgap fallback) | the pad sinks it in an NMOS diode (`nfet_06v0`) to `DVSS` | 0 A (the leg is off, high impedance). The pad must pull its diode gate to `DVSS` itself when disabled (as `PadEnable/BiasRefEnable`), not rely on the slot |
 | `s16_an_0_en_3v3` (287.165) | `en_3v3` | out | logic, 0 / `vdd_3v3`, active high | mode block (section 4), CMOS driver on `vdd_3v3` | gate input of the pad's level shifter / enable inverter on its `VDD` (`vddd`) | **low**: see the rule below |
 | `s16_an_0_en_3v3_b` (282.165) | `en_3v3_b` | out | logic, 0 / `vdd_3v3`, complement of `en_3v3` | same driver | gate input | **low as well** (no supply): see the rule below |
@@ -116,6 +116,6 @@ disconnected, `vcm` / `vref` on `analog_bus2` / `3`.
 - **N3, iref compliance.** The slot's PMOS cascode legs keep 5 uA (within 1 % [A], to be verified) for pad-side node
   voltages from 0 V up to `vdd_5v0` - 1.0 V at the worst corner [A, to be verified]; at 3.0 V ring that is >= 2.0 V,
   well above the pad's diode voltage.
-- **N4, values in this file that are provisional:** the `vcm` / `vref` windows (they follow the pad designs, the
-  slot replicates what the pads need), the 0.5 pF load target, the output resistance. The pin names, directions,
+- **N4, values in this file that are provisional:** the input pad's `vref`, the 0.5 pF load target, the output
+  resistance. `vcm` is fixed at 1.12 V (coordinator). The pin names, directions,
   supplies and the enable rule are not provisional.

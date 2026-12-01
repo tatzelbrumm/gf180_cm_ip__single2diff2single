@@ -86,7 +86,7 @@ def cc_rows(counts, nrows):
     return out
 
 
-def cc_grid(counts, nrows, ncols, weights=None, iters=60000, seed=1):
+def cc_grid(counts, nrows, ncols, weights=None, iters=60000, seed=1, yscale=2.0):
     """Place single fingers on an nrows x ncols grid (rest: dummies '*') so that every device's centroid
     is as close as possible to the grid centre (x in finger pitches, y in rows; y counts 2x, as a row is
     about two finger pitches high), weighted by weights[device]; then, among equal centroids, as few
@@ -109,7 +109,7 @@ def cc_grid(counts, nrows, ncols, weights=None, iters=60000, seed=1):
             if d == "*":
                 continue
             a = acc.setdefault(d, [0.0, 0.0, 0])
-            a[0] += c - xc; a[1] += 2 * (r - yc); a[2] += 1
+            a[0] += c - xc; a[1] += yscale * (r - yc); a[2] += 1
         cc = sum(w.get(d, 1.0) * ((a[0] / a[2]) ** 2 + (a[1] / a[2]) ** 2) for d, a in acc.items())
         br = sum(1 for r in range(nrows) for c in range(ncols - 1)
                  if f[r * ncols + c] != f[r * ncols + c + 1])
@@ -218,7 +218,7 @@ def finger_row(seq, devs, dummy_gate, end_dummies=1, outer=("vss", "vdd"), dummy
 # ---- primitives ------------------------------------------------------------------------------------
 def nmirror(name="nmirror", legs=None, drains=None, gate="ni", source="vss", w=1.5, l=6.0, rows=1,
             dummy_gate=None, end_dummies=1, ring=None, extra=None, extra_row=False, gates=None,
-            side=None, **kw):
+            side=None, grid=None, **kw):
     """NMOS current-mirror array, common source, one gate net, ratios in legs (2 fingers of w x l).
     legs: {device: number of legs}; drains: {device: drain net}. A device whose drain net equals
     the gate net is the diode (strapped in the side gap). extra: {device: (drain, fingers, w)}:
@@ -226,7 +226,11 @@ def nmirror(name="nmirror", legs=None, drains=None, gate="ni", source="vss", w=1
     row 0 (not part of the common centroid; for a non-critical ratio such as a cascode bias)."""
     legs = legs or dict(NI=2, NBP=2, NABP=2, NBPC=1)
     drains = drains or dict(NI="ni", NBP="vbp", NABP="vabp", NBPC="vbpc")
-    seqs = cc_rows(legs, rows)
+    if grid:      # legs placed on a rows x cols grid by search (cc_grid), rows physical west to east
+        seqs = cc_grid(legs, grid[0], grid[1], weights=dict.fromkeys(legs, 1.0), yscale=0.7)
+        seqs = [q if r % 2 == 0 else q[::-1] for r, q in enumerate(seqs)]   # undone below
+    else:
+        seqs = cc_rows(legs, rows)
     dg = dummy_gate or gate
     gmap = dict(gates or {})
     for d in list(legs) + list(side or {}):
@@ -277,21 +281,24 @@ def nmirror_tree_slot(**k):
 
 
 def nmirror_tree_pad(**k):
-    """The same mirror, pad form: two rows, point-symmetric (2-D common centroid) for NI, NBP, NABP;
-    BN (2 legs, gate `vbn`) and NBPC (strip) in a third, short row (keeps the width near 70 um)."""
-    args = dict(legs=TREE_LEGS, drains=TREE_DRAINS, extra=TREE_EXTRA, side=dict(BN=2), gates=dict(BN="vbn"))
+    """The same mirror, pad form: NI, NBP, NABP (8 legs and one dummy leg) on a 3 x 3 grid of legs placed by
+    search for common centroids (cc_grid); BN (2 legs, gate `vbn`) and NBPC (strip) in a fourth, short row.
+    Width under 70 um for the pad's device zone."""
+    args = dict(legs=TREE_LEGS, drains=TREE_DRAINS, extra=TREE_EXTRA, side=dict(BN=2), gates=dict(BN="vbn"),
+                grid=(3, 3))
     args.update(k)
     args.setdefault("extra_row", True)
-    return nmirror(name="nmirror_tree_pad", rows=2, **args)
+    return nmirror(name="nmirror_tree_pad", rows=3, **args)
 
 
 def nsink_d2s_pad(**k):
     """Fold sinks of the output pad's DDA (`d2s_mpdda_pd` XSX, XSY: 36 um / 6 um each, gate `vbn`,
     drains `x`, `y`, source `vss`; `g2-output-pad` matching group G4) in legs of 2 x 4.5 um / 6 um,
-    4 legs each, two rows point-symmetric."""
-    args = dict(legs=dict(SX=4, SY=4), drains=dict(SX="x", SY="y"), gate="vbn", w=4.5, l=6.0)
+    4 legs each, on a 3 x 3 grid of legs (one dummy leg in the centre) placed by search: SX and SY both
+    centred. Width under 70 um."""
+    args = dict(legs=dict(SX=4, SY=4), drains=dict(SX="x", SY="y"), gate="vbn", w=4.5, l=6.0, grid=(3, 3))
     args.update(k)
-    return nmirror(name="nsink_d2s_pad", rows=2, **args)
+    return nmirror(name="nsink_d2s_pad", rows=3, **args)
 
 
 def ncasc_d2s_pad(w=7.5, l=3.0, **k):
@@ -341,28 +348,17 @@ def oa_triode_slot(w=1.0, l=17.5, **k):
 # Replica bias of the slot (claude/g2-slot, macros/pad_ref_rb/netlist/source/pad_ref_rb.spice, DEVICES.md v2,
 # 0c6abd5; sizes provisional there: they copy the input pad).
 def nmirror_rb_slot(w=1.2, l=6.0, **k):
-    """Replica tree row on gate `ni` (`bias_tree_rb`, `vcm_rb`, `vref_s2d_rb`; L 6 um): NI (diode `ni`,
-    6 um), NBP (`vbp`, 2.4 um), SH1 + SH2 (both drain `gh`, 2 x 2.4 um), SY (`xp`, 6 um), in fingers of
-    1.2 um (the common unit of 6 and 2.4 um): NI 5, NBP 2, SH 4, SY 5 fingers. Legs (two fingers around
-    the drain) where the count allows, 1-D common centroid; the odd fingers of NI and SY sit next to the
-    centre, with a diffusion break each. SF (`vref`, 2 um) as its own strip of 2 x 1.0 um at the east
-    end. Source `vss`; dummies at both ends on `ni`."""
-    devs = dict(I=dict(s="vss", d="ni", g="ni"), P=dict(s="vss", d="vbp", g="ni"),
-                H=dict(s="vss", d="gh", g="ni"), Y=dict(s="vss", d="xp", g="ni"))
-    half = symmetric(dict(I=2, Y=2, H=2, P=1))        # legs
-    mid = len(half) // 2                              # the single P leg
-    seq = []
-    for k_, x in enumerate(half):
-        if k_ == mid:
-            seq += ["I", x, x, "Y"]                   # odd fingers of NI and SY around the centre leg
-        else:
-            seq += [x, x]
+    """Replica tree row on gate `ni` (`bias_tree_rb`, `vref_s2d_rb`; `g2-slot` DEVICES.md v3, L 6 um): NI
+    (diode `ni`, 6 um) and NBP (`vbp`, 2.4 um) in fingers of 1.2 um (their common unit): NI 5, NBP 2, in
+    the order NI NI NBP NI NBP NI NI, which centres both exactly (two diffusion breaks); SF (`vref`, 2 um) as
+    its own strip of 2 x 1.0 um at the east end. Source `vss`; dummies at both ends on `ni`."""
+    devs = dict(I=dict(s="vss", d="ni", g="ni"), P=dict(s="vss", d="vbp", g="ni"))
+    seq = list("IIPIPII")
     row = finger_row(seq, devs, dummy_gate="ni")
     row.append(Segment(["vss", "vref", "vss"], ["ni", "ni"], w=1.0))
     spec = ArraySpec(name="nmirror_rb_slot", rows=[row], w=w, l=l, polarity="n", ring_net="vss", **k)
     spec.meta = dict(kind="finger_row", pattern=["".join(seq) + " + SF"],
-                     legend=dict(NI="I", NBP="P", SH="H", SY="Y", SF="SF strip"),
-                     devices=dict(NI=devs["I"], NBP=devs["P"], SH=devs["H"], SY=devs["Y"]),
+                     legend=dict(NI="I", NBP="P", SF="SF strip"), devices=dict(NI=devs["I"], NBP=devs["P"]),
                      dummy_gate="ni", end_dummies=1)
     return spec
 
@@ -376,27 +372,25 @@ def nmirror_bd_slot(**k):
 
 
 def nfold_rb_slot(w=10.0, l=2.0, **k):
-    """Fold replicas of the replica bias on gate `vbnc`, drain `vdd`: CY (s `xp`, 10 / 2 um, one fold
-    cascode unit) and F (s `vref`, 40 / 2 um = 4 units), unit finger 10 / 2 um, pattern F F CY F F;
-    BNC (the `vbnc` diode, 1 / 15 um) as its own strip at the east end. Dummies on `vbnc`."""
-    devs = dict(F=dict(s="vref", d="vdd", g="vbnc"), C=dict(s="xp", d="vdd", g="vbnc"),
-                B=dict(s="vss", d="vbnc", g="vbnc", w=1.0, l=15.0))
-    seq = ["F", "F", "C", "F", "F"]
-    row = finger_row(seq, devs, dummy_gate="vbnc")
+    """Fold replica of the `vref` follower (`vref_s2d_rb`, `g2-slot` DEVICES.md v3): F (d `vdd`, g `vbnc`,
+    s `vref`, 40 / 2 um = 4 fingers of 10 um, the pad's fold cascode unit); BNC (the `vbnc` diode, 1 / 15 um)
+    as its own strip at the east end. End dummies on `vdd`."""
+    devs = dict(F=dict(s="vref", d="vdd", g="vbnc"))
+    row = finger_row(list("FFFF"), devs, dummy_gate="vbnc")
     row.append(Segment(["vss", "vbnc"], ["vbnc"], w=1.0, l=15.0))
     spec = ArraySpec(name="nfold_rb_slot", rows=[row], w=w, l=l, polarity="n", ring_net="vss", **k)
-    spec.meta = dict(kind="finger_row", pattern=["FFCFF + BNC"], legend=dict(F="F", CY="C", BNC="B"),
-                     devices=dict(F=devs["F"], CY=devs["C"], BNC=devs["B"]), dummy_gate="vbnc", end_dummies=1)
+    spec.meta = dict(kind="finger_row", pattern=["FFFF + BNC"], legend=dict(F="F", BNC="strip"),
+                     devices=dict(F=devs["F"]), dummy_gate="vbnc", end_dummies=1)
     return spec
 
 
 def oa_nsmall_slot(**k):
     """The small NMOS of the Oguey-Aebischer core (`oa_core_pd`, claude/g2-slot): MC10 (d `vpc`, g `vbr`,
     s `d10`, 10 / 1 um), MS2 (d `ks`, g `vbr`, s `vss`, 10 / 1 um), MS3 (d `vpc`, g `ks`, s `vss`,
-    0.5 / 2 um), SKS (d `ks`, g `en_b`, s `vss`, 1 / 0.7 um). Not matched: one strip each, no dummies."""
+    0.5 / 2 um), SKS (d `ks`, g `en_b`, s `vss`, 1 / 1 um, v3). Not matched: one strip each, no dummies."""
     segs = [Segment(["d10", "vpc"], ["vbr"], w=10.0, l=1.0),
             Segment(["vss", "ks"], ["vbr"], w=10.0, l=1.0),
-            Segment(["vss", "ks"], ["en_b"], w=1.0, l=0.7),
+            Segment(["vss", "ks"], ["en_b"], w=1.0, l=1.0),
             Segment(["vss", "vpc"], ["ks"], w=0.5, l=2.0)]
     spec = ArraySpec(name="oa_nsmall_slot", rows=[segs], w=10.0, l=1.0, polarity="n", ring_net="vss", **k)
     spec.meta = dict(kind="strips", pattern=["MC10 | MS2 | SKS | MS3"], legend={})
@@ -404,35 +398,42 @@ def oa_nsmall_slot(**k):
 
 
 def nsw_rb_slot(**k):
-    """NMOS switches of the replica bias (1 / 0.7 um each): TGN (`iref` - `ni`, gate `en`), TDN (`ni` -
+    """NMOS switches of the replica bias (1 / 1 um each, `g2-slot` DEVICES.md v3): TGN (`iref` - `ni`, gate `en`), TDN (`ni` -
     `vss`, gate `en_b`), SPD of `vcm_rb` (`vcm` - `vss`, `en_b`), SPD of `vref_s2d_rb` (`vref` - `vss`,
     `en_b`). Strips share a terminal where the nets allow."""
-    segs = [Segment(["iref", "ni", "vss", "vcm"], ["en", "en_b", "en_b"], w=1.0, l=0.7),
-            Segment(["vss", "vref"], ["en_b"], w=1.0, l=0.7)]
-    spec = ArraySpec(name="nsw_rb_slot", rows=[segs], w=1.0, l=0.7, polarity="n", ring_net="vss", **k)
+    segs = [Segment(["iref", "ni", "vss", "vcm"], ["en", "en_b", "en_b"], w=1.0, l=1.0),
+            Segment(["vss", "vref"], ["en_b"], w=1.0, l=1.0)]
+    spec = ArraySpec(name="nsw_rb_slot", rows=[segs], w=1.0, l=1.0, polarity="n", ring_net="vss", **k)
     spec.meta = dict(kind="strips", pattern=["TGN TDN SPDcm | SPDref"], legend={})
     return spec
 
 
 # Input pad (claude/g2-input-pad, docs/migration/g2-input-pad/DEVICES.md, macros/gf180mcu_IOPadSingle2Diff/
 # netlist/source/s2d_mpdda.spice and s2d_pd.spice, 2026-12-01).
-def nsink_s2d_pad(rows=3, cols=6, **k):
+def nsink_s2d_pad(rows=3, cols=6, name="nsink_s2d_pad", **k):
     """Matching group S of the input pad: 17 identical fingers 6 / 6 um on gate `vbn`, source `vss`:
     SX 5 (`x`), SY 5 (`y`), SXC 3 (`xc`), SYC 3 (`yc`), BN 1 (the `vbn` diode). All counts are odd, so
-    no symmetric pattern centres them all; cc_grid places them on a 3 x 6 grid by search, SX and SY
-    weighted most (their difference sets the offset). Neighbours of different devices share their
+    no symmetric pattern centres them all; cc_grid places them on a 3 x 6 grid by search (for the pad's device
+    zone D0, 70 x 54.75 um), SX and SY weighted most (their difference sets the offset). `nsink_s2d_narrow`
+    is the same group on a 6 x 3 grid. Neighbours of different devices share their
     source where the orientation allows, else the diffusion breaks. Dummies at the row ends on `vbn`."""
     devs = dict(X=dict(s="vss", d="x", g="vbn"), Y=dict(s="vss", d="y", g="vbn"),
                 P=dict(s="vss", d="xc", g="vbn"), Q=dict(s="vss", d="yc", g="vbn"),
                 B=dict(s="vss", d="vbn", g="vbn"), **{"*": dict(s="vss", d="vss", g="vbn")})
     grid = cc_grid(dict(X=5, Y=5, P=3, Q=3, B=1), rows, cols, weights=dict(X=10, Y=10, P=2, Q=2, B=1))
     rws = [finger_row(q, devs, dummy_gate="vbn") for q in grid]          # grid rows are physical (west to east)
-    spec = ArraySpec(name="nsink_s2d_pad", rows=rws, w=6.0, l=6.0, polarity="n", ring_net="vss", **k)
+    spec = ArraySpec(name=name, rows=rws, w=6.0, l=6.0, polarity="n", ring_net="vss", **k)
     spec.meta = dict(kind="cc_grid", pattern=["".join(q) for q in grid],
                      legend=dict(SX="X", SY="Y", SXC="P", SYC="Q", BN="B"),
                      devices=dict(SX=devs["X"], SY=devs["Y"], SXC=devs["P"], SYC=devs["Q"], BN=devs["B"]),
                      dummy_gate="vbn", end_dummies=1)
     return spec
+
+
+def nsink_s2d_narrow(**k):
+    """Input pad sink group S (as `nsink_s2d_pad`) on a 6 x 3 grid: narrower and taller, for the narrow strip of
+    the input pad's moved-block variant (still wider than 37 um at L 6 um with end dummies)."""
+    return nsink_s2d_pad(rows=6, cols=3, name="nsink_s2d_narrow", **k)
 
 
 def ncasc_s2d_pad(**k):
@@ -452,11 +453,12 @@ def ncasc_s2d_pad(**k):
 
 def nmirror_tree_s2d_pad(**k):
     """Input pad tree on gate `ni` (`s2d_bias_tree`): NI (diode, 6 / 6 um) and NBP (`vbp`, 6 / 6 um) in legs of
-    2 x 1.5 um, two rows point-symmetric; NBPC (`vbpc`, 2.4 / 6 um) as a strip of 2 x 1.2 um in a third row."""
+    2 x 1.5 um, one leg per row in four rows (NI, NBP centred in y: narrow, for the 37 um strip of the input
+    pad); NBPC (`vbpc`, 2.4 / 6 um) as a strip of 2 x 1.2 um in a fifth row."""
     args = dict(legs=dict(NI=2, NBP=2), drains=dict(NI="ni", NBP="vbp"), extra=dict(NBPC=("vbpc", 2, 1.2)),
-                extra_row=True)
+                extra_row=True, grid=(4, 1))
     args.update(k)
-    return nmirror(name="nmirror_tree_s2d_pad", rows=2, **args)
+    return nmirror(name="nmirror_tree_s2d_pad", rows=4, **args)
 
 
 def nsw_s2d_pad(**k):
@@ -469,6 +471,20 @@ def nsw_s2d_pad(**k):
             Segment(["vss", "vbnc"], ["vbnc"], w=1.0, l=15.0)]
     spec = ArraySpec(name="nsw_s2d_pad", rows=[segs], w=1.0, l=1.0, polarity="n", ring_net="vss", **k)
     spec.meta = dict(kind="strips", pattern=["TGN | TDN | TPN TNN | BNC"], legend={})
+    return spec
+
+
+def nen_s2d_pad(**k):
+    """Enable devices of the input pad (`s2d_en`, `g2-input-pad`): IN (d `en_b`, g `en_3v3`, s `vss`, 2 / 1 um) and
+    the keeper KP (d `en_3v3`, g `en_b`, s `vss`, 1 / 50 um). Layout decision: KP is drawn as two fingers of
+    1 / 25 um in series (internal node `kpm`), one per row, so that the cell fits the 37 um strip; the
+    schematic should be back-annotated (two series devices, or L 50 um kept if the simulation shows no
+    difference)."""
+    r0 = [Segment(["vss", "en_b"], ["en_3v3"], w=2.0, l=1.0)]
+    r1 = [Segment(["en_3v3", "kpm"], ["en_b"], w=1.0, l=25.0)]
+    r2 = [Segment(["kpm", "vss"], ["en_b"], w=1.0, l=25.0)]
+    spec = ArraySpec(name="nen_s2d_pad", rows=[r0, r1, r2], w=1.0, l=25.0, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="strips", pattern=["IN", "KP (upper half)", "KP (lower half)"], legend={})
     return spec
 
 
@@ -547,9 +563,11 @@ PRIMITIVES = {
     "oa_nsmall_slot": oa_nsmall_slot,
     "nsw_rb_slot": nsw_rb_slot,
     "nsink_s2d_pad": nsink_s2d_pad,
+    "nsink_s2d_narrow": nsink_s2d_narrow,
     "ncasc_s2d_pad": ncasc_s2d_pad,
     "nmirror_tree_s2d_pad": nmirror_tree_s2d_pad,
     "nsw_s2d_pad": nsw_s2d_pad,
+    "nen_s2d_pad": nen_s2d_pad,
     "nab_d2s_pad": nab_d2s_pad,
     "nmisc_d2s_pad": nmisc_d2s_pad,
     "bg_npair_slot": bg_npair_slot,
