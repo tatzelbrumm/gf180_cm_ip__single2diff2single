@@ -40,11 +40,14 @@ STUB_LABELS = {f"ng{i}" for i in range(8)} | {f"pg{i}" for i in range(8)}
 RTIE_AT = (11.0, 214.0)
 
 
-def build(b, defect=None):
+def build(b, defect=None, pad_gds=PAD_GDS, pad_cell="gf180_cm_io__asig_in", ana_riser=True, drop=()):
     """Draw s2d_pad_in into Builder b (its cell is the top). Returns a dict of key coordinates.
+    pad_gds / pad_cell: the gutted pad (also the wide pad `..._w4_4`, whose 75 um part has the same coordinates);
+    ana_riser: the Metal2 riser of `ana` to the core edge (only for the stand-alone s2d_pad_in); drop: further
+    labels of the pad's top cell not to lift into this top cell (internal nets of the wide pad).
     defect (negative tests only): "open_pg" leaves out the Via1 that joins RP to the pg bar; "short" joins the ng and
     pg bars with a Metal1 strip."""
-    pad = L.load_cell(b, PAD_GDS, "gf180_cm_io__asig_in", strip_labels=False)
+    pad = L.load_cell(b, pad_gds, pad_cell, strip_labels=False)
     # Move the labels of the pad's top cell into this top cell (pad placed at the origin), so that Magic reads them
     # as top-level ports: the rail bands of one supply (DVDD, DVSS, VDD, VSS) are joined only by their common name
     # ("extract unique notopports" in lvs_magic.sh); as labels of a subcell Magic would give them hierarchical
@@ -52,7 +55,7 @@ def build(b, defect=None):
     for li in b.layout.layer_indexes():
         sh = pad.shapes(li)
         for s in list(sh.each(kdb.Shapes.STexts)):
-            if s.text_string not in STUB_LABELS:
+            if s.text_string not in STUB_LABELS and s.text_string not in drop:
                 b.cell.shapes(li).insert(s.text)
             sh.erase(s)
     L.place(b, pad, 0.0, 0.0)
@@ -93,9 +96,10 @@ def build(b, defect=None):
     L.via(b, Box(dvss_x - 1.0, 233.0, dvss_x + hw, 238.0), "m2", "m3")
 
     # --- ana riser to the core edge
-    L.m_box(b, "m2", 36.975, 309.0, 37.975, 350.0)
-    L.label(b, "m2", 37.475, 349.6, "ana")
-    return {"rtie": RTIE_AT}
+    if ana_riser:
+        L.m_box(b, "m2", 36.975, 309.0, 37.975, 350.0)
+        L.label(b, "m2", 37.475, 349.6, "ana")
+    return {"rtie": RTIE_AT, "pad": pad}
 
 
 def main():

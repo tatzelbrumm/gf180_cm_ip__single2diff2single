@@ -1,0 +1,4 @@
+* pmos_s2d_ip: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt pmos_s2d_ip vss en_b vdd
+XIP en_b vss vdd vdd pfet_06v0 W=1u L=50u nf=1
+.ends

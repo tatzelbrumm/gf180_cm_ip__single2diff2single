@@ -12,8 +12,9 @@ layout, it finds the net that carries those contacts. PASS when:
   3. the joins are only the intended ones: ng0..ng7 on one net, pg0..pg7 on one net, and those two nets differ from
      each other and from every supply, PAD and ana; no two other before nets share an after net.
 
-usage: check_pad_contacts.py <before.gds[.gz]> <before cell> <after.gds> <after cell> [dx dy]
-       (dx, dy: position of the pad in the after layout, default 0 0)
+usage: check_pad_contacts.py <before.gds[.gz]> <before cell> <after.gds> <after cell> [dx dy] [--internal n1,n2]
+       (dx, dy: position of the pad in the after layout, default 0 0; --internal: label names that are deliberately
+       no longer labels in the after layout, e.g. ana inside the full input pad: their contacts are still checked)
 """
 import os
 import sys
@@ -37,8 +38,14 @@ def flat(path, cell):
 
 
 def main():
-    bgds, bcell, agds, acell = sys.argv[1:5]
-    dx, dy = (float(sys.argv[5]), float(sys.argv[6])) if len(sys.argv) > 6 else (0.0, 0.0)
+    argv = list(sys.argv[1:])
+    internal = set()
+    if "--internal" in argv:
+        k = argv.index("--internal")
+        internal = set(argv[k + 1].split(","))
+        del argv[k:k + 2]
+    bgds, bcell, agds, acell = argv[:4]
+    dx, dy = (float(argv[4]), float(argv[5])) if len(argv) > 5 else (0.0, 0.0)
     bly, btop = flat(bgds, bcell)
     aly, atop = flat(agds, acell)
     bl2n, bR = gut_pad.extract(bly, btop)
@@ -70,7 +77,7 @@ def main():
         if len(hits) != 1 or not missing.is_empty():
             ok = False
             line += "   FAIL (contacts split or lost)"
-        elif name in KEEP_NAMES and not set(name.split(",")) <= set(hits[0][0].name.split(",")):
+        elif name in KEEP_NAMES and not (set(name.split(",")) - internal) <= set(hits[0][0].name.split(",")):
             ok = False
             line += f"   FAIL (name {hits[0][0].name!r} instead of {name!r})"
         if hits:
