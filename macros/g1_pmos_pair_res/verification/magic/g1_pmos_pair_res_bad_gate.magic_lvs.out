@@ -1,0 +1,17 @@
+[INFO] Running LVS of </home/user/gf180_cm_ip__single2diff2single/macros/g1_pmos_pair_res/layout/g1_pmos_pair_res_bad_gate.gds> vs </home/user/gf180_cm_ip__single2diff2single/macros/g1_pmos_pair_res/netlist/schematic/g1_pmos_pair_res_bad_gate_magic.spice>.
+[INFO] Using SPICE/CDL netlist </home/user/gf180_cm_ip__single2diff2single/macros/g1_pmos_pair_res/netlist/schematic/g1_pmos_pair_res_bad_gate_magic.spice>...
+[INFO] Extracting netlist from layout </home/user/gf180_cm_ip__single2diff2single/macros/g1_pmos_pair_res/layout/g1_pmos_pair_res_bad_gate.gds>...
+[INFO] Run netgen...
+---
+[INFO] Magic+Netgen LVS errors found! Please check </home/user/gf180_cm_ip__single2diff2single/macros/g1_pmos_pair_res/verification/magic/g1_pmos_pair_res_bad_gate.magic.lvs/g1_pmos_pair_res_bad_gate.lvs.out>!
+---
+LVS ERRORS FOUND! Please check the report(s) above!
+      .-"""""-.
+    .'  _   _  '.
+   /   (o) (o)   \
+  |       <       |
+  |     _____     |
+   \             /
+    '.         .'
+      '-.....-'
+---

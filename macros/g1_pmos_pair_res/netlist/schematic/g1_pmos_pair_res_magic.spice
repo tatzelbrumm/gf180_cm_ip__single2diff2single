@@ -1,0 +1,13 @@
+* reference netlist of g1_pmos_pair_res for Magic + netgen LVS (gf180prim)
+.subckt g1_pmos_pair_res G1 G2 D1 D2 S1 S2 B SUB
+XM1 D1 G1 S1 B pfet_06v0 L=1u W=20u nf=2 m=1
+XM2 D2 G2 S2 B pfet_06v0 L=1u W=20u nf=2 m=1
+XMD1 B B S1 B pfet_06v0 L=1u W=10u nf=1 m=1
+XMD2 D1 B D2 B pfet_06v0 L=1u W=10u nf=1 m=1
+XMD3 D2 B D1 B pfet_06v0 L=1u W=10u nf=1 m=1
+XMD4 S1 B B B pfet_06v0 L=1u W=10u nf=1 m=1
+XRS1 S1 RS_1 SUB ppolyf_u_1k_6p0 r_width=1u r_length=37.5u m=1
+XRS2 RS_1 RS_2 SUB ppolyf_u_1k_6p0 r_width=1u r_length=37.5u m=1
+XRS3 RS_2 RS_3 SUB ppolyf_u_1k_6p0 r_width=1u r_length=37.5u m=1
+XRS4 RS_3 S2 SUB ppolyf_u_1k_6p0 r_width=1u r_length=37.5u m=1
+.ends
