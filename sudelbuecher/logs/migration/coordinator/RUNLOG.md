@@ -36,3 +36,6 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - 17:05: owner asked (message to me) for a CACE test of matched variation, macro quantities free, overall spec
   checked, with attention to 6 V devices at 3 V: written as item 5 of `G1_test_decks_TASK.md` (`160eb85`), sent to
   `g1-test-decks`. Resumed the eight working sessions, `g1-klayout-flow` only to wrap up.
+- 17:20: accepted by rerun and merged: `g1-devices` @ `770d714` (16 CSVs reproduced byte for byte; `d2ea8d3`) and
+  `g1-pad-devices` @ `260830a` items 1 to 4 (netgen matches, negative test caught, DRC PL.8 + DCF.1a only, room map
+  frame offset (-0.16, 62.00) documented; `121f434`). `migration` at `48f64ea`. Told pad, slot and primitive sessions.
