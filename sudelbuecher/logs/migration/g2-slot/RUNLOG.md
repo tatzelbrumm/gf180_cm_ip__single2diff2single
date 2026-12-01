@@ -92,3 +92,16 @@ joint corners (constant ideal 5 uA: 0.829 .. 1.432 V); BG tracking I x R_unit +-
 
 **19:15 SUMMARY.md rewritten** (ac06585). Not run: g1-test-decks' CACE decks (no CACE in this container; the
 pad_ref_rb deck's pin list lacks ivcm).
+
+**19:30 Environment repair.** `bash scripts/env/repair_setup.sh` (coordinator's script, read first): APT_OK, MAGIC_OK,
+NETGEN_OK, CACE_OK (2.11.0), REPAIR_DONE 62 s.
+
+**19:35 g1-test-decks decks on the design.** `pad_ref_rb`: first run all "Error" (the deck header loads no bipolar
+models; the bandgap in my wrapper needs them) -> `.lib ... bjt_typical` in the generated model; rerun: vcm passes all
+IHP bands; fails: Ib 32 uA vs 25 uA (wrapper includes the bandgap core), vref IHP temperature bands, mismatch rows (IHP
+vcm band). `en_ctrl`: sel_bg failed in case 3 (deck: selection independent of enable) -> `bs` no longer gated by
+enable (harmless); rerun: all functional rows pass; static current in case 4 (vdd_3v3 off, vdd_5v0 on) 66 uA: the
+shifter latch, open problem 1. Limits not changed.
+
+**19:55 vcm recentred.** LIMIT_CHANGES revised 17:57: vcm 1.12 V within 1.08 .. 1.15 V. RVCM 216 -> 209 um:
+1.082 .. 1.144 V over all joint corners (bbf8984).
