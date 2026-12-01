@@ -37,6 +37,15 @@ read only: `https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`
   the supply rails. The resistor-and-diode block stays where it is unless a layout session must move it. The pad's
   output transistors are the output stage of the output pad and the clamps of the input pad; the class-AB replicas
   are legs of that block (`scripts/pcells/README.md`, "Replica legs").
+- **Slot layout under the art (owner, 2026-12-01):** the current references (Oguey-Aebischer, bandgap), the current
+  distribution and the replica bias (`vcm`, `vref`) use **low metals only** (Metal1 and Metal2; Metal3 only where a
+  connection cannot be made otherwise, and then reported) and fit together **under the `papst_text` art ("WIR SIND
+  PAPST")** of the slot layout in `https://github.com/tatzelbrumm/gf180_cm_slot16` (`final/gds/slot_16.gds`, commit
+  `0033b25`, read only). Its box in `slot_16` coordinates is (232.0, 187.7) to (687.25, 225.05) um: 455.25 x 37.35 um,
+  about 17000 um2. The art is Metal5 only, with `PMNDMY` (152/5) over the box and two `NDMY` (111/5) tiles, x 232.0 to
+  492.275 um and 512.325 to 687.25 um, that keep the harness fill out. Nothing of the circuits goes on Metal4 or
+  Metal5 inside that box. Both art cells stay in `slot_16` unchanged and at their positions; the other one,
+  `aloisius_art` at (70.0, 103.2) to (207.3, 310.0) um, occupies COMP and Metal1 to Metal5: nothing goes there.
 - **Glue and test logic** come from the macro library `macros/glue/` of the session `l1-logic-macros`, built from
   the harness's own switch and level-shifter cells. Do not design logic cells. Which options and test modes ship
   is decided by the owner near the end; keep mode inputs easy to reassign or tie off.
