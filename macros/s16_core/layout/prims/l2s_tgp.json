@@ -1,0 +1,72 @@
+{
+ "cell": "l2s_tgp",
+ "kind": "switch_row",
+ "devices_spec": [
+  [
+   "TGP",
+   1.0,
+   1.0,
+   "iref",
+   "ni",
+   "en_b"
+  ]
+ ],
+ "bbox": [
+  0.0,
+  0.0,
+  6.22,
+  5.94
+ ],
+ "size": [
+  6.22,
+  5.94
+ ],
+ "pins": [
+  {
+   "name": "en_b",
+   "layer": "m2",
+   "x": 3.11,
+   "y": 5.33,
+   "edge": "N"
+  },
+  {
+   "name": "ni",
+   "layer": "m2",
+   "x": 3.87,
+   "y": 5.33,
+   "edge": "N"
+  },
+  {
+   "name": "iref",
+   "layer": "m2",
+   "x": 2.35,
+   "y": 0.61,
+   "edge": "S"
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 3.11,
+   "y": 1.19
+  }
+ ],
+ "devices": [
+  [
+   "TGP",
+   "ni",
+   "en_b",
+   "iref",
+   "vdd",
+   1.0,
+   1.0,
+   1
+  ]
+ ],
+ "detail": [
+  0.35,
+  -0.09,
+  5.87,
+  6.03
+ ],
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}
