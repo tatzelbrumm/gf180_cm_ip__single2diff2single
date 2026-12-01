@@ -1,0 +1,40 @@
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Class pmos_rb_tubs (0):  Merged 2 parallel devices.
+Subcircuit summary:
+Circuit 1: pmos_rb_tubs                    |Circuit 2: pmos_rb_tubs                    
+-------------------------------------------|-------------------------------------------
+pfet_06v0 (4->2)                           |pfet_06v0 (2)                              
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 5                          |Number of nets: 5                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: pmos_rb_tubs                    |Circuit 2: pmos_rb_tubs                    
+-------------------------------------------|-------------------------------------------
+BA_d                                       |BA_d                                       
+BA_g                                       |BA_g                                       
+BA_s                                       |BA_s                                       
+BB_d                                       |BB_d                                       
+BB_s                                       |BB_s                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pmos_rb_tubs and pmos_rb_tubs are equivalent.
+
+Final result: Circuits match uniquely.
+.

@@ -1,0 +1,50 @@
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Class pmos_oa_cascodes (0):  Merged 13 parallel devices.
+Subcircuit summary:
+Circuit 1: pmos_oa_cascodes                |Circuit 2: pmos_oa_cascodes                
+-------------------------------------------|-------------------------------------------
+pfet_06v0 (19->6)                          |pfet_06v0 (6)                              
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 13                         |Number of nets: 13                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: pmos_oa_cascodes                |Circuit 2: pmos_oa_cascodes                
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+vpc                                        |vpc                                        
+vpg                                        |vpg                                        
+vnc                                        |vnc                                        
+c8                                         |c8                                         
+vbr                                        |vbr                                        
+c2                                         |c2                                         
+d0                                         |d0                                         
+co0                                        |co0                                        
+d1                                         |d1                                         
+co1                                        |co1                                        
+d2                                         |d2                                         
+co2                                        |co2                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pmos_oa_cascodes and pmos_oa_cascodes are equivalent.
+
+Final result: Circuits match uniquely.
+.

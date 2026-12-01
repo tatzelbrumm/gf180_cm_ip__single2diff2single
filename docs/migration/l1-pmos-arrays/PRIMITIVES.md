@@ -11,7 +11,7 @@ python3 -I scripts/primitives/pmos_build.py                     # all 23 cells, 
 python3 -I scripts/primitives/pmos_build.py pmos_unit_stack4     # one cell
 ```
 
-Per cell: `layout/<cell>.gds`, `layout/<cell>.json` (outline, pins, parameters, placement),
+Per cell (one flat cell): `layout/<cell>.gds`, `layout/<cell>.json` (outline, pins, parameters, placement),
 `netlist/schematic/<cell>.cdl` (KLayout LVS reference) and `.spice` (netgen), `verification/drc/`,
 `verification/lvs/<cell>/`, `verification/lvs/<cell>_negative/`, `render/img/<cell>.png`.
 **Outlines and every pin coordinate: `macros/l1_pmos_primitives/layout/OUTLINES.md`** (generated; the numbers
@@ -225,3 +225,10 @@ KLayout LVS with the PDK deck (`check_ports=true combine=true`): match. Negative
 labels of different devices swapped, LVS must fail; it does for every cell. A swap of two interchangeable devices'
 labels (e.g. `co1` / `co2`) would still match, correctly, so the pairs are chosen asymmetric. Why
 `check_ports=true`: with `false` (as `sak-lvs.sh` runs it) a swapped label pair still matches.
+
+Cross-check by the secondary path (FLOW.md section 4, `pmos_build.py --magic`, results in
+`verification/RESULTS_MAGIC.md`, reports in `verification/magic/<cell>/`): Magic DRC (`sak-drc.sh -m`) 0 on all 23
+cells; Magic extraction + netgen (`sak-lvs.sh`) "Circuits match uniquely" on all 23. The first Magic run found the
+five unit arrays extracted partly as `pfet_03v3`: their tub / half subcells had no Dualgate of their own (Magic
+extracts each cell alone; KLayout's deep extraction had used the parent's Dualgate). Since then every primitive
+is written as one flat cell.

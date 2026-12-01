@@ -128,12 +128,15 @@ VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"
 
 
 def finalize(ly, top, info, margin=0.85, pin_in=0.14):
-    """Common outline convention (shared with l1-nmos-arrays): outline = PR_bndry (0/0) and Dualgate over the whole
+    """Flat cell; common outline convention (shared with l1-nmos-arrays): outline = PR_bndry (0/0) and Dualgate over the whole
     outline, origin at its lower-left corner. Here the outline is the n-well bounding box grown by `margin` (half of
     NW.2b_MV 1.70 um, so that any two of these cells can abut without a well-spacing violation), and at least the
     bounding box of all shapes. Pin lines (Metal2, 0.38 wide) within 1.5 um of the top or bottom edge are extended to
     `pin_in` inside that edge; pins further inside are left where they are."""
     import klayout.db as kdb
+    # one flat cell: Magic extracts each cell on its own, and a subcell without its own Dualgate (the tubs, the
+    # halves) came out as pfet_03v3 there; KLayout's deep extraction saw the parent's Dualgate
+    top.flatten(True)
     dg = ly.layer(55, 0)
     top.shapes(dg).clear()
     for ci in top.called_cells():
