@@ -1,0 +1,20 @@
+# RUNLOG: coordinator of the gf180mcuD migration
+
+Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COORDINATOR_TASK.md` on `migration`.
+
+## 2026-12-01
+
+- 15:00 UTC: read `COORDINATOR_TASK.md`, `COMMON_RULES.md` and the eleven session task files. Started the eleven
+  "at once" sessions with `create_session` (ids in `docs/migration/coordinator/STATUS.md` on `migration`).
+- Owner, mid-turn: slot references and replica bias on low metals, under the `papst_text` art of
+  `tatzelbrumm/gf180_cm_slot16` `final/gds/slot_16.gds` @ `0033b25`. Read the box from the GDS with KLayout's Python
+  module: `papst_text` at (232.0, 187.7) to (687.25, 225.05) um, Metal5 (81/0) only, `PMNDMY` 152/5 over the box, two
+  `NDMY` 111/5 tiles (x 232.0 to 492.275 and 512.325 to 687.25 um). `aloisius_art` (69.9, 103.2) to (207.3, 310.0) um,
+  COMP 22/0 grid, Metal1 to Metal5. Edited `COMMON_RULES.md` section 2, `G2_slot`, `L1_primitives`, `L2_integration`,
+  `H_harness` (commit `1bed62f`); messaged `g2-slot` and the three primitive sessions.
+- Owner: low interconnect layers are a guideline for bottom-up layout sessions, not a fixed rule. Reworded
+  (`d9d9435`, `6563145`); messaged primitive, macro, flow and slot sessions.
+- Owner: `papst_text` needs a Metal4 structure to shield the circuit below. Metal4 in the box reserved for a shield
+  drawn by `l2-slot`, tied to the ground of the circuits below (my assumption; `l2-slot` states which ground)
+  (`70f1a1b`); messaged the primitive sessions.
+- Coordinator records created on `migration` (`b2d1429`): `docs/migration/coordinator/{STATUS,ACCEPTANCE,LIMIT_CHANGES}.md`.
