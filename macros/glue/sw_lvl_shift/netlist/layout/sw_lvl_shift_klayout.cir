@@ -1,0 +1,12 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:12
+
+.SUBCKT sw_lvl_shift in_n in_p out outn vdd vss
+M$1 outn \$5 vdd vdd pfet_05v0 L=0.5U W=4U AS=1.4P AD=1.04P PS=7.4U PD=5.04U
+M$3 out outn vdd vdd pfet_05v0 L=0.5U W=4U AS=1.04P AD=1.4P PS=5.04U PD=7.4U
+M$5 vdd \$5 \$10 vdd pfet_05v0 L=0.5U W=0.5U AS=0.22P AD=0.13P PS=1.88U PD=1.02U
+M$6 \$5 \$10 vdd vdd pfet_05v0 L=0.5U W=0.5U AS=0.13P AD=0.22P PS=1.02U PD=1.88U
+M$7 outn \$5 vss vss nfet_05v0 L=0.6U W=2U AS=0.7P AD=0.52P PS=4.4U PD=3.04U
+M$9 out outn vss vss nfet_05v0 L=0.6U W=2U AS=0.52P AD=0.7P PS=3.04U PD=4.4U
+M$11 \$5 in_n vss vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$12 \$10 in_p vss vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+.ENDS sw_lvl_shift
