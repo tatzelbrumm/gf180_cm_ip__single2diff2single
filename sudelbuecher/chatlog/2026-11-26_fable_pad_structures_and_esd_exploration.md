@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:38; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:42; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -10691,7 +10691,7 @@ what are the Sonnet tasks? Layout tasks need extra effort!
 
 **Assistant:**
 
-*[Move every layout session to Opus 5.5 at higher effort in the coordinator file, push to both branches, update the chat log (in the cloud container).]*
+*[Move every layout session to Opus 5.5 at higher effort in the coordinator file, push to both branches, update the chat log (in the cloud container; 19 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -10725,6 +10725,48 @@ N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/log
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1
+```
+
+</details>
+
+You are right; three of the tasks I had put on Sonnet produce or assemble layout. I changed the table so that every session that produces or changes layout runs on Opus 5.5 at effort `xhigh`, one step above high.
+
+**What was on Sonnet, and what it is now**
+
+| Task | Was | Now | Layout? |
+| --- | --- | --- | --- |
+| Passives (resistor arrays, MOS capacitors, PNP array) | Sonnet 5.5, high | Opus 5.5, xhigh | yes |
+| Glue and test logic macro library (takes the harness's layouts, builds a row placer) | Sonnet 5.5, high | Opus 5.5, xhigh | yes |
+| Harness and hand-off package (views, slot GDS, test build) | Sonnet 5.5, medium | Opus 5.5, high | assembles layout |
+| Device characterisation (simulation tables) | Sonnet 5.5, high | unchanged | no |
+| Cloud-configuration update (separate) | Sonnet 5.5, medium | unchanged | no |
+
+**Layout sessions that were already on Opus, raised from high to xhigh:** the KLayout flow and generator library, the pads as schematic devices (pad layout and layout-versus-schematic), the PMOS and NMOS matched arrays, and the three integration sessions.
+
+**Unchanged:** the three schematic sessions on Opus 5.5 at high, the test decks on Opus 5.5 at medium, the coordinator on Opus 5.5 at high.
+
+I read "extra effort" as the effort level `xhigh`. If you meant only "not Sonnet", or want the top level `max`, say so and I change the table. Higher effort costs more tokens and time per step; with ten layout-related sessions at `xhigh` drawing on the same five-hour usage limit, stalls become more likely, and the coordinator file has the order in which to keep sessions running if that happens.
+
+The change is in `docs/launch/COORDINATOR_TASK.md` on the branches `migration` and `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single` (both at commit `8a78f99`). Chat log is current. Nothing has been started.
+
+## Turn 39 — 2026-12-01 15:42
+
+**User:**
+
+Show me the updated table from https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single/blob/pad_esd_exploration/docs/launch/COORDINATOR_TASK.md#2-the-sessions, do not invent other designations, elaborate on what the task is doing in a table version for me as human, not your posse of tasks that probably don't need the reminder.
+
+**Assistant:**
+
+*[Update the chat log and print the session table exactly as it stands in the coordinator file (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; ( cd $N && git fetch -q origin sudel_buecher && git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1; cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : pad structures chat log brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1 )
+git show origin/pad_esd_exploration:docs/launch/COORDINATOR_TASK.md | sed -n '/^| Session/,/^$/p'
 ```
 
 </details>
