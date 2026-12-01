@@ -37,7 +37,7 @@ HEADER = f"""# SPDX-FileCopyrightText: 2026 Christoph Maier
 #
 # Supplies: vdd = the ring DVDD (3.0 / 3.3 V group with the IHP limits; 5.0 / 5.5 V group with voltage ranges and
 # supply currents scaled by 5.0/3.3 = {S:.3f}, marked PROPOSED); vddio = the pad's VDD (3.3 V, always on).
-# Default load 1 kOhm to vterm = vref = 1.65 V, parallel 100 pF (IHP); at 5.0 V the drive test uses vref = vterm =
+# Default load 1 kOhm to vterm = vref = 1.12 V (g2-output-pad, 2026-12-01: the slot's vcm 1.12 V; was 1.65 V of IHP), parallel 100 pF; at 5.0 V the drive test uses vref = vterm =
 # 2.5 V and vd = +-4.55 V (scaled, PROPOSED). The slot's vref for this pad is its vcm (1.2 ... 1.6 V, g2-slot
 # INTERFACE.md); range_params reports the pad over vref.
 # Corners (common rules): corner_mos typical ff ss sf fs; corner_r typical ff ss; temp -40 27 125 C, joint with the
@@ -78,9 +78,9 @@ def deck():
         "default_conditions": {
             "vdd": cond("Ring supply DVDD", "DVDD", 3.3, "V"),
             "vddio": cond("Pad 3.3 V supply VDD", "VDD", 3.3, "V"),
-            "v_ref": cond("Output reference", "Vref", 1.65, "V"),
-            "vicm": cond("Input common mode", "Vicm", 1.65, "V"),
-            "vterm": cond("Load termination voltage", "Vterm", 1.65, "V"),
+            "v_ref": cond("Output reference", "Vref", 1.12, "V"),
+            "vicm": cond("Input common mode", "Vicm", 1.12, "V"),
+            "vterm": cond("Load termination voltage", "Vterm", 1.12, "V"),
             "rload": cond("Load resistance", "Rload", 1000, "Ω"),
             "cload": cond("Load capacitance", "Cload", 1e-10, "F"),
             "corner_mos": cond("MOS corner", "Corner MOS", "typical"),
