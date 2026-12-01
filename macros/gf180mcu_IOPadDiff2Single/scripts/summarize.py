@@ -102,6 +102,16 @@ def main():
             o.append('- **%s, DVDD %.1f V**: ' % (st, v) + '; '.join('pad %s V: %s' % (k[8:], rng(rr, k, 1e3, '%.3g')) for k in ks)
                      + '; `ana` %s V' % rng(rr, 'ana_min', 1, '%.2f').split(' ..')[0] + ' .. ' + rng(rr, 'ana_max', 1, '%.2f').split('.. ')[-1])
         o.append('')
+    fl = load('float')
+    if fl:
+        o.append('### Ring unpowered and floating (1 MOhm from DVDD to ground, DVSS = 0, pad driven through 1 kOhm; tt / ff / ss x 3 temperatures)\n')
+        o.append('Source: `verification/sim/results/float.csv`. The pad back-powers the ring through the output PMOS drain diodes and the resistor-block diode:\n')
+        o.append('| source (V) | pad (V) | DVDD (V) | source current (mA) |')
+        o.append('|---|---|---|---|')
+        for vs in (1.0, 3.3, 5.5, 6.5):
+            o.append('| %.1f | %s | %s | %s |' % (vs, rng(fl, 'vsrc_%.1f_vpad' % vs, 1, '%.2f'), rng(fl, 'vsrc_%.1f_vdvdd' % vs, 1, '%.2f'),
+                                              rng(fl, 'vsrc_%.1f_isrc_mA' % vs, 1, '%.3g')))
+        o.append('')
     for g, title in (('devvolt_5v5_enabled', 'enabled, vd = -3 / -1 / 0 / 1 / 3 V, tt / ff / ss, -40 / 125 C'),
                      ('devvolt_5v5_disabled', 'disabled, pad open (1 kOhm to vref), held at 0 V and at 5.5 V, tt 27 C')):
         dv = load(g)
