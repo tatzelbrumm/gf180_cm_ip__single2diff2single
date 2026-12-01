@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:44; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:50; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -10802,7 +10802,7 @@ Your table is unreadable. the important information is tl;dr in a too narrow rig
 
 **Assistant:**
 
-*[Mark the coordinator's timetable as worst case with steps starting as soon as inputs exist, push to both branches, update the chat log (in the cloud container).]*
+*[Mark the coordinator's timetable as worst case with steps starting as soon as inputs exist, push to both branches, update the chat log (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -10828,3 +10828,42 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git pu
 ```
 
 </details>
+
+Both fixed.
+
+**Schedule.** The coordinator file now says its dates are the latest acceptable times, not targets. Every step starts as soon as its inputs exist, even on 1 December, and the dates serve only to decide when a fallback must be called. This is in section 4 of `docs/launch/COORDINATOR_TASK.md` on the branches `migration` and `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single`.
+
+**The sessions, readable this time.** Names as in the file; all on Opus 5.5 unless noted.
+
+Start at once:
+
+- **`g1-klayout-flow`** (effort xhigh): proves within hours that KLayout can do DRC, layout-versus-schematic and extraction for plain 6 V devices, using the GF180 template's recipes. Publishes the commands and writes the shared Python library the layout sessions build on.
+- **`g1-pad-devices`** (xhigh): makes the two gutted pads usable in schematics, with symbols and netlists of the kept output transistors and the resistor-and-diode block. Puts the replica legs into the output pad, checks the pads with Magic and netgen, maps the free room and rail taps, and prepares the pad views for the harness.
+- **`g1-test-decks`** (medium): ports the IHP acceptance simulations for both pads, the replica bias, the control and the round trip. Writes the specification table per supply and adds the comparison of the on-slot reference against a constant 5 µA.
+- **`g1-devices`** (Sonnet 5.5, high): simulation tables only, no design. What the 6 V transistors can do between 3.0 and 5.5 V, whether the pad's silicide-blocked transistors model well as analog devices, how linear the MOS capacitors are, how the 1 kΩ/sq resistor behaves.
+- **`g2-input-pad`** (high): designs the input pad's amplifier (gain 2) in 6 V devices from the IHP circuit, connected behind the pad's protection. Gets it working roughly, publishes its device table for layout, then continues with corners and mismatch.
+- **`g2-output-pad`** (high): reworks the October class-AB driver (gain 1/2) into 6 V devices, with the pad's own transistors as output stage and the replica legs setting the quiescent current. Publishes its device table.
+- **`g2-slot`** (high): designs what sits in the slot. Oguey-Aebischer reference (primary), bandgap (fallback), the selection between them, current distribution, replica bias for `vcm` and `vref`, and the enable and mode control composed from library macros.
+- **`l1-pmos-arrays`** (xhigh): layout generators for matched PMOS groups. The unit-cell pairs of both pads in common centroid, PMOS mirrors and cascodes, switches; with dummies and guard rings; starting from provisional sizes.
+- **`l1-nmos-arrays`** (xhigh): the same for NMOS. Mirrors and cascodes of the bias trees and folded cascode, the diode receiving `iref`, the NMOS devices of the Oguey-Aebischer core. Shares one array generator with the PMOS session.
+- **`l1-passives`** (xhigh): layout generators for the matched degeneration resistors, the bandgap's resistors, the MOS capacitors with their series resistors, and the bandgap's PNP array.
+- **`l1-logic-macros`** (xhigh): builds the macro library for glue and test logic from Tim Edwards' switch and level-shifter cells, layouts unchanged, checked and documented. Answers whether a level shifter keeps the pads disabled when the slot is unpowered, and provides a row placer so the control can be recomposed late.
+
+Start as soon as their inputs exist:
+
+- **`l2-input-pad`** (xhigh), once the input pad's device table and primitives are on `migration`: assembles the input pad's layout inside the gutted pad, merging guard rings, taps and dummies between neighbours (stretto). Routes, checks and extracts it, and reports changes the layout forced back to the schematic.
+- **`l2-output-pad`** (xhigh): the same for the output pad.
+- **`l2-slot`** (xhigh): the same for the slot, combining references, distribution, replica bias and control into one slot layout.
+- **`h-harness`** (high), once a first block layout is on `migration`: produces what the harness reads. Slot GDS with top cell `slot_16`, pad files, a test build in a scratch copy of the harness, and the hand-off package with provenance. Pushes nothing outside this repository.
+
+Not started by the coordinator: the coordinator itself (high) and the separate cloud-configuration update (Sonnet 5.5, medium).
+
+## Turn 41 — 2026-12-01 15:49
+
+**User:**
+
+ok I need to get off Fable. Walk me through launching to coordinator and cloud-configuration update tasks, human baby steps.
+
+**Assistant:**
+
+*[Called mcp__claude-code-remote__get_environment (1 lines of output).]*
