@@ -48,17 +48,23 @@ def dut_params(p):
 
 
 def iref_lines(mode, iref=5e-6):
+    """Reference current into the pin, from the slot's 3.3 V domain (VSLOT), losing compliance within ~0.3 V of it.
+    'ideal': constant 5 uA. 'track': 0.75 V across a ppolyf_u_1k_6p0 resistor of 150 kOhm (same corner and
+    temperature as the pad's unit resistors), 5 uA at typical / 25 C."""
+    s = "VSLOT vslot 0 3.3\n"
     if mode == 'ideal':
-        return f"IREF DVDD iref {iref}"
-    # tracking: Vfix / R(unit resistor of this corner), mirrored as an ideal current into the pin
-    return ("VRT rt 0 0.75\n"
+        s += f"BREF vslot iref i = {iref} * tanh(max(v(vslot)-v(iref),0)/0.1)"
+        return s
+    return s + ("VRT rt 0 0.75\n"
             "XRT rt rtm 0 ppolyf_u_1k_6p0 r_width=1u r_length=145.2u\n"
             "VRTM rtm 0 0\n"
-            "FREF DVDD iref VRTM 1")
+            "BREF vslot iref i = i(VRTM) * tanh(max(v(vslot)-v(iref),0)/0.1)")
 
 
 def bench(vdd=3.3, vref=1.0, iref='ideal', load_r='1k', load_c='100p', en=True, p=None, vd=0.0,
-          vcore=3.3):
+          vcore=3.3, iref_mode=None):
+    if iref_mode is not None:
+        iref = iref_mode
     enb = 0 if en else vcore
     env = vcore if en else 0
     return f"""

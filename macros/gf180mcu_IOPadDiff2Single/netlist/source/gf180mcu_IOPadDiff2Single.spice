@@ -27,8 +27,8 @@ XR206 pad ana dvdd ppolyf_u r_width=2.5e-6 r_length=2.8e-6
 XR207 pad ana dvdd ppolyf_u r_width=2.5e-6 r_length=2.8e-6
 XR209 pad ana dvdd ppolyf_u r_width=2.5e-6 r_length=2.8e-6
 XR1 pad ana dvdd ppolyf_u r_width=2.5e-6 r_length=2.8e-6
-D3 dvss ana diode_nd2ps_06v0 area=40e-12 pj=84e-6
-D2 ana dvdd diode_pd2nw_06v0 area=40e-12 pj=84e-6
+D3 dvss ana diode_nd2ps_06v0 area=20e-12 pj=42e-6 m=2
+D2 ana dvdd diode_pd2nw_06v0 area=20e-12 pj=42e-6 m=2
 .ends pad_cdm_block
 
 .subckt ls_ideal in out vdd vss dvdd dvss
