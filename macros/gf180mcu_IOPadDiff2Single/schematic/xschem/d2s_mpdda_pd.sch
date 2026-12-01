@@ -24,7 +24,7 @@ C {devices/ipin.sym} 0 180 0 0 {name=p16 lab=vabp}
 C {devices/ipin.sym} 0 210 0 0 {name=p17 lab=vabn}
 C {devices/ipin.sym} 0 240 0 0 {name=p18 lab=vcn2}
 C {devices/ipin.sym} 0 270 0 0 {name=p19 lab=en_hv}
-C {devices/ipin.sym} 0 300 0 0 {name=p20 lab=en_3v3_b}
+C {devices/ipin.sym} 0 300 0 0 {name=p20 lab=en_b}
 C {unit_r2.sym} 300 -190 0 0 {name=XA}
 N 400 -210 430 -210 {lab=x}
 C {devices/lab_pin.sym} 430 -210 0 1 {name=l29 sig_type=std_logic lab=x}
@@ -241,8 +241,8 @@ C {devices/lab_pin.sym} 360 660 0 1 {name=l239 sig_type=std_logic lab=vddo}
 C {symbols/nfet_06v0.sym} 860 660 0 0 {name=SB L=0.7u W=2u nf=1 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 880 630 920 630 {lab=b}
 C {devices/lab_pin.sym} 920 630 0 1 {name=l242 sig_type=std_logic lab=b}
-N 840 660 800 660 {lab=en_3v3_b}
-C {devices/lab_pin.sym} 800 660 0 0 {name=l244 sig_type=std_logic lab=en_3v3_b}
+N 840 660 800 660 {lab=en_b}
+C {devices/lab_pin.sym} 800 660 0 0 {name=l244 sig_type=std_logic lab=en_b}
 N 880 690 920 690 {lab=vsso}
 C {devices/lab_pin.sym} 920 690 0 1 {name=l246 sig_type=std_logic lab=vsso}
 N 880 660 920 660 {lab=vsso}
@@ -259,8 +259,8 @@ C {devices/lab_pin.sym} 1480 660 0 1 {name=l257 sig_type=std_logic lab=vdd}
 C {symbols/nfet_06v0.sym} 1980 660 0 0 {name=SABN L=0.7u W=1u nf=1 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 2000 630 2040 630 {lab=vabn}
 C {devices/lab_pin.sym} 2040 630 0 1 {name=l260 sig_type=std_logic lab=vabn}
-N 1960 660 1920 660 {lab=en_3v3_b}
-C {devices/lab_pin.sym} 1920 660 0 0 {name=l262 sig_type=std_logic lab=en_3v3_b}
+N 1960 660 1920 660 {lab=en_b}
+C {devices/lab_pin.sym} 1920 660 0 0 {name=l262 sig_type=std_logic lab=en_b}
 N 2000 690 2040 690 {lab=vss}
 C {devices/lab_pin.sym} 2040 690 0 1 {name=l264 sig_type=std_logic lab=vss}
 N 2000 660 2040 660 {lab=vss}

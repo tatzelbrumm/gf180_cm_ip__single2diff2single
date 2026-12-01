@@ -33,6 +33,10 @@ in 6 V devices; the output stage is the pad's own output block with one replica 
 
 | instance | model | nets | W (um) | L (um) | nf | I 3.3 V (uA) | I 5.5 V (uA) | \|Vds\| 3.3 / 5.5 V | match |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
+| XIEP | pfet_06v0 | en_b en_hv DVDD DVDD | 2 | 0.7 | 1 | 1.62e-10 | 1.91e-10 | 3.30 / 5.50 |  |
+| XIEN | nfet_06v0 | en_b en_hv DVSS DVSS | 1 | 0.7 | 1 | 3.52e-06 | 5.87e-06 | 0.00 / 0.00 |  |
+| XPDE1 | nfet_06v0 | en_3v3 en_3v3 pde DVSS | 0.5 | 50 | 1 | 1.26 | 1.26 | 2.67 / 2.67 |  |
+| XPDE2 | nfet_06v0 | pde en_3v3 DVSS DVSS | 0.5 | 50 | 1 | 1.26 | 1.26 | 0.63 / 0.63 |  |
 | XCMA | cap_nmos_06v0_b | a pa | 20 | 20 | 1 |  |  |  | G14 |
 | XCMB | cap_nmos_06v0_b | pb b | 20 | 20 | 1 |  |  |  | G14 |
 | Xd.XA | unit_r2 | x y vinp vref vdd vss vbp |  |  | 1 |  |  |  |  |
@@ -56,9 +60,9 @@ in 6 V devices; the output stage is the pad's own output block with one replica 
 | Xd.XRP2 | pfet_06v0 | vabp vabp dabp dabp | 6.5 | 1 | 1 | 10 | 10.3 | 1.22 / 1.22 | G8 |
 | Xd.XRN2 | nfet_06v0 | vabn vabn dabn vss | 3.25 | 1 | 1 | 10.1 | 10.7 | 1.22 / 1.23 | G9 |
 | Xd.XSA | pfet_06v0 | a en_hv vddo vddo | 2 | 0.7 | 1 | 1.31e-10 | 1.32e-10 | 0.96 / 0.97 |  |
-| Xd.XSB | nfet_06v0 | b en_3v3_b vsso vsso | 2 | 0.7 | 1 | 1.57e-08 | 1.58e-08 | 0.81 / 0.82 |  |
+| Xd.XSB | nfet_06v0 | b en_b vsso vsso | 2 | 0.7 | 1 | 1.57e-08 | 1.58e-08 | 0.81 / 0.82 |  |
 | Xd.XSABP | pfet_06v0 | vabp en_hv vdd vdd | 1 | 0.7 | 1 | 9.48e-11 | 9.49e-11 | 2.09 / 2.10 |  |
-| Xd.XSABN | nfet_06v0 | vabn en_3v3_b vss vss | 1 | 0.7 | 1 | 1.56e-08 | 1.57e-08 | 1.93 / 1.94 |  |
+| Xd.XSABN | nfet_06v0 | vabn en_b vss vss | 1 | 0.7 | 1 | 1.56e-08 | 1.57e-08 | 1.93 / 1.94 |  |
 | Xd.XA.XTa | pfet_06v0 | sa vbp vdd vdd | 20 | 6 | 2 | 5.07 | 5.32 | 1.31 / 3.51 | G2 |
 | Xd.XA.XTb | pfet_06v0 | sb vbp vdd vdd | 20 | 6 | 2 | 5.07 | 5.32 | 1.31 / 3.51 | G2 |
 | Xd.XA.XR3 | ppolyf_u_1k_6p0 | sa n1 vss | 1 | 36.3 | 1 |  |  |  | G3 |
@@ -91,8 +95,8 @@ in 6 V devices; the output stage is the pad's own output block with one replica 
 | Xd.XC2.XR0 | ppolyf_u_1k_6p0 | n3 sb vss | 1 | 36.3 | 1 |  |  |  | G3 |
 | Xd.XC2.XMa | pfet_06v0 | y gp sa sa | 20 | 1 | 2 | 5.07 | 5.32 | 1.57 / 1.56 | G1 |
 | Xd.XC2.XMb | pfet_06v0 | x gn sb sb | 20 | 1 | 2 | 5.07 | 5.32 | 1.57 / 1.56 | G1 |
-| Xt.XTGN | nfet_06v0 | iref en_3v3 ni vss | 2 | 0.7 | 1 | 5 | 5 | 0.01 / 0.01 |  |
-| Xt.XTDN | nfet_06v0 | ni en_3v3_b vss vss | 1 | 0.7 | 1 | 1.07e-08 | 1.07e-08 | 1.01 / 1.01 |  |
+| Xt.XTGN | nfet_06v0 | iref en_hv ni vss | 2 | 0.7 | 1 | 5 | 5 | 0.01 / 0.01 |  |
+| Xt.XTDN | nfet_06v0 | ni en_b vss vss | 1 | 0.7 | 1 | 1.07e-08 | 1.07e-08 | 1.01 / 1.01 |  |
 | Xt.XNI | nfet_06v0 | ni ni vss vss | 6 | 6 | 1 | 5 | 5 | 1.01 / 1.01 | G13 |
 | Xt.XNBP | nfet_06v0 | vbp ni vss vss | 6 | 6 | 1 | 5.07 | 5.2 | 2.02 / 4.22 | G13 |
 | Xt.XNBPC | nfet_06v0 | vbpc ni vss vss | 2.4 | 6 | 1 | 2.05 | 2.1 | 1.45 / 3.64 | G13 |
@@ -128,8 +132,8 @@ in 6 V devices; the output stage is the pad's own output block with one replica 
 | Xcdm.XR207 | ppolyf_u | pad ana dvdd | 2.5 | 2.8 | 1 |  |  |  |  |
 | Xcdm.XR209 | ppolyf_u | pad ana dvdd | 2.5 | 2.8 | 1 |  |  |  |  |
 | Xcdm.XR1 | ppolyf_u | pad ana dvdd | 2.5 | 2.8 | 1 |  |  |  |  |
-| Xcdm.D3 | diode_nd2ps_06v0 | dvss ana | area 40 um2 | pj 84 um | 1 |  |  |  |  |
-| Xcdm.D2 | diode_pd2nw_06v0 | ana dvdd | area 40 um2 | pj 84 um | 1 |  |  |  |  |
+| Xcdm.D3 | diode_nd2ps_06v0 | dvss ana | area 20 um2 | pj 42 um | 1 |  |  |  |  |
+| Xcdm.D2 | diode_pd2nw_06v0 | ana dvdd | area 20 um2 | pj 42 um | 1 |  |  |  |  |
 
 ## Matching groups
 

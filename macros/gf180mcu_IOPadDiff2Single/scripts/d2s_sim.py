@@ -88,7 +88,7 @@ def run(deck, name):
         f.write(SPICEINIT)
     with open(os.path.join(d, 'deck.spice'), 'w') as f:
         f.write(deck)
-    r = subprocess.run(['ngspice', '-b', 'deck.spice'], cwd=d, capture_output=True, text=True, timeout=1200)
+    r = subprocess.run(['ngspice', '-b', 'deck.spice'], cwd=d, capture_output=True, text=True, timeout=180)
     out = r.stdout + r.stderr
     with open(os.path.join(d, 'ngspice.log'), 'w') as f:
         f.write(out)

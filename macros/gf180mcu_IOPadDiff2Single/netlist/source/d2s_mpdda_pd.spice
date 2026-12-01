@@ -8,11 +8,10 @@
 * Disabled: a (gates of OP) -> vddo, b (gates of ON) -> vsso: the output legs are the pad's clamps again;
 *   vabp -> vdd, vabn -> vss so that ABP / ABN do not conduct between the two pulls.
 * vcn2: gate of the cascodes NCA / NCL (bias_tree_pd).
-* Enables: en_3v3_b (3.3 V logic, high = disabled) drives the NMOS switches SB, SABN. The PMOS switches SA, SABP
-*   hang from the ring (up to 5.5 V) and need a ring-level enable en_hv (high = vdd = enabled): from a level
-*   shifter of macros/glue (session l1-logic-macros); until it exists the pad top level makes en_hv with an
-*   ideal behavioural level shifter.
-.subckt d2s_mpdda_pd vdd vss vddo vsso vinp vinn vref vfb a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_3v3_b
+* Enables, both at ring level, made in the pad top level: en_hv (high = vdd = enabled) drives the PMOS switches
+*   SA, SABP; en_b (its complement, high = vdd = disabled) the NMOS switches SB, SABN. en_hv comes from a level
+*   shifter of macros/glue (session l1-logic-macros) fed by en_3v3; until it exists, an ideal behavioural one.
+.subckt d2s_mpdda_pd vdd vss vddo vsso vinp vinn vref vfb a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b
 + wab_p=8u wab_n=4u wrp2=6.5u wrn2=3.25u lab=1u lcn=3u lcp=3u wcn=30u wcp=30u wnc=8u
 XA x y vinp vref vdd vss vbp unit_r2
 XB x y vref vinn vdd vss vbp unit_r2
@@ -46,7 +45,7 @@ XRP2 vabp vabp dabp dabp pfet_06v0 w={wrp2} l={lab} nf=1
 XRN2 vabn vabn dabn vss nfet_06v0 w={wrn2} l={lab} nf=1
 * disable switches
 XSA a en_hv vddo vddo pfet_06v0 w=2u l=0.7u nf=1
-XSB b en_3v3_b vsso vsso nfet_06v0 w=2u l=0.7u nf=1
+XSB b en_b vsso vsso nfet_06v0 w=2u l=0.7u nf=1
 XSABP vabp en_hv vdd vdd pfet_06v0 w=1u l=0.7u nf=1
-XSABN vabn en_3v3_b vss vss nfet_06v0 w=1u l=0.7u nf=1
+XSABN vabn en_b vss vss nfet_06v0 w=1u l=0.7u nf=1
 .ends d2s_mpdda_pd

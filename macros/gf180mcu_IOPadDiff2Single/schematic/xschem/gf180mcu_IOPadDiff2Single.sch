@@ -15,140 +15,176 @@ C {devices/ipin.sym} 0 -90 0 0 {name=p7 lab=vref}
 C {devices/ipin.sym} 0 -60 0 0 {name=p8 lab=iref}
 C {devices/ipin.sym} 0 -30 0 0 {name=p9 lab=en_3v3}
 C {devices/ipin.sym} 0 0 0 0 {name=p10 lab=en_3v3_b}
-C {ls_ideal.sym} 300 -90 0 0 {name=XLS}
-N 180 -90 150 -90 {lab=en_3v3}
-C {devices/lab_pin.sym} 150 -90 0 0 {name=l19 sig_type=std_logic lab=en_3v3}
-N 420 -90 450 -90 {lab=en_hv}
-C {devices/lab_pin.sym} 450 -90 0 1 {name=l21 sig_type=std_logic lab=en_hv}
-N 240 -140 240 -170 {lab=VDD}
-C {devices/lab_pin.sym} 240 -170 0 1 {name=l23 sig_type=std_logic lab=VDD}
-N 240 -40 240 -10 {lab=VSS}
-C {devices/lab_pin.sym} 240 -10 0 1 {name=l25 sig_type=std_logic lab=VSS}
-N 320 -140 320 -170 {lab=DVDD}
-C {devices/lab_pin.sym} 320 -170 0 1 {name=l27 sig_type=std_logic lab=DVDD}
-N 320 -40 320 -10 {lab=DVSS}
-C {devices/lab_pin.sym} 320 -10 0 1 {name=l29 sig_type=std_logic lab=DVSS}
-C {bias_tree_pd.sym} 860 -90 0 0 {name=Xt}
-N 820 -200 820 -230 {lab=DVDD}
-C {devices/lab_pin.sym} 820 -230 0 1 {name=l32 sig_type=std_logic lab=DVDD}
-N 820 20 820 50 {lab=DVSS}
-C {devices/lab_pin.sym} 820 50 0 1 {name=l34 sig_type=std_logic lab=DVSS}
-N 760 -150 730 -150 {lab=iref}
-C {devices/lab_pin.sym} 730 -150 0 0 {name=l36 sig_type=std_logic lab=iref}
-N 960 -150 990 -150 {lab=vbp}
-C {devices/lab_pin.sym} 990 -150 0 1 {name=l38 sig_type=std_logic lab=vbp}
-N 960 -130 990 -130 {lab=vbn}
-C {devices/lab_pin.sym} 990 -130 0 1 {name=l40 sig_type=std_logic lab=vbn}
-N 960 -110 990 -110 {lab=vbpc}
-C {devices/lab_pin.sym} 990 -110 0 1 {name=l42 sig_type=std_logic lab=vbpc}
-N 960 -90 990 -90 {lab=vbnc}
-C {devices/lab_pin.sym} 990 -90 0 1 {name=l44 sig_type=std_logic lab=vbnc}
-N 960 -70 990 -70 {lab=vabp}
-C {devices/lab_pin.sym} 990 -70 0 1 {name=l46 sig_type=std_logic lab=vabp}
-N 960 -50 990 -50 {lab=vabn}
-C {devices/lab_pin.sym} 990 -50 0 1 {name=l48 sig_type=std_logic lab=vabn}
-N 960 -30 990 -30 {lab=vcn2}
-C {devices/lab_pin.sym} 990 -30 0 1 {name=l50 sig_type=std_logic lab=vcn2}
-N 760 -130 730 -130 {lab=en_3v3}
-C {devices/lab_pin.sym} 730 -130 0 0 {name=l52 sig_type=std_logic lab=en_3v3}
-N 760 -110 730 -110 {lab=en_3v3_b}
-C {devices/lab_pin.sym} 730 -110 0 0 {name=l54 sig_type=std_logic lab=en_3v3_b}
-C {d2s_mpdda_pd.sym} 1420 -90 0 0 {name=Xd}
-N 1360 -260 1360 -290 {lab=DVDD}
-C {devices/lab_pin.sym} 1360 -290 0 1 {name=l57 sig_type=std_logic lab=DVDD}
-N 1360 80 1360 110 {lab=DVSS}
-C {devices/lab_pin.sym} 1360 110 0 1 {name=l59 sig_type=std_logic lab=DVSS}
-N 1440 -260 1440 -290 {lab=DVDD}
-C {devices/lab_pin.sym} 1440 -290 0 1 {name=l61 sig_type=std_logic lab=DVDD}
-N 1440 80 1440 110 {lab=DVSS}
-C {devices/lab_pin.sym} 1440 110 0 1 {name=l63 sig_type=std_logic lab=DVSS}
-N 1300 -210 1270 -210 {lab=vinp}
-C {devices/lab_pin.sym} 1270 -210 0 0 {name=l65 sig_type=std_logic lab=vinp}
-N 1300 -190 1270 -190 {lab=vinn}
-C {devices/lab_pin.sym} 1270 -190 0 0 {name=l67 sig_type=std_logic lab=vinn}
-N 1300 -170 1270 -170 {lab=vref}
-C {devices/lab_pin.sym} 1270 -170 0 0 {name=l69 sig_type=std_logic lab=vref}
-N 1300 -150 1270 -150 {lab=ana}
-C {devices/lab_pin.sym} 1270 -150 0 0 {name=l71 sig_type=std_logic lab=ana}
-N 1540 -210 1570 -210 {lab=a}
-C {devices/lab_pin.sym} 1570 -210 0 1 {name=l73 sig_type=std_logic lab=a}
-N 1540 -190 1570 -190 {lab=b}
-C {devices/lab_pin.sym} 1570 -190 0 1 {name=l75 sig_type=std_logic lab=b}
-N 1540 -170 1570 -170 {lab=dabp}
-C {devices/lab_pin.sym} 1570 -170 0 1 {name=l77 sig_type=std_logic lab=dabp}
-N 1540 -150 1570 -150 {lab=dabn}
-C {devices/lab_pin.sym} 1570 -150 0 1 {name=l79 sig_type=std_logic lab=dabn}
-N 1300 -130 1270 -130 {lab=vbp}
-C {devices/lab_pin.sym} 1270 -130 0 0 {name=l81 sig_type=std_logic lab=vbp}
-N 1300 -110 1270 -110 {lab=vbn}
-C {devices/lab_pin.sym} 1270 -110 0 0 {name=l83 sig_type=std_logic lab=vbn}
-N 1300 -90 1270 -90 {lab=vbpc}
-C {devices/lab_pin.sym} 1270 -90 0 0 {name=l85 sig_type=std_logic lab=vbpc}
-N 1300 -70 1270 -70 {lab=vbnc}
-C {devices/lab_pin.sym} 1270 -70 0 0 {name=l87 sig_type=std_logic lab=vbnc}
-N 1300 -50 1270 -50 {lab=vabp}
-C {devices/lab_pin.sym} 1270 -50 0 0 {name=l89 sig_type=std_logic lab=vabp}
-N 1300 -30 1270 -30 {lab=vabn}
-C {devices/lab_pin.sym} 1270 -30 0 0 {name=l91 sig_type=std_logic lab=vabn}
-N 1300 -10 1270 -10 {lab=vcn2}
-C {devices/lab_pin.sym} 1270 -10 0 0 {name=l93 sig_type=std_logic lab=vcn2}
-N 1300 10 1270 10 {lab=en_hv}
-C {devices/lab_pin.sym} 1270 10 0 0 {name=l95 sig_type=std_logic lab=en_hv}
-N 1300 30 1270 30 {lab=en_3v3_b}
-C {devices/lab_pin.sym} 1270 30 0 0 {name=l97 sig_type=std_logic lab=en_3v3_b}
-C {d2s_out_p.sym} 1980 -90 0 0 {name=Xfp}
-N 1940 -150 1940 -180 {lab=DVDD}
-C {devices/lab_pin.sym} 1940 -180 0 1 {name=l100 sig_type=std_logic lab=DVDD}
-N 1880 -100 1850 -100 {lab=a}
-C {devices/lab_pin.sym} 1850 -100 0 0 {name=l102 sig_type=std_logic lab=a}
-N 2080 -100 2110 -100 {lab=pad}
-C {devices/lab_pin.sym} 2110 -100 0 1 {name=l104 sig_type=std_logic lab=pad}
-N 2080 -80 2110 -80 {lab=dabp}
-C {devices/lab_pin.sym} 2110 -80 0 1 {name=l106 sig_type=std_logic lab=dabp}
-C {d2s_out_n.sym} 2540 -90 0 0 {name=Xfn}
-N 2500 -30 2500 0 {lab=DVSS}
-C {devices/lab_pin.sym} 2500 0 0 1 {name=l109 sig_type=std_logic lab=DVSS}
-N 2440 -100 2410 -100 {lab=b}
-C {devices/lab_pin.sym} 2410 -100 0 0 {name=l111 sig_type=std_logic lab=b}
-N 2640 -100 2670 -100 {lab=pad}
-C {devices/lab_pin.sym} 2670 -100 0 1 {name=l113 sig_type=std_logic lab=pad}
-N 2640 -80 2670 -80 {lab=dabn}
-C {devices/lab_pin.sym} 2670 -80 0 1 {name=l115 sig_type=std_logic lab=dabn}
-C {d2s_sp2k.sym} 300 300 0 0 {name=XSPA}
-N 400 290 430 290 {lab=pa}
-C {devices/lab_pin.sym} 430 290 0 1 {name=l118 sig_type=std_logic lab=pa}
-N 260 240 260 210 {lab=DVDD}
-C {devices/lab_pin.sym} 260 210 0 1 {name=l120 sig_type=std_logic lab=DVDD}
-N 260 360 260 390 {lab=DVSS}
-C {devices/lab_pin.sym} 260 390 0 1 {name=l122 sig_type=std_logic lab=DVSS}
-N 400 310 430 310 {lab=pad}
-C {devices/lab_pin.sym} 430 310 0 1 {name=l124 sig_type=std_logic lab=pad}
-C {d2s_sp2k.sym} 860 300 0 0 {name=XSPB}
-N 960 290 990 290 {lab=pb}
-C {devices/lab_pin.sym} 990 290 0 1 {name=l127 sig_type=std_logic lab=pb}
-N 820 240 820 210 {lab=DVDD}
-C {devices/lab_pin.sym} 820 210 0 1 {name=l129 sig_type=std_logic lab=DVDD}
-N 820 360 820 390 {lab=DVSS}
-C {devices/lab_pin.sym} 820 390 0 1 {name=l131 sig_type=std_logic lab=DVSS}
-N 960 310 990 310 {lab=pad}
-C {devices/lab_pin.sym} 990 310 0 1 {name=l133 sig_type=std_logic lab=pad}
-C {symbols/cap_nmos_06v0_b.sym} 1420 300 0 0 {name=CMA W=20u L=20u model=cap_nmos_06v0_b spiceprefix=X m=1}
-N 1420 270 1460 270 {lab=a}
-C {devices/lab_pin.sym} 1460 270 0 1 {name=l136 sig_type=std_logic lab=a}
-N 1420 330 1460 330 {lab=pa}
-C {devices/lab_pin.sym} 1460 330 0 1 {name=l138 sig_type=std_logic lab=pa}
-C {symbols/cap_nmos_06v0_b.sym} 1980 300 0 0 {name=CMB W=20u L=20u model=cap_nmos_06v0_b spiceprefix=X m=1}
-N 1980 270 2020 270 {lab=pb}
-C {devices/lab_pin.sym} 2020 270 0 1 {name=l141 sig_type=std_logic lab=pb}
-N 1980 330 2020 330 {lab=b}
-C {devices/lab_pin.sym} 2020 330 0 1 {name=l143 sig_type=std_logic lab=b}
-C {pad_cdm_block.sym} 2540 300 0 0 {name=Xcdm}
-N 2640 290 2670 290 {lab=pad}
-C {devices/lab_pin.sym} 2670 290 0 1 {name=l146 sig_type=std_logic lab=pad}
-N 2640 310 2670 310 {lab=ana}
-C {devices/lab_pin.sym} 2670 310 0 1 {name=l148 sig_type=std_logic lab=ana}
-N 2500 240 2500 210 {lab=DVDD}
-C {devices/lab_pin.sym} 2500 210 0 1 {name=l150 sig_type=std_logic lab=DVDD}
-N 2500 360 2500 390 {lab=DVSS}
-C {devices/lab_pin.sym} 2500 390 0 1 {name=l152 sig_type=std_logic lab=DVSS}
+C {ls_ideal.sym} 300 -210 0 0 {name=XLS}
+N 180 -210 150 -210 {lab=en_3v3}
+C {devices/lab_pin.sym} 150 -210 0 0 {name=l19 sig_type=std_logic lab=en_3v3}
+N 420 -210 450 -210 {lab=en_hv}
+C {devices/lab_pin.sym} 450 -210 0 1 {name=l21 sig_type=std_logic lab=en_hv}
+N 240 -260 240 -290 {lab=VDD}
+C {devices/lab_pin.sym} 240 -290 0 1 {name=l23 sig_type=std_logic lab=VDD}
+N 240 -160 240 -130 {lab=VSS}
+C {devices/lab_pin.sym} 240 -130 0 1 {name=l25 sig_type=std_logic lab=VSS}
+N 320 -260 320 -290 {lab=DVDD}
+C {devices/lab_pin.sym} 320 -290 0 1 {name=l27 sig_type=std_logic lab=DVDD}
+N 320 -160 320 -130 {lab=DVSS}
+C {devices/lab_pin.sym} 320 -130 0 1 {name=l29 sig_type=std_logic lab=DVSS}
+C {symbols/pfet_06v0.sym} 860 -210 0 0 {name=IEP L=0.7u W=2u nf=1 m=1 model=pfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
+N 880 -180 920 -180 {lab=en_b}
+C {devices/lab_pin.sym} 920 -180 0 1 {name=l32 sig_type=std_logic lab=en_b}
+N 840 -210 800 -210 {lab=en_hv}
+C {devices/lab_pin.sym} 800 -210 0 0 {name=l34 sig_type=std_logic lab=en_hv}
+N 880 -240 920 -240 {lab=DVDD}
+C {devices/lab_pin.sym} 920 -240 0 1 {name=l36 sig_type=std_logic lab=DVDD}
+N 880 -210 920 -210 {lab=DVDD}
+C {devices/lab_pin.sym} 920 -210 0 1 {name=l38 sig_type=std_logic lab=DVDD}
+C {symbols/nfet_06v0.sym} 1420 -210 0 0 {name=IEN L=0.7u W=1u nf=1 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
+N 1440 -240 1480 -240 {lab=en_b}
+C {devices/lab_pin.sym} 1480 -240 0 1 {name=l41 sig_type=std_logic lab=en_b}
+N 1400 -210 1360 -210 {lab=en_hv}
+C {devices/lab_pin.sym} 1360 -210 0 0 {name=l43 sig_type=std_logic lab=en_hv}
+N 1440 -180 1480 -180 {lab=DVSS}
+C {devices/lab_pin.sym} 1480 -180 0 1 {name=l45 sig_type=std_logic lab=DVSS}
+N 1440 -210 1480 -210 {lab=DVSS}
+C {devices/lab_pin.sym} 1480 -210 0 1 {name=l47 sig_type=std_logic lab=DVSS}
+C {symbols/nfet_06v0.sym} 1980 -210 0 0 {name=PDE1 L=50u W=0.5u nf=1 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
+N 2000 -240 2040 -240 {lab=en_3v3}
+C {devices/lab_pin.sym} 2040 -240 0 1 {name=l50 sig_type=std_logic lab=en_3v3}
+N 1960 -210 1920 -210 {lab=en_3v3}
+C {devices/lab_pin.sym} 1920 -210 0 0 {name=l52 sig_type=std_logic lab=en_3v3}
+N 2000 -180 2040 -180 {lab=pde}
+C {devices/lab_pin.sym} 2040 -180 0 1 {name=l54 sig_type=std_logic lab=pde}
+N 2000 -210 2040 -210 {lab=DVSS}
+C {devices/lab_pin.sym} 2040 -210 0 1 {name=l56 sig_type=std_logic lab=DVSS}
+C {symbols/nfet_06v0.sym} 2540 -210 0 0 {name=PDE2 L=50u W=0.5u nf=1 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
+N 2560 -240 2600 -240 {lab=pde}
+C {devices/lab_pin.sym} 2600 -240 0 1 {name=l59 sig_type=std_logic lab=pde}
+N 2520 -210 2480 -210 {lab=en_3v3}
+C {devices/lab_pin.sym} 2480 -210 0 0 {name=l61 sig_type=std_logic lab=en_3v3}
+N 2560 -180 2600 -180 {lab=DVSS}
+C {devices/lab_pin.sym} 2600 -180 0 1 {name=l63 sig_type=std_logic lab=DVSS}
+N 2560 -210 2600 -210 {lab=DVSS}
+C {devices/lab_pin.sym} 2600 -210 0 1 {name=l65 sig_type=std_logic lab=DVSS}
+C {bias_tree_pd.sym} 300 170 0 0 {name=Xt}
+N 260 60 260 30 {lab=DVDD}
+C {devices/lab_pin.sym} 260 30 0 1 {name=l68 sig_type=std_logic lab=DVDD}
+N 260 280 260 310 {lab=DVSS}
+C {devices/lab_pin.sym} 260 310 0 1 {name=l70 sig_type=std_logic lab=DVSS}
+N 200 110 170 110 {lab=iref}
+C {devices/lab_pin.sym} 170 110 0 0 {name=l72 sig_type=std_logic lab=iref}
+N 400 110 430 110 {lab=vbp}
+C {devices/lab_pin.sym} 430 110 0 1 {name=l74 sig_type=std_logic lab=vbp}
+N 400 130 430 130 {lab=vbn}
+C {devices/lab_pin.sym} 430 130 0 1 {name=l76 sig_type=std_logic lab=vbn}
+N 400 150 430 150 {lab=vbpc}
+C {devices/lab_pin.sym} 430 150 0 1 {name=l78 sig_type=std_logic lab=vbpc}
+N 400 170 430 170 {lab=vbnc}
+C {devices/lab_pin.sym} 430 170 0 1 {name=l80 sig_type=std_logic lab=vbnc}
+N 400 190 430 190 {lab=vabp}
+C {devices/lab_pin.sym} 430 190 0 1 {name=l82 sig_type=std_logic lab=vabp}
+N 400 210 430 210 {lab=vabn}
+C {devices/lab_pin.sym} 430 210 0 1 {name=l84 sig_type=std_logic lab=vabn}
+N 400 230 430 230 {lab=vcn2}
+C {devices/lab_pin.sym} 430 230 0 1 {name=l86 sig_type=std_logic lab=vcn2}
+N 200 130 170 130 {lab=en_hv}
+C {devices/lab_pin.sym} 170 130 0 0 {name=l88 sig_type=std_logic lab=en_hv}
+N 200 150 170 150 {lab=en_b}
+C {devices/lab_pin.sym} 170 150 0 0 {name=l90 sig_type=std_logic lab=en_b}
+C {d2s_mpdda_pd.sym} 860 170 0 0 {name=Xd}
+N 800 0 800 -30 {lab=DVDD}
+C {devices/lab_pin.sym} 800 -30 0 1 {name=l93 sig_type=std_logic lab=DVDD}
+N 800 340 800 370 {lab=DVSS}
+C {devices/lab_pin.sym} 800 370 0 1 {name=l95 sig_type=std_logic lab=DVSS}
+N 880 0 880 -30 {lab=DVDD}
+C {devices/lab_pin.sym} 880 -30 0 1 {name=l97 sig_type=std_logic lab=DVDD}
+N 880 340 880 370 {lab=DVSS}
+C {devices/lab_pin.sym} 880 370 0 1 {name=l99 sig_type=std_logic lab=DVSS}
+N 740 50 710 50 {lab=vinp}
+C {devices/lab_pin.sym} 710 50 0 0 {name=l101 sig_type=std_logic lab=vinp}
+N 740 70 710 70 {lab=vinn}
+C {devices/lab_pin.sym} 710 70 0 0 {name=l103 sig_type=std_logic lab=vinn}
+N 740 90 710 90 {lab=vref}
+C {devices/lab_pin.sym} 710 90 0 0 {name=l105 sig_type=std_logic lab=vref}
+N 740 110 710 110 {lab=ana}
+C {devices/lab_pin.sym} 710 110 0 0 {name=l107 sig_type=std_logic lab=ana}
+N 980 50 1010 50 {lab=a}
+C {devices/lab_pin.sym} 1010 50 0 1 {name=l109 sig_type=std_logic lab=a}
+N 980 70 1010 70 {lab=b}
+C {devices/lab_pin.sym} 1010 70 0 1 {name=l111 sig_type=std_logic lab=b}
+N 980 90 1010 90 {lab=dabp}
+C {devices/lab_pin.sym} 1010 90 0 1 {name=l113 sig_type=std_logic lab=dabp}
+N 980 110 1010 110 {lab=dabn}
+C {devices/lab_pin.sym} 1010 110 0 1 {name=l115 sig_type=std_logic lab=dabn}
+N 740 130 710 130 {lab=vbp}
+C {devices/lab_pin.sym} 710 130 0 0 {name=l117 sig_type=std_logic lab=vbp}
+N 740 150 710 150 {lab=vbn}
+C {devices/lab_pin.sym} 710 150 0 0 {name=l119 sig_type=std_logic lab=vbn}
+N 740 170 710 170 {lab=vbpc}
+C {devices/lab_pin.sym} 710 170 0 0 {name=l121 sig_type=std_logic lab=vbpc}
+N 740 190 710 190 {lab=vbnc}
+C {devices/lab_pin.sym} 710 190 0 0 {name=l123 sig_type=std_logic lab=vbnc}
+N 740 210 710 210 {lab=vabp}
+C {devices/lab_pin.sym} 710 210 0 0 {name=l125 sig_type=std_logic lab=vabp}
+N 740 230 710 230 {lab=vabn}
+C {devices/lab_pin.sym} 710 230 0 0 {name=l127 sig_type=std_logic lab=vabn}
+N 740 250 710 250 {lab=vcn2}
+C {devices/lab_pin.sym} 710 250 0 0 {name=l129 sig_type=std_logic lab=vcn2}
+N 740 270 710 270 {lab=en_hv}
+C {devices/lab_pin.sym} 710 270 0 0 {name=l131 sig_type=std_logic lab=en_hv}
+N 740 290 710 290 {lab=en_b}
+C {devices/lab_pin.sym} 710 290 0 0 {name=l133 sig_type=std_logic lab=en_b}
+C {d2s_out_p.sym} 1420 170 0 0 {name=Xfp}
+N 1380 110 1380 80 {lab=DVDD}
+C {devices/lab_pin.sym} 1380 80 0 1 {name=l136 sig_type=std_logic lab=DVDD}
+N 1320 160 1290 160 {lab=a}
+C {devices/lab_pin.sym} 1290 160 0 0 {name=l138 sig_type=std_logic lab=a}
+N 1520 160 1550 160 {lab=pad}
+C {devices/lab_pin.sym} 1550 160 0 1 {name=l140 sig_type=std_logic lab=pad}
+N 1520 180 1550 180 {lab=dabp}
+C {devices/lab_pin.sym} 1550 180 0 1 {name=l142 sig_type=std_logic lab=dabp}
+C {d2s_out_n.sym} 1980 170 0 0 {name=Xfn}
+N 1940 230 1940 260 {lab=DVSS}
+C {devices/lab_pin.sym} 1940 260 0 1 {name=l145 sig_type=std_logic lab=DVSS}
+N 1880 160 1850 160 {lab=b}
+C {devices/lab_pin.sym} 1850 160 0 0 {name=l147 sig_type=std_logic lab=b}
+N 2080 160 2110 160 {lab=pad}
+C {devices/lab_pin.sym} 2110 160 0 1 {name=l149 sig_type=std_logic lab=pad}
+N 2080 180 2110 180 {lab=dabn}
+C {devices/lab_pin.sym} 2110 180 0 1 {name=l151 sig_type=std_logic lab=dabn}
+C {d2s_sp2k.sym} 2540 170 0 0 {name=XSPA}
+N 2640 160 2670 160 {lab=pa}
+C {devices/lab_pin.sym} 2670 160 0 1 {name=l154 sig_type=std_logic lab=pa}
+N 2500 110 2500 80 {lab=DVDD}
+C {devices/lab_pin.sym} 2500 80 0 1 {name=l156 sig_type=std_logic lab=DVDD}
+N 2500 230 2500 260 {lab=DVSS}
+C {devices/lab_pin.sym} 2500 260 0 1 {name=l158 sig_type=std_logic lab=DVSS}
+N 2640 180 2670 180 {lab=pad}
+C {devices/lab_pin.sym} 2670 180 0 1 {name=l160 sig_type=std_logic lab=pad}
+C {d2s_sp2k.sym} 300 560 0 0 {name=XSPB}
+N 400 550 430 550 {lab=pb}
+C {devices/lab_pin.sym} 430 550 0 1 {name=l163 sig_type=std_logic lab=pb}
+N 260 500 260 470 {lab=DVDD}
+C {devices/lab_pin.sym} 260 470 0 1 {name=l165 sig_type=std_logic lab=DVDD}
+N 260 620 260 650 {lab=DVSS}
+C {devices/lab_pin.sym} 260 650 0 1 {name=l167 sig_type=std_logic lab=DVSS}
+N 400 570 430 570 {lab=pad}
+C {devices/lab_pin.sym} 430 570 0 1 {name=l169 sig_type=std_logic lab=pad}
+C {symbols/cap_nmos_06v0_b.sym} 860 560 0 0 {name=CMA W=20u L=20u model=cap_nmos_06v0_b spiceprefix=X m=1}
+N 860 530 900 530 {lab=a}
+C {devices/lab_pin.sym} 900 530 0 1 {name=l172 sig_type=std_logic lab=a}
+N 860 590 900 590 {lab=pa}
+C {devices/lab_pin.sym} 900 590 0 1 {name=l174 sig_type=std_logic lab=pa}
+C {symbols/cap_nmos_06v0_b.sym} 1420 560 0 0 {name=CMB W=20u L=20u model=cap_nmos_06v0_b spiceprefix=X m=1}
+N 1420 530 1460 530 {lab=pb}
+C {devices/lab_pin.sym} 1460 530 0 1 {name=l177 sig_type=std_logic lab=pb}
+N 1420 590 1460 590 {lab=b}
+C {devices/lab_pin.sym} 1460 590 0 1 {name=l179 sig_type=std_logic lab=b}
+C {pad_cdm_block.sym} 1980 560 0 0 {name=Xcdm}
+N 2080 550 2110 550 {lab=pad}
+C {devices/lab_pin.sym} 2110 550 0 1 {name=l182 sig_type=std_logic lab=pad}
+N 2080 570 2110 570 {lab=ana}
+C {devices/lab_pin.sym} 2110 570 0 1 {name=l184 sig_type=std_logic lab=ana}
+N 1940 500 1940 470 {lab=DVDD}
+C {devices/lab_pin.sym} 1940 470 0 1 {name=l186 sig_type=std_logic lab=DVDD}
+N 1940 620 1940 650 {lab=DVSS}
+C {devices/lab_pin.sym} 1940 650 0 1 {name=l188 sig_type=std_logic lab=DVSS}
 T {gf180mcu_IOPadDiff2Single (gf180mcuD, 6 V devices): drawn from netlist/source/gf180mcu_IOPadDiff2Single.spice by scripts/gen_sheets.py, DRAFT style (labels on every terminal); connectivity checked by scripts/check_sheets.py} 0 -420 0 0 0.35 0.35 {}

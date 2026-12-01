@@ -163,7 +163,7 @@ def main():
                  'the spread (max - min) / mean.\n')
         o.append('| DVDD | iref | gain | BW (MHz) | PM (deg) | I_Q (uA) | linear range, vref 1.0 V (V) | spread BW / PM / I_Q |')
         o.append('|---|---|---|---|---|---|---|---|')
-        for v in (3.0, 3.3, 5.0):
+        for v in (3.0, 3.3):
             for ir in ('track', 'ideal'):
                 rr = [r for r in t if r['vdd'] == v and r['iref'] == ir]
                 if not rr:

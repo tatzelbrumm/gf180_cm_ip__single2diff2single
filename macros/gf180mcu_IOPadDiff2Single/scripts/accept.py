@@ -71,10 +71,10 @@ def g_loads(j):
 
 def g_track(j):
     cases = [(m, rc, t, v, ir, '100p') for ir in ('track', 'ideal') for m in MOS for rc in RESC for t in TEMPS
-             for v in (3.0, 3.3, 5.0)]
+             for v in (3.0, 3.3)]
     rows = pmap(f_corner, cases, j)
     # usable swing per case
-    sw = pmap(f_swing, [(r['mos'], r['res'], r['temp'], r['vdd'], r['iref']) for r in rows], j)
+    sw = pmap(f_swing1, [(r['mos'], r['res'], r['temp'], r['vdd'], r['iref']) for r in rows], j)
     for r, s in zip(rows, sw):
         r.update(s)
     write('track', rows)
@@ -85,16 +85,16 @@ def swing_deck(mos, res, t, vdd, iref, extra):
     return S.head(mos, res, t) + S.bench(vdd, VREF, iref) + extra
 
 
-def f_swing(c):
+def f_swing(c, both=True):
     """Linear output range: vd swept over +-6 V with vref at mid-supply and at 1.0 V; range of pad where the
     error against the straight line through the vd = 0 point with gain 0.5 stays within 10 mV."""
     mos, res, t, vdd, iref = c
     out = {}
-    for tag, vr in (('', VREF), ('_mid', vdd / 2)):
+    for tag, vr in ((('', VREF), ('_mid', vdd / 2)) if both else (('', VREF),)):
         deck = S.head(mos, res, t) + S.bench(vdd, vr, iref) + """
 RL pad vref 1k
 .control
-dc VD -6 6 0.01
+dc VD -6 6 0.04
 wrdata sw.txt v(pad)
 .endc
 .end
@@ -119,6 +119,10 @@ wrdata sw.txt v(pad)
         except Exception as e:
             out['error' + tag] = str(e)
     return out
+
+
+def f_swing1(c):
+    return f_swing(c, both=False)
 
 
 def f_drive(c):

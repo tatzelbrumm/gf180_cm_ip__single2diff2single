@@ -14,13 +14,13 @@ C {devices/opin.sym} 0 -120 0 0 {name=p6 lab=vbnc}
 C {devices/opin.sym} 0 -90 0 0 {name=p7 lab=vabp}
 C {devices/opin.sym} 0 -60 0 0 {name=p8 lab=vabn}
 C {devices/opin.sym} 0 -30 0 0 {name=p9 lab=vcn2}
-C {devices/ipin.sym} 0 0 0 0 {name=p10 lab=en_3v3}
-C {devices/ipin.sym} 0 30 0 0 {name=p11 lab=en_3v3_b}
+C {devices/ipin.sym} 0 0 0 0 {name=p10 lab=en_hv}
+C {devices/ipin.sym} 0 30 0 0 {name=p11 lab=en_b}
 C {symbols/nfet_06v0.sym} 300 -240 0 0 {name=TGN L=0.7u W=2u nf=1 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 320 -270 360 -270 {lab=iref}
 C {devices/lab_pin.sym} 360 -270 0 1 {name=l20 sig_type=std_logic lab=iref}
-N 280 -240 240 -240 {lab=en_3v3}
-C {devices/lab_pin.sym} 240 -240 0 0 {name=l22 sig_type=std_logic lab=en_3v3}
+N 280 -240 240 -240 {lab=en_hv}
+C {devices/lab_pin.sym} 240 -240 0 0 {name=l22 sig_type=std_logic lab=en_hv}
 N 320 -210 360 -210 {lab=ni}
 C {devices/lab_pin.sym} 360 -210 0 1 {name=l24 sig_type=std_logic lab=ni}
 N 320 -240 360 -240 {lab=vss}
@@ -28,8 +28,8 @@ C {devices/lab_pin.sym} 360 -240 0 1 {name=l26 sig_type=std_logic lab=vss}
 C {symbols/nfet_06v0.sym} 600 -240 0 0 {name=TDN L=0.7u W=1u nf=1 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 620 -270 660 -270 {lab=ni}
 C {devices/lab_pin.sym} 660 -270 0 1 {name=l29 sig_type=std_logic lab=ni}
-N 580 -240 540 -240 {lab=en_3v3_b}
-C {devices/lab_pin.sym} 540 -240 0 0 {name=l31 sig_type=std_logic lab=en_3v3_b}
+N 580 -240 540 -240 {lab=en_b}
+C {devices/lab_pin.sym} 540 -240 0 0 {name=l31 sig_type=std_logic lab=en_b}
 N 620 -210 660 -210 {lab=vss}
 C {devices/lab_pin.sym} 660 -210 0 1 {name=l33 sig_type=std_logic lab=vss}
 N 620 -240 660 -240 {lab=vss}

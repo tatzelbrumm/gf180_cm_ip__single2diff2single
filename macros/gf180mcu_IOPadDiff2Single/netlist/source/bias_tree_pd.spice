@@ -6,14 +6,14 @@
 *   vbpc (2 uA, BPC; mirror cascodes)           vbnc (2 uA, BNC; fold cascodes)
 * and the two class-AB stack currents: NABP sinks iab from vabp, PABN sources iab into vabn (the stacks
 * RP2 on RP1 / RN2 on RN1 are in the pad: d2s_mpdda_pd and the output legs).
-* Power down: TGN (NMOS pass, gate en_3v3) between iref and ni, TDN pulls ni to vss (gate en_3v3_b).
-* Only NMOS switches: en_3v3 / en_3v3_b are 3.3 V logic, vdd (the ring) may be 5.5 V, so a PMOS switch on vdd
-* cannot be driven from them (IHP's TGP left out for that reason). Placeholder for the macros/glue cells.
+* Power down: TGN (NMOS pass, gate en_hv) between iref and ni, TDN pulls ni to vss (gate en_b). en_hv / en_b are the
+* ring-level enable and its complement made in the pad top level. IHP's PMOS half TGP is left out: NMOS alone passes
+* iref (ni is about 1 V).
 * vcn2: gate line of the class-AB cascodes in d2s_mpdda_pd (PCN2 + DC1..DC3).
 * Class-AB stack current 10 uA each (NABP, PABN = 2 x the 5 uA mirror devices).
-.subckt bias_tree_pd vdd vss iref vbp vbn vbpc vbnc vabp vabn vcn2 en_3v3 en_3v3_b lbnc=12u
-XTGN iref en_3v3 ni vss nfet_06v0 w=2u l=0.7u nf=1
-XTDN ni en_3v3_b vss vss nfet_06v0 w=1u l=0.7u nf=1
+.subckt bias_tree_pd vdd vss iref vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b lbnc=12u
+XTGN iref en_hv ni vss nfet_06v0 w=2u l=0.7u nf=1
+XTDN ni en_b vss vss nfet_06v0 w=1u l=0.7u nf=1
 XNI ni ni vss vss nfet_06v0 w=6u l=6u nf=1
 XNBP vbp ni vss vss nfet_06v0 w=6u l=6u nf=1
 XNBPC vbpc ni vss vss nfet_06v0 w=2.4u l=6u nf=1
