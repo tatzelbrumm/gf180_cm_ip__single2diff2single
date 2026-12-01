@@ -64,6 +64,9 @@ PRIMITIVES = {
     "pmos_rb_tails": (functools.partial(pmos_slot.tail_row, [("BP", 2.0, "vbp"), ("TR", 5.0, "ts"), ("BT", 5.0, "bt"),
                                                              ("PBNC", 2.0, "vbnc")]),
                       dict(l=4.0, nf=4, cell_name="pmos_rb_tails"), ("ts", "vbnc")),
+    # slot, replica bias: followers MR, BA, BB and averaging diodes SU, SL1, SL2, each in its own n-well
+    "pmos_rb_tubs": (functools.partial(pmos_slot.tub_row, pmos_slot.RB_TUBS), dict(cell_name="pmos_rb_tubs"),
+                     ("BA_g", "SU_d")),
 }
 
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"

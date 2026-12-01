@@ -247,3 +247,23 @@ whose tails are L 4). Not drawn: `BPC` (W 1 to 2, L 4 to 6, diode on its own gat
 Checks: all three DRC 0 violations, LVS match; negative tests `vbn` / `vbnc` and `ts` / `vbnc` swapped fail.
 
 ![pmos_rb_tails](../../../macros/l1_pmos_primitives/render/img/pmos_rb_tails.png)
+
+## 6. `pmos_rb_tubs`: the slot replica's devices in their own n-wells (`pmos_slot.py`, `tub_row`)
+
+Devices with bulk = source, each in an n-well of its own with an n+ ring that is its source, drawn like the input
+tubs of the unit array (same 2-finger tub for the followers). Sizes from `pad_ref_rb.spice` (`vcm_rb`,
+`claude/g2-slot`, provisional): followers MR, BA, BB = the unit's input device (W 20 L 1, 2 fingers); averaging
+diodes SU, SL1, SL2 (W 1 L 4, 1 finger). MR, BB, SU, SL1, SL2 are diodes (gate joined to drain in the cell).
+
+**Outline:** x -0.50 to 44.88, y -2.14 to 12.62: **45.38 x 14.76 um**. Tub pitch 6.94 um (followers), 8.42 um
+(diodes), n-well space 1.70 um.
+
+**Pins** (Metal2): top edge y 11.92: `MR_d` 2.62, `BA_g` 8.80, `BA_d` 9.56, `BB_d` 16.50, `SU_d` 26.44, `SL1_d`
+34.86, `SL2_d` 43.28; bottom edge y -1.44: `MR_s` 4.90, `BA_s` 11.84, `BB_s` 18.78, `SU_s` 27.20, `SL1_s` 35.62,
+`SL2_s` 44.04. Pins are per device terminal; the nets of `vcm_rb` (`gh` = MR_d = SU_s, `m` = BA_g = SU_d = SL1_s =
+SL2_s, `xp` = SL1_d = SL2_d, `bt` = BA_s = BB_s, `ts` = MR_s, `bd` = BA_d, `vcm` = BB_d) are joined by the
+integration (as the netlist of this cell says, with one net per pin).
+
+Checks: DRC 0 violations, LVS match, negative test `BA_g` / `SU_d` swapped fails.
+
+![pmos_rb_tubs](../../../macros/l1_pmos_primitives/render/img/pmos_rb_tubs.png)
