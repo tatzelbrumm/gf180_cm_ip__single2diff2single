@@ -33,3 +33,28 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
 
 - Wide pads (155 x 350 um, COMMON_RULES section 2 "Wide pads"): the whole amplifier goes into the pad, `ana` pin and
   s2d_core split dropped. Merged `migration` @ 285e3be. Chat log exported (owner's request of 18:08).
+
+## 2026-12-01 22:35-23:10 UTC: wide pad, whole amplifier in the pad
+
+- Floorplan (FLOORPLAN.md section 0, pushed 705ee18): strips EL / EH 35.75 x 282 um and the pad part. Findings: D0 is
+  split on Metal2 by the bond-pad strap (x 36.5-38.5), so no full-width sink array there; Metal1/Metal2 cross the
+  pad's left edge only at y 325-350, the right edge not at all; 17 full-width Metal3 gaps between the rail bands
+  plus a band at y 66-69.5 (gap scan: Metal3 region of the w4_4 pad, wire 0.38 um with 0.28 um space, x -39.5..114.5).
+- Asked l1-nmos-arrays for a sink form <= 35 um; meanwhile generated `nsink_s2d_9x2` (35.26 x 91.73) with their
+  generator (`nsink_s2d_pad(rows=9, cols=2)`): KLayout DRC/LVS, Magic DRC, netgen all PASS.
+- gen_prims.py: `pmos_unit_array4_g53`, `pmos_unit_array2_g50` (jog channels), `deg_r2_ab` (l1-passives `deg_r.py
+  --units 2 --ab --dummies 1`, all checks PASS), `pmos_s2d_ip`.
+- build_pad_wide.py: placement DRC clean first; routing iterations: corridor allocation order (left-edge order works),
+  IP abutted to the 2-unit array and turned so en_b is low (EH corridor 13 tracks beside IP), tree turned 90 degrees
+  (8 -> 16 tracks), sink taps by search (bus, corridor position, gap per net).
+- DRC rounds: 8 items (coincident vias in a resistor jog; strap ending at a ring notch; riser 0.25 um from the pad's
+  DVDD strap) -> 0.
+- LVS rounds: (1) pfet_03v3 extracted for the input tubs: subcells without Dualgate (coordinator's rule of 18:09)
+  -> flatten the primitives into the top cell; (2) a strap over BPC's drain strip shorted DVDD and vbpc (found with
+  check_conn.py: a text with the intended net on every wire, gut_pad extraction); (3) pd switches: pin lines stop
+  0.9-1.7 um short of the cell edge and the ring's east side ends at 6.3 um -> stubs start at the label points,
+  strap at 5 um. Then Magic+netgen "Circuits match uniquely", 97 devices, 40 nets.
+- Final checks (`run_checks.sh`, copies in wide/): DRC 743 rules 0 items; all decks DCF.1a 5, PL.8 1, M1.4 1, M2.4 1
+  (die coverage); LVS match; contact check PASS with `--internal ana`; check_conn 0 opens 0 shorts. Pushed 6cd311b.
+- PEX: pex_magic.sh (Magic, C and coupling C, no R): 592 capacitors. Deck at typical corner (deck_typ.py) on the
+  extracted netlist (--model pex) and on the source netlist (--model src) started 23:10.
