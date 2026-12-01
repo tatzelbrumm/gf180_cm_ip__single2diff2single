@@ -138,3 +138,15 @@ hold for `g2-slot` `DEVICES.md` v3. Agree on outline, pin and ring conventions w
 
 **Result:** twenty primitives, all pass the four checks (13cf952; `outputs/summary_pdk_decks.txt`). Conventions
 written into `PRIMITIVES.md` and proposed to `l1-pmos-arrays`.
+
+## 2026-12-01, about 19:50 to 20:10
+
+**`g2-slot` `DEVICES.md` v3** (c3268af): vcm is now bandgap current x RVCM; SH1/SH2, SY and CY are dropped.
+- `nmirror_rb_slot`: NI 5 and NBP 2 fingers of 1.2 um in the order `IIPIPII`, which centres both exactly with two
+  diffusion breaks; plus the SF strip. 79.8 x 8.6 um.
+- `nfold_rb_slot`: F only, end dummies on `vdd`, plus the BNC strip.
+- Switches and SKS at L 1 um.
+
+All twenty primitives pass the four checks (dd3dc88). On the first push of `sudel_buecher` this evening, my retry
+loop stopped after a rejected push: `git push | tail && break` tests tail's exit code, not push's. Fixed by testing
+push itself; both branches checked against their remotes.
