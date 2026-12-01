@@ -1,0 +1,3022 @@
+<!--
+SPDX-FileCopyrightText: 2026 Christoph Maier
+SPDX-License-Identifier: Apache-2.0
+-->
+# Migration session l1-nmos-arrays (NMOS matching primitives)
+
+Session `session_01XU3KH7CEmfZthdVDdKb9nL`, Claude (configured model `claude-opus-5-5`; the serving model may differ).
+Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
+tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
+The internal reasoning trace is not included.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:19; later turns are not in this file.
+
+## Turn 1 — 16:04
+
+**User:**
+
+You are the session `l1-nmos-arrays` of the gf180mcuD migration. Read `docs/launch/COMMON_RULES.md` and then `docs/launch/L1_primitives_TASK.md` on the branch `migration` of this repository, completely, and follow them. Create your branch `claude/l1-nmos-arrays` from `migration` and push only there and to your notes folder on `sudel_buecher`.
+
+**Assistant:**
+
+*[Show repo status and branches (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status && git branch -a && git log --oneline -5
+```
+
+</details>
+
+*[Fetch migration branch and list launch docs (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch origin migration 2>&1 | tail -2; git log --oneline -3 origin/migration; git log --oneline -3 HEAD; ls docs/launch/
+```
+
+</details>
+
+*[Merge migration and read common rules (in the cloud container; 146 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge --no-edit origin/migration 2>&1 | tail -3 && cat docs/launch/COMMON_RULES.md
+```
+
+</details>
+
+*[Read L1 primitives task file (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat docs/launch/L1_primitives_TASK.md
+```
+
+</details>
+
+*[List repository structure (in the cloud container; 65 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls; ls docs docs/migration docs/migration/*; ls scripts scripts/*
+```
+
+</details>
+
+*[Read coordinator status and acceptance (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat docs/migration/coordinator/STATUS.md docs/migration/coordinator/ACCEPTANCE.md | head -150
+```
+
+</details>
+
+*[List remote branches (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-remote origin 2>&1 | head -40
+```
+
+</details>
+
+*[Check new migration commits (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch origin migration 2>&1|tail -1; git log --oneline HEAD..origin/migration; git diff --stat HEAD...origin/migration
+```
+
+</details>
+
+*[Merge, read esd_klayout and list macros (in the cloud container; 77 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge --no-edit origin/migration 2>&1|tail -1; cat scripts/pcells/esd_klayout.py; ls macros; ls macros/OgueyAebischerBias macros/OgueyAebischerBias/*
+```
+
+</details>
+
+*[Read OgueyAebischerBias README (in the cloud container; 133 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/OgueyAebischerBias/README.md | head -120; ls macros/OgueyAebischerBias/schematic/xschem
+```
+
+</details>
+
+*[Install docopt and check tools (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pip install --break-system-packages docopt-ng 2>&1 | tail -1; export USER=root; which klayout magic netgen ngspice xschem python3; ls /foss/pdks/ 2>&1; echo PDK_ROOT=$PDK_ROOT PDK=$PDK; python3 -c "import klayout.db as k; print(k.__version__ if hasattr(k,'__version__') else 'ok')"
+```
+
+</details>
+
+Setting up tools now (KLayout, PDK); then I'll clone the IHP sources for the NMOS sizes.
+
+*[Locate KLayout binary and PDK klayout tech (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls /usr/local/bin | grep -i klay; find / -name "klayout*" -maxdepth 4 -type f 2>/dev/null | head; ls /foss/pdks/gf180mcuD/libs.tech/klayout/; ls /foss/pdks/gf180mcuD/libs.tech/klayout/tech 2>/dev/null
+```
+
+</details>
+
+*[Check cloud config notes on KLayout (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i -B2 -A8 "klayout" docs/launch/CLOUD_CONFIG_UPDATE_TASK.md | head -80
+```
+
+</details>
+
+*[Read cloud config and klayout flow task (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat docs/launch/CLOUD_CONFIG_UPDATE_TASK.md | head -80; grep -rn -i "klayout" docs/launch/G1_klayout_flow_TASK.md | head -30
+```
+
+</details>
+
+*[Search for KLayout binary in /foss (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls /foss 2>/dev/null; ls /foss/tools 2>/dev/null | head -30; find / -name "klayout" -type f -perm -u+x 2>/dev/null | grep -v proc | head; cat /foss/setup.log 2>/dev/null | tail -20
+```
+
+</details>
+
+*[Check setup log for KLayout info (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i "klayout" /foss/setup.log | head -20; cat /foss/tools/BUILDINFO 2>/dev/null | head -30; ls /foss/tools/sak
+```
+
+</details>
+
+*[Search docs for KLayout installation notes (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i "klayout" docs/PAD_STRUCTURES.md | head -30; grep -n -i "klayout" docs/PROPOSALS_FOR_CLAUDE_CLOUD_CONFIG.md | head
+```
+
+</details>
+
+The container has no KLayout binary, only its Python module. I'm finding out how the earlier sessions installed it so I can run the PDK's DRC deck.
+
+*[Read how KLayout was installed before (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 270,300p docs/PROPOSALS_FOR_CLAUDE_CLOUD_CONFIG.md; grep -rn "klayout_0\|klayout.org/downloads\|\.deb" docs/*.md | head
+```
+
+</details>
+
+*[List KLayout Ubuntu 24 debs (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/dl && cd /var/tmp/claude-0/dl && curl -sS -m 30 https://www.klayout.org/downloads/Ubuntu-24/ 2>&1 | grep -o 'klayout_0\.30[^"]*amd64\.deb' | sort -u | tail -5; cat /etc/os-release | head -3
+```
+
+</details>
+
+*[Try downloading KLayout deb (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/dl && curl -sS -m 30 -o idx.html -w "%{http_code}\n" https://www.klayout.org/downloads/Ubuntu-24/ ; head -c 600 idx.html; echo; curl -sS -m 60 -o k.deb -w "%{http_code} %{size_download}\n" https://www.klayout.org/downloads/Ubuntu-24/klayout_0.30.5-1_amd64.deb
+```
+
+</details>
+
+*[Install KLayout 0.30.5 deb with apt (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/dl && file k.deb && (apt-get install -y ./k.deb > apt.log 2>&1; echo rc=$?; tail -3 apt.log); which klayout && klayout -v
+```
+
+</details>
+
+*[Update apt indexes and retry install (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/dl && (apt-get update > upd.log 2>&1; echo rc=$?; tail -3 upd.log); (apt-get install -y ./k.deb > apt.log 2>&1; echo rc=$?; tail -3 apt.log); which klayout && klayout -v
+```
+
+</details>
+
+*[Inspect apt update log (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/dl && grep -c . upd.log; head -20 upd.log; apt-cache policy libruby3.2 libgit2-1.7 | head
+```
+
+</details>
+
+Installing a KLayout binary: the download worked, but apt cannot reach the Ubuntu mirrors for its dependencies. I'm checking the proxy notes for a fix.
+
+*[Read README.md (in the cloud container; 118 lines of output).]*
+
+*[Inspect apt sources and proxy config (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /etc/apt/sources.list.d/*.sources 2>/dev/null | head -20; grep -rn -i proxy /etc/apt/apt.conf.d/ 2>/dev/null; env | grep -i _proxy
+```
+
+</details>
+
+*[Try apt update over HTTPS through proxy (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/apt && cat > /var/tmp/claude-0/apt/https.sources <<'EOF'
+Types: deb
+URIs: https://archive.ubuntu.com/ubuntu
+Suites: noble noble-updates
+Components: main universe
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+EOF
+cd /var/tmp/claude-0/apt && timeout 120 apt-get -o Acquire::https::Proxy="http://127.0.0.1:34569" -o Dir::Etc::sourcelist=/var/tmp/claude-0/apt/https.sources -o Dir::Etc::sourceparts=/nonexistent update 2>&1 | tail -5
+```
+
+</details>
+
+*[Probe Ubuntu mirrors reachability (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/apt && for u in https://archive.ubuntu.com/ubuntu/dists/noble/Release https://mirrors.edge.kernel.org/ubuntu/dists/noble/Release https://security.ubuntu.com/ubuntu/dists/noble/Release http://archive.ubuntu.com/ubuntu/dists/noble/Release; do echo "$u $(curl -sS -m 20 -o /dev/null -w '%{http_code}' $u 2>&1 | tail -1)"; done
+```
+
+</details>
+
+*[List KLayout deb dependencies and present libs (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/dl && dpkg -I k.deb | grep -i depends; ls /usr/lib/x86_64-linux-gnu | grep -E "ruby|git2|Qt5Core|python3.12" | head
+```
+
+</details>
+
+*[Find how KLayout was run earlier (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 818,900p docs/PAD_STRUCTURES.md | grep -n -i -E "klayout -b|binary|install|apt|0\.30|ruby" | head -20
+```
+
+</details>
+
+Still on tooling: no Ubuntu mirror is reachable for KLayout's dependencies. I'm checking conda-forge, which ships a complete KLayout build with all its dependencies.
+
+*[Probe conda-forge and micromamba hosts (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for u in https://conda.anaconda.org/conda-forge/linux-64/repodata.json https://api.anaconda.org/package/conda-forge/klayout https://github.com/mamba-org/micromamba-releases/releases/latest https://repo.anaconda.com/pkgs/main/linux-64/ https://prefix.dev/conda-forge/linux-64/repodata.json; do echo "$u $(curl -sS -m 25 -o /dev/null -w '%{http_code}' -r 0-100 $u 2>&1 | tail -1)"; done
+```
+
+</details>
+
+*[Download micromamba (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/mamba && cd /var/tmp/claude-0/mamba && curl -sS -m 60 -L -o mm.tar.bz2 -w "%{http_code} %{size_download} %{url_effective}\n" https://micro.mamba.pm/api/micromamba/linux-64/latest 2>&1 | tail -2
+```
+
+</details>
+
+*[Check conda-forge repodata sizes (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/mamba && curl -sS -m 30 -I https://conda.anaconda.org/conda-forge/linux-64/current_repodata.json 2>&1 | grep -i -E "^HTTP|content-length"; curl -sS -m 30 -I https://conda.anaconda.org/conda-forge/linux-64/repodata.json.zst 2>&1 | grep -i -E "^HTTP|content-length"
+```
+
+</details>
+
+*[Find micromamba and klayout in conda-forge (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/mamba && which zstd; curl -sS -m 120 -o cur.json https://conda.anaconda.org/conda-forge/linux-64/current_repodata.json && python3 -I -c "
+import json
+d=json.load(open('cur.json'))
+for sect in ('packages','packages.conda'):
+    for fn,p in d.get(sect,{}).items():
+        if p['name'] in ('micromamba','klayout'): print(sect, fn, p['version'], p.get('depends')[:40] if p['name']=='klayout' else '')
+"
+```
+
+</details>
+
+*[Download and unpack micromamba from conda-forge (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/mamba && curl -sS -m 120 -o mm.tar.bz2 https://conda.anaconda.org/conda-forge/linux-64/micromamba-2.10.0-0.tar.bz2 && mkdir -p mm && tar -xjf mm.tar.bz2 -C mm && ls mm/bin && mm/bin/micromamba --version
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).  
+Created task "Collect NMOS device list from IHP netlists and OgueyAebischerBias".  
+Created task "Build matched NMOS array generator (scripts/primitives) with guard ring".  
+Created task "Verify first primitive: Magic DRC, Magic/netgen LVS, document and push".  
+Created task "Further primitives, SUMMARY.md, RUNLOG and chat log on sudel_buecher".  
+Set task 1 to in_progress.]*
+
+*[Clone IHP design and slot repos read-only (in the cloud container; 68 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/ref && cd /var/tmp/claude-0/ref && (git clone -q --depth 1 -b claude/c4-replica-bias https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single ihp 2>&1 | tail -2); (git clone -q --depth 1 https://github.com/tatzelbrumm/sg13cmos5l_cm_slot7 slot7 2>&1|tail -2); ls ihp ihp/macros slot7
+```
+
+</details>
+
+*[Read IHP macros README and list netlists (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/ref/ihp && cat macros/README.md | head -80; ls macros/bias_tree_pd macros/bias_tree_pd/netlist/source macros/sg13cmos5l_IOPadSingle2Diff/netlist/source macros/oa_core_pd/netlist/source macros/vcm_rb/netlist/source macros/vref_s2d_rb/netlist/source 2>&1
+```
+
+</details>
+
+*[Read IHP bias tree netlist (in the cloud container; 202 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/ref/ihp/macros && wc -l bias_tree_pd/netlist/source/*.spice sg13cmos5l_IOPadSingle2Diff/netlist/source/*.spice vcm_rb/netlist/source/*.spice vref_s2d_rb/netlist/source/*.spice; cat bias_tree_pd/netlist/source/bias_ref_pd.spice
+```
+
+</details>
+
+*[List NMOS devices of the IHP input pad (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/ref/ihp/macros && grep -h -E "^(X|M).*nmos" sg13cmos5l_IOPadSingle2Diff/netlist/source/*.spice | head -60; echo ---; grep -h -E "^\.subckt" sg13cmos5l_IOPadSingle2Diff/netlist/source/*.spice
+```
+
+</details>
+
+I'm reading the IHP netlists for the NMOS devices. The folded-cascode sinks, cascodes and bias-tree mirrors are identified. Next: GF180's 6 V layout rules from the PDK's PCells and DRC deck.
+
+*[List PDK KLayout pymacros (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls /foss/pdks/gf180mcuD/libs.tech/klayout/pymacros /foss/pdks/gf180mcuD/libs.tech/klayout/pymacros/* | head -50
+```
+
+</details>
+
+*[List PDK KLayout tech contents (in the cloud container; 106 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech && ls; ls pymacros 2>/dev/null | head; ls pymacros/* 2>/dev/null | head -40; ls drc drc/rule_decks | head -60
+```
+
+</details>
+
+*[Inspect PDK KLayout API cell drawing code (in the cloud container; 91 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/pymacros/klayout_api_cells && wc -l *.py; head -60 draw_mos.py; grep -n "^def \|^import\|^from" draw_fet.py draw_mos.py | head -40
+```
+
+</details>
+
+*[List rule names in comp, poly2, dualgate decks (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks && grep -n -E "^ *logger.info\(\"Executing rule" comp.rb poly2.rb dualgate.rb | head -100
+```
+
+</details>
+
+*[List COMP rule outputs (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks && grep -n -E "output\(\"" comp.rb | head -80
+```
+
+</details>
+
+*[Read beginning of COMP rule deck (in the cloud container; 81 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks && head -80 comp.rb
+```
+
+</details>
+
+Collecting the 6 V layout rules from the PDK deck (COMP, poly, contact, metal, Nplus/Pplus, Dualgate) before writing the generator.
+
+*[Extract MV and common rule descriptions (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks && grep -h -E "^# Rule" comp.rb poly2.rb contact.rb dualgate.rb nplus.rb pplus.rb metal.rb via.rb | grep -v "_LV\b\|_LV:" | grep -v "not a DRC" | sed 's/^# Rule //' | head -150
+```
+
+</details>
+
+*[Extract rule descriptions from other decks (in the cloud container; 94 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks && for f in poly2.rb contact.rb dualgate.rb nplus.rb pplus.rb metal.rb via.rb; do echo "== $f"; grep -h -E "output\('" $f | sed -E "s/.*output\('[^']*', '([^']*)'.*/\1/" | grep -v "_LV :" | head -40; done
+```
+
+</details>
+
+*[Check poly spacing and nplus rules details (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks && grep -n -E "pl5a|PL.5a_MV|PL.2_MV" poly2.rb | head; grep -n -A3 "np3ci_l1\|np3cii\|np5di\|np5dii\|np5b_l1 =" nplus.rb | grep -E "output|separation|enclos|um" | head -20; grep -h -E "^# Rule M[12]\.|^# Rule V1\.|^# Rule MT|^# Rule M\." metal.rb via.rb | head; ls ../;
+```
+
+</details>
+
+*[Read PDK nfet drawing constants (in the cloud container; 82 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/pymacros/klayout_api_cells && sed -n 60,140p draw_mos.py
+```
+
+</details>
+
+*[Read metal and via rule parameters (in the cloud container; 83 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks && sed -n 20,70p metal.rb; sed -n 110,140p via.rb; grep -n "METAL_MAP\|min_width\|min_space" ../*.rb | head -20
+```
+
+</details>
+
+*[Find metal width/space table (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc && grep -rn -A12 "METAL_MAP_METAL *=" . | head -30
+```
+
+</details>
+
+Rules collected. I'm now testing the Magic DRC/extraction chain on a single PDK-drawn `nfet_06v0`, to validate the toolchain before writing the generator.
+
+*[List Magic and netgen PDK files (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls /foss/pdks/gf180mcuD/libs.tech/magic /foss/pdks/gf180mcuD/libs.tech/netgen; grep -n "^ *style\|cifinput\|^cifoutput" /foss/pdks/gf180mcuD/libs.tech/magic/gf180mcuD.tech | head -20
+```
+
+</details>
+
+*[Clone template and read Makefile recipes (in the cloud container; 152 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/ref && git clone -q --depth 1 https://github.com/Belal-Elshinnawey/gf180mcu_chipalooza_analog_project tmpl 2>&1|tail -1; ls tmpl tmpl/macros tmpl/macros/inverter; grep -n -A25 "^magic-drc\|^magic-lvs\|^klayout-drc" tmpl/macros/inverter/Makefile tmpl/Makefile 2>/dev/null | head -120
+```
+
+</details>
+
+*[Inspect sak-drc.sh magic mode (in the cloud container; 43 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/tools/sak && sed -n 1,400p sak-drc.sh | grep -n -E "magic|klayout|PDK|-m\)|-k\)|tcl|drc " | head -50
+```
+
+</details>
+
+*[Draw PDK nfet and run Magic DRC (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/t1 && cd /var/tmp/claude-0/t1 && cat > mk.py <<'EOF'
+import sys
+import klayout.db as kdb
+sys.modules['pya'] = kdb
+sys.path.insert(0, '/foss/pdks/gf180mcuD/libs.tech/klayout/tech/pymacros/klayout_api_cells')
+import draw_mos
+ly = kdb.Layout(); ly.dbu = 0.001
+c = draw_mos.draw_nfet(ly, l=1.0, w=6.0, ld=0.52, nf=2, grw=0.36, bulk="Guard Ring", volt="6V", deepnwell=False, pcmpgr=False)
+print(type(c), c.name if hasattr(c,'name') else c)
+top = ly.top_cells()
+for t in top: print('top', t.name, t.bbox())
+top[0].name = 'nfet_test'
+ly.write('nfet_test.gds')
+EOF
+python3 mk.py && export PDKPATH=$PDK_ROOT/$PDK && sak-drc.sh -m -w drc nfet_test.gds > drc.log 2>&1; echo rc=$?; tail -15 drc.log; ls drc
+```
+
+</details>
+
+*[Read Magic DRC log (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/t1 && tail -20 drc/nfet_test.magic.drc/nfet_test.magic.drc.log; cat drc/nfet_test.magic.drc/drc_nfet_test.tcl | head -40
+```
+
+</details>
+
+*[Check Tcl library availability (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ldconfig -p | grep -i -E "tcl|tk8" | head; ls /usr/lib/x86_64-linux-gnu | grep -i tcl | head; magic -dnull -noconsole --version 2>&1 | head -3; netgen -batch 2>&1 | head -3; xschem --version 2>&1 | head -2; grep -n -i "tcl\|apt" /foss/setup.log | head
+```
+
+</details>
+
+*[Check ngspice and KLayout LVS classes (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ngspice -v 2>&1 | head -2; python3 -c "import klayout.db as k; print([n for n in dir(k) if 'Extractor' in n or 'Comparer' in n or 'LayoutVs' in n])"; sed -n 30,62p /foss/setup.log
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Check 6V marker layers in PDK nfet PCell (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/pymacros/klayout_api_cells && sed -n 140,420p draw_mos.py | grep -n -E "volt|v5_xtor|lvpwell|dualgate|deepnwell|bulk ==|pplus|Box\(" | head -60
+```
+
+</details>
+
+*[Dump layers of PDK-drawn 6V nfet (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/t1 && python3 -c "
+import klayout.db as k
+ly=k.Layout(); ly.read('nfet_test.gds'); c=ly.top_cells()[0]
+for li in ly.layer_indexes():
+    r=k.Region(c.begin_shapes_rec(li)); 
+    if r.is_empty(): continue
+    inf=ly.get_info(li); print(inf.layer,inf.datatype, r.count(), r.bbox(), [str(p.bbox()) for p in list(r.merged().each())[:4]])
+"
+```
+
+</details>
+
+*[Read GF180 OA core device sizes (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/OgueyAebischerBias && grep -E "^N|^C [0-9]" schematic/xschem/OgueyAebischerBias_06v0.sch | grep -i -E "nfet|pfet" | head -30; grep -n "06v0" scripts/port_from_ihp.py | head -30
+```
+
+</details>
+
+*[Read OA port size table and IHP reference (in the cloud container; 82 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && sed -n 30,80p macros/OgueyAebischerBias/scripts/port_from_ihp.py; cat macros/OgueyAebischerBias/scripts/ihp_reference.spice | grep -v "^\*" | head -40
+```
+
+</details>
+
+*[Locate nfet_06v0 extraction in LVS deck (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/lvs && ls; ls rule_decks; grep -rn -i "nfet_06v0" rule_decks/*.rb | head -20
+```
+
+</details>
+
+*[Read nfet_06v0 extraction rules (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/lvs/rule_decks && grep -n -i -B3 -A12 "nfet_06v0" mos_extraction.lvs | head -60; grep -n -i "nmos6p0\b\|nmos6p0 *=\|ngate_6p0\|nfet_06v0" mos_derivations.lvs | head -20
+```
+
+</details>
+
+*[Read LVS derivations for NMOS 6V (in the cloud container; 79 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/lvs/rule_decks && grep -n -E "ngate_6v *=|nsd *=|ngate_6v_dw *=|nactive *=|ngate *=|tgate *=|poly2_con *=|sub *=|pcomp *=|ncomp *=|nat *=|ptap *=|psd *=" *.lvs | head -30; grep -n -E "^(input|polygons)|= *(input|polygons|labels)\(" layers_definitions.lvs | head -60
+```
+
+</details>
+
+*[Read derivations, connections, label layers (in the cloud container; 68 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/lvs/rule_decks && sed -n 80,104p mos_derivations.lvs; grep -n -E "metal1 *=|metal2 *=|via1 *=|contact *=|metal1_label|metal2_label|labels\(" layers_definitions.lvs | head; grep -n "connect" general_connections.lvs substrate_connections.lvs | head -30; grep -n -E "nmos_exclude *=|nmos_exclude_ *=" *.lvs
+```
+
+</details>
+
+Writing the generator now. First a quick note to the PMOS array session, so we don't both write the shared generator, and so they know about the missing tools.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Writing `scripts/primitives/mos_row.py`: one row of matched fingers, with the polarity as a parameter, built with `klayout.db`.
+
+*[Look up PR boundary and label layers (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i -E "PR_bndry|Metal1_Label|Metal2_Label|Metal1_Pin|Metal2_pin|\"Dualgate|>Dualgate" /foss/pdks/gf180mcuD/libs.tech/klayout/tech/gf180mcu.lyp | head; grep -n -B2 -A2 "<source>.*0/0@1\|<source>.*34/10\|<source>.*36/10" /foss/pdks/gf180mcuD/libs.tech/klayout/tech/gf180mcu.lyp | grep -E "name|source" | head
+```
+
+</details>
+
+*[Wrote mos_row.py (in the cloud container; 1 lines of output).]*
+
+*[Read CO.2b rule implementation (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks && grep -n -B2 -A14 "Rule CO.2b" contact.rb | head -40
+```
+
+</details>
+
+*[Read CO.2b implementation (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks && grep -n -B12 "CO.2b :" contact.rb | head -40
+```
+
+</details>
+
+*[Read CO.2b setup lines (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks && sed -n 30,45p contact.rb
+```
+
+</details>
+
+*[Read COMP and poly rule implementations (in the cloud container; 43 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks && for r in DF.3a_MV DF.6_MV DF.9 DF.12; do grep -n -A10 "Rule $r" comp.rb | grep -v "^\-\-" | grep -E "=|output" | head -6; echo; done; for r in PL.1_MV PL.2_MV PL.3a PL.4_MV PL.5a_MV PL.5b_MV; do grep -n -A12 "Rule $r" poly2.rb | grep -E "=|output" | head -8; echo; done
+```
+
+</details>
+
+*[Patch ring, bus and outline logic in generator (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+p='scripts/primitives/mos_row.py'
+s=open(p).read()
+old_ring_start = s.index("        RWd = um(s.ring_w)")
+old_ring_end = s.index("        # --- diffusion, implant, poly")
+new = '''        RWd = um(s.ring_w)
+        RM = um(s.ring_margin)
+        OM = um(s.open_margin)
+        SG = um(s.side_gap)
+        ring = {k: s.ring.get(k, True) for k in "NSEW"}
+        # inner ring edges (>= side_gap from COMP, >= 0.6 um from any other content)
+        in_w = x_left_content - SG
+        in_e = max(x_end + SG, x_right_content + 600)
+        in_s = min(y_low - 600, -R["poly_endcap"] - R["fpoly_comp"] - 300)
+        in_n = y_high + 600
+        # outline: ring COMP + ring_margin, or content + open_margin on an open side
+        ox0 = (in_w - RWd - RM) if ring["W"] else (-R["np_enc_comp"] - OM)
+        ox1 = (in_e + RWd + RM) if ring["E"] else (max(x_right_content, x_end + R["np_enc_comp"]) + OM)
+        oy0 = (in_s - RWd - RM) if ring["S"] else (y_low - OM)
+        oy1 = (in_n + RWd + RM) if ring["N"] else (y_high + OM)
+        # ring bars: on an open side the neighbouring bars run to the outline (they join the
+        # neighbour's bars on abutment)
+        rx0 = in_w - RWd if ring["W"] else ox0
+        rx1 = in_e + RWd if ring["E"] else ox1
+        ry0 = in_s - RWd if ring["S"] else oy0
+        ry1 = in_n + RWd if ring["N"] else oy1
+        ring_box = dict(
+            S=(rx0, in_s - RWd, rx1, in_s),
+            N=(rx0, in_n, rx1, in_n + RWd),
+            W=(in_w - RWd, ry0, in_w, ry1),
+            E=(in_e, ry0, in_e + RWd, ry1),
+        )
+        bus_x0, bus_x1 = ox0 + R["m2_sp"] // 2, ox1 - R["m2_sp"] // 2
+
+'''
+s = s[:old_ring_start] + new + s[old_ring_end:]
+
+# buses: stop m2_sp/2 short of the outline, labels inside, vias where a ring-net bus crosses W/E ring
+old_bus_start = s.index("        # --- Metal2 buses, full width")
+old_bus_end = s.index("        # --- diode straps")
+newbus = '''        # --- Metal2 buses, full width less half a space at each end; labels at both ends ----------
+        for net, yb in list(ysd.items()) + list(yg.items()):
+            self.box("m2", bus_x0, yb - BW // 2, bus_x1, yb + BW // 2)
+            for xe, side in ((bus_x0, "W"), (bus_x1, "E")):
+                self.text("m2_lbl", net, xe + (200 if side == "W" else -200), yb)
+                self.info["pins"].append(dict(net=net, layer="Metal2", side=side, x=xe / 1000, y=yb / 1000,
+                                              width=s.bus_w))
+            if net == s.ring_net:          # a bus of the ring net is tied to the W / E ring bars
+                for side in "WE":
+                    if ring[side]:
+                        x0, _, x1, _ = ring_box[side]
+                        self.via1((x0 + x1) // 2, yb)
+
+'''
+s = s[:old_bus_start] + newbus + s[old_bus_end:]
+
+old_g_start = s.index("        # --- guard ring ----")
+old_g_end = s.index("        # --- n-well for P devices")
+newg = '''        # --- guard ring ---------------------------------------------------------------------------
+        e = R["comp_enc_co"]
+        for side in "SNWE":
+            if not ring[side]:
+                continue
+            x0, y0, x1, y1 = ring_box[side]
+            self.box("comp", x0, y0, x1, y1)
+            self.box("m1", x0, y0, x1, y1)
+            # tap implant: to the outline on the outer side, imp_to_comp beyond COMP on the inner side
+            ie = R["imp_to_comp"]
+            if side == "S":
+                self.box(imp_tap, ox0 if ring["W"] else x0, oy0, ox1 if ring["E"] else x1, y1 + ie)
+            elif side == "N":
+                self.box(imp_tap, ox0 if ring["W"] else x0, y0 - ie, ox1 if ring["E"] else x1, oy1)
+            elif side == "W":
+                self.box(imp_tap, ox0, oy0 if ring["S"] else y0, x1 + ie, oy1 if ring["N"] else y1)
+            else:
+                self.box(imp_tap, x0 - ie, oy0 if ring["S"] else y0, ox1, oy1 if ring["N"] else y1)
+            # two contact rows along the bar; W / E bars leave the corners to the S / N bars
+            if side in "SN":
+                for yc in (y0 + e + co // 2, y1 - e - co // 2):
+                    self.contacts_x(x0 + e, x1 - e, yc)
+            else:
+                ya = (y0 + RWd + 350) if ring["S"] else (y0 + e)
+                yb_ = (y1 - RWd - 350) if ring["N"] else (y1 - e)
+                for xc in (x0 + e + co // 2, x1 - e - co // 2):
+                    self.contacts_y(xc, ya, yb_)
+        # ring labels and pin records (Metal1, middle of each bar)
+        for side in "SNWE":
+            if ring[side]:
+                x0, y0, x1, y1 = ring_box[side]
+                self.text("m1_lbl", s.ring_net, (x0 + x1) // 2, (y0 + y1) // 2)
+                self.info["pins"].append(dict(net=s.ring_net, layer="Metal1 ring", side=side,
+                                              x=(x0 + x1) / 2000, y=(y0 + y1) / 2000, width=s.ring_w))
+
+'''
+s = s[:old_g_start] + newg + s[old_g_end:]
+s = s.replace("        ring_top_s = in_s\n", "        ring_top_s = in_s\n")
+open(p,'w').write(s)
+EOF
+grep -n "ring_box\[side\]\|bottom_ring\|ox0\b" scripts/primitives/mos_row.py | head -20
+```
+
+</details>
+
+*[Set ring margin default to 0.4 um (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/    ring_margin: float = 0.30      # ring COMP to outline, um/    ring_margin: float = 0.40      # ring COMP to outline, um (>= DF.3a_MV 0.36 to an open neighbour bar)/' scripts/primitives/mos_row.py && grep -n "ring_margin: float" scripts/primitives/mos_row.py
+```
+
+</details>
+
+*[Read DF.6, NP.5, CO.3-CO.6 implementations (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks && sed -n 425,445p comp.rb; grep -n -A8 "Rule NP.5a\|Rule NP.5b" nplus.rb | grep -E "=|output"; grep -n -A10 "Rule CO.6:\|Rule CO.6a\|Rule CO.6b\|Rule CO.4\|Rule CO.3" contact.rb | grep -E " = |output"
+```
+
+</details>
+
+*[Read PL.4/PL.5 and via enclosure details (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks && sed -n 90,105p poly2.rb; grep -n -A12 "def via_rule_3a\|def via_rule_3b\|def via_rule_4a\|def via_rule_3c" via.rb | grep -E " = |\.output|enclos" | head -20; grep -n "poly2_mv *=\|poly2_drawn *=" ../*.rb poly2.rb | head
+```
+
+</details>
+
+Now the DRC port module.
+
+*[Wrote drc_port.py (in the cloud container; 1 lines of output).  
+Set task 1 to completed.  
+Set task 2 to in_progress.]*
+
+*[Run DRC port on PDK-drawn nfet (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/primitives/checks/drc_port.py /var/tmp/claude-0/t1/nfet_test.gds 2>&1 | tail -60
+```
+
+</details>
+
+*[Fix sized call and rerun DRC port (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/wide = m.sized(-5000, 0).sized(0, -5000).sized(5000, 0).sized(0, 5000) \& m/wide = m.sized(-5000, 0, 2).sized(0, -5000, 2).sized(5000, 0, 2).sized(0, 5000, 2) \& m/' scripts/primitives/checks/drc_port.py && python3 scripts/primitives/checks/drc_port.py /var/tmp/claude-0/t1/nfet_test.gds 2>&1 | tail -60
+```
+
+</details>
+
+*[Look up GF180 bias tree NMOS sizes (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros && ls ClassABBias ClassABBias/*; grep -rh -E "nfet_06v0" --include=*.spice --include=*.sch ClassABBias | grep -o -E "name=[A-Za-z0-9_]+|L=[0-9.]+u?|W=[0-9.]+u?|nf=[0-9]+" | paste - - - - | head -40
+```
+
+</details>
+
+*[Read ClassABBias README sizes (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/ClassABBias && ls schematic/xschem; grep -n -i -E "nfet|W =|L =|size|tree" README.md | head -40
+```
+
+</details>
+
+*[Read tree device sizes from ClassABBiasIn (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 36,60p README.md; grep -o -E "name=[A-Za-z0-9_]+|model=[a-z0-9_]+|^L=[0-9.e+-]+u?|^W=[0-9.e+-]+u?|^nf=[0-9]+" schematic/xschem/ClassABBiasIn.sch | paste -s -d' ' | sed 's/name=/\nname=/g' | grep nfet | head -20
+```
+
+</details>
+
+*[Wrote mos_array.py (in the cloud container; 1 lines of output).]*
+
+Now the NMOS-specific module: a common-centroid leg pattern builder and the first primitive, the NMOS mirror of the bias tree.
+
+*[Wrote nmos_arrays.py (in the cloud container; 1 lines of output).]*
+
+*[Generate first primitives and run DRC port (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git rm -q --cached scripts/primitives/mos_row.py 2>/dev/null; rm -f scripts/primitives/mos_row.py; mkdir -p /var/tmp/claude-0/out && python3 scripts/primitives/nmos_arrays.py nmirror_tree_slot --out /var/tmp/claude-0/out && python3 scripts/primitives/nmos_arrays.py nmirror_tree_pad --out /var/tmp/claude-0/out && cat /var/tmp/claude-0/out/nmirror_tree_slot.spice && python3 scripts/primitives/checks/drc_port.py /var/tmp/claude-0/out/nmirror_tree_slot.gds | grep -E "violations|FAIL"; python3 scripts/primitives/checks/drc_port.py /var/tmp/claude-0/out/nmirror_tree_pad.gds | grep -E "violations|FAIL"
+```
+
+</details>
+
+Both forms pass the DRC port on the first attempt, which needs checking. Next I'll render pictures, then mutation-test the DRC port: deliberately broken layouts must make it fail.
+
+*[Render primitive layouts to PNG (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/out && cat > /var/tmp/claude-0/render.py <<'EOF'
+import sys
+import klayout.lay as lay
+import klayout.db as db
+gds, png = sys.argv[1], sys.argv[2]
+w = int(sys.argv[3]) if len(sys.argv) > 3 else 1600
+v = lay.LayoutView()
+v.load_layout(gds, True)
+v.load_layer_props('/foss/pdks/gf180mcuD/libs.tech/klayout/tech/gf180mcu.lyp')
+v.max_hier()
+v.zoom_fit()
+bb = v.active_cellview().cell.dbbox()
+h = int(w * bb.height() / bb.width() * 1.05) + 40
+v.save_image(png, w, max(h, 200))
+print('ok', png, w, h)
+EOF
+python3 /var/tmp/claude-0/render.py nmirror_tree_slot.gds slot.png 2400 && python3 /var/tmp/claude-0/render.py nmirror_tree_pad.gds pad.png 1600
+```
+
+</details>
+
+*[Read pad.png (in the cloud container; image shown to the assistant).  
+Wrote test_drc_port.py (in the cloud container; 1 lines of output).]*
+
+*[Run DRC port mutation tests (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/primitives/checks/test_drc_port.py /var/tmp/claude-0/out/nmirror_tree_pad.gds
+```
+
+</details>
+
+*[Debug two failing mutation cases (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys; sys.path.insert(0,'scripts/primitives/checks')
+import klayout.db as kdb, test_drc_port as t, drc_port
+src='/var/tmp/claude-0/out/nmirror_tree_pad.gds'
+t.mutate(src,'/var/tmp/claude-0/m1.gds',t.m_via_no_m2)
+ly=kdb.Layout(); ly.read('/var/tmp/claude-0/m1.gds'); c=ly.top_cells()[0]
+v=kdb.Region(c.begin_shapes_rec(ly.find_layer(35,0))); m2=kdb.Region(c.begin_shapes_rec(ly.find_layer(36,0)))
+print(c.bbox(), v.count(), (v-m2).count(), (v - m2).bbox())
+t.mutate(src,'/var/tmp/claude-0/m2.gds',t.m_contact_near_poly)
+ly=kdb.Layout(); ly.read('/var/tmp/claude-0/m2.gds'); c=ly.top_cells()[0]
+co=kdb.Region(c.begin_shapes_rec(ly.find_layer(33,0))); po=kdb.Region(c.begin_shapes_rec(ly.find_layer(30,0))); cm=kdb.Region(c.begin_shapes_rec(ly.find_layer(22,0)))
+sel=co.select_inside(cm)
+print(co.count(), sel.count(), sel.separation_check(po,150).count(), co.separation_check(po,150).count())
+_,pb=t.first_box(ly,c,30,0,lambda b:b.height()>2000); print(pb)
+EOF
+```
+
+</details>
+
+*[Run DRC port on mutated files directly (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/primitives/checks/drc_port.py /var/tmp/claude-0/m1.gds | grep -E "violations|FAIL"; python3 scripts/primitives/checks/drc_port.py /var/tmp/claude-0/m2.gds | grep -E "violations|FAIL"
+```
+
+</details>
+
+*[Inspect layers in mutated GDS (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read('/var/tmp/claude-0/m1.gds'); c=ly.top_cells()[0]
+li=ly.find_layer(35,0); print('li',li, ly.get_info(li))
+r=kdb.Region(c.begin_shapes_rec(li)); print(r.count())
+for l in ly.layer_indexes(): print(l, ly.get_info(l))
+EOF
+```
+
+</details>
+
+*[Print via rule results from DRC port (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys; sys.path.insert(0,'scripts/primitives/checks')
+import drc_port
+name,res=drc_port.run('/var/tmp/claude-0/m1.gds')
+for k,v in res.items():
+    if k.startswith('V1') or k.startswith('CO.7'): print(k, v)
+EOF
+```
+
+</details>
+
+*[Isolate via rule computation (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read('/var/tmp/claude-0/m1.gds'); cell=ly.top_cells()[0]
+def lay(l,d):
+    li=ly.find_layer(l,d)
+    r=kdb.Region(cell.begin_shapes_rec(li)); r.merged_semantics=True; return r
+via1=lay(35,0); m2=lay(36,0)
+print((via1-m2).count())
+x=(via1 - m2) | via1.enclosed_check(m2, 10).polygons(1)
+print(x.count(), type(x))
+y=via1.enclosed_check(m2, 10).polygons(1); print(y.count())
+EOF
+```
+
+</details>
+
+Debugging why the via and contact mutations go undetected inside the DRC port: computed on their own they fire, so something earlier in the port changes the input regions.
+
+*[Bisect the region mutation (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read('/var/tmp/claude-0/m1.gds'); cell=ly.top_cells()[0]
+def lay(l,d):
+    li=ly.find_layer(l,d)
+    if li is None: return kdb.Region()
+    r=kdb.Region(cell.begin_shapes_rec(li)); r.merged_semantics=True; return r
+comp=lay(22,0); via1=lay(35,0); m2=lay(36,0); contact=lay(33,0); poly=lay(30,0)
+print('a',(via1-m2).count())
+t= comp.select_interacting(poly & comp)
+print('b',(via1-m2).count())
+x = contact.select_inside(comp)
+print('c',(via1-m2).count(), contact.count())
+m=m2
+wide = m.sized(-5000, 0, 2).sized(0, -5000, 2).sized(5000, 0, 2).sized(0, 5000, 2) & m
+print('d',(via1-m2).count(), m2.count())
+e = m.separation_check(wide, 300, True)
+print('e',(via1-m2).count(), m2.count())
+EOF
+```
+
+</details>
+
+*[Show start of DRC port run() (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 30,50p scripts/primitives/checks/drc_port.py
+```
+
+</details>
+
+*[Trace via1-m2 through DRC port run (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0 && cp /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/checks/drc_port.py dbg_drc.py && python3 - <<'EOF'
+import re
+s=open('/var/tmp/claude-0/dbg_drc.py').read()
+lines=s.split('\n'); out=[]
+inrun=False
+for ln in lines:
+    out.append(ln)
+    if ln.startswith('def run('): inrun=True
+    elif ln.startswith('def report'): inrun=False
+    if inrun and ln.startswith('    ') and not ln.startswith('     ') and ('=' in ln or ln.strip().startswith('out(')) and 'v5_xtor = lay' not in ln and not ln.rstrip().endswith(('(', ',', '\\')) and ln.count('(')==ln.count(')'):
+        out.append("    try:\n        print('DBG', %d, (via1-m2).count())\n    except NameError: pass" % len(out))
+open('/var/tmp/claude-0/dbg_drc.py','w').write('\n'.join(out))
+EOF
+python3 dbg_drc.py /var/tmp/claude-0/m1.gds 2>&1 | grep DBG | uniq -f2 | head; python3 dbg_drc.py /var/tmp/claude-0/m1.gds 2>&1 | grep DBG | awk '{print $3}' | sort | uniq -c
+```
+
+</details>
+
+*[Show the line where the region changes (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 225,242p /var/tmp/claude-0/dbg_drc.py
+```
+
+</details>
+
+*[Locate statement before value change (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "DBG', 24[0-9]\|DBG', 23[0-9]" /var/tmp/claude-0/dbg_drc.py; sed -n 238,252p /var/tmp/claude-0/dbg_drc.py
+```
+
+</details>
+
+*[Show code near DBG 239-241 (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 378,388p /var/tmp/claude-0/dbg_drc.py
+```
+
+</details>
+
+Found it: KLayout's `select_*` region methods work in place, so they were silently shrinking the input layers. Switching to the non-mutating forms (`interacting`, `inside`, …).
+
+*[Replace in-place select methods and rerun mutation tests (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in scripts/primitives/checks/drc_port.py scripts/primitives/checks/test_drc_port.py; do sed -i -E 's/\.select_(overlapping|interacting|not_interacting|inside|not_outside)\(/.\1(/g' $f; done; grep -n "select_" scripts/primitives/checks/*.py; python3 scripts/primitives/checks/test_drc_port.py /var/tmp/claude-0/out/nmirror_tree_pad.gds; python3 scripts/primitives/checks/test_drc_port.py /var/tmp/claude-0/out/nmirror_tree_slot.gds | tail -1
+```
+
+</details>
+
+The port now catches all nine mutations, and it exposes a real bug in my generator: the end-terminal contacts were centred, which puts them 0.13 µm from the poly (CO.7 needs 0.15). Fixing that.
+
+*[Fix end contact placement and rerun checks (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/mos_array.py'
+s=open(p).read()
+old="""            for i, net in enumerate(seg.terms):
+                tl = end if i in (0, n) else SD
+                terms.append((x, x + tl, net))"""
+new="""            for i, net in enumerate(seg.terms):
+                tl = end if i in (0, n) else SD
+                gap = (SD - co) // 2                     # contact to poly, as on inner terminals
+                if i == 0 and n > 0:
+                    xc = x + tl - gap - co // 2
+                elif i == n and n > 0:
+                    xc = x + gap + co // 2
+                else:
+                    xc = x + tl // 2
+                terms.append((x, x + tl, net, snap(xc)))"""
+assert old in s; s=s.replace(old,new)
+old2="""            for (tx0, tx1, net) in p["terms"]:
+                xc = snap((tx0 + tx1) // 2)"""
+new2="""            for (tx0, tx1, net, xc) in p["terms"]:"""
+assert old2 in s; s=s.replace(old2,new2)
+open(p,'w').write(s)
+EOF
+grep -n "for t in terms\|t\[2\]" scripts/primitives/mos_array.py; for v in slot pad; do python3 scripts/primitives/nmos_arrays.py nmirror_tree_$v --out /var/tmp/claude-0/out; done; python3 scripts/primitives/checks/test_drc_port.py /var/tmp/claude-0/out/nmirror_tree_pad.gds; python3 scripts/primitives/checks/test_drc_port.py /var/tmp/claude-0/out/nmirror_tree_slot.gds | tail -1; python3 scripts/primitives/checks/drc_port.py /var/tmp/claude-0/t1/nfet_test.gds | head -1
+```
+
+</details>
+
+*[Show failing rules on PDK nfet and slot primitive (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/primitives/checks/drc_port.py /var/tmp/claude-0/t1/nfet_test.gds | grep FAIL; python3 scripts/primitives/checks/test_drc_port.py /var/tmp/claude-0/out/nmirror_tree_slot.gds
+```
+
+</details>
+
+*[Fix mutation test selection and rerun (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/_, cb = first_box(ly, c, 22, 0, lambda b: b.width() > 5000 and b.height() < 20000)/_, cb = first_box(ly, c, 22, 0, lambda b: b.width() > 5000 and 1000 <= b.height() < 20000)/' scripts/primitives/checks/test_drc_port.py && python3 scripts/primitives/checks/test_drc_port.py /var/tmp/claude-0/out/nmirror_tree_slot.gds | tail -2
+```
+
+</details>
+
+*[List COMP boxes of slot primitive (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read('/var/tmp/claude-0/out/nmirror_tree_slot.gds'); c=ly.top_cells()[0]
+for sh in c.shapes(ly.find_layer(22,0)).each(): print(sh.bbox())
+print(c.bbox())
+EOF
+```
+
+</details>
+
+*[Put mutation transistor in Dualgate and rerun (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/checks/test_drc_port.py'
+s=open(p).read()
+old="    c.shapes(L(ly, 30, 0)).insert(kdb.Box(x + 700, cb.bottom - 220, x + 1300, cb.top + 220))\n"
+new=old+"    c.shapes(L(ly, 55, 0)).insert(kdb.Box(x - 700, cb.bottom - 700, x + 2700, cb.top + 700))   # in Dualgate\n"
+s=s.replace(old,new); open(p,'w').write(s)
+EOF
+for v in slot pad; do python3 scripts/primitives/checks/test_drc_port.py /var/tmp/claude-0/out/nmirror_tree_$v.gds | tail -2; done
+```
+
+</details>
+
+The DRC port passes all mutations on both forms and both clean primitives show 0 violations. Next: LVS with KLayout's own extractor and netlist comparer, from Python.
+
+*[Read substrate connections and LVS compare settings (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/klayout/tech/lvs/rule_decks && cat substrate_connections.lvs | grep -v "^#" | head -20; grep -n "mos4\|def mos4\|MOS4\|combine\|same_device\|tolerance\|netlist.simplify\|align\|compare" ../gf180mcu.lvs | head -30
+```
+
+</details>
+
+*[Read LVS deck compare section (in the cloud container; 80 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 400,470p /foss/pdks/gf180mcuD/libs.tech/klayout/tech/lvs/gf180mcu.lvs; grep -n "tolerance\|same_device_classes\|W'\|'L'" /foss/pdks/gf180mcuD/libs.tech/klayout/tech/lvs/rule_decks/custom_classes.lvs | head
+```
+
+</details>
+
+Writing the LVS module.
+
+*[Wrote lvs_port.py (in the cloud container; 1 lines of output).]*
+
+*[Run LVS port on both primitives (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for v in slot pad; do python3 scripts/primitives/checks/lvs_port.py /var/tmp/claude-0/out/nmirror_tree_$v.gds /var/tmp/claude-0/out/nmirror_tree_$v.spice --report /var/tmp/claude-0/out/nmirror_tree_$v.lvsdb --netlist /var/tmp/claude-0/out/nmirror_tree_$v.ext.cir; done
+```
+
+</details>
+
+LVS runs but doesn't match yet: the extracted gates have no net, and the source nets have no name. Debugging the extraction connectivity.
+
+*[Debug extraction without simplify (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read('/var/tmp/claude-0/out/nmirror_tree_slot.gds'); cell=ly.top_cells()[0]
+l2n=kdb.LayoutToNetlist(kdb.RecursiveShapeIterator(ly,cell,[]))
+P=lambda l,d,n: l2n.make_layer(ly.layer(l,d),n)
+comp=P(22,0,'comp'); poly2=P(30,0,'poly2'); nplus=P(32,0,'np'); pplus=P(31,0,'pp'); dg=P(55,0,'dg'); co=P(33,0,'co'); m1=P(34,0,'m1'); v1=P(35,0,'v1'); m2=P(36,0,'m2')
+m1l=l2n.make_text_layer(ly.layer(34,10),'m1l'); m2l=l2n.make_text_layer(ly.layer(36,10),'m2l')
+tg=poly2&comp; ng=nplus&tg; nsd=(comp&nplus).interacting(ng)-ng; ptap=comp&pplus; ng6=ng&dg
+for n,r in (('nsd',nsd),('ptap',ptap),('ng6',ng6)): l2n.register(r,n)
+print('counts', nsd.count(), ptap.count(), ng6.count(), co.count())
+l2n.extract_devices(kdb.DeviceExtractorMOS4Transistor("nfet_06v0"),{"SD":nsd,"G":ng6,"tS":nsd,"tD":nsd,"tG":poly2,"W":ptap})
+for a in (ptap,nsd,poly2): l2n.connect(a,co)
+l2n.connect(co,m1); l2n.connect(m1,v1); l2n.connect(v1,m2); l2n.connect(m1,m1l); l2n.connect(m2,m2l)
+l2n.extract_netlist()
+nl=l2n.netlist()
+for c in nl.each_circuit():
+    print(c.name, c.net_count(), c.device_count())
+    for n in c.each_net(): print('  net', repr(n.name), n.expanded_name(), n.terminal_count())
+    for d in list(c.each_device())[:3]:
+        print('  dev', [ (t.name, d.net_for_terminal(t.id()).expanded_name() if d.net_for_terminal(t.id()) else None) for t in d.device_class().terminal_definitions()])
+EOF
+```
+
+</details>
+
+*[Debug extraction nets (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read('/var/tmp/claude-0/out/nmirror_tree_slot.gds'); cell=ly.top_cells()[0]
+l2n=kdb.LayoutToNetlist(kdb.RecursiveShapeIterator(ly,cell,[]))
+P=lambda l,d,n: l2n.make_layer(ly.layer(l,d),n)
+comp=P(22,0,'comp'); poly2=P(30,0,'poly2'); nplus=P(32,0,'np'); pplus=P(31,0,'pp'); dg=P(55,0,'dg'); co=P(33,0,'co'); m1=P(34,0,'m1'); v1=P(35,0,'v1'); m2=P(36,0,'m2')
+m1l=l2n.make_text_layer(ly.layer(34,10),'m1l'); m2l=l2n.make_text_layer(ly.layer(36,10),'m2l')
+tg=poly2&comp; ng=nplus&tg; nsd=(comp&nplus).interacting(ng)-ng; ptap=comp&pplus; ng6=ng&dg
+for n,r in (('nsd',nsd),('ptap',ptap),('ng6',ng6)): l2n.register(r,n)
+l2n.extract_devices(kdb.DeviceExtractorMOS4Transistor("nfet_06v0"),{"SD":nsd,"G":ng6,"tS":nsd,"tD":nsd,"tG":poly2,"W":ptap})
+for a in (ptap,nsd,poly2): l2n.connect(a,co)
+l2n.connect(co,m1); l2n.connect(m1,v1); l2n.connect(v1,m2); l2n.connect(m1,m1l); l2n.connect(m2,m2l)
+l2n.extract_netlist()
+nl=l2n.netlist()
+for c in nl.each_circuit():
+    print(c.name, c.device_count())
+    for n in c.each_net(): print('  net', repr(n.name), n.expanded_name(), n.terminal_count())
+    for d in list(c.each_device())[:3]:
+        print('  dev', [ (t.name, d.net_for_terminal(t.id()).expanded_name() if d.net_for_terminal(t.id()) else None) for t in d.device_class().terminal_definitions()])
+EOF
+```
+
+</details>
+
+*[Print extracted netlist text (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF' 2>&1 | head -40
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read('/var/tmp/claude-0/out/nmirror_tree_slot.gds'); cell=ly.top_cells()[0]
+l2n=kdb.LayoutToNetlist(kdb.RecursiveShapeIterator(ly,cell,[]))
+P=lambda l,d,n: l2n.make_layer(ly.layer(l,d),n)
+comp=P(22,0,'comp'); poly2=P(30,0,'poly2'); nplus=P(32,0,'np'); pplus=P(31,0,'pp'); dg=P(55,0,'dg'); co=P(33,0,'co'); m1=P(34,0,'m1'); v1=P(35,0,'v1'); m2=P(36,0,'m2')
+m1l=l2n.make_text_layer(ly.layer(34,10),'m1l'); m2l=l2n.make_text_layer(ly.layer(36,10),'m2l')
+tg=poly2&comp; ng=nplus&tg; nsd=(comp&nplus).interacting(ng)-ng; ptap=comp&pplus; ng6=ng&dg
+for n,r in (('nsd',nsd),('ptap',ptap),('ng6',ng6)): l2n.register(r,n)
+l2n.extract_devices(kdb.DeviceExtractorMOS4Transistor("nfet_06v0"),{"SD":nsd,"G":ng6,"tS":nsd,"tD":nsd,"tG":poly2,"W":ptap})
+for a in (ptap,nsd,poly2): l2n.connect(a,co)
+l2n.connect(co,m1); l2n.connect(m1,v1); l2n.connect(v1,m2); l2n.connect(m1,m1l); l2n.connect(m2,m2l)
+l2n.extract_netlist()
+nl=l2n.netlist()
+print(nl.to_s()[:3000])
+EOF
+```
+
+</details>
+
+*[Retry extraction with explicit self connections (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF' 2>&1 | head -12
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read('/var/tmp/claude-0/out/nmirror_tree_slot.gds'); cell=ly.top_cells()[0]
+l2n=kdb.LayoutToNetlist(kdb.RecursiveShapeIterator(ly,cell,[]))
+P=lambda l,d,n: l2n.make_layer(ly.layer(l,d),n)
+comp=P(22,0,'comp'); poly2=P(30,0,'poly2'); nplus=P(32,0,'np'); pplus=P(31,0,'pp'); dg=P(55,0,'dg'); co=P(33,0,'co'); m1=P(34,0,'m1'); v1=P(35,0,'v1'); m2=P(36,0,'m2')
+m1l=l2n.make_text_layer(ly.layer(34,10),'m1l'); m2l=l2n.make_text_layer(ly.layer(36,10),'m2l')
+print('poly', poly2.count(), 'co&poly', (co&poly2).count(), 'm1', m1.count(), 'ring-overlap', (m1.merged()).count())
+tg=poly2&comp; ng=nplus&tg; nsd=(comp&nplus).interacting(ng)-ng; ptap=comp&pplus; ng6=ng&dg
+for n,r in (('nsd',nsd),('ptap',ptap),('ng6',ng6)): l2n.register(r,n)
+sub=kdb.Region(); l2n.register(sub,'sub')
+l2n.extract_devices(kdb.DeviceExtractorMOS4Transistor("nfet_06v0"),{"SD":nsd,"G":ng6,"tS":nsd,"tD":nsd,"tG":poly2,"W":sub})
+l2n.connect(poly2); l2n.connect(m1); l2n.connect(m2); l2n.connect(co); l2n.connect(ptap); l2n.connect(nsd)
+for a in (ptap,nsd,poly2): l2n.connect(a,co)
+l2n.connect(co,m1); l2n.connect(m1,v1); l2n.connect(v1,m2); l2n.connect(m1,m1l); l2n.connect(m2,m2l)
+l2n.connect_global(ptap,'SUB'); l2n.connect_global(sub,'SUB')
+l2n.extract_netlist()
+print(l2n.netlist().to_s()[:1500])
+EOF
+```
+
+</details>
+
+*[Add intra-layer connections and rerun LVS (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/checks/lvs_port.py'
+s=open(p).read()
+old="    for a in (ptap, ntap, nsd, psd, poly2):\n        lvs.connect(a, contact)\n"
+new="""    # intra-layer connectivity (the Ruby deck's connect() implies it; the Python API does not)
+    for a in (ptap, ntap, nsd, psd, poly2, contact, m1, via1, m2, nwell, sub):
+        lvs.connect(a)
+    for a in (ptap, ntap, nsd, psd, poly2):
+        lvs.connect(a, contact)
+"""
+assert old in s; s=s.replace(old,new)
+s=s.replace("    lvs.connect(nwell, ntap)\n    lvs.connect(nwell)\n","    lvs.connect(nwell, ntap)\n")
+open(p,'w').write(s)
+EOF
+for v in slot pad; do python3 scripts/primitives/checks/lvs_port.py /var/tmp/claude-0/out/nmirror_tree_$v.gds /var/tmp/claude-0/out/nmirror_tree_$v.spice --report /var/tmp/claude-0/out/nmirror_tree_$v.lvsdb --netlist /var/tmp/claude-0/out/nmirror_tree_$v.ext.cir; done
+```
+
+</details>
+
+Both forms now match in LVS. Next, an LVS negative test (a broken layout and a wrong reference must both report MISMATCH). Then one command to generate, check and render every primitive.
+
+*[Wrote test_lvs_port.py (in the cloud container; 1 lines of output).]*
+
+*[Run LVS negative tests (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for v in slot pad; do python3 scripts/primitives/checks/test_lvs_port.py /var/tmp/claude-0/out/nmirror_tree_$v.gds /var/tmp/claude-0/out/nmirror_tree_$v.spice; done
+```
+
+</details>
+
+*[Add port check to LVS and rerun tests (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/checks/lvs_port.py'
+s=open(p).read()
+old="""    cmp = kdb.NetlistComparer()
+    ok = lvs.compare(cmp)
+"""
+new="""    cmp = kdb.NetlistComparer()
+    ok = lvs.compare(cmp)
+    # port check (the deck's flag_missing_ports, CHECK_PORTS): every pin net of the reference must be
+    # matched to the layout net carrying the same label; topology alone would accept a dangling,
+    # unlabelled drain in place of a pin net.
+    port_errors = []
+    xref = lvs.xref()
+    for cp in xref.each_circuit_pair():
+        for np_ in xref.each_net_pair(cp):
+            a, b = np_.first(), np_.second()
+            if b is not None and b.pin_count() > 0:
+                an = a.name if a is not None else None
+                if an is None or an.lower() != b.name.lower():
+                    port_errors.append(f"reference pin net {b.name} matched to layout net {an!r}")
+    for ck in ref.each_circuit():
+        for pin in ck.each_pin():
+            nm = pin.name()
+            if not any(np_.second() is not None and np_.second().name.lower() == nm.lower()
+                       for cp in xref.each_circuit_pair() for np_ in xref.each_net_pair(cp)):
+                port_errors.append(f"reference pin {nm} has no matched net")
+    ok = ok and not port_errors
+    run.port_errors = port_errors
+"""
+assert old in s; s=s.replace(old,new)
+s=s.replace('''    print(("MATCH" if ok else "MISMATCH") + f"  layout devices {cl}  reference devices {cr}")''','''    print(("MATCH" if ok else "MISMATCH") + f"  layout devices {cl}  reference devices {cr}")
+    for e in getattr(run, "port_errors", []):
+        print("  port check:", e)''')
+open(p,'w').write(s)
+p='scripts/primitives/checks/test_lvs_port.py'
+s=open(p).read()
+old="""        fing = [s for s in c.shapes(li).each() if s.bbox().height() > 2000]
+        b = fing[len(fing) // 2].bbox()
+        c.shapes(li).erase(fing[len(fing) // 2])"""
+new="""        fing = sorted([s for s in c.shapes(li).each() if s.bbox().height() > 2000],
+                      key=lambda s: (s.bbox().bottom, s.bbox().left))
+        fing = [s for s in fing if s.bbox().bottom == fing[0].bbox().bottom]   # row 0 ("up")
+        pick = fing[len(fing) // 2]
+        b = pick.bbox()
+        c.shapes(li).erase(pick)"""
+assert old in s; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+for v in slot pad; do python3 scripts/primitives/checks/test_lvs_port.py /var/tmp/claude-0/out/nmirror_tree_$v.gds /var/tmp/claude-0/out/nmirror_tree_$v.spice; done
+```
+
+</details>
+
+*[Tighten side gap and add centroid report (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/    side_gap: float = 1.00         # COMP end to the inner ring edge (before straps), um/    side_gap: float = 0.60         # COMP end to the inner ring edge (before straps), um/' scripts/primitives/mos_array.py && grep -n "side_gap: float" scripts/primitives/mos_array.py && python3 - <<'EOF'
+# add centroid report to MosArray.info
+p='scripts/primitives/mos_array.py'
+s=open(p).read()
+old="""    # -- netlist -----------------------------------------------------------------------------------"""
+new="""    # -- matching report -------------------------------------------------------------------------
+    def centroids(self):
+        \"\"\"Per device (terminal, gate, terminal): finger count and centroid offset from the centre of
+        all fingers, in um (x) and rows (y).\"\"\"
+        fs = self.info["fingers"]
+        xc = sum(f["x"] for f in fs) / len(fs)
+        rc = sum(f["row"] for f in fs) / len(fs)
+        acc = {}
+        for f in fs:
+            a, b = sorted((f["a"], f["b"]))
+            acc.setdefault((a, f["g"], b), []).append(f)
+        out = {}
+        for k, lst in acc.items():
+            out[" ".join(k)] = dict(fingers=len(lst), dx_um=round(sum(f["x"] for f in lst) / len(lst) - xc, 3),
+                                    drow=round(sum(f["row"] for f in lst) / len(lst) - rc, 3))
+        return out
+
+    # -- netlist -----------------------------------------------------------------------------------"""
+assert old in s; s=s.replace(old,new,1); open(p,'w').write(s)
+EOF
+```
+
+</details>
+
+*[Wrote run_nmos.py (in the cloud container; 1 lines of output).]*
+
+*[Run the one-command build for NMOS primitives (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/primitives/run_nmos.py all 2>&1 | grep -v "^clean\|^mutation\|^layout mutation\|^reference mutation\|^ALL PASS"; echo rc=$?; ls -R macros/nmos_primitives | head -30
+```
+
+</details>
+
+*[List outputs and show centroids (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -la macros/nmos_primitives/render macros/nmos_primitives/verification/*; du -sh macros/nmos_primitives; cat macros/nmos_primitives/layout/nmirror_tree_pad.json | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['centroids']); print(d['meta']['pattern'])"
+```
+
+</details>
+
+*[Improve 2-row centroid placement and rebuild (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos_arrays.py'
+s=open(p).read()
+a=s.index("def symmetric(counts):")
+b=s.index("def legs_to_segment(")
+new='''def symmetric(counts, central=()):
+    """1-D common-centroid sequence: left half spread, odd legs in the middle, mirrored right half.
+    Exactly symmetric when at most one device has an odd count. Devices in `central` are put
+    nearest to the middle among the odd ones."""
+    half = {d: c // 2 for d, c in counts.items() if c // 2}
+    odd = [d for d, c in counts.items() if c % 2]
+    cen = [d for d in odd if d in central]
+    rest = [d for d in odd if d not in central]
+    k = len(rest) // 2
+    odd = rest[:k] + cen + rest[k:]
+    left = spread(half) if half else []
+    return left + odd + left[::-1]
+
+
+def cc_rows(counts, nrows):
+    """Legs over rows for a 2-D common centroid (the caller reverses every odd row).
+    1 row: symmetric(). 2 rows: row 0 gets ceil(c / 2) legs of each device, arranged by symmetric()
+    with the devices of odd total count nearest the middle; row 1 is the same sequence with those
+    devices' extra leg replaced by a dummy leg ('*'), so that after reversal row 1 is the point
+    mirror of row 0. More rows: count // nrows per row, the remainder in the middle row(s), rows
+    padded with dummy legs at both ends."""
+    if nrows == 1:
+        return [symmetric(counts)]
+    if nrows == 2:
+        r0 = {d: (c + 1) // 2 for d, c in counts.items()}
+        oddtot = [d for d, c in counts.items() if c % 2]
+        q0 = symmetric(r0, central=oddtot)
+        q1 = list(q0)
+        mid = (len(q0) - 1) / 2
+        for d in oddtot:
+            idx = min((i for i, x in enumerate(q1) if x == d), key=lambda i: abs(i - mid))
+            q1[idx] = "*"
+        return [q0, q1]
+    rows = [dict() for _ in range(nrows)]
+    mid = [nrows // 2] if nrows % 2 else [nrows // 2 - 1, nrows // 2]
+    for d, c in counts.items():
+        base, rem = divmod(c, nrows)
+        for r in range(nrows):
+            rows[r][d] = base
+        order = mid + [r for r in range(nrows) if r not in mid]
+        for k in range(rem):
+            rows[order[k % nrows]][d] += 1
+    seqs = [symmetric({d: c for d, c in r.items() if c}) for r in rows]
+    n = max(len(q) for q in seqs)
+    out = []
+    for q in seqs:
+        pad = n - len(q)
+        out.append(["*"] * (pad // 2) + q + ["*"] * (pad - pad // 2))
+    return out
+
+
+'''
+s=s[:a]+new+s[b:]
+open(p,'w').write(s)
+EOF
+python3 scripts/primitives/run_nmos.py all 2>&1 | grep -v "^clean\|^mutation\|^layout mutation\|^reference mutation\|^ALL PASS"; python3 -c "
+import json
+for n in ('slot','pad'):
+    d=json.load(open('macros/nmos_primitives/layout/nmirror_tree_%s.json'%n)); print(n, d['meta']['pattern'], d['centroids'])"
+```
+
+</details>
+
+*[Use lettered legend for pattern and rebuild (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos_arrays.py'
+s=open(p).read()
+old='''                     pattern=["".join("*" if d == "*" else d[-1] for d in q) for q in seqs],'''
+new='''                     legend={d: chr(65 + i) for i, d in enumerate(legs)},
+                     pattern=["".join("*" if d == "*" else chr(65 + list(legs).index(d)) for d in
+                                      (q if r % 2 == 0 else q[::-1])) for r, q in enumerate(seqs)],'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+python3 scripts/primitives/run_nmos.py all 2>&1 | tail -3; python3 -c "
+import json
+for n in ('slot','pad'):
+    d=json.load(open('macros/nmos_primitives/layout/nmirror_tree_%s.json'%n)); print(n, d['meta']['legend'], d['meta']['pattern'])"
+```
+
+</details>
+
+*[Read nmirror_tree_slot.png (in the cloud container; image shown to the assistant).]*
+
+The full-length picture is too thin to read, so I'm adding a zoomed detail picture per primitive. Then I'll commit and push this first milestone.
+
+*[Add detail render and rebuild (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/run_nmos.py'
+s=open(p).read()
+old='''    v.save_image(png, width, h)
+    return "ok"
+'''
+new='''    v.save_image(png, width, h)
+    # detail: the west end, about 25 um wide, full height
+    import klayout.db as db
+    det = db.DBox(bb.left, bb.bottom, min(bb.right, bb.left + max(25.0, bb.height() * 1.6)), bb.top)
+    v.zoom_box(det)
+    v.save_image(png.replace(".png", "_detail.png"), 1600, max(300, int(1600 * det.height() / det.width() * 1.05)))
+    return "ok"
+'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+python3 scripts/primitives/run_nmos.py all 2>&1 | tail -3; ls macros/nmos_primitives/render
+```
+
+</details>
+
+*[Read nmirror_tree_slot_detail.png (in the cloud container; image shown to the assistant).]*
+
+*[Check gitignore and working tree status (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat .gitignore 2>/dev/null | head -30; git status --short | head -30
+```
+
+</details>
+
+*[Commit first milestone and push branch (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+find scripts/primitives -name __pycache__ -prune -o -type f -print && git add scripts/primitives macros/nmos_primitives && git commit -q -m "scripts/primitives : matched MOS array generator (mos_array.py, polarity as parameter), NMOS primitives (nmos_arrays.py), DRC and LVS ports on klayout.db with negative tests; first primitive nmirror_tree (slot and pad forms) generated and checked
+
+The PDK's Ruby DRC/LVS decks, magic and netgen cannot run in this container (no KLayout
+binary, libtcl8.6 missing: /foss/setup.log SRC_APT_FAILED). Checks are Python ports of the
+PDK rules and KLayout's LayoutVsSchematic, labelled as such; the real deck runs are still owed.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && git log --oneline -1 && for i in 1 2 3 4; do git push -u origin claude/l1-nmos-arrays 2>&1 | tail -2 && break; sleep $((2**i)); done
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 2 to completed.  
+Set task 3 to in_progress.]*
+
+Next: `docs/migration/l1-nmos-arrays/PRIMITIVES.md`. I'm generating its tables (outline, pins, area, pattern, centroids, check results) from the build's JSON, so it stays current when sizes change.
+
+*[Inspect primitive JSON contents (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json; d=json.load(open('macros/nmos_primitives/layout/nmirror_tree_pad.json'))
+print(d['outline'], d['rows'][0], d['straps'])
+print([ (p['net'],p['side'],p['x'],p['y']) for p in d['pins']][:12])"
+```
+
+</details>
+
+I'm moving each cell's origin to the lower-left corner of its outline, which is easier for integration, then generating the docs.
+
+*[Shift cell origin to outline corner and rebuild (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/mos_array.py'
+s=open(p).read()
+old="""        self.info.update(outline=(ox0 / 1000, oy0 / 1000, ox1 / 1000, oy1 / 1000),"""
+new="""        # origin at the lower-left corner of the outline
+        dx, dy = -ox0, -oy0
+        self.cell.transform(kdb.Trans(dx, dy))
+        for pn in self.info["pins"]:
+            pn["x"] = round(pn["x"] + dx / 1000, 3); pn["y"] = round(pn["y"] + dy / 1000, 3)
+        for f in self.info["fingers"]:
+            f["x"] = round(f["x"] + dx / 1000, 3)
+        for rw in self.info["rows"]:
+            rw["comp_y"] = tuple(round(v + dy / 1000, 3) for v in rw["comp_y"])
+            rw["sd_buses"] = {k: round(v + dy / 1000, 3) for k, v in rw["sd_buses"].items()}
+            rw["gate_buses"] = {k: round(v + dy / 1000, 3) for k, v in rw["gate_buses"].items()}
+            rw["comp_x"] = (round(dx / 1000, 3), round(rw["length"] + dx / 1000, 3))
+        ox0, oy0, ox1, oy1 = 0, 0, ox1 + dx, oy1 + dy
+        self.info.update(outline=(ox0 / 1000, oy0 / 1000, ox1 / 1000, oy1 / 1000),"""
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+python3 scripts/primitives/run_nmos.py all 2>&1 | tail -3
+```
+
+</details>
+
+*[Wrote doc_nmos.py (in the cloud container; 1 lines of output).]*
+
+*[Generate PRIMITIVES.md and review (in the cloud container; 65 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+# docstrings for the two primitive entries (lambdas have none): turn them into small functions
+p='scripts/primitives/nmos_arrays.py'
+s=open(p).read()
+old='''PRIMITIVES = {
+    # bias tree NMOS mirror (input side NI + sinks NBP, NABP, NBPC), slot form: one row
+    "nmirror_tree_slot": lambda **k: nmirror(name="nmirror_tree_slot", rows=1, **k),
+    # the same, pad form: two rows (2-D common centroid), narrower
+    "nmirror_tree_pad": lambda **k: nmirror(name="nmirror_tree_pad", rows=2, **k),
+}'''
+new='''def nmirror_tree_slot(**k):
+    """NMOS mirror of the bias tree (`bias_tree_pd`): the diode NI that receives `iref` (drain = gate
+    `ni`) and the sinks NBP (`vbp`), NABP (`vabp`), NBPC (`vbpc`), common source `vss`. Slot form: one
+    row, 1-D common centroid, for the strip under the `papst_text` art (height <= 33 um)."""
+    return nmirror(name="nmirror_tree_slot", rows=1, **k)
+
+
+def nmirror_tree_pad(**k):
+    """The same mirror, pad form: two rows, point-symmetric (2-D common centroid), for the about 70 um
+    wide free area of a pad. NBPC has one leg, so it cannot be centred in two rows (offset below)."""
+    return nmirror(name="nmirror_tree_pad", rows=2, **k)
+
+
+PRIMITIVES = {
+    "nmirror_tree_slot": nmirror_tree_slot,
+    "nmirror_tree_pad": nmirror_tree_pad,
+}'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+python3 scripts/primitives/run_nmos.py all 2>&1 | tail -3 && python3 scripts/primitives/doc_nmos.py && sed -n 60,120p docs/migration/l1-nmos-arrays/PRIMITIVES.md
+```
+
+</details>
+
+*[List remote branches again (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-remote origin 2>&1 | grep -v "refs/pull" | awk '{print $2}'
+```
+
+</details>
+
+*[Fetch other sessions' branches and list changes (in the cloud container; 68 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for b in g1-klayout-flow g2-input-pad g2-output-pad g2-slot g1-devices; do git fetch -q origin claude/$b 2>&1|tail -1; echo "== $b"; git diff --stat HEAD...FETCH_HEAD 2>/dev/null | tail -15; done
+```
+
+</details>
+
+*[Read g1-klayout-flow install scripts (in the cloud container; 119 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g1-klayout-flow && git show FETCH_HEAD:scripts/primitives/env/install_klayout_noapt.sh; echo ======; git show FETCH_HEAD:scripts/primitives/env/repair_container.sh; git log --oneline -5 FETCH_HEAD
+```
+
+</details>
+
+*[Check for Ruby 3.2 under /opt (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -d /opt/ruby-3.2* /opt/rbenv/versions/3.2* 2>/dev/null; ls /opt/ruby-3.2*/lib/libruby.so.3.2 2>/dev/null
+```
+
+</details>
+
+*[Run g1-klayout-flow's KLayout install script (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/flow && cd /home/user/gf180_cm_ip__single2diff2single && git show FETCH_HEAD:scripts/primitives/env/install_klayout_noapt.sh > /var/tmp/claude-0/flow/install_klayout_noapt.sh && bash /var/tmp/claude-0/flow/install_klayout_noapt.sh 2>&1 | tail -8
+```
+
+</details>
+
+*[Read g2-slot OA core and distribution netlists (in the cloud container; 73 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-slot && git show FETCH_HEAD:macros/oa_core_pd/netlist/source/oa_core_pd.spice; git show FETCH_HEAD:macros/bias_dist_pd/netlist/source/bias_dist_pd.spice | grep -v "^\*\*"; git ls-tree -r --name-only FETCH_HEAD docs/migration/g2-slot
+```
+
+</details>
+
+*[Read g2-slot device table (in the cloud container; 120 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:docs/migration/g2-slot/DEVICES.md | head -120
+```
+
+</details>
+
+*[Read replica bias and output pad NMOS sizes (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:macros/pad_ref_rb/netlist/source/pad_ref_rb.spice | grep -E "nfet|^\.subckt|^\.param" ; git fetch -q origin claude/g2-output-pad && git show FETCH_HEAD:macros/gf180mcu_IOPadDiff2Single/netlist/source/bias_tree_pd.spice | grep -E "nfet|^\.subckt|^\.param|^\*.*unit"; git show FETCH_HEAD:macros/gf180mcu_IOPadDiff2Single/netlist/source/units.spice | grep -v "^\* SPDX"; git ls-tree -r --name-only FETCH_HEAD docs/migration 2>/dev/null
+```
+
+</details>
+
+*[Read g2-output-pad device table (in the cloud container; 80 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:docs/migration/g2-output-pad/DEVICES.md | sed -n 1,80p
+```
+
+</details>
+
+Committing the docs for primitive 1 first.
+
+*[Wrote SUMMARY.md (in the cloud container; 1 lines of output).]*
+
+*[Commit docs and push (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A scripts/primitives macros/nmos_primitives docs/migration/l1-nmos-arrays && git status --short | head && git commit -q -m "docs/migration/l1-nmos-arrays : PRIMITIVES.md (generated by scripts/primitives/doc_nmos.py, outline, pins, pattern, centroids, pictures) and SUMMARY.md; cell origin at the outline's lower-left corner; side gap 0.6 um
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do git push -q origin claude/l1-nmos-arrays 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+Pushed. Now the run log on `sudel_buecher`, in a second worktree as the rules require.
+
+*[Create sudel_buecher worktree and inspect (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin sudel_buecher && git worktree add -q ../sudel FETCH_HEAD 2>&1 | tail -2; cd ../sudel && git checkout -q -B sudel_buecher FETCH_HEAD && git branch --set-upstream-to=origin/sudel_buecher -q && ls; ls sudelbuecher | head; ls sudelbuecher/logs 2>/dev/null; ls sudelbuecher/logs/migration 2>/dev/null; ls sudelbuecher/chatlog | head -5; ls sudelbuecher/chatlog/export_chatlog.py
+```
+
+</details>
+
+*[Put sudel worktree on sudel_buecher branch (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status | head -3; git checkout -q -B sudel_buecher origin/sudel_buecher 2>&1 | tail -1 || (cd /home/user/gf180_cm_ip__single2diff2single && git fetch -q origin sudel_buecher:refs/remotes/origin/sudel_buecher && cd /home/user/sudel && git checkout -q -B sudel_buecher origin/sudel_buecher); git status | head -2; git log --oneline -2
+```
+
+</details>
+
+*[Collect tool outputs for the run log (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /home/user/sudel/sudelbuecher/logs/migration/l1-nmos-arrays/outputs && cd /home/user/sudel/sudelbuecher/logs/migration/l1-nmos-arrays && cp /foss/setup.log outputs/foss_setup.log && sed -n 1,60p /var/tmp/claude-0/dl/upd.log > outputs/apt_update_2026-12-01.log 2>/dev/null; cp /var/tmp/claude-0/dl/apt.log outputs/apt_install_klayout_deb.log 2>/dev/null; (magic -dnull -noconsole --version 2>&1; netgen -batch 2>&1; xschem --version 2>&1; which klayout || echo "klayout: not found") > outputs/tools_broken.txt 2>&1; cp /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/verification/summary.txt outputs/summary_milestone1.txt; python3 /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/checks/drc_port.py /var/tmp/claude-0/t1/nfet_test.gds > outputs/drc_port_on_pdk_nfet_pcell.txt; ls outputs
+```
+
+</details>
+
+*[Wrote RUNLOG.md (in the cloud container; 1 lines of output).]*
+
+*[Commit and push RUNLOG on sudel_buecher (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git add sudelbuecher/logs/migration/l1-nmos-arrays && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG started (broken container, check ports, milestone 1)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; git push -q origin sudel_buecher 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -2
+```
+
+</details>
+
+RUNLOG is pushed. Next, the generator gets an optional finger width and length per segment, needed for NBPC at 2.4 µm and for the mixed-size devices of the Oguey-Aebischer core.
+
+*[Read mos_array.py (in the cloud container; 130 lines of output).  
+Read mos_array.py (in the cloud container; 110 lines of output).]*
+
+*[Add per-segment W/L to generator and rebuild (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/mos_array.py'
+s=open(p).read()
+def rep(old,new,cnt=1):
+    global s
+    assert s.count(old)>=1, old[:60]
+    s=s.replace(old,new,cnt)
+rep('''    """One continuous diffusion strip: terms[0], gates[0], terms[1], ..., gates[n-1], terms[n]."""
+    terms: list
+    gates: list
+''','''    """One continuous diffusion strip: terms[0], gates[0], terms[1], ..., gates[n-1], terms[n].
+    w, l: finger width and gate length of this strip (um); default: the array's."""
+    terms: list
+    gates: list
+    w: float = None
+    l: float = None
+''')
+rep('''        W, Lg, SD = um(s.w), um(s.l), um(s.sd)
+        co = R["co"]
+        end = snap(max(R["comp_ext_gate"], (SD - co) // 2 + co + R["comp_enc_co"]))
+        assert SD >= co + 2 * R["co_poly"], "sd too short for a contact"
+        assert W >= co + 2 * R["comp_enc_co"], "finger width too small for a contact"
+        fingers, terms, comps = [], [], []
+        x = 0
+        for si, seg in enumerate(segments):
+            if si > 0:
+                x += R["comp_sp"]
+            cx0 = x
+''','''        SD = um(s.sd)
+        co = R["co"]
+        end = snap(max(R["comp_ext_gate"], (SD - co) // 2 + co + R["comp_enc_co"]))
+        assert SD >= co + 2 * R["co_poly"], "sd too short for a contact"
+        W = max(um(seg.w if seg.w is not None else s.w) for seg in segments)
+        fingers, terms, comps = [], [], []
+        x = 0
+        for si, seg in enumerate(segments):
+            Ws = um(seg.w if seg.w is not None else s.w)
+            Lg = um(seg.l if seg.l is not None else s.l)
+            assert Ws >= co + 2 * R["comp_enc_co"], "finger width too small for a contact"
+            if si > 0:
+                x += R["comp_sp"]
+            cx0 = x
+''')
+rep('''                terms.append((x, x + tl, net, snap(xc)))''','''                terms.append((x, x + tl, net, snap(xc), Ws))''')
+rep('''                    fingers.append((x, x + Lg, seg.gates[i], seg.terms[i], seg.terms[i + 1], si))''','''                    fingers.append((x, x + Lg, seg.gates[i], seg.terms[i], seg.terms[i + 1], si, Ws, Lg))''')
+rep('''            comps.append((cx0, x))''','''            comps.append((cx0, x, Ws))''')
+rep('''        return dict(W=W, Lg=Lg, SD=SD,''','''        return dict(W=W, SD=SD,''')
+rep('''            for (cx0, cx1) in p["comps"]:
+                self.box("comp", cx0, Y(i, 0), cx1, Y(i, W))''','''            for (cx0, cx1, Ws) in p["comps"]:
+                self.box("comp", cx0, Y(i, 0), cx1, Y(i, Ws))''')
+rep('''            for (fx0, fx1, g, a, b, si) in p["fingers"]:
+                self.box("poly", fx0, Y(i, -R["poly_endcap"]), fx1, Y(i, p["head0"]))
+                self.info["fingers"].append(dict(row=i, g=g, a=a, b=b, x=(fx0 + fx1) / 2000))''','''            for (fx0, fx1, g, a, b, si, Ws, Lg) in p["fingers"]:
+                self.box("poly", fx0, Y(i, -R["poly_endcap"]), fx1, Y(i, p["head0"]))
+                self.info["fingers"].append(dict(row=i, g=g, a=a, b=b, x=(fx0 + fx1) / 2000,
+                                                 w=Ws / 1000, l=Lg / 1000))''')
+rep('''            for (tx0, tx1, net, xc) in p["terms"]:
+                cy0, cy1 = e, W - e''','''            for (tx0, tx1, net, xc, Ws) in p["terms"]:
+                cy0, cy1 = e, Ws - e''')
+# devices_merged / spice with per-finger w, l
+rep('''        acc = {}
+        for f in self.info["fingers"]:
+            a, b = sorted((f["a"], f["b"]))
+            acc[(a, f["g"], b)] = acc.get((a, f["g"], b), 0) + 1
+        return acc''','''        acc = {}
+        for f in self.info["fingers"]:
+            a, b = sorted((f["a"], f["b"]))
+            k = (a, f["g"], b, f["l"])
+            n, w = acc.get(k, (0, 0.0))
+            acc[k] = (n + 1, round(w + f["w"], 4))
+        return acc''')
+rep('''        for k, ((a, g, b), nf) in enumerate(sorted(self.devices_merged().items())):
+            nm = (names or {}).get((a, g, b), f"M{k}")
+            wt = round(nf * s.w, 4)
+            if style == "M":
+                lines.append(f"M{nm.lstrip('MX')} {a} {g} {b} {s.ring_net} {s.model} L={s.l:g}u W={wt:g}u")
+            else:
+                lines.append(f"X{nm.lstrip('MX')} {a} {g} {b} {s.ring_net} {s.model} L={s.l:g}u W={wt:g}u nf={nf}")''','''        for k, ((a, g, b, l), (nf, wt)) in enumerate(sorted(self.devices_merged().items())):
+            nm = (names or {}).get((a, g, b), f"M{k}")
+            if style == "M":
+                lines.append(f"M{nm.lstrip('MX')} {a} {g} {b} {s.ring_net} {s.model} L={l:g}u W={wt:g}u")
+            else:
+                lines.append(f"X{nm.lstrip('MX')} {a} {g} {b} {s.ring_net} {s.model} L={l:g}u W={wt:g}u nf={nf}")''')
+open(p,'w').write(s)
+EOF
+grep -n "p\[\"Lg\"\]\|\[\"Lg\"\]\|Lg\b" scripts/primitives/mos_array.py | head; python3 scripts/primitives/run_nmos.py all 2>&1 | tail -3; git diff --stat macros/nmos_primitives/layout/gds
+```
+
+</details>
+
+*[List functions in nmos_arrays (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^def \|^PRIMITIVES\|^    \"" scripts/primitives/nmos_arrays.py
+```
+
+</details>
+
+*[Read nmos_arrays.py (in the cloud container; 60 lines of output).  
+Set task 3 to completed.  
+Set task 4 to in_progress.]*
+
+*[Add GF180-sized primitives and rebuild all (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos_arrays.py'
+s=open(p).read()
+a=s.index("# ---- primitives ----")
+b=s.index("# ---- build ----")
+new='''def finger_row(seq, devs, dummy_gate, end_dummies=1):
+    """Finger-level row: seq is a list of device names, one finger each ('*' = dummy finger on
+    dummy_gate). devs[name] = dict(s=source, d=drain, g=gate, w=None, l=None). Each finger is
+    oriented so that it shares its left terminal with the previous finger when the nets (and w, l)
+    allow; otherwise a new diffusion strip starts. A new strip in the left half of the row starts
+    with the source, in the right half with the drain, so that a symmetric sequence gives a mirror-
+    symmetric layout (equal current directions on both halves). End dummies: D = S = the outer
+    terminal, gate dummy_gate, same w / l as their neighbour."""
+    n = len(seq)
+    segs = []
+    cur = None          # (terms, gates, w, l)
+    for i, name in enumerate(seq):
+        d = devs[name]
+        w, l = d.get("w"), d.get("l")
+        if cur is not None and (cur[2], cur[3]) == (w, l) and cur[0][-1] in (d["s"], d["d"]):
+            other = d["d"] if cur[0][-1] == d["s"] else d["s"]
+            cur[0].append(other); cur[1].append(d["g"])
+            continue
+        if cur is not None:
+            segs.append(cur)
+        left_src = (i + 0.5) <= n / 2
+        a, b = (d["s"], d["d"]) if left_src else (d["d"], d["s"])
+        cur = ([a, b], [d["g"]], w, l)
+    segs.append(cur)
+    out = [Segment(t, g, w, l) for (t, g, w, l) in segs]
+    for _ in range(end_dummies):
+        f, z = out[0], out[-1]
+        f.terms.insert(0, f.terms[0]); f.gates.insert(0, dummy_gate)
+        z.terms.append(z.terms[-1]); z.gates.append(dummy_gate)
+    return out
+
+
+# ---- primitives ------------------------------------------------------------------------------------
+def nmirror(name="nmirror", legs=None, drains=None, gate="ni", source="vss", w=1.5, l=6.0, rows=1,
+            dummy_gate=None, end_dummies=1, ring=None, extra=None, **kw):
+    """NMOS current-mirror array, common source, one gate net, ratios in legs (2 fingers of w x l).
+    legs: {device: number of legs}; drains: {device: drain net}. A device whose drain net equals
+    the gate net is the diode (strapped in the side gap). extra: {device: (drain, fingers, w)}:
+    devices of another finger width, each as its own diffusion strip [S d S ...] at the east end of
+    row 0 (not part of the common centroid; for a non-critical ratio such as a cascode bias)."""
+    legs = legs or dict(NI=2, NBP=2, NABP=2, NBPC=1)
+    drains = drains or dict(NI="ni", NBP="vbp", NABP="vabp", NBPC="vbpc")
+    seqs = cc_rows(legs, rows)
+    dg = dummy_gate or gate
+    rws = []
+    for r, q in enumerate(seqs):
+        q = q if r % 2 == 0 else q[::-1]
+        rws.append([legs_to_segment(q, drains, gate, source, dg, end_dummies)])
+    for dev, (dn, nfing, wx) in (extra or {}).items():
+        terms = [source]
+        gates = []
+        for k in range(nfing):
+            terms.append(dn if k % 2 == 0 else source); gates.append(gate)
+        rws[0].append(Segment(terms, gates, w=wx))
+    spec = ArraySpec(name=name, rows=rws, w=w, l=l, polarity="n", ring_net=source,
+                     ring=ring or dict(N=True, S=True, E=True, W=True), **kw)
+    spec.meta = dict(kind="nmirror", legs=legs, drains=drains, gate=gate, source=source, rows=rows,
+                     legend={d: chr(65 + i) for i, d in enumerate(legs)},
+                     pattern=["".join("*" if d == "*" else chr(65 + list(legs).index(d)) for d in
+                                      (q if r % 2 == 0 else q[::-1])) for r, q in enumerate(seqs)],
+                     pattern_full=seqs, dummy_gate=dg, end_dummies=end_dummies,
+                     extra={k: dict(drain=v[0], fingers=v[1], w=v[2]) for k, v in (extra or {}).items()})
+    return spec
+
+
+# GF180 sizes of the output pad's tree (claude/g2-output-pad, macros/gf180mcu_IOPadDiff2Single/netlist/source/
+# bias_tree_pd.spice, 2026-12-01): NI 6/6, NBP 6/6, NABP 12/6 (nf 2), NBPC 2.4/6, all on gate ni.
+TREE_LEGS = dict(NI=2, NBP=2, NABP=4)
+TREE_DRAINS = dict(NI="ni", NBP="vbp", NABP="vabp")
+TREE_EXTRA = dict(NBPC=("vbpc", 2, 1.2))
+
+
+def nmirror_tree_slot(**k):
+    """NMOS mirror of the bias tree (`bias_tree_pd` of the output pad, GF180 sizes of `g2-output-pad`):
+    the diode NI that receives `iref` (drain = gate `ni`), the sinks NBP (`vbp`) and NABP (`vabp`) in
+    legs of 2 x 1.5 um / 6 um (NI 6 um, NBP 6 um, NABP 12 um), common source `vss`; NBPC (`vbpc`,
+    2 x 1.2 um = 2.4 um) as its own strip at the east end. Slot form: one row, 1-D common centroid."""
+    args = dict(legs=TREE_LEGS, drains=TREE_DRAINS, extra=TREE_EXTRA)
+    args.update(k)
+    return nmirror(name="nmirror_tree_slot", rows=1, **args)
+
+
+def nmirror_tree_pad(**k):
+    """The same mirror, pad form: two rows, point-symmetric (2-D common centroid) for NI, NBP, NABP;
+    NBPC as its own strip at the east end of row 0."""
+    args = dict(legs=TREE_LEGS, drains=TREE_DRAINS, extra=TREE_EXTRA)
+    args.update(k)
+    return nmirror(name="nmirror_tree_pad", rows=2, **args)
+
+
+def nsink_d2s_pad(**k):
+    """Fold sinks of the output pad's DDA (`d2s_mpdda_pd` XSX, XSY: 36 um / 6 um each, gate `vbn`,
+    drains `x`, `y`, source `vss`; `g2-output-pad` matching group G4) in legs of 2 x 4.5 um / 6 um,
+    4 legs each, two rows point-symmetric."""
+    args = dict(legs=dict(SX=4, SY=4), drains=dict(SX="x", SY="y"), gate="vbn", w=4.5, l=6.0)
+    args.update(k)
+    return nmirror(name="nsink_d2s_pad", rows=2, **args)
+
+
+def ncasc_d2s_pad(w=7.5, l=3.0, **k):
+    """Fold cascodes of the output pad's DDA (XCX: d `l1`, s `x`; XCY: d `b`, s `y`; 30 um / 3 um each,
+    gate `vbnc`; matching group G5), each as 2 legs of 2 x 7.5 um, pattern CX CY CY CX in one row
+    (the sources differ, so the strips break between CX and CY); dummies at both ends on `vbnc`."""
+    devs = dict(CX=dict(s="x", d="l1", g="vbnc"), CY=dict(s="y", d="b", g="vbnc"))
+    seq = ["CX", "CX", "CY", "CY", "CY", "CY", "CX", "CX"]
+    rows = [finger_row(seq, devs, dummy_gate="vbnc")]
+    spec = ArraySpec(name="ncasc_d2s_pad", rows=rows, w=w, l=l, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="finger_row", pattern=["AABBBBAA"], legend=dict(CX="A", CY="B"), devices=devs,
+                     dummy_gate="vbnc", end_dummies=1)
+    return spec
+
+
+def oa_npair_slot(w=5.0, l=2.0, reps=3, **k):
+    """Oguey-Aebischer NMOS pair (`oa_core_pd` of `g2-slot`): M10 (d `d10`, g `vnc`, s `vres`, 18 fingers
+    of 5 um / 2 um) and M11 (diode `vnc`, s `vss`, 9 fingers), M10 : M11 = 2 : 1. Pattern A B A A B A A B A
+    (A = M10, B = M11, the IHP layout's row), repeated `reps` times in ONE row for the strip under the art;
+    the sources differ, so every A-B boundary is a diffusion break; A A pairs share their drain.
+    Dummies at both ends on `vnc`."""
+    devs = dict(A=dict(s="vres", d="d10", g="vnc"), B=dict(s="vss", d="vnc", g="vnc"))
+    seq = list("ABAABAABA" * reps)
+    rows = [finger_row(seq, devs, dummy_gate="vnc")]
+    spec = ArraySpec(name="oa_npair_slot", rows=rows, w=w, l=l, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="finger_row", pattern=["".join(seq)], legend=dict(M10="A", M11="B"),
+                     devices=dict(M10=devs["A"], M11=devs["B"]), dummy_gate="vnc", end_dummies=1)
+    return spec
+
+
+def oa_triode_slot(w=1.0, l=17.5, **k):
+    """Oguey-Aebischer triode pair (`oa_core_pd`): MCS (diode `vbr`, s `vss`) and MCL (d `vres`, g `vbr`,
+    s `vss`), W 2 um / L 17.5 um each, drawn as 2 fingers of 1 um each in ONE strip
+    vbr | MCS | vss | MCL | vres | MCL | vss | MCS | vbr: common centroid, each device one finger in each
+    current direction. Dummies at both ends on `vbr` (D = S = `vbr`). Layout decision: nf 2 instead of 1."""
+    devs = dict(S=dict(s="vss", d="vbr", g="vbr"), L=dict(s="vss", d="vres", g="vbr"))
+    seg = Segment(["vbr", "vss", "vres", "vss", "vbr"], ["vbr"] * 4)
+    seg.terms.insert(0, "vbr"); seg.gates.insert(0, "vbr")
+    seg.terms.append("vbr"); seg.gates.append("vbr")
+    spec = ArraySpec(name="oa_triode_slot", rows=[[seg]], w=w, l=l, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="segment", pattern=["*SLLS*"], legend=dict(MCS="S", MCL="L"), devices=devs,
+                     dummy_gate="vbr", end_dummies=1)
+    return spec
+
+
+PRIMITIVES = {
+    "nmirror_tree_slot": nmirror_tree_slot,
+    "nmirror_tree_pad": nmirror_tree_pad,
+    "oa_npair_slot": oa_npair_slot,
+    "oa_triode_slot": oa_triode_slot,
+    "nsink_d2s_pad": nsink_d2s_pad,
+    "ncasc_d2s_pad": ncasc_d2s_pad,
+}
+
+
+'''
+s=s[:a]+new+s[b:]
+open(p,'w').write(s)
+EOF
+python3 scripts/primitives/run_nmos.py all 2>&1 | grep -v "^clean\|^mutation\|^layout mutation\|^reference mutation\|^ALL PASS"
+```
+
+</details>
+
+*[Make mutation tests find fingers robustly and rerun (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/checks/test_drc_port.py'
+s=open(p).read()
+old='''def m_contact_near_poly(ly, c):'''
+new='''def finger(ly, c, k=0):
+    """k-th gate finger (poly shape that overlaps COMP), sorted by y then x."""
+    comp = kdb.Region(c.begin_shapes_rec(L(ly, 22, 0)))
+    fs = []
+    for sh in c.shapes(L(ly, 30, 0)).each():
+        if not (kdb.Region(sh.bbox()) & comp).is_empty():
+            fs.append(sh)
+    fs.sort(key=lambda sh: (sh.bbox().bottom, sh.bbox().left))
+    return fs[k], fs[k].bbox()
+
+
+def m_contact_near_poly(ly, c):'''
+assert old in s; s=s.replace(old,new,1)
+s=s.replace('''    _, pb = first_box(ly, c, 30, 0, lambda b: b.height() > 2000)
+    c.shapes(L(ly, 33, 0)).insert(kdb.Box(pb.right + 100, pb.bottom + 400, pb.right + 320, pb.bottom + 620))''',
+'''    _, pb = finger(ly, c, 1)
+    comp = kdb.Region(c.begin_shapes_rec(L(ly, 22, 0)))
+    cb = [p.bbox() for p in comp.each() if p.bbox().overlaps(pb)][0]
+    y = (cb.bottom + cb.top) // 2 - 110
+    c.shapes(L(ly, 33, 0)).insert(kdb.Box(pb.right + 100, y, pb.right + 320, y + 220))''')
+s=s.replace('''    sh, pb = first_box(ly, c, 30, 0, lambda b: b.height() > 2000)
+    c.shapes(L(ly, 30, 0)).erase(sh)
+    c.shapes(L(ly, 30, 0)).insert(kdb.Box(pb.left, pb.bottom + 120, pb.right, pb.top))   # end cap 0.10''',
+'''    sh, pb = finger(ly, c, 0)
+    c.shapes(L(ly, 30, 0)).erase(sh)
+    c.shapes(L(ly, 30, 0)).insert(kdb.Box(pb.left, pb.bottom + 120, pb.right, pb.top))   # end cap 0.10''')
+s=s.replace('''    sh, pb = first_box(ly, c, 30, 0, lambda b: b.height() > 2000)
+    c.shapes(L(ly, 30, 0)).insert(kdb.Box(pb.left, pb.bottom, pb.left + 600, pb.top))  # adds nothing: same poly
+''','')
+open(p,'w').write(s)
+p='scripts/primitives/checks/test_lvs_port.py'
+s=open(p).read()
+old='''        fing = sorted([s for s in c.shapes(li).each() if s.bbox().height() > 2000],
+                      key=lambda s: (s.bbox().bottom, s.bbox().left))'''
+new='''        compr = kdb.Region(c.begin_shapes_rec(ly.find_layer(22, 0)))
+        fing = sorted([s for s in c.shapes(li).each() if not (kdb.Region(s.bbox()) & compr).is_empty()],
+                      key=lambda s: (s.bbox().bottom, s.bbox().left))'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+grep -n "first_box(ly, c, 22" scripts/primitives/checks/test_drc_port.py; python3 scripts/primitives/run_nmos.py all 2>&1 | grep -v "^clean\|^mutation\|^layout mutation\|^reference mutation\|^ALL PASS"
+```
+
+</details>
+
+*[Show which mutation and negative tests fail (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/verification && grep -h FAIL drc/*mutation.txt | sort | uniq -c; for f in lvs/*negative.txt; do echo "$f: $(grep FAIL $f | tr '\n' ' ')"; done
+```
+
+</details>
+
+*[Fix test harness mutations and rerun (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='scripts/primitives/checks/test_lvs_port.py'
+s=open(p).read()
+old='''    txt = open(src).read()
+    txt = re.sub(r"W=6u", "W=4.5u", txt, count=1)        # one device 25 % too small'''
+new='''    txt = open(src).read()
+    m = re.search(r"W=([0-9.]+)u", txt)                   # the first device 25 % too narrow
+    txt = txt[:m.start()] + f"W={float(m.group(1)) * 0.75:g}u" + txt[m.end():]'''
+assert old in s; s=s.replace(old,new)
+s=s.replace("reference mutation 'one W 6u -> 4.5u'","reference mutation 'first device W x 0.75'")
+open(p,'w').write(s)
+p='scripts/primitives/checks/test_drc_port.py'
+s=open(p).read()
+a=s.index("def m_short_l(ly, c):")
+b=s.index("CASES = [")
+new='''def m_short_l(ly, c):
+    # a separate nfet_06v0 with L = 0.6 um (< 0.7), east of the cell, in its own Dualgate
+    bb = c.bbox()
+    x, y = bb.right + 5000, bb.bottom
+    c.shapes(L(ly, 22, 0)).insert(kdb.Box(x, y, x + 2000, y + 2000))
+    c.shapes(L(ly, 32, 0)).insert(kdb.Box(x - 300, y - 300, x + 2300, y + 2300))
+    c.shapes(L(ly, 30, 0)).insert(kdb.Box(x + 700, y - 220, x + 1300, y + 2220))
+    c.shapes(L(ly, 55, 0)).insert(kdb.Box(x - 700, y - 700, x + 2700, y + 2700))
+
+
+'''
+s=s[:a]+new+s[b:]
+open(p,'w').write(s)
+EOF
+python3 scripts/primitives/run_nmos.py all 2>&1 | grep -v "^clean\|^mutation\|^layout mutation\|^reference mutation\|^ALL PASS"
+```
+
+</details>
+
+You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
+
+## Turn 2 — 16:40
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>4 unread notifications (message from another Claude session: 4)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
+
+## Turn 3 — 16:40
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>4 unread notifications (message from another Claude session: 4)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
+
+## Turn 4 — 16:40
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>4 unread notifications (message from another Claude session: 4)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
+
+## Turn 5 — 16:41
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>5 unread notifications (message from another Claude session: 5)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
+
+*[Called ReadNotifications (56 lines of output).]*
+
+*[Commit and push six primitives (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -5 && python3 scripts/primitives/doc_nmos.py >/dev/null && git add -A scripts/primitives macros/nmos_primitives docs/migration/l1-nmos-arrays && git commit -q -m "scripts/primitives : per-segment w / l in mos_array.py, finger_row builder; GF180 sizes from g2-output-pad / g2-slot: nmirror_tree (NI 6, NBP 6, NABP 12, NBPC 2.4 / 6 um), oa_npair_slot (M10 : M11 18 : 9 x 5 / 2 um, ABAABAABA x 3), oa_triode_slot (MCS / MCL 2 x 1 / 17.5 um), nsink_d2s_pad (SX / SY 36 / 6 um), ncasc_d2s_pad (CX / CY 30 / 3 um); port checks pass, PDK decks still owed
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do git push -q origin claude/l1-nmos-arrays 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+The doc generator only knew mirror-type metadata. Fixing it to handle the finger-row primitives, then committing.
+
+*[Fix doc generator, commit and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/doc_nmos.py'
+s=open(p).read()
+old='''        if meta.get("legend"):
+            leg = ", ".join(f"{v} = {k} (drain `{meta['drains'][k]}`, {meta['legs'][k]} legs)" for k, v in meta["legend"].items())
+            parts.append(f"- Legs: {leg}; `*` = dummy leg. Gate `{meta.get('gate')}`, source `{meta.get('source')}`; "
+                         f"end dummies per row: {meta.get('end_dummies')} finger(s), gate `{meta.get('dummy_gate')}`.")'''
+new='''        if meta.get("legend") and "drains" in meta:
+            leg = ", ".join(f"{v} = {k} (drain `{meta['drains'][k]}`, {meta['legs'][k]} legs)" for k, v in meta["legend"].items())
+            parts.append(f"- Legs: {leg}; `*` = dummy leg. Gate `{meta.get('gate')}`, source `{meta.get('source')}`; "
+                         f"end dummies per row: {meta.get('end_dummies')} finger(s), gate `{meta.get('dummy_gate')}`.")
+            for k, v in (meta.get("extra") or {}).items():
+                parts.append(f"- {k}: own strip at the east end of row 0, drain `{v['drain']}`, {v['fingers']} fingers of {v['w']} um.")
+        elif meta.get("legend"):
+            devs = meta.get("devices", {})
+            leg = ", ".join(f"{v} = {k}" + (f" (s `{devs[k]['s']}`, d `{devs[k]['d']}`, g `{devs[k]['g']}`)" if k in devs else "")
+                            for k, v in meta["legend"].items())
+            parts.append(f"- Fingers: {leg}; end dummies {meta.get('end_dummies')} finger(s) per row end, gate `{meta.get('dummy_gate')}`.")'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+python3 scripts/primitives/doc_nmos.py && git add -A scripts/primitives macros/nmos_primitives docs/migration/l1-nmos-arrays && git commit -q -m "scripts/primitives : per-segment w / l in mos_array.py, finger_row builder; GF180 sizes from g2-output-pad / g2-slot: nmirror_tree (NI 6, NBP 6, NABP 12, NBPC 2.4 / 6 um), oa_npair_slot (M10 : M11 18 : 9 x 5 / 2 um, ABAABAABA x 3), oa_triode_slot (MCS / MCL 2 x 1 / 17.5 um), nsink_d2s_pad (SX / SY 36 / 6 um), ncasc_d2s_pad (CX / CY 30 / 3 um); port checks pass, PDK decks still owed
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do git push -q origin claude/l1-nmos-arrays 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+Pushed (a1d6036). Now merging `migration` and reading the repair script before running it.
+
+*[Merge migration and list new files (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge --no-edit FETCH_HEAD 2>&1 | tail -3; git log --oneline -1; ls scripts/env scripts/primitives; wc -l scripts/env/repair_setup.sh
+```
+
+</details>
+
+*[Read repair script and library layout (in the cloud container; 74 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat scripts/env/repair_setup.sh; ls scripts/primitives/checks scripts/primitives/cells scripts/primitives/gf180prim
+```
+
+</details>
+
+The repair script uses only the standard Ubuntu mirrors, the official KLayout `.deb`, and Magic/netgen from their GitHub sources: a rerun of the environment's own setup steps. Running it.
+
+*[Run the coordinator's environment repair script (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+bash scripts/env/repair_setup.sh 2>&1 | tail -12
+```
+
+</details>
+
+*[Read FLOW.md commands (in the cloud container; 80 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,80p docs/migration/g1-klayout-flow/FLOW.md
+```
+
+</details>
+
+*[Read FLOW.md DRC/LVS command sections (in the cloud container; 90 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 80,200p docs/migration/g1-klayout-flow/FLOW.md | grep -v "^$" | head -90
+```
+
+</details>
+
+*[Inspect library checks and netlist APIs (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^def \|^    \"\"\"\|^\"\"\"" scripts/primitives/gf180prim/checks.py | head -40; grep -n "^def " scripts/primitives/gf180prim/netlist.py
+```
+
+</details>
+
+*[Read netlist writer and run_all (in the cloud container; 116 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,60p scripts/primitives/gf180prim/netlist.py; sed -n 119,175p scripts/primitives/gf180prim/checks.py
+```
+
+</details>
+
+*[Run PDK decks and Magic/netgen on one primitive (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && mkdir -p /var/tmp/claude-0/pdk1 && python3 - <<'EOF'
+import sys, json
+sys.path.insert(0,'scripts/primitives')
+import nmos_arrays
+from gf180prim.netlist import Netlist
+spec = nmos_arrays.PRIMITIVES['nmirror_tree_pad']()
+arr = nmos_arrays.MosArray(spec)
+arr.ly.write('/var/tmp/claude-0/pdk1/nmirror_tree_pad.gds')
+nl = Netlist(spec.name, arr.pin_nets())
+for k, ((a, g, b, l), (nf, wt)) in enumerate(sorted(arr.devices_merged().items())):
+    nl.mos(str(k), a, g, b, spec.ring_net, spec.model, wt, l, nf)
+nl.write('/var/tmp/claude-0/pdk1/nmirror_tree_pad.cdl', '/var/tmp/claude-0/pdk1/nmirror_tree_pad.spice')
+print(open('/var/tmp/claude-0/pdk1/nmirror_tree_pad.cdl').read())
+EOF
+cd /var/tmp/claude-0/pdk1 && PYTHONPATH=/home/user/gf180_cm_ip__single2diff2single/scripts/primitives timeout 900 python3 -m gf180prim.checks nmirror_tree_pad.gds nmirror_tree_pad --cdl nmirror_tree_pad.cdl --spice nmirror_tree_pad.spice --workdir chk --only drc,lvs,magic_drc,magic_lvs
+```
+
+</details>
+
+*[Verify check outputs in the logs (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/pdk1/chk && ls -R | head -30; grep -h "DRC RESULT\|Total DRC\|violations" drc/*.log | tail -3; grep -h "Congratulations\|Netlists don't match\|ERROR" lvs/*.log | tail -3; grep -rh "COUNT" magic/*.magic.drc/*.rpt 2>/dev/null | tail -2; grep -rh "Final result\|Circuits match\|pin lists" magic/ 2>/dev/null | tail -4
+```
+
+</details>
+
+*[Move NMOS session files into scripts/primitives/nmos (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p scripts/primitives/nmos && git mv scripts/primitives/mos_array.py scripts/primitives/nmos_arrays.py scripts/primitives/run_nmos.py scripts/primitives/doc_nmos.py scripts/primitives/nmos/ && git mv scripts/primitives/checks scripts/primitives/nmos/ports && rm -rf scripts/primitives/__pycache__ scripts/primitives/nmos/ports/__pycache__ && ls scripts/primitives scripts/primitives/nmos scripts/primitives/nmos/ports && grep -n "checks\|HERE\|sys.path" scripts/primitives/nmos/run_nmos.py | head; grep -n "sys.path\|import" scripts/primitives/nmos/doc_nmos.py | head -5
+```
+
+</details>
+
+Now rewriting the driver around the PDK checks.
+
+*[Wrote run_nmos.py (in the cloud container; 1 lines of output).]*
+
+*[Rebuild all primitives with PDK deck checks (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git rm -r -q --cached macros/nmos_primitives && rm -rf macros/nmos_primitives && export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 1800 python3 scripts/primitives/nmos/run_nmos.py all 2>&1 | tail -8
+```
+
+</details>
+
+*[Verify PDK check logs for all primitives (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/verification && for c in */; do c=${c%/}; printf "%-20s | %s | %s | %s | %s | rules %s\n" $c "$(grep -h 'DRC RESULT' $c/drc/*.log | tail -1 | sed 's/.*DRC RESULT/DRC RESULT/')" "$(grep -h 'Congratulations\|match' $c/lvs/*.log | tail -1 | sed 's/.*INFO : //')" "$(grep -h 'COUNT' $c/magic/*.magic.drc/*.rpt | tail -1)" "$(grep -h 'Final result' -A1 $c/magic/*.magic.lvs/*.lvs.out | tr '\n' ' ' | head -c 60)" "$(grep -c 'Executing rule' $c/drc/*.log)"; done
+```
+
+</details>
+
+*[Run PDK LVS on deliberately broken layouts (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && mkdir -p /var/tmp/claude-0/neg && python3 - <<'EOF'
+import sys; sys.path.insert(0,'scripts/primitives/nmos/ports'); sys.path.insert(0,'scripts/primitives')
+import test_lvs_port as t
+src='macros/nmos_primitives/layout/gds/oa_npair_slot.gds'
+for kind, nm in (("short two Metal2 buses","short"),("cut the gate poly of one finger","gatecut"),("drop one Via1 of a drain strip","novia")):
+    import klayout.db as kdb
+    t.mutate_layout(src, f'/var/tmp/claude-0/neg/oa_npair_slot_{nm}.gds', kind)
+    ly=kdb.Layout(); ly.read(f'/var/tmp/claude-0/neg/oa_npair_slot_{nm}.gds'); ly.top_cells()[0].name=f'oa_npair_slot'
+    ly.write(f'/var/tmp/claude-0/neg/oa_npair_slot_{nm}.gds')
+from gf180prim import checks
+for nm in ("short","gatecut","novia"):
+    r = checks.lvs(f'/var/tmp/claude-0/neg/oa_npair_slot_{nm}.gds','oa_npair_slot','macros/nmos_primitives/netlist/schematic/oa_npair_slot_klayout.cdl', f'/var/tmp/claude-0/neg/{nm}')
+    print(nm, 'PDK KLayout LVS:', 'match' if r['pass'] else 'NO MATCH', '|', r.get('result'))
+EOF
+```
+
+</details>
+
+*[Record negative test and update doc generator (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+cat > macros/nmos_primitives/verification/negative_pdk_lvs.txt <<'EOF'
+Negative test of the PDK KLayout LVS deck (gf180mcu.lvs, combine=true, check_ports=true) on oa_npair_slot,
+2026-12-01. Layouts mutated by scripts/primitives/nmos/ports/test_lvs_port.py (mutate_layout), checked with
+gf180prim.checks.lvs against netlist/schematic/oa_npair_slot_klayout.cdl. Expected: no match.
+short   (Metal2 bridge between the two lowest buses)       : NO MATCH
+gatecut (one finger of row 0 cut off its gate head)        : NO MATCH
+novia   (Via1 of one drain strip removed)                  : NO MATCH
+EOF
+python3 - <<'EOF'
+p='scripts/primitives/nmos/doc_nmos.py'
+s=open(p).read()
+a=s.index('**Checks used here are not the PDK decks.**')
+b=s.index('## How every primitive is built')
+s=s[:a]+'''**Checks: the PDK decks.** For every primitive `run_nmos.py` runs, through `gf180prim.checks.run_all`
+(`docs/migration/g1-klayout-flow/FLOW.md`): the PDK KLayout DRC deck (all rule decks except density and antenna),
+the PDK KLayout LVS deck (`combine=true`, `check_ports=true`), Magic DRC, and Magic extraction with netgen. The
+negative test of the LVS deck on these cells is `macros/nmos_primitives/verification/negative_pdk_lvs.txt`.
+This session's Python ports of DRC and LVS (`scripts/primitives/nmos/ports/`, from before the container was
+repaired) still run with `--ports`.
+
+'''+s[b:]
+s=s.replace('''        for f, what in ((f"verification/drc/{name}.drc_port.txt", "DRC port"),
+                        (f"verification/lvs/{name}.lvs_port.txt", "LVS port")):
+            p = os.path.join(out, f)
+            if os.path.exists(p):
+                first = open(p).readline().strip()
+                parts.append(f"- {what}: `{first}` (`{os.path.join(out, f)}`)")
+        parts.append(f"- Files: `{out}/layout/gds/{name}.gds`, reference netlist `{out}/netlist/schematic/{name}.spice`, "
+                     f"PDK-style netlist `{out}/netlist/schematic/{name}_pdk.spice`, extracted `{out}/netlist/layout/{name}.ext.cir`.\\n")''',
+'''        p = os.path.join(out, "verification", name, "summary.txt")
+        if os.path.exists(p):
+            parts.append("- Checks (`" + p + "`):\\n\\n```\\n" + open(p).read() + "```")
+        parts.append(f"- Files: `{out}/layout/gds/{name}.gds`, netlists `{out}/netlist/schematic/{name}_klayout.cdl` "
+                     f"(KLayout LVS) and `{name}_magic.spice` (netgen), reports `{out}/verification/{name}/`.\\n")''')
+s=s.replace('"## Check summary (`run_nmos.py all`, file `"','"## Check summary (`run_nmos.py all`, file `"')
+s=s.replace("`python3 scripts/primitives/doc_nmos.py` from the outputs of `python3 scripts/primitives/run_nmos.py all`",
+            "`python3 scripts/primitives/nmos/doc_nmos.py` from the outputs of `python3 scripts/primitives/nmos/run_nmos.py all`")
+s=s.replace("## How every primitive is built (`scripts/primitives/mos_array.py`)","## How every primitive is built (`scripts/primitives/nmos/mos_array.py`)")
+open(p,'w').write(s)
+EOF
+grep -n "Provisional sizes" -A8 scripts/primitives/nmos/doc_nmos.py | head -12
+~~~~
+
+</details>
+
+*[Update size table in doc generator and regenerate (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/doc_nmos.py'
+s=open(p).read()
+a=s.index("## Provisional sizes")
+b=s.index('"""\n\n\ndef pins_table')
+s=s[:a]+'''## Sizes and where they come from
+
+| Primitive | Source (branch, file, 2026-12-01) | As drawn |
+| --- | --- | --- |
+| `nmirror_tree_slot`, `nmirror_tree_pad` | `claude/g2-output-pad`, `macros/gf180mcu_IOPadDiff2Single/netlist/source/bias_tree_pd.spice`: NI 6/6, NBP 6/6, NABP 12/6, NBPC 2.4/6 um | legs of 2 x 1.5 / 6 um: NI 2, NBP 2, NABP 4; NBPC 2 fingers of 1.2 um as its own strip at the east end (not in the common centroid; a cascode bias) |
+| `oa_npair_slot` | `claude/g2-slot`, `macros/oa_core_pd/netlist/source/oa_core_pd.spice` and `docs/migration/g2-slot/DEVICES.md` (matching group "OA NMOS pair"): M11 9 x 5/2, M10 18 x 5/2 um | 27 fingers of 5 / 2 um, `ABAABAABA` x 3 in one row |
+| `oa_triode_slot` | the same, MCS and MCL 2/17.5 um, nf 1 | **nf 2**: 2 fingers of 1 / 17.5 um each, `MCS MCL MCL MCS` in one strip (layout decision, to be back-annotated) |
+| `nsink_d2s_pad` | `claude/g2-output-pad` `docs/migration/g2-output-pad/DEVICES.md`, XSX / XSY 36/6 um nf 6 (group G4) | legs of 2 x 4.5 / 6 um, 4 each (**nf 8** instead of 6), two rows |
+| `ncasc_d2s_pad` | the same, XCX / XCY 30/3 um nf 2 (group G5) | 4 fingers of 7.5 / 3 um each (**nf 4** instead of 2), `CX CX CY CY CY CY CX CX` |
+
+Finger counts that differ from the schematics are layout decisions (common rules: "Layout decides"); the total
+W and L are those of the schematics.
+'''+s[b:]
+open(p,'w').write(s)
+EOF
+python3 scripts/primitives/nmos/doc_nmos.py && head -c 600 macros/nmos_primitives/verification/summary.txt
+```
+
+</details>
+
+Now `SUMMARY.md`, updated to the real-deck results.
+
+*[Wrote SUMMARY.md (in the cloud container; 1 lines of output).]*
+
+*[Commit PDK-checked primitives and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+du -sh macros/nmos_primitives && find macros/nmos_primitives -size +500k | head; git add -A scripts/primitives/nmos macros/nmos_primitives docs/migration/l1-nmos-arrays && git status --short | grep -v "^R\|^A\|^M\|^D" | head; git commit -q -m "nmos primitives : checked with the PDK decks (KLayout DRC and LVS, combine=true), Magic DRC and netgen through gf180prim.checks; all six pass. Session files moved to scripts/primitives/nmos/ (mos_array.py, nmos_arrays.py, run_nmos.py, doc_nmos.py, ports/), no change to gf180prim; netlists in both dialects via gf180prim.netlist; negative test of the PDK LVS deck
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do git push -q origin claude/l1-nmos-arrays 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Recheck replica bias NMOS sizes on g2-slot (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-slot && git show FETCH_HEAD:macros/pad_ref_rb/netlist/source/pad_ref_rb.spice | grep -E "nfet|^\.subckt|^\.param" | head -30; git log --oneline -1 FETCH_HEAD
+```
+
+</details>
+
+*[Add five slot primitives and check them (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/nmos_arrays.py'
+s=open(p).read()
+old='''PRIMITIVES = {'''
+new='''# Replica bias of the slot (claude/g2-slot, macros/pad_ref_rb/netlist/source/pad_ref_rb.spice, DEVICES.md v2,
+# 0c6abd5; sizes provisional there: they copy the input pad).
+def nmirror_rb_slot(**k):
+    """Replica tree row on gate `ni` (`bias_tree_rb`, `vcm_rb`, `vref_s2d_rb`; L 6 um): NI (diode `ni`,
+    6 um), NBP (`vbp`, 2.4 um), SH1 + SH2 (both drain `gh`, 2 x 2.4 um), SY (`xp`, 6 um), in legs of
+    2 x 0.6 um (the common unit of 6 and 2.4 um): NI 5, NBP 2, SH 4, SY 5 legs, 1-D common centroid;
+    SF (`vref`, 2 um) as its own strip of 2 x 1.0 um at the east end. Source `vss`."""
+    args = dict(legs=dict(NI=5, NBP=2, SH=4, SY=5), drains=dict(NI="ni", NBP="vbp", SH="gh", SY="xp"),
+                extra=dict(SF=("vref", 2, 1.0)), gate="ni", w=0.6, l=6.0)
+    args.update(k)
+    return nmirror(name="nmirror_rb_slot", rows=1, **args)
+
+
+def nmirror_bd_slot(**k):
+    """OTA mirror of `vcm_rb`: BD (diode `bd`) and BM (`vcm`), 6 / 6 um each, gate `bd`, source `vss`,
+    as legs of 2 x 1.5 um, BD BM BM BD; dummies on `bd` (IHP MDM0 / MDM1)."""
+    args = dict(legs=dict(BD=2, BM=2), drains=dict(BD="bd", BM="vcm"), gate="bd", w=1.5, l=6.0)
+    args.update(k)
+    return nmirror(name="nmirror_bd_slot", rows=1, **args)
+
+
+def nfold_rb_slot(w=10.0, l=2.0, **k):
+    """Fold replicas of the replica bias on gate `vbnc`, drain `vdd`: CY (s `xp`, 10 / 2 um, one fold
+    cascode unit) and F (s `vref`, 40 / 2 um = 4 units), unit finger 10 / 2 um, pattern F F CY F F;
+    BNC (the `vbnc` diode, 1 / 15 um) as its own strip at the east end. Dummies on `vbnc`."""
+    devs = dict(F=dict(s="vref", d="vdd", g="vbnc"), C=dict(s="xp", d="vdd", g="vbnc"),
+                B=dict(s="vss", d="vbnc", g="vbnc", w=1.0, l=15.0))
+    seq = ["F", "F", "C", "F", "F"]
+    row = finger_row(seq, devs, dummy_gate="vbnc")
+    row.append(Segment(["vss", "vbnc"], ["vbnc"], w=1.0, l=15.0))
+    spec = ArraySpec(name="nfold_rb_slot", rows=[row], w=w, l=l, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="finger_row", pattern=["FFCFF + BNC"], legend=dict(F="F", CY="C", BNC="B"),
+                     devices=dict(F=devs["F"], CY=devs["C"], BNC=devs["B"]), dummy_gate="vbnc", end_dummies=1)
+    return spec
+
+
+def oa_nsmall_slot(**k):
+    """The small NMOS of the Oguey-Aebischer core (`oa_core_pd`, claude/g2-slot): MC10 (d `vpc`, g `vbr`,
+    s `d10`, 10 / 1 um), MS2 (d `ks`, g `vbr`, s `vss`, 10 / 1 um), MS3 (d `vpc`, g `ks`, s `vss`,
+    0.5 / 2 um), SKS (d `ks`, g `en_b`, s `vss`, 1 / 0.7 um). Not matched: one strip each, no dummies."""
+    segs = [Segment(["d10", "vpc"], ["vbr"], w=10.0, l=1.0),
+            Segment(["vss", "ks"], ["vbr"], w=10.0, l=1.0),
+            Segment(["vss", "ks"], ["en_b"], w=1.0, l=0.7),
+            Segment(["vss", "vpc"], ["ks"], w=0.5, l=2.0)]
+    spec = ArraySpec(name="oa_nsmall_slot", rows=[segs], w=10.0, l=1.0, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="strips", pattern=["MC10 | MS2 | SKS | MS3"], legend={})
+    return spec
+
+
+def nsw_rb_slot(**k):
+    """NMOS switches of the replica bias (1 / 0.7 um each): TGN (`iref` - `ni`, gate `en`), TDN (`ni` -
+    `vss`, gate `en_b`), SPD of `vcm_rb` (`vcm` - `vss`, `en_b`), SPD of `vref_s2d_rb` (`vref` - `vss`,
+    `en_b`). Strips share a terminal where the nets allow."""
+    segs = [Segment(["iref", "ni", "vss", "vcm"], ["en", "en_b", "en_b"], w=1.0, l=0.7),
+            Segment(["vss", "vref"], ["en_b"], w=1.0, l=0.7)]
+    spec = ArraySpec(name="nsw_rb_slot", rows=[segs], w=1.0, l=0.7, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="strips", pattern=["TGN TDN SPDcm | SPDref"], legend={})
+    return spec
+
+
+PRIMITIVES = {'''
+assert old in s; s=s.replace(old,new,1)
+s=s.replace('''    "ncasc_d2s_pad": ncasc_d2s_pad,
+}''','''    "ncasc_d2s_pad": ncasc_d2s_pad,
+    "nmirror_rb_slot": nmirror_rb_slot,
+    "nmirror_bd_slot": nmirror_bd_slot,
+    "nfold_rb_slot": nfold_rb_slot,
+    "oa_nsmall_slot": oa_nsmall_slot,
+    "nsw_rb_slot": nsw_rb_slot,
+}''')
+open(p,'w').write(s)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 1800 python3 scripts/primitives/nmos/run_nmos.py nmirror_rb_slot nmirror_bd_slot nfold_rb_slot oa_nsmall_slot nsw_rb_slot 2>&1 | tail -7
+```
+
+</details>
+
+*[Rebuild replica tree with 1.2 um fingers and recheck (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/nmos_arrays.py'
+s=open(p).read()
+old='''        left_src = (i + 0.5) <= n / 2
+        a, b = (d["s"], d["d"]) if left_src else (d["d"], d["s"])
+        cur = ([a, b], [d["g"]], w, l)'''
+new='''        left_src = (i + 0.5) <= n / 2
+        a, b = (d["s"], d["d"]) if left_src else (d["d"], d["s"])
+        if i + 1 < n:                     # look ahead: let the next finger share this finger's far side
+            nx = devs[seq[i + 1]]
+            if (nx.get("w"), nx.get("l")) == (w, l):
+                if nx is d:               # a leg: source outside, drain shared in the middle
+                    a, b = d["s"], d["d"]
+                elif b not in (nx["s"], nx["d"]) and a in (nx["s"], nx["d"]):
+                    a, b = b, a
+        cur = ([a, b], [d["g"]], w, l)'''
+assert old in s; s=s.replace(old,new)
+old2='''def nmirror_rb_slot(**k):
+    """Replica tree row on gate `ni` (`bias_tree_rb`, `vcm_rb`, `vref_s2d_rb`; L 6 um): NI (diode `ni`,
+    6 um), NBP (`vbp`, 2.4 um), SH1 + SH2 (both drain `gh`, 2 x 2.4 um), SY (`xp`, 6 um), in legs of
+    2 x 0.6 um (the common unit of 6 and 2.4 um): NI 5, NBP 2, SH 4, SY 5 legs, 1-D common centroid;
+    SF (`vref`, 2 um) as its own strip of 2 x 1.0 um at the east end. Source `vss`."""
+    args = dict(legs=dict(NI=5, NBP=2, SH=4, SY=5), drains=dict(NI="ni", NBP="vbp", SH="gh", SY="xp"),
+                extra=dict(SF=("vref", 2, 1.0)), gate="ni", w=0.6, l=6.0)
+    args.update(k)
+    return nmirror(name="nmirror_rb_slot", rows=1, **args)'''
+new2='''def nmirror_rb_slot(w=1.2, l=6.0, **k):
+    """Replica tree row on gate `ni` (`bias_tree_rb`, `vcm_rb`, `vref_s2d_rb`; L 6 um): NI (diode `ni`,
+    6 um), NBP (`vbp`, 2.4 um), SH1 + SH2 (both drain `gh`, 2 x 2.4 um), SY (`xp`, 6 um), in fingers of
+    1.2 um (the common unit of 6 and 2.4 um): NI 5, NBP 2, SH 4, SY 5 fingers. Legs (two fingers around
+    the drain) where the count allows, 1-D common centroid; the odd fingers of NI and SY sit next to the
+    centre, with a diffusion break each. SF (`vref`, 2 um) as its own strip of 2 x 1.0 um at the east
+    end. Source `vss`; dummies at both ends on `ni`."""
+    devs = dict(I=dict(s="vss", d="ni", g="ni"), P=dict(s="vss", d="vbp", g="ni"),
+                H=dict(s="vss", d="gh", g="ni"), Y=dict(s="vss", d="xp", g="ni"))
+    half = symmetric(dict(I=2, Y=2, H=2, P=1))        # legs
+    mid = len(half) // 2                              # the single P leg
+    seq = []
+    for k_, x in enumerate(half):
+        if k_ == mid:
+            seq += ["I", x, x, "Y"]                   # odd fingers of NI and SY around the centre leg
+        else:
+            seq += [x, x]
+    row = finger_row(seq, devs, dummy_gate="ni")
+    row.append(Segment(["vss", "vref", "vss"], ["ni", "ni"], w=1.0))
+    spec = ArraySpec(name="nmirror_rb_slot", rows=[row], w=w, l=l, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="finger_row", pattern=["".join(seq) + " + SF"],
+                     legend=dict(NI="I", NBP="P", SH="H", SY="Y", SF="SF strip"),
+                     devices=dict(NI=devs["I"], NBP=devs["P"], SH=devs["H"], SY=devs["Y"]),
+                     dummy_gate="ni", end_dummies=1)
+    return spec'''
+assert old2 in s; s=s.replace(old2,new2)
+open(p,'w').write(s)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 1800 python3 scripts/primitives/nmos/run_nmos.py nmirror_rb_slot ncasc_d2s_pad oa_npair_slot nfold_rb_slot 2>&1 | tail -5; python3 -c "
+import json; d=json.load(open('macros/nmos_primitives/layout/nmirror_rb_slot.json')); print(d['meta']['pattern'], d['centroids'])"
+```
+
+</details>
+
+*[Rebuild all eleven primitives and docs (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/doc_nmos.py'
+s=open(p).read()
+old='''Finger counts that differ from the schematics are layout decisions'''
+new='''| `nmirror_rb_slot` | `claude/g2-slot` 0c6abd5, `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice` (provisional there): NI 6/6, NBP 2.4/6, SH1 + SH2 2 x 2.4/6, SY 6/6, SF 2/6 | fingers of 1.2 / 6 um: NI 5, NBP 2, SH 4, SY 5; SF 2 x 1.0 um own strip |
+| `nmirror_bd_slot` | the same, BD / BM 6/6 (`vcm_rb` OTA mirror) | legs of 2 x 1.5 / 6 um, 2 each |
+| `nfold_rb_slot` | the same, CY 10/2, F 40/2 nf 4, BNC 1/15 | fingers of 10 / 2 um: F 4, CY 1; BNC own strip |
+| `oa_nsmall_slot` | `macros/oa_core_pd/netlist/source/oa_core_pd.spice`: MC10 10/1, MS2 10/1, MS3 0.5/2, SKS 1/0.7 | one strip each, as in the schematic |
+| `nsw_rb_slot` | `pad_ref_rb.spice`: TGN, TDN, SPD (vcm), SPD (vref), 1/0.7 each | two strips |
+
+Finger counts that differ from the schematics are layout decisions'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 2400 python3 scripts/primitives/nmos/run_nmos.py all 2>&1 | tail -12 && python3 scripts/primitives/nmos/doc_nmos.py
+```
+
+</details>
+
+Now updating `SUMMARY.md`'s table for all eleven primitives, then commit and push.
+
+*[Update summary table, commit and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l1-nmos-arrays/SUMMARY.md'
+s=open(p).read()
+a=s.index("| Primitive | W x H (um) |")
+b=s.index("All of these are verified")
+rows=["| Primitive | W x H (um) | PDK KLayout DRC | PDK KLayout LVS | Magic DRC | Magic + netgen | Doc + picture |",
+      "| --- | --- | --- | --- | --- | --- | --- |"]
+for ln in open('macros/nmos_primitives/verification/summary.txt').read().splitlines()[1:]:
+    f=ln.split()
+    rows.append(f"| `{f[0]}` | {f[1]} x {f[3]} | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |"
+                if f[5:9]==['PASS']*4 else f"| `{f[0]}` | {f[1]} x {f[3]} | {f[5]} | {f[6]} | {f[7]} | {f[8]} | yes |")
+s=s[:a]+"\n".join(rows)+"\n\n"+s[b:]
+s=s.replace("""- **Not yet drawn:**
+  - the OA core's small NMOS: MC10, MS2, MS3, SKS;
+  - the replica tree row (NI, NBP, SH1, SH2, SY, SF; provisional in `g2-slot`);
+  - the fold replicas CY and F;
+  - the input pad's devices (from `claude/g2-input-pad`);
+  - the NMOS switches (TGN, TDN, SPD);
+  - the tree diodes BN, BNC and the DC stack.""","""- **Not yet drawn:**
+  - the input pad's devices (from `claude/g2-input-pad`);
+  - the output pad's tree diodes BN, BNC and the DC stack, and its switches (SB, SABN, TGN, TDN);
+  - the bandgap's NMOS pair (`g2-slot` `DEVICES.md` v2).
+- **Replica row offsets.** In `nmirror_rb_slot`, NI and SY have odd finger counts. Each therefore has one
+  finger next to the centre and sits about 2 um off the common centroid (`PRIMITIVES.md`, centroids).
+  SF has its own strip of 2 x 1.0 um.""")
+s=s.replace("- **Slot height.** All slot primitives are 7.5 to 12.4 um high, well inside the 33 um target. Their lengths:\n  `oa_npair_slot` 93 um, `oa_triode_slot` 114 um, `nmirror_tree_slot` 138 um.",
+            "- **Slot height.** All slot primitives are 7.5 to 19.3 um high, inside the 33 um target. The two longest are\n  `nmirror_rb_slot` (139 um) and `nmirror_tree_slot` (138 um).")
+open(p,'w').write(s)
+EOF
+grep -c "match uniquely" docs/migration/l1-nmos-arrays/SUMMARY.md; git add -A scripts/primitives/nmos macros/nmos_primitives docs/migration/l1-nmos-arrays && git commit -q -m "nmos primitives : five more slot primitives from g2-slot DEVICES.md v2 (replica tree row, BD/BM mirror, fold replicas CY/F + BNC, OA core small NMOS, replica switches); finger_row looks ahead to keep legs; all eleven pass PDK KLayout DRC/LVS, Magic DRC, netgen
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do git push -q origin claude/l1-nmos-arrays 2>&1 | tail -2 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+Pushed (cef528b). Before the usage limit can cut in, I'm updating the RUNLOG and exporting the chat log to `sudel_buecher`.
+
+*[Check chat log exporter usage (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1 | tail -1; sed -n 1,40p sudelbuecher/chatlog/export_chatlog.py | grep -v "^#" | head -30; ls ~/.claude/projects/*/ 2>/dev/null | head; tail -5 sudelbuecher/chatlog/README.md
+```
+
+</details>
+
+*[Export this session's chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher && J=$(ls ~/.claude/projects/*/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl | head -1) && python3 chatlog/export_chatlog.py "$J" chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL claude-opus-5-5 2>&1 | tail -2; wc -c chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md; grep -c "l1-nmos-arrays" chatlog/README.md
+```
+
+</details>

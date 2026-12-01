@@ -1,0 +1,2 @@
+rb vcm: mean 1.3134 V sigma 9.82 mV min 1.2937 max 1.3330 (n=60)
+rb vref: mean 0.6027 V sigma 30.11 mV min 0.5271 max 0.6612 (n=60)
