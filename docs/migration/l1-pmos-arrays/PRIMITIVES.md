@@ -116,8 +116,9 @@ the innermost pair (u0, u1), 20.82 um for (u2, u3), 34.70 um for (u4, u5); the p
 over a pair is 0 to first order. The DDA balances on the sum of all signal units' offsets (2u = 2(vin - vref) +
 sum of eps over A1, A2, F1, F2; M1 + M2 set the common mode), so with A1/A2 and F1/F2 assigned as pairs the
 output offset from a linear gradient is 0, as in section 1; what remains is the second order (a quadratic gradient
-over the pair distance) and the per-unit gain difference g * dx_u / Vov (a few 0.1 % for mV-level gradients over
-these distances). In section 1 the per-unit term was 0 in x and cancelled pairwise in y; here it cancels pairwise
+over the pair distance) and a tail-current difference between a and b of one unit (its two tails are also dx_u
+apart), which skews that unit's transfer slightly. Neither is quantified here (inferred, not simulated); a
+gradient or mismatch Monte Carlo by `g2-input-pad` with these dx_u would settle it. In section 1 the per-unit term was 0 in x and cancelled pairwise in y; here it cancels pairwise
 in x and is 0 in y.
 
 **Resistors:** one-sided blocks of `l1-passives` (branch `claude/l1-passives` a2d5dd9) fit above and below:
