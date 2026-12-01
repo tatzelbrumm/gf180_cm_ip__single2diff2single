@@ -108,3 +108,12 @@
 - Magic extraction of the segment `vss3v3_5`..`s15_an[1]` (19 cells, 5 min): one net per DVDD, DVSS, VDD, VSS.
 - Bundles and patch series in `fork_patches/` (heads `d3e4196`, `c063b87`); the earlier unpushed two-count series on
   the bare bases removed. Report pushed (`feaee05` and the follow-up).
+
+## 2026-12-02 (about 00:45 UTC): instancing fix on the pushed v2 branches
+
+- The coordinator had pushed the v2 series as `wide-custom-pads-v2` @ `2b601e1`, `wide-custom-pads-cm-v2` @ `26311f4`,
+  `wide-custom-pads-asym-v1` @ `56c89a4`, and asked for one commit on each v2 head with the instancing `make_wide_pad.py`.
+- Built on the local branches with identical trees (`fcb3d2b`, `eafe8aa`): `2efedce` and `cb5dcad` (cm: slot 16 `_w4_4`
+  cells rebuilt, rails copy beside them removed). XOR on the gutted pads: 0 on mask layers, ESD_MK kept, only 36/10 pin
+  boxes. cm: config reproduces committed generated files, padframe / wrappers / checks pass. Patches in
+  `fork_patches/fix_on_*`; report section 6.5a; pushed `fe9ddc6`.
