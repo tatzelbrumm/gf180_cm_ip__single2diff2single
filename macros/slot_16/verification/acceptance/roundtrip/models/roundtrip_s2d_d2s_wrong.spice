@@ -1,0 +1,13 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+*
+* roundtrip_s2d_d2s: input pad into output pad (g1-test-decks), input pad WRONG (gain 1.96, 2 % low), output pad ideal: the deck must fail.
+* The loop as in the slot's default mode: outp -> vinp, outn -> vinn; the output pad's vref is the input pad's vcm
+* (one net, g2-slot INTERFACE.md); each pad has its own iref leg.
+* Pins: DVDD DVSS VDD VSS pad_in pad_out vcm vref iref_in iref_out en_3v3 en_3v3_b
+.subckt roundtrip_s2d_d2s DVDD DVSS VDD VSS pad_in pad_out vcm vref iref_in iref_out en_3v3 en_3v3_b
+XS2D DVDD DVSS VDD VSS pad_in outp outn vcm vref iref_in en_3v3 en_3v3_b gf180mcu_IOPadSingle2Diff
+XD2S DVDD DVSS VDD VSS pad_out outp outn vcm iref_out en_3v3 en_3v3_b gf180mcu_IOPadDiff2Single
+.ends roundtrip_s2d_d2s
+*@include macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/models/gf180mcu_IOPadSingle2Diff_wrong.spice
+*@include macros/gf180mcu_IOPadDiff2Single/verification/acceptance/models/gf180mcu_IOPadDiff2Single_ideal.spice

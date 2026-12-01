@@ -1,0 +1,73 @@
+{
+ "cell": "rser_pair",
+ "gds": "macros/passives/layout/gds/rser_pair.gds",
+ "device": "ppolyf_u_1k_6p0",
+ "W_um": 2.0,
+ "L_um": 4.0,
+ "R_ohm": 2116.7,
+ "resistors": [
+  [
+   "pa",
+   "pad_a"
+  ],
+  [
+   "pb",
+   "pad_b"
+  ]
+ ],
+ "outline_um": [
+  0.0,
+  0.0,
+  13.8,
+  9.4
+ ],
+ "size_um": [
+  13.8,
+  9.4
+ ],
+ "area_um2": 129.7,
+ "pins": {
+  "pa": [
+   "Metal2",
+   5.7,
+   0.2
+  ],
+  "pb": [
+   "Metal2",
+   8.1,
+   0.2
+  ],
+  "pad_a": [
+   "Metal2",
+   5.7,
+   9.2
+  ],
+  "pad_b": [
+   "Metal2",
+   8.1,
+   9.2
+  ],
+  "vss": [
+   "Metal1",
+   0.8,
+   4.7
+  ]
+ },
+ "stripe_x_um": [
+  2.3,
+  4.7,
+  7.1,
+  9.5
+ ],
+ "body_y_um": [
+  2.7,
+  6.7
+ ],
+ "ports": [
+  "pa",
+  "pad_a",
+  "pb",
+  "pad_b",
+  "vss"
+ ]
+}

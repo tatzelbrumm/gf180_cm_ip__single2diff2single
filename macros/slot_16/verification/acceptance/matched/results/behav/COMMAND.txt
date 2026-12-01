@@ -1,0 +1,2 @@
+python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/matched/matched_slot.yaml --model behav
+started 2026-12-01T17:11:37+00:00, CACE exit code 0

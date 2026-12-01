@@ -1,0 +1,32 @@
+** INCLUDE head_d2s.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
+.option warn=1
+.control
+* output-stage probes: CACE{probe_ip} and CACE{probe_in} (deck conditions; the design names its own devices)
+save v(pad) v(vref) v(dp) i(VDVDD) i(VVDD) CACE{probe_ip} CACE{probe_in}
+dc Vd -CACE{vdmax=1} CACE{vdmax=1} 0.01
+let vo = v(pad) - v(vref)
+meas dc vo0 find vo at=0
+meas dc vop find vo at=CACE{vdlin=0.2}
+meas dc vom find vo at=-CACE{vdlin=0.2}
+let Gain = (vop - vom) / (2*CACE{vdlin=0.2})
+let Vos_out = vo0
+let dev = abs(vo - vo0 - Gain*v(dp))
+meas dc INL max dev
+let iio = -i(VDVDD)
+meas dc Iio find iio at=0
+let icore = -i(VVDD)
+meas dc Icore find icore at=0
+let ip = abs(CACE{probe_ip})
+let inn = abs(CACE{probe_in})
+meas dc IqP find ip at=0
+meas dc IqN find inn at=0
+let imn = 0.5*(ip + inn - abs(ip - inn))
+meas dc ImA find imn at=-CACE{vdmax=1}
+meas dc ImB find imn at=CACE{vdmax=1}
+let Imin = 0.5*(ImA + ImB - abs(ImA - ImB))
+echo $&Gain $&Vos_out $&INL $&Iio $&Icore $&IqP $&IqN $&Imin > CACE{filename}_CACE{N}.data
+.endc

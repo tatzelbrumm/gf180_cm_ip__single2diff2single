@@ -1,0 +1,42 @@
+** INCLUDE head_rt.inc
+** BLOCK NGSPICE
+* ---- tracking comparison: round-trip gain, bandwidth, usable swing (pad_in range where the round trip stays
+*      within 2 mV of its small-signal line), ring current, reference current
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15
+.option warn=1
+.control
+save v(pad_in) v(pad_out) v(src) i(VDVDD) @b.xiri.bout[i]
+op
+let Iref = @b.xiri.bout[i]
+let Iring = -i(VDVDD)
+set s_iref = $&Iref
+set s_iring = $&Iring
+dc Vpin 0 CACE{vdd} 0.005
+meas dc vp find v(pad_out) when v(src)=CACE[CACE{v_ref=0.5} + 0.1]
+meas dc vm find v(pad_out) when v(src)=CACE[CACE{v_ref=0.5} - 0.1]
+meas dc v0 find v(pad_out) when v(src)=CACE{v_ref=0.5}
+let Gain_rt = (vp - vm)/0.2
+let dev = abs(v(pad_out) - v0 - Gain_rt*(v(src) - CACE{v_ref=0.5}))
+let dsrc = v(src) - CACE{v_ref=0.5}
+let ulo = -CACE{v_ref=0.5}
+let uhi = CACE[CACE{vdd} - CACE{v_ref=0.5}]
+meas dc ulo find dsrc when dev=2m fall=last
+meas dc uhi find dsrc when dev=2m rise=1
+let Swing = uhi - ulo
+set s_g = $&Gain_rt
+set s_sw = $&Swing
+alter @Vpin[acmag] = 1
+ac dec 50 10 1G
+let A = mag(v(pad_out))
+meas ac a1k find A at=1k
+let adn = 20*log10(A/a1k)
+let f3dB = 1e12
+meas ac f3dB when adn=-3 fall=1
+let Gain_rt = $s_g
+let Swing = $s_sw
+let Iring = $s_iring
+let Iref = $s_iref
+echo $&Gain_rt $&f3dB $&Swing $&Iring $&Iref > CACE{filename}_CACE{N}.data
+.endc

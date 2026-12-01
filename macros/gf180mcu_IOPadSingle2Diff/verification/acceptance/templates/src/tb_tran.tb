@@ -1,0 +1,28 @@
+** INCLUDE head_s2d.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
+.option warn=1
+.control
+save v(outp) v(outn) v(vcm)
+tran 1n 5u
+let vd = v(outp) - v(outn)
+let vc = (v(outp) + v(outn))/2 - v(vcm)
+meas tran vlo find vd at=0.99u
+meas tran vhi find vd at=4.9u
+let v10 = vlo + 0.1*(vhi - vlo)
+let v90 = vlo + 0.9*(vhi - vlo)
+meas tran t10 when vd=v10 rise=1
+meas tran t90 when vd=v90 rise=1
+let t_rise = t90 - t10
+let band = 0.01*abs(vhi - vlo)
+let dev = abs(vd - vhi)
+meas tran tlast when dev=band cross=last
+let t_settle = tlast - 1.0005u
+meas tran vdmax max vd from=1u to=4.9u
+let Overshoot = (vdmax - vhi)/(vhi - vlo)
+let avc = abs(vc)
+meas tran Vcm_dev max avc from=1u to=4.9u
+echo $&t_rise $&t_settle $&Overshoot $&Vcm_dev > CACE{filename}_CACE{N}.data
+.endc
