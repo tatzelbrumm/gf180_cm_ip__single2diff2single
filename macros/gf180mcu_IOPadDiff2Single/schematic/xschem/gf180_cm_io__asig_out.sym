@@ -1,9 +1,9 @@
 v {xschem version=3.4.5 file_version=1.2}
 G {}
-K {type=primitive
-format="@name @pinlist gf180_cm_io__asig_out"
+K {type=subcircuit
+format="@name @pinlist @symname"
 template="name=Xpad"
-spice_sym_def="* subckt from macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice (include it)"
+spice_sym_def="tcleval(.include [file normalize [file dirname [abs_sym_path gf180_cm_io__asig_out.sym]]/../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice])"
 }
 V {}
 S {}

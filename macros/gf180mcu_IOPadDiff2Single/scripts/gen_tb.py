@@ -14,7 +14,6 @@ MODELS = """
 .lib $::180MCU_MODELS/sm141064.ngspice res_typical
 .lib $::180MCU_MODELS/sm141064.ngspice moscap_typical
 .lib $::180MCU_MODELS/sm141064.ngspice diode_typical
-.include [file normalize [file dirname [info script]]/../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice]
 """
 STIM = """.option gmin=1e-12 abstol=1e-13 reltol=1e-4
 .temp 27

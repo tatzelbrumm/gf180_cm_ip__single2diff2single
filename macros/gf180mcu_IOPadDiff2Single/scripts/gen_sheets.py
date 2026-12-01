@@ -236,8 +236,9 @@ def pad_symbol():
     pos = write_sym('gf180_cm_io__asig_out', ports, dirs)
     f = os.path.join(SCH, 'gf180_cm_io__asig_out.sym')
     s = open(f).read().replace('K {type=subcircuit\nformat="@name @pinlist @symname"\ntemplate="name=x1"\n}',
-        'K {type=primitive\nformat="@name @pinlist gf180_cm_io__asig_out"\ntemplate="name=Xpad"\n'
-        'spice_sym_def="* subckt from macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice (include it)"\n}')
+        'K {type=subcircuit\nformat="@name @pinlist @symname"\ntemplate="name=Xpad"\n'
+        'spice_sym_def="tcleval(.include [file normalize [file dirname [abs_sym_path gf180_cm_io__asig_out.sym]]'
+        '/../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice])"\n}')
     open(f, 'w').write(s)
     return pos
 

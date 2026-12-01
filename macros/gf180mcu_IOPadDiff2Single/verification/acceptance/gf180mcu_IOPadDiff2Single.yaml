@@ -215,11 +215,11 @@ default_conditions:
   probe_ip:
     description: 'ngspice vector: drain current of the PMOS output device'
     display: probe P
-    typical: '@b.xdut.bsrc[i]'
+    typical: '@m.xdut.xpad.xmp0.m0[id]'
   probe_in:
     description: 'ngspice vector: drain current of the NMOS output device'
     display: probe N
-    typical: '@b.xdut.bsnk[i]'
+    typical: '@m.xdut.xpad.xmn0.m0[id]'
 
 parameters:
 

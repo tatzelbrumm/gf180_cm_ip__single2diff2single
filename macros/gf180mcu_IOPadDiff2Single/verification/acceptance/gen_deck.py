@@ -101,8 +101,8 @@ def deck():
             "ven0": cond("en_3v3 before 1 us", "en0", 3.3, "V"),
             "venb": cond("en_3v3_b level", "enb", 0, "V"),
             "venb0": cond("en_3v3_b before 1 us", "enb0", 0, "V"),
-            "probe_ip": cond("ngspice vector: drain current of the PMOS output device", "probe P", "@b.xdut.bsrc[i]"),
-            "probe_in": cond("ngspice vector: drain current of the NMOS output device", "probe N", "@b.xdut.bsnk[i]"),
+            "probe_ip": cond("ngspice vector: drain current of the PMOS output device", "probe P", "@m.xdut.xpad.xmp0.m0[id]"),
+            "probe_in": cond("ngspice vector: drain current of the NMOS output device", "probe N", "@m.xdut.xpad.xmn0.m0[id]"),
         },
         "parameters": {},
     }
