@@ -1,0 +1,166 @@
+# Migrating the single2diff2single design from IHP sg13cmos5l to gf180mcuD: assessment and plan
+
+Written 2026-12-01 on the branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, at the
+owner's request: assessment and plan first, the design task only after his go. **Nothing in this file has been
+started.**
+
+Question asked: can the design in `tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single` (pads) and
+`tatzelbrumm/sg13cmos5l_cm_slot7` (slot circuits) be migrated to gf180mcuD, from the concept schematic, improved
+for what the GF180 process offers, inside the constraint of the pad layout, mostly autonomously by a group of
+Claude cloud agents, using `tatzelbrumm/claude-cloud-config` for their environment?
+
+Evidence marks:
+
+- **[R5]**, **[R6]**, **[R7]**: reported by one of three read-only survey agents of 2026-12-01, with file and line in
+  its report; not rechecked by me. R5 = state of the GF180 port and of the cloud configuration, R6 = the slot 7
+  repository, R7 = the IHP design repository. The reports are filed verbatim on the branch `sudel_buecher` of this
+  repository under `sudelbuecher/logs/pad_esd_exploration/2026-11-26_fable_subagent_report_{5,6,7}_*.md`.
+- **[V]** verified by me in this session (file or command named), **[I]** my inference, **[U]** unverified.
+
+## 1. Answer in short
+
+**Yes, with three review points for the owner and four things no agent can do.**
+
+- The concept carries over. Nothing in it needs a device that gf180mcuD lacks: the IHP design uses only 3.3 V
+  transistors, high-ohmic poly resistors, MOS capacitors, antenna diodes, a vertical PNP for the bandgap, and the
+  standard pad's clamp transistors as the output stage **[R6][R7]**. The 1.2 V domain appears only as logic levels
+  of the harness **[R7]**; in the GF180 harness the digital levels are 3.3 V (`CLAUDE.md` section 4), so the level
+  shifters get simpler.
+- About a third of the schematic work exists as a proof of concept from October 2026 (section 3). The input pad's
+  amplifier, the replica bias, the slot control, the top level and every layout are missing **[R5]**.
+- The pad layout constraint is now known and workable: the gutted placeholder pads leave about 70 x 138 um below
+  Metal3 per pad, with the output transistors and the resistor-and-diode block kept (`docs/PAD_STRUCTURES.md`
+  section 16) **[V]**. The IHP pad circuits occupy about 6800 um2 (input) and 4900 um2 (output) **[R7]**; the freed
+  GF180 area is about 7500 um2 **[V]**. That is close, not comfortable: the area budget is an early work package.
+- The method that produced the IHP tapeout was already a sequence of cloud sessions with briefs, run logs and
+  notes branches (stages C0 to C6) **[R6][R7]**. The plan below reuses it.
+
+**Review points for the owner:** the decisions of section 6 before anything starts; a design review after the
+schematic-level integration (stage G3); a release decision before anything goes to the harness (stage G5).
+
+**What agents cannot do:** (1) confirm process options with the harness owner; (2) verify ESD robustness (the PDK
+has no ESD models, `docs/PAD_STRUCTURES.md` section 7); (3) push to `tatzelbrumm/gf180mcu_ocd_chipalooza` unless
+the owner grants it; (4) know the tapeout date, which is in no file I have read **[U]**.
+
+## 2. What the IHP design is (the starting point)
+
+| Part | What it does | Key recorded numbers |
+| --- | --- | --- |
+| Input pad `sg13cmos5l_IOPadSingle2Diff` | `outp - outn = 2 (pad - vref)`, output common mode `vcm`. Matched-pair differential-difference amplifier from six identical unit cells (PMOS pair with a 150 kOhm resistor between the sources); the gain is set by how the units are connected, not by a resistor ratio. Folded cascode, MOS load capacitors, common-mode feedback **[R7]** | gain 1.998 to 1.999; INL 1.06 mV; bandwidth 1.35 MHz (1.24 MHz extracted); 117 uA; input window 0.087 to 1.059 V at `vref` 0.5 V **[R7]** |
+| Output pad `sg13cmos5l_IOPadDiff2Single` | `pad - vref = (vinp - vinn) / 2`. Same unit cells, folded cascode, class-AB control. **The output transistors are the pad's own clamp frames** (PMOS 546/0.6 um, NMOS 299/1 um); replica fingers in the frames set the quiescent current. Miller capacitors are PMOS in accumulation **[R7]** | gain 0.498 to 0.500; INL 7.4 mV at 3.3 V; bandwidth 1.78 MHz; 314 uA; short circuit about 50 mA; load 10 to 300 pF **[R7]** |
+| Slot circuits (`slot_7`) | Banba bandgap (about 5 uA), switchable current distribution, replica bias that makes `vcm` (about 1.26 V) and the input pad's `vref` (about 0.49 V) from replicas of pad devices, enable and mode control, fail-safe level shifters **[R6]** | slot 48 to 50 uA; bandgap 3.83 to 6.37 uA over the resistor corner **[R6]** |
+| Between slot and pads | Only currents and gate voltages cross: `iref` (5 uA into a diode in the pad), `vcm`, `vref`, `en_3v3`, `en_3v3_b`, and the differential signals **[R6]** | |
+
+Weaknesses the IHP documents state themselves, to be fixed or consciously kept:
+
+- Output pad: linear range at 3.0 V supply is +-0.6 V instead of +-1 V; phase margin 24 to 33 degrees at 1 nF;
+  no post-layout verification before tapeout **[R7]**.
+- Input pad: no secondary protection; at 2 kV HBM the input gates see 8.8 V **[R6][R7]**.
+- Bandgap follows the resistor corner (-21 / +28 %), no trim **[R6]**.
+- "The taped-out design does not quite meet" its specification in two points (output pad Monte Carlo gain 0.48877
+  against 0.49; input range ends at 0.980 V against 1.0 V) **[R6]**.
+
+## 3. What exists for gf180mcuD today
+
+On `main` of `tatzelbrumm/gf180_cm_ip__single2diff2single` (schematic level only, no layout anywhere) **[R5]**:
+
+| Block | State | Recorded result |
+| --- | --- | --- |
+| Class-AB driver (`macros/ClassABDriver`) | ported, proof of concept | gain 0.4994 to 0.5001, quiescent 205 to 223 uA, phase margin 68 to 76 degrees. Fails: INL 3.5 mV against 2 mV at slow / 3.0 V / -40 C; phase margin 24.9 degrees at 1 nF |
+| Bias trees (`macros/ClassABBias`) | ported | within -1.7 to +3.4 % over corners |
+| Bandgap (`macros/ClassABBias/ClassABBiasBG`) | redesigned for GF180 | 5.077 uA, corners +-1.7 %, but -19 / +36 % over the resistor spread, no trim |
+| Oguey-Aebischer reference (`macros/OgueyAebischerBias`) | ported, fails | supply rejection 31 to 35 dB against 50 dB; deferred |
+| Enable cells (`macros/PadEnable`) | ported | enable glitch 170 to 490 mV |
+| Output pad (`macros/gf180mcu_IOPadDiff2Single`) | block-level sheet | 13 checks pass with ideal surroundings |
+| Input pad (`macros/gf180mcu_IOPadSingle2Diff`) | protection front end only; **the amplifier is not designed**; not 5 V tolerant | |
+| Replica bias, current distribution, slot control, top level | **missing** | |
+
+All of it assumes 3.3 V devices on a 3.3 V supply; "3.3 V assumed; 5 V optional | open" **[R5]**.
+
+On `pad_esd_exploration` and `custom_pads_exploration` of the same repository, and on `custom_padframe` of
+`tatzelbrumm/gf180mcu_ocd_chipalooza`:
+
+- the pad frame accepts custom pads of the standard form factor (75 x 350 um); the placeholders passed test build
+  number 3 of the harness **[V]** (`results/RUN3_RESULTS.md` on branch `chipalooza_artifacts_run3`, read in part);
+- the placeholders gutted to their ESD devices, with 16 gate stubs and the protected node open, and the output
+  transistor blocks as KLayout PCells (`scripts/pad_gut/`, `scripts/pcells/`) **[V]**;
+- the pin lists of the two custom pads, taken from the IHP pads: input `outp outn vcm vref iref en_3v3 en_3v3_b`,
+  output `vinp vinn vref iref en_3v3 en_3v3_b` **[R5]**.
+
+## 4. What changes with gf180mcuD, and what can be improved
+
+| Topic | IHP sg13cmos5l | gf180mcuD in this harness | Consequence |
+| --- | --- | --- | --- |
+| Supply of the pad circuits | 3.3 V pad ring, 3.3 V devices **[R7]** | The pad's protection and output transistors are 6 V devices between the pad and the **5 V** ring; a 3.3 V ring also runs through the pad; slot supplies (3.3 V and 5 V) are switched, the rings are not (`docs/PAD_STRUCTURES.md` section 6) **[V]** | **Decision D1.** Running the pad circuits on the 5 V ring with 6 V devices keeps the IHP idea (clamp transistors = output stage), makes the pad 5 V capable, and gives the headroom the IHP output pad lacks. Running them at 3.3 V keeps the October work but needs a new 3.3 V output PMOS and leaves 3.3 V gates on a pad that outside sources can pull to 5 V |
+| Capacitors | no MIM; MOS capacitors, +-3 % over the swing for the Miller pair **[R7]** | MIM 1, 1.5 and 2 fF/um2 in the models **[V]** (`sm141064.ngspice`), "2 fF/um2 type B" on this shuttle **[U]** | Linear capacitors for everything in the slot. **Inside the pad MIM is not available [I]:** type B sits between the upper metals, and Metal3 to Metal5 over the whole pad are the supply rails. The pad's Miller and load capacitors stay MOS capacitors unless stage G1 finds otherwise |
+| Resistors | `rhigh`, about 1.4 kOhm/sq; the bandgap relied on its temperature coefficient **[R6]** | `ppolyf_u_1k`, also 2k and 3k variants in the models **[V]** | Unit cell and bandgap re-derived, not transliterated; the bandgap is already redone **[R5]** |
+| Wells | no isolation used | deep n-well available **[V]** (layer and rule decks; on this shuttle per `docs/GF180_PROCESS_OPTIONS.md` **[U]**) | Isolated NMOS for the slot's reference and bias, against substrate noise from the digital pads. Not in the pad: the pad library uses none, and it sits next to the ESD devices |
+| Digital levels | 1.2 V, fail-safe shifters to 3.3 V **[R6]** | 3.3 V | With D1 = 5 V: one fail-safe 3.3 V to 5 V enable shifter replaces seven shifters. With D1 = 3.3 V: none |
+| Trimming | none | 24 digital inputs per slot (`CLAUDE.md` section 5) | A few trim bits for the bandgap current remove the -19 / +36 % spread (decision D6) |
+| Input protection | primary only **[R7]** | the kept resistor-and-diode block gives about 110 Ohm and diodes to both rails behind the pad **[V]** | The input amplifier connects to the protected node; 6 V gates add margin |
+| Output transistors | plain clamp fingers, replica fingers inside the frame **[R7]** | silicide-blocked fingers (ballast about 6 Ohm per finger side), all drains on the pad, gates in 8 + 8 groups **[V]**; models `nfet_06v0_dss`, `pfet_06v0_dss` exist **[V]** | The class-AB replicas cannot be fingers of the block as it is. Either separate replica devices next to it, or a variant of the PCell with a replica finger. How well the `_dss` models describe analog operation is unknown **[U]** |
+| Slot area | 537 x 273 um **[R6]** | 1274 x 413 um (`CLAUDE.md` section 5) | No area pressure in the slot |
+| Layout checks | KLayout DRC and LVS, Magic LVS **[R6]** | KLayout DRC works; the KLayout LVS deck fails on the pad library's devices; Magic and netgen are what the harness uses (`docs/PAD_STRUCTURES.md` section 14) **[V]** | LVS of the pads by Magic and netgen; KLayout LVS for slot blocks without silicide-blocked devices |
+| Simulation models | | mismatch model ignores the multiplier `m`, bins end at W 100 um **[R5]**; no ESD models **[V]** | Conventions for all agents; ESD stays a rule-based argument |
+
+## 5. Plan
+
+### 5.1 How the agents work
+
+- **One coordinating session, many working sessions.** Each working session is a separate cloud session started
+  from a brief file `docs/launch/G<stage>_<topic>_TASK.md` in this repository, on its own branch
+  `claude/g<stage>-<topic>`. I recommend a fresh coordinating session started from this document, because the
+  session that wrote it is long (decision D8).
+- **A brief names:** the goal, the inputs (files and commits), what is out of scope, the deliverables, and the
+  acceptance checks as commands with expected results. A working session ends with a run log, a summary with a
+  pass / fail table, and its chat log, in its own folder on `sudel_buecher`.
+- **Acceptance is by rerunning, not by reading.** The coordinating session reruns each acceptance check on the
+  delivered branch before merging it into the integration branch `migration`. Exit codes and summaries are not
+  evidence (rule recorded in `tatzelbrumm/claude-cloud-config`, branch `sudel_buecher` **[R5]**).
+- **Rules carried over:** this repository's `CLAUDE.md`, the marks verified / inferred / unverified, messages that
+  stand on their own (`docs/PROPOSALS_FOR_CLAUDE_CLOUD_CONFIG.md`, P9), no push to `main`, no push outside the named
+  branch and the session's notes folder, simulation limits never loosened to make a check pass.
+- **Environment:** the `gf180mcuD` environment of `tatzelbrumm/claude-cloud-config` (xschem, ngspice, CACE, Magic,
+  netgen, KLayout, open_pdks `e7a6777`) **[R5]**, with proposal P8's three fixes if KLayout LVS or PCells are used.
+
+### 5.2 Stages
+
+| Stage | Sessions | Work | Ends with |
+| --- | --- | --- | --- |
+| **G0 Decisions** | owner, coordinator | Decisions of section 6; specification table frozen as a CACE-readable file | `docs/SPEC.md`, briefs for G1 |
+| **G1 Foundations** (parallel) | 3 | **G1a devices:** characterise what the designers need (gm/Id tables of the chosen device family, capacitance against voltage of the MOS capacitor variants against MIM, resistor matching and temperature behaviour, how the `_dss` models behave in saturation, mismatch conventions). **G1b pads as devices:** symbols and netlists of the gutted pads with their gate groups, replica option for the output block, Magic views, Magic LVS of the gutted pads, area and layer budget of the freed zone, check of the MIM-in-pad question. **G1c test decks:** the CACE suites of both IHP pads and of the slot ported to GF180 conventions with ideal surroundings, limits from G0 | three reports; decks that fail on an empty design and pass on an ideal model |
+| **G2 Concept schematics** (parallel) | 3 | **G2a input pad:** the matched-pair amplifier re-derived for the chosen supply and devices, connected to the protected node. **G2b output pad:** the October driver reworked for the decided supply with the pad's own transistors as output stage and the replica arrangement from G1b; the known failures (INL headroom, 1 nF phase margin) addressed or documented. **G2c slot:** bandgap with trim, current distribution, replica bias for `vcm` and `vref`, enable and mode control, enable shifter if needed | each block passes its G1c deck over corners; mismatch run reported |
+| **G3 Integration** | 1 | Top-level schematic of slot and pads, slot-level checks (round trip input pad to output pad, modes, power-down, start-up), table "achieved against limits" | **owner's design review** |
+| **G4 Layout** | about 6 | One session per block (input pad, output pad, bandgap, replica bias, control, slot assembly), as in the IHP stages C2 to C4. Each: DRC, LVS, extraction, the block's deck rerun on the extracted netlist | every block passes post-layout; slot assembled |
+| **G5 Harness** | 1 to 2 | Pad views for the harness (`mag`, `lef`, `spice`, `verilog`), slot GDS with the top cell the harness expects, test build of the harness with them, the page for the harness owner | **owner's release decision** |
+| **G6 Record** | 1 | As-designed description, test plan, achieved against limits, what was AI-assisted | documentation |
+
+About 15 working sessions in all. G1 and G2 can each run three in parallel; G4 partly. My estimate of elapsed time
+is one to three weeks, set mainly by simulation runs and by how quickly the review points are answered **[I]**,
+with low confidence: the IHP layout and slot stages took about eleven days **[R7]**, but with the schematics
+already finished.
+
+### 5.3 Risks
+
+| Risk | Why | Handling |
+| --- | --- | --- |
+| The pad area is too small | freed area about equal to the IHP circuits' area; 6 V devices and MOS capacitors are not smaller | area budget in G1b before any schematic is sized; fallback: capacitors or bias parts move to the slot edge next to the pad |
+| The class-AB quiescent current cannot be set well | replicas cannot be fingers of the kept block | G1b delivers a replica option; G2b proves matching in a mismatch run before G3 |
+| `_dss` models are poor in analog operation | they are ESD devices | G1a compares them with the plain 6 V devices; if doubtful, the output stage is simulated with plain devices plus explicit ballast resistors |
+| ESD of the new arrangement | no models; gates of the kept transistors are now driven by analog nodes | rule-based check against the foundry manual and the kept structures; power-down must tie the gates so the transistors act as clamps again, as in the IHP pad **[R7]**; stated as unverified in the record |
+| The harness expects `slot_16` as top cell | conflict with `CLAUDE.md` section 1 | decision D4; the IHP run solved it with a separate delivery repository **[R6]** |
+| Results cannot be reproduced locally | the October results were never rerun in the owner's container **[R5]** | each stage's acceptance commands are written to run in IIC-OSIC-TOOLS as well |
+| Many sessions write the notes branch | merge conflicts | one folder per session; fast-forward or merge, never rebase or force |
+
+## 6. Decisions needed from the owner before G1
+
+| | Decision | My recommendation |
+| --- | --- | --- |
+| **D1** | Supply and devices of the pad circuits: 5 V ring with 6 V devices, or 3.3 V with 3.3 V devices | 5 V ring with 6 V devices; the slot's reference stays at 3.3 V and delivers currents |
+| **D2** | Specification: keep the IHP limits (gain 2 and 1/2 within 0.5 %, at least 1 MHz, INL 2 mV and 10 mV, loads) and re-derive the voltage ranges for the decided supply | yes; ranges proposed in G2, frozen at the review after G3 |
+| **D3** | The resistor-and-diode block in the pads: keep in place, move (two supply taps redrawn), or drop | keep in place and use it as the input's secondary protection |
+| **D4** | Delivery form: a separate delivery repository with top cell `slot_16`, as for slot 7, or renaming in this repository | separate delivery repository |
+| **D5** | Who pushes pad views and configuration to `tatzelbrumm/gf180mcu_ocd_chipalooza` | the owner, from a branch the agents prepare in this repository |
+| **D6** | Trim bits for the bandgap on digital inputs | yes, with a default code that works untrimmed |
+| **D7** | Facts to obtain from the harness owner: which MIM (metal pair) is on the shuttle, top metal thickness, deep n-well in a slot, tapeout date | the owner asks; G1 starts without them, G2c needs the first three |
+| **D8** | Who coordinates, and with which model and effort the sessions run | a fresh coordinating session started from this file; model and effort are the owner's choice |
