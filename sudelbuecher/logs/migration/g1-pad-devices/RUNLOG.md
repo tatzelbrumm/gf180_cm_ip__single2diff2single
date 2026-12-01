@@ -126,3 +126,7 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   check WIDE 4+4 CUSTOM_OK (`outputs/wide_abutment_check_patched.txt`). Ran the patch's `make_wide_pad.py` on my 75 um
   views and XORed against my `_w4_4`: its build loses ESD_MK (24/5, 2754 um2) and turns three 36/10 boxes into Metal2,
   because it strips GDS_* of the top cell; reported. Pushed `f007ef2`.
+- 22:31 Coordinator, owner: keep the one-sided commits (d1c6569 stays; nothing was reverted or rewritten) and keep the
+  one-sided option in `make_pad_layouts.py`; the symmetric pair is the default. Restored the d1c6569 code as
+  `--wide-onesided n10[,n5]` (cell `<pad>_w`); `--wide` takes `n` or `lo,hi`. Flat XOR: `--wide 4` = committed
+  `_w4_4`, `--wide-onesided 5` = d1c6569's `_w`, both pads, identical. Pushed `8484f13`, reported.

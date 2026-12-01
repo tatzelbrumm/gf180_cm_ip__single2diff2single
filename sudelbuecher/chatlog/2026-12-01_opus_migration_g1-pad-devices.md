@@ -8,7 +8,7 @@ Session `session_01XU3KH5fDwG165z1ik4FxNH`, Claude (configured model `opus`; the
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 23:31; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-01 23:32; later turns are not in this file.
 
 ## Turn 1 — 16:03
 
@@ -4780,4 +4780,197 @@ Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && git 
 
 Pushed at `f007ef2`. Telling the coordinator, including the `ESD_MK` finding for the harness patch:
 
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Update run log and chat log, push notes branch (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher && L=logs/migration/g1-pad-devices && G=/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad && git rm -q $L/outputs/wide_plain_gf180_cm_io__asig_in_w.lvs.out $L/outputs/wide_plain_gf180_cm_io__asig_out_w.lvs.out 2>/dev/null; for c in gf180_cm_io__asig_in_w4_4 gf180_cm_io__asig_out_w4_4; do cp $G/verification/wide/$c.plain.magic.lvs/$c.lvs.out $L/outputs/wide_plain_$c.lvs.out; done; python3 -I $G/scripts/drc_summary.py $G/verification/wide/*.lyrdb $G/verification/drc/harness_*w4_4.klayout.lyrdb > $L/outputs/wide_drc_summary.txt; grep "WIDE\|CUSTOM_OK\|ABUT_SUMMARY" $S/abut_w44.log > $L/outputs/wide_abutment_check_patched.txt; cat >> $L/RUNLOG.md <<'EOF'
+- 22:26 Coordinator, three messages (owner's correction 22:25): the widening is SYMMETRIC, whole fill10 stripes only,
+  n = 4 per side for both pads, 155 x 350 um, abutment (-10n,0,75+10n,350) as padframe-fillers' `make_wide_pad.py`
+  (fork_patches/0001 on `claude/padframe-fillers`). My one-sided `d1c6569` crossed with it.
+- 22:40 `make_pad_layouts.py --wide n` rewritten (n stripes each side, cell `<pad>_w<n>_<n>`, no fill5); one-sided
+  files removed (`git rm`). n = 4: RAILS_JOINED, LVS match both modes, DRC only coverage rules (`DCF.1a` x3 now),
+  contact check identical; room: two strips 35.75 x 282 um. Harness views with `_w4_4` (ORIGIN 40 0, SIZE 155 x 350);
+  round trips identical; fork patch 0001 applied to a scratch copy of the fork: edge check `--absorb 4,4` ok, abutment
+  check WIDE 4+4 CUSTOM_OK (`outputs/wide_abutment_check_patched.txt`). Ran the patch's `make_wide_pad.py` on my 75 um
+  views and XORed against my `_w4_4`: its build loses ESD_MK (24/5, 2754 um2) and turns three 36/10 boxes into Metal2,
+  because it strips GDS_* of the top cell; reported. Pushed `f007ef2`.
+EOF
+cd chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101.jsonl 2026-12-01_opus_migration_g1-pad-devices.md "Migration session g1-pad-devices: the gutted pads as schematic devices, LVS, replica legs, room map, harness views" session_01XU3KH5fDwG165z1ik4FxNH opus 2>&1 | tail -1; cd /home/user/sudel && git add -A sudelbuecher && git commit -q -m "logs/migration/g1-pad-devices: symmetric wide pads, chat log re-exported
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && for i in 1 2 3 4 5; do git fetch -q origin sudel_buecher; if ! git merge --no-edit origin/sudel_buecher > $S/merge.log 2>&1; then U=$(git diff --name-only --diff-filter=U); if [ "$U" = "sudelbuecher/chatlog/README.md" ]; then python3 -I $S/resolve_readme.py $U && git add $U && git commit -q --no-edit; else echo "other conflicts: $U"; break; fi; fi; if git push origin sudel_buecher > $S/push.log 2>&1; then echo "pushed on try $i"; break; fi; sleep $((i*4)); done
+```
+
+</details>
+
+The wide pads are now symmetric, as the user asked through the coordinator: 4 filler stripes on each side, 155 × 350 µm, with the original 75 µm pad centred and unchanged. They're pushed at `f007ef2` and reported to the coordinator; the one-sided build from `d1c6569` is removed.
+
+**What was built:**
+- `make_pad_layouts.py --wide n` adds n rails-only `fill10` stripes (10 µm each) on each side, at pad-local x −10(k+1) and 75+10k.
+- Cells `gf180_cm_io__asig_in_w4_4` and `gf180_cm_io__asig_out_w4_4`, abutment box −40 0 115 350. Names and geometry follow the filler session's `make_wide_pad.py`.
+- Bond pad, gate stubs, replica legs, resistor-and-diode block, rail straps and core-side pins are unchanged. The rails continue into the remaining fillers by abutment.
+
+**Room:** two device strips of 35.75 × 282 µm (10082 µm²) each, at x −38 to −2.25 and x 77.25 to 113, with Metal1/Metal2 free over 39 × 284 µm in each. The pad's own zones are unchanged. Details are in `ROOM_AND_LAYERS.md` section 8, with drawings in `docs/wide/`.
+
+**Checks:**
+
+| Check | Result |
+| --- | --- |
+| Supply nets | each supply one net |
+| Magic/netgen LVS | matches with and without merging same-named ports; one port per supply |
+| KLayout DRC, PDK deck | die-coverage rules only (the strips are still empty) |
+| `gut_pad.py` contact check | identical between the 75 µm and 155 µm pads |
+| Harness views | include the wide cells (LEF origin 40 0, size 155 × 350); Magic writes back identical GDS for all four cells |
+| Filler session's harness patch (applied to a scratch copy of the fork only) | edge check with `--absorb 4,4` ok; abutment check reports `WIDE … absorbs 4 + 4` and `CUSTOM_OK` for both pads |
+
+**Problem in the harness patch:** its `make_wide_pad.py` builds the wide pad from a copy of the pad's `.mag` with the GDS reference removed, so Magic redraws the pad from the `.mag` instead of copying it. I ran it on my 75 µm views and compared the result with my wide GDS. The patch's build loses the ESD marker layer `ESD_MK` over the output transistors (2754 µm²) and turns three label boxes at the core edge into real Metal2. My wide views copy the pad unchanged and don't have this. The fix is to use my views, or to have `make_wide_pad.py` place the 75 µm pad as a subcell instead of copying its text. I've reported this to the coordinator for the filler session.
+
+The run log and chat log on `sudel_buecher` are updated.
+
+## Turn 14 — 23:31
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Restore the one-sided widening under --wide-onesided (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io && git show d1c6569:macros/gf180_cm_io/scripts/make_pad_layouts.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/mpl_d1c6569.py && python3 - <<'EOF'
+p='scripts/make_pad_layouts.py'
+s=open(p).read()
+old=open('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/mpl_d1c6569.py').read()
+# the one-sided widen() of d1c6569, kept under its own name
+a=old.index('def widen(ly, top, n10, n5):'); b=old.index('def main():')
+onesided=old[a:b].replace('def widen(ly, top, n10, n5):','def widen_onesided(ly, top, n10, n5):\n    """One-sided widening of commit d1c6569 (kept on the owner\'s request): n10 x fill10 + n5 x fill5 rails-only stripes\n    at x 75.. only, cell <top>_w. Superseded as the default by the symmetric --wide."""',1)
+# symmetric widen: allow lo,hi
+a2=s.index('def widen(ly, top, n):'); b2=s.index('def main():')
+sym='''def widen(ly, top, lo, hi=None):
+    hi = lo if hi is None else hi
+    src = kdb.Layout(); src.read(PDK_IO_GDS)
+    c10 = rails_only_cell(ly, src, "gf180mcu_ocd_io__fill10", "gf180_cm_io__fill10_rails")
+    u = 1.0 / ly.dbu
+    xs = [-10.0 * (k + 1) for k in range(lo)] + [75.0 + 10.0 * k for k in range(hi)]
+    for x in xs:
+        top.insert(kdb.CellInstArray(c10.cell_index(), kdb.Trans(int(round(x * u)), 0)))
+    top.shapes(ly.layer(0, 0)).clear()                                  # the 75 um boundary of the pad ...
+    top.shapes(ly.layer(0, 0)).insert(kdb.DBox(-10.0 * lo, 0, 75.0 + 10.0 * hi, 350.0))   # ... becomes the wide one
+    top.name = f"{top.name}_w{lo}_{hi}"
+    print(f"widened: {lo} + {hi} fill10_rails stripes (x {-10 * lo}-0 and 75-{75 + 10 * hi}), cell {top.name}, "
+          f"abutment {-10 * lo} 0 {75 + 10 * hi} 350")
+
+
+'''
+s=s[:a2]+sym+onesided+s[b2:]
+s=s.replace('''    wide = None
+    if "--wide" in sys.argv:
+        k = sys.argv.index("--wide")
+        wide = int(sys.argv[k + 1])
+        del sys.argv[k:k + 2]''','''    wide = onesided = None
+    if "--wide" in sys.argv:
+        k = sys.argv.index("--wide")
+        wide = [int(v) for v in sys.argv[k + 1].split(",")]
+        del sys.argv[k:k + 2]
+    if "--wide-onesided" in sys.argv:
+        k = sys.argv.index("--wide-onesided")
+        w = [int(v) for v in sys.argv[k + 1].split(",")]
+        onesided = (w[0], w[1] if len(w) > 1 else 0)
+        del sys.argv[k:k + 2]''')
+s=s.replace('''    if wide:
+        widen(ly, top, wide)''','''    if wide:
+        widen(ly, top, *wide)
+    elif onesided:
+        widen_onesided(ly, top, *onesided)''')
+s=s.replace('''                                      [--wide <n>]''','''                                      [--wide <n> | --wide <lo>,<hi> | --wide-onesided <n10>[,<n5>]]''')
+s=s.replace('''     claude/padframe-fillers, fork_patches/0001) names and builds it.
+''','''     claude/padframe-fillers, fork_patches/0001) names and builds it. --wide lo,hi takes different counts per side
+     (cell <top>_w<lo>_<hi>). --wide-onesided n10[,n5] is the one-sided build of commit d1c6569 (n10 fill10 + n5 fill5
+     stripes at x 75.. only, cell <top>_w), kept available on the owner's request; the pads in use are the symmetric
+     ones (--wide 4).
+''')
+open(p,'w').write(s)
+EOF
+python3 -I -c "import ast,sys; ast.parse(open('scripts/make_pad_layouts.py').read()); print('syntax ok')"; grep -n "def widen\|--wide" scripts/make_pad_layouts.py | head
+```
+
+</details>
+
+Verifying both paths: `--wide 4` must reproduce the committed `_w4_4` layouts, and `--wide-onesided 5` must reproduce `d1c6569`'s one-sided layouts.
+
+*[Regression: symmetric and restored one-sided builds vs commits (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK_ROOT=/foss/pdks PDK=gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/regr; mkdir -p $S; python3 -I scripts/make_pad_layouts.py ../../layout/klayout/custom_pads/gf180_cm_io__asig_in.gds.gz gf180_cm_io__asig_in $S/in_w4_4.gds.gz --wide 4 | grep widened; python3 -I scripts/make_pad_layouts.py ../../layout/klayout/custom_pads/gf180_cm_io__asig_out.gds.gz gf180_cm_io__asig_out $S/out_w4_4.gds.gz 1 2 --wide 4 | grep widened; python3 -I scripts/make_pad_layouts.py ../../layout/klayout/custom_pads/gf180_cm_io__asig_in.gds.gz gf180_cm_io__asig_in $S/in_w.gds.gz --wide-onesided 5 | grep widened; python3 -I scripts/make_pad_layouts.py ../../layout/klayout/custom_pads/gf180_cm_io__asig_out.gds.gz gf180_cm_io__asig_out $S/out_w.gds.gz 1 2 --wide-onesided 5 | grep widened; for c in in out; do echo "--wide 4 vs committed $c _w4_4: $(python3 -I scripts/xor_gds.py layout/gf180_cm_io__asig_${c}_w4_4.gds.gz $S/${c}_w4_4.gds.gz gf180_cm_io__asig_${c}_w4_4 | tail -1)"; git -C ../.. show d1c6569:macros/gf180_cm_io/layout/gf180_cm_io__asig_${c}_w.gds.gz > $S/d1_${c}_w.gds.gz; echo "--wide-onesided 5 vs d1c6569 $c _w: $(python3 -I scripts/xor_gds.py $S/d1_${c}_w.gds.gz $S/${c}_w.gds.gz gf180_cm_io__asig_${c}_w | tail -1)"; done
+```
+
+</details>
+
+Both paths reproduce their committed layouts exactly. Committing the restored option and adding a note to the docs:
+
+*[Commit and push the restored one-sided option (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/ROOM_AND_LAYERS.md'
+s=open(p).read()
+s=s.replace('''**n = 4 for both slot 16 pads: 155 x 350 um**
+(`layout/<pad>_w4_4.gds.gz`); n stays a parameter.''','''**n = 4 for both slot 16 pads: 155 x 350 um**
+(`layout/<pad>_w4_4.gds.gz`); n stays a parameter (`--wide lo,hi` for different counts per side). The one-sided build
+of commit `d1c6569` (stripes at x > 75 only, cell `<pad>_w`) stays available as `--wide-onesided n10[,n5]` (owner's
+request); it reproduces that commit's layouts exactly [V, flat XOR], but the pads in use are the symmetric ones.''')
+open(p,'w').write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180_cm_io/scripts/make_pad_layouts.py macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md && git commit -q -m "make_pad_layouts.py: one-sided widening kept available as --wide-onesided (owner's request)
+
+--wide n (symmetric, the default for the pads in use, n = 4) and --wide lo,hi (cell <pad>_w<lo>_<hi>);
+--wide-onesided n10[,n5] restores the one-sided build of d1c6569 (stripes at x > 75 only, cell
+<pad>_w). Checked by flat XOR: --wide 4 reproduces the committed _w4_4 layouts and
+--wide-onesided 5 reproduces d1c6569's _w layouts, both pads.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && git push origin claude/g1-pad-devices 2>&1 | tail -1 && git log --oneline -3 | cat
+```
+
+</details>
+
 *[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Logging this step on `sudel_buecher`:
+
+*[Update run log and chat log, push notes branch (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher && L=logs/migration/g1-pad-devices && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad && cat >> $L/RUNLOG.md <<'EOF'
+- 22:31 Coordinator, owner: keep the one-sided commits (d1c6569 stays; nothing was reverted or rewritten) and keep the
+  one-sided option in `make_pad_layouts.py`; the symmetric pair is the default. Restored the d1c6569 code as
+  `--wide-onesided n10[,n5]` (cell `<pad>_w`); `--wide` takes `n` or `lo,hi`. Flat XOR: `--wide 4` = committed
+  `_w4_4`, `--wide-onesided 5` = d1c6569's `_w`, both pads, identical. Pushed `8484f13`, reported.
+EOF
+cd chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101.jsonl 2026-12-01_opus_migration_g1-pad-devices.md "Migration session g1-pad-devices: the gutted pads as schematic devices, LVS, replica legs, room map, harness views" session_01XU3KH5fDwG165z1ik4FxNH opus 2>&1 | tail -1; cd /home/user/sudel && git add -A sudelbuecher && git commit -q -m "logs/migration/g1-pad-devices: one-sided option kept, chat log re-exported
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && for i in 1 2 3 4 5; do git fetch -q origin sudel_buecher; if ! git merge --no-edit origin/sudel_buecher > $S/merge.log 2>&1; then U=$(git diff --name-only --diff-filter=U); if [ "$U" = "sudelbuecher/chatlog/README.md" ]; then python3 -I $S/resolve_readme.py $U && git add $U && git commit -q --no-edit; else echo "other conflicts: $U"; break; fi; fi; if git push origin sudel_buecher > $S/push.log 2>&1; then echo "pushed on try $i"; break; fi; sleep $((i*4)); done
+```
+
+</details>
