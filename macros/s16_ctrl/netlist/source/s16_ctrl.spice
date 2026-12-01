@@ -11,13 +11,14 @@
 *   d0 swap: loop S2D -> D2S crossed.  d1 mon: S2D outp / outn -> analog_bus0 / 1 (loop stays on).
 *   d2 feed: analog_bus0 / 1 -> D2S vinp / vinn, loop off (wins over swap and mon).
 *   d5 ext : replica bias disconnected from the pads, which take vcm / vref from analog_bus2 / 3.
-*   d6 bg  : bandgap reference instead of the Oguey-Aebischer reference (the other one is powered down).
+*   d6 bg  : bandgap reference instead of the Oguey-Aebischer one for the pads' iref and the replica tree (the OA core
+*            is powered down; the bandgap core runs whenever the slot is enabled, because it makes vcm).
 * en_3v3 to the pads: made on vdd_3v3 from the 5 V-domain enable en5 by two hv_inv_1 of macros/glue (5 V devices), so it is high only when
 * enable = 1 AND vdd_3v3 is on AND vdd_5v0 is on (docs/migration/g2-slot/INTERFACE.md, enable rule).
 
 * --- behavioural mode decoder (3.3 V logic on vdd3 / vss). Outputs 0 / v(vdd3) through 1 kOhm / 1 pF (1 ns edges);
 *     input threshold half of vdd3.
-.subckt s16_mode vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bg
+.subckt s16_mode vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bg bs
 Ben en_r vss V = { (v(enable,vss) > 0.5*v(vdd3,vss)) ? v(vdd3,vss) : 0 }
 Ren en_r en 1k
 Cen en vss 1p
@@ -39,9 +40,12 @@ Crc rc vss 1p
 Boa oa_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) && !((v(d6,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
 Roa oa_r oa 1k
 Coa oa vss 1p
-Bbg bg_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) &&  ((v(d6,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
+Bbg bg_r vss V = { (v(enable,vss) > 0.5*v(vdd3,vss)) ? v(vdd3,vss) : 0 }
 Rbg bg_r bg 1k
 Cbg bg vss 1p
+Bbs bs_r vss V = { ((v(enable,vss) > 0.5*v(vdd3,vss)) &&  ((v(d6,vss) > 0.5*v(vdd3,vss)) && (v(d3,vss) > 0.5*v(vdd3,vss)) && !(v(d4,vss) > 0.5*v(vdd3,vss)))) ? v(vdd3,vss) : 0 }
+Rbs bs_r bs 1k
+Cbs bs vss 1p
 .ends s16_mode
 
 * --- 3.3 V -> 5 V level shift with complementary outputs (stand-in for the glue cell)
@@ -53,13 +57,14 @@ XL inbb inb out out_b vdd5 vss sw_lvl_shift
 
 
 .subckt s16_ctrl vdd3 vdd5 vss enable d0 d1 d2 d3 d4 d5 d6
-+ en_3v3 en_3v3_b en5 en5_b oa5 oa5_b bg5 bg5_b
++ en_3v3 en_3v3_b en5 en5_b oa5 oa5_b bg5 bg5_b bs5 bs5_b
 + outp outn vinp vinn bus0 bus1 vcm_rb vref_rb vcm_pad vref_pad
-XM vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bg s16_mode
+XM vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bg bs s16_mode
 * 5 V-domain enables: master (replica bias, distribution) and the two reference cores
 XLE vdd3 vdd5 vss en en5 en5_b s16_ls5
 XLO vdd3 vdd5 vss oa oa5 oa5_b s16_ls5
 XLB vdd3 vdd5 vss bg bg5 bg5_b s16_ls5
+XLS vdd3 vdd5 vss bs bs5 bs5_b s16_ls5
 * en_3v3 / en_3v3_b to the pads on vdd_3v3, from the 5 V domain (falls when either supply is off)
 XH1 vdd3 en5 en_3v3_b vss hv_inv_1
 XH2 vdd3 en_3v3_b en_3v3 vss hv_inv_1

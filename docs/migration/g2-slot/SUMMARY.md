@@ -103,10 +103,11 @@ asked for (its own operating point uses vref 1.0 V); not yet answered.
    78 uA at 5.5 V ff) and the monitor switches T5 / T6 closed onto `analog_bus0/1` (`slot_modes_*.txt`, `v3_off_en1`).
    The pads stay disabled (`en_3v3` low), so the pads are safe; the slot draws current and may load the shared buses.
    Needs a shifter that resets low without `vdd_3v3` (the `l1-logic-macros` task, item 4).
-2. **The replica's averaging node `m`** (three PMOS diodes in series between gh and xp) sits in deep subthreshold
-   with 6 V devices at a 3.0 V ring: a 10 GOhm simulator shunt moved vcm by 160 mV at ss / 3.0 V. Junction leakage of
-   the n-wells of SU / SL1 / SL2 at 125 C can do the same. Fix proposal: a defined bias current through the stack,
-   once the pads' corner-checked windows are known.
+2. **The replica's averaging node `m`** (three PMOS diodes in series between gh and xp) is high-impedance with 6 V
+   devices at a 3.0 V ring: a 10 GOhm simulator shunt moved vcm by 160 mV at ss / 3.0 V. With the real n-well-to-
+   substrate junctions of the SU and SL wells (`diode_nw2ps_06v0`, 120 um2 / 44 um each, estimated) at 125 C the shift
+   is -20.5 mV at ss / 3.0 V and <= 0.1 mV at ff / 3.0 V, typical / 3.3 V, ff / 5.5 V (`results/rb_well_leakage.txt`).
+   Acceptable against the windows known so far; a bias current through the stack would remove it.
 3. **vcm at 3.0 V** exceeds the output pad's preliminary upper edge by 20 mV at sf / ff, 125 C; recentre when both
    pads send corner-checked windows.
 4. **Area:** under-art estimate 16980 um2 for 17000 um2 (no margin); bypass capacitors and control outside the box
