@@ -519,6 +519,20 @@ subsequent ones". Standing instruction for this work: every subagent's log is ex
 - Not started: no session created, no branch `migration` yet. Christoph had said he would review the plan and
   then give the go; he is looking at the reports now. His choice of models is also still open.
 
+## 31. Two corrections from Christoph to the plan (2026-12-01)
+
+- Process options: he asked whether `docs/GF180_PROCESS_OPTIONS.md` and `docs/OPERATING_LIMITS.md` already answer
+  the questions I had listed for the harness owner. Read both in full: the first does, for everything the design
+  still needs after his decision against extra process features; the second is the operating-limits form with the
+  October numbers. Withdrew the item; plan section 8.1. Found 46 uses of `ppolyf_u_3k` in the October schematics;
+  the task files tell the sessions to use the 1 kOhm/sq resistor.
+- Design principle: he corrected my view of the references. They are not to be trimmed or made accurate; their
+  variation is to match that of the pad circuits, and showing that this works is a main goal of the design. I had
+  listed the bandgap's dependence on the resistor as a weakness and proposed trim bits. Corrected in plan sections
+  2 and 4, written up as section 7.2, and put into the common rules and five task files (commit `2829c41` and the
+  one after it on `pad_esd_exploration`): joint corners, limits on the pads' behaviour instead of on the reference
+  current, and a comparison against a constant 5 uA as the proof of concept.
+
 ## Not checked (summary)
 
 No extraction or LVS of a pad cell. No ESD or clamp simulation. No layout dimensions of `comp018green_esd_cdm`, the

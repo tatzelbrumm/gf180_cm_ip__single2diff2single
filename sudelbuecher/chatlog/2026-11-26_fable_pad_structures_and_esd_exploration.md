@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 13:56; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 14:26; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -8442,7 +8442,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git pu
 
 *[Called mcp__claude-code-remote__get_session (1 lines of output).]*
 
-*[Add the journal entry, update the chat log and push the notes branch (in the cloud container).]*
+*[Add the journal entry, update the chat log and push the notes branch (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -8468,6 +8468,227 @@ open(p,'w').write(s.replace(a,e+a))
 EOF
 python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1
 cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 30, chat log brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7
+```
+
+</details>
+
+Everything is prepared so that your go starts the work at once; nothing has been started, because you said you would review the plan first and you are looking at the reports now.
+
+**My assessment of the deadline.** I do not share the confidence fully. The plan as written does not fit into three days. A reduced first version might, and I would not promise it: the IHP layout stages took about eleven days with finished schematics, and here the input amplifier, the replica bias and the slot control are not designed yet.
+
+**What I prepared** (branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single`):
+
+- **Compressed schedule:** section 8 of `docs/MIGRATION_ASSESSMENT_AND_PLAN.md`.
+  - 1 December: six sessions in parallel (device data, pads as schematic devices, test decks, input pad, output pad, slot).
+  - 2 December: schematics pass, integration, layouts start per block.
+  - 3 December: layouts, DRC, LVS, extraction.
+  - 4 December: harness views, test build, delivery.
+- **Reduced scope of the first version:** both pads with circuits; in the slot the bandgap, current distribution, replica bias and control. The Oguey-Aebischer reference only if time remains. Post-layout checks at the typical corner only; full corners and documentation after the 4th.
+- **Your design review no longer blocks:** I publish the "achieved against limits" table and layout proceeds unless you stop it.
+- **Two fallbacks:** one pad ships gutted with its gates tied off; or the slot ships with the standard analog pads.
+- **Briefs:** `docs/launch/COMMON_RULES.md` and six task files in the same folder, each with deliverables and acceptance checks.
+
+**What your go will do:** create the branch `migration` from `pad_esd_exploration`, start the six sessions on Opus 5.5, and have this session coordinate and review the three concept schematics.
+
+**What I need from you:**
+
+1. **"Go."**
+2. **Effort level for the six sessions.** I set one only on your instruction; my proposal is high. Without an instruction they run at the default, which for Opus 5.5 is medium.
+3. **Awareness of one limit I cannot see into.** Your account's usage limit is of the five-hour kind, and six parallel sessions draw on it together. If they stall on that limit, the schedule slips. As a reference point, this session has cost about $123 in five days on Fable 5.2 at high effort.
+
+## Turn 28 — 2026-12-01 14:18
+
+**User:**
+
+What agents cannot do: (1) confirm process options with the harness owner
+Do OPERATING_LIMITS.md and GF180_PROCESS_OPTIONS.md already answer questions?
+
+**Assistant:**
+
+*[Update the chat log and read the two process documents in full (in the cloud container; 49 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; ( cd $N && git fetch -q origin sudel_buecher && git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1 )
+echo "===== docs/GF180_PROCESS_OPTIONS.md"; cat -n docs/GF180_PROCESS_OPTIONS.md | cut -c1-330; echo "===== docs/OPERATING_LIMITS.md"; cat -n docs/OPERATING_LIMITS.md | cut -c1-330; git log -1 --format='%h %ad' --date=short -- docs/GF180_PROCESS_OPTIONS.md docs/OPERATING_LIMITS.md
+```
+
+</details>
+
+*[Check the resistor variants in the models and in the October schematics, correct the common rules, record the answer in the plan, commit and push (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; cd /home/user/gf180_cm_ip__single2diff2single; grep -c 'ppolyf_u_1k_6p0' /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice; grep -h -i -o '^\.subckt ppolyf_u_1k[a-z_0-9]*' /foss/pdks/gf180mcuD/libs.tech/ngspice/*.ngspice | sort -u | tr '\n' ' '; echo; grep -rho 'ppolyf_u_[0-9a-z_]*' macros --include=*.sch --include=*.spice 2>/dev/null | sort | uniq -c | sort -rn | head -6
+python3 -I - <<'EOF'
+p='docs/launch/COMMON_RULES.md'; s=open(p).read()
+a="  (`cap_nmos_06v0`, `cap_pmos_06v0` and their `_b` variants). The high-ohmic poly resistor `ppolyf_u_1k` is allowed;\n  do not use `ppolyf_u_2k` / `_3k`."
+assert s.count(a)==1
+b="  (`cap_nmos_06v0`, `cap_pmos_06v0` and their `_b` variants). The high-ohmic poly resistor of this shuttle is the\n  1 kOhm/sq one (`docs/GF180_PROCESS_OPTIONS.md`): `ppolyf_u_1k`, and `ppolyf_u_1k_6p0` where the model set asks for\n  the 6 V variant next to 6 V devices (the October front end uses it). Do not use `ppolyf_u_2k` / `_3k`.\n- **Voltage limit of the 6 V devices** (harness owner, `docs/GF180_PROCESS_OPTIONS.md`): the 5 V and 6 V transistors\n  are one device, and at the shortest channel length it breaks down at 6 V. Do not use minimum length where a\n  device can see the full supply."
+s=s.replace(a,b); open(p,'w').write(s)
+p='docs/MIGRATION_ASSESSMENT_AND_PLAN.md'; s=open(p).read().rstrip('\n')
+s+='''
+
+### 8.1 Process options: what the repository's own documents already answer (2026-12-01)
+
+The owner asked whether `docs/GF180_PROCESS_OPTIONS.md` and `docs/OPERATING_LIMITS.md` already answer the questions I
+had listed for the harness owner (section 1, "what agents cannot do", item 1; section 6, D7). Read in full **[V]**:
+
+- `docs/GF180_PROCESS_OPTIONS.md` (the harness owner's statements of October 2026, relayed by the project owner; its
+  own header says "not yet checked against the wafer.space option list") answers what the migration now needs:
+  the transistors (3.3 V, and 5 V / 6 V as one device that breaks down at 6 V at the shortest length), the
+  high-ohmic resistor (`ppolyf_u_1k`), that the harness is not specified for 6 V operation, that digital levels are
+  3.3 V and that pads may see 5 V levels. It leaves open which MIM variant is "2 fF type B" and what the quoted top
+  metal thickness means.
+- With the owner's decision D7 (no MIM, no deep n-well), the two open points no longer affect the design. **Nothing
+  about process options blocks the first version.** Item 1 of "what agents cannot do" is withdrawn for the first
+  version; the check against the shuttle's option list stays a loose end for the record.
+- `docs/OPERATING_LIMITS.md` answers no process question. It is the form the harness owner asked for ("if a 5 V
+  input would destroy the circuit, say so here"), filled with the October front end's numbers for 3.3 V devices,
+  where the input is not 5 V tolerant. Its last sentence states what decision D1 now does: for 5 V levels the
+  protection diodes and the input devices must be 6 V devices on the 5 V supply. The integration stage rewrites
+  this file from the migrated design's results.
+'''
+open(p,'w').write(s+'\n')
+EOF
+git add docs; git commit -q -m "docs : process options already answered by the repository's documents (plan 8.1); resistor variant and voltage limit of the 6 V devices in the common rules
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git ls-remote origin refs/heads/pad_esd_exploration | cut -c1-7
+```
+
+</details>
+
+Mostly yes. I read both files in full, and with your decision to avoid extra process features, nothing about process options blocks the first version any more. I have withdrawn that item from "what agents cannot do" (section 8.1 of `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` on the branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single`).
+
+**`docs/GF180_PROCESS_OPTIONS.md`** (Tim Edwards' statements of October 2026, as you relayed them) answers what the migration needs:
+
+- **Transistors:** 3.3 V, and 5 V / 6 V as one device, which at the shortest channel length breaks down at 6 V. I added to the agents' rules: no minimum length where a device can see the full supply.
+- **Resistor:** the high-ohmic poly resistor on this shuttle is the 1 kΩ/sq one. The October schematics use the 3 kΩ/sq variant in 46 places, and the agents are told to replace it.
+- **Harness assumptions:** not specified for 6 V operation, digital levels 3.3 V, pads may see 5 V levels. That matches your statement that the ring may run at 3.3 V.
+
+It leaves two points open: which model variant is the "2 fF type B" MIM, and what the quoted top metal thickness means. Since the design now uses no MIM and no deep n-well, neither affects it. The file's own header says it is "not yet checked against the wafer.space option list"; that check stays a loose end for the record.
+
+**`docs/OPERATING_LIMITS.md`** answers no process question. It is the form the harness maintainer asked for ("if a 5 V input would destroy the circuit, say so here"), filled with the October front end's numbers for 3.3 V devices, where the input is not 5 V tolerant. Its last sentence says what your D1 decision now does: for 5 V levels the protection and the input devices must be 6 V devices on the 5 V supply. The integration stage will rewrite the file from the migrated design's results.
+
+Still open before the six sessions start: your go, and the effort level for them.
+
+## Turn 29 — 2026-12-01 14:25
+
+**User:**
+
+Migration assessment and plan:
+from your file: 
+Trimming 	
+none 	24 digital inputs per slot (CLAUDE.md section 5) 	A few trim bits for the bandgap current remove the -19 / +36 % spread (decision D6)
+The idea with the on-slot references is not to try to trim the references to a fixed spec,
+but have the parameter variations of the references MATCH the parameter variations of the pad drivers, so that OVERALL functionality is ensured (and bandwidth and useful voltage swing don't deteriorate catastrophically). Proof-of-concept of the design approach of reference variations matching the circuits is a main goal of this design ... incommensurable with the selection criteria of the Chipalooza challenge.
+
+**Assistant:**
+
+*[Correct the plan and the task files for the design principle (references match the circuits), record it in the journal, update the chat log, push both branches (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; cd /home/user/gf180_cm_ip__single2diff2single; python3 -I - <<'EOF'
+def sub(p, pairs):
+    s=open(p).read()
+    for a,b in pairs:
+        assert s.count(a)==1, (p,a[:50]); s=s.replace(a,b)
+    open(p,'w').write(s)
+sub('docs/MIGRATION_ASSESSMENT_AND_PLAN.md', [
+("- Bandgap follows the resistor corner (-21 / +28 %), no trim **[R6]**.",
+ "- Bandgap current follows the resistor corner (-21 / +28 %) **[R6]**. This is intended, not a weakness: see\n  section 7.2. (An earlier version of this file listed it as a weakness to be trimmed away; corrected 2026-12-01.)"),
+("| Trimming | none | 24 digital inputs per slot (`CLAUDE.md` section 5) | A few trim bits for the bandgap current remove the -19 / +36 % spread (decision D6) |",
+ "| Trimming | none | 24 digital inputs per slot (`CLAUDE.md` section 5) | Not used. The references are meant to vary with the pad circuits, not to be trimmed to a fixed value (section 7.2). (This row proposed trim bits before the owner's correction of 2026-12-01.) |"),
+])
+s=open('docs/MIGRATION_ASSESSMENT_AND_PLAN.md').read().rstrip('\n')
+s+='''
+
+## 7.2 The design principle: references that vary with the circuits they bias (owner, 2026-12-01)
+
+The owner corrected the plan's view of the references: "The idea with the on-slot references is not to try to trim
+the references to a fixed spec, but have the parameter variations of the references MATCH the parameter variations
+of the pad drivers, so that OVERALL functionality is ensured (and bandwidth and useful voltage swing don't
+deteriorate catastrophically). Proof-of-concept of the design approach of reference variations matching the
+circuits is a main goal of this design ... incommensurable with the selection criteria of the Chipalooza
+challenge."
+
+What this changes:
+
+- **A reference is judged by what the pads do with it, not by its own accuracy.** A bandgap current that follows
+  the poly resistor is right when the pads' unit cells are degenerated by the same resistor: the voltage across
+  every such resistor, and with it the linear range and the headroom, then stays put while the resistor varies
+  **[I]**. The Oguey-Aebischer reference follows the transistors instead **[I]**; it is the second way of matching,
+  which is why the owner wants both and wants both built from the pads' devices (decision D6).
+- **Acceptance moves to the system level.** Corners are applied jointly to reference and pads (same transistor
+  corner, same resistor corner, same temperature, same supply). The quantities that must hold are the pads' gain,
+  bandwidth, usable swing, stability and quiescent current. The spread of the reference current by itself is
+  reported, not limited.
+- **The proof of concept is a comparison.** Each of those quantities is evaluated over the joint corners twice:
+  with the on-slot reference, and with an ideal constant 5 uA. The approach is shown to work where the spread with
+  the on-slot reference is no worse than with the constant current, and the result is reported per quantity even
+  where it is worse. This comparison is a deliverable of the integration stage and of the record.
+- **The design's own goal ranks above the challenge's selection criteria** where the two pull apart.
+
+Corrected in this file on the same day: the bandgap bullet in section 2 and the trimming row in section 4. The
+task files `docs/launch/COMMON_RULES.md`, `G1_test_decks_TASK.md`, `G2_input_pad_TASK.md`, `G2_output_pad_TASK.md` and
+`G2_slot_TASK.md` carry the principle and the comparison.
+'''
+open('docs/MIGRATION_ASSESSMENT_AND_PLAN.md','w').write(s+'\n')
+sub('docs/launch/COMMON_RULES.md', [
+("- **Process features:** no MIM capacitors,",
+ "- **The design principle (a main goal of the project):** the references are not trimmed or designed to an\n  absolute value. Their variation over process, temperature and supply is meant to **match** the variation of the\n  pad circuits they bias, so that the pads' overall behaviour (gain, bandwidth, usable swing, stability, quiescent\n  current) holds. So: reference and pads use the same devices and the same resistor; corners are always applied\n  jointly to reference and pads; a reference current that follows the resistor corner is intended. Every block\n  that consumes `iref` reports how its key quantities move when `iref` and its own devices vary together, and how\n  they move with a constant ideal 5 uA instead; the comparison is the proof of concept\n  (`docs/MIGRATION_ASSESSMENT_AND_PLAN.md` section 7.2).\n- **Process features:** no MIM capacitors,"),
+])
+sub('docs/launch/G2_slot_TASK.md', [
+("1. **Bandgap current reference** in 6 V devices, about 5 uA, no trim. State its spread over corners, resistor\n   corners, temperature and supply 3.0 to 5.5 V.",
+ "1. **Bandgap current reference** in 6 V devices, about 5 uA nominal, no trim, built on the same poly resistor as\n   the pads' unit cells, so that its current follows that resistor (design principle in the common rules). Report\n   its spread over corners, resistor corners, temperature and supply 3.0 to 5.5 V; the spread is not limited."),
+("2. Reference current within the IHP spread or better over MOS corners and supply; replica bias `vcm` and `vref`\n   with their spread and a mismatch Monte Carlo; total slot current stated.",
+ "2. **Tracking, not accuracy:** over the joint corners, the product of reference current and unit resistor (the\n   voltage the reference puts across a pad resistor) and the replica bias voltages `vcm`, `vref` relative to what\n   the pads need, with their spread and a mismatch Monte Carlo. Then the comparison of the common rules at slot\n   level with the pads (behavioural until their netlists exist, real afterwards): on-slot reference against a\n   constant ideal 5 uA. Total slot current stated."),
+("5. **Optional, only after 1 to 4 pass:** the Oguey-Aebischer reference in 6 V devices as a selectable second\n   source.",
+ "5. **Only after 1 to 4 pass:** the Oguey-Aebischer reference in 6 V devices as a selectable second source. It\n   follows the transistors where the bandgap follows the resistor; it is the second half of the proof of concept,\n   so prepare the selection input for it in the distribution even if the reference itself comes later."),
+])
+sub('docs/launch/G1_test_decks_TASK.md', [
+("3. For each deck an ideal behavioural model of the block",
+ "3. A **tracking comparison** for each pad deck and for the round trip: the same checks run over the joint corners\n   once with the slot's reference (a netlist parameter selects it; until the slot session delivers, a current\n   equal to a fixed voltage across the unit resistor of the same corner) and once with a constant ideal 5 uA, and a\n   table of the spread of gain, bandwidth, usable swing, phase margin and quiescent current for both. The spread\n   of the reference current alone is reported, never limited.\n4. For each deck an ideal behavioural model of the block"),
+])
+for f in ('docs/launch/G2_input_pad_TASK.md','docs/launch/G2_output_pad_TASK.md'):
+    sub(f, [("4. When the session `g1-test-decks` publishes its deck, run it and commit the summary.",
+             "4. The tracking comparison of the common rules: your key quantities over the joint corners with `iref`\n   following the unit resistor (a fixed voltage across a resistor of the same corner) and with a constant 5 uA.\n5. When the session `g1-test-decks` publishes its deck, run it and commit the summary.")])
+EOF
+git add docs; git commit -q -m "docs : design principle corrected (references match the pad circuits' variations, not trimmed to a value); plan 7.2, task files updated
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git ls-remote origin refs/heads/pad_esd_exploration | cut -c1-7
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; cd $N; git fetch -q origin sudel_buecher; git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher
+python3 -I - <<'EOF'
+p='logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md'; s=open(p).read()
+a="## Not checked (summary)"; assert s.count(a)==1
+e='''## 31. Two corrections from Christoph to the plan (2026-12-01)
+
+- Process options: he asked whether `docs/GF180_PROCESS_OPTIONS.md` and `docs/OPERATING_LIMITS.md` already answer
+  the questions I had listed for the harness owner. Read both in full: the first does, for everything the design
+  still needs after his decision against extra process features; the second is the operating-limits form with the
+  October numbers. Withdrew the item; plan section 8.1. Found 46 uses of `ppolyf_u_3k` in the October schematics;
+  the task files tell the sessions to use the 1 kOhm/sq resistor.
+- Design principle: he corrected my view of the references. They are not to be trimmed or made accurate; their
+  variation is to match that of the pad circuits, and showing that this works is a main goal of the design. I had
+  listed the bandgap's dependence on the resistor as a weakness and proposed trim bits. Corrected in plan sections
+  2 and 4, written up as section 7.2, and put into the common rules and five task files (commit `2829c41` and the
+  one after it on `pad_esd_exploration`): joint corners, limits on the pads' behaviour instead of on the reference
+  current, and a comparison against a constant 5 uA as the proof of concept.
+
+'''
+open(p,'w').write(s.replace(a,e+a))
+EOF
+python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1
+cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 31, chat log brought up to date
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7
