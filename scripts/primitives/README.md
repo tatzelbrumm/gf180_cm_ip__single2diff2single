@@ -51,5 +51,5 @@ cd scripts/primitives && python3 -m gf180prim.checks <gds> <cell> --cdl <cdl> --
 - `cells/pmos_pair_res.py`: the first cell, a pfet_06v0 pair, a ppolyf_u_1k resistor and guard rings, in the shape
   of the shared unit cell. It also shows how to put a cell together.
 - `cells/sim_pmos_pair_res.py`: reference netlist against extracted netlist, in ngspice.
-- `env/repair_container.sh`, `env/install_klayout_noapt.sh`: for containers whose setup lost its apt step (FLOW.md
-  section 0).
+- `env/install_klayout_noapt.sh`: KLayout without apt, for a container whose setup lost its apt step while the
+  Ubuntu mirror still refuses. The normal repair is `scripts/env/repair_setup.sh` (FLOW.md section 0).

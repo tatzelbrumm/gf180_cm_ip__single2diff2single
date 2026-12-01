@@ -1,0 +1,30 @@
+* Operating point of the gutted pads with gates tied off (NMOS gates to DVSS, PMOS gates to DVDD) and the
+* pad at mid-supply: checks that the subcircuits load with the PDK models and that the pad current is leakage only.
+* run: ngspice -b tb_op_gutted_pads.spice   (from macros/gf180_cm_io/testbenches/spice)
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
+.include ../../netlist/schematic/gf180_cm_io__asig_in.spice
+.include ../../netlist/schematic/gf180_cm_io__asig_out.spice
+.param vdvdd=5.0
+VDVDD dvdd 0 {vdvdd}
+VDVSS dvss 0 0
+VVDD vdd 0 3.3
+VVSS vss 0 0
+VPADI padi 0 {vdvdd/2}
+VPADO pado 0 {vdvdd/2}
+IREPN dvdd nrep 100u
+IREPP prep dvss 100u
+Xin padi anai dvss dvss dvss dvss dvss dvss dvss dvss dvdd dvdd dvdd dvdd dvdd dvdd dvdd dvdd dvdd dvss vdd vss gf180_cm_io__asig_in
+Xout pado anao dvss dvss nrep dvss dvss dvss dvss dvdd dvdd dvdd prep dvdd dvdd dvdd dvdd dvdd dvss vdd vss gf180_cm_io__asig_out
+Rli anai 0 1G
+Rlo anao 0 1G
+.control
+op
+print v(anai) v(anao) v(nrep) v(prep) i(vpadi) i(vpado)
+let vgs_n = v(nrep)
+let vsg_p = v(dvdd)-v(prep)
+print vgs_n vsg_p
+.endc
+.end

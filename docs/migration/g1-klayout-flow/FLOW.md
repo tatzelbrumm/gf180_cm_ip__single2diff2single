@@ -38,17 +38,22 @@ Common rules, first commands: `pip install --break-system-packages docopt-ng` an
 - magic, netgen and xschem stop on `libtcl8.6.so`;
 - magic 8.3.685 loads only the `minimum` tech (the PDK's tech file says `requires magic-8.3.693`).
 
-Repair, about 3 minutes as root:
+Repair, about one minute as root, with the shared script on `migration` (`scripts/env/repair_setup.sh`, by the
+coordinator; log `/foss/repair.log`):
 
 ```
-bash scripts/primitives/env/repair_container.sh
+bash scripts/env/repair_setup.sh
 ```
 
-The script reinstalls the setup script's apt list plus KLayout's `.deb`, then builds Magic 8.3.706 and netgen 1.5.332
-from source, as the setup script's own `src_build` does. If the mirror still refuses, it installs KLayout without apt
-(`scripts/primitives/env/install_klayout_noapt.sh`: the `.deb` unpacked, Qt and libgit2 from PyPI wheels, Ruby 3.2 from
-`/opt`). In that case Magic and netgen stay broken until the mirror answers. [V] Both scripts ran in this session.
-The fallback, from scratch, took 12 s.
+It reinstalls the setup script's apt list plus KLayout's `.deb`, builds Magic 8.3.706 and netgen 1.5.332 from source
+and installs CACE. This session repaired its container by the same steps by hand (RUNLOG, 15:13 to 15:15).
+
+If the Ubuntu mirror still refuses, `bash scripts/primitives/env/install_klayout_noapt.sh` gives at least KLayout:
+the `.deb` unpacked, Qt and libgit2 from PyPI wheels, Ruby 3.2 from `/opt`. Magic and netgen stay broken until the
+mirror answers. [V] The script ran from scratch in this session in 12 s.
+
+**Tool versions this file was demonstrated with:** KLayout 0.30.12 (the `.deb` installed through apt), klayout-pex
+0.6.8, Magic 8.3.706, netgen 1.5.332, ngspice 47 (`/foss/tools`), PDK `gf180mcuD` of open_pdks `e7a6777`.
 
 ## 1. The first cell
 
@@ -264,7 +269,7 @@ this cell.
 ## 7. Rerun everything
 
 ```
-bash scripts/primitives/env/repair_container.sh          # only if section 0 applies
+bash scripts/env/repair_setup.sh                          # only if section 0 applies (from migration)
 pip install --break-system-packages docopt-ng; export USER=root
 export PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD PDK_ROOT=/foss/pdks
 M=macros/g1_pmos_pair_res

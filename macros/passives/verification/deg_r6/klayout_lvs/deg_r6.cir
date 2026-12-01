@@ -1,0 +1,32 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:07
+
+.SUBCKT deg_r6 a0 a1 a2 a3 a4 a5 b0 b1 b2 b3 b4 b5 vss
+R$1 vss vss vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$2 \$12 \$15 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$3 \$13 \$24 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$4 \$12 b1 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$5 \$9 \$19 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$6 \$8 b5 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$7 \$7 a5 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$8 \$10 \$26 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$9 \$9 b4 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$10 \$6 \$19 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$11 \$6 a4 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$12 \$5 a3 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$13 \$4 a2 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$14 \$2 \$24 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$15 \$2 a0 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$16 \$5 \$26 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$17 \$3 \$15 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$18 \$11 \$16 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$19 \$10 b3 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$20 \$4 \$16 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$21 \$11 b2 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$22 \$3 a1 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$23 vss vss vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$24 vss vss vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$25 \$8 \$28 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$26 \$7 \$28 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$27 vss vss vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+R$28 \$13 b0 vss 36220 ppolyf_u_1k_6p0 L=36.22U W=1U
+.ENDS deg_r6

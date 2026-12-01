@@ -1,0 +1,25 @@
+network,half_swing_V,variation_pm_pct_at_0V_offset,c_mean_at_0V_fF_um2,offsets_V_with_le_3pct_in_high_C_state,window_edge_nearest_0V,variation_pm_pct_at_edge,c_mean_at_edge_fF_um2
+single cap_nmos_06v0,1.0,96.605,0.4001,+2.00..+3.50,+2.00,0.788,2.175
+single cap_nmos_06v0,2.0,96.658,0.753,+3.00..+3.50,+3.00,0.788,2.176
+antiparallel 2 x cap_nmos_06v0,1.0,93.349,0.8003,-3.50..+3.50,-2.00,0.775,2.212
+antiparallel 2 x cap_nmos_06v0,2.0,93.448,1.506,-3.50..+3.50,-3.00,0.775,2.213
+single cap_pmos_06v0,1.0,95.484,0.1582,-3.50..-2.25,-2.25,0.788,2.175
+single cap_pmos_06v0,2.0,96.658,0.6209,-3.50..-3.25,-3.25,0.788,2.176
+antiparallel 2 x cap_pmos_06v0,1.0,91.353,0.3165,-3.50..+3.50,-2.25,0.775,2.212
+antiparallel 2 x cap_pmos_06v0,2.0,93.528,1.242,-3.50..+3.50,-3.25,0.775,2.213
+single cap_nmos_06v0_b,1.0,34.412,1.731,+1.75..+3.50,+1.75,1.811,2.137
+single cap_nmos_06v0_b,2.0,60.151,1.58,+2.75..+3.50,+2.75,1.838,2.146
+antiparallel 2 x cap_nmos_06v0_b,1.0,7.790,3.463,none,,,
+antiparallel 2 x cap_nmos_06v0_b,2.0,15.478,3.16,none,,,
+single cap_pmos_06v0_b,1.0,48.120,1.659,-3.50..-1.50,-1.50,2.507,2.17
+single cap_pmos_06v0_b,2.0,63.999,1.516,-3.50..-2.50,-2.50,2.516,2.18
+antiparallel 2 x cap_pmos_06v0_b,1.0,10.839,3.319,-3.50..+3.50,-2.25,2.677,2.677
+antiparallel 2 x cap_pmos_06v0_b,2.0,15.268,3.031,-3.50..+3.50,-3.25,2.687,2.664
+n+p same orientation cap_nmos_06v0 + cap_pmos_06v0,1.0,93.415,0.5584,-3.50..+3.50,+2.00,0.775,2.212
+n+p same orientation cap_nmos_06v0 + cap_pmos_06v0,2.0,93.513,1.374,-3.50..+3.50,+3.00,0.775,2.213
+n+p opposite orientation cap_nmos_06v0 + cap_pmos_06v0,1.0,96.124,0.5584,+2.25..+3.50,+2.25,0.410,4.352
+n+p opposite orientation cap_nmos_06v0 + cap_pmos_06v0,2.0,96.658,1.374,+3.25..+3.50,+3.25,0.410,4.353
+n+p same orientation cap_nmos_06v0_b + cap_pmos_06v0_b,1.0,12.280,3.391,none,,,
+n+p same orientation cap_nmos_06v0_b + cap_pmos_06v0_b,2.0,16.490,3.096,+3.25..+3.50,+3.25,2.456,2.628
+n+p opposite orientation cap_nmos_06v0_b + cap_pmos_06v0_b,1.0,41.020,3.391,+1.50..+3.50,+1.50,2.754,4.295
+n+p opposite orientation cap_nmos_06v0_b + cap_pmos_06v0_b,2.0,62.069,3.096,+2.50..+3.50,+2.50,2.782,4.319

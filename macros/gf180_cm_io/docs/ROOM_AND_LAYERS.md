@@ -1,0 +1,114 @@
+# Room and layers in the gutted pads (item 4 of task G1-pad-devices)
+
+Pad coordinates in um: origin at the chip-side lower left corner of the 75 x 350 um cell, y = 0 at the chip edge,
+bond pad at y 2-62, **core edge at y = 350**. Base cell offset in the pad: (-0.16, 62.00) in `asig_in`,
+(-0.16, 61.91) in `asig_out` (gut report coordinates + offset = pad coordinates).
+
+Made by `macros/gf180_cm_io/scripts/free_zone.py` from `layout/klayout/custom_pads/*.gds.gz` (PDK open_pdks `e7a6777`);
+full tables in `free_zone_asig_in.md` and `free_zone_asig_out_norep.md`, numbers in the `.json`, drawings in the
+`.png` of this folder. Both pads differ by at most 0.25 um in every number below; the table gives `asig_in`, and
+`asig_out` where it differs. **[V]** = read from the GDS by that script.
+
+Rules used for "free" (stated margins, not a DRC run): devices 2.0 um from every existing COMP, Poly2, Nwell,
+implant, SAB, ISOSUB and ESD/latch-up/diode/resistor marker; Metal1 and Metal2 0.3 um from existing Metal1 resp.
+Metal2. Rectangles on a 0.25 um raster, conservative. Run the PDK DRC deck on anything placed there.
+
+## 1. Device zone (COMP / Poly2) [V]
+
+The zone is the frame above the output transistors around the resistor-and-diode block:
+
+| Name | x0 | y0 | x1 | y1 | Size | Note |
+| --- | --- | --- | --- | --- | --- | --- |
+| D0 | 2.5 | 209.75 | 72.5 | 264.5 (`out`: 264.25) | 70 x 54.75 | between the stub tops and the resistor block; crossed on Metal2 by the PAD strap x 36.5-38.5 (Metal2 only) |
+| D1 | 2.5 | 311.75 | 72.5 | 346.75 | 70 x 35 | between the resistor block and the core edge |
+| D2 | 2.5 | 264.5 | 20.25 | 311.75 | 17.75 x 47.25 | left of the resistor block |
+| D3 | 54.75 | 264.5 | 72.5 | 311.75 | 17.75 x 47.25 | right of the resistor block |
+| total | | | | | about 7960 um2 | gut report: largest free region 7520 um2 with the block standing in it |
+
+The resistor-and-diode block `comp018green_esd_cdm` occupies x 22.3-52.7, y 266.6-309.7 (its ISOSUB marker); with
+the 2 um margin, x 20.25-54.75, y 264.5-311.75 are taken.
+
+What borders the zone:
+
+- **Below:** the stub tops at y 209.72 (`asig_out` 209.62) and, under them, the PMOS of the output block (ISOSUB to
+  y 207.7).
+- **Top and sides:** a P+ substrate tap ring on COMP and Metal1 along the core edge (y 348.8-349.8) and both side
+  edges, on net **VSS** (the 3.3 V core ground; Metal1 traced to the VSS label). It is the substrate tie of the free
+  zone: the zone lies outside both ISOSUB regions, so a device placed there sits in the plain substrate, which the
+  pad ties to VSS. NMOS bulks of pad circuits that are meant to be on DVSS need their own DVSS taps; the substrate
+  joins VSS and DVSS resistively anyway (no deep n-well).
+- **Above:** Metal3 to Metal5 everywhere (the rails, section 3).
+
+## 2. Metal1 and Metal2 [V]
+
+| Layer | Free | Taken inside the zone |
+| --- | --- | --- |
+| Metal1 | the device zone D0-D3 entirely (Metal1 free rectangles: x 0.75-74.25, y 209.75-266.5 and y 309.75-348.5; x 0.75-22.5 and x 55-74.25 beside the block) | the resistor-and-diode block's own Metal1 (x 22.8-54.7, y 266.9-309.2); the VSS ring |
+| Metal2 | x 2.25-19.25 and x 52.5-74.25 over the full height y 210-350; x 19.25-36 and 39-52.5 for y 210-266.5; x 19.25-45.25 for y 312-350; **every x for y 333.3-350** | the **PAD strap x 36.5-38.5, y 209.75 to the block** (bond pad to the resistors); the `ana` stub and the block's Metal2 (x 19.7-49.5, y 266.5-333.0) |
+
+So Metal2 lanes from the zone to the core edge exist on both sides (x 2.25-19.25 and 52.5-74.25) at all heights,
+and across the whole width above y 333.3.
+
+## 3. Supply rails on Metal3, and where they can be tapped [V]
+
+Rails run across the full width of the pad (Metal3, with Metal4/5 above). A tap is a Via2 from Metal2 to the rail,
+so it needs free Metal2 under the rail; the last column gives those x intervals within the zone x 2.5-72.5.
+
+| Net | y0 | y1 | Metal2 free under the rail (Via2 tap windows, x) |
+| --- | --- | --- | --- |
+| DVSS | 198.0 | 205.0 | 10.93-36.2, 38.8-63.98 (`out`: 8.43-36.2, 38.8-66.61), 70.44-71.44 (over the output PMOS, beside the stubs) |
+| DVDD | 206.0 | 229.0 | 2.5-36.2, 38.8-72.5 |
+| DVSS | 230.0 | 245.0 | 2.5-36.2, 38.8-72.5 |
+| **VSS** | 246.0 | 253.0 | 2.5-36.2, 38.8-72.5 |
+| **VDD** | 254.0 | 261.0 | 2.5-36.2, 38.8-72.5 |
+| DVDD | 262.0 | 285.0 | 2.5-72.5 |
+| DVSS | 286.0 | 293.0 | 2.5-22.51, 52.49-72.5 |
+| DVDD | 294.0 | 301.0 | 2.5-22.51, 52.49-72.5 |
+| DVSS | 302.0 | 309.0 | 2.5-22.51, 25.11-36.68, 47.88-72.5 |
+| **VDD** | 310.0 | 317.0 | 2.5-45.29, 47.88-72.5 |
+| **VSS** | 318.0 | 325.0 | 2.5-45.29, 47.27-72.5 |
+| DVSS | 326.0 | 333.0 | 2.5-45.29, 47.88-72.5 |
+| DVDD | 334.0 | 341.0 | 2.5-72.5 |
+| DVSS | 342.0 | 348.39 | 2.5-72.5 |
+
+The 5 V ring (DVDD/DVSS) can be tapped in every band of the zone. The 3.3 V core rails VDD/VSS only at
+y 246-261 (over D0) and y 310-325 (over D1). The Metal2 VSS abutment strips at the side edges (x 0-0.45 and
+74.55-75, y 245.85-252.85 and 317.85-324.85) are part of the pad frame; leave them.
+
+## 4. Core-side pins
+
+The harness (`custom_pads/README.md`, branch `custom_padframe` of `tatzelbrumm/gf180mcu_ocd_chipalooza`) takes each
+core-side pin as a **Metal2 label on a shape that reaches the core edge y = 350**, direction from the Verilog module.
+The placeholders put them at y 348.4-350, 0.38 um wide, at x = 20, 25, 30, ... um. The core edge is free on Metal2
+over the whole width (x 0-75) [V], and Metal2 is free over the whole width from y 333.3 up, so these positions work
+as they are and can be routed down either side lane. Pin lists (plan section 3): input pad `outp outn vcm vref iref
+en_3v3 en_3v3_b`, output pad `vinp vinn vref iref en_3v3 en_3v3_b`.
+
+## 5. The 17 open stubs [V]
+
+Metal2 stubs (labelled in the base cell); extent = the base cell's own Metal1 + Metal2 shapes of the stub net, label
+at the top. All 17 agree with the gut reports in extent and label position within 6 nm, in both pads.
+
+| Stub | x0 | x1 | y0 | y1 (top, `in` / `out`) | Gate group |
+| --- | --- | --- | --- | --- | --- |
+| `ng0` | 4.875 | 5.375 | 204.005 / 203.915 | 209.715 / 209.615 | NMOS finger 0 |
+| `ng1` | 5.775 | 6.275 | 204.005 / 203.915 | 209.715 / 209.615 | NMOS finger 1 |
+| `ng2` | 6.675 | 7.175 | 204.005 / 203.915 | 209.715 / 209.615 | NMOS finger 2 (`nrep` in `asig_out`) |
+| `ng3` | 7.575 | 8.115 | 204.005 / 203.915 | 209.715 / 209.615 | NMOS finger 3 (`nrep` in `asig_out`) |
+| `ng4` | 66.895 | 67.435 | 204.005 / 203.915 | 209.715 / 209.615 | NMOS finger 4 |
+| `ng5` | 67.835 | 68.335 | " | " | NMOS finger 5 |
+| `ng6` | 68.735 | 69.235 | " | " | NMOS finger 6 |
+| `ng7` | 69.635 | 70.135 | " | " | NMOS finger 7 |
+| `pg0` | 11.54 | 19.28 | 186.4 / 194.07 | 209.715 / 209.615 | PMOS fingers 0, 1 (leg P0) |
+| `pg1` | 20.4 | 21.21 | " | " | PMOS finger 2 |
+| `pg2` | 24.58 | 28.08 | " | " | PMOS finger 3 |
+| `pg3` | 29.225 | 36.94 | " | " | PMOS fingers 4, 5 (leg P2; `prep` in `asig_out`) |
+| `pg4` | 38.07 | 45.79 | " | " | PMOS fingers 6, 7 (leg P3) |
+| `pg5` | 46.915 | 50.42 | " | " | PMOS finger 8 |
+| `pg6` | 53.81 | 54.62 | " | " | PMOS finger 9 |
+| `pg7` | 55.745 | 63.485 | " | " | PMOS fingers 10, 11 (leg P5) |
+| `ana` | 19.73 | 37.975 | 292.1 / 292.01 | 309.805 / 309.715 | protected node of the resistor block; label at x 37.475 |
+
+Exact values per pad, including the label points, are in the `.md` / `.json` files next to this one. The NMOS stubs
+are 0.5 um wide at 0.9 um pitch in two groups at the side edges; the PMOS stubs are the wide Metal1/Metal2 straps over
+the PMOS row, all ending at the same height. Everything above the stub tops is free (section 1).
