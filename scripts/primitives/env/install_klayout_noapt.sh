@@ -16,6 +16,7 @@
 # Result: /usr/local/bin/klayout (wrapper; sets LD_LIBRARY_PATH and QT_QPA_PLATFORM=offscreen without a display),
 # /usr/lib/klayout (the binary's RUNPATH), /opt/klayout-0.30.12. Idempotent: does nothing if `klayout -b` already runs Ruby.
 # Usage: bash scripts/primitives/env/install_klayout_noapt.sh     (as root; about 1 minute)
+# The normal repair (apt working again) is scripts/env/repair_setup.sh on branch migration.
 set -e
 V=0.30.12; R=/opt/klayout-$V; W=/var/tmp/klayout-noapt
 if command -v klayout >/dev/null 2>&1 && echo 'puts "RUBY_OK"' > /var/tmp/.kl_t.rb \
