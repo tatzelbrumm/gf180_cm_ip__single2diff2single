@@ -44,3 +44,9 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   shared unit cell (COMMON_RULES, 36de556); asked for compact/split outlines, a moved resistor-and-diode block
   variant (g1-pad-devices), the input pad's next cuts. Told l1 array sessions once about the two separate
   generator cores (task asks for one shared): no rewrite now, common conventions instead.
+- 17:55: accepted and merged `l1-nmos-arrays` f6ebf43 (six primitives) and `l1-logic-macros` eb83fc1 (xgate,
+  level_shift_5v, hv_inv_1) (`0affd34`). Fail-safe: harness shifters latch with vdd_3v3 off (l1-logic-macros and
+  g2-slot independently); l1-logic-macros to port the IHP fail-safe shifter (authorized exception) first.
+  Back-annotations passed: MCS/MCL nf 2, NBPC strip (g2-slot); SX/SY nf 8, CX/CY nf 4 (g2-output-pad).
+  g2-slot DEVICES.md v2 (0c6abd5, bandgap added, under-art 16980/17000 um2) passed to the primitive sessions.
+  Pending acceptance: g1-pad-devices item 5 (harness views, 70fe67a).
