@@ -1,0 +1,7 @@
+* reference netlist of nmirror_tree_s2d_pad for KLayout LVS (gf180prim)
+.SUBCKT nmirror_tree_s2d_pad ni vbp vss vbpc
+M0 ni ni vss vss nfet_06v0 W=6u L=6u
+M1 vbp ni vss vss nfet_06v0 W=6u L=6u
+M2 vbpc ni vss vss nfet_06v0 W=2.4u L=6u
+M3 vss ni vss vss nfet_06v0 W=6u L=6u
+.ENDS nmirror_tree_s2d_pad

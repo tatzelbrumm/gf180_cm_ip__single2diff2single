@@ -29,12 +29,12 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: ncasc_d2s_pad                   |Circuit 2: ncasc_d2s_pad                   
 -------------------------------------------|-------------------------------------------
-b                                          |b                                          
-y                                          |y                                          
-l1                                         |l1                                         
-vbnc                                       |vbnc                                       
 vss                                        |vss                                        
+vbnc                                       |vbnc                                       
+y                                          |y                                          
+b                                          |b                                          
 x                                          |x                                          
+l1                                         |l1                                         
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes ncasc_d2s_pad and ncasc_d2s_pad are equivalent.

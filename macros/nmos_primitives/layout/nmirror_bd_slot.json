@@ -254,7 +254,12 @@
   ],
   "dummy_gate": "bd",
   "end_dummies": 1,
-  "extra": {}
+  "extra": {},
+  "side": {},
+  "gates": {
+   "BD": "bd",
+   "BM": "bd"
+  }
  },
  "centroids": {
   "vss bd vss": {
