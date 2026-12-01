@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 14:50; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 14:54; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -9608,7 +9608,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git pu
 
 </details>
 
-*[Add the journal entry, update the chat log and push the notes branch (in the cloud container).]*
+*[Add the journal entry, update the chat log and push the notes branch (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -9641,6 +9641,72 @@ open(p,'w').write(s.replace(a,e+a))
 EOF
 python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1
 cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 33, chat log brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7
+```
+
+</details>
+
+The plan now follows your method. It is section 9 of `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` on the branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, and where it disagrees with earlier sections, section 9 holds.
+
+**What changed**
+
+- **Stages.** Schematics are brought to work roughly and publish a device table as soon as sizes are plausible. Layout does not wait for verification.
+- **Primitives start on day one.** Each primitive is a parametric generator, so the specialists begin from provisional sizes taken from the IHP netlists and regenerate when a device table changes. There are three primitive sessions:
+  - pad unit cells and capacitors;
+  - mirrors and cascodes;
+  - slot devices.
+- **Integration by stretto, one session per block.** I read your term as: where two primitives meet, their boundary structures overlap instead of standing side by side (one shared guard-ring segment, shared taps, merged wells of equal potential, dummies serving both neighbours). Correct me if you mean more than that.
+- **Tools.** KLayout is primary, Magic and netgen secondary. A foundation session decides by trial in its first hours whether KLayout layout-versus-schematic works for plain 6 V devices; if not, only that check falls back to Magic. Anything containing the pad's silicide-blocked transistors is checked with Magic regardless.
+- **References.** Oguey-Aebischer is primary, the bandgap the fallback, with selection logic in the current distribution. If only one is ready in time, it is the Oguey-Aebischer one.
+- **Fallback.** The slot ships with the two placeholder pads and carries bias test and characterisation structures. I took "the hand-off repository" to be `tatzelbrumm/gf180_cm_slot16`, and copied its pad files byte for byte into `layout/klayout/custom_pads/placeholders_from_gf180_cm_slot16/`.
+
+Two things to know about the fallback pads:
+
+- They carry the same cell names as my gutted versions one folder up; the README there warns against mixing the two sets.
+- Their digital control inputs are not tied off, which must be closed before such a version ships.
+
+**Task files** are in `docs/launch/`: the common rules, four foundation tasks, three schematic tasks, one for the three primitive sessions and one for the integration sessions.
+
+**Starting.** I read your last messages as corrections to the plan, not yet as the go you said you would give after reviewing. One word from you starts ten sessions together on Opus 5.5: four foundation, three schematic, three primitive. Tell me the effort level with it; without one they run at Opus 5.5's default, medium.
+
+## Turn 32 — 2026-12-01 14:54
+
+**User:**
+
+Tying off digital control inputs are an easy task towards the very end, as decisions what options and test modes can be implemented in time may get decided on very short notice.
+
+**Assistant:**
+
+*[Record that tie-offs and the choice of test modes come last; update the chat log; push both branches (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; cd /home/user/gf180_cm_ip__single2diff2single; python3 -I - <<'EOF'
+def sub(p, pairs):
+    s=open(p).read()
+    for a,b in pairs:
+        assert s.count(a)==1, (p,a[:60]); s=s.replace(a,b)
+    open(p,'w').write(s)
+sub('docs/MIGRATION_ASSESSMENT_AND_PLAN.md',[
+("`layout/klayout/custom_pads/placeholders_from_gf180_cm_slot16/` (byte copies, checksums, README). One point must be\nclosed before such a version ships: the placeholders' digital control inputs are not tied off.",
+ "`layout/klayout/custom_pads/placeholders_from_gf180_cm_slot16/` (byte copies, checksums, README). The placeholders'\ndigital control inputs are not tied off yet. The owner (2026-12-01): tying them off is \"an easy task towards the\nvery end, as decisions what options and test modes can be implemented in time may get decided on very short\nnotice.\" So the tie-offs, and with them the choice of options and test modes, are the last step of stage H and\nare kept open until then; the slot's control logic is built so that its mode inputs can be reassigned late."),
+])
+sub('docs/launch/G2_slot_TASK.md',[
+("4. **Enable and mode control**:","4. **Enable and mode control** (which options and test modes ship is decided by the owner at short notice near\n   the end, so keep the mode decoding in one small block whose inputs can be reassigned or tied off late):"),
+])
+sub('layout/klayout/custom_pads/placeholders_from_gf180_cm_slot16/README.md',[
+("`tatzelbrumm/gf180mcu_ocd_chipalooza`). A version that ships must tie them to defined levels.",
+ "`tatzelbrumm/gf180mcu_ocd_chipalooza`). A version that ships must tie them to defined levels; the owner has put\nthat step at the very end, when the options and test modes are decided."),
+])
+EOF
+git add docs layout; git commit -q -m "docs : tie-offs of the pads' digital controls and the choice of test modes are the last step (owner, 2026-12-01)
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git ls-remote origin refs/heads/pad_esd_exploration | cut -c1-7
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; cd $N; git fetch -q origin sudel_buecher; git merge -q --ff-only origin/sudel_buecher; ( cd sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1 ); git add sudelbuecher; git commit -q -m "sudelbuecher : pad structures chat log brought up to date
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7
