@@ -1,0 +1,44 @@
+# views regenerated with the label fix (make_harness_views.py of aeab8ef); old = migration @ afa32f0 views; rt = Magic round trip written by the generator
+== gf180_cm_io__asig_in GDS old vs new (new bytes = regenerated, timestamps only; committed bytes are the old ones)
+layers compared 30; layers with XOR differences 0; texts only in A 0, only in B 0
+IDENTICAL
+== gf180_cm_io__asig_in GDS vs Magic round trip from the new .mag
+layers compared 30; layers with XOR differences 0; texts only in A 0, only in B 0
+IDENTICAL
+== gf180_cm_io__asig_in LEF old vs new
+identical
+== gf180_cm_io__asig_out GDS old vs new (new bytes = regenerated, timestamps only; committed bytes are the old ones)
+layers compared 30; layers with XOR differences 0; texts only in A 0, only in B 0
+IDENTICAL
+== gf180_cm_io__asig_out GDS vs Magic round trip from the new .mag
+layers compared 30; layers with XOR differences 0; texts only in A 0, only in B 0
+IDENTICAL
+== gf180_cm_io__asig_out LEF old vs new
+identical
+== mag diff
+-rlabel metal2 s 4038 69840 4038 69840 4 outp
++rlabel metal2 s 4000 69680 4076 70000 0 outp
+-rlabel metal2 s 5038 69840 5038 69840 4 outn
++rlabel metal2 s 5000 69680 5076 70000 0 outn
+-rlabel metal2 s 6038 69840 6038 69840 4 vcm
++rlabel metal2 s 6000 69680 6076 70000 0 vcm
+-rlabel metal2 s 7038 69840 7038 69840 4 vref
++rlabel metal2 s 7000 69680 7076 70000 0 vref
+-rlabel metal2 s 8038 69840 8038 69840 4 iref
++rlabel metal2 s 8000 69680 8076 70000 0 iref
+-rlabel metal2 s 9038 69840 9038 69840 4 en_3v3
++rlabel metal2 s 9000 69680 9076 70000 0 en_3v3
+-rlabel metal2 s 10038 69840 10038 69840 4 en_3v3_b
++rlabel metal2 s 10000 69680 10076 70000 0 en_3v3_b
+-rlabel metal2 s 4038 69840 4038 69840 4 vinp
++rlabel metal2 s 4000 69680 4076 70000 0 vinp
+-rlabel metal2 s 5038 69840 5038 69840 4 vinn
++rlabel metal2 s 5000 69680 5076 70000 0 vinn
+-rlabel metal2 s 6038 69840 6038 69840 4 vref
++rlabel metal2 s 6000 69680 6076 70000 0 vref
+-rlabel metal2 s 7038 69840 7038 69840 4 iref
++rlabel metal2 s 7000 69680 7076 70000 0 iref
+-rlabel metal2 s 8038 69840 8038 69840 4 en_3v3
++rlabel metal2 s 8000 69680 8076 70000 0 en_3v3
+-rlabel metal2 s 9038 69840 9038 69840 4 en_3v3_b
++rlabel metal2 s 9000 69680 9076 70000 0 en_3v3_b

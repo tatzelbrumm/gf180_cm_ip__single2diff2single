@@ -1,0 +1,31 @@
+# make lvs-padframe, comp_gf180mcu_padframe.out: this run (gutted pads) vs run 4 of chipalooza_artifacts_run4 (placeholder pads)
+== run4 /var/tmp/hh/baseline/run4_comp_gf180mcu_padframe.out
+   gf180mcu_ocd_io__in_c : Netlists match with 26 symmetries.
+   gf180mcu_ocd_io__bi_24t : Netlists match with 26 symmetries.
+   gf180mcu_ocd_io__dvss : Netlists match uniquely.
+   gf180mcu_ocd_io__asig_5p0 : Netlists match uniquely.
+   gf180mcu_ocd_io__vss : Netlists match uniquely with port errors.
+   gf180mcu_ocd_io__cor : Netlists match uniquely.
+   gf180_cm_io__asig_in : Netlists match with 26 symmetries.
+   gf180_cm_io__asig_out : Netlists match with 26 symmetries.
+      gf180mcu_padframe Net: pad_clk/DVSS |Net: vss3v3 
+      gf180mcu_padframe (no matching net) |Net: vdd3v3 
+   gf180mcu_padframe : Netlists do not match.
+   gf180mcu_padframe : Final result: Netlists do not match.
+== this /var/tmp/hh/harness/validate/comp_gf180mcu_padframe.out
+   gf180mcu_ocd_io__dvss : Netlists match uniquely.
+   gf180mcu_ocd_io__asig_5p0 : Netlists match uniquely.
+   gf180mcu_ocd_io__bi_24t : Netlists match with 26 symmetries.
+   gf180mcu_ocd_io__vss : Netlists match uniquely with port errors.
+   gf180mcu_ocd_io__cor : Netlists match uniquely.
+   gf180mcu_ocd_io__in_c : Netlists match with 26 symmetries.
+      gf180_cm_io__asig_in Net: DVDD_uq18 |(no matching net) 
+      gf180_cm_io__asig_in Net: DVSS_uq16 |(no matching net) 
+   gf180_cm_io__asig_in : Netlists do not match.
+      gf180_cm_io__asig_out Net: DVDD_uq17 |(no matching net) 
+      gf180_cm_io__asig_out Net: DVSS_uq16 |(no matching net) 
+   gf180_cm_io__asig_out : Netlists do not match.
+      gf180mcu_padframe Net: pad_clk/DVSS |Net: vss3v3 
+      gf180mcu_padframe (no matching net) |Net: vdd3v3 
+   gf180mcu_padframe : Netlists do not match.
+   gf180mcu_padframe : Final result: Netlists do not match.

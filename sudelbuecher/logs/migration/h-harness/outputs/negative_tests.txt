@@ -1,0 +1,20 @@
+# command: for each case: python3 -I scripts/harness/build_handoff.py --slot-src <gf180_cm_slot16 0033b25>/final/gds/slot_16.gds --pads-src macros/gf180_cm_io/harness/gf180_cm_io --blocks <case>.json --out <scratch>; synthetic blocks made by a KLayout snippet (case files in neg_cases/)
+### ok_shield_circuit
+BUILD_HANDOFF ok
+### m5_in_box
+CHECK papst_m45  FAIL  Metal5/Via4 of blocks in the papst_text box: {'circuit:81/0': 25.0}; Metal4/Via3 of non-shield blocks there: 0
+BUILD_HANDOFF FAIL
+### m4_circuit_in_box
+CHECK papst_m45  FAIL  Metal5/Via4 of blocks in the papst_text box: 0; Metal4/Via3 of non-shield blocks there: {'circuit:46/0': 25.0}
+BUILD_HANDOFF FAIL
+### in_aloisius
+CHECK aloisius   FAIL  block area in the aloisius_art box (um2): {'circuit:34/0': 25.0}
+BUILD_HANDOFF FAIL
+### outside_outline
+CHECK top        FAIL  top cells ['slot_16'], bbox (0,0;1277,412.71)
+CHECK inside     FAIL  block area outside the slot outline (um2): {'circuit:34/0': 13.649999999999999}
+BUILD_HANDOFF FAIL
+### m3_warn_and_m4_outside
+CHECK papst_m3   WARN  Metal3 of circuit blocks in the papst_text box (um2): {'circuit:42/0': 25.0}
+CHECK upper      WARN  Metal4/Metal5 of circuit blocks outside the papst_text box (um2): {'circuit:46/0': 50.0}
+BUILD_HANDOFF ok
