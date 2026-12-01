@@ -1,0 +1,8 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:22
+
+.SUBCKT pmos_d2s_bias_tails vbn vbnc vbp vdd
+M$1 vbn vbp vdd vdd pfet_06v0 L=6U W=8U AS=2.44P AD=2.44P PS=12.44U PD=12.44U
+M$5 vdd vbp vdd vdd pfet_06v0 L=6U W=8U AS=2.44P AD=2.44P PS=14.88U PD=14.88U
+M$9 vbp vbp vdd vdd pfet_06v0 L=6U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$13 vbnc vbp vdd vdd pfet_06v0 L=6U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+.ENDS pmos_d2s_bias_tails

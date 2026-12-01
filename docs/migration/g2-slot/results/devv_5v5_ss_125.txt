@@ -1,0 +1,39 @@
+## default, ring 5.5 V, ss, 125 C: 103 devices (0 without node data)
+  5.500 V  xs.xr.xc.xcy  nfet_06v0  vgs=1.14 vgd=3.66 vds=4.80 vbs=0.70 vbd=5.50
+  5.500 V  xs.xr.xr.xf  nfet_06v0  vgs=1.02 vgd=3.66 vds=4.68 vbs=0.82 vbd=5.50
+  5.500 V  xs.xbg.xms1  pfet_06v0  vgs=0.00 vgd=5.50 vds=5.50 vbs=0.00 vbd=5.50
+  5.500 V  xs.xbg.xspg  pfet_06v0  vgs=5.50 vgd=5.50 vds=0.00 vbs=0.00 vbd=0.00
+  5.500 V  xs.xc.xh1.xn  nfet_06v0  vgs=5.50 vgd=5.50 vds=0.00 vbs=0.00 vbd=0.00
+  5.500 V  xs.xbg.xsks  nfet_06v0  vgs=5.50 vgd=5.50 vds=0.00 vbs=0.00 vbd=0.00
+  5.500 V  xs.xc.xh1.xp  pfet_06v0  vgs=2.20 vgd=5.50 vds=3.30 vbs=0.00 vbd=3.30
+  5.500 V  xs.xbg.xms3  nfet_06v0  vgs=0.00 vgd=5.50 vds=5.50 vbs=0.00 vbd=5.50
+  5.500 V  xs.xoa.xms1a  pfet_06v0  vgs=5.50 vgd=4.48 vds=1.02 vbs=0.00 vbd=1.02
+  5.500 V  xs.xbg.xnb  nfet_06v0  vgs=0.19 vgd=5.31 vds=5.50 vbs=0.00 vbd=5.50
+  5.498 V  xs.xoa.xms1b  pfet_06v0  vgs=4.48 vgd=0.00 vds=4.48 vbs=1.02 vbd=5.50
+  5.309 V  xs.xbg.xpac  pfet_06v0  vgs=0.03 vgd=5.31 vds=5.28 vbs=0.03 vbd=5.31
+## bg_select, ring 5.5 V, ss, 125 C: 103 devices (0 without node data)
+  5.500 V  xs.xbg.xms1  pfet_06v0  vgs=5.50 vgd=0.00 vds=5.50 vbs=0.00 vbd=5.50
+  5.500 V  xs.xc.xh1.xp  pfet_06v0  vgs=2.20 vgd=5.50 vds=3.30 vbs=0.00 vbd=3.30
+  5.500 V  xs.xc.xh1.xn  nfet_06v0  vgs=5.50 vgd=5.50 vds=0.00 vbs=0.00 vbd=0.00
+  5.500 V  xs.xr.xc.xcy  nfet_06v0  vgs=1.09 vgd=3.78 vds=4.87 vbs=0.63 vbd=5.50
+  5.500 V  xs.xr.xr.xf  nfet_06v0  vgs=0.98 vgd=3.78 vds=4.76 vbs=0.74 vbd=5.50
+  5.500 V  xs.xoa.xsvpg  pfet_06v0  vgs=5.50 vgd=5.50 vds=0.00 vbs=0.00 vbd=0.00
+  5.500 V  xs.xoa.xms1b  pfet_06v0  vgs=1.08 vgd=5.50 vds=4.42 vbs=1.08 vbd=5.50
+  5.500 V  xs.xoa.xsks  nfet_06v0  vgs=5.50 vgd=5.50 vds=0.00 vbs=0.00 vbd=0.00
+  5.435 V  xs.xoa.xp8c  pfet_06v0  vgs=0.25 vgd=4.96 vds=5.21 vbs=0.22 vbd=5.43
+  5.300 V  xs.xoa.xp2c  pfet_06v0  vgs=0.18 vgd=4.82 vds=5.00 vbs=0.30 vbd=5.30
+  5.022 V  xs.xoa.xmc10  nfet_06v0  vgs=0.13 vgd=4.82 vds=4.95 vbs=0.07 vbd=5.02
+  5.022 V  xs.xoa.xms3  nfet_06v0  vgs=0.00 vgd=5.02 vds=5.02 vbs=0.00 vbd=5.02
+## v3_off_en1, ring 5.5 V, ss, 125 C: 103 devices (0 without node data)
+  5.500 V  xs.xr.xc.xcy  nfet_06v0  vgs=1.30 vgd=3.24 vds=4.54 vbs=0.96 vbd=5.50
+  5.500 V  xs.xr.xr.xf  nfet_06v0  vgs=1.15 vgd=3.24 vds=4.39 vbs=1.11 vbd=5.50
+  5.500 V  xs.xoa.xms1a  pfet_06v0  vgs=5.50 vgd=4.48 vds=1.02 vbs=0.00 vbd=1.02
+  5.500 V  xs.xbg.xms1  pfet_06v0  vgs=5.50 vgd=0.00 vds=5.50 vbs=0.00 vbd=5.50
+  5.500 V  xs.xc.xh1.xp  pfet_06v0  vgs=5.50 vgd=5.50 vds=0.00 vbs=0.00 vbd=0.00
+  5.500 V  xs.xc.xh1.xn  nfet_06v0  vgs=5.50 vgd=5.50 vds=0.00 vbs=0.00 vbd=0.00
+  5.500 V  xs.xd.xps1  pfet_06v0  vgs=5.50 vgd=5.50 vds=0.00 vbs=0.00 vbd=0.00
+  5.500 V  xs.xd.xps2  pfet_06v0  vgs=5.50 vgd=5.50 vds=0.00 vbs=0.00 vbd=0.00
+  5.498 V  xs.xoa.xms1b  pfet_06v0  vgs=4.48 vgd=0.00 vds=4.48 vbs=1.02 vbd=5.50
+  4.814 V  xs.xoa.xp8c  pfet_06v0  vgs=1.46 vgd=2.30 vds=3.76 vbs=1.05 vbd=4.81
+  4.433 V  xs.xoa.xp2c  pfet_06v0  vgs=1.46 vgd=1.92 vds=3.38 vbs=1.06 vbd=4.43
+  4.296 V  xs.xbg.xms3  nfet_06v0  vgs=0.00 vgd=4.30 vds=4.30 vbs=0.00 vbd=4.30

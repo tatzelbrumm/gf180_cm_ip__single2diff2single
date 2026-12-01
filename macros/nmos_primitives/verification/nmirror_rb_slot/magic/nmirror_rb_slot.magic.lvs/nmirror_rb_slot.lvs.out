@@ -1,0 +1,42 @@
+
+Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0 and nfet_06v0 are equivalent.
+
+Class nmirror_rb_slot (0):  Merged 14 parallel devices.
+Subcircuit summary:
+Circuit 1: nmirror_rb_slot                 |Circuit 2: nmirror_rb_slot                 
+-------------------------------------------|-------------------------------------------
+nfet_06v0 (20->6)                          |nfet_06v0 (6)                              
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: nmirror_rb_slot                 |Circuit 2: nmirror_rb_slot                 
+-------------------------------------------|-------------------------------------------
+vss                                        |vss                                        
+ni                                         |ni                                         
+gh                                         |gh                                         
+vbp                                        |vbp                                        
+vref                                       |vref                                       
+xp                                         |xp                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nmirror_rb_slot and nmirror_rb_slot are equivalent.
+
+Final result: Circuits match uniquely.
+.

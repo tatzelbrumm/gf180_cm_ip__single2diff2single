@@ -1,0 +1,23 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:07
+
+.SUBCKT pmos_unit_array4 u0_gn u0_gp u0_sa u0_sb u0_x u0_y u1_gn u1_gp u1_sa
++ u1_sb u1_x u1_y u2_gn u2_gp u2_sa u2_sb u2_x u2_y u3_gn u3_gp u3_sa u3_sb
++ u3_x u3_y vbp vdd
+M$1 u3_y u3_gp u3_sa u3_sa pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$3 vdd vbp vdd vdd pfet_06v0 L=6U W=16U AS=4.88P AD=4.88P PS=29.76U PD=29.76U
+M$7 u2_sb vbp vdd vdd pfet_06v0 L=6U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$11 u2_x u2_gn u2_sb u2_sb pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$13 u3_sa vbp vdd vdd pfet_06v0 L=6U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$17 u1_sa vbp vdd vdd pfet_06v0 L=6U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$25 u1_x u1_gp u1_sa u1_sa pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$27 u0_sb vbp vdd vdd pfet_06v0 L=6U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$31 u0_x u0_gn u0_sb u0_sb pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$33 u3_x u3_gn u3_sb u3_sb pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$39 u2_sa vbp vdd vdd pfet_06v0 L=6U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$43 u2_y u2_gp u2_sa u2_sa pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$45 u3_sb vbp vdd vdd pfet_06v0 L=6U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$49 u1_sb vbp vdd vdd pfet_06v0 L=6U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$57 u1_y u1_gn u1_sb u1_sb pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$59 u0_sa vbp vdd vdd pfet_06v0 L=6U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$63 u0_y u0_gp u0_sa u0_sa pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+.ENDS pmos_unit_array4

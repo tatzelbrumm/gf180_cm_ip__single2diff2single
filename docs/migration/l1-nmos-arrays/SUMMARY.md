@@ -1,0 +1,88 @@
+# Summary of session `l1-nmos-arrays`
+
+Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l1-nmos-arrays` (from `migration`, merged
+again at 160eb85). Running log: branch `sudel_buecher`, `sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md`.
+
+## At the top: assumptions and departures
+
+1. **Own array generator, not `gf180prim.mos`.** This session's generator,
+   `scripts/primitives/nmos/mos_array.py`, was written before `g1-klayout-flow` published `gf180prim`. Its
+   polarity is a parameter, but only the N branch is verified. It is now in this session's own folder
+   `scripts/primitives/nmos/`, so it collides neither with `gf180prim` nor with an `l1-pmos-arrays` file of the
+   same name. The checks do use the shared library: `gf180prim.checks.run_all` and `gf180prim.netlist.Netlist`.
+   Moving the geometry onto `gf180prim.mos` is open; I asked the coordinator whether that is wanted, since the
+   cells already pass the PDK decks.
+2. **Finger counts are layout decisions where they differ from the schematics.** Total W and L follow the
+   schematics; how they are split into fingers does not always:
+   - `oa_triode_slot`: nf 2 instead of 1.
+   - `nsink_d2s_pad`: nf 8 instead of 6.
+   - `ncasc_d2s_pad`: nf 4 instead of 2.
+   - NBPC of the tree: its own strip of 2 x 1.2 um, outside the common centroid.
+
+   Details are in `PRIMITIVES.md`, "Sizes and where they come from". The schematic sessions should back-annotate.
+3. **Tools.** Until 17:10 UTC the container could not run the PDK decks, because its setup had lost its apt step.
+   The checks of that period are Python ports, kept in `scripts/primitives/nmos/ports/`. Since
+   `scripts/env/repair_setup.sh` (from `migration`) ran, every primitive is checked with the PDK decks and with
+   Magic and netgen.
+
+## Acceptance checks (task file `docs/launch/L1_primitives_TASK.md`)
+
+One command for all of it:
+`export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; python3 scripts/primitives/nmos/run_nmos.py all`.
+Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_primitives/verification/<name>/`.
+
+| Primitive | W x H (um) | PDK KLayout DRC | PDK KLayout LVS | Magic DRC | Magic + netgen | Doc + picture |
+| --- | --- | --- | --- | --- | --- | --- |
+| `nmirror_tree_slot` | 137.74 x 9.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_tree_pad` | 86.50 x 15.68 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `oa_npair_slot` | 93.38 x 12.43 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `oa_triode_slot` | 113.62 x 7.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsink_d2s_pad` | 72.58 x 18.98 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `ncasc_d2s_pad` | 41.48 x 15.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_rb_slot` | 139.18 x 10.43 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_bd_slot` | 71.02 x 8.03 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nfold_rb_slot` | 40.26 x 18.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `oa_nsmall_slot` | 14.28 x 19.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsw_rb_slot` | 9.96 x 10.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+
+All of these are verified: they are read from the logs (`DRC RESULT: SUCCESS (0 violations)`,
+`Congratulations! Netlists match.`, `COUNT: 0`, `Circuits match uniquely`), not from exit codes. The LVS deck
+also rejects broken versions of `oa_npair_slot`: a Metal2 short, a cut gate and a missing via
+(`macros/nmos_primitives/verification/negative_pdk_lvs.txt`).
+
+## The three first criteria
+
+These are layout primitives; headroom at 3.0 V, device voltages at 5.5 V and pad-pin behaviour belong to the
+schematic sessions. What the layout contributes:
+
+- Every device is `nfet_06v0`, and Dualgate covers each whole cell.
+- The bulk of every device is the ring net `vss`. No deep n-well is used.
+- Gate lengths are as in the schematics, all at least 2 um, above the 0.7 um minimum (`PL.2_MV`).
+
+## Open problems
+
+- **Width in the pads.** `nmirror_tree_pad` is 86.5 um wide, above the about 70 um of a pad, because L = 6 um
+  makes the fingers 6.6 um apart. Options: a third row, or the tree in the slot instead of in each pad.
+  `nsink_d2s_pad` is 72.6 um wide.
+- **Slot height.** All slot primitives are 7.5 to 19.3 um high, inside the 33 um target. The two longest are
+  `nmirror_rb_slot` (139 um) and `nmirror_tree_slot` (138 um).
+- **Not yet drawn:**
+  - the input pad's devices (from `claude/g2-input-pad`);
+  - the output pad's tree diodes BN, BNC and the DC stack, and its switches (SB, SABN, TGN, TDN);
+  - the bandgap's NMOS pair (`g2-slot` `DEVICES.md` v2).
+- **Replica row offsets.** In `nmirror_rb_slot`, NI and SY have odd finger counts. Each therefore has one
+  finger next to the centre and sits about 2 um off the common centroid (`PRIMITIVES.md`, centroids).
+  SF has its own strip of 2 x 1.0 um.
+- **Antenna and density** rule decks are excluded, as in `FLOW.md`.
+
+## Rerun
+
+```
+cd <repository root>
+bash scripts/env/repair_setup.sh                 # only if klayout / magic are missing (FLOW.md, section 0)
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD
+python3 scripts/primitives/nmos/run_nmos.py all  # generate, PDK DRC + LVS, Magic DRC, netgen LVS, pictures
+python3 scripts/primitives/nmos/run_nmos.py all --ports   # also this session's Python ports and their tests
+python3 scripts/primitives/nmos/doc_nmos.py      # docs/migration/l1-nmos-arrays/PRIMITIVES.md
+python3 scripts/primitives/nmos/nmos_arrays.py oa_npair_slot --out /tmp/x w=4 l=2 reps=2   # other sizes
+```

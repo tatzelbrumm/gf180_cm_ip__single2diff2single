@@ -1,0 +1,25 @@
+* g1-devices item 2: model against the foundry spec table (Vt0, Idsat at |Vds| = |Vgs| = 6 V, Ioff at |Vds| = 6.6 V) for one device
+* the placeholders between at-signs are filled in by run_limits_check.py
+@HEADER@
+vd d 0 0
+vg g 0 0
+x1 d g 0 0 @DEV@ w=10u l=@L@u nf=1
+.control
+set filetype=ascii
+shell rm -f @OUT@
+* linear Vt0: Vds = 0.1 V, Vgs sweep, extrapolate at maximum gm
+alter vd dc = @SGN@0.1
+dc vg @SGN@0 @SGN@3 @SGN@0.01
+wrdata @OUT@.lin i(vd)
+* Idsat at Vgs = Vds = 6 V
+alter vd dc = @SGN@6
+alter vg dc = @SGN@6
+op
+echo $&@m.x1.m0[id] > @OUT@.idsat
+* Ioff at Vgs = 0, Vds = 6.6 V
+alter vd dc = @SGN@6.6
+alter vg dc = 0
+op
+echo $&@m.x1.m0[id] > @OUT@.ioff
+.endc
+.end

@@ -1,0 +1,55 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1792612534
+<< nwell >>
+rect 575 -620 1191 218
+<< mvpsubdiff >>
+rect 618 -1089 1155 -1073
+rect 618 -1136 648 -1089
+rect 1075 -1136 1155 -1089
+rect 618 -1152 1155 -1136
+<< mvnsubdiff >>
+rect 617 147 1156 163
+rect 617 100 648 147
+rect 1081 100 1156 147
+rect 617 83 1156 100
+<< mvpsubdiffcont >>
+rect 648 -1136 1075 -1089
+<< mvnsubdiffcont >>
+rect 648 100 1081 147
+<< metal1 >>
+rect 617 147 1156 169
+rect 617 100 648 147
+rect 1081 100 1156 147
+rect 617 19 1156 100
+rect 713 -429 825 19
+rect 978 -497 1025 -50
+rect 830 -547 900 -518
+rect 678 -626 900 -547
+rect 830 -705 900 -626
+rect 978 -696 1070 -497
+rect 707 -1009 819 -781
+rect 978 -957 1025 -696
+rect 616 -1089 1155 -1009
+rect 616 -1136 648 -1089
+rect 1075 -1136 1155 -1089
+rect 616 -1157 1155 -1136
+use nfet_05v0_XXEKSY  nfet_05v0_XXEKSY_0 paramcells
+timestamp 1792612534
+transform 1 0 869 0 1 -835
+box -180 -200 180 200
+use pfet_05v0_MGHZK5  pfet_05v0_MGHZK5_0 paramcells
+timestamp 1792612534
+transform 1 0 878 0 1 -266
+box -224 -354 224 354
+<< labels >>
+flabel metal1 617 19 848 98 0 FreeSans 738 0 0 0 vdd
+port 0 nsew
+flabel metal1 616 -1083 846 -1009 0 FreeSans 738 0 0 0 vss
+port 3 nsew
+flabel metal1 978 -645 1070 -560 0 FreeSans 738 0 0 0 X
+port 2 nsew
+flabel metal1 678 -626 759 -547 0 FreeSans 738 0 0 0 A
+port 1 nsew
+<< end >>

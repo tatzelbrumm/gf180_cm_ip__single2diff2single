@@ -1,0 +1,32 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* oa_core_pd (gf180mcuD, 6 V devices): Oguey-Aebischer reference-current core with power-down, port of the IHP
+* macros/oa_core_pd (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, branch claude/c4-replica-bias,
+* macros/bias_tree_pd/netlist/source/bias_ref_pd.spice, subckt oa_core_pd). Topology unchanged; devices
+* sg13_hv_* -> nfet_06v0 / pfet_06v0, sizes re-derived (g2-slot, 2026-12-01).
+* Ports: vdd vss vpg vpc en en_b. Change against IHP (g2-slot, 2026-12-01): the output leg PO / POC is not in the
+* core; the core exports its PMOS mirror gate vpg and cascode gate vpc, and every output leg (5 uA = 20 units of P0,
+* PO W = 20 wpu, POC W = 5 wpu) sits in bias_dist_pd, so each pad's iref is one mirror away from P0.
+* Disabled (en = 0, en_b = vdd): MS1 off, SKS pulls ks to vss, SVPG pulls vpg to vdd -> all legs off.
+* Ratios that set the circuit: P8 : P2 : P0 = 8 : 2 : 1 (units of P0; legs 20), M10 : M11 = 2 : 1 (W),
+* MCS : MCL = 1 : 1.  vres = n U_T ln(16) across MCL (triode).
+.subckt oa_core_pd vdd vss vpg vpc en en_b
+.param lpm=4u lpc=1u wpu=4u lnm=2u wnu=5u wcl=2u lcl=17.5u
+XP0 vpg vpg vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
+XP0C vpc vpc vpg vdd pfet_06v0 W={wpu/4} L={lpc} nf=1
+XP8 c8 vpg vdd vdd pfet_06v0 W={8*wpu} L={lpm} nf=8
+XP8C vnc vpc c8 vdd pfet_06v0 W={2*wpu} L={lpc} nf=2
+XP2 c2 vpg vdd vdd pfet_06v0 W={2*wpu} L={lpm} nf=2
+XP2C vbr vpc c2 vdd pfet_06v0 W={wpu/2} L={lpc} nf=1
+XM11 vnc vnc vss vss nfet_06v0 W={9*wnu} L={lnm} nf=9
+XM10 d10 vnc vres vss nfet_06v0 W={18*wnu} L={lnm} nf=18
+XMC10 vpc vbr d10 vss nfet_06v0 W=10u L=1u nf=1
+XMCS vbr vbr vss vss nfet_06v0 W={wcl} L={lcl} nf=1
+XMCL vres vbr vss vss nfet_06v0 W={wcl} L={lcl} nf=1
+XMS1A ms1 en_b vdd vdd pfet_06v0 W=0.5u L=50u nf=1
+XMS1B ks en_b ms1 vdd pfet_06v0 W=0.5u L=50u nf=1
+XMS2 ks vbr vss vss nfet_06v0 W=10u L=1u nf=1
+XMS3 vpc ks vss vss nfet_06v0 W=0.5u L=2u nf=1
+XSVPG vpg en vdd vdd pfet_06v0 W=1u L=1u nf=1
+XSKS ks en_b vss vss nfet_06v0 W=1u L=1u nf=1
+.ends oa_core_pd

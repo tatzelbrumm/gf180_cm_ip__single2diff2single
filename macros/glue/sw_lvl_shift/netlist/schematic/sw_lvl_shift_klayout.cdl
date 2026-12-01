@@ -1,0 +1,12 @@
+** sch_path: /home/user/gf180_cm_ip__single2diff2single/macros/glue/sw_lvl_shift/schematic/xschem/sw_lvl_shift.sch
+.subckt sw_lvl_shift in_p in_n out outn avdd avss
+*.PININFO in_n:I in_p:I out:O outn:O
+M9 net1 S1_N avdd avdd pfet_05v0 L=0.50u W=0.50u nf=1
+M10 S1_N net1 avdd avdd pfet_05v0 L=0.50u W=0.50u nf=1
+M11 outn S1_N avdd avdd pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+M12 out outn avdd avdd pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+M13 net1 in_p avss avss nfet_05v0 L=0.60u W=2.0u nf=1
+M14 S1_N in_n avss avss nfet_05v0 L=0.60u W=2.0u nf=1
+M15 outn S1_N avss avss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+M16 out outn avss avss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+.ends

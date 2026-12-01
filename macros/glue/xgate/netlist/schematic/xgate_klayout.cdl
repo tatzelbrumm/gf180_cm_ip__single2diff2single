@@ -1,0 +1,6 @@
+** sch_path: /home/user/gf180_cm_ip__single2diff2single/macros/glue/xgate/schematic/xschem/xgate.sch
+.subckt xgate ena_b vdd in out vss ena
+*.PININFO out:B in:B vdd:B vss:B ena_b:I ena:I
+M3 in ena out vss nfet_05v0 L=0.60u W=2.0u nf=1
+M4 in ena_b out vdd pfet_05v0 L=0.50u W=2.0u nf=1
+.ends

@@ -1,0 +1,63 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:15
+
+.SUBCKT analog_switch_med avdd avss dvdd dvss enable in out
+X$1 dvdd dvss dvdd dvss dvss gf180mcu_as_sc_mcu7t3v3__fillcap_4
+X$2 dvdd \$6 \$3 dvss dvdd dvss dvss dvss dvss dvss
++ gf180mcu_as_sc_mcu7t3v3__inv_4
+X$3 dvdd \$3 enable dvss dvdd dvss dvss dvss dvss dvss
++ gf180mcu_as_sc_mcu7t3v3__inv_4
+X$4 dvdd dvss dvdd dvss dvss gf180mcu_as_sc_mcu7t3v3__fillcap_4
+X$5 enable dvdd dvss dvdd dvss gf180mcu_as_sc_mcu7t3v3__diode_2
+X$7 dvdd dvss gf180mcu_as_sc_mcu7t3v3__tap_2
+X$8 dvdd dvss gf180mcu_as_sc_mcu7t3v3__tap_2
+X$9 \$6 \$3 \$14 \$9 avdd avss gate_drive_med
+D$1 dvss enable diode_nd2ps_03v3 A=0.209P P=1.83U
+D$2 enable dvdd diode_pd2nw_03v3 A=0.2295P P=1.93U
+M$3 in \$14 out avdd pfet_05v0 L=0.5U W=468U AS=128.16P AD=128.16P PS=525.36U
++ PD=525.36U
+M$42 in \$9 out avss nfet_05v0 L=0.6U W=468U AS=128.16P AD=128.16P PS=525.36U
++ PD=525.36U
+.ENDS analog_switch_med
+
+.SUBCKT gf180mcu_as_sc_mcu7t3v3__inv_4 VDD Y A VSS \$5 \$6 \$I13 \$I12 \$I11
++ \$I10
+M$1 Y A VDD \$5 pfet_03v3 L=0.28U W=5.52U AS=1.6836P AD=1.794P PS=9.34U PD=9.5U
+M$5 Y A VSS \$I10 nfet_03v3 L=0.28U W=1U AS=0.44P AD=0.26P PS=2.88U PD=1.52U
+M$6 VSS A Y \$I11 nfet_03v3 L=0.28U W=1U AS=0.26P AD=0.26P PS=1.52U PD=1.52U
+M$7 Y A VSS \$I12 nfet_03v3 L=0.28U W=1U AS=0.26P AD=0.26P PS=1.52U PD=1.52U
+M$8 VSS A Y \$I13 nfet_03v3 L=0.28U W=1U AS=0.26P AD=0.52P PS=1.52U PD=3.04U
+.ENDS gf180mcu_as_sc_mcu7t3v3__inv_4
+
+.SUBCKT gf180mcu_as_sc_mcu7t3v3__tap_2 VDD VSS
+.ENDS gf180mcu_as_sc_mcu7t3v3__tap_2
+
+.SUBCKT gf180mcu_as_sc_mcu7t3v3__fillcap_4 VDD VSS \$5 \$6 \$I1
+M$1 VDD \$3 \$1 \$5 pfet_03v3 L=1.03U W=1.08U AS=0.5292P AD=0.4752P PS=3.14U
++ PD=3.04U
+M$2 \$3 \$1 VSS \$I1 nfet_03v3 L=1.03U W=1U AS=0.49P AD=0.44P PS=2.98U PD=2.88U
+.ENDS gf180mcu_as_sc_mcu7t3v3__fillcap_4
+
+.SUBCKT gf180mcu_as_sc_mcu7t3v3__diode_2 DIODE VDD VSS \$4 \$5
+.ENDS gf180mcu_as_sc_mcu7t3v3__diode_2
+
+.SUBCKT gate_drive_med in_p in_n outn out vdd vss
+M$1 \$12 in_n vss vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$2 \$17 in_p vss vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
+M$3 \$5 \$12 vss vss nfet_05v0 L=0.6U W=10U AS=3.5P AD=2.6P PS=16.4U PD=11.04U
+M$5 \$6 \$5 vss vss nfet_05v0 L=0.6U W=30U AS=7.8P AD=7.8P PS=33.12U PD=33.12U
+M$11 outn \$6 vss vss nfet_05v0 L=0.6U W=80U AS=20.8P AD=20.8P PS=88.32U
++ PD=88.32U
+M$27 out outn vss vss nfet_05v0 L=0.6U W=80U AS=20.8P AD=21.7P PS=88.32U
++ PD=93.68U
+M$43 vdd \$12 \$17 vdd pfet_05v0 L=0.5U W=0.5U AS=0.22P AD=0.13P PS=1.88U
++ PD=1.02U
+M$44 \$12 \$17 vdd vdd pfet_05v0 L=0.5U W=0.5U AS=0.13P AD=0.22P PS=1.02U
++ PD=1.88U
+M$45 \$5 \$12 vdd vdd pfet_06v0 L=0.6U W=20U AS=7P AD=5.2P PS=31.4U PD=21.04U
+M$47 \$6 \$5 vdd vdd pfet_06v0 L=0.6U W=60U AS=15.6P AD=15.6P PS=63.12U
++ PD=63.12U
+M$53 outn \$6 vdd vdd pfet_06v0 L=0.6U W=160U AS=41.6P AD=41.6P PS=168.32U
++ PD=168.32U
+M$69 out outn vdd vdd pfet_06v0 L=0.6U W=160U AS=41.6P AD=43.4P PS=168.32U
++ PD=178.68U
+.ENDS gate_drive_med

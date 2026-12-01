@@ -1,0 +1,32 @@
+** INCLUDE head_d2s.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
+.option warn=1
+.control
+* ---- vd step -vdstep/2 -> +vdstep/2 at 1 us and back at 5 us
+save v(pad)
+tran 2n 9u
+meas tran v0 find v(pad) at=0.99u
+meas tran v1 find v(pad) at=4.9u
+let dv = v1 - v0
+let vn = (v(pad) - v0) / dv
+meas tran t10r when vn=0.1 rise=1 from=1u to=5u
+meas tran t90r when vn=0.9 rise=1 from=1u to=5u
+meas tran t90f when vn=0.9 fall=1 from=5u to=9u
+meas tran t10f when vn=0.1 fall=1 from=5u to=9u
+let SR_rise = 0.8*dv / (t90r - t10r)
+let SR_fall = 0.8*dv / (t10f - t90f)
+meas tran vnmax max vn from=1u to=5u
+let Overshoot = vnmax - 1
+let er = abs(vn - 1)
+let ef = abs(vn)
+let tsr = 1u
+let tsf = 5u
+meas tran tsr when er=0.01 cross=last from=1u to=5u
+meas tran tsf when ef=0.01 cross=last from=5u to=9u
+let ts_rise = tsr - 1u
+let ts_fall = tsf - 5.001u
+echo $&SR_rise $&SR_fall $&Overshoot $&ts_rise $&ts_fall > CACE{filename}_CACE{N}.data
+.endc

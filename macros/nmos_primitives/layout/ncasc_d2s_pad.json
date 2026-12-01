@@ -1,0 +1,304 @@
+{
+ "name": "ncasc_d2s_pad",
+ "pins": [
+  {
+   "net": "x",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 4.79,
+   "width": 0.5
+  },
+  {
+   "net": "x",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 41.34,
+   "y": 4.79,
+   "width": 0.5
+  },
+  {
+   "net": "l1",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 3.89,
+   "width": 0.5
+  },
+  {
+   "net": "l1",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 41.34,
+   "y": 3.89,
+   "width": 0.5
+  },
+  {
+   "net": "y",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 2.99,
+   "width": 0.5
+  },
+  {
+   "net": "y",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 41.34,
+   "y": 2.99,
+   "width": 0.5
+  },
+  {
+   "net": "b",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 2.09,
+   "width": 0.5
+  },
+  {
+   "net": "b",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 41.34,
+   "y": 2.09,
+   "width": 0.5
+  },
+  {
+   "net": "vbnc",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 13.74,
+   "width": 0.5
+  },
+  {
+   "net": "vbnc",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 41.34,
+   "y": 13.74,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "S",
+   "x": 20.74,
+   "y": 0.82,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "N",
+   "x": 20.74,
+   "y": 15.01,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "W",
+   "x": 0.82,
+   "y": 7.915,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "E",
+   "x": 40.66,
+   "y": 7.915,
+   "width": 0.84
+  }
+ ],
+ "fingers": [
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "x",
+   "b": "x",
+   "x": 3.82,
+   "w": 7.5,
+   "l": 3.0
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "x",
+   "b": "l1",
+   "x": 7.42,
+   "w": 7.5,
+   "l": 3.0
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "l1",
+   "b": "x",
+   "x": 11.02,
+   "w": 7.5,
+   "l": 3.0
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "y",
+   "b": "b",
+   "x": 15.34,
+   "w": 7.5,
+   "l": 3.0
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "b",
+   "b": "y",
+   "x": 18.94,
+   "w": 7.5,
+   "l": 3.0
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "y",
+   "b": "b",
+   "x": 22.54,
+   "w": 7.5,
+   "l": 3.0
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "b",
+   "b": "y",
+   "x": 26.14,
+   "w": 7.5,
+   "l": 3.0
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "x",
+   "b": "l1",
+   "x": 30.46,
+   "w": 7.5,
+   "l": 3.0
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "l1",
+   "b": "x",
+   "x": 34.06,
+   "w": 7.5,
+   "l": 3.0
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "x",
+   "b": "x",
+   "x": 37.66,
+   "w": 7.5,
+   "l": 3.0
+  }
+ ],
+ "rows": [
+  {
+   "row": 0,
+   "orient": "up",
+   "comp_y": [
+    5.66,
+    13.16
+   ],
+   "sd_buses": {
+    "x": 4.79,
+    "l1": 3.89,
+    "y": 2.99,
+    "b": 2.09
+   },
+   "gate_buses": {
+    "vbnc": 13.74
+   },
+   "length": 37.8,
+   "comp_x": [
+    1.84,
+    39.64
+   ]
+  }
+ ],
+ "outline": [
+  0.0,
+  0.0,
+  41.48,
+  15.83
+ ],
+ "width": 41.48,
+ "height": 15.83,
+ "area": 656.63,
+ "straps": [],
+ "w": 7.5,
+ "l": 3.0,
+ "model": "nfet_06v0",
+ "ring_net": "vss",
+ "ring": {
+  "N": true,
+  "S": true,
+  "E": true,
+  "W": true
+ },
+ "meta": {
+  "kind": "finger_row",
+  "pattern": [
+   "AABBBBAA"
+  ],
+  "legend": {
+   "CX": "A",
+   "CY": "B"
+  },
+  "devices": {
+   "CX": {
+    "s": "x",
+    "d": "l1",
+    "g": "vbnc"
+   },
+   "CY": {
+    "s": "y",
+    "d": "b",
+    "g": "vbnc"
+   }
+  },
+  "dummy_gate": "vbnc",
+  "end_dummies": 1
+ },
+ "centroids": {
+  "x vbnc x": {
+   "fingers": 2,
+   "dx_um": -0.0,
+   "drow": 0.0
+  },
+  "l1 vbnc x": {
+   "fingers": 4,
+   "dx_um": 0.0,
+   "drow": 0.0
+  },
+  "b vbnc y": {
+   "fingers": 4,
+   "dx_um": 0.0,
+   "drow": 0.0
+  }
+ }
+}

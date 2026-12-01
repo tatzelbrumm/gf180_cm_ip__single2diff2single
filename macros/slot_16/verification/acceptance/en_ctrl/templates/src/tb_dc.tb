@@ -1,0 +1,49 @@
+** INCLUDE head_model.inc
+** BLOCK SOURCES
+* ---- cases (cs): supplies vdd_3v3 / vdd_5v0 on (1) or off (0, held at 0 V through 1 kOhm), inputs enable / refsel
+*   cs  vdd3 vdd5 enable refsel  expected en_3v3 / en_3v3_b / sel_bg
+*   0   1    1    1      0       vdd3 / 0    / 0
+*   1   1    1    0      0       0    / vdd3 / 0
+*   2   1    1    1      1       vdd3 / 0    / vdd5
+*   3   1    1    0      1       0    / vdd3 / vdd5
+*   4   0    1    1      0       0    / -    / -      (slot 3.3 V off)
+*   5   1    0    1      0       0    / -    / -      (slot 5 V off)
+*   6   0    0    1      0       0    / -    / -      (both off)
+*   7   0    0    0      0       0    / -    / -
+.param cs=CACE{case=0} v3=CACE{vdd3=3.3} v5=CACE{vdd=5.0}
+.param s3={((cs == 4) || (cs >= 6)) ? 0 : 1} s5={(cs >= 5) ? 0 : 1}
+.param en={((cs == 1) || (cs == 3) || (cs == 7)) ? 0 : 1} rs={((cs == 2) || (cs == 3)) ? 1 : 0}
+V3 v3s 0 dc {s3*v3}
+R3 v3s vdd3 {s3 ? 1e-3 : 1e3}
+V5 v5s 0 dc {s5*v5}
+R5 v5s vdd5 {s5 ? 1e-3 : 1e3}
+* the harness drives enable / refsel at 3.3 V (its own domain, always on)
+Ven enable 0 dc {en*3.3}
+Vrs refsel 0 dc {rs*3.3}
+* ---- loads: two pad gates and routing (50 fF, IHP) and the pads' weak pull-downs on en_3v3 (assumption: 1 GOhm)
+Cen en_3v3 0 CACE[CACE{cload=50}*1e-15]
+Rpd en_3v3 0 1e9
+Cenb en_3v3_b 0 CACE[CACE{cload=50}*1e-15]
+Csel sel_bg 0 50f
+* ---- expected values per case (for the checks; no connection to the DUT)
+Vxen xen 0 dc {((cs == 0) || (cs == 2)) ? v3 : 0}
+Vxenb xenb 0 dc {((cs == 1) || (cs == 3)) ? v3 : 0}
+Vxsel xsel 0 dc {((cs == 2) || (cs == 3)) ? v5 : 0}
+Vxchk xchk 0 dc {(cs < 4) ? 1 : 0}
+XDUT vdd3 vdd5 0 enable refsel en_3v3 en_3v3_b sel_bg en_ctrl
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12
+.option warn=1
+.control
+save all
+op
+let Verr_en = abs(v(en_3v3) - v(xen))
+let Verr_enb = v(xchk)*abs(v(en_3v3_b) - v(xenb))
+let Verr_sel = v(xchk)*abs(v(sel_bg) - v(xsel))
+let I_vdd3 = -i(V3)
+let I_vdd5 = -i(V5)
+let I_en = -i(Ven)
+echo $&Verr_en $&Verr_enb $&Verr_sel $&I_vdd3 $&I_vdd5 $&I_en > CACE{filename}_CACE{N}.data
+.endc
