@@ -52,3 +52,24 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   en_3v3 low alone. Changed: pull-down on en_3v3 (2 x NMOS 0.5 / 50 in series, diode-connected, 0.9..1.7 uA), the
   ring-level complement en_b made inside from en_hv; en_3v3_b pin unconnected. L 100 um is outside the model bins
   ("could not find a valid modelname"), hence two 50 um devices. Replied with a preliminary vref window (tt).
+
+## 2026-12-01, evening (after the usage-limit stop at 15:41 UTC)
+
+- Second acceptance chain was stopped by the background-time limit again; nothing written after `loads`.
+- Coordinator: merged `migration` (48f64ea .. 619ef2f). Applied: tails of unit_r2 L 6 -> 4 um (and every PMOS on vbp
+  at L 4), SX / SY nf 8, CX / CY nf 4 (l1-nmos-arrays), output stage = `gf180_cm_io__asig_out` with the layout's
+  replica legs (NMOS leg 1 -> nrep = dabn, PMOS leg 2 -> prep = dabp, ana = vfb); `d2s_out.spice` and the
+  pad_cdm_block removed. Typical checks unchanged within a few percent (m1.py: I_Q 198..236 uA, PM 76..77 deg).
+- DEVICES.md re-pushed with an area section: ~12900 um2 needed vs ~7960 free; `AREA_OPTIONS.md` (what must stay,
+  what can move, extra nets, effects) for the owner's decision.
+- `show m` truncates device names to 20 characters: op-table lookups by prefix.
+- L 100 um is outside the 6 V model bins; pull-down built from two 50 um devices.
+- vcm check at 3.0 V (45 joint corners): vref 1.1 V INL <= 4.3 mV; 1.2 V INL 11.7..23.3 mV at three -40 C corners
+  (`vcm_3v0.csv`). Coordinator set vcm to 1.12 V (1.08 .. 1.15 V).
+- Results on the present sizes: corners (180 runs) all pass the 3.3 V limits at every supply (gain 0.4960 .. 0.5000,
+  INL <= 1.22 mV, I_Q 191 .. 249 uA, PM >= 68.7 deg, BW >= 1.41 MHz); loads; off (leakage <= 19 nA); stress; device
+  voltages at 5.5 V (max 5.50 V); PSRR 24.7 .. 25.5 dB at 100 kHz (marginal against 25 dB); floating-ring
+  back-powering; Monte Carlo 60 + 60 runs (offset sigma 8 mV, gain sigma 0.0003, I_Q sigma 15 uA).
+- A chain loop survived `pkill -f accept.py ...` (only its python child died) and ran mc and a duplicate drive;
+  killed by PID. Its mc ran on the present netlist and is kept.
+- Running: vref window, drive, track; then the g1-test-decks deck at vref 1.12 V.
