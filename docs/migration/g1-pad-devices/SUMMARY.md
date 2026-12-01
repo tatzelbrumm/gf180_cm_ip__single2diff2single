@@ -32,6 +32,16 @@ on branch `sudel_buecher`. Marks: [V] verified by the named output, [I] inferred
   The early results made without them (`check_sch.py`, `compare_kl_extraction.py`) are kept as cross-checks only.
 - No Makefile was made for this macro (see open problems).
 
+## Added on the coordinator's request: block moved to the right edge (variant, not the default)
+
+`macros/gf180_cm_io/layout/variants/cdm_right/` (`scripts/move_cdm.py ... 19.6`): resistor-and-diode block moved 19.6 um
+to the right (only a horizontal move keeps its taps on the right rails), its base-cell wiring and Via2 taps with it,
+PAD strap rerouted on Metal2 (jog at y 210.1-212.1). Free device rectangle **37.25 x 137.0 um** (x 2.5-39.75, y
+209.75-346.75, 2 um margins) in both pads [V]. Checks [V]: Magic/netgen LVS match (both pads), KLayout DRC only `PL.8`
+and `DCF.1a`, `gut_pad.py` contact check identical for every named net. `pmos_unit_array4` (38.4 um) fits only with
+about 1.5 um side spacing; `pmos_unit_array6` (52.3 um) cannot fit beside the block in any horizontal position.
+Details: `macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md` section 6.
+
 ## Acceptance checks of the task file
 
 | Check | Command | Output file (branch `claude/g1-pad-devices`) | Result |
