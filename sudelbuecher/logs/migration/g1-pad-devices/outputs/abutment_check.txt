@@ -1,0 +1,6 @@
+CUSTOM_OK gf180_cm_io__asig_in
+CUSTOM_BAD gf180_cm_io__asig_in_base abutment 0 0 75.32 287.635 != 0 0 75 350; no port DVDD; no port DVSS; no port VDD; no port VSS; no port pad
+CUSTOM_OK gf180_cm_io__asig_out
+CUSTOM_BAD gf180_cm_io__asig_out_base abutment 0 0 75.32 285.785 != 0 0 75 350; no port DVDD; no port DVSS; no port VDD; no port VSS; no port pad
+CUSTOM_BAD gf180_cm_io__asig_out_outdrv_24T_n1_p2_diode abutment 0 0 72 143.855 != 0 0 75 350; no port DVDD; no port DVSS; no port VDD; no port VSS; no port pad
+ABUT_SUMMARY pads 22 empty 0  custom 5 custom_bad 3

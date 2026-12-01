@@ -61,3 +61,6 @@ One `[file](file)` + one sentence per log. The logs are made with [`export_chatl
   The files under `../logs/main/2026-11-28_{padframe_gds/,custom_padframe_*,custom_pads_trial_*}` named in this chat log
   and in the notes above were moved to `tatzelbrumm/gf180mcu_ocd_chipalooza`, branch `sudel_buecher`,
   `sudelbuecher/logs/custom_padframe/`, and this branch's history was rewritten: `../logs/main/2026-11-28_MOVED_TO_HARNESS_FORK.md`.
+
+[2026-12-01_opus_migration_g1-pad-devices.md](2026-12-01_opus_migration_g1-pad-devices.md)
+: Migration session `g1-pad-devices` (branch `claude/g1-pad-devices`): the gutted slot 16 pads as schematic devices (`macros/gf180_cm_io`), Magic/netgen LVS of both pads, replica legs in the output pad, room-and-layers map, harness views. The first message, shown as "User", is the session's seed prompt from the coordinating session; the coordinator's later messages arrived as notifications and are summarized in the replies. Run log: `../logs/migration/g1-pad-devices/RUNLOG.md`.
