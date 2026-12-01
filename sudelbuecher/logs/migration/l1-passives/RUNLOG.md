@@ -76,3 +76,20 @@ provisional October values (R1A 360k, R0 100k, R1B 320k), 119.0 x 16.72 um, pass
 `120b643`; coordinator told. SUMMARY.md pushed `1f3d7ed`.
 
 Tool logs of every cell: `tool_logs/<cell>/` (Magic DRC, extraction, netgen, KLayout DRC and LVS logs).
+
+**18:28-19:00, changes after the device tables moved.**
+- Bandgap designed (g2-slot DEVICES.md v2, `0c6abd5`): R1A 216, R1B 196, R0 34, RC 75 um of `ppolyf_u_1k_6p0`,
+  W 1. Searched unit lengths 6-25 um for the integer stripe counts with the smallest ratio error (script inline in the
+  session): best R1A/R1B/R0/RC = 32/29/5/11 stripes of 6.63 um, all within +-0.7 %, R1A/R1B 0.14 %; next best
+  (4: 26/23/9 at 8.26 um) has R1A/R1B 2.6 % off. `bg_res.py` reworked for odd chains (single stripe at the centre,
+  end pin on the bottom edge; ends chosen so that each net stays on one edge). 117.6 x 17.41 um, passes. `pnp8`
+  unchanged (still 1 : 8 `pnp_05p00x05p00`). Pushed `8518768`.
+- `capl_pair` to 10 x 10 (g2-input-pad v4): 25.76 x 15.77 um, passes.
+- l1-pmos-arrays asked for a variant with a pins on top and b pins at the bottom (channel 45.46 / 31.58 um wide,
+  45.3 um high). Four vertical stripes always end on the side they start, so each b end crosses to the bottom on a
+  0.28 um Metal2 line in the 0.4 um gap between the unit's last two stripes (no metal over a resistor body). First run
+  3 x M1.2a per unit (jog 0.21 um above the neighbouring head pad); crossing row raised 0.05 um; passes. Compact ring
+  (0.5 COMP, 0.9 gap, 0.3 margin) pays for the extra row: `deg_r6_ab` 42.20 x 45.29, `deg_r4_ab` 31.00 x 44.09 um.
+  Plain `deg_r4` (32.20) would not fit their 31.58 um. Pushed `c80d8d2`; told l1-pmos-arrays with pin positions.
+- All 13 cells regenerated with the changed engine: all pass. PRIMITIVES.md (zone fit table), SUMMARY.md updated;
+  `migration` `afa32f0` merged, one cell rechecked after the merge. Pushed `433622e`; coordinator told.
