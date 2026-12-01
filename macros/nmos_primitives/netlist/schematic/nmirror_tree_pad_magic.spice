@@ -1,10 +1,10 @@
 * reference netlist of nmirror_tree_pad for Magic + netgen LVS (gf180prim)
-.subckt nmirror_tree_pad vabp ni vbp vss vbn vbpc
+.subckt nmirror_tree_pad vabp vbp ni vss vbn vbpc
 XM0 ni ni vss vss nfet_06v0 L=6u W=6u nf=4 m=1
 XM1 vabp ni vss vss nfet_06v0 L=6u W=12u nf=8 m=1
 XM2 vbn vbn vss vss nfet_06v0 L=6u W=6u nf=4 m=1
 XM3 vbp ni vss vss nfet_06v0 L=6u W=6u nf=4 m=1
 XM4 vbpc ni vss vss nfet_06v0 L=6u W=2.4u nf=2 m=1
-XM5 vss ni vss vss nfet_06v0 L=6u W=6u nf=4 m=1
+XM5 vss ni vss vss nfet_06v0 L=6u W=12u nf=8 m=1
 XM6 vss vbn vss vss nfet_06v0 L=6u W=3u nf=2 m=1
 .ends

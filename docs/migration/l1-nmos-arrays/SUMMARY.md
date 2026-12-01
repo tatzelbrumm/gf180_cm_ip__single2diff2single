@@ -34,10 +34,10 @@ Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_pri
 | Primitive | W x H (um) | PDK KLayout DRC | PDK KLayout LVS | Magic DRC | Magic + netgen | Doc + picture |
 | --- | --- | --- | --- | --- | --- | --- |
 | `nmirror_tree_slot` | 164.92 x 11.63 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nmirror_tree_pad` | 73.36 x 22.43 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_tree_pad` | 60.88 x 24.68 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `oa_npair_slot` | 93.38 x 12.43 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `oa_triode_slot` | 113.62 x 7.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nsink_d2s_pad` | 72.58 x 18.98 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsink_d2s_pad` | 59.38 x 27.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `ncasc_d2s_pad` | 42.92 x 16.73 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_rb_slot` | 139.18 x 10.43 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_bd_slot` | 71.02 x 8.03 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
@@ -45,8 +45,9 @@ Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_pri
 | `oa_nsmall_slot` | 14.28 x 19.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsw_rb_slot` | 9.96 x 10.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_s2d_pad` | 63.10 x 39.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsink_s2d_narrow` | 42.58 x 64.28 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `ncasc_s2d_pad` | 23.24 x 22.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nmirror_tree_s2d_pad` | 45.40 x 18.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_tree_s2d_pad` | 32.20 x 26.63 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsw_s2d_pad` | 29.18 x 13.93 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nab_d2s_pad` | 25.46 x 23.18 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmisc_d2s_pad` | 60.30 x 26.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
@@ -69,9 +70,13 @@ schematic sessions. What the layout contributes:
 
 ## Open problems
 
-- **Width in the pads.** `nmirror_tree_pad` (73.4 um) and `nsink_d2s_pad` (72.6 um) are slightly above the
-  about 70 um of a pad: at L = 6 um the fingers are 6.6 um apart. Opening the west or east ring side for sharing
-  saves 1.24 um per side. `g2-output-pad` `AREA_OPTIONS.md` considers moving the tree to the slot.
+- **Pad zones** (`macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md`: D0 70 x 54.75, D1 70 x 35, D2 / D3 17.75 x 47.25 um).
+  Every output-pad primitive is narrower than 70 um. For the input pad, `nsink_s2d_pad` (63.1 x 39.5 um) fits D0.
+  The narrow form `nsink_s2d_narrow` (42.6 x 64.3 um) is still wider than the 37 um strip of the moved-block
+  variant: 17 fingers of 6 / 6 um with end dummies do not fit there at L 6 um. Opening the west and east ring
+  sides brings it to 40.1 um.
+- **Replica rows on hold.** `g2-slot` is redesigning the replica bias (`DEVICES.md` v3 pending): SH1/SH2, SY, CY
+  are dropped. `nmirror_rb_slot` and `nfold_rb_slot` will be redrawn from v3.
 - **Slot height.** All slot primitives are 7.5 to 19.3 um high, inside the 33 um target. The two longest are
   `nmirror_rb_slot` (139 um) and `nmirror_tree_slot` (138 um).
 - **Not yet drawn:**
