@@ -1,0 +1,306 @@
+{
+ "name": "nfold_rb_slot",
+ "pins": [
+  {
+   "net": "vref",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 4.79,
+   "width": 0.5
+  },
+  {
+   "net": "vref",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 40.12,
+   "y": 4.79,
+   "width": 0.5
+  },
+  {
+   "net": "vdd",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 3.89,
+   "width": 0.5
+  },
+  {
+   "net": "vdd",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 40.12,
+   "y": 3.89,
+   "width": 0.5
+  },
+  {
+   "net": "xp",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 2.99,
+   "width": 0.5
+  },
+  {
+   "net": "xp",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 40.12,
+   "y": 2.99,
+   "width": 0.5
+  },
+  {
+   "net": "vbnc",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 2.09,
+   "width": 0.5
+  },
+  {
+   "net": "vbnc",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 40.12,
+   "y": 2.09,
+   "width": 0.5
+  },
+  {
+   "net": "vbnc",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 16.24,
+   "width": 0.5
+  },
+  {
+   "net": "vbnc",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 40.12,
+   "y": 16.24,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "S",
+   "x": 20.13,
+   "y": 0.82,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "N",
+   "x": 20.13,
+   "y": 17.51,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "W",
+   "x": 0.82,
+   "y": 9.165,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "E",
+   "x": 39.44,
+   "y": 9.165,
+   "width": 0.84
+  }
+ ],
+ "fingers": [
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "vref",
+   "b": "vref",
+   "x": 3.32,
+   "w": 10.0,
+   "l": 2.0
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "vref",
+   "b": "vdd",
+   "x": 5.92,
+   "w": 10.0,
+   "l": 2.0
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "vdd",
+   "b": "vref",
+   "x": 8.52,
+   "w": 10.0,
+   "l": 2.0
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "xp",
+   "b": "vdd",
+   "x": 11.84,
+   "w": 10.0,
+   "l": 2.0
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "vdd",
+   "b": "vref",
+   "x": 14.44,
+   "w": 10.0,
+   "l": 2.0
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "vref",
+   "b": "vdd",
+   "x": 17.04,
+   "w": 10.0,
+   "l": 2.0
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "vdd",
+   "b": "vdd",
+   "x": 19.64,
+   "w": 10.0,
+   "l": 2.0
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "vss",
+   "b": "vbnc",
+   "x": 29.46,
+   "w": 1.0,
+   "l": 15.0
+  }
+ ],
+ "rows": [
+  {
+   "row": 0,
+   "orient": "up",
+   "comp_y": [
+    5.66,
+    15.66
+   ],
+   "sd_buses": {
+    "vref": 4.79,
+    "vdd": 3.89,
+    "xp": 2.99,
+    "vbnc": 2.09
+   },
+   "gate_buses": {
+    "vbnc": 16.24
+   },
+   "length": 35.6,
+   "comp_x": [
+    1.84,
+    37.44
+   ]
+  }
+ ],
+ "outline": [
+  0.0,
+  0.0,
+  40.26,
+  18.33
+ ],
+ "width": 40.26,
+ "height": 18.33,
+ "area": 737.97,
+ "straps": [
+  "vbnc"
+ ],
+ "w": 10.0,
+ "l": 2.0,
+ "model": "nfet_06v0",
+ "ring_net": "vss",
+ "ring": {
+  "N": true,
+  "S": true,
+  "E": true,
+  "W": true
+ },
+ "meta": {
+  "kind": "finger_row",
+  "pattern": [
+   "FFCFF + BNC"
+  ],
+  "legend": {
+   "F": "F",
+   "CY": "C",
+   "BNC": "B"
+  },
+  "devices": {
+   "F": {
+    "s": "vref",
+    "d": "vdd",
+    "g": "vbnc"
+   },
+   "CY": {
+    "s": "xp",
+    "d": "vdd",
+    "g": "vbnc"
+   },
+   "BNC": {
+    "s": "vss",
+    "d": "vbnc",
+    "g": "vbnc",
+    "w": 1.0,
+    "l": 15.0
+   }
+  },
+  "dummy_gate": "vbnc",
+  "end_dummies": 1
+ },
+ "centroids": {
+  "vref vbnc vref": {
+   "fingers": 1,
+   "dx_um": -10.452,
+   "drow": 0.0
+  },
+  "vdd vbnc vref": {
+   "fingers": 4,
+   "dx_um": -2.292,
+   "drow": 0.0
+  },
+  "vdd vbnc xp": {
+   "fingers": 1,
+   "dx_um": -1.932,
+   "drow": 0.0
+  },
+  "vdd vbnc vdd": {
+   "fingers": 1,
+   "dx_um": 5.868,
+   "drow": 0.0
+  },
+  "vbnc vbnc vss": {
+   "fingers": 1,
+   "dx_um": 15.688,
+   "drow": 0.0
+  }
+ }
+}

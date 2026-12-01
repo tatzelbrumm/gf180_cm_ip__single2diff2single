@@ -1,0 +1,257 @@
+{
+ "name": "nsw_rb_slot",
+ "pins": [
+  {
+   "net": "iref",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 4.79,
+   "width": 0.5
+  },
+  {
+   "net": "iref",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 9.82,
+   "y": 4.79,
+   "width": 0.5
+  },
+  {
+   "net": "ni",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 3.89,
+   "width": 0.5
+  },
+  {
+   "net": "ni",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 9.82,
+   "y": 3.89,
+   "width": 0.5
+  },
+  {
+   "net": "vcm",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 2.99,
+   "width": 0.5
+  },
+  {
+   "net": "vcm",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 9.82,
+   "y": 2.99,
+   "width": 0.5
+  },
+  {
+   "net": "vref",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 2.09,
+   "width": 0.5
+  },
+  {
+   "net": "vref",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 9.82,
+   "y": 2.09,
+   "width": 0.5
+  },
+  {
+   "net": "en",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 7.24,
+   "width": 0.5
+  },
+  {
+   "net": "en",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 9.82,
+   "y": 7.24,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 8.14,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 9.82,
+   "y": 8.14,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "S",
+   "x": 4.98,
+   "y": 0.82,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "N",
+   "x": 4.98,
+   "y": 9.41,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "W",
+   "x": 0.82,
+   "y": 5.115,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "E",
+   "x": 9.14,
+   "y": 5.115,
+   "width": 0.84
+  }
+ ],
+ "fingers": [
+  {
+   "row": 0,
+   "g": "en",
+   "a": "iref",
+   "b": "ni",
+   "x": 2.67,
+   "w": 1.0,
+   "l": 0.7
+  },
+  {
+   "row": 0,
+   "g": "en_b",
+   "a": "ni",
+   "b": "vss",
+   "x": 3.97,
+   "w": 1.0,
+   "l": 0.7
+  },
+  {
+   "row": 0,
+   "g": "en_b",
+   "a": "vss",
+   "b": "vcm",
+   "x": 5.27,
+   "w": 1.0,
+   "l": 0.7
+  },
+  {
+   "row": 0,
+   "g": "en_b",
+   "a": "vss",
+   "b": "vref",
+   "x": 7.29,
+   "w": 1.0,
+   "l": 0.7
+  }
+ ],
+ "rows": [
+  {
+   "row": 0,
+   "orient": "up",
+   "comp_y": [
+    5.66,
+    6.66
+   ],
+   "sd_buses": {
+    "iref": 4.79,
+    "ni": 3.89,
+    "vcm": 2.99,
+    "vref": 2.09
+   },
+   "gate_buses": {
+    "en": 7.24,
+    "en_b": 8.14
+   },
+   "length": 6.28,
+   "comp_x": [
+    1.84,
+    8.12
+   ]
+  }
+ ],
+ "outline": [
+  0.0,
+  0.0,
+  9.96,
+  10.23
+ ],
+ "width": 9.96,
+ "height": 10.23,
+ "area": 101.89,
+ "straps": [],
+ "w": 1.0,
+ "l": 0.7,
+ "model": "nfet_06v0",
+ "ring_net": "vss",
+ "ring": {
+  "N": true,
+  "S": true,
+  "E": true,
+  "W": true
+ },
+ "meta": {
+  "kind": "strips",
+  "pattern": [
+   "TGN TDN SPDcm | SPDref"
+  ],
+  "legend": {}
+ },
+ "centroids": {
+  "iref en ni": {
+   "fingers": 1,
+   "dx_um": -2.13,
+   "drow": 0.0
+  },
+  "ni en_b vss": {
+   "fingers": 1,
+   "dx_um": -0.83,
+   "drow": 0.0
+  },
+  "vcm en_b vss": {
+   "fingers": 1,
+   "dx_um": 0.47,
+   "drow": 0.0
+  },
+  "vref en_b vss": {
+   "fingers": 1,
+   "dx_um": 2.49,
+   "drow": 0.0
+  }
+ }
+}
