@@ -7,8 +7,8 @@ session that explored the pads and made the plan, which is not part of the run.
 ## 1. Read first
 
 1. `docs/launch/COMMON_RULES.md`: the project, the owner's decisions, the working rules. Binding for you too.
-2. Every task file in `docs/launch/` (twelve files besides this one and the common rules; the one for
-   `tatzelbrumm/claude-cloud-config` is not yours).
+2. The eleven task files in `docs/launch/` that the table of section 2 names. (`CLOUD_CONFIG_UPDATE_TASK.md` is for a
+   separate session on another repository and is not yours.)
 3. Background, only as needed: `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` (its section 9 is current, earlier sections
    are history), `docs/PAD_STRUCTURES.md` section 16, `scripts/pad_gut/README.md`, `scripts/pcells/README.md`.
 
