@@ -137,6 +137,12 @@ See section "Acceptance deck" at the end (results in
 | 5.5 V | 1.15 | 0.6 .. 3.2 | -0.45 .. +0.47 V | |
 | 5.0 / 5.5 V | 1.6 | 1.6 | -0.80 .. +0.80 V | 0.80 .. 2.40 V |
 
+**Coordinator's vcm 1.12 V (1.08 .. 1.15 V) with g2-slot's replica vref 0.48 .. 0.82 V**, 45 joint corners
+(`LOG/vcm108scan_v4.txt`): window >= -0.37 .. +0.40 V at every supply and every combination (vcm 1.12 V: -0.39 .. +0.44
+at 3.0 V, -0.40 .. +0.46 at 3.3 V); gain 1.9908 .. 1.9984; CM error -4.0 .. +17.5 mV. **Proposed limit:** INL <= 2 mV
+over u = +-0.35 V at every supply (pad 0.13 .. 0.83 V at vref 0.48 V). The deck's 5 V window limits (u to 0.758 V)
+assume a vcm that rises with the supply; at vcm 1.6 V the pad reaches +-0.80 V, at a fixed 1.12 V it cannot.
+
 At a constant vcm of 1.15 V the window above 3.3 V is limited by the output swing around vcm, not by the supply
 (`LOG/vrefscan_v4_vcm1p15.txt`, `vcmscan_v4_quick.txt`). vcm usable range: 1.0 .. 1.25 V at 3.0 V, 1.0 .. 1.5 V at
 3.3 V, 1.0 .. 3.2 V at 5.0 V, 1.0 .. 3.6 V at 5.5 V.
@@ -166,7 +172,7 @@ checker ignores them.
 
 1. Area: probably over the free zone until the owner decides on moving the bias tree (section 5).
 2. Input gates at up to 6.27 V when the pad is driven above the ring (criterion 3).
-3. INL at 3.0 V over +-0.5 V (4.9 mV): limit change proposed (+-0.40 V window at 3.0 V).
+3. INL at 3.0 V over +-0.5 V (4.9 mV): limit change proposed (INL <= 2 mV over +-0.35 V at every supply, with vcm fixed at 1.12 V; section 4).
 4. Mismatch offset: extreme seeds slightly beyond +-20 mV.
 5. Resistor mismatch: assumed, not modelled by the PDK.
 6. Stale files in the macro from October 2026: `testbenches/xschem/gf180mcu_IOPadSingle2Diff_tb_dc.sch` and
