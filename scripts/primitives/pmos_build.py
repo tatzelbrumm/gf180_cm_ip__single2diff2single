@@ -77,6 +77,16 @@ PRIMITIVES = {
         ("PBC0", 6.0, 2, "cb0", "d0"), ("PAC", 6.0, 2, "ca", "g"), ("PBC", 6.0, 2, "cb", "vpg_bg"),
         ("PBC1", 6.0, 2, "cb1", "d1"), ("PBC2", 6.0, 2, "cb2", "d2")]),
         dict(gate="vpc_bg", l=1.0, cell_name="pmos_bg_cascodes"), ("g", "vpc_bg")),
+    # input pad power-down (g2-input-pad s2d_pd): TPP, TNP tie the outputs to vcm while disabled, W 1 L 1
+    "pmos_s2d_pd_switches": (functools.partial(pmos_slot.switch_row, [
+        ("TPP", 1.0, 1.0, "vcm", "voutp", "en_3v3"), ("TNP", 1.0, 1.0, "vcm", "voutn", "en_3v3")]),
+        dict(cell_name="pmos_s2d_pd_switches"), ("voutp", "en_3v3")),
+    # slot distribution: output switches PS0..2 (W 4 L 1, gate en<j>_b), OA core SVPG and BG core SPG (pull vpg to vdd)
+    "pmos_slot_switches": (functools.partial(pmos_slot.switch_row, [
+        ("PS0", 4.0, 1.0, "d0", "iout0", "en0_b"), ("PS1", 4.0, 1.0, "d1", "iout1", "en1_b"),
+        ("PS2", 4.0, 1.0, "d2", "iout2", "en2_b"), ("SVPG", 1.0, 1.0, "vdd", "vpg", "en"),
+        ("SPG", 1.0, 1.0, "vdd", "vpg_bg", "en_bg")]),
+        dict(cell_name="pmos_slot_switches"), ("iout0", "vpg")),
 }
 
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"

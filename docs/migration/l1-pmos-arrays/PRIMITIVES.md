@@ -293,3 +293,21 @@ Checks: both DRC 0 violations, LVS match; negative tests `ca` / `vpg_bg` and `g`
 mirror devices are identical, so swapping two drains would still match, correctly).
 
 ![pmos_bg_mirror](../../../macros/l1_pmos_primitives/render/img/pmos_bg_mirror.png)
+
+## 8. Switches (`pmos_slot.py`, `switch_row`): `pmos_s2d_pd_switches`, `pmos_slot_switches`
+
+Single-finger PMOS switches in one n-well (`vdd`) with a closed n+ ring, each with its own gate. Gates and drains
+on Metal2 to the top edge, sources to the bottom edge; a source on `vdd` is tied to the ring; pins of one net on one
+edge are joined beyond the edge (Metal1 bar).
+
+| Cell | Devices | Outline x1, y1, x2, y2 | Size um | Pins (x; top y / bottom y) |
+| --- | --- | --- | --- | --- |
+| `pmos_s2d_pd_switches` | input pad TPP, TNP (W 1 L 1; gate `en_3v3`; source `vcm`; drains `voutp`, `voutn`) | -1.82, -3.35, 6.78, 4.35 | 8.60 x 7.70 | top 2.86: `en_3v3` 0.94 (both gates joined), `voutp` 1.70, `voutn` 4.78; bottom -1.86: `vcm` 0.18 (both joined) |
+| `pmos_slot_switches` | PS0..2 (W 4 L 1, gate `en<j>_b`, source `d<j>`, drain `iout<j>`), SVPG (W 1 L 1, `en`, drain `vpg`), SPG (W 1 L 1, `en_bg`, drain `vpg_bg`) | -1.82, -2.56, 16.02, 6.56 | 17.84 x 9.12 | top 5.86: `en0_b` 0.94, `iout0` 1.70, `en1_b` 4.02, `iout1` 4.78, `en2_b` 7.10, `iout2` 7.86, `en` 10.18, `vpg` 10.94, `en_bg` 13.26, `vpg_bg` 14.02; bottom -1.86: `d0` 0.18, `d1` 3.26, `d2` 6.34 |
+
+L 1 um for all (the slot's switches moved to L 1 um in `g2-slot` DEVICES.md v2.1; the table's SVPG L 0.6 is older).
+`en_bg` is this cell's name for the bandgap core's enable (`bg_core_pd` port `en`). Checks: DRC 0 violations, LVS
+match; negative tests `voutp` / `en_3v3` and `iout0` / `vpg` swapped fail.
+
+Not drawn: the output pad's switches XSA, XSABP, XIEP (bulks `vddo`, `vdd`, `DVDD`: one well each, wait for the
+pad's own power plan), the start-up devices MS1A/B, MS1 (W 0.3 to 0.5, L 50), `BPC`, `TGP`.
