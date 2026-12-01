@@ -246,3 +246,23 @@ designed **[R5]**.
 session, notes under `sudelbuecher/logs/migration/` on `sudel_buecher`. This follows the owner's answer D4 ("work in
 gf180_cm_ip__single2diff2single branches for development") **[I]**.
 
+### 8.1 Process options: what the repository's own documents already answer (2026-12-01)
+
+The owner asked whether `docs/GF180_PROCESS_OPTIONS.md` and `docs/OPERATING_LIMITS.md` already answer the questions I
+had listed for the harness owner (section 1, "what agents cannot do", item 1; section 6, D7). Read in full **[V]**:
+
+- `docs/GF180_PROCESS_OPTIONS.md` (the harness owner's statements of October 2026, relayed by the project owner; its
+  own header says "not yet checked against the wafer.space option list") answers what the migration now needs:
+  the transistors (3.3 V, and 5 V / 6 V as one device that breaks down at 6 V at the shortest length), the
+  high-ohmic resistor (`ppolyf_u_1k`), that the harness is not specified for 6 V operation, that digital levels are
+  3.3 V and that pads may see 5 V levels. It leaves open which MIM variant is "2 fF type B" and what the quoted top
+  metal thickness means.
+- With the owner's decision D7 (no MIM, no deep n-well), the two open points no longer affect the design. **Nothing
+  about process options blocks the first version.** Item 1 of "what agents cannot do" is withdrawn for the first
+  version; the check against the shuttle's option list stays a loose end for the record.
+- `docs/OPERATING_LIMITS.md` answers no process question. It is the form the harness owner asked for ("if a 5 V
+  input would destroy the circuit, say so here"), filled with the October front end's numbers for 3.3 V devices,
+  where the input is not 5 V tolerant. Its last sentence states what decision D1 now does: for 5 V levels the
+  protection diodes and the input devices must be 6 V devices on the 5 V supply. The integration stage rewrites
+  this file from the migrated design's results.
+

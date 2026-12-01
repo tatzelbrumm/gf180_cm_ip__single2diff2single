@@ -26,8 +26,12 @@ anonymously, read only. The plan, the owner's decisions and the pad constraints 
   (gate-source, gate-drain, drain-source within the 6 V devices' limits), (3) what the pad pin does to the circuit
   when it is driven outside the rails or the ring is unpowered. Report these three before any other result.
 - **Process features:** no MIM capacitors, no deep n-well, no trim bits. Capacitors are MOS capacitors
-  (`cap_nmos_06v0`, `cap_pmos_06v0` and their `_b` variants). The high-ohmic poly resistor `ppolyf_u_1k` is allowed;
-  do not use `ppolyf_u_2k` / `_3k`.
+  (`cap_nmos_06v0`, `cap_pmos_06v0` and their `_b` variants). The high-ohmic poly resistor of this shuttle is the
+  1 kOhm/sq one (`docs/GF180_PROCESS_OPTIONS.md`): `ppolyf_u_1k`, and `ppolyf_u_1k_6p0` where the model set asks for
+  the 6 V variant next to 6 V devices (the October front end uses it). Do not use `ppolyf_u_2k` / `_3k`.
+- **Voltage limit of the 6 V devices** (harness owner, `docs/GF180_PROCESS_OPTIONS.md`): the 5 V and 6 V transistors
+  are one device, and at the shortest channel length it breaks down at 6 V. Do not use minimum length where a
+  device can see the full supply.
 - **Migrate, do not reinvent:** keep the IHP topology and block structure wherever the 6 V devices allow; re-derive
   sizes, do not copy them blindly. Starting point for the shared unit cell (IHP `unit_r2`): PMOS pair `pfet_06v0`
   W 20 um, L 1 um, 2 fingers, split tails, 150 kOhm of `ppolyf_u_1k` between the sources. If you must depart from
