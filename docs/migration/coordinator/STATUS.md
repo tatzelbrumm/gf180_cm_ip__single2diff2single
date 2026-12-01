@@ -29,5 +29,5 @@ Owner changes to the launch files right after the start (on `migration`, session
 - `1bed62f`: slot references, distribution and replica bias laid out under the `papst_text` art of
   `tatzelbrumm/gf180_cm_slot16` `final/gds/slot_16.gds` (box (232.0, 187.7) to (687.25, 225.05) um, 455.25 x 37.35 um).
 - `d9d9435`, `6563145`: low interconnect layers are a guideline for the bottom-up layout sessions, not a fixed rule.
-- `70f1a1b`: Metal4 under `papst_text` is a shield over the circuits, drawn by `l2-slot`, tied to their ground
+- `70f1a1b`, `18a380e`: every slot circuit that fits goes under `papst_text`, no Metal4/Metal5, if possible no Metal3; metal-stack capacitors excepted and outside the box. Metal4 under `papst_text` is a shield over the circuits, drawn by `l2-slot`, tied to their ground
   (which ground: coordinator's assumption, `l2-slot` states its choice).
