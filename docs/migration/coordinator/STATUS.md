@@ -114,3 +114,12 @@ Oguey-Aebischer core with its distribution legs, the replica tree / OTA / vref f
 (about 9900 um2 of cells, 58 % fill); outside the box on low metals the whole bandgap (about 6150 um2) with `rvcm`
 and the bypass capacitors (proposed x 0 to 70 um, left of `aloisius_art`), the control row and the long start-up
 device cell. `l2-slot` makes the whole-slot floorplan, reserving room for the possible slot-side pad blocks.
+
+## 2026-12-01 22:03 UTC: paused at the owner's word; side quest
+
+All migration sessions stopped on the usage limit between 18:16 and 19:10 UTC and stay idle. On the owner's word
+(22:00) they are not resumed until he decides after the side quest; the coordinator's hourly check-in is disabled.
+Side quest started: `padframe-fillers` (`session_01XU3KH6t685VSjQV4ALLhtT`, Opus 5.5, branch
+`claude/padframe-fillers`, task `docs/launch/PADFRAME_FILLER_TASK.md`): whether the harness pad-frame scripts can
+absorb filler cells beside custom pads to make them wide enough for a class-AB buffer, and whether that moves slot
+15's pad structures into the frame; report on how difficult it is.
