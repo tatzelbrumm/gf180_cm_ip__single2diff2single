@@ -1,0 +1,59 @@
+# Side quest: absorb pad-frame filler cells into wider custom pads (feasibility)
+
+Session name `padframe-fillers`. Branch `claude/padframe-fillers`. Set by the owner on 2026-12-01, 22:00 UTC, while
+the migration sessions are paused. **This is a feasibility study with a report, not a production change.**
+
+## Why
+
+The gutted analog pads `gf180_cm_io__asig_in` / `_out` (75 x 350 um cell, free device zone about 70 x 137 um) are
+too small for the amplifiers: the layout integration measured 12805 um2 (input pad) and 13910 um2 (output pad)
+against about 8000 um2 free (`docs/migration/coordinator/STATUS.md` on `migration`, 17:58 and 18:08 entries;
+`docs/migration/l2-*-pad/FLOORPLAN.md` on the `claude/l2-*-pad` branches). The owner's idea: the harness's pad frame
+has 8 to 12 narrow filler cells between pads; if the pad-frame assembly could give a custom pad the width of some of
+its neighbouring fillers, a custom analog pad could be wide enough to hold a class-AB buffer amplifier.
+
+## Sources (clone anonymously, read only; never push to them)
+
+- The harness fork `https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza`, branch `custom_padframe` (its
+  `custom_pads/README.md`, `handoff/MINESWEEPING_NOTES.md`, `config.txt`, `scripts/gen_padframe_template.tcl` and
+  whatever builds the pad frame: `make padframe`, wrappers, `setup_custom.sh`, the pad-frame checks), and upstream
+  `https://github.com/RTimothyEdwards/gf180mcu_ocd_chipalooza` for comparison.
+- The pad library `$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_io/` (filler cells, their widths, the pad pitch rules).
+- Slot 15's design `https://gitea.osmocom.org/no2/gf180mcu_no2_chipalooza_3__usb_tests` (its pad structures that sit
+  inside the slot today).
+- In this repository: `macros/gf180_cm_io/` (gutted pads, room map, harness views), branch `claude/h-harness`
+  (`docs/migration/h-harness/SUMMARY.md`: a working scratch test build of the fork, step by step).
+
+## Questions to answer
+
+1. **Filler inventory.** For the pads of slot 16 (`s16_an[0]`, `s16_an[1]`) and slot 15: which filler cells sit on
+   each side of each pad in the generated pad frame, their widths, and the resulting maximum custom pad width without
+   moving any other pad. Same for every pad position, as a table, so the owner sees where wide pads are possible.
+2. **Script changes.** What in the pad-frame assembly must change so that a custom pad can declare a width larger
+   than the standard pad and the generator removes the matching fillers on one or both sides: configuration format,
+   placement, the abutment / edge checks, the ring continuity (the supply rails Metal3 to Metal5 must run through the
+   wider pad), wrappers and slot pin positions, LVS of the pad frame. Name files and functions, estimate the change
+   in lines and the risk of breaking other slots.
+3. **Prototype, only if cheap (a few hours at most).** In a scratch clone: one wider custom pad (for example the
+   gutted `gf180_cm_io__asig_out` widened by the fillers beside it, rails continued) through `make padframe`, the
+   wrappers and the pad-frame checks of the fork. Report step by step from the logs. No full-chip DRC.
+4. **Slot 15.** Whether the same mechanism lets slot 15's pad structures move from the slot into the pad frame,
+   where they belong: what their cells need (width, pins, supplies), which pad positions they would take, and what
+   else would have to change.
+5. **What it buys slot 16.** With the widths found in item 1: the free area of a widened gutted pad, against the
+   12805 / 13910 um2 above. Does a class-AB buffer amplifier fit then?
+
+## Deliver
+
+`docs/migration/padframe-fillers/REPORT.md` on your branch: a one-paragraph answer first ("how difficult": effort
+in hours, risk, who must change what, and whether the harness maintainer must accept it), then the five items with
+evidence (command, file). Notes and chat log on `sudel_buecher` as `docs/launch/COMMON_RULES.md` section 4 says.
+Tell the coordinator session when the report is pushed.
+
+## Limits
+
+- Budget: the owner's usage quota is shared and nearly exhausted. Work economically: short tool outputs, no
+  hours-long runs, no other sessions spawned.
+- Never push to the harness fork, upstream, slot 15's repository or the hand-off repository; the owner pushes.
+- First commands as in `docs/launch/COMMON_RULES.md` section 3 (including `scripts/env/repair_setup.sh` if the
+  container's setup failed).
