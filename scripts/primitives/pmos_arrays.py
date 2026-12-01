@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Christoph Maier
 # SPDX-License-Identifier: Apache-2.0
-"""PMOS matching primitives of the gf180mcuD migration (session l1-pmos-arrays), on mos_array.py.
+"""PMOS matching primitives of the gf180mcuD migration (session l1-pmos-arrays), on pmos_draw.py.
 
 Primitive `unit_array`: the PMOS devices of N units `unit_r2` (input pad N = 6, output pad N = 4), i.e. per unit
 the input pair Ma (gate gp, drain y, source = bulk = sa) and Mb (gn, x, sb), each in an n-well of its own ("tub"),
@@ -33,7 +33,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mos_array import Geo, R, fingers, kdb, new_layout, positions, snap, tap_ring  # noqa: E402
+from pmos_draw import Geo, R, fingers, kdb, new_layout, positions, snap, tap_ring  # noqa: E402
 
 
 def default_order(n):

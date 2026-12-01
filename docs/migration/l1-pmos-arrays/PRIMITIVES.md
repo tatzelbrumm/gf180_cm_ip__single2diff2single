@@ -1,7 +1,7 @@
 # PMOS primitives (session l1-pmos-arrays)
 
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l1-pmos-arrays`. Generators in
-`scripts/primitives/` (`mos_array.py` shared core, `pmos_arrays.py` PMOS cells, `pmos_build.py` build and checks).
+`scripts/primitives/` (`pmos_draw.py` drawing core of this session, `pmos_arrays.py` PMOS cells, `pmos_build.py` build and checks).
 Generated cells, reference netlists, check reports and pictures in `macros/l1_pmos_primitives/`.
 
 Build and check everything with one command (repository root, about 35 s):

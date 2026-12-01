@@ -3,10 +3,10 @@
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l1-pmos-arrays` (from `migration`).
 Task: `docs/launch/L1_primitives_TASK.md`. Primitive details, pins and pictures: `PRIMITIVES.md` (this folder).
 
-**Shared generator:** the library of `g1-klayout-flow` (`scripts/primitives/`) did not exist when this session
-started, so the polarity-parametric core is `scripts/primitives/mos_array.py`, written here (fingers, tap rings,
-contact and via arrays, `pol` = `p` or `n`). The other array session `l1-nmos-arrays` was told so by message and
-may build on it; changes to it by either session are to be stated in commit messages and summaries.
+**Generators:** the shared library of `g1-klayout-flow` (`scripts/primitives/gf180prim`, on `migration` since 3823e0e) did not
+exist when this session started; the unit arrays are drawn with this session's own core `scripts/primitives/pmos_draw.py`
+(fingers, tap rings, contact and via arrays; renamed from `mos_array.py` so as not to clash with the module of that
+name of `l1-nmos-arrays`). The shared modules `gf180prim/*` are not changed by this session.
 
 ## Assumptions (made to keep moving)
 

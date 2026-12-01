@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 15:39
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:07
 
 .SUBCKT pmos_unit_array6 u0_gn u0_gp u0_sa u0_sb u0_x u0_y u1_gn u1_gp u1_sa
 + u1_sb u1_x u1_y u2_gn u2_gp u2_sa u2_sb u2_x u2_y u3_gn u3_gp u3_sa u3_sb

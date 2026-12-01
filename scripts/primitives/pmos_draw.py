@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: 2026 Christoph Maier
 # SPDX-License-Identifier: Apache-2.0
-"""Polarity-parametric drawing core for matched MOS arrays, gf180mcuD, 6 V devices (session l1-pmos-arrays).
+"""Drawing core of the PMOS primitives of session l1-pmos-arrays (polarity-parametric), gf180mcuD, 6 V devices.
 
-Shared by the two array sessions (l1-pmos-arrays, l1-nmos-arrays): polarity is a parameter (`pol` = 'p' or 'n').
-Pure klayout.db, no GUI. Everything is drawn directly (no PDK PCells), so that fingers, dummies, straps and guard
+Written before the shared library `gf180prim` (session g1-klayout-flow) was published; it is this session's own
+module, used by pmos_arrays.py. Polarity is a parameter (`pol` = 'p' or 'n'). Pure klayout.db, no GUI. Everything is drawn directly (no PDK PCells), so that fingers, dummies, straps and guard
 rings can be shared or opened by the integration sessions. Coordinates are in um and snapped to the 5 nm grid.
 
 Building blocks:
