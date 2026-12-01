@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:07; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:11; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -9981,7 +9981,7 @@ echo "== history of the IHP template"; cd ../sg13cmos5l_chipalooza_analog_projec
 
 </details>
 
-*[Record the templates' origin in the plan, update the chat log, push both branches (in the cloud container).]*
+*[Record the templates' origin in the plan, update the chat log, push both branches (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -10001,6 +10001,83 @@ N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/log
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1
+```
+
+</details>
+
+You don't need to allow anything: I got the answer another way, and it is now in the plan (section 9.6 of `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` on the branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single`).
+
+**What I found**
+
+- **The GF180 template is not a GitHub fork.** It was created in the account `Belal-Elshinnawey` on 2026-11-17 and has four commits, the first a bulk import named "public". The same account published a sky130 template two days later.
+- **The IHP template** was created on 2026-08-25 by Simon Dorrer (account `simi1505`, 20 commits). It has forks, one of them your own `tatzelbrumm/sg13cmos5l_chipalooza_analog_project`.
+- **Whether the GF180 template was derived from the IHP one** is not recorded in either repository. The identical structure suggests it; that is my inference.
+
+**How I got it:** the repository search accepts a "forks included" option and returns each repository's fork flag and creation date, and the anonymous clones gave me the full commit histories.
+
+**Why the direct lookup was refused, and what would allow it:** this session's GitHub access covers only the repositories attached to it. A repository is attached either when the session starts, by selecting it, or during the session, when I request it and you approve. For someone else's repository that only gets as far as read access, which I already have through the anonymous clone, so for a question like this the search route is the practical one.
+
+Chat log is current. The eleven sessions are still waiting for your go and the effort level.
+
+## Turn 35 — 2026-12-01 15:10
+
+**User:**
+
+why is editing Makefiles forbidden? should be ok as long as you keep track of the originals by git.
+
+**Assistant:**
+
+*[Read what the repository's handover file and the cited commit actually say about Makefiles (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -n -i 'makefile' HANDOVER_gf180_migration.md | cut -c1-330; echo "== commit 2f0800d"; git log -1 --format='%h %ad %an%n%s%n%b' --date=short 2f0800d 2>/dev/null | cut -c1-400 | head -20; git show --stat --format= 2f0800d 2>/dev/null | tail -8; echo "== CLAUDE.md / settings mentions"; grep -n -i 'makefile' CLAUDE.md | cut -c1-200; ls -a .claude 2>/dev/null; grep -rn -i 'makefile' .claude 2>/dev/null | cut -c1-200 | head
+```
+
+</details>
+
+*[Correct the rule about Makefiles in the common rules, record it in the journal, update the chat log, push both branches (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; cd /home/user/gf180_cm_ip__single2diff2single; grep -rn -i 'makefile' docs/launch docs/MIGRATION_ASSESSMENT_AND_PLAN.md | grep -i 'edit\|not\|rule\|forbid' | cut -c1-200
+python3 -I - <<'EOF'
+p='docs/launch/COMMON_RULES.md'; s=open(p).read()
+a="- **Do not edit Makefiles** (project rule, `HANDOVER_gf180_migration.md`). If a target is missing, run the tool\n  directly and record the command."
+assert s.count(a)==1
+b="- **Makefiles may be edited and created**, with the originals kept traceable in git: when you take a Makefile\n  from the template or from another macro, commit the unchanged copy first and your changes in a second commit\n  whose message says what changed. (An earlier version of these rules forbade editing Makefiles. That was a\n  misreading: the October sessions could not write them only because the file bridge to the owner's computer\n  refused Makefiles, `HANDOVER_gf180_migration.md` lines 117 and 172. The owner corrected it on 2026-12-01.)"
+open(p,'w').write(s.replace(a,b))
+EOF
+git add docs; git commit -q -m "docs/launch/COMMON_RULES.md : Makefiles may be edited, originals kept traceable in git (the ban was a misreading of an October tool limitation)
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git ls-remote origin refs/heads/pad_esd_exploration | cut -c1-7
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; cd $N; git fetch -q origin sudel_buecher; git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher
+python3 -I - <<'EOF'
+p='logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md'; s=open(p).read()
+a="## Not checked (summary)"; assert s.count(a)==1
+e='''## 35. Two checks prompted by Christoph (2026-12-01)
+
+- Origin of the templates: he asked how to allow the lookup that had been refused. Not needed: the repository
+  search with forks included gives the fork flag and creation date, and unshallowing the two clones gives the
+  histories. GF180 template: not a fork, created 2026-11-17, four commits. IHP template: Simon Dorrer, 2026-08-25,
+  20 commits. Recorded in plan section 9.6.
+- Makefiles: he asked why editing them is forbidden. It is not. I had put "do not edit Makefiles (project rule)"
+  into the common rules from a survey report's wording without reading the source. `HANDOVER_gf180_migration.md`
+  lines 117 and 172 and the message of commit `2f0800d` say that the file bridge to his computer refused Makefiles
+  in October; that is a limitation of that tool, not a rule, and does not apply to cloud sessions with git.
+  Corrected in `docs/launch/COMMON_RULES.md`: Makefiles may be edited, unchanged copy committed first.
+
+'''
+open(p,'w').write(s.replace(a,e+a))
+EOF
+python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1
+cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 35, chat log brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7
 ```
 
 </details>

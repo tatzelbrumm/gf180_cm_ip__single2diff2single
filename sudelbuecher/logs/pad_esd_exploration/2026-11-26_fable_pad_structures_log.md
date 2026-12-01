@@ -585,6 +585,18 @@ subsequent ones". Standing instruction for this work: every subagent's log is ex
   `L1_logic_macros_TASK.md`; the template as convention in the common rules and as starting point of the flow
   session. Eleven sessions would start together. Still not started.
 
+## 35. Two checks prompted by Christoph (2026-12-01)
+
+- Origin of the templates: he asked how to allow the lookup that had been refused. Not needed: the repository
+  search with forks included gives the fork flag and creation date, and unshallowing the two clones gives the
+  histories. GF180 template: not a fork, created 2026-11-17, four commits. IHP template: Simon Dorrer, 2026-08-25,
+  20 commits. Recorded in plan section 9.6.
+- Makefiles: he asked why editing them is forbidden. It is not. I had put "do not edit Makefiles (project rule)"
+  into the common rules from a survey report's wording without reading the source. `HANDOVER_gf180_migration.md`
+  lines 117 and 172 and the message of commit `2f0800d` say that the file bridge to his computer refused Makefiles
+  in October; that is a limitation of that tool, not a rule, and does not apply to cloud sessions with git.
+  Corrected in `docs/launch/COMMON_RULES.md`: Makefiles may be edited, unchanged copy committed first.
+
 ## Not checked (summary)
 
 No extraction or LVS of a pad cell. No ESD or clamp simulation. No layout dimensions of `comp018green_esd_cdm`, the
