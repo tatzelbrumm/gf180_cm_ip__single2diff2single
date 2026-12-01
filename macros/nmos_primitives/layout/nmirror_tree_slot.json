@@ -1,0 +1,350 @@
+{
+ "name": "nmirror_tree_slot",
+ "pins": [
+  {
+   "net": "ni",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": -1.7,
+   "y": 2.95,
+   "width": 0.5
+  },
+  {
+   "net": "ni",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 108.64,
+   "y": 2.95,
+   "width": 0.5
+  },
+  {
+   "net": "vbp",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": -1.7,
+   "y": 2.05,
+   "width": 0.5
+  },
+  {
+   "net": "vbp",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 108.64,
+   "y": 2.05,
+   "width": 0.5
+  },
+  {
+   "net": "vabp",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": -1.7,
+   "y": 1.15,
+   "width": 0.5
+  },
+  {
+   "net": "vabp",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 108.64,
+   "y": 1.15,
+   "width": 0.5
+  },
+  {
+   "net": "vbpc",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": -1.7,
+   "y": 0.25,
+   "width": 0.5
+  },
+  {
+   "net": "vbpc",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 108.64,
+   "y": 0.25,
+   "width": 0.5
+  },
+  {
+   "net": "ni",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": -1.7,
+   "y": 5.9,
+   "width": 0.5
+  },
+  {
+   "net": "ni",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 108.64,
+   "y": 5.9,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "S",
+   "x": 53.47,
+   "y": -1.02,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "N",
+   "x": 53.47,
+   "y": 7.17,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "W",
+   "x": -1.02,
+   "y": 3.075,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "E",
+   "x": 107.96,
+   "y": 3.075,
+   "width": 0.84
+  }
+ ],
+ "fingers": [
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vss",
+   "b": "vss",
+   "x": 3.48
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vss",
+   "b": "ni",
+   "x": 10.08
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "ni",
+   "b": "vss",
+   "x": 16.68
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vss",
+   "b": "vbp",
+   "x": 23.28
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vbp",
+   "b": "vss",
+   "x": 29.88
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vss",
+   "b": "vabp",
+   "x": 36.48
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vabp",
+   "b": "vss",
+   "x": 43.08
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vss",
+   "b": "vbpc",
+   "x": 49.68
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vbpc",
+   "b": "vss",
+   "x": 56.28
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vss",
+   "b": "vabp",
+   "x": 62.88
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vabp",
+   "b": "vss",
+   "x": 69.48
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vss",
+   "b": "vbp",
+   "x": 76.08
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vbp",
+   "b": "vss",
+   "x": 82.68
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vss",
+   "b": "ni",
+   "x": 89.28
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "ni",
+   "b": "vss",
+   "x": 95.88
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vss",
+   "b": "vss",
+   "x": 102.48
+  }
+ ],
+ "rows": [
+  {
+   "row": 0,
+   "orient": "up",
+   "comp_y": [
+    3.82,
+    5.32
+   ],
+   "sd_buses": {
+    "ni": 2.95,
+    "vbp": 2.05,
+    "vabp": 1.15,
+    "vbpc": 0.25
+   },
+   "gate_buses": {
+    "ni": 5.9
+   },
+   "length": 105.96
+  }
+ ],
+ "outline": [
+  -1.84,
+  -1.84,
+  108.78,
+  7.99
+ ],
+ "width": 110.62,
+ "height": 9.83,
+ "area": 1087.39,
+ "straps": [
+  "ni"
+ ],
+ "w": 1.5,
+ "l": 6.0,
+ "model": "nfet_06v0",
+ "ring_net": "vss",
+ "ring": {
+  "N": true,
+  "S": true,
+  "E": true,
+  "W": true
+ },
+ "meta": {
+  "kind": "nmirror",
+  "legs": {
+   "NI": 2,
+   "NBP": 2,
+   "NABP": 2,
+   "NBPC": 1
+  },
+  "drains": {
+   "NI": "ni",
+   "NBP": "vbp",
+   "NABP": "vabp",
+   "NBPC": "vbpc"
+  },
+  "gate": "ni",
+  "source": "vss",
+  "rows": 1,
+  "legend": {
+   "NI": "A",
+   "NBP": "B",
+   "NABP": "C",
+   "NBPC": "D"
+  },
+  "pattern": [
+   "ABCDCBA"
+  ],
+  "pattern_full": [
+   [
+    "NI",
+    "NBP",
+    "NABP",
+    "NBPC",
+    "NABP",
+    "NBP",
+    "NI"
+   ]
+  ],
+  "dummy_gate": "ni",
+  "end_dummies": 1
+ },
+ "centroids": {
+  "vss ni vss": {
+   "fingers": 2,
+   "dx_um": 0.0,
+   "drow": 0.0
+  },
+  "ni ni vss": {
+   "fingers": 4,
+   "dx_um": -0.0,
+   "drow": 0.0
+  },
+  "vbp ni vss": {
+   "fingers": 4,
+   "dx_um": 0.0,
+   "drow": 0.0
+  },
+  "vabp ni vss": {
+   "fingers": 4,
+   "dx_um": 0.0,
+   "drow": 0.0
+  },
+  "vbpc ni vss": {
+   "fingers": 2,
+   "dx_um": 0.0,
+   "drow": 0.0
+  }
+ }
+}

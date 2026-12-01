@@ -1,0 +1,435 @@
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Matched MOS array for gf180mcuD 6 V devices (nfet_06v0 / pfet_06v0), polarity as a parameter.
+
+An array is one or more ROWS of gate fingers inside one guard ring. In a row the caller names, for
+every finger, its gate net and, for every diffusion terminal, its net; consecutive terminals and
+fingers share one diffusion strip (COMP), a segment break starts a new strip. Matching structure
+(interdigitated, common centroid, dummies) is chosen by the caller through those sequences; helpers
+for it are in the polarity modules (nmos_arrays.py). One finger width W and one gate length L per array.
+
+A row, drawn "up" (rows 0, 2, 4 ... are up, rows 1, 3 ... are mirrored "down"):
+
+    S/D buses   one Metal2 line per diffusion net of the row, full width (pins at both ends)
+    COMP        the fingers; every terminal has a contact column and a Metal1 strip down to its bus
+    gate heads  poly bar 0.4 um above COMP over each run of consecutive fingers with the same gate
+                net; contacts, Metal1, Via1 to the gate bus
+    gate buses  one Metal2 line per gate net of the row
+
+Bulk-net terminals of the first row (facing the south ring) and of the last row if it is "down"
+(facing the north ring) run their Metal1 strip straight into the ring; other rows get a bulk-net
+bus, tied to the west / east ring bars by Via1. Every net that has more than one bus (the same net
+in several rows, or a gate net that is also a diffusion net: diode connection) gets one vertical
+Metal1 strap in the east side gap with a Via1 on each of its buses. No metal is routed over a
+channel; the only layers over channels are the fingers' own poly.
+
+Guard ring: substrate tap (P+ COMP, n-polarity) or n-well tap (N+ COMP in n-well, p-polarity), two
+contact rows, Metal1 on it; every side can be left off for sharing with a neighbour: the bars of
+the adjacent sides then run to the outline, so that they join the neighbour's on abutment.
+Dualgate covers the whole outline; PR_bndry (0/0) marks it.
+
+Units: database unit 1 nm, every coordinate on the 5 nm grid. Needs only the Python module
+klayout.db (no KLayout window).
+"""
+from dataclasses import dataclass, field
+
+try:
+    import pya as kdb          # inside the KLayout application
+except ImportError:
+    import klayout.db as kdb   # standalone Python module
+
+# ---- layers (gf180mcu.lyp of the PDK) -------------------------------------------------------------
+LAYERS = dict(
+    comp=(22, 0), nwell=(21, 0), dualgate=(55, 0), poly=(30, 0), nplus=(32, 0), pplus=(31, 0),
+    contact=(33, 0), m1=(34, 0), via1=(35, 0), m2=(36, 0), m1_lbl=(34, 10), m2_lbl=(36, 10),
+    prbnd=(0, 0),
+)
+
+# ---- rules, nm. Names as in the PDK KLayout deck (libs.tech/klayout/tech/drc/rule_decks) -----------
+R = dict(
+    co=220,            # CO.1 contact size
+    co_sp=250,         # CO.2a contact space (no 4x4 contact arrays are drawn)
+    comp_enc_co=70,    # CO.4
+    poly_enc_co=70,    # CO.3
+    co_poly=150,       # CO.7 COMP contact to poly
+    polyco_comp=170,   # CO.8 poly contact to COMP
+    m1_enc_co=60,      # CO.6a/b, drawn on all sides
+    poly_endcap=220,   # PL.4_MV
+    fpoly_comp=300,    # PL.5a_MV / PL.5b_MV field poly to COMP and to guard ring
+    comp_sp=360,       # DF.3a_MV
+    comp_ext_gate=400, # DF.6_MV
+    imp_enc_comp=230,  # NP.5a / PP.5a gate overlap 0.23 (used on all sides; NP.5b / PP.5b need 0.16)
+    imp_to_comp=160,   # NP.3 / PP.3 implant to opposite COMP; also tap implant beyond tap COMP
+    nw_enc_pcomp=600,  # DF.4c_MV
+    m1_sp=230, m2_sp=280,
+    v1=260, v1_sp=260, mx_enc_v1=60,   # V1.1, V1.2a, V1.3 / V1.4 incl. end of line, drawn on all sides
+    head_gap=400,      # COMP to poly head (>= PL.5b_MV 0.3; poly contact to COMP >= CO.8 0.17)
+    m1_head_h=420,     # Metal1 over a gate head
+)
+GRID = 5
+
+
+def snap(v):
+    return int(round(v / GRID)) * GRID
+
+
+@dataclass
+class Segment:
+    """One continuous diffusion strip: terms[0], gates[0], terms[1], ..., gates[n-1], terms[n]."""
+    terms: list
+    gates: list
+
+    def __post_init__(self):
+        assert len(self.terms) == len(self.gates) + 1, "need one more terminal than gates"
+
+
+@dataclass
+class ArraySpec:
+    name: str
+    rows: list                     # list of rows; a row is a list of Segment
+    w: float                       # finger width, um
+    l: float                       # gate length, um
+    polarity: str = "n"            # "n": nfet_06v0, "p": pfet_06v0
+    ring_net: str = "vss"          # net of the guard ring (bulk of every device)
+    ring: dict = field(default_factory=lambda: dict(N=True, S=True, E=True, W=True))
+    ring_w: float = 0.84           # ring COMP width; 0.84 um holds two contact rows
+    sd: float = 0.60               # inner S/D length (contact plus 2 x 0.19 um to poly)
+    bus_w: float = 0.50            # Metal2 bus width
+    bus_sp: float = 0.40           # Metal2 bus space
+    row_gap: float = 0.60          # between the outermost buses of neighbouring rows
+    side_gap: float = 0.60         # COMP end to the inner ring edge (before straps), um
+    open_margin: float = 0.50      # content to outline on a side without ring, um
+    ring_margin: float = 0.40      # ring COMP to outline (>= DF.3a_MV 0.36 to a neighbour's bar), um
+    bus_order: dict = None         # optional {row: (sd_order, gate_order)}, nearest to COMP first
+    model: str = None              # device name; default nfet_06v0 / pfet_06v0
+    alternate: bool = True         # rows 1, 3, ... mirrored ("down")
+
+    def __post_init__(self):
+        if self.model is None:
+            self.model = "nfet_06v0" if self.polarity == "n" else "pfet_06v0"
+
+
+class MosArray:
+    """Builds an ArraySpec into a cell; .info holds outline, pins, buses and the device list."""
+
+    def __init__(self, spec: ArraySpec, layout=None):
+        self.s = spec
+        self.ly = layout or kdb.Layout()
+        self.ly.dbu = 0.001
+        self.cell = self.ly.create_cell(spec.name)
+        self.li = {k: self.ly.layer(*v) for k, v in LAYERS.items()}
+        self.info = dict(name=spec.name, pins=[], fingers=[], rows=[])
+        self._build()
+
+    # -- primitives ------------------------------------------------------------------------------
+    def box(self, layer, x0, y0, x1, y1):
+        x0, x1 = sorted((snap(x0), snap(x1)))
+        y0, y1 = sorted((snap(y0), snap(y1)))
+        if x1 > x0 and y1 > y0:
+            self.cell.shapes(self.li[layer]).insert(kdb.Box(x0, y0, x1, y1))
+
+    def text(self, layer, s, x, y):
+        self.cell.shapes(self.li[layer]).insert(kdb.Text(s, kdb.Trans(snap(x), snap(y))))
+
+    def contacts_x(self, x0, x1, yc):
+        co, sp = R["co"], R["co_sp"]
+        n = max(1, (x1 - x0 + sp) // (co + sp))
+        xs = snap(x0 + ((x1 - x0) - (n * co + (n - 1) * sp)) // 2)
+        for i in range(n):
+            x = xs + i * (co + sp)
+            self.box("contact", x, yc - co // 2, x + co, yc + co // 2)
+
+    def contacts_y(self, xc, y0, y1):
+        co, sp = R["co"], R["co_sp"]
+        n = max(1, (y1 - y0 + sp) // (co + sp))
+        ys = snap(y0 + ((y1 - y0) - (n * co + (n - 1) * sp)) // 2)
+        for i in range(n):
+            y = ys + i * (co + sp)
+            self.box("contact", xc - co // 2, y, xc + co // 2, y + co)
+
+    def via1(self, xc, yc):
+        v = R["v1"]
+        self.box("via1", xc - v // 2, yc - v // 2, xc + v // 2, yc + v // 2)
+
+    # -- one row in local coordinates (x from 0, COMP from y = 0 to W, drawn "up") ---------------
+    def _row_plan(self, ri, segments, ring_side_sd):
+        s = self.s
+        um = lambda v: snap(v * 1000)
+        W, Lg, SD = um(s.w), um(s.l), um(s.sd)
+        co = R["co"]
+        end = snap(max(R["comp_ext_gate"], (SD - co) // 2 + co + R["comp_enc_co"]))
+        assert SD >= co + 2 * R["co_poly"], "sd too short for a contact"
+        assert W >= co + 2 * R["comp_enc_co"], "finger width too small for a contact"
+        fingers, terms, comps = [], [], []
+        x = 0
+        for si, seg in enumerate(segments):
+            if si > 0:
+                x += R["comp_sp"]
+            cx0 = x
+            n = len(seg.gates)
+            for i, net in enumerate(seg.terms):
+                tl = end if i in (0, n) else SD
+                gap = (SD - co) // 2                     # contact to poly, as on inner terminals
+                if i == 0 and n > 0:
+                    xc = x + tl - gap - co // 2
+                elif i == n and n > 0:
+                    xc = x + gap + co // 2
+                else:
+                    xc = x + tl // 2
+                terms.append((x, x + tl, net, snap(xc)))
+                x += tl
+                if i < n:
+                    fingers.append((x, x + Lg, seg.gates[i], seg.terms[i], seg.terms[i + 1], si))
+                    x += Lg
+            comps.append((cx0, x))
+        sd_nets, g_nets = [], []
+        for t in terms:
+            if t[2] not in sd_nets:
+                sd_nets.append(t[2])
+        for f in fingers:
+            if f[2] not in g_nets:
+                g_nets.append(f[2])
+        order = (s.bus_order or {}).get(ri)
+        sd_order = list(order[0]) if order else list(sd_nets)
+        g_order = list(order[1]) if order else list(g_nets)
+        tie_to_ring = ring_side_sd and s.ring_net in sd_nets
+        bus_sd = [n for n in sd_order if n in sd_nets and not (n == s.ring_net and tie_to_ring)]
+        bus_g = [n for n in g_order if n in g_nets]
+        BP = um(s.bus_w) + um(s.bus_sp)
+        BW = um(s.bus_w)
+        head0 = W + R["head_gap"]
+        head_h = co + 2 * R["poly_enc_co"]
+        headc = head0 + head_h // 2
+        yg = {net: headc + k * BP for k, net in enumerate(bus_g)}
+        y_sd_top = -R["poly_endcap"] - 400
+        ysd = {net: y_sd_top - BW // 2 - j * BP for j, net in enumerate(bus_sd)}
+        lo = min([v - BW // 2 for v in ysd.values()] + [-R["poly_endcap"] - (0 if not tie_to_ring else 0)])
+        hi = max([v + BW // 2 for v in yg.values()] + [headc + R["m1_head_h"] // 2])
+        return dict(W=W, Lg=Lg, SD=SD, end=end, fingers=fingers, terms=terms, comps=comps, x_end=x,
+                    sd_nets=sd_nets, g_nets=g_nets, ysd=ysd, yg=yg, lo=lo, hi=hi, headc=headc,
+                    head0=head0, head_h=head_h, tie=tie_to_ring)
+
+    # -- build ------------------------------------------------------------------------------------
+    def _build(self):
+        s = self.s
+        um = lambda v: snap(v * 1000)
+        nrows = len(s.rows)
+        ring = {k: s.ring.get(k, True) for k in "NSEW"}
+        orient = [(-1 if (s.alternate and i % 2 == 1) else 1) for i in range(nrows)]
+        plans = []
+        for i, segs in enumerate(s.rows):
+            facing = (i == 0 and orient[i] == 1 and ring["S"]) or \
+                     (i == nrows - 1 and orient[i] == -1 and ring["N"])
+            plans.append(self._row_plan(i, segs, facing))
+        # stack rows: y0[i] is where the row's local y = 0 (COMP bottom edge for up rows) lands
+        RG = um(s.row_gap)
+        yoff, top = [], None
+        for i, p in enumerate(plans):
+            lo, hi = (p["lo"], p["hi"]) if orient[i] == 1 else (-p["hi"], -p["lo"])
+            if top is None:
+                y0 = -lo
+            else:
+                y0 = top + RG - lo
+            yoff.append(y0)
+            top = y0 + hi
+        Y = lambda i, y: yoff[i] + orient[i] * y          # local -> global y
+        x_end = max(p["x_end"] for p in plans)
+
+        # nets that need straps: more than one bus anywhere
+        buses = {}   # net -> list of global y
+        for i, p in enumerate(plans):
+            for net, yy in list(p["ysd"].items()) + list(p["yg"].items()):
+                buses.setdefault(net, []).append(Y(i, yy))
+        strap_nets = [n for n, ys in buses.items() if len(ys) > 1 and n != s.ring_net]
+        BW = um(s.bus_w)
+        v1 = R["v1"]; land = v1 + 2 * R["mx_enc_v1"]
+        strap_pitch = land + 400
+        x_strap0 = x_end + 600
+        straps = {net: x_strap0 + k * strap_pitch + land // 2 for k, net in enumerate(strap_nets)}
+        x_right = (max(straps.values()) + land // 2) if straps else x_end
+
+        # ring and outline
+        RWd, RM, OM, SG = um(s.ring_w), um(s.ring_margin), um(s.open_margin), um(s.side_gap)
+        y_lo = min(min(Y(i, p["lo"]), Y(i, p["hi"])) for i, p in enumerate(plans))
+        y_hi = max(max(Y(i, p["lo"]), Y(i, p["hi"])) for i, p in enumerate(plans))
+        in_w = -SG
+        in_e = max(x_end + SG, x_right + 600)
+        in_s = y_lo - 600
+        in_n = y_hi + 600
+        ox0 = (in_w - RWd - RM) if ring["W"] else (-R["imp_enc_comp"] - OM)
+        ox1 = (in_e + RWd + RM) if ring["E"] else (max(x_right, x_end + R["imp_enc_comp"]) + OM)
+        oy0 = (in_s - RWd - RM) if ring["S"] else (y_lo - OM)
+        oy1 = (in_n + RWd + RM) if ring["N"] else (y_hi + OM)
+        rx0 = in_w - RWd if ring["W"] else ox0
+        rx1 = in_e + RWd if ring["E"] else ox1
+        ry0 = in_s - RWd if ring["S"] else oy0
+        ry1 = in_n + RWd if ring["N"] else oy1
+        ring_box = dict(S=(rx0, in_s - RWd, rx1, in_s), N=(rx0, in_n, rx1, in_n + RWd),
+                        W=(in_w - RWd, ry0, in_w, ry1), E=(in_e, ry0, in_e + RWd, ry1))
+        bus_x0, bus_x1 = ox0 + R["m2_sp"] // 2, ox1 - R["m2_sp"] // 2
+
+        imp_dev = "nplus" if s.polarity == "n" else "pplus"
+        imp_tap = "pplus" if s.polarity == "n" else "nplus"
+        co = R["co"]
+        m1e = R["m1_enc_co"]
+        strip_w = co + 2 * m1e
+        e = R["comp_enc_co"]
+
+        for i, p in enumerate(plans):
+            W = p["W"]
+            # diffusion, implant, poly fingers
+            for (cx0, cx1) in p["comps"]:
+                self.box("comp", cx0, Y(i, 0), cx1, Y(i, W))
+            ie = R["imp_enc_comp"]
+            self.box(imp_dev, -ie, Y(i, -ie), p["x_end"] + ie, Y(i, W + ie))
+            for (fx0, fx1, g, a, b, si) in p["fingers"]:
+                self.box("poly", fx0, Y(i, -R["poly_endcap"]), fx1, Y(i, p["head0"]))
+                self.info["fingers"].append(dict(row=i, g=g, a=a, b=b, x=(fx0 + fx1) / 2000))
+            # S/D contacts, strips, vias
+            for (tx0, tx1, net, xc) in p["terms"]:
+                cy0, cy1 = e, W - e
+                self.contacts_y(xc, Y(i, cy0) if orient[i] == 1 else Y(i, cy1),
+                                Y(i, cy1) if orient[i] == 1 else Y(i, cy0))
+                top = cy1 + m1e
+                if net == s.ring_net and p["tie"]:
+                    edge = in_s if orient[i] == 1 else in_n
+                    self.box("m1", xc - strip_w // 2, Y(i, top), xc + strip_w // 2, edge - orient[i] * 10)
+                else:
+                    yb = p["ysd"][net]
+                    self.box("m1", xc - land // 2, Y(i, yb - land // 2), xc + land // 2, Y(i, yb + land // 2))
+                    self.box("m1", xc - strip_w // 2, Y(i, yb - land // 2), xc + strip_w // 2, Y(i, top))
+                    self.via1(xc, Y(i, yb))
+            # gate heads
+            runs = []
+            for f in p["fingers"]:
+                if runs and runs[-1][2] == f[2] and runs[-1][3] == f[5] and f[0] - runs[-1][1] <= p["SD"]:
+                    runs[-1][1] = f[1]
+                else:
+                    runs.append([f[0], f[1], f[2], f[5]])
+            for (hx0, hx1, net, si) in runs:
+                self.box("poly", hx0, Y(i, p["head0"]), hx1, Y(i, p["head0"] + p["head_h"]))
+                self.contacts_x(hx0 + R["poly_enc_co"], hx1 - R["poly_enc_co"], Y(i, p["headc"]))
+                mh = R["m1_head_h"] // 2
+                self.box("m1", hx0, Y(i, p["headc"] - mh), hx1, Y(i, p["headc"] + mh))
+                yb = p["yg"][net]
+                if yb != p["headc"]:
+                    sx = snap((hx0 + hx1) // 2)
+                    self.box("m1", sx - land // 2, Y(i, p["headc"]), sx + land // 2, Y(i, yb + land // 2))
+                    self.via1(sx, Y(i, yb))
+                else:
+                    pitch = v1 + 2 * R["v1_sp"]
+                    nv = max(1, (hx1 - hx0 - 2 * R["mx_enc_v1"] + 2 * R["v1_sp"]) // pitch)
+                    span = nv * v1 + (nv - 1) * (pitch - v1)
+                    vx = snap(hx0 + (hx1 - hx0 - span) // 2)
+                    for k in range(nv):
+                        self.via1(vx + v1 // 2 + k * pitch, Y(i, yb))
+            # buses
+            for net, yb in list(p["ysd"].items()) + list(p["yg"].items()):
+                gy = Y(i, yb)
+                self.box("m2", bus_x0, gy - BW // 2, bus_x1, gy + BW // 2)
+                for xe, side in ((bus_x0, "W"), (bus_x1, "E")):
+                    self.text("m2_lbl", net, xe + (200 if side == "W" else -200), gy)
+                    self.info["pins"].append(dict(net=net, layer="Metal2", side=side, row=i,
+                                                  x=xe / 1000, y=gy / 1000, width=s.bus_w))
+                if net == s.ring_net:
+                    for side in "WE":
+                        if ring[side]:
+                            bx0, _, bx1, _ = ring_box[side]
+                            self.via1((bx0 + bx1) // 2, gy)
+            self.info["rows"].append(dict(row=i, orient="up" if orient[i] == 1 else "down",
+                                          comp_y=(min(Y(i, 0), Y(i, W)) / 1000, max(Y(i, 0), Y(i, W)) / 1000),
+                                          sd_buses={k: Y(i, v) / 1000 for k, v in p["ysd"].items()},
+                                          gate_buses={k: Y(i, v) / 1000 for k, v in p["yg"].items()},
+                                          length=p["x_end"] / 1000))
+
+        # straps
+        for net, xs in straps.items():
+            ys = sorted(buses[net])
+            self.box("m1", xs - land // 2, ys[0] - land // 2, xs + land // 2, ys[-1] + land // 2)
+            for yy in ys:
+                self.via1(xs, yy)
+
+        # guard ring
+        for side in "SNWE":
+            if not ring[side]:
+                continue
+            x0, y0, x1, y1 = ring_box[side]
+            self.box("comp", x0, y0, x1, y1)
+            self.box("m1", x0, y0, x1, y1)
+            ie = R["imp_to_comp"]
+            if side == "S":
+                self.box(imp_tap, ox0 if ring["W"] else x0, oy0, ox1 if ring["E"] else x1, y1 + ie)
+            elif side == "N":
+                self.box(imp_tap, ox0 if ring["W"] else x0, y0 - ie, ox1 if ring["E"] else x1, oy1)
+            elif side == "W":
+                self.box(imp_tap, ox0, oy0 if ring["S"] else y0, x1 + ie, oy1 if ring["N"] else y1)
+            else:
+                self.box(imp_tap, x0 - ie, oy0 if ring["S"] else y0, ox1, oy1 if ring["N"] else y1)
+            if side in "SN":
+                for yc in (y0 + e + co // 2, y1 - e - co // 2):
+                    self.contacts_x(x0 + e, x1 - e, yc)
+            else:
+                ya = (y0 + RWd + 350) if ring["S"] else (y0 + e)
+                yb_ = (y1 - RWd - 350) if ring["N"] else (y1 - e)
+                for xc in (x0 + e + co // 2, x1 - e - co // 2):
+                    self.contacts_y(xc, ya, yb_)
+            self.text("m1_lbl", s.ring_net, (x0 + x1) // 2, (y0 + y1) // 2)
+            self.info["pins"].append(dict(net=s.ring_net, layer="Metal1 ring", side=side,
+                                          x=(x0 + x1) / 2000, y=(y0 + y1) / 2000, width=s.ring_w))
+        if s.polarity == "p":
+            self.box("nwell", ox0, oy0, ox1, oy1)
+        self.box("dualgate", ox0, oy0, ox1, oy1)
+        self.box("prbnd", ox0, oy0, ox1, oy1)
+        self.info.update(outline=(ox0 / 1000, oy0 / 1000, ox1 / 1000, oy1 / 1000),
+                         width=(ox1 - ox0) / 1000, height=(oy1 - oy0) / 1000,
+                         area=round((ox1 - ox0) * (oy1 - oy0) / 1e6, 2), straps=list(straps),
+                         w=s.w, l=s.l, model=s.model, ring_net=s.ring_net, ring=ring)
+
+    # -- matching report -------------------------------------------------------------------------
+    def centroids(self):
+        """Per device (terminal, gate, terminal): finger count and centroid offset from the centre of
+        all fingers, in um (x) and rows (y)."""
+        fs = self.info["fingers"]
+        xc = sum(f["x"] for f in fs) / len(fs)
+        rc = sum(f["row"] for f in fs) / len(fs)
+        acc = {}
+        for f in fs:
+            a, b = sorted((f["a"], f["b"]))
+            acc.setdefault((a, f["g"], b), []).append(f)
+        out = {}
+        for k, lst in acc.items():
+            out[" ".join(k)] = dict(fingers=len(lst), dx_um=round(sum(f["x"] for f in lst) / len(lst) - xc, 3),
+                                    drow=round(sum(f["row"] for f in lst) / len(lst) - rc, 3))
+        return out
+
+    # -- netlist -----------------------------------------------------------------------------------
+    def devices_merged(self):
+        """Fingers merged into devices by (terminal, gate, terminal), S/D order normalised."""
+        acc = {}
+        for f in self.info["fingers"]:
+            a, b = sorted((f["a"], f["b"]))
+            acc[(a, f["g"], b)] = acc.get((a, f["g"], b), 0) + 1
+        return acc
+
+    def pin_nets(self):
+        nets = []
+        for p in self.info["pins"]:
+            if p["net"] not in nets:
+                nets.append(p["net"])
+        return nets
+
+    def spice(self, style="M", names=None):
+        """Reference netlist. style "M": M cards for KLayout's netlist comparison;
+        style "X": PDK subcircuit calls with nf, for simulation and xschem.
+        names: optional {(a, g, b): instance name}."""
+        s = self.s
+        lines = [f".subckt {s.name} " + " ".join(self.pin_nets())]
+        for k, ((a, g, b), nf) in enumerate(sorted(self.devices_merged().items())):
+            nm = (names or {}).get((a, g, b), f"M{k}")
+            wt = round(nf * s.w, 4)
+            if style == "M":
+                lines.append(f"M{nm.lstrip('MX')} {a} {g} {b} {s.ring_net} {s.model} L={s.l:g}u W={wt:g}u")
+            else:
+                lines.append(f"X{nm.lstrip('MX')} {a} {g} {b} {s.ring_net} {s.model} L={s.l:g}u W={wt:g}u nf={nf}")
+        lines.append(f".ends {s.name}")
+        return "\n".join(lines) + "\n"

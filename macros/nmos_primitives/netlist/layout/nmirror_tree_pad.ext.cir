@@ -1,0 +1,24 @@
+
+* cell nmirror_tree_pad
+* pin ni
+* pin vabp
+* pin vbp
+* pin vbpc
+* pin vss
+.SUBCKT nmirror_tree_pad 4 1 2 3 5
+* net 1 vabp
+* net 2 vbp
+* net 3 vbpc
+* net 4 ni
+* net 5 vss
+* device instance $1 r0 *1 3.48,8.33 nfet_06v0
+M$1 5 4 5 5 nfet_06v0 L=6U W=9U AS=3.24P AD=3.24P PS=16.32U PD=16.32U
+* device instance $2 r0 *1 10.08,8.33 nfet_06v0
+M$2 1 4 5 5 nfet_06v0 L=6U W=6U AS=1.8P AD=1.8P PS=8.4U PD=8.4U
+* device instance $4 r0 *1 23.28,8.33 nfet_06v0
+M$4 2 4 5 5 nfet_06v0 L=6U W=6U AS=1.8P AD=1.8P PS=8.4U PD=8.4U
+* device instance $8 r0 *1 49.68,8.33 nfet_06v0
+M$8 4 4 5 5 nfet_06v0 L=6U W=6U AS=1.8P AD=1.8P PS=8.4U PD=8.4U
+* device instance $14 r0 *1 23.28,4.57 nfet_06v0
+M$14 3 4 5 5 nfet_06v0 L=6U W=3U AS=0.9P AD=0.9P PS=4.2U PD=4.2U
+.ENDS nmirror_tree_pad

@@ -1,0 +1,473 @@
+{
+ "name": "nmirror_tree_pad",
+ "pins": [
+  {
+   "net": "ni",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": -1.7,
+   "y": 2.95,
+   "width": 0.5
+  },
+  {
+   "net": "ni",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 70.6,
+   "y": 2.95,
+   "width": 0.5
+  },
+  {
+   "net": "vbpc",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": -1.7,
+   "y": 2.05,
+   "width": 0.5
+  },
+  {
+   "net": "vbpc",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 70.6,
+   "y": 2.05,
+   "width": 0.5
+  },
+  {
+   "net": "vbp",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": -1.7,
+   "y": 1.15,
+   "width": 0.5
+  },
+  {
+   "net": "vbp",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 70.6,
+   "y": 1.15,
+   "width": 0.5
+  },
+  {
+   "net": "vabp",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": -1.7,
+   "y": 0.25,
+   "width": 0.5
+  },
+  {
+   "net": "vabp",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 70.6,
+   "y": 0.25,
+   "width": 0.5
+  },
+  {
+   "net": "ni",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": -1.7,
+   "y": 5.9,
+   "width": 0.5
+  },
+  {
+   "net": "ni",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 70.6,
+   "y": 5.9,
+   "width": 0.5
+  },
+  {
+   "net": "vabp",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 1,
+   "x": -1.7,
+   "y": 9.95,
+   "width": 0.5
+  },
+  {
+   "net": "vabp",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 1,
+   "x": 70.6,
+   "y": 9.95,
+   "width": 0.5
+  },
+  {
+   "net": "vbp",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 1,
+   "x": -1.7,
+   "y": 10.85,
+   "width": 0.5
+  },
+  {
+   "net": "vbp",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 1,
+   "x": 70.6,
+   "y": 10.85,
+   "width": 0.5
+  },
+  {
+   "net": "ni",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 1,
+   "x": -1.7,
+   "y": 11.75,
+   "width": 0.5
+  },
+  {
+   "net": "ni",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 1,
+   "x": 70.6,
+   "y": 11.75,
+   "width": 0.5
+  },
+  {
+   "net": "ni",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 1,
+   "x": -1.7,
+   "y": 7.0,
+   "width": 0.5
+  },
+  {
+   "net": "ni",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 1,
+   "x": 70.6,
+   "y": 7.0,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "S",
+   "x": 34.45,
+   "y": -1.02,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "N",
+   "x": 34.45,
+   "y": 13.02,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "W",
+   "x": -1.02,
+   "y": 6.0,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "E",
+   "x": 69.92,
+   "y": 6.0,
+   "width": 0.84
+  }
+ ],
+ "fingers": [
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vss",
+   "b": "vss",
+   "x": 3.48
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vss",
+   "b": "ni",
+   "x": 10.08
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "ni",
+   "b": "vss",
+   "x": 16.68
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vss",
+   "b": "vbpc",
+   "x": 23.28
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vbpc",
+   "b": "vss",
+   "x": 29.88
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vss",
+   "b": "vbp",
+   "x": 36.48
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vbp",
+   "b": "vss",
+   "x": 43.08
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vss",
+   "b": "vabp",
+   "x": 49.68
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vabp",
+   "b": "vss",
+   "x": 56.28
+  },
+  {
+   "row": 0,
+   "g": "ni",
+   "a": "vss",
+   "b": "vss",
+   "x": 62.88
+  },
+  {
+   "row": 1,
+   "g": "ni",
+   "a": "vss",
+   "b": "vss",
+   "x": 3.48
+  },
+  {
+   "row": 1,
+   "g": "ni",
+   "a": "vss",
+   "b": "vabp",
+   "x": 10.08
+  },
+  {
+   "row": 1,
+   "g": "ni",
+   "a": "vabp",
+   "b": "vss",
+   "x": 16.68
+  },
+  {
+   "row": 1,
+   "g": "ni",
+   "a": "vss",
+   "b": "vbp",
+   "x": 23.28
+  },
+  {
+   "row": 1,
+   "g": "ni",
+   "a": "vbp",
+   "b": "vss",
+   "x": 29.88
+  },
+  {
+   "row": 1,
+   "g": "ni",
+   "a": "vss",
+   "b": "vss",
+   "x": 36.48
+  },
+  {
+   "row": 1,
+   "g": "ni",
+   "a": "vss",
+   "b": "vss",
+   "x": 43.08
+  },
+  {
+   "row": 1,
+   "g": "ni",
+   "a": "vss",
+   "b": "ni",
+   "x": 49.68
+  },
+  {
+   "row": 1,
+   "g": "ni",
+   "a": "ni",
+   "b": "vss",
+   "x": 56.28
+  },
+  {
+   "row": 1,
+   "g": "ni",
+   "a": "vss",
+   "b": "vss",
+   "x": 62.88
+  }
+ ],
+ "rows": [
+  {
+   "row": 0,
+   "orient": "up",
+   "comp_y": [
+    3.82,
+    5.32
+   ],
+   "sd_buses": {
+    "ni": 2.95,
+    "vbpc": 2.05,
+    "vbp": 1.15,
+    "vabp": 0.25
+   },
+   "gate_buses": {
+    "ni": 5.9
+   },
+   "length": 66.36
+  },
+  {
+   "row": 1,
+   "orient": "down",
+   "comp_y": [
+    7.58,
+    9.08
+   ],
+   "sd_buses": {
+    "vabp": 9.95,
+    "vbp": 10.85,
+    "ni": 11.75
+   },
+   "gate_buses": {
+    "ni": 7.0
+   },
+   "length": 66.36
+  }
+ ],
+ "outline": [
+  -1.84,
+  -1.84,
+  70.74,
+  13.84
+ ],
+ "width": 72.58,
+ "height": 15.68,
+ "area": 1138.05,
+ "straps": [
+  "ni",
+  "vbp",
+  "vabp"
+ ],
+ "w": 1.5,
+ "l": 6.0,
+ "model": "nfet_06v0",
+ "ring_net": "vss",
+ "ring": {
+  "N": true,
+  "S": true,
+  "E": true,
+  "W": true
+ },
+ "meta": {
+  "kind": "nmirror",
+  "legs": {
+   "NI": 2,
+   "NBP": 2,
+   "NABP": 2,
+   "NBPC": 1
+  },
+  "drains": {
+   "NI": "ni",
+   "NBP": "vbp",
+   "NABP": "vabp",
+   "NBPC": "vbpc"
+  },
+  "gate": "ni",
+  "source": "vss",
+  "rows": 2,
+  "legend": {
+   "NI": "A",
+   "NBP": "B",
+   "NABP": "C",
+   "NBPC": "D"
+  },
+  "pattern": [
+   "ADBC",
+   "CB*A"
+  ],
+  "pattern_full": [
+   [
+    "NI",
+    "NBPC",
+    "NBP",
+    "NABP"
+   ],
+   [
+    "NI",
+    "*",
+    "NBP",
+    "NABP"
+   ]
+  ],
+  "dummy_gate": "ni",
+  "end_dummies": 1
+ },
+ "centroids": {
+  "vss ni vss": {
+   "fingers": 6,
+   "dx_um": 2.2,
+   "drow": 0.167
+  },
+  "ni ni vss": {
+   "fingers": 4,
+   "dx_um": 0.0,
+   "drow": 0.0
+  },
+  "vbpc ni vss": {
+   "fingers": 2,
+   "dx_um": -6.6,
+   "drow": -0.5
+  },
+  "vbp ni vss": {
+   "fingers": 4,
+   "dx_um": 0.0,
+   "drow": 0.0
+  },
+  "vabp ni vss": {
+   "fingers": 4,
+   "dx_um": 0.0,
+   "drow": 0.0
+  }
+ }
+}
