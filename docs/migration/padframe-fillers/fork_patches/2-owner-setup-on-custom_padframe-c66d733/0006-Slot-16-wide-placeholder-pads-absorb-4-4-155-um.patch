@@ -1,57 +1,59 @@
-From ce7160148b79d935f34cda743d5b1f161a226724 Mon Sep 17 00:00:00 2001
+From 62bfebc5aa88c125123b727d06d5ff9ebe69b81c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
-Date: Tue, 1 Dec 2026 22:27:01 +0000
-Subject: [PATCH 5/6] Slot 16: wide placeholder pads, absorb=3 (135 um)
+Date: Tue, 1 Dec 2026 22:34:07 +0000
+Subject: [PATCH 6/7] Slot 16: wide placeholder pads, absorb=4,4 (155 um)
 
-s16_an[0] gf180_cm_io__asig_in_w3, s16_an[1] gf180_cm_io__asig_out_w3,
-both absorb=3, made by make_wide_pad.py from the placeholder pads.
-make config regenerated gen_padframe.tcl and the two verilog/gl netlists:
-spacer runs 75 and 73 lose 3 fill10, run 74 (between the pads) 6, and
-keep their fill5.  make padframe / wrappers: only these pads and the runs
+s16_an[0] gf180_cm_io__asig_in_w4_4, s16_an[1] gf180_cm_io__asig_out_w4_4,
+both absorb=4,4, made by scripts/make_wide_pad.py from the placeholder
+pads (with the rails cell copied next to them).  make config regenerated
+gen_padframe.tcl and the two verilog/gl netlists: runs 75 and 73 lose
+4 fill10, run 74 (between the pads) 8 of 9, so 1 fill10 + fill5 stay
+between them.  make padframe / wrappers: only these pads and the runs
 beside them change, the bond pads stay, slot 15/16/17 wrapper labels are
-unchanged.  Placeholders, not for tapeout; generated magic/*.mag not
-committed (this PDK lacks the logo library).
+unchanged;  Metal3-5 buses continuous through the segment by abutment
+(18 bands per layer, as in the unchanged frame).  Placeholders, not for
+tapeout;  generated magic/*.mag not committed (no logo library here).
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT
 ---
  config.txt                                    |     4 +-
- .../mag/gf180_cm_io__asig_in_w3.mag           |   324 +
- .../mag/gf180_cm_io__asig_out_w3.mag          |   318 +
+ .../mag/gf180_cm_io__asig_in_w4_4.mag         |   332 +
+ .../mag/gf180_cm_io__asig_out_w4_4.mag        |   326 +
  .../mag/gf180mcu_padframe_fill10_rails.mag    | 29900 ++++++++++++++++
- .../verilog/gf180_cm_io__asig_in_w3.v         |    15 +
- .../verilog/gf180_cm_io__asig_out_w3.v        |    14 +
- scripts/gen_padframe.tcl                      |    28 +-
+ .../verilog/gf180_cm_io__asig_in_w4_4.v       |    15 +
+ .../verilog/gf180_cm_io__asig_out_w4_4.v      |    14 +
+ scripts/gen_padframe.tcl                      |    24 +-
  verilog/gl/chipalooza_frame_wrapper.v         |     4 +-
  verilog/gl/gf180mcu_padframe.v                |     8 +-
- 9 files changed, 30602 insertions(+), 13 deletions(-)
- create mode 100644 custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_in_w3.mag
- create mode 100644 custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_out_w3.mag
+ 9 files changed, 30614 insertions(+), 13 deletions(-)
+ create mode 100644 custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_in_w4_4.mag
+ create mode 100644 custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_out_w4_4.mag
  create mode 100644 custom_pads/gf180_cm_io/mag/gf180mcu_padframe_fill10_rails.mag
- create mode 100644 custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_in_w3.v
- create mode 100644 custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_out_w3.v
+ create mode 100644 custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_in_w4_4.v
+ create mode 100644 custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_out_w4_4.v
 
 diff --git a/config.txt b/config.txt
-index 9110ac8..00a8c86 100644
+index 3cfe2e8..b3fe11a 100644
 --- a/config.txt
 +++ b/config.txt
-@@ -181,8 +181,8 @@ s14_an[0]:	gf180mcu_ocd_io__asig_5p0		s14_an_0
+@@ -179,8 +179,8 @@ s14_an[0]:	gf180mcu_ocd_io__asig_5p0		s14_an_0
  s14_an[1]:	gf180mcu_ocd_io__asig_5p0		s14_an_1
  s15_an[0]:	gf180mcu_ocd_io__asig_5p0		s15_an_0
  s15_an[1]:	gf180mcu_ocd_io__asig_5p0		s15_an_1
 -s16_an[0]:	gf180_cm_io__asig_in		s16_an_0
 -s16_an[1]:	gf180_cm_io__asig_out		s16_an_1
-+s16_an[0]:	gf180_cm_io__asig_in_w3	s16_an_0	absorb=3
-+s16_an[1]:	gf180_cm_io__asig_out_w3	s16_an_1	absorb=3
++s16_an[0]:	gf180_cm_io__asig_in_w4_4	s16_an_0	absorb=4,4
++s16_an[1]:	gf180_cm_io__asig_out_w4_4	s16_an_1	absorb=4,4
  s17_an[0]:	gf180mcu_ocd_io__asig_5p0		s17_an_0
  s17_an[1]:	gf180mcu_ocd_io__asig_5p0		s17_an_1
  s18_an[0]:	gf180mcu_ocd_io__asig_5p0		s18_an_0
-diff --git a/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_in_w3.mag b/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_in_w3.mag
+diff --git a/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_in_w4_4.mag b/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_in_w4_4.mag
 new file mode 100644
-index 0000000..35abbac
+index 0000000..d0b50f5
 --- /dev/null
-+++ b/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_in_w3.mag
-@@ -0,0 +1,324 @@
++++ b/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_in_w4_4.mag
+@@ -0,0 +1,332 @@
 +magic
 +tech gf180mcuD
 +magscale 1 10
@@ -143,15 +145,23 @@ index 0000000..35abbac
 +box 0 0 2000 70000
 +use gf180mcu_padframe_fill10_rails  absorbed_3
 +timestamp 0
-+transform 1 0 15000 0 1 0
++transform 1 0 -8000 0 1 0
 +box 0 0 2000 70000
 +use gf180mcu_padframe_fill10_rails  absorbed_4
 +timestamp 0
-+transform 1 0 17000 0 1 0
++transform 1 0 15000 0 1 0
 +box 0 0 2000 70000
 +use gf180mcu_padframe_fill10_rails  absorbed_5
 +timestamp 0
++transform 1 0 17000 0 1 0
++box 0 0 2000 70000
++use gf180mcu_padframe_fill10_rails  absorbed_6
++timestamp 0
 +transform 1 0 19000 0 1 0
++box 0 0 2000 70000
++use gf180mcu_padframe_fill10_rails  absorbed_7
++timestamp 0
++transform 1 0 21000 0 1 0
 +box 0 0 2000 70000
 +<< labels >>
 +flabel metal2 s 4000 69680 4076 70000 0 FreeSans 700 90 0 0 outp
@@ -371,17 +381,17 @@ index 0000000..35abbac
 +rlabel metal5 s 14000 63600 15000 65000 1 VSS
 +port 5 nsew ground bidirectional
 +<< properties >>
-+string FIXED_BBOX -6000 0 21000 70000
++string FIXED_BBOX -8000 0 23000 70000
 +string LEFclass PAD INOUT
 +string LEFsite GF_IO_Site
 +string LEFsymmetry X Y R90
 +<< end >>
-diff --git a/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_out_w3.mag b/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_out_w3.mag
+diff --git a/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_out_w4_4.mag b/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_out_w4_4.mag
 new file mode 100644
-index 0000000..ab5b8f5
+index 0000000..505e17f
 --- /dev/null
-+++ b/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_out_w3.mag
-@@ -0,0 +1,318 @@
++++ b/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_out_w4_4.mag
+@@ -0,0 +1,326 @@
 +magic
 +tech gf180mcuD
 +magscale 1 10
@@ -477,15 +487,23 @@ index 0000000..ab5b8f5
 +box 0 0 2000 70000
 +use gf180mcu_padframe_fill10_rails  absorbed_3
 +timestamp 0
-+transform 1 0 15000 0 1 0
++transform 1 0 -8000 0 1 0
 +box 0 0 2000 70000
 +use gf180mcu_padframe_fill10_rails  absorbed_4
 +timestamp 0
-+transform 1 0 17000 0 1 0
++transform 1 0 15000 0 1 0
 +box 0 0 2000 70000
 +use gf180mcu_padframe_fill10_rails  absorbed_5
 +timestamp 0
++transform 1 0 17000 0 1 0
++box 0 0 2000 70000
++use gf180mcu_padframe_fill10_rails  absorbed_6
++timestamp 0
 +transform 1 0 19000 0 1 0
++box 0 0 2000 70000
++use gf180mcu_padframe_fill10_rails  absorbed_7
++timestamp 0
++transform 1 0 21000 0 1 0
 +box 0 0 2000 70000
 +<< labels >>
 +flabel metal2 s 4000 69680 4076 70000 0 FreeSans 700 90 0 0 vinp
@@ -695,7 +713,7 @@ index 0000000..ab5b8f5
 +rlabel metal5 s 14000 63600 15000 65000 1 VSS
 +port 5 nsew ground bidirectional
 +<< properties >>
-+string FIXED_BBOX -6000 0 21000 70000
++string FIXED_BBOX -8000 0 23000 70000
 +string LEFclass PAD INOUT
 +string LEFsite GF_IO_Site
 +string LEFsymmetry X Y R90
@@ -30606,14 +30624,14 @@ index 0000000..1c600f1
 +<< properties >>
 +string FIXED_BBOX 0 0 2000 70000
 +<< end >>
-diff --git a/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_in_w3.v b/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_in_w3.v
+diff --git a/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_in_w4_4.v b/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_in_w4_4.v
 new file mode 100644
-index 0000000..cce9924
+index 0000000..987ff5e
 --- /dev/null
-+++ b/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_in_w3.v
++++ b/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_in_w4_4.v
 @@ -0,0 +1,15 @@
-+// gf180_cm_io__asig_in_w3: gf180_cm_io__asig_in widened by 3 absorbed fill10 on each side (custom_pads/tools/make_wide_pad.py)
-+module gf180_cm_io__asig_in_w3 (DVDD, DVSS, VDD, VSS, pad, outp, outn, vcm, vref, iref, en_3v3, en_3v3_b);
++// gf180_cm_io__asig_in_w4_4: gf180_cm_io__asig_in widened by 4 + 4 fill10 (scripts/make_wide_pad.py)
++module gf180_cm_io__asig_in_w4_4 (DVDD, DVSS, VDD, VSS, pad, outp, outn, vcm, vref, iref, en_3v3, en_3v3_b);
 +    inout DVDD;
 +    inout DVSS;
 +    inout VDD;
@@ -30627,14 +30645,14 @@ index 0000000..cce9924
 +    input en_3v3;
 +    input en_3v3_b;
 +endmodule
-diff --git a/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_out_w3.v b/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_out_w3.v
+diff --git a/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_out_w4_4.v b/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_out_w4_4.v
 new file mode 100644
-index 0000000..fca1884
+index 0000000..7480775
 --- /dev/null
-+++ b/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_out_w3.v
++++ b/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_out_w4_4.v
 @@ -0,0 +1,14 @@
-+// gf180_cm_io__asig_out_w3: gf180_cm_io__asig_out widened by 3 absorbed fill10 on each side (custom_pads/tools/make_wide_pad.py)
-+module gf180_cm_io__asig_out_w3 (DVDD, DVSS, VDD, VSS, pad, vinp, vinn, vref, iref, en_3v3, en_3v3_b);
++// gf180_cm_io__asig_out_w4_4: gf180_cm_io__asig_out widened by 4 + 4 fill10 (scripts/make_wide_pad.py)
++module gf180_cm_io__asig_out_w4_4 (DVDD, DVSS, VDD, VSS, pad, vinp, vinn, vref, iref, en_3v3, en_3v3_b);
 +    inout DVDD;
 +    inout DVSS;
 +    inout VDD;
@@ -30648,10 +30666,10 @@ index 0000000..fca1884
 +    input en_3v3_b;
 +endmodule
 diff --git a/scripts/gen_padframe.tcl b/scripts/gen_padframe.tcl
-index 3c62bd8..dbdd0cd 100644
+index 3c62bd8..2eb4741 100644
 --- a/scripts/gen_padframe.tcl
 +++ b/scripts/gen_padframe.tcl
-@@ -546,11 +546,29 @@ place_spacers_left 77
+@@ -546,11 +546,25 @@ place_spacers_left 77
  place_pad_left	 pad_s17_an_0	gf180mcu_ocd_io__asig_5p0	 	 pad_73
  place_spacers_left 76
  place_pad_left	 pad_vss3v3_5	gf180mcu_ocd_io__vss	 pad_72
@@ -30660,34 +30678,30 @@ index 3c62bd8..dbdd0cd 100644
 -place_spacers_left 74
 -place_pad_left	 pad_s16_an_0	gf180_cm_io__asig_in	 	 pad_70
 -place_spacers_left 73
-+# place_spacers_left 75	(3 fill10 absorbed by wide pads, wide_pads.py)
++# place_spacers_left 75	(4 fill10 taken by s16_an[1] (4);  wide_pads.py)
 +place_pad_left spacer_75a	gf180mcu_ocd_io__fill10
 +place_pad_left spacer_75b	gf180mcu_ocd_io__fill10
 +place_pad_left spacer_75c	gf180mcu_ocd_io__fill10
 +place_pad_left spacer_75d	gf180mcu_ocd_io__fill10
 +place_pad_left spacer_75e	gf180mcu_ocd_io__fill10
-+place_pad_left spacer_75f	gf180mcu_ocd_io__fill10
-+place_pad_left spacer_75g	gf180mcu_ocd_io__fill5
-+place_pad_left	 pad_s16_an_1	gf180_cm_io__asig_out_w3		 pad_71
-+# place_spacers_left 74	(6 fill10 absorbed by wide pads, wide_pads.py)
++place_pad_left spacer_75f	gf180mcu_ocd_io__fill5
++place_pad_left	 pad_s16_an_1	gf180_cm_io__asig_out_w4_4		 pad_71
++# place_spacers_left 74	(8 fill10 taken by s16_an[1] (4) and s16_an[0] (4);  wide_pads.py)
 +place_pad_left spacer_74a	gf180mcu_ocd_io__fill10
-+place_pad_left spacer_74b	gf180mcu_ocd_io__fill10
-+place_pad_left spacer_74c	gf180mcu_ocd_io__fill10
-+place_pad_left spacer_74d	gf180mcu_ocd_io__fill5
-+place_pad_left	 pad_s16_an_0	gf180_cm_io__asig_in_w3	 	 pad_70
-+# place_spacers_left 73	(3 fill10 absorbed by wide pads, wide_pads.py)
++place_pad_left spacer_74b	gf180mcu_ocd_io__fill5
++place_pad_left	 pad_s16_an_0	gf180_cm_io__asig_in_w4_4	 	 pad_70
++# place_spacers_left 73	(4 fill10 taken by s16_an[0] (4);  wide_pads.py)
 +place_pad_left spacer_73a	gf180mcu_ocd_io__fill10
 +place_pad_left spacer_73b	gf180mcu_ocd_io__fill10
 +place_pad_left spacer_73c	gf180mcu_ocd_io__fill10
 +place_pad_left spacer_73d	gf180mcu_ocd_io__fill10
 +place_pad_left spacer_73e	gf180mcu_ocd_io__fill10
-+place_pad_left spacer_73f	gf180mcu_ocd_io__fill10
-+place_pad_left spacer_73g	gf180mcu_ocd_io__fill5
++place_pad_left spacer_73f	gf180mcu_ocd_io__fill5
  place_pad_left	 pad_s15_an_1	gf180mcu_ocd_io__asig_5p0	 	 pad_69
  place_spacers_left 72
  place_pad_left	 pad_s15_an_0	gf180mcu_ocd_io__asig_5p0	 	 pad_68
 diff --git a/verilog/gl/chipalooza_frame_wrapper.v b/verilog/gl/chipalooza_frame_wrapper.v
-index c8874fc..18d9274 100644
+index c8874fc..6f727cb 100644
 --- a/verilog/gl/chipalooza_frame_wrapper.v
 +++ b/verilog/gl/chipalooza_frame_wrapper.v
 @@ -79,14 +79,14 @@ module chipalooza_frame_wrapper (
@@ -30695,7 +30709,7 @@ index c8874fc..18d9274 100644
  	output s16_an_0_en_3v3,
  	output s16_an_0_en_3v3_b,
 -	// (custom pad gf180_cm_io__asig_in)
-+	// (custom pad gf180_cm_io__asig_in_w3)
++	// (custom pad gf180_cm_io__asig_in_w4_4)
  	output s16_an_1_vinp,
  	output s16_an_1_vinn,
  	output s16_an_1_vref,
@@ -30703,12 +30717,12 @@ index c8874fc..18d9274 100644
  	output s16_an_1_en_3v3,
  	output s16_an_1_en_3v3_b,
 -	// (custom pad gf180_cm_io__asig_out)
-+	// (custom pad gf180_cm_io__asig_out_w3)
++	// (custom pad gf180_cm_io__asig_out_w4_4)
  	// (analog core pin = pad pin)
  	// (analog core pin = pad pin)
  	// (analog core pin = pad pin)
 diff --git a/verilog/gl/gf180mcu_padframe.v b/verilog/gl/gf180mcu_padframe.v
-index 44ce486..24724ca 100644
+index 44ce486..bb85050 100644
 --- a/verilog/gl/gf180mcu_padframe.v
 +++ b/verilog/gl/gf180mcu_padframe.v
 @@ -137,14 +137,14 @@ module gf180mcu_padframe (
@@ -30716,7 +30730,7 @@ index 44ce486..24724ca 100644
      input wire s16_an_0_en_3v3,
      input wire s16_an_0_en_3v3_b,
 -    // (custom pad gf180_cm_io__asig_in)
-+    // (custom pad gf180_cm_io__asig_in_w3)
++    // (custom pad gf180_cm_io__asig_in_w4_4)
      input wire s16_an_1_vinp,
      input wire s16_an_1_vinn,
      input wire s16_an_1_vref,
@@ -30724,7 +30738,7 @@ index 44ce486..24724ca 100644
      input wire s16_an_1_en_3v3,
      input wire s16_an_1_en_3v3_b
 -    // (custom pad gf180_cm_io__asig_out)
-+    // (custom pad gf180_cm_io__asig_out_w3)
++    // (custom pad gf180_cm_io__asig_out_w4_4)
      // (analog core pin = pad pin)
      // (analog core pin = pad pin)
      // (analog core pin = pad pin)
@@ -30733,7 +30747,7 @@ index 44ce486..24724ca 100644
      );
  
 -    gf180_cm_io__asig_in pad_s16_an_0 (
-+    gf180_cm_io__asig_in_w3 pad_s16_an_0 (
++    gf180_cm_io__asig_in_w4_4 pad_s16_an_0 (
  	`ifdef USE_POWER_PINS
  	    .DVDD(vdd5v0),
  	    .DVSS(vss5v0),
@@ -30742,7 +30756,7 @@ index 44ce486..24724ca 100644
      );
  
 -    gf180_cm_io__asig_out pad_s16_an_1 (
-+    gf180_cm_io__asig_out_w3 pad_s16_an_1 (
++    gf180_cm_io__asig_out_w4_4 pad_s16_an_1 (
  	`ifdef USE_POWER_PINS
  	    .DVDD(vdd5v0),
  	    .DVSS(vss5v0),

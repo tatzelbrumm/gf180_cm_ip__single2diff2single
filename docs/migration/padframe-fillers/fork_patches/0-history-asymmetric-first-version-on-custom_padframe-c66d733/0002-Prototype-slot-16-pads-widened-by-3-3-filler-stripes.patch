@@ -1,0 +1,826 @@
+From 1521c0ca898fdb38d7e9fe0be85eacd08fa9ccba Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 22:19:14 +0000
+Subject: [PATCH 2/2] Prototype: slot 16 pads widened by 3 + 3 filler stripes
+ (135 um)
+
+config.txt: s16_an[0] gf180_cm_io__asig_in_w3_3 absorb=3,3, s16_an[1]
+gf180_cm_io__asig_out_w3_3 absorb=3,3; the two cells made by
+custom_pads/tools/make_wide_pad.py from the placeholder pads of this branch.
+make config regenerated gen_padframe.tcl and the two verilog/gl netlists.
+Spacer runs 75 and 73 lose 3 fill10, run 74 (between the two pads) 6;
+no other pad and neither bond pad moves.  Not for tapeout: placeholder
+pads, no gds/lef/spice views of the wide cells yet.  Generated layout
+(magic/*.mag) not committed (built without the logo library).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6t685VSjQV4ALLhtT
+---
+ config.txt                                    |   4 +-
+ .../mag/gf180_cm_io__asig_in_w3_3.mag         | 324 ++++++++++++++++++
+ .../mag/gf180_cm_io__asig_out_w3_3.mag        | 318 +++++++++++++++++
+ .../verilog/gf180_cm_io__asig_in_w3_3.v       |  15 +
+ .../verilog/gf180_cm_io__asig_out_w3_3.v      |  14 +
+ scripts/gen_padframe.tcl                      |  10 +-
+ verilog/gl/chipalooza_frame_wrapper.v         |   4 +-
+ verilog/gl/gf180mcu_padframe.v                |   8 +-
+ 8 files changed, 684 insertions(+), 13 deletions(-)
+ create mode 100644 custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_in_w3_3.mag
+ create mode 100644 custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_out_w3_3.mag
+ create mode 100644 custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_in_w3_3.v
+ create mode 100644 custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_out_w3_3.v
+
+diff --git a/config.txt b/config.txt
+index f306bdb..f69d1c9 100644
+--- a/config.txt
++++ b/config.txt
+@@ -173,8 +173,8 @@ s14_an[0]:	gf180mcu_ocd_io__asig_5p0		s14_an_0
+ s14_an[1]:	gf180mcu_ocd_io__asig_5p0		s14_an_1
+ s15_an[0]:	gf180mcu_ocd_io__asig_5p0		s15_an_0
+ s15_an[1]:	gf180mcu_ocd_io__asig_5p0		s15_an_1
+-s16_an[0]:	gf180_cm_io__asig_in		s16_an_0
+-s16_an[1]:	gf180_cm_io__asig_out		s16_an_1
++s16_an[0]:	gf180_cm_io__asig_in_w3_3	s16_an_0	absorb=3,3
++s16_an[1]:	gf180_cm_io__asig_out_w3_3	s16_an_1	absorb=3,3
+ s17_an[0]:	gf180mcu_ocd_io__asig_5p0		s17_an_0
+ s17_an[1]:	gf180mcu_ocd_io__asig_5p0		s17_an_1
+ s18_an[0]:	gf180mcu_ocd_io__asig_5p0		s18_an_0
+diff --git a/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_in_w3_3.mag b/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_in_w3_3.mag
+new file mode 100644
+index 0000000..3d4135d
+--- /dev/null
++++ b/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_in_w3_3.mag
+@@ -0,0 +1,324 @@
++magic
++tech gf180mcuD
++magscale 1 10
++timestamp 405076323
++<< metal2 >>
++rect 4000 69680 4076 70000
++rect 5000 69680 5076 70000
++rect 6000 69680 6076 70000
++rect 7000 69680 7076 70000
++rect 8000 69680 8076 70000
++rect 9000 69680 9076 70000
++rect 10000 69680 10076 70000
++rect 1193 69741 1269 69970
++rect 2066 69741 2142 69970
++rect 14172 69741 14248 69970
++<< metal5 >>
++rect 0 68400 1000 69678
++rect 14000 68400 15000 69678
++rect 0 66800 1000 68200
++rect 14000 66800 15000 68200
++rect 0 65200 1000 66600
++rect 14000 65200 15000 66600
++rect 0 63600 1000 65000
++rect 14000 63600 15000 65000
++rect 0 62000 1000 63400
++rect 14000 62000 15000 63400
++rect 0 60400 1000 61800
++rect 14000 60400 15000 61800
++rect 0 58800 1000 60200
++rect 14000 58800 15000 60200
++rect 0 57200 1000 58600
++rect 14000 57200 15000 58600
++rect 0 55600 1000 57000
++rect 14000 55600 15000 57000
++rect 0 54000 1000 55400
++rect 14000 54000 15000 55400
++rect 0 52400 1000 53800
++rect 14000 52400 15000 53800
++rect 0 50800 1000 52200
++rect 14000 50800 15000 52200
++rect 0 49200 1000 50600
++rect 14000 49200 15000 50600
++rect 0 46000 1000 49000
++rect 14000 46000 15000 49000
++rect 0 42800 1000 45800
++rect 14000 42800 15000 45800
++rect 0 41200 1000 42600
++rect 14000 41200 15000 42600
++rect 0 39600 1000 41000
++rect 14000 39600 15000 41000
++rect 0 36400 1000 39400
++rect 14000 36400 15000 39400
++rect 0 33200 1000 36200
++rect 14000 33200 15000 36200
++rect 0 30000 1000 33000
++rect 14000 30000 15000 33000
++rect 0 26800 1000 29800
++rect 14000 26800 15000 29800
++rect 0 25200 1000 26600
++rect 14000 25200 15000 26600
++rect 0 23600 1000 25000
++rect 14000 23600 15000 25000
++rect 0 20400 1000 23400
++rect 14000 20400 15000 23400
++rect 0 17200 1000 20200
++rect 14000 17200 15000 20200
++rect 0 14000 1000 17000
++rect 14000 14000 15000 17000
++rect 1500 400 13500 12400
++use 5LM_METAL_RAIL_PAD_60  5LM_METAL_RAIL_PAD_60_0 $PDKPATH/libs.ref/gf180mcu_ocd_io/mag
++timestamp 627642975
++transform 1 0 0 0 1 0
++box -32 0 15032 69968
++use GF_NI_IN_C_BASE  GF_NI_IN_C_BASE_0 $PDKPATH/libs.ref/gf180mcu_ocd_io/mag
++timestamp 2022702823
++transform 1 0 -32 0 1 12400
++box 0 0 15064 57570
++use gf180_cm_io__fill10_rails  absorbed_0
++timestamp 0
++transform 1 0 -2000 0 1 0
++box 0 0 2000 70000
++use gf180_cm_io__fill10_rails  absorbed_1
++timestamp 0
++transform 1 0 -4000 0 1 0
++box 0 0 2000 70000
++use gf180_cm_io__fill10_rails  absorbed_2
++timestamp 0
++transform 1 0 -6000 0 1 0
++box 0 0 2000 70000
++use gf180_cm_io__fill10_rails  absorbed_3
++timestamp 0
++transform 1 0 15000 0 1 0
++box 0 0 2000 70000
++use gf180_cm_io__fill10_rails  absorbed_4
++timestamp 0
++transform 1 0 17000 0 1 0
++box 0 0 2000 70000
++use gf180_cm_io__fill10_rails  absorbed_5
++timestamp 0
++transform 1 0 19000 0 1 0
++box 0 0 2000 70000
++<< labels >>
++flabel metal2 s 4000 69680 4076 70000 0 FreeSans 700 90 0 0 outp
++port 6 nsew signal output
++flabel metal2 s 5000 69680 5076 70000 0 FreeSans 700 90 0 0 outn
++port 7 nsew signal output
++flabel metal2 s 6000 69680 6076 70000 0 FreeSans 700 90 0 0 vcm
++port 8 nsew signal input
++flabel metal2 s 7000 69680 7076 70000 0 FreeSans 700 90 0 0 vref
++port 9 nsew signal input
++flabel metal2 s 8000 69680 8076 70000 0 FreeSans 700 90 0 0 iref
++port 10 nsew signal bidirectional
++flabel metal2 s 9000 69680 9076 70000 0 FreeSans 700 90 0 0 en_3v3
++port 11 nsew signal input
++flabel metal2 s 10000 69680 10076 70000 0 FreeSans 700 90 0 0 en_3v3_b
++port 12 nsew signal input
++flabel metal5 s 14000 66800 15000 68200 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 58800 15000 60200 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 55600 15000 57000 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 54000 15000 55400 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 52400 15000 53800 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 42800 15000 45800 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 41200 15000 42600 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 36400 15000 39400 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 33200 15000 36200 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 30000 15000 33000 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 26800 15000 29800 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 23600 15000 25000 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 66800 1000 68200 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 58800 1000 60200 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 55600 1000 57000 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 54000 1000 55400 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 52400 1000 53800 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 42800 1000 45800 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 41200 1000 42600 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 36400 1000 39400 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 33200 1000 36200 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 30000 1000 33000 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 26800 1000 29800 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 23600 1000 25000 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 68400 15000 69678 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 65200 15000 66600 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 60400 15000 61800 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 57200 15000 58600 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 46000 15000 49000 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 39600 15000 41000 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 25200 15000 26600 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 20400 15000 23400 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 17200 15000 20200 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 14000 15000 17000 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 68400 1000 69678 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 65200 1000 66600 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 60400 1000 61800 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 57200 1000 58600 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 46000 1000 49000 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 39600 1000 41000 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 25200 1000 26600 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 20400 1000 23400 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 17200 1000 20200 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 14000 1000 17000 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 1500 400 13500 12400 0 FreeSans 2000 0 0 0 pad
++port 1 nsew signal bidirectional
++flabel metal5 s 14000 62000 15000 63400 0 FreeSans 2000 0 0 0 VDD
++port 4 nsew power bidirectional
++flabel metal5 s 14000 50800 15000 52200 0 FreeSans 2000 0 0 0 VDD
++port 4 nsew power bidirectional
++flabel metal5 s 0 62000 1000 63400 0 FreeSans 2000 0 0 0 VDD
++port 4 nsew power bidirectional
++flabel metal5 s 0 50800 1000 52200 0 FreeSans 2000 0 0 0 VDD
++port 4 nsew power bidirectional
++flabel metal5 s 14000 63600 15000 65000 0 FreeSans 2000 0 0 0 VSS
++port 5 nsew ground bidirectional
++flabel metal5 s 14000 49200 15000 50600 0 FreeSans 2000 0 0 0 VSS
++port 5 nsew ground bidirectional
++flabel metal5 s 0 63600 1000 65000 0 FreeSans 2000 0 0 0 VSS
++port 5 nsew ground bidirectional
++flabel metal5 s 0 49200 1000 50600 0 FreeSans 2000 0 0 0 VSS
++port 5 nsew ground bidirectional
++rlabel metal5 s 0 26800 1000 29800 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 30000 1000 33000 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 33200 1000 36200 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 36400 1000 39400 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 41200 1000 42600 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 42800 1000 45800 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 52400 1000 53800 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 54000 1000 55400 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 55600 1000 57000 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 58800 1000 60200 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 66800 1000 68200 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 23600 15000 25000 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 26800 15000 29800 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 30000 15000 33000 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 33200 15000 36200 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 36400 15000 39400 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 41200 15000 42600 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 42800 15000 45800 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 52400 15000 53800 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 54000 15000 55400 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 55600 15000 57000 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 58800 15000 60200 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 66800 15000 68200 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 17200 1000 20200 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 20400 1000 23400 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 25200 1000 26600 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 39600 1000 41000 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 46000 1000 49000 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 57200 1000 58600 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 60400 1000 61800 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 65200 1000 66600 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 68400 1000 69678 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 14000 15000 17000 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 17200 15000 20200 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 20400 15000 23400 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 25200 15000 26600 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 39600 15000 41000 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 46000 15000 49000 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 57200 15000 58600 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 60400 15000 61800 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 65200 15000 66600 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 68400 15000 69678 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 62000 1000 63400 1 VDD
++port 4 nsew power bidirectional
++rlabel metal5 s 14000 50800 15000 52200 1 VDD
++port 4 nsew power bidirectional
++rlabel metal5 s 14000 62000 15000 63400 1 VDD
++port 4 nsew power bidirectional
++rlabel metal5 s 0 63600 1000 65000 1 VSS
++port 5 nsew ground bidirectional
++rlabel metal5 s 14000 49200 15000 50600 1 VSS
++port 5 nsew ground bidirectional
++rlabel metal5 s 14000 63600 15000 65000 1 VSS
++port 5 nsew ground bidirectional
++<< properties >>
++string FIXED_BBOX -6000 0 21000 70000
++string LEFclass PAD INOUT
++string LEFsite GF_IO_Site
++string LEFsymmetry X Y R90
++<< end >>
+diff --git a/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_out_w3_3.mag b/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_out_w3_3.mag
+new file mode 100644
+index 0000000..2f6249b
+--- /dev/null
++++ b/custom_pads/gf180_cm_io/mag/gf180_cm_io__asig_out_w3_3.mag
+@@ -0,0 +1,318 @@
++magic
++tech gf180mcuD
++magscale 1 10
++timestamp 1984472547
++<< metal2 >>
++rect 4000 69680 4076 70000
++rect 5000 69680 5076 70000
++rect 6000 69680 6076 70000
++rect 7000 69680 7076 70000
++rect 8000 69680 8076 70000
++rect 9000 69680 9076 70000
++rect 672 69759 748 69952
++rect 1193 69759 1269 69952
++rect 2066 69759 2142 69952
++rect 2277 69759 2353 69952
++rect 13734 69759 13810 69952
++rect 13880 69759 13956 69952
++rect 14026 69759 14102 69952
++rect 14172 69759 14248 69952
++<< metal5 >>
++rect 0 68400 1000 69678
++rect 14000 68400 15000 69678
++rect 0 66800 1000 68200
++rect 14000 66800 15000 68200
++rect 0 65200 1000 66600
++rect 14000 65200 15000 66600
++rect 0 63600 1000 65000
++rect 14000 63600 15000 65000
++rect 0 62000 1000 63400
++rect 14000 62000 15000 63400
++rect 0 60400 1000 61800
++rect 14000 60400 15000 61800
++rect 0 58800 1000 60200
++rect 14000 58800 15000 60200
++rect 0 57200 1000 58600
++rect 14000 57200 15000 58600
++rect 0 55600 1000 57000
++rect 14000 55600 15000 57000
++rect 0 54000 1000 55400
++rect 14000 54000 15000 55400
++rect 0 52400 1000 53800
++rect 14000 52400 15000 53800
++rect 0 50800 1000 52200
++rect 14000 50800 15000 52200
++rect 0 49200 1000 50600
++rect 14000 49200 15000 50600
++rect 0 46000 1000 49000
++rect 14000 46000 15000 49000
++rect 0 42800 1000 45800
++rect 14000 42800 15000 45800
++rect 0 41200 1000 42600
++rect 14000 41200 15000 42600
++rect 0 39600 1000 41000
++rect 14000 39600 15000 41000
++rect 0 36400 1000 39400
++rect 14000 36400 15000 39400
++rect 0 33200 1000 36200
++rect 14000 33200 15000 36200
++rect 0 30000 1000 33000
++rect 14000 30000 15000 33000
++rect 0 26800 1000 29800
++rect 14000 26800 15000 29800
++rect 0 25200 1000 26600
++rect 14000 25200 15000 26600
++rect 0 23600 1000 25000
++rect 14000 23600 15000 25000
++rect 0 20400 1000 23400
++rect 14000 20400 15000 23400
++rect 0 17200 1000 20200
++rect 14000 17200 15000 20200
++rect 0 14000 1000 17000
++rect 14000 14000 15000 17000
++rect 1500 400 13500 12400
++use 5LM_METAL_RAIL_PAD_60  5LM_METAL_RAIL_PAD_60_0 $PDKPATH/libs.ref/gf180mcu_ocd_io/mag
++timestamp 627642975
++transform 1 0 0 0 1 0
++box -32 0 15032 69968
++use GF_NI_BI_24T_BASE  GF_NI_BI_24T_BASE_0 $PDKPATH/libs.ref/gf180mcu_ocd_io/mag
++timestamp 2065018990
++transform 1 0 -32 0 1 12382
++box 0 370 15064 57570
++use gf180_cm_io__fill10_rails  absorbed_0
++timestamp 0
++transform 1 0 -2000 0 1 0
++box 0 0 2000 70000
++use gf180_cm_io__fill10_rails  absorbed_1
++timestamp 0
++transform 1 0 -4000 0 1 0
++box 0 0 2000 70000
++use gf180_cm_io__fill10_rails  absorbed_2
++timestamp 0
++transform 1 0 -6000 0 1 0
++box 0 0 2000 70000
++use gf180_cm_io__fill10_rails  absorbed_3
++timestamp 0
++transform 1 0 15000 0 1 0
++box 0 0 2000 70000
++use gf180_cm_io__fill10_rails  absorbed_4
++timestamp 0
++transform 1 0 17000 0 1 0
++box 0 0 2000 70000
++use gf180_cm_io__fill10_rails  absorbed_5
++timestamp 0
++transform 1 0 19000 0 1 0
++box 0 0 2000 70000
++<< labels >>
++flabel metal2 s 4000 69680 4076 70000 0 FreeSans 700 90 0 0 vinp
++port 6 nsew signal input
++flabel metal2 s 5000 69680 5076 70000 0 FreeSans 700 90 0 0 vinn
++port 7 nsew signal input
++flabel metal2 s 6000 69680 6076 70000 0 FreeSans 700 90 0 0 vref
++port 8 nsew signal input
++flabel metal2 s 7000 69680 7076 70000 0 FreeSans 700 90 0 0 iref
++port 9 nsew signal bidirectional
++flabel metal2 s 8000 69680 8076 70000 0 FreeSans 700 90 0 0 en_3v3
++port 10 nsew signal input
++flabel metal2 s 9000 69680 9076 70000 0 FreeSans 700 90 0 0 en_3v3_b
++port 11 nsew signal input
++flabel metal5 s 14000 66800 15000 68200 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 58800 15000 60200 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 55600 15000 57000 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 54000 15000 55400 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 42800 15000 45800 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 41200 15000 42600 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 36400 15000 39400 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 33200 15000 36200 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 30000 15000 33000 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 26800 15000 29800 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 23600 15000 25000 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 66800 1000 68200 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 58800 1000 60200 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 55600 1000 57000 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 54000 1000 55400 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 52400 1000 53800 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 42800 1000 45800 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 41200 1000 42600 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 36400 1000 39400 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 33200 1000 36200 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 30000 1000 33000 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 26800 1000 29800 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 0 23600 1000 25000 0 FreeSans 2000 0 0 0 DVDD
++port 2 nsew power bidirectional
++flabel metal5 s 14000 68400 15000 69678 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 65200 15000 66600 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 60400 15000 61800 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 57200 15000 58600 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 46000 15000 49000 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 39600 15000 41000 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 25200 15000 26600 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 20400 15000 23400 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 17200 15000 20200 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 14000 14000 15000 17000 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 68400 1000 69678 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 65200 1000 66600 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 60400 1000 61800 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 57200 1000 58600 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 46000 1000 49000 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 39600 1000 41000 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 25200 1000 26600 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 20400 1000 23400 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 17200 1000 20200 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 0 14000 1000 17000 0 FreeSans 2000 0 0 0 DVSS
++port 3 nsew ground bidirectional
++flabel metal5 s 1500 400 13500 12400 0 FreeSans 10000 0 0 0 pad
++port 1 nsew signal bidirectional
++flabel metal5 s 14000 62000 15000 63400 0 FreeSans 2000 0 0 0 VDD
++port 4 nsew power bidirectional
++flabel metal5 s 0 62000 1000 63400 0 FreeSans 2000 0 0 0 VDD
++port 4 nsew power bidirectional
++flabel metal5 s 0 50800 1000 52200 0 FreeSans 2000 0 0 0 VDD
++port 4 nsew power bidirectional
++flabel metal5 s 14000 63600 15000 65000 0 FreeSans 2000 0 0 0 VSS
++port 5 nsew ground bidirectional
++flabel metal5 s 14000 49200 15000 50600 0 FreeSans 2000 0 0 0 VSS
++port 5 nsew ground bidirectional
++flabel metal5 s 0 63600 1000 65000 0 FreeSans 2000 0 0 0 VSS
++port 5 nsew ground bidirectional
++flabel metal5 s 0 49200 1000 50600 0 FreeSans 2000 0 0 0 VSS
++port 5 nsew ground bidirectional
++rlabel metal5 s 0 26800 1000 29800 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 30000 1000 33000 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 33200 1000 36200 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 36400 1000 39400 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 41200 1000 42600 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 42800 1000 45800 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 52400 1000 53800 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 54000 1000 55400 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 55600 1000 57000 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 58800 1000 60200 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 66800 1000 68200 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 23600 15000 25000 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 26800 15000 29800 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 30000 15000 33000 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 33200 15000 36200 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 36400 15000 39400 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 41200 15000 42600 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 42800 15000 45800 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 54000 15000 55400 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 55600 15000 57000 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 58800 15000 60200 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 14000 66800 15000 68200 1 DVDD
++port 2 nsew power bidirectional
++rlabel metal5 s 0 17200 1000 20200 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 20400 1000 23400 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 25200 1000 26600 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 39600 1000 41000 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 46000 1000 49000 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 57200 1000 58600 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 60400 1000 61800 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 65200 1000 66600 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 68400 1000 69678 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 14000 15000 17000 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 17200 15000 20200 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 20400 15000 23400 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 25200 15000 26600 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 39600 15000 41000 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 46000 15000 49000 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 57200 15000 58600 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 60400 15000 61800 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 65200 15000 66600 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 14000 68400 15000 69678 1 DVSS
++port 3 nsew ground bidirectional
++rlabel metal5 s 0 62000 1000 63400 1 VDD
++port 4 nsew power bidirectional
++rlabel metal5 s 14000 62000 15000 63400 1 VDD
++port 4 nsew power bidirectional
++rlabel metal5 s 0 63600 1000 65000 1 VSS
++port 5 nsew ground bidirectional
++rlabel metal5 s 14000 49200 15000 50600 1 VSS
++port 5 nsew ground bidirectional
++rlabel metal5 s 14000 63600 15000 65000 1 VSS
++port 5 nsew ground bidirectional
++<< properties >>
++string FIXED_BBOX -6000 0 21000 70000
++string LEFclass PAD INOUT
++string LEFsite GF_IO_Site
++string LEFsymmetry X Y R90
++<< end >>
+diff --git a/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_in_w3_3.v b/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_in_w3_3.v
+new file mode 100644
+index 0000000..e352fbd
+--- /dev/null
++++ b/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_in_w3_3.v
+@@ -0,0 +1,15 @@
++// gf180_cm_io__asig_in_w3_3: gf180_cm_io__asig_in widened by 3 + 3 absorbed filler stripes (custom_pads/tools/make_wide_pad.py)
++module gf180_cm_io__asig_in_w3_3 (DVDD, DVSS, VDD, VSS, pad, outp, outn, vcm, vref, iref, en_3v3, en_3v3_b);
++    inout DVDD;
++    inout DVSS;
++    inout VDD;
++    inout VSS;
++    inout pad;
++    output outp;
++    output outn;
++    input vcm;
++    input vref;
++    inout iref;
++    input en_3v3;
++    input en_3v3_b;
++endmodule
+diff --git a/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_out_w3_3.v b/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_out_w3_3.v
+new file mode 100644
+index 0000000..310f4c9
+--- /dev/null
++++ b/custom_pads/gf180_cm_io/verilog/gf180_cm_io__asig_out_w3_3.v
+@@ -0,0 +1,14 @@
++// gf180_cm_io__asig_out_w3_3: gf180_cm_io__asig_out widened by 3 + 3 absorbed filler stripes (custom_pads/tools/make_wide_pad.py)
++module gf180_cm_io__asig_out_w3_3 (DVDD, DVSS, VDD, VSS, pad, vinp, vinn, vref, iref, en_3v3, en_3v3_b);
++    inout DVDD;
++    inout DVSS;
++    inout VDD;
++    inout VSS;
++    inout pad;
++    input vinp;
++    input vinn;
++    input vref;
++    inout iref;
++    input en_3v3;
++    input en_3v3_b;
++endmodule
+diff --git a/scripts/gen_padframe.tcl b/scripts/gen_padframe.tcl
+index 1563e8c..69dfdd3 100644
+--- a/scripts/gen_padframe.tcl
++++ b/scripts/gen_padframe.tcl
+@@ -567,11 +567,11 @@ place_spacers_left 77
+ place_pad_left	 pad_s17_an_0	gf180mcu_ocd_io__asig_5p0	 	 pad_73
+ place_spacers_left 76
+ place_pad_left	 pad_vss3v3_5	gf180mcu_ocd_io__vss	 pad_72
+-place_spacers_left 75
+-place_pad_left	 pad_s16_an_1	gf180_cm_io__asig_out		 pad_71
+-place_spacers_left 74
+-place_pad_left	 pad_s16_an_0	gf180_cm_io__asig_in	 	 pad_70
+-place_spacers_left 73
++place_spacers_left 75 0 3	;# 3 fill10 absorbed by wide pad(s)
++place_pad_left	 pad_s16_an_1	gf180_cm_io__asig_out_w3_3		 pad_71
++place_spacers_left 74 0 6	;# 6 fill10 absorbed by wide pad(s)
++place_pad_left	 pad_s16_an_0	gf180_cm_io__asig_in_w3_3	 	 pad_70
++place_spacers_left 73 0 3	;# 3 fill10 absorbed by wide pad(s)
+ place_pad_left	 pad_s15_an_1	gf180mcu_ocd_io__asig_5p0	 	 pad_69
+ place_spacers_left 72
+ place_pad_left	 pad_s15_an_0	gf180mcu_ocd_io__asig_5p0	 	 pad_68
+diff --git a/verilog/gl/chipalooza_frame_wrapper.v b/verilog/gl/chipalooza_frame_wrapper.v
+index c8874fc..9aa4b16 100644
+--- a/verilog/gl/chipalooza_frame_wrapper.v
++++ b/verilog/gl/chipalooza_frame_wrapper.v
+@@ -79,14 +79,14 @@ module chipalooza_frame_wrapper (
+ 	inout s16_an_0_iref,
+ 	output s16_an_0_en_3v3,
+ 	output s16_an_0_en_3v3_b,
+-	// (custom pad gf180_cm_io__asig_in)
++	// (custom pad gf180_cm_io__asig_in_w3_3)
+ 	output s16_an_1_vinp,
+ 	output s16_an_1_vinn,
+ 	output s16_an_1_vref,
+ 	inout s16_an_1_iref,
+ 	output s16_an_1_en_3v3,
+ 	output s16_an_1_en_3v3_b,
+-	// (custom pad gf180_cm_io__asig_out)
++	// (custom pad gf180_cm_io__asig_out_w3_3)
+ 	// (analog core pin = pad pin)
+ 	// (analog core pin = pad pin)
+ 	// (analog core pin = pad pin)
+diff --git a/verilog/gl/gf180mcu_padframe.v b/verilog/gl/gf180mcu_padframe.v
+index 44ce486..9c385de 100644
+--- a/verilog/gl/gf180mcu_padframe.v
++++ b/verilog/gl/gf180mcu_padframe.v
+@@ -137,14 +137,14 @@ module gf180mcu_padframe (
+     inout wire s16_an_0_iref,
+     input wire s16_an_0_en_3v3,
+     input wire s16_an_0_en_3v3_b,
+-    // (custom pad gf180_cm_io__asig_in)
++    // (custom pad gf180_cm_io__asig_in_w3_3)
+     input wire s16_an_1_vinp,
+     input wire s16_an_1_vinn,
+     input wire s16_an_1_vref,
+     inout wire s16_an_1_iref,
+     input wire s16_an_1_en_3v3,
+     input wire s16_an_1_en_3v3_b
+-    // (custom pad gf180_cm_io__asig_out)
++    // (custom pad gf180_cm_io__asig_out_w3_3)
+     // (analog core pin = pad pin)
+     // (analog core pin = pad pin)
+     // (analog core pin = pad pin)
+@@ -1037,7 +1037,7 @@ module gf180mcu_padframe (
+ 	// (core signal name = pad name)
+     );
+ 
+-    gf180_cm_io__asig_in pad_s16_an_0 (
++    gf180_cm_io__asig_in_w3_3 pad_s16_an_0 (
+ 	`ifdef USE_POWER_PINS
+ 	    .DVDD(vdd5v0),
+ 	    .DVSS(vss5v0),
+@@ -1054,7 +1054,7 @@ module gf180mcu_padframe (
+ 	.en_3v3_b(s16_an_0_en_3v3_b)
+     );
+ 
+-    gf180_cm_io__asig_out pad_s16_an_1 (
++    gf180_cm_io__asig_out_w3_3 pad_s16_an_1 (
+ 	`ifdef USE_POWER_PINS
+ 	    .DVDD(vdd5v0),
+ 	    .DVSS(vss5v0),
+-- 
+2.43.0
+

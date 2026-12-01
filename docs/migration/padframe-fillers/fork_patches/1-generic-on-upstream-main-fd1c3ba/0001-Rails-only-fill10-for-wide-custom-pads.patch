@@ -1,7 +1,7 @@
-From 90a4be04e3f999f2250a9167413c85c7b2e56018 Mon Sep 17 00:00:00 2001
+From 3136505bf61818232dbfa5cbb46a76a9d6975432 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 22:24:24 +0000
-Subject: [PATCH 1/6] Rails-only fill10 for wide custom pads
+Subject: [PATCH 1/5] Rails-only fill10 for wide custom pads
 
 gf180mcu_padframe_fill10_rails (10 x 350 um, .mag and .gds): the Metal3,
 Via3, Metal4, Via4 and Metal5 of gf180mcu_ocd_io__fill10 and nothing

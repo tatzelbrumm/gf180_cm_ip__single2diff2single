@@ -1,0 +1,24 @@
+gf180mcu_ocd_io__asig_5p0 75.000
+gf180mcu_ocd_io__bi_24t 75.000
+gf180mcu_ocd_io__bi_a 75.000
+gf180mcu_ocd_io__bi_t 75.000
+gf180mcu_ocd_io__brk2 2.000
+gf180mcu_ocd_io__brk5 5.000
+gf180mcu_ocd_io__cor 355.000
+gf180mcu_ocd_io__dvdd 75.000
+gf180mcu_ocd_io__dvss 75.000
+gf180mcu_ocd_io__fill1 1.000
+gf180mcu_ocd_io__fill5 5.000
+gf180mcu_ocd_io__fill10 10.000
+gf180mcu_ocd_io__fillnc 0.100
+gf180mcu_ocd_io__in_c 75.000
+gf180mcu_ocd_io__in_s 75.000
+gf180mcu_ocd_io__vdd 75.000
+gf180mcu_ocd_io__vss 75.000
+gf180_cm_io__asig_in 75
+gf180_cm_io__asig_out 75
+gf180_cm_io__asig_out_w 170
+gf180_cm_io__asig_in_w3_3 135 -30
+gf180_cm_io__asig_out_w3_3 135 -30
+gf180_cm_io__asig_in_w4_4 155 -40
+gf180_cm_io__asig_out_w4_4 155 -40
