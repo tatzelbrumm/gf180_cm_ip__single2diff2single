@@ -16,10 +16,10 @@ import glue_sim as g
 
 
 def _one(job):
-    cell, dutl, corner, temp, v, inv, load, workdir, extra = job
+    cell, dutl, corner, temp, v, inv, load, workdir, extra, opts, rsup = job
     tag = f"{cell}_gate_{corner}_{temp}_{v:.1f}".replace("-", "m").replace(".", "p")
     head = (f"* {cell} gate testbench {corner} {temp} C vdd {v}\n.include {g.netlist(cell)}\n{extra}"
-            f"{g.models(corner)}.temp {temp}\n.option gmin=1e-15 reltol=1e-4 abstol=1e-14\nVdd vdd 0 {v}\n" + dutl)
+            f"{g.models(corner)}.temp {temp}\n{opts or '.option gmin=1e-15 reltol=1e-4 abstol=1e-14\n'}" + (f"Vdd vdds 0 {v}\nRsup vdds vdd {rsup}\n" if rsup else f"Vdd vdd 0 {v}\n") + dutl)
     per = 200e-9
     yr, yf = ("fall", "rise") if inv else ("rise", "fall")
     deck = (head + f"Va a 0 pulse(0 {v} 20n 100p 100p {per / 2} {per})\nCl y 0 {load}\n"
@@ -36,11 +36,11 @@ def _one(job):
                 i_static=max(abs(g.meas(log, "i_hi")), abs(g.meas(log, "i_lo"))))
 
 
-def gate_tb(cell, dut, vdds, inverting=True, load="20f", title="", extra=""):
+def gate_tb(cell, dut, vdds, inverting=True, load="20f", title="", extra="", opts="", rsup=None):
     here = os.path.join(g.GLUE, cell, "testbenches", "spice")
     workdir = os.path.join(here, "runs"); resdir = os.path.join(here, "results")
     os.makedirs(resdir, exist_ok=True)
-    jobs = [(cell, dut(v), c, t, v, inverting, load, workdir, extra) for c in g.CORNERS for t in g.TEMPS for v in vdds]
+    jobs = [(cell, dut(v), c, t, v, inverting, load, workdir, extra, opts, rsup) for c in g.CORNERS for t in g.TEMPS for v in vdds]
     res = g.pmap(_one, jobs)
     with open(os.path.join(resdir, f"{cell}_gate.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, list(res[0].keys())); w.writeheader(); w.writerows(res)
