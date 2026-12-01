@@ -9,6 +9,15 @@ named here, **[I]** inferred, **[U]** unverified.
 
 ## Answer: how difficult
 
+**Final state (2026-12-01, 23:00 UTC): section 6.** After the owner's requirements of 22:25 UTC the harness change is
+**symmetric** (one count `absorb=<n>` per pad, `n` fill10 on each side, bond pad centred), the **default output is
+byte-identical** to the original scripts' (shown by `cmp`), and it lives on two branches made for the fork:
+`wide-custom-pads` (from upstream `main`, generic only, for the harness maintainer) and `wide-custom-pads-cm` (on
+`custom_padframe`, with the checks and slot 16's placeholder pads at `absorb=3`). Recommended for slot 16:
+**`absorb=3`, 135 um**. Sections 2, 3 B and the pick of section 5 describe the earlier one-sided version
+(`absorb=<lo>,<hi>`) and are superseded; its patches were removed from `fork_patches/`.
+
+
 **Easy and low-risk on the harness side, and now implemented as a parameter.** Every pad of the frame stands between
 plain runs of filler cells: 95 um on the left and right sides (`9 x fill10 + fill5`, pitch 170 um), 127 um on top and
 bottom [V]. The generator places pads and fillers one after another and advances by each cell's abutment box, so a wider
@@ -70,7 +79,7 @@ Slot 16 and slot 15, left side, chip y in um (slot 16 wrapper y 1729.65 to 2142.
 (Gn = the template's `place_spacers_left n`.) On the left side pad-local high x faces the run below (`absorb=<lo>,<hi>`:
 `hi` takes from the run below, `lo` from the run above).
 
-## 2. Script changes (implemented, fork commit `da54dcf`)
+## 2. Script changes, first version (superseded by section 6)
 
 **How the parameter is set:** the custom pad's line in `config.txt` gets an optional 4th field,
 
@@ -114,7 +123,7 @@ folder on `sudel_buecher` (`outputs/` first prototype, `outputs2/` parametrised)
 `padframe`, `wrappers` rc 0; only `vss3v3_5`'s run and `s16_an_1` changed; slot 16 wrapper labels identical (63). Files in
 `prototype/` (`gf180_cm_io__asig_out_w.mag`, `harness_prototype.diff`, inventories). Superseded by B.
 
-**B. Parametrised (fork commits `da54dcf` + `1521c0c`, local branch `padframe-fillers/absorb-fillers`):**
+**B. Parametrised, one-sided version (local commits `da54dcf` + `1521c0c`, never pushed; superseded by section 6):**
 
 1. `make clean-config config` with the unchanged `config.txt`: rc 0; `make padframe`: placement identical to the
    committed frame [V].
@@ -178,20 +187,95 @@ Per assumption 4, n stripes on one side add `(10 n - 4) x 279` um2 in one strip 
 
 (Totals for the input pad are 8 % better relative to its 12805 um2.)
 
-**Pick: 6 stripes on one side for each slot 16 pad, `absorb=0,6`, 135 um wide** [I]: 23584 um2, 1.7x the output pad's
+**Pick under the one-sided version (superseded; symmetric pick in section 6): 6 stripes on one side, `absorb=0,6`, 135 um wide** [I]: 23584 um2, 1.7x the output pad's
 need before routing, and one 56 x 279 um strip in which the six-unit array (52.3 x 116.8 um) that fit no free rectangle
 of the pad fits. The same width split 3 + 3 gives only two 26 um strips (the arrays do not fit). By area alone 5 stripes on
 one side (125 um, 1.49x) is the minimum; it holds the four-unit array (38.4 um) but not the six-unit one. On the left side
 `absorb=0,6` takes from the run below each pad: G75 for `s16_an[1]` and G74 for `s16_an[0]`, leaving 3 stripes in each
 and G73 whole for slot 15. Changing the number later is one `make_wide_pad.py` call and one `config.txt` field.
 
-## Fork branch and commits
+## 6. Final harness change: symmetric, default byte for byte, two branches
 
-| Repository | Branch | Commit | Pushed |
-| --- | --- | --- | --- |
-| `tatzelbrumm/gf180mcu_ocd_chipalooza` | `padframe-fillers/absorb-fillers` (from `custom_padframe` @ `c66d733`) | `da54dcf` mechanism, `1521c0c` slot 16 prototype `absorb=3,3` | **no**: attaching the fork with push access was refused by this session's permission system. Patches: `fork_patches/0001-Wide-custom-pads-absorb-lo-hi-filler-stripes-per-pad.patch`, `0002-Prototype-slot-16-pads-widened-by-3-3-filler-stripes.patch` (`git checkout -b padframe-fillers/absorb-fillers custom_padframe && git am <both>`) |
+Owner's requirements, `docs/launch/PADFRAME_FILLER_TASK.md` on `migration` (`cf15893`), and `docs/launch/COMMON_RULES.md`
+section 2 "Wide pads" (`4dce405`).
 
-Nothing was pushed to upstream, slot 15's repository or `tatzelbrumm/gf180_cm_slot16`.
+### 6.1 Symmetric sizing (no new runs; assumption 4)
+
+A gap on the left / right edge is `9 x fill10 + fill5` (95 um); with `n` fill10 absorbed on each side the pad is
+`75 + 20 n` um wide and gains two strips of `(10 n - 4) x 279` um (2 um margin to the pad's own edge and to the remaining
+filler). Free area = 7960 + 2 (10 n - 4) 279 um2 [I]. Need before routing: output 13910 um2, input 12805 um2.
+**Routing margin used: 30 %** (18083 / 16647 um2).
+
+| n per side | pad width | left between two such pads (one gap) | free area | / output 13910 | / input 12805 |
+| ---: | ---: | --- | ---: | ---: | ---: |
+| 1 | 95 | 7 fill10 + fill5 = 75 um | 11308 | 0.81 | 0.88 |
+| 2 | 115 | 5 fill10 + fill5 = 55 um | 16888 | 1.21 | 1.32 |
+| **3** | **135** | **3 fill10 + fill5 = 35 um** | **22468** | **1.62** | **1.75** |
+| 4 | 155 | 1 fill10 + fill5 = 15 um | 28048 | 2.02 | 2.19 |
+
+(n = 5 would need 10 fill10 from the gap between the two slot 16 pads, which has 9: not possible for both.)
+
+**Smallest count with the 30 % margin: n = 3, 135 um, for both pads** (22468 um2). n = 2 (115 um) holds the bare area
+with 21 % (output) / 32 % (input) to spare, too little for routing [I]. The coordinator's rough "20 to 25 um extra" is
+n = 1 (+20 um): 11308 um2, short of both needs. With n = 3 each strip is 26 um wide; if the wide pad moves its side
+substrate-tap rings out to its new edges, the strips join the pad's own zones (D0 becomes about 128 x 54.75 um, D1 about
+128 x 35 um), and the six-unit array (52.3 x 116.8 um) fits D0 turned on its side [I]. Slot 15 under the symmetric scheme: a whole
+`fstx_test` (75 um along the ring) needs a strip of at least 79 um, i.e. n = 8 per side, and its two pads share one gap
+of 9 fill10 (G72), so at most n = 4 each (36 um strips): **the transmitter cells do not fit whole**; they would have to be
+redrawn in two halves of at most 36 um, or slot 15 needs the one-sided option back [I]. Slot 15's designer decides.
+
+### 6.2 The parameter
+
+`config.txt`, dedicated pad line, optional last field **`absorb=<n>`** (fill10 per side):
+
+```
+s16_an[0]:	gf180_cm_io__asig_in_w3		s16_an_0	absorb=3
+```
+
+- `scripts/wide_pads.py` (new, 147 lines) + three hooks in `scripts/parse_config.py` (+20 / -2). The pad cell's width
+  (`FIXED_BBOX` of its `.mag` in `magic/custom_io/` or `custom_pads/*/mag/`, else LEF `SIZE`) must be `75 + 20 n`;
+  a mismatch stops `make config`: `Error:  s16_an[0] absorb=2 needs a 115 um wide pad, but gf180_cm_io__asig_in_w3 is
+  135.0 um wide` [V]. No view yet: a warning. A bad field (`absorb=x`) or more fill10 than a run has: errors.
+- In `gen_padframe.tcl` the `place_spacers_<side>` line on each side of a wide pad is replaced by the `place_pad_<side>`
+  lines that procedure would run, with `n` fewer fill10; the fill5 / brk5 / fill1 stay, so some filler always remains
+  between pads; a run between two wide pads gives up both counts. **The template is not touched**, so absent / zero
+  fields leave every generated file byte-identical.
+- Fork branch only: `custom_pads/tools/make_wide_pad.py <lib> <cell> <n>` (the 75 um pad plus `n`
+  `gf180mcu_padframe_fill10_rails` per side, bond pad centred at x 0..75 of the box (-10n, 0, 75+10n, 350), a copy of
+  the rails cell next to it so Magic finds it); `pad_abutment_check_custom.tcl` and `pad_edge_check.py --absorb <n>`
+  accept the wide box (+20 and +24 lines).
+- Line count: about 170 lines of Python/Tcl in total plus the rails cell and the docs; about 2.5 hours including the tests.
+
+### 6.3 Branches and commits (made locally; **not pushed**, see below)
+
+| Branch (for `tatzelbrumm/gf180mcu_ocd_chipalooza`) | Base | Commits |
+| --- | --- | --- |
+| `wide-custom-pads` (generic, for the harness maintainer) | upstream `RTimothyEdwards/gf180mcu_ocd_chipalooza` `main` `fd1c3ba` | `eeb6596` rails-only cell (`magic/`, `gds/gf180mcu_padframe_fill10_rails`); `135b8ad` `wide_pads.py` + `parse_config.py` hooks; `5719015` `config.txt` comment; `5405869` `doc/WIDE_CUSTOM_PADS.md` (the note for the maintainer) |
+| `wide-custom-pads-cm` (the owner's setup) | `custom_padframe` `c66d733` | `90a4be0`, `5c0b6fb` (cherry-picks), `a221c6b` (`parse_config.py` hooks on this branch's version, same `wide_pads.py`), `035b4f2` checks + `make_wide_pad.py`, `ce71601` slot 16 placeholder pads `absorb=3`, `dc0a6f0` the note |
+
+**Push:** the session's request to attach the fork with push access (`add_repo`) was refused by its permission system
+and not retried. Delivered in `fork_patches/` instead:
+`wide-custom-pads.bundle` and `wide-custom-pads-cm.bundle` (exact commits; `git fetch <bundle> wide-custom-pads:wide-custom-pads`,
+then push the branch), and the same series as `git format-patch` files in `fork_patches/wide-custom-pads/` and
+`fork_patches/wide-custom-pads-cm/` for reading (`git am` on the base reproduces each branch's tree exactly [V];
+commit IDs then differ).
+
+### 6.4 Evidence
+
+| Check | How | Result |
+| --- | --- | --- |
+| default byte for byte, upstream | `make clean-config config` on `fd1c3ba` (original scripts) and on `wide-custom-pads`, unmodified and comment-patched `config.txt`; `cmp` of `gen_padframe.tcl`, `gf180mcu_padframe.v`, `chipalooza_frame_wrapper.v`; console logs diffed | identical [V] |
+| default byte for byte, fork | the same on `c66d733` and `wide-custom-pads-cm` (before its slot 16 commit) | identical [V] |
+| `absorb=3` on slot 16 (fork) | `make config padframe wrappers` | rc 0; only the known `open_source` logo line; runs 75 / 74 / 73 become 6 / 3 / 6 fill10 + fill5 [V] |
+| placement | padframe inventory against the baseline | only `vss3v3_5`'s and `s15_an_1`'s runs (95 -> 65), `s16_an_1` 1787-1922, `s16_an_0` 1957-2092 change; pad parts and bond pads stay at 1817-1892 / 1987-2062; all other pads unmoved [V] |
+| wrappers | label lines of slots 15, 16, 17 against the committed ones | identical (52, 63, 53) [V] |
+| custom-pad checks | `pad_abutment_check_custom.tcl`; `pad_edge_check.py --pins --absorb 3` on Magic-written GDS | `custom_bad 0`, `WIDE ... 3 fill10 per side`; `EDGE_SUMMARY ... ok` for wide and plain pads; `--absorb 2` on a 3 cell: 2 errors [V] |
+| width check | `absorb=2` on the 135 um cell | `make config` stops with the error above [V] |
+| spacer composition reproduced | `absorb=1` on a plain right-edge pad | runs 85 / 85, following pads shifted by 10 then 20 um, as expected [V]; top/bottom and `brk5` runs by reading only |
+| rails cell | KLayout XOR with the PDK `fill10` on 42/0 40/0 46/0 41/0 81/0 | 0.0 um2 [V] |
+| not run | frame extraction / LVS, DRC of a wide pad, full-chip DRC | |
+
+Logs: `outputs3/` in the notes folder on `sudel_buecher`.
 
 ## Pass / fail
 
@@ -226,18 +310,25 @@ Not applicable (no circuit changed). A wider pad changes no device voltage, only
 ## Rerun
 
 ```
-git clone -b custom_padframe https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza harness && cd harness   # c66d733
-git checkout -b padframe-fillers/absorb-fillers
-git am <this repo>/docs/migration/padframe-fillers/fork_patches/*.patch
-export PDK=gf180mcuD
+# generic branch, from upstream main
+git clone https://github.com/RTimothyEdwards/gf180mcu_ocd_chipalooza up && cd up          # main fd1c3ba
+export PDK=gf180mcuD; make clean-config; make config; mkdir -p ../orig
+cp scripts/gen_padframe.tcl verilog/gl/gf180mcu_padframe.v verilog/gl/chipalooza_frame_wrapper.v ../orig/
+git checkout -- . && git fetch <this repo>/docs/migration/padframe-fillers/fork_patches/wide-custom-pads.bundle wide-custom-pads:wide-custom-pads
+git checkout wide-custom-pads && git show fd1c3ba:config.txt > config.txt     # the unmodified config
+make clean-config; make config
+for f in scripts/gen_padframe.tcl verilog/gl/gf180mcu_padframe.v verilog/gl/chipalooza_frame_wrapper.v; do cmp ../orig/$(basename $f) $f; done
+
+# owner's setup
+git clone -b custom_padframe https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza cm && cd cm    # c66d733
+git fetch <this repo>/docs/migration/padframe-fillers/fork_patches/wide-custom-pads-cm.bundle wide-custom-pads-cm:wide-custom-pads-cm
+git checkout wide-custom-pads-cm && export PDK=gf180mcuD
 make clean-config; make config; make padframe; make wrappers
-python3 -I <this repo>/docs/migration/padframe-fillers/prototype/inventory.py magic/gf180mcu_padframe.mag \
-    <this repo>/docs/migration/padframe-fillers/prototype/widths.txt          # compare with inventory_baseline.txt
+python3 -I <this repo>/docs/migration/padframe-fillers/prototype/inventory.py magic/gf180mcu_padframe.mag widths3.txt
 CUSTOM_PAD_DIRS=$PWD/custom_pads/gf180_cm_io/mag magic -dnull -noconsole -rcfile $PDK_ROOT/$PDK/libs.tech/magic/$PDK.magicrc \
     custom_pads/tools/pad_abutment_check_custom.tcl
-# another stripe count: python3 -I custom_pads/tools/make_wide_pad.py custom_pads/gf180_cm_io gf180_cm_io__asig_out 0 6
-#   and in config.txt: s16_an[1]: gf180_cm_io__asig_out_w0_6  s16_an_1  absorb=0,6
 ```
 
-The rails-only stripe cell is regenerated with `magic -dnull -noconsole -rcfile ... prototype/mkrails.tcl` followed by
-`awk '/^<< mvnmoscap >>/{s=1;next} /^<</{s=0} !s'` on the `.mag`.
+`widths3.txt` (in `prototype/`) adds `gf180_cm_io__asig_in_w3 135 -30` and `gf180_cm_io__asig_out_w3 135 -30` (width and
+abutment x0) to `widths.txt`. Another count: `python3 -I custom_pads/tools/make_wide_pad.py custom_pads/gf180_cm_io
+gf180_cm_io__asig_out <n>` and `absorb=<n>` in `config.txt`.
