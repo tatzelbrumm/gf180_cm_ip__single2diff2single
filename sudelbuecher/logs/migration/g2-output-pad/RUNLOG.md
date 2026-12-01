@@ -30,3 +30,25 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   3.0 / 3.3 / 5.0 / 5.5 V. Pushed with `docs/migration/g2-output-pad/DEVICES.md`.
 - vref window at tt (INL <= 2 mV over +-1 V), before the fold fix: 0.6..1.3 V at 3.0 V, 0.6..1.6 V at 3.3 V,
   1.0..3.25 V at 5.0 V, 1.0..3.75 V at 5.5 V. vref = 1.0 V chosen as nominal for all supplies.
+- Acceptance harness `scripts/accept.py` (groups corners, loads, drive, off, stress, psrr, vref, mc, track) and
+  `scripts/summarize.py`. Reference current now from a 3.3 V slot supply with compliance (`BREF`), so the ring
+  current no longer includes iref.
+- corners (180 runs: 5 MOS x 3 res x 3 temperatures x 4 supplies, vref 1.0 V, 1 kOhm || 100 pF): all pass; gain
+  0.4965..0.5000, INL <= 1.72 mV (ss / res ss / -40 C / 3.0 V), I_Q 194..255 uA, ring <= 316 uA at 3.3 V, PM >= 69
+  deg, BW >= 1.41 MHz. loads (60 runs at 3.3 V): PM 74..79 deg at 100 pF, 56..64 at 300 pF, 34..41 at 1 nF.
+- Miller capacitors (`cmiller.py`): CMA 0.71..0.86 pF over the swing; CMB 0.17..0.85 pF (its gate pb falls below its
+  n-well b when the pad goes below about 0.8 V). PM at 100 pF stays 77..89 deg over the whole output range, kept.
+- PSRR at tt, 3.3 V: 65 dB at 1 kHz, 25 dB at 100 kHz (IHP 71 / 31 dB).
+- xschem: Tcl/Tk libraries were missing (apt install libtcl8.6 libtk8.6 worked); later the coordinator's
+  `scripts/env/repair_setup.sh` (merged from `migration`) installed KLayout 0.30.12, Magic 8.3.706, netgen 1.5.332,
+  CACE 2.11.0 (REPAIR_DONE 75 s).
+- Sheets: `gen_sheets.py` (draft style), `check_sheets.py` netlists every sheet with xschem and compares device by
+  device: MISMATCHES 0; the checker fails on a corrupted lab_pin (checked; a wire's lab hint alone does not change
+  connectivity, as expected). Testbenches tb_dc / tb_ac / tb_off netlisted by xschem and run: gain 0.49997, BW 1.94
+  MHz, disabled gates at the rails.
+- **Failure:** the first full acceptance chain was killed by the 30-minute limit of a background command, during
+  `drive` (100..190 s per case: +-6 V sweeps at 10 mV steps through saturation). Rerun in two chains with 40 mV steps.
+- Message from g2-slot (interface, `docs/migration/g2-slot/INTERFACE.md` on `claude/g2-slot`): disable must hold on
+  en_3v3 low alone. Changed: pull-down on en_3v3 (2 x NMOS 0.5 / 50 in series, diode-connected, 0.9..1.7 uA), the
+  ring-level complement en_b made inside from en_hv; en_3v3_b pin unconnected. L 100 um is outside the model bins
+  ("could not find a valid modelname"), hence two 50 um devices. Replied with a preliminary vref window (tt).
