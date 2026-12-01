@@ -496,6 +496,17 @@ subsequent ones". Standing instruction for this work: every subagent's log is ex
 - Checked: `tatzelbrumm/gf180_cm_slot16` exists (`main` at `0033b25`).
 - Still no design session started: D8 is open, and "the go" has not been given.
 
+## 29. Opinion on models given; two more answers; review date unclear (2026-12-01)
+
+- Gave my opinion on D8: Opus 5.5 at high effort for the coordinating session and most working sessions, Fable 5.2
+  at high effort for the four concept and integration sessions, Sonnet 5.5 at medium for harness build and
+  documentation. Stated that I have no speed measurement and that prices are from the skill's table of 2026-11-03.
+- Christoph corrected the review date to "4 November 2026", which lies before today. Told him so and asked for
+  the date and for what the review judges. Not answered yet.
+- He confirmed that headroom and voltage / ESD stability are the main design problem, and allowed the high-ohmic
+  poly resistor. Recorded as section 7.1 of `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` on `pad_esd_exploration`.
+- Open before any design session starts: the date, his choice on D8, and the go.
+
 ## Not checked (summary)
 
 No extraction or LVS of a pad cell. No ESD or clamp simulation. No layout dimensions of `comp018green_esd_cdm`, the

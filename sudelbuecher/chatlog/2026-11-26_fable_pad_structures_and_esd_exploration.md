@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 13:50; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 13:52; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -7898,7 +7898,7 @@ OOPS. final review is 4 November 2026.!
 
 **Assistant:**
 
-*[Bring the chat log up to date and push it; read the container's clock (in the cloud container).]*
+*[Bring the chat log up to date and push it; read the container's clock (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -7907,6 +7907,88 @@ N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/log
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL" && git push -q origin sudel_buecher 2>&1 | tail -1; git log --oneline -1 | cut -c1-50
+```
+
+</details>
+
+By this session's clock today is 1 December 2026, so 4 November 2026 was four weeks ago. I can't act on that date without guessing which one you mean, so I'm not changing the plan yet.
+
+The two readings I can think of lead to very different plans:
+
+| If you mean | Time left | What fits |
+| --- | --- | --- |
+| 4 December 2026 | three days | Schematic level only: foundations, concept schematics for both pads and the slot, and the integration with an "achieved against limits" table, run in parallel. No layout. Even that is tight, and only if the sessions start today |
+| 4 January 2027 | five weeks | The whole plan including layout and a harness test build is plausible, with little slack for a failed layout round |
+
+Two things would settle it:
+
+1. The correct date.
+2. What the final review judges: schematics and simulation results, or a layout that must be ready for the shared chip. With three days and a layout requirement, the honest answer would be that the migrated design cannot make it. The gutted placeholder pads would be the only pad layout available, and they are neither functional nor protective as they stand, so they would not be a fallback without further work.
+
+With a deadline days away, my opinion on models shifts in one respect: I would start the three foundation sessions and the three concept sessions at once rather than in sequence, accepting that the concept sessions begin with assumptions the foundations may correct. The model choice per role stays as I gave it.
+
+## Turn 26 — 2026-12-01 13:51
+
+**User:**
+
+2. Yes, voltage/ESD stability and headroom is the biggest design problem with these pads.
+3. allow high poly resistors, so you can migrate as much of the schematics of ihp as possible.
+
+**Assistant:**
+
+*[Record the two new answers in the plan file, add the journal entry, update the chat log, push both branches (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; cd /home/user/gf180_cm_ip__single2diff2single && python3 -I - <<'EOF'
+p='docs/MIGRATION_ASSESSMENT_AND_PLAN.md'; s=open(p).read().rstrip('\n')
+s+='''
+
+### 7.1 Later on 2026-12-01
+
+- On D1 the owner confirmed my reading and added: "voltage/ESD stability and headroom is the biggest design problem
+  with these pads." Consequence: every concept schematic (G2) is judged first on headroom at the low end of the
+  supply range (3.0 V), on the voltage each device sees at the high end (5.5 V), and on what the pad pin does to
+  the circuit when it is driven outside the rails or when the ring is unpowered; the integration stage (G3)
+  reports these three per block before anything else.
+- On D7 he decided: "allow high poly resistors, so you can migrate as much of the schematics of ihp as possible."
+  Consequence: the high-ohmic poly resistor is allowed; the unit cell keeps its IHP form. Of the variants in the
+  models (`ppolyf_u_1k`, `_2k`, `_3k`), only `ppolyf_u_1k` is named for this shuttle in
+  `docs/GF180_PROCESS_OPTIONS.md` **[U]**; the October schematics use `ppolyf_u_3k` in places **[R5]**. G1a uses
+  `ppolyf_u_1k` unless the harness owner confirms the others.
+- The review date is not settled: the owner wrote 4 November 2027 and then 4 November 2026; the second lies before
+  the day it was written (2026-12-01). Asked; no answer yet.
+'''
+open(p,'w').write(s+'\n')
+EOF
+git add docs/MIGRATION_ASSESSMENT_AND_PLAN.md; git commit -q -m "docs/MIGRATION_ASSESSMENT_AND_PLAN.md : section 7.1, the owner's later answers (headroom and voltage stress first; high-ohmic poly resistor allowed)
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin pad_esd_exploration 2>&1 | tail -1; git ls-remote origin refs/heads/pad_esd_exploration | cut -c1-7
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; cd $N; git fetch -q origin sudel_buecher; git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher
+python3 -I - <<'EOF'
+p='logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md'; s=open(p).read()
+a="## Not checked (summary)"; assert s.count(a)==1
+e='''## 29. Opinion on models given; two more answers; review date unclear (2026-12-01)
+
+- Gave my opinion on D8: Opus 5.5 at high effort for the coordinating session and most working sessions, Fable 5.2
+  at high effort for the four concept and integration sessions, Sonnet 5.5 at medium for harness build and
+  documentation. Stated that I have no speed measurement and that prices are from the skill's table of 2026-11-03.
+- Christoph corrected the review date to "4 November 2026", which lies before today. Told him so and asked for
+  the date and for what the review judges. Not answered yet.
+- He confirmed that headroom and voltage / ESD stability are the main design problem, and allowed the high-ohmic
+  poly resistor. Recorded as section 7.1 of `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` on `pad_esd_exploration`.
+- Open before any design session starts: the date, his choice on D8, and the go.
+
+'''
+open(p,'w').write(s.replace(a,e+a))
+EOF
+python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1
+cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 29, chat log brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7
 ```
 
 </details>
