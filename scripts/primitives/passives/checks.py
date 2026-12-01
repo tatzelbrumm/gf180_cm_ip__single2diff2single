@@ -148,6 +148,23 @@ def klayout_lvs(gds, cell, ref, out, sub="vss"):
             (re.findall(r"(ERROR.*|Netlists don't match.*)", txt) or ["no result line"])[-1][:200]}
 
 
+def shared_flow(gds, cell, ref, out):
+    """The accepted flow of docs/migration/g1-klayout-flow/FLOW.md (scripts/primitives/gf180prim/checks.py): PDK
+    KLayout DRC at macro level (decks all,-density,-antenna), PDK KLayout LVS with combine=true and check_ports=true,
+    Magic DRC through sak-drc.sh, Magic + netgen through sak-lvs.sh. The KLayout-dialect netlist is the PDK
+    converter's output (written by klayout_lvs above)."""
+    try:
+        from gf180prim import checks as G
+    except ImportError as e:
+        return {"flow": f"not run: {e}"}
+    kref = f"{out}/{cell}_klayout_ref.spice"
+    r = G.run_all(os.path.abspath(gds), cell, cdl=kref, spice=os.path.abspath(ref), workdir=f"{out}/flow",
+                  only=["drc", "lvs", "magic_drc", "magic_lvs"])
+    return {"flow_pass": r["pass"], "flow_summary": r["summary"],
+            "flow": {k: {kk: vv for kk, vv in v.items() if kk not in ("cmd",)} for k, v in r.items()
+                     if isinstance(v, dict)}}
+
+
 def main(gds, cell, ref, out):
     out = os.path.abspath(out)
     os.makedirs(out, exist_ok=True)
@@ -157,10 +174,11 @@ def main(gds, cell, ref, out):
     s.update(netgen_lvs(ext, ref, cell, out))
     s.update(klayout_drc(gds, cell, out))
     s.update(klayout_lvs(gds, cell, ref, out))
+    s.update(shared_flow(gds, cell, ref, out))
     with open(f"{out}/summary.json", "w") as f:
         json.dump(s, f, indent=1)
     print(json.dumps(s, indent=1))
-    ok = s["magic_drc_pass"] and s["lvs_pass"] and s.get("klayout_drc_pass", True) and s.get("klayout_lvs_pass", True)
+    ok = s["magic_drc_pass"] and s["lvs_pass"] and s.get("klayout_drc_pass", True) and s.get("klayout_lvs_pass", True) and s.get("flow_pass", True)
     return 0 if ok else 1
 
 

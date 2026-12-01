@@ -29,6 +29,7 @@ real = {k: v for k, v in s.get("klayout_drc_rules", {}).items()
         if k not in {"PL.8", "M1.4", "M2.4", "M3.4", "M4.4", "M5.4", "MT.3", "DCF.1a", "DCF.1b", "CO.12"}}
 print(f"{s['cell']}: magic_drc {s['magic_drc_total']} | netgen lvs {s['lvs_final']} | klayout_drc beyond die rules {real or 0}"
       f" | klayout lvs {s.get('klayout_lvs_result', s.get('klayout_lvs'))}")
+print("  shared flow (FLOW.md): " + str(s.get("flow_summary", s.get("flow"))).replace("\n", "; "))
 PY
 }
 
