@@ -52,23 +52,28 @@ No device table of the schematic sessions existed when these were generated
 
 ```
 primitive                            W x H um  area um2  DRC-port  DRC-mutation  LVS-port  LVS-negative
-nmirror_tree_slot             110.62 x   9.83    1087.4         0  PASS          MATCH     PASS
-nmirror_tree_pad               72.58 x  15.68    1138.0         0  PASS          MATCH     PASS
+nmirror_tree_slot             137.74 x   9.83    1354.0         0  PASS          MATCH     PASS
+nmirror_tree_pad               86.50 x  15.68    1356.3         0  PASS          MATCH     PASS
+oa_npair_slot                  93.38 x  12.43    1160.7         0  PASS          MATCH     PASS
+oa_triode_slot                113.62 x   7.53     855.6         0  PASS          MATCH     PASS
+nsink_d2s_pad                  72.58 x  18.98    1377.6         0  PASS          MATCH     PASS
+ncasc_d2s_pad                  41.48 x  15.83     656.6         0  PASS          MATCH     PASS
 ```
 
 ## `nmirror_tree_slot`
 
-NMOS mirror of the bias tree (`bias_tree_pd`): the diode NI that receives `iref` (drain = gate
-`ni`) and the sinks NBP (`vbp`), NABP (`vabp`), NBPC (`vbpc`), common source `vss`. Slot form: one
-row, 1-D common centroid, for the strip under the `papst_text` art (height <= 33 um).
+NMOS mirror of the bias tree (`bias_tree_pd` of the output pad, GF180 sizes of `g2-output-pad`):
+the diode NI that receives `iref` (drain = gate `ni`), the sinks NBP (`vbp`) and NABP (`vabp`) in
+legs of 2 x 1.5 um / 6 um (NI 6 um, NBP 6 um, NABP 12 um), common source `vss`; NBPC (`vbpc`,
+2 x 1.2 um = 2.4 um) as its own strip at the east end. Slot form: one row, 1-D common centroid.
 
-- Outline (PR_bndry): **110.62 x 9.83 um**, area 1087.39 um2, origin at the lower-left corner.
+- Outline (PR_bndry): **137.74 x 9.83 um**, area 1353.98 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 1.5 um, l = 6.0 um; ring net `vss`, ring sides NSEW.
-- Legs: A = NI (drain `ni`, 2 legs), B = NBP (drain `vbp`, 2 legs), C = NABP (drain `vabp`, 2 legs), D = NBPC (drain `vbpc`, 1 legs); `*` = dummy leg. Gate `ni`, source `vss`; end dummies per row: 1 finger(s), gate `ni`.
-- Pattern, west to east, row 0 (bottom) first: `ABCDCBA`
+- Legs: A = NI (drain `ni`, 2 legs), B = NBP (drain `vbp`, 2 legs), C = NABP (drain `vabp`, 4 legs); `*` = dummy leg. Gate `ni`, source `vss`; end dummies per row: 1 finger(s), gate `ni`.
+- NBPC: own strip at the east end of row 0, drain `vbpc`, 2 fingers of 1.2 um.
 - Metal1 straps in the east gap join the buses of: `ni`.
-- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `vss ni vss` 2 fingers, dx -0.0 um, drow 0.0; `ni ni vss` 4 fingers, dx 0.0 um, drow 0.0; `vbp ni vss` 4 fingers, dx 0.0 um, drow 0.0; `vabp ni vss` 4 fingers, dx 0.0 um, drow 0.0; `vbpc ni vss` 2 fingers, dx 0.0 um, drow 0.0
-- Row 0 (up): COMP x 1.84 to 107.8 um, y 5.66 to 7.16 um; S/D buses (y um) `ni` 4.79, `vbp` 3.89, `vabp` 2.99, `vbpc` 2.09; gate buses `ni` 7.74.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `vss ni vss` 2 fingers, dx -6.672 um, drow 0.0; `vabp ni vss` 8 fingers, dx -6.672 um, drow 0.0; `ni ni vss` 4 fingers, dx -6.672 um, drow 0.0; `vbp ni vss` 4 fingers, dx -6.672 um, drow 0.0; `vbpc ni vss` 2 fingers, dx 60.048 um, drow 0.0
+- Row 0 (up): COMP x 1.84 to 134.92 um, y 5.66 to 7.16 um; S/D buses (y um) `vabp` 4.79, `ni` 3.89, `vbp` 2.99, `vbpc` 2.09; gate buses `ni` 7.74.
 
 ![nmirror_tree_slot](../../../macros/nmos_primitives/render/nmirror_tree_slot.png)
 
@@ -78,20 +83,20 @@ Pins:
 
 | Net | Layer | Edge | x (um) | y (um) | width (um) |
 | --- | --- | --- | --- | --- | --- |
-| `ni` | Metal2 | W | 0.140 | 4.790 | 0.5 |
-| `ni` | Metal2 | E | 110.480 | 4.790 | 0.5 |
-| `vbp` | Metal2 | W | 0.140 | 3.890 | 0.5 |
-| `vbp` | Metal2 | E | 110.480 | 3.890 | 0.5 |
-| `vabp` | Metal2 | W | 0.140 | 2.990 | 0.5 |
-| `vabp` | Metal2 | E | 110.480 | 2.990 | 0.5 |
+| `vabp` | Metal2 | W | 0.140 | 4.790 | 0.5 |
+| `vabp` | Metal2 | E | 137.600 | 4.790 | 0.5 |
+| `ni` | Metal2 | W | 0.140 | 3.890 | 0.5 |
+| `ni` | Metal2 | E | 137.600 | 3.890 | 0.5 |
+| `vbp` | Metal2 | W | 0.140 | 2.990 | 0.5 |
+| `vbp` | Metal2 | E | 137.600 | 2.990 | 0.5 |
 | `vbpc` | Metal2 | W | 0.140 | 2.090 | 0.5 |
-| `vbpc` | Metal2 | E | 110.480 | 2.090 | 0.5 |
+| `vbpc` | Metal2 | E | 137.600 | 2.090 | 0.5 |
 | `ni` | Metal2 | W | 0.140 | 7.740 | 0.5 |
-| `ni` | Metal2 | E | 110.480 | 7.740 | 0.5 |
-| `vss` | Metal1 ring | S | 55.310 | 0.820 | 0.84 |
-| `vss` | Metal1 ring | N | 55.310 | 9.010 | 0.84 |
+| `ni` | Metal2 | E | 137.600 | 7.740 | 0.5 |
+| `vss` | Metal1 ring | S | 68.870 | 0.820 | 0.84 |
+| `vss` | Metal1 ring | N | 68.870 | 9.010 | 0.84 |
 | `vss` | Metal1 ring | W | 0.820 | 4.915 | 0.84 |
-| `vss` | Metal1 ring | E | 109.800 | 4.915 | 0.84 |
+| `vss` | Metal1 ring | E | 136.920 | 4.915 | 0.84 |
 
 - DRC port: `DRC port (gf180mcuD rules, see drc_port.py) of cell nmirror_tree_slot: 0 violations` (`macros/nmos_primitives/verification/drc/nmirror_tree_slot.drc_port.txt`)
 - LVS port: `MATCH  layout devices {'nfet_06v0': 5}  reference devices {'NFET_06V0': 5}` (`macros/nmos_primitives/verification/lvs/nmirror_tree_slot.lvs_port.txt`)
@@ -99,16 +104,16 @@ Pins:
 
 ## `nmirror_tree_pad`
 
-The same mirror, pad form: two rows, point-symmetric (2-D common centroid), for the about 70 um
-wide free area of a pad. NBPC has one leg, so it cannot be centred in two rows (offset below).
+The same mirror, pad form: two rows, point-symmetric (2-D common centroid) for NI, NBP, NABP;
+NBPC as its own strip at the east end of row 0.
 
-- Outline (PR_bndry): **72.58 x 15.68 um**, area 1138.05 um2, origin at the lower-left corner.
+- Outline (PR_bndry): **86.50 x 15.68 um**, area 1356.32 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 1.5 um, l = 6.0 um; ring net `vss`, ring sides NSEW.
-- Legs: A = NI (drain `ni`, 2 legs), B = NBP (drain `vbp`, 2 legs), C = NABP (drain `vabp`, 2 legs), D = NBPC (drain `vbpc`, 1 legs); `*` = dummy leg. Gate `ni`, source `vss`; end dummies per row: 1 finger(s), gate `ni`.
-- Pattern, west to east, row 0 (bottom) first: `ADBC` / `CB*A`
-- Metal1 straps in the east gap join the buses of: `ni`, `vbp`, `vabp`.
-- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `vss ni vss` 6 fingers, dx 2.2 um, drow 0.167; `ni ni vss` 4 fingers, dx 0.0 um, drow 0.0; `vbpc ni vss` 2 fingers, dx -6.6 um, drow -0.5; `vbp ni vss` 4 fingers, dx 0.0 um, drow 0.0; `vabp ni vss` 4 fingers, dx 0.0 um, drow 0.0
-- Row 0 (up): COMP x 1.84 to 68.2 um, y 5.66 to 7.16 um; S/D buses (y um) `ni` 4.79, `vbpc` 3.89, `vbp` 2.99, `vabp` 2.09; gate buses `ni` 7.74.
+- Legs: A = NI (drain `ni`, 2 legs), B = NBP (drain `vbp`, 2 legs), C = NABP (drain `vabp`, 4 legs); `*` = dummy leg. Gate `ni`, source `vss`; end dummies per row: 1 finger(s), gate `ni`.
+- NBPC: own strip at the east end of row 0, drain `vbpc`, 2 fingers of 1.2 um.
+- Metal1 straps in the east gap join the buses of: `vabp`, `ni`, `vbp`.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `vss ni vss` 4 fingers, dx -3.665 um, drow 0.045; `vabp ni vss` 8 fingers, dx -3.665 um, drow 0.045; `ni ni vss` 4 fingers, dx -3.665 um, drow 0.045; `vbp ni vss` 4 fingers, dx -3.665 um, drow 0.045; `vbpc ni vss` 2 fingers, dx 36.655 um, drow -0.455
+- Row 0 (up): COMP x 1.84 to 82.12 um, y 5.66 to 7.16 um; S/D buses (y um) `vabp` 4.79, `ni` 3.89, `vbp` 2.99, `vbpc` 2.09; gate buses `ni` 7.74.
 - Row 1 (down): COMP x 1.84 to 68.2 um, y 9.42 to 10.92 um; S/D buses (y um) `vabp` 11.79, `vbp` 12.69, `ni` 13.59; gate buses `ni` 8.84.
 
 ![nmirror_tree_pad](../../../macros/nmos_primitives/render/nmirror_tree_pad.png)
@@ -119,29 +124,191 @@ Pins:
 
 | Net | Layer | Edge | x (um) | y (um) | width (um) |
 | --- | --- | --- | --- | --- | --- |
-| `ni` | Metal2 | W | 0.140 | 4.790 | 0.5 |
-| `ni` | Metal2 | E | 72.440 | 4.790 | 0.5 |
-| `vbpc` | Metal2 | W | 0.140 | 3.890 | 0.5 |
-| `vbpc` | Metal2 | E | 72.440 | 3.890 | 0.5 |
+| `vabp` | Metal2 | W | 0.140 | 4.790 | 0.5 |
+| `vabp` | Metal2 | E | 86.360 | 4.790 | 0.5 |
+| `ni` | Metal2 | W | 0.140 | 3.890 | 0.5 |
+| `ni` | Metal2 | E | 86.360 | 3.890 | 0.5 |
 | `vbp` | Metal2 | W | 0.140 | 2.990 | 0.5 |
-| `vbp` | Metal2 | E | 72.440 | 2.990 | 0.5 |
-| `vabp` | Metal2 | W | 0.140 | 2.090 | 0.5 |
-| `vabp` | Metal2 | E | 72.440 | 2.090 | 0.5 |
+| `vbp` | Metal2 | E | 86.360 | 2.990 | 0.5 |
+| `vbpc` | Metal2 | W | 0.140 | 2.090 | 0.5 |
+| `vbpc` | Metal2 | E | 86.360 | 2.090 | 0.5 |
 | `ni` | Metal2 | W | 0.140 | 7.740 | 0.5 |
-| `ni` | Metal2 | E | 72.440 | 7.740 | 0.5 |
+| `ni` | Metal2 | E | 86.360 | 7.740 | 0.5 |
 | `vabp` | Metal2 | W | 0.140 | 11.790 | 0.5 |
-| `vabp` | Metal2 | E | 72.440 | 11.790 | 0.5 |
+| `vabp` | Metal2 | E | 86.360 | 11.790 | 0.5 |
 | `vbp` | Metal2 | W | 0.140 | 12.690 | 0.5 |
-| `vbp` | Metal2 | E | 72.440 | 12.690 | 0.5 |
+| `vbp` | Metal2 | E | 86.360 | 12.690 | 0.5 |
 | `ni` | Metal2 | W | 0.140 | 13.590 | 0.5 |
-| `ni` | Metal2 | E | 72.440 | 13.590 | 0.5 |
+| `ni` | Metal2 | E | 86.360 | 13.590 | 0.5 |
 | `ni` | Metal2 | W | 0.140 | 8.840 | 0.5 |
-| `ni` | Metal2 | E | 72.440 | 8.840 | 0.5 |
-| `vss` | Metal1 ring | S | 36.290 | 0.820 | 0.84 |
-| `vss` | Metal1 ring | N | 36.290 | 14.860 | 0.84 |
+| `ni` | Metal2 | E | 86.360 | 8.840 | 0.5 |
+| `vss` | Metal1 ring | S | 43.250 | 0.820 | 0.84 |
+| `vss` | Metal1 ring | N | 43.250 | 14.860 | 0.84 |
 | `vss` | Metal1 ring | W | 0.820 | 7.840 | 0.84 |
-| `vss` | Metal1 ring | E | 71.760 | 7.840 | 0.84 |
+| `vss` | Metal1 ring | E | 85.680 | 7.840 | 0.84 |
 
 - DRC port: `DRC port (gf180mcuD rules, see drc_port.py) of cell nmirror_tree_pad: 0 violations` (`macros/nmos_primitives/verification/drc/nmirror_tree_pad.drc_port.txt`)
 - LVS port: `MATCH  layout devices {'nfet_06v0': 5}  reference devices {'NFET_06V0': 5}` (`macros/nmos_primitives/verification/lvs/nmirror_tree_pad.lvs_port.txt`)
 - Files: `macros/nmos_primitives/layout/gds/nmirror_tree_pad.gds`, reference netlist `macros/nmos_primitives/netlist/schematic/nmirror_tree_pad.spice`, PDK-style netlist `macros/nmos_primitives/netlist/schematic/nmirror_tree_pad_pdk.spice`, extracted `macros/nmos_primitives/netlist/layout/nmirror_tree_pad.ext.cir`.
+
+## `oa_npair_slot`
+
+Oguey-Aebischer NMOS pair (`oa_core_pd` of `g2-slot`): M10 (d `d10`, g `vnc`, s `vres`, 18 fingers
+of 5 um / 2 um) and M11 (diode `vnc`, s `vss`, 9 fingers), M10 : M11 = 2 : 1. Pattern A B A A B A A B A
+(A = M10, B = M11, the IHP layout's row), repeated `reps` times in ONE row for the strip under the art;
+the sources differ, so every A-B boundary is a diffusion break; A A pairs share their drain.
+Dummies at both ends on `vnc`.
+
+- Outline (PR_bndry): **93.38 x 12.43 um**, area 1160.71 um2, origin at the lower-left corner.
+- Device `nfet_06v0`, finger w = 5.0 um, l = 2.0 um; ring net `vss`, ring sides NSEW.
+- Fingers: A = M10 (s `vres`, d `d10`, g `vnc`), B = M11 (s `vss`, d `vnc`, g `vnc`); end dummies 1 finger(s) per row end, gate `vnc`.
+- Pattern, west to east, row 0 (bottom) first: `ABAABAABAABAABAABAABAABAABA`
+- Metal1 straps in the east gap join the buses of: `vnc`.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `vres vnc vres` 2 fingers, dx 0.0 um, drow 0.0; `d10 vnc vres` 18 fingers, dx 0.0 um, drow 0.0; `vnc vnc vss` 9 fingers, dx 0.0 um, drow 0.0
+- Row 0 (up): COMP x 1.84 to 90.56 um, y 4.76 to 9.76 um; S/D buses (y um) `vres` 3.89, `d10` 2.99, `vnc` 2.09; gate buses `vnc` 10.34.
+
+![oa_npair_slot](../../../macros/nmos_primitives/render/oa_npair_slot.png)
+
+Detail, west end: ![oa_npair_slot detail](../../../macros/nmos_primitives/render/oa_npair_slot_detail.png)
+
+Pins:
+
+| Net | Layer | Edge | x (um) | y (um) | width (um) |
+| --- | --- | --- | --- | --- | --- |
+| `vres` | Metal2 | W | 0.140 | 3.890 | 0.5 |
+| `vres` | Metal2 | E | 93.240 | 3.890 | 0.5 |
+| `d10` | Metal2 | W | 0.140 | 2.990 | 0.5 |
+| `d10` | Metal2 | E | 93.240 | 2.990 | 0.5 |
+| `vnc` | Metal2 | W | 0.140 | 2.090 | 0.5 |
+| `vnc` | Metal2 | E | 93.240 | 2.090 | 0.5 |
+| `vnc` | Metal2 | W | 0.140 | 10.340 | 0.5 |
+| `vnc` | Metal2 | E | 93.240 | 10.340 | 0.5 |
+| `vss` | Metal1 ring | S | 46.690 | 0.820 | 0.84 |
+| `vss` | Metal1 ring | N | 46.690 | 11.610 | 0.84 |
+| `vss` | Metal1 ring | W | 0.820 | 6.215 | 0.84 |
+| `vss` | Metal1 ring | E | 92.560 | 6.215 | 0.84 |
+
+- DRC port: `DRC port (gf180mcuD rules, see drc_port.py) of cell oa_npair_slot: 0 violations` (`macros/nmos_primitives/verification/drc/oa_npair_slot.drc_port.txt`)
+- LVS port: `MATCH  layout devices {'nfet_06v0': 3}  reference devices {'NFET_06V0': 3}` (`macros/nmos_primitives/verification/lvs/oa_npair_slot.lvs_port.txt`)
+- Files: `macros/nmos_primitives/layout/gds/oa_npair_slot.gds`, reference netlist `macros/nmos_primitives/netlist/schematic/oa_npair_slot.spice`, PDK-style netlist `macros/nmos_primitives/netlist/schematic/oa_npair_slot_pdk.spice`, extracted `macros/nmos_primitives/netlist/layout/oa_npair_slot.ext.cir`.
+
+## `oa_triode_slot`
+
+Oguey-Aebischer triode pair (`oa_core_pd`): MCS (diode `vbr`, s `vss`) and MCL (d `vres`, g `vbr`,
+s `vss`), W 2 um / L 17.5 um each, drawn as 2 fingers of 1 um each in ONE strip
+vbr | MCS | vss | MCL | vres | MCL | vss | MCS | vbr: common centroid, each device one finger in each
+current direction. Dummies at both ends on `vbr` (D = S = `vbr`). Layout decision: nf 2 instead of 1.
+
+- Outline (PR_bndry): **113.62 x 7.53 um**, area 855.56 um2, origin at the lower-left corner.
+- Device `nfet_06v0`, finger w = 1.0 um, l = 17.5 um; ring net `vss`, ring sides NSEW.
+- Fingers: S = MCS, L = MCL; end dummies 1 finger(s) per row end, gate `vbr`.
+- Pattern, west to east, row 0 (bottom) first: `*SLLS*`
+- Metal1 straps in the east gap join the buses of: `vbr`.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `vbr vbr vbr` 2 fingers, dx -0.0 um, drow 0.0; `vbr vbr vss` 2 fingers, dx 0.0 um, drow 0.0; `vres vbr vss` 2 fingers, dx 0.0 um, drow 0.0
+- Row 0 (up): COMP x 1.84 to 110.8 um, y 3.86 to 4.86 um; S/D buses (y um) `vbr` 2.99, `vres` 2.09; gate buses `vbr` 5.44.
+
+![oa_triode_slot](../../../macros/nmos_primitives/render/oa_triode_slot.png)
+
+Detail, west end: ![oa_triode_slot detail](../../../macros/nmos_primitives/render/oa_triode_slot_detail.png)
+
+Pins:
+
+| Net | Layer | Edge | x (um) | y (um) | width (um) |
+| --- | --- | --- | --- | --- | --- |
+| `vbr` | Metal2 | W | 0.140 | 2.990 | 0.5 |
+| `vbr` | Metal2 | E | 113.480 | 2.990 | 0.5 |
+| `vres` | Metal2 | W | 0.140 | 2.090 | 0.5 |
+| `vres` | Metal2 | E | 113.480 | 2.090 | 0.5 |
+| `vbr` | Metal2 | W | 0.140 | 5.440 | 0.5 |
+| `vbr` | Metal2 | E | 113.480 | 5.440 | 0.5 |
+| `vss` | Metal1 ring | S | 56.810 | 0.820 | 0.84 |
+| `vss` | Metal1 ring | N | 56.810 | 6.710 | 0.84 |
+| `vss` | Metal1 ring | W | 0.820 | 3.765 | 0.84 |
+| `vss` | Metal1 ring | E | 112.800 | 3.765 | 0.84 |
+
+- DRC port: `DRC port (gf180mcuD rules, see drc_port.py) of cell oa_triode_slot: 0 violations` (`macros/nmos_primitives/verification/drc/oa_triode_slot.drc_port.txt`)
+- LVS port: `MATCH  layout devices {'nfet_06v0': 3}  reference devices {'NFET_06V0': 3}` (`macros/nmos_primitives/verification/lvs/oa_triode_slot.lvs_port.txt`)
+- Files: `macros/nmos_primitives/layout/gds/oa_triode_slot.gds`, reference netlist `macros/nmos_primitives/netlist/schematic/oa_triode_slot.spice`, PDK-style netlist `macros/nmos_primitives/netlist/schematic/oa_triode_slot_pdk.spice`, extracted `macros/nmos_primitives/netlist/layout/oa_triode_slot.ext.cir`.
+
+## `nsink_d2s_pad`
+
+Fold sinks of the output pad's DDA (`d2s_mpdda_pd` XSX, XSY: 36 um / 6 um each, gate `vbn`,
+drains `x`, `y`, source `vss`; `g2-output-pad` matching group G4) in legs of 2 x 4.5 um / 6 um,
+4 legs each, two rows point-symmetric.
+
+- Outline (PR_bndry): **72.58 x 18.98 um**, area 1377.57 um2, origin at the lower-left corner.
+- Device `nfet_06v0`, finger w = 4.5 um, l = 6.0 um; ring net `vss`, ring sides NSEW.
+- Legs: A = SX (drain `x`, 4 legs), B = SY (drain `y`, 4 legs); `*` = dummy leg. Gate `vbn`, source `vss`; end dummies per row: 1 finger(s), gate `vbn`.
+- Metal1 straps in the east gap join the buses of: `x`, `y`, `vbn`.
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `vss vbn vss` 4 fingers, dx 0.0 um, drow 0.0; `vss vbn x` 8 fingers, dx 0.0 um, drow 0.0; `vss vbn y` 8 fingers, dx 0.0 um, drow 0.0
+- Row 0 (up): COMP x 1.84 to 68.2 um, y 3.86 to 8.36 um; S/D buses (y um) `x` 2.99, `y` 2.09; gate buses `vbn` 8.94.
+- Row 1 (down): COMP x 1.84 to 68.2 um, y 10.62 to 15.12 um; S/D buses (y um) `x` 15.99, `y` 16.89; gate buses `vbn` 10.04.
+
+![nsink_d2s_pad](../../../macros/nmos_primitives/render/nsink_d2s_pad.png)
+
+Detail, west end: ![nsink_d2s_pad detail](../../../macros/nmos_primitives/render/nsink_d2s_pad_detail.png)
+
+Pins:
+
+| Net | Layer | Edge | x (um) | y (um) | width (um) |
+| --- | --- | --- | --- | --- | --- |
+| `x` | Metal2 | W | 0.140 | 2.990 | 0.5 |
+| `x` | Metal2 | E | 72.440 | 2.990 | 0.5 |
+| `y` | Metal2 | W | 0.140 | 2.090 | 0.5 |
+| `y` | Metal2 | E | 72.440 | 2.090 | 0.5 |
+| `vbn` | Metal2 | W | 0.140 | 8.940 | 0.5 |
+| `vbn` | Metal2 | E | 72.440 | 8.940 | 0.5 |
+| `x` | Metal2 | W | 0.140 | 15.990 | 0.5 |
+| `x` | Metal2 | E | 72.440 | 15.990 | 0.5 |
+| `y` | Metal2 | W | 0.140 | 16.890 | 0.5 |
+| `y` | Metal2 | E | 72.440 | 16.890 | 0.5 |
+| `vbn` | Metal2 | W | 0.140 | 10.040 | 0.5 |
+| `vbn` | Metal2 | E | 72.440 | 10.040 | 0.5 |
+| `vss` | Metal1 ring | S | 36.290 | 0.820 | 0.84 |
+| `vss` | Metal1 ring | N | 36.290 | 18.160 | 0.84 |
+| `vss` | Metal1 ring | W | 0.820 | 9.490 | 0.84 |
+| `vss` | Metal1 ring | E | 71.760 | 9.490 | 0.84 |
+
+- DRC port: `DRC port (gf180mcuD rules, see drc_port.py) of cell nsink_d2s_pad: 0 violations` (`macros/nmos_primitives/verification/drc/nsink_d2s_pad.drc_port.txt`)
+- LVS port: `MATCH  layout devices {'nfet_06v0': 3}  reference devices {'NFET_06V0': 3}` (`macros/nmos_primitives/verification/lvs/nsink_d2s_pad.lvs_port.txt`)
+- Files: `macros/nmos_primitives/layout/gds/nsink_d2s_pad.gds`, reference netlist `macros/nmos_primitives/netlist/schematic/nsink_d2s_pad.spice`, PDK-style netlist `macros/nmos_primitives/netlist/schematic/nsink_d2s_pad_pdk.spice`, extracted `macros/nmos_primitives/netlist/layout/nsink_d2s_pad.ext.cir`.
+
+## `ncasc_d2s_pad`
+
+Fold cascodes of the output pad's DDA (XCX: d `l1`, s `x`; XCY: d `b`, s `y`; 30 um / 3 um each,
+gate `vbnc`; matching group G5), each as 2 legs of 2 x 7.5 um, pattern CX CY CY CX in one row
+(the sources differ, so the strips break between CX and CY); dummies at both ends on `vbnc`.
+
+- Outline (PR_bndry): **41.48 x 15.83 um**, area 656.63 um2, origin at the lower-left corner.
+- Device `nfet_06v0`, finger w = 7.5 um, l = 3.0 um; ring net `vss`, ring sides NSEW.
+- Fingers: A = CX (s `x`, d `l1`, g `vbnc`), B = CY (s `y`, d `b`, g `vbnc`); end dummies 1 finger(s) per row end, gate `vbnc`.
+- Pattern, west to east, row 0 (bottom) first: `AABBBBAA`
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `x vbnc x` 1 fingers, dx -16.92 um, drow 0.0; `l1 vbnc x` 4 fingers, dx 0.0 um, drow 0.0; `b vbnc y` 4 fingers, dx 0.0 um, drow 0.0; `l1 vbnc l1` 1 fingers, dx 16.92 um, drow 0.0
+- Row 0 (up): COMP x 1.84 to 39.64 um, y 5.66 to 13.16 um; S/D buses (y um) `x` 4.79, `l1` 3.89, `y` 2.99, `b` 2.09; gate buses `vbnc` 13.74.
+
+![ncasc_d2s_pad](../../../macros/nmos_primitives/render/ncasc_d2s_pad.png)
+
+Detail, west end: ![ncasc_d2s_pad detail](../../../macros/nmos_primitives/render/ncasc_d2s_pad_detail.png)
+
+Pins:
+
+| Net | Layer | Edge | x (um) | y (um) | width (um) |
+| --- | --- | --- | --- | --- | --- |
+| `x` | Metal2 | W | 0.140 | 4.790 | 0.5 |
+| `x` | Metal2 | E | 41.340 | 4.790 | 0.5 |
+| `l1` | Metal2 | W | 0.140 | 3.890 | 0.5 |
+| `l1` | Metal2 | E | 41.340 | 3.890 | 0.5 |
+| `y` | Metal2 | W | 0.140 | 2.990 | 0.5 |
+| `y` | Metal2 | E | 41.340 | 2.990 | 0.5 |
+| `b` | Metal2 | W | 0.140 | 2.090 | 0.5 |
+| `b` | Metal2 | E | 41.340 | 2.090 | 0.5 |
+| `vbnc` | Metal2 | W | 0.140 | 13.740 | 0.5 |
+| `vbnc` | Metal2 | E | 41.340 | 13.740 | 0.5 |
+| `vss` | Metal1 ring | S | 20.740 | 0.820 | 0.84 |
+| `vss` | Metal1 ring | N | 20.740 | 15.010 | 0.84 |
+| `vss` | Metal1 ring | W | 0.820 | 7.915 | 0.84 |
+| `vss` | Metal1 ring | E | 40.660 | 7.915 | 0.84 |
+
+- DRC port: `DRC port (gf180mcuD rules, see drc_port.py) of cell ncasc_d2s_pad: 0 violations` (`macros/nmos_primitives/verification/drc/ncasc_d2s_pad.drc_port.txt`)
+- LVS port: `MATCH  layout devices {'nfet_06v0': 4}  reference devices {'NFET_06V0': 4}` (`macros/nmos_primitives/verification/lvs/ncasc_d2s_pad.lvs_port.txt`)
+- Files: `macros/nmos_primitives/layout/gds/ncasc_d2s_pad.gds`, reference netlist `macros/nmos_primitives/netlist/schematic/ncasc_d2s_pad.spice`, PDK-style netlist `macros/nmos_primitives/netlist/schematic/ncasc_d2s_pad_pdk.spice`, extracted `macros/nmos_primitives/netlist/layout/ncasc_d2s_pad.ext.cir`.

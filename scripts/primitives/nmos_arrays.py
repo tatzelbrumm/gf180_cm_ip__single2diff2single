@@ -102,12 +102,46 @@ def legs_to_segment(seq, drains, gate, source, dummy_gate, end_dummies=1):
     return Segment(terms, gates)
 
 
+def finger_row(seq, devs, dummy_gate, end_dummies=1):
+    """Finger-level row: seq is a list of device names, one finger each ('*' = dummy finger on
+    dummy_gate). devs[name] = dict(s=source, d=drain, g=gate, w=None, l=None). Each finger is
+    oriented so that it shares its left terminal with the previous finger when the nets (and w, l)
+    allow; otherwise a new diffusion strip starts. A new strip in the left half of the row starts
+    with the source, in the right half with the drain, so that a symmetric sequence gives a mirror-
+    symmetric layout (equal current directions on both halves). End dummies: D = S = the outer
+    terminal, gate dummy_gate, same w / l as their neighbour."""
+    n = len(seq)
+    segs = []
+    cur = None          # (terms, gates, w, l)
+    for i, name in enumerate(seq):
+        d = devs[name]
+        w, l = d.get("w"), d.get("l")
+        if cur is not None and (cur[2], cur[3]) == (w, l) and cur[0][-1] in (d["s"], d["d"]):
+            other = d["d"] if cur[0][-1] == d["s"] else d["s"]
+            cur[0].append(other); cur[1].append(d["g"])
+            continue
+        if cur is not None:
+            segs.append(cur)
+        left_src = (i + 0.5) <= n / 2
+        a, b = (d["s"], d["d"]) if left_src else (d["d"], d["s"])
+        cur = ([a, b], [d["g"]], w, l)
+    segs.append(cur)
+    out = [Segment(t, g, w, l) for (t, g, w, l) in segs]
+    for _ in range(end_dummies):
+        f, z = out[0], out[-1]
+        f.terms.insert(0, f.terms[0]); f.gates.insert(0, dummy_gate)
+        z.terms.append(z.terms[-1]); z.gates.append(dummy_gate)
+    return out
+
+
 # ---- primitives ------------------------------------------------------------------------------------
 def nmirror(name="nmirror", legs=None, drains=None, gate="ni", source="vss", w=1.5, l=6.0, rows=1,
-            dummy_gate=None, end_dummies=1, ring=None, **kw):
+            dummy_gate=None, end_dummies=1, ring=None, extra=None, **kw):
     """NMOS current-mirror array, common source, one gate net, ratios in legs (2 fingers of w x l).
     legs: {device: number of legs}; drains: {device: drain net}. A device whose drain net equals
-    the gate net is the diode (strapped in the side gap)."""
+    the gate net is the diode (strapped in the side gap). extra: {device: (drain, fingers, w)}:
+    devices of another finger width, each as its own diffusion strip [S d S ...] at the east end of
+    row 0 (not part of the common centroid; for a non-critical ratio such as a cascode bias)."""
     legs = legs or dict(NI=2, NBP=2, NABP=2, NBPC=1)
     drains = drains or dict(NI="ni", NBP="vbp", NABP="vabp", NBPC="vbpc")
     seqs = cc_rows(legs, rows)
@@ -116,32 +150,107 @@ def nmirror(name="nmirror", legs=None, drains=None, gate="ni", source="vss", w=1
     for r, q in enumerate(seqs):
         q = q if r % 2 == 0 else q[::-1]
         rws.append([legs_to_segment(q, drains, gate, source, dg, end_dummies)])
+    for dev, (dn, nfing, wx) in (extra or {}).items():
+        terms = [source]
+        gates = []
+        for k in range(nfing):
+            terms.append(dn if k % 2 == 0 else source); gates.append(gate)
+        rws[0].append(Segment(terms, gates, w=wx))
     spec = ArraySpec(name=name, rows=rws, w=w, l=l, polarity="n", ring_net=source,
                      ring=ring or dict(N=True, S=True, E=True, W=True), **kw)
     spec.meta = dict(kind="nmirror", legs=legs, drains=drains, gate=gate, source=source, rows=rows,
                      legend={d: chr(65 + i) for i, d in enumerate(legs)},
                      pattern=["".join("*" if d == "*" else chr(65 + list(legs).index(d)) for d in
                                       (q if r % 2 == 0 else q[::-1])) for r, q in enumerate(seqs)],
-                     pattern_full=seqs, dummy_gate=dg, end_dummies=end_dummies)
+                     pattern_full=seqs, dummy_gate=dg, end_dummies=end_dummies,
+                     extra={k: dict(drain=v[0], fingers=v[1], w=v[2]) for k, v in (extra or {}).items()})
     return spec
 
 
+# GF180 sizes of the output pad's tree (claude/g2-output-pad, macros/gf180mcu_IOPadDiff2Single/netlist/source/
+# bias_tree_pd.spice, 2026-12-01): NI 6/6, NBP 6/6, NABP 12/6 (nf 2), NBPC 2.4/6, all on gate ni.
+TREE_LEGS = dict(NI=2, NBP=2, NABP=4)
+TREE_DRAINS = dict(NI="ni", NBP="vbp", NABP="vabp")
+TREE_EXTRA = dict(NBPC=("vbpc", 2, 1.2))
+
+
 def nmirror_tree_slot(**k):
-    """NMOS mirror of the bias tree (`bias_tree_pd`): the diode NI that receives `iref` (drain = gate
-    `ni`) and the sinks NBP (`vbp`), NABP (`vabp`), NBPC (`vbpc`), common source `vss`. Slot form: one
-    row, 1-D common centroid, for the strip under the `papst_text` art (height <= 33 um)."""
-    return nmirror(name="nmirror_tree_slot", rows=1, **k)
+    """NMOS mirror of the bias tree (`bias_tree_pd` of the output pad, GF180 sizes of `g2-output-pad`):
+    the diode NI that receives `iref` (drain = gate `ni`), the sinks NBP (`vbp`) and NABP (`vabp`) in
+    legs of 2 x 1.5 um / 6 um (NI 6 um, NBP 6 um, NABP 12 um), common source `vss`; NBPC (`vbpc`,
+    2 x 1.2 um = 2.4 um) as its own strip at the east end. Slot form: one row, 1-D common centroid."""
+    args = dict(legs=TREE_LEGS, drains=TREE_DRAINS, extra=TREE_EXTRA)
+    args.update(k)
+    return nmirror(name="nmirror_tree_slot", rows=1, **args)
 
 
 def nmirror_tree_pad(**k):
-    """The same mirror, pad form: two rows, point-symmetric (2-D common centroid), for the about 70 um
-    wide free area of a pad. NBPC has one leg, so it cannot be centred in two rows (offset below)."""
-    return nmirror(name="nmirror_tree_pad", rows=2, **k)
+    """The same mirror, pad form: two rows, point-symmetric (2-D common centroid) for NI, NBP, NABP;
+    NBPC as its own strip at the east end of row 0."""
+    args = dict(legs=TREE_LEGS, drains=TREE_DRAINS, extra=TREE_EXTRA)
+    args.update(k)
+    return nmirror(name="nmirror_tree_pad", rows=2, **args)
+
+
+def nsink_d2s_pad(**k):
+    """Fold sinks of the output pad's DDA (`d2s_mpdda_pd` XSX, XSY: 36 um / 6 um each, gate `vbn`,
+    drains `x`, `y`, source `vss`; `g2-output-pad` matching group G4) in legs of 2 x 4.5 um / 6 um,
+    4 legs each, two rows point-symmetric."""
+    args = dict(legs=dict(SX=4, SY=4), drains=dict(SX="x", SY="y"), gate="vbn", w=4.5, l=6.0)
+    args.update(k)
+    return nmirror(name="nsink_d2s_pad", rows=2, **args)
+
+
+def ncasc_d2s_pad(w=7.5, l=3.0, **k):
+    """Fold cascodes of the output pad's DDA (XCX: d `l1`, s `x`; XCY: d `b`, s `y`; 30 um / 3 um each,
+    gate `vbnc`; matching group G5), each as 2 legs of 2 x 7.5 um, pattern CX CY CY CX in one row
+    (the sources differ, so the strips break between CX and CY); dummies at both ends on `vbnc`."""
+    devs = dict(CX=dict(s="x", d="l1", g="vbnc"), CY=dict(s="y", d="b", g="vbnc"))
+    seq = ["CX", "CX", "CY", "CY", "CY", "CY", "CX", "CX"]
+    rows = [finger_row(seq, devs, dummy_gate="vbnc")]
+    spec = ArraySpec(name="ncasc_d2s_pad", rows=rows, w=w, l=l, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="finger_row", pattern=["AABBBBAA"], legend=dict(CX="A", CY="B"), devices=devs,
+                     dummy_gate="vbnc", end_dummies=1)
+    return spec
+
+
+def oa_npair_slot(w=5.0, l=2.0, reps=3, **k):
+    """Oguey-Aebischer NMOS pair (`oa_core_pd` of `g2-slot`): M10 (d `d10`, g `vnc`, s `vres`, 18 fingers
+    of 5 um / 2 um) and M11 (diode `vnc`, s `vss`, 9 fingers), M10 : M11 = 2 : 1. Pattern A B A A B A A B A
+    (A = M10, B = M11, the IHP layout's row), repeated `reps` times in ONE row for the strip under the art;
+    the sources differ, so every A-B boundary is a diffusion break; A A pairs share their drain.
+    Dummies at both ends on `vnc`."""
+    devs = dict(A=dict(s="vres", d="d10", g="vnc"), B=dict(s="vss", d="vnc", g="vnc"))
+    seq = list("ABAABAABA" * reps)
+    rows = [finger_row(seq, devs, dummy_gate="vnc")]
+    spec = ArraySpec(name="oa_npair_slot", rows=rows, w=w, l=l, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="finger_row", pattern=["".join(seq)], legend=dict(M10="A", M11="B"),
+                     devices=dict(M10=devs["A"], M11=devs["B"]), dummy_gate="vnc", end_dummies=1)
+    return spec
+
+
+def oa_triode_slot(w=1.0, l=17.5, **k):
+    """Oguey-Aebischer triode pair (`oa_core_pd`): MCS (diode `vbr`, s `vss`) and MCL (d `vres`, g `vbr`,
+    s `vss`), W 2 um / L 17.5 um each, drawn as 2 fingers of 1 um each in ONE strip
+    vbr | MCS | vss | MCL | vres | MCL | vss | MCS | vbr: common centroid, each device one finger in each
+    current direction. Dummies at both ends on `vbr` (D = S = `vbr`). Layout decision: nf 2 instead of 1."""
+    devs = dict(S=dict(s="vss", d="vbr", g="vbr"), L=dict(s="vss", d="vres", g="vbr"))
+    seg = Segment(["vbr", "vss", "vres", "vss", "vbr"], ["vbr"] * 4)
+    seg.terms.insert(0, "vbr"); seg.gates.insert(0, "vbr")
+    seg.terms.append("vbr"); seg.gates.append("vbr")
+    spec = ArraySpec(name="oa_triode_slot", rows=[[seg]], w=w, l=l, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="segment", pattern=["*SLLS*"], legend=dict(MCS="S", MCL="L"), devices=devs,
+                     dummy_gate="vbr", end_dummies=1)
+    return spec
 
 
 PRIMITIVES = {
     "nmirror_tree_slot": nmirror_tree_slot,
     "nmirror_tree_pad": nmirror_tree_pad,
+    "oa_npair_slot": oa_npair_slot,
+    "oa_triode_slot": oa_triode_slot,
+    "nsink_d2s_pad": nsink_d2s_pad,
+    "ncasc_d2s_pad": ncasc_d2s_pad,
 }
 
 

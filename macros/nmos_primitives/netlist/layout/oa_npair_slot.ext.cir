@@ -1,0 +1,18 @@
+
+* cell oa_npair_slot
+* pin d10
+* pin vnc
+* pin vres
+* pin vss
+.SUBCKT oa_npair_slot 2 1 3 4
+* net 1 vnc
+* net 2 d10
+* net 3 vres
+* net 4 vss
+* device instance $1 r0 *1 86.48,7.26 nfet_06v0
+M$1 3 1 2 4 nfet_06v0 L=2U W=90U AS=35.1P AD=35.1P PS=149.04U PD=149.04U
+* device instance $2 r0 *1 89.08,7.26 nfet_06v0
+M$2 3 1 3 4 nfet_06v0 L=2U W=10U AS=3.9P AD=3.9P PS=16.56U PD=16.56U
+* device instance $5 r0 *1 83.16,7.26 nfet_06v0
+M$5 4 1 1 4 nfet_06v0 L=2U W=45U AS=21.6P AD=21.6P PS=98.64U PD=98.64U
+.ENDS oa_npair_slot

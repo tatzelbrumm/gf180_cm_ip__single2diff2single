@@ -1,0 +1,9 @@
+MATCH  layout devices {'nfet_06v0': 3}  reference devices {'NFET_06V0': 3}
+layout (after simplify / combine_devices):
+    ('nfet_06v0', ('d10', 'vnc', 'vres', 'vss'), 90.0, 2.0)
+    ('nfet_06v0', ('vnc', 'vnc', 'vss', 'vss'), 45.0, 2.0)
+    ('nfet_06v0', ('vres', 'vnc', 'vres', 'vss'), 10.0, 2.0)
+reference:
+    ('NFET_06V0', ('VRES', 'VNC', 'D10', 'VSS'), 90.0, 2.0)
+    ('NFET_06V0', ('VRES', 'VNC', 'VRES', 'VSS'), 10.0, 2.0)
+    ('NFET_06V0', ('VSS', 'VNC', 'VNC', 'VSS'), 45.0, 2.0)

@@ -75,9 +75,12 @@ def snap(v):
 
 @dataclass
 class Segment:
-    """One continuous diffusion strip: terms[0], gates[0], terms[1], ..., gates[n-1], terms[n]."""
+    """One continuous diffusion strip: terms[0], gates[0], terms[1], ..., gates[n-1], terms[n].
+    w, l: finger width and gate length of this strip (um); default: the array's."""
     terms: list
     gates: list
+    w: float = None
+    l: float = None
 
     def __post_init__(self):
         assert len(self.terms) == len(self.gates) + 1, "need one more terminal than gates"
@@ -155,14 +158,17 @@ class MosArray:
     def _row_plan(self, ri, segments, ring_side_sd):
         s = self.s
         um = lambda v: snap(v * 1000)
-        W, Lg, SD = um(s.w), um(s.l), um(s.sd)
+        SD = um(s.sd)
         co = R["co"]
         end = snap(max(R["comp_ext_gate"], (SD - co) // 2 + co + R["comp_enc_co"]))
         assert SD >= co + 2 * R["co_poly"], "sd too short for a contact"
-        assert W >= co + 2 * R["comp_enc_co"], "finger width too small for a contact"
+        W = max(um(seg.w if seg.w is not None else s.w) for seg in segments)
         fingers, terms, comps = [], [], []
         x = 0
         for si, seg in enumerate(segments):
+            Ws = um(seg.w if seg.w is not None else s.w)
+            Lg = um(seg.l if seg.l is not None else s.l)
+            assert Ws >= co + 2 * R["comp_enc_co"], "finger width too small for a contact"
             if si > 0:
                 x += R["comp_sp"]
             cx0 = x
@@ -176,12 +182,12 @@ class MosArray:
                     xc = x + gap + co // 2
                 else:
                     xc = x + tl // 2
-                terms.append((x, x + tl, net, snap(xc)))
+                terms.append((x, x + tl, net, snap(xc), Ws))
                 x += tl
                 if i < n:
-                    fingers.append((x, x + Lg, seg.gates[i], seg.terms[i], seg.terms[i + 1], si))
+                    fingers.append((x, x + Lg, seg.gates[i], seg.terms[i], seg.terms[i + 1], si, Ws, Lg))
                     x += Lg
-            comps.append((cx0, x))
+            comps.append((cx0, x, Ws))
         sd_nets, g_nets = [], []
         for t in terms:
             if t[2] not in sd_nets:
@@ -205,7 +211,7 @@ class MosArray:
         ysd = {net: y_sd_top - BW // 2 - j * BP for j, net in enumerate(bus_sd)}
         lo = min([v - BW // 2 for v in ysd.values()] + [-R["poly_endcap"] - (0 if not tie_to_ring else 0)])
         hi = max([v + BW // 2 for v in yg.values()] + [headc + R["m1_head_h"] // 2])
-        return dict(W=W, Lg=Lg, SD=SD, end=end, fingers=fingers, terms=terms, comps=comps, x_end=x,
+        return dict(W=W, SD=SD, end=end, fingers=fingers, terms=terms, comps=comps, x_end=x,
                     sd_nets=sd_nets, g_nets=g_nets, ysd=ysd, yg=yg, lo=lo, hi=hi, headc=headc,
                     head0=head0, head_h=head_h, tie=tie_to_ring)
 
@@ -278,16 +284,17 @@ class MosArray:
         for i, p in enumerate(plans):
             W = p["W"]
             # diffusion, implant, poly fingers
-            for (cx0, cx1) in p["comps"]:
-                self.box("comp", cx0, Y(i, 0), cx1, Y(i, W))
+            for (cx0, cx1, Ws) in p["comps"]:
+                self.box("comp", cx0, Y(i, 0), cx1, Y(i, Ws))
             ie = R["imp_enc_comp"]
             self.box(imp_dev, -ie, Y(i, -ie), p["x_end"] + ie, Y(i, W + ie))
-            for (fx0, fx1, g, a, b, si) in p["fingers"]:
+            for (fx0, fx1, g, a, b, si, Ws, Lg) in p["fingers"]:
                 self.box("poly", fx0, Y(i, -R["poly_endcap"]), fx1, Y(i, p["head0"]))
-                self.info["fingers"].append(dict(row=i, g=g, a=a, b=b, x=(fx0 + fx1) / 2000))
+                self.info["fingers"].append(dict(row=i, g=g, a=a, b=b, x=(fx0 + fx1) / 2000,
+                                                 w=Ws / 1000, l=Lg / 1000))
             # S/D contacts, strips, vias
-            for (tx0, tx1, net, xc) in p["terms"]:
-                cy0, cy1 = e, W - e
+            for (tx0, tx1, net, xc, Ws) in p["terms"]:
+                cy0, cy1 = e, Ws - e
                 self.contacts_y(xc, Y(i, cy0) if orient[i] == 1 else Y(i, cy1),
                                 Y(i, cy1) if orient[i] == 1 else Y(i, cy0))
                 top = cy1 + m1e
@@ -421,7 +428,9 @@ class MosArray:
         acc = {}
         for f in self.info["fingers"]:
             a, b = sorted((f["a"], f["b"]))
-            acc[(a, f["g"], b)] = acc.get((a, f["g"], b), 0) + 1
+            k = (a, f["g"], b, f["l"])
+            n, w = acc.get(k, (0, 0.0))
+            acc[k] = (n + 1, round(w + f["w"], 4))
         return acc
 
     def pin_nets(self):
@@ -437,12 +446,11 @@ class MosArray:
         names: optional {(a, g, b): instance name}."""
         s = self.s
         lines = [f".subckt {s.name} " + " ".join(self.pin_nets())]
-        for k, ((a, g, b), nf) in enumerate(sorted(self.devices_merged().items())):
+        for k, ((a, g, b, l), (nf, wt)) in enumerate(sorted(self.devices_merged().items())):
             nm = (names or {}).get((a, g, b), f"M{k}")
-            wt = round(nf * s.w, 4)
             if style == "M":
-                lines.append(f"M{nm.lstrip('MX')} {a} {g} {b} {s.ring_net} {s.model} L={s.l:g}u W={wt:g}u")
+                lines.append(f"M{nm.lstrip('MX')} {a} {g} {b} {s.ring_net} {s.model} L={l:g}u W={wt:g}u")
             else:
-                lines.append(f"X{nm.lstrip('MX')} {a} {g} {b} {s.ring_net} {s.model} L={s.l:g}u W={wt:g}u nf={nf}")
+                lines.append(f"X{nm.lstrip('MX')} {a} {g} {b} {s.ring_net} {s.model} L={l:g}u W={wt:g}u nf={nf}")
         lines.append(f".ends {s.name}")
         return "\n".join(lines) + "\n"

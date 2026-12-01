@@ -1,3 +1,7 @@
 primitive                            W x H um  area um2  DRC-port  DRC-mutation  LVS-port  LVS-negative
-nmirror_tree_slot             110.62 x   9.83    1087.4         0  PASS          MATCH     PASS
-nmirror_tree_pad               72.58 x  15.68    1138.0         0  PASS          MATCH     PASS
+nmirror_tree_slot             137.74 x   9.83    1354.0         0  PASS          MATCH     PASS
+nmirror_tree_pad               86.50 x  15.68    1356.3         0  PASS          MATCH     PASS
+oa_npair_slot                  93.38 x  12.43    1160.7         0  PASS          MATCH     PASS
+oa_triode_slot                113.62 x   7.53     855.6         0  PASS          MATCH     PASS
+nsink_d2s_pad                  72.58 x  18.98    1377.6         0  PASS          MATCH     PASS
+ncasc_d2s_pad                  41.48 x  15.83     656.6         0  PASS          MATCH     PASS

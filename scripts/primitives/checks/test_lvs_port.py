@@ -35,7 +35,8 @@ def mutate_layout(src, dst, kind):
         c.shapes(ly.find_layer(36, 0)).insert(kdb.Box(x, a.bottom, x + 500, b.top))
     elif kind == "cut the gate poly of one finger":
         li = ly.find_layer(30, 0)
-        fing = sorted([s for s in c.shapes(li).each() if s.bbox().height() > 2000],
+        compr = kdb.Region(c.begin_shapes_rec(ly.find_layer(22, 0)))
+        fing = sorted([s for s in c.shapes(li).each() if not (kdb.Region(s.bbox()) & compr).is_empty()],
                       key=lambda s: (s.bbox().bottom, s.bbox().left))
         fing = [s for s in fing if s.bbox().bottom == fing[0].bbox().bottom]   # row 0 ("up")
         pick = fing[len(fing) // 2]
@@ -51,7 +52,8 @@ def mutate_layout(src, dst, kind):
 
 def mutate_ref(src, dst):
     txt = open(src).read()
-    txt = re.sub(r"W=6u", "W=4.5u", txt, count=1)        # one device 25 % too small
+    m = re.search(r"W=([0-9.]+)u", txt)                   # the first device 25 % too narrow
+    txt = txt[:m.start()] + f"W={float(m.group(1)) * 0.75:g}u" + txt[m.end():]
     open(dst, "w").write(txt)
 
 
@@ -70,7 +72,7 @@ def main(gds, ref, rep=None):
     rdst = os.path.join(tmp, "r.spice")
     mutate_ref(ref, rdst)
     ok3, *_ = lvs_port.run(gds, rdst)
-    lines.append(f"reference mutation 'one W 6u -> 4.5u': {'MATCH' if ok3 else 'MISMATCH'} -> {'PASS' if not ok3 else 'FAIL'}")
+    lines.append(f"reference mutation 'first device W x 0.75': {'MATCH' if ok3 else 'MISMATCH'} -> {'PASS' if not ok3 else 'FAIL'}")
     allok &= not ok3
     lines.append("ALL PASS" if allok else "SOME FAIL")
     txt = "\n".join(lines) + "\n"

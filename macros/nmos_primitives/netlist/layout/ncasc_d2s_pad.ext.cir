@@ -1,0 +1,24 @@
+
+* cell ncasc_d2s_pad
+* pin b
+* pin l1
+* pin vbnc
+* pin vss
+* pin x
+* pin y
+.SUBCKT ncasc_d2s_pad 1 3 5 6 4 2
+* net 1 b
+* net 2 y
+* net 3 l1
+* net 4 x
+* net 5 vbnc
+* net 6 vss
+* device instance $1 r0 *1 30.46,9.41 nfet_06v0
+M$1 4 5 3 6 nfet_06v0 L=3U W=30U AS=10.35P AD=10.35P PS=40.26U PD=40.26U
+* device instance $3 r0 *1 37.66,9.41 nfet_06v0
+M$3 3 5 3 6 nfet_06v0 L=3U W=7.5U AS=2.25P AD=3.6P PS=8.1U PD=15.96U
+* device instance $4 r0 *1 15.34,9.41 nfet_06v0
+M$4 1 5 2 6 nfet_06v0 L=3U W=30U AS=10.35P AD=10.35P PS=40.26U PD=40.26U
+* device instance $8 r0 *1 3.82,9.41 nfet_06v0
+M$8 4 5 4 6 nfet_06v0 L=3U W=7.5U AS=3.6P AD=2.25P PS=15.96U PD=8.1U
+.ENDS ncasc_d2s_pad

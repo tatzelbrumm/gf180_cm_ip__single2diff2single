@@ -96,10 +96,17 @@ def main(out="macros/nmos_primitives", doc="docs/migration/l1-nmos-arrays/PRIMIT
                      f"origin at the lower-left corner.")
         parts.append(f"- Device `{info['model']}`, finger w = {info['w']} um, l = {info['l']} um; ring net `{info['ring_net']}`, "
                      f"ring sides {''.join(k for k, v in info['ring'].items() if v) or 'none'}.")
-        if meta.get("legend"):
+        if meta.get("legend") and "drains" in meta:
             leg = ", ".join(f"{v} = {k} (drain `{meta['drains'][k]}`, {meta['legs'][k]} legs)" for k, v in meta["legend"].items())
             parts.append(f"- Legs: {leg}; `*` = dummy leg. Gate `{meta.get('gate')}`, source `{meta.get('source')}`; "
                          f"end dummies per row: {meta.get('end_dummies')} finger(s), gate `{meta.get('dummy_gate')}`.")
+            for k, v in (meta.get("extra") or {}).items():
+                parts.append(f"- {k}: own strip at the east end of row 0, drain `{v['drain']}`, {v['fingers']} fingers of {v['w']} um.")
+        elif meta.get("legend"):
+            devs = meta.get("devices", {})
+            leg = ", ".join(f"{v} = {k}" + (f" (s `{devs[k]['s']}`, d `{devs[k]['d']}`, g `{devs[k]['g']}`)" if k in devs else "")
+                            for k, v in meta["legend"].items())
+            parts.append(f"- Fingers: {leg}; end dummies {meta.get('end_dummies')} finger(s) per row end, gate `{meta.get('dummy_gate')}`.")
             parts.append("- Pattern, west to east, row 0 (bottom) first: " + " / ".join(f"`{p}`" for p in meta["pattern"]))
         if info.get("straps"):
             parts.append(f"- Metal1 straps in the east gap join the buses of: {', '.join('`'+s+'`' for s in info['straps'])}.")

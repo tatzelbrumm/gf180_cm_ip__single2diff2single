@@ -37,14 +37,28 @@ def first_box(ly, c, l, d, pred=lambda b: True):
     raise RuntimeError("no shape")
 
 
+def finger(ly, c, k=0):
+    """k-th gate finger (poly shape that overlaps COMP), sorted by y then x."""
+    comp = kdb.Region(c.begin_shapes_rec(L(ly, 22, 0)))
+    fs = []
+    for sh in c.shapes(L(ly, 30, 0)).each():
+        if not (kdb.Region(sh.bbox()) & comp).is_empty():
+            fs.append(sh)
+    fs.sort(key=lambda sh: (sh.bbox().bottom, sh.bbox().left))
+    return fs[k], fs[k].bbox()
+
+
 def m_contact_near_poly(ly, c):
     # a COMP contact 0.10 um from a finger (CO.7 0.15)
-    _, pb = first_box(ly, c, 30, 0, lambda b: b.height() > 2000)
-    c.shapes(L(ly, 33, 0)).insert(kdb.Box(pb.right + 100, pb.bottom + 400, pb.right + 320, pb.bottom + 620))
+    _, pb = finger(ly, c, 1)
+    comp = kdb.Region(c.begin_shapes_rec(L(ly, 22, 0)))
+    cb = [p.bbox() for p in comp.each() if p.bbox().overlaps(pb)][0]
+    y = (cb.bottom + cb.top) // 2 - 110
+    c.shapes(L(ly, 33, 0)).insert(kdb.Box(pb.right + 100, y, pb.right + 320, y + 220))
 
 
 def m_short_endcap(ly, c):
-    sh, pb = first_box(ly, c, 30, 0, lambda b: b.height() > 2000)
+    sh, pb = finger(ly, c, 0)
     c.shapes(L(ly, 30, 0)).erase(sh)
     c.shapes(L(ly, 30, 0)).insert(kdb.Box(pb.left, pb.bottom + 120, pb.right, pb.top))   # end cap 0.10
 
@@ -86,15 +100,13 @@ def m_dualgate_partial(ly, c):
 
 
 def m_short_l(ly, c):
-    sh, pb = first_box(ly, c, 30, 0, lambda b: b.height() > 2000)
-    c.shapes(L(ly, 30, 0)).insert(kdb.Box(pb.left, pb.bottom, pb.left + 600, pb.top))  # adds nothing: same poly
-    # a separate short gate on the row's COMP: 0.6 um long, between two contacts' worth of COMP
-    _, cb = first_box(ly, c, 22, 0, lambda b: b.width() > 5000 and 1000 <= b.height() < 20000)
-    x = cb.right + 3000
-    c.shapes(L(ly, 22, 0)).insert(kdb.Box(x, cb.bottom, x + 2000, cb.top))
-    c.shapes(L(ly, 32, 0)).insert(kdb.Box(x - 300, cb.bottom - 300, x + 2300, cb.top + 300))
-    c.shapes(L(ly, 30, 0)).insert(kdb.Box(x + 700, cb.bottom - 220, x + 1300, cb.top + 220))
-    c.shapes(L(ly, 55, 0)).insert(kdb.Box(x - 700, cb.bottom - 700, x + 2700, cb.top + 700))   # in Dualgate
+    # a separate nfet_06v0 with L = 0.6 um (< 0.7), east of the cell, in its own Dualgate
+    bb = c.bbox()
+    x, y = bb.right + 5000, bb.bottom
+    c.shapes(L(ly, 22, 0)).insert(kdb.Box(x, y, x + 2000, y + 2000))
+    c.shapes(L(ly, 32, 0)).insert(kdb.Box(x - 300, y - 300, x + 2300, y + 2300))
+    c.shapes(L(ly, 30, 0)).insert(kdb.Box(x + 700, y - 220, x + 1300, y + 2220))
+    c.shapes(L(ly, 55, 0)).insert(kdb.Box(x - 700, y - 700, x + 2700, y + 2700))
 
 
 CASES = [

@@ -5,20 +5,20 @@
 * pin vbp
 * pin vbpc
 * pin vss
-.SUBCKT nmirror_tree_slot 4 2 3 1 5
+.SUBCKT nmirror_tree_slot 4 3 2 1 5
 * net 1 vbpc
-* net 2 vabp
-* net 3 vbp
+* net 2 vbp
+* net 3 vabp
 * net 4 ni
 * net 5 vss
 * device instance $1 r0 *1 5.32,6.41 nfet_06v0
 M$1 5 4 5 5 nfet_06v0 L=6U W=3U AS=1.17P AD=1.17P PS=6.06U PD=6.06U
 * device instance $2 r0 *1 11.92,6.41 nfet_06v0
-M$2 4 4 5 5 nfet_06v0 L=6U W=6U AS=1.8P AD=1.8P PS=8.4U PD=8.4U
+M$2 3 4 5 5 nfet_06v0 L=6U W=12U AS=3.6P AD=3.6P PS=16.8U PD=16.8U
 * device instance $4 r0 *1 25.12,6.41 nfet_06v0
-M$4 3 4 5 5 nfet_06v0 L=6U W=6U AS=1.8P AD=1.8P PS=8.4U PD=8.4U
+M$4 4 4 5 5 nfet_06v0 L=6U W=6U AS=1.8P AD=1.8P PS=8.4U PD=8.4U
 * device instance $6 r0 *1 38.32,6.41 nfet_06v0
 M$6 2 4 5 5 nfet_06v0 L=6U W=6U AS=1.8P AD=1.8P PS=8.4U PD=8.4U
-* device instance $8 r0 *1 51.52,6.41 nfet_06v0
-M$8 1 4 5 5 nfet_06v0 L=6U W=3U AS=0.9P AD=0.9P PS=4.2U PD=4.2U
+* device instance $19 r0 *1 124.84,6.26 nfet_06v0
+M$19 1 4 5 5 nfet_06v0 L=6U W=2.4U AS=0.936P AD=0.936P PS=5.16U PD=5.16U
 .ENDS nmirror_tree_slot

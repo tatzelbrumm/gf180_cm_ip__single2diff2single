@@ -1,0 +1,16 @@
+
+* cell oa_triode_slot
+* pin vbr
+* pin vres
+* pin vss
+.SUBCKT oa_triode_slot 2 1 3
+* net 1 vres
+* net 2 vbr
+* net 3 vss
+* device instance $1 r0 *1 11.07,4.36 nfet_06v0
+M$1 2 2 2 3 nfet_06v0 L=17.5U W=2U AS=0.78P AD=0.78P PS=4.56U PD=4.56U
+* device instance $2 r0 *1 29.17,4.36 nfet_06v0
+M$2 3 2 2 3 nfet_06v0 L=17.5U W=2U AS=0.6P AD=0.6P PS=3.2U PD=3.2U
+* device instance $3 r0 *1 47.27,4.36 nfet_06v0
+M$3 1 2 3 3 nfet_06v0 L=17.5U W=2U AS=0.6P AD=0.6P PS=3.2U PD=3.2U
+.ENDS oa_triode_slot

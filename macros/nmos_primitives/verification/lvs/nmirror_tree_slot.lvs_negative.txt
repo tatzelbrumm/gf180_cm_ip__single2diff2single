@@ -2,5 +2,5 @@ clean layout vs reference: MATCH -> PASS
 layout mutation 'drop one Via1 of a drain strip': MISMATCH -> PASS
 layout mutation 'short two Metal2 buses': MISMATCH -> PASS
 layout mutation 'cut the gate poly of one finger': MISMATCH -> PASS
-reference mutation 'one W 6u -> 4.5u': MISMATCH -> PASS
+reference mutation 'first device W x 0.75': MISMATCH -> PASS
 ALL PASS
