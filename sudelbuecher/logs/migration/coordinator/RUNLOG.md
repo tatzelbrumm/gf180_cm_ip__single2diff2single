@@ -133,3 +133,8 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   committed rails cell (ab7a203 only added the generator): removed it myself in b4f39d2 (generic branch now 7 files,
   404 lines). The -v2 / -asym-v1 branches stay as history; the branches to use are wide-custom-pads (for Tim) and
   wide-custom-pads-cm (owner's setup).
+- 23:05: pushed the instancing fix on the -v2 history branches (ea01908, fecb464). h-harness wide-pad test build
+  (claude/h-harness e0c1cac): all steps pass, 63 slot 16 labels unchanged, fork checks ok, pad-frame LVS of both
+  wide pads matches at cell level (straps work; dss finger-merge property errors as diagnosed before). Pushed its
+  request (1) to the owner's fork as a separate branch slot16-wide-gutted-pads (custom_pads/gf180_cm_io = harness
+  views of migration). Request (2), the hand-off repository, left for the owner. h-harness told to wait.
