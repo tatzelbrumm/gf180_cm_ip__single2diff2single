@@ -181,7 +181,9 @@ coordinates (bond pad centred, at its chip position; stubs, replica legs, resist
 core-side pins); abutment box (-10n, 0, 75+10n, 350), cell `<pad>_w<n>_<n>`: the construction and names of
 `custom_pads/tools/make_wide_pad.py` in the harness patch (`docs/migration/padframe-fillers/fork_patches/0001`). The
 rails continue by abutment into the remaining fillers. **n = 4 for both slot 16 pads: 155 x 350 um**
-(`layout/<pad>_w4_4.gds.gz`); n stays a parameter.
+(`layout/<pad>_w4_4.gds.gz`); n stays a parameter (`--wide lo,hi` for different counts per side). The one-sided build
+of commit `d1c6569` (stripes at x > 75 only, cell `<pad>_w`) stays available as `--wide-onesided n10[,n5]` (owner's
+request); it reproduces that commit's layouts exactly [V, flat XOR], but the pads in use are the symmetric ones.
 
 Free rectangles of the 155 um pads, pad-local coordinates (`docs/wide/free_zone_<pad>_w4_4.{md,png}`; rules of section 1
 plus 2 um for devices and 0.5 um for metal from the cell's side edges, the neighbouring fillers not being in the layout):

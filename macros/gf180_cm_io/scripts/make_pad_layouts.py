@@ -18,10 +18,13 @@
      x -10(k+1) and 75+10k, k = 0..n-1. The pad itself is unchanged in its own coordinates (bond pad, stubs, replica
      legs, resistor-and-diode block, rail straps, core-side pins); PR boundary (-10n, 0, 75+10n, 350); the top cell
      is renamed <top>_w<n>_<n>, as custom_pads/tools/make_wide_pad.py of the harness patch (branch
-     claude/padframe-fillers, fork_patches/0001) names and builds it.
+     claude/padframe-fillers, fork_patches/0001) names and builds it. --wide lo,hi takes different counts per side
+     (cell <top>_w<lo>_<hi>). --wide-onesided n10[,n5] is the one-sided build of commit d1c6569 (n10 fill10 + n5 fill5
+     stripes at x 75.. only, cell <top>_w), kept available on the owner's request; the pads in use are the symmetric
+     ones (--wide 4).
 
 usage: python3 -I make_pad_layouts.py <gutted.gds.gz> <top> <out.gds[.gz]> [<n_replica> <p_replica> [open]] [--no-straps]
-                                      [--wide <n>]
+                                      [--wide <n> | --wide <lo>,<hi> | --wide-onesided <n10>[,<n5>]]
   e.g. ... gf180_cm_io__asig_out.gds.gz gf180_cm_io__asig_out out.gds.gz 1 2
 """
 import os
@@ -101,27 +104,51 @@ def rails_only_cell(ly, src, name, new_name):
     return c
 
 
-def widen(ly, top, n):
+def widen(ly, top, lo, hi=None):
+    hi = lo if hi is None else hi
     src = kdb.Layout(); src.read(PDK_IO_GDS)
     c10 = rails_only_cell(ly, src, "gf180mcu_ocd_io__fill10", "gf180_cm_io__fill10_rails")
     u = 1.0 / ly.dbu
-    xs = [-10.0 * (k + 1) for k in range(n)] + [75.0 + 10.0 * k for k in range(n)]
+    xs = [-10.0 * (k + 1) for k in range(lo)] + [75.0 + 10.0 * k for k in range(hi)]
     for x in xs:
         top.insert(kdb.CellInstArray(c10.cell_index(), kdb.Trans(int(round(x * u)), 0)))
     top.shapes(ly.layer(0, 0)).clear()                                  # the 75 um boundary of the pad ...
-    top.shapes(ly.layer(0, 0)).insert(kdb.DBox(-10.0 * n, 0, 75.0 + 10.0 * n, 350.0))   # ... becomes the wide one
-    top.name = f"{top.name}_w{n}_{n}"
-    print(f"widened: {n} fill10_rails stripes on each side (x {-10 * n}-0 and 75-{75 + 10 * n}), cell {top.name}, "
-          f"abutment {-10 * n} 0 {75 + 10 * n} 350")
+    top.shapes(ly.layer(0, 0)).insert(kdb.DBox(-10.0 * lo, 0, 75.0 + 10.0 * hi, 350.0))   # ... becomes the wide one
+    top.name = f"{top.name}_w{lo}_{hi}"
+    print(f"widened: {lo} + {hi} fill10_rails stripes (x {-10 * lo}-0 and 75-{75 + 10 * hi}), cell {top.name}, "
+          f"abutment {-10 * lo} 0 {75 + 10 * hi} 350")
+
+
+def widen_onesided(ly, top, n10, n5):
+    """One-sided widening of commit d1c6569 (kept on the owner's request): n10 x fill10 + n5 x fill5 rails-only stripes
+    at x 75.. only, cell <top>_w. Superseded as the default by the symmetric --wide."""
+    src = kdb.Layout(); src.read(PDK_IO_GDS)
+    c10 = rails_only_cell(ly, src, "gf180mcu_ocd_io__fill10", "gf180_cm_io__fill10_rails") if n10 else None
+    c5 = rails_only_cell(ly, src, "gf180mcu_ocd_io__fill5", "gf180_cm_io__fill5_rails") if n5 else None
+    u = 1.0 / ly.dbu
+    x = 75.0
+    for _ in range(n10):
+        top.insert(kdb.CellInstArray(c10.cell_index(), kdb.Trans(int(round(x * u)), 0))); x += 10.0
+    for _ in range(n5):
+        top.insert(kdb.CellInstArray(c5.cell_index(), kdb.Trans(int(round(x * u)), 0))); x += 5.0
+    top.shapes(ly.layer(0, 0)).clear()                                  # the 75 um boundary of the pad ...
+    top.shapes(ly.layer(0, 0)).insert(kdb.DBox(0, 0, x, 350.0))      # ... replaced by that of the wide cell
+    top.name = top.name + "_w"
+    print(f"widened: {n10} x fill10_rails + {n5} x fill5_rails at x 75-{x:g}, cell {top.name}, width {x:g} um")
 
 
 def main():
     straps = "--no-straps" not in sys.argv
     sys.argv = [a for a in sys.argv if a != "--no-straps"]
-    wide = None
+    wide = onesided = None
     if "--wide" in sys.argv:
         k = sys.argv.index("--wide")
-        wide = int(sys.argv[k + 1])
+        wide = [int(v) for v in sys.argv[k + 1].split(",")]
+        del sys.argv[k:k + 2]
+    if "--wide-onesided" in sys.argv:
+        k = sys.argv.index("--wide-onesided")
+        w = [int(v) for v in sys.argv[k + 1].split(",")]
+        onesided = (w[0], w[1] if len(w) > 1 else 0)
         del sys.argv[k:k + 2]
     src, top_name, out = sys.argv[1:4]
     nrep = [int(v) for v in sys.argv[4].split(",") if v] if len(sys.argv) > 4 else []
@@ -165,7 +192,9 @@ def main():
     if straps:
         add_rail_straps(ly, top)
     if wide:
-        widen(ly, top, wide)
+        widen(ly, top, *wide)
+    elif onesided:
+        widen_onesided(ly, top, *onesided)
     for c in [c for c in ly.top_cells() if c.cell_index() != top.cell_index()]:
         print("pruned unreferenced cell tree", c.name)
         c.prune_cell()
