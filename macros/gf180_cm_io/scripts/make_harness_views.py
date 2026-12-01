@@ -39,6 +39,12 @@ CELLS = {
     "gf180_cm_io__asig_out": [("vinp", "input"), ("vinn", "input"), ("vref", "input"), ("iref", "inout"),
                               ("en_3v3", "input"), ("en_3v3_b", "input")],
 }
+# wide pads (docs/launch/COMMON_RULES.md "Wide pads"): <cell>_w from layout/<cell>_w.gds.gz, same pins, the devices of
+# <cell>; width from the PR boundary. The 75 um cells stay in the library as the fallback.
+for _c in list(CELLS):
+    if os.path.exists(os.path.join(MACRO, "layout", _c + "_w.gds.gz")):
+        CELLS[_c + "_w"] = CELLS[_c]
+WIDTH = {}
 X0, PITCH, W, Y1, Y2 = 20.0, 5.0, 0.38, 348.4, 350.0
 INTERNAL = re.compile(r"^(ng\d|pg\d|nrep|prep|ana)$")
 MAGDIR = {"input": "input", "output": "output", "inout": "bidirectional"}
@@ -47,6 +53,7 @@ MAGDIR = {"input": "input", "output": "output", "inout": "bidirectional"}
 def write_gds(cell, pins, out):
     ly = kdb.Layout(); ly.read(os.path.join(MACRO, "layout", cell + ".gds.gz"))
     top = ly.cell(cell)
+    WIDTH[cell] = kdb.Region(top.begin_shapes_rec(ly.layer(0, 0))).merged().bbox().width() * ly.dbu
     dbu = ly.dbu
     for li in ly.layer_indexes():
         for sh in list(top.shapes(li).each()):
@@ -100,7 +107,9 @@ def write_mag_lef(out, rtdir):
     os.makedirs(os.path.join(out, "lef"), exist_ok=True)
     pdk = pdk_mag_cells()
     tcl = ["drc off", "crashbackups stop", "locking disable", "gds readonly true", "gds rescale false"]
-    for cell, pins in CELLS.items():
+    # wide pads first: cells shared with the 75 um pads (base cells, replica block) then keep the GDS_FILE of the 75 um
+    # pad's GDS (Magic keeps the last read), so the fallback views do not depend on the wide files
+    for cell, pins in sorted(CELLS.items(), key=lambda kv: not kv[0].endswith("_w")):
         tcl += [f"gds read ../gds/{cell}.gds", f"load {cell}", "select top cell",
                 "property LEFclass {PAD INOUT}", "property LEFsite GF_IO_Site", "property LEFsymmetry {X Y R90}",
                 "property FIXED_BBOX {0 0 1 1}"]       # value replaced in the saved .mag (Magic rescales its grid)
@@ -127,7 +136,8 @@ def write_mag_lef(out, rtdir):
         # it (or with a .gds.gz, which Magic does not copy from) Magic writes them from the .mag geometry and loses
         # ESD_MK (24/5) and some Metal2 pin geometry (found by XOR, 2026-12-01)
         s = re.sub(r"^string GDS_FILE .*/gds/(\S+)$", r"string GDS_FILE ../gds/\1", s, flags=re.M)
-        s = re.sub(r"^string FIXED_BBOX .*$", "string FIXED_BBOX 0 0 15000 70000", s, flags=re.M)  # 75 x 350 um
+        w200 = int(round(WIDTH.get(f[:-4], 75.0) * 200))                    # Magic units of 5 nm
+        s = re.sub(r"^string FIXED_BBOX .*$", f"string FIXED_BBOX 0 0 {w200} 70000", s, flags=re.M)  # W x 350 um
         # core-side pins: rectangle labels over the whole Metal2 stub instead of the point labels the GDS read gives.
         # The harness's label_left_signal (scripts/gen_padframe_template.tcl) paints its Metal3 strap from the label's
         # box; a point label gives a box of zero height, nothing is painted, Magic moves the label "to space" and the
@@ -155,7 +165,8 @@ def write_spice_verilog(out):
     vl = [f"// {LIB}: gutted custom pads; port directions as seen from the pad.",
           "// scripts/parse_config.py reads this file for the core-side pins of each pad type.", ""]
     for cell, pins in CELLS.items():
-        txt = re.sub(r"\n\+", " ", open(os.path.join(MACRO, "netlist/schematic", cell + ".spice")).read())
+        base = cell[:-2] if cell.endswith("_w") else cell
+        txt = re.sub(r"\n\+", " ", open(os.path.join(MACRO, "netlist/schematic", base + ".spice")).read())
         devs = [l for l in txt.splitlines() if l[:1] in ("X", "D")]
         devs = [re.sub(r"(?<=\s)PAD(?=\s)", "pad", " " + l + " ").strip() for l in devs]
         names = [p for p, _ in pins]

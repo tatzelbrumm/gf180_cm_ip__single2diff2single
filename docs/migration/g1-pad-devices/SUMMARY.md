@@ -51,6 +51,14 @@ layouts; Magic/netgen LVS match with and without `extract unique notopports` (pl
 the old layout gives DVDD x4, DVSS x3, VDD x2); KLayout DRC `PL.8` + `DCF.1a` only; contact check identical. My LVS
 script's `notopports` is therefore no longer needed for these pads (kept as the default, `NOTOPPORTS=0` for plain).
 
+## Added: wide pads (COMMON_RULES "Wide pads")
+
+`make_pad_layouts.py --wide <n10>[,<n5>]`: the pads grow at pad-local x > 75 by rails-only PDK filler copies; first pair
+`--wide 5` (+50 um, 125 x 350 um), `macros/gf180_cm_io/layout/<pad>_w.gds.gz`, harness views included. New device
+rectangle 45.75 x 282 um (12902 um2) in the extension, pad part unchanged. [V]: rails XOR 0 against the PDK fillers;
+one net per supply; LVS match (both extraction modes); DRC only coverage rules (`PL.8`, `DCF.1a`, `DCF.1b`, `M1.4`,
+`M2.4`); contact check identical narrow/wide; harness round trip identical. `docs/ROOM_AND_LAYERS.md` section 8.
+
 ## Acceptance checks of the task file
 
 | Check | Command | Output file (branch `claude/g1-pad-devices`) | Result |

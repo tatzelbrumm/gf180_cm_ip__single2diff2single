@@ -171,3 +171,34 @@ right edge is now taken from x 71.8 (default layouts: the Metal2 lane x 52.5-74.
 every supply one net (`rail_groups.py`: RAILS_JOINED, all four layouts); Magic/netgen LVS match with and without
 `extract unique notopports`, one port per supply; KLayout DRC `PL.8` + `DCF.1a` only; `gut_pad.py` contact check
 identical before and after (default layouts) and for the moved variant.
+
+## 8. Wide pads (`gf180_cm_io__asig_in_w`, `gf180_cm_io__asig_out_w`; 2026-12-01, docs/launch/COMMON_RULES.md "Wide pads")
+
+`scripts/make_pad_layouts.py ... --wide <n10>[,<n5>]` grows the pad at pad-local x > 75 by n10 x 10 um + n5 x 5 um of
+rails-only copies of the PDK fillers (`gf180_cm_io__fill10_rails` / `__fill5_rails`: Metal3, Via3, Metal4, Via4,
+Metal5 of `gf180mcu_ocd_io__fill10` / `__fill5`, XOR 0 against the PDK on those layers). On the frame's left side
+pad-local x grows towards lower chip y, so `s16_an[1]` (output pad) grows into the run towards `vss3v3_5` and
+`s16_an[0]` (input pad) into the run between the two slot 16 pads (`docs/migration/padframe-fillers/REPORT.md`). The
+bond pad, stubs, replica legs, resistor-and-diode block, rail straps and core-side pins stay where they are; the PR
+boundary becomes 0 0 75+W 350. **First pair: `--wide 5`, +50 um, 125 x 350 um** (`layout/<pad>_w.gds.gz`); the count
+is a parameter.
+
+Free rectangles of the 125 um pads (`docs/wide/free_zone_<pad>_w.{md,png}`; same rules as section 1, plus 2 um for
+devices and 0.5 um for metal from the cell's side edges, because the neighbouring filler is not in the layout):
+
+| Zone | x0 | y0 | x1 | y1 | Size | Note |
+| --- | --- | --- | --- | --- | --- | --- |
+| E (extension, devices) | 77.25 | 66.0 | 123.0 | 348.0 | 45.75 x 282 = 12902 um2 | one rectangle; left edge 2 um from the pad's VSS tap ring (x 74.5-75) |
+| E (Metal1, Metal2) | 75.5 | 66.0 | 124.5 | 350.0 | 49 x 284 | nothing on Metal1/Metal2 in the extension yet |
+| D0-D3 (pad part) | | | | | as section 1 | unchanged (D0 70 x 54.75 etc.) |
+
+Rails in the extension: the ring's Metal3-5 bands continue at the same y (section 3); Via2 taps are possible anywhere
+in the extension, since its Metal2 is free. The rail straps of section 7 stay at x 0.75-1.95 and 72.1-74.1.
+
+Checks [V] (`verification/wide/`, `verification/lvs/harness_<pad>_w.magic.lvs/`, `verification/drc/harness_<pad>_w.klayout.lyrdb`):
+one net per supply (`rail_groups.py`); Magic/netgen LVS against the pads' subcircuits: match with and without `extract
+unique notopports` (plain extraction: one port per supply); KLayout DRC, PDK deck: only coverage rules, now `PL.8`,
+`DCF.1a` (2), `DCF.1b`, `M1.4`, `M2.4` (die density; the empty 50 um add Metal1/Metal2/COMP-free area); `gut_pad.py`
+contact check: identical contacts per net, 75 um against 125 um pad. Harness views include the `_w` cells (LEF
+`SIZE 125 BY 350`); Magic round trip identical; the fork's `pad_edge_check.py` and `pad_abutment_check_custom.tcl` reject
+them only for the width (both hard-code 75 um; the harness change of the filler report).
