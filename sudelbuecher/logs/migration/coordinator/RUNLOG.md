@@ -148,3 +148,6 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   the two pad layouts). Check-in moved to 03:15 UTC, then every 2 hours. To resume after 03:00 UTC, in this order:
   l2-slot (slot layout), g2-output-pad (deck, tracking rerun with the real OA reference), g2-input-pad (deck),
   l1-logic-macros (fail-safe shifter ls_up_fs), g2-slot (only if needed).
+- 23:15: owner: 61 % of the 5-hour window used. Estimate: about 0.12 %/min per active session; two sessions would
+  exhaust the window around 01:00 UTC, one lasts to the 03:00 reset. Interrupted l2-input-pad (its layout 6cd311b is
+  accepted; sink swap, extraction and deck resume after 03:00). Only l2-output-pad runs (critical: no layout yet).
