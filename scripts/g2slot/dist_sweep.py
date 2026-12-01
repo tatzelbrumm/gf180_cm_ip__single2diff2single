@@ -12,11 +12,11 @@ Ven en 0 PWL(0 0 5u {vdd})
 Venb en_b 0 0
 Vz z 0 0
 XC vdd 0 vpg vpc en en_b oa_core_pd
-XD vdd 0 vpg vpc vdd vdd o0 o1 o2 o3 z z z z bias_dist_pd
-""" + "".join(f"Vam{j} o{j} n{j} 0\nXL{j} n{j} n{j} 0 0 nfet_06v0 W=10u L=4u nf=1\n" for j in range(4)) + extra + f"""
+XD vdd 0 vpg vpc vdd vdd o0 o1 o2 z z z bias_dist_pd
+""" + "".join(f"Vam{j} o{j} n{j} 0\nXL{j} n{j} n{j} 0 0 nfet_06v0 W=10u L=4u nf=1\n" for j in range(3)) + extra + f"""
 .control
 tran 0.2u {tstop}
-""" + "".join(f"meas tran i{j} avg i(vam{j}) from={tstop*0.8} to={tstop}\necho MEAS i{j} $&i{j}\n" for j in range(4)) + f"""meas tran idd avg i(vdd) from={tstop*0.8} to={tstop}
+""" + "".join(f"meas tran i{j} avg i(vam{j}) from={tstop*0.8} to={tstop}\necho MEAS i{j} $&i{j}\n" for j in range(3)) + f"""meas tran idd avg i(vdd) from={tstop*0.8} to={tstop}
 echo MEAS idd $&idd
 .endc
 .end
@@ -26,9 +26,9 @@ if __name__ == "__main__":
     rows = []
     for c, t, v in joint_corners():
         vals, _ = run_deck(deck(c, t, v))
-        r = dict(corner=c, temp=t, vdd=v, **{k: vals.get(k) for k in ["i0", "i1", "i2", "i3"]}, idd=-vals["idd"])
+        r = dict(corner=c, temp=t, vdd=v, **{k: vals.get(k) for k in ["i0", "i1", "i2"]}, idd=-vals["idd"])
         rows.append(r)
-        print(f"{c:8s} {t:5d} {v:4.1f} i0={r['i0']*1e6:6.3f} i1={r['i1']*1e6:6.3f} i2={r['i2']*1e6:6.3f} i3={r['i3']*1e6:6.3f} idd={r['idd']*1e6:6.2f}uA", flush=True)
+        print(f"{c:8s} {t:5d} {v:4.1f} i0={r['i0']*1e6:6.3f} i1={r['i1']*1e6:6.3f} i2={r['i2']*1e6:6.3f} idd={r['idd']*1e6:6.2f}uA", flush=True)
     io = [r["i1"] for r in rows]
     print("I1 min %.3f max %.3f uA" % (min(io)*1e6, max(io)*1e6))
     # supply dependence per (corner, temp): (I(5.5) - I(3.0)) / I(3.3)
