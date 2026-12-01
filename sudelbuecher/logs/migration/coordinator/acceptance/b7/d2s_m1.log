@@ -1,0 +1,4 @@
+3.0 gain 0.5000 off 0.03mV inl 0.29mV iq 198 idd 293 T0 81.4 fc 1.44 PM 76.2 bw 2.00
+3.3 gain 0.5000 off 0.03mV inl 0.18mV iq 205 idd 301 T0 81.6 fc 1.45 PM 76.4 bw 2.00
+5.0 gain 0.5000 off 0.04mV inl 0.13mV iq 231 idd 332 T0 82.1 fc 1.48 PM 77.0 bw 2.00
+5.5 gain 0.5000 off 0.04mV inl 0.11mV iq 236 idd 339 T0 82.0 fc 1.49 PM 77.1 bw 2.00
