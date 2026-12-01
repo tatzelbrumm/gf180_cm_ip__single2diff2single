@@ -42,7 +42,9 @@ its neighbouring fillers, a custom analog pad could be wide enough to hold a cla
    else would have to change.
    **Owner (2026-12-01 22:10): take no more fillers than needed.** If one or three fillers on each side of the pad
    give enough room, absorb only those, not all of them. Give the widths for 1, 2, 3 ... fillers per side and pick
-   the smallest number that holds the circuit.
+   the smallest number that holds the circuit. **In the scripts the number of absorbed fillers is a selectable
+   parameter per custom pad and per side** (owner, 22:12), for example a field in the custom pad's configuration
+   line or in `pads.txt`, with the pad cell's width checked against it; not a value hard-coded for slot 16.
 5. **What it buys slot 16.** With the widths found in item 1: the free area of a widened gutted pad, against the
    12805 / 13910 um2 above. Does a class-AB buffer amplifier fit then?
 
