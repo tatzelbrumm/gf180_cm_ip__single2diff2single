@@ -1,0 +1,5 @@
+layout gf180_cm_io__asig_in.gds.gz (gf180_cm_io__asig_in): 28 devices; reference gf180_cm_io__asig_in.spice: 28 devices
+  named nets in layout: ['DVDD', 'DVSS,VSS', 'IP_IN,ana', 'PAD', 'ng0', 'ng1', 'ng2', 'ng3', 'ng4', 'ng5', 'ng6', 'ng7', 'pg0', 'pg1', 'pg2', 'pg3', 'pg4', 'pg5', 'pg6', 'pg7']
+  nets joined in layout (mapped by ALIAS): ['DVSS,VSS', 'IP_IN,ana']
+  ports with no device (checked as labels in the GDS): ['VDD', 'VSS']: labels present
+  RESULT: MATCH (device by device, by net name, W/L/area)

@@ -1,0 +1,57 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1792612534
+<< metal1 >>
+rect 833 -430 845 -378
+rect 1005 -430 1017 -378
+rect 903 -981 949 -431
+rect 1553 -961 1599 -424
+rect 1481 -1013 1493 -961
+rect 1653 -1013 1665 -961
+<< via1 >>
+rect 845 -430 1005 -378
+rect 1493 -1013 1653 -961
+<< metal2 >>
+rect 616 -319 1934 -206
+rect 616 -378 1934 -376
+rect 616 -430 845 -378
+rect 1005 -430 1934 -378
+rect 616 -432 1934 -430
+rect 616 -601 1934 -488
+rect 616 -903 1934 -790
+rect 616 -961 1934 -959
+rect 616 -1013 1493 -961
+rect 1653 -1013 1934 -961
+rect 616 -1015 1934 -1013
+rect 616 -1186 1934 -1073
+use nfet_05v0_CMFWB7  nfet_05v0_CMFWB7_0 paramcells
+timestamp 1792612534
+transform 1 0 1577 0 1 -696
+box -324 -456 324 456
+use pfet_05v0_EHWMPZ  pfet_05v0_EHWMPZ_0 paramcells
+timestamp 1792612534
+transform 1 0 931 0 1 -695
+box -314 -456 314 456
+use via_Y6ZG8N  via_Y6ZG8N_0 paramcells
+timestamp 1792612534
+transform 1 0 891 0 1 -282
+box -201 -37 201 40
+use via_Y6ZG8N  via_Y6ZG8N_1
+timestamp 1792612534
+transform 1 0 1603 0 1 -1117
+box -201 -37 201 40
+<< labels >>
+flabel metal2 1743 -903 1934 -800 0 FreeSans 738 0 0 0 out
+port 3 nsew
+flabel metal2 616 -601 816 -505 0 FreeSans 738 0 0 0 in
+port 2 nsew
+flabel metal2 616 -432 816 -386 0 FreeSans 738 0 0 0 ena_b
+port 0 nsew
+flabel metal2 616 -1015 819 -968 0 FreeSans 738 0 0 0 ena
+port 5 nsew
+flabel metal2 616 -1186 819 -1086 0 FreeSans 738 0 0 0 vss
+port 4 nsew
+flabel metal2 616 -319 814 -217 0 FreeSans 738 0 0 0 vdd
+port 1 nsew
+<< end >>

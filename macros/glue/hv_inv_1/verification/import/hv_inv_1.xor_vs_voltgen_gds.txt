@@ -1,0 +1,2 @@
+hv_inv_1: bbox 3.175 x 7.090 um, layers compared 12, layers differing 0
+texts: A 10, B 10, only A 0, only B 0
