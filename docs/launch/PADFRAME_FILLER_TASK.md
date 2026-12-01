@@ -40,6 +40,9 @@ its neighbouring fillers, a custom analog pad could be wide enough to hold a cla
 4. **Slot 15.** Whether the same mechanism lets slot 15's pad structures move from the slot into the pad frame,
    where they belong: what their cells need (width, pins, supplies), which pad positions they would take, and what
    else would have to change.
+   **Owner (2026-12-01 22:10): take no more fillers than needed.** If one or three fillers on each side of the pad
+   give enough room, absorb only those, not all of them. Give the widths for 1, 2, 3 ... fillers per side and pick
+   the smallest number that holds the circuit.
 5. **What it buys slot 16.** With the widths found in item 1: the free area of a widened gutted pad, against the
    12805 / 13910 um2 above. Does a class-AB buffer amplifier fit then?
 
