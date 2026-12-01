@@ -1,0 +1,109 @@
+x1.xp.xpad.xmn0|nfet_06v0_dss|pad x1.xp.ng DVSS DVSS|L=1.15u W=38u nf=1 ad=156.18p as=30.02p pd=46.22u ps=77.58u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=3.78u s_sab=0.28u m=1 par=1|0.00|1.00|0.00|0.04
+x1.xp.xpad.xmn1|nfet_06v0_dss|pad x1.xp.ng DVSS DVSS|L=1.15u W=38u nf=1 ad=156.18p as=23.18p pd=46.22u ps=39.22u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=3.78u s_sab=0.28u m=1 par=1|0.00|1.00|0.00|0.04
+x1.xp.xpad.xmn2|nfet_06v0_dss|pad x1.xp.ng DVSS DVSS|L=1.15u W=38u nf=1 ad=156.18p as=23.18p pd=46.22u ps=39.22u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=3.78u s_sab=0.28u m=1 par=1|0.00|1.00|0.00|0.04
+x1.xp.xpad.xmn3|nfet_06v0_dss|pad x1.xp.ng DVSS DVSS|L=1.15u W=38u nf=1 ad=156.18p as=23.18p pd=46.22u ps=39.22u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=3.78u s_sab=0.28u m=1 par=1|0.00|1.00|0.00|0.04
+x1.xp.xpad.xmn4|nfet_06v0_dss|pad x1.xp.ng DVSS DVSS|L=1.15u W=38u nf=1 ad=156.18p as=23.18p pd=46.22u ps=39.22u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=3.78u s_sab=0.28u m=1 par=1|0.00|1.00|0.00|0.04
+x1.xp.xpad.xmn5|nfet_06v0_dss|pad x1.xp.ng DVSS DVSS|L=1.15u W=38u nf=1 ad=156.18p as=23.18p pd=46.22u ps=39.22u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=3.78u s_sab=0.28u m=1 par=1|0.00|1.00|0.00|0.04
+x1.xp.xpad.xmn6|nfet_06v0_dss|pad x1.xp.ng DVSS DVSS|L=1.15u W=38u nf=1 ad=156.18p as=23.18p pd=46.22u ps=39.22u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=3.78u s_sab=0.28u m=1 par=1|0.00|1.00|0.00|0.04
+x1.xp.xpad.xmn7|nfet_06v0_dss|pad x1.xp.ng DVSS DVSS|L=1.15u W=38u nf=1 ad=156.18p as=30.02p pd=46.22u ps=77.58u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=3.78u s_sab=0.28u m=1 par=1|0.00|1.00|0.00|0.04
+x1.xp.xpad.xmp0|pfet_06v0_dss|pad x1.xp.pg DVDD DVDD|L=0.7u W=40u nf=1 ad=124.4p as=31.6p pd=46.22u ps=81.58u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=2.78u s_sab=0.28u m=1 par=1|0.00|2.30|0.00|0.04
+x1.xp.xpad.xmp1|pfet_06v0_dss|pad x1.xp.pg DVDD DVDD|L=0.7u W=40u nf=1 ad=124.4p as=24.4p pd=46.22u ps=41.22u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=2.78u s_sab=0.28u m=1 par=1|0.00|2.30|0.00|0.04
+x1.xp.xpad.xmp2|pfet_06v0_dss|pad x1.xp.pg DVDD DVDD|L=0.7u W=40u nf=1 ad=124.4p as=24.4p pd=46.22u ps=41.22u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=2.78u s_sab=0.28u m=1 par=1|0.00|2.30|0.00|0.04
+x1.xp.xpad.xmp3|pfet_06v0_dss|pad x1.xp.pg DVDD DVDD|L=0.7u W=40u nf=1 ad=124.4p as=24.4p pd=46.22u ps=41.22u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=2.78u s_sab=0.28u m=1 par=1|0.00|2.30|0.00|0.04
+x1.xp.xpad.xmp4|pfet_06v0_dss|pad x1.xp.pg DVDD DVDD|L=0.7u W=40u nf=1 ad=124.4p as=24.4p pd=46.22u ps=41.22u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=2.78u s_sab=0.28u m=1 par=1|0.00|2.30|0.00|0.04
+x1.xp.xpad.xmp5|pfet_06v0_dss|pad x1.xp.pg DVDD DVDD|L=0.7u W=40u nf=1 ad=124.4p as=24.4p pd=46.22u ps=41.22u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=2.78u s_sab=0.28u m=1 par=1|0.00|2.30|0.00|0.04
+x1.xp.xpad.xmp6|pfet_06v0_dss|pad x1.xp.pg DVDD DVDD|L=0.7u W=40u nf=1 ad=124.4p as=24.4p pd=46.22u ps=41.22u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=2.78u s_sab=0.28u m=1 par=1|0.00|2.30|0.00|0.04
+x1.xp.xpad.xmp7|pfet_06v0_dss|pad x1.xp.pg DVDD DVDD|L=0.7u W=40u nf=1 ad=124.4p as=24.4p pd=46.22u ps=41.22u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=2.78u s_sab=0.28u m=1 par=1|0.00|2.30|0.00|0.04
+x1.xp.xpad.xmp8|pfet_06v0_dss|pad x1.xp.pg DVDD DVDD|L=0.7u W=40u nf=1 ad=124.4p as=24.4p pd=46.22u ps=41.22u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=2.78u s_sab=0.28u m=1 par=1|0.00|2.30|0.00|0.04
+x1.xp.xpad.xmp9|pfet_06v0_dss|pad x1.xp.pg DVDD DVDD|L=0.7u W=40u nf=1 ad=124.4p as=24.4p pd=46.22u ps=41.22u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=2.78u s_sab=0.28u m=1 par=1|0.00|2.30|0.00|0.04
+x1.xp.xpad.xmp10|pfet_06v0_dss|pad x1.xp.pg DVDD DVDD|L=0.7u W=40u nf=1 ad=124.4p as=24.4p pd=46.22u ps=41.22u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=2.78u s_sab=0.28u m=1 par=1|0.00|2.30|0.00|0.04
+x1.xp.xpad.xmp11|pfet_06v0_dss|pad x1.xp.pg DVDD DVDD|L=0.7u W=40u nf=1 ad=124.4p as=31.6p pd=46.22u ps=81.58u nrd=0 nrs=0 sa=0 sb=0 sd=0 d_sab=2.78u s_sab=0.28u m=1 par=1|0.00|2.30|0.00|0.04
+x1.xp.xpad.xr1|ppolyf_u|x1.ana pad DVDD|r_width=2.5e-6 r_length=2.8e-6 m=1
+x1.xp.xpad.xr2|ppolyf_u|x1.ana pad DVDD|r_width=2.5e-6 r_length=2.8e-6 m=1
+x1.xp.xpad.xr3|ppolyf_u|x1.ana pad DVDD|r_width=2.5e-6 r_length=2.8e-6 m=1
+x1.xp.xpad.xr4|ppolyf_u|x1.ana pad DVDD|r_width=2.5e-6 r_length=2.8e-6 m=1
+x1.xp.xpad.dn1|diode_nd2ps_06v0|DVSS x1.ana|area='20u pj='2*20u m=1
+x1.xp.xpad.dp1|diode_pd2nw_06v0|x1.ana DVDD|area='20u pj='2*20u m=1
+x1.xp.xpad.dn2|diode_nd2ps_06v0|DVSS x1.ana|area='20u pj='2*20u m=1
+x1.xp.xpad.dp2|diode_pd2nw_06v0|x1.ana DVDD|area='20u pj='2*20u m=1
+x1.xp.xrn|ppolyf_u_1k_6p0|x1.xp.ng DVSS DVSS|r_width=1u r_length=5u
+x1.xp.xrp|ppolyf_u_1k_6p0|x1.xp.pg DVDD DVSS|r_width=1u r_length=5u
+x1.xt.xtgn|nfet_06v0|iref en_3v3 x1.xt.ni DVSS|W=2u L=1u nf=1|5.00|0.02|2.29|0.76
+x1.xt.xtdn|nfet_06v0|x1.xt.ni en_3v3_b DVSS DVSS|W=1u L=1u nf=1|0.00|1.01|0.00|0.04
+x1.xt.xni|nfet_06v0|x1.xt.ni x1.xt.ni DVSS DVSS|W=6u L=6u nf=1|5.00|1.01|1.01|0.27
+x1.xt.xnbp|nfet_06v0|x1.vbp x1.xt.ni DVSS DVSS|W=6u L=6u nf=1|5.07|2.02|1.01|0.27
+x1.xt.xnbpc|nfet_06v0|x1.vbpc x1.xt.ni DVSS DVSS|W=2.4u L=6u nf=1|2.05|1.59|1.01|0.28
+x1.xt.xpbn|pfet_06v0|x1.vbn x1.vbp DVDD DVDD|W=20u L=6u nf=2|5.11|2.29|1.28|0.30
+x1.xt.xpbnc|pfet_06v0|x1.vbnc x1.vbp DVDD DVDD|W=8u L=6u nf=1|2.03|1.77|1.28|0.30
+x1.xt.xd.xbp|pfet_06v0|x1.vbp x1.vbp DVDD DVDD|W=20u L=6u nf=2|5.07|1.28|1.28|0.30
+x1.xt.xd.xbn|nfet_06v0|x1.vbn x1.vbn DVSS DVSS|W=6u L=6u nf=1|5.11|1.01|1.01|0.28
+x1.xt.xd.xbnc|nfet_06v0|x1.vbnc x1.vbnc DVSS DVSS|W=1u L=15u nf=1|2.03|1.53|1.53|0.68
+x1.xt.xd.xbpc|pfet_06v0|x1.vbpc x1.vbpc DVDD DVDD|W=2u L=6u nf=1|2.05|1.71|1.71|0.61
+x1.xa.xs.xa1.xta|pfet_06v0|x1.xa.xs.xa1.sa x1.vbp DVDD DVDD|W=20u L=6u nf=2|5.07|1.31|1.28|0.30
+x1.xa.xs.xa1.xtb|pfet_06v0|x1.xa.xs.xa1.sb x1.vbp DVDD DVDD|W=20u L=6u nf=2|5.07|1.31|1.28|0.30
+x1.xa.xs.xa1.xr3|ppolyf_u_1k_6p0|x1.xa.xs.xa1.sa x1.xa.xs.xa1.n1 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xa1.xr2|ppolyf_u_1k_6p0|x1.xa.xs.xa1.n1 x1.xa.xs.xa1.n2 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xa1.xr1|ppolyf_u_1k_6p0|x1.xa.xs.xa1.n2 x1.xa.xs.xa1.n3 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xa1.xr0|ppolyf_u_1k_6p0|x1.xa.xs.xa1.n3 x1.xa.xs.xa1.sb DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xa1.xma|pfet_06v0|x1.xa.xs.y x1.ana x1.xa.xs.xa1.sa x1.xa.xs.xa1.sa|W=20u L=1u nf=2|5.07|1.50|0.99|0.13
+x1.xa.xs.xa1.xmb|pfet_06v0|x1.xa.xs.x vref x1.xa.xs.xa1.sb x1.xa.xs.xa1.sb|W=20u L=1u nf=2|5.07|1.50|0.99|0.13
+x1.xa.xs.xa2.xta|pfet_06v0|x1.xa.xs.xa2.sa x1.vbp DVDD DVDD|W=20u L=6u nf=2|5.07|1.31|1.28|0.30
+x1.xa.xs.xa2.xtb|pfet_06v0|x1.xa.xs.xa2.sb x1.vbp DVDD DVDD|W=20u L=6u nf=2|5.07|1.31|1.28|0.30
+x1.xa.xs.xa2.xr3|ppolyf_u_1k_6p0|x1.xa.xs.xa2.sa x1.xa.xs.xa2.n1 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xa2.xr2|ppolyf_u_1k_6p0|x1.xa.xs.xa2.n1 x1.xa.xs.xa2.n2 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xa2.xr1|ppolyf_u_1k_6p0|x1.xa.xs.xa2.n2 x1.xa.xs.xa2.n3 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xa2.xr0|ppolyf_u_1k_6p0|x1.xa.xs.xa2.n3 x1.xa.xs.xa2.sb DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xa2.xma|pfet_06v0|x1.xa.xs.y x1.ana x1.xa.xs.xa2.sa x1.xa.xs.xa2.sa|W=20u L=1u nf=2|5.07|1.50|0.99|0.13
+x1.xa.xs.xa2.xmb|pfet_06v0|x1.xa.xs.x vref x1.xa.xs.xa2.sb x1.xa.xs.xa2.sb|W=20u L=1u nf=2|5.07|1.50|0.99|0.13
+x1.xa.xs.xf1.xta|pfet_06v0|x1.xa.xs.xf1.sa x1.vbp DVDD DVDD|W=20u L=6u nf=2|5.06|1.11|1.28|0.30
+x1.xa.xs.xf1.xtb|pfet_06v0|x1.xa.xs.xf1.sb x1.vbp DVDD DVDD|W=20u L=6u nf=2|5.06|1.11|1.28|0.30
+x1.xa.xs.xf1.xr3|ppolyf_u_1k_6p0|x1.xa.xs.xf1.sa x1.xa.xs.xf1.n1 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xf1.xr2|ppolyf_u_1k_6p0|x1.xa.xs.xf1.n1 x1.xa.xs.xf1.n2 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xf1.xr1|ppolyf_u_1k_6p0|x1.xa.xs.xf1.n2 x1.xa.xs.xf1.n3 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xf1.xr0|ppolyf_u_1k_6p0|x1.xa.xs.xf1.n3 x1.xa.xs.xf1.sb DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xf1.xma|pfet_06v0|x1.xa.xs.y vcm x1.xa.xs.xf1.sa x1.xa.xs.xf1.sa|W=20u L=1u nf=2|5.07|1.70|0.99|0.13
+x1.xa.xs.xf1.xmb|pfet_06v0|x1.xa.xs.x outp x1.xa.xs.xf1.sb x1.xa.xs.xf1.sb|W=20u L=1u nf=2|5.05|1.70|0.99|0.13
+x1.xa.xs.xf2.xta|pfet_06v0|x1.xa.xs.xf2.sa x1.vbp DVDD DVDD|W=20u L=6u nf=2|5.06|1.11|1.28|0.30
+x1.xa.xs.xf2.xtb|pfet_06v0|x1.xa.xs.xf2.sb x1.vbp DVDD DVDD|W=20u L=6u nf=2|5.06|1.11|1.28|0.30
+x1.xa.xs.xf2.xr3|ppolyf_u_1k_6p0|x1.xa.xs.xf2.sa x1.xa.xs.xf2.n1 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xf2.xr2|ppolyf_u_1k_6p0|x1.xa.xs.xf2.n1 x1.xa.xs.xf2.n2 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xf2.xr1|ppolyf_u_1k_6p0|x1.xa.xs.xf2.n2 x1.xa.xs.xf2.n3 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xf2.xr0|ppolyf_u_1k_6p0|x1.xa.xs.xf2.n3 x1.xa.xs.xf2.sb DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xf2.xma|pfet_06v0|x1.xa.xs.y outn x1.xa.xs.xf2.sa x1.xa.xs.xf2.sa|W=20u L=1u nf=2|5.05|1.70|0.99|0.13
+x1.xa.xs.xf2.xmb|pfet_06v0|x1.xa.xs.x vcm x1.xa.xs.xf2.sb x1.xa.xs.xf2.sb|W=20u L=1u nf=2|5.07|1.70|0.99|0.13
+x1.xa.xs.xsx|nfet_06v0|x1.xa.xs.x x1.vbn DVSS DVSS|W=30u L=6u nf=5|25.29|0.49|1.01|0.28
+x1.xa.xs.xsy|nfet_06v0|x1.xa.xs.y x1.vbn DVSS DVSS|W=30u L=6u nf=5|25.29|0.49|1.01|0.28
+x1.xa.xs.xcx|nfet_06v0|outp x1.vbnc x1.xa.xs.x DVSS|W=10u L=2u nf=1|5.04|0.72|1.04|0.13
+x1.xa.xs.xcy|nfet_06v0|outn x1.vbnc x1.xa.xs.y DVSS|W=10u L=2u nf=1|5.04|0.72|1.04|0.13
+x1.xa.xs.xlp|pfet_06v0|x1.xa.xs.lp x1.xa.xs.vcmfb DVDD DVDD|W=24u L=4u nf=2|5.04|0.37|1.17|0.23
+x1.xa.xs.xln|pfet_06v0|x1.xa.xs.ln x1.xa.xs.vcmfb DVDD DVDD|W=24u L=4u nf=2|5.04|0.37|1.17|0.23
+x1.xa.xs.xlpc|pfet_06v0|outp x1.vbpc x1.xa.xs.lp DVDD|W=10u L=2u nf=1|5.04|1.73|1.35|0.25
+x1.xa.xs.xlnc|pfet_06v0|outn x1.vbpc x1.xa.xs.ln DVDD|W=10u L=2u nf=1|5.04|1.73|1.35|0.25
+x1.xa.xs.xm1.xta|pfet_06v0|x1.xa.xs.xm1.sa x1.vbp DVDD DVDD|W=20u L=6u nf=2|5.06|1.11|1.28|0.30
+x1.xa.xs.xm1.xtb|pfet_06v0|x1.xa.xs.xm1.sb x1.vbp DVDD DVDD|W=20u L=6u nf=2|5.06|1.11|1.28|0.30
+x1.xa.xs.xm1.xr3|ppolyf_u_1k_6p0|x1.xa.xs.xm1.sa x1.xa.xs.xm1.n1 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xm1.xr2|ppolyf_u_1k_6p0|x1.xa.xs.xm1.n1 x1.xa.xs.xm1.n2 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xm1.xr1|ppolyf_u_1k_6p0|x1.xa.xs.xm1.n2 x1.xa.xs.xm1.n3 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xm1.xr0|ppolyf_u_1k_6p0|x1.xa.xs.xm1.n3 x1.xa.xs.xm1.sb DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xm1.xma|pfet_06v0|x1.xa.xs.yc outp x1.xa.xs.xm1.sa x1.xa.xs.xm1.sa|W=20u L=1u nf=2|5.05|1.70|0.99|0.13
+x1.xa.xs.xm1.xmb|pfet_06v0|x1.xa.xs.xc vcm x1.xa.xs.xm1.sb x1.xa.xs.xm1.sb|W=20u L=1u nf=2|5.07|1.70|0.99|0.13
+x1.xa.xs.xm2.xta|pfet_06v0|x1.xa.xs.xm2.sa x1.vbp DVDD DVDD|W=20u L=6u nf=2|5.06|1.11|1.28|0.30
+x1.xa.xs.xm2.xtb|pfet_06v0|x1.xa.xs.xm2.sb x1.vbp DVDD DVDD|W=20u L=6u nf=2|5.06|1.11|1.28|0.30
+x1.xa.xs.xm2.xr3|ppolyf_u_1k_6p0|x1.xa.xs.xm2.sa x1.xa.xs.xm2.n1 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xm2.xr2|ppolyf_u_1k_6p0|x1.xa.xs.xm2.n1 x1.xa.xs.xm2.n2 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xm2.xr1|ppolyf_u_1k_6p0|x1.xa.xs.xm2.n2 x1.xa.xs.xm2.n3 DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xm2.xr0|ppolyf_u_1k_6p0|x1.xa.xs.xm2.n3 x1.xa.xs.xm2.sb DVSS|r_width=1u r_length=36.3u
+x1.xa.xs.xm2.xma|pfet_06v0|x1.xa.xs.yc outn x1.xa.xs.xm2.sa x1.xa.xs.xm2.sa|W=20u L=1u nf=2|5.05|1.70|0.99|0.13
+x1.xa.xs.xm2.xmb|pfet_06v0|x1.xa.xs.xc vcm x1.xa.xs.xm2.sb x1.xa.xs.xm2.sb|W=20u L=1u nf=2|5.07|1.70|0.99|0.13
+x1.xa.xs.xsxc|nfet_06v0|x1.xa.xs.xc x1.vbn DVSS DVSS|W=18u L=6u nf=3|15.17|0.49|1.01|0.28
+x1.xa.xs.xsyc|nfet_06v0|x1.xa.xs.yc x1.vbn DVSS DVSS|W=18u L=6u nf=3|15.18|0.49|1.01|0.28
+x1.xa.xs.xcxc|nfet_06v0|x1.xa.xs.vcmfb x1.vbnc x1.xa.xs.xc DVSS|W=10u L=2u nf=1|5.04|1.64|1.04|0.13
+x1.xa.xs.xcyc|nfet_06v0|DVDD x1.vbnc x1.xa.xs.yc DVSS|W=10u L=2u nf=1|5.08|2.81|1.03|0.13
+x1.xa.xs.xd|pfet_06v0|x1.xa.xs.dd x1.xa.xs.vcmfb DVDD DVDD|W=24u L=4u nf=2|5.04|0.37|1.17|0.23
+x1.xa.xs.xdc|pfet_06v0|x1.xa.xs.vcmfb x1.vbpc x1.xa.xs.dd DVDD|W=10u L=2u nf=1|5.04|0.80|1.35|0.26
+x1.xa.xs.xclp|cap_nmos_06v0|outp DVSS|c_width=15u c_length=15u
+x1.xa.xs.xcln|cap_nmos_06v0|outn DVSS|c_width=15u c_length=15u
+x1.xa.xtpn|nfet_06v0|outp en_3v3_b vcm DVSS|W=1u L=1u nf=1|0.00|0.00|1.20|0.04
+x1.xa.xtpp|pfet_06v0|outp en_3v3 vcm DVDD|W=1u L=1u nf=1|0.00|0.00|2.10|0.04
+x1.xa.xtnn|nfet_06v0|outn en_3v3_b vcm DVSS|W=1u L=1u nf=1|0.00|0.00|1.20|0.04
+x1.xa.xtnp|pfet_06v0|outn en_3v3 vcm DVDD|W=1u L=1u nf=1|0.00|0.00|2.10|0.04

@@ -1,0 +1,12 @@
+vdd=3.0 vcm=0.9 vref=0.6: worst window u -0.200..+0.205 (pad 0.400..0.805) |cm|max=9.6mV gainmin=1.9942
+vdd=3.0 vcm=0.9 vref=0.8: worst window u -0.200..+0.205 (pad 0.600..1.005) |cm|max=6.7mV gainmin=1.9956
+vdd=3.0 vcm=0.9 vref=1.0: worst window u -0.195..+0.200 (pad 0.805..1.200) |cm|max=5.4mV gainmin=1.9971
+vdd=3.0 vcm=1.0 vref=0.6: worst window u -0.280..+0.300 (pad 0.320..0.900) |cm|max=9.5mV gainmin=1.9948
+vdd=3.0 vcm=1.0 vref=0.8: worst window u -0.280..+0.295 (pad 0.520..1.095) |cm|max=6.6mV gainmin=1.9966
+vdd=3.0 vcm=1.0 vref=1.0: worst window u -0.275..+0.295 (pad 0.725..1.295) |cm|max=5.4mV gainmin=1.9987
+vdd=3.0 vcm=1.1 vref=0.6: worst window u -0.360..+0.395 (pad 0.240..0.995) |cm|max=9.5mV gainmin=1.9931
+vdd=3.0 vcm=1.1 vref=0.8: worst window u -0.365..+0.390 (pad 0.435..1.190) |cm|max=6.6mV gainmin=1.9949
+vdd=3.0 vcm=1.1 vref=1.0: worst window u -0.360..+0.395 (pad 0.640..1.395) |cm|max=5.4mV gainmin=1.9973
+vdd=3.0 vcm=1.2 vref=0.6: worst window u -0.290..+0.315 (pad 0.310..0.915) |cm|max=9.5mV gainmin=1.9902
+vdd=3.0 vcm=1.2 vref=0.8: worst window u -0.290..+0.325 (pad 0.510..1.125) |cm|max=6.6mV gainmin=1.9920
+vdd=3.0 vcm=1.2 vref=1.0: worst window u -0.285..+0.340 (pad 0.715..1.340) |cm|max=5.5mV gainmin=1.9945

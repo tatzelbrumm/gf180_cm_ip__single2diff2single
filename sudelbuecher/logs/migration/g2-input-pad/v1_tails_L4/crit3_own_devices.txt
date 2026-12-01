@@ -1,0 +1,25 @@
+# worst |Vgs|,|Vgd|,|Vds| of devices outside the pad block (x1.xp), source behind 1 kOhm, -1 .. DVDD+1 V
+DVDD 5.5 ring on enabled typical 27: 5.91 V at x1.xa.xs.xa1.xma (Vgs 3.32 Vgd 5.91 Vds 2.59); ana -0.56..6.17
+DVDD 5.5 ring on enabled ff 125: 5.69 V at x1.xa.xs.xa1.xma (Vgs 3.62 Vgd 5.69 Vds 2.08); ana -0.45..6.04
+DVDD 5.5 ring on enabled ss -40: 6.07 V at x1.xa.xs.xa1.xma (Vgs 2.99 Vgd 6.07 Vds 3.08); ana -0.48..6.28
+DVDD 5.5 ring on disabled typical 27: 6.12 V at x1.xa.xs.xa1.xma (Vgs 4.78 Vgd 6.12 Vds 1.35); ana -0.56..6.17
+DVDD 5.5 ring on disabled ff 125: 5.99 V at x1.xa.xs.xa1.xma (Vgs 4.91 Vgd 5.99 Vds 1.08); ana -0.45..6.04
+DVDD 5.5 ring on disabled ss -40: 6.23 V at x1.xa.xs.xa1.xma (Vgs 4.59 Vgd 6.23 Vds 1.65); ana -0.48..6.28
+DVDD 5.5 ring on slot_off typical 27: 6.13 V at x1.xa.xs.xa1.xma (Vgs 5.74 Vgd 6.13 Vds 0.40); ana -0.56..6.17
+DVDD 5.5 ring on slot_off ff 125: 6.02 V at x1.xa.xs.xa1.xma (Vgs 5.90 Vgd 6.02 Vds 0.12); ana -0.45..6.04
+DVDD 5.5 ring on slot_off ss -40: 6.23 V at x1.xa.xs.xa1.xma (Vgs 5.46 Vgd 6.23 Vds 0.78); ana -0.48..6.28
+DVDD 3.0 ring on enabled typical 27: 3.40 V at x1.xa.xs.xa1.xma (Vgs 1.14 Vgd 3.40 Vds 2.49); ana -0.56..3.67
+DVDD 3.0 ring on enabled ff 125: 3.19 V at x1.xa.xs.xa1.xma (Vgs 1.16 Vgd 3.19 Vds 2.03); ana -0.45..3.54
+DVDD 3.0 ring on enabled ss -40: 3.57 V at x1.xa.xs.xa1.xma (Vgs 1.27 Vgd 3.57 Vds 2.69); ana -0.48..3.78
+DVDD 3.0 ring on disabled typical 27: 3.82 V at x1.xt.xtgn (Vgs 0.00 Vgd 3.82 Vds 3.82); ana -0.56..3.67
+DVDD 3.0 ring on disabled ff 125: 3.60 V at x1.xt.xtgn (Vgs 0.00 Vgd 3.60 Vds 3.60); ana -0.45..3.54
+DVDD 3.0 ring on disabled ss -40: 3.97 V at x1.xt.xtgn (Vgs 0.00 Vgd 3.97 Vds 3.97); ana -0.48..3.78
+DVDD 3.0 ring on slot_off typical 27: 3.63 V at x1.xa.xs.xa1.xma (Vgs 3.27 Vgd 3.63 Vds 0.36); ana -0.56..3.67
+DVDD 3.0 ring on slot_off ff 125: 3.52 V at x1.xa.xs.xa1.xma (Vgs 3.42 Vgd 3.52 Vds 0.10); ana -0.45..3.54
+DVDD 3.0 ring on slot_off ss -40: 3.73 V at x1.xa.xs.xa1.xma (Vgs 3.02 Vgd 3.73 Vds 0.78); ana -0.48..3.78
+DVDD 0 ring short slot_off typical 27: 0.84 V at x1.xa.xs.xa1.xma (Vgs 0.84 Vgd 0.84 Vds 0.00); ana -0.56..0.84
+DVDD 0 ring short slot_off ff 125: 0.70 V at x1.xa.xs.xa1.xma (Vgs 0.70 Vgd 0.70 Vds 0.00); ana -0.45..0.70
+DVDD 0 ring short slot_off ss -40: 0.94 V at x1.xa.xs.xa1.xma (Vgs 0.94 Vgd 0.94 Vds 0.00); ana -0.48..0.94
+DVDD 0 ring float slot_off typical 27: 6.45 V at x1.xa.xs.xa1.xma (Vgs 6.05 Vgd 6.45 Vds 0.40); ana -0.56..6.49
+DVDD 0 ring float slot_off ff 125: 6.47 V at x1.xa.xs.xa1.xma (Vgs 6.34 Vgd 6.47 Vds 0.13); ana -0.45..6.49
+DVDD 0 ring float slot_off ss -40: 6.45 V at x1.xa.xs.xa1.xma (Vgs 5.68 Vgd 6.45 Vds 0.78); ana -0.48..6.49
