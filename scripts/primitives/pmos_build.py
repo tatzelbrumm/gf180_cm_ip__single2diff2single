@@ -52,6 +52,18 @@ PRIMITIVES = {
     "pmos_d2s_load_cascodes": (functools.partial(pmos_slot.device_row, [
         ("PCL", 15.0, 2, "pl", "l2"), ("PCR", 15.0, 2, "pr", "a")]),
         dict(gate="vbpc", l=3.0, cell_name="pmos_d2s_load_cascodes"), ("l2", "a")),
+    # bias trees of the pads: BP (diode), PBN, PBNC on vbp, drawn as tails (match group T of the pad tables:
+    # same 5 um horizontal fingers and orientation as the unit tails); PBNC W 8 = 4 fingers of 2 um
+    "pmos_s2d_bias_tails": (functools.partial(pmos_slot.tail_row, [("BP", 5.0, "vbp"), ("PBN", 5.0, "vbn"),
+                                                                   ("PBNC", 2.0, "vbnc")]),
+                            dict(l=4.0, nf=4, cell_name="pmos_s2d_bias_tails"), ("vbn", "vbnc")),
+    "pmos_d2s_bias_tails": (functools.partial(pmos_slot.tail_row, [("BP", 5.0, "vbp"), ("PBN", 5.0, "vbn"),
+                                                                   ("PBNC", 2.0, "vbnc")]),
+                            dict(l=6.0, nf=4, cell_name="pmos_d2s_bias_tails"), ("vbn", "vbnc")),
+    # slot, replica bias (g2-slot pad_ref_rb.spice, provisional): BP, PBNC (W 8) and the replica tails TR, BT (W 20)
+    "pmos_rb_tails": (functools.partial(pmos_slot.tail_row, [("BP", 2.0, "vbp"), ("TR", 5.0, "ts"), ("BT", 5.0, "bt"),
+                                                             ("PBNC", 2.0, "vbnc")]),
+                      dict(l=4.0, nf=4, cell_name="pmos_rb_tails"), ("ts", "vbnc")),
 }
 
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"

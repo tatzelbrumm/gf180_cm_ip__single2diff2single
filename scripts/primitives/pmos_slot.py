@@ -308,6 +308,116 @@ def device_row(devices, gate="vpc", bulk="vdd", l=1.0, gap=1.20, cell_name="pmos
     return ly, top, info, ports
 
 
+def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94, cell_name="pmos_tail_row"):
+    """A row of PMOS current sources drawn exactly like the tails of the unit array (pmos_arrays.unit_array):
+    horizontal gates, nf fingers stacked in y, one continuous poly bar per finger across the row (= gate net),
+    the source strips as Metal1 buses to the n+ ring (= source net = bulk), a narrow dummy at both ends.
+
+    positions_: list of (device name, finger width, drain net), left to right; a device may take several positions
+    (same name), they are joined. Each position's drain strips go right into the gap to a Metal2 line that runs to
+    the bottom edge (pin). A drain that is the gate net (a diode) is joined to the gate line below the ring.
+    Put diodes first (leftmost): their jumper below the ring crosses no other drain line.
+    """
+    ly = new_layout()
+    top = ly.create_cell(cell_name)
+    g = Geo(ly, top)
+    ne, rw, rg = R["nw_enc_n"], R["ring_w"], R["ring_gap"]
+    lu = 2 * R["sd_end"] + nf * l + (nf - 1) * R["sd_mid"]
+    ry1 = ne + rw
+    cy = ry1 + rg
+    ry2 = cy + lu + rg
+    xs, x = [], 0.0
+    for name, wf, dn in positions_:
+        xs.append(round(x, 3))
+        x = round(x + wf + gap, 3)
+    xdl = round(-gap - w_dum, 3)
+    xdr = round(xs[-1] + positions_[-1][1] + gap, 3)
+    xdr2 = round(xdr + w_dum, 3)
+    bar1, bar2 = round(xdl - 0.59, 3), round(xdr2 + 0.59, 3)
+    rx1, rx2 = round(bar1 - 0.40, 3), round(bar2 + 0.40, 3)
+    fs = [fingers(g, xs[k], cy, wf, l, nf, "p", "h", implant=False) for k, (_, wf, _) in enumerate(positions_)]
+    dl = fingers(g, xdl, cy, w_dum, l, nf, "p", "h", implant=False)
+    dr = fingers(g, xdr, cy, w_dum, l, nf, "p", "h", implant=False)
+    f0 = fs[0]
+    vg = (round(xdl - 0.41, 3), round(xdr2 + 0.41, 3))
+    for (ga, gb) in f0["gates"]:
+        g.box("poly", bar1, ga, bar2, gb)
+        for (h1, h2) in ((xdl - 0.61, xdl - 0.21), (xdr2 + 0.21, xdr2 + 0.61)):
+            g.box("m1", h1, ga + 0.22, h2, gb - 0.22)
+            cx = snap((h1 + h2) / 2 - R["co"] / 2)
+            for yy in positions(ga + 0.22, gb - 0.22, R["co"], R["co_pitch"], 0.06):
+                g.box("contact", cx, yy, cx + R["co"], yy + R["co"])
+            g.vias(h1, ga + 0.22, h2, gb - 0.22, enc=0.07, enc_y=0.06, max_x=1, max_y=None)
+    for i, (c, kind) in enumerate(zip(f0["sd_c"], f0["kind"])):
+        if kind == "s":
+            g.box("m1", rx1, c - 0.19, rx2, c + 0.19)
+            if i == 0:
+                g.box("m1", rx1, ry1, rx2, c)
+            if i == nf:
+                g.box("m1", rx1, c, rx2, ry2)
+    ybot = round(-0.60, 3)
+    ytop = round(ry2 + rw + ne + 0.60, 3)
+    lines = []
+    for k, (name, wf, dn) in enumerate(positions_):
+        xl = round(xs[k] + wf + gap / 2, 3)
+        for c, kind in zip(fs[k]["sd_c"], fs[k]["kind"]):
+            if kind == "d":
+                g.box("m1", xs[k] + wf - 0.1, c - 0.19, xl + 0.19, c + 0.19)
+                g.via_at(xl, c, m1=False, m2=False)
+        top_d = max(c for c, kd in zip(fs[k]["sd_c"], fs[k]["kind"]) if kd == "d")
+        g.box("m2", xl - 0.19, ybot, xl + 0.19, top_d + 0.19)
+        lines.append((name, dn, xl))
+    for d, x1 in ((dl, xdl), (dr, xdr)):
+        xm = snap(x1 + w_dum / 2)
+        for i, (c, kind) in enumerate(zip(d["sd_c"], d["kind"])):
+            if kind == "d":
+                cs = d["sd_c"][i + 1] if i + 1 < len(d["sd_c"]) else d["sd_c"][i - 1]
+                g.via_at(xm, c, m1=False, m2=False)
+                g.via_at(xm, cs, m1=False, m2=False)
+                g.box("m2", xm - 0.19, min(c, cs) - 0.19, xm + 0.19, max(c, cs) + 0.19)
+    # gate lines over the heads, from below the ring to the top edge
+    for xv in vg:
+        g.box("m2", xv - 0.19, ybot, xv + 0.19, ytop)
+    g.box("pplus", rx1 + 0.20, ry1 + 0.20, rx2 - 0.20, ry2 - 0.20)
+    ring = tap_ring(g, rx1, ry1, rx2, ry2, "p")
+    pins, devs, seen = [], [], {}
+
+    def pin(lay, name, xx, yy):
+        g.label(lay + "_label", name, xx, yy)
+        pins.append(dict(name=name, layer=lay, x=round(xx, 3), y=round(yy, 3)))
+
+    # join the positions of one device (and a diode's drain to the gate) below the ring, Metal2
+    yj = round(ybot - 0.60, 3)
+    groups = {}
+    for name, dn, xl in lines:
+        groups.setdefault(name, []).append((dn, xl))
+    for name, lst in groups.items():
+        dn = lst[0][0]
+        xsl = [xl for _, xl in lst]
+        if dn == gate:
+            xsl.append(vg[0])
+        if len(xsl) > 1:
+            for xl in xsl:
+                g.box("m2", xl - 0.19, yj - 0.19, xl + 0.19, ybot + 0.1)
+            g.box("m2", min(xsl) - 0.19, yj - 0.19, max(xsl) + 0.19, yj + 0.19)
+        if dn != gate:
+            pin("m2", dn, lst[0][1], ybot + 0.2)
+    for (name, wf, dn) in positions_:
+        devs.append((f"{name}_{len(devs)}", dn, gate, src, src, wf * nf, l, nf))
+    for i in range(2):
+        devs.append((f"TD{i}", src, gate, src, src, w_dum * nf, l, nf))
+    pin("m2", gate, vg[0], ytop - 0.2)
+    pin("m1", src, (ring[0] + ring[2]) / 2, ring[3] - rw / 2)
+    g.box("dualgate", ring[0] - ne - 0.5, yj - 0.69, ring[2] + ne + 0.5, ytop + 0.5)
+    ports = list(dict.fromkeys(p["name"] for p in pins))
+    bb = top.dbbox()
+    info = dict(cell=cell_name, kind="tail_row", positions=positions_, l=l, nf=nf,
+                bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
+                size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
+                detail=[round(bb.left, 3), round(bb.bottom, 3), round(bb.left + 25.0, 3), round(bb.top, 3)])
+    return ly, top, info, ports
+
+
 # OA cascodes (g2-slot DEVICES.md v1): unit W 1 um L 1 um; P0C 1 (diode on vpc), P2C 2 (one 2 um finger),
 # P8C 8 (2 x 4 um), POC<j> 20 (5 x 4 um). Order: legs outside, core devices in the middle.
 OA_CASCODES = [("POC0", 4.0, 5, "co0", "d0"), ("POC1", 4.0, 5, "co1", "d1"), ("P8C", 4.0, 2, "c8", "vnc"),

@@ -219,3 +219,31 @@ tests: `lp` / `vcmfb`, `voutp` / `vbpc`, `pl` / `l2`, `l2` / `a` swapped, each f
 still matches, correctly: LP and D are the same device on the same gate.)
 
 ![pmos_s2d_loads](../../../macros/l1_pmos_primitives/render/img/pmos_s2d_loads.png)
+
+## 5. Tail rows: the pads' bias trees and the slot's replica tails (`pmos_slot.py`, `tail_row`)
+
+A row of PMOS current sources drawn **exactly like the tails of the unit array**: horizontal gates, 4 fingers
+stacked in y, continuous poly gate bars (`vbp`) across the row, source strips as Metal1 buses to the n+ ring
+(`vdd` = bulk), a 1 um dummy at each end at the regular 1.94 um distance, every drain on a Metal2 line in the gap to
+its right, down to the bottom edge. So `BP` and `PBN` match the 12 unit tails in finger width, length,
+orientation and current direction (match group T of the pad tables). A device's positions and a diode's drain
+are joined to the gate line by Metal2 below the ring.
+
+| Cell | Positions (finger width, drain) | L | Outline x1, y1, x2, y2 | Size um |
+| --- | --- | --- | --- | --- |
+| `pmos_s2d_bias_tails` | BP (5, `vbp`, diode), PBN (5, `vbn`), PBNC (2, `vbnc`) | 4 | -4.95, -1.89, 20.83, 21.38 | 25.78 x 23.27 |
+| `pmos_d2s_bias_tails` | the same | 6 | -4.95, -1.89, 20.83, 29.38 | 25.78 x 31.27 |
+| `pmos_rb_tails` (slot, provisional sizes of `pad_ref_rb.spice`) | BP (2, `vbp`, diode), TR (5, `ts`), BT (5, `bt`), PBNC (2, `vbnc`) | 4 | -4.95, -1.89, 24.77, 21.38 | 29.72 x 23.27 |
+
+W = 4 x finger width: BP, PBN, TR, BT 20 um; PBNC (and the slot's BP) 8 um. Pins: `vbp` on the top edge at the left
+end (x -3.35), drains on the bottom edge (y -0.40) at x 12.91 (`vbn` / `ts`: 9.91), 16.85 (`vbnc` / `bt`), 20.79
+(`vbnc` of `pmos_rb_tails`); `vdd` on the ring. `pmos_rb_tails` is 23.27 um high: fits the slot strip.
+
+Differences from the tables: the slot's BP and PBNC are W 8 as 4 fingers of 2 um, TR / BT as 4 fingers of 5 um (as
+the pad tails), L 4 um as in `pad_ref_rb.spice` (DEVICES.md v1 says "L 6 um row"; the replica copies the input pad,
+whose tails are L 4). Not drawn: `BPC` (W 1 to 2, L 4 to 6, diode on its own gate `vbpc`), the dummies `MDPBN`,
+`MDT0/1` of the slot netlist (the end dummies of the row take their place).
+
+Checks: all three DRC 0 violations, LVS match; negative tests `vbn` / `vbnc` and `ts` / `vbnc` swapped fail.
+
+![pmos_rb_tails](../../../macros/l1_pmos_primitives/render/img/pmos_rb_tails.png)
