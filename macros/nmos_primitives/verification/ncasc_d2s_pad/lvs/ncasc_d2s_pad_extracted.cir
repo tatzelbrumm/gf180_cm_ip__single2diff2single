@@ -1,8 +1,7 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:10
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:17
 
 .SUBCKT ncasc_d2s_pad b l1 vbnc vss x y
-M$1 x vbnc l1 vss nfet_06v0 L=3U W=30U AS=10.35P AD=10.35P PS=40.26U PD=40.26U
-M$3 l1 vbnc l1 vss nfet_06v0 L=3U W=7.5U AS=2.25P AD=3.6P PS=8.1U PD=15.96U
+M$1 l1 vbnc x vss nfet_06v0 L=3U W=30U AS=10.35P AD=10.35P PS=40.26U PD=40.26U
+M$3 x vbnc x vss nfet_06v0 L=3U W=15U AS=5.85P AD=5.85P PS=24.06U PD=24.06U
 M$4 b vbnc y vss nfet_06v0 L=3U W=30U AS=10.35P AD=10.35P PS=40.26U PD=40.26U
-M$8 x vbnc x vss nfet_06v0 L=3U W=7.5U AS=3.6P AD=2.25P PS=15.96U PD=8.1U
 .ENDS ncasc_d2s_pad

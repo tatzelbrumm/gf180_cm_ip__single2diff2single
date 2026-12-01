@@ -1,0 +1,6 @@
+* reference netlist of nmirror_bd_slot for Magic + netgen LVS (gf180prim)
+.subckt nmirror_bd_slot bd vcm vss
+XM0 bd bd vss vss nfet_06v0 L=6u W=6u nf=4 m=1
+XM1 vcm bd vss vss nfet_06v0 L=6u W=6u nf=4 m=1
+XM2 vss bd vss vss nfet_06v0 L=6u W=3u nf=2 m=1
+.ends
