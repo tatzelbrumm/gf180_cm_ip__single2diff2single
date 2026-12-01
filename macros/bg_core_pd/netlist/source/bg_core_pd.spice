@@ -8,14 +8,16 @@
 *  - branch current 2.5 -> 5 uA, so the resistors halve (area under the papst_text art); every output leg is 1:1 with
 *    a branch (in bias_dist_pd, on vpg / vpc), the core has no output device of its own;
 *  - NMOS pair 10u / 10u (20u / 20u gave the same DC result; shrunk for the area under the art, g2-slot 2026-12-01);
-*  - resistors rebalanced for ppolyf_u_1k's temperature coefficient (R0 34 um, R1A / R1B 216 / 196 um, 1 um wide:
-*    typical, 3.3 V: 4.88 .. 5.03 uA over -40 .. 125 C; the 3k values gave -9 % over temperature).
+*  - resistors balanced so that the current follows the unit resistor including its temperature coefficient
+*    (design principle: I x R_unit flat): R0 24 um, R1A / R1B 259 / 235 um, 1 um wide; typical 3.3 V:
+*    I x R_unit(150 um) = 0.785 / 0.788 / 0.789 V at -40 / 27 / 125 C (I = 5.10 uA at 27 C). The same product makes
+*    vcm in pad_ref_rb (a resistor ratio times a bandgap voltage).
 * Each branch carries V_BE1 / R1 + U_T ln 8 / R0 (Q2 = 8 x Q1); ea = eb forced by NA / NB; the PMOS mirror PA / PB with
 * the wide-swing cascode (PBC closes the diode, vpc = vpg - I RC) makes the branch currents equal.
 * Ports: vdd vss vpg vpc en en_b.  Disabled (en = 0): SPG pulls vpg to vdd, SKS pulls ks to vss, MS1 off.
 .subckt bg_core_pd vdd vss vpg vpc en en_b
 .param wpm=24u lpm=4u wpc=12u lpc=1u wn=10u lnp=10u rw=1u
-+ r1a=216u r0=34u r1b=196u rc=75u
++ r1a=259u r0=24u r1b=235u rc=75u
 XPB cb vpg vdd vdd pfet_06v0 W={wpm} L={lpm} nf=4
 XPBC vpg vpc cb vdd pfet_06v0 W={wpc} L={lpc} nf=2
 XPA ca vpg vdd vdd pfet_06v0 W={wpm} L={lpm} nf=4

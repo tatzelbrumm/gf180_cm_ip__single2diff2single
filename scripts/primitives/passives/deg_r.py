@@ -27,7 +27,7 @@ from . import rstripes
 from . import layers as Ly
 
 
-def pattern(U, S, n_dummy=2, sub="vss"):
+def pattern(U, S, n_dummy=2, sub="vss", ab=False):
     if S % 2:
         raise ValueError("S must be even")
     P = S // 2
@@ -48,21 +48,35 @@ def pattern(U, S, n_dummy=2, sub="vss"):
                 stripes.append(st); owner.append(ow)
     for _ in range(n_dummy):
         stripes.append((sub, sub)); owner.append("dummy")
-    pins = {}
+    pins, crossings = {}, {}
     for u in range(U):
         pins[f"a{u}"] = "top"
-        pins[f"b{u}"] = "top"
-    return stripes, owner, pins
+        if ab:
+            # b end: top of the last stripe; it drops to the bottom edge in the gap next to that stripe, on the side
+            # of its partner in the pair (the U-turn's side), so that the gap is the unit's own
+            i = owner.index(f"u{u}.s{S - 1}")
+            j = owner.index(f"u{u}.s{S - 2}")
+            crossings[f"b{u}"] = (i, "R" if j > i else "L")
+        else:
+            pins[f"b{u}"] = "top"
+    return stripes, owner, pins, crossings
 
 
-def generate(units=6, segs=4, r_unit=150e3, W=1.0, n_dummy=2, hv=True, out="macros/passives", name=None, L=None):
+def generate(units=6, segs=4, r_unit=150e3, W=1.0, n_dummy=2, hv=True, out="macros/passives", name=None, L=None,
+             ab=False):
     """L (um) given: use it (the device tables of the pad sessions say 36.3); else from r_unit by the model."""
     L = L if L else rstripes.l_for_r(r_unit / segs, W)
     name = name or f"deg_r{units}"
-    stripes, owner, pins = pattern(units, segs, n_dummy)
+    stripes, owner, pins, crossings = pattern(units, segs, n_dummy, ab=ab)
     ly = kdb.Layout()
     ly.dbu = 0.001
-    c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, ring_sides="lrbt")
+    if ab:
+        # a on the top edge, b on the bottom edge; compact ring (0.5 um COMP, 0.9 um to the stripes, 1.45 um to the
+        # bottom heads, boundary 0.3 um beyond the ring COMP) so that the extra channel row costs no height
+        c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, ring_sides="lrbt", ring_w=0.5, ring_gap_x=0.9,
+                                 ring_min_gap_y=1.45, margin=0.3, crossings=crossings)
+    else:
+        c, info = rstripes.build(ly, name, stripes, W, L, pins, hv=hv, ring_sides="lrbt")
     ports = []
     for u in range(units):
         ports += [f"a{u}", f"b{u}"]
@@ -103,6 +117,7 @@ if __name__ == "__main__":
     ap.add_argument("--lv", action="store_true", help="3.3 V variant ppolyf_u_1k (no Dualgate)")
     ap.add_argument("--out", default="macros/passives")
     ap.add_argument("--name", default=None)
+    ap.add_argument("--ab", action="store_true", help="a pins on the top edge, b pins on the bottom edge")
     a = ap.parse_args()
-    m = generate(a.units, a.segs, a.r_unit, a.w, a.dummies, not a.lv, a.out, a.name, a.l)
+    m = generate(a.units, a.segs, a.r_unit, a.w, a.dummies, not a.lv, a.out, a.name, a.l, a.ab)
     print(json.dumps({k: m[k] for k in ("cell", "gds", "device", "W_um", "L_um", "R_unit_ohm", "size_um", "area_um2")}))

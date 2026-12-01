@@ -1,0 +1,42 @@
+
+Circuit 1 cell ppolyf_u_1k_6p0 and Circuit 2 cell ppolyf_u_1k_6p0 are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
+
+Class rvcm (0):  Merged 3 parallel devices.
+Class rvcm (0):  Merged 26 series devices.
+Class rvcm (1):  Merged 3 parallel devices.
+Class rvcm (1):  Merged 26 series devices.
+Subcircuit summary:
+Circuit 1: rvcm                            |Circuit 2: rvcm                            
+-------------------------------------------|-------------------------------------------
+ppolyf_u_1k_6p0 (31->2)                    |ppolyf_u_1k_6p0 (31->2)                    
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 3                          |Number of nets: 3                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: rvcm                            |Circuit 2: rvcm                            
+-------------------------------------------|-------------------------------------------
+ivcm                                       |ivcm                                       
+vssv                                       |vssv                                       
+sub                                        |sub                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes rvcm and rvcm are equivalent.
+
+Final result: Circuits match uniquely.
+.

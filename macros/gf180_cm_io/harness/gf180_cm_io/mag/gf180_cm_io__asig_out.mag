@@ -184,17 +184,17 @@ flabel metal5 s 0 63600 1000 65000 0 FreeSans 2000 0 0 0 VSS
 port 56 nsew ground default
 flabel metal5 s 0 49200 1000 50600 0 FreeSans 2000 0 0 0 VSS
 port 56 nsew ground default
-rlabel metal2 s 4038 69840 4038 69840 4 vinp
+rlabel metal2 s 4000 69680 4076 70000 0 vinp
 port 65 nsew signal input
-rlabel metal2 s 5038 69840 5038 69840 4 vinn
+rlabel metal2 s 5000 69680 5076 70000 0 vinn
 port 66 nsew signal input
-rlabel metal2 s 6038 69840 6038 69840 4 vref
+rlabel metal2 s 6000 69680 6076 70000 0 vref
 port 67 nsew signal input
-rlabel metal2 s 7038 69840 7038 69840 4 iref
+rlabel metal2 s 7000 69680 7076 70000 0 iref
 port 68 nsew signal bidirectional
-rlabel metal2 s 8038 69840 8038 69840 4 en_3v3
+rlabel metal2 s 8000 69680 8076 70000 0 en_3v3
 port 69 nsew signal input
-rlabel metal2 s 9038 69840 9038 69840 4 en_3v3_b
+rlabel metal2 s 9000 69680 9076 70000 0 en_3v3_b
 port 70 nsew signal input
 << properties >>
 string FIXED_BBOX 0 0 15000 70000

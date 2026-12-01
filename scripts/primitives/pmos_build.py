@@ -99,9 +99,58 @@ PRIMITIVES = {
 VIEW_LAYERS = "--layers=21/0,22/0,30/0,33/0,34/0,35/0,36/0,34/10,36/10"
 
 
+def finalize(ly, top, info, margin=0.85, pin_in=0.14):
+    """Common outline convention (shared with l1-nmos-arrays): outline = PR_bndry (0/0) and Dualgate over the whole
+    outline, origin at its lower-left corner. Here the outline is the n-well bounding box grown by `margin` (half of
+    NW.2b_MV 1.70 um, so that any two of these cells can abut without a well-spacing violation), and at least the
+    bounding box of all shapes. Pin lines (Metal2, 0.38 wide) within 1.5 um of the top or bottom edge are extended to
+    `pin_in` inside that edge; pins further inside are left where they are."""
+    import klayout.db as kdb
+    dg = ly.layer(55, 0)
+    top.shapes(dg).clear()
+    for ci in top.called_cells():
+        ly.cell(ci).shapes(dg).clear()
+    nw = kdb.Region(top.begin_shapes_rec(ly.layer(21, 0)))
+    wb = nw.bbox().to_dtype(ly.dbu).enlarged(margin, margin)
+    ob = top.dbbox() + wb
+    ob = kdb.DBox(round(ob.left - 0.0, 3), round(ob.bottom, 3), round(ob.right, 3), round(ob.top, 3))
+    m2 = ly.layer(36, 0)
+    for p in info["pins"]:
+        if p["layer"] != "m2":
+            continue
+        x, y = p["x"], p["y"]
+        d = {"n": ob.top - y, "s": y - ob.bottom}
+        side = min(d, key=d.get)
+        if d[side] > 1.5:                 # an inside pin (e.g. on a line across the channel): leave it
+            continue
+        if side == "n":
+            top.shapes(m2).insert(kdb.DBox(x - 0.19, y, x + 0.19, ob.top - pin_in))
+        elif side == "s":
+            top.shapes(m2).insert(kdb.DBox(x - 0.19, ob.bottom + pin_in, x + 0.19, y))
+        elif side == "w":
+            top.shapes(m2).insert(kdb.DBox(ob.left + pin_in, y - 0.19, x, y + 0.19))
+        else:
+            top.shapes(m2).insert(kdb.DBox(x, y - 0.19, ob.right - pin_in, y + 0.19))
+        p["edge"] = side.upper()
+    top.shapes(dg).insert(ob)
+    top.shapes(ly.layer(0, 0)).insert(ob)
+    dx, dy = -ob.left, -ob.bottom
+    top.transform(kdb.DTrans(dx, dy))
+    for p in info["pins"]:
+        p["x"], p["y"] = round(p["x"] + dx, 3), round(p["y"] + dy, 3)
+    for key in ("channel", "detail"):
+        if info.get(key):
+            b = info[key]
+            info[key] = [round(b[0] + dx, 3), round(b[1] + dy, 3), round(b[2] + dx, 3), round(b[3] + dy, 3)]
+    info["bbox"] = [0.0, 0.0, round(ob.width(), 3), round(ob.height(), 3)]
+    info["size"] = [round(ob.width(), 3), round(ob.height(), 3)]
+    info["outline"] = "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+
+
 def build(name):
     gen, kw, neg = PRIMITIVES[name]
     ly, top, info, ports = gen(**kw)
+    finalize(ly, top, info)
     cell = info["cell"]
     lay = os.path.join(OUT, "layout")
     net = os.path.join(OUT, "netlist", "schematic")
@@ -132,9 +181,35 @@ def build(name):
                 neg=neg_ok, neg_pair=neg, neg_log=rel(nlog), line=line)
 
 
+def write_outlines():
+    """macros/l1_pmos_primitives/layout/OUTLINES.md: outline and pins of every cell, from the .json files."""
+    lay = os.path.join(OUT, "layout")
+    out = ["# Outlines and pins of the PMOS primitives (written by scripts/primitives/pmos_build.py)", "",
+           "Origin at the lower-left corner of the outline (PR_bndry 0/0 = Dualgate box). Coordinates in um. Pins are",
+           "Metal2 lines 0.38 um wide ending 0.14 um inside the edge given (N, S, W, E), label on 36/10; `vdd` on a",
+           "Metal1 ring is labelled on 34/10 (edge `-`: inside the cell).", ""]
+    for name in PRIMITIVES:
+        f = os.path.join(lay, name + ".json")
+        if not os.path.exists(f):
+            continue
+        d = json.load(open(f))
+        w, h = d["size"]
+        out += [f"## `{name}`: {w} x {h} um, {round(w * h)} um2", ""]
+        if d.get("channel"):
+            c = d["channel"]
+            out += [f"Free resistor channel: x {c[0]} to {c[2]}, y {c[1]} to {c[3]}.", ""]
+        out += ["| Pin | Layer | Edge | x | y |", "| --- | --- | --- | --- | --- |"]
+        for p in d["pins"]:
+            out.append(f"| `{p['name']}` | {p['layer']} | {p.get('edge', '-')} | {p['x']} | {p['y']} |")
+        out.append("")
+    with open(os.path.join(lay, "OUTLINES.md"), "w") as fo:
+        fo.write("\n".join(out))
+
+
 def main(names):
     names = names or list(PRIMITIVES)
     res = [build(n) for n in names]
+    write_outlines()
     path = os.path.join(OUT, "verification", "RESULTS.md")
     old = {}
     if os.path.exists(path):

@@ -1,9 +1,9 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:28
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:46
 
 .SUBCKT pmos_bg_cascodes ca cb cb0 cb1 cb2 d0 d1 d2 g vdd vpc_bg vpg_bg
 M$1 d2 g cb2 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
 M$3 d0 g cb0 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
-M$5 vpc_bg g ca vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
-M$7 d1 g cb1 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
-M$9 vpg_bg g cb vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$5 vpg_bg g cb vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$7 vpc_bg g ca vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$9 d1 g cb1 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
 .ENDS pmos_bg_cascodes
