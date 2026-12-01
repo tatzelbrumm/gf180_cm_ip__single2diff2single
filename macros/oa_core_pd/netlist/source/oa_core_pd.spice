@@ -27,6 +27,6 @@ XMS1A ms1 en_b vdd vdd pfet_06v0 W=0.5u L=50u nf=1
 XMS1B ks en_b ms1 vdd pfet_06v0 W=0.5u L=50u nf=1
 XMS2 ks vbr vss vss nfet_06v0 W=10u L=1u nf=1
 XMS3 vpc ks vss vss nfet_06v0 W=0.5u L=2u nf=1
-XSVPG vpg en vdd vdd pfet_06v0 W=1u L=0.6u nf=1
-XSKS ks en_b vss vss nfet_06v0 W=1u L=0.7u nf=1
+XSVPG vpg en vdd vdd pfet_06v0 W=1u L=1u nf=1
+XSKS ks en_b vss vss nfet_06v0 W=1u L=1u nf=1
 .ends oa_core_pd

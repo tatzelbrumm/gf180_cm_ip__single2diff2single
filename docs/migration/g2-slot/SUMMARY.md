@@ -37,9 +37,36 @@ no layout, no CACE (the decks of `g1-test-decks` are not on `migration` yet).
 | replica bias | 3.0 V | works at every corner (vcm 1.10 .. 1.32 V, vref 0.48 .. 0.79 V) |
 | slot with behavioural pads | ss, 27 C, 3.0 V ring | every mode correct (round trip +0.100 V, swap -0.100 V, feed +0.200 V) |
 
-**(2) Device voltages at 5.5 V:** see section 2a (filled from `results/devv_*.txt`).
+**(2) Device voltages at 5.5 V** (`results/devv_5v5_ff_m40.txt`, `devv_5v5_ss_125.txt`: all 103 devices of slot_16,
+|V_GS|, |V_GD|, |V_DS|, |V_BS|, |V_BD| at the end of a transient; OA selected, BG selected, disabled, slot 3.3 V off)
 
-**(3) Pad pins outside the rails / ring up with the slot unpowered:** see section 2b (filled from `results/crit3.txt`).
+- No device sees more than the 5.5 V supply on any terminal pair (maximum 5.50 V).
+- Full supply across drain-source appears on: the replica's fold replicas CY / F (V_DS 4.4 .. 5.1 V, L 2 um), the
+  start-up pull-ups MS1 (L 50 um), the disabled references' and replica's switches. **Changed after this check:**
+  every 6 V switch in `oa_core_pd`, `bg_core_pd`, `pad_ref_rb` and the vcm / vref pull-downs of `slot_16` from the
+  minimum length (0.6 / 0.7 um) to L = 1 um (e.g. the replica's TGP saw V_GD 5.5 V, V_DS 4.25 V while disabled):
+  common rules, "no minimum length where a device can see the full supply".
+- The harness's `analog_switch_small` (stand-in) uses `nfet_05v0` L 0.6 um / `pfet_05v0` L 0.5 um across signals of
+  up to the ring; that is the harness's own cell (glue library to judge).
+- Gate oxide sees up to 5.5 V on the pull-ups' gates (SPG, SVPG: V_GS 5.5 V with V_DS 0): within the 6 V oxide.
+
+**(3) Pad nets driven outside the rails, ring up with the slot unpowered** (`results/crit3.txt`: each of the 13 pad
+nets forced through 1 kOhm to -0.5 V or 5.5 V, behavioural pads removed, ring 5.0 V)
+
+| Slot state | Net forced | Current into the slot | Mechanism |
+| --- | --- | --- | --- |
+| powered | outp, outn, vinp, vinn: -0.5 / +5.5 V | -1.0 / +1.3 uA | switch leakage and the off loads |
+| powered | vcm: -0.5 / +5.5 V | -9.2 / +6.2 uA | replica OTA output fights |
+| powered | vref: -0.5 V | -0.52 mA | the NMOS follower F sources it (as designed: a follower) |
+| powered | iref: +5.5 V | +48 uA | leg drain-to-n-well diode into vdd_5v0 (5.0 V) |
+| powered | en_3v3, en_3v3_b: -0.5 / +5.5 V | -0.21 / +0.46 mA | CMOS drivers on vdd_3v3 |
+| **unpowered** | outp, outn, vinp, vinn, vcm, vref: +5.5 V | **+4.6 mA** | PMOS drain-to-n-well diodes of the switches (and legs) into the dead vdd_5v0: the net back-powers the slot's 5 V domain through 1 kOhm |
+| unpowered | iref, en_3v3, en_3v3_b: +5.5 V | +0.42 .. +0.45 mA | the same diodes into the dead rails |
+| unpowered | any net at -0.5 V | <= 7 uA | NMOS junctions |
+
+In normal operation nothing drives these nets above the slot's rails: with the slot unpowered the pads are disabled
+(`en_3v3` low) and hold `outp` / `outn` at `vcm` = 0 V. The 4.6 mA case needs a faulty or externally driven pad
+output; the pad sessions should state whether their disabled outputs can rise (the pads' own criterion 3).
 
 ## 2. Acceptance checks of the task
 
@@ -50,7 +77,7 @@ no layout, no CACE (the decks of `g1-test-decks` are not on `migration` yet).
 | 2b | BG reference, same | `dist_sweep.py ... bg` | `dist_corners_bg.txt` | 4.036 .. 6.484 uA (follows the resistor corner by design); typical 3.3 V: 4.89 / 5.02 / 4.99 uA at -40 / 27 / 125 C |
 | 2c | tracking: V = iref x R_unit (150 kOhm `ppolyf_u_1k_6p0`), joint corners | `tracking.py` | `tracking.txt` | **BG -5.5 .. +11.4 %, OA -12.8 .. +19.6 %, constant ideal 5 uA -23.2 .. +32.7 %** (nominal 0.75 V) |
 | 2d | replica vcm / vref, joint corners, OA-fed and ideal-5-uA-fed | `rb_sweep.py oa / ideal` | `rb_corners_oa.txt`, `rb_corners_ideal.txt` | see section 3 |
-| 2e | mismatch Monte Carlo | `mc.py` | `mc_oa.txt`, `mc_bg.txt`, `mc_rb.txt` | section 3 |
+| 2e | mismatch Monte Carlo, typical 27 C 3.3 V, 60 runs (`sw_stat_mismatch` = 1, `nf` not `m`) | `mc.py oa / bg / rb` | `mc_oa.txt`, `mc_bg.txt`, `mc_rb.txt`, `mc_rb_idealfed.txt` | OA leg current sigma **9.9 %** (abs.), leg-to-leg sigma 0.64 .. 0.74 %; BG sigma 1.5 %, leg-to-leg 0.78 %; replica OA-fed vcm sigma 9.8 mV, vref sigma 30 mV; ideal-fed vcm 4.7 mV, vref 5.2 mV (the difference is the OA current's spread, which moves the pads' own bias lines the same way) |
 | 2f | total slot current (`vdd_5v0`, slot_16 with behavioural pads) | `slot_modes.py` | `slot_modes_*.txt` | OA selected 35.1 (3.0 V ss) / 37.7 (3.3 V) / 38.7 (5.0 V) / 42.3 uA (5.5 V ff); BG selected 37.3 / 45.6 / 47.4 / 60.9 uA; 10 uA of it into the pads; `vdd_3v3` 0.66 uA; disabled 0.00 uA |
 | 3 | modes and power-down at slot level, behavioural pads | `slot_modes.py <ring> <corner>` | `slot_modes_3v3.txt`, `_5v0`, `_3v0_ss`, `_5v5_ff` | **pass**: default, key only, wrong key, swap, mon, feed, ext, bg select, disabled, slot 5 V off: as specified. **fail-safe gap** with slot 3.3 V off and 5 V on (open problem 1) |
 | 4 | decks of `g1-test-decks` | | | not yet on `migration`; not run |
@@ -84,8 +111,12 @@ asked for (its own operating point uses vref 1.0 V); not yet answered.
    pads send corner-checked windows.
 4. **Area:** under-art estimate 16980 um2 for 17000 um2 (no margin); bypass capacitors and control outside the box
    (accepted by the coordinator).
-5. IHP's spare fourth distribution output dropped (owner to confirm when the test modes are decided).
-6. Unused harness inputs (`dig_in7..23`, `clk`, `reset`, `ibias0/1`, `vbias`) are open; tie-offs belong to the final
+5. **OA reference mismatch sigma 9.9 %** of its absolute current (60 runs). The leg-to-leg match that sets pad versus
+   replica is 0.7 %, so tracking holds; the pads' absolute bias moves with it. Halving it needs about 4 x the gate
+   area of the PMOS unit mirror and the triode pair, which the area under the art does not have (to decide with
+   the owner; the bandgap has sigma 1.5 %).
+6. IHP's spare fourth distribution output dropped (owner to confirm when the test modes are decided).
+7. Unused harness inputs (`dig_in7..23`, `clk`, `reset`, `ibias0/1`, `vbias`) are open; tie-offs belong to the final
    mode decision.
 
 ## 5. Files

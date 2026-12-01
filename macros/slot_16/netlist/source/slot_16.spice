@@ -24,8 +24,8 @@ XD vdd_5v0 vss_5v0 vpg_oa vpc_oa vpg_bg vpc_bg irb s16_an_0_iref s16_an_1_iref e
 XR vdd_5v0 vss_5v0 irb vcm_rb vref_rb en5 en5_b pad_ref_rb
 * pad-side vcm / vref pulled to vss while the slot is disabled (the switches T9 / T10 are open then, and nothing else
 * holds the pads' nets; in ext mode en5_b = 0, so the external feed on analog_bus2 / 3 is not loaded)
-XPDV vcm en5_b vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
-XPDR vref en5_b vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+XPDV vcm en5_b vss_5v0 vss_5v0 nfet_06v0 W=1u L=1u nf=1
+XPDR vref en5_b vss_5v0 vss_5v0 nfet_06v0 W=1u L=1u nf=1
 * same-net joins (one net each in the layout)
 Vse0 en_3v3 s16_an_0_en_3v3 0
 Vse1 en_3v3 s16_an_1_en_3v3 0

@@ -31,6 +31,6 @@ XR1B eb vss vss ppolyf_u_1k_6p0 r_width={rw} r_length={r1b}
 XMS1 ks en_b vdd vdd pfet_06v0 W=0.3u L=50u nf=1
 XMS2 ks g vss vss nfet_06v0 W=10u L=1u nf=1
 XMS3 vpg ks vss vss nfet_06v0 W=0.5u L=2u nf=1
-XSPG vpg en vdd vdd pfet_06v0 W=1u L=0.6u nf=1
-XSKS ks en_b vss vss nfet_06v0 W=1u L=0.7u nf=1
+XSPG vpg en vdd vdd pfet_06v0 W=1u L=1u nf=1
+XSKS ks en_b vss vss nfet_06v0 W=1u L=1u nf=1
 .ends bg_core_pd

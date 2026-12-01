@@ -2,6 +2,7 @@
 
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/g2-slot`. Version 2, 2026-12-01 17:40 UTC (v1: bf90c70). Changes in v2: replica rows copy the input pad's DEVICES.md v1;
 bandgap added; distribution BG legs sized to the bandgap branch; all resistors `ppolyf_u_1k_6p0` (the pads' type).
+v2.1 (18:10 UTC): every 6 V switch at L = 1 um instead of the minimum (they can see the full supply; SUMMARY.md, criterion 2).
 Generated from the source netlists by `python3 scripts/g2slot/devices_table.py <netlists>`; the tables below are
 its output, the text around them is written by hand. **The netlists are the authority**; this file is regenerated
 on every size change.
@@ -107,10 +108,10 @@ resistors at the minimum width.
 | XMS1B | pfet_06v0 | 0.5 | 50 | 1 | 87.4 |
 | XMS2 | nfet_06v0 | 10 | 1 | 1 | 26.9 |
 | XMS3 | nfet_06v0 | 0.5 | 2 | 1 | 5.8 |
-| XSVPG | pfet_06v0 | 1 | 0.6 | 1 | 4.4 |
-| XSKS | nfet_06v0 | 1 | 0.7 | 1 | 4.6 |
+| XSVPG | pfet_06v0 | 1 | 1 | 1 | 5.3 |
+| XSKS | nfet_06v0 | 1 | 1 | 1 | 5.3 |
 
-Device area 1280 um2; block estimate x2.2 = **2817 um2**.
+Device area 1282 um2; block estimate x2.2 = **2820 um2**.
 
 #### `bg_core_pd` (macros/bg_core_pd/netlist/source/bg_core_pd.spice)
 
@@ -131,10 +132,10 @@ Device area 1280 um2; block estimate x2.2 = **2817 um2**.
 | XMS1 | pfet_06v0 | 0.3 | 50 | 1 | 77.1 |
 | XMS2 | nfet_06v0 | 10 | 1 | 1 | 26.9 |
 | XMS3 | nfet_06v0 | 0.5 | 2 | 1 | 5.8 |
-| XSPG | pfet_06v0 | 1 | 0.6 | 1 | 4.4 |
-| XSKS | nfet_06v0 | 1 | 0.7 | 1 | 4.6 |
+| XSPG | pfet_06v0 | 1 | 1 | 1 | 5.3 |
+| XSKS | nfet_06v0 | 1 | 1 | 1 | 5.3 |
 
-Device area 2416 um2; block estimate x2.2 = **5315 um2**.
+Device area 2417 um2; block estimate x2.2 = **5318 um2**.
 
 #### `bias_dist_pd` (macros/bias_dist_pd/netlist/source/bias_dist_pd.spice)
 
@@ -162,9 +163,9 @@ Device area 2480 um2; block estimate x2.2 = **5456 um2**.
 
 | Device | Type | W (um) | L (um) | nf | est. area (um2) |
 |---|---|---|---|---|---|
-| XTGN | nfet_06v0 | 1 | 0.7 | 1 | 4.6 |
-| XTGP | pfet_06v0 | 1 | 0.6 | 1 | 4.4 |
-| XTDN | nfet_06v0 | 1 | 0.7 | 1 | 4.6 |
+| XTGN | nfet_06v0 | 1 | 1 | 1 | 5.3 |
+| XTGP | pfet_06v0 | 1 | 1 | 1 | 5.3 |
+| XTDN | nfet_06v0 | 1 | 1 | 1 | 5.3 |
 | XNI | nfet_06v0 | 6 | 6 | 1 | 53.3 |
 | XNBP | nfet_06v0 | 2.4 | 6 | 1 | 26.6 |
 | XBP | pfet_06v0 | 8 | 4 | 1 | 49.7 |
@@ -174,7 +175,7 @@ Device area 2480 um2; block estimate x2.2 = **5456 um2**.
 | XMDTN6 | nfet_06v0 | 2 | 6 | 1 | 23.7 |
 | XMDTN7 | nfet_06v0 | 2.4 | 6 | 1 | 26.6 |
 
-Device area 329 um2; block estimate x2.2 = **724 um2**.
+Device area 331 um2; block estimate x2.2 = **729 um2**.
 
 #### `vcm_rb` (macros/pad_ref_rb/netlist/source/pad_ref_rb.spice)
 
@@ -195,13 +196,13 @@ Device area 329 um2; block estimate x2.2 = **724 um2**.
 | XBD | nfet_06v0 | 6 | 6 | 1 | 53.3 |
 | XBM | nfet_06v0 | 6 | 6 | 1 | 53.3 |
 | XCB | cap_nmos_06v0_b | 12 | 12 | 1 | 169.0 |
-| XSPD | nfet_06v0 | 1 | 0.7 | 1 | 4.6 |
+| XSPD | nfet_06v0 | 1 | 1 | 1 | 5.3 |
 | XMDT1 | pfet_06v0 | 10 | 4 | 1 | 60.5 |
 | XMDT0 | pfet_06v0 | 10 | 4 | 1 | 60.5 |
 | XMDM1 | nfet_06v0 | 2 | 6 | 1 | 23.7 |
 | XMDM0 | nfet_06v0 | 2 | 6 | 1 | 23.7 |
 
-Device area 1032 um2; block estimate x2.2 = **2271 um2**.
+Device area 1033 um2; block estimate x2.2 = **2273 um2**.
 
 #### `vref_s2d_rb` (macros/pad_ref_rb/netlist/source/pad_ref_rb.spice)
 
@@ -209,9 +210,9 @@ Device area 1032 um2; block estimate x2.2 = **2271 um2**.
 |---|---|---|---|---|---|
 | XF | nfet_06v0 | 40 | 2 | 4 | 152.3 |
 | XSF | nfet_06v0 | 2 | 6 | 1 | 23.7 |
-| XSPD | nfet_06v0 | 1 | 0.7 | 1 | 4.6 |
+| XSPD | nfet_06v0 | 1 | 1 | 1 | 5.3 |
 
-Device area 181 um2; block estimate x2.2 = **397 um2**.
+Device area 181 um2; block estimate x2.2 = **399 um2**.
 
 #### `bypass_rb` (macros/pad_ref_rb/netlist/source/pad_ref_rb.spice)
 
@@ -226,9 +227,9 @@ Device area 1994 um2; block estimate x2.2 = **4387 um2**.
 
 | Device | Type | W (um) | L (um) | nf | est. area (um2) |
 |---|---|---|---|---|---|
-| Xt | instance of `bias_tree_rb` | | | | 329 |
-| Xc | instance of `vcm_rb` | | | | 1032 |
+| Xt | instance of `bias_tree_rb` | | | | 331 |
+| Xc | instance of `vcm_rb` | | | | 1033 |
 | Xr | instance of `vref_s2d_rb` | | | | 181 |
 | Xb | instance of `bypass_rb` | | | | 1994 |
 
-Device area 3536 um2; block estimate x2.2 = **7779 um2**.
+Device area 3540 um2; block estimate x2.2 = **7787 um2**.

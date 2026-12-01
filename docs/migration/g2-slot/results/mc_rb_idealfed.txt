@@ -1,0 +1,2 @@
+rb ideal-fed (iref = ideal 5 uA), typical 27 C 3.3 V, 40 runs: vref mean 0.6035 V sigma 5.2 mV; vcm mean 1.3139 V sigma 4.7 mV
+(command: inline loop over mc.mc_deck(rb_sweep.deck('typical',27,3.3,'ideal'), seed) for seed 1..40, g2-slot 2026-12-01)

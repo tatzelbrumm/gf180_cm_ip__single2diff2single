@@ -20,9 +20,9 @@
 
 * bias_tree_rb: the lines at the pad devices' current densities (as IHP).
 .subckt bias_tree_rb vdd vss iref ni vbp vbnc en en_b
-XTGN iref en ni vss nfet_06v0 W=1u L=0.7u nf=1
-XTGP ni en_b iref vdd pfet_06v0 W=1u L=0.6u nf=1
-XTDN ni en_b vss vss nfet_06v0 W=1u L=0.7u nf=1
+XTGN iref en ni vss nfet_06v0 W=1u L=1u nf=1
+XTGP ni en_b iref vdd pfet_06v0 W=1u L=1u nf=1
+XTDN ni en_b vss vss nfet_06v0 W=1u L=1u nf=1
 XNI ni ni vss vss nfet_06v0 W=6u L=6u nf=1
 XNBP vbp ni vss vss nfet_06v0 W=2.4u L=6u nf=1
 XBP vbp vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
@@ -51,7 +51,7 @@ XBB vcm vcm bt bt pfet_06v0 W=20u L=1u nf=2
 XBD bd bd vss vss nfet_06v0 W=6u L=6u nf=1
 XBM vcm bd vss vss nfet_06v0 W=6u L=6u nf=1
 XCB vcm vss cap_nmos_06v0_b c_width=12u c_length=12u
-XSPD vcm en_b vss vss nfet_06v0 W=1u L=0.7u nf=1
+XSPD vcm en_b vss vss nfet_06v0 W=1u L=1u nf=1
 XMDT1 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
 XMDT0 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
 XMDM1 vss bd vss vss nfet_06v0 W=2u L=6u nf=1
@@ -62,7 +62,7 @@ XMDM0 vss bd vss vss nfet_06v0 W=2u L=6u nf=1
 .subckt vref_s2d_rb vdd vss ni vbnc vref en_b
 XF vdd vbnc vref vss nfet_06v0 W=40u L=2u nf=4
 XSF vref ni vss vss nfet_06v0 W=2u L=6u nf=1
-XSPD vref en_b vss vss nfet_06v0 W=1u L=0.7u nf=1
+XSPD vref en_b vss vss nfet_06v0 W=1u L=1u nf=1
 .ends vref_s2d_rb
 
 * bypass_rb: bypass capacitors to vss (IHP gate areas: vref 1297 um2, vcm 576 um2 + CB 144 um2 in vcm_rb).
