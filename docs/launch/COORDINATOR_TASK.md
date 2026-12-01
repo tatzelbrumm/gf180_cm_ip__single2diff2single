@@ -73,9 +73,15 @@ it together): keep these running first, in this order: `g1-klayout-flow`, `g1-pa
 - **Back-annotation:** when a layout session reports a forced change, the schematic session gets it and reruns its
   checks.
 
-## 4. Timetable and decision points
+## 4. Latest dates (worst case) and decision points
 
-| When (UTC) | What must exist | If not |
+**These are the latest acceptable times, not targets** (owner, 2026-12-01: the schedule "should be just worst
+case"). Every next step starts as soon as its inputs exist: an integration session the moment a block's device
+table and primitives are on `migration`, the harness session the moment a first block layout is there, even on
+1 December. Do not hold anything back to match a row of this table; use the rows only to decide when a fallback
+must be called.
+
+| At the latest (UTC) | What must exist | If not |
 | --- | --- | --- |
 | 2 December, 06:00 | the KLayout flow decision; pad subcircuits and room map; first device tables of all three schematic sessions; one clean primitive from each array session; one switch and one level shifter in the macro library | find out why, give the blocked session the assumption it needs, and tell the owner |
 | 2 December, 18:00 | schematics pass their typical-corner checks; primitives regenerated from the device tables; the three integration sessions running | start the integration of whichever block is ready; do not wait for the others |
