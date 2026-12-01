@@ -1,0 +1,4046 @@
+<!--
+SPDX-FileCopyrightText: 2026 Christoph Maier
+SPDX-License-Identifier: Apache-2.0
+-->
+# Migration g1-test-decks: acceptance decks
+
+Session `session_01XU3KH5VcVZn4fAksGFB2A4`, Claude (configured model `claude-opus-5-5`; the serving model may differ).
+Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
+tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
+The internal reasoning trace is not included.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:14; later turns are not in this file.
+
+## Turn 1 — 16:04
+
+**User:**
+
+You are the session `g1-test-decks` of the gf180mcuD migration. Read `docs/launch/COMMON_RULES.md` and then `docs/launch/G1_test_decks_TASK.md` on the branch `migration` of this repository, completely, and follow them. Create your branch `claude/g1-test-decks` from `migration` and push only there and to your notes folder on `sudel_buecher`.
+
+**Assistant:**
+
+*[Ran a command (in the cloud container; 188 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch origin migration sudel_buecher 2>&1 | tail -2; git branch -a; git show origin/migration:docs/launch/COMMON_RULES.md; echo ======; git show origin/migration:docs/launch/G1_test_decks_TASK.md
+```
+
+</details>
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -5 claude/g1-test-decks; echo; git log --oneline -8 origin/claude/g1-test-decks; echo; git log --oneline -5 origin/migration; git merge-base origin/migration origin/claude/g1-test-decks; git status | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user && git -C gf180_cm_ip__single2diff2single show origin/sudel_buecher --stat | head; git -C gf180_cm_ip__single2diff2single ls-tree -r --name-only origin/sudel_buecher | grep -i "migration/" | head -50
+```
+
+</details>
+
+Fresh start. Merge migration in, set up env, and fetch the IHP sources.
+
+*[Ran a command (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge --no-edit origin/migration | tail -1; pip install --break-system-packages docopt-ng 2>&1 | tail -1; export USER=root; which ngspice cace xschem klayout magic; ls /foss/pdks 2>&1; cat .designinit; cd /home/user && (git clone -q -b claude/c4-replica-bias https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single ihp 2>&1; git clone -q https://github.com/tatzelbrumm/sg13cmos5l_cm_slot7 slot7 2>&1) ; ls
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 95 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/ihp && ls macros; for d in sg13cmos5l_IOPadSingle2Diff sg13cmos5l_IOPadDiff2Single pad_ref_rb en_ctrl_3v3; do echo "== $d"; find macros/$d/verification/cace -maxdepth 2 | grep -v runs | head -40; done; ls docs/slot7_hookup/tier1
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1057 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/ihp/macros/sg13cmos5l_IOPadSingle2Diff/verification/cace && cat sg13cmos5l_IOPadSingle2Diff.yaml
+```
+
+</details>
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/ihp/macros/sg13cmos5l_IOPadSingle2Diff/verification/cace/templates && cat sg13cmos5l_IOPadSingle2Diff_tb_dc.sch | grep -v "^N \|^C {lab\|^T " | head -150
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 91 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^## 8/,/^## 9/p' HANDOVER_gf180_migration.md; ls macros macros/*/verification/cace/ docs;
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^## 3/,/^## 4/p' docs/MIGRATION_ASSESSMENT_AND_PLAN.md
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pip show cace 2>/dev/null | head -3; python3 -c "import cace,os;print(os.path.dirname(cace.__file__))"; d=$(python3 -c "import cace,os;print(os.path.dirname(cace.__file__))"); grep -rn "\.spice'\|endswith('.sch\|\.sch'" $d --include=*.py | head -20
+```
+
+</details>
+
+Reading the IHP decks and setting up the toolchain; next I build the input-pad deck with behavioural models.
+
+*[Ran a command (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+head -1 /usr/local/bin/cace; cat /usr/local/bin/cace | head -12; ls /foss/pdks/gf180mcuD/libs.tech/ngspice/ | head;
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+d=$(python3.12 -c "import cace,os;print(os.path.dirname(cace.__file__))"); echo $d; python3.12 -m pip show cace | head -2; ls $d $d/common; grep -rn "\.spice\b" $d/parameter/*.py | head -20
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 126 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+d=/usr/local/lib/python3.12/dist-packages/cace; sed -n 340,400p $d/parameter/parameter_ngspice.py; sed -n 545,600p $d/parameter/parameter_ngspice.py; grep -n "def regenerate_netlists\|schematic\b.*exist\|need_schem\|newer\|getmtime" $d/common/cace_regenerate.py | head -30
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 140 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+d=/usr/local/lib/python3.12/dist-packages/cace; sed -n 480,560p $d/common/cace_regenerate.py; sed -n 782,840p $d/common/cace_regenerate.py
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 43 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+d=/usr/local/lib/python3.12/dist-packages/cace; sed -n 560,600p $d/common/cace_regenerate.py; grep -rn "regenerate_netlists" $d --include=*.py | grep -v "def ";
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+d=/usr/local/lib/python3.12/dist-packages/cace; sed -n 635,670p $d/parameter/parameter_manager.py
+```
+
+</details>
+
+Confirmed CACE 2.11 needs `.sch` templates and a DUT netlist; I'll feed behavioural models in as the DUT netlist. Now reading the output-pad deck.
+
+*[Ran a command (in the cloud container; 123 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/ihp/macros/sg13cmos5l_IOPadDiff2Single/verification/cace && sed -n 1,40p sg13cmos5l_IOPadDiff2Single.yaml | grep "^#"; python3 - <<'E'
+import yaml
+for f in ["sg13cmos5l_IOPadDiff2Single.yaml"]:
+  d=yaml.safe_load(open(f))
+  print(list(d['pins']), {k:v.get('typical') for k,v in d['default_conditions'].items()})
+  for p,v in d['parameters'].items():
+    t=v.get('tool');tt=t.get('ngspice',{}) if isinstance(t,dict) else t
+    print('##',p, tt.get('template') if isinstance(tt,dict) else tt, {c:(x.get('enumerate') or [x.get('minimum'),x.get('typical'),x.get('maximum')]) for c,x in v.get('conditions',{}).items()})
+    for s,l in v.get('spec',{}).items():
+      print('   ',s,l.get('unit',''),[l.get(k,{}).get('value') for k in ('minimum','typical','maximum')],'|',l.get('description',l.get('display')))
+E
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/sp && cd /home/user/ihp/macros && for f in sg13cmos5l_IOPadDiff2Single/verification/cace/templates/*_tb_{ac,tran,thd,drive,pd,enable,noise}.sch; do echo "=== $f"; awk '/name=NGSPICE/,/^"}/' $f; done > /var/tmp/claude-0/sp/d2s_ng.txt; wc -l /var/tmp/claude-0/sp/d2s_ng.txt; awk '/name=SOURCES/,/^"}/' sg13cmos5l_IOPadDiff2Single/verification/cace/templates/*_tb_dc.sch; awk '/name=NGSPICE/,/^"}/' sg13cmos5l_IOPadDiff2Single/verification/cace/templates/*_tb_dc.sch
+```
+
+</details>
+
+*[Read d2s_ng.txt (in the cloud container; 199 lines of output).]*
+
+*[Ran a command (in the cloud container; 88 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace && ls templates results results/*; awk '/name=MODEL/,/^"}/' templates/*_tb_dc.sch; grep -n "^\.lib\|^\.LIB" /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice | head -60; cat /foss/pdks/gf180mcuD/libs.tech/ngspice/.spiceinit 2>/dev/null; cat ../../../../.gitignore 2>/dev/null | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 101 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 100,170p /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice; sed -n 406,520p /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice | grep -n "lib\|corner\|res_" | head -30
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && ls docs/launch docs/migration/*; grep -n -i "pin\b\|pins\|port" docs/launch/*PAD*TASK.md docs/launch/*pad*TASK.md 2>/dev/null | head -30
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 84 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat docs/launch/G2_input_pad_TASK.md docs/launch/G2_output_pad_TASK.md | sed -n 1,200p | grep -v "^$"; grep -n "g1-test-decks\|SPEC\|deck" docs/launch/G2_slot_TASK.md docs/migration/coordinator/*.md | head -20
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cace --help 2>&1 | head -60; ls /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/ /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/*
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+(apt-get install -y python3-tk >/tmp/apt.log 2>&1 || (apt-get update >/dev/null 2>&1 && apt-get install -y python3-tk > /tmp/apt.log 2>&1)); tail -2 /tmp/apt.log; cace --help 2>&1 | head -50
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn -i "tkinter\|tk shim\|python3-tk" docs HANDOVER* scripts 2>/dev/null | head; git log origin/sudel_buecher --oneline | head -3; git grep -n -i tkinter origin/sudel_buecher -- | head -5
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/tkstub/tkinter && cd /var/tmp/claude-0/tkstub/tkinter && cat > __init__.py <<'E'
+# Stub tkinter so that CACE's batch CLI imports in a container without Tk (no GUI is used).
+import sys, types
+TkVersion = 8.6
+TclVersion = 8.6
+class _Dummy:
+    def __init__(self, *a, **k): pass
+    def __getattr__(self, n): return _Dummy()
+    def __call__(self, *a, **k): return _Dummy()
+def __getattr__(name):
+    return type(name, (_Dummy,), {})
+for sub in ("filedialog", "font", "messagebox", "simpledialog", "ttk", "constants", "scrolledtext", "colorchooser"):
+    m = types.ModuleType("tkinter." + sub)
+    m.__getattr__ = __getattr__
+    sys.modules["tkinter." + sub] = m
+    globals()[sub] = m
+E
+PYTHONPATH=/var/tmp/claude-0/tkstub cace --help 2>&1 | head -60
+```
+
+</details>
+
+Cace's CLI imports Tk, which isn't installed; working around it with a stub module, then building the decks.
+
+*[Ran a command (in the cloud container; 46 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tkstub && cat > sitecustomize.py <<'E'
+# Lets CACE's batch CLI run without Tk: replaces matplotlib's TkAgg backend module by a stub (no GUI is used).
+import sys, types
+m = types.ModuleType("matplotlib.backends.backend_tkagg")
+class FigureCanvasTkAgg:
+    def __init__(self, *a, **k): raise RuntimeError("Tk GUI not available")
+class NavigationToolbar2Tk(FigureCanvasTkAgg): pass
+m.FigureCanvasTkAgg = FigureCanvasTkAgg
+m.NavigationToolbar2Tk = NavigationToolbar2Tk
+sys.modules["matplotlib.backends.backend_tkagg"] = m
+E
+PYTHONPATH=/var/tmp/claude-0/tkstub cace --help 2>&1 | tail -45
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i "subckt ppolyf_u_1k\b\|subckt ppolyf_u_1k " -A12 /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.spice | head -30; nproc
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 73 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,80p docs/launch/G2_slot_TASK.md; grep -n "macros/" docs/launch/L1_logic_macros_TASK.md | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-remote origin 2>/dev/null | grep -v "refs/pull" | awk '{print $2}'
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 82 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-slot && git diff --stat origin/migration...origin/claude/g2-slot | tail -20; git show origin/claude/g2-slot:docs/migration/g2-slot/INTERFACE.md 2>/dev/null | head -80
+```
+
+</details>
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/ngspice; grep -n "sw_stat\|mc_skew\|fets_mm\b" sm141064.ngspice design.ngspice | head -20; grep -n "^.lib fets_mm" -A15 sm141064.spice | head -20; cat design.ngspice | head -30
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/ngspice; grep -n "statistical\|sw_stat_global\b" *.ngspice | head; grep -n "^\.param.*sw_stat\|res_mc_skew\|\.lib res_statistical_par" -A3 sm141064.spice | head -20
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/ngspice; grep -n "^\.lib [a-z_]*$" sm141064.ngspice | awk '{print $2}' | tr '\n' ' '; echo; sed -n 55,70p design.ngspice; cat .spiceinit 2>/dev/null || ls -a
+```
+
+</details>
+
+Now writing the shared pieces: the `iref` source (ideal 5 µA or unit-resistor placeholder) and the CACE runner.
+
+*[Ran a command (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance && cd /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance && cat > iref_source.spice <<'E'
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+*
+* acc_iref: the reference current for the acceptance decks (g1-test-decks).
+*   sel = 0  constant ideal current i0 (5 uA), sourced from vsup into out
+*   sel = 1  placeholder for the slot's reference until g2-slot delivers it: the current that a fixed voltage vu
+*            drives through the unit resistor (150 kOhm of ppolyf_u_1k, IHP unit_r2) of the SAME corner and
+*            temperature as the pads; vu is chosen so that typical / 27 C gives 5 uA (scripts/acceptance/README.md)
+*   sel = 2  the slot's real reference: reserved; when g2-slot publishes its netlist, replace the B source term
+*            for sel = 2 by its output (see README.md, "Hooking up the slot reference")
+*   on  = 0  the slot leg is off (high impedance, 0 A): power-down states
+* The source is ideal (no compliance limit), so the pad decides the node voltage of out.
+.subckt acc_iref out vsup vss sel=0 i0=5u vu=0.7575 on=1
+Vu ru vss dc {vu}
+Xru ru rb vss ppolyf_u_1k r_width=2e-6 r_length=300e-6
+Vrs rb vss dc 0
+Bout vsup out I = {on} * ( {sel} < 0.5 ? {i0} : i(Vrs) )
+Rpar out vss 1e15
+.ends acc_iref
+E
+mkdir -p /var/tmp/claude-0/sp/rtest && cd /var/tmp/claude-0/sp/rtest && for c in typical ss ff; do for t in -40 27 125; do cat > t.sp <<E
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_$c
+.include /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/iref_source.spice
+.temp $t
+X1 o vs 0 acc_iref sel=1
+Vs vs 0 3.3
+Vo o 0 1
+.control
+op
+echo RES $c $t \$&@b.x1.bout[i] 
+.endc
+.end
+E
+ngspice -b t.sp 2>&1 | grep RES; done; done
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/vu=0.7575/vu=0.7603/' /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/iref_source.spice; d=/usr/local/lib/python3.12/dist-packages/cace; grep -n "summary\|\.md'\|\.md\"" $d/cace_cli.py | head -20; grep -n "def \|csv" $d/common/cace_write.py | head -40
+```
+
+</details>
+
+*[Wrote run_deck.py (in the cloud container; 1 lines of output).  
+Edited run_deck.py (in the cloud container; 1 lines of output).]*
+
+*[Ran a command (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/tkstub && cp /var/tmp/claude-0/tkstub/sitecustomize.py /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/tkstub/; rm -rf /var/tmp/claude-0/tkstub/tkinter; d=/usr/local/lib/python3.12/dist-packages/cace; grep -n '"templates"\|templates' $d/common/cace_read.py | head; grep -rn "paths\[\"templates\"\]\|paths\['templates'\]" $d --include=*.py | head -5
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+d=/usr/local/lib/python3.12/dist-packages/cace; grep -n "root\b\|abspath\|chdir" $d/common/cace_read.py $d/parameter/parameter_manager.py | head -30
+```
+
+</details>
+
+Runner written. Now the input pad's ideal behavioural model.
+
+*[Ran a command (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/{models,templates,results} && cd $_/../models && cat > gf180mcu_IOPadSingle2Diff_ideal.spice <<'E'
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+*
+* gf180mcu_IOPadSingle2Diff, IDEAL behavioural model (g1-test-decks): controlled sources only.
+* Purpose: proves the acceptance deck (it must pass every limit on this model). Not a design.
+*   outp - outn = 2 (pad - vref), (outp + outn)/2 = vcm, both through a two-pole loop
+*   L(s) = wu/s * 1/(1 + s/p2), p2 = 2 wu (phase margin 63.4 deg), fu = wu/2pi = 3 MHz * k, k = iref / 5 uA:
+*   the bandwidth and the ring current follow iref (as a gm-C amplifier would), the gain does not.
+*   Ring current from DVDD: 16 * iref (80 uA at 5 uA). VDD current: 0.
+*   Disabled (en_3v3 low, en_3v3_b ignored, as g2-slot INTERFACE.md section 2 requires): no ring current,
+*   outputs tied to vcm through 1 kOhm, enable time constant 0.3 us.
+*   Pad: 110 Ohm and diodes to DVDD / DVSS (the protection block of the gutted pad), no other leakage.
+*   iref is sunk in a "diode": 0.9 V + 10 kOhm * i to DVSS.
+*   Small deliberate non-idealities so that the dB measures stay finite: supply feedthrough 2e-5 of DVDD into
+*   the differential output (PSRR 100 dB input-referred), 1e-5 of the input common mode (CMRR about 106 dB),
+*   1e-3 of DVDD into the output common mode (-60 dB).
+*   Noise: none of its own (only the source resistance of the testbench).
+* Pins as docs/launch/G2_input_pad_TASK.md: DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b
+.subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b
+.param a0=2 fu0=3e6 cint=1e-12
+* ---- input protection: 110 Ohm series, diodes to the rails
+Rprot pad ana 110
+Dp ana DVDD dprot
+Dn DVSS ana dprot
+.model dprot d is=1e-16 n=1.0 rs=5
+* ---- iref sink and bias factor k = iref / 5 uA
+Rir iref irs 10k
+Vir irs irm dc 0
+Eir irm DVSS vol = '0.9'
+Bk kk 0 V = max(i(Vir), 0) / 5e-6
+* ---- enable: en_3v3 against VDD/2, ring side needs DVDD > 1.5 V; first-order 0.3 us
+Ben enr 0 V = ( v(en_3v3, VSS) > 0.5*v(VDD, VSS) && v(DVDD, DVSS) > 1.5 ) ? 1 : 0
+Ren enr enf 300k
+Cen enf 0 1p
+* ---- differential loop: target 2 (ana - vref), integrator gm/C, second pole p2 = 2 wu (both scale with k)
+Be ed 0 V = a0*v(ana, vref) + 1e-5*0.5*(v(ana, DVSS) + v(vref, DVSS)) + 2e-5*v(DVDD, DVSS) - v(d2)
+Gi 0 d1 cur = v(enf) * v(kk) * 2*pi*fu0*cint * v(ed)
+Ci d1 0 {cint}
+Rl d1 0 1e13
+Gp 0 d2 cur = (v(d1) - v(d2)) * v(kk) * 2*pi*2*fu0*cint
+Cp d2 0 {cint}
+Rl2 d2 0 1e13
+* ---- common-mode loop: same structure, ideal gain 1 to vcm (plus 1e-3 of DVDD)
+Bec ec 0 V = v(vcm, DVSS) + 1e-3*v(DVDD, DVSS) - v(c2)
+Gci 0 c1 cur = v(kk) * 2*pi*fu0*cint * v(ec) * (1 - 1e-9) + 1e-9 * v(ec) * 2*pi*fu0*cint
+Cci c1 0 {cint}
+Rcl c1 0 1e13
+Gcp 0 c2 cur = (v(c1) - v(c2)) * v(kk) * 2*pi*2*fu0*cint + 1e-9*(v(c1) - v(c2))
+Ccp c2 0 {cint}
+Rcl2 c2 0 1e13
+* ---- outputs: vcm when disabled, clipped 0.2 V inside the ring, 50 Ohm
+Bop op 0 V = min(max( v(enf)*(v(c2) + 0.5*v(d2)) + (1 - v(enf))*v(vcm, DVSS), 0.2), v(DVDD, DVSS) - 0.2) + v(DVSS)
+Bon on 0 V = min(max( v(enf)*(v(c2) - 0.5*v(d2)) + (1 - v(enf))*v(vcm, DVSS), 0.2), v(DVDD, DVSS) - 0.2) + v(DVSS)
+Rop op outp 50
+Ron on outn 50
+* ---- ring current: 16 iref when enabled, plus 1 nA leakage
+Bio DVDD DVSS I = v(enf) * 16 * max(i(Vir), 0) + 1e-9
+* ---- 3.3 V side: gate inputs only
+Rgen en_3v3 VSS 1e12
+Rgenb en_3v3_b VSS 1e12
+Rvcm vcm DVSS 1e12
+Rvref vref DVSS 1e12
+.ends gf180mcu_IOPadSingle2Diff
+E
+sed -e 's/IDEAL behavioural model/DELIBERATELY WRONG behavioural model/' -e 's/^\.param a0=2 /.param a0=1.96 /' -e 's/^\* Purpose: proves.*/* Purpose: the acceptance deck must FAIL on this model: the gain is 1.96, 2 % below the ideal 2. Otherwise\n* identical to gf180mcu_IOPadSingle2Diff_ideal.spice./' gf180mcu_IOPadSingle2Diff_ideal.spice > gf180mcu_IOPadSingle2Diff_wrong.spice; diff gf180mcu_IOPadSingle2Diff_ideal.spice gf180mcu_IOPadSingle2Diff_wrong.spice
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/models && for f in *_ideal.spice *_wrong.spice; do python3 - "$f" <<'E'
+import sys
+f=sys.argv[1]; s=open(f).read()
+s=s.replace("Gci 0 c1 cur = v(kk) * 2*pi*fu0*cint * v(ec) * (1 - 1e-9) + 1e-9 * v(ec) * 2*pi*fu0*cint","Gci 0 c1 cur = v(kk) * 2*pi*fu0*cint * v(ec)")
+s=s.replace("Gcp 0 c2 cur = (v(c1) - v(c2)) * v(kk) * 2*pi*2*fu0*cint + 1e-9*(v(c1) - v(c2))","Gcp 0 c2 cur = (v(c1) - v(c2)) * v(kk) * 2*pi*2*fu0*cint")
+open(f,'w').write(s)
+E
+done; grep -n "Gci\|Gcp" *.spice
+```
+
+</details>
+
+*[Ran a command (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/ihp/macros/sg13cmos5l_IOPadSingle2Diff/verification/cace/templates && for f in *_tb_{range,ac,tran,noise,pd,enable}.sch; do echo "=== $f"; awk '/name=NGSPICE/,/^"}/' $f | sed -n '3,200p' | grep -v "^\.include\|^\.temp\|^\.option\|^\"}"; awk '/name=SOURCES/,/^"}/' $f | grep -v "^\*" | grep -i "ac 1\|pulse\|pdstate\|vpad\|Rf\|Itest" ; done
+```
+
+</details>
+
+*[Wrote make_templates.py (in the cloud container; 1 lines of output).]*
+
+Writing the input-pad templates (sources shared through an include, one `.tb` source per check).
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/templates/src && cd $_ && cat > head_model.inc <<'E'
+** BLOCK MODEL
+* ---- gf180mcuD models: MOS corner, resistor / MOS-cap / diode corners, mismatch switch (sm141064.ngspice)
+.include CACE{PDK_ROOT}/CACE{PDK}/libs.tech/ngspice/design.ngspice
+.lib CACE{PDK_ROOT}/CACE{PDK}/libs.tech/ngspice/sm141064.ngspice CACE{corner_mos=typical}
+.lib CACE{PDK_ROOT}/CACE{PDK}/libs.tech/ngspice/sm141064.ngspice res_CACE{corner_r=typical}
+.lib CACE{PDK_ROOT}/CACE{PDK}/libs.tech/ngspice/sm141064.ngspice moscap_CACE{corner_cap=typical}
+.lib CACE{PDK_ROOT}/CACE{PDK}/libs.tech/ngspice/sm141064.ngspice diode_CACE{corner_dio=typical}
+.param sw_stat_mismatch=CACE{mismatch=0}
+* ---- reference current: iref_sel 0 = ideal i_ref, 1 = unit-resistor placeholder of the slot reference
+.include CACE{root}/../../scripts/acceptance/iref_source.spice
+E
+cat > head_s2d.inc <<'E'
+** INCLUDE head_model.inc
+** BLOCK SOURCES
+* ---- ring DVDD / DVSS (3.0 ... 5.5 V), pad 3.3 V side VDD / VSS (always on), slot vdd_5v0 = ring behind its switch
+VDVDD dvdd 0 dc CACE{vdd} ac 0
+VDVSS dvss 0 dc 0 ac 0
+VVDD vdd3 0 dc CACE{vddio=3.3}
+Vslot vslot 0 dc CACE{vdd}
+* ---- iref sourced into the pad from the slot leg
+Xir iref vslot 0 acc_iref sel=CACE{iref_sel=0} i0=CACE{i_ref=5e-6} on=CACE{iref_on=1}
+* ---- enable (3.3 V logic) and its complement
+Ven en 0 dc CACE{ven=3.3}
+Venb enb 0 dc CACE{venb=0}
+* ---- gate voltages from the slot's replica bias; the input: pad source = vref + u, through rsrc
+Vref vref 0 dc CACE{v_ref=1.2} ac 0
+Vcm vcm 0 dc CACE{v_cm=1.2} ac 0
+Vu u 0 dc 0 ac 0
+Ein vsrc vref u 0 1
+Rsrc vsrc pad CACE{rsrc=50}
+* ---- load per output (next stage, routing; cload in pF)
+Cp outp 0 CACE[CACE{cload=0.5}*1e-12]
+Cn outn 0 CACE[CACE{cload=0.5}*1e-12]
+* ---- the block under test (pins of docs/launch/G2_input_pad_TASK.md)
+XDUT dvdd dvss vdd3 0 pad outp outn vcm vref iref en enb gf180mcu_IOPadSingle2Diff
+E
+OPTS='.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]'
+cat > tb_dc.tb <<E
+** INCLUDE head_s2d.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+$OPTS
+.option warn=1
+.control
+save v(outp) v(outn) v(vcm) v(u) i(VDVDD) i(VVDD)
+dc Vu -CACE{umax=0.5} CACE{umax=0.5} 0.005
+let vd = v(outp) - v(outn)
+let vc = (v(outp) + v(outn))/2 - v(vcm)
+meas dc vdp find vd at=0.1
+meas dc vdm find vd at=-0.1
+meas dc vd0 find vd at=0
+meas dc vc0 find vc at=0
+* small-signal gain (ideally 2), offset referred to the input, output common-mode error
+let Gain = (vdp - vdm)/0.2
+let Vos_in = vd0/Gain
+let Vcm_err = vc0
+* integral nonlinearity referred to the input: max deviation from the small-signal line over +-umax
+let dev = abs(vd - vd0 - Gain*v(u))/Gain
+meas dc INL max dev
+* ring current and 3.3 V-side current at u = 0
+let iio = -i(VDVDD)
+meas dc Iio find iio at=0
+let ic = -i(VVDD)
+meas dc Icore find ic at=0
+echo \$&Gain \$&Vos_in \$&INL \$&Vcm_err \$&Iio \$&Icore > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_range.tb <<E
+** INCLUDE head_s2d.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+$OPTS
+.option warn=1
+.control
+save v(pad) v(outp) v(outn) v(u)
+dc Vu CACE[-CACE{v_ref=1.2}] CACE[CACE{vdd} - CACE{v_ref=1.2}] 0.01
+let vd = v(outp) - v(outn)
+meas dc vdp find vd at=0.1
+meas dc vdm find vd at=-0.1
+meas dc vd0 find vd at=0
+let Gain = (vdp - vdm)/0.2
+let err = abs(vd - vd0 - Gain*v(u))/Gain
+* the contiguous range around u = 0 that is linear to 1 mV (input-referred); the sweep ends by default
+let ulo = -CACE{v_ref=1.2}
+let uhi = CACE[CACE{vdd} - CACE{v_ref=1.2}]
+meas dc ulo when err=1m fall=last to=0
+meas dc uhi when err=1m rise=1 from=0
+let Vin_min = ulo + CACE{v_ref=1.2}
+let Vin_max = uhi + CACE{v_ref=1.2}
+echo \$&Vin_min \$&Vin_max > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_ac.tb <<E
+** INCLUDE head_s2d.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+$OPTS
+.option warn=1
+.control
+save v(outp) v(outn)
+* ---- differential: closed-loop gain, -3 dB, equivalent phase margin from H = 2 L/(1 + L)
+alter @Vu[acmag] = 1
+ac dec 50 10 1G
+let H = v(outp) - v(outn)
+let A = mag(H)
+meas ac a1k find A at=1k
+meas ac a100k find A at=100k
+let a3 = a1k/sqrt(2)
+let f3dB = 1e12
+meas ac f3dB when A=a3 fall=1
+let Acl_dB = 20*log10(a1k)
+let L = H/(2 - H)
+let Lm = mag(L)
+let Lp = 180/pi*cph(L)
+let fc = 1e12
+meas ac fc when Lm=1 fall=1
+meas ac lpc find Lp at=fc
+let PM_eq = 180 + lpc
+set s_a1k = \$&a1k
+set s_a100k = \$&a100k
+set s_f3 = \$&f3dB
+set s_acl = \$&Acl_dB
+set s_pm = \$&PM_eq
+* ---- common mode: vcm -> (outp + outn)/2, equivalent phase margin from Hc = L/(1 + L)
+alter @Vu[acmag] = 0
+alter @Vcm[acmag] = 1
+ac dec 50 10 1G
+let Hc = (v(outp) + v(outn))/2
+let Lc = Hc/(1 - Hc)
+let Lcm = mag(Lc)
+let Lcp = 180/pi*cph(Lc)
+let fcc = 1e12
+meas ac fcc when Lcm=1 fall=1
+meas ac lpcc find Lcp at=fcc
+let PMcm_eq = 180 + lpcc
+set s_pmc = \$&PMcm_eq
+* ---- ring supply DVDD: differential (input-referred) and common mode
+alter @Vcm[acmag] = 0
+alter @VDVDD[acmag] = 1
+ac dec 50 10 1G
+let A = mag(v(outp) - v(outn))
+let C = mag((v(outp) + v(outn))/2)
+meas ac p1k find A at=1k
+meas ac p100k find A at=100k
+meas ac c1k find C at=1k
+set s_pp1k = \$&p1k
+set s_pp100k = \$&p100k
+set s_cvdd = \$&c1k
+* ---- ring ground DVSS
+alter @VDVDD[acmag] = 0
+alter @VDVSS[acmag] = 1
+ac dec 50 10 1G
+let A = mag(v(outp) - v(outn))
+meas ac n1k find A at=1k
+meas ac n100k find A at=100k
+set s_pn1k = \$&n1k
+set s_pn100k = \$&n100k
+* ---- common mode at the input: pad and vref together (Ein follows vref)
+alter @VDVSS[acmag] = 0
+alter @Vref[acmag] = 1
+ac dec 50 10 1G
+let A = mag(v(outp) - v(outn))
+meas ac m1k find A at=1k
+let Acl_dB = \$s_acl
+let f3dB = \$s_f3
+let PM_eq = \$s_pm
+let PMcm_eq = \$s_pmc
+let PSRRp_1k = 20*log10(\$s_a1k/\$s_pp1k)
+let PSRRp_100k = 20*log10(\$s_a100k/\$s_pp100k)
+let PSRRn_1k = 20*log10(\$s_a1k/\$s_pn1k)
+let PSRRn_100k = 20*log10(\$s_a100k/\$s_pn100k)
+let CMRR_1k = 20*log10(\$s_a1k/m1k)
+let CMvdd_1k = 20*log10(\$s_cvdd)
+echo \$&Acl_dB \$&f3dB \$&PM_eq \$&PMcm_eq \$&PSRRp_1k \$&PSRRp_100k \$&PSRRn_1k \$&PSRRn_100k \$&CMRR_1k \$&CMvdd_1k > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_tran.tb <<E
+** INCLUDE head_s2d.inc
+** BLOCK STEP
+* ---- input step u = -vstep/2 -> +vstep/2 at 1 us
+.alter_marker_none
+Vstep us 0 pulse(CACE[-CACE{vstep=0.5}/2] CACE[CACE{vstep=0.5}/2] 1u 1n 1n 4u 10u)
+Eus uu 0 us 0 1
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+$OPTS
+.option warn=1
+.control
+alter @Vu[dc] = 0
+save v(outp) v(outn) v(vcm)
+tran 1n 5u
+let vd = v(outp) - v(outn)
+let vc = (v(outp) + v(outn))/2 - v(vcm)
+meas tran vlo find vd at=0.99u
+meas tran vhi find vd at=4.9u
+let v10 = vlo + 0.1*(vhi - vlo)
+let v90 = vlo + 0.9*(vhi - vlo)
+meas tran t10 when vd=v10 rise=1
+meas tran t90 when vd=v90 rise=1
+let t_rise = t90 - t10
+let band = 0.01*abs(vhi - vlo)
+let dev = abs(vd - vhi)
+meas tran tlast when dev=band cross=last
+let t_settle = tlast - 1.0005u
+meas tran vdmax max vd from=1u to=4.9u
+let Overshoot = (vdmax - vhi)/(vhi - vlo)
+let avc = abs(vc)
+meas tran Vcm_dev max avc from=1u to=4.9u
+echo \$&t_rise \$&t_settle \$&Overshoot \$&Vcm_dev > CACE{filename}_CACE{N}.data
+.endc
+E
+echo ok
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/^Vu u 0 dc 0 ac 0$/Vu u 0 dc CACE{u0=0} ac 0 pulse(CACE[CACE{u0=0} - CACE{vstep=0}\/2] CACE[CACE{u0=0} + CACE{vstep=0}\/2] 1u 1n 1n 4u 10u)/' head_s2d.inc && grep -n "^Vu" head_s2d.inc && python3 - <<'E'
+s=open('tb_tran.tb').read()
+a=s.index('** BLOCK STEP'); b=s.index('** BLOCK NGSPICE')
+s=s[:a]+s[b:]
+s=s.replace("alter @Vu[dc] = 0\n","")
+open('tb_tran.tb','w').write(s)
+E
+OPTS='.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]'
+cat > tb_noise.tb <<E
+** INCLUDE head_s2d.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+$OPTS
+.option warn=1
+.control
+* ---- noise referred to u (includes rsrc), differential output
+noise v(outp,outn) Vu dec 20 10 10meg
+setplot noise2
+let Vn_out = onoise_total
+set s_vn = \$&Vn_out
+noise v(outp,outn) Vu lin 1 1k 1k
+let En_1k = inoise_spectrum[0]
+set s_e1 = \$&En_1k
+noise v(outp,outn) Vu lin 1 100k 100k
+let En_100k = inoise_spectrum[0]
+let En_1k = \$s_e1
+let Vn_out = \$s_vn
+echo \$&En_1k \$&En_100k \$&Vn_out > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_pd.tb <<'E'
+** INCLUDE head_model.inc
+** BLOCK SOURCES
+* ---- power-down states (pdstate), ring up at vdd, pad held by a source at vpad_rel * vdd:
+*   0  en_3v3 low, en_3v3_b high (slot powered, pad disabled); vcm, vref held at their values
+*   1  slot vdd_3v3 off: en_3v3 = en_3v3_b = 0 (undriven, 1 MOhm to ground); vcm, vref held
+*   2  slot vdd_5v0 off: en_3v3 low, en_3v3_b high, vcm = vref = 0 (replica unpowered), iref leg off
+*   3  both slot supplies off: en_3v3 = en_3v3_b = 0 undriven, vcm = vref = 0
+* iref is 0 in every state (the slot switches its legs off with the enable; g2-slot INTERFACE.md section 3)
+VDVDD dvdd 0 dc CACE{vdd}
+VDVSS dvss 0 dc 0
+VVDD vdd3 0 dc CACE{vddio=3.3}
+Ven en0 0 dc 0
+Ren en0 en 1e6
+Venb enb0 0 dc CACE[CACE{vddio=3.3}*((CACE{pdstate=0} == 0) + (CACE{pdstate=0} == 2))]
+Renb enb0 enb 1e6
+Vref vref 0 dc CACE[CACE{v_ref=1.2}*(CACE{pdstate=0} < 2)]
+Vcm vcm 0 dc CACE[CACE{v_cm=1.2}*(CACE{pdstate=0} < 2)]
+Rir iref 0 1e12
+Vpad pad 0 dc CACE[CACE{vpad_rel=0.5}*CACE{vdd}]
+Cp outp 0 CACE[CACE{cload=0.5}*1e-12]
+Cn outn 0 CACE[CACE{cload=0.5}*1e-12]
+XDUT dvdd dvss vdd3 0 pad outp outn vcm vref iref en enb gf180mcu_IOPadSingle2Diff
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 rshunt=1e14
+.option warn=1
+.control
+save all
+op
+let Iio_pd = -i(VDVDD)
+let Icore_pd = -i(VVDD)
+let Ipad_pd = -i(Vpad)
+let Vod_pd = v(outp) - v(outn)
+let Voc_pd = (v(outp) + v(outn))/2 - v(vcm)
+echo $&Iio_pd $&Icore_pd $&Ipad_pd $&Vod_pd $&Voc_pd > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_enable.tb <<E
+** INCLUDE head_s2d.inc
+** BLOCK ENABLE
+* ---- en_3v3 0 -> vddio at 1 us (en_3v3_b the complement), with u = u0 held; replaces the static Ven / Venb
+Ven2 en2 0 pulse(0 CACE{vddio=3.3} 1u 5n 5n 1 2)
+Venb2 enb2 0 pulse(CACE{vddio=3.3} 0 1u 5n 5n 1 2)
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-12 gmin=1e-12
+.option warn=1
+.control
+save v(outp) v(outn) v(vcm) i(VDVDD)
+tran 5n CACE{tstop=10u}
+let vd = v(outp) - v(outn)
+let vc = (v(outp) + v(outn))/2 - v(vcm)
+meas tran vd_end find vd at=CACE{tstop=10u}
+let ee = abs(vd - vd_end)
+let t1 = 1u
+meas tran t1 when ee=1m cross=last from=1u to=CACE{tstop=10u}
+let t_on = t1 - 1u
+meas tran Vc_max max vc from=1u to=CACE{tstop=10u}
+meas tran Vc_min min vc from=1u to=CACE{tstop=10u}
+let iio = -i(VDVDD)
+meas tran Iio_on find iio at=CACE{tstop=10u}
+let Vd_end = vd_end
+echo \$&t_on \$&Vc_max \$&Vc_min \$&Vd_end \$&Iio_on > CACE{filename}_CACE{N}.data
+.endc
+E
+echo done
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i -e 's/^Ven en 0 dc CACE{ven=3.3}$/Ven en 0 dc CACE{ven=3.3} pulse(CACE{ven0=3.3} CACE{ven=3.3} 1u 5n 5n 1 2)/' -e 's/^Venb enb 0 dc CACE{venb=0}$/Venb enb 0 dc CACE{venb=0} pulse(CACE{venb0=0} CACE{venb=0} 1u 5n 5n 1 2)/' head_s2d.inc && grep -n "^Ven" head_s2d.inc && python3 - <<'E'
+s=open('tb_enable.tb').read()
+a=s.index('** BLOCK ENABLE'); b=s.index('** BLOCK NGSPICE')
+open('tb_enable.tb','w').write(s[:a]+s[b:])
+E
+grep -n "Compare\|ast\.\(Lt\|Eq\)" /usr/local/lib/python3.12/dist-packages/cace/common/safe_eval.py | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 59 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,80p /usr/local/lib/python3.12/dist-packages/cace/common/safe_eval.py | grep -v "^#" | head -60
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'E'
+s=open('tb_pd.tb').read()
+s=s.replace("VDVDD dvdd 0 dc CACE{vdd}\n", ".param pds=CACE{pdstate=0} vio=CACE{vddio=3.3}\nVDVDD dvdd 0 dc CACE{vdd}\n")
+s=s.replace("Venb enb0 0 dc CACE[CACE{vddio=3.3}*((CACE{pdstate=0} == 0) + (CACE{pdstate=0} == 2))]","Venb enb0 0 dc {((pds == 0) || (pds == 2)) ? vio : 0}")
+s=s.replace("Vref vref 0 dc CACE[CACE{v_ref=1.2}*(CACE{pdstate=0} < 2)]","Vref vref 0 dc {(pds < 2) ? CACE{v_ref=1.2} : 0}")
+s=s.replace("Vcm vcm 0 dc CACE[CACE{v_cm=1.2}*(CACE{pdstate=0} < 2)]","Vcm vcm 0 dc {(pds < 2) ? CACE{v_cm=1.2} : 0}")
+open('tb_pd.tb','w').write(s)
+E
+grep -n "pds" tb_pd.tb
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > tb_fault.tb <<'E'
+** INCLUDE head_model.inc
+** BLOCK SOURCES
+* ---- first criterion 3: what the pad pin does to the circuit when driven outside the rails or with the ring off
+*   fault 0  ring on, pad enabled, pad forced to -0.5 V (below DVSS)
+*   fault 1  ring on, pad enabled, pad forced to vdd + 0.5 V (above DVDD)
+*   fault 2  ring off (DVDD and VDD held at 0 V by their unpowered supplies), pad forced to vdd
+*   fault 3  ring floating (DVDD 1 MOhm to ground, VDD at 0 V), pad forced to vdd: how far the pad back-powers it
+* Slot outputs (iref, en, vcm, vref) are live in 0 and 1 and dead (0) in 2 and 3.
+.param fs=CACE{fault=0} vd=CACE{vdd} vio=CACE{vddio=3.3}
+VDVDD dvddx 0 dc {(fs < 2) ? vd : 0}
+Rdv dvddx dvdd {(fs == 3) ? 1e6 : 1e-3}
+VDVSS dvss 0 dc 0
+VVDD vdd3 0 dc {(fs < 2) ? vio : 0}
+Vslot vslot 0 dc {(fs < 2) ? vd : 0}
+Xir iref vslot 0 acc_iref sel=CACE{iref_sel=0} i0=CACE{i_ref=5e-6} on={(fs < 2) ? 1 : 0}
+Ven en 0 dc {(fs < 2) ? vio : 0}
+Venb enb 0 dc 0
+Vref vref 0 dc {(fs < 2) ? CACE{v_ref=1.2} : 0}
+Vcm vcm 0 dc {(fs < 2) ? CACE{v_cm=1.2} : 0}
+Vpad pad 0 dc {(fs == 0) ? -0.5 : ((fs == 1) ? vd + 0.5 : vd)}
+Cp outp 0 CACE[CACE{cload=0.5}*1e-12]
+Cn outn 0 CACE[CACE{cload=0.5}*1e-12]
+XDUT dvdd dvss vdd3 0 pad outp outn vcm vref iref en enb gf180mcu_IOPadSingle2Diff
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 rshunt=1e14
+.option warn=1
+.control
+save all
+op
+let Ipad_f = -i(Vpad)*1e3
+let Iring_f = -i(VDVDD)*1e3
+let Vdvdd_f = v(dvdd)
+let vop = v(outp)
+let von = v(outn)
+let Vout_max = vop > von ? vop : von
+let Vout_min = vop > von ? von : vop
+echo $&Ipad_f $&Iring_f $&Vdvdd_f $&Vout_max $&Vout_min > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_track.tb <<'E'
+** INCLUDE head_s2d.inc
+** BLOCK NGSPICE
+* ---- tracking comparison (common rules, design principle): the key quantities in one run, for iref_sel = 0
+*      (constant ideal i_ref) and iref_sel = 1 (the slot reference or its placeholder), over the joint corners
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15
+.option warn=1
+.control
+save v(outp) v(outn) v(u) i(VDVDD) @b.xir.bout[i]
+op
+let Iref = @b.xir.bout[i]
+let Iq = -i(VDVDD)
+set s_iref = $&Iref
+set s_iq = $&Iq
+* ---- gain and usable input swing (linear to 1 mV input-referred) around pad = vref
+dc Vu CACE[-CACE{v_ref=1.2}] CACE[CACE{vdd} - CACE{v_ref=1.2}] 0.01
+let vd = v(outp) - v(outn)
+meas dc vdp find vd at=0.1
+meas dc vdm find vd at=-0.1
+meas dc vd0 find vd at=0
+let Gain = (vdp - vdm)/0.2
+let err = abs(vd - vd0 - Gain*v(u))/Gain
+let ulo = -CACE{v_ref=1.2}
+let uhi = CACE[CACE{vdd} - CACE{v_ref=1.2}]
+meas dc ulo when err=1m fall=last to=0
+meas dc uhi when err=1m rise=1 from=0
+let Swing = uhi - ulo
+set s_gain = $&Gain
+set s_swing = $&Swing
+* ---- bandwidth and equivalent phase margin
+alter @Vu[acmag] = 1
+ac dec 50 10 1G
+let H = v(outp) - v(outn)
+let A = mag(H)
+meas ac a1k find A at=1k
+let a3 = a1k/sqrt(2)
+let f3dB = 1e12
+meas ac f3dB when A=a3 fall=1
+let L = H/(2 - H)
+let Lm = mag(L)
+let Lp = 180/pi*cph(L)
+let fc = 1e12
+meas ac fc when Lm=1 fall=1
+meas ac lpc find Lp at=fc
+let PM_eq = 180 + lpc
+let Gain = $s_gain
+let Swing = $s_swing
+let Iq = $s_iq
+let Iref = $s_iref
+echo $&Gain $&f3dB $&Swing $&PM_eq $&Iq $&Iref > CACE{filename}_CACE{N}.data
+.endc
+E
+python3 /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/make_templates.py ..
+```
+
+</details>
+
+Templates generated. Now the input-pad deck YAML.
+
+*[Ran a command (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace/gf180mcu_IOPadDiff2Single.yaml | sed -n 1,60p
+```
+
+</details>
+
+*[Wrote deckgen.py (in the cloud container; 1 lines of output).]*
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance && sed -i -e 's/^let Ipad_f = -i(Vpad)\*1e3/let Ipad_f = -i(Vpad)/' -e 's/^let Iring_f = -i(VDVDD)\*1e3/let Iring_f = -i(VDVDD)/' templates/src/tb_fault.tb && for f in models/*.spice; do python3 - $f <<'E'
+import sys
+f=sys.argv[1]; s=open(f).read()
+old_p="Bop op 0 V = min(max( v(enf)*(v(c2) + 0.5*v(d2)) + (1 - v(enf))*v(vcm, DVSS), 0.2), v(DVDD, DVSS) - 0.2) + v(DVSS)"
+old_n="Bon on 0 V = min(max( v(enf)*(v(c2) - 0.5*v(d2)) + (1 - v(enf))*v(vcm, DVSS), 0.2), v(DVDD, DVSS) - 0.2) + v(DVSS)"
+assert old_p in s and old_n in s
+s=s.replace(old_p,"Bop op 0 V = v(enf)*min(max(v(c2) + 0.5*v(d2), 0.2), v(DVDD, DVSS) - 0.2) + (1 - v(enf))*v(vcm, DVSS) + v(DVSS)")
+s=s.replace(old_n,"Bon on 0 V = v(enf)*min(max(v(c2) - 0.5*v(d2), 0.2), v(DVDD, DVSS) - 0.2) + (1 - v(enf))*v(vcm, DVSS) + v(DVSS)")
+s=s.replace("* ---- outputs: vcm when disabled, clipped 0.2 V inside the ring, 50 Ohm","* ---- outputs: clipped 0.2 V inside the ring when enabled, vcm when disabled, 50 Ohm")
+open(f,'w').write(s)
+E
+done; python3 ../../../../scripts/acceptance/make_templates.py templates >/dev/null; grep -n "^Bo" models/*ideal*
+```
+
+</details>
+
+*[Wrote gen_deck.py (in the cloud container; 1 lines of output).]*
+
+*[Ran a command (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 gen_deck.py && sed -n 25,40p gf180mcu_IOPadSingle2Diff.yaml && printf '_work/\n_run_*.yaml\nruns/\nnetlist/\n_docs/\n' > .gitignore && cd ../../../.. && time python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model ideal -p dc_3v3_params 2>&1 | tail -40
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/default_flow_style=None/default_flow_style=False/' scripts/acceptance/deckgen.py && R=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/ideal; head -14 $R/summary.md; grep -i "error\|warn" $R/cace.log | head -20
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 425,450p /usr/local/lib/python3.12/dist-packages/cace/parameter/parameter_ngspice.py; grep -n "Could not find xschem symbol" -B30 /usr/local/lib/python3.12/dist-packages/cace/parameter/parameter_ngspice.py | grep -n "def \|symbol\|sym" | head
+```
+
+</details>
+
+CACE needs a DUT symbol even when the templates don't use it; the runner will generate one from the deck's pin list.
+
+*[Ran a command (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'E'
+p='scripts/acceptance/run_deck.py'
+s=open(p).read()
+old='''        nl = os.path.join(work, "netlist", "schematic")'''
+new='''        # CACE copies <schematic>/<name>.sym into every run even when the template does not use it: write one
+        # from the deck's pin list (no .sch there, so CACE falls back to the netlist below)
+        sdir = os.path.join(work, "no_schematic")
+        os.makedirs(sdir)
+        with open(os.path.join(sdir, name + ".sym"), "w") as f:
+            f.write("v {xschem version=3.4.5 file_version=1.2}\\n")
+            f.write('K {type=subcircuit format="@name @pinlist @symname" template="name=x1"}\\n')
+            f.write("L 4 -40 -20 40 -20 {}\\nL 4 40 -20 40 20 {}\\nL 4 40 20 -40 20 {}\\nL 4 -40 20 -40 -20 {}\\n")
+            for i, pin in enumerate(ds["pins"]):
+                d = ds["pins"][pin].get("direction", "inout")
+                d = {"input": "in", "output": "out"}.get(d, "inout")
+                f.write(f"B 5 -42.5 {-2.5 + 10 * i} -37.5 {2.5 + 10 * i} {{name={pin} dir={d}}}\\n")
+        nl = os.path.join(work, "netlist", "schematic")'''
+assert old in s
+s=s.replace(old,new,1)
+open(p,'w').write(s)
+E
+python3 macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gen_deck.py >/dev/null; python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model ideal -p dc_3v3_params 2>&1 | sed -n 1,14p; grep -i "error" macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/ideal/cace.log | sort | uniq -c | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance && grep -A12 "Error output generated by subprocess" results/ideal/cace.log | head -30; ls _work/ideal/runs/*/parameters/dc_3v3_params/run_00 2>/dev/null | head; f=$(ls -d _work/ideal/runs/*/parameters/dc_3v3_params/run_00); ls $f
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ldd /usr/local/bin/xschem | grep "not found"; find / -name "libtcl8.6*" -o -name "libtk8.6*" 2>/dev/null | grep -v proc | head; apt-cache policy tcl8.6 libtcl8.6 2>/dev/null | head -5
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+(apt-get update >/tmp/aptu.log 2>&1; apt-get install -y libtcl8.6 libtk8.6 >/tmp/apt.log 2>&1); tail -3 /tmp/apt.log; tail -3 /tmp/aptu.log; ldd /usr/local/bin/xschem | grep "not found"
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+apt-get install -y python3-tk tcl8.6 >/tmp/apt2.log 2>&1; tail -1 /tmp/apt2.log; cd /home/user/gf180_cm_ip__single2diff2single && python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model ideal -p dc_3v3_params 2>&1 | sed -n 7,14p; grep -i "error" -A4 macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/ideal/cace.log | head -30
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -B25 "KeyError: 'simpath'" macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/ideal/cace.log | head -40
+```
+
+</details>
+
+Simulations run; CACE's plotting crashes (a CACE bug), so the runner will pass `--no-plot`.
+
+*[Ran a command (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/    if a.no_plot:\n        cmd += \["--no-plot"\]//' scripts/acceptance/run_deck.py && python3 - <<'E'
+p='scripts/acceptance/run_deck.py'
+s=open(p).read()
+s=s.replace('    ap.add_argument("--no-plot", action="store_true")\n','    ap.add_argument("--plot", action="store_true", help="let CACE plot (its plotting crashes in CACE 2.11 on some decks)")\n')
+s=s.replace('    if a.no_plot:\n        cmd += ["--no-plot"]\n','    if not a.plot:\n        cmd += ["--no-plot"]\n')
+open(p,'w').write(s)
+E
+grep -n "plot" scripts/acceptance/run_deck.py; python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model ideal -p dc_3v3_params 2>&1 | sed -n 9,14p
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "Traceback" -A14 macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/ideal/cace.log | head -30
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 840,870p /usr/local/lib/python3.12/dist-packages/cace/parameter/parameter_ngspice.py; sed -n 1165,1185p /usr/local/lib/python3.12/dist-packages/cace/parameter/parameter.py
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 98 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'E'
+p='scripts/acceptance/deckgen.py'
+s=open(p).read()
+s=s.replace('    if plot:\n        p["plot"] = plot\n','    # plots are not written: CACE 2.11 crashes in makeplot (KeyError simpath) and ignores --no-plot there\n')
+open(p,'w').write(s)
+E
+D=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; python3 $D/gen_deck.py >/dev/null; time python3 scripts/acceptance/run_deck.py $D/gf180mcu_IOPadSingle2Diff.yaml --model ideal 2>&1 | grep "^|" | awk -F'|' '{printf "%-45s %-10s %12s %12s %12s %12s %12s %s\n", substr($2,1,45),$4,$5,$6,$8,$9,$10,$11}'
+```
+
+</details>
+
+Input-pad deck passes every limit on the ideal model (1 min 20 s). Now the wrong model.
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; python3 scripts/acceptance/run_deck.py $D/gf180mcu_IOPadSingle2Diff.yaml --model wrong > /dev/null 2>&1; grep "^|" $D/results/wrong/summary.md | awk -F'|' '{print $11, "|", substr($2,1,40), "|", $6, $9}' | grep -v "Pass" ; grep -c "Pass" $D/results/wrong/summary.md
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+du -sh macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/*; git status --short | head -30
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+rm -rf scripts/acceptance/__pycache__ && printf '__pycache__/\n' > scripts/acceptance/.gitignore && git add scripts/acceptance macros/gf180mcu_IOPadSingle2Diff/verification/acceptance && git commit -q -m "macros/gf180mcu_IOPadSingle2Diff/verification/acceptance : acceptance deck of the input pad (IHP limits, 3.3 / 5.0 V groups, joint corners, tracking comparison), ideal and wrong behavioural models with their CACE summaries; scripts/acceptance : runner, template builder, iref source
+
+Ideal model passes every limit, wrong model (gain 1.96) fails Gain in dc_3v3, dc_5v0, dc_iref.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -u origin claude/g1-test-decks 2>&1 | tail -1
+```
+
+</details>
+
+Input-pad deck pushed. Now the output pad: model, templates, deck.
+
+*[Ran a command (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/{models,templates/src,results} && cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance && cat > models/gf180mcu_IOPadDiff2Single_ideal.spice <<'E'
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+*
+* gf180mcu_IOPadDiff2Single, IDEAL behavioural model (g1-test-decks): controlled sources only.
+* Purpose: proves the acceptance deck (it must pass every limit on this model). Not a design.
+*   pad - vref = (vinp - vinn)/2 through a two-pole loop L(s) = wu/s * 1/(1 + s/p2), p2 = 2 wu (phase margin
+*   65.5 deg, Butterworth closed loop), fu = 3 MHz * k, k = iref / 5 uA; the response does not depend on the load.
+*   Class-AB output stage: quiescent current Iq = 40 iref (200 uA) through PMOS and NMOS (sense: the B sources
+*   Bsrc / Bsnk, probes @b.xdut.bsrc[i] / @b.xdut.bsnk[i]); output current limited to +-40 mA; output resistance
+*   1 Ohm; target clipped 0.25 V inside the ring.
+*   Driver ring current 16 iref (80 uA) besides the output stage; VDD current 0.
+*   Disabled (en_3v3 low, en_3v3_b ignored): output stage and driver off, pad high impedance; enable time
+*   constant 0.3 us.
+*   Pad: diodes to DVDD / DVSS (the protection block); iref sunk in a "diode", 0.9 V + 10 kOhm * i to DVSS.
+*   Feedthroughs that keep the dB measures finite: 1e-5 of DVDD and 1e-5 of the input common mode into the pad.
+* Pins as docs/launch/G2_output_pad_TASK.md: DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b
+.subckt gf180mcu_IOPadDiff2Single DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b
+.param a0=0.5 fu0=3e6 cint=1e-12
+* ---- pad protection diodes
+Dp pad DVDD dprot
+Dn DVSS pad dprot
+.model dprot d is=1e-16 n=1.0 rs=5
+* ---- iref sink and bias factor
+Rir iref irs 10k
+Vir irs irm dc 0
+Eir irm DVSS vol = '0.9'
+Bk kk 0 V = max(i(Vir), 0) / 5e-6
+* ---- enable
+Ben enr 0 V = ( v(en_3v3, VSS) > 0.5*v(VDD, VSS) && v(DVDD, DVSS) > 1.5 ) ? 1 : 0
+Ren enr enf 300k
+Cen enf 0 1p
+* ---- loop: target a0 (vinp - vinn) + feedthroughs, relative to vref
+Be ed 0 V = a0*v(vinp, vinn) + 1e-5*0.5*(v(vinp, DVSS) + v(vinn, DVSS)) + 1e-5*v(DVDD, DVSS) - v(d2)
+Gi 0 d1 cur = v(enf) * v(kk) * 2*pi*fu0*cint * v(ed)
+Ci d1 0 {cint}
+Rl d1 0 1e13
+Gp 0 d2 cur = (v(d1) - v(d2)) * v(kk) * 2*pi*2*fu0*cint
+Cp d2 0 {cint}
+Rl2 d2 0 1e13
+* ---- output stage: target vt, current io = (vt - pad)/1 Ohm limited to +-40 mA, class AB split
+Bvt vt 0 V = min(max(v(vref, DVSS) + v(d2), 0.25), v(DVDD, DVSS) - 0.25) + v(DVSS)
+Bio io 0 V = min(max((v(vt) - v(pad)), -0.04), 0.04)
+Bsrc DVDD pad I = v(enf) * ( 40*max(i(Vir), 0) + max(v(io), 0) )
+Bsnk pad DVSS I = v(enf) * ( 40*max(i(Vir), 0) + max(-v(io), 0) )
+* ---- driver ring current
+Bdrv DVDD DVSS I = v(enf) * 16 * max(i(Vir), 0) + 1e-9
+* ---- gate inputs
+Rgen en_3v3 VSS 1e12
+Rgenb en_3v3_b VSS 1e12
+Rvinp vinp DVSS 1e12
+Rvinn vinn DVSS 1e12
+Rvref vref DVSS 1e12
+.ends gf180mcu_IOPadDiff2Single
+E
+sed -e 's/IDEAL behavioural model/DELIBERATELY WRONG behavioural model/' -e 's/^\.param a0=0.5 /.param a0=0.4875 /' -e 's/^\* Purpose: proves.*/* Purpose: the acceptance deck must FAIL on this model: the gain is 0.4875, 2.5 % below the ideal 0.5 (2 % would sit\n* exactly on the IHP limit 0.49 and pass or fail on rounding). Otherwise identical to the ideal model./' models/gf180mcu_IOPadDiff2Single_ideal.spice > models/gf180mcu_IOPadDiff2Single_wrong.spice; diff models/*ideal* models/*wrong* | head; cp ../../../gf180mcu_IOPadSingle2Diff/verification/acceptance/templates/src/head_model.inc templates/src/; cp ../../../gf180mcu_IOPadSingle2Diff/verification/acceptance/.gitignore .
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/src && cat > head_d2s.inc <<'E'
+** INCLUDE head_model.inc
+** BLOCK SOURCES
+* ---- ring DVDD / DVSS (3.0 ... 5.5 V), pad 3.3 V side VDD / VSS (always on), slot vdd_5v0 = ring behind its switch
+VDVDD dvdd 0 dc CACE{vdd} ac 0
+VDVSS dvss 0 dc 0 ac 0
+VVDD vdd3 0 dc CACE{vddio=3.3}
+Vslot vslot 0 dc CACE{vdd}
+* ---- iref sourced into the pad from the slot leg
+Xir iref vslot 0 acc_iref sel=CACE{iref_sel=0} i0=CACE{i_ref=5e-6} on=CACE{iref_on=1}
+* ---- enable (3.3 V logic) and its complement; static unless ven0 / venb0 differ (edge at 1 us)
+Ven en 0 dc CACE{ven=3.3} pulse(CACE{ven0=3.3} CACE{ven=3.3} 1u 5n 5n 1 2)
+Venb enb 0 dc CACE{venb=0} pulse(CACE{venb0=0} CACE{venb=0} 1u 5n 5n 1 2)
+* ---- output reference (gate) and the differential input around vicm: vinp - vinn = v(dp)
+Vref vref 0 dc CACE{v_ref=1.65} ac 0
+Vic vic 0 dc CACE{vicm=1.65} ac 0
+Vd dp dps dc CACE{vd0=0} ac 0 pulse(CACE[CACE{vd0=0} - CACE{vdstep=0}/2] CACE[CACE{vd0=0} + CACE{vdstep=0}/2] 1u 1n 1n 4u 10u)
+Vsin dps 0 dc 0 sin(0 CACE{vdamp=0} CACE{fin=10000})
+Ep vinp vic dp 0 0.5
+En vinn vic dp 0 -0.5
+* ---- load: rload to vterm, cload; Itest for the output impedance; Rf / Vforce for the short-circuit test
+RL pad vterm CACE{rload=1000}
+Vterm vterm 0 CACE{vterm=1.65}
+CL pad 0 CACE{cload=1e-10}
+Itest 0 pad dc 0 ac 0
+Rf pad force 1e12
+Vforce force 0 dc CACE{vterm=1.65}
+* ---- the block under test (pins of docs/launch/G2_output_pad_TASK.md)
+XDUT dvdd dvss vdd3 0 pad vinp vinn vref iref en enb gf180mcu_IOPadDiff2Single
+E
+NG='** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
+.option warn=1'
+cat > tb_dc.tb <<E
+** INCLUDE head_d2s.inc
+$NG
+.control
+* output-stage probes: CACE{probe_ip} and CACE{probe_in} (deck conditions; the design names its own devices)
+save v(pad) v(vref) v(dp) i(VDVDD) i(VVDD) CACE{probe_ip} CACE{probe_in}
+dc Vd -CACE{vdmax=1} CACE{vdmax=1} 0.01
+let vo = v(pad) - v(vref)
+meas dc vo0 find vo at=0
+meas dc vop find vo at=CACE{vdlin=0.2}
+meas dc vom find vo at=-CACE{vdlin=0.2}
+let Gain = (vop - vom) / (2*CACE{vdlin=0.2})
+let Vos_out = vo0
+let dev = abs(vo - vo0 - Gain*v(dp))
+meas dc INL max dev
+let iio = -i(VDVDD)
+meas dc Iio find iio at=0
+let icore = -i(VVDD)
+meas dc Icore find icore at=0
+let ip = abs(CACE{probe_ip})
+let inn = abs(CACE{probe_in})
+meas dc IqP find ip at=0
+meas dc IqN find inn at=0
+let imn = 0.5*(ip + inn - abs(ip - inn))
+meas dc ImA find imn at=-CACE{vdmax=1}
+meas dc ImB find imn at=CACE{vdmax=1}
+let Imin = 0.5*(ImA + ImB - abs(ImA - ImB))
+echo \$&Gain \$&Vos_out \$&INL \$&Iio \$&Icore \$&IqP \$&IqN \$&Imin > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_ac.tb <<E
+** INCLUDE head_d2s.inc
+$NG
+.control
+save v(pad)
+* ---- closed loop: gain, -3 dB, peaking, equivalent phase margin from H = 0.5 L/(1 + L)
+alter @Vd[acmag] = 1
+ac dec 50 1 1G
+let adb = vdb(pad)
+meas ac Acl find adb at=1k
+let adn = adb - Acl
+let f3db = 1e12
+meas ac f3db when adn=-3 fall=1
+meas ac Apk max adn
+let H = v(pad)
+let L = H/(0.5 - H)
+let Lm = mag(L)
+let Lp = 180/pi*cph(L)
+let fc = 1e12
+meas ac fc when Lm=1 fall=1
+meas ac lpc find Lp at=fc
+let PM_eq = 180 + lpc
+set s_acl = \$&Acl
+set s_f3db = \$&f3db
+set s_pk = \$&Apk
+set s_pm = \$&PM_eq
+* ---- supply rejection (absolute, pad / DVDD), common mode, output impedance
+alter @Vd[acmag] = 0
+alter @VDVDD[acmag] = 1
+ac dec 50 1 1G
+let psr = -vdb(pad)
+meas ac PSRR_1k find psr at=1k
+meas ac PSRR_100k find psr at=100k
+set s_p1 = \$&PSRR_1k
+set s_p2 = \$&PSRR_100k
+alter @VDVDD[acmag] = 0
+alter @Vic[acmag] = 1
+ac dec 50 1 1G
+let cmdb = vdb(pad)
+meas ac Acm find cmdb at=1k
+set s_acm = \$&Acm
+alter @Vic[acmag] = 0
+alter @Itest[acmag] = 1
+ac dec 50 1 1G
+let zo = mag(v(pad))
+meas ac Zout_1k find zo at=1k
+meas ac Zout_1M find zo at=1meg
+let Acl_dB = \$s_acl
+let f3dB = \$s_f3db
+let Peak_dB = \$s_pk
+let PM_eq = \$s_pm
+let PSRR_1k = \$s_p1
+let PSRR_100k = \$s_p2
+let CMRR_1k = \$s_acl - \$s_acm
+echo \$&Acl_dB \$&f3dB \$&Peak_dB \$&PM_eq \$&PSRR_1k \$&PSRR_100k \$&CMRR_1k \$&Zout_1k \$&Zout_1M > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_tran.tb <<E
+** INCLUDE head_d2s.inc
+$NG
+.control
+* ---- vd step -vdstep/2 -> +vdstep/2 at 1 us and back at 5 us
+save v(pad)
+tran 2n 9u
+meas tran v0 find v(pad) at=0.99u
+meas tran v1 find v(pad) at=4.9u
+let dv = v1 - v0
+let vn = (v(pad) - v0) / dv
+meas tran t10r when vn=0.1 rise=1 from=1u to=5u
+meas tran t90r when vn=0.9 rise=1 from=1u to=5u
+meas tran t90f when vn=0.9 fall=1 from=5u to=9u
+meas tran t10f when vn=0.1 fall=1 from=5u to=9u
+let SR_rise = 0.8*dv / (t90r - t10r)
+let SR_fall = 0.8*dv / (t10f - t90f)
+meas tran vnmax max vn from=1u to=5u
+let Overshoot = vnmax - 1
+let er = abs(vn - 1)
+let ef = abs(vn)
+let tsr = 1u
+let tsf = 5u
+meas tran tsr when er=0.01 cross=last from=1u to=5u
+meas tran tsf when ef=0.01 cross=last from=5u to=9u
+let ts_rise = tsr - 1u
+let ts_fall = tsf - 5.001u
+echo \$&SR_rise \$&SR_fall \$&Overshoot \$&ts_rise \$&ts_fall > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_thd.tb <<E
+** INCLUDE head_d2s.inc
+$NG
+.control
+* ---- vd = vdamp sin(2 pi fin t); harmonics 2..7 of the pad voltage over the last 4 periods
+save v(pad)
+tran CACE[4/(1024*CACE{fin=10000})] CACE[6/CACE{fin=10000}] CACE[2/CACE{fin=10000}]
+linearize v(pad)
+let vv = v(pad)[0,1023]
+let ph = 2*pi*CACE{fin=10000}*(time[0,1023] - time[0])
+let h1 = 2*sqrt(mean(vv*cos(ph))^2 + mean(vv*sin(ph))^2)
+let hs = 1e-30
+let k = 2
+while k <= 7
+  let hk = 2*sqrt(mean(vv*cos(k*ph))^2 + mean(vv*sin(k*ph))^2)
+  let hs = hs + hk^2
+  let k = k + 1
+end
+let THD = 20*log10(sqrt(hs)/h1)
+let Vout_amp = h1
+echo \$&THD \$&Vout_amp > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_noise.tb <<E
+** INCLUDE head_d2s.inc
+$NG
+.control
+* ---- output-referred noise of the pad (load included)
+noise v(pad) Vd dec 10 1k 10k
+setplot noise1
+let en_1k = onoise_spectrum[0]
+set s_n1 = \$&en_1k
+noise v(pad) Vd dec 10 100k 1meg
+setplot noise3
+let en_100k = onoise_spectrum[0]
+set s_n2 = \$&en_100k
+noise v(pad) Vd dec 20 10 10meg
+setplot noise6
+let Vn_int = onoise_total
+let En_1k = \$s_n1
+let En_100k = \$s_n2
+echo \$&En_1k \$&En_100k \$&Vn_int > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_drive.tb <<E
+** INCLUDE head_d2s.inc
+$NG
+.control
+* ---- output range into rload to vterm at vd = +-vdbig, then the pad shorted to vterm (Rf = 1 mOhm)
+save v(pad) i(Vforce)
+dc Vd -CACE{vdbig=3} CACE{vdbig=3} CACE[2*CACE{vdbig=3}]
+meas dc Vout_max find v(pad) at=CACE{vdbig=3}
+meas dc Vout_min find v(pad) at=-CACE{vdbig=3}
+set s_vmax = \$&Vout_max
+set s_vmin = \$&Vout_min
+alter @Rf[resistance]=1m
+dc Vd -CACE{vdbig=3} CACE{vdbig=3} CACE[2*CACE{vdbig=3}]
+let isc = i(Vforce)
+meas dc Isc_src find isc at=CACE{vdbig=3}
+meas dc isnk find isc at=-CACE{vdbig=3}
+let Isc_snk = -isnk
+let Vout_max = \$s_vmax
+let Vout_min = \$s_vmin
+echo \$&Vout_max \$&Vout_min \$&Isc_src \$&Isc_snk > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_enable.tb <<E
+** INCLUDE head_d2s.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-12 gmin=1e-12
+.option warn=1
+.control
+* ---- en_3v3 0 -> vddio at 1 us (ven0 = 0, venb0 = vddio in the deck)
+save v(pad) v(vref) i(VDVDD)
+tran 5n CACE{tstop=20u}
+let e = v(pad) - v(vref)
+meas tran e_end find e at=CACE{tstop=20u}
+meas tran Glitch_max max e from=1u to=CACE{tstop=20u}
+meas tran Glitch_min min e from=1u to=CACE{tstop=20u}
+let ee = abs(e - e_end)
+let t1 = 1u
+meas tran t1 when ee=1m cross=last from=1u to=CACE{tstop=20u}
+let t_on = t1 - 1u
+let iio = -i(VDVDD)
+meas tran Iio_end find iio at=CACE{tstop=20u}
+echo \$&t_on \$&Glitch_max \$&Glitch_min \$&Iio_end > CACE{filename}_CACE{N}.data
+.endc
+E
+echo ok
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > tb_pd.tb <<'E'
+** INCLUDE head_model.inc
+** BLOCK SOURCES
+* ---- power-down states (pdstate), ring up at vdd, pad held by a source at vpad_rel * vdd (no load):
+*   0  en_3v3 low, en_3v3_b high (slot powered, pad disabled); vref, vinp, vinn held
+*   1  slot vdd_3v3 off: en_3v3 = en_3v3_b = 0 (undriven, 1 MOhm to ground); vref, vinp, vinn held
+*   2  slot vdd_5v0 off: en_3v3 low, en_3v3_b high; vref = 0, vinp / vinn open (1 GOhm to ground), iref leg off
+*   3  both slot supplies off: en_3v3 = en_3v3_b = 0 undriven, vref = 0, vinp / vinn open
+* iref is 0 in every state (g2-slot INTERFACE.md section 3)
+.param pds=CACE{pdstate=0} vio=CACE{vddio=3.3}
+VDVDD dvdd 0 dc CACE{vdd}
+VDVSS dvss 0 dc 0
+VVDD vdd3 0 dc CACE{vddio=3.3}
+Ven en0 0 dc 0
+Ren en0 en 1e6
+Venb enb0 0 dc {((pds == 0) || (pds == 2)) ? vio : 0}
+Renb enb0 enb 1e6
+Vref vref 0 dc {(pds < 2) ? CACE{v_ref=1.65} : 0}
+Vic vic0 0 dc {(pds < 2) ? CACE{vicm=1.65} : 0}
+Ric vic0 vic {(pds < 2) ? 1e-3 : 1e9}
+Rip vic vinp 1e-3
+Rin vic vinn 1e-3
+Rir iref 0 1e12
+Vpad pad 0 dc CACE[CACE{vpad_rel=0.5}*CACE{vdd}]
+XDUT dvdd dvss vdd3 0 pad vinp vinn vref iref en enb gf180mcu_IOPadDiff2Single
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 rshunt=1e14
+.option warn=1
+.control
+save all
+op
+let Iio_pd = -i(VDVDD)
+let Icore_pd = -i(VVDD)
+let Ipad_pd = -i(Vpad)
+echo $&Iio_pd $&Icore_pd $&Ipad_pd > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_fault.tb <<'E'
+** INCLUDE head_model.inc
+** BLOCK SOURCES
+* ---- first criterion 3: what the pad pin does to the circuit when driven outside the rails or with the ring off
+*   fault 0  ring on, pad enabled (vd = 0), pad forced to -0.5 V (below DVSS)
+*   fault 1  ring on, pad enabled (vd = 0), pad forced to vdd + 0.5 V (above DVDD)
+*   fault 2  ring off (DVDD and VDD held at 0 V), pad forced to vdd
+*   fault 3  ring floating (DVDD 1 MOhm to ground, VDD at 0 V), pad forced to vdd: how far the pad back-powers it
+* Slot outputs (iref, en, vref, vinp, vinn) are live in 0 and 1 and dead (0) in 2 and 3.
+.param fs=CACE{fault=0} vd=CACE{vdd} vio=CACE{vddio=3.3}
+VDVDD dvddx 0 dc {(fs < 2) ? vd : 0}
+Rdv dvddx dvdd {(fs == 3) ? 1e6 : 1e-3}
+VDVSS dvss 0 dc 0
+VVDD vdd3 0 dc {(fs < 2) ? vio : 0}
+Vslot vslot 0 dc {(fs < 2) ? vd : 0}
+Xir iref vslot 0 acc_iref sel=CACE{iref_sel=0} i0=CACE{i_ref=5e-6} on={(fs < 2) ? 1 : 0}
+Ven en 0 dc {(fs < 2) ? vio : 0}
+Venb enb 0 dc 0
+Vref vref 0 dc {(fs < 2) ? CACE{v_ref=1.65} : 0}
+Vip vinp 0 dc {(fs < 2) ? CACE{vicm=1.65} : 0}
+Vin vinn 0 dc {(fs < 2) ? CACE{vicm=1.65} : 0}
+Vpad pad 0 dc {(fs == 0) ? -0.5 : ((fs == 1) ? vd + 0.5 : vd)}
+XDUT dvdd dvss vdd3 0 pad vinp vinn vref iref en enb gf180mcu_IOPadDiff2Single
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 rshunt=1e14
+.option warn=1
+.control
+save all
+op
+let Ipad_f = -i(Vpad)
+let Iring_f = -i(VDVDD)
+let Vdvdd_f = v(dvdd)
+let Ivdd_f = -i(VVDD)
+echo $&Ipad_f $&Iring_f $&Vdvdd_f $&Ivdd_f > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_track.tb <<'E'
+** INCLUDE head_d2s.inc
+** BLOCK NGSPICE
+* ---- tracking comparison (common rules, design principle): key quantities in one run, for iref_sel = 0
+*      (constant ideal i_ref) and iref_sel = 1 (the slot reference or its placeholder), over the joint corners
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15
+.option warn=1
+.control
+save v(pad) v(vref) v(dp) i(VDVDD) @b.xir.bout[i] CACE{probe_ip}
+op
+let Iref = @b.xir.bout[i]
+let Iio = -i(VDVDD)
+let IqP = abs(CACE{probe_ip})
+set s_iref = $&Iref
+set s_iio = $&Iio
+set s_iqp = $&IqP
+* ---- gain and usable output swing (deviation from the small-signal line at most 10 mV) around pad = vref
+dc Vd -CACE{vdbig=3} CACE{vdbig=3} 0.01
+let vo = v(pad) - v(vref)
+meas dc vo0 find vo at=0
+meas dc vop find vo at=0.2
+meas dc vom find vo at=-0.2
+let Gain = (vop - vom)/0.4
+let err = abs(vo - vo0 - Gain*v(dp))
+let dlo = -CACE{vdbig=3}
+let dhi = CACE{vdbig=3}
+meas dc dlo when err=10m fall=last to=0
+meas dc dhi when err=10m rise=1 from=0
+let Swing = Gain*(dhi - dlo)
+set s_gain = $&Gain
+set s_swing = $&Swing
+* ---- bandwidth and equivalent phase margin
+alter @Vd[acmag] = 1
+ac dec 50 1 1G
+let H = v(pad)
+let A = mag(H)
+meas ac a1k find A at=1k
+let a3 = a1k/sqrt(2)
+let f3dB = 1e12
+meas ac f3dB when A=a3 fall=1
+let L = H/(0.5 - H)
+let Lm = mag(L)
+let Lp = 180/pi*cph(L)
+let fc = 1e12
+meas ac fc when Lm=1 fall=1
+meas ac lpc find Lp at=fc
+let PM_eq = 180 + lpc
+let Gain = $s_gain
+let Swing = $s_swing
+let Iio = $s_iio
+let IqP = $s_iqp
+let Iref = $s_iref
+echo $&Gain $&f3dB $&Swing $&PM_eq $&Iio $&IqP $&Iref > CACE{filename}_CACE{N}.data
+.endc
+E
+python3 /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/make_templates.py .. | wc -l
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 121 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance && python3 - <<'E'
+src=open('../../../gf180mcu_IOPadSingle2Diff/verification/acceptance/gen_deck.py').read()
+# keep the imports / helpers header, then replace the body
+head=src[:src.index('HEADER = ')]
+head=head.replace('Writes gf180mcu_IOPadSingle2Diff.yaml, the acceptance deck of the input pad (g1-test-decks).\nLimits: docs/SPEC.md, table "Input pad"','Writes gf180mcu_IOPadDiff2Single.yaml, the acceptance deck of the output pad (g1-test-decks).\nLimits: docs/SPEC.md, table "Output pad"')
+open('gen_deck.py','w').write(head)
+E
+cat >> gen_deck.py <<'E'
+HEADER = f"""# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+#--------------------------------------------------------------
+# CACE acceptance deck: gf180mcu_IOPadDiff2Single (output pad, differential in, single-ended out, gain 1/2)
+# Written by gen_deck.py next to this file (g1-test-decks); edit the generator, not this file.
+#--------------------------------------------------------------
+# Ported from the IHP deck sg13cmos5l_IOPadDiff2Single.yaml (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single,
+# branch claude/c4-replica-bias). Limits and their origin: docs/SPEC.md, table "Output pad".
+# DUT pins (docs/launch/G2_output_pad_TASK.md): DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b.
+# The templates instantiate the DUT by name; CACE takes its netlist from schematic/xschem/gf180mcu_IOPadDiff2Single.sch,
+# or scripts/acceptance/run_deck.py substitutes a model of models/ (ideal: must pass; wrong: gain 0.4875, must fail).
+#
+# OUTPUT-STAGE PROBES: IqP, IqN, Imin need the drain currents of the output devices. The conditions probe_ip and
+# probe_in hold the ngspice vectors; their defaults name the ideal model's sources. The design session sets them to
+# its own devices (for example @m.xdut.xout.m0[id]; the PDK's fets are subcircuits, so the name has the form
+# @m.xdut.<path>.<instance>.m0[id]) in default_conditions below or in gen_deck.py.
+#
+# Supplies: vdd = the ring DVDD (3.0 / 3.3 V group with the IHP limits; 5.0 / 5.5 V group with voltage ranges and
+# supply currents scaled by 5.0/3.3 = {S:.3f}, marked PROPOSED); vddio = the pad's VDD (3.3 V, always on).
+# Default load 1 kOhm to vterm = vref = 1.65 V, parallel 100 pF (IHP); at 5.0 V the drive test uses vref = vterm =
+# 2.5 V and vd = +-4.55 V (scaled, PROPOSED). The slot's vref for this pad is its vcm (1.2 ... 1.6 V, g2-slot
+# INTERFACE.md); range_params reports the pad over vref.
+# Corners (common rules): corner_mos typical ff ss sf fs; corner_r typical ff ss; temp -40 27 125 C, joint with the
+# reference current (iref_sel = 1: the slot reference or the unit-resistor placeholder of
+# scripts/acceptance/iref_source.spice). Conditions v_ref, i_ref: not vref, iref (CACE pin-name trap).
+# Phase margin: PM_eq is the margin of the single loop L that reproduces H = 0.5 L/(1 + L); IHP judged stability by
+# peaking and overshoot, which stay as well.
+"""
+
+
+def deck():
+    d = {
+        "name": "gf180mcu_IOPadDiff2Single",
+        "description": "Output pad: differential in, single-ended out (gain 1/2), class-AB stage, acceptance deck",
+        "PDK": "gf180mcuD",
+        "cace_format": 5.2,
+        "authorship": {"designer": "Christoph Maier", "creation_date": "December 1, 2026", "license": "Apache-2.0"},
+        "paths": {"root": "../..", "schematic": "schematic/xschem", "netlist": "verification/acceptance/netlist",
+                  "templates": "verification/acceptance/templates",
+                  "documentation": "verification/acceptance/_docs", "runs": "verification/acceptance/runs"},
+        "pins": {
+            "DVDD": {"description": "Pad ring supply (3.0 ... 5.5 V)", "type": "power", "direction": "inout"},
+            "DVSS": {"description": "Pad ring ground", "type": "ground", "direction": "inout"},
+            "VDD": {"description": "Pad 3.3 V supply (always on)", "type": "power", "direction": "inout"},
+            "VSS": {"description": "Pad 3.3 V ground (same net as DVSS)", "type": "ground", "direction": "inout"},
+            "pad": {"description": "Pad (output): pad - vref = (vinp - vinn)/2", "type": "signal",
+                    "direction": "inout"},
+            "vinp": {"description": "Differential input, positive", "type": "signal", "direction": "input"},
+            "vinn": {"description": "Differential input, negative", "type": "signal", "direction": "input"},
+            "vref": {"description": "Output reference, gate only (the slot's vcm)", "type": "signal",
+                     "direction": "input"},
+            "iref": {"description": "Reference current, 5 uA sourced into the pad", "type": "signal",
+                     "direction": "input"},
+            "en_3v3": {"description": "Enable, 3.3 V logic, active high", "type": "digital", "direction": "input"},
+            "en_3v3_b": {"description": "Complement of en_3v3 (may be unused by the pad)", "type": "digital",
+                         "direction": "input"},
+        },
+        "default_conditions": {
+            "vdd": cond("Ring supply DVDD", "DVDD", 3.3, "V"),
+            "vddio": cond("Pad 3.3 V supply VDD", "VDD", 3.3, "V"),
+            "v_ref": cond("Output reference", "Vref", 1.65, "V"),
+            "vicm": cond("Input common mode", "Vicm", 1.65, "V"),
+            "vterm": cond("Load termination voltage", "Vterm", 1.65, "V"),
+            "rload": cond("Load resistance", "Rload", 1000, "Ω"),
+            "cload": cond("Load capacitance", "Cload", 1e-10, "F"),
+            "corner_mos": cond("MOS corner", "Corner MOS", "typical"),
+            "corner_r": cond("Resistor corner", "Corner R", "typical"),
+            "corner_cap": cond("MOS capacitor corner", "Corner C", "typical"),
+            "corner_dio": cond("Diode corner", "Corner D", "typical"),
+            "temp": cond("Temperature", "Temperature", 27, "°C"),
+            "iref_sel": cond("Reference current: 0 ideal, 1 slot reference (placeholder)", "Iref select", 0),
+            "i_ref": cond("Ideal reference current", "Iref", 5e-06, "A"),
+            "iref_on": cond("Slot iref leg on", "Iref on", 1),
+            "mismatch": cond("Local mismatch on (sw_stat_mismatch)", "Mismatch", 0),
+            "vd0": cond("DC differential input", "vd0", 0, "V"),
+            "vdstep": cond("Differential input step (tran)", "vdstep", 0, "V"),
+            "vdamp": cond("Differential sine amplitude (thd)", "vdamp", 0, "V"),
+            "vdmax": cond("Half width of the DC sweep", "vdmax", 1, "V"),
+            "vdbig": cond("Overdrive for the drive test", "vdbig", 3, "V"),
+            "ven": cond("en_3v3 level", "en", 3.3, "V"),
+            "ven0": cond("en_3v3 before 1 us", "en0", 3.3, "V"),
+            "venb": cond("en_3v3_b level", "enb", 0, "V"),
+            "venb0": cond("en_3v3_b before 1 us", "enb0", 0, "V"),
+            "probe_ip": cond("ngspice vector: drain current of the PMOS output device", "probe P", "@b.xdut.bsrc[i]"),
+            "probe_in": cond("ngspice vector: drain current of the NMOS output device", "probe N", "@b.xdut.bsnk[i]"),
+        },
+        "parameters": {},
+    }
+    P = d["parameters"]
+    dc_vars = ["Gain", "Vos_out", "INL", "Iio", "Icore", "IqP", "IqN", "Imin"]
+
+    def dc_specs(inl, iio, tag):
+        return {
+            "Gain": spec("Gain", None, 0.49, 0.5, 0.51, "d(pad)/d(vinp - vinn) from vd = +-0.2 V"),
+            "Vos_out": spec("Output offset (systematic)", "mV", -5, ANY, 5, "pad - vref at vinp = vinn"),
+            "INL": spec("Integral nonlinearity" + tag, "mV", ANY, ANY, inl,
+                        "Max deviation from the small-signal line over vd = +-vdmax"),
+            "Iio": spec("Ring current" + tag, "uA", ANY, ANY, iio, "From DVDD at vd = 0"),
+            "Icore": spec("Pad 3.3 V supply current", "nA", ANY, ANY, 100, "From VDD at vd = 0"),
+            "IqP": spec("Quiescent current, PMOS output device", "uA", 150, ANY, 300),
+            "IqN": spec("Quiescent current, NMOS output device", "uA", 150, ANY, 300),
+            "Imin": spec("Class-AB floor", "uA", 30, ANY, ANY,
+                         "The smaller output-device current at vd = +-vdmax"),
+        }
+
+    P["dc_3v3_params"] = param("tb_dc.sch", dc_vars, dc_specs(10, 400, ""),
+                               {"vdd": typ(3.3), "corner_mos": MOS, "corner_r": RES, "temp": TEMP})
+    s = dc_specs(ANY, 400, " (report at 3.0 V, as IHP)")
+    P["dc_3v0_params"] = param("tb_dc.sch", dc_vars, s,
+                               {"vdd": typ(3.0), "corner_mos": MOS, "corner_r": RES, "temp": TEMP})
+    P["dc_5v0_params"] = param("tb_dc.sch", dc_vars,
+                               dc_specs(10, round(400 * S), " (PROPOSED: 400 uA x 5.0/3.3; INL over the IHP +-1 V)"),
+                               {"vdd": V50, "corner_mos": MOS, "corner_r": RES, "temp": TEMP})
+    P["dc_iref_params"] = param(
+        "tb_dc.sch", dc_vars,
+        {"Gain": spec("Gain vs iref", None, 0.49, 0.5, 0.51), "IqP": spec("IqP vs iref", "uA", 120, ANY, 350),
+         "IqN": spec("IqN vs iref", "uA", 120, ANY, 350), "Iio": spec("Ring current vs iref", "uA")},
+        {"i_ref": enum(3.75e-06, 5e-06, 6.25e-06), "vdd": enum(3.3, 5.0), "corner_mos": MOS3})
+    P["range_params"] = param(
+        "tb_dc.sch", dc_vars,
+        {"Gain": spec("Gain vs vref (report)", None, ANY, 0.5, ANY), "Vos_out": spec("Offset vs vref", "mV"),
+         "INL": spec("INL vs vref (report)", "mV"), "IqP": spec("IqP vs vref", "uA")},
+        {"v_ref": enum(1.2, 1.4, 1.65), "vicm": enum(1.2, 1.4, 1.65), "vdd": enum(3.0, 3.3, 5.0),
+         "corner_mos": MOS3, "temp": enum(-40, 125)})
+    ac_vars = ["Acl_dB", "f3dB", "Peak_dB", "PM_eq", "PSRR_1k", "PSRR_100k", "CMRR_1k", "Zout_1k", "Zout_1M"]
+    P["ac_params"] = param(
+        "tb_ac.sch", ac_vars,
+        {"Acl_dB": spec("Closed-loop gain at 1 kHz", "dB", -6.2, -6.02, -5.85),
+         "f3dB": spec("Closed-loop -3 dB bandwidth", "MHz", 1, ANY, ANY),
+         "Peak_dB": spec("Closed-loop peaking above the 1 kHz value", "dB", ANY, ANY, 1),
+         "PM_eq": spec("Phase margin (equivalent), 1 kOhm || 100 pF", "°", 60, ANY, ANY),
+         "PSRR_1k": spec("PSRR DVDD at 1 kHz (-20 log |pad / DVDD|)", "dB", 60, ANY, ANY),
+         "PSRR_100k": spec("PSRR DVDD at 100 kHz", "dB", 25, ANY, ANY),
+         "CMRR_1k": spec("CMRR at 1 kHz (Acl - Acm)", "dB", 70, ANY, ANY),
+         "Zout_1k": spec("Output impedance at 1 kHz, closed loop, load included", "Ω", ANY, ANY, 10),
+         "Zout_1M": spec("Output impedance at 1 MHz", "Ω", ANY, ANY, 300)},
+        {"vdd": enum(3.0, 3.3, 5.0, 5.5), "corner_mos": MOS, "corner_r": RES, "temp": TEMP})
+    P["ac_load_params"] = param(
+        "tb_ac.sch", ac_vars,
+        {"f3dB": spec("Bandwidth, 10 ... 300 pF", "MHz", 1, ANY, ANY),
+         "Peak_dB": spec("Peaking, 10 ... 300 pF", "dB", ANY, ANY, 4),
+         "PM_eq": spec("Phase margin (equivalent), 10 ... 300 pF (stated)", "°")},
+        {"cload": enum(1e-11, 1e-10, 3e-10), "rload": enum(1000, 1e9), "vdd": enum(3.0, 5.5), "corner_mos": MOS3,
+         "temp": enum(-40, 125)})
+    P["ac_1nF_params"] = param(
+        "tb_ac.sch", ac_vars,
+        {"f3dB": spec("Bandwidth, 1 nF (report)", "MHz"), "Peak_dB": spec("Peaking, 1 nF (report)", "dB"),
+         "PM_eq": spec("Phase margin (equivalent), 1 nF (stated)", "°")},
+        {"cload": typ(1e-09), "rload": enum(1000, 1e9), "vdd": enum(3.0, 5.5), "corner_mos": MOS3})
+    P["tran_params"] = param(
+        "tb_tran.sch", ["SR_rise", "SR_fall", "Overshoot", "ts_rise", "ts_fall"],
+        {"SR_rise": spec("Slew rate rising, 10-90 %", "V/us", 1, ANY, ANY),
+         "SR_fall": spec("Slew rate falling, 90-10 %", "V/us", 1, ANY, ANY),
+         "Overshoot": spec("Overshoot", "%", ANY, ANY, 15),
+         "ts_rise": spec("Settling to 1 %, rising", "us", ANY, ANY, 1),
+         "ts_fall": spec("Settling to 1 %, falling", "us", ANY, ANY, 1)},
+        {"vd0": typ(0), "vdstep": typ(1.0), "cload": enum(1e-11, 1e-10, 3e-10), "vdd": enum(3.0, 5.5),
+         "corner_mos": MOS3, "temp": TEMP})
+    P["thd_params"] = param(
+        "tb_thd.sch", ["THD", "Vout_amp"],
+        {"THD": spec("THD, harmonics 2..7, 10 kHz, 1 kOhm || 100 pF", "dB", ANY, ANY, -35),
+         "Vout_amp": spec("Fundamental at the pad", "V")},
+        {"vdamp": enum(0.5, 1, 1.5), "vdd": enum(3.3, 5.0)})
+    P["noise_params"] = param(
+        "tb_noise.sch", ["En_1k", "En_100k", "Vn_int"],
+        {"En_1k": spec("Output noise density at 1 kHz", "nV/rtHz", ANY, ANY, 1000),
+         "En_100k": spec("Output noise density at 100 kHz", "nV/rtHz", ANY, ANY, 200),
+         "Vn_int": spec("Output noise, 10 Hz - 10 MHz", "uV", ANY, ANY, 300)},
+        {"corner_mos": MOS, "temp": TEMP})
+    dr = lambda vmax, vmin, tag: {  # noqa: E731
+        "Vout_max": spec("Output high, vd = +vdbig, 1 kOhm to vterm" + tag, "V", vmax, ANY, ANY),
+        "Vout_min": spec("Output low, vd = -vdbig, 1 kOhm to vterm" + tag, "V", ANY, ANY, vmin),
+        "Isc_src": spec("Short-circuit current, sourcing", "mA", 20, ANY, ANY),
+        "Isc_snk": spec("Short-circuit current, sinking", "mA", 20, ANY, ANY)}
+    P["drive_3v3_params"] = param("tb_drive.sch", ["Vout_max", "Vout_min", "Isc_src", "Isc_snk"],
+                                  dr(3.0, 0.9, ""),
+                                  {"vdd": typ(3.3), "corner_mos": MOS, "temp": enum(-40, 125)})
+    P["drive_5v0_params"] = param("tb_drive.sch", ["Vout_max", "Vout_min", "Isc_src", "Isc_snk"],
+                                  dr(round(3.0 * S, 3), round(0.9 * S, 3), " (PROPOSED, x 5.0/3.3)"),
+                                  {"vdd": typ(5.0), "v_ref": typ(2.5), "vicm": typ(2.5), "vterm": typ(2.5),
+                                   "vdbig": typ(round(3 * S, 2)), "corner_mos": MOS, "temp": enum(-40, 125)})
+    pd_specs = lambda iio, tag: {  # noqa: E731
+        "Iio_pd": spec("Ring current, off" + tag, "nA", ANY, ANY, iio),
+        "Icore_pd": spec("VDD current, off", "nA", ANY, ANY, 100),
+        "Ipad_pd": spec("Pad leakage, off", "nA", -100, ANY, 100, "Into the pad from the source holding it")}
+    pd_cond = {"pdstate": {"description": "0 en low, 1 slot 3.3 V off, 2 slot 5 V off, 3 both off",
+                           "display": "PD state", "enumerate": [0, 1, 2, 3]},
+               "vpad_rel": {"description": "Pad held at vpad_rel x vdd", "display": "Vpad / vdd",
+                            "enumerate": [0, 0.5, 1]},
+               "corner_mos": enum("typical", "ff"), "temp": enum(27, 125)}
+    P["pd_3v3_params"] = param("tb_pd.sch", ["Iio_pd", "Icore_pd", "Ipad_pd"], pd_specs(1000, ""),
+                               dict(pd_cond, vdd=V33))
+    P["pd_5v0_params"] = param("tb_pd.sch", ["Iio_pd", "Icore_pd", "Ipad_pd"],
+                               pd_specs(round(1000 * S), " (PROPOSED 1 uA x 5.0/3.3)"), dict(pd_cond, vdd=V50))
+    en_specs = lambda iio, tag: {  # noqa: E731
+        "t_on": spec("Enable time", "us", ANY, ANY, 5, "en_3v3 edge to pad within 1 mV of its final value"),
+        "Glitch_max": spec("Max of pad - vref after enable", "mV", ANY, ANY, 400),
+        "Glitch_min": spec("Min of pad - vref after enable", "mV", -400, ANY, ANY),
+        "Iio_end": spec("Ring current at the end" + tag, "uA", 200, ANY, iio)}
+    en_cond = {"ven0": typ(0), "ven": typ(3.3), "venb0": typ(3.3), "venb": typ(0), "corner_mos": MOS3,
+               "temp": TEMP}
+    P["enable_3v3_params"] = param("tb_enable.sch", ["t_on", "Glitch_max", "Glitch_min", "Iio_end"],
+                                   en_specs(400, ""), dict(en_cond, vdd=V33))
+    P["enable_5v0_params"] = param("tb_enable.sch", ["t_on", "Glitch_max", "Glitch_min", "Iio_end"],
+                                   en_specs(round(400 * S), " (PROPOSED max 400 uA x 5.0/3.3)"),
+                                   dict(en_cond, vdd=V50))
+    P["mm_params"] = param(
+        "tb_dc.sch", dc_vars,
+        {"Vos_out": spec("Output offset, mismatch", "mV", -20, ANY, 20),
+         "Gain": spec("Gain, mismatch", None, 0.49, ANY, 0.51),
+         "IqP": spec("IqP, mismatch", "uA", 100, ANY, 400)},
+        {"iterations": iterations(30), "mismatch": typ(1), "vdd": typ(3.3)}, collate="iterations")
+    P["fault_params"] = param(
+        "tb_fault.sch", ["Ipad_f", "Iring_f", "Vdvdd_f", "Ivdd_f"],
+        {"Ipad_f": spec("Pad current under fault (report: first criterion 3)", "mA"),
+         "Iring_f": spec("Ring current under fault", "mA", desc="From the DVDD source; negative = pad feeds the ring"),
+         "Vdvdd_f": spec("DVDD under fault", "V", desc="Fault 3: how far the pad back-powers a floating ring"),
+         "Ivdd_f": spec("VDD current under fault", "mA")},
+        {"fault": {"description": "0 pad -0.5 V, 1 pad vdd + 0.5 V, 2 ring off, 3 ring floating",
+                   "display": "Fault", "enumerate": [0, 1, 2, 3]},
+         "vdd": enum(3.3, 5.5), "corner_mos": MOS3, "temp": enum(27, 125)})
+    trk_vars = ["Gain", "f3dB", "Swing", "PM_eq", "Iio", "IqP", "Iref"]
+    trk = lambda what: {  # noqa: E731
+        "Gain": spec("Gain, " + what, None), "f3dB": spec("Bandwidth, " + what, "MHz"),
+        "Swing": spec("Usable output swing (within 10 mV of the line), " + what, "V"),
+        "PM_eq": spec("Phase margin (equivalent), " + what, "°"),
+        "Iio": spec("Ring current, " + what, "uA"), "IqP": spec("Output-stage quiescent current, " + what, "uA"),
+        "Iref": spec("Reference current itself, " + what + " (reported, never limited)", "uA")}
+    for sup, vv in (("3v3", V33), ("5v0", V50)):
+        for sel, what in ((0, "ideal 5 uA"), (1, "slot reference")):
+            P[f"track_{'ideal' if sel == 0 else 'ref'}_{sup}_params"] = param(
+                "tb_track.sch", trk_vars, trk(what),
+                {"iref_sel": typ(sel), "vdd": vv, "corner_mos": MOS, "corner_r": RES, "temp": TEMP})
+    return d
+
+
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    write(os.path.join(here, "gf180mcu_IOPadDiff2Single.yaml"), HEADER, deck())
+E
+python3 gen_deck.py && cd /home/user/gf180_cm_ip__single2diff2single && time python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml --model ideal 2>&1 | grep "^|" | awk -F'|' '{printf "%-50s %-10s %12s %12s %12s %12s %12s %s\n", substr($2,1,50),$4,$5,$6,$8,$9,$10,$11}'
+```
+
+</details>
+
+Output-pad deck passes on its ideal model too. Fixing two descriptions that break the summary table ("||"), then the wrong-model run.
+
+*[Ran a command (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance && sed -i 's/1 kOhm || 100 pF/1 kOhm and 100 pF/g; s/1 kOhm || 100 pF/1 kOhm and 100 pF/g' $D/gen_deck.py && grep -c "||" $D/gen_deck.py; python3 $D/gen_deck.py >/dev/null && python3 scripts/acceptance/run_deck.py $D/gf180mcu_IOPadDiff2Single.yaml --model ideal >/dev/null 2>&1; python3 scripts/acceptance/run_deck.py $D/gf180mcu_IOPadDiff2Single.yaml --model wrong > /dev/null 2>&1; for m in ideal wrong; do echo "== $m: $(grep -c 'Pass ✅' $D/results/$m/summary.md) pass, $(grep -c 'Fail' $D/results/$m/summary.md) fail, $(grep -c 'Error\|Skip' $D/results/$m/summary.md) error/skip"; grep "Fail" $D/results/$m/summary.md | awk -F'|' '{print substr($2,1,45),$6,$10}'; done; for m in ideal wrong; do D2=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; echo "== s2d $m: $(grep -c 'Pass ✅' $D2/results/$m/summary.md) pass, $(grep -c 'Fail' $D2/results/$m/summary.md) fail, $(grep -c 'Error\|Skip' $D2/results/$m/summary.md) error/skip"; done
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance; grep -i "error\|Traceback" -A3 $D/results/wrong/cace.log | head -20; grep "Error\|Skip" $D/results/ideal/summary.md | head -3
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance; f=$(ls -d $D/_work/wrong/runs/*/parameters/dc_3v3_params/run_00 | head -1); cat $f/xschem_stderr.out | tail -5; ls $f; df -h /home/user | tail -1
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -la ~/.xschem/ 2>/dev/null; grep -n "c_toolbar" /foss/tools/xschem/share/xschem/xschem.tcl | head -5; sed -n 11770,11785p /foss/tools/xschem/share/xschem/xschem.tcl
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+head -c 300 ~/.xschem/recent_files; echo; rm ~/.xschem/recent_files && ln -s /dev/null ~/.xschem/recent_files && cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'E'
+p='scripts/acceptance/run_deck.py'
+s=open(p).read()
+old='    env = dict(os.environ)\n'
+new='''    # Parallel xschem runs corrupt ~/.xschem/recent_files (Tcl_AppInit error "c_toolbar"), and every later
+    # netlist fails: point it at /dev/null (xschem only keeps its recent-files menu there)
+    rf = os.path.expanduser("~/.xschem/recent_files")
+    os.makedirs(os.path.dirname(rf), exist_ok=True)
+    if not os.path.islink(rf):
+        if os.path.exists(rf):
+            os.remove(rf)
+        os.symlink("/dev/null", rf)
+    env = dict(os.environ)
+'''
+assert old in s
+s=s.replace(old,new,1)
+open(p,'w').write(s)
+E
+D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance; for m in ideal wrong; do python3 scripts/acceptance/run_deck.py $D/gf180mcu_IOPadDiff2Single.yaml --model $m >/dev/null 2>&1; echo "== $m: $(grep -c 'Pass ✅' $D/results/$m/summary.md) pass, $(grep -c 'Fail' $D/results/$m/summary.md) fail, $(grep -c 'Error\|Skip' $D/results/$m/summary.md) error/skip"; grep "Fail" $D/results/$m/summary.md | awk -F'|' '{print substr($2,1,45),$6,$10}'; done
+```
+
+</details>
+
+Both pad decks meet the acceptance rule (ideal all pass; wrong fails on gain). Committing and pushing the output-pad deck.
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/acceptance macros/gf180mcu_IOPadDiff2Single/verification/acceptance && git commit -q -m "macros/gf180mcu_IOPadDiff2Single/verification/acceptance : acceptance deck of the output pad (IHP limits, 3.3 / 5.0 V groups, joint corners, tracking comparison), ideal and wrong models with CACE summaries; run_deck.py works around the xschem recent_files race
+
+Ideal model: 114 checks pass. Wrong model (gain 0.4875): Gain fails in dc_3v3, dc_3v0, dc_5v0, dc_iref, mm; Acl_dB fails in ac.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push origin claude/g1-test-decks 2>&1 | tail -1
+```
+
+</details>
+
+Now the notes worktree and a first RUNLOG entry.
+
+*[Ran a command (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git worktree add -q ../sudel sudel_buecher 2>&1 | tail -1; cd ../sudel && git log --oneline -1 && ls sudelbuecher/logs/migration/ && mkdir -p sudelbuecher/logs/migration/g1-test-decks && cat > sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md <<'E'
+# RUNLOG g1-test-decks
+
+Session `g1-test-decks` of the gf180mcuD migration; design files on branch `claude/g1-test-decks` of
+`tatzelbrumm/gf180_cm_ip__single2diff2single`. Task: `docs/launch/G1_test_decks_TASK.md` (branch `migration`).
+
+## 2026-12-01
+
+- 15:00 UTC: branch `claude/g1-test-decks` from `migration` (fa86b72, merged 03254e5). Read COMMON_RULES, the task
+  file, CLAUDE.md, handover section 8, the IHP decks of both pads (branch `claude/c4-replica-bias`), g2-slot's
+  `INTERFACE.md` (branch `claude/g2-slot`).
+- Container fixes (not in the repository): `cace` 2.11 failed to import (no `tkinter`); xschem failed to start
+  (`libtcl8.6.so` missing). `apt-get update && apt-get install -y libtcl8.6 libtk8.6 python3-tk tcl8.6` fixed both;
+  `scripts/acceptance/tkstub/` stays as the fallback for a container without Tk.
+- CACE 2.11 facts found on the way: spice templates are not implemented (`TODO` in parameter_ngspice.py), so the
+  templates are xschem sheets of code blocks, generated from plain text by `scripts/acceptance/make_templates.py`;
+  CACE needs `<name>.sym` in the schematic folder even when no template uses it; with no `.sch` it accepts the
+  `verilog` path as the netlist (that is how the models are substituted); `makeplot` crashes with
+  `KeyError: 'simpath'` and ignores `--no-plot` there, so the decks have no plots; CACE expressions `CACE[...]` have no
+  comparison operators (ngspice `.param` ternaries are used instead); parallel xschem runs corrupt
+  `~/.xschem/recent_files` and every later netlist fails with a Tcl_AppInit "c_toolbar" error (run_deck.py links
+  it to /dev/null).
+- Placeholder slot reference: `scripts/acceptance/iref_source.spice`, vu = 0.7603 V across 152.05 kOhm of
+  ppolyf_u_1k (W 2 um, L 300 um): 4.98 uA at res_typical 27 C before trimming vu; corners: typical -40/27/125 C
+  4.64/4.98/5.34 uA, ss 3.87/4.15/4.45, ff 5.80/6.23/6.68 uA (ngspice op, vu = 0.7575 V, scratch run).
+- Input pad deck: ideal model 92 checks pass; wrong model (gain 1.96) fails Gain in dc_3v3, dc_5v0, dc_iref.
+  Pushed 15:24 (feacdd8).
+- Output pad deck: ideal 114 pass; wrong (gain 0.4875) fails Gain (5 parameters) and Acl_dB. Pushed 15:31 (03186fa).
+  The first wrong run errored everywhere: the recent_files race above.
+E
+git add sudelbuecher/logs/migration/g1-test-decks && git commit -q -m "logs/migration/g1-test-decks : RUNLOG started (pad decks pushed)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher && git push origin sudel_buecher 2>&1 | tail -1
+```
+
+</details>
+
+Next the replica-bias and enable-control decks; reading the IHP ones.
+
+*[Ran a command (in the cloud container; 100 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/ihp/macros && for f in pad_ref_rb/verification/cace/pad_ref_rb.yaml en_ctrl_3v3/verification/cace/en_ctrl_3v3.yaml; do echo "######## $f"; grep "^#" $f | head -30; python3 - $f <<'E'
+import yaml,sys
+d=yaml.safe_load(open(sys.argv[1]))
+print(list(d['pins']), {k:v.get('typical') for k,v in d['default_conditions'].items()})
+for p,v in d['parameters'].items():
+    t=v.get('tool');tt=t.get('ngspice',{}) if isinstance(t,dict) else t
+    print('##',p, tt.get('template') if isinstance(tt,dict) else tt, tt.get('variables') if isinstance(tt,dict) else '', {c:(x.get('enumerate') or [x.get('minimum'),x.get('typical'),x.get('maximum')]) for c,x in v.get('conditions',{}).items()})
+    for s,l in v.get('spec',{}).items():
+      print('   ',s,l.get('unit',''),[l.get(k,{}).get('value') for k in ('minimum','typical','maximum')],'|',l.get('description',l.get('display')))
+E
+done
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 74 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/claude/g2-slot:docs/migration/g2-slot/INTERFACE.md | sed -n 80,130p; cat /home/user/ihp/docs/slot7_hookup/tier1/modes.txt | head -40; head -50 /home/user/ihp/docs/slot7_hookup/tier1/results.txt
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/ihp/docs/slot7_hookup/tier1 && grep -n "err\|expected\|limit\|thresh\|pad_in\|swap" run_tier1.py | head -40
+```
+
+</details>
+
+Pad decks done. Now generalizing the runner (any model name, inline includes for composite models), then the replica-bias, enable-control and round-trip decks.
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'E'
+p='scripts/acceptance/run_deck.py'
+s=open(p).read()
+s=s.replace('ap.add_argument("--model", default="design", choices=["design", "ideal", "wrong"])',
+ 'ap.add_argument("--model", default="design", help="design (the schematic) or the suffix of a file models/<name>_<model>.spice")')
+s=s.replace('''        nl = os.path.join(work, "netlist", "schematic")
+        os.makedirs(nl)
+        shutil.copy(model, os.path.join(nl, name + ".spice"))''','''        nl = os.path.join(work, "netlist", "schematic")
+        os.makedirs(nl)
+        with open(os.path.join(nl, name + ".spice"), "w") as f:
+            f.write(expand(model))''')
+s=s.replace('''def main():''','''REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
+
+
+def expand(path):
+    """Model text with every line '*@include <repo-relative path>' replaced by that file (recursively), so that
+    composite models (the round trip) carry their parts into the run directory."""
+    out = []
+    for line in open(path):
+        if line.startswith("*@include "):
+            inc = os.path.join(REPO, line.split()[1])
+            out.append(f"* ---- begin {line.split()[1]}\\n")
+            out.append(expand(inc))
+            out.append(f"* ---- end {line.split()[1]}\\n")
+        else:
+            out.append(line)
+    return "".join(out)
+
+
+def main():''')
+s=s.replace('''design  the block's own schematic (CACE netlists paths.schematic/<name>.sch as usual)
+ideal   models/<name>_ideal.spice next to the deck, used as the DUT netlist (no schematic needed)
+wrong   models/<name>_wrong.spice (deliberately wrong: gain off by 2 %, see the header of that file)''','''design  the block's own schematic (CACE netlists paths.schematic/<name>.sch as usual)
+<m>     models/<name>_<m>.spice next to the deck, used as the DUT netlist (no schematic needed); lines
+        '*@include <repo-relative path>' in it are replaced by that file. Every deck has 'ideal' (must pass) and
+        'wrong' (must fail; see the header of that file for what is wrong).''')
+open(p,'w').write(s)
+E
+python3 -c "import ast;ast.parse(open('scripts/acceptance/run_deck.py').read())" && echo ok
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+B=/home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance; mkdir -p $B/pad_ref_rb/{models,templates/src,results} $B/en_ctrl/{models,templates/src,results} $B/roundtrip/{models,templates/src,results}; for d in pad_ref_rb en_ctrl roundtrip; do cp /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/.gitignore $B/$d/; sed 's#CACE{root}/../../scripts/acceptance/iref_source.spice#CACE{root}/../../../../../scripts/acceptance/iref_source.spice#' /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/templates/src/head_model.inc > $B/$d/templates/src/head_model.inc; done; grep iref_source $B/en_ctrl/templates/src/head_model.inc; cd $B/pad_ref_rb && cat > models/pad_ref_rb_ideal.spice <<'E'
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+*
+* pad_ref_rb (replica bias of the pads: vcm for both pads = the output pad's vref, and the input pad's vref),
+* IDEAL behavioural model (g1-test-decks). Purpose: proves the acceptance deck (it must pass). Not a design.
+*   vcm  = 1.25 V * (1 + 0.02 (k - 1)),                       k = iref / 5 uA
+*   vref = (0.49 V + 1.2 mV/K (T - 27 C)) * (1 + 0.05 (k - 1))  (follows the S2D input edge, IHP bands)
+*   output resistance 20 kOhm each (g2-slot INTERFACE.md: <= 30 kOhm); supply current 4 iref (20 uA)
+*   disabled (en_3v3 below 1.65 V or vdd below 2 V): outputs pulled to vss through 20 kOhm, no current
+*   iref sunk in a "diode", 0.9 V + 10 kOhm * i to vss
+* Pins (assumption of g1-test-decks, IHP pad_ref_rb order; g2-slot decides): vdd vss iref vcm vref en_3v3 en_3v3_b
+.subckt pad_ref_rb vdd vss iref vcm vref en_3v3 en_3v3_b
+.param scale=1.0
+Rir iref irs 10k
+Vir irs irm dc 0
+Eir irm vss vol = '0.9'
+Bk kk 0 V = max(i(Vir), 0) / 5e-6
+Ben en 0 V = ( v(en_3v3, vss) > 1.65 && v(vdd, vss) > 2.0 ) ? 1 : 0
+Bvcm vcmi vss V = scale * v(en) * 1.25 * (1 + 0.02*(v(kk) - 1))
+Bvref vrefi vss V = scale * v(en) * (0.49 + 1.2e-3*(temper - 27)) * (1 + 0.05*(v(kk) - 1))
+Rvcm vcmi vcm 20k
+Rvref vrefi vref 20k
+Bsup vdd vss I = v(en) * 4 * max(i(Vir), 0) + 1e-12
+Rgen en_3v3 vss 1e12
+Rgenb en_3v3_b vss 1e12
+.ends pad_ref_rb
+E
+sed -e 's/IDEAL behavioural model (g1-test-decks). Purpose: proves the acceptance deck (it must pass). Not a design./DELIBERATELY WRONG behavioural model (g1-test-decks): vcm and vref 5 % low; the deck must fail.\n*   (2 % would lie inside every IHP band of this block; the narrowest, vref at 27 C, 0.47 ... 0.51 V, is +-4 %.)/' -e 's/^\.param scale=1.0/.param scale=0.95/' models/pad_ref_rb_ideal.spice > models/pad_ref_rb_wrong.spice; head -8 models/pad_ref_rb_wrong.spice | tail -3
+cat > templates/src/tb_dc.tb <<'E'
+** INCLUDE head_model.inc
+** BLOCK SOURCES
+* ---- slot supply vdd_5v0 (= the ring, 3.0 ... 5.5 V); the DUT has its own source Vb so its current is measured
+*      without the reference current it takes
+Vs vs 0 dc CACE{vdd}
+Vb vb 0 dc CACE{vdd}
+Xir iref vs 0 acc_iref sel=CACE{iref_sel=0} i0=CACE{i_ref=5e-6} on=CACE{iref_on=1}
+Ven en 0 dc CACE{ven=3.3}
+Venb enb 0 dc CACE{venb=0}
+* ---- loads: the pads' gates and routing (assumption: 2 pF each) and the bypass the slot may add
+Cvcm vcm 0 2p
+Cvref vref 0 2p
+XDUT vb 0 iref vcm vref en enb pad_ref_rb
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
+.option warn=1
+.control
+save all
+op
+let Vcm = v(vcm)
+let Vref = v(vref)
+let Ib = -i(Vb)
+let Iref = @b.xir.bout[i]
+echo $&Vcm $&Vref $&Ib $&Iref > CACE{filename}_CACE{N}.data
+.endc
+E
+python3 /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/make_templates.py templates
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 46 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/^save all$/save all @b.xir.bout[i]/' templates/src/tb_dc.tb && python3 /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/make_templates.py templates >/dev/null && cat > gen_deck.py <<'E'
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Writes pad_ref_rb.yaml, the acceptance deck of the replica bias (g1-test-decks). Limits: docs/SPEC.md, "Replica bias"."""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5, "scripts", "acceptance"))
+from deckgen import ANY, spec, param, enum, typ, iterations, cond, write  # noqa: E402
+
+MOS = enum("typical", "ff", "ss", "sf", "fs")
+MOS3 = enum("ss", "typical", "ff")
+RES = enum("typical", "ff", "ss")
+TEMP = enum(-40, 27, 125)
+VALL = enum(3.0, 3.3, 5.0, 5.5)
+S = 5.0 / 3.3
+
+HEADER = """# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+#--------------------------------------------------------------
+# CACE acceptance deck: pad_ref_rb (replica bias: vcm of both pads = the output pad's vref, and the input pad's vref)
+# Written by gen_deck.py next to this file (g1-test-decks); edit the generator, not this file.
+#--------------------------------------------------------------
+# Ported from the IHP deck macros/pad_ref_rb/verification/cace/pad_ref_rb.yaml (tatzelbrumm/
+# sg13cmos5l_cm_ip__single2diff2single, branch claude/c4-replica-bias). Limits: docs/SPEC.md, "Replica bias".
+# DUT NAME AND PINS ARE AN ASSUMPTION of g1-test-decks (IHP name and pin order): pad_ref_rb vdd vss iref vcm vref
+# en_3v3 en_3v3_b, on the slot's vdd_5v0 (= the ring behind its switch, g2-slot INTERFACE.md). When g2-slot names
+# its block, change "name", "pins", paths.schematic and the XDUT line of templates/src/tb_dc.tb.
+# vcm and vref are device-referred bias voltages (replicas of pad devices), not supply-referred ranges: their IHP
+# bands hold at every supply; only the supply current is scaled by 5.0/3.3 at 5.0 / 5.5 V (PROPOSED).
+# The IHP bands were set for IHP devices; the real criterion is the round trip (../roundtrip) and the pads' decks
+# run with the vcm / vref this block makes.
+"""
+
+
+def deck():
+    d = {
+        "name": "pad_ref_rb",
+        "description": "Replica bias of the pads (vcm, vref), acceptance deck",
+        "PDK": "gf180mcuD",
+        "cace_format": 5.2,
+        "authorship": {"designer": "Christoph Maier", "creation_date": "December 1, 2026", "license": "Apache-2.0"},
+        "paths": {"root": ".", "schematic": "schematic", "netlist": "netlist", "templates": "templates",
+                  "documentation": "_docs", "runs": "runs"},
+        "pins": {
+            "vdd": {"description": "Slot vdd_5v0 (3.0 ... 5.5 V)", "type": "power", "direction": "inout"},
+            "vss": {"description": "Ground", "type": "ground", "direction": "inout"},
+            "iref": {"description": "Reference current, 5 uA sourced in", "type": "signal", "direction": "input"},
+            "vcm": {"description": "Common mode of both pads (input pad vcm, output pad vref)", "type": "signal",
+                    "direction": "output"},
+            "vref": {"description": "Input pad's vref", "type": "signal", "direction": "output"},
+            "en_3v3": {"description": "Enable, 3.3 V logic", "type": "digital", "direction": "input"},
+            "en_3v3_b": {"description": "Complement", "type": "digital", "direction": "input"},
+        },
+        "default_conditions": {
+            "vdd": cond("Slot vdd_5v0", "VDD", 3.3, "V"),
+            "corner_mos": cond("MOS corner", "Corner MOS", "typical"),
+            "corner_r": cond("Resistor corner", "Corner R", "typical"),
+            "corner_cap": cond("MOS capacitor corner", "Corner C", "typical"),
+            "corner_dio": cond("Diode corner", "Corner D", "typical"),
+            "temp": cond("Temperature", "Temperature", 27, "°C"),
+            "iref_sel": cond("Reference current: 0 ideal, 1 slot reference (placeholder)", "Iref select", 0),
+            "i_ref": cond("Ideal reference current", "Iref", 5e-06, "A"),
+            "iref_on": cond("iref leg on", "Iref on", 1),
+            "mismatch": cond("Local mismatch on", "Mismatch", 0),
+            "ven": cond("en_3v3 level", "en", 3.3, "V"),
+            "venb": cond("en_3v3_b level", "enb", 0, "V"),
+        },
+        "parameters": {},
+    }
+    P = d["parameters"]
+    v = ["Vcm", "Vref", "Ib", "Iref"]
+
+    def sp(vcm=(ANY, ANY), vref=(ANY, ANY), ib=25, tag="", itag=""):
+        return {"Vcm": spec("Vcm" + tag, "V", vcm[0], ANY, vcm[1]),
+                "Vref": spec("Vref" + tag, "V", vref[0], ANY, vref[1]),
+                "Ib": spec("Supply current, without the reference" + itag, "uA", ANY, ANY, ib),
+                "Iref": spec("Reference current (reported, never limited)", "uA")}
+    full = {"corner_mos": MOS, "corner_r": RES, "temp": TEMP}
+    P["vcm_3v3_params"] = param("tb_dc.sch", v, sp(vcm=(1.031, 1.53), tag=", 3.3 V"), dict(full, vdd=typ(3.3)))
+    P["vcm_3v0_params"] = param("tb_dc.sch", v, sp(vcm=(1.031, 1.262), tag=", 3.0 V"), dict(full, vdd=typ(3.0)))
+    P["vcm_5v0_params"] = param("tb_dc.sch", v,
+                                sp(vcm=(1.031, 1.53), ib=round(25 * S), tag=", 5.0 / 5.5 V (IHP band, not scaled)",
+                                   itag=" (PROPOSED 25 uA x 5.0/3.3)"), dict(full, vdd=enum(5.0, 5.5)))
+    for name, t, lo, hi in (("room", 27, 0.47, 0.51), ("hot", 125, 0.55, 0.7), ("cold", -40, 0.35, 0.5)):
+        P[f"vref_{name}_params"] = param(
+            "tb_dc.sch", v, sp(vref=(lo, hi), ib=ANY, tag=f" at {t} C"),
+            {"vdd": VALL, "corner_mos": MOS, "corner_r": RES, "temp": typ(t)})
+    P["pd_params"] = param(
+        "tb_dc.sch", v, {"Vcm": spec("Vcm, disabled", "V", ANY, ANY, 0.001),
+                         "Vref": spec("Vref, disabled", "V", ANY, ANY, 0.001),
+                         "Ib": spec("Supply current, disabled", "uA", ANY, ANY, 0.1)},
+        {"ven": typ(0), "venb": typ(3.3), "iref_on": typ(0), "vdd": enum(3.6, 5.5), "corner_mos": enum("typical", "ff"),
+         "temp": enum(27, 125)})
+    P["mm_params"] = param(
+        "tb_dc.sch", v, {"Vcm": spec("Vcm, mismatch", "V", 1.2, ANY, 1.32),
+                         "Vref": spec("Vref, mismatch", "V", 0.47, ANY, 0.52)},
+        {"iterations": iterations(30), "mismatch": typ(1), "vdd": typ(3.3)}, collate="iterations")
+    for sup, vv in (("3v3", enum(3.0, 3.3)), ("5v0", enum(5.0, 5.5))):
+        for sel, what in ((0, "ideal 5 uA"), (1, "slot reference")):
+            P[f"track_{'ideal' if sel == 0 else 'ref'}_{sup}_params"] = param(
+                "tb_dc.sch", v,
+                {"Vcm": spec("Vcm, " + what, "V"), "Vref": spec("Vref, " + what, "V"),
+                 "Ib": spec("Supply current, " + what, "uA"),
+                 "Iref": spec("Reference current, " + what + " (reported, never limited)", "uA")},
+                {"iref_sel": typ(sel), "vdd": vv, "corner_mos": MOS, "corner_r": RES, "temp": TEMP})
+    return d
+
+
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    write(os.path.join(here, "pad_ref_rb.yaml"), HEADER, deck())
+E
+python3 gen_deck.py && cd /home/user/gf180_cm_ip__single2diff2single && for m in ideal wrong; do python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/pad_ref_rb/pad_ref_rb.yaml --model $m >/dev/null 2>&1; R=macros/slot_16/verification/acceptance/pad_ref_rb/results/$m/summary.md; echo "== $m: $(grep -c 'Pass ✅' $R) pass, $(grep -c 'Fail' $R) fail, $(grep -c 'Error\|Skip' $R) error/skip"; grep "Fail\|Error" $R | awk -F'|' '{print substr($2,1,45),$6,$10,$11}'; done; grep "^|" macros/slot_16/verification/acceptance/pad_ref_rb/results/ideal/summary.md | awk -F'|' '{printf "%-50s %12s %12s %12s %12s %12s\n", substr($2,1,50),$5,$6,$8,$9,$10}' | head -40
+```
+
+</details>
+
+Replica-bias deck: ideal passes 45/45, wrong fails 3. Committing, then the enable control.
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/acceptance macros/slot_16/verification/acceptance/pad_ref_rb && git commit -q -m "macros/slot_16/verification/acceptance/pad_ref_rb : acceptance deck of the replica bias (IHP bands, joint corners, tracking), ideal and wrong (5 % low) models with CACE summaries; run_deck.py takes any model name and expands *@include
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1 | tail -1; cd macros/slot_16/verification/acceptance/en_ctrl && cat > models/en_ctrl_ideal.spice <<'E'
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+*
+* en_ctrl (slot enable and reference select), IDEAL behavioural model (g1-test-decks). Must pass the deck.
+* Function (g2-slot INTERFACE.md section 2, "The enable rule", and section 4):
+*   en_3v3   = vdd3 when enable is high AND the slot's vdd_3v3 AND vdd_5v0 are up, else 0 (fail-safe)
+*   en_3v3_b = complement while both supplies are up, else 0
+*   sel_bg   = vdd5 when refsel is high and vdd_5v0 is up (bandgap selected), else 0 (Oguey-Aebischer default)
+*   outputs through 1 kOhm, internal delay 10 ns (RC); 10 nA from each supply
+* Pins (assumption of g1-test-decks; g2-slot decides): vdd3 vdd5 vss enable refsel en_3v3 en_3v3_b sel_bg
+.subckt en_ctrl vdd3 vdd5 vss enable refsel en_3v3 en_3v3_b sel_bg
+.param need5=1
+Bp p 0 V = ( v(vdd3, vss) > 2.0 && ( need5 < 0.5 || v(vdd5, vss) > 2.0 ) ) ? 1 : 0
+Bp5 p5 0 V = ( v(vdd5, vss) > 2.0 ) ? 1 : 0
+Be e0 0 V = ( v(enable, vss) > 1.65 ) ? 1 : 0
+Rd e0 e1 10k
+Cd e1 0 1p
+Ben eno vss V = v(p) * v(e1) * v(vdd3, vss)
+Benb enbo vss V = v(p) * (1 - v(e1)) * v(vdd3, vss)
+Bsel selo vss V = v(p5) * (( v(refsel, vss) > 1.65 ) ? 1 : 0) * v(vdd5, vss)
+Ro1 eno en_3v3 1k
+Ro2 enbo en_3v3_b 1k
+Ro3 selo sel_bg 1k
+Bi3 vdd3 vss I = 10n
+Bi5 vdd5 vss I = 10n
+Rgi1 enable vss 1e12
+Rgi2 refsel vss 1e12
+.ends en_ctrl
+E
+sed -e 's/IDEAL behavioural model (g1-test-decks). Must pass the deck./DELIBERATELY WRONG behavioural model (g1-test-decks): the fail-safe is broken, en_3v3 ignores\n* vdd_5v0 (it stays high with the slot 5 V domain off while vdd_3v3 is up). The deck must fail./' -e 's/^\.param need5=1/.param need5=0/' models/en_ctrl_ideal.spice > models/en_ctrl_wrong.spice
+cat > templates/src/tb_dc.tb <<'E'
+** INCLUDE head_model.inc
+** BLOCK SOURCES
+* ---- cases (cs): supplies vdd_3v3 / vdd_5v0 on (1) or off (0, held at 0 V through 1 kOhm), inputs enable / refsel
+*   cs  vdd3 vdd5 enable refsel  expected en_3v3 / en_3v3_b / sel_bg
+*   0   1    1    1      0       vdd3 / 0    / 0
+*   1   1    1    0      0       0    / vdd3 / 0
+*   2   1    1    1      1       vdd3 / 0    / vdd5
+*   3   1    1    0      1       0    / vdd3 / vdd5
+*   4   0    1    1      0       0    / -    / -      (slot 3.3 V off)
+*   5   1    0    1      0       0    / -    / -      (slot 5 V off)
+*   6   0    0    1      0       0    / -    / -      (both off)
+*   7   0    0    0      0       0    / -    / -
+.param cs=CACE{case=0} v3=CACE{vdd3=3.3} v5=CACE{vdd=5.0}
+.param s3={((cs == 4) || (cs >= 6)) ? 0 : 1} s5={(cs >= 5) ? 0 : 1}
+.param en={((cs == 1) || (cs == 3) || (cs == 7)) ? 0 : 1} rs={((cs == 2) || (cs == 3)) ? 1 : 0}
+V3 v3s 0 dc {s3*v3}
+R3 v3s vdd3 {s3 ? 1e-3 : 1e3}
+V5 v5s 0 dc {s5*v5}
+R5 v5s vdd5 {s5 ? 1e-3 : 1e3}
+* the harness drives enable / refsel at 3.3 V (its own domain, always on)
+Ven enable 0 dc {en*3.3} pulse({CACE{ven0=-1} < 0 ? en*3.3 : CACE{ven0=-1}} {en*3.3} 1u 1n 1n 1u 2u)
+Vrs refsel 0 dc {rs*3.3}
+* ---- loads: two pad gates and routing (50 fF, IHP) and the pads' weak pull-downs on en_3v3 (assumption: 1 GOhm)
+Cen en_3v3 0 CACE[CACE{cload=50}*1e-15]
+Rpd en_3v3 0 1e9
+Cenb en_3v3_b 0 CACE[CACE{cload=50}*1e-15]
+Csel sel_bg 0 50f
+XDUT vdd3 vdd5 0 enable refsel en_3v3 en_3v3_b sel_bg en_ctrl
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12
+.option warn=1
+.control
+save all
+op
+let c = CACE{case=0}
+let x3 = CACE{vdd3=3.3}
+let x5 = CACE{vdd=5.0}
+* expected values per case
+let een = (c == 0 | c == 2) ? x3 : 0
+let eenb = (c == 1 | c == 3) ? x3 : 0
+let esel = (c == 2 | c == 3) ? x5 : 0
+let chk = c < 4 ? 1 : 0
+let Verr_en = abs(v(en_3v3) - een)
+let Verr_enb = chk*abs(v(en_3v3_b) - eenb)
+let Verr_sel = chk*abs(v(sel_bg) - esel)
+let I_vdd3 = -i(V3)
+let I_vdd5 = -i(V5)
+let I_en = -i(Ven)
+echo $&Verr_en $&Verr_enb $&Verr_sel $&I_vdd3 $&I_vdd5 $&I_en > CACE{filename}_CACE{N}.data
+.endc
+E
+echo ok
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/sp && cat > t2.sp <<'E'
+* t
+V1 a 0 1
+R1 a 0 1k
+.control
+op
+let c = 2
+let x3 = 3.3
+let een = (c == 0 | c == 2) ? x3 : 0
+let chk = c < 4 ? 1 : 0
+echo RES $&een $&chk
+.endc
+.end
+E
+ngspice -b t2.sp 2>&1 | grep -i "RES\|error"
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/en_ctrl && python3 - <<'E'
+s=open('templates/src/tb_dc.tb').read()
+s=s.replace("Ven enable 0 dc {en*3.3} pulse({CACE{ven0=-1} < 0 ? en*3.3 : CACE{ven0=-1}} {en*3.3} 1u 1n 1n 1u 2u)","Ven enable 0 dc {en*3.3}")
+s=s.replace("XDUT vdd3","* ---- expected values per case (for the checks; no connection to the DUT)\nVxen xen 0 dc {((cs == 0) || (cs == 2)) ? v3 : 0}\nVxenb xenb 0 dc {((cs == 1) || (cs == 3)) ? v3 : 0}\nVxsel xsel 0 dc {((cs == 2) || (cs == 3)) ? v5 : 0}\nVxchk xchk 0 dc {(cs < 4) ? 1 : 0}\nXDUT vdd3")
+old=s[s.index("let c = CACE{case=0}"):s.index("let Verr_en")]
+s=s.replace(old,"")
+s=s.replace("let Verr_en = abs(v(en_3v3) - een)\nlet Verr_enb = chk*abs(v(en_3v3_b) - eenb)\nlet Verr_sel = chk*abs(v(sel_bg) - esel)",
+ "let Verr_en = abs(v(en_3v3) - v(xen))\nlet Verr_enb = v(xchk)*abs(v(en_3v3_b) - v(xenb))\nlet Verr_sel = v(xchk)*abs(v(sel_bg) - v(xsel))")
+open('templates/src/tb_dc.tb','w').write(s)
+E
+cat > templates/src/tb_tran.tb <<'E'
+** INCLUDE head_model.inc
+** BLOCK SOURCES
+* ---- tran_en: enable 0 -> 3.3 V at 1 us, back at 2 us (both supplies up)
+*      tran_vdd5 (scen = 1): enable high, the slot's vdd_5v0 ramps to 0 V from 1 us to 2 us (power gate opened);
+*      en_3v3 must fall (fail-safe, driven low from the 3.3 V side)
+.param scen=CACE{scenario=0} v3=CACE{vdd3=3.3} v5=CACE{vdd=5.0}
+V3 vdd3 0 dc {v3}
+V5 vdd5 0 dc {v5} pwl(0 {v5} 1u {v5} 2u {(scen > 0.5) ? 0 : v5} 10u {(scen > 0.5) ? 0 : v5})
+Ven enable 0 dc 0 pwl(0 {(scen > 0.5) ? 3.3 : 0} 1u {(scen > 0.5) ? 3.3 : 0} 1.001u 3.3 2u 3.3 2.001u {(scen > 0.5) ? 3.3 : 0} 10u {(scen > 0.5) ? 3.3 : 0})
+Vrs refsel 0 dc 0
+Cen en_3v3 0 CACE[CACE{cload=50}*1e-15]
+Rpd en_3v3 0 1e9
+Cenb en_3v3_b 0 CACE[CACE{cload=50}*1e-15]
+Csel sel_bg 0 50f
+XDUT vdd3 vdd5 0 enable refsel en_3v3 en_3v3_b sel_bg en_ctrl
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12
+.option warn=1
+.control
+save v(enable) v(en_3v3)
+tran 0.5n 5u
+let ven = v(en_3v3)
+let td_on = 0
+let td_off = 0
+meas tran ton when ven=CACE[CACE{vdd3=3.3}/2] rise=1 from=1u
+meas tran toff when ven=CACE[CACE{vdd3=3.3}/2] fall=1 from=1u
+let td_on = ton - 1.0005u
+let td_off = toff - 2.0005u
+meas tran Ven_end find ven at=5u
+echo $&td_on $&td_off $&Ven_end > CACE{filename}_CACE{N}.data
+.endc
+E
+python3 /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/make_templates.py templates
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'E'
+s=open('templates/src/tb_tran.tb').read()
+s=s.replace("let td_on = 0\nlet td_off = 0\n","let ton = 1.0005u\nlet toff = 2.0005u\n")
+open('templates/src/tb_tran.tb','w').write(s)
+E
+python3 /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/make_templates.py templates >/dev/null; cat > gen_deck.py <<'E'
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Writes en_ctrl.yaml, the acceptance deck of the slot's enable control (g1-test-decks). Limits: docs/SPEC.md."""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5, "scripts", "acceptance"))
+from deckgen import ANY, spec, param, enum, typ, cond, write  # noqa: E402
+
+MOS = enum("typical", "ff", "ss", "sf", "fs")
+S = 5.0 / 3.3
+
+HEADER = """# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+#--------------------------------------------------------------
+# CACE acceptance deck: en_ctrl (slot enable for both pads, fail-safe, and the reference select)
+# Written by gen_deck.py next to this file (g1-test-decks); edit the generator, not this file.
+#--------------------------------------------------------------
+# Ported from the IHP deck macros/en_ctrl_3v3/verification/cace/en_ctrl_3v3.yaml (branch claude/c4-replica-bias),
+# re-stated for the GF180 slot: no 1.2 V domain; the rule is g2-slot INTERFACE.md section 2 ("The enable rule"):
+# en_3v3 is high only when enable = 1 and the slot's vdd_3v3 and vdd_5v0 are both up; with a slot supply off it is
+# low (driven or undriven). Reference select (INTERFACE.md section 4, dig_in[6] refsel): sel_bg high = bandgap.
+# DUT NAME AND PINS ARE AN ASSUMPTION of g1-test-decks: en_ctrl vdd3 vdd5 vss enable refsel en_3v3 en_3v3_b sel_bg.
+# The mode block of g2-slot may differ (key, swap, mon, feed, ext): adapt "pins" and the XDUT lines, keep the checks.
+# Limits: IHP en_ctrl_3v3 (output error 0.1 V, static currents 240 nA on the 3.3 V domain, enable input 0.3 nA,
+# delays 40 / 410 ns); the 5 V domain's static current is scaled by 5.0/3.3 (PROPOSED).
+# The pads' weak pull-downs on en_3v3 are modelled as 1 GOhm (assumption), the gate load as 50 fF (IHP).
+"""
+
+
+def deck():
+    d = {
+        "name": "en_ctrl",
+        "description": "Slot enable control (fail-safe en_3v3 for both pads, reference select), acceptance deck",
+        "PDK": "gf180mcuD",
+        "cace_format": 5.2,
+        "authorship": {"designer": "Christoph Maier", "creation_date": "December 1, 2026", "license": "Apache-2.0"},
+        "paths": {"root": ".", "schematic": "schematic", "netlist": "netlist", "templates": "templates",
+                  "documentation": "_docs", "runs": "runs"},
+        "pins": {
+            "vdd3": {"description": "Slot vdd_3v3", "type": "power", "direction": "inout"},
+            "vdd5": {"description": "Slot vdd_5v0 (= ring behind its switch)", "type": "power", "direction": "inout"},
+            "vss": {"description": "Ground", "type": "ground", "direction": "inout"},
+            "enable": {"description": "Harness enable, 3.3 V", "type": "digital", "direction": "input"},
+            "refsel": {"description": "Reference select (dig_in[6]), 1 = bandgap", "type": "digital",
+                       "direction": "input"},
+            "en_3v3": {"description": "Enable to both pads", "type": "digital", "direction": "output"},
+            "en_3v3_b": {"description": "Complement", "type": "digital", "direction": "output"},
+            "sel_bg": {"description": "Bandgap selected, 5 V domain", "type": "digital", "direction": "output"},
+        },
+        "default_conditions": {
+            "vdd": cond("Slot vdd_5v0", "VDD5", 5.0, "V"),
+            "vdd3": cond("Slot vdd_3v3", "VDD3", 3.3, "V"),
+            "corner_mos": cond("MOS corner", "Corner MOS", "typical"),
+            "corner_r": cond("Resistor corner", "Corner R", "typical"),
+            "corner_cap": cond("MOS capacitor corner", "Corner C", "typical"),
+            "corner_dio": cond("Diode corner", "Corner D", "typical"),
+            "temp": cond("Temperature", "Temperature", 27, "°C"),
+            "mismatch": cond("Local mismatch on", "Mismatch", 0),
+            "case": cond("Supply / input case (see templates/src/tb_dc.tb)", "Case", 0),
+            "scenario": cond("Transient: 0 enable pulse, 1 vdd_5v0 switched off", "Scenario", 0),
+            "cload": cond("Load per output", "Cload", 50, "fF"),
+        },
+        "parameters": {},
+    }
+    P = d["parameters"]
+    v = ["Verr_en", "Verr_enb", "Verr_sel", "I_vdd3", "I_vdd5", "I_en"]
+    sp = {"Verr_en": spec("en_3v3 error", "V", ANY, ANY, 0.1, "abs(en_3v3 - expected); expected 0 in every case "
+                          "with a slot supply off"),
+          "Verr_enb": spec("en_3v3_b error (cases 0-3)", "V", ANY, ANY, 0.1),
+          "Verr_sel": spec("sel_bg error (cases 0-3)", "V", ANY, ANY, 0.1),
+          "I_vdd3": spec("Static current, vdd_3v3", "nA", ANY, ANY, 240),
+          "I_vdd5": spec("Static current, vdd_5v0 (PROPOSED 240 nA x 5.0/3.3)", "nA", ANY, ANY, round(240 * S)),
+          "I_en": spec("Current into the enable input", "nA", ANY, ANY, 0.3)}
+    P["truth_params"] = param("tb_dc.sch", v, sp, {"case": enum(0, 1, 2, 3, 4, 5, 6, 7), "vdd": enum(3.3, 5.0)})
+    P["pvt_params"] = param("tb_dc.sch", v, sp, {"case": enum(0, 1, 2, 3, 4, 5, 6, 7), "vdd": enum(3.0, 5.5),
+                                                  "vdd3": enum(3.0, 3.6), "corner_mos": MOS, "temp": enum(-40, 125)})
+    tv = ["td_on", "td_off", "Ven_end"]
+    P["tran_en_params"] = param(
+        "tb_tran.sch", tv,
+        {"td_on": spec("Delay, enable rise to en_3v3 rise (50 %)", "ns", ANY, ANY, 40),
+         "td_off": spec("Delay, enable fall to en_3v3 fall (50 %)", "ns", ANY, ANY, 410)},
+        {"scenario": typ(0), "vdd": enum(3.0, 5.5), "corner_mos": MOS, "temp": enum(-40, 125)})
+    P["tran_vdd5_params"] = param(
+        "tb_tran.sch", tv,
+        {"Ven_end": spec("en_3v3 3 us after vdd_5v0 went off (enable held high)", "V", ANY, ANY, 0.1)},
+        {"scenario": typ(1), "vdd": enum(3.0, 5.5), "corner_mos": MOS, "temp": enum(-40, 125)})
+    return d
+
+
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    write(os.path.join(here, "en_ctrl.yaml"), HEADER, deck())
+E
+python3 gen_deck.py && cd /home/user/gf180_cm_ip__single2diff2single && for m in ideal wrong; do python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml --model $m >/dev/null 2>&1; R=macros/slot_16/verification/acceptance/en_ctrl/results/$m/summary.md; echo "== $m: $(grep -c 'Pass ✅' $R) pass, $(grep -c 'Fail' $R) fail, $(grep -c 'Error\|Skip' $R) error/skip"; grep "^|" $R | awk -F'|' '{printf "%-50s %12s %12s %12s %12s %s\n", substr($2,1,50),$6,$8,$9,$10,$11}'; done
+```
+
+</details>
+
+Enable-control deck works (ideal 15/15; wrong fails the three fail-safe checks). Committing; next the round trip.
+
+*[Ran a command (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add macros/slot_16/verification/acceptance/en_ctrl && git commit -q -m "macros/slot_16/verification/acceptance/en_ctrl : acceptance deck of the slot enable control (fail-safe rule of g2-slot INTERFACE.md, IHP limits), ideal and wrong (fail-safe broken) models with CACE summaries
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1 | tail -1; cd macros/slot_16/verification/acceptance/roundtrip && for m in ideal wrong; do cat > models/roundtrip_s2d_d2s_$m.spice <<E
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+*
+* roundtrip_s2d_d2s: input pad into output pad (g1-test-decks), $( [ $m = ideal ] && echo "both pads IDEAL behavioural models: the deck must pass." || echo "input pad WRONG (gain 1.96, 2 % low), output pad ideal: the deck must fail." )
+* The loop as in the slot's default mode: outp -> vinp, outn -> vinn; the output pad's vref is the input pad's vcm
+* (one net, g2-slot INTERFACE.md); each pad has its own iref leg.
+* Pins: DVDD DVSS VDD VSS pad_in pad_out vcm vref iref_in iref_out en_3v3 en_3v3_b
+.subckt roundtrip_s2d_d2s DVDD DVSS VDD VSS pad_in pad_out vcm vref iref_in iref_out en_3v3 en_3v3_b
+XS2D DVDD DVSS VDD VSS pad_in outp outn vcm vref iref_in en_3v3 en_3v3_b gf180mcu_IOPadSingle2Diff
+XD2S DVDD DVSS VDD VSS pad_out outp outn vcm iref_out en_3v3 en_3v3_b gf180mcu_IOPadDiff2Single
+.ends roundtrip_s2d_d2s
+*@include macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/models/gf180mcu_IOPadSingle2Diff_$m.spice
+*@include macros/gf180mcu_IOPadDiff2Single/verification/acceptance/models/gf180mcu_IOPadDiff2Single_ideal.spice
+E
+done; cat > models/roundtrip_s2d_d2s_netlists.spice <<'E'
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+*
+* roundtrip_s2d_d2s with the DESIGNS of both pads (run_deck.py --model netlists). The two includes are the
+* netlists CACE writes when the pads' own acceptance decks run on their schematics
+* (python3 scripts/acceptance/run_deck.py <pad deck> --model design). Run both pad decks first.
+.subckt roundtrip_s2d_d2s DVDD DVSS VDD VSS pad_in pad_out vcm vref iref_in iref_out en_3v3 en_3v3_b
+XS2D DVDD DVSS VDD VSS pad_in outp outn vcm vref iref_in en_3v3 en_3v3_b gf180mcu_IOPadSingle2Diff
+XD2S DVDD DVSS VDD VSS pad_out outp outn vcm iref_out en_3v3 en_3v3_b gf180mcu_IOPadDiff2Single
+.ends roundtrip_s2d_d2s
+*@include macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/_work/design/runs/../../../netlist/schematic/gf180mcu_IOPadSingle2Diff.spice
+*@include macros/gf180mcu_IOPadDiff2Single/verification/acceptance/netlist/schematic/gf180mcu_IOPadDiff2Single.spice
+E
+sed -i 's#_work/design/runs/../../../netlist#netlist#' models/roundtrip_s2d_d2s_netlists.spice; grep include models/*netlists*
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/roundtrip/templates/src && cat > head_rt.inc <<'E'
+** INCLUDE head_model.inc
+** BLOCK SOURCES
+* ---- ring DVDD / DVSS, the pads' 3.3 V side VDD, slot vdd_5v0 = ring behind its switch
+VDVDD dvdd 0 dc CACE{vdd} ac 0
+VVDD vdd3 0 dc CACE{vddio=3.3}
+Vslot vslot 0 dc CACE{vdd}
+* ---- one iref leg per pad, same corner as the pads (iref_sel 0 ideal, 1 slot reference / placeholder)
+Xiri iref_in vslot 0 acc_iref sel=CACE{iref_sel=0} i0=CACE{i_ref=5e-6} on=CACE{iref_on=1}
+Xiro iref_out vslot 0 acc_iref sel=CACE{iref_sel=0} i0=CACE{i_ref=5e-6} on=CACE{iref_on=1}
+Ven en 0 dc CACE{ven=3.3}
+Venb enb 0 dc CACE{venb=0}
+* ---- slot bias (ideal here; the replica bias has its own deck): vcm of both pads, vref of the input pad
+Vcm vcm 0 dc CACE{v_cm=1.25}
+Vref vref 0 dc CACE{v_ref=0.5}
+* ---- the source at the input pad: vin0 (+ a step of vstep at 1 us), through rsrc
+Vpin src 0 dc CACE{vin0=0.5} ac 0 pulse(CACE[CACE{vin0=0.5} - CACE{vstep=0}/2] CACE[CACE{vin0=0.5} + CACE{vstep=0}/2] 1u 1n 1n 4u 10u)
+Rsrc src pad_in CACE{rsrc=50}
+* ---- load at the output pad (dc: unloaded as IHP tier 1; ac / tran: 1 kOhm and 100 pF as the output pad deck)
+RL pad_out vterm CACE{rload=1e9}
+Vterm vterm 0 dc CACE{v_cm=1.25}
+CL pad_out 0 CACE{cload=1e-12}
+XDUT dvdd 0 vdd3 0 pad_in pad_out vcm vref iref_in iref_out en enb roundtrip_s2d_d2s
+E
+cat > tb_dc.tb <<'E'
+** INCLUDE head_rt.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
+.option warn=1
+.control
+save v(pad_in) v(pad_out) v(src) i(VDVDD)
+* ---- error against the ideal round trip pad_out = vcm + (pad_in - vref), over pad_in 0 ... win_hi (IHP tier 1)
+dc Vpin 0 CACE{win_hi=1.0} 0.005
+let err = v(pad_out) - (CACE{v_cm=1.25} + v(pad_in) - CACE{v_ref=0.5})
+let aerr = abs(err)
+meas dc Err_max max aerr
+meas dc Offset find err when v(src)=CACE{v_ref=0.5}
+meas dc vp find v(pad_out) when v(src)=CACE[CACE{v_ref=0.5} + 0.1]
+meas dc vm find v(pad_out) when v(src)=CACE[CACE{v_ref=0.5} - 0.1]
+let Gain_rt = (vp - vm)/0.2
+let iio = -i(VDVDD)
+meas dc Iring find iio when v(src)=CACE{v_ref=0.5}
+echo $&Gain_rt $&Offset $&Err_max $&Iring > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_ac.tb <<'E'
+** INCLUDE head_rt.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15
+.option warn=1
+.control
+save v(pad_out)
+alter @Vpin[acmag] = 1
+ac dec 50 10 1G
+let A = mag(v(pad_out))
+meas ac a1k find A at=1k
+let adn = 20*log10(A/a1k)
+let f3dB = 1e12
+meas ac f3dB when adn=-3 fall=1
+meas ac Peak_dB max adn
+let Acl_dB = 20*log10(a1k)
+echo $&Acl_dB $&f3dB $&Peak_dB > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_tran.tb <<'E'
+** INCLUDE head_rt.inc
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-12 gmin=1e-12
+.option warn=1
+.control
+save v(pad_out)
+tran 2n 5u
+meas tran v0 find v(pad_out) at=0.99u
+meas tran v1 find v(pad_out) at=4.9u
+let vn = (v(pad_out) - v0)/(v1 - v0)
+meas tran vnmax max vn from=1u to=4.9u
+let Overshoot = vnmax - 1
+let er = abs(vn - 1)
+let tsr = 1u
+meas tran tsr when er=0.01 cross=last from=1u to=4.9u
+let t_settle = tsr - 1.0005u
+echo $&t_settle $&Overshoot > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_pd.tb <<'E'
+** INCLUDE head_rt.inc
+** BLOCK NGSPICE
+* ---- both pads disabled (en_3v3 low, en_3v3_b high, iref legs off by the deck's conditions); pad_in held at
+*      vin0, pad_out held at vin_out by a source behind 1 mOhm
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 rshunt=1e14
+.option warn=1
+.control
+save all
+alter @RL[resistance] = 1e-3
+alter @Vterm[dc] = CACE{vout_pd=1.25}
+op
+let Iring_pd = -i(VDVDD)
+let Ipad_in = -i(Vpin)
+let Ipad_out = -i(Vterm)
+echo $&Iring_pd $&Ipad_in $&Ipad_out > CACE{filename}_CACE{N}.data
+.endc
+E
+cat > tb_track.tb <<'E'
+** INCLUDE head_rt.inc
+** BLOCK NGSPICE
+* ---- tracking comparison: round-trip gain, bandwidth, usable swing (pad_in range where the round trip stays
+*      within 2 mV of its small-signal line), ring current, reference current
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15
+.option warn=1
+.control
+save v(pad_in) v(pad_out) v(src) i(VDVDD) @b.xiri.bout[i]
+op
+let Iref = @b.xiri.bout[i]
+let Iring = -i(VDVDD)
+set s_iref = $&Iref
+set s_iring = $&Iring
+dc Vpin 0 CACE{vdd} 0.005
+meas dc vp find v(pad_out) when v(src)=CACE[CACE{v_ref=0.5} + 0.1]
+meas dc vm find v(pad_out) when v(src)=CACE[CACE{v_ref=0.5} - 0.1]
+meas dc v0 find v(pad_out) when v(src)=CACE{v_ref=0.5}
+let Gain_rt = (vp - vm)/0.2
+let dev = abs(v(pad_out) - v0 - Gain_rt*(v(src) - CACE{v_ref=0.5}))
+let dsrc = v(src) - CACE{v_ref=0.5}
+let ulo = -CACE{v_ref=0.5}
+let uhi = CACE[CACE{vdd} - CACE{v_ref=0.5}]
+meas dc ulo find dsrc when dev=2m fall=last
+meas dc uhi find dsrc when dev=2m rise=1
+let Swing = uhi - ulo
+set s_g = $&Gain_rt
+set s_sw = $&Swing
+alter @Vpin[acmag] = 1
+ac dec 50 10 1G
+let A = mag(v(pad_out))
+meas ac a1k find A at=1k
+let adn = 20*log10(A/a1k)
+let f3dB = 1e12
+meas ac f3dB when adn=-3 fall=1
+let Gain_rt = $s_g
+let Swing = $s_sw
+let Iring = $s_iring
+let Iref = $s_iref
+echo $&Gain_rt $&f3dB $&Swing $&Iring $&Iref > CACE{filename}_CACE{N}.data
+.endc
+E
+python3 /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/make_templates.py .. | wc -l
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 85 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/roundtrip && cat > gen_deck.py <<'E'
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Writes roundtrip_s2d_d2s.yaml, the slot-level round trip (input pad into output pad) (g1-test-decks).
+Limits: docs/SPEC.md, "Round trip"."""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5, "scripts", "acceptance"))
+from deckgen import ANY, spec, param, enum, typ, cond, write  # noqa: E402
+
+MOS = enum("typical", "ff", "ss", "sf", "fs")
+MOS3 = enum("ss", "typical", "ff")
+RES = enum("typical", "ff", "ss")
+TEMP = enum(-40, 27, 125)
+V33 = enum(3.0, 3.3)
+V50 = enum(5.0, 5.5)
+S = 5.0 / 3.3
+
+HEADER = f"""# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+#--------------------------------------------------------------
+# CACE acceptance deck: roundtrip_s2d_d2s (input pad into output pad, the slot's default loop)
+# Written by gen_deck.py next to this file (g1-test-decks); edit the generator, not this file.
+#--------------------------------------------------------------
+# Ported from the IHP slot-level round trip docs/slot7_hookup/tier1 (run_tier1.py, results.txt; tatzelbrumm/
+# sg13cmos5l_cm_ip__single2diff2single, branch claude/c4-replica-bias): pad_out = vcm + (pad_in - vref), error
+# max over pad_in 0 ... 1 V with the output unloaded. Limits: docs/SPEC.md, "Round trip".
+# The DUT is a wrapper (models/roundtrip_s2d_d2s_*.spice): outp -> vinp, outn -> vinn, the output pad's vref = vcm.
+# Models: ideal (both pads ideal: must pass), wrong (input pad gain 1.96: must fail), netlists (the pads' design
+# netlists, as written by their own acceptance decks run with --model design).
+# The slot bias (vcm, vref) is ideal here (v_cm 1.25 V, v_ref 0.5 V as the IHP replica); the iref legs follow
+# iref_sel like the pad decks. When g2-slot publishes macros/slot_16, this deck can take the slot instead of the
+# wrapper (switch matrix, replica bias, reference): see docs/migration/g1-test-decks/SUMMARY.md, open problems.
+# 3.3 V group: pad_in 0 ... 1 V around vref 0.5 V (IHP); 5.0 / 5.5 V group: 0 ... 1.515 V around 0.758 V
+# (x 5.0/3.3, PROPOSED). Supply currents scaled likewise (PROPOSED).
+"""
+
+
+def deck():
+    d = {
+        "name": "roundtrip_s2d_d2s",
+        "description": "Round trip: input pad (gain 2) into output pad (gain 1/2), acceptance deck",
+        "PDK": "gf180mcuD",
+        "cace_format": 5.2,
+        "authorship": {"designer": "Christoph Maier", "creation_date": "December 1, 2026", "license": "Apache-2.0"},
+        "paths": {"root": ".", "schematic": "schematic", "netlist": "netlist", "templates": "templates",
+                  "documentation": "_docs", "runs": "runs"},
+        "pins": {
+            "DVDD": {"description": "Pad ring supply", "type": "power", "direction": "inout"},
+            "DVSS": {"description": "Pad ring ground", "type": "ground", "direction": "inout"},
+            "VDD": {"description": "Pads' 3.3 V supply", "type": "power", "direction": "inout"},
+            "VSS": {"description": "Pads' 3.3 V ground", "type": "ground", "direction": "inout"},
+            "pad_in": {"description": "Input pad", "type": "signal", "direction": "input"},
+            "pad_out": {"description": "Output pad", "type": "signal", "direction": "output"},
+            "vcm": {"description": "Common mode of both pads", "type": "signal", "direction": "input"},
+            "vref": {"description": "Input pad's vref", "type": "signal", "direction": "input"},
+            "iref_in": {"description": "Input pad's iref", "type": "signal", "direction": "input"},
+            "iref_out": {"description": "Output pad's iref", "type": "signal", "direction": "input"},
+            "en_3v3": {"description": "Enable", "type": "digital", "direction": "input"},
+            "en_3v3_b": {"description": "Complement", "type": "digital", "direction": "input"},
+        },
+        "default_conditions": {
+            "vdd": cond("Ring supply DVDD", "DVDD", 3.3, "V"),
+            "vddio": cond("Pads' 3.3 V supply", "VDD", 3.3, "V"),
+            "v_cm": cond("vcm", "Vcm", 1.25, "V"),
+            "v_ref": cond("Input pad's vref", "Vref", 0.5, "V"),
+            "win_hi": cond("Top of the pad_in sweep", "Win hi", 1.0, "V"),
+            "vin0": cond("pad_in DC", "Vin", 0.5, "V"),
+            "vstep": cond("pad_in step", "Vstep", 0, "V"),
+            "rsrc": cond("Source resistance", "Rsrc", 50, "Ω"),
+            "rload": cond("Load at pad_out to vcm", "Rload", 1e9, "Ω"),
+            "cload": cond("Load capacitance at pad_out", "Cload", 1e-12, "F"),
+            "vout_pd": cond("pad_out held at (pd)", "Vout pd", 1.25, "V"),
+            "corner_mos": cond("MOS corner", "Corner MOS", "typical"),
+            "corner_r": cond("Resistor corner", "Corner R", "typical"),
+            "corner_cap": cond("MOS capacitor corner", "Corner C", "typical"),
+            "corner_dio": cond("Diode corner", "Corner D", "typical"),
+            "temp": cond("Temperature", "Temperature", 27, "°C"),
+            "iref_sel": cond("Reference current: 0 ideal, 1 slot reference (placeholder)", "Iref select", 0),
+            "i_ref": cond("Ideal reference current", "Iref", 5e-06, "A"),
+            "iref_on": cond("iref legs on", "Iref on", 1),
+            "mismatch": cond("Local mismatch on", "Mismatch", 0),
+            "ven": cond("en_3v3 level", "en", 3.3, "V"),
+            "venb": cond("en_3v3_b level", "enb", 0, "V"),
+        },
+        "parameters": {},
+    }
+    P = d["parameters"]
+    full = {"corner_mos": MOS, "corner_r": RES, "temp": TEMP}
+    dcv = ["Gain_rt", "Offset", "Err_max", "Iring"]
+
+    def dcs(iring, tag):
+        return {"Gain_rt": spec("Round-trip gain", None, 0.975, 1, 1.025,
+                                "d(pad_out)/d(pad_in) at vref +-0.1 V; limits = products of the pad limits"),
+                "Offset": spec("Round-trip offset at pad_in = vref", "mV", -6, ANY, 6,
+                               "derived: input 1 mV x 1 + output 5 mV"),
+                "Err_max": spec("Round-trip error max over the window" + tag, "mV", ANY, ANY, 6.5,
+                                "|pad_out - (vcm + pad_in - vref)|; IHP tier 1 worst case 6.49 mV"),
+                "Iring": spec("Ring current, both pads" + (" (PROPOSED x 5.0/3.3)" if tag else ""), "uA", ANY, ANY,
+                              iring, "sum of the pad limits 135 + 400 uA")}
+    P["dc_3v3_params"] = param("tb_dc.sch", dcv, dcs(535, ""), dict(full, vdd=V33))
+    P["dc_5v0_params"] = param("tb_dc.sch", dcv, dcs(round(535 * S), " (window PROPOSED x 5.0/3.3)"),
+                               dict(full, vdd=V50, v_ref=typ(round(0.5 * S, 3)), win_hi=typ(round(1.0 * S, 3))))
+    P["ac_params"] = param(
+        "tb_ac.sch", ["Acl_dB", "f3dB", "Peak_dB"],
+        {"Acl_dB": spec("Round-trip gain at 1 kHz", "dB", ANY, 0, ANY),
+         "f3dB": spec("Round-trip bandwidth", "MHz", 0.64, ANY, ANY, "derived: two first-order 1 MHz stages"),
+         "Peak_dB": spec("Round-trip peaking", "dB", ANY, ANY, 1, "output pad limit")},
+        dict(full, vdd=enum(3.0, 3.3, 5.0, 5.5), rload=typ(1000), cload=typ(1e-10)))
+    P["tran_params"] = param(
+        "tb_tran.sch", ["t_settle", "Overshoot"],
+        {"t_settle": spec("Round-trip settling to 1 %, 0.5 V step", "us", ANY, ANY, 2,
+                          "derived: sum of the pad limits 1 + 1 us"),
+         "Overshoot": spec("Round-trip overshoot", "%", ANY, ANY, 15, "output pad limit")},
+        {"vstep": typ(0.5), "rload": typ(1000), "cload": typ(1e-10), "vdd": enum(3.0, 5.5), "corner_mos": MOS3,
+         "temp": TEMP})
+    pds = lambda i, tag: {  # noqa: E731
+        "Iring_pd": spec("Ring current, both pads off" + tag, "nA", ANY, ANY, i, "sum of the pad limits"),
+        "Ipad_in": spec("Input pad leakage, off", "nA", -100, ANY, 100),
+        "Ipad_out": spec("Output pad leakage, off", "nA", -100, ANY, 100)}
+    pdc = {"ven": typ(0), "venb": typ(3.3), "iref_on": typ(0), "corner_mos": enum("typical", "ff"),
+           "temp": enum(27, 125)}
+    P["pd_3v3_params"] = param("tb_pd.sch", ["Iring_pd", "Ipad_in", "Ipad_out"], pds(2000, ""),
+                               dict(pdc, vdd=V33))
+    P["pd_5v0_params"] = param("tb_pd.sch", ["Iring_pd", "Ipad_in", "Ipad_out"],
+                               pds(round(2000 * S), " (PROPOSED x 5.0/3.3)"), dict(pdc, vdd=V50))
+    tv = ["Gain_rt", "f3dB", "Swing", "Iring", "Iref"]
+    trk = lambda what: {  # noqa: E731
+        "Gain_rt": spec("Round-trip gain, " + what), "f3dB": spec("Round-trip bandwidth, " + what, "MHz"),
+        "Swing": spec("Usable input swing (within 2 mV of the line), " + what, "V"),
+        "Iring": spec("Ring current, both pads, " + what, "uA"),
+        "Iref": spec("Reference current itself, " + what + " (reported, never limited)", "uA")}
+    for sup, vv, extra in (("3v3", V33, {}), ("5v0", V50, {"v_ref": typ(round(0.5 * S, 3))})):
+        for sel, what in ((0, "ideal 5 uA"), (1, "slot reference")):
+            P[f"track_{'ideal' if sel == 0 else 'ref'}_{sup}_params"] = param(
+                "tb_track.sch", tv, trk(what),
+                dict(full, iref_sel=typ(sel), vdd=vv, rload=typ(1000), cload=typ(1e-10), **extra))
+    return d
+
+
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    write(os.path.join(here, "roundtrip_s2d_d2s.yaml"), HEADER, deck())
+E
+python3 gen_deck.py && cd /home/user/gf180_cm_ip__single2diff2single && for m in ideal wrong; do python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/roundtrip/roundtrip_s2d_d2s.yaml --model $m >/dev/null 2>&1; R=macros/slot_16/verification/acceptance/roundtrip/results/$m/summary.md; echo "== $m: $(grep -c 'Pass ✅' $R) pass, $(grep -c 'Fail' $R) fail, $(grep -c 'Error\|Skip' $R) error/skip"; grep "^|" $R | awk -F'|' '{printf "%-50s %10s %12s %12s %10s %12s %s\n", substr($2,1,50),$5,$6,$8,$9,$10,$11}'; done
+```
+
+</details>
+
+All five decks now meet the acceptance rule. Committing, then a rerun-all script and the tracking table.
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add macros/slot_16/verification/acceptance/roundtrip && git commit -q -m "macros/slot_16/verification/acceptance/roundtrip : slot-level round trip (input pad into output pad, IHP tier-1 error criterion), ideal / wrong / netlists wrappers, CACE summaries
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; cat > scripts/acceptance/run_all_models.sh <<'E'
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+# Runs every acceptance deck on its ideal and its wrong model (g1-test-decks acceptance), then writes the
+# tracking tables. From the repository root: bash scripts/acceptance/run_all_models.sh
+set -e
+cd "$(dirname "$0")/../.."
+DECKS="macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml
+macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml
+macros/slot_16/verification/acceptance/pad_ref_rb/pad_ref_rb.yaml
+macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml
+macros/slot_16/verification/acceptance/roundtrip/roundtrip_s2d_d2s.yaml"
+for d in $DECKS; do
+  python3 "$(dirname "$d")/gen_deck.py" > /dev/null
+  python3 scripts/acceptance/make_templates.py "$(dirname "$d")/templates" > /dev/null
+  for m in ideal wrong; do
+    python3 scripts/acceptance/run_deck.py "$d" --model $m > /dev/null 2>&1 || true
+    s="$(dirname "$d")/results/$m/summary.md"
+    printf '%-75s %-6s pass %3d  fail %3d  error/skip %3d\n' "$d" $m \
+      "$(grep -c 'Pass ✅' "$s")" "$(grep -c 'Fail' "$s")" "$(grep -c 'Error\|Skip' "$s")"
+  done
+done
+python3 scripts/acceptance/tracking_table.py
+E
+echo ok
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gen_deck.py macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gen_deck.py macros/slot_16/verification/acceptance/pad_ref_rb/gen_deck.py macros/slot_16/verification/acceptance/roundtrip/gen_deck.py; do python3 - $f <<'E'
+import sys,re
+f=sys.argv[1]; s=open(f).read()
+# make the tracking displays carry the supply group: trk(what) -> trk(what + ", " + group)
+n=0
+for pat in ['trk(what))', 'trk(what),']:
+    if pat in s:
+        s=s.replace(pat, pat.replace('trk(what)', 'trk(what + ", " + ("3.0 / 3.3 V" if sup == "3v3" else "5.0 / 5.5 V"))')); n+=1
+if 'pad_ref_rb' in f:
+    s=s.replace('{"Vcm": spec("Vcm, " + what, "V"), "Vref": spec("Vref, " + what, "V"),\n                 "Ib": spec("Supply current, " + what, "uA"),\n                 "Iref": spec("Reference current, " + what + " (reported, never limited)", "uA")}',
+    '{"Vcm": spec("Vcm, " + what + ", " + grp, "V"), "Vref": spec("Vref, " + what + ", " + grp, "V"),\n                 "Ib": spec("Supply current, " + what + ", " + grp, "uA"),\n                 "Iref": spec("Reference current, " + what + ", " + grp + " (reported, never limited)", "uA")}')
+    s=s.replace('        for sel, what in ((0, "ideal 5 uA"), (1, "slot reference")):\n            P[f"track_','        grp = "3.0 / 3.3 V" if sup == "3v3" else "5.0 / 5.5 V"\n        for sel, what in ((0, "ideal 5 uA"), (1, "slot reference")):\n            P[f"track_')
+    n+=1
+print(f, n)
+open(f,'w').write(s)
+E
+python3 $f >/dev/null; done; grep -h "display: .*5.0 / 5.5 V" macros/*/verification/acceptance/*.yaml macros/slot_16/verification/acceptance/*/*.yaml | head -3
+```
+
+</details>
+
+*[Wrote tracking_table.py (in the cloud container; 1 lines of output).]*
+
+*[Ran a command (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+(time bash scripts/acceptance/run_all_models.sh) > /var/tmp/claude-0/sp/runall.log 2>&1; cat /var/tmp/claude-0/sp/runall.log
+```
+
+</details>
+
+You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
+
+## Turn 2 — 16:49
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
+
+## Turn 3 — 16:49
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
+
+## Turn 4 — 16:49
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
+
+*[Called ReadNotifications (32 lines of output).]*
+
+*[Ran a command (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head; git log --oneline -3; git fetch -q origin migration && git merge --no-edit FETCH_HEAD 2>&1 | tail -1; git show HEAD:docs/launch/G1_test_decks_TASK.md | sed -n '/^5\./,/^\*\*Accept/p'
+```
+
+</details>
+
+Rerun-all results are in. Merging done; the coordinator added item 5 (matched-variation exploration). Committing the current state first.
+
+*[Ran a command (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A scripts/acceptance macros docs/migration/g1-test-decks && git commit -q -m "acceptance decks: rerun of all five decks on ideal and wrong models (run_all_models.sh), tracking displays name the supply group, tracking table docs/migration/g1-test-decks/TRACKING_ideal.md
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1 | tail -1; git status --short | head -3; sed -n 1,30p docs/migration/g1-test-decks/TRACKING_ideal.md | cut -c1-200
+```
+
+</details>
+
+Pushed. Now item 5: a detached-corner mode for the reference, matched-variation pad models, and the deck.
+
+*[Ran a command (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'E'
+p='scripts/acceptance/iref_source.spice'
+s=open(p).read()
+s=s.replace("""*   on  = 0  the slot leg is off""","""*   sel = 3  DETACHED placeholder (matched-variation exploration): the same unit-resistor current, but with the
+*            resistor at its own corner and temperature, independent of the netlist's: I = vu / (R0 rc ft(tr)/ft(27)),
+*            R0 = 152.05 kOhm (res_typical, 27 C), ft(T) = 1 + tc1 (T - 25) + tc2 (T - 25)^2 (ppolyf_u_1k: tc1 -9.39e-4,
+*            tc2 2.51e-6); rc = 1 (res_typical), 1.2 (res_ss), 0.8 (res_ff), measured ratios 1.1999 and 0.8001
+*            (ngspice op of this file at 27 C, RUNLOG g1-test-decks 2026-12-01)
+*   on  = 0  the slot leg is off""")
+s=s.replace(".subckt acc_iref out vsup vss sel=0 i0=5u vu=0.7603 on=1",".subckt acc_iref out vsup vss sel=0 i0=5u vu=0.7603 on=1 rc=1 tr=27")
+s=s.replace("Bout vsup out I = {on} * ( {sel} < 0.5 ? {i0} : i(Vrs) )",
+"Bout vsup out I = {on} * ( {sel} < 0.5 ? {i0} : ( {sel} > 2.5 ? {vu / (152.05e3 * rc * (1 - 9.39e-4*(tr - 25) + 2.51e-6*(tr - 25)*(tr - 25)) / (1 - 9.39e-4*2 + 2.51e-6*4))} : i(Vrs) ) )")
+open(p,'w').write(s)
+E
+cd /var/tmp/claude-0/sp/rtest && for c in "typical 1 27" "typical 1 -40" "ss 1.2 125" "ff 0.8 27"; do set -- $c; cat > t.sp <<E
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_$1
+.include /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/iref_source.spice
+.temp $3
+X1 o vs 0 acc_iref sel=1
+X3 o3 vs 0 acc_iref sel=3 rc=$2 tr=$3
+Vs vs 0 3.3
+Vo o 0 1
+Vo3 o3 0 1
+.control
+op
+echo RES $1 $3 \$&@b.x1.bout[i] \$&@b.x3.bout[i]
+.endc
+.end
+E
+ngspice -b t.sp 2>&1 | grep "RES\|rror"; done
+```
+
+</details>
+
+Detached reference matches the in-netlist one within 0.04 %. Now the matched-variation models and deck.
+
+*[Ran a command (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/slot_16/verification/acceptance/matched && mkdir -p $M/{models,templates/src,results} && cp macros/slot_16/verification/acceptance/roundtrip/.gitignore $M/ && cp macros/slot_16/verification/acceptance/roundtrip/templates/src/head_model.inc $M/templates/src/ && python3 - <<'E'
+import re
+M='macros/slot_16/verification/acceptance/matched/models/'
+note='''* MATCHED-VARIATION variant (g1-test-decks, task item 5). Differs from the ideal model in three assumed dependencies
+* that make the design principle visible with controlled sources (replace by the real netlists when they exist):
+*   k = iref * R_unit(pad corner, pad temperature) / 0.7603 V, sensed with a 150 kOhm ppolyf_u_1k unit resistor
+*   inside the pad (k = 1 when the reference is the unit-resistor current of the same corner);
+*   (1) loop bandwidth proportional to k (gm of a resistor-degenerated unit cell ~ I R);
+*   (2) linear input range proportional to k (the unit cell's linear range is set by I R): %s;
+*   (3) output headroom of the 6 V output devices: %s.
+'''
+for src,dst,lin,head,old_in,new_in,clip_old,clip_new in [
+ ('macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/models/gf180mcu_IOPadSingle2Diff_ideal.spice', M+'s2d_matched.inc',
+  '|pad - vref| <= 0.6 V * k', 'outputs clip at DVDD - 0.9 V - 0.25 V sqrt(iref / 5 uA) (Vth + Vov, assumed)',
+  'a0*v(ana, vref)', 'a0*min(max(v(ana, vref), -0.6*v(kk)), 0.6*v(kk))',
+  'v(DVDD, DVSS) - 0.2)', 'v(DVDD, DVSS) - 0.9 - 0.25*sqrt(max(i(Vir), 0)/5e-6))'),
+ ('macros/gf180mcu_IOPadDiff2Single/verification/acceptance/models/gf180mcu_IOPadDiff2Single_ideal.spice', M+'d2s_matched.inc',
+  '|vinp - vinn| <= 1.2 V * k', 'pad clips at DVDD - 0.25 V - 0.25 V sqrt(iref / 5 uA) (assumed)',
+  'a0*v(vinp, vinn)', 'a0*min(max(v(vinp, vinn), -1.2*v(kk)), 1.2*v(kk))',
+  'v(DVDD, DVSS) - 0.25)', 'v(DVDD, DVSS) - 0.25 - 0.25*sqrt(max(i(Vir), 0)/5e-6))')]:
+    s=open(src).read()
+    for o,n in [(old_in,new_in),(clip_old,clip_new)]:
+        assert s.count(o)>=1,(dst,o); s=s.replace(o,n)
+    kold='Bk kk 0 V = max(i(Vir), 0) / 5e-6'
+    assert kold in s
+    s=s.replace(kold,'Vun run DVSS dc 0.7603\nXrun run rub DVSS ppolyf_u_1k r_width=2e-6 r_length=300e-6\nVurs rub DVSS dc 0\nBk kk 0 V = max(i(Vir), 0) / max(i(Vurs), 1e-9)')
+    s=s.replace('IDEAL behavioural model','MATCHED-VARIATION behavioural model')
+    s=re.sub(r'(\* Purpose: proves.*\n)', note%(lin,head), s, count=1)
+    open(dst,'w').write(s)
+    print(dst)
+E
+grep -n "kk\|clip\|0.9 -" $M/models/s2d_matched.inc | head; cat > $M/models/matched_slot_behav.spice <<'E'
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+*
+* matched_slot: the pads and the slot's replica bias in the default loop, for the matched-variation exploration
+* (g1-test-decks, task item 5). The reference current legs are in the testbench (acc_iref), so that the reference
+* can sit at the pads' corner (sel 1) or at a corner of its own (sel 3).
+* Behavioural: s2d_matched.inc, d2s_matched.inc (k-dependent pads), pad_ref_rb ideal model (replica bias).
+* Pins: DVDD_IN DVDD_OUT DVSS VDD VSS VDD_RB pad_in pad_out outp outn vcm vref iref_in iref_out iref_rb en_3v3 en_3v3_b
+.subckt matched_slot DVDD_IN DVDD_OUT DVSS VDD VSS VDD_RB pad_in pad_out outp outn vcm vref iref_in iref_out iref_rb
++ en_3v3 en_3v3_b
+XS2D DVDD_IN DVSS VDD VSS pad_in outp outn vcm vref iref_in en_3v3 en_3v3_b gf180mcu_IOPadSingle2Diff
+XD2S DVDD_OUT DVSS VDD VSS pad_out outp outn vcm iref_out en_3v3 en_3v3_b gf180mcu_IOPadDiff2Single
+XRB VDD_RB DVSS iref_rb vcm vref en_3v3 en_3v3_b pad_ref_rb
+.ends matched_slot
+*@include macros/slot_16/verification/acceptance/matched/models/s2d_matched.inc
+*@include macros/slot_16/verification/acceptance/matched/models/d2s_matched.inc
+*@include macros/slot_16/verification/acceptance/pad_ref_rb/models/pad_ref_rb_ideal.spice
+E
+echo ok
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/matched/templates/src && cat > tb_matched.tb <<'E'
+** INCLUDE head_model.inc
+** BLOCK SOURCES
+* ---- matched-variation exploration (task item 5). Reference legs: ref_sel 0 constant 5 uA, 1 unit-resistor current
+*      at the pads' corner and temperature (matched), 3 the same current with the resistor at its own corner ref_rc
+*      (1 typical, 1.2 ss, 0.8 ff) and temperature ref_temp (matching broken on purpose)
+.param rsel=CACE{ref_sel=1} rrc=CACE{ref_rc=1} rtt=CACE{ref_temp=27}
+.param vrb={CACE{vdd_rb=0} > 0 ? CACE{vdd_rb=0} : CACE{vdd}}
+VDVI dvi 0 dc CACE{vdd} ac 0
+VDVO dvo 0 dc CACE{vdd} ac 0
+VRB vrb 0 dc {vrb}
+VVDD vdd3 0 dc CACE{vddio=3.3}
+Vslot vslot 0 dc {vrb}
+Xi1 iref_in vslot 0 acc_iref sel={rsel} rc={rrc} tr={rtt}
+Xi2 iref_out vslot 0 acc_iref sel={rsel} rc={rrc} tr={rtt}
+Xi3 iref_rb vslot 0 acc_iref sel={rsel} rc={rrc} tr={rtt}
+Ven en 0 dc 3.3
+Venb enb 0 dc 0
+* ---- the unit resistor at the pads' corner, to state I x R as the pads see it
+Vru ru 0 dc 1
+Xru ru rub 0 ppolyf_u_1k r_width=2e-6 r_length=300e-6
+Vrus rub 0 dc 0
+* ---- input source; loads: 0.5 pF per S2D output (slot routing), 100 pF at pad_out, no resistive load (IHP tier 1)
+Vpin src 0 dc 0.5 ac 0
+Rsrc src pad_in 50
+Cp outp 0 0.5p
+Cn outn 0 0.5p
+CL pad_out 0 100p
+RL pad_out 0 1e9
+XDUT dvi dvo 0 vdd3 0 vrb pad_in pad_out outp outn vcm vref iref_in iref_out iref_rb en enb matched_slot
+** BLOCK NGSPICE
+.include CACE{DUT_path}
+.temp CACE{temp}
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
+.option warn=1
+.control
+save v(pad_in) v(pad_out) v(outp) v(outn) v(vcm) v(vref) v(src) i(VDVI) i(VDVO) i(Vrus) @b.xi1.bout[i] CACE{probe_ip}
+op
+let Iref = @b.xi1.bout[i]
+let IR = Iref/i(Vrus)
+let Vcm = v(vcm)
+let Vref = v(vref)
+let Iq_s2d = -i(VDVI)
+let Iq_d2s = -i(VDVO)
+let IqP = abs(CACE{probe_ip})
+let vr = v(vref)
+foreach q Iref IR Vcm Vref Iq_s2d Iq_d2s IqP vr
+  set s_$q = $&$q
+end
+* ---- DC over the IHP window pad_in 0 ... 1 V
+dc Vpin 0 1.0 0.005
+let vd = v(outp) - v(outn)
+let u = v(pad_in) - $s_vr
+let err = v(pad_out) - (v(vcm) + v(pad_in) - v(vref))
+let aerr = abs(err)
+meas dc Err_rt max aerr
+meas dc vdp find vd when v(src)=$s_vr+0.1
+meas dc vdm find vd when v(src)=$s_vr-0.1
+meas dc vd0 find vd when v(src)=$s_vr
+meas dc pop find v(pad_out) when v(src)=$s_vr+0.1
+meas dc pom find v(pad_out) when v(src)=$s_vr-0.1
+let Gain_s2d = (vdp - vdm)/0.2
+let Gain_d2s = (pop - pom)/(vdp - vdm)
+let Gain_rt = (pop - pom)/0.2
+let e1 = abs(vd - vd0 - Gain_s2d*u)/Gain_s2d
+let ulo = -$s_vr
+let uhi = 1.0 - $s_vr
+meas dc ulo find u when e1=1m fall=last
+meas dc uhi find u when e1=1m rise=1
+let Swing_s2d = uhi - ulo
+let vhi = v(outp) > v(outn) ? v(outp) : v(outn)
+meas dc vtop max vhi
+let Hdrm_s2d = CACE{vdd} - vtop
+foreach q Err_rt Gain_s2d Gain_d2s Gain_rt Swing_s2d Hdrm_s2d
+  set s_$q = $&$q
+end
+* ---- AC at pad_in = vref
+alter @Vpin[dc] = $s_vr
+alter @Vpin[acmag] = 1
+ac dec 40 100 1G
+let Hs = v(outp) - v(outn)
+let Hd = v(pad_out)/Hs
+let Hr = v(pad_out)
+let As = mag(Hs)
+let Ar = mag(Hr)
+meas ac as1 find As at=1k
+meas ac ar1 find Ar at=1k
+let f3dB_s2d = 1e12
+let f3dB_rt = 1e12
+meas ac f3dB_s2d when As=as1/sqrt(2) fall=1
+meas ac f3dB_rt when Ar=ar1/sqrt(2) fall=1
+let Ls = Hs/(2 - Hs)
+let Lsm = mag(Ls)
+let Lsp = 180/pi*cph(Ls)
+let fcs = 1e12
+meas ac fcs when Lsm=1 fall=1
+meas ac lps find Lsp at=fcs
+let PM_s2d = 180 + lps
+let Ld = Hd/(0.5 - Hd)
+let Ldm = mag(Ld)
+let Ldp = 180/pi*cph(Ld)
+let fcd = 1e12
+meas ac fcd when Ldm=1 fall=1
+meas ac lpd find Ldp at=fcd
+let PM_d2s = 180 + lpd
+foreach q Iref IR Vcm Vref Iq_s2d Iq_d2s IqP Err_rt Gain_s2d Gain_d2s Gain_rt Swing_s2d Hdrm_s2d
+  let $q = $s_$q
+end
+echo $&Iref $&IR $&Vcm $&Vref $&Gain_s2d $&f3dB_s2d $&Swing_s2d $&PM_s2d $&Iq_s2d $&Gain_d2s $&PM_d2s $&IqP $&Iq_d2s $&Gain_rt $&f3dB_rt $&Err_rt $&Hdrm_s2d > CACE{filename}_CACE{N}.data
+.endc
+E
+python3 /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/make_templates.py ..
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 139 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/matched && python3 - <<'E'
+p='templates/src/tb_matched.tb'
+s=open(p).read()
+s=s.replace("* ---- DC over the IHP window pad_in 0 ... 1 V\n","* ---- DC over the IHP window pad_in 0 ... 1 V\nlet vrp = vr + 0.1\nlet vrm = vr - 0.1\nset s_vrp = $&vrp\nset s_vrm = $&vrm\n")
+s=s.replace("when v(src)=$s_vr+0.1","when v(src)=$s_vrp").replace("when v(src)=$s_vr-0.1","when v(src)=$s_vrm")
+s=s.replace("meas ac f3dB_s2d when As=as1/sqrt(2) fall=1\nmeas ac f3dB_rt when Ar=ar1/sqrt(2) fall=1",
+ "let as3 = as1/sqrt(2)\nlet ar3 = ar1/sqrt(2)\nset s_as3 = $&as3\nset s_ar3 = $&ar3\nmeas ac f3dB_s2d when As=$s_as3 fall=1\nmeas ac f3dB_rt when Ar=$s_ar3 fall=1")
+s=s.replace("let ulo = -$s_vr\nlet uhi = 1.0 - $s_vr","let ulo = -vr\nlet uhi = 1.0 - vr")
+open(p,'w').write(s)
+E
+python3 ../../../../../scripts/acceptance/make_templates.py templates >/dev/null; cat > gen_deck.py <<'E'
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Writes matched_slot.yaml, the matched-variation exploration (g1-test-decks, task item 5)."""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5, "scripts", "acceptance"))
+from deckgen import ANY, spec, param, enum, typ, iterations, cond, write  # noqa: E402
+
+MOS = enum("typical", "ff", "ss", "sf", "fs")
+RES = enum("typical", "ff", "ss")
+TEMP = enum(-40, 27, 125)
+VALL = enum(3.0, 3.3, 5.0, 5.5)
+
+HEADER = """# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+#--------------------------------------------------------------
+# CACE deck: matched-variation exploration (docs/launch/G1_test_decks_TASK.md item 5). NOT an acceptance gate.
+# Written by gen_deck.py next to this file (g1-test-decks); edit the generator, not this file.
+#--------------------------------------------------------------
+# Records each macro's own quantities WITHOUT limits (reference current, I x R_unit at the pads' corner, replica
+# vcm / vref, input pad gain / bandwidth / usable swing / phase margin / ring current, output pad gain / phase margin /
+# output-stage quiescent current / ring current) and checks only the overall behaviour against docs/SPEC.md (pad
+# gains, bandwidth, phase margins, quiescent current of the output stage, round-trip gain and error).
+# Corner sets: matched (reference = unit-resistor current at the pads' corner), constant 5 uA, mismatch, and the
+# matching broken on purpose (reference resistor at ss with the pads at ff and the reverse, temperatures differing,
+# the replica's supply differing). 3.0 V gets its own set (headroom).
+# DUT models/matched_slot_behav.spice: behavioural pads with three ASSUMED dependencies on k = I x R_unit / 0.7603 V
+# (bandwidth ~ k, linear input range ~ k, output headroom ~ sqrt(iref)): see models/s2d_matched.inc. They show the
+# mechanism, not the design's numbers. With the real netlists: write models/matched_slot_netlists.spice (the pads'
+# and the slot's netlists) and run --model netlists; set probe_ip to the output device.
+# ref_sel: 0 constant 5 uA, 1 matched (unit resistor in the netlist, same corner), 3 detached (ref_rc 1 / 1.2 / 0.8 =
+# resistor typical / ss / ff, ref_temp its temperature; scripts/acceptance/iref_source.spice).
+"""
+
+
+def deck():
+    d = {
+        "name": "matched_slot",
+        "description": "Matched-variation exploration: macro quantities over joint and broken corners, overall checks",
+        "PDK": "gf180mcuD",
+        "cace_format": 5.2,
+        "authorship": {"designer": "Christoph Maier", "creation_date": "December 1, 2026", "license": "Apache-2.0"},
+        "paths": {"root": ".", "schematic": "schematic", "netlist": "netlist", "templates": "templates",
+                  "documentation": "_docs", "runs": "runs"},
+        "pins": {p: {"description": p, "type": "signal", "direction": "inout"} for p in
+                 ["DVDD_IN", "DVDD_OUT", "DVSS", "VDD", "VSS", "VDD_RB", "pad_in", "pad_out", "outp", "outn", "vcm",
+                  "vref", "iref_in", "iref_out", "iref_rb", "en_3v3", "en_3v3_b"]},
+        "default_conditions": {
+            "vdd": cond("Ring supply (pads)", "DVDD", 3.3, "V"),
+            "vdd_rb": cond("Supply of the reference and replica; 0 = the ring", "VDD ref", 0, "V"),
+            "vddio": cond("Pads' 3.3 V supply", "VDD", 3.3, "V"),
+            "corner_mos": cond("MOS corner (all)", "Corner MOS", "typical"),
+            "corner_r": cond("Resistor corner of the netlist (pads; the reference too when ref_sel = 1)", "Corner R",
+                             "typical"),
+            "corner_cap": cond("MOS capacitor corner", "Corner C", "typical"),
+            "corner_dio": cond("Diode corner", "Corner D", "typical"),
+            "temp": cond("Temperature of the netlist", "Temperature", 27, "°C"),
+            "ref_sel": cond("Reference: 0 constant 5 uA, 1 matched, 3 detached", "Ref", 1),
+            "ref_rc": cond("Detached reference resistor factor (1 typ, 1.2 ss, 0.8 ff)", "Ref R corner", 1),
+            "ref_temp": cond("Detached reference temperature", "Ref temp", 27, "°C"),
+            "mismatch": cond("Local mismatch on", "Mismatch", 0),
+            "probe_ip": cond("ngspice vector: PMOS output device current", "probe P", "@b.xdut.xd2s.bsrc[i]"),
+        },
+        "parameters": {},
+    }
+    P = d["parameters"]
+    v = ["Iref", "IR", "Vcm", "Vref", "Gain_s2d", "f3dB_s2d", "Swing_s2d", "PM_s2d", "Iq_s2d", "Gain_d2s", "PM_d2s",
+         "IqP", "Iq_d2s", "Gain_rt", "f3dB_rt", "Err_rt", "Hdrm_s2d"]
+
+    def sp(tag):
+        return {
+            "Iref": spec("Reference current" + tag, "uA"),
+            "IR": spec("I x R_unit at the pads' corner" + tag, "V"),
+            "Vcm": spec("Replica vcm" + tag, "V"), "Vref": spec("Replica vref" + tag, "V"),
+            "Gain_s2d": spec("Input pad gain (SPEC)" + tag, None, 1.99, 2, 2.01),
+            "f3dB_s2d": spec("Input pad bandwidth (SPEC)" + tag, "MHz", 1, ANY, ANY),
+            "Swing_s2d": spec("Input pad usable swing in the 0-1 V window" + tag, "V"),
+            "PM_s2d": spec("Input pad phase margin, equivalent (SPEC)" + tag, "°", 60, ANY, ANY),
+            "Iq_s2d": spec("Input pad ring current" + tag, "uA"),
+            "Gain_d2s": spec("Output pad gain (SPEC)" + tag, None, 0.49, 0.5, 0.51),
+            "PM_d2s": spec("Output pad phase margin, equivalent (SPEC)" + tag, "°", 60, ANY, ANY),
+            "IqP": spec("Output-stage quiescent current (SPEC)" + tag, "uA", 150, ANY, 300),
+            "Iq_d2s": spec("Output pad ring current" + tag, "uA"),
+            "Gain_rt": spec("Round-trip gain (SPEC)" + tag, None, 0.975, 1, 1.025),
+            "f3dB_rt": spec("Round-trip bandwidth (SPEC)" + tag, "MHz", 0.64, ANY, ANY),
+            "Err_rt": spec("Round-trip error max, pad_in 0-1 V (SPEC)" + tag, "mV", ANY, ANY, 6.5),
+            "Hdrm_s2d": spec("Input pad: supply minus its highest output in the window" + tag, "V")}
+    full = {"corner_mos": MOS, "corner_r": RES, "temp": TEMP}
+    P["matched_params"] = param("tb_matched.sch", v, sp(" [matched]"), dict(full, ref_sel=typ(1), vdd=VALL))
+    P["const5u_params"] = param("tb_matched.sch", v, sp(" [constant 5 uA]"), dict(full, ref_sel=typ(0), vdd=VALL))
+    P["matched_3v0_params"] = param("tb_matched.sch", v, sp(" [matched, 3.0 V]"),
+                                    dict(full, ref_sel=typ(1), vdd=typ(3.0)))
+    P["mm_params"] = param("tb_matched.sch", v, sp(" [matched, mismatch]"),
+                           {"iterations": iterations(20), "mismatch": typ(1), "ref_sel": typ(1)}, collate="iterations")
+    for name, rrc, cr in (("refss_padff", 1.2, "ff"), ("refff_padss", 0.8, "ss")):
+        P[f"broken_{name}_params"] = param(
+            "tb_matched.sch", v, sp(f" [broken: ref {name[3:5]}, pads {cr}]"),
+            {"ref_sel": typ(3), "ref_rc": typ(rrc), "corner_r": typ(cr), "corner_mos": typ(cr),
+             "temp": TEMP, "ref_temp": TEMP, "vdd": enum(3.0, 5.5)})
+    P["broken_temp_params"] = param(
+        "tb_matched.sch", v, sp(" [broken: ref temp != pad temp, typical]"),
+        {"ref_sel": typ(3), "ref_rc": typ(1), "temp": enum(-40, 125), "ref_temp": enum(-40, 125),
+         "vdd": enum(3.0, 5.5)})
+    P["broken_supply_params"] = param(
+        "tb_matched.sch", v, sp(" [broken: replica supply != ring]"),
+        {"ref_sel": typ(1), "vdd": enum(3.0, 5.5), "vdd_rb": enum(3.0, 5.5)})
+    return d
+
+
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    write(os.path.join(here, "matched_slot.yaml"), HEADER, deck())
+E
+python3 gen_deck.py >/dev/null && cd /home/user/gf180_cm_ip__single2diff2single && sed -i 's/\[matched\]"), dict(full, ref_sel=typ(1), vdd=VALL))/[matched]"), dict(full, ref_sel=typ(1), vdd=VALL))/' /dev/null; timeout 600 python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/matched/matched_slot.yaml --model behav -p broken_supply_params 2>&1 | grep "^|" | awk -F'|' '{printf "%-55s %12s %12s %12s %s\n", substr($2,1,55),$6,$8,$10,$11}'
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/matched && f=$(ls -d _work/behav/runs/*/parameters/broken_supply_params/run_0 2>/dev/null || ls -d _work/behav/runs/*/parameters/broken_supply_params/run_* | head -1); ls $f; grep -iv "^$\|warning\|note" $f/ngspice_stderr.out | head -15; cat $f/*.data 2>/dev/null | head -2
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'E'
+p='templates/src/tb_matched.tb'
+s=open(p).read()
+qs1="Iref IR Vcm Vref Iq_s2d Iq_d2s IqP vr".split()
+s=s.replace("foreach q Iref IR Vcm Vref Iq_s2d Iq_d2s IqP vr\n  set s_$q = $&$q\nend\n","".join(f"set s_{q} = $&{q}\n" for q in qs1))
+s=s.replace("let vrp = vr + 0.1\nlet vrm = vr - 0.1\n","let vrp = $s_vr + 0.1\nlet vrm = $s_vr - 0.1\n")
+s=s.replace("let u = v(pad_in) - $s_vr","let u = v(pad_in) - $s_vr")
+s=s.replace("let ulo = -vr\nlet uhi = 1.0 - vr","let ulo = 0 - $s_vr\nlet uhi = 1.0 - $s_vr")
+qs2="Err_rt Gain_s2d Gain_d2s Gain_rt Swing_s2d Hdrm_s2d".split()
+s=s.replace("foreach q Err_rt Gain_s2d Gain_d2s Gain_rt Swing_s2d Hdrm_s2d\n  set s_$q = $&$q\nend\n","".join(f"set s_{q} = $&{q}\n" for q in qs2))
+qs3="Iref IR Vcm Vref Iq_s2d Iq_d2s IqP Err_rt Gain_s2d Gain_d2s Gain_rt Swing_s2d Hdrm_s2d".split()
+s=s.replace("foreach q Iref IR Vcm Vref Iq_s2d Iq_d2s IqP Err_rt Gain_s2d Gain_d2s Gain_rt Swing_s2d Hdrm_s2d\n  let $q = $s_$q\nend\n","".join(f"let {q} = $s_{q}\n" for q in qs3))
+assert "foreach" not in s
+open(p,'w').write(s)
+E
+python3 ../../../../../scripts/acceptance/make_templates.py templates >/dev/null; cd /home/user/gf180_cm_ip__single2diff2single && python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/matched/matched_slot.yaml --model behav -p broken_supply_params >/dev/null 2>&1; R=macros/slot_16/verification/acceptance/matched; grep "replica supply" $R/results/behav/summary.md | awk -F'|' '{printf "%-50s %12s %12s %12s %s\n", substr($2,1,50),$6,$8,$10,$11}'; f=$(ls -d $R/_work/behav/runs/*/parameters/broken_supply_params/run_0 | head -1); grep -i "error" $f/ngspice_stderr.out | head -5
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 141 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/slot_16/verification/acceptance/matched && python3 - <<'E'
+p='macros/slot_16/verification/acceptance/matched/templates/src/tb_matched.tb'
+s=open(p).read()
+s=s.replace("let vhi = v(outp) > v(outn) ? v(outp) : v(outn)\nmeas dc vtop max vhi\n","meas dc vtp max v(outp)\nmeas dc vtn max v(outn)\nlet vtop = vtp > vtn ? vtp : vtn\n")
+open(p,'w').write(s)
+E
+python3 scripts/acceptance/make_templates.py $M/templates >/dev/null; (time python3 scripts/acceptance/run_deck.py $M/matched_slot.yaml --model behav) >/var/tmp/claude-0/sp/m.log 2>&1; tail -3 /var/tmp/claude-0/sp/m.log; R=$M/results/behav/summary.md; echo "pass $(grep -c 'Pass ✅' $R) fail $(grep -c Fail $R) err $(grep -c 'Error\|Skip' $R)"; grep "^|" $R | awk -F'|' '{printf "%-62s %11s %11s %11s %s\n", substr($2,1,62),$6,$8,$10,$11}' | grep -v "Pad\|---" | cut -c1-110
+```
+
+</details>
+
+The exploration deck runs (37 s) and already shows the effect. Saving per-run tables so failing corners can be named, then writing the report.
+
+*[Ran a command (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'E'
+p='scripts/acceptance/run_deck.py'
+s=open(p).read()
+old='    # keep the plots, if any\n'
+new='''    # per-parameter tables (every run with its conditions and results)
+    for ss in glob.glob(os.path.join(os.path.dirname(summaries[-1]), "parameters", "*", "simulation_summary.md")):
+        pdir = os.path.join(out, "parameters")
+        os.makedirs(pdir, exist_ok=True)
+        shutil.copy(ss, os.path.join(pdir, os.path.basename(os.path.dirname(ss)) + ".md"))
+    # keep the plots, if any
+'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+E
+M=macros/slot_16/verification/acceptance/matched; python3 scripts/acceptance/run_deck.py $M/matched_slot.yaml --model behav >/dev/null 2>&1; ls $M/results/behav/parameters | head -3; head -8 $M/results/behav/parameters/matched_3v0_params.md | cut -c1-250
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > scripts/acceptance/matched_report.py <<'E'
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Report of the matched-variation exploration (task item 5): one table per corner set (macro quantities against
+the overall result) from macros/slot_16/verification/acceptance/matched/results/<model>/.
+
+    matched_report.py [--model behav]   ->  docs/migration/g1-test-decks/MATCHED_VARIATION_<model>.md
+"""
+import argparse
+import glob
+import os
+
+REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+DECK = "macros/slot_16/verification/acceptance/matched"
+# overall limits (docs/SPEC.md); key: (min, max)
+LIM = {"Gain_s2d": (1.99, 2.01), "f3dB_s2d": (1e6, None), "PM_s2d": (60, None), "Gain_d2s": (0.49, 0.51),
+       "PM_d2s": (60, None), "IqP": (150e-6, 300e-6), "Gain_rt": (0.975, 1.025), "f3dB_rt": (0.64e6, None),
+       "Err_rt": (None, 6.5e-3)}
+MACRO = ["Iref", "IR", "Vcm", "Vref", "f3dB_s2d", "Swing_s2d", "PM_s2d", "Iq_s2d", "PM_d2s", "IqP", "Iq_d2s",
+         "Hdrm_s2d"]
+ORDER = ["matched_params", "const5u_params", "matched_3v0_params", "mm_params", "broken_refss_padff_params",
+         "broken_refff_padss_params", "broken_temp_params", "broken_supply_params"]
+
+
+def read(md):
+    rows, head = [], None
+    for line in open(md):
+        if not line.startswith("|") or line.startswith("| :"):
+            continue
+        c = [x.strip() for x in line.strip().strip("|").split("|")]
+        if head is None:
+            head = c
+        else:
+            rows.append(dict(zip(head, c)))
+    return head, rows
+
+
+def f(x):
+    try:
+        return float(x)
+    except ValueError:
+        return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default="behav")
+    a = ap.parse_args()
+    pdir = os.path.join(REPO, DECK, "results", a.model, "parameters")
+    out = [f"# Matched-variation exploration, model `{a.model}`", "",
+           f"Written by `python3 scripts/acceptance/matched_report.py --model {a.model}` from "
+           f"`{DECK}/results/{a.model}/parameters/*.md` (every run with its conditions). Overall limits from "
+           "docs/SPEC.md: " + ", ".join(f"{k} {v[0] if v[0] is not None else ''}..{v[1] if v[1] is not None else ''}"
+                                         for k, v in LIM.items()) + ".", ""]
+    for name in ORDER:
+        md = os.path.join(pdir, name + ".md")
+        if not os.path.isfile(md):
+            continue
+        head, rows = read(md)
+        conds = [h for h in head[1:] if h not in MACRO and h not in LIM and h not in ("Gain_rt",)]
+        conds = [h for h in head[1:head.index("Iref")]]
+        fails = []
+        for r in rows:
+            bad = [k for k, (lo, hi) in LIM.items() if f(r.get(k, "")) is None
+                   or (lo is not None and f(r[k]) < lo) or (hi is not None and f(r[k]) > hi)]
+            if bad:
+                fails.append((r, bad))
+        out += [f"## {name}", "", f"{len(rows)} runs, overall limits failed in {len(fails)}.", "",
+                "| Quantity | min | max | spread (max-min)/mean |", "| --- | ---: | ---: | ---: |"]
+        for q in MACRO + list(LIM):
+            vals = [f(r.get(q, "")) for r in rows if f(r.get(q, "")) is not None]
+            if not vals or q in MACRO and q in LIM and MACRO.index(q) < 0:
+                continue
+            mean = sum(vals) / len(vals)
+            sp = f"{100 * (max(vals) - min(vals)) / abs(mean):.1f} %" if mean else "n/a"
+            out.append(f"| {q}{' (limited)' if q in LIM else ''} | {min(vals):.4g} | {max(vals):.4g} | {sp} |")
+        if fails:
+            out += ["", "Runs that fail an overall limit (conditions; failed quantities with value):", ""]
+            for r, bad in fails[:24]:
+                c = ", ".join(f"{h} {r[h]}" for h in conds)
+                out.append(f"- {c}: " + ", ".join(f"{b} {r.get(b)}" for b in bad) + f"; Iref {r['Iref']}, IR {r['IR']}, "
+                           f"Vref {r['Vref']}, Hdrm_s2d {r['Hdrm_s2d']}")
+            if len(fails) > 24:
+                out.append(f"- ... and {len(fails) - 24} more (see the parameter file)")
+        out.append("")
+    dst = os.path.join(REPO, "docs", "migration", "g1-test-decks", f"MATCHED_VARIATION_{a.model}.md")
+    open(dst, "w").write("\n".join(out) + "\n")
+    print("wrote", os.path.relpath(dst, REPO))
+
+
+if __name__ == "__main__":
+    main()
+E
+python3 scripts/acceptance/matched_report.py && grep -A30 "^## matched_params" docs/migration/g1-test-decks/MATCHED_VARIATION_behav.md | grep "^- \|runs" | head -12; for p in const5u matched_3v0 broken_refss_padff broken_refff_padss broken_temp; do echo "== $p"; grep -A40 "^## ${p}_params" docs/migration/g1-test-decks/MATCHED_VARIATION_behav.md | grep "^- \|runs," | head -5 | cut -c1-230; done
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'E'
+import sys; sys.path.insert(0,'scripts/acceptance')
+from matched_report import read, f
+import collections
+for p in ['matched_params','const5u_params']:
+    h,rows=read(f'macros/slot_16/verification/acceptance/matched/results/behav/parameters/{p}.md')
+    c=collections.Counter(); why=collections.Counter()
+    for r in rows:
+        e=f(r['Err_rt']); iq=f(r['IqP'])
+        if e>6.5e-3: c[(r['vdd'],r['temp'],r['corner_r'])]+=1
+        if not (150e-6<=iq<=300e-6): why['IqP']+=1
+    print(p, sorted(c.items()), why)
+E
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > docs/migration/g1-test-decks/MATCHED_VARIATION.md <<'E'
+# Matched-variation exploration (task item 5): conclusion
+
+Deck `macros/slot_16/verification/acceptance/matched/matched_slot.yaml` (branch `claude/g1-test-decks`), run on the
+behavioural model `models/matched_slot_behav.spice`:
+`python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/matched/matched_slot.yaml --model behav`,
+then `python3 scripts/acceptance/matched_report.py`. Tables per corner set: `MATCHED_VARIATION_behav.md` (this folder);
+every run: `macros/slot_16/verification/acceptance/matched/results/behav/parameters/*.md`. Not an acceptance gate.
+
+**What the numbers can and cannot say.** The pads here are controlled sources with three ASSUMED dependencies on
+k = I x R_unit / 0.7603 V (bandwidth ~ k, linear input range ~ k with +-0.6 V at k = 1 for the input pad and +-1.2 V
+for the output pad, output headroom DVDD - 0.9 V - 0.25 V sqrt(I/5 uA)). They show the mechanism of the design
+principle; the counts below are not predictions for the design. The same deck runs on the real netlists
+(`--model netlists`, file to be written when they exist). Verified = read from the files named above; the
+interpretation is inferred.
+
+| Corner set | runs | overall limit failed | I x R_unit seen by the pads | what fails |
+| --- | ---: | ---: | --- | --- |
+| matched (reference = unit-resistor current, same corner), 3.0 ... 5.5 V | 180 | 45 | 0.760 V, 0.0 % spread | round-trip error at 125 C (all supplies; vref 0.61 V puts the IHP window 0 ... 1 V outside the input pad's +-0.6 V) and at 3.0 V / -40 C / res ff (headroom) |
+| constant ideal 5 uA | 180 | 80 | 0.567 ... 0.980 V | as matched, plus every res-ff corner (k = 0.8: linear range +-0.48 V) |
+| matched, 3.0 V only | 45 | 15 | 0.760 V | 125 C (window) and -40 C / res ff (headroom: supply minus top output 1.170 V, at the assumed clip) |
+| broken: reference resistor ss, pads ff | 18 | 18 | 0.440 ... 0.584 V | every run: round-trip error 84 ... 253 mV (linear range collapses) |
+| broken: reference resistor ff, pads ss | 18 | 6 | 0.991 ... 1.313 V | only the 3.0 V headroom and 125 C window runs; k > 1 widens the range |
+| broken: temperatures differ (typical) | 8 | 4 | 0.661 ... 0.875 V | reference cold / pads hot: 84 mV |
+| broken: replica supply differs from the ring | 4 | 0 | 0.760 V | none (the behavioural replica has no supply dependence: not informative) |
+| mismatch (20 iterations) | 20 | 0 | 0.760 V | none (behavioural models carry no mismatch: not informative) |
+
+Conclusions (inferred from the table):
+
+1. With the reference matched to the pads' resistor, I x R_unit is constant to 0.0 % over 180 joint corners while
+   the reference current itself spreads 3.88 ... 6.70 uA (56 %). Everything that depends on I x R (here bandwidth
+   and linear range) holds; everything that depends on I alone (ring currents, output-stage quiescent current
+   155 ... 268 uA) spreads with the reference and has to fit its limit on its own (it does: 150 ... 300 uA).
+2. Breaking the matching in the bad direction (reference slow resistor, pads fast) costs the round trip in every
+   run; the good direction (reference fast, pads slow) costs nothing beyond the matched case. A constant ideal
+   5 uA sits between the two and fails all res-ff corners: matching buys roughly the res-ff half of the process.
+3. 3.0 V is where the margin ends: with the assumed headroom the input pad's top output sits at the clip at -40 C
+   / res ff (supply minus top output 1.170 V, Err_rt 6.85 mV against 6.5 mV). The real netlists must report the
+   devices closest to leaving saturation there; the deck reports only the black-box headroom `Hdrm_s2d`.
+4. The 125 C failures in the matched set come from the IHP window definition (pad_in 0 ... 1 V fixed) combined
+   with the replica's hot vref (0.61 V): the window is not centred on vref. Either the input pad's linear range
+   must reach 0.61 V below vref, or the round-trip window should be defined around vref. To be decided with the
+   real input pad's range (open item for the owner).
+5. Not shown by behavioural models: supply dependence of the replica and the reference, mismatch. Both need the
+   real netlists.
+E
+git add -A scripts/acceptance macros/slot_16/verification/acceptance/matched docs/migration/g1-test-decks && git commit -q -m "macros/slot_16/verification/acceptance/matched : matched-variation exploration (task item 5), detached reference mode in iref_source.spice, k-dependent behavioural pads, report script and conclusion
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+Item 5 pushed. Now `docs/SPEC.md`, generated from the deck limits so the two never diverge.
+
+*[Ran a command (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > scripts/acceptance/spec_table.py <<'E'
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Writes docs/SPEC.md from the limits of the acceptance decks (so the two cannot drift apart).
+    python3 scripts/acceptance/spec_table.py"""
+import os
+import yaml
+
+REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+DECKS = [
+    ("Input pad", "macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml",
+     "sg13cmos5l_IOPadSingle2Diff.yaml"),
+    ("Output pad", "macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml",
+     "sg13cmos5l_IOPadDiff2Single.yaml"),
+    ("Replica bias", "macros/slot_16/verification/acceptance/pad_ref_rb/pad_ref_rb.yaml", "pad_ref_rb.yaml"),
+    ("Enable control", "macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml", "en_ctrl_3v3.yaml"),
+    ("Round trip", "macros/slot_16/verification/acceptance/roundtrip/roundtrip_s2d_d2s.yaml",
+     "docs/slot7_hookup/tier1 (results, no limits)"),
+]
+
+HEAD = """# Specification of the gf180mcuD port (acceptance limits)
+
+Written by `python3 scripts/acceptance/spec_table.py` from the acceptance decks of the session `g1-test-decks`
+(branch `claude/g1-test-decks` of `tatzelbrumm/gf180_cm_ip__single2diff2single`); the decks are the authority, this
+file is their table. Change a limit in the deck generator (`gen_deck.py` next to each deck), rerun this script.
+
+Origin of the limits (task `docs/launch/G1_test_decks_TASK.md`, item 1):
+
+- **IHP**: the limit of the IHP deck named in each table (repository `tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`,
+  branch `claude/c4-replica-bias`), unchanged. Gain, bandwidth, linearity, noise, settling, phase margin, loads and
+  leakage keep these limits at every supply.
+- **3.3 V group** (supply 3.0 / 3.3 V): voltage ranges and supply currents are the IHP numbers.
+- **5.0 V group** (supply 5.0 / 5.5 V): voltage ranges and supply currents scaled by 5.0 / 3.3 = 1.515, marked
+  **PROPOSED** in the description. Exception (assumption of g1-test-decks): the replica bias outputs `vcm` / `vref`
+  are device-referred bias voltages, not supply-referred ranges; they keep the IHP bands at every supply.
+- **derived**: limits the IHP decks did not have, derived from the pad limits (round trip) or from the IHP tier-1
+  results (round-trip error 6.5 mV = worst case 6.49 mV of `docs/slot7_hookup/tier1/results.txt`).
+- Phase margin `PM_eq`: the IHP pad decks judged stability by peaking and overshoot; the task files ask for 60 deg
+  differential / 55 deg common mode (input pad) and 60 deg at 100 pF (output pad). The decks measure the margin of
+  the single loop that reproduces the closed-loop response (`H = A L / (1 + L)`).
+- "any": reported, not limited. Every reference current is reported, never limited (common rules).
+
+Conditions: corners `corner_mos` typical ff ss sf fs, `corner_r` typical ff ss, temperature -40 / 27 / 125 C, as
+listed per parameter in the decks. Blocks without a GF180 netlist yet have assumed names and pins (decks' headers).
+"""
+
+
+def lim(s, k):
+    v = s.get(k, {}).get("value", "any")
+    return "" if v == "any" else str(v)
+
+
+def main():
+    out = [HEAD]
+    for title, path, ihp in DECKS:
+        d = yaml.safe_load(open(os.path.join(REPO, path)))
+        out += [f"## {title}: `{d['name']}`", "", f"Deck `{path}`; IHP source: `{ihp}`.", "",
+                "| Parameter group | Quantity | Unit | Min | Typ | Max | Conditions (beyond the defaults) |",
+                "| --- | --- | --- | ---: | ---: | ---: | --- |"]
+        for pname, p in d["parameters"].items():
+            if pname.startswith("track_"):
+                continue
+            cond = "; ".join(f"{c} " + (",".join(str(x) for x in v["enumerate"]) if "enumerate" in v else
+                                        str(v.get("typical", f"{v.get('minimum')}..{v.get('maximum')}")))
+                             for c, v in p.get("conditions", {}).items())
+            for q, s in p["spec"].items():
+                if not (lim(s, "minimum") or lim(s, "maximum")):
+                    continue
+                disp = s.get("display", q).replace("|", "/")
+                out.append(f"| {pname} | {disp} | {s.get('unit', '')} | {lim(s, 'minimum')} | {lim(s, 'typical')} | "
+                           f"{lim(s, 'maximum')} | {cond} |")
+        out += ["", "Reported without limits (tracking comparison, parameters `track_*`): gain, bandwidth, usable "
+                "swing, phase margin, quiescent current and the reference current itself, with the ideal 5 uA and "
+                "with the slot reference, over the joint corners." if title != "Enable control" else "", ""]
+    open(os.path.join(REPO, "docs", "SPEC.md"), "w").write("\n".join(out))
+    print("wrote docs/SPEC.md")
+
+
+if __name__ == "__main__":
+    main()
+E
+python3 scripts/acceptance/spec_table.py && wc -l docs/SPEC.md && grep -c PROPOSED docs/SPEC.md && sed -n 40,48p docs/SPEC.md | cut -c1-200
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add docs/SPEC.md scripts/acceptance/spec_table.py && git commit -q -m "docs/SPEC.md : one table per block with every limit of the acceptance decks (IHP, 3.3 V group, PROPOSED 5.0 V group, derived), written by scripts/acceptance/spec_table.py
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; grep "^| 3.0 / 3.3 V\|^###" docs/migration/g1-test-decks/TRACKING_ideal.md | grep -v "Reference\|Phase\|Gain\b" | cut -c1-170 | head -30
+```
+
+</details>
+
+Now SUMMARY.md.
+
+*[Wrote SUMMARY.md (in the cloud container; 1 lines of output).]*
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'E'
+p='docs/migration/g1-test-decks/SUMMARY.md'
+s=open(p).read()
+s=s.replace("On the ideal models: 41 mA (input pad, 110 Ohm + diode) and 926 mA (output pad, diodes only)\n   into a floating ring at 5.5 V: the models have no series limit; the real pads must state theirs.",
+"On the ideal models the largest pad currents in those runs are 41 mA (input pad, 110 Ohm + diode) and 926 mA\n   (output pad, diodes only): the models have no series limit; the real pads must state theirs.")
+open(p,'w').write(s)
+E
+git add docs/migration/g1-test-decks/SUMMARY.md && git commit -q -m "docs/migration/g1-test-decks/SUMMARY.md : assumptions, acceptance table, first criteria, tracking, item 5, open problems, rerun commands
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks 2>&1|tail -1; ls ../sudel/sudelbuecher/chatlog/ | tail -3; head -30 ../sudel/sudelbuecher/chatlog/export_chatlog.py | grep -i "usage\|argv\|arg" ; ls ~/.claude/projects/*/*.jsonl | tail -2
+```
+
+</details>
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher && cat >> sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md <<'E'
+- 15:41 to 17:00: stopped by the account's usage limit (coordinator's message).
+- Before the stop: replica-bias deck (ideal 45 pass; wrong, vcm / vref 5 % low, 3 fail), enable-control deck (ideal
+  15 pass; wrong, fail-safe broken, 3 fail), round-trip deck (ideal 39 pass; wrong input pad, error 10.1 / 15.3 mV,
+  2 fail). 2 % on the replica would not fail: every IHP band of that block is wider (narrowest +-4 %); the output
+  pad's wrong model is 2.5 % because 2 % = 0.49 sits on the limit.
+- ngspice control language: `foreach` with `$&$q` does not work; a ternary on DC vectors is refused ("condition must
+  be scalar"); `meas ... when x=<expression>` needs a plain number (set a variable first).
+- 17:06: merged `migration` (160eb85); new task item 5. Built the matched-variation exploration
+  (`macros/slot_16/verification/acceptance/matched/`): detached reference mode `sel = 3` in iref_source.spice
+  (resistor at its own corner / temperature; agrees with the in-netlist one within 0.04 %: 5.00019 / 5.00033 uA
+  typical 27 C, 4.46739 / 4.46645 uA ss 125 C), k-dependent behavioural pads (assumptions in the model headers).
+  Result 37 s: matched 45/180 runs fail an overall limit, constant 5 uA 80/180, reference ss / pads ff 18/18.
+  Report `docs/migration/g1-test-decks/MATCHED_VARIATION*.md`.
+- Full rerun `bash scripts/acceptance/run_all_models.sh`: 8 min 25 s, counts as in SUMMARY.md (unchanged).
+- docs/SPEC.md generated from the decks (`scripts/acceptance/spec_table.py`), SUMMARY.md written.
+E
+mkdir -p sudelbuecher/logs/migration/g1-test-decks/outputs && cp /var/tmp/claude-0/sp/runall.log sudelbuecher/logs/migration/g1-test-decks/outputs/run_all_models.log && F=2026-12-01_opus_migration_g1-test-decks.md && python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/$F "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 claude-opus-5-5 2>&1 | tail -1; tail -3 sudelbuecher/chatlog/README.md
+```
+
+</details>
