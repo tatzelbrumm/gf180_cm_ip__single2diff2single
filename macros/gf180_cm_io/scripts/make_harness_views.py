@@ -76,6 +76,25 @@ def pdk_mag_cells():
     return {f[:-4] for f in os.listdir(d) if f.endswith(".mag")}
 
 
+def stub_labels(s, pins):
+    """Replace 'rlabel metal2 s X Y X Y <pos> <pin>' by a label on the Metal2 rectangle that contains (X, Y)."""
+    rects, layer = [], None
+    for ln in s.splitlines():
+        if ln.startswith("<< "):
+            layer = ln[3:-3].strip()
+        elif layer == "metal2" and ln.startswith("rect "):
+            rects.append(tuple(int(v) for v in ln.split()[1:5]))
+
+    def repl(m):
+        x, y, pin = int(m.group(1)), int(m.group(2)), m.group(3)
+        hit = [r for r in rects if r[0] <= x <= r[2] and r[1] <= y <= r[3]]
+        if pin not in pins or len(hit) != 1:
+            return m.group(0)
+        r = hit[0]
+        return f"rlabel metal2 s {r[0]} {r[1]} {r[2]} {r[3]} 0 {pin}"
+    return re.sub(r"^rlabel metal2 s (-?\d+) (-?\d+) \1 \2 \d+ (\S+)$", repl, s, flags=re.M)
+
+
 def write_mag_lef(out, rtdir):
     os.makedirs(os.path.join(out, "mag"), exist_ok=True)
     os.makedirs(os.path.join(out, "lef"), exist_ok=True)
@@ -109,6 +128,12 @@ def write_mag_lef(out, rtdir):
         # ESD_MK (24/5) and some Metal2 pin geometry (found by XOR, 2026-12-01)
         s = re.sub(r"^string GDS_FILE .*/gds/(\S+)$", r"string GDS_FILE ../gds/\1", s, flags=re.M)
         s = re.sub(r"^string FIXED_BBOX .*$", "string FIXED_BBOX 0 0 15000 70000", s, flags=re.M)  # 75 x 350 um
+        # core-side pins: rectangle labels over the whole Metal2 stub instead of the point labels the GDS read gives.
+        # The harness's label_left_signal (scripts/gen_padframe_template.tcl) paints its Metal3 strap from the label's
+        # box; a point label gives a box of zero height, nothing is painted, Magic moves the label "to space" and the
+        # pin is missing from slotN_wrapper (found by h-harness, 2026-12-01). The placeholders had rectangle labels.
+        if f[:-4] in CELLS:
+            s = stub_labels(s, [p for p, _ in CELLS[f[:-4]]])
         open(p, "w").write(s)
     # second run, from the saved .mag files as the harness reads them: LEF, and a GDS for the round-trip check
     tcl = ["drc off", "crashbackups stop", "locking disable", "addpath .", "gds compress 0"]
