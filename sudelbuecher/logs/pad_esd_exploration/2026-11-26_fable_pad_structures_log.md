@@ -473,6 +473,20 @@ subsequent ones". Standing instruction for this work: every subagent's log is ex
 - Started three read-only survey subagents (5, 6, 7): the IHP design, the slot 7 repository, and the state of the
   GF180 port together with `tatzelbrumm/claude-cloud-config`. Their logs and reports are exported when they finish.
 
+## 27. Migration assessment and plan written (2026-12-01)
+
+- The three survey subagents finished (about 2, 2.5 and 4 minutes). Their chat logs are exported as subagent 5, 6, 7
+  (`tools/export_subagent_logs.py`; the files of subagents 1 to 4 came out unchanged), their reports as report 5,
+  6, 7 (`tools/extract_handbacks.py`). All seven logs: 0 texts missing.
+- Checked myself before writing: the models `nfet_06v0_dss`, `pfet_06v0_dss` and the MIM variants (metal pairs
+  m2m3 to m5m6, 1.0 / 1.5 / 2.0 fF) are in `libs.tech/ngspice/sm141064.ngspice`; the MIM option B section is in the
+  DRC deck `mim_b.rb`.
+- Wrote `docs/MIGRATION_ASSESSMENT_AND_PLAN.md` on `pad_esd_exploration` (commit `1eabea0`, wording corrected in the
+  following commit): answer, starting point, state of the GF180 port, process differences with consequences, staged
+  plan G0 to G6 for about 15 working sessions, risks, eight decisions for Christoph. Statements taken from the
+  survey reports are marked as such and were not rechecked.
+- Nothing of the plan has been started. No design session was created.
+
 ## Not checked (summary)
 
 No extraction or LVS of a pad cell. No ESD or clamp simulation. No layout dimensions of `comp018green_esd_cdm`, the
