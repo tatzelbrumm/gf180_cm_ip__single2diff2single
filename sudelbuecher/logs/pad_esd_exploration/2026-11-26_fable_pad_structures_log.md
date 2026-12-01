@@ -632,6 +632,31 @@ subsequent ones". Standing instruction for this work: every subagent's log is ex
 - Created the branch `migration` on the remote from the tip of `pad_esd_exploration` (my reading of his answer
   "work in gf180_cm_ip__single2diff2single branches for development"). No session started.
 
+## 38. Hand-over: coordinator and cloud-configuration sessions started by Christoph (2026-12-01)
+
+- Christoph asked which tasks were on Sonnet and said layout tasks need extra effort. Changed
+  `docs/launch/COORDINATOR_TASK.md`: every session that produces or changes layout on Opus 5.5 at effort `xhigh`
+  (my reading of "extra effort"), the harness session on Opus 5.5 at high; Sonnet 5.5 remains only for device
+  characterisation and the cloud-configuration update.
+- He found the schedule too conservative ("should be just worst case") and my six-column table unreadable. The
+  coordinator file's timetable is now headed as latest dates, with every step starting as soon as its inputs
+  exist; the session list was given again as a plain list. `migration` and `pad_esd_exploration` at `fa86b72`.
+- He asked for step-by-step instructions to start the two sessions himself, to get off the Fable model. Given
+  (environment name `gf180mcuD` read with the environment lookup).
+- He started both. Checked at about 14:57 UTC:
+  - "Coordinator task migration": repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `migration`,
+    environment `gf180mcuD`, Opus 5.5, effort high. State pending (container starting), connected, no turn yet.
+  - "Cloud config update task": repository `tatzelbrumm/claude-cloud-config`, environment `gf180mcuD`, Sonnet 5.5,
+    effort medium. Its push branch was named by the app (`claude/magical-goldberg-l7wk54`), not
+    `claude/proposals-2026-12`; the task file allows for that. State pending, connected, no turn yet.
+  Neither had produced a message when I looked, so I could confirm the settings but not yet that they are working.
+- This session stops here on his word. What it leaves: on `pad_esd_exploration` (and `migration`) the report
+  `docs/PAD_STRUCTURES.md`, the gutted pads, the PCell library with replica legs, the plan and `docs/launch/`; on
+  `sudel_buecher` this journal, the evidence files, the chat log and seven subagent logs with their reports.
+- Open with Christoph, not with this session: the KLayout question 9 of the pad report is answered in practice by
+  the plan (KLayout primary); questions 1 to 8 of that report's section 11 were never answered; the top-cell name
+  (`slot_16` against section 1 of `CLAUDE.md`) is his to settle.
+
 ## Not checked (summary)
 
 No extraction or LVS of a pad cell. No ESD or clamp simulation. No layout dimensions of `comp018green_esd_cdm`, the

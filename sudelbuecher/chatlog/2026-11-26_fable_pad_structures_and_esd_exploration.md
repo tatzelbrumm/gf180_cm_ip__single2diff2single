@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:50; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 15:57; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -10866,4 +10866,138 @@ ok I need to get off Fable. Walk me through launching to coordinator and cloud-c
 
 **Assistant:**
 
-*[Called mcp__claude-code-remote__get_environment (1 lines of output).]*
+*[Called mcp__claude-code-remote__get_environment.]*
+
+*[Update the chat log and confirm the two branches the new sessions start from exist (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; cd $N; git fetch -q origin sudel_buecher; git merge -q --ff-only origin/sudel_buecher; ( cd sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1 ); git add sudelbuecher; git commit -q -m "sudelbuecher : pad structures chat log brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; cd /home/user/gf180_cm_ip__single2diff2single; git ls-remote origin refs/heads/migration | cut -c1-8; git ls-remote https://github.com/tatzelbrumm/claude-cloud-config refs/heads/main | cut -c1-8
+```
+
+</details>
+
+Here are the steps. I can't see your screen, so the control names are as I know the app; where one differs, look for the nearest equivalent. If you'd rather not click through, reply "launch both" and I create both sessions from here with exactly these settings in one step.
+
+## A. The coordinator
+
+1. Open https://claude.ai/code (or the Code tab of the Claude desktop app).
+2. Start a new session: click into the message box on the start page.
+3. Before typing, set the selectors next to the message box:
+   - **Repository:** `tatzelbrumm/gf180_cm_ip__single2diff2single`. Only this one.
+   - **Branch:** `migration`.
+   - **Environment:** `gf180mcuD`. You also have `Default`, `sg13cmos5l` and `sky130-gingko`; none of those has the GF180 tools.
+   - **Model:** Opus 5.5.
+   - **Effort:** high. If you find no effort control on the start page, look in the model menu. Opus 5.5 otherwise runs at medium.
+4. Paste this as the message and send:
+   > Your task is in `docs/launch/COORDINATOR_TASK.md` on the branch `migration` of this repository. Read it completely and follow it.
+5. If the app asks you to approve something (creating sessions, pushing to `migration`), approve it.
+6. What you should see:
+   - It first reads the task files.
+   - Then eleven new sessions appear in your session list, with titles beginning `g1-`, `g2-` and `l1-`.
+   - Then it sends you a short message that all are started.
+   - If it instead says it has no tool to create sessions, it will give you the table and the prompt to start them by hand; in that case come back to me.
+
+## B. The cloud-configuration update
+
+1. Start another new session the same way.
+2. Selectors:
+   - **Repository:** `tatzelbrumm/claude-cloud-config`. Only this one.
+   - **Branch:** `main`.
+   - **Environment:** `gf180mcuD`.
+   - **Model:** Sonnet 5.5.
+   - **Effort:** medium.
+3. Paste and send:
+   > Your task is in the file `docs/launch/CLOUD_CONFIG_UPDATE_TASK.md` on the branch `pad_esd_exploration` of https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single. Clone that repository anonymously, read the file completely, and follow it.
+4. It works on its own branch `claude/proposals-2026-12` and ends with a summary of what you need to do by hand.
+5. Do not paste a changed setup script into the `gf180mcuD` environment while the design sessions run.
+
+## C. This session
+
+Nothing to do: just stop writing here. An idle session costs nothing; it costs again only when it gets a message. Its journal and chat log are current on the branch `sudel_buecher` of `tatzelbrumm/gf180_cm_ip__single2diff2single`.
+
+One thing to watch in the first hour: all twelve sessions draw on the same five-hour usage limit. If the coordinator reports stalls, it has an order of priority for which sessions to keep running.
+
+## Turn 42 — 2026-12-01 15:56
+
+**User:**
+
+Both tasks should be running now. Check, and then take a well-deserved rest.
+
+**Assistant:**
+
+*[Called mcp__claude-code-remote__list_sessions (4 lines of output).  
+Called mcp__claude-code-remote__get_session (4 lines of output).  
+Called mcp__claude-code-remote__get_session (4 lines of output).  
+Called mcp__claude-code-remote__list_events (4 lines of output).  
+Called mcp__claude-code-remote__list_events (4 lines of output).]*
+
+**User (sent at 15:57 while the assistant was working):**
+
+... after updating logs and chatlog, that is.
+
+*[Write the hand-over journal entry, bring the chat log and its check up to date, update index and manifest, push, and confirm nothing is left unpushed (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; S=/var/tmp/transcripts/resume; cd $N; git fetch -q origin sudel_buecher; git merge -q --ff-only origin/sudel_buecher; cd sudelbuecher
+python3 -I - <<'EOF'
+p='logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md'; s=open(p).read()
+a="## Not checked (summary)"; assert s.count(a)==1
+e='''## 38. Hand-over: coordinator and cloud-configuration sessions started by Christoph (2026-12-01)
+
+- Christoph asked which tasks were on Sonnet and said layout tasks need extra effort. Changed
+  `docs/launch/COORDINATOR_TASK.md`: every session that produces or changes layout on Opus 5.5 at effort `xhigh`
+  (my reading of "extra effort"), the harness session on Opus 5.5 at high; Sonnet 5.5 remains only for device
+  characterisation and the cloud-configuration update.
+- He found the schedule too conservative ("should be just worst case") and my six-column table unreadable. The
+  coordinator file's timetable is now headed as latest dates, with every step starting as soon as its inputs
+  exist; the session list was given again as a plain list. `migration` and `pad_esd_exploration` at `fa86b72`.
+- He asked for step-by-step instructions to start the two sessions himself, to get off the Fable model. Given
+  (environment name `gf180mcuD` read with the environment lookup).
+- He started both. Checked at about 14:57 UTC:
+  - "Coordinator task migration": repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `migration`,
+    environment `gf180mcuD`, Opus 5.5, effort high. State pending (container starting), connected, no turn yet.
+  - "Cloud config update task": repository `tatzelbrumm/claude-cloud-config`, environment `gf180mcuD`, Sonnet 5.5,
+    effort medium. Its push branch was named by the app (`claude/magical-goldberg-l7wk54`), not
+    `claude/proposals-2026-12`; the task file allows for that. State pending, connected, no turn yet.
+  Neither had produced a message when I looked, so I could confirm the settings but not yet that they are working.
+- This session stops here on his word. What it leaves: on `pad_esd_exploration` (and `migration`) the report
+  `docs/PAD_STRUCTURES.md`, the gutted pads, the PCell library with replica legs, the plan and `docs/launch/`; on
+  `sudel_buecher` this journal, the evidence files, the chat log and seven subagent logs with their reports.
+- Open with Christoph, not with this session: the KLayout question 9 of the pad report is answered in practice by
+  the plan (KLayout primary); questions 1 to 8 of that report's section 11 were never answered; the top-cell name
+  (`slot_16` against section 1 of `CLAUDE.md`) is his to settle.
+
+'''
+open(p,'w').write(s.replace(a,e+a))
+EOF
+F=chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md; V=logs/pad_esd_exploration/2026-11-26_fable_chatlog_verify.out
+python3 -I $L/tools/resume_chatlog.py "$T" $F chatlog/export_chatlog.py $S/slice.jsonl > $S/run.out; cat $S/run.out
+{ echo; echo "resumed part (turns 6 onward), run of $(date -u +%Y-%m-%dT%H:%M:%SZ) (last run of the session):"; cat $S/run.out; python3 -I /var/tmp/transcripts/verify_chatlog.py $S/slice.jsonl $F; } >> $V; tail -3 $V
+python3 -I - <<'EOF'
+import os,time
+def row(f,note):
+    st=os.stat(f); return "sudelbuecher/%s\t%s\t%d\t%s\t-\n"%(f,time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime(st.st_mtime)),st.st_size,note)
+m=open('MANIFEST.tsv','a')
+m.write(row('logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md','work journal, entries 29 to 38 added (2026-12-01)'))
+m.write(row('chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md','turns 6 onward regenerated by logs/pad_esd_exploration/tools/resume_chatlog.py; last run of the session, lacks only the final reply'))
+m.write(row('logs/pad_esd_exploration/2026-11-26_fable_chatlog_verify.out','appended: last run of resume_chatlog.py and verify_chatlog.py'))
+m.close()
+p='chatlog/README.md'; s=open(p).read()
+a="The resumed part also covers the work of 2026-11-29 evening: gutting the slot 16 placeholder pads and the KLayout PCell library `gf180_cm_esd` (branch `pad_esd_exploration`)."
+assert s.count(a)==1
+open(p,'w').write(s.replace(a,a+" It runs through 2026-12-01: process questions, the migration assessment and plan, the task files in `docs/launch/`, and the hand-over to a coordinating session; the session's final reply is not in the log."))
+EOF
+cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 38 (hand-over), chat log and its check brought up to date
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7; git --no-optional-locks status -sb | head -2; cd /home/user/gf180_cm_ip__single2diff2single; git --no-optional-locks status -sb | head -2
+```
+
+</details>

@@ -49,3 +49,10 @@ kept above the mark: 271613 bytes; file now 503776 bytes; first slice record 130
 live path : texts 48 missing 0
 off the live path : texts 0 missing 0
 thinking blocks 90 with text 8 40-char windows checked 1224 found in the log 0
+
+resumed part (turns 6 onward), run of 2026-12-01T14:57:29Z (last run of the session):
+turns 37 bytes 487529
+kept above the mark: 271613 bytes; file now 759809 bytes; first slice record 1309
+live path : texts 90 missing 0
+off the live path : texts 0 missing 0
+thinking blocks 141 with text 11 40-char windows checked 1751 found in the log 0
