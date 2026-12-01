@@ -13,6 +13,9 @@ ifndef TOP
 $(error TOP is not set: use this file through macros/glue/<cell>/Makefile)
 endif
 VERIFY_CELLS ?= $(TOP)
+# The harness cells use the Avalon 3.3 V standard cells; sak-lvs.sh appends this library's netlist to the schematic
+# netlist when the schematic instantiates its cells (.designinit sets the 5 V library gf180mcu_fd_sc_mcu7t5v0).
+export STD_CELL_LIBRARY := gf180mcu_as_sc_mcu7t3v3
 
 .DEFAULT_GOAL := help
 
@@ -282,6 +285,11 @@ klayout-lvs: ## Run KLayout LVS of the CELL cell (usage: make klayout-lvs [CELL=
 	mkdir -p $(LVS_RPT_DIR)
 	mkdir -p $(NET_LAY_DIR)
 	mkdir -p $(LVS_RPT_DIR)/$(CELL).klayout.lvs
+	# Append the standard cell CDL when the netlist instantiates its cells (as sak-lvs.sh -k does).
+	@STD_CDL=$(PDKPATH)/libs.ref/$(STD_CELL_LIBRARY)/cdl/$(STD_CELL_LIBRARY).cdl; \
+	if grep -qi "$(STD_CELL_LIBRARY)__" $(NET_SCH_DIR)/$(CELL)_klayout.cdl && ! grep -qi "^\.subckt $(STD_CELL_LIBRARY)__" $(NET_SCH_DIR)/$(CELL)_klayout.cdl; then \
+		sed -i '/^\.end\b/Id' $(NET_SCH_DIR)/$(CELL)_klayout.cdl; cat $$STD_CDL >> $(NET_SCH_DIR)/$(CELL)_klayout.cdl; \
+		echo ".end" >> $(NET_SCH_DIR)/$(CELL)_klayout.cdl; echo "appended $$STD_CDL"; fi
 	# The PDK deck called directly with the switches of sak-lvs.sh -k plus combine=true and check_ports=true
 	# (docs/migration/g1-klayout-flow/FLOW.md 2.2/2.3: without combine the deck does not merge fingers).
 	klayout -b -r $(PDKPATH)/libs.tech/klayout/tech/lvs/gf180mcu.lvs \
@@ -313,6 +321,11 @@ magic-lvs: ## Run Magic + Netgen LVS of the CELL cell (usage: make magic-lvs [CE
 	mkdir -p $(LVS_RPT_DIR)
 	mkdir -p $(NET_LAY_DIR)
 	$(MAKE) magic-lvs-netlist CELL=$(CELL)
+	# sak-lvs.sh appends the standard cell netlist only when it netlists the .sch itself, not for -s <netlist>: do it here.
+	@STD_SPICE=$(PDKPATH)/libs.ref/$(STD_CELL_LIBRARY)/spice/$(STD_CELL_LIBRARY).spice; \
+	if grep -qi "$(STD_CELL_LIBRARY)__" $(NET_SCH_DIR)/$(CELL)_magic.spice && ! grep -qi "^\.subckt $(STD_CELL_LIBRARY)__" $(NET_SCH_DIR)/$(CELL)_magic.spice; then \
+		sed -i '/^\.end\b/Id' $(NET_SCH_DIR)/$(CELL)_magic.spice; cat $$STD_SPICE >> $(NET_SCH_DIR)/$(CELL)_magic.spice; \
+		echo ".end" >> $(NET_SCH_DIR)/$(CELL)_magic.spice; echo "appended $$STD_SPICE"; fi
 	sak-lvs.sh -d -w $(LVS_RPT_DIR) -s $(NET_SCH_DIR)/$(CELL)_magic.spice -l $(LAY_DIR)/$(CELL).$(_GDS_EXT) -c $(CELL)
 	mv $(LVS_RPT_DIR)/$(CELL).magic.lvs/$(CELL).ext.spc $(NET_LAY_DIR)/$(CELL)_magic.ext.spc
 .PHONY: magic-lvs

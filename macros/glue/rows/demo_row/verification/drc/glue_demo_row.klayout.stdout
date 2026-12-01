@@ -1,0 +1,17 @@
+[INFO] Running DRC of </home/user/gf180_cm_ip__single2diff2single/macros/glue/rows/demo_row/glue_demo_row.gds>.
+[INFO] Results are put into </home/user/gf180_cm_ip__single2diff2single/macros/glue/rows/demo_row/verification/drc>.
+[INFO] Launching KLayout DRC...
+---
+[INFO] KLayout DRC is clean!
+---
+CONGRATULATIONS! No DRC errors in <glue_demo_row> found!
+      .-"""""-.
+    .'  _   _  '.
+   /   (o) (o)   \
+  |       <       |
+  |    \_____/    |
+   \             /
+    '.         .'
+      '-.....-'
+---
+[DONE] Bye!
