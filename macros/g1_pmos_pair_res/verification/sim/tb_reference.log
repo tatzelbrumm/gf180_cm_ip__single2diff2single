@@ -1,0 +1,27 @@
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: * testbench of g1_pmos_pair_res: reference
+
+option SCALE: Scale is set to 1 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+id1 = -1.00000e-05
+id2 = -1.00000e-05
+v(s1) = 3.958418e+00
+v(s2) = 3.958418e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 141
+gm1k                =  8.73748e-06
+gm10meg             =  8.74302e-06
+gm1g                =  2.43061e-05
+Note: Simulation executed from .control section 
