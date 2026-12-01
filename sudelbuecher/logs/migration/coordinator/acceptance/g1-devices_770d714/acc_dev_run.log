@@ -1,0 +1,164 @@
+done ('nfet_06v0', 0.7, 'ff', -40)
+done ('nfet_06v0', 0.7, 'typical', 125)
+done ('nfet_06v0', 0.7, 'typical', 27)
+done ('nfet_06v0', 0.7, 'typical', -40)
+done ('nfet_06v0', 0.7, 'ff', 27)
+done ('nfet_06v0', 0.7, 'ss', -40)
+done ('nfet_06v0', 0.7, 'ff', 125)
+done ('nfet_06v0', 0.7, 'ss', 27)
+done ('nfet_06v0', 0.7, 'sf', 27)
+done ('nfet_06v0', 0.7, 'ss', 125)
+done ('nfet_06v0', 0.7, 'sf', -40)
+done ('nfet_06v0', 0.7, 'sf', 125)
+done ('nfet_06v0', 0.7, 'fs', 27)
+done ('nfet_06v0', 0.7, 'fs', -40)
+done ('nfet_06v0', 0.7, 'fs', 125)
+done ('nfet_06v0', 1.0, 'typical', -40)
+done ('nfet_06v0', 1.0, 'typical', 27)
+done ('nfet_06v0', 1.0, 'typical', 125)
+done ('nfet_06v0', 1.0, 'ff', -40)
+done ('nfet_06v0', 1.0, 'ff', 27)
+done ('nfet_06v0', 1.0, 'ff', 125)
+done ('nfet_06v0', 1.0, 'ss', -40)
+done ('nfet_06v0', 1.0, 'ss', 27)
+done ('nfet_06v0', 1.0, 'ss', 125)
+done ('nfet_06v0', 1.0, 'sf', -40)
+done ('nfet_06v0', 1.0, 'sf', 27)
+done ('nfet_06v0', 1.0, 'sf', 125)
+done ('nfet_06v0', 1.0, 'fs', -40)
+done ('nfet_06v0', 1.0, 'fs', 125)
+done ('nfet_06v0', 1.0, 'fs', 27)
+done ('nfet_06v0', 2.0, 'typical', -40)
+done ('nfet_06v0', 2.0, 'typical', 27)
+done ('nfet_06v0', 2.0, 'typical', 125)
+done ('nfet_06v0', 2.0, 'ff', 27)
+done ('nfet_06v0', 2.0, 'ff', -40)
+done ('nfet_06v0', 2.0, 'ff', 125)
+done ('nfet_06v0', 2.0, 'ss', -40)
+done ('nfet_06v0', 2.0, 'ss', 27)
+done ('nfet_06v0', 2.0, 'ss', 125)
+done ('nfet_06v0', 2.0, 'sf', -40)
+done ('nfet_06v0', 2.0, 'sf', 125)
+done ('nfet_06v0', 2.0, 'sf', 27)
+done ('nfet_06v0', 2.0, 'fs', -40)
+done ('nfet_06v0', 2.0, 'fs', 27)
+done ('nfet_06v0', 2.0, 'fs', 125)
+done ('nfet_06v0', 4.0, 'typical', -40)
+done ('nfet_06v0', 4.0, 'typical', 27)
+done ('nfet_06v0', 4.0, 'typical', 125)
+done ('nfet_06v0', 4.0, 'ff', -40)
+done ('nfet_06v0', 4.0, 'ff', 27)
+done ('nfet_06v0', 4.0, 'ff', 125)
+done ('nfet_06v0', 4.0, 'ss', -40)
+done ('nfet_06v0', 4.0, 'ss', 27)
+done ('nfet_06v0', 4.0, 'ss', 125)
+done ('nfet_06v0', 4.0, 'sf', -40)
+done ('nfet_06v0', 4.0, 'sf', 27)
+done ('nfet_06v0', 4.0, 'sf', 125)
+done ('nfet_06v0', 4.0, 'fs', -40)
+done ('nfet_06v0', 4.0, 'fs', 27)
+done ('nfet_06v0', 4.0, 'fs', 125)
+done ('pfet_06v0', 0.7, 'typical', 27)
+done ('pfet_06v0', 0.7, 'typical', -40)
+done ('pfet_06v0', 0.7, 'typical', 125)
+done ('pfet_06v0', 0.7, 'ff', -40)
+done ('pfet_06v0', 0.7, 'ff', 27)
+done ('pfet_06v0', 0.7, 'ff', 125)
+done ('pfet_06v0', 0.7, 'ss', -40)
+done ('pfet_06v0', 0.7, 'ss', 27)
+done ('pfet_06v0', 0.7, 'ss', 125)
+done ('pfet_06v0', 0.7, 'sf', -40)
+done ('pfet_06v0', 0.7, 'sf', 27)
+done ('pfet_06v0', 0.7, 'sf', 125)
+done ('pfet_06v0', 0.7, 'fs', -40)
+done ('pfet_06v0', 0.7, 'fs', 27)
+done ('pfet_06v0', 0.7, 'fs', 125)
+done ('pfet_06v0', 1.0, 'typical', -40)
+done ('pfet_06v0', 1.0, 'typical', 27)
+done ('pfet_06v0', 1.0, 'ff', -40)
+done ('pfet_06v0', 1.0, 'typical', 125)
+done ('pfet_06v0', 1.0, 'ff', 27)
+done ('pfet_06v0', 1.0, 'ff', 125)
+done ('pfet_06v0', 1.0, 'ss', -40)
+done ('pfet_06v0', 1.0, 'ss', 27)
+done ('pfet_06v0', 1.0, 'ss', 125)
+done ('pfet_06v0', 1.0, 'sf', -40)
+done ('pfet_06v0', 1.0, 'sf', 27)
+done ('pfet_06v0', 1.0, 'sf', 125)
+done ('pfet_06v0', 1.0, 'fs', -40)
+done ('pfet_06v0', 1.0, 'fs', 125)
+done ('pfet_06v0', 1.0, 'fs', 27)
+done ('pfet_06v0', 2.0, 'typical', -40)
+done ('pfet_06v0', 2.0, 'typical', 27)
+done ('pfet_06v0', 2.0, 'typical', 125)
+done ('pfet_06v0', 2.0, 'ff', 27)
+done ('pfet_06v0', 2.0, 'ff', -40)
+done ('pfet_06v0', 2.0, 'ff', 125)
+done ('pfet_06v0', 2.0, 'ss', -40)
+done ('pfet_06v0', 2.0, 'ss', 27)
+done ('pfet_06v0', 2.0, 'ss', 125)
+done ('pfet_06v0', 2.0, 'sf', -40)
+done ('pfet_06v0', 2.0, 'sf', 27)
+done ('pfet_06v0', 2.0, 'sf', 125)
+done ('pfet_06v0', 2.0, 'fs', -40)
+done ('pfet_06v0', 2.0, 'fs', 27)
+done ('pfet_06v0', 2.0, 'fs', 125)
+done ('pfet_06v0', 4.0, 'typical', -40)
+done ('pfet_06v0', 4.0, 'typical', 125)
+done ('pfet_06v0', 4.0, 'typical', 27)
+done ('pfet_06v0', 4.0, 'ff', -40)
+done ('pfet_06v0', 4.0, 'ff', 27)
+done ('pfet_06v0', 4.0, 'ss', -40)
+done ('pfet_06v0', 4.0, 'ff', 125)
+done ('pfet_06v0', 4.0, 'ss', 27)
+done ('pfet_06v0', 4.0, 'ss', 125)
+done ('pfet_06v0', 4.0, 'sf', 27)
+done ('pfet_06v0', 4.0, 'sf', -40)
+done ('pfet_06v0', 4.0, 'sf', 125)
+done ('pfet_06v0', 4.0, 'fs', -40)
+done ('pfet_06v0', 4.0, 'fs', 27)
+done ('pfet_06v0', 4.0, 'fs', 125)
+cap_nmos_06v0: max change of C over temperature 0 fF/um2
+cap_pmos_06v0: max change of C over temperature 0 fF/um2
+cap_nmos_06v0_b: max change of C over temperature 0 fF/um2
+cap_pmos_06v0_b: max change of C over temperature 0 fF/um2
+['single cap_nmos_06v0', 1.0, '96.605', '0.4001', '+2.00..+3.50', '+2.00', '0.788', '2.175']
+['single cap_nmos_06v0', 2.0, '96.658', '0.753', '+3.00..+3.50', '+3.00', '0.788', '2.176']
+['antiparallel 2 x cap_nmos_06v0', 1.0, '93.349', '0.8003', '-3.50..+3.50', '-2.00', '0.775', '2.212']
+['antiparallel 2 x cap_nmos_06v0', 2.0, '93.448', '1.506', '-3.50..+3.50', '-3.00', '0.775', '2.213']
+['single cap_pmos_06v0', 1.0, '95.484', '0.1582', '-3.50..-2.25', '-2.25', '0.788', '2.175']
+['single cap_pmos_06v0', 2.0, '96.658', '0.6209', '-3.50..-3.25', '-3.25', '0.788', '2.176']
+['antiparallel 2 x cap_pmos_06v0', 1.0, '91.353', '0.3165', '-3.50..+3.50', '-2.25', '0.775', '2.212']
+['antiparallel 2 x cap_pmos_06v0', 2.0, '93.528', '1.242', '-3.50..+3.50', '-3.25', '0.775', '2.213']
+['single cap_nmos_06v0_b', 1.0, '34.412', '1.731', '+1.75..+3.50', '+1.75', '1.811', '2.137']
+['single cap_nmos_06v0_b', 2.0, '60.151', '1.58', '+2.75..+3.50', '+2.75', '1.838', '2.146']
+['antiparallel 2 x cap_nmos_06v0_b', 1.0, '7.790', '3.463', 'none', '', '', '']
+['antiparallel 2 x cap_nmos_06v0_b', 2.0, '15.478', '3.16', 'none', '', '', '']
+['single cap_pmos_06v0_b', 1.0, '48.120', '1.659', '-3.50..-1.50', '-1.50', '2.507', '2.17']
+['single cap_pmos_06v0_b', 2.0, '63.999', '1.516', '-3.50..-2.50', '-2.50', '2.516', '2.18']
+['antiparallel 2 x cap_pmos_06v0_b', 1.0, '10.839', '3.319', '-3.50..+3.50', '-2.25', '2.677', '2.677']
+['antiparallel 2 x cap_pmos_06v0_b', 2.0, '15.268', '3.031', '-3.50..+3.50', '-3.25', '2.687', '2.664']
+['n+p same orientation cap_nmos_06v0 + cap_pmos_06v0', 1.0, '93.415', '0.5584', '-3.50..+3.50', '+2.00', '0.775', '2.212']
+['n+p same orientation cap_nmos_06v0 + cap_pmos_06v0', 2.0, '93.513', '1.374', '-3.50..+3.50', '+3.00', '0.775', '2.213']
+['n+p opposite orientation cap_nmos_06v0 + cap_pmos_06v0', 1.0, '96.124', '0.5584', '+2.25..+3.50', '+2.25', '0.410', '4.352']
+['n+p opposite orientation cap_nmos_06v0 + cap_pmos_06v0', 2.0, '96.658', '1.374', '+3.25..+3.50', '+3.25', '0.410', '4.353']
+['n+p same orientation cap_nmos_06v0_b + cap_pmos_06v0_b', 1.0, '12.280', '3.391', 'none', '', '', '']
+['n+p same orientation cap_nmos_06v0_b + cap_pmos_06v0_b', 2.0, '16.490', '3.096', '+3.25..+3.50', '+3.25', '2.456', '2.628']
+['n+p opposite orientation cap_nmos_06v0_b + cap_pmos_06v0_b', 1.0, '41.020', '3.391', '+1.50..+3.50', '+1.50', '2.754', '4.295']
+['n+p opposite orientation cap_nmos_06v0_b + cap_pmos_06v0_b', 2.0, '62.069', '3.096', '+2.50..+3.50', '+2.50', '2.782', '4.319']
+analytic vs sim, W 2 um, L 73.86 :  37571.508323183116 37500.1
+['nf1_10x1', 'nfet_06v0', 10, 1, 'nf=1', 1, 400, '-0.240', '4.456', '4.602', '4.321']
+['nf1_40x1', 'nfet_06v0', 40, 1, 'nf=1', 1, 400, '-0.122', '2.269', '2.343', '2.210']
+['nf1_10x4', 'nfet_06v0', 10, 4, 'nf=1', 1, 400, '-0.098', '1.819', '1.879', '1.564']
+['nf4_40x1', 'nfet_06v0', 40, 1, 'nf=4', 1, 400, '-0.122', '2.269', '2.343', '2.200']
+['m4_10x1', 'nfet_06v0', 10, 1, 'nf=1 m=4', 1, 400, '-0.240', '4.456', '4.602', '4.321']
+['m4par4_10x1', 'nfet_06v0', 10, 1, 'nf=1 m=4 par=4', 1, 400, '-0.120', '2.228', '4.602', '2.160']
+['off_10x1', 'nfet_06v0', 10, 1, 'nf=1', 0, 400, '0.000', '0.000', '4.602', '0.000']
+['pf1_10x1', 'pfet_06v0', 10, 1, 'nf=1', 1, 400, '0.273', '3.782', '3.895', '4.420']
+['pf1_40x1', 'pfet_06v0', 40, 1, 'nf=1', 1, 400, '0.139', '1.919', '1.976', '2.258']
+['pf4_40x1', 'pfet_06v0', 40, 1, 'nf=4', 1, 400, '0.139', '1.919', '1.976', '2.244']
+['pm4par4_10x1', 'pfet_06v0', 10, 1, 'nf=1 m=4 par=4', 1, 400, '0.137', '1.891', '3.895', '2.212']
+
+real	1m29.780s
+user	2m50.406s
+sys	1m25.547s
