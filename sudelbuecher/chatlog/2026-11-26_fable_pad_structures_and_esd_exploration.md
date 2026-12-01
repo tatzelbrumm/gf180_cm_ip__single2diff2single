@@ -4236,7 +4236,7 @@ The KLayout decision is still open and nothing has been built for it.
 
 ---
 
-*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-11-29 18:52; later turns are not in this file.]*
+*[Not logged, on the user's instruction: the part of this session from 2026-11-29 08:56 up to the message that opens turn 6. Logging resumes with turn 6, from and including that message, on the user's instruction (given in a later turn below: "restore full chatlog and log procedures"). Turns 6 onward are appended by `../logs/pad_esd_exploration/tools/resume_chatlog.py`, which runs `export_chatlog.py` on the transcript records from that message on. Exported through the record stamped 2026-12-01 13:11; later turns are not in this file.]*
 
 ## Turn 6 — 2026-11-29 16:46
 
@@ -7091,7 +7091,7 @@ wc -l $L/${D}_*.out | cut -c1-120
 
 Work is committed on `pad_esd_exploration`; now filing the journal entry, evidence and the updated chat log on `sudel_buecher`.
 
-*[Add the journal entry, index note and manifest rows, rebuild and check the resumed chat log, commit and push the notes branch (in the cloud container).]*
+*[Add the journal entry, index note and manifest rows, rebuild and check the resumed chat log, commit and push the notes branch (in the cloud container; 14 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -7165,6 +7165,216 @@ cd $N; git add sudelbuecher; git diff --cached --stat | tail -1; git commit -q -
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git ls-remote origin refs/heads/sudel_buecher | cut -c1-7; git log --oneline -1 | cut -c1-50
+```
+
+</details>
+
+The two placeholder pads are gutted and the output transistor blocks exist as KLayout PCells. Everything is on the branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single`; nothing was pushed to the harness fork.
+
+## What can be gutted, and what I gutted
+
+The script is `scripts/pad_gut/gut_pad.py`; the gutted cells `gf180_cm_io__asig_in` and `gf180_cm_io__asig_out` are in `layout/klayout/custom_pads/`.
+
+- **Kept:** the pad frame (rails, bond pad), the output transistor block (8 NMOS and 12 PMOS fingers with drain silicide block, guard rings and metal stacks), and the small block of four poly resistors with diodes to both rails.
+- **Removed:** pre-drivers, level shifters, input receiver, pull-up and pull-down, control gates, tie cell, the logic's decoupling capacitors and antenna diodes, and the digital pins.
+- **Left open:** 17 labelled Metal2 stubs per pad: 8 NMOS gates, 8 PMOS gate groups, and the protected node behind the resistors. With open gates the cells neither work nor protect; each gate must be driven or tied off, as in your IHP pads.
+- **Freed area:** about 70 × 138 µm per pad on the layers below Metal3 (the rails run above it), with the resistor-and-diode block standing in it.
+- **Checks:** every contact of the kept blocks is on the same net (DVDD, DVSS, VSS, pad) as before. KLayout DRC adds one die-coverage violation and nothing else.
+
+## PCells
+
+The library `gf180_cm_esd` is in `scripts/pcells/`, with the cells `esd_nmos` and `esd_pmos`.
+
+- **Parameters:** finger width (sets area and aspect ratio) and gate length. The cells stretch the hand-drawn PDK cells, so drain-contact-to-gate distance, contact pitch, guard rings and markers stay as the foundry drew them.
+- **Checks:** at the reference sizes the XOR against all four PDK cells is empty, also through the PCell library. 33 swept sizes are DRC clean.
+- **Limits:** the number of fingers is not a parameter yet, and the resistor-and-diode block and the analog pad's diodes are not PCells yet. No LVS, since the PDK's KLayout LVS does not recognise these transistors.
+
+## Moving the protection toward the bond pad
+
+The output transistors already sit next to the bond pad. The resistor-and-diode block cannot move there as it is: its five supply taps are joined only through the rails, and directly above the transistors two of them would land under the wrong rail (DVDD under DVSS, DVSS under VSS). I left it in place. The rail map is in section 16.3 of `docs/PAD_STRUCTURES.md`.
+
+Decision for you:
+1. Leave the block where it is.
+2. Move it and have me redraw two of its five supply taps.
+3. Drop it, as your IHP input pad has no secondary protection.
+
+## Sanity check against slot 15
+
+Its hand-drawn 3.3 V clamp and the pad library's 6 V transistors follow the same foundry recipe: the recommended drain-contact-to-gate distance for the device class (2, 4 and 3 µm) and the same contact size and pitch.
+
+The check caught an error of mine. My first sweep had 20 µm and 80 µm fingers, which pass DRC but break the foundry manual's ESD transistor rules (finger 20–60 µm, total 200–720 µm for NMOS and 300–720 µm for PMOS). The DRC deck does not contain those rules, so the cells now enforce them; the usable finger width is 25–60 µm.
+
+## Logs
+
+Journal entry 25, the evidence files and the chat log are on `sudel_buecher` of the same repository. The chat log lacks this reply, which I add at the next turn.
+
+## Turn 18 — 2026-11-29 19:02
+
+**User:**
+
+I'm behind reading your reports ... so questions about gf180mcuD process:
+Does the process have deep nwell/triple well structures? Does the process have poly-poly capacitors? 
+What is This "salicide" Stuff All About, Anyhow? seems to be important for (lightly doped?) drain structures for ESD.
+
+**Assistant:**
+
+*[Bring the chat log up to date; look up capacitor, deep n-well and resistor devices and sheet resistances in the PDK (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl
+( cd $N/sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1 )
+P=/foss/pdks/gf180mcuD; M=$P/libs.tech/ngspice
+echo "== device subcircuits and models: capacitors, deep n-well, resistors"; grep -h -i -o '^\.subckt [a-z0-9_]*' $M/*.ngspice | awk '{print $2}' | sort -u | grep -i 'cap\|_dn\|dnw\|_u$\|_s$\|nwell\|well' | tr '\n' ' '; echo
+echo "== xschem symbols"; ls $P/libs.tech/xschem/symbols 2>/dev/null | sed 's/\.sym//' | tr '\n' ' ' | cut -c1-900; echo
+echo "== sheet resistance parameters (typical corner)"; grep -h -i -E 'rsh_(nplus|pplus|npolyf|ppolyf)_(u|s)[a-z_0-9]* *=' $M/sm141064.ngspice | head -12 | cut -c1-150
+echo "== DRC deck: deep n-well rules"; grep -c 'DN\.' $P/libs.tech/klayout/tech/drc/rule_decks/*dnwell* 2>/dev/null | head -3; ls $P/libs.tech/klayout/tech/drc/rule_decks | tr '\n' ' ' | cut -c1-600; echo
+cat /home/user/gf180_cm_ip__single2diff2single/docs/GF180_PROCESS_OPTIONS.md | cut -c1-400 | head -20
+```
+
+</details>
+
+*[Look up the typical sheet resistances of salicided and unsalicided diffusion and poly in the PDK model file (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=/foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice; awk '/^\.lib typical|^\.LIB typical|\.lib res_typical/{f=1} f&&/rsh|r_sh|rsh0/{print} /^\.endl/{f=0}' $M | grep -i -E 'nplus|pplus|polyf|nwell' | head -16 | cut -c1-120; grep -n -i -E '^\.lib +[a-z_]*res[a-z_]*' $M | head -6; grep -i -h -E 'rsh_(nplus_s|pplus_s|npolyf_s|ppolyf_s|npolyf_u|ppolyf_u|nwell)[a-z_0-9]* *=' $M | sort -u | head -14 | cut -c1-100
+```
+
+</details>
+
+**Deep n-well: yes.** The installed PDK has the layer `DNWELL` (12/0), the DRC rule decks `dnwell.rb` and `lvpwell.rb`, and the diode models `diode_dw2ps` (deep n-well to substrate) and `diode_pw2dw` (p-well inside the deep n-well).
+- There is no separate "isolated NFET" model; an NFET is isolated by drawing it in an `LVPWELL` inside `DNWELL`.
+- Your `docs/GF180_PROCESS_OPTIONS.md` records Tim Edwards' statement that the option is on this shuttle, and that NFET bulks can be isolated this way but PFET bulks cannot. I have not checked that against the shuttle's option list.
+- The pad library `gf180mcu_ocd_io` uses no deep n-well anywhere.
+
+**Poly-poly capacitors: no.** The model file has only one poly layer for devices (called `Poly2`, but there is no first poly to form a plate against). The capacitors it offers are:
+- MIM: `cap_mim_1f0fF`, `cap_mim_1f5fF`, `cap_mim_2f0fF` (the shuttle's is "2 fF/µm², type B" according to the same note, unconfirmed).
+- MOS capacitors: `cap_nmos_*` and `cap_pmos_*` in 3.3 V and 6 V, each also as a `_b` variant.
+
+**Salicide** is "self-aligned silicide": after the gates and spacers are made, metal is deposited and reacted so that every exposed silicon surface (source, drain, gate poly) gets a low-resistance silicide skin. The layer `SAB` (salicide block) marks where that is prevented. Typical sheet resistances from the PDK model file `sm141064.ngspice`:
+
+| | Salicided | Unsalicided |
+| --- | --- | --- |
+| N+ diffusion | 6.3 Ω/sq | 60 Ω/sq |
+| P+ diffusion | 7 Ω/sq | 185 Ω/sq |
+| N+ poly / P+ poly | 6.8 / 7.3 Ω/sq | 310 / 350 Ω/sq |
+
+For ESD the point is ballast resistance, not light doping. The drain of a `_dss` transistor is the normal heavily doped drain with the silicide left off between gate and drain contact. (A lightly doped drain is a different thing, a shallow extension under the spacer against hot carriers.)
+
+- **Why it is needed:** under an ESD pulse the NMOS conducts as a parasitic bipolar transistor in snapback, where voltage falls as current rises. With a silicided drain the first spot or finger that triggers takes all the current and burns. This mechanism is general device knowledge, not something I verified in a file.
+- **What the block does:** the unsilicided strip puts resistance in series with every bit of drain width, so the voltage across a conducting segment rises with its current and the remaining segments and fingers trigger too. It also keeps the silicide away from the hottest point at the gate edge.
+- **Size here:** the pad library's NMOS has a 3.78 µm strip, about 3.8 squares, so roughly 230 Ω for each µm of finger width, or about 6 Ω per 38 µm finger side. Silicided it would be about a tenth of that. This is my arithmetic from the table above.
+- **Foundry rule:** the manual's recommended drain-contact-to-gate distances (4 µm for the 6 V NMOS, 3 µm for the 6 V PMOS, 2 µm for 3.3 V) are exactly this strip plus 0.22 µm to the contact. That is why the PCells never stretch it.
+
+## Turn 19 — 2026-12-01 13:09
+
+**User:**
+
+I have spent a lot of time and effort to have Claude design analog single ended to differential input and differential to single ended output pads with fixed gains 2 and 1/2, and a "good enough" useful linear range and bandwidth, plus reference and replica bias circuits in the slot, not the pads themselves.
+If you look at the information in sg13_cm_ip__single2diff2single and the sg13cmos5l_cm_slot7 as well as the claude-cloud-config repositories, 
+can you migrate the design from IHP sg13cmos5L to gf180mcuD from concept schematic improved for the different capabilities the gf180 process offers (e.g., more linear capacitors) within the constraint of the pad layout — mostly autonomously by a posse of Claude Cloud agents?
+
+**Assistant:**
+
+Assumptions I act on: "sg13_cm_ip__single2diff2single" means `tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`; "sg13cmos5l_cm_slot7" is a repository of yours that this session has not read yet; and your message is a question to be answered with an assessment and a plan, not yet the order to start the agents. I'm reading the three repositories first.
+
+*[Bring the chat log up to date and check which branches the three named repositories and this project have (in the cloud container; 51 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl
+( cd $N/sudelbuecher && python3 -I $L/tools/resume_chatlog.py "$T" chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md chatlog/export_chatlog.py /var/tmp/transcripts/resume/slice.jsonl | tail -1 )
+echo "== slot7 repository"; git ls-remote https://github.com/tatzelbrumm/sg13cmos5l_cm_slot7 2>&1 | cut -c1-8,41- | head -20
+echo "== IHP project branches"; cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && git ls-remote origin 2>&1 | cut -c1-8,41- | head -30
+echo "== cloud config"; cd /home/user/tatzelbrumm/claude-cloud-config && git fetch -q origin 2>&1 | tail -1; git log -1 --format='%h %ad %s' --date=short origin/HEAD | cut -c1-100
+echo "== this project, branches"; cd /home/user/gf180_cm_ip__single2diff2single && git ls-remote origin 2>&1 | cut -c1-8,41- | head -20
+```
+
+</details>
+
+*[Clone the slot 7 repository read-only, update the IHP project clone, and make read-only checkouts of this project's main and custom pads branches (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; cd /home/user/tatzelbrumm; [ -d sg13cmos5l_cm_slot7 ] || git clone -q https://github.com/tatzelbrumm/sg13cmos5l_cm_slot7 sg13cmos5l_cm_slot7; cd sg13cmos5l_cm_slot7; git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'; git log -1 --format='%h %ad %s' --date=short origin/main | cut -c1-110; git log -1 --format='%h %ad %s' --date=short origin/slot7-v2-tapeout | cut -c1-110; ls | head -30
+cd ../sg13cmos5l_cm_ip__single2diff2single; git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'; git log -1 --format='%h %ad %s' --date=short origin/main | cut -c1-110; git checkout -q --detach origin/main; ls | head -30; ls macros | tr '\n' ' '
+cd /home/user/gf180_cm_ip__single2diff2single; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5/scratchpad; git fetch -q origin main custom_pads_exploration; [ -d $S/a_main ] || git worktree add -q --detach $S/a_main origin/main; [ -d $S/a_custom ] || git worktree add -q --detach $S/a_custom origin/custom_pads_exploration; ls $S/a_main | tr '\n' ' '; echo; ls $S/a_main/macros | tr '\n' ' '
+```
+
+</details>
+
+*[Called Agent.  
+Called Agent.  
+Called Agent (6 lines of output).]*
+
+Three read-only survey agents are running in parallel: one on the IHP design repository, one on the slot 7 repository, and one on the existing GF180 port and the cloud configuration. I'll write the assessment and plan when their reports arrive; their logs get exported like the earlier ones.
+
+## Turn 20 — 2026-12-01 13:10
+
+**User:**
+
+Thanks for asking to make my assumptions explicit. Yes, I mean repositories in my tatzelbrumm github account.
+Yes, do the assessment and the plan first, so I can _try_ to review it and then give you the go for the design task.
+
+**Assistant:**
+
+Understood. The three survey agents are still reading; when their reports are in, I'll write the assessment and the plan as a document on the branch `pad_esd_exploration` of `tatzelbrumm/gf180_cm_ip__single2diff2single` and give you the summary here. No design agents start before your go.
+
+## Turn 21 — 2026-12-01 13:11
+
+**User:**
+
+and do keep logs and chatlogs current.
+
+**Assistant:**
+
+*[Bring the chat log and journal up to date, check the log, commit and push the notes branch (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+set -e; N=/home/user/gf180_cm_ip__single2diff2single_sudelbuecher; L=$N/sudelbuecher/logs/pad_esd_exploration; T=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/35fe6b9a-54a3-54d0-adab-73eed00fa4d5.jsonl; S=/var/tmp/transcripts/resume; cd $N; git fetch -q origin sudel_buecher; git merge -q --ff-only origin/sudel_buecher
+cd $N/sudelbuecher; F=chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md; V=logs/pad_esd_exploration/2026-11-26_fable_chatlog_verify.out
+python3 -I $L/tools/resume_chatlog.py "$T" $F chatlog/export_chatlog.py $S/slice.jsonl > $S/run.out; cat $S/run.out
+{ echo; echo "resumed part (turns 6 onward), run of $(date -u +%Y-%m-%dT%H:%M:%SZ):"; cat $S/run.out; python3 -I /var/tmp/transcripts/verify_chatlog.py $S/slice.jsonl $F; } >> $V; tail -3 $V
+python3 -I - <<'EOF'
+p='logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md'; s=open(p).read()
+a="## Not checked (summary)"; assert s.count(a)==1
+e='''## 26. Process questions; assessment of a full migration requested (2026-11-29 to 2026-12-01)
+
+- Christoph asked about deep n-well, poly-poly capacitors and salicide. Answered from the installed PDK: layer
+  `DNWELL` and rule decks `dnwell.rb`, `lvpwell.rb`; capacitor models are MIM and MOS only; sheet resistances from
+  `libs.tech/ngspice/sm141064.ngspice` (`.lib res_typical`): N+ 6.3 / 60, P+ 7 / 185, poly 6.8 and 7.3 / 310 and 350
+  ohm per square, salicided / unsalicided.
+- 2026-12-01: he asked whether the IHP design (`tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`, with the slot
+  circuits in `tatzelbrumm/sg13cmos5l_cm_slot7`) can be migrated to gf180mcuD by a group of cloud agents, and
+  confirmed: assessment and plan first, the design task only after his go. He also told me to keep the journal and
+  the chat logs current.
+- Cloned `tatzelbrumm/sg13cmos5l_cm_slot7` read-only (`main` at `158afc5`); fetched all branches of the IHP project
+  clone; made read-only checkouts of `main` and `custom_pads_exploration` of this project in the scratch folder.
+- Started three read-only survey subagents (5, 6, 7): the IHP design, the slot 7 repository, and the state of the
+  GF180 port together with `tatzelbrumm/claude-cloud-config`. Their logs and reports are exported when they finish.
+
+'''
+open(p,'w').write(s.replace(a,e+a))
+import os,time
+def row(f,note):
+    st=os.stat(f); return "sudelbuecher/%s\t%s\t%d\t%s\t-\n"%(f,time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime(st.st_mtime)),st.st_size,note)
+m=open('MANIFEST.tsv','a')
+m.write(row('logs/pad_esd_exploration/2026-11-26_fable_pad_structures_log.md','work journal, entry 26 added'))
+m.write(row('chatlog/2026-11-26_fable_pad_structures_and_esd_exploration.md','turns 6 onward regenerated by logs/pad_esd_exploration/tools/resume_chatlog.py (through 2026-12-01)'))
+m.write(row('logs/pad_esd_exploration/2026-11-26_fable_chatlog_verify.out','appended: run of resume_chatlog.py and verify_chatlog.py'))
+m.close()
+EOF
+cd $N; git add sudelbuecher; git commit -q -m "sudelbuecher : journal entry 26, pad structures chat log brought up to date (2026-12-01)
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8TTLjkQNhWPaFJmRL"; git push -q origin sudel_buecher 2>&1 | tail -1; git log --oneline -1 | cut -c1-60
 ```
 
 </details>

@@ -458,6 +458,21 @@ subsequent ones". Standing instruction for this work: every subagent's log is ex
 - Tools filed in `tools/`: `gds_hier.py`, `gds_cell_dump.py`, `pad_base_nets.py`, `pad_rail_map.py`,
   `klayout_render.py`, `lyrdb_counts.py`.
 
+## 26. Process questions; assessment of a full migration requested (2026-11-29 to 2026-12-01)
+
+- Christoph asked about deep n-well, poly-poly capacitors and salicide. Answered from the installed PDK: layer
+  `DNWELL` and rule decks `dnwell.rb`, `lvpwell.rb`; capacitor models are MIM and MOS only; sheet resistances from
+  `libs.tech/ngspice/sm141064.ngspice` (`.lib res_typical`): N+ 6.3 / 60, P+ 7 / 185, poly 6.8 and 7.3 / 310 and 350
+  ohm per square, salicided / unsalicided.
+- 2026-12-01: he asked whether the IHP design (`tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`, with the slot
+  circuits in `tatzelbrumm/sg13cmos5l_cm_slot7`) can be migrated to gf180mcuD by a group of cloud agents, and
+  confirmed: assessment and plan first, the design task only after his go. He also told me to keep the journal and
+  the chat logs current.
+- Cloned `tatzelbrumm/sg13cmos5l_cm_slot7` read-only (`main` at `158afc5`); fetched all branches of the IHP project
+  clone; made read-only checkouts of `main` and `custom_pads_exploration` of this project in the scratch folder.
+- Started three read-only survey subagents (5, 6, 7): the IHP design, the slot 7 repository, and the state of the
+  GF180 port together with `tatzelbrumm/claude-cloud-config`. Their logs and reports are exported when they finish.
+
 ## Not checked (summary)
 
 No extraction or LVS of a pad cell. No ESD or clamp simulation. No layout dimensions of `comp018green_esd_cdm`, the
