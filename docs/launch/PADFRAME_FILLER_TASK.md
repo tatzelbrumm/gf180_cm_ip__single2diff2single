@@ -99,3 +99,8 @@ Tell the coordinator session when the report is pushed.
    **Ring breaks stay (owner, 22:38):** a ring break (`brk5` and the like) separates supply domains on purpose and
    cannot be replaced by fillers. Classify each cell as ring break or plain filler; leave ring breaks where they are,
    and make the script refuse any absorption that would remove or bridge one.
+8. **Two counts, no overlap (owner, 22:45):** the parameter stays two counts per pad, left and right (whole stripes);
+   slot 16 uses the symmetric 4,4. `parse_config.py` checks every filler run between neighbouring pads: the stripes
+   taken from it by both pads together must not exceed the run (no overlap between separate pads), and a run with a
+   ring break is not absorbed into at all; on violation `make config` stops with a message naming both pads and the
+   run. Shown with an overlapping test config. The asymmetric commits are kept in the delivered history.
