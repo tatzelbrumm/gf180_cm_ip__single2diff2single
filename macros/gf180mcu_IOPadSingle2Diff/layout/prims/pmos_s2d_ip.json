@@ -1,0 +1,65 @@
+{
+ "cell": "pmos_s2d_ip",
+ "kind": "switch_row",
+ "devices_spec": [
+  [
+   "IP",
+   1.0,
+   50.0,
+   "vdd",
+   "en_b",
+   "vss"
+  ]
+ ],
+ "bbox": [
+  0.0,
+  0.0,
+  55.22,
+  5.94
+ ],
+ "size": [
+  55.22,
+  5.94
+ ],
+ "pins": [
+  {
+   "name": "vss",
+   "layer": "m2",
+   "x": 27.61,
+   "y": 5.33,
+   "edge": "N"
+  },
+  {
+   "name": "en_b",
+   "layer": "m2",
+   "x": 52.87,
+   "y": 5.33,
+   "edge": "N"
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 27.61,
+   "y": 1.19
+  }
+ ],
+ "devices": [
+  [
+   "IP",
+   "en_b",
+   "vss",
+   "vdd",
+   "vdd",
+   1.0,
+   50.0,
+   1
+  ]
+ ],
+ "detail": [
+  0.35,
+  0.35,
+  54.87,
+  6.03
+ ],
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}
