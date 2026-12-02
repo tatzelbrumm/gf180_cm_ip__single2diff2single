@@ -10,7 +10,7 @@ OUT = f"{ROOT}/macros/slot_16/schematic/xschem"
 LOCAL = ["s16_mode", "s16_ls5", "s16_ctrl"]
 
 def sym_path(cell):
-    for p in (f"{OUT}/{cell}.sym", f"{ROOT}/macros/glue/{cell}/schematic/xschem/{cell}.sym", f"/var/tmp/claude-0/lsfs_sym/{cell}.sym"):
+    for p in (f"{OUT}/{cell}.sym", f"{ROOT}/macros/glue/{cell}/schematic/xschem/{cell}.sym"):
         if os.path.exists(p):
             return p
     raise SystemExit(f"no symbol for {cell}")
@@ -66,10 +66,8 @@ if __name__ == "__main__":
         write_sch(c)
     rc = open(f"{OUT}/xschemrc").read()
     if "xschemrc_glue.tcl" not in rc:
-        rc += ("# glue library symbols (and ls_up_fs while it is only on claude/l1-logic-macros: copy its symbol dir to\n"
-               "# /var/tmp/claude-0/lsfs_sym, see check_ctrl_sheets.py)\n"
+        rc += ("# glue library symbols (every macros/glue/<cell>/schematic/xschem, ls_up_fs included)\n"
                "proc append_xschem_library_path_unique {p} {global XSCHEM_LIBRARY_PATH; append XSCHEM_LIBRARY_PATH :$p}\n"
-               "source [file dirname [info script]]/../../../glue/xschemrc_glue.tcl\n"
-               "append XSCHEM_LIBRARY_PATH :/var/tmp/claude-0/lsfs_sym\n")
+               "source [file dirname [info script]]/../../../glue/xschemrc_glue.tcl\n")
         open(f"{OUT}/xschemrc", "w").write(rc)
     print("wrote", OUT)

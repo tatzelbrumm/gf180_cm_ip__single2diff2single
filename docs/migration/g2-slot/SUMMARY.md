@@ -205,3 +205,7 @@ proposed 364 nA, so the slot cannot fix it by wiring; the decision (deck limit f
 with slower disable, or fewer shifters, e.g. one shifter for the master enable and the rest gated in the 5 V domain) is
 the owner's: the coordinator put it into LIMIT_CHANGES (3 uA proposed), no circuit change. Limit not changed here. Against the slot's own enabled vdd_5v0 current (44 .. 48 uA)
 it is 3 %.
+
+`ls_up_fs` is on `migration` since the coordinator's merge (merged into this branch): the glue include now takes it from
+`macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice` (sha256 unchanged, 0cc6df19910921e1), the sheets find its symbol
+through `macros/glue/xschemrc_glue.tcl` (no `/var/tmp` path left; `check_ctrl_sheets.py`: 47 instances, MISMATCHES 0).

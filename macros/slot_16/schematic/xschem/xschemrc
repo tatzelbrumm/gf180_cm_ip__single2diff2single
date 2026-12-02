@@ -6,8 +6,6 @@ append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../bg_core_pd/sch
 append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../bias_dist_pd/schematic/xschem
 append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../pad_ref_rb/schematic/xschem
 append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../s16_ctrl/schematic/xschem
-# glue library symbols (and ls_up_fs while it is only on claude/l1-logic-macros: copy its symbol dir to
-# /var/tmp/claude-0/lsfs_sym, see check_ctrl_sheets.py)
+# glue library symbols (every macros/glue/<cell>/schematic/xschem, ls_up_fs included)
 proc append_xschem_library_path_unique {p} {global XSCHEM_LIBRARY_PATH; append XSCHEM_LIBRARY_PATH :$p}
 source [file dirname [info script]]/../../../glue/xschemrc_glue.tcl
-append XSCHEM_LIBRARY_PATH :/var/tmp/claude-0/lsfs_sym
