@@ -180,3 +180,22 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - 03:16 check-in (window reset 03:00): resumed l2-output-pad (finish routing / LVS, cell form on hold),
   l2-slot (v4, hierarchy check, s16_bg), g2-input-pad (back-annotated schematics for the owner, cap timestep).
   Still paused: l2-input-pad (stretto, after the cell-form answer), g2-output-pad, g2-slot, l1-logic-macros.
+
+## 2026-12-02 03:30–05:20 UTC (after the 03:00 quota reset)
+
+- Owner confirmed the wide 5LM_METAL_RAIL drawing; written into L2_integration_TASK.md.
+- Accepted by rerun and merged into migration: l2-input-pad finalizing round (155 um, absorb 4,4; DRC 0, LVS match,
+  contacts PASS, XOR 0), its one-top-cell and one-PR-boundary fixes; l2-slot steps 1-3 (s16_core) and 4-6 (s16_bg,
+  slot_16 with the art, s16_analog), all XOR 0 on rebuild.
+- Refused the asymmetric 145 um input pad (owner: symmetric). 3,3 (135 um) needs a sink <= 24.5 um and two-row
+  tails/cascodes: owner decision.
+- Fork wide-custom-pads-cm: parse_config.py wide-pad change had not landed (fixed), pad_edge_check.py --absorb added,
+  pad_abutment_check_custom.tcl wide support restored (all found by h-harness). h-harness: real input pad passes edge,
+  abutment, frame LVS, one net per bus.
+- g2-output-pad: enable glitch fixed (en_delay); deck parts p1, p3, p4, power-down pass; drive part running.
+- g2-input-pad: 5 V INL / window fails traced to the constant-vcm item (owner decision).
+- Control: g2-slot gate-level control with 8 fail-safe ls_up_fs + xgates (closes the vdd_3v3-off bus driving);
+  ls_up_fs power-up glitch (2.2 V at fs, 100 us ramp) found by coordinator rerun, fixed by l1-logic-macros (<= 0.29 V);
+  disable delay 1.39 us vs 410 ns being fixed (complementary input accepted as fallback).
+- LIMIT_CHANGES for the owner: replica bias 35 uA typical / 46 uA corners; control vdd_3v3 static current when
+  vdd_3v3 > vdd_5v0.
