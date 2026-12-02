@@ -241,6 +241,16 @@ power-up' below is not a guarantee for the layout.
 (1.46 .. 1.83 uA lower); power-up with vdd_3v3 off: all off, 0.01 uA; vdd_3v3 removed while enabled: held on, vdd_5v0
 36.25 uA, vcm 1.139 V / vref 0.614 V driven, in mon analog_bus0 / 1 at 1.139 V.
 
+**vdd_5v0 power-up with vdd_3v3 off, enable high, 5 corners x 3.3 / 5.5 V x 1 / 100 us ramps**
+(`G2_JOBS=4 G2_TIMEOUT=3000 python3 ramp_glitch.py results/ramp_glitch_lsv.json` -> `results/ramp_glitch_lsv.txt`): 18 of 20
+end off (vdd_5v0 1.4 .. 125 nA, all slot nets <= 1.2 mV). **Two 1 us ramps do not:** typical 3.3 V ends with vdd_5v0
+**1.08 mA**: all 8 latches have `S1_N` at 1.50 .. 1.51 V (mid-supply, `net1` 3.30 V) and the next inverter cross-conducts
+(probe deck `results/ramp_glitch_lsv_typ33_probe.spice`); **ff 5.5 V comes up on**: vcm / outp / analog_bus0 at 1.148 V,
+vdd_5v0 2.6 mA. Reason: with vdd_3v3 off the latch's low node has no pull-down at all (both inputs 0), so its level is
+whatever the ramp's capacitive coupling left. The schematic's 'off at power-up' is therefore not reliable either, in
+agreement with g2-output-pad's extracted result. A keeper on that node is what defines it (table below: off at
+power-up and after 3.3 V loss in 14/14).
+
 Single cell (`scripts/g2slot/keeper_cost.py N`, 7 corner / temperature points x vdd_5v0 3.0 / 5.5 V):
 
 | keeper on the 'off' node | static I(vdd_5v0) per **on** bit | vdd_3v3 lost while on | power-up, vdd_3v3 off | file |
