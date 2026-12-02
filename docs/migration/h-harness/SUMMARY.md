@@ -3,7 +3,21 @@
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/h-harness` (from `migration` @ `afa32f0`).
 Task `docs/launch/H_harness_TASK.md` on `migration`. Run log and the tool outputs cited here:
 `sudelbuecher/logs/migration/h-harness/` on branch `sudel_buecher` (`RUNLOG.md`, `outputs/`). Marks: [V] verified by the
-named output, [I] inferred, [U] unverified. State: 2026-12-01, about 23:00 UTC (wide pads); sections below the next one are the 18:15 state with the 75 um pads.
+named output, [I] inferred, [U] unverified. State: 2026-12-02 14:35 UTC (run 7 aborted, wide-pad flow abandoned; next section); 2026-12-01 23:00 UTC (wide pads); sections below the next one are the 18:15 state with the 75 um pads.
+
+## 2026-12-02 14:31 UTC: run 7 ABORTED, wide-pad flow abandoned
+
+The owner stopped the wide-pad flow (coordinator, 2 Dec): no more changes to the harness, the slot 16 pads go back
+to the standard 75 um geometry. Run 7 (fork `wide-custom-pads-cm` `ba94c12`, both real pads absorb=4,4, real
+`slot_16` = l2-slot `f9fb151`) is archived as it was; `drc-final` was killed after 2 h 19 min without a report.
+Results up to then [V] (`RUN7_RESULTS.md`): all steps as expected; `slot_16` and both pads XOR 0 against the package
+in the pre-fill and final chip GDS; both pads match at cell level in the pad-frame and chip LVS; chip LVS top level
+508 = 508 devices, 1730 vs 1829 nets (as run 6, not slot 16). Harness fixes found by this run, for the maintainer:
+Magic `locking disable` for `extract-top` (fork branch `magic-extract-locking`), `gzip -f` in the final-GDS script
+(`gds-final-gzip-force`). Bundles (no tag): `run7_bundles/stage1-gds-lvs/`, `run7_bundles/stage2-aborted/` on
+`sudel_buecher`. The package `handoff/gf180_cm_slot16/` (155 um pads, absorb 4) and its bundle
+`gf180_cm_slot16_bundle/` belong to the abandoned flow; the 75 um variant `handoff/variants/fallback_75um/` is the
+earlier state, not rebuilt for the current pads.
 
 ## 2026-12-02 04:30 UTC: harness views of the real input pad (coordinator's request of 04:06)
 
