@@ -95,3 +95,20 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
   off-grid stacks (heights at 30 % / 60 % of the cell); snapped to 5 nm. Then DRC 0, box PASS, slot LVS match.
 - Item 5: `s16_bg` extracted (kpex, 13 s). `tb_corners.py`: 120 joint-corner runs per netlist set in 13 s (4 threads);
   extracted = reference within 0.002 uA / 0.2 mV. Pushed `0374e3f`, `d568928`; reported to the coordinator.
+
+## 2026-12-02 04:47 to 05:00 coordinator's 04:41 fixes; control-row inputs; mismatch
+
+- `prims.py fetch` now also unpacks the L1 generator sources (`git archive` of the pinned commits into
+  `.cache/src_pmos`, `src_nmos`, `src_pass`). Fresh-clone test (local clone + fetch of the remote refs): fetch,
+  `extra_prims.py` -> 6 cells DRC 0 / LVS match, XOR 0 against the committed GDS.
+- `l2s_rbus` ring tied to `vss_5v0` in metal: Via1..Via3 stacks at slot (1210 / 1230, 206.6), Metal4 up to the
+  Metal5 strap (Via4 at y 378). slot_16 DRC 743 rules 0, box PASS, slot LVS match; `s16_analog` LVS match; full deck
+  die coverage only (DCF.1a 7 vs 1). Pushed `02a7e80`.
+- Control row: listed the cells / pins needed from l1-logic-macros f0f2940 for the coordinator (std_inv_2 6,
+  std_nand2_2 8, std_nor2_2 7, ls_up_fs 4, hv_inv_1 2, analog_switch_small 10); offered a 21-gate `s16_mode`
+  (boolean check against g2-slot's behavioural decoder: 2304 / 2304 equal). Flag: analog_switch_small's own shifter
+  latches with vdd_3v3 off. Free area east of `s16_bg` (x 700..1190, y 5..120) next to dig_in (east edge, Metal3,
+  y 158..173), vdd_3v3 (Metal5, y 73.4), vss_3v3 (y 128.4). Coordinator: g2-slot delivers the decoder; ls_up_fs ships.
+- Mismatch MC (`tb_mc.py`, 200 seeds per mode, typical, 27 C, 3.3 V; 400 runs in seconds): extracted = reference within
+  the statistics (OA iout1 sigma 9.48 / 9.51 %, bandgap 1.77 / 1.82 %, legs 0.64..0.70 %, vcm_rb 19.4 / 20.1 mV),
+  and g2-slot's schematic numbers. Pushed `0ada24c`.
