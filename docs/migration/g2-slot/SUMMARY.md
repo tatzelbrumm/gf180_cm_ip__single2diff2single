@@ -240,6 +240,9 @@ power-up' below is not a guarantee for the layout.
 5.5 V typical (`results/ctrl_compare/lsv_5.5.txt`): modes identical to the `ls_up_fs` version within 2 mV, vdd_5v0 46.04 uA
 (1.46 .. 1.83 uA lower); power-up with vdd_3v3 off: all off, 0.01 uA; vdd_3v3 removed while enabled: held on, vdd_5v0
 36.25 uA, vcm 1.139 V / vref 0.614 V driven, in mon analog_bus0 / 1 at 1.139 V.
+3.0 / 5.0 V typical (`lsv_3.0.txt`, `lsv_5.0.txt`): all 14 cases functionally within 2 mV of the `ls_up_fs` version;
+vdd_5v0 43.48 / 45.38 uA; power-up with vdd_3v3 off off; vdd_3v3 loss holds on (33.73 / 35.60 uA, buses 1.098 / 1.130 V
+in mon).
 
 **vdd_5v0 power-up with vdd_3v3 off, enable high, 5 corners x 3.3 / 5.5 V x 1 / 100 us ramps**
 (`G2_JOBS=4 G2_TIMEOUT=3000 python3 ramp_glitch.py results/ramp_glitch_lsv.json` -> `results/ramp_glitch_lsv.txt`): 18 of 20
