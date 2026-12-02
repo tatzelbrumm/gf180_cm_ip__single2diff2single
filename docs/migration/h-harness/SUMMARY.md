@@ -5,6 +5,42 @@ Task `docs/launch/H_harness_TASK.md` on `migration`. Run log and the tool output
 `sudelbuecher/logs/migration/h-harness/` on branch `sudel_buecher` (`RUNLOG.md`, `outputs/`). Marks: [V] verified by the
 named output, [I] inferred, [U] unverified. State: 2026-12-01, about 23:00 UTC (wide pads); sections below the next one are the 18:15 state with the 75 um pads.
 
+## 2026-12-02 04:30 UTC: harness views of the real input pad (coordinator's request of 04:06)
+
+Pad `gf180mcu_IOPadSingle2Diff` (`macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz`
+on `migration`, 155 x 350 um, absorb 4,4). Outputs: `outputs/real_input_pad/` on `sudel_buecher`.
+
+- **Views:** `macros/gf180mcu_IOPadSingle2Diff/harness/gf180_cm_io/` (gds, mag, lef, spice, verilog), made by
+  `python3 -I scripts/harness/make_pad_views.py <pad gds> gf180mcu_IOPadSingle2Diff <netlist/lvs/..._lvs.spice> <out> <rt>
+  gf180_cm_io__asig_in=gf180_cm_io__asig_in_wr4_4`. For the fork: copy gds/mag/lef/verilog into
+  `custom_pads/gf180_cm_io/`, and **append** the spice to `custom_pads/gf180_cm_io/spice/gf180_cm_io.spice` (the harness
+  LVS reads that one file). The inner subcircuit is renamed to its layout cell's name `gf180_cm_io__asig_in_wr4_4`
+  because the dummy's `gf180_cm_io__asig_in` (other ports) is in the same file. Shared cells
+  `gf180_cm_io__asig_in_base`, `gf180_cm_io__fill10_rails`: XOR identical to the dummies' [V].
+- **Checks [V]:** Magic round trip XOR identical; Magic/netgen LVS of the view GDS against the view spice: "Circuits
+  match uniquely" (`lvs_s2d_view.log`).
+- **Harness, fork `slot16-wide-gutted-pads` @ `7019c7a` (harness code of `c063b87`), real pad at `s16_an[0]` absorb=4,4,
+  output pad the dummy `_w4_4`:** config, padframe, wrappers, gds-slots rc 0; abutment check `WIDE ... absorbs 4 + 4
+  fill10`, `CUSTOM_OK`; pad-frame extraction (791 s) and LVS: **`gf180mcu_IOPadSingle2Diff` matches at cell level**
+  ("match with 7 symmetries", no property errors; inner `gf180_cm_io__asig_in_wr4_4` matches too); its extracted cell
+  has DVDD, DVSS, VDD, VSS once each (one net per bus); top level as runs 5 and 6 (189 = 189 devices, 264 vs 265 nets,
+  `vdd3v3` / `vss3v3`). The 39 "Moving label" lines of padframe come from the harness's generated rails-only fill10
+  (also in run 6), not from the pad.
+- **Slot pins move:** the real pad's pins sit at x -2.96 (`vref`) and 75.69-80.97 um (0.66 um pitch), so
+  `s16_an_0_*` move to y 251.4-256.7 um and `vref` to 335.3 um in `slot16_wrapper`; Metal3 pin spacing >= 0.28 um.
+  `build_handoff.py --wrapper` re-pins the slot (trial in scratch: all checks pass); not committed as the package yet.
+
+**Problems for others:**
+1. Fork branch `wide-custom-pads-cm` head `62f46b9`: its message says `parse_config.py` accepts a wide pad with its own
+   rails, but the commit changes only `CHANGED_BUILD_FILES.md`; `parse_config.py` there (from `fc7262a`) refuses every
+   pad whose box is not (0, 0, 75, 350): `make config` stops for the real pad and for the dummy `_w4_4` pads
+   (`try_62f46b9/config.log`). Hence the test on `slot16-wide-gutted-pads`.
+2. The fork's `pad_edge_check.py` (on `7019c7a`) checks the core edge only over x 0 to 75 um, so all 7 pins of the wide
+   pad (in the absorbed room) are reported missing although their Metal2 reaches y = 350 [V by KLayout].
+3. The pad's top cell carries 16 extra PR boundary shapes (0/0), boundaries of the flattened primitives
+   (`l2-input-pad`); the edge check wants exactly one, (-40, 0, 115, 350). The pad's GDS file also holds 16 unused
+   top cells (dropped in the harness view).
+
 ## 2026-12-01 23:00 UTC: wide pads (coordinator's plan of 22:32, `migration` 017469b)
 
 **Package now built with the wide pads** `gf180_cm_io__asig_in_w4_4` / `gf180_cm_io__asig_out_w4_4` (155 x 350 um,
