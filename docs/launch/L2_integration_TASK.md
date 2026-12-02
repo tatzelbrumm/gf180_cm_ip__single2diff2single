@@ -50,6 +50,12 @@ kept ESD blocks are on the same nets as in the gutted pad (the check of `scripts
   width (155 um for absorb=4,4); the rail itself stays as narrow as it is, and the height stays the same (owner,
   03:20). The pad cell is then 155 um wide. Do this when finalizing the pad layout; check DRC, the rail
   extraction (one net per supply) and the harness's edge/abutment checks afterwards.
+  Confirmed by the owner (03:35) against the drawing in the coordinator's chat: the substrate tap ring (COMP 22/0,
+  Pplus 31/0, contacts 33/0, Metal1 34/0) keeps its widths, 0.47 um on the sides and 0.95 um at top and bottom, and
+  is moved out to enclose x = -40..115 um (absorb=4,4; pad origin unchanged), y = 65.5..350 um unchanged; the 18
+  Metal3 42/0, Metal4 46/0 and Metal5 81/0 bands with their Via3/Via4 run across the full width (they then abut the
+  frame's filler stripes on both sides). Inspected cell: `5LM_METAL_RAIL`, instantiated through
+  `5LM_METAL_RAIL_PAD_60` in `macros/gf180_cm_io/layout/gf180_cm_io__asig_in.gds.gz` (branch `migration`).
 - **Stretto / compaction pass** before finalizing (task method item 2): list each merge with the area saved. Its goal
   for the pads (owner, 03:25): **narrow the wide pads back towards 75 um**, i.e. fewer absorbed filler stripes than
   4 per side; report after the pass how many stripes per side the compacted pad needs.
