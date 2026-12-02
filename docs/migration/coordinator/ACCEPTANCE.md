@@ -188,3 +188,11 @@ nfets XPDV / XPDR / XDO0..11 missing. Its LVS still said "match" because the LVS
 builder (`slot16_top.py`), not derived from g2-slot's netlist. So the 05:10 acceptance of `slot_16` / `s16_analog`
 LVS proved layout = builder reference only, not layout = design. Ordered: references generated mechanically from
 migration's netlists, script in the acceptance commands; coordinator reruns then. b6599cd not merged.
+
+## 2026-12-02 09:25 UTC: l2-input-pad LVS reference equivalence (`claude/l2-input-pad`, 2 Dec 09:11) — ACCEPTED, merged
+
+The pad's LVS reference (`write_lvs_netlist.py`) was hand-transcribed; now proven equal to the design:
+`lvs_equiv.py --rev origin/migration` flattens the LVS reference and migration's source netlist, removes the same
+dummies / series / parallel reductions on both sides (all listed), netgen: 68 = 68 devices, "Circuits match uniquely",
+EQUIV: MATCH (coordinator rerun, identical). Negative tests (x/y swap, en_3v3_b tied to en_3v3) report MISMATCH.
+With the 04:25 layout LVS this closes layout = design for the input pad.
