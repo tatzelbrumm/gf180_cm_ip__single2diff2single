@@ -297,3 +297,24 @@ IHP style (outline, pin stubs; `make_syms.py`). These are starting points for ma
 | `macros/pad_ref_rb/schematic/xschem/{pad_ref_rb,bias_tree_rb,vcm_rb,vref_s2d_rb,bypass_rb}.sch` | IHP sheets ported (bypass_rb redrawn) | vcm_rb: IHP OTA kept, RVCM serpentine in place of the IHP replica stage |
 | `macros/s16_ctrl/schematic/xschem/{s16_ls5,s16_mode,s16_ctrl}.sch` | `draw_logic.py` (columns, neighbour nets wired, long nets labelled) | keeper noted on s16_ls5 / s16_ctrl as an open owner decision |
 | `macros/slot_16/schematic/xschem/slot_16.sch` | `draw_logic.py` | block structure as IHP slot_7 |
+
+## 10. Project top sheet and testbenches (coordinator 2026-12-02 ~19:15)
+
+- **Top sheet** `schematic/xschem/gf180_cm_ip__single2diff2single.sch` / `.sym`: `slot_16`, with `gf180mcu_IOPadSingle2Diff` on
+  `s16_an[0]` and `gf180mcu_IOPadDiff2Single` on `s16_an[1]`; the slot wrapper's pins are the top-level pins. Source netlist:
+  `netlist/source/gf180_cm_ip__single2diff2single.spice`. Top-level check: 0 mismatches (`check_sheets.py`, 13 sheets). Render:
+  `schematic/xschem/render/`. The pad symbols are from `migration`; they are identical to the heads of the pad branches
+  (S2D 57651a3e, D2S d3fac75e).
+- **Testbenches** `testbenches/xschem/gf180_cm_ip__single2diff2single_tb_{tran,mode,powerup}.sch` on the top symbol. The IHP
+  repository has a single `_tb_tran`; `_mode` and `_powerup` were added. They are drawn with wires in the testbench style (`tb_sheets.py`).
+  Each is netlisted back and checked instance by instance (0 mismatches) and simulated from its xschem netlist (a few seconds
+  each). Commands and numbers: `results/testbenches.txt`. Renders: `testbenches/xschem/render/`.
+- **Blocker (pads):** two symbol name clashes mis-wire the D2S pad in the combined hierarchy.
+  - `unit_r2.sym` is in both pads, with different pins and contents.
+  - `gf180_cm_io__asig_out.sym` is in `macros/gf180_cm_io` and in the D2S pad, with different pin positions.
+
+  Each pad alone is fine. Effect: no round trip from the sheet netlist. The S2D side and the slot are correct: in mon,
+  `d2s_in` = +0.199 V, swap -0.199 V, power-up off, latches hold after a 3.3 V drop. With the D2S pad netlisted alone and
+  `unit_r2` renamed (`--padfix`, scratch only), the round trip gives gain 0.997 and offset -0.35 mV with enable on. In that
+  netlist, enable edges stop the transient inside the D2S pad cell. Fix: rename one of each pair in the pad macros; left to
+  the owners of those macros.
