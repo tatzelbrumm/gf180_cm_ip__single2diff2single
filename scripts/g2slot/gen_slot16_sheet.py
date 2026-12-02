@@ -1,4 +1,6 @@
-"""Writes the block symbols (macros/<block>/schematic/xschem/<block>.sym) and the top-level sheet
+"""SUPERSEDED (2026-12-02) for the sheets: the drawn sheets come from draw_logic.py / port_sheets.py (check_sheets.py).
+Running this overwrites them with the old label-only drafts; it is kept for its symbol / pin helpers.
+Writes the block symbols (macros/<block>/schematic/xschem/<block>.sym) and the top-level sheet
 macros/slot_16/schematic/xschem/slot_16.sch from the source netlists (g2-slot). Stub-free: every pin carries a
 net label (lab_pin) or a port (iopin) at its own coordinate. Block symbols are type=primitive with format
 '@name @pinlist @symname': the sheet's netlist instantiates the blocks, whose definitions are the source netlists

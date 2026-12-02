@@ -124,6 +124,9 @@ def _route(pinpos, drivers, labelled, ncols, x0, xpitch):
                 if all(s[0][0] > xc + 30 for s in sinks):
                     ys = [drv[0][1]] + [s[0][1] for s in sinks]
                     wires.append(dict(kind="N", x1=drv[0][0], y1=drv[0][1], x2=xc, y2=drv[0][1], props={"lab": net}))
+                    k += 1   # name the wired net on its driver segment (lab_wire: text above the wire)
+                    labs.append(dict(kind="C", sym="devices/lab_wire.sym", x=(drv[0][0] + xc) // 2, y=drv[0][1], rot=0, flip=0,
+                                     props={"name": f"lw{k}", "sig_type": "std_logic", "lab": net}))
                     if min(ys) != max(ys):
                         wires.append(dict(kind="N", x1=xc, y1=min(ys), x2=xc, y2=max(ys), props={"lab": net}))
                     for s in sinks:
@@ -179,6 +182,23 @@ LAYOUT = {
                                  "Every 3.3 V -> 5 V crossing is one s16_ls5 (level_shift_5v + hv_inv_1); en_3v3 / en_3v3_b from hv_inv_1 on vdd_3v3.",
                                  "Switches: ld (S2D -> D2S straight), lx (crossed), sb (S2D outputs -> buses), bd (buses -> D2S inputs), rc (replica -> pads).",
                                  KEEPER], y=-1160)),
+    "slot_16": dict(src=S_SLOT, out=f"{OUT}/slot_16.sch", xpitch=560, ypitch=None,
+                    cols=[["XC"], ["XOA", ("XBG", 140)], ["XD"], ["XR", ("XPDV", 80), "XPDR"],
+                          ["Vse0", "Vse1", "Vseb0", "Vseb1", "Vsv0", "Vsv1", "Vsr0", "XRB0", "XRB1", "XRB2", "XRB3"],
+                          [f"XDO{i}" for i in range(12)]],
+                    left=["vdd_3v3", "vss_3v3", "vdd_5v0", "vss_5v0", "enable"] + [f"dig_in{i}" for i in range(7)]
+                         + [f"analog_bus{i}" for i in range(4)],
+                    right=["s16_an_0_outp", "s16_an_0_outn", "s16_an_0_vcm", "s16_an_0_vref", "s16_an_0_iref", "s16_an_0_en_3v3",
+                           "s16_an_0_en_3v3_b", "s16_an_1_vinp", "s16_an_1_vinn", "s16_an_1_vref", "s16_an_1_iref",
+                           "s16_an_1_en_3v3", "s16_an_1_en_3v3_b"] + [f"dig_out{i}" for i in range(12)],
+                    io=tuple([f"analog_bus{i}" for i in range(4)] + ["s16_an_0_outp", "s16_an_0_outn", "s16_an_0_vcm", "s16_an_0_vref",
+                             "s16_an_0_iref", "s16_an_1_vinp", "s16_an_1_vinn", "s16_an_1_vref", "s16_an_1_iref"]),
+                    texts=note(["slot_16 (gf180mcuD): slot 16 of the Chipalooza harness (wrapper pins as in macros/slot_16/netlist/source/slot_16.spice).",
+                                "s16_ctrl decodes enable / dig_in and drives the 5 V enables; oa_core_pd and bg_core_pd are the two references,",
+                                "bias_dist_pd copies the selected one into the pads' iref legs and the replica legs; pad_ref_rb makes vcm / vref for both pads.",
+                                "Pads (s16_an_0: S2D, s16_an_1: D2S) sit outside the slot; the 0 V sources join slot nets to the pad pin names.",
+                                "RB0..3: 50 kOhm (ppolyf_u_1k_6p0 1 / 50 um) between the shared analog buses and the slot. dig_out0..11 held low (XDO).",
+                                "Same block structure as the IHP slot_7 sheet (s7_ctrl, cores, bias_dist_pd, pad_ref_rb, dig_out hold-low)."], y=-1160)),
 }
 
 if __name__ == "__main__":

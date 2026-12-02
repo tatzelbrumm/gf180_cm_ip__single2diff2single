@@ -45,15 +45,21 @@ lab=in}
 C {devices/lab_pin.sym} 610 -910 0 0 {name=l2
 sig_type=std_logic
 lab=in}
-C {devices/lab_pin.sym} 800 -910 0 1 {name=l3
+C {devices/lab_wire.sym} 440 -910 0 0 {name=lw3
+sig_type=std_logic
+lab=in_b}
+C {devices/lab_pin.sym} 800 -910 0 1 {name=l4
 sig_type=std_logic
 lab=out_b}
-C {devices/lab_pin.sym} 1120 -840 0 0 {name=l4
+C {devices/lab_pin.sym} 1120 -840 0 0 {name=l5
 sig_type=std_logic
 lab=out_b}
-C {devices/lab_pin.sym} 1190 -900 0 1 {name=ls8
+C {devices/lab_pin.sym} 1190 -900 0 1 {name=ls9
 sig_type=std_logic
 lab=vdd5}
+C {devices/lab_wire.sym} 1280 -840 0 0 {name=lw6
+sig_type=std_logic
+lab=out}
 T {s16_ls5 (gf180mcuD): one 3.3 V -> vdd_5v0 enable bit with true and complementary outputs.} 60 -1210 0 0 0.3 0.3 {}
 T {level_shift_5v (harness cell, R. T. Edwards) wired inverted: in_p = NOT bit, in_n = bit, so the latch's power-up state means 'bit off'.} 60 -1184 0 0 0.3 0.3 {}
 T {OPEN OWNER DECISION: with vdd_3v3 off the latch node floats (held 'on' after 3.3 V loss; mid-supply or 'on' after some power-ups;} 60 -1158 0 0 0.3 0.3 {}

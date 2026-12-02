@@ -280,3 +280,20 @@ rises; switch off: enable = 0 first, then vdd_5v0 before vdd_3v3**. With enable 
 does not cover the bits' order at chip reset (harness document) or a software fault; the keeper does.
 Simulation note: inside the slot each deck now needs about 37 Newton iterations per time point (chatter on the latch's
 internal node), 9 min per case instead of seconds; the cell alone converges normally.
+
+## 9. Drawn xschem sheets (owner's request 2026-12-02 18:45)
+
+Hierarchy and layout follow the IHP sheets (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, claude/c4-replica-bias); devices,
+sizes and connections come from the gf180 netlists. Every sheet is netlisted back with xschem and compared device by device
+(`python3 scripts/g2slot/check_sheets.py` -> `results/sheet_check_drawn.txt`: 12 sheets, TOTAL MISMATCHES 0; the compare
+was mutation-tested). Renders: `render/<cell>.png` next to each sheet (`scripts/g2slot/render_sheet.sh`). Block symbols in the
+IHP style (outline, pin stubs; `make_syms.py`). These are starting points for manual edits.
+
+| sheet | how | notes |
+| --- | --- | --- |
+| `macros/oa_core_pd/schematic/xschem/oa_core_pd.sch` | IHP sheet ported (`port_sheets.py`) | no output leg, start-up 2 x 0.5/50, no dummies |
+| `macros/bg_core_pd/schematic/xschem/bg_core_pd.sch` | IHP sheet ported | resistor strings as vector instances with bus labels (as IHP); PB / PBC rewired as self-biased cascode with RC[0:8] |
+| `macros/bias_dist_pd/schematic/xschem/bias_dist_pd.sch` | new, IHP style | IHP's bias_dist_pd is another circuit |
+| `macros/pad_ref_rb/schematic/xschem/{pad_ref_rb,bias_tree_rb,vcm_rb,vref_s2d_rb,bypass_rb}.sch` | IHP sheets ported (bypass_rb redrawn) | vcm_rb: IHP OTA kept, RVCM serpentine in place of the IHP replica stage |
+| `macros/slot_16/schematic/xschem/{s16_ls5,s16_mode,s16_ctrl}.sch` | `draw_logic.py` (columns, neighbour nets wired, long nets labelled) | keeper noted on s16_ls5 / s16_ctrl as an open owner decision |
+| `macros/slot_16/schematic/xschem/slot_16.sch` | `draw_logic.py` | block structure as IHP slot_7 |

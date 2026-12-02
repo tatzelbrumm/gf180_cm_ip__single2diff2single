@@ -1,4 +1,6 @@
-"""Writes the xschem sheets of the control block, macros/slot_16/schematic/xschem/{s16_ctrl,s16_mode,s16_ls5}.sch, and
+"""SUPERSEDED (2026-12-02) for the sheets: the drawn sheets come from draw_logic.py / port_sheets.py (check_sheets.py).
+Running this overwrites them with the old label-only drafts; it is kept for its symbol / pin helpers.
+Writes the xschem sheets of the control block, macros/slot_16/schematic/xschem/{s16_ctrl,s16_mode,s16_ls5}.sch, and
 symbols for s16_mode / s16_ls5, from macros/s16_ctrl/netlist/source/s16_ctrl.spice. Glue cells are placed with their
 own symbols (macros/glue/<cell>/schematic/xschem/<cell>.sym); every pin carries a net label at its coordinate (read
 from the symbol), ports are iopins, 0 V joins are vsources. Check: scripts/g2slot/check_ctrl_sheets.py."""
