@@ -116,3 +116,12 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   reference is removed; Magic LVS against the plain structural reference: match, extracted pins DVDD DVSS PAD VDD VSS
   once each. XOR vs the previous GDS: only 23/5. DRC coverage only, connectivity clean, lvs_equiv match, ESD contacts
   pass, edge check ok, PDK cells SAME. Design branch 8609e34.
+
+## 2026-12-02 11:16-11:35: ISOSUB in a sub-cell
+
+- h-harness: the harness's gds-final rewrites a custom pad's top cell from Magic's geometry and drops 23/5 drawn directly
+  in it (10188 um2 here); ISOSUB in sub-cells survives (the input pad keeps all of it in sub-cells). finalize_hierarchy
+  now moves the 17 regions into `gf180mcu_IOPadDiff2Single_isosub` at the origin. Rebuilt: flattened XOR against
+  `migration` (8609e34) empty on all 35 layers, texts identical, no 23/5 in the top cell; DRC coverage only,
+  connectivity clean, Magic/netgen LVS (DVSS separate) match, lvs_equiv match, ESD contacts pass, PDK cells SAME, edge
+  check ok. Design branch 365d0c4.

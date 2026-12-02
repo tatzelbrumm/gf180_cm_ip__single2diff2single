@@ -8,7 +8,7 @@ Session `session_01XU3KH8goWzmPrLvQxZr794`, Claude (configured model `not stated
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 12:00; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 12:20; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -9553,7 +9553,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; git pu
 
 </details>
 
-*[Push notes, outputs and chat log (in the cloud container).]*
+*[Push notes, outputs and chat log (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -9572,6 +9572,207 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
   pass, edge check ok, PDK cells SAME. Design branch 8609e34.
 EOF
 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: DVSS / VSS separate (RUNLOG, outputs), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher 2>/dev/null && break; sleep $((i*3)); done; git ls-remote origin sudel_buecher | cut -c1-8; git rev-parse --short=8 HEAD
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+DVSS and VSS are now separate nodes in the output pad's extraction, so the pad has its own DVSS pin and the harness's pad-frame LVS should no longer fail on it. Pushed to `claude/l2-output-pad` at `8609e34`.
+
+**How:** the same way the input pad does it. Every placed cell whose substrate taps sit on DVSS now stands in an ISOSUB (23/5) region drawn over its outline. That covers all NMOS cells, the resistor, capacitor and diode cells, and the two standard-cell inverters, 17 regions in all. Outside those regions the substrate belongs to the pad's VSS tap ring. None of the new regions overlaps the pad's own three, and no pad substrate tap falls inside one. I removed the LVS reference that renamed DVSS to VSS.
+
+**Rechecked:**
+
+| Check | Result |
+|---|---|
+| Magic extraction pins | DVDD, DVSS, VDD, VSS each once |
+| Magic/netgen LVS (DVSS, VSS as separate pins) | "Circuits match uniquely" |
+| Geometry vs previous GDS | only the new ISOSUB layer differs |
+| DRC | only the die coverage/fill rules |
+| Connectivity | no opens, no shorts |
+| Layout reference vs schematic | match |
+| ESD contacts | pass |
+| Fork edge check | ok |
+| PDK cells | identical to the PDK |
+
+I did not rerun the extraction and simulations. The geometry is unchanged, and the DVSS devices' bulk terminals move from VSS to DVSS, both of which are 0 V in every deck.
+
+SUMMARY.md now describes the separation (assumption 5), and BACKANNOTATION.md has a new item 14 matching the input pad's item 9. The run log and a fresh chat-log export are on `sudel_buecher` at `d26fbaa`. I've told the coordinator and h-harness, and I'm standing by.
+
+## Turn 14 — 2026-12-02 12:16
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Move ISOSUB shapes into a subcell in finalize (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p="scripts/l2_output_pad/build_pad.py"; t=open(p).read()
+old='''    l0 = ly.layer(0, 0)
+    box = db.Region(pad.shapes(l0)).bbox()'''
+new='''    # ISOSUB (23/5) of the placed cells: in a sub-cell at the origin, not in the top cell (the harness's gds-final
+    # rewrites a custom pad's top cell from Magic's geometry and drops 23/5 shapes drawn directly in it; h-harness)
+    li_iso = ly.layer(23, 5)
+    if not top.shapes(li_iso).is_empty():
+        iso = ly.cell(top.name + "_isosub") or ly.create_cell(top.name + "_isosub")
+        iso.shapes(li_iso).insert(top.shapes(li_iso))
+        top.shapes(li_iso).clear()
+        top.insert(db.CellInstArray(iso.cell_index(), db.Trans()))
+    l0 = ly.layer(0, 0)
+    box = db.Region(pad.shapes(l0)).bbox()'''
+assert old in t; t=t.replace(old,new)
+t=t.replace('''    """One top cell whose only child is the pad cell, and one PR boundary''','''    """One top cell whose children are the pad cell and the ISOSUB cell, and one PR boundary''')
+open(p,"w").write(t)
+EOF
+grep -n "_isosub" scripts/l2_output_pad/build_pad.py | head -3
+```
+
+</details>
+
+*[Rebuild with ISOSUB subcell and run checks (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; bash scripts/l2_output_pad/check_all.sh > /var/tmp/check22.log 2>&1; grep "^pass\|wrote\|^DRC\|^CONN\|^LVS" /var/tmp/check22.log
+```
+
+</details>
+
+*[Fetch migration's output pad GDS for XOR (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git fetch -q origin migration; git log --oneline -1 FETCH_HEAD; git show FETCH_HEAD:macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/migration_out.gds.gz && ls -la /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/migration_out.gds.gz; git log --oneline -3 FETCH_HEAD -- macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz
+```
+
+</details>
+
+`migration` carries my previous GDS (`8609e34`), which is the XOR reference. Waiting for the rebuild:
+
+*[Wait for rebuild and checks (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; sleep 60; timeout 1500 bash -c 'until grep -q "^LVS\|build failed" /var/tmp/check22.log; do sleep 20; done'; grep "^pass\|^DRC\|^CONN\|^LVS" /var/tmp/check22.log; grep "^pass" macros/gf180mcu_IOPadDiff2Single/verification/build.log
+```
+
+</details>
+
+DRC coverage only, connectivity clean, LVS match (DVSS separate). Now the flattened XOR against `migration` on every layer, the top cell's 23/5 content, and the remaining checks:
+
+*[XOR vs migration, 23/5 placement and other checks (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD PDK_ROOT=/foss/pdks; M=macros/gf180mcu_IOPadDiff2Single; G=$M/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz; R=$(pwd); S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad
+python3 - <<EOF
+import klayout.db as db
+def load(p):
+    ly=db.Layout(); ly.read(p); return ly, ly.cell("gf180mcu_IOPadDiff2Single")
+la,ta=load("$S/migration_out.gds.gz"); lb,tb=load("$G")
+keys={(la.get_info(i).layer,la.get_info(i).datatype) for i in la.layer_indexes()}|{(lb.get_info(i).layer,lb.get_info(i).datatype) for i in lb.layer_indexes()}
+d=[]
+for k in sorted(keys):
+    i=la.find_layer(*k); j=lb.find_layer(*k)
+    ra=db.Region(ta.begin_shapes_rec(i)) if i is not None else db.Region()
+    rb=db.Region(tb.begin_shapes_rec(j)) if j is not None else db.Region()
+    if not (ra^rb).is_empty(): d.append(k)
+    # texts too
+    tx=lambda ly,c,li: sorted((it.shape().text.string, str((it.trans()*it.shape().text.trans).disp)) for it in [c.begin_shapes_rec(li)] for _ in [0]) if False else None
+print("flattened XOR vs migration (8609e34), layers that differ:", d if d else "none", f"({len(keys)} layers)")
+li=lb.find_layer(23,5)
+print("23/5 shapes directly in the top cell:", tb.shapes(li).size() if li is not None else 0)
+print("top's children:", sorted({i.cell.name for i in tb.each_inst()}))
+iso=lb.cell("gf180mcu_IOPadDiff2Single_isosub"); print("isosub cell 23/5 area um2:", round(db.Region(iso.shapes(li)).merged().area()/1e6,1))
+# texts flattened compare
+def texts(ly,c):
+    out=[]
+    for li in ly.layer_indexes():
+        it=c.begin_shapes_rec(li)
+        while not it.at_end():
+            s=it.shape()
+            if s.is_text():
+                p=it.trans()*s.text.trans.disp
+                out.append((ly.get_info(li).layer, ly.get_info(li).datatype, s.text.string, p.x, p.y))
+            it.next()
+    return sorted(out)
+print("texts identical (flattened):", texts(la,ta)==texts(lb,tb))
+EOF
+python3 scripts/l2_output_pad/pdk_cells_check.py $G > $M/verification/pdk_cells_check.txt; tail -1 $M/verification/pdk_cells_check.txt
+python3 scripts/l2_output_pad/lvs_equiv.py 2>&1 | tail -1
+python3 scripts/l2_output_pad/esd_contacts.py > docs/migration/l2-output-pad/results/esd_contacts.txt 2>&1; tail -1 docs/migration/l2-output-pad/results/esd_contacts.txt
+(cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && git log --oneline -1 && python3 -I custom_pads/tools/pad_edge_check.py --pins --absorb 4,4 $R/$G gf180mcu_IOPadDiff2Single) > $M/verification/pad_edge_check.txt 2>&1; tail -1 $M/verification/pad_edge_check.txt; cp /var/tmp/check22.log $M/verification/check_all.log
+head -3 $M/verification/lvs/gf180mcu_IOPadDiff2Single.magic.lvs/gf180mcu_IOPadDiff2Single.ext.spc | grep subckt
+```
+
+</details>
+
+*[Commit ISOSUB subcell change and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p="docs/migration/l2-output-pad/SUMMARY.md"; t=open(p).read()
+old="top cell `gf180mcu_IOPadDiff2Single` only; its only child is the pad cell (the primitives are flattened into the top, as in the input pad; XOR against the hierarchical form empty on every layer);"
+new="top cell `gf180mcu_IOPadDiff2Single` only; its children are the pad cell and `gf180mcu_IOPadDiff2Single_isosub` (the 17 ISOSUB regions, at the origin: the harness's gds-final rewrites a custom pad's top cell from Magic's geometry and would drop 23/5 drawn in it; flattened XOR against `migration` 8609e34 empty on all 35 layers); the primitives are flattened into the top, as in the input pad;"
+assert old in t; t=t.replace(old,new)
+t=t.replace("stands in an ISOSUB (23/5) region over its outline, as the pad's own DVSS\n   devices and l2-input-pad's cells do","stands in an ISOSUB (23/5) region over its outline (all of them in the sub-cell\n   `gf180mcu_IOPadDiff2Single_isosub`), as the pad's own DVSS devices and l2-input-pad's cells do")
+open(p,"w").write(t)
+EOF
+rm -rf scripts/l2_output_pad/__pycache__; git add -A scripts/l2_output_pad docs/migration/l2-output-pad macros/gf180mcu_IOPadDiff2Single/layout/klayout macros/gf180mcu_IOPadDiff2Single/verification; git commit -q -m "l2-output-pad: ISOSUB regions in a sub-cell (gf180mcu_IOPadDiff2Single_isosub), none in the top cell
+
+The harness's gds-final rewrites a custom pad's top cell from Magic's geometry and drops 23/5 drawn in it
+(h-harness). finalize_hierarchy moves the 17 ISOSUB regions (10188 um2) into a sub-cell at the origin.
+Flattened XOR against migration (8609e34) empty on all 35 layers, texts identical; DRC coverage only,
+connectivity clean, Magic/netgen LVS (DVSS separate) match, lvs_equiv match, ESD contacts pass, PDK cells
+SAME, edge check ok.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; git push -q origin claude/l2-output-pad 2>&1 | tail -1; git ls-remote origin claude/l2-output-pad | cut -c1-8; git rev-parse --short=8 HEAD
+```
+
+</details>
+
+*[Push notes, outputs and chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; L=sudelbuecher/logs/migration/l2-output-pad; R=/home/user/gf180_cm_ip__single2diff2single; M=$R/macros/gf180mcu_IOPadDiff2Single/verification; cp /var/tmp/check22.log $L/check_all.log; cp $M/pdk_cells_check.txt $M/pad_edge_check.txt $L/; cat >> $L/RUNLOG.md <<'EOF'
+
+## 2026-12-02 11:16-11:35: ISOSUB in a sub-cell
+
+- h-harness: the harness's gds-final rewrites a custom pad's top cell from Magic's geometry and drops 23/5 drawn directly
+  in it (10188 um2 here); ISOSUB in sub-cells survives (the input pad keeps all of it in sub-cells). finalize_hierarchy
+  now moves the 17 regions into `gf180mcu_IOPadDiff2Single_isosub` at the origin. Rebuilt: flattened XOR against
+  `migration` (8609e34) empty on all 35 layers, texts identical, no 23/5 in the top cell; DRC coverage only,
+  connectivity clean, Magic/netgen LVS (DVSS separate) match, lvs_equiv match, ESD contacts pass, PDK cells SAME, edge
+  check ok. Design branch 365d0c4.
+EOF
+python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: ISOSUB in a sub-cell (RUNLOG, outputs), chat log export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher 2>/dev/null && break; sleep $((i*3)); done; git ls-remote origin sudel_buecher | cut -c1-8; git rev-parse --short=8 HEAD
