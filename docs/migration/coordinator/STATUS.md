@@ -165,3 +165,10 @@ cannot go below 4 stripes per side: 3,3 needs a sink <= 25 um wide (l1-nmos-arra
 (owner decision, not started). The asymmetric 145 um attempt is kept, unfinished. Typical deck rerunning with the
 fixed 0.5 pF load (g1 template fix). g2-input-pad asked to recheck its typical numbers against that fix.
 l2-slot resumed (was paused for the quota): layout move, BACKANNOTATION.md, extraction, bandgap, art merge.
+
+**2026-12-02 05:00 UTC.** h-harness (`claude/h-harness`): harness views of the real input pad in
+`macros/gf180mcu_IOPadSingle2Diff/harness/gf180_cm_io/`; frame LVS matches, one net per bus (tested on fork branch
+`slot16-wide-gutted-pads`). Found on fork branch `wide-custom-pads-cm`: the `parse_config.py` wide-pad change was
+missing (only its doc line had landed) and `custom_pads/tools/pad_edge_check.py` checked only x 0..75. Coordinator
+fixed both on `wide-custom-pads-cm` (new commits, ~04:50 UTC; `CHANGED_BUILD_FILES.md` row added). l2-input-pad
+removes 16 stray PR boundary shapes from the pad top cell. h-harness reruns on `wide-custom-pads-cm`.
