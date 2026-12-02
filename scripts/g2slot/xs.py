@@ -20,6 +20,7 @@ def sym_dirs():
     rc = open(RC).read()
     d += [f"{ROOT}/macros/{m}/schematic/xschem" for m in re.findall(r"\.\./\.\./\.\./(\w+)/schematic/xschem", rc)]
     d += [f"{ROOT}/macros/glue/{c}/schematic/xschem" for c in sorted(os.listdir(f"{ROOT}/macros/glue"))]
+    d += [f"{ROOT}/macros"]   # for full-path symbol references such as glue/std_inv_2/schematic/xschem/std_inv_2.sym
     return [x for x in d if os.path.isdir(x)]
 
 def find_sym(ref):
@@ -217,6 +218,9 @@ def _norm_params(p):
 def compare(sch, src_path, cell):
     """Netlist sch, compare the subckt `cell` with the source subckt of the same name. -> list of mismatch strings."""
     net = xschem_netlist(sch)
+    bad0 = [f"malformed parameter text: {l.strip()[:90]}" for l in open(net) if re.search(r"\s\w+=\w+=|=\\\s*$|=\\ ", l)]
+    if bad0:
+        return bad0[:5]
     got = read_spice(net)
     src = read_spice(src_path)[cell]
     g = got.get(cell) or got.get(os.path.basename(sch)[:-4])

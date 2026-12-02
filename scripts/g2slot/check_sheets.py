@@ -11,7 +11,7 @@ SHEETS = [  # (sheet, source netlist, subckt)
     ("macros/bias_dist_pd/schematic/xschem/bias_dist_pd.sch", "macros/bias_dist_pd/netlist/source/bias_dist_pd.spice", "bias_dist_pd"),
 ] + [(f"macros/pad_ref_rb/schematic/xschem/{c}.sch", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", c)
      for c in ("bias_tree_rb", "vcm_rb", "vref_s2d_rb", "bypass_rb", "pad_ref_rb")] + [
-    (f"macros/slot_16/schematic/xschem/{c}.sch", "macros/s16_ctrl/netlist/source/s16_ctrl.spice", c) for c in ("s16_ls5", "s16_mode", "s16_ctrl")] + [
+    (f"macros/s16_ctrl/schematic/xschem/{c}.sch", "macros/s16_ctrl/netlist/source/s16_ctrl.spice", c) for c in ("s16_ls5", "s16_mode", "s16_ctrl")] + [
     ("macros/slot_16/schematic/xschem/slot_16.sch", "macros/slot_16/netlist/source/slot_16.spice", "slot_16")]
 tot = 0
 for sch, src, cell in SHEETS:

@@ -6,8 +6,8 @@ vcm_rb          37 devices  MISMATCHES 0  macros/pad_ref_rb/schematic/xschem/vcm
 vref_s2d_rb      3 devices  MISMATCHES 0  macros/pad_ref_rb/schematic/xschem/vref_s2d_rb.sch
 bypass_rb        2 devices  MISMATCHES 0  macros/pad_ref_rb/schematic/xschem/bypass_rb.sch
 pad_ref_rb       4 devices  MISMATCHES 0  macros/pad_ref_rb/schematic/xschem/pad_ref_rb.sch
-s16_ls5          3 devices  MISMATCHES 0  macros/slot_16/schematic/xschem/s16_ls5.sch
-s16_mode        22 devices  MISMATCHES 0  macros/slot_16/schematic/xschem/s16_mode.sch
-s16_ctrl        23 devices  MISMATCHES 0  macros/slot_16/schematic/xschem/s16_ctrl.sch
+s16_ls5          3 devices  MISMATCHES 0  macros/s16_ctrl/schematic/xschem/s16_ls5.sch
+s16_mode        22 devices  MISMATCHES 0  macros/s16_ctrl/schematic/xschem/s16_mode.sch
+s16_ctrl        23 devices  MISMATCHES 0  macros/s16_ctrl/schematic/xschem/s16_ctrl.sch
 slot_16         30 devices  MISMATCHES 0  macros/slot_16/schematic/xschem/slot_16.sch
 TOTAL MISMATCHES 0

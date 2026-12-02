@@ -152,15 +152,16 @@ def _route(pinpos, drivers, labelled, ncols, x0, xpitch):
 S_CTRL = f"{xs.ROOT}/macros/s16_ctrl/netlist/source/s16_ctrl.spice"
 S_SLOT = f"{xs.ROOT}/macros/slot_16/netlist/source/slot_16.spice"
 OUT = f"{xs.ROOT}/macros/slot_16/schematic/xschem"
+OUTC = f"{xs.ROOT}/macros/s16_ctrl/schematic/xschem"   # the control sheets live with their netlist and symbol
 KEEPER = ("level_shift_5v (harness cell, R. T. Edwards) wired inverted: in_p = NOT bit, in_n = bit, so the latch's power-up state means 'bit off'.\n"
           "OPEN OWNER DECISION: with vdd_3v3 off the latch node floats (held 'on' after 3.3 V loss; mid-supply or 'on' after some power-ups;\n"
           "up to 4 mA at -40 C; SUMMARY section 8). Proposed: a weak keeper (4 x pfet_06v0 0.5/50 um in series from vdd5 to the latch's\n"
           "S1_N node, 50 .. 578 nA per on-bit; not drawn) or ls_up_fs. Decision pending.")
 LAYOUT = {
-    "s16_ls5": dict(src=S_CTRL, out=f"{OUT}/s16_ls5.sch", cols=[["XI"], ["XL"], ["XO"]],
+    "s16_ls5": dict(src=S_CTRL, out=f"{OUTC}/s16_ls5.sch", cols=[["XI"], ["XL"], ["XO"]],
                     left=["vdd3", "vdd5", "vss", "in"], right=["out", "out_b"],
                     texts=note(["s16_ls5 (gf180mcuD): one 3.3 V -> vdd_5v0 enable bit with true and complementary outputs.", KEEPER], y=-1160)),
-    "s16_mode": dict(src=S_CTRL, out=f"{OUT}/s16_mode.sch",
+    "s16_mode": dict(src=S_CTRL, out=f"{OUTC}/s16_mode.sch",
                      cols=[["XI3", "XIE"], ["XNV", "XIE2"], ["XAS", "XAM", "XAF", "XAX", "XAB"], ["XIS", "XIM", "XIX", "XIB"],
                            ["XT1", "XT2", "XT3"], ["XOLD", "XOLX", "XOSB", "XOBD", "XORC", "XOOA"]],
                      left=["vdd3", "vss", "enable", "d0", "d1", "d2", "d3", "d4", "d5", "d6"],
@@ -170,7 +171,7 @@ LAYOUT = {
                                  "ld = en AND NOT f AND NOT s; lx = en AND NOT f AND s; sb = en AND m AND NOT f; bd = en AND f; "
                                  "rc = en AND NOT x; oa = en AND NOT b; bs = b.",
                                  "en = enable through two inverters (0 whenever vdd_3v3 is off)."], y=-1040)),
-    "s16_ctrl": dict(src=S_CTRL, out=f"{OUT}/s16_ctrl.sch", xpitch=520, ypitch=220,
+    "s16_ctrl": dict(src=S_CTRL, out=f"{OUTC}/s16_ctrl.sch", xpitch=520, ypitch=220,
                      cols=[["XM"], ["XLE", "XLO", "XLS", "XLLD", "XLLX", "XLSB", "XLBD", "XLRC"],
                            ["Vbg5", "Vbg5b", "XH1", "XT1", "XT2", "XT3", "XT4", "XT5"], ["XH2", "XT6", "XT7", "XT8", "XT9", "XT10"]],
                      left=["vdd3", "vdd5", "vss", "enable", "d0", "d1", "d2", "d3", "d4", "d5", "d6"],

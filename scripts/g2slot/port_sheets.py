@@ -24,9 +24,11 @@ def dev_props(name, inst, sym):
     out = {"name": name}
     if cell.startswith(("nfet", "pfet")):
         out.update(L=f"{p['l']*1e6:g}u", W=f"{p['w']*1e6:g}u", nf=f"{p.get('nf', 1):g}", m=f"{p.get('m', 1):g}")
-        for k in ("ad", "pd", "as", "ps", "nrd", "nrs", "sa", "sb", "sd"):
-            if k in t:
-                out[k] = t[k]
+        # area / perimeter expressions as in the hand-made gf180 sheets of this repository (the PDK template's escaped
+        # quotes do not survive a copy)
+        out.update({"ad": '"\'int((nf+1)/2) * W/nf * 0.18u\'"', "pd": '"\'2*int((nf+1)/2) * (W/nf + 0.18u)\'"',
+                    "as": '"\'int((nf+2)/2) * W/nf * 0.18u\'"', "ps": '"\'2*int((nf+2)/2) * (W/nf + 0.18u)\'"',
+                    "nrd": '"\'0.18u / W\'"', "nrs": '"\'0.18u / W\'"', "sa": "0", "sb": "0", "sd": "0"})
         out["model"] = cell; out["spiceprefix"] = "X"
     elif cell.startswith("ppolyf"):
         out.update(W=f"{p['r_width']*1e6:g}e-6", L=f"{p['r_length']*1e6:g}e-6", model=cell, spiceprefix="X", m=f"{p.get('m', 1):g}")
@@ -65,6 +67,10 @@ def _vec_inst(src, v, x, y):
 def sym_for(cell):
     if cell in PRIM:
         return f"symbols/{cell}.sym"
+    if os.path.isdir(f"{xs.ROOT}/macros/glue/{cell}"):
+        # glue cells by their full path below macros/: other macros carry symbols of the same name (std_inv_2.sym of the
+        # output pad has other pin positions), which xschem would otherwise pick by library-path order
+        return f"glue/{cell}/schematic/xschem/{cell}.sym"
     return f"{cell}.sym"
 
 def _on_seg(p, w):
