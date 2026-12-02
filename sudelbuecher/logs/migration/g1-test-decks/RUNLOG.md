@@ -68,3 +68,17 @@ Session `g1-test-decks` of the gf180mcuD migration; design files on branch `clau
   wrong 108/6. Output pad design fault group (results/design_g1check): pad current -138 ... +120 mA in faults 0 / 1
   (pad forced beyond the rails with the output stage enabled), DVDD back-powering as reported. The design drive
   group did not finish here (run interrupted by a worker restart). Pushed a535e18.
+- 08:35-10:00 (coordinator): fallback fix (4e2bdc1: a failed measure never reads as the best case; models unchanged,
+  a40da65); edge in the first / last sweep interval interpolated (59dc855). pad_ref_rb vcm window = coordinator
+  interface value 1.03-1.15 V (3.0 V) / 1.03-1.25 V (3.3-5.5 V, incl. mismatch); ideal model vcm 1.12 V; ideal 45/0,
+  wrong 43/2, g2slot 39/6 (Ib 31.8-32.0 uA > 25; vref 27 C 0.562-0.655, 125 C 0.688-0.803, -40 C 0.470-0.548,
+  mismatch 0.584-0.607 V against the IHP bands). Round trip on the designs (models designsrc / designlinc: pads'
+  netlists + s16_analog, slot_bias = 1): ac 3/3 pass (gain -0.108..-0.012 dB, f3dB 1.38-2.53 MHz, peaking 0),
+  tran (linear caps) 2/2 pass (settling 0.34-0.44 us, overshoot <= 0.04 %), tracking 10/10 (gain 0.985-0.999,
+  swing 0.82-1.27 V at 3.0/3.3 V, ring 333-521 uA). tb_track of the round trip now centres on the actual vref
+  (the first design run gave swing -1.368 V: the edge search was not anchored). Commits 4f39862 ... latest.
+- 10:00-11:10: designsrc ac + tracking rerun (the committed summary still had the first run's swing -1.368 V; a first attempt at the rerun never started: wrong working directory). Now 23/0, swing 0.822-1.269 V (3.0/3.3 V), 0.868-1.272 V (5.0/5.5 V).
+- CORRECTION to the line above: that rerun did not run. The migration merge had moved s16_analog.spice from
+  macros/slot_16/netlist/source/ to netlist/lvs/ (l2-slot), so run_deck.py failed in the model expansion before
+  CACE started, and the committed designsrc summary is still the 08:59 one. Both round-trip design models now
+  include netlist/lvs/s16_analog.spice; the rerun follows.

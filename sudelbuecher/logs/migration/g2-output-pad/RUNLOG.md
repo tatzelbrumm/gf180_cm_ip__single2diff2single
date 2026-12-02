@@ -136,3 +136,4 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   Tracking swing maxima were artefacts before: without the iref clamp the op failed, `meas dlo` failed and the
   template's fallback dlo = -vdbig gave the largest swing (track_ideal_5v0 run_00: 2.596 -> 2.202 V; old abstol / gmin
   also give 2.202). drive_3v3 low end 0.65 .. 0.78 V at 1.65 V (input pairs, inferred). Reported to the coordinator.
+- Coordinator: fallback fix on migration (a failed measure never reads as the best case). Merged (460b72b), reran track / ac / tran+thd / enable (12 min): 114 rows, 0 Fail, 0 Error, no row changed vs 345b772 (da22b59). Reported.
