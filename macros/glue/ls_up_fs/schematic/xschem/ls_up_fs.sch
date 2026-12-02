@@ -12,52 +12,52 @@ C {lab_pin.sym} 20 30 0 1 {name=lMN1S sig_type=std_logic lab=vss}
 C {lab_pin.sym} 20 0 0 1 {name=lMN1B sig_type=std_logic lab=vss}
 C {symbols/pfet_06v0.sym} 240 0 0 0 {name=MPL1 L=20u W=0.5u nf=1 m=1 model=pfet_06v0 spiceprefix=X}
 C {lab_pin.sym} 260 30 0 1 {name=lMPL1D sig_type=std_logic lab=x}
-C {lab_pin.sym} 220 0 0 0 {name=lMPL1G sig_type=std_logic lab=in}
+C {lab_pin.sym} 220 0 0 0 {name=lMPL1G sig_type=std_logic lab=vss}
 C {lab_pin.sym} 260 -30 0 1 {name=lMPL1S sig_type=std_logic lab=l1}
 C {lab_pin.sym} 260 0 0 1 {name=lMPL1B sig_type=std_logic lab=vddh}
 C {symbols/pfet_06v0.sym} 480 0 0 0 {name=MPL2 L=20u W=0.5u nf=1 m=1 model=pfet_06v0 spiceprefix=X}
 C {lab_pin.sym} 500 30 0 1 {name=lMPL2D sig_type=std_logic lab=l1}
-C {lab_pin.sym} 460 0 0 0 {name=lMPL2G sig_type=std_logic lab=in}
+C {lab_pin.sym} 460 0 0 0 {name=lMPL2G sig_type=std_logic lab=vss}
 C {lab_pin.sym} 500 -30 0 1 {name=lMPL2S sig_type=std_logic lab=l2}
 C {lab_pin.sym} 500 0 0 1 {name=lMPL2B sig_type=std_logic lab=vddh}
 C {symbols/pfet_06v0.sym} 720 0 0 0 {name=MPL3 L=20u W=0.5u nf=1 m=1 model=pfet_06v0 spiceprefix=X}
 C {lab_pin.sym} 740 30 0 1 {name=lMPL3D sig_type=std_logic lab=l2}
-C {lab_pin.sym} 700 0 0 0 {name=lMPL3G sig_type=std_logic lab=in}
+C {lab_pin.sym} 700 0 0 0 {name=lMPL3G sig_type=std_logic lab=vss}
 C {lab_pin.sym} 740 -30 0 1 {name=lMPL3S sig_type=std_logic lab=l3}
 C {lab_pin.sym} 740 0 0 1 {name=lMPL3B sig_type=std_logic lab=vddh}
 C {symbols/pfet_06v0.sym} 960 0 0 0 {name=MPL4 L=20u W=0.5u nf=1 m=1 model=pfet_06v0 spiceprefix=X}
 C {lab_pin.sym} 980 30 0 1 {name=lMPL4D sig_type=std_logic lab=l3}
-C {lab_pin.sym} 940 0 0 0 {name=lMPL4G sig_type=std_logic lab=in}
+C {lab_pin.sym} 940 0 0 0 {name=lMPL4G sig_type=std_logic lab=vss}
 C {lab_pin.sym} 980 -30 0 1 {name=lMPL4S sig_type=std_logic lab=l4}
 C {lab_pin.sym} 980 0 0 1 {name=lMPL4B sig_type=std_logic lab=vddh}
 C {symbols/pfet_06v0.sym} 1200 0 0 0 {name=MPL5 L=20u W=0.5u nf=1 m=1 model=pfet_06v0 spiceprefix=X}
 C {lab_pin.sym} 1220 30 0 1 {name=lMPL5D sig_type=std_logic lab=l4}
-C {lab_pin.sym} 1180 0 0 0 {name=lMPL5G sig_type=std_logic lab=in}
+C {lab_pin.sym} 1180 0 0 0 {name=lMPL5G sig_type=std_logic lab=vss}
 C {lab_pin.sym} 1220 -30 0 1 {name=lMPL5S sig_type=std_logic lab=l5}
 C {lab_pin.sym} 1220 0 0 1 {name=lMPL5B sig_type=std_logic lab=vddh}
 C {symbols/pfet_06v0.sym} 1440 0 0 0 {name=MPL6 L=20u W=0.5u nf=1 m=1 model=pfet_06v0 spiceprefix=X}
 C {lab_pin.sym} 1460 30 0 1 {name=lMPL6D sig_type=std_logic lab=l5}
-C {lab_pin.sym} 1420 0 0 0 {name=lMPL6G sig_type=std_logic lab=in}
+C {lab_pin.sym} 1420 0 0 0 {name=lMPL6G sig_type=std_logic lab=vss}
 C {lab_pin.sym} 1460 -30 0 1 {name=lMPL6S sig_type=std_logic lab=l6}
 C {lab_pin.sym} 1460 0 0 1 {name=lMPL6B sig_type=std_logic lab=vddh}
 C {symbols/pfet_06v0.sym} 0 180 0 0 {name=MPL7 L=20u W=0.5u nf=1 m=1 model=pfet_06v0 spiceprefix=X}
 C {lab_pin.sym} 20 210 0 1 {name=lMPL7D sig_type=std_logic lab=l6}
-C {lab_pin.sym} -20 180 0 0 {name=lMPL7G sig_type=std_logic lab=in}
+C {lab_pin.sym} -20 180 0 0 {name=lMPL7G sig_type=std_logic lab=vss}
 C {lab_pin.sym} 20 150 0 1 {name=lMPL7S sig_type=std_logic lab=l7}
 C {lab_pin.sym} 20 180 0 1 {name=lMPL7B sig_type=std_logic lab=vddh}
 C {symbols/pfet_06v0.sym} 240 180 0 0 {name=MPL8 L=20u W=0.5u nf=1 m=1 model=pfet_06v0 spiceprefix=X}
 C {lab_pin.sym} 260 210 0 1 {name=lMPL8D sig_type=std_logic lab=l7}
-C {lab_pin.sym} 220 180 0 0 {name=lMPL8G sig_type=std_logic lab=in}
+C {lab_pin.sym} 220 180 0 0 {name=lMPL8G sig_type=std_logic lab=vss}
 C {lab_pin.sym} 260 150 0 1 {name=lMPL8S sig_type=std_logic lab=l8}
 C {lab_pin.sym} 260 180 0 1 {name=lMPL8B sig_type=std_logic lab=vddh}
 C {symbols/pfet_06v0.sym} 480 180 0 0 {name=MPL9 L=20u W=0.5u nf=1 m=1 model=pfet_06v0 spiceprefix=X}
 C {lab_pin.sym} 500 210 0 1 {name=lMPL9D sig_type=std_logic lab=l8}
-C {lab_pin.sym} 460 180 0 0 {name=lMPL9G sig_type=std_logic lab=in}
+C {lab_pin.sym} 460 180 0 0 {name=lMPL9G sig_type=std_logic lab=vss}
 C {lab_pin.sym} 500 150 0 1 {name=lMPL9S sig_type=std_logic lab=l9}
 C {lab_pin.sym} 500 180 0 1 {name=lMPL9B sig_type=std_logic lab=vddh}
 C {symbols/pfet_06v0.sym} 720 180 0 0 {name=MPL10 L=20u W=0.5u nf=1 m=1 model=pfet_06v0 spiceprefix=X}
 C {lab_pin.sym} 740 210 0 1 {name=lMPL10D sig_type=std_logic lab=l9}
-C {lab_pin.sym} 700 180 0 0 {name=lMPL10G sig_type=std_logic lab=in}
+C {lab_pin.sym} 700 180 0 0 {name=lMPL10G sig_type=std_logic lab=vss}
 C {lab_pin.sym} 740 150 0 1 {name=lMPL10S sig_type=std_logic lab=vddh}
 C {lab_pin.sym} 740 180 0 1 {name=lMPL10B sig_type=std_logic lab=vddh}
 C {symbols/pfet_06v0.sym} 960 180 0 0 {name=MPF L=5u W=0.5u nf=1 m=1 model=pfet_06v0 spiceprefix=X}

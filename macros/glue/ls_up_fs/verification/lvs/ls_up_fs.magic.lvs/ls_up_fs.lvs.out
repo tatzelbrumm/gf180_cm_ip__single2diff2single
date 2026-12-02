@@ -42,10 +42,10 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: ls_up_fs                        |Circuit 2: ls_up_fs                        
 -------------------------------------------|-------------------------------------------
-vss                                        |vss                                        
+in                                         |in                                         
 out_b                                      |out_b                                      
 vddh                                       |vddh                                       
-in                                         |in                                         
+vss                                        |vss                                        
 out                                        |out                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
