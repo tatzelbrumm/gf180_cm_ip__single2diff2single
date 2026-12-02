@@ -13,7 +13,7 @@ floating). Ports: Metal3 stubs on the bottom edge (labels 42/10), `vss` labelled
 
     python3 scripts/l2_slot/prims.py fetch        # primitives at their pinned commits
     python3 scripts/l2_slot/extra_prims.py        # the four extra cells
-    python3 scripts/l2_slot/s16_core.py           # layout/s16_core.gds, netlist, routing report
+    python3 scripts/l2_slot/s16_core.py           # layout/klayout/s16_core.gds, netlist, routing report
 """
 import json
 import os
@@ -36,7 +36,7 @@ CELL = "s16_core"
 
 def prim_gds(cell):
     if cell.startswith("l2s_"):
-        return os.path.join(MAC, "layout", "prims", cell + ".gds")
+        return os.path.join(MAC, "layout", "klayout", "prims", cell + ".gds")
     return prims.path(cell)
 
 
@@ -419,10 +419,10 @@ def build(out_gds, report, first=()):
 
 
 if __name__ == "__main__":
-    out = os.path.join(MAC, "layout", "s16_core.gds")
+    out = os.path.join(MAC, "layout", "klayout", "s16_core.gds")
     first = []
     for attempt in range(12):
-        r = build(out, os.path.join(MAC, "layout", "s16_core_route.json"), first)
+        r = build(out, os.path.join(MAC, "layout", "klayout", "s16_core_route.json"), first)
         bad = [f.split(":")[0] for f in r["failed"]]
         print(f"attempt {attempt}: failed {r['failed']}", flush=True)
         if not bad:

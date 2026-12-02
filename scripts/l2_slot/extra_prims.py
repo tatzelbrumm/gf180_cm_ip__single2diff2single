@@ -10,7 +10,7 @@ commits (scripts/l2_slot/prims.py: `fetch` first, it also unpacks the generator 
 `pmos_slot_misc` of l1-pmos-arrays holds the same three start-up devices in one 172 um row together with the replica's
 TGP; the integration splits it so that each start-up sits near its core and TGP goes with the replica bias.
 
-    python3 scripts/l2_slot/extra_prims.py        # writes macros/s16_core/layout/prims/*.gds|.json|.cdl, runs DRC + LVS
+    python3 scripts/l2_slot/extra_prims.py        # writes macros/s16_core/layout/klayout/prims/*.gds|.json|.cdl, runs DRC + LVS
 """
 import json
 import os
@@ -20,7 +20,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 CACHE = os.path.join(HERE, ".cache")
-OUT = os.path.join(ROOT, "macros", "s16_core", "layout", "prims")
+OUT = os.path.join(ROOT, "macros", "s16_core", "layout", "klayout", "prims")
 VER = os.path.join(ROOT, "macros", "s16_core", "verification", "prims")
 
 

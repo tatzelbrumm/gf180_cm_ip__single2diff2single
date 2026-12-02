@@ -10,7 +10,7 @@ All slot cells that were meant for the box (OA core 6372, bandgap with `bg_res` 
 1475, replica cores 2794 um2) sum to **17232 um2 against 17004 um2**: they do not fit, even before routing. Split
 (coordinator, 18:08, from `g2-slot`'s proposal; `g2-slot` DEVICES.md v4 @ `cd9e1fb`): the bandgap group moves out.
 
-## 2. Under the art: block `s16_core` (built, `macros/s16_core/layout/s16_core.gds`)
+## 2. Under the art: block `s16_core` (built, `macros/s16_core/layout/klayout/s16_core.gds`)
 
 16 cells, **10473 um2 = 61.6 % of the box**, routed; KLayout DRC (PDK deck, 743 rules) 0, KLayout LVS match against
 g2-slot v4 (`docs/migration/l2-slot/SUMMARY.md` for the commands and outputs).
