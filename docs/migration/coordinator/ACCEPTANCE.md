@@ -223,3 +223,8 @@ bands: input pad window analysis requested); round trip designsrc (ac + tracking
 tracking swing 0.822..1.269 V; input pad deck ideal 92 / 0. Merge conflict only in the pad_ref_rb g2slot result files
 (g2-slot's run vs g1's rerun with the new limits): g1's version taken. Note: the committed round-trip summary still
 shows the first run's swing (-1.368 V) for the tracking rows; g1-test-decks to recommit.
+
+## 2026-12-02 10:30 UTC: g1-test-decks vref window + round-trip recommit (`claude/g1-test-decks`, 2 Dec 09:44) — ACCEPTED, merged
+
+Coordinator rerun: pad_ref_rb ideal 45/0, wrong 41/4 (now 10 % low; vcm below 1.03 V), g2slot 43/2 (Ib only, owner);
+round trip designsrc ac + tracking (ideal and slot reference) 23/0. Merge conflict-free.
