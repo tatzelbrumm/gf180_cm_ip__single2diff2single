@@ -130,7 +130,7 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   EDGE_SUMMARY ok (2 EDGE_WARN: Metal2 VSS strips absent at the wide edges, as in the fill10_rails filler).
   Pushed 4163601 + merge of migration 5da1063.
 
-## 2026-12-02 05:54-06:50 UTC: enable test on the extracted netlist (coordinator's task of 05:54, budget 1 h)
+## 2026-12-02 05:54-06:15 UTC: enable test on the extracted netlist (coordinator's task of 05:54, budget 1 h)
 
 - Reproduced with the full deck (18 conditions, 0.5 pF loads) on pexlin: Vc_min down to -73.9 V, runs stopping at the
   edge. Extraction checked: CDM diodes as in the pad netlist (area 20p, pj 42u); some large AS/PS on supply-tied
