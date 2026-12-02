@@ -185,6 +185,24 @@ def main():
                     v, ir, rng(rr, 'gain'), rng(rr, 'bw', 1e-6, '%.2f'), rng(rr, 'pm', 1, '%.1f'), rng(rr, 'iq_p', 1e6, '%.0f'),
                     max(r['vout_lin_min'] for r in rr), min(r['vout_lin_max'] for r in rr), spread('bw'), spread('pm'), spread('iq_p')))
         o.append('')
+    to = load('track_oa')
+    if to:
+        t2 = load('track') or []
+        o.append('### Tracking with three references (joint corners: 5 MOS x 3 resistor corners x 3 temperatures, vref 1.0 V)\n')
+        o.append('Sources: `track_oa.csv` (oa: the slot\'s Oguey-Aebischer core + bias_dist_pd leg, g2-slot, its own supply '
+                 'current not counted), `track.csv` (stand-in: 0.75 V across a 150 kOhm unit resistor; ideal: 5 uA). '
+                 'Limits at 3.3 V: I_Q 150 .. 300 uA, ring <= 400 uA, gain 0.49 .. 0.51, BW >= 1 MHz, PM >= 60 deg.\n')
+        o.append('| DVDD | iref | I_Q (uA) | ring (uA) | class-AB floor (uA) | gain | BW (MHz) | PM (deg) |')
+        o.append('|---|---|---|---|---|---|---|---|')
+        for v in (3.0, 3.3, 5.0):
+            for ir, rows_ in (('oa', to), ('track', t2), ('ideal', t2)):
+                rr = [r for r in rows_ if r['vdd'] == v and r['iref'] == ir]
+                if not rr:
+                    continue
+                o.append('| %.1f | %s | %s | %s | %s | %s | %s | %s |' % (
+                    v, 'stand-in' if ir == 'track' else ir, rng(rr, 'iq_p', 1e6, '%.0f'), rng(rr, 'idd', 1e6, '%.0f'),
+                    rng(rr, 'imin_out', 1e6, '%.0f'), rng(rr, 'gain'), rng(rr, 'bw', 1e-6, '%.2f'), rng(rr, 'pm', 1, '%.1f')))
+        o.append('')
     cm = os.path.join(R, 'cmiller.json')
     if os.path.exists(cm):
         j = json.load(open(cm))
