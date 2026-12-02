@@ -38,3 +38,15 @@ run on the extracted netlist at the typical corner, results in the summary; for 
 kept ESD blocks are on the same nets as in the gutted pad (the check of `scripts/pad_gut/gut_pad.py`).
 
 **If the block does not fit:** say so with the numbers as soon as you know, and propose what moves or shrinks.
+
+## Finalizing the layouts (owner, 2026-12-02 01:58 UTC; for the next round, no action before then)
+
+- **Folders, per macro:** the hierarchical layout (primitives as subcells, the editing source) goes into
+  `macros/<macro>/layout/klayout/`; only the finalized layout, exported once it matches the finalized schematic, goes
+  into `macros/<macro>/layout/gds/` (what every Makefile target and the harness read). Template: the IHP repository
+  `tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`, branch `claude/c4-replica-bias`, `macros/*/layout/klayout/` and
+  `layout/gds/`; there the pads have no `layout/gds/` yet: here they get one.
+- **Wide pads: the `5LM_METAL_RAIL` structure** of the gutted pad is widened to enclose the whole width of the wide pad
+  (155 um for absorb=4,4); its height stays the same. Do this when finalizing the pad layout; check DRC, the rail
+  extraction (one net per supply) and the harness's edge/abutment checks afterwards.
+- **Stretto / compaction pass** before finalizing (task method item 2): list each merge with the area saved.
