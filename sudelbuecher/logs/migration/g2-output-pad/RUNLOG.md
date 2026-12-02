@@ -101,3 +101,12 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   circuit change yet.
 - Deck split into parts (--tag p1..p4) so that each stays inside the 2 h background limit; the first run had
   never reached mm, fault and track_* (360 runs).
+- Deck p1 (DC, range, AC): all pass except IqP / IqN / Imin, which were one finger each (20 / 34 uA). Added deck
+  conditions probe_kp = 10, probe_kn = 6 (multipliers in tb_dc / tb_track, default 1); p1b rerun of dc_*, range,
+  mm: all pass (I_Q 191..251 uA, floor >= 75 uA, MC offset -14.8 .. 13.8 mV), commit 2533d14.
+- Coordinator chose fix (a). en_delay (starved inverter on vbp into a 10x10 um nfet gate cap, two squaring
+  inverters) on SA / SB only: dip gone but +1.8 V jump (ABN bridges a to the clamped b once SABP / SABN are open,
+  a pulled low through SA). With SABP / SABN also on the delayed enable: ss -40 C 3.0 / 5.5 V dip -255 / -214 mV.
+  Full set (results/linc_dly): t_on 1.04..1.40 us, Glitch_min >= -255 mV, Glitch_max <= 150 mV: all pass.
+  m1.py unchanged. BACKANNOTATION.md written. Commits 2533d14, c7e1fb6.
+- p1b / p2 netlisted before en_delay; enabled-state and power-down results unaffected (results/README.md).
