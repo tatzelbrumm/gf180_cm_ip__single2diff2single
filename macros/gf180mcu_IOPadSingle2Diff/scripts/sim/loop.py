@@ -1,4 +1,4 @@
-from tb import INC
+from tb import INC, WIRING
 from ng import run, TMP
 import numpy as np, tempfile
 def loop(vdd=3.3, vcm=1.2, vref=1.0, corner='typical', temp=27, cl='0.5p', iref='5u', mode='dm', res=None):
@@ -18,7 +18,7 @@ Xt DVDD 0 iref vbp vbn vbpc vbnc en_3v3 en_3v3_b s2d_bias_tree
 Xa DVDD 0 ana vref vcm outp outn vfbp vfbn vbp vbn vbpc vbnc en_3v3 en_3v3_b s2d_mpdda_pd
 Clp outp 0 {cl}
 Cln outn 0 {cl}
-Lp outp vfbp 1e12
+{WIRING}Lp outp vfbp 1e12
 Ln outn vfbn 1e12
 Cp vfbp sp 1
 Cn vfbn sn 1

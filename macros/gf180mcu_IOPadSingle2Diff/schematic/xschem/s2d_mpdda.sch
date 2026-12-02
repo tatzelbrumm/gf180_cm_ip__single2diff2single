@@ -19,7 +19,7 @@ C {devices/iopin.sym} -200 -160 0 1 {name=p10 lab=vbp}
 C {devices/iopin.sym} -200 -120 0 1 {name=p11 lab=vbn}
 C {devices/iopin.sym} -200 -80 0 1 {name=p12 lab=vbpc}
 C {devices/iopin.sym} -200 -40 0 1 {name=p13 lab=vbnc}
-C {symbols/pfet_06v0.sym} 200 110 0 0 {name=LP L=4u W=24u nf=2 m=1 ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0 model=pfet_06v0 spiceprefix=X}
+C {symbols/pfet_06v0.sym} 200 110 0 0 {name=LP L=4u W=24u nf=4 m=1 ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0 model=pfet_06v0 spiceprefix=X}
 N 220 140 220 160 {lab=lp}
 C {devices/lab_pin.sym} 220 160 0 1 {name=l1 lab=lp}
 N 180 110 160 110 {lab=vcmfb}
@@ -27,7 +27,7 @@ C {devices/lab_pin.sym} 160 110 0 0 {name=l2 lab=vcmfb}
 N 220 80 220 60 {lab=vdd}
 C {devices/lab_pin.sym} 220 60 0 1 {name=l3 lab=vdd}
 N 220 110 220 80 {lab=vdd}
-C {symbols/pfet_06v0.sym} 540 110 0 1 {name=LN L=4u W=24u nf=2 m=1 ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0 model=pfet_06v0 spiceprefix=X}
+C {symbols/pfet_06v0.sym} 540 110 0 1 {name=LN L=4u W=24u nf=4 m=1 ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0 model=pfet_06v0 spiceprefix=X}
 N 520 140 520 160 {lab=ln}
 C {devices/lab_pin.sym} 520 160 0 1 {name=l4 lab=ln}
 N 560 110 580 110 {lab=vcmfb}
@@ -35,7 +35,7 @@ C {devices/lab_pin.sym} 580 110 0 1 {name=l5 lab=vcmfb}
 N 520 80 520 60 {lab=vdd}
 C {devices/lab_pin.sym} 520 60 0 1 {name=l6 lab=vdd}
 N 520 110 520 80 {lab=vdd}
-C {symbols/pfet_06v0.sym} 880 110 0 0 {name=D L=4u W=24u nf=2 m=1 ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0 model=pfet_06v0 spiceprefix=X}
+C {symbols/pfet_06v0.sym} 880 110 0 0 {name=D L=4u W=24u nf=4 m=1 ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0 model=pfet_06v0 spiceprefix=X}
 N 900 140 900 160 {lab=dd}
 C {devices/lab_pin.sym} 900 160 0 1 {name=l7 lab=dd}
 N 860 110 840 110 {lab=vcmfb}
@@ -238,3 +238,19 @@ N 540 1680 540 1660 {lab=voutn}
 C {devices/lab_pin.sym} 540 1660 0 1 {name=l94 lab=voutn}
 N 540 1740 540 1760 {lab=vss}
 C {devices/lab_pin.sym} 540 1760 0 1 {name=l95 lab=vss}
+C {symbols/nfet_06v0.sym} 880 1710 0 0 {name=MDS1 L=6u W=60u nf=10 m=1 ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X}
+N 900 1680 900 1660 {lab=vss}
+C {devices/lab_pin.sym} 900 1660 0 1 {name=l96 lab=vss}
+N 860 1710 840 1710 {lab=vbn}
+C {devices/lab_pin.sym} 840 1710 0 0 {name=l97 lab=vbn}
+N 900 1740 900 1760 {lab=vss}
+C {devices/lab_pin.sym} 900 1760 0 1 {name=l98 lab=vss}
+N 900 1710 900 1740 {lab=vss}
+C {symbols/nfet_06v0.sym} 1220 1710 0 0 {name=MDS2 L=6u W=54u nf=9 m=1 ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X}
+N 1240 1680 1240 1660 {lab=vss}
+C {devices/lab_pin.sym} 1240 1660 0 1 {name=l99 lab=vss}
+N 1200 1710 1180 1710 {lab=vbn}
+C {devices/lab_pin.sym} 1180 1710 0 0 {name=l100 lab=vbn}
+N 1240 1740 1240 1760 {lab=vss}
+C {devices/lab_pin.sym} 1240 1760 0 1 {name=l101 lab=vss}
+N 1240 1710 1240 1740 {lab=vss}

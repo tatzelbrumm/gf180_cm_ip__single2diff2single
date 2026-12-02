@@ -62,12 +62,12 @@ N 200 720 200 740 {lab=ng}
 C {devices/lab_pin.sym} 200 740 0 1 {name=l23 lab=ng}
 N 200 660 200 640 {lab=DVSS}
 C {devices/lab_pin.sym} 200 640 0 1 {name=l24 lab=DVSS}
-N 180 690 160 690 {lab=DVSS}
-C {devices/lab_pin.sym} 160 690 0 0 {name=l25 lab=DVSS}
+N 180 690 160 690 {lab=VSS}
+C {devices/lab_pin.sym} 160 690 0 0 {name=l25 lab=VSS}
 C {symbols/ppolyf_u_1k_6p0.sym} 540 690 0 0 {name=RP W=1u L=5u model=ppolyf_u_1k_6p0 spiceprefix=X m=1}
 N 540 720 540 740 {lab=pg}
 C {devices/lab_pin.sym} 540 740 0 1 {name=l26 lab=pg}
 N 540 660 540 640 {lab=DVDD}
 C {devices/lab_pin.sym} 540 640 0 1 {name=l27 lab=DVDD}
-N 520 690 500 690 {lab=DVSS}
-C {devices/lab_pin.sym} 500 690 0 0 {name=l28 lab=DVSS}
+N 520 690 500 690 {lab=VSS}
+C {devices/lab_pin.sym} 500 690 0 0 {name=l28 lab=VSS}

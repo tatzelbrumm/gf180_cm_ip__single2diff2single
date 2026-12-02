@@ -171,7 +171,7 @@ def read_sym_pins(path):
 ROWS = {
     'unit_r2': [['!Ta', 'Tb'], ['R3', 'R2', 'R1', 'R0'], ['Ma', '!Mb']],
     's2d_mpdda': [['LP', '!LN', 'D'], ['LPC', '!LNC', 'DC'], ['XA1', 'XA2', 'XF1', 'XF2'], ['XM1', 'XM2'],
-                  ['CX', '!CY', 'CXC', 'CYC'], ['SX', '!SY', 'SXC', '!SYC'], ['CLP', 'CLN']],
+                  ['CX', '!CY', 'CXC', 'CYC'], ['SX', '!SY', 'SXC', '!SYC'], ['CLP', 'CLN', 'MDS1', 'MDS2']],
     's2d_mpdda_pd': [['Xs'], ['TPP', 'TNP'], ['TPN', 'TNN']],
     's2d_bias_diodes': [['BP', 'BPC'], ['BN', 'BNC']],
     's2d_bias_tree': [['PBN', 'PBNC'], ['NBP', 'NBPC', '!NI'], ['TGN', 'TDN'], ['Xd']],
