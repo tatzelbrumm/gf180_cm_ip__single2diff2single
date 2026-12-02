@@ -6,6 +6,10 @@ been made for it. It answers the coordinator's request of 2 Dec, after the owner
 `gf180_cm_io__asig_out`, no harness changes). The 155 um layout stays on `claude/archive-wide-pads-20261202` and on this
 branch (`365d0c4`). [V] = verified (command or file named), [I] = inferred, [U] = unverified.
 
+**Status: stopped unfinished (coordinator, 2 Dec 14:41 UTC).** The owner changed the plan again: the wide pads'
+circuits may move into the slot whole. This file is kept as it stood. The pin and geometry findings of section 0,
+and risks 3 and 4 of section 5, also apply to that plan, because the output transistors are the pad's own.
+
 ## 0. The binding limit is the pin count, not the area
 
 - [V] The harness gives this pad **six core-side pins**: `vinp vinn vref iref en_3v3 en_3v3_b`. Sources: harness fork
@@ -130,14 +134,13 @@ same bench as `results/iq_trace_tt.txt`). Each row gives the values at DVDD = 3.
   `en_hvd` sits at the far end, behind `vfb`.
 
 **Stability with the lines.** This was simulated on the source netlist by putting a pi line on each of `a`, `b`,
-`dabp`, `dabn` and `vfb` between the slot part and the pad part, plus coupling between neighbours. Results:
-see section 6. Script: `scripts/l2_output_pad/sim_partition_lines.py`.
+`dabp`, `dabn` and `vfb` between the slot part and the pad part, plus coupling between neighbours. Not finished; see section 6. Script: `scripts/l2_output_pad/sim_partition_lines.py`.
 
 ## 5. Risks
 
 1. **Stability with longer gate lines.** [I] Low risk. The Miller capacitors stay at the gates and close their loops
-   inside the pad. A 200 um Metal2 line adds about 40 fF against about 1-2 pF already on `a` and `b`. Simulated
-   results are in section 6.
+   inside the pad. A 200 um Metal2 line adds about 40 fF against about 1-2 pF already on `a` and `b`. Not simulated
+   (section 6).
 2. **Coupling into `a` and `b`.** These are high-impedance nodes.
    - Inside the slot, route them away from logic, with DVSS shields if they run beside it.
    - On the pad side they run about 10-20 um of Metal2 from the pins to the stubs.
@@ -171,6 +174,6 @@ better circuit, but it needs 10 pins.
 ## 6. Simulated check of the lines
 
 The lines were added to the source netlist; the loop and closed-loop decks of `d2s_sim.py` were run at typical,
-27 C. Output: `results/partition_lines_tt.txt`.
+27 C.
 
-(see results file)
+**Not finished.** The run was stopped when the plan changed. There are no results and no output file.
