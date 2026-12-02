@@ -131,7 +131,17 @@ The six fails, all the input window at the fixed vcm = 1.2 V, none a circuit fau
 | INL, dc_3v3, over u = +-0.5 V | <= 2 mV | 43.3 mV (ss, res ss, 3.0 V, -40 C) | 3.0 V window at vcm 1.2 V is about +-0.29 V | limit changed (LIMIT_CHANGES): INL <= 2 mV over +-0.35 V at vcm ~1.12 V; holds over all joint corners (section 4). At 3.3 V the deck's INL passes |
 | INL, dc_5v0, over u = +-0.758 V | <= 2 mV | 19.9 mV (ss, res ff, 5.5 V, 125 C) | u = 0.758 V drives one output to about 0.44 V at vcm 1.2 V, under the output floor (about 0.7 V) | limit question; over +-0.35 V: 0.11 / 0.13 mV (typical, 5.0 / 5.5 V); passes at vcm 1.6 V (0.2 mV over +-0.758 V); proposed: the same +-0.35 V limit as at 3.3 V |
 | Input range low / high, window_3v3 | <= 0.1 V / >= 1.0 V (vref 0.5 V) | 0.186 / 0.840 V | same 3.0 V window | same limit change |
-| Input range low / high, window_5v0 (proposed limits) | <= 0.152 / >= 1.515 V | 0.310 / 1.239 V | fixed vcm, window set by the output swing | replaced by +-0.35 V (coordinator) |
+| Input range low / high, window_5v0 (proposed limits) | <= 0.152 / >= 1.515 V | 0.758 (template artifact, see below; otherwise 0.310) / 1.239 V | fixed vcm, window set by the output swing | replaced by +-0.35 V (coordinator) |
+
+**Rerun after g1-test-decks' fallback fix** (migration 145d268, "a failed measure never reads as the best case"; same
+three commands, design 340 s, lincap 82 s, pexlincap 151 s): counts unchanged (design 77 / 6 / 0, lincap 9, pexlincap
+9); every per-condition table identical except one value: `window_5v0`, ff, 5.5 V, -40 C, Vin_min 0.000 -> 0.758 V.
+That is an artifact of the new template: the error crosses 1 mV inside the first sweep step (err 1.145 mV at
+u = -0.758 V, 0.964 mV at u = -0.748 V, printed by rerunning that run's `tb_range.spice` with a `print`, notes
+`deck_v5/fallback/`), so the true edge is u = -0.750 V (Vin_min = 0.008 V); `meas dc ulo when err=1m fall=last to=0`
+reports "out of interval" for a crossing in the first interval, and the fallback then sets the edge to the centre
+(u = 0). The row fails either way. Reported to g1-test-decks: interpolate between the first two points (or start the
+sweep one step lower) before falling back to the centre.
 
 The common-mode phase margin fail of the first run is gone with the `cload` fix: 70.9 .. 79.2 deg (limit 55 deg),
 differential 88.2 .. 89.5 deg, bandwidth 1.91 .. 2.93 MHz, all at 0.5 pF. Other numbers from `results/design/summary.md`:

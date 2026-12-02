@@ -28,7 +28,7 @@
 | Output CM error vs vref and vcm (report) | ngspice              | Vcm_err              |             any | -123.173 mV |          any |  -1.241 mV |          any |  15.725 mV |   Pass ✅    |
 | Input range, low end | ngspice              | Vin_min              |             any |    0.000 V |          any |    0.024 V |        0.1 V |    0.186 V |   Fail ❌    |
 | Input range, high end | ngspice              | Vin_max              |           1.0 V |    0.840 V |          any |    1.112 V |          any |    1.303 V |   Fail ❌    |
-| Input range, low end (PROPOSED 0.1 V x 5.0/3.3) | ngspice              | Vin_min              |             any |    0.000 V |          any |    0.140 V |      0.152 V |    0.310 V |   Fail ❌    |
+| Input range, low end (PROPOSED 0.1 V x 5.0/3.3) | ngspice              | Vin_min              |             any |    0.011 V |          any |    0.155 V |      0.152 V |    0.758 V |   Fail ❌    |
 | Input range, high end (PROPOSED 1.0 V x 5.0/3.3) | ngspice              | Vin_max              |         1.515 V |    1.239 V |          any |    1.412 V |          any |    1.536 V |   Fail ❌    |
 | Closed-loop gain at 1 kHz | ngspice              | Acl_dB               |             any |   6.011 dB |      6.02 dB |   6.017 dB |          any |   6.019 dB |   Pass ✅    |
 | Closed-loop -3 dB bandwidth | ngspice              | f3dB                 |           1 MHz |  1.910 MHz |          any |  2.350 MHz |          any |  2.934 MHz |   Pass ✅    |
