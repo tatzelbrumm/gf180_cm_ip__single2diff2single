@@ -1,0 +1,7 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:31
+
+.SUBCKT std_tieh_4 ONE VDD VSS
+M$1 ONE \$4 VDD VDD pfet_03v3 L=0.28U W=1.38U AS=0.6072P AD=0.6072P PS=3.64U
++ PD=3.64U
+M$2 \$4 \$4 VSS VSS nfet_03v3 L=0.28U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
+.ENDS std_tieh_4

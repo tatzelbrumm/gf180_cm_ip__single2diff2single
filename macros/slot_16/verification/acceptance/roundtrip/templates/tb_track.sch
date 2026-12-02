@@ -46,7 +46,7 @@ value="
 *      within 2 mV of its small-signal line), ring current, reference current
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15
+.options savecurrents method=gear reltol=1e-4
 .option warn=1
 .control
 save v(pad_in) v(pad_out) v(src) i(VDVDD) @b.xiri.bout[i]

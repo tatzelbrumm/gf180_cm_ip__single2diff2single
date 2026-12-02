@@ -40,8 +40,16 @@ sel() { [ ${#CELLS[@]} -eq 0 ] && return 0; for c in "${CELLS[@]}"; do [ "$c" = 
 # stripe 1 x 36.3 um as in docs/migration/g2-input-pad/DEVICES.md v2 and g2-output-pad/DEVICES.md
 sel deg_r6 && gen deg_r6 deg_r --units 6 --l 36.3
 sel deg_r4 && gen deg_r4 deg_r --units 4 --l 36.3
-# MOS capacitors. Input pad load CLP / CLN: cap_nmos_06v0 15 x 15 (g2-input-pad DEVICES.md v2)
-sel capl_pair && gen capl_pair moscap --kind n --w 15 --l 15 --caps voutp:vss,voutn:vss
+# the same with a_u on the top edge and b_u on the bottom edge (b drops in the gap between the unit's last two
+# stripes), compact ring; for the channel of l1-pmos-arrays' pmos_unit_array6 / 4 (45.46 / 31.58 um wide, 45.3 high)
+sel deg_r6_ab && gen deg_r6_ab deg_r --units 6 --l 36.3 --ab
+sel deg_r4_ab && gen deg_r4_ab deg_r --units 4 --l 36.3 --ab
+# one-sided blocks of 3 and 2 units for l1-pmos-arrays' pmos_unit_stack6 / 4 (a block above and one below the stack,
+# pins facing it; the block above is this cell mirrored in y)
+sel deg_r3 && gen deg_r3 deg_r --units 3 --l 36.3
+sel deg_r2 && gen deg_r2 deg_r --units 2 --l 36.3
+# MOS capacitors. Input pad load CLP / CLN: cap_nmos_06v0 10 x 10 (g2-input-pad DEVICES.md v4; was 15 x 15)
+sel capl_pair && gen capl_pair moscap --kind n --w 10 --l 10 --caps voutp:vss,voutn:vss
 # Output pad Miller CMA (gate a, well pa) / CMB (gate pb, well b): cap_nmos_06v0_b 20 x 20 (g2-output-pad DEVICES.md)
 sel capm_pair && gen capm_pair moscap --kind nb --w 20 --l 20 --caps a:pa,pb:b
 # Slot replica bias (g2-slot DEVICES.md v1): bypass_rb XCBR (vref) 36 x 36 and XCBM (vcm) 24 x 24, outside the art;
@@ -53,4 +61,14 @@ sel capb_cb && gen capb_cb moscap --kind nb --w 12 --l 12 --caps vcm:vss
 sel rser_pair && gen rser_pair rpair --w 2 --l 4 --res pa:pad_a,pb:pad_b
 # Input pad: clamp gate ties RN (ng to DVSS) and RP (pg to DVDD), 1 x 5 um (g2-input-pad DEVICES.md v2)
 sel rtie_pair && gen rtie_pair rpair --w 1 --l 5 --res ng:dvss,pg:dvdd
+# Bandgap (slot, under the art): PNP array 1 : 8, 3 x 3 common centroid of pnp_05p00x05p00 (IHP bg_pnp_c; October GF180
+# ClassABBiasBG: Q1 m=1, Q2 m=8 of pnp_05p00x05p00)
+sel pnp8 && gen pnp8 pnp_array
+# Bandgap resistors of bg_core_pd and the vcm resistor RVCM (g2-slot DEVICES.md v3, 19:00 UTC): ppolyf_u_1k_6p0
+# W 1 um, R1A 259 (ea-vss), R1B 235 (eb-vss), R0 24 (eb-e2), RC 75 um (vpg-vpc); RVCM 216 um (ivcm-vss), same segment.
+# One unit stripe 1 x 7.90 um (8.32 kOhm): R1A 32, R1B 29, R0 3, RC 9, RVCM 27 stripes, the count set with the smallest
+# ratio error over R1A / R1B / R0 / RVCM (all within 0.8 %; RC -3.4 %, compensation only). Odd chains end on the bottom
+# edge: eb (R1B, R0), vpg; RVCM's vss end vssv. bg_res under the art, rvcm outside the box (DEVICES.md v3).
+sel bg_res && gen bg_res bg_res --unit-l 7.90 --res R1A:ea:vssr:32,R1B:vssr:eb:29,R0:e2:eb:3,RC:vpc:vpg:9
+sel rvcm && gen rvcm bg_res --unit-l 7.90 --res RVCM:ivcm:vssv:27
 exit 0

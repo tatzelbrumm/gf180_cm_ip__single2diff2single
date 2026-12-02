@@ -1,0 +1,56 @@
+
+Circuit 1 cell nfet_05v0 and Circuit 2 cell nfet_05v0 are black boxes.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_05v0                       |Circuit 2: nfet_05v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_05v0 and nfet_05v0 are equivalent.
+
+Circuit 1 cell pfet_05v0 and Circuit 2 cell pfet_05v0 are black boxes.
+Warning: Equate pins:  cell pfet_05v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_05v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_05v0                       |Circuit 2: pfet_05v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_05v0 and pfet_05v0 are equivalent.
+
+Class sw_lvl_shift (0):  Merged 4 parallel devices.
+Subcircuit summary:
+Circuit 1: sw_lvl_shift                    |Circuit 2: sw_lvl_shift                    
+-------------------------------------------|-------------------------------------------
+nfet_05v0 (6->4)                           |nfet_05v0 (6->4)                           
+pfet_05v0 (6->4)                           |pfet_05v0 (6->4)                           
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: sw_lvl_shift                    |Circuit 2: sw_lvl_shift                    
+-------------------------------------------|-------------------------------------------
+in_p                                       |in_p                                       
+in_n                                       |in_n                                       
+out                                        |out                                        
+outn                                       |outn                                       
+vdd                                        |avdd **Mismatch**                          
+vss                                        |avss **Mismatch**                          
+---------------------------------------------------------------------------------------
+Cell pin lists for sw_lvl_shift and sw_lvl_shift altered to match.
+Device classes sw_lvl_shift and sw_lvl_shift are equivalent.
+
+Final result: Top level cell failed pin matching.

@@ -21,8 +21,8 @@ Eleven sessions started from `migration` at `fa86b72` with the prompt of `COORDI
 | `l1-passives` | `claude/l1-passives` | Opus 5.5 / xhigh | `session_01XU3KH7CNTL6zGpgZqFcbwB` |
 | `l1-logic-macros` | `claude/l1-logic-macros` | Opus 5.5 / xhigh | `session_01XU3KH6qFhyAEUE5BXxRsEe` |
 
-Not yet started (start condition in `COORDINATOR_TASK.md` section 2): `l2-input-pad`, `l2-output-pad`, `l2-slot`,
-`h-harness`.
+Started later: `h-harness` (Opus 5.5 / high, `session_01XU3KH93H4vzCmnYLeojCq2`) at 17:32 UTC, when the gutted pads with their harness views were on `migration`; `l2-output-pad` (`session_01XU3KH8goWzmPrLvQxZr794`) and `l2-input-pad` (`session_01XU3KH9Y3CqVN3kg7ddedhE`), Opus 5.5 / xhigh, at 17:48 UTC, when both pads' device tables and primitives were on `migration` (`38f0272`). `l2-slot` (`session_01XU3KH7nU4Eg7tuD35SU8t5`, Opus 5.5 / xhigh) at 18:01 UTC, from `g2-slot` DEVICES.md v3 and the slot primitives on `migration` (`e77327e`). All fifteen sessions of the plan are now started.
+
 
 Owner changes to the launch files right after the start (on `migration`, sessions informed by message):
 
@@ -73,3 +73,71 @@ cuts (load capacitors 10 x 10 um, sinks L 4 um) unless a limit breaks; `g1-pad-d
 the resistor-and-diode block moved to free one contiguous region; the array sessions produce compact outlines for
 a 70 x about 95 um region and a split D0 / D1 variant. If a pad still does not fit, the 3 December 12:00 decision
 point applies (that pad ships gutted, protected, without amplifier).
+
+## 2026-12-01 17:25 UTC: decision basis for the owner (pad area)
+
+Output pad (`docs/migration/g2-output-pad/AREA_OPTIONS.md` on `claude/g2-output-pad` @ `5336c22`, estimates):
+about 12900 um2 needed against 7960 um2 free (about 9600 with the resistor-and-diode block moved, inferred).
+Must stay in the pad: class-AB control, its resistors and cascodes (about 310 um2), disable switches (about 40),
+Miller capacitors with 2 kOhm stages (about 1300). Options and remaining shortfall with the block moved:
+present split about 3300 um2 short; bias tree and enable into the slot (6 more core-side pins: vbp vbn vbpc vbnc
+vabp vabn vcn2 replace iref) about 1100 short; plus Miller capacitors 17 x 17 um (phase margin 72 degrees at 100
+pF, 32 at 1 nF) about 750 short; whole front end into the slot (8 nets: a, b, vfb, vabp, vabn, vcn2, en_hv,
+en_b; a and b are high-impedance dominant-pole nodes) fits. Input pad (DEVICES.md v4 @ `57651a3`): about 3780
+um2 of drawn area; next steps bias tree into the slot (4 pins), then load capacitors; the six-unit array fits
+the moved-block zone only if the block is redrawn narrow or dropped. Owner's decisions requested.
+
+## 2026-12-01 17:58 UTC: integration confirms, neither pad amplifier fits its pad
+
+Measured from the primitives on `migration` (not estimates): output pad 13910 um2 before routing
+(`docs/migration/l2-output-pad/FLOORPLAN.md`, `scripts/l2_output_pad/area_budget.py` on `claude/l2-output-pad`),
+input pad 12805 um2 (`docs/migration/l2-input-pad/fit_check.txt`, `FLOORPLAN.md` on `claude/l2-input-pad`), against
+7960 um2 free in the default gutted pad and 8043 um2 in the moved-block variant. Cutting the bias tree, enable and
+load capacitors out still leaves the input pad at about 9150 um2 and its six-unit array fits no free rectangle.
+
+Working assumptions of the integration sessions (the owner decides; the pad parts are needed in every option and
+are built first):
+- Output pad: split at the fold nodes. In the pad (about 4900 um2): fold cascodes, PMOS mirror, class-AB control,
+  disable switches, Miller capacitors with 2 kOhm stages, enable. In the slot, outside the art box, a block
+  `d2s_frontend` (about 9000 um2): the four units with resistors, fold sinks, bias tree. Core-side nets of the pad:
+  x, y, vfb, vabp, vabn, vbnc, vbpc, vcn2, en_3v3, en_3v3_b (10 instead of 6); a / b (high impedance) stay in the pad.
+- Input pad: the pad keeps the resistor-and-diode block, the clamp gate ties and a new core-side pin `ana`; the
+  whole amplifier becomes a block `s2d_core` (about 10000 to 11000 um2) in the slot outside the art box.
+Fallback if the owner rejects moving circuits out of the pads: at 3 December 12:00 UTC a pad that has no clean
+layout ships gutted with its gates tied off (`COORDINATOR_TASK.md` section 4).
+
+## 2026-12-01 18:08 UTC: slot floorplan split
+
+`g2-slot`, from the drawn cells on `migration`: the slot's bare cells fill about 16000 of the 17004 um2 under
+`papst_text` (94 % before routing). Accepted (common rules: "where they fit", the bandgap first): under the art the
+Oguey-Aebischer core with its distribution legs, the replica tree / OTA / vref follower and the replica switches
+(about 9900 um2 of cells, 58 % fill); outside the box on low metals the whole bandgap (about 6150 um2) with `rvcm`
+and the bypass capacitors (proposed x 0 to 70 um, left of `aloisius_art`), the control row and the long start-up
+device cell. `l2-slot` makes the whole-slot floorplan, reserving room for the possible slot-side pad blocks.
+
+## 2026-12-01 22:03 UTC: paused at the owner's word; side quest
+
+All migration sessions stopped on the usage limit between 18:16 and 19:10 UTC and stay idle. On the owner's word
+(22:00) they are not resumed until he decides after the side quest; the coordinator's hourly check-in is disabled.
+Side quest started: `padframe-fillers` (`session_01XU3KH6t685VSjQV4ALLhtT`, Opus 5.5, branch
+`claude/padframe-fillers`, task `docs/launch/PADFRAME_FILLER_TASK.md`): whether the harness pad-frame scripts can
+absorb filler cells beside custom pads to make them wide enough for a class-AB buffer, and whether that moves slot
+15's pad structures into the frame; report on how difficult it is.
+
+## 2026-12-01 22:20 UTC: decision, wide pads
+
+The owner delegated the decision ("You know the details better than I do"). Decided: the pads are widened into the
+filler run beside them (parameter per pad and side, as few fillers as needed); the amplifiers stay whole in the
+pads; pin lists unchanged; the slot-side split is dropped. Written into `docs/launch/COMMON_RULES.md` section 2
+("Wide pads"). Needs the harness maintainer's acceptance of the pad-frame change (prepared on a branch of the
+owner's fork); fallback unchanged.
+
+## 2026-12-01 22:42 UTC: wide pads accepted, stage 2 resumed
+
+Symmetric wide gutted pads (4 fill10 stripes per side, 155 x 350 um) accepted by rerun and merged (`017469b`).
+Harness branches on the owner's fork: `wide-custom-pads` @ `5405869` (generic, on upstream `main` `fd1c3ba`, for the
+harness maintainer) and `wide-custom-pads-cm` @ `dc0a6f0` (on `custom_padframe`); the owner's later points (two
+counts per pad, no overlap, ring breaks, abutment check, n = 4, lighter rails cell, make_wide_pad.py keeping the
+pad's GDS) follow as new commits. Resumed: `l2-output-pad`, `l2-input-pad` (whole amplifiers in the wide pads, the
+slot split dropped), `h-harness` (test build on `wide-custom-pads-cm`). Still paused: the schematic, primitive,
+logic and slot sessions (called only when needed), `l2-slot`.

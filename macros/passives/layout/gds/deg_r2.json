@@ -1,0 +1,107 @@
+{
+ "cell": "deg_r2",
+ "gds": "macros/passives/layout/gds/deg_r2.gds",
+ "device": "ppolyf_u_1k_6p0",
+ "W_um": 1.0,
+ "L_um": 36.3,
+ "stripes": 12,
+ "segments_per_unit": 4,
+ "units": 2,
+ "dummies_per_end": 2,
+ "R_stripe_ohm": 37583.3,
+ "R_unit_ohm": 150333.2,
+ "outline_um": [
+  0.0,
+  0.0,
+  21.0,
+  42.89
+ ],
+ "size_um": [
+  21.0,
+  42.89
+ ],
+ "area_um2": 900.7,
+ "pins": {
+  "a0": [
+   "Metal2",
+   5.6,
+   42.69
+  ],
+  "a1": [
+   "Metal2",
+   8.4,
+   42.69
+  ],
+  "b1": [
+   "Metal2",
+   11.2,
+   42.69
+  ],
+  "b0": [
+   "Metal2",
+   14.0,
+   42.69
+  ],
+  "vss": [
+   "Metal1",
+   0.8,
+   21.445
+  ]
+ },
+ "stripe_owner": [
+  "dummy",
+  "dummy",
+  "u0.s0",
+  "u0.s1",
+  "u1.s0",
+  "u1.s1",
+  "u1.s3",
+  "u1.s2",
+  "u0.s3",
+  "u0.s2",
+  "dummy",
+  "dummy"
+ ],
+ "stripe_x_um": [
+  2.3,
+  3.7,
+  5.1,
+  6.5,
+  7.9,
+  9.3,
+  10.7,
+  12.1,
+  13.5,
+  14.9,
+  16.3,
+  17.7
+ ],
+ "pitch_um": 1.4,
+ "tracks_top": {
+  "u0_n2": [
+   40.0,
+   [
+    3,
+    9
+   ]
+  ],
+  "u1_n2": [
+   40.6,
+   [
+    5,
+    7
+   ]
+  ]
+ },
+ "ports": [
+  "a0",
+  "b0",
+  "a1",
+  "b1",
+  "vss"
+ ],
+ "body_y_um": [
+  2.7,
+  39.0
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "cell": "pmos_rb_tubs",
+ "kind": "tub_row",
+ "devices_spec": [
+  [
+   "BA",
+   20.0,
+   1.0,
+   2,
+   false
+  ],
+  [
+   "BB",
+   20.0,
+   1.0,
+   2,
+   true
+  ]
+ ],
+ "bbox": [
+  0.0,
+  0.0,
+  13.88,
+  14.26
+ ],
+ "size": [
+  13.88,
+  14.26
+ ],
+ "pins": [
+  {
+   "name": "BA_g",
+   "layer": "m2",
+   "x": 2.71,
+   "y": 13.81,
+   "edge": "N"
+  },
+  {
+   "name": "BA_d",
+   "layer": "m2",
+   "x": 3.47,
+   "y": 13.81,
+   "edge": "N"
+  },
+  {
+   "name": "BA_s",
+   "layer": "m2",
+   "x": 5.75,
+   "y": 0.45,
+   "edge": "S"
+  },
+  {
+   "name": "BB_d",
+   "layer": "m2",
+   "x": 10.41,
+   "y": 13.81,
+   "edge": "N"
+  },
+  {
+   "name": "BB_s",
+   "layer": "m2",
+   "x": 12.69,
+   "y": 0.45,
+   "edge": "S"
+  }
+ ],
+ "devices": [
+  [
+   "BA",
+   "BA_d",
+   "BA_g",
+   "BA_s",
+   "BA_s",
+   20.0,
+   1.0,
+   2
+  ],
+  [
+   "BB",
+   "BB_d",
+   "BB_d",
+   "BB_s",
+   "BB_s",
+   20.0,
+   1.0,
+   2
+  ]
+ ],
+ "detail": [
+  0.35,
+  -0.25,
+  25.35,
+  14.51
+ ],
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}

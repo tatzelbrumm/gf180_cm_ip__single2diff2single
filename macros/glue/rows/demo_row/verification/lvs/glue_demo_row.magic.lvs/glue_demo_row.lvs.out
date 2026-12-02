@@ -1,0 +1,67 @@
+
+Circuit 1 cell nfet_05v0 and Circuit 2 cell nfet_05v0 are black boxes.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_05v0                       |Circuit 2: nfet_05v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_05v0 and nfet_05v0 are equivalent.
+
+Circuit 1 cell pfet_05v0 and Circuit 2 cell pfet_05v0 are black boxes.
+Warning: Equate pins:  cell pfet_05v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_05v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_05v0                       |Circuit 2: pfet_05v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_05v0 and pfet_05v0 are equivalent.
+Flattening unmatched subcell xgate in circuit glue_demo_row (1)(1 instance)
+Flattening unmatched subcell level_shift_5v in circuit glue_demo_row (1)(1 instance)
+Flattening unmatched subcell hv_inv_1 in circuit glue_demo_row (1)(1 instance)
+
+Class glue_demo_row (0):  Merged 12 parallel devices.
+Subcircuit summary:
+Circuit 1: glue_demo_row                   |Circuit 2: glue_demo_row                   
+-------------------------------------------|-------------------------------------------
+pfet_05v0 (12->6)                          |pfet_05v0 (12->6)                          
+nfet_05v0 (12->6)                          |nfet_05v0 (12->6)                          
+Number of devices: 12                      |Number of devices: 12                      
+Number of nets: 14                         |Number of nets: 14                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: glue_demo_row                   |Circuit 2: glue_demo_row                   
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+vss                                        |vss                                        
+en_b                                       |en_b                                       
+en                                         |en                                         
+ls_in_n                                    |ls_in_n                                    
+ls_in_p                                    |ls_in_p                                    
+sig_in                                     |sig_in                                     
+sig_out                                    |sig_out                                    
+ls_out                                     |ls_out                                     
+inv_a                                      |inv_a                                      
+inv_x                                      |inv_x                                      
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes glue_demo_row and glue_demo_row are equivalent.
+
+Final result: Circuits match uniquely.
+.

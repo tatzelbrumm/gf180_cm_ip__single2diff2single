@@ -1,0 +1,41 @@
+* DIAGNOSTIC copy of netlist/source/s2d_mpdda.spice: the 2 cap_nmos_06v0 loads as linear 0.22 pF (scripts/sim_l2/lincl.py)
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* s2d_mpdda for gf180mcuD, 6 V devices. Port of IHP sg13cmos5l_IOPadSingle2Diff/netlist/source/s2d_mpdda.spice
+* (branch claude/c4-replica-bias): same topology, sizes re-derived.
+*  1. Signal DDA, four unit_r2: A1 = A2 (vin, vref), F1 (vcm, vfbp), F2 (vfbn, vcm):
+*     voutp - voutn = 2 (vin - vref), (voutp + voutn)/2 = vcm, for any matched odd monotonic unit function.
+*  2. Folded cascode, single stage, outputs the only high-impedance nodes, load compensated.
+*  3. CMFB: units M1 (vfbp, vcm), M2 (vfbn, vcm) into a cascoded PMOS diode vcmfb that the loads mirror 1 : 1.
+*  4. Bias lines vbp (unit tails), vbn (fold sinks), vbpc, vbnc (cascodes).
+* Pins vfbp / vfbn: tie to voutp / voutn (separate only to break the loops in simulation).
+.subckt s2d_mpdda vdd vss vin vref vcm voutp voutn vfbp vfbn vbp vbn vbpc vbnc
+* --- signal DDA
+XA1 x y vin vref vdd vss vbp unit_r2
+XA2 x y vin vref vdd vss vbp unit_r2
+XF1 x y vcm vfbp vdd vss vbp unit_r2
+XF2 x y vfbn vcm vdd vss vbp unit_r2
+* --- folded cascode: 30 uA sinks (4 x 5 uA from the units + 10 uA branch) = 6 fingers of BN (6u / 6u at 5 uA)
+XSX x vbn vss vss nfet_06v0 W=30u L=6u nf=5
+XSY y vbn vss vss nfet_06v0 W=30u L=6u nf=5
+XCX voutp vbnc x vss nfet_06v0 W=10u L=2u nf=1
+XCY voutn vbnc y vss nfet_06v0 W=10u L=2u nf=1
+* --- PMOS loads (10 uA), cascoded, gates on vcmfb
+XLP lp vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=2
+XLN ln vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=2
+XLPC voutp vbpc lp vdd pfet_06v0 W=10u L=2u nf=1
+XLNC voutn vbpc ln vdd pfet_06v0 W=10u L=2u nf=1
+* --- CMFB: two units, same polarity (20 uA sinks: 2 x 5 uA from the units + 10 uA branch)
+XM1 xc yc vfbp vcm vdd vss vbp unit_r2
+XM2 xc yc vfbn vcm vdd vss vbp unit_r2
+XSXC xc vbn vss vss nfet_06v0 W=18u L=6u nf=3
+XSYC yc vbn vss vss nfet_06v0 W=18u L=6u nf=3
+XCXC vcmfb vbnc xc vss nfet_06v0 W=10u L=2u nf=1
+XCYC vdd vbnc yc vss nfet_06v0 W=10u L=2u nf=1
+* CMFB diode: replica of a load with its cascode (gate at the cascode's drain)
+XD dd vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=2
+XDC vcmfb vbpc dd vdd pfet_06v0 W=10u L=2u nf=1
+* --- built-in load: cap_nmos_06v0, gate on the output, 10 x 10 um = 0.22 pF above 1 V (coordinator 2026-12-01, area; was 15 x 15) (2.18 fF/um2)
+CXCLP voutp vss 0.22p
+CXCLN voutn vss 0.22p
+.ends s2d_mpdda

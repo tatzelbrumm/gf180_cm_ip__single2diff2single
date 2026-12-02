@@ -1,0 +1,4 @@
+drc        PASS  743 rules, violations none
+lvs        PASS  match
+magic_drc  PASS  COUNT 0
+magic_lvs  PASS  verification/nfold_rb_slot/magic/nfold_rb_slot.magic_lvs.out

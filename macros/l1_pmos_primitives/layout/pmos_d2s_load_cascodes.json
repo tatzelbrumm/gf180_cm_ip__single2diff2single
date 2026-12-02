@@ -1,0 +1,103 @@
+{
+ "cell": "pmos_d2s_load_cascodes",
+ "kind": "device_row",
+ "devices_spec": [
+  [
+   "PCL",
+   15.0,
+   2,
+   "pl",
+   "l2"
+  ],
+  [
+   "PCR",
+   15.0,
+   2,
+   "pr",
+   "a"
+  ]
+ ],
+ "l": 3.0,
+ "bbox": [
+  0.0,
+  0.0,
+  20.34,
+  20.62
+ ],
+ "size": [
+  20.34,
+  20.62
+ ],
+ "pins": [
+  {
+   "name": "l2",
+   "layer": "m2",
+   "x": 5.87,
+   "y": 20.01,
+   "edge": "N"
+  },
+  {
+   "name": "pl",
+   "layer": "m2",
+   "x": 2.35,
+   "y": 0.61,
+   "edge": "S"
+  },
+  {
+   "name": "a",
+   "layer": "m2",
+   "x": 14.47,
+   "y": 20.01,
+   "edge": "N"
+  },
+  {
+   "name": "pr",
+   "layer": "m2",
+   "x": 10.95,
+   "y": 0.61,
+   "edge": "S"
+  },
+  {
+   "name": "vbpc",
+   "layer": "m2",
+   "x": 2.91,
+   "y": 20.01,
+   "edge": "N"
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 10.17,
+   "y": 1.19
+  }
+ ],
+ "devices": [
+  [
+   "PCL",
+   "l2",
+   "vbpc",
+   "pl",
+   "vdd",
+   30.0,
+   3.0,
+   2
+  ],
+  [
+   "PCR",
+   "a",
+   "vbpc",
+   "pr",
+   "vdd",
+   30.0,
+   3.0,
+   2
+  ]
+ ],
+ "detail": [
+  0.35,
+  -0.09,
+  25.35,
+  20.71
+ ],
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}

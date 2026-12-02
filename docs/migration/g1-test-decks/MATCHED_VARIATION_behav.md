@@ -162,14 +162,7 @@ Runs that fail an overall limit (conditions; failed quantities with value):
 
 ## mm_params
 
-1 runs, overall limits failed in 1.
-
-| Quantity | min | max | spread (max-min)/mean |
-| --- | ---: | ---: | ---: |
-
-Runs that fail an overall limit (conditions; failed quantities with value):
-
-- iterations [1.000, 2.000, 3.000, …]: Gain_s2d [2.000, 2.000, 2.000, …], f3dB_s2d [4.243e+06, 4.243e+06, 4.243e+06, …], PM_s2d [65.509, 65.509, 65.509, …], Gain_d2s [0.500, 0.500, 0.500, …], PM_d2s [65.488, 65.488, 65.488, …], IqP [2.000e-04, 2.000e-04, 2.000e-04, …], Gain_rt [1.000, 1.000, 1.000, …], f3dB_rt [3.403e+06, 3.403e+06, 3.403e+06, …], Err_rt [8.225e-05, 8.225e-05, 8.225e-05, …]; Iref [5.000e-06, 5.000e-06, 5.000e-06, …], IR [0.760, 0.760, 0.760, …], Vref [0.490, 0.490, 0.490, …], Hdrm_s2d [1.537, 1.537, 1.537, …]
+Iterations collated by CACE (one row of lists): see the parameter file; the behavioural models carry no mismatch, so every iteration is identical.
 
 ## broken_refss_padff_params
 

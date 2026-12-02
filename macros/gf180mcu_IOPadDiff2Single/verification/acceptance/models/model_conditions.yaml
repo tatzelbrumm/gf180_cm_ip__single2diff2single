@@ -1,0 +1,4 @@
+# Condition defaults for the behavioural models of this deck (run_deck.py --model ideal / wrong); the deck's own
+# defaults name the design's devices.
+probe_ip: "@b.xdut.bsrc[i]"
+probe_in: "@b.xdut.bsnk[i]"

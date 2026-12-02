@@ -112,3 +112,102 @@ at the top. All 17 agree with the gut reports in extent and label position withi
 Exact values per pad, including the label points, are in the `.md` / `.json` files next to this one. The NMOS stubs
 are 0.5 um wide at 0.9 um pitch in two groups at the side edges; the PMOS stubs are the wide Metal1/Metal2 straps over
 the PMOS row, all ending at the same height. Everything above the stub tops is free (section 1).
+
+## 6. Variant: resistor-and-diode block moved to the right edge (2026-12-01, not the default)
+
+Asked for by the coordinator because the first pad-circuit arrays (`pmos_unit_array6` 52.3 x 116.8 um,
+`pmos_unit_array4` 38.4 x 132.8 um) do not fit D0-D3. Layouts `layout/variants/cdm_right/<cell>.gds.gz`, made by
+`scripts/move_cdm.py layout/<cell>.gds.gz <cell> layout/variants/cdm_right/<cell>.gds.gz 19.6`.
+
+- **Only a horizontal move keeps the block on its rails.** Its five supply parts reach the Metal3 rails through its
+  own Via2/Metal3 and through base-cell Via2 (one DVSS part rises on Metal2 to the DVSS rail 326-333). The rails run
+  across the full width, so a move in x keeps every tap under the same rail; a move in y does not (section 16.3 of
+  `docs/PAD_STRUCTURES.md`).
+- Moved by +19.6 um: the block, the base cell's own Metal1/Via1/Metal2/Via2 of its nets (`ana` stub, the clipped
+  wiring of its supply parts, the 30 Via2 of the DVSS tap at 326-333), the `ana` label (now at x 57.075). The limit
+  is the moved Metal1 0.27 um from the right-edge VSS ring and the block's n-well 2.2 um from the edge.
+- **PAD strap rerouted on Metal2:** the old strap (x 36.5-38.5) is kept up to y 212.1; a 2 um jog at y 210.1-212.1
+  runs to x 56.1-58.1 and a new riser goes up into the moved block. Width 2 um as before.
+
+| Name | x0 | y0 | x1 | y1 | Size (um) |
+| --- | --- | --- | --- | --- | --- |
+| D0' (device zone, one rectangle) | 2.5 | 209.75 | 39.75 | 346.75 | 37.25 x 137.0 = 5103 um2 (both pads) |
+| D1' (below the block) | 39.75 | 209.75 | 72.5 | 264.5 | 32.75 x 54.75 |
+| D2' (above the block) | 39.75 | 311.75 | 72.5 | 346.75 | 32.75 x 35.0 |
+| Metal2 free, left strip | 2.25 | 212.5 | 39.0 | 350.0 | 36.75 x 137.5 (the jog takes y 210.1-212.1) |
+
+All with the 2 um device margin of section 1. The hard edges of the strip are the left-edge VSS tap ring (COMP at x
+about 0.5) and the moved block's n-well (x 41.9): 41.4 um. `pmos_unit_array4` (38.4 um) fits there only with about
+1.5 um on each side, e.g. by sharing the block's n-well (DVDD) or with the DRC deck's actual spacings, not with the 2
+um margins. **`pmos_unit_array6` (52.3 um) cannot fit beside the block in any horizontal position** (70 - 52.3 = 17.7
+< 30.3 um of block), nor above or below it (137 - 116.8 = 20 < 43.2 um). For it, the block would have to be re-laid
+as a narrow strip (about 15 um wide) or dropped.
+
+Checks [V] (`verification/variants/cdm_right/`): Magic/netgen LVS against the unchanged reference netlists: match,
+both pads (`<cell>.magic.lvs/<cell>.lvs.out`); KLayout DRC, PDK deck: `PL.8` 1 and `DCF.1a` 1 only
+(`<cell>.klayout.lyrdb`); contact check of `scripts/pad_gut/gut_pad.py` (`named_contacts`: every contact of every named
+net before and after, the moved ones shifted back): identical for DVDD, DVSS, PAD, VSS, `ana` and all stubs
+(`<cell>.move_cdm.txt`). A first run without the base-cell Via2 left 30 Via2 uncovered (`V2.3b`); LVS had still
+matched because that DVSS tap is redundant. Free zone: `docs/variants/cdm_right/free_zone_<pad>.{md,png}`.
+
+## 7. Rail straps (2026-12-01, in the default layouts and the variant)
+
+The harness's pad-frame LVS found that inside the gutted pads the supply bands of one net were no longer joined
+(gutting removed the logic that joined them): DVDD in 4 groups (bands up to 229 | 262-285 | 294-301 | 334-341), DVSS in
+3 (up to 245 | 286-293, 302-309, 326-333 | 342-348.39), VDD in 2 (254-261 | 310-317); VSS was whole. A plain Magic
+extraction then gives `DVDD_uq0..2`, `DVSS_uq0..1`, `VDD_uq0` [V] (`scripts/rail_groups.py`; plain extraction of the old
+layout). `scripts/make_pad_layouts.py` step 4 adds three vertical Metal2 straps in the pad's top cell, each with Via2
+under the Metal3 bands of its own net only (and only where the band's Metal3 covers the via by 0.06 um; the DVDD bands
+have notches near x 72.5):
+
+| Net | Metal2 strap x | y | Via2 |
+| --- | --- | --- | --- |
+| VDD | 0.75 - 1.95 | 254.0 - 317.0 | 36, under 254-261 and 310-317 |
+| DVDD | 72.1 - 72.9 | 210.1 - 341.0 | 70, under 206-229, 262-285, 294-301, 334-341 |
+| DVSS | 73.3 - 74.1 | 230.0 - 348.39 | 55, under 230-245, 286-293, 302-309, 326-333, 342-348.39 |
+
+They lie outside the device zone and outside the free Metal2 lanes of sections 2 and 6, except that Metal2 at the
+right edge is now taken from x 71.8 (default layouts: the Metal2 lane x 52.5-74.25 of section 2 ends at 71.8). [V]:
+every supply one net (`rail_groups.py`: RAILS_JOINED, all four layouts); Magic/netgen LVS match with and without
+`extract unique notopports`, one port per supply; KLayout DRC `PL.8` + `DCF.1a` only; `gut_pad.py` contact check
+identical before and after (default layouts) and for the moved variant.
+
+## 8. Wide pads (`gf180_cm_io__asig_in_w4_4`, `gf180_cm_io__asig_out_w4_4`; 2026-12-01, COMMON_RULES "Wide pads")
+
+Symmetric, as decided by the owner (22:25): `scripts/make_pad_layouts.py ... --wide n` adds **n whole fill10 stripes on
+each side**: rails-only copies of `gf180mcu_ocd_io__fill10` (`gf180_cm_io__fill10_rails`: Metal3, Via3, Metal4, Via4,
+Metal5; XOR 0 against the PDK on those layers) at pad-local x -10(k+1) and 75+10k. The 75 um pad is unchanged in its own
+coordinates (bond pad centred, at its chip position; stubs, replica legs, resistor-and-diode block, rail straps,
+core-side pins); abutment box (-10n, 0, 75+10n, 350), cell `<pad>_w<n>_<n>`: the construction and names of
+`custom_pads/tools/make_wide_pad.py` in the harness patch (`docs/migration/padframe-fillers/fork_patches/0001`). The
+rails continue by abutment into the remaining fillers. **n = 4 for both slot 16 pads: 155 x 350 um**
+(`layout/<pad>_w4_4.gds.gz`); n stays a parameter.
+
+Free rectangles of the 155 um pads, pad-local coordinates (`docs/wide/free_zone_<pad>_w4_4.{md,png}`; rules of section 1
+plus 2 um for devices and 0.5 um for metal from the cell's side edges, the neighbouring fillers not being in the layout):
+
+| Zone | x0 | y0 | x1 | y1 | Size | Note |
+| --- | --- | --- | --- | --- | --- | --- |
+| EL (low-x strip, devices) | -38.0 | 66.0 | -2.25 | 348.0 | 35.75 x 282 = 10082 um2 | 2 um from the cell edge and from the pad's VSS tap ring (x 0-0.5) |
+| EH (high-x strip, devices) | 77.25 | 66.0 | 113.0 | 348.0 | 35.75 x 282 = 10082 um2 | 2 um from the pad's VSS tap ring (x 74.5-75) and the cell edge |
+| EL, EH (Metal1, Metal2) | -39.5 / 75.5 | 66.0 | -0.5 / 114.5 | 350.0 | 39 x 284 each | nothing on Metal1/Metal2 there yet |
+| D0-D3 (pad part) | | | | | as section 1 | unchanged |
+
+Devices about 20160 um2 in the two strips plus 7960 um2 in the pad part. The rail bands continue through both strips
+at the same y (section 3); Via2 taps are possible anywhere in the strips. The pad's VSS tap ring separates the strips
+from the pad part (it stays, with the rail straps of section 7).
+
+Checks [V] (`verification/wide/`, `verification/lvs/harness_<pad>_w4_4.magic.lvs/`,
+`verification/drc/harness_<pad>_w4_4.klayout.lyrdb`): one net per supply (`rail_groups.py`); Magic/netgen LVS against the
+pads' subcircuits: match with and without `extract unique notopports` (plain extraction: one port per supply); KLayout
+DRC, PDK deck: only coverage rules (`PL.8`, `DCF.1a` 3, `DCF.1b`, `M1.4`, `M2.4`: die densities, the empty strips);
+`gut_pad.py` contact check identical, 75 against 155 um. Harness views carry the `_w4_4` cells (LEF `ORIGIN 40 0`,
+`SIZE 155 BY 350`, `FIXED_BBOX -8000 0 23000 70000`); Magic round trip identical; with the harness patch 0001 applied to
+a scratch copy of the fork: `pad_edge_check.py --pins --absorb 4,4` `EDGE_SUMMARY ok`, `pad_abutment_check_custom.tcl`
+`WIDE ... absorbs 4 + 4 fill10`, `CUSTOM_OK`, both pads.
+
+**Note for the harness patch:** `make_wide_pad.py` copies the pad's `.mag` text and removes its `GDS_*` properties, so
+Magic writes the pad's top cell from the `.mag` geometry. Built that way from the 75 um views, the wide cell differs
+from this folder's `_w4_4` GDS [V, flat XOR]: `ESD_MK` (24/5, 2754 um2 over the output transistors) is lost, and three
+36/10 label boxes at the core edge (x 5.97, 10.33, 70.86) become Metal2 (36/0). The `_w4_4` views here keep `GDS_FILE`
+and are copied verbatim; use them, or let `make_wide_pad.py` instance the 75 um pad instead of copying its text.

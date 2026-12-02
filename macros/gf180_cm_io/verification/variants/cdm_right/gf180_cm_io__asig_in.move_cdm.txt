@@ -1,0 +1,30 @@
+PAD strap (net $20): base (36.66,140.075;38.66,208.24)
+moves with the block: net $21: m1 1, m2 2, v2 30
+moves with the block: net $22: m1 5, v1 87, m2 5
+moves with the block: net $23: m2 2
+PAD strap rerouted: jog y 148.100-150.100 (base) = 210.100-212.100 (pad), new riser x 56.260-58.260 (base), width 2.00
+ana label moved to 57,310
+contact check (gut_pad.named_contacts): net: before / after / XOR after shifting moved contacts by -dx
+  DVDD: 9883 / 9883 / 0
+  DVSS: 7370 / 7370 / 0
+  PAD: 854 / 854 / 0
+  VDD: 0 / 0 / 0
+  VSS: 2272 / 2272 / 0
+  ana: 356 / 356 / 0
+  ng0: 4 / 4 / 0
+  ng1: 4 / 4 / 0
+  ng2: 4 / 4 / 0
+  ng3: 4 / 4 / 0
+  ng4: 4 / 4 / 0
+  ng5: 4 / 4 / 0
+  ng6: 4 / 4 / 0
+  ng7: 4 / 4 / 0
+  pg0: 8 / 8 / 0
+  pg1: 4 / 4 / 0
+  pg2: 4 / 4 / 0
+  pg3: 8 / 8 / 0
+  pg4: 8 / 8 / 0
+  pg5: 4 / 4 / 0
+  pg6: 4 / 4 / 0
+  pg7: 8 / 8 / 0
+CONTACT_CHECK ok

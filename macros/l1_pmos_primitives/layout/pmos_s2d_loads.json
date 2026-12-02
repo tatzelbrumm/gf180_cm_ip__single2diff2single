@@ -1,0 +1,192 @@
+{
+ "cell": "pmos_s2d_loads",
+ "kind": "mirror_array",
+ "devices_spec": [
+  [
+   "D",
+   "dd",
+   4
+  ],
+  [
+   "LP",
+   "lp",
+   4
+  ],
+  [
+   "LN",
+   "ln",
+   4
+  ]
+ ],
+ "rows": 2,
+ "cols": 3,
+ "w": 6.0,
+ "l": 4.0,
+ "placement": [
+  [
+   "LP",
+   "D",
+   "LN"
+  ],
+  [
+   "LN",
+   "D",
+   "LP"
+  ]
+ ],
+ "bbox": [
+  0.0,
+  0.0,
+  44.02,
+  24.12
+ ],
+ "size": [
+  44.02,
+  24.12
+ ],
+ "pins": [
+  {
+   "name": "vcmfb",
+   "layer": "m2",
+   "x": 2.05,
+   "y": 23.51,
+   "edge": "N"
+  },
+  {
+   "name": "dd",
+   "layer": "m2",
+   "x": 40.57,
+   "y": 23.51,
+   "edge": "N"
+  },
+  {
+   "name": "lp",
+   "layer": "m2",
+   "x": 41.27,
+   "y": 23.51,
+   "edge": "N"
+  },
+  {
+   "name": "ln",
+   "layer": "m2",
+   "x": 41.97,
+   "y": 23.51,
+   "edge": "N"
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 22.01,
+   "y": 1.19
+  }
+ ],
+ "devices": [
+  [
+   "LP_r0c0",
+   "lp",
+   "vcmfb",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "D_r0c1",
+   "dd",
+   "vcmfb",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "LN_r0c2",
+   "ln",
+   "vcmfb",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "DE0_r0",
+   "vdd",
+   "vdd",
+   "vdd",
+   "vdd",
+   6.0,
+   4.0,
+   1
+  ],
+  [
+   "DE7_r0",
+   "vdd",
+   "vdd",
+   "vdd",
+   "vdd",
+   6.0,
+   4.0,
+   1
+  ],
+  [
+   "LN_r1c0",
+   "ln",
+   "vcmfb",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "D_r1c1",
+   "dd",
+   "vcmfb",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "LP_r1c2",
+   "lp",
+   "vcmfb",
+   "vdd",
+   "vdd",
+   12.0,
+   4.0,
+   2
+  ],
+  [
+   "DE0_r1",
+   "vdd",
+   "vdd",
+   "vdd",
+   "vdd",
+   6.0,
+   4.0,
+   1
+  ],
+  [
+   "DE7_r1",
+   "vdd",
+   "vdd",
+   "vdd",
+   "vdd",
+   6.0,
+   4.0,
+   1
+  ]
+ ],
+ "detail": [
+  0.35,
+  0.35,
+  40.35,
+  24.21
+ ],
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}

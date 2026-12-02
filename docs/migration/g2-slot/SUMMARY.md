@@ -1,0 +1,165 @@
+# g2-slot: summary
+
+Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/g2-slot`. Task `docs/launch/G2_slot_TASK.md`
+(branch `migration`). State of 2026-12-01 20:00 UTC. Every number names its output file in
+`docs/migration/g2-slot/results/` (this branch) and the command that wrote it (section 6). Schematic level only; no
+layout. Two of the four `g1-test-decks` decks run on the design (section 2, item 4).
+
+## 0. Departures and assumptions (read first)
+
+1. **Shared unit cell: not departed from.** The replica bias uses the input pad's unit devices of
+   `docs/migration/g2-input-pad/DEVICES.md` v1 (branch `claude/g2-input-pad`, `e5ac3e4`): OTA pair `pfet_06v0`
+   20u/1u nf 2 in own wells, tails 20u/4u nf 2; tree densities as the pad's.
+2. **vcm is not an IHP-style replica any more.** The coordinator set vcm as an interface value, now 1.12 V within
+   1.08 .. 1.15 V over all corners and 3.0 .. 5.5 V (`docs/migration/coordinator/LIMIT_CHANGES.md`, revised 17:57 UTC). The IHP
+   band-centre detector tracks the ring (1.10 .. 2.18 V here), so vcm is now **a bandgap current times a
+   `ppolyf_u_1k_6p0` resistor** (RVCM 1u x 209u), buffered by the unit-device OTA: a resistor ratio times a bandgap
+   voltage. Consequence: **the bandgap core runs whenever the slot is enabled**; reference selection switches the
+   bandgap's distribution legs (TSN / TSP / SPU), and the Oguey-Aebischer core stays the default reference for the
+   pads' `iref` and the replica tree. vref (input pad) is still the IHP-style fold-node replica; the input pad's need
+   is open (asked 18:45 UTC).
+3. **Bandgap tuned so its current follows the unit resistor including its temperature coefficient** (design
+   principle: I x R_unit flat; 0.785 / 0.788 / 0.789 V at -40 / 27 / 125 C, typical 3.3 V). An earlier tuning for flat
+   current was replaced.
+4. **Distribution restructured** (function kept): every output is a cascoded leg of the selected core's own PMOS
+   mirror; the IHP NMOS -> PMOS remirror gave 5 % output change from 3.0 to 5.5 V on `vdd_5v0`. IHP's spare fourth
+   output dropped for area (**for the owner**).
+5. **Supplies (`INTERFACE.md`):** all slot analog runs on the slot's `vdd_5v0` = the pads' ring `DVDD` (chip
+   `vdd5v0`) behind the slot's < 1 Ohm power gate; logic on `vdd_3v3`. `en_3v3` to the pads is made from the 5 V
+   domain with `macros/glue` `hv_inv_1`, so it is high only with both slot supplies on and `enable` = 1.
+6. **Stand-ins:** behavioural mode decoder (the one block `s16_mode`); switches = harness `analog_switch_small`,
+   level shifters = harness `sw_lvl_shift` (copied with provenance to `macros/slot_16/netlist/standins/`); pads
+   behavioural (`standins/pads_behavioural.spice`, pin lists of `pads.txt`).
+7. **Simulation choices:** slot-level decks use `.option rshunt=1e12` and linear 2.0 fF/um2 capacitors in place of
+   `cap_nmos_06v0_b` (the nonlinear model stops the transient at enable edges; DC equal to 5 digits). Block sweeps use
+   the PDK models unchanged. Every 6 V switch in my blocks is L = 1 um (criterion 2).
+
+## 1. The three first criteria
+
+**(1) Headroom at 3.0 V** (`dist_corners_oa.txt`, `dist_corners_bg.txt`, `rb_corners_oa.txt`, `slot_modes_3v0_ss.txt`)
+
+| Block | Worst joint corner at 3.0 V | Result |
+| --- | --- | --- |
+| OA core + legs | ss, -40 C | 4.334 uA at 3.0 V vs 4.396 uA at 5.5 V: -1.4 % |
+| BG core + legs | all | 3.0 -> 5.5 V: +3.6 .. +3.8 %, no collapse at 3.0 V |
+| vcm generator | all | 1.082 .. 1.102 V at 3.0 V (5.5 V: 1.123 .. 1.144 V) |
+| vref replica | all | 0.475 .. 0.792 V at 3.0 V |
+| slot, behavioural pads | ss, 27 C, 3.0 V ring | every mode correct |
+
+**(2) Device voltages at 5.5 V** (`devv_5v5_ff_m40.txt`, `devv_5v5_ss_125.txt`: every device of `slot_16`, all terminal
+pairs, OA selected, BG selected, disabled, slot 3.3 V off)
+
+- No device sees more than the 5.5 V supply on any terminal pair.
+- Full supply across drain-source: the vref follower F (L 2 um), the start-up pull-ups MS1 (L 50 um) and the
+  switches of disabled blocks; every such switch moved from the minimum length to L = 1 um ("no minimum length where
+  a device can see the full supply"); results unchanged after the move.
+- The harness's `analog_switch_small` (stand-in) has `nfet_05v0` L 0.6 um / `pfet_05v0` L 0.5 um across signals up to
+  the ring: the harness's own cell, for the glue library to judge.
+- Gate oxide: up to 5.5 V V_GS on pull-ups with V_DS = 0 (within the 6 V oxide).
+
+**(3) Pad nets outside the rails, ring up with the slot unpowered** (`crit3.txt`: each pad net forced through
+1 kOhm to -0.5 V or 5.5 V, behavioural pads removed, ring 5.0 V; run before the vcm redesign, the switch and leg
+structure on these nets is unchanged)
+
+| Slot state | Net forced | Current into the slot | Mechanism |
+| --- | --- | --- | --- |
+| powered | outp, outn, vinp, vinn | -1.0 / +1.3 uA | switch leakage |
+| powered | vcm | -9.2 / +6.2 uA | OTA output fights |
+| powered | vref to -0.5 V | -0.52 mA | the NMOS follower F sources it |
+| powered | iref to 5.5 V | +48 uA | leg drain-to-n-well diode into vdd_5v0 (5.0 V) |
+| powered | en_3v3, en_3v3_b | -0.21 / +0.46 mA | CMOS drivers on vdd_3v3 |
+| **unpowered** | outp, outn, vinp, vinn, vcm, vref to 5.5 V | **+4.6 mA** | PMOS drain-to-n-well diodes of the switches into the dead vdd_5v0 (back-powering it) |
+| unpowered | iref, en_3v3, en_3v3_b to 5.5 V | +0.42 .. +0.45 mA | the same diodes into the dead rails |
+| unpowered | any net to -0.5 V | <= 7 uA | NMOS junctions |
+
+In normal operation nothing drives these nets above the slot's rails (with the slot unpowered the pads are disabled
+and hold outp / outn at vcm = 0 V); the 4.6 mA case needs a faulty or externally driven pad.
+
+## 2. Acceptance checks of the task
+
+| # | Check | Command (section 6) | Output | Result |
+| --- | --- | --- | --- | --- |
+| 1 | first criteria | | section 1 | see there |
+| 2a | OA reference, joint corners (5 MOS with their res / moscap corners, -40 / 27 / 125 C, 3.0 / 3.3 / 5.0 / 5.5 V) | `dist_sweep.py oa` | `dist_corners_oa.txt` | 4.334 .. 5.907 uA; typical 27 C 3.3 V 4.959 uA; supply 3.0 -> 5.5 V +0.3 .. +1.4 % |
+| 2b | BG reference, same | `dist_sweep.py bg` | `dist_corners_bg.txt` | 3.904 .. 7.136 uA (follows 1 / R_unit by design); supply +3.6 .. +3.8 % |
+| 2c | start-up after a 1 us ramp, 5 MOS x 3 T x 3.0 / 5.5 V | `startup_psrr.py` | `startup_psrr.txt` | OA: 90 % within -0.41 .. +0.35 us of the ramp end; BG: -0.58 .. +0.44 us |
+| 2d | supply rejection, typical 27 C | `startup_psrr.py` | `startup_psrr.txt` | OA 0.27 / 9.1 / 10.1 %/V at 1 kHz / 100 kHz / 1 MHz (3.3 V); BG 1.5 / 1.9 / 9.1 %/V |
+| 2e | **tracking**: V = iref x R_unit (150 kOhm `ppolyf_u_1k_6p0`), joint corners | `tracking.py` | `tracking.txt` | **BG 0.777 .. 0.823 V (+-2.9 %), OA 0.654 .. 0.897 V (-12.8 .. +19.6 % of 0.75 V), constant ideal 5 uA 0.576 .. 0.995 V (-23 .. +33 %)** |
+| 2f | vcm, vref over joint corners, on-slot references vs ideal 5 uA | `rb_sweep.py oa / ideal` | `rb_corners_oa.txt`, `rb_corners_ideal.txt` | section 3 |
+| 2g | mismatch Monte Carlo, typical 27 C 3.3 V, 60 runs (`nf`, not `m`) | `mc.py` | `mc_oa.txt`, `mc_bg.txt`, `mc_rb.txt`, `mc_rb_idealfed.txt` | OA leg sigma 9.9 % abs., leg to leg 0.64 .. 0.74 %; BG sigma 1.67 %, leg to leg 0.78 %; vcm sigma 19.4 mV (1.089 .. 1.183 V); vref sigma 29 mV OA-fed, 5.2 mV with an ideal feed |
+| 2h | total slot current, `vdd_5v0`, slot_16 with behavioural pads | `slot_modes.py` | `slot_modes_*.txt` | OA selected 39.5 (3.0 V ss) / 44.3 (3.3 V) / 46.0 (5.0 V) / 53.4 uA (5.5 V ff); BG selected 34.5 / 42.2 / 44.0 / 56.4 uA; 10 uA of it into the pads; `vdd_3v3` 0.66 uA; disabled <= 0.01 uA |
+| 3 | modes and power-down at slot level | `slot_modes.py <ring> <corner>` | `slot_modes_3v3.txt`, `_5v0`, `_3v0_ss`, `_5v5_ff` | **pass**: default, key only, wrong key, swap (round trip -0.100 V), mon (buses show outp / outn), feed (+0.200 V from the buses), ext (vcm / vref 1.25 / 0.55 V from the buses), BG select, disabled (pads' vcm / vref held at 0 V), slot 5 V off, both off. **Fail-safe gap** with slot 3.3 V off and 5 V on (open problem 1) |
+| 4a | `g1-test-decks` deck `pad_ref_rb` on the design (model `models/pad_ref_rb_g2slot.spice`, generated by `scripts/g2slot/make_deck_model.py`: bandgap core + vcm leg + `pad_ref_rb` + behavioural 3.3 -> 5 V enable shift behind the deck's pin list) | `python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/pad_ref_rb/pad_ref_rb.yaml --model g2slot -j 4` | `macros/slot_16/verification/acceptance/pad_ref_rb/results/g2slot/summary.md` | **vcm passes every IHP band at every supply (1.118 .. 1.183 V)**; disabled state passes. **Fail:** supply current 32.2 uA vs 25 uA at 3.0 / 3.3 V (includes the bandgap core and vcm leg, about 20 uA, which the IHP replica did not have; 5 V limit 38 uA passes); vref above the IHP temperature bands (27 C: 0.570 .. 0.657 V vs 0.47 .. 0.51 V; the input pad's need is open); mismatch rows against the IHP vcm band 1.2 .. 1.32 V (now 1.1 .. 1.2 V by LIMIT_CHANGES: 1.082 .. 1.164 V) and vref band. Limits not changed |
+| 4b | `g1-test-decks` deck `en_ctrl` on the design (model `models/en_ctrl_g2slot.spice`: `s16_ctrl` behind the deck's pins, refsel = dig_in6 with the key held valid) | `python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml --model g2slot -j 4` | `macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md` | **pass**: en_3v3 / en_3v3_b / sel_bg in every case incl. supplies off, delays 1.1 .. 2.4 ns, en_3v3 low 3 us after vdd_5v0 goes off. **Fail:** static current in case 4 (slot 3.3 V off, 5 V on): 66 uA from vdd_5v0 (sf, 125 C), 0.92 uA from vdd_3v3 (limits 364 / 240 nA): the shifter latches (open problem 1) |
+| 4c | decks `roundtrip`, `matched` | | | not run (need the pad netlists in the slot; next step) |
+
+## 3. vcm and vref against what the pads need
+
+(`rb_corners_oa.txt`, `rb_corners_ideal.txt`; joint corners per supply)
+
+| Ring | vcm, on-slot (BG x RVCM 209 um) | vcm if fed by a constant 5 uA | interface value | vref (input pad, replica) |
+| --- | --- | --- | --- | --- |
+| 3.0 V | 1.082 .. 1.102 V | 0.802 .. 1.385 V | 1.08 .. 1.15 V (1.12 V) | 0.475 .. 0.792 V |
+| 3.3 V | 1.088 .. 1.108 V | 0.802 .. 1.385 V | 1.08 .. 1.15 V (1.12 V) | 0.478 .. 0.795 V |
+| 5.0 V | 1.115 .. 1.135 V | 0.802 .. 1.385 V | 1.08 .. 1.15 V (1.12 V) | 0.493 .. 0.813 V |
+| 5.5 V | 1.123 .. 1.144 V | 0.802 .. 1.385 V | 1.08 .. 1.15 V (1.12 V) | 0.499 .. 0.820 V |
+
+All 60 joint corners inside the revised window 1.08 .. 1.15 V (LIMIT_CHANGES 17:57): 1.082 .. 1.144 V, margins
++2.4 / +5.7 mV. The spread is mostly the bandgap's supply dependence (+3.7 % from 3.0 to 5.5 V). Mismatch sigma about
+19 mV (bandgap sigma 1.67 %) is not inside the window at 3 sigma. Halving it needs about twice the bandgap mirror area (open 3).
+
+## 4. Open problems
+
+1. **Fail-safe of the level shifters:** with `vdd_3v3` off and `vdd_5v0` on (`enable` = 1), the cross-coupled
+   shifters (stand-in `sw_lvl_shift`; `macros/glue` `level_shift_5v` is the same latch) come up in a random state:
+   references on (43 .. 64 uA) and monitor switches closed onto `analog_bus0/1` (`slot_modes_*.txt`, `v3_off_en1`);
+   in the `en_ctrl` deck the control alone draws up to 66 uA from vdd_5v0 in that state.
+   The pads stay disabled. Needs a shifter that resets low without `vdd_3v3` (asked of `l1-logic-macros`).
+2. **Input pad's vref:** replica 0.48 .. 0.82 V; the input pad's operating point uses 1.0 V; asked.
+3. **vcm margins:** corners fit 1.08 .. 1.15 V with 2.4 / 5.7 mV to spare; mismatch sigma about 19 mV does not fit
+   at 3 sigma. Reducing the bandgap's 3.7 % supply dependence would widen the margins (NB's V_DS follows vdd; a cascode
+   does not fit the 3.0 V headroom).
+4. **Area:** under-art estimate about 16600 um2 for 17000 um2 with RVCM, CB, the bypass capacitors and the control
+   outside the box (`DEVICES.md` v3); no room to enlarge the bandgap mirror or the OA devices.
+5. **OA reference mismatch sigma 9.9 %** of its absolute current; leg to leg 0.7 %, so pads and replica tree track.
+6. IHP's spare fourth distribution output dropped; the bandgap now always runs (+15 uA in OA mode).
+7. Unused harness inputs (`dig_in7..23`, `clk`, `reset`, `ibias0/1`, `vbias`) open; tie-offs with the final modes.
+8. Sheets: the top-level sheet `macros/slot_16/schematic/xschem/slot_16.sch` exists (block level, generated from the
+   netlist; `check_slot16_sheet.py`: 28 instances, MISMATCHES 0). The blocks have symbols only; their transistor-level
+   sheets are not drawn yet (the netlists are the source). The sheet could not be rendered to an image here (no display).
+
+## 5. Files
+
+| Block | Netlist |
+| --- | --- |
+| Oguey-Aebischer core | `macros/oa_core_pd/netlist/source/oa_core_pd.spice` |
+| bandgap core | `macros/bg_core_pd/netlist/source/bg_core_pd.spice` |
+| distribution | `macros/bias_dist_pd/netlist/source/bias_dist_pd.spice` |
+| replica bias (vcm, vref) | `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice` |
+| control | `macros/s16_ctrl/netlist/source/s16_ctrl.spice` |
+| slot top | `macros/slot_16/netlist/source/slot_16.spice` (+ `netlist/standins/`); sheet `macros/slot_16/schematic/xschem/slot_16.sch` with block symbols `macros/<block>/schematic/xschem/<block>.sym` |
+| interface, devices | `docs/migration/g2-slot/INTERFACE.md`, `DEVICES.md` (v3) |
+
+## 6. Rerun everything
+
+```
+cd scripts/g2slot ; R=../../docs/migration/g2-slot/results
+python3 dist_sweep.py $R/dist_corners_oa.json oa > $R/dist_corners_oa.txt
+python3 dist_sweep.py $R/dist_corners_bg.json bg > $R/dist_corners_bg.txt
+python3 tracking.py                                    # $R/tracking.txt / .json (needs the two dist files)
+python3 rb_sweep.py oa $R/rb_corners_oa.json > $R/rb_corners_oa.txt
+python3 rb_sweep.py ideal $R/rb_corners_ideal.json > $R/rb_corners_ideal.txt
+python3 slot_modes.py 3.3 typical $R/slot_modes_3v3.json > $R/slot_modes_3v3.txt      # also 5.0 typical, 3.0 ss, 5.5 ff
+python3 startup_psrr.py $R/startup_psrr.txt
+python3 mc.py oa 60 3.3 $R/mc_oa.json > $R/mc_oa.txt   # also bg, rb
+python3 devv.py 5.5 ff -40 default,bg_select,disabled > $R/devv_5v5_ff_m40.txt
+python3 crit3.py $R/crit3.json > $R/crit3.txt
+python3 devices_table.py <the four block netlists>     # tables of DEVICES.md
+python3 gen_slot16_sheet.py && python3 check_slot16_sheet.py   # top sheet and symbols; MISMATCHES 0
+python3 make_deck_model.py                             # model for the g1-test-decks pad_ref_rb deck, then from the repo root:
+#   python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/pad_ref_rb/pad_ref_rb.yaml --model g2slot -j 4
+#   python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml --model g2slot -j 4
+```
+
+ngspice of the container, models `/foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice`; `scripts/g2slot/simlib.py`
+applies each MOS corner jointly with its resistor and MOS-capacitor corner.

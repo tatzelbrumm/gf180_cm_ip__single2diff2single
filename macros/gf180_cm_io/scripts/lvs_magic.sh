@@ -9,7 +9,8 @@
 # (DVDD_uq0, ...) and the cell no longer has one DVDD pin. The PDK pad netlist declares them .GLOBAL for the same
 # reason. With notopports, same-named top-level ports stay one net. netgen setup: netgen_setup_pads.tcl next to this
 # script (the PDK setup without parallel merging of *_dss devices; reason in that file), or $NETGEN_SETUP.
-# MATCH requires "Circuits match uniquely" and no property errors.
+# MATCH requires "Circuits match uniquely" and no property errors. NOTOPPORTS=0 in the environment runs without
+# "extract unique notopports" (the harness's way; the pads with rail straps pass both ways).
 #
 # usage: lvs_magic.sh <layout.gds[.gz]> <layout top cell> <schematic.spice> <schematic subckt> <outdir>
 # result: <outdir>/<top>.lvs.out (netgen report), <outdir>/<top>.ext.spc (extracted netlist); last line printed:
@@ -18,6 +19,9 @@ set -u
 HERE=$(dirname "$(realpath "$0")")
 GDS=$(realpath "$1"); TOP=$2; SCH=$(realpath "$3"); SUB=$4; OUT=$(realpath -m "$5")
 PDKT=${PDK_ROOT:-/foss/pdks}/${PDK:-gf180mcuD}/libs.tech
+# NOTOPPORTS=0: plain extraction as the harness does it (same-named labels on separate nets become <name>_uq<n>);
+# since the rail straps (make_pad_layouts.py step 4) the pads must pass this way too
+if [ "${NOTOPPORTS:-1}" = "0" ]; then UNIQ="# extract unique notopports not used"; else UNIQ="extract unique notopports"; fi
 mkdir -p "$OUT"; cd "$OUT" || exit 2
 case "$GDS" in *.gz) gunzip -c "$GDS" > "$TOP.lvstmp.gds" ;; *) cp "$GDS" "$TOP.lvstmp.gds" ;; esac
 cat > "ext_$TOP.tcl" <<EOF
@@ -36,7 +40,7 @@ extract no capacitance
 extract no coupling
 extract no resistance
 extract no length
-extract unique notopports
+$UNIQ
 extract all
 ext2spice lvs
 ext2spice -o $TOP.ext.spc

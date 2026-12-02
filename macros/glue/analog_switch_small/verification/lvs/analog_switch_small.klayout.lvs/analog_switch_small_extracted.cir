@@ -1,0 +1,33 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 17:30
+
+.SUBCKT analog_switch_small avdd avss dvdd dvss enable in out
+M$1 dvdd \$18 \$17 dvdd pfet_03v3 L=1.03U W=1.08U AS=0.5292P AD=0.4752P
++ PS=3.14U PD=3.04U
+M$2 \$13 \$7 dvdd dvdd pfet_03v3 L=0.28U W=5.52U AS=1.6836P AD=1.794P PS=9.34U
++ PD=9.5U
+M$6 \$7 enable dvdd dvdd pfet_03v3 L=0.28U W=5.52U AS=1.6836P AD=1.794P
++ PS=9.34U PD=9.5U
+M$10 in \$6 out avdd pfet_05v0 L=0.5U W=24U AS=7.32P AD=7.32P PS=32.44U
++ PD=32.44U
+M$14 avdd \$16 \$11 avdd pfet_05v0 L=0.5U W=0.5U AS=0.22P AD=0.13P PS=1.88U
++ PD=1.02U
+M$15 \$16 \$11 avdd avdd pfet_05v0 L=0.5U W=0.5U AS=0.13P AD=0.22P PS=1.02U
++ PD=1.88U
+M$16 \$8 \$6 avdd avdd pfet_05v0 L=0.5U W=4U AS=1.4P AD=1.04P PS=7.4U PD=5.04U
+M$18 \$6 \$11 avdd avdd pfet_05v0 L=0.5U W=4U AS=1.04P AD=1.4P PS=5.04U PD=7.4U
+M$20 \$18 \$17 dvss dvss nfet_03v3 L=1.03U W=1U AS=0.49P AD=0.44P PS=2.98U
++ PD=2.88U
+M$21 \$13 \$7 dvss dvss nfet_03v3 L=0.28U W=4U AS=1.22P AD=1.3P PS=7.44U PD=7.6U
+M$25 \$7 enable dvss dvss nfet_03v3 L=0.28U W=4U AS=1.22P AD=1.3P PS=7.44U
++ PD=7.6U
+M$29 avss \$13 \$16 avss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U
++ PD=4.88U
+M$30 out \$8 in avss nfet_05v0 L=0.6U W=24U AS=7.32P AD=7.32P PS=32.44U
++ PD=32.44U
+M$34 \$8 \$6 avss avss nfet_05v0 L=0.6U W=2U AS=0.7P AD=0.52P PS=4.4U PD=3.04U
+M$36 \$6 \$11 avss avss nfet_05v0 L=0.6U W=2U AS=0.52P AD=0.7P PS=3.04U PD=4.4U
+M$38 avss \$7 \$11 avss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U
++ PD=4.88U
+D$39 dvss enable diode_nd2ps_03v3 A=0.209P P=1.83U
+D$40 enable dvdd diode_pd2nw_03v3 A=0.2295P P=1.93U
+.ENDS analog_switch_small

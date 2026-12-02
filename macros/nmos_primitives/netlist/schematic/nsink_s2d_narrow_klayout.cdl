@@ -1,0 +1,9 @@
+* reference netlist of nsink_s2d_narrow for KLayout LVS (gf180prim)
+.SUBCKT nsink_s2d_narrow x y xc vbn vss yc
+M0 vbn vbn vss vss nfet_06v0 W=6u L=6u
+M1 vss vbn vss vss nfet_06v0 W=78u L=6u
+M2 vss vbn x vss nfet_06v0 W=30u L=6u
+M3 vss vbn xc vss nfet_06v0 W=18u L=6u
+M4 vss vbn y vss nfet_06v0 W=30u L=6u
+M5 vss vbn yc vss nfet_06v0 W=18u L=6u
+.ENDS nsink_s2d_narrow

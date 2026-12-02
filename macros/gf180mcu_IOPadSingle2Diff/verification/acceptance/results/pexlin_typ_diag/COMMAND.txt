@@ -1,0 +1,2 @@
+python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml --model pexlin --tag typ_diag -p enable_params tran_params
+started 2026-12-02T00:00:19+00:00, CACE exit code 0

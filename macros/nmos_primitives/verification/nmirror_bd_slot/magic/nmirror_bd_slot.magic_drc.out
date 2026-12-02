@@ -1,0 +1,17 @@
+[INFO] Running DRC of </home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/layout/gds/nmirror_bd_slot.gds>.
+[INFO] Results are put into </home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/verification/nmirror_bd_slot/magic>.
+[INFO] Launching Magic DRC...
+---
+[INFO] Magic DRC is clean!
+---
+CONGRATULATIONS! No DRC errors in <nmirror_bd_slot> found!
+      .-"""""-.
+    .'  _   _  '.
+   /   (o) (o)   \
+  |       <       |
+  |    \_____/    |
+   \             /
+    '.         .'
+      '-.....-'
+---
+[DONE] Bye!

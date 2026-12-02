@@ -1,0 +1,40 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* bias_dist_pd (gf180mcuD, 6 V devices, g2-slot 2026-12-01): current distribution with reference selection of
+* slot 16. Function of the IHP macros/bias_dist_pd (branch claude/c4-replica-bias), structure changed:
+*  - every output is a pair of cascoded PMOS legs, one on the Oguey-Aebischer core's gate lines (vpg_oa / vpc_oa,
+*    PO<j> / POC<j>), one on the bandgap core's (vpg_bg / vpc_bg, PB<j> / PBC<j>), drains joined. The selected core
+*    is enabled, the other one is powered down (its vpg pulled to vdd), so its legs carry nothing: selection =
+*    which core is enabled. Each output is one mirror away from the core's diode (IHP: three mirrors), and the
+*    legs have the same cascode arrangement as the core's own branches, so their Vds equal the diode's at any supply.
+*  - output switch PS<j>: PMOS in series (gate en<j>_b: 0 V = on, vdd = off).
+*  - supply: the slot's vdd_5v0 (= the pads' ring DVDD behind the slot's power gate).
+* Ports: vdd vss vpg_oa vpc_oa vpg_bg vpc_bg iout0 iout1 iout2 en0_b en1_b en2_b
+*   iout0 = replica bias (pad_ref_rb), iout1 = S2D pad iref, iout2 = D2S pad iref. (IHP had a fourth, spare output;
+*   dropped for the area under the papst_text art, g2-slot 2026-12-01.)
+*   iout<j>: 5 uA sourced into an NMOS diode.  en<j>_b: 5 V levels.
+* Leg sizes: OA leg = 20 units of the OA core's P0 (unit W 4u L 4u, cascode unit W 1u L 1u);
+*            BG leg = one branch of the BG core (bg_core_pd PB / PBC: W 24u L 4u nf 4, cascode W 12u L 1u nf 2).
+.subckt bias_dist_pd vdd vss vpg_oa vpc_oa vpg_bg vpc_bg iout0 iout1 iout2 ivcm en0_b en1_b en2_b selbg selbg_b
+.param wpu=4u lpm=4u lpc=1u wbo=24u lbo=4u wbc=12u lbc=1u
+XPO0 co0 vpg_oa vdd vdd pfet_06v0 W={20*wpu} L={lpm} nf=20
+XPOC0 d0 vpc_oa co0 vdd pfet_06v0 W={5*wpu} L={lpc} nf=5
+XPB0 cb0 vpg_bg vdd vdd pfet_06v0 W={wbo} L={lbo} nf=4
+XPBC0 d0 vpcl cb0 vdd pfet_06v0 W={wbc} L={lbc} nf=2
+XPS0 iout0 en0_b d0 vdd pfet_06v0 W=4u L=1u nf=1
+XPO1 co1 vpg_oa vdd vdd pfet_06v0 W={20*wpu} L={lpm} nf=20
+XPOC1 d1 vpc_oa co1 vdd pfet_06v0 W={5*wpu} L={lpc} nf=5
+XPB1 cb1 vpg_bg vdd vdd pfet_06v0 W={wbo} L={lbo} nf=4
+XPBC1 d1 vpcl cb1 vdd pfet_06v0 W={wbc} L={lbc} nf=2
+XPS1 iout1 en1_b d1 vdd pfet_06v0 W=4u L=1u nf=1
+XPO2 co2 vpg_oa vdd vdd pfet_06v0 W={20*wpu} L={lpm} nf=20
+XPOC2 d2 vpc_oa co2 vdd pfet_06v0 W={5*wpu} L={lpc} nf=5
+XPB2 cb2 vpg_bg vdd vdd pfet_06v0 W={wbo} L={lbo} nf=4
+XPBC2 d2 vpcl cb2 vdd pfet_06v0 W={wbc} L={lbc} nf=2
+XPS2 iout2 en2_b d2 vdd pfet_06v0 W=4u L=1u nf=1
+XTSN vpc_bg selbg vpcl vss nfet_06v0 W=1u L=1u nf=1
+XTSP vpc_bg selbg_b vpcl vdd pfet_06v0 W=1u L=1u nf=1
+XSPU vpcl selbg vdd vdd pfet_06v0 W=1u L=1u nf=1
+XPBV cbv vpg_bg vdd vdd pfet_06v0 W={wbo} L={lbo} nf=4
+XPBCV ivcm vpc_bg cbv vdd pfet_06v0 W={wbc} L={lbc} nf=2
+.ends bias_dist_pd

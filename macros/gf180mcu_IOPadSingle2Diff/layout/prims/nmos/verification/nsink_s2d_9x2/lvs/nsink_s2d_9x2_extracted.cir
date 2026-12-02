@@ -1,0 +1,10 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 22:56
+
+.SUBCKT nsink_s2d_9x2 vbn vss x xc y yc
+M$1 vss vbn yc vss nfet_06v0 L=6U W=18U AS=6.48P AD=5.4P PS=26.16U PD=19.8U
+M$2 vss vbn vss vss nfet_06v0 L=6U W=114U AS=43.92P AD=45P PS=182.64U PD=189U
+M$4 y vbn vss vss nfet_06v0 L=6U W=30U AS=11.16P AD=12.24P PS=45.72U PD=52.08U
+M$8 x vbn vss vss nfet_06v0 L=6U W=30U AS=11.16P AD=10.08P PS=45.72U PD=39.36U
+M$10 xc vbn vss vss nfet_06v0 L=6U W=18U AS=5.4P AD=6.48P PS=19.8U PD=26.16U
+M$35 vss vbn vbn vss nfet_06v0 L=6U W=6U AS=2.88P AD=1.8P PS=12.96U PD=6.6U
+.ENDS nsink_s2d_9x2
