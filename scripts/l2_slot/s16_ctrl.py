@@ -143,8 +143,13 @@ RIGHT = ["enable", "d0", "d1", "d2", "d3", "d4", "d5", "d6", "vdd3", "bus0", "bu
 TOP = {"vcm_rb": (240.0, 340.0), "vref_rb": (240.0, 340.0), "en5": (300.0, 640.0), "en5_b": (300.0, 640.0),
        "oa5": (540.0, 676.0), "oa5_b": (540.0, 676.0), "bs5": (540.0, 676.0), "bs5_b": (540.0, 676.0),
        "vss": (676.0, 700.0), "vdd5": (676.0, 700.0)}
+# west ports at the positions of the last slot build that routed (f9fb151): adjacent ports crowd the 8.7 um channel
+# between the slot edge and the block, through which they reach the pads' pins
+LEFT_AT = {"vref_pad": 33.95, "vcm_pad": 34.65, "vinp": 37.45, "vinn": 38.15, "en_3v3_b": 42.35, "en_3v3": 43.75,
+           "outn": 45.15, "outp": 47.25}
 for n in LEFT:
-    B.PORTS[n] = ("left", 2.0, H - 2.0)
+    B.PORTS[n] = ("left", LEFT_AT[n] - 0.05, LEFT_AT[n] + 0.05) if os.environ.get("CTRL_LEFT_FIXED") else \
+        ("left", 2.0, H - 2.0)
 for n in RIGHT:
     B.PORTS[n] = ("right", 2.0, H - 2.0)
 for n, (a, b) in TOP.items():
@@ -194,10 +199,11 @@ def write_ref():
 
 if __name__ == "__main__":
     write_ref()
-    out = os.path.join(MAC, "layout", "klayout", "s16_ctrl.gds")
-    first = []
+    od = os.environ.get("CTRL_OUT_DIR", os.path.join(MAC, "layout", "klayout"))
+    out = os.path.join(od, "s16_ctrl.gds")
+    first = [n for n in os.environ.get("CTRL_FIRST", "").split(",") if n]
     for attempt in range(12):
-        r = B.build(out, os.path.join(MAC, "layout", "klayout", "s16_ctrl_route.json"), first)
+        r = B.build(out, os.path.join(od, "s16_ctrl_route.json"), first)
         bad = [f.split(":")[0] for f in r["failed"]]
         print(f"attempt {attempt}: failed {r['failed']} ({r['time_s']} s)", flush=True)
         if not bad:
