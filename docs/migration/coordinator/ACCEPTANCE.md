@@ -254,3 +254,10 @@ against migration's output pad empty (only restored 36/10 texts in comp018green_
 
 Coordinator rerun on the committed GDS: DRC 743 rules {}; check_box PASS; lvs_compare MATCH; lvs_equiv_all slot/ctrl
 MATCH, N1..N5 MISMATCH; `check_pad_pins.py` against h-harness's package slot_16.gds (claude/h-harness): PAD PINS PASS.
+
+## 2026-12-02 11:50 UTC: l2-output-pad DVSS / VSS separation (`claude/l2-output-pad`, 2 Dec 11:00) — ACCEPTED, merged
+
+Coordinator rerun (clean worktree, full rebuild): rebuild XOR 0 vs committed; vs migration only layer 23/5 (ISOSUB)
+differs; DRC coverage only; connectivity no open / short; Magic/netgen LVS against the reference with separate DVSS
+and VSS: "Circuits match uniquely", extracted subckt ports DVDD DVSS PAD VDD VSS + signals; lvs_equiv match; ESD
+contacts PASS; pdk_cells_check SAME; edge check ok. Fixes the cell-level LVS failure in h-harness's pad frame.
