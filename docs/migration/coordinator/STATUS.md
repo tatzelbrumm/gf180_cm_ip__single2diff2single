@@ -188,3 +188,9 @@ behavioural version within 2 mV / 5 nA. Netlist `macros/s16_ctrl/netlist/source/
 `docs/migration/g2-slot/CONTROL_PINLIST.md`. `ls_up_fs` not yet merged: coordinator rerun found a power-up glitch
 (100 us vdd_5v0 ramp, output up to 2.2 V at fs corners); l1-logic-macros fixing. Replica-bias current over corners
 24..46 uA: proposal for the owner in LIMIT_CHANGES.
+
+**2026-12-02 05:58 UTC.** g2-input-pad (`claude/g2-input-pad`): deck with fixed templates on the back-annotated
+netlist: 86 of 92 rows pass; the 6 fails are the input window / INL at the deck's fixed vcm 1.2 V (open owner item);
+CM phase margin 70.9..79.2 deg now passes. Enable/tran from the linear-cap model (simulator limit). On the extracted
+netlist the enable test stalls / gives a non-physical -16.9 V: given to l2-input-pad. Fault 2 deck row (kA into the
+pad diode from an ideal source): note for g1-test-decks. `ls_up_fs` merged (05:58); g2-slot control rerun running.
