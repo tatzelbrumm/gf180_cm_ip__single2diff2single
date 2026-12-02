@@ -12,6 +12,32 @@ The design has the shifter's inputs swapped (XM8 gate ls_inn, XM1 gate ls_inp): 
 | VDD (and en_3v3) off at 20 us while enabled | 10 | **10** (latched; the keeper would fix it, held) | = DVDD | 1.11 .. 1.12 V, 1.12 mA | 1.23 .. 1.33 mA |
 | normal disabled (VDD on, en_3v3 = 0) | 10 | 0 | <= 37 nV | <= 0.94 uV | <= 6.2 nA |
 
+**VDD comes back** (`vddback0` / `vddback1` in `powerup_ls.csv`, all corners, DVDD 3.0 / 5.5 V): enabled, VDD and
+en_3v3 off at 20 us, VDD back at 60 us. With en_3v3 = 0 the pad is disabled again in 10 / 10 (en_hv <= 1e-8 x DVDD,
+ring 10 .. 23 nA at 100 us, peak after the return 0.67 uA); with en_3v3 = 1 it is enabled in 10 / 10 (pad 1.12 V,
+ring 1.23 .. 1.33 mA). The shifter follows the command once VDD is back.
+
+**On the extracted layout** (`powerup_ls_pex.csv`; l2-output-pad's `verification/pex/gf180mcu_IOPadDiff2Single.pex.spice`
+from migration at 3b7568e, Magic, DVSS = VSS; Miller caps linear; 2 ms per run). The layout predates the swap, but with
+VDD off both shifter inputs are dead, so the latch powers up the same in both wirings; the table reads its output as
+the swapped design would. The latch nodes carry more parasitic capacitance on ls_s1n than on ls_net1 (26.4 against
+15.0 fF in total; to VSS 6.44 against 2.62 fF), more than the 2 .. 5 fF flip point above. Result: the pair resolves with
+ls_net1 HIGH, and ls_s1n is left undriven (XM1 is off with VDD down), its level set by leakage:
+
+| corner | ls_s1n after 2 ms (DVDD 3.0 / 5.5 V) | pad after the swap |
+|---|---|---|
+| tt 27 C, ss -40 C, ff -40 C | 1.39 .. 1.53 / 2.59 .. 2.79 V (mid-supply, still drifting) | disabled (the next inverter still reads it high) |
+| ss 125 C | 1.31 .. 1.34 / 2.45 .. 2.52 V | **ENABLED** (4 / 4) |
+| ff 125 C, 1 us ramp | 0 V within 200 us | **ENABLED** (2 / 2) |
+| ff 125 C, 100 us ramp | = DVDD | disabled |
+
+6 / 20 runs come up enabled. Where it comes up disabled, ls_s1n sits at mid-supply and the next inverter (XM4 / XM3)
+conducts through: 51 uA from DVDD at tt 27 C, 3.0 V (device currents at 99 us). So on the layout as drawn, the swap
+alone does not make the power-up state safe.
+
+**The keeper on the extracted layout** (`powerup_ls_pex_keep.csv`, trial: pfet 0.5 / 50 um from DVDD to ls_s1n, gate
+VSS, added to the extracted netlist): ls_s1n = DVDD and the pad disabled in 20 / 20, no mid-supply node.
+
 **Margin of the power-up state.** A capacitor from ls_s1n to DVSS holds s1n back and pushes the latch towards the
 state that now means enabled (case `ramp_kick`): 0.5 / 1 / 2 fF: off in 20 / 20; 5 fF: ON in 20 / 20 (`powerup_ls_kick.csv`); 10 fF: ON in
 20 / 20 (`powerup_ls.csv`). So the power-up state rests on a capacitive asymmetry of a few fF between ls_s1n and ls_net1,
