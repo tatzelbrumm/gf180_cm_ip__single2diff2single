@@ -17,6 +17,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glue_sim as g
 
 INV = "gf180mcu_as_sc_mcu7t3v3__inv_2"
+# DUAL = True: the cell has the complementary input in_b (ports vddh vss in in_b out out_b); the bench makes in_b from
+# in with a second Avalon inv_2 on the slot's 3.3 V, as the slot's decoder does.
+DUAL = os.environ.get("LSFS_DUAL", "0") == "1"
 VSLOT = [3.0, 3.3]
 
 
@@ -24,7 +27,9 @@ def _head(net, corner, temp):
     return (f"* ls_up_fs testbench {corner} {temp} C\n.include {net}\n.include {g.STDCELLS}\n{g.models(corner)}"
             f".temp {temp}\n.option gmin=1e-15 reltol=1e-4 abstol=1e-14\n"
             # slot driver: in = NOT sin on the slot's 3.3 V
-            f"Xdrv vs vs 0 0 in sin {INV}\nX1 vh 0 in out outb ls_up_fs\nCo out 0 50f\nCob outb 0 50f\n")
+            f"Xdrv vs vs 0 0 in sin {INV}\n" +
+            (f"Xdrvb vs vs 0 0 inb in {INV}\nX1 vh 0 in inb out outb ls_up_fs\n" if DUAL else "X1 vh 0 in out outb ls_up_fs\n") +
+            "Co out 0 50f\nCob outb 0 50f\n")
 
 
 def _fun(job):
