@@ -114,3 +114,10 @@ Rerun in a clean worktree; slot art from `tatzelbrumm/gf180_cm_slot16` (`final/g
 
 Open (session's list): s16_bg vss tie to the shield (substrate only today), supply straps, pad nets + RB0..RB3,
 control row, bypass caps, s16_bg extraction, corners.
+
+## 2026-12-02 05:15 UTC: l2-input-pad, one PR boundary (`claude/l2-input-pad`, 2 Dec 04:32) — ACCEPTED, merged
+
+Coordinator check: no geometry change against the 04:25-accepted layout (XOR empty on every layer; the 16 removed
+boundaries lay inside the kept one), one top cell; the fork's edge check (`wide-custom-pads-cm`,
+`custom_pads/tools/pad_edge_check.py --pins --absorb 4,4`) gives EDGE_SUMMARY ok with 2 warnings (Metal2 tap straps
+absent at the wide edges, as in the frame's rails-only stripe).
