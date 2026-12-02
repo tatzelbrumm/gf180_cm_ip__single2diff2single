@@ -54,9 +54,12 @@ def write_sch(cell):
         else:
             ports = subckt_ports(f"{ROOT}/macros/slot_16/netlist/standins/glue_cells.spice", sub)
         pins = {p: (x, y) for p, x, y in sym_pins(sub)}
-        E.append(f"C {{{sub}.sym}} {x0} {y0} 0 0 {{name={name}}}")
+        # ports without a pin are the symbol's 'extra' attributes (e.g. level_shift_5v: vdd=, vss=)
+        attrs = "".join(f" {p}={net}" for p, net in zip(ports, conns) if p not in pins)
+        E.append(f"C {{{sub}.sym}} {x0} {y0} 0 0 {{name={name}{attrs}}}")
         for p, net in zip(ports, conns):
-            x, y = pins[p]; lab(x0 + x, y0 + y, net)
+            if p in pins:
+                x, y = pins[p]; lab(x0 + x, y0 + y, net)
     open(f"{OUT}/{cell}.sch", "w").write("\n".join(E) + "\n")
 
 if __name__ == "__main__":

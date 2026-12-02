@@ -31,7 +31,7 @@ def header(corner="typical", res=None, cap=None, temp=27, mc=False):
     return "\n".join(s) + "\n"
 
 
-def run_deck(text, timeout=600, keep=None):
+def run_deck(text, timeout=int(os.environ.get("G2_TIMEOUT", "600")), keep=None):
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, "deck.spice")
         open(p, "w").write(text)

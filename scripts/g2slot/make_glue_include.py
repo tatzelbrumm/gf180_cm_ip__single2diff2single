@@ -1,10 +1,10 @@
 """Writes macros/slot_16/netlist/standins/glue_cells.spice: the top subcircuit of each glue cell the control uses, cut
 from macros/glue/<cell>/netlist/schematic/<cell>_magic.spice (each of those files also carries the whole Avalon library,
-which the decks include once from the PDK instead), and ls_up_fs from macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice.
+which the decks include once from the PDK instead). ls_up_fs is not used (owner decision 2026-12-02: infrastructure shifters only).
 """
 import os, subprocess, hashlib
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
-CELLS = ["std_inv_2", "std_nand2_2", "std_nor2_2", "std_tiel_4", "std_tieh_4", "xgate", "hv_inv_1"]
+CELLS = ["std_inv_2", "std_nand2_2", "std_nor2_2", "std_tiel_4", "std_tieh_4", "xgate", "hv_inv_1", "level_shift_5v"]
 
 def first_subckt(text, name):
     out, on = [], False
@@ -24,9 +24,5 @@ for c in CELLS:
     t = open(p).read()
     parts.append(f"* from macros/glue/{c}/netlist/schematic/{c}_magic.spice, sha256 {hashlib.sha256(t.encode()).hexdigest()[:16]}")
     parts.append(first_subckt(t, c))
-p = f"{ROOT}/macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice"
-t = open(p).read(); src = "macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice"
-parts.append(f"* ls_up_fs from {src}, sha256 {hashlib.sha256(t.encode()).hexdigest()[:16]}")
-parts.append(first_subckt(t, "ls_up_fs"))
 open(f"{ROOT}/macros/slot_16/netlist/standins/glue_cells.spice", "w").write("\n".join(parts) + "\n")
 print("ok")

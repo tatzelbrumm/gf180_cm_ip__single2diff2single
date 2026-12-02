@@ -5,11 +5,15 @@
 * macros/slot_7/netlist/source/slot_7.spice) plus the reference select. Every cell is from the glue library macros/glue
 * (session l1-logic-macros); no logic cell is designed here:
 *   std_inv_2 (VDD VSS A Y), std_nand2_2 / std_nor2_2 (VDD VSS A B Y)  3.3 V gates on the slot's vdd_3v3
-*   ls_up_fs (vddh vss in in_b out out_b) fail-safe 3.3 V -> vdd_5v0 shifter: out = 0 whenever in is low or vdd_3v3 is off
-*   xgate (ena_b vdd in out vss ena)   transmission gate on vdd_5v0, driven by one ls_up_fs per enable pair
-*   hv_inv_1 (vdd A X vss)             en_3v3 / en_3v3_b drivers on vdd_3v3, input from the 5 V domain
-* No latch shifter is left in the slot: with vdd_3v3 off and vdd_5v0 on every 5 V enable is 0 (cores off, switches
-* open). en_3v3 is high only when enable = 1, vdd_3v3 on and vdd_5v0 on (INTERFACE.md, enable rule).
+*   level_shift_5v (in_n in_p out vdd vss)  the harness's latch shifter (R. T. Edwards), 3.3 V -> vdd_5v0
+*   xgate (ena_b vdd in out vss ena)   transmission gate on vdd_5v0, driven by one level_shift_5v per enable pair
+*   hv_inv_1 (vdd A X vss)             5 V-device inverter: the true output of each shifter (on vdd_5v0) and the
+*                                      en_3v3 / en_3v3_b drivers (on vdd_3v3, input from the 5 V domain)
+* Owner decision 2026-12-02: infrastructure shifters only (no ls_up_fs). level_shift_5v is a latch: with vdd_3v3 off
+* both inputs are 0 and it keeps its state. Each shifter is wired inverted (in_p = NOT bit, in_n = bit, latch out =
+* NOT bit), so its power-up state (out high, glue README section 3) is 'bit off'. Removing vdd_3v3 while a bit is on
+* keeps that bit on (operating rule: enable = 0 before the vdd_3v3 power bit is cleared; SUMMARY section 8).
+* en_3v3 is high only when enable = 1, vdd_3v3 on and vdd_5v0 on (INTERFACE.md, enable rule).
 * Modes (only with the key d3 = 1, d4 = 0; any other key = default; all switches open while enable = 0):
 *   d0 swap: loop S2D -> D2S crossed.  d1 mon: S2D outp / outn -> bus0 / 1 (loop stays on).
 *   d2 feed: bus0 / 1 -> D2S vinp / vinn, loop off (wins over swap and mon).
@@ -47,11 +51,12 @@ XORC vdd3 vss en_b x rc std_nor2_2
 XOOA vdd3 vss en_b bs oa std_nor2_2
 .ends s16_mode
 
-* --- 3.3 V -> 5 V shift with complementary outputs: the glue library's fail-safe shifter (ls_up_fs, complementary
-*     input since claude/l1-logic-macros 19fbd78: vddh vss in in_b out out_b); in_b from a std_inv_2 on vdd_3v3.
+* --- 3.3 V -> 5 V shift with complementary outputs: in_b from a std_inv_2 on vdd_3v3; level_shift_5v wired inverted
+*     (in_p = in_b, in_n = in: its out = out_b, high at power-up = bit off); hv_inv_1 on vdd_5v0 makes out.
 .subckt s16_ls5 vdd3 vdd5 vss in out out_b
 XI vdd3 vss in in_b std_inv_2
-XL vdd5 vss in in_b out out_b ls_up_fs
+XL in in_b out_b vdd5 vss level_shift_5v
+XO vdd5 out_b out vss hv_inv_1
 .ends s16_ls5
 
 .subckt s16_ctrl vdd3 vdd5 vss enable d0 d1 d2 d3 d4 d5 d6
