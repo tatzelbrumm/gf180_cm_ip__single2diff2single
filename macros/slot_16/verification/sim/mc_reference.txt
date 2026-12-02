@@ -1,0 +1,9 @@
+# reference: mismatch MC, typical, 27 C, vdd 3.3 V, 200 seeds per mode, 0 runs without result
+oa  iout1 mean 4.890 uA  sigma 9.51 %  min 3.687  max 5.982
+    iout1 vs iout2  mean +0.100 %  sigma 0.659 %  extremes -1.62 / +2.12 %
+    vcm_rb  mean 1.1043 V  sigma 20.14 mV  min 1.0525  max 1.1508
+    vref_rb  mean 0.5920 V  sigma 27.71 mV  min 0.5045  max 0.6491
+bg  iout1 mean 5.120 uA  sigma 1.82 %  min 4.879  max 5.342
+    iout1 vs iout2  mean -0.001 %  sigma 0.696 %  extremes -1.75 / +2.50 %
+    vcm_rb  mean 1.1043 V  sigma 20.15 mV  min 1.0525  max 1.1508
+    vref_rb  mean 0.6060 V  sigma 8.66 mV  min 0.5790  max 0.6287

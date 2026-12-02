@@ -1,0 +1,15 @@
+* l2s_do: PDK subcircuit calls with nf, for simulation (include sm141064.ngspice)
+.subckt l2s_do do0 do1 do2 do3 do4 do5 g do6 do7 do8 do9 do10 do11 vss
+X0 do0 g vss vss nfet_06v0 L=0.7u W=1u nf=1
+X1 do1 g vss vss nfet_06v0 L=0.7u W=1u nf=1
+X2 do10 g vss vss nfet_06v0 L=0.7u W=1u nf=1
+X3 do11 g vss vss nfet_06v0 L=0.7u W=1u nf=1
+X4 do2 g vss vss nfet_06v0 L=0.7u W=1u nf=1
+X5 do3 g vss vss nfet_06v0 L=0.7u W=1u nf=1
+X6 do4 g vss vss nfet_06v0 L=0.7u W=1u nf=1
+X7 do5 g vss vss nfet_06v0 L=0.7u W=1u nf=1
+X8 do6 g vss vss nfet_06v0 L=0.7u W=1u nf=1
+X9 do7 g vss vss nfet_06v0 L=0.7u W=1u nf=1
+X10 do8 g vss vss nfet_06v0 L=0.7u W=1u nf=1
+X11 do9 g vss vss nfet_06v0 L=0.7u W=1u nf=1
+.ends l2s_do

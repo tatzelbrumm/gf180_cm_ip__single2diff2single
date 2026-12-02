@@ -3,7 +3,7 @@ Metal5 in box, art file (um2): 7894.99
 Metal5 in box, new XOR art (um2): 0.0
 Via4 in box (count): 0
 Metal4 in box (um2): 16730.4375
-Metal4 outside box (um2): 615.81
+Metal4 outside box (um2): 1671.2814999999998
 Via3 in box (count): 47
 Via3 in box not under Metal4 (count): 0
 PASS

@@ -1,0 +1,5 @@
+* l2s_pd: reference netlist (M cards) for layout-versus-schematic
+.subckt l2s_pd vcm vref en_b vss
+M0 vcm en_b vss vss nfet_06v0 L=1u W=1u
+M1 vref en_b vss vss nfet_06v0 L=1u W=1u
+.ends l2s_pd

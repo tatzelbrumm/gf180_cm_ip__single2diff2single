@@ -1,0 +1,5 @@
+* l2s_pd: PDK subcircuit calls with nf, for simulation (include sm141064.ngspice)
+.subckt l2s_pd vcm vref en_b vss
+X0 vcm en_b vss vss nfet_06v0 L=1u W=1u nf=1
+X1 vref en_b vss vss nfet_06v0 L=1u W=1u nf=1
+.ends l2s_pd
