@@ -107,3 +107,6 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   counts unchanged (77/6/0, 9, 9); all per-condition tables identical except window_5v0 run_05 (ff, 5.5 V, -40 C)
   Vin_min 0.000 -> 0.758 V: template artifact, err crosses 1 mV inside the first sweep step (1.145 mV at u = -0.758,
   0.964 mV at -0.748), meas "out of interval", fallback sets the centre. deck_v5/fallback/. Committed b3fa81d.
+- Coordinator: vref range for INL <= 2 mV over +-0.35 V at vcm 1.12 V (replica-bias limit proposal). vrefscan_inl.py
+  (bbcf390), 669 s, vref_inl/. Ranges: lower edge < 0.10 V at -40 C, 0.12 .. 0.13 V at 27 C, 0.35 .. 0.37 V at 125 C;
+  upper 1.15 / 1.20 / 1.28 V at 3.0 V, 1.43 .. 1.58 V at 3.3 V, > 1.60 V at 5 V. Slot bands: worst INL 0.87 mV.
