@@ -156,3 +156,10 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   leaves ls_s1n undriven: enabled after the swap in 6 / 20 (ss 125 C, ff 125 C fast ramp), mid-supply s1n with 51 uA
   cross-conduction elsewhere. Keeper on the PEX: 20 / 20 disabled. Reported (bf931ca). Two of my bugs on the way: the
   include filter dropped the OA reference; the keeper was not inserted (bare .ends): both fixed before the numbers.
+- Coordinator (owner's request): analog-style xschem sheets after the IHP output pad (claude/c4-replica-bias). Skill
+  xschem-analog-schematic. scripts/draw_sheets.py: d2s_sp2k, unit_r2, en_delay (new), bias_tree_pd, d2s_mpdda_pd
+  (converted from the IHP sheet: same MOS pin geometry; NCL / NCA added, bulks of FPL / ABP / RP2 / SA / SB rewired), top
+  (enable path, Xt / Xd / Xpad, CMA / CMB, XSPA / XSPB). check_sheets: 0 mismatches, plus a new sheet-pin check (a pin
+  missing on a sheet passed before, xschem takes the header from the .sym). Found on the way: my first top sheet left
+  the XPDE gates off en_3v3 (wire end beside the drain wire), caught by the check. Negative test caught; testbenches
+  netlist; CACE dc_3v3 on the new sheets identical to design_p1b. PNGs in schematic/png. Drafts to xschem_draft. 52d296a.
