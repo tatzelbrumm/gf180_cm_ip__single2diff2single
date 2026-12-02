@@ -46,7 +46,8 @@ Results and the acceptance table: `docs/migration/g2-output-pad/SUMMARY.md`. Dev
 | `scripts/accept.py <group>` | acceptance runs; CSV in `verification/sim/results/` |
 | `scripts/summarize.py` | tables of SUMMARY.md from the CSVs |
 | `scripts/m1.py`, `scripts/cmiller.py`, `scripts/dump_op.py` | first-milestone check, Miller capacitance over the swing, operating points |
-| `scripts/gen_sheets.py`, `scripts/gen_tb.py`, `scripts/check_sheets.py` | draw sheets / testbenches; netlist them back with xschem and compare device by device |
+| `scripts/draw_sheets.py`, `scripts/check_sheets.py`, `scripts/render_sheets.py` | the analog-style sheets (after the IHP sheets) in `schematic/xschem/`; netlist them back with xschem and compare device by device; PNGs in `schematic/png/` |
+| `scripts/gen_sheets.py`, `scripts/gen_tb.py` | label-only draft sheets (`schematic/xschem_draft/`) and testbenches |
 | `scripts/gen_devices_md.py` | DEVICES.md |
 
 ```sh
@@ -55,5 +56,6 @@ cd macros/gf180mcu_IOPadDiff2Single/scripts
 python3 m1.py
 for g in corners loads drive off stress mc track; do python3 accept.py $g -j 4; done
 python3 summarize.py
-python3 gen_sheets.py && python3 gen_tb.py && python3 check_sheets.py
+python3 draw_sheets.py && python3 check_sheets.py && python3 render_sheets.py
+python3 gen_sheets.py && python3 gen_tb.py
 ```

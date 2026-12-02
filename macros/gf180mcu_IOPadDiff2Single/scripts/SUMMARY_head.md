@@ -144,8 +144,10 @@ Numbers from `verification/sim/results/` (CSV per group, `scripts/accept.py <gro
    abstol 1e-12 / rshunt 1e12 in drive / pd / fault, itl1 / itl2 500 in drive (the shorted-pad sink sweep at -40 C
    took over 25 min per run in gmin stepping; now seconds). No limit changed. Reason for each in the template comments;
    g1-test-decks to take them over for the other decks if it agrees.
-12. The draft sheets are connectivity-exact but in label style; a hand-tidied drawing is not done. The October 03v3 CACE
-   templates in `verification/cace/` place the old symbol and are superseded.
+12. **Sheets** (`schematic/xschem/`, PNGs in `schematic/png/`): drawn in analog style after the IHP output pad's sheets
+   (`scripts/draw_sheets.py`, wires, same block structure and placement; 0 mismatches device by device and pin by pin,
+   `scripts/check_sheets.py`). The label-only drafts of `gen_sheets.py` are in `schematic/xschem_draft/`. The October
+   03v3 CACE templates in `verification/cace/` place the old symbol and are superseded.
 
 ## Rerun everything
 
@@ -156,7 +158,8 @@ python3 m1.py                                    # typical checks at 3.0 / 3.3 /
 for g in corners loads off stress float psrr vref mc drive track; do python3 accept.py $g -j 4; done
 python3 cmiller.py; python3 summarize.py         # results/summary.md
 python3 gen_devices_md.py                        # docs/migration/g2-output-pad/DEVICES.md
-python3 gen_sheets.py && python3 gen_tb.py && python3 check_sheets.py
+python3 draw_sheets.py && python3 check_sheets.py && python3 render_sheets.py   # IHP sheets: git show of claude/c4-replica-bias to $IHP_SHEETS
+python3 gen_sheets.py && python3 gen_tb.py                 # drafts (xschem_draft) and testbenches
 cd ../verification/acceptance && python3 make_model_linc.py && cd ../../../..
 D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml
 R="python3 scripts/acceptance/run_deck.py $D -j 2"
