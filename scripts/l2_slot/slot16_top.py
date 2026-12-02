@@ -55,7 +55,12 @@ PAD_PINS = {
     "s16_an_1_en_3v3": 122.165, "s16_an_1_en_3v3_b": 117.165,
 }
 PIN_W = 6.24
-TOP_NETS = {"iout1": "s16_an_0_iref", "iout2": "s16_an_1_iref"}   # core port -> pad pin, routed at slot level
+# bypass capacitors of the replica outputs (pad_ref_rb's bypass_rb), below the box's west part: cell, origin, net,
+# gate pin x in the cell (the Metal2 bar on the top edge); origins put the pin on a column of the slot grid
+CAPS = {"CBR": ("capb_vref", (269.93, 136.23), "vref_rb", 21.22), "CBM": ("capb_vcm", (315.13, 148.23), "vcm_rb", 15.22)}
+# core port -> target, routed at slot level: a pad pin (name) or a capacitor's gate bar ("m2", x, top edge y)
+TOP_NETS = {"iout1": "s16_an_0_iref", "iout2": "s16_an_1_iref",
+            "vref_rb": ("m2", 269.93 + 21.22, 136.23 + 41.77), "vcm_rb": ("m2", 315.13 + 15.22, 148.23 + 29.77)}
 ALOISIUS = (70.0, 103.2, 207.3, 310.0)
 # bus resistors RB0..RB3 (cell l2s_rbus, 15.4 x 55.4 um) next to the analog_bus pins, rotated by 270 degrees: its
 # analog_bus<k> pins face east, its slot-side pins (bus0_i, bus1_i, vcm, vref) face west, toward the control row
@@ -83,12 +88,16 @@ def write_ref():
         open(os.path.join(d, f"s16_analog.{ext}"), "w").write(txt)
         # slot_16: the 63 wrapper pins; so far only the supplies reach s16_analog, its other ports are internal nets
         pins = wrapper_pins()
-        conn = {"vdd": "vdd_5v0", "vss": "vss_5v0", **TOP_NETS}
+        conn = {"vdd": "vdd_5v0", "vss": "vss_5v0", **{k: v for k, v in TOP_NETS.items() if isinstance(v, str)}}
         top_txt = f"Xa {' '.join(conn.get(p, 'n_' + p) for p in ports)} s16_analog\n"
         rb = os.path.join(ROOT, "macros", "s16_core", "layout", "klayout", "prims", "l2s_rbus." + ext)
         txt += "".join(l for l in open(rb) if not l.startswith("*"))
         top_txt += ("Xrb analog_bus0 n_bus0_i analog_bus1 n_bus1_i analog_bus2 n_vcm_pad analog_bus3 n_vref_pad "
                     "vss_5v0 l2s_rbus\n")
+        for name, (cell, _, net, _) in CAPS.items():
+            w = {"capb_vref": 36, "capb_vcm": 24}[cell]
+            top_txt += (f"C{name} n_{net} vss_5v0 cap_nmos_06v0_b W={w}u L={w}u\n" if ext == "cdl" else
+                        f"X{name} n_{net} vss_5v0 cap_nmos_06v0_b c_width={w}u c_length={w}u\n")
         flat = flatten(txt, top_txt)
         open(os.path.join(d, f"slot_16.{ext}"), "w").write(
             "* slot_16, flat (layout subcells without a counterpart are flattened by the deck's align)\n"
@@ -179,7 +188,35 @@ def repin(ly, top):
         top.shapes(lab).insert(db.Text(n, db.Trans(um(2.24), um(y))))
 
 
-def route_top(ly, top, ana, core_ports, rep):
+def sn(v):
+    """snap to the 5 nm manufacturing grid"""
+    return round(round(v / 0.005) * 0.005, 3)
+
+
+def place_caps(ly, top):
+    """The bypass capacitors, each with its ring (vss) strapped to the shield: Via1-Via3 stacks on the ring's side bars,
+    Metal4 straps up to the shield's bottom edge (outside the box, abutting it)."""
+    boxes = []
+    for name, (cell, (x, y), net, px) in CAPS.items():
+        src = db.Layout()
+        src.read(os.path.join(ROOT, "scripts", "l2_slot", ".cache", cell + ".gds"))
+        bb = src.top_cell().dbbox()
+        c = load(os.path.join(ROOT, "scripts", "l2_slot", ".cache", cell + ".gds"), ly)
+        top.insert(db.CellInstArray(c.cell_index(), db.Trans(um(x), um(y))))
+        boxes.append((x, y, x + bb.width(), y + bb.height()))
+        for xb in (x + 0.8, x + bb.width() - 0.8):            # centre lines of the ring's side bars
+            for yb in (sn(y + bb.height() * 0.3), sn(y + bb.height() * 0.6)):
+                for lay, hh in ((36, 0.2), (42, 0.2)):
+                    top.shapes(ly.layer(lay, 0)).insert(db.Box(um(xb - hh), um(yb - hh), um(xb + hh), um(yb + hh)))
+                for lay in (35, 38, 40):
+                    top.shapes(ly.layer(lay, 0)).insert(db.Box(um(xb - 0.13), um(yb - 0.13), um(xb + 0.13),
+                                                              um(yb + 0.13)))
+            top.shapes(ly.layer(46, 0)).insert(db.Box(um(xb - 0.5), um(sn(y + bb.height() * 0.3) - 0.5), um(xb + 0.5),
+                                                      um(BOX[1])))
+    return boxes
+
+
+def route_top(ly, top, ana, core_ports, rep, cap_boxes=()):
     """Pad nets from s16_core's bottom-edge ports to the west pins, around aloisius_art, on Metal1..Metal3."""
     hp = R.PAD / 2
     x0 = BOX[0] + 0.35 - R.P * 331                        # 0.65: the core's columns
@@ -200,6 +237,8 @@ def route_top(ly, top, ana, core_ports, rep):
         g.block_box(L, BOX[0], BOX[1] + 0.6, BOX[2], BOX[3], -1)
         g.block_box(L, BG_X, BG_Y, BG_X + BG_W, BG_Y + BG_H - 0.6, -1)
         g.block_box(L, *ALOISIUS, -1)
+        for (cx0, cy0, cx1, cy1) in cap_boxes:          # capacitors: only their gate bar is reached, from above
+            g.block_box(L, cx0, cy0, cx1, cy1 - 0.6, -1)
     m3 = ly.layer(42, 0)
     pins = {}
     for b in top.shapes(m3).each():                       # wrapper pins: obstacles, except the targets
@@ -219,12 +258,21 @@ def route_top(ly, top, ana, core_ports, rep):
         ext = db.Region(db.Box(um(xc - hp), um(g.y(jc) - hp), um(xc + hp), um(BOX[1])))
         g.commit(2, k, ext + db.Region(stubs[n]))
         top.shapes(m3).insert(ext)
-        yp = PAD_PINS[TOP_NETS[n]]
-        ip = g.ci(PIN_W + 2.0)
-        jp = int((yp - g.y0) / R.P + 1e-9)               # the row at or below the pin (away from the pin above)
-        xp = g.x(ip)
-        acc = db.Region(db.Box(um(PIN_W - 0.3), um(yp - 0.19), um(xp + hp), um(yp + 0.19)))
-        acc += db.Region(db.Box(um(xp - hp), um(g.y(jp) - hp), um(xp + hp), um(yp + 0.19)))
+        tgt = TOP_NETS[n]
+        if isinstance(tgt, str):                          # a pad pin on the west edge
+            yp = PAD_PINS[tgt]
+            ip = g.ci(PIN_W + 2.0)
+            jp = int((yp - g.y0) / R.P + 1e-9)           # the row at or below the pin (away from the pin above)
+            xp = g.x(ip)
+            acc = db.Region(db.Box(um(PIN_W - 0.3), um(yp - 0.19), um(xp + hp), um(yp + 0.19)))
+            acc += db.Region(db.Box(um(xp - hp), um(g.y(jp) - hp), um(xp + hp), um(yp + 0.19)))
+        else:                                             # a capacitor's gate bar: Via2 0.4 um below its top edge
+            _, xp, yt = tgt
+            ip = g.ci(xp)
+            jp = int((yt - g.y0) / R.P + 1e-9) + 1       # the first row above the cell
+            ya = yt - 0.4
+            acc = db.Region(db.Box(um(xp - hp), um(ya - hp), um(xp + hp), um(g.y(jp) + hp)))
+            top.shapes(ly.layer(38, 0)).insert(db.Box(um(xp - 0.13), um(ya - 0.13), um(xp + 0.13), um(ya + 0.13)))
         g.commit(2, k, acc.merged())
         top.shapes(m3).insert(acc.merged())
         terms[n] = [(2, ic, jc), (2, ip, jp)]
@@ -351,7 +399,8 @@ def build(first=()):
         ana.shapes(L[kind]).insert(db.Box(um(x - 0.13), um(y - 0.13), um(x + 0.13), um(y + 0.13)))
     top.insert(db.CellInstArray(ana.cell_index(), db.Trans()))
     repin(ly, top)
-    route_top(ly, top, ana, core_ports, rep)
+    cap_boxes = place_caps(ly, top)
+    route_top(ly, top, ana, core_ports, rep, cap_boxes)
     place_rbus(ly, top)
     m5, v4 = ly.layer(81, 0), ly.layer(41, 0)
     top.shapes(m5).insert(db.Box(um(VSS_M5[0]), um(SPINE[1] + 8.0), um(VSS_M5[1]), um(VSS_STRAP_Y[1])))
