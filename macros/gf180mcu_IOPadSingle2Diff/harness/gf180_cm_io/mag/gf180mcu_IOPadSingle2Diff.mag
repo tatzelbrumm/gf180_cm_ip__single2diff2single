@@ -1,7 +1,7 @@
 magic
 tech gf180mcuD
 magscale 1 10
-timestamp 1882011943
+timestamp 717390852
 << checkpaint >>
 rect -10042 -2010 25042 72010
 << isosubstrate >>
@@ -14426,7 +14426,7 @@ flabel metal5 s 500 49900 500 49900 0 FreeSans 2000 0 0 0 VSS
 port 12 nsew ground default
 << properties >>
 string FIXED_BBOX -8000 0 23000 70000
-string GDS_END 10264828
+string GDS_END 10263868
 string GDS_FILE ../gds/gf180mcu_IOPadSingle2Diff.gds
 string GDS_START 9314474
 string LEFclass PAD INOUT
