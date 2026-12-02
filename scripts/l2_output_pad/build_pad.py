@@ -188,6 +188,15 @@ class Build:
         self.terms["a"] = [t for t in self.terms["a"] if not (t[0] == "m2" and t[1].bbox().top < um(209.7))]
         self.add_term("a", "m1", db.Region(bus))
 
+    def rail_labels(self):
+        """Copy the pad cell's rail labels (Metal3 / Metal4 / Metal5 label layers) into the top cell, so that the supply
+        nets are named at the top level too (harness view, contact check)."""
+        for l in (42, 46, 81):
+            li = self.ly.layer(l, 10)
+            for sh in self.pad.shapes(li).each():
+                if sh.is_text():
+                    self.top.shapes(li).insert(sh.text)
+
     def ports(self):
         for net, x in PORTS:
             y0 = PORT_Y0.get(net, 348.4)
@@ -265,7 +274,7 @@ class Build:
             rt.wires[lay].merge()
         print(f"close_gaps: {n_fill} fills")
 
-    def ripup_reroute(self, rt, bad, rounds=3):
+    def ripup_reroute(self, rt, bad, rounds=6):
         terms = lambda n: [(lay, reg) for lay, reg in self.terms.get(n, [])]
         for _ in range(rounds):
             if not bad:
@@ -375,6 +384,7 @@ def main():
     b = Build()
     b.place()
     b.prewire()
+    b.rail_labels()
     b.ports()
     if not a.place_only:
         b.route()

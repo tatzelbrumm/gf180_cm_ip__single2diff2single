@@ -1,0 +1,283 @@
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_06v0_dss and Circuit 2 cell nfet_06v0_dss are black boxes.
+Warning: Equate pins:  cell nfet_06v0_dss is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0_dss is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0_dss                   |Circuit 2: nfet_06v0_dss                   
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0_dss and nfet_06v0_dss are equivalent.
+
+Circuit 1 cell pfet_06v0_dss and Circuit 2 cell pfet_06v0_dss are black boxes.
+Warning: Equate pins:  cell pfet_06v0_dss is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0_dss is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0_dss                   |Circuit 2: pfet_06v0_dss                   
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0_dss and pfet_06v0_dss are equivalent.
+
+Circuit 1 cell ppolyf_u and Circuit 2 cell ppolyf_u are black boxes.
+Warning: Equate pins:  cell ppolyf_u is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u                        |Circuit 2: ppolyf_u                        
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u and ppolyf_u are equivalent.
+
+Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0 and nfet_06v0 are equivalent.
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Circuit 1 cell ppolyf_u_1k_6p0 and Circuit 2 cell ppolyf_u_1k_6p0 are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
+
+Circuit 1 cell cap_nmos_06v0_b and Circuit 2 cell cap_nmos_06v0_b are black boxes.
+Warning: Equate pins:  cell cap_nmos_06v0_b is a placeholder, treated as a black box.
+Warning: Equate pins:  cell cap_nmos_06v0_b is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: cap_nmos_06v0_b                 |Circuit 2: cap_nmos_06v0_b                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cap_nmos_06v0_b and cap_nmos_06v0_b are equivalent.
+Flattening unmatched subcell gf180_cm_io__asig_out in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell d2s_ncasc2 in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell d2s_units4 in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell deg_r4_ab in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell nsink_d2s_pad in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell nab_d2s_pad in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell d2s_cma in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell d2s_rsa in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell d2s_dio in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell pmos_d2s_classab_tubs in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell pmos_d2s_switches in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell d2s_nsb in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell d2s_rsb in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell d2s_cmb in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell nmirror_tree_pad in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell pmos_d2s_bias_tails in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell pmos_d2s_load_cascodes in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell pmos_d2s_loads in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell d2s_ptails2 in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell nmisc_d2s_pad in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell d2s_lsn in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell d2s_lsp in circuit gf180mcu_IOPadDiff2Single (1)(1 instance)
+Flattening unmatched subcell std_inv_2 in circuit gf180mcu_IOPadDiff2Single (1)(2 instances)
+Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__inv_2 in circuit gf180mcu_IOPadDiff2Single (1)(2 instances)
+
+Cell gf180mcu_IOPadDiff2Single (0) disconnected node: en_3v3_b
+Cell gf180mcu_IOPadDiff2Single (1) disconnected node: en_3v3_b
+Cell gf180mcu_IOPadDiff2Single (1) disconnected node: VSS
+Class gf180mcu_IOPadDiff2Single (0):  Merged 180 parallel devices.
+Class gf180mcu_IOPadDiff2Single (0):  Merged 12 series devices.
+Class gf180mcu_IOPadDiff2Single (1):  Merged 26 parallel devices.
+Class gf180mcu_IOPadDiff2Single (1):  Merged 12 series devices.
+Cell gf180mcu_IOPadDiff2Single (0) disconnected node: en_3v3_b
+Cell gf180mcu_IOPadDiff2Single (1) disconnected node: en_3v3_b
+Cell gf180mcu_IOPadDiff2Single (1) disconnected node: VSS
+Subcircuit summary:
+Circuit 1: gf180mcu_IOPadDiff2Single       |Circuit 2: gf180mcu_IOPadDiff2Single       
+-------------------------------------------|-------------------------------------------
+nfet_06v0 (106->32)                        |nfet_06v0 (34->32)                         
+ppolyf_u (4->1)                            |ppolyf_u (4->1)                            
+pfet_06v0 (133->39)                        |pfet_06v0 (50->38) **Mismatch**            
+diode_pd2nw_06v0 (4->3)                    |diode_pd2nw_06v0 (4->3)                    
+pfet_06v0_dss (12)                         |pfet_06v0_dss (12)                         
+pfet_03v3 (4->2)                           |pfet_03v3 (4->2)                           
+ppolyf_u_1k_6p0 (22->7)                    |ppolyf_u_1k_6p0 (22->7)                    
+nfet_03v3 (4->2)                           |nfet_03v3 (4->2)                           
+nfet_06v0_dss (8)                          |nfet_06v0_dss (8)                          
+cap_nmos_06v0_b (2)                        |cap_nmos_06v0_b (2)                        
+diode_nd2ps_06v0 (4->3)                    |diode_nd2ps_06v0 (4->3)                    
+Number of devices: 111 **Mismatch**        |Number of devices: 110 **Mismatch**        
+Number of nets: 54 **Mismatch**            |Number of nets: 50 **Mismatch**            
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: gf180mcu_IOPadDiff2Single       |Circuit 2: gf180mcu_IOPadDiff2Single       
+
+---------------------------------------------------------------------------------------
+Net: w_n7760_47332#                        |Net: dabn                                  
+  pfet_06v0/(1|3) = 10                     |  nfet_06v0_dss/(1|3) = 2                  
+  pfet_06v0/4 = 9                          |  nfet_06v0_dss/2 = 2                      
+                                           |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: gf180_cm_io__asig_out_w4_4_gutted_0.D |Net: l1                                    
+  ppolyf_u/3 = 1                           |  nfet_06v0/(1|3) = 2                      
+  diode_pd2nw_06v0/cathode = 3             |  pfet_06v0/(1|3) = 1                      
+  pfet_06v0/(1|3) = 19                     |                                           
+  pfet_06v0/2 = 1                          |                                           
+  pfet_06v0/4 = 19                         |                                           
+  pfet_06v0_dss/(1|3) = 12                 |                                           
+  pfet_06v0_dss/4 = 12                     |                                           
+                                           |                                           
+Net: a_6432_14690#                         |Net: a                                     
+  nfet_06v0_dss/2 = 2                      |  pfet_06v0_dss/2 = 10                     
+  nfet_06v0_dss/(1|3) = 2                  |  nfet_06v0/(1|3) = 1                      
+                                           |  cap_nmos_06v0_b/1 = 1                    
+                                           |  pfet_06v0/(1|3) = 3                      
+                                           |  pfet_06v0/4 = 1                          
+                                           |                                           
+Net: a_3528_63772#                         |Net: vbp                                   
+  pfet_06v0/(1|3) = 1                      |  pfet_06v0/2 = 14                         
+  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
+                                           |  pfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: w_9254_42770#                         |Net: DVDD                                  
+  nfet_06v0/(1|3) = 1                      |  pfet_06v0_dss/(1|3) = 12                 
+  pfet_06v0/(1|3) = 2                      |  pfet_06v0_dss/4 = 12                     
+  pfet_06v0_dss/2 = 10                     |  ppolyf_u/3 = 1                           
+  cap_nmos_06v0_b/1 = 1                    |  diode_pd2nw_06v0/cathode = 3             
+  pfet_06v0/4 = 1                          |  pfet_06v0/(1|3) = 27                     
+                                           |  pfet_06v0/4 = 27                         
+                                           |  pfet_06v0/2 = 1                          
+                                           |                                           
+Net: a_n7576_47604#                        |(no matching net)                          
+  pfet_06v0/2 = 15                         |                                           
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 1                      |                                           
+                                           |                                           
+Net: a_1352_44944#                         |(no matching net)                          
+  nfet_06v0/(1|3) = 1                      |                                           
+                                           |                                           
+Net: a_18842_25454#                        |(no matching net)                          
+  pfet_06v0/(1|3) = 1                      |                                           
+                                           |                                           
+Net: a_2920_45094#                         |(no matching net)                          
+  nfet_06v0/(1|3) = 1                      |                                           
+---------------------------------------------------------------------------------------
+DEVICE mismatches: Class fragments follow (with node fanout counts):
+Circuit 1: gf180mcu_IOPadDiff2Single       |Circuit 2: gf180mcu_IOPadDiff2Single       
+
+---------------------------------------------------------------------------------------
+Instance: pfet_06v0:5                      |Instance: d2s_units4:units/pfet_06v0:TD0   
+  (1,3) = (67,67)                          |  (1,3) = (83,83)                          
+  2 = 67                                   |  2 = 16                                   
+  4 = 67                                   |  4 = 83                                   
+                                           |                                           
+Instance: pfet_06v0:6                      |Instance: pmos_d2s_bias_tails:ptails/pfet_ 
+  (1,3) = (19,19)                          |  (1,3) = (83,16)                          
+  2 = 17                                   |  2 = 16                                   
+  4 = 19                                   |  4 = 83                                   
+                                           |                                           
+Instance: pfet_06v0:8                      |Instance: pmos_d2s_loads:loads/pfet_06v0:D 
+  (1,3) = (67,67)                          |  (1,3) = (83,83)                          
+  2 = 17                                   |  2 = 83                                   
+  4 = 67                                   |  4 = 83                                   
+                                           |                                           
+Instance: pfet_06v0:17                     |(no matching instance)                     
+  (1,3) = (67,17)                          |                                           
+  2 = 17                                   |                                           
+  4 = 67                                   |                                           
+                                           |                                           
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+
+Subcircuit pins:
+Circuit 1: gf180mcu_IOPadDiff2Single       |Circuit 2: gf180mcu_IOPadDiff2Single       
+-------------------------------------------|-------------------------------------------
+iref                                       |iref                                       
+vinp                                       |vinp                                       
+vinn                                       |vinn                                       
+vref                                       |vref                                       
+PAD                                        |PAD                                        
+en_3v3                                     |en_3v3                                     
+en_3v3_b                                   |en_3v3_b                                   
+(no pin, node is a_2920_45094#)            |DVDD                                       
+(no pin, node is Xinv1_std_inv_2_0.VPW)    |DVSS                                       
+(no pin, node is Xinv2_std_inv_2_0.VNW)    |VDD                                        
+(no matching pin)                          |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for gf180mcu_IOPadDiff2Single and gf180mcu_IOPadDiff2Single altered to match.
+
+Final result: Netlists do not match.
+Port matching may fail to disambiguate symmetries.

@@ -195,9 +195,20 @@ class Router:
         self.emit(net, paths)
         return paths
 
-    def astar(self, starts, targets, blocked):
+    def astar(self, starts, targets, blocked, margin=60):
+        """Bounded search first (bounding box of starts and targets + margin nodes), then the whole grid."""
         if not targets or not starts:
             return None
+        if margin is not None:
+            pts = [(n[1], n[2]) for n in starts] + [(n[1], n[2]) for n in targets]
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            box = (min(xs) - margin, min(ys) - margin, max(xs) + margin, max(ys) + margin)
+            p = self._astar(starts, targets, blocked, box)
+            if p is not None:
+                return p
+        return self._astar(starts, targets, blocked, None)
+
+    def _astar(self, starts, targets, blocked, box):
         tx = np.array([[n[1], n[2]] for n in targets])
 
         def h(n):
@@ -225,6 +236,8 @@ class Router:
             for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 ii, jj = i + di, j + dj
                 if not (0 <= ii < nx and 0 <= jj < ny) or blocked[lay][ii, jj]:
+                    continue
+                if box is not None and not (box[0] <= ii <= box[2] and box[1] <= jj <= box[3]):
                     continue
                 c = 1.0 if (lay == "m1" and dj == 0) or (lay == "m2" and di == 0) else 1.6
                 m = (lay, ii, jj)

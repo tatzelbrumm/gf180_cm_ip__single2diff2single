@@ -141,13 +141,17 @@ XM7 pde en_3v3 vss vss nfet_06v0 L=50u W=0.5u nf=1 m=1
 XM8 vabn en_b vss vss nfet_06v0 L=0.7u W=2u nf=1 m=1
 XM9 vbnc vbnc vss vss nfet_06v0 L=12u W=1u nf=1 m=1
 .ends nmisc_d2s_pad
-.subckt d2s_lsn n1 en_hv en_3v3 en3b vss
-X0 en_hv en3b vss vss nfet_06v0 L=0.7u W=2u nf=1
-X1 n1 en_3v3 vss vss nfet_06v0 L=0.7u W=2u nf=1
+.subckt d2s_lsn net1 s1n in_p in_n s2n out vss
+X0 net1 in_p vss vss nfet_06v0 L=0.7u W=8u nf=2
+X1 out s2n vss vss nfet_06v0 L=0.7u W=4u nf=4
+X2 s1n in_n vss vss nfet_06v0 L=0.7u W=8u nf=2
+X3 s2n s1n vss vss nfet_06v0 L=0.7u W=2u nf=2
 .ends d2s_lsn
-.subckt d2s_lsp en_hv n1 vdd
-XMP1 n1 en_hv vdd vdd pfet_06v0 W=1u L=2u nf=1
-XMP2 en_hv n1 vdd vdd pfet_06v0 W=1u L=2u nf=1
+.subckt d2s_lsp net1 s1n s2n out vdd
+X0 net1 s1n vdd vdd pfet_06v0 L=0.55u W=2u nf=2
+X1 out s2n vdd vdd pfet_06v0 L=0.55u W=8u nf=4
+X2 s1n net1 vdd vdd pfet_06v0 L=0.55u W=2u nf=2
+X3 s2n s1n vdd vdd pfet_06v0 L=0.55u W=4u nf=2
 .ends d2s_lsp
 ** sch_path: /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_inv_2/schematic/xschem/std_inv_2.sch
 .subckt std_inv_2 VDD VSS A Y
@@ -2519,7 +2523,8 @@ Xlcasc l2 pl a pr vbpc DVDD pmos_d2s_load_cascodes
 Xloads l2 pl pr DVDD pmos_d2s_loads
 Xptails2 vabn vcn2 vbp DVDD d2s_ptails2
 Xnmisc iref ni vabn en_b vbnc Xnmisc_dc1 Xnmisc_dc2 vcn2 en_hv Xnmisc_pde en_3v3 DVSS nmisc_d2s_pad
-Xlsn n1 en_hv en_3v3 en3b DVSS d2s_lsn
-Xlsp en_hv n1 DVDD d2s_lsp
-Xinv VDD DVSS en_3v3 en3b std_inv_2
+Xlsn ls_net1 ls_s1n ls_inp ls_inn ls_s2n en_hv DVSS d2s_lsn
+Xlsp ls_net1 ls_s1n ls_s2n en_hv DVDD d2s_lsp
+Xinv1 VDD DVSS en_3v3 ls_inn std_inv_2
+Xinv2 VDD DVSS ls_inn ls_inp std_inv_2
 .ends gf180mcu_IOPadDiff2Single
