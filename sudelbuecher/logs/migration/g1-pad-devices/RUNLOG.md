@@ -130,3 +130,12 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   one-sided option in `make_pad_layouts.py`; the symmetric pair is the default. Restored the d1c6569 code as
   `--wide-onesided n10[,n5]` (cell `<pad>_w`); `--wide` takes `n` or `lo,hi`. Flat XOR: `--wide 4` = committed
   `_w4_4`, `--wide-onesided 5` = d1c6569's `_w`, both pads, identical. Pushed `8484f13`, reported.
+- 2 Dec 14:41 Coordinator, owner request: short analysis of the stock `gf180mcu_ocd_io__asig_5p0` as the slot 16 pads
+  (no custom/wide pads; amplifiers move into the slot). PDK netlist (`gf180mcu_ocd_io.spice:2-10`): D1 DVSS-DVDD,
+  D2 DVSS-pin, D3 pin-DVDD (4 x 3x50 um each), XC1 36 x 15x15 um MOS cap; no series R, no CDM cell, no clamp.
+  The cap model does not load alone in ngspice (`unknown parameter (e9)`), so the deck (`tb_asig5p0_pin.spice`)
+  keeps the three diodes: leakage at 125 C, DVDD 5.5 V: -41 / +53 / +93 pA at 0 / 2.75 / 5.5 V; C 0.79 / 0.81 pF at
+  27 / 125 C (`outputs/tb_asig5p0_pin.txt`). With `docs/PAD_STRUCTURES.md` (wiring C, range, harness rules) and
+  OCD `analog.rst` (CDM R > 50 Ohm poly, diode perimeter > 25 um): input needs series poly R + CDM diodes at the
+  pair (comp018green_esd_cdm meets it), output relies on _dss drains. Written as
+  `docs/migration/g1-pad-devices/ASIG5P0_ANALYSIS.md`, pushed `37c03f6`, sent to the coordinator.

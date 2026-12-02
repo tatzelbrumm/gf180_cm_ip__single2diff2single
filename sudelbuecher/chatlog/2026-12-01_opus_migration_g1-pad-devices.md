@@ -8,9 +8,9 @@ Session `session_01XU3KH5fDwG165z1ik4FxNH`, Claude (configured model `opus`; the
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 23:32; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 15:45; later turns are not in this file.
 
-## Turn 1 — 16:03
+## Turn 1 — 2026-12-01 16:03
 
 **User:**
 
@@ -2101,7 +2101,7 @@ export USER=root PDK_ROOT=/foss/pdks PDK=gf180mcuD && H=macros/gf180_cm_io/harne
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 2 — 16:40
+## Turn 2 — 2026-12-01 16:40
 
 **User:**
 
@@ -2116,7 +2116,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 3 — 16:40
+## Turn 3 — 2026-12-01 16:40
 
 **User:**
 
@@ -2131,7 +2131,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 4 — 16:40
+## Turn 4 — 2026-12-01 16:40
 
 **User:**
 
@@ -2146,7 +2146,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 5 — 16:41
+## Turn 5 — 2026-12-01 16:41
 
 **User:**
 
@@ -2887,7 +2887,7 @@ The two gutted pads are now usable in schematics, both match their layouts in Ma
 
 **Container:** Magic, netgen and xschem would not start (Tcl library missing) until I ran the coordinator's repair script. The permission check refused my earlier attempt to run Magic with libraries I had downloaded, and I did not retry it. The chat log, run log and tool outputs are on `sudel_buecher`. A stray file `/tmp_merge_out` (a few lines of git output) is left at the container root: the safety check blocked its removal, and it goes away with the container.
 
-## Turn 6 — 18:16
+## Turn 6 — 2026-12-01 18:16
 
 **User:**
 
@@ -3380,7 +3380,7 @@ Pushed to `claude/g1-pad-devices` at `c36e949` and reported to the coordinator, 
 
 The stray file `/tmp_merge_out` at the container root is still there; the safety check blocked my removal.
 
-## Turn 7 — 18:25
+## Turn 7 — 2026-12-01 18:25
 
 **User:**
 
@@ -3402,7 +3402,7 @@ One target from the earlier of those messages can't be met. A contiguous 70 × 9
 
 Nothing else is pending on my side.
 
-## Turn 8 — 18:50
+## Turn 8 — 2026-12-01 18:50
 
 **User:**
 
@@ -3443,7 +3443,7 @@ I merged `migration` into my branch so the harness session's fix to `make_harnes
 
 The committed views were not regenerated after the merge. The harness session says its fix leaves the GDS and LEF unchanged; if the views are regenerated later, the fix is now in the script. Nothing else is open on my side.
 
-## Turn 9 — 19:03
+## Turn 9 — 2026-12-01 19:03
 
 **User:**
 
@@ -3902,7 +3902,7 @@ The straps are in the default layouts, the moved-block (`cdm_right`) variant, an
 
 The run log and chat log on `sudel_buecher` are updated. The stray `/tmp_merge_out` at the container root is still there; the safety check blocked my removal.
 
-## Turn 10 — 19:15
+## Turn 10 — 2026-12-01 19:15
 
 **User:**
 
@@ -3936,7 +3936,7 @@ The chat log is re-exported through this turn and pushed together with the run l
 
 The rail straps it also mentions were already finished and pushed as `0615202` before the message reached me. Nothing is open on my side.
 
-## Turn 11 — 19:15
+## Turn 11 — 2026-12-01 19:15
 
 **User:**
 
@@ -3959,7 +3959,7 @@ Everything they asked me to push is already pushed:
 
 I'm stopping here and staying available if the pad layout sessions working on `macros/gf180_cm_io` ask for pad-side changes.
 
-## Turn 12 — 23:15
+## Turn 12 — 2026-12-01 23:15
 
 **User:**
 
@@ -4483,7 +4483,7 @@ The DRC now lists five coverage rules instead of two (`PL.8` and `DCF.1a` plus `
 
 To build another width, rerun `make_pad_layouts.py` with a different `--wide` value, then `make_harness_views.py`. The run log and chat log on `sudel_buecher` are updated.
 
-## Turn 13 — 23:25
+## Turn 13 — 2026-12-01 23:25
 
 **User:**
 
@@ -4831,7 +4831,7 @@ The wide pads are now symmetric, as the user asked through the coordinator: 4 fi
 
 The run log and chat log on `sudel_buecher` are updated.
 
-## Turn 14 — 23:31
+## Turn 14 — 2026-12-01 23:31
 
 **User:**
 
@@ -4956,7 +4956,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && git 
 
 Logging this step on `sudel_buecher`:
 
-*[Update run log and chat log, push notes branch (in the cloud container).]*
+*[Update run log and chat log, push notes branch (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -4971,6 +4971,272 @@ cd chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf1
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && for i in 1 2 3 4 5; do git fetch -q origin sudel_buecher; if ! git merge --no-edit origin/sudel_buecher > $S/merge.log 2>&1; then U=$(git diff --name-only --diff-filter=U); if [ "$U" = "sudelbuecher/chatlog/README.md" ]; then python3 -I $S/resolve_readme.py $U && git add $U && git commit -q --no-edit; else echo "other conflicts: $U"; break; fi; fi; if git push origin sudel_buecher > $S/push.log 2>&1; then echo "pushed on try $i"; break; fi; sleep $((i*4)); done
+```
+
+</details>
+
+I've restored the one-sided widening in `make_pad_layouts.py`, as you asked, and it is pushed to `claude/g1-pad-devices` at `8484f13`. The symmetric pads remain the default.
+
+- **History:** `d1c6569` (one-sided) is still in the history; nothing was reverted or rewritten. The symmetric pair (`…_w4_4`, 155 µm) was added on top in `f007ef2`, together with its room map, checks and harness views.
+- **Options in `make_pad_layouts.py`:**
+  - `--wide n` is the symmetric default.
+  - `--wide lo,hi` takes a different stripe count per side; the cell is named `<pad>_w<lo>_<hi>`.
+  - `--wide-onesided n10[,n5]` is the one-sided build exactly as in `d1c6569`; the cell is named `<pad>_w`.
+- **Check:** `--wide 4` reproduces the committed `_w4_4` layouts and `--wide-onesided 5` reproduces `d1c6569`'s `_w` layouts, identical by flat XOR for both pads.
+
+The coordinator has the commit. The run log and chat log on `sudel_buecher` are updated.
+
+## Turn 15 — 2026-12-02 15:41
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Read asig_5p0 netlist, LEF pin and voltage-limit notes (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -3; P=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io; sed -n 1,10p $P/spice/gf180mcu_ocd_io.spice; grep -n "asig_5p0" -A12 $P/lef/gf180mcu_ocd_io.lef | grep -n "PIN\|LAYER\|USE\|DIRECTION\|ANTENNA" | head -12; grep -n -i "abs\|maximum\|voltage\|asig" docs/PAD_STRUCTURES.md | sed -n 1,200p | grep -n "7\.\|range\|5.5\|6.0\|max" | head -20
+```
+
+</details>
+
+Section 9.2 of `docs/PAD_STRUCTURES.md` already holds measured electrical facts of this pad (voltage range without diode conduction, leakage). Reading sections 7.3–9.3:
+
+*[Read datasheet limits and pad electrical facts sections (in the cloud container; 53 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 386,400p docs/PAD_STRUCTURES.md; sed -n 480,518p docs/PAD_STRUCTURES.md
+```
+
+</details>
+
+*[Simulate asig_5p0 leakage/capacitance; grep harness README (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/asig; mkdir -p $S && cd $S && cat > leak.spice <<'EOF'
+* asig_5p0 at the analog pin: DC leakage and small-signal capacitance (devices only), typical
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_typical
+.include /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/spice/gf180mcu_ocd_io.spice
+.option gmin=1e-18
+VDVDD dvdd 0 5.5
+VDVSS dvss 0 0
+VPAD pad 0 dc 2.5 ac 1
+X1 pad dvdd dvss 0 0 gf180mcu_ocd_io__asig_5p0
+.control
+foreach t 27 125
+  set temp=$t
+  echo "T=$t C, DVDD 5.5 V: pad voltage, pad current (positive = into the pad)"
+  dc vpad 0 5.5 2.75
+  print v(pad) -i(vpad)
+  op
+  ac lin 1 1meg 1meg
+  let c=imag(-i(vpad))/(2*pi*1e6)
+  print c
+end
+.endc
+.end
+EOF
+ngspice -b leak.spice 2>&1 | grep -E "^T=|^[0-9]+\s|^c = " ; grep -n -i "analog\|_esd\|esd" $S/../harness/README* 2>/dev/null | head -12
+```
+
+</details>
+
+The simulation printed nothing my filter matched. Looking at the raw output:
+
+*[Show raw ngspice output of the leakage deck (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/asig && ngspice -b leak.spice 2>&1 | grep -v "^$" | tail -30
+```
+
+</details>
+
+The MOS-capacitor model fails to expand, but that capacitor sits between DVDD and DVSS and doesn't touch the pin. I'll use a local copy of the pad subcircuit with just its three diodes:
+
+*[Rerun leakage/capacitance with diodes only (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/asig && python3 - <<'EOF'
+s=open('leak.spice').read()
+s=s.replace('.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_typical\n','')
+s=s.replace('.include /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/spice/gf180mcu_ocd_io.spice\n','''* gf180mcu_ocd_io__asig_5p0 of $PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_io/spice/gf180mcu_ocd_io.spice:2-10,
+* without XC1 (36 MOS caps DVDD-DVSS, not on the pin; its model does not expand here)
+.subckt asig_pin ASIG5V DVDD DVSS
+D1 DVSS DVDD diode_nd2ps_06v0 area='1u * 40u ' pj='2*1u + 2*40u ' m=4
+D2 DVSS ASIG5V diode_nd2ps_06v0 area='3u * 50u ' pj='2*3u + 2*50u ' m=4
+D3 ASIG5V DVDD diode_pd2nw_06v0 area='3u * 50u ' pj='2*3u + 2*50u ' m=4
+.ends
+''')
+s=s.replace('X1 pad dvdd dvss 0 0 gf180mcu_ocd_io__asig_5p0','X1 pad dvdd dvss asig_pin')
+open('leak.spice','w').write(s)
+EOF
+ngspice -b leak.spice 2>&1 | grep -E "^T=|^[0-9]+\s|^c = |rror" | head -20
+```
+
+</details>
+
+The current column didn't print (only the sweep and voltage columns appear). Printing the pad current on its own:
+
+*[Print pad current at 0, 2.75, 5.5 V for 27 and 125 C (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/asig && sed -i 's/  print v(pad) -i(vpad)/  let ip=-i(vpad)\n  print ip/' leak.spice && ngspice -b leak.spice 2>&1 | grep -E "^T=|^[0-9]+\s|^c = " | tee leak.out
+```
+
+</details>
+
+*[Write the asig_5p0 analysis, commit and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cp /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/asig/leak.spice macros/gf180_cm_io/testbenches/spice/tb_asig5p0_pin.spice && cat > docs/migration/g1-pad-devices/ASIG5P0_ANALYSIS.md <<'EOF'
+# The stock analog pad `gf180mcu_ocd_io__asig_5p0` as the slot 16 pads: protection and what the slot must add
+
+Session `g1-pad-devices`, 2026-12-02, on the coordinator's request (no custom or wide pads; amplifiers in the slot).
+Marks: [V] read from the file named, [I] inferred or simulated with the typical models, [U] unverified.
+`P` = `$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_io` (open_pdks `e7a6777`); `B:` = harness fork
+`tatzelbrumm/gf180mcu_ocd_chipalooza` (as cited in `docs/PAD_STRUCTURES.md`).
+
+## 1. What `asig_5p0` contains, and what the gutted pads had
+
+| | `asig_5p0` (stock) | gutted `gf180_cm_io__asig_in` / `_out` (this session) |
+| --- | --- | --- |
+| pin to DVDD | D3 `diode_pd2nw_06v0`, 4 x (3 x 50 um) = 600 um2, P 424 um [V] `P/spice/gf180mcu_ocd_io.spice:5` | PMOS output fingers' drains (`pfet_06v0_dss`, 12 x 40 resp. 60 um, L 0.7, d_sab 2.78 um) [V] |
+| pin to DVSS | D2 `diode_nd2ps_06v0`, 4 x (3 x 50 um) = 600 um2 [V] `:4` | NMOS output fingers' drains (`nfet_06v0_dss`, 8 x 38/1.15 resp. 37/0.8, d_sab 3.78 um) [V] |
+| DVSS to DVDD | D1 `diode_nd2ps_06v0`, 4 x (1 x 40 um) [V] `:3` | (removed with the base cell's antenna diodes) |
+| decoupling | XC1 `cap_nmos_06v0` 36 x 15 x 15 um, about 17.6 pF DVDD-DVSS [V] `:6`, [I] value | the base cell's 12 MOS caps removed [V] `scripts/pad_gut/README.md` |
+| series resistor | **none**: the pin is one Metal2 net from bond pad to core edge, 8 strips, 20.32 um total [V] `docs/PAD_STRUCTURES.md` 4.3 | 4 x `ppolyf_u` 2.5 x 2.8 um in parallel, about 110 Ohm (449 Ohm each) [V]/[I] |
+| secondary (CDM) diodes | **none** [V] | 2 x `diode_nd2ps_06v0` 20 x 1 um to DVSS, 2 x `diode_pd2nw_06v0` 20 x 1 um to DVDD, on `ana` (`comp018green_esd_cdm`) [V] |
+| rail clamp | **none in the pad**; DVDD-DVSS clamps (4000 um NMOS, RC timer) only in `dvdd`/`dvss`/corner cells, nearest `pad_vss5v0_5` 510 um away [V] `docs/PAD_STRUCTURES.md` 5.1, 6.2 | same |
+| VDD, VSS | pins, not connected inside [V] `:7-8` | VSS taps the substrate (tap ring) |
+| removed by gutting | | pre-drivers, level shifters, input receiver, pull-up/down, gates, tie cells, MOS caps, antenna diodes [V] `scripts/pad_gut/README.md` |
+
+## 2. The pin: leakage, capacitance, voltage range
+
+| Quantity | Value | Mark, source |
+| --- | --- | --- |
+| DC leakage, DVDD 5.5 V, 27 C | below 1 fA (model floor) | [I] `macros/gf180_cm_io/testbenches/spice/tb_asig5p0_pin.spice`, typical |
+| DC leakage, DVDD 5.5 V, **125 C** | -41 pA at 0 V, +53 pA at 2.75 V, +93 pA at 5.5 V (diode models only; silicon may be higher) | [I] same deck |
+| junction capacitance D2 + D3 | 0.79 pF (27 C), 0.81 pF (125 C) at 2.5 V; 0.80-0.96 pF over 0-5 V | [I] same deck; `docs/PAD_STRUCTURES.md` 9.2 |
+| wiring capacitance inside the cell | about 1.15 pF (0.54 to DVDD, 0.38 to DVSS, 0.17 to substrate) | [I] `docs/PAD_STRUCTURES.md` 9.2 (KLayout 2.5D, unverified) |
+| total at the pin, cell only | about 2 pF (+ slot routing, bond wire, package) | [I] |
+| range without diode conduction | DVSS - 0.3 V to DVDD + 0.3 V (1 uA at -0.57 V / DVDD + 0.57 V, 27 C; 0.37 / 0.24 uA at -0.3 / +0.3 V, 125 C) | [I] `docs/PAD_STRUCTURES.md` 9.2 |
+| ring supply | DVDD 4.5 / 5 / 5.5 V (the 5 V ring, always on; not the slot's switched `vdd_5v0`) | [V] `OCD:docs/specs/15_Operating_Conditions.csv`, `docs/PAD_STRUCTURES.md` 6.1, 6.3 |
+| DC current | 10 mA rated | [V] `OCD:docs/specs/02_Cell_List.csv:18-20` |
+| ESD targets | HBM 2 kV, MM 200 V, CDM 500 V ("Target") | [V] `OCD:docs/specs/16_ESD_Protection.csv` |
+| unpowered ring (DVDD 0 V) | pin clamped near 0.7 V; 94 uA into DVDD at 0.7 V | [I] `docs/PAD_STRUCTURES.md` 9.2 |
+
+## 3. What the slot must add at each pin
+
+The library's own rule: "The analogue signal pads contain only HBM protection diodes. If they are connected to input
+gates, the designer needs to include CDM protection network near to these gates"; "The perimeter of the CDM diode should
+be larger than 25 um. The CDM resistor should be larger than 50 [Ohm] and should be realized using appropriate poly
+resistor"; drawn as series resistor, then one diode to DVDD and one to DVSS [V] `OCD:docs/analog.rst:15,25`,
+`OCD:docs/specs/Analogue_Signal_Cells2.png` (`docs/PAD_STRUCTURES.md` 4.4).
+
+| Pin | Needed [I] | Values (proposal) |
+| --- | --- | --- |
+| **input** (gates of the 6 V pair) | series poly resistor + diode to each rail, at the input pair, inside its guard ring | the gutted input pad's block meets the rule: 4 x `ppolyf_u` 2.5 x 2.8 um in parallel, about 110 Ohm; 2 x 20 x 1 um diodes each way (P 42 um each, 84 um per direction > 25 um). Either instance the PDK cell `comp018green_esd_cdm` (30.9 x 43.2 um, its own supply taps reach Metal3) in the slot, or draw the same: R >= 50 Ohm (100-200 Ohm keeps the pole above 100 MHz for a few pF of gate) and `diode_nd2ps_06v0` / `diode_pd2nw_06v0` with perimeter >= 25 um each. The 6 V gate oxide (6.5 V / 6 V max DC, `drm_14_1.rst:14`) then sees at most the clamped node. |
+| **output** (class-AB drains on the pin) | no series resistor in the signal path (10 mA, swing); the drains are the second stage | draw the output devices as the PDK's output pads do: salicide-blocked drains (`nfet_06v0_dss`, `pfet_06v0_dss`, d_sab 3.78 / 2.78 um), L >= 0.8 / 0.7 um, fingers 25-60 um (manual `HVNESD`/`HVPESD`, `scripts/pcells/README.md`), guard rings, drains on the shortest path to the pin; their gates must never float (pre-driver or tie). If plain 6 V devices are used, a small ballast (`ppolyf_u`, 10-20 Ohm) per finger is the alternative [U]. |
+| **rails of the added diodes** | the pad's own diodes go to the 5 V ring; the slot has only `vdd_5v0` / `vss_5v0` (and 3.3 V) | `vdd_5v0` of the slot is **switched** (`power_stage`, `user_avdd[15]`): with the slot off, a signal on the pin back-powers it through an up-diode. Grounds are direct. Decision: up-diode to `vdd_5v0` (accept back-powering, current limited by the series R) or down-diode only [V] `docs/PAD_STRUCTURES.md` 6.3. |
+
+## 4. Harness rules for a slot pin on `s16_an[k]`
+
+| Rule | Source |
+| --- | --- |
+| "a dedicated pad runs straight to the bond pad with nothing in between": the slot pin is the pad's `ASIG5V` net, no resistor or switch in the frame | [V] `B:verilog/rtl/slot16_wrapper.v:62-71` |
+| the pins arrive as Metal3, 2 x 44.32 um, on the wrapper's west edge: `s16_an[0]` y 272.70-317.02, `s16_an[1]` y 102.70-147.02 um | [V] `B:magic/slot16_wrapper.mag:184,186` |
+| the README's "non-ESD"/"_esd" second pin pair was written for another process; on this chip the pad has one core terminal | [V] `B:README:276-290` against `P/spice/...:2` |
+| pad type changes only in coordination with the slot's designer (`config.txt`) | [V] `B:config.txt:36-58` |
+| the slot's `vdd_5v0` / `vdd_3v3` are switched, `vss_5v0` / `vss_3v3` direct; ground-domain separation is an open LVS item | [V] `B:verilog/rtl/chipalooza_frame.v:895-913`, `B:README:456-460` |
+
+No rule found that forbids or requires anything else between the pin and the slot's circuits [V for the files read].
+
+Rerun: `cd macros/gf180_cm_io/testbenches/spice && ngspice -b tb_asig5p0_pin.spice`.
+EOF
+git add docs/migration/g1-pad-devices/ASIG5P0_ANALYSIS.md macros/gf180_cm_io/testbenches/spice/tb_asig5p0_pin.spice && git commit -q -m "docs/migration/g1-pad-devices/ASIG5P0_ANALYSIS.md: stock analog pad as slot 16 pads, protection the slot must add
+
+asig_5p0 contents vs the gutted pads; pin leakage (125 C: <= 0.1 nA, typical diode models),
+capacitance (0.8 pF junction + about 1.15 pF wiring), voltage range; secondary protection per pin
+(input: series poly R >= 50 Ohm + CDM diodes, e.g. comp018green_esd_cdm; output: salicide-blocked
+drains, no series R); harness rules for s16_an[k]. Deck tb_asig5p0_pin.spice.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && git push origin claude/g1-pad-devices 2>&1 | tail -1 && git log --oneline -1 | cat
+```
+
+</details>
+
+## Turn 16 — 2026-12-02 15:45
+
+**Assistant:**
+
+*[The context was compacted automatically at 15:45. The record of this turn up to that point was replaced by a summary, which is not exported; the turn continues below.]*
+
+*[Check cited doc exists and deck paths (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls docs/PAD_STRUCTURES.md 2>&1; git log --oneline -1 -- docs/PAD_STRUCTURES.md | cat; ls macros/gf180_cm_io/testbenches/spice/; head -5 macros/gf180_cm_io/testbenches/spice/tb_asig5p0_pin.spice; grep -n "include\|lib " macros/gf180_cm_io/testbenches/spice/tb_asig5p0_pin.spice
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Check notes worktree state and RUNLOG tail (in the cloud container; 56 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head; tail -20 sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md; ls sudelbuecher/logs/migration/g1-pad-devices/outputs | tail -5; ls /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/ | head -30
+```
+
+</details>
+
+*[Append RUNLOG entry, copy output, export chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad; cd /home/user/sudel && cp $S/asig/leak.out sudelbuecher/logs/migration/g1-pad-devices/outputs/tb_asig5p0_pin.txt && cat >> sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md <<'EOF'
+- 2 Dec 14:41 Coordinator, owner request: short analysis of the stock `gf180mcu_ocd_io__asig_5p0` as the slot 16 pads
+  (no custom/wide pads; amplifiers move into the slot). PDK netlist (`gf180mcu_ocd_io.spice:2-10`): D1 DVSS-DVDD,
+  D2 DVSS-pin, D3 pin-DVDD (4 x 3x50 um each), XC1 36 x 15x15 um MOS cap; no series R, no CDM cell, no clamp.
+  The cap model does not load alone in ngspice (`unknown parameter (e9)`), so the deck (`tb_asig5p0_pin.spice`)
+  keeps the three diodes: leakage at 125 C, DVDD 5.5 V: -41 / +53 / +93 pA at 0 / 2.75 / 5.5 V; C 0.79 / 0.81 pF at
+  27 / 125 C (`outputs/tb_asig5p0_pin.txt`). With `docs/PAD_STRUCTURES.md` (wiring C, range, harness rules) and
+  OCD `analog.rst` (CDM R > 50 Ohm poly, diode perimeter > 25 um): input needs series poly R + CDM diodes at the
+  pair (comp018green_esd_cdm meets it), output relies on _dss drains. Written as
+  `docs/migration/g1-pad-devices/ASIG5P0_ANALYSIS.md`, pushed `37c03f6`, sent to the coordinator.
+EOF
+cd sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101.jsonl 2026-12-01_opus_migration_g1-pad-devices.md "Migration session g1-pad-devices: the gutted pads as schematic devices, LVS, replica legs, room map, harness views" session_01XU3KH5fDwG165z1ik4FxNH opus 2>&1 | tail -3; cd /home/user/sudel && git status --short
 ```
 
 </details>
