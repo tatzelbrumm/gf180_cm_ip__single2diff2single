@@ -117,3 +117,6 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   (DCF.1a 4, PL.8, M1.4, M2.4), LVS match 97 / 40, contacts PASS, check_conn 0 / 0. Pushed 019c90e.
 - Re-extracted (592 C); typical deck rerun on pex and src with g1's fixed templates (loads 0.5 pF now really
   there), started about 05:05.
+- 05:05-05:30 deck rerun (fixed templates, loads 0.5 pF): extracted 79 / 7, source 84 / 2. BW 2.37 -> 1.82 MHz,
+  PM 88 / 75 deg, settling <= 313 / 409 ns; shared fails INL and range at 5 V (design); enable rows Error on pex only
+  (cap_nmos_06v0). The step test on the source netlist runs now. Pushed 69d0c6e; coordinator told.

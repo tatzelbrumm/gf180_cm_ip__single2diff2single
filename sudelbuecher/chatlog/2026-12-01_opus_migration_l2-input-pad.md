@@ -8,7 +8,7 @@ Session `session_01XU3KH9Y3CqVN3kg7ddedhE`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 05:02; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 05:04; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -6493,7 +6493,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git 
 
 Pushed (`9275730`). The decks are still running. Exporting the chat log now, as the coordinator asked for with each push.
 
-*[Export chat log and push notes branch (in the cloud container).]*
+*[Export chat log and push notes branch (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -6509,6 +6509,206 @@ git add sudelbuecher/chatlog && git commit -q -m "l2-input-pad: chat log export 
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Waiting for the two deck runs to finish.
+
+*[Wait for deck runs to complete (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; for i in $(seq 1 38); do grep -q DECKS_DONE $S/deck_pex2.log && break; sleep 15; done; grep -c DECKS_DONE $S/deck_pex2.log; tail -n 4 $S/deck_pex2.log | cut -c1-200; tail -n 3 $S/deck_src2.log | cut -c1-200
+```
+
+</details>
+
+*[Compare the new deck results (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff; R=$M/verification/acceptance/results; python3 $M/scripts/sim_l2/compare_decks.py $R/pex_typ/summary.md $R/src_typ/summary.md docs/migration/l2-input-pad/deck_typ_pex_vs_src.md 2>&1 | tail -3; grep -E "^\| (Gain|INL|Output CM|Ring current \||Input range, high|Closed-loop|Phase margin|PSRR DVDD at 1 kHz|CMRR|Rise|Settling|Overshoot|Largest output CM|Input noise|Enable time|Differential output at the end|Ring current, enabled)" docs/migration/l2-input-pad/deck_typ_pex_vs_src.md | cut -c1-230; grep -i -E "pass|fail|error" docs/migration/l2-input-pad/deck_typ_pex_vs_src.md | tail -3
+```
+
+</details>
+
+*[Check column order of the comparison (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,12p docs/migration/l2-input-pad/deck_typ_pex_vs_src.md | cut -c1-250; grep -n "Enable time\|Error" macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pex_typ/summary.md | head -5; grep -n "Enable time\|Error" macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/src_typ/summary.md | head -5
+```
+
+</details>
+
+*[Rewrite the SUMMARY deck section from new results (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+rows=[l for l in open("docs/migration/l2-input-pad/deck_typ_pex_vs_src.md") if l.startswith("| ") and not l.startswith("| Parameter") and not l.startswith("| ---")]
+def first(name, k=0):
+    hits=[r for r in rows if r.split("|")[1].strip()==name]
+    c=[x.strip() for x in hits[k].split("|")[1:-1]]
+    return c
+def rng(v):  # "a / b / c" -> "a .. c"
+    p=[x.strip() for x in v.split("/")]
+    if len(p)==3 and p[0] and p[2]: 
+        return p[0] if p[0]==p[2] else f"{p[0]} .. {p[2]}"
+    return "simulation error"
+spec=[("Gain","Gain",0),("INL (3.0 / 3.3 V)","Integral nonlinearity",0),("INL (5.0 / 5.5 V)","Integral nonlinearity",1),
+("Output CM error (3.0 / 3.3 V)","Output common-mode error",0),("Ring current (3.0 / 3.3 V)","Ring current",0),
+("Input range high end, 3.0 / 3.3 V","Input range, high end",0),("Input range high end, 5.0 / 5.5 V (PROPOSED)","Input range, high end (PROPOSED 1.0 V x 5.0/3.3)",0),
+("Closed-loop bandwidth","Closed-loop -3 dB bandwidth",0),("Phase margin, differential (equivalent)","Phase margin, differential (equivalent)",0),
+("Phase margin, common mode (equivalent)","Phase margin, common mode (equivalent)",0),("PSRR DVDD at 1 kHz","PSRR DVDD at 1 kHz, input-referred",0),
+("CMRR at 1 kHz","CMRR at 1 kHz (pad and vref together)",0),("Step: rise 10-90 %","Rise time 10-90 %",0),("Step: settling to 1 %","Settling time to 1 %",0),
+("Step: overshoot","Overshoot",0),("Step: output CM deviation","Largest output CM deviation during the step",0),
+("Input noise at 1 kHz","Input noise density at 1 kHz",0),("Input noise at 100 kHz","Input noise density at 100 kHz",0),
+("Off: ring current","Ring current, off",0),("Off: pad leakage","Pad leakage, off",0),("Enable time","Enable time",0),("Enable: ring current","Ring current, enabled",0)]
+out=["| Quantity | Source netlist | Extracted layout | Limit (min / max) | Status (extracted / source) |","| --- | --- | --- | --- | --- |"]
+for lab,name,k in spec:
+    c=first(name,k)
+    out.append(f"| {lab} | {rng(c[3])} | {rng(c[4])} | {c[2]} | {c[5].split()[0]} / {c[6].split()[0]} |")
+tbl="\n".join(out)
+p="docs/migration/l2-input-pad/SUMMARY.md"; s=open(p).read()
+a=s.index("## Deck (typical corner) on the extracted netlist, against the source netlist")
+b=s.index("**Cause of the simulation errors**")
+new='''## Deck (typical corner) on the extracted netlist, against the source netlist
+
+Run of 2026-12-02 on the layout with the widened tap ring (`019c90e`), with g1-test-decks' fixed templates
+(`6b5a4d9`: the 0.5 pF loads per output are now really in the testbench; the earlier runs had them scaled twice, i.e.
+unloaded). Command: `python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml
+--model pex --tag typ` (and `--model src`), deck = g1-test-decks' input pad deck at typical / 27 C (all supplies,
+references, loads and states; Monte Carlo left out; `scripts/layout/deck_typ.py`). Summaries:
+`macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/{pex_typ,src_typ}/summary.md`; side by side:
+`docs/migration/l2-input-pad/deck_typ_pex_vs_src.md` (`scripts/sim_l2/compare_decks.py`). [V] for every number
+(min .. max over the deck's conditions):
+
+'''+tbl+'''
+
+Count: extracted layout 79 pass / 7 not passed (the 2 design fails below, 5 enable rows with a simulation error);
+source netlist 84 pass / 2 fail (the same 2 design fails). The step test now runs on both netlists.
+
+Reading [I]: the layout reproduces the source's DC behaviour to 3 or 4 digits. With the 0.5 pF load per output, the
+wiring capacitance (about 170 fF per output, BACKANNOTATION.md) lowers the bandwidth from 2.37 to 1.82 MHz (limit 1 MHz) and
+lengthens settling from at most 313 to at most 409 ns (limit 1 us). Phase margins stay near 88 deg (differential) and
+75 deg (common mode). Two rows fail in both netlists, so they are design items for g2-input-pad: INL at 5.0 / 5.5 V
+(about 6.2 mV, limit 2 mV) and the input range at 5 V (1.41 V, PROPOSED limit 1.515 V). The enable test on the
+extracted netlist still stops in ngspice (next paragraph); with linear load capacitors it passes (diagnostic run of
+2026-12-01, unloaded testbench).
+
+'''
+s=s[:a]+new+s[b:]
+open(p,"w").write(s)
+print(tbl)
+EOF
+```
+
+</details>
+
+*[Fix table parsing artifacts in SUMMARY (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+rows=[l for l in open("docs/migration/l2-input-pad/deck_typ_pex_vs_src.md") if l.startswith("| ")]
+def val(name, col, k=0):
+    hits=[r for r in rows if r.split("|")[1].strip()==name]
+    c=[x.strip() for x in hits[k].split("|")[1:-1]]
+    p=[x.replace("​","").strip() for x in c[col].split(" / ")]
+    if not p[0]: return "simulation error"
+    return p[0] if p[0]==p[-1] else f"{p[0]} .. {p[-1]}"
+p="docs/migration/l2-input-pad/SUMMARY.md"; s=open(p).read()
+fix={"| Input noise at 1 kHz | simulation error | simulation error |": f"| Input noise at 1 kHz | {val('Input noise density at 1 kHz',3)} | {val('Input noise density at 1 kHz',4)} |",
+     "| Input noise at 100 kHz | simulation error | simulation error |": f"| Input noise at 100 kHz | {val('Input noise density at 100 kHz',3)} | {val('Input noise density at 100 kHz',4)} |",
+     "| Enable time | 0.862 us .. 0.959 us | ​ |": "| Enable time | 0.862 us .. 0.959 us | simulation error |",
+     "| Enable: ring current | 95.583 uA .. 103.565 uA | ​ |": "| Enable: ring current | 95.583 uA .. 103.565 uA | simulation error |"}
+for a,b in fix.items():
+    assert a in s, a
+    s=s.replace(a,b)
+# remove the old 'Finalizing round' item 5 wording about pending rerun
+s=s.replace("""The typical deck is being rerun on the extracted and the source netlist; the
+   numbers in section "Deck" are those of the earlier, unloaded run until they are replaced.""","""The typical deck was rerun on the extracted and the source netlist (section "Deck"):
+   extracted 79 pass / 7 not passed, source 84 / 2; the 2 shared fails are design items, the other 5 are the enable
+   test's simulation error on the extracted netlist.""")
+open(p,"w").write(s)
+EOF
+grep -n "Input noise at\|Enable time |\|Enable: ring" docs/migration/l2-input-pad/SUMMARY.md | cut -c1-150; grep -n "First criteria at a glance" -A6 docs/migration/l2-input-pad/SUMMARY.md | cut -c1-160
+```
+
+</details>
+
+*[Patch the step-test note in SUMMARY (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "The source netlist's step\|source netlist's step" docs/migration/l2-input-pad/SUMMARY.md; python3 - <<'EOF'
+p="docs/migration/l2-input-pad/SUMMARY.md"; s=open(p).read()
+a="""The source netlist's step
+test fails the same way ("Timestep too small", `vcm#branch`, at 2.4 .. 3.0 us)."""
+if a in s:
+    s=s.replace(a,"""In the unloaded runs of 2026-12-01 the
+source netlist's step test failed the same way ("Timestep too small", `vcm#branch`, at 2.4 .. 3.0 us); with the
+fixed templates (0.5 pF loads) it runs, while the enable test on the extracted netlist still fails.""")
+    open(p,"w").write(s); print("patched")
+else:
+    import re; i=s.find("step"); print("not found")
+EOF
+```
+
+</details>
+
+*[Commit and push the new deck results (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="docs/migration/l2-input-pad/SUMMARY.md"; s=open(p).read()
+a="""1. **Transient tests stop in ngspice** ("Timestep too small", `vcm#branch`): the enable test on the extracted
+   netlist, the step test on the source netlist."""
+assert a in s
+s=s.replace(a,"""1. **Enable test stops in ngspice on the extracted netlist** ("Timestep too small", `vcm#branch`; with the old,
+   unloaded testbench the source netlist's step test failed the same way, with the fixed one it runs).""")
+open(p,"w").write(s)
+EOF
+M=macros/gf180mcu_IOPadSingle2Diff; git add docs/migration/l2-input-pad $M/verification/acceptance/results/pex_typ $M/verification/acceptance/results/src_typ $M/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml $M/verification/gf180mcu_IOPadSingle2Diff/pex $M/verification/acceptance/models/diag && git status --short | grep -v "^??.*_work\|^?? .*_run_" | head; git commit -q -m "l2-input-pad: typical deck rerun with g1-test-decks' fixed templates (0.5 pF loads) on the extracted layout and the source netlist; SUMMARY deck section
+
+Extracted 79 pass / 7 (2 design fails shared with the source: INL and input range at 5 V; 5 enable rows with the
+cap_nmos_06v0 simulation error); source 84 / 2. Bandwidth 2.37 MHz (source) -> 1.82 MHz (layout), settling <= 409 ns.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin claude/l2-input-pad 2>&1 | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Update RUNLOG, export chat log, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+- 05:05-05:30 deck rerun (fixed templates, loads 0.5 pF): extracted 79 / 7, source 84 / 2. BW 2.37 -> 1.82 MHz,
+  PM 88 / 75 deg, settling <= 313 / 409 ns; shared fails INL and range at 5 V (design); enable rows Error on pex only
+  (cap_nmos_06v0). The step test on the source netlist runs now. Pushed 69d0c6e; coordinator told.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher && git commit -q -m "l2-input-pad: RUNLOG deck rerun, chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1 | cat
 ```
 
 </details>
