@@ -89,3 +89,15 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   linear 0.8 pF caps runs through (t_on 0.71 us, glitch -344 mV, I_ring 292 uA, tt -40 C 3.0 V): the voltage-dependent
   cap_nmos_06v0_b model (C = f(tanh(v)), internal branch currents ~1e9 A) is involved. Testing integration method /
   reltol variants (debug files in /home/user/work/en_dbg, not kept).
+- Bisection of cause 2: both MOS caps linear passes; either one linear alone crawls (> 15 min, killed); method=trap,
+  reltol 1e-3, tmax 5 ns, a step-function level shifter, no savecurrents: all fail at the same time point. The cap
+  current in the raw file is quantised in steps of 2^-33..2^-27 A (difference of two ~1.9e9 A internal currents).
+  Workaround: model 'linc' (make_model_linc.py, design with CMA 0.853 pF / CMB 0.770 pF linear) for the enable
+  parameters only; commit f3cb84d.
+- Enable tests on linc (commit 7d5a862): t_on 0.67..0.92 us, ring 285..353 uA, Glitch_max <= 67 mV pass;
+  Glitch_min -331..-450 mV fails -400 mV (ss everywhere, typ -40 C at 5.x V). Mechanism from waveforms (ss -40 C
+  3.0 V): vabp settles within 0.1 us, vabn and vcn2 ~0.3 us later with the tree; b rises to 1.2 V while a is still
+  1.65..1.9 V, NMOS fingers sink first, pad 1.12 -> 0.69 V at 1.32 us. Fix options sent to the coordinator; no
+  circuit change yet.
+- Deck split into parts (--tag p1..p4) so that each stays inside the 2 h background limit; the first run had
+  never reached mm, fault and track_* (360 runs).
