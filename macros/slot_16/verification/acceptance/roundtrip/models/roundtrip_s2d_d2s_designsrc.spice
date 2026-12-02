@@ -1,12 +1,12 @@
 * SPDX-FileCopyrightText: 2026 Christoph Maier
 * SPDX-License-Identifier: Apache-2.0
 *
-* roundtrip_s2d_d2s, DESIGN model 'design' (g1-test-decks, 2026-12-02): input pad -> output pad with the slot's own
+* roundtrip_s2d_d2s, DESIGN model 'designsrc' (g1-test-decks, 2026-12-02): input pad -> output pad with the slot's own
 * bias: s16_analog (g2-slot / l2-slot, macros/slot_16/netlist/source/s16_analog.spice) makes vcm, vref (replica bias)
 * and the two iref legs (iout1 -> S2D, iout2 -> D2S); default mode: Oguey-Aebischer reference selected, bandgap on
 * (it makes vcm), all on the ring DVDD (= slot vdd_5v0). Pads: the pads' source netlists (MOS load / Miller capacitors).
 * The wrapper's vcm / vref pins carry the slot's values out to the testbench (deck condition slot_bias = 1 via
-* models/roundtrip_s2d_d2s_design.conditions.yaml disconnects the testbench sources); iref_in / iref_out are unused.
+* models/roundtrip_s2d_d2s_designsrc.conditions.yaml disconnects the testbench sources); iref_in / iref_out are unused.
 * 5 V-domain controls: from en_3v3 (B sources, as g2-slot's pad_ref_rb_g2slot model).
 .lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
 .subckt roundtrip_s2d_d2s DVDD DVSS VDD VSS pad_in pad_out vcm vref iref_in iref_out en_3v3 en_3v3_b
