@@ -30,7 +30,18 @@ on `migration`, 155 x 350 um, absorb 4,4). Outputs: `outputs/real_input_pad/` on
   `s16_an_0_*` move to y 251.4-256.7 um and `vref` to 335.3 um in `slot16_wrapper`; Metal3 pin spacing >= 0.28 um.
   `build_handoff.py --wrapper` re-pins the slot (trial in scratch: all checks pass); not committed as the package yet.
 
-**Problems for others:**
+**Rerun on the fixed fork branch (04:30-04:50 UTC):** `wide-custom-pads-cm` @ `fed8813` (parse_config wide check and
+`pad_edge_check.py --absorb` applied), same setup (real input pad 155 um absorb=4,4, output pad the dummy `_w4_4`),
+views regenerated from the pad with one PR boundary (`migration` `4163601`; GDS view XOR identical to the previous on
+all 33 layers, commit `9b1e3bb`). Outputs `outputs/real_input_pad_fed8813/`. [V] config, padframe, wrappers,
+gds-slots rc 0; `slot16_wrapper` 63 labels, identical to the run on `slot16-wide-gutted-pads`; `pad_edge_check.py --pins
+--absorb 4,4`: `EDGE_SUMMARY ok` (two warnings: Metal2 absent at the wide edges, as in the frame's rails-only stripe);
+pad-frame LVS: `gf180mcu_IOPadSingle2Diff` match (7 symmetries), `gf180_cm_io__asig_in_wr4_4` match (6), extracted pad
+cell DVDD / DVSS / VDD / VSS once each; top level as runs 5 and 6. **Open in the fork:** `pad_abutment_check_custom.tcl`
+on that branch accepts only 75 x 350 um since `fc7262a` (`CUSTOM_BAD gf180mcu_IOPadSingle2Diff abutment 0 0 155 350 !=
+0 0 75 350`); its wide support (`37b5d53`) was dropped when the branch moved to 75 um pads and not restored.
+
+**Problems for others (state before the fork fixes of 04:55):**
 1. Fork branch `wide-custom-pads-cm` head `62f46b9`: its message says `parse_config.py` accepts a wide pad with its own
    rails, but the commit changes only `CHANGED_BUILD_FILES.md`; `parse_config.py` there (from `fc7262a`) refuses every
    pad whose box is not (0, 0, 75, 350): `make config` stops for the real pad and for the dummy `_w4_4` pads
