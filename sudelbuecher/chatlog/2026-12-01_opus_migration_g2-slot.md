@@ -6922,7 +6922,7 @@ cd /home/user/sudel && git show 45a8510 --stat | head; head -8 sudelbuecher/chat
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 && git diff --stat && head -8 sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md | tail -3 && grep -c "cm.hardware" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md
+cd /home/user/sudel && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 && git diff --stat && head -8 sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md | tail -3 && grep -c "<private-email-pattern>ware" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md
 ```
 
 </details>
@@ -6932,7 +6932,7 @@ cd /home/user/sudel && python3 sudelbuecher/chatlog/export_chatlog.py /root/.cla
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && grep -n "cm.hardware" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md | cut -c1-200; git show HEAD:sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md | grep -c "cm.hardware"
+cd /home/user/sudel && grep -n "<private-email-pattern>ware" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md | cut -c1-200; git show HEAD:sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md | grep -c "<private-email-pattern>ware"
 ```
 
 </details>
@@ -8997,7 +8997,7 @@ vref driven, buses driven in mon); ramp_glitch 18/20 off, but typical 3.3 V 1 us
 floating latch node sits at the leakage balance). Keeper study (keeper_cost.py): 4 x 0.5/50 um fixes it at 50..578 nA
 per on-bit. Reported to the coordinator: options A (keeper) / B (ls_up_fs) / C (rule only). Waiting for the decision.
 EOF
-python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && sed -i -e 's/cm\.hardware/<private-email-pattern>/g' -e 's/hardware\.software/<private-email-pattern>/g' $f && grep -c "<private-email-pattern>\|cm.hardware" $f; git add sudelbuecher/logs/migration/g2-slot/RUNLOG.md $f && git commit -q -m "g2-slot: RUNLOG (level_shift_5v redesign, keeper study), chatlog re-export
+python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && sed -i -e 's/cm\.hardware/<private-email-pattern>/g' -e 's/hardware\.software/<private-email-pattern>/g' $f && grep -c "<private-email-pattern>\|<private-email-pattern>ware" $f; git add sudelbuecher/logs/migration/g2-slot/RUNLOG.md $f && git commit -q -m "g2-slot: RUNLOG (level_shift_5v redesign, keeper study), chatlog re-export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin HEAD:sudel_buecher 2>&1|tail -2; git log --oneline -1
@@ -11171,7 +11171,7 @@ under new devices (vcm_rb chain shorted to vss) - all caught by the compare. Res
 renders in render/; symbols in IHP style (outline, no filled box, owner's remark). Owner: "reasonable starting point".
 EOF
 python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && sed -i -e 's/cm\.hardware/<private-email-pattern>/g' -e 's/hardware\.software/<private-email-pattern>/g' $f && python3 -c "
-import sys; t=open('$f').read(); print('private fragments:', sum(t.count(x) for x in ('hardware.soft'+'ware','cm.hard'+'ware')))"; git add sudelbuecher/logs/migration/g2-slot/RUNLOG.md $f && git commit -q -m "g2-slot: RUNLOG (drawn xschem sheets), chatlog re-export
+import sys; t=open('$f').read(); print('private fragments:', sum(t.count(x) for x in ('<private-email-pattern>'+'ware','<private-email-pattern>'+'ware')))"; git add sudelbuecher/logs/migration/g2-slot/RUNLOG.md $f && git commit -q -m "g2-slot: RUNLOG (drawn xschem sheets), chatlog re-export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin HEAD:sudel_buecher 2>&1|tail -2; git log --oneline -1
