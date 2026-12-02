@@ -8,7 +8,7 @@ Session `session_01XU3KH6qFhyAEUE5BXxRsEe`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 06:51; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 14:16; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -4963,7 +4963,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 The coordinator chose (c): the cell stays as it is, and the limit goes to the owner as 3 µA. Exporting the chat log as asked.
 
-*[Export chat log, note decision, push notes (in the cloud container).]*
+*[Export chat log, note decision, push notes (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -4972,6 +4972,775 @@ cd /home/user/sudel/sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.
 - 05:51 UTC, coordinator: option (c), the cell stays as is; enabled-state limit to the owner as 3 uA. Standing by.
 EOF
 cd /home/user/sudel && git add sudelbuecher/chatlog/2026-12-01_opus_migration_l1-logic-macros.md sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md && git commit -q -m "chatlog : l1-logic-macros export through the static-current decision; RUNLOG
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && git fetch -q origin sudel_buecher && git merge --no-edit -q origin/sudel_buecher 2>&1 | tail -1; git push origin HEAD:sudel_buecher 2>&1 | tail -1; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -3
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The coordinator chose to keep `ls_up_fs` as it is, so the cell is unchanged. The enabled-state current limit goes to the owner as 3 µA instead of the proposed 364 nA, which covers the 4 × 581 nA that g2-slot measured.
+
+The chat log is exported and pushed to `sudel_buecher` (`b3c546a`), with the decision noted in the run log. The design branch `claude/l1-logic-macros` is at `19fbd78` with nothing uncommitted. The coordinator is rerunning the `ls_up_fs` checks and will merge the branch into `migration` if they reproduce; I'm standing by until then.
+
+## Turn 18 — 2026-12-02 13:54
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Find lvlshift_up in gf180mcu_ocd_io (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io; ls $L; for d in mag gds spice cdl lef xschem verilog; do echo "== $d"; ls $L/$d 2>/dev/null | grep -i -E "lvl|shift" ; done; grep -n -i -A25 "subckt.*lvlshift" $L/spice/*.spice | head -60
+```
+
+</details>
+
+*[Inspect lvlshift_up mag and library files (in the cloud container; 44 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io; ls $L/gds $L/spice $L/xschem | head -40; grep -l -i "lvlshift" $L/spice/* $L/xschem/* 2>/dev/null; head -20 $L/mag/lvlshift_up.mag; grep "^use\|^<< labels\|^flabel\|^rlabel" $L/mag/lvlshift_up.mag | head -30
+```
+
+</details>
+
+*[Locate lvlshift_up in GDS and spice (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io; python3 -c "
+import klayout.db as db
+l=db.Layout(); l.read('$L/gds/gf180mcu_ocd_io.gds')
+names=[c.name for c in l.each_cell()]
+print([n for n in names if 'lvl' in n.lower() or 'shift' in n.lower()])
+c=l.cell('lvlshift_up')
+if c:
+  print('bbox', c.dbbox())
+  print('parents', [l.cell(p).name for p in c.each_parent_cell()])
+"; grep -n "^\.subckt" $L/spice/gf180mcu_ocd_io.spice | head -40; grep -c "lvlshift" $L/mag/*.mag | grep -v ":0"
+```
+
+</details>
+
+*[Read io_lvlshft netlist and lvlshift_up labels (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io; sed -n 197,216p $L/spice/gf180mcu_ocd_io.spice; grep -n "io_lvlshft\|lvlshift" $L/spice/gf180mcu_ocd_io.spice | head; grep -E "^flabel|^rlabel|^<< labels" -A0 $L/mag/lvlshift_up.mag | head -20; grep -c "^rect" $L/mag/lvlshift_up.mag; grep "^use" $L/mag/lvlshift_up.mag
+```
+
+</details>
+
+*[Check lvlshift_up labels in mag and GDS (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io; grep -n "^<<" $L/mag/lvlshift_up.mag | tail -15; grep -n -A12 "<< labels >>" $L/mag/lvlshift_up.mag | head -30; python3 -c "
+import klayout.db as db
+l=db.Layout(); l.read('$L/gds/gf180mcu_ocd_io.gds'); c=l.cell('lvlshift_up')
+for li in l.layer_indexes():
+  inf=l.get_info(li)
+  for s in c.shapes(li).each():
+    if s.is_text(): print(inf.layer, inf.datatype, s.text.string)
+print('children', [l.cell(i).name for i in c.each_child_cell()])"
+```
+
+</details>
+
+*[Clone gf180mcu_ocd_io sources, find level shifter (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/src && git clone -q --depth 1 https://github.com/RTimothyEdwards/gf180mcu_ocd_io.git 2>&1 | tail -1; cd gf180mcu_ocd_io && git log -1 --format="%H %cd" && find . -iname "*lvl*" | head; grep -rl "lvlshift_up" --include=*.sch --include=*.sym --include=*.spice . | head
+```
+
+</details>
+
+*[Check source mag and extracted lvlshift_up netlist (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/src/gf180mcu_ocd_io && cmp magic/lvlshift_up.mag /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag/lvlshift_up.mag && echo "mag identical to PDK"; grep -n -A8 "^\.subckt lvlshift_up" netlist/layout/gf180mcu_ocd_io__bi_t.spice | head -12; grep -n "lvlshift_up" netlist/layout/gf180mcu_ocd_io__bi_t.spice | head -5; head -3 LICENSE 2>/dev/null; ls
+```
+
+</details>
+
+*[Extract lvlshift_up nets and Metal1 points (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/lsu && cat > /var/tmp/claude-0/lsu/nets.py <<'EOF'
+"""Find one Metal1 point per net of lvlshift_up and classify the nets by the devices they touch."""
+import klayout.db as db
+l = db.Layout(); l.read("/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds")
+c = l.cell("lvlshift_up")
+def R(n, d=0): 
+    i = l.find_layer(n, d); return db.Region(c.begin_shapes_rec(i)) if i is not None else db.Region()
+comp, poly, cont, m1, nw, nplus, pplus = R(22), R(30), R(33), R(34), R(21), R(32), R(31)
+gate = comp & poly; sd = comp - poly
+l2n = db.LayoutToNetlist(db.RecursiveShapeIterator(l, c, []))
+L = {k: l2n.make_layer(v, k) for k, v in dict(poly=poly, sd=sd, cont=cont, m1=m1).items()}
+for a, b in (("poly", "cont"), ("sd", "cont"), ("cont", "m1")):
+    l2n.connect(L[a]); l2n.connect(L[b]); l2n.connect(L[a], L[b])
+l2n.extract_netlist()
+nl = l2n.netlist(); top = nl.circuit_by_name("lvlshift_up")
+dbu = l.dbu
+for net in top.each_net():
+    r = l2n.shapes_of_net(net, L["m1"], True)
+    if r.is_empty(): continue
+    rp = l2n.shapes_of_net(net, L["poly"], True); rs = l2n.shapes_of_net(net, L["sd"], True)
+    kinds = []
+    if not (rp & gate).is_empty(): kinds.append(f"gate x{(rp & gate).count()}")
+    if not (rs & pplus).is_empty(): kinds.append("p+diff" + (" in nwell" if not (rs & pplus & nw).is_empty() else ""))
+    if not (rs & nplus).is_empty(): kinds.append("n+diff" + (" in nwell(tap)" if not (rs & nplus & nw).is_empty() else ""))
+    b = max(r.each(), key=lambda p: p.area()).bbox()
+    print(f"net {net.expanded_name():10s} m1 point ({b.center().x*dbu:.3f}, {b.center().y*dbu:.3f}) bbox {b.width()*dbu:.2f}x{b.height()*dbu:.2f}: {', '.join(kinds)}")
+EOF
+python3 /var/tmp/claude-0/lsu/nets.py
+```
+
+</details>
+
+*[Fix layer registration and rerun net finder (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/lsu && python3 - <<'EOF'
+p='nets.py'; s=open(p).read()
+s=s.replace('''L = {k: l2n.make_layer(v, k) for k, v in dict(poly=poly, sd=sd, cont=cont, m1=m1).items()}''','''L = {k: l2n.make_layer(l.find_layer(n, 0), k) for k, n in dict(poly=30, cont=33, m1=34, comp=22).items()}
+L["sd"] = L["comp"] - L["poly"]; l2n.register(L["sd"], "sd")''')
+open(p,'w').write(s)
+EOF
+python3 nets.py
+```
+
+</details>
+
+*[Build lvlshift_up macro and test OUT label (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue && P=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io && mkdir -p lvlshift_up/{layout/magic,netlist/source,schematic/xschem} && cp $P/mag/lvlshift_up.mag lvlshift_up/layout/magic/ && cat > lvlshift_up/netlist/source/lvlshift_up.spice <<'EOF'
+* lvlshift_up: the 6 V latch core of the PDK pad library's level shifter (gf180mcu_ocd_io, open_pdks e7a6777),
+* taken unchanged. Devices and sizes from subckt io_lvlshft in libs.ref/gf180mcu_ocd_io/spice/gf180mcu_ocd_io.spice
+* (XM1, XM3, XM5, XM6); io_lvlshft's 3.3 V inverter XM2/XM4 (IN -> INB) is not in the layout cell lvlshift_up and
+* not here: the user supplies INB. Net names as in io_lvlshft (net1 internal).
+*   IN high -> XM1 pulls net1 low -> XM3 pulls OUT to DVDD; INB high -> XM5 pulls OUT low -> XM6 pulls net1 high.
+.subckt lvlshift_up DVDD DVSS IN INB OUT
+XM1 net1 IN DVSS DVSS nfet_06v0 W=1.5u L=0.7u nf=1
+XM3 OUT net1 DVDD DVDD pfet_06v0 W=1.5u L=0.7u nf=1
+XM5 OUT INB DVSS DVSS nfet_06v0 W=1.5u L=0.7u nf=1
+XM6 net1 OUT DVDD DVDD pfet_06v0 W=1.5u L=0.7u nf=1
+.ends lvlshift_up
+EOF
+sed 's/^\.subckt lvlshift_up /.subckt lvlshift_up_glue /; s/^\.ends lvlshift_up$/.ends lvlshift_up_glue/; 1i\* lvlshift_up_glue: lvlshift_up plus pin labels (the delivered cell has none); same devices.' lvlshift_up/netlist/source/lvlshift_up.spice > lvlshift_up/netlist/source/lvlshift_up_glue.spice && cd lvlshift_up && for c in lvlshift_up lvlshift_up_glue; do python3 ../scripts/spice2sch.py netlist/source/$c.spice $c schematic/xschem --cols 4 --inputs IN,INB --outputs OUT; done && cp ../xgate/schematic/xschem/xschemrc schematic/xschem/ && cat > /var/tmp/claude-0/lsu/mkgds.py <<'EOF'
+import sys, klayout.db as db
+src = db.Layout(); src.read("/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds")
+s = src.cell("lvlshift_up")
+outdir, out_net = sys.argv[1], sys.argv[2]   # out_net: "$2" or "$3" point choice
+pts = {"$2": (93.720, 273.127), "$3": (94.635, 272.355)}
+# 1) the delivered cell, unchanged, alone; its origin kept
+a = db.Layout(); a.dbu = src.dbu; ca = a.create_cell("lvlshift_up"); ca.copy_tree(s); a.write(f"{outdir}/lvlshift_up.gds")
+# 2) wrapper with pin labels on Metal1 label datatype 34/10
+b = db.Layout(); b.dbu = src.dbu; cb = b.create_cell("lvlshift_up"); cb.copy_tree(s)
+w = b.create_cell("lvlshift_up_glue"); w.insert(db.CellInstArray(cb.cell_index(), db.Trans()))
+li = b.layer(34, 10)
+labels = {"DVSS": (95.530, 269.545), "DVDD": (95.530, 276.765), "IN": (92.507, 272.322), "INB": (92.507, 273.707), "OUT": pts[out_net]}
+for n, (x, y) in labels.items():
+    w.shapes(li).insert(db.DText(n, db.DTrans(db.DVector(x, y))))
+b.write(f"{outdir}/lvlshift_up_glue.gds")
+print("written", labels)
+EOF
+python3 /var/tmp/claude-0/lsu/mkgds.py layout '$3' && printf '# SPDX-FileCopyrightText: 2026 Christoph Maier\n# SPDX-License-Identifier: Apache-2.0\n# Glue library macro lvlshift_up (PDK gf180mcu_ocd_io cell, unchanged) and lvlshift_up_glue (the same with pin labels).\nTOP = lvlshift_up_glue\nVERIFY_CELLS = lvlshift_up lvlshift_up_glue\ninclude ../common.mk\n' > Makefile && export PDK_ROOT=/foss/pdks USER=root && source ../../../.designinit && make magic-lvs CELL=lvlshift_up_glue >/dev/null 2>&1; grep -E "Final result|pin lists" verification/lvs/lvlshift_up_glue.magic.lvs/lvlshift_up_glue.lvs.out | tail -n 2
+```
+
+</details>
+
+Netgen confirms the label assignment: "Circuits match uniquely", pin lists equivalent. Running all four checks on both the delivered cell and the labelled wrapper.
+
+*[Run four checks on lvlshift_up and wrapper (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks USER=root && source .designinit && cd macros/glue/lvlshift_up && rm -rf verification && for c in lvlshift_up lvlshift_up_glue; do for t in magic-drc klayout-drc magic-lvs klayout-lvs; do make $t CELL=$c >/dev/null 2>&1; done; echo "$c: $(grep COUNT verification/drc/$c.magic.drc/$c.magic.drc.rpt) | $(grep -h 'DRC RESULT' verification/drc/$c.klayout.drc/*.log | tail -n 1 | sed 's/.*DRC RESULT/DRC RESULT/') | netgen: $(grep 'Final result' verification/lvs/$c.magic.lvs/$c.lvs.out) | KLayout: $(grep -o "Congratulations! Netlists match.\|ERROR : Netlists don't match" verification/lvs/$c.klayout.lvs/$c.lvs.log | tail -n 1)"; done; grep -E "Mismatch|no matching" verification/lvs/lvlshift_up.magic.lvs/lvlshift_up.lvs.out | head -6
+```
+
+</details>
+
+*[Write provenance, commit lvlshift_up, push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -E "Netlists match|Number of devices" verification/lvs/lvlshift_up.magic.lvs/lvlshift_up.lvs.out | head -3; P=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io; sha(){ sha256sum $1 | cut -d' ' -f1; }; cat > PROVENANCE.md <<EOF
+# Provenance of \`lvlshift_up\`
+
+Taken unchanged from the PDK pad library \`gf180mcu_ocd_io\` as installed (open_pdks \`1.0.588-128-ge7a6777\`, \`/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/\`), source repository \`https://github.com/RTimothyEdwards/gf180mcu_ocd_io\` (commit \`6e0e354\` read for comparison), Apache-2.0 (\`macros/glue/LICENSES/Apache-2.0.txt\`), (c) Open Circuit Design, LLC. Owner's decision of 2026-12-02: the glue logic uses the infrastructure's level shifters (this cell), not \`ls_up_fs\`.
+
+| file here | from | sha256 of the source |
+| --- | --- | --- |
+| \`layout/magic/lvlshift_up.mag\` | \`libs.ref/gf180mcu_ocd_io/mag/lvlshift_up.mag\` (copied) | \`$(sha $P/mag/lvlshift_up.mag)\` |
+| \`layout/lvlshift_up.gds\` | cell \`lvlshift_up\` of \`libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds\`, copied with KLayout, geometry and origin unchanged | \`$(sha $P/gds/gf180mcu_ocd_io.gds)\` (whole library GDS) |
+| \`netlist/source/lvlshift_up.spice\` | devices XM1, XM3, XM5, XM6 of \`subckt io_lvlshft\` in \`libs.ref/gf180mcu_ocd_io/spice/gf180mcu_ocd_io.spice\` | \`$(sha $P/spice/gf180mcu_ocd_io.spice)\` |
+
+What is added here, and why:
+- The delivered layout cell has **no pin labels** and holds only the 6 V latch (io_lvlshft's 3.3 V input inverter
+  XM2/XM4 sits in the pad cells that use it). \`layout/lvlshift_up_glue.gds\` is a wrapper cell: one instance of the
+  unchanged \`lvlshift_up\` plus labels on Metal1 (34/10): DVDD, DVSS, IN, INB, OUT. The label points were found by
+  KLayout connectivity extraction and confirmed by LVS (a wrong OUT / net1 choice would not match).
+- Schematic and symbol (\`schematic/xschem/\`) are generated from the netlist by \`macros/glue/scripts/spice2sch.py\`.
+- The user supplies INB (the complement of IN), for example from \`std_inv_2\` on the 3.3 V supply.
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/glue/lvlshift_up && git status --short | grep -v "^A " | head -3; git commit -q -m "macros/glue/lvlshift_up : the PDK pad library's level shifter (gf180mcu_ocd_io), unchanged, with a labelled wrapper
+
+Owner's decision (2026-12-02): the glue logic uses the infrastructure's level shifters, not ls_up_fs.
+lvlshift_up is the 6 V latch core of io_lvlshft (XM1/XM3/XM5/XM6, W 1.5 / L 0.7 um); the layout cell is
+copied unchanged from the PDK GDS (and its .mag kept). It has no pin labels, so lvlshift_up_glue wraps it
+with labels DVDD DVSS IN INB OUT (points from KLayout connectivity extraction, confirmed by LVS).
+Checks: lvlshift_up as delivered: Magic DRC COUNT 0, KLayout DRC SUCCESS (0 violations), LVS topology
+matches but 'Top level cell failed pin matching' / KLayout mismatch (no pins in the delivered cell);
+lvlshift_up_glue: all four pass (netgen 'Circuits match uniquely', KLayout 'Netlists match').
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && git push -q origin claude/l1-logic-macros 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Read current fail-safe scenario code (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue && grep -n "def _fs" -A22 scripts/tb_levelshift.py | head -30; grep -n "FS_TEXT = {" -A5 scripts/tb_levelshift.py
+```
+
+</details>
+
+*[Extend fail-safe bench; write lvlshift_up runner (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/tb_levelshift.py'; s=open(p).read()
+i=s.index('def _fs(job):'); j=s.index('def failsafe(')
+new='''def _fs(job):
+    cell, dutl, corner, temp, scen, workdir, vh = job
+    tag = f"{cell}_fs_{scen}_{corner}_{temp}_{vh:.1f}".replace("-", "m").replace(".", "p")
+    head = _head(cell, corner, temp) + dutl + _drivers()
+    if scen.startswith("ringup_"):     # vddh ramps 0 -> vh, the slot's 3.3 V (vddl) stays off, a = 0
+        tr = {"ringup_1us": 1e-6, "ringup_100us": 100e-6}[scen]
+        src = f"Vh vh 0 pwl(0 0 {tr} {vh})\\nVl vl 0 0\\nVa a 0 0\\n"; t_end = 3 * tr + 20e-6
+    elif scen.startswith("slotoff_from_"):  # vddh at vh, slot at 3.3 V with a = 1 or 0; slot ramps to 0 in 1 us at 5 us
+        a = 3.3 if scen.endswith("1") else 0.0
+        src = (f"Vh vh 0 {vh}\\nVl vl 0 pwl(0 3.3 5u 3.3 6u 0)\\nVa a 0 pwl(0 {a} 5u {a} 6u 0)\\n"); t_end = 1e-3
+    else:
+        raise ValueError(scen)
+    deck = (head + src + "Co out 0 20f\\n"
+            f".control\\ntran 10n {t_end}\\nmeas tran vout_end find v(out) at={t_end * 0.999}\\n"
+            f"meas tran vout_pk max v(out) from=0 to={t_end}\\n"
+            f"meas tran i_end avg i(Vh) from={t_end * 0.9} to={t_end}\\n.endc\\n.end\\n")
+    log, _ = g.run(deck, tag, workdir)
+    return dict(scenario=scen, corner=corner, temp=temp, vddh=vh, vout_peak=g.meas(log, "vout_pk"),
+                vout_end=g.meas(log, "vout_end"), i_vddh=abs(g.meas(log, "i_end")))
+
+
+FS_TEXT = {
+    "ringup_1us": "vddh ramps 0 -> V in 1 us, slot 3.3 V (vddl) off, a = 0",
+    "ringup_100us": "vddh ramps 0 -> V in 100 us, slot 3.3 V off, a = 0",
+    "slotoff_from_1": "vddh at V, slot on with a = 1 (out high), then the slot's 3.3 V ramps to 0 (5 -> 6 us); out read at 1 ms",
+    "slotoff_from_0": "vddh at V, slot on with a = 0 (out low), then the slot's 3.3 V ramps to 0; out read at 1 ms",
+}
+
+
+'''
+s=s[:i]+new+s[j:]
+i=s.index('def failsafe('); j=s.index('# --- the enable scheme')
+new2='''def failsafe(cell, dut, title="", vdds=(3.0, 5.5)):
+    """With the slot's 3.3 V off and vddh up, what does out do? Does the shifter latch? Power-up peak."""
+    here = os.path.join(g.GLUE, cell, "testbenches", "spice")
+    workdir = os.path.join(here, "runs"); resdir = os.path.join(here, "results")
+    jobs = [(cell, dut(v), c, t, s, workdir, v) for s in FS_TEXT for c in g.CORNERS for t in g.TEMPS for v in vdds]
+    res = g.pmap(_fs, jobs)
+    with open(os.path.join(resdir, f"{cell}_failsafe.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, list(res[0].keys())); w.writeheader(); w.writerows(res)
+    L = [f"# {cell}: fail-safe check (slot's 3.3 V off, vddh up)\\n", title + "\\n" if title else "",
+         f"Generated by `testbenches/spice/run_levelshift.py` (failsafe() in macros/glue/scripts/tb_levelshift.py). "
+         f"Drivers: two Avalon `{INV}` on the slot's 3.3 V (vddl), as in the harness's analog_switch_small; 20 fF on out. "
+         f"out follows a while both supplies are up. All corners, -40 / 27 / 125 C. Rows in `{cell}_failsafe.csv`.\\n",
+         "| scenario | vddh (V) | out peak (V), max | out at the end (V), min .. max | out high at the end (> vddh/2) | I(vddh) at the end, max |",
+         "| --- | --- | --- | --- | --- | --- |"]
+    for s, txt in FS_TEXT.items():
+        for v in vdds:
+            rs = [r for r in res if r["scenario"] == s and r["vddh"] == v]
+            hi = sum(1 for r in rs if r["vout_end"] > v / 2)
+            L.append(f"| {txt} | {v:.1f} | {max(r['vout_peak'] for r in rs):.3f} | {min(r['vout_end'] for r in rs):.3f} .. "
+                     f"{max(r['vout_end'] for r in rs):.3f} | {hi} of {len(rs)} | {g.eng(max(r['i_vddh'] for r in rs), 'A')} |")
+    open(os.path.join(resdir, f"{cell}_failsafe.md"), "w").write("\\n".join(L) + "\\n")
+    print("\\n".join(L))
+    return res
+
+
+'''
+s=s[:i]+new2+s[j:]
+open(p,'w').write(s)
+EOF
+python3 -c "import ast,sys; ast.parse(open('scripts/tb_levelshift.py').read()); print('syntax ok')"; mkdir -p lvlshift_up/testbenches/spice && cat > lvlshift_up/testbenches/spice/run_levelshift.py <<'EOF'
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""lvlshift_up (PDK gf180mcu_ocd_io): thresholds, delays, static current over vddh 3.0 / 3.3 / 5.0 / 5.5 V and
+vddl 3.0 / 3.3 V, all corners and temperatures; then the fail-safe check (slot's 3.3 V off, vddh up). The cell under
+test is lvlshift_up_glue (the unchanged layout cell plus labels; same netlist). IN = in_p, INB = in_n from two
+Avalon inv_2 on vddl (in io_lvlshft, INB comes from one 3.3 V inverter of IN: the same thing)."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../scripts"))
+import glue_sim as g
+from tb_levelshift import levelshift_tb, failsafe
+
+g.netlist = lambda cell: os.path.join(g.GLUE, "lvlshift_up", "netlist", "schematic", "lvlshift_up_glue_magic.spice")
+
+
+def dut(vh):
+    # lvlshift_up_glue ports: DVDD DVSS IN INB OUT
+    return "X1 vh 0 inp inn out lvlshift_up_glue\n"
+
+
+T = ("Latch core of the PDK pad library's level shifter io_lvlshft: nfet_06v0 / pfet_06v0 W 1.5 / L 0.7 um, cross-coupled "
+     "PMOS, no output buffer (OUT is a latch node); supply DVDD only.")
+levelshift_tb("lvlshift_up", dut, T)
+failsafe("lvlshift_up", dut, T)
+EOF
+grep -n "g.netlist(cell)" scripts/tb_levelshift.py | head -3
+```
+
+</details>
+
+*[Add failsafe-only mode; run both benches (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in level_shift_5v lvlshift_up; do python3 - "$c" <<'EOF'
+import sys
+c=sys.argv[1]; p=f'{c}/testbenches/spice/run_levelshift.py'; s=open(p).read()
+s=s.replace(f'levelshift_tb("{c}", dut, T)\n', f'if "failsafe" not in sys.argv[1:]:     # `run_levelshift.py failsafe`: the fail-safe part only\n    levelshift_tb("{c}", dut, T)\n')
+open(p,'w').write(s)
+EOF
+grep -n "failsafe" $c/testbenches/spice/run_levelshift.py | head -4; done; cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks USER=root && source .designinit && cd macros/glue && s=$(date +%s); python3 lvlshift_up/testbenches/spice/run_levelshift.py > /var/tmp/claude-0/lsu_tb.out 2>&1; echo "lvlshift_up rc=$? $(( $(date +%s) - s ))s"; s=$(date +%s); python3 level_shift_5v/testbenches/spice/run_levelshift.py failsafe > /var/tmp/claude-0/ls5v_fs.out 2>&1; echo "level_shift_5v failsafe rc=$? $(( $(date +%s) - s ))s"
+```
+
+</details>
+
+Running (~15–20 min). Meanwhile, marking `ls_up_fs` as kept but not used, in its PROVENANCE and in the README.
+
+*[Mark ls_up_fs as not used (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='ls_up_fs/PROVENANCE.md'; s=open(p).read()
+s=s.replace('# Provenance of `ls_up_fs`\n','# Provenance of `ls_up_fs`\n\n**Not used (owner\'s decision, 2026-12-02 12:30 UTC):** the glue logic uses the infrastructure\'s level shifters\n(`lvlshift_up` of the PDK pad library, `level_shift_5v`), not IHP-style emergency shifters. The cell stays in the\nlibrary, characterized, for reference.\n',1)
+open(p,'w').write(s)
+p='README.md'; s=open(p).read()
+s=s.replace('| `ls_up_fs` | **fail-safe** 3.3 V -> `vddh` level shifter, needs no 3.3 V supply (designed here, port of IHP `ls_up_fs`) |','| `ls_up_fs` | **not used** (owner, 2026-12-02; kept for reference): fail-safe 3.3 V -> `vddh` level shifter, needs no 3.3 V supply (designed here, port of IHP `ls_up_fs`) |')
+s=s.replace('**One exception, designed here:**\n`ls_up_fs`, the fail-safe level shifter for the slot\'s control (section 3), a port of the IHP cell of that name.','**One exception, designed here:**\n`ls_up_fs`, a fail-safe level shifter (section 3), a port of the IHP cell of that name; **not used** by the owner\'s\ndecision of 2026-12-02 (the glue logic uses the infrastructure\'s level shifters), kept for reference.')
+s=s.replace('### `ls_up_fs`\n','### `ls_up_fs` (not used: owner\'s decision of 2026-12-02; kept for reference)\n')
+open(p,'w').write(s)
+print(s.count('not used'))
+EOF
+grep -n "Slot control from the slot" README.md
+```
+
+</details>
+
+The slot-control bullet in the job guide (line 66) still recommends `ls_up_fs`; I'll rewrite it once `lvlshift_up`'s behaviour is known. Watching the bench.
+
+*[Called Monitor (1 lines of output).]*
+
+The monitor will report when each bench finishes. The `lvlshift_up` bench (function and fail-safe) runs first, then the fail-safe rerun for `level_shift_5v`.
+
+*[Show uncommitted changes (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git status --short | grep -v "testbenches/spice/runs" | head -10
+```
+
+</details>
+
+*[Check whether run directories are ignored (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-files | grep -c "/runs/"; git check-ignore -v macros/glue/xgate/testbenches/spice/runs/x.log 2>&1 | head -2; cat macros/glue/.gitignore
+```
+
+</details>
+
+Run directories are ignored by the repository's root `.gitignore`; committing the rest.
+
+*[Commit bench changes and markings, push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add macros/glue/README.md macros/glue/level_shift_5v/testbenches/spice/run_levelshift.py macros/glue/ls_up_fs/PROVENANCE.md macros/glue/scripts/tb_levelshift.py macros/glue/lvlshift_up/testbenches && git commit -q -m "macros/glue : lvlshift_up bench runner; fail-safe bench with power-up peaks; ls_up_fs marked not used
+
+tb_levelshift.failsafe(): vddh 3.0 and 5.5 V, scenarios vddh power-up in 1 us and 100 us with the slot's
+3.3 V off (out peak and final state), slot 3.3 V switched off with out high / low (does it latch).
+run_levelshift.py failsafe runs that part alone. ls_up_fs: not used (owner's decision, 2026-12-02), kept.
+Results follow.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && git push -q origin claude/l1-logic-macros 2>&1 | tail -1; git log --oneline -1; git status --short | head -3
+```
+
+</details>
+
+I committed and pushed `ca5d1a8`, and the working tree is clean. That commit holds:
+- the testbench runner for `lvlshift_up`;
+- the extended fail-safe testbench, which now records the output peak while vddh powers up and whether the cell latches when the slot's 3.3 V switches off;
+- `ls_up_fs` marked "not used" in its PROVENANCE and in the README.
+
+Earlier, `lvlshift_up` was imported unchanged from the PDK pad library in `f42feca`. The cell as delivered is DRC-clean in Magic and KLayout. Its LVS matches the circuit but fails pin matching, because the delivered layout carries no pin labels. The wrapper `lvlshift_up_glue` is the unchanged cell plus labels, and it passes all four checks.
+
+The testbenches for `lvlshift_up` and the fail-safe rerun for `level_shift_5v` are still running in the background; no results yet. When they finish I will commit the results, add the comparison table to the README, rewrite the slot-control advice that still recommends `ls_up_fs`, and send the summary to the coordinator and g2-slot.
+
+## Turn 19 — 2026-12-02 14:07
+
+**User:**
+
+<task-notification>
+<task-id>bctaly2u2</task-id>
+<summary>Monitor event: "lvlshift_up and level_shift_5v bench progress"</summary>
+<event>lvlshift_up rc=0 504s</event>
+</task-notification>
+
+**Assistant:**
+
+*[Show lvlshift_up bench results (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue/lvlshift_up/testbenches/spice/results && ls; sed -n '/## Range/,$p' lvlshift_up_levelshift.md; sed -n '/| scenario/,$p' lvlshift_up_failsafe.md
+```
+
+</details>
+
+*[Get sizes of the three shifters (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue && python3 scripts/cell_info.py | grep -E "lvlshift_up|level_shift_5v|ls_up_fs" | cut -c1-140
+```
+
+</details>
+
+`cell_info.py` lists the folder name twice because `lvlshift_up` has two GDS files. Fixing it to key on the GDS file.
+
+*[Fix cell_info for multi-GDS folders (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/cell_info.py'; s=open(p).read()
+old='''cells = sys.argv[1:] or sorted(os.path.basename(os.path.dirname(os.path.dirname(p)))
+                               for p in glob.glob(os.path.join(GLUE, "*", "layout", "*.gds")))'''
+new='''# (macro folder, cell) for every layout/<cell>.gds; a folder may hold more than one cell (lvlshift_up, its wrapper)
+cells = [(c, c) for c in sys.argv[1:]] or sorted((os.path.basename(os.path.dirname(os.path.dirname(p))),
+                                                  os.path.splitext(os.path.basename(p))[0])
+                                                 for p in glob.glob(os.path.join(GLUE, "*", "layout", "*.gds")))'''
+assert s.count(old)==1; s=s.replace(old,new)
+old2='''for c in cells:
+    i = info(os.path.join(GLUE, c, "layout", c + ".gds"))'''
+new2='''for d, c in cells:
+    i = info(os.path.join(GLUE, d, "layout", c + ".gds"))'''
+assert s.count(old2)==1; s=s.replace(old2,new2)
+open(p,'w').write(s)
+EOF
+python3 scripts/cell_info.py | grep lvlshift | cut -c1-160
+```
+
+</details>
+
+`lvlshift_up` uses Metal1 only, 5.54 × 12.91 µm. Checking whether the `level_shift_5v` rerun is done.
+
+*[Check level_shift_5v fail-safe rerun (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/tasks/byewnv98i.output; sed -n '/| scenario/,$p' /home/user/gf180_cm_ip__single2diff2single/macros/glue/level_shift_5v/testbenches/spice/results/level_shift_5v_failsafe.md | head -12
+```
+
+</details>
+
+The `level_shift_5v` rerun is still in progress; its results file still shows the old 10 µs-ramp table. Setting a watch for its completion.
+
+*[Called Monitor (1 lines of output).]*
+
+Meanwhile committing the `lvlshift_up` results and the `cell_info` fix.
+
+*[Commit lvlshift_up results and push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/glue/lvlshift_up/testbenches/spice/results macros/glue/scripts/cell_info.py macros/glue/cell_info.md && git commit -q -m "macros/glue/lvlshift_up : bench results (function and fail-safe)
+
+run_levelshift.py, 5 corners x -40/27/125 C (results/lvlshift_up_levelshift.md, _failsafe.md):
+threshold 1.165 .. 1.565 V; the latch flips at IN >= 2.38 V worst (vddh 5.5 V); delays <= 1.59 ns
+(20 fF); static vddh current <= 0.35 nA. Slot 3.3 V off, vddh up in 1 us / 100 us: out comes up low,
+peak <= 0.77 V, ends 0.36 .. 0.77 V (latch node floating low, no buffer). Slot 3.3 V switched off while
+out is high: out stays high in 15 of 15 (latches); while low: stays low.
+cell_info.py: one row per GDS file (lvlshift_up and its wrapper).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && git push -q origin claude/l1-logic-macros 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+I committed and pushed the `lvlshift_up` results and the `cell_info` fix (`eaa5783`).
+
+`lvlshift_up` works as a 3.3 V → 5 V shifter, with delays ≤ 1.59 ns and static current ≤ 0.35 nA. Its weak point is margin: the latch only flips once the input reaches 2.38 V in the worst corner, about 0.6 V below a 3.0 V logic high. `level_shift_5v` has about 1.5 V there.
+
+With the slot's 3.3 V off:
+- **Power-up:** when the 5 V supply comes up with its inputs unpowered, the output comes up low in every corner. It is not driven, though: it floats at up to 0.77 V.
+- **Switching off while enabled:** if the 3.3 V switches off while the output is high, it stays high in all 15 corner/temperature cases. It latches, so it is not fail-safe on its own.
+
+The fail-safe rerun for `level_shift_5v` is still running; a watch will tell me when it finishes. Then I will add the comparison table (`level_shift_5v`, `lvlshift_up`, `ls_up_fs`) to `macros/glue/README.md` section 3. I will also rewrite the slot-control advice there, which still points to `ls_up_fs`. After that I push and message the coordinator and g2-slot.
+
+## Turn 20 — 2026-12-02 14:14
+
+**User:**
+
+<task-notification>
+<task-id>byewnv98i</task-id>
+<tool-use-id>toolu_01Dx7BD3o9egmBCbqS3NzaGy</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/tasks/byewnv98i.output</output-file>
+<status>completed</status>
+<summary>Background command "Add failsafe-only mode; run both benches" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Show level_shift_5v fail-safe rerun results (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+tail -n 1 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8/tasks/byewnv98i.output; sed -n '/| scenario/,$p' /home/user/gf180_cm_ip__single2diff2single/macros/glue/level_shift_5v/testbenches/spice/results/level_shift_5v_failsafe.md
+```
+
+</details>
+
+*[Locate README sections to edit (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue && grep -n "^### \`ls_up_fs\`\|^## 3\.\|^- \*\*Slot control" README.md; sed -n '/^- \*\*Slot control/,/^- \*\*3.3 V to the ring/p' README.md
+```
+
+</details>
+
+*[Write comparison table and update README (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='README.md'; s=open(p).read()
+i=s.index('- **Slot control from the slot'); j=s.index('- **3.3 V to the ring for `en_3v3`')
+s=s[:i]+'''- **Slot control from the slot's switched 3.3 V into its `vdd_5v0` domain** (reference select and power-down, bus
+  switch enables, the master enable): by the owner's decision of 2026-12-02, the infrastructure's level shifters:
+  `lvlshift_up` (PDK pad library; `IN` and `INB` from the 3.3 V decoder, e.g. `INB` from `std_inv_2`; `DVDD` =
+  `vdd_5v0`) or `level_shift_5v`. **Neither is fail-safe** (section 3): with the slot's 3.3 V switched off while a bit
+  is high, both keep it high. `lvlshift_up` at least powers up low with the 3.3 V off; `level_shift_5v` powers up
+  **high**. `lvlshift_up`'s `OUT` is an unbuffered latch node (follow it with `hv_inv_1` for a driven output); its
+  latch flips only from 2.38 V on `IN` at vddh 5.5 V (0.6 V margin to a 3.0 V logic high). `ls_up_fs` is not used.
+'''+s[j:]
+old='### `ls_up_fs` (not used: owner\'s decision of 2026-12-02; kept for reference)\n'
+new='''### The three 3.3 V -> 5 V level shifters compared (owner's question of 2026-12-02)
+
+All [V]: `testbenches/spice/run_levelshift.py` (`level_shift_5v`, `lvlshift_up`) and `run_lsfs.py` (`ls_up_fs`), 5
+corners x -40 / 27 / 125 C; inputs from Avalon `inv_2` on the slot's 3.3 V; `vddh` 3.0 .. 5.5 V.
+
+| | `level_shift_5v` (harness, biasgen) | `lvlshift_up` (PDK pad library) | `ls_up_fs` (designed here; **not used**) |
+| --- | --- | --- | --- |
+| size (um), metals | 9.75 x 16.30, M1 M2 M3 | 5.54 x 12.91, M1 (no pin labels as delivered; wrapper `lvlshift_up_glue` adds them) | 108.41 x 29.32, M1 M2 |
+| pins | `in_n in_p out vdd vss` | `DVDD DVSS IN INB OUT` | `vddh vss in in_b out out_b` |
+| inputs | complementary 3.3 V | complementary 3.3 V | complementary 3.3 V |
+| output | buffered (two inverters) | latch node, not buffered | buffered, `out` and `out_b` |
+| input threshold (a, through the drivers) | 1.17 .. 1.57 V | 1.17 .. 1.57 V | 1.58 .. 2.02 V |
+| latch flips from `in_p` / `IN` alone at | <= 1.45 V | <= 2.38 V (vddh 5.5 V) | (no latch to flip) |
+| delay | <= 1.12 ns (20 fF) | <= 1.59 ns (20 fF) | enable <= 7.6 ns, disable <= 4.1 ns (50 fF) |
+| static `vddh` current | <= 8.6 nA | <= 0.35 nA | <= 581 nA enabled (5.5 V), <= 0.12 nA disabled |
+| slot 3.3 V off, `vddh` powers up (1 us / 100 us) | out comes up **high** (full `vddh`), 30 of 30 | out comes up **low**: peak <= 0.77 V, ends 0.36 .. 0.77 V (floating latch node), 0 of 30 high | out low: peak <= 0.28 V, ends <= 41 nV |
+| slot 3.3 V switched off while out high | **latches high**, 30 of 30 | **latches high**, 30 of 30 | goes low (<= 1.7 us) |
+| slot 3.3 V switched off while out low | stays low | stays low | stays low |
+| result files | `level_shift_5v/.../level_shift_5v_levelshift.md`, `_failsafe.md` | `lvlshift_up/.../lvlshift_up_levelshift.md`, `_failsafe.md` | `ls_up_fs/.../ls_up_fs.md` |
+
+(30 = 15 corner x temperature cases at each of `vddh` 3.0 and 5.5 V.) So with the infrastructure's shifters the slot's
+control is not fail-safe against its 3.3 V being switched off while a bit is high; `lvlshift_up` is the better of
+the two at power-up.
+
+### `ls_up_fs` (not used: owner's decision of 2026-12-02; kept for reference)
+'''
+assert s.count(old)==1; s=s.replace(old,new)
+# library table row for lvlshift_up, before ls_up_fs row
+old3='| `ls_up_fs` | **not used**'
+new3='''| `lvlshift_up` | level shifter latch of the PDK pad library (`gf180mcu_ocd_io`, core of `io_lvlshft`), unchanged; `lvlshift_up_glue` = the same with pin labels | `DVDD` 3.0 .. 5.5 V; inputs `IN`, `INB` complementary 3.3 V levels | 5.54 x 12.91, M1 | `DVDD DVSS IN INB OUT` | 3.3 V inputs unpowered: powers up low (<= 0.77 V, floating), but **holds a high state** when the 3.3 V goes off [V] | threshold 1.17 .. 1.57 V; latch flips at `IN` >= 2.38 V; delay <= 1.59 ns; static <= 0.35 nA |
+| `ls_up_fs` | **not used**'''
+assert s.count(old3)==1; s=s.replace(old3,new3)
+# checks table row
+old4='| `ls_up_fs` | COUNT 0 | 0 violations | match | match |'
+new4='''| `lvlshift_up` (as delivered) | COUNT 0 | 0 violations | topology match, **no pins** (the cell has no labels) | fails, no pins | |
+| `lvlshift_up_glue` | COUNT 0 | 0 violations | match | match | `results/lvlshift_up_levelshift.md`, `_failsafe.md` |
+| `ls_up_fs` | COUNT 0 | 0 violations | match | match |'''
+assert s.count(old4)==1; s=s.replace(old4,new4)
+open(p,'w').write(s)
+print("ok")
+EOF
+grep -n "level_shift_5v_failsafe.md\|30 of 30" README.md | head; grep -n "out came up \*\*high\*\* (15 of 15)\|ring powered up while the slot is off" README.md | head
+```
+
+</details>
+
+*[Fix older table row, commit README and results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='README.md'; s=open(p).read()
+old='| inverters on the **slot\'s** 3.3 V (as inside `analog_switch_small`) | out **stays high** (15 of 15) | out came up **high** (15 of 15) |'
+new='| inverters on the **slot\'s** 3.3 V (as inside `analog_switch_small`) | out **stays high** (`level_shift_5v`: 30 of 30 at vddh 3.0 and 5.5 V; `sw_lvl_shift`: 15 of 15 at 5 V, earlier bench) | out came up **high** (same counts; 1 us and 100 us ramps for `level_shift_5v`, 10 us for `sw_lvl_shift`) |'
+assert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/glue/README.md macros/glue/level_shift_5v/testbenches/spice/results && git commit -q -m "macros/glue : level_shift_5v fail-safe rerun; README comparison of the three level shifters
+
+level_shift_5v (run_levelshift.py failsafe, vddh 3.0 and 5.5 V, 1 us and 100 us power-up): with the
+slot's 3.3 V off, out comes up HIGH (full vddh) in 30 of 30; switched off while high it latches high
+(30 of 30); while low it stays low. README section 3: table level_shift_5v vs lvlshift_up vs ls_up_fs
+(size, pins, threshold, delay, static current, behaviour with the 3.3 V off); library and checks rows
+for lvlshift_up; slot-control guide rewritten for the owner's decision (infrastructure shifters; neither
+is fail-safe; lvlshift_up powers up low). ls_up_fs kept, marked not used.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && git push -q origin claude/l1-logic-macros 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+Adding the owner's decision and `lvlshift_up` to the SUMMARY.
+
+*[Update SUMMARY and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l1-logic-macros/SUMMARY.md'; s=open(p).read()
+old='**One cell designed here (the authorized exception): `ls_up_fs`**'
+new='''**Owner's decision of 2026-12-02 12:30 UTC:** the glue logic uses the infrastructure's level shifters, not `ls_up_fs`;
+the PDK pad library's `lvlshift_up` was imported and characterized (section 2b); `ls_up_fs` stays in the library,
+marked not used. **One cell designed here (the authorized exception): `ls_up_fs`**'''
+assert s.count(old)==1; s=s.replace(old,new)
+i=s.index('\n## 3')
+s=s[:i]+'''
+
+### 2b. `lvlshift_up` (PDK pad library) and the comparison
+
+Imported unchanged from `libs.ref/gf180mcu_ocd_io` (mag and the GDS cell; netlist from `io_lvlshft`): the 4-device 6 V
+latch, `DVDD DVSS IN INB OUT`, 5.54 x 12.91 um, Metal1. The delivered cell has no pin labels; `lvlshift_up_glue` wraps it
+with labels (`macros/glue/lvlshift_up/PROVENANCE.md`).
+
+| check | command | output | result |
+| --- | --- | --- | --- |
+| `lvlshift_up` as delivered | `make magic-drc klayout-drc magic-lvs klayout-lvs CELL=lvlshift_up` in `macros/glue/lvlshift_up` | `verification/` | DRC: `COUNT: 0`, `SUCCESS (0 violations)`; LVS: topology matches (netgen `Netlists match uniquely with port and property errors`), **fails on pins: the cell has none** [V] |
+| `lvlshift_up_glue` | the same with `CELL=lvlshift_up_glue` | `verification/` | all four pass [V] |
+| function and fail-safe | `python3 macros/glue/lvlshift_up/testbenches/spice/run_levelshift.py` | `lvlshift_up/testbenches/spice/results/` | threshold 1.17 .. 1.57 V; latch flips at `IN` >= 2.38 V (0.6 V margin to 3.0 V); delay <= 1.59 ns; static <= 0.35 nA; slot 3.3 V off: powers up low (<= 0.77 V, floating), **latches high** if switched off while high (30/30) [V] |
+| `level_shift_5v` fail-safe rerun (power-up peaks) | `python3 macros/glue/level_shift_5v/testbenches/spice/run_levelshift.py failsafe` | `level_shift_5v/testbenches/spice/results/level_shift_5v_failsafe.md` | slot 3.3 V off: powers up **high** (30/30); latches high if switched off while high (30/30) [V] |
+
+Comparison table of `level_shift_5v`, `lvlshift_up`, `ls_up_fs`: `macros/glue/README.md` section 3. Consequence: with the
+infrastructure's shifters the slot's control is not fail-safe against its 3.3 V being switched off while a bit is
+high; `lvlshift_up` is the better of the two at power-up.'''+s[i:]
+s=s.replace('''         gate_drive_3v3 std_inv_2 std_nand2_2 std_nor2_2 std_tiel_4 std_tieh_4 ls_up_fs; do''','''         gate_drive_3v3 std_inv_2 std_nand2_2 std_nor2_2 std_tiel_4 std_tieh_4 ls_up_fs lvlshift_up; do''')
+open(p,'w').write(s); print("ok")
+EOF
+git add docs/migration/l1-logic-macros/SUMMARY.md && git commit -q -m "docs/migration/l1-logic-macros/SUMMARY.md : owner's decision, lvlshift_up (section 2b)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && git push -q origin claude/l1-logic-macros 2>&1 | tail -1; git log --oneline -1; git status --short | head -3
+```
+
+</details>
+
+Pushed (`e67fee0`). Messaging the coordinator and g2-slot.
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Both delivered. Finishing the notes: RUNLOG entry, tool logs, chat log export.
+
+*[RUNLOG, logs, chat log export, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> /home/user/sudel/sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+
+## 2026-12-02, 12:54 UTC: owner's decision, infrastructure level shifters
+
+- Owner (via the coordinator): no IHP-style emergency shifters (ls_up_fs) in the glue logic; import and characterize
+  the PDK pad library's lvlshift_up; compare. ls_up_fs kept, marked not used.
+- lvlshift_up: in the PDK only as mag + a cell of the library GDS (no standalone spice; the spice has io_lvlshft with
+  the 3.3 V inverter, which is not in the layout cell). No pin labels in the cell. Nets found by KLayout connectivity
+  extraction (scratch `/var/tmp/claude-0/lsu/nets.py`), OUT vs net1 decided by netgen (first guess matched).
+  Imported (f42feca); as delivered DRC clean in both tools, LVS fails only on the missing pins; wrapper
+  lvlshift_up_glue passes all four.
+- Bench (504 s): threshold 1.17 .. 1.57 V, latch flips at IN >= 2.38 V, delay <= 1.59 ns, static <= 0.35 nA; 3.3 V off:
+  powers up low (<= 0.77 V floating), latches high if switched off while high (30/30) (eaa5783).
+- tb_levelshift.failsafe() extended (vddh 3.0 / 5.5 V, 1 us / 100 us power-up, peaks); level_shift_5v rerun (458 s):
+  powers up HIGH with the 3.3 V off (30/30), latches high (30/30) (20a4367).
+- README section 3 comparison table, SUMMARY 2b (e67fee0); coordinator and g2-slot informed.
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue && N=/home/user/sudel/sudelbuecher/logs/migration/l1-logic-macros/tool_logs && find lvlshift_up/verification -name "*.log" -o -name "*.stdout" | while read f; do mkdir -p $N/$(dirname $f); cp $f $N/$f; done; cp /var/tmp/claude-0/lsu/nets.py /var/tmp/claude-0/lsu/mkgds.py $N/lvlshift_up/; cd /home/user/sudel/sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl 2026-12-01_opus_migration_l1-logic-macros.md "Migration session l1-logic-macros: glue and test logic library" session_01XU3KH6qFhyAEUE5BXxRsEe claude-opus-5-5 && sed -i 's/cm\.hardware/[redacted]/g; s/[redacted]/[redacted]/g' 2026-12-01_opus_migration_l1-logic-macros.md && cd /home/user/sudel && git add sudelbuecher/logs/migration/l1-logic-macros sudelbuecher/chatlog/2026-12-01_opus_migration_l1-logic-macros.md && git commit -q -m "logs/migration/l1-logic-macros : lvlshift_up import and comparison; chatlog re-export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && git fetch -q origin sudel_buecher && git merge --no-edit -q origin/sudel_buecher 2>&1 | tail -1; git push origin HEAD:sudel_buecher 2>&1 | tail -1; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -3
