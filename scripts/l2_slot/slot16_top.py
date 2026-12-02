@@ -46,11 +46,12 @@ VDD_M5 = (700.5, 707.8)                           # Metal5 from the vdd_5v0 pin 
 VDD_STRAP_Y = (255.0, 262.0)
 SUP_X1 = 712.0                                    # the channel grid reaches the vdd landing
 # pad pins on the west edge (Metal3, x 0 .. 6.24, 0.38 um high), y of the centre line. s16_an_0: the real input pad
-# (claude/h-harness SUMMARY 2026-12-02 04:30: slot y = 332.37 - pad x, from its harness LEF); s16_an_1: the dummy
+# (claude/h-harness SUMMARY 2026-12-02 04:30: slot y = 332.355 - pad x; corrected 2026-12-02 from 332.37 by h-harness run 7, its wrapper's labels at
+# claude/h-harness c35f07d handoff/gf180_cm_slot16, from its harness LEF); s16_an_1: the dummy
 # positions of slot16_wrapper (output pad pins not final yet). Change a value here to move a pin.
 PAD_PINS = {
-    "s16_an_0_iref": 251.40, "s16_an_0_vcm": 252.72, "s16_an_0_en_3v3": 254.04, "s16_an_0_outp": 255.36,
-    "s16_an_0_outn": 256.02, "s16_an_0_en_3v3_b": 256.68, "s16_an_0_vref": 335.33,
+    "s16_an_0_iref": 251.385, "s16_an_0_vcm": 252.705, "s16_an_0_en_3v3": 254.025, "s16_an_0_outp": 255.345,
+    "s16_an_0_outn": 256.005, "s16_an_0_en_3v3_b": 256.665, "s16_an_0_vref": 335.315,
     "s16_an_1_vinp": 142.165, "s16_an_1_vinn": 137.165, "s16_an_1_vref": 132.165, "s16_an_1_iref": 127.165,
     "s16_an_1_en_3v3": 122.165, "s16_an_1_en_3v3_b": 117.165,
 }
@@ -440,7 +441,8 @@ def build(first=()):
 
 if __name__ == "__main__":
     write_ref()
-    first = []
+    # optional: the routing order of a previous successful run (its failed nets, latest first), saves the retries
+    first = [n for n in os.environ.get("SLOT_FIRST", "").split(",") if n]
     for attempt in range(8):
         r = build(first)
         print(f"attempt {attempt}: failed {r['failed']}", flush=True)
