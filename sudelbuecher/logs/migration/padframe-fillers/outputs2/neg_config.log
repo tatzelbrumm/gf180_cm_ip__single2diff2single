@@ -1,0 +1,8 @@
+./scripts/parse_config.py
+Error:  custom pad gf180_cm_io__asig_in_w3_3 of s16_an[0] has abutment box (-30.0, 0.0, 105.0, 350.0), but absorb=2,3 needs (-20.0, 0.0, 105.0, 350.0)
+Done with generating project wrapper verilog netlist
+Done with generating padframe verilog netlist
+Done with generating layout Tcl script
+Error:  1 unknown pad type(s) in config.txt;  the generated files are not usable.
+        Valid types are the gf180mcu_ocd_io__bi_*, gf180mcu_ocd_io__in_*, analog_pad_types and custom_pads/ cells.
+make: *** [Makefile:82: config] Error 1

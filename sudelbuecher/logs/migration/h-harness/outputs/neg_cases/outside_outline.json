@@ -1,0 +1,12 @@
+{
+ "blocks": [
+  {
+   "name": "outblk",
+   "gds": "/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/neg/outblk.gds",
+   "cell": "outblk",
+   "x": 1272,
+   "y": 200,
+   "role": "circuit"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "blocks": [
+  {
+   "name": "circ",
+   "gds": "/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/neg/circ.gds",
+   "cell": "circ",
+   "x": 300,
+   "y": 190,
+   "role": "circuit"
+  },
+  {
+   "name": "shield",
+   "gds": "/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/neg/shield.gds",
+   "cell": "shield",
+   "x": 300,
+   "y": 190,
+   "role": "shield"
+  }
+ ]
+}

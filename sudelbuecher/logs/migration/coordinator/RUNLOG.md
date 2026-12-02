@@ -74,3 +74,90 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   g2-input-pad 3d85f7d (accept.py 3.3 / 3.0 V reproduced; INL at 3.0 V up to 4.94 mV, open) (38f0272).
 - 17:48: started l2-output-pad and l2-input-pad (device tables and primitives on migration), each with a context
   message: present split first, report the shortfall with numbers for the owner's decision.
+- 17:55 to 18:01: merged h-harness aeab8ef (pad view label fix). Integration sessions report neither pad amplifier
+  fits (13910 / 12805 um2 against about 8000); working assumptions: output pad split at the fold nodes with a slot
+  block d2s_frontend, input pad amplifier as slot block s2d_core; reported to the owner (decision pending). vcm
+  window set per supply (1.03 to 1.15 V at 3.0 V, 1.03 to 1.25 V above). LIMIT_CHANGES: input window +-0.35 V,
+  replica supply current 35 uA, constant vs rising vcm (owner's choice).
+- 18:03: accepted and merged g2-slot ac06585 (v3), nmos dd3dc88, pmos e8f15e0, passives a242703 (e77327e).
+  18:01: started l2-slot with a context message. All fifteen planned sessions are started.
+- 18:05 check-in: no session failed; l1-pmos-arrays unblocked; acceptance batch 7 running (logic library 13 cells,
+  nmos 2686c53, pmos b801e2d, g2-slot 32d8ea1, g2-output-pad 7b4716a, g2-input-pad 5cb3d1d).
+- 18:02 to 18:08: unpowered harness analog switches back-power and conduct (7 / 141 mA, l1-logic-macros) -> g2-slot
+  simulates the shared-bus case and chooses a protection. Gutted pads fail the harness pad-frame LVS at cell level
+  (split rail bands, h-harness) -> g1-pad-devices adds straps inside the pads. MS1 drawn W 0.36 / L 60 (pmos) ->
+  g2-slot. Slot strip holds 94 % of bare cells -> bandgap moves outside the box (accepted, STATUS 18:08), l2-slot told.
+- 18:10: chat log exported (chatlog/2026-12-01_opus_migration_coordinator.md) at the owner's request.
+- 18:12: batch 7 accepted and merged (f5e41bb): l1-logic-macros 3e782f6 (12 of 13 cells, sw_lvl_shift still not
+  cleared), nmos 2686c53 (21), pmos b801e2d (23), g2-slot 32d8ea1 (vcm 1.082 to 1.144 V reproduced), g2-output-pad
+  7b4716a, g2-input-pad 5cb3d1d (INL +-0.5 V 4.0 mV at vcm 1.12, matches the reduced window). Dualgate-per-subcell
+  rule added to COMMON_RULES (97a2943), told the three l2 sessions.
+- 18:16 to 22:00: all sessions (and this one) stopped on the usage limit; three hourly check-ins queued.
+- 22:02: owner: do not resume the sessions yet; side quest first. Disabled the hourly check-in. Wrote
+  docs/launch/PADFRAME_FILLER_TASK.md (9643a4e) and started padframe-fillers (session_01XU3KH6t685VSjQV4ALLhtT).
+- 22:05: owner allows writing to his harness fork tatzelbrumm/gf180mcu_ocd_chipalooza (tracked in git, new branches
+  at discretion). Written into PADFRAME_FILLER_TASK.md Limits (4977c1b: own branches from custom_padframe, no force
+  push, no pushes to existing branches; upstream, slot 15 and the hand-off repo stay read only); padframe-fillers told.
+  Chat log re-exported.
+- 22:13: padframe-fillers reported (claude/padframe-fillers 8c198c6): wide custom pads feasible, low risk, about
+  80 to 120 harness lines / 2 to 4 h, needs the harness maintainer; a 170 um pad gives about 33000 um2. Addendum
+  asked for: fewest fillers, parameter per pad and side.
+- 22:20: owner delegated the decision. Decided: wide pads, amplifiers whole in the pads, pin lists unchanged, slot
+  split dropped (COMMON_RULES section 2, 4dce405). Staged resume: padframe-fillers (harness patch on a fork branch),
+  g1-pad-devices (wide gutted pads, width as parameter). Next stage when the wide pads pass: l2-input-pad,
+  l2-output-pad, h-harness. Check-in re-enabled every 2 hours.
+- 22:25 to 22:45: owner's refinements to the harness change (symmetric; default byte-identical; patch branch from
+  upstream main for Tim; whole filler stripes only; buses by abutment; ring breaks stay; two counts per pad with a
+  no-overlap check; keep the asymmetric commits). All written into PADFRAME_FILLER_TASK.md and sent to the sessions.
+  g1-pad-devices pushed a one-sided wide pair (d1c6569, kept); told to build the symmetric 4+4 pair on top.
+- 22:50: attached the owner's fork tatzelbrumm/gf180mcu_ocd_chipalooza (push access, owner's permission 22:05),
+  cloned to /home/user/gf180mcu_ocd_chipalooza; imported padframe-fillers' bundles and pushed unchanged:
+  wide-custom-pads @ 5405869 (on upstream main fd1c3ba) and wide-custom-pads-cm @ dc0a6f0 (on custom_padframe
+  c66d733). Asked for the later points as new commits on top (two counts, no-overlap, ring breaks, abutment check,
+  slot 15 classification, n = 4 for slot 16, lighter rails-only cell).
+- 22:40: accepted and merged g1-pad-devices f007ef2 (symmetric wide pads n = 4, 155 um; netgen match, one port per
+  supply, DRC coverage only) (017469b). make_wide_pad.py GDS-property bug passed to padframe-fillers.
+- 22:42: stage 2 resumed: l2-output-pad, l2-input-pad (whole amplifiers in the wide pads), h-harness (test build on
+  wide-custom-pads-cm). Others stay paused.
+- 22:36 to 22:55: l2-output-pad: whole amplifier fits the wide pad (about 15100 um2 of cells); its own M1/M2 redraw of
+  level_shift_5v accepted with conditions (same circuit, fail-safe rerun). padframe-fillers final (452c678): two
+  counts, overlap and ring-break refusals, byte-identical default, buses continuous (geometric), no ring break near
+  slot 15. Pushed to the owner's fork as new branches: wide-custom-pads-v2 @ 2b601e1 (on upstream fd1c3ba, for Tim),
+  wide-custom-pads-cm-v2 @ 26311f4 (on custom_padframe c66d733, slot 16 at 4,4), wide-custom-pads-asym-v1 @ 56c89a4
+  (history). Asked for one fix commit: make_wide_pad.py must keep the pad's GDS (instance it).
+- 22:58: Metal3 crossings inside wide pads between the rail bands allowed with conditions (COMMON_RULES 07ccf7b).
+- 22:50: accepted l1-nmos-arrays 5378770 (nsink_s2d_el 34.78 x 93.53 um; 22 of 22 pass), merged (fdb93f9).
+- 23:00: pushed padframe-fillers' fast-forwards to the owner's fork: wide-custom-pads 5405869 -> d3e4196 and
+  wide-custom-pads-cm dc0a6f0 -> c063b87 (two counts, overlap/ring-break refusals, rails cell generated from the
+  PDK, make_wide_pad.py instancing the pad, slot 16 at 4,4). Found that the generic branch still carried the
+  committed rails cell (ab7a203 only added the generator): removed it myself in b4f39d2 (generic branch now 7 files,
+  404 lines). The -v2 / -asym-v1 branches stay as history; the branches to use are wide-custom-pads (for Tim) and
+  wide-custom-pads-cm (owner's setup).
+- 23:05: pushed the instancing fix on the -v2 history branches (ea01908, fecb464). h-harness wide-pad test build
+  (claude/h-harness e0c1cac): all steps pass, 63 slot 16 labels unchanged, fork checks ok, pad-frame LVS of both
+  wide pads matches at cell level (straps work; dss finger-merge property errors as diagnosed before). Pushed its
+  request (1) to the owner's fork as a separate branch slot16-wide-gutted-pads (custom_pads/gf180_cm_io = harness
+  views of migration). Request (2), the hand-off repository, left for the owner. h-harness told to wait.
+- 23:05: g2-output-pad: vref window per supply (0.6 to 1.1 V at 3.0 V ... 0.7 to 3.5 V at 5.5 V); I_Q 139 to 302 uA
+  with tracking iref vs 191 to 212 uA ideal (limit 150 to 300: open for the owner); offset sigma 8 mV, PSRR 25 dB.
+  Recorded in LIMIT_CHANGES (25d4b2f). g2-slot v4 (cd9e1fb): 50 kOhm bus resistors (unpowered slot draws 49 / 90 uA
+  from a bus at 3.3 / 5.5 V), MS1 as 2 x 0.36/30 in series (layout to match), vcm 1.088 to 1.149 V with drawn
+  resistor stripes. Acceptance of v4 pending (next batch).
+- 23:12: owner asked about the burn rate (window resets 03:00 UTC). Interrupted l2-slot, g2-input-pad,
+  g2-output-pad, l1-logic-macros (g2-slot was between turns). Kept l2-input-pad and l2-output-pad (critical path:
+  the two pad layouts). Check-in moved to 03:15 UTC, then every 2 hours. To resume after 03:00 UTC, in this order:
+  l2-slot (slot layout), g2-output-pad (deck, tracking rerun with the real OA reference), g2-input-pad (deck),
+  l1-logic-macros (fail-safe shifter ls_up_fs), g2-slot (only if needed).
+- 23:15: owner: 61 % of the 5-hour window used. Estimate: about 0.12 %/min per active session; two sessions would
+  exhaust the window around 01:00 UTC, one lasts to the 03:00 reset. Interrupted l2-input-pad (its layout 6cd311b is
+  accepted; sink swap, extraction and deck resume after 03:00). Only l2-output-pad runs (critical: no layout yet).
+- 23:19: l2-slot ran on after the interrupt (a queued message of mine started a turn) and pushed its floorplan and
+  s16_core under the art (claude/l2-slot cb12b00: 16 cells, 10473 um2 = 61.6 %, KLayout DRC 0, LVS match against
+  g2-slot v4, wiring on Metal3 because the primitives fill M1/M2, Metal4 shield on vss_5v0; bandgap group below the
+  box near x 540..690). Interrupted again for the quota; acceptance of cb12b00 after 03:00 UTC.
+- 23:50: owner wants the wide-pad harness build visible like runs 1-5 (full Magic and KLayout results with fill).
+  Asked h-harness for RUN 6 on the fork: custom_padframe_run6_tree, chipalooza_artifacts_run6, run folder on
+  chipalooza_logs, modelled on run 5 (b648d13 / 7745447); base slot16-wide-gutted-pads; all run 5 steps plus lvs-top
+  and drc-final. If its push is refused it delivers bundles on claude/h-harness-run6 and I push.
+  Owner's local fork clone: run 5 tree was checked out in his main directory; advised to switch it back to
+  custom_padframe and give run 5 its own worktree. His local artifacts_run5 worktree commit 8867432 is not on the fork.

@@ -1,0 +1,17 @@
+# harness scratch clone (custom_padframe c66d733, gutted-pad views with rectangle labels): gds/slot16_wrapper.gds after make padframe wrappers gds-slots
+# vs handoff/gf180_cm_slot16/final/gds/slot_16.gds
+labels in slot16_wrapper: 63 labels in slot_16: 63
+differences (name, wrapper, slot): none
+s16_an_0_en_3v3 (42, 10, 2.24, 287.165)
+s16_an_0_en_3v3_b (42, 10, 2.24, 282.165)
+s16_an_0_iref (42, 10, 2.24, 292.165)
+s16_an_0_outn (42, 10, 2.24, 307.165)
+s16_an_0_outp (42, 10, 2.24, 312.165)
+s16_an_0_vcm (42, 10, 2.24, 302.165)
+s16_an_0_vref (42, 10, 2.24, 297.165)
+s16_an_1_en_3v3 (42, 10, 2.24, 122.165)
+s16_an_1_en_3v3_b (42, 10, 2.24, 117.165)
+s16_an_1_iref (42, 10, 2.24, 127.165)
+s16_an_1_vinn (42, 10, 2.24, 137.165)
+s16_an_1_vinp (42, 10, 2.24, 142.165)
+s16_an_1_vref (42, 10, 2.24, 132.165)

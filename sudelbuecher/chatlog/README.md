@@ -88,3 +88,27 @@ One `[file](file)` + one sentence per log. The logs are made with [`export_chatl
 
 [2026-12-01_opus_migration_g2-input-pad.md](2026-12-01_opus_migration_g2-input-pad.md)
 : Migration session g2-input-pad (branch `claude/g2-input-pad`): the input pad `gf180mcu_IOPadSingle2Diff` ported to 6 V devices; netlists, DEVICES.md v1..v4, fail-safe enable, xschem sheets, first criteria, IHP limits over joint corners, Monte Carlo, tracking comparison, vcm / vref windows for the slot. Results: `docs/migration/g2-input-pad/SUMMARY.md` on that branch, notes `../logs/migration/g2-input-pad/`.
+
+[2026-12-01_opus_migration_l1-logic-macros.md](2026-12-01_opus_migration_l1-logic-macros.md)
+: Migration session l1-logic-macros (branch `claude/l1-logic-macros`): container repair, the glue library `macros/glue/` from the harness cells (biasgen xgate, level_shift_5v, hv_inv_1; analog_switches sw_lvl_shift, analog_switch_small / _med, analog_pswitch_small, gate_drive_3v3) and Avalon gates with taps, all through Magic DRC, netgen, KLayout DRC and LVS; testbenches over corners; the fail-safe answer; the row placer with two checked demo rows. Results: `docs/migration/l1-logic-macros/SUMMARY.md` and `macros/glue/README.md` on that branch, notes `../logs/migration/l1-logic-macros/`.
+
+[2026-12-01_opus_migration_h-harness.md](2026-12-01_opus_migration_h-harness.md)
+: Migration session h-harness (branch `claude/h-harness`): hand-off package `handoff/gf180_cm_slot16/` (art slot, gutted pads, provenance), slot checker with negative tests, test build in a scratch clone of the harness fork (config to gds-final, pad-frame LVS); found and fixed the point-label defect that dropped the 13 slot 16 pins; gutted pads fail the harness pad-frame LVS at cell level (split rail bands). Results: `docs/migration/h-harness/SUMMARY.md` on that branch, notes `../logs/migration/h-harness/`.
+
+[2026-12-01_opus_migration_coordinator.md](2026-12-01_opus_migration_coordinator.md)
+: Coordinator of the gf180mcuD migration (`docs/launch/COORDINATOR_TASK.md` on `migration`): starting the fifteen sessions, the owner's art constraints (papst_text, low metals, Metal4 shield), the container repair script, the usage-limit stop, acceptance by rerun and merges into `migration`, the pad area shortfall and its decision basis, the vcm window, the slot floorplan split. Records: `docs/migration/coordinator/` on `migration`, notes `../logs/migration/coordinator/`.
+
+[2026-12-01_opus_migration_g2-output-pad.md](2026-12-01_opus_migration_g2-output-pad.md)
+: Migration session g2-output-pad (`docs/launch/G2_output_pad_TASK.md` on `migration`): the output pad in 6 V devices (6 V netlist, DEVICES.md, the impact-ionization sign flip of the loop gain above 4.8 V and its cascode fix, draft xschem sheets verified by netlisting back, acceptance runs over corners, the en_3v3-low-alone disable, tails L 4 and the pad cell's replica legs, the area decision basis AREA_OPTIONS.md, the vcm window). Design on branch `claude/g2-output-pad`, notes `../logs/migration/g2-output-pad/`.
+
+[2026-12-01_opus_migration_padframe-fillers.md](2026-12-01_opus_migration_padframe-fillers.md)
+: Migration session padframe-fillers (`docs/launch/PADFRAME_FILLER_TASK.md` on `migration`): feasibility of wider custom pads absorbing the harness pad-frame fillers (filler inventory of all 80 pads, a 170 um wide prototype pad through make padframe/wrappers of the fork, required script changes, slot 15 transmitter cells, area for slot 16). Report on branch `claude/padframe-fillers`, notes `../logs/migration/padframe-fillers/`.
+
+[2026-12-01_opus_migration_l2-input-pad.md](2026-12-01_opus_migration_l2-input-pad.md)
+: Migration session l2-input-pad (`docs/launch/L2_integration_TASK.md` on `migration`): integration layout of the input pad: fit check (primitives 12805 um2 against 7960 free in the 75 um pad), s2d_pad_in (gutted pad + clamp gate ties, DRC/LVS/contact check), then the wide pad (155 um) with the whole amplifier (DRC clean, LVS match, contacts PASS, Magic extraction, typical deck on extracted and source netlist; transient errors traced to the `cap_nmos_06v0` load model). Design on branch `claude/l2-input-pad`, notes `../logs/migration/l2-input-pad/`.
+
+[2026-12-01_opus_migration_l2-output-pad.md](2026-12-01_opus_migration_l2-output-pad.md)
+: Migration session l2-output-pad (`docs/launch/L2_integration_TASK.md` on `migration`): integration layout of the output pad: fit check (13910 um2 of primitives against 7960 free in the 75 um pad), split A1 at the fold nodes (dropped), then the wide pad (155 um) with the whole amplifier; grid router `scripts/l2_output_pad/`. Design on branch `claude/l2-output-pad`, notes `../logs/migration/l2-output-pad/`.
+
+[2026-12-01_opus_migration_l2-slot.md](2026-12-01_opus_migration_l2-slot.md)
+: Migration session l2-slot (`docs/launch/L2_integration_TASK.md` on `migration`): integration layout of the slot circuits under the `papst_text` art (Metal4 shield, bandgap and replica placement, grid router `scripts/l2_slot/`). Design on branch `claude/l2-slot`, notes `../logs/migration/l2-slot/`.

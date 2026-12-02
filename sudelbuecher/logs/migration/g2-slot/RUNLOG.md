@@ -92,3 +92,42 @@ joint corners (constant ideal 5 uA: 0.829 .. 1.432 V); BG tracking I x R_unit +-
 
 **19:15 SUMMARY.md rewritten** (ac06585). Not run: g1-test-decks' CACE decks (no CACE in this container; the
 pad_ref_rb deck's pin list lacks ivcm).
+
+**19:30 Environment repair.** `bash scripts/env/repair_setup.sh` (coordinator's script, read first): APT_OK, MAGIC_OK,
+NETGEN_OK, CACE_OK (2.11.0), REPAIR_DONE 62 s.
+
+**19:35 g1-test-decks decks on the design.** `pad_ref_rb`: first run all "Error" (the deck header loads no bipolar
+models; the bandgap in my wrapper needs them) -> `.lib ... bjt_typical` in the generated model; rerun: vcm passes all
+IHP bands; fails: Ib 32 uA vs 25 uA (wrapper includes the bandgap core), vref IHP temperature bands, mismatch rows (IHP
+vcm band). `en_ctrl`: sel_bg failed in case 3 (deck: selection independent of enable) -> `bs` no longer gated by
+enable (harmless); rerun: all functional rows pass; static current in case 4 (vdd_3v3 off, vdd_5v0 on) 66 uA: the
+shifter latch, open problem 1. Limits not changed.
+
+**19:55 vcm recentred.** LIMIT_CHANGES revised 17:57: vcm 1.12 V within 1.08 .. 1.15 V. RVCM 216 -> 209 um:
+1.082 .. 1.144 V over all joint corners (bbf8984).
+
+**20:20 Slot modes rerun** with vcm 1.12 V (default vcm 1.085 / 1.098 / 1.124 / 1.141 V at 3.0 ss / 3.3 / 5.0 / 5.5 ff;
+all modes as before; c68d11d).
+
+**20:35 Top sheet.** `scripts/g2slot/gen_slot16_sheet.py` writes block symbols and `macros/slot_16/schematic/xschem/
+slot_16.sch` from the netlist (labels on every pin, PDK nfet_06v0, 0 V same-net sources); `check_slot16_sheet.py`
+netlists it with xschem and compares: 28 instances, MISMATCHES 0 (32d8ea1). Headless SVG export gave an empty file (no
+display); not pursued.
+
+Open at this point: input pad's vref (asked), the shifter fail-safe (l1-logic-macros), vcm margin 2.4 / 5.7 mV, the
+round-trip deck with the real pads.
+
+**20:40 Area with the drawn cells** (three L1 PRIMITIVES.md): my blocks ~15700 um2 of bare cells for the 17004 um2 strip
+(92 % before routing): does not fit; the x2.2 estimate was optimistic for long thin cells (oa_triode 113.6 x 7.5 um).
+Proposed, accepted by the coordinator (18:07 message): the bandgap group goes outside the box.
+
+**20:45 Back-annotation and bus protection.** MCS / MCL nf 2; replica NI nf 5, NBP nf 2, SF nf 2, BD / BM nf 4; bandgap
+R1A / R1B / R0 / RC and RVCM as chains of 1 x 7.90 um stripes (32 / 29 / 3 / 9 / 26): vcm 1.088 .. 1.149 V over joint
+corners, flat over temperature (same stripe); BG tracking against the pads' 4 x 36.3 um unit +-3.1 %. Bus resistors
+RB0..RB3 50 kOhm: unpowered slot, bus at 3.3 / 5.5 V: 49 / 90 uA (crit3.py extended to the bus pins). Testbench meter on
+the buses 100 MOhm (1 MOhm reads 5 % low). devices_table.py: empty-line parse bug fixed.
+
+**23:03 Worker restart**, then (coordinator's queued messages): bandgap MS1 drawn 0.36 / 60 um has no model bin
+(`could not find a valid modelname` for L 60 um) -> 2 x 0.36 / 30 um in series; start-up -0.29 .. +0.57 us. Sheet
+generator now places the bus resistors (ppolyf_u_1k_6p0 symbol, pin order M P B): 30 instances, MISMATCHES 0.
+v4 pushed (cd9e1fb); l2-slot and coordinator told.
