@@ -264,3 +264,14 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   wrong. Keeper (4 x 0.5/50 in series) fixes it. Slot 15 uses its own latching lv2hv.
 - Owner's inspection session asked for a level-shifter survey (Tim's harness, PDK, public).
 - Waiting for the owner: pad strategy, keeper vs ls_up_fs, limit items.
+
+## 2026-12-02 17:20–19:20 UTC
+
+- Owner: s16_bg common-gate transistors side by side with abutted gates (bg_npair_slot redrawn, merged after rerun);
+  l2-slot and l1-pmos-arrays on hold for the owner's review of the l1 arrays (WIP committed).
+- Owner: readable drawn schematics. g2-slot (12 sheets: oa_core_pd, bg_core_pd, bias_dist_pd, pad_ref_rb + 4 subs,
+  s16_ls5, s16_mode, s16_ctrl, slot_16), g2-output-pad (6 sheets), g2-input-pad (8 sheets): all 0 mismatches on
+  coordinator rerun, merged. COMMON_RULES: drawn sheets are the source, no generator reruns over them.
+- Owner: for the slot the schematic is master: s16_ctrl with level_shift_5v merged; l2-slot resumed for the control
+  row only (no keeper, room left). Next for g2-slot: project top sheet and testbenches/xschem. Top-cell name conflict
+  resolved by the owner (copy to the hand-over repository).
