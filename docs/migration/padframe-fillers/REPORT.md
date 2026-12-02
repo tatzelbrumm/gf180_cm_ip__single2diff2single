@@ -301,6 +301,20 @@ XOR on the gutted `gf180_cm_io__asig_in` / `__asig_out` of `macros/gf180_cm_io/h
 reproduces the committed generated files, padframe / wrappers / checks pass, placement and labels unchanged [V].
 The same fix is in the bundles of section 6.5 (on the first heads, `0c6851f` / `e8e40ae`).
 
+### 6.5b Folded into Tim's flow (owner, 2026-12-02 03:00)
+
+No new Python or Tcl files remain: `scripts/wide_pads.py`, `scripts/make_wide_pad.py`, `scripts/gen_fill10_rails.tcl` are
+removed and their logic is in `scripts/parse_config.py`. The custom pad stays a standard 75 x 350 um cell (Tim's
+`setup_custom.sh` / `magic/custom_io/`; on the cm branch also `custom_pads/*/mag/`); `absorb=<lo>,<hi>` lets its circuits
+extend under the rails, and `gen_padframe.tcl` places `gf180mcu_padframe_fill10_rails` (made from the PDK fill10 inside
+the generated script during `make padframe`) in the absorbed room instead of `fill10`. No wide wrapper cell is needed.
+One commit each: `fork_patches/fold_on_wide-custom-pads_54b2a33/` and `fork_patches/fold_on_wide-custom-pads-cm_ae57686/`
+(`git am` checked). Evidence [V, `outputs7/` in the notes]: default byte-identical (`cmp`) on Tim's `fd1c3ba` config and
+on `custom_padframe`'s; refusals as before; cm with slot 16 `absorb=4,4`: config / padframe / wrappers pass, all pads at
+unchanged positions, 16 rails-only cells in runs 75 / 74 / 73, slot 15/16/17 wrapper labels unchanged, abutment check
+`custom_bad 0`, 18 unbroken Metal3/4/5 bands through the segment as in the unchanged frame. `CHANGED_BUILD_FILES.md`
+regenerated (one table).
+
 ### 6.6 Evidence
 
 | Check | Command / file | Result |
