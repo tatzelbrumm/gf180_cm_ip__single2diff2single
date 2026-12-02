@@ -267,3 +267,9 @@ contacts PASS; pdk_cells_check SAME; edge check ok. Fixes the cell-level LVS fai
 Coordinator check: flattened XOR of the top cell against migration's (11:50 entry) empty on every layer; no 23/5
 shape directly in the top cell; children = pad cell + gf180mcu_IOPadDiff2Single_isosub. Session's DRC/LVS/equiv/ESD/
 edge/pdk-cell checks pass (geometry unchanged, so the 11:50 rerun results carry over).
+
+## 2026-12-02 18:25 UTC: l1-nmos-arrays bg_npair_slot stacked (`claude/l1-nmos-arrays`, 2 Dec 18:12) — ACCEPTED, merged
+
+Owner's request (common-gate devices side by side, abutted gates). Coordinator rerun:
+`run_nmos.py bg_npair_slot`: 39.04 x 33.31 um, KLayout DRC / LVS, Magic DRC, netgen all PASS. s16_bg re-integration
+by l2-slot pending.
