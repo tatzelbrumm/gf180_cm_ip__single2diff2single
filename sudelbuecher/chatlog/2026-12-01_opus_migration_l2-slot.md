@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 07:29; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 10:01; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -6690,7 +6690,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for 
 
 *[Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
-*[Append RUNLOG, export chat log, push notes (in the cloud container).]*
+*[Append RUNLOG, export chat log, push notes (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -6723,3 +6723,638 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for 
 ```
 
 </details>
+
+You've hit your 5-hour limit · resets 8am (UTC) · out of usage credits
+
+## Turn 16 — 2026-12-02 07:29
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>4 unread notifications (message from another Claude session: 4)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 8am (UTC) · out of usage credits
+
+## Turn 17 — 2026-12-02 07:29
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>4 unread notifications (message from another Claude session: 4)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 8am (UTC) · out of usage credits
+
+## Turn 18 — 2026-12-02 07:29
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>4 unread notifications (message from another Claude session: 4)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 8am (UTC) · out of usage credits
+
+The worker restarted after the control row was finished and pushed. Reading the four queued messages first.
+
+*[Called ReadNotifications (40 lines of output).]*
+
+**User (sent at 09:01 while the assistant was working):**
+
+I hit my usage limit while you were working, but it has reset now. Please continue from where you left off.
+
+*[Inspect migration for final netlist and glue cells (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration claude/g2-slot && git log --oneline -8 origin/migration; M=$(git log --format=%h -1 origin/migration); echo "migration head $M"; git show $M:macros/s16_ctrl/netlist/source/s16_ctrl.spice | grep -v "^\*" | sed -n '/subckt s16_ls5/,/ends s16_ls5/p'; for c in ls_up_fs std_inv_2 xgate hv_inv_1 std_nand2_2 std_nor2_2; do git ls-tree -r --name-only $M macros/glue/$c | grep -E "layout/$c\.gds$|schematic/${c}_klayout\.cdl$" | tr '\n' ' '; echo; done; git show $M:macros/glue/ls_up_fs/netlist/schematic/ls_up_fs_klayout.cdl | grep -i "subckt"
+```
+
+</details>
+
+Both merges are in `migration` (head `be8e28c`). Checking which glue cells changed against the commit I had pinned (`f0f2940`), and the new `ls_up_fs` pins.
+
+*[Compare glue cells, re-pin to migration, read shifter pins (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in ls_up_fs std_inv_2 xgate hv_inv_1 std_nand2_2 std_nor2_2; do for f in layout/$c.gds netlist/schematic/${c}_klayout.cdl; do a=$(git rev-parse f0f2940:macros/glue/$c/$f 2>/dev/null); b=$(git rev-parse be8e28c:macros/glue/$c/$f); [ "$a" = "$b" ] && s=same || s=CHANGED; echo "$c/$f $s"; done; done; sed -i 's/^GLUE = ("f0f2940", "claude\/l1-logic-macros",/GLUE = ("be8e28c", "migration",/' scripts/l2_slot/prims.py && grep -n "^GLUE" -A1 scripts/l2_slot/prims.py && python3 scripts/l2_slot/prims.py fetch && python3 scripts/l2_slot/prims.py pins ls_up_fs
+```
+
+</details>
+
+Only `ls_up_fs` changed. Updating `s16_ctrl.py`: netlist from `migration`, and the 8 new input inverters placed just left of their shifters.
+
+*[Locate netlist pin and shifter placement lines (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "NETLIST =\|put(n, 225\|for k, n in enumerate\|^ROWS\|f0f2940\|d3d0896" scripts/l2_slot/s16_ctrl.py
+```
+
+</details>
+
+*[Pin netlist to migration, place shifter inverters (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/s16_ctrl.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a[:70]; s=s.replace(a,b)
+rep('''Netlist: g2-slot's `s16_ctrl` (branch claude/g2-slot @ d3d0896, macros/s16_ctrl/netlist/source/s16_ctrl.spice;''',
+'''Netlist: g2-slot's `s16_ctrl` (on `migration` @ be8e28c, macros/s16_ctrl/netlist/source/s16_ctrl.spice;''')
+rep('''claude/l1-logic-macros @ f0f2940 (scripts/l2_slot/prims.py), unchanged.''','''`migration` @ be8e28c (scripts/l2_slot/prims.py), unchanged; s16_ls5 = std_inv_2 + ls_up_fs (in / in_b).''')
+rep('''NETLIST = ("d3d0896", "claude/g2-slot", "macros/s16_ctrl/netlist/source/s16_ctrl.spice")''',
+'''NETLIST = ("be8e28c", "migration", "macros/s16_ctrl/netlist/source/s16_ctrl.spice")''')
+rep('''for k, n in enumerate(["XLLD_XL", "XLLX_XL", "XLSB_XL", "XLBD_XL"]):
+    put(n, 225.0 + 125.0 * k, 6.0)
+for k, n in enumerate(["XLRC_XL", "XLE_XL", "XLO_XL", "XLS_XL"]):
+    put(n, 225.0 + 125.0 * k, 50.0)''','''# (ls_up_fs 108.41 x 29.32 um; its input inverter XI of s16_ls5 just west of it, level with its in / in_b pins)
+for row, y, names in ((0, 6.0, ["XLLD", "XLLX", "XLSB", "XLBD"]), (1, 50.0, ["XLRC", "XLE", "XLO", "XLS"])):
+    for k, n in enumerate(names):
+        put(n + "_XL", 225.0 + 125.0 * k, y)
+        put(n + "_XI", 225.0 + 125.0 * k - 7.0, y + 6.0)''')
+rep('''(macros/glue @ f0f2940) and their devices''','''(macros/glue @ be8e28c) and their devices''')
+open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot'); import s16_ctrl as C
+from collections import Counter; print(len(C.INST), Counter(c for _,c,_ in C.INST)); print([d for n,c,d in C.INST if n in ('XLE_XI','XLE_XL')])"
+```
+
+</details>
+
+Counts match g2-slot's final list (50 cells). Rebuilding the block in the background while I look into the coordinator's BN question.
+
+*[Rebuild control block with final netlist (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; timeout 3000 python3 scripts/l2_slot/s16_ctrl.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log 2>&1; tail -2 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log | cut -c1-300
+```
+
+</details>
+
+*[Find BN in my reference and primitive netlists (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n '"BN\|("BN' scripts/l2_slot/s16_core_ref.py | head; grep -n "BN" scripts/l2_slot/.cache/nmirror_rb_slot.net | head; grep -il "nmirror_tree" scripts/l2_slot/*.py | head; git show cd9e1fb:docs/migration/g2-slot/DEVICES.md 2>/dev/null | grep -n "| BN\b\|BN " | head -5
+```
+
+</details>
+
+*[Read replica mirror primitive and reference devices (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -v "^\*" scripts/l2_slot/.cache/nmirror_rb_slot.net | head -20; echo ---; git ls-tree -r --name-only 2686c53 macros/nmos_primitives | grep -i tree | head; echo ---; sed -n 40,60p scripts/l2_slot/s16_core_ref.py
+```
+
+</details>
+
+*[Find g2-slot iout results and drawn finger widths (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree -r --name-only origin/migration docs/migration/g2-slot/results | grep -i "dist\|corner\|track" | head; cat macros/s16_core/verification/sim/tb_extracted.txt | head -12; grep -c "L=6e-06\|l=6e-06" macros/s16_core/verification/pex/s16_core_kpex25d_CC.spice; grep "l=6e-06" macros/s16_core/verification/pex/s16_core_kpex25d_CC.spice | grep -o "w=[0-9.e-]*" | sort | uniq -c
+```
+
+</details>
+
+*[Read g2-slot typical distribution currents (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/g2-slot/results/dist_corners_oa.txt | head -12; git show origin/migration:docs/migration/g2-slot/results/dist_corners_bg.txt | grep -i "typ" | head -4; cat macros/s16_core/verification/sim/tb_reference.txt | sed -n 2,4p
+```
+
+</details>
+
+*[Read g2-slot bandgap and replica typical values (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/g2-slot/results/dist_corners_bg.txt | grep "^typical     27"; git show origin/migration:docs/migration/g2-slot/results/rb_corners_oa.txt | grep "^typical     27" | head -4
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Wait for control block rebuild (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q '^{"failed"' /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log 2>/dev/null; do sleep 10; done; grep attempt /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log | cut -c1-300; tail -1 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log | cut -c1-200
+```
+
+</details>
+
+Block rebuilt (3rd attempt). Checking it with KLayout DRC, LVS and Magic DRC, then starting the slot reassembly (about 10 min).
+
+*[Verify rebuilt control block (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; M=macros/s16_ctrl; bash scripts/l2_slot/drc.sh $M/layout/klayout/s16_ctrl.gds s16_ctrl $M/verification/drc; bash scripts/l2_slot/lvs.sh $M/layout/klayout/s16_ctrl.gds s16_ctrl $M/netlist/lvs/s16_ctrl.cdl $M/verification/lvs | tail -1; timeout 1500 sak-drc.sh -m -f "*" -w $PWD/$M/verification/magic $PWD/$M/layout/klayout/s16_ctrl.gds > $M/verification/magic/sak_drc.stdout 2>&1; grep -h "COUNT\|CONGRAT" $M/verification/magic/sak_drc.stdout $M/verification/magic/s16_ctrl.magic.drc/*.rpt 2>/dev/null | head -3
+```
+
+</details>
+
+LVS matches and Magic DRC is clean, but KLayout reports one Metal2 width error (M2.1). Locating it.
+
+*[Locate Metal2 width violation (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.rdb as rdb, klayout.db as db
+r=rdb.ReportDatabase(); r.load("macros/s16_ctrl/verification/drc/s16_ctrl.drc.lyrdb")
+for it in r.each_item():
+    for v in it.each_value(): print(r.category_by_id(it.category_id()).name(), v.to_s())
+import json
+ins=json.load(open("macros/s16_ctrl/layout/klayout/s16_ctrl_route.json"))["instances"]
+for n,v in ins.items():
+    if v["cell"] in ("ls_up_fs","std_inv_2") and n.startswith("XL"): print(n, v["x"], v["y"])
+EOF
+```
+
+</details>
+
+*[Add neck repair, rebuild and verify control block (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/s16_core.py'
+s=open(p).read()
+a='''    for Lr, nm in ((0, "M1"), (1, "M2"), (2, "M3")):
+        out = db.Region()
+        for n, reg in g.shapes[Lr].items():
+            c = reg.merged().sized(um(0.15)).sized(-um(0.15))
+            out += c | reg
+        top.shapes(L[nm]).insert(out.merged())'''
+b='''    for Lr, nm in ((0, "M1"), (1, "M2"), (2, "M3")):
+        out = db.Region()
+        for n, reg in g.shapes[Lr].items():
+            c = reg.merged().sized(um(0.15)).sized(-um(0.15))
+            c = c | reg
+            if GLUE:
+                # two shapes of one net touching only at a corner leave a neck below the minimum width: cover it
+                w = {0: 0.23, 1: 0.28, 2: 0.28}[Lr]
+                for ep in c.width_check(um(w)).each():
+                    bc = ep.bbox().center()
+                    c += db.Region(db.Box(bc.x - um(w / 2 + 0.01), bc.y - um(w / 2 + 0.01), bc.x + um(w / 2 + 0.01),
+                                          bc.y + um(w / 2 + 0.01)))
+            out += c
+        top.shapes(L[nm]).insert(out.merged())'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; timeout 3000 python3 scripts/l2_slot/s16_ctrl.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log 2>&1; grep attempt /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log | cut -c1-200; M=macros/s16_ctrl; bash scripts/l2_slot/drc.sh $M/layout/klayout/s16_ctrl.gds s16_ctrl $M/verification/drc; bash scripts/l2_slot/lvs.sh $M/layout/klayout/s16_ctrl.gds s16_ctrl $M/netlist/lvs/s16_ctrl.cdl $M/verification/lvs | tail -1
+```
+
+</details>
+
+The repair only applies in glue mode, so `s16_core` and `s16_bg` are unaffected. Updating the summary's version references while the build runs.
+
+*[Find stale version references in summary (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "d3d0896\|f0f2940\|27.52\|std_inv_2\` 7\|42 glue\|22 gates" docs/migration/l2-slot/SUMMARY.md | cut -c1-160
+```
+
+</details>
+
+*[Update summary to the final netlist and cells (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-slot/SUMMARY.md'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a[:70]; s=s.replace(a,b)
+i0=s.index("7. **Control row (2026-12-02 05:10 to 06:30):**")
+i1=s.index("   along the slot's bottom edge at (8.7, 11.3)", i0)
+s=s[:i0]+"""7. **Control row (2026-12-02 05:10 to 08:40):** g2-slot's final `s16_ctrl`, on `migration` @ `be8e28c`
+   (`macros/s16_ctrl/netlist/source/s16_ctrl.spice`, pin list `docs/migration/g2-slot/CONTROL_PINLIST.md`): 22 gates
+   of the decoder (`std_inv_2` 7, `std_nand2_2` 8, `std_nor2_2` 7), 8 x `s16_ls5` = `std_inv_2` + fail-safe `ls_up_fs`
+   (in / in_b, 108.41 x 29.32 um), 10 transmission gates `xgate`, 2 `hv_inv_1`: 50 cells. Glue cells of `migration`
+   @ `be8e28c` (merge of l1-logic-macros), unchanged. (First built 06:30 from `claude/g2-slot` @ `d3d0896` with the
+   earlier `ls_up_fs`; rebuilt from the final netlist.) One block `s16_ctrl` (1180 x 88 um) in the free band
+"""+s[i1+len("   along the slot's bottom edge at (8.7, 11.3)")-len(" along the slot's bottom edge at (8.7, 11.3)"):] if False else s
+# simpler targeted replacements
+rep("""7. **Control row (2026-12-02 05:10 to 06:30):** g2-slot's `s16_ctrl` (`claude/g2-slot` @ `d3d0896`,
+   `macros/s16_ctrl/netlist/source/s16_ctrl.spice`, pin list `docs/migration/g2-slot/CONTROL_PINLIST.md`): 22 gates
+   (`std_inv_2` 7, `std_nand2_2` 8, `std_nor2_2` 7), 8 fail-safe shifters `ls_up_fs`, 10 transmission gates `xgate`,
+   2 `hv_inv_1`; glue cells of `claude/l1-logic-macros` @ `f0f2940`, unchanged (to be re-pinned to the merge on
+   `migration`; `ls_up_fs` may still change, coordinator 05:08).""","""7. **Control row (2026-12-02 05:10 to 08:40):** g2-slot's final `s16_ctrl`, on `migration` @ `be8e28c`
+   (`macros/s16_ctrl/netlist/source/s16_ctrl.spice`, pin list `docs/migration/g2-slot/CONTROL_PINLIST.md`): the
+   decoder's 22 gates (`std_inv_2` 7, `std_nand2_2` 8, `std_nor2_2` 7), 8 x `s16_ls5` = `std_inv_2` + fail-safe
+   `ls_up_fs` (in / in_b, 108.41 x 29.32 um), 10 transmission gates `xgate`, 2 `hv_inv_1`: 50 cells; glue cells of
+   `migration` @ `be8e28c` (the merge of l1-logic-macros), unchanged. First built 06:30 from `claude/g2-slot` @
+   `d3d0896` with the earlier `ls_up_fs`, rebuilt from the final netlist.""")
+rep("""| 14 | Control row `s16_ctrl` (g2-slot d3d0896, 42 glue cells)""","""| 14 | Control row `s16_ctrl` (`migration` be8e28c, 50 glue cells)""")
+rep("""  8 `ls_up_fs` at x 225..708 in two rows, the 22 gates""","""  8 `ls_up_fs` at x 225..708 in two rows, each with its input inverter 7 um west of it, the 22 gates""")
+rep("""# control row (git show of g2-slot d3d0896; glue cells: prims.py fetch)""","""# control row (git show of migration be8e28c; glue cells: prims.py fetch)""")
+open(p,'w').write(s)
+EOF
+grep -n "shifters in\|two rows of four" docs/migration/l2-slot/SUMMARY.md | cut -c1-140
+```
+
+</details>
+
+*[Fix shifter row gap in summary (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/   the middle (two rows of four, 16 um left between rows for a larger `ls_up_fs`), decoder at the east end (next to/   the middle (two rows of four, 14.7 um between the rows), decoder at the east end (next to/' docs/migration/l2-slot/SUMMARY.md && grep -n "14.7 um between" docs/migration/l2-slot/SUMMARY.md | cut -c1-80
+```
+
+</details>
+
+*[Wait for control block verification (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -s /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bcg0ahy1k.output ]; do sleep 10; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bcg0ahy1k.output | cut -c1-200
+```
+
+</details>
+
+*[Wait for DRC and LVS of control block (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "Netlists" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bcg0ahy1k.output; do sleep 10; done; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bcg0ahy1k.output | cut -c1-200
+```
+
+</details>
+
+*[Read block DRC result, Magic DRC, supply ports (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -A1 "rules executed" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bcg0ahy1k.output; cd /home/user/gf180_cm_ip__single2diff2single && export USER=root && source .designinit >/dev/null 2>&1; M=macros/s16_ctrl; timeout 1500 sak-drc.sh -m -f "*" -w $PWD/$M/verification/magic $PWD/$M/layout/klayout/s16_ctrl.gds > $M/verification/magic/sak_drc.stdout 2>&1; grep -h "COUNT" $M/verification/magic/s16_ctrl.magic.drc/*.rpt; grep -o '"ports": {[^}]*}' $M/layout/klayout/s16_ctrl_route.json | grep -o '"vdd5": [0-9.]*\|"vss": [0-9.]*\|"vdd3": \[[^]]*\]'
+```
+
+</details>
+
+The repair made it worse (4 Metal2 width errors instead of 1). Looking at what is there.
+
+*[Inspect Metal2 near the width errors (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.rdb as rdb, klayout.db as db
+r=rdb.ReportDatabase(); r.load("macros/s16_ctrl/verification/drc/s16_ctrl.drc.lyrdb")
+pts=[]
+for it in r.each_item():
+    for v in it.each_value():
+        print(r.category_by_id(it.category_id()).name(), v.to_s())
+ly=db.Layout(); ly.read("macros/s16_ctrl/layout/klayout/s16_ctrl.gds"); t=ly.top_cell()
+m2=db.Region(t.shapes(ly.layer(36,0)))   # top-level only
+win=db.Region(db.Box(1071000,53000,1073500,54500))
+for p in (m2 & win).each(): print("top M2", p.to_dtype(0.001))
+m2all=db.Region(t.begin_shapes_rec(ly.layer(36,0)))
+print("cells M2 in window:", (m2all-m2).__and__(win).count())
+v1=db.Region(t.begin_shapes_rec(ly.layer(35,0))) & win
+print("V1", [p.bbox().to_dtype(0.001) for p in v1.each()])
+EOF
+```
+
+</details>
+
+*[Wider closing in glue mode, rebuild and verify (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/s16_core.py'
+s=open(p).read()
+a='''            c = reg.merged().sized(um(0.15)).sized(-um(0.15))
+            c = c | reg
+            if GLUE:
+                # two shapes of one net touching only at a corner leave a neck below the minimum width: cover it
+                w = {0: 0.23, 1: 0.28, 2: 0.28}[Lr]
+                for ep in c.width_check(um(w)).each():
+                    bc = ep.bbox().center()
+                    c += db.Region(db.Box(bc.x - um(w / 2 + 0.01), bc.y - um(w / 2 + 0.01), bc.x + um(w / 2 + 0.01),
+                                          bc.y + um(w / 2 + 0.01)))
+            out += c'''
+b='''            # close notches between a net's own shapes; in glue mode wider (0.3: gaps below 0.6 um, where no other
+            # net's metal fits), which also bridges two shapes of a net that touch only at a corner
+            r_ = 0.3 if GLUE else 0.15
+            c = reg.merged().sized(um(r_)).sized(-um(r_))
+            out += c | reg'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; timeout 3000 python3 scripts/l2_slot/s16_ctrl.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log 2>&1; grep attempt /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log | cut -c1-120; M=macros/s16_ctrl; bash scripts/l2_slot/drc.sh $M/layout/klayout/s16_ctrl.gds s16_ctrl $M/verification/drc; bash scripts/l2_slot/lvs.sh $M/layout/klayout/s16_ctrl.gds s16_ctrl $M/netlist/lvs/s16_ctrl.cdl $M/verification/lvs | tail -1
+```
+
+</details>
+
+*[Wait for rebuild with wider closing (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "Netlists" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bzl66kt9e.output 2>/dev/null; do sleep 15; done; cut -c1-200 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bzl66kt9e.output
+```
+
+</details>
+
+Still Metal2 width errors (5). Looking at the geometry again before trying anything else.
+
+*[Inspect remaining Metal2 width errors (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.rdb as rdb, klayout.db as db
+r=rdb.ReportDatabase(); r.load("macros/s16_ctrl/verification/drc/s16_ctrl.drc.lyrdb")
+boxes=[]
+for it in r.each_item():
+    for v in it.each_value():
+        print(v.to_s()); boxes.append(v.to_s())
+ly=db.Layout(); ly.read("macros/s16_ctrl/layout/klayout/s16_ctrl.gds"); t=ly.top_cell()
+m2=db.Region(t.shapes(ly.layer(36,0)))
+win=db.Region(db.Box(1071000,52800,1073500,54500))
+for p in (m2 & win).each(): print("M2", p.to_dtype(0.001))
+EOF
+```
+
+</details>
+
+*[Guard access shapes against near-touch, rebuild (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/s16_core.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a[:70]; s=s.replace(a,b)
+rep('''            # close notches between a net's own shapes; in glue mode wider (0.3: gaps below 0.6 um, where no other
+            # net's metal fits), which also bridges two shapes of a net that touch only at a corner
+            r_ = 0.3 if GLUE else 0.15
+            c = reg.merged().sized(um(r_)).sized(-um(r_))
+            out += c | reg''','''            c = reg.merged().sized(um(0.15)).sized(-um(0.15))
+            out += c | reg''')
+# guard function, defined before terms
+rep('''    dbg = {}
+    terms = {}     # net -> list of terminal nodes''','''    dbg = {}
+
+    def guard(L, k, reg, keep):
+        """glue mode: a node pad or wire of the net itself that would come near an off-grid access shape without a
+        solid overlap (at least the minimum width both ways) leaves a gap or a neck: block those for the net too"""
+        bb = reg.bbox()
+        w = um(0.28)
+        i0, i1 = max(0, g.ci(bb.left * DBU) - 2), min(nx - 1, g.ci(bb.right * DBU) + 2)
+        j0, j1 = max(0, g.cj(bb.bottom * DBU) - 2), min(ny - 1, g.cj(bb.top * DBU) + 2)
+        near = reg.sized(w)
+
+        def bad(box):
+            rb = db.Region(box)
+            if (rb & near).is_empty():
+                return False
+            ov = (rb & reg).bbox()
+            return ov.empty() or ov.width() < w or ov.height() < w
+        hw = R.WW / 2
+        for i in range(i0, i1 + 1):
+            for j in range(j0, j1 + 1):
+                if (L, i, j) == keep:
+                    continue
+                if g.node[L, i, j] == k and bad(sq(g.x(i), g.y(j))):
+                    g.node[L, i, j] = -1
+                if i < nx - 1 and g.he[L, i, j] == k and (L, i + 1, j) != keep and \\
+                        bad(db.Box(um(g.x(i) - hw), um(g.y(j) - hw), um(g.x(i + 1) + hw), um(g.y(j) + hw))):
+                    g.he[L, i, j] = -1
+                if j < ny - 1 and g.ve[L, i, j] == k and (L, i, j + 1) != keep and \\
+                        bad(db.Box(um(g.x(i) - hw), um(g.y(j) - hw), um(g.x(i) + hw), um(g.y(j + 1) + hw))):
+                    g.ve[L, i, j] = -1
+    terms = {}     # net -> list of terminal nodes''')
+rep('''            if GLUE:
+                used_cols.setdefault(inst.split(".")[0], set()).add(ok["node"][1])''','''            if GLUE:
+                used_cols.setdefault(inst.split(".")[0], set()).add(ok["node"][1])
+                if ok["m2"] is not None:
+                    guard(1, k, ok["m2"], ok["node"])
+                if ok["m3"] is not None:
+                    guard(2, k, ok["m3"], ok["node"])''')
+open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; timeout 3000 python3 scripts/l2_slot/s16_ctrl.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log 2>&1; grep attempt /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log | cut -c1-160; M=macros/s16_ctrl; bash scripts/l2_slot/drc.sh $M/layout/klayout/s16_ctrl.gds s16_ctrl $M/verification/drc; bash scripts/l2_slot/lvs.sh $M/layout/klayout/s16_ctrl.gds s16_ctrl $M/netlist/lvs/s16_ctrl.cdl $M/verification/lvs | tail -1
+```
+
+</details>
+
+*[Wait for guarded rebuild results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "Netlists" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bh5efnwmb.output 2>/dev/null; do sleep 15; done; cut -c1-200 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bh5efnwmb.output
+```
+
+</details>
+
+*[Read bh5efnwmb.output (in the cloud container; 1 lines of output).]*
+
+*[Read build progress log (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cut -c1-200 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log
+```
+
+</details>
+
+Still routing (attempt 3 of up to 12, about 3.5 minutes each). Waiting for it to finish.
+
+*[Wait for guarded rebuild to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "Netlists" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bh5efnwmb.output 2>/dev/null; do sleep 20; done; grep -c attempt /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log; tail -4 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bh5efnwmb.output | cut -c1-200
+```
+
+</details>
+
+*[Wait for rebuild verdict (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -s /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bzehpdlly.output ]; do sleep 15; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bzehpdlly.output; cut -c1-160 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log
+```
+
+</details>
+
+Block clean: KLayout DRC 743 rules 0, LVS match. Now Magic DRC on the block, then the slot reassembly and its checks, all in one background run (about 15 minutes).
+
+*[Magic DRC, slot rebuild and full slot checks (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; M=macros/s16_ctrl; timeout 1500 sak-drc.sh -m -f "*" -w $PWD/$M/verification/magic $PWD/$M/layout/klayout/s16_ctrl.gds > $M/verification/magic/sak_drc.stdout 2>&1; grep -h "COUNT" $M/verification/magic/s16_ctrl.magic.drc/*.rpt; python3 scripts/l2_slot/slot16_top.py > $SP/slot_build.log 2>&1; tail -2 $SP/slot_build.log; S=macros/slot_16; bash scripts/l2_slot/drc.sh $S/layout/klayout/slot_16.gds slot_16 $S/verification/drc; DECKS=all bash scripts/l2_slot/drc.sh $S/layout/klayout/slot_16.gds slot_16 $S/verification/drc_all; python3 scripts/l2_slot/check_box.py $S/layout/klayout/slot_16.gds $SP/base/slot_16.gds > $S/verification/check_box.txt; tail -1 $S/verification/check_box.txt; bash scripts/l2_slot/lvs.sh $S/layout/klayout/slot_16.gds slot_16 $S/netlist/source/slot_16.cdl $S/verification/lvs_slot_16 | tail -1; python3 scripts/l2_slot/lvs_compare.py $S/verification/lvs_slot_16/slot_16.lvsdb > $S/verification/lvs_slot_16/compare.txt 2>&1; cut -c1-160 $S/verification/lvs_slot_16/compare.txt | head -8; bash scripts/l2_slot/lvs.sh $S/layout/klayout/s16_analog.gds s16_analog $S/netlist/source/s16_analog.cdl $S/verification/lvs_s16_analog | tail -1
+```
+
+</details>
+
+*[Wait for slot checks to complete (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "s16_analog\|Netlists match.*$" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bj1up4xf4.output 2>/dev/null && [ $(grep -c "Netlists" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bj1up4xf4.output) -ge 2 ]; do sleep 20; done; cut -c1-220 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bj1up4xf4.output
+```
+
+</details>
+
+The slot assembly is still running (about 10 minutes per attempt). I'll be notified when the checks finish.
+
+*[Read bj1up4xf4.output (in the cloud container; 2 lines of output).]*
+
+Magic DRC on the rebuilt block: count 0. The slot build is in progress; waiting for its completion notice.
+
+*[Wait for both slot LVS runs (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ $(grep -c "Netlists" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bj1up4xf4.output) -ge 2 ]; do sleep 20; done; cut -c1-220 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bj1up4xf4.output
+```
+
+</details>
+
+The slot run is still going; the next step depends on its result, so I'm waiting for the completion notice.
+
+*[Wait for the slot verification results (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -s /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bar473vs4.output ]; do sleep 20; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bar473vs4.output
+```
+
+</details>
+
+*[Commit and push rebuilt control row (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-slot/SUMMARY.md'
+s=open(p).read()
+a="""   `d3d0896` with the earlier `ls_up_fs`, rebuilt from the final netlist."""
+assert s.count(a)==1
+s=s.replace(a,"""   `d3d0896` with the earlier `ls_up_fs`, rebuilt from the final netlist (08:00 to 09:01). Builder fix on the way: a
+   router node of a net placed next to its own off-grid access pad without a solid overlap left a 0.08 um neck after
+   the closing (M2.1); such nodes / edges are now blocked for the net itself (`guard()` in `s16_core.py`, glue mode).""")
+open(p,'w').write(s)
+EOF
+git add -A scripts/l2_slot macros/s16_ctrl macros/slot_16 docs/migration/l2-slot/SUMMARY.md && git commit -q -m "l2-slot: control row rebuilt from the final s16_ctrl and glue cells on migration (be8e28c): s16_ctrl DRC 0 (KLayout, Magic), LVS match; slot_16 DRC 0, box PASS, LVS comparison match
+
+8 extra std_inv_2 (s16_ls5 = std_inv_2 + ls_up_fs in/in_b), ls_up_fs 108.41 x 29.32. Glue cells and the
+netlist pinned to migration. Builder (glue mode): no same-net node / wire next to an off-grid access pad
+without a solid overlap (removed an M2.1 neck).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*

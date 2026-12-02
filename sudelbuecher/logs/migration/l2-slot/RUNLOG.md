@@ -145,3 +145,16 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
   metal), stubs and vias snapped to 5 nm, no router Via2 within 0.52 of an access via. Then DRC 743 rules 0, full deck
   die coverage only (DCF.1a 15), box check PASS, LVS comparison Match with the three intended joined pin pairs.
   Pushed `ff691cb`, summary `0eadf7a`; reported to the coordinator.
+
+## 2026-12-02 08:01 to 09:05 control row on the final netlist (after a session pause)
+
+- Four messages queued during the pause (05:46..06:05): g2-slot a93a092 / migration: s16_ls5 = std_inv_2 + ls_up_fs
+  (in / in_b, 108.41 x 29.32); coordinator: pin migration for netlist and glue cells; BN question.
+- BN answer: no nmirror_tree_slot / BN in the slot (nmirror_rb_slot, NI 5 x 1.2 um fingers drawn and referenced);
+  g2-slot's dist_corners typical 27 C vs extracted: equal within 0.001 uA (OA 4.876..4.897, bandgap 5.095..5.281).
+- Re-pinned GLUE and NETLIST to migration be8e28c (only ls_up_fs changed vs f0f2940). Rebuild: one M2.1 (0.08 um neck,
+  a same-net router node 0.09 um from an off-grid access pad, joined by the closing). Square patches made it worse
+  (4), a 0.3 um closing too (5); fixed at the source: `guard()` blocks same-net nodes / edges near an access shape
+  without a solid overlap. Then s16_ctrl DRC 0, Magic 0, LVS match (3rd attempt, ~200 s each).
+- slot_16 (7 attempts, ~10 min): DRC 0, full deck die coverage only (DCF.1a 15), box PASS, LVS comparison Match with
+  the three joined pad-pin pairs; s16_analog match. Pushed b6599cd; reported to the coordinator.
