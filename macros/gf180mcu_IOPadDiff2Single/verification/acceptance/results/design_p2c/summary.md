@@ -62,10 +62,10 @@
 | Output noise density at 1 kHz | ngspice              | En_1k                |             any |          ​ |          any |          ​ | 1000 nV/rtHz |          ​ |   Skip 🟧    |
 | Output noise density at 100 kHz | ngspice              | En_100k              |             any |          ​ |          any |          ​ |  200 nV/rtHz |          ​ |   Skip 🟧    |
 | Output noise, 10 Hz - 10 MHz | ngspice              | Vn_int               |             any |          ​ |          any |          ​ |       300 uV |          ​ |   Skip 🟧    |
-| Output high, vd = +vdbig, 1 kOhm to vterm | ngspice              | Vout_max             |           3.0 V |    3.206 V |          any |    3.241 V |          any |    3.265 V |   Pass ✅    |
-| Output low, vd = -vdbig, 1 kOhm to vterm | ngspice              | Vout_min             |             any |    0.014 V |          any |    0.028 V |        0.9 V |    0.069 V |   Pass ✅    |
-| Short-circuit current, sourcing | ngspice              | Isc_src              |           20 mA |  26.448 mA |          any |  40.607 mA |          any |  61.260 mA |   Pass ✅    |
-| Short-circuit current, sinking | ngspice              | Isc_snk              |           20 mA |  25.716 mA |          any |  38.951 mA |          any |  58.004 mA |   Pass ✅    |
+| Output high, vd = +vdbig, 1 kOhm to vterm | ngspice              | Vout_max             |           3.0 V |    3.234 V |          any |    3.258 V |          any |    3.275 V |   Pass ✅    |
+| Output low, vd = -vdbig, 1 kOhm to vterm | ngspice              | Vout_min             |             any |    0.654 V |          any |    0.727 V |        0.9 V |    0.783 V |   Pass ✅    |
+| Short-circuit current, sourcing | ngspice              | Isc_src              |           20 mA |  24.955 mA |          any |  38.381 mA |          any |  58.580 mA |   Pass ✅    |
+| Short-circuit current, sinking | ngspice              | Isc_snk              |           20 mA |  27.717 mA |          any |  41.753 mA |          any |  60.692 mA |   Pass ✅    |
 | Output high, vd = +vdbig, 1 kOhm to vterm (PROPOSED, x 5.0/3.3) | ngspice              | Vout_max             |         4.545 V |    4.933 V |          any |    4.956 V |          any |    4.972 V |   Pass ✅    |
 | Output low, vd = -vdbig, 1 kOhm to vterm (PROPOSED, x 5.0/3.3) | ngspice              | Vout_min             |             any |    1.277 V |          any |    1.322 V |      1.364 V |    1.349 V |   Pass ✅    |
 | Short-circuit current, sourcing | ngspice              | Isc_src              |           20 mA |  60.745 mA |          any |  88.576 mA |          any | 125.654 mA |   Pass ✅    |
