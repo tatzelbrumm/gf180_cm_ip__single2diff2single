@@ -261,3 +261,9 @@ Coordinator rerun (clean worktree, full rebuild): rebuild XOR 0 vs committed; vs
 differs; DRC coverage only; connectivity no open / short; Magic/netgen LVS against the reference with separate DVSS
 and VSS: "Circuits match uniquely", extracted subckt ports DVDD DVSS PAD VDD VSS + signals; lvs_equiv match; ESD
 contacts PASS; pdk_cells_check SAME; edge check ok. Fixes the cell-level LVS failure in h-harness's pad frame.
+
+## 2026-12-02 11:40 UTC: l2-output-pad ISOSUB into a sub-cell (`claude/l2-output-pad`, 2 Dec 11:20) — ACCEPTED, merged
+
+Coordinator check: flattened XOR of the top cell against migration's (11:50 entry) empty on every layer; no 23/5
+shape directly in the top cell; children = pad cell + gf180mcu_IOPadDiff2Single_isosub. Session's DRC/LVS/equiv/ESD/
+edge/pdk-cell checks pass (geometry unchanged, so the 11:50 rerun results carry over).
