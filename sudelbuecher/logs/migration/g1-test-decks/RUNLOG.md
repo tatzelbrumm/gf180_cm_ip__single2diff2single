@@ -77,3 +77,4 @@ Session `g1-test-decks` of the gf180mcuD migration; design files on branch `clau
   tran (linear caps) 2/2 pass (settling 0.34-0.44 us, overshoot <= 0.04 %), tracking 10/10 (gain 0.985-0.999,
   swing 0.82-1.27 V at 3.0/3.3 V, ring 333-521 uA). tb_track of the round trip now centres on the actual vref
   (the first design run gave swing -1.368 V: the edge search was not anchored). Commits 4f39862 ... latest.
+- 10:00-11:10: designsrc ac + tracking rerun (the committed summary still had the first run's swing -1.368 V; a first attempt at the rerun never started: wrong working directory). Now 23/0, swing 0.822-1.269 V (3.0/3.3 V), 0.868-1.272 V (5.0/5.5 V).
