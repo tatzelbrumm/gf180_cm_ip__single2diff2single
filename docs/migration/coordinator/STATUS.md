@@ -218,3 +218,8 @@ library's own output devices (6.15 V) in LIMIT_CHANGES for the owner.
 (`level_shift_5v`, PDK `lvlshift_up`), characterized. Rule in COMMON_RULES section 2. l1-logic-macros imports and
 characterizes `lvlshift_up`; g2-slot redesigns s16_ctrl with `level_shift_5v` and reports the 3.3 V-off behaviour;
 then l2-slot relays out the control row. The output pad already uses `level_shift_5v`.
+
+**2026-12-02 15:35 UTC. Change of course (owner).** Wide pads and harness changes abandoned; state saved on
+`claude/archive-wide-pads-20261202` (= migration at "COMMON_RULES/STATUS: no IHP-style emergency level shifters").
+h-harness run 7 stopped. New target: standard 75 um gutted pads, what fits goes into the pad, the rest into the slot.
+Next: partition proposal per pad (l2-input-pad, l2-output-pad), then schematic/slot sessions.
