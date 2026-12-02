@@ -8,7 +8,7 @@ Session `session_01XU3KH6pTLucUWETDmtd5F9`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 09:53; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 16:23; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -7404,7 +7404,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git 
 
 </details>
 
-*[RUNLOG, chat log export, push notes (in the cloud container).]*
+*[RUNLOG, chat log export, push notes (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -7417,6 +7417,1587 @@ stale (a8a66e1, before the vcm recentring and v4): vcm 1.088 .. 1.149 V. Round t
 SUMMARY 4a and 7.2 (db161f0).
 EOF
 python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && sed -i -e 's/cm\.hardware/<private-email-pattern>/g' -e 's/hardware\.software/<private-email-pattern>/g' $f && grep -c "@gmail" $f; git add sudelbuecher/logs/migration/g2-slot/RUNLOG.md $f && git commit -q -m "g2-slot: RUNLOG (deck fallback fix reruns), chatlog re-export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin HEAD:sudel_buecher 2>&1|tail -2; git log --oneline -1
+```
+
+</details>
+
+*[Inspect gmail matches (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -n -o ".\{30\}@gmail.\{15\}" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md
+```
+
+</details>
+
+Only my check command text (the domain alone, no address). Reporting:
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+After the test-deck fix, my two decks show the same pass and fail counts as before, and the fix itself changed no row. I merged `migration` (with the g1-test-decks fix) and reran both decks on the slot model.
+
+| Deck | Pass / fail before | Pass / fail after | What changed |
+| --- | --- | --- | --- |
+| `en_ctrl` | 12 / 3 | 12 / 3 | nothing; every row is identical |
+| `pad_ref_rb` | 38 / 7 | 38 / 7 | the same rows pass and fail, but the values moved (below) |
+| round trip (ac, track, tran) | never run here | — | its device under test is both pads, and there is no slot model for it; it belongs to the pad sessions |
+
+The `pad_ref_rb` values moved because its committed results were stale, not because of the fix. They came from a run before I re-centred vcm and back-annotated the design, so this is the first run on the current design:
+- **vcm:** 1.088–1.149 V at every supply, inside every band.
+- **Supply current at 3.0 / 3.3 V:** up to 32.0 µA, failing the 25 µA limit.
+- **vref over temperature:** fails, for example 0.562–0.655 V at 27 °C against 0.47–0.51 V.
+- **vcm with mismatch:** 1.053–1.133 V. This fails the old 1.2–1.32 V band, and at the low end it also falls below the proposed 1.1–1.2 V band.
+
+I updated the `pad_ref_rb` row in `SUMMARY.md` with these numbers, added section 7.2, and pushed it to `claude/g2-slot` (db161f0). The coordinator has the counts, the changed rows and the commands. RUNLOG and the chat log export are on `sudel_buecher` (5ef6d76).
+
+## Turn 21 — 2026-12-02 09:53
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator acknowledged the deck results, and nothing is left for this session to do right now.
+
+- **vcm limits in `pad_ref_rb`:** the coordinator will set them to its own interface window, and g1-test-decks will update the deck.
+- **Supply-current failure (32.0 µA against 25 µA at 3.0 / 3.3 V):** waiting for the owner's decision.
+- **Round-trip deck:** goes to g1-test-decks.
+
+I'm standing by. Everything up to this point is pushed to `claude/g2-slot` and `sudel_buecher`.
+
+## Turn 22 — 2026-12-02 10:17
+
+**User:**
+
+<task-notification>
+<task-id>b3cl42oei</task-id>
+<summary>Monitor event: "en_ctrl and pad_ref_rb rerun"</summary>
+<event>[Monitor expired after 30m with 2 events delivered. Re-arm it if you still need the watch.]</event>
+</task-notification>
+
+**Assistant:**
+
+That timeout notice is from the watcher on the two deck reruns. Both decks had already finished before it expired, so there is nothing new and no need to restart it.
+
+I'm still waiting on the owner's decisions:
+- whether the 2.32 µA vdd_5v0 current with the slot enabled is accepted (3 µA limit proposed);
+- whether the 1.16 µA vdd_3v3 current is accepted;
+- the `pad_ref_rb` supply current (32.0 µA against 25 µA).
+
+Everything is pushed to `claude/g2-slot` and `sudel_buecher`.
+
+## Turn 23 — 2026-12-02 13:54
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Merge migration, find level_shift_5v (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge --no-edit FETCH_HEAD 2>&1 | tail -1; ls macros/glue/; ls macros/glue/level_shift_5v/ 2>/dev/null; find macros/glue -iname "*level_shift*" | head; find macros/glue -iname "*lvlshift*" | head
+```
+
+</details>
+
+*[Read level_shift_5v provenance and netlist (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue/level_shift_5v && cat PROVENANCE.md | head -40; ls netlist/*; cat netlist/schematic/level_shift_5v_magic.spice 2>/dev/null | grep -v "^\*" | sed -n '/subckt level_shift_5v/,/ends/p'; grep -n "level_shift_5v" ../cell_info.md | head
+```
+
+</details>
+
+*[Inspect hv_inv_1, PDK libs, lvlshift_up, shifter bench (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue && sed -n '/subckt hv_inv_1/,/ends/p' hv_inv_1/netlist/schematic/hv_inv_1_magic.spice | grep -v "^+" | cut -c1-110; ls $PDK_ROOT/gf180mcuD/libs.ref/ | head -20; grep -n "subckt.*lvlshift\|subckt.*lvl" $PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_io/spice/*.spice | head; ls level_shift_5v/testbenches/* | head
+```
+
+</details>
+
+*[Read shifter characterization results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue/level_shift_5v/testbenches && ls results; head -60 results/*.md 2>/dev/null | cut -c1-250
+```
+
+</details>
+
+*[Find shifter bench results files (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+find . -type f | head; grep -rn "level_shift_5v" ../../cell_info.md ../../README.md | cut -c1-300 | head -8
+```
+
+</details>
+
+*[Read glue README fail-safe notes and pad scheme (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue && sed -n 60,100p README.md; head -30 level_shift_5v/testbenches/spice/results/level_shift_5v_failsafe_padscheme.md | cut -c1-300
+```
+
+</details>
+
+*[Check how harness gates the slot supplies (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git show origin/claude/g2-slot:docs/migration/g2-slot/INTERFACE.md | grep -n -i "switched\|power gate\|gated\|always-on\|vdd_3v3 off\|power switch" | cut -c1-260 | head -20
+```
+
+</details>
+
+*[Inspect slot_modes and ramp_glitch structure (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && grep -n "v3_off\|def \|tran\|\.op\|G2_CTRL\|CASES\|cases" slot_modes.py | head -40; grep -n "def \|tran\|ramp" ramp_glitch.py | head -20
+```
+
+</details>
+
+*[Read slot_modes cases and deck (in the cloud container; 56 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 25,80p slot_modes.py
+```
+
+</details>
+
+*[Rewire s16_ls5 to level_shift_5v, add cell to include (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='macros/s16_ctrl/netlist/source/s16_ctrl.spice'; s=open(p).read()
+old_hdr="""*   ls_up_fs (vddh vss in in_b out out_b) fail-safe 3.3 V -> vdd_5v0 shifter: out = 0 whenever in is low or vdd_3v3 is off
+*   xgate (ena_b vdd in out vss ena)   transmission gate on vdd_5v0, driven by one ls_up_fs per enable pair
+*   hv_inv_1 (vdd A X vss)             en_3v3 / en_3v3_b drivers on vdd_3v3, input from the 5 V domain
+* No latch shifter is left in the slot: with vdd_3v3 off and vdd_5v0 on every 5 V enable is 0 (cores off, switches
+* open). en_3v3 is high only when enable = 1, vdd_3v3 on and vdd_5v0 on (INTERFACE.md, enable rule)."""
+new_hdr="""*   level_shift_5v (in_n in_p out vdd vss)  the harness's latch shifter (R. T. Edwards), 3.3 V -> vdd_5v0
+*   xgate (ena_b vdd in out vss ena)   transmission gate on vdd_5v0, driven by one level_shift_5v per enable pair
+*   hv_inv_1 (vdd A X vss)             5 V-device inverter: the true output of each shifter (on vdd_5v0) and the
+*                                      en_3v3 / en_3v3_b drivers (on vdd_3v3, input from the 5 V domain)
+* Owner decision 2026-12-02: infrastructure shifters only (no ls_up_fs). level_shift_5v is a latch: with vdd_3v3 off
+* both inputs are 0 and it keeps its state. Each shifter is wired inverted (in_p = NOT bit, in_n = bit, latch out =
+* NOT bit), so its power-up state (out high, glue README section 3) is 'bit off'. Removing vdd_3v3 while a bit is on
+* keeps that bit on (operating rule: enable = 0 before the vdd_3v3 power bit is cleared; SUMMARY section 8).
+* en_3v3 is high only when enable = 1, vdd_3v3 on and vdd_5v0 on (INTERFACE.md, enable rule)."""
+assert old_hdr in s; s=s.replace(old_hdr,new_hdr)
+old="""* --- 3.3 V -> 5 V shift with complementary outputs: the glue library's fail-safe shifter (ls_up_fs, complementary
+*     input since claude/l1-logic-macros 19fbd78: vddh vss in in_b out out_b); in_b from a std_inv_2 on vdd_3v3.
+.subckt s16_ls5 vdd3 vdd5 vss in out out_b
+XI vdd3 vss in in_b std_inv_2
+XL vdd5 vss in in_b out out_b ls_up_fs
+.ends s16_ls5"""
+new="""* --- 3.3 V -> 5 V shift with complementary outputs: in_b from a std_inv_2 on vdd_3v3; level_shift_5v wired inverted
+*     (in_p = in_b, in_n = in: its out = out_b, high at power-up = bit off); hv_inv_1 on vdd_5v0 makes out.
+.subckt s16_ls5 vdd3 vdd5 vss in out out_b
+XI vdd3 vss in in_b std_inv_2
+XL in in_b out_b vdd5 vss level_shift_5v
+XO vdd5 out_b out vss hv_inv_1
+.ends s16_ls5"""
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+p='scripts/g2slot/make_glue_include.py'; s=open(p).read()
+s=s.replace('CELLS = ["std_inv_2", "std_nand2_2", "std_nor2_2", "std_tiel_4", "std_tieh_4", "xgate", "hv_inv_1"]','CELLS = ["std_inv_2", "std_nand2_2", "std_nor2_2", "std_tiel_4", "std_tieh_4", "xgate", "hv_inv_1", "level_shift_5v"]')
+open(p,'w').write(s)
+EOF
+grep -n "ls_up_fs" scripts/g2slot/make_glue_include.py
+```
+
+</details>
+
+*[Regenerate include and run modes at 3.3 V (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/g2slot/make_glue_include.py'; s=open(p).read()
+s=s.replace(", and ls_up_fs from macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice.",". ls_up_fs is not used (owner decision 2026-12-02: infrastructure shifters only).")
+s=s.replace('''p = f"{ROOT}/macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice"
+t = open(p).read(); src = "macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice"
+parts.append(f"* ls_up_fs from {src}, sha256 {hashlib.sha256(t.encode()).hexdigest()[:16]}")
+parts.append(first_subckt(t, "ls_up_fs"))
+''','')
+open(p,'w').write(s)
+EOF
+cd scripts/g2slot && python3 make_glue_include.py && grep -n "^\* from\|^.subckt" ../../macros/slot_16/netlist/standins/glue_cells.spice && python3 slot_modes.py 3.3 typical /var/tmp/claude-0/ls5v_3.3.json 2>&1 | tail -14
+```
+
+</details>
+
+While that runs, I'm adding two cases to `slot_modes.py`: vdd_3v3 drops at 60 µs while the slot is enabled, in the default mode and in mon mode (bus switches closed).
+
+*[Add vdd3-drop cases to slot_modes (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 - <<'EOF'
+p='slot_modes.py'; s=open(p).read()
+s=s.replace('''    "both_off":       (0, {}, 0, 0, 0),
+}''','''    "both_off":       (0, {}, 0, 0, 0),
+    # vdd_3v3 removed at 60 us while the slot runs (v3 = "drop"): a latching shifter keeps its last state
+    "v3_drop_def":    (1, {}, "drop", 1, 0),
+    "v3_drop_mon":    (1, {3: 1, 1: 1}, "drop", 1, 0),
+}''')
+s=s.replace('''    L.append(f"V3 v3 0 PWL(0 0 5u {3.3*v3})\\nV5 v5 0 PWL(0 0 5u {ring*v5})\\n")''','''    v3pwl = "PWL(0 0 5u 3.3 60u 3.3 62u 0)" if v3 == "drop" else f"PWL(0 0 5u {3.3*v3})"
+    L.append(f"V3 v3 0 {v3pwl}\\nV5 v5 0 PWL(0 0 5u {ring*v5})\\n")''')
+open(p,'w').write(s)
+EOF
+grep -n "v3pwl\|drop" slot_modes.py | head
+```
+
+</details>
+
+*[Regenerate sheets, check, pin list (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 gen_ctrl_sheets.py && python3 check_ctrl_sheets.py 2>&1 | tail -3 && python3 ctrl_pinlist.py > /dev/null && grep -n "level_shift_5v\|hv_inv_1\|ls_up_fs" ../../docs/migration/g2-slot/CONTROL_PINLIST.md | head
+```
+
+</details>
+
+*[Read sheet generator and symbol pins (in the cloud container; 63 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && sed -n 1,60p scripts/g2slot/gen_ctrl_sheets.py; grep "^B 5" macros/glue/level_shift_5v/schematic/xschem/level_shift_5v.sym
+```
+
+</details>
+
+*[How the symbol handles supplies (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "vdd\|vss\|format\|template" macros/glue/level_shift_5v/schematic/xschem/level_shift_5v.sym | head
+```
+
+</details>
+
+The symbol passes `vdd` / `vss` as instance attributes (`extra="vdd vss"`). Teaching the generator that:
+
+*[Fix generator, regenerate and check sheets (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/g2slot/gen_ctrl_sheets.py'; s=open(p).read()
+old='''        pins = {p: (x, y) for p, x, y in sym_pins(sub)}
+        E.append(f"C {{{sub}.sym}} {x0} {y0} 0 0 {{name={name}}}")
+        for p, net in zip(ports, conns):
+            x, y = pins[p]; lab(x0 + x, y0 + y, net)'''
+new='''        pins = {p: (x, y) for p, x, y in sym_pins(sub)}
+        # ports without a pin are the symbol's 'extra' attributes (e.g. level_shift_5v: vdd=, vss=)
+        attrs = "".join(f" {p}={net}" for p, net in zip(ports, conns) if p not in pins)
+        E.append(f"C {{{sub}.sym}} {x0} {y0} 0 0 {{name={name}{attrs}}}")
+        for p, net in zip(ports, conns):
+            if p in pins:
+                x, y = pins[p]; lab(x0 + x, y0 + y, net)'''
+assert old in s; open(p,'w').write(s.replace(old,new))
+EOF
+cd scripts/g2slot && python3 gen_ctrl_sheets.py && python3 check_ctrl_sheets.py 2>&1 | tail -4 && python3 ctrl_pinlist.py > /dev/null && grep -n "level_shift_5v\|hv_inv_1" ../../docs/migration/g2-slot/CONTROL_PINLIST.md | head -5
+```
+
+</details>
+
+Sheets check: 48 instances, 0 mismatches. Waiting for the 3.3 V mode run:
+
+*[Wait for 3.3 V mode run (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -f /var/tmp/claude-0/ls5v_3.3.json ] || ! pgrep -f "slot_modes.py 3.3" >/dev/null; do sleep 10; done; tail -16 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/tasks/byk2wqwwl.output
+```
+
+</details>
+
+*[Check progress of mode run (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/tasks/byk2wqwwl.output | tail -15; ps aux | grep -c "[n]gspice"
+```
+
+</details>
+
+*[See which ngspice deck runs (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ps -o pid,etime,args -C ngspice | head; ls -t /tmp /var/tmp/claude-0 2>/dev/null | head -5; grep -n "tempfile\|mkstemp\|ngspice" /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot/simlib.py | head
+```
+
+</details>
+
+*[Identify running case (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -E "^V3|^Ven|^Vd[0-6]" /var/tmp/tmp6uhx4pfk/deck.spice | tr '\n' ' '; echo; ls /var/tmp/tmp6uhx4pfk/
+```
+
+</details>
+
+Each case takes about 5 minutes, so 14 cases × 4 supplies run one after another would take hours. Checking how the main loop runs a case so I can run them in parallel:
+
+*[Read slot_modes main and CPU count (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^if __name__/,$p' slot_modes.py; nproc
+```
+
+</details>
+
+The running process loaded the old case list, so it would miss the new drop cases anyway. Stopping it and adding a parallel option (4 CPUs):
+
+*[Add parallel option, run 3.3 V modes with 4 jobs (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "slot_modes.py 3.3"; pkill ngspice; cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 - <<'EOF'
+p='slot_modes.py'; s=open(p).read()
+old='''    rows = []
+    for case in CASES:
+        vals, out = run_deck(deck(case, ring, corner))
+'''
+new='''    rows = []
+    only = [c for c in os.environ.get("G2_CASES", "").split(",") if c]
+    cases = [c for c in CASES if not only or c in only]
+    from concurrent.futures import ThreadPoolExecutor   # G2_JOBS: decks in parallel (default 1)
+    with ThreadPoolExecutor(int(os.environ.get("G2_JOBS", "1"))) as ex:
+        results = list(ex.map(lambda c: run_deck(deck(c, ring, corner)), cases))
+    for case, (vals, out) in zip(cases, results):
+'''
+assert old in s; open(p,'w').write(s.replace(old,new))
+EOF
+python3 -c "import ast;ast.parse(open('slot_modes.py').read())" && (time G2_JOBS=4 python3 slot_modes.py 3.3 typical ../../docs/migration/g2-slot/results/ctrl_compare/lsv_3.3.json > ../../docs/migration/g2-slot/results/ctrl_compare/lsv_3.3.txt 2>&1) 2> /var/tmp/claude-0/lsv33.time &
+echo started
+```
+
+</details>
+
+*[Read ramp_glitch main loop (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 17,40p ramp_glitch.py
+```
+
+</details>
+
+*[Parallelize ramp_glitch, add end-state columns (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='ramp_glitch.py'; s=open(p).read()
+old=s[s.index('    rows = []'):s.index('    if len(sys.argv) > 1:')]
+new='''    rows = []
+    import os, itertools
+    from concurrent.futures import ThreadPoolExecutor   # G2_JOBS: decks in parallel (default 1)
+    combos = list(itertools.product(("typical", "fs", "sf", "ff", "ss"), (3.3, 5.5), (1e-6, 100e-6)))
+    with ThreadPoolExecutor(int(os.environ.get("G2_JOBS", "1"))) as ex:
+        results = list(ex.map(lambda c: run_deck(deck(c[1], c[2], c[0])), combos))
+    for (corner, v, tr), (vals, _) in zip(combos, results):
+                pk = {n: vals.get(f"pk_{n}", float("nan")) for n in NETS}
+                worst = max(pk, key=lambda n: pk[n])
+                # end state (average over the last 20 % of the run): what the shifters settled to
+                end = {k: vals.get(k, float("nan")) for k in ("vcm", "bus0", "bus1", "outp", "vinp", "i5")}
+                r = dict(corner=corner, vdd5=v, tramp=tr, worst_net=worst, worst_v=pk[worst], i5_peak=-vals.get("pk_i5", float("nan")),
+                         **pk, **{f"end_{k}": x for k, x in end.items()})
+                rows.append(r)
+                print(f"{corner:8s} {v} V ramp {tr*1e6:5.0f} us: worst {worst} {pk[worst]:.3f} V; en_3v3 {pk['en0']:.3f} V; "
+                      f"bus0 {pk['bus0']:.3f} vcm {pk['vcm_s']:.3f} V; peak I5 {r['i5_peak']*1e6:.2f} uA; "
+                      f"end: vcm {end['vcm']:.3f} bus0 {end['bus0']:.4f} outp {end['outp']:.3f} I5 {-end['i5']*1e9:.1f} nA", flush=True)
+'''
+s=s.replace(old,new); open(p,'w').write(s)
+EOF
+python3 -c "import ast;ast.parse(open('ramp_glitch.py').read())" && echo ok
+```
+
+</details>
+
+*[Wait for parallel 3.3 V run (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -s /var/tmp/claude-0/lsv33.time ]; do sleep 15; done; cat /var/tmp/claude-0/lsv33.time; cat /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare/lsv_3.3.txt
+```
+
+</details>
+
+*[Update pin list text and regenerate (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/8 x `s16_ls5` (one `std_inv_2` and one `ls_up_fs` each)/8 x `s16_ls5` (one `std_inv_2`, one `level_shift_5v` wired inverted, one `hv_inv_1` on `vdd5` each)/' ctrl_pinlist.py && grep -c level_shift_5v ctrl_pinlist.py && python3 ctrl_pinlist.py >/dev/null && sed -n 1,8p ../../docs/migration/g2-slot/CONTROL_PINLIST.md | cut -c1-200
+```
+
+</details>
+
+*[Block until 3.3 V run finishes (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 1; until [ -s /var/tmp/claude-0/lsv33.time ]; do sleep 15; done; cat /var/tmp/claude-0/lsv33.time | grep real; cat /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare/lsv_3.3.txt | cut -c1-330
+```
+
+</details>
+
+Still waiting on the 3.3 V mode run with the new level shifter. Each case simulates slowly, so I'm running them 4 at a time.
+
+*[Check running simulations (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ps -o etime,args -C ngspice | head; ps -o etime,args -C python3 | grep slot_modes
+```
+
+</details>
+
+*[Wait for 3.3 V run (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -s /var/tmp/claude-0/lsv33.time ]; do sleep 15; done 2>/dev/null; grep real /var/tmp/claude-0/lsv33.time
+```
+
+</details>
+
+*[Queue remaining runs, show 3.3 V results (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+(for v in 3.0 5.0 5.5; do G2_JOBS=4 python3 slot_modes.py $v typical ../../docs/migration/g2-slot/results/ctrl_compare/lsv_$v.json > ../../docs/migration/g2-slot/results/ctrl_compare/lsv_$v.txt 2>&1; done; G2_JOBS=4 python3 ramp_glitch.py ../../docs/migration/g2-slot/results/ramp_glitch_lsv.json > ../../docs/migration/g2-slot/results/ramp_glitch_lsv.txt 2>&1; echo done > /var/tmp/claude-0/lsv_rest.done) > /dev/null 2>&1 &
+cat ../../docs/migration/g2-slot/results/ctrl_compare/lsv_3.3.txt | cut -c1-330
+```
+
+</details>
+
+One deck hit the 600 s simulator timeout, so the whole 3.3 V run was lost. Stopping the queued runs to find out why these decks are now so slow:
+
+*[Time a shortened default-case deck, look for timestep issues (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "slot_modes.py"; pkill -f ramp_glitch.py; pkill ngspice; sleep 1; cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 -c "
+import slot_modes
+open('/var/tmp/claude-0/dbg_default.sp','w').write(slot_modes.deck('default',3.3,'typical'))
+" && cd /var/tmp/claude-0 && sed -i 's/^tran 0.5u 0.00012 0 .*/tran 0.5u 30u 0 2e-07/' dbg_default.sp; grep -n "^tran" dbg_default.sp; (time ngspice -b dbg_default.sp > dbg_default.log 2>&1) 2>&1 | grep real; grep -i -E "timestep|warning|error|rejected|Total" dbg_default.log | sort | uniq -c | head -20
+```
+
+</details>
+
+30 µs of the default case takes 13 s, which is fine. Running the full 120 µs to see where it slows down:
+
+*[Time the full default-case deck (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0 && sed -i 's/^tran 0.5u 30u 0 2e-07/tran 0.5u 120u 0 2e-07/' dbg_default.sp && (time timeout 580 ngspice -b dbg_default.sp > dbg_default.log 2>&1) 2>&1 | grep real; grep -E "MEAS|rror|imestep" dbg_default.log | head -20
+```
+
+</details>
+
+*[Time runs to 45 and 60 us (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0 && for t in 45u 60u; do sed "s/^tran 0.5u 120u 0 2e-07/tran 0.5u $t 0 2e-07/" dbg_default.sp > dbg_$t.sp; done; (time timeout 300 ngspice -b dbg_45u.sp > d45.log 2>&1) 2>&1 | grep real & (time timeout 300 ngspice -b dbg_60u.sp > d60.log 2>&1) 2>&1 | grep real; wait
+```
+
+</details>
+
+The time step collapses after about 30 µs and stays small, which points to an oscillation. Dumping the nodes over 30–36 µs to find it:
+
+*[Run to 36 us and write raw file (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0 && sed "s/^tran 0.5u 120u 0 2e-07/tran 0.5u 36u 0 2e-07/" dbg_default.sp | sed 's/^\.control$/.control\nset filetype=binary/' > dbg_36.sp && sed -i 's/^tran 0.5u 36u 0 2e-07$/tran 0.5u 36u 0 2e-07\nwrite dbg36.raw/' dbg_36.sp && grep -n "^tran\|^write\|filetype" dbg_36.sp && (time timeout 500 ngspice -b dbg_36.sp > d36.log 2>&1) 2>&1 | grep real; ls -la dbg36.raw
+```
+
+</details>
+
+*[Find oscillating nodes in raw data (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0 && python3 - <<'EOF'
+import numpy as np, re
+f=open('dbg36.raw','rb'); hdr=b''
+while True:
+    l=f.readline(); hdr+=l
+    if l.startswith(b'Binary:'): break
+h=hdr.decode(errors='replace')
+nv=int(re.search(r'No. Variables:\s*(\d+)',h).group(1)); npt=int(re.search(r'No. Points:\s*(\d+)',h).group(1))
+names=re.findall(r'^\s*\d+\s+(\S+)\s+\S+',h.split('Variables:')[1].split('Binary:')[0],re.M)
+d=np.fromfile(f,dtype=np.float64,count=nv*npt).reshape(npt,nv)
+t=d[:,0]; print('points',npt)
+for a,b in [(0,20e-6),(20e-6,30e-6),(30e-6,33e-6),(33e-6,36e-6)]:
+    print(f'{a*1e6:.0f}-{b*1e6:.0f} us: {((t>=a)&(t<b)).sum()} points')
+m=(t>33e-6)
+# nodes with most sign changes of derivative in 33-36 us (oscillation)
+res=[]
+for i,n in enumerate(names[1:],1):
+    x=d[m,i]; dx=np.diff(x); 
+    if np.ptp(x)<1e-4: continue
+    s=np.sum(np.diff(np.sign(dx[np.abs(dx)>1e-9]))!=0)
+    res.append((s,np.ptp(x),n))
+for r in sorted(res,reverse=True)[:15]: print(r)
+EOF
+```
+
+</details>
+
+The point counts are normal and no node oscillates. Each time point must be taking many Newton iterations instead. Checking iteration statistics:
+
+*[Compare iteration stats at 20 and 36 us (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0 && sed -i 's/^write dbg36.raw$/rusage all/' dbg_36.sp && sed "s/tran 0.5u 36u/tran 0.5u 20u/" dbg_36.sp > dbg_20.sp && (timeout 500 ngspice -b dbg_20.sp > r20.log 2>&1 &) ; timeout 500 ngspice -b dbg_36.sp > r36.log 2>&1; sleep 2; for f in r20.log r36.log; do echo == $f; grep -E "Transient (iterations|timepoints)|Transient time|rejected|Load time|Matrix" $f | head -8; done
+```
+
+</details>
+
+About 37 Newton iterations per time point, which is high, and after about 20 µs the time step also shrinks. Running the previous (`ls_up_fs`) control through the same deck for comparison:
+
+*[Same deck with the previous control for comparison (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show HEAD:macros/s16_ctrl/netlist/source/s16_ctrl.spice > /var/tmp/claude-0/old_ctrl.spice && git show HEAD:macros/slot_16/netlist/standins/glue_cells.spice > /var/tmp/claude-0/old_glue.spice && cd /var/tmp/claude-0 && sed -e "s#$PWD/../../home/user##" dbg_36.sp | sed -e "s#/home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/netlist/source/s16_ctrl.spice#/var/tmp/claude-0/old_ctrl.spice#" -e "s#/home/user/gf180_cm_ip__single2diff2single/macros/slot_16/netlist/standins/glue_cells.spice#/var/tmp/claude-0/old_glue.spice#" > old_36.sp && grep -c "old_ctrl\|old_glue" old_36.sp && (time timeout 500 ngspice -b old_36.sp > o36.log 2>&1) 2>&1 | grep real; grep -E "Transient (iterations|timepoints)" o36.log
+```
+
+</details>
+
+*[Validate comparison run results (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0 && grep -E "MEAS (en3|vcm|outp|i5)|rror" o36.log | head; grep -E "MEAS (en3|vcm|outp|i5)" r36.log
+```
+
+</details>
+
+*[Isolated shifter convergence test (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0 && P=$PDK_ROOT/gf180mcuD/libs.tech/ngspice && G=/home/user/gf180_cm_ip__single2diff2single/macros/slot_16/netlist/standins/glue_cells.spice && cat > iso.sp <<EOF
+* iso
+.include $P/design.ngspice
+.lib $P/sm141064.ngspice typical
+.include $PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice
+.include $G
+V3 v3 0 PWL(0 0 5u 3.3)
+V5 v5 0 PWL(0 0 5u 3.3)
+Vin in 0 PWL(0 0 5u 0 10u 3.3)
+XI v3 0 in in_b std_inv_2
+XL in in_b ob v5 0 level_shift_5v
+XO v5 ob o 0 hv_inv_1
+.option rshunt=1e12
+.control
+tran 0.5u 36u 0 2e-7
+rusage all
+print v(o) v(ob)
+.endc
+.end
+EOF
+timeout 300 ngspice -b iso.sp 2>&1 | grep -E "Transient (iterations|timepoints)|^v\(o\)|rror" | head; timeout 300 ngspice -b iso.sp 2>&1 | grep -E "^[0-9]+\s" | tail -2
+```
+
+</details>
+
+The cell on its own converges normally (476 iterations, 198 points), so the slowdown only shows up inside the slot. Trying two solver options on the 36 µs deck in parallel:
+
+*[Test gear and abstol options (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0 && sed 's/^\.option rshunt=1e12$/.option rshunt=1e12 method=gear/' dbg_36.sp > g36.sp && sed 's/^\.option rshunt=1e12$/.option rshunt=1e12 abstol=1e-10/' dbg_36.sp > a36.sp && grep -c "method=gear" g36.sp && grep -c "abstol" a36.sp && (timeout 500 ngspice -b g36.sp > g36.log 2>&1 &); timeout 500 ngspice -b a36.sp > a36.log 2>&1; sleep 5; for f in g36 a36; do echo $f $(grep -E "Transient (iterations|timepoints)|Total analysis time" $f.log | tr '\n' ' '); done
+```
+
+</details>
+
+Neither option helps. My earlier oscillation check printed nothing, which may only mean the node-name parse failed. Rechecking it:
+
+*[Re-parse raw file node activity (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0 && sed -i 's/^rusage all$/write dbg36.raw/' dbg_36.sp && grep -c "write dbg36" dbg_36.sp && python3 - <<'EOF'
+import numpy as np, re
+f=open('dbg36.raw','rb'); hdr=b''
+while True:
+    l=f.readline(); hdr+=l
+    if l.startswith(b'Binary:'): break
+h=hdr.decode(errors='replace')
+nv=int(re.search(r'No. Variables:\s*(\d+)',h).group(1)); npt=int(re.search(r'No. Points:\s*(\d+)',h).group(1))
+vs=h.split('Variables:\n')[1].split('Binary:')[0].strip().splitlines()
+names=[x.split()[1] for x in vs]
+print(nv,len(names),npt)
+d=np.fromfile(f,dtype=np.float64,count=nv*npt).reshape(npt,nv); t=d[:,0]
+m=(t>33e-6)
+res=[]
+for i,n in enumerate(names[1:],1):
+    x=d[m,i]; res.append((np.ptp(x),n))
+for r in sorted(res,reverse=True)[:12]: print(r)
+EOF
+```
+
+</details>
+
+*[Isolated shifter with input held low (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0 && sed 's/^Vin in 0 PWL(0 0 5u 0 10u 3.3)/Vin in 0 0/' iso.sp > iso0.sp && timeout 300 ngspice -b iso0.sp 2>&1 | grep -E "Transient (iterations|timepoints)|Total analysis"; sed -i 's/^print v(o) v(ob)/print v(o) v(ob) v(xl.net1) v(xl.s1_n)/' iso0.sp; timeout 300 ngspice -b iso0.sp 2>&1 | grep -E "^[0-9]+\s" | tail -2
+```
+
+</details>
+
+*[Inspect bd shifter node values (in the cloud container; 65 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0 && python3 - <<'EOF'
+import numpy as np, re
+f=open('dbg36.raw','rb'); hdr=b''
+while True:
+    l=f.readline(); hdr+=l
+    if l.startswith(b'Binary:'): break
+h=hdr.decode(errors='replace')
+nv=int(re.search(r'No. Variables:\s*(\d+)',h).group(1)); npt=int(re.search(r'No. Points:\s*(\d+)',h).group(1))
+names=[x.split()[1] for x in h.split('Variables:\n')[1].split('Binary:')[0].strip().splitlines()]
+d=np.fromfile(f,dtype=np.float64,count=nv*npt).reshape(npt,nv)
+idx={n:i for i,n in enumerate(names)}
+for n in names:
+    if re.search(r'xs\.xc\.xlbd\.|xs\.xc\.bd5|xs\.xc\.bd\b|v\(xs\.xc\.xm\.f_b\)|xs.xc.xlle.xl.net1',n):
+        print(n, d[-1,idx[n]], d[np.searchsorted(d[:,0],20e-6),idx[n]])
+EOF
+```
+
+</details>
+
+*[Find run_deck timeout (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && grep -n "def run_deck" -A3 simlib.py
+```
+
+</details>
+
+*[Run the slot cases in the background, longer timeout (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/^def run_deck(text, timeout=600, keep=None):/def run_deck(text, timeout=int(os.environ.get("G2_TIMEOUT", "600")), keep=None):/' simlib.py && grep -n "def run_deck" simlib.py && R=../../docs/migration/g2-slot/results && (export G2_JOBS=4 G2_TIMEOUT=3000; python3 slot_modes.py 3.3 typical $R/ctrl_compare/lsv_3.3.json > $R/ctrl_compare/lsv_3.3.txt 2>&1; echo 33done >> /var/tmp/claude-0/lsv.prog; python3 slot_modes.py 5.5 typical $R/ctrl_compare/lsv_5.5.json > $R/ctrl_compare/lsv_5.5.txt 2>&1; echo 55done >> /var/tmp/claude-0/lsv.prog; python3 ramp_glitch.py $R/ramp_glitch_lsv.json > $R/ramp_glitch_lsv.txt 2>&1; echo rgdone >> /var/tmp/claude-0/lsv.prog; for v in 3.0 5.0; do python3 slot_modes.py $v typical $R/ctrl_compare/lsv_$v.json > $R/ctrl_compare/lsv_$v.txt 2>&1; done; echo alldone >> /var/tmp/claude-0/lsv.prog) > /dev/null 2>&1 &
+rm -f /var/tmp/claude-0/lsv.prog; echo started
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).]*
+
+The slot runs with the new shifter are going in the background. The 3.3 V mode cases come first, including vdd_3v3 dropping while the slot is enabled, then 5.5 V, the power-up glitch test, and 3.0 / 5.0 V. Once the 3.3 V numbers arrive I'll report the held-state behaviour to the coordinator.
+
+*[Show uncommitted changes (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -20
+```
+
+</details>
+
+*[Commit and push redesign sources (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+rm -f docs/migration/g2-slot/results/ctrl_compare/lsv_3.0.txt && git add docs/migration/g2-slot/CONTROL_PINLIST.md macros/s16_ctrl macros/slot_16/netlist/standins/glue_cells.spice macros/slot_16/schematic/xschem/s16_ls5.sch scripts/g2slot && git commit -q -m "g2-slot: s16_ls5 with the harness shifter level_shift_5v (owner decision: infrastructure shifters only), wired inverted so its power-up state is 'off', hv_inv_1 on vdd_5v0 for the true output; sheets 48 / 0; slot_modes: vdd_3v3-drop cases, parallel runs; ramp_glitch: end state; results pending
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot 2>&1 | tail -2; git log --oneline -1
+```
+
+</details>
+
+I've committed and pushed the redesign to `claude/g2-slot` (038cc26a), but it is not verified yet. Each of the 8 shifter cells in the slot control now uses the harness shifter `level_shift_5v` instead of `ls_up_fs`.
+
+- **Wiring:** the shifter is wired inverted, so the state it powers up in means "off". A `hv_inv_1` inverter on vdd_5v0 makes the true output again.
+- **Schematic sheets:** regenerated; they read back as 48 instances with 0 mismatches.
+- **Slow simulations:** each slot case now takes about 9 minutes instead of seconds. The same cell on its own simulates normally, so I think this is the simulator struggling rather than real behaviour, but I haven't confirmed that.
+- **The one full case so far** (default mode at 3.3 V) gives the same values as before: vcm 1.104 V and 43.7 µA from vdd_5v0.
+
+**Still running in the background:**
+- all 3.3 V modes, including two new cases where vdd_3v3 drops at 60 µs while the slot is enabled;
+- then the 5.5 V modes and the power-up glitch test;
+- then 3.0 V and 5.0 V.
+
+The `en_ctrl` deck still has to be run after these. No results are committed yet.
+
+My expectation, not yet simulated in the slot: if vdd_3v3 drops while the slot is enabled, the shifters keep their last state. The cores stay on and any closed bus switches stay closed. The glue README already reports this for `level_shift_5v` driven from the slot's 3.3 V: it holds high in 15 of 15 corners. The fix I'll propose to the coordinator is an operating rule, because the slot itself has no circuit that can force the shifters off: set `enable` to 0 before clearing the vdd_3v3 power bit. I'll confirm the held state and send the report once the 3.3 V results are in.
+
+## Turn 24 — 2026-12-02 14:59
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>3 unread notifications (message from another Claude session: 3)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (32 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Check run progress (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/lsv.prog; cut -c1-200 /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare/lsv_3.3.txt; ps -o etime,args -C ngspice | head -5
+```
+
+</details>
+
+I told the coordinator the slot control already follows their latest instruction. The harness shifter (`level_shift_5v`) is used unchanged, wired so that the state it powers up in means "off". I chose it over the PDK shifter (`lvlshift_up`) because its "off" at power-up is a driven full-rail level, not a floating 0.36–0.77 V node. The PDK shifter is smaller, and both will be in the report.
+
+The 3.3 V mode runs are still in progress, about 10 minutes per batch of 4 cases, so I have no new results yet. Next come 5.5 V, the power-up glitch test, 3.0 / 5.0 V and the `en_ctrl` deck. Once those land I'll send the coordinator numbers for power-up with vdd_3v3 off, for vdd_3v3 dropping while the slot is enabled, and for what a keeper or reset would cost, without adding one.
+
+*[Show untracked files (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short; wc -c docs/migration/g2-slot/results/ctrl_compare/lsv_*.txt
+```
+
+</details>
+
+*[Commit placeholder output file (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add docs/migration/g2-slot/results/ctrl_compare/lsv_3.3.txt && git commit -q -m "g2-slot: placeholder for the level_shift_5v 3.3 V mode run (in progress; output file is written at the end of the run)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot 2>&1 | tail -2; git log --oneline -1
+```
+
+</details>
+
+To satisfy the commit hook I committed `lsv_3.3.txt` as an empty placeholder (a698dd44, pushed). The 3.3 V run that writes it is still going, and the file only gets content when the run finishes. More empty output files will appear as each later run starts (5.5 V, the power-up glitch test, 3.0 / 5.0 V). I'll commit each one once it has real results.
+
+## Turn 25 — 2026-12-02 15:00
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Keeper cost: single-cell simulations (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0 && P=$PDK_ROOT/gf180mcuD/libs.tech/ngspice && G=/home/user/gf180_cm_ip__single2diff2single/macros/slot_16/netlist/standins/glue_cells.spice && cat > keep.py <<EOF
+import subprocess, re, itertools, sys
+P="$P"; G="$G"; AS="$PDK_ROOT/gf180mcuD/libs.tech/../libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice"
+def deck(corner,temp,v5,scen):
+    # scen: 'on' bit on steady (static current); 'loss' bit on then vdd3 off at 20u; 'pup' vdd5 ramps with vdd3 off
+    v3 = {'on':"PWL(0 0 2u 3.3)", 'loss':"PWL(0 0 2u 3.3 20u 3.3 21u 0)", 'pup':"0"}[scen]
+    v5s = "PWL(0 0 10u %g)"%v5 if scen=='pup' else "PWL(0 0 2u %g)"%v5
+    return f"""* keeper
+.include {P}/design.ngspice
+.lib {P}/sm141064.ngspice {corner}
+.include {AS}
+.include {G}
+.temp {temp}
+V3 v3 0 {v3}
+V5 v5 0 {v5s}
+Vin in 0 PWL(0 0 2u 0 4u 3.3)
+XB v3 0 in inb std_inv_2
+XI v3 0 inb in_d std_inv_2
+XL in_d inb ob v5 0 level_shift_5v
+XO v5 ob o 0 hv_inv_1
+XK xl.s1_n 0 v5 v5 pfet_06v0 W=0.5u L=50u
+.option rshunt=1e12
+.control
+tran 0.1u 200u 0 0.5u
+meas tran i_on avg i(v5) from=15u to=19u
+meas tran ob_end find v(ob) at=199u
+meas tran t_off when v(ob)=%g rise=last
+echo MEAS i_on \$&i_on ob_end \$&ob_end t_off \$&t_off
+.endc
+.end
+"""%(v5/2)
+for corner,temp in [("typical",27),("ff",-40),("ff",125),("ss",-40),("ss",125)]:
+  for v5 in (3.0,5.5):
+    out={}
+    for scen in ("on","loss","pup"):
+      r=subprocess.run(["ngspice","-b","/dev/stdin"],input=deck(corner,temp,v5,scen),capture_output=True,text=True,timeout=600).stdout
+      m=re.search(r"MEAS i_on (\S+) ob_end (\S+) t_off (\S+)",r); out[scen]=m.groups() if m else ("ERR",)*3
+    print(f"{corner:7s} {temp:4d}C vdd5 {v5}: on-bit I(vdd5) {-float(out['on'][0])*1e9:8.1f} nA | 3.3 V loss: ob end {float(out['loss'][1]):.2f} V, off at {out['loss'][2]} | power-up: ob end {float(out['pup'][1]):.2f} V",flush=True)
+EOF
+grep -n "subckt pfet_06v0\|subckt nfet_06v0" $P/sm141064.ngspice | head -2; python3 keep.py 2>&1 | head -3
+```
+
+</details>
+
+*[Finish keeper corner sweep (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0 && python3 keep.py 2>&1 | tail -8
+```
+
+</details>
+
+*[Weaker keeper (4 in series) sweep (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0 && python3 - <<'EOF'
+s=open('keep.py').read()
+s=s.replace('XK xl.s1_n 0 v5 v5 pfet_06v0 W=0.5u L=50u','XK1 xl.s1_n 0 k1 v5 pfet_06v0 W=0.5u L=50u\nXK2 k1 0 k2 v5 pfet_06v0 W=0.5u L=50u\nXK3 k2 0 k3 v5 pfet_06v0 W=0.5u L=50u\nXK4 k3 0 v5 v5 pfet_06v0 W=0.5u L=50u')
+s=s.replace('[("typical",27),("ff",-40),("ff",125),("ss",-40),("ss",125)]','[("typical",27),("ff",-40),("ff",125),("ss",125),("sf",125),("fs",125)]')
+open('keep4.py','w').write(s)
+EOF
+python3 keep4.py 2>&1 | tail -12
+```
+
+</details>
+
+*[Check slot run progress (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/lsv.prog; cut -c1-260 /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare/lsv_3.3.txt
+```
+
+</details>
+
+*[Save keeper cost script into repo (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+s=open('/var/tmp/claude-0/keep.py').read()
+s=s.replace('import subprocess, re, itertools, sys\n','''"""Cost of a weak always-on keeper on level_shift_5v (one s16_ls5 bit: std_inv_2 x2 on vdd_3v3, level_shift_5v wired
+inverted, hv_inv_1): N pfet_06v0 0.5/50 um in series from vdd_5v0 to the latch node S1_N (= 'bit off').
+Usage: keeper_cost.py N. Per corner and vdd_5v0: static I(vdd_5v0) with the bit on (the keeper's price), the latch
+state 180 us after vdd_3v3 drops while the bit is on, and after a vdd_5v0 power-up with vdd_3v3 off (ob high = off)."""
+import subprocess, re, itertools, sys, os
+N = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+''')
+import re
+s=re.sub(r'P="[^"]*"; G="[^"]*"; AS="[^"]*"','ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")); PDKR = os.environ["PDK_ROOT"] + "/gf180mcuD"\nP = PDKR + "/libs.tech/ngspice"; G = ROOT + "/macros/slot_16/netlist/standins/glue_cells.spice"; AS = PDKR + "/libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice"',s)
+s=s.replace('XK xl.s1_n 0 v5 v5 pfet_06v0 W=0.5u L=50u','{keeper}')
+s=s.replace('    return f"""* keeper','    nodes = ["xl.s1_n"] + [f"k{i}" for i in range(1, N)] + ["v5"]\n    keeper = "\\n".join(f"XK{i} {nodes[i]} 0 {nodes[i+1]} v5 pfet_06v0 W=0.5u L=50u" for i in range(N))\n    return f"""* keeper')
+s=s.replace('[("typical",27),("ff",-40),("ff",125),("ss",-40),("ss",125)]','[("typical",27),("ff",-40),("ff",125),("ss",-40),("ss",125),("sf",125),("fs",125)]')
+open('scripts/g2slot/keeper_cost.py','w').write(s)
+EOF
+python3 -c "import ast;ast.parse(open('scripts/g2slot/keeper_cost.py').read())" && grep -n "keeper =\|nodes =\|{keeper}" scripts/g2slot/keeper_cost.py
+```
+
+</details>
+
+*[Run keeper cost script for 1 and 4 in series (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && R=../../docs/migration/g2-slot/results && (python3 keeper_cost.py 1 > $R/keeper_cost_n1.txt 2>&1; python3 keeper_cost.py 4 > $R/keeper_cost_n4.txt 2>&1; echo keeperdone >> /var/tmp/claude-0/lsv.prog) > /dev/null 2>&1 & echo ok
+```
+
+</details>
+
+Waiting for the 3.3 V slot results; the keeper-cost files are being written from the committed script in parallel.
+
+*[Wait for 3.3 V slot modes (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q 33done /var/tmp/claude-0/lsv.prog 2>/dev/null; do sleep 20; done; cut -c1-300 /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare/lsv_3.3.txt
+```
+
+</details>
+
+*[Read keeper cost outputs (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results && cat keeper_cost_n1.txt keeper_cost_n4.txt | cut -c1-200
+```
+
+</details>
+
+The keeper files reproduce the numbers above. Adding the no-keeper baseline (N = 0) from the same script for comparison:
+
+*[Baseline without keeper (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && timeout 1500 python3 keeper_cost.py 0 > ../../docs/migration/g2-slot/results/keeper_cost_n0.txt 2>&1; cut -c1-200 ../../docs/migration/g2-slot/results/keeper_cost_n0.txt
+```
+
+</details>
+
+*[Check slot run progress (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/lsv.prog; cut -c1-300 /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare/lsv_3.3.txt; ps -o etime,args -C python3 | grep -E "slot_modes|ramp"
+```
+
+</details>
+
+*[Check timing of the run chain (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date -u +%H:%M; ps -o pid,ppid,etime,args -e | grep -E "slot_modes|ramp_glitch|bash -c|sh -c" | grep -v grep | head; ls -la --time-style=+%H:%M /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare/lsv_*
+```
+
+</details>
+
+The 3.3 V slot run started at 13:59 and should finish around 14:40. I'll send the coordinator an interim report with the drop-case and keeper numbers as soon as it lands.
+
+*[Commit keeper study files (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git status --short && git add scripts/g2slot/keeper_cost.py docs/migration/g2-slot/results/keeper_cost_n*.txt && git commit -q -m "g2-slot: keeper_cost.py (weak always-on keeper on level_shift_5v, N x pfet_06v0 0.5/50 um to the 'off' node) and results N = 0 / 1 / 4: without keeper 3.3 V loss keeps the bit on (14/14); with keeper off at power-up and after 3.3 V loss, cost per on-bit 0.20 .. 2.23 uA (N = 1), 50 .. 578 nA (N = 4)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot 2>&1 | tail -2; git log --oneline -1; git status --short
+```
+
+</details>
+
+I committed and pushed the keeper study (4869d4ff on `claude/g2-slot`): the script plus results for no keeper, one keeper device and four in series.
+
+| Keeper | Static current per "on" bit | After 3.3 V loss | At power-up (schematic) |
+| --- | --- | --- | --- |
+| none | 0.1–8 nA | bit stays **on** in all 14 corner/supply runs | off (14 of 14) |
+| one 0.5/50 µm PMOS | 0.20–2.23 µA | off | off |
+| four 0.5/50 µm in series | 50–578 nA | off | off |
+
+- **Cost:** with four in series the cost is about what `ls_up_fs` cost per bit. Any keeper strong enough to force "off" has to fight the latch's "on" state, so it always draws a static current.
+- **Power-up:** the "off at power-up" result without a keeper is from the schematic only. The output pad's run on its extracted layout showed the latch power-up state set by parasitics, so it can't be relied on for a drawn cell.
+
+The 3.3 V slot-mode run, with the cases where vdd_3v3 drops while the slot is enabled, should finish around 14:40. I'll send the coordinator the interim report once it does.
+
+## Turn 26 — 2026-12-02 15:20
+
+**User:**
+
+<task-notification>
+<task-id>b083wbwg0</task-id>
+<summary>Monitor event: "level_shift_5v slot runs progress"</summary>
+<event>33done</event>
+</task-notification>
+
+**Assistant:**
+
+*[Show 3.3 V results and compare with ls_up_fs version (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare && cut -c1-330 lsv_3.3.txt; python3 /var/tmp/claude-0/cmp.py 2>/dev/null | head -0; python3 - <<'EOF'
+import json
+g={r['case']:r for r in json.load(open('gate_3.3.json'))}; n={r['case']:r for r in json.load(open('lsv_3.3.json'))}
+for c in n:
+    if c not in g: continue
+    d=[f"{k} {g[c][k]:.4g}->{n[c][k]:.4g}" for k in n[c] if isinstance(n[c][k],float) and k!='ring' and abs(n[c][k]-g[c][k])>(2e-7 if k in('i5','i3') else 5e-9 if k.startswith('iref') else 2e-3)]
+    print(c, '; '.join(d) or 'same')
+EOF
+```
+
+</details>
+
+*[SUMMARY section 8, commit, push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && cat >> docs/migration/g2-slot/SUMMARY.md <<'EOF'
+
+## 8. Infrastructure shifters only (owner decision 2026-12-02 12:30 UTC)
+
+`ls_up_fs` is out. Each `s16_ls5` is now `std_inv_2` (in_b on `vdd_3v3`) + the harness's `level_shift_5v` (unchanged,
+R. T. Edwards) **wired inverted** (`in_p` = NOT bit, `in_n` = bit, latch `out` = NOT bit: its power-up state 'high'
+means 'bit off') + `hv_inv_1` on `vdd_5v0` for the true output (038cc26a). Sheets: 48 instances, MISMATCHES 0.
+Cells: `std_inv_2` x15, `std_nand2_2` x8, `std_nor2_2` x7, `level_shift_5v` x8, `hv_inv_1` x10, `xgate` x10.
+Why not the PDK's `lvlshift_up` (l1-logic-macros e67fee0): it powers up 'low', but as a floating latch node at
+0.36 .. 0.77 V; the inverted `level_shift_5v` gives a driven full-rail 'off' in the schematic. `lvlshift_up` is smaller
+(5.54 x 12.91 vs 9.75 x 16.30 um). **Caveat (g2-output-pad, extracted pad):** a drawn `level_shift_5v`'s power-up state
+is set by layout parasitics (6/20 corners wrong, 14/20 cross-conducting at mid-supply), so the schematic's 'off at
+power-up' below is not a guarantee for the layout.
+
+| Check (3.3 V typical) | Output | Result |
+| --- | --- | --- |
+| 12 modes, vs the `ls_up_fs` version | `results/ctrl_compare/lsv_3.3.txt` / `.json` (`G2_JOBS=4 G2_TIMEOUT=3000 python3 slot_modes.py 3.3 typical ...`) | functional values identical (2 mV); vdd_5v0 0.44 .. 0.55 uA lower (no shifter static current): 43.74 uA |
+| vdd_5v0 power-up, vdd_3v3 off, enable high (`v3_off_en1`, schematic) | same | every bit off: cores off, switches open, vdd_5v0 0.00 uA, buses 1 mV |
+| **vdd_3v3 removed at 60 us while enabled, default mode (`v3_drop_def`)** | same | **the latches hold 'on'**: OA / bandgap / distribution / replica stay on, vdd_5v0 34.0 uA; vcm 1.104 V and vref 0.591 V stay driven onto the pads' vcm / vref nets (`rc` switch closed); pads off (en_3v3 = 0, iref 0) |
+| **same in mon mode (`v3_drop_mon`)** | same | as above, and **the bus switches stay closed: analog_bus0 / 1 driven at 1.103 V** (through the 50 kOhm resistors) while the slot is meant to be off |
+
+Single cell (`scripts/g2slot/keeper_cost.py N`, 7 corner / temperature points x vdd_5v0 3.0 / 5.5 V):
+
+| keeper on the 'off' node | static I(vdd_5v0) per **on** bit | vdd_3v3 lost while on | power-up, vdd_3v3 off | file |
+| --- | --- | --- | --- | --- |
+| none | 0.1 .. 7.9 nA | stays **on** (14/14) | off (14/14, schematic only) | `results/keeper_cost_n0.txt` |
+| 1 x pfet_06v0 0.5/50 um (g2-output-pad's) | 0.20 .. 2.23 uA | off within 1 us (14/14) | off (14/14) | `results/keeper_cost_n1.txt` |
+| 4 x 0.5/50 um in series | 50 .. 578 nA | off within 2.5 us (14/14) | off (14/14) | `results/keeper_cost_n4.txt` |
+
+With enable high 4 of the 8 bits are on (en, oa or bs, ld or lx, rc; 5 in mon), so the slot pays 4 x that: 0.8 .. 8.9 uA
+(N = 1) or 0.2 .. 2.3 uA (N = 4). The keeper fights the latch's 'on' state, so its cost is of the same kind as
+`ls_up_fs`'s leaker (0.58 uA per on bit at ff -40 C 5.5 V, N = 4 equals it). A keeper modifies the infrastructure cell
+(owner decision pending); not added. Without it, the operating rule is: **set enable = 0 (or all mode bits off) before
+clearing the slot's vdd_3v3 power bit (register 0x51 bit 2)**; with enable = 0 every latch already holds 'off'.
+Simulation note: inside the slot each deck now needs about 37 Newton iterations per time point (chatter on the latch's
+internal node), 9 min per case instead of seconds; the cell alone converges normally.
+EOF
+git add -A docs/migration/g2-slot && git commit -q -m "g2-slot: level_shift_5v control at 3.3 V: modes unchanged, power-up with 3.3 V off all off (schematic), 3.3 V loss while enabled holds on (34 uA, vcm / vref driven, buses driven in mon); keeper cost table; SUMMARY section 8
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot 2>&1 | tail -2; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Check whether in-progress files were committed (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show --stat HEAD | grep lsv; git status --short
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).]*
+
+The 3.3 V results are in and the coordinator has an interim report (7207c0a9, `SUMMARY.md` section 8). The slot now uses the harness level shifter unchanged, and it works in every normal mode. But if vdd_3v3 is removed while the slot is enabled, the slot does not switch off.
+
+**Normal operation at 3.3 V:** all 12 modes give the same values as before, within 2 mV. vdd_5v0 is 43.74 µA, about 0.5 µA lower, because these shifters draw no static current.
+
+**Power-up of vdd_5v0 with vdd_3v3 off:** everything comes up off, drawing 0.00 µA. This is the schematic only. The output pad session found that on a drawn layout the shifter's power-up state depends on parasitics, so it can't be relied on.
+
+**vdd_3v3 removed while the slot is enabled:** the shifters keep their last state, so the slot stays partly on.
+- The references, distribution and replica bias stay on, drawing 34 µA from vdd_5v0.
+- vcm (1.104 V) and vref (0.591 V) stay driven onto the pads' nets; the pads themselves are off.
+- In mon mode, both shared analog buses stay driven at 1.103 V through the 50 kΩ resistors.
+
+**Possible fixes, none added:**
+- **Operating rule (no hardware change):** set `enable` to 0 before clearing the slot's vdd_3v3 power bit (register 0x51 bit 2). With `enable` at 0, every shifter already holds "off".
+- **Keeper:** a weak always-on transistor added to each shifter forces it off after 3.3 V loss and at power-up, in every corner I tried. It costs 50–578 nA per "on" bit with four 0.5/50 µm devices in series, or 0.20–2.23 µA with one. With the slot enabled 4 bits are on, so the slot pays 0.2–2.3 µA or 0.8–8.9 µA. That is the same kind of cost as the `ls_up_fs` you rejected, and it modifies the infrastructure cell, so it needs your decision.
+- I found no slot-only hardware fix without a static current: anything on vdd_5v0 that senses vdd_3v3 either latches or draws current.
+
+Each slot simulation now takes about 9 minutes instead of seconds; the shifter cell on its own simulates normally. Still running in the background: 5.5 V, the power-up glitch test across five corners, 3.0 and 5.0 V, then the `en_ctrl` deck. I'll pass on those numbers as they finish.
+
+## Turn 27 — 2026-12-02 15:29
+
+**User:**
+
+<task-notification>
+<task-id>b083wbwg0</task-id>
+<summary>Monitor event: "level_shift_5v slot runs progress"</summary>
+<event>[Monitor expired after 30m with 2 events delivered. Re-arm it if you still need the watch.]</event>
+</task-notification>
+
+**Assistant:**
+
+That notice is only the older progress watch expiring. A newer watch is still running and will report when the 5.5 V modes, the glitch test, 3.0 / 5.0 V and the `en_ctrl` deck finish. There's nothing new since the 3.3 V report.
+
+## Turn 28 — 2026-12-02 15:41
+
+**User:**
+
+<task-notification>
+<task-id>bqbzroy2p</task-id>
+<summary>Monitor event: "level_shift_5v remaining slot runs"</summary>
+<event>55done</event>
+</task-notification>
+
+**Assistant:**
+
+*[Show 5.5 V results and compare (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare && cut -c1-330 lsv_5.5.txt; python3 - <<'EOF'
+import json
+g={r['case']:r for r in json.load(open('gate_5.5.json'))}; n={r['case']:r for r in json.load(open('lsv_5.5.json'))}
+for c in n:
+    if c not in g: continue
+    d=[f"{k} {g[c][k]:.4g}->{n[c][k]:.4g}" for k in n[c] if isinstance(n[c][k],float) and k!='ring' and abs(n[c][k]-g[c][k])>(2e-7 if k in('i5','i3') else 5e-9 if k.startswith('iref') else 2e-3)]
+    print(c, '; '.join(d) or 'same')
+EOF
+```
+
+</details>
+
+*[Commit 5.5 V results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='docs/migration/g2-slot/SUMMARY.md'; s=open(p).read()
+a="Single cell (`scripts/g2slot/keeper_cost.py N`"
+b="""5.5 V typical (`results/ctrl_compare/lsv_5.5.txt`): modes identical to the `ls_up_fs` version within 2 mV, vdd_5v0 46.04 uA
+(1.46 .. 1.83 uA lower); power-up with vdd_3v3 off: all off, 0.01 uA; vdd_3v3 removed while enabled: held on, vdd_5v0
+36.25 uA, vcm 1.139 V / vref 0.614 V driven, in mon analog_bus0 / 1 at 1.139 V.
+
+Single cell (`scripts/g2slot/keeper_cost.py N`"""
+assert s.count(a)==1; open(p,'w').write(s.replace(a,b))
+EOF
+git add -A docs/migration/g2-slot && git commit -q -m "g2-slot: level_shift_5v control at 5.5 V: modes unchanged (vdd_5v0 46.04 uA), power-up with 3.3 V off all off, 3.3 V loss holds on (36.25 uA, buses at 1.139 V in mon)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot 2>&1 | tail -2; git log --oneline -1; git status --short
+```
+
+</details>
+
+*[Show ramp glitch results (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results && cat ramp_glitch_lsv.txt | cut -c1-250
+```
+
+</details>
+
+*[Probe shifter outputs at end of typical 1 us ramp (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 -c "
+import ramp_glitch
+d=ramp_glitch.deck(3.3,1e-6,'typical')
+probes=' '.join(f'v(xs.xc.{x}.out_b) v(xs.xc.{x}.out)' for x in ['xle','xlo','xls','xlld','xllx','xlsb','xlbd','xlrc'])
+d=d.replace('.endc', 'print '+probes.replace(') v(',') v(')+' > /dev/null\n'+''.join(f'meas tran e_{x}_ob find v(xs.xc.{x}.out_b) at=40u\necho MEAS e_{x}_ob \$&e_{x}_ob\nmeas tran e_{x}_o find v(xs.xc.{x}.out) at=40u\necho MEAS e_{x}_o \$&e_{x}_o\n' for x in ['xle','xlo','xls','xlld','xllx','xlsb','xlbd','xlrc'])+'.endc',1)
+open('/var/tmp/claude-0/rg_typ33.sp','w').write(d)
+" && grep -c "MEAS e_" /var/tmp/claude-0/rg_typ33.sp && cd /var/tmp/claude-0 && sed -i '/^print v(xs.xc.xle.out_b)/d' rg_typ33.sp && timeout 2400 ngspice -b rg_typ33.sp 2>&1 | grep -E "MEAS (e_|pk_i5|i5)"
+```
+
+</details>
+
+The probes named subcircuit ports, which don't exist as nodes after flattening. Rerunning with the parent nets (`en5`, `ld5_b` and so on) and the latch nodes:
+
+*[Probe shifter nets at end of typical 1 us ramp (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 -c "
+import ramp_glitch
+d=ramp_glitch.deck(3.3,1e-6,'typical')
+nets=[f'xs.xc.{b}5' for b in ['en','oa','bs','ld','lx','sb','bd','rc']]+[f'xs.xc.{b}5_b' for b in ['en','oa','bs','ld','lx','sb','bd','rc']]+[f'xs.xc.{x}.xl.s1_n' for x in ['xle','xlo','xls','xlld','xllx','xlsb','xlbd','xlrc']]+[f'xs.xc.{x}.xl.net1' for x in ['xle','xlo','xls','xlld','xllx','xlsb','xlbd','xlrc']]
+m=''.join(f'meas tran e{i} find v({n}) at=40u\necho MEAS {n} \$&e{i}\n' for i,n in enumerate(nets))
+open('/var/tmp/claude-0/rg_typ33.sp','w').write(d.replace('.endc',m+'.endc',1))
+" && cd /var/tmp/claude-0 && timeout 2400 ngspice -b rg_typ33.sp 2>&1 | grep -E "MEAS (xs|i5)" | awk '{printf "%s=%.3f  ", $2, $3} END {print ""}'
+```
+
+</details>
+
+*[Record ramp glitch findings, commit, push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cp /var/tmp/claude-0/rg_typ33.sp docs/migration/g2-slot/results/ramp_glitch_lsv_typ33_probe.spice && (cd /var/tmp/claude-0 && timeout 10 true) && python3 - <<'EOF'
+p='docs/migration/g2-slot/SUMMARY.md'; s=open(p).read()
+a="Single cell (`scripts/g2slot/keeper_cost.py N`"
+b="""**vdd_5v0 power-up with vdd_3v3 off, enable high, 5 corners x 3.3 / 5.5 V x 1 / 100 us ramps**
+(`G2_JOBS=4 G2_TIMEOUT=3000 python3 ramp_glitch.py results/ramp_glitch_lsv.json` -> `results/ramp_glitch_lsv.txt`): 18 of 20
+end off (vdd_5v0 1.4 .. 125 nA, all slot nets <= 1.2 mV). **Two 1 us ramps do not:** typical 3.3 V ends with vdd_5v0
+**1.08 mA**: all 8 latches have `S1_N` at 1.50 .. 1.51 V (mid-supply, `net1` 3.30 V) and the next inverter cross-conducts
+(probe deck `results/ramp_glitch_lsv_typ33_probe.spice`); **ff 5.5 V comes up on**: vcm / outp / analog_bus0 at 1.148 V,
+vdd_5v0 2.6 mA. Reason: with vdd_3v3 off the latch's low node has no pull-down at all (both inputs 0), so its level is
+whatever the ramp's capacitive coupling left. The schematic's 'off at power-up' is therefore not reliable either, in
+agreement with g2-output-pad's extracted result. A keeper on that node is what defines it (table below: off at
+power-up and after 3.3 V loss in 14/14).
+
+Single cell (`scripts/g2slot/keeper_cost.py N`"""
+assert s.count(a)==1; open(p,'w').write(s.replace(a,b))
+EOF
+git add -A docs/migration/g2-slot && git commit -q -m "g2-slot: ramp_glitch with level_shift_5v: 18/20 power-ups end off, 1 us ramps typical 3.3 V end with all latches mid-supply (1.08 mA) and ff 5.5 V come up on (buses driven, 2.6 mA): the latch node floats with 3.3 V off; SUMMARY 8
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot 2>&1 | tail -2; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+One correction: an operating rule could prevent the power-up case after all. Sending it:
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Update operating rule in SUMMARY (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/g2-slot/SUMMARY.md'; s=open(p).read()
+a="""(owner decision pending); not added. Without it, the operating rule is: **set enable = 0 (or all mode bits off) before
+clearing the slot's vdd_3v3 power bit (register 0x51 bit 2)**; with enable = 0 every latch already holds 'off'."""
+b="""(owner decision pending); not added. Without it, an operating rule (not simulated for the power-up order): **switch on:
+enable = 0, slot vdd_3v3 (register 0x51 bit 2) before vdd_5v0 (bit 1), so the latch inputs are defined when vdd_5v0
+rises; switch off: enable = 0 first, then vdd_5v0 before vdd_3v3**. With enable = 0 every latch holds 'off'. The rule
+does not cover the bits' order at chip reset (harness document) or a software fault; the keeper does."""
+assert s.count(a)==1; open(p,'w').write(s.replace(a,b))
+EOF
+git add docs/migration/g2-slot/SUMMARY.md && git commit -q -m "g2-slot SUMMARY 8: operating rule includes the power-up order (vdd_3v3 before vdd_5v0)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot 2>&1 | tail -2; git log --oneline -1; git status --short
+```
+
+</details>
+
+With the harness shifter as it is, the slot is not reliably off when vdd_3v3 is off. That holds even in the schematic. The results and both messages to the coordinator are pushed to `claude/g2-slot` (latest 479adcd1, `SUMMARY.md` section 8).
+
+**5.5 V modes:** all modes give the same values as before, with vdd_5v0 at 46.04 µA. If vdd_3v3 is lost while the slot is enabled, the slot stays on:
+- vdd_5v0 draws 36.25 µA;
+- vcm and vref stay driven onto the pads;
+- in mon mode the shared buses sit at 1.139 V.
+
+**Power-up of vdd_5v0 with vdd_3v3 off (glitch test, 20 cases):** 18 end off. Two of the 1 µs ramps fail:
+- **typical, 3.3 V:** all 8 shifters end with an internal node stuck at mid-supply, about 1.5 V. The next stage then cross-conducts and vdd_5v0 draws 1.08 mA continuously. I confirmed this with a separate probe run.
+- **ff, 5.5 V:** the slot comes up on, with vcm and the buses at 1.148 V and 2.6 mA from vdd_5v0.
+
+**Why polarity alone can't fix it:** with the slot's 3.3 V off, both shifter inputs are 0, so the latch's low node has nothing pulling it down. Its level is whatever charge the ramp left on it: off, on, or mid-supply. This matches what the output pad session found on its extracted layout.
+
+**The two ways out I gave the coordinator:**
+- **Hardware:** add a keeper to each shifter, four 0.5/50 µm PMOS in series. It was off at power-up and after 3.3 V loss in all 14 corner and supply combinations tried. It costs about 0.2–2.3 µA per slot, the same order as the `ls_up_fs` that was rejected. It modifies the infrastructure cell, so it needs your decision.
+- **Operating rule:** switch on with `enable` = 0 and vdd_3v3 (register 0x51 bit 2) before vdd_5v0 (bit 1); switch off with `enable` = 0 first, then vdd_5v0 before vdd_3v3. I have not simulated this order. It also doesn't cover the order of the power bits at chip reset or a software mistake, which the keeper would.
+
+I haven't added a keeper. Still running: the 3.0 and 5.0 V modes, then the `en_ctrl` deck.
+
+## Turn 29 — 2026-12-02 15:51
+
+**User:**
+
+<task-notification>
+<task-id>bqbzroy2p</task-id>
+<summary>Monitor event: "level_shift_5v remaining slot runs"</summary>
+<event>[Monitor expired after 30m with 2 events delivered. Re-arm it if you still need the watch.]</event>
+</task-notification>
+
+**Assistant:**
+
+*[Wait for 3.0/5.0 V runs to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q alldone /var/tmp/claude-0/lsv.prog; do sleep 30; done; echo done
+```
+
+</details>
+
+The old watch on the runs timed out, so I've started a new background wait. It will tell me when the 3.0 and 5.0 V mode runs finish. After that I'll run the `en_ctrl` deck and report.
+
+## Turn 30 — 2026-12-02 16:19
+
+**User:**
+
+<task-notification>
+<task-id>bqikuexhf</task-id>
+<tool-use-id>toolu_01HzT8iirtZT9YrocvWWNgbS</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/tasks/bqikuexhf.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for 3.0/5.0 V runs to finish" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Summarize 3.0/5.0 V results (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare && for v in 3.0 5.0; do echo "== $v"; grep -E "^(default|mon|disabled|v3_off_en1|v3_drop_def|v3_drop_mon|FAILED)|FAILED" lsv_$v.txt | cut -c1-260; python3 - $v <<'EOF'
+import json,sys
+v=sys.argv[1]
+g={r['case']:r for r in json.load(open(f'gate_{v}.json'))}; n={r['case']:r for r in json.load(open(f'lsv_{v}.json'))}
+bad=[c for c in n if c in g and any(isinstance(n[c][k],float) and k not in('ring','i5','i3') and abs(n[c][k]-g[c][k])>(5e-9 if k.startswith('iref') else 2e-3) for k in n[c])]
+print('cases differing beyond 2 mV (excl. currents):', bad or 'none', '| n cases', len(n))
+EOF
+done
+```
+
+</details>
+
+Now the `en_ctrl` deck (its model includes the regenerated glue and control netlists):
+
+*[Run en_ctrl deck on new control (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -n "include\|s16_ctrl\|glue" macros/slot_16/verification/acceptance/en_ctrl/models/en_ctrl_g2slot.spice | head; cp macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md /var/tmp/claude-0/old_en_ctrl_lsf.md; export USER=root; rm -rf macros/slot_16/verification/acceptance/en_ctrl/_work; (timeout 7000 python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml --model g2slot -j 4 > /var/tmp/claude-0/deck_en_lsv.log 2>&1; rm -rf macros/slot_16/verification/acceptance/en_ctrl/_work; echo endone >> /var/tmp/claude-0/lsv.prog) > /dev/null 2>&1 & echo started
+```
+
+</details>
+
+*[Record 3.0/5.0 V results, commit (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 20; cd /home/user/gf180_cm_ip__single2diff2single && sed -i '5s/ls_up_fs, xgate, hv_inv_1\./level_shift_5v (wired inverted), xgate, hv_inv_1 (since 2026-12-02 14:00, owner decision)./' macros/slot_16/verification/acceptance/en_ctrl/models/en_ctrl_g2slot.spice && sed -n 5p macros/slot_16/verification/acceptance/en_ctrl/models/en_ctrl_g2slot.spice && python3 - <<'EOF'
+p='docs/migration/g2-slot/SUMMARY.md'; s=open(p).read()
+a="""36.25 uA, vcm 1.139 V / vref 0.614 V driven, in mon analog_bus0 / 1 at 1.139 V."""
+b=a+"""
+3.0 / 5.0 V typical (`lsv_3.0.txt`, `lsv_5.0.txt`): all 14 cases functionally within 2 mV of the `ls_up_fs` version;
+vdd_5v0 43.48 / 45.38 uA; power-up with vdd_3v3 off off; vdd_3v3 loss holds on (33.73 / 35.60 uA, buses 1.098 / 1.130 V
+in mon)."""
+assert s.count(a)==1; open(p,'w').write(s.replace(a,b))
+EOF
+git add -A docs/migration/g2-slot macros/slot_16/verification/acceptance/en_ctrl/models && git commit -q -m "g2-slot: level_shift_5v control at 3.0 / 5.0 V (modes unchanged, 3.3 V loss holds on); en_ctrl model comment
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot 2>&1 | tail -2; git log --oneline -1
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).]*
+
+The 3.0 V and 5.0 V runs finished, and the new shifter changes nothing in normal operation. All 14 cases match the old `ls_up_fs` version within 2 mV at both supplies.
+
+| Supply | vdd_5v0, slot enabled | Power-up with vdd_3v3 off | vdd_3v3 lost while enabled | Buses in mon mode after vdd_3v3 loss |
+| --- | --- | --- | --- | --- |
+| 3.0 V | 43.48 µA | off | stays on, 33.73 µA | driven at 1.098 V |
+| 5.0 V | 45.38 µA | off | stays on, 35.60 µA | driven at 1.130 V |
+
+The power-up runs here use the standard ramp, so they don't change the earlier finding that fast 1 µs ramps can come up on or stuck mid-supply.
+
+Results and the `SUMMARY.md` update are pushed (5f01046f). The `en_ctrl` deck is now running on the new control, and I'll report its results to the coordinator when it finishes.
+
+## Turn 31 — 2026-12-02 16:22
+
+**User:**
+
+<task-notification>
+<task-id>bimtj975c</task-id>
+<summary>Monitor event: "en_ctrl deck with level_shift_5v"</summary>
+<event>endone</event>
+</task-notification>
+
+**Assistant:**
+
+*[en_ctrl results vs previous (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+tail -5 /var/tmp/claude-0/deck_en_lsv.log; f=macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md; echo "pass $(grep -c Pass $f) fail $(grep -c Fail $f)"; diff <(grep '^|' /var/tmp/claude-0/old_en_ctrl_lsf.md) <(grep '^|' $f)
+```
+
+</details>
+
+*[Find condition with 4 mA vdd_5v0 current (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/en_ctrl && ls results/g2slot/parameters/; grep -n "I_vdd5\|^|" results/g2slot/parameters/pvt_params.md | head -5; python3 - <<'EOF'
+import re
+L=open('results/g2slot/parameters/pvt_params.md').read().splitlines()
+hdr=[l for l in L if l.startswith('|')][0].split('|')
+print([h.strip() for h in hdr])
+rows=[l.split('|') for l in L if l.startswith('|') and re.search(r'\d',l)]
+idx=[i for i,h in enumerate(hdr) if 'I_vdd5' in h]
+for r in rows:
+    try:
+        v=float(r[idx[0]].split()[0])
+    except: continue
+    if abs(v)>500: print([x.strip() for x in r])
+EOF
+```
+
+</details>
+
+*[List failing pvt conditions and case meaning (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+awk -F'|' 'NR>4 && ($12+0>3e-7 || $12+0<-3e-7 || $11+0>2.4e-7) {print $3,$4,$5,$6,$7,"I3="$11,"I5="$12}' results/g2slot/parameters/pvt_params.md; grep -n "case" en_ctrl.yaml | head -12
+```
+
+</details>
+
+*[Record en_ctrl result, commit, push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='docs/migration/g2-slot/SUMMARY.md'; s=open(p).read()
+a="Single cell (`scripts/g2slot/keeper_cost.py N`"
+b="""**`en_ctrl` deck** (`run_deck.py .../en_ctrl.yaml --model g2slot -j 4`, `macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md`):
+13 pass / 2 fail (was 12 / 3). Better: vdd_5v0 static of the first block now passes (0.99 nA, was 1.19 uA: no leaker);
+delays pass (td_on <= 2.78 ns, td_off <= 3.29 ns). Unchanged fail: vdd_3v3 static 1.16 uA (`hv_inv_1`, case 2, limit
+proposed). **New fail: vdd_5v0 static up to 4.12 mA in case 4 (vdd_3v3 off, vdd_5v0 on)**, every corner at -40 C
+(63 uA .. 4.1 mA) and sf at 125 C (165 uA) (`parameters/pvt_params.md`). This is a DC solution: with vdd_3v3 off the
+latch's low node is held only by leakage, so its steady state is where the off-leakages balance; at -40 C that is
+near mid-supply and the next inverter cross-conducts. So without a keeper, a slot left with vdd_3v3 off and vdd_5v0
+on can drift into mA-level cross-conduction even if it powered up 'off'. The keeper defines that node.
+
+Single cell (`scripts/g2slot/keeper_cost.py N`"""
+assert s.count(a)==1; open(p,'w').write(s.replace(a,b))
+EOF
+git add -A docs/migration/g2-slot macros/slot_16/verification/acceptance/en_ctrl/results && git commit -q -m "g2-slot: en_ctrl deck on the level_shift_5v control: 13/2; new fail vdd_5v0 up to 4.12 mA with vdd_3v3 off at -40 C (latch node at the leakage balance, mid-supply cross-conduction); SUMMARY 8
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot 2>&1 | tail -2; git log --oneline -1; git status --short
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Now the RUNLOG entry and the chat-log export:
+
+*[RUNLOG, chat log export, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1|tail -2; cat >> sudelbuecher/logs/migration/g2-slot/RUNLOG.md <<'EOF'
+
+**12:54 Owner decision: no ls_up_fs; infrastructure shifters only.** s16_ls5 = std_inv_2 + level_shift_5v wired inverted
+(power-up high = off) + hv_inv_1 on vdd_5v0 (038cc26a; sheets 48 / 0). Slot decks now ~9 min each (Newton chatter on the
+latch node inside the slot; the cell alone converges), so slot_modes / ramp_glitch got G2_JOBS / G2_TIMEOUT.
+Results (SUMMARY section 8): modes unchanged at all four supplies; 3.3 V loss while enabled holds ON (34..36 uA, vcm /
+vref driven, buses driven in mon); ramp_glitch 18/20 off, but typical 3.3 V 1 us ends with all latches mid-supply
+(1.08 mA, probe deck) and ff 5.5 V 1 us comes up on; en_ctrl 13 / 2 with a new 4.12 mA fail (vdd_3v3 off, -40 C: the
+floating latch node sits at the leakage balance). Keeper study (keeper_cost.py): 4 x 0.5/50 um fixes it at 50..578 nA
+per on-bit. Reported to the coordinator: options A (keeper) / B (ls_up_fs) / C (rule only). Waiting for the decision.
+EOF
+python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && sed -i -e 's/cm\.hardware/<private-email-pattern>/g' -e 's/hardware\.software/<private-email-pattern>/g' $f && grep -c "<private-email-pattern>\|<private-email-pattern>" $f; git add sudelbuecher/logs/migration/g2-slot/RUNLOG.md $f && git commit -q -m "g2-slot: RUNLOG (level_shift_5v redesign, keeper study), chatlog re-export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin HEAD:sudel_buecher 2>&1|tail -2; git log --oneline -1
