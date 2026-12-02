@@ -112,3 +112,17 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
 - Mismatch MC (`tb_mc.py`, 200 seeds per mode, typical, 27 C, 3.3 V; 400 runs in seconds): extracted = reference within
   the statistics (OA iout1 sigma 9.48 / 9.51 %, bandgap 1.77 / 1.82 %, legs 0.64..0.70 %, vcm_rb 19.4 / 20.1 mV),
   and g2-slot's schematic numbers. Pushed `0ada24c`.
+
+## 2026-12-02 05:00 to 05:12 control row, west part; supply over corners
+
+- Builder (`s16_core.py`) got a glue mode for the control blocks: orientation, bounding-box outlines, top-level pins
+  only, pins on Metal1 / Metal2 / Metal3 with exact checks against the cells' metal and vias, ports on any edge, nets
+  `_*` skipped. Off for s16_core / s16_bg: both rebuild XOR 0. First s16_bg rebuild differed (XOR 110): the port
+  centroid for a top-edge port had always used y = 0; kept that for the old blocks.
+- Glue cells pinned in `prims.py` (l1-logic-macros f0f2940; to be re-pinned to the migration merge).
+- `s16_sw` (T1..T10 analog_switch_small, H1 / H2 hv_inv_1), 290 x 56 um: routed first attempt (22 s). DRC: V2.1 / V2.2a
+  where a router via sat 0.14 um from an off-grid access via of the same net -> keep the access via; LVS first "don't
+  match": `flatten()` took a diode card's model name for a net (Avalon diode_2) -> fixed. Then DRC 743 rules 0, LVS
+  match. Pushed `2704d4f`.
+- Coordinator's request: `idd_split.py corners` (120 joint corners, 7.5 s): replica function 24.1..45.7 uA, above 35 uA
+  at ff and hot corners; split deck's I(vdd) = extracted runs within 0.145 uA. Sent; pushed `f01c531`.

@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 05:57; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 06:09; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -4329,7 +4329,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 
 </details>
 
-*[Append RUNLOG, export chat log, push notes (in the cloud container).]*
+*[Append RUNLOG, export chat log, push notes (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -4354,6 +4354,817 @@ cd /home/user/sudel && cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'E
   and g2-slot's schematic numbers. Pushed `0ada24c`.
 EOF
 J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-slot sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: RUNLOG (ring tie, fetch fix, mismatch), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break || (sleep $((2**i)); git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD); done; git log --oneline -1
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).]*
+
+Notes are pushed (`595f316`). Next I'm preparing the control row with the real glue cells: pinning them and checking their pin shapes for routing access.
+
+*[Created task "Prepare control row with real glue cells".  
+Created task "Draw and verify control row once g2-slot decoder arrives".  
+Set task 5 to in_progress.]*
+
+*[Locate glue cell files and inspect pin shapes (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+B=origin/claude/l1-logic-macros; for c in std_inv_2 std_nand2_2 std_nor2_2 ls_up_fs hv_inv_1 analog_switch_small; do echo "$c: $(git ls-tree -r --name-only $B macros/glue/$c | grep -E "layout/(gds/)?$c\.gds$|netlist/schematic/${c}_klayout.cdl$" | tr '\n' ' ')"; done; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 - $SP/glue <<'EOF'
+import sys, klayout.db as db
+LAB={(34,10):(34,0),(36,10):(36,0),(42,10):(42,0)}
+for c in ("std_inv_2","std_nand2_2","std_nor2_2","hv_inv_1","ls_up_fs","analog_switch_small"):
+    ly=db.Layout(); ly.read(f"{sys.argv[1]}/{c}.gds"); t=ly.top_cell()
+    pr=db.Region(t.begin_shapes_rec(ly.layer(0,0))).bbox()
+    print(f"## {c} bbox {t.dbbox()} PR {pr.to_dtype(0.001) if not pr.empty() else None}")
+    for (ll,ld),(dl,dd) in LAB.items():
+        li=ly.find_layer(ll,ld)
+        if li is None: continue
+        draw=db.Region(t.begin_shapes_rec(ly.layer(dl,dd))).merged()
+        for sh in t.shapes(li).each():   # top-level labels only
+            if not sh.is_text(): continue
+            p=db.Point(sh.text.x,sh.text.y)
+            hit=[q for q in draw.each() if q.inside(p)]
+            bb=hit[0].bbox().to_dtype(0.001) if hit else None
+            print(f"   {sh.text_string:8s} {dl} at ({p.x/1000:.3f},{p.y/1000:.3f}) shape {bb}")
+EOF
+```
+
+</details>
+
+*[Read pad pin definitions in slot top script (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "PAD_PINS\|PIN_W\|def repin" -A3 scripts/l2_slot/slot16_top.py | head -50
+```
+
+</details>
+
+*[Read glue cell CDL netlists (in the cloud container; 50 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+B=origin/claude/l1-logic-macros; for c in std_inv_2 ls_up_fs analog_switch_small hv_inv_1; do echo "== $c"; git show $B:macros/glue/$c/netlist/schematic/${c}_klayout.cdl | grep -v "^\*" | head -14; done
+```
+
+</details>
+
+*[Read how builder collects primitive pins (in the cloud container; 75 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "prims\.\|pins(" scripts/l2_slot/s16_core.py | head; sed -n 100,170p scripts/l2_slot/s16_core.py
+```
+
+</details>
+
+*[Read grid router implementation (in the cloud container; 120 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,120p scripts/l2_slot/router.py
+```
+
+</details>
+
+Reading the rest of the block builder so I can extend it (orientation, Metal3 pins, top-level labels) for the glue cells without changing the existing blocks.
+
+*[Read builder helper section (in the cloud container; 71 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 170,240p scripts/l2_slot/s16_core.py
+```
+
+</details>
+
+*[Read builder routing and output section (in the cloud container; 109 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 330,438p scripts/l2_slot/s16_core.py
+```
+
+</details>
+
+*[Read router commit, clash, route functions (in the cloud container; 106 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 120,225p scripts/l2_slot/router.py
+```
+
+</details>
+
+*[Read builder header and s16_bg configuration (in the cloud container; 76 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,36p scripts/l2_slot/s16_core.py && sed -n 1,40p scripts/l2_slot/s16_bg.py
+```
+
+</details>
+
+*[Patch builder with glue-cell mode (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/s16_core.py'
+s=open(p).read()
+def rep(a,b,cnt=1):
+    global s
+    assert s.count(a)==cnt, (s.count(a), a[:70])
+    s=s.replace(a,b)
+
+rep('''def place(name, cell, x, y, nets=None):
+    I[name] = dict(cell=cell, x=x, y=y, nets=nets or {})''','''def place(name, cell, x, y, nets=None, orient=None):
+    I[name] = dict(cell=cell, x=x, y=y, nets=nets or {}, orient=orient)''')
+
+rep('''SHIELD = ((0.0, 18.375), (18.975, BOX_H))      # Metal4 shield strips (y), gap 0.6 um at the centre line
+''','''SHIELD = ((0.0, 18.375), (18.975, BOX_H))      # Metal4 shield strips (y), gap 0.6 um at the centre line
+# glue-cell mode (the control blocks; off for s16_core / s16_bg, whose results it does not change): a placement's
+# (x, y) is the lower left corner of the cell's bounding box after `orient` (R0, MX, MY, R180); outlines are bounding
+# boxes; pins are the top cell's labels only; the cells' Metal2 / Metal3 / vias are obstacles checked exactly at every
+# pin access; pins on Metal1, Metal2 and Metal3; PORTS values may be (edge, lo, hi) with edge bottom / top / left /
+# right. Nets whose name starts with "_" are not routed (e.g. supply pins joined by abutted rails).
+GLUE = False
+ORIENT = {"R0": 0, "R180": 2, "MX": 4, "MY": 6}   # KLayout fixpoint codes: M0 = mirror at the x axis, M90 = at y
+''')
+
+rep('''        tr = db.Trans(um(ins["x"]), um(ins["y"]))
+        top.insert(db.CellInstArray(cells[c].cell_index(), tr))''','''        tr = db.Trans(um(ins["x"]), um(ins["y"]))
+        if GLUE:
+            t0 = db.Trans(ORIENT[ins.get("orient") or "R0"], False, 0, 0)
+            bb = cells[c].bbox().transformed(t0)
+            tr = db.Trans(db.Vector(um(ins["x"]) - bb.left, um(ins["y"]) - bb.bottom)) * t0
+        top.insert(db.CellInstArray(cells[c].cell_index(), tr))''')
+
+rep('''        bnd = db.Region(cells[ins["cell"]].begin_shapes_rec(ly.layer(0, 0))).bbox().transformed(ins["trans"])''',
+'''        bnd = db.Region(cells[ins["cell"]].begin_shapes_rec(ly.layer(0, 0))).bbox().transformed(ins["trans"])
+        if GLUE:
+            bnd = cells[ins["cell"]].bbox().transformed(ins["trans"])''')
+
+rep('''                for it in st.begin_shapes_rec(li):
+                    sh = it.shape()
+                    if not sh.is_text():
+                        continue
+                    tx = sh.text.transformed(it.trans())
+                    p = db.Point(tx.x, tx.y)
+                    hit = [q for q in draw.each() if q.inside(p)]
+                    if hit:
+                        res.append((tx.string, (dl, dd), hit[0]))''','''                itr = st.begin_shapes_rec(li)
+                if GLUE:
+                    itr.max_depth = 0
+                for it in itr.each():
+                    sh = it.shape()
+                    if not sh.is_text():
+                        continue
+                    tx = sh.text.transformed(it.trans())
+                    p = db.Point(tx.x, tx.y)
+                    hit = [q for q in draw.each() if q.inside(p)]
+                    if hit:
+                        res.append((tx.string, (dl, dd), hit[0]))''')
+
+rep('''            if bn is None:
+                raise SystemExit(f"{name}/{c}: pin {pn} has no block net")''','''            if bn is None:
+                raise SystemExit(f"{name}/{c}: pin {pn} has no block net")
+            if bn.startswith("_"):
+                continue''')
+
+# glue: Metal3 obstacles and pin ownership, after the net ids
+rep('''    vias = []                 # (kind, x, y)
+    metal = {0: db.Region(), 1: db.Region(), 2: db.Region()}
+    hp = R.PAD / 2
+''','''    vias = []                 # (kind, x, y)
+    metal = {0: db.Region(), 1: db.Region(), 2: db.Region()}
+    hp = R.PAD / 2
+    if GLUE:
+        pin3 = db.Region()
+        for net, d in nets.items():
+            for lst in d.values():
+                for lay, poly in lst:
+                    if lay == (42, 0):
+                        pin3.insert(poly)
+        fixed[2] = db.Region(top.begin_shapes_rec(L["M3"])).merged()
+        fixed_v2 = db.Region(top.begin_shapes_rec(L["V2"]))
+        g.block_region(2, fixed[2] - pin3, -1)
+        for net, d in nets.items():
+            for lst in d.values():
+                for lay, poly in lst:
+                    if lay == (42, 0):
+                        g.commit(2, nid[net], db.Region(poly))
+''')
+
+# glue accesses + use
+rep('''    terms = {}     # net -> list of terminal nodes''','''    def glue_accesses(net, lay, poly):
+        """Pin access in glue mode, any pin layer: Via1 + Metal2 pad + Via2 (Metal1 pin), Via2 (Metal2 pin) or
+        nothing (Metal3 pin), then a Metal3 jog to the nearest grid node; each checked against the cells' metal."""
+        out = []
+        reg = db.Region(poly)
+        k = nid[net]
+
+        def inside(b):
+            return (reg & db.Region(b)).area() == b.area()
+        pts = []
+        for tz in poly.decompose_trapezoids():
+            bb = tz.bbox()
+            l, b, r, t = bb.left * DBU, bb.bottom * DBU, bb.right * DBU, bb.top * DBU
+            w, h = r - l, t - b
+            if min(w, h) < 0.28 - 1e-6:
+                continue
+            if w >= h - 1e-6:
+                pts += [(g.x(i), (b + t) / 2) for i in range(nx) if l + 0.2 <= g.x(i) <= r - 0.2]
+            if h >= w - 1e-6:
+                pts += [((l + r) / 2, g.y(j)) for j in range(ny) if b + 0.2 <= g.y(j) <= t - 0.2]
+            pts.append(((l + r) / 2, (b + t) / 2))
+        other3 = fixed[2] - reg if lay == (42, 0) else fixed[2]
+        other2 = fixed[1] - reg if lay == (36, 0) else fixed[1]
+        for x, y in pts:
+            x, y = round(x / 0.005) * 0.005, round(y / 0.005) * 0.005
+            if lay == (42, 0):
+                if not inside(sq(x, y, 0.14)):
+                    continue
+            elif not (inside(db.Box(um(x - 0.14), um(y - 0.19), um(x + 0.14), um(y + 0.19)))
+                      or inside(db.Box(um(x - 0.19), um(y - 0.14), um(x + 0.19), um(y + 0.14)))):
+                continue
+            i, j = g.ci(x), g.cj(y)
+            if not (0 <= i < nx and 0 <= j < ny) or g.node[2, i, j] not in (0, k):
+                continue
+            gx, gy = g.x(i), g.y(j)
+            m3 = db.Region(db.Box(um(min(x, gx) - hp), um(min(y, gy) - hp), um(max(x, gx) + hp), um(max(y, gy) + hp)))
+            if not (other3.sized(um(0.28)) & m3).is_empty():
+                continue
+            m2, vs = None, []
+            if lay in ((34, 0), (36, 0)):
+                m2 = db.Region(sq(x, y))
+                if not (other2.sized(um(0.28)) & m2).is_empty():
+                    continue
+                if not (fixed_v2.sized(um(0.26)) & db.Region(sq(x, y, 0.13))).is_empty():
+                    continue
+                vs = [("V2", x, y)]
+            if lay == (34, 0):
+                if not (fixed_v1.sized(um(0.26)) & db.Region(sq(x, y, 0.13))).is_empty():
+                    continue
+                vs = [("V1", x, y), ("V2", x, y)]
+            out.append(dict(x=x, y=y, node=(2, i, j), m3=m3, m2=m2, vias=vs))
+        return out
+
+    terms = {}     # net -> list of terminal nodes''')
+
+rep('''            for lay, poly in d:
+                if lay == (34, 0):
+                    cands += ring_accesses(net, poly)
+                else:
+                    cands += accesses(net, lay, poly)''','''            for lay, poly in d:
+                if GLUE:
+                    cands += glue_accesses(net, lay, poly)
+                elif lay == (34, 0):
+                    cands += ring_accesses(net, poly)
+                else:
+                    cands += accesses(net, lay, poly)''')
+
+# centroid with edge ports
+rep('''        if net in PORTS:
+            xs.append(sum(PORTS[net]) / 2)
+            ys.append(0)
+        return sum(xs) / len(xs), sum(ys) / len(ys)''','''        if net in PORTS:
+            px, py = port_point(net)
+            xs.append(px)
+            ys.append(py)
+        return sum(xs) / len(xs), sum(ys) / len(ys)''')
+rep('''        cx0, cy0 = centroid(net) if net in nets else (sum(PORTS[net]) / 2, 0)''','''        cx0, cy0 = centroid(net) if net in nets else port_point(net)''')
+
+rep('''    def centroid(net):''','''    def port_spec(net):
+        v = PORTS[net]
+        return (PORT_EDGE, v[0], v[1]) if len(v) == 2 else v
+
+    def port_point(net):
+        e, a, b = port_spec(net)
+        m = (a + b) / 2
+        return {"bottom": (m, 0), "top": (m, BOX_H), "left": (0, m), "right": (BOX_W, m)}[e]
+
+    def centroid(net):''')
+
+rep('''        if net in PORTS:
+            xa, xb = PORTS[net]
+            jp = 0 if PORT_EDGE == "bottom" else ny - 1
+            tgt = {(2, i, jp) for i in range(nx) if xa <= g.x(i) <= xb and g.node[2, i, jp] in (0, k)}''','''        if net in PORTS:
+            edge, xa, xb = port_spec(net)
+            if edge in ("bottom", "top"):
+                jp = 0 if edge == "bottom" else ny - 1
+                tgt = {(2, i, jp) for i in range(nx) if xa <= g.x(i) <= xb and g.node[2, i, jp] in (0, k)}
+            else:
+                ip = 0 if edge == "left" else nx - 1
+                tgt = {(2, ip, j) for j in range(ny) if xa <= g.y(j) <= xb and g.node[2, ip, j] in (0, k)}''')
+
+rep('''                end = p[-1]
+                x = g.x(end[1])
+                if PORT_EDGE == "bottom":
+                    stub = db.Region(db.Box(um(x - hp), 0, um(x + hp), um(g.y(0) + hp)))
+                else:
+                    stub = db.Region(db.Box(um(x - hp), um(g.y(ny - 1) - hp), um(x + hp), um(BOX_H)))
+                g.commit(2, k, stub)
+                metal[2] += stub
+                port_at[net] = round(x, 3)''','''                end = p[-1]
+                x, y = g.x(end[1]), g.y(end[2])
+                if edge == "bottom":
+                    stub = db.Region(db.Box(um(x - hp), 0, um(x + hp), um(g.y(0) + hp)))
+                elif edge == "top":
+                    stub = db.Region(db.Box(um(x - hp), um(g.y(ny - 1) - hp), um(x + hp), um(BOX_H)))
+                elif edge == "left":
+                    stub = db.Region(db.Box(0, um(y - hp), um(g.x(0) + hp), um(y + hp)))
+                else:
+                    stub = db.Region(db.Box(um(g.x(nx - 1) - hp), um(y - hp), um(BOX_W), um(y + hp)))
+                g.commit(2, k, stub)
+                metal[2] += stub
+                port_at[net] = round(x, 3) if edge in ("bottom", "top") else (edge, round(y, 3))''')
+
+rep('''    for net, x in port_at.items():
+        top.shapes(lab["M3"]).insert(db.Text(net, db.Trans(um(x), um(0.2 if PORT_EDGE == "bottom" else BOX_H - 0.2))))''','''    for net, x in port_at.items():
+        if isinstance(x, tuple):
+            e, y = x
+            top.shapes(lab["M3"]).insert(db.Text(net, db.Trans(um(0.2 if e == "left" else BOX_W - 0.2), um(y))))
+            continue
+        e = port_spec(net)[0]
+        top.shapes(lab["M3"]).insert(db.Text(net, db.Trans(um(x), um(0.2 if e == "bottom" else BOX_H - 0.2))))''')
+rep('''    rep["instances"] = {n: dict(cell=v["cell"], x=v["x"], y=v["y"]) for n, v in I.items()}''','''    rep["instances"] = {n: dict(cell=v["cell"], x=v["x"], y=v["y"], **({"orient": v["orient"]} if v.get("orient") else {}))
+                        for n, v in I.items()}''')
+open(p,'w').write(s)
+print("patched")
+EOF
+```
+
+</details>
+
+*[Rebuild existing blocks and XOR against committed (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; python3 scripts/l2_slot/s16_core.py 2>&1 | tail -2; python3 scripts/l2_slot/s16_bg.py 2>&1 | tail -1; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; for c in s16_core s16_bg; do git show HEAD:macros/$c/layout/klayout/$c.gds > $SP/old_$c.gds; done; python3 - $SP <<'EOF'
+import sys, klayout.db as db
+for c in ("s16_core","s16_bg"):
+    a=db.Layout(); a.read(f"macros/{c}/layout/klayout/{c}.gds"); b=db.Layout(); b.read(f"{sys.argv[1]}/old_{c}.gds")
+    n=0
+    for li in a.layer_indexes():
+        inf=a.get_info(li); lb=b.find_layer(inf)
+        ra=db.Region(a.top_cell().begin_shapes_rec(li)); rb=db.Region(b.top_cell().begin_shapes_rec(lb)) if lb is not None else db.Region()
+        n+=(ra^rb).count()
+    print(c,"XOR",n)
+EOF
+git status --short | head
+```
+
+</details>
+
+*[Restore old port centroid for existing blocks, recheck XOR (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/s16_core.py'
+s=open(p).read()
+a='''        e, a, b = port_spec(net)
+        m = (a + b) / 2
+        return'''
+b='''        e, a, b = port_spec(net)
+        m = (a + b) / 2
+        if not GLUE:
+            return (m, 0)       # what s16_core / s16_bg were built with (y 0 for either edge), kept for them
+        return'''
+assert s.count(a)==1
+s=s.replace(a,b); open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; python3 scripts/l2_slot/s16_bg.py 2>&1 | tail -1; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 - $SP <<'EOF'
+import sys, klayout.db as db
+for c in ("s16_bg",):
+    a=db.Layout(); a.read(f"macros/{c}/layout/klayout/{c}.gds"); b=db.Layout(); b.read(f"{sys.argv[1]}/old_{c}.gds")
+    n=0
+    for li in a.layer_indexes():
+        inf=a.get_info(li); lb=b.find_layer(inf)
+        ra=db.Region(a.top_cell().begin_shapes_rec(li)); rb=db.Region(b.top_cell().begin_shapes_rec(lb)) if lb is not None else db.Region()
+        n+=(ra^rb).count()
+    print(c,"XOR",n)
+EOF
+git status --short
+```
+
+</details>
+
+Both existing blocks rebuild identically (XOR 0). Now pinning the glue cells in `prims.py`.
+
+*[Add glue cells to primitive lock and fetch (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git checkout -q -- macros/s16_bg/layout/klayout macros/s16_core/layout/klayout && python3 - <<'EOF'
+p='scripts/l2_slot/prims.py'
+s=open(p).read()
+a='''PASS = ("a242703", "claude/l1-passives", "macros/passives/layout/gds/{c}.gds",
+        "macros/passives/netlist/source/{c}.spice")
+'''
+b=a+'''# glue cells (l1-logic-macros, unchanged harness / PDK cells + ls_up_fs) for the control blocks
+GLUE = ("f0f2940", "claude/l1-logic-macros", "macros/glue/{c}/layout/{c}.gds",
+        "macros/glue/{c}/netlist/schematic/{c}_klayout.cdl")
+'''
+assert s.count(a)==1; s=s.replace(a,b)
+a='''    "capb_cb": PASS, "rvcm": PASS, "capb_vcm": PASS, "capb_vref": PASS,
+}'''
+b='''    "capb_cb": PASS, "rvcm": PASS, "capb_vcm": PASS, "capb_vref": PASS,
+    # control: mode decoder gates, fail-safe shifters, 5 V inverters for en_3v3, switch matrix
+    "std_inv_2": GLUE, "std_nand2_2": GLUE, "std_nor2_2": GLUE, "ls_up_fs": GLUE, "hv_inv_1": GLUE,
+    "analog_switch_small": GLUE,
+}'''
+assert s.count(a)==1; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+python3 scripts/l2_slot/prims.py fetch && ls scripts/l2_slot/.cache | grep -c "gds$"
+```
+
+</details>
+
+*[Read flatten helper and s16_bg reference writer (in the cloud container; 109 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def flatten" -A40 scripts/l2_slot/slot16_top.py | head -60; sed -n 40,107p scripts/l2_slot/s16_bg.py
+```
+
+</details>
+
+Writing the switch block `s16_sw` (T1..T10 `analog_switch_small`, the two `hv_inv_1` for en_3v3) in the builder's new glue mode, with its flat LVS reference.
+
+*[Wrote s16_sw.py (in the cloud container; 1 lines of output).]*
+
+*[Build switch block first try (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^if __name__\|^SLOT16\|^[a-z_]*(.*)$" scripts/l2_slot/slot16_top.py | head; export USER=root && source .designinit >/dev/null 2>&1; timeout 900 python3 scripts/l2_slot/s16_sw.py 2>&1 | tail -5
+```
+
+</details>
+
+*[Fix variable clash and rebuild switch block (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/s16_core.py'
+s=open(p).read()
+a='''            t0 = db.Trans(ORIENT[ins.get("orient") or "R0"], False, 0, 0)
+            bb = cells[c].bbox().transformed(t0)
+            tr = db.Trans(db.Vector(um(ins["x"]) - bb.left, um(ins["y"]) - bb.bottom)) * t0'''
+b='''            tro = db.Trans(ORIENT[ins.get("orient") or "R0"], False, 0, 0)
+            bb = cells[c].bbox().transformed(tro)
+            tr = db.Trans(db.Vector(um(ins["x"]) - bb.left, um(ins["y"]) - bb.bottom)) * tro'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; timeout 900 python3 scripts/l2_slot/s16_sw.py 2>&1 | tail -4
+```
+
+</details>
+
+Routed on the first attempt. Running DRC and LVS on `s16_sw`.
+
+*[DRC and LVS of switch block (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; M=macros/s16_sw; bash scripts/l2_slot/drc.sh $M/layout/klayout/s16_sw.gds s16_sw $M/verification/drc; bash scripts/l2_slot/lvs.sh $M/layout/klayout/s16_sw.gds s16_sw $M/netlist/source/s16_sw.cdl $M/verification/lvs | tail -2
+```
+
+</details>
+
+*[Inspect Via2 violations and LVS differences (in the cloud container; 46 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/s16_sw; python3 - <<'EOF'
+import klayout.rdb as rdb
+r=rdb.ReportDatabase(); r.load("macros/s16_sw/verification/drc/s16_sw.drc.lyrdb")
+for it in r.each_item():
+    c=r.category_by_id(it.category_id()).name()
+    if c.startswith("V2"):
+        for v in it.each_value(): print(c, v.to_s()[:200])
+EOF
+ls $M/verification/lvs/; python3 scripts/l2_slot/lvs_diff.py $M/verification/lvs/s16_sw.lvsdb 2>&1 | head -40
+```
+
+</details>
+
+*[Compare extracted and reference netlists for enable nets (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/s16_sw/verification/lvs; grep -n "^.SUBCKT\|^\.subckt" $M/s16_sw_extracted.cir | head -5; grep -c "^M" $M/s16_sw_extracted.cir; grep -ic "^m" macros/s16_sw/netlist/source/s16_sw.cdl; grep -i " ld \| ld$" $M/s16_sw_extracted.cir | head -5; grep -i "ld" macros/s16_sw/netlist/source/s16_sw.cdl | head -5; cat scripts/l2_slot/lvs_diff.py | head -23
+```
+
+</details>
+
+Two issues: the reference's netlist flattener mis-parses diode cards (the Avalon `diode_2` inside each switch), and two router vias land too close to an off-grid access via. Fixing both.
+
+*[Fix diode parsing and via dedup, rebuild and recheck (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/slot16_top.py'
+s=open(p).read()
+a='''t[i].startswith(("pfet", "nfet",
+                     "ppolyf", "pnp", "cap_")))'''
+b='''t[i].startswith(("pfet", "nfet",
+                     "ppolyf", "pnp", "cap_", "diode")))'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+p='scripts/l2_slot/s16_core.py'
+s=open(p).read()
+a='''    seen = set()
+    for kind, x, y in vias:'''
+b='''    if GLUE:
+        # an off-grid pin access and a router via of the same net closer than the via space (their pads overlap or
+        # are closed by the per-net closing above): keep the first (the access)
+        kept = []
+        for kind, x, y in vias:
+            if any(k2 == kind and (x, y) != (x2, y2) and abs(x - x2) < 0.52 - 1e-6 and abs(y - y2) < 0.52 - 1e-6
+                   for k2, x2, y2 in kept):
+                continue
+            kept.append((kind, x, y))
+        vias = kept
+    seen = set()
+    for kind, x, y in vias:'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; python3 scripts/l2_slot/s16_sw.py 2>&1 | tail -1 | cut -c1-120; M=macros/s16_sw; bash scripts/l2_slot/drc.sh $M/layout/klayout/s16_sw.gds s16_sw $M/verification/drc; bash scripts/l2_slot/lvs.sh $M/layout/klayout/s16_sw.gds s16_sw $M/netlist/source/s16_sw.cdl $M/verification/lvs | tail -1; python3 scripts/l2_slot/lvs_diff.py $M/verification/lvs/s16_sw.lvsdb 2>&1 | head -20
+```
+
+</details>
+
+`s16_sw`: KLayout DRC 743 rules 0, LVS match. Committing, then checking for g2-slot's decoder.
+
+*[Stage switch block files (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat .gitignore 2>/dev/null | head -5; ls macros/s16_sw/verification/lvs macros/s16_sw/verification/drc; git add scripts/l2_slot macros/s16_sw && git status --short | head -20
+```
+
+</details>
+
+*[Commit and push switch block (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+git commit -q -m "l2-slot: builder glue mode (orientation, top-level pins, Metal3 pins/obstacles, ports on any edge); s16_sw switch block (T1..T10, en_3v3 drivers): DRC 0, LVS match
+
+Glue cells pinned in prims.py (l1-logic-macros f0f2940). s16_core / s16_bg rebuild XOR 0 with the
+changed builder.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called ReadNotifications (24 lines of output).]*
+
+Coordinator asks for the supply split over the 120 joint corners. Checking how I defined the "replica-bias function" number earlier, to compute it consistently.
+
+*[Find earlier replica-function definition and split table (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; grep -o 'replica[^"]\{0,400\}35 uA[^"]\{0,300\}' $J | head -3; cat macros/s16_core/verification/sim/idd_split.txt
+```
+
+</details>
+
+*[Run supply split over 120 joint corners (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/idd_split.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a[:60]; s=s.replace(a,b)
+rep('''    python3 scripts/l2_slot/idd_split.py  -> table on stdout
+"""''','''    python3 scripts/l2_slot/idd_split.py                  -> table on stdout (typical, 27 C)
+    python3 scripts/l2_slot/idd_split.py corners <out.json> [<corners json of the extracted netlists>]
+        -> the same split over the 120 joint corners of tb_corners.py, min / max per mode and supply of the
+           replica-bias function (pad_ref_rb + iout0's share of dist (dist / 3) + vcm leg + bandgap core); with the
+           extracted corner results given, I(vdd) of each run is compared with the extracted run of the same corner
+"""''')
+rep('''def deck(mode, vdd, core):''','''def deck(mode, vdd, core, corner="typical", temp=27):''')
+rep('''    t = simlib.header("typical", temp=27)
+    t += f".include {core}\\n" + rest_split()''','''    t = simlib.header(corner, temp=temp)
+    t += f".include {core}\\n" + rest_split()''')
+rep('''if __name__ == "__main__":
+    main()''','''def one(args):
+    mode, corner, temp, vdd, core = args
+    v, out = simlib.run_deck(deck(mode, vdd, core, corner, temp))
+    if "idd" not in v:
+        return dict(mode=mode, corner=corner, temp=temp, vdd=vdd, error=out[-400:])
+    u = {k: v[k] * 1e6 for k in v}
+    r = dict(mode=mode, corner=corner, temp=temp, vdd=vdd, oa=u["oa"], dist=u["dist"], rb=u["rb"], vcml=u["vcml"],
+             bg=u["bg"] + u["bgc"], total=-u["idd"])
+    r["replica"] = r["rb"] + r["dist"] / 3 + r["vcml"] + r["bg"]
+    return r
+
+
+def corners(out, extracted=None):
+    import json
+    from concurrent.futures import ThreadPoolExecutor
+    core = os.path.join(os.environ.get("TMPDIR", "/tmp"), "s16_core_split.spice")
+    core_split(core)
+    jobs = [(m, c, t, v, core) for m in ("oa", "bg") for (c, t, v) in simlib.joint_corners()]
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        res = list(ex.map(one, jobs))
+    bad = [r for r in res if "error" in r]
+    ext = {}
+    if extracted:
+        for r in json.load(open(extracted))["runs"]:
+            ext[(r["mode"], r["corner"], r["temp"], r["vdd"])] = r["idd"]
+        for r in res:
+            k = (r["mode"], r["corner"], r["temp"], r["vdd"])
+            if k in ext and "total" in r:
+                r["total_extracted"] = ext[k]
+    json.dump(dict(runs=res), open(out, "w"), indent=1)
+    print(f"# 120 joint corners (MOS typ/ff/ss/fs/sf with R and MOS-cap corners, -40/27/125 C), {len(bad)} without "
+          "result; uA from vdd_5v0. replica = pad_ref_rb + dist/3 (iout0's leg) + vcm leg + bandgap core")
+    print("mode vdd   replica min..max   pad_ref_rb       vcm_leg        bg_core        dist/3        total I(vdd)")
+    for m in ("oa", "bg"):
+        for v in simlib.VDDS:
+            q = [r for r in res if r["mode"] == m and r["vdd"] == v and "error" not in r]
+            f = lambda k, d=1: "%5.2f..%5.2f" % (min(r[k] / d for r in q), max(r[k] / d for r in q))  # noqa: E731
+            print(f"{m:3s}  {v:3.1f}  {f('replica'):>14s}  {f('rb'):>13s}  {f('vcml'):>13s}  {f('bg'):>13s}  "
+                  f"{f('dist', 3):>13s}  {f('total'):>13s}")
+    q = [r for r in res if "total_extracted" in r]
+    if q:
+        d = max(abs(r["total"] - r["total_extracted"]) for r in q)
+        print(f"I(vdd) of this split deck (reference) vs the extracted corner runs: max |difference| {d:.3f} uA "
+              f"over {len(q)} runs")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "corners":
+        corners(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
+    else:
+        main()''')
+open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; O=macros/slot_16/verification/sim; time python3 scripts/l2_slot/idd_split.py corners $O/idd_split_corners.json $O/corners_extracted.json | tee $O/idd_split_corners.txt
+```
+
+</details>
+
+*[Find corners of replica-function extremes (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json
+rs=json.load(open("macros/slot_16/verification/sim/idd_split_corners.json"))["runs"]
+for m in ("oa","bg"):
+    q=[r for r in rs if r["mode"]==m]
+    lo=min(q,key=lambda r:r["replica"]); hi=max(q,key=lambda r:r["replica"])
+    print(m,"min",round(lo["replica"],2),lo["corner"],lo["temp"],lo["vdd"],"| max",round(hi["replica"],2),hi["corner"],hi["temp"],hi["vdd"])
+    over=[r for r in q if r["replica"]>35]
+    print("  >35 uA:",len(over),"of",len(q),sorted({(r["corner"],r["temp"]) for r in over}))
+    t=[r for r in q if r["corner"]=="typical" and r["temp"]==27]
+    print("  typical 27C:",[round(r["replica"],2) for r in t])
+EOF
+```
+
+</details>
+
+*[Commit and push corner supply split (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/l2_slot/idd_split.py macros/slot_16/verification/sim/idd_split_corners.* && git commit -q -m "l2-slot: supply split over the 120 joint corners (idd_split.py corners)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Add corner split and switch block to summary (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+python3 - <<'EOF'
+p='docs/migration/l2-slot/SUMMARY.md'
+s=open(p).read()
+a="The layout adds nothing measurable [V] |\n"
+assert s.count(a)==1
+s=s.replace(a, a+
+"| 13 | Supply of the replica-bias function over the 120 joint corners (coordinator's request; proposal 35 uA) | `idd_split.py corners` | `macros/slot_16/verification/sim/idd_split_corners.txt` / `.json` | pad_ref_rb + dist/3 + vcm leg + bandgap core: OA 24.8..42.1 uA, bandgap 24.1..45.7 uA (typical 27 C 30.9..34.1); above 35 uA at all ff corners and fs / sf / typical at 125 C. Split on the reference netlists; their I(vdd) = the extracted corner runs within 0.145 uA [V] |\n"
+"| 14 | Control row, west part `s16_sw` (T1..T10 `analog_switch_small`, `hv_inv_1` x 2; g2-slot cd9e1fb switch matrix; glue cells of l1-logic-macros f0f2940 unchanged) | `s16_sw.py`, `drc.sh`, `lvs.sh` | `macros/s16_sw/verification/drc/`, `lvs/` | PASS: 743 rules 0; \"Netlists match\" (flat reference). Not yet placed in `slot_16` [V] |\n")
+a="1. **Control row not drawn**"
+assert s.count(a)==1
+s=s.replace(a,"1. **Control row not finished**: the west part `s16_sw` is built (row 14), not yet placed; the east part")
+a="""(blocked on a gate-level `s16_mode` decoder of `macros/glue` cells and the choice between
+   `sw_lvl_shift` and the fail-safe `ls_up_fs`)"""
+if s.count(a)==1:
+    s=s.replace(a,"""(decoder + 4 `ls_up_fs`) waits for g2-slot's gate-level `s16_mode`
+   (coordinator 04:52: `ls_up_fs` ships, `sw_lvl_shift` is out)""")
+else:
+    print("open-problem text differs; check manually")
+s=s.rstrip("\n"); assert s.endswith("```")
+s=s[:-3]+"""python3 scripts/l2_slot/idd_split.py corners macros/slot_16/verification/sim/idd_split_corners.json \\
+  macros/slot_16/verification/sim/corners_extracted.json
+python3 scripts/l2_slot/s16_sw.py                      # control row, west part (glue cells: prims.py fetch)
+bash scripts/l2_slot/drc.sh macros/s16_sw/layout/klayout/s16_sw.gds s16_sw macros/s16_sw/verification/drc
+bash scripts/l2_slot/lvs.sh macros/s16_sw/layout/klayout/s16_sw.gds s16_sw macros/s16_sw/netlist/source/s16_sw.cdl macros/s16_sw/verification/lvs
+```
+"""
+open(p,'w').write(s)
+EOF
+sed -n '/## 4. Open problems/,/## 5/p' docs/migration/l2-slot/SUMMARY.md
+~~~~
+
+</details>
+
+Summary updated with the corner supply split and the switch block; adding the two open questions (35 µA exceeded at fast/hot corners; switch latch with vdd_3v3 off), then committing and logging.
+
+*[Commit summary, append RUNLOG, export chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-slot/SUMMARY.md'
+s=open(p).read()
+a="""   `slot16_top.py`.
+
+## 5. Files"""
+assert s.count(a)==1
+s=s.replace(a,"""   `slot16_top.py`.
+3. Replica-bias supply above the 35 uA proposal at fast / hot corners (row 13, up to 42.1 uA OA / 45.7 uA bandgap);
+   a design question for g2-slot / the owner, not a layout effect.
+4. `analog_switch_small` drives its transmission gate through its own `sw_lvl_shift` from inverters on `dvdd`: with
+   `vdd_3v3` off and `vdd_5v0` on, T1..T10 keep their last state (l1-logic-macros README section 3); `ls_up_fs`
+   covers only en5 / oa5 / bg5 / bs5. Raised with the coordinator (g2-slot to decide).
+
+## 5. Files""")
+open(p,'w').write(s)
+EOF
+git add docs/migration/l2-slot/SUMMARY.md && git commit -q -m "l2-slot: summary: corner supply split, s16_sw, open problems 3 and 4
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-02 05:00 to 05:12 control row, west part; supply over corners
+
+- Builder (`s16_core.py`) got a glue mode for the control blocks: orientation, bounding-box outlines, top-level pins
+  only, pins on Metal1 / Metal2 / Metal3 with exact checks against the cells' metal and vias, ports on any edge, nets
+  `_*` skipped. Off for s16_core / s16_bg: both rebuild XOR 0. First s16_bg rebuild differed (XOR 110): the port
+  centroid for a top-edge port had always used y = 0; kept that for the old blocks.
+- Glue cells pinned in `prims.py` (l1-logic-macros f0f2940; to be re-pinned to the migration merge).
+- `s16_sw` (T1..T10 analog_switch_small, H1 / H2 hv_inv_1), 290 x 56 um: routed first attempt (22 s). DRC: V2.1 / V2.2a
+  where a router via sat 0.14 um from an off-grid access via of the same net -> keep the access via; LVS first "don't
+  match": `flatten()` took a diode card's model name for a net (Avalon diode_2) -> fixed. Then DRC 743 rules 0, LVS
+  match. Pushed `2704d4f`.
+- Coordinator's request: `idd_split.py corners` (120 joint corners, 7.5 s): replica function 24.1..45.7 uA, above 35 uA
+  at ff and hot corners; split deck's I(vdd) = extracted runs within 0.145 uA. Sent; pushed `f01c531`.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-slot sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: RUNLOG (s16_sw, supply over corners), chat log export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break || (sleep $((2**i)); git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD); done; git log --oneline -1
