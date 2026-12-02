@@ -5,6 +5,12 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l2-inpu
 (COMMON_RULES section 2, "Wide pads"). Notes and tool logs: branch `sudel_buecher`,
 `sudelbuecher/logs/migration/l2-input-pad/` (`RUNLOG.md`, `wide/`).
 
+**First criteria at a glance** (details in "The three first criteria"): (1) headroom at 3.0 V passes on the
+extracted layout, input range up to 1.080 V (limit 1.0 V), INL <= 1.12 mV; (2) at 5.5 V no device sees more than
+5.5 V, all 6 V devices; (3) with the pad outside the rails or the ring unpowered only the pad's own diodes conduct,
+the amplifier's outputs stay at or below 1 uV unpowered. Acceptance: DRC clean, LVS match, contacts PASS,
+extraction and the typical deck done; the enable test on the extracted netlist needs a simulator fix (Open problems 1).
+
 ## Departures and assumptions (read first)
 
 1. **Shared unit cell kept**, but the six units sit in two arrays: A1 A2 F1 F2 in a 4-unit array in the left strip,
@@ -81,10 +87,40 @@ Reading [I]: the layout reproduces the source's DC behaviour to 3 to 4 digits. T
 per output, BACKANNOTATION.md) halves the bandwidth (7.5 -> 3.9 MHz, still 3.9 x the limit) and raises the CM phase
 margin above its limit. **Enable transient on the extracted netlist:** ngspice stops at 51 ps ("timestep too small",
 `vcm` source) in both runs; the same testbench on the extracted netlist without its capacitors runs and gives an
-enable time of 0.82 us, final differential output 0.500 V, ring current 95.6 uA (by hand, RUNLOG). Being narrowed
-down (a capacitor of the extraction); the source netlist passes this test.
+enable time of 0.82 us, final differential output 0.500 V, ring current 95.6 uA (by hand, RUNLOG).
+
+**Cause of the simulation errors** [V by substitution, I for the mechanism]: the first transient step already fails
+(7.5e-17 s with a 1 ps step), before any stimulus changes; the currents that do not settle are those of the two
+built-in load capacitors `cap_nmos_06v0` (PDK model `c='...tanh(v(1,2))...'`, which ngspice-47 turns into a 1 F
+auxiliary capacitor and a 1e9 controlled source: about 1e-4 A of round-off on 1.2e9 A). The source netlist's step
+test fails the same way ("Timestep too small", `vcm#branch`, at 2.4 .. 3.0 us). `method=trap`, `cshunt=1e-18`,
+`rshunt=1e12`, `gmin`, removing the wiring capacitors on `vcm` do not help; removing all wiring capacitors or
+replacing the two MOS capacitors by linear 0.22 pF (their value at 1.0 .. 1.4 V: 2.11 .. 2.17 fF/um2 x 100 um2) does.
+**Diagnostic run, not an acceptance result** (`scripts/sim_l2/lincl.py`, models `pexlin` / `srclin`,
+`run_deck.py ... --model pexlin --tag typ_diag -p enable_params tran_params`, results
+`verification/acceptance/results/{pexlin,srclin}_typ_diag/summary.md`), every row passes:
+
+| Quantity (linear 0.22 pF loads) | Source netlist | Extracted layout | Limit |
+| --- | --- | --- | --- |
+| Enable time | 0.577 .. 0.597 us | 0.576 .. 0.904 us | 3 us |
+| Differential output at the end / ring current, enabled | 0.500 V / 95.6 .. 103.6 uA | 0.500 V / 95.6 .. 103.5 uA | 0.5 V / report |
+| Step: rise 10-90 % / settling to 1 % | 47 ns / 99 .. 101 ns | 91 ns / 194 .. 197 ns | settling <= 1 us |
+| Step: overshoot / CM deviation | 0 % / 23.6 .. 33.8 mV | 0 % / 31.8 .. 41.2 mV | 5 % / 50 mV |
+
+The fix (a numerically robust form of the load capacitor, or a deck option) is for `g2-input-pad` /
+`g1-test-decks`; this session does not change the deck or the design's model.
 
 ## The three first criteria
+
+All three from the deck at the typical corner (section "Deck"), the extracted layout and the source netlist side by
+side in `docs/migration/l2-input-pad/deck_typ_pex_vs_src.md`; [V] for the numbers.
+
+1. **Headroom at 3.0 V** (deck rows `range_params`, `window_3v3_params`, `dc_3v3_params`, DVDD 3.0 and 3.3 V, ideal
+   5 uA and the slot reference): the input range reaches 1.080 .. 1.189 V at the high end (limit 1.0 V) and
+   0.000 .. 0.015 V at the low end (limit 0.1 V); the usable input swing, linear to 1 mV, is 0.976 .. 1.284 V
+   (source netlist 0.978 .. 1.283 V); gain 1.99935, INL 0.39 .. 1.12 mV (limit 2 mV), ring current 95.6 .. 96.4 uA.
+   **Passes at 3.0 V on the layout**, the same as the source to 1 mV. At 5.0 / 5.5 V the PROPOSED range limit
+   (1.515 V) and INL (2 mV) fail in both netlists (1.41 V, 6.0 .. 6.4 mV): a design item for `g2-input-pad`.
 
 2. **Device voltages at 5.5 V** [V] (`python3 macros/gf180mcu_IOPadSingle2Diff/scripts/sim_l2/devvolt.py 5.5`, output
    `verification/gf180mcu_IOPadSingle2Diff/devvolt_5v5.txt`; extracted layout, typical, 27 C, enabled, pad at 0, 1.0,
@@ -94,13 +130,31 @@ down (a capacitor of the extraction); the source netlist passes this test.
    at a rail (the PDK pad's design); MOS capacitors 3.4 V; poly resistors 0.2 V. Nothing above 5.5 V; all 6 V
    devices. The joint-corner sweep of this is `g2-input-pad`'s (their SUMMARY.md); not repeated on the layout.
 
+3. **Pad pin outside the rails, ring unpowered** (deck rows `fault_params`, operating point; DVDD 3.3 / 5.5 V; pex
+   and source identical to 4 digits): pad 0.5 V below DVSS, powered: 110 uA out of the pad (the pad's diode to
+   DVSS), outputs saturate at 3.04 V (3.3 V) / 4.61 V (5.5 V) and 0.30 V, no other effect; pad 0.5 V above DVDD,
+   powered: 3.9 uA into the pad, outputs 2.23 / 2.39 V and 0.30 V. Ring unpowered with DVDD left floating (1 MOhm
+   to ground) and the pad at 3.3 / 5.5 V: 2.8 / 5.0 uA into the pad, DVDD floats up to 2.81 / 4.99 V through the
+   pad's diode, outputs below 1 uV. Ring unpowered with DVDD held at 0 V through 1 mOhm: the pad's diode to DVDD
+   conducts into that short, 1752 A / 3932 A, outputs below 1 uV: the testbench has no source resistance there, so
+   the number says only that the diode conducts; the real current is set by the driving source. [I] Nothing in the
+   amplifier conducts in any fault case (outputs, ring current); the pad's own diodes carry it, as in the PDK pad.
+
 ## Open problems
 
-1. Sink array: the stand-in's matching pattern; swap in `l1-nmos-arrays`' narrow form.
-2. Metal3 gap crossings need the coordinator's / owner's word (item 3 above).
-3. Monte Carlo and the corner deck on the extracted netlist not run (time; the typical run took about an hour).
-4. `h-harness` needs the pin positions of item 4; the harness views of the wide pad must be regenerated from this
-   layout.
+1. **Transient tests stop in ngspice** ("Timestep too small", `vcm#branch`): the enable test on the extracted
+   netlist, the step test on the source netlist. Cause: the PDK's voltage-dependent MOS capacitor `cap_nmos_06v0`
+   (the two built-in 0.22 pF loads); with linear 0.22 pF in their place both tests run and pass (section "Deck",
+   diagnostic). Not a layout problem; the fix belongs to the deck or to the load capacitor's model
+   (`g2-input-pad` / `g1-test-decks`).
+2. Monte Carlo and the corner deck on the extracted netlist not run (time; the typical run took about 16 minutes per
+   netlist with 4 jobs).
+3. INL and input range at 5.0 / 5.5 V fail in both netlists (design, `g2-input-pad`).
+4. The CMFB units (2-unit array) sit 110 um from the signal units (item 1 above): output common-mode error to be
+   checked by Monte Carlo on the layout.
+5. Harness edge / abutment checks of the wide pad's views: the tools are in the harness fork and the views are
+   `h-harness`' / `g1-pad-devices`'; this session ran the PDK DRC (COMMON_RULES section 2, Metal3 condition).
+   Pin positions (item 4 above) went to the coordinator for `h-harness`.
 
 ## Rerun everything
 
@@ -121,4 +175,8 @@ bash $L/pex_magic.sh $M/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOP
 python3 $L/deck_typ.py
 source .designinit; python3 scripts/acceptance/run_deck.py $M/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml --model pex --tag typ
 python3 scripts/acceptance/run_deck.py $M/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml --model src --tag typ
+python3 $M/scripts/sim_l2/compare_decks.py $M/verification/acceptance/results/pex_typ/summary.md $M/verification/acceptance/results/src_typ/summary.md docs/migration/l2-input-pad/deck_typ_pex_vs_src.md
+python3 $M/scripts/sim_l2/lincl.py                      # DIAGNOSTIC: linear load capacitors (Deck section)
+for m in pexlin srclin; do python3 scripts/acceptance/run_deck.py $M/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml --model $m --tag typ_diag -p enable_params tran_params -j 4; done
+python3 $M/scripts/sim_l2/devvolt.py 5.5                # first criterion 2
 ```
