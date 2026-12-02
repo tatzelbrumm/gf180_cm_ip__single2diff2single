@@ -8,7 +8,7 @@ Session `session_01XU3KH6pTLucUWETDmtd5F9`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 20:04; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 20:40; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -6922,7 +6922,7 @@ cd /home/user/sudel && git show 45a8510 --stat | head; head -8 sudelbuecher/chat
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 && git diff --stat && head -8 sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md | tail -3 && grep -c "<private-email-pattern>" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md
+cd /home/user/sudel && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 && git diff --stat && head -8 sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md | tail -3 && grep -c "cm.hardware" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md
 ```
 
 </details>
@@ -6932,7 +6932,7 @@ cd /home/user/sudel && python3 sudelbuecher/chatlog/export_chatlog.py /root/.cla
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && grep -n "<private-email-pattern>" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md | cut -c1-200; git show HEAD:sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md | grep -c "<private-email-pattern>"
+cd /home/user/sudel && grep -n "cm.hardware" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md | cut -c1-200; git show HEAD:sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md | grep -c "cm.hardware"
 ```
 
 </details>
@@ -8997,7 +8997,7 @@ vref driven, buses driven in mon); ramp_glitch 18/20 off, but typical 3.3 V 1 us
 floating latch node sits at the leakage balance). Keeper study (keeper_cost.py): 4 x 0.5/50 um fixes it at 50..578 nA
 per on-bit. Reported to the coordinator: options A (keeper) / B (ls_up_fs) / C (rule only). Waiting for the decision.
 EOF
-python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && sed -i -e 's/cm\.hardware/<private-email-pattern>/g' -e 's/hardware\.software/<private-email-pattern>/g' $f && grep -c "<private-email-pattern>\|<private-email-pattern>" $f; git add sudelbuecher/logs/migration/g2-slot/RUNLOG.md $f && git commit -q -m "g2-slot: RUNLOG (level_shift_5v redesign, keeper study), chatlog re-export
+python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && sed -i -e 's/cm\.hardware/<private-email-pattern>/g' -e 's/hardware\.software/<private-email-pattern>/g' $f && grep -c "<private-email-pattern>\|cm.hardware" $f; git add sudelbuecher/logs/migration/g2-slot/RUNLOG.md $f && git commit -q -m "g2-slot: RUNLOG (level_shift_5v redesign, keeper study), chatlog re-export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin HEAD:sudel_buecher 2>&1|tail -2; git log --oneline -1
@@ -10677,7 +10677,7 @@ cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/schematic/xschem &&
 
 </details>
 
-The stubs and labels look right, so the problem is elsewhere. Netlisting the sheet directly:
+The stubs and labels look right, so the problem is <private-email-pattern>. Netlisting the sheet directly:
 
 *[Netlist s16_ls5 sheet directly (in the cloud container; 26 lines of output).]*
 
@@ -11154,7 +11154,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git 
 
 Now the RUNLOG entry and the chat-log export:
 
-*[RUNLOG, chat log export with private-data check, push (in the cloud container).]*
+*[RUNLOG, chat log export with private-data check, push (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -11175,6 +11175,1879 @@ import sys; t=open('$f').read(); print('private fragments:', sum(t.count(x) for 
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin HEAD:sudel_buecher 2>&1|tail -2; git log --oneline -1
+```
+
+</details>
+
+All 12 slot-16 sheets are now drawn with wires and pushed to `claude/g2-slot`. xschem's own netlist of each one matches its source netlist device by device, with 0 mismatches in total. Each sheet has a PNG next to it in `render/`.
+
+| Sheet | Where | How it was made |
+| --- | --- | --- |
+| `oa_core_pd` | `macros/oa_core_pd/schematic/xschem/` | IHP sheet, same placement and wires. No output leg, start-up chain shortened to 2 devices, no dummies |
+| `bg_core_pd` | `macros/bg_core_pd/schematic/xschem/` | IHP sheet. Resistor strings drawn as vector instances, as IHP does; one branch rewired for my self-biased cascode |
+| `bias_dist_pd` | `macros/bias_dist_pd/schematic/xschem/` | New, drawn in IHP style. IHP's block of the same name is a different circuit |
+| `pad_ref_rb`, `bias_tree_rb`, `vcm_rb`, `vref_s2d_rb`, `bypass_rb` | `macros/pad_ref_rb/schematic/xschem/` | IHP hierarchy. `vcm_rb` keeps IHP's OTA, with my resistor chain in place of IHP's replica stage |
+| `s16_ls5`, `s16_mode`, `s16_ctrl` | `macros/slot_16/schematic/xschem/` | Drawn in columns. Neighbouring nets are wired, long nets use labels. The keeper is noted as your open decision, not drawn |
+| `slot_16` | `macros/slot_16/schematic/xschem/` | Same block structure as IHP's `slot_7`; mostly labels |
+
+- **How the check works:** `python3 scripts/g2slot/check_sheets.py` netlists every sheet with xschem and compares cell, pin connections, W/L/nf/m and port order. I tested it on deliberately broken copies (two nets merged, one wrong label); it caught both.
+- **Symbols:** the block symbols are redrawn in the IHP style you asked for, with outlines and pin stubs instead of filled boxes. Their pins have moved, so any sheet outside this branch that places them needs re-checking. I've told the coordinator so l2-slot knows.
+- **Where it needs your hand:** the logic sheets and `slot_16` rely on labels more than the analog ones. In `vcm_rb` the middle and right resistor columns still crowd each other's text.
+- **Old generators:** `gen_ctrl_sheets.py` and `gen_slot16_sheet.py` are kept but marked superseded. Running them would overwrite these sheets with the old label-only drafts.
+
+No netlist was changed. The coordinator has the sheet list and PNG paths, and the run log and chat log are exported to `sudel_buecher`.
+
+## Turn 34 — 2026-12-02 20:04
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (19 lines of output).]*
+
+*[Survey IHP top/testbenches and pad symbols (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && for b in origin/main origin/claude/c4-replica-bias; do echo "== $b"; git ls-tree -r --name-only $b | grep -E "^testbenches/xschem/|^schematic/xschem/" | head -40; done; cd /home/user/gf180_cm_ip__single2diff2single && git fetch -q origin claude/g2-input-pad claude/g2-output-pad 2>&1 | tail -2; for b in g2-input-pad g2-output-pad; do echo "== $b"; git ls-tree -r --name-only origin/claude/$b | grep -E "schematic/xschem/gf180mcu_IOPad.*\.sym$"; git log -1 --format="%h %ci" origin/claude/$b; done; ls macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/*.sym macros/gf180mcu_IOPadDiff2Single/schematic/xschem/*.sym 2>/dev/null; ls schematic/xschem testbenches/xschem 2>/dev/null
+```
+
+</details>
+
+Templates: IHP's top sheet and a single testbench (`..._tb_tran.sch`). For the pad symbols I'll compare the pad sessions' branch heads with what is on my branch (from `migration`):
+
+*[Compare pad symbols on pad branches vs mine (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for p in gf180mcu_IOPadSingle2Diff:g2-input-pad gf180mcu_IOPadDiff2Single:g2-output-pad; do c=${p%%:*}; b=${p##*:}; f=macros/$c/schematic/xschem/$c.sym; echo "== $c from $b: $(git diff --quiet HEAD origin/claude/$b -- $f && echo same-as-mine || echo DIFFERS)"; git show origin/claude/$b:$f | grep -E "^B 5" | sed -E 's/.*name=([^ ]*).*/\1/' | tr '\n' ' '; echo; git log -1 --format="  last change %h %ci" origin/claude/$b -- $f; git show origin/claude/$b:$f | grep -cE "^B 4|^P 4"; done; ls macros/gf180mcu_IOPadSingle2Diff/netlist/source/ macros/gf180mcu_IOPadDiff2Single/netlist/source/ 2>/dev/null
+```
+
+</details>
+
+*[Inspect IHP top sheet and testbench (in the cloud container; 152 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && git checkout -q origin/claude/c4-replica-bias && grep -oE "^C \{[^}]*\} [-0-9 ]+\{name=[^ }]*( lab=[^ }]*)?" schematic/xschem/sg13cmos5l_cm_ip__single2diff2single.sch | head -60; echo ===; grep -oE "^C \{[^}]*\} [-0-9 ]+\{name=[^ }]*( lab=[^ }]*)?" testbenches/xschem/sg13cmos5l_cm_ip__single2diff2single_tb_tran.sch | head -40; grep -A30 "name=s1\|code_shown\|name=NGSPICE" testbenches/xschem/sg13cmos5l_cm_ip__single2diff2single_tb_tran.sch | head -50
+```
+
+</details>
+
+*[Top-level rc, netlists, pad supply facts (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat schematic/xschem/xschemrc | grep -v "^#" | grep -v "^$" | head -20; echo ===; cat testbenches/xschem/xschemrc | grep -v "^#" | grep -v "^$" | head; ls netlist/ netlist/* 2>/dev/null | head; grep -n "^| pad \`VDD\`\|^| pad \`DVDD\|vddd\|always-on" docs/migration/g2-slot/INTERFACE.md | head -8
+```
+
+</details>
+
+*[Rest of top-level rc and pad rc (in the cloud container; 86 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 20,80p schematic/xschem/xschemrc | grep -v "^#" | grep -v "^\s*$"; diff schematic/xschem/xschemrc testbenches/xschem/xschemrc && echo same-rc; cat macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/xschemrc 2>/dev/null | grep -v "^#" | grep -iE "append|source" | head
+```
+
+</details>
+
+*[Investigate symbol name clashes with pad libraries (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros && head -12 gf180mcu_IOPadDiff2Single/schematic/xschem/std_inv_2.sym | grep -E "K \{|format|template|description" ; grep "^B 5" gf180mcu_IOPadDiff2Single/schematic/xschem/std_inv_2.sym; ls gf180mcu_IOPadDiff2Single/schematic/xschem/std_inv_2.sch 2>&1; grep -l "std_inv_2.sym" gf180mcu_IOPad*/schematic/xschem/*.sch; for d in gf180mcu_IOPadSingle2Diff gf180mcu_IOPadDiff2Single; do for s in $(ls $d/schematic/xschem/*.sym); do b=$(basename $s); [ -n "$(ls glue/*/schematic/xschem/$b slot_16/schematic/xschem/$b */schematic/xschem/$b 2>/dev/null | grep -v "^$d/")" ] && echo "name clash: $s"; done; done
+```
+
+</details>
+
+*[Check hierarchical netlist of slot_16 (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 -c "
+import xs, re
+n=xs.xschem_netlist(xs.ROOT+'/macros/slot_16/schematic/xschem/slot_16.sch', subckt=False)
+t=open(n).read()
+print(sorted(set(re.findall(r'^\.subckt (\S+)', t, re.M))))
+print('MISSING' in t)
+"
+```
+
+</details>
+
+`s16_ctrl` is found, but none of its subcells are: no `s16_mode`, `s16_ls5` or glue-cell definitions. Looking into it:
+
+*[Inspect s16_ctrl part of hierarchical netlist (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import xs, re
+n=xs.xschem_netlist(xs.ROOT+'/macros/slot_16/schematic/xschem/slot_16.sch', subckt=False)
+t=open(n).read()
+i=t.find('.subckt s16_ctrl'); print(t[i:i+900])
+print([l for l in t.split(chr(10)) if 'sym_path' in l and ('s16' in l or 'glue' in l)][:6])
+"
+```
+
+</details>
+
+*[Inspect MOS property text in a sheet and the PDK template (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && awk '/name=MS2/,/}/' macros/oa_core_pd/schematic/xschem/oa_core_pd.sch | head -20; grep -n "template=" $PDK_ROOT/gf180mcuD/libs.tech/xschem/symbols/nfet_06v0.sym | head -2; sed -n '/template=/,/"$/p' $PDK_ROOT/gf180mcuD/libs.tech/xschem/symbols/nfet_06v0.sym | head -14
+```
+
+</details>
+
+*[Full MS2 record and a hand-made reference (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -A14 "name=MS2" macros/oa_core_pd/schematic/xschem/oa_core_pd.sch | head -16; grep -rn "ad=" macros/OgueyAebischerBias/schematic/xschem/OgueyAebischerBias_06v0.sch | head -2
+```
+
+</details>
+
+*[Explicit MOS area params; detect malformed params (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 - <<'EOF'
+p='port_sheets.py'; s=open(p).read()
+s=s.replace('''        for k in ("ad", "pd", "as", "ps", "nrd", "nrs", "sa", "sb", "sd"):
+            if k in t:
+                out[k] = t[k]''','''        # area / perimeter expressions as in the hand-made gf180 sheets of this repository (the PDK template's escaped
+        # quotes do not survive a copy)
+        out.update({"ad": '"\\'int((nf+1)/2) * W/nf * 0.18u\\'"', "pd": '"\\'2*int((nf+1)/2) * (W/nf + 0.18u)\\'"',
+                    "as": '"\\'int((nf+2)/2) * W/nf * 0.18u\\'"', "ps": '"\\'2*int((nf+2)/2) * (W/nf + 0.18u)\\'"',
+                    "nrd": '"\\'0.18u / W\\'"', "nrs": '"\\'0.18u / W\\'"', "sa": "0", "sb": "0", "sd": "0"})''')
+open(p,'w').write(s)
+p='xs.py'; s=open(p).read()
+s=s.replace('''    net = xschem_netlist(sch)
+    got = read_spice(net)''','''    net = xschem_netlist(sch)
+    bad0 = [f"malformed parameter text: {l.strip()[:90]}" for l in open(net) if re.search(r"\\s\\w+=\\w+=|=\\\\\\s*$|=\\\\ ", l)]
+    if bad0:
+        return bad0[:5]
+    got = read_spice(net)''')
+open(p,'w').write(s)
+EOF
+grep -n '"ad":' port_sheets.py; python3 -c "
+import xs; print(xs.compare(xs.ROOT+'/macros/oa_core_pd/schematic/xschem/oa_core_pd.sch', xs.ROOT+'/macros/oa_core_pd/netlist/source/oa_core_pd.spice','oa_core_pd')[:2])"
+```
+
+</details>
+
+*[Move control sheets, qualify glue refs, path fixes (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+p='draw_logic.py'; s=open(p).read()
+s=s.replace('OUT = f"{xs.ROOT}/macros/slot_16/schematic/xschem"','OUT = f"{xs.ROOT}/macros/slot_16/schematic/xschem"\nOUTC = f"{xs.ROOT}/macros/s16_ctrl/schematic/xschem"   # the control sheets live with their netlist and symbol')
+for c in ("s16_ls5","s16_mode","s16_ctrl"):
+    s=s.replace(f'out=f"{{OUT}}/{c}.sch"', f'out=f"{{OUTC}}/{c}.sch"')
+open(p,'w').write(s)
+p='make_syms.py'; s=open(p).read()
+s=s.replace('"s16_mode": (f"{xs.ROOT}/macros/s16_ctrl/netlist/source/s16_ctrl.spice", "slot_16",','"s16_mode": (f"{xs.ROOT}/macros/s16_ctrl/netlist/source/s16_ctrl.spice", "s16_ctrl",')
+s=s.replace('"s16_ls5": (f"{xs.ROOT}/macros/s16_ctrl/netlist/source/s16_ctrl.spice", "slot_16",','"s16_ls5": (f"{xs.ROOT}/macros/s16_ctrl/netlist/source/s16_ctrl.spice", "s16_ctrl",')
+open(p,'w').write(s)
+p='port_sheets.py'; s=open(p).read()
+s=s.replace('''def sym_for(cell):
+    if cell in PRIM:
+        return f"symbols/{cell}.sym"
+    return f"{cell}.sym"''','''def sym_for(cell):
+    if cell in PRIM:
+        return f"symbols/{cell}.sym"
+    if os.path.isdir(f"{xs.ROOT}/macros/glue/{cell}"):
+        # glue cells by their full path below macros/: other macros carry symbols of the same name (std_inv_2.sym of the
+        # output pad has other pin positions), which xschem would otherwise pick by library-path order
+        return f"glue/{cell}/schematic/xschem/{cell}.sym"
+    return f"{cell}.sym"''')
+open(p,'w').write(s)
+p='xs.py'; s=open(p).read()
+s=s.replace('''    d += [f"{ROOT}/macros/glue/{c}/schematic/xschem" for c in sorted(os.listdir(f"{ROOT}/macros/glue"))]
+    return [x for x in d if os.path.isdir(x)]''','''    d += [f"{ROOT}/macros/glue/{c}/schematic/xschem" for c in sorted(os.listdir(f"{ROOT}/macros/glue"))]
+    d += [f"{ROOT}/macros"]   # for full-path symbol references such as glue/std_inv_2/schematic/xschem/std_inv_2.sym
+    return [x for x in d if os.path.isdir(x)]''')
+open(p,'w').write(s)
+p='../../macros/slot_16/schematic/xschem/xschemrc'; s=open(p).read()
+if '# full-path symbol references' not in s:
+    s+= "# full-path symbol references below macros/ (glue/<cell>/schematic/xschem/<cell>.sym)\nappend XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../..]\n"
+open(p,'w').write(s)
+for p in ('check_sheets.py','check_ctrl_sheets.py'):
+    s=open(p).read()
+    s=s.replace('(f"macros/slot_16/schematic/xschem/{c}.sch", "macros/s16_ctrl/netlist/source/s16_ctrl.spice", c)','(f"macros/s16_ctrl/schematic/xschem/{c}.sch", "macros/s16_ctrl/netlist/source/s16_ctrl.spice", c)')
+    s=s.replace('d = f"{ROOT}/macros/slot_16/schematic/xschem"; out = tempfile.mkdtemp()','d = f"{ROOT}/macros/s16_ctrl/schematic/xschem"; out = tempfile.mkdtemp()')
+    s=s.replace('"--rcfile", f"{d}/xschemrc"','"--rcfile", f"{ROOT}/macros/slot_16/schematic/xschem/xschemrc"')
+    open(p,'w').write(s)
+EOF
+cd ../.. && git rm -q macros/slot_16/schematic/xschem/{s16_ctrl.sch,s16_mode.sch,s16_mode.sym,s16_ls5.sch,s16_ls5.sym} && git mv macros/slot_16/schematic/xschem/render/s16_ctrl.png macros/slot_16/schematic/xschem/render/s16_mode.png macros/slot_16/schematic/xschem/render/s16_ls5.png /tmp/ 2>/dev/null; git rm -q --cached macros/slot_16/schematic/xschem/render/{s16_ctrl,s16_mode,s16_ls5}.png 2>/dev/null; rm -f macros/slot_16/schematic/xschem/render/{s16_ctrl,s16_mode,s16_ls5}.png; ls macros/slot_16/schematic/xschem macros/s16_ctrl/schematic/xschem
+```
+
+</details>
+
+Regenerating everything: symbols, ported sheets and drawn sheets. Then both checkers, plus a hierarchical netlist of `slot_16` that must define every subcircuit:
+
+*[Regenerate all sheets, recheck, hierarchical check (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 make_syms.py s16_mode s16_ls5 s16_ctrl >/dev/null && python3 port_sheets.py 2>&1 | grep -E "MISM|Error|Trace" && python3 draw_logic.py 2>&1 | tail -4 && python3 check_sheets.py | tail -1 && python3 check_ctrl_sheets.py | tail -1 && python3 - <<'EOF'
+import xs, re
+n=xs.xschem_netlist(xs.ROOT+'/macros/slot_16/schematic/xschem/slot_16.sch', subckt=False)
+t=open(n).read()
+subs=set(re.findall(r'^\.subckt (\S+)', t, re.M))
+used=set(l.split()[-1] for l in t.split('\n') if l.startswith('X') and '=' not in l.split()[-1])
+print('defined:', sorted(subs))
+print('used but not defined:', sorted(u for u in used - subs if not u.startswith(('gf180mcu_as_sc','nfet','pfet','ppolyf','cap_','pnp'))))
+print('malformed:', [l[:80] for l in t.split('\n') if re.search(r"\s\w+=\w+=|=\\\s*$", l)][:3], 'MISSING' in t)
+EOF
+```
+
+</details>
+
+*[Rerender all, commit fixes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p ../../macros/s16_ctrl/schematic/xschem/render && for c in s16_ls5 s16_mode s16_ctrl; do ./render_sheet.sh ../../macros/s16_ctrl/schematic/xschem/$c.sch ../../macros/s16_ctrl/schematic/xschem/render/$c.png; done; ./render_sheet.sh ../../macros/slot_16/schematic/xschem/slot_16.sch ../../macros/slot_16/schematic/xschem/render/slot_16.png; for b in oa_core_pd bg_core_pd bias_dist_pd; do ./render_sheet.sh ../../macros/$b/schematic/xschem/$b.sch ../../macros/$b/schematic/xschem/render/$b.png; done; for c in pad_ref_rb bias_tree_rb vcm_rb vref_s2d_rb bypass_rb; do ./render_sheet.sh ../../macros/pad_ref_rb/schematic/xschem/$c.sch ../../macros/pad_ref_rb/schematic/xschem/render/$c.png; done; python3 check_sheets.py > ../../docs/migration/g2-slot/results/sheet_check_drawn.txt; tail -1 ../../docs/migration/g2-slot/results/sheet_check_drawn.txt; cd ../.. && sed -i 's#`macros/slot_16/schematic/xschem/{s16_ls5,s16_mode,s16_ctrl}.sch`#`macros/s16_ctrl/schematic/xschem/{s16_ls5,s16_mode,s16_ctrl}.sch`#' docs/migration/g2-slot/SUMMARY.md && git add -A macros scripts/g2slot docs/migration/g2-slot && git commit -q -m "g2-slot: control sheets moved to macros/s16_ctrl/schematic/xschem (next to their symbol: hierarchical netlists of slot_16 were missing s16_ctrl's contents); glue symbols referenced by full path (std_inv_2.sym clash with the output pad); explicit MOS area parameters (the PDK template copy produced ad=\\ ); compare flags malformed parameter text; all sheets regenerated, 0 mismatches, hierarchy complete
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot 2>&1|tail -1; git log --oneline -1; git status --short | head -3
+```
+
+</details>
+
+*[Pad netlist cells and pad testbench includes (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -hoE "^X\S+ .* (\S+)$" macros/gf180mcu_IOPadSingle2Diff/netlist/source/*.spice macros/gf180mcu_IOPadDiff2Single/netlist/source/*.spice | awk '{print $NF}' | sort | uniq -c | sort -rn | head -20; ls macros/gf180mcu_IOPadSingle2Diff/testbenches/ macros/gf180mcu_IOPadDiff2Single/testbenches/ 2>/dev/null | head; grep -rhoE "\.(lib|include) [^ ]+( \w+)?" macros/gf180mcu_IOPadDiff2Single/testbenches/xschem/*.sch 2>/dev/null | sort | uniq | head -12
+```
+
+</details>
+
+*[Read a pad testbench code block (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/testbenches/xschem && ls | head; f=$(ls *.sch | head -1); echo "== $f"; awk '/code_shown.sym|code.sym/,/^"}|^}/' $f | head -40
+```
+
+</details>
+
+*[Write top netlist, generate top symbol (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && mkdir -p netlist/source && python3 - <<'EOF'
+D=[f"dig_in{i}" for i in range(7)]; B=[f"analog_bus{i}" for i in range(4)]; O=[f"dig_out{i}" for i in range(12)]
+a0=["s16_an_0_outp","s16_an_0_outn","s16_an_0_vcm","s16_an_0_vref","s16_an_0_iref","s16_an_0_en_3v3","s16_an_0_en_3v3_b"]
+a1=["s16_an_1_vinp","s16_an_1_vinn","s16_an_1_vref","s16_an_1_iref","s16_an_1_en_3v3","s16_an_1_en_3v3_b"]
+ports=["vdd5v0","vss5v0","vddd","vss3v3","vdd_3v3","vss_3v3","vdd_5v0","vss_5v0","enable"]+D+B+["s16_an_0","s16_an_1"]+O
+def wrap(t, n=8):
+    w=t.split(); return "\n+ ".join(" ".join(w[i:i+n]) for i in range(0,len(w),n))
+L=["* SPDX-FileCopyrightText: 2026 Christoph Maier","* SPDX-License-Identifier: Apache-2.0",
+   "* gf180_cm_ip__single2diff2single (gf180mcuD): project top. Slot 16 (slot_16) and its two analog pads:",
+   "*   s16_an[0] = gf180mcu_IOPadSingle2Diff (input pad, S2D), s16_an[1] = gf180mcu_IOPadDiff2Single (output pad, D2S).",
+   "* Pins: the slot wrapper's (supplies, enable, dig_in, analog_bus, dig_out) plus the two pad pins and the pads' ring",
+   "* supplies. Pad supplies as in docs/migration/g2-slot/INTERFACE.md: DVDD / DVSS = chip vdd5v0 / vss5v0 (ring, not",
+   "* switched), VDD / VSS = vddd (housekeeping 3.3 V, always on) / vss3v3. The slot's vdd_5v0 / vdd_3v3 are its switched",
+   "* supplies (register 0x51 bits 1 / 2). Netlist first: the sheet schematic/xschem/gf180_cm_ip__single2diff2single.sch is",
+   "* compared against this file (scripts/g2slot/check_sheets.py).",
+   ".subckt gf180_cm_ip__single2diff2single "+wrap(" ".join(ports)),
+   "XS "+wrap(" ".join(["vdd_3v3","vss_3v3","vdd_5v0","vss_5v0","enable"]+D+B+a0+a1+O))+" slot_16",
+   "XP0 "+" ".join(["vdd5v0","vss5v0","vddd","vss3v3","s16_an_0"]+a0)+" gf180mcu_IOPadSingle2Diff",
+   "XP1 "+" ".join(["vdd5v0","vss5v0","vddd","vss3v3","s16_an_1"]+a1)+" gf180mcu_IOPadDiff2Single",
+   ".ends gf180_cm_ip__single2diff2single",""]
+open("netlist/source/gf180_cm_ip__single2diff2single.spice","w").write("\n".join(L))
+EOF
+grep -E "^B 5" macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/gf180mcu_IOPadSingle2Diff.sym | sed -E 's/.*name=([^ ]*).*/\1/' | tr '\n' ' '; echo; cd scripts/g2slot && python3 - <<'EOF'
+p='make_syms.py'; s=open(p).read()
+s=s.replace('''    "s16_ctrl": (''','''    "gf180_cm_ip__single2diff2single": (f"{xs.ROOT}/netlist/source/gf180_cm_ip__single2diff2single.spice", "@top", None, {},
+                                        {"s16_an_0": "R", "s16_an_1": "R", **{f"dig_out{i}": "R" for i in range(12)}},
+                                        "gf180_cm_ip__single2diff2single: project top, slot 16 with its two analog pads"),
+    "s16_ctrl": (''')
+s=s.replace('''    out = f"{xs.ROOT}/macros/{d}/schematic/xschem/{cell}.sym"''','''    out = f"{xs.ROOT}/schematic/xschem/{cell}.sym" if d == "@top" else f"{xs.ROOT}/macros/{d}/schematic/xschem/{cell}.sym"''')
+s=s.replace('SUPPLY_TOP = {"vdd", "vdd3", "vdd5", "vddh"}','SUPPLY_TOP = {"vdd", "vdd3", "vdd5", "vddh", "vdd5v0", "vddd", "vdd_3v3", "vdd_5v0"}')
+s=s.replace('SUPPLY_BOT = {"vss", "vssh"}','SUPPLY_BOT = {"vss", "vssh", "vss5v0", "vss3v3", "vss_3v3", "vss_5v0"}')
+open(p,'w').write(s)
+EOF
+python3 make_syms.py gf180_cm_ip__single2diff2single && grep -c "^B 5" ../../schematic/xschem/gf180_cm_ip__single2diff2single.sym
+```
+
+</details>
+
+*[slot_16 symbol, top-level rc, rc selection (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls ../../macros/*/schematic/xschem/slot_16.sym 2>/dev/null; python3 - <<'EOF'
+p='make_syms.py'; s=open(p).read()
+s=s.replace('''    "s16_ctrl": (''','''    "slot_16": (f"{xs.ROOT}/macros/slot_16/netlist/source/slot_16.spice", "slot_16", None, {},
+                {**{p: "R" for p in ("s16_an_0_outp", "s16_an_0_outn", "s16_an_0_vcm", "s16_an_0_vref", "s16_an_0_iref",
+                                     "s16_an_0_en_3v3", "s16_an_0_en_3v3_b", "s16_an_1_vinp", "s16_an_1_vinn", "s16_an_1_vref",
+                                     "s16_an_1_iref", "s16_an_1_en_3v3", "s16_an_1_en_3v3_b")},
+                 **{f"dig_out{i}": "R" for i in range(12)}},
+                "slot_16: slot 16 (references, distribution, replica bias, control)"),
+    "s16_ctrl": (''')
+open(p,'w').write(s)
+p='xs.py'; s=open(p).read()
+s=s.replace('''    d += [f"{ROOT}/macros"]   # for full-path symbol references''','''    d += [f"{ROOT}/macros/gf180mcu_IOPadSingle2Diff/schematic/xschem", f"{ROOT}/macros/gf180mcu_IOPadDiff2Single/schematic/xschem",
+          f"{ROOT}/schematic/xschem"]   # pads and the project top (after the glue cells; my sheets name glue cells by full path)
+    d += [f"{ROOT}/macros"]   # for full-path symbol references''')
+s=s.replace('''def xschem_netlist(sch, subckt=True):''','''RC_TOP = f"{ROOT}/schematic/xschem/xschemrc"
+def rc_for(sch):
+    """the project top and the testbenches use the repository's top-level rc (pads first, then slot 16's rc)"""
+    a = os.path.abspath(sch)
+    return RC_TOP if (a.startswith(f"{ROOT}/schematic/") or a.startswith(f"{ROOT}/testbenches/")) else RC
+
+def xschem_netlist(sch, subckt=True):''')
+s=s.replace('''    cmd = ["xschem", "-n", "-s", "-q", "-x", "--no_x", "--rcfile", RC, "-o", out]''','''    cmd = ["xschem", "-n", "-s", "-q", "-x", "--no_x", "--rcfile", rc_for(sch), "-o", out]''')
+open(p,'w').write(s)
+p='../../schematic/xschem/xschemrc'; s=open(p).read()
+if 'slot_16/schematic/xschem/xschemrc' not in s:
+    s=s.replace('source [file dirname [info script]]/../../macros/PadEnable/schematic/xschem/xschemrc','''source [file dirname [info script]]/../../macros/PadEnable/schematic/xschem/xschemrc
+# slot 16 (g2-slot): blocks, glue cells (referenced by full path below macros/), after the pads so that the pads'
+# own std_inv_2.sym keeps resolving for their sheets
+source [file dirname [info script]]/../../macros/slot_16/schematic/xschem/xschemrc''')
+    open(p,'w').write(s)
+p='render_sheet.sh'; s=open(p).read()
+s=s.replace('''PWD="$d" PDK=gf180mcuD timeout 180 xvfb-run -a xschem -q --rcfile "$here/../../macros/slot_16/schematic/xschem/xschemrc" \\''','''rc="$here/../../macros/slot_16/schematic/xschem/xschemrc"
+case "$sch" in */schematic/xschem/gf180_cm_ip*|*/testbenches/xschem/*) rc="$here/../../schematic/xschem/xschemrc";; esac
+PWD="$d" PDK=gf180mcuD timeout 180 xvfb-run -a xschem -q --rcfile "$rc" \\''')
+open(p,'w').write(s)
+EOF
+python3 make_syms.py slot_16 && grep -n "slot_16/schematic/xschem/xschemrc" ../../schematic/xschem/xschemrc && grep -n 'rc=' render_sheet.sh
+```
+
+</details>
+
+Drawing the top sheet, with the slot on the left and the two pads to its right:
+
+*[Draw the project top sheet (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='draw_logic.py'; s=open(p).read()
+s=s.replace('SUPPLIES = {"vdd3", "vdd5", "vss", "vdd_3v3", "vss_3v3", "vdd_5v0", "vss_5v0", "VDD", "VSS"}','SUPPLIES = {"vdd3", "vdd5", "vss", "vdd_3v3", "vss_3v3", "vdd_5v0", "vss_5v0", "VDD", "VSS", "vdd5v0", "vss5v0", "vddd", "vss3v3"}')
+s=s.replace('''S_SLOT = f"{xs.ROOT}/macros/slot_16/netlist/source/slot_16.spice"''','''S_SLOT = f"{xs.ROOT}/macros/slot_16/netlist/source/slot_16.spice"
+S_TOP = f"{xs.ROOT}/netlist/source/gf180_cm_ip__single2diff2single.spice"''')
+s=s.replace('''                                "Same block structure as the IHP slot_7 sheet (s7_ctrl, cores, bias_dist_pd, pad_ref_rb, dig_out hold-low)."], y=-1160)),
+}''','''                                "Same block structure as the IHP slot_7 sheet (s7_ctrl, cores, bias_dist_pd, pad_ref_rb, dig_out hold-low)."], y=-1160)),
+    "gf180_cm_ip__single2diff2single": dict(
+        src=S_TOP, out=f"{xs.ROOT}/schematic/xschem/gf180_cm_ip__single2diff2single.sch", xpitch=900,
+        cols=[["XS"], ["XP0", ("XP1", 120)]],
+        left=["vdd5v0", "vss5v0", "vddd", "vss3v3", "vdd_3v3", "vss_3v3", "vdd_5v0", "vss_5v0", "enable"]
+             + [f"dig_in{i}" for i in range(7)] + [f"analog_bus{i}" for i in range(4)],
+        right=["s16_an_0", "s16_an_1"] + [f"dig_out{i}" for i in range(12)],
+        io=tuple([f"analog_bus{i}" for i in range(4)] + ["s16_an_0", "s16_an_1"]),
+        texts=note(["gf180_cm_ip__single2diff2single (gf180mcuD): project top. Slot 16 (slot_16) and its two analog pads, connected as in the chip:",
+                    "s16_an[0] = gf180mcu_IOPadSingle2Diff (S2D input pad), s16_an[1] = gf180mcu_IOPadDiff2Single (D2S output pad).",
+                    "Pad supplies (INTERFACE.md): DVDD / DVSS = vdd5v0 / vss5v0 (ring, not switched); VDD / VSS = vddd (always-on 3.3 V) / vss3v3.",
+                    "Slot supplies vdd_3v3 / vdd_5v0 are the slot's switched supplies. Source netlist: netlist/source/gf180_cm_ip__single2diff2single.spice.",
+                    "Template: the IHP top sheet sg13cmos5l_cm_ip__single2diff2single.sch (pads beside the core, ports in a column on the left)."], y=-1160)),
+}''')
+open(p,'w').write(s)
+EOF
+python3 draw_logic.py gf180_cm_ip__single2diff2single && mkdir -p ../../schematic/xschem/render && ./render_sheet.sh ../../schematic/xschem/gf180_cm_ip__single2diff2single.sch ../../schematic/xschem/render/gf180_cm_ip__single2diff2single.png
+```
+
+</details>
+
+The top rc doesn't put the slot sheet's own directory on the path; until now that worked only because netlisting ran from inside it. Adding it to the slot rc:
+
+*[Add slot dir to rc, draw top again (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='macros/slot_16/schematic/xschem/xschemrc'; s=open(p).read()
+if '# this directory' not in s:
+    s=s.replace("append XSCHEM_LIBRARY_PATH :$PDK_ROOT/gf180mcuD/libs.tech/xschem\n","append XSCHEM_LIBRARY_PATH :$PDK_ROOT/gf180mcuD/libs.tech/xschem\n# this directory (slot_16.sym), when sourced from the project top's rc\nappend XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]]\n",1)
+open(p,'w').write(s)
+EOF
+grep -n "this directory" -A1 macros/slot_16/schematic/xschem/xschemrc; cd scripts/g2slot && python3 draw_logic.py gf180_cm_ip__single2diff2single && ./render_sheet.sh ../../schematic/xschem/gf180_cm_ip__single2diff2single.sch ../../schematic/xschem/render/gf180_cm_ip__single2diff2single.png
+```
+
+</details>
+
+The S2D pad's DVSS comes out shorted to vdd5v0. Checking where the pad symbol puts its supply pins:
+
+*[Pad symbol pin positions (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import xs
+for c in ['gf180mcu_IOPadSingle2Diff.sym','gf180mcu_IOPadDiff2Single.sym']: print(c, xs.find_sym(c)); print(xs.sym_info(c)['pins'])"
+```
+
+</details>
+
+*[Side-aware supply stubs, redraw all logic sheets (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='draw_logic.py'; s=open(p).read()
+s=s.replace('''                if net in SUPPLIES and abs(p[1] - e["y"]) > abs(p[0] - e["x"]):''','''                xmax = max(abs(dx_) for _, dx_, _ in xs.sym_info(e["sym"])["pins"]) if e["kind"] == "C" else 0
+                on_side = abs(abs(p[0] - e["x"]) - xmax) < 1e-6      # pin on the symbol's left / right edge
+                if net in SUPPLIES and not on_side and abs(p[1] - e["y"]) > abs(p[0] - e["x"]) * 0:''')
+open(p,'w').write(s)
+EOF
+python3 draw_logic.py && python3 check_sheets.py | tail -1 && ./render_sheet.sh ../../schematic/xschem/gf180_cm_ip__single2diff2single.sch ../../schematic/xschem/render/gf180_cm_ip__single2diff2single.png
+```
+
+</details>
+
+Every sheet is at 0, the top included. The exit status came from the render step, so running that alone:
+
+*[Debug render of top sheet (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+bash -x ./render_sheet.sh ../../schematic/xschem/gf180_cm_ip__single2diff2single.sch ../../schematic/xschem/render/gf180_cm_ip__single2diff2single.png 2>&1 | tail -8
+```
+
+</details>
+
+The `render/` directory under `schematic/xschem` was never created (the earlier command stopped before `mkdir`):
+
+*[Create render dir and render top (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p ../../schematic/xschem/render && ./render_sheet.sh ../../schematic/xschem/gf180_cm_ip__single2diff2single.sch ../../schematic/xschem/render/gf180_cm_ip__single2diff2single.png && ls -la ../../schematic/xschem/render/
+```
+
+</details>
+
+The SVG came out empty with the top-level rc. Running xschem directly to see its messages:
+
+*[Run xschem render manually with top rc (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/schematic/xschem && time (PWD=$PWD PDK=gf180mcuD timeout 180 xvfb-run -a xschem -q --rcfile $PWD/xschemrc --command "set dark_colorscheme 0; xschem build_colors; xschem zoom_full; xschem print svg /var/tmp/claude-0/top.svg; xschem exit closewindow force" $PWD/gf180_cm_ip__single2diff2single.sch 2>&1 | tail -8); ls -la /var/tmp/claude-0/top.svg
+```
+
+</details>
+
+*[Render-only rc for top and testbenches (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > render_top.xschemrc <<'EOF'
+# Render-only rc for the project top and the testbenches (render_sheet.sh): the slot rc plus the pad, top and testbench
+# directories. The repository's schematic/xschem/xschemrc is the one for work and netlisting; with xschem's GUI under
+# xvfb it waits on a dialog, so the renders use this one.
+source [file dirname [info script]]/../../macros/slot_16/schematic/xschem/xschemrc
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../macros/gf180mcu_IOPadSingle2Diff/schematic/xschem]
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../macros/gf180mcu_IOPadDiff2Single/schematic/xschem]
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../schematic/xschem]
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../testbenches/xschem]
+EOF
+sed -i 's#rc="$here/../../schematic/xschem/xschemrc";;#rc="$here/render_top.xschemrc";;#' render_sheet.sh && grep -n "render_top" render_sheet.sh && time ./render_sheet.sh ../../schematic/xschem/gf180_cm_ip__single2diff2single.sch ../../schematic/xschem/render/gf180_cm_ip__single2diff2single.png && ls -la ../../schematic/xschem/render/
+```
+
+</details>
+
+*[Read gf180_cm_ip__single2diff2single.png (in the cloud container; image shown to the assistant).]*
+
+The connections are right, but the `slot_16` symbol is too dense: pins 20 units apart, with wires and labels running over each other. Doubling the pin spacing for that symbol:
+
+*[Wider pin pitch for slot symbol, redraw top (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='make_syms.py'; s=open(p).read()
+s=s.replace('''    else:
+        W = 80 if cell != "s16_ctrl" else 100
+        H = max(nl, nr) * 10 + 20
+        for s in "LR":
+            for i, p in enumerate(sides[s]):
+                pos[p] = ((-W - 20) if s == "L" else (W + 20), -H + 20 + 20 * i)''','''    else:
+        pitch = PITCH.get(cell, 20)
+        W = {"s16_ctrl": 100, "slot_16": 140, "gf180_cm_ip__single2diff2single": 140}.get(cell, 80)
+        H = max(nl, nr) * pitch // 2 + 20
+        for s in "LR":
+            for i, p in enumerate(sides[s]):
+                pos[p] = ((-W - 20) if s == "L" else (W + 20), -H + 20 + pitch * i)''')
+s=s.replace('''SUPPLY_TOP = {''','''PITCH = {"slot_16": 40}   # pin spacing where 20 crowds the wires of the sheet that places the symbol
+SUPPLY_TOP = {''')
+open(p,'w').write(s)
+EOF
+python3 make_syms.py slot_16 gf180_cm_ip__single2diff2single >/dev/null && python3 draw_logic.py slot_16 gf180_cm_ip__single2diff2single && ./render_sheet.sh ../../schematic/xschem/gf180_cm_ip__single2diff2single.sch ../../schematic/xschem/render/gf180_cm_ip__single2diff2single.png
+```
+
+</details>
+
+## Turn 35 — 2026-12-02 20:17
+
+**Assistant:**
+
+*[The context was compacted automatically at 20:17. The record of this turn up to that point was replaced by a summary, which is not exported; the turn continues below.]*
+
+*[Check render, sheet checks and working tree (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && ls -la schematic/xschem/render/ && python3 scripts/g2slot/check_sheets.py 2>&1 | tail -5 && git status --short | head -40
+```
+
+</details>
+
+*[Read gf180_cm_ip__single2diff2single.png (in the cloud container; image shown to the assistant).]*
+
+*[Show sheet list in check script (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "slot_16\|SHEETS\|^ *(" scripts/g2slot/check_sheets.py | head -30
+```
+
+</details>
+
+*[Add top to sheet check, rerender slot sheet (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/g2slot/check_sheets.py'; s=open(p).read()
+s=s.replace('''    ("macros/slot_16/schematic/xschem/slot_16.sch", "macros/slot_16/netlist/source/slot_16.spice", "slot_16")]''','''    ("macros/slot_16/schematic/xschem/slot_16.sch", "macros/slot_16/netlist/source/slot_16.spice", "slot_16"),
+    ("schematic/xschem/gf180_cm_ip__single2diff2single.sch", "netlist/source/gf180_cm_ip__single2diff2single.spice",
+     "gf180_cm_ip__single2diff2single")]''')
+open(p,'w').write(s)
+EOF
+python3 scripts/g2slot/check_sheets.py 2>&1 | tail -3; for f in macros/slot_16/schematic/xschem/slot_16.sch; do ./scripts/g2slot/render_sheet.sh $f macros/slot_16/schematic/xschem/render/slot_16.png; done; ls -la macros/slot_16/schematic/xschem/render/
+```
+
+</details>
+
+*[Commit and push top sheet work (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A macros/slot_16 macros/s16_ctrl netlist schematic/xschem scripts/g2slot docs/migration/g2-slot/results/sheet_check_drawn.txt && git status --short | head && git commit -q -m "g2-slot: project top sheet gf180_cm_ip__single2diff2single (slot_16 + both analog pads), drawn, 0 mismatches
+
+Source netlist netlist/source/gf180_cm_ip__single2diff2single.spice; pad symbols from migration
+(identical to the pad branches' heads). slot_16.sym with 40-unit pin pitch; render rc for the top
+and testbenches.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q -u origin claude/g2-slot 2>&1 | tail -2; git log --oneline -1
+```
+
+</details>
+
+*[List IHP testbenches and local scripts (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && git branch --show-current; ls testbenches/xschem/; cd /home/user/gf180_cm_ip__single2diff2single && ls testbenches/ testbenches/xschem 2>/dev/null; ls scripts/g2slot/
+```
+
+</details>
+
+Top sheet is committed and pushed (`81b5281d`, 0 mismatches). Now building the testbenches in `testbenches/xschem/`, starting from the IHP `_tb_tran` sheet.
+
+*[Read IHP testbench and local tb rc (in the cloud container; 198 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && cat testbenches/xschem/sg13cmos5l_cm_ip__single2diff2single_tb_tran.sch | head -150; ls testbenches/xschem/plot_simulations; cd /home/user/gf180_cm_ip__single2diff2single; cat testbenches/xschem/xschemrc; ls testbenches/xschem/plot_simulations
+```
+
+</details>
+
+*[Show IHP testbench instances and code (in the cloud container; 206 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && sed -n 150,400p testbenches/xschem/sg13cmos5l_cm_ip__single2diff2single_tb_tran.sch | grep -v "^N "
+```
+
+</details>
+
+*[Read slot modes deck builder (in the cloud container; 102 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && sed -n 1,200p slot_modes.py
+```
+
+</details>
+
+*[Survey draw_logic structure (in the cloud container; 46 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+wc -l draw_logic.py xs.py && grep -n "^def \|^    def \|^[A-Z_]* = " draw_logic.py | head -60 && sed -n 1,30p draw_logic.py
+```
+
+</details>
+
+*[Inspect netlist helper (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+import sys; sys.path.insert(0,'scripts/g2slot'); import xs, re
+sch='schematic/xschem/gf180_cm_ip__single2diff2single.sch'
+out='/var/tmp/claude-0/top_net.spice'
+import inspect; print(inspect.signature(xs.xschem_netlist))
+EOF
+grep -n "def xschem_netlist" -A25 scripts/g2slot/xs.py | head -40
+```
+
+</details>
+
+*[Netlist top sheet, list undefined subckts (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys, re; sys.path.insert(0,'scripts/g2slot'); import xs
+net=xs.xschem_netlist('schematic/xschem/gf180_cm_ip__single2diff2single.sch')
+t=open(net).read()
+defs=set(re.findall(r'^\.subckt (\S+)', t, re.M|re.I))
+used={}
+for l in t.split('\n'):
+    if l[:1] in 'xX':
+        c=l.split()
+        cell=[w for w in c[1:] if '=' not in w][-1]
+        used[cell]=used.get(cell,0)+1
+print('defined', sorted(defs))
+print('undefined', {k:v for k,v in used.items() if k not in defs})
+print(len(t.split('\n')), 'lines'); print(net)
+print([l for l in t.split('\n') if l.startswith('.inc') or l.startswith('.lib')])
+EOF
+```
+
+</details>
+
+Checking which subcircuits the top sheet's hierarchical netlist actually defines, so the testbenches can simulate from it.
+
+*[Netlist top sheet, list undefined subckts (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys, re; sys.path.insert(0,'scripts/g2slot'); import xs
+net=xs.xschem_netlist('schematic/xschem/gf180_cm_ip__single2diff2single.sch')
+t=open(net).read().replace('\n+',' ')
+defs=set(re.findall(r'^\.subckt (\S+)', t, re.M|re.I))
+used={}
+for l in t.split('\n'):
+    if l[:1] in 'xX':
+        c=[w for w in l.split()[1:] if '=' not in w]
+        if not c: continue
+        used[c[-1]]=used.get(c[-1],0)+1
+print('defined', sorted(defs))
+print('undefined', {k:v for k,v in used.items() if k not in defs})
+print(len(t.split('\n')), 'lines', net)
+EOF
+```
+
+</details>
+
+*[Locate std_inv_2 and model definitions (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/glue/ ; ls macros/glue/std_inv_2/* 2>/dev/null; grep -n "std_inv_2" macros/slot_16/netlist/standins/glue_cells.spice | head -3; grep -il "nfet_06v0_dss" /foss/pdks/gf180mcuD/libs.tech/ngspice/*.ngspice | head; grep -n "ppolyf_u " /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice | head -3
+```
+
+</details>
+
+*[Find mode table and default values (in the cloud container; 58 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "default\b\|^| default\|vref=" docs/migration/g2-slot/SUMMARY.md | head -20; ls docs/migration/g2-slot/results/ | head -50; ls macros/glue/std_inv_2/netlist/schematic macros/glue/std_inv_2/schematic/xschem
+```
+
+</details>
+
+*[Show slot mode results and simlib header (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat docs/migration/g2-slot/results/slot_modes_3v3.txt; sed -n 1,40p scripts/g2slot/simlib.py
+```
+
+</details>
+
+*[Feasibility round-trip sim from xschem netlist (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/tb && cd /var/tmp/claude-0/tb && cp /var/tmp/tmp2m5muqly/gf180_cm_ip__single2diff2single.spice top.spice && head -5 top.spice && R=/home/user/gf180_cm_ip__single2diff2single && P=/foss/pdks/gf180mcuD/libs.tech/ngspice && cat > rt.spice <<EOF
+* round trip feasibility
+.include $P/design.ngspice
+.lib $P/sm141064.ngspice typical
+.lib $P/sm141064.ngspice res_typical
+.lib $P/sm141064.ngspice moscap_typical
+.lib $P/sm141064.ngspice bjt_typical
+.lib $P/sm141064.ngspice diode_typical
+.include /foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice
+.include $R/macros/glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice
+.include top.spice
+.option klu method=gear rshunt=1e12
+Vring vdd5v0 0 3.3
+Vddd vddd 0 3.3
+V3 vdd_3v3 0 PWL(0 0 5u 3.3)
+V5 vdd_5v0 0 PWL(0 0 5u 3.3)
+Ven enable 0 PWL(0 0 10u 0 11u 3.3)
+Vin s16_an_0 0 SIN(0.591 0.05 100k 30u)
+Rl s16_an_1 0 1k
+Cl s16_an_1 0 10p
+X1 vdd5v0 0 vddd 0 vdd_3v3 0 vdd_5v0 0 enable 0 0 0 0 0 0 0 b0 b1 b2 b3 s16_an_0 s16_an_1 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 gf180_cm_ip__single2diff2single
+Rb0 b0 0 100Meg
+Rb1 b1 0 100Meg
+Rb2 b2 0 100Meg
+Rb3 b3 0 100Meg
+.control
+tran 0.1u 60u 0 0.2u
+meas tran vo_max max v(s16_an_1) from=40u to=60u
+meas tran vo_min min v(s16_an_1) from=40u to=60u
+meas tran vo_avg avg v(s16_an_1) from=40u to=60u
+meas tran i5 avg i(V5) from=40u to=60u
+wrdata rt.txt v(s16_an_0) v(s16_an_1) v(enable)
+.endc
+.end
+EOF
+grep -n "^.subckt gf180_cm_ip__single2diff2single" -A3 top.spice | head; (time timeout 1500 ngspice -b rt.spice > rt.log 2>&1); tail -20 rt.log
+```
+
+</details>
+
+*[Check model var and std_inv_2 symbol (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "180MCU_MODELS\|set.*MODELS" /foss/pdks/gf180mcuD/libs.tech/xschem/xschemrc | head; head -12 /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_inv_2/schematic/xschem/std_inv_2.sym; grep -rn "std_inv_2" /home/user/gf180_cm_ip__single2diff2single/macros/s16_ctrl/schematic/xschem/s16_ls5.sch | head -2
+```
+
+</details>
+
+The feasibility run of the round trip through the real pads has finished. Checking its result:
+
+*[Show round-trip feasibility result (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/tasks/b60mt2uux.output | tail -5; cd /var/tmp/claude-0/tb; grep -i "error\|warning\|vo_\|i5\|timestep" rt.log | head -20
+```
+
+</details>
+
+*[Show non-redefinition log lines (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb; grep -v "redefinition" rt.log | grep -iv "^$" | tail -30
+```
+
+</details>
+
+*[Look at pad testbench sim options (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/gf180mcu_IOPadSingle2Diff/testbenches/xschem/ 2>/dev/null | head; grep -rhn "\.option\|^tran\|tran " macros/gf180mcu_IOPadSingle2Diff/testbenches/xschem/*.sch macros/gf180mcu_IOPadDiff2Single/testbenches/xschem/*.sch 2>/dev/null | sort | uniq -c | sort -rn | head
+```
+
+</details>
+
+*[Find transient pad templates and options (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rln "tran " macros/*/testbenches/xschem/*.sch verification/cace/templates/*.sch 2>/dev/null | head; grep -rh -A3 "\.option" macros/gf180mcu_IOPadDiff2Single/verification/cace/templates/*.sch 2>/dev/null | head -10; ls macros/gf180mcu_IOPadDiff2Single/verification/cace/templates/ macros/gf180mcu_IOPadSingle2Diff/verification/cace/templates/ 2>/dev/null
+```
+
+</details>
+
+*[Rerun round trip with DC supplies (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && sed -e 's/^V3 .*/V3 vdd_3v3 0 3.3/' -e 's/^V5 .*/V5 vdd_5v0 0 3.3/' -e 's/^Ven .*/Ven enable 0 PWL(0 0 2u 0 3u 3.3)/' -e 's/SIN(0.591 0.05 100k 30u)/SIN(0.591 0.05 100k 20u)/' -e 's/tran 0.1u 60u 0 0.2u/tran 0.1u 40u 0 0.2u/' -e 's/from=40u to=60u/from=30u to=40u/' rt.spice > rt2.spice && sed 's/method=gear //' rt2.spice > rt3.spice && sed -i 's/rt.txt/rt3.txt/' rt3.spice && sed -i 's/rt.txt/rt2.txt/' rt2.spice && (timeout 1500 ngspice -b rt2.spice > rt2.log 2>&1 &) ; (time timeout 1500 ngspice -b rt3.spice > rt3.log 2>&1); grep -v redefinition rt3.log | grep -i "vo_\|i5\|too small\|abort" ; grep -v redefinition rt2.log | grep -i "vo_\|i5\|too small\|abort"
+```
+
+</details>
+
+*[Update top symbol and read helper APIs (in the cloud container; 46 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 - <<'EOF'
+p='make_syms.py'; s=open(p).read()
+s=s.replace('''{"s16_an_0": "R", "s16_an_1": "R", **{f"dig_out{i}": "R" for i in range(12)}},''','''{"s16_an_0": "L", "s16_an_1": "R", **{f"dig_out{i}": "R" for i in range(12)}},''')
+s=s.replace('PITCH = {"slot_16": 40}','PITCH = {"slot_16": 40, "gf180_cm_ip__single2diff2single": 40}')
+open(p,'w').write(s)
+EOF
+python3 make_syms.py gf180_cm_ip__single2diff2single && python3 -c "
+import sys; sys.path.insert(0,'.'); import xs
+i=xs.sym_info_path(xs.ROOT+'/schematic/xschem/gf180_cm_ip__single2diff2single.sym'); print(i['pins'])"; grep -n "def pin_xy\|def xform\|def write_sch\|def find_sym\|def sym_info" -A6 xs.py | head -60
+```
+
+</details>
+
+*[Read generic device symbol pins and texts (in the cloud container; 68 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/foss/tools/xschem/share/xschem/xschem_library/devices; grep -v "^L\|^A\|^P" $D/vsource.sym; grep "^B 5\|^T" $D/gnd.sym $D/res.sym $D/capa.sym $D/noconn.sym $D/lab_pin.sym $D/code_shown.sym $D/launcher.sym 2>/dev/null | head -30
+```
+
+</details>
+
+*[Show results of both reruns (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/tasks/brho5dvu8.output | grep -v redefin | tail; cd /var/tmp/claude-0/tb; for f in rt2 rt3; do echo == $f; grep -v redefinition $f.log | grep -i "vo_\|i5 \|too small\|abort\|real\|elapsed"; done
+```
+
+</details>
+
+*[Read moscap model subckt (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+P=/foss/pdks/gf180mcuD/libs.tech/ngspice; grep -n "^.subckt cap_nmos_06v0 \|^.subckt cap_nmos_06v0_b " -A14 $P/sm141064.ngspice | head -40; grep -n "cap_nmos_06v0" /var/tmp/claude-0/tb/top.spice | head
+```
+
+</details>
+
+*[Round trip with linear moscap stand-ins (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && sed -e '/moscap_typical/d' -e 's/rt2.txt/rt4.txt/' rt2.spice > rt4.spice && python3 - <<'EOF'
+s=open('/var/tmp/claude-0/tb/rt4.spice').read()
+stand = """* linear stand-ins for the MOS capacitors (the nonlinear model stops the transient): 2.1 fF/um2
+.subckt cap_nmos_06v0_b 1 2 c_length=1u c_width=1u
+C1 1 2 {2.1e-3*c_length*c_width}
+.ends
+.subckt cap_nmos_06v0 1 2 c_length=1u c_width=1u
+C1 1 2 {2.1e-3*c_length*c_width}
+.ends
+"""
+s=s.replace(".include top.spice", stand + ".include top.spice")
+open('/var/tmp/claude-0/tb/rt4.spice','w').write(s)
+EOF
+(time timeout 1500 ngspice -b rt4.spice > rt4.log 2>&1); grep -v redefinition rt4.log | grep -i "vo_\|i5 \|too small\|abort\|error" | head
+```
+
+</details>
+
+*[Check dig_out use, title symbol, rc and 5V values (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "dig_out" macros/slot_16/netlist/source/slot_16.spice | head -8; grep -n "title" scripts/g2slot/draw_logic.py scripts/g2slot/port_sheets.py | head -5; grep -n "RC_TOP\|def rc_for" -A3 scripts/g2slot/xs.py | head -12; grep "vref\|vcm" docs/migration/g2-slot/results/slot_modes_5v0.txt | head -2
+```
+
+</details>
+
+The round-trip run with linear stand-ins for the MOS capacitors has finished. Checking it:
+
+*[Show linear-cap round trip result (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -v redefin /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/tasks/b44347vr8.output | tail -12
+```
+
+</details>
+
+*[Probe internal nodes of round trip (in the cloud container; 65 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && python3 - <<'EOF'
+s=open('/var/tmp/claude-0/tb/rt4.spice').read()
+nodes=["s16_an_0","s16_an_1","x1.s16_an_0_outp","x1.s16_an_0_outn","x1.s16_an_0_vcm","x1.s16_an_0_vref","x1.s16_an_0_en_3v3","x1.s16_an_0_en_3v3_b","x1.s16_an_1_vinp","x1.s16_an_1_vinn","x1.s16_an_1_vref","x1.s16_an_1_en_3v3","x1.s16_an_1_en_3v3_b","x1.s16_an_1_iref","x1.s16_an_0_iref"]
+m="".join(f"meas tran m{i} avg v({n}) from=30u to=40u\necho NODE {n} $&m{i}\n" for i,n in enumerate(nodes))
+s=s.replace("wrdata rt4.txt", m+"wrdata rt4.txt")
+open('/var/tmp/claude-0/tb/rt5.spice','w').write(s)
+EOF
+ngspice -b rt5.spice 2>&1 | grep "^NODE"; grep -n "gf180mcu_IOPadDiff2Single\b" -A3 top.spice | head -8; grep -n "^.subckt gf180mcu_IOPadDiff2Single" -A40 top.spice | grep -v "^\*" | head -50
+```
+
+</details>
+
+*[Inspect pad cell subckts and history (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && grep -n "^.subckt gf180_cm_io__asig_out\|^.subckt d2s_sp2k\|^.subckt gf180_cm_io__asig_in\|^.subckt s2d_pad_in" -A6 top.spice | grep -v "^[0-9]*-+ *p\|ad=" | head -40; cd /home/user/gf180_cm_ip__single2diff2single && git log --oneline -3 -- macros/gf180mcu_IOPadDiff2Single/schematic/xschem/gf180mcu_IOPadDiff2Single.sch
+```
+
+</details>
+
+*[Find which asig_out symbol was resolved (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && grep -n "sym_path.*asig\|sch_path.*asig" top.spice; cd /home/user/gf180_cm_ip__single2diff2single && grep -n "asig_out" macros/gf180mcu_IOPadDiff2Single/schematic/xschem/gf180mcu_IOPadDiff2Single.sch | head -3; find . -name "gf180_cm_io__asig_out.sym" -not -path "./.git/*"
+```
+
+</details>
+
+*[Compare duplicate pad symbols and rc order (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+diff <(grep "^B 5" macros/gf180_cm_io/schematic/xschem/gf180_cm_io__asig_out.sym) <(grep "^B 5" macros/gf180mcu_IOPadDiff2Single/schematic/xschem/gf180_cm_io__asig_out.sym) | head; git log --oneline -2 -- macros/gf180_cm_io/schematic/xschem/gf180_cm_io__asig_out.sym macros/gf180mcu_IOPadDiff2Single/schematic/xschem/gf180_cm_io__asig_out.sym; cat schematic/xschem/xschemrc | grep -v "^#" | grep -v "^$" | head -40
+```
+
+</details>
+
+*[Show rest of top rc and its history (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 40,200p schematic/xschem/xschemrc | grep -v "^ *#" | grep -v "^$"; git diff a7e9be83~0 --stat -- schematic/xschem/xschemrc; git log --oneline -3 -- schematic/xschem/xschemrc
+```
+
+</details>
+
+*[List xschem library path order for top rc (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/schematic/xschem && PDK_ROOT=/foss/pdks PDK=gf180mcuD timeout 60 xschem -n -q -x --no_x --rcfile xschemrc --command 'puts "LIBPATH=$XSCHEM_LIBRARY_PATH"; exit' 2>&1 | grep LIBPATH | tr ':' '\n' > /var/tmp/claude-0/tb/libpath.txt; nl /var/tmp/claude-0/tb/libpath.txt | sed 's#/home/user/gf180_cm_ip__single2diff2single/##' | head -60
+```
+
+</details>
+
+*[Dump xschem library path to file (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+PDK_ROOT=/foss/pdks PDK=gf180mcuD timeout 60 xschem -n -q -x --no_x --rcfile xschemrc --tcl 'set ::_lp 1' --command 'set f [open /var/tmp/claude-0/tb/libpath.txt w]; puts $f $XSCHEM_LIBRARY_PATH; close $f; exit' >/dev/null 2>&1; tr ':' '\n' < /var/tmp/claude-0/tb/libpath.txt | sed 's#/home/user/gf180_cm_ip__single2diff2single/##' | nl | head -60
+```
+
+</details>
+
+*[Show pad rc library path additions (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros && grep -n "append_xschem_library_path_unique \[\|^source\|gf180_cm_io" gf180mcu_IOPadSingle2Diff/schematic/xschem/xschemrc gf180mcu_IOPadDiff2Single/schematic/xschem/xschemrc | grep -v "proc " | head -30
+```
+
+</details>
+
+*[Find symbol basename collisions across rc dirs (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import glob, os, re, collections
+dirs=["gf180mcu_IOPadSingle2Diff/schematic/xschem","gf180_cm_io/schematic/xschem","gf180mcu_IOPadDiff2Single/schematic/xschem",
+"ClassABDriver/schematic/xschem","ClassABBias/schematic/xschem","PadEnable/schematic/xschem","OgueyAebischerBias/schematic/xschem","slot_16/schematic/xschem",
+"oa_core_pd/schematic/xschem","bg_core_pd/schematic/xschem","bias_dist_pd/schematic/xschem","pad_ref_rb/schematic/xschem","s16_ctrl/schematic/xschem"]
+by=collections.defaultdict(list)
+for d in dirs:
+    for f in glob.glob(d+"/*.sym"):
+        by[os.path.basename(f)].append(f)
+for b,fs in by.items():
+    if len(fs)>1:
+        pins=[tuple(re.findall(r"^B 5 .*$",open(f).read(),re.M)) for f in fs]
+        print(b, "SAME" if len(set(pins))==1 else "DIFFERENT PINS", fs)
+EOF
+```
+
+</details>
+
+*[Inspect unit_r2 collision (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -l "unit_r2" */schematic/xschem/*.sch; for d in gf180mcu_IOPadSingle2Diff gf180mcu_IOPadDiff2Single; do echo "== $d"; grep "^B 5" $d/schematic/xschem/unit_r2.sym; grep -c "" $d/schematic/xschem/unit_r2.sch; git log --oneline -1 -- $d/schematic/xschem/unit_r2.sym; done; grep -n "unit_r2" /var/tmp/claude-0/tb/top.spice | head
+```
+
+</details>
+
+*[Patch D2S clash in scratch, rerun round trip (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+import sys, re, shutil; sys.path.insert(0,'scripts/g2slot'); import xs
+# the D2S pad netlisted alone with its own rc (its own symbols win there)
+d='macros/gf180mcu_IOPadDiff2Single/schematic/xschem/gf180mcu_IOPadDiff2Single.sch'
+orig_rc = xs.rc_for
+xs.rc_for = lambda s: xs.ROOT+'/macros/gf180mcu_IOPadDiff2Single/schematic/xschem/xschemrc'
+net = xs.xschem_netlist(d)
+xs.rc_for = orig_rc
+t = open(net).read()
+print([l for l in t.split('\n') if l.startswith('Xpad ')])
+# rename the clashing cells inside the D2S pad netlist
+for a in ("unit_r2", "gf180_cm_io__asig_out"):
+    t = re.sub(rf'\b{a}\b', 'd2s_' + a, t)
+open('/var/tmp/claude-0/tb/d2s_fixed.spice','w').write(t)
+top = open('/var/tmp/claude-0/tb/top.spice').read()
+# drop the broken D2S pad definition from the top netlist; the fixed one is included instead
+top = re.sub(r'\.subckt gf180mcu_IOPadDiff2Single .*?\.ends\n', '', top, flags=re.S)
+open('/var/tmp/claude-0/tb/top_fixed.spice','w').write(top)
+EOF
+cd /var/tmp/claude-0/tb && grep -c "^.subckt" d2s_fixed.spice && sed -e 's#.include top.spice#.include top_fixed.spice\n.include d2s_fixed.spice#' rt5.spice > rt6.spice && (time ngspice -b rt6.spice 2>&1 | grep "^NODE\|too small\|vo_") 2>&1 | tail -20
+```
+
+</details>
+
+*[Run patched round trip and show results (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && grep -n "include" rt6.spice | head; ngspice -b rt6.spice > rt6.log 2>&1; grep -v redefin rt6.log | grep -i "^NODE\|too small\|vo_\|error\|unknown\|could not" | head -30
+```
+
+</details>
+
+*[Keep pad cell name, rerun patched round trip (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && sed -i -e 's#d2s_gf180_cm_io__asig_out\.spice#gf180_cm_io__asig_out.spice#' -e 's/\bd2s_gf180_cm_io__asig_out\b/gf180_cm_io__asig_out/g' d2s_fixed.spice && grep -n "include\|^Xpad\|unit_r2" d2s_fixed.spice | head; ngspice -b rt6.spice > rt6.log 2>&1; grep -v redefin rt6.log | grep -i "^NODE\|too small\|vo_\|error\|could not" | head -30
+```
+
+</details>
+
+*[Inspect output waveform and pad load spec (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && awk 'NR%40==1{printf "%.1fus in=%.4f out=%.4f\n",$1*1e6,$2,$4}' rt4.txt | head -50; grep -o "R[A-Za-z0-9_]* [a-z_]* [a-z0-9_]* [0-9a-zA-Z.{}\\\\]*" /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace/templates/gf180mcu_IOPadDiff2Single_tb_on.sch | head; grep -n "load\|Rl\|RL" /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace/*.yaml 2>/dev/null | head
+```
+
+</details>
+
+*[Read D2S CACE load defaults (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 100,120p /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace/*.yaml; grep -n "en_delay\|tdel\|delay" /var/tmp/claude-0/tb/d2s_fixed.spice | head -5
+```
+
+</details>
+
+*[Round trip with load to 1.1 V, longer run (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && sed -e 's/^Rl s16_an_1 0 1k/Rl s16_an_1 vterm 1k\nVterm vterm 0 1.1/' -e 's/^Cl s16_an_1 0 10p/Cl s16_an_1 0 100p/' -e 's/SIN(0.591 0.05 100k 20u)/SIN(0.591 0.05 100k 40u)/' -e 's/tran 0.1u 40u 0 0.2u/tran 0.1u 80u 0 0.2u/' -e 's/from=30u to=40u/from=60u to=80u/g' rt6.spice > rt7.spice && (time ngspice -b rt7.spice > rt7.log 2>&1) 2>&1 | grep real; grep -v redefin rt7.log | grep -i "^NODE s16\|NODE x1.s16_an_0_vcm\|too small\|vo_\|i5 " | head; awk 'NR%80==1{printf "%.1fus in=%.4f out=%.4f\n",$1*1e6,$2,$4}' rt4.txt | head -30
+```
+
+</details>
+
+*[Read D2S CACE supply defaults (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace && sed -n 60,100p *.yaml | grep -A5 "vdd:\|vref:\|iref\|en_v" | head -40
+```
+
+</details>
+
+*[Read D2S tb_on template (in the cloud container; 66 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/cace/templates && grep -A30 "name=NGSPICE\|code_shown" gf180mcu_IOPadDiff2Single_tb_on.sch | head -50; grep "^C {" gf180mcu_IOPadDiff2Single_tb_on.sch | cut -c1-150
+```
+
+</details>
+
+*[D2S pad alone at vref 1.65 and 1.10 (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && head -16 rt6.spice | grep -v "^\.include top_fixed" > d2s_alone.spice && cat >> d2s_alone.spice <<'EOF'
+.option rshunt=1e12
+.param vr=1.65
+Vsup vsup 0 3.3
+Vref vref 0 {vr}
+Ven en 0 3.3
+Venb enb 0 0
+Vd dp 0 0
+Bref vsup iref I=5e-6*tanh(max(v(vsup,iref),0)/0.1)
+Rref vsup iref 100Meg
+Ep inp vref dp 0 0.5
+En inn vref dp 0 -0.5
+RL out vref 1k
+CL out 0 100p
+X1 vsup 0 vsup 0 out inp inn vref iref en enb gf180mcu_IOPadDiff2Single
+.control
+foreach v 1.65 1.10
+alterparam vr=$v
+reset
+op
+echo VREF $v OUT v(out) 
+print v(out)-v(vref)
+dc Vd -0.4 0.4 0.2
+print v(out)-v(vref)
+end
+.endc
+.end
+EOF
+grep -c "^.include" d2s_alone.spice; ngspice -b d2s_alone.spice 2>&1 | grep -v redefin | grep -i "VREF\|v(out)\|^[0-9]\|error\|= " | head -30
+```
+
+</details>
+
+*[Show deck header lines (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && sed -n 1,20p rt6.spice | grep -n "" | head -20
+```
+
+</details>
+
+*[Rerun D2S pad alone (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && { sed -n 1,15p rt6.spice; echo ".include d2s_fixed.spice"; sed -n '/^.option rshunt/,$p' d2s_alone.spice; } > d2s_alone2.spice && ngspice -b d2s_alone2.spice 2>&1 | grep -v redefin | grep -i "VREF\|v(out)\|^[0-9]\|error" | head -30
+```
+
+</details>
+
+*[Round trip with enable on from DC (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && sed -e 's/^Ven .*/Ven enable 0 3.3/' -e 's/^tran .*/op\nprint v(s16_an_1) v(x1.s16_an_0_vcm) v(x1.s16_an_1_vref)\ntran 0.1u 80u 0 0.2u/' rt7.spice > rt8.spice && ngspice -b rt8.spice 2>&1 | grep -v redefin | grep -i "^v(\|NODE s16_an_1\|vo_\|too small" | head
+```
+
+</details>
+
+*[Compare subckt definitions pads vs top netlist (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys, re; sys.path.insert(0,'scripts/g2slot'); import xs
+def alone(cell):
+    o=xs.rc_for; xs.rc_for=lambda s: f"{xs.ROOT}/macros/{cell}/schematic/xschem/xschemrc"
+    n=xs.xschem_netlist(f"macros/{cell}/schematic/xschem/{cell}.sch"); xs.rc_for=o
+    t=open(n).read().replace('\n+',' ')
+    return {m.group(1): re.sub(r'^\*.*$','',m.group(0),flags=re.M) for m in re.finditer(r'^\.subckt (\S+).*?^\.ends', t, re.M|re.S)}
+a=alone('gf180mcu_IOPadSingle2Diff'); b=alone('gf180mcu_IOPadDiff2Single')
+top=open('/var/tmp/claude-0/tb/top.spice').read().replace('\n+',' ')
+tdefs={m.group(1): re.sub(r'^\*.*$','',m.group(0),flags=re.M) for m in re.finditer(r'^\.subckt (\S+).*?^\.ends', top, re.M|re.S)}
+for k in sorted(set(a)&set(b)):
+    print("BOTH PADS:", k, "same" if a[k]==b[k] else "DIFFERENT")
+for name,d in (("S2D",a),("D2S",b)):
+    for k in d:
+        if k in tdefs and tdefs[k]!=d[k]:
+            print(f"{name} cell {k}: top netlist's definition differs from the pad's own")
+EOF
+```
+
+</details>
+
+*[Fix both D2S cells in scratch, rerun (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && python3 - <<'EOF'
+import re
+top=open('/var/tmp/claude-0/tb/top.spice').read()
+for c in ("gf180mcu_IOPadDiff2Single","d2s_mpdda_pd"):
+    top,n=re.subn(rf'\.subckt {c} .*?\.ends\n', '', top, flags=re.S); print(c,n)
+open('/var/tmp/claude-0/tb/top_fixed.spice','w').write(top)
+EOF
+ngspice -b rt8.spice 2>&1 | grep -v redefin | grep -i "^v(\|NODE s16_an_1\|vo_\|too small" | head; ngspice -b rt7.spice > rt7.log 2>&1; grep "vo_\|i5 " rt7.log
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Wrote tb_sheets.py (in the cloud container; 1 lines of output).]*
+
+*[Generate explicit measurement windows (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 - <<'EOF'
+p='tb_sheets.py'; s=open(p).read()
+# mode: explicit windows instead of control-language ifs
+a=s.index('tran 0.1u 110u 0 0.2u\nforeach'); b=s.index('write gf180_cm_ip__single2diff2single_tb_mode.raw')
+s=s[:a]+'tran 0.1u 110u 0 0.2u\n" + _windows(MODE_WIN) + "'+s[b:]
+a=s.index('tran 0.1u 140u 0 0.2u\nforeach'); b=s.index('meas tran i5pk')
+s=s[:a]+'tran 0.1u 140u 0 0.2u\n" + _windows(PUP_WIN) + "'+s[b:]
+s=s.replace('''        ctrl=r"""
+.param vring=3.3 vddd=3.3 v3=3.3 v5=3.3 vin=0.691 vterm=1.1
+.temp 27
+.option klu method=gear rshunt=1e12
+.control
+tran 0.1u 110u''','''        ctrl=r"""
+.param vring=3.3 vddd=3.3 v3=3.3 v5=3.3 vin=0.691 vterm=1.1
+.temp 27
+.option klu method=gear rshunt=1e12
+.control
+tran 0.1u 110u''')
+# the two ctrl strings now contain '" + _windows(...) + "' inside a raw string: turn them into concatenations
+s=s.replace('r"""\n.param vring=3.3 vddd=3.3 v3=3.3 v5=3.3 vin=0.691 vterm=1.1\n.temp 27\n.option klu method=gear rshunt=1e12\n.control\ntran 0.1u 110u 0 0.2u\n" + _windows(MODE_WIN) + "',
+            '(r"""\n.param vring=3.3 vddd=3.3 v3=3.3 v5=3.3 vin=0.691 vterm=1.1\n.temp 27\n.option klu method=gear rshunt=1e12\n.control\ntran 0.1u 110u 0 0.2u\n""" + _windows(MODE_WIN) + r"""')
+s=s.replace('r"""\n.param vring=3.3 vddd=3.3 v3=3.3 v5=3.3 vin=0.691 vterm=1.1\n.temp 27\n.option klu method=gear rshunt=1e12\n.control\ntran 0.1u 140u 0 0.2u\n" + _windows(PUP_WIN) + "',
+            '(r"""\n.param vring=3.3 vddd=3.3 v3=3.3 v5=3.3 vin=0.691 vterm=1.1\n.temp 27\n.option klu method=gear rshunt=1e12\n.control\ntran 0.1u 140u 0 0.2u\n""" + _windows(PUP_WIN) + r"""')
+s=s.replace('write gf180_cm_ip__single2diff2single_tb_mode.raw\n.endc\n"""),','write gf180_cm_ip__single2diff2single_tb_mode.raw\n.endc\n""")),')
+s=s.replace('write gf180_cm_ip__single2diff2single_tb_powerup.raw\n.endc\n"""),','write gf180_cm_ip__single2diff2single_tb_powerup.raw\n.endc\n""")),')
+s=s.replace('''def _meas_avg(name, expr, t0, t1):
+    return f"meas tran {name} avg {expr} from={t0} to={t1}\\n"
+''','''MODE_WIN = [("default", 20, [("out_minus_vcm", "v(s16_an_1)-v(x1.s16_an_0_vcm)"), ("bus0", "v(analog_bus0)"),
+             ("bus1", "v(analog_bus1)"), ("en_3v3", "v(x1.s16_an_0_en_3v3)"), ("I5_uA", "-1e6*i(V5)")])]
+MODE_WIN = [(n, t, MODE_WIN[0][2]) for n, t in (("default", 20), ("mon", 40), ("swap", 60), ("bg_select", 80),
+                                                  ("disabled", 100))]
+PUP_WIN = [(n, t, [("I5_uA", "-1e6*i(V5)"), ("I3_uA", "-1e6*i(V3)"), ("s16_an_1", "v(s16_an_1)"),
+                   ("vcm", "v(x1.s16_an_0_vcm)"), ("en_3v3", "v(x1.s16_an_0_en_3v3)")])
+           for n, t in (("v5_on_v3_off", 30), ("all_on_enabled", 85), ("after_v3_drop", 125))]
+
+def _windows(wins, span=9):
+    """one 'meas avg' per quantity and window; one RESULT line per window"""
+    out = []
+    for i, (name, t0, qs) in enumerate(wins):
+        for j, (q, e) in enumerate(qs):
+            out.append(f"meas tran w{i}q{j} avg {e} from={t0}u to={t0 + span}u")
+        out.append(f"echo RESULT {name} ({t0}-{t0 + span} us) " + " ".join(f"{q} $&w{i}q{j}" for j, (q, _) in enumerate(qs)))
+    return "\\n".join(out) + "\\n"
+''')
+s=s.replace('CTRL_X0, CTRL_PITCH = 800, 200','CTRL_X0, CTRL_PITCH = 720, 180')
+s=s.replace('s.inst("devices/noconn.sym", f"l{s.n}", px, py, 0, 1)','s.inst("devices/noconn.sym", f"l{s.n}", px, py, 2, 0)')
+s=s.replace('meas tran i5pk max i(V5) from=5u to=40u\nlet i5pku = -i5pk * 1e6\necho RESULT peak_while_3v3_off I_vdd_5v0_min_sink $&i5pku uA\n',
+            'meas tran i5pk min i(V5) from=5u to=40u\nlet i5pku = -i5pk * 1e6\necho RESULT peak I(vdd_5v0) while vdd_3v3 is off $&i5pku uA\n')
+open(p,'w').write(s)
+EOF
+python3 -c "
+import sys; sys.path.insert(0,'.'); import tb_sheets as t
+print(t.TB['mode']['ctrl']); print(t.TB['powerup']['ctrl'][-900:])"
+```
+
+</details>
+
+*[Use let vectors, draw and check all three (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='tb_sheets.py'; s=open(p).read()
+old=s[s.index('def _windows'):s.index('return "\\n".join(out) + "\\n"')]
+new='''def _windows(wins, span=9):
+    """one vector per quantity (let), one 'meas avg' per quantity and window, one RESULT line per window"""
+    out = [f"let {q} = {e}" for q, e in wins[0][2]]
+    for i, (name, t0, qs) in enumerate(wins):
+        for j, (q, _) in enumerate(qs):
+            out.append(f"meas tran w{i}q{j} avg {q} from={t0}u to={t0 + span}u")
+        out.append(f"echo RESULT {name} ({t0}-{t0 + span} us) " + " ".join(f"{q} $&w{i}q{j}" for j, (q, _) in enumerate(qs)))
+    '''
+s=s.replace(old,new)
+s=s.replace('("out_minus_vcm", "v(s16_an_1)-v(x1.s16_an_0_vcm)")','("out_minus_vcm", "v(s16_an_1)-v(x1.s16_an_0_vcm)")')
+s=s.replace('("I5_uA", "-1e6*i(V5)")','("i5_ua", "-1e6*i(V5)")').replace('("I3_uA", "-1e6*i(V3)")','("i3_ua", "-1e6*i(V3)")')
+s=s.replace('("s16_an_1", "v(s16_an_1)")','("vout", "v(s16_an_1)")').replace('("vcm", "v(x1.s16_an_0_vcm)")','("vcm_s", "v(x1.s16_an_0_vcm)")')
+s=s.replace('("en_3v3", "v(x1.s16_an_0_en_3v3)")','("en3", "v(x1.s16_an_0_en_3v3)")').replace('("bus0", "v(analog_bus0)")','("vbus0", "v(analog_bus0)")').replace('("bus1", "v(analog_bus1)")','("vbus1", "v(analog_bus1)")')
+open(p,'w').write(s)
+EOF
+python3 tb_sheets.py tran mode powerup --draw-only
+```
+
+</details>
+
+*[Mutation test the checker, inspect netlist (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys; sys.path.insert(0,'.'); import tb_sheets as t
+p, want = t.build('tran'); net = f"{t.SIMDIR}/gf180_cm_ip__single2diff2single_tb_tran.spice"
+want['Vin']['p']='dig_in6'; want['x1']['vdd_3v3']='vddd'
+print(t.check(net, want)[0])
+# geometric mutation: move the Vin source 20 units so its + no longer touches its wire
+s=open(p).read().replace('C {devices/vsource.sym} 2160 -300','C {devices/vsource.sym} 2180 -300')
+open(p,'w').write(s); n2=t.netlist(p); p2,w2=t.build.__wrapped__('tran') if hasattr(t.build,'__wrapped__') else (None,None)
+EOF
+grep -n "^Vin\|^x1\|^V5\|^RL\|^\.include\|^\.lib" ../../testbenches/xschem/simulations/gf180_cm_ip__single2diff2single_tb_tran.spice | cut -c1-200 | head -20
+```
+
+</details>
+
+*[Show context of second include (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && sed -n 685,693p testbenches/xschem/simulations/gf180_cm_ip__single2diff2single_tb_tran.spice
+```
+
+</details>
+
+*[Run all three testbenches in parallel (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 - <<'EOF'
+p='tb_sheets.py'; s=open(p).read()
+s=s.replace("* standard cells of the slot glue (gf180mcu_as_sc_mcu7t3v3) and the std_inv_2 glue cell (no netlistable sheet)\n","* standard cells of the slot glue (gf180mcu_as_sc_mcu7t3v3); std_inv_2 comes in through its symbol's spice_sym_def\n")
+s=s.replace(".include [file normalize [xschem get current_dirname]/../../macros/glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice]\n","")
+open(p,'w').write(s)
+EOF
+for k in tran mode powerup; do (python3 tb_sheets.py $k > /var/tmp/claude-0/tb/run_$k.txt 2>&1 &); done; sleep 1; echo started
+```
+
+</details>
+
+The three testbench sheets are drawn and check clean (0 mismatches, and the checker catches deliberate mutations). Their simulations are running in parallel; rendering the sheets meanwhile.
+
+*[Render the three testbench sheets (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && mkdir -p testbenches/xschem/render && for k in tran mode powerup; do timeout 200 ./scripts/g2slot/render_sheet.sh testbenches/xschem/gf180_cm_ip__single2diff2single_tb_$k.sch testbenches/xschem/render/gf180_cm_ip__single2diff2single_tb_$k.png; done; ls -la testbenches/xschem/render; cat /var/tmp/claude-0/tb/run_*.txt
+```
+
+</details>
+
+*[Read gf180_cm_ip__single2diff2single_tb_tran.png (in the cloud container; image shown to the assistant).]*
+
+*[Check gitignore for simulations, poll results (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat .gitignore 2>/dev/null | head -20; git check-ignore -v testbenches/xschem/simulations/x.spice; cat /var/tmp/claude-0/tb/run_*.txt | grep -v "^testbenches"
+```
+
+</details>
+
+*[Add bus meters and pad-fix rerun, run all (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 - <<'EOF'
+p='tb_sheets.py'; s=open(p).read()
+s=s.replace('DX, DY = 2560, -900          # DUT origin','DX, DY = 3280, -900          # DUT origin')
+s=s.replace('CTRL = ["enable"] + [f"dig_in{k}" for k in range(7)] + ["s16_an_0"]',
+            'CTRL = ["enable"] + [f"dig_in{k}" for k in range(7)] + [f"analog_bus{k}" for k in range(4)] + ["s16_an_0"]')
+s=s.replace('SRC_NAME = {"enable": "Ven", "s16_an_0": "Vin", **{f"dig_in{k}": f"Vd{k}" for k in range(7)}}',
+            'SRC_NAME = {"enable": "Ven", "s16_an_0": "Vin", **{f"dig_in{k}": f"Vd{k}" for k in range(7)},\n'
+            '            **{f"analog_bus{k}": f"Rb{k}" for k in range(4)}}   # Rb: 100 MOhm meters on the bus pins, as in the slot decks')
+s=s.replace('''        s.inst("devices/vsource.sym", name, x, SRC_Y, props=f'value="{spec["src"][name]}"', nets={"p": net, "m": "GND"})
+        s.wire(x, SRC_Y - 30, x, py, net)
+        s.wire(x, py, px, py, net)''','''        if name.startswith("Rb"):
+            s.inst("devices/res.sym", name, x, SRC_Y, props="value=100Meg\\nm=1", nets={"P": net, "M": "GND"})
+        else:
+            s.inst("devices/vsource.sym", name, x, SRC_Y, props=f'value="{spec["src"][name]}"', nets={"p": net, "m": "GND"})
+        s.wire(x, SRC_Y - 30, x, py, net)
+        s.wire(x, py, px, py, net)''')
+a=s.index('    # ---- analog buses: probe labels on short stubs'); b=s.index('    # ---- dig_out: not connected')
+s=s[:a]+s[b:]
+s=s.replace('s.inst("devices/launcher.sym", "h1", 3000,','s.inst("devices/launcher.sym", "h1", 3600,').replace('s.inst("devices/launcher.sym", "h2", 3000,','s.inst("devices/launcher.sym", "h2", 3600,')
+s=s.replace('s.inst("devices/code_shown.sym", "NGSPICE", 1500, -60,','s.inst("devices/code_shown.sym", "NGSPICE", 1700, -60,')
+# pad-clash workaround for the report (scratch netlist next to the real one, never used by the sheet)
+s=s.replace('''def simulate(net_path):''','''def padfix(net_path):
+    """SCRATCH WORKAROUND, for the report only: the pad symbol name clashes (unit_r2.sym in both pads,
+    gf180_cm_io__asig_out.sym in macros/gf180_cm_io and in the D2S pad) break the D2S pad inside the top hierarchy.
+    Writes <tb>_padfix.spice: the top-level netlist with the D2S pad and d2s_mpdda_pd replaced by the D2S pad netlisted
+    with its own xschemrc (its own symbols), unit_r2 renamed d2s_unit_r2 there. Obsolete once the pads rename the cells."""
+    d2s = "gf180mcu_IOPadDiff2Single"
+    rc0 = xs.rc_for
+    xs.rc_for = lambda sch: f"{xs.ROOT}/macros/{d2s}/schematic/xschem/xschemrc"
+    try:
+        alone = open(xs.xschem_netlist(f"{xs.ROOT}/macros/{d2s}/schematic/xschem/{d2s}.sch")).read()
+    finally:
+        xs.rc_for = rc0
+    alone = re.sub(r"^\\.end\\s*$", "", re.sub(r"\\bunit_r2\\b", "d2s_unit_r2", alone), flags=re.M)
+    txt = open(net_path).read()
+    for c in (d2s, "d2s_mpdda_pd"):
+        txt, n = re.subn(rf"^\\.subckt {c} .*?^\\.ends\\n", "", txt, flags=re.S | re.M)
+        assert n == 1, c
+    txt = re.sub(r"^\\.end\\s*$", "* ---- D2S pad netlisted alone (pad-clash workaround)\\n" + alone + "\\n.end", txt, flags=re.M)
+    out = net_path[:-6] + "_padfix.spice"
+    open(out, "w").write(txt.replace(".raw\\n", "_padfix.raw\\n"))
+    return out
+
+
+def simulate(net_path):''')
+s=s.replace('''        for l in res:
+            print("  " + l, flush=True)''','''        for l in res:
+            print("  " + l, flush=True)
+        if "--padfix" in sys.argv:
+            res, out = simulate(padfix(net))
+            for l in res or ["SIM FAILED"]:
+                print("  padfix " + l, flush=True)''')
+open(p,'w').write(s)
+EOF
+grep -n "^\.end" ../../testbenches/xschem/simulations/gf180_cm_ip__single2diff2single_tb_tran.spice | head; for k in tran mode powerup; do (python3 tb_sheets.py $k --padfix > /var/tmp/claude-0/tb/run_$k.txt 2>&1 &); done; echo ok
+```
+
+</details>
+
+*[Wait briefly and show testbench results (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 45; cat /var/tmp/claude-0/tb/run_*.txt
+```
+
+</details>
+
+*[Wait for all testbench runs to finish (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && until [ $(grep -h "padfix" run_*.txt 2>/dev/null | wc -l) -ge 9 ] || [ $(grep -hc "FAIL\|Error\|Traceback" run_*.txt | paste -sd+ | bc) -gt 0 ]; do sleep 3; done; cat run_*.txt
+```
+
+</details>
+
+*[Diagnose padfix simulation failure (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/testbenches/xschem/simulations && ngspice -b gf180_cm_ip__single2diff2single_tb_tran_padfix.spice 2>&1 | grep -v redefin | grep -i "error\|too small\|abort\|unknown\|warning" | head -10
+```
+
+</details>
+
+*[Compare padfix deck to working scratch deck (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^\.lib\|^\.include\|^\.subckt cap_\|^\.option\|^\.param\|^\.temp" gf180_cm_ip__single2diff2single_tb_tran_padfix.spice | head -30; diff <(grep -v "^\*" /var/tmp/claude-0/tb/d2s_fixed.spice | head -200) <(sed -n '/D2S pad netlisted alone/,$p' gf180_cm_ip__single2diff2single_tb_tran_padfix.spice | grep -v "^\*" | head -200) | head
+```
+
+</details>
+
+*[Try solver variants on padfix deck (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=gf180_cm_ip__single2diff2single_tb_tran_padfix.spice; for v in "a:s/method=gear //" "b:s/rshunt=1e12/rshunt=1e12 reltol=1e-4 abstol=1e-12/" "c:s/^Ven enable GND pwl(0 0 2u 0 3u {v3})/Ven enable GND pwl(0 0 2u 0 7u {v3})/" "d:s/klu method=gear/klu method=gear gmin=1e-12 itl4=50/"; do n=${v%%:*}; sed "${v#*:}" $f > /var/tmp/claude-0/tb/pf_$n.spice; (cd /var/tmp/claude-0/tb && timeout 300 ngspice -b pf_$n.spice 2>&1 | grep -v redefin | grep "RESULT\|too small" | sed "s/^/$n: /" | cut -c1-200 &); done; grep -n "^Ven" $f
+```
+
+</details>
+
+The pad-fix rerun stalls at the enable edge ("timestep too small" in the D2S pad cell). I'm trying solver variants to get a clean number:
+
+*[Run solver variants and collect results (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && for n in a b c d; do (timeout 300 ngspice -b pf_$n.spice > pf_$n.log 2>&1 &); done; until [ $(ls pf_?.log 2>/dev/null | wc -l) -eq 4 ] && ! pgrep -f "ngspice -b pf_" >/dev/null; do sleep 3; done; for n in a b c d; do echo "== $n"; grep -v redefin pf_$n.log | grep "RESULT\|too small" | cut -c1-220; done
+```
+
+</details>
+
+*[Rerun working deck, diff subckts with padfix (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && ngspice -b rt7.spice 2>&1 | grep "vo_max\|too small"; python3 - <<'EOF'
+import re
+def subs(t):
+    t=t.replace('\n+',' ')
+    return {m.group(1): re.sub(r'^\*.*\n','',m.group(0),flags=re.M) for m in re.finditer(r'^\.subckt (\S+).*?^\.ends', t, re.M|re.S)}
+a=open('/var/tmp/claude-0/tb/top_fixed.spice').read()+open('/var/tmp/claude-0/tb/d2s_fixed.spice').read()
+b=open('/home/user/gf180_cm_ip__single2diff2single/testbenches/xschem/simulations/gf180_cm_ip__single2diff2single_tb_tran_padfix.spice').read()
+A,B=subs(a),subs(b)
+for k in sorted(set(A)|set(B)):
+    if A.get(k)!=B.get(k): print("differs:",k, k in A, k in B)
+EOF
+```
+
+</details>
+
+*[Try tolerance and enable-DC variants (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/tb && f=/home/user/gf180_cm_ip__single2diff2single/testbenches/xschem/simulations/gf180_cm_ip__single2diff2single_tb_tran_padfix.spice; i=0; for v in "s/rshunt=1e12/rshunt=1e12 reltol=1e-3 abstol=1e-10 vntol=1e-5 chgtol=1e-14/" "s/rshunt=1e12/rshunt=1e9/" "s/tran 0.1u 80u 0 0.2u/tran 0.01u 80u 0 0.05u/" "s/klu method=gear/klu method=gear maxord=2 trtol=1/" "s/^Ven enable GND pwl(0 0 2u 0 3u {v3})/Ven enable GND {v3}/"; do i=$((i+1)); sed "$v" $f > pg_$i.spice; (timeout 400 ngspice -b pg_$i.spice > pg_$i.log 2>&1 &); done; until ! pgrep -f "ngspice -b pg_" >/dev/null; do sleep 3; done; for i in 1 2 3 4 5; do echo "== $i"; grep -v redefin pg_$i.log | grep "RESULT\|doAnalyses" | sed 's/.*doAnalyses/doAnalyses/' | cut -c1-200; done
+```
+
+</details>
+
+*[Enable DC in round trip, rerun, re-render (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 - <<'EOF'
+p='tb_sheets.py'; s=open(p).read()
+s=s.replace('''"Ven": "pwl(0 0 2u 0 3u \\\\{v3\\\\})", "Vin": "sin(\\\\{vin\\\\} 50m 100k 40u)",''','''"Ven": "\\\\{v3\\\\}", "Vin": "sin(\\\\{vin\\\\} 50m 100k 40u)",''')
+s=s.replace('''        notes=["Supplies DC (ring vdd5v0 / vddd / vdd_3v3 / vdd_5v0 = 3.3 V, parameters in the NGSPICE block); enable "
+               "steps at 2 us; the sine (0.591 V = vref, 50 mV, 100 kHz) starts at 40 us.",''','''        notes=["Supplies DC (ring vdd5v0 / vddd / vdd_3v3 / vdd_5v0 = 3.3 V, parameters in the NGSPICE block); enable "
+               "DC high (the run starts from the enabled operating point; enable edges are in the _mode / _powerup "
+               "testbenches); the sine (0.591 V = vref, 50 mV, 100 kHz) starts at 40 us.",''')
+open(p,'w').write(s)
+EOF
+grep -n '"Ven": "' tb_sheets.py; python3 tb_sheets.py tran --padfix; cd ../.. && for k in tran mode powerup; do timeout 200 ./scripts/g2slot/render_sheet.sh testbenches/xschem/gf180_cm_ip__single2diff2single_tb_$k.sch testbenches/xschem/render/gf180_cm_ip__single2diff2single_tb_$k.png; done; ls testbenches/xschem/render
+```
+
+</details>
+
+*[Read gf180_cm_ip__single2diff2single_tb_powerup.png (in the cloud container; image shown to the assistant).]*
+
+*[Fix note, rerun mode and power-up, status (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 - <<'EOF'
+p='tb_sheets.py'; s=open(p).read()
+s=s.replace('"drop the references stay on (about 34 uA from vdd_5v0) until vdd_5v0 goes."','"drop the references stay on (I(vdd_5v0) stays near its enabled value) until vdd_5v0 goes."')
+open(p,'w').write(s)
+EOF
+python3 tb_sheets.py mode powerup > /var/tmp/claude-0/tb/run_mp.txt 2>&1; cat /var/tmp/claude-0/tb/run_mp.txt; cd ../.. && timeout 200 ./scripts/g2slot/render_sheet.sh testbenches/xschem/gf180_cm_ip__single2diff2single_tb_powerup.sch testbenches/xschem/render/gf180_cm_ip__single2diff2single_tb_powerup.png; git status --short
+```
+
+</details>
+
+*[Add D2S input probe to mode testbench (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 - <<'EOF'
+p='tb_sheets.py'; s=open(p).read()
+s=s.replace('''MODE_WIN = [("default", 20, [("out_minus_vcm", "v(s16_an_1)-v(x1.s16_an_0_vcm)"),''','''MODE_WIN = [("default", 20, [("out_minus_vcm", "v(s16_an_1)-v(x1.s16_an_0_vcm)"),
+             ("d2s_in", "v(x1.s16_an_1_vinp)-v(x1.s16_an_1_vinn)"),''')
+open(p,'w').write(s)
+EOF
+python3 tb_sheets.py mode; cd ../.. && timeout 200 ./scripts/g2slot/render_sheet.sh testbenches/xschem/gf180_cm_ip__single2diff2single_tb_mode.sch testbenches/xschem/render/gf180_cm_ip__single2diff2single_tb_mode.png
+```
+
+</details>
+
+*[Write results, commit and push testbenches (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > docs/migration/g2-slot/results/testbenches.txt <<'EOF'
+Project-top testbenches (testbenches/xschem/), typical corner, 27 C, all supplies 3.3 V. 2026-12-02.
+Generator: scripts/g2slot/tb_sheets.py. Each sheet is netlisted back with xschem and every instance is compared with the table the
+sheet was drawn from: 21 instances each, 0 mismatches. The checker was mutation-tested: a wrong net name is reported, and so is a source moved off its wire.
+
+To netlist and simulate (from the repository root):
+  xschem -n -s -q -x --no_x --rcfile testbenches/xschem/xschemrc -o testbenches/xschem/simulations \
+         testbenches/xschem/gf180_cm_ip__single2diff2single_tb_<kind>.sch
+  cd testbenches/xschem/simulations && ngspice -b gf180_cm_ip__single2diff2single_tb_<kind>.spice   # prints RESULT lines
+(or: python3 scripts/g2slot/tb_sheets.py [tran mode powerup] [--padfix]). Each run takes a few seconds.
+
+KNOWN BLOCKER (pads, not the slot): in the combined hierarchy, the D2S pad is mis-wired by two symbol name clashes.
+ - unit_r2.sym exists in both gf180mcu_IOPadSingle2Diff and gf180mcu_IOPadDiff2Single, with different pins and contents.
+ - gf180_cm_io__asig_out.sym exists in macros/gf180_cm_io and in macros/gf180mcu_IOPadDiff2Single, with different pin positions.
+In the sheet netlists, s16_an_1 therefore only sees the load (it sits at the 1.1 V termination).
+--padfix writes <tb>_padfix.spice: the same netlist with the D2S pad netlisted alone (its own rc, unit_r2 -> d2s_unit_r2). It is a scratch workaround and is not used by the sheets.
+
+tran (round trip; enable DC on, sine 0.591 V +- 50 mV at 100 kHz into s16_an_0, load 1 kOhm to 1.1 V || 100 pF)
+  sheet netlist: RESULT gain 0 offset_to_vcm -0.003725 V vcm 1.10373 V I_vdd_5v0 43.7546 uA I_vdd_3v3 1.2554 uA   (D2S broken)
+  --padfix     : RESULT gain 0.997001 offset_to_vcm -0.000345 V vcm 1.10373 V I_vdd_5v0 43.7546 uA I_vdd_3v3 1.2554 uA
+
+mode (input DC 0.691 V = vref + 0.1 V; d2s_in = the D2S pad's vinp - vinn, i.e. the S2D outputs after the slot's switch matrix)
+  default   (20-29 us)  d2s_in +0.198  bus0 0.001  bus1 0.001  en_3v3 3.29  I(vdd_5v0) 43.78 uA
+  mon       (40-49 us)  d2s_in +0.199  bus0 1.204  bus1 1.006  en_3v3 3.29  I(vdd_5v0) 43.75 uA
+  swap      (60-69 us)  d2s_in -0.199  bus0 0.001  bus1 0.001  en_3v3 3.29  I(vdd_5v0) 43.75 uA
+  bg_select (80-89 us)  d2s_in +0.171 (vref 0.605 V with the bandgap)    en_3v3 3.29  I(vdd_5v0) 42.09 uA
+  disabled  (100-109 us)                                       en_3v3 0.00  I(vdd_5v0) 0.20 uA
+  (out_minus_vcm is -0.004 V in every window: the D2S pad is broken by the name clashes. The --padfix run stops at the first
+   enable edge with "timestep too small" inside the D2S pad cell; the sheet netlist gets through the same edges.)
+
+powerup (ring and vddd on; vdd_5v0 ramps 5-10 us with vdd_3v3 off; vdd_3v3 40-45 us; enable 50 us; vdd_3v3 drops at 100-102 us)
+  vdd_5v0 on, vdd_3v3 off (30-39 us): I(vdd_5v0) 0.014 uA, vcm 0.000 V, en_3v3 0.00   -> power-up means off
+  peak I(vdd_5v0) while vdd_3v3 is off: 1.10 uA
+  all on, enabled         (85-94 us): I(vdd_5v0) 43.75 uA, I(vdd_3v3) 1.26 uA, vcm 1.104 V, en_3v3 3.29
+  after the vdd_3v3 drop (125-134 us): I(vdd_5v0) 38.87 uA, vcm 1.103 V, en_3v3 0.00   -> the latches hold 'on'
+  (open owner decision: keeper, see SUMMARY section 9; no keeper added)
+
+Modelling notes:
+ - cap_nmos_06v0 / cap_nmos_06v0_b use linear stand-ins of 2.1 fF/um2, as in the slot decks. With the sm141064 moscap
+   model, the transient stops at t = 0.
+ - std_inv_2 enters the netlist through the spice_sym_def of the D2S pad's std_inv_2.sym.
+EOF
+git add scripts/g2slot/tb_sheets.py scripts/g2slot/make_syms.py schematic/xschem/gf180_cm_ip__single2diff2single.sym testbenches/xschem/*.sch testbenches/xschem/render docs/migration/g2-slot/results/testbenches.txt && git commit -q -m "g2-slot: testbenches of the project top (round trip, mode/enable, power-up), drawn with wires, 0 mismatches
+
+testbenches/xschem/gf180_cm_ip__single2diff2single_tb_{tran,mode,powerup}.sch on the top symbol
+(s16_an_0 moved to the left side, 40-unit pitch), generator scripts/g2slot/tb_sheets.py, renders,
+results in docs/migration/g2-slot/results/testbenches.txt. The D2S pad is broken inside the combined
+hierarchy by two symbol name clashes (unit_r2, gf180_cm_io__asig_out), reported, not changed here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot 2>&1 | tail -2; git log --oneline -1
+```
+
+</details>
+
+*[Locate SUMMARY sections and RUNLOG (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^## " docs/migration/g2-slot/SUMMARY.md | tail -6; cd /home/user/sudel && git status --short | head; ls sudelbuecher/logs/migration/g2-slot/; tail -5 sudelbuecher/logs/migration/g2-slot/RUNLOG.md 2>/dev/null
+```
+
+</details>
+
+The testbenches are pushed (`c0fe0141`). Now updating the SUMMARY, the run log and the chat log, then reporting to the coordinator.
+
+*[Update SUMMARY and RUNLOG, push summary (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> docs/migration/g2-slot/SUMMARY.md <<'EOF'
+
+## 10. Project top sheet and testbenches (coordinator 2026-12-02 ~19:15)
+
+- **Top sheet** `schematic/xschem/gf180_cm_ip__single2diff2single.sch` / `.sym`: `slot_16`, with `gf180mcu_IOPadSingle2Diff` on
+  `s16_an[0]` and `gf180mcu_IOPadDiff2Single` on `s16_an[1]`; the slot wrapper's pins are the top-level pins. Source netlist:
+  `netlist/source/gf180_cm_ip__single2diff2single.spice`. Top-level check: 0 mismatches (`check_sheets.py`, 13 sheets). Render:
+  `schematic/xschem/render/`. The pad symbols are from `migration`; they are identical to the heads of the pad branches
+  (S2D 57651a3e, D2S d3fac75e).
+- **Testbenches** `testbenches/xschem/gf180_cm_ip__single2diff2single_tb_{tran,mode,powerup}.sch` on the top symbol. The IHP
+  repository has a single `_tb_tran`; `_mode` and `_powerup` were added. They are drawn with wires in the testbench style (`tb_sheets.py`).
+  Each is netlisted back and checked instance by instance (0 mismatches) and simulated from its xschem netlist (a few seconds
+  each). Commands and numbers: `results/testbenches.txt`. Renders: `testbenches/xschem/render/`.
+- **Blocker (pads):** two symbol name clashes mis-wire the D2S pad in the combined hierarchy.
+  - `unit_r2.sym` is in both pads, with different pins and contents.
+  - `gf180_cm_io__asig_out.sym` is in `macros/gf180_cm_io` and in the D2S pad, with different pin positions.
+
+  Each pad alone is fine. Effect: no round trip from the sheet netlist. The S2D side and the slot are correct: in mon,
+  `d2s_in` = +0.199 V, swap -0.199 V, power-up off, latches hold after a 3.3 V drop. With the D2S pad netlisted alone and
+  `unit_r2` renamed (`--padfix`, scratch only), the round trip gives gain 0.997 and offset -0.35 mV with enable on. In that
+  netlist, enable edges stop the transient inside the D2S pad cell. Fix: rename one of each pair in the pad macros; left to
+  the owners of those macros.
+EOF
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-slot/RUNLOG.md <<'EOF'
+
+### 2026-12-02 ~19:15-20:00 — project top sheet and testbenches (coordinator)
+Top sheet gf180_cm_ip__single2diff2single (slot_16 + both pads) drawn with draw_logic.py from a new source netlist
+(netlist/source/), 0 mismatches at top level; slot_16.sym at 40-unit pin pitch. Testbenches tb_tran / tb_mode / tb_powerup drawn
+by tb_sheets.py (sources in one bottom row, staircase wires, rails across the top, load right, code bottom left), each checked
+instance by instance (0 mismatches, mutation-tested) and simulated from the xschem netlist.
+Findings:
+- The sm141064 moscap (voltage-dependent C) stops the transient at t=0: linear stand-ins 2.1 fF/um2, as in the slot decks.
+- The pad symbol name clashes unit_r2 / gf180_cm_io__asig_out break the D2S pad in the combined hierarchy. Each pad's own
+  checks miss it. Reported to the coordinator; scratch --padfix gives the round trip gain 0.997.
+- With the D2S pad correct, enable edges give "timestep too small" in the D2S pad cell, so the round trip holds enable DC on.
+Results: docs/migration/g2-slot/results/testbenches.txt (claude/g2-slot c0fe0141).
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git add docs/migration/g2-slot/SUMMARY.md && git commit -q -m "g2-slot: SUMMARY section 10 (top sheet, testbenches, pad name-clash blocker)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot 2>&1 | tail -2; git log --oneline -1; ls /home/user/sudel/sudelbuecher/chatlog/ | grep g2-slot; grep -rn "export\|jsonl" /home/user/sudel/sudelbuecher/logs/migration/g2-slot/RUNLOG.md | grep -i chat | head -3
+```
+
+</details>
+
+*[Find chat log export tool and history (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user && grep -rln "jsonl" sudel/sudelbuecher/scripts gf180_cm_ip__single2diff2single/scripts 2>/dev/null | head; ls /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/scratchpad/ 2>/dev/null | head; cd sudel && git log --oneline -3 -- sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md
+```
+
+</details>
+
+*[Inspect earlier chatlog export format (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git show --stat 89abd552 | head; head -30 sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md; ls /var/tmp/claude-0/ | head; ls /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ | head
+```
+
+</details>
+
+*[Find previous export script (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls /var/tmp/claude-0/*.py /var/tmp/claude-0/*/*.py 2>/dev/null | head; grep -o "export_chat[^ ]*\|chat_export[^ ]*" /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl | sort | uniq -c | head
+```
+
+</details>
+
+*[Find export script and last invocation (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+find /home/user/sudel -name "export_chatlog.py" | head -2; grep -o '"command":"[^"]*export_chatlog.py[^"]*"' /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl | tail -2
+```
+
+</details>
+
+*[Show full previous export command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -o 'export_chatlog.py /root[^"]*' /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl | tail -1 | cut -c1-600
+```
+
+</details>
+
+*[Extract last export command from transcript (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json,re
+last=None
+for l in open('/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl'):
+    if 'export_chatlog.py /root' in l:
+        try:
+            d=json.loads(l)
+        except Exception: continue
+        for c in (d.get('message',{}).get('content') or []):
+            if isinstance(c,dict) and c.get('type')=='tool_use':
+                cmd=c.get('input',{}).get('command','')
+                if 'export_chatlog.py' in cmd: last=cmd
+m=last[last.index('python3 sudelbuecher/chatlog/export_chatlog.py'):]
+print(m[:1500])
+EOF
+```
+
+</details>
+
+Exporting the chat log with the project's exporter:
+
+*[Read exporter usage (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && sed -n 1,40p sudelbuecher/chatlog/export_chatlog.py | grep -v "^import\|^from"
+```
+
+</details>
+
+*[Export chat log and check for email fragments (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -2; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl /var/tmp/claude-0/tb/chat.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 2>&1 | tail -2; wc -l /var/tmp/claude-0/tb/chat.md sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md; grep -c "<private-email-pattern>\|gmail\|<private-email-pattern>" /var/tmp/claude-0/tb/chat.md; grep -o ".\{30\}\(<private-email-pattern>\|gmail\|hardware\.software\).\{30\}" /var/tmp/claude-0/tb/chat.md | head -5; diff <(head -12 sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md) <(head -12 /var/tmp/claude-0/tb/chat.md)
 ```
 
 </details>

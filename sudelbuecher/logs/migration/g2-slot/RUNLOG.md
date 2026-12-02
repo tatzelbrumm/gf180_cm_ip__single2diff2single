@@ -187,3 +187,15 @@ Pitfalls found: trimming every dangling wire cuts rails (now only from deleted p
 (labels silently missing); another macro's std_inv_2.sym shadowed the glue one in my lookup (now in rc order); leftover IHP wires
 under new devices (vcm_rb chain shorted to vss) - all caught by the compare. Result: 12 sheets, 0 mismatches (check_sheets.py),
 renders in render/; symbols in IHP style (outline, no filled box, owner's remark). Owner: "reasonable starting point".
+
+### 2026-12-02 ~19:15-20:00 — project top sheet and testbenches (coordinator)
+Top sheet gf180_cm_ip__single2diff2single (slot_16 + both pads) drawn with draw_logic.py from a new source netlist
+(netlist/source/), 0 mismatches at top level; slot_16.sym at 40-unit pin pitch. Testbenches tb_tran / tb_mode / tb_powerup drawn
+by tb_sheets.py (sources in one bottom row, staircase wires, rails across the top, load right, code bottom left), each checked
+instance by instance (0 mismatches, mutation-tested) and simulated from the xschem netlist.
+Findings:
+- The sm141064 moscap (voltage-dependent C) stops the transient at t=0: linear stand-ins 2.1 fF/um2, as in the slot decks.
+- The pad symbol name clashes unit_r2 / gf180_cm_io__asig_out break the D2S pad in the combined hierarchy. Each pad's own
+  checks miss it. Reported to the coordinator; scratch --padfix gives the round trip gain 0.997.
+- With the D2S pad correct, enable edges give "timestep too small" in the D2S pad cell, so the round trip holds enable DC on.
+Results: docs/migration/g2-slot/results/testbenches.txt (claude/g2-slot c0fe0141).
