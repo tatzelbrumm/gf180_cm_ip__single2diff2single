@@ -80,17 +80,6 @@ def main():
     path = os.path.join(OUT, "gf180mcu_IOPadDiff2Single_struct.spice")
     open(path, "w").write(top)
     print(path)
-    # Magic's extraction joins DVSS to VSS through the p-substrate: both carry substrate taps (the pad's VSS straps along
-    # the cell edges, macros/gf180_cm_io/README.md; the cells' DVSS taps), and the substrate is one node. For that LVS the
-    # reference names DVSS VSS at the top level; that the two are separate in metal is checked by conn_check.py.
-    sub = re.sub(r"\bDVSS\b", "VSS", "\n".join(inst))
-    top_sub = (f"* gf180mcu_IOPadDiff2Single: structural reference, DVSS joined to VSS (substrate; lvs_ref.py)\n"
-               + "".join(v if v.endswith("\n") else v + "\n" for v in defs.values())
-               + f"\n.subckt gf180mcu_IOPadDiff2Single {ports.replace(' DVSS', '')}\n" + sub
-               + "\n.ends gf180mcu_IOPadDiff2Single\n")
-    path = os.path.join(OUT, "gf180mcu_IOPadDiff2Single_struct_sub.spice")
-    open(path, "w").write(top_sub)
-    print(path)
 
 
 if __name__ == "__main__":
