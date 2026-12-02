@@ -129,3 +129,4 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   worst cases. fault 2 (1.76 / 3.94 kA) is set by the bench's 1 mOhm in series with DVDD = 0 V: bench artefact.
   Deck PSRR (-20 log |pad / DVDD|) vs psrr.csv (also / 0.5): 6.02 dB apart, consistent (f8b5453).
 - Sent the coordinator the acceptance commands and summary paths (one message, plus a PSRR correction).
+- Coordinator: accepted by its own rerun (m1.py, enable set identical, DC / range / mismatch on the head netlist) and merged claude/g2-output-pad into migration; tb_pd / tb_drive / tb_fault taken over as these versions. Standing by.
