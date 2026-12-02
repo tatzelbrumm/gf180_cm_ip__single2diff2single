@@ -50,15 +50,11 @@ C {devices/code_shown.sym} 1800 -460 0 0 {name=NGSPICE simulator=ngspice only_to
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-<<<<<<< HEAD
-.options savecurrents method=gear reltol=1e-4 seed=CACE[CACE\{seed=12345\} + CACE\{iterations=0\}]
-=======
 * abstol 1e-12 (was 1e-15): deep-saturation points at -40 C had no operating point; results are mA
 .options savecurrents method=gear reltol=1e-4 abstol=1e-12 gmin=1e-15 seed=CACE[CACE\{seed=12345\} + CACE\{iterations=0\}]
 * itl1 / itl2 500 (default 100 / 50): the shorted-pad sink sweep at -40 C fell to gmin stepping at every point and took
 * over 25 min per run (ss 5 V); with 500 it takes 2 s (g2-output-pad, 2026-12-02)
 .options itl1=500 itl2=500
->>>>>>> origin/claude/g2-output-pad
 .option warn=1
 .control
 * ---- output range into rload to vterm at vd = +-vdbig, then the pad shorted to vterm (Rf = 1 mOhm)
