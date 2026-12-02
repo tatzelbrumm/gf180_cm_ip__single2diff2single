@@ -1,5 +1,9 @@
 {
  "nets": {
+  "XLS_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
   "bs": {
    "terminals": 4,
    "ok": true
@@ -271,17 +275,12 @@
   "vref_rb": {
    "terminals": 1,
    "ok": true
-  },
-  "XLS_in_b": {
-   "terminals": 1,
-   "ok": true
   }
  },
  "vss_stacks": 0,
- "failed": [
-  "XLS_in_b: no access on XLS_XI.Y {'net M3': 54, 'net M2': 46}"
- ],
+ "failed": [],
  "order": [
+  "XLS_in_b",
   "bs",
   "XLLD_in_b",
   "XLSB_in_b",
@@ -349,8 +348,7 @@
   "vcm_pad",
   "vcm_rb",
   "vref_pad",
-  "vref_rb",
-  "XLS_in_b"
+  "vref_rb"
  ],
  "vss_per_strip": [],
  "ports": {
@@ -441,7 +439,7 @@
   ],
   "vref_rb": 241.15
  },
- "time_s": 167.7,
+ "time_s": 174.2,
  "instances": {
   "XH1": {
    "cell": "hv_inv_1",
