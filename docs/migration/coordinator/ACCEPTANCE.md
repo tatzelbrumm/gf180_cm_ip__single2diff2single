@@ -211,3 +211,7 @@ Correction (09:50): the entry above is NOT merged. The merge stopped on a confli
 that path, which is g2-slot's design netlist; merging would replace the design by the layout reference. The checks
 above passed (the equivalence reads migration's netlist with `git show`); merge after l2-slot moves its references to
 `macros/slot_16/netlist/lvs/` and restores `netlist/source/slot_16.spice` to migration's version.
+Update (10:00): merged now. l2-slot moved its references to `macros/slot_16/netlist/lvs/` and restored the design
+netlist path (`claude/l2-slot`, 2 Dec 09:29). Coordinator rerun with the new path: slot_16 LVS COMPARISON MATCH (4
+joined pins), `lvs_equiv_all.sh`: slot / ctrl MATCH, N1..N5 MISMATCH. Slot GDS unchanged since the 09:45 checks;
+`macros/slot_16/netlist/source/slot_16.spice` unchanged by the merge.
