@@ -315,6 +315,16 @@ unchanged positions, 16 rails-only cells in runs 75 / 74 / 73, slot 15/16/17 wra
 `custom_bad 0`, 18 unbroken Metal3/4/5 bands through the segment as in the unchanged frame. `CHANGED_BUILD_FILES.md`
 regenerated (one table).
 
+### 6.5c Both pad forms (owner, 2026-12-02 03:18)
+
+`absorb=<lo>,<hi>` now takes either a 75 um pad (rails-only fill10 placed in the absorbed room, as in 6.5b) or a pad
+`75 + 10 (lo + hi)` um wide that brings its own rails (the frame only leaves the fill10 out); other widths stop
+`make config`. One commit each: `fork_patches/twoform_on_wide-custom-pads_d5634d0/`,
+`fork_patches/twoform_on_wide-custom-pads-cm_fc7262a/` (`git am` checked). Evidence [V, `outputs8/` in the notes]:
+default byte-identical (`cmp`) on both; the committed 75 um 4,4 setup generates the same `gen_padframe.tcl`; mixed test
+(`s16_an[1]` a 155 um test cell with its own rails, `s16_an[0]` 75 um, both 4,4): runs 75 / 74 / 73 as expected, the wide
+cell at 1777-1932 with its pad part at 1817-1892, all other pads unmoved, slot 15/16/17 wrapper labels unchanged.
+
 ### 6.6 Evidence
 
 | Check | Command / file | Result |
