@@ -1,5 +1,9 @@
 # Provenance of `ls_up_fs`
 
+**Not used (owner's decision, 2026-12-02 12:30 UTC):** the glue logic uses the infrastructure's level shifters
+(`lvlshift_up` of the PDK pad library, `level_shift_5v`), not IHP-style emergency shifters. The cell stays in the
+library, characterized, for reference.
+
 **Designed here** (the single authorized exception to "do not design" in `docs/launch/L1_logic_macros_TASK.md`,
 requested by the coordinator on 2026-12-01 after g2-slot showed the harness shifters latching with the slot's 3.3 V
 off). Port of `ls_up_fs` of `https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`, branch
