@@ -1,0 +1,4 @@
+segment vss3v3_5 .. s15_an[1], slot 16 pads absorb=4,4 (75 um pads + rails-only fill10 in the frame):
+(42, 0): 20 merged polygons, 18 run unbroken from y 1722.0 to 2157.0
+(46, 0): 20 merged polygons, 18 run unbroken from y 1722.0 to 2157.0
+(81, 0): 20 merged polygons, 18 run unbroken from y 1722.0 to 2157.0

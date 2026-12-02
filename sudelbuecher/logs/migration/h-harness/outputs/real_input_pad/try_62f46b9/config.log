@@ -1,0 +1,10 @@
+== config START 04:10:41 cmd: make config
+./scripts/parse_config.py
+Error:  s16_an[0] absorb=:  gf180mcu_IOPadSingle2Diff has the abutment box (-40.0, 0.0, 115.0, 350.0), not the standard (0, 0, 75, 350);  its circuits extend into the absorbed room instead
+Error:  s16_an[1] absorb=:  gf180_cm_io__asig_out_w4_4 has the abutment box (-40.0, 0.0, 115.0, 350.0), not the standard (0, 0, 75, 350);  its circuits extend into the absorbed room instead
+Done with generating project wrapper verilog netlist
+Done with generating padframe verilog netlist
+Done with generating layout Tcl script
+Error:  2 wide pad error(s) (absorb=);  the generated files are not usable.
+make: *** [Makefile:82: config] Error 1
+== rc=2

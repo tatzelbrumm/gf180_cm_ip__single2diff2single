@@ -1,0 +1,7 @@
+CUSTOM_OK gf180_cm_io__asig_in
+WIDE gf180_cm_io__asig_in_w4_4 absorbs 4 + 4 fill10
+CUSTOM_OK gf180_cm_io__asig_in_w4_4
+CUSTOM_OK gf180_cm_io__asig_out
+WIDE gf180_cm_io__asig_out_w4_4 absorbs 4 + 4 fill10
+CUSTOM_OK gf180_cm_io__asig_out_w4_4
+ABUT_SUMMARY pads 25 empty 0  custom 7 custom_bad 3

@@ -52,3 +52,61 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   en_3v3 low alone. Changed: pull-down on en_3v3 (2 x NMOS 0.5 / 50 in series, diode-connected, 0.9..1.7 uA), the
   ring-level complement en_b made inside from en_hv; en_3v3_b pin unconnected. L 100 um is outside the model bins
   ("could not find a valid modelname"), hence two 50 um devices. Replied with a preliminary vref window (tt).
+
+## 2026-12-01, evening (after the usage-limit stop at 15:41 UTC)
+
+- Second acceptance chain was stopped by the background-time limit again; nothing written after `loads`.
+- Coordinator: merged `migration` (48f64ea .. 619ef2f). Applied: tails of unit_r2 L 6 -> 4 um (and every PMOS on vbp
+  at L 4), SX / SY nf 8, CX / CY nf 4 (l1-nmos-arrays), output stage = `gf180_cm_io__asig_out` with the layout's
+  replica legs (NMOS leg 1 -> nrep = dabn, PMOS leg 2 -> prep = dabp, ana = vfb); `d2s_out.spice` and the
+  pad_cdm_block removed. Typical checks unchanged within a few percent (m1.py: I_Q 198..236 uA, PM 76..77 deg).
+- DEVICES.md re-pushed with an area section: ~12900 um2 needed vs ~7960 free; `AREA_OPTIONS.md` (what must stay,
+  what can move, extra nets, effects) for the owner's decision.
+- `show m` truncates device names to 20 characters: op-table lookups by prefix.
+- L 100 um is outside the 6 V model bins; pull-down built from two 50 um devices.
+- vcm check at 3.0 V (45 joint corners): vref 1.1 V INL <= 4.3 mV; 1.2 V INL 11.7..23.3 mV at three -40 C corners
+  (`vcm_3v0.csv`). Coordinator set vcm to 1.12 V (1.08 .. 1.15 V).
+- Results on the present sizes: corners (180 runs) all pass the 3.3 V limits at every supply (gain 0.4960 .. 0.5000,
+  INL <= 1.22 mV, I_Q 191 .. 249 uA, PM >= 68.7 deg, BW >= 1.41 MHz); loads; off (leakage <= 19 nA); stress; device
+  voltages at 5.5 V (max 5.50 V); PSRR 24.7 .. 25.5 dB at 100 kHz (marginal against 25 dB); floating-ring
+  back-powering; Monte Carlo 60 + 60 runs (offset sigma 8 mV, gain sigma 0.0003, I_Q sigma 15 uA).
+- A chain loop survived `pkill -f accept.py ...` (only its python child died) and ran mc and a duplicate drive;
+  killed by PID. Its mc ran on the present netlist and is kept.
+- Running: vref window, drive, track; then the g1-test-decks deck at vref 1.12 V.
+
+## 2026-12-01 night .. 2026-12-02
+
+- Container restarts lost the background runs twice; relaunched OA tracking + deck as one chain (2 h limit).
+- `trackoa` finished (135 runs, `verification/sim/results/track_oa.csv`, commit 7df8282): with the slot's OA reference
+  (macros/oa_core_pd + bias_dist_pd) I_Q 169..252 uA and ring 252..367 uA at 3.3 V over 45 joint corners (inside
+  150..300 / <= 400); 160..246 / 241..360 at 3.0 V; 197..278 / 285..397 at 5.0 V. Reported to the coordinator.
+- Deck (`run_deck.py ... --model design`, vref 1.12 V) stopped by the 2 h limit at about 95 % (enable_3v3 13/18,
+  enable_5v0 0/18, pd_5v0 94/96, drive_5v0 9/10). The enable runs that finished wrote "0 0 0".
+- Cause 1 (design): disabled pad leaves iref open (XTGN off); the deck's ideal 5 uA source (iref_on = 1 during
+  en low) drives the node to 73 kV. Fix: XTDI (nfet 1u / 0.7u, iref -> vss on en_b) in bias_tree_pd: iref 12 mV.
+- Cause 2 (numerics): with the fix, the disabled-state transient still stops ("timestep too small", ~100 ns, before
+  the enable edge, solver names b.xdut.xls.bls#branch); no node moves more than nV. The same case with CMA / CMB as
+  linear 0.8 pF caps runs through (t_on 0.71 us, glitch -344 mV, I_ring 292 uA, tt -40 C 3.0 V): the voltage-dependent
+  cap_nmos_06v0_b model (C = f(tanh(v)), internal branch currents ~1e9 A) is involved. Testing integration method /
+  reltol variants (debug files in /home/user/work/en_dbg, not kept).
+- Bisection of cause 2: both MOS caps linear passes; either one linear alone crawls (> 15 min, killed); method=trap,
+  reltol 1e-3, tmax 5 ns, a step-function level shifter, no savecurrents: all fail at the same time point. The cap
+  current in the raw file is quantised in steps of 2^-33..2^-27 A (difference of two ~1.9e9 A internal currents).
+  Workaround: model 'linc' (make_model_linc.py, design with CMA 0.853 pF / CMB 0.770 pF linear) for the enable
+  parameters only; commit f3cb84d.
+- Enable tests on linc (commit 7d5a862): t_on 0.67..0.92 us, ring 285..353 uA, Glitch_max <= 67 mV pass;
+  Glitch_min -331..-450 mV fails -400 mV (ss everywhere, typ -40 C at 5.x V). Mechanism from waveforms (ss -40 C
+  3.0 V): vabp settles within 0.1 us, vabn and vcn2 ~0.3 us later with the tree; b rises to 1.2 V while a is still
+  1.65..1.9 V, NMOS fingers sink first, pad 1.12 -> 0.69 V at 1.32 us. Fix options sent to the coordinator; no
+  circuit change yet.
+- Deck split into parts (--tag p1..p4) so that each stays inside the 2 h background limit; the first run had
+  never reached mm, fault and track_* (360 runs).
+- Deck p1 (DC, range, AC): all pass except IqP / IqN / Imin, which were one finger each (20 / 34 uA). Added deck
+  conditions probe_kp = 10, probe_kn = 6 (multipliers in tb_dc / tb_track, default 1); p1b rerun of dc_*, range,
+  mm: all pass (I_Q 191..251 uA, floor >= 75 uA, MC offset -14.8 .. 13.8 mV), commit 2533d14.
+- Coordinator chose fix (a). en_delay (starved inverter on vbp into a 10x10 um nfet gate cap, two squaring
+  inverters) on SA / SB only: dip gone but +1.8 V jump (ABN bridges a to the clamped b once SABP / SABN are open,
+  a pulled low through SA). With SABP / SABN also on the delayed enable: ss -40 C 3.0 / 5.5 V dip -255 / -214 mV.
+  Full set (results/linc_dly): t_on 1.04..1.40 us, Glitch_min >= -255 mV, Glitch_max <= 150 mV: all pass.
+  m1.py unchanged. BACKANNOTATION.md written. Commits 2533d14, c7e1fb6.
+- p1b / p2 netlisted before en_delay; enabled-state and power-down results unaffected (results/README.md).

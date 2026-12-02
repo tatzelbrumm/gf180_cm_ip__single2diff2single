@@ -1,0 +1,14 @@
+segment segment_s16 (0,1641.84;350,2232.16)
+(42, 0): 20 merged polygons in the window, 18 run through it from y 1722.0 to 2157.0
+   partial (0,1820.5;65.325,1888.5)
+   partial (0,1990.5;65.325,2058.5)
+(46, 0): 20 merged polygons in the window, 18 run through it from y 1722.0 to 2157.0
+   partial (0,1820.5;65.325,1888.5)
+   partial (0,1990.5;65.325,2058.5)
+(81, 0): 20 merged polygons in the window, 18 run through it from y 1722.0 to 2157.0
+   partial (0,1820.5;65.325,1888.5)
+   partial (0,1990.5;65.325,2058.5)
+baseline (unchanged frame), same window:
+(42, 0): 20 merged polygons, 18 run through
+(46, 0): 20 merged polygons, 18 run through
+(81, 0): 20 merged polygons, 18 run through

@@ -105,3 +105,45 @@ shifter latch, open problem 1. Limits not changed.
 
 **19:55 vcm recentred.** LIMIT_CHANGES revised 17:57: vcm 1.12 V within 1.08 .. 1.15 V. RVCM 216 -> 209 um:
 1.082 .. 1.144 V over all joint corners (bbf8984).
+
+**20:20 Slot modes rerun** with vcm 1.12 V (default vcm 1.085 / 1.098 / 1.124 / 1.141 V at 3.0 ss / 3.3 / 5.0 / 5.5 ff;
+all modes as before; c68d11d).
+
+**20:35 Top sheet.** `scripts/g2slot/gen_slot16_sheet.py` writes block symbols and `macros/slot_16/schematic/xschem/
+slot_16.sch` from the netlist (labels on every pin, PDK nfet_06v0, 0 V same-net sources); `check_slot16_sheet.py`
+netlists it with xschem and compares: 28 instances, MISMATCHES 0 (32d8ea1). Headless SVG export gave an empty file (no
+display); not pursued.
+
+Open at this point: input pad's vref (asked), the shifter fail-safe (l1-logic-macros), vcm margin 2.4 / 5.7 mV, the
+round-trip deck with the real pads.
+
+**20:40 Area with the drawn cells** (three L1 PRIMITIVES.md): my blocks ~15700 um2 of bare cells for the 17004 um2 strip
+(92 % before routing): does not fit; the x2.2 estimate was optimistic for long thin cells (oa_triode 113.6 x 7.5 um).
+Proposed, accepted by the coordinator (18:07 message): the bandgap group goes outside the box.
+
+**20:45 Back-annotation and bus protection.** MCS / MCL nf 2; replica NI nf 5, NBP nf 2, SF nf 2, BD / BM nf 4; bandgap
+R1A / R1B / R0 / RC and RVCM as chains of 1 x 7.90 um stripes (32 / 29 / 3 / 9 / 26): vcm 1.088 .. 1.149 V over joint
+corners, flat over temperature (same stripe); BG tracking against the pads' 4 x 36.3 um unit +-3.1 %. Bus resistors
+RB0..RB3 50 kOhm: unpowered slot, bus at 3.3 / 5.5 V: 49 / 90 uA (crit3.py extended to the bus pins). Testbench meter on
+the buses 100 MOhm (1 MOhm reads 5 % low). devices_table.py: empty-line parse bug fixed.
+
+**23:03 Worker restart**, then (coordinator's queued messages): bandgap MS1 drawn 0.36 / 60 um has no model bin
+(`could not find a valid modelname` for L 60 um) -> 2 x 0.36 / 30 um in series; start-up -0.29 .. +0.57 us. Sheet
+generator now places the bus resistors (ppolyf_u_1k_6p0 symbol, pin order M P B): 30 instances, MISMATCHES 0.
+v4 pushed (cd9e1fb); l2-slot and coordinator told.
+
+## 2026-12-02
+
+**04:53 Resumed** (coordinator: l2-slot blocked on the control row). Merged `migration` (fc64ff5).
+
+**05:00 Gate-level control.** `s16_mode` from 22 glue gates (std_inv_2 / nand2 / nor2); `ls_up_fs` (claude/l1-logic-macros
+f0f2940, not yet on migration; 108.4 x 27.5 um, static <= 38 nA, rise 5.3 us at in = 3.3 V) for every 3.3 -> 5 V crossing;
+`xgate` replaces `analog_switch_small` (its sw_lvl_shift latch is not fail-safe). First draft fed the master shifter from
+the `enable` pin directly (high with vdd_3v3 off) -> through two std_inv_2 on vdd_3v3. Glue include
+`standins/glue_cells.spice` cut from each cell's netlist (each carries the whole Avalon library).
+
+**05:30 Checks.** Mode comparison gate vs B-source, 12 cases x 4 supplies typical: functional values equal within 2 mV;
+vdd_3v3-off case now fully off (< 10 nA). Sheets s16_ctrl / s16_mode / s16_ls5 generated (`gen_ctrl_sheets.py`):
+46 instances, 0 mismatches. en_ctrl deck: vdd_5v0 static passes; fails: vdd_3v3 static 1.14 uA (ff 125 C, vdd_3v3 3.6 >
+vdd_5v0 3.0, hv_inv_1 crowbar) and disable delay 1.39 us (ls_up_fs fall). Netlist + pin list sent to l2-slot and the
+coordinator (d3d0896, d50e488).

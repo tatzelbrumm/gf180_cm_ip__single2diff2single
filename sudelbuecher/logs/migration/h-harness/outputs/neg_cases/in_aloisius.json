@@ -1,0 +1,12 @@
+{
+ "blocks": [
+  {
+   "name": "alblk",
+   "gds": "/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/neg/alblk.gds",
+   "cell": "alblk",
+   "x": 100,
+   "y": 200,
+   "role": "circuit"
+  }
+ ]
+}

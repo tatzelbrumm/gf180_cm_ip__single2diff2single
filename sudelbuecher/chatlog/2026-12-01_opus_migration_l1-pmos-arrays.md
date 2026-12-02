@@ -8,7 +8,7 @@ Session `session_01XU3KH8BuTYfMmpjvHrBBQD`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:52; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-01 19:08; later turns are not in this file.
 
 ## Turn 1 — 16:03
 
@@ -3583,7 +3583,7 @@ sed -n 11,30p docs/migration/l1-pmos-arrays/SUMMARY.md; sed -n '/## Open problem
 
 </details>
 
-*[Update summary, run log and chat export; push both branches (in the cloud container).]*
+*[Update summary, run log and chat export; push both branches (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -3637,5 +3637,689 @@ cd /home/user/sudel/sudelbuecher/chatlog && J=$(ls -t ~/.claude/projects/*/*.jso
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8BuTYfMmpjvHrBBQD" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher && git push -q origin sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
 ~~~~
+
+</details>
+
+Status: summary, run log and chat log are current and pushed. Checking whether the slot's replica redesign (DEVICES.md v3) has landed.
+
+*[Check g2-slot for DEVICES.md v3 (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-slot && git log --oneline -4 origin/claude/g2-slot && git show origin/claude/g2-slot:docs/migration/g2-slot/DEVICES.md | head -12 | tail -8; git show origin/claude/g2-slot:docs/migration/g2-slot/DEVICES.md | grep -n -i "replica\|vcm_rb\|v3" | head -20
+```
+
+</details>
+
+*[Read v3 matching groups and PMOS netlists (in the cloud container; 71 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/claude/g2-slot:docs/migration/g2-slot/DEVICES.md | sed -n 50,75p; git show origin/claude/g2-slot:macros/pad_ref_rb/netlist/source/pad_ref_rb.spice | grep -E "pfet|^\.subckt" ; git show origin/claude/g2-slot:macros/bias_dist_pd/netlist/source/bias_dist_pd.spice | grep -E "pfet|^\.subckt|^\.param"; git show origin/claude/g2-slot:macros/bg_core_pd/netlist/source/bg_core_pd.spice | grep -E "pfet|^\.param"
+```
+
+</details>
+
+*[Regenerate slot cells for DEVICES.md v3 (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/pmos_build.py'
+s=open(p).read()
+import re
+def rep(a,b):
+    global s
+    assert a in s, a[:60]
+    s=s.replace(a,b)
+rep('''    # slot, replica bias (g2-slot pad_ref_rb.spice, provisional): BP, PBNC (W 8) and the replica tails TR, BT (W 20)
+    "pmos_rb_tails": (functools.partial(pmos_slot.tail_row, [("BP", 2.0, "vbp"), ("TR", 5.0, "ts"), ("BT", 5.0, "bt"),
+                                                             ("PBNC", 2.0, "vbnc")]),
+                      dict(l=4.0, nf=4, cell_name="pmos_rb_tails"), ("ts", "vbnc")),''','''    # slot, replica bias (g2-slot DEVICES.md v3, pad_ref_rb.spice): BP, PBNC (W 8) and the replica tail BT (W 20, the
+    # pad's unit tail); TR dropped in v3
+    "pmos_rb_tails": (functools.partial(pmos_slot.tail_row, [("BP", 2.0, "vbp"), ("BT", 5.0, "bt"),
+                                                             ("PBNC", 2.0, "vbnc")]),
+                      dict(l=4.0, nf=4, cell_name="pmos_rb_tails"), ("bt", "vbnc")),''')
+rep('''    # slot, replica bias: followers MR, BA, BB and averaging diodes SU, SL1, SL2, each in its own n-well
+    "pmos_rb_tubs": (functools.partial(pmos_slot.tub_row, pmos_slot.RB_TUBS), dict(cell_name="pmos_rb_tubs"),
+                     ("BA_g", "SU_d")),''','''    # slot, replica OTA pair BA, BB (v3; the unit's input device), each in its own n-well
+    "pmos_rb_tubs": (functools.partial(pmos_slot.tub_row, pmos_slot.RB_TUBS), dict(cell_name="pmos_rb_tubs"),
+                     ("BA_g", "BB_d")),''')
+rep('''    "pmos_bg_mirror": (functools.partial(pmos_slot.mirror_array, [("PA", "ca", 4), ("PB", "cb", 4), ("PB0", "cb0", 4),
+                                                                  ("PB1", "cb1", 4), ("PB2", "cb2", 4)]),
+                       dict(rows=2, w=6.0, l=4.0, gate="vpg_bg", cell_name="pmos_bg_mirror"), ("ca", "vpg_bg")),
+    # slot, bandgap: cascodes PAC, PBC (PBC closes the diode: drain vpg_bg) and the legs' PBC0..2, W 12 L 1, 2 x 6 um
+    "pmos_bg_cascodes": (functools.partial(pmos_slot.device_row, [
+        ("PBC0", 6.0, 2, "cb0", "d0"), ("PAC", 6.0, 2, "ca", "g"), ("PBC", 6.0, 2, "cb", "vpg_bg"),
+        ("PBC1", 6.0, 2, "cb1", "d1"), ("PBC2", 6.0, 2, "cb2", "d2")]),
+        dict(gate="vpc_bg", l=1.0, cell_name="pmos_bg_cascodes"), ("g", "vpc_bg")),''','''    # (v3: + the vcm leg PBV, drain cbv); 2 x 6 slots, PA / PB innermost
+    "pmos_bg_mirror": (functools.partial(pmos_slot.mirror_array, [("PA", "ca", 4), ("PB", "cb", 4), ("PBV", "cbv", 4),
+                                                                  ("PB0", "cb0", 4), ("PB1", "cb1", 4),
+                                                                  ("PB2", "cb2", 4)]),
+                       dict(rows=2, w=6.0, l=4.0, gate="vpg_bg", cell_name="pmos_bg_mirror"), ("ca", "vpg_bg")),
+    # slot, bandgap: core cascodes PAC, PBC (PBC closes the diode: drain vpg_bg) and the vcm leg's PBCV, gate vpc_bg,
+    # W 12 L 1, 2 x 6 um
+    "pmos_bg_cascodes": (functools.partial(pmos_slot.device_row, [
+        ("PAC", 6.0, 2, "ca", "g"), ("PBC", 6.0, 2, "cb", "vpg_bg"), ("PBCV", 6.0, 2, "cbv", "ivcm")]),
+        dict(gate="vpc_bg", l=1.0, cell_name="pmos_bg_cascodes"), ("g", "vpc_bg")),
+    # slot, distribution (v3): the BG legs' cascodes PBC0..2 on the switched gate vpcl
+    "pmos_bg_leg_cascodes": (functools.partial(pmos_slot.device_row, [
+        ("PBC0", 6.0, 2, "cb0", "d0"), ("PBC1", 6.0, 2, "cb1", "d1"), ("PBC2", 6.0, 2, "cb2", "d2")]),
+        dict(gate="vpcl", l=1.0, cell_name="pmos_bg_leg_cascodes"), ("d0", "vpcl")),''')
+rep('''        ("SPG", 1.0, 1.0, "vdd", "vpg_bg", "en_bg")]),''','''        ("SPG", 1.0, 1.0, "vdd", "vpg_bg", "en_bg"), ("TSP", 1.0, 1.0, "vpc_bg", "vpcl", "selbg_b"),
+        ("SPU", 1.0, 1.0, "vdd", "vpcl", "selbg")]),''')
+open(p,'w').write(s)
+p='scripts/primitives/pmos_slot.py'
+s=open(p).read()
+old='''# slot replica bias, vcm_rb (g2-slot pad_ref_rb.spice, provisional): followers MR, BA, BB = the unit's input device
+# (W 20 L 1, 2 fingers), averaging diodes SU, SL1, SL2 (W 1 L 4); each in its own n-well, bulk = source
+RB_TUBS = [("MR", 20.0, 1.0, 2, True), ("BA", 20.0, 1.0, 2, False), ("BB", 20.0, 1.0, 2, True),
+           ("SU", 1.0, 4.0, 1, True), ("SL1", 1.0, 4.0, 1, True), ("SL2", 1.0, 4.0, 1, True)]'''
+new='''# slot replica bias, vcm_rb (g2-slot DEVICES.md v3, pad_ref_rb.spice): OTA pair BA (gate ivcm, drain bd) and BB
+# (diode on vcm) = the unit's input device (W 20 L 1, 2 fingers), each in its own n-well, bulk = source (bt).
+# v1/v2 had also MR, SU, SL1, SL2 (dropped in v3).
+RB_TUBS = [("BA", 20.0, 1.0, 2, False), ("BB", 20.0, 1.0, 2, True)]'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+export USER=root && python3 -I scripts/primitives/pmos_build.py pmos_rb_tails pmos_rb_tubs pmos_bg_mirror pmos_bg_cascodes pmos_bg_leg_cascodes pmos_slot_switches 2>&1 | tail -6; grep -E "^## .(pmos_rb|pmos_bg|pmos_slot_sw)" macros/l1_pmos_primitives/layout/OUTLINES.md; python3 -I -c "
+import json; d=json.load(open('macros/l1_pmos_primitives/layout/pmos_bg_mirror.json')); print(d['placement'])"
+```
+
+</details>
+
+All six regenerated cells pass (DRC clean, LVS match, negative tests fail); in the BG mirror PA and PB now form a cross-coupled quad in the centre. Updating the doc.
+
+*[Update docs for v3 cells and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l1-pmos-arrays/PRIMITIVES.md'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s, a[:70]
+    s=s.replace(a,b)
+rep("| `pmos_rb_tails` | slot replica: BP, TR, BT, PBNC (provisional) | 30.42 x 22.52 | 5 |","| `pmos_rb_tails` | slot replica: BP, BT, PBNC (v3) | 23.48 x 22.52 | 5 |")
+rep("| `pmos_rb_tubs` | slot replica: MR, BA, BB, SU, SL1, SL2 (provisional, partly obsolete) | 46.08 x 14.26 | 6 |","| `pmos_rb_tubs` | slot replica OTA pair: BA, BB (v3) | 13.88 x 14.26 | 6 |")
+rep("| `pmos_bg_mirror` | slot bandgap: PA, PB + BG legs | 63.50 x 26.60 | 7 |\n| `pmos_bg_cascodes` | slot bandgap cascodes | 26.14 x 11.62 | 7 |","| `pmos_bg_mirror` | slot bandgap: PA, PB, vcm leg PBV + BG legs PB0..2 | 73.24 x 27.84 | 7 |\n| `pmos_bg_cascodes` | slot bandgap cascodes PAC, PBC, PBCV (gate `vpc_bg`) | 16.94 x 11.62 | 7 |\n| `pmos_bg_leg_cascodes` | slot BG legs' cascodes PBC0..2 (gate `vpcl`) | 16.94 x 11.62 | 7 |")
+rep("| `pmos_slot_switches` | slot: PS0..2, SVPG, SPG | 18.54 x 8.94 | 8 |","| `pmos_slot_switches` | slot: PS0..2, SVPG, SPG, TSP, SPU | 24.70 x 9.32 | 8 |")
+rep("python3 -I scripts/primitives/pmos_build.py                     # all 19 cells, about 5.5 min","python3 -I scripts/primitives/pmos_build.py                     # all 20 cells, about 6 min")
+rep("""`pmos_d2s_bias_tails`: BP (5 um fingers, diode on `vbp`), PBN (5, `vbn`), PBNC (2, `vbnc`), L 4. `pmos_rb_tails`
+(slot, `pad_ref_rb.spice` provisional): BP (2), TR (5, `ts`), BT (5, `bt`), PBNC (2). Drains on the S edge, `vbp`
+on the N edge.
+
+**`g2-slot` DEVICES.md v3 (announced 17:29) drops TR and the averaging devices**; `pmos_rb_tails` and
+`pmos_rb_tubs` are to be regenerated from v3.""","""`pmos_d2s_bias_tails`: BP (5 um fingers, diode on `vbp`), PBN (5, `vbn`), PBNC (2, `vbnc`), L 4. `pmos_rb_tails`
+(slot, `g2-slot` DEVICES.md v3, `pad_ref_rb.spice`): BP (2, diode), BT (5, `bt`, the pad's unit tail), PBNC (2);
+TR of v1/v2 dropped. Drains on the S edge, `vbp` on the N edge.""")
+rep("""## 6. `pmos_rb_tubs` (slot replica, provisional)
+
+`tub_row`: devices with bulk = source, each in its own n-well with an n+ ring = source: followers MR, BA, BB (the
+unit's input device), averaging diodes SU, SL1, SL2 (W 1 L 4). Pins per device terminal (`<dev>_g`, `_d`, `_s`).""","""## 6. `pmos_rb_tubs` (slot replica OTA pair, v3)
+
+`tub_row`: devices with bulk = source, each in its own n-well with an n+ ring = source, drawn like the unit's input
+tubs: BA (gate `ivcm`, drain `bd`) and BB (diode on `vcm`), both sources `bt` (pins `BA_s`, `BB_s`, joined by the
+integration). Pins per device terminal (`<dev>_g`, `_d`, `_s`). v1/v2 also had MR, SU, SL1, SL2 (dropped in v3).""")
+rep("""From `claude/g2-slot` `bg_core_pd.spice` and `bias_dist_pd.spice`. Mirror: PA, PB (core) and the distribution's BG
+legs PB0..2, all W 24 L 4 as 4 fingers of 6 um on `vpg_bg`, 2 x 5 slots `PB2 PB0 PA PB PB1` / `PB1 PB PA PB0 PB2`
+(PA in the centre column, PB next to it, every device point-symmetric). Cascodes: PBC0, PAC, PBC (diode closure,
+drain `vpg_bg`), PBC1, PBC2, W 12 L 1 as 2 x 6 um, gate `vpc_bg`.""","""From `claude/g2-slot` DEVICES.md v3, `bg_core_pd.spice` and `bias_dist_pd.spice`. Mirror: PA, PB (core), PBV (the
+vcm leg, drain `cbv`) and the distribution's BG legs PB0..2, all W 24 L 4 as 4 fingers of 6 um on `vpg_bg`,
+2 x 6 slots `PB2 PB0 PB PA PBV PB1` / `PB1 PBV PA PB PB0 PB2` (PA and PB cross-coupled in the centre, every device
+point-symmetric). Cascodes on `vpc_bg`: PAC, PBC (diode closure, drain `vpg_bg`), PBCV (drain `ivcm`); the legs'
+cascodes PBC0..2 are on the switched gate `vpcl` (v3), hence a second row `pmos_bg_leg_cascodes`. All W 12 L 1 as
+2 x 6 um.""")
+rep("""Slot PS0..2 (W 4 L 1, gates `en<j>_b`, sources `d<j>`, drains `iout<j>`), SVPG (`en`, drain `vpg`), SPG (`en_bg`,
+drain `vpg_bg`), all L 1.""","""Slot PS0..2 (W 4 L 1, gates `en<j>_b`, sources `d<j>`, drains `iout<j>`), SVPG (`en`, drain `vpg`), SPG (`en_bg`,
+drain `vpg_bg`), and v3's TSP (`vpc_bg` to `vpcl`, gate `selbg_b`; drawn with source and drain swapped so that
+both `vpcl` pins are on the N edge and joined) and SPU (`vpcl` to `vdd`, gate `selbg`), all W 1 L 1 except PS.""")
+open(p,'w').write(s)
+p='docs/migration/l1-pmos-arrays/SUMMARY.md'
+s=open(p).read()
+s=s.replace("""| `pmos_bg_cascodes` | slot bandgap: PAC, PBC + PBC0..2 |""","""| `pmos_bg_cascodes` | slot bandgap: PAC, PBC, PBCV |""")
+s=s.replace("""| `pmos_bg_mirror` | slot bandgap: PA, PB + BG legs PB0..2 |""","""| `pmos_bg_mirror` | slot bandgap: PA, PB, PBV + BG legs PB0..2 |""")
+s=s.replace("""| `pmos_rb_tails` | slot replica: BP, TR, BT, PBNC |""","""| `pmos_rb_tails` | slot replica: BP, BT, PBNC (v3) |""")
+s=s.replace("""| `pmos_rb_tubs` | slot replica: MR, BA, BB, SU, SL1, SL2 |""","""| `pmos_rb_tubs` | slot replica: BA, BB (v3) |""")
+k=s.index("| `pmos_bg_cascodes` |"); e=s.index("\n",k)
+c="pmos_bg_leg_cascodes"
+s=s[:e]+f"\n| `{c}` | slot: BG legs' cascodes PBC0..2 (gate vpcl) | 0 violations, `verification/drc/{c}.klayout.drc/{c}.lyrdb` | match, `verification/lvs/{c}/{c}.lvs.log` | fails as it should, `verification/lvs/{c}_negative/` | `PRIMITIVES.md` section 7 | **pass** |"+s[e:]
+s=s.replace("""- Slot replica (`pad_ref_rb`): `g2-slot` DEVICES.md v3 (announced 17:29) drops TR and the averaging devices;
+  `pmos_rb_tails` / `pmos_rb_tubs` to be regenerated from v3.""","""- Slot cells follow `g2-slot` DEVICES.md v3 (c3268af); regenerate on the next change.""")
+s=s.replace("all 19 cells, about 5.5 min","all 20 cells, about 6 min")
+open(p,'w').write(s)
+EOF
+grep -c "pass\*\*" docs/migration/l1-pmos-arrays/SUMMARY.md; git add scripts/primitives macros/l1_pmos_primitives docs/migration/l1-pmos-arrays && git commit -q -m "l1-pmos-arrays: slot cells to g2-slot DEVICES.md v3 (replica BT/BP/PBNC and BA/BB; BG mirror + PBV; BG cascodes split by gate vpc_bg / vpcl; switches + TSP, SPU)
+
+All six regenerated cells: KLayout DRC 0 violations, KLayout LVS match, negative tests fail.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8BuTYfMmpjvHrBBQD" && for i in 1 2 3 4; do git push -q origin claude/l1-pmos-arrays 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Called ReadNotifications (1 lines of output).]*
+
+Remaining items: the output pad's class-AB PMOS (FPL, ABP, RP2 — each with bulk = source, so tubs) and its three switches. Checking the output pad netlist for how their nets connect.
+
+*[Read output pad class-AB devices and top-level nets (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-output-pad && git log --oneline -1 origin/claude/g2-output-pad && git show origin/claude/g2-output-pad:docs/migration/g2-output-pad/DEVICES.md | grep -E "G8|XIEP|XSA|XFPL|XABP|XRP2|vddo|^\| G" | head -20; git show origin/claude/g2-output-pad:macros/gf180mcu_IOPadDiff2Single/netlist/source/gf180mcu_IOPadDiff2Single.spice | grep -E "^X|subckt" | head -20
+```
+
+</details>
+
+*[Add the remaining small PMOS cells and build them (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/claude/g2-input-pad:docs/migration/g2-input-pad/DEVICES.md | grep -E "\| BPC" ; git show origin/claude/g2-output-pad:docs/migration/g2-output-pad/DEVICES.md | grep -E "XBPC"; python3 - <<'EOF'
+p='scripts/primitives/pmos_build.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s, a[:60]
+    s=s.replace(a,b)
+rep('''    "pmos_s2d_pd_switches": (functools.partial(pmos_slot.switch_row, [
+        ("TPP", 1.0, 1.0, "vcm", "voutp", "en_3v3"), ("TNP", 1.0, 1.0, "vcm", "voutn", "en_3v3")]),
+        dict(cell_name="pmos_s2d_pd_switches"), ("voutp", "en_3v3")),''','''    # + BPC, the cascode bias diode of the bias tree (W 2 L 6, gate = drain = vbpc, source vdd)
+    "pmos_s2d_pd_switches": (functools.partial(pmos_slot.switch_row, [
+        ("TPP", 1.0, 1.0, "vcm", "voutp", "en_3v3"), ("TNP", 1.0, 1.0, "vcm", "voutn", "en_3v3"),
+        ("BPC", 2.0, 6.0, "vdd", "vbpc", "vbpc")]),
+        dict(cell_name="pmos_s2d_pd_switches"), ("voutp", "en_3v3")),
+    # output pad (g2-output-pad DEVICES.md): XIEP, XSA, XSABP (gate en_hv, sources on DVDD = vdd = vddo, W 2 / 2 / 1,
+    # L 0.7 as the table) and XBPC (diode on vbpc, W 1 L 4)
+    "pmos_d2s_switches": (functools.partial(pmos_slot.switch_row, [
+        ("XIEP", 2.0, 0.7, "vdd", "en_b", "en_hv"), ("XSA", 2.0, 0.7, "vdd", "a", "en_hv"),
+        ("XSABP", 1.0, 0.7, "vdd", "vabp", "en_hv"), ("XBPC", 1.0, 4.0, "vdd", "vbpc", "vbpc")]),
+        dict(cell_name="pmos_d2s_switches"), ("en_b", "vbpc")),
+    # output pad class-AB devices (match group G8: ABP ~ RP2, FPL a copy), bulk = source, own n-wells
+    "pmos_d2s_classab_tubs": (functools.partial(pmos_slot.tub_row, [
+        ("FPL", 8.0, 1.0, 1, False), ("ABP", 8.0, 1.0, 1, False), ("RP2", 6.5, 1.0, 1, True)]),
+        dict(cell_name="pmos_d2s_classab_tubs"), ("ABP_g", "RP2_d")),''')
+rep('''        ("SPU", 1.0, 1.0, "vdd", "vpcl", "selbg")]),''','''        ("SPU", 1.0, 1.0, "vdd", "vpcl", "selbg")]),''')
+rep('''        dict(cell_name="pmos_slot_switches"), ("iout0", "vpg")),''','''        dict(cell_name="pmos_slot_switches"), ("iout0", "vpg")),
+    # slot start-up and misc (g2-slot v3): OA core MS1A / MS1B (W 0.5 L 50, in series vdd - ms1 - ks; MS1B drawn with
+    # source and drain swapped so that both ms1 pins are on the N edge), BG core MS1 (W 0.3 L 50), replica TGP
+    "pmos_slot_misc": (functools.partial(pmos_slot.switch_row, [
+        ("MS1A", 0.5, 50.0, "vdd", "ms1", "en_b"), ("MS1B", 0.5, 50.0, "ks", "ms1", "en_b"),
+        ("MS1", 0.3, 50.0, "vdd", "ks_bg", "en_b_bg"), ("TGP", 1.0, 1.0, "iref", "ni", "en_b_rb")]),
+        dict(cell_name="pmos_slot_misc"), ("ms1", "ks_bg")),''')
+open(p,'w').write(s)
+EOF
+export USER=root && python3 -I scripts/primitives/pmos_build.py pmos_s2d_pd_switches pmos_d2s_switches pmos_d2s_classab_tubs pmos_slot_misc 2>&1 | tail -4; grep -E "^## .(pmos_s2d_pd|pmos_d2s_sw|pmos_d2s_classab|pmos_slot_misc)" macros/l1_pmos_primitives/layout/OUTLINES.md
+```
+
+</details>
+
+*[Fix narrow-device switches and rebuild the switch cells (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/pmos_slot.py'
+s=open(p).read()
+old='''        g.via_at(xg, (st1 + st2) / 2, m1=False, m2=False)
+        g.via_at(xd, wmax - 0.19, m1=False, m2=False)
+        if sn == bulk:'''
+new='''        g.via_at(xg, (st1 + st2) / 2, m1=False, m2=False)
+        g.via_at(xd, wmax - 0.19, m1=False, m2=False)
+        g.box("m1", xd - 0.19, wmax - 0.40, xd + 0.19, wmax)          # via landing and M1.3 area on narrow devices
+        if sn == bulk:'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+p='scripts/primitives/pmos_build.py'
+s=open(p).read()
+old='''    # slot start-up and misc (g2-slot v3): OA core MS1A / MS1B (W 0.5 L 50, in series vdd - ms1 - ks; MS1B drawn with
+    # source and drain swapped so that both ms1 pins are on the N edge), BG core MS1 (W 0.3 L 50), replica TGP'''
+new='''    # slot start-up and misc (g2-slot v3): OA core MS1A / MS1B (W 0.5 L 50, in series vdd - ms1 - ks; MS1B drawn with
+    # source and drain swapped so that both ms1 pins are on the N edge), BG core MS1 (table W 0.3 L 50: drawn W 0.36
+    # L 60, the same W/L, because a 0.3 um COMP takes no contact without a dogbone), replica TGP'''
+assert old in s; s=s.replace(old,new)
+s=s.replace('''("MS1", 0.3, 50.0, "vdd", "ks_bg", "en_b_bg")''','''("MS1", 0.36, 60.0, "vdd", "ks_bg", "en_b_bg")''')
+open(p,'w').write(s)
+EOF
+export USER=root && python3 -I scripts/primitives/pmos_build.py pmos_slot_misc pmos_s2d_pd_switches pmos_d2s_switches pmos_slot_switches 2>&1 | tail -4; grep -E "^## .(pmos_slot_misc|pmos_slot_sw|pmos_s2d_pd|pmos_d2s_sw)" macros/l1_pmos_primitives/layout/OUTLINES.md
+```
+
+</details>
+
+All 23 cells pass. Updating the docs for the new and changed cells.
+
+*[Document and push the remaining small cells (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l1-pmos-arrays/PRIMITIVES.md'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s, a[:70]
+    s=s.replace(a,b)
+rep("| `pmos_s2d_pd_switches` | input pad: TPP, TNP | 9.30 x 6.70 | 8 |","| `pmos_s2d_pd_switches` | input pad: TPP, TNP, BPC | 17.38 x 8.60 | 8 |\n| `pmos_d2s_switches` | output pad: XIEP, XSA, XSABP, XBPC | 17.56 x 8.22 | 8 |\n| `pmos_d2s_classab_tubs` | output pad class-AB: FPL, ABP, RP2 (own n-wells) | 16.26 x 12.26 | 6 |")
+rep("| `pmos_slot_switches` | slot: PS0..2, SVPG, SPG, TSP, SPU | 24.70 x 9.32 | 8 |","| `pmos_slot_switches` | slot: PS0..2, SVPG, SPG, TSP, SPU | 24.70 x 9.32 | 8 |\n| `pmos_slot_misc` | slot: start-up MS1A, MS1B, MS1 (L 50 / 60), TGP | 172.46 x 7.22 | 8 |")
+rep("all 20 cells, about 6 min","all 23 cells, about 7 min")
+rep("""## 6. `pmos_rb_tubs` (slot replica OTA pair, v3)""","""## 6. Tub rows: `pmos_rb_tubs` (slot replica OTA pair, v3), `pmos_d2s_classab_tubs` (output pad)""")
+rep("""integration). Pins per device terminal (`<dev>_g`, `_d`, `_s`). v1/v2 also had MR, SU, SL1, SL2 (dropped in v3).""","""integration). Pins per device terminal (`<dev>_g`, `_d`, `_s`). v1/v2 also had MR, SU, SL1, SL2 (dropped in v3).
+`pmos_d2s_classab_tubs`: the output pad's class-AB PMOS with bulk = source (match group G8: ABP ~ RP2, FPL a copy):
+FPL (W 8 L 1, gate `vabp`, drain `l1`, source `l2`), ABP (W 8 L 1, `vabp`, `b`, `a`), RP2 (W 6.5 L 1, diode on
+`vabp`, source `dabp`), one finger each, same tub style and orientation.""")
+rep("""drain `vpg_bg`), and v3's TSP (`vpc_bg` to `vpcl`, gate `selbg_b`; drawn with source and drain swapped so that
+both `vpcl` pins are on the N edge and joined) and SPU (`vpcl` to `vdd`, gate `selbg`), all W 1 L 1 except PS. Not drawn: the output pad's switches (three different bulks), start-up devices MS1A/B,
+MS1, `BPC`, `TGP`.""","""drain `vpg_bg`), and v3's TSP (`vpc_bg` to `vpcl`, gate `selbg_b`; drawn with source and drain swapped so that
+both `vpcl` pins are on the N edge and joined) and SPU (`vpcl` to `vdd`, gate `selbg`), all W 1 L 1 except PS.
+A diode is a switch whose gate net is its drain net (pins joined on the N edge): the input pad's BPC (W 2 L 6) is in
+`pmos_s2d_pd_switches`, the output pad's XBPC (W 1 L 4) in `pmos_d2s_switches` with XIEP (drain `en_b`), XSA
+(`a`), XSABP (`vabp`), gate `en_hv`, W 2 / 2 / 1 L 0.7 as the table (in the output pad `vdd`, `vddo` and `DVDD` are
+one net, so one well). `pmos_slot_misc`: OA start-up MS1A, MS1B (W 0.5 L 50 in series, `vdd` - `ms1` - `ks`, gate
+`en_b`; MS1B drawn with source and drain swapped so that both `ms1` pins are on the N edge), BG start-up MS1 (table
+W 0.3 L 50; **drawn W 0.36 L 60**, the same W/L, because a 0.3 um COMP takes no contact without a dogbone; gate
+`en_b_bg`, drain `ks_bg`), replica TGP (W 1 L 1, `iref` to `ni`, gate `en_b_rb`); net names with `_bg` / `_rb`
+are this cell's, to keep the three blocks' local names apart. 172 um long because of the L 50 / 60 gates: better
+placed outside the art box (the control area) or in an L-shaped gap.""")
+open(p,'w').write(s)
+p='docs/migration/l1-pmos-arrays/SUMMARY.md'
+s=open(p).read()
+s=s.replace("| `pmos_s2d_pd_switches` | input pad: TPP, TNP |","| `pmos_s2d_pd_switches` | input pad: TPP, TNP, BPC |")
+k=s.index("| `pmos_slot_switches` |"); e=s.index("\n",k)
+add=''
+for c,d,sec in (("pmos_d2s_switches","output pad: XIEP, XSA, XSABP, XBPC","8"),("pmos_d2s_classab_tubs","output pad: FPL, ABP, RP2","6"),("pmos_slot_misc","slot: MS1A, MS1B, MS1, TGP","8")):
+    add+=f"\n| `{c}` | {d} | 0 violations, `verification/drc/{c}.klayout.drc/{c}.lyrdb` | match, `verification/lvs/{c}/{c}.lvs.log` | fails as it should, `verification/lvs/{c}_negative/` | `PRIMITIVES.md` section {sec} | **pass** |"
+s=s[:e]+add+s[e:]
+s=s.replace("""- Not done yet: the output pad's switches (XSA, XSABP, XIEP: three different bulks), `BPC` (cascode bias diode),
+  the slot's start-up devices MS1A/B, MS1, `TGP`.""","""- MS1 (BG start-up) drawn W 0.36 L 60 instead of W 0.3 L 50 (same W/L; a 0.3 um COMP takes no contact without a
+  dogbone): to be back-annotated by `g2-slot`.""")
+s=s.replace("all 20 cells, about 6 min","all 23 cells, about 7 min")
+open(p,'w').write(s)
+EOF
+grep -c "pass\*\*" docs/migration/l1-pmos-arrays/SUMMARY.md; git add scripts/primitives macros/l1_pmos_primitives docs/migration/l1-pmos-arrays && git commit -q -m "l1-pmos-arrays: remaining small PMOS (output pad switches + XBPC, input pad BPC, output pad class-AB tubs FPL/ABP/RP2, slot start-up MS1A/B/MS1 and TGP)
+
+switch_row: Metal1 landing pad under every drain via (narrow devices: V1.3a and M1.3 on the first run).
+MS1 drawn W 0.36 L 60 (same W/L as the table's 0.3/50): a 0.3 um COMP takes no contact without a dogbone.
+All 23 cells: KLayout DRC 0 violations, KLayout LVS match, negative tests fail.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8BuTYfMmpjvHrBBQD" && for i in 1 2 3 4; do git push -q origin claude/l1-pmos-arrays 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+Status: 23 cells pushed. Running the full rebuild of all cells in the background as a consistency check, and meanwhile updating the run log.
+
+*[Full rebuild and check of all PMOS cells (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && python3 -I scripts/primitives/pmos_build.py > /var/tmp/claude-0/fullbuild.log 2>&1; echo EXIT $? >> /var/tmp/claude-0/fullbuild.log
+```
+
+</details>
+
+*[Append the run log (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher/logs/migration/l1-pmos-arrays && cat >> RUNLOG.md <<'EOF'
+- 18:05 `g2-slot` DEVICES.md v3 (c3268af): regenerated `pmos_rb_tails` (BP, BT, PBNC), `pmos_rb_tubs` (BA, BB),
+  `pmos_bg_mirror` (+ PBV, 2 x 6 slots), split the BG cascodes by gate (`pmos_bg_cascodes` on vpc_bg,
+  `pmos_bg_leg_cascodes` on vpcl), switches + TSP, SPU. All clean and matched at the first run.
+- 18:15 Remaining small PMOS: `pmos_d2s_switches` (XIEP, XSA, XSABP, XBPC), BPC into `pmos_s2d_pd_switches`,
+  `pmos_d2s_classab_tubs` (FPL, ABP, RP2), `pmos_slot_misc` (MS1A, MS1B, MS1, TGP). `pmos_slot_misc` first run:
+  V1.3a + M1.3 + LVS mismatch: MS1's 0.3 um COMP holds no contact (0.22 + 2 x 0.07 = 0.36 needed), so its drain
+  was unconnected, and the narrow drain strip had no via landing. Fixed: Metal1 landing pad under every switch
+  drain via; MS1 drawn W 0.36 L 60 (same W/L), noted for back-annotation. 23 cells clean and matched.
+EOF
+echo ok
+```
+
+</details>
+
+*[Read the Magic/netgen commands from FLOW.md (in the cloud container; 50 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/g1-klayout-flow/FLOW.md | grep -n -i -A6 "magic.*lvs\|netgen" | head -50
+```
+
+</details>
+
+*[Read FLOW.md section 4 (Magic and netgen) (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/g1-klayout-flow/FLOW.md | sed -n '/## 4/,/## 5/p' | head -60
+```
+
+</details>
+
+*[Check progress of the full rebuild (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 1; tail -3 /var/tmp/claude-0/fullbuild.log
+```
+
+</details>
+
+While the rebuild runs, I'm adding the Magic DRC + netgen LVS cross-check (FLOW.md section 4) to the check module.
+
+*[Add a Magic/netgen cross-check function (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> scripts/primitives/l1_checks.py <<'EOF'
+
+
+def magic_netgen(gds, cell, spice, outdir):
+    """Secondary path (docs/migration/g1-klayout-flow/FLOW.md section 4): Magic DRC and Magic extraction + netgen LVS,
+    as sak-drc.sh -m / sak-lvs.sh run them. Returns (magic DRC count or None, netgen match, report paths)."""
+    gds, spice, outdir = os.path.abspath(gds), os.path.abspath(spice), os.path.abspath(outdir)
+    os.makedirs(outdir, exist_ok=True)
+    env = dict(os.environ, USER=os.environ.get("USER", "root") or "root")
+    subprocess.run(["sak-drc.sh", "-m", "-f", "*", "-w", outdir, gds], env=env, stdout=subprocess.PIPE,
+                   stderr=subprocess.STDOUT, check=False)
+    rpt = os.path.join(outdir, f"{cell}.magic.drc", f"{cell}.magic.drc.rpt")
+    count = None
+    if os.path.exists(rpt):
+        m = re.search(r"COUNT:\s*(\d+)", open(rpt).read())
+        count = int(m.group(1)) if m else None
+    r = subprocess.run(["sak-lvs.sh", "-w", outdir, "-s", spice, "-l", gds, "-c", cell], env=env,
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False, text=True)
+    out = os.path.join(outdir, f"{cell}.magic.lvs", f"{cell}.lvs.out")
+    txt = open(out).read() if os.path.exists(out) else ""
+    ok = "Circuits match uniquely" in txt and "Magic+Netgen LVS is OK" in r.stdout
+    return count, ok, rpt, out
+EOF
+python3 -I -c "import ast,sys; ast.parse(open('scripts/primitives/l1_checks.py').read()); print('syntax ok')"
+```
+
+</details>
+
+*[Try the Magic/netgen cross-check on one cell copy (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/fullbuild.log; mkdir -p /var/tmp/claude-0/work/mg && cd /var/tmp/claude-0/work/mg && cp /home/user/gf180_cm_ip__single2diff2single/macros/l1_pmos_primitives/layout/pmos_oa_cascodes.gds /home/user/gf180_cm_ip__single2diff2single/macros/l1_pmos_primitives/netlist/schematic/pmos_oa_cascodes.spice . && export USER=root && time python3 -I -c "
+import sys; sys.path.insert(0,'/home/user/gf180_cm_ip__single2diff2single/scripts/primitives')
+import l1_checks
+print(l1_checks.magic_netgen('pmos_oa_cascodes.gds','pmos_oa_cascodes','pmos_oa_cascodes.spice','out'))"
+```
+
+</details>
+
+That was suspiciously fast; checking the reports are real.
+
+*[Inspect Magic and netgen reports (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/work/mg/out && ls -R | head -20; cat pmos_oa_cascodes.magic.drc/pmos_oa_cascodes.magic.drc.rpt 2>/dev/null | tail -5; tail -15 pmos_oa_cascodes.magic.lvs/pmos_oa_cascodes.lvs.out 2>/dev/null
+```
+
+</details>
+
+*[Add the Magic/netgen pass to the build script (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/pmos_build.py'
+s=open(p).read()
+old='''if __name__ == "__main__":
+    sys.exit(0 if main(sys.argv[1:]) else 1)'''
+new='''def magic_all(names):
+    """Secondary path on the built cells: Magic DRC and Magic + netgen LVS (FLOW.md section 4), results in
+    verification/RESULTS_MAGIC.md, reports in verification/magic/<cell>/."""
+    names = names or list(PRIMITIVES)
+    rel = lambda p: os.path.relpath(p, ROOT)  # noqa: E731
+    rows, good = [], True
+    for name in names:
+        gds = os.path.join(OUT, "layout", name + ".gds")
+        sp = os.path.join(OUT, "netlist", "schematic", name + ".spice")
+        wd = os.path.join(OUT, "verification", "magic", name)
+        shutil.rmtree(wd, ignore_errors=True)
+        n, ok, rpt, out = l1_checks.magic_netgen(gds, name, sp, wd)
+        print(f"{name}: Magic DRC {n}; netgen {'match' if ok else 'MISMATCH'}", flush=True)
+        good &= (n == 0 and ok)
+        rows.append(f"| `{name}` | {n} (`{rel(rpt)}`) | {'Circuits match uniquely' if ok else 'MISMATCH'} (`{rel(out)}`) |")
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    with open(os.path.join(OUT, "verification", "RESULTS_MAGIC.md"), "w") as f:
+        f.write(f"# Magic DRC and Magic + netgen LVS of the PMOS primitives ({stamp}; pmos_build.py --magic)\\n\\n")
+        f.write("| Cell | Magic DRC count (sak-drc.sh -m) | netgen (sak-lvs.sh) |\\n| --- | --- | --- |\\n")
+        f.write("\\n".join(rows) + "\\n")
+    return good
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--magic"]:
+        sys.exit(0 if magic_all(sys.argv[2:]) else 1)
+    sys.exit(0 if main(sys.argv[1:]) else 1)'''
+assert old in s; s=s.replace(old,new)
+s=s.replace('''    python3 -I scripts/primitives/pmos_build.py [name ...]      (from the repository root; USER must be set)
+''','''    python3 -I scripts/primitives/pmos_build.py [name ...]      (from the repository root; USER must be set)
+    python3 -I scripts/primitives/pmos_build.py --magic [name ...]   (cross-check: Magic DRC, Magic + netgen LVS)
+''')
+open(p,'w').write(s)
+EOF
+python3 -I -c "import ast; ast.parse(open('scripts/primitives/pmos_build.py').read()); print('ok')"; cat /var/tmp/claude-0/fullbuild.log
+```
+
+</details>
+
+*[Called ReadNotifications (1 lines of output).]*
+
+*[Wait a few minutes for the rebuild (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 240; cat /var/tmp/claude-0/fullbuild.log | tail -5
+```
+
+</details>
+
+Status: all 23 PMOS cells are pushed (latest commit 7ce5933), each DRC clean and LVS matched with the PDK's KLayout decks. A full rebuild of all cells is running in the background as a consistency check. When it finishes I'll run the Magic + netgen cross-check over all cells, then commit the results and update the run log and chat log.
+
+The uncommitted changes are the two script edits (Magic cross-check) plus build outputs still being rewritten by the running rebuild. Committing the scripts now; the outputs follow when the rebuild finishes.
+
+*[Commit and push the script changes (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | grep -v "^ M macros\|^?? macros" | head; git add scripts/primitives/l1_checks.py scripts/primitives/pmos_build.py && git commit -q -m "scripts/primitives: Magic DRC + Magic/netgen LVS cross-check (l1_checks.magic_netgen, pmos_build.py --magic)
+
+As FLOW.md section 4 runs them (sak-drc.sh -m, sak-lvs.sh). Tried on pmos_oa_cascodes: Magic DRC 0, netgen
+Circuits match uniquely, pin lists equivalent.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8BuTYfMmpjvHrBBQD" && for i in 1 2 3 4; do git push -q origin claude/l1-pmos-arrays 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; tail -2 /var/tmp/claude-0/fullbuild.log
+```
+
+</details>
+
+The scripts are pushed (b801e2d). The remaining uncommitted files are the outputs the rebuild is rewriting right now (`pmos_unit_stack2` is being regenerated), so committing them mid-run would freeze a half-written state. I'll commit them as soon as the background rebuild reports completion, followed by the Magic/netgen pass.
+
+## Turn 6 — 19:05
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I'll wait for the rebuild to finish (its completion notification wakes me), then commit outputs, run the Magic/netgen pass, and push the final summary, run log and chat log.
+
+*[Called ToolSearch (0 lines of output).]*
+
+*[Wait until the full rebuild finishes and show its result (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "^EXIT" /var/tmp/claude-0/fullbuild.log; do sleep 5; done; tail -25 /var/tmp/claude-0/fullbuild.log
+```
+
+</details>
+
+Waiting for the rebuild to finish; the uncommitted files are its in-progress outputs and get committed right after it completes.
+
+## Turn 7 — 19:05
+
+**User:**
+
+<task-notification>
+<task-id>btlwgyus6</task-id>
+<tool-use-id>toolu_01W9tGWHzTgvf8Gu7kPekeiv</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/6c767d2c-fd10-5ef9-829d-92ba77bb78a8/tasks/btlwgyus6.output</output-file>
+<status>completed</status>
+<summary>Background command "Full rebuild and check of all PMOS cells" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Show rebuild results and run the Magic/netgen pass (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/fullbuild.log; cd /home/user/gf180_cm_ip__single2diff2single && export USER=root && python3 -I scripts/primitives/pmos_build.py --magic 2>&1 | tail -25
+```
+
+</details>
+
+KLayout: all 23 cells pass again. Magic DRC: 0 on all 23. Netgen matches 18 cells but reports a mismatch on all 5 unit arrays/stacks — investigating before committing anything as "pass".
+
+*[Read the netgen result for the 2-unit stack (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/l1_pmos_primitives/verification/magic/pmos_unit_stack2/pmos_unit_stack2.magic.lvs && grep -n -i "mismatch\|fail\|does not\|Netlists\|match\|Number of devices\|Number of nets\|Top level" pmos_unit_stack2.lvs.out | head -30
+```
+
+</details>
+
+*[Flatten primitives, rebuild the five arrays, rerun Magic/netgen on all (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='scripts/primitives/pmos_build.py'
+s=open(p).read()
+old='''    import klayout.db as kdb
+    dg = ly.layer(55, 0)'''
+new='''    import klayout.db as kdb
+    # one flat cell: Magic extracts each cell on its own, and a subcell without its own Dualgate (the tubs, the
+    # halves) came out as pfet_03v3 there; KLayout's deep extraction saw the parent's Dualgate
+    top.flatten(True)
+    dg = ly.layer(55, 0)'''
+assert old in s; s=s.replace(old,new)
+s=s.replace('''    """Common outline convention (shared with l1-nmos-arrays): outline = PR_bndry (0/0) and Dualgate over the whole''','''    """Flat cell; common outline convention (shared with l1-nmos-arrays): outline = PR_bndry (0/0) and Dualgate over the whole''')
+open(p,'w').write(s)
+EOF
+export USER=root && python3 -I scripts/primitives/pmos_build.py pmos_unit_array6 pmos_unit_array4 pmos_unit_stack6 pmos_unit_stack4 pmos_unit_stack2 2>&1 | tail -5 && python3 -I scripts/primitives/pmos_build.py --magic 2>&1 | tail -23 | grep -c "Magic DRC 0; netgen match"
+```
+
+</details>
+
+All 23 cells now pass Magic DRC and netgen LVS as well. Committing outputs, updating SUMMARY/PRIMITIVES with the cross-check, then the run log and chat log.
+
+*[Commit outputs, docs and the flatten fix; push (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+grep -h "Final result\|Cell pin lists are equivalent" macros/l1_pmos_primitives/verification/magic/pmos_unit_stack2/pmos_unit_stack2.magic.lvs/pmos_unit_stack2.lvs.out; python3 - <<'EOF'
+p='docs/migration/l1-pmos-arrays/PRIMITIVES.md'
+s=open(p).read()
+old='''`check_ports=true`: with `false` (as `sak-lvs.sh` runs it) a swapped label pair still matches.'''
+new='''`check_ports=true`: with `false` (as `sak-lvs.sh` runs it) a swapped label pair still matches.
+
+Cross-check by the secondary path (FLOW.md section 4, `pmos_build.py --magic`, results in
+`verification/RESULTS_MAGIC.md`, reports in `verification/magic/<cell>/`): Magic DRC (`sak-drc.sh -m`) 0 on all 23
+cells; Magic extraction + netgen (`sak-lvs.sh`) "Circuits match uniquely" on all 23. The first Magic run found the
+five unit arrays extracted partly as `pfet_03v3`: their tub / half subcells had no Dualgate of their own (Magic
+extracts each cell alone; KLayout's deep extraction had used the parent's Dualgate). Since then every primitive
+is written as one flat cell.'''
+assert old in s; s=s.replace(old,new)
+s=s.replace("Per cell: `layout/<cell>.gds`,","Per cell (one flat cell): `layout/<cell>.gds`,")
+open(p,'w').write(s)
+p='docs/migration/l1-pmos-arrays/SUMMARY.md'
+s=open(p).read()
+old='''- Netgen cross-check (Magic extraction) not run; KLayout LVS works for these plain devices.
+'''
+assert old in s; s=s.replace(old,'')
+s=s.replace('''All results verified by reading the reports''','''Secondary path (FLOW.md section 4): Magic DRC 0 and Magic + netgen "Circuits match uniquely" on all 23 cells
+(`python3 -I scripts/primitives/pmos_build.py --magic`, `verification/RESULTS_MAGIC.md`).
+
+All results verified by reading the reports''')
+s=s.replace("python3 -I scripts/primitives/pmos_build.py      # all 23 cells, about 7 min\n```","python3 -I scripts/primitives/pmos_build.py      # all 23 cells, about 7 min\npython3 -I scripts/primitives/pmos_build.py --magic   # Magic DRC + netgen cross-check, about 1 min\n```")
+open(p,'w').write(s)
+EOF
+grep -n "magic" docs/migration/l1-pmos-arrays/SUMMARY.md | head -5; git add -A scripts/primitives macros/l1_pmos_primitives docs/migration/l1-pmos-arrays && git status --short | head -5; git commit -q -m "l1-pmos-arrays: primitives written flat; Magic DRC + netgen cross-check of all 23 cells; full rebuild
+
+First Magic/netgen run: the five unit arrays mismatched because their tub / half subcells carried no Dualgate
+(Magic extracts each cell alone, so those devices came out as pfet_03v3). finalize() now flattens every cell.
+Results: KLayout DRC 0, KLayout LVS match, negative tests fail (verification/RESULTS.md); Magic DRC 0, netgen
+Circuits match uniquely (verification/RESULTS_MAGIC.md), all 23 cells.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8BuTYfMmpjvHrBBQD" && for i in 1 2 3 4; do git push -q origin claude/l1-pmos-arrays 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | wc -l
+~~~~
+
+</details>
+
+Working tree clean and pushed (ff6264e). Now the run log and chat log on `sudel_buecher`.
+
+*[Append run log, copy result tables, export chat log, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1 | tail -1; cd sudelbuecher/logs/migration/l1-pmos-arrays && cat >> RUNLOG.md <<'EOF'
+- 18:20 Full rebuild of all 23 cells (7 min): KLayout DRC 0, KLayout LVS match, negative tests fail, all 23.
+- 18:30 Secondary path added (`pmos_build.py --magic`, FLOW.md section 4). First run: Magic DRC 0 on all 23,
+  netgen match on 18, MISMATCH on the five unit arrays: Magic extracted 4 of their devices as `pfet_03v3`
+  (`pfet_03v3 (8->4)` in the netgen report). Cause: the tub / half subcells had no Dualgate of their own; Magic
+  extracts each cell alone, while KLayout's deep extraction used the parent's Dualgate. Fixed by writing every
+  primitive flat (`finalize()`); rebuilt the five, rerun: Magic DRC 0 and "Circuits match uniquely" on all 23.
+  Pushed ff6264e. Session work complete; staying available for the l2 sessions.
+EOF
+cp /home/user/gf180_cm_ip__single2diff2single/macros/l1_pmos_primitives/verification/RESULTS.md RESULTS_klayout_ff6264e.md; cp /home/user/gf180_cm_ip__single2diff2single/macros/l1_pmos_primitives/verification/RESULTS_MAGIC.md RESULTS_magic_ff6264e.md; cd /home/user/sudel/sudelbuecher/chatlog && J=$(ls -t ~/.claude/projects/*/*.jsonl | head -1) && python3 -I export_chatlog.py "$J" 2026-12-01_opus_migration_l1-pmos-arrays.md "Migration session l1-pmos-arrays (gf180mcuD PMOS matching primitives)" session_01XU3KH8BuTYfMmpjvHrBBQD claude-opus-5-5 2>&1 | tail -1; cd /home/user/sudel && git add sudelbuecher && git commit -q -m "l1-pmos-arrays: RUNLOG (full rebuild, Magic/netgen cross-check), result tables, chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8BuTYfMmpjvHrBBQD" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher && git push -q origin sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | wc -l
+```
 
 </details>

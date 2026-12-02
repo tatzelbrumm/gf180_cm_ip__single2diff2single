@@ -8,7 +8,7 @@ Session `session_01XU3KH7CEmfZthdVDdKb9nL`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 18:54; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-01 23:45; later turns are not in this file.
 
 ## Turn 1 — 16:04
 
@@ -4160,4 +4160,454 @@ git log --oneline -2 && git status --short | head -5; git push -q origin claude/
 
 Pushed (dd3dc88); only the final display command had failed. Telling the coordinator, then the run log.
 
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Update RUNLOG and chat log, push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher && git -C /home/user/sudel fetch -q origin sudel_buecher && git -C /home/user/sudel merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; cp /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/verification/summary.txt logs/migration/l1-nmos-arrays/outputs/summary_pdk_decks.txt && cat >> logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-01, about 19:50 to 20:10
+
+**`g2-slot` `DEVICES.md` v3** (c3268af): vcm is now bandgap current x RVCM; SH1/SH2, SY and CY are dropped.
+- `nmirror_rb_slot`: NI 5 and NBP 2 fingers of 1.2 um in the order `IIPIPII`, which centres both exactly with two
+  diffusion breaks; plus the SF strip. 79.8 x 8.6 um.
+- `nfold_rb_slot`: F only, end dummies on `vdd`, plus the BNC strip.
+- Switches and SKS at L 1 um.
+
+All twenty primitives pass the four checks (dd3dc88). On the first push of `sudel_buecher` this evening, my retry
+loop stopped after a rejected push: `git push | tail && break` tests tail's exit code, not push's. Fixed by testing
+push itself; both branches checked against their remotes.
+EOF
+J=$(ls ~/.claude/projects/*/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl | head -1); python3 chatlog/export_chatlog.py "$J" chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL claude-opus-5-5 2>&1 | tail -1; cd /home/user/sudel && git add sudelbuecher && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (replica bias at g2-slot v3); chat log updated
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4 5; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; if git push -q origin sudel_buecher 2>/dev/null; then echo pushed; break; fi; sleep $((2**i)); done
+```
+
+</details>
+
+*[Read input pad enable devices (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-input-pad && git log --oneline -1 FETCH_HEAD && git show FETCH_HEAD:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pd.spice | grep -E "XIN |XKP |^\.subckt s2d_en|XTGN|XTDN|XTPN|XTNN|XBNC"
+```
+
+</details>
+
+*[Recheck input pad NMOS sizes for changes (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:docs/migration/g2-input-pad/DEVICES.md | grep -E "^\| (SX|SXC|CX|CXC|CYC|NI|NBP|NBPC|BN|BNC|TGN|TDN|TPN|IN|KP) " | head -16
+```
+
+</details>
+
+No size changes in the input pad. Adding `nen_s2d_pad`: IN as one strip, and KP as two 1/25 µm fingers in series on two rows, joined through an internal node `kpm`.
+
+*[Add input pad enable primitive and check (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/nmos_arrays.py'
+s=open(p).read()
+old='''def nab_d2s_pad(**k):'''
+new='''def nen_s2d_pad(**k):
+    """Enable devices of the input pad (`s2d_en`, `g2-input-pad`): IN (d `en_b`, g `en_3v3`, s `vss`, 2 / 1 um) and
+    the keeper KP (d `en_3v3`, g `en_b`, s `vss`, 1 / 50 um). Layout decision: KP is drawn as two fingers of
+    1 / 25 um in series (internal node `kpm`), one per row, so that the cell fits the 37 um strip; the
+    schematic should be back-annotated (two series devices, or L 50 um kept if the simulation shows no
+    difference)."""
+    r0 = [Segment(["vss", "en_b"], ["en_3v3"], w=2.0, l=1.0)]
+    r1 = [Segment(["en_3v3", "kpm"], ["en_b"], w=1.0, l=25.0)]
+    r2 = [Segment(["kpm", "vss"], ["en_b"], w=1.0, l=25.0)]
+    spec = ArraySpec(name="nen_s2d_pad", rows=[r0, r1, r2], w=1.0, l=25.0, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="strips", pattern=["IN", "KP (upper half)", "KP (lower half)"], legend={})
+    return spec
+
+
+def nab_d2s_pad(**k):'''
+assert old in s; s=s.replace(old,new,1)
+s=s.replace('''    "nsw_s2d_pad": nsw_s2d_pad,''','''    "nsw_s2d_pad": nsw_s2d_pad,
+    "nen_s2d_pad": nen_s2d_pad,''')
+open(p,'w').write(s)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 1200 python3 scripts/primitives/nmos/run_nmos.py nen_s2d_pad 2>&1 | tail -1; cat macros/nmos_primitives/netlist/schematic/nen_s2d_pad_klayout.cdl
+```
+
+</details>
+
+Passes (32.2 × 16.5 µm). Rebuilding everything for the summary table, then docs, commit and push.
+
+*[Rebuild all, docs, commit and push 21 primitives (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/doc_nmos.py'
+s=open(p).read()
+old='''| `nab_d2s_pad` |'''
+new='''| `nen_s2d_pad` | `claude/g2-input-pad` (ea1ed0b) `s2d_pd.spice`, `s2d_en`: IN 2/1, KP 1/50 | IN one strip; **KP as two fingers 1 / 25 um in series** (node `kpm`), one per row, for the 37 um strip |
+| `nab_d2s_pad` |'''
+assert old in s; s=s.replace(old,new,1); open(p,'w').write(s)
+p='docs/migration/l1-nmos-arrays/SUMMARY.md'
+s=open(p).read()
+s=s.replace("""  - the input pad's enable inverter IN and keeper KP (`s2d_en`; KP is 1 / 50 um).
+""","")
+s=s.replace("""   - NBPC of the tree: its own strip of 2 x 1.2 um, outside the common centroid.""","""   - NBPC of the tree: its own strip of 2 x 1.2 um, outside the common centroid.
+   - KP of the input pad's enable: two fingers of 1 / 25 um in series instead of one of 1 / 50 um, so that the
+     cell fits the input pad's 37 um strip.""")
+open(p,'w').write(s)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 3000 python3 scripts/primitives/nmos/run_nmos.py all 2>&1 | grep -c "PASS         PASS         PASS       PASS" && python3 - <<'EOF'
+p='docs/migration/l1-nmos-arrays/SUMMARY.md'
+s=open(p).read()
+a=s.index("| Primitive | W x H (um) |"); b=s.index("All of these are verified")
+rows=["| Primitive | W x H (um) | PDK KLayout DRC | PDK KLayout LVS | Magic DRC | Magic + netgen | Doc + picture |","| --- | --- | --- | --- | --- | --- | --- |"]
+for ln in open('macros/nmos_primitives/verification/summary.txt').read().splitlines()[1:]:
+    f=ln.split()
+    rows.append(f"| `{f[0]}` | {f[1]} x {f[3]} | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |" if f[5:9]==['PASS']*4 else f"| `{f[0]}` | {f[1]} x {f[3]} | {f[5]} | {f[6]} | {f[7]} | {f[8]} | yes |")
+s=s[:a]+"\n".join(rows)+"\n\n"+s[b:]
+open(p,'w').write(s)
+EOF
+python3 scripts/primitives/nmos/doc_nmos.py && git add -A scripts/primitives/nmos macros/nmos_primitives docs/migration/l1-nmos-arrays && git commit -q -m "nmos primitives : nen_s2d_pad (input pad enable IN, keeper KP as 2 x 1 / 25 um in series for the 37 um strip); twenty-one primitives pass the PDK decks
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL"; git push -q origin claude/l1-nmos-arrays; echo push=$?; git fetch -q origin claude/l1-nmos-arrays; git rev-parse HEAD; git rev-parse origin/claude/l1-nmos-arrays
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Update RUNLOG and chat log, push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher && git -C /home/user/sudel fetch -q origin sudel_buecher && git -C /home/user/sudel merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; cp /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/verification/summary.txt logs/migration/l1-nmos-arrays/outputs/summary_pdk_decks.txt && cat >> logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-01, about 20:10 to 20:25
+
+`nen_s2d_pad`: the input pad's `s2d_en`, IN 2/1 um and keeper KP 1/50 um. KP is drawn as two fingers of 1/25 um in
+series (node `kpm`), one per row, to fit the 37 um strip; this is a layout decision, passed on for
+back-annotation. Twenty-one primitives pass the four checks (145751a). Every NMOS of the three device tables now
+has a primitive, except SB (bulk `vsso`).
+EOF
+J=$(ls ~/.claude/projects/*/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl | head -1); python3 chatlog/export_chatlog.py "$J" chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL claude-opus-5-5 2>&1 | tail -1; cd /home/user/sudel && git add sudelbuecher && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (input pad enable, twenty-one primitives); chat log updated
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4 5; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; if git push -q origin sudel_buecher 2>/dev/null; then echo pushed; break; fi; sleep $((2**i)); done
+```
+
+</details>
+
+*[Set task 4 to completed.]*
+
+I've built 21 NMOS matching primitives on `claude/l1-nmos-arrays`. Every one passes the PDK's KLayout DRC deck (0 violations), the PDK's KLayout LVS deck, Magic DRC and netgen LVS. I read each verdict from the logs, not from exit codes. The coordinator accepted the first six into `migration`; the rest are in its queue. Every NMOS in the three device tables (slot, input pad, output pad) now has a primitive, except one.
+
+**Getting the decks to run.** This container started without the KLayout binary, Magic, netgen or xschem, because its setup lost its apt step to Ubuntu mirror outages. Two attempts of mine to install KLayout's dependencies some other way (from conda-forge, and with `g1-klayout-flow`'s no-apt script) were refused by the permission check, so I stopped. Until the coordinator's repair script (`scripts/env/repair_setup.sh`) fixed the container, I checked with my own Python re-implementations of the PDK rules. Those don't count for acceptance and are now only an optional extra (`--ports`).
+
+**What exists**
+- **Slot (under the art, all 7.5 to 19.3 µm high):**
+  - Oguey-Aebischer core: the M10/M11 pair, the MCS/MCL triode pair, the small core NMOS.
+  - Bandgap: the NA/NB pair and its small NMOS.
+  - Replica bias: the tree row, the BD/BM mirror, the fold replica, the switches.
+  - The bias tree. Its slot form is 165 µm long but fits the strip height.
+
+  Without the tree they total about 5560 µm².
+- **Output pad, all under 70 µm wide:** tree, fold sinks, fold cascodes, class-AB NMOS, small NMOS.
+- **Input pad:** sink group, cascodes, tree, switches, enable devices.
+- **Docs:** one command regenerates everything (`python3 scripts/primitives/nmos/run_nmos.py all`). `docs/migration/l1-nmos-arrays/PRIMITIVES.md` has outlines, pins, centroids and pictures, and the outline, ring and pin conventions for the integration session. `SUMMARY.md` has the pass table and the rerun commands.
+- **Error detection:** the PDK LVS deck rejects three deliberately broken layouts (a short, a cut gate, a missing via).
+
+**What doesn't fit or isn't drawn**
+- **Input-pad sink group:** its 17 fingers of 6/6 µm do not fit the 37 µm-wide strip of the pad layout variant with the moved block, as long as end dummies are kept at L 6 µm. The narrowest form is 40.1 µm wide with both side rings opened. The 63.1 × 39.5 µm form does fit the pad's larger zone (70 × 54.75 µm).
+- **SB of the output pad:** not drawn. Its bulk is `vsso`, so it belongs with the pad's output block, not inside a `vss` ring.
+
+**Layout decisions passed on for back-annotation.** Total W and L follow the schematics; the finger splits don't always:
+- MCS/MCL: nf 2.
+- CX/CY (output pad): nf 4. The output-pad session has already taken this over, as it has SX/SY nf 8.
+- NBPC: its own 2 × 1.2 µm strip, outside the common centroid.
+- KP of the input pad's enable: two 1/25 µm fingers in series instead of one 1/50 µm, to fit the 37 µm strip.
+
+**Still open**
+- **Shared generator:** the geometry comes from my own generator (`scripts/primitives/nmos/mos_array.py`), not the shared `gf180prim` library. The coordinator said not to port it now.
+- **PMOS conventions:** I proposed common outline, ring and pin conventions to `l1-pmos-arrays`; they haven't replied yet.
+
+The run log and chat log are on `sudel_buecher` under `sudelbuecher/logs/migration/l1-nmos-arrays/`.
+
+## Turn 6 — 19:00
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>3 unread notifications (message from another Claude session: 3)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (32 lines of output).]*
+
+*[Update conventions quote, commit and push (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/doc_nmos.py'
+s=open(p).read()
+old='''`l1-pmos-arrays` draws its own cells (`scripts/primitives/pmos_slot.py`, origin at the channel centre, p+ ring 1.36 um).
+Common to both: `PR_bndry` = outline, substrate ring on Metal1 with net `vss` labelled on 34/10, pins on Metal2
+labelled on 36/10, a JSON pin table per cell.'''
+new='''Agreed with `l1-pmos-arrays` (their `docs/migration/l1-pmos-arrays/PRIMITIVES.md` section 0, branch
+`claude/l1-pmos-arrays` 944e980): both use `PR_bndry` = Dualgate box = outline with the origin at its lower-left
+corner, Metal1 and Metal2 only, labels on 34/10 and 36/10, pin lines ending 0.14 um inside the edge, and a JSON pin
+table per cell. Their PMOS cells have no substrate ring; they have n+ rings in n-wells (net `vdd` or the tub's
+source), which cannot be opened. Every n-well is at least 0.85 um inside their outline, half of NW.2b_MV. Their
+pins are on the N / S edges, these cells' pins on the W / E edges. Abutting a PMOS cell to an NMOS cell keeps
+n-well to the p+ ring 0.85 + 0.40 = 1.25 um apart (DF.16_MV / DF.17_MV hold).'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+python3 scripts/primitives/nmos/doc_nmos.py && git add -A scripts/primitives/nmos docs/migration/l1-nmos-arrays && git commit -q -m "docs/migration/l1-nmos-arrays/PRIMITIVES.md : conventions agreed with l1-pmos-arrays (944e980)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL"; git push -q origin claude/l1-nmos-arrays; echo push=$?; git fetch -q origin claude/l1-nmos-arrays; git rev-parse --short HEAD; git rev-parse --short origin/claude/l1-nmos-arrays
+```
+
+</details>
+
+*[Final RUNLOG and chat log push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher && git -C /home/user/sudel fetch -q origin sudel_buecher && git -C /home/user/sudel merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; cat >> logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-01, about 20:30: conventions agreed, session idle
+
+`l1-pmos-arrays` adopted this session's outline and pin conventions (944e980). Their PMOS cells have no substrate
+ring; their n-wells are at least 0.85 um inside the outline, which keeps 1.25 um to this session's p+ ring on
+abutment. Written into `PRIMITIVES.md` (2686c53). The coordinator asked this session to stay available for size
+changes and for the integration sessions, and otherwise to stop to save the shared budget.
+EOF
+J=$(ls ~/.claude/projects/*/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl | head -1); python3 chatlog/export_chatlog.py "$J" chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL claude-opus-5-5 2>&1 | tail -1; cd /home/user/sudel && git add sudelbuecher && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (conventions agreed, idle); chat log updated
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4 5; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; if git push -q origin sudel_buecher 2>/dev/null; then echo pushed; break; fi; sleep $((2**i)); done
+```
+
+</details>
+
 *[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The outline, pin and ring conventions are now agreed with `l1-pmos-arrays`, and I've stopped to save the shared usage budget, as the coordinator asked. I stay available for size changes and requests from the integration sessions.
+
+- **What they changed:** they adopted mine (outline = `PR_bndry` = Dualgate box, origin at the lower-left corner, pins on Metal2 ending 0.14 µm inside the edge, a JSON pin table per cell). Their PMOS cells have no substrate ring any more; their pins sit on the N/S edges, mine on W/E.
+- **Abutment:** their n-wells sit at least 0.85 µm inside their outline and my substrate ring 0.40 µm inside mine. That leaves 1.25 µm between n-well and ring, so the spacing rules hold.
+- **Where it's written:** `docs/migration/l1-nmos-arrays/PRIMITIVES.md`, section "Conventions for the integration", commit 2686c53 on `claude/l1-nmos-arrays`.
+- **Records pushed:** `SUMMARY.md`, the run log and the chat log are up to date on both branches. The 21 primitives are unchanged and still pass all four checks.
+
+## Turn 7 — 23:38
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Size trial of 9x2 sink grid layouts (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; python3 - <<'EOF'
+import sys; sys.path.insert(0,'scripts/primitives/nmos'); sys.path.insert(0,'scripts/primitives')
+import nmos_arrays as n
+for sg in (0.6, 0.4):
+    for (r,c) in ((9,2),):
+        spec = n.nsink_s2d_pad(rows=r, cols=c, name="t", side_gap=sg)
+        a = n.MosArray(spec)
+        print(sg, r, c, a.info['width'], a.info['height'], spec.meta['pattern'], a.info['straps'])
+EOF
+```
+
+</details>
+
+*[Build 35 um sink form and check with PDK decks (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/mos_array.py'
+s=open(p).read()
+old='''    alternate: bool = True         # rows 1, 3, ... mirrored ("down")'''
+new='''    alternate: bool = True         # rows 1, 3, ... mirrored ("down")
+    strap_sp: float = 0.40         # space between the Metal1 straps in the east gap (>= M1.2a 0.23), um'''
+assert old in s; s=s.replace(old,new)
+old='''        strap_pitch = land + 400'''
+new='''        strap_pitch = land + um(s.strap_sp)'''
+assert old in s; s=s.replace(old,new)
+open(p,'w').write(s)
+p='scripts/primitives/nmos/nmos_arrays.py'
+s=open(p).read()
+old='''def ncasc_s2d_pad(**k):'''
+new='''def nsink_s2d_el(**k):
+    """Input pad sink group S (as `nsink_s2d_pad`) for the side strip EL of the wide input pad (at most 35.0 um
+    wide, request of `l2-input-pad`): two fingers per row in nine rows (cc_grid 9 x 2, one dummy position),
+    Metal1 straps at 0.28 um space."""
+    k.setdefault("strap_sp", 0.28)
+    return nsink_s2d_pad(rows=9, cols=2, name="nsink_s2d_el", **k)
+
+
+def ncasc_s2d_pad(**k):'''
+assert old in s; s=s.replace(old,new,1)
+s=s.replace('''    "nsink_s2d_narrow": nsink_s2d_narrow,''','''    "nsink_s2d_narrow": nsink_s2d_narrow,
+    "nsink_s2d_el": nsink_s2d_el,''')
+open(p,'w').write(s)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 1200 python3 scripts/primitives/nmos/run_nmos.py nsink_s2d_el 2>&1 | tail -1; python3 -c "
+import json; d=json.load(open('macros/nmos_primitives/layout/nsink_s2d_el.json')); print(d['meta']['pattern']); print({k:(v['fingers'],v['dx_um'],v['drow']) for k,v in d['centroids'].items()})
+print([ (p['net'],p['side'],p['y']) for p in d['pins'] if p['side']=='E'][:40])"
+```
+
+</details>
+
+*[Add matched-pair term and compare sink forms (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/nmos_arrays.py'
+s=open(p).read()
+old='''def cc_grid(counts, nrows, ncols, weights=None, iters=60000, seed=1, yscale=2.0):'''
+new='''def cc_grid(counts, nrows, ncols, weights=None, iters=60000, seed=1, yscale=2.0, pairs=()):'''
+assert old in s; s=s.replace(old,new)
+old='''        cc = sum(w.get(d, 1.0) * ((a[0] / a[2]) ** 2 + (a[1] / a[2]) ** 2) for d, a in acc.items())'''
+new='''        cc = sum(w.get(d, 1.0) * ((a[0] / a[2]) ** 2 + (a[1] / a[2]) ** 2) for d, a in acc.items())
+        for (p1, p2, pw) in pairs:     # matched pair: the difference of the two centroids counts as well
+            if p1 in acc and p2 in acc:
+                a1, a2 = acc[p1], acc[p2]
+                cc += pw * ((a1[0] / a1[2] - a2[0] / a2[2]) ** 2 + (a1[1] / a1[2] - a2[1] / a2[2]) ** 2)'''
+assert old in s; s=s.replace(old,new)
+old='''    grid = cc_grid(dict(X=5, Y=5, P=3, Q=3, B=1), rows, cols, weights=dict(X=10, Y=10, P=2, Q=2, B=1))'''
+new='''    grid = cc_grid(dict(X=5, Y=5, P=3, Q=3, B=1), rows, cols, weights=dict(X=10, Y=10, P=2, Q=2, B=1),
+                   pairs=[("X", "Y", 40.0), ("P", "Q", 4.0)])'''
+assert old in s; s=s.replace(old,new)
+s=s.replace('''    no symmetric pattern centres them all; cc_grid places them on a 3 x 6 grid by search (for the pad's device
+    zone D0, 70 x 54.75 um), SX and SY weighted most (their difference sets the offset).''','''    no symmetric pattern centres them all; cc_grid places them on a 3 x 6 grid by search (for the pad's device
+    zone D0, 70 x 54.75 um), SX and SY weighted most, and the difference of their centroids weighted again
+    (it sets the offset).''')
+open(p,'w').write(s)
+EOF
+for f in nsink_s2d_el nsink_s2d_pad nsink_s2d_narrow; do python3 - <<EOF
+import sys; sys.path.insert(0,'scripts/primitives/nmos'); sys.path.insert(0,'scripts/primitives')
+import nmos_arrays as n
+a=n.MosArray(n.PRIMITIVES['$f']()); c=a.centroids()
+x=c['vss vbn x']; y=c['vss vbn y']
+print('$f', a.info['width'], a.info['height'], a.s.meta['pattern'], 'SX', x['dx_um'], x['drow'], 'SY', y['dx_um'], y['drow'])
+EOF
+done
+```
+
+</details>
+
+Now SX and SY sit within 0.14 µm of each other in all three forms (0.0 in `nsink_s2d_pad`). Running the PDK decks on the three sink forms, then docs, commit and push.
+
+*[Rebuild all and update summary (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 - <<'EOF'
+p='scripts/primitives/nmos/doc_nmos.py'
+s=open(p).read()
+old='''| `ncasc_s2d_pad` |'''
+new='''| `nsink_s2d_el` | the same group, for the side strip EL of the wide input pad (`l2-input-pad`: at most 35.0 um wide) | 9 x 2 grid, Metal1 straps at 0.28 um space |
+| `ncasc_s2d_pad` |'''
+assert old in s; s=s.replace(old,new,1)
+s=s.replace('''17 fingers of 6 / 6 um placed by `cc_grid` (search for centred centroids, SX / SY weighted 10): 3 x 6 grid (zone D0), or 6 x 3 (narrow form) |''','''17 fingers of 6 / 6 um placed by `cc_grid` (search for centred centroids, SX / SY weighted 10 and their centroid difference 40): 3 x 6 grid (zone D0), or 6 x 3 (narrow form) |''')
+open(p,'w').write(s)
+EOF
+timeout 3000 python3 scripts/primitives/nmos/run_nmos.py all 2>&1 | grep -E "nsink|^primitive" ; python3 - <<'EOF'
+p='docs/migration/l1-nmos-arrays/SUMMARY.md'
+s=open(p).read()
+a=s.index("| Primitive | W x H (um) |"); b=s.index("All of these are verified")
+rows=["| Primitive | W x H (um) | PDK KLayout DRC | PDK KLayout LVS | Magic DRC | Magic + netgen | Doc + picture |","| --- | --- | --- | --- | --- | --- | --- |"]
+for ln in open('macros/nmos_primitives/verification/summary.txt').read().splitlines()[1:]:
+    f=ln.split()
+    rows.append(f"| `{f[0]}` | {f[1]} x {f[3]} | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |" if f[5:9]==['PASS']*4 else f"| `{f[0]}` | {f[1]} x {f[3]} | {f[5]} | {f[6]} | {f[7]} | {f[8]} | yes |")
+s=s[:a]+"\n".join(rows)+"\n\n"+s[b:]
+s=s.replace("""  Every output-pad primitive is narrower than 70 um. For the input pad, `nsink_s2d_pad` (63.1 x 39.5 um) fits D0.""","""  Every output-pad primitive is narrower than 70 um. For the input pad, `nsink_s2d_pad` (63.1 x 39.5 um) fits D0,
+  and `nsink_s2d_el` (34.78 x 93.5 um, nine rows of two fingers) fits the 35 um side strip EL of the wide input
+  pad (request of `l2-input-pad`).""")
+open(p,'w').write(s)
+EOF
+grep -c "match uniquely" docs/migration/l1-nmos-arrays/SUMMARY.md
+```
+
+</details>
+
+*[Commit and push the strip sink form (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -c "PASS         PASS         PASS       PASS" macros/nmos_primitives/verification/summary.txt && python3 scripts/primitives/nmos/doc_nmos.py && git add -A scripts/primitives/nmos macros/nmos_primitives docs/migration/l1-nmos-arrays && git commit -q -m "nmos primitives : nsink_s2d_el for the wide input pad's side strip EL (34.78 x 93.53 um, request of l2-input-pad); cc_grid weighs the SX - SY centroid difference; strap space a parameter (mos_array.py, default unchanged); twenty-two primitives pass the PDK decks
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL"; git push -q origin claude/l1-nmos-arrays; echo push=$?; git fetch -q origin claude/l1-nmos-arrays; git rev-parse --short HEAD; git rev-parse --short origin/claude/l1-nmos-arrays; python3 -c "
+import json; d=json.load(open('macros/nmos_primitives/layout/nsink_s2d_el.json')); print(d['outline']); print(sorted(set((p['net']) for p in d['pins'])))"
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Update RUNLOG and chat log, push (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher && git -C /home/user/sudel fetch -q origin sudel_buecher && git -C /home/user/sudel merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; cp /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/verification/summary.txt logs/migration/l1-nmos-arrays/outputs/summary_pdk_decks.txt && cat >> logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-01, about 22:40 to 23:10: request of l2-input-pad
+
+`l2-input-pad` asked for the input sink group S at most 35.0 um wide, including the ring, for the side strip EL of
+the wide input pad; height free up to about 110 um.
+- A 9 x 2 grid came out at 35.26 um wide.
+- Metal1 strap space as a parameter (`strap_sp`, default 0.40 um, 0.28 here) brought it to 34.78 x 93.53 um.
+- With two columns and odd counts, each device sits about 0.65 um off centre in x. So `cc_grid` now also weighs the
+  difference of the SX and SY centroids: 0.14 um in the EL form, 0 in `nsink_s2d_pad`.
+
+Twenty-two primitives pass the four checks (design branch 5378770). `l2-input-pad` and the coordinator told.
+EOF
+J=$(ls ~/.claude/projects/*/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl | head -1); python3 chatlog/export_chatlog.py "$J" chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL claude-opus-5-5 2>&1 | tail -1; cd /home/user/sudel && git add sudelbuecher && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (nsink_s2d_el for l2-input-pad); chat log updated
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4 5; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; if git push -q origin sudel_buecher 2>/dev/null; then echo pushed; break; fi; sleep $((2**i)); done
+```
+
+</details>

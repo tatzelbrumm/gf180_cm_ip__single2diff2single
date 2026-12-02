@@ -1,0 +1,50 @@
+{"cell": "deg_r6", "gds": "macros/passives/layout/gds/deg_r6.gds", "device": "ppolyf_u_1k_6p0", "W_um": 1.0, "L_um": 36.3, "R_unit_ohm": 150333.2, "size_um": [43.4, 45.29], "area_um2": 1965.6}
+deg_r6: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/deg_r6/flow/magic/deg_r6.magic_lvs.out
+{"cell": "deg_r4", "gds": "macros/passives/layout/gds/deg_r4.gds", "device": "ppolyf_u_1k_6p0", "W_um": 1.0, "L_um": 36.3, "R_unit_ohm": 150333.2, "size_um": [32.2, 44.09], "area_um2": 1419.7}
+deg_r4: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/deg_r4/flow/magic/deg_r4.magic_lvs.out
+{"cell": "deg_r6_ab", "gds": "macros/passives/layout/gds/deg_r6_ab.gds", "device": "ppolyf_u_1k_6p0", "W_um": 1.0, "L_um": 36.3, "R_unit_ohm": 150333.2, "size_um": [42.2, 45.29], "area_um2": 1911.2}
+deg_r6_ab: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/deg_r6_ab/flow/magic/deg_r6_ab.magic_lvs.out
+{"cell": "deg_r4_ab", "gds": "macros/passives/layout/gds/deg_r4_ab.gds", "device": "ppolyf_u_1k_6p0", "W_um": 1.0, "L_um": 36.3, "R_unit_ohm": 150333.2, "size_um": [31.0, 44.09], "area_um2": 1366.8}
+deg_r4_ab: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/deg_r4_ab/flow/magic/deg_r4_ab.magic_lvs.out
+{"cell": "deg_r3", "gds": "macros/passives/layout/gds/deg_r3.gds", "device": "ppolyf_u_1k_6p0", "W_um": 1.0, "L_um": 36.3, "R_unit_ohm": 150333.2, "size_um": [26.6, 43.49], "area_um2": 1156.8}
+deg_r3: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/deg_r3/flow/magic/deg_r3.magic_lvs.out
+{"cell": "deg_r2", "gds": "macros/passives/layout/gds/deg_r2.gds", "device": "ppolyf_u_1k_6p0", "W_um": 1.0, "L_um": 36.3, "R_unit_ohm": 150333.2, "size_um": [21.0, 42.89], "area_um2": 900.7}
+deg_r2: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/deg_r2/flow/magic/deg_r2.magic_lvs.out
+{"cell": "capl_pair", "device": "cap_nmos_06v0", "W_um": 10.0, "L_um": 10.0, "size_um": [25.76, 15.77], "area_um2": 406.2}
+capl_pair: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/capl_pair/flow/magic/capl_pair.magic_lvs.out
+{"cell": "capm_pair", "device": "cap_nmos_06v0_b", "W_um": 20.0, "L_um": 20.0, "size_um": [50.68, 26.37], "area_um2": 1336.4}
+capm_pair: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/capm_pair/flow/magic/capm_pair.magic_lvs.out
+{"cell": "capb_vref", "device": "cap_nmos_06v0_b", "W_um": 36.0, "L_um": 36.0, "size_um": [42.44, 41.77], "area_um2": 1772.7}
+capb_vref: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/capb_vref/flow/magic/capb_vref.magic_lvs.out
+{"cell": "capb_vcm", "device": "cap_nmos_06v0_b", "W_um": 24.0, "L_um": 24.0, "size_um": [30.44, 29.77], "area_um2": 906.2}
+capb_vcm: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/capb_vcm/flow/magic/capb_vcm.magic_lvs.out
+{"cell": "capb_cb", "device": "cap_nmos_06v0_b", "W_um": 12.0, "L_um": 12.0, "size_um": [18.44, 17.77], "area_um2": 327.7}
+capb_cb: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/capb_cb/flow/magic/capb_cb.magic_lvs.out
+{"cell": "rser_pair", "device": "ppolyf_u_1k_6p0", "W_um": 2.0, "L_um": 4.0, "R_ohm": 2116.7, "size_um": [13.8, 9.4], "area_um2": 129.7}
+rser_pair: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/rser_pair/flow/magic/rser_pair.magic_lvs.out
+{"cell": "rtie_pair", "device": "ppolyf_u_1k_6p0", "W_um": 1.0, "L_um": 5.0, "R_ohm": 5328.5, "size_um": [9.8, 10.4], "area_um2": 101.9}
+rtie_pair: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/rtie_pair/flow/magic/rtie_pair.magic_lvs.out
+{"cell": "pnp8", "device": "pnp_05p00x05p00", "pitch_um": 8.68, "size_um": [29.84, 29.84], "area_um2": 890.4}
+pnp8: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/pnp8/flow/magic/pnp8.magic_lvs.out
+{"cell": "bg_res", "device": "ppolyf_u_1k_6p0", "R_unit_ohm": 8317.0, "resistors": {"R1A": {"a": "ea", "b": "vssr", "stripes": 32, "R_ohm": 266144.0, "b_edge": "top"}, "R1B": {"a": "vssr", "b": "eb", "stripes": 29, "R_ohm": 241193.0, "b_edge": "bottom"}, "R0": {"a": "e2", "b": "eb", "stripes": 3, "R_ohm": 24951.0, "b_edge": "bottom"}, "RC": {"a": "vpc", "b": "vpg", "stripes": 9, "R_ohm": 74853.0, "b_edge": "bottom"}}, "size_um": [112.0, 18.08], "area_um2": 2025.0}
+R1A R1B R1A R1B RC R1A R1B R1A R1B R1A R1B R1A RC R1B R1A R1B R1A R1B.s R0.s RC.s R0 R1A R1B R1A R1B RC R1A R1B R1A R1B R1A R1B R1A RC R1B R1A R1B R1A
+bg_res: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/bg_res/flow/magic/bg_res.magic_lvs.out
+{"cell": "rvcm", "device": "ppolyf_u_1k_6p0", "R_unit_ohm": 8317.0, "resistors": {"RVCM": {"a": "ivcm", "b": "vssv", "stripes": 27, "R_ohm": 224559.0, "b_edge": "bottom"}}, "size_um": [47.6, 14.49], "area_um2": 689.7}
+RVCM RVCM RVCM RVCM RVCM RVCM RVCM.s RVCM RVCM RVCM RVCM RVCM RVCM RVCM
+rvcm: magic_drc 0 | netgen lvs Circuits match uniquely. | klayout_drc beyond die rules 0 | klayout lvs Netlists match
+  shared flow (FLOW.md): drc        PASS  743 rules, violations none; lvs        PASS  match; magic_drc  PASS  COUNT 0; magic_lvs  PASS  /home/user/acc_l1-passives/macros/passives/verification/rvcm/flow/magic/rvcm.magic_lvs.out
