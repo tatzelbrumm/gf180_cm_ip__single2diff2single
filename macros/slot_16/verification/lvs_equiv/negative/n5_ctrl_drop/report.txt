@@ -1,5 +1,5 @@
 reference: macros/slot_16/verification/lvs_equiv/negative/ctrl_drop.cdl
-source: macros/s16_ctrl/netlist/source/s16_ctrl.spice, macros/glue/std_inv_2/netlist/schematic/std_inv_2_klayout.cdl, macros/glue/std_nand2_2/netlist/schematic/std_nand2_2_klayout.cdl, macros/glue/std_nor2_2/netlist/schematic/std_nor2_2_klayout.cdl, macros/glue/ls_up_fs/netlist/schematic/ls_up_fs_klayout.cdl, macros/glue/xgate/netlist/schematic/xgate_klayout.cdl, macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_klayout.cdl at origin/migration (8a28499)
+source: macros/s16_ctrl/netlist/source/s16_ctrl.spice, macros/glue/std_inv_2/netlist/schematic/std_inv_2_klayout.cdl, macros/glue/std_nand2_2/netlist/schematic/std_nand2_2_klayout.cdl, macros/glue/std_nor2_2/netlist/schematic/std_nor2_2_klayout.cdl, macros/glue/ls_up_fs/netlist/schematic/ls_up_fs_klayout.cdl, macros/glue/xgate/netlist/schematic/xgate_klayout.cdl, macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_klayout.cdl at origin/migration (8334122)
 ref: dummy pfet_06v0 MXLE_XL_CX (vdd5 XLE_XL/x vdd5 vdd5)
 ref: dummy pfet_06v0 MXLO_XL_CX (vdd5 XLO_XL/x vdd5 vdd5)
 ref: dummy pfet_06v0 MXLS_XL_CX (vdd5 XLS_XL/x vdd5 vdd5)
