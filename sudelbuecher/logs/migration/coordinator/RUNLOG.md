@@ -238,3 +238,16 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - vref interface window set from the input pad's working range. Owner items: vcm constant vs rising, replica Ib,
   control currents, output pad offset sigma 8.2 mV vs +-20 mV, 135 um pads.
 - h-harness run 7 restarted 11:06 UTC with both real pads (DVSS separate); drc-final ~15:40 UTC.
+
+## 2026-12-02 11:20–13:20 UTC
+
+- Merged after rerun: l2-output-pad ISOSUB sub-cell (h-harness's ISOSUB-loss finding later withdrawn: stale .gz).
+- Fork, new one-topic branches from Tim's main: magic-extract-locking ("locking disable" in magic/run_extract_*.sh;
+  extraction with both real pads needed > 1024 open files), gds-final-gzip-force (gzip -f in
+  run_gen_filled_final_gds.sh; a rerun kept the old final .gds.gz).
+- Run 7 stage 1 (GDS + LVS): pads and slot XOR 0 vs package, chip LVS 508 = 508 devices, both pads match at cell
+  level; drc-final since ~12:20, due ~16:50 UTC. Hand-off bundle for gf180_cm_slot16 (branch run7-real-pads) on
+  sudel_buecher for the owner.
+- Owner 12:30: no IHP-style emergency level shifters (ls_up_fs) in the glue logic; infrastructure shifters
+  (level_shift_5v, PDK lvlshift_up). COMMON_RULES updated; l1-logic-macros characterizes lvlshift_up, g2-slot
+  redesigns s16_ctrl; l2-slot relays out after that.
