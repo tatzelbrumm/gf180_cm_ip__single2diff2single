@@ -275,3 +275,12 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - Owner: for the slot the schematic is master: s16_ctrl with level_shift_5v merged; l2-slot resumed for the control
   row only (no keeper, room left). Next for g2-slot: project top sheet and testbenches/xschem. Top-cell name conflict
   resolved by the owner (copy to the hand-over repository).
+
+## 2026-12-02 19:20–21:20 UTC
+
+- Merged after rerun: g2-output-pad / g2-input-pad drawn sheets (6 / 8, 0 mismatches); output pad unit_r2 ->
+  d2s_unit_r2 and pad symbol from macros/gf180_cm_io (name clash found by g2-slot in the project top); l2-slot control
+  row laid out from the schematic (level_shift_5v x8, room for keepers; DRC / LVS / equiv / box / pad pins);
+  project top sheet + testbenches tran / mode / powerup (rerun from the sheets: gain 0.997, modes as reported).
+- All sessions idle or on hold (l1-pmos-arrays, s16_bg restack). Waiting for the owner: keeper, pad strategy,
+  bandgap restack after the l1 review, limit items.
