@@ -208,6 +208,24 @@ At a constant vcm of 1.15 V the window above 3.3 V is limited by the output swin
 (`LOG/vrefscan_v4_vcm1p15.txt`, `vcmscan_v4_quick.txt`). vcm usable range: 1.0 .. 1.25 V at 3.0 V, 1.0 .. 1.5 V at
 3.3 V, 1.0 .. 3.2 V at 5.0 V, 1.0 .. 3.6 V at 5.5 V.
 
+### vref range for INL <= 2 mV over +-0.35 V at vcm 1.12 V (coordinator, replica-bias limit proposal)
+
+`cd scripts/sim; python3 vrefscan_inl.py 1.12 0.10 1.60 0.01` (669 s; INL as in the deck's `tb_dc`, MOS ss / typical
+/ ff, resistors typical, ideal iref 5 uA, vref in 10 mV steps; notes `vref_inl/vrefscan_inl_vcm1p12.txt`, worst
+INL in the slot's bands `vref_inl/slot_bands.txt`). Contiguous vref range with worst-corner INL <= 2 mV ("<" / ">":
+the scan's end, 0.10 / 1.60 V, is still inside), and the worst INL inside the vref band the slot delivers
+(g1-test-decks `pad_ref_rb`: -40 C 0.470 .. 0.548, 27 C 0.562 .. 0.655, 125 C 0.688 .. 0.803 V):
+
+| Supply | -40 C | 27 C | 125 C | worst INL in the slot band, -40 / 27 / 125 C |
+| --- | --- | --- | --- | --- |
+| 3.0 V | < 0.10 .. 1.15 V | 0.12 .. 1.20 V | 0.35 .. 1.28 V | 0.87 / 0.55 / 0.73 mV |
+| 3.3 V | < 0.10 .. 1.43 V | 0.12 .. 1.49 V | 0.36 .. 1.58 V | 0.27 / 0.26 / 0.63 mV |
+| 5.0 V | < 0.10 .. > 1.60 V | 0.13 .. > 1.60 V | 0.37 .. > 1.60 V | 0.20 / 0.24 / 0.73 mV |
+| 5.5 V | < 0.10 .. > 1.60 V | 0.13 .. > 1.60 V | 0.37 .. > 1.60 V | 0.13 / 0.19 / 0.76 mV |
+
+The slot's bands lie well inside at every supply and temperature: the nearest edges are the lower end at 125 C
+(0.35 .. 0.37 V against 0.688 V) and the upper end at 3.0 V, -40 C (1.15 V against 0.548 V).
+
 ## 5. Area (task: estimate against the free zone)
 
 Drawn gate and resistor area, v4: about 3780 um2 (`DEVICES.md` section 7); must stay in the pad about 3190 um2
