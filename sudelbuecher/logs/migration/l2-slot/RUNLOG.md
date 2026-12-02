@@ -225,3 +225,26 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
 - As drawn: only the input amplifier fits near the west side (O1); compact re-layout: both fit by their pins (O5/O16;
   below aloisius_art after s16_ctrl compaction, O9). 28 mA path: no EM data in the PDK install, assumption stated.
   PADS_INTO_SLOT.md pushed 4ea00165; reported.
+
+## 2026-12-02 17:59 to 18:15 owner: s16_bg transistors "side by side, with abutted gates"
+
+- Request via the helper session (owner's own words checked in its transcript), then the owner in this session: hand
+  it down to the agents that drew the cells. Passed to l1-pmos-arrays (pmos_bg_mirror, pmos_bg_cascodes,
+  pmos_bg_leg_cascodes, start-up MS1A/MS1B) and l1-nmos-arrays (bg_npair_slot, bg_nsmall_slot), with my reading:
+  common-gate devices of one type and L stacked along their width on shared poly fingers.
+- l1-nmos-arrays delivered bg_npair_slot @ 69808bb (NA NB NB NA on one L 10 finger, 39.04 x 33.31 um, DRC/LVS clean).
+  Committed as WIP 54c47b31 (prims.py pin, s16_bg.py dummy W 40), not rebuilt. On hold since ~18:14 (owner reviewing
+  the L1 arrays); l1-pmos-arrays on hold at 3225e7f6 (cells not built).
+
+## 2026-12-02 19:09 to 19:40 control row from migration 2475ada6 (schematic is master)
+
+- s16_ls5 = std_inv_2 + level_shift_5v (wired inverted) + hv_inv_1; 58 glue cells (macros/glue @ 2475ada6, identical
+  to be8e28c). Keeper room per shifter: 58 x 8 um east of the output inverter, router Metal1 / Metal2 blocked there
+  (new KEEPOUT in s16_core.py). s16_ctrl routed in 3 attempts (3 min each): DRC 743 rules 0, Magic DRC 0, LVS match,
+  reference = migration's netlist (EQUIV MATCH).
+- slot_16 routed in 7 attempts (2 min each; west nets oscillated between outp / en_3v3_b and outn / en_3v3, the new
+  block put outn / outp on adjacent tracks); a fixed-port fallback build (CTRL_LEFT_FIXED) was started and stopped,
+  not needed. DRC 743 rules 0; full deck fill / density only (DCF.1a 36, was 18); box PASS; LVS comparison MATCH;
+  s16_analog match; lvs_equiv_all slot / ctrl MATCH, N1..N5 MISMATCH; pad pins PASS. SUMMARY row 18.
+- Intermediate routing states were committed because a stop hook asks for a clean tree at every turn end; each says
+  "not verified". Final: claude/l2-slot 8ad7645a.
