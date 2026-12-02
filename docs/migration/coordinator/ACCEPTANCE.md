@@ -300,3 +300,12 @@ Schematic master (owner): s16_ctrl with level_shift_5v x8 (inverted inputs) + hv
 reserved per shifter). Coordinator rerun on the committed GDS: s16_ctrl DRC 743 rules {} and "Netlists match";
 slot_16 DRC 743 rules {}; check_box PASS; lvs_compare MATCH; lvs_equiv_all slot/ctrl MATCH, N1..N5 MISMATCH;
 check_pad_pins PASS. slot_16 layout now matches migration's schematic. s16_bg unchanged (hold).
+
+## 2026-12-02 20:45 UTC: project top sheet and testbenches (`claude/g2-slot`, 2 Dec 20:29) — ACCEPTED, merged
+
+`schematic/xschem/gf180_cm_ip__single2diff2single.sch` (slot_16 + both pads) and `testbenches/xschem/` (_tb_tran,
+_tb_mode, _tb_powerup). Coordinator rerun: check_sheets 13 sheets TOTAL MISMATCHES 0; `tb_sheets.py tran mode` from
+the sheets' own netlists (21/21 instances, 0 mismatches each): round-trip gain 0.997011, offset to vcm -0.345 mV,
+I(vdd_5v0) 43.75 uA; modes out-vcm default +0.0991, mon +0.0994 (bus 1.204 / 1.006 V), swap -0.0994, bg_select
++0.0856, disabled en_3v3 0, 0.197 uA. Not rerun: powerup (85 s; session: 3.3 V off 0.014 uA, after 3.3 V drop
+38.87 uA held on: keeper open). Also fixed: slot xschemrc PDK defaults (as_sc symbols found).
