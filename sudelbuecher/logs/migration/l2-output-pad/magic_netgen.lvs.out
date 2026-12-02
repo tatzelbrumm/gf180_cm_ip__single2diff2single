@@ -157,14 +157,18 @@ Flattening unmatched subcell d2s_lsp in circuit gf180mcu_IOPadDiff2Single (1)(1 
 Flattening unmatched subcell std_inv_2 in circuit gf180mcu_IOPadDiff2Single (1)(2 instances)
 Flattening unmatched subcell gf180mcu_as_sc_mcu7t3v3__inv_2 in circuit gf180mcu_IOPadDiff2Single (1)(2 instances)
 
+Cell gf180mcu_IOPadDiff2Single (0) disconnected node: VSS
 Cell gf180mcu_IOPadDiff2Single (0) disconnected node: en_3v3_b
 Cell gf180mcu_IOPadDiff2Single (1) disconnected node: en_3v3_b
+Cell gf180mcu_IOPadDiff2Single (1) disconnected node: VSS
 Class gf180mcu_IOPadDiff2Single (0):  Merged 176 parallel devices.
 Class gf180mcu_IOPadDiff2Single (0):  Merged 12 series devices.
 Class gf180mcu_IOPadDiff2Single (1):  Merged 25 parallel devices.
 Class gf180mcu_IOPadDiff2Single (1):  Merged 12 series devices.
+Cell gf180mcu_IOPadDiff2Single (0) disconnected node: VSS
 Cell gf180mcu_IOPadDiff2Single (0) disconnected node: en_3v3_b
 Cell gf180mcu_IOPadDiff2Single (1) disconnected node: en_3v3_b
+Cell gf180mcu_IOPadDiff2Single (1) disconnected node: VSS
 Subcircuit summary:
 Circuit 1: gf180mcu_IOPadDiff2Single       |Circuit 2: gf180mcu_IOPadDiff2Single       
 -------------------------------------------|-------------------------------------------
@@ -197,8 +201,9 @@ PAD                                        |PAD
 en_3v3                                     |en_3v3                                     
 VDD                                        |VDD                                        
 vref                                       |vref                                       
-VSS                                        |VSS                                        
+DVSS                                       |DVSS                                       
 DVDD                                       |DVDD                                       
+VSS                                        |VSS                                        
 en_3v3_b                                   |en_3v3_b                                   
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
