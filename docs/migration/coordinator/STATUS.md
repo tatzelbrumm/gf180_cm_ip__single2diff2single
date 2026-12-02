@@ -147,3 +147,8 @@ unchanged); written into `docs/launch/L2_integration_TASK.md`. g2-output-pad: en
 (`cap_nmos_06v0_b` stalls the disabled-state transient): t_on, ring current, glitch_max pass; glitch_min -331..-450 mV
 fails against -400 mV (ss all, typical -40 C at 5.0/5.5 V). Cause: the NMOS output fingers sink before vabn/vcn2 settle.
 Coordinator told the session to fix it with a delayed SA/SB clamp release, then rerun.
+
+**2026-12-02 03:45 UTC.** l2-input-pad (`claude/l2-input-pad`): module layouts moved to
+`macros/gf180mcu_IOPadSingle2Diff/layout/klayout/`. Compaction: low side needs 4 stripes (sink array 34.8 um wide);
+the session proposed an asymmetric 4,3 pad (145 um). Coordinator refused: symmetric only, so 4,4 stays; asked for the
+sink width that 3,3 would need. Modified rail cells get the suffix `_w4_4` (PDK names would clash at chip level).
