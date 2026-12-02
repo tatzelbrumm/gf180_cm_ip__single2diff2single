@@ -131,10 +131,10 @@ Deck `macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDif
 | noise_params | Output noise density at 1 kHz | nV/rtHz |  |  | 1000 | corner_mos typical,ff,ss,sf,fs; temp -40,27,125 |
 | noise_params | Output noise density at 100 kHz | nV/rtHz |  |  | 200 | corner_mos typical,ff,ss,sf,fs; temp -40,27,125 |
 | noise_params | Output noise, 10 Hz - 10 MHz | uV |  |  | 300 | corner_mos typical,ff,ss,sf,fs; temp -40,27,125 |
-| drive_3v3_params | Output high, vd = +vdbig, 1 kOhm to vterm | V | 3.0 |  |  | vdd 3.3; corner_mos typical,ff,ss,sf,fs; temp -40,125 |
-| drive_3v3_params | Output low, vd = -vdbig, 1 kOhm to vterm | V |  |  | 0.9 | vdd 3.3; corner_mos typical,ff,ss,sf,fs; temp -40,125 |
-| drive_3v3_params | Short-circuit current, sourcing | mA | 20 |  |  | vdd 3.3; corner_mos typical,ff,ss,sf,fs; temp -40,125 |
-| drive_3v3_params | Short-circuit current, sinking | mA | 20 |  |  | vdd 3.3; corner_mos typical,ff,ss,sf,fs; temp -40,125 |
+| drive_3v3_params | Output high, vd = +vdbig, 1 kOhm to vterm | V | 3.0 |  |  | vdd 3.3; v_ref 1.65; vicm 1.65; vterm 1.65; corner_mos typical,ff,ss,sf,fs; temp -40,125 |
+| drive_3v3_params | Output low, vd = -vdbig, 1 kOhm to vterm | V |  |  | 0.9 | vdd 3.3; v_ref 1.65; vicm 1.65; vterm 1.65; corner_mos typical,ff,ss,sf,fs; temp -40,125 |
+| drive_3v3_params | Short-circuit current, sourcing | mA | 20 |  |  | vdd 3.3; v_ref 1.65; vicm 1.65; vterm 1.65; corner_mos typical,ff,ss,sf,fs; temp -40,125 |
+| drive_3v3_params | Short-circuit current, sinking | mA | 20 |  |  | vdd 3.3; v_ref 1.65; vicm 1.65; vterm 1.65; corner_mos typical,ff,ss,sf,fs; temp -40,125 |
 | drive_5v0_params | Output high, vd = +vdbig, 1 kOhm to vterm (PROPOSED, x 5.0/3.3) | V | 4.545 |  |  | vdd 5.0; v_ref 2.5; vicm 2.5; vterm 2.5; vdbig 4.55; corner_mos typical,ff,ss,sf,fs; temp -40,125 |
 | drive_5v0_params | Output low, vd = -vdbig, 1 kOhm to vterm (PROPOSED, x 5.0/3.3) | V |  |  | 1.364 | vdd 5.0; v_ref 2.5; vicm 2.5; vterm 2.5; vdbig 4.55; corner_mos typical,ff,ss,sf,fs; temp -40,125 |
 | drive_5v0_params | Short-circuit current, sourcing | mA | 20 |  |  | vdd 5.0; v_ref 2.5; vicm 2.5; vterm 2.5; vdbig 4.55; corner_mos typical,ff,ss,sf,fs; temp -40,125 |

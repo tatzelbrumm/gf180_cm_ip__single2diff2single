@@ -34,12 +34,10 @@ HEADER = f"""# SPDX-FileCopyrightText: 2026 Christoph Maier
 # probe_in hold the ngspice vectors; their defaults name the ideal model's sources. The design session sets them to
 # its own devices (for example @m.xdut.xout.m0[id]; the PDK's fets are subcircuits, so the name has the form
 # @m.xdut.<path>.<instance>.m0[id]) in default_conditions below or in gen_deck.py.
-# Here: one finger each (@m.xdut.xpad.xmp0.m0[id], @m.xdut.xpad.xmn0.m0[id]) times probe_kp = 10, probe_kn = 6 (the
-# templates multiply; default 1). The ideal / wrong models need probe_ip / probe_in back on their sources and k = 1.
 #
 # Supplies: vdd = the ring DVDD (3.0 / 3.3 V group with the IHP limits; 5.0 / 5.5 V group with voltage ranges and
 # supply currents scaled by 5.0/3.3 = {S:.3f}, marked PROPOSED); vddio = the pad's VDD (3.3 V, always on).
-# Default load 1 kOhm to vterm = vref = 1.12 V (g2-output-pad, 2026-12-01: the slot's vcm 1.12 V; was 1.65 V of IHP), parallel 100 pF; at 5.0 V the drive test uses vref = vterm =
+# Default load 1 kOhm to vterm = vref = 1.12 V (the slot's vcm; g2-output-pad 2026-12-01; IHP had 1.65 V), parallel 100 pF; at 5.0 V the drive test uses vref = vterm =
 # 2.5 V and vd = +-4.55 V (scaled, PROPOSED). The slot's vref for this pad is its vcm (1.2 ... 1.6 V, g2-slot
 # INTERFACE.md); range_params reports the pad over vref.
 # Corners (common rules): corner_mos typical ff ss sf fs; corner_r typical ff ss; temp -40 27 125 C, joint with the
@@ -106,7 +104,7 @@ def deck():
             "probe_ip": cond("ngspice vector: drain current of the PMOS output device", "probe P", "@m.xdut.xpad.xmp0.m0[id]"),
             "probe_in": cond("ngspice vector: drain current of the NMOS output device", "probe N", "@m.xdut.xpad.xmn0.m0[id]"),
             # one finger per probe (a probe must be ONE saved vector); the multipliers give the totals: the pad has
-            # 10 equal PMOS output fingers (on gate a) and 6 equal NMOS output fingers (on gate b), DEVICES.md
+            # 10 equal PMOS output fingers and 6 equal NMOS output fingers (g2-output-pad DEVICES.md)
             "probe_kp": cond("multiplier of probe_ip (number of equal PMOS output fingers)", "k P", 10),
             "probe_kn": cond("multiplier of probe_in (number of equal NMOS output fingers)", "k N", 6),
         },
@@ -200,7 +198,8 @@ def deck():
         "Isc_snk": spec("Short-circuit current, sinking", "mA", 20, ANY, ANY)}
     P["drive_3v3_params"] = param("tb_drive.sch", ["Vout_max", "Vout_min", "Isc_src", "Isc_snk"],
                                   dr(3.0, 0.9, ""),
-                                  {"vdd": typ(3.3), "corner_mos": MOS, "temp": enum(-40, 125)})
+                                  {"vdd": typ(3.3), "v_ref": typ(1.65), "vicm": typ(1.65), "vterm": typ(1.65),
+                                   "corner_mos": MOS, "temp": enum(-40, 125)})
     P["drive_5v0_params"] = param("tb_drive.sch", ["Vout_max", "Vout_min", "Isc_src", "Isc_snk"],
                                   dr(round(3.0 * S, 3), round(0.9 * S, 3), " (PROPOSED, x 5.0/3.3)"),
                                   {"vdd": typ(5.0), "v_ref": typ(2.5), "vicm": typ(2.5), "vterm": typ(2.5),
