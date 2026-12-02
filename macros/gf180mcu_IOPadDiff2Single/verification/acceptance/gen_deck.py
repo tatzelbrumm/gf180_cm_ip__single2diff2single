@@ -37,7 +37,7 @@ HEADER = f"""# SPDX-FileCopyrightText: 2026 Christoph Maier
 #
 # Supplies: vdd = the ring DVDD (3.0 / 3.3 V group with the IHP limits; 5.0 / 5.5 V group with voltage ranges and
 # supply currents scaled by 5.0/3.3 = {S:.3f}, marked PROPOSED); vddio = the pad's VDD (3.3 V, always on).
-# Default load 1 kOhm to vterm = vref = 1.65 V, parallel 100 pF (IHP); at 5.0 V the drive test uses vref = vterm =
+# Default load 1 kOhm to vterm = vref = 1.12 V (the slot's vcm; g2-output-pad 2026-12-01; IHP had 1.65 V), parallel 100 pF; at 5.0 V the drive test uses vref = vterm =
 # 2.5 V and vd = +-4.55 V (scaled, PROPOSED). The slot's vref for this pad is its vcm (1.2 ... 1.6 V, g2-slot
 # INTERFACE.md); range_params reports the pad over vref.
 # Corners (common rules): corner_mos typical ff ss sf fs; corner_r typical ff ss; temp -40 27 125 C, joint with the
@@ -78,9 +78,9 @@ def deck():
         "default_conditions": {
             "vdd": cond("Ring supply DVDD", "DVDD", 3.3, "V"),
             "vddio": cond("Pad 3.3 V supply VDD", "VDD", 3.3, "V"),
-            "v_ref": cond("Output reference", "Vref", 1.65, "V"),
-            "vicm": cond("Input common mode", "Vicm", 1.65, "V"),
-            "vterm": cond("Load termination voltage", "Vterm", 1.65, "V"),
+            "v_ref": cond("Output reference", "Vref", 1.12, "V"),
+            "vicm": cond("Input common mode", "Vicm", 1.12, "V"),
+            "vterm": cond("Load termination voltage", "Vterm", 1.12, "V"),
             "rload": cond("Load resistance", "Rload", 1000, "Ω"),
             "cload": cond("Load capacitance", "Cload", 1e-10, "F"),
             "corner_mos": cond("MOS corner", "Corner MOS", "typical"),
@@ -198,7 +198,8 @@ def deck():
         "Isc_snk": spec("Short-circuit current, sinking", "mA", 20, ANY, ANY)}
     P["drive_3v3_params"] = param("tb_drive.sch", ["Vout_max", "Vout_min", "Isc_src", "Isc_snk"],
                                   dr(3.0, 0.9, ""),
-                                  {"vdd": typ(3.3), "corner_mos": MOS, "temp": enum(-40, 125)})
+                                  {"vdd": typ(3.3), "v_ref": typ(1.65), "vicm": typ(1.65), "vterm": typ(1.65),
+                                   "corner_mos": MOS, "temp": enum(-40, 125)})
     P["drive_5v0_params"] = param("tb_drive.sch", ["Vout_max", "Vout_min", "Isc_src", "Isc_snk"],
                                   dr(round(3.0 * S, 3), round(0.9 * S, 3), " (PROPOSED, x 5.0/3.3)"),
                                   {"vdd": typ(5.0), "v_ref": typ(2.5), "vicm": typ(2.5), "vterm": typ(2.5),

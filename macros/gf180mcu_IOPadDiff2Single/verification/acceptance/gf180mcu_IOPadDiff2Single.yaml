@@ -17,7 +17,7 @@
 #
 # Supplies: vdd = the ring DVDD (3.0 / 3.3 V group with the IHP limits; 5.0 / 5.5 V group with voltage ranges and
 # supply currents scaled by 5.0/3.3 = 1.515, marked PROPOSED); vddio = the pad's VDD (3.3 V, always on).
-# Default load 1 kOhm to vterm = vref = 1.65 V, parallel 100 pF (IHP); at 5.0 V the drive test uses vref = vterm =
+# Default load 1 kOhm to vterm = vref = 1.12 V (the slot's vcm; g2-output-pad 2026-12-01; IHP had 1.65 V), parallel 100 pF; at 5.0 V the drive test uses vref = vterm =
 # 2.5 V and vd = +-4.55 V (scaled, PROPOSED). The slot's vref for this pad is its vcm (1.2 ... 1.6 V, g2-slot
 # INTERFACE.md); range_params reports the pad over vref.
 # Corners (common rules): corner_mos typical ff ss sf fs; corner_r typical ff ss; temp -40 27 125 C, joint with the
@@ -108,17 +108,17 @@ default_conditions:
     description: Output reference
     display: Vref
     unit: V
-    typical: 1.65
+    typical: 1.12
   vicm:
     description: Input common mode
     display: Vicm
     unit: V
-    typical: 1.65
+    typical: 1.12
   vterm:
     description: Load termination voltage
     display: Vterm
     unit: V
-    typical: 1.65
+    typical: 1.12
   rload:
     description: Load resistance
     display: Rload
@@ -1074,6 +1074,12 @@ parameters:
     conditions:
       vdd:
         typical: 3.3
+      v_ref:
+        typical: 1.65
+      vicm:
+        typical: 1.65
+      vterm:
+        typical: 1.65
       corner_mos: *id002
       temp:
         enumerate:
