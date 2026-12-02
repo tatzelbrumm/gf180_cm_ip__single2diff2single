@@ -1,0 +1,129 @@
+{
+ "cell": "l2s_rbus",
+ "gds": "/var/tmp/tmpys_ni2iz/layout/gds/l2s_rbus.gds",
+ "device": "ppolyf_u_1k_6p0",
+ "W_um": 1.0,
+ "unit_L_um": 50.0,
+ "R_unit_ohm": 51701.2,
+ "resistors": {
+  "RB0": {
+   "a": "analog_bus0",
+   "b": "bus0_i",
+   "stripes": 1,
+   "R_ohm": 51701.0,
+   "b_edge": "bottom"
+  },
+  "RB1": {
+   "a": "analog_bus1",
+   "b": "bus1_i",
+   "stripes": 1,
+   "R_ohm": 51701.0,
+   "b_edge": "bottom"
+  },
+  "RB2": {
+   "a": "analog_bus2",
+   "b": "vcm",
+   "stripes": 1,
+   "R_ohm": 51701.0,
+   "b_edge": "bottom"
+  },
+  "RB3": {
+   "a": "analog_bus3",
+   "b": "vref",
+   "stripes": 1,
+   "R_ohm": 51701.0,
+   "b_edge": "bottom"
+  }
+ },
+ "arrangement": [
+  "RB0.s",
+  "RB1.s",
+  "RB2.s",
+  "RB3.s"
+ ],
+ "stripe_owner": [
+  "dummy",
+  "dummy",
+  "RB0.s",
+  "RB1.s",
+  "RB2.s",
+  "RB3.s",
+  "dummy",
+  "dummy"
+ ],
+ "outline_um": [
+  0.0,
+  0.0,
+  15.4,
+  55.4
+ ],
+ "size_um": [
+  15.4,
+  55.4
+ ],
+ "area_um2": 853.2,
+ "pins": {
+  "bus0_i": [
+   "Metal2",
+   5.6,
+   0.2
+  ],
+  "bus1_i": [
+   "Metal2",
+   7.0,
+   0.2
+  ],
+  "vcm": [
+   "Metal2",
+   8.4,
+   0.2
+  ],
+  "vref": [
+   "Metal2",
+   9.8,
+   0.2
+  ],
+  "analog_bus0": [
+   "Metal2",
+   5.6,
+   55.2
+  ],
+  "analog_bus1": [
+   "Metal2",
+   7.0,
+   55.2
+  ],
+  "analog_bus2": [
+   "Metal2",
+   8.4,
+   55.2
+  ],
+  "analog_bus3": [
+   "Metal2",
+   9.8,
+   55.2
+  ],
+  "sub": [
+   "Metal1",
+   0.8,
+   27.7
+  ]
+ },
+ "tracks_top": {},
+ "tracks_bottom": {},
+ "ports": [
+  "analog_bus0",
+  "bus0_i",
+  "analog_bus1",
+  "bus1_i",
+  "analog_bus2",
+  "vcm",
+  "analog_bus3",
+  "vref",
+  "sub"
+ ],
+ "body_y_um": [
+  2.7,
+  52.7
+ ]
+}

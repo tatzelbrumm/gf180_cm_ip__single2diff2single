@@ -4,6 +4,7 @@ commits (scripts/l2_slot/prims.py: `fetch` first, it also unpacks the generator 
 
   l2s_su_oa   OA core start-up MS1A, MS1B (pfet_06v0 W 0.5 L 50, vdd - ms1 - ks, gate en_b)   [pmos switch_row]
   l2s_su_bg   BG core start-up MS1 as 2 x W 0.36 L 30 in series (g2-slot v4, cd9e1fb)          [pmos switch_row]
+  l2s_rbus    bus resistors RB0..RB3, 1 x 50 um each (g2-slot v4), the same generator
   l2s_rvcm    RVCM, 26 stripes of 1 x 7.90 um (g2-slot v4), l1-passives' bg_res generator at a242703
   l2s_tgp     replica bias tree TGP (pfet_06v0 W 1 L 1, iref - ni, gate en_b)                   [pmos switch_row]
   l2s_tsn     distribution TSN (nfet_06v0 W 1 L 1, vpc_bg - vpcl, gate selbg)                 [nmos strips]
@@ -64,6 +65,27 @@ def build_nmos():
     return {"l2s_tsn": (gds, cdl)}
 
 
+def build_rbus():
+    """Bus resistors RB0..RB3 (g2-slot v4: 50 kOhm, ppolyf_u_1k_6p0 1 x 50 um each, analog_bus<k> - slot side), one
+    stripe each, with l1-passives' bg_res generator (a242703): analog_bus<k> on the top edge, slot side on the bottom."""
+    import re
+    import shutil
+    import tempfile
+    src = os.path.join(CACHE, "src_pass", "scripts", "primitives")
+    spec = "RB0:analog_bus0:bus0_i:1,RB1:analog_bus1:bus1_i:1,RB2:analog_bus2:vcm:1,RB3:analog_bus3:vref:1"
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run([sys.executable, "-m", "passives.bg_res", "--out", d, "--name", "l2s_rbus", "--unit-l", "50",
+                        "--res", spec], cwd=src, check=True, stdout=subprocess.DEVNULL)
+        for f in ("layout/gds/l2s_rbus.gds", "layout/gds/l2s_rbus.json", "netlist/source/l2s_rbus.spice"):
+            shutil.copy(os.path.join(d, f), OUT)
+    with open(os.path.join(OUT, "l2s_rbus.spice")) as f, open(os.path.join(OUT, "l2s_rbus.cdl"), "w") as g:
+        for line in f:
+            m = re.match(r"X(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(ppolyf\S+)\s+r_width=(\S+)\s+r_length=(\S+)", line)
+            g.write(f"R{m.group(1)} {m.group(2)} {m.group(3)} {m.group(4)} {m.group(5)} W={m.group(6)} L={m.group(7)}\n"
+                    if m else line)
+    return {"l2s_rbus": (os.path.join(OUT, "l2s_rbus.gds"), os.path.join(OUT, "l2s_rbus.cdl"))}
+
+
 def build_rvcm():
     """l1-passives' generator (scripts/primitives/passives, a242703) with RVCM = 26 stripes (v4; the cell there has 27)."""
     import shutil
@@ -107,5 +129,6 @@ if __name__ == "__main__":
     cells.update(build_pmos())
     cells.update(build_nmos())
     cells.update(build_rvcm())
+    cells.update(build_rbus())
     if "--nocheck" not in sys.argv:
         check(cells)

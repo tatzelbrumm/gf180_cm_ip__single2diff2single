@@ -45,6 +45,24 @@ VSS_STRAP_Y = (372.0, 380.0)
 VDD_M5 = (700.5, 707.8)                           # Metal5 from the vdd_5v0 pin down to the channel (x)
 VDD_STRAP_Y = (255.0, 262.0)
 SUP_X1 = 712.0                                    # the channel grid reaches the vdd landing
+# pad pins on the west edge (Metal3, x 0 .. 6.24, 0.38 um high), y of the centre line. s16_an_0: the real input pad
+# (claude/h-harness SUMMARY 2026-12-02 04:30: slot y = 332.37 - pad x, from its harness LEF); s16_an_1: the dummy
+# positions of slot16_wrapper (output pad pins not final yet). Change a value here to move a pin.
+PAD_PINS = {
+    "s16_an_0_iref": 251.40, "s16_an_0_vcm": 252.72, "s16_an_0_en_3v3": 254.04, "s16_an_0_outp": 255.36,
+    "s16_an_0_outn": 256.02, "s16_an_0_en_3v3_b": 256.68, "s16_an_0_vref": 335.33,
+    "s16_an_1_vinp": 142.165, "s16_an_1_vinn": 137.165, "s16_an_1_vref": 132.165, "s16_an_1_iref": 127.165,
+    "s16_an_1_en_3v3": 122.165, "s16_an_1_en_3v3_b": 117.165,
+}
+PIN_W = 6.24
+TOP_NETS = {"iout1": "s16_an_0_iref", "iout2": "s16_an_1_iref"}   # core port -> pad pin, routed at slot level
+ALOISIUS = (70.0, 103.2, 207.3, 310.0)
+# bus resistors RB0..RB3 (cell l2s_rbus, 15.4 x 55.4 um) next to the analog_bus pins, rotated by 270 degrees: its
+# analog_bus<k> pins face east, its slot-side pins (bus0_i, bus1_i, vcm, vref) face west, toward the control row
+RBUS_T = (1199.6, 207.4)
+BUS_PINS = {"analog_bus0": 204.80, "analog_bus1": 201.405, "analog_bus2": 198.015, "analog_bus3": 194.625}   # 5 nm grid
+BUS_JOG_X = {"analog_bus0": 1258.0, "analog_bus1": 1262.0, "analog_bus2": 1262.0, "analog_bus3": 1258.0}
+TOP_Y = (92.15, 330.0)
 
 
 def write_ref():
@@ -65,8 +83,12 @@ def write_ref():
         open(os.path.join(d, f"s16_analog.{ext}"), "w").write(txt)
         # slot_16: the 63 wrapper pins; so far only the supplies reach s16_analog, its other ports are internal nets
         pins = wrapper_pins()
-        conn = {"vdd": "vdd_5v0", "vss": "vss_5v0"}
+        conn = {"vdd": "vdd_5v0", "vss": "vss_5v0", **TOP_NETS}
         top_txt = f"Xa {' '.join(conn.get(p, 'n_' + p) for p in ports)} s16_analog\n"
+        rb = os.path.join(ROOT, "macros", "s16_core", "layout", "klayout", "prims", "l2s_rbus." + ext)
+        txt += "".join(l for l in open(rb) if not l.startswith("*"))
+        top_txt += ("Xrb analog_bus0 n_bus0_i analog_bus1 n_bus1_i analog_bus2 n_vcm_pad analog_bus3 n_vref_pad "
+                    "vss_5v0 l2s_rbus\n")
         flat = flatten(txt, top_txt)
         open(os.path.join(d, f"slot_16.{ext}"), "w").write(
             "* slot_16, flat (layout subcells without a counterpart are flattened by the deck's align)\n"
@@ -116,6 +138,114 @@ def wrapper_pins():
             if sh.is_text() and sh.text_string not in names:
                 names.append(sh.text_string)
     return names
+
+
+def place_rbus(ly, top):
+    """RB0..RB3 at RBUS_T (rotation 270), each analog_bus<k> pin of the cell joined to the wrapper's pin on Metal3:
+    Via2 on the cell's Metal2 pin, then east, a vertical jog at BUS_JOG_X, east into the wrapper pin."""
+    rb = load(os.path.join(ROOT, "macros", "s16_core", "layout", "klayout", "prims", "l2s_rbus.gds"), ly)
+    tr = db.Trans(db.Trans.R270, um(RBUS_T[0]), um(RBUS_T[1]))
+    top.insert(db.CellInstArray(rb.cell_index(), tr))
+    m3, v2 = ly.layer(42, 0), ly.layer(38, 0)
+    xs = {"analog_bus0": 5.6, "analog_bus1": 7.0, "analog_bus2": 8.4, "analog_bus3": 9.8}   # pin x in the cell
+    h = 0.2
+    for n, xc in xs.items():
+        yr = RBUS_T[1] - xc                         # (x, y) -> (y, -x) then translated
+        xr = RBUS_T[0] + 55.4 - 0.6                 # on the pin stub, 0.6 um inside the cell's east edge
+        yb, xj = BUS_PINS[n], BUS_JOG_X[n]
+        top.shapes(v2).insert(db.Box(um(xr - 0.13), um(yr - 0.13), um(xr + 0.13), um(yr + 0.13)))
+        r = db.Region()
+        r.insert(db.Box(um(xr - h), um(yr - h), um(xj + h), um(yr + h)))
+        r.insert(db.Box(um(xj - h), um(min(yr, yb) - h), um(xj + h), um(max(yr, yb) + h)))
+        r.insert(db.Box(um(xj - h), um(yb - h), um(1270.5), um(yb + h)))
+        top.shapes(m3).insert(r.merged())
+
+
+def repin(ly, top):
+    """Move the west-edge pad pins (Metal3 rectangle + 42/10 label) of slot_16 to PAD_PINS."""
+    m3, lab = ly.layer(42, 0), ly.layer(42, 10)
+    for sh in list(top.shapes(lab).each()):
+        n = sh.text_string
+        if n not in PAD_PINS:
+            continue
+        y_old = sh.text.y * DBU
+        for b in list(top.shapes(m3).each()):
+            bb = b.bbox()
+            if bb.left == 0 and bb.bottom * DBU <= y_old <= bb.top * DBU:
+                top.shapes(m3).erase(b)
+        top.shapes(lab).erase(sh)
+    for n, y in PAD_PINS.items():
+        top.shapes(m3).insert(db.Box(0, um(y - 0.19), um(PIN_W), um(y + 0.19)))
+        top.shapes(lab).insert(db.Text(n, db.Trans(um(2.24), um(y))))
+
+
+def route_top(ly, top, ana, core_ports, rep):
+    """Pad nets from s16_core's bottom-edge ports to the west pins, around aloisius_art, on Metal1..Metal3."""
+    hp = R.PAD / 2
+    x0 = BOX[0] + 0.35 - R.P * 331                        # 0.65: the core's columns
+    nx = int((SUP_X1 - x0) / R.P) + 1
+    ny = int((TOP_Y[1] - TOP_Y[0]) / R.P) + 1
+    g = R.Grid(x0, TOP_Y[0], nx, ny)                      # rows on the channel's rows (187.35 - 0.7 m)
+    names = list(TOP_NETS)
+    nid = {n: k + 1 for k, n in enumerate(names)}
+    stubs = {n: db.Box(um(BOX[0] + core_ports[n] - hp), um(BOX[1]), um(BOX[0] + core_ports[n] + hp),
+                       um(BOX[1] + 0.35 + hp)) for n in names}
+    for L, (ll, dd) in ((0, (34, 0)), (1, (36, 0)), (2, (42, 0))):
+        obs = db.Region(ana.begin_shapes_rec(ly.layer(ll, dd))).merged()
+        if L == 2:
+            for b in stubs.values():
+                obs -= db.Region(b)
+        g.block_region(L, obs, -1)
+        # the box (above its bottom 0.6 um), s16_bg, aloisius_art: no slot-level route enters them
+        g.block_box(L, BOX[0], BOX[1] + 0.6, BOX[2], BOX[3], -1)
+        g.block_box(L, BG_X, BG_Y, BG_X + BG_W, BG_Y + BG_H - 0.6, -1)
+        g.block_box(L, *ALOISIUS, -1)
+    m3 = ly.layer(42, 0)
+    pins = {}
+    for b in top.shapes(m3).each():                       # wrapper pins: obstacles, except the targets
+        bb = b.bbox()
+        if bb.left == 0 or bb.right * DBU > 1269:
+            yc = (bb.top + bb.bottom) / 2 * DBU
+            hit = [n for n, y in PAD_PINS.items() if abs(y - yc) < 0.01 and bb.left == 0]
+            pins[hit[0] if hit else f"pin@{yc:.2f}"] = bb
+    for n, bb in pins.items():
+        if n not in TOP_NETS.values():
+            g.block_box(2, bb.left * DBU, bb.bottom * DBU, bb.right * DBU, bb.top * DBU, -1)
+    terms = {}
+    for n in names:
+        k = nid[n]
+        xc = BOX[0] + core_ports[n]
+        ic, jc = g.ci(xc), g.cj(BOX[1] - 0.35)
+        ext = db.Region(db.Box(um(xc - hp), um(g.y(jc) - hp), um(xc + hp), um(BOX[1])))
+        g.commit(2, k, ext + db.Region(stubs[n]))
+        top.shapes(m3).insert(ext)
+        yp = PAD_PINS[TOP_NETS[n]]
+        ip = g.ci(PIN_W + 2.0)
+        jp = int((yp - g.y0) / R.P + 1e-9)               # the row at or below the pin (away from the pin above)
+        xp = g.x(ip)
+        acc = db.Region(db.Box(um(PIN_W - 0.3), um(yp - 0.19), um(xp + hp), um(yp + 0.19)))
+        acc += db.Region(db.Box(um(xp - hp), um(g.y(jp) - hp), um(xp + hp), um(yp + 0.19)))
+        g.commit(2, k, acc.merged())
+        top.shapes(m3).insert(acc.merged())
+        terms[n] = [(2, ic, jc), (2, ip, jp)]
+    vias = []
+    for n in names:
+        p = g.route(nid[n], {terms[n][0]}, {terms[n][1]}, max_exp=3000000)
+        if p is None:
+            rep["failed"].append(n)
+            continue
+        regs, pv = g.path_geometry(p)
+        for L in regs:
+            if not regs[L].is_empty():
+                g.commit(L, nid[n], regs[L])
+        vias += pv
+    for Lr, (ll, dd) in ((0, (34, 0)), (1, (36, 0)), (2, (42, 0))):
+        out = db.Region()
+        for n, reg in g.shapes[Lr].items():
+            out += reg.merged().sized(um(0.15)).sized(-um(0.15)) | reg
+        top.shapes(ly.layer(ll, dd)).insert(out.merged())
+    for kind, x, y in set(vias):
+        top.shapes(ly.layer(*R.GDS[kind])).insert(db.Box(um(x - 0.13), um(y - 0.13), um(x + 0.13), um(y + 0.13)))
 
 
 def load(path, ly):
@@ -220,6 +350,9 @@ def build(first=()):
     for kind, x, y in set(vias):
         ana.shapes(L[kind]).insert(db.Box(um(x - 0.13), um(y - 0.13), um(x + 0.13), um(y + 0.13)))
     top.insert(db.CellInstArray(ana.cell_index(), db.Trans()))
+    repin(ly, top)
+    route_top(ly, top, ana, core_ports, rep)
+    place_rbus(ly, top)
     m5, v4 = ly.layer(81, 0), ly.layer(41, 0)
     top.shapes(m5).insert(db.Box(um(VSS_M5[0]), um(SPINE[1] + 8.0), um(VSS_M5[1]), um(VSS_STRAP_Y[1])))
     top.shapes(m5).insert(db.Box(um(VSS_M5[0]), um(VSS_STRAP_Y[0]), um(VSS_PIN[2]), um(VSS_STRAP_Y[1])))
