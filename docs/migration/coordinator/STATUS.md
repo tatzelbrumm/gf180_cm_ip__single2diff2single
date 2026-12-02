@@ -180,3 +180,11 @@ above: inside); vref_rb 0.461..0.852 V; slot I(vdd) 31.9..60.1 uA; extracted vs 
 Control row blocked on the gate-level s16_mode decoder: g2-slot resumed for it (glue cells, `ls_up_fs` shifter).
 Fork `wide-custom-pads-cm`: `pad_abutment_check_custom.tcl` wide-pad support restored (h-harness finding).
 h-harness rerun on the fixed fork: real input pad edge check ok, pad-frame LVS match, one net per bus.
+
+**2026-12-02 05:15 UTC.** g2-slot (`claude/g2-slot`): control block gate-level (22 glue gates, no B-sources);
+the 10 analog switches replaced by xgates, each pair driven by its own fail-safe `ls_up_fs` (8 shifters, ~25 000 um2
+outside the art): with vdd_3v3 off the slot is fully off (vdd_5v0 < 10 nA, buses isolated). Modes equal to the
+behavioural version within 2 mV / 5 nA. Netlist `macros/s16_ctrl/netlist/source/s16_ctrl.spice`, pins
+`docs/migration/g2-slot/CONTROL_PINLIST.md`. `ls_up_fs` not yet merged: coordinator rerun found a power-up glitch
+(100 us vdd_5v0 ramp, output up to 2.2 V at fs corners); l1-logic-macros fixing. Replica-bias current over corners
+24..46 uA: proposal for the owner in LIMIT_CHANGES.
