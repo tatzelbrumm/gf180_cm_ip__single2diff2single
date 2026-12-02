@@ -1,0 +1,22 @@
+# Run 6 of the Chipalooza harness: git bundles for tatzelbrumm/gf180mcu_ocd_chipalooza
+
+Made by the session h-harness (it does not push to the fork). Each stage folder holds the new commits of up to three
+branches since the previous stage; fetch the stages in order. `SHA256SUMS` per folder; bundles over 90 MB are split
+(`cat <name>.bundle.part-* > <name>.bundle`).
+
+| Branch on the fork | Based on | First stage |
+| --- | --- | --- |
+| `chipalooza_artifacts_run6` | orphan (as run 5's) | stage1-gds: a commit with no parent |
+| `custom_padframe_run6_tree` | `7019c7a` (`slot16-wide-gutted-pads`) | stage1-gds: part 1, part 2 |
+| `chipalooza_logs` | `7faa5bb` (run 5 final) | stage1-gds: folder `run-20261201T2351Z` |
+
+```
+# in a clone of the fork, per stage folder <s>, in order:
+for b in chipalooza_artifacts_run6 custom_padframe_run6_tree chipalooza_logs; do
+  [ -f <s>/$b.bundle ] && git fetch <s>/$b.bundle "$b:$b"; done
+git fetch --tags <final stage>/chipalooza_logs.bundle      # the final stage also carries the annotated tag
+git push origin chipalooza_artifacts_run6 custom_padframe_run6_tree chipalooza_logs   # plus the tag, no force
+```
+
+Stages: `stage1-gds` (2026-12-02 00:2x UTC): GDS packed, all steps up to gds-final, extract-frame, lvs-frame,
+lvs-verilog; extract-top (rerun), lvs-top and drc-final still running.
