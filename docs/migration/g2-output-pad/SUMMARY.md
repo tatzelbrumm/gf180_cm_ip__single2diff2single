@@ -15,7 +15,9 @@ split tails, 150 kOhm `ppolyf_u_1k_6p0`), tails 20/4 nf 2 (L 4 um, coordinator d
    every supply (section "vref window").
 2. **Enable:** the PMOS disable switches need a ring-level enable `en_hv`; it comes from the **level shifter** the layout
    drew (l2-output-pad back-annotation item 1): two glue `std_inv_2` on VDD, then the circuit of glue `level_shift_5v`
-   on the ring in 6 V devices (XI1, XI2, XM1 .. XM10; no static current; m1.py unchanged). Its complement `en_b` is made in
+   on the ring in 6 V devices (XI1, XI2, XM1 .. XM10; no static current; m1.py unchanged), its inputs swapped so that
+   the state it powers up in with VDD off means disabled (POWERUP_LS.md; a VDD loss while enabled still latches the pad
+   on, keeper held). The shifter's output is en_b; XIEP / XIEN (8 / 4 um) make en_hv. Its complement `en_b` is made in
    the pad (inverter on the ring). The pad is disabled when `en_3v3` is low or floating (weak pull-down), whatever
    `en_3v3_b` does (slot interface of g2-slot); the pin `en_3v3_b` stays and is not connected inside. The analog
    switches themselves are real 6 V MOS devices (as in the IHP pad), not glue cells.
@@ -142,8 +144,10 @@ Numbers from `verification/sim/results/` (CSV per group, `scripts/accept.py <gro
    abstol 1e-12 / rshunt 1e12 in drive / pd / fault, itl1 / itl2 500 in drive (the shorted-pad sink sweep at -40 C
    took over 25 min per run in gmin stepping; now seconds). No limit changed. Reason for each in the template comments;
    g1-test-decks to take them over for the other decks if it agrees.
-12. The draft sheets are connectivity-exact but in label style; a hand-tidied drawing is not done. The October 03v3 CACE
-   templates in `verification/cace/` place the old symbol and are superseded.
+12. **Sheets** (`schematic/xschem/`, PNGs in `schematic/png/`): drawn in analog style after the IHP output pad's sheets
+   (`scripts/draw_sheets.py`, wires, same block structure and placement; 0 mismatches device by device and pin by pin,
+   `scripts/check_sheets.py`). The label-only drafts of `gen_sheets.py` are in `schematic/xschem_draft/`. The October
+   03v3 CACE templates in `verification/cace/` place the old symbol and are superseded.
 
 ## Rerun everything
 
@@ -154,7 +158,8 @@ python3 m1.py                                    # typical checks at 3.0 / 3.3 /
 for g in corners loads off stress float psrr vref mc drive track; do python3 accept.py $g -j 4; done
 python3 cmiller.py; python3 summarize.py         # results/summary.md
 python3 gen_devices_md.py                        # docs/migration/g2-output-pad/DEVICES.md
-python3 gen_sheets.py && python3 gen_tb.py && python3 check_sheets.py
+python3 draw_sheets.py && python3 check_sheets.py && python3 render_sheets.py   # IHP sheets: git show of claude/c4-replica-bias to $IHP_SHEETS
+python3 gen_sheets.py && python3 gen_tb.py                 # drafts (xschem_draft) and testbenches
 cd ../verification/acceptance && python3 make_model_linc.py && cd ../../../..
 D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml
 R="python3 scripts/acceptance/run_deck.py $D -j 2"

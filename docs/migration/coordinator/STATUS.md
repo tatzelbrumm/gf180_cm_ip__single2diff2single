@@ -218,3 +218,35 @@ library's own output devices (6.15 V) in LIMIT_CHANGES for the owner.
 (`level_shift_5v`, PDK `lvlshift_up`), characterized. Rule in COMMON_RULES section 2. l1-logic-macros imports and
 characterizes `lvlshift_up`; g2-slot redesigns s16_ctrl with `level_shift_5v` and reports the 3.3 V-off behaviour;
 then l2-slot relays out the control row. The output pad already uses `level_shift_5v`.
+
+**2026-12-02 15:35 UTC. Change of course (owner).** Wide pads and harness changes abandoned; state saved on
+`claude/archive-wide-pads-20261202` (= migration at "COMMON_RULES/STATUS: no IHP-style emergency level shifters").
+h-harness run 7 stopped. New target: standard 75 um gutted pads, what fits goes into the pad, the rest into the slot.
+Next: partition proposal per pad (l2-input-pad, l2-output-pad), then schematic/slot sessions.
+
+**2026-12-02 15:20 UTC.** Owner asked to move the wide pads' circuits into the slot, pads standard. Findings:
+g1-pad-devices (`claude/g1-pad-devices`, `docs/migration/g1-pad-devices/ASIG5P0_ANALYSIS.md`): stock `asig_5p0` has
+HBM diodes only (pin->DVDD, DVSS->pin, 600 um2 each), ~2 pF at the pin, 10 mA DC; the slot must add CDM protection
+(comp018green_esd_cdm meets the library rule). l2-slot (`claude/l2-slot`, `docs/migration/l2-slot/PADS_INTO_SLOT.md`):
+as drawn the output amplifier lands ~850 um from its pin; feasible with a compact re-layout of both amplifiers and the
+output stage (paddrv, now inside the gutted pad) plus s16_ctrl compaction; pad nets < 50 um. Level shifters: plain
+level_shift_5v not reliably off at power-up (2/20 schematic, 6/20 extracted); keeper per bit or sequencing rule.
+Waiting for the owner: (1) go-ahead stock pads + compact re-layout, (2) CDM up-diode, (3) keeper vs rule,
+(4) output short-circuit current vs the pad's 10 mA.
+
+## Decision point 2 Dec 18:00 UTC
+
+| Part | State |
+| --- | --- |
+| Wide pads (155 um) | done (DRC/LVS/equiv clean), archived on `claude/archive-wide-pads-20261202`; unusable without Tim's acceptance of `absorb=` |
+| Pad strategy after 15:30 | studied, not drawn: 75 um gutted + rest in slot; stock asig_5p0 + compact re-layout; whole pad blocks at the slot's west edge if the art blocks move or are omitted |
+| Slot control level shifters | level_shift_5v not safe without a keeper (power-up / 3.3 V-off cross-conduction up to 4.1 mA); keeper or ls_up_fs: owner |
+| s16_bg | owner request in progress (l2-slot, l1-pmos-arrays, l1-nmos-arrays): common-gate transistors side by side with abutted gates |
+| Harness run 7 | aborted (wide-pad flow abandoned) |
+| Owner decisions open | pad strategy; level shifter; vcm; replica Ib; control currents; output offset sigma; disabled-pad overstress |
+
+**2026-12-02 19:15 UTC.** Owner: readable xschem sheets for the slot (g2-slot), input pad (g2-input-pad), output pad
+(g2-output-pad), plus the project top schematic `schematic/xschem/gf180_cm_ip__single2diff2single.sch` and
+testbenches in `testbenches/xschem/` (g2-slot, after its block sheets). Top-cell name conflict (CLAUDE.md section 1:
+`gf180_cm_ip__single2diff2single` vs harness `slot_16`): resolved by the owner by copying to the hand-over repository.
+l2-slot and l1-pmos-arrays on hold for the owner's review of the l1 arrays.

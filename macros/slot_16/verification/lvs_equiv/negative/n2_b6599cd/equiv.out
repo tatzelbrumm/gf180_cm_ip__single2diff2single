@@ -134,34 +134,100 @@ Class slot_16 (1):  Merged 1 parallel devices.
 Subcircuit summary:
 Circuit 1: slot_16                         |Circuit 2: slot_16                         
 -------------------------------------------|-------------------------------------------
-pfet_06v0 (153)                            |pfet_06v0 (153)                            
-nfet_06v0 (65)                             |nfet_06v0 (79) **Mismatch**                
+pfet_06v0 (153)                            |pfet_06v0 (41) **Mismatch**                
+nfet_06v0 (65)                             |nfet_06v0 (39) **Mismatch**                
 cap_nmos_06v0_b (3->2)                     |cap_nmos_06v0_b (3->2)                     
 ppolyf_u_1k_6p0 (9)                        |ppolyf_u_1k_6p0 (9)                        
 pnp_05p00x05p00 (9->2)                     |pnp_05p00x05p00 (9->2)                     
 pfet_03v3 (45)                             |pfet_03v3 (45)                             
 nfet_03v3 (45)                             |nfet_03v3 (45)                             
-pfet_05v0 (12)                             |pfet_05v0 (12)                             
-nfet_05v0 (12)                             |nfet_05v0 (12)                             
-Number of devices: 345 **Mismatch**        |Number of devices: 359 **Mismatch**        
-Number of nets: 216 **Mismatch**           |Number of nets: 228 **Mismatch**           
+pfet_05v0 (12)                             |pfet_05v0 (52) **Mismatch**                
+nfet_05v0 (12)                             |nfet_05v0 (52) **Mismatch**                
+Number of devices: 345 **Mismatch**        |Number of devices: 287 **Mismatch**        
+Number of nets: 216 **Mismatch**           |Number of nets: 164 **Mismatch**           
 ---------------------------------------------------------------------------------------
 NET mismatches: Class fragments follow (with fanout counts):
 Circuit 1: slot_16                         |Circuit 2: slot_16                         
 
 ---------------------------------------------------------------------------------------
-Net: vss_5v0                               |Net: vss_5v0                               
-  nfet_03v3/(1|3) = 37                     |  nfet_03v3/(1|3) = 37                     
-  nfet_03v3/4 = 45                         |  nfet_03v3/4 = 45                         
-  nfet_06v0/(1|3) = 58                     |  nfet_06v0/(1|3) = 72                     
-  nfet_06v0/4 = 65                         |  nfet_06v0/4 = 79                         
-  pfet_06v0/2 = 80                         |  pfet_06v0/2 = 80                         
-  nfet_05v0/(1|3) = 2                      |  nfet_05v0/(1|3) = 2                      
-  nfet_05v0/4 = 12                         |  nfet_05v0/4 = 12                         
-  pnp_05p00x05p00/1 = 2                    |  pnp_05p00x05p00/1 = 2                    
-  pnp_05p00x05p00/2 = 2                    |  pnp_05p00x05p00/2 = 2                    
-  ppolyf_u_1k_6p0/(1|2) = 3                |  ppolyf_u_1k_6p0/(1|2) = 3                
-  cap_nmos_06v0_b/2 = 2                    |  cap_nmos_06v0_b/2 = 2                    
+Net: Xctrl_XLRC_XL_l5                      |Net: XC_XLE_XL_S2_N                        
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/2 = 1                          
+                                           |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLE_XL_l2                       |Net: XC_XLLD_XL_S2_N                       
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/2 = 1                          
+                                           |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLE_XL_l3                       |Net: XC_XLLX_XL_S2_N                       
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/2 = 1                          
+                                           |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLE_XL_l4                       |Net: XC_XLSB_XL_S2_N                       
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/2 = 1                          
+                                           |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLE_XL_l5                       |Net: XC_XLBD_XL_S2_N                       
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/2 = 1                          
+                                           |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLE_XL_l6                       |Net: XC_XLRC_XL_S2_N                       
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/2 = 1                          
+                                           |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLE_XL_l7                       |Net: XC_XLO_XL_S2_N                        
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/2 = 1                          
+                                           |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLE_XL_l8                       |Net: XC_XLS_XL_S2_N                        
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/2 = 1                          
+                                           |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLE_XL_l9                       |Net: bs5                                   
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  nfet_06v0/2 = 1                          
+                                           |  pfet_06v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLO_XL_l2                       |Net: XC_ld5                                
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 2                          
+                                           |                                           
+Net: Xctrl_XLO_XL_l3                       |Net: XC_lx5                                
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 2                          
+                                           |                                           
+Net: Xctrl_XLO_XL_l4                       |Net: XC_sb5                                
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 2                          
+                                           |                                           
+Net: Xctrl_XLO_XL_l5                       |Net: XC_bd5                                
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 2                          
+                                           |                                           
+Net: Xctrl_XLO_XL_l6                       |Net: XC_rc5                                
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 2                          
                                            |                                           
 Net: s16_an_0_vcm                          |Net: s16_an_0_vcm                          
   ppolyf_u_1k_6p0/(1|2) = 1                |  ppolyf_u_1k_6p0/(1|2) = 1                
@@ -175,11 +241,214 @@ Net: s16_an_0_vref                         |Net: s16_an_0_vref
   pfet_05v0/(1|3) = 1                      |  pfet_05v0/(1|3) = 1                      
                                            |  nfet_06v0/(1|3) = 1                      
                                            |                                           
-Net: n_en5_b                               |Net: dig_out1                              
-  pfet_06v0/2 = 7                          |  nfet_06v0/(1|3) = 1                      
-  nfet_06v0/2 = 5                          |                                           
-  pfet_06v0/(1|3) = 1                      |                                           
-  nfet_06v0/(1|3) = 1                      |                                           
+Net: Xctrl_XLO_XL_l9                       |Net: XC_ld                                 
+  pfet_06v0/(1|3) = 2                      |  nfet_03v3/(1|3) = 2                      
+                                           |  pfet_03v3/(1|3) = 1                      
+                                           |  pfet_03v3/2 = 1                          
+                                           |  nfet_03v3/2 = 1                          
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLS_XL_l2                       |Net: XC_lx                                 
+  pfet_06v0/(1|3) = 2                      |  nfet_03v3/(1|3) = 2                      
+                                           |  pfet_03v3/(1|3) = 1                      
+                                           |  pfet_03v3/2 = 1                          
+                                           |  nfet_03v3/2 = 1                          
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLS_XL_l3                       |Net: XC_sb                                 
+  pfet_06v0/(1|3) = 2                      |  nfet_03v3/(1|3) = 2                      
+                                           |  pfet_03v3/(1|3) = 1                      
+                                           |  pfet_03v3/2 = 1                          
+                                           |  nfet_03v3/2 = 1                          
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLS_XL_l4                       |Net: XC_bd                                 
+  pfet_06v0/(1|3) = 2                      |  nfet_03v3/(1|3) = 2                      
+                                           |  pfet_03v3/(1|3) = 1                      
+                                           |  pfet_03v3/2 = 1                          
+                                           |  nfet_03v3/2 = 1                          
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLS_XL_l5                       |Net: XC_rc                                 
+  pfet_06v0/(1|3) = 2                      |  nfet_03v3/(1|3) = 2                      
+                                           |  pfet_03v3/(1|3) = 1                      
+                                           |  pfet_03v3/2 = 1                          
+                                           |  nfet_03v3/2 = 1                          
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLS_XL_l6                       |Net: XC_oa                                 
+  pfet_06v0/(1|3) = 2                      |  nfet_03v3/(1|3) = 2                      
+                                           |  pfet_03v3/(1|3) = 1                      
+                                           |  pfet_03v3/2 = 1                          
+                                           |  nfet_03v3/2 = 1                          
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLS_XL_l7                       |Net: bg5                                   
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/2 = 1                          
+                                           |  nfet_05v0/2 = 1                          
+                                           |  pfet_06v0/2 = 1                          
+                                           |  nfet_06v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLS_XL_l8                       |Net: XC_ld5_b                              
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/2 = 3                          
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLS_XL_l9                       |Net: XC_lx5_b                              
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/2 = 3                          
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLD_XL_l2                      |Net: XC_sb5_b                              
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/2 = 3                          
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLD_XL_l3                      |Net: XC_bd5_b                              
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/2 = 3                          
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLD_XL_l4                      |Net: XC_rc5_b                              
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/2 = 3                          
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLD_XL_l5                      |Net: XC_XLE_in_b                           
+  pfet_06v0/(1|3) = 2                      |  pfet_03v3/(1|3) = 1                      
+                                           |  nfet_03v3/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLD_XL_l6                      |Net: XC_XLE_XL_net1                        
+  pfet_06v0/(1|3) = 2                      |  nfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLD_XL_l7                      |Net: XC_XLO_XL_net1                        
+  pfet_06v0/(1|3) = 2                      |  nfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLD_XL_l8                      |Net: XC_XLS_XL_net1                        
+  pfet_06v0/(1|3) = 2                      |  nfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLD_XL_l9                      |Net: XC_XLLD_XL_net1                       
+  pfet_06v0/(1|3) = 2                      |  nfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLX_XL_l2                      |Net: XC_XLLX_XL_net1                       
+  pfet_06v0/(1|3) = 2                      |  nfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLX_XL_l3                      |Net: XC_XLSB_XL_net1                       
+  pfet_06v0/(1|3) = 2                      |  nfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLX_XL_l4                      |Net: XC_XLBD_XL_net1                       
+  pfet_06v0/(1|3) = 2                      |  nfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLX_XL_l5                      |Net: XC_XLRC_XL_net1                       
+  pfet_06v0/(1|3) = 2                      |  nfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLX_XL_l6                      |Net: XC_XLO_in_b                           
+  pfet_06v0/(1|3) = 2                      |  pfet_03v3/(1|3) = 1                      
+                                           |  nfet_03v3/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLX_XL_l7                      |Net: XC_XLLD_in_b                          
+  pfet_06v0/(1|3) = 2                      |  pfet_03v3/(1|3) = 1                      
+                                           |  nfet_03v3/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLX_XL_l8                      |Net: XC_XLLX_in_b                          
+  pfet_06v0/(1|3) = 2                      |  pfet_03v3/(1|3) = 1                      
+                                           |  nfet_03v3/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLX_XL_l9                      |Net: XC_XLSB_in_b                          
+  pfet_06v0/(1|3) = 2                      |  pfet_03v3/(1|3) = 1                      
+                                           |  nfet_03v3/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLSB_XL_l2                      |Net: XC_XLBD_in_b                          
+  pfet_06v0/(1|3) = 2                      |  pfet_03v3/(1|3) = 1                      
+                                           |  nfet_03v3/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLSB_XL_l3                      |Net: XC_XLRC_in_b                          
+  pfet_06v0/(1|3) = 2                      |  pfet_03v3/(1|3) = 1                      
+                                           |  nfet_03v3/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLSB_XL_l4                      |Net: oa5                                   
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  pfet_06v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLSB_XL_l5                      |Net: XC_XLS_in_b                           
+  pfet_06v0/(1|3) = 2                      |  pfet_03v3/(1|3) = 1                      
+                                           |  nfet_03v3/(1|3) = 1                      
+                                           |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLSB_XL_l6                      |Net: dig_out0                              
+  pfet_06v0/(1|3) = 2                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: Xctrl_XLSB_XL_l7                      |Net: dig_out1                              
+  pfet_06v0/(1|3) = 2                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: Xctrl_XLSB_XL_l8                      |Net: dig_out2                              
+  pfet_06v0/(1|3) = 2                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: Xctrl_XLSB_XL_l9                      |Net: dig_out3                              
+  pfet_06v0/(1|3) = 2                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: Xctrl_XLBD_XL_l2                      |Net: dig_out4                              
+  pfet_06v0/(1|3) = 2                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: Xctrl_XLBD_XL_l3                      |Net: dig_out5                              
+  pfet_06v0/(1|3) = 2                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: Xctrl_XLBD_XL_l4                      |Net: dig_out6                              
+  pfet_06v0/(1|3) = 2                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: Xctrl_XLBD_XL_l5                      |Net: dig_out7                              
+  pfet_06v0/(1|3) = 2                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: Xctrl_XLBD_XL_l6                      |Net: dig_out8                              
+  pfet_06v0/(1|3) = 2                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: Xctrl_XLBD_XL_l7                      |Net: dig_out9                              
+  pfet_06v0/(1|3) = 2                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: Xctrl_XLBD_XL_l8                      |Net: dig_out10                             
+  pfet_06v0/(1|3) = 2                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: Xctrl_XLBD_XL_l9                      |Net: dig_out11                             
+  pfet_06v0/(1|3) = 2                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: Xctrl_XLRC_XL_l2                      |Net: bg5_b                                 
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+                                           |  nfet_05v0/(1|3) = 1                      
+                                           |  pfet_05v0/2 = 1                          
+                                           |  nfet_05v0/2 = 1                          
+                                           |  pfet_06v0/2 = 6                          
+                                           |  nfet_06v0/2 = 6                          
                                            |                                           
 Net: vdd_3v3                               |Net: vdd_3v3                               
   pfet_03v3/(1|3) = 38                     |  pfet_03v3/(1|3) = 38                     
@@ -188,131 +457,1191 @@ Net: vdd_3v3                               |Net: vdd_3v3
   pfet_05v0/4 = 2                          |  pfet_05v0/4 = 2                          
                                            |  nfet_06v0/2 = 12                         
                                            |                                           
-(no matching net)                          |Net: dig_out3                              
-                                           |  nfet_06v0/(1|3) = 1                      
+Net: vss_5v0                               |Net: vss_5v0                               
+  nfet_03v3/(1|3) = 37                     |  nfet_03v3/(1|3) = 37                     
+  nfet_03v3/4 = 45                         |  nfet_03v3/4 = 45                         
+  nfet_05v0/(1|3) = 2                      |  nfet_05v0/(1|3) = 42                     
+  nfet_05v0/4 = 12                         |  nfet_05v0/4 = 52                         
+  nfet_06v0/(1|3) = 58                     |  nfet_06v0/(1|3) = 32                     
+  nfet_06v0/4 = 65                         |  nfet_06v0/4 = 39                         
+  pnp_05p00x05p00/1 = 2                    |  pnp_05p00x05p00/1 = 2                    
+  pnp_05p00x05p00/2 = 2                    |  pnp_05p00x05p00/2 = 2                    
+  ppolyf_u_1k_6p0/(1|2) = 3                |  ppolyf_u_1k_6p0/(1|2) = 3                
+  cap_nmos_06v0_b/2 = 2                    |  cap_nmos_06v0_b/2 = 2                    
+  pfet_06v0/2 = 80                         |                                           
                                            |                                           
-(no matching net)                          |Net: dig_out4                              
-                                           |  nfet_06v0/(1|3) = 1                      
+Net: vdd_5v0                               |Net: vdd_5v0                               
+  pfet_06v0/(1|3) = 60                     |  pfet_06v0/(1|3) = 20                     
+  pfet_06v0/4 = 151                        |  pfet_06v0/4 = 39                         
+  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
+  pfet_05v0/4 = 10                         |  pfet_05v0/4 = 50                         
+                                           |  pfet_05v0/(1|3) = 40                     
                                            |                                           
-(no matching net)                          |Net: dig_out5                              
-                                           |  nfet_06v0/(1|3) = 1                      
+Net: Xctrl_XLRC_XL_l6                      |(no matching net)                          
+  pfet_06v0/(1|3) = 2                      |                                           
                                            |                                           
-(no matching net)                          |Net: dig_out6                              
-                                           |  nfet_06v0/(1|3) = 1                      
+Net: Xctrl_XLRC_XL_l7                      |(no matching net)                          
+  pfet_06v0/(1|3) = 2                      |                                           
                                            |                                           
-(no matching net)                          |Net: dig_out7                              
-                                           |  nfet_06v0/(1|3) = 1                      
+Net: Xctrl_XLRC_XL_l8                      |(no matching net)                          
+  pfet_06v0/(1|3) = 2                      |                                           
                                            |                                           
-(no matching net)                          |Net: dig_out8                              
-                                           |  nfet_06v0/(1|3) = 1                      
+Net: Xctrl_XLRC_XL_l9                      |(no matching net)                          
+  pfet_06v0/(1|3) = 2                      |                                           
                                            |                                           
-(no matching net)                          |Net: dig_out9                              
-                                           |  nfet_06v0/(1|3) = 1                      
+Net: Xctrl_XLE_XL_l1                       |(no matching net)                          
+  pfet_06v0/(1|3) = 2                      |                                           
                                            |                                           
-(no matching net)                          |Net: dig_out10                             
-                                           |  nfet_06v0/(1|3) = 1                      
+Net: Xctrl_XLO_XL_l1                       |(no matching net)                          
+  pfet_06v0/(1|3) = 2                      |                                           
                                            |                                           
-(no matching net)                          |Net: dig_out11                             
-                                           |  nfet_06v0/(1|3) = 1                      
+Net: Xctrl_XLS_XL_l1                       |(no matching net)                          
+  pfet_06v0/(1|3) = 2                      |                                           
                                            |                                           
-(no matching net)                          |Net: bg5_b                                 
-                                           |  pfet_06v0/(1|3) = 1                      
-                                           |  nfet_06v0/(1|3) = 1                      
-                                           |  pfet_06v0/2 = 7                          
-                                           |  nfet_06v0/2 = 7                          
+Net: Xctrl_XLLD_XL_l1                      |(no matching net)                          
+  pfet_06v0/(1|3) = 2                      |                                           
                                            |                                           
-(no matching net)                          |Net: dig_out2                              
-                                           |  nfet_06v0/(1|3) = 1                      
+Net: Xctrl_XLLX_XL_l1                      |(no matching net)                          
+  pfet_06v0/(1|3) = 2                      |                                           
                                            |                                           
-(no matching net)                          |Net: dig_out0                              
-                                           |  nfet_06v0/(1|3) = 1                      
+Net: Xctrl_XLSB_XL_l1                      |(no matching net)                          
+  pfet_06v0/(1|3) = 2                      |                                           
+                                           |                                           
+Net: Xctrl_XLBD_XL_l1                      |(no matching net)                          
+  pfet_06v0/(1|3) = 2                      |                                           
+                                           |                                           
+Net: Xctrl_XLRC_XL_l1                      |(no matching net)                          
+  pfet_06v0/(1|3) = 2                      |                                           
+                                           |                                           
+Net: n_bs5                                 |(no matching net)                          
+  nfet_06v0/2 = 1                          |                                           
+  pfet_06v0/2 = 1                          |                                           
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 1                      |                                           
+                                           |                                           
+Net: Xctrl_ld5                             |(no matching net)                          
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 1                      |                                           
+  nfet_05v0/2 = 2                          |                                           
+                                           |                                           
+Net: Xctrl_lx5                             |(no matching net)                          
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 1                      |                                           
+  nfet_05v0/2 = 2                          |                                           
+                                           |                                           
+Net: Xctrl_sb5                             |(no matching net)                          
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 1                      |                                           
+  nfet_05v0/2 = 2                          |                                           
+                                           |                                           
+Net: Xctrl_bd5                             |(no matching net)                          
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 1                      |                                           
+  nfet_05v0/2 = 2                          |                                           
+                                           |                                           
+Net: Xctrl_rc5                             |(no matching net)                          
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 1                      |                                           
+  nfet_05v0/2 = 2                          |                                           
+                                           |                                           
+Net: n_en5                                 |(no matching net)                          
+  pfet_06v0/2 = 1                          |                                           
+  nfet_06v0/2 = 1                          |                                           
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 1                      |                                           
+  pfet_05v0/2 = 1                          |                                           
+  nfet_05v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_ld                              |(no matching net)                          
+  nfet_03v3/(1|3) = 2                      |                                           
+  pfet_03v3/(1|3) = 1                      |                                           
+  pfet_03v3/2 = 1                          |                                           
+  nfet_03v3/2 = 1                          |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_lx                              |(no matching net)                          
+  nfet_03v3/(1|3) = 2                      |                                           
+  pfet_03v3/(1|3) = 1                      |                                           
+  pfet_03v3/2 = 1                          |                                           
+  nfet_03v3/2 = 1                          |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_sb                              |(no matching net)                          
+  nfet_03v3/(1|3) = 2                      |                                           
+  pfet_03v3/(1|3) = 1                      |                                           
+  pfet_03v3/2 = 1                          |                                           
+  nfet_03v3/2 = 1                          |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_bd                              |(no matching net)                          
+  nfet_03v3/(1|3) = 2                      |                                           
+  pfet_03v3/(1|3) = 1                      |                                           
+  pfet_03v3/2 = 1                          |                                           
+  nfet_03v3/2 = 1                          |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_rc                              |(no matching net)                          
+  nfet_03v3/(1|3) = 2                      |                                           
+  pfet_03v3/(1|3) = 1                      |                                           
+  pfet_03v3/2 = 1                          |                                           
+  nfet_03v3/2 = 1                          |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_oa                              |(no matching net)                          
+  nfet_03v3/(1|3) = 2                      |                                           
+  pfet_03v3/(1|3) = 1                      |                                           
+  pfet_03v3/2 = 1                          |                                           
+  nfet_03v3/2 = 1                          |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_XLE_XL_y                        |(no matching net)                          
+  pfet_06v0/2 = 2                          |                                           
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 2                      |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_XLLD_XL_y                       |(no matching net)                          
+  pfet_06v0/2 = 2                          |                                           
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 2                      |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_XLLX_XL_y                       |(no matching net)                          
+  pfet_06v0/2 = 2                          |                                           
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 2                      |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_XLSB_XL_y                       |(no matching net)                          
+  pfet_06v0/2 = 2                          |                                           
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 2                      |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_XLBD_XL_y                       |(no matching net)                          
+  pfet_06v0/2 = 2                          |                                           
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 2                      |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_XLRC_XL_y                       |(no matching net)                          
+  pfet_06v0/2 = 2                          |                                           
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 2                      |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_XLO_XL_y                        |(no matching net)                          
+  pfet_06v0/2 = 2                          |                                           
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 2                      |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_XLS_XL_y                        |(no matching net)                          
+  pfet_06v0/2 = 2                          |                                           
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 2                      |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_ld5_b                           |(no matching net)                          
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 1                      |                                           
+  pfet_06v0/2 = 1                          |                                           
+  nfet_06v0/2 = 1                          |                                           
+  pfet_05v0/2 = 2                          |                                           
+                                           |                                           
+Net: Xctrl_lx5_b                           |(no matching net)                          
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 1                      |                                           
+  pfet_06v0/2 = 1                          |                                           
+  nfet_06v0/2 = 1                          |                                           
+  pfet_05v0/2 = 2                          |                                           
+                                           |                                           
+Net: Xctrl_sb5_b                           |(no matching net)                          
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 1                      |                                           
+  pfet_06v0/2 = 1                          |                                           
+  nfet_06v0/2 = 1                          |                                           
+  pfet_05v0/2 = 2                          |                                           
+                                           |                                           
+Net: Xctrl_bd5_b                           |(no matching net)                          
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 1                      |                                           
+  pfet_06v0/2 = 1                          |                                           
+  nfet_06v0/2 = 1                          |                                           
+  pfet_05v0/2 = 2                          |                                           
+                                           |                                           
+Net: Xctrl_rc5_b                           |(no matching net)                          
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 1                      |                                           
+  pfet_06v0/2 = 1                          |                                           
+  nfet_06v0/2 = 1                          |                                           
+  pfet_05v0/2 = 2                          |                                           
+                                           |                                           
+Net: Xctrl_XLRC_XL_l4                      |(no matching net)                          
+  pfet_06v0/(1|3) = 2                      |                                           
+                                           |                                           
+Net: n_oa5                                 |(no matching net)                          
+  pfet_06v0/2 = 1                          |                                           
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 1                      |                                           
+                                           |                                           
+Net: Xctrl_XLO_XL_l7                       |(no matching net)                          
+  pfet_06v0/(1|3) = 2                      |                                           
+                                           |                                           
+Net: Xctrl_XLO_XL_l8                       |(no matching net)                          
+  pfet_06v0/(1|3) = 2                      |                                           
+                                           |                                           
+Net: Xctrl_XLE_in_b                        |(no matching net)                          
+  pfet_03v3/(1|3) = 1                      |                                           
+  nfet_03v3/(1|3) = 1                      |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_XLO_in_b                        |(no matching net)                          
+  pfet_03v3/(1|3) = 1                      |                                           
+  nfet_03v3/(1|3) = 1                      |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_XLLD_in_b                       |(no matching net)                          
+  pfet_03v3/(1|3) = 1                      |                                           
+  nfet_03v3/(1|3) = 1                      |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_XLLX_in_b                       |(no matching net)                          
+  pfet_03v3/(1|3) = 1                      |                                           
+  nfet_03v3/(1|3) = 1                      |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_XLSB_in_b                       |(no matching net)                          
+  pfet_03v3/(1|3) = 1                      |                                           
+  nfet_03v3/(1|3) = 1                      |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_XLBD_in_b                       |(no matching net)                          
+  pfet_03v3/(1|3) = 1                      |                                           
+  nfet_03v3/(1|3) = 1                      |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_XLRC_in_b                       |(no matching net)                          
+  pfet_03v3/(1|3) = 1                      |                                           
+  nfet_03v3/(1|3) = 1                      |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: Xctrl_XLS_in_b                        |(no matching net)                          
+  pfet_03v3/(1|3) = 1                      |                                           
+  nfet_03v3/(1|3) = 1                      |                                           
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: n_en5_b                               |(no matching net)                          
+  pfet_06v0/2 = 7                          |                                           
+  nfet_06v0/2 = 5                          |                                           
+  pfet_06v0/(1|3) = 1                      |                                           
+  nfet_06v0/(1|3) = 1                      |                                           
+                                           |                                           
+Net: Xctrl_XLRC_XL_l3                      |(no matching net)                          
+  pfet_06v0/(1|3) = 2                      |                                           
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: Xctrl_XLRC_XL_x                       |Net: XC_XLRC_XL_S1_N                       
+  nfet_06v0/(1|3) = 1                      |  pfet_05v0/2 = 2                          
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+  pfet_06v0/2 = 1                          |  nfet_05v0/(1|3) = 1                      
+  nfet_06v0/2 = 1                          |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLBD_XL_x                       |Net: XC_XLBD_XL_S1_N                       
+  nfet_06v0/(1|3) = 1                      |  pfet_05v0/2 = 2                          
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+  pfet_06v0/2 = 1                          |  nfet_05v0/(1|3) = 1                      
+  nfet_06v0/2 = 1                          |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLSB_XL_x                       |Net: XC_XLSB_XL_S1_N                       
+  nfet_06v0/(1|3) = 1                      |  pfet_05v0/2 = 2                          
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+  pfet_06v0/2 = 1                          |  nfet_05v0/(1|3) = 1                      
+  nfet_06v0/2 = 1                          |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLX_XL_x                       |Net: XC_XLLX_XL_S1_N                       
+  nfet_06v0/(1|3) = 1                      |  pfet_05v0/2 = 2                          
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+  pfet_06v0/2 = 1                          |  nfet_05v0/(1|3) = 1                      
+  nfet_06v0/2 = 1                          |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLLD_XL_x                       |Net: XC_XLLD_XL_S1_N                       
+  nfet_06v0/(1|3) = 1                      |  pfet_05v0/2 = 2                          
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+  pfet_06v0/2 = 1                          |  nfet_05v0/(1|3) = 1                      
+  nfet_06v0/2 = 1                          |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLO_XL_x                        |Net: XC_XLO_XL_S1_N                        
+  nfet_06v0/(1|3) = 1                      |  pfet_05v0/2 = 2                          
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+  pfet_06v0/2 = 1                          |  nfet_05v0/(1|3) = 1                      
+  nfet_06v0/2 = 1                          |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLS_XL_x                        |Net: bs5_b                                 
+  nfet_06v0/(1|3) = 1                      |  pfet_05v0/(1|3) = 1                      
+  pfet_06v0/(1|3) = 2                      |  nfet_05v0/(1|3) = 1                      
+  pfet_06v0/2 = 1                          |  pfet_05v0/2 = 1                          
+  nfet_06v0/2 = 1                          |  nfet_05v0/2 = 1                          
+                                           |  pfet_06v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_XLE_XL_x                        |Net: XC_XLS_XL_S1_N                        
+  nfet_06v0/(1|3) = 1                      |  pfet_05v0/2 = 2                          
+  pfet_06v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 1                      
+  pfet_06v0/2 = 1                          |  nfet_05v0/(1|3) = 1                      
+  nfet_06v0/2 = 1                          |  nfet_05v0/2 = 1                          
+                                           |                                           
+Net: Xctrl_en                              |Net: XC_XLE_XL_S1_N                        
+  pfet_03v3/(1|3) = 1                      |  pfet_05v0/2 = 2                          
+  nfet_03v3/(1|3) = 1                      |  pfet_05v0/(1|3) = 1                      
+  pfet_03v3/2 = 1                          |  nfet_05v0/(1|3) = 1                      
+  nfet_03v3/2 = 1                          |  nfet_05v0/2 = 1                          
+  nfet_06v0/2 = 1                          |                                           
+                                           |                                           
+Net: n_bs5_b                               |Net: XC_en                                 
+  pfet_06v0/2 = 2                          |  pfet_03v3/(1|3) = 1                      
+  pfet_06v0/(1|3) = 1                      |  nfet_03v3/(1|3) = 1                      
+  nfet_06v0/(1|3) = 1                      |  pfet_03v3/2 = 1                          
+  nfet_06v0/2 = 1                          |  nfet_03v3/2 = 1                          
+                                           |  nfet_05v0/2 = 1                          
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Net: Xctrl_bs                              |Net: oa5_b                                 
+  pfet_03v3/(1|3) = 1                      |  pfet_05v0/(1|3) = 1                      
+  nfet_03v3/(1|3) = 1                      |  nfet_05v0/(1|3) = 1                      
+  pfet_03v3/2 = 2                          |  pfet_05v0/2 = 1                          
+  nfet_03v3/2 = 2                          |  nfet_05v0/2 = 1                          
+  nfet_06v0/2 = 1                          |  pfet_06v0/2 = 2                          
+                                           |  nfet_06v0/2 = 1                          
+                                           |                                           
+Net: n_oa5_b                               |Net: XC_bs                                 
+  pfet_06v0/2 = 3                          |  pfet_03v3/(1|3) = 1                      
+  nfet_06v0/2 = 2                          |  nfet_03v3/(1|3) = 1                      
+  pfet_06v0/(1|3) = 1                      |  pfet_03v3/2 = 2                          
+  nfet_06v0/(1|3) = 1                      |  nfet_03v3/2 = 2                          
+                                           |  nfet_05v0/2 = 1                          
 ---------------------------------------------------------------------------------------
 DEVICE mismatches: Class fragments follow (with node fanout counts):
 Circuit 1: slot_16                         |Circuit 2: slot_16                         
 
 ---------------------------------------------------------------------------------------
-(no matching instance)                     |Instance: nfet_06v0:342                    
-                                           |  (1,3) = (336,4)                          
-                                           |  2 = 16                                   
-                                           |  4 = 336                                  
+Instance: pfet_06v0:192                    |Instance: nfet_06v0:270                    
+  (1,3) = (222,3)                          |  (1,3) = (256,4)                          
+  2 = 7                                    |  2 = 16                                   
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:156                    |Instance: nfet_06v0:271                    
+  (1,3) = (2,2)                            |  (1,3) = (256,4)                          
+  2 = 308                                  |  2 = 16                                   
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:157                    |Instance: nfet_06v0:276                    
+  (1,3) = (2,2)                            |  (1,3) = (256,1)                          
+  2 = 308                                  |  2 = 99                                   
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: nfet_06v0:277                    |Instance: nfet_06v0:277                    
+  (1,3) = (308,4)                          |  (1,3) = (256,1)                          
+  2 = 6                                    |  2 = 99                                   
+  4 = 308                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:159                    |Instance: nfet_06v0:278                    
+  (1,3) = (2,2)                            |  (1,3) = (256,1)                          
+  2 = 308                                  |  2 = 99                                   
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:160                    |Instance: nfet_06v0:279                    
+  (1,3) = (2,2)                            |  (1,3) = (256,1)                          
+  2 = 308                                  |  2 = 99                                   
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: nfet_06v0:280                    |Instance: nfet_06v0:280                    
+  (1,3) = (308,5)                          |  (1,3) = (256,1)                          
+  2 = 6                                    |  2 = 99                                   
+  4 = 308                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:162                    |Instance: nfet_06v0:281                    
+  (1,3) = (2,2)                            |  (1,3) = (256,1)                          
+  2 = 308                                  |  2 = 99                                   
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:163                    |Instance: nfet_06v0:282                    
+  (1,3) = (2,2)                            |  (1,3) = (256,1)                          
+  2 = 308                                  |  2 = 99                                   
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:164                    |Instance: nfet_06v0:283                    
+  (1,3) = (222,2)                          |  (1,3) = (256,1)                          
+  2 = 308                                  |  2 = 99                                   
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:169                    |Instance: nfet_06v0:284                    
+  (1,3) = (222,14)                         |  (1,3) = (256,1)                          
+  2 = 6                                    |  2 = 99                                   
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:171                    |Instance: nfet_06v0:285                    
+  (1,3) = (222,6)                          |  (1,3) = (256,1)                          
+  2 = 14                                   |  2 = 99                                   
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:177                    |Instance: nfet_06v0:286                    
+  (1,3) = (2,2)                            |  (1,3) = (256,1)                          
+  2 = 308                                  |  2 = 99                                   
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:178                    |Instance: nfet_06v0:287                    
+  (1,3) = (2,2)                            |  (1,3) = (256,1)                          
+  2 = 308                                  |  2 = 99                                   
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:179                    |Instance: pfet_05v0:78                     
+  (1,3) = (2,2)                            |  (1,3) = (150,16)                         
+  2 = 308                                  |  2 = 4                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:180                    |Instance: pfet_05v0:84                     
+  (1,3) = (2,2)                            |  (1,3) = (150,6)                          
+  2 = 308                                  |  2 = 16                                   
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:181                    |Instance: pfet_05v0:114                    
+  (1,3) = (2,2)                            |  (1,3) = (150,6)                          
+  2 = 308                                  |  2 = 4                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:182                    |Instance: pfet_05v0:120                    
+  (1,3) = (2,2)                            |  (1,3) = (150,4)                          
+  2 = 308                                  |  2 = 6                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:183                    |Instance: pfet_05v0:126                    
+  (1,3) = (2,2)                            |  (1,3) = (150,6)                          
+  2 = 308                                  |  2 = 4                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:184                    |Instance: pfet_05v0:132                    
+  (1,3) = (2,2)                            |  (1,3) = (150,4)                          
+  2 = 308                                  |  2 = 6                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:185                    |Instance: pfet_05v0:138                    
+  (1,3) = (222,2)                          |  (1,3) = (150,6)                          
+  2 = 308                                  |  2 = 4                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:198                    |Instance: pfet_05v0:144                    
+  (1,3) = (2,2)                            |  (1,3) = (150,4)                          
+  2 = 308                                  |  2 = 6                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:199                    |Instance: pfet_05v0:150                    
+  (1,3) = (2,2)                            |  (1,3) = (150,6)                          
+  2 = 308                                  |  2 = 4                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:200                    |Instance: pfet_05v0:156                    
+  (1,3) = (2,2)                            |  (1,3) = (150,4)                          
+  2 = 308                                  |  2 = 6                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:201                    |Instance: pfet_05v0:162                    
+  (1,3) = (2,2)                            |  (1,3) = (150,6)                          
+  2 = 308                                  |  2 = 4                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:202                    |Instance: pfet_05v0:168                    
+  (1,3) = (2,2)                            |  (1,3) = (150,4)                          
+  2 = 308                                  |  2 = 6                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:203                    |Instance: pfet_05v0:79                     
+  (1,3) = (2,2)                            |  (1,3) = (150,5)                          
+  2 = 308                                  |  2 = 3                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:204                    |Instance: pfet_05v0:91                     
+  (1,3) = (2,2)                            |  (1,3) = (150,5)                          
+  2 = 308                                  |  2 = 3                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:205                    |Instance: pfet_05v0:102                    
+  (1,3) = (2,2)                            |  (1,3) = (150,5)                          
+  2 = 308                                  |  2 = 4                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:206                    |Instance: pfet_05v0:103                    
+  (1,3) = (222,2)                          |  (1,3) = (150,5)                          
+  2 = 308                                  |  2 = 3                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:219                    |Instance: pfet_05v0:115                    
+  (1,3) = (2,2)                            |  (1,3) = (150,5)                          
+  2 = 308                                  |  2 = 3                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:220                    |Instance: pfet_05v0:127                    
+  (1,3) = (2,2)                            |  (1,3) = (150,5)                          
+  2 = 308                                  |  2 = 3                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:221                    |Instance: pfet_05v0:139                    
+  (1,3) = (2,2)                            |  (1,3) = (150,5)                          
+  2 = 308                                  |  2 = 3                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:222                    |Instance: pfet_05v0:151                    
+  (1,3) = (2,2)                            |  (1,3) = (150,5)                          
+  2 = 308                                  |  2 = 3                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:223                    |Instance: pfet_05v0:163                    
+  (1,3) = (2,2)                            |  (1,3) = (150,5)                          
+  2 = 308                                  |  2 = 3                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:224                    |Instance: pfet_05v0:90                     
+  (1,3) = (2,2)                            |  (1,3) = (150,7)                          
+  2 = 308                                  |  2 = 4                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:225                    |Instance: pfet_05v0:77                     
+  (1,3) = (2,2)                            |  (1,3) = (150,3)                          
+  2 = 308                                  |  2 = 5                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:226                    |Instance: pfet_05v0:80                     
+  (1,3) = (2,2)                            |  (1,3) = (150,4)                          
+  2 = 308                                  |  2 = 5                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:227                    |Instance: pfet_05v0:89                     
+  (1,3) = (222,2)                          |  (1,3) = (150,3)                          
+  2 = 308                                  |  2 = 5                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:232                    |Instance: pfet_05v0:92                     
+  (1,3) = (222,6)                          |  (1,3) = (150,4)                          
+  2 = 6                                    |  2 = 5                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:234                    |Instance: pfet_05v0:101                    
+  (1,3) = (222,4)                          |  (1,3) = (150,3)                          
+  2 = 6                                    |  2 = 5                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:240                    |Instance: pfet_05v0:104                    
+  (1,3) = (2,2)                            |  (1,3) = (150,4)                          
+  2 = 308                                  |  2 = 5                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:241                    |Instance: pfet_05v0:108                    
+  (1,3) = (2,2)                            |  (1,3) = (150,4)                          
+  2 = 308                                  |  2 = 5                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:242                    |Instance: pfet_05v0:113                    
+  (1,3) = (2,2)                            |  (1,3) = (150,3)                          
+  2 = 308                                  |  2 = 5                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:243                    |Instance: pfet_05v0:116                    
+  (1,3) = (2,2)                            |  (1,3) = (150,4)                          
+  2 = 308                                  |  2 = 5                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:244                    |Instance: pfet_05v0:125                    
+  (1,3) = (2,2)                            |  (1,3) = (150,3)                          
+  2 = 308                                  |  2 = 5                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:245                    |Instance: pfet_05v0:128                    
+  (1,3) = (2,2)                            |  (1,3) = (150,4)                          
+  2 = 308                                  |  2 = 5                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:246                    |Instance: pfet_05v0:137                    
+  (1,3) = (2,2)                            |  (1,3) = (150,3)                          
+  2 = 308                                  |  2 = 5                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:247                    |Instance: pfet_05v0:140                    
+  (1,3) = (2,2)                            |  (1,3) = (150,4)                          
+  2 = 308                                  |  2 = 5                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:248                    |Instance: pfet_05v0:149                    
+  (1,3) = (222,2)                          |  (1,3) = (150,3)                          
+  2 = 308                                  |  2 = 5                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:253                    |Instance: pfet_05v0:152                    
+  (1,3) = (222,6)                          |  (1,3) = (150,4)                          
+  2 = 6                                    |  2 = 5                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:255                    |Instance: pfet_05v0:161                    
+  (1,3) = (222,4)                          |  (1,3) = (150,3)                          
+  2 = 6                                    |  2 = 5                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:261                    |Instance: pfet_05v0:164                    
+  (1,3) = (2,2)                            |  (1,3) = (150,4)                          
+  2 = 308                                  |  2 = 5                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:262                    |Instance: pfet_05v0:96                     
+  (1,3) = (2,2)                            |  (1,3) = (150,3)                          
+  2 = 308                                  |  2 = 7                                    
+  4 = 222                                  |  4 = 150                                  
+                                           |                                           
+Instance: pfet_06v0:263                    |Instance: nfet_05v0:76                     
+  (1,3) = (2,2)                            |  (1,3) = (256,3)                          
+  2 = 308                                  |  2 = 3                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:264                    |Instance: nfet_05v0:83                     
+  (1,3) = (2,2)                            |  (1,3) = (256,16)                         
+  2 = 308                                  |  2 = 4                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:265                    |Instance: nfet_05v0:85                     
+  (1,3) = (2,2)                            |  (1,3) = (256,6)                          
+  2 = 308                                  |  2 = 16                                   
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:266                    |Instance: nfet_05v0:88                     
+  (1,3) = (2,2)                            |  (1,3) = (256,3)                          
+  2 = 308                                  |  2 = 3                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:267                    |Instance: nfet_05v0:100                    
+  (1,3) = (2,2)                            |  (1,3) = (256,3)                          
+  2 = 308                                  |  2 = 3                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:268                    |Instance: nfet_05v0:112                    
+  (1,3) = (2,2)                            |  (1,3) = (256,3)                          
+  2 = 308                                  |  2 = 3                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:269                    |Instance: nfet_05v0:119                    
+  (1,3) = (222,2)                          |  (1,3) = (256,6)                          
+  2 = 308                                  |  2 = 4                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:274                    |Instance: nfet_05v0:121                    
+  (1,3) = (222,6)                          |  (1,3) = (256,4)                          
+  2 = 6                                    |  2 = 6                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:276                    |Instance: nfet_05v0:124                    
+  (1,3) = (222,4)                          |  (1,3) = (256,3)                          
+  2 = 6                                    |  2 = 3                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:282                    |Instance: nfet_05v0:131                    
+  (1,3) = (2,2)                            |  (1,3) = (256,6)                          
+  2 = 308                                  |  2 = 4                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:283                    |Instance: nfet_05v0:133                    
+  (1,3) = (2,2)                            |  (1,3) = (256,4)                          
+  2 = 308                                  |  2 = 6                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:284                    |Instance: nfet_05v0:136                    
+  (1,3) = (2,2)                            |  (1,3) = (256,3)                          
+  2 = 308                                  |  2 = 3                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:285                    |Instance: nfet_05v0:143                    
+  (1,3) = (2,2)                            |  (1,3) = (256,6)                          
+  2 = 308                                  |  2 = 4                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:286                    |Instance: nfet_05v0:145                    
+  (1,3) = (2,2)                            |  (1,3) = (256,4)                          
+  2 = 308                                  |  2 = 6                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:287                    |Instance: nfet_05v0:148                    
+  (1,3) = (2,2)                            |  (1,3) = (256,3)                          
+  2 = 308                                  |  2 = 3                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:288                    |Instance: nfet_05v0:155                    
+  (1,3) = (2,2)                            |  (1,3) = (256,6)                          
+  2 = 308                                  |  2 = 4                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:289                    |Instance: nfet_05v0:157                    
+  (1,3) = (2,2)                            |  (1,3) = (256,4)                          
+  2 = 308                                  |  2 = 6                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:290                    |Instance: nfet_05v0:160                    
+  (1,3) = (222,2)                          |  (1,3) = (256,3)                          
+  2 = 308                                  |  2 = 3                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:295                    |Instance: nfet_05v0:167                    
+  (1,3) = (222,6)                          |  (1,3) = (256,6)                          
+  2 = 6                                    |  2 = 4                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:297                    |Instance: nfet_05v0:169                    
+  (1,3) = (222,4)                          |  (1,3) = (256,4)                          
+  2 = 6                                    |  2 = 6                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:303                    |Instance: nfet_05v0:93                     
+  (1,3) = (2,2)                            |  (1,3) = (256,5)                          
+  2 = 308                                  |  2 = 6                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:304                    |Instance: nfet_05v0:107                    
+  (1,3) = (2,2)                            |  (1,3) = (256,5)                          
+  2 = 308                                  |  2 = 4                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:305                    |Instance: nfet_05v0:117                    
+  (1,3) = (2,2)                            |  (1,3) = (256,5)                          
+  2 = 308                                  |  2 = 6                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:306                    |Instance: nfet_05v0:129                    
+  (1,3) = (2,2)                            |  (1,3) = (256,5)                          
+  2 = 308                                  |  2 = 6                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:307                    |Instance: nfet_05v0:141                    
+  (1,3) = (2,2)                            |  (1,3) = (256,5)                          
+  2 = 308                                  |  2 = 6                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:308                    |Instance: nfet_05v0:153                    
+  (1,3) = (2,2)                            |  (1,3) = (256,5)                          
+  2 = 308                                  |  2 = 6                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:309                    |Instance: nfet_05v0:165                    
+  (1,3) = (2,2)                            |  (1,3) = (256,5)                          
+  2 = 308                                  |  2 = 6                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:310                    |Instance: nfet_05v0:95                     
+  (1,3) = (2,2)                            |  (1,3) = (256,7)                          
+  2 = 308                                  |  2 = 4                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:311                    |Instance: nfet_05v0:81                     
+  (1,3) = (222,2)                          |  (1,3) = (256,5)                          
+  2 = 308                                  |  2 = 5                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:316                    |Instance: nfet_05v0:82                     
+  (1,3) = (222,6)                          |  (1,3) = (256,4)                          
+  2 = 6                                    |  2 = 5                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:318                    |Instance: nfet_05v0:94                     
+  (1,3) = (222,4)                          |  (1,3) = (256,4)                          
+  2 = 6                                    |  2 = 5                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:190                    |Instance: nfet_05v0:106                    
+  (1,3) = (222,7)                          |  (1,3) = (256,4)                          
+  2 = 6                                    |  2 = 5                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:166                    |Instance: nfet_05v0:109                    
+  (1,3) = (222,6)                          |  (1,3) = (256,4)                          
+  2 = 5                                    |  2 = 5                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:187                    |Instance: nfet_05v0:118                    
+  (1,3) = (222,6)                          |  (1,3) = (256,4)                          
+  2 = 5                                    |  2 = 5                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:208                    |Instance: nfet_05v0:130                    
+  (1,3) = (222,6)                          |  (1,3) = (256,4)                          
+  2 = 5                                    |  2 = 5                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:213                    |Instance: nfet_05v0:142                    
+  (1,3) = (222,4)                          |  (1,3) = (256,4)                          
+  2 = 5                                    |  2 = 5                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:229                    |Instance: nfet_05v0:154                    
+  (1,3) = (222,6)                          |  (1,3) = (256,4)                          
+  2 = 5                                    |  2 = 5                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:250                    |Instance: nfet_05v0:166                    
+  (1,3) = (222,6)                          |  (1,3) = (256,4)                          
+  2 = 5                                    |  2 = 5                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:271                    |Instance: nfet_05v0:97                     
+  (1,3) = (222,6)                          |  (1,3) = (256,3)                          
+  2 = 5                                    |  2 = 7                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:292                    |Instance: nfet_05v0:105                    
+  (1,3) = (222,6)                          |  (1,3) = (256,5)                          
+  2 = 5                                    |  2 = 7                                    
+  4 = 222                                  |  4 = 256                                  
+                                           |                                           
+Instance: pfet_06v0:313                    |(no matching instance)                     
+  (1,3) = (222,6)                          |                                           
+  2 = 5                                    |                                           
+  4 = 222                                  |                                           
                                            |                                           
                                            |                                           
-(no matching instance)                     |Instance: nfet_06v0:343                    
-                                           |  (1,3) = (336,4)                          
-                                           |  2 = 16                                   
-                                           |  4 = 336                                  
+Instance: pfet_06v0:155                    |(no matching instance)                     
+  (1,3) = (5,2)                            |                                           
+  2 = 308                                  |                                           
+  4 = 222                                  |                                           
                                            |                                           
                                            |                                           
-(no matching instance)                     |Instance: nfet_06v0:348                    
-                                           |  (1,3) = (336,1)                          
-                                           |  2 = 99                                   
-                                           |  4 = 336                                  
+Instance: pfet_06v0:165                    |(no matching instance)                     
+  (1,3) = (222,5)                          |                                           
+  2 = 6                                    |                                           
+  4 = 222                                  |                                           
                                            |                                           
                                            |                                           
-(no matching instance)                     |Instance: nfet_06v0:349                    
-                                           |  (1,3) = (336,1)                          
-                                           |  2 = 99                                   
-                                           |  4 = 336                                  
+Instance: pfet_06v0:176                    |(no matching instance)                     
+  (1,3) = (5,2)                            |                                           
+  2 = 308                                  |                                           
+  4 = 222                                  |                                           
                                            |                                           
                                            |                                           
-(no matching instance)                     |Instance: nfet_06v0:350                    
-                                           |  (1,3) = (336,1)                          
-                                           |  2 = 99                                   
-                                           |  4 = 336                                  
+Instance: pfet_06v0:186                    |(no matching instance)                     
+  (1,3) = (222,5)                          |                                           
+  2 = 6                                    |                                           
+  4 = 222                                  |                                           
                                            |                                           
                                            |                                           
-(no matching instance)                     |Instance: nfet_06v0:351                    
-                                           |  (1,3) = (336,1)                          
-                                           |  2 = 99                                   
-                                           |  4 = 336                                  
+Instance: pfet_06v0:197                    |(no matching instance)                     
+  (1,3) = (5,2)                            |                                           
+  2 = 308                                  |                                           
+  4 = 222                                  |                                           
                                            |                                           
                                            |                                           
-(no matching instance)                     |Instance: nfet_06v0:352                    
-                                           |  (1,3) = (336,1)                          
-                                           |  2 = 99                                   
-                                           |  4 = 336                                  
+Instance: pfet_06v0:207                    |(no matching instance)                     
+  (1,3) = (222,5)                          |                                           
+  2 = 6                                    |                                           
+  4 = 222                                  |                                           
                                            |                                           
                                            |                                           
-(no matching instance)                     |Instance: nfet_06v0:353                    
-                                           |  (1,3) = (336,1)                          
-                                           |  2 = 99                                   
-                                           |  4 = 336                                  
+Instance: pfet_06v0:211                    |(no matching instance)                     
+  (1,3) = (222,5)                          |                                           
+  2 = 6                                    |                                           
+  4 = 222                                  |                                           
                                            |                                           
                                            |                                           
-(no matching instance)                     |Instance: nfet_06v0:354                    
-                                           |  (1,3) = (336,1)                          
-                                           |  2 = 99                                   
-                                           |  4 = 336                                  
+Instance: pfet_06v0:218                    |(no matching instance)                     
+  (1,3) = (5,2)                            |                                           
+  2 = 308                                  |                                           
+  4 = 222                                  |                                           
                                            |                                           
                                            |                                           
-(no matching instance)                     |Instance: nfet_06v0:355                    
-                                           |  (1,3) = (336,1)                          
-                                           |  2 = 99                                   
-                                           |  4 = 336                                  
+Instance: pfet_06v0:228                    |(no matching instance)                     
+  (1,3) = (222,5)                          |                                           
+  2 = 6                                    |                                           
+  4 = 222                                  |                                           
                                            |                                           
                                            |                                           
-(no matching instance)                     |Instance: nfet_06v0:356                    
-                                           |  (1,3) = (336,1)                          
-                                           |  2 = 99                                   
-                                           |  4 = 336                                  
+Instance: pfet_06v0:239                    |(no matching instance)                     
+  (1,3) = (5,2)                            |                                           
+  2 = 308                                  |                                           
+  4 = 222                                  |                                           
                                            |                                           
                                            |                                           
-(no matching instance)                     |Instance: nfet_06v0:357                    
-                                           |  (1,3) = (336,1)                          
-                                           |  2 = 99                                   
-                                           |  4 = 336                                  
+Instance: pfet_06v0:249                    |(no matching instance)                     
+  (1,3) = (222,5)                          |                                           
+  2 = 6                                    |                                           
+  4 = 222                                  |                                           
                                            |                                           
                                            |                                           
-(no matching instance)                     |Instance: nfet_06v0:358                    
-                                           |  (1,3) = (336,1)                          
-                                           |  2 = 99                                   
-                                           |  4 = 336                                  
+Instance: pfet_06v0:260                    |(no matching instance)                     
+  (1,3) = (5,2)                            |                                           
+  2 = 308                                  |                                           
+  4 = 222                                  |                                           
                                            |                                           
                                            |                                           
-(no matching instance)                     |Instance: nfet_06v0:359                    
-                                           |  (1,3) = (336,1)                          
-                                           |  2 = 99                                   
-                                           |  4 = 336                                  
+Instance: pfet_06v0:270                    |(no matching instance)                     
+  (1,3) = (222,5)                          |                                           
+  2 = 6                                    |                                           
+  4 = 222                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: pfet_06v0:281                    |(no matching instance)                     
+  (1,3) = (5,2)                            |                                           
+  2 = 308                                  |                                           
+  4 = 222                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: pfet_06v0:291                    |(no matching instance)                     
+  (1,3) = (222,5)                          |                                           
+  2 = 6                                    |                                           
+  4 = 222                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: pfet_06v0:302                    |(no matching instance)                     
+  (1,3) = (5,2)                            |                                           
+  2 = 308                                  |                                           
+  4 = 222                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: pfet_06v0:312                    |(no matching instance)                     
+  (1,3) = (222,5)                          |                                           
+  2 = 6                                    |                                           
+  4 = 222                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:168                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 3                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:170                    |(no matching instance)                     
+  (1,3) = (308,14)                         |                                           
+  2 = 6                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:172                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 14                                   |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:189                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 3                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:210                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 3                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:231                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 3                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:233                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 6                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:235                    |(no matching instance)                     
+  (1,3) = (308,4)                          |                                           
+  2 = 6                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:252                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 3                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:254                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 6                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:256                    |(no matching instance)                     
+  (1,3) = (308,4)                          |                                           
+  2 = 6                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:273                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 3                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:275                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 6                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: pfet_06v0:158                    |(no matching instance)                     
+  (1,3) = (2,2)                            |                                           
+  2 = 308                                  |                                           
+  4 = 222                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:294                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 3                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:296                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 6                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:298                    |(no matching instance)                     
+  (1,3) = (308,4)                          |                                           
+  2 = 6                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:315                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 3                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:317                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 6                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:319                    |(no matching instance)                     
+  (1,3) = (308,4)                          |                                           
+  2 = 6                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:193                    |(no matching instance)                     
+  (1,3) = (308,3)                          |                                           
+  2 = 7                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:191                    |(no matching instance)                     
+  (1,3) = (308,7)                          |                                           
+  2 = 6                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:196                    |(no matching instance)                     
+  (1,3) = (308,5)                          |                                           
+  2 = 7                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:154                    |(no matching instance)                     
+  (1,3) = (308,5)                          |                                           
+  2 = 5                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:167                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 5                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:188                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 5                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:209                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 5                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:214                    |(no matching instance)                     
+  (1,3) = (308,4)                          |                                           
+  2 = 5                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:230                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 5                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:251                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 5                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:272                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 5                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:293                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 5                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:314                    |(no matching instance)                     
+  (1,3) = (308,6)                          |                                           
+  2 = 5                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:175                    |(no matching instance)                     
+  (1,3) = (308,5)                          |                                           
+  2 = 6                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:212                    |(no matching instance)                     
+  (1,3) = (308,5)                          |                                           
+  2 = 6                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:217                    |(no matching instance)                     
+  (1,3) = (308,5)                          |                                           
+  2 = 6                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:238                    |(no matching instance)                     
+  (1,3) = (308,5)                          |                                           
+  2 = 6                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:259                    |(no matching instance)                     
+  (1,3) = (308,5)                          |                                           
+  2 = 6                                    |                                           
+  4 = 308                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: pfet_06v0:161                    |(no matching instance)                     
+  (1,3) = (2,2)                            |                                           
+  2 = 308                                  |                                           
+  4 = 222                                  |                                           
+                                           |                                           
+                                           |                                           
+Instance: nfet_06v0:301                    |(no matching instance)                     
+  (1,3) = (308,5)                          |                                           
+  2 = 6                                    |                                           
+  4 = 308                                  |                                           
                                            |                                           
 ---------------------------------------------------------------------------------------
 Netlists do not match.
@@ -321,34 +1650,39 @@ Port matching may fail to disambiguate symmetries.
 Subcircuit pins:
 Circuit 1: slot_16                         |Circuit 2: slot_16                         
 -------------------------------------------|-------------------------------------------
-vss_5v0                                    |s16_an_0_vcm **Mismatch**                  
-s16_an_0_vcm                               |s16_an_0_vref **Mismatch**                 
-s16_an_0_vref                              |dig_out0 **Mismatch**                      
-vdd_3v3                                    |dig_out2 **Mismatch**                      
-analog_bus3                                |analog_bus3                                
+vdd_5v0                                    |(no pin, node is XC_XLE_XL_S2_N)           
+vss_5v0                                    |(no matching pin)                          
+s16_an_0_vcm                               |(no matching pin)                          
+s16_an_0_vref                              |(no matching pin)                          
+vdd_3v3                                    |(no matching pin)                          
 analog_bus2                                |analog_bus2                                
-analog_bus1                                |analog_bus1                                
+analog_bus3                                |analog_bus3                                
 analog_bus0                                |analog_bus0                                
-s16_an_1_iref                              |s16_an_1_iref                              
+analog_bus1                                |analog_bus1                                
 s16_an_0_iref                              |s16_an_0_iref                              
-s16_an_0_en_3v3_b                          |s16_an_0_en_3v3_b                          
+s16_an_1_iref                              |s16_an_1_iref                              
 s16_an_0_outp                              |s16_an_0_outp                              
-s16_an_0_outn                              |s16_an_0_outn                              
 s16_an_1_vinp                              |s16_an_1_vinp                              
+s16_an_0_outn                              |s16_an_0_outn                              
 s16_an_1_vinn                              |s16_an_1_vinn                              
-enable                                     |enable                                     
-dig_in3                                    |dig_in3                                    
-dig_in4                                    |dig_in4                                    
-dig_in0                                    |dig_in0                                    
-dig_in2                                    |dig_in2                                    
-dig_in6                                    |dig_in6                                    
-dig_in1                                    |dig_in1                                    
-dig_in5                                    |dig_in5                                    
+s16_an_0_en_3v3_b                          |s16_an_0_en_3v3_b                          
 s16_an_0_en_3v3                            |s16_an_0_en_3v3                            
-vdd_5v0                                    |vdd_5v0                                    
+dig_in2                                    |dig_in2                                    
+dig_in5                                    |dig_in5                                    
+dig_in1                                    |dig_in1                                    
+dig_in6                                    |dig_in6                                    
+dig_in0                                    |dig_in0                                    
+dig_in4                                    |dig_in4                                    
+dig_in3                                    |dig_in3                                    
+enable                                     |enable                                     
 (no pin, node is vdd_3v3)                  |vdd_3v3                                    
 (no pin, node is vdd_3v3)                  |vss_5v0                                    
+(no pin, node is vdd_3v3)                  |vdd_5v0                                    
+(no pin, node is vdd_3v3)                  |s16_an_0_vcm                               
+(no pin, node is vdd_3v3)                  |s16_an_0_vref                              
+(no pin, node is vdd_3v3)                  |dig_out0                                   
 (no pin, node is vdd_3v3)                  |dig_out1                                   
+(no pin, node is vdd_3v3)                  |dig_out2                                   
 (no pin, node is vdd_3v3)                  |dig_out3                                   
 (no pin, node is vdd_3v3)                  |dig_out4                                   
 (no pin, node is vdd_3v3)                  |dig_out5                                   

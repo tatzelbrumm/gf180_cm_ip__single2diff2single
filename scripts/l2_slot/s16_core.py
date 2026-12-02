@@ -93,6 +93,7 @@ SHIELD = ((0.0, 18.375), (18.975, BOX_H))      # Metal4 shield strips (y), gap 0
 GLUE = False
 GLUE_COST = {0: (3.0, 3.0), 1: (1.0, 1.8), 2: (1.8, 1.0)}    # (horizontal, vertical) per layer: M2 x, M3 y preferred
 ORIENT = {"R0": 0, "R180": 2, "MX": 4, "MY": 6}   # KLayout fixpoint codes: M0 = mirror at the x axis, M90 = at y
+KEEPOUT = []      # (layer 0..2, x1, y1, x2, y2) in the box frame: grid nodes blocked for every net (room kept free)
 
 
 def outline(cell):
@@ -146,6 +147,8 @@ def build(out_gds, report, first=()):
     fixed_v1 = db.Region(top.begin_shapes_rec(L["V1"]))
     g.block_region(0, fixed[0], -1)
     g.block_region(1, fixed[1], -1)
+    for k, x1, y1, x2, y2 in KEEPOUT:
+        g.block_box(k, x1, y1, x2, y2, -1)
 
     # ---- pins of every instance in the box frame --------------------------------------------------------------
     nets = {}       # block net -> list of (inst, [pin polygons (db, box frame)], layer)

@@ -2,5 +2,5 @@
 .SUBCKT bg_npair_slot ea g eb vpc vss
 M0 ea g g vss nfet_06v0 W=10u L=10u
 M1 eb g vpc vss nfet_06v0 W=10u L=10u
-M2 vss vss vss vss nfet_06v0 W=10u L=10u
+M2 vss vss vss vss nfet_06v0 W=40u L=10u
 .ENDS bg_npair_slot
