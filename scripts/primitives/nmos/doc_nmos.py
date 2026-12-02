@@ -70,9 +70,13 @@ The integration sessions merge rings and route between primitives. These rules h
 | Pins | horizontal Metal2 buses over the whole width, ending 0.14 um inside the outline on the west and east edge (abutted cells do not short), labels on 36/10 0.2 um from each end; `layout/<name>.json`, key `pins`: net, layer, edge, x, y, width (um, cell coordinates) |
 | Inside | Metal1 and Metal2 only; nothing on Metal3 to Metal5; no metal over a channel |
 
-`l1-pmos-arrays` draws its own cells (`scripts/primitives/pmos_slot.py`, origin at the channel centre, p+ ring 1.36 um).
-Common to both: `PR_bndry` = outline, substrate ring on Metal1 with net `vss` labelled on 34/10, pins on Metal2
-labelled on 36/10, a JSON pin table per cell.
+Agreed with `l1-pmos-arrays` (their `docs/migration/l1-pmos-arrays/PRIMITIVES.md` section 0, branch
+`claude/l1-pmos-arrays` 944e980): both use `PR_bndry` = Dualgate box = outline with the origin at its lower-left
+corner, Metal1 and Metal2 only, labels on 34/10 and 36/10, pin lines ending 0.14 um inside the edge, and a JSON pin
+table per cell. Their PMOS cells have no substrate ring; they have n+ rings in n-wells (net `vdd` or the tub's
+source), which cannot be opened. Every n-well is at least 0.85 um inside their outline, half of NW.2b_MV. Their
+pins are on the N / S edges, these cells' pins on the W / E edges. Abutting a PMOS cell to an NMOS cell keeps
+n-well to the p+ ring 0.85 + 0.40 = 1.25 um apart (DF.16_MV / DF.17_MV hold).
 
 ## Sizes and where they come from
 
@@ -90,11 +94,13 @@ labelled on 36/10, a JSON pin table per cell.
 | `oa_nsmall_slot` | `macros/oa_core_pd/netlist/source/oa_core_pd.spice` (v3): MC10 10/1, MS2 10/1, MS3 0.5/2, SKS 1/1 | one strip each, as in the schematic |
 | `nsw_rb_slot` | `pad_ref_rb.spice` (v3): TGN, TDN, SPD (vcm), SPD (vref), 1/1 each | two strips |
 
-| `nsink_s2d_pad`, `nsink_s2d_narrow` | `claude/g2-input-pad` `docs/migration/g2-input-pad/DEVICES.md` (group S): SX 30/6 nf 5, SY 30/6 nf 5, SXC 18/6 nf 3, SYC 18/6 nf 3, BN 6/6 | 17 fingers of 6 / 6 um placed by `cc_grid` (search for centred centroids, SX / SY weighted 10): 3 x 6 grid (zone D0), or 6 x 3 (narrow form) |
+| `nsink_s2d_pad`, `nsink_s2d_narrow` | `claude/g2-input-pad` `docs/migration/g2-input-pad/DEVICES.md` (group S): SX 30/6 nf 5, SY 30/6 nf 5, SXC 18/6 nf 3, SYC 18/6 nf 3, BN 6/6 | 17 fingers of 6 / 6 um placed by `cc_grid` (search for centred centroids, SX / SY weighted 10 and their centroid difference 40): 3 x 6 grid (zone D0), or 6 x 3 (narrow form) |
+| `nsink_s2d_el` | the same group, for the side strip EL of the wide input pad (`l2-input-pad`: at most 35.0 um wide) | 9 x 2 grid, Metal1 straps at 0.28 um space |
 | `ncasc_s2d_pad` | the same (group CN): CX, CY, CXC, CYC 10/2 nf 1 | one finger each, CXC CX CY CYC |
 | `nmirror_tree_s2d_pad` | the same (`s2d_bias_tree`): NI 6/6, NBP 6/6, NBPC 2.4/6 | legs of 2 x 1.5 / 6 um, one per row, A B B A in four rows; NBPC 2 x 1.2 um in a fifth row |
 | `nsw_s2d_pad` | the same: TGN 2/1, TDN 1/1, TPN / TNN 1/1, BNC 1/15 | strips |
 
+| `nen_s2d_pad` | `claude/g2-input-pad` (ea1ed0b) `s2d_pd.spice`, `s2d_en`: IN 2/1, KP 1/50 | IN one strip; **KP as two fingers 1 / 25 um in series** (node `kpm`), one per row, for the 37 um strip |
 | `nab_d2s_pad` | `claude/g2-output-pad` DEVICES.md (5336c22), groups G10 (NCL, NCA 8/1) and G9 (FNL 12/1 nf 3, ABN 4/1, RN2 3.25/1) | G10: 4 fingers of 2 um each, `LLAAAALL`; G9: one strip each |
 | `nmisc_d2s_pad` | the same: TGN 2/0.7, TDN, SABN, IEN 1/0.7, BNC 1/12, DC1-3 2/2, PDE1/2 0.5/50 | strips; PDE1 and PDE2 in rows of their own |
 | `bg_npair_slot` | `claude/g2-slot` (fde9cd5) `macros/bg_core_pd/netlist/source/bg_core_pd.spice`: NA, NB 10/10 nf 2 | 2 fingers of 5 / 10 um each, `ABBA` |

@@ -86,7 +86,7 @@ def cc_rows(counts, nrows):
     return out
 
 
-def cc_grid(counts, nrows, ncols, weights=None, iters=60000, seed=1, yscale=2.0):
+def cc_grid(counts, nrows, ncols, weights=None, iters=60000, seed=1, yscale=2.0, pairs=()):
     """Place single fingers on an nrows x ncols grid (rest: dummies '*') so that every device's centroid
     is as close as possible to the grid centre (x in finger pitches, y in rows; y counts 2x, as a row is
     about two finger pitches high), weighted by weights[device]; then, among equal centroids, as few
@@ -111,6 +111,10 @@ def cc_grid(counts, nrows, ncols, weights=None, iters=60000, seed=1, yscale=2.0)
             a = acc.setdefault(d, [0.0, 0.0, 0])
             a[0] += c - xc; a[1] += yscale * (r - yc); a[2] += 1
         cc = sum(w.get(d, 1.0) * ((a[0] / a[2]) ** 2 + (a[1] / a[2]) ** 2) for d, a in acc.items())
+        for (p1, p2, pw) in pairs:     # matched pair: the difference of the two centroids counts as well
+            if p1 in acc and p2 in acc:
+                a1, a2 = acc[p1], acc[p2]
+                cc += pw * ((a1[0] / a1[2] - a2[0] / a2[2]) ** 2 + (a1[1] / a1[2] - a2[1] / a2[2]) ** 2)
         br = sum(1 for r in range(nrows) for c in range(ncols - 1)
                  if f[r * ncols + c] != f[r * ncols + c + 1])
         dummies_inside = sum(1 for r in range(nrows) for c in range(1, ncols - 1) if f[r * ncols + c] == "*")
@@ -414,13 +418,15 @@ def nsink_s2d_pad(rows=3, cols=6, name="nsink_s2d_pad", **k):
     """Matching group S of the input pad: 17 identical fingers 6 / 6 um on gate `vbn`, source `vss`:
     SX 5 (`x`), SY 5 (`y`), SXC 3 (`xc`), SYC 3 (`yc`), BN 1 (the `vbn` diode). All counts are odd, so
     no symmetric pattern centres them all; cc_grid places them on a 3 x 6 grid by search (for the pad's device
-    zone D0, 70 x 54.75 um), SX and SY weighted most (their difference sets the offset). `nsink_s2d_narrow`
+    zone D0, 70 x 54.75 um), SX and SY weighted most, and the difference of their centroids weighted again
+    (it sets the offset). `nsink_s2d_narrow`
     is the same group on a 6 x 3 grid. Neighbours of different devices share their
     source where the orientation allows, else the diffusion breaks. Dummies at the row ends on `vbn`."""
     devs = dict(X=dict(s="vss", d="x", g="vbn"), Y=dict(s="vss", d="y", g="vbn"),
                 P=dict(s="vss", d="xc", g="vbn"), Q=dict(s="vss", d="yc", g="vbn"),
                 B=dict(s="vss", d="vbn", g="vbn"), **{"*": dict(s="vss", d="vss", g="vbn")})
-    grid = cc_grid(dict(X=5, Y=5, P=3, Q=3, B=1), rows, cols, weights=dict(X=10, Y=10, P=2, Q=2, B=1))
+    grid = cc_grid(dict(X=5, Y=5, P=3, Q=3, B=1), rows, cols, weights=dict(X=10, Y=10, P=2, Q=2, B=1),
+                   pairs=[("X", "Y", 40.0), ("P", "Q", 4.0)])
     rws = [finger_row(q, devs, dummy_gate="vbn") for q in grid]          # grid rows are physical (west to east)
     spec = ArraySpec(name=name, rows=rws, w=6.0, l=6.0, polarity="n", ring_net="vss", **k)
     spec.meta = dict(kind="cc_grid", pattern=["".join(q) for q in grid],
@@ -434,6 +440,14 @@ def nsink_s2d_narrow(**k):
     """Input pad sink group S (as `nsink_s2d_pad`) on a 6 x 3 grid: narrower and taller, for the narrow strip of
     the input pad's moved-block variant (still wider than 37 um at L 6 um with end dummies)."""
     return nsink_s2d_pad(rows=6, cols=3, name="nsink_s2d_narrow", **k)
+
+
+def nsink_s2d_el(**k):
+    """Input pad sink group S (as `nsink_s2d_pad`) for the side strip EL of the wide input pad (at most 35.0 um
+    wide, request of `l2-input-pad`): two fingers per row in nine rows (cc_grid 9 x 2, one dummy position),
+    Metal1 straps at 0.28 um space."""
+    k.setdefault("strap_sp", 0.28)
+    return nsink_s2d_pad(rows=9, cols=2, name="nsink_s2d_el", **k)
 
 
 def ncasc_s2d_pad(**k):
@@ -471,6 +485,20 @@ def nsw_s2d_pad(**k):
             Segment(["vss", "vbnc"], ["vbnc"], w=1.0, l=15.0)]
     spec = ArraySpec(name="nsw_s2d_pad", rows=[segs], w=1.0, l=1.0, polarity="n", ring_net="vss", **k)
     spec.meta = dict(kind="strips", pattern=["TGN | TDN | TPN TNN | BNC"], legend={})
+    return spec
+
+
+def nen_s2d_pad(**k):
+    """Enable devices of the input pad (`s2d_en`, `g2-input-pad`): IN (d `en_b`, g `en_3v3`, s `vss`, 2 / 1 um) and
+    the keeper KP (d `en_3v3`, g `en_b`, s `vss`, 1 / 50 um). Layout decision: KP is drawn as two fingers of
+    1 / 25 um in series (internal node `kpm`), one per row, so that the cell fits the 37 um strip; the
+    schematic should be back-annotated (two series devices, or L 50 um kept if the simulation shows no
+    difference)."""
+    r0 = [Segment(["vss", "en_b"], ["en_3v3"], w=2.0, l=1.0)]
+    r1 = [Segment(["en_3v3", "kpm"], ["en_b"], w=1.0, l=25.0)]
+    r2 = [Segment(["kpm", "vss"], ["en_b"], w=1.0, l=25.0)]
+    spec = ArraySpec(name="nen_s2d_pad", rows=[r0, r1, r2], w=1.0, l=25.0, polarity="n", ring_net="vss", **k)
+    spec.meta = dict(kind="strips", pattern=["IN", "KP (upper half)", "KP (lower half)"], legend={})
     return spec
 
 
@@ -550,9 +578,11 @@ PRIMITIVES = {
     "nsw_rb_slot": nsw_rb_slot,
     "nsink_s2d_pad": nsink_s2d_pad,
     "nsink_s2d_narrow": nsink_s2d_narrow,
+    "nsink_s2d_el": nsink_s2d_el,
     "ncasc_s2d_pad": ncasc_s2d_pad,
     "nmirror_tree_s2d_pad": nmirror_tree_s2d_pad,
     "nsw_s2d_pad": nsw_s2d_pad,
+    "nen_s2d_pad": nen_s2d_pad,
     "nab_d2s_pad": nab_d2s_pad,
     "nmisc_d2s_pad": nmisc_d2s_pad,
     "bg_npair_slot": bg_npair_slot,

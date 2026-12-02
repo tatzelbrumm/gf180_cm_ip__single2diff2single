@@ -1,0 +1,140 @@
+* s16_bg: bandgap group outside the art box (session l2-slot), scripts/l2_slot/s16_bg.py; g2-slot v4 @ cd9e1fb
+.subckt s16_bg vdd vss d0 d1 d2 vpcl vpc_bg vpg_bg ivcm bg5_b
+MPB cb vpg_bg vdd vdd pfet_06v0 W=24u L=4u
+MPBC vpg_bg vpc_bg cb vdd pfet_06v0 W=12u L=1u
+MPA ca vpg_bg vdd vdd pfet_06v0 W=24u L=4u
+MPAC g vpc_bg ca vdd pfet_06v0 W=12u L=1u
+MNA g g ea vss nfet_06v0 W=10u L=10u
+MNB vpc_bg g eb vss nfet_06v0 W=10u L=10u
+MMS1A ms1m bg5_b vdd vdd pfet_06v0 W=0.36u L=30u
+MMS1B ks_bg bg5_b ms1m vdd pfet_06v0 W=0.36u L=30u
+MMS2 ks_bg g vss vss nfet_06v0 W=10u L=1u
+MMS3 vpg_bg ks_bg vss vss nfet_06v0 W=0.5u L=2u
+MSKS ks_bg bg5_b vss vss nfet_06v0 W=1u L=1u
+MPB0 cb0 vpg_bg vdd vdd pfet_06v0 W=24u L=4u
+MPBC0 d0 vpcl cb0 vdd pfet_06v0 W=12u L=1u
+MPB1 cb1 vpg_bg vdd vdd pfet_06v0 W=24u L=4u
+MPBC1 d1 vpcl cb1 vdd pfet_06v0 W=12u L=1u
+MPB2 cb2 vpg_bg vdd vdd pfet_06v0 W=24u L=4u
+MPBC2 d2 vpcl cb2 vdd pfet_06v0 W=12u L=1u
+MPBV cbv vpg_bg vdd vdd pfet_06v0 W=24u L=4u
+MPBCV ivcm vpc_bg cbv vdd pfet_06v0 W=12u L=1u
+MDBGE vdd vdd vdd vdd pfet_06v0 W=24u L=4u
+MDNBG vss vss vss vss nfet_06v0 W=10u L=10u
+RRC_0 vpg_bg rc_1 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRC_1 rc_1 rc_2 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRC_2 rc_2 rc_3 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRC_3 rc_3 rc_4 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRC_4 rc_4 rc_5 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRC_5 rc_5 rc_6 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRC_6 rc_6 rc_7 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRC_7 rc_7 rc_8 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRC_8 rc_8 vpc_bg vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_0 ea r1a_1 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_1 r1a_1 r1a_2 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_2 r1a_2 r1a_3 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_3 r1a_3 r1a_4 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_4 r1a_4 r1a_5 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_5 r1a_5 r1a_6 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_6 r1a_6 r1a_7 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_7 r1a_7 r1a_8 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_8 r1a_8 r1a_9 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_9 r1a_9 r1a_10 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_10 r1a_10 r1a_11 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_11 r1a_11 r1a_12 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_12 r1a_12 r1a_13 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_13 r1a_13 r1a_14 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_14 r1a_14 r1a_15 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_15 r1a_15 r1a_16 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_16 r1a_16 r1a_17 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_17 r1a_17 r1a_18 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_18 r1a_18 r1a_19 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_19 r1a_19 r1a_20 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_20 r1a_20 r1a_21 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_21 r1a_21 r1a_22 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_22 r1a_22 r1a_23 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_23 r1a_23 r1a_24 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_24 r1a_24 r1a_25 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_25 r1a_25 r1a_26 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_26 r1a_26 r1a_27 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_27 r1a_27 r1a_28 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_28 r1a_28 r1a_29 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_29 r1a_29 r1a_30 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_30 r1a_30 r1a_31 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1A_31 r1a_31 vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR0_0 eb r0_1 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR0_1 r0_1 r0_2 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR0_2 r0_2 e2 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_0 eb r1b_1 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_1 r1b_1 r1b_2 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_2 r1b_2 r1b_3 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_3 r1b_3 r1b_4 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_4 r1b_4 r1b_5 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_5 r1b_5 r1b_6 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_6 r1b_6 r1b_7 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_7 r1b_7 r1b_8 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_8 r1b_8 r1b_9 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_9 r1b_9 r1b_10 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_10 r1b_10 r1b_11 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_11 r1b_11 r1b_12 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_12 r1b_12 r1b_13 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_13 r1b_13 r1b_14 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_14 r1b_14 r1b_15 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_15 r1b_15 r1b_16 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_16 r1b_16 r1b_17 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_17 r1b_17 r1b_18 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_18 r1b_18 r1b_19 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_19 r1b_19 r1b_20 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_20 r1b_20 r1b_21 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_21 r1b_21 r1b_22 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_22 r1b_22 r1b_23 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_23 r1b_23 r1b_24 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_24 r1b_24 r1b_25 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_25 r1b_25 r1b_26 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_26 r1b_26 r1b_27 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_27 r1b_27 r1b_28 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RR1B_28 r1b_28 vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_0 ivcm rvcm_1 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_1 rvcm_1 rvcm_2 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_2 rvcm_2 rvcm_3 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_3 rvcm_3 rvcm_4 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_4 rvcm_4 rvcm_5 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_5 rvcm_5 rvcm_6 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_6 rvcm_6 rvcm_7 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_7 rvcm_7 rvcm_8 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_8 rvcm_8 rvcm_9 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_9 rvcm_9 rvcm_10 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_10 rvcm_10 rvcm_11 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_11 rvcm_11 rvcm_12 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_12 rvcm_12 rvcm_13 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_13 rvcm_13 rvcm_14 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_14 rvcm_14 rvcm_15 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_15 rvcm_15 rvcm_16 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_16 rvcm_16 rvcm_17 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_17 rvcm_17 rvcm_18 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_18 rvcm_18 rvcm_19 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_19 rvcm_19 rvcm_20 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_20 rvcm_20 rvcm_21 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_21 rvcm_21 rvcm_22 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_22 rvcm_22 rvcm_23 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_23 rvcm_23 rvcm_24 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_24 rvcm_24 rvcm_25 vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RRVCM_25 rvcm_25 vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RDUM0 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RDUM1 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RDUM2 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RDUM3 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RDUM4 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RDUM5 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RDUM6 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+RDUM7 vss vss vss ppolyf_u_1k_6p0 W=1u L=7.9u
+QQ1 vss vss ea pnp_05p00x05p00
+QQ2_0 vss vss e2 pnp_05p00x05p00
+QQ2_1 vss vss e2 pnp_05p00x05p00
+QQ2_2 vss vss e2 pnp_05p00x05p00
+QQ2_3 vss vss e2 pnp_05p00x05p00
+QQ2_4 vss vss e2 pnp_05p00x05p00
+QQ2_5 vss vss e2 pnp_05p00x05p00
+QQ2_6 vss vss e2 pnp_05p00x05p00
+QQ2_7 vss vss e2 pnp_05p00x05p00
+.ends s16_bg

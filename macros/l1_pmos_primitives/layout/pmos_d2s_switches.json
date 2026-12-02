@@ -1,0 +1,135 @@
+{
+ "cell": "pmos_d2s_switches",
+ "kind": "switch_row",
+ "devices_spec": [
+  [
+   "XIEP",
+   2.0,
+   0.7,
+   "vdd",
+   "en_b",
+   "en_hv"
+  ],
+  [
+   "XSA",
+   2.0,
+   0.7,
+   "vdd",
+   "a",
+   "en_hv"
+  ],
+  [
+   "XSABP",
+   1.0,
+   0.7,
+   "vdd",
+   "vabp",
+   "en_hv"
+  ],
+  [
+   "XBPC",
+   1.0,
+   4.0,
+   "vdd",
+   "vbpc",
+   "vbpc"
+  ]
+ ],
+ "bbox": [
+  0.0,
+  0.0,
+  17.56,
+  8.22
+ ],
+ "size": [
+  17.56,
+  8.22
+ ],
+ "pins": [
+  {
+   "name": "en_hv",
+   "layer": "m2",
+   "x": 2.87,
+   "y": 6.33
+  },
+  {
+   "name": "en_b",
+   "layer": "m2",
+   "x": 3.57,
+   "y": 6.33
+  },
+  {
+   "name": "a",
+   "layer": "m2",
+   "x": 6.35,
+   "y": 6.33
+  },
+  {
+   "name": "vabp",
+   "layer": "m2",
+   "x": 9.13,
+   "y": 6.33
+  },
+  {
+   "name": "vbpc",
+   "layer": "m2",
+   "x": 12.95,
+   "y": 6.33
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 8.78,
+   "y": 1.19
+  }
+ ],
+ "devices": [
+  [
+   "XIEP",
+   "en_b",
+   "en_hv",
+   "vdd",
+   "vdd",
+   2.0,
+   0.7,
+   1
+  ],
+  [
+   "XSA",
+   "a",
+   "en_hv",
+   "vdd",
+   "vdd",
+   2.0,
+   0.7,
+   1
+  ],
+  [
+   "XSABP",
+   "vabp",
+   "en_hv",
+   "vdd",
+   "vdd",
+   1.0,
+   0.7,
+   1
+  ],
+  [
+   "XBPC",
+   "vbpc",
+   "vbpc",
+   "vdd",
+   "vdd",
+   1.0,
+   4.0,
+   1
+  ]
+ ],
+ "detail": [
+  0.35,
+  0.35,
+  17.21,
+  8.72
+ ],
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}

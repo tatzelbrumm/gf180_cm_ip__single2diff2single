@@ -106,6 +106,7 @@ class ArraySpec:
     bus_order: dict = None         # optional {row: (sd_order, gate_order)}, nearest to COMP first
     model: str = None              # device name; default nfet_06v0 / pfet_06v0
     alternate: bool = True         # rows 1, 3, ... mirrored ("down")
+    strap_sp: float = 0.40         # space between the Metal1 straps in the east gap (>= M1.2a 0.23), um
 
     def __post_init__(self):
         if self.model is None:
@@ -249,7 +250,7 @@ class MosArray:
         strap_nets = [n for n, ys in buses.items() if len(ys) > 1 and n != s.ring_net]
         BW = um(s.bus_w)
         v1 = R["v1"]; land = v1 + 2 * R["mx_enc_v1"]
-        strap_pitch = land + 400
+        strap_pitch = land + um(s.strap_sp)
         x_strap0 = x_end + 600
         straps = {net: x_strap0 + k * strap_pitch + land // 2 for k, net in enumerate(strap_nets)}
         x_right = (max(straps.values()) + land // 2) if straps else x_end

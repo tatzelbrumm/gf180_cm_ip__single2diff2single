@@ -105,3 +105,70 @@ are built first):
   whole amplifier becomes a block `s2d_core` (about 10000 to 11000 um2) in the slot outside the art box.
 Fallback if the owner rejects moving circuits out of the pads: at 3 December 12:00 UTC a pad that has no clean
 layout ships gutted with its gates tied off (`COORDINATOR_TASK.md` section 4).
+
+## 2026-12-01 18:08 UTC: slot floorplan split
+
+`g2-slot`, from the drawn cells on `migration`: the slot's bare cells fill about 16000 of the 17004 um2 under
+`papst_text` (94 % before routing). Accepted (common rules: "where they fit", the bandgap first): under the art the
+Oguey-Aebischer core with its distribution legs, the replica tree / OTA / vref follower and the replica switches
+(about 9900 um2 of cells, 58 % fill); outside the box on low metals the whole bandgap (about 6150 um2) with `rvcm`
+and the bypass capacitors (proposed x 0 to 70 um, left of `aloisius_art`), the control row and the long start-up
+device cell. `l2-slot` makes the whole-slot floorplan, reserving room for the possible slot-side pad blocks.
+
+## 2026-12-01 22:03 UTC: paused at the owner's word; side quest
+
+All migration sessions stopped on the usage limit between 18:16 and 19:10 UTC and stay idle. On the owner's word
+(22:00) they are not resumed until he decides after the side quest; the coordinator's hourly check-in is disabled.
+Side quest started: `padframe-fillers` (`session_01XU3KH6t685VSjQV4ALLhtT`, Opus 5.5, branch
+`claude/padframe-fillers`, task `docs/launch/PADFRAME_FILLER_TASK.md`): whether the harness pad-frame scripts can
+absorb filler cells beside custom pads to make them wide enough for a class-AB buffer, and whether that moves slot
+15's pad structures into the frame; report on how difficult it is.
+
+## 2026-12-01 22:20 UTC: decision, wide pads
+
+The owner delegated the decision ("You know the details better than I do"). Decided: the pads are widened into the
+filler run beside them (parameter per pad and side, as few fillers as needed); the amplifiers stay whole in the
+pads; pin lists unchanged; the slot-side split is dropped. Written into `docs/launch/COMMON_RULES.md` section 2
+("Wide pads"). Needs the harness maintainer's acceptance of the pad-frame change (prepared on a branch of the
+owner's fork); fallback unchanged.
+
+## 2026-12-01 22:42 UTC: wide pads accepted, stage 2 resumed
+
+Symmetric wide gutted pads (4 fill10 stripes per side, 155 x 350 um) accepted by rerun and merged (`017469b`).
+Harness branches on the owner's fork: `wide-custom-pads` @ `5405869` (generic, on upstream `main` `fd1c3ba`, for the
+harness maintainer) and `wide-custom-pads-cm` @ `dc0a6f0` (on `custom_padframe`); the owner's later points (two
+counts per pad, no overlap, ring breaks, abutment check, n = 4, lighter rails cell, make_wide_pad.py keeping the
+pad's GDS) follow as new commits. Resumed: `l2-output-pad`, `l2-input-pad` (whole amplifiers in the wide pads, the
+slot split dropped), `h-harness` (test build on `wide-custom-pads-cm`). Still paused: the schematic, primitive,
+logic and slot sessions (called only when needed), `l2-slot`.
+
+**2026-12-02 03:40 UTC.** Owner confirmed the wide `5LM_METAL_RAIL` drawing (ring at full 155 um width, ring width
+unchanged); written into `docs/launch/L2_integration_TASK.md`. g2-output-pad: enable tests on a linear-cap model
+(`cap_nmos_06v0_b` stalls the disabled-state transient): t_on, ring current, glitch_max pass; glitch_min -331..-450 mV
+fails against -400 mV (ss all, typical -40 C at 5.0/5.5 V). Cause: the NMOS output fingers sink before vabn/vcn2 settle.
+Coordinator told the session to fix it with a delayed SA/SB clamp release, then rerun.
+
+**2026-12-02 03:45 UTC.** l2-input-pad (`claude/l2-input-pad`): module layouts moved to
+`macros/gf180mcu_IOPadSingle2Diff/layout/klayout/`. Compaction: low side needs 4 stripes (sink array 34.8 um wide);
+the session proposed an asymmetric 4,3 pad (145 um). Coordinator refused: symmetric only, so 4,4 stays; asked for the
+sink width that 3,3 would need. Modified rail cells get the suffix `_w4_4` (PDK names would clash at chip level).
+
+**2026-12-02 03:50 UTC.** g2-output-pad (`claude/g2-output-pad`): enable glitch fixed with a new delay block
+`en_delay` (sheet `macros/gf180mcu_IOPadDiff2Single/schematic/xschem/en_delay.sch`, ~250 um2, no static current); the
+output clamps release ~0.3 us after the bias. Full enable set passes: glitch_min -255..-2 mV (limit -400), t_on
+1.04..1.40 us (limit 5). Typical gain 0.5000, I_Q 198..236 uA, PM 76..77 deg. Deck parts p2..p4 still running.
+Acceptance rerun and merge after the deck.
+
+**2026-12-02 04:10 UTC.** l2-input-pad (`claude/l2-input-pad`): delivered pad 155 um (absorb 4,4) on
+`gf180_cm_io__asig_in_wr4_4` with the tap ring at the wide edges; DRC 0, LVS match (97 devices / 40 nets). Compaction
+cannot go below 4 stripes per side: 3,3 needs a sink <= 25 um wide (l1-nmos-arrays) and two-row tails/cascodes
+(owner decision, not started). The asymmetric 145 um attempt is kept, unfinished. Typical deck rerunning with the
+fixed 0.5 pF load (g1 template fix). g2-input-pad asked to recheck its typical numbers against that fix.
+l2-slot resumed (was paused for the quota): layout move, BACKANNOTATION.md, extraction, bandgap, art merge.
+
+**2026-12-02 05:00 UTC.** h-harness (`claude/h-harness`): harness views of the real input pad in
+`macros/gf180mcu_IOPadSingle2Diff/harness/gf180_cm_io/`; frame LVS matches, one net per bus (tested on fork branch
+`slot16-wide-gutted-pads`). Found on fork branch `wide-custom-pads-cm`: the `parse_config.py` wide-pad change was
+missing (only its doc line had landed) and `custom_pads/tools/pad_edge_check.py` checked only x 0..75. Coordinator
+fixed both on `wide-custom-pads-cm` (new commits, ~04:50 UTC; `CHANGED_BUILD_FILES.md` row added). l2-input-pad
+removes 16 stray PR boundary shapes from the pad top cell. h-harness reruns on `wide-custom-pads-cm`.

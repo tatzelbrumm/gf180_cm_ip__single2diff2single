@@ -1,0 +1,37 @@
+free device zone, default:
+  R0: x   2.50- 72.50 y 209.75-264.50   70.00 x  54.75 =    3832 um2
+  R1: x   2.50- 72.50 y 311.75-346.75   70.00 x  35.00 =    2450 um2
+  R2: x   2.50- 20.25 y 264.50-311.75   17.75 x  47.25 =     839 um2
+  R3: x  54.75- 72.50 y 264.50-311.75   17.75 x  47.25 =     839 um2
+  total    7960 um2
+free device zone, cdm_right:
+  R0: x   2.50- 39.75 y 209.75-346.75   37.25 x 137.00 =    5103 um2
+  R1: x  39.75- 72.50 y 209.75-264.50   32.75 x  54.75 =    1793 um2
+  R2: x  39.75- 72.50 y 311.75-346.75   32.75 x  35.00 =    1146 um2
+  total    8043 um2
+
+primitive                        w x h um    area   fits alone in (default)  (cdm_right)  holds
+pmos_unit_array6           49.60 x 116.58    5782                      none         none  6 units: Ma Mb Ta Tb (A1 A2 F1 F2 M1 M2), channel holds deg_r6
+deg_r6                     43.40 x  45.29    1966                        R0         none  6 x 150 kOhm unit resistors (inside the array6 channel: not added)
+nsink_s2d_pad              63.10 x  39.53    2494                        R0         none  SX SY SXC SYC BN (17 fingers 6/6)
+ncasc_s2d_pad              23.24 x  22.83     531                     R0,R1     R0,R1,R2  CX CY CXC CYC
+pmos_s2d_loads             43.32 x  23.86    1034                     R0,R1        R0,R1  LP LN D
+pmos_s2d_load_cascodes     14.68 x  15.80     232               R0,R1,R2,R3     R0,R1,R2  LPC LNC DC
+capl_pair                  25.76 x  15.77     406               R0,R1,R2,R3     R0,R1,R2  CLP CLN (10 x 10)
+pmos_s2d_pd_switches        8.60 x   7.70      66               R0,R1,R2,R3     R0,R1,R2  TPP TNP
+nsw_s2d_pad                29.18 x  13.93     406               R0,R1,R2,R3     R0,R1,R2  TGN TDN TPN TNN BNC
+nmirror_tree_s2d_pad       45.40 x  18.53     841                     R0,R1        R0,R1  NI NBP NBPC
+pmos_s2d_bias_tails        25.78 x  23.27     600                     R0,R1     R0,R1,R2  BP PBN PBNC
+rtie_pair                   9.80 x  10.40     102               R0,R1,R2,R3     R0,R1,R2  RN RP (clamp gate ties)
+(not drawn) BPC                                              estimate    60 um2  pfet_06v0 2/6
+(not drawn) s2d_en: IN 2/1, IP 1/50 (pfet), KP 1/50          estimate   250 um2  3 devices
+
+sum core               10545 um2
+sum core-in-channel     1966 um2
+sum core+tree            406 um2
+sum tree                1441 um2
+sum pad                  102 um2
+sum not drawn            310 um2
+sum of outlines (deg_r6 counted inside the array6 channel):   12805 um2
+  against default   free   7960 um2: short by   4845 um2 (61 % of free)
+  against cdm_right free   8043 um2: short by   4762 um2 (59 % of free)

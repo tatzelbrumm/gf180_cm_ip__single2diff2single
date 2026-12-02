@@ -1,0 +1,5 @@
+* l2s_su_oa: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt l2s_su_oa en_b ms1 ks vdd
+XMS1A ms1 en_b vdd vdd pfet_06v0 W=0.5u L=50u nf=1
+XMS1B ms1 en_b ks vdd pfet_06v0 W=0.5u L=50u nf=1
+.ends

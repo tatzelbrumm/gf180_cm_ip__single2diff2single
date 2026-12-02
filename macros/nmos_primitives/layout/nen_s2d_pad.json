@@ -1,0 +1,321 @@
+{
+ "name": "nen_s2d_pad",
+ "pins": [
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 2.09,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 32.04,
+   "y": 2.09,
+   "width": 0.5
+  },
+  {
+   "net": "en_3v3",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 5.54,
+   "width": 0.5
+  },
+  {
+   "net": "en_3v3",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 32.04,
+   "y": 5.54,
+   "width": 0.5
+  },
+  {
+   "net": "en_3v3",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 1,
+   "x": 0.14,
+   "y": 9.09,
+   "width": 0.5
+  },
+  {
+   "net": "en_3v3",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 1,
+   "x": 32.04,
+   "y": 9.09,
+   "width": 0.5
+  },
+  {
+   "net": "kpm",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 1,
+   "x": 0.14,
+   "y": 9.99,
+   "width": 0.5
+  },
+  {
+   "net": "kpm",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 1,
+   "x": 32.04,
+   "y": 9.99,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 1,
+   "x": 0.14,
+   "y": 6.64,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 1,
+   "x": 32.04,
+   "y": 6.64,
+   "width": 0.5
+  },
+  {
+   "net": "kpm",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 2,
+   "x": 0.14,
+   "y": 11.99,
+   "width": 0.5
+  },
+  {
+   "net": "kpm",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 2,
+   "x": 32.04,
+   "y": 11.99,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 2,
+   "x": 0.14,
+   "y": 11.09,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 2,
+   "x": 32.04,
+   "y": 11.09,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 2,
+   "x": 0.14,
+   "y": 14.44,
+   "width": 0.5
+  },
+  {
+   "net": "en_b",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 2,
+   "x": 32.04,
+   "y": 14.44,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "S",
+   "x": 16.09,
+   "y": 0.82,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "N",
+   "x": 16.09,
+   "y": 15.71,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "W",
+   "x": 0.82,
+   "y": 8.265,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "E",
+   "x": 31.36,
+   "y": 8.265,
+   "width": 0.84
+  }
+ ],
+ "fingers": [
+  {
+   "row": 0,
+   "g": "en_3v3",
+   "a": "vss",
+   "b": "en_b",
+   "x": 2.82,
+   "w": 2.0,
+   "l": 1.0
+  },
+  {
+   "row": 1,
+   "g": "en_b",
+   "a": "en_3v3",
+   "b": "kpm",
+   "x": 14.82,
+   "w": 1.0,
+   "l": 25.0
+  },
+  {
+   "row": 2,
+   "g": "en_b",
+   "a": "kpm",
+   "b": "vss",
+   "x": 14.82,
+   "w": 1.0,
+   "l": 25.0
+  }
+ ],
+ "rows": [
+  {
+   "row": 0,
+   "orient": "up",
+   "comp_y": [
+    2.96,
+    4.96
+   ],
+   "sd_buses": {
+    "en_b": 2.09
+   },
+   "gate_buses": {
+    "en_3v3": 5.54
+   },
+   "length": 1.96,
+   "comp_x": [
+    1.84,
+    3.8
+   ]
+  },
+  {
+   "row": 1,
+   "orient": "down",
+   "comp_y": [
+    7.22,
+    8.22
+   ],
+   "sd_buses": {
+    "en_3v3": 9.09,
+    "kpm": 9.99
+   },
+   "gate_buses": {
+    "en_b": 6.64
+   },
+   "length": 25.96,
+   "comp_x": [
+    1.84,
+    27.8
+   ]
+  },
+  {
+   "row": 2,
+   "orient": "up",
+   "comp_y": [
+    12.86,
+    13.86
+   ],
+   "sd_buses": {
+    "kpm": 11.99,
+    "vss": 11.09
+   },
+   "gate_buses": {
+    "en_b": 14.44
+   },
+   "length": 25.96,
+   "comp_x": [
+    1.84,
+    27.8
+   ]
+  }
+ ],
+ "outline": [
+  0.0,
+  0.0,
+  32.18,
+  16.53
+ ],
+ "width": 32.18,
+ "height": 16.53,
+ "area": 531.94,
+ "straps": [
+  "en_b",
+  "en_3v3",
+  "kpm"
+ ],
+ "w": 1.0,
+ "l": 25.0,
+ "model": "nfet_06v0",
+ "ring_net": "vss",
+ "ring": {
+  "N": true,
+  "S": true,
+  "E": true,
+  "W": true
+ },
+ "meta": {
+  "kind": "strips",
+  "pattern": [
+   "IN",
+   "KP (upper half)",
+   "KP (lower half)"
+  ],
+  "legend": {}
+ },
+ "centroids": {
+  "en_b en_3v3 vss": {
+   "fingers": 1,
+   "dx_um": -8.0,
+   "drow": -1.0
+  },
+  "en_3v3 en_b kpm": {
+   "fingers": 1,
+   "dx_um": 4.0,
+   "drow": 0.0
+  },
+  "kpm en_b vss": {
+   "fingers": 1,
+   "dx_um": 4.0,
+   "drow": 1.0
+  }
+ }
+}

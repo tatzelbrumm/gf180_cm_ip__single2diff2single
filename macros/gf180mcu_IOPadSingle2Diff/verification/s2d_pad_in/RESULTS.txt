@@ -1,0 +1,4 @@
+drc (all but density/antenna): rules 743, items 0 {}
+drc (all decks): items 2 {'DCF.1a': 1, 'PL.8': 1}
+magic+netgen: LVS s2d_pad_in vs s2d_pad_in: MATCH (/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/s2d_pad_in/magic_lvs/s2d_pad_in.lvs.out)
+CONTACT CHECK: PASS

@@ -1,0 +1,155 @@
+{
+ "cell": "pmos_slot_misc",
+ "kind": "switch_row",
+ "devices_spec": [
+  [
+   "MS1A",
+   0.5,
+   50.0,
+   "vdd",
+   "ms1",
+   "en_b"
+  ],
+  [
+   "MS1B",
+   0.5,
+   50.0,
+   "ks",
+   "ms1",
+   "en_b"
+  ],
+  [
+   "MS1",
+   0.36,
+   60.0,
+   "vdd",
+   "ks_bg",
+   "en_b_bg"
+  ],
+  [
+   "TGP",
+   1.0,
+   1.0,
+   "iref",
+   "ni",
+   "en_b_rb"
+  ]
+ ],
+ "bbox": [
+  0.0,
+  0.0,
+  172.46,
+  7.22
+ ],
+ "size": [
+  172.46,
+  7.22
+ ],
+ "pins": [
+  {
+   "name": "en_b",
+   "layer": "m2",
+   "x": 27.61,
+   "y": 5.33
+  },
+  {
+   "name": "ms1",
+   "layer": "m2",
+   "x": 52.87,
+   "y": 5.33
+  },
+  {
+   "name": "en_b_bg",
+   "layer": "m2",
+   "x": 136.77,
+   "y": 5.33
+  },
+  {
+   "name": "ks_bg",
+   "layer": "m2",
+   "x": 167.03,
+   "y": 5.33
+  },
+  {
+   "name": "en_b_rb",
+   "layer": "m2",
+   "x": 169.35,
+   "y": 5.33
+  },
+  {
+   "name": "ni",
+   "layer": "m2",
+   "x": 170.11,
+   "y": 5.33
+  },
+  {
+   "name": "ks",
+   "layer": "m2",
+   "x": 54.43,
+   "y": 0.61,
+   "edge": "S"
+  },
+  {
+   "name": "iref",
+   "layer": "m2",
+   "x": 168.59,
+   "y": 0.61,
+   "edge": "S"
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 86.23,
+   "y": 1.19
+  }
+ ],
+ "devices": [
+  [
+   "MS1A",
+   "ms1",
+   "en_b",
+   "vdd",
+   "vdd",
+   0.5,
+   50.0,
+   1
+  ],
+  [
+   "MS1B",
+   "ms1",
+   "en_b",
+   "ks",
+   "vdd",
+   0.5,
+   50.0,
+   1
+  ],
+  [
+   "MS1",
+   "ks_bg",
+   "en_b_bg",
+   "vdd",
+   "vdd",
+   0.36,
+   60.0,
+   1
+  ],
+  [
+   "TGP",
+   "ni",
+   "en_b_rb",
+   "iref",
+   "vdd",
+   1.0,
+   1.0,
+   1
+  ]
+ ],
+ "detail": [
+  0.35,
+  -0.09,
+  172.11,
+  7.72
+ ],
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}
