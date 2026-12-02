@@ -110,3 +110,14 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   Full set (results/linc_dly): t_on 1.04..1.40 us, Glitch_min >= -255 mV, Glitch_max <= 150 mV: all pass.
   m1.py unchanged. BACKANNOTATION.md written. Commits 2533d14, c7e1fb6.
 - p1b / p2 netlisted before en_delay; enabled-state and power-down results unaffected (results/README.md).
+- Deck templates fixed in this pad's copy (no limits changed): tb_track AC first, DC half-sweeps outward from 0
+  (c864f89, tracking had no gain / PM in many runs: sweep started in saturation, AC on a spurious op);
+  tb_fault / tb_pd rshunt 1e12, abstol 1e-12 (pd had no op in half the runs); tb_drive sweeps outward from 0 in
+  30 steps, read at 0.999 vdbig (one-step sweep settled on spurious saturated states, pad 0.06 V at +vdbig).
+  A spurious DC state (pad 0.02 V, a 2.62 V, b 2.53 V at vd = 0) is not a latch: a transient -3 -> 0 -> +3 -> 0 V
+  recovers to 34 uV.
+- Parts on the present netlist: p3 / p4 tracking (360 runs, gain >= 0.4947, PM >= 70.5 deg), p3b fault (48 / 48,
+  report only), p2d pd (192 runs, ring <= 2.9 / 3.9 nA, pad leakage -1.3 .. 19.5 nA), linc_p2l tran / thd
+  (tran / thd also stall on cap_nmos_06v0_b; an earlier note that enabled transients run with the MOS caps was wrong).
+- p2c (drive alone, -j 2) stopped at the 2 h limit: 7 / 20 runs (5 V: tt, ff, sf..), each a few seconds to 74 min;
+  5 V ss / sf / fs at -40 C and all 3.3 V runs missing. Diagnosing those three directly (ngspice, 25 min cap).
