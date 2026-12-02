@@ -287,3 +287,9 @@ Coordinator rerun: `check_sheets.py` 6 sheets (unit_r2, bias_tree_pd, d2s_mpdda_
 MISMATCHES 0 (now also checks sheet pins against .subckt ports). Netlist includes the swapped level-shifter inputs
 (ae7d3e2); the output pad layout (archived wide pad) predates the swap: layout behind schematic until the pad
 strategy is decided. Keeper: open owner decision.
+
+## 2026-12-02 19:45 UTC: g2-input-pad drawn schematics (`claude/g2-input-pad`, 2 Dec 19:10) — ACCEPTED, merged
+
+Coordinator rerun: `scripts/check_xschem.py` 8 of 8 sheets match the source netlist device by device. Templates from
+the IHP repository (claude/c5-slot7-schematics). PNGs on sudel_buecher `sudelbuecher/logs/migration/g2-input-pad/
+xschem_drawn/`. The owner will hand-edit unit_r2; afterwards hand-edited sheets are the source (generators not rerun).
