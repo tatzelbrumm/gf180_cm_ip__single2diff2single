@@ -143,7 +143,7 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   (layout) vs 0.81-1.06 us (source). My earlier "cause = cap_nmos_06v0" held only for the unloaded testbench.
   Pushed bab0de9 (ENABLE_DIAG.md).
 
-## 2026-12-02 09:08-09:35 UTC: LVS reference vs source netlist (coordinator's check)
+## 2026-12-02 09:08-09:12 UTC: LVS reference vs source netlist (coordinator's check)
 
 - write_lvs_netlist.py writes the reference from the primitives' netlists with hand-transcribed connectivity; no
   check against the source existed. Added lvs_equiv.py: flatten both, same reductions both sides (D = S dummies,
