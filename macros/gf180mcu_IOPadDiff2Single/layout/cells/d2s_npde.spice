@@ -1,5 +1,5 @@
-* d2s_npde: reference netlist (M cards)
+* d2s_npde: reference netlist (PDK subcircuit calls, Magic/netgen)
 .subckt d2s_npde en_hv pde vss
-M0 en_hv en_hv pde vss nfet_06v0 L=30u W=0.5u
-M1 pde en_hv vss vss nfet_06v0 L=30u W=0.5u
+X0 en_hv en_hv pde vss nfet_06v0 L=30u W=0.5u nf=1
+X1 pde en_hv vss vss nfet_06v0 L=30u W=0.5u nf=1
 .ends d2s_npde

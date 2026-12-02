@@ -1,5 +1,7 @@
-* d2s_lsn: reference netlist (M cards)
-.subckt d2s_lsn n1 en_hv en_3v3 en3b vss
-M0 en_hv en3b vss vss nfet_06v0 L=0.7u W=2u
-M1 n1 en_3v3 vss vss nfet_06v0 L=0.7u W=2u
+* d2s_lsn: reference netlist (PDK subcircuit calls, Magic/netgen)
+.subckt d2s_lsn net1 s1n in_p in_n s2n out vss
+X0 net1 in_p vss vss nfet_06v0 L=0.7u W=8u nf=2
+X1 out s2n vss vss nfet_06v0 L=0.7u W=4u nf=4
+X2 s1n in_n vss vss nfet_06v0 L=0.7u W=8u nf=2
+X3 s2n s1n vss vss nfet_06v0 L=0.7u W=2u nf=2
 .ends d2s_lsn

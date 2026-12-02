@@ -45,6 +45,7 @@ PAD_PROBE = (56.6, 230.0)          # a point on the PAD strap / riser (Metal2)
 GRID = (0.7, 209.7, 74.3, 350.0)   # router area x0 y0 x1 y1
 SUPPLIES = ("DVDD", "DVSS")
 PIN_VIAS = set()
+PORT_Y0 = {}       # per port: lower end of its Metal2 stub (default 348.4)
 DV, DS = "DVDD", "DVSS"
 # instance, cell, x, y (lower-left of the placed bounding box), rotation (deg), {cell net: top net} (None: internal)
 PLACE = [
@@ -151,6 +152,7 @@ class Build:
             # copy the cell into our layout
             c = self.ly.create_cell(inst + "_" + cname)
             c.copy_tree(sc)
+            c.flatten(True)       # one cell per instance: every device under the Dualgate of its own cell (Magic)
             ct = db.DCplxTrans(1.0, rot, False, 0, 0)
             bb = c.dbbox().transformed(ct)
             t = db.DCplxTrans(1.0, rot, False, x - bb.left, y - bb.bottom)
@@ -162,10 +164,10 @@ class Build:
                 reg = self.poly_at(c, lay, pt, itrans)
                 net = netmap[name]
                 if inst in PIN_VIAS and lay == "m1" and net is not None and net not in SUPPLIES and net != "DVSS":
-                    p = itrans * pt
+                    cb = reg.bbox().center()          # pin centre, on the 5 nm grid
+                    p = db.Point(int(round(cb.x / 5)) * 5, int(round(cb.y / 5)) * 5)
                     pad = db.Box(p.x - um(0.19), p.y - um(0.19), p.x + um(0.19), p.y + um(0.19))
                     self.top.shapes(self.li["via1"]).insert(db.Box(p.x - um(0.13), p.y - um(0.13), p.x + um(0.13), p.y + um(0.13)))
-                    self.top.shapes(self.li["m1"]).insert(pad)
                     self.top.shapes(self.li["m2"]).insert(pad)
                     reg, lay = db.Region(pad), "m2"
                 self.add_term(net, lay, reg)
@@ -188,7 +190,8 @@ class Build:
 
     def ports(self):
         for net, x in PORTS:
-            b = db.Box(um(x - 0.25), um(348.4), um(x + 0.25), um(350.0))
+            y0 = PORT_Y0.get(net, 348.4)
+            b = db.Box(um(x - 0.25), um(y0), um(x + 0.25), um(350.0))
             self.top.shapes(self.li["m2"]).insert(b)
             self.top.shapes(self.li["m2_lbl"]).insert(db.Text(net, db.Trans(um(x), um(349.6))))
             self.add_term(net, "m2", db.Region(b))
@@ -221,12 +224,46 @@ class Build:
             order = bad + [n for n in order if n not in bad]
         rt, via2, bad = best
         self.rt = rt
+        self.close_gaps(rt)
         for bx in via2:
             self.top.shapes(self.li["via2"]).insert(bx)
         for lay in ("m1", "m2", "via1"):
             self.top.shapes(self.li[lay]).insert(rt.wires[lay])
         self.failed = bad
         return bad
+
+    def close_gaps(self, rt, d=0.15):
+        """Fill gaps narrower than 2 d between metal of the same net (two paths of one net, or a wire and its own pin
+        line, a grid step apart), where no other net's metal comes within the spacing rule of the fill."""
+        n_fill = 0
+        dd = um(d)
+        for lay, sp in (("m1", 0.23), ("m2", 0.28)):
+            allw = rt.wires[lay].dup()
+            for net, sh in rt.netshapes.items():
+                own = sh[lay].dup()
+                for l2, reg in self.terms.get(net, []):
+                    if l2 == lay:
+                        own += reg
+                if own.is_empty():
+                    continue
+                own.merge()
+                closed = own.sized(dd, dd, 0).sized(-dd, -dd, 0)
+                add = closed - own
+                if add.is_empty():
+                    continue
+                foreign = (rt.obst[lay] - own) + (allw - sh[lay])
+                ok = db.Region()
+                for p in add.each():
+                    pr = db.Region(p)
+                    if (pr.sized(um(sp)) & foreign).is_empty():
+                        ok += pr
+                if not ok.is_empty():
+                    sh[lay] += ok
+                    rt.wires[lay] += ok
+                    n_fill += ok.count()
+        for lay in ("m1", "m2"):
+            rt.wires[lay].merge()
+        print(f"close_gaps: {n_fill} fills")
 
     def ripup_reroute(self, rt, bad, rounds=3):
         terms = lambda n: [(lay, reg) for lay, reg in self.terms.get(n, [])]

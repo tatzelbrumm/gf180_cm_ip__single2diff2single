@@ -147,6 +147,7 @@ class Router:
         own = {"m1": db.Region(), "m2": db.Region()}
         for lay, reg in terminals:
             own[lay] += reg
+        self._own_terms = {k: v.dup() for k, v in own.items()}
         if allow:
             for lay, reg in allow:
                 own[lay] += reg
@@ -268,10 +269,22 @@ class Router:
                 bx = self.box(min(x1, x2) - hw, min(y1, y2) - hw, max(x1, x2) + hw, max(y1, y2) + hw)
                 self.wires[a[0]].insert(bx); ns[a[0]].insert(bx)
                 k = m
-            # single-node path ends (terminal touch): a pad so the node is covered
+            # path ends: a connector box = bounding box of the node's wire square and the touched terminal metal
+            # near it, so that the wire covers the pin line's full width (no notch, no sliver gap)
             for n in (path[0], path[-1]):
                 x, y = self.g.xy(n[1], n[2])
                 bx = self.box(x - hw, y - hw, x + hw, y + hw)
+                t = getattr(self, "_own_terms", {}).get(n[0])
+                if t is not None and not t.is_empty():
+                    near = t & db.Region(bx.enlarged(int(0.30 / DBU), int(0.30 / DBU)))
+                    if not near.is_empty():
+                        cb = bx + near.bbox()
+                        lay = n[0]
+                        sp = int((0.23 if lay == "m1" else 0.28) / DBU)
+                        foreign = (self.obst[lay] - t) + (self.wires[lay] - ns[lay])
+                        extra = db.Region(cb) - db.Region(bx) - t
+                        if extra.is_empty() or (extra.sized(sp) & foreign).is_empty():
+                            bx = cb
                 self.wires[n[0]].insert(bx); ns[n[0]].insert(bx)
         for lay in ("m1", "m2", "via1"):
             self.wires[lay].merge()

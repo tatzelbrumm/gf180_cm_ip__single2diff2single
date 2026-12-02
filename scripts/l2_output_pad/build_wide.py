@@ -80,7 +80,7 @@ B.PLACE = [
     ("Xnab", "nab_d2s_pad", 2.6, 213.0, 0,
      dict(a="a", b="b", dabn="dabn", l1="l1", l2="l2", nda=None, ndl=None, vabn="vabn", vcn2="vcn2", vss=DS)),
     ("Xcma", "d2s_cma", 2.6, 237.8, 0, dict(a="a", pa="pa", vss=DS)),
-    ("Xrsa", "d2s_rsa", 29.4, 250.0, 0, dict(pa="pa", pad="PAD", vss=DS)),
+    ("Xrsa", "d2s_rsa", 29.65, 250.0, 0, dict(pa="pa", pad="PAD", vss=DS)),
     ("Xdio", "d2s_dio", 31.6, 228.0, 90, dict(pa="pa", pb="pb", vss=DS, vdd=DV)),
     ("Xtubs", "pmos_d2s_classab_tubs", 40.0, 213.0, 0,
      dict(ABP_g="vabp", ABP_d="b", ABP_s="a", FPL_g="vabp", FPL_d="l1", FPL_s="l2", RP2_d="vabp", RP2_s="dabp")),
@@ -91,21 +91,26 @@ B.PLACE = [
     ("Xcmb", "d2s_cmb", 46.2, 237.8, 0, dict(pb="pb", b="b", vss=DS)),
     # --- EH: mirror, bias tree, enable; talks to the pad part through the right crossing window (y 210-229.5:
     #     Metal1 under the pad's DVDD strap, Metal2 over its VSS ring)
-    ("Xtree", "nmirror_tree_pad", 80.0, 285.5, 90,
+    ("Xtree", "nmirror_tree_pad", 80.0, 265.0, 90,
      dict(ni="ni", vabp="vabp", vbp="vbp", vbpc="vbpc", vbn="vbn", vss=DS)),
-    ("Xptails", "pmos_d2s_bias_tails", 80.0, 162.0, 0, dict(vbp="vbp", vbn="vbn", vbnc="vbnc", vdd=DV)),
-    ("Xlcasc", "pmos_d2s_load_cascodes", 80.0, 135.0, 0, dict(a="a", l2="l2", pl="pl", pr="pr", vbpc="vbpc",
+    ("Xptails", "pmos_d2s_bias_tails", 80.0, 148.8, 0, dict(vbp="vbp", vbn="vbn", vbnc="vbnc", vdd=DV)),
+    ("Xlcasc", "pmos_d2s_load_cascodes", 80.0, 124.8, 0, dict(a="a", l2="l2", pl="pl", pr="pr", vbpc="vbpc",
                                                                vdd=DV)),
-    ("Xloads", "pmos_d2s_loads", 79.6, 105.0, 0, dict(l2="l2", pl="pl", pr="pr", vdd=DV)),
-    ("Xptails2", "d2s_ptails2", 80.0, 190.0, 0, dict(vbp="vbp", vabn="vabn", vcn2="vcn2", vdd=DV)),
-    ("Xnmisc", "nmisc_d2s_pad", 80.0, 220.0, 90,
+    ("Xloads", "pmos_d2s_loads", 79.6, 98.8, 0, dict(l2="l2", pl="pl", pr="pr", vdd=DV)),
+    ("Xptails2", "d2s_ptails2", 80.0, 174.6, 0, dict(vbp="vbp", vabn="vabn", vcn2="vcn2", vdd=DV)),
+    ("Xnmisc", "nmisc_d2s_pad", 80.0, 201.0, 90,
      dict(iref="iref", ni="ni", en_hv="en_hv", en_b="en_b", vabn="vabn", vbnc="vbnc", vcn2="vcn2", dc1=None,
           dc2=None, pde=None, en_3v3="en_3v3", vss=DS)),
-    ("Xlsn", "d2s_lsn", 107.0, 288.0, 0, dict(n1="n1", en_3v3="en_3v3", en3b="en3b", en_hv="en_hv", vss=DS)),
-    ("Xlsp", "d2s_lsp", 106.2, 298.8, 90, dict(n1="n1", en_hv="en_hv", vdd=DV)),
-    ("Xinv", "std_inv_2", 108.4, 311.4, 0, dict(A="en_3v3", Y="en3b", VDD="VDD", VSS=DS)),
+    # --- EH top: level shifter en_3v3 -> en_hv (glue level_shift_5v circuit, BACKANNOTATION.md) and its two input
+    #     inverters (glue std_inv_2 on the pad's always-on VDD)
+    ("Xlsn", "d2s_lsn", 80.0, 329.0, 0, dict(net1="ls_net1", in_p="ls_inp", s1n="ls_s1n", in_n="ls_inn",
+                                              s2n="ls_s2n", out="en_hv", vss=DS)),
+    ("Xlsp", "d2s_lsp", 95.2, 331.0, 0, dict(net1="ls_net1", s1n="ls_s1n", s2n="ls_s2n", out="en_hv", vdd=DV)),
+    ("Xinv1", "std_inv_2", 107.6, 318.8, 0, dict(A="en_3v3", Y="ls_inn", VDD="VDD", VSS=DS)),
+    ("Xinv2", "std_inv_2", 107.6, 311.6, 0, dict(A="ls_inn", Y="ls_inp", VDD="VDD", VSS=DS)),
 ]
-B.PIN_VIAS = {"Xinv"}          # cells whose small Metal1 signal pins get a Via1 + Metal2 pad (router access from above)
+B.PIN_VIAS = {"Xinv1", "Xinv2"}          # cells whose small Metal1 signal pins get a Via1 + Metal2 pad (router access from above)
+B.PORT_Y0 = {"en_3v3_b": 349.4}   # unused pin: short stub, so that en_3v3 can pass below it along the core edge
 B.PORTS = [("vinp", 20.19), ("vinn", 25.19), ("vref", 30.19), ("iref", 35.19), ("en_3v3", 40.19), ("en_3v3_b", 45.19)]
 _bands = [(70, 85, DS), (86, 101, DS), (102, 117, DS), (118, 125, DV), (126, 133, DS), (134, 149, DV), (150, 165, DV),
           (166, 181, DV), (182, 197, DV), (198, 205, DS), (206, 213, DV), (214, 229, DV), (230, 245, DS),
@@ -115,7 +120,7 @@ _bands = [(70, 85, DS), (86, 101, DS), (102, 117, DS), (118, 125, DV), (126, 133
 B.RAILS = [(n, float(a), float(b)) for a, b, n in _bands]
 B.ROUTE_ORDER = ["x", "y", "vref", "vfb", "vbp", "vbn", "b", "l1", "vbnc", "l2", "a", "vbpc", "vabp", "vabn", "vcn2",
                  "en_hv", "en_b", "iref", "en_3v3", "dabn", "dabp", "rt_u2", "rt_u0", "rt_u1", "rt_u3", "rb_u2", "rb_u0",
-                 "rb_u1", "rb_u3", "pl", "pr", "vinp", "vinn", "ni", "en3b", "n1", "pa", "pb", "PAD"]
+                 "rb_u1", "rb_u3", "pl", "pr", "vinp", "vinn", "ni", "ls_inn", "ls_inp", "ls_net1", "ls_s1n", "ls_s2n", "pa", "pb", "PAD"]
 
 if __name__ == "__main__":
     B.main()

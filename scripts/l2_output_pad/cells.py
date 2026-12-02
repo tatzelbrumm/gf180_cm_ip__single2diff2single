@@ -35,7 +35,7 @@ def nmos(spec):
     arr = MosArray(spec)
     base = os.path.join(OUT, spec.name)
     arr.ly.write(base + ".gds")
-    open(base + ".spice", "w").write(f"* {spec.name}: reference netlist (M cards)\n" + arr.spice("M"))
+    open(base + ".spice", "w").write(f"* {spec.name}: reference netlist (PDK subcircuit calls, Magic/netgen)\n" + arr.spice("X"))
     json.dump(arr.info, open(base + ".json", "w"), indent=1, default=str)
     print(f"{spec.name}: {arr.info['width']:.2f} x {arr.info['height']:.2f} um")
 
@@ -87,10 +87,22 @@ def wide_extras():
     print(f"d2s_ptails2: {info['size'][0]} x {info['size'][1]} um")
     nmos(ArraySpec(name="d2s_nsb", rows=[[Segment(["vss", "b"], ["en_b"], w=2.0, l=0.7)]],
                    w=2.0, l=0.7, polarity="n", ring_net="vss"))
-    nmos(ArraySpec(name="d2s_lsn", rows=[[Segment(["n1", "vss", "en_hv"], ["en_3v3", "en3b"], w=2.0, l=0.7)]],
-                   w=2.0, l=0.7, polarity="n", ring_net="vss"))
-    pmos("switch", pmos_slot.switch_row, [("MP1", 1.0, 2.0, "vdd", "n1", "en_hv"),
-                                          ("MP2", 1.0, 2.0, "vdd", "en_hv", "n1")], "d2s_lsp")
+    # level shifter en_3v3 -> en_hv: the circuit of macros/glue/level_shift_5v (cross-coupled pair M8/M10, M1/M9 and
+    # the buffer M4/M3, M2/M5; same widths and finger counts), re-laid on Metal1/Metal2 in 6 V devices at their
+    # minimum lengths (NMOS 0.7, PMOS 0.55 um; the glue cell uses *_05v0 at 0.6 / 0.5 um). Inputs in_p / in_n come
+    # from two glue std_inv_2 on the pad's VDD.
+    nmos(ArraySpec(name="d2s_lsn", rows=[
+        [Segment(["net1", "vss", "net1"], ["in_p", "in_p"], w=4.0, l=0.7),
+         Segment(["s1n", "vss", "s1n"], ["in_n", "in_n"], w=4.0, l=0.7)],
+        [Segment(["s2n", "vss", "s2n"], ["s1n", "s1n"], w=1.0, l=0.7),
+         Segment(["out", "vss", "out", "vss", "out"], ["s2n"] * 4, w=1.0, l=0.7)]],
+        w=4.0, l=0.7, polarity="n", ring_net="vss"))
+    nmos(ArraySpec(name="d2s_lsp", rows=[
+        [Segment(["net1", "vdd", "net1"], ["s1n", "s1n"], w=1.0, l=0.55),
+         Segment(["s1n", "vdd", "s1n"], ["net1", "net1"], w=1.0, l=0.55)],
+        [Segment(["s2n", "vdd", "s2n"], ["s1n", "s1n"], w=2.0, l=0.55),
+         Segment(["out", "vdd", "out", "vdd", "out"], ["s2n"] * 4, w=2.0, l=0.55)]],
+        w=2.0, l=0.55, polarity="p", ring_net="vdd"))
 
 
 def diodes():
