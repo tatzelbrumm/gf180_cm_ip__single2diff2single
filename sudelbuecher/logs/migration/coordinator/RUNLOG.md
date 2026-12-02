@@ -284,3 +284,6 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   project top sheet + testbenches tran / mode / powerup (rerun from the sheets: gain 0.997, modes as reported).
 - All sessions idle or on hold (l1-pmos-arrays, s16_bg restack). Waiting for the owner: keeper, pad strategy,
   bandgap restack after the l1 review, limit items.
+- 23:20 Run 8 done (h-harness). Bundles verified (SHA256SUMS, git bundle verify), pushed to the fork without force:
+  chipalooza_artifacts_run8 817b700 (new), custom_padframe_run8_tree 7d1b48a (new, on cd187f2), chipalooza_logs
+  adffb42..cadc70d (fast-forward). Tag for the owner: chipalooza_logs_run8_final_20261202T2310 on cadc70d.
