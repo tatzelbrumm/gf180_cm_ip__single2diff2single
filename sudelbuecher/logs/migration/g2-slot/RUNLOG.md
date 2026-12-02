@@ -214,3 +214,6 @@ Reruns from the sheet netlists, without patching:
   (> 25 min), so reltol 3e-3 is used (85 s).
 The output pad's Miller caps were already linear in these decks (2.1 fF/um2 stand-ins), so they do not explain the crawl.
 --padfix removed. claude/g2-slot 3ce54ec3.
+
+**~22:10** Power-up cross-check at default tolerances (60 min) agrees with the relaxed run to 4 digits (claude/g2-slot 6cdfdc7d).
+Coordinator merged claude/g2-slot into migration. Standing by.
