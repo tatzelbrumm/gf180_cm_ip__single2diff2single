@@ -158,3 +158,16 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
   without a solid overlap. Then s16_ctrl DRC 0, Magic 0, LVS match (3rd attempt, ~200 s each).
 - slot_16 (7 attempts, ~10 min): DRC 0, full deck die coverage only (DCF.1a 15), box PASS, LVS comparison Match with
   the three joined pad-pin pairs; s16_analog match. Pushed b6599cd; reported to the coordinator.
+
+## 2026-12-02 09:02 to 09:25 slot_16 against g2-slot's top netlist
+
+- Coordinator's 08:01 note (shared nets accepted; "vcm net to s16_an_0_vcm + s16_an_1_vref") made me compare the slot
+  with g2-slot's slot_16.spice (unchanged since cd9e1fb): my layout had s16_an_1_vref on vref (wrong: Vsv1 puts it on
+  vcm) and lacked XPDV / XPDR and XDO0..11. Told the coordinator, fixed.
+- Cells l2s_pd (2 x nfet 1/1, shared source) and l2s_do (12 x nfet 1/0.7, pairs) with the l1-nmos-arrays generator
+  (extra_prims.py): DRC 0, LVS match. Ties: PD ring by Via1..3 stacks + Metal4 to the control row's vss strip; DO
+  ring by Via1..4 stacks + a Metal5 strap into the vss_3v3 pin. Router: terminals on the cells' Metal2 bars (Via2,
+  one column per bar), the vdd_3v3 strap as a routed net (gate of DO), 12 dout nets to the dig_out pins.
+- slot_16 (7 attempts): DRC 0, full deck die coverage only (DCF.1a 18), box PASS, LVS comparison Match; merged pins:
+  en_3v3 pair, en_3v3_b pair, s16_an_0_vcm + s16_an_1_vref, vss_3v3 + vss_5v0 (substrate). Pushed a1920aa;
+  acceptance commands sent.
