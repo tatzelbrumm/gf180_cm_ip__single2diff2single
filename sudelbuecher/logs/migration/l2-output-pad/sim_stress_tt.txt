@@ -1,11 +1,11 @@
-267 MOS devices in /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/pex/gf180mcu_IOPadDiff2Single.pex.spice; ports {'dvdd': 'dvdd', 'pad': 'pad', 'vdd': 'vdd', 'vss': '0', 'vinp': 'vinp', 'vinn': 'vinn', 'vref': 'vref', 'iref': 'iref', 'en_3v3': 'en', 'en_3v3_b': 'enb'}
+271 MOS devices in /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/pex/gf180mcu_IOPadDiff2Single.pex.spice; ports {'dvdd': 'dvdd', 'pad': 'pad', 'vdd': 'vdd', 'vss': '0', 'vinp': 'vinp', 'vinn': 'vinn', 'vref': 'vref', 'iref': 'iref', 'en_3v3': 'en', 'en_3v3_b': 'enb'}
 
 ## (1) headroom at DVDD = 3.0 V (vref 1.0 V, load 1 kOhm to vref)
 
 | netlist | gain (fit +-1 V) | linear range of vd (V) | pad range (V) |
 |---|---|---|---|
 | source | 0.5000 | -1.94 .. +1.92 | 0.038 .. 1.969 |
-| extracted | 0.5000 | -1.94 .. +1.92 | 0.038 .. 1.969 |
+| extracted | 0.5000 | -1.94 .. +1.92 | 0.039 .. 1.969 |
 
 ## (2) device voltages at DVDD = 5.5 V (VDD 3.3 V, load 1 kOhm to vref = 1.0 V)
 
@@ -16,7 +16,7 @@
 | enabled, vd = +1.0 V, pad = 1.500 V | 06v0 |vgs| 5.50; 06v0 |vgd| 5.50; 06v0 |vds| 5.50; 03v3 |vgs| 3.30; 03v3 |vgd| 3.30; 03v3 |vds| 3.30 | yes |
 | disabled, vd = +0.0 V, pad = 1.000 V | 06v0 |vgs| 5.50; 06v0 |vgd| 5.50; 06v0 |vds| 5.50; 03v3 |vgs| 3.30; 03v3 |vgd| 3.30; 03v3 |vds| 3.30 | yes |
 
-worst devices: {'03v3/vds': '-3.30 V X40 (nfet_03v3)', '03v3/vgd': '+3.30 V X127 (nfet_03v3)', '03v3/vgs': '+3.30 V X219 (nfet_03v3)', '06v0/vds': '-5.50 V X2 (nfet_06v0)', '06v0/vgd': '+5.50 V X9 (nfet_06v0)', '06v0/vgs': '+5.50 V X91 (nfet_06v0)'}
+worst devices: {'03v3/vds': '+3.30 V X18 (nfet_03v3)', '03v3/vgd': '+3.30 V X226 (nfet_03v3)', '03v3/vgs': '+3.30 V X285 (nfet_03v3)', '06v0/vds': '-5.50 V X1 (nfet_06v0)', '06v0/vgd': '+5.50 V X13 (nfet_06v0)', '06v0/vgs': '+5.50 V X136 (nfet_06v0)'}
 
 ## (3) pad pin forced outside the rails / ring unpowered
 

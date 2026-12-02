@@ -1,8 +1,5 @@
-pass 0: 35 nets routed, failed: ['vabn', 'vcn2', 'en_hv', 'en_b', 'iref', 'en_3v3', 'ls_net1']
-pass 0 after rip-up: failed: []
-wrote /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/layout/gds/gf180mcu_IOPadDiff2Single.gds
-DRC {'DCF.1a': 4, 'PL.8': 1, 'M1.4': 1, 'M2.4': 1}
-CONN 46 nets, 314 terminals; not probed: 0
+DRC {'DCF.1a': 5, 'PL.8': 1, 'M1.4': 1, 'M2.4': 1}
+CONN 49 nets, 357 terminals; not probed: 0
 CONN OPEN (net: clusters): none
 CONN SHORT (nets on one cluster): none
 LVS gf180mcu_IOPadDiff2Single vs gf180mcu_IOPadDiff2Single: MATCH (/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/lvs/gf180mcu_IOPadDiff2Single.magic.lvs/gf180mcu_IOPadDiff2Single.lvs.out)

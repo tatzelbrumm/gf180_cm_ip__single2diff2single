@@ -63,3 +63,30 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   pad's own output devices. ESD contact check pass (17100 contacts, XOR 0).
 - Outputs cited in SUMMARY.md copied here: check_all.log, sim_extracted_tt.txt, sim_stress_tt.txt, sim_failsafe_tt.txt,
   esd_contacts.txt, iq_trace_tt.txt, pex_netcap.txt.
+
+## 2026-12-02 (06:34 - 10:30): new schematic, new tree, finalized pad cell
+
+- 06:34 usage limit stopped the session (fail-safe case C transient still running; never finished). 08:02 resumed with the
+  coordinator's decisions: take l1-nmos-arrays' tree (BN one 6 um finger, 2fb5dac), finalize the pad cell as
+  l2-input-pad did, merge `migration` (g2-output-pad's `en_delay`, XTDI, switch gates on en_hvd / en_bd).
+- Pad: `make_pad_wr.py` (l2-input-pad's `make_pad_lohi.build()` on the output pad; rail copies `*_wro4_4`). Layout
+  folders moved: module GDS and primitives to `layout/klayout/` (+ `prims/`), `layout/gds/` empty.
+- New cells with the l1 generators: `d2s_psw2` (SA / SABP on en_hvd), `d2s_nmisc2` (SABN on en_bd, XTDI, TDN / SABN at
+  1 um), `en_delay` as `d2s_edp`, `d2s_edn3`, `d2s_edc`.
+- Routing did not converge at first (check12-15): (a) en_delay at first in the free corner right of the CDM block: its
+  cells' bus ends faced the DVDD strap; (b) then under the loads in EH: en_hvd / en_bd had to cross into D through the
+  already full door between the driver and the Miller cap; (c) back in D, the switch / PMOS cells turned 90 deg so that
+  the bus ends face up and down, the cap XDC in a cell of its own; (d) the six nets on d2s_nmisc2's bus ends failed in
+  every pass although each routes alone: their pin access was taken by the bias lines routed earlier -> those six first
+  in ROUTE_ORDER: converged in pass 0. Rip-up now keeps its best state. Also: vbp's EH crossing tap fell inside the wider
+  tree (moved), EH stack re-spaced.
+- DRC after the move of the tap ring: DV.3 (unit array's Dualgate 0.235 um from the ring's COMP) -> units 0.1 um right;
+  NW.2b_MV (level-shifter PMOS n-well 1.4 um from the inverters' VDD n-well) -> 1.8 um. Then only coverage rules.
+- Finalized: primitives flattened into the top (only child: the pad), one 0/0 box; XOR against the hierarchical form
+  empty. LVS then failed pin matching: the std cells' well labels VNW / VPW became top ports -> only the build's own
+  texts are kept. Fork edge check (wide-custom-pads-cm ba94c12) EDGE_SUMMARY ok, 2 warnings; rails joined; bare pad LVS
+  match.
+- Results (typical, extracted): gain 0.5000, INL = source, BW 1.78 MHz, I(DVDD) 294 uA at 3.0 V (source 293); I_Q of
+  the layout's devices 205.9 uA at 3.3 V (schematic 205.4); fail-safe A, B inactive, C active (C as an operating point);
+  first criteria as before; ESD contacts pass against the widened pad; structural reference vs schematic: match, no
+  property errors.
