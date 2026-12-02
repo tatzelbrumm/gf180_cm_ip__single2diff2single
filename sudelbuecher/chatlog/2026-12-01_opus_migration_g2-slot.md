@@ -8,7 +8,7 @@ Session `session_01XU3KH6pTLucUWETDmtd5F9`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 06:58; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 09:53; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -7200,7 +7200,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git 
 
 Now the RUNLOG entry and the chat-log export.
 
-*[RUNLOG entry, chat log export, push notes (in the cloud container).]*
+*[RUNLOG entry, chat log export, push notes (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -7215,6 +7215,208 @@ from there (sha 0cc6df19910921e1 unchanged), /var/tmp symbol path dropped; sheet
 Standing by.
 EOF
 python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 && sed -i 's/cm\.hardware/<private-email-pattern>/g' sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && grep -c "<private-email-pattern>" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md; git add sudelbuecher/logs/migration/g2-slot/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && git commit -q -m "g2-slot: RUNLOG (accepted, cleanup), chatlog re-export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin HEAD:sudel_buecher 2>&1|tail -2; git log --oneline -1
+```
+
+</details>
+
+The check found 2 matches after the push. Checking what they are:
+
+*[Inspect matches (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -n -o ".\{40\}<private-email-pattern>.\{30\}" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md
+```
+
+</details>
+
+Both matches are my own check commands, and they quote a fragment of the user's private email address. Redacting it and pushing the fix:
+
+*[Redact fragment, verify, push fix (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && sed -i 's/hardware\.software/<private-email-pattern>/g' $f && grep -c "@gmail" $f; git add $f && git commit -q -m "chatlog g2-slot: redact a private fragment quoted in a check command
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin HEAD:sudel_buecher 2>&1|tail -2; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The coordinator reran the slot-16 control checks, accepted them and merged the level shifter into `migration`. I've done the cleanup they asked for and am standing by.
+
+- **Limits:** both static-current failures in the `en_ctrl` deck went to the project owner as proposed limit changes, with no circuit change. The enabled-state vdd_5v0 current is 2.32 µA, with 3 µA proposed. The vdd_3v3 case is 1.16 µA, with no number proposed yet. `SUMMARY.md` §7.1 marks both "limit proposed, owner" (2808e20).
+- **Cleanup (c01c63b on `claude/g2-slot`):** I merged `migration` into the branch, and the shifter now comes from `macros/glue/ls_up_fs`. The regenerated glue include has the same hash as before (0cc6df19910921e1). The temporary `/var/tmp` symbol path is gone from the sheet generator and `xschemrc`. The control sheets still netlist back with 47 instances and 0 mismatches after I moved the temporary folder away.
+- **Notes:** the RUNLOG and the chat log export are pushed to `sudel_buecher` (0cac4ca).
+
+The chat log export briefly held part of your email address, because one of my own check commands quoted it. It was on `sudel_buecher` in commits d49ce63 and 0cac4ca, and the redaction in 2a86782 removes it only from the current file. Since I don't rewrite pushed history, those two commits still contain it; say if you want that handled differently.
+
+## Turn 20 — 2026-12-02 09:47
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Merge migration and list acceptance decks (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge --no-edit FETCH_HEAD 2>&1 | tail -3; git log --oneline -5 FETCH_HEAD | cat; ls macros/slot_16/verification/acceptance/; find . -path ./_work -prune -o -name "*.yaml" -path "*acceptance*" -print | grep -v _work | head -20; ls macros/slot_16/verification/acceptance/*/results/
+```
+
+</details>
+
+*[Inspect roundtrip deck models (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/slot_16/verification/acceptance/roundtrip/models/ macros/slot_16/verification/acceptance/en_ctrl/models/; grep -n "g2slot\|model" scripts/acceptance/run_deck.py | head -20; head -40 macros/slot_16/verification/acceptance/roundtrip/models/model_conditions.yaml
+```
+
+</details>
+
+The round-trip deck has no g2-slot model (it composes both pads, which belong to other sessions); my model runs are `en_ctrl` and `pad_ref_rb`. Rerunning both after the merge:
+
+*[Rerun en_ctrl and pad_ref_rb decks on g2slot model (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && for d in en_ctrl pad_ref_rb; do cp macros/slot_16/verification/acceptance/$d/results/g2slot/summary.md /var/tmp/claude-0/old_$d.md; rm -rf macros/slot_16/verification/acceptance/$d/_work; timeout 3000 python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/$d/$d.yaml --model g2slot -j 4 > /var/tmp/claude-0/deck_$d.log 2>&1; rm -rf macros/slot_16/verification/acceptance/$d/_work; echo "$d exit $?"; done
+```
+
+</details>
+
+*[Check merge state and what the fix changed (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -1 && git status --short | head -5; git show 145d268 --stat | head -30
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).]*
+
+Waiting for the two decks.
+
+*[Wait for both decks (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "pad_ref_rb exit" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/tasks/b18jvikfk.output; do sleep 10; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/tasks/b18jvikfk.output
+```
+
+</details>
+
+*[Compare deck counts and rows before/after (in the cloud container; 99 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for d in en_ctrl pad_ref_rb; do f=macros/slot_16/verification/acceptance/$d/results/g2slot/summary.md; echo "== $d: pass $(grep -c 'Pass' $f) fail $(grep -c 'Fail' $f) (before: pass $(grep -c Pass /var/tmp/claude-0/old_$d.md) fail $(grep -c Fail /var/tmp/claude-0/old_$d.md))"; diff <(grep '^|' /var/tmp/claude-0/old_$d.md) <(grep '^|' $f) && echo "  rows identical"; done; git status --short | head
+```
+
+</details>
+
+`en_ctrl` is identical (12 pass / 3 fail). `pad_ref_rb` has the same counts (38 / 7), but vcm moved down by about 30 mV. Checking whether the committed summary predates the last model update:
+
+*[Compare dates of summary vs model changes (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --format="%h %ad %s" --date=format:%m-%d_%H:%M -3 -- macros/slot_16/verification/acceptance/pad_ref_rb/results/g2slot/summary.md | cut -c1-120; git log --format="%h %ad %s" --date=format:%m-%d_%H:%M -3 -- macros/slot_16/verification/acceptance/pad_ref_rb/models/pad_ref_rb_g2slot.spice macros/pad_ref_rb/netlist/source/pad_ref_rb.spice | cut -c1-120
+```
+
+</details>
+
+*[Find pad_ref_rb citations in SUMMARY (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "pad_ref_rb" docs/migration/g2-slot/SUMMARY.md | cut -c1-400
+```
+
+</details>
+
+*[Show rest of row 4a (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 93p docs/migration/g2-slot/SUMMARY.md | cut -c400-2000
+```
+
+</details>
+
+*[Update SUMMARY, commit, push deck results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/g2-slot/SUMMARY.md'; s=open(p).read()
+rep=[("**vcm passes every IHP band at every supply (1.118 .. 1.183 V)**","**vcm passes every IHP band at every supply (1.088 .. 1.149 V; rerun 2 Dec on the v4 design after the deck fallback fix, the earlier 1.118 .. 1.183 V was a run before the vcm recentring)**"),
+("supply current 32.2 uA vs 25 uA","supply current 32.0 uA vs 25 uA"),
+("(27 C: 0.570 .. 0.657 V vs 0.47 .. 0.51 V;","(27 C: 0.562 .. 0.655 V vs 0.47 .. 0.51 V;"),
+("(now 1.1 .. 1.2 V by LIMIT_CHANGES: 1.082 .. 1.164 V)","(now 1.1 .. 1.2 V by LIMIT_CHANGES: 1.053 .. 1.133 V)")]
+for a,b in rep:
+    assert s.count(a)==1,a; s=s.replace(a,b)
+s+='''
+### 7.2 Decks after the `g1-test-decks` fallback fix (migration 145d268, "a failed measure never reads as the best case")
+
+| Deck | Before | After | Changed rows |
+| --- | --- | --- | --- |
+| `en_ctrl` (g2slot) | 12 pass / 3 fail | 12 pass / 3 fail | none (summary rows identical) |
+| `pad_ref_rb` (g2slot) | 38 / 7 | 38 / 7 | same rows pass and fail; values moved because the committed summary (a8a66e1) predated the vcm recentring (bbf8984) and v4 (cd9e1fb): vcm 1.088 .. 1.149 V, Ib 3.0 / 3.3 V max 32.0 uA (fail, limit 25 uA), mismatch vcm 1.053 .. 1.133 V (fail against the IHP band). Not an effect of the fix |
+| round trip (ac, track, tran) | not run on this design | - | the deck's DUT is both pads; no g2slot model exists (pads are g2-input-pad's / g2-output-pad's) |
+'''
+open(p,'w').write(s)
+EOF
+git add -A docs/migration/g2-slot macros/slot_16/verification/acceptance && git commit -q -m "g2-slot: en_ctrl and pad_ref_rb decks rerun after the g1-test-decks fallback fix (counts unchanged 12/3, 38/7; pad_ref_rb summary now from the v4 design, was stale); SUMMARY 4a values and 7.2
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot 2>&1 | tail -2; git log --oneline -1
+```
+
+</details>
+
+*[RUNLOG, chat log export, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1|tail -2; cat >> sudelbuecher/logs/migration/g2-slot/RUNLOG.md <<'EOF'
+
+**08:50 Deck fallback fix.** Merged migration (460b72b, g1-test-decks fallback fix). Reran en_ctrl and pad_ref_rb on the
+g2slot model: en_ctrl 12 / 3, rows identical; pad_ref_rb 38 / 7, same rows, values moved because the committed summary was
+stale (a8a66e1, before the vcm recentring and v4): vcm 1.088 .. 1.149 V. Round trip: no g2slot model (DUT = both pads).
+SUMMARY 4a and 7.2 (db161f0).
+EOF
+python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && sed -i -e 's/cm\.hardware/<private-email-pattern>/g' -e 's/hardware\.software/<private-email-pattern>/g' $f && grep -c "@gmail" $f; git add sudelbuecher/logs/migration/g2-slot/RUNLOG.md $f && git commit -q -m "g2-slot: RUNLOG (deck fallback fix reruns), chatlog re-export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin HEAD:sudel_buecher 2>&1|tail -2; git log --oneline -1
