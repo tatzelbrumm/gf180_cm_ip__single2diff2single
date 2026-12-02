@@ -237,6 +237,10 @@ power-up' below is not a guarantee for the layout.
 | **vdd_3v3 removed at 60 us while enabled, default mode (`v3_drop_def`)** | same | **the latches hold 'on'**: OA / bandgap / distribution / replica stay on, vdd_5v0 34.0 uA; vcm 1.104 V and vref 0.591 V stay driven onto the pads' vcm / vref nets (`rc` switch closed); pads off (en_3v3 = 0, iref 0) |
 | **same in mon mode (`v3_drop_mon`)** | same | as above, and **the bus switches stay closed: analog_bus0 / 1 driven at 1.103 V** (through the 50 kOhm resistors) while the slot is meant to be off |
 
+5.5 V typical (`results/ctrl_compare/lsv_5.5.txt`): modes identical to the `ls_up_fs` version within 2 mV, vdd_5v0 46.04 uA
+(1.46 .. 1.83 uA lower); power-up with vdd_3v3 off: all off, 0.01 uA; vdd_3v3 removed while enabled: held on, vdd_5v0
+36.25 uA, vcm 1.139 V / vref 0.614 V driven, in mon analog_bus0 / 1 at 1.139 V.
+
 Single cell (`scripts/g2slot/keeper_cost.py N`, 7 corner / temperature points x vdd_5v0 3.0 / 5.5 V):
 
 | keeper on the 'off' node | static I(vdd_5v0) per **on** bit | vdd_3v3 lost while on | power-up, vdd_3v3 off | file |
