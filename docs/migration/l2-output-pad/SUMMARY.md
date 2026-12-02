@@ -23,7 +23,7 @@ extracted and simulated at typical; I_Q equals the schematic's.**
 3. **Schematic:** `migration` as merged on 2026-12-02 (g2-output-pad f3cb84d / 2533d14): `en_delay` (XED), XTDI, switch
    gates SA / SABP on `en_hvd`, SB / SABN on `en_bd`. The level shifter is the glue `level_shift_5v` circuit re-laid in
    6 V devices with two glue `std_inv_2` on the pad's `VDD` (coordinator's conditions, 2026-12-01 22:35), netlist in
-   `BACKANNOTATION.md` item 1 (not yet in the source netlist).
+   `BACKANNOTATION.md` item 1 (taken into the source netlist by g2-output-pad).
 4. **LVS in two steps.** (a) Layout against a *structural reference* (`scripts/l2_output_pad/lvs_ref.py`: the placed
    cells' own reference netlists wired as placed, plus the pad's device netlist), Magic + netgen. (b) That reference
    against the design schematic plus the back-annotation, netgen (`scripts/l2_output_pad/lvs_equiv.py`; the
@@ -110,8 +110,7 @@ not used by the circuit). Supplies DVDD, DVSS, VDD, VSS: the pad's Metal3-5 band
    300 fF each, `results/pex_netcap.txt`); above the 1 MHz limit.
 3. Die coverage / fill (DCF.1a, PL.8, M1.4, M2.4) belongs to the chip-level fill.
 4. Phase margin not measured on the extracted netlist; corners not run on it (typical only, as the task asks).
-5. Source netlist still has `ls_ideal` and the 2 kOhm resistor bodies on `vdd` (BACKANNOTATION items 1, 2, for
-   g2-output-pad).
+5. ~~Source netlist still has `ls_ideal` and the 2 kOhm bodies on `vdd`~~: taken by g2-output-pad (on `migration`, 2026-12-02); `lvs_equiv.py` against `migration`'s source applies no overlay and matches uniquely (95 devices, 55 nets, no property errors).
 
 ## Rerun everything
 

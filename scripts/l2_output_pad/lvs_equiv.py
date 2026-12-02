@@ -80,6 +80,10 @@ def dummies():
 
 def schematic(dum):
     top = open(os.path.join(SRC, "gf180mcu_IOPadDiff2Single.spice")).read()
+    # back-annotation overlay (BACKANNOTATION items 1, 2): applied only where the source does not have them yet
+    n_overlay = top.count("XR0 pad core vdd ppolyf_u_1k_6p0") + len(re.findall(r"^XLS ", top, re.M))
+    print(f"back-annotation overlay: {n_overlay} substitution(s) applied to the source "
+          f"({'none: the source carries items 1 and 2 itself' if n_overlay == 0 else 'items 1 / 2 not yet in the source'})")
     top = top.replace("XR0 pad core vdd ppolyf_u_1k_6p0", "XR0 pad core vss ppolyf_u_1k_6p0")
     ls = ("XI1 VDD DVSS en_3v3 ls_inn std_inv_2\nXI2 VDD DVSS ls_inn ls_inp std_inv_2\n"
           "XM8 ls_net1 ls_inp DVSS DVSS nfet_06v0 W=8u L=0.7u nf=2\nXM1 ls_s1n ls_inn DVSS DVSS nfet_06v0 W=8u L=0.7u nf=2\n"
