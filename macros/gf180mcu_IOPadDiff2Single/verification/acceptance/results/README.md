@@ -24,6 +24,8 @@ netlist (en_delay, XTDI) and on the shared templates of g1-test-decks (iref sour
 through 1 kOhm, ngspice default abstol / gmin, drive_3v3 at vref = vicm = vterm = 1.65 V). Commands: `COMMAND.txt` in
 each folder; the whole set took 20 min on 4 cores (two parts at a time, -j 2 each).
 
+Rerun 2026-12-02 09:00 after merging migration at 460b72b (g1-test-decks: a failed measure never reads as the best case; tb_track, tb_ac, tb_tran, tb_enable): track_*, ac*, tran / thd and enable rerun (180 + 180 + 264 + 60 + 36 runs); combined 114 rows, 0 Fail, 0 Error, no row changed by more than 0.1 %, so no measure of these groups fails.
+
 Changes against the run before the merge (114 rows each, all Pass both times; 14 rows changed by more than 0.1 %):
 - drive_3v3 Vout_min 0.654 .. 0.783 V (was 0.014 .. 0.069 V at vref 1.12 V; limit 0.9 V): the deck now runs this group at
   1.65 V. At vd = -vdbig the input vinn sits near DVDD, and the low end is then set by the input pairs, not by the
