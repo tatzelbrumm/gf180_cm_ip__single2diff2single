@@ -111,6 +111,7 @@ are not wired yet.
 Stretto (task method 2): the primitives are placed with their own rings (no ring merged); the only sharing is the
 ground through the shield stacks. Not done: merging rings / dummies between neighbours; under the art it buys nothing
 the box needs (38 % is free), so it was left for after the supply and control wiring.
+| 16 | The LVS references are the design: `slot_16.cdl` and `s16_ctrl.cdl` (written by `slot16_top.py` / `s16_ctrl.py`) against migration's `macros/slot_16/netlist/source/slot_16.spice` with g2-slot's block netlists (`oa_core_pd`, `bg_core_pd`, `bias_dist_pd`, `pad_ref_rb`, `s16_ctrl`) and the glue cells' CDL, both flattened to devices with the same listed reductions (0 V joins as shorts, substrate join vss_3v3 = vss_5v0, dummies D = S, off devices G = B = one diffusion, series resistor segments, parallel fingers), netgen; plus the pins joined to one net: source's 0 V joins = the reference's `JOINED` table = the layout's merged pins | `lvs_equiv_all.sh` (`lvs_equiv_slot.py`) | `macros/slot_16/verification/lvs_equiv/RESULTS.txt`, `slot/report.txt`, `ctrl/report.txt`, `negative/` | PASS: slot and ctrl "EQUIV: MATCH" (netgen "Circuits match uniquely", 360 / 266 devices after reduction, joined pins SAME); five negative tests MISMATCH as they must (the old JOINED table; the earlier layout b6599cd with its reference; one XDO dropped; XPDV W 1 -> 2 um (property); one control device dropped). Evidence chain: layout = `slot_16.cdl` (row 15, KLayout LVS) and `slot_16.cdl` = g2-slot's netlist (this row). `s16_core` / `s16_bg` are cut differently from g2-slot's blocks (one OA / BG / replica split per the art box): their union is inside the slot case; the one reduction that is not a plain dummy is the drawn off device DOAP0 (BACKANNOTATION 1) [V] |
 
 ## 3. Layout facts
 
@@ -210,4 +211,5 @@ bash scripts/l2_slot/lvs.sh macros/s16_ctrl/layout/klayout/s16_ctrl.gds s16_ctrl
 # then slot16_top.py again (it places s16_ctrl and routes the slot-level nets), and for slot_16:
 bash scripts/l2_slot/lvs.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/netlist/source/slot_16.cdl macros/slot_16/verification/lvs_slot_16
 python3 scripts/l2_slot/lvs_compare.py macros/slot_16/verification/lvs_slot_16/slot_16.lvsdb
+bash scripts/l2_slot/lvs_equiv_all.sh                  # references = migration's netlists; 5 negative tests
 ```
