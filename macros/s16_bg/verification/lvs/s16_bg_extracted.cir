@@ -1,0 +1,48 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 02/12/2026 04:22
+
+.SUBCKT s16_bg bg5_b d0 d1 d2 ivcm vdd vpc_bg vpcl vpg_bg vss
+M$1 vss vss vss vss nfet_06v0 L=10U W=10U AS=4.8P AD=4.8P PS=21.92U PD=21.92U
+M$2 \$4 \$20 \$20 vss nfet_06v0 L=10U W=10U AS=4.8P AD=4.8P PS=21.92U PD=21.92U
+M$3 vpc_bg \$20 \$1 vss nfet_06v0 L=10U W=10U AS=3.9P AD=3.9P PS=16.56U
++ PD=16.56U
+R$7 vss vss vss 987.5 ppolyf_u_1k_6p0 L=7.9U W=8U
+R$27 vss ivcm vss 205400 ppolyf_u_1k_6p0 L=205.4U W=1U
+R$74 \$1 \$7 vss 23700 ppolyf_u_1k_6p0 L=23.7U W=1U
+R$86 vpg_bg vpc_bg vss 71100 ppolyf_u_1k_6p0 L=71.1U W=1U
+R$104 \$1 vss vss 229100 ppolyf_u_1k_6p0 L=229.1U W=1U
+R$110 vss \$4 vss 252800 ppolyf_u_1k_6p0 L=252.8U W=1U
+M$114 \$22 bg5_b \$19 vdd pfet_06v0 L=30U W=0.36U AS=0.1584P AD=0.1584P PS=1.6U
++ PD=1.6U
+M$115 \$22 bg5_b vdd vdd pfet_06v0 L=30U W=0.36U AS=0.1584P AD=0.1584P PS=1.6U
++ PD=1.6U
+M$116 \$19 \$20 vss vss nfet_06v0 L=1U W=10U AS=4.8P AD=4.8P PS=20.96U PD=20.96U
+M$117 \$19 bg5_b vss vss nfet_06v0 L=1U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U
+M$118 vpg_bg \$19 vss vss nfet_06v0 L=2U W=0.5U AS=0.24P AD=0.24P PS=1.96U
++ PD=1.96U
+Q$119 vss vss \$7 pnp_05p00x05p00 AE=200P PE=160U AB=41.9904P PB=25.92U
++ AC=41.9904P PC=25.92U NE=8
+Q$121 vss vss \$4 pnp_05p00x05p00 AE=25P PE=20U AB=41.9904P PB=25.92U
++ AC=41.9904P PC=25.92U NE=1
+M$128 vpg_bg vpc_bg \$18 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U
++ PD=19.4U
+M$130 ivcm vpc_bg \$17 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U
++ PD=19.4U
+M$132 \$20 vpc_bg \$16 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U
++ PD=19.4U
+M$134 d1 vpcl \$8 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$136 d2 vpcl \$10 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$138 d0 vpcl \$9 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
+M$140 vdd vdd vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
+M$141 \$10 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=6.24P AD=6.24P PS=26.08U
++ PD=26.08U
+M$143 \$9 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=6.24P AD=6.24P PS=26.08U
++ PD=26.08U
+M$145 \$18 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=6.24P AD=6.24P PS=26.08U
++ PD=26.08U
+M$147 \$16 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=6.24P AD=6.24P PS=26.08U
++ PD=26.08U
+M$149 \$17 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=6.24P AD=6.24P PS=26.08U
++ PD=26.08U
+M$151 \$8 vpg_bg vdd vdd pfet_06v0 L=4U W=24U AS=6.24P AD=6.24P PS=26.08U
++ PD=26.08U
+.ENDS s16_bg

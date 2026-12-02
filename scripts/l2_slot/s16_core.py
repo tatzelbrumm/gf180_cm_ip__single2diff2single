@@ -83,6 +83,7 @@ PORTS = {
     "oa5": (380, 454), "oa5_b": (380, 454), "bg5": (380, 454), "vdd": (420, 454),
 }
 GROUND = "vss"
+PORT_EDGE = "bottom"     # edge of the block where the ports end (Metal3 stubs): "bottom" or "top"
 SHIELD = ((0.0, 18.375), (18.975, BOX_H))      # Metal4 shield strips (y), gap 0.6 um at the centre line
 
 
@@ -156,7 +157,7 @@ def build(out_gds, report, first=()):
             bn = ins["nets"].get(pn, GROUND if pn in ("vss", "sub") else None)
             if bn is None:
                 raise SystemExit(f"{name}/{c}: pin {pn} has no block net")
-            nets.setdefault(bn, {}).setdefault(name if bn == GROUND else f"{name}.{pn}", []).append(
+            nets.setdefault(bn, {}).setdefault(name if (bn == GROUND and SHIELD) else f"{name}.{pn}", []).append(
                 (lay, poly.transformed(ins["trans"])))
 
     # ---- net ids -------------------------------------------------------------------------------------------------
@@ -207,32 +208,33 @@ def build(out_gds, report, first=()):
         return True
 
     # ---- ground: Via1 / Via2 / Via3 stacks from every vss ring (Metal1) to the shield -------------------------
-    for name, d in nets.get(GROUND, {}).items():
-        pts = []
-        for lay, poly in d:
-            if lay == (34, 0):
-                pts += [p for p in bar_points(poly) if True]
-        ok = [p for p in pts if stack_ok(p[0], p[1], nid[GROUND])
-              and any(a + 0.19 <= p[1] <= b - 0.19 for a, b in SHIELD)]
-        picked = []
-        # spread: walk the candidates along x, keep those at least 8 um from every kept one, at most 6
-        for x, y in sorted(ok):
-            if all((x - px) ** 2 + (y - py) ** 2 > 64.0 for px, py in picked):
-                picked.append((x, y))
-        if len(picked) > 6:
-            step = len(picked) / 6.0
-            picked = [picked[int(k * step)] for k in range(6)]
-        for x, y in picked:
-            if not stack_ok(x, y, nid[GROUND]):
-                continue
-            pad = db.Region(sq(x, y))
-            g.commit(1, nid[GROUND], pad)
-            g.commit(2, nid[GROUND], pad)
-            metal[1] += pad
-            metal[2] += pad
-            vias += [("V1", x, y), ("V2", x, y), ("V3", x, y)]
-        rep["vss_stacks"] += len(picked)
-        rep.setdefault("vss_per_inst", {})[name] = len(picked)
+    if SHIELD:    # with a shield, every ring gets its stacks to Metal4; without, vss is routed like any net
+        for name, d in nets.get(GROUND, {}).items():
+            pts = []
+            for lay, poly in d:
+                if lay == (34, 0):
+                    pts += [p for p in bar_points(poly) if True]
+            ok = [p for p in pts if stack_ok(p[0], p[1], nid[GROUND])
+                  and any(a + 0.19 <= p[1] <= b - 0.19 for a, b in SHIELD)]
+            picked = []
+            # spread: walk the candidates along x, keep those at least 8 um from every kept one, at most 6
+            for x, y in sorted(ok):
+                if all((x - px) ** 2 + (y - py) ** 2 > 64.0 for px, py in picked):
+                    picked.append((x, y))
+            if len(picked) > 6:
+                step = len(picked) / 6.0
+                picked = [picked[int(k * step)] for k in range(6)]
+            for x, y in picked:
+                if not stack_ok(x, y, nid[GROUND]):
+                    continue
+                pad = db.Region(sq(x, y))
+                g.commit(1, nid[GROUND], pad)
+                g.commit(2, nid[GROUND], pad)
+                metal[1] += pad
+                metal[2] += pad
+                vias += [("V1", x, y), ("V2", x, y), ("V3", x, y)]
+            rep["vss_stacks"] += len(picked)
+            rep.setdefault("vss_per_inst", {})[name] = len(picked)
 
     # ---- terminals: one access per (instance, net) -----------------------------------------------------------
     def centroid(net):
@@ -297,7 +299,7 @@ def build(out_gds, report, first=()):
 
     terms = {}     # net -> list of terminal nodes
     for net in names:
-        if net == GROUND:
+        if net == GROUND and SHIELD:
             continue
         k = nid[net]
         cx0, cy0 = centroid(net) if net in nets else (sum(PORTS[net]) / 2, 0)
@@ -362,7 +364,8 @@ def build(out_gds, report, first=()):
             path_all.append(p)
         if net in PORTS:
             xa, xb = PORTS[net]
-            tgt = {(2, i, 0) for i in range(nx) if xa <= g.x(i) <= xb and g.node[2, i, 0] in (0, k)}
+            jp = 0 if PORT_EDGE == "bottom" else ny - 1
+            tgt = {(2, i, jp) for i in range(nx) if xa <= g.x(i) <= xb and g.node[2, i, jp] in (0, k)}
             p = g.route(k, tree, tgt)
             if p is None:
                 rep["failed"].append(f"{net}: no path to its port window {PORTS[net]}")
@@ -376,7 +379,10 @@ def build(out_gds, report, first=()):
                 vias += pv
                 end = p[-1]
                 x = g.x(end[1])
-                stub = db.Region(db.Box(um(x - hp), 0, um(x + hp), um(g.y(0) + hp)))
+                if PORT_EDGE == "bottom":
+                    stub = db.Region(db.Box(um(x - hp), 0, um(x + hp), um(g.y(0) + hp)))
+                else:
+                    stub = db.Region(db.Box(um(x - hp), um(g.y(ny - 1) - hp), um(x + hp), um(BOX_H)))
                 g.commit(2, k, stub)
                 metal[2] += stub
                 port_at[net] = round(x, 3)
@@ -400,13 +406,13 @@ def build(out_gds, report, first=()):
         top.shapes(L[kind]).insert(sq(x, y, R.VIA / 2))
     # shield: Metal4 over the whole box, tied to vss by the Via3 of the ground stacks
     # two strips, each below the 30 um of MSLOT4.1 (maximum width without slotting), 0.6 um apart
-    for a, b in SHIELD:
+    for a, b in (SHIELD or ()):
         top.shapes(L["M4"]).insert(db.Box(0, um(a), um(BOX_W), um(b)))
         top.shapes(lab["M4"]).insert(db.Text("vss", db.Trans(um(BOX_W - 2.0), um((a + b) / 2))))
     rep["vss_per_strip"] = [sum(1 for k, x, y in set(vias) if k == "V3" and a + 0.19 <= y <= b - 0.19)
-                            for a, b in SHIELD]
+                            for a, b in (SHIELD or ())]
     for net, x in port_at.items():
-        top.shapes(lab["M3"]).insert(db.Text(net, db.Trans(um(x), um(0.2))))
+        top.shapes(lab["M3"]).insert(db.Text(net, db.Trans(um(x), um(0.2 if PORT_EDGE == "bottom" else BOX_H - 0.2))))
     top.shapes(ly.layer(0, 0)).insert(db.Box(0, 0, um(BOX_W), um(BOX_H)))
     os.makedirs(os.path.dirname(out_gds), exist_ok=True)
     ly.write(out_gds)

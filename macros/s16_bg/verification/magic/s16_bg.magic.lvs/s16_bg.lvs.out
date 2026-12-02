@@ -1,0 +1,96 @@
+
+Circuit 1 cell ppolyf_u_1k_6p0 and Circuit 2 cell ppolyf_u_1k_6p0 are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0 and nfet_06v0 are equivalent.
+
+Circuit 1 cell pnp_05p00x05p00 and Circuit 2 cell pnp_05p00x05p00 are black boxes.
+Warning: Equate pins:  cell pnp_05p00x05p00 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pnp_05p00x05p00 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pnp_05p00x05p00                 |Circuit 2: pnp_05p00x05p00                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pnp_05p00x05p00 and pnp_05p00x05p00 are equivalent.
+
+Class s16_bg (0):  Merged 44 parallel devices.
+Class s16_bg (0):  Merged 94 series devices.
+Class s16_bg (1):  Merged 14 parallel devices.
+Class s16_bg (1):  Merged 94 series devices.
+Subcircuit summary:
+Circuit 1: s16_bg                          |Circuit 2: s16_bg                          
+-------------------------------------------|-------------------------------------------
+pfet_06v0 (42->15)                         |pfet_06v0 (15)                             
+ppolyf_u_1k_6p0 (107->6)                   |ppolyf_u_1k_6p0 (107->6)                   
+nfet_06v0 (9->6)                           |nfet_06v0 (6)                              
+pnp_05p00x05p00 (9->2)                     |pnp_05p00x05p00 (9->2)                     
+Number of devices: 29                      |Number of devices: 29                      
+Number of nets: 22                         |Number of nets: 22                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: s16_bg                          |Circuit 2: s16_bg                          
+-------------------------------------------|-------------------------------------------
+d0                                         |d0                                         
+d1                                         |d1                                         
+d2                                         |d2                                         
+vpc_bg                                     |vpc_bg                                     
+bg5_b                                      |bg5_b                                      
+vpcl                                       |vpcl                                       
+ivcm                                       |ivcm                                       
+vpg_bg                                     |vpg_bg                                     
+vdd                                        |vdd                                        
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes s16_bg and s16_bg are equivalent.
+
+Final result: Circuits match uniquely.
+.

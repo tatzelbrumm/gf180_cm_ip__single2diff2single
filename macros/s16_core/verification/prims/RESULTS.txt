@@ -2,3 +2,4 @@ l2s_su_oa: KLayout DRC 0 ; KLayout LVS match (macros/s16_core/verification/prims
 l2s_su_bg: KLayout DRC 0 ; KLayout LVS match (macros/s16_core/verification/prims/lvs/l2s_su_bg/l2s_su_bg.lvs.log)
 l2s_tgp: KLayout DRC 0 ; KLayout LVS match (macros/s16_core/verification/prims/lvs/l2s_tgp/l2s_tgp.lvs.log)
 l2s_tsn: KLayout DRC 0 ; KLayout LVS match (macros/s16_core/verification/prims/lvs/l2s_tsn/l2s_tsn.lvs.log)
+l2s_rvcm: KLayout DRC 0 ; KLayout LVS match (macros/s16_core/verification/prims/lvs/l2s_rvcm/l2s_rvcm.lvs.log)
