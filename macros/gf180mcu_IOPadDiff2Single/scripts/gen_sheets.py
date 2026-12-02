@@ -19,7 +19,6 @@ CELLS = [  # file, subckt, {port: dir}
     ('bias_tree_pd.spice', 'bias_tree_pd', dict(vbp='out', vbn='out', vbpc='out', vbnc='out', vabp='out', vabn='out', vcn2='out')),
     ('d2s_mpdda_pd.spice', 'd2s_mpdda_pd', dict(a='out', b='out', dabp='inout', dabn='inout')),
     ('gf180mcu_IOPadDiff2Single.spice', 'd2s_sp2k', dict(core='out', pad='inout')),
-    ('gf180mcu_IOPadDiff2Single.spice', 'ls_ideal', dict(out='out')),
     ('gf180mcu_IOPadDiff2Single.spice', 'en_delay', dict(en_hvd='out', en_bd='out')),
     ('gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single', dict(pad='inout')),
 ]
@@ -244,8 +243,26 @@ def pad_symbol():
     return pos
 
 
+STDINV = os.path.join(MAC, '..', 'glue', 'std_inv_2', 'netlist', 'schematic', 'std_inv_2_magic.spice')
+
+
+def stdinv_symbol():
+    """Symbol of glue std_inv_2 (Avalon inverter, 3.3 V devices; the level shifter's input inverters, layout
+    back-annotation l2-output-pad item 1): its subckt comes from the glue cell's netlist."""
+    t = re.sub(r'\n\+', ' ', open(STDINV).read())
+    ports = re.search(r'^\.subckt std_inv_2 (.*)$', t, re.M).group(1).split()
+    pos = write_sym('std_inv_2', ports, {'A': 'in', 'Y': 'out'})
+    f = os.path.join(SCH, 'std_inv_2.sym')
+    s = open(f).read().replace('K {type=subcircuit\nformat="@name @pinlist @symname"\ntemplate="name=x1"\n}',
+        'K {type=subcircuit\nformat="@name @pinlist @symname"\ntemplate="name=XI1"\n'
+        'spice_sym_def="tcleval(.include [file normalize [file dirname [abs_sym_path std_inv_2.sym]]'
+        '/../../../glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice])"\n}')
+    open(f, 'w').write(s)
+    return pos
+
+
 def main():
-    subpins = {'gf180_cm_io__asig_out': pad_symbol()}
+    subpins = {'gf180_cm_io__asig_out': pad_symbol(), 'std_inv_2': stdinv_symbol()}
     for fn, sub, dirs in CELLS:
         ports, devs = parse(fn, sub)
         if sub != 'gf180mcu_IOPadDiff2Single' or True:

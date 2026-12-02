@@ -9,7 +9,7 @@
 | Output offset (systematic) | ngspice              | Vos_out              |           -5 mV |   0.018 mV |          any |   0.039 mV |         5 mV |   1.314 mV |   Pass ✅    |
 | Integral nonlinearity | ngspice              | INL                  |             any |   0.147 mV |          any |   0.370 mV |        10 mV |   2.556 mV |   Pass ✅    |
 | Ring current         | ngspice              | Iio                  |             any | 293.841 uA |          any | 300.767 uA |       400 uA | 311.037 uA |   Pass ✅    |
-| Pad 3.3 V supply current | ngspice              | Icore                |             any |   0.000 nA |          any |   0.000 nA |       100 nA |   0.000 nA |   Pass ✅    |
+| Pad 3.3 V supply current | ngspice              | Icore                |             any |   0.013 nA |          any |   0.015 nA |       100 nA |   3.996 nA |   Pass ✅    |
 | Quiescent current, PMOS output device | ngspice              | IqP                  |          150 uA | 197.588 uA |          any | 203.774 uA |       300 uA | 213.607 uA |   Pass ✅    |
 | Quiescent current, NMOS output device | ngspice              | IqN                  |          150 uA | 197.242 uA |          any | 203.686 uA |       300 uA | 213.566 uA |   Pass ✅    |
 | Class-AB floor       | ngspice              | Imin                 |           30 uA |  83.528 uA |          any |  90.069 uA |          any | 100.637 uA |   Pass ✅    |
@@ -17,15 +17,15 @@
 | Output offset (systematic) | ngspice              | Vos_out              |           -5 mV |   0.018 mV |          any |   0.039 mV |         5 mV |   1.272 mV |   Pass ✅    |
 | Integral nonlinearity (report at 3.0 V, as IHP) | ngspice              | INL                  |             any |   0.251 mV |          any |   0.843 mV |          any |   7.475 mV |   Pass ✅    |
 | Ring current (report at 3.0 V, as IHP) | ngspice              | Iio                  |             any | 285.118 uA |          any | 292.617 uA |       400 uA | 301.841 uA |   Pass ✅    |
-| Pad 3.3 V supply current | ngspice              | Icore                |             any |   0.000 nA |          any |   0.000 nA |       100 nA |   0.000 nA |   Pass ✅    |
+| Pad 3.3 V supply current | ngspice              | Icore                |             any |   0.013 nA |          any |   0.015 nA |       100 nA |   3.996 nA |   Pass ✅    |
 | Quiescent current, PMOS output device | ngspice              | IqP                  |          150 uA | 191.508 uA |          any | 197.397 uA |       300 uA | 205.699 uA |   Pass ✅    |
 | Quiescent current, NMOS output device | ngspice              | IqN                  |          150 uA | 191.487 uA |          any | 197.068 uA |       300 uA | 205.659 uA |   Pass ✅    |
 | Class-AB floor       | ngspice              | Imin                 |           30 uA |  75.376 uA |          any |  85.743 uA |          any |  95.269 uA |   Pass ✅    |
 | Gain                 | ngspice              | Gain                 |            0.49 |   0.495157 |          0.5 |   0.499956 |         0.51 |    0.49998 |   Pass ✅    |
 | Output offset (systematic) | ngspice              | Vos_out              |           -5 mV |   0.019 mV |          any |   0.044 mV |         5 mV |   1.776 mV |   Pass ✅    |
 | Integral nonlinearity (PROPOSED: 400 uA x 5.0/3.3; INL over the IHP +-1 V) | ngspice              | INL                  |             any |   0.109 mV |          any |   0.174 mV |        10 mV |   2.395 mV |   Pass ✅    |
-| Ring current (PROPOSED: 400 uA x 5.0/3.3; INL over the IHP +-1 V) | ngspice              | Iio                  |             any | 317.220 uA |          any | 334.193 uA |       606 uA | 353.234 uA |   Pass ✅    |
-| Pad 3.3 V supply current | ngspice              | Icore                |             any |   0.000 nA |          any |   0.000 nA |       100 nA |   0.000 nA |   Pass ✅    |
+| Ring current (PROPOSED: 400 uA x 5.0/3.3; INL over the IHP +-1 V) | ngspice              | Iio                  |             any | 317.221 uA |          any | 334.194 uA |       606 uA | 353.234 uA |   Pass ✅    |
+| Pad 3.3 V supply current | ngspice              | Icore                |             any |   0.013 nA |          any |   0.015 nA |       100 nA |   3.996 nA |   Pass ✅    |
 | Quiescent current, PMOS output device | ngspice              | IqP                  |          150 uA | 216.338 uA |          any | 232.614 uA |       300 uA | 250.272 uA |   Pass ✅    |
 | Quiescent current, NMOS output device | ngspice              | IqN                  |          150 uA | 215.936 uA |          any | 232.582 uA |       300 uA | 250.631 uA |   Pass ✅    |
 | Class-AB floor       | ngspice              | Imin                 |           30 uA |  97.287 uA |          any | 108.539 uA |          any | 121.403 uA |   Pass ✅    |
@@ -84,9 +84,9 @@
 | Max of pad - vref after enable | ngspice              | Glitch_max           |             any |          ​ |          any |          ​ |       400 mV |          ​ |   Skip 🟧    |
 | Min of pad - vref after enable | ngspice              | Glitch_min           |         -400 mV |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
 | Ring current at the end (PROPOSED max 400 uA x 5.0/3.3) | ngspice              | Iio_end              |          200 uA |          ​ |          any |          ​ |       606 uA |          ​ |   Skip 🟧    |
-| Output offset, mismatch | ngspice              | Vos_out              |          -20 mV |  -8.686 mV |          any |   0.924 mV |        20 mV |  13.223 mV |   Pass ✅    |
-| Gain, mismatch       | ngspice              | Gain                 |            0.49 |   0.499494 |          any | 0.49994099999999997 |         0.51 |   0.500283 |   Pass ✅    |
-| IqP, mismatch        | ngspice              | IqP                  |          100 uA | 184.368 uA |          any | 202.500 uA |       400 uA | 240.972 uA |   Pass ✅    |
+| Output offset, mismatch | ngspice              | Vos_out              |          -20 mV | -12.987 mV |          any |  -0.236 mV |        20 mV |  21.263 mV |   Fail ❌    |
+| Gain, mismatch       | ngspice              | Gain                 |            0.49 |   0.499591 |          any | 0.5000545000000001 |         0.51 |   0.500495 |   Pass ✅    |
+| IqP, mismatch        | ngspice              | IqP                  |          100 uA | 181.900 uA |          any | 204.076 uA |       400 uA | 229.217 uA |   Pass ✅    |
 | Pad current under fault (report: first criterion 3) | ngspice              | Ipad_f               |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
 | Ring current under fault | ngspice              | Iring_f              |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
 | DVDD under fault     | ngspice              | Vdvdd_f              |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |

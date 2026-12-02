@@ -33,6 +33,16 @@ in 6 V devices; the output stage is the pad's own output block with one replica 
 
 | instance | model | nets | W (um) | L (um) | nf | I 3.3 V (uA) | I 5.5 V (uA) | \|Vds\| 3.3 / 5.5 V | match |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
+| XI1 | std_inv_2 | VDD DVSS en_3v3 ls_inn |  |  | 1 |  |  |  |  |
+| XI2 | std_inv_2 | VDD DVSS ls_inn ls_inp |  |  | 1 |  |  |  |  |
+| XM8 | nfet_06v0 | ls_net1 ls_inp DVSS DVSS | 8 | 0.7 | 2 | 3.63e-06 | 6.06e-06 | 0.00 / 0.00 |  |
+| XM1 | nfet_06v0 | ls_s1n ls_inn DVSS DVSS | 8 | 0.7 | 2 | 1.37e-07 | 2.1e-07 | 3.30 / 5.50 |  |
+| XM10 | pfet_06v0 | ls_net1 ls_s1n DVDD DVDD | 2 | 0.55 | 2 | 4.19e-10 | 6.27e-10 | 3.30 / 5.50 |  |
+| XM9 | pfet_06v0 | ls_s1n ls_net1 DVDD DVDD | 2 | 0.55 | 2 | 3.45e-06 | 5.75e-06 | 0.00 / 0.00 |  |
+| XM4 | pfet_06v0 | ls_s2n ls_s1n DVDD DVDD | 4 | 0.55 | 2 | 6.28e-10 | 9.59e-10 | 3.30 / 5.50 |  |
+| XM3 | nfet_06v0 | ls_s2n ls_s1n DVSS DVSS | 2 | 0.7 | 2 | 3.79e-06 | 6.32e-06 | 0.00 / 0.00 |  |
+| XM2 | pfet_06v0 | en_hv ls_s2n DVDD DVDD | 8 | 0.55 | 4 | 3.4e-06 | 5.67e-06 | 0.00 / 0.00 |  |
+| XM5 | nfet_06v0 | en_hv ls_s2n DVSS DVSS | 4 | 0.7 | 4 | 9.23e-08 | 1.42e-07 | 3.30 / 5.50 |  |
 | XIEP | pfet_06v0 | en_b en_hv DVDD DVDD | 2 | 0.7 | 1 | 1.62e-10 | 1.91e-10 | 3.30 / 5.50 |  |
 | XIEN | nfet_06v0 | en_b en_hv DVSS DVSS | 1 | 0.7 | 1 | 3.52e-06 | 5.87e-06 | 0.00 / 0.00 |  |
 | XPDE1 | nfet_06v0 | en_3v3 en_3v3 pde DVSS | 0.5 | 50 | 1 | 1.26 | 1.26 | 2.67 / 2.67 |  |
@@ -121,10 +131,10 @@ in 6 V devices; the output stage is the pad's own output block with one replica 
 | XED.XD2N | nfet_06v0 | en_bd x dvss dvss | 1 | 0.7 | 1 | 3.44e-06 | 5.74e-06 | 0.00 / 0.00 |  |
 | XED.XD3P | pfet_06v0 | en_hvd en_bd dvdd dvdd | 2 | 0.7 | 1 | 3.33e-06 | 5.55e-06 | 0.00 / 0.00 |  |
 | XED.XD3N | nfet_06v0 | en_hvd en_bd dvss dvss | 1 | 0.7 | 1 | 2.31e-08 | 3.54e-08 | 3.30 / 5.50 |  |
-| XSPA.XR0 | ppolyf_u_1k_6p0 | pad core vdd | 2 | 4 | 1 |  |  |  |  |
+| XSPA.XR0 | ppolyf_u_1k_6p0 | pad core vss | 2 | 4 | 1 |  |  |  |  |
 | XSPA.D1 | diode_nd2ps_06v0 | vss core | area 2 um2 | pj 6 um | 1 |  |  |  |  |
 | XSPA.D0 | diode_pd2nw_06v0 | core vdd | area 2 um2 | pj 6 um | 1 |  |  |  |  |
-| XSPB.XR0 | ppolyf_u_1k_6p0 | pad core vdd | 2 | 4 | 1 |  |  |  |  |
+| XSPB.XR0 | ppolyf_u_1k_6p0 | pad core vss | 2 | 4 | 1 |  |  |  |  |
 | XSPB.D1 | diode_nd2ps_06v0 | vss core | area 2 um2 | pj 6 um | 1 |  |  |  |  |
 | XSPB.D0 | diode_pd2nw_06v0 | core vdd | area 2 um2 | pj 6 um | 1 |  |  |  |  |
 | Xpad | gf180_cm_io__asig_out | pad ana b b dabn b b b b a a a dabp a a a a DVDD DVSS VDD VSS | 37 / 60 | 0.8 / 0.7 | 8 + 12 fingers | ON 205, RN1 10.2 | ON 236, RN1 10.7 | | G11 / G12 |

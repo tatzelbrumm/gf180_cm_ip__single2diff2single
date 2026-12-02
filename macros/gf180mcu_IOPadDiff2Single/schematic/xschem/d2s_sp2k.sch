@@ -13,8 +13,8 @@ N 300 -210 340 -210 {lab=pad}
 C {devices/lab_pin.sym} 340 -210 0 1 {name=l12 sig_type=std_logic lab=pad}
 N 300 -270 340 -270 {lab=core}
 C {devices/lab_pin.sym} 340 -270 0 1 {name=l14 sig_type=std_logic lab=core}
-N 280 -240 240 -240 {lab=vdd}
-C {devices/lab_pin.sym} 240 -240 0 0 {name=l16 sig_type=std_logic lab=vdd}
+N 280 -240 240 -240 {lab=vss}
+C {devices/lab_pin.sym} 240 -240 0 0 {name=l16 sig_type=std_logic lab=vss}
 C {symbols/diode_nd2ps_06v0.sym} 600 -240 0 0 {name=D1 model=diode_nd2ps_06v0 r_w=1u r_l=2u m=1}
 N 600 -270 640 -270 {lab=vss}
 C {devices/lab_pin.sym} 640 -270 0 1 {name=l19 sig_type=std_logic lab=vss}

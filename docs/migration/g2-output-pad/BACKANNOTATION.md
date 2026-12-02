@@ -4,6 +4,20 @@ Source of truth: `macros/gf180mcu_IOPadDiff2Single/netlist/source/` and the xsch
 (`schematic/xschem/`, checked device by device with `scripts/check_sheets.py`, MISMATCHES 0). Sizes and operating
 points of every device: `DEVICES.md`. Changes listed newest first.
 
+## 2026-12-02: taken from the layout (l2-output-pad BACKANNOTATION.md, items 1 .. 3)
+
+Source: `docs/migration/l2-output-pad/BACKANNOTATION.md` on `claude/l2-output-pad`. The remaining items there (4 .. 13)
+ask for no schematic change.
+
+| item | change in `netlist/source/` and the sheets | check |
+|---|---|---|
+| 1 + 3 | `XLS ... ls_ideal` removed (subcircuit and `ls_ideal.sch / .sym` deleted). In the top cell: `XI1`, `XI2` = glue `std_inv_2` on VDD, ground DVSS (`ls_inn = not en_3v3`, `ls_inp = not ls_inn`); `XM8 XM1 XM10 XM9 XM4 XM3 XM2 XM5` = glue `level_shift_5v` in 6 V devices (NMOS L 0.7 um, PMOS L 0.55 um), sizes and fingers as the layout's netlist; output `en_hv`. Symbol `std_inv_2.sym` includes the glue netlist `macros/glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice` | op, tt 27 C: enabled en_hv = DVDD (3.0 / 5.5 V), disabled 0 V; VDD current 15 pA; ring off 0.14 / 0.28 nA |
+| 2 | `d2s_sp2k`: `XR0 pad core vss ...` (body on vss = DVSS, was vdd = DVDD) | `d2s_sp2k.sch` |
+
+`scripts/m1.py` (3.0 / 3.3 / 5.0 / 5.5 V, tt 27 C) prints the same numbers before and after (gain 0.5000, I_Q 198 /
+205 / 231 / 236 uA, PM 76.2 .. 77.1 deg). `scripts/check_sheets.py`: MISMATCHES 0 (the top sheet 22 devices). Deck rerun
+of the affected groups: `verification/acceptance/results/README.md`.
+
 ## 2026-12-02: enable sequencing (coordinator decision, option (a)) — commit after f3cb84d
 
 Why: on enable, the bias tree settles about 0.3 us after the class-AB control's PMOS side. The output gates released

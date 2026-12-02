@@ -21,7 +21,9 @@ set ng_nomodcheck
 option noinit
 set num_threads=1
 """
-DUT_FILES = ['units.spice', 'bias_tree_pd.spice', 'd2s_mpdda_pd.spice',
+# glue std_inv_2 (the level shifter's input inverters, Avalon standard cell, 3.3 V devices)
+STDINV = os.path.join(MAC, '..', 'glue', 'std_inv_2', 'netlist', 'schematic', 'std_inv_2_magic.spice')
+DUT_FILES = ['units.spice', 'bias_tree_pd.spice', 'd2s_mpdda_pd.spice', STDINV,
              os.path.join(MAC, '..', 'gf180_cm_io', 'netlist', 'schematic', 'gf180_cm_io__asig_out.spice'),
              'gf180mcu_IOPadDiff2Single.spice']
 PFING = ['xmp0', 'xmp1', 'xmp2', 'xmp3', 'xmp6', 'xmp7', 'xmp8', 'xmp9', 'xmp10', 'xmp11']
