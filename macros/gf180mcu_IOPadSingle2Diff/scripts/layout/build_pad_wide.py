@@ -41,6 +41,7 @@ OWN = os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims"
 # 75 um part keeps the coordinates of g1-pad-devices' gf180_cm_io__asig_in_w4_4
 PAD = os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180_cm_io__asig_in_wr4_4.gds.gz")
 PAD_CELL = "gf180_cm_io__asig_in_wr4_4"
+ABUT = (-40.0, 0.0, 115.0, 350.0)      # abutment box of the wide pad (4 + 4 fill10 stripes)
 SINK_DEFAULT = os.path.join(N, "nsink_s2d_el.gds")      # l1-nmos-arrays' narrow form for strip EL (migration fdb93f9)
 
 # Metal3 gap wires (centre y) between the rail bands, free over the whole 155 um (FLOORPLAN.md 0.1)
@@ -200,6 +201,11 @@ class Wide:
         for c in list(ly.top_cells()):
             if c.cell_index() != self.b.cell.cell_index():
                 ly.prune_cell(c.cell_index(), -1)
+        # the primitives' PR boundaries (0/0) came along with the flattening: keep exactly one 0/0 shape in the top
+        # cell, the abutment box of the wide pad (h-harness, 2026-12-02)
+        lb = ly.layer(0, 0)
+        self.b.cell.shapes(lb).clear()
+        self.b.cell.shapes(lb).insert(kdb.DBox(*ABUT))
 
     # ---------------------------------------------------------------- unit arrays: source jogs to the resistor
     def jogs(self, arr, a_json, res, rj, units):
