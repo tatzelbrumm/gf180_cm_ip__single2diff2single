@@ -169,3 +169,21 @@ Standing by.
 g2slot model: en_ctrl 12 / 3, rows identical; pad_ref_rb 38 / 7, same rows, values moved because the committed summary was
 stale (a8a66e1, before the vcm recentring and v4): vcm 1.088 .. 1.149 V. Round trip: no g2slot model (DUT = both pads).
 SUMMARY 4a and 7.2 (db161f0).
+
+**12:54 Owner decision: no ls_up_fs; infrastructure shifters only.** s16_ls5 = std_inv_2 + level_shift_5v wired inverted
+(power-up high = off) + hv_inv_1 on vdd_5v0 (038cc26a; sheets 48 / 0). Slot decks now ~9 min each (Newton chatter on the
+latch node inside the slot; the cell alone converges), so slot_modes / ramp_glitch got G2_JOBS / G2_TIMEOUT.
+Results (SUMMARY section 8): modes unchanged at all four supplies; 3.3 V loss while enabled holds ON (34..36 uA, vcm /
+vref driven, buses driven in mon); ramp_glitch 18/20 off, but typical 3.3 V 1 us ends with all latches mid-supply
+(1.08 mA, probe deck) and ff 5.5 V 1 us comes up on; en_ctrl 13 / 2 with a new 4.12 mA fail (vdd_3v3 off, -40 C: the
+floating latch node sits at the leakage balance). Keeper study (keeper_cost.py): 4 x 0.5/50 um fixes it at 50..578 nA
+per on-bit. Reported to the coordinator: options A (keeper) / B (ls_up_fs) / C (rule only). Waiting for the decision.
+
+**18:45 Drawn xschem sheets (owner's request via the coordinator).** Skill xschem-analog-schematic: netlist first, IHP sheets
+(sg13cmos5l_cm_ip__single2diff2single, claude/c4-replica-bias, read-only clone) as templates. port_sheets.py swaps IHP devices
+for gf180 ones at the same positions (same MOS pin geometry), trims what deleted devices leave, edits per block (sheet_specs.py);
+draw_logic.py for the logic and top sheets (columns, neighbour nets wired, long nets labelled, xschem round trip until clean).
+Pitfalls found: trimming every dangling wire cuts rails (now only from deleted pins); xschemrc lacked xschem's devices library
+(labels silently missing); another macro's std_inv_2.sym shadowed the glue one in my lookup (now in rc order); leftover IHP wires
+under new devices (vcm_rb chain shorted to vss) - all caught by the compare. Result: 12 sheets, 0 mismatches (check_sheets.py),
+renders in render/; symbols in IHP style (outline, no filled box, owner's remark). Owner: "reasonable starting point".

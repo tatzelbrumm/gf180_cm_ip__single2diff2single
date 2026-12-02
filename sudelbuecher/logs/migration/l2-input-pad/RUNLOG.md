@@ -150,3 +150,10 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   resistor dummy stripes, series segments, parallel fingers; each listed), source's Rsub DVSS-VSS dropped; netgen
   on the reduced flat netlists. Against migration's netlist/source (v5): 68 = 68 devices, Circuits match uniquely.
   Negative tests (unit x/y swap; nsw en_3v3_b on en_3v3): MISMATCH. Pushed 6d80219 (one push retry after a proxy 503).
+
+## 2026-12-02 14:32-14:35 UTC: 75 um pad proposal (owner's change of course)
+
+- No wide pads; standard 75 um gutted pad. Proposal only: docs/migration/l2-input-pad/PAD75_PROPOSAL.md (pushed
+  20bc0f3). Block outlines 15692 um2 in all. Recommended: rtie_pair + 4-unit array (A1 A2 F1 F2) in the pad, which
+  fits only the cdm_right variant (D0' 37.25 x 137); 7 core-side pins (x, y, vref, vcm, outp, outn, vbp). Fallback:
+  only rtie_pair in the pad, ana leaves the pad (ESD review needed).

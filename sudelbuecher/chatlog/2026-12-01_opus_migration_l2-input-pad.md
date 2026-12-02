@@ -8,7 +8,7 @@ Session `session_01XU3KH9Y3CqVN3kg7ddedhE`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 10:11; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 15:35; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -8050,7 +8050,7 @@ for i in 1 2 3 4; do if git push -q origin claude/l2-input-pad 2>&1 | tail -1; t
 
 </details>
 
-*[RUNLOG, chat log export, push notes (in the cloud container).]*
+*[RUNLOG, chat log export, push notes (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -8069,6 +8069,151 @@ J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE"; for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher 2>/dev/null && break; sleep $((i*4)); done; git fetch -q origin sudel_buecher; echo "remote $(git rev-parse --short origin/sudel_buecher) local $(git rev-parse --short HEAD)"; date -u +%H:%M
+```
+
+</details>
+
+*[Correct RUNLOG time and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && sed -i 's/^## 2026-12-02 09:08-09:35 UTC: LVS reference/## 2026-12-02 09:08-09:12 UTC: LVS reference/' sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md && git add sudelbuecher && git commit -q -m "l2-input-pad RUNLOG: time corrected
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE"; for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher 2>/dev/null && break; sleep $((i*4)); done; git fetch -q origin sudel_buecher; echo "remote $(git rev-parse --short origin/sudel_buecher) local $(git rev-parse --short HEAD)"
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+No, my LVS reference wasn't derived mechanically from the design netlist: `write_lvs_netlist.py` wired the primitives' own netlists with connectivity I had transcribed by hand, and nothing compared it with the source. I've now added that check, and it matches.
+
+**How it compares:** the new script flattens the LVS reference and `migration`'s back-annotated source netlist (v5, plus the pad netlist).
+- It applies the same reductions to both sides and lists every device it removes:
+  - non-conducting dummies (drain tied to source, or both resistor ends on one net): 26 in my reference, 2 in the source;
+  - resistor segments in series, merged;
+  - parallel fingers, merged.
+- It drops one known difference: the source's 1 Ω `Rsub` between DVSS and VSS, a simulation element. In the layout those two nets stay separate.
+- netgen then compares the two reduced netlists.
+
+**Result:** 68 devices on each side (37 PMOS, 20 NMOS, 8 resistors, 2 MOS capacitors, the pad). netgen reports "Circuits match uniquely" with no property errors.
+
+**Negative tests:** I fed it two references with deliberate wiring errors: one input unit's x/y swapped, and the switch cell's `en_3v3_b` tied to `en_3v3`. Both come back as a mismatch, so the check does catch wiring errors of the kind found in l2-slot.
+
+To rerun: `python3 macros/gf180mcu_IOPadSingle2Diff/scripts/layout/lvs_equiv.py --rev origin/migration`. The report is `lvs_equiv/report.txt` under `verification/gf180mcu_IOPadSingle2Diff/`, with the negative tests in `lvs_equiv/negative/`.
+
+It's pushed on `claude/l2-input-pad` at `6d80219`; the push went through on the third try after two proxy 503 errors. The SUMMARY acceptance table has a new row for this check. The notes and chat log are on `sudel_buecher` at `02bb40c`. The coordinator has the result, and I'm standing by.
+
+## Turn 16 — 2026-12-02 15:32
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Read COMMON_RULES section 2 on migration (in the cloud container; 83 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for i in 1 2 3; do git fetch -q origin migration 2>/dev/null && break; sleep 4; done; git log --oneline -3 origin/migration | cat; git show origin/migration:docs/launch/COMMON_RULES.md | awk '/^## 2/,/^## 3/' | head -80
+```
+
+</details>
+
+*[Find the change-of-course rule text (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show 03c82de --stat | cat; git show origin/migration:docs/launch/COMMON_RULES.md | grep -n -i -B2 -A14 "change of course\|15:30\|no wide pads" | head -60
+```
+
+</details>
+
+The rule is now in COMMON_RULES: standard 75 × 350 µm pads, put into the pad what fits, move the rest into the slot. Writing the proposal from my layout's measured outlines and the pad's room map.
+
+*[List the 4-unit array's pins per edge (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 - <<'EOF'
+import sys; sys.path.insert(0,"macros/gf180mcu_IOPadSingle2Diff/scripts/layout")
+import build_pad_wide as W
+w=W.Wide(W.SINK_DEFAULT); w.build(place_only=True)
+a4=w.i["arr4"]
+for e in ("N","S"):
+    s=sorted({n for n,v in a4.pins.items() for ly,px,py in v if ly==36 and a4.edge_of(px,py)==e})
+    print("arr4",e,s)
+EOF
+grep -n "u0_\|u1_\|u2_\|u3_" macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/pmos_unit_array4_g53.json | head -0; python3 -c "
+import json; a=json.load(open('macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/pmos_unit_array4_g53.json'))
+print(sorted((p['name'], round(p['y'],1)) for p in a['pins'] if p['y']<5 or p['y']>118))"
+```
+
+</details>
+
+The 4-unit array has signal pins on both edges: x, y and vref on both, ana on both, outn/outp on the north and vcm on the south. That matters for routing it inside a 75 µm pad. Writing the proposal.
+
+*[Wrote PAD75_PROPOSAL.md (in the cloud container; 1 lines of output).]*
+
+*[Fix numbers, commit and push the proposal (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="docs/migration/l2-input-pad/PAD75_PROPOSAL.md"; s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s, a[:60]; s=s.replace(a,b)
+rep("""The 155 um layout needed about 2.2 times this for routing and margins (the outlines take 15692 um2 of about 34000 um2
+of device room).""","""The 155 um layout used about 1.8 times this as device room for the primitives, routing and margins: 15692 um2 of
+outlines in 28124 um2 of room (strips 2 x 10082 um2, pad part 7960 um2).""")
+rep("""  bias tails, nsw, nen with IP, pd switches: 11184 um2 of outlines, about 25000 um2 with routing at the 155 um
+  layout's density [I].""","""  bias tails, nsw, nen with IP, pd switches: 11082 um2 of outlines, about 20000 um2 with routing at the 155 um
+  layout's density [I].""")
+rep("""- **A:** everything except `rtie_pair`: 15590 um2 of outlines, about 34000 um2 with routing [I].""","""- **A:** everything except `rtie_pair`: 15590 um2 of outlines, about 28000 um2 with routing [I].""")
+rep("""| current | none above about 50 uA (the tails, 4 x about 12 uA, flow through `x` / `y`) | none |""","""| current | only the unit tails' currents through `x` / `y` (some 10 uA each [I]); no supply current through a signal pin | none |""")
+open(p,"w").write(s)
+EOF
+git add docs/migration/l2-input-pad/PAD75_PROPOSAL.md && git commit -q -m "l2-input-pad: proposal for the 75 um pad (owner's change of course): block areas, what fits (rtie_pair + 4-unit array in the cdm_right pad), what moves to the slot, pad-slot signals, risks
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE"; for i in 1 2 3 4; do git push -q origin claude/l2-input-pad 2>/dev/null && break; sleep $((i*4)); done; git fetch -q origin claude/l2-input-pad; echo "remote $(git rev-parse --short origin/claude/l2-input-pad) local $(git rev-parse --short HEAD)"
+```
+
+</details>
+
+*[RUNLOG entry, chat log export, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && for i in 1 2 3; do git fetch -q origin sudel_buecher 2>/dev/null && break; sleep 4; done; git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<EOF
+
+## 2026-12-02 14:32-$(date -u +%H:%M) UTC: 75 um pad proposal (owner's change of course)
+
+- No wide pads; standard 75 um gutted pad. Proposal only: docs/migration/l2-input-pad/PAD75_PROPOSAL.md (pushed
+  20bc0f3). Block outlines 15692 um2 in all. Recommended: rtie_pair + 4-unit array (A1 A2 F1 F2) in the pad, which
+  fits only the cdm_right variant (D0' 37.25 x 137); 7 core-side pins (x, y, vref, vcm, outp, outn, vbp). Fallback:
+  only rtie_pair in the pad, ana leaves the pad (ESD review needed).
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher && git commit -q -m "l2-input-pad: RUNLOG 75 um pad proposal, chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE"; for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher 2>/dev/null && break; sleep $((i*4)); done; git fetch -q origin sudel_buecher; echo "remote $(git rev-parse --short origin/sudel_buecher) local $(git rev-parse --short HEAD)"
 ```
 
 </details>

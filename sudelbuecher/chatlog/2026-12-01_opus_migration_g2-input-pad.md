@@ -8,7 +8,7 @@ Session `session_01XU3KH9tDeSTYVyEJmYgyyg`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 10:33; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 20:09; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -6645,7 +6645,7 @@ E
 
 Worst INL inside the slot's bands is 0.87 mV, against the 2 mV limit. Recording this in SUMMARY.md and the notes, then reporting.
 
-*[Update SUMMARY, notes, chat log; push both (in the cloud container).]*
+*[Update SUMMARY, notes, chat log; push both (in the cloud container; 8 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -6684,6 +6684,1232 @@ cd /home/user/sudel; echo "- Coordinator: vref range for INL <= 2 mV over +-0.35
   (bbcf390), 669 s, vref_inl/. Ranges: lower edge < 0.10 V at -40 C, 0.12 .. 0.13 V at 27 C, 0.35 .. 0.37 V at 125 C;
   upper 1.15 / 1.20 / 1.28 V at 3.0 V, 1.43 .. 1.58 V at 3.3 V, > 1.60 V at 5 V. Slot bands: worst INL 0.87 mV." >> sudelbuecher/logs/migration/g2-input-pad/RUNLOG.md
 T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg claude-opus-5-5 | tail -1; sed -i 's/cm\.hardware/<email-local-part>/g' $T; grep -c "cm\.hardware\|@gmail\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: vref range for INL <= 2 mV (vref_inl/); chatlog export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The coordinator asked for the vref range where the input pad stays within INL ≤ 2 mV over ±0.35 V, at vcm 1.12 V. That range is wide at every supply and temperature, and the vref the slot actually delivers sits well inside it.
+
+The run swept vref from 0.10 to 1.60 V in 10 mV steps over the ss/tt/ff corners, with typical resistors and an ideal 5 µA iref. It took 669 s. INL is computed exactly as the deck's DC test does.
+
+| Supply | −40 °C | 27 °C | 125 °C | Worst INL in the slot's own vref band (−40 / 27 / 125 °C) |
+| --- | --- | --- | --- | --- |
+| 3.0 V | below 0.10 – 1.15 V | 0.12 – 1.20 V | 0.35 – 1.28 V | 0.87 / 0.55 / 0.73 mV |
+| 3.3 V | below 0.10 – 1.43 V | 0.12 – 1.49 V | 0.36 – 1.58 V | 0.27 / 0.26 / 0.63 mV |
+| 5.0 V | below 0.10 – above 1.60 V | 0.13 – above 1.60 V | 0.37 – above 1.60 V | 0.20 / 0.24 / 0.73 mV |
+| 5.5 V | below 0.10 – above 1.60 V | 0.13 – above 1.60 V | 0.37 – above 1.60 V | 0.13 / 0.19 / 0.76 mV |
+
+"Below 0.10" and "above 1.60" mean the range still held at the end of the sweep.
+
+The two edges closest to what the slot delivers:
+- **Lower end at 125 °C:** 0.35–0.37 V, against the slot's lowest vref of 0.688 V at that temperature.
+- **Upper end at 3.0 V, −40 °C:** 1.15 V, against the slot's highest vref of 0.548 V there.
+
+I proposed one vref limit per temperature that holds at every supply, for the replica-bias deck to replace IHP's bands: −40 °C 0.10–1.15 V, 27 °C 0.13–1.20 V, 125 °C 0.37–1.28 V.
+
+The new scan script is `scripts/sim/vrefscan_inl.py`; the table is in section 4 of `docs/migration/g2-input-pad/SUMMARY.md`. Both are pushed to `claude/g2-input-pad` (`44df1fe`). The raw results, RUNLOG entry and re-exported chat log are on `sudel_buecher`. I'm standing by for the coordinator.
+
+## Turn 34 — 2026-12-02 19:50
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+The coordinator relays the owner's request: hand-drawn, readable xschem sheets for the input pad and every block it uses, replacing my label-only drafts. Loading the schematic skill first, as asked:
+
+*[Loaded skill "anthropic-skills:xschem-analog-schematic".]*
+
+I'll follow the skill's method. First I'm attaching the IHP template repository read-only, so the gf180 sheets can follow its block structure, placement and signal flow:
+
+*[Called mcp__claude-code-remote__add_repo (1 lines of output).]*
+
+*[Clone IHP template repository read-only (in the cloud container; 86 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /home/user/tatzelbrumm && cd /home/user/tatzelbrumm && find . -maxdepth 1 -name '*:*'; ls /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single 2>/dev/null | head -2; GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single 2>&1 | tail -2
+```
+
+</details>
+
+*[List template sheets and branches (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single; git log --oneline -1 | cat; ls macros/; find . -path "*schematic/xschem*" -name "*.sch" | head -40; git ls-remote --heads origin | awk '{print $2}' | head -30
+```
+
+</details>
+
+The template's `main` has no input pad sheets. Looking on the `claude/*` branches:
+
+*[Find input pad sheets on branches (in the cloud container; 83 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single; git ls-remote --heads origin | awk '{print $2}' | sed -n 30,80p | tr '\n' ' '; echo; for b in claude/c5-slot7-schematics claude/c3-s2d-pad-layout claude/slot7-stage-a; do GIT_LFS_SKIP_SMUDGE=1 git fetch -q --depth 1 origin $b:refs/remotes/origin/$b 2>&1 | tail -1; echo "== $b"; git ls-tree -r --name-only origin/$b | grep -iE "single2diff|s2d|IOPadSingle" | grep -E "\.sch$|\.sym$" | head -30; done
+```
+
+</details>
+
+*[Compare template versions across branches (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single; for b in claude/c5-slot7-schematics claude/c3-s2d-pad-layout claude/slot7-stage-a; do echo "$b $(git log -1 --format='%ci %h %s' origin/$b | cut -c1-100)"; done; P=macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem; for f in s2d_mpdda s2d_mpdda_pd s2d_mpdda_pd_sel s2d_pad_esd sg13cmos5l_IOPadSingle2Diff; do for b in claude/c5-slot7-schematics claude/c3-s2d-pad-layout claude/slot7-stage-a; do echo "$f $b $(git show origin/$b:$P/$f.sch | git hash-object --stdin | cut -c1-8) N=$(git show origin/$b:$P/$f.sch | grep -c '^N ') lab=$(git show origin/$b:$P/$f.sch | grep -c 'lab_pin.sym') C=$(git show origin/$b:$P/$f.sch | grep -c '^C ')"; done; done
+```
+
+</details>
+
+The input pad sheets are identical on all three branches. Extracting them to a reference folder and checking whether the IHP symbols are available for rendering:
+
+*[Extract IHP reference sheets; check tools (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single; REF=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/ihp_ref; mkdir -p $REF; git archive origin/claude/c5-slot7-schematics macros/sg13cmos5l_IOPadSingle2Diff macros/vref_s2d_rb | tar -x -C $REF; ls $REF/macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem/ $REF/macros/sg13cmos5l_IOPadSingle2Diff/netlist/* 2>/dev/null | head -30; ls /foss/pdks; which xschem xvfb-run; xschem --version 2>&1 | head -1
+```
+
+</details>
+
+The IHP PDK isn't installed, so I'll read the template sheets' placement tables directly:
+
+*[Read IHP s2d_mpdda placement and netlist (in the cloud container; 97 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+REF=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff; cd $REF/schematic/xschem; grep "^C " s2d_mpdda.sch | grep -v lab_pin | sed -E 's/\{name=([^ ]+)[^}]*/{\1/' | awk '{print $2,$3,$4,$5,$6,$7}' | sort -k3n -k2n | head -60; cat $REF/netlist/source/s2d_mpdda.spice | head -60
+```
+
+</details>
+
+*[Read gen_xschem.py head (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; sed -n 1,80p scripts/gen_xschem.py
+```
+
+</details>
+
+*[Read rest of gen_xschem.py (in the cloud container; 221 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; sed -n 80,300p scripts/gen_xschem.py
+```
+
+</details>
+
+*[Compare my mpdda netlist with IHP's; find unit_r2 template (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; grep -vE "^\*|^$" netlist/source/s2d_mpdda.spice; echo ======; REF=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff; sed -n 60,80p $REF/netlist/source/s2d_mpdda.spice | grep -v "^\*"; ls /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/ihp_ref/macros/; cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single; git ls-tree -r --name-only origin/claude/c5-slot7-schematics | grep -E "unit_r2|s2d_bias|bias_tree|s2d_en|pad_in" | head
+```
+
+</details>
+
+*[Locate unit_r2 and other template sheets (in the cloud container; 145 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single; git ls-tree -r --name-only origin/claude/c5-slot7-schematics | grep -E "unit_r2|\.sch$" | grep -vE "cace/templates|testbench" ; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem/xschemrc 2>/dev/null; git show origin/claude/c5-slot7-schematics:macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem/xschemrc 2>/dev/null | tail -5
+```
+
+</details>
+
+*[Extract more templates; list symbols used (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; REF=$S/ihp_ref; git archive origin/claude/c5-slot7-schematics macros/sg13cmos5l_IOPadDiff2Single macros/bias_tree_pd macros/bias_in_pd macros/bias_sel_pd macros/hv_logic macros/en_ctrl_3v3 | tar -x -C $REF; grep -ho "{sg13cmos5l_pr/[a-z0-9_]*.sym}\|{sg13g2_pr/[a-z0-9_]*.sym}" $REF/macros/*/schematic/xschem/*.sch | sort | uniq -c; ls /foss/pdks/gf180mcuD/libs.tech/xschem/symbols/ | head -50
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).  
+Created task "Drawn xschem sheets for input pad".]*
+
+*[Set up stand-in IHP symbol library; read gf180 pins (in the cloud container; 79 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; L=$S/ihplib/sg13cmos5l_pr; mkdir -p $L; G=/foss/pdks/gf180mcuD/libs.tech/xschem/symbols; ln -sf $G/nfet_06v0.sym $L/sg13_hv_nmos.sym; ln -sf $G/pfet_06v0.sym $L/sg13_hv_pmos.sym; ln -sf $G/ppolyf_u_1k_6p0.sym $L/rhigh.sym; ln -sf $G/ppolyf_u_1k_6p0.sym $L/rppd.sym; ln -sf $G/diode_nd2ps_06v0.sym $L/dantenna.sym; ln -sf $G/diode_pd2nw_06v0.sym $L/dpantenna.sym; for f in ppolyf_u_1k_6p0 nfet_06v0 pfet_06v0 cap_nmos_06v0 diode_nd2ps_06v0; do grep -E "^B 5" $G/$f.sym | sed "s/^/$f: /"; done; cat /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/xschemrc
+```
+
+</details>
+
+Rendering the IHP templates with the stand-in symbols:
+
+*[Render IHP templates for viewing (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; python3 -c "import cairosvg; print('cairosvg ok')"; cat > $S/render.sh <<'E'
+#!/bin/bash
+# render.sh <rcfile> <sheet.sch> <out.png> [width]
+rc=$1; sch=$(readlink -f $2); out=$3; w=${4:-1800}
+d=$(dirname $sch); svg=${out%.png}.svg
+cd $d && PWD=$d xvfb-run -a xschem -q --rcfile $rc --command "xschem zoom_full; xschem print svg $svg; xschem exit closewindow force" $sch >/dev/null 2>&1
+python3 -c "import cairosvg,sys; cairosvg.svg2png(url=sys.argv[1], write_to=sys.argv[2], output_width=int(sys.argv[3]), background_color='white')" $svg $out
+E
+chmod +x $S/render.sh
+cat > $S/ihp_rc <<E
+set PDK gf180mcuD
+source /foss/pdks/gf180mcuD/libs.tech/xschem/xschemrc
+append XSCHEM_LIBRARY_PATH :$S/ihplib
+append XSCHEM_LIBRARY_PATH :$S/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem
+append XSCHEM_LIBRARY_PATH :$S/ihp_ref/macros/sg13cmos5l_IOPadDiff2Single/schematic/xschem
+append XSCHEM_LIBRARY_PATH :$S/ihp_ref/macros/bias_sel_pd/schematic/xschem
+append XSCHEM_LIBRARY_PATH :$S/ihp_ref/macros/hv_logic/schematic/xschem
+E
+mkdir -p $S/png_ref; export PDK_ROOT=/foss/pdks PDK=gf180mcuD; R=$S/ihp_ref/macros; for f in sg13cmos5l_IOPadDiff2Single/schematic/xschem/unit_r2 sg13cmos5l_IOPadSingle2Diff/schematic/xschem/s2d_mpdda sg13cmos5l_IOPadSingle2Diff/schematic/xschem/s2d_mpdda_pd sg13cmos5l_IOPadSingle2Diff/schematic/xschem/sg13cmos5l_IOPadSingle2Diff sg13cmos5l_IOPadSingle2Diff/schematic/xschem/s2d_pad_esd; do $S/render.sh $S/ihp_rc $R/$f.sch $S/png_ref/$(basename $f).png; done; ls -la $S/png_ref/*.png
+```
+
+</details>
+
+**User (sent at 19:52 while the assistant was working):**
+
+show me a picture of the first example(s) as you go.
+
+You want pictures as I go: I'll send each sheet's image as soon as it's drawn. First, a fix to my render script (it forgot to pass the width):
+
+*[Render IHP templates (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; sed -i 's|\$svg \$out$|$svg $out $w|' $S/render.sh; export PDK_ROOT=/foss/pdks PDK=gf180mcuD; R=$S/ihp_ref/macros; for f in sg13cmos5l_IOPadDiff2Single/schematic/xschem/unit_r2 sg13cmos5l_IOPadSingle2Diff/schematic/xschem/s2d_mpdda sg13cmos5l_IOPadSingle2Diff/schematic/xschem/s2d_mpdda_pd sg13cmos5l_IOPadSingle2Diff/schematic/xschem/sg13cmos5l_IOPadSingle2Diff sg13cmos5l_IOPadSingle2Diff/schematic/xschem/s2d_pad_esd; do $S/render.sh $S/ihp_rc $R/$f.sch $S/png_ref/$(basename $f).png; done; ls -la $S/png_ref/*.png | awk '{print $5,$9}'
+```
+
+</details>
+
+*[Read unit_r2.png (in the cloud container; image shown to the assistant).]*
+
+The template's `unit_r2` renders. I'll render light-on-white for review. Checking my `unit_r2` netlist and how `check_xschem.py` compares:
+
+*[Read source netlists and checker header (in the cloud container; 81 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; grep -vE "^\*|^$" netlist/source/s2d_units.spice; grep -vE "^\*|^$" netlist/source/s2d_pd.spice netlist/source/s2d_pad_in.spice netlist/source/gf180mcu_IOPadSingle2Diff.spice | grep -v "^.*:\.include"; sed -n 1,30p scripts/check_xschem.py
+```
+
+</details>
+
+The checker already takes `--sheets DIR`. Reading the template `unit_r2` coordinates to carry its layout over:
+
+*[Read template unit_r2 sheet and symbol pins (in the cloud container; 108 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; cat $S/ihp_ref/macros/sg13cmos5l_IOPadDiff2Single/schematic/xschem/unit_r2.sch | grep -vE "^(v|G|K|V|S|E) " | sed -E 's/(\{name=[^ ]+)[^}]*\}/\1}/' | cut -c1-120; grep "^B 5" $S/ihp_ref/macros/sg13cmos5l_IOPadDiff2Single/schematic/xschem/unit_r2.sym; grep "^B 5" schematic/xschem/unit_r2.sym
+```
+
+</details>
+
+*[Read IHP unit_r2.sym and other symbols' pin orders (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; cat $S/ihp_ref/macros/sg13cmos5l_IOPadDiff2Single/schematic/xschem/unit_r2.sym; echo ====; for f in s2d_mpdda s2d_mpdda_pd sg13cmos5l_IOPadSingle2Diff; do echo "== $f"; grep -E "^B 5" $S/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem/$f.sym | grep -o "name=[^ ]*" | tr '\n' ' '; echo; done
+```
+
+</details>
+
+*[Wrote draw_xschem.py (in the cloud container; 1 lines of output).]*
+
+*[Draw unit_r2 and round-trip check (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/draw_xschem.py unit_r2 && python3 -I scripts/check_xschem.py unit_r2 2>&1 | tail -12
+```
+
+</details>
+
+**User (sent at 19:54 while the assistant was working):**
+
+unit_r2 needs manual edit, but looks like a good starting point.
+
+Two fixes for the round trip: the bulk/chain wire of each input device isn't joined to its source line, and `sa`/`sb` need a wire label (xschem names nets only from labels).
+
+*[Fix sa/sb wiring, check, render (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/draw_xschem.py'
+s=open(p).read()
+s=s.replace("""    s.w('sa', 'XTa.D', 'XMa.S'); s.w('sa', 'XMa.B', (240, -140), (240, -240), 'XR3.M')
+    s.w('sb', 'XTb.D', 'XMb.S'); s.w('sb', 'XMb.B', (740, -140), (740, -240), 'XR0.P')""",
+"""    s.w('sa', 'XTa.D', 'XMa.S'); s.w('sa', 'XMa.B', (240, -140), (240, -240), 'XR3.M'); s.w('sa', (220, -240), (240, -240))
+    s.w('sb', 'XTb.D', 'XMb.S'); s.w('sb', 'XMb.B', (740, -140), (740, -240), 'XR0.P'); s.w('sb', (760, -240), (740, -240))
+    s.label(280, -240, 'sa', wire=True); s.label(700, -240, 'sb', right=True, wire=True)""")
+open(p,'w').write(s)
+E
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/draw_xschem.py unit_r2 && python3 -I scripts/check_xschem.py unit_r2 2>&1 | tail -4; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; sed -i 's|--command "xschem zoom_full|--command "xschem toggle_colorscheme; xschem zoom_full|' $S/render.sh; mkdir -p $S/png; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/unit_r2.sch $S/png/unit_r2.png 1600
+```
+
+</details>
+
+*[Read unit_r2.png (in the cloud container; image shown to the assistant).]*
+
+Round trip passes (8 devices, 7 ports). Here is the picture:
+
+*[Called SendUserFile (2 lines of output).]*
+
+I've sent the picture. Next I'm retargeting the draft generator to `schematic/xschem_draft/`, so it can't overwrite the drawn sheets. Checking which directory the checker reads by default:
+
+*[Check generator/checker output dirs (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; grep -n "OUT\|--sheets\|argv" scripts/check_xschem.py | head; grep -n "OUT\b\|OUT =\|__main__" -A3 scripts/gen_xschem.py | tail -25
+```
+
+</details>
+
+*[Move drafts to xschem_draft; verify drafts still pass (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; sed -i "s|^OUT = os.path.join(MACRO, 'schematic', 'xschem')$|OUT = os.path.join(MACRO, 'schematic', 'xschem_draft')   # label drafts; the drawn sheets are in schematic/xschem (draw_xschem.py)|" scripts/gen_xschem.py; sed -i "s|Writes  schematic/xschem/<cell>.sch and <cell>.sym|Writes  schematic/xschem_draft/<cell>.sch and <cell>.sym (label drafts; the drawn sheets: scripts/draw_xschem.py)|" scripts/gen_xschem.py; sed -i "s|^    sheet_dir = G.OUT$|    sheet_dir = os.path.join(G.MACRO, 'schematic', 'xschem')|" scripts/check_xschem.py; mkdir -p schematic/xschem_draft; cp schematic/xschem/xschemrc schematic/xschem_draft/; grep -n "^OUT\|sheet_dir = " scripts/gen_xschem.py scripts/check_xschem.py; grep -n "def main" -A6 scripts/gen_xschem.py | head; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/gen_xschem.py >/dev/null && python3 -I scripts/check_xschem.py --sheets schematic/xschem_draft 2>&1 | tail -1
+```
+
+</details>
+
+*[Add s2d_bias_diodes drawing; check (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/draw_xschem.py'
+s=open(p).read()
+s=s.replace("""        self.o, self.pins, self.nl = [], {}, 0""","""        self.o, self.pins, self.nl, self.ports = [], {}, 0, {}""")
+s=s.replace("""        self.nl += 1
+        self.o.append(f'C {{devices/{kind}.sym}} {x} {y} 0 {flip} {{name=p{self.nl} lab={net}}}\\n')""",
+"""        self.ports[net] = f'C {{devices/{kind}.sym}} {x} {y} 0 {flip} {{name=p_{net} lab={net}}}\\n'""")
+s=s.replace("""        open(os.path.join(OUT, self.cell + '.sch'), 'w').write(''.join(hdr + t + self.o))""",
+"""        pins = self.subs[self.cell]['pins']
+        assert sorted(pins) == sorted(self.ports), (self.cell, pins, list(self.ports))
+        ports = [self.ports[p] for p in pins]     # in .subckt order (stand-alone netlist header)
+        open(os.path.join(OUT, self.cell + '.sch'), 'w').write(''.join(hdr + t + ports + self.o))""")
+s=s.replace("""CELLS = {'unit_r2': unit_r2}""","""def pdiode(s, name, x, y, rail_y, node_y, loop_x):
+    \"\"\"PMOS diode (flip 0 at x, y): source and bulk to the rail at rail_y, drain down to node_y, gate loop at loop_x\"\"\"
+    s.dev(name, x, y)
+    s.w('vdd', name + '.S', (x + 20, rail_y)); s.w('vdd', name + '.B', (x + 40, y), (x + 40, rail_y))
+    net = s.pins[(name, '_nets')][0]
+    s.w(net, name + '.D', (x + 20, node_y)); s.w(net, (x + 20, y + 50), (loop_x, y + 50), (loop_x, y), name + '.G')
+    return net
+
+
+def ndiode(s, name, x, y, rail_y, node_y, loop_x):
+    \"\"\"NMOS diode (flip 0 at x, y): source and bulk to the rail at rail_y, drain up to node_y, gate loop at loop_x\"\"\"
+    s.dev(name, x, y)
+    s.w('vss', name + '.S', (x + 20, rail_y)); s.w('vss', name + '.B', (x + 40, y), (x + 40, rail_y))
+    net = s.pins[(name, '_nets')][0]
+    s.w(net, name + '.D', (x + 20, node_y)); s.w(net, (x + 20, y - 50), (loop_x, y - 50), (loop_x, y), name + '.G')
+    return net
+
+
+def s2d_bias_diodes(subs):
+    write_sym('s2d_bias_diodes', (-80, -100, 80, 100),
+              [('vdd', 0, -120, 'inout'), ('vss', 0, 120, 'inout'), ('vbp', -100, -60, 'inout'),
+               ('vbn', -100, 60, 'inout'), ('vbpc', -100, -20, 'inout'), ('vbnc', -100, 20, 'inout')],
+              [('@symname', -70, -90, 0.2), ('@name', -70, 70, 0.25)])
+    s = Sheet('s2d_bias_diodes', subs)
+    s.top = -420
+    for n, y in [('vdd', -420), ('vbp', -250), ('vbpc', -210), ('vbnc', -150), ('vbn', -110), ('vss', 40)]:
+        s.port('iopin', n, 60, y)
+    s.w('vdd', (60, -420), (640, -420)); s.w('vss', (60, 40), (640, 40))
+    # PMOS diodes on vdd: BP (vbp) and its cascode-bias replica BPC (vbpc); NMOS diodes on vss: BN, BNC
+    pdiode(s, 'XBP', 300, -320, -420, -250, 240); pdiode(s, 'XBPC', 580, -320, -420, -210, 520)
+    ndiode(s, 'XBN', 300, -20, 40, -110, 240); ndiode(s, 'XBNC', 580, -20, 40, -150, 520)
+    s.w('vbp', (60, -250), (240, -250), (240, -270)); s.w('vbpc', (60, -210), (600, -210))
+    s.w('vbn', (60, -110), (240, -110), (240, -70)); s.w('vbnc', (60, -150), (600, -150))
+    s.write('s2d_bias_diodes: the four bias diodes of the input pad (vbp, vbpc, vbn, vbnc)',
+            ['fed by the mirrors of s2d_bias_tree; one diode per bias line'])
+
+
+CELLS = {'unit_r2': unit_r2, 's2d_bias_diodes': s2d_bias_diodes}""")
+open(p,'w').write(s)
+E
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/draw_xschem.py && python3 -I scripts/check_xschem.py unit_r2 s2d_bias_diodes 2>&1 | tail -6
+```
+
+</details>
+
+Both pass. Rendering `s2d_bias_diodes`:
+
+*[Render s2d_bias_diodes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; export PDK_ROOT=/foss/pdks PDK=gf180mcuD; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/s2d_bias_diodes.sch $S/png/s2d_bias_diodes.png 1400
+```
+
+</details>
+
+*[Read s2d_bias_diodes.png (in the cloud container; image shown to the assistant).]*
+
+**User (sent at 19:56 while the assistant was working):**
+
+unit_r2 looks much better now.
+
+Glad `unit_r2` works for you. In `s2d_bias_diodes` the drains of XBP and XBN have dangling stubs below/above the gate loops; trimming them and the rail ends:
+
+*[Trim stubs, recheck, rerender (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/draw_xschem.py'
+s=open(p).read()
+s=s.replace("pdiode(s, 'XBP', 300, -320, -420, -250, 240)","pdiode(s, 'XBP', 300, -320, -420, -270, 240)")
+s=s.replace("ndiode(s, 'XBN', 300, -20, 40, -110, 240)","ndiode(s, 'XBN', 300, -20, 40, -70, 240)")
+s=s.replace("s.w('vdd', (60, -420), (640, -420)); s.w('vss', (60, 40), (640, 40))","s.w('vdd', (60, -420), (620, -420)); s.w('vss', (60, 40), (620, 40))")
+open(p,'w').write(s)
+E
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/draw_xschem.py s2d_bias_diodes && python3 -I scripts/check_xschem.py s2d_bias_diodes 2>&1 | tail -1; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/s2d_bias_diodes.sch $S/png/s2d_bias_diodes.png 1400
+```
+
+</details>
+
+*[Read s2d_bias_diodes.png (in the cloud container; image shown to the assistant).]*
+
+Clean, and the round trip passes.
+
+*[Called SendUserFile (2 lines of output).]*
+
+Next, `s2d_en`: the ratioed inverter on the ring plus the keeper stack. The keeper sits left of the inverter, so `en_3v3` reaches the keeper drain and the inverter gate without a detour.
+
+*[Set task 6 to in_progress.]*
+
+*[Draw s2d_en, check, render (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/draw_xschem.py'
+s=open(p).read()
+s=s.replace("""CELLS = {'unit_r2': unit_r2, 's2d_bias_diodes': s2d_bias_diodes}""","""def s2d_en(subs):
+    write_sym('s2d_en', (-80, -60, 80, 60),
+              [('vdd', 0, -80, 'inout'), ('vss', 0, 80, 'inout'), ('en_3v3', -100, 0, 'in'), ('en_b', 100, 0, 'out')],
+              [('@symname', -70, -50, 0.2), ('@name', -70, 30, 0.25)])
+    s = Sheet('s2d_en', subs)
+    s.top = -420
+    s.port('iopin', 'vdd', 60, -420); s.port('ipin', 'en_3v3', 60, -260); s.port('iopin', 'vss', 60, 40)
+    s.port('opin', 'en_b', 900, -210)
+    s.w('vdd', (60, -420), (620, -420)); s.w('vss', (60, 40), (700, 40))
+    # keeper (left): KP1 / KP2 in series from en_3v3 to vss, gates on en_b; on only while disabled
+    s.dev('XKP1', 340, -200, 0, 1); s.dev('XKP2', 340, -60, 0, 1)
+    s.w('vss', 'XKP2.S', (320, 40)); s.w('vss', 'XKP1.B', (300, -200), (300, 40)); s.w('vss', 'XKP2.B', (300, -60))
+    s.w('kpm', 'XKP1.S', 'XKP2.D'); s.label(320, -130, 'kpm', right=True, wire=True)
+    # ratioed inverter (right): IN on en_3v3 against the always-on long PMOS IP (gate on vss)
+    s.dev('XIP', 640, -320, 0, 1); s.dev('XIN', 600, -100, 0, 0)
+    s.w('vdd', 'XIP.S', (620, -420)); s.w('vdd', 'XIP.B', (600, -320), (600, -420))
+    s.w('vss', 'XIN.S', (620, 40)); s.w('vss', 'XIN.B', (640, -100), (640, 40))
+    s.w('vss', 'XIP.G', (700, -320), (700, 40))
+    s.w('en_b', 'XIP.D', 'XIN.D'); s.w('en_b', (620, -210), (900, -210))
+    # en_3v3: port -> keeper drain -> inverter gate; en_b back to the keeper gates
+    s.w('en_3v3', (60, -260), (560, -260), (560, -100), 'XIN.G'); s.w('en_3v3', 'XKP1.D', (320, -260))
+    s.w('en_b', (620, -180), (400, -180), (400, -60), 'XKP2.G'); s.w('en_b', 'XKP1.G', (400, -200), (400, -180))
+    s.write('s2d_en: fail-safe enable on the ring (en_3v3 low alone turns the pad off)',
+            ['en_b = NOT en_3v3, ratioed: IN 2u/1u against the always-on IP 1u/50u; no static current while disabled',
+             'keeper KP1 + KP2 (1u/25u each) pulls en_3v3 low while en_b is high (slot unpowered or driver off)'])
+
+
+CELLS = {'unit_r2': unit_r2, 's2d_bias_diodes': s2d_bias_diodes, 's2d_en': s2d_en}""")
+open(p,'w').write(s)
+E
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/draw_xschem.py s2d_en && python3 -I scripts/check_xschem.py s2d_en 2>&1 | tail -6; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/s2d_en.sch $S/png/s2d_en.png 1400
+```
+
+</details>
+
+*[Read s2d_en.png (in the cloud container; image shown to the assistant).]*
+
+Round trip passes. One crossing without a dot, where `en_3v3` goes down to the inverter gate across `en_b`.
+
+*[Called SendUserFile (2 lines of output).]*
+
+Next, `s2d_pad_in`: the gutted pad cell plus its two gate-tie resistors. Looking at the pad symbol's pins and the IHP `s2d_pad_esd` template:
+
+*[Read pad symbol pins (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros; grep -E "^B 5|^P 4|^L 4" gf180_cm_io/schematic/xschem/gf180_cm_io__asig_in.sym | head -40
+```
+
+</details>
+
+*[Draw s2d_pad_in, check, render (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/draw_xschem.py'
+s=open(p).read()
+s=s.replace("""CELLS = {'unit_r2': unit_r2, 's2d_bias_diodes': s2d_bias_diodes, 's2d_en': s2d_en}""","""def s2d_pad_in(subs):
+    write_sym('s2d_pad_in', (-80, -80, 80, 80),
+              [('DVDD', -40, -100, 'inout'), ('DVSS', -40, 100, 'inout'), ('VDD', 40, -100, 'inout'),
+               ('VSS', 40, 100, 'inout'), ('PAD', -100, 0, 'inout'), ('ana', 100, 0, 'out')],
+              [('@symname', -70, -60, 0.2), ('@name', -70, 40, 0.25)])
+    s = Sheet('s2d_pad_in', subs)
+    s.top = -400
+    s.port('iopin', 'VDD', 60, -400); s.port('iopin', 'DVDD', 60, -360)
+    s.port('iopin', 'DVSS', 60, 360); s.port('iopin', 'VSS', 60, 400)
+    s.port('iopin', 'PAD', 1000, -20, flip=0); s.port('iopin', 'ana', 1000, 20, flip=0)
+    s.dev('Xpad', 700, 0)
+    s.w('VDD', (60, -400), (740, -400), 'Xpad.VDD'); s.w('DVDD', (60, -360), (660, -360), 'Xpad.DVDD')
+    s.w('DVSS', (60, 360), (660, 360), 'Xpad.DVSS'); s.w('VSS', (60, 400), (740, 400), 'Xpad.VSS')
+    s.w('PAD', 'Xpad.PAD', (1000, -20)); s.w('ana', 'Xpad.ana', (1000, 20))
+    # clamp gates: ng0..7 and pg0..7 each on a trunk at x = 540
+    for i in range(8):
+        s.w('ng', (540, -150 + 20 * i), f'Xpad.ng{i}'); s.w('pg', (540, 10 + 20 * i), f'Xpad.pg{i}')
+    s.w('ng', (540, -150), (540, -10)); s.w('pg', (540, 10), (540, 150))
+    s.label(540, -150, 'ng', wire=True); s.label(540, 150, 'pg', wire=True)
+    # gate tie-off resistors: RP holds the PMOS clamp gates at DVDD, RN the NMOS clamp gates at DVSS; bodies VSS
+    s.dev('XRP', 440, -130, 0, 0); s.dev('XRN', 360, 170, 2, 1)
+    s.w('DVDD', 'XRP.P', (440, -360)); s.w('pg', 'XRP.M', (440, 80), (540, 80))
+    s.w('DVSS', 'XRN.P', (360, 360)); s.w('ng', 'XRN.M', (360, -80), (540, -80))
+    s.w('VSS', 'XRP.B', (400, -130)); s.label(400, -130, 'VSS')
+    s.w('VSS', 'XRN.B', (320, 170)); s.label(320, 170, 'VSS')
+    s.write('s2d_pad_in: gutted analog input pad gf180_cm_io__asig_in (g1-pad-devices) with its clamp gate tie-offs',
+            ['the pad cell keeps the primary diodes and the CDM diodes; its 8 + 8 clamp fingers are held off',
+             'RN, RP: ppolyf_u_1k_6p0 1u / 5u, as in the extracted layout (l2-input-pad back-annotation: body VSS)',
+             'ana: the protected node to the amplifier input'])
+
+
+CELLS = {'unit_r2': unit_r2, 's2d_bias_diodes': s2d_bias_diodes, 's2d_en': s2d_en, 's2d_pad_in': s2d_pad_in}""")
+open(p,'w').write(s)
+E
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/draw_xschem.py s2d_pad_in && python3 -I scripts/check_xschem.py s2d_pad_in 2>&1 | tail -6; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/s2d_pad_in.sch $S/png/s2d_pad_in.png 1400
+```
+
+</details>
+
+*[Read s2d_pad_in.png (in the cloud container; image shown to the assistant).]*
+
+Round trip passes (xschem exits with status 10 while writing a complete netlist, a known xschem quirk). One crossing: the `ng` tie wire crosses RP's `pg` lead.
+
+*[Called SendUserFile (2 lines of output).]*
+
+*[Draw s2d_bias_tree, check, render (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/draw_xschem.py'
+s=open(p).read()
+old=s[s.index("    write_sym('s2d_bias_diodes'"):s.index("    s = Sheet('s2d_bias_diodes', subs)")]
+s=s.replace(old,"""    # symbol: bias lines on top (they hang under the bias bus of s2d_bias_tree), vdd left, vss bottom
+    write_sym('s2d_bias_diodes', (-100, -60, 100, 60),
+              [('vdd', -120, 0, 'inout'), ('vss', 0, 80, 'inout'), ('vbp', -60, -80, 'inout'),
+               ('vbn', 60, -80, 'inout'), ('vbpc', -20, -80, 'inout'), ('vbnc', 20, -80, 'inout')],
+              [('@symname', -90, 10, 0.2), ('@name', -90, 30, 0.25)])
+""")
+s=s.replace("""CELLS = {'unit_r2': unit_r2, 's2d_bias_diodes': s2d_bias_diodes, 's2d_en': s2d_en, 's2d_pad_in': s2d_pad_in}""","""def s2d_bias_tree(subs):
+    write_sym('s2d_bias_tree', (-100, -120, 100, 120),
+              [('vdd', 0, -140, 'inout'), ('vss', 0, 140, 'inout'), ('iref', -120, -80, 'in'),
+               ('vbp', 120, -60, 'out'), ('vbn', 120, 60, 'out'), ('vbpc', 120, -20, 'out'), ('vbnc', 120, 20, 'out'),
+               ('en_3v3', -120, 40, 'in'), ('en_3v3_b', -120, 80, 'in')],
+              [('@symname', -90, -110, 0.2), ('@name', -90, 95, 0.25)])
+    s = Sheet('s2d_bias_tree', subs)
+    s.top = -460
+    s.port('iopin', 'vdd', 60, -460); s.port('ipin', 'iref', 60, -300); s.port('ipin', 'en_3v3', 60, -200)
+    s.port('ipin', 'en_3v3_b', 60, -40); s.port('iopin', 'vss', 60, 120)
+    for n, y in [('vbn', -260), ('vbnc', -220), ('vbpc', -180), ('vbp', -140)]:
+        s.port('iopin', n, 1600, y, flip=0)
+    s.w('vdd', (60, -460), (1140, -460)); s.w('vss', (60, 120), (1350, 120))
+    # input switch TGN (iref -> ni while enabled), discharge TDN (ni -> vss while disabled), diode NI
+    s.dev('XTGN', 400, -200); s.dev('XTDN', 240, -40); s.dev('XNI', 440, -40, 0, 1)
+    s.w('iref', (60, -300), (420, -300), 'XTGN.D'); s.w('en_3v3', (60, -200), 'XTGN.G')
+    s.w('vss', 'XTGN.B', (440, -200)); s.label(440, -200, 'vss', right=True)
+    s.w('ni', 'XTGN.S', 'XNI.D'); s.w('en_3v3_b', (60, -40), 'XTDN.G')
+    s.w('vss', 'XTDN.S', (260, 120)); s.w('vss', 'XTDN.B', (280, -40), (280, 120))
+    s.w('vss', 'XNI.S', (420, 120)); s.w('vss', 'XNI.B', (400, -40), (400, 120))
+    # NMOS mirrors from ni: NBPC -> vbpc, NBP -> vbp (gates on the ni line at y = -100)
+    s.dev('XNBPC', 600, -40); s.dev('XNBP', 760, -40)
+    for m, x in [('XNBPC', 620), ('XNBP', 780)]:
+        s.w('vss', m + '.S', (x, 120)); s.w('vss', m + '.B', (x + 20, -40), (x + 20, 120))
+    s.w('ni', 'XTDN.D', (260, -100), (420, -100)); s.w('ni', (420, -100), (720, -100))
+    s.w('ni', 'XNI.G', (480, -40), (480, -100)); s.w('ni', 'XNBPC.G', (560, -40), (560, -100))
+    s.w('ni', 'XNBP.G', (720, -40), (720, -100)); s.label(340, -100, 'ni', wire=True)
+    # PMOS mirrors from vbp (gate trunk between them): PBN -> vbn, PBNC -> vbnc
+    s.dev('XPBN', 1000, -380, 0, 1); s.dev('XPBNC', 1100, -380)
+    s.w('vdd', 'XPBN.S', (980, -460)); s.w('vdd', 'XPBN.B', (960, -380), (960, -460))
+    s.w('vdd', 'XPBNC.S', (1120, -460)); s.w('vdd', 'XPBNC.B', (1140, -380), (1140, -460))
+    s.w('vbp', 'XPBN.G', 'XPBNC.G'); s.w('vbp', (1050, -380), (1050, -140))
+    # bias bus to the outputs; the diodes Xd hang under it
+    s.w('vbn', 'XPBN.D', (980, -260), (1600, -260)); s.w('vbnc', 'XPBNC.D', (1120, -220), (1600, -220))
+    s.w('vbpc', 'XNBPC.D', (620, -180), (1600, -180)); s.w('vbp', 'XNBP.D', (780, -140), (1600, -140))
+    s.dev('Xd', 1350, -10)
+    for n in ['vbp', 'vbpc', 'vbnc', 'vbn']:
+        x, y = s.P('Xd.' + n)
+        s.w(n, (x, {'vbn': -260, 'vbnc': -220, 'vbpc': -180, 'vbp': -140}[n]), (x, y))
+    s.w('vss', 'Xd.vss', (1350, 120)); s.w('vdd', 'Xd.vdd', (1210, -10)); s.label(1210, -10, 'vdd')
+    s.write('s2d_bias_tree: bias lines of the input pad from iref (vbp, vbn, vbpc, vbnc), with power-down',
+            ['enabled: TGN passes iref into the diode NI; NBP / NBPC mirror it into the PMOS diodes (vbp, vbpc),',
+             'PBN / PBNC mirror vbp into the NMOS diodes (vbn, vbnc); the diodes are in s2d_bias_diodes (Xd).',
+             'disabled: TGN open, TDN pulls ni to vss, every mirror is off; no current from iref'])
+
+
+CELLS = {'unit_r2': unit_r2, 's2d_bias_diodes': s2d_bias_diodes, 's2d_en': s2d_en, 's2d_pad_in': s2d_pad_in,
+         's2d_bias_tree': s2d_bias_tree}""")
+open(p,'w').write(s)
+E
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/draw_xschem.py s2d_bias_diodes s2d_bias_tree && python3 -I scripts/check_xschem.py s2d_bias_diodes s2d_bias_tree 2>&1 | tail -8; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/s2d_bias_tree.sch $S/png/s2d_bias_tree.png 1600
+```
+
+</details>
+
+*[Read s2d_bias_tree.png (in the cloud container; image shown to the assistant).]*
+
+Round trip passes. The `vss` label at XTGN's bulk overlaps the device text, and the sheet has a blank band above the title. Checking what extends the bounding box:
+
+*[Find elements far above the sheet (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/schematic/xschem; awk '$1=="T"||$1=="C"||$1=="N"' s2d_bias_tree.sch | awk '{for(i=2;i<=NF;i++) if ($i ~ /^-?[0-9]+$/ && $i < -560) {print; break}}' | cut -c1-120; grep "^T" s2d_bias_diodes.sym s2d_bias_tree.sym
+```
+
+</details>
+
+*[Autocrop renders; move TGN body label (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 -c "import PIL; print('PIL', PIL.__version__)"; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; cat >> $S/render.sh <<'E'
+python3 - $out <<'P'
+import sys
+from PIL import Image, ImageChops
+im = Image.open(sys.argv[1]).convert('RGB')
+bb = ImageChops.difference(im, Image.new('RGB', im.size, (255, 255, 255))).getbbox()
+if bb:
+    im.crop((max(bb[0] - 20, 0), max(bb[1] - 20, 0), min(bb[2] + 20, im.width), min(bb[3] + 20, im.height))).save(sys.argv[1])
+P
+E
+python3 - <<'E'
+p='scripts/draw_xschem.py'
+s=open(p).read()
+s=s.replace("s.w('vss', 'XTGN.B', (440, -200)); s.label(440, -200, 'vss', right=True)","s.w('vss', 'XTGN.B', (440, -200), (440, -250), (520, -250)); s.label(520, -250, 'vss', right=True)")
+open(p,'w').write(s)
+E
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/draw_xschem.py s2d_bias_tree && python3 -I scripts/check_xschem.py s2d_bias_tree 2>&1 | tail -1; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/s2d_bias_tree.sch $S/png/s2d_bias_tree.png 1600
+```
+
+</details>
+
+*[Read s2d_bias_tree.png (in the cloud container; image shown to the assistant).]*
+
+Passes; the label is clear now. Sending it:
+
+*[Called SendUserFile (2 lines of output).]*
+
+Now the large one, `s2d_mpdda`, carried over from the IHP template. First, the template as rendered:
+
+*[Read s2d_mpdda.png (in the cloud container; image shown to the assistant).]*
+
+*[List template labels, CLP/CLN/MDL and texts (in the cloud container; 58 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; F=$S/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem/s2d_mpdda.sch; python3 - $F <<'E'
+import re,sys
+s=open(sys.argv[1]).read()
+# join multi-line C props
+items=re.findall(r'^(C \{[^}]*\} [-\d.]+ [-\d.]+ \d \d \{.*?\})\s*$', s, re.M|re.S)
+for it in items:
+    one=' '.join(it.split())
+    if any(k in one for k in ['CLP','CLN','MDL','lab_pin','lab_wire']):
+        print(one[:160])
+for l in s.splitlines():
+    if l.startswith('T '): print(l[:200])
+E
+grep -c "^N " $F
+```
+
+</details>
+
+The script maps the template's device names to mine (the template's `name=LP` becomes `XLP`, as in my netlist), keeps all wires, and patches the cap/dummy area:
+
+*[Wrote port_ihp_sheet.py (in the cloud container; 1 lines of output).]*
+
+*[Locate vbn/vss rails in template (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; T=$S/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem; grep -n "N .* -220 .*vbn\|N .* -100 .*vss\|iopin.*-100\|iopin.*-220" $T/s2d_mpdda.sch | head; grep -E "^B 5" $T/s2d_mpdda.sym | head -3
+```
+
+</details>
+
+*[Port s2d_mpdda and check (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; T=$S/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem; grep -vE "^B 5|^L 4" $T/s2d_mpdda.sym; cp $T/s2d_mpdda.sym schematic/xschem/s2d_mpdda.sym; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/port_ihp_sheet.py $T/s2d_mpdda.sch s2d_mpdda && python3 -I scripts/check_xschem.py s2d_mpdda 2>&1 | tail -15
+```
+
+</details>
+
+*[Fix cap gates and dummy routing; recheck; render (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/port_ihp_sheet.py'
+s=open(p).read()
+s=s.replace("""                for pn, dx, dy in FET_PINS[IHP_FET[sym]]:
+                    ox, oy = G.xform(dx, dy, rot, flip)""","""                for pn, dx, dy in FET_PINS[IHP_FET[sym]]:
+                    if d is not None and pn == 'G':
+                        continue          # MOS capacitor: the gate wire stays (the cap's G pin goes there)
+                    ox, oy = G.xform(dx, dy, rot, flip)""")
+s=s.replace("""        s.w('vbn', nm + '.G', (x - 40, -160), (x - 40, -220))
+    s.w('vbn', (2480, -220), (3080, -220)); s.w('vss', (2480, -100), (3160, -100))""","""        s.w('vbn', nm + '.G', (x - 40, -160), (x - 40, -250))
+    s.w('vbn', (2480, -220), (2600, -220), (2600, -250), (3080, -250)); s.w('vss', (2480, -100), (3160, -100))""")
+open(p,'w').write(s)
+E
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; T=$S/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/port_ihp_sheet.py $T/s2d_mpdda.sch s2d_mpdda && python3 -I scripts/check_xschem.py s2d_mpdda 2>&1 | tail -6; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/s2d_mpdda.sch $S/png/s2d_mpdda.png 2400
+```
+
+</details>
+
+*[Read s2d_mpdda.png (in the cloud container; image shown to the assistant).]*
+
+Passes: 24 devices, 13 ports. One leftover: the IHP dummies' `vdd` label with its wire stub floats at the top right. Removing it:
+
+*[Find leftover dummy label/wires (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; grep -nE "ldm0|^N 27[0-9]0 " schematic/xschem/s2d_mpdda.sch; grep -n "ldm0\|MDL" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem/s2d_mpdda.sch | head; grep -nE "^N (27[0-9]0|26[0-9]0) " /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem/s2d_mpdda.sch
+```
+
+</details>
+
+The pruning left three stubs: the dummies' `vdd` riser and label, and two vertical stubs from the old cap's drain/source. Removing them explicitly in the patch:
+
+*[Drop leftovers, recheck, rerender (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/port_ihp_sheet.py'
+s=open(p).read()
+s=s.replace("""    keep = [e for e in keep if not e.startswith('T ')]
+""","""    keep = [e for e in keep if not e.startswith('T ')]
+    # leftovers of the removed IHP devices: the load dummies' vdd riser and label, the MOS caps' S / D stubs
+    drop = ('N 2760 -970 2760 -1060 ', 'C {devices/lab_pin.sym} 2760 -1060 ', 'N 2780 -180 2780 -100 ',
+            'N 2740 -180 2740 -100 ')
+    keep = [e for e in keep if not e.startswith(drop)]
+""")
+open(p,'w').write(s)
+E
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; T=$S/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/port_ihp_sheet.py $T/s2d_mpdda.sch s2d_mpdda | tail -1 && python3 -I scripts/check_xschem.py s2d_mpdda 2>&1 | tail -1; grep -c "ldm0\|2780 -180" schematic/xschem/s2d_mpdda.sch; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/s2d_mpdda.sch $S/png/s2d_mpdda.png 2400
+```
+
+</details>
+
+*[Called SendUserFile (2 lines of output).]*
+
+Next, `s2d_mpdda_pd` (the amplifier plus its four power-down switches), ported the same way. Copying the IHP symbol and porting:
+
+*[Inspect IHP s2d_mpdda_pd sheet and netlist (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; T=$S/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem; grep -vE "^(N|B 5|L 4|v|G|K|V|S|E|F) " $T/s2d_mpdda_pd.sch | sed -E 's/(\{name=[^ ]+)[^}]*\}/\1}/' | grep -v "^[a-z]*=" | head -40; grep -A40 "subckt s2d_mpdda_pd " $S/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff/netlist/source/s2d_pd.spice | grep -vE "^\*" | head -20
+```
+
+</details>
+
+*[Port s2d_mpdda_pd, check, render (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/port_ihp_sheet.py'
+s=open(p).read()
+s=s.replace("""PATCH = {'s2d_mpdda': patch_s2d_mpdda}""","""def patch_s2d_mpdda_pd(keep, subs):
+    s = D.Sheet('s2d_mpdda_pd', subs)
+    keep = [e.replace('{name=xs}', '{name=Xs}') for e in keep if not e.startswith('T ')]
+    s.text('s2d_mpdda_pd: s2d_mpdda with a fail-safe enable (en_3v3 active high; en_3v3_b = en_b from s2d_en)', 0, -760, 0.4)
+    s.text('Disabled: TPN / TPP and TNN / TNP tie voutp and voutn to vcm; s2d_bias_tree switches off every tail, sink, '
+           'cascode and the CMFB diode.', 0, -710, 0.25)
+    s.text('Enabled: the four switches are off; s2d_mpdda unchanged. vin, vref, vcm drive gates only. '
+           'Source: ../../netlist/source/s2d_pd.spice', 0, -680, 0.25)
+    s.text('drawn after the IHP sheet s2d_mpdda_pd.sch (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single 2c1903e); '
+           'the IHP dummies (MDT, MDTL, MDPC, MDSK) have no counterpart here', 80, -130, 0.2)
+    s.text('SPDX-FileCopyrightText: 2026 Christoph Maier   SPDX-License-Identifier: Apache-2.0', 80, -100, 0.2)
+    return keep + s.o
+
+
+PATCH = {'s2d_mpdda': patch_s2d_mpdda, 's2d_mpdda_pd': patch_s2d_mpdda_pd}""")
+open(p,'w').write(s)
+E
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; T=$S/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem; cp $T/s2d_mpdda_pd.sym schematic/xschem/; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/port_ihp_sheet.py $T/s2d_mpdda_pd.sch s2d_mpdda_pd && python3 -I scripts/check_xschem.py s2d_mpdda_pd 2>&1 | tail -6; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/s2d_mpdda_pd.sch $S/png/s2d_mpdda_pd.png 1800
+```
+
+</details>
+
+*[Read s2d_mpdda_pd.png (in the cloud container; image shown to the assistant).]*
+
+*[Remove dummy block, mirror TPN/TNN; recheck (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/port_ihp_sheet.py'
+s=open(p).read()
+s=s.replace("""    keep = [e.replace('{name=xs}', '{name=Xs}') for e in keep if not e.startswith('T ')]
+""","""    keep = [e.replace('{name=xs}', '{name=Xs}') for e in keep if not e.startswith('T ')]
+    # the IHP dummy block right of x = 1150 (dashed box, rhigh dummies, labels): nothing of it exists here
+    def right_of(e, x0=1150):
+        xs = [float(v) for v in re.findall(r'(?<![\\w.])(-?\\d+(?:\\.\\d+)?)', e.split('{')[0] if not e.startswith('C ')
+              else e.split('}', 1)[1].split('{')[0])]
+        return bool(xs) and min(xs[0::2]) >= x0
+    keep = [e for e in keep if not right_of(e)]
+    # TPN / TNN: the IHP sheet has drain and source the other way round than its netlist; mirror them vertically
+    keep = [re.sub(r'^(C \\{symbols/nfet_06v0.sym\\} \\S+ \\S+) 0 0 (\\{name=T[PN]N )', r'\\1 2 1 \\2', e) for e in keep]
+""")
+s=s.replace("""'the IHP dummies (MDT, MDTL, MDPC, MDSK) have no counterpart here', 80, -130, 0.2)
+    s.text('SPDX-FileCopyrightText: 2026 Christoph Maier   SPDX-License-Identifier: Apache-2.0', 80, -100, 0.2)""","""'the IHP dummies (MDT, MDTL, MDPC, MDSK, ...) have no counterpart here', 80, -95, 0.2)
+    s.text('SPDX-FileCopyrightText: 2026 Christoph Maier   SPDX-License-Identifier: Apache-2.0', 80, -75, 0.2)""")
+open(p,'w').write(s)
+E
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; T=$S/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/port_ihp_sheet.py $T/s2d_mpdda_pd.sch s2d_mpdda_pd | tail -1 && python3 -I scripts/check_xschem.py s2d_mpdda_pd 2>&1 | tail -5; grep -c "MISSING\|rhigh" schematic/xschem/s2d_mpdda_pd.sch; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/s2d_mpdda_pd.sch $S/png/s2d_mpdda_pd.png 1800
+```
+
+</details>
+
+*[Read s2d_mpdda_pd.png (in the cloud container; image shown to the assistant).]*
+
+The block removal missed the instances and the box: my coordinate parsing only handled wires. Rewriting it to read the position of every element type:
+
+*[Fix block removal; recheck; render (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/port_ihp_sheet.py'
+s=open(p).read()
+a=s.index("    def right_of(e, x0=1150):"); b=s.index("    keep = [e for e in keep if not right_of(e)]")
+s=s[:a]+"""    def right_of(e, x0=1150):
+        m = (re.match(r'C \\{[^}]*\\} (\\S+) ', e) or re.match(r'N (\\S+) \\S+ (\\S+) ', e)
+             or re.match(r'[BLP] \\d+ (\\S+) ', e) or re.match(r'T \\{.*?\\} (\\S+) ', e, re.S))
+        return bool(m) and all(float(v) >= x0 for v in m.groups())
+"""+s[b:]
+open(p,'w').write(s)
+E
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; T=$S/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/port_ihp_sheet.py $T/s2d_mpdda_pd.sch s2d_mpdda_pd | tail -1 && python3 -I scripts/check_xschem.py s2d_mpdda_pd 2>&1 | tail -3; grep -c "MISSING\|rhigh" schematic/xschem/s2d_mpdda_pd.sch; awk '{print $1}' schematic/xschem/s2d_mpdda_pd.sch | sort | uniq -c | head; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/s2d_mpdda_pd.sch $S/png/s2d_mpdda_pd.png 1800
+```
+
+</details>
+
+*[Read s2d_mpdda_pd.png (in the cloud container; image shown to the assistant).]*
+
+Passes (5 devices, 15 ports). The dashed box is a polygon line my position match skipped (its first number is the point count, not x). Removing it:
+
+*[Remove leftover polygon; recheck; render (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; grep "^P " schematic/xschem/s2d_mpdda_pd.sch | cut -c1-80; python3 - <<'E'
+p='scripts/port_ihp_sheet.py'
+s=open(p).read()
+s=s.replace("""             or re.match(r'[BLP] \\d+ (\\S+) ', e) or""","""             or re.match(r'[BL] \\d+ (\\S+) ', e) or re.match(r'P \\d+ \\d+ (\\S+) ', e) or""")
+open(p,'w').write(s)
+E
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; T=$S/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/port_ihp_sheet.py $T/s2d_mpdda_pd.sch s2d_mpdda_pd | tail -1 && python3 -I scripts/check_xschem.py s2d_mpdda_pd 2>&1 | tail -1; grep -c "^P " schematic/xschem/s2d_mpdda_pd.sch; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/s2d_mpdda_pd.sch $S/png/s2d_mpdda_pd.png 1600
+```
+
+</details>
+
+*[Called SendUserFile (2 lines of output).]*
+
+Last sheet: the top cell. Looking at the IHP top sheet and its instances:
+
+*[Inspect IHP top netlist and instances (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; T=$S/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff; grep -vE "^\*|^$" $T/netlist/source/sg13cmos5l_IOPadSingle2Diff.spice | grep -v "^\.inc" | head -20; grep -E "^C " $T/schematic/xschem/sg13cmos5l_IOPadSingle2Diff.sch | grep -v "lab_pin\|pin.sym" | cut -c1-120
+```
+
+</details>
+
+*[Read sg13cmos5l_IOPadSingle2Diff.png (in the cloud container; image shown to the assistant).]*
+
+*[Read mpdda_pd and IHP top symbol pins (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; grep -E "^B 5|^P 4" schematic/xschem/s2d_mpdda_pd.sym; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; grep -E "^B 5|^P 4" $S/ihp_ref/macros/sg13cmos5l_IOPadSingle2Diff/schematic/xschem/sg13cmos5l_IOPadSingle2Diff.sym
+```
+
+</details>
+
+*[Draw top sheet, check, render (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/draw_xschem.py'
+s=open(p).read()
+s=s.replace("""              [('DVDD', -40, -100, 'inout'), ('DVSS', -40, 100, 'inout'), ('VDD', 40, -100, 'inout'),
+               ('VSS', 40, 100, 'inout'), ('PAD', -100, 0, 'inout'), ('ana', 100, 0, 'out')],""","""              [('DVDD', 40, -100, 'inout'), ('DVSS', 40, 100, 'inout'), ('VDD', -40, -100, 'inout'),
+               ('VSS', -40, 100, 'inout'), ('PAD', -100, 0, 'inout'), ('ana', 100, 0, 'out')],""")
+s=s.replace("""CELLS = {'unit_r2': unit_r2, 's2d_bias_diodes': s2d_bias_diodes, 's2d_en': s2d_en, 's2d_pad_in': s2d_pad_in,
+         's2d_bias_tree': s2d_bias_tree}""","""def top(subs):
+    cell = 'gf180mcu_IOPadSingle2Diff'
+    # symbol: geometry of the IHP sg13cmos5l_IOPadSingle2Diff.sym, pins renamed (iovdd / iovss / vdd / vss -> DVDD / DVSS / VDD / VSS)
+    write_sym(cell, (-200, -160, 200, 160),
+              [('DVDD', -40, -180, 'inout'), ('DVSS', -40, 180, 'inout'), ('VDD', 40, -180, 'inout'),
+               ('VSS', 40, 180, 'inout'), ('pad', -220, -120, 'inout'), ('outp', 220, -40, 'out'),
+               ('outn', 220, 0, 'out'), ('vcm', 220, 40, 'in'), ('vref', -220, -80, 'in'), ('iref', -220, -40, 'inout'),
+               ('en_3v3', -220, 0, 'in'), ('en_3v3_b', -220, 20, 'in')],
+              [('@symname', -190, -150, 0.3), ('@name', -190, 120, 0.3),
+               ('outp - outn = 2 (pad - vref), CM = vcm', -150, 60, 0.2)])
+    s = Sheet(cell, subs)
+    s.top = -960
+    for n, y in [('DVDD', -940), ('VDD', -900), ('pad', -720), ('vcm', -480), ('vref', -400), ('en_3v3', -360),
+                 ('en_3v3_b', -320), ('iref', -240), ('VSS', 80), ('DVSS', 160)]:
+        s.port('ipin' if n in ('vcm', 'vref', 'en_3v3', 'en_3v3_b') else 'iopin', n, 100, y)
+    s.port('opin', 'outp', 1900, -440); s.port('opin', 'outn', 1900, -400)
+    s.w('DVDD', (100, -940), (1540, -940)); s.w('VDD', (100, -900), (520, -900)); s.w('DVSS', (100, 160), (1300, 160))
+    # [P] pad cell with the clamp tie-offs; ana is the protected node
+    s.dev('Xp', 560, -720)
+    s.w('VDD', 'Xp.VDD', (520, -900)); s.w('DVDD', 'Xp.DVDD', (600, -940)); s.w('pad', (100, -720), 'Xp.PAD')
+    s.w('VSS', 'Xp.VSS', (520, -600)); s.label(520, -600, 'VSS', right=True)
+    s.w('DVSS', 'Xp.DVSS', (600, -600)); s.label(600, -600, 'DVSS', right=True)
+    # [A] input buffer: vin = ana, vfbp / vfbn tied to outp / outn
+    s.dev('Xa', 1600, -420)
+    s.w('ana', 'Xp.ana', (1400, -720), (1400, -440), 'Xa.vin'); s.label(900, -720, 'ana', wire=True)
+    s.w('vcm', (100, -480), 'Xa.vcm'); s.w('vref', (100, -400), 'Xa.vref'); s.w('en_3v3', (100, -360), 'Xa.en_3v3')
+    s.w('DVDD', 'Xa.vdd', (1540, -940)); s.w('DVSS', 'Xa.vss', (1520, -280)); s.label(1520, -280, 'DVSS', right=True)
+    s.w('en_b', 'Xa.en_3v3_b', (1420, -340)); s.label(1420, -340, 'en_b')
+    s.w('outp', 'Xa.vfbp', (1780, -460), (1780, -440)); s.w('outp', 'Xa.voutp', (1900, -440))
+    s.w('outn', 'Xa.vfbn', (1780, -380), (1780, -400)); s.w('outn', 'Xa.voutn', (1900, -400))
+    s.w('en_3v3_b', (100, -320), (180, -320))
+    s.text('en_3v3_b: not connected (the fail-safe enable makes en_b on the ring, s2d_en)', 200, -330, 0.2)
+    # [E] enable and [B] bias, below the buffer
+    s.dev('Xe', 900, -40); s.dev('Xt', 1300, -40)
+    s.w('en_3v3', (700, -360), (700, -40), 'Xe.en_3v3'); s.w('en_3v3', (700, -160), (1140, -160), (1140, 0), 'Xt.en_3v3')
+    s.w('en_b', 'Xe.en_b', (1100, -40), (1100, 40), 'Xt.en_3v3_b'); s.label(1040, -40, 'en_b', wire=True)
+    s.w('iref', (100, -240), (1160, -240), (1160, -120), 'Xt.iref')
+    s.w('DVDD', 'Xe.vdd', (900, -140)); s.label(900, -140, 'DVDD', right=True)
+    s.w('DVDD', 'Xt.vdd', (1300, -200)); s.label(1300, -200, 'DVDD', right=True)
+    s.w('DVSS', 'Xe.vss', (900, 160)); s.w('DVSS', 'Xt.vss', (1300, 160))
+    for n, x in [('vbp', 1580), ('vbpc', 1600), ('vbnc', 1640), ('vbn', 1660)]:
+        px, py = s.P('Xt.' + n)
+        s.w(n, (px, py), (x, py), 'Xa.' + n)
+    # substrate: VSS joins DVSS through the p-substrate
+    s.dev('Rsub', 300, 110, 2, 0)
+    s.w('VSS', (100, 80), 'Rsub.M'); s.w('DVSS', 'Rsub.P', (300, 160))
+    s.write('gf180mcu_IOPadSingle2Diff: single-ended pad in, differential out, outp - outn = 2 (pad - vref), CM = vcm',
+            ['Pad-frame cell on the ring rails DVDD / DVSS (5 V class); VDD only feeds the pad cell; VSS joins DVSS '
+             'through the p-substrate (Rsub, 1 Ohm, LVS: open)',
+             'Xp = s2d_pad_in (gutted analog pad, clamp tie-offs), Xa = s2d_mpdda_pd (matched-pair DDA, gain 2), '
+             'Xt = s2d_bias_tree (from iref), Xe = s2d_en (fail-safe enable on the ring)',
+             'drawn after the IHP sheet sg13cmos5l_IOPadSingle2Diff.sch (same arrangement: pad top left, buffer right, '
+             'bias below); netlist: ../../netlist/source/gf180mcu_IOPadSingle2Diff.spice'])
+
+
+CELLS = {'unit_r2': unit_r2, 's2d_bias_diodes': s2d_bias_diodes, 's2d_en': s2d_en, 's2d_pad_in': s2d_pad_in,
+         's2d_bias_tree': s2d_bias_tree, 'gf180mcu_IOPadSingle2Diff': top}""")
+open(p,'w').write(s)
+E
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/draw_xschem.py s2d_pad_in gf180mcu_IOPadSingle2Diff && python3 -I scripts/check_xschem.py s2d_pad_in gf180mcu_IOPadSingle2Diff 2>&1 | tail -8; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/gf180mcu_IOPadSingle2Diff.sch $S/png/gf180mcu_IOPadSingle2Diff.png 1800
+```
+
+</details>
+
+*[Read gf180mcu_IOPadSingle2Diff.png (in the cloud container; image shown to the assistant).]*
+
+Wired correctly, but the four bias nets have no names (xschem calls them `net1`–`net4`). Adding wire labels on the staircase:
+
+*[Name bias nets; check all sheets (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/draw_xschem.py'
+s=open(p).read()
+s=s.replace("""        s.w(n, (px, py), (x, py), 'Xa.' + n)
+""","""        s.w(n, (px, py), (x, py), 'Xa.' + n); s.label(px + 60, py, n, wire=True)
+""")
+open(p,'w').write(s)
+E
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/draw_xschem.py gf180mcu_IOPadSingle2Diff && python3 -I scripts/check_xschem.py 2>&1 | tail -10; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/gf180mcu_IOPadSingle2Diff.sch $S/png/gf180mcu_IOPadSingle2Diff.png 1800
+```
+
+</details>
+
+*[Find sheets placing changed symbols (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; grep -rlE "(unit_r2|s2d_[a-z_]+|gf180mcu_IOPadSingle2Diff)\.sym" --include=*.sch .. ../../testbenches 2>/dev/null | grep -v "schematic/xschem/\|xschem_draft" | head -20; git log --oneline -3 -- schematic/xschem/gf180mcu_IOPadSingle2Diff.sym | cat
+```
+
+</details>
+
+*[Check what the two testbenches place (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; for f in verification/cace/templates/gf180mcu_IOPadSingle2Diff_tb_input.sch testbenches/xschem/gf180mcu_IOPadSingle2Diff_tb_dc.sch; do echo "== $f $(git log -1 --format='%h %cs' -- $f)"; grep -E "^C \{(unit_r2|s2d_|gf180mcu_IOPadSingle2Diff)" $f | cut -c1-100; done; git show 57651a3 --stat | grep -E "tb_|templates" | head
+```
+
+</details>
+
+*[Check SUMMARY note; negative test of checker (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; grep -n "tb_dc\|testbenches/xschem\|verification/cace" ../../docs/migration/g2-input-pad/SUMMARY.md | head -5; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; N=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/neg; rm -rf $N; cp -r schematic/xschem $N; sed -i '0,/lab=vbnc}/s//lab=vbn}/' $N/s2d_mpdda.sch; grep -c "lab=vbn}" $N/s2d_mpdda.sch; python3 -I scripts/check_xschem.py --sheets $N s2d_mpdda 2>&1 | tail -4
+```
+
+</details>
+
+*[Negative test with a real label change (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; N=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/neg; rm -rf $N; cp -r schematic/xschem $N; python3 - $N/s2d_mpdda.sch <<'E'
+import sys,re
+p=sys.argv[1]; s=open(p).read()
+s2=re.sub(r'(C \{devices/lab_pin\.sym\}[^\n]*?lab=)vbnc\}', r'\1vbn}', s, count=1)
+assert s2!=s; open(p,'w').write(s2); print('changed one lab_pin vbnc -> vbn')
+E
+python3 -I scripts/check_xschem.py --sheets $N s2d_mpdda 2>&1 | tail -4; echo "exit $?"
+```
+
+</details>
+
+Still PASS, so something is off: the changed label sits on the `vbnc` bus, and xschem exits with status 10, which suggests it detected a short. Looking at its netlist:
+
+*[Inspect netlist of the negative test (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=$(ls -dt /var/tmp/check_xschem_* | head -1); ls $D; grep -E "^XCX|^XCY|^XSX|^XCXC" $D/*s2d_mpdda* | cut -c1-80; grep -i "short\|error\|warn" $D/*.log $D/*err* 2>/dev/null | head
+```
+
+</details>
+
+xschem kept the two nets apart, so that label sits on a dead-end stub at the bus end and joins nothing. A cleaner negative test is to rename a net's only label, `n1` → `n9` in `unit_r2`:
+
+*[Negative test: rename a net label (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; N=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/neg; rm -rf $N; cp -r schematic/xschem $N; sed -i 's/lab=n1}/lab=n9}/' $N/unit_r2.sch; grep -c "lab=n9" $N/unit_r2.sch; python3 -I scripts/check_xschem.py --sheets $N unit_r2 2>&1 | tail -5; echo "exit ${PIPESTATUS[0]}"; grep -n "2480 -480\|lab=vbnc" schematic/xschem/s2d_mpdda.sch | head -4
+```
+
+</details>
+
+The checker catches a renamed net (exit 1, both resistors flagged), so the PASS results are meaningful. Checking what's in the sheet folder before committing:
+
+*[List sheet folders, git status, SUMMARY section 6 (in the cloud container; 69 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; ls schematic/xschem schematic/xschem_draft; git status --short schematic scripts | head -30; sed -n '/^## 6. Schematics/,/^## 7/p' ../../docs/migration/g2-input-pad/SUMMARY.md
+```
+
+</details>
+
+Rendering the final PNGs of all eight sheets into the notes folder (the design tree stays clean) and saving the round-trip log:
+
+*[Render final PNGs and check log into notes (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; N=/home/user/sudel/sudelbuecher/logs/migration/g2-input-pad/xschem_drawn; mkdir -p $N; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; for c in unit_r2 s2d_bias_diodes s2d_en s2d_pad_in s2d_bias_tree s2d_mpdda s2d_mpdda_pd gf180mcu_IOPadSingle2Diff; do w=1800; [ $c = s2d_mpdda ] && w=2600; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/$c.sch $N/$c.png $w; rm -f $N/$c.svg; done; python3 -I scripts/check_xschem.py --log $N/check_xschem.log > /dev/null 2>&1; tail -3 $N/check_xschem.log; ls -la $N | awk '{print $5, $9}'
+```
+
+</details>
+
+*[Render final PNGs and check log into notes (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; N=/home/user/sudel/sudelbuecher/logs/migration/g2-input-pad/xschem_drawn; mkdir -p "$N"; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; for c in unit_r2 s2d_bias_diodes s2d_en s2d_pad_in s2d_bias_tree s2d_mpdda s2d_mpdda_pd gf180mcu_IOPadSingle2Diff; do w=1800; [ $c = s2d_mpdda ] && w=2600; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/$c.sch "$N/$c.png" $w; rm -f "${N:?}/${c:?}.svg"; done; python3 -I scripts/check_xschem.py --log "$N/check_xschem.log" > /dev/null 2>&1; tail -3 "$N/check_xschem.log"; ls -la "$N" | awk '{print $5, $9}'
+```
+
+</details>
+
+All eight are rendered. Here is the top sheet:
+
+*[Called SendUserFile (2 lines of output).]*
+
+*[Update docs; stage drawn sheets (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+import re
+p='../../docs/migration/g2-input-pad/SUMMARY.md'
+s=open(p).read()
+a=s.index('## 6. Schematics'); b=s.index('## 7. Open problems')
+s=s[:a]+'''## 6. Schematics
+
+`schematic/xschem/`: **drawn sheets** (wires, analog style; owner's request 2 Dec) and symbols for `unit_r2`,
+`s2d_bias_diodes`, `s2d_en`, `s2d_pad_in`, `s2d_bias_tree`, `s2d_mpdda`, `s2d_mpdda_pd`, `gf180mcu_IOPadSingle2Diff`.
+Layout after the IHP sheets of `tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single` (branch `claude/c5-slot7-schematics`,
+2c1903e): `s2d_mpdda` and `s2d_mpdda_pd` carried over by `scripts/port_ihp_sheet.py` (same placement and wires,
+gf180mcuD devices; the load caps are `cap_nmos_06v0`, the IHP dummies removed, the sink dummies MDS1 / MDS2 added;
+TPN / TNN mirrored because the IHP sheet has their drain and source the other way round than its netlist), the others
+drawn by `scripts/draw_xschem.py` in the same style (`unit_r2` after the IHP `unit_r2` of the output pad, the top
+sheet in the arrangement of the IHP top sheet; `s2d_en`, `s2d_bias_tree`, `s2d_bias_diodes`, `s2d_pad_in` have no IHP
+counterpart). The symbols of `unit_r2`, `s2d_mpdda`, `s2d_mpdda_pd` and the top cell have the IHP pin geometry.
+Labels only where a wire would cross a whole signal bundle (block supplies in the top sheet, `en_b` at Xa, resistor
+bodies in `s2d_pad_in`). Once edited by hand, a sheet is the source; do not rerun the generators over it.
+Round trip: `python3 -I scripts/check_xschem.py` netlists each sheet with xschem and compares device by device with
+`netlist/source`: **8 of 8 equal** (notes `xschem_drawn/check_xschem.log`, PNGs `xschem_drawn/<cell>.png` on
+`sudel_buecher`); negative test: a renamed internal net (`n1` -> `n9` in `unit_r2`) fails with 2 differences. xschem
+exits with status 10 on three correct sheets while writing complete netlists. The label-only drafts of
+`scripts/gen_xschem.py` now go to `schematic/xschem_draft/` (not committed; 8 of 8 equal as well).
+
+'''+s[b:]
+open(p,'w').write(s)
+p='README.md'
+s=open(p).read()
+s=s.replace("- `schematic/xschem/`: sheets and symbols drawn from the netlists (see SUMMARY.md for their check status).",
+"- `schematic/xschem/`: drawn sheets and symbols (`scripts/draw_xschem.py`, `scripts/port_ihp_sheet.py`; round trip\n  `scripts/check_xschem.py`, SUMMARY.md section 6). Label-only drafts: `scripts/gen_xschem.py` -> `schematic/xschem_draft/`.")
+open(p,'w').write(s)
+E
+grep -n "xschem" README.md | head; printf '*.sch\n*.sym\n' > schematic/xschem_draft/.gitignore; cd /home/user/gf180_cm_ip__single2diff2single; git add macros/gf180mcu_IOPadSingle2Diff/schematic macros/gf180mcu_IOPadSingle2Diff/scripts/draw_xschem.py macros/gf180mcu_IOPadSingle2Diff/scripts/port_ihp_sheet.py macros/gf180mcu_IOPadSingle2Diff/scripts/gen_xschem.py macros/gf180mcu_IOPadSingle2Diff/scripts/check_xschem.py macros/gf180mcu_IOPadSingle2Diff/README.md docs/migration/g2-input-pad/SUMMARY.md; git status --short | head -30
+```
+
+</details>
+
+Before committing, checking whether anyone (you, for the `unit_r2` edit) pushed to the branch meanwhile:
+
+*[Check remote branch for new commits (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git fetch -q origin claude/g2-input-pad && git log --oneline HEAD..origin/claude/g2-input-pad | cat; git log --oneline -1 origin/claude/g2-input-pad | cat
+```
+
+</details>
+
+*[Commit and push drawn sheets (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git commit -q -m "g2-input-pad: drawn xschem sheets (wires, analog style) for the input pad and its blocks
+
+Owner's request: human-readable sheets after the IHP input pad sheets
+(sg13cmos5l_cm_ip__single2diff2single, claude/c5-slot7-schematics 2c1903e).
+s2d_mpdda and s2d_mpdda_pd carried over by scripts/port_ihp_sheet.py (gf180mcuD
+devices, cap_nmos_06v0 loads, IHP dummies removed, MDS1/MDS2 added); unit_r2,
+s2d_bias_diodes, s2d_en, s2d_pad_in, s2d_bias_tree and the top sheet drawn by
+scripts/draw_xschem.py. Round trip 8 of 8 equal to netlist/source. The label
+drafts of gen_xschem.py move to schematic/xschem_draft/ (not committed).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg" && git push origin claude/g2-input-pad 2>&1 | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+Pushed `d2d92dc`. Notes, RUNLOG and chat log next:
+
+*[RUNLOG, chat log export, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; cat >> sudelbuecher/logs/migration/g2-input-pad/RUNLOG.md <<'E'
+- Owner (via coordinator): drawn xschem sheets. Skill xschem-analog-schematic loaded. IHP templates from
+  sg13cmos5l_cm_ip__single2diff2single claude/c5-slot7-schematics 2c1903e (identical on c3/slot7-stage-a), rendered
+  with gf180 stand-in symbols (same FET pin geometry). s2d_mpdda / s2d_mpdda_pd ported (port_ihp_sheet.py), other six
+  drawn (draw_xschem.py). Fixes on the way: sa/sb need lab_wire; cap gates and vbn-to-dummy route; IHP dummy block and
+  stubs removed; TPN/TNN D/S swapped in the IHP sheet (mirrored rot 2 flip 1). Round trip 8/8 (xschem_drawn/
+  check_xschem.log), negative test n1 -> n9 fails with 2 differences. PNGs xschem_drawn/*.png. Committed d2d92dc.
+  Not touched: testbenches/xschem/*_tb_dc.sch and verification/cace/templates/*_tb_input.sch (stale October files,
+  already listed in SUMMARY open problem 6) place the top symbol, whose pins changed.
+E
+T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg claude-opus-5-5 | tail -1; sed -i 's/cm\.hardware/<email-local-part>/g' $T; grep -c "cm\.hardware\|@gmail\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: drawn xschem sheets (PNGs, round-trip log), RUNLOG; chatlog export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1

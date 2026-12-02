@@ -203,3 +203,25 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
   slot FAILs on the 7 s16_an_0 labels. First version compared merged Metal3 incl. the routes; clipped to the pin
   window at the edge. Noted to h-harness: its s16_an_0 rectangles are 0.265 um apart (Metal3 space 0.28).
   Pushed f9fb151; told coordinator and h-harness.
+
+## 2026-12-02 14:32 to 14:50 free-area map for the standard 75 um pads
+
+- Change of course (owner 15:30 UTC per COMMON_RULES 2; coordinator 14:32): 75 um gutted pads, overflow into the slot.
+  Asked: free-area map, distances to the pad pins, movable blocks, 75 um pin positions. No layout change.
+- 75 um pins: LEFs of h-harness's fallback variant (core-side Metal2 pins at pad x 20, 25, ...) = the art slot's labels
+  (0033b25) for all 13; s16_an_0 moves to y 282..312 (5 um pitch), s16_an_1 unchanged.
+- free_area.py: raster 0.5 um, halo 1 um, any layer except PR / labels / PMNDMY / NDMY; aloisius_art whole; maximal
+  rectangles greedy; distances Manhattan and BFS around aloisius_art. 389 000 um2 free outside the box, 3 710 under it.
+  Near the pads: ~32 000 um2 by the input pad's new pins, ~14 000 by the output pad's; s16_ctrl compaction would free
+  ~60 000 um2. FREE_AREA.md + map pushed 57a84ad; reported.
+
+## 2026-12-02 14:42 to 15:05 feasibility: wide pads' circuits into the slot, stock 75 um pads
+
+- Archive branch claude/archive-wide-pads-20261202: each wide pad's circuit is one top-level cluster, 153 x 282 um
+  (8 221 / 8 263 um2 COMP+poly). The gutted pad cells' base (asig_in_base / asig_out_base) hold the driver blocks
+  comp018green_out_paddrv_16T / _24T (~8 300 um2 each, the output stage of the output pad) and the CDM block.
+- Stock gf180mcu_ocd_io__asig_5p0 LEF: ASIG5V on 8 Metal2 strips (2.54 um) at pad x 15.34..59.66 -> slot y 272.7..317
+  / 102.7..147 with the 75 um frame mapping.
+- As drawn: only the input amplifier fits near the west side (O1); compact re-layout: both fit by their pins (O5/O16;
+  below aloisius_art after s16_ctrl compaction, O9). 28 mA path: no EM data in the PDK install, assumption stated.
+  PADS_INTO_SLOT.md pushed 4ea00165; reported.
