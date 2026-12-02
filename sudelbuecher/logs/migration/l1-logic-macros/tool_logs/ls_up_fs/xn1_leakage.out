@@ -1,0 +1,7 @@
+Vgs 0.0: XN1 current max 0.061 nA (ff 125 C, Vds 5.5)
+Vgs 0.2: XN1 current max 2.701 nA (ff 125 C, Vds 5.5)
+Vgs 0.3: XN1 current max 17.091 nA (ff 125 C, Vds 5.5)
+Vgs 0.4: XN1 current max 94.378 nA (ff 125 C, Vds 5.5)
+Vgs 0.5: XN1 current max 429.334 nA (ff 125 C, Vds 5.5)
+vddh 3.0: leaker / XN1(0.3 V) worst 7.0 at ff 125 C (leaker 84 nA, XN1 12.09 nA); leaker min 49 nA, max 143 nA
+vddh 5.5: leaker / XN1(0.3 V) worst 19.3 at ff 125 C (leaker 331 nA, XN1 17.09 nA); leaker min 223 nA, max 581 nA

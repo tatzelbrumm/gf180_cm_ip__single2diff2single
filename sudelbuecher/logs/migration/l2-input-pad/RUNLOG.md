@@ -94,3 +94,38 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   testbench's missing source resistance), open problems rewritten; BACKANNOTATION.md item 6 now nsink_s2d_el.
   Pushed d290e00.
 - Chat log re-exported (the exporter follows the transcript across the compaction: all turns from 18:48).
+
+## 2026-12-02 03:21-04:15 UTC: finalizing round (coordinator's message of 03:21)
+
+- Merged `migration` @ ab703f3 (L2 task "Finalizing the layouts"; g1-test-decks' template fix 6b5a4d9).
+- Module layouts moved to `layout/klayout/` (git mv), integration primitives to `layout/klayout/prims/`; pushed
+  616fa52. Asked the coordinator about the rail cells' names (no answer yet; chose `*_wr<lo>_<hi>`).
+- `make_pad_lohi.py`: pad with lo / hi rails-only stripes and the VSS tap ring (3LM_METAL_RAIL: COMP, p+, contacts,
+  Metal1) moved to the cell edges, cells renamed. wr4_4 and wr4_3: rails one net each, plain Magic/netgen LVS match,
+  DRC 0 (`verification/pad_wr4_*`).
+- Compaction to 4 + 3 stripes (145 um), `build_pad_compact.py`:
+  - Placement works: the 2-unit array straddles the right pad edge, its Metal2 gap 71.55..76.54 holding the
+    DVDD/DVSS straps; IP beside it; tree and nen turned in D0 with gap-wire Via2 drops; EH cells left-aligned at
+    75.9 with an east corridor.
+  - Routing fails in the corridor beside the bias tails (22.5 um) and fold cascodes (22.8 um): 7 tracks for 9 nets
+    in every stack order tried. Variant with the cascodes at the bottom dropping x / y / outputs onto the bottom
+    band: the low strip's sink taps then have no solution (the sink buses would cross the long x / y segments).
+  - Stopped there; FLOORPLAN.md 0.4 lists the ways out (two-row tails or cascodes, Metal1 corridor).
+- Delivered layout rebuilt on the wr4_4 pad. The contact check found DVDD-VSS shorted: the tails' east DVDD tap
+  touched the new ring's Metal1 at x 114.59. Also 4 x M1.2a at the sink / capl west taps (0.2 um from the ring).
+  Fixed: tails tap on the west side, west taps 0.15 um further in. Then DRC 0 / 743, all decks only die coverage
+  (DCF.1a 4, PL.8, M1.4, M2.4), LVS match 97 / 40, contacts PASS, check_conn 0 / 0. Pushed 019c90e.
+- Re-extracted (592 C); typical deck rerun on pex and src with g1's fixed templates (loads 0.5 pF now really
+  there), started about 03:45.
+- 03:45-04:04 deck rerun (fixed templates, loads 0.5 pF): extracted 79 / 7, source 84 / 2. BW 2.37 -> 1.82 MHz,
+  PM 88 / 75 deg, settling <= 313 / 409 ns; shared fails INL and range at 5 V (design); enable rows Error on pex only
+  (cap_nmos_06v0). The step test on the source netlist runs now. Pushed 69d0c6e; coordinator told.
+- 04:03 coordinator: symmetric absorption only (owner), keep 4 + 4 (155 um); 145 um stays unfinished; *_wr4_4
+  names fine. 04:05-04:15: found 16 unreferenced primitive top cells in the layout GDS (since the first wide
+  layout) -> pruned in flatten_primitives (XOR 0); DRC 0, LVS match, contacts PASS again. Free width at 4 + 4 and the
+  sink size for 3 + 3 (<= 24.5 x 113 um) in SUMMARY.md.
+- 04:30 coordinator / h-harness: 16 extra PR boundaries (0/0) in the top cell (the flattened primitives'). Fixed in
+  flatten_primitives (one 0/0 box, -40,0;115,350); XOR 0 on every other layer against migration's layout; DRC 0,
+  LVS match, contacts PASS; harness fork wide-custom-pads-cm @ fed8813 pad_edge_check.py --pins --absorb 4,4:
+  EDGE_SUMMARY ok (2 EDGE_WARN: Metal2 VSS strips absent at the wide edges, as in the fill10_rails filler).
+  Pushed 4163601 + merge of migration 5da1063.

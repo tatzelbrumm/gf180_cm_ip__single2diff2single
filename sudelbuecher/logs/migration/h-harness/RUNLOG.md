@@ -95,3 +95,19 @@ Session `h-harness`, branch `claude/h-harness` of `tatzelbrumm/gf180_cm_ip__sing
   errors" (nets 10 = 10, 11 = 11; the merged *_dss fingers 12->5, 8->1); top level 189 = 189 devices, 264 vs 265 nets
   = run 4 (vdd3v3 / vss3v3). outputs/wide/.
 - 23:0x commit e0c1cac (wide package, fallback_75um, split removed), SUMMARY section "wide pads"; coordinator told.
+
+## 2026-12-02 run 6 (owner's request via coordinator), see run6_bundles/README.md
+- 23:51 start (fresh clone slot16-wide-gutted-pads 7019c7a); stage 1 published 00:2x; extract-top first attempt
+  aborted (Magic FD_SETSIZE, open-file limit), rerun with ulimit -n 1024; stage 2/2b 00:40; container restart 01:45
+  killed drc-final; restart stopped on the owner's word; stage 3 final 02:00 with tag chipalooza_logs_run6_final_20261202T0151.
+
+## 2026-12-02 04:06-04:35 real input pad (coordinator)
+- Views by scripts/harness/make_pad_views.py (new): box and pin-label fixes found on the way (raw bbox -40.16..115.16
+  rejected by the box rule; whole-wire pin labels would move the frame strap by 253 um). Round trip XOR identical,
+  view LVS match. Commits d2e5b0f, 0f69882.
+- wide-custom-pads-cm head 62f46b9 refuses all wide pads (code not changed by that commit); test on
+  slot16-wide-gutted-pads: real pad CUSTOM_OK, pad-frame LVS cell match (7 symmetries), one net per bus.
+  outputs/real_input_pad/.
+
+## 2026-12-02 04:30-04:55 rerun on wide-custom-pads-cm fed8813 (real input pad): see SUMMARY; outputs/real_input_pad_fed8813/. Abutment check of that branch is 75 um only.
+- 04:55 abutment check of wide-custom-pads-cm ba94c12: all 5 pads CUSTOM_OK (3 WIDE 4+4); with a pad-only dir (symlinks to the 5 pad .mag) custom_bad 0; with the full mag dir the 8 sub-cells are CUSTOM_BAD (not pads).

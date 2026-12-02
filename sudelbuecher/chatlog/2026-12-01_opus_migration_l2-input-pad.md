@@ -8,7 +8,7 @@ Session `session_01XU3KH9Y3CqVN3kg7ddedhE`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 01:02; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 05:32; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -4744,12 +4744,2494 @@ cd /home/user/sudel && sed -n 1,40p sudelbuecher/chatlog/export_chatlog.py; grep
 
 Updating the notes branch: chat-log export (the transcript went through a compaction, so checking the export reaches the early turns), RUNLOG, then a message to the coordinator.
 
-*[Export chat log to scratch and compare (in the cloud container).]*
+*[Export chat log to scratch and compare (in the cloud container; 15 lines of output).]*
 
 <details><summary>command</summary>
 
 ```sh
 cd /home/user/sudel && J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl; O=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/chat_new.md; python3 -I sudelbuecher/chatlog/export_chatlog.py $J $O "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -3; grep -c '^## Turn' $O sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md; grep '^## Turn' $O | head -3; grep '^## Turn' $O | tail -3; wc -c $O sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md; grep -n 'Exported through' $O
+```
+
+</details>
+
+*[Check turn headers and user texts in export (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+O=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/chat_new.md; for t in 2 3 4 5 6; do n=$(grep -n "^## Turn $t " $O | cut -d: -f1); sed -n "$((n)),$((n+6))p" $O | cut -c1-250; echo ...; done; grep -c -i 'summary:' $O
+```
+
+</details>
+
+*[Update notes, chat log, push sudel_buecher (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && L=sudelbuecher/logs/migration/l2-input-pad; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cp $S/chat_new.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md
+python3 - <<'EOF'
+p="sudelbuecher/chatlog/README.md"
+s=open(p).read()
+old="then the wide pad (155 um) with the whole amplifier. Design on branch `claude/l2-input-pad`, notes `../logs/migration/l2-input-pad/`."
+assert old in s
+s=s.replace(old,"then the wide pad (155 um) with the whole amplifier (DRC clean, LVS match, contacts PASS, Magic extraction, typical deck on extracted and source netlist; transient errors traced to the `cap_nmos_06v0` load model). Design on branch `claude/l2-input-pad`, notes `../logs/migration/l2-input-pad/`.")
+open(p,"w").write(s)
+EOF
+mkdir -p $L/wide/transient_diag; for f in a d i j k l; do cp $S/en/$f.log $L/wide/transient_diag/; done; cp $S/en/tb_a.spice $L/wide/transient_diag/tb_enable_pex.spice; cp $S/en/tb_l.spice $L/wide/transient_diag/tb_tran_src_lincl.spice; du -sh $L/wide/transient_diag
+cat > $L/wide/transient_diag/README.md <<'EOF'
+# Transient errors of the deck (enable on pex, step on src): the scratch runs
+
+All with the deck's testbenches as CACE wrote them (`_work/pex_typ/runs/.../enable_params/run_0/tb_enable.spice`,
+`_work/src_typ/runs/.../tran_params/run_0/tb_tran.spice`), only the DUT include or one option changed.
+
+| Log | Netlist | Change | Result |
+| --- | --- | --- | --- |
+| a.log | extracted (pex) | none | Timestep too small at 50.8 ps, vcm#branch |
+| d.log | extracted, all 592 wiring capacitors removed | - | runs: t1 1.824 us (enable at 1 us), vd_end 0.5002 V, Iio_on 95.57 uA |
+| i.log | extracted, the 2 cap_nmos_06v0 loads as linear 0.22 pF | - | runs: t1 1.576 us, vd_end 0.5002 V, Iio_on 95.57 uA |
+| j.log | extracted | method=trap | Timestep too small at 52 ps |
+| k.log | extracted | cshunt=1e-18 | Timestep too small at 2.3 ps |
+| l.log | source, loads linear 0.22 pF (step test) | - | runs: vlo -0.4995 V, vhi 0.5002 V, t10 1.004 us, t90 1.052 us |
+
+Earlier (RUNLOG): rshunt=1e12, gmin, the vcm wiring capacitors removed: all still fail. A run with `tran 1p 48p`
+and `save all` fails at 7.5e-17 s; between t = 0 and that point only the internal currents of the two
+cap_nmos_06v0 instances move (cc_moscap -1.1e-4 A, next to gc_moscap -1.2e9 A).
+EOF
+cat >> $L/RUNLOG.md <<'EOF'
+
+## 2026-12-02 00:00-01:05 UTC: the transient errors, first criteria, SUMMARY
+
+- Enable test on the extracted netlist: `tran 1p 48p` with `save all` fails at 7.5e-17 s already; only the internal
+  currents of the two load capacitors (`cap_nmos_06v0`, PDK model c='...tanh(v(1,2))...', ngspice-47 builds a 1 F
+  auxiliary capacitor and a 1e9 controlled source) move: cc_moscap -1.1e-4 A next to gc_moscap -1.2e9 A.
+- The source netlist's step test (deck run of 23:25) fails the same way ("Timestep too small", vcm#branch, at
+  2.4-3.0 us). Linear 0.22 pF in place of the two MOS capacitors: both tests run (scratch logs in
+  `wide/transient_diag/`). method=trap and cshunt do not help. Delta-debugging over the wiring capacitors stopped
+  (cause found).
+- Diagnostic deck run, models `pexlin` / `srclin` (`scripts/sim_l2/lincl.py`), `-p enable_params tran_params`:
+  every row passes; enable 0.576-0.904 us (pex) / 0.577-0.597 us (src), limit 3 us; step rise 91 / 47 ns,
+  settling 194-197 / 99-101 ns, CM deviation 31.8-41.2 / 23.6-33.8 mV (limit 50). Not an acceptance result.
+- SUMMARY.md: first criteria 1 (headroom at 3.0 V: range 1.080-1.189 V, swing 0.976-1.284 V, passes) and 3 (fault
+  cases: only the pad's diodes conduct; the 1752 / 3932 A of the "DVDD held at 0 V through 1 mOhm" case is the
+  testbench's missing source resistance), open problems rewritten; BACKANNOTATION.md item 6 now nsink_s2d_el.
+  Pushed d290e00.
+- Chat log re-exported (the exporter follows the transcript across the compaction: all turns from 18:48).
+EOF
+git add -A sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md sudelbuecher/chatlog/README.md $L && git commit -q -m "l2-input-pad: RUNLOG (transient errors traced to cap_nmos_06v0 loads), scratch logs, chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD 2>&1 | tail -2; git push -q origin HEAD:sudel_buecher 2>&1 | tail -2; git log --oneline -2 | cat
+```
+
+</details>
+
+*[Confirm sudel_buecher push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git log --oneline -1 origin/sudel_buecher | cat
+```
+
+</details>
+
+*[Find the coordinator's session id (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -o '"name":"mcp__claude-code-remote__send_message","input":{"session_id":"[^"]*"' /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl | sort | uniq -c; grep -o 'session_id[^,]\{0,80\}' /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl | grep -i -v 01XU3K | sort | uniq -c | head
+```
+
+</details>
+
+*[List earlier sent messages and senders (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl; python3 - "$J" <<'EOF'
+import json,sys
+for l in open(sys.argv[1]):
+    r=json.loads(l)
+    c=r.get("message",{}).get("content")
+    if isinstance(c,list):
+        for b in c:
+            if b.get("type")=="tool_use" and "send_message" in b.get("name",""):
+                print(r["timestamp"], b["input"]["session_id"], b["input"]["message"][:120].replace("\n"," "))
+EOF
+grep -o 'from-session[^<]\{0,120\}\|from_session[^<]\{0,120\}\|<cross-session-message[^>]*>' $J | sort | uniq -c | head
+```
+
+</details>
+
+Sending the results to the coordinator. First checking their last messages for anything still open.
+
+*[Show distinct cross-session messages received (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl; python3 - "$J" <<'EOF'
+import json,sys,re
+out=[]
+for l in open(sys.argv[1]):
+    r=json.loads(l)
+    s=json.dumps(r.get("message",{}).get("content",""))
+    for m in re.finditer(r'<cross-session-message from-session=\\"(session_\w+)\\">(.*?)</cross-session-message>', s):
+        out.append((r.get("timestamp"), m.group(1)[-6:], m.group(2)))
+seen=set()
+for t,sid,txt in out:
+    if txt in seen: continue
+    seen.add(txt)
+    print(t, sid, txt.encode().decode('unicode_escape')[:600].replace("\n"," "), "\n")
+EOF
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 4 to completed.  
+Set task 5 to completed.]*
+
+The input pad layout passes DRC, LVS and the pad-contact check. It is extracted, and the test deck has run on the extracted netlist at the typical corner. One deck test, the enable test, still stops in the simulator on the extracted netlist. The cause is the PDK model of the two built-in load capacitors (`cap_nmos_06v0`), not the layout.
+
+**Deck, typical corner, layout against schematic:** both netlists score 79 pass and 7 not passed.
+- DC behaviour matches to 3–4 digits: gain 1.99935, INL ≤ 1.12 mV at 3.0/3.3 V, ring current about 96 µA.
+- The wiring adds about 170 fF per output. Bandwidth drops from 7.5 to 3.85 MHz, still well above the 1 MHz limit.
+- The common-mode phase margin rises from 54.3° (fails the 55° limit in the schematic) to 62.0°.
+- Two failures appear in both netlists, so they are design issues for `g2-input-pad`:
+  - INL at 5.0/5.5 V is 6.0–6.4 mV (limit 2 mV).
+  - The input range at 5 V reaches 1.41 V (proposed limit 1.515 V).
+
+**Simulation errors:** the enable test on the extracted netlist and the step test on the source netlist both stop with "Timestep too small" (`vcm#branch`).
+- Replacing the two load capacitors with linear 0.22 pF makes both tests run. In that diagnostic run every row passes: enable 0.58–0.90 µs (limit 3 µs), settling about 195 ns, common-mode deviation ≤ 41 mV.
+- Changing the integration method or the shunt and gmin options did not help.
+- The diagnostic run is not an acceptance result. The fix belongs to `g2-input-pad` (the load capacitor) or `g1-test-decks` (the deck); I changed neither.
+
+**The three first criteria:**
+1. **Headroom at 3.0 V passes:** input range up to 1.080–1.189 V against a 1.0 V limit, usable swing 0.98–1.28 V.
+2. **At 5.5 V** no device sees more than 5.5 V, and all are 6 V devices.
+3. **Pad pin outside the rails or ring unpowered:** only the pad's own diodes conduct, and with the ring unpowered the outputs stay below 1 µV. In one case the deck holds DVDD at 0 V through 1 mΩ and reports 1752 A / 3932 A. That number comes from the testbench, which has no source resistance there; it only shows the diode conducts.
+
+**Still open:**
+- Corner deck and Monte Carlo on the extracted netlist: not run. A typical run takes about 16 minutes per netlist.
+- The harness views' edge and abutment checks belong to `h-harness` and `g1-pad-devices`.
+
+Everything is pushed: the design work is on `claude/l2-input-pad` at `d290e00`, and the run log, scratch logs and re-exported chat log are on `sudel_buecher` at `af8cf1a`. The coordinator has the same summary. The full write-up is `docs/migration/l2-input-pad/SUMMARY.md`.
+
+## Turn 7 — 2026-12-02 01:03
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+I've stopped, as the coordinator asked because of a usage limit that resets at 03:00 UTC. Nothing is left uncommitted: the design work is on `claude/l2-input-pad` at `d290e00`, and the notes and chat log are on `sudel_buecher` at `af8cf1a`.
+
+When the coordinator resumes this session after the reset, the next round is:
+1. **Compaction pass:** share rings, taps, wells and dummies between neighbouring blocks where their potentials agree, and list each merge with the area it saves.
+2. **Corner deck and Monte Carlo** on the extracted netlist.
+
+The simulator problem with the load capacitors (`cap_nmos_06v0`) has gone to the `g2-input-pad` session, so it is no longer this session's to fix.
+
+## Turn 8 — 2026-12-02 04:21
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator has resumed this session with the finalizing round. Starting by merging `migration` and reading the new task section.
+
+*[Fetch and merge migration (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status -sb | head -3 && git fetch -q origin migration && git log --oneline HEAD..origin/migration | head -30 && git merge --no-edit origin/migration 2>&1 | tail -5
+```
+
+</details>
+
+*[Read the finalizing-layouts section (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -1 | cat && awk '/^## .*Finaliz/,0' docs/launch/L2_integration_TASK.md | head -120
+```
+
+</details>
+
+*[Survey layout scripts and folders (in the cloud container; 66 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff; wc -l $M/scripts/layout/*.py $M/scripts/layout/*.sh; ls $M/layout/ $M/layout/gds $M/layout/prims 2>/dev/null; ls macros/gf180_cm_io/layout/ macros/gf180_cm_io/scripts/ | head -40
+```
+
+</details>
+
+*[Check pad variants and generator options (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/gf180_cm_io/layout/variants | head -30; ls macros/gf180mcu_IOPadSingle2Diff/layout/klayout macros/gf180mcu_IOPadSingle2Diff/layout/magic; grep -n -i 'absorb\|def \|argv\|w4_4\|_w' macros/gf180_cm_io/scripts/make_pad_layouts.py | head -40
+```
+
+</details>
+
+*[Read pad generator widen logic (in the cloud container; 77 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,45p macros/gf180_cm_io/scripts/make_pad_layouts.py; sed -n 87,118p macros/gf180_cm_io/scripts/make_pad_layouts.py
+```
+
+</details>
+
+*[Read build_pad_wide.py (in the cloud container; 200 lines of output).]*
+
+*[Print placed primitive outlines and areas (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 - <<'EOF' 2>&1 | tail -30
+import sys; sys.path.insert(0,"macros/gf180mcu_IOPadSingle2Diff/scripts/layout")
+import build_pad_wide as W
+w=W.Wide(W.SINK_DEFAULT); w.build(place_only=True)
+tot=0
+for k,v in w.i.items():
+    a=(v.x1-v.x)*(v.y1-v.y); tot+=a
+    print(f"{k:6s} x {v.x:8.2f}..{v.x1:8.2f}  y {v.y:7.2f}..{v.y1:7.2f}  w {v.x1-v.x:6.2f} h {v.y1-v.y:6.2f}  A {a:7.0f}")
+print("total", round(tot))
+EOF
+```
+
+</details>
+
+*[Read FLOORPLAN section 0 (in the cloud container; 79 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,80p docs/migration/l2-input-pad/FLOORPLAN.md
+```
+
+</details>
+
+*[Find free zone coordinates in the room map (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i -E 'D0|D1|D2|D3|free|zone|strip|stripe' macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md | head -60
+```
+
+</details>
+
+*[Read cdm_right and wide-pad room-map sections (in the cloud container; 107 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 112,215p macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md; ls -la macros/gf180_cm_io/layout/variants/cdm_right/
+```
+
+</details>
+
+*[Find references to 5LM_METAL_RAIL (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn -i '5LM_METAL_RAIL' --include=*.md --include=*.py --include=*.tcl . 2>/dev/null | grep -v '^./sudel' | head -20
+```
+
+</details>
+
+*[Inspect the rail subcell of the wide pad (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read("macros/gf180_cm_io/layout/gf180_cm_io__asig_in_w4_4.gds.gz")
+top=[c for c in ly.top_cells()][0]; print("top", top.name, top.dbbox())
+for c in ly.each_cell():
+    if "RAIL" in c.name.upper() or "fill10" in c.name:
+        print(c.name, c.dbbox())
+        for li in ly.layer_indexes():
+            if not c.shapes(li).is_empty():
+                inf=ly.get_info(li); r=kdb.Region(c.shapes(li)); print("   ", inf, r.count(), r.bbox().to_dtype(ly.dbu))
+# where is the rail cell instanced
+for inst in top.each_inst():
+    print("inst", inst.cell.name, inst.dtrans)
+EOF
+```
+
+</details>
+
+*[Read the tap ring geometry of the rail cell (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read("macros/gf180_cm_io/layout/gf180_cm_io__asig_in_w4_4.gds.gz")
+c=ly.cell("3LM_METAL_RAIL")
+for l in [(22,0),(31,0),(34,0),(0,0)]:
+    li=ly.find_layer(*l)
+    for s in c.shapes(li).each(): print(l, s.dbox if s.is_box() else s.dpolygon)
+r=kdb.Region(c.shapes(ly.find_layer(33,0)))
+print("contacts", r.count(), "x range", r.bbox().to_dtype(ly.dbu))
+# contacts per side
+import collections
+xs=collections.Counter(); 
+for p in r.each():
+    b=p.bbox().to_dtype(ly.dbu); 
+    side = "L" if b.right<1 else "R" if b.left>74 else "B" if b.top<66.5 else "T" if b.bottom>348.5 else "?"
+    xs[side]+=1
+print(xs)
+# who instantiates 3LM
+for cc in ly.each_cell():
+    for i in cc.each_inst():
+        if i.cell.name.endswith("LM_METAL_RAIL") or i.cell.name.startswith("5LM"):
+            print(cc.name, "->", i.cell.name, i.dtrans)
+EOF
+```
+
+</details>
+
+*[Look for related pad-cell work and branches (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -8 origin/migration -- macros/gf180_cm_io | cat; grep -rn -i 'enclos' docs/launch/*.md docs/migration/coordinator/*.md 2>/dev/null | head -10; git branch -r | head -40
+```
+
+</details>
+
+*[Find references to the layout folders (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff; grep -rn -E 'layout/gds|layout/prims|"prims"|/gds/' $M/scripts $M/verification/acceptance/*.yaml $M/verification/acceptance/models 2>/dev/null | grep -v -E 'nmos_primitives/layout/gds|passives/layout/gds"?\)?' | cut -c1-180; echo; grep -rln -E 'gf180mcu_IOPadSingle2Diff/layout/(gds|prims)' --include=*.md --include=*.py --include=*.sh --include=*.yaml --include=Makefile . | grep -v sudel | head -20
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).  
+Created task "Move module layouts to layout/klayout/ and fix script paths".  
+Created task "Stretto/compaction pass: narrower wide pad, merges with area saved".  
+Created task "Back-annotation, SUMMARY, push, chat log, report to coordinator".]*
+
+Moving the module layouts into `layout/klayout/` now (step 1), then the compaction.
+
+*[git mv layouts and rewrite paths (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff; git mv $M/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz $M/layout/klayout/ && git mv $M/layout/gds/s2d_pad_in.gds.gz $M/layout/klayout/ && git mv $M/layout/prims $M/layout/klayout/prims && ls $M/layout $M/layout/klayout; ls -a $M/layout/gds $M/layout/magic 2>&1 | head
+grep -rl -E 'gf180mcu_IOPadSingle2Diff/layout/(gds|prims)|layout/prims/' $M/scripts docs/migration/l2-input-pad $M/verification/acceptance/models/*.spice | xargs sed -i -E 's#gf180mcu_IOPadSingle2Diff/layout/gds/#gf180mcu_IOPadSingle2Diff/layout/klayout/#g; s#gf180mcu_IOPadSingle2Diff/layout/prims#gf180mcu_IOPadSingle2Diff/layout/klayout/prims#g; s#(^|[ `(])layout/prims/#\1layout/klayout/prims/#g'
+grep -rn -E 'layout/(gds|prims)' $M/scripts docs/migration/l2-input-pad | grep -v -E '(nmos_primitives|passives|po\}|out, "nmos)' | cut -c1-160
+```
+
+</details>
+
+*[Fix rerun paths and review status (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's#\$M/layout/gds/#$M/layout/klayout/#g' docs/migration/l2-input-pad/SUMMARY.md && grep -c 'layout/klayout' docs/migration/l2-input-pad/SUMMARY.md && grep -n 'json\|gds' macros/gf180mcu_IOPadSingle2Diff/scripts/layout/gen_prims.py | head; cat .gitignore | grep -i pycache; git status --short | head -20
+```
+
+</details>
+
+*[Sanity-run builder and LVS netlist writer (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; M=macros/gf180mcu_IOPadSingle2Diff; python3 $M/scripts/layout/build_pad_wide.py --place-only $M/../../../../var/tmp/x.gds.gz 2>&1 | tail -2; python3 $M/scripts/layout/write_lvs_netlist.py 2>&1 | tail -1; git diff --stat -- $M/netlist | cat
+```
+
+</details>
+
+*[Clean stray file and commit the move (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -la /home/var/tmp/x.gds.gz 2>&1; rm -f /home/var/tmp/x.gds.gz; rmdir /home/var/tmp /home/var 2>/dev/null; ls /home; cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadSingle2Diff/layout macros/gf180mcu_IOPadSingle2Diff/scripts macros/gf180mcu_IOPadSingle2Diff/netlist/lvs docs/migration/l2-input-pad macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/models && git status --short | grep -v '^R ' | head; git commit -q -m "l2-input-pad: module layouts moved from layout/gds/ to layout/klayout/ (owner, 03:30), integration primitives to layout/klayout/prims/; script and doc paths follow
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git log --oneline -1 | cat
+```
+
+</details>
+
+*[Push the move commit (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git push -q origin claude/l2-input-pad 2>&1 | tail -1; git log --oneline -1 origin/claude/l2-input-pad | cat
+```
+
+</details>
+
+*[Set task 6 to completed.  
+Set task 7 to in_progress.]*
+
+*[Find full-height Metal gaps in the arrays (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as kdb
+P="macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/"
+for name in ["pmos_unit_array4_g53","pmos_unit_array2_g50","pmos_s2d_ip"]:
+    ly=kdb.Layout(); ly.read(P+name+".gds"); top=ly.top_cells()[0]
+    bb=top.dbbox(); print(name, bb)
+    for lay in [(36,0),(34,0),(21,0)]:
+        li=ly.find_layer(*lay)
+        if li is None: continue
+        r=kdb.Region(top.begin_shapes_rec(li)).merged()
+        # free x intervals (full height) : project onto x
+        xs=kdb.Region(kdb.Box(bb.to_itype(ly.dbu)))-kdb.Region([kdb.Box(p.bbox().left, bb.to_itype(ly.dbu).bottom, p.bbox().right, bb.to_itype(ly.dbu).top) for p in r.each()])
+        gaps=[ (round(b.bbox().left*ly.dbu-bb.left,2), round(b.bbox().right*ly.dbu-bb.left,2)) for b in xs.merged().each()]
+        print("  ", lay, "x-gaps over full height (rel):", gaps[:12])
+EOF
+```
+
+</details>
+
+*[Get sizes of the small cells (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 - <<'EOF'
+import sys; sys.path.insert(0,"macros/gf180mcu_IOPadSingle2Diff/scripts/layout")
+import l2route as R, os
+for g in ["macros/passives/layout/gds/rtie_pair.gds","macros/nmos_primitives/layout/gds/nen_s2d_pad.gds","macros/nmos_primitives/layout/gds/nsw_s2d_pad.gds","macros/nmos_primitives/layout/gds/ncasc_s2d_pad.gds","macros/nmos_primitives/layout/gds/nmirror_tree_s2d_pad.gds","macros/l1_pmos_primitives/layout/pmos_s2d_bias_tails.gds","macros/l1_pmos_primitives/layout/pmos_s2d_pd_switches.gds"]:
+    pins,(w,h)=R.read_pins(g)[:2] if False else (None,R.read_pins(g)[1])
+    print(os.path.basename(g), w, h)
+EOF
+grep -n 'def read_pins' -A12 macros/gf180mcu_IOPadSingle2Diff/scripts/layout/l2route.py | head -16
+```
+
+</details>
+
+*[Render the current wide pad to PNG (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; python3 - <<EOF
+import klayout.lay as lay, klayout.db as kdb
+v=lay.LayoutView()
+v.load_layout("macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz", True)
+v.max_hier()
+# show only a few layers
+keep={(22,0),(30,0),(21,0),(34,0),(36,0),(42,0),(23,5)}
+it=v.begin_layers()
+while not it.at_end():
+    lp=it.current()
+    if (lp.source_layer,lp.source_datatype) not in keep: 
+        lp.visible=False; v.set_layer_properties(it,lp)
+    it.next()
+v.zoom_box(kdb.DBox(-41,60,116,351))
+v.save_image("$S/cur.png",1100,2000)
+EOF
+ls -la $S/cur.png
+```
+
+</details>
+
+*[Read cur.png (in the cloud container; image shown to the assistant).  
+Read build_pad_wide.py (in the cloud container; 469 lines of output).]*
+
+*[Map pad geometry near the side edges (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read("macros/gf180_cm_io/layout/gf180_cm_io__asig_in_w4_4.gds.gz")
+top=ly.top_cells()[0]; u=1/ly.dbu
+names={(22,0):"COMP",(30,0):"Poly",(21,0):"Nwell",(34,0):"M1",(36,0):"M2",(42,0):"M3",(23,5):"ISOSUB"}
+rail=ly.cell("3LM_METAL_RAIL").cell_index()
+for side,(x0,x1) in {"right":(60,80),"left":(-5,15)}.items():
+  for (l,d),n in names.items():
+    li=ly.find_layer(l,d)
+    if li is None: continue
+    # shapes excluding the 3LM rail ring
+    r=kdb.Region()
+    it=top.begin_shapes_rec(li)
+    while not it.at_end():
+        if rail not in [it.cell_index()]:
+            sh=it.shape()
+            if sh.is_box() or sh.is_polygon() or sh.is_path():
+                r.insert(sh.polygon.transformed(it.trans()))
+        it.next()
+    w=kdb.Region(kdb.Box(int(x0*u),int(66*u),int(x1*u),int(350*u)))
+    rr=(r&w).merged()
+    if rr.is_empty(): continue
+    bb=rr.bbox()
+    # extreme x near the edge
+    if side=="right":
+        ext=max(p.bbox().right for p in rr.each())*ly.dbu
+        # y range of shapes with right > 72
+        ys=[(round(p.bbox().bottom*ly.dbu,1),round(p.bbox().top*ly.dbu,1),round(p.bbox().right*ly.dbu,2)) for p in rr.each() if p.bbox().right*ly.dbu>71.5]
+    else:
+        ext=min(p.bbox().left for p in rr.each())*ly.dbu
+        ys=[(round(p.bbox().bottom*ly.dbu,1),round(p.bbox().top*ly.dbu,1),round(p.bbox().left*ly.dbu,2)) for p in rr.each() if p.bbox().left*ly.dbu<3.5]
+    print(side,n,"extreme x",round(ext,2), "near-edge shapes (y0,y1,x):", sorted(ys)[:12], len(ys))
+EOF
+```
+
+</details>
+
+*[Find the sink generator and its parameters (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n 'nsink\|rows\|cols' macros/gf180mcu_IOPadSingle2Diff/scripts/layout/gen_prims.py | head; grep -rn 'def nsink_s2d' macros/nmos_primitives/ scripts/ 2>/dev/null | head;
+```
+
+</details>
+
+*[Read the sink generator code (in the cloud container; 91 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 380,470p scripts/primitives/nmos/nmos_arrays.py
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Measure the ring contact pattern (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read("macros/gf180_cm_io/layout/gf180_cm_io__asig_in_w4_4.gds.gz")
+c=ly.cell("3LM_METAL_RAIL"); li=ly.find_layer(33,0)
+pts=sorted((s.dbox.left,s.dbox.bottom,s.dbox.width(),s.dbox.height()) for s in c.shapes(li).each())
+bot=[p for p in pts if p[1]<66.5]; left=[p for p in pts if p[0]<1 and p[1]>=66.5 and p[1]<348.5]
+print("bottom contacts", len(bot), bot[:4], "ys", sorted(set(round(p[1],3) for p in bot)))
+print("left", len(left), left[:3], "xs", sorted(set(round(p[0],3) for p in left)))
+xs=sorted(set(round(p[0],3) for p in bot)); print("bottom x pitch", [round(b-a,3) for a,b in zip(xs,xs[1:])][:5], xs[0], xs[-1])
+ys=sorted(set(round(p[1],3) for p in left)); print("left y pitch", [round(b-a,3) for a,b in zip(ys,ys[1:])][:5], ys[0], ys[-1])
+top=[p for p in pts if p[1]>348.5]; print("top", len(top), sorted(set(round(p[1],3) for p in top)))
+right=[p for p in pts if p[0]>74 and 66.5<=p[1]<348.5]; print("right xs", sorted(set(round(p[0],3) for p in right)))
+for cn in ["5LM_METAL_RAIL_PAD_60"]:
+    cc=ly.cell(cn)
+    for i in cc.each_inst(): print(cn,"has",i.cell.name,i.dtrans)
+    for l in ly.layer_indexes():
+        if not cc.shapes(l).is_empty(): print("  shapes",ly.get_info(l), cc.shapes(l).size())
+EOF
+```
+
+</details>
+
+*[Wrote make_pad_lohi.py (in the cloud container; 1 lines of output).]*
+
+*[Build the w4_3 pad and inspect it (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p="make_pad_lohi.py"; s=open(p).read()
+s=s.replace("""        ext = (s0, -s0) if s0 < 0 else (0.0, 0.0)
+""","")
+s=s.replace("""    # drop the unreferenced originals (the top cell no longer uses them)
+    for cn in chain:
+        c = ly.cell(cn)
+        if c is not None and c.parent_cells() == 0:
+            ly.delete_cell_rec(c.cell_index()) if cn == "5LM_METAL_RAIL_PAD_60" else None
+    ly.cleanup()
+    for c in list(ly.top_cells()):
+        if c.name != name:
+            ly.delete_cell_rec(c.cell_index())
+""","""    # the originals are no longer referenced: prune them (children still used by the copies stay)
+    for c in list(ly.top_cells()):
+        if c.name != name:
+            ly.prune_cell(c.cell_index(), -1)
+""")
+open(p,"w").write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && python3 macros/gf180mcu_IOPadSingle2Diff/scripts/layout/make_pad_lohi.py 4 3 && python3 - <<'EOF'
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read("macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180_cm_io__asig_in_w4_3.gds.gz")
+print([c.name for c in ly.top_cells()], ly.top_cells()[0].dbbox())
+for i in ly.top_cells()[0].each_inst(): print(i.cell.name, i.dtrans)
+c=ly.cell("3LM_METAL_RAIL_w4_3")
+for l in [(22,0),(33,0),(34,0),(0,0)]:
+    print(l, kdb.Region(c.shapes(ly.find_layer(*l))).count(), c.dbbox())
+print(sorted(c.name for c in ly.each_cell())[:40])
+EOF
+```
+
+</details>
+
+*[Read pad LVS and rail-group tools usage (in the cloud container; 92 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,30p macros/gf180_cm_io/scripts/lvs_magic.sh; sed -n 1,25p macros/gf180_cm_io/scripts/rail_groups.py; cat macros/gf180mcu_IOPadSingle2Diff/scripts/layout/run_checks.sh
+```
+
+</details>
+
+*[Check the w4_3 pad: rails, LVS, DRC (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD USER=root; P=macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180_cm_io__asig_in_w4_3.gds.gz; V=macros/gf180mcu_IOPadSingle2Diff/verification/pad_w4_3; mkdir -p $V; python3 -I macros/gf180_cm_io/scripts/rail_groups.py $P gf180_cm_io__asig_in_w4_3 > $V/rail_groups.txt 2>&1; echo "rail_groups exit $?"; tail -6 $V/rail_groups.txt; ( NOTOPPORTS=0 bash macros/gf180_cm_io/scripts/lvs_magic.sh $P gf180_cm_io__asig_in_w4_3 macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice gf180_cm_io__asig_in $V/magic_lvs_plain | tail -1 ) & ( K=$PDKPATH/libs.tech/klayout/tech; klayout -b -r $K/drc/gf180mcu.drc -rd input=$(realpath $P) -rd topcell=gf180_cm_io__asig_in_w4_3 -rd report=$(realpath $V)/pad_w4_3.drc.lyrdb -rd variant=gf180mcuD -rd run_mode=deep -rd threads=4 -rd decks=all,-density,-antenna > $V/pad_w4_3.drc.log 2>&1; python3 -c "
+import klayout.rdb as r; d=r.ReportDatabase(''); d.load('$V/pad_w4_3.drc.lyrdb'); print('DRC', {x.name(): x.num_items() for x in d.each_category() if x.num_items()})" ) & wait
+```
+
+</details>
+
+*[Read the Inst helper and router (in the cloud container; 117 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; sed -n 40,156p macros/gf180mcu_IOPadSingle2Diff/scripts/layout/l2route.py
+```
+
+</details>
+
+*[List Metal2 pin edges of each cell (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 - <<'EOF' 2>&1 | grep -v '^$'
+import sys; sys.path.insert(0,"macros/gf180mcu_IOPadSingle2Diff/scripts/layout")
+import l2lib as L, l2route as R, os
+N="macros/nmos_primitives/layout/gds/"; P="macros/l1_pmos_primitives/layout/"; OWN="macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/"
+cells={"nsw":N+"nsw_s2d_pad.gds","nen":N+"nen_s2d_pad.gds","ncasc":N+"ncasc_s2d_pad.gds","tree":N+"nmirror_tree_s2d_pad.gds",
+ "tails":P+"pmos_s2d_bias_tails.gds","pdsw":P+"pmos_s2d_pd_switches.gds","ip":OWN+"pmos_s2d_ip.gds","loads":P+"pmos_s2d_loads.gds","lcas":P+"pmos_s2d_load_cascodes.gds"}
+for k,g in cells.items():
+    b=L.Builder("t"+k)
+    for rot in (0,):
+        i=R.Inst(b,k,g,0,0,rot=rot)
+        d={}
+        for n,v in i.pins.items():
+            for ly,px,py in v:
+                if ly!=36: continue
+                e=i.edge_of(px,py) or "in"
+                d.setdefault(e,set()).add(n)
+        print(k, f"{i.w}x{i.h}", {e:sorted(s) for e,s in d.items()})
+EOF
+```
+
+</details>
+
+*[Read gate-tie builder details (in the cloud container; 81 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 25,105p macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_pad_in.py
+```
+
+</details>
+
+*[List arr2 and res2 pin positions (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json
+a=json.load(open("macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/pmos_unit_array2_g50.json"))
+print({k:v for k,v in a.items() if k!="pins"})
+for p in sorted(a["pins"], key=lambda p:p["x"]): print(p["name"], round(p["x"],2), round(p["y"],2), p.get("layer"))
+r=json.load(open("macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/passives/layout/gds/deg_r2_ab.json"))
+print(r["size_um"], r["pins"])
+EOF
+```
+
+</details>
+
+*[Check Metal2 of res2 and ip cells (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as kdb
+for g in ["macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/passives/layout/gds/deg_r2_ab.gds","macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/pmos_s2d_ip.gds"]:
+    ly=kdb.Layout(); ly.read(g); t=ly.top_cells()[0]
+    li=ly.find_layer(36,0)
+    r=kdb.Region(t.begin_shapes_rec(li)).merged()
+    print(g.split('/')[-1], t.dbbox(), [ (round(p.bbox().left*ly.dbu,2), round(p.bbox().right*ly.dbu,2), round(p.bbox().bottom*ly.dbu,2), round(p.bbox().top*ly.dbu,2)) for p in r.each()])
+EOF
+python3 - <<'EOF'
+import json
+a=json.load(open("/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/pmos_s2d_ip.json")); print({k:v for k,v in a.items() if k not in ("devices",)})
+EOF
+```
+
+</details>
+
+*[Check pin edges of rotated cells (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 - <<'EOF' 2>&1 | grep -v '^$'
+import sys; sys.path.insert(0,"macros/gf180mcu_IOPadSingle2Diff/scripts/layout")
+import l2lib as L, l2route as R
+N="macros/nmos_primitives/layout/gds/"; P="macros/l1_pmos_primitives/layout/"; OWN="macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/"
+tests=[("tails",P+"pmos_s2d_bias_tails.gds",270,True),("tails",P+"pmos_s2d_bias_tails.gds",270,False),("tree",N+"nmirror_tree_s2d_pad.gds",90,False),("nen",N+"nen_s2d_pad.gds",90,False),("nsw",N+"nsw_s2d_pad.gds",90,False),("ip",OWN+"pmos_s2d_ip.gds",270,True)]
+for k,g,rot,mir in tests:
+    b=L.Builder("t"+k+str(rot)+str(mir))
+    i=R.Inst(b,k,g,0,0,rot=rot,mirror=mir)
+    d={}
+    for n,v in i.pins.items():
+        for ly,px,py in v:
+            if ly!=36: continue
+            e=i.edge_of(px,py) or "in"
+            d.setdefault(e,[]).append((n,round(px,2),round(py,2)))
+    print(k,rot,mir,f"{i.w:.2f}x{i.h:.2f}")
+    for e,s in d.items(): print("   ",e,sorted(s))
+EOF
+```
+
+</details>
+
+*[Wrote build_pad_compact.py (in the cloud container; 1 lines of output).]*
+
+*[Place-only build and print outlines (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; python3 macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_pad_compact.py $S/c_place.gds.gz --place-only 2>&1 | tail -3; python3 - <<'EOF'
+import sys; sys.path.insert(0,"macros/gf180mcu_IOPadSingle2Diff/scripts/layout")
+import build_pad_compact as C, build_pad_wide as BW
+w=C.Compact(BW.SINK_DEFAULT); w.build(place_only=True)
+for k,v in w.i.items(): print(f"{k:6s} x {v.x:8.2f}..{v.x1:8.2f}  y {v.y:7.2f}..{v.y1:7.2f}")
+nc=w.i["ncasc"]; print("ncasc W bus ys", {n: nc.buses(n) for n in ["vdd","vss","x","y","xc","yc","voutp","voutn","vcmfb","vbnc"]})
+t=w.i["tails"]; print("tails pins", {n:v for n,v in t.pins.items()})
+EOF
+```
+
+</details>
+
+*[Fix ncasc DVDD and run the full build (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p="build_pad_compact.py"; s=open(p).read()
+s=s.replace("""        # ncasc: east buses
+        for pn, net in (""","""        # ncasc: east buses (vdd = CYC's drain: to the DVDD corridor track)
+        east.append(("DVDD", ncasc, "vdd", self.east_bus_ys(ncasc, "vdd")[0]))
+        for pn, net in (""")
+s=s.replace("""        # ncasc's vdd bus (CYC drain): Via2 to the DVDD band at 118-125 if the bus lies under it, else Metal2 up
+        yb = i["ncasc"].buses("vdd")[0] if i["ncasc"].buses("vdd") else self.east_bus_ys(i["ncasc"], "vdd")[0]
+        xv = i["ncasc"].x1 - 3.0
+        if 118.6 <= yb <= 124.4:
+            r.via("DVDD", xv, yb, "m2", "m3")
+        else:
+            r.wire("m2", "DVDD", xv, yb, xv, 121.5)
+            r.via("DVDD", xv, 121.5, "m2", "m3")
+""","")
+open(p,"w").write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_pad_compact.py 2>&1 | tail -25
+```
+
+</details>
+
+*[Diagnose corridor demand by height (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 - <<'EOF' 2>&1 | tail -40
+import sys; sys.path.insert(0,"macros/gf180mcu_IOPadSingle2Diff/scripts/layout")
+import build_pad_compact as C, build_pad_wide as BW, l2route
+orig=l2route.Corridor.allocate
+spans_seen={}
+def alloc(self, net, lo, hi, order=None):
+    spans_seen[net]=(lo,hi); return orig(self, net, lo, hi, order)
+l2route.Corridor.allocate=alloc
+C.Corridor.allocate=alloc
+w=C.Compact(BW.SINK_DEFAULT)
+try: w.build()
+except AssertionError as e: print("ERR", e)
+print(sorted(spans_seen.items(), key=lambda kv: kv[1]))
+for y in [75, 85, 95, 100, 105, 110, 115, 120, 126, 135, 150, 160, 168, 175, 190, 200, 210, 214, 230, 260, 300, 340]:
+    n=[k for k,(a,b) in spans_seen.items() if a-0.66<y<b+0.66]
+    print(y, len(n), n)
+print("sink sol", w.sink_sol)
+EOF
+```
+
+</details>
+
+*[Show the current EH placement and route code (in the cloud container; 94 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "" macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_pad_compact.py | sed -n 108,125p; grep -n "def route_eh" -A75 macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_pad_compact.py | head -80 | cut -c1-140
+```
+
+</details>
+
+*[Read build_pad_compact.py (in the cloud container; 50 lines of output).]*
+
+Now rewriting the high-side placement and routing with the cascode cell at the bottom.
+
+*[Rewrite EH stack and sink taps for band drops (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p="build_pad_compact.py"; s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s, a[:70]
+    s=s.replace(a,b)
+# placement
+rep('''        i["tails"] = Inst(b, "tails", os.path.join(P, "pmos_s2d_bias_tails.gds"), XL, 72.0, rot=270, mirror=True)
+        i["ncasc"] = Inst(b, "ncasc", os.path.join(N, "ncasc_s2d_pad.gds"), XL, 102.0, isosub=True)
+        i["nsw"] = Inst(b, "nsw", os.path.join(N, "nsw_s2d_pad.gds"), XL, 129.0, rot=90, isosub=True)
+        i["pdsw"] = Inst(b, "pdsw", os.path.join(P, "pmos_s2d_pd_switches.gds"), XL, 164.0)''',
+'''        i["ncasc"] = Inst(b, "ncasc", os.path.join(N, "ncasc_s2d_pad.gds"), XL, 72.0, rot=90, isosub=True)
+        i["tails"] = Inst(b, "tails", os.path.join(P, "pmos_s2d_bias_tails.gds"), XL, 99.0, rot=270, mirror=True)
+        i["nsw"] = Inst(b, "nsw", os.path.join(N, "nsw_s2d_pad.gds"), XL, 130.5, rot=90, isosub=True)
+        i["pdsw"] = Inst(b, "pdsw", os.path.join(P, "pmos_s2d_pd_switches.gds"), XL, 165.5)''')
+# EH routing: tails / ncasc part
+rep('''        y_vbp_c = (tails.y1 + ncasc.y) / 2
+        px, py = tails.pin("vbp", "W")[0]''','''        y_vbp_c = tails.y1 + 1.51
+        px, py = tails.pin("vbp", "W")[0]''')
+rep('''        # ncasc: east buses (vdd = CYC's drain: to the DVDD corridor track)
+        east.append(("DVDD", ncasc, "vdd", self.east_bus_ys(ncasc, "vdd")[0]))
+        for pn, net in (("xc", "xc"), ("vcmfb", "vcmfb"), ("x", "x"), ("voutp", "voutp"), ("voutn", "voutn"),
+                        ("y", "y"), ("yc", "yc"), ("vbnc", "vbnc")):
+            east.append((net, ncasc, pn, self.east_bus_ys(ncasc, pn)[0]))
+        # nsw (turned): pins on S and N; nets going down on S, the others on N
+        ys_s = {"vbnc": ncasc.y1 + 0.85}''','''        # ncasc (turned 90 degrees, at the bottom): its bus lines are vertical. South pins drop on Metal2 straight
+        # onto the bottom band's Metal3 wires (x, y, xc, yc from the sink; voutp, voutn from capl_pair); the
+        # north pins (xc, yc to arr2; vcmfb; vbnc; vdd = CYC's drain) go to the channel between ncasc and tails.
+        self.drops = {}
+        for net in ("x", "y", "xc", "yc", "voutp", "voutn"):
+            px, py = ncasc.pin(net, "S")[0]
+            r.wire("m2", net, px, py, px, BAND[net])
+            r.via(net, px, BAND[net], "m2", "m3")
+            self.drops[net] = px
+        hn_c = {"xc": ncasc.y1 + 0.85, "yc": ncasc.y1 + 1.51, "vcmfb": ncasc.y1 + 0.85, "vbnc": ncasc.y1 + 1.51,
+                "DVDD": ncasc.y1 + 2.17}
+        assert ncasc.y1 + 2.17 + 0.85 <= tails.y + 1e-6
+        for net, yt in hn_c.items():
+            pts = [p for p in ncasc.pin("vdd" if net == "DVDD" else net, "N")][:1]
+            chan.setdefault(net, []).append((yt, self.chan_pin(net, ncasc, "vdd" if net == "DVDD" else net, "N",
+                                                                yt)))
+        # nsw (turned): pins on S and N; nets going down on S, the others on N
+        ys_s = {"vbnc": tails.y1 + 0.85}''')
+rep('''        # supply nets in the corridor: tails' DVDD ring up to the DVDD band 118-125
+        self.tails_dvdd_y = (tails.y + tails.y1) / 2
+        tap("DVDD", self.tails_dvdd_y)
+        tap("DVDD", 121.5)''','''        # supply nets in the corridor: tails' DVDD ring and ncasc's vdd up to the DVDD band 118-125
+        self.tails_dvdd_y = 112.0
+        tap("DVDD", self.tails_dvdd_y)
+        tap("DVDD", 121.5)''')
+rep('''        for net, y in list(GAP.items()) + list(BAND.items()):
+            tap(net, y)
+        for net, y in GAP_D0.items():''','''        for net, y in list(GAP.items()) + [(n, y) for n, y in BAND.items() if n not in NCASC_ONLY]:
+            tap(net, y)
+        for net, y in GAP_D0.items():''')
+rep('''        for net, y in list(GAP.items()) + list(BAND.items()):
+            r.via(net, xc_of[net], y, "m2", "m3")''','''        for net, y in list(GAP.items()) + [(n, y) for n, y in BAND.items() if n not in NCASC_ONLY]:
+            r.via(net, xc_of[net], y, "m2", "m3")''')
+rep('''        for net, y in BAND.items():
+            self.gap_wire(net, y, self.el_band_x[net], xc_of[net])''','''        for net, y in BAND.items():
+            self.gap_wire(net, y, self.el_band_x[net], self.drops[net] if net in NCASC_ONLY else xc_of[net])''')
+rep('''GAP_D0 = {''','''NCASC_ONLY = ("x", "y")         # bottom band wires that end at ncasc's south pins (xc, yc continue to arr2)
+GAP_D0 = {''')
+# sink taps: x, y, xc, yc on the bottom band, vbn on a gap
+rep('''    # ---------------------------------------------------------------- build''','''    def sink_taps(self, sink, cpos, HB, max_band=4):
+        """As build_pad_wide's search, with x, y, xc, yc on the bottom band (they meet ncasc's south pins in the
+        high strip) and vbn on a full-width gap."""
+        saved = (BW.GAPS_LOW, BW.BAND_FREE)
+        best = None
+        try:
+            for order in (BW.BAND_FREE, list(reversed(BW.BAND_FREE))):
+                BW.GAPS_LOW = []
+                BW.BAND_FREE = list(order)
+                # vbn: allowed gaps are added per net below by a wrapper of ok() is not available; run twice
+                try:
+                    best = self._sink_taps_bands(sink, cpos, HB)
+                    break
+                except AssertionError:
+                    continue
+        finally:
+            BW.GAPS_LOW, BW.BAND_FREE = saved
+        assert best is not None, "no sink tap assignment (bands)"
+        return best
+
+    def _sink_taps_bands(self, sink, cpos, HB):
+        import itertools
+        nets = ["x", "y", "xc", "yc", "vbn"]
+        buses = {n: sink.buses(n) for n in nets}
+        top_ok = 202.2
+        gaps_of = {n: list(BW.BAND_FREE) for n in ("x", "y", "xc", "yc")}
+        gaps_of["vbn"] = [197.5, 133.5, 125.5, 117.5]
+        allowed_pos = {"x": cpos[:2], "y": cpos[:3], "xc": cpos, "yc": cpos, "vbn": cpos}
+        c1, c2, c3, c4 = cpos
+        fixed = [("x", c2, HB["x"], 332.0), ("y", c3, HB["y"], 333.0), ("vcm", c1, GAP["vcm"], 350.0),
+                 ("ana", c4, HB["ana"], 337.0)]
+        best = None
+
+        def seg(net, yb, gy):
+            lo, hi = min(yb, gy), max(yb, gy)
+            if net in ("x", "y"):
+                hi = max(hi, HB[net])
+            return lo, hi
+
+        def ok(assign):
+            segs = {n: (a[1],) + seg(n, a[0], a[2]) for n, a in assign.items()}
+            for n, (p, lo, hi) in segs.items():
+                for m, p2, a2, b2 in fixed:
+                    if m != n and p == p2 and not (hi + PITCH <= a2 or b2 + PITCH <= lo):
+                        return False
+            for n, (p, lo, hi) in segs.items():
+                if n not in ("x", "y") and hi > top_ok:
+                    return False
+            for (n1, (p1, a1, b1)), (n2, (p2, a2, b2)) in itertools.combinations(segs.items(), 2):
+                if p1 == p2 and not (b1 + PITCH <= a2 or b2 + PITCH <= a1):
+                    return False
+            for n, a in assign.items():
+                yb, p, gy = a
+                for m, (p2, lo, hi) in segs.items():
+                    if m != n and p2 < p and lo - PITCH < yb < hi + PITCH:
+                        return False
+            gy_used = [a[2] for a in assign.values()]
+            return len(set(gy_used)) == len(gy_used)
+
+        def rec(k, assign):
+            nonlocal best
+            if best is not None:
+                return
+            if k == len(nets):
+                best = dict(assign)
+                return
+            n = nets[k]
+            for yb in sorted(buses[n], reverse=True):
+                for p in allowed_pos[n]:
+                    for gy in gaps_of[n]:
+                        assign[n] = (yb, p, gy)
+                        if ok(assign):
+                            rec(k + 1, assign)
+                            if best is not None:
+                                return
+                        del assign[n]
+        rec(0, {})
+        assert best is not None, "no sink tap assignment"
+        return best
+
+    # ---------------------------------------------------------------- build''')
+open(p,"w").write(s)
+EOF
+grep -n "BAND_FREE\b" build_pad_wide.py | head -5; grep -n "if gy in BAND_FREE" build_pad_wide.py
+```
+
+</details>
+
+*[Fix channel tracks and rerun the build (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="build_pad_compact.py"; s=open(p).read()
+import re
+a=s.index("    def sink_taps(self, sink, cpos, HB, max_band=4):")
+b=s.index("    def _sink_taps_bands(self, sink, cpos, HB):")
+s=s[:a]+'''    def sink_taps(self, sink, cpos, HB, max_band=4):
+        """As build_pad_wide's search, with x, y, xc, yc on the bottom band (they meet ncasc's south pins in the
+        high strip) and vbn on a full-width gap."""
+        return self._sink_taps_bands(sink, cpos, HB)
+
+'''+s[b:]
+s=s.replace('''        hn_c = {"xc": ncasc.y1 + 0.85, "yc": ncasc.y1 + 1.51, "vcmfb": ncasc.y1 + 0.85, "vbnc": ncasc.y1 + 1.51,
+                "DVDD": ncasc.y1 + 2.17}
+        assert ncasc.y1 + 2.17 + 0.85 <= tails.y + 1e-6
+        for net, yt in hn_c.items():
+            pts = [p for p in ncasc.pin("vdd" if net == "DVDD" else net, "N")][:1]
+            chan''','''        hn_c = {"xc": ncasc.y1 + 0.85, "yc": ncasc.y1 + 1.51, "vcmfb": ncasc.y1 + 2.17, "vbnc": ncasc.y1 + 2.83,
+                "DVDD": ncasc.y1 + 3.49}
+        assert ncasc.y1 + 3.49 + 0.85 <= tails.y + 1e-6
+        for net, yt in hn_c.items():
+            chan''')
+s=s.replace('''os.path.join(P, "pmos_s2d_bias_tails.gds"), XL, 99.0, rot=270''','''os.path.join(P, "pmos_s2d_bias_tails.gds"), XL, 99.6, rot=270''')
+open(p,"w").write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_pad_compact.py 2>&1 | tail -25
+```
+
+</details>
+
+*[Adjust sink gaps and DVDD tap; rebuild (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p="build_pad_compact.py"; s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s, a[:70]
+    s=s.replace(a,b)
+rep('''        gaps_of = {n: list(BW.BAND_FREE) for n in ("x", "y", "xc", "yc")}
+        gaps_of["vbn"] = [197.5, 133.5, 125.5, 117.5]''','''        gaps_of = {n: list(BW.BAND_FREE) for n in ("x", "y")}
+        for n in ("xc", "yc", "vbn"):
+            gaps_of[n] = [117.5, 125.5, 133.5, 197.5]''')
+rep('''        for net in ("x", "y", "xc", "yc", "voutp", "voutn"):
+            px, py = ncasc.pin(net, "S")[0]''','''        for net in ("x", "y", "voutp", "voutn"):
+            px, py = ncasc.pin(net, "S")[0]''')
+rep('''        hn_c = {"xc": ncasc.y1 + 0.85, "yc": ncasc.y1 + 1.51, "vcmfb": ncasc.y1 + 2.17, "vbnc": ncasc.y1 + 2.83,
+                "DVDD": ncasc.y1 + 3.49}
+        assert ncasc.y1 + 3.49 + 0.85 <= tails.y + 1e-6
+        for net, yt in hn_c.items():''','''        hn_c = {"xc": ncasc.y1 + 0.85, "yc": ncasc.y1 + 1.51, "vcmfb": ncasc.y1 + 2.17, "vbnc": ncasc.y1 + 2.83}
+        assert ncasc.y1 + 3.49 + 0.85 <= tails.y + 1e-6
+        # ncasc's vdd (CYC's drain): north pin straight up into the tails' guard ring (DVDD) above
+        vx, vy = ncasc.pin("vdd", "N")[0]
+        self.ncasc_vdd = (vx, vy)
+        for net, yt in hn_c.items():''')
+rep('''        # supply nets in the corridor: tails' DVDD ring and ncasc's vdd up to the DVDD band 118-125
+        self.tails_dvdd_y = 112.0
+        tap("DVDD", self.tails_dvdd_y)
+        tap("DVDD", 121.5)
+''','')
+rep('''        # tails' DVDD: ring (east side) -> corridor track -> Via2 to the DVDD band at 121.5
+        xr = self.ring_x(tails, "E", self.tails_dvdd_y)
+        r.wire("m1", "DVDD", xr, self.tails_dvdd_y, xc_of["DVDD"], self.tails_dvdd_y)
+        r.via("DVDD", xc_of["DVDD"], self.tails_dvdd_y, "m1", "m2")
+        r.via("DVDD", xc_of["DVDD"], 121.5, "m2", "m3")
+''','''        # tails' DVDD: ring (west side, pad side) -> Via1 + Via2 to the DVDD band 118-125 over it; ncasc's vdd pin
+        # -> Metal2 up into the tails' south ring side
+        xr = self.ring_x(tails, "W", 120.5)
+        r.wire("m1", "DVDD", tails.x - 0.6, 120.5, xr, 120.5)
+        r.via("DVDD", tails.x - 0.6, 120.5, "m1", "m3")
+        vx, vy = self.ncasc_vdd
+        yr = tails.y + 0.5
+        r.wire("m2", "DVDD", vx, vy, vx, yr)
+        r.via("DVDD", vx, yr, "m1", "m2")
+''')
+open(p,"w").write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_pad_compact.py 2>&1 | tail -25
+```
+
+</details>
+
+*[Look at the tails generator (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def pmos_s2d_bias_tails" -A30 scripts/primitives/*/*.py 2>/dev/null | head -45; ls scripts/primitives/
+```
+
+</details>
+
+*[Find where bias tails are defined (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn "bias_tails" scripts/primitives/*.py scripts/primitives/cells 2>/dev/null | head -10
+```
+
+</details>
+
+*[Read the tail_row generator (in the cloud container; 62 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 55,75p scripts/primitives/pmos_build.py; grep -n "def tail_row" -A40 scripts/primitives/pmos_slot.py | head -60
+```
+
+</details>
+
+*[Rename ring-widened pads and rebuild the 155 um layout (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p="make_pad_lohi.py"; s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s, a[:60]; s=s.replace(a,b)
+rep('''  3. the changed cells get new names (3LM_METAL_RAIL_w<lo>_<hi>, 4LM_..., 5LM_METAL_RAIL_w<lo>_<hi>,
+     5LM_METAL_RAIL_PAD_60_w<lo>_<hi>) so that they cannot clash with the PDK cells of the other pads when the
+     harness merges the GDS; everything else keeps its name.
+
+usage: make_pad_lohi.py <lo> <hi> [out.gds.gz]
+       (default macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180_cm_io__asig_in_w<lo>_<hi>.gds.gz)''','''  3. the changed cells get new names (3LM_METAL_RAIL<tag>, 4LM_...<tag>, 5LM_METAL_RAIL<tag>,
+     5LM_METAL_RAIL_PAD_60<tag>, tag = _wr<lo>_<hi>) so that they cannot clash with the PDK cells of the other pads
+     when the harness merges the GDS; the pad's top cell is gf180_cm_io__asig_in_wr<lo>_<hi> ("r": ring widened), so
+     it cannot clash with g1-pad-devices' gf180_cm_io__asig_in_w4_4 (ring not widened) either. Everything else keeps
+     its name.
+
+usage: make_pad_lohi.py <lo> <hi> [out.gds.gz]
+       (default macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180_cm_io__asig_in_wr<lo>_<hi>.gds.gz)''')
+rep('''    name = f"gf180_cm_io__asig_in_w{lo}_{hi}"''','''    name = f"gf180_cm_io__asig_in_wr{lo}_{hi}"''')
+rep('''    tag = f"_w{lo}_{hi}"''','''    tag = f"_wr{lo}_{hi}"''')
+rep('''f"macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180_cm_io__asig_in_w{lo}_{hi}.gds.gz")''','''f"macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180_cm_io__asig_in_wr{lo}_{hi}.gds.gz")''')
+open(p,"w").write(s)
+p="build_pad_wide.py"; s=open(p).read()
+rep('''PAD = os.path.join(ROOT, "macros/gf180_cm_io/layout/gf180_cm_io__asig_in_w4_4.gds.gz")''','''# the wide pad with its VSS tap ring widened to the full 155 um (make_pad_lohi.py 4 4; owner's rule of 03:20); the
+# 75 um part keeps the coordinates of g1-pad-devices' gf180_cm_io__asig_in_w4_4
+PAD = os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180_cm_io__asig_in_wr4_4.gds.gz")
+PAD_CELL = "gf180_cm_io__asig_in_wr4_4"''')
+rep('''        info = build_pad_in.build(b, pad_gds=PAD, pad_cell="gf180_cm_io__asig_in_w4_4", ana_riser=False,''','''        info = build_pad_in.build(b, pad_gds=PAD, pad_cell=PAD_CELL, ana_riser=False,''')
+open(p,"w").write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD; M=macros/gf180mcu_IOPadSingle2Diff; git rm -q --cached $M/layout/klayout/gf180_cm_io__asig_in_w4_3.gds.gz 2>/dev/null; rm -f $M/layout/klayout/gf180_cm_io__asig_in_w4_3.gds.gz; rm -rf $M/verification/pad_w4_3; python3 $M/scripts/layout/make_pad_lohi.py 4 4 && python3 $M/scripts/layout/make_pad_lohi.py 4 3 && python3 $M/scripts/layout/build_pad_wide.py 2>&1 | tail -3
+```
+
+</details>
+
+*[Check usage of the connectivity checker (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,20p macros/gf180mcu_IOPadSingle2Diff/scripts/layout/check_conn.py | head -20; grep -n "PAD\|w4_4" macros/gf180mcu_IOPadSingle2Diff/scripts/layout/check_conn.py macros/gf180mcu_IOPadSingle2Diff/scripts/layout/check_pad_contacts.py | head
+```
+
+</details>
+
+*[Run all checks on the ring-widened layouts (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD USER=root; M=macros/gf180mcu_IOPadSingle2Diff; L=$M/scripts/layout; V=$M/verification/gf180mcu_IOPadSingle2Diff; LOG=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/checks_wr.log; (
+for lh in 4_4 4_3; do P=$M/layout/klayout/gf180_cm_io__asig_in_wr$lh.gds.gz; C=gf180_cm_io__asig_in_wr$lh; PV=$M/verification/pad_wr$lh; mkdir -p $PV
+  python3 -I macros/gf180_cm_io/scripts/rail_groups.py $P $C > $PV/rail_groups.txt 2>&1; echo "$C rails: $(tail -1 $PV/rail_groups.txt)"
+  NOTOPPORTS=0 bash macros/gf180_cm_io/scripts/lvs_magic.sh $P $C macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice gf180_cm_io__asig_in $PV/magic_lvs_plain | tail -1
+  K=$PDKPATH/libs.tech/klayout/tech; klayout -b -r $K/drc/gf180mcu.drc -rd input=$(realpath $P) -rd topcell=$C -rd report=$(realpath $PV)/$C.drc.lyrdb -rd variant=gf180mcuD -rd run_mode=deep -rd threads=4 -rd decks=all,-density,-antenna > $PV/$C.drc.log 2>&1
+  python3 -c "
+import klayout.rdb as r; d=r.ReportDatabase(''); d.load('$PV/$C.drc.lyrdb'); print('$C DRC', {x.name(): x.num_items() for x in d.each_category() if x.num_items()})"
+done
+python3 $L/check_pad_contacts.py $M/layout/klayout/gf180_cm_io__asig_in_wr4_4.gds.gz gf180_cm_io__asig_in_wr4_4 $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff --internal ana > $V/contacts.txt 2>&1; echo "contacts: $(tail -1 $V/contacts.txt)"
+python3 $L/check_pad_contacts.py macros/gf180_cm_io/layout/gf180_cm_io__asig_in_w4_4.gds.gz gf180_cm_io__asig_in_w4_4 $M/layout/klayout/gf180_cm_io__asig_in_wr4_4.gds.gz gf180_cm_io__asig_in_wr4_4 > $M/verification/pad_wr4_4/contacts_vs_w4_4.txt 2>&1; echo "pad wr4_4 vs w4_4 contacts: $(tail -1 $M/verification/pad_wr4_4/contacts_vs_w4_4.txt)"
+python3 $L/check_conn.py > $V/check_conn.txt 2>&1; echo "check_conn: $(tail -2 $V/check_conn.txt | tr '\n' ' ')"
+bash $L/run_checks.sh $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff $M/netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice $V | tee $V/RESULTS.txt
+echo ALLDONE ) > $LOG 2>&1 &
+echo started
+```
+
+</details>
+
+While the checks run (DRC, LVS, contacts, connectivity on the ring-widened layouts), I'm writing the compaction analysis into FLOORPLAN.md.
+
+*[List FLOORPLAN headings (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n '^## \|^### ' docs/migration/l2-input-pad/FLOORPLAN.md | head -20
+```
+
+</details>
+
+*[Read the checks log so far (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 1; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/checks_wr.log
+```
+
+</details>
+
+*[Add compaction analysis to FLOORPLAN (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="docs/migration/l2-input-pad/FLOORPLAN.md"
+s=open(p).read()
+anchor="## (superseded) First fit check, 75 um pad"
+assert anchor in s
+new='''### 0.4 Compaction pass (2026-12-02, owner's "Finalizing the layouts"): how many stripes the pad needs
+
+Question: fewer than 4 fill10 stripes per side (the harness takes a 75 + 10 (lo + hi) um cell whose VSS tap ring
+encloses the full width). Numbers from the placed outlines (`build_pad_wide.py --place-only`), the pad geometry
+(`make_pad_lohi.py`, room map) and the routing builders; [V] where a tool ran, [I] for the judgement.
+
+**Result: the pad still needs 4 stripes on each side with the present primitives (155 um, as drawn).** A 145 um
+cell (4 low + 3 high) is possible on paper but was not reached in this round; 3 on the low side needs a new sink form.
+
+What sets the width of each strip [V]:
+
+| Strip, stripes | Device room (x) | Cells wider than that room |
+| --- | --- | --- |
+| low, 4 (as drawn) | -38.0 .. -2.25 = 35.75 | none (4-unit array 36.42 incl. its ring, 0.85 past the room map's 2 um margin) |
+| low, 3 | -28.0 .. -2.25 = 25.75 | `nsink_s2d_el` 34.78, `pmos_unit_array4_g53` 36.42 |
+| high, 4 (as drawn) | 77.25 .. 113.0 = 35.75 | none |
+| high, 3 | 75.9 .. 103.0 = 27.1 (pad COMP ends at 73.91 below y 209.75) | `nen_s2d_pad` 32.18, `nsw_s2d_pad` 29.18, `nmirror_tree_s2d_pad` 32.2 x 26.63, `pmos_s2d_bias_tails` 26.48 x 22.52, `pmos_unit_array2_g50` + IP 28.48 |
+
+**High side to 3 stripes, the plan tried here** (`scripts/layout/build_pad_compact.py`, unfinished; base pad
+`layout/klayout/gf180_cm_io__asig_in_wr4_3.gds.gz`, which passes on its own: rails one net each, Magic/netgen LVS
+match, DRC 0, `verification/pad_wr4_3/`):
+- The 2-unit array straddles the pad's right edge at x 68.5 .. 91.04. Its full-height Metal2 gap (x 71.55 .. 76.54)
+  holds the pad's DVDD / DVSS rail straps (Metal2 72.1 .. 74.1), 1.46 um and 2.44 um clear. deg_r2_ab's Metal2
+  starts at x 74.68 there. IP abuts it on the left, in D0. [V, geometry]
+- The tree and the enable cell nen go into D0, turned 90 degrees so that their bus lines run vertically. Metal3
+  wires in the four gaps over D0 (y 229.5, 245.5, 253.5, 261.5) drop onto them by Via2. rtie_pair moves to x 39.3;
+  its stub bars reach there.
+- The high strip keeps the fold cascodes, the bias tails, nsw (turned) and the pd switches, left-aligned at x 75.9,
+  with the Metal2 corridor east of them (19 tracks beside the array).
+- **Blocker** [V, corridor allocation]: beside the bias tails (22.52 um wide either way) and the fold cascodes
+  (22.83 / 23.24 um) the corridor has 7 tracks, and 9 nets must pass them, whichever order the stack takes:
+  voutp, voutn (from the bottom band), xc, yc (to the array), vcmfb, vbnc, vbn, and x, y. x and y cannot use the
+  bottom band: in the low strip, the sink's buses would have to cross the long x / y corridor segments. Ways out, each
+  untried:
+  1. the tails drawn in two rows, about 13 um wide (l1-pmos-arrays' `tail_row` draws one row only);
+  2. the fold cascodes in two rows (`finger_row` "AX" / "YB", about 12 um wide);
+  3. a second corridor layer: Metal1 verticals beside those two cells.
+  Expected result after any one of them: 145 um (4 + 3).
+
+**Low side to 3 stripes** needs both:
+1. A sink no wider than 25 um. The generator's other forms are no narrower: 6 x 3 is 42.6 um; 1 column is about
+   22 um wide and 180 um tall, and does not fit under the array.
+2. The 4-unit array straddling the left pad edge. Its Metal2 gap 18.4 .. 21.92 (relative) would hold the VDD rail
+   strap (x 0.75 .. 1.95), with the array's origin at x -18.8.
+
+Both are new primitive work for l1-nmos-arrays and l1-pmos-arrays, not compaction.
+
+**Stretto merges** (rings, taps, wells, dummies shared where the potentials agree). Drawn, as in 0.2: IP abuts the
+2-unit array (shared DVDD n-well, about 66 um2); the pd switches strap to the tails' ring and the load cascodes to
+the loads' ring (no separate taps). Possible but not drawn, because none of them changes the strip width: nen / nsw
+(both DVSS rings, 1.97 um apart) about 3 x 29 = 90 um2; tree / ncasc (DVSS, 2.5 um apart) about 3.7 x 23 = 85 um2;
+loads / load cascodes abutted (DVDD wells, 6.5 um apart) about 7.7 x 15.6 = 120 um2. Total about 300 um2 of
+54250 um2 (0.6 %). [I]
+
+**Tap ring.** The owner's rule of 03:20 ("the area enclosed by 5LM_METAL_RAIL widened to the full pad width, the rail
+itself as narrow as it is") is applied to the drawn 155 um pad:
+- `make_pad_lohi.py 4 4` moves the VSS tap ring (COMP, p+, contacts, Metal1 of 3LM_METAL_RAIL) out to x -40 / 115,
+  with the same widths and heights. The inner sides at x 0 / 75 are gone. Metal3..Metal5 are not touched.
+- The cells are renamed (`gf180_cm_io__asig_in_wr4_4`, `3LM_METAL_RAIL_wr4_4`, ...) so that they cannot clash with
+  the PDK's or g1-pad-devices' cells.
+- Checks: `verification/pad_wr4_4/`.
+
+'''
+s=s.replace(anchor, new+anchor)
+open(p,"w").write(s)
+EOF
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/checks_wr.log
+```
+
+</details>
+
+*[Mark the compact builder unfinished; check xschem sheets (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/ 2>/dev/null; ls macros/gf180mcu_IOPadSingle2Diff/netlist/source/; python3 - <<'EOF'
+p="macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_pad_compact.py"; s=open(p).read()
+a='''"""gf180mcu_IOPadSingle2Diff, compacted: 4 fill10 stripes on the low side, 3 on the high side (145 x 350 um), session
+l2-input-pad, stretto / compaction pass (owner, L2_integration_TASK "Finalizing the layouts").
+'''
+assert a in s
+s=s.replace(a,'''"""UNFINISHED, NOT THE DELIVERED LAYOUT. gf180mcu_IOPadSingle2Diff compacted to 4 fill10 stripes on the low side and 3
+on the high side (145 x 350 um), session l2-input-pad, stretto / compaction pass (owner, L2_integration_TASK
+"Finalizing the layouts").
+
+State 2026-12-02: placement complete (`--place-only` runs); routing stops in the high strip's corridor allocation.
+Beside the bias tails and the fold cascodes, both about 22.5 um wide in the 28 um strip, the corridor has 7 tracks
+and 9 nets must pass. Ways out are listed in docs/migration/l2-input-pad/FLOORPLAN.md section 0.4. The delivered
+layout is build_pad_wide.py (155 um).
+''')
+s=s.replace("base pad: layout/klayout/gf180_cm_io__asig_in_w4_3.gds.gz (make_pad_lohi.py 4 3","base pad: layout/klayout/gf180_cm_io__asig_in_wr4_3.gds.gz (make_pad_lohi.py 4 3")
+s=s.replace('PAD = os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180_cm_io__asig_in_w4_3.gds.gz")\nPAD_CELL = "gf180_cm_io__asig_in_w4_3"','PAD = os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180_cm_io__asig_in_wr4_3.gds.gz")\nPAD_CELL = "gf180_cm_io__asig_in_wr4_3"')
+s=s.replace('''    out = args[0] if args else os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/"
+                                                  "gf180mcu_IOPadSingle2Diff.gds.gz")''','''    out = args[0] if args else os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/"
+                                                  "gf180mcu_IOPadSingle2Diff_w4_3_wip.gds.gz")''')
+open(p,"w").write(s)
+EOF
+grep -n "wr4_3\|w4_3" macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_pad_compact.py | head; export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_pad_compact.py /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/c.gds.gz --place-only | tail -1
+```
+
+</details>
+
+*[Map device names to xschem sheets (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's#layout/klayout/gf180_cm_io__asig_in_w4_3.gds.gz (make_pad_lohi.py 4 3#layout/klayout/gf180_cm_io__asig_in_wr4_3.gds.gz (make_pad_lohi.py 4 3#' macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_pad_compact.py; X=macros/gf180mcu_IOPadSingle2Diff/schematic/xschem; for f in $X/*.sch; do echo "$(basename $f): $(grep -o '^C {[^}]*} [^ ]* [^ ]* [^ ]* [^ ]* {name=[A-Za-z0-9_]*' $f | sed 's/.*name=//' | tr '\n' ' ' | cut -c1-200)"; done
+```
+
+</details>
+
+*[Find sheets for sinks and cascodes; check progress (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+X=macros/gf180mcu_IOPadSingle2Diff/schematic/xschem; grep -l "name=SX\|name=CX\|name=CL\|name=XCL" $X/*.sch; grep -o "name=[A-Z][A-Z0-9]*" $X/s2d_mpdda_pd.sch $X/s2d_mpdda.sch | sort -u | tr '\n' ' '; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/checks_wr.log | tail -4
+```
+
+</details>
+
+*[Show contact check details (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/gf180mcu_IOPadSingle2Diff/verification/pad_wr4_4/contacts_vs_w4_4.txt; echo ----; cat macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/contacts.txt
+```
+
+</details>
+
+*[Wait for DRC and LVS results (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/checks_wr.log; for i in $(seq 1 40); do grep -q ALLDONE $L && break; sleep 15; done; tail -5 $L
+```
+
+</details>
+
+*[Show DRC item locations and LVS mismatch (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.rdb as r
+d=r.ReportDatabase(''); d.load('macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.drc.lyrdb')
+for it in d.each_item():
+    for v in it.each_value(): print(d.category_by_id(it.category_id()).name(), v.to_s()[:120])
+EOF
+grep -n -i "mismatch\|DVDD\|VSS" macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/magic_lvs/gf180mcu_IOPadSingle2Diff.lvs.out | head -12
+```
+
+</details>
+
+*[Fix the taps, rebuild, rerun contact check (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p="build_pad_wide.py"; s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s, a[:60]; s=s.replace(a,b)
+rep('''        if side == "W":
+            xr = x_ring if x_ring is not None else inst.x + 0.82
+            xo = inst.x - 0.6''','''        if side == "W":
+            xr = x_ring if x_ring is not None else inst.x + 0.82
+            xo = inst.x - 0.45      # 0.35 um from the widened tap ring's Metal1 at the low-x cell edge (x -39.59)''')
+rep('''        self.ring_tap(i["tails"], "DVDD", "E", x_ring=i["tails"].x1 - 1.19)''','''        # tails: west (corridor) side; on the east side the stub would touch the widened VSS tap ring at x 114.59
+        self.ring_tap(i["tails"], "DVDD", "W", x_ring=i["tails"].x + 1.19)''')
+open(p,"w").write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD USER=root; M=macros/gf180mcu_IOPadSingle2Diff; L=$M/scripts/layout; V=$M/verification/gf180mcu_IOPadSingle2Diff; python3 $L/build_pad_wide.py 2>&1 | tail -2 && python3 $L/check_pad_contacts.py $M/layout/klayout/gf180_cm_io__asig_in_wr4_4.gds.gz gf180_cm_io__asig_in_wr4_4 $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff --internal ana > $V/contacts.txt 2>&1; tail -3 $V/contacts.txt; grep -n "VSS\|DVDD" $V/contacts.txt | head -4
+```
+
+</details>
+
+The contact check now passes (DVDD, VSS, DVSS separate). Running DRC, Magic/netgen LVS and the connectivity check on the rebuilt layout.
+
+*[Rerun DRC, LVS and connectivity checks (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD USER=root; M=macros/gf180mcu_IOPadSingle2Diff; L=$M/scripts/layout; V=$M/verification/gf180mcu_IOPadSingle2Diff; python3 $L/check_conn.py > $V/check_conn.txt 2>&1; tail -1 $V/check_conn.txt; bash $L/run_checks.sh $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff $M/netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice $V | tee $V/RESULTS.txt; grep -E "Circuits match|Number of devices|Number of nets" $V/magic_lvs/gf180mcu_IOPadSingle2Diff.lvs.out | tail -3
+```
+
+</details>
+
+*[Check whether the deck changed with the merge (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff; git diff --stat HEAD~3 -- $M/verification/acceptance/*.yaml scripts/acceptance | tail -3; git log --oneline -3 -- scripts/acceptance $M/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml 2>/dev/null | cat; ls $M/verification/acceptance/*.yaml; cat $M/scripts/layout/deck_typ.py | sed -n 1,27p
+```
+
+</details>
+
+*[Re-extract and regenerate the typical deck (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD USER=root; M=macros/gf180mcu_IOPadSingle2Diff; L=$M/scripts/layout; V=$M/verification/gf180mcu_IOPadSingle2Diff; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; bash $L/pex_magic.sh $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff $V/pex 2>&1 | tail -1; python3 $L/deck_typ.py; python3 $M/scripts/sim_l2/lincl.py; grep -n "cload\|Cp \|Cn " $M/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml | head -5
+```
+
+</details>
+
+*[Run the typical deck on extracted and source netlists (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; D=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml; for m in pex src; do rm -rf macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/_work/${m}_typ; done; (python3 scripts/acceptance/run_deck.py $D --model pex --tag typ -j 3 > $S/deck_pex2.log 2>&1 & python3 scripts/acceptance/run_deck.py $D --model src --tag typ -j 3 > $S/deck_src2.log 2>&1 & wait; echo DECKS_DONE >> $S/deck_pex2.log)
+```
+
+</details>
+
+While the decks run, I'm adding the xschem sheet for each layout-forced change to BACKANNOTATION.md, so g2-input-pad can take them in directly.
+
+*[Add xschem sheet column to back-annotation (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="docs/migration/l2-input-pad/BACKANNOTATION.md"
+s=open(p).read()
+sheets={1:"s2d_pad_in.sch (RN, RP)",2:"unit_r2.sch (Ta, Tb)",3:"s2d_mpdda.sch (XA1 XA2 XF1 XF2 XM1 XM2)",4:"s2d_mpdda.sch",5:"unit_r2.sch (R0..R3)",6:"s2d_mpdda.sch (SX SY SXC SYC; BN)",7:"s2d_mpdda.sch (LP LN D)",8:"s2d_en.sch (KP)",9:"every sheet with NMOS",10:"gf180mcu_IOPadSingle2Diff.sch",11:"s2d_pad_in.sch"}
+lines=s.split("\n")
+out=[]
+for l in lines:
+    if l.startswith("| # | Item |"):
+        out.append(l.replace("| Action for the schematic |","| Action for the schematic | xschem sheet (`macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/`) |")); continue
+    if l.startswith("| --- | --- | --- | --- | --- | --- |"):
+        out.append(l+" --- |"); continue
+    import re
+    m=re.match(r"\| (\d+) \|", l)
+    if m and int(m.group(1)) in sheets:
+        out.append(l+f" {sheets[int(m.group(1))]} |"); continue
+    out.append(l)
+s="\n".join(out)
+s=s.replace("""Not changed: every W, L and device count""","""| 12 | Pad cell, tap ring (2026-12-02) | gutted pad `gf180_cm_io__asig_in_w4_4` | `gf180_cm_io__asig_in_wr4_4`: the VSS tap ring of 3LM_METAL_RAIL moved to the cell edges (x -40 / 115), its inner sides at x 0 / 75 removed (owner's rule of 03:20; `make_pad_lohi.py`) | substrate tie of the pad part and the strips by the outer ring only; rails and devices unchanged (pad LVS match, rails one net each) | none (layout of the pad cell, no device) | none |
+
+The layout-forced changes for the sheets are items 1, 2, 5, 6, 7 and 8. Item 8 is already in g2-input-pad's v4.1.
+Items 3, 4, 9, 10, 11 and 12 need no change in a sheet.
+
+Not changed: every W, L and device count""")
+open(p,"w").write(s)
+EOF
+sed -n 10,25p docs/migration/l2-input-pad/BACKANNOTATION.md | cut -c1-200
+```
+
+</details>
+
+*[Fix the table gap and review status (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="docs/migration/l2-input-pad/BACKANNOTATION.md"; s=open(p).read()
+s=s.replace("s2d_pad_in.sch |\n\n| 12 |","s2d_pad_in.sch |\n| 12 |")
+open(p,"w").write(s)
+EOF
+grep -n "^| 1[12] " docs/migration/l2-input-pad/BACKANNOTATION.md | cut -c1-60; git status --short | grep -v "^??.*_work" | head -30
+```
+
+</details>
+
+*[Check sizes of new files (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff; du -sh $M/layout/klayout/*.gds.gz $M/verification/pad_wr4_3 $M/verification/pad_wr4_4; find $M/verification/pad_wr4_4 -type f | xargs ls -la | awk '{print $5, $9}' | sort -rn | head
+```
+
+</details>
+
+*[Commit and push the ring-widened layout milestone (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff; cat > $M/verification/pad_wr4_4/README.md <<'EOF'
+# Checks of the ring-widened wide pads (session l2-input-pad, 2026-12-02)
+
+`gf180_cm_io__asig_in_wr4_4` (155 um, the pad of the delivered layout) and `gf180_cm_io__asig_in_wr4_3` (145 um, for
+the unfinished compaction, `../pad_wr4_3/`), made by `scripts/layout/make_pad_lohi.py <lo> <hi>` from
+g1-pad-devices' `gf180_cm_io__asig_in_w4_4`.
+
+| Check | Command | File | Result |
+| --- | --- | --- | --- |
+| supply bands one net each | `python3 -I macros/gf180_cm_io/scripts/rail_groups.py <gds> <cell>` | `rail_groups.txt` | RAILS_JOINED [V] |
+| Magic + netgen LVS against the pad netlist, plain extraction (the harness's way) | `NOTOPPORTS=0 bash macros/gf180_cm_io/scripts/lvs_magic.sh <gds> <cell> macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice gf180_cm_io__asig_in <dir>` | `magic_lvs_plain/*.lvs.out` | MATCH [V] |
+| KLayout DRC, PDK deck, all but density / antenna | `klayout -b -r .../gf180mcu.drc ... -rd decks=all,-density,-antenna` | `*.drc.lyrdb` | 0 items [V] |
+| contacts, w4_4 against wr4_4 (155 um only) | `scripts/layout/check_pad_contacts.py <w4_4> ... <wr4_4> ...` | `contacts_vs_w4_4.txt` | all nets keep every contact except the 1832 contacts of the old VSS ring, which were moved and redrawn on purpose; the ng / pg "FAIL" lines are expected here, because the bare pad has no gate ties and that rule applies only to the integrated layout [V] |
+EOF
+git add $M/layout/klayout $M/scripts/layout/make_pad_lohi.py $M/scripts/layout/build_pad_wide.py $M/scripts/layout/build_pad_compact.py $M/verification/pad_wr4_3 $M/verification/pad_wr4_4 $M/verification/gf180mcu_IOPadSingle2Diff docs/migration/l2-input-pad/BACKANNOTATION.md docs/migration/l2-input-pad/FLOORPLAN.md $M/verification/acceptance/models/diag && git commit -q -m "l2-input-pad: pad tap ring widened to the full 155 um (owner's rule of 03:20), compaction analysis
+
+- make_pad_lohi.py: wide pad with lo / hi rails-only stripes, VSS tap ring of 3LM_METAL_RAIL moved to the cell
+  edges, renamed rail cells (_wr<lo>_<hi>); wr4_4 and wr4_3 each: rails one net, Magic/netgen LVS match (plain
+  extraction), DRC 0
+- the delivered layout (155 um) rebuilt on gf180_cm_io__asig_in_wr4_4: DRC 0 / 743 rules, all decks only die
+  coverage, LVS match 97 devices 40 nets, contacts PASS, check_conn 0 / 0; two ring taps moved off the ring
+- FLOORPLAN.md 0.4: 4 stripes per side are still needed with the present primitives; 4 + 3 tried
+  (build_pad_compact.py, unfinished: corridor beside the bias tails / fold cascodes), what would unblock it
+- BACKANNOTATION.md: xschem sheet per item, item 12 (tap ring)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin claude/l2-input-pad 2>&1 | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+Milestone pushed (`019c90e`). Checking deck progress, then updating SUMMARY.md.
+
+*[Check deck run progress (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; tail -2 $S/deck_pex2.log $S/deck_src2.log; ls /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/_work/pex_typ/runs/*/parameters/ 2>/dev/null | head -30 | tr '\n' ' '
+```
+
+</details>
+
+*[Show SUMMARY header and sections (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,10p docs/migration/l2-input-pad/SUMMARY.md; grep -n "^## \|^\*\*First" docs/migration/l2-input-pad/SUMMARY.md
+```
+
+</details>
+
+*[Set task 7 to completed.  
+Set task 8 to in_progress.]*
+
+Updating SUMMARY.md for this round while the decks run: header, a new section, open problems and rerun commands.
+
+*[Update SUMMARY for the finalizing round (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="docs/migration/l2-input-pad/SUMMARY.md"; s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s, a[:70]; s=s.replace(a,b)
+rep("""Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l2-input-pad` (from `migration`, last merged
+`285e3be`).""","""Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l2-input-pad` (from `migration`, last merged
+`ab703f3` on 2026-12-02).""")
+rep("""## Departures and assumptions (read first)
+""","""## Finalizing round (2026-12-02, coordinator's message of 03:21; task section "Finalizing the layouts")
+
+1. **Folders:** the module layouts moved from `layout/gds/` to `macros/gf180mcu_IOPadSingle2Diff/layout/klayout/`,
+   the integration primitives to `layout/klayout/prims/`; scripts and docs follow (`616fa52`). `layout/gds/` is empty
+   (reserved for the exported tapeout files).
+2. **Tap ring (owner, 03:20):** the pad of the delivered layout is now `gf180_cm_io__asig_in_wr4_4`
+   (`scripts/layout/make_pad_lohi.py 4 4`). The VSS tap ring of 3LM_METAL_RAIL (COMP, p+, contacts, Metal1) is
+   moved to the cell edges x -40 / 115, with the same widths and heights, so it encloses the full 155 um. Its inner
+   sides at x 0 / 75 are removed. Metal3..Metal5 rails and stripes are unchanged. The changed cells are renamed
+   (`*_wr4_4`) so that they cannot clash with the PDK's or g1-pad-devices' cells; if the harness looks for the
+   PDK names, h-harness must say so. The bare pad passes: rails one net each, plain Magic/netgen LVS match, DRC 0
+   (`verification/pad_wr4_4/`). Two supply taps of the amplifier sat too close to the new ring and were moved: the
+   tails' DVDD tap (it touched the ring: DVDD-VSS short, found by the contact check and LVS) and the 0.2 um spacing
+   of the sink / capl DVSS taps (`M1.2a`). Then all checks pass (table below).
+3. **Compaction:** the pad still needs **4 stripes on each side** (155 um) with the present primitives. The 145 um
+   form (4 + 3) is placed but not routed: beside the bias tails and the fold cascodes there are 7 corridor tracks
+   for 9 nets. The ways out are new primitive forms (two-row tails or cascodes) or a second corridor layer.
+   3 stripes on the low side need a sink no wider than 25 um. Details, numbers and the stretto merges with their
+   areas (about 300 um2 possible, none changes a strip's width) are in `FLOORPLAN.md` section 0.4. The 145 um pad cell
+   `gf180_cm_io__asig_in_wr4_3` is built and checked on its own (`verification/pad_wr4_3/`). The builder
+   `build_pad_compact.py` is marked unfinished.
+4. **Back-annotation:** `BACKANNOTATION.md` now names the xschem sheet of each item. Items 1, 2, 5, 6, 7 and 8 are
+   the layout-forced changes for the sheets (8 is already in g2-input-pad's v4.1). Item 12 is the tap ring (pad
+   only).
+5. **Deck:** g1-test-decks fixed its templates (`6b5a4d9`, merged). The loads had been scaled twice, so the earlier
+   runs below had no 0.5 pF load. The typical deck is being rerun on the extracted and the source netlist; the
+   numbers in section "Deck" are those of the earlier, unloaded run until they are replaced.
+
+## Departures and assumptions (read first)
+""")
+rep("""1. **Transient tests stop in ngspice**""","""0. **4 stripes per side** (155 um) remain (Finalizing round, item 3); 145 um needs the new primitive forms named there.
+1. **Transient tests stop in ngspice**""")
+rep("""python3 $L/build_pad_wide.py                             # the wide pad -> $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz""","""python3 $L/make_pad_lohi.py 4 4                          # the pad with the widened tap ring (and 4 3 for the 145 um cell)
+python3 $L/build_pad_wide.py                             # the wide pad -> $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz""")
+rep("""python3 $L/check_pad_contacts.py macros/gf180_cm_io/layout/gf180_cm_io__asig_in_w4_4.gds.gz gf180_cm_io__asig_in_w4_4 $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff --internal ana""","""python3 $L/check_pad_contacts.py $M/layout/klayout/gf180_cm_io__asig_in_wr4_4.gds.gz gf180_cm_io__asig_in_wr4_4 $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff --internal ana""")
+open(p,"w").write(s)
+EOF
+grep -n "Contacts of the kept ESD\|KLayout DRC, PDK deck, all but\|LVS, Magic" docs/migration/l2-input-pad/SUMMARY.md | cut -c1-80
+```
+
+</details>
+
+*[Refresh acceptance table entries (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="docs/migration/l2-input-pad/SUMMARY.md"; s=open(p).read()
+import re
+old=[l for l in s.split("\n") if l.startswith("| KLayout DRC, all decks |")][0]
+new=re.sub(r"`DCF\.1a` \d+", "`DCF.1a` 4", old)
+s=s.replace(old,new)
+old=[l for l in s.split("\n") if l.startswith("| Contacts of the kept ESD")][0]
+s=s.replace(old, old.replace("in the gutted pad |","in the gutted pad (reference: `gf180_cm_io__asig_in_wr4_4`, the pad with the widened tap ring) |"))
+s=s.replace("## Acceptance checks (task file)\n","## Acceptance checks (task file)\n\nLayout of 2026-12-02 (pad with the widened tap ring, `019c90e`); every check rerun on it.\n")
+open(p,"w").write(s)
+EOF
+sed -n 70,84p docs/migration/l2-input-pad/SUMMARY.md | cut -c1-220
+```
+
+</details>
+
+*[Update RUNLOG on the notes branch and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's#| Wiring connectivity (debug aid, not acceptance) | `check_conn.py` | stdout in `RESULTS.txt` |#| Wiring connectivity (debug aid, not acceptance) | `check_conn.py` | `.../check_conn.txt` |#' docs/migration/l2-input-pad/SUMMARY.md; cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1|tail -1; cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+
+## 2026-12-02 03:21-05:30 UTC: finalizing round (coordinator's message of 03:21)
+
+- Merged `migration` @ ab703f3 (L2 task "Finalizing the layouts"; g1-test-decks' template fix 6b5a4d9).
+- Module layouts moved to `layout/klayout/` (git mv), integration primitives to `layout/klayout/prims/`; pushed
+  616fa52. Asked the coordinator about the rail cells' names (no answer yet; chose `*_wr<lo>_<hi>`).
+- `make_pad_lohi.py`: pad with lo / hi rails-only stripes and the VSS tap ring (3LM_METAL_RAIL: COMP, p+, contacts,
+  Metal1) moved to the cell edges, cells renamed. wr4_4 and wr4_3: rails one net each, plain Magic/netgen LVS match,
+  DRC 0 (`verification/pad_wr4_*`).
+- Compaction to 4 + 3 stripes (145 um), `build_pad_compact.py`:
+  - Placement works: the 2-unit array straddles the right pad edge, its Metal2 gap 71.55..76.54 holding the
+    DVDD/DVSS straps; IP beside it; tree and nen turned in D0 with gap-wire Via2 drops; EH cells left-aligned at
+    75.9 with an east corridor.
+  - Routing fails in the corridor beside the bias tails (22.5 um) and fold cascodes (22.8 um): 7 tracks for 9 nets
+    in every stack order tried. Variant with the cascodes at the bottom dropping x / y / outputs onto the bottom
+    band: the low strip's sink taps then have no solution (the sink buses would cross the long x / y segments).
+  - Stopped there; FLOORPLAN.md 0.4 lists the ways out (two-row tails or cascodes, Metal1 corridor).
+- Delivered layout rebuilt on the wr4_4 pad. The contact check found DVDD-VSS shorted: the tails' east DVDD tap
+  touched the new ring's Metal1 at x 114.59. Also 4 x M1.2a at the sink / capl west taps (0.2 um from the ring).
+  Fixed: tails tap on the west side, west taps 0.15 um further in. Then DRC 0 / 743, all decks only die coverage
+  (DCF.1a 4, PL.8, M1.4, M2.4), LVS match 97 / 40, contacts PASS, check_conn 0 / 0. Pushed 019c90e.
+- Re-extracted (592 C); typical deck rerun on pex and src with g1's fixed templates (loads 0.5 pF now really
+  there), started about 05:05.
+EOF
+git add sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md && git commit -q -m "l2-input-pad RUNLOG: finalizing round (folders, tap ring, compaction attempt)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+*[Push SUMMARY and check the deck runs (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add docs/migration/l2-input-pad/SUMMARY.md && git commit -q -m "l2-input-pad SUMMARY: finalizing round (folders, widened tap ring, 4 stripes per side, back-annotation sheets)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin claude/l2-input-pad 2>&1 | tail -1; git log --oneline -1 | cat; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; tail -n 3 $S/deck_pex2.log; tail -n 3 $S/deck_src2.log
+```
+
+</details>
+
+Pushed (`9275730`). The decks are still running. Exporting the chat log now, as the coordinator asked for with each push.
+
+*[Export chat log and push notes branch (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -1; grep -c '^## Turn' sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md; python3 - <<'EOF'
+p="sudelbuecher/chatlog/README.md"; s=open(p).read()
+old="transient errors traced to the `cap_nmos_06v0` load model). Design"
+if old in s:
+    s=s.replace(old,"transient errors traced to the `cap_nmos_06v0` load model; 2026-12-02 finalizing round: layouts to `layout/klayout/`, tap ring widened, compaction analysis). Design")
+    open(p,"w").write(s)
+EOF
+git add sudelbuecher/chatlog && git commit -q -m "l2-input-pad: chat log export (finalizing round)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Waiting for the two deck runs to finish.
+
+*[Wait for deck runs to complete (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; for i in $(seq 1 38); do grep -q DECKS_DONE $S/deck_pex2.log && break; sleep 15; done; grep -c DECKS_DONE $S/deck_pex2.log; tail -n 4 $S/deck_pex2.log | cut -c1-200; tail -n 3 $S/deck_src2.log | cut -c1-200
+```
+
+</details>
+
+*[Compare the new deck results (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff; R=$M/verification/acceptance/results; python3 $M/scripts/sim_l2/compare_decks.py $R/pex_typ/summary.md $R/src_typ/summary.md docs/migration/l2-input-pad/deck_typ_pex_vs_src.md 2>&1 | tail -3; grep -E "^\| (Gain|INL|Output CM|Ring current \||Input range, high|Closed-loop|Phase margin|PSRR DVDD at 1 kHz|CMRR|Rise|Settling|Overshoot|Largest output CM|Input noise|Enable time|Differential output at the end|Ring current, enabled)" docs/migration/l2-input-pad/deck_typ_pex_vs_src.md | cut -c1-230; grep -i -E "pass|fail|error" docs/migration/l2-input-pad/deck_typ_pex_vs_src.md | tail -3
+```
+
+</details>
+
+*[Check column order of the comparison (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,12p docs/migration/l2-input-pad/deck_typ_pex_vs_src.md | cut -c1-250; grep -n "Enable time\|Error" macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pex_typ/summary.md | head -5; grep -n "Enable time\|Error" macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/src_typ/summary.md | head -5
+```
+
+</details>
+
+*[Rewrite the SUMMARY deck section from new results (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+rows=[l for l in open("docs/migration/l2-input-pad/deck_typ_pex_vs_src.md") if l.startswith("| ") and not l.startswith("| Parameter") and not l.startswith("| ---")]
+def first(name, k=0):
+    hits=[r for r in rows if r.split("|")[1].strip()==name]
+    c=[x.strip() for x in hits[k].split("|")[1:-1]]
+    return c
+def rng(v):  # "a / b / c" -> "a .. c"
+    p=[x.strip() for x in v.split("/")]
+    if len(p)==3 and p[0] and p[2]: 
+        return p[0] if p[0]==p[2] else f"{p[0]} .. {p[2]}"
+    return "simulation error"
+spec=[("Gain","Gain",0),("INL (3.0 / 3.3 V)","Integral nonlinearity",0),("INL (5.0 / 5.5 V)","Integral nonlinearity",1),
+("Output CM error (3.0 / 3.3 V)","Output common-mode error",0),("Ring current (3.0 / 3.3 V)","Ring current",0),
+("Input range high end, 3.0 / 3.3 V","Input range, high end",0),("Input range high end, 5.0 / 5.5 V (PROPOSED)","Input range, high end (PROPOSED 1.0 V x 5.0/3.3)",0),
+("Closed-loop bandwidth","Closed-loop -3 dB bandwidth",0),("Phase margin, differential (equivalent)","Phase margin, differential (equivalent)",0),
+("Phase margin, common mode (equivalent)","Phase margin, common mode (equivalent)",0),("PSRR DVDD at 1 kHz","PSRR DVDD at 1 kHz, input-referred",0),
+("CMRR at 1 kHz","CMRR at 1 kHz (pad and vref together)",0),("Step: rise 10-90 %","Rise time 10-90 %",0),("Step: settling to 1 %","Settling time to 1 %",0),
+("Step: overshoot","Overshoot",0),("Step: output CM deviation","Largest output CM deviation during the step",0),
+("Input noise at 1 kHz","Input noise density at 1 kHz",0),("Input noise at 100 kHz","Input noise density at 100 kHz",0),
+("Off: ring current","Ring current, off",0),("Off: pad leakage","Pad leakage, off",0),("Enable time","Enable time",0),("Enable: ring current","Ring current, enabled",0)]
+out=["| Quantity | Source netlist | Extracted layout | Limit (min / max) | Status (extracted / source) |","| --- | --- | --- | --- | --- |"]
+for lab,name,k in spec:
+    c=first(name,k)
+    out.append(f"| {lab} | {rng(c[3])} | {rng(c[4])} | {c[2]} | {c[5].split()[0]} / {c[6].split()[0]} |")
+tbl="\n".join(out)
+p="docs/migration/l2-input-pad/SUMMARY.md"; s=open(p).read()
+a=s.index("## Deck (typical corner) on the extracted netlist, against the source netlist")
+b=s.index("**Cause of the simulation errors**")
+new='''## Deck (typical corner) on the extracted netlist, against the source netlist
+
+Run of 2026-12-02 on the layout with the widened tap ring (`019c90e`), with g1-test-decks' fixed templates
+(`6b5a4d9`: the 0.5 pF loads per output are now really in the testbench; the earlier runs had them scaled twice, i.e.
+unloaded). Command: `python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml
+--model pex --tag typ` (and `--model src`), deck = g1-test-decks' input pad deck at typical / 27 C (all supplies,
+references, loads and states; Monte Carlo left out; `scripts/layout/deck_typ.py`). Summaries:
+`macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/{pex_typ,src_typ}/summary.md`; side by side:
+`docs/migration/l2-input-pad/deck_typ_pex_vs_src.md` (`scripts/sim_l2/compare_decks.py`). [V] for every number
+(min .. max over the deck's conditions):
+
+'''+tbl+'''
+
+Count: extracted layout 79 pass / 7 not passed (the 2 design fails below, 5 enable rows with a simulation error);
+source netlist 84 pass / 2 fail (the same 2 design fails). The step test now runs on both netlists.
+
+Reading [I]: the layout reproduces the source's DC behaviour to 3 or 4 digits. With the 0.5 pF load per output, the
+wiring capacitance (about 170 fF per output, BACKANNOTATION.md) lowers the bandwidth from 2.37 to 1.82 MHz (limit 1 MHz) and
+lengthens settling from at most 313 to at most 409 ns (limit 1 us). Phase margins stay near 88 deg (differential) and
+75 deg (common mode). Two rows fail in both netlists, so they are design items for g2-input-pad: INL at 5.0 / 5.5 V
+(about 6.2 mV, limit 2 mV) and the input range at 5 V (1.41 V, PROPOSED limit 1.515 V). The enable test on the
+extracted netlist still stops in ngspice (next paragraph); with linear load capacitors it passes (diagnostic run of
+2026-12-01, unloaded testbench).
+
+'''
+s=s[:a]+new+s[b:]
+open(p,"w").write(s)
+print(tbl)
+EOF
+```
+
+</details>
+
+*[Fix table parsing artifacts in SUMMARY (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+rows=[l for l in open("docs/migration/l2-input-pad/deck_typ_pex_vs_src.md") if l.startswith("| ")]
+def val(name, col, k=0):
+    hits=[r for r in rows if r.split("|")[1].strip()==name]
+    c=[x.strip() for x in hits[k].split("|")[1:-1]]
+    p=[x.replace("​","").strip() for x in c[col].split(" / ")]
+    if not p[0]: return "simulation error"
+    return p[0] if p[0]==p[-1] else f"{p[0]} .. {p[-1]}"
+p="docs/migration/l2-input-pad/SUMMARY.md"; s=open(p).read()
+fix={"| Input noise at 1 kHz | simulation error | simulation error |": f"| Input noise at 1 kHz | {val('Input noise density at 1 kHz',3)} | {val('Input noise density at 1 kHz',4)} |",
+     "| Input noise at 100 kHz | simulation error | simulation error |": f"| Input noise at 100 kHz | {val('Input noise density at 100 kHz',3)} | {val('Input noise density at 100 kHz',4)} |",
+     "| Enable time | 0.862 us .. 0.959 us | ​ |": "| Enable time | 0.862 us .. 0.959 us | simulation error |",
+     "| Enable: ring current | 95.583 uA .. 103.565 uA | ​ |": "| Enable: ring current | 95.583 uA .. 103.565 uA | simulation error |"}
+for a,b in fix.items():
+    assert a in s, a
+    s=s.replace(a,b)
+# remove the old 'Finalizing round' item 5 wording about pending rerun
+s=s.replace("""The typical deck is being rerun on the extracted and the source netlist; the
+   numbers in section "Deck" are those of the earlier, unloaded run until they are replaced.""","""The typical deck was rerun on the extracted and the source netlist (section "Deck"):
+   extracted 79 pass / 7 not passed, source 84 / 2; the 2 shared fails are design items, the other 5 are the enable
+   test's simulation error on the extracted netlist.""")
+open(p,"w").write(s)
+EOF
+grep -n "Input noise at\|Enable time |\|Enable: ring" docs/migration/l2-input-pad/SUMMARY.md | cut -c1-150; grep -n "First criteria at a glance" -A6 docs/migration/l2-input-pad/SUMMARY.md | cut -c1-160
+```
+
+</details>
+
+*[Patch the step-test note in SUMMARY (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "The source netlist's step\|source netlist's step" docs/migration/l2-input-pad/SUMMARY.md; python3 - <<'EOF'
+p="docs/migration/l2-input-pad/SUMMARY.md"; s=open(p).read()
+a="""The source netlist's step
+test fails the same way ("Timestep too small", `vcm#branch`, at 2.4 .. 3.0 us)."""
+if a in s:
+    s=s.replace(a,"""In the unloaded runs of 2026-12-01 the
+source netlist's step test failed the same way ("Timestep too small", `vcm#branch`, at 2.4 .. 3.0 us); with the
+fixed templates (0.5 pF loads) it runs, while the enable test on the extracted netlist still fails.""")
+    open(p,"w").write(s); print("patched")
+else:
+    import re; i=s.find("step"); print("not found")
+EOF
+```
+
+</details>
+
+*[Commit and push the new deck results (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="docs/migration/l2-input-pad/SUMMARY.md"; s=open(p).read()
+a="""1. **Transient tests stop in ngspice** ("Timestep too small", `vcm#branch`): the enable test on the extracted
+   netlist, the step test on the source netlist."""
+assert a in s
+s=s.replace(a,"""1. **Enable test stops in ngspice on the extracted netlist** ("Timestep too small", `vcm#branch`; with the old,
+   unloaded testbench the source netlist's step test failed the same way, with the fixed one it runs).""")
+open(p,"w").write(s)
+EOF
+M=macros/gf180mcu_IOPadSingle2Diff; git add docs/migration/l2-input-pad $M/verification/acceptance/results/pex_typ $M/verification/acceptance/results/src_typ $M/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml $M/verification/gf180mcu_IOPadSingle2Diff/pex $M/verification/acceptance/models/diag && git status --short | grep -v "^??.*_work\|^?? .*_run_" | head; git commit -q -m "l2-input-pad: typical deck rerun with g1-test-decks' fixed templates (0.5 pF loads) on the extracted layout and the source netlist; SUMMARY deck section
+
+Extracted 79 pass / 7 (2 design fails shared with the source: INL and input range at 5 V; 5 enable rows with the
+cap_nmos_06v0 simulation error); source 84 / 2. Bandwidth 2.37 MHz (source) -> 1.82 MHz (layout), settling <= 409 ns.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin claude/l2-input-pad 2>&1 | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Update RUNLOG, export chat log, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+- 05:05-05:30 deck rerun (fixed templates, loads 0.5 pF): extracted 79 / 7, source 84 / 2. BW 2.37 -> 1.82 MHz,
+  PM 88 / 75 deg, settling <= 313 / 409 ns; shared fails INL and range at 5 V (design); enable rows Error on pex only
+  (cap_nmos_06v0). The step test on the source netlist runs now. Pushed 69d0c6e; coordinator told.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher && git commit -q -m "l2-input-pad: RUNLOG deck rerun, chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+*[Set task 8 to completed.]*
+
+I didn't manage to narrow the input pad: with the present building blocks it still needs 4 filler stripes on each side (155 µm). The rest of the coordinator's list is done and pushed. Design branch `claude/l2-input-pad` is at `69d0c6e`; notes and chat log are on `sudel_buecher` at `b38ca5c`.
+
+**Folders.** The module layouts moved from `layout/gds/` to `macros/gf180mcu_IOPadSingle2Diff/layout/klayout/`, and my integration primitives to `layout/klayout/prims/`. Scripts and docs follow; `layout/gds/` is now empty.
+
+**Tap ring.** Per the owner's rule, the pad's VSS tap ring now runs along the outer edges of the full 155 µm cell, and its inner sides at the old pad edges are gone.
+- The ring widths, the height and the Metal3–5 rails are unchanged.
+- The changed rail cells carry a `_wr4_4` suffix so they can't clash with the PDK's cells when the chip GDS is merged. I asked the coordinator whether the harness looks for the original names; no answer yet.
+- The new ring exposed a DVDD–VSS short: one supply tap of the bias tails touched it. The contact check and LVS caught it and the tap is moved.
+- On the final layout:
+  - DRC: 0 items over 743 rules; the full deck set reports only die-coverage rules.
+  - Magic/netgen LVS: circuits match uniquely, 97 devices / 40 nets.
+  - Pad-contact check: passes.
+  - Connectivity check: 0 opens, 0 shorts.
+- The harness's own edge and abutment checks were not run here; they belong to the h-harness session.
+
+**Compaction.** Details are in `FLOORPLAN.md` section 0.4.
+- **Low side:** the sink array (34.8 µm) and the 4-unit array (36.4 µm) don't fit the 25.75 µm that 3 stripes leave. Getting there needs a narrower sink from the NMOS-arrays session.
+- **High side:** a 145 µm version (4 + 3 stripes) is placed but not routed. Beside the bias tails and fold cascodes (both about 22.5 µm wide) only 7 routing tracks fit, and 9 nets must pass.
+  - Ways out: either of those cells in a two-row form (the current generator draws only one row), or a second routing layer on Metal1. I estimate 1–2 more hours.
+  - The 145 µm pad cell itself passes its checks; its builder `build_pad_compact.py` is marked unfinished.
+- **Shared rings and wells:** the merges already drawn stay. The remaining possible ones total about 300 µm² and none narrows a strip, so I left them out.
+
+**Back-annotation.** `BACKANNOTATION.md` now names the xschem sheet for each item. The layout-forced changes for g2-input-pad are items 1, 2, 5, 6, 7 and 8 (item 8 is already in their v4.1).
+
+**Test deck.** The test-deck session fixed a bug that had left the 0.5 pF output loads out, so my earlier runs were unloaded. I reran the typical deck on both netlists:
+
+| | Source netlist | Extracted layout | Limit |
+|---|---|---|---|
+| Pass / not passed | 84 / 2 | 79 / 7 | |
+| Bandwidth | 2.37 MHz | 1.82 MHz | ≥ 1 MHz |
+| Settling to 1 % | ≤ 313 ns | ≤ 409 ns | ≤ 1 µs |
+| Phase margin, differential / common mode | about 88° / 75° | about 88° / 75° | ≥ 60° / 55° |
+
+- DC behaviour matches the schematic to 3–4 digits.
+- Two rows fail in both netlists, so they are design issues for g2-input-pad: INL at 5 V (about 6.2 mV, limit 2 mV) and the input range at 5 V (1.41 V against a proposed 1.515 V).
+- The enable test still stops with a simulator error on the extracted layout only. That is the MOS load-capacitor model issue already handed to g2-input-pad; on the source netlist it passes in 0.86–0.96 µs.
+
+I've asked the coordinator whether to continue toward 145 µm.
+
+## Turn 9 — 2026-12-02 05:04
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (27 lines of output).]*
+
+*[Compare core-side pin positions with the previous layout (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date -u +%H:%M; cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 - <<'EOF'
+import klayout.db as kdb, subprocess, gzip, io
+def pins(gds):
+    ly=kdb.Layout(); ly.read(gds); t=ly.top_cells()[0]
+    out={}
+    for li in ly.layer_indexes():
+        inf=ly.get_info(li)
+        for s in t.shapes(li).each(kdb.Shapes.STexts):
+            if s.text.y*ly.dbu>349 and inf.layer==36:
+                out[s.text_string]=(round(s.text.x*ly.dbu,3), round(s.text.y*ly.dbu,3))
+    return out, t.dbbox()
+new,bb=pins("macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz")
+subprocess.run("git show 6cd311b:macros/gf180mcu_IOPadSingle2Diff/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz > /tmp/old_l2.gds.gz", shell=True)
+old,_=pins("/tmp/old_l2.gds.gz")
+print("bbox", bb)
+for k in sorted(new): print(k, new[k], "old", old.get(k))
+EOF
+rm -f /tmp/old_l2.gds.gz
+```
+
+</details>
+
+*[Check top cells and pin labels (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; git show 6cd311b:macros/gf180mcu_IOPadSingle2Diff/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz > $S/old_l2.gds.gz; python3 - "$S/old_l2.gds.gz" <<'EOF'
+import klayout.db as kdb, sys
+def info(gds):
+    ly=kdb.Layout(); ly.read(gds)
+    tops=[(c.name, c.dbbox()) for c in ly.top_cells()]
+    t=ly.cell("gf180mcu_IOPadSingle2Diff")
+    out={}
+    for li in ly.layer_indexes():
+        inf=ly.get_info(li)
+        for s in t.shapes(li).each(kdb.Shapes.STexts):
+            if s.text.y*ly.dbu>349 and inf.layer==36:
+                out[s.text_string]=(round(s.text.x*ly.dbu,3), round(s.text.y*ly.dbu,3))
+    return tops, out
+tn, new = info("macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz")
+to, old = info(sys.argv[1])
+print("new tops", tn); print("old tops", to)
+for k in sorted(new): print(k, new[k], "old", old.get(k))
+EOF
+```
+
+</details>
+
+*[Prune orphan cells, rebuild and XOR against before (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p="build_pad_wide.py"; s=open(p).read()
+a='''        for inst in list(self.b.cell.each_inst()):
+            if not inst.cell.name.startswith("gf180_cm_io__asig_in"):
+                inst.flatten()
+        self.b.layout.cleanup()'''
+assert a in s
+s=s.replace(a,'''        for inst in list(self.b.cell.each_inst()):
+            if not inst.cell.name.startswith("gf180_cm_io__asig_in"):
+                inst.flatten()
+        self.b.layout.cleanup()
+        # the flattened primitives are no longer referenced: remove them, so that the GDS has one top cell and no
+        # primitive cell names that could clash with other blocks' cells in the chip GDS
+        ly = self.b.layout
+        for c in list(ly.top_cells()):
+            if c.cell_index() != self.b.cell.cell_index():
+                ly.prune_cell(c.cell_index(), -1)''')
+open(p,"w").write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD; M=macros/gf180mcu_IOPadSingle2Diff; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cp $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz $S/before_prune.gds.gz; python3 $M/scripts/layout/build_pad_wide.py | tail -1; python3 - $S/before_prune.gds.gz <<'EOF'
+import klayout.db as kdb, sys
+a=kdb.Layout(); a.read(sys.argv[1]); b=kdb.Layout(); b.read("macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz")
+print("tops now", [c.name for c in b.top_cells()])
+ta, tb = a.cell("gf180mcu_IOPadSingle2Diff"), b.cell("gf180mcu_IOPadSingle2Diff")
+diff=0
+for li in a.layer_indexes():
+    inf=a.get_info(li); lb=b.find_layer(inf.layer, inf.datatype)
+    ra=kdb.Region(ta.begin_shapes_rec(li)); rb=kdb.Region(tb.begin_shapes_rec(lb)) if lb is not None else kdb.Region()
+    x=(ra^rb).area()
+    if x: diff+=1; print("XOR", inf, x)
+print("layers differing:", diff)
+for c in sorted(set(x.name for x in a.each_cell())-set(x.name for x in b.each_cell())): pass
+print("cells now:", len(list(b.each_cell())))
+EOF
+python3 -c "
+import klayout.db as kdb; l=kdb.Layout(); l.read('$M/layout/klayout/s2d_pad_in.gds.gz'); print('s2d_pad_in tops', [c.name for c in l.top_cells()])"
+```
+
+</details>
+
+Geometry is identical (XOR 0 on every layer) and the GDS now has a single top cell. Rerunning the full checks on it in the background. Meanwhile I'm computing the free width on each side at 155 µm.
+
+*[Compute free width beside each cell at 4,4 (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD USER=root; M=macros/gf180mcu_IOPadSingle2Diff; L=$M/scripts/layout; V=$M/verification/gf180mcu_IOPadSingle2Diff; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; (bash $L/run_checks.sh $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff $M/netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice $V > $V/RESULTS.txt 2>&1; python3 $L/check_pad_contacts.py $M/layout/klayout/gf180_cm_io__asig_in_wr4_4.gds.gz gf180_cm_io__asig_in_wr4_4 $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff --internal ana > $V/contacts.txt 2>&1; echo CHECKS_DONE >> $V/RESULTS.txt) > /dev/null 2>&1 &
+python3 - <<'EOF'
+import sys; sys.path.insert(0,"macros/gf180mcu_IOPadSingle2Diff/scripts/layout")
+import build_pad_wide as W
+w=W.Wide(W.SINK_DEFAULT); w.build()
+i=w.i
+tracks=sorted(set(w.eh_x.values()))
+# vertical m2 corridor wires in EH (x in track set)
+segs=[(net,b) for net,b in w.r.segs["m2"] if any(abs((b.x1+b.x2)/2-t)<1e-3 for t in tracks) and b.y2-b.y1>1.0]
+print("EH corridor tracks used:", len(tracks), "x", tracks[0], "..", tracks[-1])
+for k in ("nen","nsw","pdsw","tails","tree","ncasc","ip","arr2"):
+    c=i[k]
+    xs=[ (b.x1+b.x2)/2 for n,b in segs if b.y1 < c.y1 and b.y2 > c.y]
+    xm=max(xs) if xs else None
+    free = c.x - 0.45 - 0.19 - 0.28 - 0.19 - xm if xm else None
+    print(f"EH {k:6s} y {c.y:6.1f}-{c.y1:6.1f} cell x {c.x:6.2f}  rightmost track beside {xm}  free width {free:.2f}" if xm else f"{k} no track")
+print("EL: room x -38.0..-2.25; corridor c1..c4 x -2.96..-0.98")
+for k in ("arr4","sink","capl"):
+    c=i[k]; print(f"EL {k:5s} x {c.x:7.2f}..{c.x1:6.2f}  y {c.y:6.1f}-{c.y1:6.1f}  room left of corridor: {(-2.96-0.19-0.28) - c.x1:.2f} um beside the cell")
+EOF
+```
+
+</details>
+
+*[Wait for re-check results (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+V=macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff; for i in $(seq 1 36); do grep -q CHECKS_DONE $V/RESULTS.txt 2>/dev/null && break; sleep 15; done; cat $V/RESULTS.txt; tail -1 $V/contacts.txt; grep "Final result" $V/magic_lvs/gf180mcu_IOPadSingle2Diff.lvs.out
+```
+
+</details>
+
+All checks pass again on the single-top-cell GDS: DRC 0, LVS match, contacts PASS. Updating SUMMARY.md with the coordinator's decisions, the free widths and the sink requirement, then committing.
+
+*[Update SUMMARY with decision, free width, sink size (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i '/^CHECKS_DONE$/d' macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/RESULTS.txt; git log --format='%h %ad %s' --date=format:'%H:%M' -6 | cut -c1-80; python3 - <<'EOF'
+p="docs/migration/l2-input-pad/SUMMARY.md"; s=open(p).read()
+a="""4. **Back-annotation:**"""
+assert a in s
+s=s.replace(a,"""   **Coordinator's decision (04:03): symmetric absorption only (owner), so the delivered pad stays at 4 + 4
+   (155 um); the 145 um work stays committed and marked unfinished; the 3 + 3 option goes to the owner.**
+   Free width left at 4 + 4 [V, from the builder's placed outlines and corridor tracks]:
+   - low side: none beside the 4-unit array (it and the corridor fill the strip), 0.4 um beside the sink, 9.4 um
+     beside capl_pair (y 72-88 only);
+   - high side: 0.65 um beside IP, 1.8 um beside nen, 2.1 nsw, 2.7 tree, 3.3 tails, 5.4 ncasc, 6.6 the 2-unit array,
+     14.4 the pd switches (13 corridor tracks used, x 75.69 .. 83.61).
+
+   For 3 + 3 (135 um), the sink must fit the low strip's 3-stripe room beside the corridor: outline (with its
+   ring) at most 24.5 um wide (x -28.0 .. -3.4) and at most 113 um tall (between capl_pair and the 4-unit array's south
+   channel, y 88.4 .. 201.6). It keeps the bus pins on its east side, the 17 fingers W 6 L 6 and the SX / SY centroid
+   matching. The plain one-column form (about 19 um wide, about 200 um tall) does not fit; a form with the fingers
+   turned or split into two blocks might. The other conditions for 3 + 3 are also needed:
+   - the 4-unit array straddling the left pad edge (VDD strap in its Metal2 gap);
+   - on the high side, the 145 um arrangement (FLOORPLAN.md 0.4) with two-row tails or cascodes.
+4. **Single top cell:** the layout GDS used to carry the 16 flattened primitives as unreferenced top cells, since the
+   first wide layout. The builder now prunes them; the geometry is identical (XOR 0 on every layer). DRC, LVS and the
+   contact check were rerun and pass.
+5. **Back-annotation:**""")
+s=s.replace("""5. **Deck:** g1-test-decks fixed""","""6. **Deck:** g1-test-decks fixed""")
+open(p,"w").write(s)
+EOF
+grep -n "^[0-9]\. \*\*" docs/migration/l2-input-pad/SUMMARY.md | head -12
+```
+
+</details>
+
+*[Commit, push, update RUNLOG and chat log (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="docs/migration/l2-input-pad/SUMMARY.md"; s=open(p).read()
+a="0. **4 stripes per side** (155 um) remain (Finalizing round, item 3); 145 um needs the new primitive forms named there."
+assert a in s
+s=s.replace(a,"0. **4 stripes per side** (155 um): delivered, as the coordinator decided (symmetric only). 3 + 3 (135 um) is the owner's decision; what it needs is in Finalizing round, item 3.")
+open(p,"w").write(s)
+p="docs/migration/l2-input-pad/FLOORPLAN.md"; s=open(p).read()
+a="""**Result: the pad still needs 4 stripes on each side with the present primitives (155 um, as drawn).**"""
+assert a in s
+s=s.replace(a, a+""" Coordinator's decision (2026-12-02 04:03): symmetric absorption only (owner), so 4 + 4 is delivered; the 4 + 3 work below stays unfinished; 3 + 3 goes to the owner.""")
+open(p,"w").write(s)
+EOF
+M=macros/gf180mcu_IOPadSingle2Diff; git add docs/migration/l2-input-pad $M/scripts/layout/build_pad_wide.py $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz $M/verification/gf180mcu_IOPadSingle2Diff && git commit -q -m "l2-input-pad: one top cell in the layout GDS (flattened primitives pruned; geometry identical, XOR 0), checks rerun; SUMMARY: symmetric 4 + 4 delivered, free width at 4 + 4, sink size for 3 + 3
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin claude/l2-input-pad 2>&1 | tail -1; git log --oneline -1 | cat
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; F=sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md; sed -i 's/^## 2026-12-02 03:21-05:30 UTC: finalizing round/## 2026-12-02 03:21-04:15 UTC: finalizing round/; s/^- 05:05-05:30 deck rerun/- 03:45-04:04 deck rerun/; s/there), started about 05:05\./there), started about 03:45./' $F; cat >> $F <<'EOF'
+- 04:03 coordinator: symmetric absorption only (owner), keep 4 + 4 (155 um); 145 um stays unfinished; *_wr4_4
+  names fine. 04:05-04:15: found 16 unreferenced primitive top cells in the layout GDS (since the first wide
+  layout) -> pruned in flatten_primitives (XOR 0); DRC 0, LVS match, contacts PASS again. Free width at 4 + 4 and the
+  sink size for 3 + 3 (<= 24.5 x 113 um) in SUMMARY.md.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher && git commit -q -m "l2-input-pad: RUNLOG (decision, single top cell, times corrected), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The input pad is ready to merge: `claude/l2-input-pad` at `20dcc6a`; notes and chat log on `sudel_buecher` at `69c8bbe`.
+- **Width decision:** the coordinator settled it as symmetric only, so the delivered pad stays at 4 filler stripes per side (155 µm). The unfinished 145 µm work stays committed and marked as such.
+- **Rail cell names:** the `_wr4_4` suffix is accepted; the harness doesn't check rail cell names.
+
+**Fixed:** the layout GDS had carried 16 leftover primitive cells as extra top cells since the first wide layout. In a chip-level merge their names could clash with other blocks' cells. The builder now removes them, so the GDS has one top cell. The geometry is identical, and DRC (0 items), LVS (circuits match) and the pad-contact check pass again.
+
+Sent to the coordinator:
+- **Core-side pins:** unchanged from the earlier layout. vref is at x −2.96; outp, outn, vcm, iref, en_3v3 and en_3v3_b are at x 75.69–80.97, all at y 349.75.
+- **Typical deck with the 0.5 pF loads:** source netlist 84 pass / 2 fail, extracted layout 79 pass / 7 not passed.
+  - Bandwidth drops from 2.37 to 1.82 MHz (limit 1 MHz) and settling stays under 409 ns (limit 1 µs).
+  - The 2 fails are the same in both netlists, so they are design issues for g2-input-pad: INL and input range at 5 V.
+  - The other 5 on the layout are the enable test, which still stops on the MOS load-capacitor model.
+- **Acceptance commands** with the expected results, for the coordinator's own rerun before merging.
+- **Free width at 155 µm:**
+  - Low side: none beside the 4-unit array, 0.4 µm beside the sink.
+  - High side: 0.65 µm at its narrowest (beside IP).
+
+  Neither side has a 10 µm stripe to spare.
+- **What a 3 + 3 pad (135 µm) would need:**
+  - A sink at most 24.5 µm wide and 113 µm tall, still with 17 fingers of W 6 L 6; a plain one-column form (about 19 × 200 µm) doesn't fit.
+  - The 4-unit array straddling the left pad edge.
+  - The high-side rearrangement with two-row bias tails or fold cascodes.
+
+  The coordinator passes this to the owner as a decision; no work on it now.
+
+The harness's own edge and abutment checks of the widened pad were not run here; they belong to the h-harness session.
+
+## Turn 10 — 2026-12-02 05:07
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Re-export chat log and push notes branch (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/chatlog && git commit -q -m "l2-input-pad: chat log export (standing by for the merge)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1 | cat; cd /home/user/gf180_cm_ip__single2diff2single && git status -sb | head -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The coordinator is rerunning my layout acceptance on their side and will merge `claude/l2-input-pad` into `migration` if the results reproduce. Nothing is left for me until they report back.
+
+- **Commit to use:** I told them to run on `20dcc6a`, not `69d0c6e`. Their latest message predates my fix, and only `20dcc6a` has the single-top-cell layout GDS.
+- **Expected results:** DRC 0 items over 743 rules, LVS "Circuits match uniquely" with 97 devices / 40 nets, and the pad-contact check passing.
+- **Chat log:** exported again, on `sudel_buecher` at `dbc8c7a`.
+- **Out of scope now:** no further work on the narrower pad. The harness's edge and abutment checks go to the h-harness session after the merge.
+
+## Turn 11 — 2026-12-02 05:08
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator has merged `claude/l2-input-pad` at `20dcc6a` into `migration`, after checking the layout XORs to zero against mine. They accepted this round and forwarded the core-side pin positions to the h-harness session.
+
+I'm standing by and doing nothing further until the coordinator sends a new task. The chat log is exported and pushed, and nothing is left uncommitted.
+
+## Turn 12 — 2026-12-02 05:30
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Check working tree and the 0/0 shapes (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | grep -v "_work\|_run_" | head; git diff --stat | cat; git fetch -q origin migration && git log --oneline -3 origin/migration | cat; python3 - <<'EOF'
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read("macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz")
+t=ly.cell("gf180mcu_IOPadSingle2Diff"); li=ly.find_layer(0,0)
+print("top 0/0 shapes:", t.shapes(li).size(), [str(s.dbox) for s in t.shapes(li).each()][:20])
+for c in ly.each_cell():
+    if c.name!=t.name and li is not None and not c.shapes(li).is_empty(): print(" sub", c.name, [str(s.dbox) for s in c.shapes(li).each()])
+EOF
+```
+
+</details>
+
+*[Fix 0/0 shapes, rebuild, XOR against merged layout (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p="build_pad_wide.py"; s=open(p).read()
+a='''        ly = self.b.layout
+        for c in list(ly.top_cells()):
+            if c.cell_index() != self.b.cell.cell_index():
+                ly.prune_cell(c.cell_index(), -1)'''
+assert a in s
+s=s.replace(a,a+'''
+        # the primitives' PR boundaries (0/0) came along with the flattening: keep exactly one 0/0 shape in the top
+        # cell, the abutment box of the wide pad (h-harness, 2026-12-02)
+        lb = ly.layer(0, 0)
+        self.b.cell.shapes(lb).clear()
+        self.b.cell.shapes(lb).insert(kdb.DBox(*ABUT))''')
+a2='''PAD_CELL = "gf180_cm_io__asig_in_wr4_4"'''
+assert a2 in s
+s=s.replace(a2, a2+'''
+ABUT = (-40.0, 0.0, 115.0, 350.0)      # abutment box of the wide pad (4 + 4 fill10 stripes)''')
+open(p,"w").write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD; M=macros/gf180mcu_IOPadSingle2Diff; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; git show origin/migration:$M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz > $S/merged.gds.gz; python3 $M/scripts/layout/build_pad_wide.py | tail -1; python3 - $S/merged.gds.gz <<'EOF'
+import klayout.db as kdb, sys
+a=kdb.Layout(); a.read(sys.argv[1]); b=kdb.Layout(); b.read("macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz")
+ta, tb = a.cell("gf180mcu_IOPadSingle2Diff"), b.cell("gf180mcu_IOPadSingle2Diff")
+print("tops", [c.name for c in b.top_cells()]); lb=b.find_layer(0,0)
+print("top 0/0:", [str(s.dbox) for s in tb.shapes(lb).each()])
+infos={(a.get_info(l).layer,a.get_info(l).datatype) for l in a.layer_indexes()}|{(b.get_info(l).layer,b.get_info(l).datatype) for l in b.layer_indexes()}
+bad=[]
+for (L,D) in sorted(infos):
+    la, lb2 = a.find_layer(L,D), b.find_layer(L,D)
+    ra=kdb.Region(ta.begin_shapes_rec(la)) if la is not None else kdb.Region()
+    rb=kdb.Region(tb.begin_shapes_rec(lb2)) if lb2 is not None else kdb.Region()
+    x=(ra^rb).area()*a.dbu*a.dbu
+    if x: bad.append(((L,D), round(x,3)))
+print("XOR non-zero layers:", bad)
+# texts identical?
+def texts(ly,t):
+    return sorted((s.text_string, s.text.x, s.text.y, ly.get_info(li).layer, ly.get_info(li).datatype) for li in ly.layer_indexes() for s in t.shapes(li).each(kdb.Shapes.STexts))
+print("top texts identical:", texts(a,ta)==texts(b,tb))
+EOF
+```
+
+</details>
+
+*[Start DRC, LVS and contact checks (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD USER=root; M=macros/gf180mcu_IOPadSingle2Diff; L=$M/scripts/layout; V=$M/verification/gf180mcu_IOPadSingle2Diff; (bash $L/run_checks.sh $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff $M/netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice $V > $V/RESULTS.txt 2>&1; python3 $L/check_pad_contacts.py $M/layout/klayout/gf180_cm_io__asig_in_wr4_4.gds.gz gf180_cm_io__asig_in_wr4_4 $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff --internal ana > $V/contacts.txt 2>&1; touch $V/.checks_done) > /dev/null 2>&1 & echo started
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__add_repo (1 lines of output).]*
+
+*[Clone the harness fork branch (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /home/user/tatzelbrumm && cd /home/user/tatzelbrumm && find . -maxdepth 1 -name '*:*'; ls -A /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza 2>/dev/null | head -3; GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 --branch wide-custom-pads-cm https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza 2>&1 | tail -2; git -C /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza log --oneline -1 | cat; ls /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/custom_pads/tools/ 2>&1 | head
+```
+
+</details>
+
+*[Read the edge-check tool usage (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && sed -n 1,40p custom_pads/tools/pad_edge_check.py
+```
+
+</details>
+
+*[Run the harness edge check on old and new GDS (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; mkdir -p $S/edge; gunzip -c macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz > $S/edge/gf180mcu_IOPadSingle2Diff.gds; gunzip -c $S/merged.gds.gz > $S/edge/merged.gds; cd $S/edge && python3 -I /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/custom_pads/tools/pad_edge_check.py --pins --absorb 4,4 $S/edge/gf180mcu_IOPadSingle2Diff.gds gf180mcu_IOPadSingle2Diff > new_edge.txt 2>&1; tail -15 new_edge.txt; echo "=== merged (before fix):"; python3 -I /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza/custom_pads/tools/pad_edge_check.py --pins --absorb 4,4 $S/edge/merged.gds gf180mcu_IOPadSingle2Diff 2>&1 | grep -i "summary\|FAIL\|0/0\|boundary" | head
+```
+
+</details>
+
+*[Wait for DRC, LVS, contact results (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+V=macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cp $S/edge/new_edge.txt $V/pad_edge_check.txt; sed -i "1i # python3 -I custom_pads/tools/pad_edge_check.py --pins --absorb 4,4 gf180mcu_IOPadSingle2Diff.gds gf180mcu_IOPadSingle2Diff  (tatzelbrumm/gf180mcu_ocd_chipalooza, branch wide-custom-pads-cm @ fed8813)" $V/pad_edge_check.txt; for i in $(seq 1 36); do [ -f $V/.checks_done ] && break; sleep 15; done; rm -f $V/.checks_done; cat $V/RESULTS.txt; tail -1 $V/contacts.txt; grep "Final result" $V/magic_lvs/gf180mcu_IOPadSingle2Diff.lvs.out
+```
+
+</details>
+
+*[Commit fix, merge migration, push (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff; git add $M/scripts/layout/build_pad_wide.py $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz $M/verification/gf180mcu_IOPadSingle2Diff && git commit -q -m "l2-input-pad: one PR boundary (0/0) in the top cell, the abutment box (-40,0;115,350); the flattened primitives' 16 boundaries removed (h-harness)
+
+XOR 0 on every other layer against migration's layout; DRC 0 / 743 rules, all decks only die coverage, Magic/netgen
+LVS match, contacts PASS; harness pad_edge_check.py --pins --absorb 4,4 (wide-custom-pads-cm @ fed8813):
+EDGE_SUMMARY ok (verification/gf180mcu_IOPadSingle2Diff/pad_edge_check.txt).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git merge -q --no-edit origin/migration 2>&1 | tail -2; git status -sb | head -1; git push -q origin claude/l2-input-pad 2>&1 | tail -1; git log --oneline -3 | cat
+```
+
+</details>
+
+*[Verify push, update RUNLOG and chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l2-input-pad && git log --oneline -1 origin/claude/l2-input-pad | cat; git diff 4163601 5da1063 --stat -- macros/gf180mcu_IOPadSingle2Diff | tail -2; cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+- 04:30 coordinator / h-harness: 16 extra PR boundaries (0/0) in the top cell (the flattened primitives'). Fixed in
+  flatten_primitives (one 0/0 box, -40,0;115,350); XOR 0 on every other layer against migration's layout; DRC 0,
+  LVS match, contacts PASS; harness fork wide-custom-pads-cm @ fed8813 pad_edge_check.py --pins --absorb 4,4:
+  EDGE_SUMMARY ok (2 EDGE_WARN: Metal2 VSS strips absent at the wide edges, as in the fill10_rails filler).
+  Pushed 4163601 + merge of migration 5da1063.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher && git commit -q -m "l2-input-pad: RUNLOG (PR boundary fix, edge check), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1 | cat
 ```
 
 </details>
