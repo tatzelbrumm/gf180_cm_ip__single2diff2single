@@ -1,5 +1,18 @@
 {
- "failed": [],
+ "failed": [
+  "vcm_pad",
+  "vcm_pad",
+  "vcm_pad",
+  "vcm_pad",
+  "en_3v3_b",
+  "en_3v3_b",
+  "outn",
+  "outp",
+  "en_3v3",
+  "en_3v3",
+  "vinp",
+  "vinn"
+ ],
  "slot_nets": {
   "iout1": 2,
   "iout2": 2,
