@@ -130,3 +130,14 @@ netgen "Circuits match uniquely", KLayout "Netlists match"; `testbenches/spice/r
 to the committed `testbenches/spice/results/ls_up_fs.md` (power-up peak <= 0.28 V, disable delay <= 5.6 ns, enabled
 vddh current <= 581 nA at 5.5 V, disabled <= 116 pA). Earlier version (single input) rejected by the coordinator's
 rerun at 04:55: 2.2 V power-up glitch, 1.39 us disable delay. Enabled-state current: limit proposal in LIMIT_CHANGES.
+
+## 2026-12-02 06:10 UTC: g2-slot gate-level control (`claude/g2-slot`, 2 Dec 05:47) — ACCEPTED, merged
+
+Rerun in a clean worktree with the session's commands:
+
+| Check | Rerun result |
+| --- | --- |
+| `run_deck.py .../en_ctrl/en_ctrl.yaml --model g2slot` | summary rows identical to the committed ones: all functional rows pass; td_off <= 3.03 ns (limit 410 ns); I_vdd3 1.16 uA and I_vdd5 2.32 uA fail against 240 / 364 nA (limit proposals in LIMIT_CHANGES, owner) |
+| `slot_modes.py` 3.0 / 3.3 / 5.0 / 5.5 V | outputs identical to the committed `gate_<v>.txt` |
+| `ramp_glitch.py` | identical to `ramp_glitch_19fbd78.txt` (100 us ramp <= 0.026 V, en_3v3 0 V) |
+| `check_ctrl_sheets.py` | "instances 47 MISMATCHES 0" (needs the `ls_up_fs` symbol from migration in `/var/tmp/claude-0/lsfs_sym/` until the session drops that path) |
