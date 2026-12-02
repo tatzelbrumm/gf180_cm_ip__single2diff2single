@@ -1,4 +1,16 @@
 v {xschem version=3.4.5 file_version=1.2}
+C {devices/iopin.sym} 100 -720 0 1 {name=p0
+lab=vdd}
+C {devices/iopin.sym} 100 -100 0 1 {name=p1
+lab=vss}
+C {devices/ipin.sym} 100 -300 0 0 {name=p2
+lab=ni}
+C {devices/ipin.sym} 100 -630 0 0 {name=p3
+lab=vbnc}
+C {devices/opin.sym} 1020 -460 0 0 {name=p4
+lab=vref}
+C {devices/ipin.sym} 100 -360 0 0 {name=p5
+lab=en_b}
 G {}
 K {}
 V {}
@@ -45,18 +57,6 @@ N 360 -720 360 -550 {lab=vdd}
 N 100 -720 360 -720 {lab=vdd}
 N 300 -360 300 -220 {lab=en_b}
 N 100 -360 300 -360 {lab=en_b}
-C {devices/iopin.sym} 100 -720 0 1 {name=p0
-lab=vdd}
-C {devices/iopin.sym} 100 -100 0 1 {name=p1
-lab=vss}
-C {devices/ipin.sym} 100 -300 0 0 {name=p2
-lab=ni}
-C {devices/ipin.sym} 100 -630 0 0 {name=p3
-lab=vbnc}
-C {devices/opin.sym} 1020 -460 0 0 {name=p4
-lab=vref}
-C {devices/ipin.sym} 100 -360 0 0 {name=p5
-lab=en_b}
 C {symbols/nfet_06v0.sym} 380 -520 0 1 {name=F
 L=2u
 W=40u

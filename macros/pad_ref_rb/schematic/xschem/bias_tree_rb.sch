@@ -1,4 +1,20 @@
 v {xschem version=3.4.5 file_version=1.2}
+C {devices/iopin.sym} 100 -1000 0 1 {name=p0
+lab=vdd}
+C {devices/iopin.sym} 100 -100 0 1 {name=p1
+lab=vss}
+C {devices/ipin.sym} 100 -720 0 0 {name=p2
+lab=iref}
+C {devices/opin.sym} 940 -300 0 0 {name=p3
+lab=ni}
+C {devices/opin.sym} 940 -800 0 0 {name=p4
+lab=vbp}
+C {devices/opin.sym} 940 -630 0 0 {name=p5
+lab=vbnc}
+C {devices/ipin.sym} 100 -520 0 0 {name=p6
+lab=en}
+C {devices/ipin.sym} 100 -640 0 0 {name=p7
+lab=en_b}
 G {}
 K {}
 V {}
@@ -91,22 +107,6 @@ N 400 -100 420 -100 {lab=vss}
 N 400 -1000 420 -1000 {lab=vdd}
 N 400 -1000 400 -900 {lab=vdd}
 N 360 -1000 400 -1000 {lab=vdd}
-C {devices/iopin.sym} 100 -1000 0 1 {name=p0
-lab=vdd}
-C {devices/iopin.sym} 100 -100 0 1 {name=p1
-lab=vss}
-C {devices/ipin.sym} 100 -720 0 0 {name=p2
-lab=iref}
-C {devices/opin.sym} 940 -300 0 0 {name=p3
-lab=ni}
-C {devices/opin.sym} 940 -800 0 0 {name=p4
-lab=vbp}
-C {devices/opin.sym} 940 -630 0 0 {name=p5
-lab=vbnc}
-C {devices/ipin.sym} 100 -520 0 0 {name=p6
-lab=en}
-C {devices/ipin.sym} 100 -640 0 0 {name=p7
-lab=en_b}
 P 10 5 1040 -470 1300 -470 1300 -290 1040 -290 1040 -470 {dash=6}
 T {[3] layout dummies, NMOS tree row (on vss)} 1045 -493.5 0 0 0.35 0.35 {layer=10}
 C {symbols/nfet_06v0.sym} 1100 -400 0 0 {name=MDTN6
