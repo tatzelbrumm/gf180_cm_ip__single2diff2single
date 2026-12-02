@@ -215,3 +215,11 @@ Update (10:00): merged now. l2-slot moved its references to `macros/slot_16/netl
 netlist path (`claude/l2-slot`, 2 Dec 09:29). Coordinator rerun with the new path: slot_16 LVS COMPARISON MATCH (4
 joined pins), `lvs_equiv_all.sh`: slot / ctrl MATCH, N1..N5 MISMATCH. Slot GDS unchanged since the 09:45 checks;
 `macros/slot_16/netlist/source/slot_16.spice` unchanged by the merge.
+
+## 2026-12-02 10:10 UTC: g1-test-decks vcm window, round-trip design models, edge interpolation (`claude/g1-test-decks`, 2 Dec 09:20) — ACCEPTED, merged
+
+Coordinator rerun: pad_ref_rb on g2slot 39 pass / 6 fail (Ib 31.8-32.0 uA vs 25 uA: owner; four vref rows with IHP
+bands: input pad window analysis requested); round trip designsrc (ac + tracking) 13 / 0, designlinc (tran) 2 / 0,
+tracking swing 0.822..1.269 V; input pad deck ideal 92 / 0. Merge conflict only in the pad_ref_rb g2slot result files
+(g2-slot's run vs g1's rerun with the new limits): g1's version taken. Note: the committed round-trip summary still
+shows the first run's swing (-1.368 V) for the tracking rows; g1-test-decks to recommit.
