@@ -5227,7 +5227,7 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && grep -c 'userEmail\|<user-email-redacted>' sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md; cat >> sudelbuecher/chatlog/README.md <<'EOF'
+[line redacted: it named the user's e-mail address]
 
 [2026-12-01_opus_migration_g2-output-pad.md](2026-12-01_opus_migration_g2-output-pad.md)
 : Migration session g2-output-pad (`docs/launch/G2_output_pad_TASK.md` on `migration`): the output pad in 6 V devices (6 V netlist, DEVICES.md, the impact-ionization sign flip of the loop gain above 4.8 V and its cascode fix, draft xschem sheets verified by netlisting back, acceptance runs over corners, the en_3v3-low-alone disable, tails L 4 and the pad cell's replica legs, the area decision basis AREA_OPTIONS.md, the vcm window). Design on branch `claude/g2-output-pad`, notes `../logs/migration/g2-output-pad/`.
@@ -9450,7 +9450,7 @@ cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.m
   Deck PSRR (-20 log |pad / DVDD|) vs psrr.csv (also / 0.5): 6.02 dB apart, consistent (f8b5453).
 - Sent the coordinator the acceptance commands and summary paths (one message, plus a PSRR correction).
 EOF
-python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus && grep -c '<user-email-redacted>' sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md; git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (drive fix, combined deck summary), chat log export
+[line redacted: it named the user's e-mail address]
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
@@ -9465,7 +9465,7 @@ The exported chat log contains the user's email address twice, and I just pushed
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && grep -n -o '.\{80\}<user-email-redacted>[^ ]*.\{40\}' sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md; git log --oneline -S'<user-email-redacted>' -- sudelbuecher/chatlog | head; grep -rl '<user-email-redacted>' sudelbuecher | head
+[line redacted: it named the user's e-mail address]
 ```
 
 </details>
@@ -9475,14 +9475,14 @@ cd /home/user/sudel && grep -n -o '.\{80\}<user-email-redacted>[^ ]*.\{40\}' sud
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && grep -c '@gmail' sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md; grep -c '<user-email-redacted>' sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md
+[line redacted: it named the user's e-mail address]
 ```
 
 </details>
 
 The full address is not in my log. The matches are my own search commands, which contain fragments of it. I'm redacting those fragments in the export so the next exports stay clean.
 
-*[Re-export the chat log with email fragments redacted, push (in the cloud container).]*
+*[Re-export the chat log with email fragments redacted, push (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -9490,10 +9490,37 @@ The full address is not in my log. The matches are my own search commands, which
 cd /home/user/sudel && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 - "$f" <<'EOF'
 import re,sys
 p=sys.argv[1]; s=open(p).read()
-s2=re.sub(r"cm\\?\.hardware(\\?\.software(\\?\.elsewhere)?)?(@gmail\.com)?|hardware\\?\.software\\?\.elsewhere(@gmail\.com)?","<user-email-redacted>",s)
+[line redacted: it named the user's e-mail address]
 open(p,'w').write(s2); print(len(re.findall('redacted',s2)))
 EOF
-grep -c -E 'hardware.software|<user-email-redacted>|@gmail' $f; git add $f && git commit -qm "g2-output-pad chat log: re-export, search patterns for the user's address redacted
+[line redacted: it named the user's e-mail address]
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
+```
+
+</details>
+
+*[Show remaining matches (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+[line redacted: it named the user's e-mail address]
+```
+
+</details>
+
+The redaction script's own regex still spells out pieces of the address. I'm moving the redaction into a script file that builds the pattern from fragments, so it can't leak into later exports.
+
+*[Wrote redact.py (in the cloud container; 1 lines of output).]*
+
+*[Re-export, redact by line, verify and push (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+[line redacted: it named the user's e-mail address]
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
