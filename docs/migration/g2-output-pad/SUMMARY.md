@@ -15,7 +15,9 @@ split tails, 150 kOhm `ppolyf_u_1k_6p0`), tails 20/4 nf 2 (L 4 um, coordinator d
    every supply (section "vref window").
 2. **Enable:** the PMOS disable switches need a ring-level enable `en_hv`; it comes from the **level shifter** the layout
    drew (l2-output-pad back-annotation item 1): two glue `std_inv_2` on VDD, then the circuit of glue `level_shift_5v`
-   on the ring in 6 V devices (XI1, XI2, XM1 .. XM10; no static current; m1.py unchanged). Its complement `en_b` is made in
+   on the ring in 6 V devices (XI1, XI2, XM1 .. XM10; no static current; m1.py unchanged), its inputs swapped so that
+   the state it powers up in with VDD off means disabled (POWERUP_LS.md; a VDD loss while enabled still latches the pad
+   on, keeper held). The shifter's output is en_b; XIEP / XIEN (8 / 4 um) make en_hv. Its complement `en_b` is made in
    the pad (inverter on the ring). The pad is disabled when `en_3v3` is low or floating (weak pull-down), whatever
    `en_3v3_b` does (slot interface of g2-slot); the pin `en_3v3_b` stays and is not connected inside. The analog
    switches themselves are real 6 V MOS devices (as in the IHP pad), not glue cells.

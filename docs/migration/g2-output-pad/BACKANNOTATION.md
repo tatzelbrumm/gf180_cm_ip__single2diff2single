@@ -4,6 +4,25 @@ Source of truth: `macros/gf180mcu_IOPadDiff2Single/netlist/source/` and the xsch
 (`schematic/xschem/`, checked device by device with `scripts/check_sheets.py`, MISMATCHES 0). Sizes and operating
 points of every device: `DEVICES.md`. Changes listed newest first.
 
+## 2026-12-02: enable level shifter polarity (coordinator decision `swap`) — for the layout after acceptance
+
+Why: glue level_shift_5v comes up with ls_s1n high when the ring rises with VDD off (l1-logic-macros); in the old
+polarity that was ENABLED (the pad drove 1.12 mA with the slot's logic off). Now that state means disabled
+(`verification/sim/results/POWERUP_LS.md`). level_shift_5v itself is unchanged; only its input and output wiring and
+the pad's own enable inverter change:
+
+| instance | before | now |
+|---|---|---|
+| XM8 (nfet 8 / 0.7 nf 2) gate | ls_inp | **ls_inn** |
+| XM1 (nfet 8 / 0.7 nf 2) gate | ls_inn | **ls_inp** |
+| XM2 / XM5 (shifter output stage) drain | en_hv | **en_b** |
+| XIEP (pfet) | D en_b, G en_hv, 2 / 0.7 nf 1 | **D en_hv, G en_b, 8 / 0.55 nf 4** |
+| XIEN (nfet) | D en_b, G en_hv, 1 / 0.7 nf 1 | **D en_hv, G en_b, 4 / 0.7 nf 4** |
+
+XIEP / XIEN take the size of the shifter's output stage so that en_hv keeps its drive. m1.py identical; enable set
+(linc_dly) 36 / 36 pass, unchanged within 2 ns; check_sheets MISMATCHES 0. Not fixed by this: a VDD loss while enabled
+still leaves the pad enabled (a keeper on ls_s1n would fix it; held, it goes to the owner of level_shift_5v).
+
 ## 2026-12-02: taken from the layout (l2-output-pad BACKANNOTATION.md, items 1 .. 3)
 
 Source: `docs/migration/l2-output-pad/BACKANNOTATION.md` on `claude/l2-output-pad`. The remaining items there (4 .. 13)
