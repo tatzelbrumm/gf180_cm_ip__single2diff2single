@@ -139,6 +139,10 @@ read only: `https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`
   removed). Put into each pad what fits; move the rest into the slot. No new branches or changes on the
   harness fork.
 
+- **Drawn schematics are the source (owner, 2 Dec 19:30 UTC).** The drawn xschem sheets of the slot and the pads
+  (merged on migration) may be hand-edited by the owner; no session reruns a sheet generator over them. For the
+  slot the schematic is master: the layout follows it.
+
 ## 3. Working rules
 
 - **Branches:** start from `migration`. Push only to the branch named in your task file and to your notes folder
