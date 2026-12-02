@@ -30,7 +30,7 @@ NETS = {
     "vref_rb": [("core", "vref_rb"), ("cap", "CBR"), ("ctrl", "vref_rb")],
     "vcm_rb": [("core", "vcm_rb"), ("cap", "CBM"), ("ctrl", "vcm_rb")],
     "en5": [("ctrl", "en5"), ("core", "en5"), ("core", "bg5")],
-    "en5_b": [("ctrl", "en5_b"), ("core", "en5_b"), ("bg", "bg5_b")],
+    "en5_b": [("ctrl", "en5_b"), ("core", "en5_b"), ("bg", "bg5_b"), ("cell", "PD", "en_b")],
     "oa5": [("ctrl", "oa5"), ("core", "oa5")],
     "oa5_b": [("ctrl", "oa5_b"), ("core", "oa5_b")],
     "bs5": [("ctrl", "bs5"), ("core", "selbg")],
@@ -41,8 +41,12 @@ NETS = {
     "vinn": [("ctrl", "vinn"), ("pin", "s16_an_1_vinn")],
     "en_3v3": [("ctrl", "en_3v3"), ("pin", "s16_an_0_en_3v3"), ("pin", "s16_an_1_en_3v3")],
     "en_3v3_b": [("ctrl", "en_3v3_b"), ("pin", "s16_an_0_en_3v3_b"), ("pin", "s16_an_1_en_3v3_b")],
-    "vcm_pad": [("ctrl", "vcm_pad"), ("pin", "s16_an_0_vcm"), ("rb", "vcm")],
-    "vref_pad": [("ctrl", "vref_pad"), ("pin", "s16_an_0_vref"), ("pin", "s16_an_1_vref"), ("rb", "vref")],
+    # g2-slot slot_16.spice: Vsv0 / Vsv1: vcm to s16_an_0_vcm and s16_an_1_vref; Vsr0: vref to s16_an_0_vref
+    "vcm_pad": [("ctrl", "vcm_pad"), ("pin", "s16_an_0_vcm"), ("pin", "s16_an_1_vref"), ("rb", "vcm"),
+                ("cell", "PD", "vcm")],
+    "vref_pad": [("ctrl", "vref_pad"), ("pin", "s16_an_0_vref"), ("rb", "vref"), ("cell", "PD", "vref")],
+    "vdd3": [("strap", "vdd3"), ("cell", "DO", "g")],
+    **{f"dout{k}": [("cell", "DO", f"do{k}"), ("pin", f"dig_out[{k}]")] for k in range(12)},
     "bus0": [("ctrl", "bus0"), ("rb", "bus0_i")],
     "bus1": [("ctrl", "bus1"), ("rb", "bus1_i")],
     "enable": [("ctrl", "enable"), ("pin", "enable")],
@@ -51,7 +55,7 @@ NETS = {
 RB_PINS = {"bus0_i": 201.8, "bus1_i": 200.4, "vcm": 199.0, "vref": 197.6}     # slot y of the cell's slot-side pins
 
 
-def route_slot(T, ly, top, core_ports, bg_ports, ctrl_ports, rep, cap_boxes, first=()):
+def route_slot(T, ly, top, core_ports, bg_ports, ctrl_ports, rep, cap_boxes, first=(), slot_cells=None):
     """T: the slot16_top module (constants). Draws into `top`; failures go to rep["failed"]."""
     hp = R.PAD / 2
     x0, y0 = 0.65, 0.45                                     # s16_core's columns and the channel's rows
@@ -77,6 +81,14 @@ def route_slot(T, ly, top, core_ports, bg_ports, ctrl_ports, rep, cap_boxes, fir
             if bb.contains(p):
                 pinbox[s.text_string] = bb
     want = {t[1] for ts in NETS.values() for t in ts if t[0] == "pin"}
+    cellpins = {}                     # (cell key, pin) -> bar (db.Box, slot frame), from the cells' Metal2 labels
+    for key, (c, (cx0, cy0)) in (slot_cells or {}).items():
+        draw = db.Region(c.begin_shapes_rec(ly.layer(36, 0))).merged()
+        for it in c.begin_shapes_rec(ly.layer(36, 10)):
+            if it.shape().is_text():
+                tx = it.shape().text.transformed(it.trans())
+                hit = [q for q in draw.each() if q.inside(db.Point(tx.x, tx.y))]
+                cellpins[(key, tx.string)] = hit[0].bbox().moved(um(cx0), um(cy0))
     missing = want - set(pinbox)
     assert not missing, missing
 
@@ -85,7 +97,7 @@ def route_slot(T, ly, top, core_ports, bg_ports, ctrl_ports, rep, cap_boxes, fir
     sup = {2: db.Region()}
     e, yv3 = ctrl_ports["vdd3"]
     yv3 += CY
-    sup[2].insert(db.Box(um(CX + CW), um(yv3 - hp), um(1266.3), um(yv3 + hp)))
+    vdd3_strap = db.Region(db.Box(um(CX + CW), um(yv3 - hp), um(1266.3), um(yv3 + hp)))   # routed net vdd3
     vias += [("V3", 1265.9, yv3), ("V4", 1265.9, yv3)]
     top.shapes(ly.layer(46, 0)).insert(db.Box(um(1265.5), um(yv3 - 0.4), um(1266.3), um(yv3 + 0.4)))
     top.shapes(ly.layer(81, 0)).insert(db.Box(um(1265.3), um(yv3 - 0.6), um(1270.5), um(yv3 + 0.6)))
@@ -108,7 +120,8 @@ def route_slot(T, ly, top, core_ports, bg_ports, ctrl_ports, rep, cap_boxes, fir
     # ---- obstacles
     term_cut = {1: db.Region(), 2: db.Region()}             # terminal shapes taken out of the obstacles
     for net, ts in NETS.items():
-        for kind, p in ts:
+        for t in ts:
+            kind, p, pin = t[0], t[1], (t[2] if len(t) > 2 else None)
             if kind == "core":
                 xc = T.BOX[0] + core_ports[p]
                 term_cut[2].insert(db.Box(um(xc - hp), um(T.BOX[1]), um(xc + hp), um(T.BOX[1] + 0.35 + hp)))
@@ -150,7 +163,8 @@ def route_slot(T, ly, top, core_ports, bg_ports, ctrl_ports, rep, cap_boxes, fir
     rbr = clusters(list(RB_PINS.items()))
     terms = {n: [] for n in names}
     for net, ts in NETS.items():
-        for kind, p in ts:
+        for t in ts:
+            kind, p, pin = t[0], t[1], (t[2] if len(t) > 2 else None)
             if kind == "core":
                 xc = T.BOX[0] + core_ports[p]
                 i, j = g.ci(xc), g.cj(T.BOX[1] - 0.35)
@@ -232,6 +246,26 @@ def route_slot(T, ly, top, core_ports, bg_ports, ctrl_ports, rep, cap_boxes, fir
                     if 0 <= jj < ny and abs(g.y(jj) - yp) < 0.52 + 1e-6:
                         g.node[2, i, jj] = -1
                 terms[net].append((1, i, j))
+            elif kind == "strap":
+                commit(net, 2, vdd3_strap)
+                i, j = g.ci(1250.0), g.cj(yv3)
+                assert abs(g.y(j) - yv3) < 1e-6
+                terms[net].append((2, i, j))
+            elif kind == "cell":
+                bars = sorted([k2 for k2 in cellpins if k2[0] == p], key=lambda k2: cellpins[k2].bottom)
+                rank = bars.index((p, pin))
+                bb = cellpins[(p, pin)]
+                i = g.ci(bb.left * DBU + 0.7)
+                while g.x(i) < bb.left * DBU + 0.6:
+                    i += 1
+                i += rank                                     # one column per bar of the cell
+                x = g.x(i)
+                yc = round((bb.bottom + bb.top) / 2 * DBU / 0.005) * 0.005
+                j = g.cj(yc)
+                vias.append(("V2", x, yc))
+                commit(net, 2, db.Region(db.Box(um(x - hp), um(min(yc, g.y(j)) - hp), um(x + hp),
+                                                um(max(yc, g.y(j)) + hp))))
+                terms[net].append((2, i, j))
             elif kind == "rb":
                 yp = RB_PINS[p]
                 i = g.ci(T.RBUS_T[0]) - 3 - 2 * rbr[p]

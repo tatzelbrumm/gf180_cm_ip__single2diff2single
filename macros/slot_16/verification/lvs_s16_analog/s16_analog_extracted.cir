@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 02/12/2026 09:01
+* Extracted by KLayout with GF180MCU LVS runset on : 02/12/2026 09:19
 
 .SUBCKT s16_analog bg5 bg5_b en5 en5_b iout1 iout2 oa5 oa5_b selbg selbg_b
 + vcm_rb vdd vref_rb vss
@@ -45,7 +45,7 @@ R$92 \$1 \$7 vss 23700 ppolyf_u_1k_6p0 L=23.7U W=1U
 R$104 vpg_bg vpc_bg vss 71100 ppolyf_u_1k_6p0 L=71.1U W=1U
 R$122 \$1 vss vss 229100 ppolyf_u_1k_6p0 L=229.1U W=1U
 R$128 vss \$4 vss 252800 ppolyf_u_1k_6p0 L=252.8U W=1U
-R$152 vss ivcm vss 205400 ppolyf_u_1k_6p0 L=205.4U W=1U
+R$133 ivcm vss vss 205400 ppolyf_u_1k_6p0 L=205.4U W=1U
 M$162 vss vss vss vss nfet_06v0 L=10U W=10U AS=4.8P AD=4.8P PS=21.92U PD=21.92U
 M$163 \$4 \$20 \$20 vss nfet_06v0 L=10U W=10U AS=4.8P AD=4.8P PS=21.92U
 + PD=21.92U

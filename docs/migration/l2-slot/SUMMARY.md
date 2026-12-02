@@ -44,10 +44,17 @@ names the command (section 6) and the output file it comes from. [V] verified he
    `vdd3` = `vdd_3v3` (Metal5 pin, east edge), `vdd5` = `vdd_5v0` (Metal5 drop at x 700.5..707.8 extended down),
    `vss` = `vss_5v0` (Metal4 from the block up to the shield's spine; g2-slot's table: `vss` -> `vss_5v0`; `vss_3v3`
    is not connected in the slot, one net in the harness).
-8. **Joined pad pins:** both pads' `en_3v3`, both pads' `en_3v3_b` and both pads' `vref` are one net each (the
-   netlist); the LVS deck merges two pin labels on one net into one pin (`a,b`), which its port check
-   (`check_ports`) flags, so the deck's verdict on `slot_16` is "Netlists don't match" although every circuit, net,
-   device and pin matches; `lvs_compare.py` reports the comparison without the port check (row 15).
+8. **Joined pins (g2-slot's `slot_16.spice`, accepted by the coordinator 08:01):** both pads' `en_3v3`, both pads'
+   `en_3v3_b` (Vse0/1, Vseb0/1), and `vcm` = `s16_an_0_vcm` + `s16_an_1_vref` (Vsv1; `vref` goes to `s16_an_0_vref`
+   only). The deck merges two pin labels on one net into one pin (`a,b`) and its port check (`check_ports`) then
+   fails, so its overall verdict on `slot_16` reads "Netlists don't match" although every circuit, net, device and
+   pin matches; `lvs_compare.py` is the verdict (row 15). `vss_3v3` and `vss_5v0` are one net in the extraction as
+   well (the p-substrate under every NMOS; one net in the harness): the fourth merged pin.
+9. **Slot-level devices of `slot_16.spice`** (missing until 09:10, found against the netlist): XPDV / XPDR (vcm / vref
+   pull-downs, gate en5_b, 1 / 1 um; cell `l2s_pd` at (696, 140), ring tied to the control row's Metal4 vss strip)
+   and XDO0..11 (hold `dig_out0..11` low, gate `vdd_3v3`, 1 / 0.7 um as the netlist; cell `l2s_do` at (1225, 120),
+   ring and sources tied to the `vss_3v3` Metal5 pin, gate from the `vdd_3v3` strap); both cells from the
+   l1-nmos-arrays generator (`extra_prims.py`), DRC 0, LVS match.
 
 ## 1. The three first criteria
 
@@ -99,7 +106,7 @@ are not wired yet.
 | 12 | Mismatch Monte Carlo on both blocks, extracted and reference (typical, 27 C, 3.3 V, 200 seeds per mode, g2-slot's method) | `tb_mc.py` | `macros/slot_16/verification/sim/mc_extracted.txt`, `mc_reference.txt` (+ `.json`) | extracted / reference: OA iout1 4.889 / 4.890 uA, sigma 9.48 / 9.51 %; bandgap 5.116 / 5.120 uA, sigma 1.77 / 1.82 %; iout1 vs iout2 sigma 0.64 / 0.66 % (OA), 0.67 / 0.70 % (bandgap); vcm_rb sigma 19.35 / 20.14 mV; vref_rb sigma 26.94 / 27.71 mV (OA), 7.29 / 8.66 mV (bandgap). g2-slot's schematic run (n = 60, `docs/migration/g2-slot/results/mc_*.txt`): 9.87 %, 1.67 %, 0.74 / 0.78 %, 19.37 mV, 29.41 mV. The layout adds nothing measurable [V] |
 | 13 | Supply of the replica-bias function over the 120 joint corners (coordinator's request; proposal 35 uA) | `idd_split.py corners` | `macros/slot_16/verification/sim/idd_split_corners.txt` / `.json` | pad_ref_rb + dist/3 + vcm leg + bandgap core: OA 24.8..42.1 uA, bandgap 24.1..45.7 uA (typical 27 C 30.9..34.1); above 35 uA at all ff corners and fs / sf / typical at 125 C. Split on the reference netlists; their I(vdd) = the extracted corner runs within 0.145 uA [V] |
 | 14 | Control row `s16_ctrl` (`migration` be8e28c, 50 glue cells) | `s16_ctrl.py`, `drc.sh`, `lvs.sh`, `sak-drc.sh -m` | `macros/s16_ctrl/verification/drc/`, `lvs/`, `magic/` | PASS: KLayout 743 rules 0; Magic DRC COUNT 0; "Netlists match" (flat reference from g2-slot's netlist and the cells' CDL) [V] |
-| 15 | `slot_16` with the control row: all slot-level nets (pads, `dig_in[0..6]`, `enable`, RB0..RB3 slot sides, the core / bandgap enables, replica outputs to the row), supply straps | `slot16_top.py`, `drc.sh` (+ `DECKS=all`), `check_box.py`, `lvs.sh`, `lvs_compare.py` | `macros/slot_16/verification/drc/`, `drc_all/`, `check_box.txt`, `lvs_slot_16/` (`compare.txt`) | PASS: 743 rules 0; full deck only die coverage (DCF.1a 15, DCF.1b, PL.8, M1..M5.4, MT.3 1 each); box check PASS (Metal5 XOR 0, Via4 0, Metal4 in the box = the shield); LVS comparison "circuit slot_16: Match" with the three joined pad-pin pairs as the only merged pins; the deck's overall verdict fails on its port check for exactly those (item 8 of section 0). `s16_analog` "Netlists match" [V] |
+| 15 | `slot_16` with the control row: all slot-level nets (pads, `dig_in[0..6]`, `enable`, RB0..RB3 slot sides, the core / bandgap enables, replica outputs to the row), supply straps | `slot16_top.py`, `drc.sh` (+ `DECKS=all`), `check_box.py`, `lvs.sh`, `lvs_compare.py` | `macros/slot_16/verification/drc/`, `drc_all/`, `check_box.txt`, `lvs_slot_16/` (`compare.txt`) | PASS: 743 rules 0; full deck only die coverage (DCF.1a 18, DCF.1b, PL.8, M1..M5.4, MT.3 1 each); box check PASS (Metal5 XOR 0, Via4 0, Metal4 in the box = the shield); LVS comparison "circuit slot_16: Match"; the only merged pins are the four joins of section 0 item 8; the deck's overall verdict fails on its port check for exactly those. `s16_analog` "Netlists match" [V] |
 
 Stretto (task method 2): the primitives are placed with their own rings (no ring merged); the only sharing is the
 ground through the shield stacks. Not done: merging rings / dummies between neighbours; under the art it buys nothing

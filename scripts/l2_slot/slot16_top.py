@@ -76,8 +76,14 @@ CTRL_SIZE = (1180.0, 88.0)
 CAP_H = {"CBR": 41.77, "CBM": 29.77}      # top edge of each capacitor's gate bar above its origin
 CHANNEL_VDD_Y = None                       # set by build(): y of the vdd landing in the channel
 # wrapper pins joined in metal to another one (the deck merges their labels into one pin): pin -> the name kept
+# (g2-slot slot_16.spice: Vse0/1, Vseb0/1, Vsv1 vcm s16_an_1_vref); vss_3v3 joins vss_5v0 through the substrate
 JOINED = {"s16_an_1_en_3v3": "s16_an_0_en_3v3", "s16_an_1_en_3v3_b": "s16_an_0_en_3v3_b",
-          "s16_an_1_vref": "s16_an_0_vref"}
+          "s16_an_1_vref": "s16_an_0_vcm", "vss_3v3": "vss_5v0"}
+# slot-level nfets of g2-slot's slot_16.spice (cells made by extra_prims.py): XPDV / XPDR (l2s_pd, ring on vss_5v0,
+# tied to the Metal4 vss strip of the control row) and XDO0..11 (l2s_do, gate vdd_3v3, ring = source on vss_3v3,
+# tied to the vss_3v3 Metal5 pin by a Metal5 strap); origin of each cell in slot_16
+SLOT_CELLS = {"PD": ("l2s_pd", (696.0, 140.0)), "DO": ("l2s_do", (1225.0, 120.0))}
+VSS3_PIN = (1269.94, 113.405, 1274.25, 143.405)
 
 
 def write_ref():
@@ -115,6 +121,13 @@ def write_ref():
                  "outn": "s16_an_0_outn", "vinp": "s16_an_1_vinp", "vinn": "s16_an_1_vinn",
                  "vcm_pad": "s16_an_0_vcm", "vref_pad": "s16_an_0_vref"}
         top_txt += f"Xctrl {' '.join(cconn.get(p, 'n_' + p) for p in cports)} s16_ctrl\n"
+        # slot-level nfets (g2-slot slot_16.spice XPDV / XPDR, XDO0..11); vss_3v3 is vss_5v0 here (JOINED)
+        pdir = os.path.join(ROOT, "macros", "s16_core", "layout", "klayout", "prims")
+        for cell in ("l2s_pd", "l2s_do"):
+            txt += "".join(l for l in open(os.path.join(pdir, cell + ".cdl")) if not l.startswith("*"))
+        top_txt += "Xpd s16_an_0_vcm s16_an_0_vref n_en5_b vss_5v0 l2s_pd\n"
+        top_txt += ("Xdo " + " ".join(f"dig_out[{k}]" for k in range(6)) + " vdd_3v3 "
+                    + " ".join(f"dig_out[{k}]" for k in range(6, 12)) + " vss_5v0 l2s_do\n")
         for name, (cell, _, net, _) in CAPS.items():
             w = {"capb_vref": 36, "capb_vcm": 24}[cell]
             top_txt += (f"C{name} n_{net} vss_5v0 cap_nmos_06v0_b W={w}u L={w}u\n" if ext == "cdl" else
@@ -252,6 +265,35 @@ def place_caps(ly, top):
     return boxes
 
 
+def place_slot_cells(ly, top):
+    """l2s_pd and l2s_do at SLOT_CELLS; Via1..Via3 stacks on each ring's bottom bar (below the cells' Metal2 pin bars);
+    PD: Metal4 west to the control row's vss strip (vss_5v0); DO: Metal4 pads, Via4 and a Metal5 strap east into the
+    vss_3v3 pin. Returns {key: (cell layout, origin)}."""
+    out = {}
+    pdir = os.path.join(ROOT, "macros", "s16_core", "layout", "klayout", "prims")
+    for key, (cell, (x0, y0)) in SLOT_CELLS.items():
+        c = load(os.path.join(pdir, cell + ".gds"), ly)
+        top.insert(db.CellInstArray(c.cell_index(), db.Trans(um(x0), um(y0))))
+        ring = db.Region(c.begin_shapes_rec(ly.layer(34, 0))).merged()
+        bb = c.bbox().to_dtype(DBU)
+        yb = y0 + 0.6                                   # ring bottom bar centre (ring 0.4 .. 0.8 above the origin)
+        xs = [x0 + 1.5, x0 + bb.width() - 1.5]
+        for x in xs:
+            for lay, hh in ((36, 0.2), (42, 0.2), (46, 0.3)):
+                top.shapes(ly.layer(lay, 0)).insert(db.Box(um(x - hh), um(yb - hh), um(x + hh), um(yb + hh)))
+            for lay in (35, 38, 40):
+                top.shapes(ly.layer(lay, 0)).insert(db.Box(um(x - 0.13), um(yb - 0.13), um(x + 0.13), um(yb + 0.13)))
+        if key == "PD":
+            top.shapes(ly.layer(46, 0)).insert(db.Box(um(694.0), um(yb - 0.3), um(xs[-1] + 0.3), um(yb + 0.3)))
+        else:
+            for x in xs:
+                top.shapes(ly.layer(41, 0)).insert(db.Box(um(x - 0.13), um(yb - 0.13), um(x + 0.13), um(yb + 0.13)))
+            top.shapes(ly.layer(81, 0)).insert(db.Box(um(xs[0] - 0.5), um(yb - 0.7), um(VSS3_PIN[2]), um(yb + 0.7)))
+            assert VSS3_PIN[1] + 0.7 <= yb <= VSS3_PIN[3] - 0.7
+        out[key] = (c, (x0, y0))
+    return out
+
+
 def load(path, ly):
     src = db.Layout()
     src.read(path)
@@ -357,13 +399,15 @@ def build(first=()):
     repin(ly, top)
     cap_boxes = place_caps(ly, top)
     place_rbus(ly, top)
+    slot_cells = place_slot_cells(ly, top)
     ctrl = load(os.path.join(CTRL, "s16_ctrl.gds"), ly)
     top.insert(db.CellInstArray(ctrl.cell_index(), db.Trans(um(CTRL_ORIGIN[0]), um(CTRL_ORIGIN[1]))))
     ctrl_ports = json.load(open(os.path.join(CTRL, "s16_ctrl_route.json")))["ports"]
     global CHANNEL_VDD_Y
     CHANNEL_VDD_Y = yv
     import slot_route
-    slot_route.route_slot(sys.modules[__name__], ly, top, core_ports, bg_ports, ctrl_ports, rep, cap_boxes, first)
+    slot_route.route_slot(sys.modules[__name__], ly, top, core_ports, bg_ports, ctrl_ports, rep, cap_boxes, first,
+                          slot_cells)
     m5, v4 = ly.layer(81, 0), ly.layer(41, 0)
     top.shapes(m5).insert(db.Box(um(VSS_M5[0]), um(SPINE[1] + 8.0), um(VSS_M5[1]), um(VSS_STRAP_Y[1])))
     top.shapes(m5).insert(db.Box(um(VSS_M5[0]), um(VSS_STRAP_Y[0]), um(VSS_PIN[2]), um(VSS_STRAP_Y[1])))

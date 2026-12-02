@@ -65,6 +65,29 @@ def build_nmos():
     return {"l2s_tsn": (gds, cdl)}
 
 
+def build_slot_n():
+    """g2-slot slot_16 top-level nfets (cd9e1fb, unchanged on migration): XPDV / XPDR, 1 / 1 um, pull vcm / vref to ground
+    while en5_b is high (cell l2s_pd, gate en_b); XDO0..11, 1 / 0.7 um, hold dig_out0..11 low, gate vdd_3v3, source
+    vss_3v3 (cell l2s_do, gate g). Same generator as l2s_tsn (l1-nmos-arrays 2686c53)."""
+    sys.path.insert(0, os.path.join(CACHE, "src_nmos", "scripts", "primitives", "nmos"))
+    import nmos_arrays as na  # noqa
+    out = {}
+    specs = {
+        "l2s_pd": [[na.Segment(["vcm", "vss", "vref"], ["en_b", "en_b"], w=1.0, l=1.0)]],
+        "l2s_do": [[na.Segment([f"do{2 * k}", "vss", f"do{2 * k + 1}"], ["g", "g"], w=1.0, l=0.7) for k in range(3)],
+                   [na.Segment([f"do{2 * k}", "vss", f"do{2 * k + 1}"], ["g", "g"], w=1.0, l=0.7) for k in range(3, 6)]],
+    }
+    for name, rows in specs.items():
+        spec = na.ArraySpec(name=name, rows=rows, w=1.0, l=rows[0][0].l, polarity="n", ring_net="vss")
+        spec.meta = dict(kind="strips", pattern=[name], legend={})
+        arr, gds = na.build(spec, OUT)
+        cdl = os.path.join(OUT, f"{name}.cdl")
+        os.replace(os.path.join(OUT, f"{name}.spice"), cdl)
+        out[name] = (gds, cdl)
+    sys.path.pop(0)
+    return out
+
+
 def build_rbus():
     """Bus resistors RB0..RB3 (g2-slot v4: 50 kOhm, ppolyf_u_1k_6p0 1 x 50 um each, analog_bus<k> - slot side), one
     stripe each, with l1-passives' bg_res generator (a242703): analog_bus<k> on the top edge, slot side on the bottom."""
@@ -130,5 +153,6 @@ if __name__ == "__main__":
     cells.update(build_nmos())
     cells.update(build_rvcm())
     cells.update(build_rbus())
+    cells.update(build_slot_n())
     if "--nocheck" not in sys.argv:
         check(cells)
