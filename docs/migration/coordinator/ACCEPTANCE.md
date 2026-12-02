@@ -172,3 +172,10 @@ match"; typical at 3.3 V gain 1.9965, INL(+-0.5) 0.544 mV, CM error 2.53 mV, rin
 89.0 / 87.9 deg, cm PM min 75.0 / 59.7 deg (0.5 pF / unloaded), err 0; `make_lincap.py` no diff; deck design 77 pass
 / 6 fail (the vcm / window owner item), lincap 9/0, pexlincap 9/0 (enable on the extracted netlist fixed by the iref
 clamp). Not rerun: mc.py (optional, long).
+
+## 2026-12-02 09:30 UTC: g1-test-decks fallback fix (`claude/g1-test-decks`, 2 Dec 08:42) — ACCEPTED, merged
+
+A failed measure never reads as the best case (swing/window edges, bandwidth/crossover, phase margin, t_on, settling,
+enable delays; all templates). Coordinator rerun: input pad deck `--model ideal` 92 pass / 0 fail, `--model wrong`
+89 / 3 (as reported). Design decks to rerun: input pad range/track/ac/enable, output pad track/ac/tran/enable,
+round trip ac/track/tran, enable control tran.
