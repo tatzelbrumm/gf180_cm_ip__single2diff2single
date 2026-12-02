@@ -7,6 +7,8 @@ part (mag, lef, rectangle pin labels, GDS_FILE, FIXED_BBOX) is that script's wri
 
 usage (repository root; PDK_ROOT, PDK set; Magic 8.3.706):
   python3 -I scripts/harness/make_pad_views.py <pad.gds[.gz]> <cell> <lvs.spice> <outdir> <rtdir> [<old>=<new> ...]
+        [--exclude=<prefix>]     subcircuits with this name prefix are left out of the spice view (e.g. the
+                                 standard cells gf180mcu_as_sc_mcu7t3v3__, which the harness LVS reads from the PDK)
 
   <outdir>/gds/<cell>.gds          the pad's cell tree only (other top cells of the file dropped), label PAD -> pad
   <outdir>/mag/*.mag, lef/<cell>.lef
@@ -29,9 +31,68 @@ DIRS = {"outp": "output", "outn": "output", "vcm": "input", "vref": "input", "ir
         "en_3v3_b": "input", "vinp": "input", "vinn": "input"}
 
 
+def subckt_blocks(lines):
+    blocks, cur = {}, None
+    for ln in lines:
+        m = re.match(r"\.subckt\s+(\S+)", ln, re.I)
+        if m:
+            cur = m.group(1); blocks[cur] = []
+        if cur:
+            blocks[cur].append(ln)
+            if re.match(r"\.ends\b", ln, re.I):
+                cur = None
+    return blocks
+
+
+def prune_spice(txt, top, excl):
+    """Only the subcircuits under <top> (children first), without those whose names start with a prefix in excl;
+    the file's comment lines up to the first .subckt and its .include/.lib lines are kept."""
+    lines = txt.splitlines()
+    blocks = subckt_blocks(lines)
+    order, todo = [], [top]
+    while todo:
+        n = todo.pop()
+        if n in order or n not in blocks or any(n.startswith(e) for e in excl):
+            continue
+        order.append(n)
+        for ln in re.sub(r"\n\+", " ", "\n".join(blocks[n][1:])).splitlines():
+            if ln[:1].upper() == "X":
+                todo.append([t for t in ln.split() if "=" not in t][-1])
+    head = []
+    for ln in lines:
+        if re.match(r"\.subckt", ln, re.I):
+            break
+        head.append(ln)
+    out = head[:]
+    for n in reversed(order):
+        out += blocks[n] + [""]
+    return "\n".join(out) + "\n"
+
+
+def normalize_top(txt, cell):
+    """Ports of the pad's own subcircuit in the harness order DVDD DVSS VDD VSS pad <core pins>; net PAD -> pad there."""
+    lines = txt.split("\n")
+    out, inside = [], False
+    for ln in lines:
+        m = re.match(rf"\.subckt\s+{re.escape(cell)}\s+(.*)$", ln, re.I)
+        if m:
+            ports = ["pad" if p == "PAD" else p for p in m.group(1).split()]
+            core = [p for p in ports if p not in mhv.RAILS + ["pad"]]
+            out.append(f".subckt {cell} {' '.join(mhv.RAILS + ['pad'] + core)}")
+            inside = True
+            continue
+        if inside:
+            ln = re.sub(r"(?<![\w$])PAD(?![\w$])", "pad", ln)
+            if re.match(r"\.ends\b", ln, re.I):
+                inside = False
+        out.append(ln)
+    return "\n".join(out)
+
+
 def main():
     src, cell, spice, out, rtdir = sys.argv[1:6]
-    renames = dict(a.split("=", 1) for a in sys.argv[6:])
+    excl = [a.split("=", 1)[1] for a in sys.argv[6:] if a.startswith("--exclude=")]
+    renames = dict(a.split("=", 1) for a in sys.argv[6:] if not a.startswith("--"))
     out, rtdir = os.path.abspath(out), os.path.abspath(rtdir)
     for d in ("gds", "spice", "verilog"):
         os.makedirs(os.path.join(out, d), exist_ok=True)
@@ -72,9 +133,10 @@ def main():
     mhv.stub_labels = stub_labels_clipped
     r = mhv.write_mag_lef(out, rtdir)
     bad = [l for l in (r.stdout + r.stderr).splitlines() if "rror" in l or "couldn't" in l]
-    txt = open(spice).read()
+    txt = prune_spice(open(spice).read(), cell, excl)
     for a, b in renames.items():
         txt = re.sub(rf"(?<![\w$]){re.escape(a)}(?![\w$])", b, txt)
+    txt = normalize_top(txt, cell)
     hdr = f"* harness view of {cell} (made by scripts/harness/make_pad_views.py from {os.path.relpath(spice)})\n"
     open(os.path.join(out, "spice", cell + ".spice"), "w").write(hdr + txt)
     m = re.search(rf"^\.subckt\s+{cell}\s+(.*)$", txt, re.M | re.I)
