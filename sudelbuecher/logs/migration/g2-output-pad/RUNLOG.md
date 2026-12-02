@@ -163,3 +163,8 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   missing on a sheet passed before, xschem takes the header from the .sym). Found on the way: my first top sheet left
   the XPDE gates off en_3v3 (wire end beside the drain wire), caught by the check. Negative test caught; testbenches
   netlist; CACE dc_3v3 on the new sheets identical to design_p1b. PNGs in schematic/png. Drafts to xschem_draft. 52d296a.
+- Name clashes in the project top (coordinator / g2-slot): unit_r2 -> d2s_unit_r2 everywhere in this pad; the local
+  gf180_cm_io__asig_out.sym removed (it already had the owner's pins since 52d296a), xschemrc appends macros/gf180_cm_io.
+  check_sheets 0, m1.py identical, CACE dc_3v3 identical. Project top of claude/g2-slot (81b5281) + this pad, netlisted with
+  g2-slot's rc: no duplicate subckts, all D2S subckts complete; before the fix only the input pad's unit_r2 was in the
+  netlist. Pre-existing there (not ours): tap_2 / nand2_2 / nor2_2 missing in glue std_nand2_2 / std_nor2_2. 09d3670.
