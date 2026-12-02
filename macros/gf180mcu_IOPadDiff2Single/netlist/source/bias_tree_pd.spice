@@ -14,6 +14,8 @@
 .subckt bias_tree_pd vdd vss iref vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b lbnc=12u
 XTGN iref en_hv ni vss nfet_06v0 w=2u l=0.7u nf=1
 XTDN ni en_b vss vss nfet_06v0 w=1u l=0.7u nf=1
+* disabled: iref to vss as well, so a slot leg that is still on finds a path (the switch XTGN is open)
+XTDI iref en_b vss vss nfet_06v0 w=1u l=0.7u nf=1
 XNI ni ni vss vss nfet_06v0 w=6u l=6u nf=1
 XNBP vbp ni vss vss nfet_06v0 w=6u l=6u nf=1
 XNBPC vbpc ni vss vss nfet_06v0 w=2.4u l=6u nf=1

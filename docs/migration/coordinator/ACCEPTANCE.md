@@ -141,3 +141,17 @@ Rerun in a clean worktree with the session's commands:
 | `slot_modes.py` 3.0 / 3.3 / 5.0 / 5.5 V | outputs identical to the committed `gate_<v>.txt` |
 | `ramp_glitch.py` | identical to `ramp_glitch_19fbd78.txt` (100 us ramp <= 0.026 V, en_3v3 0 V) |
 | `check_ctrl_sheets.py` | "instances 47 MISMATCHES 0" (needs the `ls_up_fs` symbol from migration in `/var/tmp/claude-0/lsfs_sym/` until the session drops that path) |
+
+## 2026-12-02 06:50 UTC: g2-output-pad full deck (`claude/g2-output-pad`, 2 Dec 06:20) — ACCEPTED, merged
+
+Combined deck `macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design/summary.md`: 114 rows, 0 fail,
+0 error. Coordinator rerun (clean worktree): `m1.py` (gain 0.5000, I_Q 198..236 uA, PM 76.2..77.1 deg, BW 2.00 MHz);
+`make_model_linc.py`; enable set `--model linc --tag dly`: summary identical; DC/range/mismatch `--model design --tag
+p1b` on the head netlist (the committed one predates en_delay): every row passes, only the Monte Carlo rows move
+(offset -8.7..13.2 mV vs -14.8..13.8 mV, limit 20) because the added devices change the random draws. Not rerun
+(2 h jobs each): tran/thd, noise, drive, pd, fault, tracking. Known limits: all transient groups use linear
+compensation caps (cap_nmos_06v0_b stalls ngspice); PSRR definitions reconciled (deck 29.3 dB min, limit 25).
+Correction (06:55): the merge commit above was created with `commit -a` while 6 deck templates of the output pad were in
+conflict, so it carried conflict markers in `templates/{tb_pd,tb_drive,tb_fault}.sch` and `templates/src/*.tb`.
+Fixed in the next commit ("Fix the merge of claude/g2-output-pad ..."): the session's versions, byte-identical to
+`claude/g2-output-pad`. No other file was affected (`git grep` for markers is empty).
