@@ -1,0 +1,321 @@
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0 and nfet_06v0 are equivalent.
+
+Circuit 1 cell cap_nmos_06v0_b and Circuit 2 cell cap_nmos_06v0_b are black boxes.
+Warning: Equate pins:  cell cap_nmos_06v0_b is a placeholder, treated as a black box.
+Warning: Equate pins:  cell cap_nmos_06v0_b is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: cap_nmos_06v0_b                 |Circuit 2: cap_nmos_06v0_b                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cap_nmos_06v0_b and cap_nmos_06v0_b are equivalent.
+
+Circuit 1 cell ppolyf_u_1k_6p0 and Circuit 2 cell ppolyf_u_1k_6p0 are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
+
+Circuit 1 cell pnp_05p00x05p00 and Circuit 2 cell pnp_05p00x05p00 are black boxes.
+Warning: Equate pins:  cell pnp_05p00x05p00 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pnp_05p00x05p00 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pnp_05p00x05p00                 |Circuit 2: pnp_05p00x05p00                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pnp_05p00x05p00 and pnp_05p00x05p00 are equivalent.
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Circuit 1 cell pfet_05v0 and Circuit 2 cell pfet_05v0 are black boxes.
+Warning: Equate pins:  cell pfet_05v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_05v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_05v0                       |Circuit 2: pfet_05v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_05v0 and pfet_05v0 are equivalent.
+
+Circuit 1 cell nfet_05v0 and Circuit 2 cell nfet_05v0 are black boxes.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_05v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_05v0                       |Circuit 2: nfet_05v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_05v0 and nfet_05v0 are equivalent.
+
+Class slot_16 (0):  Merged 1 parallel devices.
+Class slot_16 (1):  Merged 1 parallel devices.
+Subcircuit summary:
+Circuit 1: slot_16                         |Circuit 2: slot_16                         
+-------------------------------------------|-------------------------------------------
+pfet_06v0 (153)                            |pfet_06v0 (153)                            
+nfet_06v0 (78)                             |nfet_06v0 (79) **Mismatch**                
+cap_nmos_06v0_b (3->2)                     |cap_nmos_06v0_b (3->2)                     
+ppolyf_u_1k_6p0 (9)                        |ppolyf_u_1k_6p0 (9)                        
+pnp_05p00x05p00 (9->2)                     |pnp_05p00x05p00 (9->2)                     
+pfet_03v3 (45)                             |pfet_03v3 (45)                             
+nfet_03v3 (45)                             |nfet_03v3 (45)                             
+pfet_05v0 (12)                             |pfet_05v0 (12)                             
+nfet_05v0 (12)                             |nfet_05v0 (12)                             
+Number of devices: 358 **Mismatch**        |Number of devices: 359 **Mismatch**        
+Number of nets: 227 **Mismatch**           |Number of nets: 228 **Mismatch**           
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: slot_16                         |Circuit 2: slot_16                         
+
+---------------------------------------------------------------------------------------
+Net: vss_5v0                               |Net: vss_5v0                               
+  nfet_03v3/(1|3) = 37                     |  nfet_03v3/(1|3) = 37                     
+  nfet_03v3/4 = 45                         |  nfet_03v3/4 = 45                         
+  nfet_06v0/(1|3) = 71                     |  nfet_06v0/(1|3) = 72                     
+  nfet_06v0/4 = 78                         |  nfet_06v0/4 = 79                         
+  pfet_06v0/2 = 80                         |  pfet_06v0/2 = 80                         
+  nfet_05v0/(1|3) = 2                      |  nfet_05v0/(1|3) = 2                      
+  nfet_05v0/4 = 12                         |  nfet_05v0/4 = 12                         
+  pnp_05p00x05p00/1 = 2                    |  pnp_05p00x05p00/1 = 2                    
+  pnp_05p00x05p00/2 = 2                    |  pnp_05p00x05p00/2 = 2                    
+  ppolyf_u_1k_6p0/(1|2) = 3                |  ppolyf_u_1k_6p0/(1|2) = 3                
+  cap_nmos_06v0_b/2 = 2                    |  cap_nmos_06v0_b/2 = 2                    
+                                           |                                           
+Net: dig_out1                              |Net: dig_out1                              
+  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: dig_out10                             |Net: dig_out10                             
+  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: dig_out11                             |Net: dig_out11                             
+  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: dig_out2                              |Net: dig_out2                              
+  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: dig_out3                              |Net: dig_out3                              
+  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: dig_out4                              |Net: dig_out4                              
+  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: dig_out5                              |Net: dig_out5                              
+  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: dig_out6                              |Net: dig_out6                              
+  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: dig_out7                              |Net: dig_out7                              
+  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: dig_out8                              |Net: dig_out8                              
+  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: dig_out9                              |Net: dig_out9                              
+  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
+                                           |                                           
+Net: vdd_3v3                               |Net: vdd_3v3                               
+  pfet_03v3/(1|3) = 38                     |  pfet_03v3/(1|3) = 38                     
+  pfet_03v3/4 = 45                         |  pfet_03v3/4 = 45                         
+  pfet_05v0/(1|3) = 2                      |  pfet_05v0/(1|3) = 2                      
+  pfet_05v0/4 = 2                          |  pfet_05v0/4 = 2                          
+  nfet_06v0/2 = 11                         |  nfet_06v0/2 = 12                         
+                                           |                                           
+(no matching net)                          |Net: dig_out0                              
+                                           |  nfet_06v0/(1|3) = 1                      
+---------------------------------------------------------------------------------------
+DEVICE mismatches: Class fragments follow (with node fanout counts):
+Circuit 1: slot_16                         |Circuit 2: slot_16                         
+
+---------------------------------------------------------------------------------------
+Instance: nfet_06v0:346                    |Instance: nfet_06v0:358                    
+  (1,3) = (334,1)                          |  (1,3) = (336,1)                          
+  2 = 98                                   |  2 = 99                                   
+  4 = 334                                  |  4 = 336                                  
+                                           |                                           
+Instance: nfet_06v0:347                    |Instance: nfet_06v0:357                    
+  (1,3) = (334,1)                          |  (1,3) = (336,1)                          
+  2 = 98                                   |  2 = 99                                   
+  4 = 334                                  |  4 = 336                                  
+                                           |                                           
+Instance: nfet_06v0:348                    |Instance: nfet_06v0:348                    
+  (1,3) = (334,1)                          |  (1,3) = (336,1)                          
+  2 = 98                                   |  2 = 99                                   
+  4 = 334                                  |  4 = 336                                  
+                                           |                                           
+Instance: nfet_06v0:349                    |Instance: nfet_06v0:349                    
+  (1,3) = (334,1)                          |  (1,3) = (336,1)                          
+  2 = 98                                   |  2 = 99                                   
+  4 = 334                                  |  4 = 336                                  
+                                           |                                           
+Instance: nfet_06v0:350                    |Instance: nfet_06v0:350                    
+  (1,3) = (334,1)                          |  (1,3) = (336,1)                          
+  2 = 98                                   |  2 = 99                                   
+  4 = 334                                  |  4 = 336                                  
+                                           |                                           
+Instance: nfet_06v0:351                    |Instance: nfet_06v0:351                    
+  (1,3) = (334,1)                          |  (1,3) = (336,1)                          
+  2 = 98                                   |  2 = 99                                   
+  4 = 334                                  |  4 = 336                                  
+                                           |                                           
+Instance: nfet_06v0:352                    |Instance: nfet_06v0:352                    
+  (1,3) = (334,1)                          |  (1,3) = (336,1)                          
+  2 = 98                                   |  2 = 99                                   
+  4 = 334                                  |  4 = 336                                  
+                                           |                                           
+Instance: nfet_06v0:353                    |Instance: nfet_06v0:353                    
+  (1,3) = (334,1)                          |  (1,3) = (336,1)                          
+  2 = 98                                   |  2 = 99                                   
+  4 = 334                                  |  4 = 336                                  
+                                           |                                           
+Instance: nfet_06v0:354                    |Instance: nfet_06v0:354                    
+  (1,3) = (334,1)                          |  (1,3) = (336,1)                          
+  2 = 98                                   |  2 = 99                                   
+  4 = 334                                  |  4 = 336                                  
+                                           |                                           
+Instance: nfet_06v0:355                    |Instance: nfet_06v0:355                    
+  (1,3) = (334,1)                          |  (1,3) = (336,1)                          
+  2 = 98                                   |  2 = 99                                   
+  4 = 334                                  |  4 = 336                                  
+                                           |                                           
+Instance: nfet_06v0:356                    |Instance: nfet_06v0:356                    
+  (1,3) = (334,1)                          |  (1,3) = (336,1)                          
+  2 = 98                                   |  2 = 99                                   
+  4 = 334                                  |  4 = 336                                  
+                                           |                                           
+(no matching instance)                     |Instance: nfet_06v0:359                    
+                                           |  (1,3) = (336,1)                          
+                                           |  2 = 99                                   
+                                           |  4 = 336                                  
+                                           |                                           
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+
+Subcircuit pins:
+Circuit 1: slot_16                         |Circuit 2: slot_16                         
+-------------------------------------------|-------------------------------------------
+vss_5v0                                    |dig_out0 **Mismatch**                      
+dig_out1                                   |dig_out1                                   
+dig_out10                                  |dig_out2 **Mismatch**                      
+dig_out11                                  |dig_out3 **Mismatch**                      
+dig_out2                                   |dig_out4 **Mismatch**                      
+dig_out3                                   |dig_out5 **Mismatch**                      
+dig_out4                                   |dig_out6 **Mismatch**                      
+dig_out5                                   |dig_out7 **Mismatch**                      
+dig_out6                                   |dig_out8 **Mismatch**                      
+dig_out7                                   |dig_out9 **Mismatch**                      
+dig_out8                                   |dig_out10 **Mismatch**                     
+dig_out9                                   |dig_out11 **Mismatch**                     
+vdd_3v3                                    |vdd_3v3                                    
+analog_bus2                                |analog_bus2                                
+analog_bus3                                |analog_bus3                                
+analog_bus1                                |analog_bus1                                
+analog_bus0                                |analog_bus0                                
+s16_an_1_iref                              |s16_an_1_iref                              
+s16_an_0_iref                              |s16_an_0_iref                              
+s16_an_0_outp                              |s16_an_0_outp                              
+s16_an_0_outn                              |s16_an_0_outn                              
+s16_an_1_vinp                              |s16_an_1_vinp                              
+s16_an_1_vinn                              |s16_an_1_vinn                              
+s16_an_0_en_3v3_b                          |s16_an_0_en_3v3_b                          
+s16_an_0_vcm                               |s16_an_0_vcm                               
+s16_an_0_vref                              |s16_an_0_vref                              
+dig_in3                                    |dig_in3                                    
+enable                                     |enable                                     
+dig_in4                                    |dig_in4                                    
+dig_in0                                    |dig_in0                                    
+dig_in2                                    |dig_in2                                    
+dig_in6                                    |dig_in6                                    
+dig_in1                                    |dig_in1                                    
+dig_in5                                    |dig_in5                                    
+s16_an_0_en_3v3                            |s16_an_0_en_3v3                            
+vdd_5v0                                    |vdd_5v0                                    
+(no pin, node is vdd_3v3)                  |vss_5v0                                    
+---------------------------------------------------------------------------------------
+Cell pin lists for slot_16 and slot_16 altered to match.
+
+Final result: Netlists do not match.
+Port matching may fail to disambiguate symmetries.

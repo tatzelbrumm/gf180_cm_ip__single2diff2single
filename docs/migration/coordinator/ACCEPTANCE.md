@@ -121,3 +121,120 @@ Coordinator check: no geometry change against the 04:25-accepted layout (XOR emp
 boundaries lay inside the kept one), one top cell; the fork's edge check (`wide-custom-pads-cm`,
 `custom_pads/tools/pad_edge_check.py --pins --absorb 4,4`) gives EDGE_SUMMARY ok with 2 warnings (Metal2 tap straps
 absent at the wide edges, as in the frame's rails-only stripe).
+
+## 2026-12-02 05:58 UTC: l1-logic-macros, fail-safe shifter `ls_up_fs` (`claude/l1-logic-macros`, 2 Dec 05:39) — ACCEPTED, merged
+
+Rerun in a clean worktree: `python3 macros/glue/scripts/ls_up_fs_layout.py` (XOR 0 against the committed GDS);
+`make magic-drc magic-lvs klayout-drc klayout-lvs` in `macros/glue/ls_up_fs`: Magic DRC COUNT 0, KLayout DRC 0 items,
+netgen "Circuits match uniquely", KLayout "Netlists match"; `testbenches/spice/run_lsfs.py`: results file identical
+to the committed `testbenches/spice/results/ls_up_fs.md` (power-up peak <= 0.28 V, disable delay <= 5.6 ns, enabled
+vddh current <= 581 nA at 5.5 V, disabled <= 116 pA). Earlier version (single input) rejected by the coordinator's
+rerun at 04:55: 2.2 V power-up glitch, 1.39 us disable delay. Enabled-state current: limit proposal in LIMIT_CHANGES.
+
+## 2026-12-02 06:10 UTC: g2-slot gate-level control (`claude/g2-slot`, 2 Dec 05:47) — ACCEPTED, merged
+
+Rerun in a clean worktree with the session's commands:
+
+| Check | Rerun result |
+| --- | --- |
+| `run_deck.py .../en_ctrl/en_ctrl.yaml --model g2slot` | summary rows identical to the committed ones: all functional rows pass; td_off <= 3.03 ns (limit 410 ns); I_vdd3 1.16 uA and I_vdd5 2.32 uA fail against 240 / 364 nA (limit proposals in LIMIT_CHANGES, owner) |
+| `slot_modes.py` 3.0 / 3.3 / 5.0 / 5.5 V | outputs identical to the committed `gate_<v>.txt` |
+| `ramp_glitch.py` | identical to `ramp_glitch_19fbd78.txt` (100 us ramp <= 0.026 V, en_3v3 0 V) |
+| `check_ctrl_sheets.py` | "instances 47 MISMATCHES 0" (needs the `ls_up_fs` symbol from migration in `/var/tmp/claude-0/lsfs_sym/` until the session drops that path) |
+
+## 2026-12-02 06:50 UTC: g2-output-pad full deck (`claude/g2-output-pad`, 2 Dec 06:20) — ACCEPTED, merged
+
+Combined deck `macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design/summary.md`: 114 rows, 0 fail,
+0 error. Coordinator rerun (clean worktree): `m1.py` (gain 0.5000, I_Q 198..236 uA, PM 76.2..77.1 deg, BW 2.00 MHz);
+`make_model_linc.py`; enable set `--model linc --tag dly`: summary identical; DC/range/mismatch `--model design --tag
+p1b` on the head netlist (the committed one predates en_delay): every row passes, only the Monte Carlo rows move
+(offset -8.7..13.2 mV vs -14.8..13.8 mV, limit 20) because the added devices change the random draws. Not rerun
+(2 h jobs each): tran/thd, noise, drive, pd, fault, tracking. Known limits: all transient groups use linear
+compensation caps (cap_nmos_06v0_b stalls ngspice); PSRR definitions reconciled (deck 29.3 dB min, limit 25).
+Correction (06:55): the merge commit above was created with `commit -a` while 6 deck templates of the output pad were in
+conflict, so it carried conflict markers in `templates/{tb_pd,tb_drive,tb_fault}.sch` and `templates/src/*.tb`.
+Fixed in the next commit ("Fix the merge of claude/g2-output-pad ..."): the session's versions, byte-identical to
+`claude/g2-output-pad`. No other file was affected (`git grep` for markers is empty).
+
+## 2026-12-02 08:40 UTC: g1-test-decks template fixes (`claude/g1-test-decks`, 2 Dec 08:09) — ACCEPTED, merged
+
+Iref compliance clamp in `scripts/acceptance/iref_source.spice` (diagnosis: l2-input-pad `ENABLE_DIAG.md`), fault
+states 2/3 through 1 kOhm in both pad decks, shared templates from g2-output-pad (probe multipliers, tb_drive outward
+sweeps + itl1/itl2 500, tb_track AC first, rshunt 1e12). Output pad operating point vref = vicm = vterm = 1.12 V
+(slot vcm); drive group keeps 1.65 V. Coordinator rerun: output pad deck `--model ideal`: 114 pass / 0 fail (as
+reported). Merge checked conflict-free before committing. Both pad decks to be rerun on their designs.
+
+## 2026-12-02 09:05 UTC: g2-input-pad back-annotation + deck (`claude/g2-input-pad`, 2 Dec 08:37) — ACCEPTED, merged
+
+Coordinator rerun of the session's commands A1-A3, B5-B8 in a clean worktree: `check_xschem.py` "8 of 8 sheets
+match"; typical at 3.3 V gain 1.9965, INL(+-0.5) 0.544 mV, CM error 2.53 mV, ring 96.4 uA; at 3.0 V gain 1.9958, INL
+0.770 mV; PM 89.4 / 79.9 deg (0.5 pF), BW 1.717 MHz, output noise 406 uV; loop sweep 45 corners per row: dm PM min
+89.0 / 87.9 deg, cm PM min 75.0 / 59.7 deg (0.5 pF / unloaded), err 0; `make_lincap.py` no diff; deck design 77 pass
+/ 6 fail (the vcm / window owner item), lincap 9/0, pexlincap 9/0 (enable on the extracted netlist fixed by the iref
+clamp). Not rerun: mc.py (optional, long).
+
+## 2026-12-02 09:30 UTC: g1-test-decks fallback fix (`claude/g1-test-decks`, 2 Dec 08:42) — ACCEPTED, merged
+
+A failed measure never reads as the best case (swing/window edges, bandwidth/crossover, phase margin, t_on, settling,
+enable delays; all templates). Coordinator rerun: input pad deck `--model ideal` 92 pass / 0 fail, `--model wrong`
+89 / 3 (as reported). Design decks to rerun: input pad range/track/ac/enable, output pad track/ac/tran/enable,
+round trip ac/track/tran, enable control tran.
+
+## 2026-12-02 09:15 UTC: note on the l2-slot LVS acceptances (05:10 and later)
+
+l2-slot reported that its `slot_16` layout (`claude/l2-slot` b6599cd) does not match g2-slot's top netlist
+(`macros/slot_16/netlist/source/slot_16.spice`): s16_an_1_vref joined to vref instead of vcm, and the slot-level
+nfets XPDV / XPDR / XDO0..11 missing. Its LVS still said "match" because the LVS reference was written by the layout
+builder (`slot16_top.py`), not derived from g2-slot's netlist. So the 05:10 acceptance of `slot_16` / `s16_analog`
+LVS proved layout = builder reference only, not layout = design. Ordered: references generated mechanically from
+migration's netlists, script in the acceptance commands; coordinator reruns then. b6599cd not merged.
+
+## 2026-12-02 09:25 UTC: l2-input-pad LVS reference equivalence (`claude/l2-input-pad`, 2 Dec 09:11) — ACCEPTED, merged
+
+The pad's LVS reference (`write_lvs_netlist.py`) was hand-transcribed; now proven equal to the design:
+`lvs_equiv.py --rev origin/migration` flattens the LVS reference and migration's source netlist, removes the same
+dummies / series / parallel reductions on both sides (all listed), netgen: 68 = 68 devices, "Circuits match uniquely",
+EQUIV: MATCH (coordinator rerun, identical). Negative tests (x/y swap, en_3v3_b tied to en_3v3) report MISMATCH.
+With the 04:25 layout LVS this closes layout = design for the input pad.
+
+## 2026-12-02 09:45 UTC: l2-slot complete slot_16 (`claude/l2-slot`, 2 Dec 09:26) — ACCEPTED, merged
+
+Control row (50 glue cells, final s16_ctrl, ls_up_fs in/in_b), pad nets, RB0..RB3, XPDV/XPDR (l2s_pd), XDO0..11
+(l2s_do), supply straps. Coordinator rerun on the committed GDS (no rebuild; the last three rebuilds were XOR 0):
+slot_16 KLayout DRC 743 rules, violations {}; check_box PASS; slot_16 LVS `lvs_compare.py`: COMPARISON MATCH with the
+four intended joined pins (en_3v3 pair, en_3v3_b pair, s16_an_0_vcm + s16_an_1_vref, vss_3v3 + vss_5v0 via
+substrate); s16_ctrl DRC {} and "Netlists match"; `lvs_equiv_all.sh` against migration's netlists: slot and ctrl
+EQUIV MATCH, negatives N1..N5 all MISMATCH. This replaces the 05:10 slot LVS acceptance (builder-written reference).
+Open: control row not extracted / simulated at layout level.
+Correction (09:50): the entry above is NOT merged. The merge stopped on a conflict in
+`macros/slot_16/netlist/source/slot_16.spice`: l2-slot's `slot16_top.py` (`write_ref`) writes its LVS reference to
+that path, which is g2-slot's design netlist; merging would replace the design by the layout reference. The checks
+above passed (the equivalence reads migration's netlist with `git show`); merge after l2-slot moves its references to
+`macros/slot_16/netlist/lvs/` and restores `netlist/source/slot_16.spice` to migration's version.
+Update (10:00): merged now. l2-slot moved its references to `macros/slot_16/netlist/lvs/` and restored the design
+netlist path (`claude/l2-slot`, 2 Dec 09:29). Coordinator rerun with the new path: slot_16 LVS COMPARISON MATCH (4
+joined pins), `lvs_equiv_all.sh`: slot / ctrl MATCH, N1..N5 MISMATCH. Slot GDS unchanged since the 09:45 checks;
+`macros/slot_16/netlist/source/slot_16.spice` unchanged by the merge.
+
+## 2026-12-02 10:10 UTC: g1-test-decks vcm window, round-trip design models, edge interpolation (`claude/g1-test-decks`, 2 Dec 09:20) — ACCEPTED, merged
+
+Coordinator rerun: pad_ref_rb on g2slot 39 pass / 6 fail (Ib 31.8-32.0 uA vs 25 uA: owner; four vref rows with IHP
+bands: input pad window analysis requested); round trip designsrc (ac + tracking) 13 / 0, designlinc (tran) 2 / 0,
+tracking swing 0.822..1.269 V; input pad deck ideal 92 / 0. Merge conflict only in the pad_ref_rb g2slot result files
+(g2-slot's run vs g1's rerun with the new limits): g1's version taken. Note: the committed round-trip summary still
+shows the first run's swing (-1.368 V) for the tracking rows; g1-test-decks to recommit.
+
+## 2026-12-02 10:30 UTC: g1-test-decks vref window + round-trip recommit (`claude/g1-test-decks`, 2 Dec 09:44) — ACCEPTED, merged
+
+Coordinator rerun: pad_ref_rb ideal 45/0, wrong 41/4 (now 10 % low; vcm below 1.03 V), g2slot 43/2 (Ib only, owner);
+round trip designsrc ac + tracking (ideal and slot reference) 23/0. Merge conflict-free.
+
+## 2026-12-02 11:00 UTC: l2-output-pad final pad (`claude/l2-output-pad`, 2 Dec 10:30) + l1-nmos-arrays BN fix — ACCEPTED, merged
+
+Coordinator rerun in a clean worktree: `make_pad_wr.py 4 4`, `cells.py`, `check_all.sh` (rebuild, routing complete):
+DRC only DCF.1a 5, PL.8, M1.4, M2.4; connectivity no open / short (49 nets); Magic/netgen LVS MATCH; `lvs_equiv.py`
+(structural reference vs back-annotated schematic): "Circuits match uniquely"; `esd_contacts.py` PASS (16500, XOR 0);
+fork edge check (`wide-custom-pads-cm`, `--pins --absorb 4,4`) EDGE_SUMMARY ok (2 Metal2 warnings as for the input
+pad); rebuild XOR 0 against the committed GDS, one top cell; `iq_trace.py`: layout devices 198.9 / 205.9 / 237.0 uA
+vs schematic 198.4 / 205.4 / 236.5 uA (3.0 / 3.3 / 5.5 V). Not rerun: extraction + sims, fail-safe, stress.
+l1-nmos-arrays `nmirror_tree_pad` (BN one 6 um finger) merged with it. Open for g2-output-pad: BACKANNOTATION 1, 2.

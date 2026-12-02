@@ -80,6 +80,13 @@ def g_track(j):
     write('track', rows)
 
 
+def g_trackoa(j):
+    """Tracking comparison with the slot's real reference (g2-slot's Oguey-Aebischer core + distribution leg on the
+    same supply; its own supply current is not in the ring current), joint corners at 3.0 / 3.3 / 5.0 V."""
+    cases = [(m, rc, t, v, 'oa', '100p') for m in MOS for rc in RESC for t in TEMPS for v in (3.0, 3.3, 5.0)]
+    write('track_oa', pmap(f_corner, cases, j))
+
+
 # ---------------------------------------------------------------- swing / drive
 def swing_deck(mos, res, t, vdd, iref, extra):
     return S.head(mos, res, t) + S.bench(vdd, VREF, iref) + extra

@@ -1,0 +1,1013 @@
+*********************************************************
+*** NGSPICE file created by KLayout-PEX 0.6.8
+*** -----------------------------------------------------
+***     Extraction Engine: KPEX/2.5D
+***     Technology: gf180mcud
+***     Date: 2026-12-02 04:44:35
+*********************************************************
+
+.SUBCKT s16_bg bg5_b d0 d1 d2 ivcm vdd vpc_bg vpcl vpg_bg vss
+X$1 vss vss vss vss nfet_06v0 l=1e-05 w=5e-06 as=2.4e-12 ad=2.4e-12
++ ps=1.096e-05 pd=1.096e-05
+X$2 \$4 \$20 \$20 vss nfet_06v0 l=1e-05 w=5e-06 as=2.4e-12 ad=2.4e-12
++ ps=1.096e-05 pd=1.096e-05
+X$3 vpc_bg \$20 \$1 vss nfet_06v0 l=1e-05 w=5e-06 as=2.4e-12 ad=1.5e-12
++ ps=1.096e-05 pd=5.6e-06
+X$4 \$1 \$20 vpc_bg vss nfet_06v0 l=1e-05 w=5e-06 as=1.5e-12 ad=2.4e-12
++ ps=5.6e-06 pd=1.096e-05
+X$5 \$20 \$20 \$4 vss nfet_06v0 l=1e-05 w=5e-06 as=2.4e-12 ad=2.4e-12
++ ps=1.096e-05 pd=1.096e-05
+X$6 vss vss vss vss nfet_06v0 l=1e-05 w=5e-06 as=2.4e-12 ad=2.4e-12
++ ps=1.096e-05 pd=1.096e-05
+X$7 vss vss vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$8 \$I13 vss vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$9 \$I3 \$I16 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$10 \$I10 \$I22 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$11 \$I9 \$I21 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$12 \$I10 \$I23 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$13 \$I13 \$I25 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$14 \$I8 \$I21 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$15 \$I6 \$I19 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$16 \$I11 \$I23 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$17 \$I8 \$I20 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$18 \$I9 \$I22 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$19 \$I11 \$I24 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$20 \$I7 \$I19 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$21 \$I1 \$I14 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$22 \$I7 \$I20 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$23 vss vss vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$24 vss vss vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$25 \$I1 ivcm vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$26 \$I4 \$I17 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$27 \$I12 \$I24 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$28 \$I2 \$I15 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$29 \$I4 \$I16 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$30 \$I3 \$I15 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$31 vss vss vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$32 \$I5 \$I18 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$33 \$I5 \$I17 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$34 \$I2 \$I14 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$35 \$I6 \$I18 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$36 \$I12 \$I25 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$37 vss vss vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$38 vss vss vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$39 \$I26 \$4 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$40 \$I26 \$I61 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$41 \$I27 vss vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$42 \$I27 \$I62 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$43 \$I28 \$I61 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$44 \$I28 \$I63 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$45 \$I29 \$I62 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$46 \$I29 \$I64 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$47 \$I30 vpc_bg vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$48 \$I30 \$I65 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$49 \$I31 \$I63 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$50 \$I31 \$I66 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$51 \$I32 \$I64 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$52 \$I32 \$I67 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$53 \$I33 \$I66 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$54 \$I33 \$I68 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$55 \$I34 \$I67 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$56 \$I34 \$I69 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$57 \$I35 \$I68 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$58 \$I35 \$I70 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$59 \$I36 \$I69 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$60 \$I36 \$I71 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$61 \$I37 \$I70 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$62 \$I37 \$I72 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$63 \$I38 \$I65 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$64 \$I38 \$I73 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$65 \$I39 \$I71 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$66 \$I39 \$I74 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$67 \$I40 \$I72 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$68 \$I40 \$I75 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$69 \$I41 \$I74 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$70 \$I41 \$I76 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$71 \$I42 \$I75 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$72 \$I42 \$I77 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$73 \$1 \$I78 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$74 \$1 \$I79 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$75 vpg_bg \$I80 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$76 \$I43 \$7 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$77 \$I43 \$I79 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$78 \$I44 \$I77 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$79 \$I44 \$I81 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$80 \$I45 \$I76 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$81 \$I45 \$I82 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$82 \$I46 \$I81 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$83 \$I46 \$I83 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$84 \$I47 \$I82 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$85 \$I47 \$I84 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$86 \$I48 \$I73 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$87 \$I48 \$I85 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$88 \$I49 \$I83 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$89 \$I49 \$I86 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$90 \$I50 \$I84 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$91 \$I50 \$I87 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$92 \$I51 \$I86 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$93 \$I51 \$I88 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$94 \$I52 \$I87 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$95 \$I52 \$I89 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$96 \$I53 \$I88 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$97 \$I53 \$I90 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$98 \$I54 \$I89 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$99 \$I54 \$I91 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$100 \$I55 \$I90 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$101 \$I55 \$I92 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$102 \$I56 \$I85 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$103 \$I56 \$I80 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$104 \$I57 \$I91 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$105 \$I57 \$I93 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$106 \$I58 \$I92 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$107 \$I58 \$I94 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$108 \$I59 \$I93 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$109 \$I59 \$I78 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$110 \$I60 \$I94 vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$111 \$I60 vss vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$112 vss vss vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$113 vss vss vss ppolyf_u_1k_6p0 r_width=1e-06 r_length=7.9e-06
+X$114 \$22 bg5_b \$19 vdd pfet_06v0 l=3e-05 w=3.6e-07 as=1.584e-13 ad=1.584e-13
++ ps=1.6e-06 pd=1.6e-06
+X$115 \$22 bg5_b vdd vdd pfet_06v0 l=3e-05 w=3.6e-07 as=1.584e-13 ad=1.584e-13
++ ps=1.6e-06 pd=1.6e-06
+X$116 \$19 \$20 vss vss nfet_06v0 l=1e-06 w=1e-05 as=4.8e-12 ad=4.8e-12
++ ps=2.096e-05 pd=2.096e-05
+X$117 \$19 bg5_b vss vss nfet_06v0 l=1e-06 w=1e-06 as=4.8e-13 ad=4.8e-13
++ ps=2.96e-06 pd=2.96e-06
+X$118 vpg_bg \$19 vss vss nfet_06v0 l=2e-06 w=5e-07 as=2.4e-13 ad=2.4e-13
++ ps=1.96e-06 pd=1.96e-06
+X$119 vss vss \$7 pnp_05p00x05p00 m=1
+X$120 vss vss \$7 pnp_05p00x05p00 m=1
+X$121 vss vss \$4 pnp_05p00x05p00 m=1
+X$122 vss vss \$7 pnp_05p00x05p00 m=1
+X$123 vss vss \$7 pnp_05p00x05p00 m=1
+X$124 vss vss \$7 pnp_05p00x05p00 m=1
+X$125 vss vss \$7 pnp_05p00x05p00 m=1
+X$126 vss vss \$7 pnp_05p00x05p00 m=1
+X$127 vss vss \$7 pnp_05p00x05p00 m=1
+X$128 vpg_bg vpc_bg \$18 vdd pfet_06v0 l=1e-06 w=6e-06 as=2.64e-12 ad=1.56e-12
++ ps=1.288e-05 pd=6.52e-06
+X$129 \$18 vpc_bg vpg_bg vdd pfet_06v0 l=1e-06 w=6e-06 as=1.56e-12 ad=2.64e-12
++ ps=6.52e-06 pd=1.288e-05
+X$130 ivcm vpc_bg \$17 vdd pfet_06v0 l=1e-06 w=6e-06 as=2.64e-12 ad=1.56e-12
++ ps=1.288e-05 pd=6.52e-06
+X$131 \$17 vpc_bg ivcm vdd pfet_06v0 l=1e-06 w=6e-06 as=1.56e-12 ad=2.64e-12
++ ps=6.52e-06 pd=1.288e-05
+X$132 \$20 vpc_bg \$16 vdd pfet_06v0 l=1e-06 w=6e-06 as=2.64e-12 ad=1.56e-12
++ ps=1.288e-05 pd=6.52e-06
+X$133 \$16 vpc_bg \$20 vdd pfet_06v0 l=1e-06 w=6e-06 as=1.56e-12 ad=2.64e-12
++ ps=6.52e-06 pd=1.288e-05
+X$134 d1 vpcl \$8 vdd pfet_06v0 l=1e-06 w=6e-06 as=2.64e-12 ad=1.56e-12
++ ps=1.288e-05 pd=6.52e-06
+X$135 \$8 vpcl d1 vdd pfet_06v0 l=1e-06 w=6e-06 as=1.56e-12 ad=2.64e-12
++ ps=6.52e-06 pd=1.288e-05
+X$136 d2 vpcl \$10 vdd pfet_06v0 l=1e-06 w=6e-06 as=2.64e-12 ad=1.56e-12
++ ps=1.288e-05 pd=6.52e-06
+X$137 \$10 vpcl d2 vdd pfet_06v0 l=1e-06 w=6e-06 as=1.56e-12 ad=2.64e-12
++ ps=6.52e-06 pd=1.288e-05
+X$138 d0 vpcl \$9 vdd pfet_06v0 l=1e-06 w=6e-06 as=2.64e-12 ad=1.56e-12
++ ps=1.288e-05 pd=6.52e-06
+X$139 \$9 vpcl d0 vdd pfet_06v0 l=1e-06 w=6e-06 as=1.56e-12 ad=2.64e-12
++ ps=6.52e-06 pd=1.288e-05
+X$140 vdd vdd vdd vdd pfet_06v0 l=4e-06 w=6e-06 as=2.64e-12 ad=1.56e-12
++ ps=1.288e-05 pd=6.52e-06
+X$141 \$10 vpg_bg vdd vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$142 vdd vpg_bg \$10 vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$143 \$9 vpg_bg vdd vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$144 vdd vpg_bg \$9 vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$145 \$18 vpg_bg vdd vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$146 vdd vpg_bg \$18 vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$147 \$16 vpg_bg vdd vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$148 vdd vpg_bg \$16 vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$149 \$17 vpg_bg vdd vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$150 vdd vpg_bg \$17 vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$151 \$8 vpg_bg vdd vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$152 vdd vpg_bg \$8 vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$153 vdd vdd vdd vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=2.64e-12
++ ps=6.52e-06 pd=1.288e-05
+X$154 vdd vdd vdd vdd pfet_06v0 l=4e-06 w=6e-06 as=2.64e-12 ad=1.56e-12
++ ps=1.288e-05 pd=6.52e-06
+X$155 \$8 vpg_bg vdd vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$156 vdd vpg_bg \$8 vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$157 \$17 vpg_bg vdd vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$158 vdd vpg_bg \$17 vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$159 \$16 vpg_bg vdd vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$160 vdd vpg_bg \$16 vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$161 \$18 vpg_bg vdd vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$162 vdd vpg_bg \$18 vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$163 \$9 vpg_bg vdd vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$164 vdd vpg_bg \$9 vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$165 \$10 vpg_bg vdd vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$166 vdd vpg_bg \$10 vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=1.56e-12
++ ps=6.52e-06 pd=6.52e-06
+X$167 vdd vdd vdd vdd pfet_06v0 l=4e-06 w=6e-06 as=1.56e-12 ad=2.64e-12
++ ps=6.52e-06 pd=1.288e-05
+Cext_1 \$1 \$20 3.92479f
+Cext_2 \$1 \$4 122.843a
+Cext_3 \$1 \$I42 31.7261a
+Cext_4 \$1 \$I78 0.709772a
+Cext_5 \$1 \$I79 0.709772a
+Cext_6 \$1 vpc_bg 4.92689f
+Cext_7 \$1 vpg_bg 313.935a
+Cext_8 \$1 vss 1.81798f
+Cext_9 \$1 vss 6.21941f
+Cext_10 \$10 \$16 251.886a
+Cext_11 \$10 \$17 161.688a
+Cext_12 \$10 \$18 180.267a
+Cext_13 \$10 \$4 63.1249a
+Cext_14 \$10 \$7 0.112619a
+Cext_15 \$10 \$8 14.4099f
+Cext_16 \$10 \$9 663.468a
+Cext_17 \$10 \$I80 4.14828a
+Cext_18 \$10 d0 23.2238a
+Cext_19 \$10 d1 19.0792a
+Cext_20 \$10 d2 283.136a
+Cext_21 \$10 ivcm 46.3927a
+Cext_22 \$10 vdd 12.2847f
+Cext_23 \$10 vpc_bg 139.218a
+Cext_24 \$10 vpcl 684.171a
+Cext_25 \$10 vpg_bg 1.6126f
+Cext_26 \$10 vss 1.4053a
+Cext_27 \$10 vss 940.398a
+Cext_28 \$16 \$17 655.182a
+Cext_29 \$16 \$18 13.9159f
+Cext_30 \$16 \$20 284.352a
+Cext_31 \$16 \$4 0.648056a
+Cext_32 \$16 \$8 262.887a
+Cext_33 \$16 \$9 216.329a
+Cext_34 \$16 \$I80 1.09371a
+Cext_35 \$16 d0 163.95a
+Cext_36 \$16 d1 0.385642a
+Cext_37 \$16 d2 20.2829a
+Cext_38 \$16 vdd 5.0213f
+Cext_39 \$16 vpc_bg 585.399a
+Cext_40 \$16 vpcl 93.9642a
+Cext_41 \$16 vpg_bg 12.1263f
+Cext_42 \$16 vss 0.146653a
+Cext_43 \$16 vss 193.215a
+Cext_44 \$17 \$18 13.9339f
+Cext_45 \$17 \$20 17.2668a
+Cext_46 \$17 \$4 8.52621a
+Cext_47 \$17 \$8 415.275a
+Cext_48 \$17 \$9 13.6733f
+Cext_49 \$17 \$I80 1.09371a
+Cext_50 \$17 d0 50.5866a
+Cext_51 \$17 d1 144.625a
+Cext_52 \$17 d2 214.057a
+Cext_53 \$17 ivcm 402.066a
+Cext_54 \$17 vdd 3.93671f
+Cext_55 \$17 vpc_bg 594.497a
+Cext_56 \$17 vpcl 116.137a
+Cext_57 \$17 vpg_bg 1.81939f
+Cext_58 \$17 vss 476.87a
+Cext_59 \$18 \$20 10.5108a
+Cext_60 \$18 \$4 2.35367a
+Cext_61 \$18 \$8 295.371a
+Cext_62 \$18 \$9 200.102a
+Cext_63 \$18 \$I80 1.09371a
+Cext_64 \$18 d0 148.935a
+Cext_65 \$18 d1 115.448a
+Cext_66 \$18 d2 81.1686a
+Cext_67 \$18 ivcm 14.8874a
+Cext_68 \$18 vdd 3.82907f
+Cext_69 \$18 vpc_bg 638.565a
+Cext_70 \$18 vpcl 48.5376a
+Cext_71 \$18 vpg_bg 2.12945f
+Cext_72 \$18 vss 0.146653a
+Cext_73 \$18 vss 272.272a
+Cext_74 \$19 \$20 858.511a
+Cext_75 \$19 \$22 18.6548a
+Cext_76 \$19 \$7 0.231812a
+Cext_77 \$19 bg5_b 1.54215f
+Cext_78 \$19 vdd 1.30002f
+Cext_79 \$19 vpg_bg 552.375a
+Cext_80 \$19 vss 2.26376f
+Cext_81 \$19 vss 6.88453f
+Cext_82 \$20 \$4 4.29096f
+Cext_83 \$20 \$7 350.69a
+Cext_84 \$20 \$I21 0.456541a
+Cext_85 \$20 \$I22 0.456499a
+Cext_86 \$20 \$I23 0.456499a
+Cext_87 \$20 \$I24 0.330962a
+Cext_88 \$20 \$I25 0.456499a
+Cext_89 \$20 bg5_b 742.15a
+Cext_90 \$20 d0 57.4964a
+Cext_91 \$20 d1 61.9845a
+Cext_92 \$20 d2 111.434a
+Cext_93 \$20 ivcm 131.835a
+Cext_94 \$20 vdd 694.536a
+Cext_95 \$20 vpc_bg 1.35351f
+Cext_96 \$20 vpcl 0.455168a
+Cext_97 \$20 vpg_bg 519.424a
+Cext_98 \$20 vss 12.1524f
+Cext_99 \$20 vss 19.4261f
+Cext_100 \$22 bg5_b 971.929a
+Cext_101 \$22 vdd 507.714a
+Cext_102 \$22 vss 2.55f
+Cext_103 \$4 \$7 2.54547f
+Cext_104 \$4 \$8 112.365a
+Cext_105 \$4 \$9 23.5717a
+Cext_106 \$4 \$I1 7.47262a
+Cext_107 \$4 \$I10 7.47262a
+Cext_108 \$4 \$I11 7.47262a
+Cext_109 \$4 \$I12 7.47262a
+Cext_110 \$4 \$I13 7.47262a
+Cext_111 \$4 \$I14 3.60682a
+Cext_112 \$4 \$I15 3.60682a
+Cext_113 \$4 \$I16 3.60682a
+Cext_114 \$4 \$I17 3.60682a
+Cext_115 \$4 \$I18 3.60682a
+Cext_116 \$4 \$I19 3.60682a
+Cext_117 \$4 \$I2 7.47262a
+Cext_118 \$4 \$I20 3.2972a
+Cext_119 \$4 \$I21 3.60682a
+Cext_120 \$4 \$I22 3.60682a
+Cext_121 \$4 \$I23 3.60682a
+Cext_122 \$4 \$I24 3.42105a
+Cext_123 \$4 \$I25 3.60682a
+Cext_124 \$4 \$I26 0.709772a
+Cext_125 \$4 \$I3 7.47262a
+Cext_126 \$4 \$I4 7.47262a
+Cext_127 \$4 \$I5 7.47262a
+Cext_128 \$4 \$I6 7.47262a
+Cext_129 \$4 \$I61 51.2107a
+Cext_130 \$4 \$I62 14.5927a
+Cext_131 \$4 \$I63 3.22028a
+Cext_132 \$4 \$I64 4.53024a
+Cext_133 \$4 \$I65 11.0186a
+Cext_134 \$4 \$I7 7.47262a
+Cext_135 \$4 \$I71 0.386192a
+Cext_136 \$4 \$I73 6.95276a
+Cext_137 \$4 \$I76 0.260044a
+Cext_138 \$4 \$I78 17.1375a
+Cext_139 \$4 \$I79 1.18756a
+Cext_140 \$4 \$I8 7.47262a
+Cext_141 \$4 \$I80 42.156a
+Cext_142 \$4 \$I9 7.47262a
+Cext_143 \$4 \$I93 1.78854a
+Cext_144 \$4 \$I94 4.60065a
+Cext_145 \$4 d2 0.943088a
+Cext_146 \$4 ivcm 539.192a
+Cext_147 \$4 vdd 396.406a
+Cext_148 \$4 vpc_bg 2.31164f
+Cext_149 \$4 vpcl 6.30683a
+Cext_150 \$4 vpg_bg 365.582a
+Cext_151 \$4 vss 7.62908f
+Cext_152 \$4 vss 8.35423f
+Cext_153 \$7 \$I43 0.709772a
+Cext_154 \$7 \$I73 39.7348a
+Cext_155 \$7 \$I76 32.998a
+Cext_156 \$7 \$I77 45.6358a
+Cext_157 \$7 \$I78 80.0239a
+Cext_158 \$7 \$I79 139.881a
+Cext_159 \$7 \$I80 341.091a
+Cext_160 \$7 \$I81 3.60776a
+Cext_161 \$7 \$I82 6.29266a
+Cext_162 \$7 \$I83 4.08404a
+Cext_163 \$7 \$I84 7.71127a
+Cext_164 \$7 \$I85 19.5338a
+Cext_165 \$7 \$I86 3.60776a
+Cext_166 \$7 \$I87 6.29266a
+Cext_167 \$7 \$I88 3.60776a
+Cext_168 \$7 \$I89 6.29266a
+Cext_169 \$7 \$I90 3.60776a
+Cext_170 \$7 \$I91 7.71127a
+Cext_171 \$7 \$I92 4.08404a
+Cext_172 \$7 \$I93 6.01208a
+Cext_173 \$7 \$I94 1.73257a
+Cext_174 \$7 bg5_b 0.231812a
+Cext_175 \$7 ivcm 149.132a
+Cext_176 \$7 vdd 674.972a
+Cext_177 \$7 vpc_bg 28.2534a
+Cext_178 \$7 vpg_bg 708.937a
+Cext_179 \$7 vss 26.6842f
+Cext_180 \$7 vss 2.54818f
+Cext_181 \$8 \$9 14.9323f
+Cext_182 \$8 \$I80 2.71015a
+Cext_183 \$8 d0 0.449274a
+Cext_184 \$8 d1 282.711a
+Cext_185 \$8 d2 0.346858a
+Cext_186 \$8 ivcm 4.24713a
+Cext_187 \$8 vdd 4.29671f
+Cext_188 \$8 vpc_bg 188.459a
+Cext_189 \$8 vpcl 551a
+Cext_190 \$8 vpg_bg 1.68284f
+Cext_191 \$8 vss 1.70113a
+Cext_192 \$8 vss 443.294a
+Cext_193 \$9 \$I80 2.34633a
+Cext_194 \$9 d0 282.767a
+Cext_195 \$9 d1 0.346858a
+Cext_196 \$9 vdd 4.01537f
+Cext_197 \$9 vpc_bg 168.153a
+Cext_198 \$9 vpcl 506.639a
+Cext_199 \$9 vpg_bg 1.6762f
+Cext_200 \$9 vss 1.40254a
+Cext_201 \$9 vss 168.188a
+Cext_202 \$I1 \$I14 0.709772a
+Cext_203 \$I1 \$I2 31.0152a
+Cext_204 \$I1 ivcm 0.709772a
+Cext_205 \$I1 vpc_bg 20.6898a
+Cext_206 \$I1 vss 90.0854a
+Cext_207 \$I1 vss 525.951a
+Cext_208 \$I10 \$I11 31.0152a
+Cext_209 \$I10 \$I22 0.709772a
+Cext_210 \$I10 \$I23 0.709772a
+Cext_211 \$I10 \$I9 31.0152a
+Cext_212 \$I10 vpc_bg 20.6898a
+Cext_213 \$I10 vss 58.4525a
+Cext_214 \$I10 vss 525.951a
+Cext_215 \$I11 \$I12 31.0152a
+Cext_216 \$I11 \$I23 0.709772a
+Cext_217 \$I11 \$I24 0.709772a
+Cext_218 \$I11 vpc_bg 20.6898a
+Cext_219 \$I11 vss 58.4525a
+Cext_220 \$I11 vss 525.951a
+Cext_221 \$I12 \$I13 31.0152a
+Cext_222 \$I12 \$I24 0.709772a
+Cext_223 \$I12 \$I25 0.709772a
+Cext_224 \$I12 vpc_bg 20.6898a
+Cext_225 \$I12 vss 58.6033a
+Cext_226 \$I12 vss 525.951a
+Cext_227 \$I13 \$I25 0.709772a
+Cext_228 \$I13 vpc_bg 20.6898a
+Cext_229 \$I13 vss 90.7951a
+Cext_230 \$I13 vss 525.951a
+Cext_231 \$I14 \$I15 31.0152a
+Cext_232 \$I14 \$I2 0.709772a
+Cext_233 \$I14 ivcm 31.7261a
+Cext_234 \$I14 vss 61.3517a
+Cext_235 \$I14 vss 525.951a
+Cext_236 \$I15 \$I16 31.0152a
+Cext_237 \$I15 \$I2 0.709772a
+Cext_238 \$I15 \$I3 0.709772a
+Cext_239 \$I15 vss 59.0663a
+Cext_240 \$I15 vss 525.951a
+Cext_241 \$I16 \$I17 31.0152a
+Cext_242 \$I16 \$I3 0.709772a
+Cext_243 \$I16 \$I4 0.709772a
+Cext_244 \$I16 vss 58.4525a
+Cext_245 \$I16 vss 525.951a
+Cext_246 \$I17 \$I18 31.0152a
+Cext_247 \$I17 \$I4 0.709772a
+Cext_248 \$I17 \$I5 0.709772a
+Cext_249 \$I17 vss 58.4525a
+Cext_250 \$I17 vss 525.951a
+Cext_251 \$I18 \$I19 31.0152a
+Cext_252 \$I18 \$I5 0.709772a
+Cext_253 \$I18 \$I6 0.709772a
+Cext_254 \$I18 vss 58.4525a
+Cext_255 \$I18 vss 525.951a
+Cext_256 \$I19 \$I20 31.0152a
+Cext_257 \$I19 \$I6 0.709772a
+Cext_258 \$I19 \$I7 0.709772a
+Cext_259 \$I19 vss 58.4525a
+Cext_260 \$I19 vss 525.951a
+Cext_261 \$I2 \$I3 31.0152a
+Cext_262 \$I2 vpc_bg 20.6898a
+Cext_263 \$I2 vss 58.6033a
+Cext_264 \$I2 vss 525.951a
+Cext_265 \$I20 \$I21 31.0152a
+Cext_266 \$I20 \$I7 0.709772a
+Cext_267 \$I20 \$I8 0.709772a
+Cext_268 \$I20 vss 63.6857a
+Cext_269 \$I20 vss 525.951a
+Cext_270 \$I21 \$I22 31.0152a
+Cext_271 \$I21 \$I8 0.709772a
+Cext_272 \$I21 \$I9 0.709772a
+Cext_273 \$I21 vss 69.0702a
+Cext_274 \$I21 vss 525.951a
+Cext_275 \$I22 \$I23 31.0152a
+Cext_276 \$I22 \$I9 0.709772a
+Cext_277 \$I22 vss 69.0702a
+Cext_278 \$I22 vss 525.951a
+Cext_279 \$I23 \$I24 31.0152a
+Cext_280 \$I23 vss 69.0702a
+Cext_281 \$I23 vss 525.951a
+Cext_282 \$I24 \$I25 31.0152a
+Cext_283 \$I24 vss 71.7493a
+Cext_284 \$I24 vss 525.951a
+Cext_285 \$I25 vss 101.176a
+Cext_286 \$I25 vss 525.951a
+Cext_287 \$I26 \$I27 31.0152a
+Cext_288 \$I26 \$I61 0.709772a
+Cext_289 \$I26 vpg_bg 22.7649a
+Cext_290 \$I26 vss 67.3518a
+Cext_291 \$I26 vss 546.711a
+Cext_292 \$I27 \$I28 31.0152a
+Cext_293 \$I27 \$I62 0.709772a
+Cext_294 \$I27 vpg_bg 19.9539a
+Cext_295 \$I27 vss 36.5795a
+Cext_296 \$I27 vss 546.711a
+Cext_297 \$I28 \$I29 31.0152a
+Cext_298 \$I28 \$I61 0.709772a
+Cext_299 \$I28 \$I63 0.709772a
+Cext_300 \$I28 vpg_bg 17.7937a
+Cext_301 \$I28 vss 35.7189a
+Cext_302 \$I28 vss 546.711a
+Cext_303 \$I29 \$I30 31.0152a
+Cext_304 \$I29 \$I62 0.709772a
+Cext_305 \$I29 \$I64 0.709772a
+Cext_306 \$I29 vpg_bg 17.7937a
+Cext_307 \$I29 vss 35.7189a
+Cext_308 \$I29 vss 546.711a
+Cext_309 \$I3 \$I4 31.0152a
+Cext_310 \$I3 vpc_bg 20.6898a
+Cext_311 \$I3 vss 58.4525a
+Cext_312 \$I3 vss 525.951a
+Cext_313 \$I30 \$I31 31.0152a
+Cext_314 \$I30 \$I65 0.709772a
+Cext_315 \$I30 vpc_bg 0.709772a
+Cext_316 \$I30 vpg_bg 17.7937a
+Cext_317 \$I30 vss 35.7189a
+Cext_318 \$I30 vss 546.711a
+Cext_319 \$I31 \$I32 31.0152a
+Cext_320 \$I31 \$I63 0.709772a
+Cext_321 \$I31 \$I66 0.709772a
+Cext_322 \$I31 vpg_bg 17.7937a
+Cext_323 \$I31 vss 35.7189a
+Cext_324 \$I31 vss 546.711a
+Cext_325 \$I32 \$I33 31.0152a
+Cext_326 \$I32 \$I64 0.709772a
+Cext_327 \$I32 \$I67 0.709772a
+Cext_328 \$I32 vpg_bg 17.7937a
+Cext_329 \$I32 vss 35.7189a
+Cext_330 \$I32 vss 546.711a
+Cext_331 \$I33 \$I34 31.0152a
+Cext_332 \$I33 \$I66 0.709772a
+Cext_333 \$I33 \$I68 0.709772a
+Cext_334 \$I33 vpg_bg 17.7937a
+Cext_335 \$I33 vss 35.7189a
+Cext_336 \$I33 vss 546.711a
+Cext_337 \$I34 \$I35 31.0152a
+Cext_338 \$I34 \$I67 0.709772a
+Cext_339 \$I34 \$I69 0.709772a
+Cext_340 \$I34 vpg_bg 17.7937a
+Cext_341 \$I34 vss 35.7189a
+Cext_342 \$I34 vss 546.711a
+Cext_343 \$I35 \$I36 31.0152a
+Cext_344 \$I35 \$I68 0.709772a
+Cext_345 \$I35 \$I70 0.709772a
+Cext_346 \$I35 vpg_bg 17.7937a
+Cext_347 \$I35 vss 35.7189a
+Cext_348 \$I35 vss 546.711a
+Cext_349 \$I36 \$I37 31.0152a
+Cext_350 \$I36 \$I69 0.709772a
+Cext_351 \$I36 \$I71 0.709772a
+Cext_352 \$I36 vpg_bg 17.7937a
+Cext_353 \$I36 vss 35.7189a
+Cext_354 \$I36 vss 546.711a
+Cext_355 \$I37 \$I38 31.0152a
+Cext_356 \$I37 \$I70 0.709772a
+Cext_357 \$I37 \$I72 0.709772a
+Cext_358 \$I37 vpg_bg 17.7937a
+Cext_359 \$I37 vss 35.7189a
+Cext_360 \$I37 vss 546.711a
+Cext_361 \$I38 \$I39 31.0152a
+Cext_362 \$I38 \$I65 0.709772a
+Cext_363 \$I38 \$I73 0.709772a
+Cext_364 \$I38 vpg_bg 17.7937a
+Cext_365 \$I38 vss 35.7189a
+Cext_366 \$I38 vss 546.711a
+Cext_367 \$I39 \$I40 31.0152a
+Cext_368 \$I39 \$I71 0.709772a
+Cext_369 \$I39 \$I74 0.709772a
+Cext_370 \$I39 vpg_bg 17.7937a
+Cext_371 \$I39 vss 35.7189a
+Cext_372 \$I39 vss 546.711a
+Cext_373 \$I4 \$I5 31.0152a
+Cext_374 \$I4 vpc_bg 20.6898a
+Cext_375 \$I4 vss 58.4525a
+Cext_376 \$I4 vss 525.951a
+Cext_377 \$I40 \$I41 31.0152a
+Cext_378 \$I40 \$I72 0.709772a
+Cext_379 \$I40 \$I75 0.709772a
+Cext_380 \$I40 vpg_bg 17.7937a
+Cext_381 \$I40 vss 35.7189a
+Cext_382 \$I40 vss 546.711a
+Cext_383 \$I41 \$I42 31.0152a
+Cext_384 \$I41 \$I74 0.709772a
+Cext_385 \$I41 \$I76 0.709772a
+Cext_386 \$I41 vpg_bg 19.8311a
+Cext_387 \$I41 vss 35.7189a
+Cext_388 \$I41 vss 546.711a
+Cext_389 \$I42 \$I75 0.709772a
+Cext_390 \$I42 \$I77 0.709772a
+Cext_391 \$I42 vpg_bg 22.6155a
+Cext_392 \$I42 vss 35.7189a
+Cext_393 \$I42 vss 546.711a
+Cext_394 \$I43 \$I44 31.0152a
+Cext_395 \$I43 \$I79 0.709772a
+Cext_396 \$I43 vpc_bg 27.3272a
+Cext_397 \$I43 vpg_bg 31.7261a
+Cext_398 \$I43 vss 35.7189a
+Cext_399 \$I43 vss 546.711a
+Cext_400 \$I44 \$I45 31.0152a
+Cext_401 \$I44 \$I77 0.709772a
+Cext_402 \$I44 \$I81 0.709772a
+Cext_403 \$I44 vpc_bg 21.828a
+Cext_404 \$I44 vss 35.7189a
+Cext_405 \$I44 vss 546.711a
+Cext_406 \$I45 \$I46 31.0152a
+Cext_407 \$I45 \$I76 0.709772a
+Cext_408 \$I45 \$I82 0.709772a
+Cext_409 \$I45 vpc_bg 19.1487a
+Cext_410 \$I45 vss 35.7189a
+Cext_411 \$I45 vss 546.711a
+Cext_412 \$I46 \$I47 31.0152a
+Cext_413 \$I46 \$I81 0.709772a
+Cext_414 \$I46 \$I83 0.709772a
+Cext_415 \$I46 vpc_bg 17.7937a
+Cext_416 \$I46 vss 35.7189a
+Cext_417 \$I46 vss 546.711a
+Cext_418 \$I47 \$I48 31.0152a
+Cext_419 \$I47 \$I82 0.709772a
+Cext_420 \$I47 \$I84 0.709772a
+Cext_421 \$I47 vpc_bg 17.7937a
+Cext_422 \$I47 vss 35.7189a
+Cext_423 \$I47 vss 546.711a
+Cext_424 \$I48 \$I49 31.0152a
+Cext_425 \$I48 \$I73 0.709772a
+Cext_426 \$I48 \$I85 0.709772a
+Cext_427 \$I48 vpc_bg 17.7937a
+Cext_428 \$I48 vss 35.7189a
+Cext_429 \$I48 vss 546.711a
+Cext_430 \$I49 \$I50 31.0152a
+Cext_431 \$I49 \$I83 0.709772a
+Cext_432 \$I49 \$I86 0.709772a
+Cext_433 \$I49 vpc_bg 17.7937a
+Cext_434 \$I49 vss 35.7189a
+Cext_435 \$I49 vss 546.711a
+Cext_436 \$I5 \$I6 31.0152a
+Cext_437 \$I5 vpc_bg 20.6898a
+Cext_438 \$I5 vss 58.4525a
+Cext_439 \$I5 vss 525.951a
+Cext_440 \$I50 \$I51 31.0152a
+Cext_441 \$I50 \$I84 0.709772a
+Cext_442 \$I50 \$I87 0.709772a
+Cext_443 \$I50 vpc_bg 17.7937a
+Cext_444 \$I50 vss 35.7189a
+Cext_445 \$I50 vss 546.711a
+Cext_446 \$I51 \$I52 31.0152a
+Cext_447 \$I51 \$I86 0.709772a
+Cext_448 \$I51 \$I88 0.709772a
+Cext_449 \$I51 vpc_bg 17.7937a
+Cext_450 \$I51 vss 35.7189a
+Cext_451 \$I51 vss 546.711a
+Cext_452 \$I52 \$I53 31.0152a
+Cext_453 \$I52 \$I87 0.709772a
+Cext_454 \$I52 \$I89 0.709772a
+Cext_455 \$I52 vpc_bg 17.7937a
+Cext_456 \$I52 vss 35.7189a
+Cext_457 \$I52 vss 546.711a
+Cext_458 \$I53 \$I54 31.0152a
+Cext_459 \$I53 \$I88 0.709772a
+Cext_460 \$I53 \$I90 0.709772a
+Cext_461 \$I53 vpc_bg 17.7937a
+Cext_462 \$I53 vss 35.7189a
+Cext_463 \$I53 vss 546.711a
+Cext_464 \$I54 \$I55 31.0152a
+Cext_465 \$I54 \$I89 0.709772a
+Cext_466 \$I54 \$I91 0.709772a
+Cext_467 \$I54 vpc_bg 17.7937a
+Cext_468 \$I54 vss 35.7189a
+Cext_469 \$I54 vss 546.711a
+Cext_470 \$I55 \$I56 31.0152a
+Cext_471 \$I55 \$I90 0.709772a
+Cext_472 \$I55 \$I92 0.709772a
+Cext_473 \$I55 vpc_bg 17.7937a
+Cext_474 \$I55 vss 35.7189a
+Cext_475 \$I55 vss 546.711a
+Cext_476 \$I56 \$I57 31.0152a
+Cext_477 \$I56 \$I80 0.709772a
+Cext_478 \$I56 \$I85 0.709772a
+Cext_479 \$I56 vpc_bg 17.7937a
+Cext_480 \$I56 vss 35.7189a
+Cext_481 \$I56 vss 546.711a
+Cext_482 \$I57 \$I58 31.0152a
+Cext_483 \$I57 \$I91 0.709772a
+Cext_484 \$I57 \$I93 0.709772a
+Cext_485 \$I57 vpc_bg 17.7937a
+Cext_486 \$I57 vss 35.7189a
+Cext_487 \$I57 vss 546.711a
+Cext_488 \$I58 \$I59 31.0152a
+Cext_489 \$I58 \$I92 0.709772a
+Cext_490 \$I58 \$I94 0.709772a
+Cext_491 \$I58 vpc_bg 17.7937a
+Cext_492 \$I58 vss 35.7189a
+Cext_493 \$I58 vss 546.711a
+Cext_494 \$I59 \$I60 31.0152a
+Cext_495 \$I59 \$I78 0.709772a
+Cext_496 \$I59 \$I93 0.709772a
+Cext_497 \$I59 vpc_bg 17.7937a
+Cext_498 \$I59 vss 35.8697a
+Cext_499 \$I59 vss 546.711a
+Cext_500 \$I6 \$I7 31.0152a
+Cext_501 \$I6 vpc_bg 20.6898a
+Cext_502 \$I6 vss 58.4525a
+Cext_503 \$I6 vss 525.951a
+Cext_504 \$I60 \$I94 0.709772a
+Cext_505 \$I60 vpc_bg 17.7937a
+Cext_506 \$I60 vss 68.0615a
+Cext_507 \$I60 vss 546.711a
+Cext_508 \$I61 \$I62 90.4722a
+Cext_509 \$I61 \$I63 49.1898a
+Cext_510 \$I61 vpg_bg 2.68056a
+Cext_511 \$I61 vss 231.452a
+Cext_512 \$I61 vss 811.035a
+Cext_513 \$I62 \$I63 90.4722a
+Cext_514 \$I62 \$I64 74.3266a
+Cext_515 \$I62 vpg_bg 1.05162a
+Cext_516 \$I62 vss 318.759a
+Cext_517 \$I62 vss 937.155a
+Cext_518 \$I63 \$I64 46.5908a
+Cext_519 \$I63 \$I65 89.3416a
+Cext_520 \$I63 \$I66 49.1898a
+Cext_521 \$I63 vpc_bg 46.7431a
+Cext_522 \$I63 vss 317.313a
+Cext_523 \$I63 vss 859.615a
+Cext_524 \$I64 \$I65 223.341a
+Cext_525 \$I64 \$I66 90.4722a
+Cext_526 \$I64 \$I67 74.3266a
+Cext_527 \$I64 vpc_bg 118.916a
+Cext_528 \$I64 vss 368.438a
+Cext_529 \$I64 vss 856.018a
+Cext_530 \$I65 \$I66 3.47302a
+Cext_531 \$I65 \$I67 189.707a
+Cext_532 \$I65 \$I68 3.47302a
+Cext_533 \$I65 \$I69 189.707a
+Cext_534 \$I65 \$I70 3.47302a
+Cext_535 \$I65 \$I71 223.341a
+Cext_536 \$I65 \$I72 89.3416a
+Cext_537 \$I65 \$I73 86.8949a
+Cext_538 \$I65 vpc_bg 129.008a
+Cext_539 \$I65 vss 180.563a
+Cext_540 \$I65 vss 1.64839f
+Cext_541 \$I66 \$I67 90.4722a
+Cext_542 \$I66 \$I68 49.1898a
+Cext_543 \$I66 vpc_bg 5.50345a
+Cext_544 \$I66 vss 206.226a
+Cext_545 \$I66 vss 763.959a
+Cext_546 \$I67 \$I68 90.4722a
+Cext_547 \$I67 \$I69 74.3266a
+Cext_548 \$I67 vpc_bg 8.68288a
+Cext_549 \$I67 vss 257.188a
+Cext_550 \$I67 vss 788.921a
+Cext_551 \$I68 \$I69 90.4722a
+Cext_552 \$I68 \$I70 49.1898a
+Cext_553 \$I68 vpc_bg 5.50345a
+Cext_554 \$I68 vss 206.226a
+Cext_555 \$I68 vss 763.959a
+Cext_556 \$I69 \$I70 90.4722a
+Cext_557 \$I69 \$I71 74.3266a
+Cext_558 \$I69 vpc_bg 8.68288a
+Cext_559 \$I69 vss 257.188a
+Cext_560 \$I69 vss 788.921a
+Cext_561 \$I7 \$I8 31.0152a
+Cext_562 \$I7 vpc_bg 20.6898a
+Cext_563 \$I7 vss 58.4525a
+Cext_564 \$I7 vss 525.951a
+Cext_565 \$I70 \$I71 90.4722a
+Cext_566 \$I70 \$I72 49.1898a
+Cext_567 \$I70 vpc_bg 5.50345a
+Cext_568 \$I70 vss 206.226a
+Cext_569 \$I70 vss 763.959a
+Cext_570 \$I71 \$I72 46.6379a
+Cext_571 \$I71 \$I73 171.657a
+Cext_572 \$I71 \$I74 74.3266a
+Cext_573 \$I71 vpc_bg 11.2812a
+Cext_574 \$I71 vss 367.146a
+Cext_575 \$I71 vss 816.277a
+Cext_576 \$I72 \$I73 45.5073a
+Cext_577 \$I72 \$I74 90.4722a
+Cext_578 \$I72 \$I75 49.1898a
+Cext_579 \$I72 vpc_bg 6.6348a
+Cext_580 \$I72 vss 317.313a
+Cext_581 \$I72 vss 859.64a
+Cext_582 \$I73 \$I74 189.707a
+Cext_583 \$I73 \$I75 3.47302a
+Cext_584 \$I73 \$I76 578.513a
+Cext_585 \$I73 \$I77 3.47302a
+Cext_586 \$I73 \$I78 772.243a
+Cext_587 \$I73 \$I79 58.8138a
+Cext_588 \$I73 \$I80 28.3195a
+Cext_589 \$I73 \$I81 3.47302a
+Cext_590 \$I73 \$I82 189.707a
+Cext_591 \$I73 \$I83 45.5073a
+Cext_592 \$I73 \$I84 171.657a
+Cext_593 \$I73 \$I85 86.8949a
+Cext_594 \$I73 vpc_bg 57.7654a
+Cext_595 \$I73 vpg_bg 29.5476a
+Cext_596 \$I73 vss 185.006a
+Cext_597 \$I73 vss 1.43334f
+Cext_598 \$I74 \$I75 90.4722a
+Cext_599 \$I74 \$I76 74.3266a
+Cext_600 \$I74 vpc_bg 8.68288a
+Cext_601 \$I74 vpg_bg 0.973557a
+Cext_602 \$I74 vss 257.188a
+Cext_603 \$I74 vss 788.921a
+Cext_604 \$I75 \$I76 90.4722a
+Cext_605 \$I75 \$I77 49.1898a
+Cext_606 \$I75 vpc_bg 5.50345a
+Cext_607 \$I75 vpg_bg 2.58738a
+Cext_608 \$I75 vss 206.226a
+Cext_609 \$I75 vss 763.959a
+Cext_610 \$I76 \$I77 5.73418a
+Cext_611 \$I76 \$I78 39.6363a
+Cext_612 \$I76 \$I79 65.4482a
+Cext_613 \$I76 \$I80 28.5133a
+Cext_614 \$I76 \$I81 90.4722a
+Cext_615 \$I76 \$I82 74.3266a
+Cext_616 \$I76 vpc_bg 37.6036a
+Cext_617 \$I76 vpg_bg 30.8718a
+Cext_618 \$I76 vss 649.136a
+Cext_619 \$I76 vss 864.592a
+Cext_620 \$I77 \$I78 88.7629a
+Cext_621 \$I77 \$I79 131.226a
+Cext_622 \$I77 \$I80 44.0071a
+Cext_623 \$I77 \$I81 49.1898a
+Cext_624 \$I77 vpc_bg 42.369a
+Cext_625 \$I77 vpg_bg 39.5188a
+Cext_626 \$I77 vss 372.857a
+Cext_627 \$I77 vss 907.387a
+Cext_628 \$I78 \$I79 333.929a
+Cext_629 \$I78 \$I80 789.232a
+Cext_630 \$I78 \$I81 2.31565a
+Cext_631 \$I78 \$I82 4.00408a
+Cext_632 \$I78 \$I83 2.31565a
+Cext_633 \$I78 \$I84 24.0506a
+Cext_634 \$I78 \$I85 855.599a
+Cext_635 \$I78 \$I86 2.31565a
+Cext_636 \$I78 \$I87 4.00408a
+Cext_637 \$I78 \$I88 2.31565a
+Cext_638 \$I78 \$I89 4.00408a
+Cext_639 \$I78 \$I90 2.31565a
+Cext_640 \$I78 \$I91 59.314a
+Cext_641 \$I78 \$I92 2.31565a
+Cext_642 \$I78 \$I93 164.809a
+Cext_643 \$I78 \$I94 88.7629a
+Cext_644 \$I78 ivcm 0.894746a
+Cext_645 \$I78 vpc_bg 38.2371a
+Cext_646 \$I78 vpg_bg 34.7759a
+Cext_647 \$I78 vss 207.623a
+Cext_648 \$I78 vss 1.86443f
+Cext_649 \$I79 \$I80 262.85a
+Cext_650 \$I79 vpc_bg 60.1054a
+Cext_651 \$I79 vpg_bg 43.937a
+Cext_652 \$I79 vss 80.3793a
+Cext_653 \$I79 vss 988.823a
+Cext_654 \$I8 \$I9 31.0152a
+Cext_655 \$I8 vpc_bg 20.6898a
+Cext_656 \$I8 vss 58.4525a
+Cext_657 \$I8 vss 525.951a
+Cext_658 \$I80 \$I81 0.7555a
+Cext_659 \$I80 \$I82 1.16937a
+Cext_660 \$I80 \$I83 0.7555a
+Cext_661 \$I80 \$I84 1.16937a
+Cext_662 \$I80 \$I85 84.6848a
+Cext_663 \$I80 \$I86 0.7555a
+Cext_664 \$I80 \$I87 1.16937a
+Cext_665 \$I80 \$I88 0.7555a
+Cext_666 \$I80 \$I89 1.16937a
+Cext_667 \$I80 \$I90 0.7555a
+Cext_668 \$I80 \$I91 103.485a
+Cext_669 \$I80 \$I92 44.1485a
+Cext_670 \$I80 ivcm 0.768025a
+Cext_671 \$I80 vdd 18.3278a
+Cext_672 \$I80 vpc_bg 71.392a
+Cext_673 \$I80 vpg_bg 12.3824a
+Cext_674 \$I80 vss 440.025a
+Cext_675 \$I80 vss 2.56361f
+Cext_676 \$I81 \$I82 90.4722a
+Cext_677 \$I81 \$I83 49.1898a
+Cext_678 \$I81 vpc_bg 2.09876a
+Cext_679 \$I81 vss 206.226a
+Cext_680 \$I81 vss 763.959a
+Cext_681 \$I82 \$I83 90.4722a
+Cext_682 \$I82 \$I84 74.3266a
+Cext_683 \$I82 vpc_bg 0.230566a
+Cext_684 \$I82 vss 257.188a
+Cext_685 \$I82 vss 788.921a
+Cext_686 \$I83 \$I84 46.6379a
+Cext_687 \$I83 \$I85 89.3416a
+Cext_688 \$I83 \$I86 49.1898a
+Cext_689 \$I83 vss 317.313a
+Cext_690 \$I83 vss 859.64a
+Cext_691 \$I84 \$I85 223.341a
+Cext_692 \$I84 \$I86 90.4722a
+Cext_693 \$I84 \$I87 74.3266a
+Cext_694 \$I84 vss 365.995a
+Cext_695 \$I84 vss 792.236a
+Cext_696 \$I85 \$I86 3.47302a
+Cext_697 \$I85 \$I87 189.707a
+Cext_698 \$I85 \$I88 3.47302a
+Cext_699 \$I85 \$I89 189.707a
+Cext_700 \$I85 \$I90 3.47302a
+Cext_701 \$I85 \$I91 223.341a
+Cext_702 \$I85 \$I92 89.3416a
+Cext_703 \$I85 vss 146.955a
+Cext_704 \$I85 vss 1.04859f
+Cext_705 \$I86 \$I87 90.4722a
+Cext_706 \$I86 \$I88 49.1898a
+Cext_707 \$I86 vss 206.226a
+Cext_708 \$I86 vss 763.959a
+Cext_709 \$I87 \$I88 90.4722a
+Cext_710 \$I87 \$I89 74.3266a
+Cext_711 \$I87 vss 257.188a
+Cext_712 \$I87 vss 788.921a
+Cext_713 \$I88 \$I89 90.4722a
+Cext_714 \$I88 \$I90 49.1898a
+Cext_715 \$I88 vss 206.226a
+Cext_716 \$I88 vss 763.959a
+Cext_717 \$I89 \$I90 90.4722a
+Cext_718 \$I89 \$I91 74.3266a
+Cext_719 \$I89 vss 257.188a
+Cext_720 \$I89 vss 788.921a
+Cext_721 \$I9 vpc_bg 20.6898a
+Cext_722 \$I9 vss 58.4525a
+Cext_723 \$I9 vss 525.951a
+Cext_724 \$I90 \$I91 90.4722a
+Cext_725 \$I90 \$I92 49.1898a
+Cext_726 \$I90 vss 206.226a
+Cext_727 \$I90 vss 763.959a
+Cext_728 \$I91 \$I92 46.6379a
+Cext_729 \$I91 \$I93 74.3266a
+Cext_730 \$I91 vss 365.995a
+Cext_731 \$I91 vss 799.136a
+Cext_732 \$I92 \$I93 90.4722a
+Cext_733 \$I92 \$I94 49.1898a
+Cext_734 \$I92 vss 317.313a
+Cext_735 \$I92 vss 859.64a
+Cext_736 \$I93 \$I94 90.3619a
+Cext_737 \$I93 vss 257.301a
+Cext_738 \$I93 vss 817.599a
+Cext_739 \$I94 vss 251.874a
+Cext_740 \$I94 vss 770.184a
+Cext_741 bg5_b vdd 17.8652f
+Cext_742 bg5_b vpg_bg 0.983525a
+Cext_743 bg5_b vss 326.856a
+Cext_744 d0 d1 62.5475a
+Cext_745 d0 d2 43.5262a
+Cext_746 d0 vdd 511.049a
+Cext_747 d0 vpc_bg 290.096a
+Cext_748 d0 vpcl 1.06915f
+Cext_749 d0 vpg_bg 78.5319a
+Cext_750 d1 d2 156.191a
+Cext_751 d1 ivcm 120.619a
+Cext_752 d1 vdd 491.569a
+Cext_753 d1 vpc_bg 156.218a
+Cext_754 d1 vpcl 496.044a
+Cext_755 d1 vpg_bg 393.76a
+Cext_756 d2 ivcm 404.116a
+Cext_757 d2 vdd 498.261a
+Cext_758 d2 vpc_bg 198.701a
+Cext_759 d2 vpcl 484.62a
+Cext_760 d2 vpg_bg 633.543a
+Cext_761 d2 vss 0.696589a
+Cext_762 ivcm vdd 911.484a
+Cext_763 ivcm vpc_bg 628.427a
+Cext_764 ivcm vpcl 83.2228a
+Cext_765 ivcm vpg_bg 136.903a
+Cext_766 ivcm vss 1.25125f
+Cext_767 vdd vpc_bg 2.85323f
+Cext_768 vdd vpcl 2.99382f
+Cext_769 vdd vpg_bg 39.7798f
+Cext_770 vdd vss 2.40702f
+Cext_771 vpc_bg vpcl 50.3387a
+Cext_772 vpc_bg vpg_bg 3.93814f
+Cext_773 vpc_bg vss 2.81218f
+Cext_774 vpcl vpg_bg 45.0367a
+Cext_775 vpcl vss 3.32102a
+Cext_776 vpg_bg vss 2.94634f
+Cext_777 vss bg5_b 6.19384f
+Cext_778 vss d0 327.788a
+Cext_779 vss d1 428.445a
+Cext_780 vss d2 306.392a
+Cext_781 vss ivcm 2.46641f
+Cext_782 vss vdd 16.0719f
+Cext_783 vss vpc_bg 8.94727f
+Cext_784 vss vpcl 849.629a
+Cext_785 vss vpg_bg 7.59319f
+.ENDS s16_bg

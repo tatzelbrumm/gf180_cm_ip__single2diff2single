@@ -1,0 +1,2 @@
+# conditions for --model design* runs of the round trip: the slot's replica bias and iref legs are inside the DUT
+slot_bias: 1

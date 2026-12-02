@@ -1,0 +1,54 @@
+{
+ "cell": "d2s_cmb",
+ "gds": "/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/layout/cells/_p/layout/gds/d2s_cmb.gds",
+ "device": "cap_nmos_06v0_b",
+ "W_um": 20.0,
+ "L_um": 20.0,
+ "caps": [
+  [
+   "pb",
+   "b"
+  ]
+ ],
+ "outline_um": [
+  0.0,
+  0.0,
+  26.44,
+  26.37
+ ],
+ "size_um": [
+  26.44,
+  26.37
+ ],
+ "area_um2": 697.2,
+ "gate_area_um2_each": 400.0,
+ "pins": {
+  "pb": [
+   "Metal2",
+   13.22,
+   26.17
+  ],
+  "b": [
+   "Metal2",
+   13.22,
+   0.2
+  ],
+  "vss": [
+   "Metal1",
+   0.8,
+   13.185
+  ]
+ },
+ "gate_x_um": [
+  3.22
+ ],
+ "comp_y_um": [
+  3.6,
+  23.6
+ ],
+ "ports": [
+  "pb",
+  "b",
+  "vss"
+ ]
+}

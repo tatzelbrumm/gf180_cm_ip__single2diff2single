@@ -72,8 +72,8 @@ C {lab_pin.sym} -400 -460 0 1 {name=l22 sig_type=std_logic lab=s16_an_0_outp}
 C {lab_pin.sym} -400 -440 0 1 {name=l23 sig_type=std_logic lab=s16_an_0_outn}
 C {lab_pin.sym} -400 -420 0 1 {name=l24 sig_type=std_logic lab=s16_an_1_vinp}
 C {lab_pin.sym} -400 -400 0 1 {name=l25 sig_type=std_logic lab=s16_an_1_vinn}
-C {lab_pin.sym} -400 -380 0 1 {name=l26 sig_type=std_logic lab=analog_bus0}
-C {lab_pin.sym} -400 -360 0 1 {name=l27 sig_type=std_logic lab=analog_bus1}
+C {lab_pin.sym} -400 -380 0 1 {name=l26 sig_type=std_logic lab=bus0_i}
+C {lab_pin.sym} -400 -360 0 1 {name=l27 sig_type=std_logic lab=bus1_i}
 C {lab_pin.sym} -400 -340 0 1 {name=l28 sig_type=std_logic lab=vcm_rb}
 C {lab_pin.sym} -400 -320 0 1 {name=l29 sig_type=std_logic lab=vref_rb}
 C {lab_pin.sym} -400 -300 0 1 {name=l30 sig_type=std_logic lab=vcm}
@@ -148,69 +148,79 @@ C {lab_pin.sym} 1680 -410 0 0 {name=l86 sig_type=std_logic lab=s16_an_1_vref}
 C {vsource.sym} 1200 -320 0 0 {name=Vsr0 value=0 savecurrent=false}
 C {lab_pin.sym} 1200 -350 0 0 {name=l87 sig_type=std_logic lab=vref}
 C {lab_pin.sym} 1200 -290 0 0 {name=l88 sig_type=std_logic lab=s16_an_0_vref}
-C {vsource.sym} 1360 -320 0 0 {name=Vsb2 value=0 savecurrent=false}
-C {lab_pin.sym} 1360 -350 0 0 {name=l89 sig_type=std_logic lab=vcm}
-C {lab_pin.sym} 1360 -290 0 0 {name=l90 sig_type=std_logic lab=analog_bus2}
-C {vsource.sym} 1520 -320 0 0 {name=Vsb3 value=0 savecurrent=false}
-C {lab_pin.sym} 1520 -350 0 0 {name=l91 sig_type=std_logic lab=vref}
-C {lab_pin.sym} 1520 -290 0 0 {name=l92 sig_type=std_logic lab=analog_bus3}
-C {symbols/nfet_06v0.sym} 1680 -320 0 0 {name=MDO0 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
-C {lab_pin.sym} 1700 -350 0 1 {name=l93 sig_type=std_logic lab=dig_out0}
-C {lab_pin.sym} 1660 -320 0 0 {name=l94 sig_type=std_logic lab=vdd_3v3}
-C {lab_pin.sym} 1700 -290 0 1 {name=l95 sig_type=std_logic lab=vss_3v3}
-C {lab_pin.sym} 1700 -320 0 1 {name=l96 sig_type=std_logic lab=vss_3v3}
-C {symbols/nfet_06v0.sym} 1200 -200 0 0 {name=MDO1 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
-C {lab_pin.sym} 1220 -230 0 1 {name=l97 sig_type=std_logic lab=dig_out1}
-C {lab_pin.sym} 1180 -200 0 0 {name=l98 sig_type=std_logic lab=vdd_3v3}
-C {lab_pin.sym} 1220 -170 0 1 {name=l99 sig_type=std_logic lab=vss_3v3}
-C {lab_pin.sym} 1220 -200 0 1 {name=l100 sig_type=std_logic lab=vss_3v3}
-C {symbols/nfet_06v0.sym} 1360 -200 0 0 {name=MDO2 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
-C {lab_pin.sym} 1380 -230 0 1 {name=l101 sig_type=std_logic lab=dig_out2}
+C {symbols/ppolyf_u_1k_6p0.sym} 1360 -320 0 0 {name=RRB0 W=1u L=50u model=ppolyf_u_1k_6p0 spiceprefix=X m=1}
+C {lab_pin.sym} 1360 -290 0 0 {name=l89 sig_type=std_logic lab=analog_bus0}
+C {lab_pin.sym} 1360 -350 0 0 {name=l90 sig_type=std_logic lab=bus0_i}
+C {lab_pin.sym} 1340 -320 0 0 {name=l91 sig_type=std_logic lab=vss_5v0}
+C {symbols/ppolyf_u_1k_6p0.sym} 1520 -320 0 0 {name=RRB1 W=1u L=50u model=ppolyf_u_1k_6p0 spiceprefix=X m=1}
+C {lab_pin.sym} 1520 -290 0 0 {name=l92 sig_type=std_logic lab=analog_bus1}
+C {lab_pin.sym} 1520 -350 0 0 {name=l93 sig_type=std_logic lab=bus1_i}
+C {lab_pin.sym} 1500 -320 0 0 {name=l94 sig_type=std_logic lab=vss_5v0}
+C {symbols/ppolyf_u_1k_6p0.sym} 1680 -320 0 0 {name=RRB2 W=1u L=50u model=ppolyf_u_1k_6p0 spiceprefix=X m=1}
+C {lab_pin.sym} 1680 -290 0 0 {name=l95 sig_type=std_logic lab=analog_bus2}
+C {lab_pin.sym} 1680 -350 0 0 {name=l96 sig_type=std_logic lab=vcm}
+C {lab_pin.sym} 1660 -320 0 0 {name=l97 sig_type=std_logic lab=vss_5v0}
+C {symbols/ppolyf_u_1k_6p0.sym} 1200 -200 0 0 {name=RRB3 W=1u L=50u model=ppolyf_u_1k_6p0 spiceprefix=X m=1}
+C {lab_pin.sym} 1200 -170 0 0 {name=l98 sig_type=std_logic lab=analog_bus3}
+C {lab_pin.sym} 1200 -230 0 0 {name=l99 sig_type=std_logic lab=vref}
+C {lab_pin.sym} 1180 -200 0 0 {name=l100 sig_type=std_logic lab=vss_5v0}
+C {symbols/nfet_06v0.sym} 1360 -200 0 0 {name=MDO0 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
+C {lab_pin.sym} 1380 -230 0 1 {name=l101 sig_type=std_logic lab=dig_out0}
 C {lab_pin.sym} 1340 -200 0 0 {name=l102 sig_type=std_logic lab=vdd_3v3}
 C {lab_pin.sym} 1380 -170 0 1 {name=l103 sig_type=std_logic lab=vss_3v3}
 C {lab_pin.sym} 1380 -200 0 1 {name=l104 sig_type=std_logic lab=vss_3v3}
-C {symbols/nfet_06v0.sym} 1520 -200 0 0 {name=MDO3 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
-C {lab_pin.sym} 1540 -230 0 1 {name=l105 sig_type=std_logic lab=dig_out3}
+C {symbols/nfet_06v0.sym} 1520 -200 0 0 {name=MDO1 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
+C {lab_pin.sym} 1540 -230 0 1 {name=l105 sig_type=std_logic lab=dig_out1}
 C {lab_pin.sym} 1500 -200 0 0 {name=l106 sig_type=std_logic lab=vdd_3v3}
 C {lab_pin.sym} 1540 -170 0 1 {name=l107 sig_type=std_logic lab=vss_3v3}
 C {lab_pin.sym} 1540 -200 0 1 {name=l108 sig_type=std_logic lab=vss_3v3}
-C {symbols/nfet_06v0.sym} 1680 -200 0 0 {name=MDO4 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
-C {lab_pin.sym} 1700 -230 0 1 {name=l109 sig_type=std_logic lab=dig_out4}
+C {symbols/nfet_06v0.sym} 1680 -200 0 0 {name=MDO2 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
+C {lab_pin.sym} 1700 -230 0 1 {name=l109 sig_type=std_logic lab=dig_out2}
 C {lab_pin.sym} 1660 -200 0 0 {name=l110 sig_type=std_logic lab=vdd_3v3}
 C {lab_pin.sym} 1700 -170 0 1 {name=l111 sig_type=std_logic lab=vss_3v3}
 C {lab_pin.sym} 1700 -200 0 1 {name=l112 sig_type=std_logic lab=vss_3v3}
-C {symbols/nfet_06v0.sym} 1200 -80 0 0 {name=MDO5 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
-C {lab_pin.sym} 1220 -110 0 1 {name=l113 sig_type=std_logic lab=dig_out5}
+C {symbols/nfet_06v0.sym} 1200 -80 0 0 {name=MDO3 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
+C {lab_pin.sym} 1220 -110 0 1 {name=l113 sig_type=std_logic lab=dig_out3}
 C {lab_pin.sym} 1180 -80 0 0 {name=l114 sig_type=std_logic lab=vdd_3v3}
 C {lab_pin.sym} 1220 -50 0 1 {name=l115 sig_type=std_logic lab=vss_3v3}
 C {lab_pin.sym} 1220 -80 0 1 {name=l116 sig_type=std_logic lab=vss_3v3}
-C {symbols/nfet_06v0.sym} 1360 -80 0 0 {name=MDO6 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
-C {lab_pin.sym} 1380 -110 0 1 {name=l117 sig_type=std_logic lab=dig_out6}
+C {symbols/nfet_06v0.sym} 1360 -80 0 0 {name=MDO4 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
+C {lab_pin.sym} 1380 -110 0 1 {name=l117 sig_type=std_logic lab=dig_out4}
 C {lab_pin.sym} 1340 -80 0 0 {name=l118 sig_type=std_logic lab=vdd_3v3}
 C {lab_pin.sym} 1380 -50 0 1 {name=l119 sig_type=std_logic lab=vss_3v3}
 C {lab_pin.sym} 1380 -80 0 1 {name=l120 sig_type=std_logic lab=vss_3v3}
-C {symbols/nfet_06v0.sym} 1520 -80 0 0 {name=MDO7 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
-C {lab_pin.sym} 1540 -110 0 1 {name=l121 sig_type=std_logic lab=dig_out7}
+C {symbols/nfet_06v0.sym} 1520 -80 0 0 {name=MDO5 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
+C {lab_pin.sym} 1540 -110 0 1 {name=l121 sig_type=std_logic lab=dig_out5}
 C {lab_pin.sym} 1500 -80 0 0 {name=l122 sig_type=std_logic lab=vdd_3v3}
 C {lab_pin.sym} 1540 -50 0 1 {name=l123 sig_type=std_logic lab=vss_3v3}
 C {lab_pin.sym} 1540 -80 0 1 {name=l124 sig_type=std_logic lab=vss_3v3}
-C {symbols/nfet_06v0.sym} 1680 -80 0 0 {name=MDO8 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
-C {lab_pin.sym} 1700 -110 0 1 {name=l125 sig_type=std_logic lab=dig_out8}
+C {symbols/nfet_06v0.sym} 1680 -80 0 0 {name=MDO6 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
+C {lab_pin.sym} 1700 -110 0 1 {name=l125 sig_type=std_logic lab=dig_out6}
 C {lab_pin.sym} 1660 -80 0 0 {name=l126 sig_type=std_logic lab=vdd_3v3}
 C {lab_pin.sym} 1700 -50 0 1 {name=l127 sig_type=std_logic lab=vss_3v3}
 C {lab_pin.sym} 1700 -80 0 1 {name=l128 sig_type=std_logic lab=vss_3v3}
-C {symbols/nfet_06v0.sym} 1200 40 0 0 {name=MDO9 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
-C {lab_pin.sym} 1220 10 0 1 {name=l129 sig_type=std_logic lab=dig_out9}
+C {symbols/nfet_06v0.sym} 1200 40 0 0 {name=MDO7 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
+C {lab_pin.sym} 1220 10 0 1 {name=l129 sig_type=std_logic lab=dig_out7}
 C {lab_pin.sym} 1180 40 0 0 {name=l130 sig_type=std_logic lab=vdd_3v3}
 C {lab_pin.sym} 1220 70 0 1 {name=l131 sig_type=std_logic lab=vss_3v3}
 C {lab_pin.sym} 1220 40 0 1 {name=l132 sig_type=std_logic lab=vss_3v3}
-C {symbols/nfet_06v0.sym} 1360 40 0 0 {name=MDO10 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
-C {lab_pin.sym} 1380 10 0 1 {name=l133 sig_type=std_logic lab=dig_out10}
+C {symbols/nfet_06v0.sym} 1360 40 0 0 {name=MDO8 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
+C {lab_pin.sym} 1380 10 0 1 {name=l133 sig_type=std_logic lab=dig_out8}
 C {lab_pin.sym} 1340 40 0 0 {name=l134 sig_type=std_logic lab=vdd_3v3}
 C {lab_pin.sym} 1380 70 0 1 {name=l135 sig_type=std_logic lab=vss_3v3}
 C {lab_pin.sym} 1380 40 0 1 {name=l136 sig_type=std_logic lab=vss_3v3}
-C {symbols/nfet_06v0.sym} 1520 40 0 0 {name=MDO11 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
-C {lab_pin.sym} 1540 10 0 1 {name=l137 sig_type=std_logic lab=dig_out11}
+C {symbols/nfet_06v0.sym} 1520 40 0 0 {name=MDO9 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
+C {lab_pin.sym} 1540 10 0 1 {name=l137 sig_type=std_logic lab=dig_out9}
 C {lab_pin.sym} 1500 40 0 0 {name=l138 sig_type=std_logic lab=vdd_3v3}
 C {lab_pin.sym} 1540 70 0 1 {name=l139 sig_type=std_logic lab=vss_3v3}
 C {lab_pin.sym} 1540 40 0 1 {name=l140 sig_type=std_logic lab=vss_3v3}
+C {symbols/nfet_06v0.sym} 1680 40 0 0 {name=MDO10 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
+C {lab_pin.sym} 1700 10 0 1 {name=l141 sig_type=std_logic lab=dig_out10}
+C {lab_pin.sym} 1660 40 0 0 {name=l142 sig_type=std_logic lab=vdd_3v3}
+C {lab_pin.sym} 1700 70 0 1 {name=l143 sig_type=std_logic lab=vss_3v3}
+C {lab_pin.sym} 1700 40 0 1 {name=l144 sig_type=std_logic lab=vss_3v3}
+C {symbols/nfet_06v0.sym} 1200 160 0 0 {name=MDO11 L=0.7u W=1u nf=1 ad=0 as=0 pd=0 ps=0 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X m=1}
+C {lab_pin.sym} 1220 130 0 1 {name=l145 sig_type=std_logic lab=dig_out11}
+C {lab_pin.sym} 1180 160 0 0 {name=l146 sig_type=std_logic lab=vdd_3v3}
+C {lab_pin.sym} 1220 190 0 1 {name=l147 sig_type=std_logic lab=vss_3v3}
+C {lab_pin.sym} 1220 160 0 1 {name=l148 sig_type=std_logic lab=vss_3v3}

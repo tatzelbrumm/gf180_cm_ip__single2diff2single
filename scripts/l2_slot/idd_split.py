@@ -10,7 +10,11 @@ each fed from vdd through its own 0 V source:
   rb    pad_ref_rb: bias tree, OTA, vref follower (the 5 uA it gets from iout0 is counted in dist)
   vcml  the vcm leg PBV / PBCV of the bandgap mirror (its current flows into RVCM: the vcm generator)
   bg    bg_core_pd (incl. SPG)
-    python3 scripts/l2_slot/idd_split.py  -> table on stdout
+    python3 scripts/l2_slot/idd_split.py                  -> table on stdout (typical, 27 C)
+    python3 scripts/l2_slot/idd_split.py corners <out.json> [<corners json of the extracted netlists>]
+        -> the same split over the 120 joint corners of tb_corners.py, min / max per mode and supply of the
+           replica-bias function (pad_ref_rb + iout0's share of dist (dist / 3) + vcm leg + bandgap core); with the
+           extracted corner results given, I(vdd) of each run is compared with the extracted run of the same corner
 """
 import os
 import re
@@ -59,12 +63,12 @@ def rest_split():
     return "\n".join(out) + "\n"
 
 
-def deck(mode, vdd, core):
+def deck(mode, vdd, core, corner="typical", temp=27):
     hi = f"{vdd}"
     ctl = dict(oa5=hi, oa5_b="0", bg5=hi, bg5_b="0", en5=hi, en5_b="0", selbg="0", selbg_b=hi)
     if mode == "bg":
         ctl.update(oa5="0", oa5_b=hi, selbg=hi, selbg_b="0")
-    t = simlib.header("typical", temp=27)
+    t = simlib.header(corner, temp=temp)
     t += f".include {core}\n" + rest_split()
     t += f"Vdd vdd 0 {vdd}\nVss vss 0 0\n"
     for b in ("oa", "dist", "rb", "bg", "vcml", "bgc"):
@@ -102,5 +106,54 @@ def main():
                 mode, vdd, u["oa"], u["dist"], u["rb"], u["vcml"], bgc, -u["idd"]))
 
 
+def one(args):
+    mode, corner, temp, vdd, core = args
+    v, out = simlib.run_deck(deck(mode, vdd, core, corner, temp))
+    if "idd" not in v:
+        return dict(mode=mode, corner=corner, temp=temp, vdd=vdd, error=out[-400:])
+    u = {k: v[k] * 1e6 for k in v}
+    r = dict(mode=mode, corner=corner, temp=temp, vdd=vdd, oa=u["oa"], dist=u["dist"], rb=u["rb"], vcml=u["vcml"],
+             bg=u["bg"] + u["bgc"], total=-u["idd"])
+    r["replica"] = r["rb"] + r["dist"] / 3 + r["vcml"] + r["bg"]
+    return r
+
+
+def corners(out, extracted=None):
+    import json
+    from concurrent.futures import ThreadPoolExecutor
+    core = os.path.join(os.environ.get("TMPDIR", "/tmp"), "s16_core_split.spice")
+    core_split(core)
+    jobs = [(m, c, t, v, core) for m in ("oa", "bg") for (c, t, v) in simlib.joint_corners()]
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        res = list(ex.map(one, jobs))
+    bad = [r for r in res if "error" in r]
+    ext = {}
+    if extracted:
+        for r in json.load(open(extracted))["runs"]:
+            ext[(r["mode"], r["corner"], r["temp"], r["vdd"])] = r["idd"]
+        for r in res:
+            k = (r["mode"], r["corner"], r["temp"], r["vdd"])
+            if k in ext and "total" in r:
+                r["total_extracted"] = ext[k]
+    json.dump(dict(runs=res), open(out, "w"), indent=1)
+    print(f"# 120 joint corners (MOS typ/ff/ss/fs/sf with R and MOS-cap corners, -40/27/125 C), {len(bad)} without "
+          "result; uA from vdd_5v0. replica = pad_ref_rb + dist/3 (iout0's leg) + vcm leg + bandgap core")
+    print("mode vdd   replica min..max   pad_ref_rb       vcm_leg        bg_core        dist/3        total I(vdd)")
+    for m in ("oa", "bg"):
+        for v in simlib.VDDS:
+            q = [r for r in res if r["mode"] == m and r["vdd"] == v and "error" not in r]
+            f = lambda k, d=1: "%5.2f..%5.2f" % (min(r[k] / d for r in q), max(r[k] / d for r in q))  # noqa: E731
+            print(f"{m:3s}  {v:3.1f}  {f('replica'):>14s}  {f('rb'):>13s}  {f('vcml'):>13s}  {f('bg'):>13s}  "
+                  f"{f('dist', 3):>13s}  {f('total'):>13s}")
+    q = [r for r in res if "total_extracted" in r]
+    if q:
+        d = max(abs(r["total"] - r["total_extracted"]) for r in q)
+        print(f"I(vdd) of this split deck (reference) vs the extracted corner runs: max |difference| {d:.3f} uA "
+              f"over {len(q)} runs")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "corners":
+        corners(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
+    else:
+        main()

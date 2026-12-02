@@ -1,0 +1,6 @@
+* d2s_psw: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt d2s_psw en_hv a vabp en_b vdd
+MSA a en_hv vdd vdd pfet_06v0 W=2u L=0.7u nf=1
+MSABP vabp en_hv vdd vdd pfet_06v0 W=1u L=0.7u nf=1
+MIEP en_b en_hv vdd vdd pfet_06v0 W=2u L=0.7u nf=1
+.ends

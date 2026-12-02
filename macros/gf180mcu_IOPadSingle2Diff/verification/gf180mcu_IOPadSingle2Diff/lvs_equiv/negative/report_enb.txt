@@ -1,0 +1,37 @@
+reference: ../../../var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/equiv/defect_enb.spice
+source: macros/gf180mcu_IOPadSingle2Diff/netlist/source/gf180mcu_IOPadSingle2Diff.spice, macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_units.spice, macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_mpdda.spice, macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pd.spice, macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pad_in.spice, macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice at origin/migration
+ref: dummy resistor Xtie/XR0 (ppolyf_u_1k_6p0 both ends VSS)
+ref: dummy resistor Xtie/XR3 (ppolyf_u_1k_6p0 both ends VSS)
+ref: dummy MOS Xa4/XTD0 (pfet_06v0 D=S=DVDD G=vbp W=4u L=4u)
+ref: dummy MOS Xa4/XTD1 (pfet_06v0 D=S=DVDD G=vbp W=4u L=4u)
+ref: dummy MOS Xa4/XTD2 (pfet_06v0 D=S=DVDD G=vbp W=4u L=4u)
+ref: dummy MOS Xa4/XTD3 (pfet_06v0 D=S=DVDD G=vbp W=4u L=4u)
+ref: dummy resistor Xra4/XR0 (ppolyf_u_1k_6p0 both ends DVSS)
+ref: dummy resistor Xra4/XR1 (ppolyf_u_1k_6p0 both ends DVSS)
+ref: dummy resistor Xra4/XR18 (ppolyf_u_1k_6p0 both ends DVSS)
+ref: dummy resistor Xra4/XR19 (ppolyf_u_1k_6p0 both ends DVSS)
+ref: dummy MOS Xa2/XTD0 (pfet_06v0 D=S=DVDD G=vbp W=4u L=4u)
+ref: dummy MOS Xa2/XTD1 (pfet_06v0 D=S=DVDD G=vbp W=4u L=4u)
+ref: dummy MOS Xa2/XTD2 (pfet_06v0 D=S=DVDD G=vbp W=4u L=4u)
+ref: dummy MOS Xa2/XTD3 (pfet_06v0 D=S=DVDD G=vbp W=4u L=4u)
+ref: dummy resistor Xra2/XR0 (ppolyf_u_1k_6p0 both ends DVSS)
+ref: dummy resistor Xra2/XR9 (ppolyf_u_1k_6p0 both ends DVSS)
+ref: dummy MOS Xsink/XM1 (nfet_06v0 D=S=DVSS G=vbn W=114u L=6u)
+ref: dummy MOS Xncasc/XM4 (nfet_06v0 D=S=DVSS G=DVSS W=20u L=2u)
+ref: dummy MOS Xtree/XM3 (nfet_06v0 D=S=DVSS G=ni W=12u L=6u)
+ref: dummy MOS Xloads/XDE0_r0 (pfet_06v0 D=S=DVDD G=DVDD W=6u L=4u)
+ref: dummy MOS Xloads/XDE7_r0 (pfet_06v0 D=S=DVDD G=DVDD W=6u L=4u)
+ref: dummy MOS Xloads/XDE0_r1 (pfet_06v0 D=S=DVDD G=DVDD W=6u L=4u)
+ref: dummy MOS Xloads/XDE7_r1 (pfet_06v0 D=S=DVDD G=DVDD W=6u L=4u)
+ref: dummy MOS Xtails/XTD0 (pfet_06v0 D=S=DVDD G=vbp W=4u L=4u)
+ref: dummy MOS Xtails/XTD1 (pfet_06v0 D=S=DVDD G=vbp W=4u L=4u)
+ref: merged 2 parallel pfet_06v0 (lp vcmfb DVDD) -> W=2.4e-05 nf=4
+ref: merged 2 parallel pfet_06v0 (dd vcmfb DVDD) -> W=2.4e-05 nf=4
+ref: merged 2 parallel pfet_06v0 (ln vcmfb DVDD) -> W=2.4e-05 nf=4
+ref: 114 devices flat, 68 after reduction; by type {'gf180_cm_io__asig_in': 1, 'ppolyf_u_1k_6p0': 8, 'pfet_06v0': 37, 'nfet_06v0': 20, 'cap_nmos_06v0': 2}
+src: known difference, dropped: Rsub ['DVSS', 'VSS'] 1 ohm (simulation element)
+src: dummy MOS Xa/Xs/XMDS1 (nfet_06v0 D=S=DVSS G=vbn W=60u L=6u)
+src: dummy MOS Xa/Xs/XMDS2 (nfet_06v0 D=S=DVSS G=vbn W=54u L=6u)
+src: 88 devices flat, 68 after reduction; by type {'gf180_cm_io__asig_in': 1, 'ppolyf_u_1k_6p0': 8, 'nfet_06v0': 20, 'pfet_06v0': 37, 'cap_nmos_06v0': 2}
+netgen: Netlists do not match.; Final result: Netlists do not match.
+EQUIV: MISMATCH

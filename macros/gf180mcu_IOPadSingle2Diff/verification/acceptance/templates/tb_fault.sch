@@ -23,7 +23,7 @@ value="
 *   fault 0  ring on, pad enabled, pad forced to -0.5 V (below DVSS)
 *   fault 1  ring on, pad enabled, pad forced to vdd + 0.5 V (above DVDD)
 *   fault 2  ring off (DVDD and VDD held at 0 V by their unpowered supplies), pad forced to vdd
-*   fault 3  ring floating (DVDD 1 MOhm to ground, VDD at 0 V), pad forced to vdd: how far the pad back-powers it
+*   fault 3  ring floating (DVDD 1 MOhm to ground, VDD at 0 V), pad forced to vdd through 1 kOhm: how far the pad back-powers it
 * Slot outputs (iref, en, vcm, vref) are live in 0 and 1 and dead (0) in 2 and 3.
 .param fs=CACE\{fault=0\} vd=CACE\{vdd\} vio=CACE\{vddio=3.3\}
 VDVDD dvddx 0 dc \{(fs < 2) ? vd : 0\}
@@ -36,7 +36,9 @@ Ven en 0 dc \{(fs < 2) ? vio : 0\}
 Venb enb 0 dc 0
 Vref vref 0 dc \{(fs < 2) ? CACE\{v_ref=1.2\} : 0\}
 Vcm vcm 0 dc \{(fs < 2) ? CACE\{v_cm=1.2\} : 0\}
-Vpad pad 0 dc \{(fs == 0) ? -0.5 : ((fs == 1) ? vd + 0.5 : vd)\}
+Vpad padsrc 0 dc \{(fs == 0) ? -0.5 : ((fs == 1) ? vd + 0.5 : vd)\}
+* source resistance 1 kOhm in the ring-off states (an ideal source into a dead ring gave kA, meaningless)
+Rpadsrc padsrc pad \{(fs >= 2) ? 1e3 : 1e-3\}
 Cp outp 0 CACE\{cload=0.5e-12\}
 Cn outn 0 CACE\{cload=0.5e-12\}
 XDUT dvdd dvss vdd3 0 pad outp outn vcm vref iref en enb gf180mcu_IOPadSingle2Diff
@@ -45,7 +47,9 @@ C {devices/code_shown.sym} 1800 -460 0 0 {name=NGSPICE simulator=ngspice only_to
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 rshunt=1e14
+* rshunt 1e12 (was 1e14): with 1e14 states of the real output pad had no operating point (g2-output-pad, 2026-12-02);
+* 1 pA/V per node against nA ... mA results
+.options savecurrents method=gear reltol=1e-4 rshunt=1e12
 .option warn=1
 .control
 save all

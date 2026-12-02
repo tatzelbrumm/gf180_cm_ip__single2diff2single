@@ -1,10 +1,10 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 02/12/2026 04:25
+* Extracted by KLayout with GF180MCU LVS runset on : 02/12/2026 09:29
 
 .SUBCKT s16_analog bg5 bg5_b en5 en5_b iout1 iout2 oa5 oa5_b selbg selbg_b
 + vcm_rb vdd vref_rb vss
-X$1 \$2 \$5 \$1 vdd \$6 \$4 \$3 \$7 bg5_b vss s16_bg
-X$2 vref_rb vcm_rb en5 \$4 selbg_b bg5 \$1 \$7 \$2 oa5_b oa5 selbg \$5 vdd
-+ en5_b \$3 iout1 \$6 iout2 vss s16_core
+X$1 vref_rb vcm_rb en5 \$3 selbg_b bg5 \$7 \$8 \$6 oa5_b oa5 selbg \$4 vdd
++ en5_b \$2 iout1 \$5 iout2 vss s16_core
+X$2 \$6 \$4 \$7 vdd \$5 \$3 \$2 \$8 bg5_b vss s16_bg
 .ENDS s16_analog
 
 .SUBCKT s16_bg vpg_bg ivcm vpc_bg vdd d0 d1 d2 vpcl bg5_b vss
@@ -30,7 +30,7 @@ M$37 ivcm vpc_bg \$17 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
 M$39 \$20 vpc_bg \$16 vdd pfet_06v0 L=1U W=12U AS=4.2P AD=4.2P PS=19.4U PD=19.4U
 Q$41 vss vss \$7 pnp_05p00x05p00 AE=200P PE=160U AB=41.9904P PB=25.92U
 + AC=41.9904P PC=25.92U NE=8
-Q$43 vss vss \$4 pnp_05p00x05p00 AE=25P PE=20U AB=41.9904P PB=25.92U
+Q$46 vss vss \$4 pnp_05p00x05p00 AE=25P PE=20U AB=41.9904P PB=25.92U
 + AC=41.9904P PC=25.92U NE=1
 M$50 \$19 \$20 vss vss nfet_06v0 L=1U W=10U AS=4.8P AD=4.8P PS=20.96U PD=20.96U
 M$51 \$19 bg5_b vss vss nfet_06v0 L=1U W=1U AS=0.48P AD=0.48P PS=2.96U PD=2.96U

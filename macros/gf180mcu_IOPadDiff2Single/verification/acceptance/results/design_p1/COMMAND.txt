@@ -1,0 +1,2 @@
+python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml --model design --tag p1 -p ac_params ac_load_params ac_1nF_params
+started 2026-12-02T08:53:03+00:00, CACE exit code 0

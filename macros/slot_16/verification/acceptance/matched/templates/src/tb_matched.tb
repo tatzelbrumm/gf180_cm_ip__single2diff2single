@@ -33,6 +33,7 @@ XDUT dvi dvo 0 vdd3 0 vrb pad_in pad_out outp outn vcm vref iref_in iref_out ire
 .options savecurrents method=gear reltol=1e-4 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
 .option warn=1
 .control
+* failed measures read as failing values: bandwidth 0, phase margin 0 (g1-test-decks 2026-12-02)
 save v(pad_in) v(pad_out) v(outp) v(outn) v(vcm) v(vref) v(src) i(VDVI) i(VDVO) i(Vrus) @b.xi1.bout[i] CACE{probe_ip}
 op
 let Iref = @b.xi1.bout[i]
@@ -71,10 +72,39 @@ let Gain_s2d = (vdp - vdm)/0.2
 let Gain_d2s = (pop - pom)/(vdp - vdm)
 let Gain_rt = (pop - pom)/0.2
 let e1 = abs(vd - vd0 - Gain_s2d*u)/Gain_s2d
-let ulo = 0 - $s_vr
-let uhi = 1.0 - $s_vr
+* a failed measure never reads as the best case (g1-test-decks 2026-12-02): a sweep end counts as a window edge only
+* when the sweep reached it and the error there is within the threshold; otherwise the edge is set to the centre
+let ulo = -1e30
+let uhi = -1e30
 meas dc ulo find u when e1=1m fall=last
 meas dc uhi find u when e1=1m rise=1
+let nlast = length(e1) - 1
+if ulo < -1e29
+  let ulo = 0
+  if e1[0] < 1m
+    let ulo = u[0]
+  end
+* the edge in the first interval: interpolate
+  if e1[0] >= 1m
+    if e1[1] < 1m
+      let ulo = u[0] + (1m - e1[0])*(u[1] - u[0])/(e1[1] - e1[0])
+    end
+  end
+end
+if uhi < -1e29
+  let uhi = 0
+  if e1[nlast] < 1m
+    if v(src)[nlast] > 0.994
+      let uhi = u[nlast]
+    end
+  end
+* the edge in the last interval: interpolate
+  if e1[nlast] >= 1m
+    if e1[nlast-1] < 1m
+      let uhi = u[nlast-1] + (1m - e1[nlast-1])*(u[nlast] - u[nlast-1])/(e1[nlast] - e1[nlast-1])
+    end
+  end
+end
 let Swing_s2d = uhi - ulo
 meas dc vtp max v(outp)
 meas dc vtn max v(outn)
@@ -97,8 +127,8 @@ let As = mag(Hs)
 let Ar = mag(Hr)
 meas ac as1 find As at=1k
 meas ac ar1 find Ar at=1k
-let f3dB_s2d = 1e12
-let f3dB_rt = 1e12
+let f3dB_s2d = 0
+let f3dB_rt = 0
 let as3 = as1/sqrt(2)
 let ar3 = ar1/sqrt(2)
 set s_as3 = $&as3
@@ -108,15 +138,17 @@ meas ac f3dB_rt when Ar=$s_ar3 fall=1
 let Ls = Hs/(2 - Hs)
 let Lsm = mag(Ls)
 let Lsp = 180/pi*cph(Ls)
-let fcs = 1e12
+let fcs = 0
 meas ac fcs when Lsm=1 fall=1
+let lps = -180
 meas ac lps find Lsp at=fcs
 let PM_s2d = 180 + lps
 let Ld = Hd/(0.5 - Hd)
 let Ldm = mag(Ld)
 let Ldp = 180/pi*cph(Ld)
-let fcd = 1e12
+let fcd = 0
 meas ac fcd when Ldm=1 fall=1
+let lpd = -180
 meas ac lpd find Ldp at=fcd
 let PM_d2s = 180 + lpd
 let Iref = $s_Iref

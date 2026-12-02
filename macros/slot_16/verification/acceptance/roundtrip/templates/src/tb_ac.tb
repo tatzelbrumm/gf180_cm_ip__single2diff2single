@@ -5,13 +5,14 @@
 .options savecurrents method=gear reltol=1e-4
 .option warn=1
 .control
+* failed measures read as failing values: bandwidth 0, phase margin 0 (g1-test-decks 2026-12-02)
 save v(pad_out)
 alter @Vpin[acmag] = 1
 ac dec 50 10 1G
 let A = mag(v(pad_out))
 meas ac a1k find A at=1k
 let adn = 20*log10(A/a1k)
-let f3dB = 1e12
+let f3dB = 0
 meas ac f3dB when adn=-3 fall=1
 meas ac Peak_dB max adn
 let Acl_dB = 20*log10(a1k)

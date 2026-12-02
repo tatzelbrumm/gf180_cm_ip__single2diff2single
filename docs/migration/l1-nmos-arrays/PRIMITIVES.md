@@ -65,7 +65,7 @@ n-well to the p+ ring 0.85 + 0.40 = 1.25 um apart (DF.16_MV / DF.17_MV hold).
 
 | Primitive | Source (branch, file, 2026-12-01) | As drawn |
 | --- | --- | --- |
-| `nmirror_tree_slot`, `nmirror_tree_pad` | `claude/g2-output-pad`, `macros/gf180mcu_IOPadDiff2Single/netlist/source/bias_tree_pd.spice`: NI 6/6, NBP 6/6, NABP 12/6, NBPC 2.4/6, BN 6/6 um | legs of 2 x 1.5 / 6 um: NI 2, NBP 2, NABP 4, BN 2; NBPC 2 fingers of 1.2 um as its own strip (not in the common centroid; a cascode bias). Pad form: NI, NBP, NABP on a 3 x 3 grid of legs (`cc_grid`), BN and NBPC in a fourth row |
+| `nmirror_tree_slot`, `nmirror_tree_pad` | `claude/g2-output-pad`, `macros/gf180mcu_IOPadDiff2Single/netlist/source/bias_tree_pd.spice`: NI 6/6, NBP 6/6, NABP 12/6, NBPC 2.4/6, BN 6/6 um | legs of 2 x 1.5 / 6 um: NI 2, NBP 2, NABP 4, BN 2; NBPC 2 fingers of 1.2 um as its own strip (not in the common centroid; a cascode bias). Pad form: NI, NBP, NABP on a 3 x 3 grid of legs (`cc_grid`), BN (**one finger 6 / 6 um**, l2-output-pad BACKANNOTATION.md item 10) and NBPC in a fourth row |
 | `oa_npair_slot` | `claude/g2-slot`, `macros/oa_core_pd/netlist/source/oa_core_pd.spice` and `docs/migration/g2-slot/DEVICES.md` (matching group "OA NMOS pair"): M11 9 x 5/2, M10 18 x 5/2 um | 27 fingers of 5 / 2 um, `ABAABAABA` x 3 in one row |
 | `oa_triode_slot` | the same, MCS and MCL 2/17.5 um, nf 1 | **nf 2**: 2 fingers of 1 / 17.5 um each, `MCS MCL MCL MCS` in one strip (layout decision, to be back-annotated) |
 | `nsink_d2s_pad` | `claude/g2-output-pad` `docs/migration/g2-output-pad/DEVICES.md`, XSX / XSY 36/6 um (group G4; nf 8 taken over from this session) | legs of 2 x 4.5 / 6 um, 4 each, on a 3 x 3 grid of legs with a dummy leg in the centre: both centred exactly |
@@ -105,7 +105,7 @@ W and L are those of the schematics.
 ```
 primitive                      W x H um  area um2  KLayout-DRC  KLayout-LVS  Magic-DRC  netgen-LVS
 nmirror_tree_slot       164.92 x  11.63    1918.0  PASS         PASS         PASS       PASS
-nmirror_tree_pad         60.88 x  24.68    1502.5  PASS         PASS         PASS       PASS
+nmirror_tree_pad         60.16 x  29.18    1755.5  PASS         PASS         PASS       PASS
 oa_npair_slot            93.38 x  12.43    1160.7  PASS         PASS         PASS       PASS
 oa_triode_slot          113.62 x   7.53     855.6  PASS         PASS         PASS       PASS
 nsink_d2s_pad            59.38 x  27.83    1652.5  PASS         PASS         PASS       PASS
@@ -184,19 +184,21 @@ magic_lvs  PASS  verification/nmirror_tree_slot/magic/nmirror_tree_slot.magic_lv
 ## `nmirror_tree_pad`
 
 The same mirror, pad form: NI, NBP, NABP (8 legs and one dummy leg) on a 3 x 3 grid of legs placed by
-search for common centroids (cc_grid); BN (2 legs, gate `vbn`) and NBPC (strip) in a fourth, short row.
+search for common centroids (cc_grid); BN (the `vbn` diode, ONE finger 6 / 6 um as in the schematic and
+near the fold sinks' 4.5 um fingers: narrow fingers raised the output stage's I_Q by 15 %, l2-output-pad
+BACKANNOTATION.md item 10) and NBPC (strip) in a fourth, short row.
 Width under 70 um for the pad's device zone.
 
-- Outline (PR_bndry): **60.88 x 24.68 um**, area 1502.52 um2, origin at the lower-left corner.
+- Outline (PR_bndry): **60.16 x 29.18 um**, area 1755.47 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 1.5 um, l = 6.0 um; ring net `vss`, ring sides NSEW.
 - Legs: A = NI (drain `ni`, 2 legs), B = NBP (drain `vbp`, 2 legs), C = NABP (drain `vabp`, 4 legs); `*` = dummy leg. Gate `ni`, source `vss`; end dummies per row: 1 finger(s), gate `ni`.
 - NBPC: own strip at the east end of row 0, drain `vbpc`, 2 fingers of 1.2 um.
 - Metal1 straps in the east gap join the buses of: `vabp`, `vbp`, `ni`, `vbn`.
-- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `vss ni vss` 8 fingers, dx -0.045 um, drow -0.5; `vabp ni vss` 8 fingers, dx -0.045 um, drow -0.5; `vbp ni vss` 4 fingers, dx -0.045 um, drow -0.5; `ni ni vss` 4 fingers, dx -0.045 um, drow -0.5; `vss vbn vss` 2 fingers, dx -6.645 um, drow 1.5; `vbn vbn vss` 4 fingers, dx -6.645 um, drow 1.5; `vbpc ni vss` 2 fingers, dx 20.475 um, drow 1.5
+- Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `vss ni vss` 8 fingers, dx 1.78 um, drow -0.222; `vabp ni vss` 8 fingers, dx 1.78 um, drow -0.222; `vbp ni vss` 4 fingers, dx 1.78 um, drow -0.222; `ni ni vss` 4 fingers, dx 1.78 um, drow -0.222; `vbn vbn vss` 1 fingers, dx -21.32 um, drow 1.778; `vbpc ni vss` 2 fingers, dx -10.7 um, drow 1.778
 - Row 0 (up): COMP x 1.84 to 55.0 um, y 3.86 to 5.36 um; S/D buses (y um) `vabp` 2.99, `vbp` 2.09; gate buses `ni` 5.94.
 - Row 1 (down): COMP x 1.84 to 55.0 um, y 7.62 to 9.12 um; S/D buses (y um) `vss` 9.99, `ni` 10.89; gate buses `ni` 7.04.
 - Row 2 (up): COMP x 1.84 to 55.0 um, y 14.66 to 16.16 um; S/D buses (y um) `vss` 13.79, `vabp` 12.89, `vbp` 11.99; gate buses `ni` 16.74.
-- Row 3 (down): COMP x 1.84 to 55.72 um, y 19.32 to 20.82 um; S/D buses (y um) `vbn` 21.69, `vbpc` 22.59; gate buses `vbn` 18.74, `ni` 17.84.
+- Row 3 (down): COMP x 1.84 to 22.72 um, y 19.32 to 25.32 um; S/D buses (y um) `vbn` 26.19, `vbpc` 27.09; gate buses `vbn` 18.74, `ni` 17.84.
 
 ![nmirror_tree_pad](../../../macros/nmos_primitives/render/nmirror_tree_pad.png)
 
@@ -207,37 +209,37 @@ Pins:
 | Net | Layer | Edge | x (um) | y (um) | width (um) |
 | --- | --- | --- | --- | --- | --- |
 | `vabp` | Metal2 | W | 0.140 | 2.990 | 0.5 |
-| `vabp` | Metal2 | E | 60.740 | 2.990 | 0.5 |
+| `vabp` | Metal2 | E | 60.020 | 2.990 | 0.5 |
 | `vbp` | Metal2 | W | 0.140 | 2.090 | 0.5 |
-| `vbp` | Metal2 | E | 60.740 | 2.090 | 0.5 |
+| `vbp` | Metal2 | E | 60.020 | 2.090 | 0.5 |
 | `ni` | Metal2 | W | 0.140 | 5.940 | 0.5 |
-| `ni` | Metal2 | E | 60.740 | 5.940 | 0.5 |
+| `ni` | Metal2 | E | 60.020 | 5.940 | 0.5 |
 | `vss` | Metal2 | W | 0.140 | 9.990 | 0.5 |
-| `vss` | Metal2 | E | 60.740 | 9.990 | 0.5 |
+| `vss` | Metal2 | E | 60.020 | 9.990 | 0.5 |
 | `ni` | Metal2 | W | 0.140 | 10.890 | 0.5 |
-| `ni` | Metal2 | E | 60.740 | 10.890 | 0.5 |
+| `ni` | Metal2 | E | 60.020 | 10.890 | 0.5 |
 | `ni` | Metal2 | W | 0.140 | 7.040 | 0.5 |
-| `ni` | Metal2 | E | 60.740 | 7.040 | 0.5 |
+| `ni` | Metal2 | E | 60.020 | 7.040 | 0.5 |
 | `vss` | Metal2 | W | 0.140 | 13.790 | 0.5 |
-| `vss` | Metal2 | E | 60.740 | 13.790 | 0.5 |
+| `vss` | Metal2 | E | 60.020 | 13.790 | 0.5 |
 | `vabp` | Metal2 | W | 0.140 | 12.890 | 0.5 |
-| `vabp` | Metal2 | E | 60.740 | 12.890 | 0.5 |
+| `vabp` | Metal2 | E | 60.020 | 12.890 | 0.5 |
 | `vbp` | Metal2 | W | 0.140 | 11.990 | 0.5 |
-| `vbp` | Metal2 | E | 60.740 | 11.990 | 0.5 |
+| `vbp` | Metal2 | E | 60.020 | 11.990 | 0.5 |
 | `ni` | Metal2 | W | 0.140 | 16.740 | 0.5 |
-| `ni` | Metal2 | E | 60.740 | 16.740 | 0.5 |
-| `vbn` | Metal2 | W | 0.140 | 21.690 | 0.5 |
-| `vbn` | Metal2 | E | 60.740 | 21.690 | 0.5 |
-| `vbpc` | Metal2 | W | 0.140 | 22.590 | 0.5 |
-| `vbpc` | Metal2 | E | 60.740 | 22.590 | 0.5 |
+| `ni` | Metal2 | E | 60.020 | 16.740 | 0.5 |
+| `vbn` | Metal2 | W | 0.140 | 26.190 | 0.5 |
+| `vbn` | Metal2 | E | 60.020 | 26.190 | 0.5 |
+| `vbpc` | Metal2 | W | 0.140 | 27.090 | 0.5 |
+| `vbpc` | Metal2 | E | 60.020 | 27.090 | 0.5 |
 | `vbn` | Metal2 | W | 0.140 | 18.740 | 0.5 |
-| `vbn` | Metal2 | E | 60.740 | 18.740 | 0.5 |
+| `vbn` | Metal2 | E | 60.020 | 18.740 | 0.5 |
 | `ni` | Metal2 | W | 0.140 | 17.840 | 0.5 |
-| `ni` | Metal2 | E | 60.740 | 17.840 | 0.5 |
-| `vss` | Metal1 ring | S | 30.440 | 0.820 | 0.84 |
-| `vss` | Metal1 ring | N | 30.440 | 23.860 | 0.84 |
-| `vss` | Metal1 ring | W | 0.820 | 12.340 | 0.84 |
-| `vss` | Metal1 ring | E | 60.060 | 12.340 | 0.84 |
+| `ni` | Metal2 | E | 60.020 | 17.840 | 0.5 |
+| `vss` | Metal1 ring | S | 30.080 | 0.820 | 0.84 |
+| `vss` | Metal1 ring | N | 30.080 | 28.360 | 0.84 |
+| `vss` | Metal1 ring | W | 0.820 | 14.590 | 0.84 |
+| `vss` | Metal1 ring | E | 59.340 | 14.590 | 0.84 |
 
 - Checks (`macros/nmos_primitives/verification/nmirror_tree_pad/summary.txt`):
 
