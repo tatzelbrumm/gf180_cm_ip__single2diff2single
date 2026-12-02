@@ -95,7 +95,7 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   Pushed d290e00.
 - Chat log re-exported (the exporter follows the transcript across the compaction: all turns from 18:48).
 
-## 2026-12-02 03:21-05:30 UTC: finalizing round (coordinator's message of 03:21)
+## 2026-12-02 03:21-04:15 UTC: finalizing round (coordinator's message of 03:21)
 
 - Merged `migration` @ ab703f3 (L2 task "Finalizing the layouts"; g1-test-decks' template fix 6b5a4d9).
 - Module layouts moved to `layout/klayout/` (git mv), integration primitives to `layout/klayout/prims/`; pushed
@@ -116,7 +116,11 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   Fixed: tails tap on the west side, west taps 0.15 um further in. Then DRC 0 / 743, all decks only die coverage
   (DCF.1a 4, PL.8, M1.4, M2.4), LVS match 97 / 40, contacts PASS, check_conn 0 / 0. Pushed 019c90e.
 - Re-extracted (592 C); typical deck rerun on pex and src with g1's fixed templates (loads 0.5 pF now really
-  there), started about 05:05.
-- 05:05-05:30 deck rerun (fixed templates, loads 0.5 pF): extracted 79 / 7, source 84 / 2. BW 2.37 -> 1.82 MHz,
+  there), started about 03:45.
+- 03:45-04:04 deck rerun (fixed templates, loads 0.5 pF): extracted 79 / 7, source 84 / 2. BW 2.37 -> 1.82 MHz,
   PM 88 / 75 deg, settling <= 313 / 409 ns; shared fails INL and range at 5 V (design); enable rows Error on pex only
   (cap_nmos_06v0). The step test on the source netlist runs now. Pushed 69d0c6e; coordinator told.
+- 04:03 coordinator: symmetric absorption only (owner), keep 4 + 4 (155 um); 145 um stays unfinished; *_wr4_4
+  names fine. 04:05-04:15: found 16 unreferenced primitive top cells in the layout GDS (since the first wide
+  layout) -> pruned in flatten_primitives (XOR 0); DRC 0, LVS match, contacts PASS again. Free width at 4 + 4 and the
+  sink size for 3 + 3 (<= 24.5 x 113 um) in SUMMARY.md.

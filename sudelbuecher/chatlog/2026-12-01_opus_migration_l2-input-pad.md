@@ -8,7 +8,7 @@ Session `session_01XU3KH9Y3CqVN3kg7ddedhE`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 05:04; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 05:07; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -6695,7 +6695,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git 
 
 *[Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
-*[Update RUNLOG, export chat log, push notes (in the cloud container).]*
+*[Update RUNLOG, export chat log, push notes (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -6706,6 +6706,275 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
   (cap_nmos_06v0). The step test on the source netlist runs now. Pushed 69d0c6e; coordinator told.
 EOF
 J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher && git commit -q -m "l2-input-pad: RUNLOG deck rerun, chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+*[Set task 8 to completed.]*
+
+I didn't manage to narrow the input pad: with the present building blocks it still needs 4 filler stripes on each side (155 µm). The rest of the coordinator's list is done and pushed. Design branch `claude/l2-input-pad` is at `69d0c6e`; notes and chat log are on `sudel_buecher` at `b38ca5c`.
+
+**Folders.** The module layouts moved from `layout/gds/` to `macros/gf180mcu_IOPadSingle2Diff/layout/klayout/`, and my integration primitives to `layout/klayout/prims/`. Scripts and docs follow; `layout/gds/` is now empty.
+
+**Tap ring.** Per the owner's rule, the pad's VSS tap ring now runs along the outer edges of the full 155 µm cell, and its inner sides at the old pad edges are gone.
+- The ring widths, the height and the Metal3–5 rails are unchanged.
+- The changed rail cells carry a `_wr4_4` suffix so they can't clash with the PDK's cells when the chip GDS is merged. I asked the coordinator whether the harness looks for the original names; no answer yet.
+- The new ring exposed a DVDD–VSS short: one supply tap of the bias tails touched it. The contact check and LVS caught it and the tap is moved.
+- On the final layout:
+  - DRC: 0 items over 743 rules; the full deck set reports only die-coverage rules.
+  - Magic/netgen LVS: circuits match uniquely, 97 devices / 40 nets.
+  - Pad-contact check: passes.
+  - Connectivity check: 0 opens, 0 shorts.
+- The harness's own edge and abutment checks were not run here; they belong to the h-harness session.
+
+**Compaction.** Details are in `FLOORPLAN.md` section 0.4.
+- **Low side:** the sink array (34.8 µm) and the 4-unit array (36.4 µm) don't fit the 25.75 µm that 3 stripes leave. Getting there needs a narrower sink from the NMOS-arrays session.
+- **High side:** a 145 µm version (4 + 3 stripes) is placed but not routed. Beside the bias tails and fold cascodes (both about 22.5 µm wide) only 7 routing tracks fit, and 9 nets must pass.
+  - Ways out: either of those cells in a two-row form (the current generator draws only one row), or a second routing layer on Metal1. I estimate 1–2 more hours.
+  - The 145 µm pad cell itself passes its checks; its builder `build_pad_compact.py` is marked unfinished.
+- **Shared rings and wells:** the merges already drawn stay. The remaining possible ones total about 300 µm² and none narrows a strip, so I left them out.
+
+**Back-annotation.** `BACKANNOTATION.md` now names the xschem sheet for each item. The layout-forced changes for g2-input-pad are items 1, 2, 5, 6, 7 and 8 (item 8 is already in their v4.1).
+
+**Test deck.** The test-deck session fixed a bug that had left the 0.5 pF output loads out, so my earlier runs were unloaded. I reran the typical deck on both netlists:
+
+| | Source netlist | Extracted layout | Limit |
+|---|---|---|---|
+| Pass / not passed | 84 / 2 | 79 / 7 | |
+| Bandwidth | 2.37 MHz | 1.82 MHz | ≥ 1 MHz |
+| Settling to 1 % | ≤ 313 ns | ≤ 409 ns | ≤ 1 µs |
+| Phase margin, differential / common mode | about 88° / 75° | about 88° / 75° | ≥ 60° / 55° |
+
+- DC behaviour matches the schematic to 3–4 digits.
+- Two rows fail in both netlists, so they are design issues for g2-input-pad: INL at 5 V (about 6.2 mV, limit 2 mV) and the input range at 5 V (1.41 V against a proposed 1.515 V).
+- The enable test still stops with a simulator error on the extracted layout only. That is the MOS load-capacitor model issue already handed to g2-input-pad; on the source netlist it passes in 0.86–0.96 µs.
+
+I've asked the coordinator whether to continue toward 145 µm.
+
+## Turn 9 — 2026-12-02 05:04
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (27 lines of output).]*
+
+*[Compare core-side pin positions with the previous layout (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date -u +%H:%M; cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 - <<'EOF'
+import klayout.db as kdb, subprocess, gzip, io
+def pins(gds):
+    ly=kdb.Layout(); ly.read(gds); t=ly.top_cells()[0]
+    out={}
+    for li in ly.layer_indexes():
+        inf=ly.get_info(li)
+        for s in t.shapes(li).each(kdb.Shapes.STexts):
+            if s.text.y*ly.dbu>349 and inf.layer==36:
+                out[s.text_string]=(round(s.text.x*ly.dbu,3), round(s.text.y*ly.dbu,3))
+    return out, t.dbbox()
+new,bb=pins("macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz")
+subprocess.run("git show 6cd311b:macros/gf180mcu_IOPadSingle2Diff/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz > /tmp/old_l2.gds.gz", shell=True)
+old,_=pins("/tmp/old_l2.gds.gz")
+print("bbox", bb)
+for k in sorted(new): print(k, new[k], "old", old.get(k))
+EOF
+rm -f /tmp/old_l2.gds.gz
+```
+
+</details>
+
+*[Check top cells and pin labels (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; git show 6cd311b:macros/gf180mcu_IOPadSingle2Diff/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz > $S/old_l2.gds.gz; python3 - "$S/old_l2.gds.gz" <<'EOF'
+import klayout.db as kdb, sys
+def info(gds):
+    ly=kdb.Layout(); ly.read(gds)
+    tops=[(c.name, c.dbbox()) for c in ly.top_cells()]
+    t=ly.cell("gf180mcu_IOPadSingle2Diff")
+    out={}
+    for li in ly.layer_indexes():
+        inf=ly.get_info(li)
+        for s in t.shapes(li).each(kdb.Shapes.STexts):
+            if s.text.y*ly.dbu>349 and inf.layer==36:
+                out[s.text_string]=(round(s.text.x*ly.dbu,3), round(s.text.y*ly.dbu,3))
+    return tops, out
+tn, new = info("macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz")
+to, old = info(sys.argv[1])
+print("new tops", tn); print("old tops", to)
+for k in sorted(new): print(k, new[k], "old", old.get(k))
+EOF
+```
+
+</details>
+
+*[Prune orphan cells, rebuild and XOR against before (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+p="build_pad_wide.py"; s=open(p).read()
+a='''        for inst in list(self.b.cell.each_inst()):
+            if not inst.cell.name.startswith("gf180_cm_io__asig_in"):
+                inst.flatten()
+        self.b.layout.cleanup()'''
+assert a in s
+s=s.replace(a,'''        for inst in list(self.b.cell.each_inst()):
+            if not inst.cell.name.startswith("gf180_cm_io__asig_in"):
+                inst.flatten()
+        self.b.layout.cleanup()
+        # the flattened primitives are no longer referenced: remove them, so that the GDS has one top cell and no
+        # primitive cell names that could clash with other blocks' cells in the chip GDS
+        ly = self.b.layout
+        for c in list(ly.top_cells()):
+            if c.cell_index() != self.b.cell.cell_index():
+                ly.prune_cell(c.cell_index(), -1)''')
+open(p,"w").write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD; M=macros/gf180mcu_IOPadSingle2Diff; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cp $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz $S/before_prune.gds.gz; python3 $M/scripts/layout/build_pad_wide.py | tail -1; python3 - $S/before_prune.gds.gz <<'EOF'
+import klayout.db as kdb, sys
+a=kdb.Layout(); a.read(sys.argv[1]); b=kdb.Layout(); b.read("macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz")
+print("tops now", [c.name for c in b.top_cells()])
+ta, tb = a.cell("gf180mcu_IOPadSingle2Diff"), b.cell("gf180mcu_IOPadSingle2Diff")
+diff=0
+for li in a.layer_indexes():
+    inf=a.get_info(li); lb=b.find_layer(inf.layer, inf.datatype)
+    ra=kdb.Region(ta.begin_shapes_rec(li)); rb=kdb.Region(tb.begin_shapes_rec(lb)) if lb is not None else kdb.Region()
+    x=(ra^rb).area()
+    if x: diff+=1; print("XOR", inf, x)
+print("layers differing:", diff)
+for c in sorted(set(x.name for x in a.each_cell())-set(x.name for x in b.each_cell())): pass
+print("cells now:", len(list(b.each_cell())))
+EOF
+python3 -c "
+import klayout.db as kdb; l=kdb.Layout(); l.read('$M/layout/klayout/s2d_pad_in.gds.gz'); print('s2d_pad_in tops', [c.name for c in l.top_cells()])"
+```
+
+</details>
+
+Geometry is identical (XOR 0 on every layer) and the GDS now has a single top cell. Rerunning the full checks on it in the background. Meanwhile I'm computing the free width on each side at 155 µm.
+
+*[Compute free width beside each cell at 4,4 (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD USER=root; M=macros/gf180mcu_IOPadSingle2Diff; L=$M/scripts/layout; V=$M/verification/gf180mcu_IOPadSingle2Diff; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; (bash $L/run_checks.sh $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff $M/netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice $V > $V/RESULTS.txt 2>&1; python3 $L/check_pad_contacts.py $M/layout/klayout/gf180_cm_io__asig_in_wr4_4.gds.gz gf180_cm_io__asig_in_wr4_4 $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff --internal ana > $V/contacts.txt 2>&1; echo CHECKS_DONE >> $V/RESULTS.txt) > /dev/null 2>&1 &
+python3 - <<'EOF'
+import sys; sys.path.insert(0,"macros/gf180mcu_IOPadSingle2Diff/scripts/layout")
+import build_pad_wide as W
+w=W.Wide(W.SINK_DEFAULT); w.build()
+i=w.i
+tracks=sorted(set(w.eh_x.values()))
+# vertical m2 corridor wires in EH (x in track set)
+segs=[(net,b) for net,b in w.r.segs["m2"] if any(abs((b.x1+b.x2)/2-t)<1e-3 for t in tracks) and b.y2-b.y1>1.0]
+print("EH corridor tracks used:", len(tracks), "x", tracks[0], "..", tracks[-1])
+for k in ("nen","nsw","pdsw","tails","tree","ncasc","ip","arr2"):
+    c=i[k]
+    xs=[ (b.x1+b.x2)/2 for n,b in segs if b.y1 < c.y1 and b.y2 > c.y]
+    xm=max(xs) if xs else None
+    free = c.x - 0.45 - 0.19 - 0.28 - 0.19 - xm if xm else None
+    print(f"EH {k:6s} y {c.y:6.1f}-{c.y1:6.1f} cell x {c.x:6.2f}  rightmost track beside {xm}  free width {free:.2f}" if xm else f"{k} no track")
+print("EL: room x -38.0..-2.25; corridor c1..c4 x -2.96..-0.98")
+for k in ("arr4","sink","capl"):
+    c=i[k]; print(f"EL {k:5s} x {c.x:7.2f}..{c.x1:6.2f}  y {c.y:6.1f}-{c.y1:6.1f}  room left of corridor: {(-2.96-0.19-0.28) - c.x1:.2f} um beside the cell")
+EOF
+```
+
+</details>
+
+*[Wait for re-check results (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+V=macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff; for i in $(seq 1 36); do grep -q CHECKS_DONE $V/RESULTS.txt 2>/dev/null && break; sleep 15; done; cat $V/RESULTS.txt; tail -1 $V/contacts.txt; grep "Final result" $V/magic_lvs/gf180mcu_IOPadSingle2Diff.lvs.out
+```
+
+</details>
+
+All checks pass again on the single-top-cell GDS: DRC 0, LVS match, contacts PASS. Updating SUMMARY.md with the coordinator's decisions, the free widths and the sink requirement, then committing.
+
+*[Update SUMMARY with decision, free width, sink size (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i '/^CHECKS_DONE$/d' macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/RESULTS.txt; git log --format='%h %ad %s' --date=format:'%H:%M' -6 | cut -c1-80; python3 - <<'EOF'
+p="docs/migration/l2-input-pad/SUMMARY.md"; s=open(p).read()
+a="""4. **Back-annotation:**"""
+assert a in s
+s=s.replace(a,"""   **Coordinator's decision (04:03): symmetric absorption only (owner), so the delivered pad stays at 4 + 4
+   (155 um); the 145 um work stays committed and marked unfinished; the 3 + 3 option goes to the owner.**
+   Free width left at 4 + 4 [V, from the builder's placed outlines and corridor tracks]:
+   - low side: none beside the 4-unit array (it and the corridor fill the strip), 0.4 um beside the sink, 9.4 um
+     beside capl_pair (y 72-88 only);
+   - high side: 0.65 um beside IP, 1.8 um beside nen, 2.1 nsw, 2.7 tree, 3.3 tails, 5.4 ncasc, 6.6 the 2-unit array,
+     14.4 the pd switches (13 corridor tracks used, x 75.69 .. 83.61).
+
+   For 3 + 3 (135 um), the sink must fit the low strip's 3-stripe room beside the corridor: outline (with its
+   ring) at most 24.5 um wide (x -28.0 .. -3.4) and at most 113 um tall (between capl_pair and the 4-unit array's south
+   channel, y 88.4 .. 201.6). It keeps the bus pins on its east side, the 17 fingers W 6 L 6 and the SX / SY centroid
+   matching. The plain one-column form (about 19 um wide, about 200 um tall) does not fit; a form with the fingers
+   turned or split into two blocks might. The other conditions for 3 + 3 are also needed:
+   - the 4-unit array straddling the left pad edge (VDD strap in its Metal2 gap);
+   - on the high side, the 145 um arrangement (FLOORPLAN.md 0.4) with two-row tails or cascodes.
+4. **Single top cell:** the layout GDS used to carry the 16 flattened primitives as unreferenced top cells, since the
+   first wide layout. The builder now prunes them; the geometry is identical (XOR 0 on every layer). DRC, LVS and the
+   contact check were rerun and pass.
+5. **Back-annotation:**""")
+s=s.replace("""5. **Deck:** g1-test-decks fixed""","""6. **Deck:** g1-test-decks fixed""")
+open(p,"w").write(s)
+EOF
+grep -n "^[0-9]\. \*\*" docs/migration/l2-input-pad/SUMMARY.md | head -12
+```
+
+</details>
+
+*[Commit, push, update RUNLOG and chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="docs/migration/l2-input-pad/SUMMARY.md"; s=open(p).read()
+a="0. **4 stripes per side** (155 um) remain (Finalizing round, item 3); 145 um needs the new primitive forms named there."
+assert a in s
+s=s.replace(a,"0. **4 stripes per side** (155 um): delivered, as the coordinator decided (symmetric only). 3 + 3 (135 um) is the owner's decision; what it needs is in Finalizing round, item 3.")
+open(p,"w").write(s)
+p="docs/migration/l2-input-pad/FLOORPLAN.md"; s=open(p).read()
+a="""**Result: the pad still needs 4 stripes on each side with the present primitives (155 um, as drawn).**"""
+assert a in s
+s=s.replace(a, a+""" Coordinator's decision (2026-12-02 04:03): symmetric absorption only (owner), so 4 + 4 is delivered; the 4 + 3 work below stays unfinished; 3 + 3 goes to the owner.""")
+open(p,"w").write(s)
+EOF
+M=macros/gf180mcu_IOPadSingle2Diff; git add docs/migration/l2-input-pad $M/scripts/layout/build_pad_wide.py $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz $M/verification/gf180mcu_IOPadSingle2Diff && git commit -q -m "l2-input-pad: one top cell in the layout GDS (flattened primitives pruned; geometry identical, XOR 0), checks rerun; SUMMARY: symmetric 4 + 4 delivered, free width at 4 + 4, sink size for 3 + 3
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin claude/l2-input-pad 2>&1 | tail -1; git log --oneline -1 | cat
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; F=sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md; sed -i 's/^## 2026-12-02 03:21-05:30 UTC: finalizing round/## 2026-12-02 03:21-04:15 UTC: finalizing round/; s/^- 05:05-05:30 deck rerun/- 03:45-04:04 deck rerun/; s/there), started about 05:05\./there), started about 03:45./' $F; cat >> $F <<'EOF'
+- 04:03 coordinator: symmetric absorption only (owner), keep 4 + 4 (155 um); 145 um stays unfinished; *_wr4_4
+  names fine. 04:05-04:15: found 16 unreferenced primitive top cells in the layout GDS (since the first wide
+  layout) -> pruned in flatten_primitives (XOR 0); DRC 0, LVS match, contacts PASS again. Free width at 4 + 4 and the
+  sink size for 3 + 3 (<= 24.5 x 113 um) in SUMMARY.md.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher && git commit -q -m "l2-input-pad: RUNLOG (decision, single top cell, times corrected), chat log export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1 | cat
