@@ -1,5 +1,17 @@
 {
  "nets": {
+  "bs": {
+   "terminals": 4,
+   "ok": true
+  },
+  "XLLD_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XLSB_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
   "vss": {
    "terminals": 58,
    "ok": true
@@ -69,10 +81,6 @@
    "ok": true
   },
   "bd5": {
-   "terminals": 3,
-   "ok": true
-  },
-  "bs": {
    "terminals": 3,
    "ok": true
   },
@@ -152,10 +160,6 @@
    "terminals": 2,
    "ok": true
   },
-  "XLLD_in_b": {
-   "terminals": 2,
-   "ok": false
-  },
   "XLLX_in_b": {
    "terminals": 2,
    "ok": true
@@ -165,14 +169,6 @@
    "ok": true
   },
   "XLRC_in_b": {
-   "terminals": 2,
-   "ok": true
-  },
-  "XLSB_in_b": {
-   "terminals": 2,
-   "ok": false
-  },
-  "XLS_in_b": {
    "terminals": 2,
    "ok": true
   },
@@ -275,15 +271,20 @@
   "vref_rb": {
    "terminals": 1,
    "ok": true
+  },
+  "XLS_in_b": {
+   "terminals": 1,
+   "ok": true
   }
  },
  "vss_stacks": 0,
  "failed": [
-  "bs: no access on XM_XIB.Y {'net M3': 54, 'net M2': 46}",
-  "XLLD_in_b: no path to terminal (2, 315, 19)",
-  "XLSB_in_b: no path to terminal (2, 672, 19)"
+  "XLS_in_b: no access on XLS_XI.Y {'net M3': 54, 'net M2': 46}"
  ],
  "order": [
+  "bs",
+  "XLLD_in_b",
+  "XLSB_in_b",
   "vss",
   "vdd3",
   "vdd5",
@@ -302,7 +303,6 @@
   "XM_s_b",
   "bd",
   "bd5",
-  "bs",
   "bs5_b",
   "bus0",
   "bus1",
@@ -322,12 +322,9 @@
   "sb5",
   "XLBD_in_b",
   "XLE_in_b",
-  "XLLD_in_b",
   "XLLX_in_b",
   "XLO_in_b",
   "XLRC_in_b",
-  "XLSB_in_b",
-  "XLS_in_b",
   "XM_b_b",
   "XM_d3_b",
   "XM_m",
@@ -352,7 +349,8 @@
   "vcm_pad",
   "vcm_rb",
   "vref_pad",
-  "vref_rb"
+  "vref_rb",
+  "XLS_in_b"
  ],
  "vss_per_strip": [],
  "ports": {
@@ -401,7 +399,7 @@
   ],
   "d1": [
    "right",
-   45.85
+   48.65
   ],
   "d2": [
    "right",
@@ -409,7 +407,7 @@
   ],
   "d3": [
    "right",
-   45.15
+   45.85
   ],
   "d4": [
    "right",
@@ -421,7 +419,7 @@
   ],
   "d6": [
    "right",
-   60.55
+   45.15
   ],
   "en_3v3": [
    "left",
@@ -429,7 +427,7 @@
   ],
   "enable": [
    "right",
-   61.25
+   60.55
   ],
   "oa5": 540.75,
   "vcm_pad": [
@@ -443,7 +441,7 @@
   ],
   "vref_rb": 241.15
  },
- "time_s": 176.6,
+ "time_s": 167.7,
  "instances": {
   "XH1": {
    "cell": "hv_inv_1",
