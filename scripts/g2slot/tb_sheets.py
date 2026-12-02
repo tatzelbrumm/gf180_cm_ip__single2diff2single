@@ -130,7 +130,8 @@ tran 0.1u 110u 0 0.2u
         ctrl=(r"""
 .param vring=3.3 vddd=3.3 v3=3.3 v5=3.3 vin=0.691 vterm=1.1
 .temp 27
-.option klu method=gear rshunt=1e12
+* relaxed tolerances: at the default ones the enable after the vdd_3v3 ramp crawls (48-60 us: 7.5 min; whole run > 25 min)
+.option klu method=gear rshunt=1e12 reltol=3e-3 abstol=1e-10 vntol=1e-5
 .control
 tran 0.1u 140u 0 0.2u
 """ + _windows(PUP_WIN) + r"""meas tran i5pk min i(V5) from=5u to=40u
@@ -305,29 +306,6 @@ def check(net_path, want):
     return bad, extra
 
 
-def padfix(net_path):
-    """SCRATCH WORKAROUND, for the report only: the pad symbol name clashes (unit_r2.sym in both pads,
-    gf180_cm_io__asig_out.sym in macros/gf180_cm_io and in the D2S pad) break the D2S pad inside the top hierarchy.
-    Writes <tb>_padfix.spice: the top-level netlist with the D2S pad and d2s_mpdda_pd replaced by the D2S pad netlisted
-    with its own xschemrc (its own symbols), unit_r2 renamed d2s_unit_r2 there. Obsolete once the pads rename the cells."""
-    d2s = "gf180mcu_IOPadDiff2Single"
-    rc0 = xs.rc_for
-    xs.rc_for = lambda sch: f"{xs.ROOT}/macros/{d2s}/schematic/xschem/xschemrc"
-    try:
-        alone = open(xs.xschem_netlist(f"{xs.ROOT}/macros/{d2s}/schematic/xschem/{d2s}.sch")).read()
-    finally:
-        xs.rc_for = rc0
-    alone = re.sub(r"^\.end\s*$", "", re.sub(r"\bunit_r2\b", "d2s_unit_r2", alone), flags=re.M)
-    txt = open(net_path).read()
-    for c in (d2s, "d2s_mpdda_pd"):
-        txt, n = re.subn(rf"^\.subckt {c} .*?^\.ends\n", "", txt, flags=re.S | re.M)
-        assert n == 1, c
-    txt = re.sub(r"^\.end\s*$", "* ---- D2S pad netlisted alone (pad-clash workaround)\n" + alone + "\n.end", txt, flags=re.M)
-    out = net_path[:-6] + "_padfix.spice"
-    open(out, "w").write(txt.replace(".raw\n", "_padfix.raw\n"))
-    return out
-
-
 def simulate(net_path):
     r = subprocess.run(["ngspice", "-b", os.path.basename(net_path)], cwd=SIMDIR, capture_output=True, text=True,
                        timeout=int(os.environ.get("G2_TIMEOUT", "1800")))
@@ -350,7 +328,3 @@ if __name__ == "__main__":
             print("  SIM FAILED:", "\n".join(l for l in out.split("\n") if re.search(r"rror|too small|abort", l))[:800])
         for l in res:
             print("  " + l, flush=True)
-        if "--padfix" in sys.argv:
-            res, out = simulate(padfix(net))
-            for l in res or ["SIM FAILED"]:
-                print("  padfix " + l, flush=True)

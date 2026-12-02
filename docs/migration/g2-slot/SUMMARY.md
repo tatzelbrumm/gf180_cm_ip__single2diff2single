@@ -309,12 +309,17 @@ IHP style (outline, pin stubs; `make_syms.py`). These are starting points for ma
   repository has a single `_tb_tran`; `_mode` and `_powerup` were added. They are drawn with wires in the testbench style (`tb_sheets.py`).
   Each is netlisted back and checked instance by instance (0 mismatches) and simulated from its xschem netlist (a few seconds
   each). Commands and numbers: `results/testbenches.txt`. Renders: `testbenches/xschem/render/`.
-- **Blocker (pads):** two symbol name clashes mis-wire the D2S pad in the combined hierarchy.
-  - `unit_r2.sym` is in both pads, with different pins and contents.
-  - `gf180_cm_io__asig_out.sym` is in `macros/gf180_cm_io` and in the D2S pad, with different pin positions.
-
-  Each pad alone is fine. Effect: no round trip from the sheet netlist. The S2D side and the slot are correct: in mon,
-  `d2s_in` = +0.199 V, swap -0.199 V, power-up off, latches hold after a 3.3 V drop. With the D2S pad netlisted alone and
-  `unit_r2` renamed (`--padfix`, scratch only), the round trip gives gain 0.997 and offset -0.35 mV with enable on. In that
-  netlist, enable edges stop the transient inside the D2S pad cell. Fix: rename one of each pair in the pad macros; left to
-  the owners of those macros.
+- **Pad name clashes (found here, fixed by g2-output-pad, merged from `migration`):** `unit_r2.sym` was in both pads, and
+  `gf180_cm_io__asig_out.sym` was in `macros/gf180_cm_io` and in the output pad. Both clashes mis-wired the output pad in the
+  combined hierarchy. Now the output pad has `d2s_unit_r2` and uses the owner's pad-cell symbol. The top netlists with 34
+  subckts, no duplicates and nothing missing, and both pads in it are identical to each pad netlisted alone. The merged input
+  pad symbol moved its pins, so the top sheet was redrawn (0 mismatches).
+- **Final numbers, from the sheet netlists:**
+  - Round trip: gain 0.997, offset -0.35 mV.
+  - Mode: out - vcm is +0.099 / +0.099 / -0.099 / +0.086 V in default / mon / swap / bg_select (buses 1.204 / 1.006 V in mon);
+    disabled draws 0.20 uA.
+  - Power-up: 0.014 uA with vdd_3v3 off (peak 0.91 uA); 43.75 uA when on; latches hold at 38.87 uA after the 3.3 V drop.
+- **Simulation settings:** mode uses 1 us bit edges (1 ns edges stop the transient in the input pad's ESD diode). Power-up runs
+  at reltol 3e-3 (the default crawls for more than 25 min at the enable after the 3.3 V ramp).
+- `macros/slot_16` xschemrc now sets `env(PDK)` / `PDK_ROOT` defaults and keeps the caller's library-path proc, so the
+  standard-cell symbols inside the glue gates resolve when the rc is used alone, too.

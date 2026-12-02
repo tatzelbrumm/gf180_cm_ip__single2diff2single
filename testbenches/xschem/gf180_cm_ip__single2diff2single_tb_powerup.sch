@@ -207,7 +207,8 @@ only_toplevel=true
 value="
 .param vring=3.3 vddd=3.3 v3=3.3 v5=3.3 vin=0.691 vterm=1.1
 .temp 27
-.option klu method=gear rshunt=1e12
+* relaxed tolerances: at the default ones the enable after the vdd_3v3 ramp crawls (48-60 us: 7.5 min; whole run > 25 min)
+.option klu method=gear rshunt=1e12 reltol=3e-3 abstol=1e-10 vntol=1e-5
 .control
 tran 0.1u 140u 0 0.2u
 let i5_ua = -1e6*i(V5)
