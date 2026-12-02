@@ -72,15 +72,16 @@ are not wired yet.
 | --- | --- | --- | --- | --- |
 | 1 | DRC, PDK deck, nothing beyond die coverage: `s16_core` | `drc.sh` | `macros/s16_core/verification/drc/s16_core.drc.lyrdb` | PASS: 743 rules, 0 [V] |
 | 2 | the same, `s16_bg` | `drc.sh` | `macros/s16_bg/verification/drc/s16_bg.drc.lyrdb` | PASS: 743 rules, 0 [V] |
-| 3 | DRC with the art merged in (`slot_16`) | `drc.sh`, and `DECKS=all` | `macros/slot_16/verification/drc/`, `drc_all/`; the art file alone: `drc_base/`, `drc_base_all/` | PASS: 743 rules, 0 (art alone: 0); full deck (777 rules) only die coverage: DCF.1a 5 (art alone 1), DCF.1b, PL.8, M1.4 to M5.4, MT.3 1 each; no antenna item [V] |
+| 3 | DRC with the art merged in (`slot_16`) | `drc.sh`, and `DECKS=all` | `macros/slot_16/verification/drc/`, `drc_all/`; the art file alone: `drc_base/`, `drc_base_all/` | PASS: 743 rules, 0 (art alone: 0); full deck (777 rules) only die coverage: DCF.1a 7 (art alone 1), DCF.1b, PL.8, M1.4 to M5.4, MT.3 1 each; no antenna item [V] |
 | 4 | Nothing of the circuits on Metal4 / Metal5 in the box; shield over the circuits, tied to ground, no via to the art | `check_box.py` | `macros/slot_16/verification/check_box.txt` | PASS: Metal5 in the box = the art's (XOR 0), Via4 0, Metal4 in the box 16730 um2 = the shield only, 47 Via3 all under it [V] |
 | 5 | LVS `s16_core` (KLayout, `combine`, `check_ports`) | `lvs.sh` | `macros/s16_core/verification/lvs/s16_core.lvs.log` | PASS: "Congratulations! Netlists match." Negative test (d0 / d1 labels swapped): fails as it should (`lvs_negative/`) [V] |
 | 6 | LVS `s16_core`, Magic + netgen on the hierarchy (common rules: Dualgate per cell) | `sak-drc.sh -m`, `sak-lvs.sh` | `macros/s16_core/verification/magic/` | PASS: Magic DRC COUNT 0; "Circuits match uniquely"; all 203 MOS extracted as 6 V devices [V] |
 | 7 | LVS `s16_bg`, KLayout and Magic + netgen | `lvs.sh`, `sak-*` | `macros/s16_bg/verification/lvs/`, `magic/` | PASS: "Netlists match"; Magic DRC 0; "Circuits match uniquely" [V] |
-| 8 | LVS of both blocks with the channel wiring (`s16_analog`) | `lvs.sh` | `macros/slot_16/verification/lvs_s16_analog/s16_analog.lvsdb` | PASS: "Netlists match" (ground of `s16_bg` joined through the substrate only, see 4) [V] |
+| 8 | LVS of both blocks with the channel wiring (`s16_analog`) | `lvs.sh` | `macros/slot_16/verification/lvs_s16_analog/s16_analog.lvsdb` | PASS: "Netlists match" (`s16_bg`'s ground tied to the shield in metal: channel Metal3, Via3, Metal4 bar) [V] |
 | 9 | Extraction and the block's deck on the extracted netlist, typical | `kpex`, `tb_s16_core.py` | `macros/s16_core/verification/pex/s16_core_kpex25d_CC.spice`, `verification/sim/tb_*.txt` | PASS: 204 MOS, 383 coupling capacitors; DC = reference; start-up after a 1 us supply ramp, t90 of iout1 1.48 us extracted vs 1.10 us reference (OA, 3.0 V), 0.89 / 0.89 us (bandgap) [V]. kpex's internal LVS runs without `combine` and reports a mismatch; irrelevant to the extracted netlist [V] |
 | 10 | Supplies, ground tie, pad nets `iout1` / `iout2`, bus resistors, bypass capacitors in `slot_16` (items 1, 2, 4) | `slot16_top.py`, `drc.sh`, `check_box.py`, `lvs.sh` on `slot_16` (flat reference with the 63 wrapper pins) | `macros/slot_16/verification/drc/`, `drc_all/`, `check_box.txt`, `lvs_slot_16/slot_16.lvs.log` | PASS: DRC 743 rules 0; full deck only die coverage (DCF.1a 7, art alone 1); box check PASS; "Netlists match" [V] |
 | 11 | Extraction of `s16_bg`; joint corners on both blocks extracted | `kpex`, `tb_corners.py` | `macros/s16_bg/verification/pex/s16_bg_kpex25d_CC.spice`, `macros/slot_16/verification/sim/corners_*.txt` | section 1 |
+| 12 | Mismatch Monte Carlo on both blocks, extracted and reference (typical, 27 C, 3.3 V, 200 seeds per mode, g2-slot's method) | `tb_mc.py` | `macros/slot_16/verification/sim/mc_extracted.txt`, `mc_reference.txt` (+ `.json`) | extracted / reference: OA iout1 4.889 / 4.890 uA, sigma 9.48 / 9.51 %; bandgap 5.116 / 5.120 uA, sigma 1.77 / 1.82 %; iout1 vs iout2 sigma 0.64 / 0.66 % (OA), 0.67 / 0.70 % (bandgap); vcm_rb sigma 19.35 / 20.14 mV; vref_rb sigma 26.94 / 27.71 mV (OA), 7.29 / 8.66 mV (bandgap). g2-slot's schematic run (n = 60, `docs/migration/g2-slot/results/mc_*.txt`): 9.87 %, 1.67 %, 0.74 / 0.78 %, 19.37 mV, 29.41 mV. The layout adds nothing measurable [V] |
 
 Stretto (task method 2): the primitives are placed with their own rings (no ring merged); the only sharing is the
 ground through the shield stacks. Not done: merging rings / dummies between neighbours; under the art it buys nothing
@@ -109,8 +110,7 @@ the box needs (38 % is free), so it was left for after the supply and control wi
 1. **Control row not drawn** (blocked on a gate-level `s16_mode` decoder of `macros/glue` cells and the choice between
    `sw_lvl_shift` and the fail-safe `ls_up_fs`); with it the pad nets `vcm`, `vref`, `en_3v3`, `en_3v3_b`, `outp`,
    `outn`, `vinp`, `vinn`, the slot sides of RB0..RB3, the `vdd_3v3` / `vss_3v3` supplies and the digital pins.
-2. Mismatch runs on the extracted netlists: not done.
-3. The output pad's pin positions are the dummy ones; when they are final, change `PAD_PINS` and rerun
+2. The output pad's pin positions are the dummy ones; when they are final, change `PAD_PINS` and rerun
    `slot16_top.py`.
 
 ## 5. Files
@@ -119,7 +119,7 @@ the box needs (38 % is free), so it was left for after the supply and control wi
 | --- | --- |
 | block layouts | `macros/s16_core/layout/klayout/`, `macros/s16_bg/layout/klayout/`, `macros/slot_16/layout/klayout/` |
 | LVS references | `macros/s16_core/netlist/source/s16_core.cdl` / `.spice`, `macros/s16_bg/netlist/source/`, `macros/slot_16/netlist/source/s16_analog.*` |
-| scripts | `scripts/l2_slot/` (`prims.py`, `extra_prims.py`, `router.py`, `s16_core.py`, `s16_core_ref.py`, `s16_bg.py`, `slot16_top.py`, `drc.sh`, `lvs.sh`, `lvs_diff.py`, `check_box.py`, `tb_s16_core.py`, `idd_split.py`, `tb_corners.py`) |
+| scripts | `scripts/l2_slot/` (`prims.py`, `extra_prims.py`, `router.py`, `s16_core.py`, `s16_core_ref.py`, `s16_bg.py`, `slot16_top.py`, `drc.sh`, `lvs.sh`, `lvs_diff.py`, `check_box.py`, `tb_s16_core.py`, `idd_split.py`, `tb_corners.py`, `tb_mc.py`) |
 | documents | `docs/migration/l2-slot/FLOORPLAN.md`, `BACKANNOTATION.md`, this file |
 | run log, tool logs | branch `sudel_buecher`, `sudelbuecher/logs/migration/l2-slot/` |
 
@@ -161,4 +161,8 @@ python3 scripts/l2_slot/tb_corners.py macros/s16_core/verification/pex/s16_core_
   macros/s16_bg/verification/pex/s16_bg_kpex25d_CC.spice macros/slot_16/verification/sim/corners_extracted.json extracted
 python3 scripts/l2_slot/tb_corners.py macros/s16_core/netlist/source/s16_core.spice \
   macros/s16_bg/netlist/source/s16_bg.spice macros/slot_16/verification/sim/corners_reference.json reference
+python3 scripts/l2_slot/tb_mc.py macros/s16_core/verification/pex/s16_core_kpex25d_CC.spice \
+  macros/s16_bg/verification/pex/s16_bg_kpex25d_CC.spice macros/slot_16/verification/sim/mc_extracted.json extracted 200
+python3 scripts/l2_slot/tb_mc.py macros/s16_core/netlist/source/s16_core.spice \
+  macros/s16_bg/netlist/source/s16_bg.spice macros/slot_16/verification/sim/mc_reference.json reference 200
 ```
