@@ -6,7 +6,7 @@
     "blocks": [],
     "slot_src": {
      "blob_at_commit": "3de52c69e8b25ee2e19b69d176141f9f22f5e25b",
-     "commit": "3371abdcf31bad52345d6ccec2d3947252e4844d",
+     "commit": "855669aacf9924cd75fd89bb283015a1c1e724b2",
      "path": "macros/slot_16/layout/klayout/slot_16.gds",
      "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
      "sha256": "4da547608c4f7b22e34c728348e964c6a143af52f61fc4a3fac2953e35c8b993",
@@ -22,10 +22,10 @@
     "commit": null,
     "path": "/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views_both/gds/gf180mcu_IOPadDiff2Single.gds",
     "repo": null,
-    "sha256": "045cb24de4d0b14780b8ec44ef404a9668e2f4134cfe4c2be097c4bae1db2f51",
+    "sha256": "be0a3511ed8ed60edbe47167f201eff3ff073cb9f78fa33650b1d2404206309b",
     "uncommitted_changes": null
    },
-   "sha256": "31637d5c223821118fb6f830bef09db6888022cf347e760d009ba7b6a8c644d4"
+   "sha256": "c02840bd459d0ee71fd9d6256e1aaaec2202e3a4b6b27a4fbf42f515a3d15193"
   },
   "pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.lef": {
    "how": "byte copy",
@@ -103,7 +103,7 @@
  "inputs": {
   "blocks": {
    "blob_at_commit": "624afd6645490f97cf3c08c0d23a847b406e7927",
-   "commit": "3371abdcf31bad52345d6ccec2d3947252e4844d",
+   "commit": "855669aacf9924cd75fd89bb283015a1c1e724b2",
    "file": "handoff/slot_blocks.json",
    "path": "handoff/slot_blocks.json",
    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
