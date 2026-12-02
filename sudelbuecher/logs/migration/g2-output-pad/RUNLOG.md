@@ -73,3 +73,19 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
 - A chain loop survived `pkill -f accept.py ...` (only its python child died) and ran mc and a duplicate drive;
   killed by PID. Its mc ran on the present netlist and is kept.
 - Running: vref window, drive, track; then the g1-test-decks deck at vref 1.12 V.
+
+## 2026-12-01 night .. 2026-12-02
+
+- Container restarts lost the background runs twice; relaunched OA tracking + deck as one chain (2 h limit).
+- `trackoa` finished (135 runs, `verification/sim/results/track_oa.csv`, commit 7df8282): with the slot's OA reference
+  (macros/oa_core_pd + bias_dist_pd) I_Q 169..252 uA and ring 252..367 uA at 3.3 V over 45 joint corners (inside
+  150..300 / <= 400); 160..246 / 241..360 at 3.0 V; 197..278 / 285..397 at 5.0 V. Reported to the coordinator.
+- Deck (`run_deck.py ... --model design`, vref 1.12 V) stopped by the 2 h limit at about 95 % (enable_3v3 13/18,
+  enable_5v0 0/18, pd_5v0 94/96, drive_5v0 9/10). The enable runs that finished wrote "0 0 0".
+- Cause 1 (design): disabled pad leaves iref open (XTGN off); the deck's ideal 5 uA source (iref_on = 1 during
+  en low) drives the node to 73 kV. Fix: XTDI (nfet 1u / 0.7u, iref -> vss on en_b) in bias_tree_pd: iref 12 mV.
+- Cause 2 (numerics): with the fix, the disabled-state transient still stops ("timestep too small", ~100 ns, before
+  the enable edge, solver names b.xdut.xls.bls#branch); no node moves more than nV. The same case with CMA / CMB as
+  linear 0.8 pF caps runs through (t_on 0.71 us, glitch -344 mV, I_ring 292 uA, tt -40 C 3.0 V): the voltage-dependent
+  cap_nmos_06v0_b model (C = f(tanh(v)), internal branch currents ~1e9 A) is involved. Testing integration method /
+  reltol variants (debug files in /home/user/work/en_dbg, not kept).
