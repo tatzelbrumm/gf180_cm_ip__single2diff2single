@@ -126,3 +126,7 @@
   gen_padframe.tcl places rails-only fill10 (generated inline from the PDK fill10) there. All in parse_config.py.
 - Byte test identical on both; overlap refused; cm 4,4: config/padframe/wrappers pass, pad positions unchanged, 16 rails
   cells, labels unchanged, abutment check ok, 18 unbroken bands. Patches fold_on_* (git am checked). Report 6.5b.
+
+## 2026-12-02 (about 03:20 to 03:45 UTC): both pad forms
+
+- absorb= accepts a 75 um pad (frame rails) or a 75+10(lo+hi) um pad with own rails (fillers only left out). Byte tests identical; committed 4,4 unchanged; mixed test (155 um test cell + 75 um pad) placed as expected, labels unchanged. Patches twoform_on_*; report 6.5c.
