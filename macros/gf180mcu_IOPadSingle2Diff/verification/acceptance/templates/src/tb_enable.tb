@@ -2,7 +2,7 @@
 ** BLOCK NGSPICE
 .include CACE{DUT_path}
 .temp CACE{temp}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-12 gmin=1e-12
+.options savecurrents method=gear reltol=1e-4
 .option warn=1
 .control
 save v(outp) v(outn) v(vcm) i(VDVDD)

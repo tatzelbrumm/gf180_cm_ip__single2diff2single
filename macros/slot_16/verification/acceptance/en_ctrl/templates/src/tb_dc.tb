@@ -21,9 +21,9 @@ R5 v5s vdd5 {s5 ? 1e-3 : 1e3}
 Ven enable 0 dc {en*3.3}
 Vrs refsel 0 dc {rs*3.3}
 * ---- loads: two pad gates and routing (50 fF, IHP) and the pads' weak pull-downs on en_3v3 (assumption: 1 GOhm)
-Cen en_3v3 0 CACE[CACE{cload=50}*1e-15]
+Cen en_3v3 0 CACE{cload=50e-15}
 Rpd en_3v3 0 1e9
-Cenb en_3v3_b 0 CACE[CACE{cload=50}*1e-15]
+Cenb en_3v3_b 0 CACE{cload=50e-15}
 Csel sel_bg 0 50f
 * ---- expected values per case (for the checks; no connection to the DUT)
 Vxen xen 0 dc {((cs == 0) || (cs == 2)) ? v3 : 0}
@@ -34,7 +34,7 @@ XDUT vdd3 vdd5 0 enable refsel en_3v3 en_3v3_b sel_bg en_ctrl
 ** BLOCK NGSPICE
 .include CACE{DUT_path}
 .temp CACE{temp}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12
+.options savecurrents method=gear reltol=1e-4
 .option warn=1
 .control
 save all
