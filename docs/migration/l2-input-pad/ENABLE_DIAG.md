@@ -50,7 +50,7 @@ down to -73.9 V:
 | run_02 | corner_mos=ff temp=-40 vdd=3.0 | 7.79073E-07 | 1.87812 | -16.906 | 0.500108 | 9.65367E-05 |
 | run_03 | corner_mos=ss temp=-40 vdd=5.5 | 0 | 0.000571352 | -0.0210003 |  |  |
 | run_04 | corner_mos=typical temp=-40 vdd=5.5 | 0 | 0.000631933 | -73.8274 |  |  |
-| run_05 | corner_mos=ff temp=-40 vdd=5.5 |  |  |  |  |  |
+| run_05 | corner_mos=ff temp=-40 vdd=5.5 | 0 | 0.000572969 | -16.8277 |  |  |
 | run_06 | corner_mos=ss temp=27 vdd=3.0 | 0 | 0.000710524 | -11.5948 |  |  |
 | run_07 | corner_mos=typical temp=27 vdd=3.0 | 7.91474E-07 | 0.263916 | -2.08538 | 0.500187 | 9.5571E-05 |
 | run_08 | corner_mos=ff temp=27 vdd=3.0 | 7.85789E-07 | 0.35593 | -0.948384 | 0.50007 | 9.65805E-05 |
