@@ -224,3 +224,17 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   s16_analog LVS is void as a design check; references now to be generated from the design netlists. The input pad's
   reference was also hand-transcribed; now proven equivalent. Output pad already had lvs_equiv.py.
 - g1-test-decks: pad_ref_rb vcm limits to the coordinator window, round-trip design model, first-interval range edge.
+
+## 2026-12-02 09:20–11:20 UTC
+
+- Merged after rerun: g1-test-decks (vcm/vref interface windows in pad_ref_rb, round-trip design models 23/0,
+  edge interpolation); l2-slot complete slot_16 (control row, pad nets, pull-downs; references now in netlist/lvs/
+  after its write_ref had overwritten the design-netlist path; equivalence MATCH + 5 negatives; pin fix 0.015 um);
+  l2-output-pad final pad (155 um), PDK-cell copy fix, DVSS/VSS separation (ISOSUB); g2-output-pad back-annotation
+  1/2; l1-nmos-arrays BN fix.
+- Coordinator error: an ACCEPTANCE entry for l2-slot said "merged" before the merge (conflict); corrected in place.
+- Fork: new branches absorb-fill10 (one file vs Tim's main fd1c3ba) and absorb-fill10-example; plain-text examples
+  for the owner (unmodified config: generated files identical; absorb=4,4: only gen_padframe.tcl changes).
+- vref interface window set from the input pad's working range. Owner items: vcm constant vs rising, replica Ib,
+  control currents, output pad offset sigma 8.2 mV vs +-20 mV, 135 um pads.
+- h-harness run 7 restarted 11:06 UTC with both real pads (DVSS separate); drc-final ~15:40 UTC.
