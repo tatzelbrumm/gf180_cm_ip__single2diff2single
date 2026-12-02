@@ -1,5 +1,5 @@
 reference: macros/slot_16/netlist/lvs/slot_16.cdl
-source: macros/slot_16/netlist/source/slot_16.spice, macros/oa_core_pd/netlist/source/oa_core_pd.spice, macros/bg_core_pd/netlist/source/bg_core_pd.spice, macros/bias_dist_pd/netlist/source/bias_dist_pd.spice, macros/pad_ref_rb/netlist/source/pad_ref_rb.spice, macros/s16_ctrl/netlist/source/s16_ctrl.spice, macros/glue/std_inv_2/netlist/schematic/std_inv_2_klayout.cdl, macros/glue/std_nand2_2/netlist/schematic/std_nand2_2_klayout.cdl, macros/glue/std_nor2_2/netlist/schematic/std_nor2_2_klayout.cdl, macros/glue/ls_up_fs/netlist/schematic/ls_up_fs_klayout.cdl, macros/glue/xgate/netlist/schematic/xgate_klayout.cdl, macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_klayout.cdl at origin/migration (8334122)
+source: macros/slot_16/netlist/source/slot_16.spice, macros/oa_core_pd/netlist/source/oa_core_pd.spice, macros/bg_core_pd/netlist/source/bg_core_pd.spice, macros/bias_dist_pd/netlist/source/bias_dist_pd.spice, macros/pad_ref_rb/netlist/source/pad_ref_rb.spice, macros/s16_ctrl/netlist/source/s16_ctrl.spice, macros/glue/std_inv_2/netlist/schematic/std_inv_2_klayout.cdl, macros/glue/std_nand2_2/netlist/schematic/std_nand2_2_klayout.cdl, macros/glue/std_nor2_2/netlist/schematic/std_nor2_2_klayout.cdl, macros/glue/ls_up_fs/netlist/schematic/ls_up_fs_klayout.cdl, macros/glue/level_shift_5v/netlist/schematic/level_shift_5v_klayout.cdl, macros/glue/xgate/netlist/schematic/xgate_klayout.cdl, macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_klayout.cdl at origin/migration (2475ada6)
 ref: dummy pfet_06v0 MXa_Xc_DOAE (vdd_5v0 vdd_5v0 vdd_5v0 vdd_5v0)
 ref: off device (gate = bulk = one diffusion, V_GS = 0) pfet_06v0 MXa_Xc_DOAP0 (Xa/Xc/vpg_oa vdd_5v0 vdd_5v0 vdd_5v0)
 ref: dummy nfet_06v0 MXa_Xc_DNPR (Xa/Xc/vres Xa/Xc/vnc Xa/Xc/vres vss_5v0)
@@ -22,14 +22,6 @@ ref: dummy ppolyf_u_1k_6p0 RXrb_R0 (vss_5v0 vss_5v0)
 ref: dummy ppolyf_u_1k_6p0 RXrb_R1 (vss_5v0 vss_5v0)
 ref: dummy ppolyf_u_1k_6p0 RXrb_R6 (vss_5v0 vss_5v0)
 ref: dummy ppolyf_u_1k_6p0 RXrb_R7 (vss_5v0 vss_5v0)
-ref: dummy pfet_06v0 MXctrl_XLE_XL_CX (vdd_5v0 Xctrl/XLE_XL/x vdd_5v0 vdd_5v0)
-ref: dummy pfet_06v0 MXctrl_XLO_XL_CX (vdd_5v0 Xctrl/XLO_XL/x vdd_5v0 vdd_5v0)
-ref: dummy pfet_06v0 MXctrl_XLS_XL_CX (vdd_5v0 Xctrl/XLS_XL/x vdd_5v0 vdd_5v0)
-ref: dummy pfet_06v0 MXctrl_XLLD_XL_CX (vdd_5v0 Xctrl/XLLD_XL/x vdd_5v0 vdd_5v0)
-ref: dummy pfet_06v0 MXctrl_XLLX_XL_CX (vdd_5v0 Xctrl/XLLX_XL/x vdd_5v0 vdd_5v0)
-ref: dummy pfet_06v0 MXctrl_XLSB_XL_CX (vdd_5v0 Xctrl/XLSB_XL/x vdd_5v0 vdd_5v0)
-ref: dummy pfet_06v0 MXctrl_XLBD_XL_CX (vdd_5v0 Xctrl/XLBD_XL/x vdd_5v0 vdd_5v0)
-ref: dummy pfet_06v0 MXctrl_XLRC_XL_CX (vdd_5v0 Xctrl/XLRC_XL/x vdd_5v0 vdd_5v0)
 ref: merged 8 parallel pnp_05p00x05p00 (vss_5v0 vss_5v0 Xa/Xb/e2)
 ref: merged 2 parallel pfet_03v3 (vdd_3v3 dig_in3 Xctrl/XM_d3_b vdd_3v3)
 ref: merged 2 parallel nfet_03v3 (Xctrl/XM_d3_b dig_in3 vss_5v0 vss_5v0)
@@ -143,7 +135,7 @@ ref: port dig_in22 has no device, dropped
 ref: port dig_in23 has no device, dropped
 ref: port reset has no device, dropped
 ref: port clk has no device, dropped
-ref: 581 devices flat, 360 after reduction, 37 ports; by type {'pfet_06v0': 153, 'nfet_06v0': 79, 'cap_nmos_06v0_b': 3, 'ppolyf_u_1k_6p0': 9, 'pnp_05p00x05p00': 2, 'pfet_03v3': 45, 'nfet_03v3': 45, 'pfet_05v0': 12, 'nfet_05v0': 12}
+ref: 501 devices flat, 288 after reduction, 37 ports; by type {'pfet_06v0': 41, 'nfet_06v0': 39, 'cap_nmos_06v0_b': 3, 'ppolyf_u_1k_6p0': 9, 'pnp_05p00x05p00': 2, 'pfet_03v3': 45, 'nfet_03v3': 45, 'nfet_05v0': 52, 'pfet_05v0': 52}
 src: 0 V join XC/Vbg5: en5 = bg5
 src: 0 V join XC/Vbg5b: en5_b = bg5_b
 src: 0 V join Vse0: en_3v3 = s16_an_0_en_3v3
@@ -153,14 +145,6 @@ src: 0 V join Vseb1: en_3v3_b = s16_an_1_en_3v3_b
 src: 0 V join Vsv0: vcm = s16_an_0_vcm
 src: 0 V join Vsv1: vcm = s16_an_1_vref
 src: 0 V join Vsr0: vref = s16_an_0_vref
-src: dummy pfet_06v0 XC/XLE/XL/MCX (vdd_5v0 XC/XLE/XL/x vdd_5v0 vdd_5v0)
-src: dummy pfet_06v0 XC/XLO/XL/MCX (vdd_5v0 XC/XLO/XL/x vdd_5v0 vdd_5v0)
-src: dummy pfet_06v0 XC/XLS/XL/MCX (vdd_5v0 XC/XLS/XL/x vdd_5v0 vdd_5v0)
-src: dummy pfet_06v0 XC/XLLD/XL/MCX (vdd_5v0 XC/XLLD/XL/x vdd_5v0 vdd_5v0)
-src: dummy pfet_06v0 XC/XLLX/XL/MCX (vdd_5v0 XC/XLLX/XL/x vdd_5v0 vdd_5v0)
-src: dummy pfet_06v0 XC/XLSB/XL/MCX (vdd_5v0 XC/XLSB/XL/x vdd_5v0 vdd_5v0)
-src: dummy pfet_06v0 XC/XLBD/XL/MCX (vdd_5v0 XC/XLBD/XL/x vdd_5v0 vdd_5v0)
-src: dummy pfet_06v0 XC/XLRC/XL/MCX (vdd_5v0 XC/XLRC/XL/x vdd_5v0 vdd_5v0)
 src: dummy pfet_06v0 XR/Xt/XMDPBN (vdd_5v0 XR/vbp vdd_5v0 vdd_5v0)
 src: dummy nfet_06v0 XR/Xt/XMDTN6 (vss_5v0 XR/ni vss_5v0 vss_5v0)
 src: dummy nfet_06v0 XR/Xt/XMDTN7 (vss_5v0 XR/ni vss_5v0 vss_5v0)
@@ -258,7 +242,7 @@ src: merged 2 parallel pfet_03v3 (vdd_3v3 XC/bd XC/XLBD/in_b vdd_3v3)
 src: merged 2 parallel nfet_03v3 (XC/XLBD/in_b XC/bd vss_5v0 vss_5v0)
 src: merged 2 parallel pfet_03v3 (vdd_3v3 XC/rc XC/XLRC/in_b vdd_3v3)
 src: merged 2 parallel nfet_03v3 (XC/XLRC/in_b XC/rc vss_5v0 vss_5v0)
-src: 559 devices flat, 360 after reduction, 37 ports; by type {'pfet_03v3': 45, 'nfet_03v3': 45, 'nfet_06v0': 79, 'pfet_06v0': 153, 'pfet_05v0': 12, 'nfet_05v0': 12, 'ppolyf_u_1k_6p0': 9, 'pnp_05p00x05p00': 2, 'cap_nmos_06v0_b': 3}
+src: 479 devices flat, 288 after reduction, 37 ports; by type {'pfet_03v3': 45, 'nfet_03v3': 45, 'nfet_05v0': 52, 'pfet_05v0': 52, 'pfet_06v0': 41, 'nfet_06v0': 39, 'ppolyf_u_1k_6p0': 9, 'pnp_05p00x05p00': 2, 'cap_nmos_06v0_b': 3}
 netgen: Final result: Circuits match uniquely.
 joined pins, source (0 V joins): [['s16_an_0_en_3v3', 's16_an_1_en_3v3'], ['s16_an_0_en_3v3_b', 's16_an_1_en_3v3_b'], ['s16_an_0_vcm', 's16_an_1_vref']]
 joined pins, reference table JOINED: [['s16_an_0_en_3v3', 's16_an_1_en_3v3'], ['s16_an_0_en_3v3_b', 's16_an_1_en_3v3_b'], ['s16_an_0_vref', 's16_an_1_vref']]
