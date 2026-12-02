@@ -193,3 +193,13 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
   4738bef) renamed to netlist/lvs/. Merged origin/migration (8334122), no conflicts; g2-slot's source / schematic
   folders identical to migration except those two renames. Rerun: slot LVS comparison match, s16_analog match,
   lvs_equiv_all MATCH + N1..N5 MISMATCH. Pushed 2a3113b; reported.
+
+## 2026-12-02 10:48 to 10:58 input-pad pin rule 332.355 - x
+
+- h-harness run 7: my rule y = 332.37 - x was 0.015 um off its wrapper (332.355 - x). PAD_PINS s16_an_0_* shifted
+  by -0.015 um at the source; slot rebuilt with SLOT_FIRST = the last good routing order (1 attempt instead of 7).
+  DRC 0, box PASS, LVS comparison match (4 joins), s16_analog match, lvs_equiv_all unchanged (MATCH, N1..N5 MISMATCH).
+- check_pad_pins.py: labels and pin rectangles against h-harness's package (c35f07d): PASS (13 / 13); the previous
+  slot FAILs on the 7 s16_an_0 labels. First version compared merged Metal3 incl. the routes; clipped to the pin
+  window at the edge. Noted to h-harness: its s16_an_0 rectangles are 0.265 um apart (Metal3 space 0.28).
+  Pushed f9fb151; told coordinator and h-harness.
