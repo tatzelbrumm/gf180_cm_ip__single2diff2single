@@ -28,6 +28,61 @@ def _chain():
     return dict(inst=inst, wires=wires, labels=labels)
 RCHAIN = _chain()
 
+def _dist():
+    """bias_dist_pd drawn from scratch (IHP's bias_dist_pd is another circuit): per leg an OA column (PO / POC) and a
+    bandgap column (PB / PBC) under the vdd rail, merged at d_k into the series switch PS_k; gate buses above the rows."""
+    inst, w, lab = [], [], []
+    XR = 2100                                    # right port column
+    xs_ = [400 + 480 * k for k in range(3)]
+    gate_bus = {"vpg_oa": -960, "vpg_bg": -940, "vpc_oa": -800, "vpcl": -820}
+    last = {}
+    def mos(n, x, y):
+        inst.append((n, x, y, 0, 0))
+    def pcol(x, top, bot, gtop, gbot):
+        """PMOS pair at (x,-880) / (x,-760): S to vdd, D-S joined, bulks on a trunk at x+40 to vdd, gates to buses"""
+        mos(top, x, -880); mos(bot, x, -760)
+        w.extend([(x + 20, -1000, x + 20, -910, "vdd"), (x + 20, -850, x + 20, -790),
+                  (x + 20, -880, x + 40, -880, "vdd"), (x + 20, -760, x + 40, -760, "vdd"), (x + 40, -1000, x + 40, -760, "vdd")])
+        for g, y in ((gtop, -880), (gbot, -760)):
+            if g in gate_bus:
+                w.append((x - 20, gate_bus[g], x - 20, y, g)); last[g] = max(last.get(g, 0), x - 20)
+            else:
+                lab.append((g, x - 40, y, 0)); w.append((x - 40, y, x - 20, y, g))
+    for k, x in enumerate(xs_):
+        xb = x + 200
+        pcol(x, f"PO{k}", f"POC{k}", "vpg_oa", "vpc_oa")
+        pcol(xb, f"PB{k}", f"PBC{k}", "vpg_bg", "vpcl")
+        w.extend([(x + 20, -730, x + 20, -700), (xb + 20, -730, xb + 20, -700), (x + 20, -700, xb + 20, -700)])
+        lab.append((f"d{k}", x + 120, -700, 0))
+        mos(f"PS{k}", x, -640)
+        yo = -480 - 40 * k
+        w.extend([(x + 20, -700, x + 20, -670), (x + 20, -640, x + 40, -640, "vdd"), (x + 40, -760, x + 40, -640, "vdd"),
+                  (x + 20, -610, x + 20, yo, f"iout{k}"), (x + 20, yo, XR, yo, f"iout{k}"), (x - 40, -640, x - 20, -640, f"en{k}_b")])
+        lab.append((f"en{k}_b", x - 40, -640, 0))
+    xv = 400 + 480 * 3
+    pcol(xv, "PBV", "PBCV", "vpg_bg", "vpc_bg")
+    w.extend([(xv + 20, -730, xv + 20, -440, "ivcm"), (xv + 20, -440, XR, -440, "ivcm")])
+    for g, y in gate_bus.items():
+        x0 = 60 if g != "vpcl" else 300
+        w.append((x0, y, last[g], y, g))
+    lab.append(("vpcl", 300, -820, 0))
+    w.append((60, -1000, xv + 60, -1000, "vdd"))
+    # bandgap cascode select (vpcl = vpc_bg when selbg, else pulled to vdd): pins labelled
+    inst.extend([("TSN", 200, -300, 0, 0), ("TSP", 200, -180, 0, 0), ("SPU", 360, -180, 0, 0)])
+    w.append((60, -100, 400, -100, "vss"))
+    pins = [("vdd", "iopin", 60, -1000, 0, 1), ("vss", "iopin", 60, -100, 0, 1), ("vpg_oa", "ipin", 60, -960, 0, 0),
+            ("vpc_oa", "ipin", 60, -800, 0, 0), ("vpg_bg", "ipin", 60, -940, 0, 0), ("vpc_bg", "ipin", 60, -420, 0, 0),
+            ("iout0", "opin", XR, -480, 0, 0), ("iout1", "opin", XR, -520, 0, 0), ("iout2", "opin", XR, -560, 0, 0),
+            ("ivcm", "opin", XR, -440, 0, 0), ("en0_b", "ipin", 60, -380, 0, 0), ("en1_b", "ipin", 60, -360, 0, 0),
+            ("en2_b", "ipin", 60, -340, 0, 0), ("selbg", "ipin", 60, -320, 0, 0), ("selbg_b", "ipin", 60, -300, 0, 0)]
+    boxes = ["P 10 5 320 -1040 2000 -1040 2000 -590 320 -590 320 -1040 {dash=6}",
+             "T {[L] legs 0..2: OA mirror PO / POC (gates vpg_oa / vpc_oa) or bandgap PB / PBC (vpg_bg / vpcl), merged at d_k, switch PS_k} 325 -1063.5 0 0 0.3 0.3 {layer=10}",
+             "T {[V] vcm leg PBV / PBCV (bandgap only)} 1600 -1100 0 0 0.3 0.3 {layer=10}",
+             "P 10 5 120 -400 460 -400 460 -110 120 -110 120 -400 {dash=6}",
+             "T {[S] select: vpcl = vpc_bg (selbg) or vdd} 125 -423.5 0 0 0.3 0.3 {layer=10}"]
+    return dict(inst=inst, wires=w, labels=lab, pins=pins, texts=boxes)
+DIST = _dist()
+
 SPECS = {
     "oa_core_pd": dict(
         template=T.format("oa_core_pd", "oa_core_pd"),
@@ -126,5 +181,16 @@ SPECS = {
         texts=note(["pad_ref_rb (gf180mcuD): replica bias of the pads, all on vdd_5v0: bias_tree_rb takes iref (5 uA) and makes ni / vbp / vbnc;",
                     "vcm_rb makes vcm from ivcm (a second 5 uA leg) through RVCM; vref_s2d_rb makes vref; bypass_rb holds both.",
                     PORTED.format("macros/pad_ref_rb/netlist/source/pad_ref_rb.spice")], y=-700),
+    ),
+    "bias_dist_pd": dict(
+        template=None,
+        src=f"{R}/macros/bias_dist_pd/netlist/source/bias_dist_pd.spice",
+        out=f"{R}/macros/bias_dist_pd/schematic/xschem/bias_dist_pd.sch",
+        add_pins=DIST["pins"], add_inst=DIST["inst"], add_wires=DIST["wires"], add_labels=DIST["labels"],
+        texts=DIST["texts"] + note(["bias_dist_pd (gf180mcuD): the slot's reference legs. Each leg k is a copy of the Oguey-Aebischer core's output",
+                                    "(PO / POC, 20 x / 5 x the core's unit) or of the bandgap core's (PB / PBC); the core that is off has its gates at",
+                                    "vdd, so only the selected column conducts. PS_k (gate en_k_b) connects the leg to iout_k. The bandgap cascode gate",
+                                    "vpcl is vpc_bg (selbg high) or vdd (SPU). PBV / PBCV: the vcm leg, always from the bandgap core.",
+                                    "Drawn after the style of the IHP sheets (no IHP counterpart: IHP's bias_dist_pd is a different circuit)."], y=-1260),
     ),
 }
