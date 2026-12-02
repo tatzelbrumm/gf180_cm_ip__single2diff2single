@@ -172,3 +172,11 @@ l2-slot resumed (was paused for the quota): layout move, BACKANNOTATION.md, extr
 missing (only its doc line had landed) and `custom_pads/tools/pad_edge_check.py` checked only x 0..75. Coordinator
 fixed both on `wide-custom-pads-cm` (new commits, ~04:50 UTC; `CHANGED_BUILD_FILES.md` row added). l2-input-pad
 removes 16 stray PR boundary shapes from the pad top cell. h-harness reruns on `wide-custom-pads-cm`.
+
+**2026-12-02 05:25 UTC.** l2-slot (`claude/l2-slot`, 04:45): bypass caps placed (rings tied to the shield in metal);
+s16_bg extracted; joint corners (120 runs) on extracted s16_core + s16_bg: iout 4.10..6.00 uA (OA, 3.0 V) /
+4.14..6.04 (5.5 V), bandgap selected 3.89..7.17 uA; vcm_rb 1.088..1.150 V (window 1.03..1.15 at 3.0 V, 1.03..1.25
+above: inside); vref_rb 0.461..0.852 V; slot I(vdd) 31.9..60.1 uA; extracted vs reference <= 0.002 uA / 0.21 mV.
+Control row blocked on the gate-level s16_mode decoder: g2-slot resumed for it (glue cells, `ls_up_fs` shifter).
+Fork `wide-custom-pads-cm`: `pad_abutment_check_custom.tcl` wide-pad support restored (h-harness finding).
+h-harness rerun on the fixed fork: real input pad edge check ok, pad-frame LVS match, one net per bus.
