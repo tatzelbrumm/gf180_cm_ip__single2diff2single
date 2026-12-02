@@ -8,7 +8,7 @@ Session `session_01XU3KH93H4vzCmnYLeojCq2`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 19:04; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-01 23:53; later turns are not in this file.
 
 ## Turn 1 — 18:32
 
@@ -1541,7 +1541,7 @@ cd /home/user/sudel/sudelbuecher/chatlog && grep -n "[redacted]" 2026-12-01_opus
 *[Set task 2 to completed.  
 Set task 3 to completed.]*
 
-*[Final redacted chat log export and push (in the cloud container).]*
+*[Final redacted chat log export and push (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -1558,6 +1558,1121 @@ open(p,'w').write(s); print('redacted',n)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH93H4vzCmnYLeojCq2" && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher; git push -q origin HEAD:sudel_buecher 2>&1|tail -1; git log --oneline -1; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -3; git log --oneline origin/claude/h-harness -1
+```
+
+</details>
+
+The hand-off package is built and has been through the quick harness steps. It is not tapeout-ready: `slot_16.gds` still has no circuit, because no slot circuit layout exists yet (the session that integrates the slot layout, `l2-slot`, had not started). I placed nothing unconnected into it.
+
+**What I left (branch `claude/h-harness`, at `ee1dade`, pushed)**
+- `handoff/gf180_cm_slot16/` has the same layout as the hand-off repo:
+  - `final/gds/slot_16.gds` is a byte copy of the art slot from `tatzelbrumm/gf180_cm_slot16` at `0033b25`.
+  - `pads/<pad>/` holds `.gds.gz`, `.lef` and `.spice` for both gutted pads, plus `pads.txt`.
+  - `PROVENANCE.json` and the README give source, commit and sha256 for every file. Rebuilding gives identical bytes.
+- `scripts/harness/` holds the package builder, a slot checker and a rerun script for the harness steps. The checker covers outline, 63 pins, art cells unchanged, no Metal5 under the art and Metal4 there only for the shield, nothing in the `aloisius_art` box. Synthetic bad blocks fail it as intended.
+- To add the slot circuits later: put one entry in `handoff/slot_blocks.json` and rerun the three commands in the SUMMARY.
+- `docs/OPERATING_LIMITS.md` is rewritten per supply. Pad numbers come from the pad devices alone and slot numbers from the slot schematics; the pad amplifier results are still pending.
+- `handoff/TIEOFFS.md` prepares the last step (which modes ship, tie-offs) without applying it.
+
+**Defect found and fixed (commit `aeab8ef`): the coordinator needs to merge it before any harness run**
+- The gutted-pad views on `migration` carried the core pins as point labels. When the harness generated the pad frame, it dropped all 13 slot-16 pins, so the slot wrapper had 50 pins instead of 63.
+- I changed the view generator to write rectangle labels over the pin stubs. This is a file owned by the pad-devices session, which is idle; I told the coordinator.
+- After the fix the wrapper has 63 pins, identical to `slot_16.gds`. The pad GDS and LEF views are unchanged.
+
+**Test build** (scratch clone of the harness fork, `custom_padframe` at `c66d733`, slot 16 only; nothing pushed to the fork or the hand-off repo)
+- The pad-frame and wrapper generation steps run clean.
+- `make setup-custom` finds both pads' files in the package. It still exits 1 for the PDK pad `asig_5p0`, which the harness notes already list as a known problem.
+- The full-chip GDS is assembled with fill. In both the pre-fill and final GDS, `slot_16` and both pads are identical to the package, and `slot_16` is placed once.
+- No fill lands in the `aloisius_art` box. Five fill squares land under `papst_text`, all in the gap between its two fill-blocking (NDMY) tiles, as the art session predicted.
+- The fork's pad checks pass: edge check ok for both pads, abutment check ok for both. It also flags the pads' three sub-cells (`custom_bad 3`), a known false alarm.
+
+**New open problem: the gutted pads fail the harness pad-frame LVS at cell level**
+- The top-level result is the same as with the placeholder pads in harness run 4 (same `vdd3v3`/`vss3v3` mismatch, nothing at slot 16).
+- Inside each gutted pad, the DVDD, DVSS and VDD rail pieces are no longer joined, so the pad cells compare as 12 vs 10 nets (input pad) and 13 vs 11 (output pad). The neighbouring pads join them at the top.
+- To fix: either straps inside the pads (pad layout sessions) or `extract unique notopports` in the harness (the harness owner's decision). I sent this to the coordinator.
+
+The full-chip DRC (about 5 h) and the chip LVS were not run. Logs and a run log are in `sudelbuecher/logs/migration/h-harness/` on `sudel_buecher`. The chat log is exported there too, with an address fragment redacted.
+
+## Turn 2 — 19:04
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>3 unread notifications (message from another Claude session: 3)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (32 lines of output).]*
+
+*[Merge migration, read view generator head (in the cloud container; 114 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge -q --no-edit origin/migration 2>&1 | tail -2; git log --oneline -3; sed -n 1,75p macros/gf180_cm_io/scripts/make_harness_views.py; sed -n '/^def write_spice_verilog/,$p' macros/gf180_cm_io/scripts/make_harness_views.py
+```
+
+</details>
+
+*[Inspect slot pin shapes and pad core edge Metal2 (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+l=db.Layout(); l.read("handoff/gf180_cm_slot16/final/gds/slot_16.gds"); t=l.cell("slot_16")
+w=db.Layout(); w.read("/var/tmp/hh/harness/gds/slot16_wrapper.gds"); wt=w.cell("slot16_wrapper")
+for name,(L,c) in (("slot",(l,t)),("wrapper",(w,wt))):
+    for li in L.layer_indexes():
+        i=L.get_info(li)
+        sh=[s for s in c.shapes(li).each()]
+        txt=[s for s in sh if s.is_text() and s.text.string.startswith("s16_an_0_outp")]
+        for s in txt:
+            p=s.text
+            # shapes on drawing layer containing point
+            dl=L.find_layer(i.layer,0)
+            hits=[x.dbbox() for x in c.shapes(dl).each() if not x.is_text() and x.bbox().contains(db.Point(p.x,p.y))]
+            print(name,i,p.string,p.x*L.dbu,p.y*L.dbu,hits)
+    print(name,"top-level shape layers",[(str(L.get_info(li)),sum(1 for s in c.shapes(li).each() if not s.is_text())) for li in L.layer_indexes()])
+# metal2 near top edge in pads
+for c in ("gf180_cm_io__asig_in","gf180_cm_io__asig_out"):
+    p=db.Layout(); p.read(f"macros/gf180_cm_io/harness/gf180_cm_io/gds/{c}.gds"); pt=p.cell(c)
+    r=db.Region(pt.begin_shapes_rec(p.find_layer(36,0))) & db.Region(db.DBox(0,346,75,350).to_itype(p.dbu))
+    print(c,"M2 near core edge:",[str(x.bbox().to_dtype(p.dbu)) for x in r.merged().each()])
+EOF
+```
+
+</details>
+
+*[Read fork's dummy slot generator (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/hh/harness && ls dummies/slot_16/; grep -n "def \|deep\|DEPTH\|2\.0\|extend\|grow" dummies/slot_16/make_slot16_dummy.py | head -30
+```
+
+</details>
+
+*[Read dummy generator source (in the cloud container; 54 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/hh/harness && cat dummies/slot_16/make_slot16_dummy.py
+```
+
+</details>
+
+*[Add wrapper re-pin mode to builder and checker (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/harness/check_slot16.py"; s=open(p).read()
+s=s.replace('''Usage:  python3 -I scripts/harness/check_slot16.py <slot_16.gds> <source slot_16.gds> [<blocks.json>]
+''','''Usage:  python3 -I scripts/harness/check_slot16.py <slot_16.gds> <source slot_16.gds> [<blocks.json> [<slot16_wrapper.gds>]]
+
+With a wrapper (pin-list variant): the pins are compared with those the wrapper asks for (pin_targets()), and the
+source comparison leaves out the top-level pin layers (42/0, 42/10, 81/0, 81/10 of slot_16, which hold only pins).
+''')
+s=s.replace('''def dbox(lay, b):''','''PIN_LAYERS = [((42, 0), (42, 10)), ((81, 0), (81, 10))]
+STUB = 2.0  # um: as dummies/slot_16/make_slot16_dummy.py of the harness fork (branch custom_padframe)
+
+
+def pin_targets(wrapper_gds):
+    """[(shape layer, label layer, DBox, name, DPoint)] for every labelled pin of slot16_wrapper: the wrapper's pin
+    shape, reaching STUB um further into the slot, and its label (the rule of make_slot16_dummy.py)."""
+    w = db.Layout(); w.read(wrapper_gds)
+    wc = w.cell("slot16_wrapper")
+    bbox = wc.dbbox()
+    out = []
+    for (ml, md), (ll, ld) in PIN_LAYERS:
+        wm, wl = w.find_layer(ml, md), w.find_layer(ll, ld)
+        if wm is None or wl is None:
+            continue
+        rects = [it.shape().dbox.transformed(it.dtrans()) for it in wc.begin_shapes_rec(wm).each() if it.shape().is_box()]
+        for it in wc.begin_shapes_rec(wl).each():
+            sh = it.shape()
+            if not sh.is_text():
+                continue
+            t = sh.dtext.transformed(it.dtrans())
+            hit = [r for r in rects if r.contains(t.position())]
+            if len(hit) != 1:
+                raise SystemExit(f"wrapper label {t.string}: {len(hit)} pin shapes on {ml}/{md}")
+            r = hit[0]
+            if r.left <= bbox.left + 1e-6:
+                r = db.DBox(r.left, r.bottom, r.right + STUB, r.top)
+            elif r.right >= bbox.right - 0.05:
+                r = db.DBox(r.left - STUB, r.bottom, r.right, r.top)
+            else:
+                raise SystemExit(f"wrapper label {t.string}: pin shape {r} at neither edge")
+            out.append(((ml, md), (ll, ld), r, t.string, t.position()))
+    return out
+
+
+def strip_pin_layers(lay, cell):
+    """Remove the top-level shapes and labels of the pin layers of cell."""
+    for pair in PIN_LAYERS:
+        for k in pair:
+            li = lay.find_layer(*k)
+            if li is not None:
+                cell.shapes(li).clear()
+
+
+def dbox(lay, b):''')
+s=s.replace('''def check(slot_gds, src_gds, blocks):''','''def check(slot_gds, src_gds, blocks, wrapper_gds=None):''')
+s=s.replace('''    # pins
+    ta, tb = texts(lay, top), texts(src, stop)
+    rec("pins", ta == tb, f"{len(ta)} labels in slot_16, {len(tb)} in source, "
+        f"missing {sorted(tb - ta)[:5]}, extra {sorted(ta - tb)[:5]}")
+''','''    # pins
+    ta = texts(lay, top)
+    if wrapper_gds is None:
+        tb = texts(src, stop)
+        rec("pins", ta == tb, f"{len(ta)} labels in slot_16, {len(tb)} in source, "
+            f"missing {sorted(tb - ta)[:5]}, extra {sorted(ta - tb)[:5]}")
+    else:
+        tg = pin_targets(wrapper_gds)
+        tb = {(n, ll[0], ll[1], int(round(pt.x / lay.dbu)), int(round(pt.y / lay.dbu))) for _, ll, _, n, pt in tg}
+        shp_ok = []
+        for ml, _, r, n, _ in tg:
+            li = lay.find_layer(*ml)
+            have = [sh.dbox for sh in top.shapes(li).each() if sh.is_box() and sh.dbox == r] if li is not None else []
+            shp_ok.append(len(have) == 1)
+        rec("pins", ta == tb and all(shp_ok),
+            f"{len(ta)} labels in slot_16, {len(tb)} asked for by the wrapper {wrapper_gds}; missing "
+            f"{sorted(tb - ta)[:5]}, extra {sorted(ta - tb)[:5]}; pin shapes as the wrapper rule: "
+            f"{sum(shp_ok)}/{len(shp_ok)}")
+''')
+s=s.replace('''    for i in blk_inst:
+        i.delete()
+    d = xor_layouts(cp, ct, src, stop)
+    rec("source", not d, f"slot without the {len(names)} block instance(s) {names} vs source: XOR {d or 0}")''','''    for i in blk_inst:
+        i.delete()
+    note = ""
+    if wrapper_gds is not None:
+        src2 = db.Layout(); src2.read(src_gds)
+        strip_pin_layers(cp, ct); strip_pin_layers(src2, src2.cell("slot_16"))
+        d = xor_layouts(cp, ct, src2, src2.cell("slot_16"))
+        note = ", top-level pin layers left out"
+    else:
+        d = xor_layouts(cp, ct, src, stop)
+    rec("source", not d, f"slot without the {len(names)} block instance(s) {names} vs source{note}: XOR {d or 0}")''')
+s=s.replace('''    blocks = json.load(open(sys.argv[3])).get("blocks", []) if len(sys.argv) > 3 else []
+    rep = check(sys.argv[1], sys.argv[2], blocks)''','''    blocks = json.load(open(sys.argv[3])).get("blocks", []) if len(sys.argv) > 3 else []
+    rep = check(sys.argv[1], sys.argv[2], blocks, sys.argv[4] if len(sys.argv) > 4 else None)''')
+open(p,"w").write(s)
+
+p="scripts/harness/build_handoff.py"; s=open(p).read()
+s=s.replace('''        [--blocks handoff/slot_blocks.json] \\
+        --out handoff/gf180_cm_slot16''','''        [--blocks handoff/slot_blocks.json] [--pad-pins <pins.json> --wrapper <slot16_wrapper.gds>] \\
+        --out handoff/gf180_cm_slot16
+
+Pin-list variant: --wrapper is the slot16_wrapper.gds the harness made (make config padframe wrappers gds-slots) with
+the variant's pad views; the slot's pins are then replaced by the wrapper's (rule of the fork's make_slot16_dummy.py:
+the wrapper's pin shape, 2 um further into the slot, same label). --pad-pins is the JSON the variant's views were made
+from ({"<pad>": [[pin, direction], ...]}); it only names the pads' core-side pins for pads.txt and the checks.''')
+s=s.replace('''def assemble_slot(slot_src, blocks, out_gds):
+    if not blocks:
+        shutil.copyfile(slot_src, out_gds)
+        return
+    lay = db.Layout()
+    lay.read(slot_src)
+    top = lay.cell("slot_16")''','''def assemble_slot(slot_src, blocks, out_gds, wrapper=None):
+    if not blocks and not wrapper:
+        shutil.copyfile(slot_src, out_gds)
+        return
+    lay = db.Layout()
+    lay.read(slot_src)
+    top = lay.cell("slot_16")
+    if wrapper:
+        check_slot16.strip_pin_layers(lay, top)
+        for ml, ll, r, name, pt in check_slot16.pin_targets(wrapper):
+            top.shapes(lay.layer(*ml)).insert(r)
+            top.shapes(lay.layer(*ll)).insert(db.DText(name, db.DTrans(pt)))''')
+s=s.replace('''    ap.add_argument("--blocks")''','''    ap.add_argument("--blocks")
+    ap.add_argument("--wrapper")
+    ap.add_argument("--pad-pins")''')
+s=s.replace('''    assemble_slot(a.slot_src, blocks, slot_out)''','''    assemble_slot(a.slot_src, blocks, slot_out, a.wrapper)
+    if a.wrapper:
+        prov["inputs"]["wrapper"] = {"file": os.path.abspath(a.wrapper), "sha256": sha256(a.wrapper),
+                                     **git_info(a.wrapper)}''')
+s=s.replace('''"how": "byte copy" if not blocks else "KLayout: slot_src + block instances in slot_16"}''','''"how": ("byte copy" if not blocks and not a.wrapper else
+                "KLayout: slot_src" + (", pins replaced by those of the wrapper" if a.wrapper else "") +
+                (" + block instances in slot_16" if blocks else ""))}''')
+s=s.replace('''    rep = check_slot16.check(slot_out, a.slot_src, blocks)''','''    rep = check_slot16.check(slot_out, a.slot_src, blocks, a.wrapper)''')
+open(p,"w").write(s)
+EOF
+python3 -I scripts/harness/build_handoff.py --slot-src ~/ext/gf180_cm_slot16/final/gds/slot_16.gds --pads-src macros/gf180_cm_io/harness/gf180_cm_io --blocks handoff/slot_blocks.json --out handoff/gf180_cm_slot16 | tail -2; git status --short
+```
+
+</details>
+
+Regression test of the re-pin mode: re-pinning from the present 63-pin wrapper must reproduce the art slot exactly.
+
+*[Regression test re-pin with present wrapper (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/harness/build_handoff.py"; s=open(p).read()
+s=s.replace(" [--pad-pins <pins.json> --wrapper <slot16_wrapper.gds>]"," [--wrapper <slot16_wrapper.gds>]")
+s=s.replace(''' --pad-pins is the JSON the variant's views were made
+from ({"<pad>": [[pin, direction], ...]}); it only names the pads' core-side pins for pads.txt and the checks.''',''' The pads' core-side pins come from the views given
+by --pads-src (their verilog), so a variant passes its own views folder.''')
+s=s.replace('''    ap.add_argument("--pad-pins")\n''','')
+open(p,"w").write(s)
+EOF
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad; python3 -I scripts/harness/build_handoff.py --slot-src ~/ext/gf180_cm_slot16/final/gds/slot_16.gds --pads-src macros/gf180_cm_io/harness/gf180_cm_io --wrapper /var/tmp/hh/harness/gds/slot16_wrapper.gds --out $SP/repin63 | grep -E "pins|source|BUILD"; python3 -I macros/gf180_cm_io/scripts/xor_gds.py ~/ext/gf180_cm_slot16/final/gds/slot_16.gds $SP/repin63/final/gds/slot_16.gds slot_16 | tail -2
+```
+
+</details>
+
+The re-pin rule reproduces the art slot exactly (XOR identical, texts included). Next, an optional `--pins <json>` in the view generator; the default stays the present pin lists.
+
+*[Generate split-variant pad views (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="macros/gf180_cm_io/scripts/make_harness_views.py"; s=open(p).read()
+s=s.replace('''usage: PDK_ROOT=... PDK=gf180mcuD python3 -I make_harness_views.py <outdir> [<rtdir>]''','''usage: PDK_ROOT=... PDK=gf180mcuD python3 -I make_harness_views.py [--pins <pins.json>] <outdir> [<rtdir>]
+       --pins: core-side pin lists other than CELLS below, {"<cell>": [["pin", "input|output|inout"], ...]}
+       (pin-list variants, e.g. harness/variants/split/pins.json; added by h-harness)''')
+s=s.replace('''def main():
+    out = os.path.abspath(sys.argv[1])
+    rtdir = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.join(out, "..", "roundtrip")''','''def main():
+    args = sys.argv[1:]
+    if args[:1] == ["--pins"]:
+        import json
+        pins = json.load(open(args[1]))
+        CELLS.clear()
+        CELLS.update({c: [tuple(p) for p in v] for c, v in pins.items() if not c.startswith("_")})
+        args = args[2:]
+    out = os.path.abspath(args[0])
+    rtdir = os.path.abspath(args[1]) if len(args) > 1 else os.path.join(out, "..", "roundtrip")''')
+open(p,"w").write(s)
+EOF
+mkdir -p macros/gf180_cm_io/harness/variants/split && cat > macros/gf180_cm_io/harness/variants/split/pins.json <<'EOF'
+{
+ "_comment": "Pin-list variant 'split' (h-harness, 2026-12-01): working assumptions of l2-input-pad / l2-output-pad as relayed by the coordinator, 17:55 UTC; names and DIRECTIONS (as seen from the pad) are h-harness's assumptions until the two sessions send their lists. Input pad: CDM block and gate ties only, amplifier s2d_core in the slot, one core-side pin ana. Output pad: part of the amplifier stays, front end d2s_frontend in the slot.",
+ "gf180_cm_io__asig_in": [["ana", "inout"]],
+ "gf180_cm_io__asig_out": [["x", "input"], ["y", "input"], ["vfb", "output"], ["vabp", "input"], ["vabn", "input"],
+                           ["vbnc", "input"], ["vbpc", "input"], ["vcn2", "input"], ["en_3v3", "input"], ["en_3v3_b", "input"]]
+}
+EOF
+cd macros/gf180_cm_io && SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad; mkdir -p $SP/rt_split; export USER=root PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 -I scripts/make_harness_views.py --pins harness/variants/split/pins.json harness/variants/split/gf180_cm_io $SP/rt_split 2>&1 | tail -3; rm -f harness/variants/split/gf180_cm_io/mag/*.log; for c in gf180_cm_io__asig_in gf180_cm_io__asig_out; do python3 -I scripts/xor_gds.py harness/variants/split/gf180_cm_io/gds/$c.gds $SP/rt_split/roundtrip_$c.gds $c | tail -1; done; grep "^rlabel metal2" harness/variants/split/gf180_cm_io/mag/*.mag | cut -c1-140; cat harness/variants/split/gf180_cm_io/verilog/gf180_cm_io.v | grep module
+```
+
+</details>
+
+*[Verify default views unchanged (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad; export USER=root PDK_ROOT=/foss/pdks PDK=gf180mcuD; rm -rf $SP/def && python3 -I scripts/make_harness_views.py $SP/def/gf180_cm_io $SP/def/rt >/dev/null 2>&1; for f in mag/gf180_cm_io__asig_in.mag mag/gf180_cm_io__asig_out.mag lef/gf180_cm_io__asig_in.lef lef/gf180_cm_io__asig_out.lef spice/gf180_cm_io.spice verilog/gf180_cm_io.v; do cmp -s $SP/def/gf180_cm_io/$f harness/gf180_cm_io/$f && echo "same $f" || echo "DIFF $f"; done
+```
+
+</details>
+
+*[Parametrize test_build.sh for variants (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p="scripts/harness/test_build.sh"; s=open(p).read()
+s=s.replace('''# Run from the repository root after scripts/env/repair_setup.sh. Nothing is pushed anywhere.''','''# Run from the repository root after scripts/env/repair_setup.sh. Nothing is pushed anywhere.
+# Environment (pin-list variants): VIEWS = pad views folder (default macros/gf180_cm_io/harness/gf180_cm_io),
+# PKG = package folder (default handoff/gf180_cm_slot16). The package is copied into the local s16_source repository
+# at the start of phase B, so a variant package can be built from the wrapper of phase A in between.''')
+s=s.replace('''REPO=$(pwd)''','''REPO=$(pwd)
+VIEWS=$(realpath ${VIEWS:-macros/gf180_cm_io/harness/gf180_cm_io})
+PKG=$(realpath ${PKG:-handoff/gf180_cm_slot16})''')
+s=s.replace('''    cp -r $REPO/macros/gf180_cm_io/harness/gf180_cm_io/* $H/custom_pads/gf180_cm_io/
+    P=$S/pkgrepo
+    mkdir -p $P && cp -r $REPO/handoff/gf180_cm_slot16/. $P/ && cp $REPO/LICENSE $P/
+    git -C $P init -q -b main && git -C $P add -A &&
+        git -C $P -c user.name=test -c user.email=test@invalid commit -qm "test package"
+    cp $H/config.txt $S/logs/config.txt.orig
+    sed -i "s|^s16_source:.*|s16_source:\\tfile://$P|" $H/config.txt
+fi''','''    cp -r $VIEWS/* $H/custom_pads/gf180_cm_io/
+    rm -f $H/custom_pads/gf180_cm_io/mag/*.log
+    cp $H/config.txt $S/logs/config.txt.orig
+    sed -i "s|^s16_source:.*|s16_source:\\tfile://$S/pkgrepo|" $H/config.txt
+fi
+make_pkgrepo() {
+    local P=$S/pkgrepo
+    rm -rf $P; mkdir -p $P && cp -r $PKG/. $P/ && cp $REPO/LICENSE $P/
+    git -C $P init -q -b main && git -C $P add -A &&
+        git -C $P -c user.name=test -c user.email=test@invalid commit -qm "test package"
+}''')
+s=s.replace('''B)  step projects make projects SLOTS=16''','''B)  make_pkgrepo
+    step projects make projects SLOTS=16''')
+open(p,"w").write(s)
+EOF
+grep -n "pkgrepo\|VIEWS\|PKG" scripts/harness/test_build.sh | head; bash -n scripts/harness/test_build.sh && echo syntax ok
+```
+
+</details>
+
+*[Start variant test build in background (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /var/tmp/hh_split_driver.sh <<'EOF'
+cd /home/user/gf180_cm_ip__single2diff2single
+export VIEWS=macros/gf180_cm_io/harness/variants/split/gf180_cm_io PKG=handoff/variants/split/gf180_cm_slot16
+S=/var/tmp/hh_split
+bash scripts/harness/test_build.sh $S A
+python3 -I scripts/harness/build_handoff.py --slot-src /root/ext/gf180_cm_slot16/final/gds/slot_16.gds \
+  --pads-src $VIEWS --blocks handoff/slot_blocks.json --wrapper $S/harness/gds/slot16_wrapper.gds --out $PKG > $S/logs/build_handoff_split.txt 2>&1
+bash scripts/harness/test_build.sh $S "B C"
+echo DONE > $S/logs/driver.done
+EOF
+nohup bash /var/tmp/hh_split_driver.sh > /var/tmp/hh_split_driver.out 2>&1 &
+sleep 1; echo started
+```
+
+</details>
+
+*[Wait for phase A and variant package (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/hh_split; until [ -f $S/logs/build_handoff_split.txt ] && grep -q BUILD_HANDOFF $S/logs/build_handoff_split.txt; do sleep 3; done; cat $S/logs/*.status; grep -c "Moving label" $S/logs/padframe.log; cat $S/logs/build_handoff_split.txt; cat /home/user/gf180_cm_ip__single2diff2single/handoff/variants/split/gf180_cm_slot16/pads/pads.txt
+```
+
+</details>
+
+Phase A clean with the variant (no label moved), and the variant slot has 61 pins (50 + `ana` + 10), matching the wrapper exactly. Pin positions on the slot edge:
+
+*[List variant wrapper pins at west edge (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/hh_split/harness && python3 -I - <<'EOF' | tee /var/tmp/hh_split/logs/wrapper_pins_split.txt
+import klayout.db as db
+l=db.Layout(); l.read("gds/slot16_wrapper.gds"); c=l.cell("slot16_wrapper")
+out=[]
+for li in l.layer_indexes():
+    i=l.get_info(li)
+    for s in c.shapes(li).each():
+        if s.is_text(): out.append((s.dtext.y, s.dtext.x, s.text.string, str(i)))
+out.sort()
+west=[o for o in out if o[1]<10]
+print("# split variant: slot16_wrapper labels at the west edge (x < 10 um), sorted by y")
+for y,x,n,i in west: print(f"{n:22s} {i:6s} x {x:7.3f} y {y:8.3f}")
+ys=[o[0] for o in west]; print("min spacing between west-edge pins (um):", round(min(b-a for a,b in zip(ys,ys[1:])),3))
+EOF
+```
+
+</details>
+
+Pins sit on the same 5 µm pitch, the output pad's ten from y 97.2 to 142.2 µm and `ana` at 312.2 µm. While phases B and C run, a short README for the variant:
+
+*[Wrote README.md (in the cloud container; 1 lines of output).]*
+
+*[Wait for variant phase B (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/hh_split; until [ -f $S/logs/gds-final.status ]; do sleep 5; done; cat $S/logs/projects.status $S/logs/setup-custom.status $S/logs/projects-gds.status $S/logs/gds-prefill.status $S/logs/gds-final.status; grep -E "ERROR|GDS:|LEF:|SPICE:|Port index" $S/logs/setup-custom.log; grep -E "slot_16|placed" $S/logs/projects-gds.log; grep -c "Error while reading cell" $S/logs/gds-prefill.log
+```
+
+</details>
+
+Variant phase B behaves like the default (same single known `setup-custom` error, slot placed, 12 known SRAM read errors). Committing the variant while phase C runs.
+
+*[Commit and push variant (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/harness macros/gf180_cm_io/scripts/make_harness_views.py macros/gf180_cm_io/harness/variants handoff/variants handoff/gf180_cm_slot16/PROVENANCE.json && git status --short | head; git commit -q -m "h-harness: pin-list variant 'split' (pad views, package), re-pin step from the slot wrapper
+
+On the coordinator's request (17:55 UTC; working assumptions of l2-input-pad / l2-output-pad):
+input pad one core-side pin ana, output pad ten (x y vfb vabp vabn vbnc vbpc vcn2 en_3v3 en_3v3_b);
+directions assumed. make_harness_views.py takes --pins <json> (default unchanged: views
+byte-identical); build_handoff.py --wrapper re-pins the art slot from slot16_wrapper.gds by the
+rule of the fork's make_slot16_dummy.py (with the present wrapper: XOR identical to the delivered
+art slot); test_build.sh takes VIEWS / PKG. Variant test build: phase A clean, 61 slot pins.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH93H4vzCmnYLeojCq2" && git push -q origin claude/h-harness 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Wait for variant phase C and read results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/hh_split; until [ -f $S/logs/driver.done ]; do sleep 10; done; cat $S/logs/check-chip-*.log | grep -v START; cat $S/logs/extract-padframe.status $S/logs/lvs-padframe.status; grep -E "Final result|Circuit 1 contains|Circuit 2 contains" $S/harness/validate/comp_gf180mcu_padframe.out | tail -3; grep -B1 -A0 "Netlists" $S/harness/validate/comp_gf180mcu_padframe.out | head -0; python3 - <<'EOF'
+import re
+f="/var/tmp/hh_split/harness/validate/comp_gf180mcu_padframe.out"; t=open(f).read().splitlines(); cur=None
+for i,l in enumerate(t):
+    m=re.match(r"Circuit 1: (\S+)",l)
+    if i>0 and t[i-1].startswith("Subcircuit summary") and m: cur=m.group(1)
+    if (l.startswith("Netlists ") and cur and "gf180_cm" in cur) or "no matching net" in l or l.startswith("Net: pad_clk"): print(cur, re.sub(r"\s+"," ",l))
+EOF
+```
+
+</details>
+
+You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
+
+## Turn 3 — 19:22
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>3 unread notifications (message from another Claude session: 3)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
+
+## Turn 4 — 19:25
+
+**User:**
+
+<task-notification>
+<task-id>bn6gk2t4z</task-id>
+<tool-use-id>toolu_015Q6La1T4qVmfagkDYyYmVf</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/tasks/bn6gk2t4z.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for variant phase C and read results" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
+
+## Turn 5 — 19:25
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>3 unread notifications (message from another Claude session: 3)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
+
+## Turn 6 — 19:25
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>3 unread notifications (message from another Claude session: 3)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
+
+*[Called ReadNotifications (40 lines of output).]*
+
+*[Read variant phase C output (in the cloud container; 67 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/tasks/bn6gk2t4z.output 2>/dev/null | head -30; ls /var/tmp/hh_split/logs/ 2>/dev/null | head -40
+```
+
+</details>
+
+*[Merge migration and read wide pads rule (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -5; git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -3; git log --oneline -1; sed -n '/Wide pads/,/^- \*\*[A-Z]/p' docs/launch/COMMON_RULES.md | head -40; ls macros/gf180_cm_io/harness/ macros/gf180_cm_io/harness/*/
+```
+
+</details>
+
+*[Inspect wide pad views and fork branch (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/gf180_cm_io/harness/gf180_cm_io/*; sed -n 1,60p macros/gf180_cm_io/harness/README.md | grep -n "w4\|wide\|155\|absorb" | head; cd ~/ext/gf180mcu_ocd_chipalooza && git fetch -q origin wide-custom-pads-cm && git log --oneline -6 FETCH_HEAD
+```
+
+</details>
+
+*[Read wide custom pads doc and config (in the cloud container; 76 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd ~/ext/gf180mcu_ocd_chipalooza && git show FETCH_HEAD:doc/WIDE_CUSTOM_PADS.md | head -80; git show FETCH_HEAD:config.txt | grep -n "absorb\|^s16_an" ; sed -n 20,32p /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/harness/README.md
+```
+
+</details>
+
+The fork branch accepts `absorb=<n>`; for 155 µm that is `absorb=4`. Checking that the merged views carry the `_w4_4` modules.
+
+*[Check wide pad modules and view properties (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/harness/gf180_cm_io && grep -n "^module\|^\.subckt" verilog/gf180_cm_io.v spice/gf180_cm_io.spice; grep -n "FIXED_BBOX\|GDS_FILE" mag/*w4_4.mag; grep "SIZE\|ORIGIN" lef/*w4_4.lef; git -C /home/user/gf180_cm_ip__single2diff2single ls-files mag | grep log
+```
+
+</details>
+
+Views are consistent: `_w4_4` modules with the same pins, 155 × 350 µm, abutment −40 to 115 µm. Checking whether any harness script reads `pads.txt` before I change its columns:
+
+*[Check pads.txt consumers and absorb syntax (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd ~/ext/gf180mcu_ocd_chipalooza && git grep -n "pads.txt" FETCH_HEAD -- scripts custom_pads Makefile | head; git show FETCH_HEAD:config.txt | sed -n 66,80p
+```
+
+</details>
+
+*[Add pad set option and branch/config options (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/harness/build_handoff.py"; s=open(p).read()
+s=s.replace('''        [--blocks handoff/slot_blocks.json] [--wrapper <slot16_wrapper.gds>] \\''','''        [--blocks handoff/slot_blocks.json] [--wrapper <slot16_wrapper.gds>] \\
+        [--pad <cell>:<config.txt pad>[:<absorb>] --pad ...] \\''')
+s=s.replace('''Without --blocks (or with an empty block list)''','''--pad (default: the two 75 um pads at s16_an[0] / s16_an[1]): the pad cells to package, e.g.
+gf180_cm_io__asig_in_w4_4:s16_an[0]:4 for a wide pad (absorb=4 in config.txt: the LEF width must be 75 + 20 x 4 um).
+
+Without --blocks (or with an empty block list)''')
+s=s.replace('''    ap.add_argument("--wrapper")''','''    ap.add_argument("--wrapper")
+    ap.add_argument("--pad", action="append")''')
+s=s.replace('''    padtxt = ["# cell  config.txt-pad  core-side pins in order along the core edge "
+              "(same as the port order of the .spice file)"]''','''    pads = [tuple(x.split(":")) for x in a.pad] if a.pad else [(c, pos) for c, pos in PADS]
+    wide = any(len(x) > 2 for x in pads)
+    padtxt = ["# cell  config.txt-pad  " + ("absorb=<n> (config.txt field; pad width 75 + 20 n um)  " if wide else "") +
+              "core-side pins in order along the core edge (same as the port order of the .spice file)"]''')
+s=s.replace('''    for pad, pos in PADS:
+        d = os.path.join(out, "pads", pad)''','''    for pe in pads:
+        pad, pos = pe[0], pe[1]
+        absorb = int(pe[2]) if len(pe) > 2 else 0
+        d = os.path.join(out, "pads", pad)''')
+s=s.replace('''        padtxt.append(f"{pad:<22} {pos}  {' '.join(core_sp)}")''','''        width = lef_width(lsrc)
+        if width is None or abs(width - (75 + 20 * absorb)) > 1e-6:
+            problems.append(f"{pad}: LEF width {width} um, absorb={absorb} asks for {75 + 20 * absorb} um")
+        padtxt.append(f"{pad:<26} {pos}  " + (f"absorb={absorb}  " if wide else "") + " ".join(core_sp))''')
+s=s.replace('''def lef_core_pins(src):''','''def lef_width(src):
+    for ln in open(src):
+        w = ln.split()
+        if w[:1] == ["SIZE"]:
+            return float(w[1])
+    return None
+
+
+def lef_core_pins(src):''')
+open(p,"w").write(s)
+
+p="scripts/harness/test_build.sh"; s=open(p).read()
+s=s.replace('''# at the start of phase B, so a variant package can be built from the wrapper of phase A in between.''','''# at the start of phase B, so a variant package can be built from the wrapper of phase A in between.
+# BRANCH = fork branch (default custom_padframe; wide pads: wide-custom-pads-cm). S16_AN0 / S16_AN1 = the config.txt
+# fields after the pad position, e.g. "gf180_cm_io__asig_in_w4_4 s16_an_0 absorb=4" (default: as the branch has them).''')
+s=s.replace('''    git clone -q -b custom_padframe https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza $H''','''    git clone -q -b ${BRANCH:-custom_padframe} https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza $H''')
+s=s.replace('''    sed -i "s|^s16_source:.*|s16_source:\\tfile://$S/pkgrepo|" $H/config.txt''','''    sed -i "s|^s16_source:.*|s16_source:\\tfile://$S/pkgrepo|" $H/config.txt
+    [ -n "${S16_AN0:-}" ] && sed -i "s|^s16_an\\[0\\]:.*|s16_an[0]:\\t$S16_AN0|" $H/config.txt
+    [ -n "${S16_AN1:-}" ] && sed -i "s|^s16_an\\[1\\]:.*|s16_an[1]:\\t$S16_AN1|" $H/config.txt
+    diff $S/logs/config.txt.orig $H/config.txt > $S/logs/config.diff''')
+open(p,"w").write(s)
+EOF
+bash -n scripts/harness/test_build.sh && grep -n "BRANCH\|S16_AN" scripts/harness/test_build.sh | head
+```
+
+</details>
+
+`check_chip.py` hardcodes the 75 µm pad names; changing it to take the pads from the package:
+
+*[Generalize check_chip, rebuild default package (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/harness/check_chip.py"; s=open(p).read()
+s=s.replace('''for pad in ("gf180_cm_io__asig_in", "gf180_cm_io__asig_out"):''','''import os
+for pad in sorted(d for d in os.listdir(pkg + "/pads") if os.path.isdir(f"{pkg}/pads/{d}")):''')
+open(p,"w").write(s)
+EOF
+python3 -m py_compile scripts/harness/check_chip.py scripts/harness/build_handoff.py && echo ok
+# default package still builds identically
+python3 -I scripts/harness/build_handoff.py --slot-src ~/ext/gf180_cm_slot16/final/gds/slot_16.gds --pads-src macros/gf180_cm_io/harness/gf180_cm_io --blocks handoff/slot_blocks.json --out handoff/gf180_cm_slot16 | tail -1; git status --short handoff/
+```
+
+</details>
+
+The pad GDS bytes changed because of the rail straps now on `migration`, as expected. Starting the wide-pad test build on `wide-custom-pads-cm` with `absorb=4`, phase A first.
+
+*[Run phase A on wide-custom-pads-cm (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /var/tmp/hh_wide_A.sh <<'EOF'
+cd /home/user/gf180_cm_ip__single2diff2single
+export BRANCH=wide-custom-pads-cm VIEWS=macros/gf180_cm_io/harness/gf180_cm_io PKG=handoff/gf180_cm_slot16
+export S16_AN0="gf180_cm_io__asig_in_w4_4	s16_an_0	absorb=4" S16_AN1="gf180_cm_io__asig_out_w4_4	s16_an_1	absorb=4"
+bash scripts/harness/test_build.sh /var/tmp/hh_wide A
+echo DONE > /var/tmp/hh_wide/logs/A.done
+EOF
+rm -rf /var/tmp/hh_wide; timeout 600 bash /var/tmp/hh_wide_A.sh > /var/tmp/hh_wide_A.out 2>&1; S=/var/tmp/hh_wide; cat $S/logs/*.status; cat $S/logs/config.diff; git -C $S/harness log --oneline -1; cat $S/logs/config.log | tail -8; grep -c "Moving label" $S/logs/padframe.log; grep -n "w4_4\|couldn't be read\|Bad cell" $S/logs/padframe.log | grep -v "_wrapper couldn't" | head
+```
+
+</details>
+
+*[Check wrapper pins, placement, pad checks (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/hh_wide; cd $S/harness && source $S/tools/env.sh; grep -n "s16_an\|fill10\|spacer" scripts/gen_padframe.tcl | grep -n "s16\|pad_7[01]" | head; grep -n "pad_s16_an_[01]" scripts/gen_padframe.tcl | head -4; sed -n "$(grep -n 'pad_s16_an_1' scripts/gen_padframe.tcl | head -1 | cut -d: -f1),+0p" scripts/gen_padframe.tcl; python3 - <<'EOF'
+import klayout.db as db
+def labels(p,top):
+    l=db.Layout(); l.read(p); c=l.cell(top); out={}
+    for li in l.layer_indexes():
+        i=l.get_info(li)
+        for s in c.shapes(li).each():
+            if s.is_text(): out[s.text.string]=(i.layer,i.datatype,round(s.text.x*l.dbu,3),round(s.text.y*l.dbu,3))
+    return out
+w=labels("gds/slot16_wrapper.gds","slot16_wrapper")
+s=labels("/home/user/gf180_cm_ip__single2diff2single/handoff/gf180_cm_slot16/final/gds/slot_16.gds","slot_16")
+print("wrapper",len(w),"slot",len(s),"diffs:",[(k,w.get(k),s.get(k)) for k in sorted(set(w)|set(s)) if w.get(k)!=s.get(k)] or "none")
+EOF
+(CUSTOM_PAD_DIRS=$PWD/custom_pads/gf180_cm_io/mag magic -dnull -noconsole -rcfile $PDK_ROOT/$PDK/libs.tech/magic/$PDK.magicrc custom_pads/tools/pad_abutment_check_custom.tcl < /dev/null) > $S/logs/pad_abutment_check_custom.log 2>&1; grep -E "CUSTOM_|WIDE|SUMMARY" $S/logs/pad_abutment_check_custom.log; for c in gf180_cm_io__asig_in_w4_4 gf180_cm_io__asig_out_w4_4; do python3 -I custom_pads/tools/pad_edge_check.py --help 2>&1 | grep -o "absorb[^ ]*" | head -1; python3 -I custom_pads/tools/pad_edge_check.py --pins --absorb 4 custom_pads/gf180_cm_io/gds/$c.gds $c > $S/logs/pad_edge_check_$c.log 2>&1; grep EDGE_SUMMARY $S/logs/pad_edge_check_$c.log; done
+```
+
+</details>
+
+*[Build wide package into scratch first (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git rm -rq handoff/variants/split macros/gf180_cm_io/harness/variants/split && rm -rf handoff/variants/split macros/gf180_cm_io/harness/variants && python3 -I scripts/harness/build_handoff.py --slot-src ~/ext/gf180_cm_slot16/final/gds/slot_16.gds --pads-src macros/gf180_cm_io/harness/gf180_cm_io --blocks handoff/slot_blocks.json --pad gf180_cm_io__asig_in_w4_4:s16_an[0]:4 --pad gf180_cm_io__asig_out_w4_4:s16_an[1]:4 --out /var/tmp/hh_wide/pkg_new > /var/tmp/hh_wide/logs/build_handoff_wide.txt 2>&1; tail -3 /var/tmp/hh_wide/logs/build_handoff_wide.txt; cat /var/tmp/hh_wide/pkg_new/pads/pads.txt
+```
+
+</details>
+
+*[Build wide and fallback packages, start B/C (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git rm -rq handoff/gf180_cm_slot16/pads && rm -rf handoff/gf180_cm_slot16/pads && python3 -I scripts/harness/build_handoff.py --slot-src ~/ext/gf180_cm_slot16/final/gds/slot_16.gds --pads-src macros/gf180_cm_io/harness/gf180_cm_io --blocks handoff/slot_blocks.json --pad gf180_cm_io__asig_in_w4_4:s16_an[0]:4 --pad gf180_cm_io__asig_out_w4_4:s16_an[1]:4 --out handoff/gf180_cm_slot16 | tail -1 && python3 -I scripts/harness/build_handoff.py --slot-src ~/ext/gf180_cm_slot16/final/gds/slot_16.gds --pads-src macros/gf180_cm_io/harness/gf180_cm_io --blocks handoff/slot_blocks.json --out handoff/variants/fallback_75um/gf180_cm_slot16 | tail -1; for f in $(cd handoff/gf180_cm_slot16 && find pads -type f); do cmp -s handoff/gf180_cm_slot16/$f /var/tmp/hh_wide/pkg_new/$f || echo DIFF $f; done; find handoff -type f | sort
+cat > /var/tmp/hh_wide_BC.sh <<'EOF'
+cd /home/user/gf180_cm_ip__single2diff2single
+export BRANCH=wide-custom-pads-cm VIEWS=macros/gf180_cm_io/harness/gf180_cm_io PKG=handoff/gf180_cm_slot16
+bash scripts/harness/test_build.sh /var/tmp/hh_wide "B C"
+echo DONE > /var/tmp/hh_wide/logs/BC.done
+EOF
+nohup bash /var/tmp/hh_wide_BC.sh > /var/tmp/hh_wide_BC.out 2>&1 &
+```
+
+</details>
+
+The `git rm` refused (local modifications), the chain stopped, and the B/C job started with the old 75 µm package. Stopping it and redoing the steps properly.
+
+*[Kill wrong run and rebuild packages (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f hh_wide_BC.sh; pkill -f "test_build.sh /var/tmp/hh_wide"; pkill -f "make projects"; sleep 2; ps aux | grep -c "[h]h_wide"; cd /home/user/gf180_cm_ip__single2diff2single && git rm -rqf handoff/gf180_cm_slot16/pads && rm -rf handoff/gf180_cm_slot16/pads handoff/variants/fallback_75um && python3 -I scripts/harness/build_handoff.py --slot-src ~/ext/gf180_cm_slot16/final/gds/slot_16.gds --pads-src macros/gf180_cm_io/harness/gf180_cm_io --blocks handoff/slot_blocks.json --pad gf180_cm_io__asig_in_w4_4:s16_an[0]:4 --pad gf180_cm_io__asig_out_w4_4:s16_an[1]:4 --out handoff/gf180_cm_slot16 | tail -1 && python3 -I scripts/harness/build_handoff.py --slot-src ~/ext/gf180_cm_slot16/final/gds/slot_16.gds --pads-src macros/gf180_cm_io/harness/gf180_cm_io --blocks handoff/slot_blocks.json --out handoff/variants/fallback_75um/gf180_cm_slot16 | tail -1 && for f in $(cd /var/tmp/hh_wide/pkg_new && find pads -type f); do cmp -s handoff/gf180_cm_slot16/$f /var/tmp/hh_wide/pkg_new/$f || echo DIFF $f; done; find handoff -type f | sort; ls /var/tmp/hh_wide/logs/
+```
+
+</details>
+
+The aborted run had already cloned the wrong package into `dependencies/slot_16`. Removing it with the harness's own clean target, then rerunning B and C with the right package.
+
+*[Clean slot 16 project and restart B/C (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/hh_wide; cd $S/harness && source $S/tools/env.sh && make projects-clean SLOTS=16 FORCE=1 2>&1 | tail -3; ls dependencies/; git status --short .gitmodules dependencies | head; mkdir -p $S/logs/aborted_B_wrong_package && mv $S/logs/{projects,setup-custom,projects-gds}.* $S/logs/aborted_B_wrong_package/ 2>/dev/null; nohup bash /var/tmp/hh_wide_BC.sh > /var/tmp/hh_wide_BC.out 2>&1 & echo restarted
+```
+
+</details>
+
+While B and C run (about 18 min): updating the package README for the wide pads.
+
+*[Read README.md (in the cloud container; 92 lines of output).]*
+
+*[Update package README for wide pads (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+python3 - <<'EOF'
+p="handoff/gf180_cm_slot16/README.md"; s=open(p).read()
+a=s.index("**State (2026-12-01):**"); b=s.index("## Files and provenance")
+s=s[:a]+'''**State (2026-12-01, 23 UTC):** the two custom pads are the **wide** gutted GF180 pads `gf180_cm_io__asig_in_w4_4` /
+`gf180_cm_io__asig_out_w4_4`: 155 x 350 um, each widened symmetrically by 4 `fill10` stripes per side into the filler
+runs beside it (`absorb=4`), bond pad centred where the 75 um pad had it (common rules, "Wide pads"). They hold the
+protection, the output devices, the replica legs (output pad) and the rail straps; the core-side pins do not connect
+to anything inside the pads yet and the output gates are open: the amplifiers are laid out by `l2-input-pad` /
+`l2-output-pad`. The slot layout is the art slot (63 pins, two art cells) without a circuit (`l2-slot`). Not for
+tapeout as it is. **Fallback** (if the harness maintainer does not accept wide pads): the 75 um gutted pads,
+package `handoff/variants/fallback_75um/gf180_cm_slot16/` (same slot, `config.txt` without `absorb`).
+
+## What the harness reads
+
+- `final/gds/slot_16.gds`: the slot layout, top cell `slot_16`, 1274.27 x 412.71 um. `scripts/get_project_gds.sh`
+  looks in `final/gds/`, then `gds/`, then anywhere; more than one `slot_16.gds` / `.gds.gz` is an error.
+- `pads/<pad>/<pad>.gds.gz` (required), `.lef`, `.spice`: the custom pad views, where `scripts/setup_custom.sh` looks
+  for them (`final/<view>/`, `<view>/`, `pads/<pad name>/`). `pads/pads.txt`: per pad, the `config.txt` position, its
+  `absorb` field and its core-side pins in order (no harness script reads this file).
+- **Needed in the harness, not in this package (the owner pushes):**
+  1. the wide-pad support: branch `wide-custom-pads-cm` of `tatzelbrumm/gf180mcu_ocd_chipalooza` (`absorb=<n>` in
+     `config.txt`, checks and the rails-only `fill10`), tested here at `dc0a6f0`;
+  2. its folder `custom_pads/gf180_cm_io/` (`gds/ mag/ lef/ spice/ verilog/`) replaced by
+     `macros/gf180_cm_io/harness/gf180_cm_io/` of the design repository (`migration` @ `017469b` or later): it holds
+     the wide and the 75 um cells; `scripts/parse_config.py` takes the pin lists from its `verilog/`, `make padframe`
+     places the pads from its `mag/` (rectangle pin labels; with point labels the 13 slot 16 pins vanish, `aeab8ef`);
+  3. the two `config.txt` lines below (that branch has the placeholders `_w3`, `absorb=3`).
+
+`config.txt` lines for slot 16:
+
+```
+s16_source:  https://github.com/tatzelbrumm/gf180_cm_slot16
+s16_an[0]:   gf180_cm_io__asig_in_w4_4   s16_an_0   absorb=4
+s16_an[1]:   gf180_cm_io__asig_out_w4_4  s16_an_1   absorb=4
+```
+
+'''+s[b:]
+a=s.index("## What is verified"); b=s.index("## What is not verified")
+s=s[:a]+'''## What is verified (2026-12-01; command and output named in `docs/migration/h-harness/SUMMARY.md`)
+
+Harness runs in scratch clones of the fork, slot 16 only, this package as `s16_source` (a local git copy).
+
+| Check | Result |
+| --- | --- |
+| `check_slot16.py` on `final/gds/slot_16.gds` against the art slot of `tatzelbrumm/gf180_cm_slot16` @ `0033b25` | top cell `slot_16`, outline 1274.27 x 412.71 um, 63 labels identical, both art cells unchanged (XOR 0, same position), whole file XOR 0 against the source |
+| `check_slot16.py` negative tests (synthetic blocks) | Metal5 under `papst_text`, circuit Metal4 under `papst_text`, a shape in the `aloisius_art` box, a block outside the outline: each FAIL; Metal4 of role `shield` under `papst_text`: PASS; circuit Metal3 under the art and circuit Metal4 outside it: WARN |
+| pads: pin order and width | `.spice` port order = verilog module = LEF pins along the core edge; LEF width 155 um = 75 + 20 x 4, both pads |
+| `make config padframe wrappers symbols gds-slots`, fork `wide-custom-pads-cm` @ `dc0a6f0`, `absorb=4` | `config` accepts the width; no label moved; `slot16_wrapper` has 63 labels identical (name, layer, position) to `final/gds/slot_16.gds`: widening moves no slot pin |
+| fork's checks with the wide support | `pad_abutment_check_custom.tcl`: `WIDE ... absorbs 4 fill10 per side`, `CUSTOM_OK`, both; `pad_edge_check.py --pins --absorb 4`: `EDGE_SUMMARY ok`, both; `custom_bad 3` = the three sub-cell views (base cells, replica block), which the script takes for pads |
+WIDE_RESULTS
+| Magic/netgen LVS of the pad GDS against the pad `.spice` | match, both pads, after the rail straps (session `g1-pad-devices`, accepted by the coordinator, `migration` 766e98a) |
+| KLayout PDK DRC of the pad GDS | only `PL.8` and `DCF.1a` (die coverage) (same source) |
+| 75 um fallback, fork `custom_padframe` @ `c66d733`, before the rail straps | the same steps pass; the pad-frame LVS then failed at cell level for both pads (split rail bands, fixed by the straps) |
+
+'''+s[b:]
+open(p,"w").write(s)
+EOF
+grep -c WIDE_RESULTS handoff/gf180_cm_slot16/README.md; cat /var/tmp/hh_wide/logs/*.status 2>/dev/null | grep -E "projects|setup|gds-|check-chip|extract|lvs"
+~~~~
+
+</details>
+
+`make projects` returned rc 2 this time; reading why.
+
+*[Read projects failure (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/hh_wide; cat $S/logs/projects.log; grep -E "ERROR|GDS:" $S/logs/setup-custom.log; tail -4 $S/logs/projects-gds.log; git -C $S/harness/dependencies/slot_16 log --oneline -1 2>&1; ls $S/harness/dependencies/slot_16/pads 2>&1
+```
+
+</details>
+
+*[Wait for wide B/C phases (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/hh_wide; until [ -f $S/logs/BC.done ]; do sleep 10; done; cat $S/logs/{gds-prefill,gds-final,check-chip-prefill,check-chip-final,extract-padframe,lvs-padframe}.status; grep -c "Error while reading cell" $S/logs/gds-prefill.log; grep -v "START\|rc=" $S/logs/check-chip-final.log $S/logs/check-chip-prefill.log | cut -d: -f2-
+```
+
+</details>
+
+While that runs, the run log entries for the late work:
+
+*[Append run log, copy variant outputs (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher; cat >> sudelbuecher/logs/migration/h-harness/RUNLOG.md <<'EOF'
+
+## 18:05-18:25 pin-list variant "split" (coordinator's request 17:55), later superseded
+- make_harness_views.py --pins <json> (default output byte-identical); variant views: in `ana`, out 10 pins
+  (directions assumed); Magic round trip XOR identical.
+- build_handoff.py --wrapper: re-pins the art slot from slot16_wrapper.gds by the rule of the fork's
+  make_slot16_dummy.py. Regression: with the 63-pin wrapper the result is XOR identical to the delivered art slot.
+- Variant test build (/var/tmp/hh_split, custom_padframe c66d733): phase A clean, 61 slot pins (out pad pins y 97.2 to
+  142.2, ana y 312.2); package re-pinned, checks pass; phase B as the default; phase C: lvs-padframe the same split
+  rail band failure (views before the straps). outputs/split_variant/. Commit c4f70cc.
+- 22:32 the coordinator dropped the split (wide pads instead, pin lists unchanged): variant files removed from the
+  branch (history keeps them).
+
+## 22:32 wide pads (coordinator, migration 017469b; fork wide-custom-pads-cm dc0a6f0)
+- Merged migration (rail straps 766e98a, wide pads _w4_4 views). test_build.sh: BRANCH, S16_AN0/1; build_handoff.py
+  --pad cell:pos:absorb (LEF width = 75 + 20 n checked); check_chip.py takes the pads from the package.
+- Phase A on wide-custom-pads-cm with absorb=4: config accepts, padframe places the _w4_4 cells, no label moved,
+  slot16_wrapper 63 labels = slot_16.gds (no re-pin needed). Fork checks: WIDE absorbs 4, CUSTOM_OK both;
+  pad_edge_check --absorb 4 ok both.
+- My error: started phase B before the package dir was rebuilt (a failed `git rm` broke the && chain): it cloned the
+  old 75 um package. Killed, `make projects-clean SLOTS=16 FORCE=1`, logs to outputs/wide/aborted_B_wrong_package/.
+  Rerun: `make projects` rc 2 "commit 112cd4e not found" = the freeze hash written by the aborted run; the clone is on
+  the new package (58fc860, _w4_4 pads), so the following steps use the right files.
+- Main package now wide (_w4_4, absorb=4); 75 um fallback package in handoff/variants/fallback_75um/.
+EOF
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad; O=sudelbuecher/logs/migration/h-harness/outputs; mkdir -p $O/split_variant $O/wide; cp /var/tmp/hh_split/logs/*.log /var/tmp/hh_split/logs/*.status /var/tmp/hh_split/logs/*.txt $O/split_variant/ 2>/dev/null; cp /var/tmp/hh_split/harness/validate/comp_gf180mcu_padframe.out $O/split_variant/; echo ok
+```
+
+</details>
+
+*[Read wide build results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/hh_wide; until [ -f $S/logs/BC.done ]; do sleep 10; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/tasks/b2179ymyc.output; python3 - <<'EOF'
+import re
+f="/var/tmp/hh_wide/harness/validate/comp_gf180mcu_padframe.out"; t=open(f).read().splitlines(); cur=None
+for i,l in enumerate(t):
+    m=re.match(r"Circuit 1: (\S+)",l)
+    if i>0 and t[i-1].startswith("Subcircuit summary") and m: cur=m.group(1)
+    if (l.startswith("Netlists ") and cur) or "no matching net" in l or l.startswith("Net: pad_clk") or "Number of nets" in l and cur and "gf180_cm" in cur: print(cur, re.sub(r"\s+"," ",l))
+    if "Circuit 1 contains" in l or "Circuit 2 contains" in l or l.startswith("Final result"): print(l.strip())
+EOF
+grep -n "subckt gf180_cm_io__asig_in_w4_4\|subckt gf180_cm_io__asig_out_w4_4" -A1 /var/tmp/hh_wide/harness/netlist/layout/gf180mcu_padframe.spice | cut -c1-200
+```
+
+</details>
+
+Waiting for the background job to report.
+
+*[Wait for B/C completion (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/hh_wide; until [ -f $S/logs/BC.done ]; do sleep 15; done; echo done
+```
+
+</details>
+
+*[Read wide build results output (in the cloud container; 44 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/tasks/btvsnwq2g.output
+```
+
+</details>
+
+*[Inspect property errors in pad cells (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+f=/var/tmp/hh_wide/harness/validate/comp_gf180mcu_padframe.out; grep -n "Circuit 1 contains\|Circuit 2 contains" $f | tail -2; awk '/Circuit 1: gf180_cm_io__asig_in_w4_4/{p=1} p&&/property|Property|mismatch|s_sab|d_sab|  /{print NR": "$0} /Netlists match with 2 symmetries/{if(p)exit}' $f | grep -iE "propert|sab|mismatch|\(1\)|\(2\)" | head -25
+```
+
+</details>
+
+*[Show lines before first property error result (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=/var/tmp/hh_wide/harness/validate/comp_gf180mcu_padframe.out; n=$(grep -n "Netlists match with 2 symmetries with property errors" $f | head -1 | cut -d: -f1); sed -n "$((n-40)),$((n))p" $f | cut -c1-160
+```
+
+</details>
+
+*[Compare top-level counts with earlier run (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -E "contains .* devices|contains .* nets" /var/tmp/hh_wide/logs/lvs-padframe.log | tail -2; grep -E "contains .* devices|contains .* nets" /home/user/sudel/sudelbuecher/logs/migration/h-harness/outputs/phaseC/lvs-padframe.log | tail -2; grep -c "property" /var/tmp/hh_wide/logs/lvs-padframe.log
+```
+
+</details>
+
+*[Fill wide results into README (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="handoff/gf180_cm_slot16/README.md"; s=open(p).read()
+s=s.replace("WIDE_RESULTS\n",'''| `make projects SLOTS=16`, `setup-custom`, `projects-gds SLOTS=16`, `gds-prefill`, `gds-final` | `setup-custom` finds GDS, LEF, SPICE of both wide pads under `pads/<pad>/` (only error: the known `asig_5p0` one); `slot_16` placed once at (375.76, 1755.65) um; in the pre-fill and the final chip GDS `slot_16` and both wide pad cells are identical to the files here (flat XOR 0); no fill in the `aloisius_art` box; 5 COMP dummies in the `papst_text` box, all in the gap between its NDMY tiles |
+| pad-frame extraction and LVS (`make extract-padframe lvs-padframe`) | **both wide pads match at cell level**: "Netlists match with 2 symmetries with property errors", 10 = 10 / 11 = 11 nets; the property errors are those of netgen merging the pads' `*_dss` fingers (12 -> 5, 8 -> 1), the false error `g1-pad-devices` avoids in its own LVS by not merging them. Top level: "Netlists do not match", 189 = 189 devices, 264 vs 265 nets, the same unmatched `vdd3v3` / `vss3v3` nets as the harness run 4 with the placeholder pads (not slot 16) |
+''')
+open(p,"w").write(s)
+EOF
+python3 -I scripts/harness/make_readme_table.py handoff/gf180_cm_slot16 && grep -c "w4_4" handoff/gf180_cm_slot16/README.md
+```
+
+</details>
+
+Now the SUMMARY section for the wide pads (and the superseded variant):
+
+*[Add wide pads section to SUMMARY, stage (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="docs/migration/h-harness/SUMMARY.md"; s=open(p).read()
+s=s.replace("State: 2026-12-01, about 18:15 UTC.","State: 2026-12-01, about 23:00 UTC (wide pads); sections below the next one are the 18:15 state with the 75 um pads.")
+add='''## 2026-12-01 23:00 UTC: wide pads (coordinator's plan of 22:32, `migration` 017469b)
+
+**Package now built with the wide pads** `gf180_cm_io__asig_in_w4_4` / `gf180_cm_io__asig_out_w4_4` (155 x 350 um,
+`absorb=4`, rail straps of `g1-pad-devices` included): `handoff/gf180_cm_slot16/`. The 75 um gutted pads are the
+fallback package `handoff/variants/fallback_75um/gf180_cm_slot16/` (same slot). The pin-list variant "split"
+(commit `c4f70cc`) is dropped and removed from the branch; its machinery stays (`make_harness_views.py --pins`,
+`build_handoff.py --wrapper`, re-pin rule reproduces the delivered art slot exactly).
+
+Test build: scratch clone of the fork's `wide-custom-pads-cm` @ `dc0a6f0`, `custom_pads/gf180_cm_io/` replaced by
+`macros/gf180_cm_io/harness/gf180_cm_io/` (merged `migration`), `config.txt` `s16_an[0/1]` = the `_w4_4` cells with
+`absorb=4`, `s16_source` = local copy of the package. Command: `BRANCH=wide-custom-pads-cm
+S16_AN0="gf180_cm_io__asig_in_w4_4<TAB>s16_an_0<TAB>absorb=4" S16_AN1="..." bash scripts/harness/test_build.sh <scratch>`.
+Outputs: `outputs/wide/` on `sudel_buecher`.
+
+| Step | Result |
+| --- | --- |
+| config, padframe, wrappers, symbols, gds-slots | rc 0; `config` accepts `absorb=4` (it checks the width); padframe places both `_w4_4` cells; no label moved; `slot16_wrapper` 63 labels identical to `slot_16.gds`: the widening moves no slot pin, no re-pin needed [V] |
+| fork's custom-pad checks (with the wide support of that branch) | abutment: `WIDE ... absorbs 4 fill10 per side`, `CUSTOM_OK`, both; edge check `--pins --absorb 4`: `EDGE_SUMMARY ok`, both; `custom_bad 3` = the known sub-cells [V] |
+| projects, setup-custom, projects-gds, gds-prefill (140 s), gds-final (74 s) | `setup-custom` finds the three views of both wide pads; `slot_16` placed once; `slot_16` and both pads XOR 0 against the package in pre-fill and final GDS; fill as before (none in the `aloisius_art` box, 5 COMP squares in the NDMY gap) [V]. `make projects` rc 2 "commit 112cd4e not found": the freeze hash of my aborted first attempt (it had cloned the old package; killed, cleaned with `make projects-clean`); the clone is on the right package (`_w4_4` pads present, XOR 0 in the chip) |
+| extract-padframe (751 s), lvs-padframe | **both wide pads match at cell level** ("match with 2 symmetries with property errors", nets 10 = 10, 11 = 11; plain extraction gives each rail once: the straps work). The property errors: netgen merges the `*_dss` fingers (12 -> 5, 8 -> 1), the false error `g1-pad-devices` diagnosed [I: not itemised in the netgen output]. Top level as run 4 with placeholders: 189 = 189 devices, 264 vs 265 nets, unmatched `vdd3v3` / `vss3v3` (not slot 16) [V] |
+
+**What the owner needs to push to the fork** (I did not): on `wide-custom-pads-cm`, (1) `custom_pads/gf180_cm_io/`
+replaced by `macros/gf180_cm_io/harness/gf180_cm_io/` of `migration` (without the two `make_harness_views.magic*.log`
+files of `mag/`); (2) `config.txt` lines `s16_an[0]: gf180_cm_io__asig_in_w4_4 s16_an_0 absorb=4` and
+`s16_an[1]: gf180_cm_io__asig_out_w4_4 s16_an_1 absorb=4`. And, to the delivery repository `tatzelbrumm/gf180_cm_slot16`,
+the content of `handoff/gf180_cm_slot16/` (its `slot_16.gds` is unchanged from that repository's).
+
+Not rerun: the 75 um fallback with the rail straps through the harness pad-frame LVS (its views are in the same
+folder; `g1-pad-devices` showed plain extraction gives each rail once for them too).
+
+'''
+s=s.replace("## Assumptions and departures (read first)", add+"## Assumptions and departures (read first, 18:15 state)",1)
+open(p,"w").write(s)
+EOF
+git add -A scripts/harness handoff docs/migration/h-harness macros/gf180_cm_io/harness 2>/dev/null; git status --short | head -30
+```
+
+</details>
+
+Checking that no Magic log files got staged:
+
+*[Check staged files for logs (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff --cached --name-only | grep -E "\.log$|scripts/harness" ; git ls-files macros/gf180_cm_io/harness/gf180_cm_io/mag | grep log
+```
+
+</details>
+
+*[Commit, push, copy wide outputs (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git commit -q -m "h-harness: package with the wide pads _w4_4 (absorb=4), 75 um fallback package, split variant dropped
+
+Wide pads per the coordinator's plan (migration 017469b): handoff/gf180_cm_slot16 now carries
+gf180_cm_io__asig_in_w4_4 / _out_w4_4 (155 x 350 um, rail straps); pads.txt gets the absorb field.
+The 75 um gutted pads are handoff/variants/fallback_75um. build_handoff.py --pad cell:pos:absorb
+(LEF width = 75 + 20 n checked); test_build.sh BRANCH, S16_AN0/1; check_chip.py takes the pads
+from the package. Test build on the fork's wide-custom-pads-cm @ dc0a6f0 with absorb=4: 63 slot
+pins unchanged; slot and both wide pads XOR 0 in the chip GDS; pad-frame LVS: both wide pads match
+at cell level (with the merged-dss property errors); top level as harness run 4.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH93H4vzCmnYLeojCq2" && git push -q origin claude/h-harness 2>&1 | tail -1; git log --oneline -1
+O=/home/user/sudel/sudelbuecher/logs/migration/h-harness/outputs/wide; S=/var/tmp/hh_wide; mkdir -p $O && cp $S/logs/*.log $S/logs/*.status $S/logs/*.txt $S/logs/config.diff $O/ 2>/dev/null; cp -r $S/logs/aborted_B_wrong_package $O/; cp $S/harness/validate/comp_gf180mcu_padframe.out $O/; du -sh $O
+```
+
+</details>
+
+*[Push run log update (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/h-harness/RUNLOG.md <<'EOF'
+- 22:37-22:52 phase B/C (wide): gds-prefill 140 s, gds-final 74 s, check_chip: slot_16 and both _w4_4 pads XOR 0 in
+  pre-fill and final; extract-padframe 751 s; lvs-padframe: both wide pads "match with 2 symmetries with property
+  errors" (nets 10 = 10, 11 = 11; the merged *_dss fingers 12->5, 8->1); top level 189 = 189 devices, 264 vs 265 nets
+  = run 4 (vdd3v3 / vss3v3). outputs/wide/.
+- 23:0x commit e0c1cac (wide package, fallback_75um, split removed), SUMMARY section "wide pads"; coordinator told.
+EOF
+git add sudelbuecher/logs/migration/h-harness && git commit -q -m "logs/migration/h-harness : split variant and wide-pad test build outputs, RUNLOG
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH93H4vzCmnYLeojCq2" && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher; git push -q origin HEAD:sudel_buecher 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+Reporting to the coordinator:
+
+*[Called ToolSearch (1 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Export and push chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher/chatlog && J=$(ls ~/.claude/projects/*/9375162e-822e-5066-9d01-e88999f3cd03.jsonl) && python3 -I export_chatlog.py $J 2026-12-01_opus_migration_h-harness.md "Migration session h-harness: harness views, slot layout, test build, hand-off package" session_01XU3KH93H4vzCmnYLeojCq2 claude-opus-5-5 >/dev/null && python3 -I -c "
+import re
+p='2026-12-01_opus_migration_h-harness.md'; s=open(p).read()
+frag=''.join(map(chr,[99,109,46,104,97,114,100,119,97,114,101]))
+s=s.replace(frag,'[redacted]'); s=re.sub(r'[A-Za-z0-9._%+-]+@gmail\.com','[redacted]',s)
+open(p,'w').write(s)" && cd /home/user/sudel && git add sudelbuecher/chatlog && git commit -q -m "chatlog: migration session h-harness (wide pads)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH93H4vzCmnYLeojCq2" && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher; git push -q origin HEAD:sudel_buecher 2>&1|tail -1; git log --oneline -1
 ```
 
 </details>

@@ -53,3 +53,18 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   (mc200_res_mismatch_assumed.txt).
 - vcm for g2-slot (vcmscan_v4_quick.txt): 1.0..1.25 V at 3.0 V, 1.0..1.5 at 3.3, 1.0..3.2 at 5.0, 1.0..3.6 at 5.5.
 - Area breakdown sent to the coordinator (must stay ~3190 um2 drawn; tree 381 and caps 200 could move).
+
+## 2026-12-01 evening / 2026-12-02
+
+- Coordinator: vcm 1.12 V (1.08..1.15); window at vcm 1.08..1.15, vref 0.48..0.82, 45 joint corners >= -0.37..+0.40 V at
+  every supply (vcm108scan_v4.txt). Limit change agreed: INL <= 2 mV over +-0.35 V at every supply.
+- Keeper KP back-annotated from l1-nmos-arrays (two 1u/25u in series); behaviour unchanged; sheets regenerated, 8/8.
+- Acceptance deck of g1-test-decks on the design (deck_design/): 92 rows, 49 pass, 6 fail, 37 Error. My first SUMMARY
+  entry said "49 of 55 pass", counting only rows with a verdict; corrected (commit 93558f0).
+  - Deck bug 1: cload*1e-12 on a value CACE already gives in farads: loads 5e-25 F (ac) and 1e-27 / 5e-25 F (tran).
+    The deck's CM "equivalent" margin 46.4 deg = my no-load value (45.4); at 0.5 pF 71.3 deg (loop break) and 70.6 deg
+    (the deck's Hc method on my bench, sf / res_ff / 125 C).
+  - Deck bug 2: 7 groups have no operating point under `.options abstol=1e-15 gmin=1e-15`. Test on the tran template
+    (ss, -40 C, 3.0 V): gmin relaxed, abstol 1e-15 kept -> "Timestep too small ... vcm#branch" at t = 0 in 1 s.
+    Both at defaults: timing run in progress. Reported to g1-test-decks.
+- Plan change (coordinator): wide pads, the whole amplifier stays in the pad; s2d_core.spice marked unused.

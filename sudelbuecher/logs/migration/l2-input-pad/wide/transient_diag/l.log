@@ -1,0 +1,214 @@
+Warning: diode_pd2nw_06v0: IKR too small - model effect disabled!
+Warning: diode_nd2ps_06v0: IKR too small - model effect disabled!
+Note: vu: dc value used for op instead of transient time=0 value.
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+Note: No compatibility mode selected!
+
+
+Circuit: ** sch_path: /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_iopadsingle2diff/verification/acceptance/_work/src_typ/runs/run_2026-12-01_23-25-32/parameters/tran_params/run_0/tb_tran.sch
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+dvdd                                         3
+dvss                                         0
+vdd3                                       3.3
+vslot                                        3
+xir.ru                                  0.7603
+xir.xru.11                            0.760087
+xir.xru.21                         0.000213444
+xir.rb                                       0
+iref                                    1.0296
+en                                         3.3
+enb                                          0
+vref                                       1.2
+vcm                                        1.2
+u                                        -0.25
+vsrc                                      0.95
+pad                                       0.95
+outp                                  0.948884
+outn                                   1.44837
+xdut.xp.xpad.xmn0.d1                      0.95
+xdut.xp.xpad.xmn0.s1               4.14645e-14
+xdut.xp.ng                                   0
+xdut.xp.xpad.xmn1.d1                      0.95
+xdut.xp.xpad.xmn1.s1               4.14645e-14
+xdut.xp.xpad.xmn2.d1                      0.95
+xdut.xp.xpad.xmn2.s1               4.14645e-14
+xdut.xp.xpad.xmn3.d1                      0.95
+xdut.xp.xpad.xmn3.s1               4.14645e-14
+xdut.xp.xpad.xmn4.d1                      0.95
+xdut.xp.xpad.xmn4.s1               4.14645e-14
+xdut.xp.xpad.xmn5.d1                      0.95
+xdut.xp.xpad.xmn5.s1               4.14645e-14
+xdut.xp.xpad.xmn6.d1                      0.95
+xdut.xp.xpad.xmn6.s1               4.14645e-14
+xdut.xp.xpad.xmn7.d1                      0.95
+xdut.xp.xpad.xmn7.s1               4.14645e-14
+xdut.xp.xpad.xmp0.d1                      0.95
+xdut.xp.xpad.xmp0.s1                         3
+xdut.xp.pg                                   3
+xdut.xp.xpad.xmp1.d1                      0.95
+xdut.xp.xpad.xmp1.s1                         3
+xdut.xp.xpad.xmp2.d1                      0.95
+xdut.xp.xpad.xmp2.s1                         3
+xdut.xp.xpad.xmp3.d1                      0.95
+xdut.xp.xpad.xmp3.s1                         3
+xdut.xp.xpad.xmp4.d1                      0.95
+xdut.xp.xpad.xmp4.s1                         3
+xdut.xp.xpad.xmp5.d1                      0.95
+xdut.xp.xpad.xmp5.s1                         3
+xdut.xp.xpad.xmp6.d1                      0.95
+xdut.xp.xpad.xmp6.s1                         3
+xdut.xp.xpad.xmp7.d1                      0.95
+xdut.xp.xpad.xmp7.s1                         3
+xdut.xp.xpad.xmp8.d1                      0.95
+xdut.xp.xpad.xmp8.s1                         3
+xdut.xp.xpad.xmp9.d1                      0.95
+xdut.xp.xpad.xmp9.s1                         3
+xdut.xp.xpad.xmp10.d1                     0.95
+xdut.xp.xpad.xmp10.s1                        3
+xdut.xp.xpad.xmp11.d1                     0.95
+xdut.xp.xpad.xmp11.s1                        3
+xdut.ana                                  0.95
+xdut.xp.xpad.xr1.11                       0.95
+xdut.xp.xpad.xr1.21                       0.95
+xdut.xp.xpad.xr2.11                       0.95
+xdut.xp.xpad.xr2.21                       0.95
+xdut.xp.xpad.xr3.11                       0.95
+xdut.xp.xpad.xr3.21                       0.95
+xdut.xp.xpad.xr4.11                       0.95
+xdut.xp.xpad.xr4.21                       0.95
+xdut.xp.xrn.11                               0
+xdut.xp.xrn.21                               0
+xdut.xp.xrp.11                               3
+xdut.xp.xrp.21                               3
+xdut.en_b                           0.00140722
+xdut.xe.kpm                        0.000694304
+xdut.xt.ni                             1.00934
+xdut.vbp                               1.80451
+xdut.vbpc                              1.28763
+xdut.vbn                               1.01265
+xdut.vbnc                              1.52389
+xdut.xa.xs.xa1.sa                      1.95959
+xdut.xa.xs.xa1.sb                      2.16336
+xdut.xa.xs.xa1.xr3.11                  1.95971
+xdut.xa.xs.xa1.xr3.21                  2.01041
+xdut.xa.xs.xa1.n1                      2.01053
+xdut.xa.xs.xa1.xr2.11                  2.01065
+xdut.xa.xs.xa1.xr2.21                  2.06136
+xdut.xa.xs.xa1.n2                      2.06147
+xdut.xa.xs.xa1.xr1.11                  2.06159
+xdut.xa.xs.xa1.xr1.21                   2.1123
+xdut.xa.xs.xa1.n3                      2.11241
+xdut.xa.xs.xa1.xr0.11                  2.11253
+xdut.xa.xs.xa1.xr0.21                  2.16324
+xdut.xa.xs.y                          0.485913
+xdut.xa.xs.x                          0.484393
+xdut.xa.xs.xa2.sa                      1.95959
+xdut.xa.xs.xa2.sb                      2.16336
+xdut.xa.xs.xa2.xr3.11                  1.95971
+xdut.xa.xs.xa2.xr3.21                  2.01041
+xdut.xa.xs.xa2.n1                      2.01053
+xdut.xa.xs.xa2.xr2.11                  2.01065
+xdut.xa.xs.xa2.xr2.21                  2.06136
+xdut.xa.xs.xa2.n2                      2.06147
+xdut.xa.xs.xa2.xr1.11                  2.06159
+xdut.xa.xs.xa2.xr1.21                   2.1123
+xdut.xa.xs.xa2.n3                      2.11241
+xdut.xa.xs.xa2.xr0.11                  2.11253
+xdut.xa.xs.xa2.xr0.21                  2.16324
+xdut.xa.xs.xf1.sa                      2.16324
+xdut.xa.xs.xf1.sb                      1.95856
+xdut.xa.xs.xf1.xr3.11                  2.16312
+xdut.xa.xs.xf1.xr3.21                  2.11218
+xdut.xa.xs.xf1.n1                      2.11207
+xdut.xa.xs.xf1.xr2.11                  2.11195
+xdut.xa.xs.xf1.xr2.21                  2.06102
+xdut.xa.xs.xf1.n2                       2.0609
+xdut.xa.xs.xf1.xr1.11                  2.06078
+xdut.xa.xs.xf1.xr1.21                  2.00985
+xdut.xa.xs.xf1.n3                      2.00973
+xdut.xa.xs.xf1.xr0.11                  2.00961
+xdut.xa.xs.xf1.xr0.21                  1.95868
+xdut.xa.xs.xf2.sa                      2.41098
+xdut.xa.xs.xf2.sb                      2.20858
+xdut.xa.xs.xf2.xr3.11                  2.41086
+xdut.xa.xs.xf2.xr3.21                   2.3605
+xdut.xa.xs.xf2.n1                      2.36038
+xdut.xa.xs.xf2.xr2.11                  2.36026
+xdut.xa.xs.xf2.xr2.21                   2.3099
+xdut.xa.xs.xf2.n2                      2.30978
+xdut.xa.xs.xf2.xr1.11                  2.30966
+xdut.xa.xs.xf2.xr1.21                   2.2593
+xdut.xa.xs.xf2.n3                      2.25918
+xdut.xa.xs.xf2.xr0.11                  2.25906
+xdut.xa.xs.xf2.xr0.21                   2.2087
+xdut.xa.xs.lp                          2.63495
+xdut.xa.xs.vcmfb                       1.82994
+xdut.xa.xs.ln                           2.6359
+xdut.xa.xs.xm1.sa                      1.95857
+xdut.xa.xs.xm1.sb                      2.16324
+xdut.xa.xs.xm1.xr3.11                  1.95869
+xdut.xa.xs.xm1.xr3.21                  2.00962
+xdut.xa.xs.xm1.n1                      2.00974
+xdut.xa.xs.xm1.xr2.11                  2.00986
+xdut.xa.xs.xm1.xr2.21                  2.06079
+xdut.xa.xs.xm1.n2                       2.0609
+xdut.xa.xs.xm1.xr1.11                  2.06102
+xdut.xa.xs.xm1.xr1.21                  2.11195
+xdut.xa.xs.xm1.n3                      2.11207
+xdut.xa.xs.xm1.xr0.11                  2.11219
+xdut.xa.xs.xm1.xr0.21                  2.16312
+xdut.xa.xs.yc                         0.489285
+xdut.xa.xs.xc                         0.486786
+xdut.xa.xs.xm2.sa                      2.41098
+xdut.xa.xs.xm2.sb                      2.20859
+xdut.xa.xs.xm2.xr3.11                  2.41087
+xdut.xa.xs.xm2.xr3.21                   2.3605
+xdut.xa.xs.xm2.n1                      2.36038
+xdut.xa.xs.xm2.xr2.11                  2.36027
+xdut.xa.xs.xm2.xr2.21                   2.3099
+xdut.xa.xs.xm2.n2                      2.30979
+xdut.xa.xs.xm2.xr1.11                  2.30967
+xdut.xa.xs.xm2.xr1.21                   2.2593
+xdut.xa.xs.xm2.n3                      2.25919
+xdut.xa.xs.xm2.xr0.11                  2.25907
+xdut.xa.xs.xm2.xr0.21                   2.2087
+xdut.xa.xs.dd                          2.63686
+v.xir.vrs#branch                   5.00019e-06
+ein#branch                         2.14447e-11
+vu#branch                                    0
+vcm#branch                         1.22856e-13
+vref#branch                        2.14447e-11
+venb#branch                                  0
+ven#branch                        -1.38166e-14
+v.xir.vu#branch                   -5.00019e-06
+vslot#branch                            -5e-06
+vvdd#branch                                  0
+vdvss#branch                       0.000100584
+vdvdd#branch                       -9.5584e-05
+
+Instance: d.xdut.xp.xpad.xmp11.xr1.d1 Model: xdut.xp.xpad.xmp11.xr1:pn_junction Time: 0 Pd=inf W at Vd=-2.05 V has exceeded Pd_max=1e+99 W
+Instance: d.xdut.xp.xpad.xmp10.xr1.d1 Model: xdut.xp.xpad.xmp10.xr1:pn_junction Time: 0 Pd=inf W at Vd=-2.05 V has exceeded Pd_max=1e+99 W
+Instance: d.xdut.xp.xpad.xmp9.xr1.d1 Model: xdut.xp.xpad.xmp9.xr1:pn_junction Time: 0 Pd=inf W at Vd=-2.05 V has exceeded Pd_max=1e+99 W
+Instance: d.xdut.xp.xpad.xmp8.xr1.d1 Model: xdut.xp.xpad.xmp8.xr1:pn_junction Time: 0 Pd=inf W at Vd=-2.05 V has exceeded Pd_max=1e+99 W
+Instance: d.xdut.xp.xpad.xmp7.xr1.d1 Model: xdut.xp.xpad.xmp7.xr1:pn_junction Time: 0 Pd=inf W at Vd=-2.05 V has exceeded Pd_max=1e+99 W
+ Reference value :  0.00000e+00 Reference value :  1.20280e-07 Reference value :  2.69280e-07 Reference value :  4.00280e-07 Reference value :  5.25280e-07 Reference value :  6.45280e-07 Reference value :  7.71280e-07 Reference value :  9.07280e-07 Reference value :  1.00210e-06 Reference value :  1.10050e-06 Reference value :  1.22650e-06 Reference value :  1.31838e-06 Reference value :  1.41625e-06 Reference value :  1.52938e-06 Reference value :  1.64213e-06 Reference value :  1.77713e-06 Reference value :  1.90213e-06 Reference value :  2.02913e-06 Reference value :  2.16713e-06 Reference value :  2.30313e-06 Reference value :  2.43713e-06 Reference value :  2.56613e-06 Reference value :  2.67913e-06 Reference value :  2.78313e-06 Reference value :  2.89913e-06 Reference value :  3.01613e-06 Reference value :  3.12713e-06 Reference value :  3.24413e-06 Reference value :  3.36613e-06 Reference value :  3.49413e-06 Reference value :  3.62413e-06 Reference value :  3.73613e-06 Reference value :  3.85113e-06 Reference value :  3.97213e-06 Reference value :  4.09213e-06 Reference value :  4.21313e-06 Reference value :  4.34413e-06 Reference value :  4.46612e-06 Reference value :  4.59212e-06 Reference value :  4.71812e-06 Reference value :  4.83412e-06 Reference value :  4.95812e-06
+No. of Data Rows : 5030
+vlo                 =  -4.99485e-01
+vhi                 =  5.00187e-01
+t10                 =  1.00414e-06
+t90                 =  1.05155e-06
+tlast               =  1.10148e-06
+vdmax               =  5.00187e-01 at=  1.40025e-06
+vcm_dev             =  3.37510e-02 at=  1.01050e-06
+Note: Simulation executed from .control section 
