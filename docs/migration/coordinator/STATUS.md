@@ -213,3 +213,8 @@ Magic/netgen LVS match (110 devices / 50 nets), ESD contact check pass; extracte
 I_Q +15 % on the layout (BN drawn as 4 x 1.5 um fingers): l1-nmos-arrays redraws BN as one 6 um finger. Pad cell
 form (wide 155 um, ring, one top cell) being finalized as for the input pad. Disabled-pad overstress of the pad
 library's own output devices (6.15 V) in LIMIT_CHANGES for the owner.
+
+**2026-12-02 12:35 UTC.** Owner: no IHP-style emergency level shifters in the glue logic; use the infrastructure's
+(`level_shift_5v`, PDK `lvlshift_up`), characterized. Rule in COMMON_RULES section 2. l1-logic-macros imports and
+characterizes `lvlshift_up`; g2-slot redesigns s16_ctrl with `level_shift_5v` and reports the 3.3 V-off behaviour;
+then l2-slot relays out the control row. The output pad already uses `level_shift_5v`.

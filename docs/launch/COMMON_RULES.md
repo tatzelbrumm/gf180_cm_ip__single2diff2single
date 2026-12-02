@@ -127,6 +127,11 @@ read only: `https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`
   layout per macro (`schematic/xschem`, `layout`, `netlist`, `testbenches`, `verification`, `final`), file names, and
   the Makefile targets `klayout-drc`, `klayout-lvs`, `klayout-pex`, `magic-drc`, `magic-lvs`, `magic-pex`.
 
+- **Level shifters (owner, 2 Dec 12:30 UTC):** the digital glue logic does not use IHP-style emergency level
+  shifters (`ls_up_fs`). It uses the infrastructure's level shifters (Tim's `level_shift_5v`, the PDK's
+  `gf180mcu_ocd_io` `lvlshift_up`), characterized in `macros/glue/`. The coordinator's exception of 1 Dec for
+  `ls_up_fs` is withdrawn.
+
 ## 3. Working rules
 
 - **Branches:** start from `migration`. Push only to the branch named in your task file and to your notes folder
