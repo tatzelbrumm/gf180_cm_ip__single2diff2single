@@ -152,3 +152,9 @@ Coordinator told the session to fix it with a delayed SA/SB clamp release, then 
 `macros/gf180mcu_IOPadSingle2Diff/layout/klayout/`. Compaction: low side needs 4 stripes (sink array 34.8 um wide);
 the session proposed an asymmetric 4,3 pad (145 um). Coordinator refused: symmetric only, so 4,4 stays; asked for the
 sink width that 3,3 would need. Modified rail cells get the suffix `_w4_4` (PDK names would clash at chip level).
+
+**2026-12-02 03:50 UTC.** g2-output-pad (`claude/g2-output-pad`): enable glitch fixed with a new delay block
+`en_delay` (sheet `macros/gf180mcu_IOPadDiff2Single/schematic/xschem/en_delay.sch`, ~250 um2, no static current); the
+output clamps release ~0.3 us after the bias. Full enable set passes: glitch_min -255..-2 mV (limit -400), t_on
+1.04..1.40 us (limit 5). Typical gain 0.5000, I_Q 198..236 uA, PM 76..77 deg. Deck parts p2..p4 still running.
+Acceptance rerun and merge after the deck.
