@@ -213,3 +213,14 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - l2-slot control row built from superseded glue/netlist: told to rebuild from migration.
 - Owner's address: full address only in the owner's own 2026-11-13 chat log (added 20 Nov); tonight's logs only had
   search-pattern fragments, redacted at the tip; history rewrite is the owner's call.
+
+## 2026-12-02 08:05–09:20 UTC
+
+- Merged after rerun: g1-test-decks (iref clamp, fault through 1 kOhm, shared templates; then the fallback fix:
+  a failed measure never reads as the best case), g2-input-pad back-annotation + deck (86/92), the pads' and slot's
+  deck reruns (counts unchanged), l2-input-pad LVS-reference equivalence (68 = 68, EQUIV MATCH, negatives MISMATCH).
+- Found: l2-slot's LVS reference was written by its layout builder; its slot_16 had two wiring errors that LVS could not
+  see (output pad vref on vref instead of vcm; pull-down / dig_out hold nfets missing). The 05:10 acceptance of slot_16 /
+  s16_analog LVS is void as a design check; references now to be generated from the design netlists. The input pad's
+  reference was also hand-transcribed; now proven equivalent. Output pad already had lvs_equiv.py.
+- g1-test-decks: pad_ref_rb vcm limits to the coordinator window, round-trip design model, first-interval range edge.
