@@ -1,0 +1,15 @@
+* pmos_unit_array2_g50: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt pmos_unit_array2_g50 u0_gp u0_y u0_sa u0_gn u0_x u0_sb u1_gn u1_x u1_sb u1_gp u1_y u1_sa vdd vbp
+MMa_u0 u0_y u0_gp u0_sa u0_sa pfet_06v0 W=20u L=1u nf=2
+MTa_u0 u0_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MMb_u0 u0_x u0_gn u0_sb u0_sb pfet_06v0 W=20u L=1u nf=2
+MTb_u0 u0_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MMb_u1 u1_x u1_gn u1_sb u1_sb pfet_06v0 W=20u L=1u nf=2
+MTb_u1 u1_sb vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MMa_u1 u1_y u1_gp u1_sa u1_sa pfet_06v0 W=20u L=1u nf=2
+MTa_u1 u1_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
+MTD0 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+MTD1 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+MTD2 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+MTD3 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
+.ends

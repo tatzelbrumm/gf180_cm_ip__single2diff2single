@@ -52,3 +52,23 @@ Output files of the 17:11 rows: `sudelbuecher/logs/migration/coordinator/accepta
 | 2026-12-01 18:12 | `g2-input-pad` | `claude/g2-input-pad` @ `5cb3d1d` | `python3 accept.py 3.3 1.12 0.6 ...` (vcm 1.12 V, vref 0.6 V, 45 runs) | `b7/s2d_accept_3v3.txt` | PASS: gain 1.995 to 1.997, BW >= 1.871 MHz; INL over +-0.5 V up to 4.017 mV (sf, res_ss, 125 C), consistent with the input window of about +-0.4 V at constant vcm (LIMIT_CHANGES 18:00) | |
 | 2026-12-01 18:20 | `g1-pad-devices` | `claude/g1-pad-devices` @ `0615202` (rail straps) | `NOTOPPORTS=0 scripts/lvs_magic.sh` (plain extraction as in the harness) on `layout/<cell>.gds.gz` and `harness/gf180_cm_io/gds/<cell>.gds` for both pads; KLayout PDK DRC | `b8/plain_*`, `b8/hplain_*`, `b8/<cell>.lyrdb` | PASS: netgen "Circuits match uniquely" in all four runs; top-cell ports DVDD, DVSS, VDD, VSS once each, no `_uq` ports (asig_in 22 ports, harness view of asig_out 11 ports); DRC only `PL.8` 1 and `DCF.1a` 1 per pad. cdm_right variant not rerun | merge after `f5e41bb` |
 | 2026-12-01 22:40 | `g1-pad-devices` | `claude/g1-pad-devices` @ `f007ef2` (symmetric wide pads, n = 4) | `NOTOPPORTS=0 scripts/lvs_magic.sh layout/<cell>_w4_4.gds.gz ... netlist/schematic/<cell>.spice`; KLayout PDK DRC | `b9/<cell>_w4_4.*` | PASS: netgen "Circuits match uniquely" for both 155 um pads; top ports DVDD, DVSS, VDD, VSS once each; DRC only coverage rules (DCF.1a 3, DCF.1b, PL.8, M1.4, M2.4; the empty extension strips lower the density). Harness views and the fork's checks (session's runs) not rerun | merge after `82cfd31` |
+| 2026-12-01 22:50 | `l1-nmos-arrays` | `claude/l1-nmos-arrays` @ `5378770` | `run_nmos.py all` (3 min 36 s) | `acc_n10.log` | PASS: 22 cells, all four checks; new `nsink_s2d_el` 34.78 x 93.53 um (fits the wide pad's 35.75 um strip) | merge after `07ccf7b` |
+| 2026-12-01 23:20 | `l2-input-pad` | `claude/l2-input-pad` @ `6cd311b` (first integrated pad) | `macros/gf180mcu_IOPadSingle2Diff/scripts/layout/run_checks.sh <gds> gf180mcu_IOPadSingle2Diff netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice <out>`; separately the full PDK KLayout DRC | `acc_l2in_checks.log`, `acc_l2in_full.lyrdb`, `magic_lvs/*.lvs.out` | PASS: DRC 743 rules 0 items without density; full deck only coverage rules (DCF.1a 5, PL.8, M1.4, M2.4); netgen "Circuits match uniquely" (97 devices). Not rerun: the contact check of the kept ESD blocks (session's RESULTS.txt: PASS). Open: the sink array is a stand-in until nsink_s2d_el is swapped in; extraction and the deck on the extracted netlist pending | merge after `fd3b708` |
+| 2026-12-02 00:40 | `g1-test-decks` | `claude/g1-test-decks` @ `6b5a4d9` (deck fixes found by `g2-input-pad`) | `bash scripts/acceptance/run_all_models.sh` (5 min) | `acc_td2.log` | PASS: all ten ideal / wrong counts unchanged (input pad 92/0, 89/3; output pad 114/0, 108/6; replica bias 45/0, 42/3; enable control 15/0, 12/3; round trip 39/0, 37/2) | merge after `677d663` |
+
+## 2026-12-02 04:25 UTC: l2-input-pad finalizing round (`claude/l2-input-pad`, 2 Dec 04:04) — ACCEPTED, merged
+
+Rerun by the coordinator in a clean worktree of the branch (commands from `docs/migration/l2-input-pad/SUMMARY.md`):
+`make_pad_lohi.py 4 4`, `build_pad_wide.py`, `write_lvs_netlist.py`, `run_checks.sh` on
+`macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz`, `check_pad_contacts.py ... --internal ana`.
+
+| Check | Rerun result |
+| --- | --- |
+| Rebuilt layout vs committed | identical geometry (KLayout LayoutDiff) |
+| KLayout DRC, PDK deck without density/antenna | 0 items |
+| KLayout DRC, all decks | 7: DCF.1a 4, PL.8 1, M1.4 1, M2.4 1 (die coverage only, as reported) |
+| Magic/netgen LVS | "Circuits match uniquely", 97 devices / 40 nets |
+| Pad contact check | PASS |
+
+Typical deck (not rerun; session's numbers, fixed templates): see STATUS 04:10. Open: INL at 5.0/5.5 V and the 5 V
+input range fail in source and layout (g2-input-pad); enable test on the extracted netlist stalls (simulator).

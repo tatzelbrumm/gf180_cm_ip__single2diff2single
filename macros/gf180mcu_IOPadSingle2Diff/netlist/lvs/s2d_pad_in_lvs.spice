@@ -1,0 +1,12 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* LVS reference of the layout s2d_pad_in (session l2-input-pad): netlist/source/s2d_pad_in.spice with the
+* gate-tie resistors as the primitive rtie_pair (l1-passives) as drawn: one dummy stripe at each end, resistor bodies
+* on the substrate of the pad's free zone, which the pad ties to VSS (the core ground ring around the zone).
+* Differences from the source netlist (BACKANNOTATION.md): RN, RP body VSS instead of DVSS; two dummy stripes.
+.include ../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice
+.include ../../../passives/netlist/source/rtie_pair.spice
+.subckt s2d_pad_in DVDD DVSS VDD VSS PAD ana
+Xpad PAD ana ng ng ng ng ng ng ng ng pg pg pg pg pg pg pg pg DVDD DVSS VDD VSS gf180_cm_io__asig_in
+Xt ng DVSS pg DVDD VSS rtie_pair
+.ends s2d_pad_in

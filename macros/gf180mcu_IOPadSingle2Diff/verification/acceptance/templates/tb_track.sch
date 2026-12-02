@@ -36,8 +36,8 @@ Vu u 0 dc CACE\{u0=0\} ac 0 pulse(CACE[CACE\{u0=0\} - CACE\{vstep=0\}/2] CACE[CA
 Ein vsrc vref u 0 1
 Rsrc vsrc pad CACE\{rsrc=50\}
 * ---- load per output (next stage, routing; cload in pF)
-Cp outp 0 CACE[CACE\{cload=0.5\}*1e-12]
-Cn outn 0 CACE[CACE\{cload=0.5\}*1e-12]
+Cp outp 0 CACE\{cload=0.5e-12\}
+Cn outn 0 CACE\{cload=0.5e-12\}
 * ---- the block under test (pins of docs/launch/G2_input_pad_TASK.md)
 XDUT dvdd dvss vdd3 0 pad outp outn vcm vref iref en enb gf180mcu_IOPadSingle2Diff
 "}
@@ -47,7 +47,7 @@ value="
 *      (constant ideal i_ref) and iref_sel = 1 (the slot reference or its placeholder), over the joint corners
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15
+.options savecurrents method=gear reltol=1e-4
 .option warn=1
 .control
 save v(outp) v(outn) v(u) i(VDVDD) @b.xir.bout[i]

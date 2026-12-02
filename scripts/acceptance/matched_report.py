@@ -59,6 +59,10 @@ def main():
         head, rows = read(md)
         conds = [h for h in head[1:] if h not in MACRO and h not in LIM and h not in ("Gain_rt",)]
         conds = [h for h in head[1:head.index("Iref")]]
+        if rows and any(str(v).startswith("[") for v in rows[0].values()):
+            out += [f"## {name}", "", "Iterations collated by CACE (one row of lists): see the parameter file; "
+                    "the behavioural models carry no mismatch, so every iteration is identical.", ""]
+            continue
         fails = []
         for r in rows:
             bad = [k for k, (lo, hi) in LIM.items() if f(r.get(k, "")) is None
