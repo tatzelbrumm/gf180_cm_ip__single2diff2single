@@ -1,7 +1,7 @@
 # Summary, session `l2-input-pad` (gf180mcuD migration)
 
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l2-input-pad` (from `migration`, last merged
-`285e3be`). Task `docs/launch/L2_integration_TASK.md`; plan changed by the coordinator at 22:20 UTC to the wide pad
+`ab703f3` on 2026-12-02). Task `docs/launch/L2_integration_TASK.md`; plan changed by the coordinator at 22:20 UTC to the wide pad
 (COMMON_RULES section 2, "Wide pads"). Notes and tool logs: branch `sudel_buecher`,
 `sudelbuecher/logs/migration/l2-input-pad/` (`RUNLOG.md`, `wide/`).
 
@@ -10,6 +10,34 @@ extracted layout, input range up to 1.080 V (limit 1.0 V), INL <= 1.12 mV; (2) a
 5.5 V, all 6 V devices; (3) with the pad outside the rails or the ring unpowered only the pad's own diodes conduct,
 the amplifier's outputs stay at or below 1 uV unpowered. Acceptance: DRC clean, LVS match, contacts PASS,
 extraction and the typical deck done; the enable test on the extracted netlist needs a simulator fix (Open problems 1).
+
+## Finalizing round (2026-12-02, coordinator's message of 03:21; task section "Finalizing the layouts")
+
+1. **Folders:** the module layouts moved from `layout/gds/` to `macros/gf180mcu_IOPadSingle2Diff/layout/klayout/`,
+   the integration primitives to `layout/klayout/prims/`; scripts and docs follow (`616fa52`). `layout/gds/` is empty
+   (reserved for the exported tapeout files).
+2. **Tap ring (owner, 03:20):** the pad of the delivered layout is now `gf180_cm_io__asig_in_wr4_4`
+   (`scripts/layout/make_pad_lohi.py 4 4`). The VSS tap ring of 3LM_METAL_RAIL (COMP, p+, contacts, Metal1) is
+   moved to the cell edges x -40 / 115, with the same widths and heights, so it encloses the full 155 um. Its inner
+   sides at x 0 / 75 are removed. Metal3..Metal5 rails and stripes are unchanged. The changed cells are renamed
+   (`*_wr4_4`) so that they cannot clash with the PDK's or g1-pad-devices' cells; if the harness looks for the
+   PDK names, h-harness must say so. The bare pad passes: rails one net each, plain Magic/netgen LVS match, DRC 0
+   (`verification/pad_wr4_4/`). Two supply taps of the amplifier sat too close to the new ring and were moved: the
+   tails' DVDD tap (it touched the ring: DVDD-VSS short, found by the contact check and LVS) and the 0.2 um spacing
+   of the sink / capl DVSS taps (`M1.2a`). Then all checks pass (table below).
+3. **Compaction:** the pad still needs **4 stripes on each side** (155 um) with the present primitives. The 145 um
+   form (4 + 3) is placed but not routed: beside the bias tails and the fold cascodes there are 7 corridor tracks
+   for 9 nets. The ways out are new primitive forms (two-row tails or cascodes) or a second corridor layer.
+   3 stripes on the low side need a sink no wider than 25 um. Details, numbers and the stretto merges with their
+   areas (about 300 um2 possible, none changes a strip's width) are in `FLOORPLAN.md` section 0.4. The 145 um pad cell
+   `gf180_cm_io__asig_in_wr4_3` is built and checked on its own (`verification/pad_wr4_3/`). The builder
+   `build_pad_compact.py` is marked unfinished.
+4. **Back-annotation:** `BACKANNOTATION.md` now names the xschem sheet of each item. Items 1, 2, 5, 6, 7 and 8 are
+   the layout-forced changes for the sheets (8 is already in g2-input-pad's v4.1). Item 12 is the tap ring (pad
+   only).
+5. **Deck:** g1-test-decks fixed its templates (`6b5a4d9`, merged). The loads had been scaled twice, so the earlier
+   runs below had no 0.5 pF load. The typical deck is being rerun on the extracted and the source netlist; the
+   numbers in section "Deck" are those of the earlier, unloaded run until they are replaced.
 
 ## Departures and assumptions (read first)
 
@@ -41,16 +69,18 @@ extraction and the typical deck done; the enable test on the extracted netlist n
 
 ## Acceptance checks (task file)
 
+Layout of 2026-12-02 (pad with the widened tap ring, `019c90e`); every check rerun on it.
+
 | Check | Command | Output (branch `claude/l2-input-pad` unless noted) | Result |
 | --- | --- | --- | --- |
 | KLayout DRC, PDK deck, all but density / antenna | `run_checks.sh` (below) | `macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.drc.lyrdb`, `RESULTS.txt` | **PASS**: 743 rules, 0 items [V] |
-| KLayout DRC, all decks | same | `...drc_all.lyrdb` | only die coverage: `DCF.1a` 5, `PL.8` 1, `M1.4` 1, `M2.4` 1 [V] (the bare wide pad shows the same kinds) |
+| KLayout DRC, all decks | same | `...drc_all.lyrdb` | only die coverage: `DCF.1a` 4, `PL.8` 1, `M1.4` 1, `M2.4` 1 [V] (the bare wide pad shows the same kinds) |
 | LVS, Magic + netgen (pads) | same (`macros/gf180_cm_io/scripts/lvs_magic.sh`) | `.../magic_lvs/gf180mcu_IOPadSingle2Diff.lvs.out` against `netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice` | **PASS**: "Circuits match uniquely", 97 devices, 40 nets, pin lists equivalent [V] |
-| Contacts of the kept ESD blocks on the same nets as in the gutted pad | `check_pad_contacts.py ... --internal ana` | `.../contacts.txt` | **PASS**: DVDD, DVSS, VSS, PAD, ana (internal) keep all their contacts on one net each; the 8 ng and 8 pg stubs on one net each [V] |
+| Contacts of the kept ESD blocks on the same nets as in the gutted pad (reference: `gf180_cm_io__asig_in_wr4_4`, the pad with the widened tap ring) | `check_pad_contacts.py ... --internal ana` | `.../contacts.txt` | **PASS**: DVDD, DVSS, VSS, PAD, ana (internal) keep all their contacts on one net each; the 8 ng and 8 pg stubs on one net each [V] |
 | Extraction | `pex_magic.sh` | `.../pex/gf180mcu_IOPadSingle2Diff_pex.spice` | done: Magic, capacitance and coupling, 592 capacitors, no resistance [V] |
 | Test deck on the extracted netlist, typical corner | `run_deck.py ..._typ.yaml --model pex --tag typ` | `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pex_typ/summary.md` | see "Deck" below |
 | Gate-tie cell `s2d_pad_in` alone (first milestone) | `run_checks.sh` on `s2d_pad_in.gds.gz` | `verification/s2d_pad_in/RESULTS.txt` | DRC 0; all decks PL.8 / DCF.1a; netgen match; negative tests (open_pg, short) fail as they must; contact check PASS [V] |
-| Wiring connectivity (debug aid, not acceptance) | `check_conn.py` | stdout in `RESULTS.txt` | 0 opens, 0 shorts [V] |
+| Wiring connectivity (debug aid, not acceptance) | `check_conn.py` | `.../check_conn.txt` | 0 opens, 0 shorts [V] |
 
 ## Deck (typical corner) on the extracted netlist, against the source netlist
 
@@ -142,6 +172,7 @@ side in `docs/migration/l2-input-pad/deck_typ_pex_vs_src.md`; [V] for the number
 
 ## Open problems
 
+0. **4 stripes per side** (155 um) remain (Finalizing round, item 3); 145 um needs the new primitive forms named there.
 1. **Transient tests stop in ngspice** ("Timestep too small", `vcm#branch`): the enable test on the extracted
    netlist, the step test on the source netlist. Cause: the PDK's voltage-dependent MOS capacitor `cap_nmos_06v0`
    (the two built-in 0.22 pF loads); with linear 0.22 pF in their place both tests run and pass (section "Deck",
@@ -166,10 +197,11 @@ python3 $L/fit_check.py                                  # first fit check (75 u
 python3 $L/gen_prims.py                                  # integration primitives with their checks
 python3 $L/build_pad_in.py                               # s2d_pad_in (gate ties)
 bash $L/run_checks.sh $M/layout/klayout/s2d_pad_in.gds.gz s2d_pad_in $M/netlist/lvs/s2d_pad_in_lvs.flat.spice $M/verification/s2d_pad_in
+python3 $L/make_pad_lohi.py 4 4                          # the pad with the widened tap ring (and 4 3 for the 145 um cell)
 python3 $L/build_pad_wide.py                             # the wide pad -> $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz
 python3 $L/write_lvs_netlist.py                          # LVS reference
 bash $L/run_checks.sh $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff $M/netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice $V
-python3 $L/check_pad_contacts.py macros/gf180_cm_io/layout/gf180_cm_io__asig_in_w4_4.gds.gz gf180_cm_io__asig_in_w4_4 $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff --internal ana
+python3 $L/check_pad_contacts.py $M/layout/klayout/gf180_cm_io__asig_in_wr4_4.gds.gz gf180_cm_io__asig_in_wr4_4 $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff --internal ana
 python3 $L/check_conn.py
 bash $L/pex_magic.sh $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff $V/pex
 python3 $L/deck_typ.py
