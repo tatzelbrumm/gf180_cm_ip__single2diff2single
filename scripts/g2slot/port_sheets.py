@@ -175,6 +175,9 @@ def port(cell, spec, verbose=True):
         els.append(dict(kind="C", sym=f"devices/{kind}.sym", x=x, y=y, rot=rot, flip=flip, props={"name": f"p_{lab}", "lab": lab}))
     for lab, x, y, flip in spec.get("add_labels", []):
         els.append(dict(kind="C", sym="devices/lab_pin.sym", x=x, y=y, rot=0, flip=flip, props={"name": f"la_{lab}_{int(x)}_{int(-y)}", "sig_type": "std_logic", "lab": lab}))
+    if not any(e["kind"] == "C" and e["sym"].endswith("title.sym") for e in els):
+        els.append(dict(kind="C", sym="devices/title.sym", x=160, y=-40, rot=0, flip=0,
+                        props={"name": "l0", "author": '"C. Maier (IHP) / g2-slot"'}))
     for t in spec.get("texts", []):
         els.append(dict(kind="raw", text=t))
     missing = [k for k in src["insts"] if k not in placed]

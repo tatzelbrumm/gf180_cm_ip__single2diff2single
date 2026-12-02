@@ -5,9 +5,10 @@ R = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 T = "macros/{0}/schematic/xschem/{1}.sch"
 def note(lines, x=60, y=-1220, size=0.3):
     """text records, one per line, 26 units apart"""
+    lines = [l for t in lines for l in t.split("\n")]
     return [f"T {{{t}}} {x} {y + 26 * i} 0 0 {size} {size} {{}}" for i, t in enumerate(lines)]
-PORTED = ("Ported from the hand-drawn IHP sheet (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, claude/c4-replica-bias) by "
-          "scripts/g2slot/port_sheets.py: same placement and wiring, gf180 devices and sizes from {0}.")
+PORTED = ("Ported from the hand-drawn IHP sheet (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, claude/c4-replica-bias)\n"
+          "by scripts/g2slot/port_sheets.py: same placement and wiring, gf180 devices and sizes from {0}.")
 SPECS = {
     "oa_core_pd": dict(
         template=T.format("oa_core_pd", "oa_core_pd"),
@@ -31,5 +32,28 @@ SPECS = {
                  "T {[S1] start-up MS1 (MS1A, MS1B)} 1045 -1110 0 0 0.3 0.3 {layer=10}",
                  "T {2 x pfet_06v0 0.5 / 50 um, vdd to ks, gates en_b} 1045 -1088 0 0 0.2 0.2 {layer=10}",
                  "P 10 5 1040 -1070 1250 -1070 1250 -760 1040 -760 1040 -1070 {dash=6}"],
+    ),
+    "vref_s2d_rb": dict(
+        template=T.format("vref_s2d_rb", "vref_s2d_rb"),
+        src=f"{R}/macros/pad_ref_rb/netlist/source/pad_ref_rb.spice",
+        out=f"{R}/macros/pad_ref_rb/schematic/xschem/vref_s2d_rb.sch",
+        inst={"F1": "F", "F2": None, "F3": None, "F4": None, "MDC[3:0]": None, "MDCX[2:0]": None},
+        nets={"en_3v3_b": "en_b"},
+        drop_raw=[r"^T \{(?!\[)", r"^P 10 5 585 -320", r"^T \{\[DM\]"],
+        texts=note(["vref_s2d_rb (gf180mcuD): the S2D pad's vref = vbnc - Vgs(F), F a source follower (nfet_06v0 40/2 um, nf 4) on vdd,",
+                    "loaded by SF (gate ni, a copy of the tree's NMOS current); SPD pulls vref to vss when disabled (en_b high).",
+                    PORTED.format("macros/pad_ref_rb/netlist/source/pad_ref_rb.spice") + " F drawn once (IHP: 4 x F1..F4), no dummies."], y=-860),
+    ),
+    "bypass_rb": dict(
+        template=None,
+        src=f"{R}/macros/pad_ref_rb/netlist/source/pad_ref_rb.spice",
+        out=f"{R}/macros/pad_ref_rb/schematic/xschem/bypass_rb.sch",
+        add_pins=[("vss", "iopin", 100, -100, 0, 1), ("vcm", "iopin", 100, -400, 0, 1), ("vref", "iopin", 100, -460, 0, 1)],
+        add_inst=[("CBM", 300, -220, 0, 0), ("CBR", 500, -220, 0, 0)],
+        add_wires=[(100, -400, 300, -400, "vcm"), (300, -400, 300, -250, "vcm"), (100, -460, 500, -460, "vref"),
+                   (500, -460, 500, -250, "vref"), (100, -100, 600, -100, "vss"), (300, -190, 300, -100, "vss"),
+                   (500, -190, 500, -100, "vss")],
+        texts=note(["bypass_rb (gf180mcuD): bypass capacitors of the replica outputs, cap_nmos_06v0_b (gate on the node, body on vss):",
+                    "CBM 24 x 24 um on vcm, CBR 36 x 36 um on vref. Drawn after the IHP sheet bypass_rb (there NMOS used as capacitors)."], y=-600),
     ),
 }
