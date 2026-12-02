@@ -217,3 +217,38 @@ through `macros/glue/xschemrc_glue.tcl` (no `/var/tmp` path left; `check_ctrl_sh
 | `en_ctrl` (g2slot) | 12 pass / 3 fail | 12 pass / 3 fail | none (summary rows identical) |
 | `pad_ref_rb` (g2slot) | 38 / 7 | 38 / 7 | same rows pass and fail; values moved because the committed summary (a8a66e1) predated the vcm recentring (bbf8984) and v4 (cd9e1fb): vcm 1.088 .. 1.149 V, Ib 3.0 / 3.3 V max 32.0 uA (fail, limit 25 uA), mismatch vcm 1.053 .. 1.133 V (fail against the IHP band). Not an effect of the fix |
 | round trip (ac, track, tran) | not run on this design | - | the deck's DUT is both pads; no g2slot model exists (pads are g2-input-pad's / g2-output-pad's) |
+
+## 8. Infrastructure shifters only (owner decision 2026-12-02 12:30 UTC)
+
+`ls_up_fs` is out. Each `s16_ls5` is now `std_inv_2` (in_b on `vdd_3v3`) + the harness's `level_shift_5v` (unchanged,
+R. T. Edwards) **wired inverted** (`in_p` = NOT bit, `in_n` = bit, latch `out` = NOT bit: its power-up state 'high'
+means 'bit off') + `hv_inv_1` on `vdd_5v0` for the true output (038cc26a). Sheets: 48 instances, MISMATCHES 0.
+Cells: `std_inv_2` x15, `std_nand2_2` x8, `std_nor2_2` x7, `level_shift_5v` x8, `hv_inv_1` x10, `xgate` x10.
+Why not the PDK's `lvlshift_up` (l1-logic-macros e67fee0): it powers up 'low', but as a floating latch node at
+0.36 .. 0.77 V; the inverted `level_shift_5v` gives a driven full-rail 'off' in the schematic. `lvlshift_up` is smaller
+(5.54 x 12.91 vs 9.75 x 16.30 um). **Caveat (g2-output-pad, extracted pad):** a drawn `level_shift_5v`'s power-up state
+is set by layout parasitics (6/20 corners wrong, 14/20 cross-conducting at mid-supply), so the schematic's 'off at
+power-up' below is not a guarantee for the layout.
+
+| Check (3.3 V typical) | Output | Result |
+| --- | --- | --- |
+| 12 modes, vs the `ls_up_fs` version | `results/ctrl_compare/lsv_3.3.txt` / `.json` (`G2_JOBS=4 G2_TIMEOUT=3000 python3 slot_modes.py 3.3 typical ...`) | functional values identical (2 mV); vdd_5v0 0.44 .. 0.55 uA lower (no shifter static current): 43.74 uA |
+| vdd_5v0 power-up, vdd_3v3 off, enable high (`v3_off_en1`, schematic) | same | every bit off: cores off, switches open, vdd_5v0 0.00 uA, buses 1 mV |
+| **vdd_3v3 removed at 60 us while enabled, default mode (`v3_drop_def`)** | same | **the latches hold 'on'**: OA / bandgap / distribution / replica stay on, vdd_5v0 34.0 uA; vcm 1.104 V and vref 0.591 V stay driven onto the pads' vcm / vref nets (`rc` switch closed); pads off (en_3v3 = 0, iref 0) |
+| **same in mon mode (`v3_drop_mon`)** | same | as above, and **the bus switches stay closed: analog_bus0 / 1 driven at 1.103 V** (through the 50 kOhm resistors) while the slot is meant to be off |
+
+Single cell (`scripts/g2slot/keeper_cost.py N`, 7 corner / temperature points x vdd_5v0 3.0 / 5.5 V):
+
+| keeper on the 'off' node | static I(vdd_5v0) per **on** bit | vdd_3v3 lost while on | power-up, vdd_3v3 off | file |
+| --- | --- | --- | --- | --- |
+| none | 0.1 .. 7.9 nA | stays **on** (14/14) | off (14/14, schematic only) | `results/keeper_cost_n0.txt` |
+| 1 x pfet_06v0 0.5/50 um (g2-output-pad's) | 0.20 .. 2.23 uA | off within 1 us (14/14) | off (14/14) | `results/keeper_cost_n1.txt` |
+| 4 x 0.5/50 um in series | 50 .. 578 nA | off within 2.5 us (14/14) | off (14/14) | `results/keeper_cost_n4.txt` |
+
+With enable high 4 of the 8 bits are on (en, oa or bs, ld or lx, rc; 5 in mon), so the slot pays 4 x that: 0.8 .. 8.9 uA
+(N = 1) or 0.2 .. 2.3 uA (N = 4). The keeper fights the latch's 'on' state, so its cost is of the same kind as
+`ls_up_fs`'s leaker (0.58 uA per on bit at ff -40 C 5.5 V, N = 4 equals it). A keeper modifies the infrastructure cell
+(owner decision pending); not added. Without it, the operating rule is: **set enable = 0 (or all mode bits off) before
+clearing the slot's vdd_3v3 power bit (register 0x51 bit 2)**; with enable = 0 every latch already holds 'off'.
+Simulation note: inside the slot each deck now needs about 37 Newton iterations per time point (chatter on the latch's
+internal node), 9 min per case instead of seconds; the cell alone converges normally.
