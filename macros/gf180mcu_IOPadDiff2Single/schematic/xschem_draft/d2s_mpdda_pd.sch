@@ -27,7 +27,7 @@ C {devices/ipin.sym} 0 270 0 0 {name=p19 lab=en_hv}
 C {devices/ipin.sym} 0 300 0 0 {name=p20 lab=en_b}
 C {devices/ipin.sym} 0 330 0 0 {name=p21 lab=en_hvd}
 C {devices/ipin.sym} 0 360 0 0 {name=p22 lab=en_bd}
-C {unit_r2.sym} 300 -190 0 0 {name=XA}
+C {d2s_unit_r2.sym} 300 -190 0 0 {name=XA}
 N 400 -210 430 -210 {lab=x}
 C {devices/lab_pin.sym} 430 -210 0 1 {name=l31 sig_type=std_logic lab=x}
 N 400 -190 430 -190 {lab=y}
@@ -42,7 +42,7 @@ N 260 -120 260 -90 {lab=vss}
 C {devices/lab_pin.sym} 260 -90 0 1 {name=l41 sig_type=std_logic lab=vss}
 N 200 -170 170 -170 {lab=vbp}
 C {devices/lab_pin.sym} 170 -170 0 0 {name=l43 sig_type=std_logic lab=vbp}
-C {unit_r2.sym} 860 -190 0 0 {name=XB}
+C {d2s_unit_r2.sym} 860 -190 0 0 {name=XB}
 N 960 -210 990 -210 {lab=x}
 C {devices/lab_pin.sym} 990 -210 0 1 {name=l46 sig_type=std_logic lab=x}
 N 960 -190 990 -190 {lab=y}
@@ -57,7 +57,7 @@ N 820 -120 820 -90 {lab=vss}
 C {devices/lab_pin.sym} 820 -90 0 1 {name=l56 sig_type=std_logic lab=vss}
 N 760 -170 730 -170 {lab=vbp}
 C {devices/lab_pin.sym} 730 -170 0 0 {name=l58 sig_type=std_logic lab=vbp}
-C {unit_r2.sym} 1420 -190 0 0 {name=XC1}
+C {d2s_unit_r2.sym} 1420 -190 0 0 {name=XC1}
 N 1520 -210 1550 -210 {lab=x}
 C {devices/lab_pin.sym} 1550 -210 0 1 {name=l61 sig_type=std_logic lab=x}
 N 1520 -190 1550 -190 {lab=y}
@@ -72,7 +72,7 @@ N 1380 -120 1380 -90 {lab=vss}
 C {devices/lab_pin.sym} 1380 -90 0 1 {name=l71 sig_type=std_logic lab=vss}
 N 1320 -170 1290 -170 {lab=vbp}
 C {devices/lab_pin.sym} 1290 -170 0 0 {name=l73 sig_type=std_logic lab=vbp}
-C {unit_r2.sym} 1980 -190 0 0 {name=XC2}
+C {d2s_unit_r2.sym} 1980 -190 0 0 {name=XC2}
 N 2080 -210 2110 -210 {lab=x}
 C {devices/lab_pin.sym} 2110 -210 0 1 {name=l76 sig_type=std_logic lab=x}
 N 2080 -190 2110 -190 {lab=y}

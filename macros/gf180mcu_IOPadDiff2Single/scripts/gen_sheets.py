@@ -18,7 +18,7 @@ DRAFT = os.environ.get('DRAFT_DIR', os.path.join(MAC, 'schematic', 'xschem_draft
 PDKSYM = '/foss/pdks/gf180mcuD/libs.tech/xschem/symbols'
 
 CELLS = [  # file, subckt, {port: dir}
-    ('units.spice', 'unit_r2', dict(x='out', y='out')),
+    ('units.spice', 'd2s_unit_r2', dict(x='out', y='out')),
     ('bias_tree_pd.spice', 'bias_tree_pd', dict(vbp='out', vbn='out', vbpc='out', vbnc='out', vabp='out', vabn='out', vcn2='out')),
     ('d2s_mpdda_pd.spice', 'd2s_mpdda_pd', dict(a='out', b='out', dabp='inout', dabn='inout')),
     ('gf180mcu_IOPadDiff2Single.spice', 'd2s_sp2k', dict(core='out', pad='inout')),

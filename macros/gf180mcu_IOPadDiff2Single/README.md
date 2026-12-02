@@ -32,7 +32,7 @@ Results and the acceptance table: `docs/migration/g2-output-pad/SUMMARY.md`. Dev
 | instance | cell (file) | content |
 |---|---|---|
 | Xt | `bias_tree_pd` (`bias_tree_pd.spice`) | iref -> NI -> vbp vbn vbpc vbnc, 10 uA class-AB stack currents into vabp / vabn, vcn2 (cascode gate line) |
-| Xd | `d2s_mpdda_pd` (`d2s_mpdda_pd.spice`) | 4 x `unit_r2` (`units.spice`), fold sinks / cascodes, cascoded PMOS mirror, class-AB control ABP / ABN with NMOS cascodes NCA / NCL, RP2 / RN2, power-down switches |
+| Xd | `d2s_mpdda_pd` (`d2s_mpdda_pd.spice`) | 4 x `d2s_unit_r2` (`units.spice`; the IHP / common-rules unit_r2, renamed so that it does not clash with the input pad's), fold sinks / cascodes, cascoded PMOS mirror, class-AB control ABP / ABN with NMOS cascodes NCA / NCL, RP2 / RN2, power-down switches |
 | Xfp, Xfn | `d2s_out_p`, `d2s_out_n` (`d2s_out.spice`) | the pad's output block: OP = 5 PMOS legs (600 um, L 0.7), ON = 3 NMOS legs (222 um, L 0.8), replica legs RP1 (120 um) / RN1 (74 um), diode-connected |
 | XCMA, XCMB | `cap_nmos_06v0_b` 20 x 20 um | Miller capacitors a - pa, pb - b; pa / pb behind 2 kOhm stages `d2s_sp2k` |
 | Xcdm | `pad_cdm_block` | the pad's resistor-and-diode block (4 x ppolyf_u, two diodes); `ana` = vfb |
