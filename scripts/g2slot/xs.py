@@ -4,17 +4,22 @@ Used by port_sheets.py (IHP template sheets -> gf180 sheets) and check_sheets.py
 import math, os, re, subprocess, tempfile
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 PDK_ROOT = os.environ.get("PDK_ROOT", "/foss/pdks")
-SHARE = "/usr/local/share/xschem/xschem_library"
+def _share():
+    for d in ("/foss/tools/xschem/share/xschem/xschem_library", "/usr/local/share/xschem/xschem_library", "/usr/share/xschem/xschem_library"):
+        if os.path.isdir(d):
+            return d
+    return "/usr/local/share/xschem/xschem_library"
+SHARE = _share()
 RC = f"{ROOT}/macros/slot_16/schematic/xschem/xschemrc"
 
 def sym_dirs():
-    d = [f"{ROOT}/macros/slot_16/schematic/xschem"]
-    for m in sorted(os.listdir(f"{ROOT}/macros")):
-        p = f"{ROOT}/macros/{m}/schematic/xschem"
-        if os.path.isdir(p):
-            d.append(p)
+    """the library path of RC (macros/slot_16/schematic/xschem/xschemrc), in its order: the slot sheet directory, the block
+    directories it appends, the glue cells, the PDK, xschem's devices. Not every macro: other macros carry cells of the
+    same name (e.g. a std_inv_2.sym with other pin positions) that xschem would not see either."""
+    d = [f"{ROOT}/macros/slot_16/schematic/xschem", f"{PDK_ROOT}/gf180mcuD/libs.tech/xschem", f"{SHARE}/devices", f"{SHARE}"]
+    rc = open(RC).read()
+    d += [f"{ROOT}/macros/{m}/schematic/xschem" for m in re.findall(r"\.\./\.\./\.\./(\w+)/schematic/xschem", rc)]
     d += [f"{ROOT}/macros/glue/{c}/schematic/xschem" for c in sorted(os.listdir(f"{ROOT}/macros/glue"))]
-    d += [f"{PDK_ROOT}/gf180mcuD/libs.tech/xschem", f"{SHARE}", f"{SHARE}/devices"]
     return [x for x in d if os.path.isdir(x)]
 
 def find_sym(ref):
