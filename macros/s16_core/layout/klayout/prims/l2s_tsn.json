@@ -1,0 +1,151 @@
+{
+ "name": "l2s_tsn",
+ "pins": [
+  {
+   "net": "vpc_bg",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 2.99,
+   "width": 0.5
+  },
+  {
+   "net": "vpc_bg",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 5.5,
+   "y": 2.99,
+   "width": 0.5
+  },
+  {
+   "net": "vpcl",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 2.09,
+   "width": 0.5
+  },
+  {
+   "net": "vpcl",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 5.5,
+   "y": 2.09,
+   "width": 0.5
+  },
+  {
+   "net": "selbg",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 5.44,
+   "width": 0.5
+  },
+  {
+   "net": "selbg",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 5.5,
+   "y": 5.44,
+   "width": 0.5
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "S",
+   "x": 2.82,
+   "y": 0.82,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "N",
+   "x": 2.82,
+   "y": 6.71,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "W",
+   "x": 0.82,
+   "y": 3.765,
+   "width": 0.84
+  },
+  {
+   "net": "vss",
+   "layer": "Metal1 ring",
+   "side": "E",
+   "x": 4.82,
+   "y": 3.765,
+   "width": 0.84
+  }
+ ],
+ "fingers": [
+  {
+   "row": 0,
+   "g": "selbg",
+   "a": "vpc_bg",
+   "b": "vpcl",
+   "x": 2.82,
+   "w": 1.0,
+   "l": 1.0
+  }
+ ],
+ "rows": [
+  {
+   "row": 0,
+   "orient": "up",
+   "comp_y": [
+    3.86,
+    4.86
+   ],
+   "sd_buses": {
+    "vpc_bg": 2.99,
+    "vpcl": 2.09
+   },
+   "gate_buses": {
+    "selbg": 5.44
+   },
+   "length": 1.96,
+   "comp_x": [
+    1.84,
+    3.8
+   ]
+  }
+ ],
+ "outline": [
+  0.0,
+  0.0,
+  5.64,
+  7.53
+ ],
+ "width": 5.64,
+ "height": 7.53,
+ "area": 42.47,
+ "straps": [],
+ "w": 1.0,
+ "l": 1.0,
+ "model": "nfet_06v0",
+ "ring_net": "vss",
+ "ring": {
+  "N": true,
+  "S": true,
+  "E": true,
+  "W": true
+ },
+ "meta": {
+  "kind": "strips",
+  "pattern": [
+   "TSN"
+  ],
+  "legend": {}
+ }
+}

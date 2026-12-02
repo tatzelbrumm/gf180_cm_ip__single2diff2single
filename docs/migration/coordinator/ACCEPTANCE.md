@@ -72,3 +72,26 @@ Rerun by the coordinator in a clean worktree of the branch (commands from `docs/
 
 Typical deck (not rerun; session's numbers, fixed templates): see STATUS 04:10. Open: INL at 5.0/5.5 V and the 5 V
 input range fail in source and layout (g2-input-pad); enable test on the extracted netlist stalls (simulator).
+
+## 2026-12-02 04:35 UTC: l2-input-pad, one top cell (`claude/l2-input-pad`, 2 Dec 04:07) — ACCEPTED, merged
+
+The pad GDS had 16 unreferenced flattened primitives as extra top cells; now one top cell `gf180mcu_IOPadSingle2Diff`.
+Coordinator check: XOR of the top cell against the layout accepted at 04:25 is empty on every layer, so the 04:25 DRC /
+LVS / contact results carry over. Core-side pins (Metal2, 36/10 labels at y 349.75, pad-local um; cell -40..115):
+vref -2.96, en_3v3_b 75.69, outn 76.35, outp 77.01, en_3v3 78.33, vcm 79.65, iref 80.97.
+
+## 2026-12-02 04:45 UTC: l2-slot steps 1-3 (`claude/l2-slot`, 2 Dec 04:16) — ACCEPTED, merged
+
+Block under the art `s16_core` (`macros/s16_core/layout/klayout/s16_core.gds`). Coordinator rerun in a clean worktree,
+commands from the session's message (prims.py fetch needs the `claude/l1-*` branches fetched first).
+
+| Check | Rerun result |
+| --- | --- |
+| Rebuild (`scripts/l2_slot/s16_core.py`) | "failed": [], XOR 0 against the committed GDS on every layer, one top cell |
+| KLayout DRC (`scripts/l2_slot/drc.sh`) | 743 rules, violations {} |
+| KLayout LVS (`scripts/l2_slot/lvs.sh`) | "Congratulations! Netlists match." |
+| Magic DRC (`sak-drc.sh -m`) | no DRC errors |
+| Magic/netgen LVS (`sak-lvs.sh`) | "Circuits match uniquely." |
+| kpex 2.5D + `tb_s16_core.py` on the extracted netlist | iout1 = iout2 4.876 / 4.879 / 4.891 / 4.898 uA (OA) and 5.095 / 5.120 / 5.243 / 5.281 uA (BG) at 3.0 / 3.3 / 5.0 / 5.5 V; vcm_rb 1.099..1.139 V; vref_rb 0.589..0.636 V; I(vdd) 41.8..46.1 uA; start-up t90 iout1 1.48 us (OA, 3.0 V) — same as the session's numbers |
+
+Open in l2-slot: bandgap block `s16_bg` outside the box, merge with the art in `slot_16`, SUMMARY.md.

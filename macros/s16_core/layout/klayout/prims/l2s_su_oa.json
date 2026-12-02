@@ -1,0 +1,88 @@
+{
+ "cell": "l2s_su_oa",
+ "kind": "switch_row",
+ "devices_spec": [
+  [
+   "MS1A",
+   0.5,
+   50.0,
+   "vdd",
+   "ms1",
+   "en_b"
+  ],
+  [
+   "MS1B",
+   0.5,
+   50.0,
+   "ks",
+   "ms1",
+   "en_b"
+  ]
+ ],
+ "bbox": [
+  0.0,
+  0.0,
+  107.3,
+  6.72
+ ],
+ "size": [
+  107.3,
+  6.72
+ ],
+ "pins": [
+  {
+   "name": "en_b",
+   "layer": "m2",
+   "x": 27.61,
+   "y": 4.83
+  },
+  {
+   "name": "ms1",
+   "layer": "m2",
+   "x": 52.87,
+   "y": 4.83
+  },
+  {
+   "name": "ks",
+   "layer": "m2",
+   "x": 54.43,
+   "y": 0.61,
+   "edge": "S"
+  },
+  {
+   "name": "vdd",
+   "layer": "m1",
+   "x": 53.65,
+   "y": 1.19
+  }
+ ],
+ "devices": [
+  [
+   "MS1A",
+   "ms1",
+   "en_b",
+   "vdd",
+   "vdd",
+   0.5,
+   50.0,
+   1
+  ],
+  [
+   "MS1B",
+   "ms1",
+   "en_b",
+   "ks",
+   "vdd",
+   0.5,
+   50.0,
+   1
+  ]
+ ],
+ "detail": [
+  0.35,
+  -0.09,
+  106.95,
+  7.22
+ ],
+ "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
+}

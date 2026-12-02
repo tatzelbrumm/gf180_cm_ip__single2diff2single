@@ -54,7 +54,7 @@ Question: fewer than 4 fill10 stripes per side (the harness takes a 75 + 10 (lo 
 encloses the full width). Numbers from the placed outlines (`build_pad_wide.py --place-only`), the pad geometry
 (`make_pad_lohi.py`, room map) and the routing builders; [V] where a tool ran, [I] for the judgement.
 
-**Result: the pad still needs 4 stripes on each side with the present primitives (155 um, as drawn).** A 145 um
+**Result: the pad still needs 4 stripes on each side with the present primitives (155 um, as drawn).** Coordinator's decision (2026-12-02 04:03): symmetric absorption only (owner), so 4 + 4 is delivered; the 4 + 3 work below stays unfinished; 3 + 3 goes to the owner. A 145 um
 cell (4 low + 3 high) is possible on paper but was not reached in this round; 3 on the low side needs a new sink form.
 
 What sets the width of each strip [V]:

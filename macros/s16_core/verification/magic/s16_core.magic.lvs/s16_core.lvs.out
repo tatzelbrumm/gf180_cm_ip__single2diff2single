@@ -1,0 +1,87 @@
+
+Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0 and nfet_06v0 are equivalent.
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Circuit 1 cell cap_nmos_06v0_b and Circuit 2 cell cap_nmos_06v0_b are black boxes.
+Warning: Equate pins:  cell cap_nmos_06v0_b is a placeholder, treated as a black box.
+Warning: Equate pins:  cell cap_nmos_06v0_b is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: cap_nmos_06v0_b                 |Circuit 2: cap_nmos_06v0_b                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cap_nmos_06v0_b and cap_nmos_06v0_b are equivalent.
+
+Class s16_core (0):  Merged 148 parallel devices.
+Subcircuit summary:
+Circuit 1: s16_core                        |Circuit 2: s16_core                        
+-------------------------------------------|-------------------------------------------
+nfet_06v0 (72->25)                         |nfet_06v0 (25)                             
+pfet_06v0 (131->30)                        |pfet_06v0 (30)                             
+cap_nmos_06v0_b (1)                        |cap_nmos_06v0_b (1)                        
+Number of devices: 56                      |Number of devices: 56                      
+Number of nets: 39                         |Number of nets: 39                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: s16_core                        |Circuit 2: s16_core                        
+-------------------------------------------|-------------------------------------------
+oa5                                        |oa5                                        
+iout1                                      |iout1                                      
+iout2                                      |iout2                                      
+selbg_b                                    |selbg_b                                    
+vpg_bg                                     |vpg_bg                                     
+bg5                                        |bg5                                        
+en5                                        |en5                                        
+ivcm                                       |ivcm                                       
+oa5_b                                      |oa5_b                                      
+vpcl                                       |vpcl                                       
+vref_rb                                    |vref_rb                                    
+en5_b                                      |en5_b                                      
+d0                                         |d0                                         
+d1                                         |d1                                         
+d2                                         |d2                                         
+vpc_bg                                     |vpc_bg                                     
+selbg                                      |selbg                                      
+vdd                                        |vdd                                        
+vcm_rb                                     |vcm_rb                                     
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes s16_core and s16_core are equivalent.
+
+Final result: Circuits match uniquely.
+.

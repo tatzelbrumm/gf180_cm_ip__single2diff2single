@@ -32,10 +32,28 @@ extraction and the typical deck done; the enable test on the extracted netlist n
    areas (about 300 um2 possible, none changes a strip's width) are in `FLOORPLAN.md` section 0.4. The 145 um pad cell
    `gf180_cm_io__asig_in_wr4_3` is built and checked on its own (`verification/pad_wr4_3/`). The builder
    `build_pad_compact.py` is marked unfinished.
-4. **Back-annotation:** `BACKANNOTATION.md` now names the xschem sheet of each item. Items 1, 2, 5, 6, 7 and 8 are
+   **Coordinator's decision (04:03): symmetric absorption only (owner), so the delivered pad stays at 4 + 4
+   (155 um); the 145 um work stays committed and marked unfinished; the 3 + 3 option goes to the owner.**
+   Free width left at 4 + 4 [V, from the builder's placed outlines and corridor tracks]:
+   - low side: none beside the 4-unit array (it and the corridor fill the strip), 0.4 um beside the sink, 9.4 um
+     beside capl_pair (y 72-88 only);
+   - high side: 0.65 um beside IP, 1.8 um beside nen, 2.1 nsw, 2.7 tree, 3.3 tails, 5.4 ncasc, 6.6 the 2-unit array,
+     14.4 the pd switches (13 corridor tracks used, x 75.69 .. 83.61).
+
+   For 3 + 3 (135 um), the sink must fit the low strip's 3-stripe room beside the corridor: outline (with its
+   ring) at most 24.5 um wide (x -28.0 .. -3.4) and at most 113 um tall (between capl_pair and the 4-unit array's south
+   channel, y 88.4 .. 201.6). It keeps the bus pins on its east side, the 17 fingers W 6 L 6 and the SX / SY centroid
+   matching. The plain one-column form (about 19 um wide, about 200 um tall) does not fit; a form with the fingers
+   turned or split into two blocks might. The other conditions for 3 + 3 are also needed:
+   - the 4-unit array straddling the left pad edge (VDD strap in its Metal2 gap);
+   - on the high side, the 145 um arrangement (FLOORPLAN.md 0.4) with two-row tails or cascodes.
+4. **Single top cell:** the layout GDS used to carry the 16 flattened primitives as unreferenced top cells, since the
+   first wide layout. The builder now prunes them; the geometry is identical (XOR 0 on every layer). DRC, LVS and the
+   contact check were rerun and pass.
+5. **Back-annotation:** `BACKANNOTATION.md` now names the xschem sheet of each item. Items 1, 2, 5, 6, 7 and 8 are
    the layout-forced changes for the sheets (8 is already in g2-input-pad's v4.1). Item 12 is the tap ring (pad
    only).
-5. **Deck:** g1-test-decks fixed its templates (`6b5a4d9`, merged). The loads had been scaled twice, so the earlier
+6. **Deck:** g1-test-decks fixed its templates (`6b5a4d9`, merged). The loads had been scaled twice, so the earlier
    runs below had no 0.5 pF load. The typical deck was rerun on the extracted and the source netlist (section "Deck"):
    extracted 79 pass / 7 not passed, source 84 / 2; the 2 shared fails are design items, the other 5 are the enable
    test's simulation error on the extracted netlist.
@@ -184,7 +202,7 @@ side in `docs/migration/l2-input-pad/deck_typ_pex_vs_src.md`; [V] for the number
 
 ## Open problems
 
-0. **4 stripes per side** (155 um) remain (Finalizing round, item 3); 145 um needs the new primitive forms named there.
+0. **4 stripes per side** (155 um): delivered, as the coordinator decided (symmetric only). 3 + 3 (135 um) is the owner's decision; what it needs is in Finalizing round, item 3.
 1. **Enable test stops in ngspice on the extracted netlist** ("Timestep too small", `vcm#branch`; with the old,
    unloaded testbench the source netlist's step test failed the same way, with the fixed one it runs). Cause: the PDK's voltage-dependent MOS capacitor `cap_nmos_06v0`
    (the two built-in 0.22 pF loads); with linear 0.22 pF in their place both tests run and pass (section "Deck",
