@@ -58,9 +58,10 @@ print idd >> op.txt
 def main():
     src = list(S.DUT_FILES)
     st = open(STRUCT).read()
-    assert BN4 in st, "BN of nmirror_tree_pad not found as expected"
-    sets = [("source", src, "x1"), ("struct", [wrap_struct(st)], "x1.xs"),
-            ("struct, BN nf 1", [wrap_struct(st.replace(BN4, BN4[:-1] + "1"))], "x1.xs")]
+    sets = [("source", src, "x1"), ("struct", [wrap_struct(st)], "x1.xs")]
+    if BN4 in st:     # the tree before l1-nmos-arrays 2fb5dac: compare with BN as one finger
+        sets.append(("struct, BN nf 1", [wrap_struct(st.replace(BN4, BN4[:-1] + "1"))], "x1.xs"))
+    print("BN in the structural reference:", "4 x 1.5 um" if BN4 in st else "one finger 6 um (nmirror_tree_pad 2fb5dac)")
     print("| netlist | DVDD (V) | I_Q output stage (uA) | I(DVDD) (uA) |\n|---|---|---|---|")
     for tag, files, pre in sets:
         for v in (3.0, 3.3, 5.5):

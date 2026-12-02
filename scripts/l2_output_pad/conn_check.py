@@ -33,8 +33,8 @@ def exact_terms():
 
 
 def main():
-    gds = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R0, "macros/gf180mcu_IOPadDiff2Single/layout/gds/"
-                                                                   "gf180mcu_IOPadDiff2Single.gds")
+    gds = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R0, "macros/gf180mcu_IOPadDiff2Single/layout/klayout/"
+                                                                   "gf180mcu_IOPadDiff2Single.gds.gz")
     top = sys.argv[2] if len(sys.argv) > 2 else "gf180mcu_IOPadDiff2Single"
     terms = exact_terms()
     ly = kdb.Layout(); ly.read(gds)

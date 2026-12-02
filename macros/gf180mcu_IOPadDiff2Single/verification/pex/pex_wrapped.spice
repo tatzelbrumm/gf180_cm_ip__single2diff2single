@@ -1,818 +1,855 @@
 * NGSPICE file created from gf180mcu_IOPadDiff2Single.ext - technology: gf180mcuD
 
 .subckt pex_top DVDD PAD VDD VSS vinp vinn vref iref en_3v3 en_3v3_b
-X0 x vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
-X1 vfb PAD DVDD ppolyf_u r_width=2.5u r_length=2.8u
-X2 VSS ls_s2n en_hv VSS nfet_06v0 ad=0.3p pd=1.6u as=0.3p ps=1.6u w=1u l=0.7u
-X3 rb_u1 vref y rb_u1 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X0 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0.40744n ps=1.56824m w=1u l=4u
+X1 VSS ls_s2n en_hv VSS nfet_06v0 ad=0.3p pd=1.6u as=0.3p ps=1.6u w=1u l=0.7u
+X2 a_n4508_60089# a_n4788_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X3 vfb PAD DVDD ppolyf_u r_width=2.5u r_length=2.8u
+X4 x vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X5 DVDD vbp rb_u2 DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
 D0 pb DVDD diode_pd2nw_06v0 pj=6u area=2p
-X4 a_2136_43732# vcn2 a VSS nfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=1u
-X5 rt_u2 vref y rt_u2 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
-X6 DVDD DVDD DVDD DVDD pfet_06v0 ad=1.56p pd=6.52u as=0.40504n ps=1.55536m w=6u l=4u
-X7 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X8 a en_hv DVDD DVDD pfet_06v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.7u
-X9 VSS ls_s1n ls_s2n VSS nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
-X10 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X11 DVDD vbp rt_u2 DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
-X12 vabp en_hv DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.7u
-X13 DVDD vbp vcn2 DVDD pfet_06v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=4u
-X14 vcn2 vcn2 a_18862_45176# VSS nfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=2u
-X15 b en_b VSS VSS nfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=0.7u
+X6 a_2136_43732# vcn2 a VSS nfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=1u
+X7 DVDD DVDD DVDD DVDD pfet_06v0 ad=1.56p pd=6.52u as=0 ps=0 w=6u l=4u
+X8 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X9 a_19042_43004# a_19042_43004# VSS VSS nfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=2u
+X10 DVDD vbp rt_u3 DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X11 VSS ed_x VSS VSS nfet_06v0 ad=4.8p pd=20.96u as=0.24019n ps=0.9468m w=10u l=10u
+X12 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X13 VSS ls_s1n ls_s2n VSS nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
+X14 VSS ls_s2n en_hv VSS nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
+X15 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
 X16 DVDD a PAD DVDD pfet_06v0_dss d_sab=0.28u s_sab=2.78u ad=16.8p pd=0.12056m as=0.1668n ps=0.12556m w=60u l=0.7u
-X17 VSS ls_s2n en_hv VSS nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
-X18 VSS VSS VSS VSS nfet_06v0 ad=0.96p pd=4.96u as=0.23089n ps=0.90532m w=2u l=1u
-X19 DVDD vbp vbp DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X20 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X21 VSS vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=0 ps=0 w=4.5u l=6u
-X22 en_hv ls_s2n DVDD DVDD pfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=0.55u
-X23 y vref rb_u3 rb_u3 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
-X24 ls_net1 ls_inp VSS VSS nfet_06v0 ad=1.92p pd=8.96u as=1.2p ps=4.6u w=4u l=0.7u
-X25 VDD en_3v3 ls_inn VDD pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X26 ni ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X27 l1 vabp l2 l2 pfet_06v0 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
-X28 dabp dabp DVDD DVDD pfet_06v0_dss d_sab=2.78u s_sab=0.28u ad=0.1668n pd=0.12556m as=16.8p ps=0.12056m w=60u l=0.7u
-X29 rt_u2 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X30 rt_u2 a_n6488_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X17 b en_bd VSS VSS nfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=0.7u
+X18 ls_inp ls_inn VSS VSS nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X19 VSS VSS VSS VSS nfet_06v0 ad=0.96p pd=4.96u as=0 ps=0 w=2u l=1u
+X20 DVDD vbp vbp DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X21 a en_hvd DVDD DVDD pfet_06v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.7u
+X22 VSS vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=0 ps=0 w=4.5u l=6u
+X23 ls_net1 ls_inp VSS VSS nfet_06v0 ad=1.92p pd=8.96u as=1.2p ps=4.6u w=4u l=0.7u
+X24 rb_u2 a_n2548_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X25 en_bd ed_x VSS VSS nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
+X26 rt_u3 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X27 VSS ni ni VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X28 DVDD vbp vcn2 DVDD pfet_06v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=4u
+X29 dabp dabp DVDD DVDD pfet_06v0_dss d_sab=2.78u s_sab=0.28u ad=0.1668n pd=0.12556m as=16.8p ps=0.12056m w=60u l=0.7u
+X30 l1 vabp l2 l2 pfet_06v0 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
 X31 x vbnc l1 VSS nfet_06v0 ad=3.6p pd=15.96u as=2.25p ps=8.1u w=7.5u l=3u
-X32 vcn2 vbp DVDD DVDD pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
-X33 a_n5088_60089# a_n3688_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X34 VSS vbn x VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X32 DVDD vbp rb_u2 DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X33 rt_u3 vfb x rt_u3 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X34 a vbpc pr DVDD pfet_06v0 ad=3.9p pd=15.52u as=6.6p ps=30.88u w=15u l=3u
 X35 l1 vbnc x VSS nfet_06v0 ad=2.25p pd=8.1u as=3.6p ps=15.96u w=7.5u l=3u
-X36 rb_u0 vref x rb_u0 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
-X37 rt_u0 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
-X38 rt_u0 a_n5928_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X39 DVDD ls_net1 ls_s1n DVDD pfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.55u
-X40 VSS ls_inn ls_inp VSS nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X41 PAD a DVDD DVDD pfet_06v0_dss d_sab=2.78u s_sab=0.28u ad=0.1668n pd=0.12556m as=16.8p ps=0.12056m w=60u l=0.7u
-X42 DVDD l2 pr DVDD pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
-X43 vbn vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
-X44 VSS ni vabp VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X45 vbn vbn VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X46 y vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
-X47 vfb PAD DVDD ppolyf_u r_width=2.5u r_length=2.8u
-X48 l1 vabn a_1352_43732# VSS nfet_06v0 ad=1.2p pd=4.6u as=1.2p ps=4.6u w=4u l=1u
-X49 VSS ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
-X50 DVDD a PAD DVDD pfet_06v0_dss d_sab=0.28u s_sab=2.78u ad=16.8p pd=0.12056m as=0.1668n ps=0.12556m w=60u l=0.7u
-X51 ni ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X52 rb_u0 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
-X53 x vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
-X54 PAD b VSS VSS nfet_06v0_dss d_sab=3.78u s_sab=0.28u ad=0.13986n pd=81.56u as=10.36p ps=74.56u w=37u l=0.8u
-X55 a_18862_45176# a_18862_45176# a_18862_44656# VSS nfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=2u
-X56 VSS vbn VSS VSS nfet_06v0 ad=2.16p pd=9.96u as=0 ps=0 w=4.5u l=6u
-X57 a pa cap_nmos_06v0_b c_width=20u c_length=20u
-X58 l2 vcn2 a_1352_43732# VSS nfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=1u
-X59 a_n4528_60089# a_n4248_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X60 VSS ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
-X61 DVDD vbp DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X62 ls_s1n ls_inn VSS VSS nfet_06v0 ad=1.92p pd=8.96u as=1.2p ps=4.6u w=4u l=0.7u
-X63 DVDD vbp DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X64 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X65 PAD pa VSS ppolyf_u_1k_6p0 r_width=2u r_length=4u
-X66 DVDD l2 pl DVDD pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
-X67 vabp ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X68 a_n6208_60089# a_n6488_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X69 VSS vbn y VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
-X70 VSS vbn vbn VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X36 vabp ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X37 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X38 VSS vbn x VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X39 VDD en_3v3 ls_inn VDD pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X40 vbn vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X41 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X42 DVDD vbp DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X43 x vref rb_u0 rb_u0 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X44 DVDD l2 pr DVDD pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
+X45 PAD a DVDD DVDD pfet_06v0_dss d_sab=2.78u s_sab=0.28u ad=0.1668n pd=0.12556m as=16.8p ps=0.12056m w=60u l=0.7u
+X46 vfb PAD DVDD ppolyf_u r_width=2.5u r_length=2.8u
+X47 VSS ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
+X48 y vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X49 rb_u1 vref y rb_u1 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X50 l1 vabn a_1352_43732# VSS nfet_06v0 ad=1.2p pd=4.6u as=1.2p ps=4.6u w=4u l=1u
+X51 DVDD vbp DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X52 rt_u1 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X53 vcn2 vbp DVDD DVDD pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
+X54 DVDD a PAD DVDD pfet_06v0_dss d_sab=0.28u s_sab=2.78u ad=16.8p pd=0.12056m as=0.1668n ps=0.12556m w=60u l=0.7u
+X55 x vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X56 PAD b VSS VSS nfet_06v0_dss d_sab=3.78u s_sab=0.28u ad=0.13986n pd=81.56u as=10.36p ps=74.56u w=37u l=0.8u
+X57 rt_u1 a_n5348_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X58 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X59 VSS ni vbpc VSS nfet_06v0 ad=0.576p pd=3.36u as=0.36p ps=1.8u w=1.2u l=6u
+X60 a pa cap_nmos_06v0_b c_width=20u c_length=20u
+X61 VSS vbn VSS VSS nfet_06v0 ad=2.16p pd=9.96u as=0 ps=0 w=4.5u l=6u
+X62 l2 vcn2 a_1352_43732# VSS nfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=1u
+X63 en_hvd en_bd VSS VSS nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=0.7u
+X64 VSS ni vbp VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X65 rb_u2 vfb x rb_u2 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X66 ls_s1n ls_inn VSS VSS nfet_06v0 ad=1.92p pd=8.96u as=1.2p ps=4.6u w=4u l=0.7u
+X67 rb_u1 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X68 vabp ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X69 PAD pa VSS ppolyf_u_1k_6p0 r_width=2u r_length=4u
+X70 DVDD l2 pl DVDD pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
 X71 DVDD vbp vbnc DVDD pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
-X72 VSS vbn VSS VSS nfet_06v0 ad=0.72p pd=3.96u as=0 ps=0 w=1.5u l=6u
-X73 vbpc ni VSS VSS nfet_06v0 ad=0.36p pd=1.8u as=0.576p ps=3.36u w=1.2u l=6u
-X74 DVDD a PAD DVDD pfet_06v0_dss d_sab=0.28u s_sab=2.78u ad=16.8p pd=0.12056m as=0.1668n ps=0.12556m w=60u l=0.7u
-X75 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X76 VSS b PAD VSS nfet_06v0_dss d_sab=0.28u s_sab=3.78u ad=10.36p pd=74.56u as=0.13986n ps=81.56u w=37u l=0.8u
-X77 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X78 VSS vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=0 ps=0 w=4.5u l=6u
-X79 b vabp a a pfet_06v0 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
-X80 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X81 DVDD DVDD DVDD DVDD pfet_06v0 ad=2.64p pd=12.88u as=0 ps=0 w=6u l=4u
-X82 vabn vbp DVDD DVDD pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=4u
-X83 rb_u3 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X84 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X85 vbp ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X86 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X87 rb_u1 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X88 x vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
-X89 vfb PAD DVDD ppolyf_u r_width=2.5u r_length=2.8u
-X90 a_1352_43732# vabn l1 VSS nfet_06v0 ad=1.92p pd=8.96u as=1.2p ps=4.6u w=4u l=1u
-X91 en_b en_hv VSS VSS nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=0.7u
-X92 y vref rt_u2 rt_u2 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
-X93 a_18862_44656# a_18862_44656# VSS VSS nfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=2u
-X94 rt_u1 vinn x rt_u1 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
-X95 DVDD vbp rt_u3 DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X96 rb_u3 a_n4248_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X97 VSS ni vbp VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X98 DVDD vbp rt_u1 DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X99 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X100 VSS ni ni VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X101 vabp ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X102 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X103 vfb PAD DVDD ppolyf_u r_width=2.5u r_length=2.8u
-X104 VSS b PAD VSS nfet_06v0_dss d_sab=0.28u s_sab=3.78u ad=10.36p pd=74.56u as=0.13986n ps=81.56u w=37u l=0.8u
-X105 ls_s2n ls_s1n DVDD DVDD pfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=0.55u
-X106 DVDD vbp rt_u0 DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
-X107 l2 vcn2 a_1352_43732# VSS nfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=1u
-X108 DVDD vbp vbn DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
-X109 VSS ni VSS VSS nfet_06v0 ad=0.72p pd=3.96u as=0 ps=0 w=1.5u l=6u
-X110 l1 vbnc x VSS nfet_06v0 ad=2.25p pd=8.1u as=3.6p ps=15.96u w=7.5u l=3u
+X72 rb_u0 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X73 y vref rb_u3 rb_u3 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X74 VSS vbn y VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X75 VSS ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
+X76 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X77 VDD ls_inn ls_inp VDD pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+X78 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X79 DVDD vbp rt_u0 DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X80 DVDD a PAD DVDD pfet_06v0_dss d_sab=0.28u s_sab=2.78u ad=16.8p pd=0.12056m as=0.1668n ps=0.12556m w=60u l=0.7u
+X81 VSS b PAD VSS nfet_06v0_dss d_sab=0.28u s_sab=3.78u ad=10.36p pd=74.56u as=0.13986n ps=81.56u w=37u l=0.8u
+X82 a_n5068_60089# a_n3668_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X83 VSS vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=0 ps=0 w=4.5u l=6u
+X84 b vabp a a pfet_06v0 ad=3.52p pd=16.88u as=3.52p ps=16.88u w=8u l=1u
+X85 VSS ni VSS VSS nfet_06v0 ad=0.72p pd=3.96u as=0 ps=0 w=1.5u l=6u
+X86 DVDD DVDD DVDD DVDD pfet_06v0 ad=2.64p pd=12.88u as=0 ps=0 w=6u l=4u
+X87 DVDD vbp vbn DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X88 DVDD vbp DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X89 pr vbpc a DVDD pfet_06v0 ad=6.6p pd=30.88u as=3.9p ps=15.52u w=15u l=3u
+X90 en_hv ls_s2n DVDD DVDD pfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=0.55u
+X91 DVDD ls_s1n ls_net1 DVDD pfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.55u
+X92 a_n5628_60089# a_n3108_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X93 vfb PAD DVDD ppolyf_u r_width=2.5u r_length=2.8u
+X94 vabp ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X95 x vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X96 a_1352_43732# vabn l1 VSS nfet_06v0 ad=1.92p pd=8.96u as=1.2p ps=4.6u w=4u l=1u
+X97 vabn en_bd VSS VSS nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=0.7u
+X98 DVDD vbp rb_u0 DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X99 en_b en_hv DVDD DVDD pfet_06v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.7u
+X100 vfb PAD DVDD ppolyf_u r_width=2.5u r_length=2.8u
+X101 VSS b PAD VSS nfet_06v0_dss d_sab=0.28u s_sab=3.78u ad=10.36p pd=74.56u as=0.13986n ps=81.56u w=37u l=0.8u
+X102 rt_u2 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X103 l2 vcn2 a_1352_43732# VSS nfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=1u
+X104 l1 vbnc x VSS nfet_06v0 ad=2.25p pd=8.1u as=3.6p ps=15.96u w=7.5u l=3u
+X105 ls_inn en_3v3 VDD VDD pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X106 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X107 vabn vbp DVDD DVDD pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=4u
 D1 vfb DVDD diode_pd2nw_06v0 pj=42u area=20p
-X111 PAD a DVDD DVDD pfet_06v0_dss d_sab=2.78u s_sab=0.28u ad=0.1668n pd=0.12556m as=16.8p ps=0.12056m w=60u l=0.7u
-X112 vabn en_b VSS VSS nfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=0.7u
-X113 DVDD vbp rb_u3 DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X114 DVDD a PAD DVDD pfet_06v0_dss d_sab=0.28u s_sab=2.78u ad=16.8p pd=0.12056m as=0.1668n ps=0.12556m w=60u l=0.7u
-X115 pl l2 DVDD DVDD pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
-X116 DVDD vbp rb_u1 DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X117 a_2136_43732# vabn b VSS nfet_06v0 ad=1.92p pd=8.96u as=1.92p ps=8.96u w=4u l=1u
-X118 VSS vbn x VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
-X119 a_n6208_60089# a_n2568_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X120 VSS vbn y VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
-X121 VSS vbn vbn VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X122 x vfb rt_u3 rt_u3 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
-X123 VSS VSS VSS VSS nfet_06v0 ad=3.6p pd=15.96u as=0 ps=0 w=7.5u l=3u
-X124 VSS VSS VSS VSS nfet_06v0 ad=3.6p pd=15.96u as=0 ps=0 w=7.5u l=3u
-X125 vabp vabp dabp dabp pfet_06v0 ad=2.86p pd=13.88u as=2.86p ps=13.88u w=6.5u l=1u
-X126 pl l2 DVDD DVDD pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
-X127 VSS en_3v3 ls_inn VSS nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
-X128 rt_u0 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X129 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X130 a vcn2 a_2136_43732# VSS nfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=1u
-X131 vbpc vbpc DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=4u
-X132 vbn vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X133 ls_inn en_3v3 VDD VDD pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+X108 pl l2 DVDD DVDD pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
+X109 vbn vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X110 PAD a DVDD DVDD pfet_06v0_dss d_sab=2.78u s_sab=0.28u ad=0.1668n pd=0.12556m as=16.8p ps=0.12056m w=60u l=0.7u
+X111 DVDD a PAD DVDD pfet_06v0_dss d_sab=0.28u s_sab=2.78u ad=16.8p pd=0.12056m as=0.1668n ps=0.12556m w=60u l=0.7u
+X112 DVDD vbp rt_u1 DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X113 VSS ni vabp VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X114 a_2136_43732# vabn b VSS nfet_06v0 ad=1.92p pd=8.96u as=1.92p ps=8.96u w=4u l=1u
+X115 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X116 VSS vbn x VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X117 l2 vbpc pl DVDD pfet_06v0 ad=3.9p pd=15.52u as=6.6p ps=30.88u w=15u l=3u
+X118 DVDD ls_s2n en_hv DVDD pfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=0.55u
+X119 ls_net1 ls_s1n DVDD DVDD pfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.55u
+X120 a_n6188_60089# a_n6468_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X121 VSS ni vbp VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X122 rb_u2 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X123 VSS vbn y VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X124 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X125 VSS VSS VSS VSS nfet_06v0 ad=3.6p pd=15.96u as=0 ps=0 w=7.5u l=3u
+X126 vabp ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X127 VSS VSS VSS VSS nfet_06v0 ad=3.6p pd=15.96u as=0 ps=0 w=7.5u l=3u
+X128 rb_u0 a_n3108_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X129 DVDD vbp rb_u0 DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X130 pl l2 DVDD DVDD pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
+X131 DVDD vbp DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X132 vabp vabp dabp dabp pfet_06v0 ad=2.86p pd=13.88u as=2.86p ps=13.88u w=6.5u l=1u
+X133 a vcn2 a_2136_43732# VSS nfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=1u
+X134 a_n5628_60089# a_n5908_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
 D2 VSS vfb diode_nd2ps_06v0 pj=42u area=20p
-X134 DVDD vbp DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X135 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X136 rt_u0 vinp y rt_u0 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
-X137 VSS vbn x VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
-X138 vbp vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
-X139 en_3v3 en_3v3 a_16534_50664# VSS nfet_06v0 ad=0.24p pd=1.96u as=0.24p ps=1.96u w=0.5u l=50u
-X140 a_1352_43732# vcn2 l2 VSS nfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=1u
-X141 DVDD vbp DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X142 DVDD vbp rb_u3 DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
-X143 rb_u2 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X144 DVDD vbp rb_u1 DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X135 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X136 en_b en_hv VSS VSS nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=0.7u
+X137 vbnc vbnc VSS VSS nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=12u
+X138 pl vbpc l2 DVDD pfet_06v0 ad=6.6p pd=30.88u as=3.9p ps=15.52u w=15u l=3u
+X139 rt_u1 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X140 rb_u3 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X141 VSS vbn x VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X142 vbp vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X143 y vinp rt_u0 rt_u0 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X144 a_1352_43732# vcn2 l2 VSS nfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=1u
+X145 rt_u1 vinn x rt_u1 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X146 DVDD vbp rt_u3 DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X147 ls_inp ls_inn VDD VDD pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
 D3 VSS pb diode_nd2ps_06v0 pj=6u area=2p
-X145 ni en_hv iref VSS nfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=0.7u
-X146 ls_inp ls_inn VSS VSS nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X147 VSS ni vabp VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
 X148 y vbnc b VSS nfet_06v0 ad=3.6p pd=15.96u as=2.25p ps=8.1u w=7.5u l=3u
-D4 pa DVDD diode_pd2nw_06v0 pj=6u area=2p
 X149 PAD b VSS VSS nfet_06v0_dss d_sab=3.78u s_sab=0.28u ad=0.13986n pd=81.56u as=10.36p ps=74.56u w=37u l=0.8u
-X150 DVDD vbp DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X151 DVDD vbp vabn DVDD pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=4u
-X152 DVDD vbp rt_u2 DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X153 DVDD ls_s2n en_hv DVDD pfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=0.55u
-X154 DVDD vbp vcn2 DVDD pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
-X155 VSS vbn x VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
-X156 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X157 a_n5088_60089# a_n5368_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X158 y vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
-X159 VSS ls_inp ls_net1 VSS nfet_06v0 ad=1.2p pd=4.6u as=1.92p ps=8.96u w=4u l=0.7u
-X160 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X161 VSS VSS VSS VSS nfet_06v0 ad=1.56p pd=7.46u as=0 ps=0 w=3.25u l=1u
-X162 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X163 DVDD vbp DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X164 a_n4528_60089# a_n4808_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X165 DVDD vbp rb_u2 DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X166 VSS ls_inn ls_s1n VSS nfet_06v0 ad=1.2p pd=4.6u as=1.92p ps=8.96u w=4u l=0.7u
-X167 y vbnc b VSS nfet_06v0 ad=3.6p pd=15.96u as=2.25p ps=8.1u w=7.5u l=3u
-X168 VSS VSS VSS VSS nfet_06v0 ad=0.96p pd=4.96u as=0 ps=0 w=2u l=1u
-X169 PAD a DVDD DVDD pfet_06v0_dss d_sab=2.78u s_sab=0.28u ad=0.1668n pd=0.12556m as=16.8p ps=0.12056m w=60u l=0.7u
-X170 VSS dabn dabn VSS nfet_06v0_dss d_sab=0.28u s_sab=3.78u ad=10.36p pd=74.56u as=0.13986n ps=81.56u w=37u l=0.8u
-X171 VDD ls_inn ls_inp VDD pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
-X172 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X173 vabn vbp DVDD DVDD pfet_06v0 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=4u
-X174 y vref rb_u1 rb_u1 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
-X175 DVDD ls_s1n ls_net1 DVDD pfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.55u
-X176 ls_s1n ls_net1 DVDD DVDD pfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.55u
-X177 PAD a DVDD DVDD pfet_06v0_dss d_sab=2.78u s_sab=0.28u ad=0.1668n pd=0.12556m as=16.8p ps=0.12056m w=60u l=0.7u
-X178 DVDD DVDD DVDD DVDD pfet_06v0 ad=1.56p pd=6.52u as=0 ps=0 w=6u l=4u
-X179 a_1352_43732# vcn2 l2 VSS nfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=1u
-X180 VSS vbn y VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
-X181 a vbpc pr DVDD pfet_06v0 ad=3.9p pd=15.52u as=6.6p ps=30.88u w=15u l=3u
-X182 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X183 a_16534_50664# en_3v3 VSS VSS nfet_06v0 ad=0.24p pd=1.96u as=0.24p ps=1.96u w=0.5u l=50u
-X184 rb_u2 a_n2568_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X185 dabn dabn VSS VSS nfet_06v0_dss d_sab=3.78u s_sab=0.28u ad=0.13986n pd=81.56u as=10.36p ps=74.56u w=37u l=0.8u
-X186 vbnc vbp DVDD DVDD pfet_06v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=4u
-X187 VSS ni ni VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X188 en_b en_hv DVDD DVDD pfet_06v0 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.7u
-X189 DVDD vbp rb_u2 DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
-X190 ls_s2n ls_s1n VSS VSS nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
-X191 DVDD vbp vbp DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
-X192 vabp ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X193 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X194 a_2136_43732# vcn2 a VSS nfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=1u
-X195 DVDD dabp dabp DVDD pfet_06v0_dss d_sab=0.28u s_sab=2.78u ad=16.8p pd=0.12056m as=0.1668n ps=0.12556m w=60u l=0.7u
-X196 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X197 VSS ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
-X198 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X199 x vref rb_u0 rb_u0 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
-X200 VSS b PAD VSS nfet_06v0_dss d_sab=0.28u s_sab=3.78u ad=10.36p pd=74.56u as=0.13986n ps=81.56u w=37u l=0.8u
-X201 rb_u3 vref y rb_u3 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
-X202 VSS ni vbpc VSS nfet_06v0 ad=0.576p pd=3.36u as=0.36p ps=1.8u w=1.2u l=6u
-X203 rt_u3 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
-X204 rt_u1 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
-X205 VSS vbn y VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
-X206 x vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
-X207 PAD a DVDD DVDD pfet_06v0_dss d_sab=2.78u s_sab=0.28u ad=0.1668n pd=0.12556m as=16.8p ps=0.12056m w=60u l=0.7u
-X208 DVDD l2 pl DVDD pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
-X209 b vbnc y VSS nfet_06v0 ad=2.25p pd=8.1u as=3.6p ps=15.96u w=7.5u l=3u
-X210 en_hv ls_s2n VSS VSS nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
-X211 vbp vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X212 rt_u1 a_n5368_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X213 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X214 PAD b VSS VSS nfet_06v0_dss d_sab=3.78u s_sab=0.28u ad=0.13986n pd=81.56u as=10.36p ps=74.56u w=37u l=0.8u
-X215 vbnc vbnc VSS VSS nfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=12u
-X216 VSS ni vbp VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X217 VSS vbn VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
-X218 rb_u2 vfb x rb_u2 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
-X219 ls_inn en_3v3 VSS VSS nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
-X220 vabp ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X221 rt_u3 a_n4808_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X222 rb_u1 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
-X223 rb_u3 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
-X224 DVDD DVDD DVDD DVDD pfet_06v0 ad=2.64p pd=12.88u as=0 ps=0 w=6u l=4u
-X225 VSS ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
-X226 VSS ni vabp VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X227 rb_u0 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X228 en_hv ls_s2n VSS VSS nfet_06v0 ad=0.3p pd=1.6u as=0.3p ps=1.6u w=1u l=0.7u
-X229 pr vbpc a DVDD pfet_06v0 ad=6.6p pd=30.88u as=3.9p ps=15.52u w=15u l=3u
-X230 VSS vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=0 ps=0 w=4.5u l=6u
+X150 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+D4 pa DVDD diode_pd2nw_06v0 pj=6u area=2p
+X151 rb_u1 a_n3668_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X152 VSS vbn x VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X153 x vfb rb_u2 rb_u2 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X154 VSS ls_inp ls_net1 VSS nfet_06v0 ad=1.2p pd=4.6u as=1.92p ps=8.96u w=4u l=0.7u
+X155 y vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X156 vbpc vbpc DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=4u
+X157 rt_u2 vref y rt_u2 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X158 DVDD vbp rb_u3 DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X159 VSS VSS VSS VSS nfet_06v0 ad=1.56p pd=7.46u as=0 ps=0 w=3.25u l=1u
+X160 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X161 DVDD vbp rt_u2 DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X162 VSS ls_inn ls_s1n VSS nfet_06v0 ad=1.2p pd=4.6u as=1.92p ps=8.96u w=4u l=0.7u
+X163 a_13164_60864# vbp DVDD DVDD pfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=4u
+X164 VSS en_b iref VSS nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
+X165 y vbnc b VSS nfet_06v0 ad=3.6p pd=15.96u as=2.25p ps=8.1u w=7.5u l=3u
+X166 VSS ni vabp VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X167 VSS dabn dabn VSS nfet_06v0_dss d_sab=0.28u s_sab=3.78u ad=10.36p pd=74.56u as=0.13986n ps=81.56u w=37u l=0.8u
+X168 DVDD vbp DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X169 DVDD vbp vabn DVDD pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=4u
+X170 PAD a DVDD DVDD pfet_06v0_dss d_sab=2.78u s_sab=0.28u ad=0.1668n pd=0.12556m as=16.8p ps=0.12056m w=60u l=0.7u
+X171 VSS VSS VSS VSS nfet_06v0 ad=0.96p pd=4.96u as=0 ps=0 w=2u l=1u
+X172 x vfb rt_u3 rt_u3 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X173 DVDD vbp vcn2 DVDD pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
+X174 DVDD ls_net1 ls_s1n DVDD pfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.55u
+X175 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X176 DVDD vbp DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X177 DVDD DVDD DVDD DVDD pfet_06v0 ad=1.56p pd=6.52u as=0 ps=0 w=6u l=4u
+X178 PAD a DVDD DVDD pfet_06v0_dss d_sab=2.78u s_sab=0.28u ad=0.1668n pd=0.12556m as=16.8p ps=0.12056m w=60u l=0.7u
+X179 ni ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X180 DVDD vbp vbp DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X181 DVDD vbp DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X182 ni en_hv iref VSS nfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=0.7u
+X183 a_1352_43732# vcn2 l2 VSS nfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=1u
+X184 ed_x en_b a_13164_60864# DVDD pfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=0.7u
+X185 VSS vbn y VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X186 en_3v3 en_3v3 a_16534_48464# VSS nfet_06v0 ad=0.24p pd=1.96u as=0.24p ps=1.96u w=0.5u l=50u
+X187 rt_u2 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X188 dabn dabn VSS VSS nfet_06v0_dss d_sab=3.78u s_sab=0.28u ad=0.13986n pd=81.56u as=10.36p ps=74.56u w=37u l=0.8u
+X189 rt_u2 a_n6468_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X190 DVDD vbp rb_u3 DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X191 vbnc vbp DVDD DVDD pfet_06v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=4u
+X192 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X193 vabn vbp DVDD DVDD pfet_06v0 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=4u
+X194 ls_s2n ls_s1n VSS VSS nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
+X195 rb_u0 vref x rb_u0 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X196 rt_u0 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X197 rt_u0 a_n5908_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X198 DVDD ls_s1n ls_s2n DVDD pfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=0.55u
+X199 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X200 a_2136_43732# vcn2 a VSS nfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=1u
+X201 DVDD dabp dabp DVDD pfet_06v0_dss d_sab=0.28u s_sab=2.78u ad=16.8p pd=0.12056m as=0.1668n ps=0.12556m w=60u l=0.7u
+X202 VSS ni vabp VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X203 vbp vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X204 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X205 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X206 VSS ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
+X207 VSS b PAD VSS nfet_06v0_dss d_sab=0.28u s_sab=3.78u ad=10.36p pd=74.56u as=0.13986n ps=81.56u w=37u l=0.8u
+X208 ni ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X209 rb_u0 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X210 DVDD ed_x en_bd DVDD pfet_06v0 ad=0.48p pd=2.96u as=0.48p ps=2.96u w=1u l=0.7u
+X211 VSS vbn y VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X212 a_n4508_60089# a_n4228_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X213 y vref rb_u1 rb_u1 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X214 x vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X215 DVDD l2 pl DVDD pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
+X216 PAD a DVDD DVDD pfet_06v0_dss d_sab=2.78u s_sab=0.28u ad=0.1668n pd=0.12556m as=16.8p ps=0.12056m w=60u l=0.7u
+X217 b vbnc y VSS nfet_06v0 ad=2.25p pd=8.1u as=3.6p ps=15.96u w=7.5u l=3u
+X218 en_hv ls_s2n VSS VSS nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
+X219 VSS ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
+X220 DVDD vbp DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
+X221 ls_s2n ls_s1n DVDD DVDD pfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=0.55u
+X222 vbn vbn VSS VSS nfet_06v0 ad=2.88p pd=12.96u as=2.88p ps=12.96u w=6u l=6u
+X223 PAD b VSS VSS nfet_06v0_dss d_sab=3.78u s_sab=0.28u ad=0.13986n pd=81.56u as=10.36p ps=74.56u w=37u l=0.8u
+X224 vbpc ni VSS VSS nfet_06v0 ad=0.36p pd=1.8u as=0.576p ps=3.36u w=1.2u l=6u
+X225 DVDD DVDD DVDD DVDD pfet_06v0 ad=2.64p pd=12.88u as=0 ps=0 w=6u l=4u
+X226 VSS en_3v3 ls_inn VSS nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X227 DVDD vbp vbnc DVDD pfet_06v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=4u
+X228 a_16534_48464# en_3v3 VSS VSS nfet_06v0 ad=0.24p pd=1.96u as=0.24p ps=1.96u w=0.5u l=50u
+X229 vcn2 vcn2 a_19042_43524# VSS nfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=2u
+X230 en_hv ls_s2n VSS VSS nfet_06v0 ad=0.3p pd=1.6u as=0.3p ps=1.6u w=1u l=0.7u
 X231 b vbnc y VSS nfet_06v0 ad=2.25p pd=8.1u as=3.6p ps=15.96u w=7.5u l=3u
-X232 VSS en_b ni VSS nfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=0.7u
-X233 DVDD vbp rt_u0 DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X234 DVDD vbp vbn DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X235 vabn vabn dabn VSS nfet_06v0 ad=1.56p pd=7.46u as=1.56p ps=7.46u w=3.25u l=1u
-X236 DVDD l2 pr DVDD pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
-X237 DVDD vbp vbnc DVDD pfet_06v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=4u
-X238 VSS ni VSS VSS nfet_06v0 ad=0.72p pd=3.96u as=0 ps=0 w=1.5u l=6u
-X239 VSS VSS VSS VSS nfet_06v0 ad=1.92p pd=8.96u as=0 ps=0 w=4u l=1u
-X240 DVDD a PAD DVDD pfet_06v0_dss d_sab=0.28u s_sab=2.78u ad=16.8p pd=0.12056m as=0.1668n ps=0.12556m w=60u l=0.7u
-X241 DVDD vbp DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X242 y vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
-X243 vbn vbn VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X244 VSS ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
-X245 a_n5648_60089# a_n3128_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X246 VSS VSS VSS VSS nfet_06v0 ad=3.6p pd=15.96u as=0 ps=0 w=7.5u l=3u
-X247 DVDD vbp rb_u0 DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X232 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X233 VSS vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=0 ps=0 w=4.5u l=6u
+X234 DVDD l2 pr DVDD pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
+X235 DVDD vbp vbn DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X236 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X237 VSS en_b ed_x VSS nfet_06v0 ad=0.3p pd=1.6u as=0.48p ps=2.96u w=1u l=0.7u
+X238 rb_u1 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X239 vabn vabn dabn VSS nfet_06v0 ad=1.56p pd=7.46u as=1.56p ps=7.46u w=3.25u l=1u
+X240 y vref rt_u2 rt_u2 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X241 vbp ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X242 vabp en_hvd DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.7u
+X243 rb_u3 a_n4228_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X244 VSS VSS VSS VSS nfet_06v0 ad=1.92p pd=8.96u as=0 ps=0 w=4u l=1u
+X245 DVDD a PAD DVDD pfet_06v0_dss d_sab=0.28u s_sab=2.78u ad=16.8p pd=0.12056m as=0.1668n ps=0.12556m w=60u l=0.7u
+X246 DVDD vbp rt_u1 DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X247 en_hvd en_bd DVDD DVDD pfet_06v0 ad=0.96p pd=4.96u as=0.96p ps=4.96u w=2u l=0.7u
+X248 y vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X249 VSS VSS VSS VSS nfet_06v0 ad=3.6p pd=15.96u as=0 ps=0 w=7.5u l=3u
+X250 en_hv ls_s2n DVDD DVDD pfet_06v0 ad=0.96p pd=4.96u as=0.6p ps=2.6u w=2u l=0.55u
+X251 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X252 VSS ni vabp VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X253 VSS ni ni VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X254 vbnc vbp DVDD DVDD pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
+X255 DVDD vbp rt_u0 DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
 D5 vfb DVDD diode_pd2nw_06v0 pj=42u area=20p
-X248 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X249 x vinn rt_u1 rt_u1 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
-X250 l2 vbpc pl DVDD pfet_06v0 ad=3.9p pd=15.52u as=6.6p ps=30.88u w=15u l=3u
-X251 rt_u2 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
-X252 VSS vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=0 ps=0 w=4.5u l=6u
-X253 pr l2 DVDD DVDD pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
-X254 vcn2 vbp DVDD DVDD pfet_06v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=4u
-X255 ls_inp ls_inn VDD VDD pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
-X256 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X257 vbnc vbp DVDD DVDD pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
-X258 VSS ni vabp VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X259 DVDD vbp rt_u1 DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
-X260 DVDD vbp rt_u3 DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X256 rb_u3 vref y rb_u3 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X257 rt_u3 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X258 VSS ni VSS VSS nfet_06v0 ad=0.72p pd=3.96u as=0 ps=0 w=1.5u l=6u
+X259 pr l2 DVDD DVDD pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
+X260 DVDD vbp rb_u1 DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
 X261 VSS vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=0 ps=0 w=4.5u l=6u
+X262 a_19042_43524# a_19042_43524# a_19042_43004# VSS nfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=2u
+X263 VSS ls_inn ls_inp VSS nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X264 a_n6188_60089# a_n2548_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X265 VSS ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0 ps=0 w=1.5u l=6u
 D6 VSS vfb diode_nd2ps_06v0 pj=42u area=20p
-X262 a vcn2 a_2136_43732# VSS nfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=1u
-X263 vbp ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
-X264 VSS vbn VSS VSS nfet_06v0 ad=2.16p pd=9.96u as=0 ps=0 w=4.5u l=6u
-X265 x vbnc l1 VSS nfet_06v0 ad=3.6p pd=15.96u as=2.25p ps=8.1u w=7.5u l=3u
-X266 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X267 rb_u2 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
-X268 pb b cap_nmos_06v0_b c_width=20u c_length=20u
-X269 DVDD ls_s1n ls_s2n DVDD pfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=0.55u
-X270 en_hv ls_s2n DVDD DVDD pfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=0.55u
-X271 pl vbpc l2 DVDD pfet_06v0 ad=6.6p pd=30.88u as=3.9p ps=15.52u w=15u l=3u
-X272 rb_u0 a_n3128_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X273 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X274 pr l2 DVDD DVDD pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
-X275 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X276 DVDD vbp vabn DVDD pfet_06v0 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=4u
-X277 DVDD vbp rb_u0 DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X266 rb_u3 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X267 VSS vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=0 ps=0 w=4.5u l=6u
+X268 ni en_b VSS VSS nfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.7u
+X269 rt_u3 a_n4788_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X270 a vcn2 a_2136_43732# VSS nfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=1u
+X271 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X272 rt_u0 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X273 x vbnc l1 VSS nfet_06v0 ad=3.6p pd=15.96u as=2.25p ps=8.1u w=7.5u l=3u
+X274 DVDD ls_s2n en_hv DVDD pfet_06v0 ad=0.6p pd=2.6u as=0.96p ps=4.96u w=2u l=0.55u
+X275 VSS vbn VSS VSS nfet_06v0 ad=2.16p pd=9.96u as=0 ps=0 w=4.5u l=6u
+X276 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X277 pb b cap_nmos_06v0_b c_width=20u c_length=20u
+X278 pr l2 DVDD DVDD pfet_06v0 ad=1.56p pd=6.52u as=1.56p ps=6.52u w=6u l=4u
+X279 rt_u0 vinp y rt_u0 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
+X280 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X281 vcn2 vbp DVDD DVDD pfet_06v0 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=4u
 D7 VSS pa diode_nd2ps_06v0 pj=6u area=2p
-X278 a_n5648_60089# a_n5928_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X279 a_1352_43732# vabn l1 VSS nfet_06v0 ad=1.2p pd=4.6u as=1.92p ps=8.96u w=4u l=1u
-X280 VSS ni VSS VSS nfet_06v0 ad=0.72p pd=3.96u as=0 ps=0 w=1.5u l=6u
-X281 rt_u1 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X282 rt_u3 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
-X283 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X284 y vinp rt_u0 rt_u0 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
-X285 y vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
-X286 rt_u3 vfb x rt_u3 pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
-X287 VSS VSS VSS VSS nfet_06v0 ad=3.6p pd=15.96u as=0 ps=0 w=7.5u l=3u
-X288 DVDD ls_s2n en_hv DVDD pfet_06v0 ad=0.6p pd=2.6u as=0.6p ps=2.6u w=2u l=0.55u
-X289 ls_net1 ls_s1n DVDD DVDD pfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.55u
-X290 rb_u1 a_n3688_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
-X291 DVDD vbp DVDD DVDD pfet_06v0 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=4u
-X292 x vfb rb_u2 rb_u2 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
-X293 VSS vbn VSS VSS nfet_06v0 ad=2.16p pd=9.96u as=0 ps=0 w=4.5u l=6u
-X294 PAD pb VSS ppolyf_u_1k_6p0 r_width=2u r_length=4u
-C0 rt_u2 rt_u0 0.64796f
+X282 a_1352_43732# vabn l1 VSS nfet_06v0 ad=1.2p pd=4.6u as=1.92p ps=8.96u w=4u l=1u
+X283 rb_u2 vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X284 DVDD vbp rb_u1 DVDD pfet_06v0 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=4u
+X285 ls_inn en_3v3 VSS VSS nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X286 vbp ni VSS VSS nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
+X287 ls_s1n ls_net1 DVDD DVDD pfet_06v0 ad=0.48p pd=2.96u as=0.3p ps=1.6u w=1u l=0.55u
+X288 y vbn VSS VSS nfet_06v0 ad=1.35p pd=5.1u as=1.35p ps=5.1u w=4.5u l=6u
+X289 DVDD vbp rt_u2 DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u
+X290 VSS VSS VSS VSS nfet_06v0 ad=3.6p pd=15.96u as=0 ps=0 w=7.5u l=3u
+X291 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X292 DVDD vbp vabn DVDD pfet_06v0 ad=2.6p pd=10.52u as=2.6p ps=10.52u w=10u l=4u
+X293 a_n5068_60089# a_n5348_52701# VSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
+X294 DVDD vbp DVDD DVDD pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X295 x vinn rt_u1 rt_u1 pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X296 VSS ni VSS VSS nfet_06v0 ad=0.72p pd=3.96u as=0 ps=0 w=1.5u l=6u
+X297 PAD pb VSS ppolyf_u_1k_6p0 r_width=2u r_length=4u
+X298 VSS vbn VSS VSS nfet_06v0 ad=2.16p pd=9.96u as=0 ps=0 w=4.5u l=6u
+C0 rt_u2 rt_u0 0.64865f
 C1 rt_u2 rt_u1 0.01499f
-C2 rt_u2 y 0.82565f
-C3 rt_u2 vbp 2.04262f
-C4 rt_u2 a_n6208_60089# 0.09724f
-C5 rt_u2 DVDD 1.53405f
-C6 rt_u2 VDD 0.77377f
-C7 rt_u2 vref 2.59954f
-C8 rt_u0 rt_u1 1.12184f
-C9 rt_u0 rt_u3 0.10718f
-C10 rt_u0 y 1.05571f
-C11 rt_u0 vbp 2.04399f
-C12 rt_u0 a_n6208_60089# 0.15392f
-C13 rt_u0 a_n5648_60089# 0.11491f
-C14 rt_u0 a_n4528_60089# 0.01088f
-C15 rt_u0 DVDD 1.47876f
-C16 rt_u0 VDD 0.80283f
-C17 rt_u0 vref 0.08034f
-C18 rt_u0 vinp 1.40821f
-C19 rt_u1 rt_u3 1.34919f
-C20 rt_u1 y 0.41983f
-C21 rt_u1 x 1.15538f
-C22 rt_u1 vbp 1.88429f
-C23 rt_u1 a_n6208_60089# 0.04034f
-C24 rt_u1 a_n5648_60089# 0.16838f
-C25 rt_u1 a_n5088_60089# 0.13633f
-C26 rt_u1 DVDD 1.49061f
-C27 rt_u1 VDD 0.81505f
-C28 rt_u1 vinn 1.40612f
-C29 rt_u3 rb_u3 0.01171f
-C30 rt_u3 y 0.51851f
-C31 rt_u3 x 1.90125f
-C32 rt_u3 vfb 1.84631f
-C33 rt_u3 vbp 1.43144f
-C34 rt_u3 a_n6208_60089# 0.04125f
-C35 rt_u3 a_n5648_60089# 0.02799f
-C36 rt_u3 a_n5088_60089# 0.18203f
-C37 rt_u3 a_n4528_60089# 0.15393f
-C38 rt_u3 vbn 1.91384f
-C39 rt_u3 vabp 0.01081f
-C40 rt_u3 DVDD 1.5198f
-C41 rt_u3 VDD 0.63418f
-C42 pa a 5.54487f
-C43 pa vbn 1.20746f
-C44 pa pb 0.05875f
-C45 pa vabn 0.2148f
-C46 pa vcn2 0.54929f
-C47 pa DVDD 1.29487f
-C48 pa PAD 0.13446f
-C49 pa VDD 0.55667f
-C50 b l2 4.22342f
-C51 b a 3.02087f
-C52 b y 8.0374f
-C53 b x 3.05334f
-C54 b vfb 0.03705f
-C55 b vbp 0.37403f
-C56 b vbn 0.24943f
-C57 b vbnc 1.39996f
-C58 b l1 5.29626f
-C59 b pb 6.44114f
-C60 b vabn 0.39972f
-C61 b a_1352_43732# 2.87419f
-C62 b a_2136_43732# 2.55537f
-C63 b vcn2 0.17256f
-C64 b en_hv 0.07918f
-C65 b vbpc 0.14748f
-C66 b en_b 0.54615f
-C67 b vabp 1.42684f
-C68 b dabp 0.75306f
-C69 b DVDD 55.8491f
-C70 b dabn 11.8149f
-C71 b PAD 32.4566f
-C72 b VDD 4.38785f
-C73 rb_u2 rb_u0 1.93857f
-C74 rb_u2 rb_u1 0.03892f
-C75 rb_u2 rb_u3 0.0228f
-C76 rb_u2 y 0.01063f
-C77 rb_u2 x 3.13936f
-C78 rb_u2 vfb 1.76239f
-C79 rb_u2 vbp 1.92409f
-C80 rb_u2 a_n6208_60089# 0.16563f
-C81 rb_u2 a_n5648_60089# 0.07511f
-C82 rb_u2 a_n2568_52701# 0.04426f
-C83 rb_u2 DVDD 3.41792f
-C84 rb_u2 VDD 0.81932f
-C85 rb_u2 vref 0.89022f
-C86 rb_u0 rb_u1 1.25081f
-C87 rb_u0 rb_u3 0.0194f
-C88 rb_u0 y 0.40585f
-C89 rb_u0 x 0.7538f
-C90 rb_u0 vfb 0.18112f
-C91 rb_u0 vbp 2.06643f
-C92 rb_u0 a_n6208_60089# 0.05013f
-C93 rb_u0 a_n5648_60089# 0.11936f
-C94 rb_u0 a_n5088_60089# 0.07511f
-C95 rb_u0 a_n3128_52701# 0.04456f
-C96 rb_u0 DVDD 3.51571f
-C97 rb_u0 VDD 0.80205f
-C98 rb_u0 vref 2.17461f
-C99 rb_u1 rb_u3 1.04034f
-C100 rb_u1 y 1.11693f
-C101 rb_u1 x 0.64412f
-C102 rb_u1 vfb 0.2194f
-C103 rb_u1 vbp 1.8479f
-C104 rb_u1 a_n6208_60089# 0.05004f
-C105 rb_u1 a_n5088_60089# 0.11771f
-C106 rb_u1 a_n4528_60089# 0.06156f
-C107 rb_u1 a_n3688_52701# 0.04638f
-C108 rb_u1 DVDD 3.49937f
-C109 rb_u1 VDD 0.8238f
-C110 rb_u1 vref 1.54648f
-C111 rb_u3 y 3.42875f
-C112 rb_u3 x 0.65112f
-C113 rb_u3 vfb 0.21047f
-C114 rb_u3 vbp 1.37864f
-C115 rb_u3 a_n6208_60089# 0.22764f
-C116 rb_u3 a_n5648_60089# 0.0577f
-C117 rb_u3 a_n5088_60089# 0.10814f
-C118 rb_u3 a_n4528_60089# 0.46403f
-C119 rb_u3 a_n4248_52701# 0.04326f
-C120 rb_u3 vbn 5.15014f
-C121 rb_u3 DVDD 5.25897f
-C122 rb_u3 VDD 0.45541f
-C123 rb_u3 vref 1.42812f
-C124 l2 a 0.86694f
-C125 l2 vbp 0.13387f
-C126 l2 vbn 0.02621f
-C127 l2 l1 1.20641f
-C128 l2 vabn 0.01263f
-C129 l2 a_1352_43732# 2.69702f
-C130 l2 a_2136_43732# 2.49405f
-C131 l2 vcn2 0.28607f
-C132 l2 en_hv 0.32383f
-C133 l2 vbpc 2.36763f
-C134 l2 en_b 0.79031f
-C135 l2 vabp 0.93838f
-C136 l2 dabp 1.20984f
-C137 l2 DVDD 30.1089f
-C138 l2 PAD 0.24163f
-C139 l2 pl 5.43872f
-C140 l2 pr 1.32099f
-C141 a y 2.81431f
-C142 a x 1.23897f
-C143 a vfb 1.00281f
-C144 a vbp 1.08989f
-C145 a vbn 5.54443f
-C146 a l1 0.96681f
-C147 a pb 0.11845f
-C148 a vabn 0.22009f
-C149 a a_1352_43732# 0.10579f
-C150 a a_2136_43732# 2.86033f
-C151 a vcn2 0.53984f
-C152 a en_hv 0.45195f
-C153 a vbpc 1.5188f
-C154 a en_b 3.43275f
-C155 a vabp 46.5544f
-C156 a dabp 3.05863f
-C157 a DVDD 0.14408p
-C158 a dabn 0.0525f
-C159 a PAD 95.71149f
-C160 a pl 0.15379f
-C161 a pr 0.55227f
-C162 a VDD 4.578f
-C163 y x 18.9604f
-C164 y vfb 1.3428f
-C165 y vbp 2.89909f
-C166 y vbn 4.28714f
-C167 y vbnc 1.44246f
-C168 y l1 4.77616f
-C169 y vabp 0.68667f
-C170 y DVDD 15.6689f
-C171 y VDD 3.09048f
-C172 y vref 3.4155f
-C173 y vinp 0.79445f
-C174 y vinn 0.05543f
-C175 x vfb 2.29931f
-C176 x vbp 1.394f
-C177 x a_n6208_60089# 0.05654f
-C178 x a_n2568_52701# 0.03496f
-C179 x vbn 4.8413f
-C180 x vbnc 1.4651f
-C181 x l1 8.04279f
-C182 x vabp 0.27356f
-C183 x DVDD 18.5655f
-C184 x VDD 1.52198f
-C185 x vref 1.27477f
-C186 x vinn 0.74257f
-C187 vfb vbp 2.37843f
-C188 vfb vbn 2.05531f
-C189 vfb l1 0.0414f
-C190 vfb vabn 0.03327f
-C191 vfb vabp 0.15784f
-C192 vfb DVDD 52.642f
-C193 vfb PAD 0.31534f
-C194 vfb VDD 4.00635f
-C195 vfb vref 0.86225f
-C196 vfb vinn 0.01065f
-C197 vbp vbn 7.84257f
-C198 vbp vbnc 3.85603f
-C199 vbp l1 0.06182f
-C200 vbp pb 0.41262f
-C201 vbp vabn 3.72117f
-C202 vbp vcn2 2.54514f
-C203 vbp en_hv 0.29533f
-C204 vbp vbpc 4.79278f
-C205 vbp en_b 2.39341f
-C206 vbp vabp 13.1075f
-C207 vbp DVDD 0.19632p
-C208 vbp ni 5.47933f
-C209 vbp a_18862_44656# 0.01074f
-C210 vbp VDD 8.17275f
-C211 vbp vref 2.53256f
-C212 vbp vinp 1.00803f
-C213 vbp vinn 0.36676f
-C214 vbp en_3v3 2.55401f
-C215 vbp iref 1.55286f
-C216 a_n6488_52701# a_n5928_52701# 0.04901f
-C217 a_n6488_52701# DVDD 0.06439f
-C218 a_n6488_52701# vref 0.04375f
-C219 a_n6208_60089# a_n5648_60089# 1.67767f
-C220 a_n6208_60089# a_n5088_60089# 0.08445f
-C221 a_n6208_60089# a_n4528_60089# 0.0713f
-C222 a_n6208_60089# DVDD 0.30218f
-C223 a_n6208_60089# vref 0.04934f
-C224 a_n5928_52701# a_n5368_52701# 0.04901f
-C225 a_n5928_52701# DVDD 0.0718f
-C226 a_n5648_60089# a_n5088_60089# 1.04214f
-C227 a_n5648_60089# a_n4528_60089# 0.05567f
-C228 a_n5648_60089# DVDD 0.06386f
-C229 a_n5368_52701# a_n4808_52701# 0.04901f
-C230 a_n5368_52701# DVDD 0.07182f
-C231 a_n5088_60089# a_n4528_60089# 0.40489f
-C232 a_n5088_60089# DVDD 0.06574f
-C233 a_n4808_52701# a_n4248_52701# 0.04901f
-C234 a_n4808_52701# DVDD 0.07181f
-C235 a_n4528_60089# DVDD 0.06385f
-C236 a_n4248_52701# a_n3688_52701# 0.04901f
-C237 a_n4248_52701# DVDD 0.06469f
-C238 a_n3688_52701# a_n3128_52701# 0.04901f
-C239 a_n3688_52701# DVDD 0.06466f
-C240 a_n3128_52701# a_n2568_52701# 0.04901f
-C241 a_n3128_52701# DVDD 0.06466f
-C242 a_n2568_52701# DVDD 0.05635f
-C243 vbn vbnc 0.54042f
-C244 vbn l1 0.03753f
-C245 vbn pb 0.04182f
-C246 vbn vabn 1.69823f
-C247 vbn vcn2 2.23805f
-C248 vbn en_hv 7.85397f
-C249 vbn vbpc 6.42002f
-C250 vbn en_b 0.45255f
-C251 vbn vabp 0.70203f
-C252 vbn dabp 0.02411f
-C253 vbn DVDD 58.6053f
-C254 vbn dabn 0.07086f
-C255 vbn PAD 1.99762f
-C256 vbn ni 7.63823f
-C257 vbn VDD 4.42499f
-C258 vbn vref 0.12727f
-C259 vbn en_3v3 0.05876f
-C260 vbnc l1 1.3242f
-C261 vbnc vabn 1.10601f
-C262 vbnc vcn2 0.68767f
-C263 vbnc en_hv 0.89087f
-C264 vbnc vbpc 0.03426f
-C265 vbnc en_b 12.4914f
-C266 vbnc vabp 1.53831f
-C267 vbnc DVDD 13.0165f
-C268 vbnc ls_inp 0.06164f
-C269 vbnc ls_inn 0.70287f
-C270 vbnc ni 0.24072f
-C271 vbnc a_18862_45176# 0.18228f
-C272 vbnc a_18862_44656# 11.646f
-C273 vbnc VDD 2.45949f
-C274 vbnc en_3v3 0.72444f
-C275 vbnc iref 0.33688f
-C276 l1 pb 0.96698f
-C277 l1 vabn 1.70575f
-C278 l1 a_1352_43732# 2.83519f
-C279 l1 a_2136_43732# 0.09691f
-C280 l1 vcn2 0.17097f
-C281 l1 en_hv 0.23511f
-C282 l1 en_b 0.58722f
-C283 l1 vabp 1.10414f
-C284 l1 DVDD 8.60784f
-C285 l1 dabn 0.05453f
-C286 l1 PAD 0.1559f
-C287 l1 VDD 2.16971f
-C288 l1 iref 0.03184f
-C289 pb vabn 0.20085f
-C290 pb vcn2 0.59495f
-C291 pb vabp 0.42825f
-C292 pb DVDD 2.31963f
-C293 pb PAD 0.48964f
-C294 pb VDD 2.98988f
-C295 vabn a_1352_43732# 0.56123f
-C296 vabn a_2136_43732# 1.03664f
-C297 vabn vcn2 10.1703f
-C298 vabn en_hv 2.9005f
-C299 vabn vbpc 0.06029f
-C300 vabn en_b 6.25067f
-C301 vabn vabp 1.52265f
-C302 vabn dabp 0.01934f
-C303 vabn DVDD 10.0817f
-C304 vabn dabn 2.7298f
-C305 vabn PAD 0.21111f
-C306 vabn ni 5.40062f
-C307 vabn a_16534_50664# 0.09498f
-C308 vabn a_18862_45176# 0.15388f
-C309 vabn a_18862_44656# 0.15441f
-C310 vabn VDD 13.707f
-C311 vabn en_3v3 0.32588f
-C312 vabn iref 0.0985f
-C313 a_1352_43732# a_2136_43732# 1.79043f
-C314 a_1352_43732# vcn2 0.4005f
-C315 a_1352_43732# DVDD 2.33581f
-C316 a_1352_43732# dabn 0.0515f
-C317 a_2136_43732# vcn2 0.28957f
-C318 a_2136_43732# DVDD 1.69757f
-C319 a_2136_43732# dabn 2.87167f
-C320 vcn2 en_hv 2.02607f
-C321 vcn2 vbpc 0.42833f
-C322 vcn2 en_b 1.67383f
-C323 vcn2 vabp 0.32651f
-C324 vcn2 DVDD 19.7255f
-C325 vcn2 dabn 0.01274f
-C326 vcn2 PAD 0.37531f
-C327 vcn2 ni 0.17545f
-C328 vcn2 a_16534_50664# 0.01654f
-C329 vcn2 a_18862_45176# 12.1579f
-C330 vcn2 a_18862_44656# 0.2021f
-C331 vcn2 VDD 11.5773f
-C332 vcn2 en_3v3 4.42023f
-C333 vcn2 iref 0.17381f
-C334 en_hv vbpc 4.52634f
-C335 en_hv en_b 6.51229f
-C336 en_hv vabp 2.61284f
-C337 en_hv DVDD 19.6711f
-C338 en_hv ls_s1n 0.12809f
-C339 en_hv ls_s2n 4.12818f
-C340 en_hv ls_inp 0.05603f
-C341 en_hv ls_inn 0.45346f
-C342 en_hv ls_net1 0.04805f
-C343 en_hv ni 0.09437f
-C344 en_hv a_16534_50664# 0.06758f
-C345 en_hv a_18862_45176# 0.23753f
-C346 en_hv a_18862_44656# 0.23539f
-C347 en_hv VDD 1.52285f
-C348 en_hv en_3v3 2.04915f
-C349 en_hv iref 1.07415f
-C350 vbpc en_b 1.20891f
-C351 vbpc vabp 0.03512f
-C352 vbpc DVDD 16.5418f
-C353 vbpc ni 0.14961f
-C354 vbpc pl 1.39163f
-C355 vbpc pr 1.38927f
-C356 vbpc VDD 1.0325f
-C357 vbpc en_3v3 0.56102f
-C358 en_b vabp 0.36909f
-C359 en_b dabp 0.01271f
-C360 en_b DVDD 16.3148f
-C361 en_b ni 0.12268f
-C362 en_b a_18862_45176# 0.17404f
-C363 en_b a_18862_44656# 0.18062f
-C364 en_b pl 0.04207f
-C365 en_b pr 0.15346f
-C366 en_b VDD 0.79404f
-C367 en_b en_3v3 0.05448f
-C368 en_b iref 0.12012f
-C369 vabp dabp 1.56054f
-C370 vabp DVDD 35.9991f
-C371 vabp PAD 2.93396f
-C372 vabp ni 1.74062f
-C373 vabp a_16534_50664# 0.06759f
-C374 vabp a_18862_45176# 0.06106f
-C375 vabp a_18862_44656# 0.06795f
-C376 vabp pl 0.7213f
-C377 vabp pr 0.14644f
-C378 vabp VDD 3.07749f
-C379 vabp en_3v3 1.86154f
-C380 vabp iref 1.84346f
-C381 dabp DVDD 24.503f
-C382 dabp PAD 25.9213f
-C383 DVDD dabn 21.9212f
-C384 DVDD PAD 0.28142p
-C385 DVDD ls_s1n 7.29572f
-C386 DVDD ls_s2n 6.04223f
-C387 DVDD ls_inp 1.79169f
-C388 DVDD ls_inn 2.51691f
-C389 DVDD ls_net1 4.35276f
-C390 DVDD ni 13.5313f
-C391 DVDD a_16534_50664# 2.80144f
-C392 DVDD a_18862_45176# 2.64152f
-C393 DVDD a_18862_44656# 2.65074f
-C394 DVDD pl 6.93306f
-C395 DVDD pr 9.00841f
-C396 DVDD VDD 35.5482f
-C397 DVDD vref 6.54125f
-C398 DVDD vinp 0.21057f
-C399 DVDD vinn 0.21202f
-C400 DVDD en_3v3 9.33515f
-C401 DVDD iref 13.2403f
-C402 dabn PAD 23.0336f
-C403 PAD VDD 1.92897f
-C404 ls_s1n ls_s2n 5.01152f
-C405 ls_s1n ls_inp 0.25519f
-C406 ls_s1n ls_inn 0.30791f
-C407 ls_s1n ls_net1 6.23796f
-C408 ls_s1n ni 0.02023f
-C409 ls_s1n en_3v3 0.02044f
-C410 ls_s1n iref 0.4496f
-C411 ls_s2n ls_inp 0.01235f
-C412 ls_s2n ls_inn 1.16208f
-C413 ls_s2n ls_net1 0.97609f
-C414 ls_inp ls_inn 2.34978f
-C415 ls_inp ls_net1 0.52704f
-C416 ls_inp VDD 0.74633f
-C417 ls_inp en_3v3 0.58886f
-C418 ls_inp iref 1.31282f
-C419 ls_inn ls_net1 0.05206f
-C420 ls_inn VDD 1.59457f
-C421 ls_inn en_3v3 0.27489f
-C422 ls_inn iref 0.17071f
-C423 ls_net1 iref 0.37851f
-C424 ni a_18862_45176# 0.07936f
-C425 ni a_18862_44656# 0.07903f
-C426 ni VDD 4.06907f
-C427 ni en_3v3 0.13562f
-C428 ni iref 10.9902f
-C429 a_16534_50664# VDD 0.91656f
-C430 a_16534_50664# en_3v3 12.2734f
-C431 a_18862_45176# a_18862_44656# 11.9539f
-C432 a_18862_45176# VDD 0.82762f
-C433 a_18862_45176# en_3v3 0.1784f
-C434 a_18862_45176# iref 0.13373f
-C435 a_18862_44656# VDD 0.81696f
-C436 a_18862_44656# en_3v3 0.10491f
-C437 a_18862_44656# iref 0.13385f
-C438 pl pr 9.88731f
-C439 VDD vref 1.183f
-C440 VDD en_3v3 2.86517f
-C441 VDD iref 0.94479f
-C442 vref vinp 2.60441f
-C443 vref vinn 1.37251f
-C444 vref iref 0.01723f
-C445 vinp vinn 1.94857f
-C446 en_3v3 iref 2.78926f
-C447 en_3v3_b VSS 0.0906f
-C448 iref VSS 26.1871f
-C449 en_3v3 VSS 59.4278f
-C450 vinn VSS 4.3242f
-C451 vinp VSS 2.98042f
-C452 vref VSS 16.1993f
-C453 VDD VSS 0.11109p
-C454 pr VSS 4.58569f
-C455 pl VSS 3.71878f
-C456 a_18862_44656# VSS 6.3412f
-C457 a_18862_45176# VSS 6.41367f
-C458 a_16534_50664# VSS 11.0456f
-C459 ni VSS 70.2249f
-C460 ls_net1 VSS 2.77127f
-C461 ls_inn VSS 7.89211f
-C462 ls_inp VSS 4.97006f
-C463 ls_s2n VSS 5.63925f
-C464 ls_s1n VSS 6.67072f
-C465 PAD VSS 0.30438p
-C466 dabn VSS 27.0987f
-C467 DVDD VSS 1.77921p
-C468 dabp VSS 7.31878f
-C469 vabp VSS 84.5778f
-C470 en_b VSS 26.884f
-C471 vbpc VSS 14.6159f
-C472 en_hv VSS 33.154f
-C473 vcn2 VSS 26.8565f
-C474 a_2136_43732# VSS 4.10262f
-C475 a_1352_43732# VSS 4.7906f
-C476 vabn VSS 42.0799f
-C477 pb VSS 12.2007f
-C478 l1 VSS 19.8514f
-C479 vbnc VSS 63.2638f
-C480 vbn VSS 0.12064p
-C481 a_n2568_52701# VSS 0.57408f
-C482 a_n3128_52701# VSS 0.52171f
-C483 a_n3688_52701# VSS 0.52433f
-C484 a_n4248_52701# VSS 0.52293f
-C485 a_n4528_60089# VSS 1.1433f
-C486 a_n4808_52701# VSS 0.52293f
-C487 a_n5088_60089# VSS 1.42418f
-C488 a_n5368_52701# VSS 0.52433f
-C489 a_n5648_60089# VSS 1.58189f
-C490 a_n5928_52701# VSS 0.52171f
-C491 a_n6208_60089# VSS 2.13587f
-C492 a_n6488_52701# VSS 0.57408f
-C493 vbp VSS 76.1432f
-C494 vfb VSS 52.8972f
-C495 x VSS 33.1915f
-C496 y VSS 30.4485f
-C497 a VSS 66.084f
-C498 l2 VSS 20.0645f
-C499 rb_u3 VSS 16.35f
-C500 rb_u1 VSS 12.901f
-C501 rb_u0 VSS 13.2697f
-C502 rb_u2 VSS 15.0088f
-C503 b VSS 0.16636p
-C504 pa VSS 66.49689f
-C505 rt_u3 VSS 12.0968f
-C506 rt_u1 VSS 12.1546f
-C507 rt_u0 VSS 12.6678f
-C508 rt_u2 VSS 12.2101f
+C2 rt_u2 y 0.81628f
+C3 rt_u2 vbp 2.2631f
+C4 rt_u2 a_n6188_60089# 0.09716f
+C5 rt_u2 DVDD 1.44593f
+C6 rt_u2 VDD 0.7843f
+C7 rt_u2 vref 2.67355f
+C8 rt_u0 rt_u1 1.1173f
+C9 rt_u0 rt_u3 0.11672f
+C10 rt_u0 y 1.04698f
+C11 rt_u0 vbp 2.37913f
+C12 rt_u0 a_n6188_60089# 0.15523f
+C13 rt_u0 a_n5628_60089# 0.11497f
+C14 rt_u0 a_n4508_60089# 0.01145f
+C15 rt_u0 DVDD 1.38702f
+C16 rt_u0 VDD 0.81191f
+C17 rt_u0 vref 0.09715f
+C18 rt_u0 vinp 1.42402f
+C19 rt_u1 rt_u3 1.28987f
+C20 rt_u1 y 0.41932f
+C21 rt_u1 x 0.83312f
+C22 rt_u1 vbp 2.09991f
+C23 rt_u1 a_n6188_60089# 0.04034f
+C24 rt_u1 a_n5628_60089# 0.16585f
+C25 rt_u1 a_n5068_60089# 0.13624f
+C26 rt_u1 vabn 1.08627f
+C27 rt_u1 DVDD 1.34009f
+C28 rt_u1 VDD 0.73548f
+C29 rt_u1 vinn 1.40493f
+C30 rt_u3 y 0.44474f
+C31 rt_u3 x 1.88081f
+C32 rt_u3 vfb 1.90245f
+C33 rt_u3 vbp 1.84467f
+C34 rt_u3 a_n6188_60089# 0.04114f
+C35 rt_u3 a_n5628_60089# 0.02799f
+C36 rt_u3 a_n5068_60089# 0.18509f
+C37 rt_u3 a_n4508_60089# 0.15393f
+C38 rt_u3 vbn 2.2255f
+C39 rt_u3 vabn 1.11845f
+C40 rt_u3 DVDD 1.40901f
+C41 rt_u3 VDD 0.62359f
+C42 pa a 6.85853f
+C43 pa pb 0.05735f
+C44 pa vabn 0.31884f
+C45 pa vcn2 0.24325f
+C46 pa DVDD 1.02682f
+C47 pa PAD 0.14154f
+C48 pa VDD 0.56621f
+C49 b l2 1.80139f
+C50 b a 6.44964f
+C51 b y 8.03719f
+C52 b x 3.05334f
+C53 b vfb 0.03705f
+C54 b vbp 0.49283f
+C55 b vbnc 1.38926f
+C56 b l1 2.19692f
+C57 b en_hv 0.03407f
+C58 b en_b 1.2022f
+C59 b en_hvd 0.28414f
+C60 b en_bd 0.28631f
+C61 b vbpc 0.20801f
+C62 b vbn 5.17279f
+C63 b vabp 1.86024f
+C64 b pb 6.26413f
+C65 b vabn 0.71242f
+C66 b a_1352_43732# 2.87419f
+C67 b a_2136_43732# 2.55537f
+C68 b vcn2 0.18388f
+C69 b dabp 0.21451f
+C70 b DVDD 55.251f
+C71 b dabn 11.8149f
+C72 b PAD 32.4372f
+C73 b VDD 4.30345f
+C74 rb_u2 rb_u0 1.97218f
+C75 rb_u2 rb_u1 0.04126f
+C76 rb_u2 rb_u3 0.08932f
+C77 rb_u2 y 0.01975f
+C78 rb_u2 x 3.49968f
+C79 rb_u2 vfb 1.80163f
+C80 rb_u2 vbp 1.8946f
+C81 rb_u2 a_n6188_60089# 0.16556f
+C82 rb_u2 a_n5628_60089# 0.07511f
+C83 rb_u2 a_n2548_52701# 0.04322f
+C84 rb_u2 DVDD 3.35419f
+C85 rb_u2 VDD 0.79229f
+C86 rb_u2 vref 0.90385f
+C87 rb_u0 rb_u1 1.23005f
+C88 rb_u0 rb_u3 0.71966f
+C89 rb_u0 y 0.40579f
+C90 rb_u0 x 0.75899f
+C91 rb_u0 vfb 0.17597f
+C92 rb_u0 vbp 2.00684f
+C93 rb_u0 a_n6188_60089# 0.05013f
+C94 rb_u0 a_n5628_60089# 0.11936f
+C95 rb_u0 a_n5068_60089# 0.07511f
+C96 rb_u0 a_n3108_52701# 0.04424f
+C97 rb_u0 DVDD 3.5064f
+C98 rb_u0 VDD 0.73065f
+C99 rb_u0 vref 2.14298f
+C100 rb_u1 rb_u3 1.03134f
+C101 rb_u1 y 1.11606f
+C102 rb_u1 x 0.68441f
+C103 rb_u1 vfb 0.21923f
+C104 rb_u1 vbp 1.83227f
+C105 rb_u1 a_n6188_60089# 0.05013f
+C106 rb_u1 a_n5068_60089# 0.11772f
+C107 rb_u1 a_n4508_60089# 0.07511f
+C108 rb_u1 a_n3668_52701# 0.04718f
+C109 rb_u1 DVDD 3.50062f
+C110 rb_u1 VDD 0.80638f
+C111 rb_u1 vref 1.53329f
+C112 rb_u3 y 2.10722f
+C113 rb_u3 x 0.65118f
+C114 rb_u3 vfb 0.20995f
+C115 rb_u3 vbp 1.5281f
+C116 rb_u3 a_n6188_60089# 0.05013f
+C117 rb_u3 a_n4508_60089# 0.19202f
+C118 rb_u3 a_n4228_52701# 0.04449f
+C119 rb_u3 vbn 2.57679f
+C120 rb_u3 DVDD 3.55873f
+C121 rb_u3 VDD 0.71513f
+C122 rb_u3 vref 1.433f
+C123 l2 a 2.44171f
+C124 l2 vbp 4.02662f
+C125 l2 l1 1.22483f
+C126 l2 en_bd 1.44834f
+C127 l2 vbpc 2.47958f
+C128 l2 vbn 0.02104f
+C129 l2 vabp 0.87863f
+C130 l2 vabn 1.18558f
+C131 l2 a_1352_43732# 2.69702f
+C132 l2 a_2136_43732# 2.49405f
+C133 l2 vcn2 0.41511f
+C134 l2 dabp 1.20981f
+C135 l2 DVDD 24.8357f
+C136 l2 PAD 0.25213f
+C137 l2 pl 6.20508f
+C138 l2 pr 1.32167f
+C139 a vbp 2.78663f
+C140 a l1 0.24875f
+C141 a en_hv 0.0575f
+C142 a en_b 0.06608f
+C143 a en_hvd 0.62195f
+C144 a en_bd 3.30393f
+C145 a vbpc 1.27726f
+C146 a vbn 1.43767f
+C147 a vabp 1.00988f
+C148 a pb 0.05343f
+C149 a vabn 1.12881f
+C150 a a_1352_43732# 0.10579f
+C151 a a_2136_43732# 2.86033f
+C152 a vcn2 2.93028f
+C153 a dabp 5.07443f
+C154 a DVDD 0.12901p
+C155 a dabn 0.0523f
+C156 a PAD 93.9243f
+C157 a pr 0.37521f
+C158 a VDD 3.43695f
+C159 y x 18.9846f
+C160 y vfb 1.3443f
+C161 y vbp 2.17915f
+C162 y vbnc 1.43889f
+C163 y l1 4.77603f
+C164 y vbn 4.65928f
+C165 y vabn 2.25683f
+C166 y DVDD 16.369f
+C167 y VDD 3.20025f
+C168 y vref 3.31364f
+C169 y vinp 0.93774f
+C170 y vinn 0.24738f
+C171 x vfb 2.29262f
+C172 x vbp 1.6695f
+C173 x vbnc 1.4656f
+C174 x l1 8.04279f
+C175 x a_n6188_60089# 0.06626f
+C176 x a_n2548_52701# 0.0348f
+C177 x vbn 5.17702f
+C178 x vabn 0.82412f
+C179 x DVDD 18.4995f
+C180 x VDD 1.49663f
+C181 x vref 1.30141f
+C182 x vinn 0.71808f
+C183 vfb vbp 4.25566f
+C184 vfb l1 0.0414f
+C185 vfb vbn 0.26241f
+C186 vfb vabn 2.94401f
+C187 vfb DVDD 52.64f
+C188 vfb PAD 0.31534f
+C189 vfb VDD 3.86697f
+C190 vfb vref 0.86086f
+C191 vfb vinn 0.02248f
+C192 vbp vbnc 5.51539f
+C193 vbp l1 0.07021f
+C194 vbp en_hv 0.14611f
+C195 vbp ed_x 0.33687f
+C196 vbp en_b 1.33228f
+C197 vbp a_13164_60864# 0.55041f
+C198 vbp en_hvd 3.47076f
+C199 vbp en_bd 3.73312f
+C200 vbp ni 5.42389f
+C201 vbp vbpc 4.09041f
+C202 vbp vbn 10.1996f
+C203 vbp vabp 13.7272f
+C204 vbp pb 0.41262f
+C205 vbp vabn 5.51493f
+C206 vbp vcn2 2.9544f
+C207 vbp DVDD 0.19995p
+C208 vbp VDD 9.05686f
+C209 vbp vref 2.22097f
+C210 vbp en_3v3 0.0775f
+C211 vbp iref 0.09888f
+C212 vbnc l1 1.31632f
+C213 vbnc en_hv 0.76167f
+C214 vbnc en_b 6.1923f
+C215 vbnc en_bd 5.53306f
+C216 vbnc ni 0.12298f
+C217 vbnc vbn 3.25818f
+C218 vbnc vabp 1.47586f
+C219 vbnc vabn 0.46195f
+C220 vbnc vcn2 0.19339f
+C221 vbnc DVDD 15.089f
+C222 vbnc a_19042_43524# 0.1744f
+C223 vbnc a_19042_43004# 11.6726f
+C224 vbnc VDD 1.51686f
+C225 vbnc en_3v3 0.22025f
+C226 vbnc iref 0.34777f
+C227 l1 en_hv 0.02776f
+C228 l1 en_b 2.81617f
+C229 l1 en_hvd 0.28015f
+C230 l1 vbn 4.14811f
+C231 l1 vabp 0.7598f
+C232 l1 pb 0.04417f
+C233 l1 vabn 0.76359f
+C234 l1 a_1352_43732# 2.83519f
+C235 l1 a_2136_43732# 0.09691f
+C236 l1 vcn2 0.83768f
+C237 l1 DVDD 8.5946f
+C238 l1 dabn 0.05453f
+C239 l1 PAD 0.17695f
+C240 l1 VDD 2.1815f
+C241 l1 vinn 0.01375f
+C242 l1 iref 0.03184f
+C243 ls_s1n ls_s2n 4.12463f
+C244 ls_s1n en_hv 0.1552f
+C245 ls_s1n ls_inp 1.74145f
+C246 ls_s1n ls_inn 0.48337f
+C247 ls_s1n ls_net1 5.93622f
+C248 ls_s1n ni 0.01982f
+C249 ls_s1n DVDD 7.04612f
+C250 ls_s1n en_3v3 0.02595f
+C251 ls_s1n iref 0.4282f
+C252 ls_s2n en_hv 3.73895f
+C253 ls_s2n ls_inp 0.66003f
+C254 ls_s2n ls_inn 0.98514f
+C255 ls_s2n ls_net1 0.99704f
+C256 ls_s2n DVDD 5.46766f
+C257 en_hv ls_inp 0.15074f
+C258 en_hv ls_inn 0.04428f
+C259 en_hv ls_net1 0.04811f
+C260 en_hv en_b 11.1981f
+C261 en_hv en_hvd 0.35807f
+C262 en_hv en_bd 0.16858f
+C263 en_hv ni 0.11344f
+C264 en_hv vbpc 1.08318f
+C265 en_hv vbn 0.11988f
+C266 en_hv vabp 1.11419f
+C267 en_hv vabn 0.13844f
+C268 en_hv vcn2 6.48426f
+C269 en_hv DVDD 15.6831f
+C270 en_hv a_16534_48464# 0.07259f
+C271 en_hv a_19042_43524# 0.23588f
+C272 en_hv a_19042_43004# 0.24087f
+C273 en_hv VDD 1.12052f
+C274 en_hv en_3v3 2.10861f
+C275 en_hv iref 1.11912f
+C276 ls_inp ls_inn 1.96986f
+C277 ls_inp ls_net1 0.38304f
+C278 ls_inp DVDD 3.04604f
+C279 ls_inp VDD 0.43847f
+C280 ls_inp en_3v3 0.33893f
+C281 ls_inp iref 0.06828f
+C282 ls_inn ls_net1 0.30363f
+C283 ls_inn DVDD 2.77795f
+C284 ls_inn VDD 0.90365f
+C285 ls_inn en_3v3 1.18037f
+C286 ls_inn iref 1.26514f
+C287 ls_net1 DVDD 4.33573f
+C288 ls_net1 iref 0.39534f
+C289 a_n6468_52701# a_n5908_52701# 0.04901f
+C290 a_n6468_52701# DVDD 0.0647f
+C291 a_n6468_52701# vref 0.04324f
+C292 a_n6188_60089# a_n5628_60089# 1.67767f
+C293 a_n6188_60089# a_n5068_60089# 0.08516f
+C294 a_n6188_60089# a_n4508_60089# 0.0874f
+C295 a_n6188_60089# DVDD 0.32247f
+C296 a_n6188_60089# vref 0.06356f
+C297 a_n5908_52701# a_n5348_52701# 0.04901f
+C298 a_n5908_52701# DVDD 0.0718f
+C299 a_n5628_60089# a_n5068_60089# 1.04286f
+C300 a_n5628_60089# a_n4508_60089# 0.06071f
+C301 a_n5628_60089# DVDD 0.06386f
+C302 a_n5348_52701# a_n4788_52701# 0.04901f
+C303 a_n5348_52701# DVDD 0.07182f
+C304 a_n5068_60089# a_n4508_60089# 0.43618f
+C305 a_n5068_60089# DVDD 0.06568f
+C306 a_n4788_52701# a_n4228_52701# 0.04901f
+C307 a_n4788_52701# DVDD 0.07181f
+C308 a_n4508_60089# DVDD 0.06564f
+C309 a_n4228_52701# a_n3668_52701# 0.04901f
+C310 a_n4228_52701# DVDD 0.06468f
+C311 a_n3668_52701# a_n3108_52701# 0.04901f
+C312 a_n3668_52701# DVDD 0.06463f
+C313 a_n3108_52701# a_n2548_52701# 0.04901f
+C314 a_n3108_52701# DVDD 0.06466f
+C315 a_n2548_52701# DVDD 0.05634f
+C316 ed_x en_b 2.0809f
+C317 ed_x a_13164_60864# 1.26504f
+C318 ed_x en_hvd 0.768f
+C319 ed_x en_bd 4.71661f
+C320 ed_x pb 0.05399f
+C321 ed_x DVDD 7.78553f
+C322 ed_x VDD 0.11494f
+C323 en_b a_13164_60864# 0.04058f
+C324 en_b en_hvd 0.13621f
+C325 en_b en_bd 6.80269f
+C326 en_b ni 0.14007f
+C327 en_b vbpc 0.06725f
+C328 en_b vbn 0.16658f
+C329 en_b vabp 0.60407f
+C330 en_b pb 1.82529f
+C331 en_b vabn 5.48924f
+C332 en_b vcn2 0.66003f
+C333 en_b DVDD 9.25204f
+C334 en_b a_16534_48464# 0.01527f
+C335 en_b a_19042_43524# 0.1805f
+C336 en_b a_19042_43004# 0.18579f
+C337 en_b PAD 0.20411f
+C338 en_b VDD 0.44288f
+C339 en_b en_3v3 0.09395f
+C340 en_b iref 0.17185f
+C341 a_13164_60864# DVDD 0.76468f
+C342 a_13164_60864# VDD 0.05772f
+C343 en_hvd en_bd 2.78995f
+C344 en_hvd vbpc 0.05558f
+C345 en_hvd vbn 0.28789f
+C346 en_hvd vabp 0.23471f
+C347 en_hvd DVDD 4.31654f
+C348 en_hvd VDD 0.0821f
+C349 en_bd vbpc 0.09092f
+C350 en_bd vbn 1.55609f
+C351 en_bd vabp 0.17996f
+C352 en_bd vabn 0.04795f
+C353 en_bd vcn2 0.1832f
+C354 en_bd DVDD 15.8049f
+C355 en_bd a_16534_48464# 0.01494f
+C356 en_bd a_19042_43524# 0.09243f
+C357 en_bd a_19042_43004# 0.09598f
+C358 en_bd VDD 0.41333f
+C359 en_bd en_3v3 0.23874f
+C360 en_bd iref 0.01324f
+C361 ni vbpc 0.1218f
+C362 ni vbn 6.68127f
+C363 ni vabp 3.06488f
+C364 ni vabn 5.73814f
+C365 ni vcn2 0.58048f
+C366 ni DVDD 14.9946f
+C367 ni a_19042_43524# 0.07889f
+C368 ni a_19042_43004# 0.07919f
+C369 ni VDD 4.07572f
+C370 ni en_3v3 0.56071f
+C371 ni iref 8.64673f
+C372 vbpc vbn 8.23935f
+C373 vbpc vabp 0.38721f
+C374 vbpc vabn 0.07075f
+C375 vbpc vcn2 2.86694f
+C376 vbpc dabp 0.17218f
+C377 vbpc DVDD 17.126f
+C378 vbpc pl 1.39182f
+C379 vbpc pr 1.38917f
+C380 vbpc VDD 0.9856f
+C381 vbpc en_3v3 0.02133f
+C382 vbn vabp 3.28851f
+C383 vbn pb 0.33893f
+C384 vbn vabn 2.20103f
+C385 vbn vcn2 1.27766f
+C386 vbn dabp 0.03814f
+C387 vbn DVDD 61.356f
+C388 vbn a_16534_48464# 0.06779f
+C389 vbn a_19042_43524# 0.06685f
+C390 vbn a_19042_43004# 0.06685f
+C391 vbn dabn 0.07061f
+C392 vbn PAD 1.81886f
+C393 vbn VDD 3.24844f
+C394 vbn vref 0.13089f
+C395 vbn vinn 0.09793f
+C396 vbn en_3v3 4.2603f
+C397 vbn iref 0.04495f
+C398 vabp pb 0.31895f
+C399 vabp vabn 5.79615f
+C400 vabp vcn2 3.57269f
+C401 vabp dabp 1.51367f
+C402 vabp DVDD 24.0608f
+C403 vabp a_16534_48464# 0.06985f
+C404 vabp a_19042_43524# 0.0905f
+C405 vabp a_19042_43004# 0.09462f
+C406 vabp PAD 0.39096f
+C407 vabp VDD 1.53465f
+C408 vabp en_3v3 0.11493f
+C409 vabp iref 0.11988f
+C410 pb vabn 0.20157f
+C411 pb vcn2 0.59983f
+C412 pb DVDD 2.262f
+C413 pb PAD 0.70239f
+C414 pb VDD 3.06541f
+C415 vabn a_1352_43732# 0.52856f
+C416 vabn a_2136_43732# 1.00314f
+C417 vabn vcn2 4.13764f
+C418 vabn DVDD 35.959f
+C419 vabn a_19042_43524# 0.07892f
+C420 vabn a_19042_43004# 0.07919f
+C421 vabn dabn 2.67497f
+C422 vabn PAD 2.178f
+C423 vabn VDD 20.7565f
+C424 vabn vref 0.18955f
+C425 vabn vinp 0.86541f
+C426 vabn vinn 2.85465f
+C427 vabn en_3v3 0.19904f
+C428 vabn iref 0.45985f
+C429 a_1352_43732# a_2136_43732# 1.79043f
+C430 a_1352_43732# vcn2 0.41861f
+C431 a_1352_43732# DVDD 2.33581f
+C432 a_1352_43732# dabn 0.0515f
+C433 a_2136_43732# vcn2 0.30838f
+C434 a_2136_43732# DVDD 1.6975f
+C435 a_2136_43732# dabn 2.87167f
+C436 vcn2 DVDD 24.0899f
+C437 vcn2 a_19042_43524# 12.2256f
+C438 vcn2 a_19042_43004# 0.18573f
+C439 vcn2 dabn 0.03055f
+C440 vcn2 PAD 0.37826f
+C441 vcn2 VDD 11.1106f
+C442 vcn2 en_3v3 4.33476f
+C443 vcn2 iref 0.21497f
+C444 dabp DVDD 24.4585f
+C445 dabp PAD 25.9092f
+C446 DVDD a_16534_48464# 3.66106f
+C447 DVDD a_19042_43524# 3.40953f
+C448 DVDD a_19042_43004# 3.39253f
+C449 DVDD dabn 21.9212f
+C450 DVDD PAD 0.28155p
+C451 DVDD pl 7.98686f
+C452 DVDD pr 7.4807f
+C453 DVDD VDD 36.022f
+C454 DVDD vref 6.51801f
+C455 DVDD vinp 0.21057f
+C456 DVDD vinn 0.21264f
+C457 DVDD en_3v3 11.7269f
+C458 DVDD iref 13.5239f
+C459 a_16534_48464# en_3v3 12.2697f
+C460 a_19042_43524# a_19042_43004# 12.0357f
+C461 a_19042_43524# en_3v3 0.17519f
+C462 a_19042_43524# iref 0.13373f
+C463 a_19042_43004# en_3v3 0.10207f
+C464 a_19042_43004# iref 0.13387f
+C465 dabn PAD 23.0336f
+C466 PAD VDD 2.10623f
+C467 pl pr 9.8901f
+C468 VDD vref 1.18034f
+C469 VDD en_3v3 1.69461f
+C470 VDD iref 1.13192f
+C471 vref vinp 2.60349f
+C472 vref vinn 0.06333f
+C473 vref iref 0.01723f
+C474 vinp vinn 1.71603f
+C475 en_3v3 iref 3.94957f
+C476 en_3v3_b VSS 0.09038f
+C477 iref VSS 33.0217f
+C478 en_3v3 VSS 57.9437f
+C479 vinn VSS 4.06585f
+C480 vinp VSS 3.0132f
+C481 vref VSS 18.7861f
+C482 VDD VSS 0.11205p
+C483 pr VSS 6.48654f
+C484 pl VSS 6.00607f
+C485 PAD VSS 0.30529p
+C486 dabn VSS 27.1084f
+C487 a_19042_43004# VSS 6.61439f
+C488 a_19042_43524# VSS 6.64565f
+C489 a_16534_48464# VSS 11.1513f
+C490 DVDD VSS 1.81573p
+C491 dabp VSS 7.17203f
+C492 vcn2 VSS 28.9013f
+C493 a_2136_43732# VSS 4.10839f
+C494 a_1352_43732# VSS 4.79638f
+C495 vabn VSS 94.3565f
+C496 pb VSS 11.7432f
+C497 vabp VSS 57.5312f
+C498 vbn VSS 0.11696p
+C499 vbpc VSS 16.2453f
+C500 ni VSS 76.9659f
+C501 en_bd VSS 16.0329f
+C502 en_hvd VSS 11.9773f
+C503 a_13164_60864# VSS 0.60733f
+C504 en_b VSS 20.1668f
+C505 ed_x VSS 9.4905f
+C506 a_n2548_52701# VSS 0.57408f
+C507 a_n3108_52701# VSS 0.52171f
+C508 a_n3668_52701# VSS 0.52433f
+C509 a_n4228_52701# VSS 0.52293f
+C510 a_n4508_60089# VSS 1.21713f
+C511 a_n4788_52701# VSS 0.52293f
+C512 a_n5068_60089# VSS 1.46006f
+C513 a_n5348_52701# VSS 0.52433f
+C514 a_n5628_60089# VSS 1.61298f
+C515 a_n5908_52701# VSS 0.52171f
+C516 a_n6188_60089# VSS 2.19148f
+C517 a_n6468_52701# VSS 0.57408f
+C518 ls_net1 VSS 2.61555f
+C519 ls_inn VSS 4.0215f
+C520 ls_inp VSS 2.59181f
+C521 en_hv VSS 32.7579f
+C522 ls_s2n VSS 5.34254f
+C523 ls_s1n VSS 6.44402f
+C524 l1 VSS 19.3805f
+C525 vbnc VSS 64.6755f
+C526 vbp VSS 76.67471f
+C527 vfb VSS 52.1096f
+C528 x VSS 33.0323f
+C529 y VSS 30.9275f
+C530 a VSS 37.0029f
+C531 l2 VSS 21.8237f
+C532 rb_u3 VSS 14.0439f
+C533 rb_u1 VSS 12.9036f
+C534 rb_u0 VSS 13.1343f
+C535 rb_u2 VSS 14.9279f
+C536 b VSS 0.16453p
+C537 pa VSS 66.71f
+C538 rt_u3 VSS 11.7494f
+C539 rt_u1 VSS 11.811f
+C540 rt_u0 VSS 12.6082f
+C541 rt_u2 VSS 12.2171f
 .ends
 
 

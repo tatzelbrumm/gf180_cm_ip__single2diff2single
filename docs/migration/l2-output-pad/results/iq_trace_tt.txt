@@ -1,11 +1,9 @@
+BN in the structural reference: one finger 6 um (nmirror_tree_pad 2fb5dac)
 | netlist | DVDD (V) | I_Q output stage (uA) | I(DVDD) (uA) |
 |---|---|---|---|
 | source | 3.0 | 198.4 | 293.4 |
 | source | 3.3 | 205.4 | 301.4 |
 | source | 5.5 | 236.5 | 338.8 |
-| struct | 3.0 | 228.8 | 321.7 |
-| struct | 3.3 | 236.5 | 330.4 |
-| struct | 5.5 | 270.6 | 370.7 |
-| struct, BN nf 1 | 3.0 | 198.9 | 293.9 |
-| struct, BN nf 1 | 3.3 | 205.9 | 301.9 |
-| struct, BN nf 1 | 5.5 | 237.0 | 339.3 |
+| struct | 3.0 | 198.9 | 293.9 |
+| struct | 3.3 | 205.9 | 301.9 |
+| struct | 5.5 | 237.0 | 339.3 |

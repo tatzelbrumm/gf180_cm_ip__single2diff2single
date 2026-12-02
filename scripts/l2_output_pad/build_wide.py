@@ -19,12 +19,13 @@ sys.path.insert(0, HERE)
 import build_pad as B
 
 R = B.R
-B.PAD_GDS = os.path.join(R, "macros", "gf180_cm_io", "layout", "gf180_cm_io__asig_out_w4_4.gds.gz")
-B.PAD_CELL = "gf180_cm_io__asig_out_w4_4"
+# the ring-widened wide pad (make_pad_wr.py: VSS tap ring at the cell edges, L2_integration_TASK "Finalizing the layouts")
+B.PAD_GDS = os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "layout", "klayout", "gf180_cm_io__asig_out_wr4_4.gds.gz")
+B.PAD_CELL = "gf180_cm_io__asig_out_wr4_4"
 B.PAD_PROBE = (37.4, 230.0)                 # the PAD strap x 36.5-38.5 (Metal2) in D0
 B.GRID = (-39.5, 66.0, 114.5, 350.0)
 B.SUPPLIES = ("DVDD", "DVSS", "VDD")
-CELLDIR = "macros/gf180mcu_IOPadDiff2Single/layout/cells"
+CELLDIR = "macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims"
 B.CELLS.update({
     "d2s_units4": f"{CELLDIR}/d2s_units4.gds",
     "deg_r4_ab": "macros/passives/layout/gds/deg_r4_ab.gds",
@@ -36,7 +37,7 @@ B.CELLS.update({
     "pmos_d2s_switches": "macros/l1_pmos_primitives/layout/pmos_d2s_switches.gds",
     "std_inv_2": "macros/glue/std_inv_2/layout/std_inv_2.gds",
 })
-for c in ("d2s_ptails2", "d2s_nsb", "d2s_lsn", "d2s_lsp"):
+for c in ("d2s_ptails2", "d2s_nsb", "d2s_lsn", "d2s_lsp", "d2s_edp", "d2s_edn3", "d2s_edc", "d2s_psw2", "d2s_nmisc2"):
     B.CELLS[c] = f"{CELLDIR}/{c}.gds"
 
 DV, DS = "DVDD", "DVSS"
@@ -49,7 +50,7 @@ def bbox_of(cell):
 
 
 # unit array (EL top) and its resistor block in the channel
-UX, UY = -39.3, 221.9
+UX, UY = -39.2, 221.9   # 0.335 um from the widened tap ring's COMP (DV.3: Dualgate to COMP 0.24)
 _ub = bbox_of("d2s_units4")
 CH = (-3.1, -27.0, 28.48, 27.0)             # channel in d2s_units4 cell coordinates (generator JSON)
 DEG_X = UX + (CH[0] - _ub.left) + (CH[2] - CH[0] - 31.0) / 2
@@ -84,36 +85,44 @@ B.PLACE = [
     ("Xdio", "d2s_dio", 31.6, 228.0, 90, dict(pa="pa", pb="pb", vss=DS, vdd=DV)),
     ("Xtubs", "pmos_d2s_classab_tubs", 40.0, 213.0, 0,
      dict(ABP_g="vabp", ABP_d="b", ABP_s="a", FPL_g="vabp", FPL_d="l1", FPL_s="l2", RP2_d="vabp", RP2_s="dabp")),
-    ("Xpsw", "pmos_d2s_switches", 40.0, 227.6, 0,
-     dict(a="a", en_b="en_b", en_hv="en_hv", vabp="vabp", vbpc="vbpc", vdd=DV)),
-    ("Xnsb", "d2s_nsb", 59.0, 213.0, 0, dict(b="b", en_b="en_b", vss=DS)),
+    # switches: SA / SABP on en_hvd, SB on en_bd (g2-output-pad, en_delay)
+    ("Xpsw", "d2s_psw2", 40.0, 227.6, 0,
+     dict(a="a", en_b="en_b", en_hv="en_hv", en_hvd="en_hvd", vabp="vabp", vbpc="vbpc", vdd=DV)),
+    ("Xnsb", "d2s_nsb", 59.0, 213.0, 0, dict(b="b", en_b="en_bd", vss=DS)),
     ("Xrsb", "d2s_rsb", 39.0, 250.0, 0, dict(pb="pb", pad="PAD", vss=DS)),
     ("Xcmb", "d2s_cmb", 46.2, 237.8, 0, dict(pb="pb", b="b", vss=DS)),
     # --- EH: mirror, bias tree, enable; talks to the pad part through the right crossing window (y 210-229.5:
     #     Metal1 under the pad's DVDD strap, Metal2 over its VSS ring)
     ("Xtree", "nmirror_tree_pad", 80.0, 265.0, 90,
      dict(ni="ni", vabp="vabp", vbp="vbp", vbpc="vbpc", vbn="vbn", vss=DS)),
-    ("Xptails", "pmos_d2s_bias_tails", 80.0, 148.8, 0, dict(vbp="vbp", vbn="vbn", vbnc="vbnc", vdd=DV)),
-    ("Xlcasc", "pmos_d2s_load_cascodes", 80.0, 124.8, 0, dict(a="a", l2="l2", pl="pl", pr="pr", vbpc="vbpc",
+    ("Xptails", "pmos_d2s_bias_tails", 80.0, 128.0, 0, dict(vbp="vbp", vbn="vbn", vbnc="vbnc", vdd=DV)),
+    ("Xlcasc", "pmos_d2s_load_cascodes", 80.0, 104.0, 0, dict(a="a", l2="l2", pl="pl", pr="pr", vbpc="vbpc",
                                                                vdd=DV)),
-    ("Xloads", "pmos_d2s_loads", 79.6, 98.8, 0, dict(l2="l2", pl="pl", pr="pr", vdd=DV)),
-    ("Xptails2", "d2s_ptails2", 80.0, 174.6, 0, dict(vbp="vbp", vabn="vabn", vcn2="vcn2", vdd=DV)),
-    ("Xnmisc", "nmisc_d2s_pad", 80.0, 201.0, 90,
-     dict(iref="iref", ni="ni", en_hv="en_hv", en_b="en_b", vabn="vabn", vbnc="vbnc", vcn2="vcn2", dc1=None,
-          dc2=None, pde=None, en_3v3="en_3v3", vss=DS)),
+    ("Xloads", "pmos_d2s_loads", 79.6, 78.0, 0, dict(l2="l2", pl="pl", pr="pr", vdd=DV)),
+    ("Xptails2", "d2s_ptails2", 80.0, 154.0, 0, dict(vbp="vbp", vabn="vabn", vcn2="vcn2", vdd=DV)),
+    ("Xnmisc", "d2s_nmisc2", 80.0, 190.0, 90,
+     dict(iref="iref", ni="ni", en_hv="en_hv", en_b="en_b", en_bd="en_bd", vabn="vabn", vbnc="vbnc", vcn2="vcn2",
+          dc1=None, dc2=None, pde=None, en_3v3="en_3v3", vss=DS)),
+    # --- D top right, right of the CDM block: en_delay (XED), the delayed release of the switches. The MOS cells'
+    #     Metal2 buses are reachable at their ends only: the gate capacitor XDC is a cell of its own (one bus), the
+    #     switch and PMOS cells are turned so that their bus ends face up and down, where there is room
+    ("Xedc", "d2s_edc", 56.5, 265.5, 0, dict(x="ed_x", vss=DS)),
+    ("Xedn", "d2s_edn3", 58.0, 283.5, 90, dict(x="ed_x", en_b="en_b", en_bd="en_bd", en_hvd="en_hvd", vss=DS)),
+    ("Xedp", "d2s_edp", 55.9, 298.0, 90, dict(x="ed_x", xs=None, vbp="vbp", en_b="en_b", en_bd="en_bd", en_hvd="en_hvd",
+                                              vdd=DV)),
     # --- EH top: level shifter en_3v3 -> en_hv (glue level_shift_5v circuit, BACKANNOTATION.md) and its two input
     #     inverters (glue std_inv_2 on the pad's always-on VDD)
     ("Xlsn", "d2s_lsn", 77.6, 329.0, 0, dict(net1="ls_net1", in_p="ls_inp", s1n="ls_s1n", in_n="ls_inn",
                                               s2n="ls_s2n", out="en_hv", vss=DS)),
-    ("Xlsp", "d2s_lsp", 95.6, 331.0, 0, dict(net1="ls_net1", s1n="ls_s1n", s2n="ls_s2n", out="en_hv", vdd=DV)),
-    ("Xinv1", "std_inv_2", 107.6, 318.8, 0, dict(A="en_3v3", Y="ls_inn", VDD="VDD", VSS=DS)),
-    ("Xinv2", "std_inv_2", 107.6, 311.6, 0, dict(A="ls_inn", Y="ls_inp", VDD="VDD", VSS=DS)),
+    ("Xlsp", "d2s_lsp", 93.8, 331.0, 0, dict(net1="ls_net1", s1n="ls_s1n", s2n="ls_s2n", out="en_hv", vdd=DV)),
+    ("Xinv1", "std_inv_2", 109.8, 339.9, 0, dict(A="en_3v3", Y="ls_inn", VDD="VDD", VSS=DS)),
+    ("Xinv2", "std_inv_2", 109.8, 334.6, 0, dict(A="ls_inn", Y="ls_inp", VDD="VDD", VSS=DS)),
 ]
 B.PIN_VIAS = {"Xinv1", "Xinv2"}          # cells whose small Metal1 signal pins get a Via1 + Metal2 pad (router access from above)
 # Metal3 crossings (COMMON_RULES "Metal3 crossings in wide pads"): bias lines and enables only; the EH tap sits in the
 # lane right of the EH cells, next to the cells that use the net. vbnc's crossing (gap y 325.5) is drawn by
 # prewire_ncasc below.
-B.BRIDGES = [("vbp", 285.5, [-1.5, 106.6]), ("vbn", 197.5, [-1.5, 105.4]),
+B.BRIDGES = [("vbp", 285.5, [-1.5, 111.0]), ("vbn", 197.5, [-1.5, 109.5]),
              ("iref", 333.5, [53.0, 111.9]), ("en_hv", 229.5, [58.5, 108.2]), ("vabp", 245.5, [40.0, 108.2]),
              ("vabn", 253.5, [1.3, 108.2]), ("vcn2", 261.5, [30.0, 108.2])]
 
@@ -196,10 +205,8 @@ _bands = [(70, 85, DS), (86, 101, DS), (102, 117, DS), (118, 125, DV), (126, 133
           (294, 301, DV), (302, 309, DS), (310, 317, "VDD"), (318, 325, "VSS"), (326, 333, DS), (334, 341, DV),
           (342, 348.39, DS)]
 B.RAILS = [(n, float(a), float(b)) for a, b, n in _bands]
-B.ROUTE_ORDER = ["b", "x", "y", "vref", "vfb", "vbp", "vbn", "l1", "vbnc", "l2", "a", "vbpc", "vabp", "vabn", "vcn2",
-                 "en_hv", "en_b", "iref", "en_3v3", "ls_inn", "ls_inp", "ls_net1", "ls_s1n", "ls_s2n", "dabn", "dabp",
-                 "rt_u2", "rt_u0", "rt_u1", "rt_u3", "rb_u2", "rb_u0", "rb_u1", "rb_u3", "pl", "pr", "vinp", "vinn", "ni",
-                 "pa", "pb", "PAD"]
+# the nets on d2s_nmisc2's bus ends first (routed after the long bias lines they found their pin access taken)
+B.ROUTE_ORDER = ['b', 'x', 'y', 'en_b', 'en_bd', 'en_hv', 'iref', 'en_3v3', 'vcn2', 'vref', 'vfb', 'vbp', 'vbn', 'l1', 'vbnc', 'l2', 'a', 'vbpc', 'vabp', 'vabn', 'en_hvd', 'ed_x', 'ls_inn', 'ls_inp', 'ls_net1', 'ls_s1n', 'ls_s2n', 'dabn', 'dabp', 'rt_u2', 'rt_u0', 'rt_u1', 'rt_u3', 'rb_u2', 'rb_u0', 'rb_u1', 'rb_u3', 'pl', 'pr', 'vinp', 'vinn', 'ni', 'pa', 'pb', 'PAD']
 
 if __name__ == "__main__":
     B.main()

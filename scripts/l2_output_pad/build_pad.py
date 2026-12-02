@@ -9,15 +9,16 @@ and routed in its free zone (session l2-output-pad, assumption A1: split at the 
     python3 scripts/l2_output_pad/cells.py          # the cells no l1 session drew
     python3 scripts/l2_output_pad/build_pad.py [--place-only]
 
-Writes macros/gf180mcu_IOPadDiff2Single/layout/gds/gf180mcu_IOPadDiff2Single.gds (top cell gf180mcu_IOPadDiff2Single:
+Writes macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz (top cell gf180mcu_IOPadDiff2Single:
 the pad cell and the circuit, flat routing in the top cell) and a picture.
 
 Cells: l1 primitives from macros/{nmos_primitives,l1_pmos_primitives}/layout and this session's cells from
-macros/gf180mcu_IOPadDiff2Single/layout/cells. Each cell's own labels are read for its pin metal and then removed
+macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims. Each cell's own labels are read for its pin metal and then removed
 (only the top cell carries labels: the ports). Placement: lower-left corner of the cell's bounding box, rotation.
 """
 import argparse
 import json
+import re
 import os
 import sys
 
@@ -37,7 +38,7 @@ CELLS = {
 }
 for c in ("d2s_pab_tubs", "d2s_psw", "d2s_nsw", "d2s_npde", "d2s_ncasc2", "d2s_cma", "d2s_cmb", "d2s_rsa", "d2s_rsb",
           "d2s_dio"):
-    CELLS[c] = f"macros/gf180mcu_IOPadDiff2Single/layout/cells/{c}.gds"
+    CELLS[c] = f"macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/{c}.gds"
 
 TOP = "gf180mcu_IOPadDiff2Single"
 PAD_CELL = "gf180_cm_io__asig_out"
@@ -295,7 +296,11 @@ class Build:
         print(f"close_gaps: {n_fill} fills")
 
     def ripup_reroute(self, rt, bad, rounds=6):
+        """Rip up the nets that block a failed net, route it, route them again; repeat. The best state reached (fewest
+        failed nets) is kept: a round can leave more nets open than it started with."""
         terms = lambda n: [(lay, reg) for lay, reg in self.terms.get(n, [])]
+        snap = lambda: {n: {k: r.dup() for k, r in sh.items()} for n, sh in rt.netshapes.items()}
+        best = (list(bad), snap())
         for _ in range(rounds):
             if not bad:
                 break
@@ -314,7 +319,12 @@ class Build:
                     if not rt.route(h, terms(h)):
                         still.append(h)
             bad = list(dict.fromkeys(still))
-        return bad
+            if len(bad) < len(best[0]):
+                best = (list(bad), snap())
+        if len(bad) > len(best[0]):
+            rt.netshapes = best[1]
+            rt.rebuild()
+        return best[0] if len(bad) > len(best[0]) else bad
 
     def supply_rings(self, net):
         """The Metal1 terminals of a supply net, one merged polygon each (rings; Metal2 buses of the same net inside
@@ -435,14 +445,40 @@ class Build:
                     break
 
     def write(self, path):
-        self.top.flatten(-1, False) if False else None
+        finalize_hierarchy(self.ly, self.top, self.pad)
         self.ly.write(path)
+
+
+def finalize_hierarchy(ly, top, pad):
+    """One top cell whose only child is the pad cell, and one PR boundary (L2_integration_TASK "Finalizing the layouts",
+    as l2-input-pad): the placed primitives are flattened into the top cell (each carries Dualgate itself, so Magic
+    extracts its devices as 6 V devices either way), the cells left unreferenced are pruned, the 0/0 shapes the primitives
+    brought along are removed, and the pad's abutment box (its own 0/0 box) is the top cell's only 0/0 shape."""
+    for inst in list(top.each_inst()):
+        if inst.cell_index != pad.cell_index():
+            inst.flatten()
+    for c in list(ly.top_cells()):
+        if c.cell_index() != top.cell_index():
+            ly.prune_cell(c.cell_index(), -1)
+    # texts: only the ones the build makes (net labels on the drawing layers, pins 36/10, rail labels); the std cells'
+    # well labels (VNW 21/10, VPW 204/10) would become top-level ports once flattened into the top cell
+    keep = {(34, 0), (36, 0), (36, 10), (42, 10), (46, 10), (81, 10)}
+    for li in ly.layer_indexes():
+        info = ly.get_info(li)
+        if (info.layer, info.datatype) in keep:
+            continue
+        for s in [s for s in top.shapes(li).each() if s.is_text()]:
+            top.shapes(li).erase(s)
+    l0 = ly.layer(0, 0)
+    box = db.Region(pad.shapes(l0)).bbox()
+    top.shapes(l0).clear()
+    top.shapes(l0).insert(box)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--place-only", action="store_true")
-    ap.add_argument("--out", default=os.path.join(MAC, "layout", "gds", TOP + ".gds"))
+    ap.add_argument("--out", default=os.path.join(MAC, "layout", "klayout", TOP + ".gds.gz"))
     a = ap.parse_args()
     b = Build()
     b.place()
@@ -460,7 +496,7 @@ def main():
     b.write(a.out)
     print("wrote", a.out)
     json.dump({n: [(l, str(r.bbox().to_dtype(0.001))) for l, r in t] for n, t in b.terms.items()},
-              open(a.out.replace(".gds", ".terms.json"), "w"), indent=1)
+              open(re.sub(r"\.gds(\.gz)?$", ".terms.json", a.out), "w"), indent=1)
 
 
 if __name__ == "__main__":

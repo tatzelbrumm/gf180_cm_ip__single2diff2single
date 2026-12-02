@@ -32,7 +32,7 @@ NETLIST = {   # cell -> reference netlist (Magic/netgen dialect)
     "deg_r4_ab": "macros/passives/netlist/source/deg_r4_ab.spice",
     "std_inv_2": "macros/glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice",
 }
-CELLDIR = "macros/gf180mcu_IOPadDiff2Single/layout/cells"
+CELLDIR = "macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims"
 PADNET = "macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice"
 
 

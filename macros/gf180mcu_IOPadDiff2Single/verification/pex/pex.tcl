@@ -1,6 +1,6 @@
 crashbackups stop
 drc off
-gds read /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/layout/gds/gf180mcu_IOPadDiff2Single.gds
+gds read /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/pex/gf180mcu_IOPadDiff2Single.pextmp.gds
 load gf180mcu_IOPadDiff2Single
 select top cell
 flatten gf180mcu_IOPadDiff2Single_flat

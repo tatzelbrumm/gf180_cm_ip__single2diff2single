@@ -8,7 +8,7 @@ small) when
      (en_3v3 driven through 10 kOhm, then left to the pad's pull-down); iref stops with the slot;
   B  the ring ramps 0 -> DVDD in 10 us with the slot off: en_3v3 undriven (1 GOhm to ground), iref 0;
 and active in the control case
-  C  ring up, en_3v3 = 3.3 V, iref 5 uA.
+  C  ring up, en_3v3 = 3.3 V, iref 5 uA (DC sources only: an operating point).
 Always: VDD (always-on 3.3 V) up, vref 1.0 V, vd = vinp - vinn = 0.6 V (an active pad drives pad - vref = 0.3 V),
 load 1 kOhm to vref. Values at t = 60 us.
 
@@ -61,14 +61,26 @@ IREF 0 iref {c['iref']}
 RL pad vref 1k
 X1 DVDD 0 VDD 0 pad vinp vinn vref iref en 0 gf180mcu_IOPadDiff2Single
 .control
-tran 50n 60u
-let idd = -i(VDVDD)
-meas tran vo FIND v(pad) AT=60u
-meas tran id FIND idd AT=60u
-meas tran ven FIND v(en) AT=60u
+{ANALYSIS[case == "C"]}
 .endc
 .end
 """
+
+
+# C (control) has DC sources only: its state at 60 us is the operating point; the 60 us transient of the active pad
+# does not finish within an hour on the flat extracted netlist (2026-12-02), so C is an operating point.
+ANALYSIS = {False: """tran 50n 60u
+let idd = -i(VDVDD)
+meas tran vo FIND v(pad) AT=60u
+meas tran id FIND idd AT=60u
+meas tran ven FIND v(en) AT=60u""",
+            True: """op
+let vo = v(pad)
+let id = -i(VDVDD)
+let ven = v(en)
+print vo
+print id
+print ven"""}
 
 
 def main():

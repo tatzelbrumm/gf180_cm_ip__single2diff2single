@@ -6,7 +6,7 @@
 #   bash scripts/l2_output_pad/check_all.sh [--no-build]     (repository root; outputs in macros/gf180mcu_IOPadDiff2Single/verification/)
 set -u
 export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD PDK_ROOT=/foss/pdks
-M=macros/gf180mcu_IOPadDiff2Single; T=gf180mcu_IOPadDiff2Single; G=$M/layout/gds/$T.gds; V=$M/verification
+M=macros/gf180mcu_IOPadDiff2Single; T=gf180mcu_IOPadDiff2Single; G=$M/layout/klayout/$T.gds.gz; V=$M/verification
 mkdir -p $V/drc $V/lvs
 if [ "${1:-}" != "--no-build" ]; then
   python3 scripts/l2_output_pad/build_wide.py > $V/build.log 2>&1 || { echo "build failed"; tail $V/build.log; exit 2; }

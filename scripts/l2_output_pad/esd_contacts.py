@@ -17,7 +17,8 @@ R0 = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(R0, "scripts", "pad_gut"))
 import gut_pad
 
-BASE = os.path.join(R0, "macros/gf180_cm_io/layout/gf180_cm_io__asig_out_w4_4.gds.gz")
+BASE = os.path.join(R0, "macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180_cm_io__asig_out_wr4_4.gds.gz")
+BASE_TOP = "gf180_cm_io__asig_out_wr4_4"   # the gutted wide pad in use (ring widened, make_pad_wr.py)
 NETS = ("DVDD", "DVSS", "VDD", "VSS", "PAD")
 
 
@@ -43,10 +44,10 @@ def contacts(path, top_name):
 
 
 def main():
-    gds = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R0, "macros/gf180mcu_IOPadDiff2Single/layout/gds/"
-                                                                   "gf180mcu_IOPadDiff2Single.gds")
+    gds = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R0, "macros/gf180mcu_IOPadDiff2Single/layout/klayout/"
+                                                                   "gf180mcu_IOPadDiff2Single.gds.gz")
     top = sys.argv[2] if len(sys.argv) > 2 else "gf180mcu_IOPadDiff2Single"
-    b, ball, win = contacts(BASE, "gf180_cm_io__asig_out_w4_4")
+    b, ball, win = contacts(BASE, BASE_TOP)
     a, aall, _ = contacts(gds, top)
     ok = True
     print(f"window: kept blocks + {gut_pad.MARGIN} um, {win.area() * 1e-6:.0f} um2")

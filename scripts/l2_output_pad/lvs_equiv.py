@@ -20,6 +20,7 @@ MAC = os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single")
 SRC = os.path.join(MAC, "netlist", "source")
 STRUCT = os.path.join(MAC, "netlist", "layout", "gf180mcu_IOPadDiff2Single_struct.spice")
 OUT = os.path.join(MAC, "verification", "lvs", "equiv")
+NO_DUMMIES = {"d2s_edc"}   # its drain = source device is en_delay's gate capacitor XDC, a schematic device
 PORTS = "PAD vinp vinn vref iref en_3v3 en_3v3_b DVDD DVSS VDD VSS"
 
 
@@ -53,7 +54,7 @@ def dummies():
     for line in top:
         tok = line.split()
         name, cell, nets = tok[0], tok[-1], tok[1:-1]
-        if cell not in cells:
+        if cell not in cells or cell in NO_DUMMIES:
             continue
         ports, body = cells[cell]
         mp = dict(zip(ports, nets))

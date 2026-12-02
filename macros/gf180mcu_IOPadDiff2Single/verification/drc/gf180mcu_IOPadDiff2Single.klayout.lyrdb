@@ -4606,7 +4606,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (67.5,0;67.5,65.485;75,65.485;75,97.8;115,97.8;115,0)</value>
+    <value>polygon: (-40.16,0;-40.16,65.485;7.5,65.485;7.5,0)</value>
    </values>
   </item>
   <item>
@@ -4618,7 +4618,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-40,0;-40,157;0,157;0,65.485;7.5,65.485;7.5,0)</value>
+    <value>polygon: (67.5,0;67.5,65.485;115.16,65.485;115.16,0)</value>
    </values>
   </item>
   <item>
@@ -4630,7 +4630,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0.465,265.17;0.465,312.2;21.325,312.2;21.325,292.325;21.34,292.325;21.34,265.17)</value>
+    <value>polygon: (-39.535,66.435;-39.535,157;1.685,157;1.685,109.805;0.785,109.805;0.785,66.435)</value>
    </values>
   </item>
   <item>
@@ -4642,7 +4642,19 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (53.66,265.17;53.66,292.325;53.675,292.325;53.675,310.635;40.9,310.635;40.9,348.89;74.535,348.89;74.535,265.17)</value>
+    <value>polygon: (-2.48,265.17;-2.48,312.2;21.325,312.2;21.325,292.325;21.34,292.325;21.34,265.17)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'DCF.1a'</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (40.9,311.42;40.9,348.89;76.6,348.89;76.6,311.42)</value>
    </values>
   </item>
   <item>
@@ -4654,7 +4666,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-40,0;-40,350;115,350;115,0)</value>
+    <value>polygon: (-40.16,0;-40.16,350;115.16,350;115.16,0)</value>
    </values>
   </item>
   <item>
@@ -4666,7 +4678,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-40,0;-40,350;115,350;115,0)</value>
+    <value>polygon: (-40.16,0;-40.16,350;115.16,350;115.16,0)</value>
    </values>
   </item>
   <item>
@@ -4678,7 +4690,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-40,0;-40,350;115,350;115,0)</value>
+    <value>polygon: (-40.16,0;-40.16,350;115.16,350;115.16,0)</value>
    </values>
   </item>
  </items>

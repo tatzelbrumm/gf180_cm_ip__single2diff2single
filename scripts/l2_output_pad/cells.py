@@ -8,7 +8,7 @@
     d2s_npde      PDE1, PDE2: the weak pull-down on en_hv, 0.5 / 50 um each (nmos/mos_array)
     d2s_cma, d2s_cmb  Miller capacitors cap_nmos_06v0_b 20 x 20 um, one each (passives/moscap)
     d2s_rsa, d2s_rsb  the 2 kOhm resistors of the two 2 kOhm stages, ppolyf_u_1k_6p0 2 x 4 um (passives/rpair)
-Output: macros/gf180mcu_IOPadDiff2Single/layout/cells/<cell>.gds, .json (outline, pins), .spice (reference).
+Output: macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/<cell>.gds, .json (outline, pins), .spice (reference).
     export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD
     python3 scripts/l2_output_pad/cells.py
 """
@@ -16,7 +16,7 @@ import json, os, sys
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 P = os.path.join(R, "scripts", "primitives")
 sys.path.insert(0, P); sys.path.insert(0, os.path.join(P, "nmos"))
-OUT = os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "layout", "cells")
+OUT = os.path.join(R, "macros", "gf180mcu_IOPadDiff2Single", "layout", "klayout", "prims")
 import pmos_slot
 from pmos_arrays import write_netlists
 from mos_array import ArraySpec, Segment, MosArray
@@ -105,6 +105,37 @@ def wide_extras():
         w=2.0, l=0.55, polarity="p", ring_net="vdd"))
 
 
+def en_delay_cells():
+    """g2-output-pad's back-annotation of 2026-12-02 (f3cb84d, 2533d14): the delayed release of the switches.
+    d2s_edp / d2s_edn3 / d2s_edc: block en_delay (XED): XDLP 2/4 (xs, vbp), XDIP 1/0.7 (x, en_b, from xs), XD2P / XD2N 1/0.7
+    (en_bd from x), XD3P 2/0.7 / XD3N 1/0.7 (en_hvd from en_bd), XDIN 1/0.7 (x to DVSS, en_b), XDC 10/10 (gate cap on
+    x, drain = source = bulk = DVSS). d2s_psw2: pmos_d2s_switches with SA and SABP on en_hvd (IEP stays on en_hv).
+    d2s_nmisc2: nmisc_d2s_pad with SABN on en_bd, XTDI (iref to DVSS, en_b) added, and TDN / SABN at the schematic's
+    W 1 um (nmisc_d2s_pad draws them 2 um, BACKANNOTATION item 9)."""
+    nmos(ArraySpec(name="d2s_edp", rows=[
+        [Segment(["vdd", "xs"], ["vbp"], w=2.0, l=4.0), Segment(["xs", "x"], ["en_b"], w=1.0, l=0.7)],
+        [Segment(["en_bd", "vdd"], ["x"], w=1.0, l=0.7), Segment(["vdd", "en_hvd"], ["en_bd"], w=2.0, l=0.7)]],
+        w=2.0, l=0.7, polarity="p", ring_net="vdd"))
+    nmos(ArraySpec(name="d2s_edn3", rows=[
+        [Segment(["x", "vss", "en_bd"], ["en_b", "x"], w=1.0, l=0.7), Segment(["vss", "en_hvd"], ["en_bd"], w=1.0, l=0.7)]],
+        w=1.0, l=0.7, polarity="n", ring_net="vss"))
+    nmos(ArraySpec(name="d2s_edc", rows=[[Segment(["vss", "vss"], ["x"], w=10.0, l=10.0)]],
+                   w=10.0, l=10.0, polarity="n", ring_net="vss"))
+    pmos("switch", pmos_slot.switch_row, [("XIEP", 2.0, 0.7, "vdd", "en_b", "en_hv"),
+                                          ("XSA", 2.0, 0.7, "vdd", "a", "en_hvd"),
+                                          ("XSABP", 1.0, 0.7, "vdd", "vabp", "en_hvd"),
+                                          ("XBPC", 1.0, 4.0, "vdd", "vbpc", "vbpc")], "d2s_psw2")
+    r0 = [Segment(["iref", "ni"], ["en_hv"], w=2.0, l=0.7),                        # TGN
+          Segment(["iref", "vss", "ni"], ["en_b", "en_b"], w=1.0, l=0.7),          # TDI, TDN
+          Segment(["vss", "vabn"], ["en_bd"], w=1.0, l=0.7),                        # SABN
+          Segment(["vss", "en_b"], ["en_hv"], w=1.0, l=0.7),                        # IEN
+          Segment(["vss", "vbnc"], ["vbnc"], w=1.0, l=12.0),                        # BNC
+          Segment(["vss", "dc1", "dc2", "vcn2"], ["dc1", "dc2", "vcn2"], w=2.0, l=2.0)]   # DC1..DC3
+    r1 = [Segment(["pde", "en_3v3"], ["en_3v3"], w=0.5, l=50.0)]
+    r2 = [Segment(["vss", "pde"], ["en_3v3"], w=0.5, l=50.0)]
+    nmos(ArraySpec(name="d2s_nmisc2", rows=[r0, r1, r2], w=1.0, l=0.7, polarity="n", ring_net="vss"))
+
+
 def diodes():
     """d2s_dio: the four diodes of the two 2 kOhm stages (PDK PCells diode_nd2ps / diode_pd2nw, 5/6V, 1 x 2 um:
     area 2 um2, perimeter 6 um, as d2s_sp2k), with labels: pa / pb on the diode COMP, vss / vdd on the taps."""
@@ -132,3 +163,4 @@ if __name__ == "__main__":
     main()
     diodes()
     wide_extras()
+    en_delay_cells()
