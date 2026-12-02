@@ -17,22 +17,24 @@ Source netlists referred to: `macros/gf180mcu_IOPadDiff2Single/netlist/source/*.
 | 8 | Eight nets cross between the strips and the pad part on Metal3, in the 1 um gaps between the pad's Metal3 rail bands (COMMON_RULES "Metal3 crossings in wide pads"): bias lines and the enable only, table below | (wiring) | none; the added capacitance is stated below for the schematic's parasitic estimate | each track is 0.38 um wide, 0.31 um from the rail band on either side: about 0.22 fF per um to those two bands (Magic coefficients), 11 to 24 fF per net. All eight nets are low-impedance nodes (diode-connected bias gates, the reference current input, a logic output), and the rail bands they couple to are the supplies their devices are referred to, or a quiet one |
 | 9 | `nmisc_d2s_pad` (l1 primitive, `l1-nmos-arrays`) draws TDN (ni pull-down, gate `en_b`) and SABN (`vabn` pull-down, gate `en_b`) at W 2 um / L 0.7 um | `XTDN ... w=1u l=0.7u`, `XSABN ... w=1u l=0.7u` | either the schematic takes W 2 um, or `l1-nmos-arrays` redraws them at 1 um (its PRIMITIVES.md table says 1 um; its netlist and layout have 2 um) | power-down switches, off in operation: leakage doubles (pA); on-resistance halves when disabled. Found by `scripts/l2_output_pad/lvs_equiv.py` (netgen property check) |
 
+| 10 | **Finding, needs a decision:** `nmirror_tree_pad` (l1 primitive) draws BN, the `vbn` diode, as 4 fingers of 1.5 um (W 6 / L 6 um), while the fold sinks SX / SY it biases (`nsink_d2s_pad`, W 36 / L 6 um, nf 8) have 4.5 um fingers; in the schematic BN is one 6 um finger | `XBN vbn vbn vss vss nfet_06v0 w=6u l=6u nf=1` | proposal: `l1-nmos-arrays` redraws BN as one finger of 6 um (as in the schematic); or the schematic draws BN with the sinks' finger width (W 4.5 um nf 1 and SX / SY 27 um, or BN 9 um nf 2 and SX / SY 54 um) | the narrow-width effect at 1.5 um shifts the fold-sink current against the loads; the class-AB branch current, a small difference of large mirrored currents, follows, and the output stage's quiescent current rises by 15 %: 205 -> 237 uA at 3.3 V, 236 -> 270 uA at 5.5 V (typical). With BN as one 6 um finger in the structural netlist I_Q is back at 206 uA (3.3 V). Found on the extracted netlist (I(DVDD) +29 uA) and traced on the structural netlist; numbers in `SUMMARY.md` |
+
 No device size had to change for the floorplan on the wide pad.
 
 ## Item 8: the Metal3 crossings
 
-Gap y (pad-local um), span, the two rail bands it runs between, and its capacitance to them: sidewall coupling 54.507 aF/um / (0.31 + 0.188) um per side, from `$PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD-extract.tech` (`defaultsidewall allm3`), over the drawn length. The net's whole wiring capacitance from the extraction is in the last column.
+Gap y (pad-local um), span, the two rail bands it runs between, and its capacitance to them: sidewall coupling 54.507 aF/um / (0.31 + 0.188) um per side, from `$PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD-extract.tech` (`defaultsidewall allm3`), over the drawn length. The last column is the net's whole wiring capacitance in the extraction (`scripts/l2_output_pad/pex_netcap.py`, output `results/pex_netcap.txt`: every capacitor on the net, cell-internal metal included; largest partners in brackets; Magic's extraction names DVSS `VSS`, the two are one node through the substrate). Device capacitances are in the models, not here.
 
-| Net | Gap y | Span x (um) | Length (um) | Bands below / above | Crossing C (fF) | Net wiring C, PEX (fF) |
+| Net | Gap y | Span x (um) | Length (um) | Bands below / above | Crossing C (fF) | Net wiring C, PEX (fF), largest partners |
 |---|---|---|---|---|---|---|
-| `vbn` | 197.5 | -1.69 ... 105.59 | 107.3 | DVDD / DVSS | 23.5 | PEX_vbn |
-| `en_hv` | 229.5 | 58.31 ... 108.39 | 50.1 | DVDD / DVSS | 11.0 | PEX_en_hv |
-| `vabp` | 245.5 | 39.81 ... 108.39 | 68.6 | DVSS / VSS | 15.0 | PEX_vabp |
-| `vabn` | 253.5 | 1.11 ... 108.39 | 107.3 | VSS / VDD | 23.5 | PEX_vabn |
-| `vcn2` | 261.5 | 29.81 ... 108.39 | 78.6 | VDD / DVDD | 17.2 | PEX_vcn2 |
-| `vbp` | 285.5 | -1.69 ... 106.79 | 108.5 | DVDD / DVSS | 23.7 | PEX_vbp |
-| `vbnc` | 325.5 | 44.41 ... 112.09 | 67.7 | VSS / DVSS | 14.8 | PEX_vbnc |
-| `iref` | 333.5 | 52.81 ... 112.09 | 59.3 | DVSS / DVDD | 13.0 | PEX_iref |
+| `vbn` | 197.5 | -1.69 ... 105.59 | 107.3 | DVDD / DVSS | 23.5 | 246.7 (VSS 120.6, DVDD 58.6) |
+| `en_hv` | 229.5 | 58.31 ... 108.39 | 50.1 | DVDD / DVSS | 11.0 | 91.6 (VSS 33.2, DVDD 19.7) |
+| `vabp` | 245.5 | 39.81 ... 108.39 | 68.6 | DVSS / VSS | 15.0 | 206.5 (VSS 84.6, `a` 46.6, DVDD 36.0) |
+| `vabn` | 253.5 | 1.11 ... 108.39 | 107.3 | VSS / VDD | 23.5 | 106.9 (VSS 42.1, VDD 13.7) |
+| `vcn2` | 261.5 | 29.81 ... 108.39 | 78.6 | VDD / DVDD | 17.2 | 98.8 (VSS 26.9, DVDD 19.7) |
+| `vbp` | 285.5 | -1.69 ... 106.79 | 108.5 | DVDD / DVSS | 23.7 | 356.1 (DVDD 196.3, VSS 76.1) |
+| `vbnc` | 325.5 | 44.41 ... 112.09 | 67.7 | VSS / DVSS | 14.8 | 119.4 (VSS 63.3, DVDD 13.0) |
+| `iref` | 333.5 | 52.81 ... 112.09 | 59.3 | DVSS / DVDD | 13.0 | 62.0 (VSS 26.2, DVDD 13.2) |
 
 `vbnc`'s crossing is drawn by `prewire_ncasc` in `build_wide.py` (it leaves the fold cascodes' bus ends through the pocket right of `d2s_ncasc2`); the others by `build_pad.bridges` from `build_wide.BRIDGES`.
 

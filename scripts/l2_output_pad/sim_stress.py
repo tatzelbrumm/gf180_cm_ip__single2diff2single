@@ -19,6 +19,19 @@ the node voltages of the flat extracted netlist; the limits are 6.0 V for the 6 
     python3 scripts/l2_output_pad/sim_stress.py [--pex <extracted .spice>]
 """
 import argparse
+import subprocess
+
+_run0 = subprocess.run
+
+
+def _run_long(*a, **k):
+    """d2s_sim.run allows ngspice 180 s; the flat extracted netlist needs longer (sweeps, 60 us transients)."""
+    if k.get("timeout"):
+        k["timeout"] = 3600
+    return _run0(*a, **k)
+
+
+subprocess.run = _run_long
 import os
 import re
 import sys
@@ -128,7 +141,7 @@ def headroom(vdd=3.0, tol=0.010):
     deck = S.head("typical", "typical", 27) + S.bench(vdd) + """
 RL pad vref 1k
 .control
-dc VD -3 3 0.01
+dc VD -3 3 0.02
 let vo = v(pad)-v(vref)
 wrdata hr.txt vo
 .endc

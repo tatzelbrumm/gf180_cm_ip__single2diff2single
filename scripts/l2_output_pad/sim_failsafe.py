@@ -15,6 +15,19 @@ load 1 kOhm to vref. Values at t = 60 us.
     python3 scripts/l2_output_pad/sim_failsafe.py [--pex <extracted .spice>] [--vdd 5.0]
 """
 import argparse
+import subprocess
+
+_run0 = subprocess.run
+
+
+def _run_long(*a, **k):
+    """d2s_sim.run allows ngspice 180 s; the flat extracted netlist needs longer (sweeps, 60 us transients)."""
+    if k.get("timeout"):
+        k["timeout"] = 3600
+    return _run0(*a, **k)
+
+
+subprocess.run = _run_long
 import os
 import re
 import sys
