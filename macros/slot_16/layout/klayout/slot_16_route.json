@@ -1,7 +1,5 @@
 {
- "failed": [
-  "outp"
- ],
+ "failed": [],
  "slot_nets": {
   "iout1": 2,
   "iout2": 2,
