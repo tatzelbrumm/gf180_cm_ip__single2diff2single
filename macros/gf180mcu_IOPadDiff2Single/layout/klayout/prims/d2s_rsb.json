@@ -1,0 +1,54 @@
+{
+ "cell": "d2s_rsb",
+ "gds": "/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/layout/cells/_p/layout/gds/d2s_rsb.gds",
+ "device": "ppolyf_u_1k_6p0",
+ "W_um": 2.0,
+ "L_um": 4.0,
+ "R_ohm": 2116.7,
+ "resistors": [
+  [
+   "pb",
+   "pad"
+  ]
+ ],
+ "outline_um": [
+  0.0,
+  0.0,
+  6.6,
+  9.4
+ ],
+ "size_um": [
+  6.6,
+  9.4
+ ],
+ "area_um2": 62.0,
+ "pins": {
+  "pb": [
+   "Metal2",
+   3.3,
+   0.2
+  ],
+  "pad": [
+   "Metal2",
+   3.3,
+   9.2
+  ],
+  "vss": [
+   "Metal1",
+   0.8,
+   4.7
+  ]
+ },
+ "stripe_x_um": [
+  2.3
+ ],
+ "body_y_um": [
+  2.7,
+  6.7
+ ],
+ "ports": [
+  "pb",
+  "pad",
+  "vss"
+ ]
+}
