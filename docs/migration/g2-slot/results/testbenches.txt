@@ -29,6 +29,9 @@ powerup (ring and vddd on; vdd_5v0 ramps 5-10 us with vdd_3v3 off; vdd_3v3 40-45
   all on, enabled         (85-94 us): I(vdd_5v0) 43.75 uA, I(vdd_3v3) 1.26 uA, vcm 1.104 V, s16_an_1 1.203 V (= vcm + 0.1 V)
   after the vdd_3v3 drop (125-134 us): I(vdd_5v0) 38.87 uA, vcm 1.103 V, en_3v3 0.00, output pad off -> the latches hold 'on'
   (open owner decision: keeper, see SUMMARY section 9; no keeper added)
+  Cross-check at the DEFAULT tolerances (same netlist, 60 min run): every window agrees to 4 digits (0.0137 / 43.7548 / 38.8708 uA,
+  vcm 1.10373 / 1.10339 V, s16_an_1 1.20318 V); the peak while vdd_3v3 is off is 1.20 uA there (0.91 uA relaxed):
+  it is a short spike during the vdd_5v0 ramp, and its height depends on the time step.
 
 Modelling notes:
  - cap_nmos_06v0 / cap_nmos_06v0_b use linear stand-ins of 2.1 fF/um2 (MODEL block), as in the slot decks. This includes the
