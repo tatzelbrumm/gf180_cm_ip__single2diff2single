@@ -163,3 +163,12 @@ states 2/3 through 1 kOhm in both pad decks, shared templates from g2-output-pad
 sweeps + itl1/itl2 500, tb_track AC first, rshunt 1e12). Output pad operating point vref = vicm = vterm = 1.12 V
 (slot vcm); drive group keeps 1.65 V. Coordinator rerun: output pad deck `--model ideal`: 114 pass / 0 fail (as
 reported). Merge checked conflict-free before committing. Both pad decks to be rerun on their designs.
+
+## 2026-12-02 09:05 UTC: g2-input-pad back-annotation + deck (`claude/g2-input-pad`, 2 Dec 08:37) — ACCEPTED, merged
+
+Coordinator rerun of the session's commands A1-A3, B5-B8 in a clean worktree: `check_xschem.py` "8 of 8 sheets
+match"; typical at 3.3 V gain 1.9965, INL(+-0.5) 0.544 mV, CM error 2.53 mV, ring 96.4 uA; at 3.0 V gain 1.9958, INL
+0.770 mV; PM 89.4 / 79.9 deg (0.5 pF), BW 1.717 MHz, output noise 406 uV; loop sweep 45 corners per row: dm PM min
+89.0 / 87.9 deg, cm PM min 75.0 / 59.7 deg (0.5 pF / unloaded), err 0; `make_lincap.py` no diff; deck design 77 pass
+/ 6 fail (the vcm / window owner item), lincap 9/0, pexlincap 9/0 (enable on the extracted netlist fixed by the iref
+clamp). Not rerun: mc.py (optional, long).
