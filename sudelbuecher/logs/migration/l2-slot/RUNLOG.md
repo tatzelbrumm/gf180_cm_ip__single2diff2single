@@ -171,3 +171,16 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
 - slot_16 (7 attempts): DRC 0, full deck die coverage only (DCF.1a 18), box PASS, LVS comparison Match; merged pins:
   en_3v3 pair, en_3v3_b pair, s16_an_0_vcm + s16_an_1_vref, vss_3v3 + vss_5v0 (substrate). Pushed a1920aa;
   acceptance commands sent.
+
+## 2026-12-02 09:20 to 09:30 equivalence of the references with the netlists
+
+- Coordinator: prove the references (written by write_ref from connection maps) equal g2-slot's netlists, as
+  l2-input-pad did. lvs_equiv_slot.py (slot, ctrl): flatten both sides to devices, same listed reductions, netgen.
+- Iterations: ctrl first failed on pin naming only (bg5 vs en5 kept for a joined net) -> prefer a name both sides
+  have; slot: g2-slot's blocks use .param expressions -> evaluator; "dig_in[0]" vs "dig_in0"; 8 PNPs vs one m=8 ->
+  parallel bipolars as m; one extra PMOS = DOAP0, the drawn off dummy (gate = bulk = source at vdd) -> reduction
+  "off device", listed. Then slot and ctrl MATCH.
+- A pin join carries no device: the device compare could not have caught the s16_an_1_vref error. Added a check that
+  the source's 0 V joins, the JOINED table and the layout's merged pins are the same classes.
+- Negatives (lvs_equiv_all.sh): old JOINED, earlier layout b6599cd, one XDO dropped, XPDV W changed (first attempt of
+  this one changed nothing: wrong device name in my sed; fixed), one ctrl device dropped: all MISMATCH. Pushed 564bff5.
