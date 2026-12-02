@@ -50,4 +50,9 @@ kept ESD blocks are on the same nets as in the gutted pad (the check of `scripts
   width (155 um for absorb=4,4); the rail itself stays as narrow as it is, and the height stays the same (owner,
   03:20). The pad cell is then 155 um wide. Do this when finalizing the pad layout; check DRC, the rail
   extraction (one net per supply) and the harness's edge/abutment checks afterwards.
-- **Stretto / compaction pass** before finalizing (task method item 2): list each merge with the area saved.
+- **Stretto / compaction pass** before finalizing (task method item 2): list each merge with the area saved. Its goal
+  for the pads (owner, 03:25): **narrow the wide pads back towards 75 um**, i.e. fewer absorbed filler stripes than
+  4 per side; report after the pass how many stripes per side the compacted pad needs.
+- **Back-annotation to the building-block schematics:** every layout-forced change (finger split, series device,
+  merged dummy, size) goes into BACKANNOTATION.md at once and is taken by the schematic session into the xschem sheet of
+  that building block (`macros/<macro>/schematic/xschem/<block>.sch`), not only into the netlist.
