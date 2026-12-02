@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 10:26; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 10:29; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -8451,6 +8451,203 @@ which the device comparison cannot see.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Append RUNLOG, export chat log, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-02 09:20 to 09:30 equivalence of the references with the netlists
+
+- Coordinator: prove the references (written by write_ref from connection maps) equal g2-slot's netlists, as
+  l2-input-pad did. lvs_equiv_slot.py (slot, ctrl): flatten both sides to devices, same listed reductions, netgen.
+- Iterations: ctrl first failed on pin naming only (bg5 vs en5 kept for a joined net) -> prefer a name both sides
+  have; slot: g2-slot's blocks use .param expressions -> evaluator; "dig_in[0]" vs "dig_in0"; 8 PNPs vs one m=8 ->
+  parallel bipolars as m; one extra PMOS = DOAP0, the drawn off dummy (gate = bulk = source at vdd) -> reduction
+  "off device", listed. Then slot and ctrl MATCH.
+- A pin join carries no device: the device compare could not have caught the s16_an_1_vref error. Added a check that
+  the source's 0 V joins, the JOINED table and the layout's merged pins are the same classes.
+- Negatives (lvs_equiv_all.sh): old JOINED, earlier layout b6599cd, one XDO dropped, XPDV W changed (first attempt of
+  this one changed nothing: wrong device name in my sed; fixed), one ctrl device dropped: all MISMATCH. Pushed 564bff5.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-slot sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: RUNLOG (reference equivalence), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break || (sleep $((2**i)); git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD); done; git log --oneline -1
+```
+
+</details>
+
+*[Set task 8 to completed.]*
+
+The LVS references are now shown equal to g2-slot's netlists on `migration`. So the layout's LVS match now proves the layout matches the actual design, not just a reference I wrote by hand.
+
+The coordinator asked for proof rather than a rewrite, following the method l2-input-pad used. The new script `scripts/l2_slot/lvs_equiv_slot.py` flattens both sides to devices: my reference for the slot or the control row, and g2-slot's netlist with its blocks and the cells' netlists. It applies the same listed reductions to both and compares them with netgen. Each reduction is written to a report:
+- 0 V net joins treated as shorts
+- the substrate join vss_3v3 = vss_5v0
+- dummy and always-off devices
+- series resistor segments and parallel fingers
+
+**Pin joins:** joining two pad pins adds no device, so a device comparison alone could not have caught the earlier `s16_an_1_vref` error. The script also checks that three things agree on which pins share a net: g2-slot's netlist, my reference's join table, and the layout's merged pins.
+
+| Run | Expected | Result |
+|---|---|---|
+| Slot | MATCH | MATCH (360 devices per side after reduction; joined pins agree) |
+| Control row | MATCH | MATCH (266 devices per side) |
+| N1: the old join table (`s16_an_1_vref` on vref) | MISMATCH | MISMATCH |
+| N2: the earlier wrong layout (`b6599cd`) with its reference | MISMATCH | MISMATCH |
+| N3: one dig_out hold-low transistor removed | MISMATCH | MISMATCH |
+| N4: one pull-down's width changed, 1 → 2 µm | MISMATCH | MISMATCH (property error, so sizes are compared) |
+| N5: one control-row device removed | MISMATCH | MISMATCH |
+
+- **Off device:** one device, `DOAP0`, is removed only by the "always off" rule. It's an off dummy drawn in the layout (listed in `BACKANNOTATION.md`) that g2-slot's netlist doesn't include yet.
+- **Block coverage:** `s16_core` and `s16_bg` are split differently from g2-slot's blocks, so they can't be compared block by block. Both are inside the slot comparison.
+
+Everything reruns with `bash scripts/l2_slot/lvs_equiv_all.sh`; results are in `macros/slot_16/verification/lvs_equiv/RESULTS.txt`. Pushed to `claude/l2-slot` (`564bff5`). The summary has the new check, and the run log and chat log are updated (`7058d29`). I've sent the coordinator the command and results; they plan to rerun the checks on the committed layout and then move on to extracting and simulating the control row.
+
+## Turn 21 — 2026-12-02 10:27
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Locate reference files and references to their paths (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git status --short | head; for f in slot_16.spice slot_16.cdl s16_analog.spice s16_analog.cdl; do p=macros/slot_16/netlist/source/$f; m=$(git cat-file -e origin/migration:$p 2>/dev/null && echo on-migration || echo absent); d=$(git diff --quiet origin/migration HEAD -- $p 2>/dev/null && echo same || echo differs); echo "$p: $m, $d"; done; git log --oneline -3 origin/migration -- macros/slot_16/netlist/source/s16_analog.cdl; grep -rn "netlist/source/s16_analog\|netlist/source/slot_16\|netlist\", \"source\"\|\"source\")" scripts/l2_slot/*.py scripts/l2_slot/*.sh docs/migration/l2-slot/*.md | cut -c1-160
+```
+
+</details>
+
+*[Check users of the s16_analog source path (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -n "netlist/source/s16_analog" origin/migration -- ':!docs/migration/l2-slot' | head; git grep -n "s16_analog" origin/migration -- 'macros/slot_16/netlist/source/slot_16.spice' 'scripts/g2slot/*' | head -3
+```
+
+</details>
+
+Nothing else uses it. Moving my references to `netlist/lvs/`, restoring the design files, and updating every path.
+
+*[Move references to netlist/lvs and restore design netlist (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+p='scripts/l2_slot/slot16_top.py'
+s=open(p).read()
+a='''    d = os.path.join(ROOT, "macros", "slot_16", "netlist", "source")'''
+assert s.count(a)==1
+s=s.replace(a,'''    d = os.path.join(ROOT, "macros", "slot_16", "netlist", "lvs")      # LVS references; netlist/source is g2-slot's design''')
+open(p,'w').write(s)
+for p in ('scripts/l2_slot/lvs_equiv_slot.py',):
+    s=open(p).read()
+    s=s.replace('ref="macros/slot_16/netlist/source/slot_16.cdl"','ref="macros/slot_16/netlist/lvs/slot_16.cdl"')
+    s=s.replace("  slot:  macros/slot_16/netlist/source/slot_16.cdl (written by slot16_top.py","  slot:  macros/slot_16/netlist/lvs/slot_16.cdl (written by slot16_top.py")
+    open(p,'w').write(s)
+p='scripts/l2_slot/lvs_equiv_all.sh'
+s=open(p).read()
+s=s.replace("R=macros/slot_16/netlist/source/slot_16.cdl","R=macros/slot_16/netlist/lvs/slot_16.cdl")
+s=s.replace("git show b6599cd:macros/slot_16/netlist/source/slot_16.cdl","git show b6599cd:macros/slot_16/netlist/source/slot_16.cdl   # (where b6599cd kept it)\n:") if False else s
+open(p,'w').write(s)
+p='docs/migration/l2-slot/SUMMARY.md'
+s=open(p).read()
+s=s.replace("macros/slot_16/netlist/source/s16_analog.cdl","macros/slot_16/netlist/lvs/s16_analog.cdl")
+s=s.replace("macros/slot_16/netlist/source/slot_16.cdl","macros/slot_16/netlist/lvs/slot_16.cdl")
+s=s.replace("`macros/slot_16/netlist/source/s16_analog.*`, `slot_16.cdl`","`macros/slot_16/netlist/lvs/s16_analog.*`, `slot_16.*`")
+open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; python3 -c "import sys; sys.path.insert(0,'scripts/l2_slot'); import slot16_top as T; T.write_ref()" && ls macros/slot_16/netlist/lvs/ && git rm -q macros/slot_16/netlist/source/slot_16.cdl macros/slot_16/netlist/source/s16_analog.cdl macros/slot_16/netlist/source/s16_analog.spice && git checkout origin/migration -- macros/slot_16/netlist/source/slot_16.spice && git status --short | head -12; grep -n "netlist/source" docs/migration/l2-slot/SUMMARY.md | grep slot_16 | cut -c1-140
+```
+
+</details>
+
+*[Verify references unchanged, commit, merge migration (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in slot_16.cdl slot_16.spice s16_analog.cdl s16_analog.spice; do git show HEAD:macros/slot_16/netlist/source/$f > /tmp/old_$f 2>/dev/null; cmp -s /tmp/old_$f macros/slot_16/netlist/lvs/$f && echo "$f identical" || echo "$f DIFFERS"; done; git add -A macros/slot_16/netlist scripts/l2_slot docs/migration/l2-slot/SUMMARY.md && git commit -q -m "l2-slot: LVS references of slot_16 / s16_analog to macros/slot_16/netlist/lvs/; netlist/source/slot_16.spice restored to migration's (g2-slot's design)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && git merge --no-edit origin/migration 2>&1 | tail -5; git status --short | grep -v "^??" | head
+```
+
+</details>
+
+The references are identical after the move, and `migration` merged without conflicts. Checking that none of g2-slot's design folders differ from `migration`.
+
+*[Check design folders match migration (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -2; echo "--- diff vs origin/migration (g2-slot design dirs):"; git diff origin/migration --stat -- macros/slot_16/netlist/source macros/slot_16/schematic macros/s16_ctrl/netlist/source; echo "(end)"; echo "--- other paths outside my areas that differ:"; git diff origin/migration --stat | grep -v "scripts/l2_slot\|docs/migration/l2-slot\|macros/s16_core\|macros/s16_bg\|macros/s16_ctrl/layout\|macros/s16_ctrl/netlist/lvs\|macros/s16_ctrl/verification\|macros/slot_16/layout\|macros/slot_16/verification\|macros/slot_16/netlist/lvs" | tail -8
+```
+
+</details>
+
+*[List changed paths outside the session's areas (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff origin/migration --name-status | grep -v "scripts/l2_slot/\|docs/migration/l2-slot/\|macros/s16_core/\|macros/s16_bg/\|macros/s16_ctrl/layout\|macros/s16_ctrl/netlist/lvs\|macros/s16_ctrl/verification\|macros/slot_16/layout\|macros/slot_16/verification\|macros/slot_16/netlist/lvs"
+```
+
+</details>
+
+*[List differences in design folders directly (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff origin/migration --name-status -- macros/slot_16/netlist macros/slot_16/schematic macros/s16_ctrl/netlist macros/glue scripts/g2slot docs/migration/g2-slot | head
+```
+
+</details>
+
+*[Rerun slot LVS, s16_analog LVS and equivalence suite (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; S=macros/slot_16; bash scripts/l2_slot/lvs.sh $S/layout/klayout/slot_16.gds slot_16 $S/netlist/lvs/slot_16.cdl $S/verification/lvs_slot_16 | tail -1; python3 scripts/l2_slot/lvs_compare.py $S/verification/lvs_slot_16/slot_16.lvsdb > $S/verification/lvs_slot_16/compare.txt 2>&1; cut -c1-120 $S/verification/lvs_slot_16/compare.txt; bash scripts/l2_slot/lvs.sh $S/layout/klayout/s16_analog.gds s16_analog $S/netlist/lvs/s16_analog.cdl $S/verification/lvs_s16_analog | tail -1; bash scripts/l2_slot/lvs_equiv_all.sh
+```
+
+</details>
+
+*[Commit reruns and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A macros/slot_16/verification scripts/l2_slot docs/migration/l2-slot && git commit -q -m "l2-slot: LVS and equivalence rerun with the references in netlist/lvs (after merging migration): slot LVS comparison match, s16_analog match, lvs_equiv MATCH, N1..N5 MISMATCH
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5"; for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1; git diff origin/migration --name-status -- macros/slot_16/netlist/source macros/slot_16/schematic macros/s16_ctrl/netlist/source | wc -l
 ```
 
 </details>

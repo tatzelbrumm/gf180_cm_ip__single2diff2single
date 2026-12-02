@@ -184,3 +184,12 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
   the source's 0 V joins, the JOINED table and the layout's merged pins are the same classes.
 - Negatives (lvs_equiv_all.sh): old JOINED, earlier layout b6599cd, one XDO dropped, XPDV W changed (first attempt of
   this one changed nothing: wrong device name in my sed; fixed), one ctrl device dropped: all MISMATCH. Pushed 564bff5.
+
+## 2026-12-02 09:28 to 09:32 references out of g2-slot's netlist/source; migration merged
+
+- Coordinator could not merge: write_ref() wrote my LVS references over g2-slot's macros/slot_16/netlist/source/
+  slot_16.spice. Moved slot_16 / s16_analog references to macros/slot_16/netlist/lvs/ (regenerated, byte-identical),
+  restored slot_16.spice from origin/migration, removed my slot_16.cdl there; s16_analog.* (mine, on migration since
+  4738bef) renamed to netlist/lvs/. Merged origin/migration (8334122), no conflicts; g2-slot's source / schematic
+  folders identical to migration except those two renames. Rerun: slot LVS comparison match, s16_analog match,
+  lvs_equiv_all MATCH + N1..N5 MISMATCH. Pushed 2a3113b; reported.
