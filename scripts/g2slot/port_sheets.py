@@ -53,6 +53,15 @@ def _ihp_pins(e):
         offs = [(dx, dy) for _, dx, dy in xs.sym_info_path(f[0])["pins"]] if f else []
     return [(round(e["x"] + xs.xform(dx, dy, e["rot"], e["flip"])[0], 3), round(e["y"] + xs.xform(dx, dy, e["rot"], e["flip"])[1], 3)) for dx, dy in offs]
 
+def _vec_inst(src, v, x, y):
+    """vector instance <prefix>[0:n-1] of the source chain <prefix>_0 .. _n-1 (sizes from _0), rotation v['rot']"""
+    key = f"X{v['prefix']}_0"; inst = src["insts"][key]; sym = sym_for(inst["cell"])
+    n = sum(1 for k in src["insts"] if re.fullmatch(rf"[Xx]{v['prefix']}_\d+", k))
+    e = dict(kind="C", sym=sym, x=x, y=y, rot=v.get("rot", 2), flip=0,
+             props=dev_props(f"{v['prefix']}[0:{n - 1}]", inst, sym))
+    e["_src"] = key; e["_vec"] = True
+    return e
+
 def sym_for(cell):
     if cell in PRIM:
         return f"symbols/{cell}.sym"
@@ -130,6 +139,7 @@ def port(cell, spec, verbose=True):
             if e["sym"] in PORTSYM or e["sym"] in LABSYM:
                 lab = e["props"].get("lab", "")
                 lab = nets.get(lab, lab)
+                lab = spec.get("relabel", {}).get(e["props"].get("name", "").strip('"'), lab)
                 if (e["sym"] in PORTSYM and lab not in src["ports"]) or lab is None or lab in spec.get("drop_labels", ()):
                     seeds.append((round(e["x"], 3), round(e["y"], 3)))
                     continue  # port / label the gf180 cell does not have
@@ -142,6 +152,10 @@ def port(cell, spec, verbose=True):
                 if new is None:
                     seeds += _ihp_pins(e)
                     continue
+                vec = spec.get("vec", {}).get(nm)
+                if vec:
+                    e = _vec_inst(src, vec, e["x"], e["y"])
+                    out.append(e); continue
                 busref = spec.get("bus", {}).get(nm)
                 if busref:
                     key = next(k for k in src["insts"] if k.lstrip("Xx") == busref)
@@ -179,6 +193,15 @@ def port(cell, spec, verbose=True):
         els.append(dict(kind="C", sym=sym, x=x, y=y, rot=rot, flip=flip,
                         props=dev_props(key[1:] if inst["cell"] in PRIM and key[0] in "Xx" else key, inst, sym), _src=key))
         placed.add(key)
+    for v in spec.get("add_vec", []):
+        e = _vec_inst(src, v, v["x"], v["y"]); els.append(e)
+        for pin, lab in (("M", v["m"]), ("P", v["p"])):
+            px, py = xs.pin_xy(e, pin); dy = -20 if py < v["y"] else 20
+            els.append(dict(kind="N", x1=px, y1=py, x2=px, y2=py + dy, props={"lab": lab}))
+            els.append(dict(kind="C", sym="devices/lab_pin.sym", x=px, y=py + dy, rot=0, flip=1,
+                            props={"name": f"lv_{v['prefix']}_{pin}", "sig_type": "std_logic", "lab": lab}))
+    for v in list(spec.get("vec", {}).values()) + spec.get("add_vec", []):
+        placed |= {k for k in src["insts"] if re.fullmatch(rf"[Xx]{v['prefix']}_\d+", k)}
     for lab, kind, x, y, rot, flip in spec.get("add_pins", []):
         els.append(dict(kind="C", sym=f"devices/{kind}.sym", x=x, y=y, rot=rot, flip=flip, props={"name": f"p_{lab}", "lab": lab}))
     for lab, x, y, flip in spec.get("add_labels", []):
@@ -196,6 +219,8 @@ def port(cell, spec, verbose=True):
         inst = src["insts"][e["_src"]]; info = xs.sym_info(e["sym"])
         order = [n for n, _, _ in info["pins"]]
         for pin, net in zip(order, inst["nodes"]):
+            if e.get("_vec") and pin != "B":
+                continue  # vector strings connect through their bus labels
             p = xs.pin_xy(e, pin)
             if not touched(p, els):
                 dx, dy = [(n_dx, n_dy) for n, n_dx, n_dy in info["pins"] if n == pin][0]
@@ -207,7 +232,7 @@ def port(cell, spec, verbose=True):
     pins = {e["props"].get("lab"): e for e in els if e["kind"] == "C" and e["sym"] in PORTSYM}
     els = [pins[p] for p in src["ports"] if p in pins] + [e for e in els if not (e["kind"] == "C" and e["sym"] in PORTSYM)]
     for e in els:
-        e.pop("_src", None); e.pop("_bus", None)
+        e.pop("_src", None); e.pop("_bus", None); e.pop("_vec", None)
     os.makedirs(os.path.dirname(spec["out"]), exist_ok=True)
     xs.write_sch(spec["out"], els)
     if verbose:

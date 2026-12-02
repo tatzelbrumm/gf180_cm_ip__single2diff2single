@@ -193,4 +193,31 @@ SPECS = {
                                     "vpcl is vpc_bg (selbg high) or vdd (SPU). PBV / PBCV: the vcm leg, always from the bandgap core.",
                                     "Drawn after the style of the IHP sheets (no IHP counterpart: IHP's bias_dist_pd is a different circuit)."], y=-1260),
     ),
+    "bg_core_pd": dict(
+        template=T.format("bg_core_pd", "bg_core_pd"),
+        src=f"{R}/macros/bg_core_pd/netlist/source/bg_core_pd.spice",
+        out=f"{R}/macros/bg_core_pd/schematic/xschem/bg_core_pd.sch",
+        inst={"MS1_0": "MS1A", "MS1_1": "MS1B", **{f"MS1_{i}": None for i in range(2, 8)},
+              **{f"MDUM{i}": None for i in range(4)}, "RDUM[1:0]": None, "PO": None, "POC": None, "SVPG": "SPG"},
+        vec={"R1B[9:0]": dict(prefix="R1B", rot=2), "R0[17:0]": dict(prefix="R0", rot=2), "R1A[10:0]": dict(prefix="R1A", rot=2)},
+        relabel={"l_r1b_p": "eb,r1b[1:28]", "l_r1b_m": "r1b[1:28],vss", "l_r0_p": "eb,r0[1:2]", "l_r0_m": "r0[1:2],e2",
+                 "l_r1a_p": "ea,r1a[1:31]", "l_r1a_m": "r1a[1:31],vss", "l9": "cb", "l10": "vpg"},
+        # self-biased cascode (IHP: PB / PBC diodes): PB drain = cb, PBC drain = vpg (with MS3), RC vpg -> vpc, NB drain = vpc
+        del_wires=[(460, -860, 500, -860), (460, -740, 500, -740), (460, -720, 460, -470)],
+        add_vec=[dict(prefix="RC", rot=2, x=1390, y=-860, m="vpg,rc[1:8]", p="rc[1:8],vpc")],
+        nets={"en_3v3": "en", "en_3v3_b": "en_b", "iout": None, "co": None},
+        add_pins=[("vpg", "opin", 1470, -660, 0, 0), ("vpc", "opin", 1470, -620, 0, 0)],
+        add_wires=[(1620, -960, 1620, -880, "en_b"), (1680, -1010, 1700, -1010, "vdd"), (1700, -1010, 1700, -880, "vdd"),
+                   (1680, -830, 1680, -800, "ks")],
+        add_labels=[("ms1m", 1680, -920, 1), ("ks", 1680, -800, 1), ("vpc", 700, -740, 1), ("vpg", 700, -860, 1)],
+        drop_raw=[r"^T \{(?!\[)", r"^P 10 5 1560 -1070", r"^T \{\[S1\]", r"^P 10 5 1810 -1070", r"^T \{\[D\]", r"^T \{\[R\]"],
+        texts=["P 10 5 1560 -1070 1770 -1070 1770 -760 1560 -760 1560 -1070 {dash=6}",
+               "T {[S1] start-up MS1 (MS1A, MS1B)} 1565 -1110 0 0 0.3 0.3 {layer=10}",
+               "T {[R] RC: cascode bias} 1335 -1090 0 0 0.3 0.3 {layer=10}"]
+             + note(["bg_core_pd (gf180mcuD, 6 V devices): bandgap-type reference core, pnp_05p00x05p00 Q1 (m 1) / Q2 (m 8), ppolyf_u_1k_6p0",
+                    "strings R1A (32 x 7.9 um), R1B (29), R0 (3) drawn as vector instances (the labels name the chain nodes), RC (9, vpg to vpc):",
+                    "self-biased cascode. vpg / vpc out to bias_dist_pd (the IHP output leg PO / POC moved there). en / en_b from s16_ctrl;",
+                    "start-up MS1 = 2 x pfet_06v0 0.36 / 30 um in series (MS1A / MS1B). " +
+                    PORTED.format("macros/bg_core_pd/netlist/source/bg_core_pd.spice")], y=-1240),
+    ),
 }

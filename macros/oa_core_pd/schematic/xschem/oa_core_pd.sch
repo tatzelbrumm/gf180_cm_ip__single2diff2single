@@ -1,4 +1,16 @@
 v {xschem version=3.4.5 file_version=1.2}
+C {devices/iopin.sym} 80 -1000 0 1 {name=p1
+lab=vdd}
+C {devices/iopin.sym} 80 -100 0 1 {name=p2
+lab=vss}
+C {devices/opin.sym} 1000 -660 0 0 {name=p_vpg
+lab=vpg}
+C {devices/opin.sym} 1000 -620 0 0 {name=p_vpc
+lab=vpc}
+C {devices/ipin.sym} 80 -680 0 0 {name=p11
+lab=en}
+C {devices/ipin.sym} 80 -580 0 0 {name=p13
+lab=en_b}
 G {}
 K {}
 V {}
@@ -256,12 +268,6 @@ lab=vnc}
 C {devices/lab_wire.sym} 780 -260 0 1 {name=l9
 sig_type=std_logic
 lab=vbr}
-C {devices/iopin.sym} 80 -1000 0 1 {name=p1
-lab=vdd}
-C {devices/iopin.sym} 80 -100 0 1 {name=p2
-lab=vss}
-C {devices/ipin.sym} 80 -680 0 0 {name=p11
-lab=en}
 C {devices/lab_wire.sym} 140 -580 0 1 {name=l20
 sig_type=std_logic
 lab=en_b}
@@ -281,8 +287,6 @@ m=1
 ad=\
 model=pfet_06v0
 spiceprefix=X}
-C {devices/ipin.sym} 80 -580 0 0 {name=p13
-lab=en_b}
 C {devices/title.sym} 160 -40 0 0 {name=l0
 author="C. Maier (IHP) / g2-slot"}
 N 220 -620 220 -560 {lab=ks}
@@ -324,10 +328,6 @@ N 1100 -960 1100 -880 {lab=en_b}
 N 1160 -1010 1180 -1010 {lab=vdd}
 N 1180 -1010 1180 -880 {lab=vdd}
 N 1160 -830 1160 -800 {lab=ks}
-C {devices/opin.sym} 1000 -660 0 0 {name=p_vpg
-lab=vpg}
-C {devices/opin.sym} 1000 -620 0 0 {name=p_vpc
-lab=vpc}
 C {devices/lab_pin.sym} 1160 -920 0 1 {name=la_ms1_1160_920
 sig_type=std_logic
 lab=ms1}

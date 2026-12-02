@@ -220,7 +220,7 @@ def compare(sch, src_path, cell):
     bad = []
     if g["ports"] != src["ports"]:
         bad.append(f"ports: sheet {g['ports']} source {src['ports']}")
-    norm = lambda k: re.sub(r"\[(\d+)\]", r"\1", k.lstrip("Xx").upper())
+    norm = lambda k: re.sub(r"[\[\]_]", "", k.lstrip("Xx").upper())
     gi = {norm(k): v for k, v in g["insts"].items()}
     si = {norm(k): v for k, v in src["insts"].items()}
     # internal (non-port) nets may carry other names in the sheet: they must map one to one (checked over all pins)
