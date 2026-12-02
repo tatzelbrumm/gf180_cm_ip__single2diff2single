@@ -206,3 +206,8 @@ four intended joined pins (en_3v3 pair, en_3v3_b pair, s16_an_0_vcm + s16_an_1_v
 substrate); s16_ctrl DRC {} and "Netlists match"; `lvs_equiv_all.sh` against migration's netlists: slot and ctrl
 EQUIV MATCH, negatives N1..N5 all MISMATCH. This replaces the 05:10 slot LVS acceptance (builder-written reference).
 Open: control row not extracted / simulated at layout level.
+Correction (09:50): the entry above is NOT merged. The merge stopped on a conflict in
+`macros/slot_16/netlist/source/slot_16.spice`: l2-slot's `slot16_top.py` (`write_ref`) writes its LVS reference to
+that path, which is g2-slot's design netlist; merging would replace the design by the layout reference. The checks
+above passed (the equivalence reads migration's netlist with `git show`); merge after l2-slot moves its references to
+`macros/slot_16/netlist/lvs/` and restores `netlist/source/slot_16.spice` to migration's version.
