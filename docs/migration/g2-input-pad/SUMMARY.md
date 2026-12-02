@@ -112,20 +112,28 @@ fallback costs about 0.1 V of window at 3.0 / 3.3 V.
 
 ### Acceptance deck of g1-test-decks (task item 5)
 
-Run on the v4.1 schematic (`run_deck.py ... --model design -j 4`, deck on `migration` 619ef2f): **49 of 55 pass**,
-summary in `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/design/summary.md`, per-condition
-tables and the CACE log in `LOG/deck_design/`. The deck runs at its own defaults vcm = vref = 1.2 V. The six fails:
+Run on the v4.1 schematic (`run_deck.py ... --model design -j 4`, deck on `migration` 619ef2f), summary in
+`macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/design/summary.md`, per-condition tables and the CACE
+log in `LOG/deck_design/`. The deck runs at its own defaults vcm = vref = 1.2 V. **Of 92 result rows, 49 pass, 6 fail
+and 37 have no value (Error):** the groups `dc_5v0`, `tran`, `pd_3v3`, `pd_5v0`, `enable`, `track_ideal_5v0` and
+`track_ref_5v0` did not run, because their DC operating point did not converge (`Timestep too small ... vref#branch`,
+`The operating point could not be simulated` in the CACE log). Those quantities are covered by my own benches
+(sections 1, 2 and 3: DC at 5.0 / 5.5 V, power down, enable, tracking); the deck's own numbers for them are missing.
+Cause under investigation (the deck's options `gmin=1e-15 abstol=1e-15`; my benches use the defaults and converge).
+
+The six fails:
 
 | Fail | Worst | Cause | Status |
 | --- | --- | --- | --- |
 | INL (dc_3v3), limit 2 mV over u = +-0.5 V | 42.8 mV at 3.0 V, ss, ss, -40 C | 3.0 V window at vcm 1.2 V is about +-0.29 V | limit changed (LIMIT_CHANGES): INL <= 2 mV over +-0.35 V at vcm ~1.12 V; holds over all joint corners (section 4). At 3.3 V the deck's INL passes |
 | Input range low / high end (window_3v3), 0.1 / 1.0 V at vref 0.5 | 0.189 / 0.836 V | same window | same limit change |
 | Input range low / high end (window_5v0, proposed), 0.152 / 1.515 V | 0.302 / 1.249 V | fixed vcm, window set by output swing | replaced by +-0.35 V (coordinator) |
-| Phase margin, common mode (equivalent), >= 55 deg | 46.4 deg (sf, resistor ff, 125 C) | **deck bug: the load is 5e-25 F, not 0.5 pF** (template `tb_ac.sch` writes `cload*1e-12`, but CACE already hands `cload` over in farads; seen in `_work/.../ac_params/run_005/tb_ac.spice`: `Cp outp 0 5e-25`). The deck's bandwidth (5.9 .. 9.4 MHz against 1.87 .. 3.0 MHz with 0.5 pF) shows the same | at 0.5 pF: 71.3 deg (loop break) and 70.6 deg (the deck's own Hc-equivalent method, my bench, same corner); with no load: 45.4 deg, caused by the 10 x 10 um load capacitors (15 x 15: 62.5 deg). Reported to g1-test-decks |
+| Phase margin, common mode (equivalent), >= 55 deg | 46.4 deg (sf, resistor ff, 125 C) | **deck bug: the load is 5e-25 F, not 0.5 pF** (template `tb_ac.sch` writes `cload*1e-12`, but CACE already hands `cload` over in farads; seen in `_work/.../ac_params/run_005/tb_ac.spice`: `Cp outp 0 5e-25`). The deck's bandwidth (5.9 .. 9.4 MHz against 1.87 .. 3.0 MHz with 0.5 pF) shows the same | at 0.5 pF: 71.3 deg (loop break) and 70.6 deg (the deck's own Hc-equivalent method, my bench, same corner); with no load: 45.4 deg, caused by the 10 x 10 um load capacitors (15 x 15: 62.5 deg) |
 
-The tran group enumerates cload 0.001 and 0.5, so its "0.5 pF" runs are unloaded too (settling and overshoot pass
-anyway). All other groups pass, among them PSRR (>= 122 dB at 1 kHz), CMRR, noise, power down, enable, mismatch
-(30 seeds), fault and the tracking groups.
+Passing groups (49 rows): `dc_3v3` except INL at 3.0 V, `dc_iref`, `range`, `ac` except the CM margin (bandwidth,
+differential margin, PSRR >= 122 dB at 1 kHz, CMRR), `ac_mm`, `noise`, `mm` (30 seeds: offset -10.0 .. +10.7 mV, gain
+1.9977 .. 2.0016, CM error -30.8 .. +24.1 mV), `fault`, `track_ideal_3v3`, `track_ref_3v3`. The `tran` group, had it
+run, would also be unloaded (its cload values go through the same factor).
 
 ## 3. Enable and power down
 
