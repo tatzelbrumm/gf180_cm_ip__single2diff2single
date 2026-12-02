@@ -238,3 +238,8 @@ fork edge check (`wide-custom-pads-cm`, `--pins --absorb 4,4`) EDGE_SUMMARY ok (
 pad); rebuild XOR 0 against the committed GDS, one top cell; `iq_trace.py`: layout devices 198.9 / 205.9 / 237.0 uA
 vs schematic 198.4 / 205.4 / 236.5 uA (3.0 / 3.3 / 5.5 V). Not rerun: extraction + sims, fail-safe, stress.
 l1-nmos-arrays `nmirror_tree_pad` (BN one 6 um finger) merged with it. Open for g2-output-pad: BACKANNOTATION 1, 2.
+
+## 2026-12-02 11:10 UTC: g2-output-pad layout back-annotation 1/2 (`claude/g2-output-pad`, 2 Dec 10:43) — ACCEPTED, merged
+
+Coordinator rerun: `m1.py` identical to before (gain 0.5000, I_Q 198..236 uA, PM 76.2..77.1 deg); `check_sheets.py`
+MISMATCHES 0. Deck: 114 rows, 1 fail = mm offset 21.3 mV (statistical; LIMIT_CHANGES 11:10, owner).
