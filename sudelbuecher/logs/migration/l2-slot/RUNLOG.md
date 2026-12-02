@@ -126,3 +126,22 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
   match. Pushed `2704d4f`.
 - Coordinator's request: `idd_split.py corners` (120 joint corners, 7.5 s): replica function 24.1..45.7 uA, above 35 uA
   at ff and hot corners; split deck's I(vdd) = extracted runs within 0.145 uA. Sent; pushed `f01c531`.
+
+## 2026-12-02 05:09 to 06:32 control row from g2-slot's netlist
+
+- g2-slot d3d0896: s16_ctrl with xgate x 10 (instead of analog_switch_small), ls_up_fs x 8, 22 gates, hv_inv_1 x 2.
+  s16_sw (analog_switch_small) retired. `s16_ctrl.py` expands the netlist (`git show`) to 42 glue-cell instances.
+- Block builds: first run: access failures on std-cell pins and xgate enable bars (Metal2 pad 0.4 on 0.28 bars came
+  within 0.23 of the neighbouring bars) -> no Metal2 pad on Metal2 pins. Then xgate pins walled in each other, routes
+  all on Metal3 (render of the area) -> one xgate row at 18 um, directional costs (M2 x, M3 y), L-jogs within 2 grid
+  steps, one column per pin of a cell, most-constrained-first access order. Gate Y pins (fixed narrow bar) still lost
+  to their own A pins' Metal3 jogs -> Metal1 pins may end on Metal2 (Via1 + Metal2 jog). Then routed (2nd attempt,
+  149 s): KLayout DRC 0, LVS match, Magic DRC 0. Pushed `4ee1a3f`.
+- KLayout LVS test (toy cell): two labels on one net -> one pin "X,Z"; the circuit compare matches a reference pin "X",
+  but the deck's `flag_missing_ports` (check_ports) fails it -> `lvs_compare.py` reports the comparison apart.
+- Slot level `slot_route.py` (one grid 1812 x 492 x 3, 30 nets): first full run (10 min, 7 attempts): DRC V2 /
+  off-grid / M3.2a errors and LVS with all west pad pins on one net: the target pins' own rectangles had been cut
+  from the obstacles but not given to their nets -> the router ran other nets over them. Fixed (pin = its net's
+  metal), stubs and vias snapped to 5 nm, no router Via2 within 0.52 of an access via. Then DRC 743 rules 0, full deck
+  die coverage only (DCF.1a 15), box check PASS, LVS comparison Match with the three intended joined pin pairs.
+  Pushed `ff691cb`, summary `0eadf7a`; reported to the coordinator.

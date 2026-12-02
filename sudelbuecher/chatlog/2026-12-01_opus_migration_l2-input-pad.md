@@ -8,7 +8,7 @@ Session `session_01XU3KH9Y3CqVN3kg7ddedhE`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 05:32; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 07:13; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -7216,7 +7216,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git 
 
 </details>
 
-*[Verify push, update RUNLOG and chat log (in the cloud container).]*
+*[Verify push, update RUNLOG and chat log (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -7232,6 +7232,544 @@ J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I fixed the extra PR boundaries h-harness found and pushed (`claude/l2-input-pad` at `5da1063`). The top cell now has exactly one PR boundary (0/0) shape, the abutment box (-40,0;115,350); the 16 boxes left over from flattening the primitives are gone.
+
+- **Unchanged otherwise:** the GDS XORs to zero on every other layer against the layout already merged into `migration`, and the top-level labels are identical.
+- **Checks rerun:** DRC 0 items over 743 rules (all decks give only the die-coverage rules), Magic/netgen LVS "Circuits match uniquely", contact check PASS.
+- **Harness edge check:** `pad_edge_check.py --pins --absorb 4,4` from the fork branch `wide-custom-pads-cm` now says `EDGE_SUMMARY ok`; on the merged layout it had reported this one problem. It gives two warnings: the PDK pad's Metal2 VSS strips are absent at the wide side edges, the same as in the harness's own rails-only filler. The output is in `verification/gf180mcu_IOPadSingle2Diff/pad_edge_check.txt`.
+
+The fix is commit `4163601`, followed by a merge of `migration`. The run log and chat log are updated on `sudel_buecher` at `ef1606d`. The coordinator has the results, and I'm standing by.
+
+## Turn 13 — 2026-12-02 06:54
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Compare diode instances in pex and source (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+P=macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/pex/gf180mcu_IOPadSingle2Diff.pex.spc; grep -n "^D\|^X.*diode\|diode" $P | head -20; echo ---; grep -n -i "diode\|^D" macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice | head -20
+```
+
+</details>
+
+*[Look at g2-input-pad's pexlincap model (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-input-pad 2>&1|tail -1; git log --oneline -1 origin/claude/g2-input-pad | cat; git show --stat origin/claude/g2-input-pad -- | head -5; git ls-tree -r --name-only origin/claude/g2-input-pad | grep -i "pexlincap\|lincap" | head; git log --oneline -1 origin/migration | cat
+```
+
+</details>
+
+*[Read g2-input-pad's model and enable results (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+B=origin/claude/g2-input-pad; M=macros/gf180mcu_IOPadSingle2Diff; git show $B:$M/verification/acceptance/models/gf180mcu_IOPadSingle2Diff_pexlincap.spice; git show $B:$M/verification/acceptance/results/pexlincap/COMMAND.txt; git show $B:$M/verification/acceptance/results/pexlincap/parameters/enable_params.md 2>/dev/null | head -40; git show $B:$M/scripts/sim/make_lincap.py | head -40
+```
+
+</details>
+
+*[Show enable conditions; refresh pexlin model (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff; python3 - <<'EOF'
+import yaml
+d=yaml.safe_load(open("macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml"))
+p=d["parameters"]["enable_params"]
+print(p.get("conditions"))
+EOF
+cat $M/verification/acceptance/models/gf180mcu_IOPadSingle2Diff_pexlin.spice | tail -1; export PDK_ROOT=/foss/pdks PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD USER=root; python3 $M/scripts/sim_l2/lincl.py | tail -1
+```
+
+</details>
+
+*[Run enable group, full corners, on pexlin (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD USER=root; M=macros/gf180mcu_IOPadSingle2Diff; rm -rf $M/verification/acceptance/_work/pexlin_en_full; timeout 1500 python3 scripts/acceptance/run_deck.py $M/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model pexlin --tag en_full -p enable_params -j 6 > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/en_full.log 2>&1; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/en_full.log; R=$(ls -d $M/verification/acceptance/_work/pexlin_en_full/runs/*/parameters/enable_params); for d in $R/run_*; do echo "$(basename $d) $(grep -h -E '^(vdd|corner_mos|temp):' $d/conditions.yaml | tr '\n' ' ') | $(cat $d/*.data 2>/dev/null | cut -c1-80) | $(grep -h -o 'Timestep too small[^\"]*\"[^\"]*\"' $d/ngspice_stdout.out | head -1)"; done
+```
+
+</details>
+
+*[Check device parameters in the extraction (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+P=macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/pex/gf180mcu_IOPadSingle2Diff.pex.spc; grep -n "^X" $P | grep -i "fet" | head -5; grep -c "^X.*fet" $P; grep -o "nfet_06v0[^\n]*" $P | head -3; echo; grep -n "nfet_06v0\|pfet_06v0" macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_mpdda.spice | head -3; grep -n "ext2spice\|extract" macros/gf180mcu_IOPadSingle2Diff/scripts/layout/pex_magic.sh
+```
+
+</details>
+
+*[List devices with huge junction areas (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+P="macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/pex/gf180mcu_IOPadSingle2Diff.pex.spc"
+txt=open(P).read().replace("\n+"," ")
+mult={"p":1e-12,"n":1e-9,"u":1e-6,"m":1e-3,"f":1e-15,"a":1e-18,"":1}
+def num(v):
+    m=re.match(r"([-0-9.eE+]+)([a-z]?)",v); return float(m.group(1))*mult[m.group(2)]
+big=[]
+for l in txt.splitlines():
+    if not l.startswith("X") or "fet" not in l: continue
+    t=l.split(); nodes=t[1:5]; model=t[5]; kv=dict(x.split("=") for x in t[6:] if "=" in x)
+    for k in ("as","ad","ps","pd"):
+        if k in kv:
+            v=num(kv[k])
+            lim = 50e-12 if k in ("as","ad") else 200e-6
+            if v>lim: big.append((t[0], model, nodes, k, kv[k], kv.get("w"), kv.get("l")))
+for b in big: print(b)
+print(len(big))
+EOF
+```
+
+</details>
+
+*[Inspect enable runs so far (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 120; cd /home/user/gf180_cm_ip__single2diff2single && R=$(ls -d macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/_work/pexlin_en_full/runs/*/parameters/enable_params 2>/dev/null); ls $R | head -30; for d in $R/run_*; do echo "$(basename $d) $(grep -h -E '^(vdd|corner_mos|temp):' $d/conditions.yaml | tr '\n' ' ') | $(cat $d/*.data 2>/dev/null | cut -c1-90) | $(grep -h -o 'Timestep too small[^"]*"[^"]*"' $d/ngspice_stdout.out 2>/dev/null | head -1)"; done
+```
+
+</details>
+
+*[Inspect enable runs so far (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=$(ls -d macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/_work/pexlin_en_full/runs/*/parameters/enable_params 2>/dev/null); for d in $R/run_*; do echo "$(basename $d) $(grep -h -E '^(vdd|corner_mos|temp):' $d/conditions.yaml | tr '\n' ' ') | $(cat $d/*.data 2>/dev/null | cut -c1-90) | $(grep -h -o 'Timestep too small[^"]*"[^"]*"' $d/ngspice_stdout.out 2>/dev/null | head -1)"; done
+```
+
+</details>
+
+*[Copy a failing testbench for inspection (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+R=$(ls -d macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/_work/pexlin_en_full/runs/*/parameters/enable_params); S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/en2; mkdir -p $S; cp $R/run_07/tb_enable.spice $S/tb.spice; cd $S; grep -n "^V\|^C\|^E\|^R\|^X\|include\|tran\|options" tb.spice | head -30; grep -n -A3 "Timestep\|rror" $R/run_02/ngspice_stdout.out | head; tail -5 $R/run_05/ngspice_stdout.out
+```
+
+</details>
+
+*[Find runaway nodes in the failing case (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/en2; cd $S && python3 - <<'EOF'
+s=open("tb.spice").read()
+i=s.index(".control"); j=s.index(".endc")
+s=s[:i]+""".control
+save all
+tran 5n 3u
+write all.raw all
+.endc"""+s[j+5:]
+open("tb_all.spice","w").write(s)
+EOF
+timeout 900 ngspice -b tb_all.spice > all.log 2>&1; grep -i "timestep\|error" all.log | head -3; python3 - <<'EOF'
+import numpy as np, re
+d=open("all.raw","rb").read(); k=d.index(b"Binary:\n"); h=d[:k].decode()
+nv=int(re.search(r"No. Variables: (\d+)",h).group(1)); npnt=int(re.search(r"No. Points: (\d+)",h).group(1))
+names=[l.split()[1] for l in h.split("Variables:\n")[1].strip().splitlines()]
+a=np.frombuffer(d[k+8:],dtype=np.float64)[:nv*npnt].reshape(npnt,nv)
+t=a[:,0]
+volt=[(i,n) for i,n in enumerate(names) if n.startswith("v(") or not n.startswith("i(")]
+res=[]
+for i,n in volt[1:]:
+    v=a[:,i]; res.append((min(v.min(), -v.max()*0+v.min()), v.min(), v.max(), n))
+res.sort()
+print("most negative nodes:")
+for r in res[:12]: print(f"  {r[3]:55s} min {r[1]:9.3f} max {r[2]:8.3f}")
+res2=sorted(res, key=lambda r:-r[2])
+print("most positive:")
+for r in res2[:6]: print(f"  {r[3]:55s} min {r[1]:9.3f} max {r[2]:8.3f}")
+io=[i for i,n in enumerate(names) if n in ("v(outp)","outp")]
+print("npts", npnt)
+EOF
+```
+
+</details>
+
+*[Read the iref source model and iref net in pex (in the cloud container; 44 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat scripts/acceptance/iref_source.spice | head -40; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/en2; grep -n "iref" macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/pex/gf180mcu_IOPadSingle2Diff.pex.spc | head -20
+```
+
+</details>
+
+*[Rerun 18 corners with an iref compliance clamp (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=$(ls -d $PWD/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/_work/pexlin_en_full/runs/*/parameters/enable_params); S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/en3; rm -rf $S; mkdir -p $S; for d in $R/run_*; do n=$(basename $d); mkdir -p $S/$n; sed -e 's#^Xir iref vslot 0 acc_iref \(.*\)$#Xir iref vslot 0 acc_iref \1\nDclamp iref vslot dclamp_iref\n.model dclamp_iref D(IS=1e-15 N=1)#' -e "s#tb_enable_[0-9]*.data#$S/$n/out.data#" $d/tb_enable.spice > $S/$n/tb.spice; grep -c Dclamp $S/$n/tb.spice >/dev/null || echo "no clamp in $n"; done; ls $S | head -3; grep -n "Dclamp\|model dclamp\|out.data" $S/run_07/tb.spice | head; cat > $S/run.sh <<'EOF'
+#!/bin/bash
+cd "$(dirname "$0")/$1" && timeout 1200 ngspice -b tb.spice > ng.log 2>&1
+EOF
+chmod +x $S/run.sh; (ls $S | grep run_ | xargs -P 6 -I{} $S/run.sh {} ; echo ALL_DONE > $S/done.txt) > /dev/null 2>&1 &
+echo started
+```
+
+</details>
+
+*[Prepare clamped testbenches on the moscap pex netlist (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+head -5 macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/_work/pexlin_en_full/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice | cut -c1-200; grep -c "^C" macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/_work/pexlin_en_full/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; P=$PWD/macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/pex/gf180mcu_IOPadSingle2Diff_pex.spice; mkdir -p $S/en4; for n in run_01 run_02 run_06 run_07 run_04 run_05; do mkdir -p $S/en4/$n; sed -e "s#^\.include .*_work/pexlin_en_full/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice#.include $P#" -e "s#$S/en3/$n/out.data#$S/en4/$n/out.data#" $S/en3/$n/tb.spice > $S/en4/$n/tb.spice; grep -c "$P" $S/en4/$n/tb.spice; done | tr '\n' ' '
+```
+
+</details>
+
+*[Wait for clamped runs and list results (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/en3; for i in $(seq 1 38); do [ -f $S/done.txt ] && break; sleep 15; done; for n in $(ls $S | grep run_); do c=$(grep -h -E '^(vdd|corner_mos|temp):' /dev/null); echo "$n | $(cat $S/$n/out.data 2>/dev/null) | $(grep -o 'Timestep too small.*' $S/$n/ng.log | head -1 | cut -c1-90)"; done
+```
+
+</details>
+
+*[Run clamped tests on moscap pex and source (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; SRC=$PWD/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/_work/src_typ/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice; ls -la $SRC | cut -c1-60; rm -rf $S/en5; mkdir -p $S/en5; for n in $(ls $S/en3 | grep run_); do mkdir -p $S/en5/$n; sed -e "s#^\.include .*_work/pexlin_en_full/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice#.include $SRC#" -e "s#$S/en3/$n/out.data#$S/en5/$n/out.data#" $S/en3/$n/tb.spice > $S/en5/$n/tb.spice; done; grep -c "$SRC" $S/en5/run_07/tb.spice; cp $S/en3/run.sh $S/en4/; cp $S/en3/run.sh $S/en5/; rm -f $S/en4/done.txt $S/en5/done.txt; ( (ls $S/en4 | grep run_ | sed "s#^#$S/en4/run.sh #"; ls $S/en5 | grep run_ | sed "s#^#$S/en5/run.sh #") | xargs -P 6 -L 1 bash -c '$0 $1'; echo ALL > $S/en5/done.txt ) > /dev/null 2>&1 & echo started
+```
+
+</details>
+
+*[Check iref operating point without clamp (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; mkdir -p $S/op; for v in src pexlin; do f=$S/en5/run_07/tb.spice; [ $v = pexlin ] && f=$S/en3/run_07/tb.spice; python3 - "$f" "$S/op/$v.spice" <<'EOF'
+import sys,re
+s=open(sys.argv[1]).read()
+s=re.sub(r"^Dclamp.*\n\.model dclamp_iref.*\n","",s,flags=re.M)
+i=s.index(".control"); j=s.index(".endc")
+s=s[:i]+".control\nop\nprint v(iref) v(outp) v(outn) v(vcm)\n.endc"+s[j+5:]
+open(sys.argv[2],"w").write(s)
+EOF
+echo "$v: $(cd $S/op && timeout 300 ngspice -b $v.spice 2>&1 | grep -E '^v\(' | tr '\n' ' ')"; done
+```
+
+</details>
+
+That `.op` used the sources' DC value (enabled), so it doesn't show the off state. Rerunning as a short transient that stays before the enable edge.
+
+*[Check iref voltage in the disabled state (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; for v in src pexlin; do sed -i 's/^op$/tran 5n 0.9u/; s/^print v(iref) v(outp) v(outn) v(vcm)$/meas tran viref find v(iref) at=0.9u\nmeas tran viref0 find v(iref) at=0/' $S/op/$v.spice; echo "$v: $(cd $S/op && timeout 600 ngspice -b $v.spice 2>&1 | grep -E '^viref' | tr '\n' ' ')"; done
+```
+
+</details>
+
+*[Collect clamped results for pex and source (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; for i in $(seq 1 38); do [ -f $S/en5/done.txt ] && break; sleep 15; done; echo "== pex (cap_nmos_06v0 loads) + clamp"; for n in $(ls $S/en4 | grep run_); do echo "$n | $(cat $S/en4/$n/out.data 2>/dev/null) | $(grep -o 'Timestep too small.*' $S/en4/$n/ng.log | head -1 | cut -c1-80)"; done; echo "== source + clamp"; for n in $(ls $S/en5 | grep run_); do echo "$n | $(cat $S/en5/$n/out.data 2>/dev/null) | $(grep -o 'Timestep too small.*' $S/en5/$n/ng.log | head -1 | cut -c1-80)"; done
+```
+
+</details>
+
+*[Wrote iref_clamp_diag.py (in the cloud container; 1 lines of output).]*
+
+*[Run clamped enable tests via the script (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+nproc; cd /home/user/gf180_cm_ip__single2diff2single && M=macros/gf180mcu_IOPadSingle2Diff; R=$(ls -d $PWD/$M/verification/acceptance/_work/pexlin_en_full/runs/*/parameters/enable_params); S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/diag; rm -rf $S; mkdir -p $S; P=$PWD/$M/verification/gf180mcu_IOPadSingle2Diff/pex/gf180mcu_IOPadSingle2Diff_pex.spice; SRC=$PWD/$M/verification/acceptance/_work/src_typ/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice; (python3 $M/scripts/sim_l2/iref_clamp_diag.py $R $P $S/pex_clamp -j 8 > $S/pex_clamp.log 2>&1; python3 $M/scripts/sim_l2/iref_clamp_diag.py $R $SRC $S/src_clamp -j 8 > $S/src_clamp.log 2>&1; echo DONE > $S/done) > /dev/null 2>&1 & echo started
+```
+
+</details>
+
+Running on 4 cores, about 15 minutes. Meanwhile I'm writing the finding up, including a correction of my earlier conclusion that the MOS-capacitor model caused the enable failure.
+
+*[Locate SUMMARY passages to correct (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^1\. \*\*Enable test stops" -A6 docs/migration/l2-input-pad/SUMMARY.md | cut -c1-160; grep -n "Cause of the simulation errors" docs/migration/l2-input-pad/SUMMARY.md
+```
+
+</details>
+
+*[Correct the open-problem entry in SUMMARY (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="docs/migration/l2-input-pad/SUMMARY.md"; s=open(p).read()
+a=s[s.index("1. **Enable test stops in ngspice on the extracted netlist**"):s.index("2. Monte Carlo and the corner deck")]
+s=s.replace(a,"""1. **Enable test on the extracted netlist: cause found (2026-12-02), the testbench's reference current.**
+   `acc_iref` (`scripts/acceptance/iref_source.spice`, g1-test-decks) is an ideal 5 uA source without compliance.
+   While the pad is disabled, nothing takes the current, and the iref pin sits at 13.5 kV in the source and in the
+   extracted netlist alike [V]. At the enable edge it collapses within 5 ns. Through the extracted wiring capacitance
+   (about 70 fF from iref to its neighbours) that edge kicks internal nodes to tens of volts: "Timestep too small",
+   output common mode -17 .. -74 V. The source netlist has no such capacitance and passes.
+   With a junction clamp from iref to the source's supply vslot (what a real PMOS mirror output has), all 18 corners
+   of the enable group pass on the extracted netlist, with the original `cap_nmos_06v0` loads as well as with
+   linear ones (`ENABLE_DIAG.md`). The earlier conclusion that the MOS-capacitor model was the cause held only for
+   the old, unloaded testbench. Fix for g1-test-decks: give `acc_iref` a compliance clamp. No change in the
+   extraction or the design.
+""")
+open(p,"w").write(s)
+EOF
+grep -n "^1\. \*\*Enable test on the extracted" docs/migration/l2-input-pad/SUMMARY.md
+```
+
+</details>
+
+*[Update superseded passages in SUMMARY (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="docs/migration/l2-input-pad/SUMMARY.md"; s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s, a[:60]; s=s.replace(a,b)
+rep("**Cause of the simulation errors** [V by substitution, I for the mechanism]:","**Cause of the simulation errors (superseded 2026-12-02: the enable failure's root cause is the testbench's unclamped reference current, Open problems 1 and `ENABLE_DIAG.md`; the paragraph below is the analysis of the old, unloaded testbench)** [V by substitution, I for the mechanism]:")
+rep("the enable test on the extracted netlist needs a simulator fix (Open problems 1).","the enable test on the extracted netlist needs a testbench fix, a compliance clamp on the reference current (Open problems 1); with it all 18 corners pass.")
+rep("""The enable test on the
+extracted netlist still stops in ngspice (next paragraph); with linear load capacitors it passes (diagnostic run of
+2026-12-01, unloaded testbench).""","""The enable test on the
+extracted netlist stops in ngspice because the testbench's ideal reference current drives the disabled iref pin
+to 13.5 kV. With a compliance clamp all 18 corners pass (Open problems 1, `ENABLE_DIAG.md`).""")
+open(p,"w").write(s)
+EOF
+echo ok
+```
+
+</details>
+
+*[Wait for the clamped runs' tables (in the cloud container; 49 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/diag; for i in $(seq 1 38); do [ -f $S/done ] && break; sleep 15; done; ls $S; cat $S/pex_clamp/table.md 2>/dev/null; cat $S/src_clamp/table.md 2>/dev/null | tail -19
+```
+
+</details>
+
+*[Write ENABLE_DIAG.md with all four tables (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; M=macros/gf180mcu_IOPadSingle2Diff; R=$(ls -d $M/verification/acceptance/_work/pexlin_en_full/runs/*/parameters/enable_params); python3 - "$S" "$R" <<'EOF'
+import sys, os, re
+S, R = sys.argv[1], sys.argv[2]
+def cond(r):
+    c=open(os.path.join(R,r,"conditions.yaml")).read()
+    return " ".join(f"{k}={v}" for k,v in re.findall(r"^(vdd|corner_mos|temp): '?([^'\n]+)'?$", c, re.M))
+def tbl(get):
+    L=["| run | conditions | t_on (s) | Vc_max (V) | Vc_min (V) | Vd_end (V) | Iio_on (A) |","| --- | --- | --- | --- | --- | --- | --- |"]
+    for r in sorted(x for x in os.listdir(R) if x.startswith("run_")):
+        v=(get(r)+[""]*5)[:5]; L.append(f"| {r} | {cond(r)} | "+" | ".join(v)+" |")
+    return "\n".join(L)
+noclamp=tbl(lambda r: (open([os.path.join(R,r,f) for f in os.listdir(os.path.join(R,r)) if f.endswith(".data")][0]).read().split() if any(f.endswith(".data") for f in os.listdir(os.path.join(R,r))) else []))
+pexlin=tbl(lambda r: open(os.path.join(S,"en3",r,"out.data")).read().split() if os.path.exists(os.path.join(S,"en3",r,"out.data")) else [])
+pex="\n".join(open(os.path.join(S,"diag/pex_clamp/table.md")).read().split("\n")[5:])
+src="\n".join(open(os.path.join(S,"diag/src_clamp/table.md")).read().split("\n")[5:])
+doc=f"""# Enable test on the extracted netlist: diagnosis (session l2-input-pad, 2026-12-02)
+
+Task (coordinator, 05:54): g2-input-pad's model `pexlincap` (extracted netlist with linear load capacitors) still
+fails the enable test in 6 of 18 conditions ("Timestep too small" at the enable edge, one naming the pad's CDM
+diode `d2#internal`), and the others show output common mode down to -16.9 V; the source netlist passes.
+
+## Cause [V]
+
+The deck's reference current `acc_iref` (`scripts/acceptance/iref_source.spice`, g1-test-decks) is ideal: "The
+source is ideal (no compliance limit), so the pad decides the node voltage of out." While the pad is disabled
+(t < 1 us) the switch TGN is open and nothing takes the 5 uA. The iref pin then sits at **13.5 kV**, in the source
+netlist and in the extracted netlist alike. The check was `meas tran viref find v(iref) at=0.9u` on run_07's
+testbench, which gave 1.35461e+04 V for both.
+
+At the enable edge, iref collapses to about 1 V within the 5 ns edge. The extracted netlist has wiring capacitance
+from iref to its neighbours: 25 fF and 17.3 fF to two internal nodes, 8.5 fF to the tree's diode net, 2.6 fF to vcm,
+about 70 fF in all (`pex/gf180mcu_IOPadSingle2Diff.pex.spc`). The collapse kicks those nodes to tens of volts.
+`save all` showed nodes down to -31.6 V, and in some corners the timestep collapses at the edge. The source netlist
+has no wiring capacitance there, so the same 13.5 kV collapse goes unnoticed.
+
+The extraction is right. The CDM diodes match the pad netlist (area 20p, pj 42u, `diode_nd2ps_06v0` /
+`diode_pd2nw_06v0`). No net is floating or split (LVS match, check_conn 0 / 0).
+
+## Fix (for g1-test-decks, not applied here)
+
+Give `acc_iref` a compliance limit. A real slot reference is a PMOS mirror output and cannot rise above its supply:
+its drain / n-well junction clamps it. Tested here as a junction from out to vsup in the testbench (after `Xir`):
+
+```
+Dclamp iref vslot dclamp_iref
+.model dclamp_iref D(IS=1e-15 N=1)
+```
+
+Inside `acc_iref` that is `Dclamp out vsup dclamp_iref` plus the model line. The enabled state is unchanged: iref
+sits at about 1 V there, far below vslot. Only the power-down tests see iref clamped instead of at 13.5 kV.
+
+## Results [V]
+
+Testbenches of the full deck's `enable_params` (18 conditions: vdd 3.0 / 5.5, mos ss / typ / ff, -40 / 27 / 125 C,
+0.5 pF loads), run with `scripts/sim_l2/iref_clamp_diag.py`. Limit: t_on <= 3 us.
+
+**No clamp, extracted netlist with linear loads** (CACE, `run_deck.py ... --model pexlin --tag en_full -p
+enable_params`). This reproduces g2-input-pad's finding: runs with 3 values stopped at the edge, and Vc_min goes
+down to -73.9 V:
+
+{noclamp}
+
+**Clamp, extracted netlist with linear loads (`pexlin`): 18 of 18 finish**, t_on 0.69 .. 0.60 us after the edge
+(the first column is t1 - 1 us):
+
+{pexlin}
+
+**Clamp, extracted netlist with the original `cap_nmos_06v0` loads (`pex`): 17 of 18 finish.** ss / -40 C / 5.5 V
+stops at t = 0.44 ps on `vcm#branch`: the old MOS-capacitor stall at t = 0, independent of the enable edge.
+
+{pex}
+
+**Clamp, source netlist: 18 of 18 finish** (t_on 0.81 .. 1.06 us):
+
+{src}
+
+Reading [I]: with the clamp, the layout's enable time is 1.06 .. 1.60 us against 0.81 .. 1.06 us for the source (3 us
+limit). The output common-mode glitch is -0.12 .. +0.52 V against -0.09 .. +0.46 V. The final differential output is
+0.4996 .. 0.5011 V and the ring current 94 .. 107 uA, the same as the source.
+
+## Commands
+
+```
+M=macros/gf180mcu_IOPadSingle2Diff
+python3 scripts/acceptance/run_deck.py $M/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model pexlin --tag en_full -p enable_params -j 6
+R=$(ls -d $M/verification/acceptance/_work/pexlin_en_full/runs/*/parameters/enable_params)
+python3 $M/scripts/sim_l2/iref_clamp_diag.py $R $M/verification/acceptance/models/diag/gf180mcu_IOPadSingle2Diff_pex_lincl.spice <out>/pexlin_clamp
+python3 $M/scripts/sim_l2/iref_clamp_diag.py $R $M/verification/gf180mcu_IOPadSingle2Diff/pex/gf180mcu_IOPadSingle2Diff_pex.spice <out>/pex_clamp
+python3 $M/scripts/sim_l2/iref_clamp_diag.py $R <source netlist, e.g. $M/verification/acceptance/_work/src_typ/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice> <out>/src_clamp
+python3 $M/scripts/sim_l2/iref_clamp_diag.py $R <netlist> <out> --noclamp      # without the clamp
+```
+"""
+open("docs/migration/l2-input-pad/ENABLE_DIAG.md","w").write(doc)
+EOF
+grep -c "^| run_" docs/migration/l2-input-pad/ENABLE_DIAG.md; sed -n '/Clamp, extracted netlist with linear/,+5p' docs/migration/l2-input-pad/ENABLE_DIAG.md | head -6
+~~~~
+
+</details>
+
+*[Commit and push the diagnosis (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="docs/migration/l2-input-pad/ENABLE_DIAG.md"; s=open(p).read()
+a="**Clamp, extracted netlist with linear loads (`pexlin`): 18 of 18 finish**, t_on 0.69 .. 0.60 us after the edge\n(the first column is t1 - 1 us):"
+assert a in s
+s=s.replace(a,"**Clamp, extracted netlist with linear loads (`pexlin`): 18 of 18 finish** (t_on 1.11 .. 1.60 us; t_on is the time\nfrom the enable edge until the differential output stays within 1 mV of its final value):")
+open(p,"w").write(s)
+p="docs/migration/l2-input-pad/SUMMARY.md"; s=open(p).read()
+a="""   With a junction clamp from iref to the source's supply vslot (what a real PMOS mirror output has), all 18 corners
+   of the enable group pass on the extracted netlist, with the original `cap_nmos_06v0` loads as well as with
+   linear ones (`ENABLE_DIAG.md`). The earlier conclusion that the MOS-capacitor model was the cause held only for
+   the old, unloaded testbench."""
+assert a in s
+s=s.replace(a,"""   With a junction clamp from iref to the source's supply vslot (what a real PMOS mirror output has), the enable group
+   finishes on the extracted netlist in all 18 corners with linear load capacitors. With the original `cap_nmos_06v0`
+   loads it finishes in 17 of 18: ss / -40 C / 5.5 V still stops at t = 0.44 ps, the MOS-capacitor stall at t = 0. Enable time
+   1.06 .. 1.60 us against 0.81 .. 1.06 us for the source (limit 3 us) (`ENABLE_DIAG.md`). So the MOS-capacitor
+   model is a second, smaller issue.""")
+s=s.replace("with it all 18 corners pass.","with it all 18 corners finish with linear load capacitors, 17 of 18 with cap_nmos_06v0.")
+open(p,"w").write(s)
+EOF
+M=macros/gf180mcu_IOPadSingle2Diff; git add docs/migration/l2-input-pad/ENABLE_DIAG.md docs/migration/l2-input-pad/SUMMARY.md $M/scripts/sim_l2/iref_clamp_diag.py $M/verification/acceptance/models/diag && git commit -q -m "l2-input-pad: enable test on the extracted netlist diagnosed: the testbench's ideal iref source drives the disabled iref pin to 13.5 kV; its collapse at the enable edge couples through the extracted wiring capacitance
+
+With a compliance clamp on iref (junction to vslot, as a real PMOS mirror output has) the enable group finishes in
+18 / 18 corners on the extracted netlist with linear loads, 17 / 18 with cap_nmos_06v0 (ss/-40C/5.5V: the
+t = 0 MOS-capacitor stall), 18 / 18 on the source netlist. Extraction unchanged (correct). Fix belongs to
+acc_iref (g1-test-decks). docs/migration/l2-input-pad/ENABLE_DIAG.md, scripts/sim_l2/iref_clamp_diag.py.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin claude/l2-input-pad 2>&1 | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+*[Update RUNLOG, export chat log, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+
+## 2026-12-02 05:54-06:50 UTC: enable test on the extracted netlist (coordinator's task of 05:54, budget 1 h)
+
+- Reproduced with the full deck (18 conditions, 0.5 pF loads) on pexlin: Vc_min down to -73.9 V, runs stopping at the
+  edge. Extraction checked: CDM diodes as in the pad netlist (area 20p, pj 42u); some large AS/PS on supply-tied
+  dummies and the pad's clamps (plausible, Magic lumps shared diffusion).
+- `save all` on run_07: iref max 13546 V. `acc_iref` is ideal (no compliance), the disabled pad takes no current:
+  iref sits at 13.5 kV in source and extracted netlist alike (meas at 0.9 us). The extracted iref has about 70 fF to
+  its neighbours (25 fF, 17.3 fF, 8.5 fF, ...), so its collapse at the enable edge kicks nodes to tens of volts.
+- Junction clamp iref -> vslot in the testbench (scripts/sim_l2/iref_clamp_diag.py): pexlin 18/18, pex with
+  cap_nmos_06v0 17/18 (ss/-40C/5.5V stops at t = 0.44 ps: the MOS-capacitor stall), source 18/18. t_on 1.06-1.60 us
+  (layout) vs 0.81-1.06 us (source). My earlier "cause = cap_nmos_06v0" held only for the unloaded testbench.
+  Pushed bab0de9 (ENABLE_DIAG.md).
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher && git commit -q -m "l2-input-pad: RUNLOG enable diagnosis, chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1 | cat; date -u +%H:%M
 ```
 
 </details>

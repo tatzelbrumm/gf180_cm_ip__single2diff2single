@@ -55,3 +55,16 @@ Session `g1-test-decks` of the gf180mcuD migration; design files on branch `clau
   which broke the model runs (63 errors). `run_deck.py` now reads `models/model_conditions.yaml` for model runs.
 - Rerun of everything: counts unchanged (input 92/0, 89/3; output 114/0, 108/6; replica 45/0, 42/3; enable 15/0,
   12/3; round trip 39/0, 37/2; exploration 45, 80, 15, 18, 6, 4, 0). Pushed 6b5a4d9.
+- 06:14 (coordinator): iref compliance clamp and fault source resistance. `scripts/acceptance/iref_source.spice`:
+  `Dclamp out vsup dclamp_iref` (IS 1e-15, N 1); fault states 2 and 3 of both pad decks drive the pad through
+  1 kOhm. Input pad design fault group: max 4.9 mA (was kA). Pushed 1d52617.
+- 06:20 (coordinator): took g2-output-pad's generic template changes: probe multipliers `probe_kp` / `probe_kn`
+  (deck 10 / 6, models 1 via models/model_conditions.yaml), tb_drive outward sweeps with itl1/itl2 500, tb_track AC
+  first and outward half sweeps, rshunt 1e12 in tb_pd / tb_fault of both pads. Not taken: their abstol/gmin lines
+  (the shared templates already use the ngspice defaults). Pushed ede7dcd. 06:34 to 08:00 stopped by the usage limit.
+- 08:05: merged `migration` (conflicts in the output-pad templates resolved to the shared set). Kept g2-output-pad's
+  operating point vref = vicm = vterm = 1.12 V; the drive group keeps IHP's 1.65 V (at 1.12 V the ideal model
+  reaches only 2.617 V against the 3.0 V limit, which assumes a mid-supply reference). Output pad ideal 114/0,
+  wrong 108/6. Output pad design fault group (results/design_g1check): pad current -138 ... +120 mA in faults 0 / 1
+  (pad forced beyond the rails with the output stage enabled), DVDD back-powering as reported. The design drive
+  group did not finish here (run interrupted by a worker restart). Pushed a535e18.

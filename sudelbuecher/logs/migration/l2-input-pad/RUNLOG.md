@@ -129,3 +129,16 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   LVS match, contacts PASS; harness fork wide-custom-pads-cm @ fed8813 pad_edge_check.py --pins --absorb 4,4:
   EDGE_SUMMARY ok (2 EDGE_WARN: Metal2 VSS strips absent at the wide edges, as in the fill10_rails filler).
   Pushed 4163601 + merge of migration 5da1063.
+
+## 2026-12-02 05:54-06:15 UTC: enable test on the extracted netlist (coordinator's task of 05:54, budget 1 h)
+
+- Reproduced with the full deck (18 conditions, 0.5 pF loads) on pexlin: Vc_min down to -73.9 V, runs stopping at the
+  edge. Extraction checked: CDM diodes as in the pad netlist (area 20p, pj 42u); some large AS/PS on supply-tied
+  dummies and the pad's clamps (plausible, Magic lumps shared diffusion).
+- `save all` on run_07: iref max 13546 V. `acc_iref` is ideal (no compliance), the disabled pad takes no current:
+  iref sits at 13.5 kV in source and extracted netlist alike (meas at 0.9 us). The extracted iref has about 70 fF to
+  its neighbours (25 fF, 17.3 fF, 8.5 fF, ...), so its collapse at the enable edge kicks nodes to tens of volts.
+- Junction clamp iref -> vslot in the testbench (scripts/sim_l2/iref_clamp_diag.py): pexlin 18/18, pex with
+  cap_nmos_06v0 17/18 (ss/-40C/5.5V stops at t = 0.44 ps: the MOS-capacitor stall), source 18/18. t_on 1.06-1.60 us
+  (layout) vs 0.81-1.06 us (source). My earlier "cause = cap_nmos_06v0" held only for the unloaded testbench.
+  Pushed bab0de9 (ENABLE_DIAG.md).
