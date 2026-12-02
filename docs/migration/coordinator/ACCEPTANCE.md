@@ -280,3 +280,10 @@ Coordinator rerun: `scripts/g2slot/check_sheets.py` 12 sheets, TOTAL MISMATCHES 
 Owner (19:25): for the slot, the schematic is master; the layout follows it (s16_ctrl with level_shift_5v x8, inputs
 inverted, hv_inv_1 output buffers; keeper an open owner decision, not drawn). Until l2-slot relays out the control
 row, migration's slot_16 layout still has the ls_up_fs control row (layout behind schematic).
+
+## 2026-12-02 19:40 UTC: g2-output-pad drawn schematics (`claude/g2-output-pad`, 2 Dec 19:10) — ACCEPTED, merged
+
+Coordinator rerun: `check_sheets.py` 6 sheets (unit_r2, bias_tree_pd, d2s_mpdda_pd, d2s_sp2k, en_delay, top),
+MISMATCHES 0 (now also checks sheet pins against .subckt ports). Netlist includes the swapped level-shifter inputs
+(ae7d3e2); the output pad layout (archived wide pad) predates the swap: layout behind schematic until the pad
+strategy is decided. Keeper: open owner decision.
