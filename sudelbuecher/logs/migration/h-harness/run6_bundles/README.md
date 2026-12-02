@@ -18,5 +18,11 @@ git fetch --tags <final stage>/chipalooza_logs.bundle      # the final stage als
 git push origin chipalooza_artifacts_run6 custom_padframe_run6_tree chipalooza_logs   # plus the tag, no force
 ```
 
-Stages: `stage1-gds` (2026-12-02 00:2x UTC): GDS packed, all steps up to gds-final, extract-frame, lvs-frame,
+Stages (fetch in this order):
 lvs-verilog; extract-top (rerun), lvs-top and drc-final still running.
+- `stage2-lvs` (00:40 UTC): extract-top (rerun), lvs-top, extract-padframe, lvs-padframe done; interim RUN6_RESULTS.md
+  with the comparison to run 5. `stage2b-lvs-fix`: one line of RUN6_RESULTS.md corrected (run 5 drc-final numbers).
+- `stage3-final` (02:00 UTC 2026-12-02): FINAL. Final RUN6_RESULTS.md (comparison with run 5), README.txt marked final,
+  RUN6_CHANGES.md item 6: **drc-final not completed** (killed by a container restart in rule V4.1; not rerun on the
+  owner's word). `chipalooza_logs.bundle` carries the annotated tag `chipalooza_logs_run6_final_20261202T0151`
+  (fetch it with `git fetch stage3-final/chipalooza_logs.bundle 'refs/tags/*:refs/tags/*'`, push with `git push origin <tag>`).

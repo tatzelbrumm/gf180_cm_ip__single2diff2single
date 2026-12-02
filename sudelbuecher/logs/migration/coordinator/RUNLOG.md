@@ -161,3 +161,22 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   and drc-final. If its push is refused it delivers bundles on claude/h-harness-run6 and I push.
   Owner's local fork clone: run 5 tree was checked out in his main directory; advised to switch it back to
   custom_padframe and give run 5 its own worktree. His local artifacts_run5 worktree commit 8867432 is not on the fork.
+- 23:55 to 00:35: owner's local fork checkout sorted out (run 5 tree back into its own worktree). Rendered the two
+  wide pads for the owner (input pad accepted; output pad placed, routing in progress). 4,4 is the minimum for the
+  36.42 um unit arrays (n = 3 leaves 26 um strips). l2-input-pad: extracted typical deck 79 pass / 7 not (same
+  rows as source; BW 3.85 MHz, CM PM 62 deg; INL at 5 V and the 5 V input range fail in both; cap_nmos_06v0
+  timestep issue), told to stop; next round stretto pass. Run 6 (h-harness): stages 1, 2, 2b pushed to the fork
+  (chipalooza_artifacts_run6 4009a1d, custom_padframe_run6_tree 5e794c0, chipalooza_logs 07da7d2); lvs-top,
+  padframe, frame and verilog LVS identical to run 5; drc-final running. g1-test-decks fix 6b5a4d9 (double load
+  scaling, abstol/gmin): rerun of all decks running for acceptance.
+- 02:00 to 02:55: CHANGED_BUILD_FILES.md on fork branches wide-custom-pads and wide-custom-pads-cm (one table each,
+  no hashes). Run 6 final pushed (branches; the tag push is refused by policy, owner tags). Owner: fold the new
+  Python/Tcl files into Tim's existing build files and make targets, use Tim's custom pad support: sent to
+  padframe-fillers for after 03:00. Output pad I_Q with the real OA reference inside the limits (no change).
+  Layout rules for finalizing (klayout/ vs gds/, 5LM_METAL_RAIL widened) in L2_integration_TASK.md (90cef68).
+- 03:05: pushed padframe-fillers' fold commits (fork wide-custom-pads 54b2a33 -> d5634d0: only parse_config.py
+  changes, +189 lines, no new scripts or targets; wide-custom-pads-cm ae57686 -> fc7262a). Custom pads stay 75 x 350;
+  circuits extend under frame-placed rails-only stripes. Asked the owner: fold vs widened 5LM_METAL_RAIL.
+- 03:16 check-in (window reset 03:00): resumed l2-output-pad (finish routing / LVS, cell form on hold),
+  l2-slot (v4, hierarchy check, s16_bg), g2-input-pad (back-annotated schematics for the owner, cap timestep).
+  Still paused: l2-input-pad (stretto, after the cell-form answer), g2-output-pad, g2-slot, l1-logic-macros.
