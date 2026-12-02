@@ -151,3 +151,7 @@ p1b` on the head netlist (the committed one predates en_delay): every row passes
 (offset -8.7..13.2 mV vs -14.8..13.8 mV, limit 20) because the added devices change the random draws. Not rerun
 (2 h jobs each): tran/thd, noise, drive, pd, fault, tracking. Known limits: all transient groups use linear
 compensation caps (cap_nmos_06v0_b stalls ngspice); PSRR definitions reconciled (deck 29.3 dB min, limit 25).
+Correction (06:55): the merge commit above was created with `commit -a` while 6 deck templates of the output pad were in
+conflict, so it carried conflict markers in `templates/{tb_pd,tb_drive,tb_fault}.sch` and `templates/src/*.tb`.
+Fixed in the next commit ("Fix the merge of claude/g2-output-pad ..."): the session's versions, byte-identical to
+`claude/g2-output-pad`. No other file was affected (`git grep` for markers is empty).
