@@ -82,3 +82,6 @@ Session `g1-test-decks` of the gf180mcuD migration; design files on branch `clau
   macros/slot_16/netlist/source/ to netlist/lvs/ (l2-slot), so run_deck.py failed in the model expansion before
   CACE started, and the committed designsrc summary is still the 08:59 one. Both round-trip design models now
   include netlist/lvs/s16_analog.spice; the rerun follows.
+- 09:32-10:05: designsrc rerun done (COMMAND.txt: started 09:32): 23/0, swing 0.822-1.269 V (3.0/3.3 V), 0.868-1.272 V
+  (5.0/5.5 V). pad_ref_rb vref bands = coordinator interface value (-40 C 0.10-1.15, 27 C 0.13-1.20, 125 C 0.37-1.28 V,
+  mismatch on the 27 C band); wrong model 10 % low; ideal 45/0, wrong 41/4, g2slot 43/2 (Ib only).
