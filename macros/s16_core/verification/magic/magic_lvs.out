@@ -1,0 +1,22 @@
+[INFO] Running LVS of </home/user/gf180_cm_ip__single2diff2single/macros/s16_core/layout/s16_core.gds> vs </home/user/gf180_cm_ip__single2diff2single/macros/s16_core/netlist/source/s16_core.spice>.
+[INFO] Using SPICE/CDL netlist </home/user/gf180_cm_ip__single2diff2single/macros/s16_core/netlist/source/s16_core.spice>...
+[INFO] Extracting netlist from layout </home/user/gf180_cm_ip__single2diff2single/macros/s16_core/layout/s16_core.gds>...
+[INFO] Run netgen...
+---
+[INFO] Magic+Netgen LVS is OK, schematic/netlist and layout match!
+---
+CONGRATULATIONS! LVS is OK, schematic/netlist and layout match!
+      .-"""""-.
+    .'  _   _  '.
+   /   (o) (o)   \
+  |       <       |
+  |    \_____/    |
+   \             /
+    '.         .'
+      '-.....-'
+---
+[DONE] Bye!
+
+real	0m0.549s
+user	0m0.370s
+sys	0m0.059s
