@@ -165,20 +165,20 @@ Deck `macros/slot_16/verification/acceptance/pad_ref_rb/pad_ref_rb.yaml`; IHP so
 
 | Parameter group | Quantity | Unit | Min | Typ | Max | Conditions (beyond the defaults) |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| vcm_3v3_params | Vcm, 3.3 V | V | 1.031 |  | 1.53 | corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125; vdd 3.3 |
+| vcm_3v3_params | Vcm, 3.3 V (coordinator interface value, owner may override) | V | 1.03 |  | 1.25 | corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125; vdd 3.3 |
 | vcm_3v3_params | Supply current, without the reference | uA |  |  | 25 | corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125; vdd 3.3 |
-| vcm_3v0_params | Vcm, 3.0 V | V | 1.031 |  | 1.262 | corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125; vdd 3.0 |
+| vcm_3v0_params | Vcm, 3.0 V (coordinator interface value, owner may override) | V | 1.03 |  | 1.15 | corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125; vdd 3.0 |
 | vcm_3v0_params | Supply current, without the reference | uA |  |  | 25 | corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125; vdd 3.0 |
-| vcm_5v0_params | Vcm, 5.0 / 5.5 V (IHP band, not scaled) | V | 1.031 |  | 1.53 | corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125; vdd 5.0,5.5 |
+| vcm_5v0_params | Vcm, 5.0 / 5.5 V (coordinator interface value, owner may override) | V | 1.03 |  | 1.25 | corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125; vdd 5.0,5.5 |
 | vcm_5v0_params | Supply current, without the reference (PROPOSED 25 uA x 5.0/3.3) | uA |  |  | 38 | corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125; vdd 5.0,5.5 |
-| vref_room_params | Vref at 27 C | V | 0.47 |  | 0.51 | vdd 3.0,3.3,5.0,5.5; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp 27 |
-| vref_hot_params | Vref at 125 C | V | 0.55 |  | 0.7 | vdd 3.0,3.3,5.0,5.5; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp 125 |
-| vref_cold_params | Vref at -40 C | V | 0.35 |  | 0.5 | vdd 3.0,3.3,5.0,5.5; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40 |
+| vref_room_params | Vref at 27 C (coordinator interface value, owner may override) | V | 0.13 |  | 1.2 | vdd 3.0,3.3,5.0,5.5; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp 27 |
+| vref_hot_params | Vref at 125 C (coordinator interface value, owner may override) | V | 0.37 |  | 1.28 | vdd 3.0,3.3,5.0,5.5; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp 125 |
+| vref_cold_params | Vref at -40 C (coordinator interface value, owner may override) | V | 0.1 |  | 1.15 | vdd 3.0,3.3,5.0,5.5; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40 |
 | pd_params | Vcm, disabled | V |  |  | 0.001 | ven 0; venb 3.3; iref_on 0; vdd 3.6,5.5; corner_mos typical,ff; temp 27,125 |
 | pd_params | Vref, disabled | V |  |  | 0.001 | ven 0; venb 3.3; iref_on 0; vdd 3.6,5.5; corner_mos typical,ff; temp 27,125 |
 | pd_params | Supply current, disabled | uA |  |  | 0.1 | ven 0; venb 3.3; iref_on 0; vdd 3.6,5.5; corner_mos typical,ff; temp 27,125 |
-| mm_params | Vcm, mismatch | V | 1.2 |  | 1.32 | iterations 1..30; mismatch 1; vdd 3.3 |
-| mm_params | Vref, mismatch | V | 0.47 |  | 0.52 | iterations 1..30; mismatch 1; vdd 3.3 |
+| mm_params | Vcm, mismatch, 3.3 V (coordinator interface value, owner may override) | V | 1.03 |  | 1.25 | iterations 1..30; mismatch 1; vdd 3.3 |
+| mm_params | Vref, mismatch, 27 C band (coordinator interface value, owner may override) | V | 0.13 |  | 1.2 | iterations 1..30; mismatch 1; vdd 3.3 |
 
 Reported without limits (tracking comparison, parameters `track_*`): gain, bandwidth, usable swing, phase margin, quiescent current and the reference current itself, with the ideal 5 uA and with the slot reference, over the joint corners.
 
