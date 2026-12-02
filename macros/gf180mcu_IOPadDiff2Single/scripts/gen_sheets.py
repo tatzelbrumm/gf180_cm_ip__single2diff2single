@@ -11,7 +11,10 @@ import os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAC = os.path.dirname(HERE)
 SRC = os.path.join(MAC, 'netlist', 'source')
-SCH = os.path.join(MAC, 'schematic', 'xschem')
+SCH = os.path.join(MAC, 'schematic', 'xschem')          # the drawn sheets (scripts/draw_sheets.py) and the symbols
+# this generator's label-only drafts (connectivity-exact, one label per terminal) go to their own folder, so that they
+# never overwrite the drawn sheets; check them with SHEETS=../schematic/xschem_draft python3 check_sheets.py
+DRAFT = os.environ.get('DRAFT_DIR', os.path.join(MAC, 'schematic', 'xschem_draft'))
 PDKSYM = '/foss/pdks/gf180mcuD/libs.tech/xschem/symbols'
 
 CELLS = [  # file, subckt, {port: dir}
@@ -121,7 +124,7 @@ def write_sym(sub, ports, dirs):
         o.append('B 5 %g %g %g %g {name=%s dir=%s}' % (x - 2.5, y - 2.5, x + 2.5, y + 2.5, p, d))
     o.append('T {@symname} %d %d 0 1 0.25 0.25 {}' % (w // 2 - 5, h // 2 - 22))
     o.append('T {@name} %d %d 0 0 0.25 0.25 {}' % (-w // 2 + 5, h // 2 - 22))
-    open(os.path.join(SCH, sub + '.sym'), 'w').write('\n'.join(o) + '\n')
+    open(os.path.join(DRAFT, sub + '.sym'), 'w').write('\n'.join(o) + '\n')
     return {p: pos[p][:2] for p in ports}
 
 
@@ -234,7 +237,7 @@ def pad_symbol():
     ports = re.search(r'^\.subckt gf180_cm_io__asig_out (.*)$', t, re.M).group(1).split()
     dirs = {'PAD': 'inout', 'ana': 'out', 'nrep': 'out', 'prep': 'out'}
     pos = write_sym('gf180_cm_io__asig_out', ports, dirs)
-    f = os.path.join(SCH, 'gf180_cm_io__asig_out.sym')
+    f = os.path.join(DRAFT, 'gf180_cm_io__asig_out.sym')
     s = open(f).read().replace('K {type=subcircuit\nformat="@name @pinlist @symname"\ntemplate="name=x1"\n}',
         'K {type=subcircuit\nformat="@name @pinlist @symname"\ntemplate="name=Xpad"\n'
         'spice_sym_def="tcleval(.include [file normalize [file dirname [abs_sym_path gf180_cm_io__asig_out.sym]]'
@@ -252,7 +255,7 @@ def stdinv_symbol():
     t = re.sub(r'\n\+', ' ', open(STDINV).read())
     ports = re.search(r'^\.subckt std_inv_2 (.*)$', t, re.M).group(1).split()
     pos = write_sym('std_inv_2', ports, {'A': 'in', 'Y': 'out'})
-    f = os.path.join(SCH, 'std_inv_2.sym')
+    f = os.path.join(DRAFT, 'std_inv_2.sym')
     s = open(f).read().replace('K {type=subcircuit\nformat="@name @pinlist @symname"\ntemplate="name=x1"\n}',
         'K {type=subcircuit\nformat="@name @pinlist @symname"\ntemplate="name=XI1"\n'
         'spice_sym_def="tcleval(.include [file normalize [file dirname [abs_sym_path std_inv_2.sym]]'
@@ -262,6 +265,9 @@ def stdinv_symbol():
 
 
 def main():
+    import shutil
+    os.makedirs(DRAFT, exist_ok=True)
+    shutil.copy(os.path.join(SCH, 'xschemrc'), os.path.join(DRAFT, 'xschemrc'))
     subpins = {'gf180_cm_io__asig_out': pad_symbol(), 'std_inv_2': stdinv_symbol()}
     for fn, sub, dirs in CELLS:
         ports, devs = parse(fn, sub)
@@ -293,7 +299,7 @@ def main():
             y += hmax + 80
         sh.text('%s (gf180mcuD, 6 V devices): drawn from netlist/source/%s by scripts/gen_sheets.py, DRAFT style '
                 '(labels on every terminal); connectivity checked by scripts/check_sheets.py' % (sub, fn), 0, top - 120, 0.35)
-        sh.save(os.path.join(SCH, sub + '.sch'))
+        sh.save(os.path.join(DRAFT, sub + '.sch'))
         print('wrote', sub, len(devs), 'devices')
 
 
