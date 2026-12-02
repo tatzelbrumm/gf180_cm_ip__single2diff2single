@@ -18,3 +18,20 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
 - 22:32 coordinator's new plan: wide pads 155 x 350 um (`gf180_cm_io__asig_out_w4_4`), whole amplifier in the pad, split dropped,
   pins as in the task file. 22:50 new floorplan (FLOORPLAN.md): about 15100 um2 of cells in EL / D / EH, fits. Glue
   `level_shift_5v` uses Metal3 (rails): replaced by glue `std_inv_2` + own 4-transistor latch (to back-annotate).
+
+## 2026-12-01 / 02 (night)
+
+- 23:00-00:30 wide pad build `scripts/l2_output_pad/build_wide.py`: EL = units (`d2s_units4`: pmos_unit_array4 regenerated with a 54 um
+  channel) + `deg_r4_ab` + fold sinks; D = class-AB, switches, Miller caps, 2 kOhm stages, fold cascodes (`d2s_ncasc2`, in D1); EH =
+  mirror, bias tree, nmisc. Found: the pad's VSS tap ring (Metal1) and rail straps (Metal2) leave only two Metal1/Metal2 crossings,
+  left y 325-348 (Metal2 over the ring) and right y 210-229.5 (Metal1 under the DVDD strap, Via1 at x 73.6-73.95, Metal2 over the
+  ring); floorplan rearranged around them. Router: finer grid (0.29 um, separate wire / via clearances), multi-pass, rip-up and
+  reroute: all 39 nets routed.
+- DRC (PDK deck, deep): only coverage rules plus Metal2 spacing items (same-net slivers where a wire meets a pin line off-centre);
+  connector boxes at terminal touches added (clearance-checked), then a same-net gap closing.
+- Magic/netgen LVS against the structural reference (`lvs_ref.py`): first mismatch = the unit array's devices extracted as
+  pfet_03v3 (subcell `*_half` without Dualgate: the coordinator's new rule); fixed by flattening every placed cell.
+- Coordinator's conditions on the level shifter: same circuit as glue `level_shift_5v` (re-laid in 6 V devices, NMOS L 0.7 / PMOS
+  L 0.55 instead of the 5 V cell's 0.6 / 0.5), two glue `std_inv_2` on VDD, LVS against that netlist, fail-safe rerun on the
+  extracted pad (`sim_failsafe.py`). Placed at the top of EH; `en_3v3` reaches it along the core edge below a shortened `en_3v3_b`
+  stub. Netlist in BACKANNOTATION.md.
