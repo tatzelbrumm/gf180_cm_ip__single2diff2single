@@ -89,14 +89,28 @@ def git_info(path):
                 "uncommitted_changes": None}
 
 
-def assemble_slot(slot_src, blocks, out_gds, wrapper=None):
+def assemble_slot(slot_src, blocks, out_gds, wrapper=None, additive=False):
     if not blocks and not wrapper:
         shutil.copyfile(slot_src, out_gds)
         return
     lay = db.Layout()
     lay.read(slot_src)
     top = lay.cell("slot_16")
-    if wrapper:
+    if wrapper and additive:
+        # a slot with its own routes on the pin layers: keep every shape; move each pin label to the wrapper's
+        # position and add the wrapper's pin rectangle (wrapper shape + 2 um into the slot) on top of the slot's own
+        tg = check_slot16.pin_targets(wrapper)
+        names = {n for *_, n, _ in tg}
+        for li in lay.layer_indexes():
+            for sh in list(top.shapes(li).each()):
+                if sh.is_text() and sh.text_string in names:
+                    top.shapes(li).erase(sh)
+        for ml, ll, r, name, pt in tg:
+            sh = top.shapes(lay.layer(*ml))
+            if not any(x.is_box() and x.dbox == r for x in sh.each()):
+                sh.insert(r)
+            top.shapes(lay.layer(*ll)).insert(db.DText(name, db.DTrans(pt)))
+    elif wrapper:
         check_slot16.strip_pin_layers(lay, top)
         for ml, ll, r, name, pt in check_slot16.pin_targets(wrapper):
             top.shapes(lay.layer(*ml)).insert(r)
@@ -227,6 +241,8 @@ def main():
     ap.add_argument("--pads-src", required=True)
     ap.add_argument("--blocks")
     ap.add_argument("--wrapper")
+    ap.add_argument("--repin-additive", action="store_true",
+                    help="keep the slot's shapes on the pin layers (a slot with routes): move labels, add pin shapes")
     ap.add_argument("--pad", action="append")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -246,7 +262,7 @@ def main():
             "role": b.get("role", "circuit")}
 
     slot_out = os.path.join(out, "final", "gds", "slot_16.gds")
-    assemble_slot(a.slot_src, blocks, slot_out, a.wrapper)
+    assemble_slot(a.slot_src, blocks, slot_out, a.wrapper, a.repin_additive)
     if a.wrapper:
         prov["inputs"]["wrapper"] = {"file": os.path.abspath(a.wrapper), "sha256": sha256(a.wrapper),
                                      **git_info(a.wrapper)}
