@@ -8,7 +8,7 @@ Session `session_01XU3KH9tDeSTYVyEJmYgyyg`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 06:53; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 09:37; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -5727,12 +5727,483 @@ cd /home/user/sudel; head -8 sudelbuecher/chatlog/2026-12-01_opus_migration_g2-i
 
 </details>
 
-*[Export chat log to scratch and compare (in the cloud container).]*
+*[Export chat log to scratch and compare (in the cloud container; 11 lines of output).]*
 
 <details><summary>command</summary>
 
 ```sh
 cd /home/user/sudel/sudelbuecher/chatlog; T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg claude-opus-5-5 2>&1 | tail -2; wc -l $T 2026-12-01_opus_migration_g2-input-pad.md; diff <(head -40 2026-12-01_opus_migration_g2-input-pad.md) <(head -40 $T) | head; grep -c "^## " $T 2026-12-01_opus_migration_g2-input-pad.md
+```
+
+</details>
+
+*[Commit notes and chat log, push to sudel_buecher (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; grep -c "gmail" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; sed -i 's|vcm / vref windows for the slot. Results:|vcm / vref windows for the slot, layout back-annotation, acceptance deck (design / lincap / pexlincap). Results:|' sudelbuecher/chatlog/README.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md sudelbuecher/chatlog/README.md; git commit -q -m "logs/migration/g2-input-pad: deck rerun (design / lincap / pexlincap), RUNLOG; chatlog export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -2 | cat
+```
+
+</details>
+
+Before going on: the exported chat log contains "gmail" twice, so I'm checking what those lines are.
+
+*[Locate email occurrences and repo visibility (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; grep -n "gmail" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md | cut -c1-300; git log --oneline origin/sudel_buecher -S"gmail" -- sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md | cat; gh api repos/tatzelbrumm/gf180_cm_ip__single2diff2single --jq .private
+```
+
+</details>
+
+*[Show context of the email fragments (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; sed -n 3442p sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md | grep -o ".\{80\}gmail.\{40\}"; grep -c "cm\.hardware" sudelbuecher/chatlog/*.md | grep -v ":0"
+```
+
+</details>
+
+*[Redact email fragment from my chat log, push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; F=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; sed -i 's/cm\.hardware/<email-local-part>/g' $F; grep -c "cm\.hardware" $F; git add $F; git commit -q -m "chatlog g2-input-pad: redact the email fragment in quoted grep commands
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1
+```
+
+</details>
+
+Now the report to the coordinator. Looking up its session id from my earlier messages:
+
+*[Find coordinator session id (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -o '"name":"mcp__claude-code-remote__send_message","input":{[^}]*"session_id":"[^"]*"' /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl | grep -o '"session_id":"[^"]*"' | sort | uniq -c; grep -o 'g1-test-decks[^"]\{0,80\}session_[A-Za-z0-9]*' /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl | head -3
+```
+
+</details>
+
+*[Map session ids to roles (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl; for s in session_01XU3KH6pTLucUWETDmtd5F9 session_01XU3KH7CNTL6zGpgZqFcbwB session_01XU3KH9U1NEWfhiGHCwXezN; do echo "$s: $(grep -o "[a-z0-9-]*\` | \`[^\`]*\` | [^|]*| \`$s" $J | head -1)"; done
+```
+
+</details>
+
+*[Confirm coordinator session id (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl; grep -o '.\{120\}session_01XU3KH9U1NEWfhiGHCwXezN.\{60\}' $J | grep -v '"name":"mcp' | head -3
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Called ToolSearch (0 lines of output).  
+Set task 1 to completed.  
+Set task 5 to completed.]*
+
+I reran the acceptance deck on the back-annotated netlist with the fixed templates: 86 of the 92 result rows pass, and every row now has a value. The 6 fails are the input-window limit questions already open, not circuit faults.
+
+**Why it took two runs.** The full run on the design hung for two hours inside the enable test, because ngspice-47 stalls on the MOS load capacitors (`cap_nmos_06v0`), and was stopped by the time limit. So I split it:
+- **Design, all groups except enable and step:** 77 pass, 6 fail, none without a value (447 s).
+- **Enable and step on `lincap`** (the source netlist with the two load caps made linear): 9 of 9 pass. Enable time is 0.96–1.27 µs (limit 3 µs), settling at most 328 ns (limit 1 µs). Output common-mode deviation during the step is at most 46.2 mV against 50 mV, the closest margin in the deck.
+
+**The six fails** all come from the deck holding vcm at 1.2 V:
+
+| Fail | Worst case | Limit |
+| --- | --- | --- |
+| INL, 3.3 V group | 43.3 mV (3.0 V, ss, −40 °C) | 2 mV |
+| INL, 5 V group | 19.9 mV (5.5 V, ss, 125 °C) | 2 mV |
+| Input range, 3.3 V | 0.186 / 0.840 V | ≤ 0.1 / ≥ 1.0 V |
+| Input range, 5 V (proposed limits) | 0.310 / 1.239 V | ≤ 0.152 / ≥ 1.515 V |
+
+The common-mode phase margin fail from the first run is gone now that the deck sets the 0.5 pF load correctly: 70.9–79.2° against a 55° limit.
+
+**Extracted layout (`pexlincap`).** The step test passes 4 of 4. The enable test does not work even with linear caps:
+- **No value in 7 of 18 conditions:** six stop at the enable edge with "Timestep too small", one of them at a CDM diode node of the pad. I stopped the seventh by hand after 22 minutes of CPU.
+- **The 11 that finished:** enable time 0.69–1.16 µs, but output common-mode dips to as low as −16.9 V, which is not physical.
+
+The problem isn't at the load caps, and I haven't dug further. I suggested it belongs to l2-input-pad or g1-test-decks.
+
+**Fixes along the way:**
+- My first `pexlincap` run failed because the replacement cap was named `C4`, a name the extraction already uses. `scripts/sim/make_lincap.py` now names them `Clin_*`.
+- The fault test reports 1.6–3.9 kA of pad current in one case. That's an artifact of the deck's test bench: an ideal source drives the pad's protection diode into a supply held at 0 V. The row has no limit; I asked the coordinator to pass this to g1-test-decks.
+
+**Committed and pushed:**
+- `claude/g2-input-pad` at `c62b1e6`: results for all three runs, the deck section of `docs/migration/g2-input-pad/SUMMARY.md` (including the simulator-limit note and rerun commands), and the README.
+- `sudel_buecher`: notes in `logs/migration/g2-input-pad/deck_v5/`, the RUNLOG entry, and the re-exported chat log.
+- The coordinator has the deck numbers, the pexlincap problem, and the corrected commit id (`03ff971`).
+
+**Privacy issue in a public repository.** My chat-log exports contained the local part of your email address, in grep commands from my earlier privacy checks; the full address does not appear. I redacted my file in a new commit, but two earlier commits on `sudel_buecher` still contain it. Removing it from history would need a force-push, which I'm not allowed to do, so that's your call. The chat logs of g2-output-pad, l1-passives and a November session also contain it; those aren't mine to edit.
+
+## Turn 28 — 2026-12-02 09:10
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator reports that `migration` now has g1-test-decks' fixes for the extracted enable stall and the fault bench. Merging `migration` and rerunning.
+
+*[Merge migration into the branch (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git status --short | head -5; git fetch -q origin migration && git merge --no-edit FETCH_HEAD 2>&1 | tail -3; git log --oneline -3 | cat; git diff HEAD~1 --stat | tail -15
+```
+
+</details>
+
+*[Check what the merge changed for this macro (in the cloud container; 153 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git diff HEAD~1 --stat -- macros/gf180mcu_IOPadSingle2Diff scripts/acceptance | cat; python3 macros/gf180mcu_IOPadSingle2Diff/scripts/sim/make_lincap.py; git status --short
+```
+
+</details>
+
+The merge is clean. The extraction changed, so `pexlincap` was regenerated; the source netlists are unchanged. Running all three deck runs in the background:
+
+*[Rerun deck: lincap, pexlincap, design (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; export PDK_ROOT=/foss/pdks PDK=gf180mcuD; D=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml; for m in lincap pexlincap; do s=$SECONDS; timeout 2400 python3 scripts/acceptance/run_deck.py $D --model $m -p enable_params tran_params -j 4 > /var/tmp/deck_$m.log 2>&1; echo "$m exit $? after $((SECONDS-s)) s"; done; s=$SECONDS; timeout 3600 python3 scripts/acceptance/run_deck.py $D --model design -p dc_3v3_params dc_5v0_params dc_iref_params range_params window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params -j 4 > /var/tmp/deck_design4.log 2>&1; echo "design exit $? after $((SECONDS-s)) s"
+```
+
+</details>
+
+While that runs, I'm gathering the acceptance commands. Checking the format the coordinator uses:
+
+*[Look at the coordinator's ACCEPTANCE file format (in the cloud container; 70 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git show ae8a534 --stat | cat | head -12; F=$(git show ae8a534 --name-only --format= | head -1); sed -n 1,60p $F
+```
+
+</details>
+
+*[Recall commands for back-annotation checks (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher/logs/migration/g2-input-pad; ls v5_backannotated; head -5 v5_backannotated/typical.txt; head -3 v5_backannotated/loopsweep.txt; head -3 v5_backannotated/mc100_3v3.txt; grep -n "v5_backannotated\|typical.txt" RUNLOG.md | head
+```
+
+</details>
+
+*[Find commands that produced v5 outputs (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl; grep -o '"command":"[^"]*v5_backannotated[^"]*"' $J | head -8 | cut -c1-700
+```
+
+</details>
+
+I have the back-annotation commands. Waiting for the deck runs:
+
+*[Wait for lincap and pexlincap results (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+F=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/tasks/byxuz6c3p.output; until grep -q pexlincap $F; do sleep 15; done; cat $F; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results; for m in lincap pexlincap; do echo "$m: pass $(grep -c 'Pass ✅' $m/summary.md) fail $(grep -c 'Fail ❌' $m/summary.md) error $(grep -c 'Error ❗' $m/summary.md)"; done; grep -E "Pass|Fail|Error" pexlincap/summary.md | python3 -c "
+import sys
+for l in sys.stdin:
+    c=[x.strip() for x in l.split('|')]; print(' | '.join([c[1],c[5],c[7],c[8],c[9],c[10]]))"
+```
+
+</details>
+
+The iref compliance clamp fixed the extracted enable test: `pexlincap` now passes 9 of 9 (enable time 1.06–1.60 µs, no unphysical dips). Waiting for the design run.
+
+*[Wait for design deck and summarize (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+F=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/tasks/byxuz6c3p.output; until grep -q "design exit" $F; do sleep 20; done; cat $F; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results; for m in design lincap; do echo "$m: pass $(grep -c 'Pass ✅' $m/summary.md) fail $(grep -c 'Fail ❌' $m/summary.md) error $(grep -c 'Error ❗' $m/summary.md) skip $(grep -c 'Skip' $m/summary.md)"; done; grep -E "Fail|Error|fault|Enable time|Settling|CM deviation|glitch" design/summary.md lincap/summary.md | python3 -c "
+import sys
+for l in sys.stdin:
+    c=[x.strip() for x in l.split('|')]
+    if len(c)>10: print(c[0][:6], ' | '.join([c[1][:50],c[5],c[7],c[8],c[9],c[10]]))"; cat design/parameters/fault_params.md | sed -n 3,30p | cut -c1-120
+```
+
+</details>
+
+Counts: design 77 pass and 6 fail (unchanged), `lincap` 9 pass, `pexlincap` 9 pass. Fault 2 now reads 2.5–4.7 mA through the 1 kΩ. Updating SUMMARY.md:
+
+*[Update SUMMARY.md with post-merge deck results (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'E'
+p='docs/migration/g2-input-pad/SUMMARY.md'
+s=open(p).read()
+a=s.index('**Extracted netlist (`pexlincap`)'); b=s.index('## 3. Enable and power down')
+new='''**Extracted netlist (`pexlincap`): 9 of 9 pass** (`run_deck.py <deck> --model pexlincap -p enable_params tran_params
+-j 4`, 147 s, `results/pexlincap/summary.md`; the same linear-cap substitution on l2-input-pad's Magic extraction, the
+linear caps named `Clin_*` because the extraction's own `C<n>` names are taken). Enable time 1.06 .. 1.60 us (limit
+3 us), output CM glitch -0.12 .. +0.52 V, end value 0.500 .. 0.501 V; settling to 1 % 184 .. 429 ns (1 us), overshoot
+0 %, CM deviation during the step <= 45.2 mV (50 mV). Before g1-test-decks' iref compliance clamp
+(`scripts/acceptance/iref_source.spice`, merged from `migration` 74fedad) 7 of the 18 enable conditions had no value
+(`Timestep too small` at the enable edge) and others showed output CM dips to -16.9 V; the clamp removed both
+(diagnosis: l2-input-pad `ENABLE_DIAG.md`). The earlier run is in the notes (`deck_v5/pexlincap_enable.txt`).
+
+**Fault group.** With the pad source behind 1 kOhm (g1-test-decks, 74fedad) fault 2 (ring off, pad forced to vdd)
+draws 2.5 .. 4.7 mA into the unpowered ring (before: 1.6 .. 3.9 kA from an ideal source); fault 3 (ring floating)
+back-powers DVDD to 2.74 .. 5.07 V through the pad diodes at 2.7 .. 5.1 uA; both outputs stay below 1.1 uV in
+faults 2 and 3 (`results/design/parameters/fault_params.md`). Report-only rows.
+
+'''
+s=s[:a]+new+s[b:]
+s=s.replace('| design | all except `enable`, `tran` (17 groups) | `run_deck.py <deck> --model design -p dc_3v3_params ... track_ref_5v0_params -j 3`, 447 s |','| design | all except `enable`, `tran` (17 groups) | `run_deck.py <deck> --model design -p dc_3v3_params ... track_ref_5v0_params -j 4`, 333 s |')
+s=s.replace('| lincap | `enable`, `tran` | `run_deck.py <deck> --model lincap -p enable_params tran_params -j 4`, 69 s |','| lincap | `enable`, `tran` | `run_deck.py <deck> --model lincap -p enable_params tran_params -j 4`, 84 s |')
+s=s.replace('python3 scripts/acceptance/run_deck.py $D --model pexlincap -p enable_params tran_params -j 4   # stops on one condition','python3 scripts/acceptance/run_deck.py $D --model pexlincap -p enable_params tran_params -j 4   # 2.5 min')
+s=s.replace('fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params -j 3   # 8 min','fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params -j 4   # 6 min')
+open(p,'w').write(s)
+E
+grep -n "Deck \`gf180mcu_IOPadSingle2Diff.yaml\` as merged\|Together: of 92\|333 s\|84 s\|# 6 min\|2.5 min" docs/migration/g2-input-pad/SUMMARY.md | cut -c1-150
+```
+
+</details>
+
+*[Adjust deck provenance sentence (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; sed -i '115s|(last deck commit d38d53c, with the template fixes of|(after the merge of 74fedad: template fixes of 6b5a4d9 and the|' docs/migration/g2-input-pad/SUMMARY.md; sed -n 115,118p docs/migration/g2-input-pad/SUMMARY.md
+```
+
+</details>
+
+*[Fix provenance text, stage results (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'E'
+p='docs/migration/g2-input-pad/SUMMARY.md'
+s=open(p).read()
+old=s[s.index('Deck `gf180mcu_IOPadSingle2Diff.yaml` as merged'):s.index('Netlist: v5 (back-annotated).')]
+s=s.replace(old,'Deck `gf180mcu_IOPadSingle2Diff.yaml` as merged from `migration` 74fedad (template fixes of 6b5a4d9: `cload` no longer\nscaled twice, default `abstol`/`gmin`; iref compliance clamp; fault 2 / 3 through 1 kOhm). ')
+open(p,'w').write(s)
+E
+sed -n 113,127p docs/migration/g2-input-pad/SUMMARY.md | cut -c1-160; git add -A docs/migration/g2-input-pad/SUMMARY.md macros/gf180mcu_IOPadSingle2Diff/netlist/sim macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/design macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/lincap macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pexlincap; git status --short | head -20
+```
+
+</details>
+
+*[Test design enable/tran with clamp, 15 min cap (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; export PDK_ROOT=/foss/pdks PDK=gf180mcuD; s=$SECONDS; timeout 900 python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model design -p enable_params tran_params -j 4 --tag clampcheck > /var/tmp/deck_design_clamp.log 2>&1; echo "exit $? after $((SECONDS-s)) s"; pkill -x ngspice; ls macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/ | grep clamp
+```
+
+</details>
+
+*[Wait for clamp check result (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+F=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/tasks/bi3afzl6u.output; until grep -q "exit" $F; do sleep 15; done; cat $F; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; ls results | grep clamp; R=$(ls -d _work/design/runs/RUN_* | tail -1); echo $R; for g in enable_params tran_params; do echo "$g: done $(ls $R/parameters/$g/run_*/*.data 2>/dev/null | wc -l) of $(ls -d $R/parameters/$g/run_* 2>/dev/null | wc -l)"; done
+```
+
+</details>
+
+Over 10 minutes, where `lincap` needs 84 s: the stall looks unchanged. Checking progress:
+
+*[Check clamp-check progress (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; R=$(ls -d _work/design/runs/RUN_* | tail -1); echo $R; for g in enable_params tran_params; do echo "$g: done $(ls $R/parameters/$g/run_*/*.data 2>/dev/null | wc -l) of $(ls -d $R/parameters/$g/run_* 2>/dev/null | wc -l)"; done; for p in $(pgrep -x ngspice); do d=$(readlink /proc/$p/cwd); echo "$(basename $(dirname $d))/$(basename $d) $(ps -o time= -p $p) $(grep -hE 'corner_mos|^temp|^vdd:' $d/conditions.yaml | awk '{print $2}' | tr '\n' ' ')"; done
+```
+
+</details>
+
+*[Wait for timeout and record progress (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+F=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/tasks/bi3afzl6u.output; until grep -q "exit" $F; do sleep 15; done; cat $F; pgrep -x ngspice | wc -l; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; ls _work/; ls -d _work/*/runs/RUN_* | tail -2; R=$(ls -d _work/design/runs/RUN_* | tail -1); ls $R/parameters/; for g in enable_params tran_params; do echo "$g: data files $(find $R/parameters/$g -name '*.data' 2>/dev/null | wc -l), run dirs $(ls -d $R/parameters/$g/run_* 2>/dev/null | wc -l)"; done
+```
+
+</details>
+
+*[Count finished conditions in clamp check (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; R=$(ls -d _work/design_clampcheck/runs/RUN_* | tail -1); echo $R; for g in enable_params tran_params; do echo "$g: finished $(find $R/parameters/$g -name '*.data' 2>/dev/null | wc -l) of $(ls -d $R/parameters/$g/run_* 2>/dev/null | wc -l) started"; done; ls results | grep clamp; grep -c "" $R/../../../../results/lincap/parameters/tran_params.md 2>/dev/null; grep -c "^| run_" results/lincap/parameters/enable_params.md results/lincap/parameters/tran_params.md
+```
+
+</details>
+
+*[Tabulate design enable results with clamp (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; R=$(ls -d _work/design_clampcheck/runs/RUN_* | tail -1)/parameters/enable_params; python3 - $R <<'E'
+import sys,glob,os
+rows=[]
+for d in sorted(glob.glob(sys.argv[1]+'/run_*')):
+    v=open(glob.glob(d+'/*.data')[0]).read().split()
+    c={l.split(':')[0]:l.split(':')[1].strip().strip("'") for l in open(d+'/conditions.yaml') if ':' in l}
+    rows.append((os.path.basename(d),c['corner_mos'],c['temp'],c['vdd'],*[float(x) for x in v]))
+for r in rows: print(r[0],r[1],r[2],r[3],' t_on %.3f us vcmax %.3f vcmin %.3f vd %.4f iio %.1f uA'%(r[4]*1e6,r[5],r[6],r[7],r[8]*1e6))
+import numpy as np
+a=np.array([r[4:] for r in rows])
+print('t_on %.3f..%.3f us, vc_max %.3f..%.3f, vc_min %.3f..%.3f, vd %.4f..%.4f, iio %.1f..%.1f uA'%(a[:,0].min()*1e6,a[:,0].max()*1e6,a[:,1].min(),a[:,1].max(),a[:,2].min(),a[:,2].max(),a[:,3].min(),a[:,3].max(),a[:,4].min()*1e6,a[:,4].max()*1e6))
+E
+ls -la --time-style=+%T $R/run_00/*.data $R/run_17/*.data | awk '{print $6,$7}'; head -2 $R/../../flow.log 2>/dev/null
+```
+
+</details>
+
+*[Print raw enable data per condition (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; R=$(ls -d _work/design_clampcheck/runs/RUN_* | tail -1)/parameters/enable_params; for d in $R/run_*; do echo "$(basename $d) $(grep -hE 'corner_mos|^temp|^vdd:' $d/conditions.yaml | awk '{print $2}' | tr -d "'" | tr '\n' ' ') | $(cat $d/*.data)"; done
+```
+
+</details>
+
+Those "finished" enable runs wrote only zeros, so they failed rather than finished. Checking why:
+
+*[Read error of a failed design enable run (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; R=$(ls -d _work/design_clampcheck/runs/RUN_* | tail -1)/parameters/enable_params/run_07; grep -v "Pd_max\|IKR" $R/ngspice_stderr.out | head -12; tail -5 $R/ngspice_stdout.out
+```
+
+</details>
+
+*[Record clamp check in SUMMARY and notes (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'E'
+p='docs/migration/g2-input-pad/SUMMARY.md'
+s=open(p).read()
+old="(l2-input-pad found the same). "
+assert old in s
+s=s.replace(old, old+"""Rechecked after the iref clamp (`run_deck.py <deck> --model design -p enable_params
+tran_params -j 4 --tag clampcheck`, stopped after 15 min, `/var/tmp/deck_design_clamp.log`, notes `deck_v5/clampcheck.txt`):
+all 18 enable conditions now abort at t = 0.9 ns (`Timestep too small ... trouble with node "vcm#branch"`) instead of
+hanging, and none of the 36 tran conditions finished (four ran 7.5 min of CPU each); `lincap` does both groups in 84 s.
+So the clamp does not remove this limit on the design. """,1)
+open(p,'w').write(s)
+E
+N=/home/user/sudel/sudelbuecher/logs/migration/g2-input-pad/deck_v5; A=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; R=$(ls -d $A/_work/design_clampcheck/runs/RUN_* | tail -1)
+{ echo "# design, enable/tran after the iref clamp (migration 74fedad), stopped by timeout 900 s; run $R"; for d in $R/parameters/enable_params/run_*; do echo "enable $(basename $d) $(grep -hE 'corner_mos|^temp|^vdd:' $d/conditions.yaml | awk '{print $2}' | tr -d "'" | tr '\n' ' ') | $(grep -ho 'Timestep too small.*' $d/ngspice_stderr.out | head -1)"; done; echo "tran: $(find $R/parameters/tran_params -name '*.data' | wc -l) of $(ls -d $R/parameters/tran_params/run_* | wc -l) finished"; } > $N/clampcheck.txt
+mkdir -p $N/after_clamp; cp /var/tmp/deck_design4.log /var/tmp/deck_lincap.log /var/tmp/deck_pexlincap.log /var/tmp/deck_design_clamp.log $N/after_clamp/; cp $A/results/design/parameters/fault_params.md $N/after_clamp/; head -3 $N/clampcheck.txt; tail -1 $N/clampcheck.txt; rm -rf $A/results/design_clampcheck; git status --short | grep -v "^M " | head
+```
+
+</details>
+
+*[Commit and push post-merge deck results (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; sed -i 's|all 18 enable conditions now abort at t = 0.9 ns (|all 18 enable conditions now abort within the first nanosecond (|' docs/migration/g2-input-pad/SUMMARY.md; grep -c "first nanosecond" docs/migration/g2-input-pad/SUMMARY.md; git add docs/migration/g2-input-pad/SUMMARY.md; git commit -q -m "g2-input-pad: deck rerun after merging migration 74fedad (iref clamp, fault through 1 kOhm)
+
+design (all groups but enable/tran) 77 pass / 6 fail (window limit questions);
+lincap enable+tran 9/9; pexlincap enable+tran 9/9 (the clamp removed the
+extracted-netlist enable stall). Fault 2 now 2.5 .. 4.7 mA. On the design with
+cap_nmos_06v0, enable still aborts in the first ns and tran does not finish:
+simulator limit unchanged. pexlincap regenerated from the new extraction.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg" && git push origin claude/g2-input-pad 2>&1 | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+Pushed `a3435f9`. Before sending the acceptance commands, I'm checking that the sheet round trip still passes after the merge:
+
+*[Verify round trip and one typical check post-merge (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; export USER=root PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 -I scripts/gen_xschem.py > /dev/null 2>&1; python3 -I scripts/check_xschem.py 2>&1 | tail -3; git status --short; cd scripts/sim; timeout 300 python3 dc.py 3.3 typical 27 1.12 0.65 2>&1 | tail -1 | cut -c1-200
+```
+
+</details>
+
+Round trip 8/8, the sheet generator leaves the tree clean, and the typical DC check reproduces exactly. Updating RUNLOG and chat log, then reporting.
+
+*[RUNLOG, chat log export, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; cat >> sudelbuecher/logs/migration/g2-input-pad/RUNLOG.md <<'E'
+- Coordinator: migration has g1-test-decks' iref compliance clamp and fault 2/3 through 1 kOhm. Merged migration
+  (217993d, clean); pexlincap regenerated from l2-input-pad's new extraction. Rerun (deck_v5/after_clamp/):
+  lincap enable+tran 9/9 (84 s); pexlincap enable+tran 9/9 (147 s; enable 1.06 .. 1.60 us, CM glitch -0.12 .. +0.52 V,
+  the clamp removed the extracted enable stall); design without enable/tran 77 pass / 6 fail / 0 error (333 s, same 6
+  window fails); fault 2 now 2.5 .. 4.7 mA. Design enable/tran with the clamp (--tag clampcheck, 15 min cap): enable
+  18/18 abort in the first ns (Timestep too small, vcm#branch), tran 0/36 finished: cap_nmos_06v0 limit stands
+  (deck_v5/clampcheck.txt). Committed a3435f9. Round trip 8/8 and dc.py 3.3 typical reproduce after the merge.
+E
+T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg claude-opus-5-5 | tail -1; sed -i 's/cm\.hardware/<email-local-part>/g' $T; grep -c "cm\.hardware\|@gmail\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: deck rerun after the iref clamp, clamp check on the design; chatlog export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1
 ```
 
 </details>

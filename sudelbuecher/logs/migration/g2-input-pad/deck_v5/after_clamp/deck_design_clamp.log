@@ -1,0 +1,1 @@
++ cace /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml -s schematic -j 4 --run-path /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/_work/design_clampcheck/runs --no-progress-bar --nofail -p enable_params tran_params --no-plot

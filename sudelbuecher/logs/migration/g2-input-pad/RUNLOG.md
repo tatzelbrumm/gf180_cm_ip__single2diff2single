@@ -95,3 +95,10 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
 - Fault group, fault 2: 1.6 .. 3.9 kA pad current = ideal pad source into the forward pad diode, DVDD 1 mOhm to 0 V.
   Bench artifact, report-only row (deck_v5/fault_params_design.md).
 - Committed c62b1e6 (results design / lincap / pexlincap, SUMMARY.md deck section, README).
+- Coordinator: migration has g1-test-decks' iref compliance clamp and fault 2/3 through 1 kOhm. Merged migration
+  (217993d, clean); pexlincap regenerated from l2-input-pad's new extraction. Rerun (deck_v5/after_clamp/):
+  lincap enable+tran 9/9 (84 s); pexlincap enable+tran 9/9 (147 s; enable 1.06 .. 1.60 us, CM glitch -0.12 .. +0.52 V,
+  the clamp removed the extracted enable stall); design without enable/tran 77 pass / 6 fail / 0 error (333 s, same 6
+  window fails); fault 2 now 2.5 .. 4.7 mA. Design enable/tran with the clamp (--tag clampcheck, 15 min cap): enable
+  18/18 abort in the first ns (Timestep too small, vcm#branch), tran 0/36 finished: cap_nmos_06v0 limit stands
+  (deck_v5/clampcheck.txt). Committed a3435f9. Round trip 8/8 and dc.py 3.3 typical reproduce after the merge.
