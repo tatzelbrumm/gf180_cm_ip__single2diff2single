@@ -141,3 +141,9 @@ counts per pad, no overlap, ring breaks, abutment check, n = 4, lighter rails ce
 pad's GDS) follow as new commits. Resumed: `l2-output-pad`, `l2-input-pad` (whole amplifiers in the wide pads, the
 slot split dropped), `h-harness` (test build on `wide-custom-pads-cm`). Still paused: the schematic, primitive,
 logic and slot sessions (called only when needed), `l2-slot`.
+
+**2026-12-02 03:40 UTC.** Owner confirmed the wide `5LM_METAL_RAIL` drawing (ring at full 155 um width, ring width
+unchanged); written into `docs/launch/L2_integration_TASK.md`. g2-output-pad: enable tests on a linear-cap model
+(`cap_nmos_06v0_b` stalls the disabled-state transient): t_on, ring current, glitch_max pass; glitch_min -331..-450 mV
+fails against -400 mV (ss all, typical -40 C at 5.0/5.5 V). Cause: the NMOS output fingers sink before vabn/vcn2 settle.
+Coordinator told the session to fix it with a delayed SA/SB clamp release, then rerun.
