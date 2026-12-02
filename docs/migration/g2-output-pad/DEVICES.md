@@ -97,6 +97,7 @@ in 6 V devices; the output stage is the pad's own output block with one replica 
 | Xd.XC2.XMb | pfet_06v0 | x gn sb sb | 20 | 1 | 2 | 5.08 | 5.36 | 1.56 / 1.56 | G1 |
 | Xt.XTGN | nfet_06v0 | iref en_hv ni vss | 2 | 0.7 | 1 | 5 | 5 | 0.01 / 0.01 |  |
 | Xt.XTDN | nfet_06v0 | ni en_b vss vss | 1 | 0.7 | 1 | 1.07e-08 | 1.07e-08 | 1.01 / 1.01 |  |
+| Xt.XTDI | nfet_06v0 | iref en_b vss vss | 1 | 0.7 | 1 | 1.08e-08 | 1.07e-08 | 1.02 / 1.02 |  |
 | Xt.XNI | nfet_06v0 | ni ni vss vss | 6 | 6 | 1 | 5 | 5 | 1.01 / 1.01 | G13 |
 | Xt.XNBP | nfet_06v0 | vbp ni vss vss | 6 | 6 | 1 | 5.07 | 5.2 | 2.10 / 4.30 | G13 |
 | Xt.XNBPC | nfet_06v0 | vbpc ni vss vss | 2.4 | 6 | 1 | 2.05 | 2.1 | 1.45 / 3.64 | G13 |
