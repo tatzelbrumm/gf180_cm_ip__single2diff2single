@@ -10,9 +10,10 @@ The design was run in parts (`--tag`) so that each run stays inside the 2-hour l
 | `design_p1` | design (schematic) | DC, range, AC | XTDI, no en_delay. **Use for the AC rows.** Its IqP / IqN / Imin are ONE finger each (before the multipliers): use `design_p1b` |
 | `design_p1b` | design | dc_*, range, mm (Monte Carlo) | XTDI, no en_delay; probe multipliers probe_kp = 10, probe_kn = 6. **Use for DC and mismatch** |
 | `design_p2` | design | tran, thd, noise, drive, pd, mm | XTDI, no en_delay. **Use for noise only**: tran / thd stalled on the MOS caps (see below), drive had spurious saturated states, pd had no operating point in about half the runs, mm IqP is one finger |
-| `design_p2b` | design | drive_*, pd_* | with en_delay; drive sweeps outward from 0, pd rshunt 1e12 (templates, commit after c864f89) |
+| `design_p2c` | design | drive_*, pd_* | with en_delay; drive sweeps outward from 0 (30 steps, read at 0.999 vdbig), pd rshunt 1e12, abstol 1e-12 in drive / pd / fault (da9afd6). (A run p2b with the first fixes still lost the 5 V drive end point and a third of the pd states; not kept.) |
 | `linc_p2l` | design with linear Miller caps | tran, thd | with en_delay |
-| `design_p3` | design | fault, track_*_3v3 | with en_delay; tracking AC first and DC outward from 0, fault rshunt 1e12 (c864f89) |
+| `design_p3` | design | fault, track_*_3v3 | with en_delay; tracking AC first and DC outward from 0 (c864f89). **Use for tracking**; fault 47 / 48 |
+| `design_p3b` | design | fault | fault abstol 1e-12 (da9afd6) |
 | `design_p4` | design | track_*_5v0 | as p3 |
 | `linc` | design with linear Miller caps | enable_* | **before** the enable sequencing: Glitch_min fails (-331 .. -450 mV) |
 | `linc_dly` | design with linear Miller caps | enable_* | with en_delay (delayed release of SA / SB / SABP / SABN): all pass |
