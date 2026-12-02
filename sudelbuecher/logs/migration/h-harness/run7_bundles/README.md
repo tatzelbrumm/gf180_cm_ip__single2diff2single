@@ -18,4 +18,5 @@ git fetch --tags <final stage>/chipalooza_logs.bundle      # the final stage als
 git push origin chipalooza_artifacts_run7 custom_padframe_run7_tree chipalooza_logs   # plus the tag, no force
 ```
 
-Stages (fetch in this order): none yet; three earlier stage1-gds were withdrawn as the pads and the slot changed during the run.
+Stages (fetch in this order; earlier stage1-gds sets were withdrawn as the pads and the slot changed during the run):
+- `stage1-gds-lvs` (12:40 UTC): GDS packed (final and pre-fill), all steps but drc-final, results table vs run 6.
