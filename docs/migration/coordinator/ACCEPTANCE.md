@@ -196,3 +196,13 @@ The pad's LVS reference (`write_lvs_netlist.py`) was hand-transcribed; now prove
 dummies / series / parallel reductions on both sides (all listed), netgen: 68 = 68 devices, "Circuits match uniquely",
 EQUIV: MATCH (coordinator rerun, identical). Negative tests (x/y swap, en_3v3_b tied to en_3v3) report MISMATCH.
 With the 04:25 layout LVS this closes layout = design for the input pad.
+
+## 2026-12-02 09:45 UTC: l2-slot complete slot_16 (`claude/l2-slot`, 2 Dec 09:26) — ACCEPTED, merged
+
+Control row (50 glue cells, final s16_ctrl, ls_up_fs in/in_b), pad nets, RB0..RB3, XPDV/XPDR (l2s_pd), XDO0..11
+(l2s_do), supply straps. Coordinator rerun on the committed GDS (no rebuild; the last three rebuilds were XOR 0):
+slot_16 KLayout DRC 743 rules, violations {}; check_box PASS; slot_16 LVS `lvs_compare.py`: COMPARISON MATCH with the
+four intended joined pins (en_3v3 pair, en_3v3_b pair, s16_an_0_vcm + s16_an_1_vref, vss_3v3 + vss_5v0 via
+substrate); s16_ctrl DRC {} and "Netlists match"; `lvs_equiv_all.sh` against migration's netlists: slot and ctrl
+EQUIV MATCH, negatives N1..N5 all MISMATCH. This replaces the 05:10 slot LVS acceptance (builder-written reference).
+Open: control row not extracted / simulated at layout level.
