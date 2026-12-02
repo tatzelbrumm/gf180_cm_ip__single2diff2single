@@ -95,3 +95,15 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
 - Fault group, fault 2: 1.6 .. 3.9 kA pad current = ideal pad source into the forward pad diode, DVDD 1 mOhm to 0 V.
   Bench artifact, report-only row (deck_v5/fault_params_design.md).
 - Committed c62b1e6 (results design / lincap / pexlincap, SUMMARY.md deck section, README).
+- Coordinator: migration has g1-test-decks' iref compliance clamp and fault 2/3 through 1 kOhm. Merged migration
+  (217993d, clean); pexlincap regenerated from l2-input-pad's new extraction. Rerun (deck_v5/after_clamp/):
+  lincap enable+tran 9/9 (84 s); pexlincap enable+tran 9/9 (147 s; enable 1.06 .. 1.60 us, CM glitch -0.12 .. +0.52 V,
+  the clamp removed the extracted enable stall); design without enable/tran 77 pass / 6 fail / 0 error (333 s, same 6
+  window fails); fault 2 now 2.5 .. 4.7 mA. Design enable/tran with the clamp (--tag clampcheck, 15 min cap): enable
+  18/18 abort in the first ns (Timestep too small, vcm#branch), tran 0/36 finished: cap_nmos_06v0 limit stands
+  (deck_v5/clampcheck.txt). Committed a3435f9. Round trip 8/8 and dc.py 3.3 typical reproduce after the merge.
+- Coordinator accepted g2-input-pad by rerun and merged it. Then: g1-test-decks' fallback fix on migration (145d268);
+  merged (fast-forward to 460b72b), reran design (17 groups, 340 s), lincap and pexlincap enable+tran (82 / 151 s):
+  counts unchanged (77/6/0, 9, 9); all per-condition tables identical except window_5v0 run_05 (ff, 5.5 V, -40 C)
+  Vin_min 0.000 -> 0.758 V: template artifact, err crosses 1 mV inside the first sweep step (1.145 mV at u = -0.758,
+  0.964 mV at -0.748), meas "out of interval", fallback sets the centre. deck_v5/fallback/. Committed b3fa81d.
