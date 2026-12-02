@@ -224,3 +224,43 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   s16_analog LVS is void as a design check; references now to be generated from the design netlists. The input pad's
   reference was also hand-transcribed; now proven equivalent. Output pad already had lvs_equiv.py.
 - g1-test-decks: pad_ref_rb vcm limits to the coordinator window, round-trip design model, first-interval range edge.
+
+## 2026-12-02 09:20–11:20 UTC
+
+- Merged after rerun: g1-test-decks (vcm/vref interface windows in pad_ref_rb, round-trip design models 23/0,
+  edge interpolation); l2-slot complete slot_16 (control row, pad nets, pull-downs; references now in netlist/lvs/
+  after its write_ref had overwritten the design-netlist path; equivalence MATCH + 5 negatives; pin fix 0.015 um);
+  l2-output-pad final pad (155 um), PDK-cell copy fix, DVSS/VSS separation (ISOSUB); g2-output-pad back-annotation
+  1/2; l1-nmos-arrays BN fix.
+- Coordinator error: an ACCEPTANCE entry for l2-slot said "merged" before the merge (conflict); corrected in place.
+- Fork: new branches absorb-fill10 (one file vs Tim's main fd1c3ba) and absorb-fill10-example; plain-text examples
+  for the owner (unmodified config: generated files identical; absorb=4,4: only gen_padframe.tcl changes).
+- vref interface window set from the input pad's working range. Owner items: vcm constant vs rising, replica Ib,
+  control currents, output pad offset sigma 8.2 mV vs +-20 mV, 135 um pads.
+- h-harness run 7 restarted 11:06 UTC with both real pads (DVSS separate); drc-final ~15:40 UTC.
+
+## 2026-12-02 11:20–13:20 UTC
+
+- Merged after rerun: l2-output-pad ISOSUB sub-cell (h-harness's ISOSUB-loss finding later withdrawn: stale .gz).
+- Fork, new one-topic branches from Tim's main: magic-extract-locking ("locking disable" in magic/run_extract_*.sh;
+  extraction with both real pads needed > 1024 open files), gds-final-gzip-force (gzip -f in
+  run_gen_filled_final_gds.sh; a rerun kept the old final .gds.gz).
+- Run 7 stage 1 (GDS + LVS): pads and slot XOR 0 vs package, chip LVS 508 = 508 devices, both pads match at cell
+  level; drc-final since ~12:20, due ~16:50 UTC. Hand-off bundle for gf180_cm_slot16 (branch run7-real-pads) on
+  sudel_buecher for the owner.
+- Owner 12:30: no IHP-style emergency level shifters (ls_up_fs) in the glue logic; infrastructure shifters
+  (level_shift_5v, PDK lvlshift_up). COMMON_RULES updated; l1-logic-macros characterizes lvlshift_up, g2-slot
+  redesigns s16_ctrl; l2-slot relays out after that.
+
+## 2026-12-02 13:20–17:20 UTC
+
+- Owner/Tim (15:30): no harness changes; wide-pad state archived on claude/archive-wide-pads-20261202; run 7
+  stopped (bundles stage2-aborted). Options studied, nothing redrawn: 75 um gutted pads + rest in slot (l2-input-pad
+  PAD75_PROPOSAL), stock asig_5p0 analysis (g1-pad-devices ASIG5P0_ANALYSIS: HBM diodes only, ~2 pF, 10 mA DC, CDM in
+  the slot), pads into the slot (l2-slot PADS_INTO_SLOT: as drawn 850 um from the pin; compact re-layout or, with the
+  art blocks moved/omitted, both pad blocks at the west edge).
+- Level shifters: infrastructure level_shift_5v / PDK lvlshift_up characterized; latching, not fail-safe; slot with
+  level_shift_5v: up to 4.1 mA at -40 C with 3.3 V off, 2/20 power-ups wrong; output pad on extracted layout 6/20
+  wrong. Keeper (4 x 0.5/50 in series) fixes it. Slot 15 uses its own latching lv2hv.
+- Owner's inspection session asked for a level-shifter survey (Tim's harness, PDK, public).
+- Waiting for the owner: pad strategy, keeper vs ls_up_fs, limit items.

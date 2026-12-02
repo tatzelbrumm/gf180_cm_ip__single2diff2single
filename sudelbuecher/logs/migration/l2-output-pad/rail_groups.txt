@@ -1,0 +1,8 @@
+   net 18: Metal3 bands (full width) y [(254.0, 261.0), (310.0, 317.0)]
+VSS: 1 group(s)
+   net 2: Metal3 bands (full width) y [(245.99, 253.0), (317.88, 325.0)]
+RAILS_JOINED
+   net 14: Metal3 bands (full width) y [(254.0, 261.0), (310.0, 317.0)]
+VSS: 1 group(s)
+   net 2: Metal3 bands (full width) y [(245.99, 253.0), (317.88, 325.0)]
+RAILS_JOINED

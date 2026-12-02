@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 10:29; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 15:46; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -8648,6 +8648,909 @@ git add -A macros/slot_16/verification scripts/l2_slot docs/migration/l2-slot &&
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5"; for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1; git diff origin/migration --name-status -- macros/slot_16/netlist/source macros/slot_16/schematic macros/s16_ctrl/netlist/source | wc -l
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Append RUNLOG, export chat log, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-02 09:28 to 09:32 references out of g2-slot's netlist/source; migration merged
+
+- Coordinator could not merge: write_ref() wrote my LVS references over g2-slot's macros/slot_16/netlist/source/
+  slot_16.spice. Moved slot_16 / s16_analog references to macros/slot_16/netlist/lvs/ (regenerated, byte-identical),
+  restored slot_16.spice from origin/migration, removed my slot_16.cdl there; s16_analog.* (mine, on migration since
+  4738bef) renamed to netlist/lvs/. Merged origin/migration (8334122), no conflicts; g2-slot's source / schematic
+  folders identical to migration except those two renames. Rerun: slot LVS comparison match, s16_analog match,
+  lvs_equiv_all MATCH + N1..N5 MISMATCH. Pushed 2a3113b; reported.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-slot sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: RUNLOG (references moved, migration merged), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break || (sleep $((2**i)); git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD); done; git log --oneline -1
+```
+
+</details>
+
+I fixed the merge blocker the coordinator found: my branch had been overwriting g2-slot's design netlist. `claude/l2-slot` (`2a3113b`) can now merge without touching g2-slot's files.
+
+**The problem.** My slot script wrote its LVS reference to `macros/slot_16/netlist/source/slot_16.spice`, which is g2-slot's design netlist. Merging would have replaced the design with my reference.
+
+**What I changed:**
+- **References moved:** my LVS references for `slot_16` and `s16_analog` now go to `macros/slot_16/netlist/lvs/`. They regenerate byte-identical to before.
+- **Design netlist restored:** g2-slot's `slot_16.spice` is back to the `migration` version, and my stray `slot_16.cdl` is gone from that folder.
+- **Old copies moved:** my two `s16_analog` reference files had already reached `migration` with an earlier merge. They are moved unchanged to `netlist/lvs/`; nothing on `migration` used the old location.
+- **`migration` merged:** at `8334122`, with no conflicts.
+- **Paths updated:** the summary and the equivalence scripts point at the new reference location.
+
+**Check against `migration`:**
+- **Unchanged against `migration`:** g2-slot's netlist and schematic folders, apart from the two moved `s16_analog` files.
+- **Elsewhere:** the only other differences are in my own folders.
+
+**Reruns** (no layout rebuild needed):
+
+| Check | Result |
+|---|---|
+| Slot LVS | every circuit, net, device and pin matches; merged pins are exactly the 4 intended joins |
+| `s16_analog` LVS | Netlists match |
+| Equivalence with g2-slot's netlists | slot and control row MATCH; all 5 negative tests MISMATCH as they must |
+
+The coordinator has the details. The run log and chat log are updated on `sudel_buecher` (`b105a3a`).
+
+## Turn 22 — 2026-12-02 11:48
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Fetch h-harness package and locate the pin constants (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/h-harness && git cat-file -t c35f07d && git ls-tree -r --name-only c35f07d handoff/gf180_cm_slot16 | head -30; grep -n "PAD_PINS = {" -A4 scripts/l2_slot/slot16_top.py; grep -n "332.37" scripts/l2_slot/*.py docs/migration/l2-slot/*.md | cut -c1-150
+```
+
+</details>
+
+*[Read west pad pins in the h-harness handoff slot (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show c35f07d:handoff/gf180_cm_slot16/README.md | grep -n -i "pin\|332\|label\|wrapper" | head -20; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; mkdir -p $SP/hh && git show c35f07d:handoff/gf180_cm_slot16/final/gds/slot_16.gds > $SP/hh/slot_16.gds && python3 - $SP/hh/slot_16.gds <<'EOF'
+import sys, klayout.db as db
+ly=db.Layout(); ly.read(sys.argv[1]); t=ly.top_cell(); print(t.name, t.dbbox())
+for lay in ((42,10),(42,16),(42,5)):
+    li=ly.find_layer(*lay)
+    if li is None: continue
+    for it in t.begin_shapes_rec(li):
+        sh=it.shape()
+        if sh.is_text():
+            tx=sh.text.transformed(it.trans())
+            if tx.x < 7000 and tx.string.startswith("s16_an"): print("label", lay, tx.string, tx.x/1000, tx.y/1000)
+m3=db.Region(t.begin_shapes_rec(ly.layer(42,0)))
+for p in (m3 & db.Region(db.Box(0,100000,7000,340000))).merged().each():
+    print("M3", p.bbox().to_dtype(0.001))
+EOF
+```
+
+</details>
+
+*[Recover the routing order of the last slot build (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; cat $SP/slot_build.log; python3 - $SP/slot_build.log <<'EOF'
+import sys, ast, re
+first=[]
+for l in open(sys.argv[1]):
+    m=re.match(r"attempt \d+: failed (\[.*\])", l)
+    if m:
+        bad=ast.literal_eval(m.group(1))
+        if bad: first=list(dict.fromkeys(bad+first))
+print(",".join(first))
+EOF
+```
+
+</details>
+
+*[Created task "Correct input-pad pin positions (332.355 - x)".]*
+
+*[Correct pin constants, rebuild slot and run checks (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/slot16_top.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a[:60]; s=s.replace(a,b)
+rep('''    "s16_an_0_iref": 251.40, "s16_an_0_vcm": 252.72, "s16_an_0_en_3v3": 254.04, "s16_an_0_outp": 255.36,
+    "s16_an_0_outn": 256.02, "s16_an_0_en_3v3_b": 256.68, "s16_an_0_vref": 335.33,''','''    "s16_an_0_iref": 251.385, "s16_an_0_vcm": 252.705, "s16_an_0_en_3v3": 254.025, "s16_an_0_outp": 255.345,
+    "s16_an_0_outn": 256.005, "s16_an_0_en_3v3_b": 256.665, "s16_an_0_vref": 335.315,''')
+rep("slot y = 332.37 - pad x","slot y = 332.355 - pad x; corrected 2026-12-02 from 332.37 by h-harness run 7, its wrapper's labels at\n# claude/h-harness c35f07d handoff/gf180_cm_slot16")
+rep('''if __name__ == "__main__":
+    write_ref()
+    first = []''','''if __name__ == "__main__":
+    write_ref()
+    # optional: the routing order of a previous successful run (its failed nets, latest first), saves the retries
+    first = [n for n in os.environ.get("SLOT_FIRST", "").split(",") if n]''')
+open(p,'w').write(s)
+p='docs/migration/l2-slot/SUMMARY.md'
+s=open(p).read()
+s=s.replace("""   335.33; from claude/h-harness's harness LEF of `gf180mcu_IOPadSingle2Diff`, slot y = 332.37 - pad x)""","""   335.315 since 2026-12-02 10:50; from claude/h-harness's harness LEF of `gf180mcu_IOPadSingle2Diff`, slot y = 332.355 - pad x,
+   corrected from 332.37 by h-harness's run 7 (wrapper labels in claude/h-harness c35f07d))""")
+s=s.replace("`s16_an_0_*` at y 251.40..256.68","`s16_an_0_*` at y 251.385..256.665")
+open(p,'w').write(s)
+EOF
+grep -n "251.385\|332.355" docs/migration/l2-slot/SUMMARY.md scripts/l2_slot/slot16_top.py | cut -c1-120; export USER=root && source .designinit >/dev/null 2>&1; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; (SLOT_FIRST=outp,outn,en_3v3,en_3v3_b,vinn,vinp,vcm_pad python3 scripts/l2_slot/slot16_top.py > $SP/slot_build.log 2>&1; S=macros/slot_16; bash scripts/l2_slot/drc.sh $S/layout/klayout/slot_16.gds slot_16 $S/verification/drc; DECKS=all bash scripts/l2_slot/drc.sh $S/layout/klayout/slot_16.gds slot_16 $S/verification/drc_all; python3 scripts/l2_slot/check_box.py $S/layout/klayout/slot_16.gds $SP/base/slot_16.gds > $S/verification/check_box.txt; tail -1 $S/verification/check_box.txt; bash scripts/l2_slot/lvs.sh $S/layout/klayout/slot_16.gds slot_16 $S/netlist/lvs/slot_16.cdl $S/verification/lvs_slot_16 | tail -1; python3 scripts/l2_slot/lvs_compare.py $S/verification/lvs_slot_16/slot_16.lvsdb > $S/verification/lvs_slot_16/compare.txt 2>&1; cut -c1-110 $S/verification/lvs_slot_16/compare.txt; bash scripts/l2_slot/lvs.sh $S/layout/klayout/s16_analog.gds s16_analog $S/netlist/lvs/s16_analog.cdl $S/verification/lvs_s16_analog | tail -1; bash scripts/l2_slot/lvs_equiv_all.sh) > $SP/fix_run.log 2>&1 &
+echo started
+```
+
+</details>
+
+*[Check the rebuild is running (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 5; ps aux | grep -c "slot16_top.py" ; ps aux | grep "slot16_top" | grep -v grep | head -2 | cut -c1-150
+```
+
+</details>
+
+The rebuild is running. Meanwhile I'm writing the pin check: for both pads, every pin's label position and rectangle in my `slot_16` against h-harness's wrapper.
+
+*[Wrote check_pad_pins.py (in the cloud container; 1 lines of output).]*
+
+*[Wait for the rebuild and checks to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "lvs_equiv_all\|EQUIV\|Traceback" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/fix_run.log 2>/dev/null && [ $(grep -c "EQUIV" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/fix_run.log) -ge 7 -o $(grep -c Traceback /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/fix_run.log) -ge 1 ]; do sleep 20; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/slot_build.log; cut -c1-160 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/fix_run.log
+```
+
+</details>
+
+While that runs, a quick negative of the new check against the committed (uncorrected) slot: it should flag `s16_an_0`.
+
+*[Run pin check on the uncorrected slot (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; git show HEAD:macros/slot_16/layout/klayout/slot_16.gds > $SP/hh/slot_16_before.gds; python3 scripts/l2_slot/check_pad_pins.py $SP/hh/slot_16_before.gds $SP/hh/slot_16.gds | cut -c1-200
+```
+
+</details>
+
+*[Clip pin rectangles to the edge window, recheck (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/check_pad_pins.py'
+s=open(p).read()
+a='''            p = db.Point(sh.text.x, sh.text.y)
+            rect = [q.bbox() for q in m3.each() if q.inside(p)]'''
+b='''            p = db.Point(sh.text.x, sh.text.y)
+            # the pin itself: Metal3 in the window at the slot edge (x 0 .. 6 um, label y +- 0.33 um; neighbouring
+            # pins are >= 0.66 um apart, the routes leave the pins east of x 6.24)
+            win = db.Region(db.Box(0, p.y - 330, 6000, p.y + 330))
+            rect = [q.bbox() for q in (m3 & win).each() if q.bbox().contains(p)]'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 scripts/l2_slot/check_pad_pins.py $SP/hh/slot_16_before.gds $SP/hh/slot_16.gds | cut -c1-210 | sed -n '1,3p;9,10p;15p'
+```
+
+</details>
+
+Now the check compares only the pin shapes. Even before the fix, my pins lay inside the wrapper's rectangles; only the labels were 0.015 µm off. Waiting for the rebuild.
+
+*[Block until rebuild and checks report (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -s /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bysxjxlpa.output ]; do sleep 30; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bysxjxlpa.output | cut -c1-170
+```
+
+</details>
+
+*[Check rebuilt slot pins against wrapper (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; mkdir -p macros/slot_16/verification/pad_pins; python3 scripts/l2_slot/check_pad_pins.py macros/slot_16/layout/klayout/slot_16.gds $SP/hh/slot_16.gds | tee macros/slot_16/verification/pad_pins/check_pad_pins.txt | cut -c1-200
+```
+
+</details>
+
+*[Summary row for pad pins, commit and push (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-slot/SUMMARY.md'
+s=open(p).read()
+anchor="\n\n## 3. Layout facts"
+row=("\n| 17 | Pad pins of `slot_16` against the harness wrapper (h-harness `c35f07d`, `handoff/gf180_cm_slot16/final/gds/slot_16.gds`): "
+"label name / layer / position equal, each slot pin rectangle inside the wrapper's (input pad rule y = 332.355 - x since "
+"2026-12-02 10:50) | `check_pad_pins.py` | `macros/slot_16/verification/pad_pins/check_pad_pins.txt` | PASS: 13 of 13 pins "
+"(7 `s16_an_0`, 6 `s16_an_1`); rebuilt slot: DRC 0, box PASS, LVS comparison Match, `lvs_equiv_all` unchanged [V] |")
+i=s.index(anchor); s=s[:i]+row+s[i:]
+a="bash scripts/l2_slot/lvs_equiv_all.sh                  # references = migration's netlists; 5 negative tests"
+assert s.count(a)==1
+s=s.replace(a,a+"\ngit show c35f07d:handoff/gf180_cm_slot16/final/gds/slot_16.gds > /tmp/hh_slot_16.gds   # (git fetch origin claude/h-harness)\npython3 scripts/l2_slot/check_pad_pins.py macros/slot_16/layout/klayout/slot_16.gds /tmp/hh_slot_16.gds")
+open(p,'w').write(s)
+EOF
+git add -A scripts/l2_slot macros/slot_16 docs/migration/l2-slot/SUMMARY.md && git commit -q -m "l2-slot: input-pad pins at y = 332.355 - x (h-harness run 7); slot rebuilt: DRC 0, box PASS, LVS comparison match, equivalence unchanged; pad pins PASS against the wrapper
+
+check_pad_pins.py: labels and pin rectangles of both pads against h-harness's package (c35f07d).
+slot16_top.py: optional SLOT_FIRST routing order.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__list_sessions (4 lines of output).  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Append RUNLOG, export chat log, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-02 10:48 to 10:58 input-pad pin rule 332.355 - x
+
+- h-harness run 7: my rule y = 332.37 - x was 0.015 um off its wrapper (332.355 - x). PAD_PINS s16_an_0_* shifted
+  by -0.015 um at the source; slot rebuilt with SLOT_FIRST = the last good routing order (1 attempt instead of 7).
+  DRC 0, box PASS, LVS comparison match (4 joins), s16_analog match, lvs_equiv_all unchanged (MATCH, N1..N5 MISMATCH).
+- check_pad_pins.py: labels and pin rectangles against h-harness's package (c35f07d): PASS (13 / 13); the previous
+  slot FAILs on the 7 s16_an_0 labels. First version compared merged Metal3 incl. the routes; clipped to the pin
+  window at the edge. Noted to h-harness: its s16_an_0 rectangles are 0.265 um apart (Metal3 space 0.28).
+  Pushed f9fb151; told coordinator and h-harness.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-slot sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: RUNLOG (pad pin rule), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break || (sleep $((2**i)); git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD); done; git log --oneline -1
+```
+
+</details>
+
+*[Set task 9 to completed.]*
+
+The input pad's pin positions now match the harness wrapper. My rule for placing them was 0.015 µm off (`y = 332.37 − x` instead of `332.355 − x`, found by h-harness's run 7). I fixed the constant in `scripts/l2_slot/slot16_top.py`. The seven `s16_an_0` pins moved down by 0.015 µm, for example `iref` from 251.40 to 251.385 µm; the output pad's pins were already right.
+
+I rebuilt `slot_16` and reran all checks; the results are unchanged:
+
+| Check | Result |
+|---|---|
+| DRC | 0 violations |
+| Art-box check | PASS |
+| Slot LVS | every circuit, net, device and pin matches; the 4 merged pins are the intended joins |
+| Equivalence with g2-slot's netlists | MATCH; the five negative tests still fail as they should |
+
+The rebuild took one routing attempt instead of seven, because I seeded it with the last successful routing order.
+
+A new check, `scripts/l2_slot/check_pad_pins.py`, compares both pads' pins with h-harness's wrapper (`c35f07d`). It passes on all 13 pins: every label sits exactly where the wrapper has it, and every pin rectangle lies inside the wrapper's rectangle for that pin. On the slot before the fix it fails on the seven `s16_an_0` labels.
+
+For h-harness: the wrapper's input-pad pin rectangles are only 0.265 µm apart, below the 0.28 µm Metal3 spacing rule if they are drawn on Metal3. My own pins keep the full spacing and sit inside them.
+
+I've told the coordinator and h-harness. Pushed to `claude/l2-slot` (`f9fb151`); run log and chat log are on `sudel_buecher` (`446d9fb`).
+
+## Turn 23 — 2026-12-02 15:32
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Check migration slot state and common rules section 2 (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration claude/h-harness && git log --oneline -3 origin/migration; git log --oneline -1 origin/migration -- macros/slot_16/layout/klayout/slot_16.gds; git diff --quiet origin/migration claude/l2-slot -- macros/slot_16/layout/klayout/slot_16.gds 2>/dev/null && echo "slot_16.gds: migration = my branch" || echo "slot_16.gds differs between migration and claude/l2-slot"; git show origin/migration:docs/launch/COMMON_RULES.md | sed -n '/^## 2/,/^## 3/p' | head -40
+```
+
+</details>
+
+*[Find the change-of-course text in common rules (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/launch/COMMON_RULES.md | grep -n -i "change of course\|75 um\|standard" | head -20
+```
+
+</details>
+
+*[Read change-of-course and art-box notes (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/launch/COMMON_RULES.md | sed -n 60,68p; git show origin/migration:docs/launch/COMMON_RULES.md | sed -n 135,160p
+```
+
+</details>
+
+*[Find pad LEF and wrapper views (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree -r --name-only origin/migration | grep -i "\.lef$" | head -20; git ls-tree -r --name-only origin/claude/h-harness | grep -i "\.lef$\|pads.txt\|slot16_wrapper\|pin_map\|PINS" | head -20
+```
+
+</details>
+
+*[Read the 75 um fallback pad views (in the cloud container; 87 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+B=origin/claude/h-harness; git show $B:handoff/variants/fallback_75um/gf180_cm_slot16/pads/pads.txt | head -30; ls; git ls-tree -r --name-only $B handoff/variants/fallback_75um | head; git show $B:handoff/variants/fallback_75um/gf180_cm_slot16/pads/gf180_cm_io__asig_in/gf180_cm_io__asig_in.lef | grep -n "MACRO\|SIZE\|PIN\|RECT\|LAYER\|ORIGIN" | head -60
+```
+
+</details>
+
+*[Extract 75 um pad core-side pins and fallback slot (in the cloud container; 82 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+B=origin/claude/h-harness; V=handoff/variants/fallback_75um/gf180_cm_slot16; for c in gf180_cm_io__asig_in gf180_cm_io__asig_out; do echo "== $c"; git show $B:$V/pads/$c/$c.lef | python3 -c "
+import sys,re
+cur=None; lay=None
+for l in sys.stdin:
+    m=re.match(r'\s*PIN (\S+)',l)
+    if m: cur=m.group(1); continue
+    m=re.match(r'\s*LAYER (\S+)',l)
+    if m: lay=m.group(1); continue
+    m=re.match(r'\s*RECT ([-\d.]+) ([-\d.]+) ([-\d.]+) ([-\d.]+)',l)
+    if m and cur not in ('pad','DVDD','DVSS','VDD','VSS'): print(cur, lay, m.groups())
+"; done; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; git show $B:$V/final/gds/slot_16.gds > $SP/hh/slot_16_fb75.gds; git show $B:$V/PROVENANCE.json | head -30
+```
+
+</details>
+
+*[Compare 75 um pin positions with current ones (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 - $SP/hh/slot_16_fb75.gds macros/slot_16/layout/klayout/slot_16.gds <<'EOF'
+import sys, klayout.db as db
+def labs(p):
+    ly=db.Layout(); ly.read(p); t=ly.top_cell(); out={}
+    m3=db.Region(t.shapes(ly.layer(42,0)))
+    for sh in t.shapes(ly.layer(42,10)).each():
+        if sh.is_text() and sh.text_string.startswith("s16_an"):
+            q=db.Point(sh.text.x, sh.text.y)
+            r=[b.bbox() for b in (m3 & db.Region(db.Box(0,q.y-400,8000,q.y+400))).each() if b.bbox().contains(q)]
+            out[sh.text_string]=(q.x/1000, q.y/1000, r[0].to_dtype(0.001) if r else None)
+    return out
+a=labs(sys.argv[1]); b=labs(sys.argv[2])
+print(f"{'pin':20s} {'75um (art 0033b25)':>22s} {'current (wide)':>16s}  delta_y   75um pin rect")
+for n in sorted(a):
+    print(f"{n:20s} {a[n][1]:>12.3f}           {b[n][1]:>10.3f}     {b[n][1]-a[n][1]:+8.3f}   {a[n][2]}")
+EOF
+```
+
+</details>
+
+*[List layers and instances of slot_16 (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+ly=db.Layout(); ly.read("macros/slot_16/layout/klayout/slot_16.gds"); t=ly.top_cell()
+for li in ly.layer_indexes():
+    inf=ly.get_info(li)
+    r=db.Region(t.begin_shapes_rec(li))
+    if r.is_empty(): continue
+    print(inf.layer, inf.datatype, r.count(), r.bbox().to_dtype(0.001))
+print([c.name for c in t.each_child_cell()][:20] if hasattr(t,'each_child_cell') else "")
+for inst in t.each_inst():
+    print("inst", inst.cell.name, inst.bbox().to_dtype(0.001))
+EOF
+```
+
+</details>
+
+*[Wrote free_area.py (in the cloud container; 1 lines of output).]*
+
+*[Run the free-area analysis (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; time timeout 1500 python3 scripts/l2_slot/free_area.py macros/slot_16/layout/klayout/slot_16.gds $SP/free.md $SP/free 2>&1 | tail -45
+```
+
+</details>
+
+*[Read under-box free rectangles (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; grep -A14 "Free area under" $SP/free.md | head -18; grep -c "^| U" $SP/free.md
+```
+
+</details>
+
+*[Block outlines and device coverage (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json, klayout.db as db
+ly=db.Layout(); ly.read("macros/slot_16/layout/klayout/slot_16.gds"); t=ly.top_cell()
+dev=set([(22,0),(30,0),(21,0),(204,0),(31,0),(32,0),(33,0),(34,0),(36,0),(42,0),(55,0)])
+def cover(cell, tr):
+    r=db.Region()
+    for li in ly.layer_indexes():
+        inf=ly.get_info(li)
+        if (inf.layer,inf.datatype) in ((22,0),(30,0)):    # COMP, Poly: where devices are
+            r+=db.Region(cell.begin_shapes_rec(li)).transformed(tr)
+    return r.merged()
+def walk(c, tr, depth=0):
+    for inst in c.each_inst():
+        cc=ly.cell(inst.cell_index); t2=tr*inst.trans
+        bb=cc.bbox().transformed(t2).to_dtype(0.001)
+        if cc.name in ("s16_core","s16_bg","s16_ctrl","capb_vref","capb_vcm","l2s_rbus","l2s_pd","l2s_do","aloisius_art","papst_text"):
+            cv=cover(cc,t2).area()/1e6
+            print(f"{cc.name:14s} bbox {bb.left:7.1f}..{bb.right:7.1f} x {bb.bottom:6.1f}..{bb.top:6.1f}  {bb.width():6.1f} x {bb.height():5.1f} = {bb.width()*bb.height():8.0f} um2  COMP+poly {cv:7.0f} um2")
+        elif depth<1:
+            walk(cc, t2, depth+1)
+walk(t, db.Trans())
+ins=json.load(open("macros/s16_ctrl/layout/klayout/s16_ctrl_route.json"))["instances"]
+sz={"ls_up_fs":(108.41,29.32),"xgate":(5.74,3.885),"hv_inv_1":(3.175,7.09),"std_inv_2":(3.36,3.92),"std_nand2_2":(5.04,3.92),"std_nor2_2":(5.04,3.92)}
+import collections
+c=collections.Counter(v["cell"] for v in ins.values())
+print("s16_ctrl cells:", dict(c), "outline sum", round(sum(sz[k][0]*sz[k][1]*n for k,n in c.items())), "um2")
+EOF
+```
+
+</details>
+
+*[Render free-area map picture (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 -c "import matplotlib" 2>&1 | head -1; python3 - $SP <<'EOF'
+import sys, json, numpy as np
+sys.path.insert(0,'scripts/l2_slot')
+import free_area as F, klayout.db as db
+import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
+SP=sys.argv[1]
+ly=db.Layout(); ly.read("macros/slot_16/layout/klayout/slot_16.gds"); t=ly.top_cell()
+W,H=t.dbbox().width(), t.dbbox().height()
+occ=db.Region()
+for li in ly.layer_indexes():
+    inf=ly.get_info(li)
+    if (inf.layer,inf.datatype) in F.SKIP or inf.datatype==10: continue
+    occ+=db.Region(t.begin_shapes_rec(li))
+m=F.raster(occ.merged(), W, H)
+R=json.load(open(SP+"/free.json"))
+fig,ax=plt.subplots(figsize=(16,5.6),dpi=110)
+ax.imshow(m.T, origin="lower", extent=(0,W,0,H), cmap="Greys", vmin=0, vmax=1.6, interpolation="nearest")
+a=F.ALOISIUS; ax.add_patch(Rectangle((a[0],a[1]),a[2]-a[0],a[3]-a[1],fc="#6b4f8a",alpha=.55,ec="k")); ax.text(a[0]+30,a[1]+100,"aloisius_art",fontsize=8,color="w")
+b=F.BOX; ax.add_patch(Rectangle((b[0],b[1]),b[2]-b[0],b[3]-b[1],fill=False,ec="#b00",lw=1.5)); ax.text(b[0]+5,b[3]+2,"art box (papst_text)",fontsize=7,color="#b00")
+for k,(x0,y0,x1,y1) in enumerate(R["out"][:25]):
+    ax.add_patch(Rectangle((x0,y0),x1-x0,y1-y0,fc="#2ca02c",alpha=.25,ec="#1a6e1a",lw=.8))
+    ax.text((x0+x1)/2,(y0+y1)/2,f"O{k+1}",fontsize=7,ha="center",va="center",color="#0b3d0b")
+for k,(x0,y0,x1,y1) in enumerate(R["under"][:5]):
+    ax.add_patch(Rectangle((x0,y0),x1-x0,y1-y0,fc="#ff9900",alpha=.5,ec="#b36b00",lw=.8))
+    ax.text((x0+x1)/2,y1+1,f"U{k+1}",fontsize=6,ha="center",color="#b36b00")
+for y in (312.165,307.165,302.165,297.165,292.165,287.165,282.165,142.165,137.165,132.165,127.165,122.165,117.165):
+    ax.plot([0,8],[y,y],color="#d62728",lw=1.2)
+for y in (251.385,252.705,254.025,255.345,256.005,256.665,335.315):
+    ax.plot([0,8],[y,y],color="#1f77b4",lw=1.2)
+ax.text(10,316,"s16_an_0 pins (75 um pads, red)",fontsize=7,color="#d62728"); ax.text(10,145,"s16_an_1 pins",fontsize=7,color="#d62728")
+ax.text(10,338,"wide-pad pins (blue)",fontsize=7,color="#1f77b4")
+ax.set_xlim(0,W); ax.set_ylim(0,H); ax.set_aspect("equal"); ax.set_xlabel("x (um)"); ax.set_ylabel("y (um)")
+ax.set_title("slot_16 free area: grey = occupied (any layer), green O# = free rectangles outside the art box, orange U# = free under the box (no devices, no M1..M3)",fontsize=9)
+plt.tight_layout(); plt.savefig("docs/migration/l2-slot/free_area_map.png")
+print("ok")
+EOF
+```
+
+</details>
+
+*[Read free_area_map.png (in the cloud container; image shown to the assistant).]*
+
+The map is clear. One check: the `PMNDMY` fill-exclusion marker (152/5) spans up to y 309.6; I want to know which areas it actually covers, since it would keep fill out of free regions such as O1.
+
+*[List fill-exclusion marker shapes (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import klayout.db as db
+ly=db.Layout(); ly.read('macros/slot_16/layout/klayout/slot_16.gds'); t=ly.top_cell()
+for l in ((152,5),(111,5)):
+    print(l, [p.bbox().to_dtype(0.001) for p in db.Region(t.begin_shapes_rec(ly.layer(*l))).each()])
+"
+```
+
+</details>
+
+*[Write free-area report, commit and push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; cp $SP/free.md docs/migration/l2-slot/free_area_tables.md && cat > docs/migration/l2-slot/FREE_AREA.md <<'EOF'
+# slot_16 free-area map for the standard 75 um pads (l2-slot, 2026-12-02 14:35 UTC)
+
+Coordinator's request after the change of course (owner, 2 Dec 15:30 UTC, `docs/launch/COMMON_RULES.md` section 2 on
+`migration`: standard 75 x 350 um gutted pads, what does not fit moves into the slot). Slot analysed:
+`macros/slot_16/layout/klayout/slot_16.gds` as on `migration` (= `claude/l2-slot` f9fb151; identical file). No layout
+change. Picture: `free_area_map.png`; every rectangle: `free_area_tables.md` (both made by the commands at the end).
+
+## 1. West-edge pad pins: standard 75 um pads vs now
+
+The 75 um gutted pads (`gf180_cm_io__asig_in` / `_out`, LEF in claude/h-harness `handoff/variants/fallback_75um/`)
+have their core-side pins on Metal2 at the pad's top edge, 0.38 um wide, at pad x 20, 25, 30, ... um (input pad: outp
+outn vcm vref iref en_3v3 en_3v3_b; output pad: vinp vinn vref iref en_3v3 en_3v3_b). In the slot they land on the
+west edge at y = 332.355 - (pin centre x) for `s16_an_0` and 162.355 - (pin centre x) for `s16_an_1`; these are exactly
+the labels of the art slot (tatzelbrumm/gf180_cm_slot16 @ 0033b25, = the fallback variant's slot) [V: LEF and labels
+agree for all 13 pins].
+
+| pin | 75 um pads (y, um) | now: wide pads (y, um) | shift |
+| --- | --- | --- | --- |
+| s16_an_0_outp | 312.165 | 255.345 | +56.82 |
+| s16_an_0_outn | 307.165 | 256.005 | +51.16 |
+| s16_an_0_vcm | 302.165 | 252.705 | +49.46 |
+| s16_an_0_vref | 297.165 | 335.315 | -38.15 |
+| s16_an_0_iref | 292.165 | 251.385 | +40.78 |
+| s16_an_0_en_3v3 | 287.165 | 254.025 | +33.14 |
+| s16_an_0_en_3v3_b | 282.165 | 256.665 | +25.50 |
+| s16_an_1_vinp / vinn / vref / iref / en_3v3 / en_3v3_b | 142.165 / 137.165 / 132.165 / 127.165 / 122.165 / 117.165 | the same | 0 |
+
+The input pad's pins move up by 25 to 57 um and spread to a 5 um pitch (282..312, west of `aloisius_art`, whose box
+reaches y 310); its vref moves down from 335 to 297. The output pad's pins stay. Every slot-level route to `s16_an_0_*`
+(iout1 and the control row's outp / outn / vcm / en_3v3 / en_3v3_b, vref) is rerouted when the pins move [I].
+
+## 2. Free area outside the art box (any layer)
+
+388 997 um2 free (halo 1 um around every shape, `aloisius_art`'s box counted occupied); 372 968 um2 of it in
+rectangles of at least 400 um2 (`free_area_tables.md`, O1..O40). Distances to the 75 um pins (Manhattan / path around
+`aloisius_art`, the one obstacle on every metal). Near the pads:
+
+| region | where (um) | area (um2) | to s16_an_0 | to s16_an_1 | note |
+| --- | --- | --- | --- | --- | --- |
+| O5 | x 10..232, y 312..412 | 22 361 | 4 / 4 | 173 / 173 | above `aloisius_art`, right next to the input pad's new pins |
+| O16 | x 9.5..68, y 259.5..312 | 3 071 | 3 / 3 | 120 / 119 | west strip, beside the new `s16_an_0` pins |
+| O9 | x 16..68.5, y 128.5..253 | 6 536 | 39 / 38 | 10 / 10 | west strip between the pads; today crossed by the routes to the wide-pad pins |
+| O31 | x 15.5..68, y 104..126 | 1 155 | 165 / 164 | 9 / 9 | west strip, beside the output pad's pins |
+| O10 | x 10.5..178.5, y 61.5..100 | 6 468 | 186 / 185 | 21 / 20 | empty part of the control row's outline (above its switches) |
+| O11 | x 0..225, y 16..39.5 | 5 288 | 242 / 241 | 77 / 76 | below the switches, inside the control row's outline |
+| O6 | x 0..1268.5, y 0..16 | 20 296 | 266 / 265 | 101 / 100 | the band under the control row |
+| O13 | x 208.5..229.5, y 128..309 | 3 801 | 202 / 203 | 202 / 242 | between `aloisius_art` and the art box |
+
+Within about 40 um of the input pad's new pins: O5 + O16 + O9 = 31 968 um2. Within about 25 um of the output pad's
+pins: O9 + O31 + O10 = 14 159 um2 (O9 counted for both). The pads' overflow, from COMMON_RULES section 2's numbers
+(circuits 12 805 / 13 910 um2 against about 8 000 um2 free per 75 um pad): about 4 800 um2 (input) and 5 900 um2
+(output) [I]: both fit next to their own pins.
+
+Large regions farther away: O1 (above the art box, x 232.5..688, y 226.5..412.5, 84 723 um2, 226 um from the input
+pad's pins), O2 / O3 / O4 / O7 (east half, 57 626 / 57 294 / 25 840 / 18 286 um2, 700 to 900 um from the pads).
+
+## 3. Free area under the art box (no devices, no Metal1..Metal3)
+
+3 710 um2 of the 17 004 um2 box: `s16_core`'s devices take 5 200 um2 of COMP / poly, its Metal3 wiring most of the
+rest. Largest pieces: U1 42 x 35 um at the east end (x 645..687, y 190..225, 1 470 um2), U2 38.5 x 12 um (462 um2),
+the rest below 300 um2 each. Metal4 / Metal5 there stay shield / art.
+
+## 4. Blocks that could move to make room
+
+| block | outline (um) | outline area / devices (um2) | could move? |
+| --- | --- | --- | --- |
+| `s16_ctrl` (control row) | x 8.7..1188.8, y 11.3..99.4 | 103 903 / cells 26 191 | yes, the cheapest: its cells need about a quarter of its outline. Keep the switches and `en_3v3` drivers at the west end (pad nets); pack the 8 `ls_up_fs` and the decoder into about 500 x 70 um east of x 700 (O2 / O8 / O14 / O17 region): frees x 8..700, y 11..99 (about 60 000 um2) below `aloisius_art` and the art box, 0..200 um from the output pad's pins. One block rebuild (block router, about 10 min) plus the slot routing (about 10 min per attempt) [I] |
+| bypass capacitors `capb_vref`, `capb_vcm` | x 269.9..312.4 / 315.1..345.6, y 136..178 | 1 773 + 906 | yes: `capb_vcm` (30.4 x 29.8) fits under the art box in U1 (42 x 35); `capb_vref` (42.4 x 41.8) does not fit under the box. They are 120 to 160 um from the input pad's pins, not in the way of the near-pad regions [I] |
+| `s16_bg` (bandgap group) | x 449..687, y 127.3..179.3 | 12 376 / 3 559 COMP + poly | possible but expensive: 8 nets run in the channel to `s16_core`; nothing near the pads gains from it [I] |
+| slot-level routes in the west strip (x 6..70) | to the wide-pad pins at y 251..256, 335 | - | rerouted anyway for the 75 um pins (section 1); then O9 / O16 grow [I] |
+| `l2s_rbus`, `l2s_pd`, `l2s_do` | east edge / x 696 | 853 / 55 / 274 | no need |
+
+Recommendation [I]: the pad overflow goes into O5 / O16 (input pad) and O9 / O31 / O10 (output pad) without moving
+anything; if the overflow grows or needs one contiguous area per pad, compact `s16_ctrl` (frees the band below
+`aloisius_art`, next to the output pad, and below the art box).
+
+## 5. Commands
+
+```
+python3 scripts/l2_slot/free_area.py macros/slot_16/layout/klayout/slot_16.gds docs/migration/l2-slot/free_area_tables.md /tmp/free
+git show origin/claude/h-harness:handoff/variants/fallback_75um/gf180_cm_slot16/pads/gf180_cm_io__asig_in/gf180_cm_io__asig_in.lef   # pins
+git show origin/claude/h-harness:handoff/variants/fallback_75um/gf180_cm_slot16/final/gds/slot_16.gds > /tmp/fb75.gds   # 75 um labels
+```
+EOF
+git add scripts/l2_slot/free_area.py docs/migration/l2-slot/FREE_AREA.md docs/migration/l2-slot/free_area_tables.md docs/migration/l2-slot/free_area_map.png && git commit -q -m "l2-slot: free-area map of slot_16 for the standard 75 um pads (FREE_AREA.md, free_area.py, map); no layout change
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1
+~~~~
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Append RUNLOG, export chat log, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-02 14:32 to 14:50 free-area map for the standard 75 um pads
+
+- Change of course (owner 15:30 UTC per COMMON_RULES 2; coordinator 14:32): 75 um gutted pads, overflow into the slot.
+  Asked: free-area map, distances to the pad pins, movable blocks, 75 um pin positions. No layout change.
+- 75 um pins: LEFs of h-harness's fallback variant (core-side Metal2 pins at pad x 20, 25, ...) = the art slot's labels
+  (0033b25) for all 13; s16_an_0 moves to y 282..312 (5 um pitch), s16_an_1 unchanged.
+- free_area.py: raster 0.5 um, halo 1 um, any layer except PR / labels / PMNDMY / NDMY; aloisius_art whole; maximal
+  rectangles greedy; distances Manhattan and BFS around aloisius_art. 389 000 um2 free outside the box, 3 710 under it.
+  Near the pads: ~32 000 um2 by the input pad's new pins, ~14 000 by the output pad's; s16_ctrl compaction would free
+  ~60 000 um2. FREE_AREA.md + map pushed 57a84ad; reported.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-slot sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: RUNLOG (free-area map), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break || (sleep $((2**i)); git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD); done; git log --oneline -1
+```
+
+</details>
+
+The slot has room for both pads' overflow right next to their own pins, without moving anything. As you decided at 15:30 UTC, the pads go back to the standard 75 µm width and whatever doesn't fit in them moves into the slot; this is the free-area map the coordinator asked for, with no layout changes.
+
+**Pin positions with the 75 µm pads.** The input pad's seven pins move to y 282–312 µm at 5 µm pitch, beside `aloisius_art`. Today they sit at 251–257 µm, with `vref` at 335 µm. These new positions are exactly the art slot's original labels; I checked all 13 pins against the pads' LEF files. The output pad's pins (117–142 µm) don't move. Every slot route to the input pad's pins will need rerouting.
+
+**Free area outside the art box.** About 389 000 µm² is free of any shape (counting a 1 µm clearance, and all of `aloisius_art` as occupied).
+
+| Next to | Free regions | Total | Estimated overflow |
+|---|---|---|---|
+| Input pad's new pins | above `aloisius_art` (22 400 µm²), a strip beside the pins (3 100 µm²), the west strip between the pads (6 500 µm²) | about 32 000 µm², within about 40 µm | about 4 800 µm² |
+| Output pad's pins | the same west strip, a small strip (1 150 µm²), an empty part inside the control row's outline (6 500 µm²) | about 14 000 µm², within about 20 µm | about 5 900 µm² |
+
+The overflow estimates come from the coordination rules' figures: the circuits measure 12 805 and 13 910 µm² against about 8 000 µm² free in each 75 µm pad.
+
+There is more space farther away: 84 700 µm² above the art box (about 230 µm from the input pad) and four regions of 18 000–58 000 µm² in the east half (700–900 µm away).
+
+**Under the art box.** Only 3 710 of 17 004 µm² is free of devices and Metal1–3, because the analog block's wiring fills most of it. The largest piece is 42 × 35 µm at the east end.
+
+**Blocks that could move:**
+- **Control row (`s16_ctrl`):** the cheapest option. Its cells need about a quarter of its 1180 × 88 µm outline. Keeping the switches and en_3v3 drivers at the west end and packing the level shifters and decoder east of x 700 would free about 60 000 µm² below `aloisius_art` and the art box.
+- **Bypass capacitors:** the smaller one (`capb_vcm`) fits into the free spot under the art box; the larger one doesn't.
+- **Bandgap block (`s16_bg`):** movable, but expensive (8 nets run in the channel to the analog block above it), and nothing near the pads would gain from it.
+
+The report is `docs/migration/l2-slot/FREE_AREA.md` (pushed at `57a84ad` on `claude/l2-slot`), with a map picture (`free_area_map.png`), the full rectangle tables and the script `scripts/l2_slot/free_area.py`. The coordinator has the summary; the run log and chat log are on `sudel_buecher` (`3e00a7ae`).
+
+## Turn 24 — 2026-12-02 15:41
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[List the wide pads' layout files on the archive branch (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/archive-wide-pads-20261202 && A=origin/claude/archive-wide-pads-20261202; for m in gf180mcu_IOPadSingle2Diff gf180mcu_IOPadDiff2Single; do echo "== $m"; git ls-tree -r --name-only $A macros/$m/layout/klayout/ | head -20; done
+```
+
+</details>
+
+*[Read the wide pads' top-level structure (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=origin/claude/archive-wide-pads-20261202; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; mkdir -p $SP/wide && for m in gf180mcu_IOPadSingle2Diff gf180mcu_IOPadDiff2Single; do git show $A:macros/$m/layout/klayout/$m.gds.gz | gunzip > $SP/wide/$m.gds; done; python3 - $SP/wide <<'EOF'
+import sys, klayout.db as db
+for m in ("gf180mcu_IOPadSingle2Diff","gf180mcu_IOPadDiff2Single"):
+    ly=db.Layout(); ly.read(f"{sys.argv[1]}/{m}.gds"); t=ly.top_cell()
+    print("==", m, t.name, t.dbbox())
+    for inst in t.each_inst():
+        c=ly.cell(inst.cell_index)
+        print("   inst", c.name, inst.bbox().to_dtype(0.001), "x%d"%(inst.size() if inst.is_regular_array() else 1))
+    # top-level shapes per layer summary
+    for li in ly.layer_indexes():
+        r=db.Region(t.shapes(li))
+        if not r.is_empty():
+            inf=ly.get_info(li); print("   top shapes", inf.layer, inf.datatype, r.count(), r.bbox().to_dtype(0.001))
+EOF
+```
+
+</details>
+
+*[Measure circuit areas, clusters and pad cell devices (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 - $SP/wide <<'EOF'
+import sys, klayout.db as db
+for m in ("gf180mcu_IOPadSingle2Diff","gf180mcu_IOPadDiff2Single"):
+    ly=db.Layout(); ly.read(f"{sys.argv[1]}/{m}.gds"); t=ly.top_cell()
+    dev=db.Region(); allc=db.Region(); gut=db.Region()
+    for li in ly.layer_indexes():
+        inf=ly.get_info(li)
+        if (inf.layer,inf.datatype) in ((22,0),(30,0)):
+            dev+=db.Region(t.shapes(li))
+        if inf.datatype!=10 and (inf.layer,inf.datatype)!=(0,0):
+            allc+=db.Region(t.shapes(li))
+    sub={}
+    for inst in t.each_inst():
+        c=ly.cell(inst.cell_index); g=db.Region()
+        for li in ly.layer_indexes():
+            inf=ly.get_info(li)
+            if (inf.layer,inf.datatype) in ((22,0),(30,0)):
+                g+=db.Region(c.begin_shapes_rec(li)).transformed(inst.trans)
+        sub[c.name]=(g.merged().area()/1e6, g.bbox().to_dtype(0.001))
+    dm=dev.merged(); bb=allc.bbox().to_dtype(0.001)
+    print(f"== {m}: top-level circuit bbox {bb} = {bb.width():.1f} x {bb.height():.1f} = {bb.width()*bb.height():.0f} um2; COMP+poly {dm.area()/1e6:.0f} um2")
+    # clusters of the circuit (grow 3 um)
+    cl=allc.merged().sized(3000).merged()
+    for p in sorted(cl.each(), key=lambda p:-p.area()):
+        b=p.bbox().to_dtype(0.001); print(f"   cluster {b} {b.width():.1f} x {b.height():.1f}")
+    for k,v in sub.items(): print(f"   subcell {k}: COMP+poly {v[0]:.0f} um2 in {v[1]}")
+EOF
+L=$(ls /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/lef/*.lef 2>/dev/null | head -3); echo $L
+```
+
+</details>
+
+*[List sub-cells of the gutted pad cells (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 - $SP/wide <<'EOF'
+import sys, klayout.db as db
+for m,g in (("gf180mcu_IOPadSingle2Diff","gf180_cm_io__asig_in_wr4_4"),("gf180mcu_IOPadDiff2Single","gf180_cm_io__asig_out_wr4_4_gutted")):
+    ly=db.Layout(); ly.read(f"{sys.argv[1]}/{m}.gds"); c=ly.cell(ly.cell_by_name(g))
+    print("==", g)
+    def walk(cc, tr, d):
+        for inst in cc.each_inst():
+            ch=ly.cell(inst.cell_index); bb=ch.bbox().transformed(tr*inst.trans).to_dtype(0.001)
+            dev=db.Region()
+            for li in ly.layer_indexes():
+                if ly.get_info(li).layer in (22,30) and ly.get_info(li).datatype==0: dev+=db.Region(ch.begin_shapes_rec(li))
+            print("  "*d, ch.name, bb, f"dev {dev.merged().area()/1e6:.0f} um2", "x%d"%inst.size())
+            if d<1: walk(ch, tr*inst.trans, d+1)
+    walk(c, db.Trans(), 1)
+EOF
+```
+
+</details>
+
+*[Inspect pad base cells and the gutting notes (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 - $SP/wide <<'EOF'
+import sys, klayout.db as db
+for m,g in (("gf180mcu_IOPadDiff2Single","gf180_cm_io__asig_out_base"),("gf180mcu_IOPadSingle2Diff","gf180_cm_io__asig_in_base")):
+    ly=db.Layout(); ly.read(f"{sys.argv[1]}/{m}.gds"); c=ly.cell(ly.cell_by_name(g))
+    print("==", g, c.bbox().to_dtype(0.001))
+    for inst in c.each_inst():
+        ch=ly.cell(inst.cell_index); bb=inst.bbox().to_dtype(0.001)
+        dev=db.Region()
+        for li in ly.layer_indexes():
+            if ly.get_info(li).layer in (22,30) and ly.get_info(li).datatype==0: dev+=db.Region(ch.begin_shapes_rec(li))
+        print("   ", ch.name, bb, f"dev {dev.merged().area()/1e6*inst.size():.0f} um2", "x%d"%inst.size())
+    dev=db.Region()
+    for li in ly.layer_indexes():
+        if ly.get_info(li).layer in (22,30) and ly.get_info(li).datatype==0: dev+=db.Region(c.shapes(li))
+    print("    top-level devices", dev.merged().area()/1e6)
+EOF
+git show origin/migration:scripts/pad_gut/README.md 2>/dev/null | grep -n -i "output\|transistor\|nmos\|pmos\|ggnmos\|clamp\|resistor" | head -15
+```
+
+</details>
+
+*[Read stock analog pad pin and search EM limits (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/lef/gf180mcu_ocd_io.lef; python3 - $L <<'EOF'
+import sys, re
+txt=open(sys.argv[1]).read()
+m=re.search(r"MACRO gf180mcu_ocd_io__asig_5p0\b(.*?)END gf180mcu_ocd_io__asig_5p0", txt, re.S)
+b=m.group(1)
+print(re.search(r"SIZE [^;]*;", b).group(0))
+for pm in re.finditer(r"PIN (\S+)(.*?)END \1", b, re.S):
+    name=pm.group(1)
+    if name in ("DVDD","DVSS","VDD","VSS"): continue
+    rects=re.findall(r"LAYER (\S+) ;\s*((?:RECT [^;]*;\s*)+)", pm.group(2))
+    for lay, rs in rects:
+        for r in re.findall(r"RECT ([^;]*);", rs): print(name, lay, r.strip())
+EOF
+grep -rli "electromigration\|Jmax\|current density" /foss/pdks/gf180mcuD/libs.tech/ 2>/dev/null | head -5; ls /foss/pdks/gf180mcuD/ 2>/dev/null; find / -iname "*gf180*design*manual*" -o -iname "*GF180MCU*DRM*" 2>/dev/null | head -3
+```
+
+</details>
+
+*[Get the wide pads' port lists (in the cloud container; 51 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=origin/claude/archive-wide-pads-20261202; git show $A:macros/gf180mcu_IOPadSingle2Diff/netlist/source/gf180mcu_IOPadSingle2Diff.spice 2>/dev/null | grep -i "^\.subckt gf180mcu_IOPadSingle2Diff" ; git show $A:macros/gf180mcu_IOPadDiff2Single/netlist/source/gf180mcu_IOPadDiff2Single.spice 2>/dev/null | grep -i "^\.subckt gf180mcu_IOPadDiff2Single"; git show $A:macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.terms.json | head -c 600
+```
+
+</details>
+
+*[Wrote PADS_INTO_SLOT.md (in the cloud container; 1 lines of output).]*
+
+*[Commit and push feasibility report (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add docs/migration/l2-slot/PADS_INTO_SLOT.md && git commit -q -m "l2-slot: feasibility of the wide pads' circuits in slot_16 with stock 75 um pads (PADS_INTO_SLOT.md); no layout change
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1
 ```
 
 </details>

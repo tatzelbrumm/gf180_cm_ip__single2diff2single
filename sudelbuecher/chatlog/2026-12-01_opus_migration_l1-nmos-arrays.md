@@ -8,7 +8,7 @@ Session `session_01XU3KH7CEmfZthdVDdKb9nL`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 07:05; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 19:12; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -4744,7 +4744,7 @@ Pushed (2fb5dac). Looking up the `l2-output-pad` session to message it.
 Called mcp__claude-code-remote__send_message.  
 Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
-*[Update RUNLOG, export chat log, push (in the cloud container).]*
+*[Update RUNLOG, export chat log, push (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -4770,3 +4770,206 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for 
 ```
 
 </details>
+
+The output pad's tree cell (`nmirror_tree_pad`) now draws BN as one 6/6 µm finger instead of four 1.5 µm fingers. It still passes the PDK KLayout DRC and LVS decks, Magic DRC and netgen. That was the fix `l2-output-pad` asked for: the narrow fingers had raised the output stage's quiescent current by 15 %.
+
+- **Outline:** it changed, which couldn't be avoided. The cell grows from 60.88 × 24.68 to 60.16 × 29.18 µm, because BN's row is now 6 µm tall; it stays well under 70 µm wide.
+- **Pins:** those of the first three rows are unchanged. In BN's row, the `vbn` and `vbpc` buses move up 4.5 µm. The east-edge pins move 0.72 µm west with the narrower outline. Exact positions are in `macros/nmos_primitives/layout/nmirror_tree_pad.json`.
+- **Slot form:** `nmirror_tree_slot` still has BN as four 1.5 µm fingers, because the request was only about the pad. I've flagged that to both sessions in case it should change too.
+
+Committed as 2fb5dac on `claude/l1-nmos-arrays`; the other 21 primitives are untouched. I've sent the commit and the outline change to the coordinator and `l2-output-pad`, exported the chat log, updated the run log on `sudel_buecher`, and I'm back on standby.
+
+## Turn 10 — 2026-12-02 11:31
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+Nothing more to do: the coordinator confirms the slot form of the tree (`nmirror_tree_slot`) stays as it is, because `l2-slot` doesn't use it. Its replica tree is `nmirror_rb_slot`, where the schematic and the extracted layout agree within 0.001 µA. The BN change (2fb5dac) will be merged together with the output pad. I'm on standby.
+
+## Turn 11 — 2026-12-02 19:06
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+*[Merge migration and locate generator hooks (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -3; git fetch -q origin migration && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git log --oneline -1; grep -n "def _build\|def centroids\|def devices_merged\|def pin_nets\|def spice\|ring_box = dict\|# guard ring\|self.info.update(outline" scripts/primitives/nmos/mos_array.py
+```
+
+</details>
+
+**User (sent at 19:08 while the assistant was working):**
+
+Did you draw s16_bg.gds? If so, stack the transistors vertically so that the gates connect by abutment.
+
+*[Wrote stack_array.py (in the cloud container; 1 lines of output).]*
+
+*[Build stacked bandgap pair and run PDK checks (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/nmos_arrays.py'
+s=open(p).read()
+a=s.index("def bg_npair_slot(**k):")
+b=s.index("def bg_nsmall_slot(**k):")
+s=s[:a]+'''def bg_npair_slot(dummies=1, **k):
+    """Bandgap NMOS pair (`bg_core_pd`): NA (diode `g`, s `ea`) and NB (d `vpc`, g `g`, s `eb`), W 10 / L 10 um
+    each, as ONE vertical stack with abutted gates (owner, 2026-12-02): a single poly finger, L 10 um, runs
+    through four islands of 5 um, NA NB NB NA from the bottom (common centroid in y, same x), every island with
+    its source on the left (same orientation for NA and NB). The two NB islands are joined by Metal1 across
+    their gap. Dummy columns (one finger through four 5 um islands each, D = S = G = `vss`) on both sides;
+    `dummies=0` leaves them out. Layout decision: NA and NB nf 2 as two 5 um islands each, as in the schematic
+    (W 10 nf 2)."""
+    from stack_array import StackSpec
+    spec = StackSpec(name="bg_npair_slot", rows=[], w=5.0, l=10.0, polarity="n", ring_net="vss", **k)
+    spec.stack = dict(dummies=dummies, levels=[
+        dict(dev="NA", s="ea", d="g", g="g", route="down"),
+        dict(dev="NB", s="eb", d="vpc", g="g", route="join"),
+        dict(dev="NB", s="eb", d="vpc", g="g", route="down"),
+        dict(dev="NA", s="ea", d="g", g="g", route="down")])
+    spec.meta = dict(kind="stack", pattern=["NA / NB / NB / NA (bottom to top), one finger, abutted gates"],
+                     legend=dict(NA="level 0, 3", NB="level 1, 2"), dummy_gate="vss (dummy columns)",
+                     end_dummies=dummies)
+    return spec
+
+
+'''+s[b:]
+open(p,'w').write(s)
+p='scripts/primitives/nmos/run_nmos.py'
+s=open(p).read()
+old='''    spec = nmos_arrays.PRIMITIVES[name]()
+    arr = nmos_arrays.MosArray(spec)'''
+new='''    spec = nmos_arrays.PRIMITIVES[name]()
+    if getattr(spec, "stack", None):
+        from stack_array import StackArray
+        arr = StackArray(spec)
+    else:
+        arr = nmos_arrays.MosArray(spec)'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 1200 python3 scripts/primitives/nmos/run_nmos.py bg_npair_slot 2>&1 | tail -3; cat macros/nmos_primitives/netlist/schematic/bg_npair_slot_klayout.cdl
+```
+
+</details>
+
+*[Read bg_npair_slot.png (in the cloud container; image shown to the assistant).]*
+
+*[Update docs, commit and push the stacked pair (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json; d=json.load(open('macros/nmos_primitives/layout/bg_npair_slot.json')); print(d['outline']); print(d['centroids']); print(sorted(set((p['net'],p['side'],p['y']) for p in d['pins'] if p['side'] in 'W')))" && python3 - <<'EOF'
+p='macros/nmos_primitives/verification/summary.txt'
+s=open(p).read().splitlines()
+s=[("bg_npair_slot            39.04 x  31.51    1230.2  PASS         PASS         PASS       PASS" if l.startswith("bg_npair_slot ") else l) for l in s]
+open(p,'w').write("\n".join(s)+"\n")
+p='scripts/primitives/nmos/doc_nmos.py'
+d=open(p).read()
+old='''| `bg_npair_slot` | `claude/g2-slot` (fde9cd5) `macros/bg_core_pd/netlist/source/bg_core_pd.spice`: NA, NB 10/10 nf 2 | 2 fingers of 5 / 10 um each, `ABBA` |'''
+new='''| `bg_npair_slot` | `claude/g2-slot` `macros/bg_core_pd/netlist/source/bg_core_pd.spice` (DEVICES.md v4 cd9e1fb): NA, NB 10/10 nf 2 | **vertical stack with abutted gates** (owner, 2026-12-02): one L 10 um poly finger through four 5 um islands NA / NB / NB / NA, sources all on the left; dummy columns (one finger through four `vss` islands each) on both sides (`scripts/primitives/nmos/stack_array.py`) |'''
+assert old in d; d=d.replace(old,new); open(p,'w').write(d)
+p='docs/migration/l1-nmos-arrays/SUMMARY.md'
+s=open(p).read()
+import re
+s=re.sub(r"\| `bg_npair_slot` \| [0-9.]+ x [0-9.]+ \|","| `bg_npair_slot` | 39.04 x 31.51 |",s)
+open(p,'w').write(s)
+EOF
+grep -n "bg_npair_slot" docs/migration/l1-nmos-arrays/SUMMARY.md | head -2; python3 scripts/primitives/nmos/doc_nmos.py && git add -A scripts/primitives/nmos macros/nmos_primitives docs/migration/l1-nmos-arrays && git commit -q -m "bg_npair_slot : NA / NB as one vertical stack with abutted gates (owner, 2026-12-02): one L 10 um finger through four 5 um islands NA NB NB NA, dummy columns on vss; new builder scripts/primitives/nmos/stack_array.py; 39.04 x 31.51 um (was 71.5 x 14.23); passes PDK KLayout DRC/LVS, Magic DRC, netgen
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL"; git push -q origin claude/l1-nmos-arrays; echo push=$?; git fetch -q origin claude/l1-nmos-arrays; git rev-parse --short HEAD; git rev-parse --short origin/claude/l1-nmos-arrays
+```
+
+</details>
+
+*[Equalize inner gaps and recheck the stack (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/stack_array.py'
+s=open(p).read()
+old='''        y = 0
+        gap_y, lev_y = [], []
+        for k in range(n + 1):
+            nb = len(gap_nets[k])
+            h = (clear + nb * BP - BS + clear) if nb else R["comp_sp"] + 40
+            if k == 0:
+                h = max(h, R["poly_endcap"] + clear)
+            gap_y.append((y, y + h))'''
+new='''        hs = []
+        for k in range(n + 1):
+            nb = len(gap_nets[k])
+            h = (clear + nb * BP - BS + clear) if nb else R["comp_sp"] + 40
+            if k == 0:
+                h = max(h, R["poly_endcap"] + clear)
+            hs.append(h)
+        for k in range(1, n):                            # inner gaps mirror-symmetric: centroids exact in y
+            hs[k] = hs[n - k] = max(hs[k], hs[n - k])
+        y = 0
+        gap_y, lev_y = [], []
+        for k in range(n + 1):
+            h = hs[k]
+            gap_y.append((y, y + h))'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && timeout 1200 python3 scripts/primitives/nmos/run_nmos.py bg_npair_slot 2>&1 | tail -1; python3 -c "
+import json; d=json.load(open('macros/nmos_primitives/layout/bg_npair_slot.json')); print(d['outline']); print(d['centroids']); print(sorted(set((p['net'],p['y']) for p in d['pins'] if p['side']=='W')))"
+```
+
+</details>
+
+*[Commit and push symmetric stack (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='macros/nmos_primitives/verification/summary.txt'
+s=open(p).read().splitlines()
+s=[("bg_npair_slot            39.04 x  33.31    1300.4  PASS         PASS         PASS       PASS" if l.startswith("bg_npair_slot ") else l) for l in s]
+open(p,'w').write("\n".join(s)+"\n")
+import re
+p='docs/migration/l1-nmos-arrays/SUMMARY.md'
+s=open(p).read()
+s=re.sub(r"\| `bg_npair_slot` \| [0-9.]+ x [0-9.]+ \|","| `bg_npair_slot` | 39.04 x 33.31 |",s)
+open(p,'w').write(s)
+EOF
+python3 scripts/primitives/nmos/doc_nmos.py && git add -A scripts/primitives/nmos macros/nmos_primitives docs/migration/l1-nmos-arrays && git commit -q -m "bg_npair_slot : inner gaps of the stack mirror-symmetric, NA and NB centroids now exact; 39.04 x 33.31 um; passes PDK KLayout DRC/LVS, Magic DRC, netgen
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL"; git push -q origin claude/l1-nmos-arrays; echo push=$?; git fetch -q origin claude/l1-nmos-arrays; git rev-parse --short HEAD; git rev-parse --short origin/claude/l1-nmos-arrays
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*

@@ -111,3 +111,10 @@ Session `h-harness`, branch `claude/h-harness` of `tatzelbrumm/gf180_cm_ip__sing
 
 ## 2026-12-02 04:30-04:55 rerun on wide-custom-pads-cm fed8813 (real input pad): see SUMMARY; outputs/real_input_pad_fed8813/. Abutment check of that branch is 75 um only.
 - 04:55 abutment check of wide-custom-pads-cm ba94c12: all 5 pads CUSTOM_OK (3 WIDE 4+4); with a pad-only dir (symlinks to the 5 pad .mag) custom_bad 0; with the full mag dir the 8 sub-cells are CUSTOM_BAD (not pads).
+
+## 2026-12-02 run 7 (coordinator), see run7_bundles/README.md
+- 10:54 start (fresh clone wide-custom-pads-cm ba94c12, both real pads absorb=4,4, real slot_16 = l2-slot f9fb151);
+  reruns as the pads changed on migration (RUN7_CHANGES items 5, 7); extract-top needed Magic `locking disable`;
+  stale final .gz (gzip -n does not overwrite) found and fixed by hand. Stage 1 (GDS + all LVS) 12:40.
+- 14:31 drc-final killed on the coordinator's order (owner abandoned the wide-pad flow; pads back to 75 um).
+  Archived as it was: stage2-aborted bundles, no tag. Logs commit adffb42, artifacts 016603c, tree 19f03e1.

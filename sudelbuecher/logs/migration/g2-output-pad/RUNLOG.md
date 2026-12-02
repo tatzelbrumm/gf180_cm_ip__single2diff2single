@@ -137,3 +137,22 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   template's fallback dlo = -vdbig gave the largest swing (track_ideal_5v0 run_00: 2.596 -> 2.202 V; old abstol / gmin
   also give 2.202). drive_3v3 low end 0.65 .. 0.78 V at 1.65 V (input pairs, inferred). Reported to the coordinator.
 - Coordinator: fallback fix on migration (a failed measure never reads as the best case). Merged (460b72b), reran track / ac / tran+thd / enable (12 min): 114 rows, 0 Fail, 0 Error, no row changed vs 345b772 (da22b59). Reported.
+- l2-output-pad back-annotation items 1 / 2 (coordinator): real level shifter (glue std_inv_2 x 2 on VDD + level_shift_5v
+  in 6 V devices) for ls_ideal, d2s_sp2k resistor body on DVSS. m1.py identical; check_sheets 0; op: en_hv = DVDD / 0,
+  VDD 15 pA. d2s_mpdda_pd.sch had been stale since 2533d14 (SABP / SABN on en_hv / en_b), redrawn. Deck rerun of DC / pd /
+  enable: 1 Fail, mm Vos_out 21.3 mV (30 samples, sigma 8.6 mV; mc.csv sigma 8.2 mV over 120 runs): statistical, limit
+  untouched, options sent to the coordinator. Commit 3e524f8.
+- Coordinator: level_shift_5v comes up HIGH (l1-logic-macros e67fee0). powerup_ls.py (tt 27 C, linc, OA iref, vref 1.12 V
+  held): with VDD off the pad comes up ENABLED on every ring ramp (1 / 100 us, 3.3 / 5.0 V), pad 1.12 V / 1.12 mA, ring
+  1.27 mA; VDD loss while enabled latches it ON. Trials on temporary copies: polarity swap fixes power-up only; swap +
+  weak pull-up on ls_s1n (pfet 0.5 / 50) fixes both (keeper 0.3 .. 1.4 uA only while enabled); a pull-down keeper in
+  the original polarity fails. Recommended swapkeep; no circuit change until the coordinator answers (b23ba54).
+- Coordinator chose `swap` (keeper held). Done: XM8 / XM1 inputs swapped, shifter output en_b, XIEP / XIEN 8 / 4 um nf 4
+  make en_hv. m1.py identical, sheets 0, enable set 36 / 36 unchanged, power-up over tt / ss / ff x -40 / 125 C: ramps
+  off 20 / 20, VDD loss still latches on 10 / 10. Margin: 2 fF on ls_s1n keeps it off, 5 fF flips it on (needs the
+  layout's PEX to confirm the sign). Commit ae7d3e2; reported.
+- VDD-return cases: the swapped shifter follows en_3v3 once VDD is back (10 / 10 each). Extracted layout (l2 PEX from
+  migration 3b7568e, 2 ms runs): ls_s1n carries 26.4 fF against ls_net1 15.0 fF; the latch resolves ls_net1 high and
+  leaves ls_s1n undriven: enabled after the swap in 6 / 20 (ss 125 C, ff 125 C fast ramp), mid-supply s1n with 51 uA
+  cross-conduction elsewhere. Keeper on the PEX: 20 / 20 disabled. Reported (bf931ca). Two of my bugs on the way: the
+  include filter dropped the OA reference; the keeper was not inserted (bare .ends): both fixed before the numbers.
