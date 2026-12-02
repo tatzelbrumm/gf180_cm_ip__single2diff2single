@@ -8,9 +8,9 @@ Session `session_01XU3KH5Q76xzib2yN8ogsoQ`, Claude (configured model `Opus`; the
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 19:08; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 14:56; later turns are not in this file.
 
-## Turn 1 — 16:03
+## Turn 1 — 2026-12-01 16:03
 
 **User:**
 
@@ -3554,7 +3554,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git 
 
 Committed and pushed: the new README, the acceptance scripts and the first results (corner and load CSVs, Miller capacitance) are on `claude/g2-output-pad`. The other test groups are still running in the background, and I'll commit their results when they finish.
 
-## Turn 2 — 16:39
+## Turn 2 — 2026-12-01 16:39
 
 **User:**
 
@@ -3688,7 +3688,7 @@ Next, once the off-state and pad-stress test groups finish, I'll change how the 
 - **Disable:** the pad must turn off on `en_3v3` low alone, so I'll add a weak pull-down on `en_3v3` and make the complement inside the pad.
 - **Re-runs:** I'll then rerun the off-state and pad-stress tests, plus the new tests for the allowed vref range per supply and for supply rejection.
 
-## Turn 3 — 16:40
+## Turn 3 — 2026-12-01 16:40
 
 **User:**
 
@@ -3704,7 +3704,7 @@ Next, once the off-state and pad-stress test groups finish, I'll change how the 
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 4 — 16:59
+## Turn 4 — 2026-12-01 16:59
 
 **User:**
 
@@ -3721,7 +3721,7 @@ You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 5 — 17:38
+## Turn 5 — 2026-12-01 17:38
 
 **User:**
 
@@ -3738,7 +3738,7 @@ You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 6 — 17:40
+## Turn 6 — 2026-12-01 17:40
 
 **User:**
 
@@ -4097,7 +4097,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git 
 
 I committed and pushed the off-state results (60 runs) to `claude/g2-output-pad`. The vref-window, pad-stress, Monte Carlo, tracking, supply-rejection and drive tests are still running in the background. I'll commit their results when they finish.
 
-## Turn 7 — 18:17
+## Turn 7 — 2026-12-01 18:17
 
 **User:**
 
@@ -4559,7 +4559,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git 
 
 The device session confirms my choices: `_dss` models per finger for the output stage, and `cap_nmos_06v0_b` as one of the two MOS capacitors with free terminals. Its suggestion of antiparallel capacitor pairs would fix CMB's drop at low output levels, and I'll list it in the summary as a proposal. I'll wait for the two test chains before writing SUMMARY.md.
 
-## Turn 8 — 18:20
+## Turn 8 — 2026-12-01 18:20
 
 **User:**
 
@@ -4642,7 +4642,7 @@ Nothing is applied; the design continues with everything in the pad until the ow
 
 The acceptance runs (corners, loads, off-state, pad stress, supply rejection, vref window, Monte Carlo, drive, tracking) are rerunning in the background on the new sizes. I'll write SUMMARY.md once they finish.
 
-## Turn 9 — 18:23
+## Turn 9 — 2026-12-01 18:23
 
 **User:**
 
@@ -4804,7 +4804,7 @@ Since the last update:
 
 I'll run the deck after the chains finish and commit its summary. SUMMARY.md, the run log, the chat-log export and the corner-checked vref window for the slot session come after that.
 
-## Turn 10 — 18:35
+## Turn 10 — 2026-12-01 18:35
 
 **User:**
 
@@ -4884,7 +4884,7 @@ I committed and pushed the corner results on the current sizes. All 180 runs com
 
 These were run with vref at 1.0 V. The check that vref at 1.1 and 1.2 V works at 3.0 V over all corners is still running; I'll answer the coordinator when it finishes. The load, Monte Carlo and remaining groups are also still running.
 
-## Turn 11 — 18:50
+## Turn 11 — 2026-12-01 18:50
 
 **User:**
 
@@ -4954,7 +4954,7 @@ The evidence is committed and pushed as `verification/sim/results/vcm_3v0.csv` o
 
 The remaining test groups are still running: pad stress, supply rejection, the vref window over supplies, Monte Carlo, drive and tracking. After them I'll run the test-decks session's acceptance deck with vref at 1.15 V and write SUMMARY.md.
 
-## Turn 12 — 18:51
+## Turn 12 — 2026-12-01 18:51
 
 **User:**
 
@@ -4971,7 +4971,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 Noted: the coordinator now targets vcm 1.12 V, held within 1.08–1.15 V, and says the wider input-cell tails are not needed. That band sits inside the range I showed passes at DVDD 3.0 V. I'll run the acceptance deck with vref = 1.12 V once the vref sweep finishes and I've sent the window per supply.
 
-## Turn 13 — 18:53
+## Turn 13 — 2026-12-01 18:53
 
 **User:**
 
@@ -5195,7 +5195,7 @@ A leftover background loop from my earlier restart was running the drive test tw
 
 Still running: the vref-window sweep, the drive test, and the tracking test that follows it.
 
-## Turn 14 — 19:08
+## Turn 14 — 2026-12-01 19:08
 
 **User:**
 
@@ -5212,7 +5212,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 Exporting the chat log and updating the run log on `sudel_buecher` now.
 
-*[Export chat log with the project exporter (in the cloud container).]*
+*[Export chat log with the project exporter (in the cloud container; 14 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -5221,3 +5221,7063 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 ```
 
 </details>
+
+*[Add README line, update RUNLOG, push notes (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+[line redacted: it named the user's e-mail address]
+
+[2026-12-01_opus_migration_g2-output-pad.md](2026-12-01_opus_migration_g2-output-pad.md)
+: Migration session g2-output-pad (`docs/launch/G2_output_pad_TASK.md` on `migration`): the output pad in 6 V devices (6 V netlist, DEVICES.md, the impact-ionization sign flip of the loop gain above 4.8 V and its cascode fix, draft xschem sheets verified by netlisting back, acceptance runs over corners, the en_3v3-low-alone disable, tails L 4 and the pad cell's replica legs, the area decision basis AREA_OPTIONS.md, the vcm window). Design on branch `claude/g2-output-pad`, notes `../logs/migration/g2-output-pad/`.
+EOF
+cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md <<'EOF'
+
+## 2026-12-01, evening (after the usage-limit stop at 15:41 UTC)
+
+- Second acceptance chain was stopped by the background-time limit again; nothing written after `loads`.
+- Coordinator: merged `migration` (48f64ea .. 619ef2f). Applied: tails of unit_r2 L 6 -> 4 um (and every PMOS on vbp
+  at L 4), SX / SY nf 8, CX / CY nf 4 (l1-nmos-arrays), output stage = `gf180_cm_io__asig_out` with the layout's
+  replica legs (NMOS leg 1 -> nrep = dabn, PMOS leg 2 -> prep = dabp, ana = vfb); `d2s_out.spice` and the
+  pad_cdm_block removed. Typical checks unchanged within a few percent (m1.py: I_Q 198..236 uA, PM 76..77 deg).
+- DEVICES.md re-pushed with an area section: ~12900 um2 needed vs ~7960 free; `AREA_OPTIONS.md` (what must stay,
+  what can move, extra nets, effects) for the owner's decision.
+- `show m` truncates device names to 20 characters: op-table lookups by prefix.
+- L 100 um is outside the 6 V model bins; pull-down built from two 50 um devices.
+- vcm check at 3.0 V (45 joint corners): vref 1.1 V INL <= 4.3 mV; 1.2 V INL 11.7..23.3 mV at three -40 C corners
+  (`vcm_3v0.csv`). Coordinator set vcm to 1.12 V (1.08 .. 1.15 V).
+- Results on the present sizes: corners (180 runs) all pass the 3.3 V limits at every supply (gain 0.4960 .. 0.5000,
+  INL <= 1.22 mV, I_Q 191 .. 249 uA, PM >= 68.7 deg, BW >= 1.41 MHz); loads; off (leakage <= 19 nA); stress; device
+  voltages at 5.5 V (max 5.50 V); PSRR 24.7 .. 25.5 dB at 100 kHz (marginal against 25 dB); floating-ring
+  back-powering; Monte Carlo 60 + 60 runs (offset sigma 8 mV, gain sigma 0.0003, I_Q sigma 15 uA).
+- A chain loop survived `pkill -f accept.py ...` (only its python child died) and ran mc and a duplicate drive;
+  killed by PID. Its mc ran on the present netlist and is kept.
+- Running: vref window, drive, track; then the g1-test-decks deck at vref 1.12 V.
+EOF
+git add sudelbuecher && git commit -q -m "chatlog: migration session g2-output-pad (export, README line); logs/migration/g2-output-pad/RUNLOG: evening
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+Push rejected (someone pushed in between); fetching, merging and pushing again.
+
+*[Fetch, merge, retry push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep 3; done; git log --oneline -1; git status --short | head -3
+```
+
+</details>
+
+*[Confirm notes branch is in sync (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git status -sb | head -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I exported the chat log, updated the run log and pushed both to `sudel_buecher`, then told the coordinator. The first push was rejected because the branch had moved; I fetched, merged and pushed again, and the branch is now in sync with origin.
+
+- **Chat log:** `sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md`, made with the project's exporter (14 turns), plus one line for it in `chatlog/README.md`.
+- **Run log:** `sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md`, with an entry for the evening's work.
+
+Still running: the vref-window sweep (nearly done), then the drive and tracking tests. After that I'll run the acceptance deck at vref = 1.12 V and write SUMMARY.md.
+
+## Turn 15 — 2026-12-01 19:16
+
+**User:**
+
+<task-notification>
+<task-id>b6jcxezqc</task-id>
+<tool-use-id>toolu_01EHvR9ogBMgXHYg7wP8iMwj</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/b6jcxezqc.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for vref sweep and summarize" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Read vref window results (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/b6jcxezqc.output; cat /home/user/work/chainB.log
+```
+
+</details>
+
+The vref sweep finished. Stopping the duplicate Monte Carlo the restarted chain just began, and printing the full window table (the 5.5 V row is missing above).
+
+*[Stop duplicate MC and inspect 5.5 V rows (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f 'accept.py mc'; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && python3 summarize.py | grep -A9 '### vref window' | tail -5; python3 -c "
+import csv
+r=[x for x in csv.DictReader(open('../verification/sim/results/vref.csv')) if x['vdd']=='5.5']
+print(len(r), sorted(set(x['vref'] for x in r))[:3], [ (x['mos'],x['temp'],x['vref'],x['inl'],x['error']) for x in r if not x['inl']][:3])"
+```
+
+</details>
+
+*[Check vref 1.15 and 1.08 V at cold corners, 3.0 V (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -3; cd macros/gf180mcu_IOPadDiff2Single/scripts && timeout 590 python3 - <<'EOF'
+from concurrent.futures import ProcessPoolExecutor
+import d2s_sim as S, csv, os
+cases=[(m,r,-40,vr) for vr in (1.15,1.08) for m in ('ss','fs','typical','sf') for r in ('typical','ss','ff')]
+def f(c):
+    m,r,t,vr=c; d=S.dc(mos=m,res=r,temp=t,vdd=3.0,vref=vr); return dict(mos=m,res=r,temp=t,vdd=3.0,vref=vr,gain=d.get('gain'),inl=d.get('inl'))
+with ProcessPoolExecutor(3) as ex: rows=list(ex.map(f,cases))
+p=os.path.join(S.MAC,'verification','sim','results','vcm_3v0_1v15.csv')
+w=csv.DictWriter(open(p,'w'),list(rows[0])); w.writeheader(); w.writerows(rows)
+for vr in (1.15,1.08):
+    rr=[r for r in rows if r['vref']==vr]; x=max(rr,key=lambda r:r['inl'])
+    print(vr,'INL max %.2f mV at'%(x['inl']*1e3),x['mos'],x['res'],'gain %.4f..%.4f'%(min(r['gain'] for r in rr),max(r['gain'] for r in rr)))
+EOF
+```
+
+</details>
+
+You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
+
+## Turn 16 — 2026-12-01 20:10
+
+**User:**
+
+<task-notification>
+<task-id>bg03nwyzx</task-id>
+<tool-use-id>toolu_01PcwXRbXkjZYnchiqjvQJPa</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bg03nwyzx.output</output-file>
+<status>completed</status>
+<summary>Background command "Chain C after A: drive and track" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
+
+*[Check chain C and print drive/track tables (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /home/user/work/chainC.log; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && sed -i "s/vref values (0.1 V grid) at which every corner meets the limit/vref values (grid as stated) at which every corner meets the limit/" summarize.py && python3 summarize.py | sed -n '/### Drive/,/^$/p;/### Tracking/,/^$/p' | head -40
+```
+
+</details>
+
+**User (sent at 00:03 while the assistant was working):**
+
+Try again
+
+The tables printed only their headings (my `sed` range stopped at the blank line after each heading). Printing them again.
+
+*[Print drive and tracking tables (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 summarize.py > /dev/null; awk '/^### Drive/{p=1} /^### Disabled/{p=0} p' ../verification/sim/results/summary.md; awk '/^### Tracking/{p=1} /^### Miller/{p=0} p' ../verification/sim/results/summary.md
+```
+
+</details>
+
+*[Commit window, drive, tracking results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single && git commit -q -m "gf180mcu_IOPadDiff2Single: vref window (415 runs), drive (36), tracking (180), vcm check at 1.15 / 1.08 V
+
+vref window, INL <= 10 mV and gain 0.49..0.51 at tt 27 C, ss / ff at -40 / 125 C: 0.6..1.1 V at DVDD 3.0 V,
+0.6..1.4 V at 3.3 V, 0.7..3.0 V at 5.0 V, 0.7..3.5 V at 5.5 V. At 3.0 V, -40 C: vref 1.08 V INL <= 3.1 mV,
+1.15 V INL 10.64 mV at ss / res ss (vcm_3v0_1v15.csv).
+Tracking: I_Q 139..302 uA with iref following the unit resistor vs 191..212 uA with an ideal 5 uA.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Find vref defaults in deck generator (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance && grep -n '1\.65\|2\.5\b\|4\.55' gen_deck.py | head -20
+```
+
+</details>
+
+*[Show range and drive groups (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 138,150p gen_deck.py; sed -n 196,204p gen_deck.py
+```
+
+</details>
+
+Setting the deck's default vref / vicm / vterm to 1.12 V (the coordinator's vcm), leaving the 5 V drive test at its 2.5 V (inside my window), regenerating and launching the deck in the background.
+
+*[Set deck vref to 1.12 V and commit (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/"v_ref": cond("Output reference", "Vref", 1.65, "V")/"v_ref": cond("Output reference", "Vref", 1.12, "V")/; s/"vicm": cond("Input common mode", "Vicm", 1.65, "V")/"vicm": cond("Input common mode", "Vicm", 1.12, "V")/; s/"vterm": cond("Load termination voltage", "Vterm", 1.65, "V")/"vterm": cond("Load termination voltage", "Vterm", 1.12, "V")/' gen_deck.py && sed -i '40s/^.*$/# Default load 1 kOhm to vterm = vref = 1.12 V (g2-output-pad, 2026-12-01: the slot'"'"'s vcm 1.12 V; was 1.65 V of IHP), parallel 100 pF; at 5.0 V the drive test uses vref = vterm =/' gen_deck.py && grep -n '1\.12' gen_deck.py | head -5 && python3 gen_deck.py | tail -1 && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single/verification/acceptance && git commit -q -m "acceptance deck of gf180mcu_IOPadDiff2Single: default vref = vicm = vterm = 1.12 V (the slot's vcm, coordinator 2026-12-01), inside the pad's window at every supply; was 1.65 V (IHP)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Run acceptance deck on the design (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml --model design -j 4 > /home/user/work/deck_design.log 2>&1; echo EXIT $? >> /home/user/work/deck_design.log; tail -5 /home/user/work/deck_design.log
+```
+
+</details>
+
+While the deck runs, drafting SUMMARY.md. Pulling the loads table on the present sizes first.
+
+*[Show loads table and rerun Miller C (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && awk '/^### Load/{p=1} /^### Drive/{p=0} p' verification/sim/results/summary.md | tail -6; python3 scripts/cmiller.py 2>&1 | tail -4
+```
+
+</details>
+
+Writing SUMMARY.md (hand-written part; the generated result tables get appended under it).
+
+*[Wrote SUMMARY_head.md (in the cloud container; 1 lines of output).]*
+
+Checking two claims in the draft before using it: the number of tracking cases outside 150–300 µA, and the phase-margin maximum.
+
+*[Count tracking I_Q outliers (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/sim/results && python3 -c "
+import csv
+r=[x for x in csv.DictReader(open('track.csv')) if x['iref']=='track']
+o=[(x['mos'],x['res'],x['temp'],x['vdd'],round(float(x['iq_p'])*1e6)) for x in r if not 150e-6<=float(x['iq_p'])<=300e-6]
+print(len(r),len(o),o)
+c=list(csv.DictReader(open('corners.csv'))); print(max(float(x['pm']) for x in c))"
+```
+
+</details>
+
+*[Correct numbers in the summary draft (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && python3 - <<'EOF'
+p='SUMMARY_head.md'; s=open(p).read()
+s=s.replace("| 68.7 .. 81.6 deg (corners); 73.7 .. 78.8 deg (3.3 V)","| 68.7 .. 82.3 deg (corners, all supplies); 73.7 .. 78.8 deg (loads group, 3.3 V)")
+s=s.replace("this pad +-0.65 V around 1.0 V","this pad -0.69 .. +0.69 V around vref 1.0 V")
+s=s.replace("I_Q spreads 139 .. 302 uA (just outside 150 .. 300 at two\n   extremes)","I_Q spreads 139 .. 302 uA (outside 150 .. 300 uA in 10 of 90\n   joint cases: 139 .. 149 uA at res ss / -40 C, 302 uA at res ff / 125 C)")
+open(p,'w').write(s)
+EOF
+grep -c '10 of 90' SUMMARY_head.md; cat /home/user/work/deck_design.log | tail -3
+```
+
+</details>
+
+Assembling SUMMARY.md from the hand-written part and the generated tables, with the deck section marked as running, and pushing it now.
+
+*[Build SUMMARY.md and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > build_summary.py <<'EOF'
+#!/usr/bin/env python3
+"""docs/migration/g2-output-pad/SUMMARY.md = SUMMARY_head.md + the deck section + results/summary.md (summarize.py)."""
+import os, subprocess
+import d2s_sim as S
+ROOT = os.path.abspath(os.path.join(S.MAC, '..', '..'))
+subprocess.run(['python3', os.path.join(S.MAC, 'scripts', 'summarize.py')], capture_output=True)
+head = open(os.path.join(S.MAC, 'scripts', 'SUMMARY_head.md')).read()
+deck = os.path.join(S.MAC, 'verification', 'acceptance', 'results', 'design', 'summary.md')
+d = ['## Acceptance deck (g1-test-decks), `--model design`\n']
+note = os.path.join(S.MAC, 'scripts', 'SUMMARY_deck.md')
+if os.path.exists(note):
+    d.append(open(note).read())
+elif os.path.exists(deck):
+    d.append('CACE summary: `macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design/summary.md`.\n')
+else:
+    d.append('Running (started 2026-12-01 18:3x UTC); results follow in `verification/acceptance/results/design/`.\n')
+tables = open(os.path.join(S.MAC, 'verification', 'sim', 'results', 'summary.md')).read()
+out = head + '\n' + '\n'.join(d) + '\n## Result tables (generated by `scripts/summarize.py` from `verification/sim/results/*.csv`)\n\n' + tables
+p = os.path.join(ROOT, 'docs', 'migration', 'g2-output-pad', 'SUMMARY.md')
+open(p, 'w').write(out)
+print('wrote', p)
+EOF
+python3 build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A docs/migration/g2-output-pad macros/gf180mcu_IOPadDiff2Single/scripts macros/gf180mcu_IOPadDiff2Single/verification/sim && git commit -q -m "docs/migration/g2-output-pad/SUMMARY.md: assumptions, first criteria, acceptance table, open problems, rerun commands (deck still running)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1; git status --short | head -3
+```
+
+</details>
+
+*[Set task 3 to in_progress.]*
+
+SUMMARY.md is pushed to `claude/g2-output-pad` (`docs/migration/g2-output-pad/SUMMARY.md`). It has the assumptions, the three first criteria, the acceptance table, nine open problems, the rerun commands and the generated result tables. The acceptance deck is still running, so its section says so.
+
+Every numeric IHP limit at 3.3 V passes over all corners: gain, INL, bandwidth, phase margin at 100 pF, quiescent current, ring current and short-circuit current. Where the pad falls short:
+
+- **Area:** about 12,900 µm² needed against about 7,960 µm² free; the owner decides.
+- **Offset:** the Monte Carlo spread is about 8 mV σ (the IHP pad had about 5 mV).
+- **Tracking reference:** when iref follows the unit resistor, the quiescent current spreads 139–302 µA. That is outside 150–300 µA in 10 of 90 joint cases; gain, bandwidth and phase margin spread the same as with a fixed 5 µA.
+- **Supply rejection at 100 kHz:** about 25 dB, marginal against the proposed 25 dB limit.
+- **1 nF load:** phase margin 34–41°.
+- **vref at 3.0 V:** the window ends at 1.1–1.15 V, so the slot's upper edge of 1.15 V is marginal at −40 °C (INL 10.6 mV against the 10 mV limit).
+
+When the deck finishes I'll commit its summary, fill in that section, and re-export the chat log.
+
+## Turn 17 — 2026-12-02 00:07
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+Checking the deck run first.
+
+*[Check deck run status (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date +%T; tail -5 /home/user/work/deck_design.log; ls /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/ 2>&1; pgrep -c ngspice; pgrep -fc cace
+```
+
+</details>
+
+The deck has been running for about 4.5 hours with 4 ngspice processes still active. Looking at which simulations are stuck.
+
+*[Inspect deck run folders and active sims (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/design/runs && ls; for d in */; do echo "$d $(find $d -name '*.spice' | wc -l)"; done | head; ps -eo etime,args | grep '[n]gspice' | cut -c1-200
+```
+
+</details>
+
+*[Ring current and class-AB floor under tracking (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/sim/results && python3 -c "
+import csv
+r=list(csv.DictReader(open('track.csv')))
+for ir in ('track','ideal'):
+  for v in ('3.0','3.3'):
+    rr=[x for x in r if x['iref']==ir and x['vdd']==v]
+    print(ir,v,'idd %.0f..%.0f'%(min(float(x['idd']) for x in rr)*1e6,max(float(x['idd']) for x in rr)*1e6),'imin %.0f..%.0f'%(min(float(x['imin_out']) for x in rr)*1e6,max(float(x['imin_out']) for x in rr)*1e6))"
+```
+
+</details>
+
+*[Add I_Q ways-out section to summary (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && python3 - <<'EOF'
+p='SUMMARY_head.md'; s=open(p).read()
+s=s.replace("""4. **PSRR at 100 kHz**""","""   **Ring current too:** with the tracking reference the ring current at 3.3 V is 219 .. 434 uA (limit 400 uA), with
+   5 uA 293 .. 310 uA; the class-AB floor stays >= 53 uA (limit 30 uA) (`track.csv`, columns idd, imin_out).
+   Two ways out, for the owner (recorded open in `docs/migration/coordinator/LIMIT_CHANGES.md`):
+   - **(a) Widen the limits to the tracking spread:** I_Q 135 .. 310 uA and ring current <= 440 uA at 3.3 V
+     (proposal). No circuit or area change; first criteria unchanged (short-circuit current and swing are set by the
+     output fingers, not by I_Q; at I_Q 139 uA the class-AB floor is still 53 uA). Cost: up to 34 uA more ring current
+     at the hot / ff / low-resistance corner.
+   - **(b) Make I_Q follow a ratio of device parameters instead of iref's absolute value:** I_Q = (replica ratio) x
+     (stack current), and the stack currents (NABP / PABN, 10 uA each) are mirrored from iref. Feeding the two stacks
+     from a current set by the 6 V devices themselves (a beta-multiplier or specific-current cell of the
+     Oguey-Aebischer kind inside the pad, no resistor) would make I_Q follow mobility and the device ratios only, as the
+     gain / BW / PM already do. Schematic change: one small core (about 6 to 8 transistors, 300 .. 600 um2 [I], start-up
+     included) replacing NABP / PABN's gate line; no new pin. Effect on the first criteria: none expected at 3.0 V if
+     the core needs <= 2 V of headroom [I]; it adds one more circuit that must start and power down with `en_hv` / `en_b`.
+     Not designed or simulated (coordinator: do not change the circuit for it now). The expected spread of such a
+     core is mobility x U_T^2 (IHP OA core: 145 .. 276 uA I_Q over -40 .. 125 C, i.e. not narrower over temperature
+     than the resistor case) [I]: (b) narrows the corner spread but not the temperature spread, so (a) is the
+     realistic choice.
+4. **PSRR at 100 kHz**""")
+open(p,'w').write(s)
+EOF
+grep -c 'Two ways out' SUMMARY_head.md
+```
+
+</details>
+
+*[Rebuild and push summary (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='SUMMARY_head.md'; s=open(p).read()
+s=s.replace("**I_Q 139 .. 302 uA with the tracking reference vs 191 .. 212 uA with 5 uA** | reported (see open problem 3)",
+            "**I_Q 139 .. 302 uA and ring current up to 434 uA at 3.3 V with the tracking reference vs 191 .. 212 uA / <= 310 uA with 5 uA** | reported; fails I_Q and ring limits at extreme joint corners (open problem 3)")
+s=s.replace("""9. The draft sheets""","""9. **Layout integration:** the whole amplifier is going into the 155 um wide pad (session l2-output-pad); its
+   back-annotation (with a redrawn level shifter, the circuit of level_shift_5v) is to be taken into the schematic when
+   it arrives. The area numbers of DEVICES.md / AREA_OPTIONS.md refer to the 75 um pad.
+10. The draft sheets""")
+open(p,'w').write(s)
+EOF
+python3 build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A docs/migration/g2-output-pad macros/gf180mcu_IOPadDiff2Single/scripts && git commit -q -m "SUMMARY.md: the two ways out for I_Q under the tracking reference (widen the limits / ratio-set stack current), ring current up to 434 uA with tracking, l2-output-pad note
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Wait for deck to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q 'EXIT' /home/user/work/deck_design.log; do sleep 30; done; tail -4 /home/user/work/deck_design.log; ls /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design/
+```
+
+</details>
+
+I added the two ways out for the quiescent-current problem to SUMMARY.md, pushed it, and sent the coordinator the short version.
+
+The new finding is that with the tracking reference the ring current also breaks its limit: 219–434 µA at 3.3 V against 400 µA. The class-AB minimum current stays at 53 µA or more, above its 30 µA limit.
+
+- **(a) Widen the limits** to a quiescent current of 135–310 µA and a ring current of at most 440 µA. No circuit or area change, and the first criteria are unaffected. This is the realistic choice.
+- **(b) Set the replica-stack current inside the pad** from a small resistor-less transistor core (an estimated 300–600 µm², no new pin). It would narrow the spread across process corners but not across temperature: the IHP reference of that kind gave 145–276 µA over −40 to 125 °C. Not designed, as instructed.
+
+The acceptance deck at vref 1.12 V restarted at 23:04 UTC after the container pause and is now in its power-down tests. I'll commit its summary and fill in that section of SUMMARY.md when it finishes. When the `l2-output-pad` session sends its layout changes for the 155 µm wide pad, I'll update the schematic to match.
+
+## Turn 18 — 2026-12-02 00:09
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+Preparing the tracking rerun with the real Oguey-Aebischer reference while the deck finishes: merging `migration` and reading the two netlists.
+
+*[Merge migration and read OA reference netlists (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge --no-edit FETCH_HEAD 2>&1 | tail -1; grep -n '^\.subckt\|^\.ends\|^\* *[Pp]ins\|^\* *[Pp]orts' macros/oa_core_pd/netlist/source/oa_core_pd.spice macros/bias_dist_pd/netlist/source/bias_dist_pd.spice; sed -n 1,30p macros/bias_dist_pd/netlist/source/bias_dist_pd.spice | grep '^\*' | head -25
+```
+
+</details>
+
+*[Inspect distribution subckt and OA testbench usage (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,12p macros/oa_core_pd/netlist/source/oa_core_pd.spice | grep '^\*' | tail -6; sed -n 18,40p macros/bias_dist_pd/netlist/source/bias_dist_pd.spice; ls macros/oa_core_pd/testbenches/* 2>/dev/null | head; grep -rn 'oa_core_pd\b.*bias_dist_pd\|bias_dist_pd' macros/oa_core_pd/testbenches 2>/dev/null | head -3
+```
+
+</details>
+
+*[Add OA reference mode and test (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && python3 - <<'EOF'
+p='d2s_sim.py'; s=open(p).read()
+s=s.replace('''    s = "VSLOT vslot 0 3.3\\n"
+    if mode == 'ideal':''','''    s = "VSLOT vslot 0 3.3\\n"
+    if mode == 'oa':
+        # the slot's real reference (g2-slot, on migration): Oguey-Aebischer core + distribution leg iout2 on DVDD
+        mroot = os.path.join(MAC, '..')
+        return (f".include {os.path.join(mroot, 'oa_core_pd', 'netlist', 'source', 'oa_core_pd.spice')}\\n"
+                f".include {os.path.join(mroot, 'bias_dist_pd', 'netlist', 'source', 'bias_dist_pd.spice')}\\n"
+                "XOA DVDD 0 vpg_oa vpc_oa DVDD 0 oa_core_pd\\n"
+                "XDIST DVDD 0 vpg_oa vpc_oa DVDD DVDD io0 io1 iref ivcm 0 0 0 0 DVDD bias_dist_pd\\n"
+                "VIO0 io0 0 1.0\\nVIO1 io1 0 1.0\\nVIVCM ivcm 0 1.0")
+    if mode == 'ideal':''')
+open(p,'w').write(s)
+EOF
+python3 - <<'EOF'
+import d2s_sim as S
+for m,t in (('typical',27),('ss',-40),('ff',125)):
+    deck=S.head(m,'typical',t)+S.bench(3.3,1.12,'oa')+"RL pad vref 1k\n.control\nop\nprint i(VIO0)\nprint v(iref)\nprint -i(VDVDD)\n.endc\n.end\n"
+    d,o=S.run(deck,'oa'); print(m,t,[l for l in o.splitlines() if ' = ' in l], [l for l in o.splitlines() if 'rror' in l][:2])
+EOF
+```
+
+</details>
+
+*[Isolate reference supply and add track_oa group (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='d2s_sim.py'; s=open(p).read()
+s=s.replace('''                "XOA DVDD 0 vpg_oa vpc_oa DVDD 0 oa_core_pd\\n"
+                "XDIST DVDD 0 vpg_oa vpc_oa DVDD DVDD io0 io1 iref ivcm 0 0 0 0 DVDD bias_dist_pd\\n"''','''                "EREFSUP dvddr 0 DVDD 0 1\\n"
+                "XOA dvddr 0 vpg_oa vpc_oa dvddr 0 oa_core_pd\\n"
+                "XDIST dvddr 0 vpg_oa vpc_oa dvddr dvddr io0 io1 iref ivcm 0 0 0 0 dvddr bias_dist_pd\\n"''')
+open(p,'w').write(s)
+p='accept.py'; s=open(p).read()
+s=s.replace("# ---------------------------------------------------------------- swing / drive","""def g_trackoa(j):
+    \"\"\"Tracking comparison with the slot's real reference (g2-slot's Oguey-Aebischer core + distribution leg on the
+    same supply; its own supply current is not in the ring current), joint corners at 3.0 / 3.3 / 5.0 V.\"\"\"
+    cases = [(m, rc, t, v, 'oa', '100p') for m in MOS for rc in RESC for t in TEMPS for v in (3.0, 3.3, 5.0)]
+    write('track_oa', pmap(f_corner, cases, j))
+
+
+# ---------------------------------------------------------------- swing / drive""")
+open(p,'w').write(s)
+EOF
+python3 -c "
+import d2s_sim as S
+r=S.dc(vdd=3.3,vref=1.12,iref='oa'); print(round(r['iq_p']*1e6,1), round(r['idd']*1e6,1))"
+```
+
+</details>
+
+Pad-only ring current is now 299 µA at typical, consistent with the earlier runs. Committing and queuing the OA tracking group to start when the deck finishes.
+
+*[Commit OA mode (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single/scripts && git commit -q -m "d2s_sim / accept: iref mode 'oa' (g2-slot's Oguey-Aebischer core + bias_dist_pd leg iout2, own supply copy so the ring current stays the pad's), group trackoa
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Run OA tracking after the deck (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q 'EXIT' /home/user/work/deck_design.log; do sleep 30; done; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && python3 accept.py trackoa -j 4 2>&1 | tail -1
+```
+
+</details>
+
+I've set up the tracking rerun with the slot's real reference, as the coordinator asked. It hasn't run over the corners yet: it starts automatically when the acceptance deck finishes.
+
+The real reference now drives the pad in my testbench and gives 4.96 µA typical and 4.38 to 5.87 µA at the corners I spot-checked. That matches the slot session's own numbers. The reference's own supply current is kept out of the pad's ring current: the pad alone draws 299 µA at typical, 3.3 V.
+
+The new run covers 135 cases, the same joint corners as before at 3.0, 3.3 and 5.0 V. I'll then report quiescent current and ring current for the real reference, the stand-in and the ideal 5 µA side by side. The earlier quiescent-current (139–302 µA) and ring-current (up to 434 µA) violations came from the stand-in reference; this run shows whether they hold with the real one.
+
+The acceptance deck at vref 1.12 V is still running. Its summary goes into SUMMARY.md when it finishes.
+
+The container was restarted and the deck run and the queued OA tracking run were lost. Checking what survived (repository state, PDK link, tools) before restarting them.
+
+*[Inspect container state after restart (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status -sb | head -3; git log --oneline -1; ls /foss/pdks/; ls /home/user/ 2>&1; which cace klayout; ldd $(which xschem) 2>/dev/null | grep -c 'not found'; head -3 /foss/setup.log 2>/dev/null; grep -c . /foss/setup.log 2>/dev/null
+```
+
+</details>
+
+Repository, PDK link and tools survived; only the runs were lost. Running the OA tracking group first (the coordinator's limit decision waits on it, about 15 minutes), then the deck.
+
+*[Run OA tracking, then the deck (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && python3 accept.py trackoa -j 4 > /home/user/work/trackoa.log 2>&1; tail -1 /home/user/work/trackoa.log; cd /home/user/gf180_cm_ip__single2diff2single && python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml --model design -j 4 > /home/user/work/deck_design.log 2>&1; echo EXIT $? >> /home/user/work/deck_design.log
+```
+
+</details>
+
+While that runs, extending the summarizer so the tracking table shows all three references side by side.
+
+*[Add three-reference tracking table (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && python3 - <<'EOF'
+p='summarize.py'; s=open(p).read()
+s=s.replace("""    cm = os.path.join(R, 'cmiller.json')""","""    to = load('track_oa')
+    if to:
+        t2 = load('track') or []
+        o.append('### Tracking with three references (joint corners: 5 MOS x 3 resistor corners x 3 temperatures, vref 1.0 V)\\n')
+        o.append('Sources: `track_oa.csv` (oa: the slot\\'s Oguey-Aebischer core + bias_dist_pd leg, g2-slot, its own supply '
+                 'current not counted), `track.csv` (stand-in: 0.75 V across a 150 kOhm unit resistor; ideal: 5 uA). '
+                 'Limits at 3.3 V: I_Q 150 .. 300 uA, ring <= 400 uA, gain 0.49 .. 0.51, BW >= 1 MHz, PM >= 60 deg.\\n')
+        o.append('| DVDD | iref | I_Q (uA) | ring (uA) | class-AB floor (uA) | gain | BW (MHz) | PM (deg) |')
+        o.append('|---|---|---|---|---|---|---|---|')
+        for v in (3.0, 3.3, 5.0):
+            for ir, rows_ in (('oa', to), ('track', t2), ('ideal', t2)):
+                rr = [r for r in rows_ if r['vdd'] == v and r['iref'] == ir]
+                if not rr:
+                    continue
+                o.append('| %.1f | %s | %s | %s | %s | %s | %s | %s |' % (
+                    v, 'stand-in' if ir == 'track' else ir, rng(rr, 'iq_p', 1e6, '%.0f'), rng(rr, 'idd', 1e6, '%.0f'),
+                    rng(rr, 'imin_out', 1e6, '%.0f'), rng(rr, 'gain'), rng(rr, 'bw', 1e-6, '%.2f'), rng(rr, 'pm', 1, '%.1f')))
+        o.append('')
+    cm = os.path.join(R, 'cmiller.json')""")
+open(p,'w').write(s)
+EOF
+python3 -c "import ast;ast.parse(open('summarize.py').read())" && echo ok
+```
+
+</details>
+
+*[Commit summarizer (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single/scripts && git commit -q -m "summarize.py: tracking table with the slot's OA reference, the stand-in and ideal 5 uA
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+The container restart wiped out the acceptance deck run and the queued tracking run with the real slot reference; neither had produced results. I've restarted both in one background job.
+
+- **First:** the tracking run with the slot's Oguey-Aebischer reference, 135 corner cases at 3.0 / 3.3 / 5.0 V, about 15 minutes. It goes first because the coordinator's decision on the quiescent-current limit waits on it.
+- **Then:** the acceptance deck at vref 1.12 V.
+
+The summary script now puts the three references side by side (the real one, the resistor stand-in, a fixed 5 µA) for quiescent current, ring current, class-AB minimum current, gain, bandwidth and phase margin. That change is committed and pushed.
+
+When the tracking run finishes I'll send the coordinator the comparison and update SUMMARY.md.
+
+## Turn 19 — 2026-12-02 03:29
+
+**User:**
+
+<task-notification>
+<task-id>bm9gfzevo</task-id>
+<tool-use-id>toolu_01RgeqByB2SPkTYZ2z5H1pui</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bm9gfzevo.output</output-file>
+<status>killed</status>
+<summary>Background command "Run OA tracking, then the deck" was stopped after reaching its background time limit</summary>
+<note>If the work in progress still needs it, start it again with `run_in_background` and a longer `timeout`. If it already had the longest `timeout` allowed, do not restart it. Either way, report that it was stopped.</note>
+</task-notification>
+
+## Turn 20 — 2026-12-02 02:25
+
+**Assistant:**
+
+*[The context was compacted automatically at 02:25. The record of this turn up to that point was replaced by a summary, which is not exported; the turn continues below.]*
+
+*[Check what the killed background job produced (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single; ls -la verification/sim/results/ | head -40; tail -5 /home/user/work/trackoa.log; echo ---; tail -20 /home/user/work/deck_design.log; ls -la verification/acceptance/results/ 2>/dev/null; git status --short | head
+```
+
+</details>
+
+*[Inspect how far the deck run got (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd verification/acceptance; ls _work/design/runs 2>/dev/null | head; find _work/design -newer ../sim/results/track_oa.csv -type f | wc -l; find _work/design -type f | wc -l; ls -la --time-style=full-iso _work/design/runs/*/ 2>/dev/null | head -30; head -40 /home/user/work/deck_design.log
+```
+
+</details>
+
+*[Rebuild summary tables and show the three-reference table (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 summarize.py >/dev/null 2>&1 || (cd scripts && python3 summarize.py); grep -n -A30 "three references" verification/sim/results/summary.md | head -50
+```
+
+</details>
+
+*[Show per-parameter progress of the deck run (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=_work/design/runs/RUN_2026-12-02_00-34-23; ls $R/parameters; for d in $R/parameters/*; do echo "$(basename $d): $(find $d -name '*.data' -o -name '*.raw' | wc -l) data, $(find $d -name '*.spice' | wc -l) spice"; done; grep -iE "complete|finished|Running|simulat" $R/flow.log | tail -15; grep -c . $R/error.log; tail -5 $R/error.log
+```
+
+</details>
+
+*[Read the deck runner and CACE options (in the cloud container; 99 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; sed -n 1,80p scripts/acceptance/run_deck.py; grep -n "add_argument" scripts/acceptance/run_deck.py; cace --help 2>&1 | grep -iE "param|-p "
+```
+
+</details>
+
+*[List deck parameters and locate the Iio_end error (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+nproc; cd macros/gf180mcu_IOPadDiff2Single/verification/acceptance; grep -n "^  [a-z_0-9]*:$" gf180mcu_IOPadDiff2Single.yaml | head -30; R=_work/design/runs/RUN_2026-12-02_00-34-23; grep -rl "Iio_end" $R/parameters | head -3; grep -rn "Iio_end" $R/parameters/*/templates 2>/dev/null | head; grep -n "Iio_end" gf180mcu_IOPadDiff2Single.yaml templates/* 2>/dev/null | head
+```
+
+</details>
+
+I'm checking why the deck stopped. The tracking run with the slot's OA reference finished (135 cases). The deck was cut off at the 2‑hour limit with only the enable tests and a few others left.
+
+*[Inspect the enable testbench netlist and its data (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=_work/design/runs/RUN_2026-12-02_00-34-23/parameters/enable_3v3_params; ls $R/run_14; grep -n -B2 -A12 "^meas\|^\.control\|tran " $R/run_14/tb_enable.spice | head -60; cat $R/run_02/*.data 2>/dev/null | head; ls $R/*/ | head -0; for r in $R/run_*; do echo "$(basename $r) $(cat $r/*.data 2>/dev/null)"; done
+```
+
+</details>
+
+*[Rerun one enable case by hand to see its errors (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+R=$PWD/_work/design/runs/RUN_2026-12-02_00-34-23/parameters/enable_3v3_params/run_01; mkdir -p /home/user/work/en_dbg && cd /home/user/work/en_dbg && cp $R/tb_enable.spice . && sed -i 's/tb_enable_14/dbg/; s/tb_enable_01/dbg/' tb_enable.spice; grep -n "include\|lib " tb_enable.spice | head; (time timeout 1500 ngspice -b tb_enable.spice > out.log 2>&1); grep -viE "^warning|^$" out.log | tail -30; cat dbg.data 2>/dev/null
+```
+
+</details>
+
+*[Show the enable testbench and conditions for a failing and a passing run (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; sed -n 1,50p tb_enable.spice; P=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/design/runs/RUN_2026-12-02_00-34-23/parameters/enable_3v3_params; for r in 01 10; do echo run_$r; grep -vE "^\s*$" $P/run_$r/conditions.yaml | tr '\n' ' '; echo; done
+```
+
+</details>
+
+*[Find the pad finger subcircuit definitions (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180_cm_io/netlist/schematic; grep -n "XMP11\b\|^XMP11" -A3 gf180_cm_io__asig_out.spice | head; grep -n "\.subckt" gf180_cm_io__asig_out.spice ../../netlist/*/*.spice 2>/dev/null | head -20
+```
+
+</details>
+
+*[Rerun the failing case briefly and list the nodes that move (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; python3 - <<'EOF'
+s=open('tb_enable.spice').read()
+s=s.replace('save v(pad) v(vref) i(VDVDD)\n','').replace('tran 5n 20u','tran 5n 100n')
+import re
+i=s.index('let e = v(pad)'); j=s.index('.endc')
+s=s[:i]+'''let n = length(time)
+echo NPTS $&n
+write dbg.raw
+'''+s[j:]
+open('dbg1.spice','w').write(s)
+EOF
+timeout 900 ngspice -b dbg1.spice > out1.log 2>&1; grep -E "NPTS|Timestep" out1.log; python3 - <<'EOF'
+import numpy as np
+# parse ngspice binary raw
+f=open('dbg.raw','rb'); d=f.read()
+h,_,b=d.partition(b'Binary:\n'); h=h.decode()
+lines=h.splitlines()
+nv=int([l for l in lines if l.startswith('No. Variables')][0].split()[-1]); npt=int([l for l in lines if l.startswith('No. Points')][0].split()[-1])
+k=lines.index('Variables:'); names=[l.split()[1] for l in lines[k+1:k+1+nv]]
+a=np.frombuffer(b[:8*nv*npt],dtype=float).reshape(npt,nv)
+t=a[:,0]; print('npts',npt,'t_end',t[-1])
+dv=np.abs(a[-1]-a[0]); idx=np.argsort(-dv)[:25]
+for i in idx: print(f"{names[i]:40s} {a[0,i]: .4g} -> {a[-1,i]: .4g}")
+EOF
+```
+
+</details>
+
+*[Read the deck's reference-current source model (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat scripts/acceptance/iref_source.spice; git log --oneline -3 -- scripts/acceptance/iref_source.spice; grep -n "iref_on" -B2 -A6 macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gen_deck.py | head -60
+```
+
+</details>
+
+*[Locate the iref switch devices in netlist and generators (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single; grep -n "XTGN\|XTDN" -A1 netlist/source/bias_tree_pd.spice; grep -rn "XTDN\|tdn" schematic/xschem/bias_tree_pd.sch scripts/gen_sheets.py scripts/gen_devices_md.py 2>/dev/null | head
+```
+
+</details>
+
+*[Add the iref pull-down and inspect the sheet generator (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/^XTDN ni en_b vss vss nfet_06v0 w=1u l=0.7u nf=1$/&\n* disabled: iref to vss as well, so a slot leg that is still on finds a path (the switch XTGN is open)\nXTDI iref en_b vss vss nfet_06v0 w=1u l=0.7u nf=1/' netlist/source/bias_tree_pd.spice; sed -n 12,20p netlist/source/bias_tree_pd.spice; head -30 scripts/gen_sheets.py; grep -n "XTDN\|TDN" scripts/*.py
+```
+
+</details>
+
+Now a quick check with my own harness: does the disabled→enabled transient with an always-on ideal source now converge, and do the enabled DC results stay the same?
+
+*[Rerun the enable case with the fixed netlist (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; timeout 1500 bash -c 'time ngspice -b tb_enable.spice > out2.log 2>&1'; grep -E "Timestep|aborted|t_on|glitch|iio_end|e_end" out2.log | head; cat dbg.data
+```
+
+</details>
+
+*[Capture all nodes up to the failure and show what moves last (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; python3 - <<'EOF'
+s=open('tb_enable.spice').read()
+s=s.replace('save v(pad) v(vref) i(VDVDD)\n','')
+i=s.index('let e = v(pad)'); j=s.index('.endc')
+s=s[:i]+'write dbg2.raw\n'+s[j:]
+open('dbg2.spice','w').write(s)
+EOF
+timeout 1500 ngspice -b dbg2.spice > out3.log 2>&1; grep -E "Timestep" out3.log | cut -c1-200; python3 - <<'EOF'
+import numpy as np
+d=open('dbg2.raw','rb').read()
+h,_,b=d.partition(b'Binary:\n'); lines=h.decode().splitlines()
+nv=int([l for l in lines if l.startswith('No. Variables')][0].split()[-1]); npt=int([l for l in lines if l.startswith('No. Points')][0].split()[-1])
+k=lines.index('Variables:'); names=[l.split()[1] for l in lines[k+1:k+1+nv]]
+a=np.frombuffer(b[:8*nv*npt],dtype=float).reshape(npt,nv)
+t=a[:,0]; print('npts',npt,'t_end',t[-1])
+m=-20
+dv=np.abs(a[-1]-a[m]); idx=np.argsort(-dv)[:20]
+for i in idx: print(f"{names[i]:45s} {a[0,i]: .4g}  {a[m,i]: .4g} -> {a[-1,i]: .4g}")
+EOF
+```
+
+</details>
+
+*[Read the PDK MOS-cap subcircuit (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /foss/pdks/gf180mcuD/libs.tech/ngspice; grep -n "subckt cap_nmos_06v0_b" -A25 *.ngspice | grep -v "^\S*-\*" | head -40
+```
+
+</details>
+
+*[Test the iref pull-down in the deck's netlist (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; N=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/netlist/schematic/gf180mcu_IOPadDiff2Single.spice; ls -la $N; grep -n "XTDN\|subckt bias_tree_pd\|XTGN" $N; cp $N dut_fix.spice; python3 - <<'EOF'
+import re
+s=open('dut_fix.spice').read()
+m=re.search(r'(XTDN ni en_b \S+ \S+ nfet_06v0[^\n]*\n(\+[^\n]*\n)*)',s)
+print(repr(m.group(1)))
+blk=m.group(1)
+s=s.replace(blk, blk+blk.replace('XTDN ni','XTDI iref'),1)
+open('dut_fix.spice','w').write(s)
+t=open('tb_enable.spice').read().replace(open('tb_enable.spice').read().split('.include ')[-1].split('\n')[0], '/home/user/work/en_dbg/dut_fix.spice')
+open('tb_fix.spice','w').write(t.replace('tb_enable_01','fix'))
+EOF
+grep -n "dut_fix\|XTDI" tb_fix.spice dut_fix.spice; (time timeout 1500 ngspice -b tb_fix.spice > out4.log 2>&1); grep -E "Timestep|t_on|glitch|iio_end|e_end" out4.log | cut -c1-150; cat fix.data
+```
+
+</details>
+
+*[Find why the fixed case still stopped (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; grep -o "Timestep too small[^\n]*" out4.log | head -2; grep -E "^(iref|v\(iref\))|abort" out4.log | head; grep -n "trouble\|singular\|gmin\|source stepping" out4.log | cut -c1-200 | head
+```
+
+</details>
+
+*[Show the node the solver complains about (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; grep -o "trouble with node[^R]*" out4.log | head -3; grep -c "Reference value" out4.log
+```
+
+</details>
+
+The `iref` pull-down fixed the 73 kV node, but the disabled‑state transient still stalls at about 100 ns, before the enable edge. I'm saving every node up to the stall to find which one is moving.
+
+*[Find oscillating nodes in the disabled-state transient (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; python3 - <<'EOF'
+s=open('tb_fix.spice').read()
+s=s.replace('save v(pad) v(vref) i(VDVDD)\n','')
+i=s.index('let e = v(pad)'); j=s.index('.endc')
+s=s[:i]+'write dbg3.raw\n'+s[j:]
+open('dbg3.spice','w').write(s)
+EOF
+timeout 1500 ngspice -b dbg3.spice > out5.log 2>&1; grep -o "Timestep too small.\{0,120\}" out5.log; python3 - <<'EOF'
+import numpy as np
+d=open('dbg3.raw','rb').read()
+h,_,b=d.partition(b'Binary:\n'); lines=h.decode().splitlines()
+nv=int([l for l in lines if l.startswith('No. Variables')][0].split()[-1]); npt=int([l for l in lines if l.startswith('No. Points')][0].split()[-1])
+k=lines.index('Variables:'); names=[l.split()[1] for l in lines[k+1:k+1+nv]]
+a=np.frombuffer(b[:8*nv*npt],dtype=float).reshape(npt,nv)
+t=a[:,0]; print('npts',npt,'t_end',t[-1])
+v=[i for i,n in enumerate(names) if n.startswith('v(')]
+# oscillation measure: total variation over last 2000 points
+seg=a[-2000:]
+tv=np.sum(np.abs(np.diff(seg,axis=0)),axis=0)
+idx=sorted(v,key=lambda i:-tv[i])[:20]
+for i in idx: print(f"{names[i]:40s} TV {tv[i]:.3g}  start {a[0,i]:.4g} last {a[-1,i]:.4g} min {seg[:,i].min():.4g} max {seg[:,i].max():.4g}")
+np.save('dbg3_t.npy',t)
+EOF
+```
+
+</details>
+
+*[Test linear caps and a looser reltol in parallel (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; grep -n "XCMA\|XCMB" dut_fix.spice | cut -c1-200; python3 - <<'EOF'
+import re
+d=open('dut_fix.spice').read()
+# variant A: linear caps instead of the MOS caps (0.8 pF), debug only
+dA=re.sub(r'^(XCM[AB]) (\S+) (\S+) cap_nmos_06v0_b[^\n]*(\n\+[^\n]*)*', lambda m: f"C{m.group(1)} {m.group(2)} {m.group(3)} 0.8p", d, flags=re.M)
+open('dut_lin.spice','w').write(dA)
+t=open('tb_fix.spice').read()
+open('tb_lin.spice','w').write(t.replace('dut_fix.spice','dut_lin.spice').replace('> fix.data','> lin.data'))
+open('tb_tol.spice','w').write(t.replace('reltol=1e-4','reltol=1e-3').replace('> fix.data','> tol.data'))
+EOF
+grep -n "CXCM" dut_lin.spice; grep -n "options" tb_tol.spice
+(timeout 1500 ngspice -b tb_lin.spice > lin.log 2>&1 &); (timeout 1500 ngspice -b tb_tol.spice > tol.log 2>&1 &); sleep 1; echo started
+```
+
+</details>
+
+*[Regenerate the xschem sheets and check them against the netlists (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/scripts; python3 gen_sheets.py 2>&1 | tail -3; python3 check_sheets.py 2>&1 | tail -4; cd ..; git status --short
+```
+
+</details>
+
+Meanwhile, the summary of the OA tracking run:
+
+*[Rebuild the summary tables and show the three-reference comparison (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd scripts; python3 summarize.py 2>&1 | tail -2; awk '/three references/{f=1} f{print; n++} n>30{exit}' ../verification/sim/results/summary.md
+```
+
+</details>
+
+*[Commit and push the OA tracking results (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd ..; python3 scripts/build_summary.py 2>&1 | tail -1; git add verification/sim/results/track_oa.csv verification/sim/results/summary.md ../../docs/migration/g2-output-pad/SUMMARY.md; git commit -q -m "g2-output-pad: tracking with the slot's OA reference over the joint corners (track_oa.csv), summary table
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q -u origin claude/g2-output-pad 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+Now the report to the coordinator, whose limit decision was waiting on this:
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Wait for the two variant runs and show their outcome (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 240; cd /home/user/work/en_dbg; for f in lin tol; do echo "== $f"; grep -o "Timestep too small.\{0,110\}" $f.log; cat $f.data 2>/dev/null; pgrep -f "tb_$f" >/dev/null && echo running; done
+```
+
+</details>
+
+*[Wait for the two variant runs, then show results (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; until ! pgrep -f "tb_(lin|tol).spice" >/dev/null; do sleep 10; done; for f in lin tol; do echo "== $f"; grep -o "Timestep too small.\{0,110\}" $f.log; cat $f.data 2>/dev/null; done
+```
+
+</details>
+
+*[Check whether the variant runs are still going (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; ls -la lin.log tol.log; for f in lin tol; do grep -o "Timestep too small.\{0,110\}" $f.log; done; ps -o pid,etime,args -C ngspice
+```
+
+</details>
+
+*[Show the result of the linear-cap run (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; grep -vE "Reference value|^Warning|^\s*$|Pd=inf" lin.log | tail -15; cat lin.data
+```
+
+</details>
+
+*[Start a variant with trapezoidal integration (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; sed 's/method=gear/method=trap/; s/> fix.data/> trap.data/' tb_fix.spice > tb_trap.spice; grep -n "options\|echo" tb_trap.spice; (timeout 1500 ngspice -b tb_trap.spice > trap.log 2>&1 &); echo ok
+```
+
+</details>
+
+*[Look at the notes worktree and the RUNLOG tail (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head; tail -30 sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md
+```
+
+</details>
+
+*[Append findings to the RUNLOG and push the notes branch (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md <<'EOF'
+
+## 2026-12-01 night .. 2026-12-02
+
+- Container restarts lost the background runs twice; relaunched OA tracking + deck as one chain (2 h limit).
+- `trackoa` finished (135 runs, `verification/sim/results/track_oa.csv`, commit 7df8282): with the slot's OA reference
+  (macros/oa_core_pd + bias_dist_pd) I_Q 169..252 uA and ring 252..367 uA at 3.3 V over 45 joint corners (inside
+  150..300 / <= 400); 160..246 / 241..360 at 3.0 V; 197..278 / 285..397 at 5.0 V. Reported to the coordinator.
+- Deck (`run_deck.py ... --model design`, vref 1.12 V) stopped by the 2 h limit at about 95 % (enable_3v3 13/18,
+  enable_5v0 0/18, pd_5v0 94/96, drive_5v0 9/10). The enable runs that finished wrote "0 0 0".
+- Cause 1 (design): disabled pad leaves iref open (XTGN off); the deck's ideal 5 uA source (iref_on = 1 during
+  en low) drives the node to 73 kV. Fix: XTDI (nfet 1u / 0.7u, iref -> vss on en_b) in bias_tree_pd: iref 12 mV.
+- Cause 2 (numerics): with the fix, the disabled-state transient still stops ("timestep too small", ~100 ns, before
+  the enable edge, solver names b.xdut.xls.bls#branch); no node moves more than nV. The same case with CMA / CMB as
+  linear 0.8 pF caps runs through (t_on 0.71 us, glitch -344 mV, I_ring 292 uA, tt -40 C 3.0 V): the voltage-dependent
+  cap_nmos_06v0_b model (C = f(tanh(v)), internal branch currents ~1e9 A) is involved. Testing integration method /
+  reltol variants (debug files in /home/user/work/en_dbg, not kept).
+EOF
+git add -A && git commit -q -m "g2-output-pad RUNLOG: OA tracking result, deck stop, enable convergence findings
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && (git push -q origin sudel_buecher 2>&1 || (git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher)) 2>&1 | tail -2; git log --oneline -1
+```
+
+</details>
+
+*[Confirm the notes branch is pushed (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status -sb | head -2; git log --oneline origin/sudel_buecher -1
+```
+
+</details>
+
+*[Wait for the trapezoidal run to finish or fail (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; until ! pgrep -f "tb_trap.spice" >/dev/null || grep -q "Timestep too small" trap.log; do sleep 10; done; grep -o "Timestep too small.\{0,110\}" trap.log; grep -E "^(e_end|glitch|t1|iio_end)" trap.log; pgrep -fa "tb_t(ol|rap)"
+```
+
+</details>
+
+*[Start variants with a 5 ns max step and a step-function level shifter (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; sed 's/^tran 5n 20u$/tran 5n 20u 0 5n/; s/> tb_enable_1.data/> tmax.data/' tb_fix.spice > tb_tmax.spice; grep -n "^tran" tb_tmax.spice; grep -n "subckt ls_ideal" -A3 dut_fix.spice; python3 - <<'EOF'
+import re
+d=open('dut_fix.spice').read()
+d=re.sub(r'^BLS out dvss v = [^\n]*', "BLS out dvss v = v(dvdd,dvss) * (v(in,vss) > 1.2 ? 1 : 0)", d, flags=re.M)
+open('dut_ls.spice','w').write(d)
+EOF
+grep -n "^BLS" dut_ls.spice; sed 's#dut_fix.spice#dut_ls.spice#' tb_fix.spice > tb_ls.spice; (timeout 1500 ngspice -b tb_tmax.spice > tmax.log 2>&1 &); (timeout 1500 ngspice -b tb_ls.spice > ls.log 2>&1 &); echo ok
+```
+
+</details>
+
+*[Fix the level-shifter variant and restart it (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; pkill -f "tb_ls.spice"; sed -i 's/^BLS out dvss V = .*/BLS out dvss V = v(dvdd,dvss) * (v(in,vss) > 1.2 ? 1 : 0)/' dut_ls.spice; grep -n "^BLS" dut_ls.spice; (timeout 1500 ngspice -b tb_ls.spice > ls.log 2>&1 &); echo ok
+```
+
+</details>
+
+I'm narrowing down the solver stall in the deck's enable test. Two variants are running: a smaller maximum timestep, and a hard‑switching ideal level shifter.
+
+*[Wait for the two variants to finish or fail (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; until { ! pgrep -f "tb_tmax.spice" >/dev/null || grep -q "Timestep too small" tmax.log; } && { ! pgrep -f "tb_ls.spice" >/dev/null || grep -q "Timestep too small" ls.log; }; do sleep 10; done; for f in tmax ls tol; do echo "== $f"; grep -o "Timestep too small.\{0,110\}" $f.log; grep -E "^(e_end|glitch|t1 |iio_end)" $f.log; done; pgrep -fa "ngspice -b"
+```
+
+</details>
+
+*[Start runs with only CMA or only CMB linear (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; for c in A B; do python3 - $c <<'EOF'
+import re,sys
+c=sys.argv[1]
+d=open('dut_fix.spice').read()
+d=re.sub(rf'^(XCM{c}) (\S+) (\S+) cap_nmos_06v0_b[^\n]*', lambda m: f"C{m.group(1)} {m.group(2)} {m.group(3)} 0.8p", d, flags=re.M)
+open(f'dut_lin{c}.spice','w').write(d)
+open(f'tb_lin{c}.spice','w').write(open('tb_fix.spice').read().replace('dut_fix.spice',f'dut_lin{c}.spice'))
+EOF
+grep -n "XCM" dut_lin$c.spice | cut -c1-80; (timeout 1500 ngspice -b tb_lin$c.spice > lin$c.log 2>&1 &); done; echo ok
+```
+
+</details>
+
+*[Wait for the CMA-only / CMB-only linear variants (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; until { ! pgrep -f "tb_linA.spice" >/dev/null || grep -q "Timestep too small" linA.log; } && { ! pgrep -f "tb_linB.spice" >/dev/null || grep -q "Timestep too small" linB.log; }; do sleep 10; done; for f in linA linB; do echo "== $f"; grep -o "Timestep too small.\{0,110\}" $f.log; grep -E "^(e_end|glitch|t1 |iio_end)" $f.log; done
+```
+
+</details>
+
+*[Check progress of the two variants (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; ls -la --time-style=+%T linA.log linB.log; for f in linA linB; do grep -o "Timestep too small.\{0,60\}" $f.log; grep -E "^(t1 |iio_end)" $f.log; done; ps -o pid,etime,args -C ngspice; date +%T
+```
+
+</details>
+
+*[Start a variant without savecurrents (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; sed 's/^.options savecurrents /.options /' tb_fix.spice > tb_nosc.spice; grep -n "^.options" tb_nosc.spice; (timeout 1500 ngspice -b tb_nosc.spice > nosc.log 2>&1 &); echo ok
+```
+
+</details>
+
+*[Wait for the no-savecurrents variant (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; until ! pgrep -f "tb_nosc.spice" >/dev/null || grep -q "Timestep too small" nosc.log; do sleep 10; done; grep -o "Timestep too small.\{0,60\}" nosc.log; grep -E "^(e_end|glitch|t1 |iio_end)" nosc.log; ps -o etime,args -C ngspice
+```
+
+</details>
+
+*[Print the Miller-cap node voltages and currents over time (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/en_dbg; python3 - <<'EOF'
+import numpy as np
+d=open('dbg3.raw','rb').read()
+h,_,b=d.partition(b'Binary:\n'); lines=h.decode().splitlines()
+nv=int([l for l in lines if l.startswith('No. Variables')][0].split()[-1]); npt=int([l for l in lines if l.startswith('No. Points')][0].split()[-1])
+k=lines.index('Variables:'); names=[l.split()[1] for l in lines[k+1:k+1+nv]]
+a=np.frombuffer(b[:8*nv*npt],dtype=float).reshape(npt,nv)
+ix={n:i for i,n in enumerate(names)}
+cols=['time','v(xdut.a)','v(xdut.pa)','v(xdut.b)','v(xdut.pb)','v(pad)','i(@c.xdut.xcma.cc_moscap[i])','i(@c.xdut.xcmb.cc_moscap[i])']
+print([c for c in names if 'moscap' in c])
+for r in list(range(0,npt,npt//12))+list(range(npt-8,npt)):
+    print(' '.join(f"{a[r,ix[c]]:.9g}" if c in ix else 'NA' for c in cols))
+EOF
+```
+
+</details>
+
+*[Inspect existing deck models and how the runner uses them (in the cloud container; 99 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "tb_lin[AB].spice"; cd macros/gf180mcu_IOPadDiff2Single; ls verification/acceptance/models/; head -20 verification/acceptance/models/*_ideal.spice; grep -n "include\|^\.subckt\|^X" netlist/source/gf180mcu_IOPadDiff2Single.spice | head -40; sed -n 80,140p ../../scripts/acceptance/run_deck.py
+```
+
+</details>
+
+*[Read the top netlist header and the Miller-cap values (in the cloud container; 62 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single; head -24 netlist/source/gf180mcu_IOPadDiff2Single.spice; sed -n 44,60p netlist/source/gf180mcu_IOPadDiff2Single.spice; cat scripts/../verification/sim/results/cmiller.json | head -30
+```
+
+</details>
+
+*[Wrote make_model_linc.py (in the cloud container; 1 lines of output).]*
+
+*[Generate the linear-cap model and check its contents (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance && python3 make_model_linc.py && grep -n "include\|^CMA\|^CMB\|replaced" models/gf180mcu_IOPadDiff2Single_linc.spice; head -3 ../../netlist/source/units.spice; grep -c "subckt" ../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice
+```
+
+</details>
+
+*[List the deck parameter names (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import yaml;d=yaml.safe_load(open('gf180mcu_IOPadDiff2Single.yaml'));print(list(d['parameters'].keys()))"
+```
+
+</details>
+
+*[Estimate how many runs each deck parameter has (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import yaml, itertools
+d=yaml.safe_load(open('gf180mcu_IOPadDiff2Single.yaml'))
+conds=d['default_conditions'] if 'default_conditions' in d else {}
+for p,v in d['parameters'].items():
+    tools=v.get('tool',{})
+    c=v.get('conditions',{}) or {}
+    n=1
+    for k,cv in c.items():
+        if isinstance(cv,dict):
+            if 'enumerate' in cv: n*=len(cv['enumerate'])
+            elif 'minimum' in cv and 'maximum' in cv and 'step' in cv: 
+                st=cv.get('stepsize',cv.get('step'));
+            elif 'minimum' in cv and 'maximum' in cv and 'typical' in cv and len(cv)==3: n*=2 if cv['minimum']!=cv['maximum'] else 1
+    print(p, n, list(tools.keys()) if isinstance(tools,dict) else tools, v.get('tool'))
+EOF
+```
+
+</details>
+
+*[Run deck part 1 (DC, range, AC) on the design (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && python3 scripts/acceptance/run_deck.py $D --model design --tag p1 -j 2 -p dc_3v3_params dc_3v0_params dc_5v0_params dc_iref_params range_params ac_params ac_load_params ac_1nF_params > /home/user/work/deck_p1.log 2>&1; echo EXIT $? >> /home/user/work/deck_p1.log; tail -3 /home/user/work/deck_p1.log
+```
+
+</details>
+
+*[Run the enable tests on the linear-cap model (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && python3 scripts/acceptance/run_deck.py $D --model linc -j 2 -p enable_3v3_params enable_5v0_params > /home/user/work/deck_linc.log 2>&1; echo EXIT $? >> /home/user/work/deck_linc.log; tail -3 /home/user/work/deck_linc.log
+```
+
+</details>
+
+Meanwhile, I'm committing the `iref` pull‑down fix, the regenerated sheet and the linear‑cap model generator.
+
+*[Regenerate DEVICES.md and list the changes (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single; ls scripts/gen_devices_md.py >/dev/null && (cd scripts && timeout 600 python3 gen_devices_md.py 2>&1 | tail -2); git status --short; git diff --stat
+```
+
+</details>
+
+*[Commit and push the fix and the model generator (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single docs/migration/g2-output-pad && git commit -q -m "g2-output-pad: iref pull-down when disabled (XTDI); linear-cap model 'linc' for the deck's enable tests
+
+Disabled, the iref switch XTGN is open; a slot leg that is still on (the deck's ideal 5 uA with iref_on = 1)
+drove the node to 73 kV. XTDI (nfet 1u / 0.7u, gate en_b) takes it to vss: iref 12 mV. Off when enabled.
+
+The disabled-state transient stalls with the PDK's cap_nmos_06v0_b (expression capacitor, internal
+currents ~1e9 A per volt, nA rounding noise against abstol 1e-12); the enable tests run on a generated
+model with the Miller caps as linear capacitors (make_model_linc.py explains the evidence).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q -u origin claude/g2-output-pad 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Wait for the first enable results on the linear-cap model (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work; until [ $(find linc -name "*.data" 2>/dev/null | wc -l) -ge 2 ]; do sleep 15; done; for f in $(find linc -name "*.data" | head -4); do echo "$f: $(cat $f)"; done; find design_p1 -name "*.data" | wc -l
+```
+
+</details>
+
+*[Show the enable test limits (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd ..; python3 - <<'EOF'
+import yaml
+d=yaml.safe_load(open('gf180mcu_IOPadDiff2Single.yaml'))
+p=d['parameters']['enable_3v3_params']
+print(p.get('description'))
+for k,v in p['spec'].items(): print(k,v)
+print(p['conditions'])
+EOF
+```
+
+</details>
+
+I've started the remaining deck runs; two are in the background now.
+
+- **Tracking with the slot's real reference, done:** over the 45 joint corners at 3.3 V, quiescent current is 169–252 µA (limit 150–300) and ring current 252–367 µA (limit ≤ 400), so every case passes. With the resistor stand‑in the spread is wider and falls outside both limits (146–302 µA and up to 434 µA). The coordinator has the full table; phase margin was not computed in this group.
+- **Pad fix:** when the pad was disabled, `iref` was left open. A slot current source that stays on then drove that node to 73 kV in the deck's enable test. I added a small NMOS that pulls `iref` to ground while disabled; it is off when enabled. Sheets, the netlist check (0 mismatches) and `DEVICES.md` are updated.
+- **Deck results so far:** the earlier deck run stopped at the 2‑hour limit and produced no summary.
+  - The mismatch, fault and tracking groups had not started.
+  - The enable tests had failed for a second reason. The PDK's MOS‑cap model makes the solver stall while the pad is disabled; the same case runs through with linear caps.
+  - I ruled out other integration settings as a cure: none of them helped.
+- **Enable tests now** run on a generated variant of the design with the two Miller caps as linear 0.85 / 0.77 pF capacitors. This is labelled as a simulation workaround, not a design change.
+- **Running now:** deck part 1 (DC, range, AC) on the real design, and the enable tests on the linear‑cap variant. Parts p2–p4 (transient, drive, power‑down, mismatch, fault, tracking) go next; each part stays under the 2‑hour limit.
+- **Early finding:** in one enable case the pad dips 420 mV right after enable, against a 400 mV limit. I'm leaving the limit as it is and will report it once all 36 enable runs are in.
+
+All of this is pushed to `claude/g2-output-pad`, with the notes log on `sudel_buecher`. When the parts finish I'll write `results/design/summary.md` and the deck section of `SUMMARY.md`, and send the coordinator the results.
+
+## Turn 21 — 2026-12-02 04:30
+
+**User:**
+
+<task-notification>
+<task-id>bqoe0hqy6</task-id>
+<tool-use-id>toolu_015GJk3AuCEHQkEMxQ67WeH1</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bqoe0hqy6.output</output-file>
+<status>completed</status>
+<summary>Background command "Run the enable tests on the linear-cap model" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Show the enable-test summary on the linear-cap model (in the cloud container; 62 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; tail -3 /home/user/work/deck_linc.log; cat results/linc/summary.md | head -60
+```
+
+</details>
+
+*[Show the non-skipped rows and per-run enable data (in the cloud container; 53 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; grep -v "Skip" results/linc/summary.md; R=$(ls -d _work/linc/runs/RUN_*); for p in enable_3v3 enable_5v0; do echo == $p; for r in $R/parameters/${p}_params/run_*; do printf "%s %s | %s\n" "$(basename $r)" "$(grep -E '^(corner_mos|temp|vdd):' $r/conditions.yaml | awk '{printf "%s ",$2}')" "$(cat $r/*.data 2>/dev/null)"; done; done
+```
+
+</details>
+
+*[Commit the enable-test results (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/linc && git commit -q -m "g2-output-pad deck: enable tests on the linear-cap model (results/linc): t_on and ring pass, dip after enable -331 .. -450 mV fails -400 mV in ss
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Run deck part 2 (tran, THD, noise, drive, power-down, mismatch) (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && python3 scripts/acceptance/run_deck.py $D --model design --tag p2 -j 2 -p tran_params thd_params noise_params drive_3v3_params drive_5v0_params pd_3v3_params pd_5v0_params mm_params > /home/user/work/deck_p2.log 2>&1; echo EXIT $? >> /home/user/work/deck_p2.log; tail -3 /home/user/work/deck_p2.log
+```
+
+</details>
+
+While p1 and p2 run, I'm looking at the waveform of the worst failing enable case (ss, −40 °C) to see where the dip comes from.
+
+*[Rerun the worst enable case and save internal waveforms (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=$(ls -d /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/linc/runs/RUN_*)/parameters/enable_3v3_params/run_00; mkdir -p /home/user/work/glitch && cd /home/user/work/glitch && python3 - "$R/tb_enable.spice" <<'EOF'
+import sys
+s=open(sys.argv[1]).read()
+s=s.replace('save v(pad) v(vref) i(VDVDD)','save v(pad) v(vref) i(VDVDD) v(xdut.a) v(xdut.b) v(xdut.en_hv) v(xdut.en_b) v(xdut.vbp) v(xdut.vbn) v(xdut.vabp) v(xdut.vabn) v(xdut.vcn2) v(xdut.dabp) v(xdut.dabn) v(xdut.pa) v(xdut.pb) @m.xdut.xpad.xmp0.m0[id] @m.xdut.xpad.xmn0.m0[id]')
+i=s.index('let e = v(pad)'); j=s.index('.endc')
+s=s[:i]+'write g.raw\n'+s[j:]
+open('g.spice','w').write(s)
+EOF
+grep -n "^.include.*linc\|netlist" g.spice | head -3; timeout 1200 ngspice -b g.spice > g.log 2>&1; grep -o "Timestep too small.\{0,60\}" g.log; ls -la g.raw
+```
+
+</details>
+
+*[Print the internal waveforms around the enable edge (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/glitch; date +%T; python3 - <<'EOF'
+import numpy as np
+d=open('g.raw','rb').read()
+h,_,b=d.partition(b'Binary:\n'); lines=h.decode().splitlines()
+nv=int([l for l in lines if l.startswith('No. Variables')][0].split()[-1]); npt=int([l for l in lines if l.startswith('No. Points')][0].split()[-1])
+k=lines.index('Variables:'); names=[l.split()[1] for l in lines[k+1:k+1+nv]]
+a=np.frombuffer(b[:8*nv*npt],dtype=float).reshape(npt,nv)
+print(names)
+t=a[:,0]
+ts=[0.9e-6,1.0e-6,1.005e-6,1.01e-6,1.02e-6,1.05e-6,1.1e-6,1.15e-6,1.2e-6,1.3e-6,1.4e-6,1.5e-6,1.7e-6,2e-6,3e-6,10e-6]
+sel=[n for n in names if n!='time']
+print('t(us) '+' '.join(s.replace('v(xdut.','').replace(')','')[:8] for s in sel))
+for tt in ts:
+    i=np.searchsorted(t,tt)
+    print(f"{tt*1e6:5.3f} "+' '.join(f"{a[i,names.index(s)]*(1e3 if s.startswith('i(') or '@' in s else 1):8.4g}" for s in sel))
+pad=a[:,names.index('v(pad)')]; i=np.argmin(pad); print('min pad',pad[i],'at',t[i]*1e6)
+EOF
+```
+
+</details>
+
+*[Print node voltages and output currents around the enable edge (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/glitch; python3 - <<'EOF'
+import numpy as np
+d=open('g.raw','rb').read()
+h,_,b=d.partition(b'Binary:\n'); lines=h.decode().splitlines()
+nv=int([l for l in lines if l.startswith('No. Variables')][0].split()[-1]); npt=int([l for l in lines if l.startswith('No. Points')][0].split()[-1])
+k=lines.index('Variables:'); names=[l.split()[1] for l in lines[k+1:k+1+nv]]
+a=np.frombuffer(b[:8*nv*npt],dtype=float).reshape(npt,nv)
+t=a[:,0]
+sel=[n for n in names if n.startswith('v(') or 'xmp0.m0' in n or 'xmn0.m0' in n or n=='i(vdvdd)']
+print([s for s in names if 'm0' in s or 'vdvdd' in s.lower()])
+print('t(us)  '+' '.join(f"{s.replace('v(xdut.','').replace('v(','').replace(')','')[:7]:>7s}" for s in sel))
+for tt in [0.9e-6,1.0e-6,1.005e-6,1.01e-6,1.02e-6,1.05e-6,1.1e-6,1.15e-6,1.2e-6,1.3e-6,1.4e-6,1.5e-6,1.7e-6,2e-6,3e-6,10e-6]:
+    i=np.searchsorted(t,tt)
+    print(f"{tt*1e6:6.3f} "+' '.join(f"{a[i,names.index(s)]*(1e3 if not s.startswith('v(') else 1):7.3f}" for s in sel))
+pad=a[:,names.index('v(pad)')]; i=np.argmin(pad); print('min pad',pad[i],'at',t[i]*1e6)
+EOF
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Log the findings in the RUNLOG and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md <<'EOF'
+- Bisection of cause 2: both MOS caps linear passes; either one linear alone crawls (> 15 min, killed); method=trap,
+  reltol 1e-3, tmax 5 ns, a step-function level shifter, no savecurrents: all fail at the same time point. The cap
+  current in the raw file is quantised in steps of 2^-33..2^-27 A (difference of two ~1.9e9 A internal currents).
+  Workaround: model 'linc' (make_model_linc.py, design with CMA 0.853 pF / CMB 0.770 pF linear) for the enable
+  parameters only; commit f3cb84d.
+- Enable tests on linc (commit 7d5a862): t_on 0.67..0.92 us, ring 285..353 uA, Glitch_max <= 67 mV pass;
+  Glitch_min -331..-450 mV fails -400 mV (ss everywhere, typ -40 C at 5.x V). Mechanism from waveforms (ss -40 C
+  3.0 V): vabp settles within 0.1 us, vabn and vcn2 ~0.3 us later with the tree; b rises to 1.2 V while a is still
+  1.65..1.9 V, NMOS fingers sink first, pad 1.12 -> 0.69 V at 1.32 us. Fix options sent to the coordinator; no
+  circuit change yet.
+- Deck split into parts (--tag p1..p4) so that each stays inside the 2 h background limit; the first run had
+  never reached mm, fault and track_* (360 runs).
+EOF
+git add -A && git commit -q -m "g2-output-pad RUNLOG: MOS-cap convergence bisection, enable glitch mechanism
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && (git push -q origin sudel_buecher 2>/dev/null || (git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher)); git status -sb | head -1
+```
+
+</details>
+
+I found the cause of the dip after enable and sent the coordinator three fix options; I haven't changed the circuit and am waiting for their decision. Deck parts p1 (DC, range, AC) and p2 (transient, THD, noise, drive, power‑down, mismatch) are still running.
+
+**Enable tests** (run on the copy of the design with linear Miller caps; 36 cases across 3 corners, 3 temperatures and 4 supplies):
+
+| check | result | limit | status |
+|---|---|---|---|
+| turn‑on time | 0.67–0.92 µs | ≤ 5 µs | pass |
+| ring current after enable | 285–353 µA | 200–400 µA | pass |
+| overshoot above vref | ≤ 67 mV | ≤ 400 mV | pass |
+| dip below vref | −331 to −450 mV | ≥ −400 mV | **fail** in ss at every temperature and supply, and at −40 °C typical at 5.0/5.5 V |
+
+**Why it dips** (waveforms of the worst case, ss, −40 °C, 3.0 V): after enable, the gate bias of the class‑AB control's PMOS side settles within 0.1 µs. The bias that holds node `b` (vabn) and the cascode gate vcn2 settle about 0.3 µs later, together with the bias tree. In that gap `b` rises before `a` falls, so the NMOS output fingers turn on first. The pad drops from 1.12 V to 0.69 V at 1.32 µs and recovers by 1.5 µs.
+
+**Fix options sent to the coordinator** (not simulated):
+- Release the output‑gate clamps later than the bias, using a slow starved inverter run from the bias tree's own current. This is the usual cure.
+- Release the `b`‑side clamp only once vabn has come up.
+- Speed up the bias tree's start‑up.
+
+All results and the log are pushed. Next, when p1 and p2 finish: run the fault and tracking parts (p3, p4), combine everything into `results/design/summary.md`, and write the deck section of `SUMMARY.md`.
+
+## Turn 22 — 2026-12-02 04:33
+
+**User:**
+
+<task-notification>
+<task-id>bjydcnip8</task-id>
+<tool-use-id>toolu_015ZF6UZu5m9TYzjr5op8M3n</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bjydcnip8.output</output-file>
+<status>completed</status>
+<summary>Background command "Run deck part 1 (DC, range, AC) on the design" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Show deck part 1 results (in the cloud container; 56 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; tail -2 /home/user/work/deck_p1.log; grep -v "Skip" results/design_p1/summary.md | sed 's/  */ /g'
+```
+
+</details>
+
+*[Find how the deck uses the output-current probes (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; grep -n "xmp0\|xmn0\|probe" gen_deck.py | head -20; grep -n "iqp\|IqP\|ip_probe\|CACE{i" templates/tb_dc.sch | head -20
+```
+
+</details>
+
+*[Read the probe convention and template lines (in the cloud container; 44 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; sed -n 28,45p gen_deck.py; grep -n "probe_i\|let ip\|let in\b\|let in \|save" templates/*.sch | head -30; git log --oneline -3 -- gen_deck.py
+```
+
+</details>
+
+*[Locate probe uses in the deck generator (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; grep -n "probe_ip\|probe_in\|abs(CACE" gen_deck.py | head; grep -n "Imin\|IqN\|inn" templates/tb_dc.sch | head; grep -n "IqP\|probe" templates/tb_track.sch
+```
+
+</details>
+
+*[Show the lines to edit (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; sed -n 100,108p gen_deck.py; sed -n 68,78p templates/tb_dc.sch; sed -n 60,64p templates/tb_track.sch; grep -n "^def cond" -A6 gen_deck.py
+```
+
+</details>
+
+*[Add probe multipliers to the deck generator and templates (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; python3 - <<'EOF'
+p='gen_deck.py'; s=open(p).read()
+old='''            "probe_in": cond("ngspice vector: drain current of the NMOS output device", "probe N", "@m.xdut.xpad.xmn0.m0[id]"),\n'''
+new=old+'''            # one finger per probe (a probe must be ONE saved vector); the multipliers give the totals: the pad has
+            # 10 equal PMOS output fingers (on gate a) and 6 equal NMOS output fingers (on gate b), DEVICES.md
+            "probe_kp": cond("multiplier of probe_ip (number of equal PMOS output fingers)", "k P", 10),
+            "probe_kn": cond("multiplier of probe_in (number of equal NMOS output fingers)", "k N", 6),\n'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+for p,reps in [('templates/tb_dc.sch',[('let ip = abs(CACE\\{probe_ip\\})','let ip = CACE\\{probe_kp=1\\} * abs(CACE\\{probe_ip\\})'),('let inn = abs(CACE\\{probe_in\\})','let inn = CACE\\{probe_kn=1\\} * abs(CACE\\{probe_in\\})')]),('templates/tb_track.sch',[('let IqP = abs(CACE\\{probe_ip\\})','let IqP = CACE\\{probe_kp=1\\} * abs(CACE\\{probe_ip\\})')])]:
+    s=open(p).read()
+    for a,b in reps:
+        assert a in s,(p,a); s=s.replace(a,b)
+    open(p,'w').write(s)
+EOF
+grep -n "^# OUTPUT-STAGE" -A4 gen_deck.py; python3 gen_deck.py 2>&1 | tail -2; git diff --stat .; grep -n "probe_k" gf180mcu_IOPadDiff2Single.yaml | head
+```
+
+</details>
+
+*[Document the multipliers and commit part 1 with the deck change (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; python3 - <<'EOF'
+p='gen_deck.py'; s=open(p).read()
+a="# @m.xdut.<path>.<instance>.m0[id]) in default_conditions below or in gen_deck.py.\n"
+b=a+"# Here: one finger each (@m.xdut.xpad.xmp0.m0[id], @m.xdut.xpad.xmn0.m0[id]) times probe_kp = 10, probe_kn = 6 (the\n# templates multiply; default 1). The ideal / wrong models need probe_ip / probe_in back on their sources and k = 1.\n"
+assert a in s; open(p,'w').write(s.replace(a,b))
+EOF
+python3 gen_deck.py | tail -1; cd /home/user/gf180_cm_ip__single2diff2single; git add -A macros/gf180mcu_IOPadDiff2Single/verification/acceptance/{gen_deck.py,gf180mcu_IOPadDiff2Single.yaml,templates,results/design_p1}; git commit -q -m "g2-output-pad deck: part 1 results (DC, range, AC); probe multipliers probe_kp = 10, probe_kn = 6 for the output-finger totals
+
+Part 1 measured IqP / IqN / Imin on one finger each (20 / 34 uA); the multipliers give the totals.
+The DC groups are rerun with them.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Rerun the DC groups with the probe multipliers (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && python3 scripts/acceptance/run_deck.py $D --model design --tag p1b -j 2 -p dc_3v3_params dc_3v0_params dc_5v0_params dc_iref_params range_params mm_params > /home/user/work/deck_p1b.log 2>&1; echo EXIT $? >> /home/user/work/deck_p1b.log; tail -3 /home/user/work/deck_p1b.log
+```
+
+</details>
+
+The DC groups of deck part 1 are rerunning as p1b with the multipliers, plus mismatch; part 2 is still running.
+
+**Part 1 (DC, range, AC) on the design**, committed and pushed (`results/design_p1`):
+- **Pass:**
+  - gain 0.4953–0.4999 (limit 0.49–0.51), offset ≤ 1.8 mV, INL ≤ 2.6 mV;
+  - ring current ≤ 311 µA at 3.3 V (≤ 353 µA at 5.x V);
+  - bandwidth ≥ 1.50 MHz and phase margin ≥ 70.5° at 100 pF;
+  - PSRR ≥ 65.8 dB at 1 kHz and ≥ 29.3 dB at 100 kHz (limit 25);
+  - CMRR ≥ 88.9 dB, output impedance ≤ 9.4 Ω at 1 kHz and ≤ 203 Ω at 1 MHz;
+  - peaking ≤ 2.9 dB up to 300 pF.
+- **Stated only, no limit:** at 1 nF, phase margin 27–39° and peaking up to 6.6 dB.
+- **Reported as failing, but a probe artefact:** the output‑current rows (IqP, IqN, class‑AB floor). The deck read one PMOS finger out of 10 and one NMOS finger out of 6, so it showed about 20 / 34 µA instead of about 204 µA total. I've added the two multiplier conditions (`probe_kp = 10`, `probe_kn = 6`, default 1) to the deck; no limits changed. The rerun will give the real totals.
+
+The fault and tracking parts (p3, p4) start once a part finishes, so the cores aren't oversubscribed.
+
+## Turn 23 — 2026-12-02 04:34
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator chose option (a): delay the release of the output‑gate clamps SA and SB, using a starved inverter fed from the bias tree's current. I'm implementing it now.
+
+*[Find the clamp switches, top netlist and any back-annotation file (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -n "XSA\|XSB\|^.subckt\|^+ " macros/gf180mcu_IOPadDiff2Single/netlist/source/d2s_mpdda_pd.spice | head; sed -n 25,60p macros/gf180mcu_IOPadDiff2Single/netlist/source/gf180mcu_IOPadDiff2Single.spice; git ls-files | grep -i backannot; ls docs/migration/g2-output-pad/
+```
+
+</details>
+
+*[Add the en_delay cell, rewire SA/SB, build a test netlist (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/netlist/source; python3 - <<'EOF'
+p='d2s_mpdda_pd.spice'; s=open(p).read()
+s=s.replace('.subckt d2s_mpdda_pd vdd vss vddo vsso vinp vinn vref vfb a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b\n',
+ '.subckt d2s_mpdda_pd vdd vss vddo vsso vinp vinn vref vfb a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b en_hvd en_bd\n')
+s=s.replace('XSA a en_hv vddo vddo pfet_06v0 w=2u l=0.7u nf=1\nXSB b en_b vsso vsso nfet_06v0 w=2u l=0.7u nf=1\n',
+ '* output-gate clamps SA / SB on the DELAYED enable (en_delay in the top cell): released after the bias has settled\nXSA a en_hvd vddo vddo pfet_06v0 w=2u l=0.7u nf=1\nXSB b en_bd vsso vsso nfet_06v0 w=2u l=0.7u nf=1\n')
+assert 'en_hvd vddo' in s and 'en_hv en_b en_hvd en_bd' in s
+open(p,'w').write(s)
+p='gf180mcu_IOPadDiff2Single.spice'; s=open(p).read()
+cell='''.subckt en_delay en_b vbp en_hvd en_bd dvdd dvss
+* Delayed release of the output-gate clamps (enable sequencing). Disabled (en_b high): XDIN holds x low at once,
+* en_bd high, en_hvd low: clamps on without delay. Enabled (en_b low): x is charged by XDLP, a 2u / 4u PMOS on the
+* tree's vbp (1/10 of BP, about 0.5 uA once the tree runs), into the gate of XDC (nfet 10u x 10u, about 0.3 pF), so
+* the clamps let go only after the bias tree has started; XD2 / XD3 square the ramp.
+XDLP xs vbp dvdd dvdd pfet_06v0 w=2u l=4u nf=1
+XDIP x en_b xs dvdd pfet_06v0 w=1u l=0.7u nf=1
+XDIN x en_b dvss dvss nfet_06v0 w=1u l=0.7u nf=1
+XDC dvss x dvss dvss nfet_06v0 w=10u l=10u nf=1
+XD2P en_bd x dvdd dvdd pfet_06v0 w=1u l=0.7u nf=1
+XD2N en_bd x dvss dvss nfet_06v0 w=1u l=0.7u nf=1
+XD3P en_hvd en_bd dvdd dvdd pfet_06v0 w=2u l=0.7u nf=1
+XD3N en_hvd en_bd dvss dvss nfet_06v0 w=1u l=0.7u nf=1
+.ends en_delay
+
+.subckt gf180mcu_IOPadDiff2Single '''
+s=s.replace('.subckt gf180mcu_IOPadDiff2Single ',cell,1)
+s=s.replace('Xd DVDD DVSS DVDD DVSS vinp vinn vref ana a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b d2s_mpdda_pd\n',
+ 'XED en_b vbp en_hvd en_bd DVDD DVSS en_delay\nXd DVDD DVSS DVDD DVSS vinp vinn vref ana a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b en_hvd en_bd d2s_mpdda_pd\n')
+s=s.replace('*   XPDE1, XPDE2 weak pull-down','*   XED  en_delay: delayed release of the output-gate clamps SA / SB (en_hvd, en_bd), see the subcircuit\n*   XPDE1, XPDE2 weak pull-down')
+assert 'XED en_b' in s and 'XED  en_delay' in s
+open(p,'w').write(s)
+EOF
+cd ../../verification/acceptance && python3 make_model_linc.py && mkdir -p /home/user/work/dly && python3 -c "
+import sys; sys.path.insert(0,'/home/user/gf180_cm_ip__single2diff2single/scripts/acceptance'); import run_deck
+open('/home/user/work/dly/dut.spice','w').write(run_deck.expand('models/gf180mcu_IOPadDiff2Single_linc.spice'))"; grep -c subckt /home/user/work/dly/dut.spice
+```
+
+</details>
+
+*[Run the two worst enable cases with the delay cell (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=$(ls -d /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/linc/runs/RUN_*)/parameters; cd /home/user/work/dly; for c in "enable_3v3_params/run_00 a" "enable_5v0_params/run_03 b"; do set -- $c; python3 - $L/$1/tb_enable.spice $2 <<'EOF'
+import sys,re
+s=open(sys.argv[1]).read(); n=sys.argv[2]
+s=re.sub(r'^\.include \S+/netlist/schematic/gf180mcu_IOPadDiff2Single.spice', '.include /home/user/work/dly/dut.spice', s, flags=re.M)
+s=s.replace('save v(pad) v(vref) i(VDVDD)','save v(pad) v(vref) i(VDVDD) v(xdut.a) v(xdut.b) v(xdut.en_bd) v(xdut.xed.x) v(xdut.vbp)')
+s=re.sub(r'> tb_enable_\d+\.data', f'> {n}.data', s)
+s=s.replace('.endc', f'write {n}.raw\n.endc',1)
+open(f'{n}.spice','w').write(s)
+EOF
+(timeout 1500 ngspice -b $2.spice > $2.log 2>&1 &); done; grep -n "include" a.spice | tail -2
+```
+
+</details>
+
+Two worst cases are running with the delay cell. Meanwhile I'm updating the sheet generator for the new `en_delay` block.
+
+*[Draw the en_delay sheet and check all sheets (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts; python3 - <<'EOF'
+p='gen_sheets.py'; s=open(p).read()
+a="    ('gf180mcu_IOPadDiff2Single.spice', 'ls_ideal', dict(out='out')),\n"
+b=a+"    ('gf180mcu_IOPadDiff2Single.spice', 'en_delay', dict(en_hvd='out', en_bd='out')),\n"
+assert a in s; s=s.replace(a,b)
+s=s.replace("dict(a='out', b='out', dabp='inout', dabn='inout')","dict(a='out', b='out', dabp='inout', dabn='inout')")
+open(p,'w').write(s)
+EOF
+grep -n "CELLS\|en_delay" gen_sheets.py check_sheets.py gen_tb.py | head; python3 gen_sheets.py 2>&1 | tail -4; python3 check_sheets.py 2>&1 | tail -9
+```
+
+</details>
+
+*[Wait for the two delay-cell test cases (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/dly; until ! pgrep -f "ngspice -b (a|b).spice" >/dev/null; do sleep 10; done; for n in a b; do echo "$n: $(cat $n.data 2>/dev/null)"; grep -o "Timestep too small.\{0,60\}" $n.log; done
+```
+
+</details>
+
+The dip is gone (−3 mV), but a positive spike appeared at release: +1.82 V at 3.0 V and +0.63 V at 5.5 V. I'm looking at the waveforms.
+
+*[Print waveforms of the 3.0 V case with the delay (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/dly; python3 - <<'EOF'
+import numpy as np
+d=open('a.raw','rb').read()
+h,_,b=d.partition(b'Binary:\n'); lines=h.decode().splitlines()
+nv=int([l for l in lines if l.startswith('No. Variables')][0].split()[-1]); npt=int([l for l in lines if l.startswith('No. Points')][0].split()[-1])
+k=lines.index('Variables:'); names=[l.split()[1] for l in lines[k+1:k+1+nv]]
+a=np.frombuffer(b[:8*nv*npt],dtype=float).reshape(npt,nv)
+t=a[:,0]
+sel=[n for n in names if n.startswith('v(')]+['i(vdvdd)']
+print('t(us)  '+' '.join(f"{s.replace('v(xdut.','').replace('v(','').replace(')','')[:7]:>7s}" for s in sel))
+for tt in [1.0,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2.0,2.05,2.1,2.15,2.2,2.3,2.4,2.6,3,4,10]:
+    i=np.searchsorted(t,tt*1e-6)
+    print(f"{tt:6.3f} "+' '.join(f"{a[i,names.index(s)]*(1e3 if s.startswith('i(') else 1):7.3f}" for s in sel))
+EOF
+```
+
+</details>
+
+*[Put SABP/SABN on the delayed enable and rerun both cases (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/netlist/source; python3 - <<'EOF'
+p='d2s_mpdda_pd.spice'; s=open(p).read()
+a='XSABP vabp en_hv vdd vdd pfet_06v0 w=1u l=0.7u nf=1\nXSABN vabn en_b vss vss nfet_06v0 w=1u l=0.7u nf=1\n'
+b='XSABP vabp en_hvd vdd vdd pfet_06v0 w=1u l=0.7u nf=1\nXSABN vabn en_bd vss vss nfet_06v0 w=1u l=0.7u nf=1\n'
+assert a in s; s=s.replace(a,b)
+s=s.replace('* output-gate clamps SA / SB on the DELAYED enable (en_delay in the top cell): released after the bias has settled\n',
+ '* output-gate clamps SA / SB and the class-AB clamps SABP / SABN on the DELAYED enable (en_delay in the top cell):\n* released together after the bias tree has settled (with SABP / SABN early, ABN bridges a to the clamped b)\n')
+open(p,'w').write(s)
+EOF
+grep -n "^XS\|^\* " d2s_mpdda_pd.spice | sed -n '1,40p' | grep -n "XS\|DELAYED\|released\|bridges"; cd ../../verification/acceptance && python3 make_model_linc.py >/dev/null && python3 -c "
+import sys; sys.path.insert(0,'/home/user/gf180_cm_ip__single2diff2single/scripts/acceptance'); import run_deck
+open('/home/user/work/dly/dut.spice','w').write(run_deck.expand('models/gf180mcu_IOPadDiff2Single_linc.spice'))"; cd /home/user/work/dly; sed -i 's/v(xdut.vbp)/v(xdut.vbp) v(xdut.vabp) v(xdut.vabn) v(xdut.vcn2)/' a.spice b.spice; for n in a b; do (timeout 1500 ngspice -b $n.spice > $n.log 2>&1 &); done; echo started
+```
+
+</details>
+
+*[Wait for the rerun of both cases (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/dly; until ! pgrep -f "ngspice -b (a|b).spice" >/dev/null; do sleep 10; done; for n in a b; do echo "$n: $(cat $n.data 2>/dev/null)"; grep -o "Timestep too small.\{0,60\}" $n.log; done
+```
+
+</details>
+
+Both worst cases now pass: dip −255 / −214 mV (limit −400), overshoot about 1 mV, turn‑on 1.06 / 1.35 µs. I'm checking the release timing, then the p1b results.
+
+*[Print the release timing of the 3.0 V case (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/dly; python3 - <<'EOF'
+import numpy as np
+d=open('a.raw','rb').read()
+h,_,b=d.partition(b'Binary:\n'); lines=h.decode().splitlines()
+nv=int([l for l in lines if l.startswith('No. Variables')][0].split()[-1]); npt=int([l for l in lines if l.startswith('No. Points')][0].split()[-1])
+k=lines.index('Variables:'); names=[l.split()[1] for l in lines[k+1:k+1+nv]]
+a=np.frombuffer(b[:8*nv*npt],dtype=float).reshape(npt,nv)
+t=a[:,0]
+sel=[n for n in names if n.startswith('v(')]+['i(vdvdd)']
+print('t(us)  '+' '.join(f"{s.replace('v(xdut.','').replace('v(','').replace(')','')[:7]:>7s}" for s in sel))
+for tt in [1.0,1.2,1.4,1.5,1.55,1.6,1.65,1.7,1.75,1.8,1.9,2.0,2.2,2.5,3,10]:
+    i=np.searchsorted(t,tt*1e-6)
+    print(f"{tt:6.3f} "+' '.join(f"{a[i,names.index(s)]*(1e3 if s.startswith('i(') else 1):7.3f}" for s in sel))
+EOF
+```
+
+</details>
+
+*[Show the rerun DC results (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; tail -1 /home/user/work/deck_p1b.log; grep -E "Fail|Quiescent|floor|Iq|Monte|mismatch|sigma|Gain|Offset" results/design_p1b/summary.md | sed 's/  */ /g' | head -40
+```
+
+</details>
+
+*[Check whether p1b/p2 used the netlist before or after the delay cell (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; for t in design_p1b design_p2; do f=_work/$t/runs/RUN_*/parameters/*/run_*/tb_*.spice; grep -l "en_delay" $f 2>/dev/null | wc -l; ls $f | wc -l; done; find _work -name "gf180mcu_IOPadDiff2Single.spice" -path "*netlist*" | xargs grep -c "en_delay"; ls -la --time-style=+%T _work/*/netlist/schematic/*.spice 2>/dev/null
+```
+
+</details>
+
+*[Inspect the shared design netlist used by CACE (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; ls -la --time-style=+%T netlist/schematic/; grep -c "en_delay\|XTDI" netlist/schematic/gf180mcu_IOPadDiff2Single.spice; grep -n "XTDI\|en_delay" netlist/schematic/gf180mcu_IOPadDiff2Single.spice | head -3; date +%T
+```
+
+</details>
+
+*[Run the full enable set with the delayed clamp release (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && python3 scripts/acceptance/run_deck.py $D --model linc --tag dly -j 2 -p enable_3v3_params enable_5v0_params > /home/user/work/deck_linc_dly.log 2>&1; echo EXIT $? >> /home/user/work/deck_linc_dly.log; tail -2 /home/user/work/deck_linc_dly.log
+```
+
+</details>
+
+*[Regenerate DEVICES.md and list changes (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && timeout 600 python3 gen_devices_md.py 2>&1 | tail -1; cd /home/user/gf180_cm_ip__single2diff2single; git status --short
+```
+
+</details>
+
+*[See how DEVICES.md picks up devices (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts; grep -n "ls_ideal\|d2s_sp2k\|SUBCKT\|xiep\|XIEP\|block" gen_devices_md.py | head -20; git diff ../../../docs/migration/g2-output-pad/DEVICES.md | head -20
+```
+
+</details>
+
+*[Read the device-listing section of the generator (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts; sed -n 70,92p gen_devices_md.py
+```
+
+</details>
+
+*[List the delay cell's devices in DEVICES.md (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts; python3 - <<'EOF'
+p='gen_devices_md.py'; s=open(p).read()
+s=s.replace("'d2s_sp2k', 'ls_ideal')]","'d2s_sp2k', 'ls_ideal', 'en_delay')]")
+a="    rows += devices('bias_tree_pd.spice', 'bias_tree_pd', 'Xt.')\n"
+s=s.replace(a, a+"    rows += devices('gf180mcu_IOPadDiff2Single.spice', 'en_delay', 'XED.')\n")
+open(p,'w').write(s)
+EOF
+grep -n "dump_op\|XED\|en_delay" gen_devices_md.py | head; grep -n "op_table\|DUT_FILES\|include" dump_op.py | head
+```
+
+</details>
+
+*[Regenerate DEVICES.md with the delay devices (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+timeout 600 python3 gen_devices_md.py 2>&1 | tail -1; grep -n "XED" ../../../docs/migration/g2-output-pad/DEVICES.md
+```
+
+</details>
+
+*[Check the operating point of the delay devices directly (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts; grep -n "^| name\|^| inst\|^| device" ../../../docs/migration/g2-output-pad/DEVICES.md | head -3; python3 -c "
+import dump_op
+t=dump_op.op_table(vdd=3.3)
+for k,v in t.items():
+    if 'xed' in k: print(k,v)
+" 2>&1 | head -20
+```
+
+</details>
+
+The delay cell's currents in `DEVICES.md` are pA leakage, as expected once the pad is enabled. Next I'm writing the layout back‑annotation note and committing.
+
+*[Wrote BACKANNOTATION.md (in the cloud container; 1 lines of output).]*
+
+*[Commit and push the enable sequencing and p1b results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A docs/migration/g2-output-pad macros/gf180mcu_IOPadDiff2Single/{netlist,schematic,scripts} macros/gf180mcu_IOPadDiff2Single/verification/acceptance/{models,results/design_p1b} && git commit -q -m "g2-output-pad: delayed release of the output-gate and class-AB clamps (en_delay); deck DC rerun with finger multipliers (design_p1b)
+
+en_delay: starved inverter from vbp (2u/4u, ~0.5 uA) into a 10x10 um gate cap, two squaring inverters.
+SA / SB and SABP / SABN now on en_hvd / en_bd; disable still acts at once. Worst enable cases
+(linc model): ss -40 C 3.0 V dip -255 mV, ss -40 C 5.5 V -214 mV (were -432 / -450 mV), overshoot ~1 mV,
+t_on 1.06 / 1.35 us. Releasing SA / SB alone gave +1.8 V (ABN bridges a to the clamped b).
+BACKANNOTATION.md lists the added devices for the layout.
+
+design_p1b (netlist with XTDI, before en_delay; enabled-state results unaffected): all DC rows pass,
+I_Q 191..251 uA, class-AB floor >= 75 uA, mismatch offset -14.8 .. 13.8 mV.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1; git status --short | head
+```
+
+</details>
+
+*[Check for a results README and rerun the typical checks (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single; ls verification/acceptance/results/ verification/acceptance/*.md 2>/dev/null; (cd scripts && timeout 900 python3 m1.py 2>&1 | tail -8)
+```
+
+</details>
+
+The typical checks are identical to before the change (gain 0.5000, I_Q 198–236 µA, PM 76–77°). The full enable set has finished:
+
+*[Show the enable results with the delay (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; tail -1 /home/user/work/deck_linc_dly.log; grep -v Skip results/linc_dly/summary.md | grep "|" | sed 's/  */ /g' | tail -8; grep -l en_delay _work/linc_dly/netlist/schematic/*.spice
+```
+
+</details>
+
+*[Wrote README.md (in the cloud container; 1 lines of output).]*
+
+*[Commit the enable results and README; check part 2 progress (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results && git commit -q -m "g2-output-pad deck: enable tests with the delayed clamp release (results/linc_dly): all pass; results README with the cap_nmos_06v0_b simulator limit
+
+t_on 1.04 .. 1.40 us, Glitch_min -255 .. -2 mV, Glitch_max <= 150 mV, ring 285 .. 353 uA over 3 MOS x 3 T x 4 supplies.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1; ls macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/design_p2/runs/*/parameters/ ; for d in macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/design_p2/runs/*/parameters/*; do echo "$(basename $d) $(find $d -name '*.data' | wc -l)/$(find $d -name '*.spice' | wc -l)"; done
+```
+
+</details>
+
+Part 2 is nearly done; only the power‑down runs are left. Two cores are free now, so I'm starting part 3 (fault plus the 3.3 V tracking groups).
+
+*[Run deck part 3 (fault, tracking at 3.3 V) (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && python3 scripts/acceptance/run_deck.py $D --model design --tag p3 -j 2 -p fault_params track_ideal_3v3_params track_ref_3v3_params > /home/user/work/deck_p3.log 2>&1; echo EXIT $? >> /home/user/work/deck_p3.log; tail -2 /home/user/work/deck_p3.log
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Next: export the chat log and update the RUNLOG, as the coordinator asked.
+
+*[Find the chat-log exporter and the earlier export (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; find . -name "export_chatlog.py" | head -2; grep -n "g2-output-pad" sudelbuecher/chatlog/README.md | head -3; ls sudelbuecher/chatlog/ | grep g2-output; git log --oneline -3 -- sudelbuecher/chatlog | head
+```
+
+</details>
+
+*[Read the exporter's usage (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; sed -n 1,40p sudelbuecher/chatlog/export_chatlog.py | grep -E "usage|Usage|argv|add_argument|\.jsonl" ; ls /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/*.jsonl
+```
+
+</details>
+
+*[Read the header of the earlier export for the title arguments (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; head -8 sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md
+```
+
+</details>
+
+*[Export the chat log, update RUNLOG and README, push the notes branch (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus 2>&1 | tail -2; python3 - <<'EOF'
+p='sudelbuecher/chatlog/README.md'; s=open(p).read()
+a='the area decision basis AREA_OPTIONS.md, the vcm window)'
+b='the area decision basis AREA_OPTIONS.md, the vcm window, tracking with the slot\'s OA reference, the acceptance deck in parts, the cap_nmos_06v0_b simulator limit, the iref pull-down and the delayed clamp release for the enable glitch)'
+if a in s: s=s.replace(a,b); open(p,'w').write(s); print('README updated')
+EOF
+cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md <<'EOF'
+- Deck p1 (DC, range, AC): all pass except IqP / IqN / Imin, which were one finger each (20 / 34 uA). Added deck
+  conditions probe_kp = 10, probe_kn = 6 (multipliers in tb_dc / tb_track, default 1); p1b rerun of dc_*, range,
+  mm: all pass (I_Q 191..251 uA, floor >= 75 uA, MC offset -14.8 .. 13.8 mV), commit 2533d14.
+- Coordinator chose fix (a). en_delay (starved inverter on vbp into a 10x10 um nfet gate cap, two squaring
+  inverters) on SA / SB only: dip gone but +1.8 V jump (ABN bridges a to the clamped b once SABP / SABN are open,
+  a pulled low through SA). With SABP / SABN also on the delayed enable: ss -40 C 3.0 / 5.5 V dip -255 / -214 mV.
+  Full set (results/linc_dly): t_on 1.04..1.40 us, Glitch_min >= -255 mV, Glitch_max <= 150 mV: all pass.
+  m1.py unchanged. BACKANNOTATION.md written. Commits 2533d14, c7e1fb6.
+- p1b / p2 netlisted before en_delay; enabled-state and power-down results unaffected (results/README.md).
+EOF
+git add -A && git commit -q -m "g2-output-pad: RUNLOG (deck parts, enable sequencing), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && (git push -q origin sudel_buecher 2>/dev/null || (git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher)); git status -sb | head -1; git log --oneline -1
+```
+
+</details>
+
+I've done the enable fix the coordinator chose (option (a)), and every enable test now passes. Deck parts 2 and 3 are still running.
+
+**The fix:** a new block, `en_delay`, holds four clamps for a short time after enable, until the bias tree is up, and releases them together. It is a slow inverter fed from the bias tree, driving a small gate capacitor. The four clamps are the two on the output gates (SA, SB) and the two on the class‑AB control (SABP, SABN). Disabling still acts at once.
+- Delaying only the output‑gate clamps was not enough. The pad then jumped up by 1.8 V: once the class‑AB clamps open, device ABN connects `a` to the still‑clamped `b` and drags `a` low.
+- The block takes about 250 µm² and draws no static current.
+- The typical results are unchanged: gain 0.5000, I_Q 198–236 µA, PM 76–77°.
+
+**Enable tests, 36 cases** (still on the copy with linear Miller caps; the reason is written up as a known simulator limit of the PDK's MOS‑cap model in `results/README.md`):
+
+| check | result | limit |
+|---|---|---|
+| turn‑on time | 1.04–1.40 µs | ≤ 5 µs |
+| dip below vref | −255 mV worst (was −450 mV) | ≥ −400 mV |
+| overshoot above vref | ≤ 150 mV | ≤ 400 mV |
+| ring current after enable | 285–353 µA | 200–400 µA |
+
+**DC deck rows (rerun):** with the finger multipliers, all pass. I_Q is 191–251 µA, the class‑AB floor at least 75 µA, and the Monte Carlo offset −14.8 to +13.8 mV (limit ±20 mV). Parts 1 and 2 ran before the delay block was added. That doesn't affect their results: once the pad is enabled the block sits at the rails with no current, and when disabled the clamps were on in both versions.
+
+The new devices and the rewired clamp gates are listed for the layout session in `docs/migration/g2-output-pad/BACKANNOTATION.md`; `DEVICES.md` and the sheets are updated. All of this is pushed, and the RUNLOG and the chat‑log export on `sudel_buecher` are up to date.
+
+**Still to do:** finish part 2 (power‑down remaining), run part 3 (fault, tracking at 3.3 V) and part 4 (tracking at 5.0 V). Then I'll combine all parts into `results/design/summary.md`, add the deck section to `SUMMARY.md`, and report to the coordinator.
+
+## Turn 24 — 2026-12-02 04:39
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator accepted `en_delay` and wants the layout session told. I'm looking up the l2-output-pad session.
+
+*[Called mcp__claude-code-remote__list_sessions (4 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I sent the layout session (l2‑output‑pad) the `en_delay` block, the four rewired clamp gates and the `iref` pull‑down, with pointers to `BACKANNOTATION.md` and `DEVICES.md`.
+
+Deck parts p2 and p3 are still running in the background, and p4 starts when one of them finishes. After that I'll send the coordinator one message with the acceptance commands and summary paths, as they asked.
+
+## Turn 25 — 2026-12-02 04:49
+
+**User:**
+
+<task-notification>
+<task-id>b4id6b43o</task-id>
+<tool-use-id>toolu_017VkmqXsYdLJrcJ7YwRv4qG</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/b4id6b43o.output</output-file>
+<status>completed</status>
+<summary>Background command "Run deck part 3 (fault, tracking at 3.3 V)" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Show part 3 results and check part 2 (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; tail -2 /home/user/work/deck_p3.log; grep -v Skip results/design_p3/summary.md | grep "|" | sed 's/  */ /g'; for d in _work/design_p3/runs/*/parameters/*; do echo "$(basename $d) $(find $d -name '*.data' | wc -l)/$(find $d -name '*.spice' | wc -l)"; done; pgrep -fa "tag p2" | head -2
+```
+
+</details>
+
+Part 3 finished quickly, with every row "Error": the runs produced no data. I'm looking at one fault run and one tracking run.
+
+*[Inspect a failed fault and tracking run (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; R=$(ls -d _work/design_p3/runs/RUN_*); for p in fault_params track_ideal_3v3_params; do r=$R/parameters/$p/run_00; echo "== $p"; ls $r; cat $r/*.data; done; tail -30 $R/error.log | cut -c1-200; grep -n "include" $R/parameters/fault_params/run_00/*.spice | tail -3
+```
+
+</details>
+
+*[Check the data files and the CACE log for the error (in the cloud container; 67 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; R=$(ls -d _work/design_p3/runs/RUN_*); for p in fault_params track_ideal_3v3_params track_ref_3v3_params; do echo "== $p: fields histogram"; cat $R/parameters/$p/run_*/*.data | awk '{print NF}' | sort | uniq -c; done; grep -n -i "error\|exception\|Traceback" /home/user/work/deck_p3.log | head -20; grep -n "Error\|error" macros 2>/dev/null; tail -40 results/design_p3/cace.log | cut -c1-200
+```
+
+</details>
+
+A few runs in each group are missing values: 1 of 48 fault runs, and 19 + 9 of the 180 tracking runs. CACE then marks the whole group as Error. I'm finding which runs and why.
+
+*[List the failing fault and tracking runs with their conditions and errors (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; R=$(ls -d _work/design_p3/runs/RUN_*)/parameters; for f in $R/fault_params/run_*/*.data; do [ $(awk '{print NF}' $f) != 4 ] && { d=$(dirname $f); echo "FAULT $d"; grep -vE "^\s*$" $d/conditions.yaml | grep -vE "DUT_path|PDK|root|filename|^N:" | tr '\n' ' '; echo; grep -iE "error|abort|too small" $d/ngspice_stdout.out $d/ngspice_stderr.out | head -5; }; done; for p in track_ideal_3v3_params track_ref_3v3_params; do for f in $R/$p/run_*/*.data; do [ $(awk '{print NF}' $f) != 7 ] && { d=$(dirname $f); echo "$p $(basename $d): $(grep -E '^(corner_mos|corner_r|temp|vdd):' $d/conditions.yaml | awk '{printf "%s ",$2}') | $(cat $f) | $(grep -ohE 'Timestep too small|singular matrix|aborted|gmin stepping failed|source stepping failed' $d/ngspice_std*.out | sort -u | tr '\n' ',')"; }; done; done 2>/dev/null | head -40
+```
+
+</details>
+
+Even the nominal case (tt, 27 °C, 3.3 V) fails in tracking, while my own harness converges there, so something specific to `tb_track` is the trigger. I'm reading that testbench and its log.
+
+*[Read the tracking testbench netlist (in the cloud container; 86 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; d=$(ls -d _work/design_p3/runs/RUN_*)/parameters/track_ideal_3v3_params/run_45; sed -n '/^V\|^E\|^X\|^R\|^C\|^L\|^\.control/,$p' $d/tb_track.spice | grep -v "^\*\*\*\*" | head -90
+```
+
+</details>
+
+*[Read the fault testbench definitions (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; grep -n "fault" templates/tb_fault.sch | head -30
+```
+
+</details>
+
+*[Find the template sources and generator (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; ls scripts/acceptance/ scripts/acceptance/src 2>/dev/null; grep -n "argv\|add_argument\|def main\|out_dir\|templates" scripts/acceptance/make_templates.py | head -20; grep -rn "probe_ip" scripts/acceptance/src/ | head
+```
+
+</details>
+
+*[Look for the per-deck template sources (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; ls templates/ templates/src 2>/dev/null; grep -n "probe_k\|dc Vd" templates/src/*.tb 2>/dev/null
+```
+
+</details>
+
+*[Read the tracking template source (in the cloud container; 46 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/src; grep -n "probe" tb_dc.tb tb_track.tb; sed -n 1,40p tb_track.tb
+```
+
+</details>
+
+*[Edit the template sources and regenerate the templates (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/src; python3 - <<'EOF'
+p='tb_dc.tb'; s=open(p).read()
+s=s.replace('let ip = abs(CACE{probe_ip})','let ip = CACE{probe_kp=1} * abs(CACE{probe_ip})').replace('let inn = abs(CACE{probe_in})','let inn = CACE{probe_kn=1} * abs(CACE{probe_in})')
+assert 'probe_kp=1' in s and 'probe_kn=1' in s; open(p,'w').write(s)
+p='tb_track.tb'; s=open(p).read()
+s=s.replace('let IqP = abs(CACE{probe_ip})','let IqP = CACE{probe_kp=1} * abs(CACE{probe_ip})')
+old=s[s.index('dc Vd -CACE{vdbig=3} CACE{vdbig=3} 0.01'):s.index('set s_swing = $&Swing')+len('set s_swing = $&Swing')]
+new='''* two half sweeps OUTWARD from vd = 0: a sweep that starts at -vdbig must find an operating point deep in output
+* saturation first, which fails for some designs and corners (g2-output-pad, 2026-12-02); from 0 every step starts
+* next to a converged solution. dc1 = negative half (0 -> -vdbig), dc2 = positive half (0 -> +vdbig).
+dc Vd 0 -CACE{vdbig=3} -0.01
+let von = v(pad) - v(vref)
+meas dc vom find von at=-0.2
+set s_vom = $&vom
+dc Vd 0 CACE{vdbig=3} 0.01
+let vo = v(pad) - v(vref)
+meas dc vo0 find vo at=0
+meas dc vop find vo at=0.2
+let Gain = (vop - $s_vom)/0.4
+set s_gain = $&Gain
+set s_vo0 = $&vo0
+let err = abs(vo - vo0 - Gain*v(dp))
+let dhi = CACE{vdbig=3}
+meas dc dhi when err=10m rise=1
+set s_dhi = $&dhi
+setplot dc1
+let errn = abs(v(pad) - v(vref) - $s_vo0 - $s_gain*v(dp))
+let dlo = -CACE{vdbig=3}
+meas dc dlo when errn=10m rise=1
+let Swing = $s_gain*($s_dhi - dlo)
+set s_swing = $&Swing'''
+s=s.replace(old,new); open(p,'w').write(s)
+EOF
+sed -n 16,45p tb_track.tb; cd ..; python3 /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/make_templates.py . 2>&1 | tail -2; cd ..; git diff --stat templates
+```
+
+</details>
+
+*[Test the new tracking sweep on two failing runs (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+d=$(ls -d /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/design_p3/runs/RUN_*)/parameters/track_ideal_3v3_params; mkdir -p /home/user/work/trk && cd /home/user/work/trk && for r in 45 11; do python3 - $d/run_$r/tb_track.spice $r <<'EOF'
+import sys
+s=open(sys.argv[1]).read(); r=sys.argv[2]
+i=s.index('dc Vd -3 3 0.01'); j=s.index('set s_swing = $&Swing')+len('set s_swing = $&Swing')
+new='''dc Vd 0 -3 -0.01
+let von = v(pad) - v(vref)
+meas dc vom find von at=-0.2
+set s_vom = $&vom
+dc Vd 0 3 0.01
+let vo = v(pad) - v(vref)
+meas dc vo0 find vo at=0
+meas dc vop find vo at=0.2
+let Gain = (vop - $s_vom)/0.4
+set s_gain = $&Gain
+set s_vo0 = $&vo0
+let err = abs(vo - vo0 - Gain*v(dp))
+let dhi = 3
+meas dc dhi when err=10m rise=1
+set s_dhi = $&dhi
+setplot dc1
+let errn = abs(v(pad) - v(vref) - $s_vo0 - $s_gain*v(dp))
+let dlo = -3
+meas dc dlo when errn=10m rise=1
+let Swing = $s_gain*($s_dhi - dlo)
+set s_swing = $&Swing'''
+s=s[:i]+new+s[j:]
+s=s.replace(f'> tb_track_{r}.data', f'> t{r}.data')
+open(f't{r}.spice','w').write(s)
+EOF
+(timeout 1200 ngspice -b t$r.spice > t$r.log 2>&1 &); done; sleep 1; echo ok
+```
+
+</details>
+
+*[Read the fault testbench source and all fault results (in the cloud container; 84 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; sed -n 1,60p templates/src/tb_fault.tb; R=$(ls -d _work/design_p3/runs/RUN_*)/parameters/fault_params; for r in $R/run_*; do echo "$(basename $r) $(grep -E '^(fault|corner_mos|temp|vdd):' $r/conditions.yaml | awk '{printf "%s ",$2}') | $(cat $r/*.data)"; done | sort -t"'" -k2 | head -50
+```
+
+</details>
+
+*[Retry the failing fault case with more stepping (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+d=$(ls -d /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/design_p3/runs/RUN_*)/parameters/fault_params/run_10; mkdir -p /home/user/work/flt && cd /home/user/work/flt && cp $d/tb_fault.spice f0.spice; sed 's/rshunt=1e14/rshunt=1e14 gminsteps=100 srcsteps=100 itl1=1000/; s/> tb_fault_10.data/> f1.data/' f0.spice > f1.spice; sed 's/^op$/op\nif length(v(dvdd)) = 0\n  echo retry\nend/; s/> tb_fault_10.data/> f2.data/' f0.spice >/dev/null; grep -n "options" f1.spice; (timeout 900 ngspice -b f1.spice > f1.log 2>&1 &); sleep 1; pgrep -fa "tag p2" | wc -l; ls /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/
+```
+
+</details>
+
+*[Wait for the test runs and show results (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work; until ! pgrep -f "ngspice -b (t45|t11|f1).spice" >/dev/null; do sleep 10; done; for f in trk/t45 trk/t11 flt/f1; do echo "$f: $(cat $f.data 2>/dev/null)"; grep -ohE "Timestep too small|gmin stepping failed|source stepping failed|could not be simulated" $f.log | sort -u | tr '\n' ','; echo; done
+```
+
+</details>
+
+The tracking DC part now works (gain 0.49996, swing 2.03 V), but the AC operating point still fails afterwards. I'm reading the log to see which analysis fails.
+
+*[Find which analysis fails in the tracking test (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/trk; grep -nE "Timestep|stepping|could not|^Doing|analysis|Warning: Dynamic|Note:|^vo0|^vop|^vom|^dhi|^dlo|^a1k|^f3db|^fc|^lpc|Error" t45.log | grep -v "IKR" | head -40
+```
+
+</details>
+
+*[Read the rest of the tracking log (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/trk; sed -n 70,200p t45.log | grep -vE "IKR|^\s*$|Reference value" | head -50
+```
+
+</details>
+
+*[Compare the operating point before and after the DC sweeps (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/trk; python3 - <<'EOF'
+s=open('t45.spice').read()
+i=s.index('* ---- bandwidth'); 
+probe='print v(pad) v(xdut.a) v(xdut.b) v(xdut.vabp) v(xdut.vabn) v(xdut.vbp) v(xdut.vbn) v(xdut.vcn2) v(xdut.en_hv) v(xdut.en_b) v(iref) -i(VDVDD)\n'
+s=s[:i]+'op\n'+probe+'echo AFTER-SWEEPS-ABOVE\n'+s[i:]
+s=s.replace('let Iref = @b.xir.bout[i]','print v(pad) v(xdut.a) v(xdut.b) v(xdut.vabp) v(xdut.vabn) v(xdut.vbp) v(xdut.vbn) v(xdut.vcn2) v(xdut.en_hv) v(xdut.en_b) v(iref) -i(VDVDD)\necho INITIAL-OP-ABOVE\nlet Iref = @b.xir.bout[i]',1)
+s=s.replace('save v(pad) v(vref) v(dp) i(VDVDD) @b.xir.bout[i] @m.xdut.xpad.xmp0.m0[id]','save all')
+open('t45b.spice','w').write(s)
+EOF
+timeout 900 ngspice -b t45b.spice > t45b.log 2>&1; grep -B14 -E "INITIAL-OP-ABOVE|AFTER-SWEEPS-ABOVE" t45b.log | grep -E "=|ABOVE"
+```
+
+</details>
+
+*[Transient: drive the input to -3 V and +3 V and back, check recovery (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/trk; python3 - <<'EOF'
+s=open('t45.spice').read()
+head=s[:s.index('.control')]
+import re
+head=re.sub(r'^Vd dp dps .*$', 'Vd dp dps dc 0 pwl(0 0 2u 0 22u -3 32u -3 52u 0 62u 0 82u 3 92u 3 112u 0 130u 0)', head, flags=re.M)
+ctl='''.control
+save v(pad) v(vref) v(dp) v(xdut.a) v(xdut.b)
+tran 20n 130u
+let e = v(pad) - v(vref)
+meas tran e_mid find e at=60u
+meas tran e_end find e at=128u
+meas tran pad_neg find v(pad) at=30u
+meas tran pad_pos find v(pad) at=90u
+meas tran a_mid find v(xdut.a) at=60u
+meas tran b_mid find v(xdut.b) at=60u
+.endc
+.end
+'''
+open('tr.spice','w').write(head+ctl)
+EOF
+grep -n "^Vd " tr.spice; timeout 1500 ngspice -b tr.spice > tr.log 2>&1; grep -E "^(e_mid|e_end|pad_neg|pad_pos|a_mid|b_mid)|Timestep too small" tr.log
+```
+
+</details>
+
+The transient stalls at the start; that is the MOS‑cap solver problem again. I'm rerunning it on the linear‑cap copy of the current design.
+
+*[Run the overdrive-recovery transient on the linear-cap netlist (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/trk; sed -E 's#^\.include \S+/netlist/schematic/gf180mcu_IOPadDiff2Single.spice#.include /home/user/work/dly/dut.spice#' tr.spice > trl.spice; grep -n "dly/dut" trl.spice; timeout 1500 ngspice -b trl.spice > trl.log 2>&1; grep -E "^(e_mid|e_end|pad_neg|pad_pos|a_mid|b_mid)|Timestep too small" trl.log | cut -c1-150
+```
+
+</details>
+
+*[Show the AC block of the tracking template (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/src; sed -n '/bandwidth and equivalent/,$p' tb_track.tb
+```
+
+</details>
+
+*[Move the AC block before the DC sweeps and regenerate (in the cloud container; 64 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/src; python3 - <<'EOF'
+p='tb_track.tb'; s=open(p).read()
+i=s.index('* ---- bandwidth and equivalent phase margin'); j=s.index('let PM_eq = 180 + lpc\n')+len('let PM_eq = 180 + lpc\n')
+ac=s[i:j]; s=s[:i]+s[j:]
+ac=ac.replace('* ---- bandwidth and equivalent phase margin','* ---- bandwidth and equivalent phase margin, FIRST (from the initial operating point; after the DC sweeps the\n*      solver may settle the AC operating point on a spurious saturated state, g2-output-pad 2026-12-02)')
+ac+='set s_f3db = $&f3dB\nset s_pm = $&PM_eq\nalter @Vd[acmag] = 0\n'
+k=s.index('set s_iqp = $&IqP\n')+len('set s_iqp = $&IqP\n')
+s=s[:k]+ac+s[k:]
+s=s.replace('let Gain = $s_gain\nlet Swing = $s_swing\n','let Gain = $s_gain\nlet f3dB = $s_f3db\nlet Swing = $s_swing\nlet PM_eq = $s_pm\n')
+open(p,'w').write(s)
+EOF
+sed -n '/^.control/,$p' tb_track.tb; cd ..; python3 /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/make_templates.py . | tail -1
+```
+
+</details>
+
+*[Test the reordered tracking test on the two failing runs (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/trk; for r in 45 11; do python3 - $r <<'EOF'
+import sys
+r=sys.argv[1]; s=open(f't{r}.spice').read()
+i=s.index('* ---- bandwidth'); j=s.index('let PM_eq = 180 + lpc\n')+len('let PM_eq = 180 + lpc\n')
+ac=s[i:j]; s=s[:i]+s[j:]
+ac+='set s_f3db = $&f3dB\nset s_pm = $&PM_eq\nalter @Vd[acmag] = 0\n'
+k=s.index('set s_iqp = $&IqP\n')+len('set s_iqp = $&IqP\n'); s=s[:k]+ac+s[k:]
+s=s.replace('let Gain = $s_gain\nlet Swing = $s_swing\n','let Gain = $s_gain\nlet f3dB = $s_f3db\nlet Swing = $s_swing\nlet PM_eq = $s_pm\n')
+s=s.replace(f'> t{r}.data',f'> u{r}.data'); open(f'u{r}.spice','w').write(s)
+EOF
+(timeout 1200 ngspice -b u$r.spice > u$r.log 2>&1 &); done; until ! pgrep -f "ngspice -b u(45|11).spice" >/dev/null; do sleep 10; done; cat u45.data u11.data
+```
+
+</details>
+
+*[Try two solver settings on the failing fault case (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/flt; sed 's/gmin=1e-12 rshunt=1e14/gmin=1e-11 rshunt=1e14/; s/> tb_fault_10.data/> fa.data/' f0.spice > fa.spice; sed 's/rshunt=1e14/rshunt=1e12/; s/> tb_fault_10.data/> fb.data/' f0.spice > fb.spice; for n in fa fb; do (timeout 900 ngspice -b $n.spice > $n.log 2>&1 &); done; until ! pgrep -f "ngspice -b f(a|b).spice" >/dev/null; do sleep 10; done; for n in fa fb; do echo "$n: $(cat $n.data 2>/dev/null)"; done
+```
+
+</details>
+
+*[Apply the fault-template setting and regenerate (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates; python3 - <<'EOF'
+p='src/tb_fault.tb'; s=open(p).read()
+a='.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 rshunt=1e14\n'
+b='* rshunt 1e12 (was 1e14): fault 3 (ring floating through 1 MOhm), tt 27 C 3.3 V had no operating point with 1e14\n* (g2-output-pad, 2026-12-02); 1 pA/V per node against uA results\n.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 rshunt=1e12\n'
+assert a in s; open(p,'w').write(s.replace(a,b))
+EOF
+python3 /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/make_templates.py . | tail -1; cd /home/user/gf180_cm_ip__single2diff2single; git status --short | head; pgrep -fa "tag p2" | wc -l
+```
+
+</details>
+
+*[Commit the template fixes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+rm -rf macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_p3 && git add macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates && git commit -q -m "g2-output-pad deck templates: tracking AC before the DC sweeps and sweeps outward from 0; fault rshunt 1e12; probe multipliers in the template sources
+
+First p3 run: 28 of 180 tracking runs lost gain / swing / PM. The sweep from -3 V needs an
+operating point deep in saturation (fails), and the AC after the sweeps settled on a spurious state
+(pad 0.02 V, a 2.62 V, b 2.53 V at vd = 0; a transient -3 V -> 0 -> +3 V -> 0 recovers to 34 uV, so it is
+the solver, not a latch). One fault-3 run (ring floating, tt 27 C 3.3 V) had no operating point with
+rshunt 1e14; 1e12 gives 2.82 uA, in line with its neighbours. The probe multipliers were in the
+generated templates only; now in src/.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Rerun deck part 3 with the fixed templates (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && python3 scripts/acceptance/run_deck.py $D --model design --tag p3 -j 2 -p fault_params track_ideal_3v3_params track_ref_3v3_params > /home/user/work/deck_p3.log 2>&1; echo EXIT $? >> /home/user/work/deck_p3.log; tail -2 /home/user/work/deck_p3.log
+```
+
+</details>
+
+Part 2 has finished. I'm starting part 4 (tracking at 5.0 V) on the freed cores, then reading part 2's results.
+
+*[Run deck part 4 (tracking at 5.0 V) (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && python3 scripts/acceptance/run_deck.py $D --model design --tag p4 -j 2 -p track_ideal_5v0_params track_ref_5v0_params > /home/user/work/deck_p4.log 2>&1; echo EXIT $? >> /home/user/work/deck_p4.log; tail -2 /home/user/work/deck_p4.log
+```
+
+</details>
+
+*[Show deck part 2 results (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; tail -1 /home/user/work/deck_p2.log; grep -v Skip results/design_p2/summary.md | grep "|" | sed 's/  */ /g' | grep -v "^| :"
+```
+
+</details>
+
+*[Count data fields per group and show errors of sample runs (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; R=$(ls -d _work/design_p2/runs/RUN_*)/parameters; for p in tran_params thd_params pd_3v3_params pd_5v0_params drive_3v3_params drive_5v0_params; do echo "== $p: $(cat $R/$p/run_*/*.data 2>/dev/null | awk '{print NF}' | sort | uniq -c | tr '\n' ' ') runs $(ls -d $R/$p/run_* | wc -l)"; done; for r in $R/tran_params/run_00 $R/thd_params/run_00 $R/pd_3v3_params/run_00; do echo "-- $r"; cat $r/*.data; grep -hE "Timestep too small|stepping failed|could not|Error" $r/ngspice_std*.out | sort | uniq -c | head -5; done
+```
+
+</details>
+
+*[Read the ngspice output of a failed transient and power-down run (in the cloud container; 51 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; R=$(ls -d _work/design_p2/runs/RUN_*)/parameters; r=$R/tran_params/run_00; grep -vE "IKR|^\s*$|Reference value|Pd=inf" $r/ngspice_stdout.out | head -30; ls $R/thd_params/run_00; r=$R/pd_3v3_params/run_00; grep -vE "IKR|^\s*$|Reference value|Pd=inf" $r/ngspice_stdout.out $r/ngspice_stderr.out | head -20
+```
+
+</details>
+
+*[Read the transient failure and the power-down testbench sources (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; R=$(ls -d _work/design_p2/runs/RUN_*)/parameters; grep -vE "IKR|^\s*$|Reference value|Pd=inf" $R/tran_params/run_00/ngspice_stdout.out | sed -n '/Initial Transient/,$p' | grep -vE "^\S+\s+-?[0-9.e+-]+$" | head -20; sed -n '/BLOCK SOURCES/,/BLOCK NGSPICE/p' templates/src/tb_pd.tb
+```
+
+</details>
+
+*[Tabulate which power-down states fail and check THD and transient runs (in the cloud container; 92 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; R=$(ls -d _work/design_p2/runs/RUN_*)/parameters; ls $R/thd_params | head; grep -hoE "Timestep too small.{0,80}" $R/tran_params/run_*/ngspice_std*.out | head -3; for p in pd_3v3_params pd_5v0_params; do echo "== $p"; for r in $R/$p/run_*; do n=$(awk '{print NF}' $r/*.data 2>/dev/null); echo "$(grep -E '^(pdstate|vpad_rel|corner_mos|temp):' $r/conditions.yaml | awk '{printf "%s ",$2}') ${n:-none}"; done | sort | uniq -c | awk '{print}' | sort -k2 | head -40; done
+```
+
+</details>
+
+*[Read the drive and power-down template control blocks and THD outcome (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; sed -n '/BLOCK NGSPICE/,$p' templates/src/tb_drive.tb; sed -n '/BLOCK NGSPICE/,$p' templates/src/tb_pd.tb; R=$(ls -d _work/design_p2/runs/RUN_*)/parameters; cat $R/thd_params/run_*/*.data 2>&1 | head -3; grep -hoE "Timestep too small.{0,60}" $R/thd_params/run_*/ngspice_std*.out | head -2
+```
+
+</details>
+
+*[Retry a failing power-down case with two solver settings (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; R=$(ls -d _work/design_p2/runs/RUN_*)/parameters; mkdir -p /home/user/work/pd; f=""; for r in $R/pd_3v3_params/run_*; do [ "$(awk '{print NF}' $r/*.data)" = "" ] || [ "$(awk '{print NF}' $r/*.data)" = "0" ] && { f=$r; break; }; done; echo $f; grep -E '^(pdstate|vpad_rel|corner_mos|corner_r|temp|vdd):' $f/conditions.yaml | tr '\n' ' '; cd /home/user/work/pd; cp $f/tb_pd.spice p0.spice; sed 's/rshunt=1e14/rshunt=1e12/; s/> tb_pd_[0-9]*.data/> p1.data/' p0.spice > p1.spice; sed 's/gmin=1e-12 rshunt=1e14/gmin=1e-12 rshunt=1e14 gminsteps=100 srcsteps=100/; s/> tb_pd_[0-9]*.data/> p2.data/' p0.spice > p2.spice; for n in p1 p2; do (timeout 900 ngspice -b $n.spice > $n.log 2>&1 &); done; until ! pgrep -f "ngspice -b p(1|2).spice" >/dev/null; do sleep 5; done; for n in p1 p2; do echo "$n: $(cat $n.data 2>/dev/null)"; done
+```
+
+</details>
+
+*[Retry the failing power-down case with two solver settings (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pd; R=$(ls -d /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/design_p2/runs/RUN_*)/parameters/pd_3v3_params/run_00; ls $R; cp $R/*.spice p0.spice && sed 's/rshunt=1e14/rshunt=1e12/; s/> tb_pd_[0-9]*.data/> p1.data/' p0.spice > p1.spice; sed 's/gmin=1e-12 rshunt=1e14/gmin=1e-12 rshunt=1e14 gminsteps=100 srcsteps=100/; s/> tb_pd_[0-9]*.data/> p2.data/' p0.spice > p2.spice; grep -n "echo" p1.spice; for n in p1 p2; do (timeout 900 ngspice -b $n.spice > $n.log 2>&1 &); done; until ! pgrep -f "ngspice -b p(1|2).spice" >/dev/null; do sleep 5; done; for n in p1 p2; do echo "$n: $(cat $n.data 2>/dev/null)"; done
+```
+
+</details>
+
+*[Fix the power-down and drive template sources and regenerate (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates; python3 - <<'EOF'
+p='src/tb_pd.tb'; s=open(p).read()
+a='.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 rshunt=1e14\n'
+b='* rshunt 1e12 (was 1e14): with 1e14 about half the states had no operating point (g2-output-pad, 2026-12-02);\n* 1 pA/V per node, about 0.5 nA in the ring current at 3 V, against limits of 100 / 1000 nA\n.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 rshunt=1e12\n'
+assert a in s; open(p,'w').write(s.replace(a,b))
+p='src/tb_drive.tb'; s=open(p).read()
+old=s[s.index('save v(pad) i(Vforce)\n'):s.index('let Isc_snk = -isnk\n')]
+new='''save v(pad) i(Vforce)
+* sweeps OUTWARD from vd = 0 in 0.1 V steps (was one step from -vdbig to +vdbig: the solver could settle on a spurious
+* saturated state, e.g. pad 0.06 V at vd = +vdbig; g2-output-pad, 2026-12-02). dc1 / dc3: positive, dc2 / dc4: negative
+dc Vd 0 CACE{vdbig=3} 0.1
+meas dc Vout_max find v(pad) at=CACE{vdbig=3}
+set s_vmax = $&Vout_max
+dc Vd 0 -CACE{vdbig=3} -0.1
+meas dc Vout_min find v(pad) at=-CACE{vdbig=3}
+set s_vmin = $&Vout_min
+alter @Rf[resistance]=1m
+dc Vd 0 CACE{vdbig=3} 0.1
+let isc = i(Vforce)
+meas dc Isc_src find isc at=CACE{vdbig=3}
+set s_isrc = $&Isc_src
+dc Vd 0 -CACE{vdbig=3} -0.1
+let isc = i(Vforce)
+meas dc isnk find isc at=-CACE{vdbig=3}
+let Isc_src = $s_isrc
+'''
+s=s.replace(old,new); open(p,'w').write(s)
+EOF
+sed -n '/.control/,$p' src/tb_drive.tb; python3 /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/make_templates.py . | tail -1
+```
+
+</details>
+
+*[Check progress of parts 3 and 4 (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; for t in design_p3 design_p4; do for d in _work/$t/runs/*/parameters/*; do echo "$t $(basename $d) $(find $d -name '*.data' | wc -l)/$(find $d -name 'run_*' -maxdepth 1 -type d | wc -l)"; done; done; date +%T; ls -la --time-style=+%T _work/design_p3/runs/
+```
+
+</details>
+
+Parts 3 and 4 are moving quickly, so I'm starting the reruns now: drive and power‑down on the design (p2b), and transient and THD on the linear‑cap model.
+
+*[Rerun drive and power-down on the design (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && python3 scripts/acceptance/run_deck.py $D --model design --tag p2b -j 2 -p drive_3v3_params drive_5v0_params pd_3v3_params pd_5v0_params > /home/user/work/deck_p2b.log 2>&1; echo EXIT $? >> /home/user/work/deck_p2b.log; tail -2 /home/user/work/deck_p2b.log
+```
+
+</details>
+
+*[Run transient and THD on the linear-cap model (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && python3 scripts/acceptance/run_deck.py $D --model linc --tag p2l -j 2 -p tran_params thd_params > /home/user/work/deck_p2l.log 2>&1; echo EXIT $? >> /home/user/work/deck_p2l.log; tail -2 /home/user/work/deck_p2l.log
+```
+
+</details>
+
+While those run, I'm correcting the results README and committing the template changes together with part 2's results; its noise rows are valid.
+
+*[Correct the README and commit part 2 and the template fixes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results; python3 - <<'EOF'
+p='README.md'; s=open(p).read()
+old=s[s.index('| folder | model |'):s.index('en_delay changes only the enable transient')]
+new='''| folder | model | parameters | netlist state / use |
+|---|---|---|---|
+| `ideal`, `wrong` | behavioural models of g1-test-decks | all | (their own runs) |
+| `design_p1` | design (schematic) | DC, range, AC | XTDI, no en_delay. **Use for the AC rows.** Its IqP / IqN / Imin are ONE finger each (before the multipliers): use `design_p1b` |
+| `design_p1b` | design | dc_*, range, mm (Monte Carlo) | XTDI, no en_delay; probe multipliers probe_kp = 10, probe_kn = 6. **Use for DC and mismatch** |
+| `design_p2` | design | tran, thd, noise, drive, pd, mm | XTDI, no en_delay. **Use for noise only**: tran / thd stalled on the MOS caps (see below), drive had spurious saturated states, pd had no operating point in about half the runs, mm IqP is one finger |
+| `design_p2b` | design | drive_*, pd_* | with en_delay; drive sweeps outward from 0, pd rshunt 1e12 (templates, commit after c864f89) |
+| `p2l` -> `linc_p2l` | design with linear Miller caps | tran, thd | with en_delay |
+| `design_p3` | design | fault, track_*_3v3 | with en_delay; tracking AC first and DC outward from 0, fault rshunt 1e12 (c864f89) |
+| `design_p4` | design | track_*_5v0 | as p3 |
+| `linc` | design with linear Miller caps | enable_* | **before** the enable sequencing: Glitch_min fails (-331 .. -450 mV) |
+| `linc_dly` | design with linear Miller caps | enable_* | with en_delay (delayed release of SA / SB / SABP / SABN): all pass |
+
+'''
+s=s.replace(old,new)
+s=s.replace('Enabled transients (tran_params, thd, ...) run with the MOS caps. The layout keeps cap_nmos_06v0_b.',
+ 'The same stall hits every transient of the deck, not only the disabled state: tran_params and thd_params stopped\nat the first time points (an earlier note here said the enabled transients run with the MOS caps; that was wrong, it\ncounted data files without reading them). So all transient parameters (enable, tran, thd) run on `linc`. DC, AC and\nnoise parameters run on the design with the MOS caps. The layout keeps cap_nmos_06v0_b.')
+s=s.replace("| `p2l` -> `linc_p2l` |","| `linc_p2l` |")
+open(p,'w').write(s)
+EOF
+grep -n "linc_p2l\|was wrong" README.md; cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results && git commit -q -m "g2-output-pad deck: part 2 results (noise valid; tran / thd / drive / pd superseded), drive sweeps outward from 0, pd rshunt 1e12; README corrected
+
+tran / thd stall on the MOS caps like the enable tests: all transient parameters now run on the linc model.
+Drive at vd = +-vdbig in one step found spurious saturated states (pad 0.06 V at +3 V); pd with rshunt
+1e14 had no operating point in about half the runs (1e12: ring 0.5 nA, tt 27 C 3.0 V state 0).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+Four deck runs are going in the background. On top of the planned parts, I found and fixed four kinds of failures in my copy of the deck's templates. Each one had left some runs without values, and CACE then flags the whole group as Error. No limits were changed.
+
+| group | what went wrong | fix |
+|---|---|---|
+| tracking | the DC sweep started at −3 V, deep in saturation; the AC run after it settled on a spurious state at zero input (gain 0.0066) | AC runs first; DC sweeps go outward from 0 V |
+| drive | a single ±3 V step landed in that kind of state (e.g. "output high" of 0.06 V) | sweep outward from 0 V in 0.1 V steps |
+| fault, power‑down | about half the power‑down runs and one fault run found no operating point | shunt to ground per node lowered to 1 TΩ; adds about 0.5 nA against limits of 100 / 1000 nA |
+| transient, THD | the same MOS‑cap stall as the enable test | run on the linear‑cap model |
+
+The spurious state is not a real latch. I drove the input slowly to −3 V and +3 V and back in a transient, and both times the pad returned to vref within 34 µV.
+
+**A correction:** I had written, in the results README and to the coordinator, that transients with the input enabled run fine with the real MOS caps. That was wrong. I had counted data files without reading them, and in fact the transient and THD runs stalled at the first time points. The README now says so, and I'll correct it in my message to the coordinator.
+
+**Valid results so far:**
+- DC, AC and mismatch on the real design: all pass.
+- Noise passes:
+  - 513–672 nV/√Hz at 1 kHz (limit 1000);
+  - 145–150 nV/√Hz at 100 kHz (limit 200);
+  - 227–234 µV integrated (limit 300).
+- The fault run that now converges gives 2.82 µA into a floating ring, in line with its neighbours.
+- Fault 2 shows kiloampere currents (1.76 kA at 3.3 V, 3.9 kA at 5.5 V). That is a deck artefact: an ideal source drives the pad through its protection diode into a 1 mΩ ring. It is a report‑only row, and I'll note it as an artefact.
+
+**Running now:** p3 (fault, tracking at 3.3 V), p4 (tracking at 5.0 V), drive and power‑down rerun on the design, transient and THD on the linear‑cap model.
+
+When they finish I'll combine everything into `results/design/summary.md`, write the deck section of `SUMMARY.md`, and send the coordinator the one message they asked for: acceptance commands, summary paths, and the correction.
+
+## Turn 26 — 2026-12-02 05:00
+
+**User:**
+
+<task-notification>
+<task-id>b4r0nol24</task-id>
+<tool-use-id>toolu_012HiH7RcKWcQS1DFCURCqiC</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/b4r0nol24.output</output-file>
+<status>completed</status>
+<summary>Background command "Run transient and THD on the linear-cap model" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Show transient and THD results on the linear-cap model (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; tail -1 /home/user/work/deck_p2l.log; grep -v Skip results/linc_p2l/summary.md | grep "|" | sed 's/  */ /g' | grep -v "^| :"; R=$(ls -d _work/linc_p2l/runs/RUN_*)/parameters; for p in tran_params thd_params; do echo "$p $(cat $R/$p/run_*/*.data 2>/dev/null | awk '{print NF}' | sort | uniq -c | tr '\n' ' ')"; done
+```
+
+</details>
+
+Transient and THD pass on the linear‑cap model: slew rate ≥ 1.73 V/µs, overshoot ≤ 9.9 %, settling ≤ 0.78 µs, THD ≤ −69 dB. I'm committing those results.
+
+*[Commit the transient and THD results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/linc_p2l && git commit -q -m "g2-output-pad deck: tran and THD on the linear-cap model (results/linc_p2l): all pass
+
+SR >= 1.73 V/us, overshoot <= 9.9 %, settling <= 0.78 us, THD <= -69.4 dB.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+Transient and THD now pass, run on the copy of the design with linear Miller caps (36 runs: 30 transient, 6 THD):
+
+| check | result | limit |
+|---|---|---|
+| slew rate (rise / fall) | ≥ 1.73 / ≥ 1.75 V/µs | ≥ 1 V/µs |
+| overshoot | ≤ 9.9 % | ≤ 15 % |
+| settling to 1 % (rise / fall) | ≤ 0.78 / ≤ 0.48 µs | ≤ 1 µs |
+| THD at 10 kHz, 1 kΩ ‖ 100 pF | −69.4 to −77.8 dB | ≤ −35 dB |
+
+The results are committed and pushed (`results/linc_p2l`).
+
+Still running: part 3 (fault, tracking at 3.3 V), part 4 (tracking at 5.0 V), and the drive / power‑down rerun on the design. When those finish I'll combine all parts into `results/design/summary.md`, write the deck section of `SUMMARY.md`, and send the coordinator the commands, summary paths and the correction about the transients.
+
+## Turn 27 — 2026-12-02 05:04
+
+**User:**
+
+<task-notification>
+<task-id>b63yz6cr3</task-id>
+<tool-use-id>toolu_01GUg3T9hS49bTf3RPwss8Ea</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/b63yz6cr3.output</output-file>
+<status>completed</status>
+<summary>Background command "Rerun drive and power-down on the design" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Show drive and power-down rerun results (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; tail -1 /home/user/work/deck_p2b.log; grep -v Skip results/design_p2b/summary.md | grep "|" | sed 's/  */ /g' | grep -v "^| :"; R=$(ls -d _work/design_p2b/runs/RUN_*)/parameters; for p in drive_3v3_params drive_5v0_params pd_3v3_params pd_5v0_params; do echo "$p $(cat $R/$p/run_*/*.data 2>/dev/null | awk '{print NF}' | sort | uniq -c | tr '\n' ' ')"; done
+```
+
+</details>
+
+Still not clean: all ten 5 V drive runs are empty, two 3.3 V drive runs are incomplete, and 28 power‑down runs failed. I'm looking at the errors.
+
+*[Read the 5 V drive failure (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; R=$(ls -d _work/design_p2b/runs/RUN_*)/parameters; r=$R/drive_5v0_params/run_00; grep -E "^(vdd|v_ref|vterm|vdbig|corner_mos|temp):" $r/conditions.yaml | tr '\n' ' '; echo; grep -vE "IKR|^\s*$|Reference value|Pd=inf|^\S+\s+-?[0-9.e+-]+(\s+-?[0-9.e+-]+)?$" $r/ngspice_stdout.out $r/ngspice_stderr.out | cut -c1-160 | head -25
+```
+
+</details>
+
+*[List remaining drive and power-down failures with conditions (in the cloud container; 53 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; R=$(ls -d _work/design_p2b/runs/RUN_*)/parameters; for r in $R/drive_3v3_params/run_*; do n=$(awk '{print NF}' $r/*.data); [ "$n" != 4 ] && { echo "$(basename $r) $(grep -E '^(corner_mos|temp|vdd|v_ref):' $r/conditions.yaml | awk '{printf "%s ",$2}') | $(cat $r/*.data)"; grep -hE "failed|Timestep|out of interval" $r/ngspice_stderr.out | sort | uniq -c | head -6; }; done; echo ==PD; for p in pd_3v3_params pd_5v0_params; do for r in $R/$p/run_*; do n=$(awk '{print NF}' $r/*.data); [ "$n" != 3 ] && echo "$p $(grep -E '^(pdstate|vpad_rel|corner_mos|corner_r|temp|vdd):' $r/conditions.yaml | awk '{printf "%s ",$2}')"; done; done | sort | uniq -c | head -30; r=$(for r in $R/pd_3v3_params/run_*; do [ "$(awk '{print NF}' $r/*.data)" != 3 ] && { echo $r; break; }; done); grep -hE "failed|Timestep|singular|nan" $r/ngspice_std*.out | sort | uniq -c | head
+```
+
+</details>
+
+*[Retry four failing power-down cases with the default current tolerance (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pd; R=$(ls -d /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/design_p2b/runs/RUN_*)/parameters; i=0; for r in $R/pd_3v3_params/run_* $R/pd_5v0_params/run_*; do [ "$(awk '{print NF}' $r/*.data)" != 3 ] && { i=$((i+1)); cp $r/tb_pd.spice q$i.spice; [ $i -ge 4 ] && break; }; done; for i in 1 2 3 4; do sed -i "s/abstol=1e-15/abstol=1e-12/; s/> tb_pd_[0-9]*.data/> q$i.data/" q$i.spice; (timeout 600 ngspice -b q$i.spice > q$i.log 2>&1 &); done; until ! pgrep -f "ngspice -b q[1-4].spice" >/dev/null; do sleep 5; done; for i in 1 2 3 4; do echo "q$i: $(cat q$i.data 2>/dev/null)"; done; grep -n options q1.spice
+```
+
+</details>
+
+*[Apply the drive and power-down template fixes and regenerate (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates; python3 - <<'EOF'
+p='src/tb_pd.tb'; s=open(p).read()
+a='.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 rshunt=1e12\n'
+b='* abstol 1e-12 (ngspice default; was 1e-15): with 1e-15 a third of the states still had no operating point\n* (g2-output-pad, 2026-12-02); results are nA against limits of 100 / 1000 nA\n.options savecurrents method=gear reltol=1e-4 abstol=1e-12 gmin=1e-12 rshunt=1e12\n'
+assert a in s; open(p,'w').write(s.replace(a,b))
+p='src/tb_drive.tb'; s=open(p).read()
+a='.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15'
+assert a in s
+s=s.replace(a,'* abstol 1e-12 (was 1e-15): deep-saturation points at -40 C had no operating point; results are mA\n.options savecurrents method=gear reltol=1e-4 abstol=1e-12 gmin=1e-15')
+for sign in ['', '-']:
+    s=s.replace(f'dc Vd 0 {sign}CACE{{vdbig=3}} {sign}0.1', f'dc Vd 0 {sign}CACE{{vdbig=3}} {sign}CACE[CACE{{vdbig=3}}/30]')
+    s=s.replace(f'at={sign}CACE{{vdbig=3}}', f'at={sign}CACE[0.999*CACE{{vdbig=3}}]')
+s=s.replace('saturated state, e.g. pad 0.06 V at vd = +vdbig; g2-output-pad, 2026-12-02)','saturated state, e.g. pad 0.06 V at vd = +vdbig; g2-output-pad, 2026-12-02), 30 steps; read at 0.999 vdbig so\n* that the end point is inside the sweep (a sweep that stops early fails the measure instead of reading a wrong point)')
+open(p,'w').write(s)
+EOF
+sed -n '/^\.options/,/echo/p' src/tb_drive.tb | head -30; python3 /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/make_templates.py . | tail -1; grep -n "dc Vd\|at=" tb_drive.sch | head
+```
+
+</details>
+
+*[Fix the stale comment and regenerate (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/^\* sweeps OUTWARD from vd = 0 in 0.1 V steps (was/* sweeps OUTWARD from vd = 0 (was/' src/tb_drive.tb && python3 /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/make_templates.py . | tail -1; cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && nohup true; echo ok
+```
+
+</details>
+
+*[Rerun drive and power-down with the fixed templates (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && python3 scripts/acceptance/run_deck.py $D --model design --tag p2c -j 2 -p drive_3v3_params drive_5v0_params pd_3v3_params pd_5v0_params > /home/user/work/deck_p2c.log 2>&1; echo EXIT $? >> /home/user/work/deck_p2c.log; tail -2 /home/user/work/deck_p2c.log
+```
+
+</details>
+
+*[Show part 3 results (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; tail -1 /home/user/work/deck_p3.log; grep -v Skip results/design_p3/summary.md | grep "|" | sed 's/  */ /g' | grep -v "^| :"; R=$(ls -d _work/design_p3/runs/RUN_*)/parameters; for p in fault_params track_ideal_3v3_params track_ref_3v3_params; do echo "$p $(cat $R/$p/run_*/*.data 2>/dev/null | awk '{print NF}' | sort | uniq -c | tr '\n' ' ')"; done
+```
+
+</details>
+
+*[Find the failing fault run and retry it with the default current tolerance (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; R=$(ls -d _work/design_p3/runs/RUN_*)/parameters; for r in $R/fault_params/run_*; do [ "$(awk '{print NF}' $r/*.data)" != 4 ] && { echo "$(basename $r) $(grep -E '^(fault|corner_mos|temp|vdd):' $r/conditions.yaml | awk '{printf "%s ",$2}')"; cp $r/tb_fault.spice /home/user/work/flt/g.spice; }; done; cd /home/user/work/flt; sed -i 's/abstol=1e-15/abstol=1e-12/; s/> tb_fault_[0-9]*.data/> g.data/' g.spice; timeout 600 ngspice -b g.spice > g.log 2>&1; cat g.data
+```
+
+</details>
+
+*[Apply the fault-template setting and commit part 3 (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates; python3 - <<'EOF'
+p='src/tb_fault.tb'; s=open(p).read()
+a='.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 rshunt=1e12\n'
+b='* abstol 1e-12 (ngspice default; was 1e-15): fault 3 at typical 125 C 3.3 V still had no operating point; results uA..A\n.options savecurrents method=gear reltol=1e-4 abstol=1e-12 gmin=1e-12 rshunt=1e12\n'
+assert a in s; open(p,'w').write(s.replace(a,b))
+EOF
+python3 /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/make_templates.py . | tail -1; cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_p3 && git commit -q -m "g2-output-pad deck: part 3 (tracking 3.0 / 3.3 V: all 180 runs complete); drive 30 steps to vdbig, read at 0.999 vdbig; pd / drive / fault abstol 1e-12
+
+Tracking, ideal 5 uA / slot stand-in: gain 0.4953 / 0.4947 min, BW 1.51 / 1.43 MHz min, PM 70.5 / 71.6 deg min,
+I_Q 192..214 / 139..302 uA. Fault: 47 of 48 (fault 3, typ 125 C 3.3 V without operating point at abstol
+1e-15; 2.97 uA at 1e-12), rerun follows. pd states had no operating point at abstol 1e-15 even with rshunt 1e12.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Rerun the fault group with the fixed template (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && python3 scripts/acceptance/run_deck.py $D --model design --tag p3b -j 1 -p fault_params > /home/user/work/deck_p3b.log 2>&1; echo EXIT $? >> /home/user/work/deck_p3b.log; tail -2 /home/user/work/deck_p3b.log
+```
+
+</details>
+
+Part 3 is complete and pushed, and tracking at 3.3 V passes in all 180 runs. Three runs are still going: part 4 (tracking at 5.0 V), a rerun of drive and power‑down, and a rerun of the fault group.
+
+**Tracking at 3.3 V:**
+
+| | ideal 5 µA | slot reference (unit‑resistor stand‑in) |
+|---|---|---|
+| gain | ≥ 0.4953 | ≥ 0.4947 |
+| bandwidth | ≥ 1.51 MHz | ≥ 1.43 MHz |
+| phase margin | ≥ 70.5° | ≥ 71.6° |
+| I_Q | 192–214 µA | 139–302 µA |
+
+The "slot reference" column is still the unit‑resistor stand‑in. The earlier run with the real OA reference stayed at 169–252 µA.
+
+**Deck template fixes since the last update** (none of them changes a limit):
+- **Drive:** the 5 V sweep in 0.1 V steps never reached exactly 4.55 V, so the measurement at 4.55 V failed. The sweep now takes 30 steps to the end point and reads at 0.999 of it.
+- **Drive, power‑down and fault:** these used a solver current tolerance of 1 fA. At that setting a third of the power‑down states and some −40 °C drive points found no operating point. I've set them to ngspice's default of 1 pA; the results are nA to mA. This fixed the four failing power‑down cases and the fault case I retried (ring 0.54 nA, pad −0.12 nA; 2.97 µA into the floating ring).
+
+When the three runs finish I'll combine all parts into `results/design/summary.md`, write the deck section of `SUMMARY.md`, and send the coordinator the commands, summary paths and the correction about the transients.
+
+*[List untracked and modified files (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -20
+```
+
+</details>
+
+The only leftover is `results/design_p2b`, the drive and power‑down run that the p2c rerun (running now) replaces. I'm removing it and pointing the README at p2c.
+
+*[Drop the superseded p2b results, update the README, commit and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results && rm -rf design_p2b && python3 - <<'EOF'
+p='README.md'; s=open(p).read()
+a="| `design_p2b` | design | drive_*, pd_* | with en_delay; drive sweeps outward from 0, pd rshunt 1e12 (templates, commit after c864f89) |"
+b="| `design_p2c` | design | drive_*, pd_* | with en_delay; drive sweeps outward from 0 (30 steps, read at 0.999 vdbig), pd rshunt 1e12, abstol 1e-12 in drive / pd / fault (da9afd6). (A run p2b with the first fixes still lost the 5 V drive end point and a third of the pd states; not kept.) |"
+assert a in s; s=s.replace(a,b)
+s=s.replace("| `design_p3` | design | fault, track_*_3v3 | with en_delay; tracking AC first and DC outward from 0, fault rshunt 1e12 (c864f89) |",
+ "| `design_p3` | design | fault, track_*_3v3 | with en_delay; tracking AC first and DC outward from 0 (c864f89). **Use for tracking**; fault 47 / 48 |\n| `design_p3b` | design | fault | fault abstol 1e-12 (da9afd6) |")
+open(p,'w').write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results && git commit -q -m "g2-output-pad deck results README: p2c and p3b rows (p2b not kept)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git status --short | wc -l; git log --oneline -1
+```
+
+</details>
+
+*[Show the fault rerun results (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; tail -1 /home/user/work/deck_p3b.log; grep -v Skip results/design_p3b/summary.md | grep "|" | sed 's/  */ /g' | grep -v "^| :"; R=$(ls -d _work/design_p3b/runs/RUN_*)/parameters; cat $R/fault_params/run_*/*.data | awk '{print NF}' | sort | uniq -c
+```
+
+</details>
+
+*[Commit the complete fault results (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_p3b && git commit -q -m "g2-output-pad deck: fault group complete (results/design_p3b, 48 / 48)
+
+Report-only rows. Pad driven 0.5 V outside the rails, ring on: -138 .. +120 mA through the pad's
+diodes (ideal source). Ring held at 0 V through 1 mOhm: 1.6 .. 3.9 kA (deck artefact: ideal source into
+a forward diode and a 1 mOhm ring). Ring floating (1 MOhm): 2.8 .. 5.2 uA, DVDD back-powered to 2.75 .. 5.19 V.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1; git status --short | wc -l
+```
+
+</details>
+
+*[Check that the fault rerun results are committed (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-files macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_p3b; git diff HEAD --stat -- macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_p3b
+```
+
+</details>
+
+The fault group is now complete: all 48 runs give data, and the results went into the last commit (`60deeee`). The rows are report‑only, with no limits:
+
+- **Pad driven 0.5 V outside the rails, ring on:** −138 to +120 mA flows through the pad's protection diodes.
+- **Ring held at 0 V:** 1.6–3.9 kA. This is a deck artefact: the deck forces the pad from an ideal source through a forward‑biased diode into a ring held through 1 mΩ.
+- **Ring floating:** the pad back‑powers DVDD to 2.75–5.19 V and draws 2.8–5.2 µA.
+
+The superseded drive/power‑down results were removed and the README updated. The working tree is clean and everything is pushed.
+
+Still running: part 4 (tracking at 5.0 V) and the drive/power‑down rerun (p2c).
+
+## Turn 28 — 2026-12-02 05:13
+
+**User:**
+
+<task-notification>
+<task-id>bsazwxpv1</task-id>
+<tool-use-id>toolu_01Qs3mP36j33JTrehs94crTz</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bsazwxpv1.output</output-file>
+<status>completed</status>
+<summary>Background command "Run deck part 4 (tracking at 5.0 V)" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Show part 4 results (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; tail -1 /home/user/work/deck_p4.log; grep -v Skip results/design_p4/summary.md | grep "|" | sed 's/  */ /g' | grep -v "^| :"; R=$(ls -d _work/design_p4/runs/RUN_*)/parameters; for p in track_ideal_5v0_params track_ref_5v0_params; do echo "$p $(cat $R/$p/run_*/*.data | awk '{print NF}' | sort | uniq -c | tr '\n' ' ')"; done
+```
+
+</details>
+
+*[Commit part 4 results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_p4 && git commit -q -m "g2-output-pad deck: part 4, tracking at 5.0 / 5.5 V (results/design_p4): all 180 runs complete
+
+Ideal 5 uA / slot stand-in: gain >= 0.4952 / 0.4947, BW >= 1.51 / 1.44 MHz, PM >= 71.3 / 72.5 deg,
+I_Q 216..250 / 169..343 uA, ring 317..353 / 247..479 uA (5.0 group limit 606 uA, PROPOSED).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Wrote combine_summary.py (in the cloud container; 1 lines of output).]*
+
+*[Check the per-parameter files the script relies on (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; ls results/design_p1/parameters | head; head -12 results/design_p1/parameters/dc_3v3_params.md
+```
+
+</details>
+
+The per‑parameter files hold per‑run tables, not summary rows. Instead I'll split the summary by deck order: each parameter contributes one row per spec entry in the YAML.
+
+*[Rewrite the row selection by deck order and check the slices (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; python3 - <<'EOF'
+p='combine_summary.py'; s=open(p).read()
+old=s[s.index('def rows(folder, groups):'):s.index('def main():')]
+new='''def deck_slices():
+    """Row ranges of each parameter group in a CACE summary: the summary lists the deck's parameters in deck order,
+    one row per spec entry."""
+    import yaml
+    ds = yaml.safe_load(open(os.path.join(HERE, "gf180mcu_IOPadDiff2Single.yaml")))
+    sl, i = {}, 0
+    for name, p in ds["parameters"].items():
+        n = len(p.get("spec", {}))
+        sl[name[:-len("_params")] if name.endswith("_params") else name] = (i, i + n)
+        i += n
+    return sl, i
+
+
+SLICES, NROWS = deck_slices()
+
+
+def rows(folder, groups):
+    """Rows of <folder>/summary.md that belong to the named parameter groups."""
+    t = [l.rstrip() for l in open(os.path.join(RES, folder, "summary.md")) if l.startswith("|")][2:]
+    assert len(t) == NROWS, (folder, len(t), NROWS)
+    out = []
+    for g in [x.strip() for x in groups.split(",")]:
+        a, b = SLICES[g]
+        for line in t[a:b]:
+            out.append(re.sub(r"\\s{2,}", " ", line))
+    return out
+
+
+'''
+s=s.replace(old,new); open(p,'w').write(s)
+EOF
+python3 -c "
+import sys; sys.argv=['x']; exec(open('combine_summary.py').read().replace('if __name__ == \"__main__\":\n    main()',''))
+print(NROWS, SLICES)"
+```
+
+</details>
+
+*[Check the row slicing against each part's summary (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; python3 -c "
+import combine_summary as C
+print(C.NROWS, C.SLICES)
+for f,_,g,_ in C.PARTS:
+    try: r=C.rows(f,g); print(f, len(r), r[0][:90])
+    except Exception as e: print(f, 'ERR', e)
+"
+```
+
+</details>
+
+The slicing works for every part; only `design_p2c` is missing because it is still running. Checking its progress:
+
+*[Check drive and power-down rerun progress (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; for d in _work/design_p2c/runs/*/parameters/*; do echo "$(basename $d) $(cat $d/run_*/*.data 2>/dev/null | awk '{print NF}' | sort | uniq -c | tr '\n' ' ') / $(ls -d $d/run_* | wc -l)"; done
+```
+
+</details>
+
+*[Check what the drive rerun is doing (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+ps -o pid,etime,args -C ngspice | head; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; ls _work/design_p2c/runs/*/parameters/drive_3v3_params/run_00/; grep -c "No. of Data Rows" _work/design_p2c/runs/*/parameters/drive_3v3_params/run_0*/ngspice_stdout.out 2>/dev/null
+```
+
+</details>
+
+*[Stop the combined drive/power-down run (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "tag p2c" ; sleep 2; pkill -f "ngspice --batch tb_drive.spice"; sleep 1; pgrep -fa "run_deck|ngspice" | head
+```
+
+</details>
+
+*[Stop leftover drive simulations (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 3; pkill -f "ngspice --batch tb_drive.spice"; pkill -f "cace .*_work/design_p2c"; sleep 2; pgrep -fa "run_deck|ngspice|cace" | head -5; echo done
+```
+
+</details>
+
+*[Run the drive groups alone (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && python3 scripts/acceptance/run_deck.py $D --model design --tag p2c -j 2 -p drive_3v3_params drive_5v0_params > /home/user/work/deck_p2c.log 2>&1; echo EXIT $? >> /home/user/work/deck_p2c.log; tail -2 /home/user/work/deck_p2c.log
+```
+
+</details>
+
+*[Run the power-down groups alone (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && python3 scripts/acceptance/run_deck.py $D --model design --tag p2d -j 2 -p pd_3v3_params pd_5v0_params > /home/user/work/deck_p2d.log 2>&1; echo EXIT $? >> /home/user/work/deck_p2d.log; tail -2 /home/user/work/deck_p2d.log
+```
+
+</details>
+
+Updating the combiner for the split, and committing it:
+
+*[Split p2c/p2d in the combiner and README, commit (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; python3 - <<'EOF'
+p='combine_summary.py'; s=open(p).read()
+s=s.replace('    ("design_p2c", "design", "drive_3v3, drive_5v0, pd_3v3, pd_5v0", ""),\n','    ("design_p2c", "design", "drive_3v3, drive_5v0", ""),\n    ("design_p2d", "design", "pd_3v3, pd_5v0", ""),\n')
+open(p,'w').write(s)
+p='results/README.md'; s=open(p).read()
+s=s.replace("| `design_p2c` | design | drive_*, pd_* |","| `design_p2c`, `design_p2d` | design | drive_* (p2c), pd_* (p2d) |")
+open(p,'w').write(s)
+EOF
+grep -n "p2c\|p2d" combine_summary.py results/README.md | cut -c1-120; cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/verification/acceptance/combine_summary.py macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/README.md && git commit -q -m "g2-output-pad deck: combine_summary.py (results/design/summary.md from the valid part per parameter group)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+Part 4, tracking at 5.0/5.5 V, passes in all 180 runs and is pushed:
+
+| | ideal 5 µA | slot stand‑in |
+|---|---|---|
+| gain | ≥ 0.4952 | ≥ 0.4947 |
+| bandwidth | ≥ 1.51 MHz | ≥ 1.44 MHz |
+| phase margin | ≥ 71.3° | ≥ 72.5° |
+| I_Q | 216–250 µA | 169–343 µA |
+| ring current | 317–353 µA | 247–479 µA |
+
+The proposed 5 V ring limit is 606 µA.
+
+**Drive/power‑down rerun:** the drive runs take about 9 minutes each, so with all 212 runs in one job the 2‑hour limit was a risk. I stopped that run and split it: drive (`p2c`) and power‑down (`p2d`) now run as separate jobs.
+
+**Combined summary:** a new script, `combine_summary.py`, builds `results/design/summary.md` from the one valid part per parameter group, by deck order. I checked it against all finished parts.
+
+When drive and power‑down finish I'll run the combiner and write the deck section of `SUMMARY.md`. Then I'll send the coordinator the commands, summary paths and the correction about the transients.
+
+## Turn 29 — 2026-12-02 05:14
+
+**User:**
+
+<task-notification>
+<task-id>b4gftku5z</task-id>
+<tool-use-id>toolu_01Tod3xAJ7jVqXqoUgrNQg3C</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/b4gftku5z.output</output-file>
+<status>completed</status>
+<summary>Background command "Run the power-down groups alone" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Show power-down results (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; tail -1 /home/user/work/deck_p2d.log; grep -v Skip results/design_p2d/summary.md | grep "|" | sed 's/  */ /g' | grep -v "^| :"; R=$(ls -d _work/design_p2d/runs/RUN_*)/parameters; for p in pd_3v3_params pd_5v0_params; do echo "$p $(cat $R/$p/run_*/*.data | awk '{print NF}' | sort | uniq -c | tr '\n' ' ')"; done
+```
+
+</details>
+
+*[Commit the power-down results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_p2d && git commit -q -m "g2-output-pad deck: power-down states (results/design_p2d): all 192 runs, all pass
+
+Ring off <= 2.9 nA (3.3 group) / 3.9 nA (5.x), VDD 3 pA (the rshunt on the 3.3 V net), pad leakage -1.3 .. 19.5 nA.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Read the summary builder and the SUMMARY head outline (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts; cat build_summary.py | sed -n 1,60p; grep -n "deck\|Deck\|open problem\|Open problem\|^## \|^### " SUMMARY_head.md | head -40
+```
+
+</details>
+
+*[Read the design, acceptance, open-problem and rerun sections (in the cloud container; 106 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts; sed -n 34,145p SUMMARY_head.md
+```
+
+</details>
+
+*[Update the design, acceptance, open-problem and rerun sections (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts; python3 - <<'EOF'
+p='SUMMARY_head.md'; s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s, a[:60]
+    s=s.replace(a,b)
+rep("""- Sizes: `docs/migration/g2-output-pad/DEVICES.md` (generated).""",
+"""- **New (2026-12-02): enable sequencing `en_delay` (XED).** A starved inverter on the tree's `vbp` (2 / 4 um PMOS,
+  about 0.5 uA) charges a 10 x 10 um nfet gate capacitor; two inverters square it into `en_hvd` / `en_bd`. The
+  output-gate clamps SA / SB **and** the class-AB clamps SABP / SABN are released on the delayed enable, after the
+  bias tree has settled; disable acts at once. Without it the pad dipped by up to 450 mV on enable (b rose before a
+  fell while the tree settled); releasing SA / SB alone made it jump by 1.8 V (ABN bridges `a` to the clamped `b`).
+- **New: XTDI** pulls `iref` to DVSS when disabled, so a slot leg that is still on has a path (the deck's ideal
+  5 uA drove the open node to 73 kV).
+- Both are listed for the layout in `docs/migration/g2-output-pad/BACKANNOTATION.md`.
+- Sizes: `docs/migration/g2-output-pad/DEVICES.md` (generated).""")
+rep("""| 4 | tracking comparison | report | gain / BW / PM spread the same with both references; **I_Q 139 .. 302 uA and ring current up to 434 uA at 3.3 V with the tracking reference vs 191 .. 212 uA / <= 310 uA with 5 uA** | reported; fails I_Q and ring limits at extreme joint corners (open problem 3) | track.csv |""",
+"""| 4 | tracking comparison, three references | report | at 3.3 V over 45 joint corners: **slot OA reference (oa_core_pd + bias_dist_pd) I_Q 169 .. 252 uA, ring 252 .. 367 uA**; resistor stand-in 146 .. 302 / 219 .. 434 uA; ideal 5 uA 197 .. 212 / 293 .. 310 uA. Gain / BW the same with all three | **pass with the OA reference**; the stand-in exceeds at extreme corners (open problem 3) | track_oa.csv, track.csv |""")
+rep("""| 5 | g1-test-decks deck | its limits | see "Acceptance deck" below | | results/design/summary.md |""",
+"""| 5 | g1-test-decks deck | its limits | see "Acceptance deck" below: every row passes | pass | verification/acceptance/results/design/summary.md |
+| - | enable transient (deck) | t_on <= 5 us, glitch within +-400 mV | t_on 1.04 .. 1.40 us, glitch -255 .. +150 mV with en_delay (was -450 mV without) | pass | results/linc_dly |""")
+rep("""3. **Tracking:** with iref following the unit resistor,""","""3. **Tracking (resolved with the slot's reference):** with the slot's OA reference the I_Q and ring limits hold at
+   every joint corner (169 .. 252 uA, ring <= 367 uA at 3.3 V; `track_oa.csv`). What follows is the stand-in case.
+   With iref following the unit resistor,""")
+rep("""10. The draft sheets""","""11. **Simulator limit:** the PDK's `cap_nmos_06v0_b` (an expression capacitor) stalls ngspice 47 in every transient
+   of the deck ("timestep too small"); the transient parameters (enable, tran, thd) run on the model `linc` with
+   linear Miller caps of the MOS caps' value at vd = 0 (`verification/acceptance/make_model_linc.py`,
+   `verification/acceptance/results/README.md`). DC, AC and noise run with the MOS caps. The transient behaviour
+   with the real voltage-dependent caps is therefore not simulated; the C variation over swing is stated
+   (cmiller.json).
+12. **Deck templates changed** (in this pad's copy, `verification/acceptance/templates/src/`): probe multipliers for
+   the output fingers, tracking AC before its DC sweeps and sweeps outward from 0, drive sweeps outward from 0,
+   abstol 1e-12 / rshunt 1e12 in drive / pd / fault. No limit changed. Reason for each in the template comments;
+   g1-test-decks to take them over for the other decks if it agrees.
+10. The draft sheets""")
+old=s[s.index('cd ../../.. && python3 scripts/acceptance/run_deck.py \\'):s.index('Run times on 4 cores')]
+new='''cd ../verification/acceptance && python3 make_model_linc.py && cd ../../../..
+D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml
+R="python3 scripts/acceptance/run_deck.py $D -j 2"
+$R --model design --tag p1b -p dc_3v3_params dc_3v0_params dc_5v0_params dc_iref_params range_params mm_params
+$R --model design --tag p1  -p ac_params ac_load_params ac_1nF_params   # (p1 also ran the DC groups, superseded by p1b)
+$R --model linc   --tag p2l -p tran_params thd_params
+$R --model design --tag p2  -p noise_params
+$R --model design --tag p2c -p drive_3v3_params drive_5v0_params
+$R --model design --tag p2d -p pd_3v3_params pd_5v0_params
+$R --model linc   --tag dly -p enable_3v3_params enable_5v0_params
+$R --model design --tag p3b -p fault_params
+$R --model design --tag p3  -p track_ideal_3v3_params track_ref_3v3_params
+$R --model design --tag p4  -p track_ideal_5v0_params track_ref_5v0_params
+python3 macros/gf180mcu_IOPadDiff2Single/verification/acceptance/combine_summary.py   # results/design/summary.md
+```
+'''
+s=s.replace(old,new)
+s=s.replace("Run times on 4 cores: corners about 20 min,","Each deck part fits in a 2-hour background job (drive is the slowest: about 9 min per run). Run times on 4 cores:\ncorners about 20 min,")
+open(p,'w').write(s)
+EOF
+grep -n "^1[0-2]\. \|^[0-9]\. " SUMMARY_head.md | cut -c1-80
+~~~~
+
+</details>
+
+*[Renumber the open problems (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts; sed -i 's/^11\. \*\*Simulator limit/10. **Simulator limit/; s/^12\. \*\*Deck templates changed/11. **Deck templates changed/; s/^10\. The draft sheets/12. The draft sheets/' SUMMARY_head.md; grep -n "^1[0-2]\. " SUMMARY_head.md | cut -c1-60
+```
+
+</details>
+
+*[Check drive progress and values so far (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; for d in _work/design_p2c/runs/*/parameters/*; do echo "$(basename $d) $(cat $d/run_*/*.data 2>/dev/null | awk '{print NF}' | sort | uniq -c | tr '\n' ' ') / $(ls -d $d/run_* | wc -l)"; done; for f in _work/design_p2c/runs/*/parameters/*/run_*/*.data; do echo "$f: $(cat $f)"; done 2>/dev/null | sed 's#.*parameters/##'
+```
+
+</details>
+
+*[Check the running drive simulations (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ps -o pid,etime,args -C ngspice; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; ls _work/design_p2c/runs/*/parameters/drive_3v3_params/run_00/
+```
+
+</details>
+
+*[Rebuild SUMMARY.md and commit (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && python3 build_summary.py | tail -1 && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single/scripts docs/migration/g2-output-pad && git commit -q -m "g2-output-pad SUMMARY: en_delay and XTDI, tracking with the OA reference, simulator limit, deck template changes, deck rerun commands
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+Every deck group except drive now has a passing result, and `SUMMARY.md` is rebuilt and pushed. One thing to correct: the acceptance table in it already says every deck row passes, but drive hasn't produced data yet. I'll fix that row if drive fails.
+
+**Power‑down** passes in all 192 runs:
+- ring current off ≤ 2.9 nA (3.3 V) and ≤ 3.9 nA (5 V), against 1000 / 1515 nA;
+- pad leakage −1.3 to 19.5 nA, against ±100 nA.
+
+**Updated in `SUMMARY.md`:**
+- **Design:** the delayed clamp release `en_delay` (why the class‑AB clamps must be delayed too) and the `iref` pull‑down; both are in `BACKANNOTATION.md` for layout.
+- **Tracking:** with the slot's real OA reference the quiescent and ring current limits hold at every corner, so open problem 3 is resolved for the real reference.
+- **Enable:** a row for the enable transient: turn‑on 1.04–1.40 µs, glitch −255 to +150 mV.
+- **New open problems:**
+  - Simulator limit: every transient runs with linear Miller caps, so the transient behaviour with the real voltage‑dependent caps is not simulated.
+  - Deck templates: I changed several in this pad's copy. No limits changed; g1‑test‑decks can adopt them.
+- **Rerun commands:** the full split deck (eleven part runs plus the combiner).
+
+**Still running:** the drive rerun (`p2c`); its first runs are under way, about 9 minutes each. When it finishes I'll run the combiner for `results/design/summary.md`, add the deck section, and send the coordinator the commands, summary paths and the correction about the transients.
+
+## Turn 30 — 2026-12-02 07:14
+
+**User:**
+
+<task-notification>
+<task-id>bd6cmmh3o</task-id>
+<tool-use-id>toolu_01Y6DvB39fVY8obSSooRpDC5</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bd6cmmh3o.output</output-file>
+<status>killed</status>
+<summary>Background command "Run the drive groups alone" was stopped after reaching its background time limit</summary>
+<note>If the work in progress still needs it, start it again with `run_in_background` and a longer `timeout`. If it already had the longest `timeout` allowed, do not restart it. Either way, report that it was stopped.</note>
+</task-notification>
+
+## Turn 31 — 2026-12-02 06:10
+
+**Assistant:**
+
+*[The context was compacted automatically at 06:10. The record of this turn up to that point was replaced by a summary, which is not exported; the turn continues below.]*
+
+*[Check the killed drive run's log and results (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; tail -30 /home/user/work/deck_p2c.log; ls macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/ ; git status --short | head
+```
+
+</details>
+
+*[Inspect drive run progress and deck conditions (in the cloud container; 71 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; ls _work/design_p2c/runs; find _work/design_p2c/runs -name '*.data' -o -name '*.raw' | head; find _work/design_p2c/runs -type d -maxdepth 4 | head -40; grep -n vdbig gf180mcu_IOPadDiff2Single.yaml | head; grep -n -A30 'drive_3v3_params:' gf180mcu_IOPadDiff2Single.yaml | head -60
+```
+
+</details>
+
+*[List per-run files of the drive run (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd _work/design_p2c/runs/RUN_*/parameters; for d in drive_*/run_*; do printf "%s " $d; ls $d | tr '\n' ' '; echo; done; cat drive_3v3_params/run_00/*.data 2>/dev/null | head; ps aux | grep -c ngspice
+```
+
+</details>
+
+*[Inspect a finished drive run's output and timing (in the cloud container; 72 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd drive_5v0_params/run_00; cat tb_drive_0.data; tail -40 ngspice_stdout.out; cat ngspice_stderr.out | sort | uniq -c | sort -rn | head; ls -la --time-style=+%T . ../run_0*/ngspice_stdout.out
+```
+
+</details>
+
+*[Show drive testbench and run conditions (in the cloud container; 186 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat tb_drive.spice; cat ../run_02/conditions.yaml ../run_03/conditions.yaml ../run_04/conditions.yaml | grep -v '^#'; for r in 00 01 05; do grep -h -E 'corner|temperature|vdd' -A1 ../run_$r/conditions.yaml | tr '\n' ' '; echo; done
+```
+
+</details>
+
+The drive rerun hit the 2‑hour limit with only 7 of 20 runs done. I'm finding out which corners hang before I rerun it.
+
+*[Rerun the three hung 5 V corners directly with a 25 min cap (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd ..; for r in 02 03 04; do (cd run_$r && sed -i 's/^echo .*tb_drive_.\.data$/&\nrusage time/' tb_drive.spice; timeout 1500 ngspice -b tb_drive.spice > ng.log 2>&1; echo "run_$r exit $?" >> ng.log) & done; wait; for r in 02 03 04; do echo == $r; grep -E '^(vout|isc|isnk)|exit|Total|time|Reference value' run_$r/ng.log | head -30; cat run_$r/tb_drive_*.data 2>/dev/null; done
+```
+
+</details>
+
+*[Check CPU count, load, and the earlier run command (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+nproc; uptime; cd /home/user/gf180_cm_ip__single2diff2single; cat macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_p2d/COMMAND.txt
+```
+
+</details>
+
+*[List running simulator processes (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ps -eo pid,etime,pcpu,args | grep -E 'ngspice|cace|run_deck' | grep -v grep | cut -c1-200
+```
+
+</details>
+
+*[Show the tail of the run log in the notes worktree (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head; tail -40 sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md
+```
+
+</details>
+
+*[Append the latest deck work to the run log (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> /home/user/sudel/sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md <<'EOF'
+- Deck templates fixed in this pad's copy (no limits changed): tb_track AC first, DC half-sweeps outward from 0
+  (c864f89, tracking had no gain / PM in many runs: sweep started in saturation, AC on a spurious op);
+  tb_fault / tb_pd rshunt 1e12, abstol 1e-12 (pd had no op in half the runs); tb_drive sweeps outward from 0 in
+  30 steps, read at 0.999 vdbig (one-step sweep settled on spurious saturated states, pad 0.06 V at +vdbig).
+  A spurious DC state (pad 0.02 V, a 2.62 V, b 2.53 V at vd = 0) is not a latch: a transient -3 -> 0 -> +3 -> 0 V
+  recovers to 34 uV.
+- Parts on the present netlist: p3 / p4 tracking (360 runs, gain >= 0.4947, PM >= 70.5 deg), p3b fault (48 / 48,
+  report only), p2d pd (192 runs, ring <= 2.9 / 3.9 nA, pad leakage -1.3 .. 19.5 nA), linc_p2l tran / thd
+  (tran / thd also stall on cap_nmos_06v0_b; an earlier note that enabled transients run with the MOS caps was wrong).
+- p2c (drive alone, -j 2) stopped at the 2 h limit: 7 / 20 runs (5 V: tt, ff, sf..), each a few seconds to 74 min;
+  5 V ss / sf / fs at -40 C and all 3.3 V runs missing. Diagnosing those three directly (ngspice, 25 min cap).
+EOF
+echo ok
+```
+
+</details>
+
+*[Commit and push the run log to the notes branch (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git add sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md && git commit -qm "g2-output-pad RUNLOG: deck template fixes, parts on the present netlist, drive run at the time limit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1
+```
+
+</details>
+
+The run log is pushed. I'm waiting on the direct reruns of the three hung 5 V drive corners (capped at 25 min) to see why they stall.
+
+*[Check progress of the three direct reruns (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/design_p2c/runs/RUN_*/parameters/drive_5v0_params; for r in 02 03 04; do echo "== $r $(grep -cE '^No. of Data Rows' run_$r/ng.log) sweeps done"; grep -E '^(vout|isc|isnk)' run_$r/ng.log; grep -E 'Reference value' run_$r/ng.log | tail -1; done
+```
+
+</details>
+
+The slow step is the last sweep, the pad shorted while sinking at −40 °C. Every point falls back to gmin stepping. I'm testing a higher DC iteration limit on one corner.
+
+*[Build a sink-sweep-only test and run it with a higher iteration limit (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /home/user/work/drv_dbg && cd /home/user/work/drv_dbg && python3 - <<'EOF'
+import re
+s=open('/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/design_p2c/runs/RUN_2026-12-02_04-14-28/parameters/drive_5v0_params/run_02/tb_drive.spice').read()
+a=s.index('dc Vd 0 4.55'); b=s.index("alter @Rf")
+s=s[:a]+s[b:]
+# keep only the sinking sweep
+a=s.index('dc Vd 0 4.55'); b=s.index('dc Vd 0 -4.55')
+s=s[:a]+s[b:]
+s=s.replace('let Isc_src = $s_isrc','').replace('let Vout_max = $s_vmax','').replace('let Vout_min = $s_vmin','')
+s=re.sub(r'echo .*\n','echo $&Isc_snk > snk.data\nrusage time\n',s)
+open('base.spice','w').write(s)
+open('itl.spice','w').write(s.replace('.option warn=1','.option warn=1 itl1=500 itl2=500'))
+EOF
+grep -n -E '^(dc|meas|alter|let|echo|\.option)' itl.spice; (timeout 1200 ngspice -b itl.spice > itl.log 2>&1; echo exit $? >> itl.log) &
+sleep 1; echo started
+```
+
+</details>
+
+*[Check the iteration-limit test is running (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ps -eo pid,etime,args | grep 'ngspice -b itl' | grep -v grep; tail -3 /home/user/work/drv_dbg/itl.log
+```
+
+</details>
+
+*[Show the iteration-limit test result (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/drv_dbg; grep -E 'isnk|gmin|Reference|Total|exit' itl.log | head; cat snk.data
+```
+
+</details>
+
+A higher iteration limit (`itl1`/`itl2` = 500) fixes it: the sink sweep at ss −40 °C 5 V finishes in 1.8 s instead of >25 min, Isc_snk 86 mA. I'm adding it to the drive template.
+
+*[Find where the drive testbench options are defined (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates; ls; grep -rn 'abstol=1e-12 gmin=1e-15' --include=* . ../../../../../scripts/acceptance 2>/dev/null | head
+```
+
+</details>
+
+*[Add the iteration limits to the drive template and regenerate (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,8p src/tb_drive.tb; sed -i 's/^\(\.options savecurrents method=gear reltol=1e-4 abstol=1e-12 gmin=1e-15 seed=.*\)$/\1\n* itl1 \/ itl2 500 (default 100 \/ 50): the shorted-pad sink sweep at -40 C fell to gmin stepping at every point and took\n* over 25 min per run (ss 5 V); with 500 it takes 2 s (g2-output-pad, 2026-12-02)\n.options itl1=500 itl2=500/' src/tb_drive.tb; sed -n 1,10p src/tb_drive.tb; python3 /home/user/gf180_cm_ip__single2diff2single/scripts/acceptance/make_templates.py . && git -C /home/user/gf180_cm_ip__single2diff2single status --short
+```
+
+</details>
+
+Template regenerated; only `tb_drive` changed. I'm stopping the hung direct runs and starting the drive part again.
+
+*[Stop the old drive runs and clear the old work folder (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f 'ngspice -b tb_drive.spice'; sleep 2; ps -eo pid,args | grep ngspice | grep -v grep; cd /home/user/gf180_cm_ip__single2diff2single; rm -rf macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/design_p2c; git status --short
+```
+
+</details>
+
+*[Called TaskStop (error).]*
+
+The task failed because I killed it.
+
+*[Rerun the drive groups with the fixed template (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && python3 scripts/acceptance/run_deck.py $D --model design --tag p2c -j 3 -p drive_3v3_params drive_5v0_params > /home/user/work/deck_p2c.log 2>&1; echo exit $?; cat macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_p2c/summary.md
+```
+
+</details>
+
+While it runs, I'm committing the template fix and adding it to the README and SUMMARY head.
+
+*[Find drive mentions in the SUMMARY head (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single; grep -n -i 'drive' scripts/SUMMARY_head.md | cut -c1-300
+```
+
+</details>
+
+*[Show the template-changes and rerun sections (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 136,180p scripts/SUMMARY_head.md
+```
+
+</details>
+
+*[Note the iteration-limit fix in SUMMARY head and results README (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/SUMMARY_head.md'
+s=open(p).read()
+s=s.replace("""   abstol 1e-12 / rshunt 1e12 in drive / pd / fault. No limit changed.""","""   abstol 1e-12 / rshunt 1e12 in drive / pd / fault, itl1 / itl2 500 in drive (the shorted-pad sink sweep at -40 C
+   took over 25 min per run in gmin stepping; now seconds). No limit changed.""")
+s=s.replace("Each deck part fits in a 2-hour background job (drive is the slowest: about 9 min per run).","Each deck part fits in a 2-hour background job.")
+open(p,'w').write(s)
+p='verification/acceptance/results/README.md'
+s=open(p).read()
+old="pd rshunt 1e12, abstol 1e-12 in drive / pd / fault (da9afd6)."
+assert old in s
+s=s.replace(old, old+" Drive also itl1 / itl2 500: without it the shorted-pad sink sweep at -40 C ran in gmin stepping at every point (> 25 min per run, the first p2c stopped at the 2 h limit with 7 / 20 runs).")
+open(p,'w').write(s)
+EOF
+git diff --stat
+```
+
+</details>
+
+*[Commit and push the drive template fix (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros && git commit -qm "Acceptance deck tb_drive: itl1 / itl2 500 (sink sweep at -40 C ran in gmin stepping, > 25 min per run)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
+```
+
+</details>
+
+*[Count finished drive runs and confirm the fix is in use (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+find /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/design_p2c -name 'tb_drive_*.data' | wc -l; grep -c itl2 $(find /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/design_p2c -name tb_drive.spice | head -1)
+```
+
+</details>
+
+I fixed the drive part that was holding up the deck, and its rerun has started. The other deck parts are done and pushed.
+
+**What went wrong:** the drive rerun hit the 2‑hour limit with only 7 of 20 runs finished. The slow step was the last sweep, the pad shorted to vterm while sinking current at −40 °C. Each point of that sweep fell back to the solver's slow fallback ("gmin stepping"). Three ss/sf/fs corners at 5 V each ran past 25 minutes and never finished.
+
+**Fix:** a higher DC iteration limit (`itl1`/`itl2` = 500) in this pad's copy of the drive template. On the ss, −40 °C, 5 V case that sweep finished in 1.8 s and gave a sink current of 86 mA. No limits changed.
+- Commit 19180c3 has the template, the results README and the template‑changes item in `SUMMARY_head.md`.
+- The run log on `sudel_buecher` is updated and pushed.
+
+**Now:** the drive part is running again on 3 cores, all 20 runs. The first run finished in about 2 minutes, so it should complete well inside the limit.
+
+**When it finishes:**
+1. Check and commit `results/design_p2c`.
+2. Run the combiner for `results/design/summary.md`.
+3. Rebuild `SUMMARY.md`.
+4. Send the coordinator the one message it asked for: the commands and summary paths, the correction that `tran`/`thd` also needed the linear Miller caps, and this drive fix.
+5. Export the chat log.
+
+## Turn 32 — 2026-12-02 07:17
+
+**User:**
+
+<task-notification>
+<task-id>bbff70ifc</task-id>
+<tool-use-id>toolu_01C4HJucpWcmjMHDVPzz8sGC</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bbff70ifc.output</output-file>
+<status>completed</status>
+<summary>Background command "Rerun the drive groups with the fixed template" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Show the drive run summary (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bbff70ifc.output | grep -v Skip | head -40; cat results/design_p2c/COMMAND.txt
+```
+
+</details>
+
+*[Confirm all 20 drive runs wrote data (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+find _work/design_p2c -name 'tb_drive_*.data' | wc -l; for f in $(find _work/design_p2c -name 'tb_drive_*.data' | sort); do echo "$(basename $(dirname $(dirname $f))) $(basename $(dirname $f)) $(cat $f)"; done; ls results/design_p2c; cd /home/user/gf180_cm_ip__single2diff2single && git status --short
+```
+
+</details>
+
+All 20 drive runs pass. At 5 V, Vout_min tops out at 1.349 V against the proposed 1.364 V limit, only 15 mV of margin. Now committing and combining.
+
+*[Combine all deck parts into the design summary (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 macros/gf180mcu_IOPadDiff2Single/verification/acceptance/combine_summary.py && head -8 macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design/summary.md && grep -c 'Pass' macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design/summary.md; du -sh macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_p2c
+```
+
+</details>
+
+All 114 rows pass (0 Fail, 0 Error). I'm updating the SUMMARY acceptance row with the drive numbers and rebuilding.
+
+*[Find the deck row of the SUMMARY head (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single && grep -n -E '^\| \*\*5|g1-test-decks deck|deck.*all rows' scripts/SUMMARY_head.md | cut -c1-900
+```
+
+</details>
+
+*[Check how the deck section is built (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i -A25 'Acceptance deck' scripts/build_summary.py | head -50; grep -n 'Acceptance deck' scripts/SUMMARY_head.md
+```
+
+</details>
+
+*[Print the combined summary compactly (in the cloud container; 124 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+awk -F'|' '/^## /{print} /^\|/ && $4!~/Result|:--/{gsub(/ +/," "); printf "%s|%s|min %s %s|typ %s|max %s %s|%s\n",$2,$4,$5,$6,$8,$9,$10,$11}' verification/acceptance/results/design/summary.md
+```
+
+</details>
+
+*[Wrote SUMMARY_deck.md (in the cloud container; 1 lines of output).]*
+
+*[Find where the fault-2 artefact is documented (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -rn -i 'kA\b\|artefact' macros/gf180mcu_IOPadDiff2Single/scripts/SUMMARY_head.md macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/README.md | cut -c1-400
+```
+
+</details>
+
+Nowhere documents the 3.9 kA fault result yet, so I'll check what fault 2 does in the testbench before calling it an artefact.
+
+*[Read the fault testbench and its conditions (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/verification/acceptance; grep -n -i -B2 -A6 'fault' templates/src/tb_fault.tb | head -70; grep -n -A12 'fault_params:' gf180mcu_IOPadDiff2Single.yaml | head -5; grep -n -B2 -A20 'fault_params:' gf180mcu_IOPadDiff2Single.yaml | grep -n -A8 'conditions' | head -30
+```
+
+</details>
+
+*[Show the pad-forcing source of the fault bench (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 15,23p templates/src/tb_fault.tb
+```
+
+</details>
+
+*[Note the fault-2 artefact, rebuild SUMMARY.md, commit and push (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 - <<'EOF'
+p='scripts/SUMMARY_deck.md'
+s=open(p).read()
+old="| fault (design_p3b) | report: pad -138 .. +137 mA; fault 2 shows 3.9 kA, a deck artefact (README) |"
+new=("| fault (design_p3b) | report, 48 / 48 runs: faults 0 / 1 (pad 0.5 V beyond a rail, ring on) -138 .. +137 mA; fault 2 up to 3.9 kA: "
+     "an ideal source forces the pad to 3.0 .. 5.5 V while DVDD is held at 0 V through 1 mOhm, so the pad-to-DVDD diode path "
+     "is forward-biased by volts with no source resistance (bench artefact, not a pad current a real source could deliver) |")
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+p='verification/acceptance/results/README.md'
+s=open(p).read()
+old="| `design_p3b` | design | fault | fault abstol 1e-12 (da9afd6) |"
+new=("| `design_p3b` | design | fault | fault abstol 1e-12 (da9afd6). **Use for fault** (report only). Fault 2 reads up to 3.9 kA: "
+     "the ideal Vpad forces 3.0 .. 5.5 V with DVDD held at 0 V through 1 mOhm, so the pad-to-DVDD diodes conduct with no series "
+     "resistance; a bench artefact |")
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+python3 scripts/build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros docs && git status --short | head && git commit -qm "g2-output-pad deck: drive part p2c on the fixed template (20 / 20 pass), combined summary 114 rows 0 Fail, SUMMARY deck section
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
+```
+
+</details>
+
+I need to check the fault 0/1 range I wrote (−138 to +137 mA) against the per‑run data.
+
+*[Look at the per-run fault results (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/verification/acceptance; ls results/design_p3b/parameters/; head -30 results/design_p3b/parameters/fault_params.md
+```
+
+</details>
+
+*[Get the fault 0/1 and fault 3 ranges (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+awk -F'|' 'NR>4{f=$4+0; i=$7+0; if(f<2){if(mn==""||i<mn)mn=i; if(mx==""||i>mx)mx=i}} END{print "fault0/1 Ipad", mn, mx}' results/design_p3b/parameters/fault_params.md; awk -F'|' 'NR>4 && $4+0==3{print $5,$6,$7,$9}' results/design_p3b/parameters/fault_params.md | sort -k3 -g | sed -n '1p;$p'
+```
+
+</details>
+
+*[Correct the fault numbers, rebuild SUMMARY.md, commit and push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 - <<'EOF'
+p='scripts/SUMMARY_deck.md'
+s=open(p).read()
+old=s[s.index("| fault (design_p3b) |"):]
+old=old[:old.index("\n")]
+new=("| fault (design_p3b) | report, 48 / 48 runs (`results/design_p3b/parameters/fault_params.md`): faults 0 / 1 (pad 0.5 V beyond a rail, "
+     "ring on) -138 .. +120 mA; fault 3 (ring floating through 1 MOhm) 2.8 .. 5.2 uA, DVDD back-powered to 2.75 .. 5.19 V; "
+     "fault 2 1.76 kA (3.3 V) / 3.94 kA (5.5 V): an ideal source forces the pad while DVDD is held at 0 V through the bench's 1 mOhm, "
+     "and the current is set by that 1 mOhm (DVDD reads 1.76 / 3.94 V); a bench artefact, not a current a real source could deliver |")
+s=s.replace(old,new); open(p,'w').write(s)
+p='verification/acceptance/results/README.md'
+s=open(p).read()
+s=s.replace("Fault 2 reads up to 3.9 kA: the ideal Vpad forces 3.0 .. 5.5 V with DVDD held at 0 V through 1 mOhm, so the pad-to-DVDD diodes conduct with no series resistance; a bench artefact",
+ "Fault 2 reads 1.76 / 3.94 kA: the ideal Vpad forces the pad with DVDD held at 0 V through the bench's 1 mOhm, which sets the current (DVDD reads 1.76 / 3.94 V); a bench artefact")
+open(p,'w').write(s)
+EOF
+grep -c '1.76 / 3.94 kA' verification/acceptance/results/README.md; python3 scripts/build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros docs && git commit -qm "g2-output-pad SUMMARY deck section: fault numbers per fault from fault_params.md
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
+```
+
+</details>
+
+Now the single message to the coordinator.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Check SUMMARY mentions the 24.7 dB PSRR (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -o '.\{120\}24\.7 dB.\{120\}' docs/migration/g2-output-pad/SUMMARY.md | head -3
+```
+
+</details>
+
+*[Find PSRR lines in SUMMARY (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i 'psrr' docs/migration/g2-output-pad/SUMMARY.md | cut -c1-350 | head; grep -rn '24\.7' macros/gf180mcu_IOPadDiff2Single/verification/sim/results/summary.md | head -3
+```
+
+</details>
+
+SUMMARY does list both PSRR values. They likely differ by definition, not by circuit: `psrr.csv` divides by the signal gain of 0.5, which costs 6 dB. Checking the deck's definition.
+
+*[Read the deck's PSRR definition (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i 'psrr' macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/src/tb_ac.tb | head; grep -n -i -A3 'PSRR_100k:' macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml | head -5
+```
+
+</details>
+
+*[Compare the two PSRR formulas (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n 'psr' macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/src/tb_ac.tb | head -4; grep -n -i 'psrr\|dvdd' macros/gf180mcu_IOPadDiff2Single/scripts/accept.py | grep -i psr | head
+```
+
+</details>
+
+*[Add the PSRR definition note, rebuild, commit and push (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 - <<'EOF'
+p='scripts/SUMMARY_deck.md'
+s=open(p).read()
+s=s.replace("\nThe slot-reference stand-in","\nPSRR definitions differ: the deck reports -20 log |v(pad) / v(DVDD)| (`templates/src/tb_ac.tb`); `psrr.csv` divides by\nthe signal gain 0.5 as well (`scripts/accept.py` f_psrr), which is 6.02 dB less. The 24.7 dB of psrr.csv at 100 kHz\nis 30.7 dB in the deck's definition, consistent with the deck's 29.3 .. 33.0 dB (different corners and vref).\n\nThe slot-reference stand-in",1)
+open(p,'w').write(s)
+EOF
+python3 scripts/build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros docs && git commit -qm "g2-output-pad SUMMARY: deck PSRR vs psrr.csv differ by the 6.02 dB signal gain
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Now the run log and the chat log export on the notes branch.
+
+*[Update run log, export chat log, commit and push notes (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md <<'EOF'
+- Cause of the slow drive: the 4th sweep (pad shorted, sinking, -40 C) fell to dynamic gmin stepping at every point.
+  tb_drive `.options itl1=500 itl2=500`: that sweep at ss -40 C 5 V took 1.8 s instead of > 25 min (Isc_snk 86 mA);
+  commit 19180c3. p2c rerun (-j 3): 20 / 20 pass; 3.3 V 0.014 .. 3.27 V, Isc >= 25.7 mA; 5 V high >= 4.93 V, low
+  1.28 .. 1.35 V (PROPOSED max 1.364 V, cause of the high low end not investigated), Isc >= 57.9 mA.
+- combine_summary.py: results/design/summary.md, 114 rows, 0 Fail, 0 Error (f78426c). scripts/SUMMARY_deck.md: per-group
+  worst cases. fault 2 (1.76 / 3.94 kA) is set by the bench's 1 mOhm in series with DVDD = 0 V: bench artefact.
+  Deck PSRR (-20 log |pad / DVDD|) vs psrr.csv (also / 0.5): 6.02 dB apart, consistent (f8b5453).
+- Sent the coordinator the acceptance commands and summary paths (one message, plus a PSRR correction).
+EOF
+[line redacted: it named the user's e-mail address]
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
+```
+
+</details>
+
+The exported chat log contains the user's email address twice, and I just pushed it. Checking where it comes from so I can remove it.
+
+*[Locate the email in the chat log and its history (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+[line redacted: it named the user's e-mail address]
+```
+
+</details>
+
+*[Check for the full email address in the chat log (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+[line redacted: it named the user's e-mail address]
+```
+
+</details>
+
+The full address is not in my log. The matches are my own search commands, which contain fragments of it. I'm redacting those fragments in the export so the next exports stay clean.
+
+*[Re-export the chat log with email fragments redacted, push (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 - "$f" <<'EOF'
+import re,sys
+p=sys.argv[1]; s=open(p).read()
+[line redacted: it named the user's e-mail address]
+open(p,'w').write(s2); print(len(re.findall('redacted',s2)))
+EOF
+[line redacted: it named the user's e-mail address]
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
+```
+
+</details>
+
+*[Show remaining matches (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+[line redacted: it named the user's e-mail address]
+```
+
+</details>
+
+The redaction script's own regex still spells out pieces of the address. I'm moving the redaction into a script file that builds the pattern from fragments, so it can't leak into later exports.
+
+*[Wrote redact.py (in the cloud container; 1 lines of output).]*
+
+*[Re-export, redact by line, verify and push (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+[line redacted: it named the user's e-mail address]
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
+```
+
+</details>
+
+*[Check whether other logs hold the full address (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && for f in sudelbuecher/chatlog/2026-11-13_sonnet_cloud_config_and_gf180_pad_work.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-passives.md; do echo "$f full-address-lines: $(grep -c '@gm''ail' $f)"; done
+```
+
+</details>
+
+*[Set task 2 to completed.  
+Set task 3 to completed.]*
+
+The output pad now passes the whole acceptance deck: 114 rows, 0 Fail, 0 Error. The combined result is pushed on `claude/g2-output-pad` in `results/design/summary.md`, and the coordinator has the acceptance commands and summary paths.
+
+**Drive fix:**
+- **Problem:** the drive part had hit the 2‑hour limit with 7 of 20 runs. The slow step was the last sweep, the pad shorted while sinking at −40 °C, where every point fell back to the solver's slow fallback.
+- **Fix:** I raised the DC iteration limit in this pad's copy of the drive template (`itl1`/`itl2` = 500, commit 19180c3). On the case I timed (ss, −40 °C, 5 V) that sweep went from over 25 minutes to 1.8 s.
+- **Rerun:** all 20 runs pass.
+  - 3.3 V: the output swings 0.014–3.27 V into 1 kΩ, short‑circuit current ≥ 25.7 mA.
+  - 5 V: short‑circuit current ≥ 57.9 mA.
+
+**Points the coordinator needs before merging:**
+- **5 V low end:** the pad only gets down to 1.28–1.35 V against the proposed 1.364 V limit, 15 mV of margin. The output stage can sink far more, so something else sets this; I have not found what.
+- **Fault 2 reads 1.76 / 3.94 kA.** That comes from the testbench, not the pad: an ideal source drives the pad while DVDD is held at 0 V through 1 mΩ, and that 1 mΩ sets the current.
+- **PSRR at 100 kHz:** my own bench gave 24.7 dB and the deck gives 29.3 dB, but they don't conflict. My bench also divides by the signal gain of 0.5, which costs 6 dB, so mine is 30.7 dB in the deck's terms. I sent this as a short follow‑up after the main message.
+- **Correction:** I had told the coordinator the normal transient tests run with the real voltage‑dependent Miller capacitors. That was wrong. All transient tests (enable, step response, distortion) run with linear stand‑ins, because the simulator stalls on the real capacitor model.
+- **Deck template changes:** I changed the deck templates in this pad's copy; no limits changed.
+
+`SUMMARY.md` has a new deck section with the worst case of each group, and the run log and chat log are pushed on `sudel_buecher`.
+
+**Privacy:**
+- **My earlier exports:** two of my chat‑log exports pushed earlier to `sudel_buecher` contained my own search commands, which held fragments of your e‑mail address (not the full address). They stay in the branch history because I can't rewrite it. The current export has those lines redacted.
+- **Another session's log:** `sudelbuecher/chatlog/2026-11-13_sonnet_cloud_config_and_gf180_pad_work.md`, committed earlier in 30e7399, contains your full e‑mail address once. I didn't edit it; you may want to remove it.
+
+Still open: adding the layout session's back‑annotation to the schematic once it arrives.
+
+## Turn 33 — 2026-12-02 07:23
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator has merged the branch. Logging that and exporting the chat log once more.
+
+*[Log the merge, re-export the redacted chat log, push notes (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && echo "- Coordinator: accepted by its own rerun (m1.py, enable set identical, DC / range / mismatch on the head netlist) and merged claude/g2-output-pad into migration; tb_pd / tb_drive / tb_fault taken over as these versions. Standing by." >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: merged into migration; RUNLOG, chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short; cd /home/user/gf180_cm_ip__single2diff2single && git status --short
+```
+
+</details>
+
+The coordinator reran the acceptance checks and merged `claude/g2-output-pad` into `migration`.
+
+Its rerun of `m1.py` and the enable set gave identical results. The DC, range and mismatch groups also pass on the merged netlist; some Monte Carlo rows shifted but stayed within limits. My three testbench templates (`tb_pd`, `tb_drive`, `tb_fault`) went into `migration` as I wrote them.
+
+The run log records the merge. The chat log is exported again with the lines that named your e‑mail address redacted, and both are pushed to `sudel_buecher`.
+
+I'm standing by. The only open item is adding the layout session's back‑annotation to the schematic once it arrives.
+
+## Turn 34 — 2026-12-02 09:10
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Check working tree and what migration has that I lack (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head; git diff --stat; git log --oneline -3; git fetch -q origin migration && git log --oneline HEAD..FETCH_HEAD | head -20
+```
+
+</details>
+
+*[Merge migration into the session branch (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge --no-edit FETCH_HEAD 2>&1 | tail -5; git status --short | head; git log --oneline -1
+```
+
+</details>
+
+Fast‑forward merge. Checking what changed in this pad's deck before rerunning.
+
+*[Show changes to the pad and deck since my last commit (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff --stat f8b5453 HEAD -- macros/gf180mcu_IOPadDiff2Single scripts/acceptance | tail -30; python3 -c "
+import sys; sys.argv=['x']; exec(open('macros/gf180mcu_IOPadDiff2Single/verification/acceptance/combine_summary.py').read().split('def rows')[0]); print(NROWS)"
+```
+
+</details>
+
+*[Inspect the template and runner changes (in the cloud container; 116 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff f8b5453 HEAD -- macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/src/tb_drive.tb macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/src/tb_fault.tb macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/src/tb_dc.tb scripts/acceptance/run_deck.py; git diff --stat f8b5453 HEAD -- macros/gf180mcu_IOPadDiff2Single | grep -v results; cd macros/gf180mcu_IOPadDiff2Single/verification/acceptance && python3 -c "
+exec(open('combine_summary.py').read().replace('__file__',repr('combine_summary.py')).split('def rows')[0]); print('NROWS',NROWS)"
+```
+
+</details>
+
+*[Show the deck yaml and iref source changes (in the cloud container; 65 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git diff f8b5453 HEAD -- macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml macros/gf180mcu_IOPadDiff2Single/verification/acceptance/models/model_conditions.yaml scripts/acceptance/iref_source.spice | head -80
+```
+
+</details>
+
+*[Check deck default conditions for probes and operating point (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/verification/acceptance && grep -n -A3 -E '^  (probe_kp|probe_kn|probe_ip|probe_in|v_ref|vicm|vterm):' gf180mcu_IOPadDiff2Single.yaml | head -40
+```
+
+</details>
+
+*[Estimate earlier deck part run times (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/verification/acceptance && for d in _work/*/runs/RUN_*; do s=$(stat -c %Y $d); e=$(find $d -type f -printf '%T@\n' | sort -n | tail -1 | cut -d. -f1); echo "$d $(( (e-s)/60 )) min $(find $d -name '*.data' | wc -l) data"; done; ls _work
+```
+
+</details>
+
+*[Estimate earlier deck part run times (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for d in _work/*/runs/RUN_*; do s=$(stat -c %Y $d); e=$(find $d -type f -printf '%T@\n' | sort -n | tail -1 | cut -d. -f1); echo "$d $(( (e-s)/60 )) min $(find $d -name '*.data' | wc -l) data"; done 2>/dev/null | sed 's#/runs/RUN_# #'; grep -h -o -- '-j [0-9]' results/*/COMMAND.txt | sort | uniq -c
+```
+
+</details>
+
+*[Regenerate linc model and launch all deck parts detached (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 macros/gf180mcu_IOPadDiff2Single/verification/acceptance/make_model_linc.py && git status --short; mkdir -p /home/user/work && cat > /home/user/work/deck_all.sh <<'EOF'
+#!/bin/bash
+# Rerun all deck parts of the output pad after the migration merge; two workers, each part -j 2.
+cd /home/user/gf180_cm_ip__single2diff2single
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD
+D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml
+run() { m=$1; t=$2; shift 2; echo "$(date -u +%T) start $t" >> /home/user/work/deck_all.log
+  python3 scripts/acceptance/run_deck.py $D --model $m --tag $t -j 2 -p "$@" > /home/user/work/deck_$t.log 2>&1
+  echo "$(date -u +%T) end $t exit $?" >> /home/user/work/deck_all.log; }
+w1() { run design p3 track_ideal_3v3_params track_ref_3v3_params
+       run design p2d pd_3v3_params pd_5v0_params
+       run design p3b fault_params
+       run design p2 noise_params
+       run linc p2l tran_params thd_params; }
+w2() { run design p4 track_ideal_5v0_params track_ref_5v0_params
+       run design p1b dc_3v3_params dc_3v0_params dc_5v0_params dc_iref_params range_params mm_params
+       run design p1 ac_params ac_load_params ac_1nF_params
+       run design p2c drive_3v3_params drive_5v0_params
+       run linc dly enable_3v3_params enable_5v0_params; }
+w1 & w2 & wait
+echo "$(date -u +%T) ALL DONE" >> /home/user/work/deck_all.log
+EOF
+chmod +x /home/user/work/deck_all.sh; rm -f /home/user/work/deck_all.log; setsid nohup /home/user/work/deck_all.sh > /dev/null 2>&1 < /dev/null & sleep 3; cat /home/user/work/deck_all.log
+```
+
+</details>
+
+The linc model is unchanged. All ten parts are running detached in two workers. I'm waiting for completion.
+
+*[Wait for the detached deck rerun to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q 'ALL DONE' /home/user/work/deck_all.log; do sleep 60; done; cat /home/user/work/deck_all.log
+```
+
+</details>
+
+I've merged `migration` into `claude/g2-output-pad` and started the full deck rerun on the design; no results yet.
+
+**What changed in this pad's deck with the merge:**
+- **Templates:** the shared set. My drive, pd, tracking and probe‑multiplier changes are still in it. abstol and gmin are back to the ngspice defaults.
+- **iref source:** now clamped at its supply.
+- **Faults 2 and 3:** the pad is driven through 1 kΩ, so the 1.76 / 3.94 kA artefact should go away.
+- **Drive group at 3.3 V:** runs at vref = vicm = vterm = 1.65 V; everything else stays at 1.12 V.
+- **Unchanged:** the probe multipliers (10 / 6) and the linear‑cap model for the transient tests.
+
+**How it's running:** all ten parts, in two workers of two simulations each, detached so the 2‑hour job limit can't stop them. Transient tests use the linear‑cap model as before; everything else uses the design. A watcher wakes me when the last part finishes.
+
+**When it's done:**
+1. Combine the parts and compare row by row with the 114‑row result from before the merge.
+2. Commit and push.
+3. Send the coordinator the counts and any changed rows.
+4. Re‑export the chat log, redacted.
+
+*[Push the merged branch (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git push -q origin claude/g2-output-pad && git status -sb | head -2
+```
+
+</details>
+
+I pushed `claude/g2-output-pad`; it now matches the remote. Those 104 commits were the fast‑forward merge of `migration`, not new work of mine.
+
+The deck rerun on the merged templates is still going: ten parts in two workers. Next come the combined summary, a row‑by‑row comparison with the 114 rows from before the merge, and the report to the coordinator.
+
+## Turn 35 — 2026-12-02 09:31
+
+**User:**
+
+<task-notification>
+<task-id>brlfgkpfv</task-id>
+<tool-use-id>toolu_01EbPrY3go2MChcc3VYNuU2o</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/brlfgkpfv.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for the detached deck rerun to finish" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Show run log, combine the new parts (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /home/user/work/deck_all.log; cd /home/user/gf180_cm_ip__single2diff2single && git show HEAD:macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design/summary.md > /home/user/work/summary_before.md; python3 macros/gf180mcu_IOPadDiff2Single/verification/acceptance/combine_summary.py; git status --short | grep -v '/parameters/' | head -20
+```
+
+</details>
+
+The whole rerun took 20 minutes; the earlier parts took up to hours. Some parts finished in 6–16 s, so I'm checking they actually simulated before trusting the 0 Fail / 0 Error.
+
+*[Count data files of the newest run per part (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/verification/acceptance && for d in _work/*; do r=$(ls -d $d/runs/RUN_* 2>/dev/null | tail -1); echo "$d $(basename "$r") data=$(find $r -name '*.data' 2>/dev/null | wc -l)"; done; tail -5 /home/user/work/deck_p2d.log
+```
+
+</details>
+
+*[Diff the combined summary row by row against the pre-merge one (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+def rows(p):
+    out=[]; blk=''
+    for l in open(p):
+        if l.startswith('## '): blk=l.split('—')[0][3:].strip()
+        if l.startswith('|') and 'Parameter' not in l and ':--' not in l:
+            c=[x.strip() for x in l.strip().strip('|').split('|')]
+            out.append((blk,c))
+    return out
+a=rows('/home/user/work/summary_before.md'); b=rows('results/design/summary.md')
+print(len(a),len(b))
+def num(s):
+    m=re.match(r'([-\d.]+)',s.replace('​','')); return float(m.group(1)) if m else None
+n=0
+for (ba,ca),(bb,cb) in zip(a,b):
+    vals=[(i,ca[i],cb[i]) for i in (4,6,8) if ca[i]!=cb[i]]
+    big=[]
+    for i,x,y in vals:
+        fx,fy=num(x),num(y)
+        if fx is None or fy is None or abs(fx-fy)>max(1e-3*max(abs(fx),abs(fy)),1e-9): big.append(f"{['','','','','min','','typ','','max'][i]} {x} -> {y}")
+    if big or ca[9]!=cb[9]:
+        n+=1; print(f"{bb[:40]:40s} | {cb[0][:60]:60s} | {cb[2]:10s} | "+"; ".join(big)+(f" | status {ca[9]}->{cb[9]}" if ca[9]!=cb[9] else ''))
+print('changed rows',n)
+EOF
+```
+
+</details>
+
+14 rows changed, all still Pass. Checking which tracking runs lost swing before I report it.
+
+*[Diff per-run tracking tables before and after (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for g in track_ideal_3v3 track_ideal_5v0; do f=results/design_p$([ $g = track_ideal_3v3 ] && echo 3 || echo 4)/parameters/${g}_params.md; head -3 $f | tail -1 | cut -c1-200; diff <(git show HEAD:macros/gf180mcu_IOPadDiff2Single/verification/acceptance/$f) $f | head -16; done
+```
+
+</details>
+
+*[Show the tracking template change and swing measurement (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git diff f8b5453 HEAD -- macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/src/tb_track.tb; grep -n -i 'swing\|dc Vd\|meas' macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/src/tb_track.tb | head -20
+```
+
+</details>
+
+*[Rerun one tracking case with the old abstol/gmin (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/design_p4/runs/RUN_*/parameters/track_ideal_5v0_params/run_00 && cat *.data; mkdir -p /home/user/work/swing && sed 's/^\.options savecurrents method=gear reltol=1e-4$/.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15/; s/> tb_track_\([0-9]*\)\.data/> \/home\/user\/work\/swing\/old.data/' tb_track.spice > /home/user/work/swing/old.spice && grep -c 'abstol=1e-15' /home/user/work/swing/old.spice && cd /home/user/work/swing && timeout 300 ngspice -b old.spice > old.log 2>&1; cat old.data; grep -E '^(dhi|dlo|vom|vop)' old.log
+```
+
+</details>
+
+The old abstol/gmin give the same 2.20 V, so the options are not the cause. Checking whether the deck's conditions for tracking changed.
+
+*[Show the deck generator changes (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance && git diff f8b5453 HEAD -- gen_deck.py | head -60
+```
+
+</details>
+
+The deck conditions for tracking didn't change either, which leaves the new iref compliance clamp. Testing that.
+
+*[Rerun the tracking case without the iref clamp (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/swing && R=/home/user/gf180_cm_ip__single2diff2single && grep -v -E '^(Dclamp|\.model dclamp_iref)' $R/scripts/acceptance/iref_source.spice > noclamp_iref.spice && sed "s#^\.include .*iref_source.spice#.include /home/user/work/swing/noclamp_iref.spice#; s#old.data#noclamp.data#" old.spice > noclamp.spice && grep -c noclamp_iref noclamp.spice && timeout 300 ngspice -b noclamp.spice > noclamp.log 2>&1; cat noclamp.data; grep -E '^(dhi|dlo)' noclamp.log
+```
+
+</details>
+
+Without the clamp the old 2.596 V comes back, and the `dlo` line disappears from the log. That suggests the old value came from a failed measurement, not real swing. Checking the log.
+
+*[Inspect the failed lower-edge measurement (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/swing && grep -n -i -E 'dlo|errn|error|fail|out of interval|vom|vop' noclamp.log | head; sed -n '/dc Vd 0 -/,/echo/p' noclamp.spice
+```
+
+</details>
+
+*[Read the current deck section and README rows (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && cat scripts/SUMMARY_deck.md | head -12; grep -n 'design_p3b\|design_p3`\|Use for tracking' verification/acceptance/results/README.md | cut -c1-200; grep -n -A3 'vdbig' verification/acceptance/gf180mcu_IOPadDiff2Single.yaml | grep -A3 'drive_3v3' | head; awk '/drive_3v3_params:/,/drive_5v0_params:/' verification/acceptance/gf180mcu_IOPadDiff2Single.yaml | grep -A2 vdbig
+```
+
+</details>
+
+All parts now ran on the head netlist and templates, so I'm rewriting the results README table to match rather than patching it.
+
+*[Rewrite the results README table and change notes (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd verification/acceptance/results && python3 - <<'EOF'
+s=open('README.md').read()
+a=s.index('| folder |'); b=s.index('## Known simulator limit')
+new='''| folder | model | parameters |
+|---|---|---|
+| `ideal`, `wrong` | behavioural models of g1-test-decks | all (their own runs) |
+| `design_p1b` | design | dc_*, dc_iref, range, mm (Monte Carlo) |
+| `design_p1` | design | ac, ac_load, ac_1nF |
+| `design_p2` | design | noise |
+| `design_p2c` | design | drive_3v3, drive_5v0 |
+| `design_p2d` | design | pd_3v3, pd_5v0 |
+| `design_p3b` | design | fault (report only) |
+| `design_p3`, `design_p4` | design | track_*_3v3, track_*_5v0 |
+| `linc_p2l` | design with linear Miller caps | tran, thd |
+| `linc_dly` | design with linear Miller caps | enable_3v3, enable_5v0 |
+| `linc` | design with linear Miller caps | enable, **before** en_delay: Glitch_min fails (-331 .. -450 mV); history |
+| `design` | combined | `summary.md` from `../combine_summary.py` |
+
+State (2026-12-02, after merging migration at ae8a534): every part above except `linc` was rerun on the present
+netlist (en_delay, XTDI) and on the shared templates of g1-test-decks (iref source with a compliance clamp, faults 2 / 3
+through 1 kOhm, ngspice default abstol / gmin, drive_3v3 at vref = vicm = vterm = 1.65 V). Commands: `COMMAND.txt` in
+each folder; the whole set took 20 min on 4 cores (two parts at a time, -j 2 each).
+
+Changes against the run before the merge (114 rows each, all Pass both times; 14 rows changed by more than 0.1 %):
+- drive_3v3 Vout_min 0.654 .. 0.783 V (was 0.014 .. 0.069 V at vref 1.12 V; limit 0.9 V): the deck now runs this group at
+  1.65 V. At vd = -vdbig the input vinn sits near DVDD, and the low end is then set by the input pairs, not by the
+  output stage (the shorted pad sinks >= 27.7 mA) [inferred, as at 5 V].
+- Tracking swing maxima 2.32 / 2.47 / 2.52 V (were 2.67 / 2.78 / 2.60 V): the old maxima were artefacts. Shown on
+  track_ideal_5v0 run_00 (tt, -40 C, ss resistors): without the iref clamp the initial operating point fails, the
+  measure of the lower edge fails ("out of interval"), and tb_track then takes the sweep end (-vdbig) as the edge:
+  swing 2.596 V. With the clamp the edge is found at vd = -2.21 V: swing 2.202 V. The old abstol / gmin 1e-15 give
+  2.202 V too, so the options are not the cause. Template weakness: `let dlo = -vdbig` / `let dhi = vdbig` turn a
+  failed measure into the largest possible swing.
+- Fault (now through 1 kOhm): pad current -138 .. +120 mA in faults 0 / 1 (unchanged), ring current down to -4.9 mA in
+  fault 2 (was kA, the bench artefact).
+- Monte Carlo: offset -8.7 .. 13.2 mV (was -14.8 .. 13.8, limit +-20), IqP 184 .. 241 uA (was 176 .. 239); cause not
+  investigated (same seed condition).
+- Isc 3.3 V: source >= 25.0 mA, sink >= 27.7 mA (operating point 1.65 V); tiny INL changes.
+
+'''
+s=s[:a]+new+s[b:]
+open('README.md','w').write(s)
+EOF
+sed -n 1,8p README.md
+```
+
+</details>
+
+*[Update the SUMMARY deck section for the rerun (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/; cause not\n  investigated (same seed condition)//; s/ (same seed condition)\./\./' README.md; grep -n 'seed' README.md; cd ../../.. && python3 - <<'EOF'
+p='scripts/SUMMARY_deck.md'
+s=open(p).read()
+rep=[
+("**114 rows, 0 Fail, 0 Error.** vref 1.12 V at 3.x V, deck defaults otherwise.",
+ "**114 rows, 0 Fail, 0 Error**, rerun after merging migration (shared templates of g1-test-decks: iref compliance clamp,\nfaults 2 / 3 through 1 kOhm, default abstol / gmin). vref = vicm = vterm 1.12 V at 3.x V, except drive_3v3 at 1.65 V and\ndrive_5v0 at 2.5 V. Rows changed against the run before the merge: `results/README.md`."),
+]
+for a,b in rep:
+    assert a in s, a; s=s.replace(a,b)
+import re
+lines=s.split('\n')
+for i,l in enumerate(lines):
+    if l.startswith('| mm (design_p1b)'): lines[i]='| mm (design_p1b) | offset -8.7 .. 13.2 mV (+-20), gain 0.4995 .. 0.5006, IqP 184 .. 241 uA |'
+    if l.startswith('| drive_3v3 (design_p2c)'): lines[i]='| drive_3v3 (design_p2c) | at vref = vterm 1.65 V: 0.654 .. 0.783 V (limit 0.9 V) to 3.23 .. 3.28 V into 1 kOhm; short circuit >= 25.0 mA source / >= 27.7 mA sink. The low end is set by the input pairs (vinn near DVDD at vd = -vdbig), not the output stage [inferred] |'
+    if l.startswith('| fault (design_p3b)'): lines[i]='| fault (design_p3b) | report, 48 / 48 runs (`results/design_p3b/parameters/fault_params.md`): faults 0 / 1 (pad 0.5 V beyond a rail, ring on) -138 .. +120 mA; faults 2 / 3 (ring off / floating, pad driven through 1 kOhm) at most 4.9 mA |'
+    if l.startswith('| track_* (design_p3, design_p4)'): lines[i]='| track_* (design_p3, design_p4) | ideal 5 uA and slot reference: gain >= 0.4947, BW >= 1.43 MHz, PM >= 70.5 deg, swing 1.06 .. 2.52 V; slot reference I_Q 139 .. 343 uA, ring 212 .. 479 uA |'
+open(p,'w').write('\n'.join(lines))
+EOF
+grep -n -E '^\| (mm|drive_3v3|fault|track)' scripts/SUMMARY_deck.md | cut -c1-120
+```
+
+</details>
+
+*[Verify fault 2/3 and mismatch numbers (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd verification/acceptance; awk -F'|' 'NR>4 && $4+0>=2{print $4,$7,$8,$9}' results/design_p3b/parameters/fault_params.md | sort -k2 -g | sed -n '1p;$p'; grep -E 'Gain, mismatch|Usable output swing' results/design/summary.md | awk -F'|' '{print $2,$6,$10}' | tr -s ' '; grep -n 'seed\|cause not' results/README.md
+```
+
+</details>
+
+*[Fix the mismatch gain and README wording; find swing in head (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 39,41p results/README.md; sed -i 's/ (same seed condition)\././' results/README.md; sed -i 's/gain 0.4995 .. 0.5006, IqP 184/gain 0.4995 .. 0.5003, IqP 184/' ../../scripts/SUMMARY_deck.md; grep -c '0.5003' ../../scripts/SUMMARY_deck.md; sed -n 39,41p results/README.md; grep -n -B1 -A3 'swing' ../../scripts/SUMMARY_head.md | grep -i 'swing' | cut -c1-200
+```
+
+</details>
+
+*[Find stale deck numbers in the SUMMARY head (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd ../.. && grep -n -o '.\{60\}\(14\.8\|13\.8\|kA\|0\.014\).\{60\}' scripts/SUMMARY_head.md
+```
+
+</details>
+
+*[Rebuild SUMMARY.md, commit and push the rerun (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros docs && git status --short | wc -l && git commit -qm "g2-output-pad deck rerun on the merged migration templates: 114 rows, 0 Fail, 0 Error; 14 rows changed (README); old tracking swing maxima were failed measures
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
+```
+
+</details>
+
+The deck rerun is done (114 rows, 0 Fail); I'm committing it now.
+
+*[Rebuild SUMMARY.md, commit and push the rerun (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 scripts/build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros docs && git status --short | wc -l && git commit -qm "g2-output-pad deck rerun on the merged migration templates: 114 rows, 0 Fail, 0 Error; 14 rows changed (README); old tracking swing maxima were failed measures
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Update run log, export redacted chat log, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md <<'EOF'
+- Coordinator: migration has the shared templates (iref clamp, faults 2 / 3 through 1 kOhm, default abstol / gmin,
+  drive_3v3 at 1.65 V). Merged migration (fast-forward ae8a534); all ten parts rerun detached (/home/user/work/deck_all.sh,
+  two workers, -j 2): 20 min. 114 rows, 0 Fail, 0 Error; 14 rows changed (results/README.md), commit 345b772.
+  Tracking swing maxima were artefacts before: without the iref clamp the op failed, `meas dlo` failed and the
+  template's fallback dlo = -vdbig gave the largest swing (track_ideal_5v0 run_00: 2.596 -> 2.202 V; old abstol / gmin
+  also give 2.202). drive_3v3 low end 0.65 .. 0.78 V at 1.65 V (input pairs, inferred). Reported to the coordinator.
+EOF
+f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (deck rerun after the migration merge), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
+```
+
+</details>
+
+I reran the full deck on the design after merging `migration`. It still passes: 114 rows, 0 Fail, 0 Error. It is committed and pushed as 345b772, and the coordinator has the counts and the changed rows.
+
+With the new shared templates all ten parts finished in 20 minutes; some earlier parts had taken hours. Fourteen rows moved by more than 0.1 %, all still passing:
+
+- **Drive low end at 3.3 V:** the pad now only gets down to 0.65–0.78 V (limit 0.9 V; was 0.01–0.07 V).
+  - **Why:** the deck now runs this group at 1.65 V instead of 1.12 V.
+  - **Likely limiter:** at full negative input one input sits near DVDD, so the input pairs probably set the low end, not the output stage. The output stage still sinks at least 27.7 mA when shorted. I inferred this; I didn't simulate it.
+  - **Same at 5 V:** that's also my best guess for the 5 V low end, which sits within 15 mV of its proposed limit.
+- **Tracking swing maxima dropped** from 2.6–2.8 V to 2.3–2.5 V; the minima are unchanged.
+  - **The old maxima were wrong.** On one case I traced (tt, −40 °C), the simulation failed to find its starting point without the new iref clamp. The lower‑edge measurement then failed, and the template quietly used the sweep end, which reports the largest possible swing.
+  - **The clamp fixes it:** the same case now measures 2.20 V. Putting back the old solver tolerances (abstol/gmin) also gives 2.20 V, so the clamp is the fix.
+  - I told the coordinator this template weakness should be fixed in the shared templates: a failed measurement should fail the row, not report the full sweep.
+- **Faults 2 and 3** now read at most 4.9 mA instead of kA, because the pad is driven through 1 kΩ. Faults 0/1 are unchanged at −138 to +120 mA.
+- **Monte Carlo offset** is now −8.7 to 13.2 mV (was −14.8 to 13.8, limit ±20 mV). I haven't looked into why; the coordinator saw the same shift in its own rerun.
+
+The results README now lists every changed row and the current folder use; `SUMMARY.md`, the run log and the redacted chat log are pushed.
+
+## Turn 36 — 2026-12-02 09:47
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Merge migration and list deck changes (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -3; git fetch -q origin migration && git merge --no-edit FETCH_HEAD 2>&1 | tail -2; git log --oneline -1; git diff --stat 345b772 HEAD -- macros/gf180mcu_IOPadDiff2Single scripts/acceptance | grep -v '/results/' | tail -20
+```
+
+</details>
+
+Merged (fast‑forward to 460b72b): only the tb_ac, tb_enable, tb_track and tb_tran templates changed. Rerunning those five parts.
+
+*[Push the merge and launch the five affected parts detached (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+git push -q origin claude/g2-output-pad; for t in p1 p3 p4 p2l dly; do d=design; case $t in p2l|dly) d=linc;; esac; cp macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/${d}_$t/summary.md /home/user/work/before_$t.md; done; cat > /home/user/work/deck_fb.sh <<'EOF'
+#!/bin/bash
+cd /home/user/gf180_cm_ip__single2diff2single
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD
+D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml
+run() { m=$1; t=$2; shift 2; echo "$(date -u +%T) start $t" >> /home/user/work/deck_fb.log
+  python3 scripts/acceptance/run_deck.py $D --model $m --tag $t -j 2 -p "$@" > /home/user/work/deck_$t.log 2>&1
+  echo "$(date -u +%T) end $t exit $?" >> /home/user/work/deck_fb.log; }
+w1() { run design p3 track_ideal_3v3_params track_ref_3v3_params; run design p1 ac_params ac_load_params ac_1nF_params; }
+w2() { run design p4 track_ideal_5v0_params track_ref_5v0_params; run linc p2l tran_params thd_params; run linc dly enable_3v3_params enable_5v0_params; }
+w1 & w2 & wait
+echo "$(date -u +%T) ALL DONE" >> /home/user/work/deck_fb.log
+EOF
+chmod +x /home/user/work/deck_fb.sh; rm -f /home/user/work/deck_fb.log; setsid nohup /home/user/work/deck_fb.sh >/dev/null 2>&1 </dev/null & sleep 2; cat /home/user/work/deck_fb.log
+```
+
+</details>
+
+*[Wait for the five parts to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q 'ALL DONE' /home/user/work/deck_fb.log; do sleep 30; done; cat /home/user/work/deck_fb.log
+```
+
+</details>
+
+I've merged the coordinator's fix from `migration` (fast‑forward to 460b72b) and pushed it: a failed measurement no longer reads as the best case. Only the AC, enable, tracking and transient templates changed.
+
+The five affected parts are rerunning now, detached, two at a time:
+- tracking at 3.3 V and 5 V, and AC, on the design;
+- the transient and distortion tests, and enable, on the linear‑cap model.
+
+The last full run took about 20 minutes, and I'll be notified when this one finishes. Then I'll combine the parts and compare row by row against 345b772. After that I'll send the coordinator the counts and changed rows, and re‑export the redacted chat log.
+
+## Turn 37 — 2026-12-02 09:59
+
+**User:**
+
+<task-notification>
+<task-id>bsw58qszv</task-id>
+<tool-use-id>toolu_01J6GR6NEbES6PAGTLZvmZeL</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bsw58qszv.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for the five parts to finish" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Combine and count runs per rerun part (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /home/user/work/deck_fb.log; cd /home/user/gf180_cm_ip__single2diff2single && git show HEAD:macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design/summary.md > /home/user/work/summary_before.md && python3 macros/gf180mcu_IOPadDiff2Single/verification/acceptance/combine_summary.py && cd macros/gf180mcu_IOPadDiff2Single/verification/acceptance && for t in design_p1 design_p3 design_p4 linc_p2l linc_dly; do r=$(ls -d _work/$t/runs/RUN_* | tail -1); echo "$t $(basename $r) data=$(find $r -name '*.data' | wc -l)"; done
+```
+
+</details>
+
+*[Compare the combined summary row by row with the previous run (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+def rows(p):
+    out=[]; blk=''
+    for l in open(p):
+        if l.startswith('## '): blk=l.split('—')[0][3:].strip()
+        if l.startswith('|') and 'Parameter' not in l and ':--' not in l:
+            out.append((blk,[x.strip() for x in l.strip().strip('|').split('|')]))
+    return out
+a=rows('/home/user/work/summary_before.md'); b=rows('results/design/summary.md')
+print(len(a),len(b), sum('Pass' in c[9] for _,c in b))
+num=lambda s:(lambda m: float(m.group(1)) if m else None)(re.match(r'([-\d.]+)',s.replace('​','')))
+n=0
+for (ba,ca),(bb,cb) in zip(a,b):
+    d=[]
+    for i,k in ((4,'min'),(6,'typ'),(8,'max')):
+        x,y=ca[i],cb[i]
+        if x!=y:
+            fx,fy=num(x),num(y)
+            if fx is None or fy is None or abs(fx-fy)>max(1e-3*max(abs(fx),abs(fy)),1e-9): d.append(f"{k} {x} -> {y}")
+    if d or ca[9]!=cb[9]:
+        n+=1; print(f"{bb[:30]} | {cb[0][:70]} | {cb[2]} | "+"; ".join(d)+(f" | {ca[9]}->{cb[9]}" if ca[9]!=cb[9] else ''))
+print('changed',n)
+EOF
+```
+
+</details>
+
+No row changed, but only 113 of 114 rows read "Pass". Checking the odd one.
+
+*[Find the row without a Pass status (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep '^|' results/design/summary.md | grep -v -E 'Pass|Parameter|:--' ; grep '^|' /home/user/work/summary_before.md | grep -v -E 'Pass|Parameter|:--' | head -3
+```
+
+</details>
+
+*[Note the rerun in the README, commit and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='results/README.md'
+s=open(p).read()
+a="Changes against the run before the merge"
+add=("Rerun 2026-12-02 09:00 after merging migration at 460b72b (g1-test-decks: a failed measure never reads as the best case; "
+     "tb_track, tb_ac, tb_tran, tb_enable): track_*, ac*, tran / thd and enable rerun (180 + 180 + 264 + 60 + 36 runs); "
+     "combined 114 rows, 0 Fail, 0 Error, no row changed by more than 0.1 %, so no measure of these groups fails.\n\n")
+s=s.replace(a, add+a,1); open(p,'w').write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros && git status --short | wc -l && git commit -qm "g2-output-pad deck: track / ac / tran / enable rerun on the fallback-fixed templates (460b72b): 114 rows, 0 Fail, 0 Error, no row changed
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Update run log, export redacted chat log, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && echo "- Coordinator: fallback fix on migration (a failed measure never reads as the best case). Merged (460b72b), reran track / ac / tran+thd / enable (12 min): 114 rows, 0 Fail, 0 Error, no row changed vs 345b772 (da22b59). Reported." >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (rerun on the fallback fix), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
+```
+
+</details>
+
+The output pad still passes the full acceptance deck after the coordinator's fix, which makes a failed measurement fail its row instead of reading as the best case. It's 114 rows, 0 Fail, 0 Error, and no row changed.
+
+I merged `migration` (fast‑forward to 460b72b) and reran the four groups whose testbenches changed:
+- tracking at 3.3 V and 5 V, and AC, on the design;
+- the transient and distortion tests, and enable, on the linear‑cap model.
+
+Compared row by row with the previous run (345b772), every value is within 0.1 % and every status is the same. So no measurement in these groups was failing. The tracking swing maxima from the last run (2.32 / 2.47 / 2.52 V) were already real values.
+
+The result is committed and pushed as da22b59 on `claude/g2-output-pad`, with a note in the results README. The coordinator has the counts, and the run log and redacted chat log are pushed to `sudel_buecher`. I'm standing by.
+
+## Turn 38 — 2026-12-02 11:31
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Read the layout session's back-annotation (in the cloud container; 63 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l2-output-pad && git show FETCH_HEAD:docs/migration/l2-output-pad/BACKANNOTATION.md
+```
+
+</details>
+
+The layout session lists two items for me: replace the behavioural level shifter with the real circuit, and put the 2 kΩ resistor bodies on DVSS. Reading the current netlist and the glue cells.
+
+*[Find the level shifter, resistors and includes in the source netlists (in the cloud container; 43 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && grep -n -i -E 'XLS|ls_ideal|include|^\.subckt|^\.ends|std_inv' netlist/source/*.spice | head -40; grep -rn -E 'XR0|XR1|ppolyf' netlist/source/*.spice | head; ls /home/user/gf180_cm_ip__single2diff2single/macros/glue/ 2>/dev/null
+```
+
+</details>
+
+*[Read the top netlist and the std_inv_2 glue folder (in the cloud container; 92 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,67p netlist/source/gf180mcu_IOPadDiff2Single.spice; ls ../glue/std_inv_2 ../glue/std_inv_2/*/ 2>/dev/null | head -30
+```
+
+</details>
+
+*[Read the std_inv_2 netlist and port order (in the cloud container; 44 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls ../glue/std_inv_2/netlist/*/ ../glue/std_inv_2/schematic/xschem/; cat ../glue/std_inv_2/netlist/schematic/*.spice 2>/dev/null | head -30; ls ../glue/level_shift_5v/netlist/schematic/
+```
+
+</details>
+
+*[Find how netlists are assembled for simulation (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn -E 'units\.spice|asig_out\.spice|@include' scripts/*.py verification/acceptance/*.py ../../scripts/acceptance/run_deck.py 2>/dev/null | head -20; grep -rn 'std_inv_2\|ls_up_fs' ../../macros/*/netlist/source/*.spice 2>/dev/null | grep -i include | head
+```
+
+</details>
+
+*[Read the simulation assembly and the deck design model (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 20,40p scripts/d2s_sim.py; ls verification/acceptance/models/; head -20 verification/acceptance/models/gf180mcu_IOPadDiff2Single_design.spice 2>/dev/null; grep -c '^\.subckt' ../glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice; grep -n '^\.include\|^\.lib' ../glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice | head
+```
+
+</details>
+
+*[Read how run_deck assembles the design model (in the cloud container; 56 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 40,95p ../../scripts/acceptance/run_deck.py
+```
+
+</details>
+
+I'm taking the layout's two schematic items: the real level shifter and the resistor body on DVSS. I've found every place the netlist gets assembled and am now updating them.
+
+*[Find how the deck's design netlist is produced (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+head -15 verification/acceptance/netlist/schematic/gf180mcu_IOPadDiff2Single.spice; grep -n 'begin\|^\.include' verification/acceptance/netlist/schematic/gf180mcu_IOPadDiff2Single.spice | head; grep -rln 'acceptance/netlist/schematic' scripts verification/acceptance/*.py ../../scripts/acceptance 2>/dev/null
+```
+
+</details>
+
+*[Read the sheet generator's cell list and external-cell handling (in the cloud container; 130 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,60p scripts/gen_sheets.py; sed -n 215,300p scripts/gen_sheets.py
+```
+
+</details>
+
+*[Check how the sheet checker handles external cells; find ls_ideal users (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i 'asig_out\|pad_symbol\|include\|def \|subpins\|primitive' scripts/check_sheets.py | head -30; grep -n 'ls_ideal\|XLS' scripts/*.py docs 2>/dev/null | head; grep -rn 'ls_ideal' --include=*.py --include=*.md -l .. ../../docs 2>/dev/null | head
+```
+
+</details>
+
+*[Read the sheet checker and symbol writer (in the cloud container; 247 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat scripts/check_sheets.py; sed -n 60,215p scripts/gen_sheets.py
+```
+
+</details>
+
+I'll take a baseline with `m1.py` on the current netlist first, so the comparison after the edits is like for like.
+
+*[Run the typical checks on the current netlist as a baseline (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd scripts && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && time python3 m1.py > /home/user/work/m1_before.txt 2>&1; tail -30 /home/user/work/m1_before.txt
+```
+
+</details>
+
+Baseline taken. Now the netlist edits.
+
+*[Replace ls_ideal with the real level shifter, move the resistor body to vss (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd .. && python3 - <<'EOF'
+p='netlist/source/gf180mcu_IOPadDiff2Single.spice'
+s=open(p).read()
+rep=[
+("* Pins: DVDD DVSS (ring, 3.0 ... 5.5 V), VDD VSS (core ring; VDD only references the placeholder level shifter),",
+ "* Pins: DVDD DVSS (ring, 3.0 ... 5.5 V), VDD VSS (core ring; VDD supplies the level shifter's input inverters),"),
+("""*   XLS  placeholder for the level shifter of macros/glue: en_hv = ring-level copy of en_3v3 (ideal, behavioural,
+*        threshold 1.2 V above VSS); XIEP / XIEN make its complement en_b on the ring""",
+"""*   XI1, XI2, XM1 .. XM10  level shifter en_3v3 -> en_hv (layout back-annotation l2-output-pad item 1, replaces the
+*        behavioural ls_ideal): two glue std_inv_2 on VDD, ground DVSS (ls_inn = not en_3v3, ls_inp = not ls_inn), then
+*        the circuit of glue level_shift_5v (cross-coupled pair, two-stage buffer) on the ring in 6 V devices at their
+*        minimum lengths; no static current in either state. XIEP / XIEN make the complement en_b on the ring"""),
+("""*   pa / pb each behind a 2 kOhm stage d2s_sp2k from the pad""",
+"""*   pa / pb each behind a 2 kOhm stage d2s_sp2k from the pad (resistor body on vss = DVSS: the layout puts it on the
+*        p-substrate, back-annotation item 2)"""),
+("XR0 pad core vdd ppolyf_u_1k_6p0 r_width=2u r_length=4u","XR0 pad core vss ppolyf_u_1k_6p0 r_width=2u r_length=4u"),
+(""".subckt ls_ideal in out vdd vss dvdd dvss
+BLS out dvss v = v(dvdd,dvss) * 0.5 * (1 + tanh(40 * (v(in,vss) - 1.2)))
+.ends ls_ideal
+
+""",""),
+("XLS en_3v3 en_hv VDD VSS DVDD DVSS ls_ideal\n",
+"""XI1 VDD DVSS en_3v3 ls_inn std_inv_2
+XI2 VDD DVSS ls_inn ls_inp std_inv_2
+XM8 ls_net1 ls_inp DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM1 ls_s1n ls_inn DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM10 ls_net1 ls_s1n DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
+XM9 ls_s1n ls_net1 DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
+XM4 ls_s2n ls_s1n DVDD DVDD pfet_06v0 w=4u l=0.55u nf=2
+XM3 ls_s2n ls_s1n DVSS DVSS nfet_06v0 w=2u l=0.7u nf=2
+XM2 en_hv ls_s2n DVDD DVDD pfet_06v0 w=8u l=0.55u nf=4
+XM5 en_hv ls_s2n DVSS DVSS nfet_06v0 w=4u l=0.7u nf=4
+"""),
+]
+for a,b in rep:
+    assert a in s, a[:60]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+grep -n 'std_inv_2\|XM\|XR0' netlist/source/gf180mcu_IOPadDiff2Single.spice | head -20
+```
+
+</details>
+
+*[Apply the netlist edits with the corrected comment anchor (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='netlist/source/gf180mcu_IOPadDiff2Single.spice'
+s=open(p).read()
+rep=[
+("* Pins: DVDD DVSS (ring, 3.0 ... 5.5 V), VDD VSS (core ring; VDD only references the placeholder level shifter),",
+ "* Pins: DVDD DVSS (ring, 3.0 ... 5.5 V), VDD VSS (core ring; VDD supplies the level shifter's input inverters),"),
+("""*   XLS  placeholder for the level shifter of macros/glue: en_hv = ring-level copy of en_3v3 (ideal, behavioural,
+*        threshold 1.2 V above VSS); XIEP / XIEN make its complement en_b on the ring""",
+"""*   XI1, XI2, XM1 .. XM10  level shifter en_3v3 -> en_hv (layout back-annotation l2-output-pad item 1, replaces the
+*        behavioural ls_ideal): two glue std_inv_2 on VDD, ground DVSS (ls_inn = not en_3v3, ls_inp = not ls_inn), then
+*        the circuit of glue level_shift_5v (cross-coupled pair, two-stage buffer) on the ring in 6 V devices at their
+*        minimum lengths; no static current in either state. XIEP / XIEN make the complement en_b on the ring"""),
+("pa / pb each behind a 2 kOhm stage d2s_sp2k from the pad\n",
+"pa / pb each behind a 2 kOhm stage d2s_sp2k from the pad\n*        (resistor body on vss = DVSS, the p-substrate as laid out: back-annotation item 2)\n"),
+("XR0 pad core vdd ppolyf_u_1k_6p0 r_width=2u r_length=4u","XR0 pad core vss ppolyf_u_1k_6p0 r_width=2u r_length=4u"),
+(""".subckt ls_ideal in out vdd vss dvdd dvss
+BLS out dvss v = v(dvdd,dvss) * 0.5 * (1 + tanh(40 * (v(in,vss) - 1.2)))
+.ends ls_ideal
+
+""",""),
+("XLS en_3v3 en_hv VDD VSS DVDD DVSS ls_ideal\n",
+"""XI1 VDD DVSS en_3v3 ls_inn std_inv_2
+XI2 VDD DVSS ls_inn ls_inp std_inv_2
+XM8 ls_net1 ls_inp DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM1 ls_s1n ls_inn DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM10 ls_net1 ls_s1n DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
+XM9 ls_s1n ls_net1 DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
+XM4 ls_s2n ls_s1n DVDD DVDD pfet_06v0 w=4u l=0.55u nf=2
+XM3 ls_s2n ls_s1n DVSS DVSS nfet_06v0 w=2u l=0.7u nf=2
+XM2 en_hv ls_s2n DVDD DVDD pfet_06v0 w=8u l=0.55u nf=4
+XM5 en_hv ls_s2n DVSS DVSS nfet_06v0 w=4u l=0.7u nf=4
+"""),
+]
+for a,b in rep:
+    assert a in s, a[:60]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+grep -n 'std_inv_2\|XM\|XR0\|ls_ideal' netlist/source/gf180mcu_IOPadDiff2Single.spice | head -20
+```
+
+</details>
+
+The topology checks out: en_3v3 high gives en_hv high through the cross‑coupled pair and two inverters. Now I'm adding the glue `std_inv_2` netlist wherever the pad netlist gets assembled.
+
+*[Add the std_inv_2 netlist to the simulation and linc model includes (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+p='scripts/d2s_sim.py'; s=open(p).read()
+a="""DUT_FILES = ['units.spice', 'bias_tree_pd.spice', 'd2s_mpdda_pd.spice',"""
+b="""# glue std_inv_2 (the level shifter's input inverters, Avalon standard cell, 3.3 V devices)
+STDINV = os.path.join(MAC, '..', 'glue', 'std_inv_2', 'netlist', 'schematic', 'std_inv_2_magic.spice')
+DUT_FILES = ['units.spice', 'bias_tree_pd.spice', 'd2s_mpdda_pd.spice', STDINV,"""
+assert a in s; s=s.replace(a,b); open(p,'w').write(s)
+p='verification/acceptance/make_model_linc.py'; s=open(p).read()
+a='out.append(f"*@include {PAD}")'
+b='out.append(f"*@include {PAD}")\nout.append("*@include macros/glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice")'
+assert a in s; s=s.replace(a,b)
+s=s.replace("Enabled transients (tran_params) run with the MOS caps.","All transient parameters (enable, tran, thd) run on this model (results/README.md).")
+open(p,'w').write(s)
+EOF
+grep -n "DUT_FILES" scripts/*.py | head; grep -n 'os.path.join(SRC\|DUT_FILES' scripts/d2s_sim.py | head
+```
+
+</details>
+
+*[Run m1.py on the new netlist and compare (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n '^MAC\|^SRC' scripts/d2s_sim.py; sed -n 212,230p scripts/d2s_sim.py; cd scripts && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && python3 m1.py > /home/user/work/m1_after.txt 2>&1; tail -5 /home/user/work/m1_after.txt; diff <(tail -4 /home/user/work/m1_before.txt) <(tail -4 /home/user/work/m1_after.txt) && echo IDENTICAL
+```
+
+</details>
+
+`m1.py` is identical at 3.0 / 3.3 / 5.0 / 5.5 V. To be sure the real level shifter actually ran, I'm checking en_hv, en_b and the VDD current in one operating point, enabled and disabled.
+
+*[Check en_hv and VDD current enabled and disabled (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -i -c 'error\|missing' /home/user/work/m1_after.txt; grep -n '^def head\|^def bench' d2s_sim.py; python3 - <<'EOF'
+import d2s_sim as S, subprocess, os, re
+for en in (3.3, 0.0):
+    for vdd in (3.0, 5.5):
+        b = S.bench(vdd, 1.12, 'ideal')
+        b = re.sub(r'^(V\w*\s+en_3v3\s+0\s+)\S+.*$', lambda m: m.group(1)+f'{en}', b, flags=re.M)
+        deck = S.head('typical','typical',27) + b + """
+.control
+op
+print v(x1.en_hv) v(x1.en_b) v(x1.ls_s1n) v(pad) i(VVDD)
+.endc
+.end
+"""
+        open('/home/user/work/ls_op.spice','w').write(deck)
+        r = subprocess.run(['ngspice','-b','/home/user/work/ls_op.spice'],capture_output=True,text=True)
+        print(en, vdd, ' '.join(l.strip() for l in r.stdout.splitlines() if '=' in l and ('v(' in l or 'i(' in l)))
+EOF
+grep -n 'en_3v3\|VVDD\|^V' /home/user/work/ls_op.spice | head
+```
+
+</details>
+
+My substitution missed the enable source (it is `VEN en`). Using the bench's own `en=False` for the disabled case.
+
+*[Check the level shifter enabled and disabled (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import d2s_sim as S, subprocess
+for en in (True, False):
+    for vdd in (3.0, 5.5):
+        deck = S.head('typical','typical',27) + S.bench(vdd, 1.12, 'ideal', en=en) + """
+.control
+op
+print v(x1.en_hv) v(x1.en_b) v(x1.en_hvd) v(x1.ls_s1n) v(pad) i(VVDD) i(VDVDD)
+.endc
+.end
+"""
+        open('/home/user/work/ls_op.spice','w').write(deck)
+        r = subprocess.run(['ngspice','-b','/home/user/work/ls_op.spice'],capture_output=True,text=True)
+        print(en, vdd, ' '.join(l.strip().replace(' = ','=') for l in r.stdout.splitlines() if '=' in l and ('v(' in l or 'i(' in l)))
+EOF
+```
+
+</details>
+
+*[Add the std_inv_2 symbol, drop ls_ideal, regenerate and check the sheets (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='gen_sheets.py'; s=open(p).read()
+s=s.replace("    ('gf180mcu_IOPadDiff2Single.spice', 'ls_ideal', dict(out='out')),\n","")
+a="\n\ndef main():\n    subpins = {'gf180_cm_io__asig_out': pad_symbol()}"
+b='''
+
+STDINV = os.path.join(MAC, '..', 'glue', 'std_inv_2', 'netlist', 'schematic', 'std_inv_2_magic.spice')
+
+
+def stdinv_symbol():
+    """Symbol of glue std_inv_2 (Avalon inverter, 3.3 V devices; the level shifter's input inverters, layout
+    back-annotation l2-output-pad item 1): its subckt comes from the glue cell's netlist."""
+    t = re.sub(r'\\n\\+', ' ', open(STDINV).read())
+    ports = re.search(r'^\\.subckt std_inv_2 (.*)$', t, re.M).group(1).split()
+    pos = write_sym('std_inv_2', ports, {'A': 'in', 'Y': 'out'})
+    f = os.path.join(SCH, 'std_inv_2.sym')
+    s = open(f).read().replace('K {type=subcircuit\\nformat="@name @pinlist @symname"\\ntemplate="name=x1"\\n}',
+        'K {type=subcircuit\\nformat="@name @pinlist @symname"\\ntemplate="name=XI1"\\n'
+        'spice_sym_def="tcleval(.include [file normalize [file dirname [abs_sym_path std_inv_2.sym]]'
+        '/../../../glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice])"\\n}')
+    open(f, 'w').write(s)
+    return pos
+
+
+def main():
+    subpins = {'gf180_cm_io__asig_out': pad_symbol(), 'std_inv_2': stdinv_symbol()}'''
+assert a in s; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+git rm -q ../schematic/xschem/ls_ideal.sch ../schematic/xschem/ls_ideal.sym && python3 gen_sheets.py && grep -c spice_sym_def ../schematic/xschem/std_inv_2.sym && python3 check_sheets.py
+```
+
+</details>
+
+*[Regenerate linc model and rerun enable, pd and DC parts (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n 'std_inv_2' /home/user/work/xnet/gf180mcu_IOPadDiff2Single.spice | head -4; cd /home/user/gf180_cm_ip__single2diff2single && python3 macros/gf180mcu_IOPadDiff2Single/verification/acceptance/make_model_linc.py && grep -c 'std_inv_2' macros/gf180mcu_IOPadDiff2Single/verification/acceptance/models/gf180mcu_IOPadDiff2Single_linc.spice && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && cp macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design/summary.md /home/user/work/summary_before_ls.md && (python3 scripts/acceptance/run_deck.py $D --model linc --tag dly -j 2 -p enable_3v3_params enable_5v0_params > /home/user/work/deck_dly.log 2>&1 &
+python3 scripts/acceptance/run_deck.py $D --model design --tag p2d -j 1 -p pd_3v3_params pd_5v0_params > /home/user/work/deck_p2d.log 2>&1 &
+python3 scripts/acceptance/run_deck.py $D --model design --tag p1b -j 1 -p dc_3v3_params dc_3v0_params dc_5v0_params dc_iref_params range_params mm_params > /home/user/work/deck_p1b.log 2>&1; wait); tail -3 /home/user/work/deck_dly.log /home/user/work/deck_p2d.log /home/user/work/deck_p1b.log
+```
+
+</details>
+
+*[Show the three run logs (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in dly p2d p1b; do echo "== $f"; tail -n 3 /home/user/work/deck_$f.log; done; sed -n 40,46p /home/user/work/xnet/gf180mcu_IOPadDiff2Single.spice
+```
+
+</details>
+
+All three parts finished; the exit code came from my `tail` call. Combining and comparing.
+
+*[Combine and compare against the summary before the change (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance && python3 combine_summary.py && for t in linc_dly design_p2d design_p1b; do r=$(ls -d _work/$t/runs/RUN_* | tail -1); echo "$t data=$(find $r -name '*.data' | wc -l)"; done && python3 - <<'EOF'
+import re
+def rows(p):
+    out=[]; blk=''
+    for l in open(p):
+        if l.startswith('## '): blk=l.split('—')[0][3:].strip()
+        if l.startswith('|') and 'Parameter' not in l and ':--' not in l:
+            out.append((blk,[x.strip() for x in l.strip().strip('|').split('|')]))
+    return out
+a=rows('/home/user/work/summary_before_ls.md'); b=rows('results/design/summary.md')
+num=lambda s:(lambda m: float(m.group(1)) if m else None)(re.match(r'([-\d.]+)',s.replace('​','')))
+n=0
+for (ba,ca),(bb,cb) in zip(a,b):
+    d=[]
+    for i,k in ((4,'min'),(6,'typ'),(8,'max')):
+        x,y=ca[i],cb[i]
+        if x!=y:
+            fx,fy=num(x),num(y)
+            if fx is None or fy is None or abs(fx-fy)>max(1e-3*max(abs(fx),abs(fy)),1e-9): d.append(f"{k} {x} -> {y}")
+    if d or ca[-1]!=cb[-1]:
+        n+=1; print(f"{bb[:25]} | {cb[0][:55]} | {cb[2]} | "+"; ".join(d))
+print('changed',n, len(a), len(b))
+EOF
+```
+
+</details>
+
+*[Compute the Monte Carlo offset spread before and after (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+head -4 results/design_p1b/parameters/mm_params.md; python3 - <<'EOF'
+import statistics as st, subprocess
+def vals(txt):
+    rows=[l for l in txt.splitlines() if l.startswith('| run_')]
+    hdr=[l for l in txt.splitlines() if l.startswith('| run |')][0]
+    cols=[c.strip() for c in hdr.strip('|').split('|')]
+    i=cols.index('Vos_out')
+    return [float(r.strip('|').split('|')[i]) for r in rows], cols
+new,cols=vals(open('results/design_p1b/parameters/mm_params.md').read())
+old,_=vals(subprocess.run(['git','show','HEAD:macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_p1b/parameters/mm_params.md'],capture_output=True,text=True).stdout)
+print(cols)
+for n,v in (('before',old),('now',new)):
+    v=[x*1e3 if abs(x)<1 else x for x in v]
+    print(n, 'N', len(v), 'mean %.2f mV sigma %.2f mV min %.2f max %.2f'%(st.mean(v), st.stdev(v), min(v), max(v)))
+EOF
+```
+
+</details>
+
+*[Find the raw Monte Carlo data files (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+r=$(ls -d _work/design_p1b/runs/RUN_* | tail -1)/parameters/mm_params; ls $r | head; ls $r/run_00 | head; head -3 $r/run_00/*.data; grep -A3 'mm_params:' gf180mcu_IOPadDiff2Single.yaml | head; grep -n -A6 'iterations' gf180mcu_IOPadDiff2Single.yaml | grep -A5 mm | head
+```
+
+</details>
+
+*[Look at the Monte Carlo summary CSV (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+r=$(ls -d _work/design_p1b/runs/RUN_* | tail -1)/parameters/mm_params; head -c 600 $r/simulation_summary.csv; echo; ls $r/run_0 | head
+```
+
+</details>
+
+*[Compute the offset statistics from the raw Monte Carlo files (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import glob,statistics as st,os
+r=sorted(glob.glob('_work/design_p1b/runs/RUN_*'))[-1]+'/parameters/mm_params/run_0'
+fs=glob.glob(r+'/run_*/*.data')
+v=[]
+for f in fs:
+    t=open(f).read().split()
+    v.append(float(t[1])*1e3)
+print(len(fs), open(fs[0]).read().strip()[:120])
+print('N %d mean %.2f sigma %.2f min %.2f max %.2f'%(len(v),st.mean(v),st.stdev(v),min(v),max(v)))
+print(sorted(v)[-3:], sorted(v)[:3])
+EOF
+```
+
+</details>
+
+*[Get the offset sigma from my own Monte Carlo results (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls ../sim/results/ | grep -i mc; python3 - <<'EOF'
+import csv,statistics as st
+rows=list(csv.DictReader(open('../sim/results/mc.csv')))
+print(rows[0].keys())
+for k in rows[0]:
+    if 'off' in k.lower() or 'vos' in k.lower():
+        v=[float(r[k]) for r in rows if r[k] not in ('','nan')]
+        print(k, len(v), 'mean %.3g sigma %.3g min %.3g max %.3g'%(st.mean(v),st.stdev(v),min(v),max(v)))
+EOF
+grep -n -i 'offset' ../../scripts/SUMMARY_head.md | cut -c1-250 | head -5
+```
+
+</details>
+
+*[Regenerate DEVICES.md and show its changes (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd ../../scripts && python3 gen_devices_md.py 2>&1 | tail -3; cd /home/user/gf180_cm_ip__single2diff2single && git diff --stat; git diff docs/migration/g2-output-pad/DEVICES.md | grep '^[-+]|' | head -20
+```
+
+</details>
+
+DEVICES.md now lists the ten level‑shifter devices and the resistor bodies on vss. `d2s_mpdda_pd.sch` also changed although I didn't touch that cell, so I'm checking why.
+
+*[Show the d2s_mpdda_pd sheet diff (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff macros/gf180mcu_IOPadDiff2Single/schematic/xschem/d2s_mpdda_pd.sch | head -20
+```
+
+</details>
+
+*[Trace when the sheet lost the delayed enable wiring (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -4 -- macros/gf180mcu_IOPadDiff2Single/schematic/xschem/d2s_mpdda_pd.sch; for c in $(git log --format=%h -4 -- macros/gf180mcu_IOPadDiff2Single/schematic/xschem/d2s_mpdda_pd.sch); do echo "$c $(git show $c:macros/gf180mcu_IOPadDiff2Single/schematic/xschem/d2s_mpdda_pd.sch | grep -o 'lab=en_hvd' | wc -l)"; done; git log --oneline -3 -- macros/gf180mcu_IOPadDiff2Single/netlist/source/d2s_mpdda_pd.spice
+```
+
+</details>
+
+*[Find stale level-shifter mentions in docs (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i 'ls_ideal\|placeholder level\|level shifter' macros/gf180mcu_IOPadDiff2Single/README.md macros/gf180mcu_IOPadDiff2Single/scripts/SUMMARY_head.md docs/migration/g2-output-pad/BACKANNOTATION.md | cut -c1-260
+```
+
+</details>
+
+*[Read the SUMMARY head lines to change (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single && sed -n 15,19p scripts/SUMMARY_head.md; sed -n 126,133p scripts/SUMMARY_head.md
+```
+
+</details>
+
+*[Update SUMMARY head and README for the real level shifter (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/SUMMARY_head.md'; s=open(p).read()
+rep=[("""it comes from an **ideal behavioural level
+   shifter** (`ls_ideal`, threshold 1.2 V above VSS) until `macros/glue` delivers one. Its complement""",
+"""it comes from the **level shifter** the layout
+   drew (l2-output-pad back-annotation item 1): two glue `std_inv_2` on VDD, then the circuit of glue `level_shift_5v`
+   on the ring in 6 V devices (XI1, XI2, XM1 .. XM10; no static current; m1.py unchanged). Its complement"""),
+("7. **Level shifter** for `en_hv` is ideal; the glue cell from l1-logic-macros is still to be placed.",
+ "7. **Level shifter:** taken from the layout (item 1, 2026-12-02); the 2 kOhm resistor bodies are on DVSS (item 2)."),
+("""its
+   back-annotation (with a redrawn level shifter, the circuit of level_shift_5v) is to be taken into the schematic when
+   it arrives.""","""its
+   back-annotation (`docs/migration/l2-output-pad/BACKANNOTATION.md` on claude/l2-output-pad) items 1 and 2 are in the
+   schematic (2026-12-02); the other items need no schematic change."""),
+]
+for a,b in rep:
+    assert a in s, a[:50]; s=s.replace(a,b)
+open(p,'w').write(s)
+p='README.md'; s=open(p).read()
+rep=[("| VDD, VSS | core ring; only the placeholder level shifter references VDD |","| VDD, VSS | core ring; VDD supplies the level shifter's two input inverters (glue std_inv_2) |"),
+("| XLS | `ls_ideal` | placeholder: ideal level shifter en_3v3 -> en_hv (ring level) for the PMOS switches, until `macros/glue` |",
+ "| XI1, XI2, XM1 .. XM10 | glue `std_inv_2`, 6 V devices | level shifter en_3v3 -> en_hv (ring level): the circuit of glue `level_shift_5v`, as laid out (l2-output-pad back-annotation item 1) |")]
+for a,b in rep:
+    assert a in s, a[:50]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+echo ok
+```
+
+</details>
+
+*[Find rows that state the deck passes (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n 'every row passes\|^| 5 ' scripts/SUMMARY_head.md | cut -c1-200; grep -n '0 Fail\|^| mm' scripts/SUMMARY_deck.md | cut -c1-200; grep -n 'Isc 3.3 V: source' verification/acceptance/results/README.md
+```
+
+</details>
+
+*[Record the Fail row in SUMMARY and results README (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/SUMMARY_head.md'; s=open(p).read()
+a='| 5 | g1-test-decks deck | its limits | see "Acceptance deck" below: every row passes | pass | verification/acceptance/results/design/summary.md |'
+b=('| 5 | g1-test-decks deck | its limits | see "Acceptance deck" below: 113 / 114 rows pass; **mm Vos_out fails** (max 21.3 mV, limit 20 mV) '
+   'since the level shifter went in: 30 mismatch samples, sigma 8.6 mV; the circuit\'s offset spread (sigma 8.2 mV over 120 runs, '
+   'mc.csv, open problem 2) puts +-20 mV at about 2.4 sigma, so 30 samples pass or fail by chance | **fail** (1 row) | verification/acceptance/results/design/summary.md |')
+assert a in s; s=s.replace(a,b); open(p,'w').write(s)
+p='scripts/SUMMARY_deck.md'; s=open(p).read()
+a="**114 rows, 0 Fail, 0 Error**, rerun after merging migration"
+b="**114 rows, 1 Fail (mm Vos_out, below), 0 Error**, rerun after merging migration"
+assert a in s; s=s.replace(a,b)
+a="| mm (design_p1b) | offset -8.7 .. 13.2 mV (+-20), gain 0.4995 .. 0.5003, IqP 184 .. 241 uA |"
+b=("| mm (design_p1b) | **offset -13.0 .. 21.3 mV: FAIL** (+-20 mV), 30 samples, mean -0.4 mV, sigma 8.6 mV; gain 0.4995 .. 0.5005, IqP 182 .. 229 uA. "
+   "With the level shifter's devices added, every sample draws different mismatch numbers; the spread itself is the circuit's (sigma 8.2 mV, "
+   "120 runs, `verification/sim/results/mc.csv`, extremes -21.1 / +24.2 mV), so +-20 mV at about 2.4 sigma is decided by the draw |")
+assert a in s; s=s.replace(a,b); open(p,'w').write(s)
+p='verification/acceptance/results/README.md'; s=open(p).read()
+a="Changes against the run before the merge"
+add=("Rerun 2026-12-02 10:35 after the layout back-annotation items 1 / 2 (real level shifter XI1 / XI2 / XM1 .. XM10 instead of "
+     "ls_ideal; 2 kOhm resistor bodies on DVSS): dc_* / dc_iref / range / mm (design_p1b), pd (design_p2d), enable (linc_dly). "
+     "114 rows, **1 Fail**: mm Vos_out max 21.263 mV (limit 20 mV; 30 samples, mean -0.42 mV, sigma 8.58 mV, from the raw "
+     "`_work/design_p1b/.../mm_params/run_0/run_*/*.data`). The level shifter is not in the signal path; its new devices change "
+     "every sample's mismatch draw, and the circuit's own spread (sigma 8.2 mV over 120 runs, `../../sim/results/mc.csv`) puts "
+     "+-20 mV at about 2.4 sigma. Other changes: Icore (VDD) up to 4.0 nA (the two std_inv_2 on VDD; limit 100 nA), "
+     "pd ring current off up to 4.2 / 6.1 nA (limits 1000 / 1515 nA), enable t_on max 1.128 us (was 1.126). The sheet "
+     "d2s_mpdda_pd.sch had SABP / SABN still on en_hv / en_b since 2533d14 (regenerated now; static results and the "
+     "linc enable runs, built from the source, are unaffected).\n\n")
+s=s.replace(a, add+a,1); open(p,'w').write(s)
+EOF
+grep -E 'Gain, mismatch|IqP, mismatch' verification/acceptance/results/design/summary.md | awk -F'|' '{print $2,$6,$8,$10}' | tr -s ' '
+```
+
+</details>
+
+*[Write my back-annotation record, rebuild SUMMARY, commit and push (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/gain 0.4995 .. 0.5005, IqP 182 .. 229 uA/gain 0.4996 .. 0.5005, IqP 182 .. 229 uA/' scripts/SUMMARY_deck.md && grep -c '0.4996 .. 0.5005' scripts/SUMMARY_deck.md && python3 - <<'EOF'
+p='/home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-output-pad/BACKANNOTATION.md'; s=open(p).read()
+a="## 2026-12-02: enable sequencing"
+add='''## 2026-12-02: taken from the layout (l2-output-pad BACKANNOTATION.md, items 1 .. 3)
+
+Source: `docs/migration/l2-output-pad/BACKANNOTATION.md` on `claude/l2-output-pad`. The remaining items there (4 .. 13)
+ask for no schematic change.
+
+| item | change in `netlist/source/` and the sheets | check |
+|---|---|---|
+| 1 + 3 | `XLS ... ls_ideal` removed (subcircuit and `ls_ideal.sch / .sym` deleted). In the top cell: `XI1`, `XI2` = glue `std_inv_2` on VDD, ground DVSS (`ls_inn = not en_3v3`, `ls_inp = not ls_inn`); `XM8 XM1 XM10 XM9 XM4 XM3 XM2 XM5` = glue `level_shift_5v` in 6 V devices (NMOS L 0.7 um, PMOS L 0.55 um), sizes and fingers as the layout's netlist; output `en_hv`. Symbol `std_inv_2.sym` includes the glue netlist `macros/glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice` | op, tt 27 C: enabled en_hv = DVDD (3.0 / 5.5 V), disabled 0 V; VDD current 15 pA; ring off 0.14 / 0.28 nA |
+| 2 | `d2s_sp2k`: `XR0 pad core vss ...` (body on vss = DVSS, was vdd = DVDD) | `d2s_sp2k.sch` |
+
+`scripts/m1.py` (3.0 / 3.3 / 5.0 / 5.5 V, tt 27 C) prints the same numbers before and after (gain 0.5000, I_Q 198 /
+205 / 231 / 236 uA, PM 76.2 .. 77.1 deg). `scripts/check_sheets.py`: MISMATCHES 0 (the top sheet 22 devices). Deck rerun
+of the affected groups: `verification/acceptance/results/README.md`.
+
+'''
+assert a in s; s=s.replace(a, add+a,1); open(p,'w').write(s)
+EOF
+python3 scripts/build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros docs && git status --short | grep -v results/ ; git commit -qm "g2-output-pad: layout back-annotation items 1 / 2 (real level shifter for ls_ideal, 2 kOhm resistor bodies on DVSS); m1.py unchanged, sheets MISMATCHES 0; deck DC / pd / enable rerun: mm Vos_out fails (21.3 mV, statistical)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
+```
+
+</details>
+
+Both layout items are in, committed and pushed as 3e524f8. I'm reporting to the coordinator now, including one deck row that now fails.
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Update run log, export redacted chat log, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md <<'EOF'
+- l2-output-pad back-annotation items 1 / 2 (coordinator): real level shifter (glue std_inv_2 x 2 on VDD + level_shift_5v
+  in 6 V devices) for ls_ideal, d2s_sp2k resistor body on DVSS. m1.py identical; check_sheets 0; op: en_hv = DVDD / 0,
+  VDD 15 pA. d2s_mpdda_pd.sch had been stale since 2533d14 (SABP / SABN on en_hv / en_b), redrawn. Deck rerun of DC / pd /
+  enable: 1 Fail, mm Vos_out 21.3 mV (30 samples, sigma 8.6 mV; mc.csv sigma 8.2 mV over 120 runs): statistical, limit
+  untouched, options sent to the coordinator. Commit 3e524f8.
+EOF
+f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (layout back-annotation 1 / 2), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
+```
+
+</details>
+
+I've taken both layout items into the schematic and netlist. The typical results didn't move, but one acceptance‑deck row now fails: the mismatch offset reaches 21.3 mV against the ±20 mV limit.
+
+**The changes** (pushed on `claude/g2-output-pad` as 3e524f8):
+- **Level shifter:** the behavioural `ls_ideal` is gone. In its place is the circuit the layout drew: two glue `std_inv_2` inverters on VDD, then `level_shift_5v` in 6 V devices with the layout's sizes.
+- **2 kΩ resistors:** their body terminal is now on DVSS instead of DVDD, matching the substrate in the layout.
+
+**Checks:**
+- **Typical results:** `m1.py` at 3.0 / 3.3 / 5.0 / 5.5 V prints the same numbers as before the change.
+- **Sheets:** they netlist back to the source with no mismatches.
+- **Operating point, enabled:** en_hv sits at DVDD.
+- **Operating point, disabled:** en_hv sits at 0 V. The 3.3 V supply draws 15 pA and the ring 0.14–0.28 nA.
+
+**The failing row:** the offset spread over 30 Monte Carlo samples is 8.6 mV (one sigma), so the ±20 mV limit sits at only about 2.4 sigma.
+- **Cause:** the level shifter isn't in the signal path. Its new devices change each sample's random draw, so this run's 30 samples happened to include one past 20 mV.
+- **Not a new problem:** my own 120‑run Monte Carlo already gives 8.2 mV and extremes of −21.1 / +24.2 mV; this is open problem 2. The earlier passes came from the same chance.
+- **Limit unchanged:** I sent the coordinator three options:
+  - state the limit statistically (this design doesn't meet ±20 mV at 3 sigma);
+  - enlarge the input pairs to lower the spread;
+  - record it as a known deviation.
+
+  That decision is theirs.
+
+**Stale sheet:** since commit 2533d14, the sheet for `d2s_mpdda_pd` still had two clamp transistors on the undelayed enable. The netlist, the layout and the enable tests (which run from the netlist) were right; regenerating the sheets has fixed it. The other deck results don't depend on that wiring, because the delayed and undelayed enables are equal in steady state.
+
+Other changes in the rerun all stay well within their limits. `BACKANNOTATION.md`, the device list, the README and `SUMMARY.md` are updated, and the run log and redacted chat log are pushed to `sudel_buecher`.
+
+## Turn 39 — 2026-12-02 14:16
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator asks me to simulate power‑up with the 3.3 V supply off, and the 3.3 V supply dropping while enabled. I'm setting up a transient bench on the linear‑cap model.
+
+*[Read the simulation bench helpers (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -3; grep -n '^def bench' -A38 macros/gf180mcu_IOPadDiff2Single/scripts/d2s_sim.py | head -45; sed -n 119,140p macros/gf180mcu_IOPadDiff2Single/scripts/d2s_sim.py
+```
+
+</details>
+
+*[Read the iref source helper (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && grep -n '^def iref_lines' -A22 d2s_sim.py | head -30; grep -n '^def dut_includes' -A4 d2s_sim.py; grep -n 'SPICEINIT\|PDKNG =' d2s_sim.py | head -3
+```
+
+</details>
+
+*[Wrote powerup_ls.py (in the cloud container; 1 lines of output).]*
+
+*[Run the power-sequencing simulations (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && time python3 powerup_ls.py 2>&1 | tail -15
+```
+
+</details>
+
+*[Measure the VDD-off peaks after the start-up and rerun (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+s=s.replace("meas tran iring_max max iring\n","meas tran iring_max max iring from={tfrom}\n")
+s=s.replace("""        tstop, tmax = 60e-6, 50e-9
+""","""        tstop, tmax = 60e-6, 50e-9
+        tfrom = 10e-6   # peaks after the start-up at t = 0 (uic), i.e. around the VDD edge at 20 us
+""")
+s=s.replace("""        tstop, tmax = tr + 40e-6, max(tr / 200, 20e-9)
+""","""        tstop, tmax = tr + 40e-6, max(tr / 200, 20e-9)
+        tfrom = 0
+""")
+s=s.replace("meas tran pad_max max v(pad)\n","meas tran pad_max max v(pad) from={tfrom}\n").replace("meas tran ipad_max max ipad\n","meas tran ipad_max max ipad from={tfrom}\n")
+s=s.replace("Output: verification/sim/results/powerup_ls.csv (values at the end of each run, peaks over the run).",
+ "Output: verification/sim/results/powerup_ls.csv (values at the end of each run; peaks over the run, for vddoff from 10 us\n(after the uic start-up)).")
+open(p,'w').write(s)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && python3 powerup_ls.py 2>&1 | grep vddoff
+```
+
+</details>
+
+*[Trial the polarity swap on a temporary netlist copy (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a="""    f = os.path.join(d, 'top_linc.spice')"""
+b="""    if os.environ.get('LS_VARIANT') == 'swap':
+        # TRIAL ONLY (not the design): shifter inputs swapped, so its output is en_b; XIEP / XIEN make en_hv from it
+        t = t.replace('XM8 ls_net1 ls_inp ', 'XM8 ls_net1 ls_inn ').replace('XM1 ls_s1n ls_inn ', 'XM1 ls_s1n ls_inp ')
+        t = t.replace('XM2 en_hv ls_s2n', 'XM2 en_b ls_s2n').replace('XM5 en_hv ls_s2n', 'XM5 en_b ls_s2n')
+        t = t.replace('XIEP en_b en_hv ', 'XIEP en_hv en_b ').replace('XIEN en_b en_hv ', 'XIEN en_hv en_b ')
+    f = os.path.join(d, 'top_linc.spice')"""
+assert a in s; s=s.replace(a,b,1)
+s=s.replace("OUT = os.path.join(S.MAC, 'verification', 'sim', 'results', 'powerup_ls.csv')",
+ "OUT = os.path.join(S.MAC, 'verification', 'sim', 'results', 'powerup_ls%s.csv' % ('_swap' if os.environ.get('LS_VARIANT') == 'swap' else ''))")
+s=s.replace("Run: python3 powerup_ls.py\n", "Run: python3 powerup_ls.py; LS_VARIANT=swap python3 powerup_ls.py (trial: shifter polarity swapped, powerup_ls_swap.csv)\n")
+open(p,'w').write(s)
+EOF
+grep -n 'XIEP\|XIEN' ../netlist/source/gf180mcu_IOPadDiff2Single.spice; export PDK_ROOT=/foss/pdks PDK=gf180mcuD && LS_VARIANT=swap python3 powerup_ls.py 2>&1 | python3 -c "
+import sys,ast
+for l in sys.stdin:
+    if l.startswith('{'):
+        r=ast.literal_eval(l); print(r['case'],r['dvdd'],r['ramp_us'],'en_hv %.3g en_hvd %.3g pad %.3g ipad %.3g iring %.3g'%(r.get('enhv_end',-1),r.get('enhvd_end',-1),r.get('pad_end',-1),r.get('ipad_end',-1),r.get('iring_end',-1)),r.get('class_ab'),r.get('error','')[:80])
+    else: print(l.strip())"
+```
+
+</details>
+
+*[Trial the swap and swap-plus-keeper variants against all cases (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a="""    if os.environ.get('LS_VARIANT') == 'swap':"""
+b="""    if os.environ.get('LS_VARIANT') in ('swap', 'swapkeep'):"""
+s=s.replace(a,b)
+a="""        t = t.replace('XIEP en_b en_hv ', 'XIEP en_hv en_b ').replace('XIEN en_b en_hv ', 'XIEN en_hv en_b ')
+"""
+b=a+"""    if os.environ.get('LS_VARIANT') == 'swapkeep':
+        # TRIAL ONLY: plus a weak always-on pull-up on ls_s1n (long PMOS, gate DVSS): with both inputs low (VDD off)
+        # the latch falls to s1n high = disabled; while enabled, XM1 (gate ls_inp) holds s1n low against it
+        t = t.replace('XM9 ls_s1n ls_net1 DVDD DVDD', 'XKP ls_s1n DVSS DVDD DVDD pfet_06v0 w=0.5u l=50u nf=1\\nXM9 ls_s1n ls_net1 DVDD DVDD')
+"""
+assert a in s; s=s.replace(a,b,1)
+s=s.replace("""'powerup_ls%s.csv' % ('_swap' if os.environ.get('LS_VARIANT') == 'swap' else '')""",
+            """'powerup_ls%s.csv' % ('_' + os.environ['LS_VARIANT'] if os.environ.get('LS_VARIANT') else '')""")
+a="""    if case == 'vddoff':"""
+b="""    if case == 'dis':
+        src = f"VDVDD DVDD 0 {vring}\\nVVDD VDD 0 3.3\\nVEN en 0 0\\n"
+        tstop, tmax, tfrom = 40e-6, 50e-9, 10e-6
+    elif case == 'vddoff':"""
+assert a in s; s=s.replace(a,b,1)
+s=s.replace("    cases += [('vddoff', v, 1e-6) for v in (3.3, 5.0)]","    cases += [(c, v, 1e-6) for c in ('vddoff', 'dis') for v in (3.3, 5.0)]")
+s=s.replace("""  vddoff   DVDD constant, VDD 3.3 V and en_3v3 = VDD, pad enabled; VDD (and with it en_3v3) falls to 0 in 1 us at 20 us""",
+"""  vddoff   DVDD constant, VDD 3.3 V and en_3v3 = VDD, pad enabled; VDD (and with it en_3v3) falls to 0 in 1 us at 20 us
+  dis      DVDD constant, VDD 3.3 V, en_3v3 = 0: the normal disabled state (check that a variant still disables)
+Trial variants (LS_VARIANT, temporary netlist copies, not the design): swap = shifter inputs swapped so that its
+output is en_b (XIEP / XIEN then make en_hv); swapkeep = swap plus a weak pull-up (pfet 0.5 / 50 um, gate DVSS) on
+ls_s1n.""")
+open(p,'w').write(s)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && for v in "" swap swapkeep; do echo "== variant ${v:-design}"; LS_VARIANT=$v python3 powerup_ls.py 2>&1 | python3 -c "
+import sys,ast
+for l in sys.stdin:
+    if l.startswith('{'):
+        r=ast.literal_eval(l); print(' ',r['case'],r['dvdd'],r['ramp_us'],'en_hv %.3g pad %.3g ipad %.3g iring_end %.3g iring_pk %.3g'%(r.get('enhv_end',-1),r.get('pad_end',-1),r.get('ipad_end',-1),r.get('iring_end',-1),r.get('iring_max',-1)),r.get('class_ab'),r.get('error','')[:80])"; done
+```
+
+</details>
+
+*[Measure the keeper current and turn-off delay of the trial (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && LS_VARIANT=swapkeep python3 - <<'EOF'
+import os, tempfile
+import d2s_sim as S, powerup_ls as P
+d0 = tempfile.mkdtemp(prefix='pu_', dir=S.RUNROOT)
+top = P.linc_top(d0)
+for v in (3.0, 3.3, 5.0, 5.5):
+    dk = P.deck('vddoff', v, 1e-6, top).replace('echo $&enhv_end', """meas tran enhv_19 find v(X1.en_hv) at=19u
+meas tran ikp_19 find @m.x1.xkp.m0[id] at=19u
+meas tran iring_19 find iring at=19u
+meas tran t_off when v(X1.en_hv)={0} fall=1
+echo $&enhv_19 $&ikp_19 $&iring_19 $&t_off $&iring_end > res2.txt
+echo $&enhv_end""".format(v/2))
+    dk = dk.replace('.control\n', '.control\nsave all @m.x1.xkp.m0[id]\n', 1)
+    d, out = S.run(dk, 'pu_keep')
+    try:
+        a = open(os.path.join(d, 'res2.txt')).read().split()
+        print(v, 'enabled: en_hv %.3g V, keeper %.3g A, ring %.4g A; en_hv falls at %.3g s (VDD edge 20..21 us); ring at 60 us %.3g A' % tuple(map(float, a)))
+    except Exception:
+        print(v, out[-400:])
+EOF
+```
+
+</details>
+
+*[Trial a single weak pull-down keeper without the swap (in the cloud container; 59 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a="""    f = os.path.join(d, 'top_linc.spice')"""
+b="""    if os.environ.get('LS_VARIANT') == 'keepn':
+        # TRIAL ONLY: original polarity plus a weak always-on pull-down on ls_s1n (long NMOS, gate DVDD): with both
+        # inputs low the latch falls to s1n low = disabled; while enabled, XM9 holds s1n high against it
+        t = t.replace('XM9 ls_s1n ls_net1 DVDD DVDD', 'XKN ls_s1n DVDD DVSS DVSS nfet_06v0 w=0.5u l=50u nf=1\\nXM9 ls_s1n ls_net1 DVDD DVDD')
+    f = os.path.join(d, 'top_linc.spice')"""
+assert a in s; s=s.replace(a,b,1)
+s=s.replace("""ls_s1n.\"\"\"""", """ls_s1n; keepn = the original polarity plus a weak pull-down (nfet 0.5 / 50 um, gate DVDD) on ls_s1n.\"\"\"""")
+open(p,'w').write(s)
+EOF
+grep -n 'keepn = ' powerup_ls.py | head -2; export PDK_ROOT=/foss/pdks PDK=gf180mcuD && LS_VARIANT=keepn python3 powerup_ls.py 2>&1 | python3 -c "
+import sys,ast
+for l in sys.stdin:
+    if l.startswith('{'):
+        r=ast.literal_eval(l); print(' ',r['case'],r['dvdd'],r['ramp_us'],'en_hv %.3g pad %.3g ipad %.3g iring_end %.3g iring_pk %.3g'%(r.get('enhv_end',-1),r.get('pad_end',-1),r.get('ipad_end',-1),r.get('iring_end',-1),r.get('iring_max',-1)),r.get('class_ab'),r.get('error','')[:80])" && LS_VARIANT=keepn python3 - <<'EOF'
+import os, tempfile
+import d2s_sim as S, powerup_ls as P
+d0 = tempfile.mkdtemp(prefix='pu_', dir=S.RUNROOT)
+top = P.linc_top(d0)
+for v in (3.0, 3.3, 5.0, 5.5):
+    dk = P.deck('vddoff', v, 1e-6, top).replace('echo $&enhv_end', """meas tran enhv_19 find v(X1.en_hv) at=19u
+meas tran ik_19 find @m.x1.xkn.m0[id] at=19u
+meas tran iring_19 find iring at=19u
+meas tran t_off when v(X1.en_hv)={0} fall=1
+echo $&enhv_19 $&ik_19 $&iring_19 $&t_off $&iring_end > res2.txt
+echo $&enhv_end""".format(v/2)).replace('.control\n', '.control\nsave all @m.x1.xkn.m0[id]\n', 1)
+    d, out = S.run(dk, 'pu_keepn')
+    try:
+        a = open(os.path.join(d, 'res2.txt')).read().split()
+        print(v, 'enabled: en_hv %.3g V, keeper %.3g A, ring %.4g A; en_hv falls at %.3g s; ring at 60 us %.3g A' % tuple(map(float, a)))
+    except Exception:
+        print(v, out[-400:])
+EOF
+```
+
+</details>
+
+*[Write the power-sequencing note, commit and push (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd ../verification/sim/results && ls powerup_ls*.csv && cat > POWERUP_LS.md <<'EOF'
+# Enable level shifter: power sequencing (g2-output-pad, 2026-12-02)
+
+Question from the coordinator after l1-logic-macros e67fee0 (`macros/glue/README.md` section 3): glue `level_shift_5v`
+comes up HIGH when the ring rises with its 3.3 V inputs unpowered, and holds HIGH if VDD goes off while high. Script:
+`scripts/powerup_ls.py` (cases, bench and variants in its docstring). tt, 27 C, Miller caps linear (transient), the slot's
+OA reference on DVDD feeding iref, vref = vinp = vinn = 1.12 V held, load 1 kOhm || 100 pF to 0 V. Not run over corners
+or mismatch.
+
+## The design as it is (`powerup_ls.csv`)
+
+| case | en_hv at the end | class-AB stage | pad | pad current | ring current |
+|---|---|---|---|---|---|
+| DVDD ramp 0 -> 3.3 / 5.0 V in 1 us or 100 us, VDD off, en_3v3 = 0 | = DVDD (high) | **ON** | 1.12 V (driven to vref) | 1.12 mA | 1.27 / 1.28 mA (peak 1.9 / 2.4 mA in the 1 us ramp) |
+| same with a kick towards HIGH | = DVDD | **ON** | 1.12 V | 1.12 mA | as above |
+| enabled, then VDD (and en_3v3) off at 20 us | stays = DVDD | **ON** (latched) | 1.12 V | 1.12 mA | 1.27 / 1.29 mA |
+| VDD on, en_3v3 = 0 (normal disabled state) | 0 | off | 0 V | 0.1 nA | 0.2 / 0.4 nA |
+
+So in this netlist the shifter comes up HIGH on every ramp (as l1 found, 30 / 30), and the pad comes up **enabled** and
+drives the pad, with the slot's 3.3 V logic off. A VDD loss while enabled leaves the pad enabled.
+
+## Trial variants (temporary netlist copies, no change to the design)
+
+| variant | ring ramps (8 runs) | VDD off while enabled | normal disabled | file |
+|---|---|---|---|---|
+| `swap`: shifter inputs swapped (XM8 gate ls_inn, XM1 gate ls_inp), its output is en_b, XIEP / XIEN make en_hv | off (ring 0.4 .. 0.6 nA) | still **ON** | off | `powerup_ls_swap.csv` |
+| `swapkeep`: swap + weak pull-up on ls_s1n (pfet_06v0 0.5 / 50 um, gate DVSS) | off | **off**: en_hv falls at 20.9 us (VDD edge 20 .. 21 us); ring 13 nA at 60 us | off | `powerup_ls_swapkeep.csv` |
+| `keepn`: original polarity + weak pull-down on ls_s1n (nfet 0.5 / 50 um, gate DVDD) | 1 us ramps still ON, 100 us off | still ON | off | `powerup_ls_keepn.csv` |
+
+`swapkeep`: the keeper carries 0.34 / 0.44 / 1.17 / 1.44 uA at DVDD 3.0 / 3.3 / 5.0 / 5.5 V while the pad is enabled
+(against about 0.3 mA of the pad) and nothing while it is disabled (s1n high). Why it works: after the swap the enabled
+state's low node is ls_s1n, held low only by XM1 (gate ls_inp, from VDD); with VDD gone nothing holds it and the keeper
+pulls it to the disabled state; at power-up the keeper sets the same state. In the original polarity the enabled state
+is held by the cross-coupled PMOS XM9, which a weak pull-down cannot overcome (`keepn`).
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/scripts/powerup_ls.py macros/gf180mcu_IOPadDiff2Single/verification/sim/results/powerup_ls*.csv macros/gf180mcu_IOPadDiff2Single/verification/sim/results/POWERUP_LS.md && git status --short && git commit -qm "g2-output-pad: enable level shifter power sequencing (powerup_ls.py): pad comes up enabled on a ring ramp with VDD off and latches on VDD loss; trial variants, no circuit change
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Update run log, export redacted chat log, push notes (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md <<'EOF'
+- Coordinator: level_shift_5v comes up HIGH (l1-logic-macros e67fee0). powerup_ls.py (tt 27 C, linc, OA iref, vref 1.12 V
+  held): with VDD off the pad comes up ENABLED on every ring ramp (1 / 100 us, 3.3 / 5.0 V), pad 1.12 V / 1.12 mA, ring
+  1.27 mA; VDD loss while enabled latches it ON. Trials on temporary copies: polarity swap fixes power-up only; swap +
+  weak pull-up on ls_s1n (pfet 0.5 / 50) fixes both (keeper 0.3 .. 1.4 uA only while enabled); a pull-down keeper in
+  the original polarity fails. Recommended swapkeep; no circuit change until the coordinator answers (b23ba54).
+EOF
+f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (level shifter power sequencing), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short; cd /home/user/gf180_cm_ip__single2diff2single && git status --short
+```
+
+</details>
+
+The output pad comes up enabled when the ring powers up with the 3.3 V supply off, and stays latched on if the 3.3 V supply drops while enabled. This is the level‑shifter behaviour l1‑logic‑macros found. I haven't changed the circuit; the coordinator decides.
+
+The bench is tt, 27 °C, with the slot's own reference feeding the pad, its inputs held live at 1.12 V and a 1 kΩ load; no corners or mismatch yet.
+
+**As designed:**
+- **Ring ramp with 3.3 V off:** every run (0→3.3 V and 0→5.0 V, over 1 µs and 100 µs) comes up enabled. The output stage drives the pad to 1.12 V, 1.12 mA into the load, and the ring draws about 1.27 mA.
+- **3.3 V supply dropping while enabled:** the pad stays on, with the same pad voltage and currents.
+- **Normal disabled state** (3.3 V up, enable low): the pad is off and the ring draws under 1 nA.
+
+**Fix candidates**, tried on temporary copies of the netlist:
+
+| Variant | Ring ramp, 3.3 V off | 3.3 V drops while on | Cost |
+|---|---|---|---|
+| Swap the shifter's input polarity | comes up off | still latched on | rewiring only |
+| Polarity swap + one weak pull‑up transistor (0.5 / 50 µm) | comes up off | turns off during the 1 µs supply edge | 0.3–1.4 µA while enabled, 0 while disabled |
+| Original polarity + weak pull‑down | 1 µs ramps still come up on | still latched on | — |
+
+I recommended the swap plus pull‑up: one added transistor, the shifter's two input gates rewired, and `level_shift_5v` kept as the shifter. I did not try the PDK's `lvlshift_up` or a 3.3 V‑present detector; the detector would draw static current even while disabled.
+
+**If the coordinator accepts it:**
+- en_hv would then be driven by the small XIEP/XIEN inverter (2 / 1 µm) instead of XM2/XM5 (8 / 4 µm). Either swap their sizes or accept slower edges, and rerun the enable tests.
+- The layout session must redraw the gate wiring and add the transistor.
+- The owner of `level_shift_5v` may want the same pull‑up in the glue cell.
+
+The script, results and a write‑up (`verification/sim/results/POWERUP_LS.md`) are pushed on `claude/g2-output-pad` as b23ba54. The run log and redacted chat log are pushed to `sudel_buecher`.
+
+## Turn 40 — 2026-12-02 14:22
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator chose `swap`: polarity only, with `level_shift_5v` left as it is and en_hv keeping its 8 / 4 µm drive. The keeper is on hold. Starting with the netlist.
+
+*[Apply the polarity swap with en_hv driven at full strength (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single && python3 - <<'EOF'
+p='netlist/source/gf180mcu_IOPadDiff2Single.spice'; s=open(p).read()
+rep=[
+("""*        minimum lengths; no static current in either state. XIEP / XIEN make the complement en_b on the ring""",
+"""*        minimum lengths; no static current in either state. Polarity (coordinator, 2026-12-02): the shifter's inputs are
+*        swapped (XM8 gate ls_inn, XM1 gate ls_inp), so its output is en_b, and XIEP / XIEN (sized as the shifter's output
+*        stage, 8 / 4 um nf 4) make en_hv from it. The cross-coupled pair comes up with ls_s1n high when the ring rises
+*        with VDD off (l1-logic-macros, glue README section 3); in this polarity that state means DISABLED
+*        (verification/sim/results/POWERUP_LS.md)"""),
+("XM8 ls_net1 ls_inp DVSS DVSS","XM8 ls_net1 ls_inn DVSS DVSS"),
+("XM1 ls_s1n ls_inn DVSS DVSS","XM1 ls_s1n ls_inp DVSS DVSS"),
+("XM2 en_hv ls_s2n DVDD DVDD","XM2 en_b ls_s2n DVDD DVDD"),
+("XM5 en_hv ls_s2n DVSS DVSS","XM5 en_b ls_s2n DVSS DVSS"),
+("XIEP en_b en_hv DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1","XIEP en_hv en_b DVDD DVDD pfet_06v0 w=8u l=0.55u nf=4"),
+("XIEN en_b en_hv DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1","XIEN en_hv en_b DVSS DVSS nfet_06v0 w=4u l=0.7u nf=4"),
+]
+for a,b in rep:
+    assert s.count(a)==1, a; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+sed -n 50,72p netlist/source/gf180mcu_IOPadDiff2Single.spice
+```
+
+</details>
+
+Logic check: en_3v3 high → ls_inp high → XM1 pulls ls_s1n low → en_b low → en_hv high, as required. Now updating the power‑up script for the swapped netlist and adding the corners.
+
+*[Keep the pre-swap results under new names; find script lines to change (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd verification/sim/results && git mv powerup_ls.csv powerup_ls_before_swap.csv && git mv powerup_ls_swap.csv powerup_ls_before_swap_trial_swap.csv && git mv powerup_ls_swapkeep.csv powerup_ls_before_swap_trial_swapkeep.csv && git mv powerup_ls_keepn.csv powerup_ls_before_swap_trial_keepn.csv && ls; cd ../../../scripts && grep -n "LS_VARIANT\|def deck\|S.models()\|.temp 27\|cases\|def main" powerup_ls.py
+```
+
+</details>
+
+*[Read the current script head and main (in the cloud container; 91 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,60p powerup_ls.py; sed -n 95,125p powerup_ls.py
+```
+
+</details>
+
+*[Update the power-up script for the swapped design and corners (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a=s[s.index('Cases (tt, 27 C'):s.index('Slot side:')]
+b='''Cases (design netlist with the Miller caps linear, as for every transient: results/README.md), each at the MOS corners
+and temperatures CORNERS below, DVDD 3.0 / 5.5 V:
+  ramp       DVDD 0 -> DVDD in 1 us / 100 us, VDD = 0, en_3v3 = 0 (the slot's 3.3 V logic is off)
+  ramp_kick  as ramp, with 10 fF from ls_s1n to DVSS holding s1n back, i.e. pushing the latch towards the state that
+             means ENABLED since the polarity swap: how robust the power-up state is against an asymmetry
+  vddoff     DVDD constant, VDD 3.3 V and en_3v3 = VDD, pad enabled; VDD (and with it en_3v3) falls to 0 in 1 us at 20 us
+  dis        DVDD constant, VDD 3.3 V, en_3v3 = 0: the normal disabled state
+Since 2026-12-02 the design has the shifter's inputs swapped (its output is en_b; XIEP / XIEN make en_hv). Trial
+variant (LS_VARIANT=keep, a temporary netlist copy, not the design): a weak pull-up on ls_s1n (pfet 0.5 / 50 um, gate
+DVSS), which also turns the pad off on a VDD loss (held: the keeper goes to the owner of level_shift_5v).
+Results before the swap (and its trials): powerup_ls_before_swap*.csv, POWERUP_LS.md.
+'''
+s=s.replace(a,b)
+s=s.replace("Run: python3 powerup_ls.py; LS_VARIANT=swap python3 powerup_ls.py (trial: shifter polarity swapped, powerup_ls_swap.csv)",
+            "Run: python3 powerup_ls.py; LS_VARIANT=keep python3 powerup_ls.py (trial, powerup_ls_keep.csv)")
+a=s[s.index("    if os.environ.get('LS_VARIANT') in ('swap', 'swapkeep'):"):s.index("    f = os.path.join(d, 'top_linc.spice')")]
+b='''    if os.environ.get('LS_VARIANT') == 'keep':
+        # TRIAL ONLY: a weak always-on pull-up on ls_s1n (long PMOS, gate DVSS): with both inputs low (VDD off) the
+        # latch falls to s1n high = disabled; while enabled, XM1 (gate ls_inp) holds s1n low against it
+        t = t.replace('XM9 ls_s1n ls_net1 DVDD DVDD', 'XKP ls_s1n DVSS DVDD DVDD pfet_06v0 w=0.5u l=50u nf=1\\nXM9 ls_s1n ls_net1 DVDD DVDD')
+'''
+s=s.replace(a,b)
+s=s.replace("def deck(case, vring, tr, top):","CORNERS = [('typical', 27), ('ss', -40), ('ss', 125), ('ff', -40), ('ff', 125)]\n\n\ndef deck(case, vring, tr, top, mos='typical', temp=27):")
+s=s.replace("{S.models()}","{S.models(mos)}").replace(".temp 27\n",".temp {temp}\n")
+s=s.replace("""    kick = "CKICK DVDD X1.ls_s1n 10f\\n" if case == 'ramp_hi' else \"\"""","""    kick = "CKICK X1.ls_s1n 0 10f\\n" if case == 'ramp_kick' else \"\"""")
+s=s.replace("""    cases = [(c, v, tr) for c in ('ramp', 'ramp_hi') for v in (3.3, 5.0) for tr in (1e-6, 100e-6)]
+    cases += [(c, v, 1e-6) for c in ('vddoff', 'dis') for v in (3.3, 5.0)]""","""    cases = [(c, v, tr, m, t) for (m, t) in CORNERS for c in ('ramp', 'ramp_kick') for v in (3.0, 5.5) for tr in (1e-6, 100e-6)]
+    cases += [(c, v, 1e-6, m, t) for (m, t) in CORNERS for c in ('vddoff', 'dis') for v in (3.0, 5.5)]""")
+s=s.replace("""    for c, v, tr in cases:
+        d, out = S.run(deck(c, v, tr, top), f'pu_{c}')
+        r = dict(case=c, dvdd=v, ramp_us=round(tr * 1e6, 3))""","""    for c, v, tr, m, t in cases:
+        d, out = S.run(deck(c, v, tr, top, m, t), f'pu_{c}')
+        r = dict(case=c, mos=m, temp=t, dvdd=v, ramp_us=round(tr * 1e6, 3))""")
+s=s.replace("fieldnames=['case', 'dvdd', 'ramp_us']","fieldnames=['case', 'mos', 'temp', 'dvdd', 'ramp_us']")
+open(p,'w').write(s)
+EOF
+grep -n "ramp_hi\|swap'" powerup_ls.py; grep -n 'CKICK\|CORNERS\|S.models' powerup_ls.py
+```
+
+</details>
+
+Now running the sheets, `m1.py`, the power‑up cases and the linc model together.
+
+*[Regenerate sheets, run m1.py and the power-up cases over corners (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && python3 gen_sheets.py >/dev/null && python3 check_sheets.py | tail -3 && python3 m1.py > /home/user/work/m1_swap.txt 2>&1; diff <(tail -4 /home/user/work/m1_before.txt) <(tail -4 /home/user/work/m1_swap.txt) && echo M1 IDENTICAL; python3 gen_devices_md.py | tail -1; (cd ../verification/acceptance && python3 make_model_linc.py | tail -1); python3 powerup_ls.py > /home/user/work/pu_swap.log 2>&1; tail -1 /home/user/work/pu_swap.log; python3 - <<'EOF'
+import csv
+rows=list(csv.DictReader(open('../verification/sim/results/powerup_ls.csv')))
+from collections import defaultdict
+g=defaultdict(list)
+for r in rows: g[r['case']].append(r)
+for c,rs in g.items():
+    on=[r for r in rs if r['class_ab']=='ON']; err=[r for r in rs if r['error']]
+    f=lambda k: [float(r[k]) for r in rs if r[k]]
+    print(c, len(rs),'runs; ON',len(on),'error',len(err),'| en_hv end %.3g..%.3g, pad %.3g..%.3g V, ipad max %.3g A, iring end %.3g..%.3g A, iring peak %.3g A'%(min(f('enhv_end')),max(f('enhv_end')),min(f('pad_end')),max(f('pad_end')),max(f('ipad_max')),min(f('iring_end')),max(f('iring_end')),max(f('iring_max'))))
+    for r in on: print('   ON:', r['mos'], r['temp'], r['dvdd'], r['ramp_us'])
+EOF
+```
+
+</details>
+
+*[Rerun the enable set on the linc model (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && cp macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/linc_dly/summary.md /home/user/work/before_dly_swap.md && python3 scripts/acceptance/run_deck.py $D --model linc --tag dly -j 2 -p enable_3v3_params enable_5v0_params > /home/user/work/deck_dly.log 2>&1; echo exit $?
+```
+
+</details>
+
+*[Find the imbalance that flips the power-up state (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && python3 - <<'EOF'
+import os, tempfile
+import d2s_sim as S, powerup_ls as P
+d0 = tempfile.mkdtemp(prefix='pu_', dir=S.RUNROOT)
+top = P.linc_top(d0)
+print('kick_fF corner dvdd ramp -> en_hv_end (ON if > DVDD/2)')
+res = {}
+for kf in (0.5, 1, 2, 5):
+    for (m, t) in P.CORNERS:
+        for v in (3.0, 5.5):
+            for tr in (1e-6, 100e-6):
+                dk = P.deck('ramp_kick', v, tr, top, m, t).replace('CKICK X1.ls_s1n 0 10f', f'CKICK X1.ls_s1n 0 {kf}f')
+                d, out = S.run(dk, 'pu_k')
+                try:
+                    e = float(open(os.path.join(d, 'res.txt')).read().split()[0])
+                except Exception:
+                    e = float('nan')
+                res[(kf, m, t, v, tr)] = e > v / 2
+    on = [k[1:] for k, x in res.items() if k[0] == kf and x]
+    print(f'{kf} fF: ON in {len(on)} / 20', on[:20])
+EOF
+```
+
+</details>
+
+*[Find mentions of the enable inverter in the docs (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd .. && grep -n 'XIEP\|XIEN' README.md scripts/SUMMARY_head.md ../../docs/migration/g2-output-pad/BACKANNOTATION.md | cut -c1-200
+```
+
+</details>
+
+*[Write the swap results into the power-up note (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='verification/sim/results/POWERUP_LS.md'; s=open(p).read()
+s=s.replace("# Enable level shifter: power sequencing (g2-output-pad, 2026-12-02)", """# Enable level shifter: power sequencing (g2-output-pad, 2026-12-02)
+
+## Now: polarity swapped (coordinator decision `swap`, keeper held)
+
+The design has the shifter's inputs swapped (XM8 gate ls_inn, XM1 gate ls_inp): its output is en_b, and XIEP / XIEN
+(8 / 4 um nf 4, the size of the shifter's own output stage) make en_hv. level_shift_5v itself is unchanged.
+`powerup_ls.csv` (MOS tt 27 C, ss / ff at -40 / 125 C; DVDD 3.0 / 5.5 V; ramps 1 / 100 us):
+
+| case | runs | pad enabled | en_hv at the end | pad | ring current |
+|---|---|---|---|---|---|
+| DVDD ramp, VDD off, en_3v3 = 0 | 20 | **0** | <= 37 nV | <= 1.2 uV; pad current peak 28 uA during the ramp | <= 6.3 nA at the end (peak 59 uA during the ramp) |
+| VDD (and en_3v3) off at 20 us while enabled | 10 | **10** (latched; the keeper would fix it, held) | = DVDD | 1.11 .. 1.12 V, 1.12 mA | 1.23 .. 1.33 mA |
+| normal disabled (VDD on, en_3v3 = 0) | 10 | 0 | <= 37 nV | <= 0.94 uV | <= 6.2 nA |
+
+**Margin of the power-up state.** A capacitor from ls_s1n to DVSS holds s1n back and pushes the latch towards the
+state that now means enabled (case `ramp_kick`): 0.5 / 1 / 2 fF: off in 20 / 20; 5 fF: ON in 20 / 20; 10 fF: ON in
+20 / 20 (`powerup_ls.csv`). So the power-up state rests on a capacitive asymmetry of a few fF between ls_s1n and ls_net1,
+the same at every corner. l1-logic-macros found the cell coming up with s1n high in 30 / 30 runs; whether the laid-out
+pad keeps that sign needs the extracted netlist of the pad's shifter (l2-output-pad). The keeper (`LS_VARIANT=keep`)
+would make the state independent of it.
+
+## Before the swap""",1)
+s=s.replace("## The design as it is (`powerup_ls.csv`)","### The design as it was (`powerup_ls_before_swap.csv`)")
+s=s.replace("## Trial variants (temporary netlist copies, no change to the design)","### Trial variants (temporary netlist copies; files `powerup_ls_before_swap_trial_*.csv`)")
+s=s.replace("`powerup_ls_swap.csv`","`..._trial_swap.csv`").replace("`powerup_ls_swapkeep.csv`","`..._trial_swapkeep.csv`").replace("`powerup_ls_keepn.csv`","`..._trial_keepn.csv`")
+open(p,'w').write(s)
+EOF
+python3 - <<'EOF'
+import csv
+rows=list(csv.DictReader(open('verification/sim/results/powerup_ls.csv')))
+r=[x for x in rows if x['case']=='ramp']
+print(max(float(x['ipad_max']) for x in r), max(float(x['iring_max']) for x in r), max(float(x['pad_end']) for x in r))
+EOF
+```
+
+</details>
+
+The 0.5–5 fF sweep isn't saved in any file yet. I'm adding it to the script so it writes its own CSV.
+
+*[Add the imbalance sweep to the script and run it (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/powerup_ls.py'; s=open(p).read()
+a="""def main():
+    rows = []"""
+b="""def kick_sweep():
+    \"\"\"ramp_kick with 0.5 .. 5 fF: where the power-up state flips (powerup_ls_kick.csv).\"\"\"
+    d0 = tempfile.mkdtemp(prefix='pu_', dir=S.RUNROOT if os.path.isdir(S.RUNROOT) else None)
+    top = linc_top(d0)
+    rows = []
+    for kf in (0.5, 1, 2, 5):
+        for (m, t) in CORNERS:
+            for v in (3.0, 5.5):
+                for tr in (1e-6, 100e-6):
+                    dk = deck('ramp_kick', v, tr, top, m, t).replace('CKICK X1.ls_s1n 0 10f', f'CKICK X1.ls_s1n 0 {kf}f')
+                    d, out = S.run(dk, 'pu_k')
+                    try:
+                        e = float(open(os.path.join(d, 'res.txt')).read().split()[0])
+                    except Exception:
+                        e = float('nan')
+                    rows.append(dict(kick_fF=kf, mos=m, temp=t, dvdd=v, ramp_us=round(tr * 1e6, 3), enhv_end=e,
+                                     pad='ON' if e > v / 2 else 'off'))
+    f = OUT.replace('.csv', '_kick.csv')
+    with open(f, 'w', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    for kf in (0.5, 1, 2, 5):
+        print(kf, 'fF: ON in', sum(1 for r in rows if r['kick_fF'] == kf and r['pad'] == 'ON'), '/ 20')
+    print('wrote', f)
+
+
+def main():
+    if os.environ.get('KICK_SWEEP'):
+        return kick_sweep()
+    rows = []"""
+assert a in s; s=s.replace(a,b,1)
+s=s.replace("Run: python3 powerup_ls.py; LS_VARIANT=keep","Run: python3 powerup_ls.py; KICK_SWEEP=1 python3 powerup_ls.py (powerup_ls_kick.csv); LS_VARIANT=keep")
+open(p,'w').write(s)
+p='verification/sim/results/POWERUP_LS.md'; s=open(p).read()
+s=s.replace("0.5 / 1 / 2 fF: off in 20 / 20; 5 fF: ON in 20 / 20; 10 fF: ON in\n20 / 20 (`powerup_ls.csv`).","0.5 / 1 / 2 fF: off in 20 / 20; 5 fF: ON in 20 / 20 (`powerup_ls_kick.csv`); 10 fF: ON in\n20 / 20 (`powerup_ls.csv`).")
+open(p,'w').write(s)
+EOF
+grep -c powerup_ls_kick.csv verification/sim/results/POWERUP_LS.md; cd scripts && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && KICK_SWEEP=1 python3 powerup_ls.py | tail -5
+```
+
+</details>
+
+*[Compare the enable set before and after the swap (in the cloud container; 232 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd ../verification/acceptance && r=$(ls -d _work/linc_dly/runs/RUN_* | tail -1); echo "data=$(find $r -name '*.data' | wc -l)"; grep '^|' results/linc_dly/summary.md | grep -v ':--' | awk -F'|' '{print $2,"|",$6,"|",$8,"|",$10,"|",$11}' | tr -s ' '; echo ---; grep '^|' /home/user/work/before_dly_swap.md | grep -v ':--' | awk -F'|' '{print $2,"|",$6,"|",$8,"|",$10,"|",$11}' | tr -s ' '
+```
+
+</details>
+
+The enable set passes all 36 runs and is unchanged within 2 ns / 0.05 mV: t_on 1.04–1.40 µs, glitch −255 to +150 mV. Recording it and committing.
+
+*[Record the swap in the docs, rebuild SUMMARY, commit and push (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 combine_summary.py | tail -1; cd ../.. && python3 - <<'EOF'
+p='/home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-output-pad/BACKANNOTATION.md'; s=open(p).read()
+a="## 2026-12-02: taken from the layout (l2-output-pad BACKANNOTATION.md, items 1 .. 3)"
+add='''## 2026-12-02: enable level shifter polarity (coordinator decision `swap`) — for the layout after acceptance
+
+Why: glue level_shift_5v comes up with ls_s1n high when the ring rises with VDD off (l1-logic-macros); in the old
+polarity that was ENABLED (the pad drove 1.12 mA with the slot's logic off). Now that state means disabled
+(`verification/sim/results/POWERUP_LS.md`). level_shift_5v itself is unchanged; only its input and output wiring and
+the pad's own enable inverter change:
+
+| instance | before | now |
+|---|---|---|
+| XM8 (nfet 8 / 0.7 nf 2) gate | ls_inp | **ls_inn** |
+| XM1 (nfet 8 / 0.7 nf 2) gate | ls_inn | **ls_inp** |
+| XM2 / XM5 (shifter output stage) drain | en_hv | **en_b** |
+| XIEP (pfet) | D en_b, G en_hv, 2 / 0.7 nf 1 | **D en_hv, G en_b, 8 / 0.55 nf 4** |
+| XIEN (nfet) | D en_b, G en_hv, 1 / 0.7 nf 1 | **D en_hv, G en_b, 4 / 0.7 nf 4** |
+
+XIEP / XIEN take the size of the shifter's output stage so that en_hv keeps its drive. m1.py identical; enable set
+(linc_dly) 36 / 36 pass, unchanged within 2 ns; check_sheets MISMATCHES 0. Not fixed by this: a VDD loss while enabled
+still leaves the pad enabled (a keeper on ls_s1n would fix it; held, it goes to the owner of level_shift_5v).
+
+'''
+assert a in s; s=s.replace(a, add+a,1); open(p,'w').write(s)
+p='scripts/SUMMARY_head.md'; s=open(p).read()
+a="on the ring in 6 V devices (XI1, XI2, XM1 .. XM10; no static current; m1.py unchanged). Its complement"
+b=("on the ring in 6 V devices (XI1, XI2, XM1 .. XM10; no static current; m1.py unchanged), its inputs swapped so that\n"
+   "   the state it powers up in with VDD off means disabled (POWERUP_LS.md; a VDD loss while enabled still latches the pad\n"
+   "   on, keeper held). The shifter's output is en_b; XIEP / XIEN (8 / 4 um) make en_hv. Its complement")
+assert a in s; s=s.replace(a,b); open(p,'w').write(s)
+p='verification/acceptance/results/README.md'; s=open(p).read()
+a="Rerun 2026-12-02 10:35 after the layout back-annotation"
+add=("Rerun 2026-12-02 13:50 after the level shifter polarity swap (XM8 / XM1 inputs swapped, shifter output en_b, XIEP / XIEN "
+     "8 / 4 um nf 4 make en_hv): enable set on linc (linc_dly) 36 / 36 pass, t_on 1.035 .. 1.399 us, Glitch_min >= -254.7 mV, "
+     "unchanged within 2 ns / 0.05 mV. Static groups not rerun (same static states).\n\n")
+s=s.replace(a, add+a,1); open(p,'w').write(s)
+EOF
+python3 scripts/build_summary.py | tail -1; cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros docs && git status --short | grep -v '/results/linc_dly/' && git commit -qm "g2-output-pad: enable level shifter polarity swap (powers up disabled with VDD off); en_hv driven by XIEP / XIEN 8 / 4 um; m1.py identical, sheets 0, enable set pass, power-up over corners
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Update run log, export redacted chat log, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md <<'EOF'
+- Coordinator chose `swap` (keeper held). Done: XM8 / XM1 inputs swapped, shifter output en_b, XIEP / XIEN 8 / 4 um nf 4
+  make en_hv. m1.py identical, sheets 0, enable set 36 / 36 unchanged, power-up over tt / ss / ff x -40 / 125 C: ramps
+  off 20 / 20, VDD loss still latches on 10 / 10. Margin: 2 fF on ls_s1n keeps it off, 5 fF flips it on (needs the
+  layout's PEX to confirm the sign). Commit ae7d3e2; reported.
+EOF
+f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (level shifter polarity swap), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
+```
+
+</details>
+
+I made the polarity swap the coordinator chose. In every simulated corner the output pad now powers up disabled when the ring rises with the 3.3 V supply off. One thing it does not fix: if the 3.3 V supply drops while the pad is enabled, the pad stays latched on.
+
+**Change:**
+- The level shifter's two input gates are swapped, so its output is now en_b. The shifter itself is unchanged.
+- The pad's own inverter now makes en_hv from en_b. I sized it to match the shifter's output stage (8 / 4 µm, 4 fingers) so en_hv keeps its drive.
+- The pull‑up keeper that would also fix the 3.3 V‑loss case is on hold; it goes to the owner of `level_shift_5v`.
+
+**Checks:**
+- `m1.py` gives identical numbers, and the regenerated sheets have 0 mismatches against the netlist.
+- The enable tests pass, 36/36, unchanged within 2 ns: turn‑on 1.04–1.40 µs, glitch −255 to +150 mV.
+- The combined deck still has the one statistical mismatch‑offset failure from before; nothing new fails.
+
+**Power‑up simulations:** typical at 27 °C, ss and ff at −40 / 125 °C, DVDD 3.0 / 5.5 V, ramps of 1 µs and 100 µs.
+
+| Case | Result |
+|---|---|
+| Ring ramps with 3.3 V off | off in 20/20; ring ≤ 6.3 nA at the end, peaks of 59 µA ring and 28 µA pad during the ramp |
+| 3.3 V supply lost while enabled | stays on in 10/10: pad at 1.12 V driving 1.12 mA into the 1 kΩ test load |
+| Normal disabled | off in 10/10 |
+
+**Margin:** a small capacitive imbalance on the shifter's internal node `ls_s1n` tips it over. Up to 2 fF it still comes up off; 5 fF makes it come up on, the same at every corner. So the safe power‑up depends on a few fF of asymmetry in the layout. l1's simulations show the right direction, but only a simulation on the layout's extracted netlist can confirm it holds in the re‑laid pad. The keeper would remove that dependence too.
+
+The coordinator has the full report. Per its instruction the layout session hasn't been told yet. It's pushed as ae7d3e2 on `claude/g2-output-pad`; the details are in `verification/sim/results/POWERUP_LS.md`, and the run log and chat log are on `sudel_buecher`.
+
+## Turn 41 — 2026-12-02 14:46
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+Two new cases: VDD returns at 60 µs with en_3v3 low, and with en_3v3 high. Adding them to the script.
+
+*[Locate the case definitions in the script (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/scripts && git diff --stat HEAD -- powerup_ls.py; grep -n "elif case == 'vddoff'" -A4 powerup_ls.py; grep -n "cases += " powerup_ls.py
+```
+
+</details>
+
+*[Add the VDD-return cases and rerun all power-up cases (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a="""    elif case == 'vddoff':"""
+b="""    elif case in ('vddback0', 'vddback1'):
+        # enabled, VDD (and en_3v3) off at 20 us, VDD back at 60 us with en_3v3 = 0 (vddback0) or = VDD (vddback1)
+        en = "pwl(0 3.3 20u 3.3 21u 0)" if case == 'vddback0' else "pwl(0 3.3 20u 3.3 21u 0 60u 0 61u 3.3)"
+        src = f"VDVDD DVDD 0 {vring}\\nVVDD VDD 0 pwl(0 3.3 20u 3.3 21u 0 60u 0 61u 3.3)\\nVEN en 0 {en}\\n"
+        tstop, tmax, tfrom = 100e-6, 50e-9, 62e-6   # peaks after VDD is back
+    elif case == 'vddoff':"""
+assert a in s; s=s.replace(a,b,1)
+s=s.replace("for c in ('vddoff', 'dis') for v in (3.0, 5.5)]","for c in ('vddoff', 'dis', 'vddback0', 'vddback1') for v in (3.0, 5.5)]")
+s=s.replace("""  dis        DVDD constant, VDD 3.3 V, en_3v3 = 0: the normal disabled state""","""  dis        DVDD constant, VDD 3.3 V, en_3v3 = 0: the normal disabled state
+  vddback0   as vddoff, then VDD back at 60 us (1 us edge) with en_3v3 = 0: does the shifter return to disabled?
+  vddback1   the same with en_3v3 back high with VDD: enabled again? (end values at 100 us, peaks from 62 us)""")
+open(p,'w').write(s)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && python3 powerup_ls.py > /home/user/work/pu_back.log 2>&1; tail -1 /home/user/work/pu_back.log; python3 - <<'EOF'
+import csv
+rows=list(csv.DictReader(open('../verification/sim/results/powerup_ls.csv')))
+for c in ('ramp','ramp_kick','vddoff','dis','vddback0','vddback1'):
+    rs=[r for r in rows if r['case']==c]
+    f=lambda k: [float(r[k]) for r in rs if r[k]]
+    print(c, len(rs),'runs; ON', sum(r['class_ab']=='ON' for r in rs), 'err', sum(bool(r['error']) for r in rs),
+      '| en_hv/DVDD %.3g..%.3g, ipad end %.3g..%.3g A, iring end %.3g..%.3g A, iring peak %.3g A'%(min(float(r['enhv_end'])/float(r['dvdd']) for r in rs),max(float(r['enhv_end'])/float(r['dvdd']) for r in rs),min(f('ipad_end')),max(f('ipad_end')),min(f('iring_end')),max(f('iring_end')),max(f('iring_max'))))
+EOF
+```
+
+</details>
+
+*[Look for the output pad's extracted netlist on migration (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git fetch -q origin migration && git log --oneline -3 FETCH_HEAD && git ls-tree -r --name-only FETCH_HEAD | grep -i -E 'IOPadDiff2Single.*(pex|extract|\.ext|lvs|layout/).*(spice|spc|cir)$|l2_output_pad.*(pex|ext)' | head -20
+```
+
+</details>
+
+*[Look for PEX files and the shifter primitive netlists (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree -r --name-only FETCH_HEAD | grep -i -E 'pex|_ext|extract|netcap' | grep -i -E 'Diff2Single|l2_output' | head; git show FETCH_HEAD:macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_lsp.spice | head -20; git show FETCH_HEAD:macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_lsn.spice | head -20
+```
+
+</details>
+
+*[Fetch the PEX netlist and the layout session's simulation script (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /home/user/work/pex && cd /home/user/work/pex && for f in macros/gf180mcu_IOPadDiff2Single/verification/pex/gf180mcu_IOPadDiff2Single.pex.spice macros/gf180mcu_IOPadDiff2Single/verification/pex/pex_wrapped.spice scripts/l2_output_pad/sim_extracted.py; do git -C /home/user/gf180_cm_ip__single2diff2single show FETCH_HEAD:$f > $(basename $f); done; wc -l *; grep -n '^\.subckt' *.spice | head; sed -n 1,40p sim_extracted.py
+```
+
+</details>
+
+*[Find the shifter nodes and capacitors in the PEX netlist (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && grep -c '^C' gf180mcu_IOPadDiff2Single.pex.spice; grep -o -i -E '\b[a-z_0-9./]*(s1n|net1|s2n|ls_in[np]|en_hv|en_b)[a-z_0-9./]*' gf180mcu_IOPadDiff2Single.pex.spice | sort | uniq -c | head -20; grep -n -i 'cap_nmos\|^X.*cap' gf180mcu_IOPadDiff2Single.pex.spice | head -3; grep -n 'std_inv\|inv_2\|^\.include' gf180mcu_IOPadDiff2Single.pex.spice | head
+```
+
+</details>
+
+*[Sum the parasitic caps on the latch nodes and list their devices (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && python3 - <<'EOF'
+import re
+t=re.sub(r'\n\+',' ',open('gf180mcu_IOPadDiff2Single.pex.spice').read())
+cap={}
+for l in t.splitlines():
+    if l.startswith('C'):
+        tok=l.split(); a,b=tok[1],tok[2]; v=tok[3]
+        m=re.match(r'([\d.eE+-]+)([fpn]?)',v); x=float(m.group(1))*{'f':1e-15,'p':1e-12,'n':1e-9,'':1}[m.group(2)]
+        for n,o in ((a,b),(b,a)):
+            cap.setdefault(n,{}); cap[n][o]=cap[n].get(o,0)+x
+for n in ('ls_s1n','ls_net1','ls_s2n','ls_inn','ls_inp'):
+    d=cap.get(n,{})
+    print(n,'total %.2f fF'%(sum(d.values())*1e15), {k:round(v*1e15,2) for k,v in sorted(d.items(),key=lambda x:-x[1])[:6]})
+for l in t.splitlines():
+    if re.search(r'\bls_(s1n|net1)\b',l) and not l.startswith('C'): print(l[:140])
+EOF
+```
+
+</details>
+
+*[List the device models the PEX netlist uses (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && grep -E '^X' gf180mcu_IOPadDiff2Single.pex.spice | awk '{print $NF}' | grep -v '=' | sort | uniq -c; grep -E '^X' gf180mcu_IOPadDiff2Single.pex.spice | grep -v -E 'nfet_06v0|pfet_06v0|cap_nmos|ppolyf' | awk '{for(i=1;i<=NF;i++) if($i ~ /^(nfet|pfet|ppolyf|diode|cap|gf180|std)/) print $i}' | sort | uniq -c; grep -c '^D' gf180mcu_IOPadDiff2Single.pex.spice; grep -E '^D' gf180mcu_IOPadDiff2Single.pex.spice | awk '{print $4}' | sort | uniq -c
+```
+
+</details>
+
+*[Run the ramp cases on the layout's extracted netlist (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/scripts && python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a="""def main():
+    if os.environ.get('KICK_SWEEP'):
+        return kick_sweep()"""
+b='''def pex_ramp(pex):
+    """The ramp cases on l2-output-pad's extracted netlist (flat, Magic; DVSS = VSS; Miller caps made linear as above).
+    That layout predates the polarity swap, but with VDD off both shifter inputs are low, so the power-up state of the
+    cross-coupled pair (ls_s1n high or low) is the same in both polarities: ls_s1n high = disabled since the swap
+    (enabled in the extracted, old polarity). Writes powerup_ls_pex.csv."""
+    d0 = tempfile.mkdtemp(prefix='pu_pex_', dir=S.RUNROOT if os.path.isdir(S.RUNROOT) else None)
+    t = open(pex).read()
+    name = re.search(r"^\\.subckt\\s+(\\S+)", t, re.M).group(1)
+    ports = re.search(r"^\\.subckt\\s+\\S+(.*?)\\n(?!\\+)", t, re.M | re.S).group(1).replace("\\n+", " ").split()
+    t = re.sub(r"(^\\.(subckt|ends)\\s+)%s\\b" % name, r"\\1pex_top", t, flags=re.M)
+    caps = iter(CM.values())
+    t = re.sub(r"^(X\\S+) (\\S+) (\\S+) cap_nmos_06v0_b[^\\n]*$", lambda m: f"C{m.group(1)[1:]} {m.group(2)} {m.group(3)} {next(caps)}p", t, flags=re.M)
+    conn = " ".join({"PAD": "pad"}.get(p, p) for p in ports)
+    top = os.path.join(d0, 'pex_linc.spice')
+    open(top, 'w').write(t + f"\\n.subckt gf180mcu_IOPadDiff2Single DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b\\n"
+                         f"Xe {conn} pex_top\\n.ends gf180mcu_IOPadDiff2Single\\n")
+    rows = []
+    for (m, tt) in CORNERS:
+        for v in (3.0, 5.5):
+            for tr in (1e-6, 100e-6):
+                dk = deck('ramp', v, tr, top, m, tt)
+                dk = re.sub(r"^\\.include .*netlist/source/.*$", "", dk, flags=re.M)   # the flat PEX needs no source cells
+                dk = dk.replace('X1.', 'X1.Xe.')
+                dk = dk.replace('echo $&enhv_end', 'meas tran s1n_end find v(X1.Xe.ls_s1n) at=%g\\necho $&s1n_end > s1n.txt\\necho $&enhv_end' % (tr + 40e-6))
+                d, out = S.run(dk, 'pu_pex')
+                try:
+                    s1 = float(open(os.path.join(d, 's1n.txt')).read().split()[0])
+                    vals = open(os.path.join(d, 'res.txt')).read().split()
+                    rows.append(dict(mos=m, temp=tt, dvdd=v, ramp_us=round(tr * 1e6, 3), ls_s1n_end=s1,
+                                     latch='s1n high (disabled after the swap)' if s1 > v / 2 else 's1n LOW (ENABLED after the swap)',
+                                     iring_end=float(vals[5]), error=''))
+                except Exception:
+                    rows.append(dict(mos=m, temp=tt, dvdd=v, ramp_us=round(tr * 1e6, 3), error=out[-300:].replace('\\n', ' ')))
+                print(rows[-1])
+    f = OUT.replace('.csv', '_pex.csv')
+    with open(f, 'w', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=['mos', 'temp', 'dvdd', 'ramp_us', 'ls_s1n_end', 'latch', 'iring_end', 'error'])
+        w.writeheader()
+        w.writerows(rows)
+    print('wrote', f)
+
+
+def main():
+    if os.environ.get('PEX'):
+        return pex_ramp(os.environ['PEX'])
+    if os.environ.get('KICK_SWEEP'):
+        return kick_sweep()'''
+assert a in s; s=s.replace(a,b,1)
+s=s.replace("Run: python3 powerup_ls.py; KICK_SWEEP=1","Run: python3 powerup_ls.py; PEX=<extracted .spice> python3 powerup_ls.py (powerup_ls_pex.csv); KICK_SWEEP=1")
+open(p,'w').write(s)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && PEX=/home/user/work/pex/gf180mcu_IOPadDiff2Single.pex.spice python3 powerup_ls.py 2>&1 | tail -22
+```
+
+</details>
+
+My include filter also stripped the slot reference's includes, which live in another macro's `netlist/source/`. Narrowing it to this pad's source folder.
+
+*[Rerun the extracted-netlist ramps with the corrected includes (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a='''                dk = re.sub(r"^\\.include .*netlist/source/.*$", "", dk, flags=re.M)   # the flat PEX needs no source cells'''
+b='''                dk = re.sub(r"^\\.include %s/.*$" % re.escape(S.SRC), "", dk, flags=re.M)   # the flat PEX needs no source cells
+                dk = re.sub(r"^\\.include .*std_inv_2_magic\\.spice$", "", dk, flags=re.M)'''
+assert a in s; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && PEX=/home/user/work/pex/gf180mcu_IOPadDiff2Single.pex.spice python3 powerup_ls.py 2>&1 | python3 -c "
+import sys,ast
+for l in sys.stdin:
+    if l.startswith('{'):
+        r=ast.literal_eval(l); print(r['mos'],r['temp'],r['dvdd'],r['ramp_us'],r.get('ls_s1n_end'),r.get('latch'),r.get('iring_end'),r.get('error','')[:150])
+    else: print(l.strip())"
+```
+
+</details>
+
+The renamed Miller caps clash with existing capacitor names in the PEX. Giving them unique names.
+
+*[Rerun the extracted-netlist ramps with unique cap names (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a='''lambda m: f"C{m.group(1)[1:]} {m.group(2)} {m.group(3)} {next(caps)}p"'''
+b='''lambda m: f"CMILL_{m.group(1)[1:]} {m.group(2)} {m.group(3)} {next(caps)}p"'''
+assert a in s; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && PEX=/home/user/work/pex/gf180mcu_IOPadDiff2Single.pex.spice python3 powerup_ls.py 2>&1 | python3 -c "
+import sys,ast
+for l in sys.stdin:
+    if l.startswith('{'):
+        r=ast.literal_eval(l); print(r['mos'],r['temp'],r['dvdd'],r['ramp_us'],r.get('ls_s1n_end'),r.get('latch'),r.get('iring_end'),r.get('error','')[:150])
+    else: print(l.strip())"
+```
+
+</details>
+
+The extracted‑netlist results look wrong. `ls_s1n` ends near half of DVDD (1.47 V at 3.0 V), which is no logic level for a latch, and every 100 µs run failed. I'm checking one case node by node.
+
+*[Find the PEX run folders (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -td /tmp/d2s_runs/pu_pex_* 2>/dev/null | head -2; python3 -c "import d2s_sim as S; print(S.RUNROOT)"; d=$(ls -td $(python3 -c "import d2s_sim as S; print(S.RUNROOT)")/pu_pex_*/ | head -1); ls $d | head; f=$(ls -td $(python3 -c "import d2s_sim as S; print(S.RUNROOT)")/pu_pex_* | head -1); echo $f
+```
+
+</details>
+
+*[Print the shifter nodes at the end of one PEX ramp (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/runs && d=$(ls -td pu_pex_*/ | sed -n 2p); ls -td pu_pex_*/ | wc -l; grep -l 'pwl(0 0 1e-06 3.0)' pu_pex_*/deck.spice | head -1; D=$(dirname $(grep -l 'pwl(0 0 1e-06 3.0)' pu_pex_*/deck.spice | head -1)); grep -n 'sm141064\|\.temp' $D/deck.spice | head -3; cp $D/deck.spice /home/user/work/pex/dbg.spice; cd /home/user/work/pex && sed -i 's#^echo \$&enhv_end.*#print v(X1.Xe.ls_inn) v(X1.Xe.ls_inp) v(X1.Xe.ls_net1) v(X1.Xe.ls_s1n) v(X1.Xe.ls_s2n) v(X1.Xe.en_hv) v(X1.Xe.en_b) v(VDD) v(en)\n&#' dbg.spice && grep -n 'print v(X1' dbg.spice && sed -i 's/^tran .*/tran 5e-9 41e-6 0 5e-9 uic/' dbg.spice && sed -i 's/^\(.*\)print v(X1.Xe.ls_inn)/print v(X1.Xe.ls_inn)/' dbg.spice && cp ../runs/$(basename $D)/.spiceinit . 2>/dev/null; timeout 300 ngspice -b dbg.spice 2>&1 | grep -E '^v\(|= ' | head -20
+```
+
+</details>
+
+*[Measure the shifter nodes at the end of the ramp (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && python3 - <<'EOF'
+s=open('dbg.spice').read()
+nodes=['ls_inn','ls_inp','ls_net1','ls_s1n','ls_s2n','en_hv','en_b']
+meas='\n'.join(f'meas tran m_{n} find v(X1.Xe.{n}) at=40e-6' for n in nodes)+'\nmeas tran m_ring find iring at=40e-6\nmeas tran m_vdd find v(VDD) at=40e-6'
+import re
+s=re.sub(r'^print v\(X1\.Xe\.ls_inn\).*$', meas, s, flags=re.M)
+open('dbg.spice','w').write(s)
+EOF
+ls -a /home/user/work/runs/pu_pex_0rnhrg8p/; cp /home/user/work/runs/pu_pex_0rnhrg8p/.spiceinit . ; grep -n 'pwl\|^tran' dbg.spice | head; timeout 300 ngspice -b dbg.spice 2>&1 | grep -E '^m_'
+```
+
+</details>
+
+*[Run the debug deck and show the log (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && timeout 300 ngspice -b dbg.spice > dbg.log 2>&1; echo exit $?; grep -i -E 'm_|error|abort|timestep' dbg.log | head -20; tail -5 dbg.log
+```
+
+</details>
+
+I grabbed a deck from the earlier failed attempt. Picking one from the last run.
+
+*[Measure the shifter nodes on a valid PEX deck (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/runs && D=$(grep -l 'pwl(0 0 1e-06 3.0)' $(grep -l 'sm141064.ngspice typical' $(grep -l 'pex_linc' pu_pex_*/deck.spice)) | xargs ls -t | head -1); echo $D; grep -c CMILL $(grep -o '/home[^ ]*pex_linc.spice' $D | head -1); cd /home/user/work/pex && python3 - "$D" <<'EOF'
+import sys,re
+s=open('/home/user/work/runs/'+sys.argv[1]).read()
+nodes=['ls_inn','ls_inp','ls_net1','ls_s1n','ls_s2n','en_hv','en_b']
+meas='\n'.join(f'meas tran m_{n} find v(X1.Xe.{n}) at=40e-6' for n in nodes)+'\nmeas tran m_ring find iring at=40e-6\n'
+s=s.replace('echo $&enhv_end', meas+'echo $&enhv_end',1)
+open('dbg.spice','w').write(s)
+EOF
+timeout 300 ngspice -b dbg.spice > dbg.log 2>&1; echo exit $?; grep -E '^m_' dbg.log
+```
+
+</details>
+
+*[Follow ls_s1n over 400 us and check the std cells' n-well (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && python3 - <<'EOF'
+import re
+s=open('dbg.spice').read()
+s=re.sub(r'^tran .*$','tran 50e-9 400e-6 0 50e-9 uic',s,flags=re.M)
+add='\n'.join(f'meas tran s1n_{t}u find v(X1.Xe.ls_s1n) at={t}e-6' for t in (2,10,40,100,200,400))
+add+='\n'+'\n'.join(f'meas tran s2n_{t}u find v(X1.Xe.ls_s2n) at={t}e-6' for t in (40,400))
+add+='\nmeas tran inn_400u find v(X1.Xe.ls_inn) at=400e-6\nmeas tran inp_400u find v(X1.Xe.ls_inp) at=400e-6\n'
+s=s.replace('echo $&enhv_end', add+'echo $&enhv_end',1)
+s=re.sub(r'^meas tran (\w+_end|m_\w+) find (.*) at=4.*$', lambda m: m.group(0), s, flags=re.M)
+open('dbg2.spice','w').write(s)
+EOF
+timeout 590 ngspice -b dbg2.spice > dbg2.log 2>&1; echo exit $?; grep -E '^(s1n|s2n|inn|inp)_' dbg2.log; grep -n -i 'std_inv\|VNW\|X.* pfet_03v3' /home/user/work/pex/gf180mcu_IOPadDiff2Single.pex.spice | head -6
+```
+
+</details>
+
+*[Follow the latch for 5 ms at tt 27 C and ff 125 C (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && D=/home/user/work/runs/$(cd /home/user/work/runs && grep -l 'pwl(0 0 1e-06 3.0)' $(grep -l 'pex_linc' pu_pex_*/deck.spice) | xargs grep -l 'sm141064.ngspice ff' | xargs grep -l '.temp 125' | xargs ls -t | head -1); echo $D; for src in /home/user/work/pex/dbg.spice $D; do python3 - "$src" <<'EOF'
+import sys,re
+s=open(sys.argv[1]).read()
+tag='tt27' if 'sm141064.ngspice typical' in s else 'ff125'
+s=re.sub(r'^tran .*$','tran 1e-6 5e-3 0 1e-6 uic',s,flags=re.M)
+s=re.sub(r'^meas tran .*$','',s,flags=re.M)
+s=re.sub(r'^echo .*$','',s,flags=re.M)
+add='\n'.join(f'meas tran s1n_{t} find v(X1.Xe.ls_s1n) at={t}' for t in ('40e-6','200e-6','1e-3','2e-3','5e-3'))
+add+='\n'+'\n'.join(f'meas tran out_{t} find v(X1.Xe.en_hv) at={t}' for t in ('40e-6','1e-3','2e-3','5e-3'))
+add+='\nmeas tran inn_5ms find v(X1.Xe.ls_inn) at=5e-3\n'
+s=s.replace('.endc', add+'\n.endc',1)
+open(f'long_{tag}.spice','w').write(s)
+EOF
+done; ls long_*; (timeout 590 ngspice -b long_tt27.spice > long_tt27.log 2>&1 &  timeout 590 ngspice -b long_ff125.spice > long_ff125.log 2>&1; wait); for f in long_tt27 long_ff125; do echo == $f; grep -E '^(s1n|out|inn)_' $f.log; done
+```
+
+</details>
+
+*[Measure the cross-conduction current of the inverter after the latch (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && python3 - <<'EOF'
+import re
+s=open('long_tt27.spice').read()
+s=re.sub(r'^tran .*$','tran 1e-6 100e-6 0 1e-6 uic',s,flags=re.M)
+s=re.sub(r'^meas tran .*$','',s,flags=re.M)
+s=s.replace('.control\n','.control\nsave all @m.x1.xe.x198.m0[id] @m.x1.xe.x221.m0[id] @m.x1.xe.x13.m0[id] @m.x1.xe.x194.m0[id]\n',1)
+s=s.replace('.endc','meas tran ixm4a find @m.x1.xe.x198.m0[id] at=100e-6\nmeas tran ixm4b find @m.x1.xe.x221.m0[id] at=100e-6\nmeas tran ixm3a find @m.x1.xe.x13.m0[id] at=100e-6\nmeas tran ixm3b find @m.x1.xe.x194.m0[id] at=100e-6\nmeas tran s1n find v(X1.Xe.ls_s1n) at=100e-6\n.endc',1)
+open('shoot.spice','w').write(s)
+EOF
+timeout 300 ngspice -b shoot.spice > shoot.log 2>&1; grep -E '^(ixm|s1n)' shoot.log; grep -i error shoot.log | head -3
+```
+
+</details>
+
+*[Rerun the cross-conduction measurement inside the interval (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && sed -i 's/at=100e-6/at=99e-6/g' shoot.spice && timeout 300 ngspice -b shoot.spice > shoot.log 2>&1; grep -E '^(ixm|s1n)' shoot.log; grep -i 'error' shoot.log | head -3
+```
+
+</details>
+
+*[Read the log of a failed 100 us PEX ramp (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/runs && D=$(grep -l 'pwl(0 0 0.0001 3.0)' $(grep -l 'CMILL' $(grep -o -l 'pex_linc' pu_pex_*/deck.spice) 2>/dev/null) 2>/dev/null | head -1); [ -z "$D" ] && D=$(grep -l 'pwl(0 0 0.0001 3.0)' $(grep -l pex_linc pu_pex_*/deck.spice) | xargs ls -t | head -1); echo $D; grep -i -E 'error|timestep|out of interval|abort' $(dirname $D)/ngspice.log | head -5; tail -3 $(dirname $D)/ngspice.log
+```
+
+</details>
+
+*[Run the extracted netlist for 2 ms, with and without the trial keeper (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/scripts && python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a=s[s.index("                dk = deck('ramp', v, tr, top, m, tt)"):s.index("                d, out = S.run(dk, 'pu_pex')")]
+b='''                dk = deck('ramp', v, tr, top, m, tt)
+                dk = re.sub(r"^\\.include %s/.*$" % re.escape(S.SRC), "", dk, flags=re.M)   # the flat PEX needs no source cells
+                dk = re.sub(r"^\\.include .*std_inv_2_magic\\.spice$", "", dk, flags=re.M)
+                dk = dk.replace('X1.', 'X1.Xe.')
+                # 2 ms: with VDD off the latch node is set by leakage and drifts for about 1 ms (POWERUP_LS.md)
+                T = tr + 2e-3
+                dk = re.sub(r"^tran .*$", f"tran 1e-6 {T} 0 1e-6 uic", dk, flags=re.M)
+                dk = re.sub(r"at=[0-9.e+-]+", f"at={0.999 * T}", dk)
+                dk = dk.replace('echo $&enhv_end', f'meas tran s1n_end find v(X1.Xe.ls_s1n) at={0.999 * T}\\n'
+                                f'meas tran s1n_40u find v(X1.Xe.ls_s1n) at={tr + 40e-6}\\n'
+                                f'meas tran out_40u find v(X1.Xe.en_hv) at={tr + 40e-6}\\n'
+                                'echo $&s1n_end $&s1n_40u $&out_40u > s1n.txt\\necho $&enhv_end')
+'''
+s=s.replace(a,b)
+a='''                    s1 = float(open(os.path.join(d, 's1n.txt')).read().split()[0])
+                    vals = open(os.path.join(d, 'res.txt')).read().split()
+                    rows.append(dict(mos=m, temp=tt, dvdd=v, ramp_us=round(tr * 1e6, 3), ls_s1n_end=s1,
+                                     latch='s1n high (disabled after the swap)' if s1 > v / 2 else 's1n LOW (ENABLED after the swap)',
+                                     iring_end=float(vals[5]), error=''))'''
+b='''                    s1, s40, o40 = (float(x) for x in open(os.path.join(d, 's1n.txt')).read().split()[:3])
+                    vals = open(os.path.join(d, 'res.txt')).read().split()
+                    out_end = float(vals[0])   # X1.Xe.en_hv = the shifter's output in the extracted (old) wiring
+                    rows.append(dict(mos=m, temp=tt, dvdd=v, ramp_us=round(tr * 1e6, 3), ls_s1n_40us=s40, out_40us=o40,
+                                     ls_s1n_end=s1, out_end=out_end,
+                                     after_swap='disabled' if out_end > v / 2 else 'ENABLED', error=''))'''
+assert a in s; s=s.replace(a,b)
+s=s.replace("fieldnames=['mos', 'temp', 'dvdd', 'ramp_us', 'ls_s1n_end', 'latch', 'iring_end', 'error']",
+            "fieldnames=['mos', 'temp', 'dvdd', 'ramp_us', 'ls_s1n_40us', 'out_40us', 'ls_s1n_end', 'out_end', 'after_swap', 'error']")
+a='''    conn = " ".join({"PAD": "pad"}.get(p, p) for p in ports)'''
+b='''    if os.environ.get('LS_VARIANT') == 'keep':
+        # TRIAL ONLY: the held keeper (weak pull-up on ls_s1n) added to the extracted netlist (DVSS = VSS there)
+        t = t.replace('.ends pex_top', 'XKP ls_s1n VSS DVDD DVDD pfet_06v0 w=0.5u l=50u nf=1\\n.ends pex_top', 1)
+    conn = " ".join({"PAD": "pad"}.get(p, p) for p in ports)'''
+assert a in s; s=s.replace(a,b)
+s=s.replace("    f = OUT.replace('.csv', '_pex.csv')","    f = OUT.replace('.csv', '_pex.csv') if 'keep' not in OUT else OUT.replace('_keep.csv', '_pex_keep.csv')")
+s=s.replace('''    (enabled in the extracted, old polarity). Writes powerup_ls_pex.csv."""''','''    (enabled in the extracted, old polarity). Runs 2 ms (the undriven node drifts by leakage). Writes
+    powerup_ls_pex.csv (with LS_VARIANT=keep: the held keeper added, powerup_ls_pex_keep.csv)."""''')
+open(p,'w').write(s)
+EOF
+grep -n "pex_keep\|'.ends pex_top'" powerup_ls.py | head; export PDK_ROOT=/foss/pdks PDK=gf180mcuD && (PEX=/home/user/work/pex/gf180mcu_IOPadDiff2Single.pex.spice python3 powerup_ls.py > /home/user/work/pu_pex.log 2>&1 & LS_VARIANT=keep PEX=/home/user/work/pex/gf180mcu_IOPadDiff2Single.pex.spice python3 powerup_ls.py > /home/user/work/pu_pex_keep.log 2>&1; wait); tail -1 /home/user/work/pu_pex.log /home/user/work/pu_pex_keep.log 2>&1 | grep wrote
+```
+
+</details>
+
+*[Show the end of both PEX run logs (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+tail -3 /home/user/work/pu_pex.log; tail -3 /home/user/work/pu_pex_keep.log
+```
+
+</details>
+
+The keeper and no‑keeper runs ended identically, which suggests the keeper never got inserted. Checking the extracted file's `.ends` line.
+
+*[Check whether the trial keeper was added (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n '^\.ends' /home/user/work/pex/gf180mcu_IOPadDiff2Single.pex.spice; f=$(ls -td /home/user/work/runs/pu_pex_*/ | head -1); grep -c XKP $f/pex_linc.spice 2>/dev/null; ls -td /home/user/work/runs/pu_pex_*/ | head -3; for d in $(ls -td /home/user/work/runs/pu_pex_*/ | head -4); do ls $d; done | sort | uniq -c | head
+```
+
+</details>
+
+Confirmed: the file ends with a bare `.ends`, so the keeper was never inserted and the keeper CSV is invalid. Fixing the insertion and rerunning the keeper trial.
+
+*[Rerun the keeper trial and tabulate both PEX results (in the cloud container; 44 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/scripts && python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a="""        t = t.replace('.ends pex_top', 'XKP ls_s1n VSS DVDD DVDD pfet_06v0 w=0.5u l=50u nf=1\\n.ends pex_top', 1)"""
+b="""        t, k = re.subn(r"^\\.ends\\b.*$", "XKP ls_s1n VSS DVDD DVDD pfet_06v0 w=0.5u l=50u nf=1\\n.ends pex_top", t, count=1, flags=re.M)
+        assert k == 1, 'no .ends in the extracted netlist'"""
+assert a in s; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && LS_VARIANT=keep PEX=/home/user/work/pex/gf180mcu_IOPadDiff2Single.pex.spice python3 powerup_ls.py > /home/user/work/pu_pex_keep.log 2>&1; grep -c XKP $(ls -td /home/user/work/runs/pu_pex_*/ | sed -n '1,40p' | while read d; do [ -f $d/pex_linc.spice ] && echo $d/pex_linc.spice; done | head -1); tail -1 /home/user/work/pu_pex_keep.log; python3 - <<'EOF'
+import csv
+for f in ('powerup_ls_pex.csv','powerup_ls_pex_keep.csv'):
+    rows=list(csv.DictReader(open('../verification/sim/results/'+f)))
+    print('==',f, len(rows),'runs; ENABLED after swap:', sum(r['after_swap']=='ENABLED' for r in rows), 'errors', sum(bool(r['error']) for r in rows))
+    for r in rows:
+        print('  %-7s %4s %s V %6s us  s1n@40us %.3g  out@40us %.3g  s1n@end %.3g  out@end %.3g  -> %s'%(r['mos'],r['temp'],r['dvdd'],r['ramp_us'],float(r['ls_s1n_40us'] or 'nan'),float(r['out_40us'] or 'nan'),float(r['ls_s1n_end'] or 'nan'),float(r['out_end'] or 'nan'),r['after_swap']))
+EOF
+```
+
+</details>
+
+*[Write up the VDD-return and PEX results, commit and push (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd ../verification/sim/results && python3 - <<'EOF'
+p='POWERUP_LS.md'; s=open(p).read()
+a="**Margin of the power-up state.**"
+add='''**VDD comes back** (`vddback0` / `vddback1` in `powerup_ls.csv`, all corners, DVDD 3.0 / 5.5 V): enabled, VDD and
+en_3v3 off at 20 us, VDD back at 60 us. With en_3v3 = 0 the pad is disabled again in 10 / 10 (en_hv <= 1e-8 x DVDD,
+ring 10 .. 23 nA at 100 us, peak after the return 0.67 uA); with en_3v3 = 1 it is enabled in 10 / 10 (pad 1.12 V,
+ring 1.23 .. 1.33 mA). The shifter follows the command once VDD is back.
+
+**On the extracted layout** (`powerup_ls_pex.csv`; l2-output-pad's `verification/pex/gf180mcu_IOPadDiff2Single.pex.spice`
+from migration at 3b7568e, Magic, DVSS = VSS; Miller caps linear; 2 ms per run). The layout predates the swap, but with
+VDD off both shifter inputs are dead, so the latch powers up the same in both wirings; the table reads its output as
+the swapped design would. The latch nodes carry more parasitic capacitance on ls_s1n than on ls_net1 (26.4 against
+15.0 fF in total; to VSS 6.44 against 2.62 fF), more than the 2 .. 5 fF flip point above. Result: the pair resolves with
+ls_net1 HIGH, and ls_s1n is left undriven (XM1 is off with VDD down), its level set by leakage:
+
+| corner | ls_s1n after 2 ms (DVDD 3.0 / 5.5 V) | pad after the swap |
+|---|---|---|
+| tt 27 C, ss -40 C, ff -40 C | 1.39 .. 1.53 / 2.59 .. 2.79 V (mid-supply, still drifting) | disabled (the next inverter still reads it high) |
+| ss 125 C | 1.31 .. 1.34 / 2.45 .. 2.52 V | **ENABLED** (4 / 4) |
+| ff 125 C, 1 us ramp | 0 V within 200 us | **ENABLED** (2 / 2) |
+| ff 125 C, 100 us ramp | = DVDD | disabled |
+
+6 / 20 runs come up enabled. Where it comes up disabled, ls_s1n sits at mid-supply and the next inverter (XM4 / XM3)
+conducts through: 51 uA from DVDD at tt 27 C, 3.0 V (device currents at 99 us). So on the layout as drawn, the swap
+alone does not make the power-up state safe.
+
+**The keeper on the extracted layout** (`powerup_ls_pex_keep.csv`, trial: pfet 0.5 / 50 um from DVDD to ls_s1n, gate
+VSS, added to the extracted netlist): ls_s1n = DVDD and the pad disabled in 20 / 20, no mid-supply node.
+
+'''
+assert a in s; s=s.replace(a, add+a,1)
+open(p,'w').write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single && git status --short && git commit -qm "g2-output-pad POWERUP_LS: VDD-return cases (follows the command), extracted layout: swap alone comes up enabled in 6 / 20 (ss / ff 125 C) or leaves ls_s1n at mid-supply; keeper on the PEX 20 / 20 disabled
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*

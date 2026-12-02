@@ -164,3 +164,26 @@ has a primitive, except SB (bulk `vsso`).
 ring; their n-wells are at least 0.85 um inside the outline, which keeps 1.25 um to this session's p+ ring on
 abutment. Written into `PRIMITIVES.md` (2686c53). The coordinator asked this session to stay available for size
 changes and for the integration sessions, and otherwise to stop to save the shared budget.
+
+## 2026-12-01, about 22:40 to 23:10: request of l2-input-pad
+
+`l2-input-pad` asked for the input sink group S at most 35.0 um wide, including the ring, for the side strip EL of
+the wide input pad; height free up to about 110 um.
+- A 9 x 2 grid came out at 35.26 um wide.
+- Metal1 strap space as a parameter (`strap_sp`, default 0.40 um, 0.28 here) brought it to 34.78 x 93.53 um.
+- With two columns and odd counts, each device sits about 0.65 um off centre in x. So `cc_grid` now also weighs the
+  difference of the SX and SY centroids: 0.14 um in the EL form, 0 in `nsink_s2d_pad`.
+
+Twenty-two primitives pass the four checks (design branch 5378770). `l2-input-pad` and the coordinator told.
+
+## 2026-12-02, about 06:05 to 06:20: BN as one 6 um finger
+
+Coordinator, from `l2-output-pad` `BACKANNOTATION.md` item 10: in `nmirror_tree_pad`, BN was 4 fingers of 1.5 um. The
+narrow-width effect raised the output stage's I_Q by 15 %; one 6 um finger brings it back within 0.5 uA. BN is now
+one strip `[vss, vbn]`, W 6 / L 6 um, in the fourth row (new `strips` argument of `nmirror`).
+- Outline 60.88 x 24.68 -> 60.16 x 29.18 um.
+- Pins of rows 0-2 unchanged; the row-3 buses 4.5 um higher.
+- All four checks pass (2fb5dac).
+- `nmirror_tree_slot` unchanged (BN in legs there).
+
+Coordinator and `l2-output-pad` told.

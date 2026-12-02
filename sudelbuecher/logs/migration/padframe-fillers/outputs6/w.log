@@ -1,0 +1,124 @@
+
+Magic 8.3 revision 706 - Compiled on Tue Dec  1 22:03:42 UTC 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=20000]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology gf180mcuD ...
+10 Magic internal units = 1 Lambda
+Input style import: scaleFactor=10, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    obsactive mvobsactive filldiff fillpoly m1hole obsm1 fillm1 obsv1 m2hole obsm2 fillm2 obsv2 m3hole obsm3 fillm3 m4hole obsm4 fillm4 m5hole obsm5 fillm5 glass fillblock lvstext obscomment 
+Scaled tech values by 10 / 1 to match internal grid scaling
+Loading gf180mcuD Device Generator Menu ...
+Loading "/var/tmp/w/logs6/w.tcl" from command line.
+Cell gf180_cm_io__asig_in_w4_4 read from current working directory
+"gf180_cm_io__asig_in_w4_4" has a zero timestamp; it should be written out
+    to establish a correct timestamp.
+Processing timestamp mismatches.
+Cell gf180mcu_padframe_fill10_rails read from path ../../../magic
+gf180mcu_padframe_fill10_rails: 10000 rects
+gf180mcu_padframe_fill10_rails: 20000 rects
+Cell gf180_cm_io__asig_in read from current working directory
+Timestamp mismatches found in these cells: gf180_cm_io__asig_in, gf180mcu_padframe_fill10_rails.
+Cell gf180_cm_io__asig_in_base read from current working directory
+Cell comp018green_out_paddrv_16T read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag
+Cell comp018green_out_paddrv_4T_PMOS_GROUP read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag
+Cell PMOS_4T_metal_stack read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag
+Cell comp018green_out_drv_pleg_4T_Y read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag
+Scaled magic input cell comp018green_out_drv_pleg_4T_Y geometry by factor of 2
+Cell pmos_6p0_esd_40 read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag
+Cell comp018green_out_drv_pleg_4T_X read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag
+Scaled magic input cell comp018green_out_drv_pleg_4T_X geometry by factor of 2
+Cell comp018green_out_paddrv_4T_NMOS_GROUP read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag
+Cell nmos_4T_metal_stack read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag
+Cell GR_NMOS_4T read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag
+Cell comp018green_out_drv_nleg_4T read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag
+Cell comp018green_esd_cdm read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag
+Cell 5LM_METAL_RAIL_PAD_60 read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag
+Cell Bondpad_5LM read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag
+Bondpad_5LM: 10000 rects
+Bondpad_5LM: 20000 rects
+Bondpad_5LM: 30000 rects
+Bondpad_5LM: 40000 rects
+Cell 5LM_METAL_RAIL read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag
+5LM_METAL_RAIL: 10000 rects
+5LM_METAL_RAIL: 20000 rects
+5LM_METAL_RAIL: 30000 rects
+5LM_METAL_RAIL: 40000 rects
+5LM_METAL_RAIL: 50000 rects
+5LM_METAL_RAIL: 60000 rects
+5LM_METAL_RAIL: 70000 rects
+5LM_METAL_RAIL: 80000 rects
+5LM_METAL_RAIL: 90000 rects
+5LM_METAL_RAIL: 100000 rects
+5LM_METAL_RAIL: 110000 rects
+5LM_METAL_RAIL: 120000 rects
+5LM_METAL_RAIL: 130000 rects
+5LM_METAL_RAIL: 140000 rects
+Cell 4LM_METAL_RAIL read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag
+4LM_METAL_RAIL: 10000 rects
+4LM_METAL_RAIL: 20000 rects
+4LM_METAL_RAIL: 30000 rects
+4LM_METAL_RAIL: 40000 rects
+4LM_METAL_RAIL: 50000 rects
+4LM_METAL_RAIL: 60000 rects
+4LM_METAL_RAIL: 70000 rects
+4LM_METAL_RAIL: 80000 rects
+4LM_METAL_RAIL: 90000 rects
+4LM_METAL_RAIL: 100000 rects
+4LM_METAL_RAIL: 110000 rects
+Cell 3LM_METAL_RAIL read from path /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag
+Processing timestamp mismatches.
+Timestamp mismatches found in these cells: comp018green_out_paddrv_16T, comp018green_esd_cdm, 5LM_METAL_RAIL_PAD_60.
+   Copying output for cell Bondpad_5LM from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell 3LM_METAL_RAIL from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell 4LM_METAL_RAIL from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell 5LM_METAL_RAIL from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell 5LM_METAL_RAIL_PAD_60 from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell PMOS_4T_metal_stack from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell pmos_6p0_esd_40 from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell comp018green_out_drv_pleg_4T_Y from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell comp018green_out_drv_pleg_4T_X from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell comp018green_out_paddrv_4T_PMOS_GROUP from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell nmos_4T_metal_stack from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell GR_NMOS_4T from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell comp018green_out_drv_nleg_4T from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell comp018green_out_paddrv_4T_NMOS_GROUP from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell comp018green_out_paddrv_16T from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell comp018green_esd_cdm from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell gf180_cm_io__asig_in_base from ../gds/gf180_cm_io__asig_in.gds
+   Copying output for cell gf180_cm_io__asig_in from ../gds/gf180_cm_io__asig_in.gds
+   Generating output for cell gf180mcu_padframe_fill10_rails
+   Generating output for cell gf180_cm_io__asig_in_w4_4
+Cell gf180_cm_io__asig_out_w4_4 read from current working directory
+"gf180_cm_io__asig_out_w4_4" has a zero timestamp; it should be written out
+    to establish a correct timestamp.
+Processing timestamp mismatches.
+Cell gf180_cm_io__asig_out read from current working directory
+Timestamp mismatches found in these cells: gf180_cm_io__asig_out, gf180mcu_padframe_fill10_rails.
+Cell gf180_cm_io__asig_out_base read from current working directory
+Cell gf180_cm_io__asig_out_outdrv_24T_n1_p2_diode read from current working directory
+gf180_cm_io__asig_out_outdrv_24T_n1_p2_diode: 10000 rects
+gf180_cm_io__asig_out_outdrv_24T_n1_p2_diode: 20000 rects
+gf180_cm_io__asig_out_outdrv_24T_n1_p2_diode: 30000 rects
+gf180_cm_io__asig_out_outdrv_24T_n1_p2_diode: 40000 rects
+gf180_cm_io__asig_out_outdrv_24T_n1_p2_diode: 50000 rects
+Processing timestamp mismatches.
+Timestamp mismatches found in these cells: comp018green_esd_cdm.
+   Copying output for cell comp018green_esd_cdm from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell gf180_cm_io__asig_out_outdrv_24T_n1_p2_diode from ../gds/gf180_cm_io__asig_out.gds
+   Copying output for cell gf180_cm_io__asig_out_base from ../gds/gf180_cm_io__asig_out.gds
+   Copying output for cell Bondpad_5LM from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell 3LM_METAL_RAIL from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell 4LM_METAL_RAIL from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell 5LM_METAL_RAIL from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell 5LM_METAL_RAIL_PAD_60 from $PDKPATH/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds
+   Copying output for cell gf180_cm_io__asig_out from ../gds/gf180_cm_io__asig_out.gds
+   Generating output for cell gf180mcu_padframe_fill10_rails
+   Generating output for cell gf180_cm_io__asig_out_w4_4

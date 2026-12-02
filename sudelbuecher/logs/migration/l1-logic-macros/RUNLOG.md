@@ -77,3 +77,83 @@ Times UTC, 2026-12-01.
 
 - Coordinator `session_01XU3KH9U1NEWfhiGHCwXezN`: environment findings (15:2x), first milestone (17:1x), fail-safe
   answer and row placer (17:3x), final state (end of session).
+
+## 18:00 ls_up_fs (the authorized exception)
+
+- Coordinator (17:15, 17:24) and g2-slot (17:25) messages reached the session only at 18:00 (after the worker
+  restart): the slot's control runs on its switched vdd_3v3 with no always-on 3.3 V; g2-slot's simulation showed
+  the harness shifter latching with vdd_3v3 off and closing bus switches. So: port ls_up_fs now.
+- `macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice`: IHP topology on pfet_06v0 / nfet_06v0 above minimum length;
+  leaker 10 x 0.5/20 um. Bench `scripts/tb_lsfs.py`.
+- Without a capacitor on x: out ends low in every case, but a 1 us vddh power-up with the slot off glitches out to
+  the full vddh for up to 3.2 us (100 us ramp: to about 2.1 V for up to 65 us) (`results/ls_up_fs_nocap.md`). Added
+  XCX (pfet_06v0 4/4 um, gate x, S/D/well vddh): with it the 1 us power-up peak is <= 72 mV (first runs).
+- The first vddh current column showed up to 5 uA at the end of a static state: trapezoidal ringing of the
+  instantaneous source current (average 0.1 nA). Changed to an average over the last 10 %: <= 1.3 nA.
+- Schematic and symbol generated from the source netlist (`scripts/spice2sch.py`); first CDL failed in KLayout
+  ("Not a known element type: 'N'"): CDL instance names must start with M; renamed MN1, MPL1, ...
+- Layout `scripts/ls_up_fs_layout.py` (gf180prim): 108.41 x 27.52 um, Metal1/Metal2. First LVS: the leaker gate
+  straps stopped short of the `in` riser (two extra nets); extended. Then Magic DRC 0, KLayout DRC 0, netgen and
+  KLayout LVS match. Pushed f0f2940.
+- Full bench of that version (`run_lsfs.py source`, results now renamed `ls_up_fs_ingated*`): with XCX the 1 us
+  power-up peak is <= 0.24 V, but a 100 us vddh ramp with the slot off drives out up to 2.20 V in the fs corner
+  (27 and 125 C; 8 of 60 cases), until vddh ~ 2.2 V.
+- The session stopped (usage limit / worker restart) at about 18:20 UTC before this was committed.
+
+## 2026-12-02, 04:58 UTC: slow-ramp glitch fixed
+
+- Coordinator: explain and fix the glitch (target peak < 0.8 V at every corner), full bench, README and SUMMARY.
+- Cause, from node traces (`ngspice` on the fs / typical 27 C, 5.0 V, 100 us decks): with the leaker gates on `in`,
+  the vddh ramp couples into the undriven input through the leaker's gate area (~230 fF); the dead driver's junction
+  holds `in` at ~0.40 V; in fs, XN1's subthreshold current at 0.40 V beats the slow, weak leaker, x sits at ~0.23 V,
+  so y and out follow vddh until vddh ~ 2.0 V, when the leaker wins and XPF latches. Typical 27 C: x follows vddh,
+  no glitch.
+- Fix: leaker gates on vss (no coupling into `in`, full leaker drive from the start). First check over all corners
+  (scratch script, 1 us / 100 us ramps, vddh 3.0 / 5.5 V): peak <= 0.29 V; enabled current <= 0.58 uA at 5.5 V.
+  Without XCX the 1 us ramp still glitches (1.77 V, ss -40 C): XCX stays.
+- Layout: same floorplan, leaker gate straps to the vss track; all four checks pass (51ae119).
+- Full bench of 51ae119 committed (9ea4933, `results/ls_up_fs.md` at that commit): power-up peak <= 0.32 V,
+  enabled current <= 581 nA at 5.5 V, but disable delay up to 1.16 us at 3.0 V.
+
+## 2026-12-02, 05:15 UTC: disable delay <= 300 ns (coordinator's second target)
+
+- g2-slot measured 1.39 us enable -> en_3v3 falling (limit 410 ns); cause: out falls only after the weak leaker has
+  charged x (its own channel capacitance plus XCX).
+- Single-input sweep (scratch `/var/tmp/claude-0/lsvar/sweep.py`, 5 corners x 3 temperatures, vddh 3.0 / 5.5 V):
+  V1 leaker 4 x 0.5/20, XCX 2/2: t_dis <= 205 ns, enabled 1.45 uA at 5.5 V, power-up peak 1.22 V (1 us) / 0.97 V
+  (100 us): fails the glitch limit. V2 = V1 + low-threshold first inverter: t_dis <= 170 ns, peaks 1.37 / 1.16 V:
+  worse. Stopped there (coordinator: 30 min at most; fallback agreed).
+- Two-input version D1: XN2 (gate in_b, 2/1 um) pulls y low; XI1P 1/2 um; leaker and XCX as in 51ae119. Quick check:
+  t_dis <= 4 ns (3.0 V), t_en <= 7.2 ns, enabled <= 581 nA at 5.5 V, peaks <= 0.26 V, slot power-down ends low.
+- Layout: XN2 in the NMOS row, in_b track and pin; 108.41 x 29.32 um; all four checks pass (0e956b8).
+- Mistake on the way: making the bench's dual-input mode the default while the single-input sweep was still
+  queued; caught before the next variant started (only V1 had loaded the module), default set back.
+- Full bench of the two-input version (`run_lsfs.py`, 788 s; 6e01f61): all targets met: power-up peak <= 0.277 V,
+  out at the end <= 41 nV (240/240), disable <= 4.11 ns, enable <= 7.59 ns, enabled current <= 581 nA at 5.5 V.
+- README (section 3, library row, slot-control guide) and SUMMARY (section 2a) updated (19fbd78). Coordinator and
+  g2-slot informed with commit, pins and size.
+
+## 2026-12-02, 05:46 UTC: static current question (g2-slot's deck: 2.32 uA vs 364 nA proposed)
+
+- XN1 off-current (`tool_logs/ls_up_fs/xn1.py` -> `xn1_leakage.out`): ff 125 C, Vds 5.5 V: 0.06 / 2.7 / 17 / 94 nA at
+  Vgs 0 / 0.2 / 0.3 / 0.4 V. Leaker vs XN1 at Vgs 0.3 V, worst corner: 7.0x (vddh 3.0, ff 125 C: 84 vs 12.1 nA).
+- Rest level of the unpowered inputs in the fail-safe decks (`run_lsfs.py` runs, `meas v(in)` at 300 us of the
+  100 us power-up): <= 0.12 V at -40 / 27 C (ss, typical), ~0 V at 125 C (ff, fs, sf).
+- Options sent to g2-slot and the coordinator: (a) leaker 8x weaker (<= 73 nA per bit), (b) plus stacked XN1,
+  (c) keep the cell and raise the limit to 2.3 uA. Waiting for the coordinator's decision; nothing changed.
+- 05:51 UTC, coordinator: option (c), the cell stays as is; enabled-state limit to the owner as 3 uA. Standing by.
+
+## 2026-12-02, 12:54 UTC: owner's decision, infrastructure level shifters
+
+- Owner (via the coordinator): no IHP-style emergency shifters (ls_up_fs) in the glue logic; import and characterize
+  the PDK pad library's lvlshift_up; compare. ls_up_fs kept, marked not used.
+- lvlshift_up: in the PDK only as mag + a cell of the library GDS (no standalone spice; the spice has io_lvlshft with
+  the 3.3 V inverter, which is not in the layout cell). No pin labels in the cell. Nets found by KLayout connectivity
+  extraction (scratch `/var/tmp/claude-0/lsu/nets.py`), OUT vs net1 decided by netgen (first guess matched).
+  Imported (f42feca); as delivered DRC clean in both tools, LVS fails only on the missing pins; wrapper
+  lvlshift_up_glue passes all four.
+- Bench (504 s): threshold 1.17 .. 1.57 V, latch flips at IN >= 2.38 V, delay <= 1.59 ns, static <= 0.35 nA; 3.3 V off:
+  powers up low (<= 0.77 V floating), latches high if switched off while high (30/30) (eaa5783).
+- tb_levelshift.failsafe() extended (vddh 3.0 / 5.5 V, 1 us / 100 us power-up, peaks); level_shift_5v rerun (458 s):
+  powers up HIGH with the 3.3 V off (30/30), latches high (30/30) (20a4367).
+- README section 3 comparison table, SUMMARY 2b (e67fee0); coordinator and g2-slot informed.

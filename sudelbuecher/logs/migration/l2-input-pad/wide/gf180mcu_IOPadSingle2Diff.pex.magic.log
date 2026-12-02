@@ -1,0 +1,79 @@
+
+Magic 8.3 revision 706 - Compiled on Tue Dec  1 17:49:09 UTC 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=20000]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology gf180mcuD ...
+10 Magic internal units = 1 Lambda
+Input style import: scaleFactor=10, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    obsactive mvobsactive filldiff fillpoly m1hole obsm1 fillm1 obsv1 m2hole obsm2 fillm2 obsv2 m3hole obsm3 fillm3 m4hole obsm4 fillm4 m5hole obsm5 fillm5 glass fillblock lvstext obscomment 
+Scaled tech values by 10 / 1 to match internal grid scaling
+Loading gf180mcuD Device Generator Menu ...
+Loading "pex_gf180mcu_IOPadSingle2Diff.tcl" from command line.
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 6.0
+Library name: LIB
+Reading "pmos_6p0_esd_40".
+Reading "comp018green_out_drv_pleg_4T_Y".
+Reading "comp018green_out_drv_pleg_4T_X".
+Reading "PMOS_4T_metal_stack".
+Reading "comp018green_out_drv_nleg_4T".
+Reading "nmos_4T_metal_stack".
+Reading "GR_NMOS_4T".
+Reading "3LM_METAL_RAIL".
+Reading "comp018green_out_paddrv_4T_PMOS_GROUP".
+Reading "comp018green_out_paddrv_4T_NMOS_GROUP".
+Reading "4LM_METAL_RAIL".
+Reading "comp018green_out_paddrv_16T".
+Reading "comp018green_esd_cdm".
+Reading "Bondpad_5LM".
+Reading "5LM_METAL_RAIL".
+Reading "gf180_cm_io__asig_in_base".
+Reading "5LM_METAL_RAIL_PAD_60".
+Reading "gf180_cm_io__fill10_rails".
+Reading "pmos_unit_array2_g50_half".
+Reading "pmos_unit_array4_g53_half".
+Reading "gf180_cm_io__asig_in_w4_4".
+Reading "pmos_s2d_load_cascodes".
+Reading "pmos_s2d_loads".
+Reading "pmos_s2d_ip".
+Reading "deg_r2_ab".
+Reading "pmos_unit_array2_g50".
+Reading "ncasc_s2d_pad".
+Reading "nmirror_tree_s2d_pad".
+Reading "pmos_s2d_bias_tails".
+Reading "pmos_s2d_pd_switches".
+Reading "nsw_s2d_pad".
+Reading "nen_s2d_pad".
+Reading "capl_pair".
+Reading "nsink_s2d_9x2".
+Reading "deg_r4_ab".
+Reading "pmos_unit_array4_g53".
+Reading "rtie_pair".
+Reading "gf180mcu_IOPadSingle2Diff".
+Error while reading cell "gf180mcu_IOPadSingle2Diff" (byte position 10958898): Warning:  Cell gf180mcu_IOPadSingle2Diff boundary was redefined.
+Error while reading cell "gf180mcu_IOPadSingle2Diff" (byte position 10958898): Warning:  Cell gf180mcu_IOPadSingle2Diff boundary was redefined.
+Error while reading cell "gf180mcu_IOPadSingle2Diff" (byte position 10958898): Warning:  Cell gf180mcu_IOPadSingle2Diff boundary was redefined.
+Error while reading cell "gf180mcu_IOPadSingle2Diff" (byte position 10958898): Warning:  Cell gf180mcu_IOPadSingle2Diff boundary was redefined.
+Error while reading cell "gf180mcu_IOPadSingle2Diff" (byte position 10958898): Warning:  Cell gf180mcu_IOPadSingle2Diff boundary was redefined.
+Error while reading cell "gf180mcu_IOPadSingle2Diff" (byte position 10958898): Warning:  Cell gf180mcu_IOPadSingle2Diff boundary was redefined.
+Error while reading cell "gf180mcu_IOPadSingle2Diff" (byte position 10958898): Warning:  Cell gf180mcu_IOPadSingle2Diff boundary was redefined.
+Error while reading cell "gf180mcu_IOPadSingle2Diff" (byte position 10958898): Warning:  Cell gf180mcu_IOPadSingle2Diff boundary was redefined.
+Error while reading cell "gf180mcu_IOPadSingle2Diff" (byte position 10958898): Warning:  Cell gf180mcu_IOPadSingle2Diff boundary was redefined.
+Error while reading cell "gf180mcu_IOPadSingle2Diff" (byte position 10958898): Warning:  Cell gf180mcu_IOPadSingle2Diff boundary was redefined.
+Error while reading cell "gf180mcu_IOPadSingle2Diff" (byte position 10958898): Warning:  Cell gf180mcu_IOPadSingle2Diff boundary was redefined.
+Error while reading cell "gf180mcu_IOPadSingle2Diff" (byte position 10958898): Warning:  Cell gf180mcu_IOPadSingle2Diff boundary was redefined.
+Error while reading cell "gf180mcu_IOPadSingle2Diff" (byte position 10958898): Warning:  Cell gf180mcu_IOPadSingle2Diff boundary was redefined.
+Warning:  Extract option "do unique" disabled because "extract unique" was run.
+Processing gf180mcu_IOPadSingle2Diff
+Extracting gf180mcu_IOPadSingle2Diff into gf180mcu_IOPadSingle2Diff.ext:
+gf180mcu_IOPadSingle2Diff: 81 warnings
+Total of 81 warnings.
+exttospice finished.

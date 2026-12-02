@@ -1,0 +1,10 @@
+# source netlist + wiring, 0.5 pF, typical 27 C; INL = max input-referred deviation from the small-signal line (u = +-0.1 V fit)
+vdd 5.0 vcm 1.2 vref 1.2: INL(+-0.35) 0.11 mV, INL(+-0.5) 0.26 mV, INL(+-0.758) 6.0 mV; 2 mV window u -0.670..+0.680 (pad 0.53..1.88); out at u=+0.758: 1.96 / 0.44 V
+vdd 5.0 vcm 1.12 vref 0.65: INL(+-0.35) 0.19 mV, INL(+-0.5) 0.58 mV, INL(+-0.758) 12.8 mV; 2 mV window u -0.590..+0.615 (pad 0.06..1.26); out at u=+0.758: 1.88 / 0.36 V
+vdd 5.0 vcm 1.6 vref 1.6: INL(+-0.35) 0.07 mV, INL(+-0.5) 0.14 mV, INL(+-0.758) 0.2 mV; 2 mV window u -0.900..+0.900 (pad 0.70..2.50); out at u=+0.758: 2.36 / 0.84 V
+vdd 5.5 vcm 1.2 vref 1.2: INL(+-0.35) 0.13 mV, INL(+-0.5) 0.31 mV, INL(+-0.758) 6.4 mV; 2 mV window u -0.665..+0.670 (pad 0.54..1.87); out at u=+0.758: 1.96 / 0.44 V
+vdd 5.5 vcm 1.12 vref 0.65: INL(+-0.35) 0.17 mV, INL(+-0.5) 0.56 mV, INL(+-0.758) 13.0 mV; 2 mV window u -0.590..+0.605 (pad 0.06..1.25); out at u=+0.758: 1.88 / 0.36 V
+vdd 5.5 vcm 1.6 vref 1.6: INL(+-0.35) 0.08 mV, INL(+-0.5) 0.16 mV, INL(+-0.758) 0.3 mV; 2 mV window u -0.900..+0.900 (pad 0.70..2.50); out at u=+0.758: 2.36 / 0.84 V
+vdd 3.3 vcm 1.2 vref 1.2: INL(+-0.35) 0.18 mV, INL(+-0.5) 0.38 mV, INL(+-0.758) 5.7 mV; 2 mV window u -0.675..+0.690 (pad 0.53..1.89); out at u=+0.758: 1.96 / 0.44 V
+vdd 3.3 vcm 1.12 vref 0.65: INL(+-0.35) 0.21 mV, INL(+-0.5) 0.54 mV, INL(+-0.758) 11.9 mV; 2 mV window u -0.600..+0.625 (pad 0.05..1.27); out at u=+0.758: 1.88 / 0.36 V
+vdd 3.3 vcm 1.6 vref 1.6: INL(+-0.35) 0.71 mV, INL(+-0.5) 4.57 mV, INL(+-0.758) 38.2 mV; 2 mV window u -0.465..+0.445 (pad 1.14..2.04); out at u=+0.758: 2.36 / 0.84 V

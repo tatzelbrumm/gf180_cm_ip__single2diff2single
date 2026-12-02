@@ -1,0 +1,9 @@
+./scripts/parse_config.py
+Error:  s16_an[0] absorb=5,5 needs the abutment box (-50.0, 0.0, 125.0, 350.0) (bond pad in place), but gf180_cm_io__asig_in_w4_4 has (-40.0, 0.0, 115.0, 350.0)
+Error:  s16_an[1] absorb=5,5 needs the abutment box (-50.0, 0.0, 125.0, 350.0) (bond pad in place), but gf180_cm_io__asig_out_w4_4 has (-40.0, 0.0, 115.0, 350.0)
+Done with generating project wrapper verilog netlist
+Done with generating padframe verilog netlist
+Error:  spacer run 74 (left) has 9 fill10, but s16_an[1] (5) and s16_an[0] (5) take 10 (the pads would overlap)
+Done with generating layout Tcl script
+Error:  3 wide pad error(s) (absorb=);  the generated files are not usable.
+make: *** [Makefile:82: config] Error 1

@@ -67,3 +67,54 @@ Session `h-harness`, branch `claude/h-harness` of `tatzelbrumm/gf180_cm_ip__sing
 ## 18:10 wrap-up
 - Outputs copied to outputs/ (phaseA, phaseB, phaseC, the failed tries, baseline_run4, check and comparison files).
 - SUMMARY (docs/migration/h-harness/SUMMARY.md) and package README updated; branch claude/h-harness pushed.
+
+## 18:05-18:25 pin-list variant "split" (coordinator's request 17:55), later superseded
+- make_harness_views.py --pins <json> (default output byte-identical); variant views: in `ana`, out 10 pins
+  (directions assumed); Magic round trip XOR identical.
+- build_handoff.py --wrapper: re-pins the art slot from slot16_wrapper.gds by the rule of the fork's
+  make_slot16_dummy.py. Regression: with the 63-pin wrapper the result is XOR identical to the delivered art slot.
+- Variant test build (/var/tmp/hh_split, custom_padframe c66d733): phase A clean, 61 slot pins (out pad pins y 97.2 to
+  142.2, ana y 312.2); package re-pinned, checks pass; phase B as the default; phase C: lvs-padframe the same split
+  rail band failure (views before the straps). outputs/split_variant/. Commit c4f70cc.
+- 22:32 the coordinator dropped the split (wide pads instead, pin lists unchanged): variant files removed from the
+  branch (history keeps them).
+
+## 22:32 wide pads (coordinator, migration 017469b; fork wide-custom-pads-cm dc0a6f0)
+- Merged migration (rail straps 766e98a, wide pads _w4_4 views). test_build.sh: BRANCH, S16_AN0/1; build_handoff.py
+  --pad cell:pos:absorb (LEF width = 75 + 20 n checked); check_chip.py takes the pads from the package.
+- Phase A on wide-custom-pads-cm with absorb=4: config accepts, padframe places the _w4_4 cells, no label moved,
+  slot16_wrapper 63 labels = slot_16.gds (no re-pin needed). Fork checks: WIDE absorbs 4, CUSTOM_OK both;
+  pad_edge_check --absorb 4 ok both.
+- My error: started phase B before the package dir was rebuilt (a failed `git rm` broke the && chain): it cloned the
+  old 75 um package. Killed, `make projects-clean SLOTS=16 FORCE=1`, logs to outputs/wide/aborted_B_wrong_package/.
+  Rerun: `make projects` rc 2 "commit 112cd4e not found" = the freeze hash written by the aborted run; the clone is on
+  the new package (58fc860, _w4_4 pads), so the following steps use the right files.
+- Main package now wide (_w4_4, absorb=4); 75 um fallback package in handoff/variants/fallback_75um/.
+- 22:37-22:52 phase B/C (wide): gds-prefill 140 s, gds-final 74 s, check_chip: slot_16 and both _w4_4 pads XOR 0 in
+  pre-fill and final; extract-padframe 751 s; lvs-padframe: both wide pads "match with 2 symmetries with property
+  errors" (nets 10 = 10, 11 = 11; the merged *_dss fingers 12->5, 8->1); top level 189 = 189 devices, 264 vs 265 nets
+  = run 4 (vdd3v3 / vss3v3). outputs/wide/.
+- 23:0x commit e0c1cac (wide package, fallback_75um, split removed), SUMMARY section "wide pads"; coordinator told.
+
+## 2026-12-02 run 6 (owner's request via coordinator), see run6_bundles/README.md
+- 23:51 start (fresh clone slot16-wide-gutted-pads 7019c7a); stage 1 published 00:2x; extract-top first attempt
+  aborted (Magic FD_SETSIZE, open-file limit), rerun with ulimit -n 1024; stage 2/2b 00:40; container restart 01:45
+  killed drc-final; restart stopped on the owner's word; stage 3 final 02:00 with tag chipalooza_logs_run6_final_20261202T0151.
+
+## 2026-12-02 04:06-04:35 real input pad (coordinator)
+- Views by scripts/harness/make_pad_views.py (new): box and pin-label fixes found on the way (raw bbox -40.16..115.16
+  rejected by the box rule; whole-wire pin labels would move the frame strap by 253 um). Round trip XOR identical,
+  view LVS match. Commits d2e5b0f, 0f69882.
+- wide-custom-pads-cm head 62f46b9 refuses all wide pads (code not changed by that commit); test on
+  slot16-wide-gutted-pads: real pad CUSTOM_OK, pad-frame LVS cell match (7 symmetries), one net per bus.
+  outputs/real_input_pad/.
+
+## 2026-12-02 04:30-04:55 rerun on wide-custom-pads-cm fed8813 (real input pad): see SUMMARY; outputs/real_input_pad_fed8813/. Abutment check of that branch is 75 um only.
+- 04:55 abutment check of wide-custom-pads-cm ba94c12: all 5 pads CUSTOM_OK (3 WIDE 4+4); with a pad-only dir (symlinks to the 5 pad .mag) custom_bad 0; with the full mag dir the 8 sub-cells are CUSTOM_BAD (not pads).
+
+## 2026-12-02 run 7 (coordinator), see run7_bundles/README.md
+- 10:54 start (fresh clone wide-custom-pads-cm ba94c12, both real pads absorb=4,4, real slot_16 = l2-slot f9fb151);
+  reruns as the pads changed on migration (RUN7_CHANGES items 5, 7); extract-top needed Magic `locking disable`;
+  stale final .gz (gzip -n does not overwrite) found and fixed by hand. Stage 1 (GDS + all LVS) 12:40.
+- 14:31 drc-final killed on the coordinator's order (owner abandoned the wide-pad flow; pads back to 75 um).
+  Archived as it was: stage2-aborted bundles, no tag. Logs commit adffb42, artifacts 016603c, tree 19f03e1.

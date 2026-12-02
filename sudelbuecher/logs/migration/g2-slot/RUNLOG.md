@@ -116,3 +116,56 @@ display); not pursued.
 
 Open at this point: input pad's vref (asked), the shifter fail-safe (l1-logic-macros), vcm margin 2.4 / 5.7 mV, the
 round-trip deck with the real pads.
+
+**20:40 Area with the drawn cells** (three L1 PRIMITIVES.md): my blocks ~15700 um2 of bare cells for the 17004 um2 strip
+(92 % before routing): does not fit; the x2.2 estimate was optimistic for long thin cells (oa_triode 113.6 x 7.5 um).
+Proposed, accepted by the coordinator (18:07 message): the bandgap group goes outside the box.
+
+**20:45 Back-annotation and bus protection.** MCS / MCL nf 2; replica NI nf 5, NBP nf 2, SF nf 2, BD / BM nf 4; bandgap
+R1A / R1B / R0 / RC and RVCM as chains of 1 x 7.90 um stripes (32 / 29 / 3 / 9 / 26): vcm 1.088 .. 1.149 V over joint
+corners, flat over temperature (same stripe); BG tracking against the pads' 4 x 36.3 um unit +-3.1 %. Bus resistors
+RB0..RB3 50 kOhm: unpowered slot, bus at 3.3 / 5.5 V: 49 / 90 uA (crit3.py extended to the bus pins). Testbench meter on
+the buses 100 MOhm (1 MOhm reads 5 % low). devices_table.py: empty-line parse bug fixed.
+
+**23:03 Worker restart**, then (coordinator's queued messages): bandgap MS1 drawn 0.36 / 60 um has no model bin
+(`could not find a valid modelname` for L 60 um) -> 2 x 0.36 / 30 um in series; start-up -0.29 .. +0.57 us. Sheet
+generator now places the bus resistors (ppolyf_u_1k_6p0 symbol, pin order M P B): 30 instances, MISMATCHES 0.
+v4 pushed (cd9e1fb); l2-slot and coordinator told.
+
+## 2026-12-02
+
+**04:53 Resumed** (coordinator: l2-slot blocked on the control row). Merged `migration` (fc64ff5).
+
+**05:00 Gate-level control.** `s16_mode` from 22 glue gates (std_inv_2 / nand2 / nor2); `ls_up_fs` (claude/l1-logic-macros
+f0f2940, not yet on migration; 108.4 x 27.5 um, static <= 38 nA, rise 5.3 us at in = 3.3 V) for every 3.3 -> 5 V crossing;
+`xgate` replaces `analog_switch_small` (its sw_lvl_shift latch is not fail-safe). First draft fed the master shifter from
+the `enable` pin directly (high with vdd_3v3 off) -> through two std_inv_2 on vdd_3v3. Glue include
+`standins/glue_cells.spice` cut from each cell's netlist (each carries the whole Avalon library).
+
+**05:30 Checks.** Mode comparison gate vs B-source, 12 cases x 4 supplies typical: functional values equal within 2 mV;
+vdd_3v3-off case now fully off (< 10 nA). Sheets s16_ctrl / s16_mode / s16_ls5 generated (`gen_ctrl_sheets.py`):
+46 instances, 0 mismatches. en_ctrl deck: vdd_5v0 static passes; fails: vdd_3v3 static 1.14 uA (ff 125 C, vdd_3v3 3.6 >
+vdd_5v0 3.0, hv_inv_1 crowbar) and disable delay 1.39 us (ls_up_fs fall). Netlist + pin list sent to l2-slot and the
+coordinator (d3d0896, d50e488).
+
+**06:30 Ramp glitch.** `scripts/g2slot/ramp_glitch.py` (vdd_3v3 off, enable high, vdd_5v0 ramped in 1 / 100 us, 5 corners,
+3.3 / 5.5 V): baseline (f0f2940) fs 100 us case vcm / bus 0.60 V, vdd_5v0 peak 44 uA; with ls_up_fs 51ae119 <= 0.026 V,
+0.23 uA (18096f2, 6ef9445). The 1 us ramp leaves 0.53 / 0.84 V on bus0: capacitive coupling onto the floating test pin.
+
+**07:30 Final ls_up_fs (19fbd78, pins vddh vss in in_b out out_b).** s16_ls5 = std_inv_2 + ls_up_fs; sheets 47 instances,
+0 mismatches (a93a092). Reruns (90e3e9b): modes unchanged functionally, vdd_3v3-off 2 .. 9 nA; glitch as 51ae119; en_ctrl:
+disable delay 3 ns (passes, was 1.39 us); vdd_3v3 static 1.16 uA fail unchanged (hv_inv_1, case 2); **new fail vdd_5v0
+static 2.32 uA (limit 364 nA)**: one ls_up_fs with in high draws 0.37 uA typ / 0.58 uA ff -40 C at 5.5 V (XN1 against the
+leaker chain), 4 shifters high when enabled. Cell bench agrees (476 nA at 5.0 V). Reported, limit not changed.
+
+**08:00 Accepted, cleanup.** Coordinator accepted the control by rerun (494bbee on migration) and moved both en_ctrl static
+rows to LIMIT_CHANGES (3 uA proposed for the enabled vdd_5v0 current); SUMMARY marks them "limit proposed, owner" (2808e20).
+l1-logic-macros offered a weaker leaker (options a/b); I recommended keeping the cell (3 % of the slot's enabled current,
+full fail-safe margin), coordinator: no circuit change. Merged migration (ls_up_fs now in macros/glue/ls_up_fs); glue include
+from there (sha 0cc6df19910921e1 unchanged), /var/tmp symbol path dropped; sheets 47 / 0 with the temp dir moved away (c01c63b).
+Standing by.
+
+**08:50 Deck fallback fix.** Merged migration (460b72b, g1-test-decks fallback fix). Reran en_ctrl and pad_ref_rb on the
+g2slot model: en_ctrl 12 / 3, rows identical; pad_ref_rb 38 / 7, same rows, values moved because the committed summary was
+stale (a8a66e1, before the vcm recentring and v4): vcm 1.088 .. 1.149 V. Round trip: no g2slot model (DUT = both pads).
+SUMMARY 4a and 7.2 (db161f0).

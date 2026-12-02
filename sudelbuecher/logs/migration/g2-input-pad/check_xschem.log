@@ -1,9 +1,9 @@
 PASS unit_r2: 8 devices, 7 ports equal to the source (xschem status 0)
-PASS s2d_mpdda: 22 devices, 13 ports equal to the source (xschem status 0)
+PASS s2d_mpdda: 24 devices, 13 ports equal to the source (xschem status 0)
 PASS s2d_mpdda_pd: 5 devices, 15 ports equal to the source (xschem status 0)
 PASS s2d_bias_diodes: 4 devices, 6 ports equal to the source (xschem status 0)
 PASS s2d_bias_tree: 8 devices, 9 ports equal to the source (xschem status 0)
-PASS s2d_en: 3 devices, 4 ports equal to the source (xschem status 0)
+PASS s2d_en: 4 devices, 4 ports equal to the source (xschem status 0)
 PASS s2d_pad_in: 3 devices, 6 ports equal to the source (xschem status 0)
 PASS gf180mcu_IOPadSingle2Diff: 5 devices, 12 ports equal to the source (xschem status 0)
-8 of 8 sheets match; netlists in /var/tmp/check_xschem_049ckj2q
+8 of 8 sheets match; netlists in /var/tmp/check_xschem_yhby0hgb

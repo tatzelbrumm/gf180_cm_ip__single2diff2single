@@ -53,3 +53,60 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   (mc200_res_mismatch_assumed.txt).
 - vcm for g2-slot (vcmscan_v4_quick.txt): 1.0..1.25 V at 3.0 V, 1.0..1.5 at 3.3, 1.0..3.2 at 5.0, 1.0..3.6 at 5.5.
 - Area breakdown sent to the coordinator (must stay ~3190 um2 drawn; tree 381 and caps 200 could move).
+
+## 2026-12-01 evening / 2026-12-02
+
+- Coordinator: vcm 1.12 V (1.08..1.15); window at vcm 1.08..1.15, vref 0.48..0.82, 45 joint corners >= -0.37..+0.40 V at
+  every supply (vcm108scan_v4.txt). Limit change agreed: INL <= 2 mV over +-0.35 V at every supply.
+- Keeper KP back-annotated from l1-nmos-arrays (two 1u/25u in series); behaviour unchanged; sheets regenerated, 8/8.
+- Acceptance deck of g1-test-decks on the design (deck_design/): 92 rows, 49 pass, 6 fail, 37 Error. My first SUMMARY
+  entry said "49 of 55 pass", counting only rows with a verdict; corrected (commit 93558f0).
+  - Deck bug 1: cload*1e-12 on a value CACE already gives in farads: loads 5e-25 F (ac) and 1e-27 / 5e-25 F (tran).
+    The deck's CM "equivalent" margin 46.4 deg = my no-load value (45.4); at 0.5 pF 71.3 deg (loop break) and 70.6 deg
+    (the deck's Hc method on my bench, sf / res_ff / 125 C).
+  - Deck bug 2: 7 groups have no operating point under `.options abstol=1e-15 gmin=1e-15`. Test on the tran template
+    (ss, -40 C, 3.0 V): gmin relaxed, abstol 1e-15 kept -> "Timestep too small ... vcm#branch" at t = 0 in 1 s.
+    Both at defaults: timing run in progress. Reported to g1-test-decks.
+- Plan change (coordinator): wide pads, the whole amplifier stays in the pad; s2d_core.spice marked unused.
+
+## 2026-12-02
+
+- Deck transient stall bisected on the deck's tran template (ss, -40 C, 3.0 V), xschem netlist: options (reltol,
+  gear / trap, savecurrents, gmin, abstol at defaults) do not help (stall at ~0.2 ns); source netlist: 20 s; xschem
+  netlist without the FET junction parameters: 19 s; xschem netlist with the two cap_nmos_06v0 loads linear 0.22 pF:
+  7 s. A charge-based B-source form of the PDK's C(v) gets to 74 ns and stalls at outp. Conclusion (with l2-input-pad):
+  simulate transients with linear loads (lincap model); the design keeps cap_nmos_06v0.
+- g1-test-decks fixed the load unit (cload) and removed abstol / gmin from the templates (6b5a4d9, in migration).
+- Back-annotation of l2-input-pad (BACKANNOTATION.md) applied, sheets 8/8; wiring 170 fF / 52 fF in the benches.
+  Typical checks in v5_backannotated/.
+- Deck rerun on design (full) and lincap (enable, tran) in progress.
+- 5 V INL check (v5_backannotated/inl_5v_check.txt): 6.0 / 6.4 mV over +-0.758 V at vcm 1.2 V (5.0 / 5.5 V), 0.11 /
+  0.13 mV over +-0.35 V; at vcm 1.6 V 0.2 mV. Limit question, sent to the coordinator.
+- pexlincap model (03ff971): extracted netlist with linear load caps.
+- Full design deck (--model design, all groups) stopped by the 2 h time limit inside enable_params (cap_nmos_06v0
+  stall); run folder RUN_2026-12-02_03-28-21, flow log deck_v5/design_full_run_stopped_flow.log (if present).
+- Deck rerun split (deck_v5/): design without enable/tran 447 s: 77 pass, 6 fail (INL 43.3 mV dc_3v3 at 3.0 V ss
+  -40 C; INL 19.9 mV dc_5v0 ss 125 C; window_3v3 / window_5v0 ends), 0 error. CM phase margin now 70.9 .. 79.2 deg
+  (cload fix). lincap enable+tran 69 s: 9 pass (t_on 0.96 .. 1.27 us, settle <= 328 ns, CM dev <= 46.2 mV of 50).
+- pexlincap: first run 4 s, all error: "device already exists" (linear cap named C4, taken by the extraction) ->
+  make_lincap.py names them Clin_*. Second run: tran 4 pass; enable 7 of 18 conditions without value (6 timestep
+  too small at t = 1.0003 us, one names d.xdut.xpex.d2#internal = CDM diode; ff -40 C 5.5 V stopped by hand after 22
+  min CPU). Finished ones: t_on 0.69 .. 1.16 us, Vc_min down to -16.9 V (not physical). deck_v5/pexlincap_enable.txt.
+- Fault group, fault 2: 1.6 .. 3.9 kA pad current = ideal pad source into the forward pad diode, DVDD 1 mOhm to 0 V.
+  Bench artifact, report-only row (deck_v5/fault_params_design.md).
+- Committed c62b1e6 (results design / lincap / pexlincap, SUMMARY.md deck section, README).
+- Coordinator: migration has g1-test-decks' iref compliance clamp and fault 2/3 through 1 kOhm. Merged migration
+  (217993d, clean); pexlincap regenerated from l2-input-pad's new extraction. Rerun (deck_v5/after_clamp/):
+  lincap enable+tran 9/9 (84 s); pexlincap enable+tran 9/9 (147 s; enable 1.06 .. 1.60 us, CM glitch -0.12 .. +0.52 V,
+  the clamp removed the extracted enable stall); design without enable/tran 77 pass / 6 fail / 0 error (333 s, same 6
+  window fails); fault 2 now 2.5 .. 4.7 mA. Design enable/tran with the clamp (--tag clampcheck, 15 min cap): enable
+  18/18 abort in the first ns (Timestep too small, vcm#branch), tran 0/36 finished: cap_nmos_06v0 limit stands
+  (deck_v5/clampcheck.txt). Committed a3435f9. Round trip 8/8 and dc.py 3.3 typical reproduce after the merge.
+- Coordinator accepted g2-input-pad by rerun and merged it. Then: g1-test-decks' fallback fix on migration (145d268);
+  merged (fast-forward to 460b72b), reran design (17 groups, 340 s), lincap and pexlincap enable+tran (82 / 151 s):
+  counts unchanged (77/6/0, 9, 9); all per-condition tables identical except window_5v0 run_05 (ff, 5.5 V, -40 C)
+  Vin_min 0.000 -> 0.758 V: template artifact, err crosses 1 mV inside the first sweep step (1.145 mV at u = -0.758,
+  0.964 mV at -0.748), meas "out of interval", fallback sets the centre. deck_v5/fallback/. Committed b3fa81d.
+- Coordinator: vref range for INL <= 2 mV over +-0.35 V at vcm 1.12 V (replica-bias limit proposal). vrefscan_inl.py
+  (bbcf390), 669 s, vref_inl/. Ranges: lower edge < 0.10 V at -40 C, 0.12 .. 0.13 V at 27 C, 0.35 .. 0.37 V at 125 C;
+  upper 1.15 / 1.20 / 1.28 V at 3.0 V, 1.43 .. 1.58 V at 3.3 V, > 1.60 V at 5 V. Slot bands: worst INL 0.87 mV.
