@@ -204,6 +204,10 @@ How to read it:
 | fault (design_p3b) | report, 48 / 48 runs (`results/design_p3b/parameters/fault_params.md`): faults 0 / 1 (pad 0.5 V beyond a rail, ring on) -138 .. +120 mA; fault 3 (ring floating through 1 MOhm) 2.8 .. 5.2 uA, DVDD back-powered to 2.75 .. 5.19 V; fault 2 1.76 kA (3.3 V) / 3.94 kA (5.5 V): an ideal source forces the pad while DVDD is held at 0 V through the bench's 1 mOhm, and the current is set by that 1 mOhm (DVDD reads 1.76 / 3.94 V); a bench artefact, not a current a real source could deliver |
 | track_* (design_p3, design_p4) | ideal 5 uA and slot reference: gain >= 0.4947, BW >= 1.43 MHz, PM >= 70.5 deg, swing >= 1.06 V; slot reference I_Q 139 .. 343 uA, ring 212 .. 479 uA |
 
+PSRR definitions differ: the deck reports -20 log |v(pad) / v(DVDD)| (`templates/src/tb_ac.tb`); `psrr.csv` divides by
+the signal gain 0.5 as well (`scripts/accept.py` f_psrr), which is 6.02 dB less. The 24.7 dB of psrr.csv at 100 kHz
+is 30.7 dB in the deck's definition, consistent with the deck's 29.3 .. 33.0 dB (different corners and vref).
+
 The slot-reference stand-in of the deck spreads iref 3.88 .. 6.70 uA; with the OA reference of the slot itself
 (`verification/sim/results/track_oa.csv`) I_Q stays 160 .. 278 uA and the ring 241 .. 397 uA (acceptance item 4).
 
