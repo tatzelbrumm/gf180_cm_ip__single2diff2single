@@ -2,3 +2,5 @@
 # defaults name the design's devices.
 probe_ip: "@b.xdut.bsrc[i]"
 probe_in: "@b.xdut.bsnk[i]"
+probe_kp: 1
+probe_kn: 1

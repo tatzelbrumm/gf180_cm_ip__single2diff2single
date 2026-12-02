@@ -66,16 +66,16 @@
 | Output low, vd = -vdbig, 1 kOhm to vterm | ngspice              | Vout_min             |             any |    0.251 V |          any |    0.251 V |        0.9 V |    0.251 V |   Pass ✅    |
 | Short-circuit current, sourcing | ngspice              | Isc_src              |           20 mA |  40.000 mA |          any |  40.000 mA |          any |  40.000 mA |   Pass ✅    |
 | Short-circuit current, sinking | ngspice              | Isc_snk              |           20 mA |  40.000 mA |          any |  40.000 mA |          any |  40.000 mA |   Pass ✅    |
-| Output high, vd = +vdbig, 1 kOhm to vterm (PROPOSED, x 5.0/3.3) | ngspice              | Vout_max             |         4.545 V |    4.716 V |          any |    4.716 V |          any |    4.716 V |   Pass ✅    |
-| Output low, vd = -vdbig, 1 kOhm to vterm (PROPOSED, x 5.0/3.3) | ngspice              | Vout_min             |             any |    0.284 V |          any |    0.284 V |      1.364 V |    0.284 V |   Pass ✅    |
+| Output high, vd = +vdbig, 1 kOhm to vterm (PROPOSED, x 5.0/3.3) | ngspice              | Vout_max             |         4.545 V |    4.714 V |          any |    4.714 V |          any |    4.714 V |   Pass ✅    |
+| Output low, vd = -vdbig, 1 kOhm to vterm (PROPOSED, x 5.0/3.3) | ngspice              | Vout_min             |             any |    0.286 V |          any |    0.286 V |      1.364 V |    0.286 V |   Pass ✅    |
 | Short-circuit current, sourcing | ngspice              | Isc_src              |           20 mA |  40.000 mA |          any |  40.000 mA |          any |  40.000 mA |   Pass ✅    |
 | Short-circuit current, sinking | ngspice              | Isc_snk              |           20 mA |  40.000 mA |          any |  40.000 mA |          any |  40.000 mA |   Pass ✅    |
-| Ring current, off    | ngspice              | Iio_pd               |             any |   1.000 nA |          any |   1.002 nA |      1000 nA |   1.012 nA |   Pass ✅    |
-| VDD current, off     | ngspice              | Icore_pd             |             any |   0.000 nA |          any |   0.000 nA |       100 nA |   0.000 nA |   Pass ✅    |
-| Pad leakage, off     | ngspice              | Ipad_pd              |         -100 nA |  -0.012 nA |          any |   0.000 nA |       100 nA |   0.012 nA |   Pass ✅    |
-| Ring current, off (PROPOSED 1 uA x 5.0/3.3) | ngspice              | Iio_pd               |             any |   1.000 nA |          any |   1.004 nA |      1515 nA |   1.015 nA |   Pass ✅    |
-| VDD current, off     | ngspice              | Icore_pd             |             any |   0.000 nA |          any |   0.000 nA |       100 nA |   0.000 nA |   Pass ✅    |
-| Pad leakage, off     | ngspice              | Ipad_pd              |         -100 nA |  -0.015 nA |          any |   0.000 nA |       100 nA |   0.015 nA |   Pass ✅    |
+| Ring current, off    | ngspice              | Iio_pd               |             any |   1.003 nA |          any |   1.005 nA |      1000 nA |   1.016 nA |   Pass ✅    |
+| VDD current, off     | ngspice              | Icore_pd             |             any |   0.003 nA |          any |   0.003 nA |       100 nA |   0.003 nA |   Pass ✅    |
+| Pad leakage, off     | ngspice              | Ipad_pd              |         -100 nA |  -0.012 nA |          any |   0.003 nA |       100 nA |   0.019 nA |   Pass ✅    |
+| Ring current, off (PROPOSED 1 uA x 5.0/3.3) | ngspice              | Iio_pd               |             any |   1.005 nA |          any |   1.009 nA |      1515 nA |   1.020 nA |   Pass ✅    |
+| VDD current, off     | ngspice              | Icore_pd             |             any |   0.003 nA |          any |   0.003 nA |       100 nA |   0.003 nA |   Pass ✅    |
+| Pad leakage, off     | ngspice              | Ipad_pd              |         -100 nA |  -0.015 nA |          any |   0.005 nA |       100 nA |   0.026 nA |   Pass ✅    |
 | Enable time          | ngspice              | t_on                 |             any |   0.000 us |          any |   0.000 us |         5 us |   0.000 us |   Pass ✅    |
 | Max of pad - vref after enable | ngspice              | Glitch_max           |             any |   0.047 mV |          any |   0.048 mV |       400 mV |   0.050 mV |   Pass ✅    |
 | Min of pad - vref after enable | ngspice              | Glitch_min           |         -400 mV |  -0.000 mV |          any |  -0.000 mV |          any |   0.000 mV |   Pass ✅    |

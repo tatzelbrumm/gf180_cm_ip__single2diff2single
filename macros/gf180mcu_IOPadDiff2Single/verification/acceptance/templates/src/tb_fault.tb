@@ -25,7 +25,9 @@ XDUT dvdd dvss vdd3 0 pad vinp vinn vref iref en enb gf180mcu_IOPadDiff2Single
 ** BLOCK NGSPICE
 .include CACE{DUT_path}
 .temp CACE{temp}
-.options savecurrents method=gear reltol=1e-4 rshunt=1e14
+* rshunt 1e12 (was 1e14): with 1e14 states of the real output pad had no operating point (g2-output-pad, 2026-12-02);
+* 1 pA/V per node against nA ... mA results
+.options savecurrents method=gear reltol=1e-4 rshunt=1e12
 .option warn=1
 .control
 save all

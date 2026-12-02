@@ -103,6 +103,10 @@ def deck():
             "venb0": cond("en_3v3_b before 1 us", "enb0", 0, "V"),
             "probe_ip": cond("ngspice vector: drain current of the PMOS output device", "probe P", "@m.xdut.xpad.xmp0.m0[id]"),
             "probe_in": cond("ngspice vector: drain current of the NMOS output device", "probe N", "@m.xdut.xpad.xmn0.m0[id]"),
+            # one finger per probe (a probe must be ONE saved vector); the multipliers give the totals: the pad has
+            # 10 equal PMOS output fingers and 6 equal NMOS output fingers (g2-output-pad DEVICES.md)
+            "probe_kp": cond("multiplier of probe_ip (number of equal PMOS output fingers)", "k P", 10),
+            "probe_kn": cond("multiplier of probe_in (number of equal NMOS output fingers)", "k N", 6),
         },
         "parameters": {},
     }

@@ -220,6 +220,14 @@ default_conditions:
     description: 'ngspice vector: drain current of the NMOS output device'
     display: probe N
     typical: '@m.xdut.xpad.xmn0.m0[id]'
+  probe_kp:
+    description: multiplier of probe_ip (number of equal PMOS output fingers)
+    display: k P
+    typical: 10
+  probe_kn:
+    description: multiplier of probe_in (number of equal NMOS output fingers)
+    display: k N
+    typical: 6
 
 parameters:
 

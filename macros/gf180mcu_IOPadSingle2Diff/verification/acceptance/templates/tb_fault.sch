@@ -47,7 +47,9 @@ C {devices/code_shown.sym} 1800 -460 0 0 {name=NGSPICE simulator=ngspice only_to
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 rshunt=1e14
+* rshunt 1e12 (was 1e14): with 1e14 states of the real output pad had no operating point (g2-output-pad, 2026-12-02);
+* 1 pA/V per node against nA ... mA results
+.options savecurrents method=gear reltol=1e-4 rshunt=1e12
 .option warn=1
 .control
 save all

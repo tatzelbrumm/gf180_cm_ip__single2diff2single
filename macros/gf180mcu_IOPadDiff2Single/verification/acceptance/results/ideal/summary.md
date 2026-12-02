@@ -66,16 +66,16 @@
 | Output low, vd = -vdbig, 1 kOhm to vterm | ngspice              | Vout_min             |             any |    0.251 V |          any |    0.251 V |        0.9 V |    0.251 V |   Pass ✅    |
 | Short-circuit current, sourcing | ngspice              | Isc_src              |           20 mA |  40.000 mA |          any |  40.000 mA |          any |  40.000 mA |   Pass ✅    |
 | Short-circuit current, sinking | ngspice              | Isc_snk              |           20 mA |  40.000 mA |          any |  40.000 mA |          any |  40.000 mA |   Pass ✅    |
-| Output high, vd = +vdbig, 1 kOhm to vterm (PROPOSED, x 5.0/3.3) | ngspice              | Vout_max             |         4.545 V |    4.748 V |          any |    4.748 V |          any |    4.748 V |   Pass ✅    |
-| Output low, vd = -vdbig, 1 kOhm to vterm (PROPOSED, x 5.0/3.3) | ngspice              | Vout_min             |             any |    0.252 V |          any |    0.252 V |      1.364 V |    0.252 V |   Pass ✅    |
+| Output high, vd = +vdbig, 1 kOhm to vterm (PROPOSED, x 5.0/3.3) | ngspice              | Vout_max             |         4.545 V |    4.746 V |          any |    4.746 V |          any |    4.746 V |   Pass ✅    |
+| Output low, vd = -vdbig, 1 kOhm to vterm (PROPOSED, x 5.0/3.3) | ngspice              | Vout_min             |             any |    0.254 V |          any |    0.254 V |      1.364 V |    0.254 V |   Pass ✅    |
 | Short-circuit current, sourcing | ngspice              | Isc_src              |           20 mA |  40.000 mA |          any |  40.000 mA |          any |  40.000 mA |   Pass ✅    |
 | Short-circuit current, sinking | ngspice              | Isc_snk              |           20 mA |  40.000 mA |          any |  40.000 mA |          any |  40.000 mA |   Pass ✅    |
-| Ring current, off    | ngspice              | Iio_pd               |             any |   1.000 nA |          any |   1.002 nA |      1000 nA |   1.012 nA |   Pass ✅    |
-| VDD current, off     | ngspice              | Icore_pd             |             any |   0.000 nA |          any |   0.000 nA |       100 nA |   0.000 nA |   Pass ✅    |
-| Pad leakage, off     | ngspice              | Ipad_pd              |         -100 nA |  -0.012 nA |          any |   0.000 nA |       100 nA |   0.012 nA |   Pass ✅    |
-| Ring current, off (PROPOSED 1 uA x 5.0/3.3) | ngspice              | Iio_pd               |             any |   1.000 nA |          any |   1.004 nA |      1515 nA |   1.015 nA |   Pass ✅    |
-| VDD current, off     | ngspice              | Icore_pd             |             any |   0.000 nA |          any |   0.000 nA |       100 nA |   0.000 nA |   Pass ✅    |
-| Pad leakage, off     | ngspice              | Ipad_pd              |         -100 nA |  -0.015 nA |          any |   0.000 nA |       100 nA |   0.015 nA |   Pass ✅    |
+| Ring current, off    | ngspice              | Iio_pd               |             any |   1.003 nA |          any |   1.005 nA |      1000 nA |   1.016 nA |   Pass ✅    |
+| VDD current, off     | ngspice              | Icore_pd             |             any |   0.003 nA |          any |   0.003 nA |       100 nA |   0.003 nA |   Pass ✅    |
+| Pad leakage, off     | ngspice              | Ipad_pd              |         -100 nA |  -0.012 nA |          any |   0.003 nA |       100 nA |   0.019 nA |   Pass ✅    |
+| Ring current, off (PROPOSED 1 uA x 5.0/3.3) | ngspice              | Iio_pd               |             any |   1.005 nA |          any |   1.009 nA |      1515 nA |   1.020 nA |   Pass ✅    |
+| VDD current, off     | ngspice              | Icore_pd             |             any |   0.003 nA |          any |   0.003 nA |       100 nA |   0.003 nA |   Pass ✅    |
+| Pad leakage, off     | ngspice              | Ipad_pd              |         -100 nA |  -0.015 nA |          any |   0.005 nA |       100 nA |   0.026 nA |   Pass ✅    |
 | Enable time          | ngspice              | t_on                 |             any |   0.000 us |          any |   0.000 us |         5 us |   0.000 us |   Pass ✅    |
 | Max of pad - vref after enable | ngspice              | Glitch_max           |             any |   0.047 mV |          any |   0.048 mV |       400 mV |   0.050 mV |   Pass ✅    |
 | Min of pad - vref after enable | ngspice              | Glitch_min           |         -400 mV |  -0.000 mV |          any |  -0.000 mV |          any |   0.000 mV |   Pass ✅    |
@@ -91,28 +91,28 @@
 | Ring current under fault | ngspice              | Iring_f              |             any |  -4.787 mA |          any |   0.129 mA |          any |  40.280 mA |   Pass ✅    |
 | DVDD under fault     | ngspice              | Vdvdd_f              |             any |    0.000 V |          any |    3.300 V |          any |    5.500 V |   Pass ✅    |
 | VDD current under fault | ngspice              | Ivdd_f               |             any |  -0.000 mA |          any |   0.000 mA |          any |   0.000 mA |   Pass ✅    |
-| Gain, ideal 5 uA, 3.0 / 3.3 V | ngspice              | Gain                 |             any |     0.4995 |          any |  0.4995005 |          any |   0.499501 |   Pass ✅    |
+| Gain, ideal 5 uA, 3.0 / 3.3 V | ngspice              | Gain                 |             any |   0.499501 |          any |   0.499501 |          any |   0.499501 |   Pass ✅    |
 | Bandwidth, ideal 5 uA, 3.0 / 3.3 V | ngspice              | f3dB                 |             any |  4.243 MHz |          any |  4.243 MHz |          any |  4.243 MHz |   Pass ✅    |
 | Usable output swing (within 10 mV of the line), ideal 5 uA, 3.0 / 3.3 V | ngspice              | Swing                |             any |    2.518 V |          any |    2.667 V |          any |    2.817 V |   Pass ✅    |
 | Phase margin (equivalent), ideal 5 uA, 3.0 / 3.3 V | ngspice              | PM_eq                |             any |   65.558 ° |          any |   65.558 ° |          any |   65.558 ° |   Pass ✅    |
 | Ring current, ideal 5 uA, 3.0 / 3.3 V | ngspice              | Iio                  |             any | 280.048 uA |          any | 280.051 uA |          any | 280.056 uA |   Pass ✅    |
 | Output-stage quiescent current, ideal 5 uA, 3.0 / 3.3 V | ngspice              | IqP                  |             any | 200.047 uA |          any | 200.050 uA |          any | 200.053 uA |   Pass ✅    |
 | Reference current itself, ideal 5 uA, 3.0 / 3.3 V (reported, never limited) | ngspice              | Iref                 |             any |   5.000 uA |          any |   5.000 uA |          any |   5.000 uA |   Pass ✅    |
-| Gain, slot reference, 3.0 / 3.3 V | ngspice              | Gain                 |             any |     0.4995 |          any |  0.4995005 |          any |   0.499501 |   Pass ✅    |
+| Gain, slot reference, 3.0 / 3.3 V | ngspice              | Gain                 |             any |   0.499501 |          any |   0.499501 |          any |   0.499501 |   Pass ✅    |
 | Bandwidth, slot reference, 3.0 / 3.3 V | ngspice              | f3dB                 |             any |  3.292 MHz |          any |  4.243 MHz |          any |  5.685 MHz |   Pass ✅    |
 | Usable output swing (within 10 mV of the line), slot reference, 3.0 / 3.3 V | ngspice              | Swing                |             any |    2.518 V |          any |    2.667 V |          any |    2.817 V |   Pass ✅    |
 | Phase margin (equivalent), slot reference, 3.0 / 3.3 V | ngspice              | PM_eq                |             any |   65.549 ° |          any |   65.558 ° |          any |   65.564 ° |   Pass ✅    |
 | Ring current, slot reference, 3.0 / 3.3 V | ngspice              | Iio                  |             any | 217.343 uA |          any | 280.060 uA |          any | 375.256 uA |   Pass ✅    |
 | Output-stage quiescent current, slot reference, 3.0 / 3.3 V | ngspice              | IqP                  |             any | 155.257 uA |          any | 200.055 uA |          any | 268.053 uA |   Pass ✅    |
 | Reference current itself, slot reference, 3.0 / 3.3 V (reported, never limited) | ngspice              | Iref                 |             any |   3.880 uA |          any |   5.000 uA |          any |   6.700 uA |   Pass ✅    |
-| Gain, ideal 5 uA, 5.0 / 5.5 V | ngspice              | Gain                 |             any |     0.4995 |          any |  0.4995005 |          any |   0.499501 |   Pass ✅    |
+| Gain, ideal 5 uA, 5.0 / 5.5 V | ngspice              | Gain                 |             any |   0.499501 |          any |   0.499501 |          any |   0.499501 |   Pass ✅    |
 | Bandwidth, ideal 5 uA, 5.0 / 5.5 V | ngspice              | f3dB                 |             any |  4.243 MHz |          any |  4.243 MHz |          any |  4.243 MHz |   Pass ✅    |
 | Usable output swing (within 10 mV of the line), ideal 5 uA, 5.0 / 5.5 V | ngspice              | Swing                |             any |    2.907 V |          any |    2.907 V |          any |    2.907 V |   Pass ✅    |
 | Phase margin (equivalent), ideal 5 uA, 5.0 / 5.5 V | ngspice              | PM_eq                |             any |   65.558 ° |          any |   65.558 ° |          any |   65.558 ° |   Pass ✅    |
 | Ring current, ideal 5 uA, 5.0 / 5.5 V | ngspice              | Iio                  |             any | 280.068 uA |          any | 280.073 uA |          any | 280.078 uA |   Pass ✅    |
 | Output-stage quiescent current, ideal 5 uA, 5.0 / 5.5 V | ngspice              | IqP                  |             any | 200.067 uA |          any | 200.071 uA |          any | 200.075 uA |   Pass ✅    |
 | Reference current itself, ideal 5 uA, 5.0 / 5.5 V (reported, never limited) | ngspice              | Iref                 |             any |   5.000 uA |          any |   5.000 uA |          any |   5.000 uA |   Pass ✅    |
-| Gain, slot reference, 5.0 / 5.5 V | ngspice              | Gain                 |             any |     0.4995 |          any |  0.4995005 |          any |   0.499501 |   Pass ✅    |
+| Gain, slot reference, 5.0 / 5.5 V | ngspice              | Gain                 |             any |   0.499501 |          any |   0.499501 |          any |   0.499501 |   Pass ✅    |
 | Bandwidth, slot reference, 5.0 / 5.5 V | ngspice              | f3dB                 |             any |  3.292 MHz |          any |  4.243 MHz |          any |  5.685 MHz |   Pass ✅    |
 | Usable output swing (within 10 mV of the line), slot reference, 5.0 / 5.5 V | ngspice              | Swing                |             any |    2.907 V |          any |    2.907 V |          any |    2.907 V |   Pass ✅    |
 | Phase margin (equivalent), slot reference, 5.0 / 5.5 V | ngspice              | PM_eq                |             any |   65.549 ° |          any |   65.558 ° |          any |   65.564 ° |   Pass ✅    |
