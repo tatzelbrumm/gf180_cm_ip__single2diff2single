@@ -49,10 +49,10 @@ in 6 V devices; the output stage is the pad's own output block with one replica 
 | XPDE2 | nfet_06v0 | pde en_3v3 DVSS DVSS | 0.5 | 50 | 1 | 1.26 | 1.26 | 0.63 / 0.63 |  |
 | XCMA | cap_nmos_06v0_b | a pa | 20 | 20 | 1 |  |  |  | G14 |
 | XCMB | cap_nmos_06v0_b | pb b | 20 | 20 | 1 |  |  |  | G14 |
-| Xd.XA | unit_r2 | x y vinp vref vdd vss vbp |  |  | 1 |  |  |  |  |
-| Xd.XB | unit_r2 | x y vref vinn vdd vss vbp |  |  | 1 |  |  |  |  |
-| Xd.XC1 | unit_r2 | x y vref vfb vdd vss vbp |  |  | 1 |  |  |  |  |
-| Xd.XC2 | unit_r2 | x y vref vfb vdd vss vbp |  |  | 1 |  |  |  |  |
+| Xd.XA | d2s_unit_r2 | x y vinp vref vdd vss vbp |  |  | 1 |  |  |  |  |
+| Xd.XB | d2s_unit_r2 | x y vref vinn vdd vss vbp |  |  | 1 |  |  |  |  |
+| Xd.XC1 | d2s_unit_r2 | x y vref vfb vdd vss vbp |  |  | 1 |  |  |  |  |
+| Xd.XC2 | d2s_unit_r2 | x y vref vfb vdd vss vbp |  |  | 1 |  |  |  |  |
 | Xd.XSX | nfet_06v0 | x vbn vss vss | 36 | 6 | 8 | 30.5 | 32.1 | 0.42 / 0.44 | G4 |
 | Xd.XSY | nfet_06v0 | y vbn vss vss | 36 | 6 | 8 | 30.5 | 32.1 | 0.42 / 0.44 | G4 |
 | Xd.XCX | nfet_06v0 | l1 vbnc x vss | 30 | 3 | 4 | 10.2 | 10.7 | 0.37 / 0.37 | G5 |

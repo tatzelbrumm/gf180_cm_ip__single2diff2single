@@ -4,6 +4,14 @@ Source of truth: `macros/gf180mcu_IOPadDiff2Single/netlist/source/` and the xsch
 (`schematic/xschem/`, checked device by device with `scripts/check_sheets.py`, MISMATCHES 0). Sizes and operating
 points of every device: `DEVICES.md`. Changes listed newest first.
 
+## 2026-12-02: subcircuit renamed unit_r2 -> d2s_unit_r2 (no device change)
+
+Both pads had a `.subckt unit_r2` with different contents; in the project top only one survives (the input pad's comes
+first on the path). This pad's unit is now `d2s_unit_r2` (`netlist/source/units.spice`, the four instances XA / XB /
+XC1 / XC2 in `d2s_mpdda_pd`, sheet and symbol `schematic/xschem/d2s_unit_r2.*`). LVS references that name the subckt
+take the new name; no layout cell of this pad is called unit_r2 (the layout uses d2s_units4). The pad cell's symbol is
+now the owner's (`macros/gf180_cm_io`), the local copy is gone.
+
 ## 2026-12-02: enable level shifter polarity (coordinator decision `swap`) — for the layout after acceptance
 
 Why: glue level_shift_5v comes up with ls_s1n high when the ring rises with VDD off (l1-logic-macros); in the old
