@@ -458,7 +458,7 @@ class Build:
 
 
 def finalize_hierarchy(ly, top, pad):
-    """One top cell whose only child is the pad cell, and one PR boundary (L2_integration_TASK "Finalizing the layouts",
+    """One top cell whose children are the pad cell and the ISOSUB cell, and one PR boundary (L2_integration_TASK "Finalizing the layouts",
     as l2-input-pad): the placed primitives are flattened into the top cell (each carries Dualgate itself, so Magic
     extracts its devices as 6 V devices either way), the cells left unreferenced are pruned, the 0/0 shapes the primitives
     brought along are removed, and the pad's abutment box (its own 0/0 box) is the top cell's only 0/0 shape."""
@@ -477,6 +477,14 @@ def finalize_hierarchy(ly, top, pad):
             continue
         for s in [s for s in top.shapes(li).each() if s.is_text()]:
             top.shapes(li).erase(s)
+    # ISOSUB (23/5) of the placed cells: in a sub-cell at the origin, not in the top cell (the harness's gds-final
+    # rewrites a custom pad's top cell from Magic's geometry and drops 23/5 shapes drawn directly in it; h-harness)
+    li_iso = ly.layer(23, 5)
+    if not top.shapes(li_iso).is_empty():
+        iso = ly.cell(top.name + "_isosub") or ly.create_cell(top.name + "_isosub")
+        iso.shapes(li_iso).insert(top.shapes(li_iso))
+        top.shapes(li_iso).clear()
+        top.insert(db.CellInstArray(iso.cell_index(), db.Trans()))
     l0 = ly.layer(0, 0)
     box = db.Region(pad.shapes(l0)).bbox()
     top.shapes(l0).clear()
