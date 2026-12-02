@@ -56,4 +56,15 @@ SPECS = {
         texts=note(["bypass_rb (gf180mcuD): bypass capacitors of the replica outputs, cap_nmos_06v0_b (gate on the node, body on vss):",
                     "CBM 24 x 24 um on vcm, CBR 36 x 36 um on vref. Drawn after the IHP sheet bypass_rb (there NMOS used as capacitors)."], y=-600),
     ),
+    "bias_tree_rb": dict(
+        template=T.format("pad_ref_rb", "bias_tree_rb"),
+        src=f"{R}/macros/pad_ref_rb/netlist/source/pad_ref_rb.spice",
+        out=f"{R}/macros/pad_ref_rb/schematic/xschem/bias_tree_rb.sch",
+        nets={"en_3v3": "en", "en_3v3_b": "en_b"},
+        drop_raw=[r"^T \{(?!\[)"],
+        texts=note(["bias_tree_rb (gf180mcuD): input of the replica bias. iref (the slot's 5 uA leg) through the gate TGN / TGP into NI",
+                    "(diode); NBP / BP make vbp for vcm_rb, PBNC / BNC make vbnc for vref_s2d_rb. Disabled (en low): the gate opens,",
+                    "TDN pulls ni to vss. MDPBN, MDTN6 / MDTN7: layout dummies of the netlist (D = S = rail).",
+                    PORTED.format("macros/pad_ref_rb/netlist/source/pad_ref_rb.spice")], y=-1160),
+    ),
 }
