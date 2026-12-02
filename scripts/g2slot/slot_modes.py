@@ -15,9 +15,8 @@ def _inline_linear_caps(path):
         out.append(f"C{m.group(1)[1:]} {m.group(2)} {m.group(3)} {2.0e-15*float(m.group(4))*float(m.group(5))}\n" if m else l)
     return "".join(out)
 
-INC = (f".include {AS}\n.include {ROOT}/macros/slot_16/netlist/standins/analog_switch_small.spice\n"
+INC = (f".include {AS}\n.include {ROOT}/macros/slot_16/netlist/standins/glue_cells.spice\n"
        f".include {ROOT}/macros/slot_16/netlist/standins/pads_behavioural.spice\n"
-       f".include {ROOT}/macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_magic.spice\n"
        + "".join(f".include {ROOT}/macros/{m}/netlist/source/{m}.spice\n" for m in
                  ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "s16_ctrl", "slot_16"])
        + _inline_linear_caps(f"{ROOT}/macros/pad_ref_rb/netlist/source/pad_ref_rb.spice"))
@@ -38,10 +37,19 @@ CASES = {
     "both_off":       (0, {}, 0, 0, 0),
 }
 
+def _inc():
+    """G2_CTRL=<file>: an alternative s16_ctrl netlist (e.g. the B-source version) with the harness switch stand-ins."""
+    alt = os.environ.get("G2_CTRL")
+    if not alt:
+        return INC
+    return (INC.replace(f"{ROOT}/macros/s16_ctrl/netlist/source/s16_ctrl.spice", alt)
+               .replace(f"{ROOT}/macros/slot_16/netlist/standins/glue_cells.spice",
+                        f"{ROOT}/macros/slot_16/netlist/standins/analog_switch_small.spice\n.include {ROOT}/macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_magic.spice"))
+
 def deck(case, ring=3.3, corner="typical", temp=27, tstop=120e-6):
     en, bits, v3, v5, ext = CASES[case]
     d = [bits.get(k, 0) for k in range(7)]
-    L = [header(corner, temp=temp), INC]
+    L = [header(corner, temp=temp), _inc()]
     L.append(f"Vring ring 0 {ring}\nVddd vddd 0 3.3\n")
     L.append(f"V3 v3 0 PWL(0 0 5u {3.3*v3})\nV5 v5 0 PWL(0 0 5u {ring*v5})\n")
     L.append(f"Ven enable 0 PWL(0 0 5u 0 10u {3.3*en})\n" + "".join(f"Vd{k} d{k} 0 {3.3*d[k]}\n" for k in range(7)))
