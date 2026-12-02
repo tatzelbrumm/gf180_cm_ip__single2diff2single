@@ -3439,7 +3439,7 @@ While the deck runs: exporting the chat log (common-rules deliverable 3) as a mi
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel/sudelbuecher/chatlog && J=$(ls ~/.claude/projects/*/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl) && python3 -I export_chatlog.py "$J" 2026-12-01_opus_migration_g2-input-pad.md "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg claude-opus-5-5 2>&1 | tail -2; wc -l 2026-12-01_opus_migration_g2-input-pad.md; grep -c "cm.hardware\|@gmail" 2026-12-01_opus_migration_g2-input-pad.md; tail -2 README.md | head -1 | cut -c1-120
+cd /home/user/sudel/sudelbuecher/chatlog && J=$(ls ~/.claude/projects/*/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl) && python3 -I export_chatlog.py "$J" 2026-12-01_opus_migration_g2-input-pad.md "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg claude-opus-5-5 2>&1 | tail -2; wc -l 2026-12-01_opus_migration_g2-input-pad.md; grep -c "<email-local-part>\|@gmail" 2026-12-01_opus_migration_g2-input-pad.md; tail -2 README.md | head -1 | cut -c1-120
 ```
 
 </details>
@@ -3451,7 +3451,7 @@ The export contains the user's email once; checking where before publishing it.
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel/sudelbuecher/chatlog && grep -n "cm.hardware\|@gmail" 2026-12-01_opus_migration_g2-input-pad.md | cut -c1-200; grep -l "cm.hardware" *.md | head
+cd /home/user/sudel/sudelbuecher/chatlog && grep -n "<email-local-part>\|@gmail" 2026-12-01_opus_migration_g2-input-pad.md | cut -c1-200; grep -l "<email-local-part>" *.md | head
 ```
 
 </details>
