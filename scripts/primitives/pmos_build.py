@@ -78,20 +78,28 @@ PRIMITIVES = {
                      ("BA_g", "BB_d")),
     # slot, bandgap (g2-slot bg_core_pd.spice, bias_dist_pd.spice): core mirror PA, PB and the distribution's BG legs
     # PB0..PB2, all W 24 L 4 (4 fingers of 6 um), gate vpg_bg; 2 x 5 slots, PA / PB innermost
-    # (v3: + the vcm leg PBV, drain cbv); 2 x 6 slots, PA / PB innermost
+    # slot bandgap group s16_bg (owner, 2026-12-02: transistors that share a gate stacked along their width, gates
+    # connected by abutment): core mirror PA, PB, vcm leg PBV and BG legs PB0..PB2, W 24 L 4 (4 fingers of 6 um),
+    # gate vpg_bg, 2 x 6 slots on continuous gate fingers through both rows, one gate strap above the stack
     "pmos_bg_mirror": (functools.partial(pmos_slot.mirror_array, [("PA", "ca", 4), ("PB", "cb", 4), ("PBV", "cbv", 4),
                                                                   ("PB0", "cb0", 4), ("PB1", "cb1", 4),
                                                                   ("PB2", "cb2", 4)]),
-                       dict(rows=2, w=6.0, l=4.0, gate="vpg_bg", cell_name="pmos_bg_mirror"), ("ca", "vpg_bg")),
-    # slot, bandgap: core cascodes PAC, PBC (PBC closes the diode: drain vpg_bg) and the vcm leg's PBCV, gate vpc_bg,
-    # W 12 L 1, 2 x 6 um
-    "pmos_bg_cascodes": (functools.partial(pmos_slot.device_row, [
-        ("PAC", 6.0, 2, "ca", "g"), ("PBC", 6.0, 2, "cb", "vpg_bg"), ("PBCV", 6.0, 2, "cbv", "ivcm")]),
-        dict(gate="vpc_bg", l=1.0, cell_name="pmos_bg_cascodes"), ("g", "vpc_bg")),
-    # slot, distribution (v3): the BG legs' cascodes PBC0..2 on the switched gate vpcl
-    "pmos_bg_leg_cascodes": (functools.partial(pmos_slot.device_row, [
-        ("PBC0", 6.0, 2, "cb0", "d0"), ("PBC1", 6.0, 2, "cb1", "d1"), ("PBC2", 6.0, 2, "cb2", "d2")]),
-        dict(gate="vpcl", l=1.0, cell_name="pmos_bg_leg_cascodes"), ("d0", "vpcl")),
+                       dict(rows=2, w=6.0, l=4.0, gate="vpg_bg", abut=True, cell_name="pmos_bg_mirror"),
+                       ("ca", "vpg_bg")),
+    # cascodes on vpc_bg: PBC (drain vpg_bg, closes the diode), PAC (drain g), PBCV (drain ivcm), W 12 L 1 as
+    # 2 fingers of 6 um, one stack on shared gate fingers
+    "pmos_bg_cascodes": (functools.partial(pmos_slot.gate_stack, [
+        ("PBC", 6.0, "cb", "vpg_bg"), ("PAC", 6.0, "ca", "g"), ("PBCV", 6.0, "cbv", "ivcm")]),
+        dict(nf=2, l=1.0, gate="vpc_bg", cell_name="pmos_bg_cascodes"), ("g", "vpc_bg")),
+    # the BG legs' cascodes PBC0..PBC2 on the switched gate vpcl, one stack on shared gate fingers
+    "pmos_bg_leg_cascodes": (functools.partial(pmos_slot.gate_stack, [
+        ("PBC0", 6.0, "cb0", "d0"), ("PBC1", 6.0, "cb1", "d1"), ("PBC2", 6.0, "cb2", "d2")]),
+        dict(nf=2, l=1.0, gate="vpcl", cell_name="pmos_bg_leg_cascodes"), ("d0", "vpcl")),
+    # bandgap start-up MS1 as MS1A, MS1B in series (vdd - ms1m - ks), W 0.36 L 30 each, gate en_b, under one 30 um
+    # gate (took over l2-slot's l2s_su_bg); MS1B drawn with source and drain swapped so that ms1m is on one side
+    "pmos_bg_startup": (functools.partial(pmos_slot.gate_stack, [
+        ("MS1A", 0.36, "vdd", "ms1m"), ("MS1B", 0.36, "ks", "ms1m")]),
+        dict(nf=1, l=30.0, gate="en_b", cell_name="pmos_bg_startup"), ("ks", "en_b")),
     # input pad power-down (g2-input-pad s2d_pd): TPP, TNP tie the outputs to vcm while disabled, W 1 L 1
     # + BPC, the cascode bias diode of the bias tree (W 2 L 6, gate = drain = vbpc, source vdd)
     "pmos_s2d_pd_switches": (functools.partial(pmos_slot.switch_row, [
@@ -153,6 +161,10 @@ def finalize(ly, top, info, margin=0.85, pin_in=0.14):
         d = {"n": ob.top - y, "s": y - ob.bottom}
         side = min(d, key=d.get)
         if d[side] > 1.5:                 # an inside pin (e.g. on a line across the channel): leave it
+            dw = {"w": x - ob.left, "e": ob.right - x}           # pins drawn to the W / E edge by the generator
+            sw = min(dw, key=dw.get)
+            if dw[sw] <= 0.5:
+                p["edge"] = sw.upper()
             continue
         if side == "n":
             top.shapes(m2).insert(kdb.DBox(x - 0.19, y, x + 0.19, ob.top - pin_in))

@@ -72,8 +72,13 @@ def cc_assign(rows, cols, need):
     return out
 
 
-def mirror_array(devices, rows=3, w=4.0, l=4.0, gate="vpg", src="vdd", cell_name="pmos_oa_mirror"):
-    """devices: list of (name, drain net, units); units of W w, L l, 1 finger each."""
+def mirror_array(devices, rows=3, w=4.0, l=4.0, gate="vpg", src="vdd", cell_name="pmos_oa_mirror", abut=False):
+    """devices: list of (name, drain net, units); units of W w, L l, 1 finger each.
+
+    abut=True (owner, 2026-12-02, s16_bg): the rows are stacked on continuous gate fingers, i.e. every gate finger is
+    one poly line through all rows (gates connected by abutment, no metal between them); one poly strap with
+    contacts above the whole stack joins the fingers to the gate net; the end-dummy fingers run through all rows
+    too and are tied to the source net by a head below the stack. Needs devices with an even number of units."""
     need, dummy_of = {}, {}
     for name, drain, units in devices:
         need[name] = (units + 1) // 2
@@ -83,6 +88,8 @@ def mirror_array(devices, rows=3, w=4.0, l=4.0, gate="vpg", src="vdd", cell_name
     assert nslots % rows == 0, f"{nslots} pair slots do not fill {rows} rows"
     cols = nslots // rows
     place = cc_assign(rows, cols, need)
+    if abut:
+        assert not dummy_of, "abut: every device needs an even number of units (no dummy finger inside a row)"
     drain_of = {name: drain for name, drain, _ in devices}
     nets = [gate] + [d for _, d, _ in devices if d != gate]
     nets = list(dict.fromkeys(nets))                # track order: gate net first (it is also P0's drain)
@@ -121,6 +128,8 @@ def mirror_array(devices, rows=3, w=4.0, l=4.0, gate="vpg", src="vdd", cell_name
     x_net = [round(lu + 1.00 + i * 0.70, 3) for i in range(ntr - 1)]   # drain net lines at the right end
     rin = (snap(x_gate - 0.19 - 0.06 - 0.23 - 0.20), -0.40, snap((x_net[-1] if x_net else lu) + 0.19 + 0.06 + 0.23 + 0.20),
            round(y_top + 0.40, 3))
+    if abut:                                        # room for the dummy heads below, the gate strap above
+        rin = (rin[0], -1.30, rin[2], round(y_top + 1.00, 3))
     devs = []
     used_tracks = {}
     for r in range(rows):
@@ -133,11 +142,11 @@ def mirror_array(devices, rows=3, w=4.0, l=4.0, gate="vpg", src="vdd", cell_name
         # source bus on the bus side
         b1, b2 = sorted((yb_edge - s * bus_lo, yb_edge - s * bus_hi))
         g.box("m1", rin[0], b1, rin[2], b2)
-        # gate strap (Metal1) on the track side over all real fingers
+        # gate strap (Metal1) on the track side over all real fingers (per row; not with abut)
         st1, st2 = sorted((yt_edge + s * 0.30, yt_edge + s * 0.70))
-        real = list(range(1, nf - 1))
-        g.box("m1", x_gate - 0.19, st1, gates[nf - 2][1], st2)
-        g.via_at(x_gate, (st1 + st2) / 2, m1=False, m2=False)
+        if not abut:
+            g.box("m1", x_gate - 0.19, st1, gates[nf - 2][1], st2)
+            g.via_at(x_gate, (st1 + st2) / 2, m1=False, m2=False)
         dummies = [0, nf - 1]
         for c in range(cols):
             dev = place[(r, c)]
@@ -145,13 +154,15 @@ def mirror_array(devices, rows=3, w=4.0, l=4.0, gate="vpg", src="vdd", cell_name
             fing = [ga, gb] if not dummy_of.get(dev) else [ga]
             if dummy_of.get(dev):
                 dummies.append(gb)
-            # poly: real gates extended to the strap, strap segment per slot, contacts
-            for i in fing:
-                g.box("poly", gates[i][0], min(yt_edge, yt_edge + s * 0.70), gates[i][1], max(yt_edge, yt_edge + s * 0.70))
-            x1, x2 = gates[fing[0]][0], gates[fing[-1]][1]
-            g.box("poly", x1, st1, x2, st2)
-            for xx in positions(x1, x2, R["co"], R["co_pitch"], R["co_enc"]):
-                g.box("contact", xx, (st1 + st2) / 2 - 0.11, xx + R["co"], (st1 + st2) / 2 + 0.11)
+            # poly: real gates extended to the strap, strap segment per slot, contacts (not with abut)
+            if not abut:
+                for i in fing:
+                    g.box("poly", gates[i][0], min(yt_edge, yt_edge + s * 0.70), gates[i][1],
+                          max(yt_edge, yt_edge + s * 0.70))
+                x1, x2 = gates[fing[0]][0], gates[fing[-1]][1]
+                g.box("poly", x1, st1, x2, st2)
+                for xx in positions(x1, x2, R["co"], R["co_pitch"], R["co_enc"]):
+                    g.box("contact", xx, (st1 + st2) / 2 - 0.11, xx + R["co"], (st1 + st2) / 2 + 0.11)
             # drain column 2c+2: via at the diffusion edge on the track side, Metal2 to the device's track
             xd = cols_c[2 + 2 * c]
             net = drain_of[dev]
@@ -175,8 +186,8 @@ def mirror_array(devices, rows=3, w=4.0, l=4.0, gate="vpg", src="vdd", cell_name
         for i, c in enumerate(cols_c):
             if i % 2 == 1 or i in (0, nf):
                 g.box("m1", c - 0.19, min(yb_edge, b1, b2), c + 0.19, max(yb_edge, b1, b2))
-        # dummy fingers: poly head with contacts on the bus side, Metal1 to the bus
-        for i in dummies:
+        # dummy fingers: poly head with contacts on the bus side, Metal1 to the bus (not with abut)
+        for i in (dummies if not abut else []):
             x1, x2 = gates[i]
             h1, h2 = sorted((yb_edge - s * 0.30, yb_edge - s * 0.66))
             g.box("poly", x1, min(yb_edge, h1), x2, max(yb_edge, h2))
@@ -199,6 +210,26 @@ def mirror_array(devices, rows=3, w=4.0, l=4.0, gate="vpg", src="vdd", cell_name
                     g.via_at(x_gate, ty + TRACK_W / 2, m1=False, m2=False)
                 else:
                     g.via_at(x_net[k - 1], ty + TRACK_W / 2, m1=False, m2=False)
+    if abut:
+        # continuous gate fingers through all rows; real ones up to one strap above the stack, the two end dummies
+        # down to a head below the stack, tied to the ring (source net)
+        y_bot = ys[0] - R["endcap"]
+        y_end = ys[-1] + w + R["endcap"]
+        st1, st2 = round(y_top + 0.30, 3), round(y_top + 0.70, 3)
+        for i in range(1, nf - 1):
+            g.box("poly", gates[i][0], y_bot, gates[i][1], st2)
+        g.box("poly", gates[1][0], st1, gates[nf - 2][1], st2)
+        for xx in positions(gates[1][0], gates[nf - 2][1], R["co"], R["co_pitch"], R["co_enc"]):
+            g.box("contact", xx, (st1 + st2) / 2 - 0.11, xx + R["co"], (st1 + st2) / 2 + 0.11)
+        g.box("m1", x_gate - 0.19, st1, gates[nf - 2][1], st2)
+        g.via_at(x_gate, (st1 + st2) / 2, m1=False, m2=False)
+        for i in (0, nf - 1):
+            x1, x2 = gates[i]
+            g.box("poly", x1, -0.96, x2, y_end)
+            xs = positions(x1, x2, R["co"], R["co_pitch"], 0.20)
+            for xx in xs:
+                g.box("contact", xx, -0.89, xx + R["co"], -0.67)
+            g.box("m1", xs[0] - 0.06, rin[1], xs[-1] + R["co"] + 0.06, -0.56)
     # implant, ring, well, dual gate
     g.box("pplus", rin[0] + 0.20, rin[1] + 0.20, rin[2] - 0.20, rin[3] - 0.20)
     ring = tap_ring(g, *rin, "p")
@@ -221,7 +252,8 @@ def mirror_array(devices, rows=3, w=4.0, l=4.0, gate="vpg", src="vdd", cell_name
     ports = list(dict.fromkeys(p["name"] for p in pins))
     bb = top.dbbox()
     grid = [[place[(r, c)] for c in range(cols)] for r in range(rows)]
-    info = dict(cell=cell_name, kind="mirror_array", devices_spec=devices, rows=rows, cols=cols, w=w, l=l,
+    info = dict(cell=cell_name, kind="mirror_array" + ("_abut" if abut else ""), devices_spec=devices, rows=rows,
+                cols=cols, w=w, l=l,
                 placement=grid, bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
                 size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
                 detail=[round(bb.left, 3), round(bb.bottom, 3), round(bb.left + 40.0, 3), round(bb.top, 3)])
@@ -581,6 +613,111 @@ def switch_row(devices, bulk="vdd", gap=1.20, cell_name="pmos_switch_row"):
     ports = list(dict.fromkeys(p["name"] for p in pins))
     bb = top.dbbox()
     info = dict(cell=cell_name, kind="switch_row", devices_spec=devices,
+                bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
+                size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
+                detail=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)])
+    return ly, top, info, ports
+
+
+def gate_stack(rows, nf=2, l=1.0, gate="vpc", bulk="vdd", gap=0.90, cell_name="pmos_gate_stack"):
+    """PMOS devices that share one gate net, stacked along their width on common gate fingers (owner, 2026-12-02):
+    every gate finger is one poly line through all rows (gates connected by abutment, no metal between them), one
+    poly strap with contacts above the top row joins them to the gate net.
+
+    rows: list of (device name, finger width, source net, drain net), bottom row first; each row is one device of
+    `nf` fingers (S D S ... from the left). Sources leave on the west edge (Metal1 bar below the row, Via1, Metal2),
+    drains on the east edge (Via1 on the drain strip, Metal2 up into the gap above the row and right, never over a
+    channel); the gate on the north edge. A source on the bulk net is tied to the n+ ring instead. Two rows with the
+    same drain net (adjacent rows) are joined outside the ring by Metal2. One n-well with a closed n+ ring (bulk).
+    """
+    ly = new_layout()
+    top = ly.create_cell(cell_name)
+    g = Geo(ly, top)
+    ne, rw, rg = R["nw_enc_n"], R["ring_w"], R["ring_gap"]
+    ys, y = [], 0.0
+    for (name, wf, sn, dn) in rows:
+        ys.append(round(y, 3))
+        y = round(y + wf + gap, 3)
+    ytop_c = ys[-1] + rows[-1][1]                              # top of the top row's diffusion
+    st1, st2 = round(ytop_c + 0.95, 3), round(ytop_c + 1.35, 3)    # gate strap
+    fs = [fingers(g, 0.0, ys[k], wf, l, nf, "p", "v", implant=False) for k, (_, wf, _, _) in enumerate(rows)]
+    f0 = fs[0]
+    lu = f0["lu"]
+    rin = (-rg, round(-0.61 - 0.30, 3), round(lu + rg, 3), round(st2 + 0.30, 3))
+    # gate fingers through all rows to the strap; strap, contacts, Metal1, Via1 at its left end
+    for (a, b) in f0["gates"]:
+        g.box("poly", a, -R["endcap"], b, st2)
+    ga, gb = f0["gates"][0][0], f0["gates"][-1][1]
+    g.box("poly", ga, st1, gb, st2)
+    xs_c = positions(ga, gb, R["co"], R["co_pitch"], R["co_enc"])
+    for xx in xs_c:
+        g.box("contact", xx, (st1 + st2) / 2 - 0.11, xx + R["co"], (st1 + st2) / 2 + 0.11)
+    xg = round(f0["sd_c"][0], 3)
+    g.box("m1", xg - 0.19, st1, xs_c[-1] + R["co"] + 0.06, st2)
+    g.via_at(xg, (st1 + st2) / 2, m1=False, m2=False)
+    x_w = round(rin[0] - rw - ne - 0.85 + 0.14, 3)            # pin ends: 0.14 um inside the outline (well + 0.85)
+    x_e = round(rin[2] + rw + ne + 0.85 - 0.14, 3)
+    y_n = round(rin[3] + rw + ne + 0.85 - 0.14, 3)
+    g.box("m2", xg - 0.19, (st1 + st2) / 2 - 0.19, xg + 0.19, y_n)
+    pins, devs, d_exits = [], [], {}
+
+    def pin(lay, name, xx, yy):
+        g.label(lay + "_label", name, xx, yy)
+        pins.append(dict(name=name, layer=lay, x=round(xx, 3), y=round(yy, 3)))
+
+    for k, (name, wf, sn, dn) in enumerate(rows):
+        f, yb = fs[k], ys[k]
+        sc = [c for c, kd in zip(f["sd_c"], f["kind"]) if kd == "s"]
+        dc = [c for c, kd in zip(f["sd_c"], f["kind"]) if kd == "d"]
+        # sources
+        if sn == bulk:
+            g.box("m1", rin[0], yb, sc[0] + 0.19, yb + wf)                    # left end column to the ring
+            if f["kind"][-1] == "s":
+                g.box("m1", sc[-1] - 0.19, yb, rin[2], yb + wf)
+            for c in sc[1:-1]:
+                g.box("m1", c - 0.19, yb - 0.61, c + 0.19, yb)
+            if len(sc) > 2:
+                g.box("m1", sc[0] - 0.19, yb - 0.61, sc[-1] + 0.19, yb - 0.23)
+        else:
+            if len(sc) > 1:                                                   # bar below the row, exit at its left end
+                for c in sc:
+                    g.box("m1", c - 0.19, yb - 0.61, c + 0.19, yb)
+                g.box("m1", sc[0] - 0.19, yb - 0.61, sc[-1] + 0.19, yb - 0.23)
+                ysx = yb - 0.42
+            else:                                                             # single source column: via on it
+                ysx = yb + wf / 2
+                g.box("m1", sc[0] - 0.19, ysx - 0.20, sc[0] + 0.19, ysx + 0.20)
+            g.via_at(sc[0], ysx, m1=False, m2=False)
+            g.box("m2", x_w, ysx - 0.19, sc[0] + 0.19, ysx + 0.19)
+            pin("m2", sn, x_w + 0.2, ysx)
+        # drains
+        if f["kind"][-1] == "d" and len(dc) == 1:                             # drain column at the right end
+            yd = yb + wf / 2
+            g.box("m1", dc[0] - 0.19, yd - 0.20, dc[0] + 0.19, yd + 0.20)
+            g.via_at(dc[0], yd, m1=False, m2=False)
+            g.box("m2", dc[0] - 0.19, yd - 0.19, x_e, yd + 0.19)
+        else:                                                                 # via at the strip top, up into the gap, right
+            yv = yb + wf - 0.19
+            yd = round(yb + wf + 0.42, 3)
+            for c in dc:
+                g.via_at(c, yv, m1=False, m2=False)
+                g.box("m2", c - 0.19, yv - 0.19, c + 0.19, yd + 0.19)
+            g.box("m2", dc[0] - 0.19, yd - 0.19, x_e, yd + 0.19)
+        d_exits.setdefault(dn, []).append(yd)
+        devs.append((name, dn, gate, sn, bulk, wf * nf, l, nf))
+    # drains of the same net (adjacent rows): joined outside the ring; one pin per net
+    x_j = round(x_e - 0.40, 3)
+    for dn, yl in d_exits.items():
+        if len(yl) > 1:
+            g.box("m2", x_j - 0.19, min(yl) - 0.19, x_j + 0.19, max(yl) + 0.19)
+        pin("m2", dn, x_e - 0.2, yl[0])
+    pin("m2", gate, xg, y_n - 0.2)
+    g.box("pplus", rin[0] + 0.20, rin[1] + 0.20, rin[2] - 0.20, rin[3] - 0.20)
+    ring = tap_ring(g, *rin, "p")
+    pin("m1", bulk, (ring[0] + ring[2]) / 2, ring[1] + rw / 2)
+    ports = list(dict.fromkeys(p["name"] for p in pins))
+    bb = top.dbbox()
+    info = dict(cell=cell_name, kind="gate_stack", rows_spec=rows, nf=nf, l=l,
                 bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
                 size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
                 detail=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)])
