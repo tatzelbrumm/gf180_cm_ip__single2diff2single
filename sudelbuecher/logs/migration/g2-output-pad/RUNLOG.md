@@ -130,3 +130,9 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   Deck PSRR (-20 log |pad / DVDD|) vs psrr.csv (also / 0.5): 6.02 dB apart, consistent (f8b5453).
 - Sent the coordinator the acceptance commands and summary paths (one message, plus a PSRR correction).
 - Coordinator: accepted by its own rerun (m1.py, enable set identical, DC / range / mismatch on the head netlist) and merged claude/g2-output-pad into migration; tb_pd / tb_drive / tb_fault taken over as these versions. Standing by.
+- Coordinator: migration has the shared templates (iref clamp, faults 2 / 3 through 1 kOhm, default abstol / gmin,
+  drive_3v3 at 1.65 V). Merged migration (fast-forward ae8a534); all ten parts rerun detached (/home/user/work/deck_all.sh,
+  two workers, -j 2): 20 min. 114 rows, 0 Fail, 0 Error; 14 rows changed (results/README.md), commit 345b772.
+  Tracking swing maxima were artefacts before: without the iref clamp the op failed, `meas dlo` failed and the
+  template's fallback dlo = -vdbig gave the largest swing (track_ideal_5v0 run_00: 2.596 -> 2.202 V; old abstol / gmin
+  also give 2.202). drive_3v3 low end 0.65 .. 0.78 V at 1.65 V (input pairs, inferred). Reported to the coordinator.

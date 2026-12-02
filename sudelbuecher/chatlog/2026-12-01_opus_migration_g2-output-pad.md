@@ -8,7 +8,7 @@ Session `session_01XU3KH5Q76xzib2yN8ogsoQ`, Claude (configured model `Opus`; the
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 07:23; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 09:34; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -9582,7 +9582,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 The coordinator has merged the branch. Logging that and exporting the chat log once more.
 
-*[Log the merge, re-export the redacted chat log, push notes (in the cloud container).]*
+*[Log the merge, re-export the redacted chat log, push notes (in the cloud container; 2 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -9591,6 +9591,500 @@ cd /home/user/sudel && echo "- Coordinator: accepted by its own rerun (m1.py, en
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short; cd /home/user/gf180_cm_ip__single2diff2single && git status --short
+```
+
+</details>
+
+The coordinator reran the acceptance checks and merged `claude/g2-output-pad` into `migration`.
+
+Its rerun of `m1.py` and the enable set gave identical results. The DC, range and mismatch groups also pass on the merged netlist; some Monte Carlo rows shifted but stayed within limits. My three testbench templates (`tb_pd`, `tb_drive`, `tb_fault`) went into `migration` as I wrote them.
+
+The run log records the merge. The chat log is exported again with the lines that named your e‑mail address redacted, and both are pushed to `sudel_buecher`.
+
+I'm standing by. The only open item is adding the layout session's back‑annotation to the schematic once it arrives.
+
+## Turn 34 — 2026-12-02 09:10
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Check working tree and what migration has that I lack (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head; git diff --stat; git log --oneline -3; git fetch -q origin migration && git log --oneline HEAD..FETCH_HEAD | head -20
+```
+
+</details>
+
+*[Merge migration into the session branch (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge --no-edit FETCH_HEAD 2>&1 | tail -5; git status --short | head; git log --oneline -1
+```
+
+</details>
+
+Fast‑forward merge. Checking what changed in this pad's deck before rerunning.
+
+*[Show changes to the pad and deck since my last commit (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff --stat f8b5453 HEAD -- macros/gf180mcu_IOPadDiff2Single scripts/acceptance | tail -30; python3 -c "
+import sys; sys.argv=['x']; exec(open('macros/gf180mcu_IOPadDiff2Single/verification/acceptance/combine_summary.py').read().split('def rows')[0]); print(NROWS)"
+```
+
+</details>
+
+*[Inspect the template and runner changes (in the cloud container; 116 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff f8b5453 HEAD -- macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/src/tb_drive.tb macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/src/tb_fault.tb macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/src/tb_dc.tb scripts/acceptance/run_deck.py; git diff --stat f8b5453 HEAD -- macros/gf180mcu_IOPadDiff2Single | grep -v results; cd macros/gf180mcu_IOPadDiff2Single/verification/acceptance && python3 -c "
+exec(open('combine_summary.py').read().replace('__file__',repr('combine_summary.py')).split('def rows')[0]); print('NROWS',NROWS)"
+```
+
+</details>
+
+*[Show the deck yaml and iref source changes (in the cloud container; 65 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git diff f8b5453 HEAD -- macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml macros/gf180mcu_IOPadDiff2Single/verification/acceptance/models/model_conditions.yaml scripts/acceptance/iref_source.spice | head -80
+```
+
+</details>
+
+*[Check deck default conditions for probes and operating point (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/verification/acceptance && grep -n -A3 -E '^  (probe_kp|probe_kn|probe_ip|probe_in|v_ref|vicm|vterm):' gf180mcu_IOPadDiff2Single.yaml | head -40
+```
+
+</details>
+
+*[Estimate earlier deck part run times (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/verification/acceptance && for d in _work/*/runs/RUN_*; do s=$(stat -c %Y $d); e=$(find $d -type f -printf '%T@\n' | sort -n | tail -1 | cut -d. -f1); echo "$d $(( (e-s)/60 )) min $(find $d -name '*.data' | wc -l) data"; done; ls _work
+```
+
+</details>
+
+*[Estimate earlier deck part run times (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for d in _work/*/runs/RUN_*; do s=$(stat -c %Y $d); e=$(find $d -type f -printf '%T@\n' | sort -n | tail -1 | cut -d. -f1); echo "$d $(( (e-s)/60 )) min $(find $d -name '*.data' | wc -l) data"; done 2>/dev/null | sed 's#/runs/RUN_# #'; grep -h -o -- '-j [0-9]' results/*/COMMAND.txt | sort | uniq -c
+```
+
+</details>
+
+*[Regenerate linc model and launch all deck parts detached (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 macros/gf180mcu_IOPadDiff2Single/verification/acceptance/make_model_linc.py && git status --short; mkdir -p /home/user/work && cat > /home/user/work/deck_all.sh <<'EOF'
+#!/bin/bash
+# Rerun all deck parts of the output pad after the migration merge; two workers, each part -j 2.
+cd /home/user/gf180_cm_ip__single2diff2single
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD
+D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml
+run() { m=$1; t=$2; shift 2; echo "$(date -u +%T) start $t" >> /home/user/work/deck_all.log
+  python3 scripts/acceptance/run_deck.py $D --model $m --tag $t -j 2 -p "$@" > /home/user/work/deck_$t.log 2>&1
+  echo "$(date -u +%T) end $t exit $?" >> /home/user/work/deck_all.log; }
+w1() { run design p3 track_ideal_3v3_params track_ref_3v3_params
+       run design p2d pd_3v3_params pd_5v0_params
+       run design p3b fault_params
+       run design p2 noise_params
+       run linc p2l tran_params thd_params; }
+w2() { run design p4 track_ideal_5v0_params track_ref_5v0_params
+       run design p1b dc_3v3_params dc_3v0_params dc_5v0_params dc_iref_params range_params mm_params
+       run design p1 ac_params ac_load_params ac_1nF_params
+       run design p2c drive_3v3_params drive_5v0_params
+       run linc dly enable_3v3_params enable_5v0_params; }
+w1 & w2 & wait
+echo "$(date -u +%T) ALL DONE" >> /home/user/work/deck_all.log
+EOF
+chmod +x /home/user/work/deck_all.sh; rm -f /home/user/work/deck_all.log; setsid nohup /home/user/work/deck_all.sh > /dev/null 2>&1 < /dev/null & sleep 3; cat /home/user/work/deck_all.log
+```
+
+</details>
+
+The linc model is unchanged. All ten parts are running detached in two workers. I'm waiting for completion.
+
+*[Wait for the detached deck rerun to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q 'ALL DONE' /home/user/work/deck_all.log; do sleep 60; done; cat /home/user/work/deck_all.log
+```
+
+</details>
+
+I've merged `migration` into `claude/g2-output-pad` and started the full deck rerun on the design; no results yet.
+
+**What changed in this pad's deck with the merge:**
+- **Templates:** the shared set. My drive, pd, tracking and probe‑multiplier changes are still in it. abstol and gmin are back to the ngspice defaults.
+- **iref source:** now clamped at its supply.
+- **Faults 2 and 3:** the pad is driven through 1 kΩ, so the 1.76 / 3.94 kA artefact should go away.
+- **Drive group at 3.3 V:** runs at vref = vicm = vterm = 1.65 V; everything else stays at 1.12 V.
+- **Unchanged:** the probe multipliers (10 / 6) and the linear‑cap model for the transient tests.
+
+**How it's running:** all ten parts, in two workers of two simulations each, detached so the 2‑hour job limit can't stop them. Transient tests use the linear‑cap model as before; everything else uses the design. A watcher wakes me when the last part finishes.
+
+**When it's done:**
+1. Combine the parts and compare row by row with the 114‑row result from before the merge.
+2. Commit and push.
+3. Send the coordinator the counts and any changed rows.
+4. Re‑export the chat log, redacted.
+
+*[Push the merged branch (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git push -q origin claude/g2-output-pad && git status -sb | head -2
+```
+
+</details>
+
+I pushed `claude/g2-output-pad`; it now matches the remote. Those 104 commits were the fast‑forward merge of `migration`, not new work of mine.
+
+The deck rerun on the merged templates is still going: ten parts in two workers. Next come the combined summary, a row‑by‑row comparison with the 114 rows from before the merge, and the report to the coordinator.
+
+## Turn 35 — 2026-12-02 09:31
+
+**User:**
+
+<task-notification>
+<task-id>brlfgkpfv</task-id>
+<tool-use-id>toolu_01EbPrY3go2MChcc3VYNuU2o</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/brlfgkpfv.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for the detached deck rerun to finish" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Show run log, combine the new parts (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /home/user/work/deck_all.log; cd /home/user/gf180_cm_ip__single2diff2single && git show HEAD:macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design/summary.md > /home/user/work/summary_before.md; python3 macros/gf180mcu_IOPadDiff2Single/verification/acceptance/combine_summary.py; git status --short | grep -v '/parameters/' | head -20
+```
+
+</details>
+
+The whole rerun took 20 minutes; the earlier parts took up to hours. Some parts finished in 6–16 s, so I'm checking they actually simulated before trusting the 0 Fail / 0 Error.
+
+*[Count data files of the newest run per part (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/verification/acceptance && for d in _work/*; do r=$(ls -d $d/runs/RUN_* 2>/dev/null | tail -1); echo "$d $(basename "$r") data=$(find $r -name '*.data' 2>/dev/null | wc -l)"; done; tail -5 /home/user/work/deck_p2d.log
+```
+
+</details>
+
+*[Diff the combined summary row by row against the pre-merge one (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+def rows(p):
+    out=[]; blk=''
+    for l in open(p):
+        if l.startswith('## '): blk=l.split('—')[0][3:].strip()
+        if l.startswith('|') and 'Parameter' not in l and ':--' not in l:
+            c=[x.strip() for x in l.strip().strip('|').split('|')]
+            out.append((blk,c))
+    return out
+a=rows('/home/user/work/summary_before.md'); b=rows('results/design/summary.md')
+print(len(a),len(b))
+def num(s):
+    m=re.match(r'([-\d.]+)',s.replace('​','')); return float(m.group(1)) if m else None
+n=0
+for (ba,ca),(bb,cb) in zip(a,b):
+    vals=[(i,ca[i],cb[i]) for i in (4,6,8) if ca[i]!=cb[i]]
+    big=[]
+    for i,x,y in vals:
+        fx,fy=num(x),num(y)
+        if fx is None or fy is None or abs(fx-fy)>max(1e-3*max(abs(fx),abs(fy)),1e-9): big.append(f"{['','','','','min','','typ','','max'][i]} {x} -> {y}")
+    if big or ca[9]!=cb[9]:
+        n+=1; print(f"{bb[:40]:40s} | {cb[0][:60]:60s} | {cb[2]:10s} | "+"; ".join(big)+(f" | status {ca[9]}->{cb[9]}" if ca[9]!=cb[9] else ''))
+print('changed rows',n)
+EOF
+```
+
+</details>
+
+14 rows changed, all still Pass. Checking which tracking runs lost swing before I report it.
+
+*[Diff per-run tracking tables before and after (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for g in track_ideal_3v3 track_ideal_5v0; do f=results/design_p$([ $g = track_ideal_3v3 ] && echo 3 || echo 4)/parameters/${g}_params.md; head -3 $f | tail -1 | cut -c1-200; diff <(git show HEAD:macros/gf180mcu_IOPadDiff2Single/verification/acceptance/$f) $f | head -16; done
+```
+
+</details>
+
+*[Show the tracking template change and swing measurement (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git diff f8b5453 HEAD -- macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/src/tb_track.tb; grep -n -i 'swing\|dc Vd\|meas' macros/gf180mcu_IOPadDiff2Single/verification/acceptance/templates/src/tb_track.tb | head -20
+```
+
+</details>
+
+*[Rerun one tracking case with the old abstol/gmin (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance/_work/design_p4/runs/RUN_*/parameters/track_ideal_5v0_params/run_00 && cat *.data; mkdir -p /home/user/work/swing && sed 's/^\.options savecurrents method=gear reltol=1e-4$/.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15/; s/> tb_track_\([0-9]*\)\.data/> \/home\/user\/work\/swing\/old.data/' tb_track.spice > /home/user/work/swing/old.spice && grep -c 'abstol=1e-15' /home/user/work/swing/old.spice && cd /home/user/work/swing && timeout 300 ngspice -b old.spice > old.log 2>&1; cat old.data; grep -E '^(dhi|dlo|vom|vop)' old.log
+```
+
+</details>
+
+The old abstol/gmin give the same 2.20 V, so the options are not the cause. Checking whether the deck's conditions for tracking changed.
+
+*[Show the deck generator changes (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance && git diff f8b5453 HEAD -- gen_deck.py | head -60
+```
+
+</details>
+
+The deck conditions for tracking didn't change either, which leaves the new iref compliance clamp. Testing that.
+
+*[Rerun the tracking case without the iref clamp (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/swing && R=/home/user/gf180_cm_ip__single2diff2single && grep -v -E '^(Dclamp|\.model dclamp_iref)' $R/scripts/acceptance/iref_source.spice > noclamp_iref.spice && sed "s#^\.include .*iref_source.spice#.include /home/user/work/swing/noclamp_iref.spice#; s#old.data#noclamp.data#" old.spice > noclamp.spice && grep -c noclamp_iref noclamp.spice && timeout 300 ngspice -b noclamp.spice > noclamp.log 2>&1; cat noclamp.data; grep -E '^(dhi|dlo)' noclamp.log
+```
+
+</details>
+
+Without the clamp the old 2.596 V comes back, and the `dlo` line disappears from the log. That suggests the old value came from a failed measurement, not real swing. Checking the log.
+
+*[Inspect the failed lower-edge measurement (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/swing && grep -n -i -E 'dlo|errn|error|fail|out of interval|vom|vop' noclamp.log | head; sed -n '/dc Vd 0 -/,/echo/p' noclamp.spice
+```
+
+</details>
+
+*[Read the current deck section and README rows (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && cat scripts/SUMMARY_deck.md | head -12; grep -n 'design_p3b\|design_p3`\|Use for tracking' verification/acceptance/results/README.md | cut -c1-200; grep -n -A3 'vdbig' verification/acceptance/gf180mcu_IOPadDiff2Single.yaml | grep -A3 'drive_3v3' | head; awk '/drive_3v3_params:/,/drive_5v0_params:/' verification/acceptance/gf180mcu_IOPadDiff2Single.yaml | grep -A2 vdbig
+```
+
+</details>
+
+All parts now ran on the head netlist and templates, so I'm rewriting the results README table to match rather than patching it.
+
+*[Rewrite the results README table and change notes (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd verification/acceptance/results && python3 - <<'EOF'
+s=open('README.md').read()
+a=s.index('| folder |'); b=s.index('## Known simulator limit')
+new='''| folder | model | parameters |
+|---|---|---|
+| `ideal`, `wrong` | behavioural models of g1-test-decks | all (their own runs) |
+| `design_p1b` | design | dc_*, dc_iref, range, mm (Monte Carlo) |
+| `design_p1` | design | ac, ac_load, ac_1nF |
+| `design_p2` | design | noise |
+| `design_p2c` | design | drive_3v3, drive_5v0 |
+| `design_p2d` | design | pd_3v3, pd_5v0 |
+| `design_p3b` | design | fault (report only) |
+| `design_p3`, `design_p4` | design | track_*_3v3, track_*_5v0 |
+| `linc_p2l` | design with linear Miller caps | tran, thd |
+| `linc_dly` | design with linear Miller caps | enable_3v3, enable_5v0 |
+| `linc` | design with linear Miller caps | enable, **before** en_delay: Glitch_min fails (-331 .. -450 mV); history |
+| `design` | combined | `summary.md` from `../combine_summary.py` |
+
+State (2026-12-02, after merging migration at ae8a534): every part above except `linc` was rerun on the present
+netlist (en_delay, XTDI) and on the shared templates of g1-test-decks (iref source with a compliance clamp, faults 2 / 3
+through 1 kOhm, ngspice default abstol / gmin, drive_3v3 at vref = vicm = vterm = 1.65 V). Commands: `COMMAND.txt` in
+each folder; the whole set took 20 min on 4 cores (two parts at a time, -j 2 each).
+
+Changes against the run before the merge (114 rows each, all Pass both times; 14 rows changed by more than 0.1 %):
+- drive_3v3 Vout_min 0.654 .. 0.783 V (was 0.014 .. 0.069 V at vref 1.12 V; limit 0.9 V): the deck now runs this group at
+  1.65 V. At vd = -vdbig the input vinn sits near DVDD, and the low end is then set by the input pairs, not by the
+  output stage (the shorted pad sinks >= 27.7 mA) [inferred, as at 5 V].
+- Tracking swing maxima 2.32 / 2.47 / 2.52 V (were 2.67 / 2.78 / 2.60 V): the old maxima were artefacts. Shown on
+  track_ideal_5v0 run_00 (tt, -40 C, ss resistors): without the iref clamp the initial operating point fails, the
+  measure of the lower edge fails ("out of interval"), and tb_track then takes the sweep end (-vdbig) as the edge:
+  swing 2.596 V. With the clamp the edge is found at vd = -2.21 V: swing 2.202 V. The old abstol / gmin 1e-15 give
+  2.202 V too, so the options are not the cause. Template weakness: `let dlo = -vdbig` / `let dhi = vdbig` turn a
+  failed measure into the largest possible swing.
+- Fault (now through 1 kOhm): pad current -138 .. +120 mA in faults 0 / 1 (unchanged), ring current down to -4.9 mA in
+  fault 2 (was kA, the bench artefact).
+- Monte Carlo: offset -8.7 .. 13.2 mV (was -14.8 .. 13.8, limit +-20), IqP 184 .. 241 uA (was 176 .. 239); cause not
+  investigated (same seed condition).
+- Isc 3.3 V: source >= 25.0 mA, sink >= 27.7 mA (operating point 1.65 V); tiny INL changes.
+
+'''
+s=s[:a]+new+s[b:]
+open('README.md','w').write(s)
+EOF
+sed -n 1,8p README.md
+```
+
+</details>
+
+*[Update the SUMMARY deck section for the rerun (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/; cause not\n  investigated (same seed condition)//; s/ (same seed condition)\./\./' README.md; grep -n 'seed' README.md; cd ../../.. && python3 - <<'EOF'
+p='scripts/SUMMARY_deck.md'
+s=open(p).read()
+rep=[
+("**114 rows, 0 Fail, 0 Error.** vref 1.12 V at 3.x V, deck defaults otherwise.",
+ "**114 rows, 0 Fail, 0 Error**, rerun after merging migration (shared templates of g1-test-decks: iref compliance clamp,\nfaults 2 / 3 through 1 kOhm, default abstol / gmin). vref = vicm = vterm 1.12 V at 3.x V, except drive_3v3 at 1.65 V and\ndrive_5v0 at 2.5 V. Rows changed against the run before the merge: `results/README.md`."),
+]
+for a,b in rep:
+    assert a in s, a; s=s.replace(a,b)
+import re
+lines=s.split('\n')
+for i,l in enumerate(lines):
+    if l.startswith('| mm (design_p1b)'): lines[i]='| mm (design_p1b) | offset -8.7 .. 13.2 mV (+-20), gain 0.4995 .. 0.5006, IqP 184 .. 241 uA |'
+    if l.startswith('| drive_3v3 (design_p2c)'): lines[i]='| drive_3v3 (design_p2c) | at vref = vterm 1.65 V: 0.654 .. 0.783 V (limit 0.9 V) to 3.23 .. 3.28 V into 1 kOhm; short circuit >= 25.0 mA source / >= 27.7 mA sink. The low end is set by the input pairs (vinn near DVDD at vd = -vdbig), not the output stage [inferred] |'
+    if l.startswith('| fault (design_p3b)'): lines[i]='| fault (design_p3b) | report, 48 / 48 runs (`results/design_p3b/parameters/fault_params.md`): faults 0 / 1 (pad 0.5 V beyond a rail, ring on) -138 .. +120 mA; faults 2 / 3 (ring off / floating, pad driven through 1 kOhm) at most 4.9 mA |'
+    if l.startswith('| track_* (design_p3, design_p4)'): lines[i]='| track_* (design_p3, design_p4) | ideal 5 uA and slot reference: gain >= 0.4947, BW >= 1.43 MHz, PM >= 70.5 deg, swing 1.06 .. 2.52 V; slot reference I_Q 139 .. 343 uA, ring 212 .. 479 uA |'
+open(p,'w').write('\n'.join(lines))
+EOF
+grep -n -E '^\| (mm|drive_3v3|fault|track)' scripts/SUMMARY_deck.md | cut -c1-120
+```
+
+</details>
+
+*[Verify fault 2/3 and mismatch numbers (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd verification/acceptance; awk -F'|' 'NR>4 && $4+0>=2{print $4,$7,$8,$9}' results/design_p3b/parameters/fault_params.md | sort -k2 -g | sed -n '1p;$p'; grep -E 'Gain, mismatch|Usable output swing' results/design/summary.md | awk -F'|' '{print $2,$6,$10}' | tr -s ' '; grep -n 'seed\|cause not' results/README.md
+```
+
+</details>
+
+*[Fix the mismatch gain and README wording; find swing in head (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 39,41p results/README.md; sed -i 's/ (same seed condition)\././' results/README.md; sed -i 's/gain 0.4995 .. 0.5006, IqP 184/gain 0.4995 .. 0.5003, IqP 184/' ../../scripts/SUMMARY_deck.md; grep -c '0.5003' ../../scripts/SUMMARY_deck.md; sed -n 39,41p results/README.md; grep -n -B1 -A3 'swing' ../../scripts/SUMMARY_head.md | grep -i 'swing' | cut -c1-200
+```
+
+</details>
+
+*[Find stale deck numbers in the SUMMARY head (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd ../.. && grep -n -o '.\{60\}\(14\.8\|13\.8\|kA\|0\.014\).\{60\}' scripts/SUMMARY_head.md
+```
+
+</details>
+
+*[Rebuild SUMMARY.md, commit and push the rerun (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros docs && git status --short | wc -l && git commit -qm "g2-output-pad deck rerun on the merged migration templates: 114 rows, 0 Fail, 0 Error; 14 rows changed (README); old tracking swing maxima were failed measures
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
+```
+
+</details>
+
+The deck rerun is done (114 rows, 0 Fail); I'm committing it now.
+
+*[Rebuild SUMMARY.md, commit and push the rerun (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 scripts/build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros docs && git status --short | wc -l && git commit -qm "g2-output-pad deck rerun on the merged migration templates: 114 rows, 0 Fail, 0 Error; 14 rows changed (README); old tracking swing maxima were failed measures
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Update run log, export redacted chat log, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md <<'EOF'
+- Coordinator: migration has the shared templates (iref clamp, faults 2 / 3 through 1 kOhm, default abstol / gmin,
+  drive_3v3 at 1.65 V). Merged migration (fast-forward ae8a534); all ten parts rerun detached (/home/user/work/deck_all.sh,
+  two workers, -j 2): 20 min. 114 rows, 0 Fail, 0 Error; 14 rows changed (results/README.md), commit 345b772.
+  Tracking swing maxima were artefacts before: without the iref clamp the op failed, `meas dlo` failed and the
+  template's fallback dlo = -vdbig gave the largest swing (track_ideal_5v0 run_00: 2.596 -> 2.202 V; old abstol / gmin
+  also give 2.202). drive_3v3 low end 0.65 .. 0.78 V at 1.65 V (input pairs, inferred). Reported to the coordinator.
+EOF
+f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (deck rerun after the migration merge), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
 ```
 
 </details>
