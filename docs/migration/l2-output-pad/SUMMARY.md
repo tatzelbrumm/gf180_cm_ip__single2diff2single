@@ -31,8 +31,8 @@ extracted and simulated at typical; I_Q equals the schematic's.**
    copy because a dummy of the mirror tree has its gate on it).
 5. **DVSS and VSS are separate nodes, also in Magic's extraction** (coordinator, 2026-12-02 10:55, for the harness's
    pad-frame LVS): every placed cell with p+ substrate taps (its ring on DVSS: all NMOS cells, the resistor, capacitor
-   and diode cells, the two `std_inv_2`) stands in an ISOSUB (23/5) region over its outline, as the pad's own DVSS
-   devices and l2-input-pad's cells do (its BACKANNOTATION item 9); outside them the substrate belongs to the pad's VSS
+   and diode cells, the two `std_inv_2`) stands in an ISOSUB (23/5) region over its outline (all of them in the sub-cell
+   `gf180mcu_IOPadDiff2Single_isosub`), as the pad's own DVSS devices and l2-input-pad's cells do (its BACKANNOTATION item 9); outside them the substrate belongs to the pad's VSS
    tap ring. The Magic LVS compares against the structural reference with DVSS and VSS as separate pins (the earlier
    reference with DVSS named VSS is gone).
 6. **Typical** = MOS, resistor, capacitor and diode models typical, 27 C; the g2 bench of
@@ -70,7 +70,7 @@ Output files below are relative to `macros/gf180mcu_IOPadDiff2Single/verificatio
 | Pad cell: rails one net per supply | `python3 -I macros/gf180_cm_io/scripts/rail_groups.py <gds> <cell>` (bare pad and layout) | `pad_wr4_4/rail_groups.txt` | **RAILS_JOINED** for both |
 | Pad cell: bare widened pad vs the pad netlist (plain extraction, the harness's way) | `NOTOPPORTS=0 bash macros/gf180_cm_io/scripts/lvs_magic.sh <wr4_4 gds> gf180_cm_io__asig_out_wr4_4 macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice gf180_cm_io__asig_out <dir>` | `pad_wr4_4/magic_lvs_plain/` | **MATCH** |
 | PDK cells unchanged (h-harness run 7: a same-name cell with other content must not ship) | `python3 scripts/l2_output_pad/pdk_cells_check.py <gds>` | `pdk_cells_check.txt` | **PDK_CELLS SAME**: `Bondpad_5LM`, `comp018green_esd_cdm` equal to `gf180mcu_ocd_io` (geometry per layer, texts, instances); the build had stripped the CDM cell's four labels (fixed 2026-12-02 10:50, `stub_terms` keeps the pad's subcell labels; geometry XOR vs the previous GDS empty on every drawn layer) |
-| One top cell, one PR boundary | `build_pad.finalize_hierarchy` (in the build) | the GDS | top cell `gf180mcu_IOPadDiff2Single` only; its only child is the pad cell (the primitives are flattened into the top, as in the input pad; XOR against the hierarchical form empty on every layer); 0/0 in the top cell: (-40,0;115,350) only (the pad cell and its two rail cells keep their own, as in the input pad) |
+| One top cell, one PR boundary | `build_pad.finalize_hierarchy` (in the build) | the GDS | top cell `gf180mcu_IOPadDiff2Single` only; its children are the pad cell and `gf180mcu_IOPadDiff2Single_isosub` (the 17 ISOSUB regions, at the origin: the harness's gds-final rewrites a custom pad's top cell from Magic's geometry and would drop 23/5 drawn in it; flattened XOR against `migration` 8609e34 empty on all 35 layers); the primitives are flattened into the top, as in the input pad; 0/0 in the top cell: (-40,0;115,350) only (the pad cell and its two rail cells keep their own, as in the input pad) |
 
 Against g2-output-pad's own limits (its SUMMARY, typical): gain 0.49 ... 0.51 pass; INL <= 10 mV pass; BW >= 1 MHz
 pass; ring current <= 400 uA at 3.3 V: 302 uA pass; output-stage I_Q 150 ... 300 uA at 3.3 V: 206 uA pass. Phase
