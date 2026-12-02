@@ -8,7 +8,7 @@ Session `session_01XU3KH9tDeSTYVyEJmYgyyg`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 09:58; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 10:33; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -6449,7 +6449,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg" && git 
 
 Pushed `b3fa81d`. Notes and chat log next, then the report.
 
-*[RUNLOG, chat log export, push notes (in the cloud container).]*
+*[RUNLOG, chat log export, push notes (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -6462,6 +6462,228 @@ cd /home/user/sudel; cat >> sudelbuecher/logs/migration/g2-input-pad/RUNLOG.md <
   0.964 mV at -0.748), meas "out of interval", fallback sets the centre. deck_v5/fallback/. Committed b3fa81d.
 E
 T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg claude-opus-5-5 | tail -1; sed -i 's/cm\.hardware/<email-local-part>/g' $T; grep -c "cm\.hardware\|@gmail\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: deck rerun after the fallback fix; chatlog export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I merged g1-test-decks' fallback fix from `migration` and reran the deck. The counts are unchanged:
+
+| Run | Groups | Result |
+| --- | --- | --- |
+| design | all 17 groups except enable and step | 77 pass, 6 fail, 0 errors |
+| `lincap` | enable, step | 9 of 9 pass |
+| `pexlincap` (extracted layout) | enable, step | 9 of 9 pass |
+
+**Changed rows:** only one value changed. Every per-condition table is identical to the previous run except the 5 V input-range low end in one condition (ff, 5.5 V, −40 °C). There it went from 0.000 V to 0.758 V, so that row's worst case now reads 0.758 V instead of 0.310 V. The row failed before and still fails.
+
+**That 0.758 V is a template artifact, not the circuit.** The linearity error crosses 1 mV inside the first step of the sweep (1.145 mV at the first point, 0.964 mV at the second). ngspice's measure misses a crossing in that first interval, and the new fallback then puts the edge at the centre. The real edge is at about 0.008 V. I gave the coordinator a suggested fix for g1-test-decks: interpolate between the first two points, or start the sweep one step lower.
+
+The results and the SUMMARY.md note are pushed to `claude/g2-input-pad` (`b3fa81d`). The notes, RUNLOG entry and re-exported chat log are on `sudel_buecher`. I've reported the counts and the artifact to the coordinator and am standing by.
+
+## Turn 32 — 2026-12-02 10:20
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator asks for a vref range per supply and temperature, at vcm 1.12 V, where INL ≤ 2 mV over ±0.35 V. Checking my existing scan scripts:
+
+*[Read existing scan scripts (in the cloud container; 76 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/sim; head -30 grid.py; echo ----; head -25 vcmscan.py; echo ----; sed -n 1,40p dc.py
+```
+
+</details>
+
+*[Check deck INL definition (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; grep -nE "INL|inl|err" templates/src/tb_dc.tb | head; grep -n "inl\|0.35" /home/user/sudel/sudelbuecher/logs/migration/g2-input-pad/v5_backannotated/inl_5v_check.txt | head -5
+```
+
+</details>
+
+*[Read deck INL computation (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; sed -n 8,24p templates/src/tb_dc.tb
+```
+
+</details>
+
+The deck defines INL as the maximum deviation from the line through vd(0) with the ±0.1 V secant gain, referred to the input. I'll use that definition exactly, in a new scan script:
+
+*[Wrote vrefscan_inl.py (in the cloud container; 1 lines of output).]*
+
+*[Smoke-test the INL function (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/sim; grep -n "^def run\|^def bench" ng.py tb.py; export USER=root PDK_ROOT=/foss/pdks PDK=gf180mcuD; time python3 -c "
+from vrefscan_inl import inl
+print(inl((3.3,27,'typical',1.12,0.65)))
+print(inl((5.0,27,'typical',1.2,1.2)))"
+```
+
+</details>
+
+*[Run vref INL scan at vcm 1.12 V (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/sim; export USER=root PDK_ROOT=/foss/pdks PDK=gf180mcuD; N=/home/user/sudel/sudelbuecher/logs/migration/g2-input-pad/vref_inl; mkdir -p $N; s=$SECONDS; python3 vrefscan_inl.py 1.12 0.10 1.60 0.01 > $N/vrefscan_inl_vcm1p12.txt 2> $N/vrefscan_inl_vcm1p12.err; echo "exit $? after $((SECONDS-s)) s"
+```
+
+</details>
+
+*[Wait for the vref scan (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+F=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/tasks/b6i83uzwe.output; until grep -q exit $F; do sleep 30; done; cat $F; N=/home/user/sudel/sudelbuecher/logs/migration/g2-input-pad/vref_inl; sed -n 1,16p $N/vrefscan_inl_vcm1p12.txt; tail -3 $N/vrefscan_inl_vcm1p12.err
+```
+
+</details>
+
+The scan is still running (about 5400 runs). I'll pick up when it finishes.
+
+*[Commit and push the new scan script (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git status --short; git add macros/gf180mcu_IOPadSingle2Diff/scripts/sim/vrefscan_inl.py; git commit -q -m "g2-input-pad: vrefscan_inl.py, vref range for INL <= 2 mV over +-0.35 V at fixed vcm (deck INL definition)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg" && git push origin claude/g2-input-pad 2>&1 | tail -1
+```
+
+</details>
+
+I committed and pushed the new scan script (`scripts/sim/vrefscan_inl.py`, commit `bbcf390`). The vref scan the coordinator asked for is still running (about 5,400 simulations); its results aren't in yet.
+
+When it finishes, the coordinator gets a short table of the vref range per supply and temperature, plus the command and results file. Then I'll re-export the chat log.
+
+## Turn 33 — 2026-12-02 10:32
+
+**User:**
+
+<task-notification>
+<task-id>b6i83uzwe</task-id>
+<tool-use-id>toolu_01KxMTJPGP5Zr9QnrFc2FPtb</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/tasks/b6i83uzwe.output</output-file>
+<status>completed</status>
+<summary>Background command "Run vref INL scan at vcm 1.12 V" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Read scan summary (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/tasks/b6i83uzwe.output; N=/home/user/sudel/sudelbuecher/logs/migration/g2-input-pad/vref_inl; sed -n 1,16p $N/vrefscan_inl_vcm1p12.txt; tail -3 $N/vrefscan_inl_vcm1p12.err; grep -c nan $N/vrefscan_inl_vcm1p12.txt
+```
+
+</details>
+
+The scan took 669 s. Every supply/temperature combination has a wide window. Computing the worst INL inside the vref bands the slot actually delivers:
+
+*[Worst INL inside the slot vref bands (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+N=/home/user/sudel/sudelbuecher/logs/migration/g2-input-pad/vref_inl; python3 - $N/vrefscan_inl_vcm1p12.txt <<'E' | tee $N/slot_bands.txt
+import sys
+R={}
+raw=False
+for l in open(sys.argv[1]):
+    if l.startswith('# raw'): raw=True; continue
+    if raw and '|' in l:
+        v,t,c,r,x=l.strip().split('|'); R[(float(v),int(t),c,round(float(r),2))]=float(x)
+band={-40:(0.47,0.55),27:(0.56,0.66),125:(0.68,0.81)}
+print("# worst INL (mV, deck definition, +-0.35 V, vcm 1.12 V, ss/typical/ff, R typical) inside the slot's vref band per temperature")
+print("# bands (g1-test-decks pad_ref_rb, rounded outward to the 10 mV grid): -40 C 0.47..0.55, 27 C 0.56..0.66, 125 C 0.68..0.81 V")
+print("vdd|temp|band|worst_INL_mV|at")
+for v in [3.0,3.3,5.0,5.5]:
+    for t in [-40,27,125]:
+        lo,hi=band[t]; best=None
+        for k,x in R.items():
+            if k[0]==v and k[1]==t and lo-1e-6<=k[3]<=hi+1e-6:
+                if best is None or x>best[0]: best=(x,k)
+        print(f"{v}|{t}|{lo:.2f}..{hi:.2f}|{best[0]:.3f}|{best[1][2]} vref {best[1][3]}")
+E
+```
+
+</details>
+
+Worst INL inside the slot's bands is 0.87 mV, against the 2 mV limit. Recording this in SUMMARY.md and the notes, then reporting.
+
+*[Update SUMMARY, notes, chat log; push both (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -n "^## 5. Area" docs/migration/g2-input-pad/SUMMARY.md; python3 - <<'E'
+p='docs/migration/g2-input-pad/SUMMARY.md'
+s=open(p).read()
+a=s.index('## 5. Area')
+add='''### vref range for INL <= 2 mV over +-0.35 V at vcm 1.12 V (coordinator, replica-bias limit proposal)
+
+`cd scripts/sim; python3 vrefscan_inl.py 1.12 0.10 1.60 0.01` (669 s; INL as in the deck's `tb_dc`, MOS ss / typical
+/ ff, resistors typical, ideal iref 5 uA, vref in 10 mV steps; notes `vref_inl/vrefscan_inl_vcm1p12.txt`, worst
+INL in the slot's bands `vref_inl/slot_bands.txt`). Contiguous vref range with worst-corner INL <= 2 mV ("<" / ">":
+the scan's end, 0.10 / 1.60 V, is still inside), and the worst INL inside the vref band the slot delivers
+(g1-test-decks `pad_ref_rb`: -40 C 0.470 .. 0.548, 27 C 0.562 .. 0.655, 125 C 0.688 .. 0.803 V):
+
+| Supply | -40 C | 27 C | 125 C | worst INL in the slot band, -40 / 27 / 125 C |
+| --- | --- | --- | --- | --- |
+| 3.0 V | < 0.10 .. 1.15 V | 0.12 .. 1.20 V | 0.35 .. 1.28 V | 0.87 / 0.55 / 0.73 mV |
+| 3.3 V | < 0.10 .. 1.43 V | 0.12 .. 1.49 V | 0.36 .. 1.58 V | 0.27 / 0.26 / 0.63 mV |
+| 5.0 V | < 0.10 .. > 1.60 V | 0.13 .. > 1.60 V | 0.37 .. > 1.60 V | 0.20 / 0.24 / 0.73 mV |
+| 5.5 V | < 0.10 .. > 1.60 V | 0.13 .. > 1.60 V | 0.37 .. > 1.60 V | 0.13 / 0.19 / 0.76 mV |
+
+The slot's bands lie well inside at every supply and temperature: the nearest edges are the lower end at 125 C
+(0.35 .. 0.37 V against 0.688 V) and the upper end at 3.0 V, -40 C (1.15 V against 0.548 V).
+
+'''
+s=s[:a]+add+s[a:]
+open(p,'w').write(s)
+E
+git add docs/migration/g2-input-pad/SUMMARY.md; git commit -q -m "g2-input-pad: vref range for INL <= 2 mV over +-0.35 V at vcm 1.12 V (per supply and temperature)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg" && git push origin claude/g2-input-pad 2>&1 | tail -1; git log --oneline -1 | cat
+cd /home/user/sudel; echo "- Coordinator: vref range for INL <= 2 mV over +-0.35 V at vcm 1.12 V (replica-bias limit proposal). vrefscan_inl.py
+  (bbcf390), 669 s, vref_inl/. Ranges: lower edge < 0.10 V at -40 C, 0.12 .. 0.13 V at 27 C, 0.35 .. 0.37 V at 125 C;
+  upper 1.15 / 1.20 / 1.28 V at 3.0 V, 1.43 .. 1.58 V at 3.3 V, > 1.60 V at 5 V. Slot bands: worst INL 0.87 mV." >> sudelbuecher/logs/migration/g2-input-pad/RUNLOG.md
+T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg claude-opus-5-5 | tail -1; sed -i 's/cm\.hardware/<email-local-part>/g' $T; grep -c "cm\.hardware\|@gmail\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: vref range for INL <= 2 mV (vref_inl/); chatlog export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1

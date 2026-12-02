@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 07:29; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 10:29; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -6690,7 +6690,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for 
 
 *[Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
-*[Append RUNLOG, export chat log, push notes (in the cloud container).]*
+*[Append RUNLOG, export chat log, push notes (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -6723,3 +6723,1933 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for 
 ```
 
 </details>
+
+You've hit your 5-hour limit · resets 8am (UTC) · out of usage credits
+
+## Turn 16 — 2026-12-02 07:29
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>4 unread notifications (message from another Claude session: 4)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 8am (UTC) · out of usage credits
+
+## Turn 17 — 2026-12-02 07:29
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>4 unread notifications (message from another Claude session: 4)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 8am (UTC) · out of usage credits
+
+## Turn 18 — 2026-12-02 07:29
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>4 unread notifications (message from another Claude session: 4)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 8am (UTC) · out of usage credits
+
+The worker restarted after the control row was finished and pushed. Reading the four queued messages first.
+
+*[Called ReadNotifications (40 lines of output).]*
+
+**User (sent at 09:01 while the assistant was working):**
+
+I hit my usage limit while you were working, but it has reset now. Please continue from where you left off.
+
+*[Inspect migration for final netlist and glue cells (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration claude/g2-slot && git log --oneline -8 origin/migration; M=$(git log --format=%h -1 origin/migration); echo "migration head $M"; git show $M:macros/s16_ctrl/netlist/source/s16_ctrl.spice | grep -v "^\*" | sed -n '/subckt s16_ls5/,/ends s16_ls5/p'; for c in ls_up_fs std_inv_2 xgate hv_inv_1 std_nand2_2 std_nor2_2; do git ls-tree -r --name-only $M macros/glue/$c | grep -E "layout/$c\.gds$|schematic/${c}_klayout\.cdl$" | tr '\n' ' '; echo; done; git show $M:macros/glue/ls_up_fs/netlist/schematic/ls_up_fs_klayout.cdl | grep -i "subckt"
+```
+
+</details>
+
+Both merges are in `migration` (head `be8e28c`). Checking which glue cells changed against the commit I had pinned (`f0f2940`), and the new `ls_up_fs` pins.
+
+*[Compare glue cells, re-pin to migration, read shifter pins (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in ls_up_fs std_inv_2 xgate hv_inv_1 std_nand2_2 std_nor2_2; do for f in layout/$c.gds netlist/schematic/${c}_klayout.cdl; do a=$(git rev-parse f0f2940:macros/glue/$c/$f 2>/dev/null); b=$(git rev-parse be8e28c:macros/glue/$c/$f); [ "$a" = "$b" ] && s=same || s=CHANGED; echo "$c/$f $s"; done; done; sed -i 's/^GLUE = ("f0f2940", "claude\/l1-logic-macros",/GLUE = ("be8e28c", "migration",/' scripts/l2_slot/prims.py && grep -n "^GLUE" -A1 scripts/l2_slot/prims.py && python3 scripts/l2_slot/prims.py fetch && python3 scripts/l2_slot/prims.py pins ls_up_fs
+```
+
+</details>
+
+Only `ls_up_fs` changed. Updating `s16_ctrl.py`: netlist from `migration`, and the 8 new input inverters placed just left of their shifters.
+
+*[Locate netlist pin and shifter placement lines (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "NETLIST =\|put(n, 225\|for k, n in enumerate\|^ROWS\|f0f2940\|d3d0896" scripts/l2_slot/s16_ctrl.py
+```
+
+</details>
+
+*[Pin netlist to migration, place shifter inverters (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/s16_ctrl.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a[:70]; s=s.replace(a,b)
+rep('''Netlist: g2-slot's `s16_ctrl` (branch claude/g2-slot @ d3d0896, macros/s16_ctrl/netlist/source/s16_ctrl.spice;''',
+'''Netlist: g2-slot's `s16_ctrl` (on `migration` @ be8e28c, macros/s16_ctrl/netlist/source/s16_ctrl.spice;''')
+rep('''claude/l1-logic-macros @ f0f2940 (scripts/l2_slot/prims.py), unchanged.''','''`migration` @ be8e28c (scripts/l2_slot/prims.py), unchanged; s16_ls5 = std_inv_2 + ls_up_fs (in / in_b).''')
+rep('''NETLIST = ("d3d0896", "claude/g2-slot", "macros/s16_ctrl/netlist/source/s16_ctrl.spice")''',
+'''NETLIST = ("be8e28c", "migration", "macros/s16_ctrl/netlist/source/s16_ctrl.spice")''')
+rep('''for k, n in enumerate(["XLLD_XL", "XLLX_XL", "XLSB_XL", "XLBD_XL"]):
+    put(n, 225.0 + 125.0 * k, 6.0)
+for k, n in enumerate(["XLRC_XL", "XLE_XL", "XLO_XL", "XLS_XL"]):
+    put(n, 225.0 + 125.0 * k, 50.0)''','''# (ls_up_fs 108.41 x 29.32 um; its input inverter XI of s16_ls5 just west of it, level with its in / in_b pins)
+for row, y, names in ((0, 6.0, ["XLLD", "XLLX", "XLSB", "XLBD"]), (1, 50.0, ["XLRC", "XLE", "XLO", "XLS"])):
+    for k, n in enumerate(names):
+        put(n + "_XL", 225.0 + 125.0 * k, y)
+        put(n + "_XI", 225.0 + 125.0 * k - 7.0, y + 6.0)''')
+rep('''(macros/glue @ f0f2940) and their devices''','''(macros/glue @ be8e28c) and their devices''')
+open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot'); import s16_ctrl as C
+from collections import Counter; print(len(C.INST), Counter(c for _,c,_ in C.INST)); print([d for n,c,d in C.INST if n in ('XLE_XI','XLE_XL')])"
+```
+
+</details>
+
+Counts match g2-slot's final list (50 cells). Rebuilding the block in the background while I look into the coordinator's BN question.
+
+*[Rebuild control block with final netlist (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; timeout 3000 python3 scripts/l2_slot/s16_ctrl.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log 2>&1; tail -2 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log | cut -c1-300
+```
+
+</details>
+
+*[Find BN in my reference and primitive netlists (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n '"BN\|("BN' scripts/l2_slot/s16_core_ref.py | head; grep -n "BN" scripts/l2_slot/.cache/nmirror_rb_slot.net | head; grep -il "nmirror_tree" scripts/l2_slot/*.py | head; git show cd9e1fb:docs/migration/g2-slot/DEVICES.md 2>/dev/null | grep -n "| BN\b\|BN " | head -5
+```
+
+</details>
+
+*[Read replica mirror primitive and reference devices (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -v "^\*" scripts/l2_slot/.cache/nmirror_rb_slot.net | head -20; echo ---; git ls-tree -r --name-only 2686c53 macros/nmos_primitives | grep -i tree | head; echo ---; sed -n 40,60p scripts/l2_slot/s16_core_ref.py
+```
+
+</details>
+
+*[Find g2-slot iout results and drawn finger widths (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree -r --name-only origin/migration docs/migration/g2-slot/results | grep -i "dist\|corner\|track" | head; cat macros/s16_core/verification/sim/tb_extracted.txt | head -12; grep -c "L=6e-06\|l=6e-06" macros/s16_core/verification/pex/s16_core_kpex25d_CC.spice; grep "l=6e-06" macros/s16_core/verification/pex/s16_core_kpex25d_CC.spice | grep -o "w=[0-9.e-]*" | sort | uniq -c
+```
+
+</details>
+
+*[Read g2-slot typical distribution currents (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/g2-slot/results/dist_corners_oa.txt | head -12; git show origin/migration:docs/migration/g2-slot/results/dist_corners_bg.txt | grep -i "typ" | head -4; cat macros/s16_core/verification/sim/tb_reference.txt | sed -n 2,4p
+```
+
+</details>
+
+*[Read g2-slot bandgap and replica typical values (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/g2-slot/results/dist_corners_bg.txt | grep "^typical     27"; git show origin/migration:docs/migration/g2-slot/results/rb_corners_oa.txt | grep "^typical     27" | head -4
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Wait for control block rebuild (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q '^{"failed"' /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log 2>/dev/null; do sleep 10; done; grep attempt /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log | cut -c1-300; tail -1 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log | cut -c1-200
+```
+
+</details>
+
+Block rebuilt (3rd attempt). Checking it with KLayout DRC, LVS and Magic DRC, then starting the slot reassembly (about 10 min).
+
+*[Verify rebuilt control block (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; M=macros/s16_ctrl; bash scripts/l2_slot/drc.sh $M/layout/klayout/s16_ctrl.gds s16_ctrl $M/verification/drc; bash scripts/l2_slot/lvs.sh $M/layout/klayout/s16_ctrl.gds s16_ctrl $M/netlist/lvs/s16_ctrl.cdl $M/verification/lvs | tail -1; timeout 1500 sak-drc.sh -m -f "*" -w $PWD/$M/verification/magic $PWD/$M/layout/klayout/s16_ctrl.gds > $M/verification/magic/sak_drc.stdout 2>&1; grep -h "COUNT\|CONGRAT" $M/verification/magic/sak_drc.stdout $M/verification/magic/s16_ctrl.magic.drc/*.rpt 2>/dev/null | head -3
+```
+
+</details>
+
+LVS matches and Magic DRC is clean, but KLayout reports one Metal2 width error (M2.1). Locating it.
+
+*[Locate Metal2 width violation (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.rdb as rdb, klayout.db as db
+r=rdb.ReportDatabase(); r.load("macros/s16_ctrl/verification/drc/s16_ctrl.drc.lyrdb")
+for it in r.each_item():
+    for v in it.each_value(): print(r.category_by_id(it.category_id()).name(), v.to_s())
+import json
+ins=json.load(open("macros/s16_ctrl/layout/klayout/s16_ctrl_route.json"))["instances"]
+for n,v in ins.items():
+    if v["cell"] in ("ls_up_fs","std_inv_2") and n.startswith("XL"): print(n, v["x"], v["y"])
+EOF
+```
+
+</details>
+
+*[Add neck repair, rebuild and verify control block (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/s16_core.py'
+s=open(p).read()
+a='''    for Lr, nm in ((0, "M1"), (1, "M2"), (2, "M3")):
+        out = db.Region()
+        for n, reg in g.shapes[Lr].items():
+            c = reg.merged().sized(um(0.15)).sized(-um(0.15))
+            out += c | reg
+        top.shapes(L[nm]).insert(out.merged())'''
+b='''    for Lr, nm in ((0, "M1"), (1, "M2"), (2, "M3")):
+        out = db.Region()
+        for n, reg in g.shapes[Lr].items():
+            c = reg.merged().sized(um(0.15)).sized(-um(0.15))
+            c = c | reg
+            if GLUE:
+                # two shapes of one net touching only at a corner leave a neck below the minimum width: cover it
+                w = {0: 0.23, 1: 0.28, 2: 0.28}[Lr]
+                for ep in c.width_check(um(w)).each():
+                    bc = ep.bbox().center()
+                    c += db.Region(db.Box(bc.x - um(w / 2 + 0.01), bc.y - um(w / 2 + 0.01), bc.x + um(w / 2 + 0.01),
+                                          bc.y + um(w / 2 + 0.01)))
+            out += c
+        top.shapes(L[nm]).insert(out.merged())'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; timeout 3000 python3 scripts/l2_slot/s16_ctrl.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log 2>&1; grep attempt /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log | cut -c1-200; M=macros/s16_ctrl; bash scripts/l2_slot/drc.sh $M/layout/klayout/s16_ctrl.gds s16_ctrl $M/verification/drc; bash scripts/l2_slot/lvs.sh $M/layout/klayout/s16_ctrl.gds s16_ctrl $M/netlist/lvs/s16_ctrl.cdl $M/verification/lvs | tail -1
+```
+
+</details>
+
+The repair only applies in glue mode, so `s16_core` and `s16_bg` are unaffected. Updating the summary's version references while the build runs.
+
+*[Find stale version references in summary (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "d3d0896\|f0f2940\|27.52\|std_inv_2\` 7\|42 glue\|22 gates" docs/migration/l2-slot/SUMMARY.md | cut -c1-160
+```
+
+</details>
+
+*[Update summary to the final netlist and cells (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-slot/SUMMARY.md'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a[:70]; s=s.replace(a,b)
+i0=s.index("7. **Control row (2026-12-02 05:10 to 06:30):**")
+i1=s.index("   along the slot's bottom edge at (8.7, 11.3)", i0)
+s=s[:i0]+"""7. **Control row (2026-12-02 05:10 to 08:40):** g2-slot's final `s16_ctrl`, on `migration` @ `be8e28c`
+   (`macros/s16_ctrl/netlist/source/s16_ctrl.spice`, pin list `docs/migration/g2-slot/CONTROL_PINLIST.md`): 22 gates
+   of the decoder (`std_inv_2` 7, `std_nand2_2` 8, `std_nor2_2` 7), 8 x `s16_ls5` = `std_inv_2` + fail-safe `ls_up_fs`
+   (in / in_b, 108.41 x 29.32 um), 10 transmission gates `xgate`, 2 `hv_inv_1`: 50 cells. Glue cells of `migration`
+   @ `be8e28c` (merge of l1-logic-macros), unchanged. (First built 06:30 from `claude/g2-slot` @ `d3d0896` with the
+   earlier `ls_up_fs`; rebuilt from the final netlist.) One block `s16_ctrl` (1180 x 88 um) in the free band
+"""+s[i1+len("   along the slot's bottom edge at (8.7, 11.3)")-len(" along the slot's bottom edge at (8.7, 11.3)"):] if False else s
+# simpler targeted replacements
+rep("""7. **Control row (2026-12-02 05:10 to 06:30):** g2-slot's `s16_ctrl` (`claude/g2-slot` @ `d3d0896`,
+   `macros/s16_ctrl/netlist/source/s16_ctrl.spice`, pin list `docs/migration/g2-slot/CONTROL_PINLIST.md`): 22 gates
+   (`std_inv_2` 7, `std_nand2_2` 8, `std_nor2_2` 7), 8 fail-safe shifters `ls_up_fs`, 10 transmission gates `xgate`,
+   2 `hv_inv_1`; glue cells of `claude/l1-logic-macros` @ `f0f2940`, unchanged (to be re-pinned to the merge on
+   `migration`; `ls_up_fs` may still change, coordinator 05:08).""","""7. **Control row (2026-12-02 05:10 to 08:40):** g2-slot's final `s16_ctrl`, on `migration` @ `be8e28c`
+   (`macros/s16_ctrl/netlist/source/s16_ctrl.spice`, pin list `docs/migration/g2-slot/CONTROL_PINLIST.md`): the
+   decoder's 22 gates (`std_inv_2` 7, `std_nand2_2` 8, `std_nor2_2` 7), 8 x `s16_ls5` = `std_inv_2` + fail-safe
+   `ls_up_fs` (in / in_b, 108.41 x 29.32 um), 10 transmission gates `xgate`, 2 `hv_inv_1`: 50 cells; glue cells of
+   `migration` @ `be8e28c` (the merge of l1-logic-macros), unchanged. First built 06:30 from `claude/g2-slot` @
+   `d3d0896` with the earlier `ls_up_fs`, rebuilt from the final netlist.""")
+rep("""| 14 | Control row `s16_ctrl` (g2-slot d3d0896, 42 glue cells)""","""| 14 | Control row `s16_ctrl` (`migration` be8e28c, 50 glue cells)""")
+rep("""  8 `ls_up_fs` at x 225..708 in two rows, the 22 gates""","""  8 `ls_up_fs` at x 225..708 in two rows, each with its input inverter 7 um west of it, the 22 gates""")
+rep("""# control row (git show of g2-slot d3d0896; glue cells: prims.py fetch)""","""# control row (git show of migration be8e28c; glue cells: prims.py fetch)""")
+open(p,'w').write(s)
+EOF
+grep -n "shifters in\|two rows of four" docs/migration/l2-slot/SUMMARY.md | cut -c1-140
+```
+
+</details>
+
+*[Fix shifter row gap in summary (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/   the middle (two rows of four, 16 um left between rows for a larger `ls_up_fs`), decoder at the east end (next to/   the middle (two rows of four, 14.7 um between the rows), decoder at the east end (next to/' docs/migration/l2-slot/SUMMARY.md && grep -n "14.7 um between" docs/migration/l2-slot/SUMMARY.md | cut -c1-80
+```
+
+</details>
+
+*[Wait for control block verification (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -s /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bcg0ahy1k.output ]; do sleep 10; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bcg0ahy1k.output | cut -c1-200
+```
+
+</details>
+
+*[Wait for DRC and LVS of control block (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "Netlists" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bcg0ahy1k.output; do sleep 10; done; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bcg0ahy1k.output | cut -c1-200
+```
+
+</details>
+
+*[Read block DRC result, Magic DRC, supply ports (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -A1 "rules executed" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bcg0ahy1k.output; cd /home/user/gf180_cm_ip__single2diff2single && export USER=root && source .designinit >/dev/null 2>&1; M=macros/s16_ctrl; timeout 1500 sak-drc.sh -m -f "*" -w $PWD/$M/verification/magic $PWD/$M/layout/klayout/s16_ctrl.gds > $M/verification/magic/sak_drc.stdout 2>&1; grep -h "COUNT" $M/verification/magic/s16_ctrl.magic.drc/*.rpt; grep -o '"ports": {[^}]*}' $M/layout/klayout/s16_ctrl_route.json | grep -o '"vdd5": [0-9.]*\|"vss": [0-9.]*\|"vdd3": \[[^]]*\]'
+```
+
+</details>
+
+The repair made it worse (4 Metal2 width errors instead of 1). Looking at what is there.
+
+*[Inspect Metal2 near the width errors (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.rdb as rdb, klayout.db as db
+r=rdb.ReportDatabase(); r.load("macros/s16_ctrl/verification/drc/s16_ctrl.drc.lyrdb")
+pts=[]
+for it in r.each_item():
+    for v in it.each_value():
+        print(r.category_by_id(it.category_id()).name(), v.to_s())
+ly=db.Layout(); ly.read("macros/s16_ctrl/layout/klayout/s16_ctrl.gds"); t=ly.top_cell()
+m2=db.Region(t.shapes(ly.layer(36,0)))   # top-level only
+win=db.Region(db.Box(1071000,53000,1073500,54500))
+for p in (m2 & win).each(): print("top M2", p.to_dtype(0.001))
+m2all=db.Region(t.begin_shapes_rec(ly.layer(36,0)))
+print("cells M2 in window:", (m2all-m2).__and__(win).count())
+v1=db.Region(t.begin_shapes_rec(ly.layer(35,0))) & win
+print("V1", [p.bbox().to_dtype(0.001) for p in v1.each()])
+EOF
+```
+
+</details>
+
+*[Wider closing in glue mode, rebuild and verify (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/s16_core.py'
+s=open(p).read()
+a='''            c = reg.merged().sized(um(0.15)).sized(-um(0.15))
+            c = c | reg
+            if GLUE:
+                # two shapes of one net touching only at a corner leave a neck below the minimum width: cover it
+                w = {0: 0.23, 1: 0.28, 2: 0.28}[Lr]
+                for ep in c.width_check(um(w)).each():
+                    bc = ep.bbox().center()
+                    c += db.Region(db.Box(bc.x - um(w / 2 + 0.01), bc.y - um(w / 2 + 0.01), bc.x + um(w / 2 + 0.01),
+                                          bc.y + um(w / 2 + 0.01)))
+            out += c'''
+b='''            # close notches between a net's own shapes; in glue mode wider (0.3: gaps below 0.6 um, where no other
+            # net's metal fits), which also bridges two shapes of a net that touch only at a corner
+            r_ = 0.3 if GLUE else 0.15
+            c = reg.merged().sized(um(r_)).sized(-um(r_))
+            out += c | reg'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; timeout 3000 python3 scripts/l2_slot/s16_ctrl.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log 2>&1; grep attempt /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log | cut -c1-120; M=macros/s16_ctrl; bash scripts/l2_slot/drc.sh $M/layout/klayout/s16_ctrl.gds s16_ctrl $M/verification/drc; bash scripts/l2_slot/lvs.sh $M/layout/klayout/s16_ctrl.gds s16_ctrl $M/netlist/lvs/s16_ctrl.cdl $M/verification/lvs | tail -1
+```
+
+</details>
+
+*[Wait for rebuild with wider closing (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "Netlists" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bzl66kt9e.output 2>/dev/null; do sleep 15; done; cut -c1-200 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bzl66kt9e.output
+```
+
+</details>
+
+Still Metal2 width errors (5). Looking at the geometry again before trying anything else.
+
+*[Inspect remaining Metal2 width errors (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.rdb as rdb, klayout.db as db
+r=rdb.ReportDatabase(); r.load("macros/s16_ctrl/verification/drc/s16_ctrl.drc.lyrdb")
+boxes=[]
+for it in r.each_item():
+    for v in it.each_value():
+        print(v.to_s()); boxes.append(v.to_s())
+ly=db.Layout(); ly.read("macros/s16_ctrl/layout/klayout/s16_ctrl.gds"); t=ly.top_cell()
+m2=db.Region(t.shapes(ly.layer(36,0)))
+win=db.Region(db.Box(1071000,52800,1073500,54500))
+for p in (m2 & win).each(): print("M2", p.to_dtype(0.001))
+EOF
+```
+
+</details>
+
+*[Guard access shapes against near-touch, rebuild (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/s16_core.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a[:70]; s=s.replace(a,b)
+rep('''            # close notches between a net's own shapes; in glue mode wider (0.3: gaps below 0.6 um, where no other
+            # net's metal fits), which also bridges two shapes of a net that touch only at a corner
+            r_ = 0.3 if GLUE else 0.15
+            c = reg.merged().sized(um(r_)).sized(-um(r_))
+            out += c | reg''','''            c = reg.merged().sized(um(0.15)).sized(-um(0.15))
+            out += c | reg''')
+# guard function, defined before terms
+rep('''    dbg = {}
+    terms = {}     # net -> list of terminal nodes''','''    dbg = {}
+
+    def guard(L, k, reg, keep):
+        """glue mode: a node pad or wire of the net itself that would come near an off-grid access shape without a
+        solid overlap (at least the minimum width both ways) leaves a gap or a neck: block those for the net too"""
+        bb = reg.bbox()
+        w = um(0.28)
+        i0, i1 = max(0, g.ci(bb.left * DBU) - 2), min(nx - 1, g.ci(bb.right * DBU) + 2)
+        j0, j1 = max(0, g.cj(bb.bottom * DBU) - 2), min(ny - 1, g.cj(bb.top * DBU) + 2)
+        near = reg.sized(w)
+
+        def bad(box):
+            rb = db.Region(box)
+            if (rb & near).is_empty():
+                return False
+            ov = (rb & reg).bbox()
+            return ov.empty() or ov.width() < w or ov.height() < w
+        hw = R.WW / 2
+        for i in range(i0, i1 + 1):
+            for j in range(j0, j1 + 1):
+                if (L, i, j) == keep:
+                    continue
+                if g.node[L, i, j] == k and bad(sq(g.x(i), g.y(j))):
+                    g.node[L, i, j] = -1
+                if i < nx - 1 and g.he[L, i, j] == k and (L, i + 1, j) != keep and \\
+                        bad(db.Box(um(g.x(i) - hw), um(g.y(j) - hw), um(g.x(i + 1) + hw), um(g.y(j) + hw))):
+                    g.he[L, i, j] = -1
+                if j < ny - 1 and g.ve[L, i, j] == k and (L, i, j + 1) != keep and \\
+                        bad(db.Box(um(g.x(i) - hw), um(g.y(j) - hw), um(g.x(i) + hw), um(g.y(j + 1) + hw))):
+                    g.ve[L, i, j] = -1
+    terms = {}     # net -> list of terminal nodes''')
+rep('''            if GLUE:
+                used_cols.setdefault(inst.split(".")[0], set()).add(ok["node"][1])''','''            if GLUE:
+                used_cols.setdefault(inst.split(".")[0], set()).add(ok["node"][1])
+                if ok["m2"] is not None:
+                    guard(1, k, ok["m2"], ok["node"])
+                if ok["m3"] is not None:
+                    guard(2, k, ok["m3"], ok["node"])''')
+open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; timeout 3000 python3 scripts/l2_slot/s16_ctrl.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log 2>&1; grep attempt /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log | cut -c1-160; M=macros/s16_ctrl; bash scripts/l2_slot/drc.sh $M/layout/klayout/s16_ctrl.gds s16_ctrl $M/verification/drc; bash scripts/l2_slot/lvs.sh $M/layout/klayout/s16_ctrl.gds s16_ctrl $M/netlist/lvs/s16_ctrl.cdl $M/verification/lvs | tail -1
+```
+
+</details>
+
+*[Wait for guarded rebuild results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "Netlists" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bh5efnwmb.output 2>/dev/null; do sleep 15; done; cut -c1-200 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bh5efnwmb.output
+```
+
+</details>
+
+*[Read bh5efnwmb.output (in the cloud container; 1 lines of output).]*
+
+*[Read build progress log (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cut -c1-200 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log
+```
+
+</details>
+
+Still routing (attempt 3 of up to 12, about 3.5 minutes each). Waiting for it to finish.
+
+*[Wait for guarded rebuild to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "Netlists" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bh5efnwmb.output 2>/dev/null; do sleep 20; done; grep -c attempt /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log; tail -4 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bh5efnwmb.output | cut -c1-200
+```
+
+</details>
+
+*[Wait for rebuild verdict (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -s /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bzehpdlly.output ]; do sleep 15; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bzehpdlly.output; cut -c1-160 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/ctrl_build.log
+```
+
+</details>
+
+Block clean: KLayout DRC 743 rules 0, LVS match. Now Magic DRC on the block, then the slot reassembly and its checks, all in one background run (about 15 minutes).
+
+*[Magic DRC, slot rebuild and full slot checks (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; M=macros/s16_ctrl; timeout 1500 sak-drc.sh -m -f "*" -w $PWD/$M/verification/magic $PWD/$M/layout/klayout/s16_ctrl.gds > $M/verification/magic/sak_drc.stdout 2>&1; grep -h "COUNT" $M/verification/magic/s16_ctrl.magic.drc/*.rpt; python3 scripts/l2_slot/slot16_top.py > $SP/slot_build.log 2>&1; tail -2 $SP/slot_build.log; S=macros/slot_16; bash scripts/l2_slot/drc.sh $S/layout/klayout/slot_16.gds slot_16 $S/verification/drc; DECKS=all bash scripts/l2_slot/drc.sh $S/layout/klayout/slot_16.gds slot_16 $S/verification/drc_all; python3 scripts/l2_slot/check_box.py $S/layout/klayout/slot_16.gds $SP/base/slot_16.gds > $S/verification/check_box.txt; tail -1 $S/verification/check_box.txt; bash scripts/l2_slot/lvs.sh $S/layout/klayout/slot_16.gds slot_16 $S/netlist/source/slot_16.cdl $S/verification/lvs_slot_16 | tail -1; python3 scripts/l2_slot/lvs_compare.py $S/verification/lvs_slot_16/slot_16.lvsdb > $S/verification/lvs_slot_16/compare.txt 2>&1; cut -c1-160 $S/verification/lvs_slot_16/compare.txt | head -8; bash scripts/l2_slot/lvs.sh $S/layout/klayout/s16_analog.gds s16_analog $S/netlist/source/s16_analog.cdl $S/verification/lvs_s16_analog | tail -1
+```
+
+</details>
+
+*[Wait for slot checks to complete (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "s16_analog\|Netlists match.*$" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bj1up4xf4.output 2>/dev/null && [ $(grep -c "Netlists" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bj1up4xf4.output) -ge 2 ]; do sleep 20; done; cut -c1-220 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bj1up4xf4.output
+```
+
+</details>
+
+The slot assembly is still running (about 10 minutes per attempt). I'll be notified when the checks finish.
+
+*[Read bj1up4xf4.output (in the cloud container; 2 lines of output).]*
+
+Magic DRC on the rebuilt block: count 0. The slot build is in progress; waiting for its completion notice.
+
+*[Wait for both slot LVS runs (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ $(grep -c "Netlists" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bj1up4xf4.output) -ge 2 ]; do sleep 20; done; cut -c1-220 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bj1up4xf4.output
+```
+
+</details>
+
+The slot run is still going; the next step depends on its result, so I'm waiting for the completion notice.
+
+*[Wait for the slot verification results (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -s /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bar473vs4.output ]; do sleep 20; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bar473vs4.output
+```
+
+</details>
+
+*[Commit and push rebuilt control row (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-slot/SUMMARY.md'
+s=open(p).read()
+a="""   `d3d0896` with the earlier `ls_up_fs`, rebuilt from the final netlist."""
+assert s.count(a)==1
+s=s.replace(a,"""   `d3d0896` with the earlier `ls_up_fs`, rebuilt from the final netlist (08:00 to 09:01). Builder fix on the way: a
+   router node of a net placed next to its own off-grid access pad without a solid overlap left a 0.08 um neck after
+   the closing (M2.1); such nodes / edges are now blocked for the net itself (`guard()` in `s16_core.py`, glue mode).""")
+open(p,'w').write(s)
+EOF
+git add -A scripts/l2_slot macros/s16_ctrl macros/slot_16 docs/migration/l2-slot/SUMMARY.md && git commit -q -m "l2-slot: control row rebuilt from the final s16_ctrl and glue cells on migration (be8e28c): s16_ctrl DRC 0 (KLayout, Magic), LVS match; slot_16 DRC 0, box PASS, LVS comparison match
+
+8 extra std_inv_2 (s16_ls5 = std_inv_2 + ls_up_fs in/in_b), ls_up_fs 108.41 x 29.32. Glue cells and the
+netlist pinned to migration. Builder (glue mode): no same-net node / wire next to an off-grid access pad
+without a solid overlap (removed an M2.1 neck).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Append RUNLOG, export chat log, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-02 08:01 to 09:05 control row on the final netlist (after a session pause)
+
+- Four messages queued during the pause (05:46..06:05): g2-slot a93a092 / migration: s16_ls5 = std_inv_2 + ls_up_fs
+  (in / in_b, 108.41 x 29.32); coordinator: pin migration for netlist and glue cells; BN question.
+- BN answer: no nmirror_tree_slot / BN in the slot (nmirror_rb_slot, NI 5 x 1.2 um fingers drawn and referenced);
+  g2-slot's dist_corners typical 27 C vs extracted: equal within 0.001 uA (OA 4.876..4.897, bandgap 5.095..5.281).
+- Re-pinned GLUE and NETLIST to migration be8e28c (only ls_up_fs changed vs f0f2940). Rebuild: one M2.1 (0.08 um neck,
+  a same-net router node 0.09 um from an off-grid access pad, joined by the closing). Square patches made it worse
+  (4), a 0.3 um closing too (5); fixed at the source: `guard()` blocks same-net nodes / edges near an access shape
+  without a solid overlap. Then s16_ctrl DRC 0, Magic 0, LVS match (3rd attempt, ~200 s each).
+- slot_16 (7 attempts, ~10 min): DRC 0, full deck die coverage only (DCF.1a 15), box PASS, LVS comparison Match with
+  the three joined pad-pin pairs; s16_analog match. Pushed b6599cd; reported to the coordinator.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-slot sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: RUNLOG (control row on the final netlist), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break || (sleep $((2**i)); git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD); done; git log --oneline -1
+```
+
+</details>
+
+*[Set task 6 to completed.]*
+
+The control row is now built from the final netlist and cells on `migration`, placed in the slot, and checked. The only LVS issue left is three pad-pin joins that the netlist intends and the LVS deck's port check flags.
+
+While you were away, four messages from the other sessions had queued up. They changed the control row I had built before the pause: each of the 8 level shifters now has an extra input inverter, the shifter cell is slightly taller, and both the netlist and the cells were to come from `migration` (`be8e28c`). I rebuilt it from that commit: 50 cells in one 1180 × 88 µm block along the slot's free bottom edge, outside the art.
+
+| Check | Result |
+|---|---|
+| `s16_ctrl` DRC (KLayout and Magic) | 0 violations |
+| `s16_ctrl` LVS | Netlists match |
+| `slot_16` DRC | 0 violations; the full rule set adds only die-level coverage and density rules |
+| Nothing of the circuits on Metal4/Metal5 under the art, shield only | PASS |
+| `slot_16` LVS | every circuit, net, device and pin matches |
+| `s16_analog` LVS | Netlists match |
+
+- **Joined pad pins:** in the netlist, both pads' `en_3v3`, both pads' `en_3v3_b`, and both pads' `vref` are each one net. KLayout merges each pair of labels into one pin, and the deck's port check (`check_ports`) then reports "Netlists don't match" even though everything matches. A new script, `scripts/l2_slot/lvs_compare.py`, reports the real comparison without that check. Whether two pads may share a net at harness level, or each pad needs its own driver, is for you or the harness maintainer to decide.
+- **Coordinator's BN question:** the slot doesn't use that cell. g2-slot's schematic and my extracted layout agree within 0.001 µA, for example 4.876 to 4.897 µA output current at 27 °C, so well inside their 2 % limit.
+- **Builder fix:** the rebuild hit a 0.08 µm Metal2 width error. The cause was the router placing a node next to its own net's pin access without properly overlapping it. I fixed this at the source; the analog blocks under the art rebuild with identical geometry.
+- **Open:**
+  - The control row hasn't been extracted or simulated at layout level.
+  - g2-slot raised the new shifter's standby current on vdd_5v0 (about 0.58 µA per shifter when high); that is with the coordinator.
+
+Everything is pushed to `claude/l2-slot` (`b6599cd`); `SUMMARY.md` is updated, and the run log and chat log are on `sudel_buecher` (`c0121a0`). I've sent the coordinator the results and the BN answer.
+
+## Turn 19 — 2026-12-02 10:02
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Check pad connections in g2-slot's slot netlist (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git ls-tree -r --name-only origin/migration macros/slot_16 | grep -i "netlist\|\.spice$" | head; f=$(git ls-tree -r --name-only origin/migration macros/slot_16 | grep -E "slot_16\.spice$" | head -1); echo "== $f"; git show origin/migration:$f | grep -v "^\*" | grep -i "IOPad\|Diff2Single\|Single2Diff\|s16_ctrl\|^X.*vref\|^X.*vcm" | head -20
+```
+
+</details>
+
+g2-slot's slot netlist has two devices my slot reference lacks: pull-downs `XPDV` on vcm and `XPDR` on vref, gated by en5_b. Reading the whole slot netlist to compare it with what I built.
+
+*[Read g2-slot slot_16 top netlist on migration (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:macros/slot_16/netlist/source/slot_16.spice | grep -v "^\*" | sed -n '/subckt slot_16/,/ends slot_16/p'; git log --oneline -3 origin/migration -- macros/slot_16/netlist/source/slot_16.spice
+```
+
+</details>
+
+*[Read the nfet cell generator in extra_prims (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 50,70p scripts/l2_slot/extra_prims.py; sed -n 100,134p scripts/l2_slot/extra_prims.py; python3 scripts/l2_slot/prims.py pins 2>/dev/null | head -0; python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot'); import prims
+import klayout.db as db
+ly=db.Layout(); ly.read('macros/s16_core/layout/klayout/prims/l2s_tsn.gds'); print(ly.top_cell().dbbox())"
+```
+
+</details>
+
+*[Read nfet cell pins and generator API (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+ly=db.Layout(); ly.read("macros/s16_core/layout/klayout/prims/l2s_tsn.gds"); t=ly.top_cell()
+for (ll,ld),(dl,dd) in {(34,10):(34,0),(36,10):(36,0),(42,10):(42,0)}.items():
+    li=ly.find_layer(ll,ld)
+    if li is None: continue
+    draw=db.Region(t.begin_shapes_rec(ly.layer(dl,dd))).merged()
+    for it in t.begin_shapes_rec(li):
+        if not it.shape().is_text(): continue
+        tx=it.shape().text.transformed(it.trans()); p=db.Point(tx.x,tx.y)
+        hit=[q for q in draw.each() if q.inside(p)]
+        print(tx.string, dl, hit[0].bbox().to_dtype(0.001) if hit else None)
+EOF
+grep -n "class Segment\|class ArraySpec\|def __init__\|dummies\|def build" scripts/l2_slot/.cache/src_nmos/scripts/primitives/nmos/nmos_arrays.py | head -20
+```
+
+</details>
+
+*[Read nmos generator Segment definition (in the cloud container; 51 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=scripts/l2_slot/.cache/src_nmos/scripts/primitives/nmos; ls $D | head; grep -n "^class\|^def \|^    def " $D/nmos_arrays.py | head -30; grep -rn "class Segment" -A15 $D/*.py | head -30
+```
+
+</details>
+
+The generator takes one diffusion strip per `Segment` (terminals and gates alternating). Adding `l2s_pd` and `l2s_do` to `extra_prims.py` and running their DRC/LVS.
+
+*[Generate pull-down and dig_out hold cells, check them (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/extra_prims.py'
+s=open(p).read()
+a='''def build_rbus():'''
+b='''def build_slot_n():
+    """g2-slot slot_16 top-level nfets (cd9e1fb, unchanged on migration): XPDV / XPDR, 1 / 1 um, pull vcm / vref to ground
+    while en5_b is high (cell l2s_pd, gate en_b); XDO0..11, 1 / 0.7 um, hold dig_out0..11 low, gate vdd_3v3, source
+    vss_3v3 (cell l2s_do, gate g). Same generator as l2s_tsn (l1-nmos-arrays 2686c53)."""
+    sys.path.insert(0, os.path.join(CACHE, "src_nmos", "scripts", "primitives", "nmos"))
+    import nmos_arrays as na  # noqa
+    out = {}
+    specs = {
+        "l2s_pd": [[na.Segment(["vcm", "vss", "vref"], ["en_b", "en_b"], w=1.0, l=1.0)]],
+        "l2s_do": [[na.Segment([f"do{2 * k}", "vss", f"do{2 * k + 1}"], ["g", "g"], w=1.0, l=0.7) for k in range(3)],
+                   [na.Segment([f"do{2 * k}", "vss", f"do{2 * k + 1}"], ["g", "g"], w=1.0, l=0.7) for k in range(3, 6)]],
+    }
+    for name, rows in specs.items():
+        spec = na.ArraySpec(name=name, rows=rows, w=1.0, l=rows[0][0].l, polarity="n", ring_net="vss")
+        spec.meta = dict(kind="strips", pattern=[name], legend={})
+        arr, gds = na.build(spec, OUT)
+        cdl = os.path.join(OUT, f"{name}.cdl")
+        os.replace(os.path.join(OUT, f"{name}.spice"), cdl)
+        out[name] = (gds, cdl)
+    sys.path.pop(0)
+    return out
+
+
+def build_rbus():'''
+assert s.count(a)==1; s=s.replace(a,b,1)
+a='''    cells.update(build_rbus())'''
+b='''    cells.update(build_rbus())
+    cells.update(build_slot_n())'''
+assert s.count(a)==1; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; python3 scripts/l2_slot/extra_prims.py 2>&1 | tail -8; for c in l2s_pd l2s_do; do python3 -c "
+import klayout.db as db; ly=db.Layout(); ly.read('macros/s16_core/layout/klayout/prims/$c.gds'); print('$c', ly.top_cell().dbbox())"; grep -v "^\*" macros/s16_core/layout/klayout/prims/$c.cdl | head -4; done
+```
+
+</details>
+
+Both new cells pass DRC and LVS. Tracking the remaining fix, then placing and wiring them.
+
+*[Created task "Match slot_16 to g2-slot's top netlist".]*
+
+*[Read pins of the new cells (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+for c in ("l2s_pd","l2s_do"):
+    ly=db.Layout(); ly.read(f"macros/s16_core/layout/klayout/prims/{c}.gds"); t=ly.top_cell()
+    seen=set()
+    for (ll,ld),(dl,dd) in {(34,10):(34,0),(36,10):(36,0),(42,10):(42,0)}.items():
+        li=ly.find_layer(ll,ld)
+        if li is None: continue
+        draw=db.Region(t.begin_shapes_rec(ly.layer(dl,dd))).merged()
+        for it in t.begin_shapes_rec(li):
+            if not it.shape().is_text(): continue
+            tx=it.shape().text.transformed(it.trans()); p=db.Point(tx.x,tx.y)
+            hit=[q for q in draw.each() if q.inside(p)]
+            k=(tx.string, dl)
+            if k in seen: continue
+            seen.add(k)
+            print(c, tx.string, dl, hit[0].bbox().to_dtype(0.001) if hit else None)
+EOF
+```
+
+</details>
+
+*[Place slot nfet cells, ties and reference in slot script (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/slot16_top.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a[:70]; s=s.replace(a,b)
+rep('''JOINED = {"s16_an_1_en_3v3": "s16_an_0_en_3v3", "s16_an_1_en_3v3_b": "s16_an_0_en_3v3_b",
+          "s16_an_1_vref": "s16_an_0_vref"}''','''# (g2-slot slot_16.spice: Vse0/1, Vseb0/1, Vsv1 vcm s16_an_1_vref); vss_3v3 joins vss_5v0 through the substrate
+JOINED = {"s16_an_1_en_3v3": "s16_an_0_en_3v3", "s16_an_1_en_3v3_b": "s16_an_0_en_3v3_b",
+          "s16_an_1_vref": "s16_an_0_vcm", "vss_3v3": "vss_5v0"}
+# slot-level nfets of g2-slot's slot_16.spice (cells made by extra_prims.py): XPDV / XPDR (l2s_pd, ring on vss_5v0,
+# tied to the Metal4 vss strip of the control row) and XDO0..11 (l2s_do, gate vdd_3v3, ring = source on vss_3v3,
+# tied to the vss_3v3 Metal5 pin by a Metal5 strap); origin of each cell in slot_16
+SLOT_CELLS = {"PD": ("l2s_pd", (696.0, 140.0)), "DO": ("l2s_do", (1225.0, 120.0))}
+VSS3_PIN = (1269.94, 113.405, 1274.25, 143.405)''')
+# placement + ties function before load()
+rep('''def load(path, ly):''','''def place_slot_cells(ly, top):
+    """l2s_pd and l2s_do at SLOT_CELLS; Via1..Via3 stacks on each ring's bottom bar (below the cells' Metal2 pin bars);
+    PD: Metal4 west to the control row's vss strip (vss_5v0); DO: Metal4 pads, Via4 and a Metal5 strap east into the
+    vss_3v3 pin. Returns {key: (cell layout, origin)}."""
+    out = {}
+    pdir = os.path.join(ROOT, "macros", "s16_core", "layout", "klayout", "prims")
+    for key, (cell, (x0, y0)) in SLOT_CELLS.items():
+        c = load(os.path.join(pdir, cell + ".gds"), ly)
+        top.insert(db.CellInstArray(c.cell_index(), db.Trans(um(x0), um(y0))))
+        ring = db.Region(c.begin_shapes_rec(ly.layer(34, 0))).merged()
+        bb = c.bbox().to_dtype(DBU)
+        yb = y0 + 0.6                                   # ring bottom bar centre (ring 0.4 .. 0.8 above the origin)
+        xs = [x0 + 1.5, x0 + bb.width() - 1.5]
+        for x in xs:
+            for lay, hh in ((36, 0.2), (42, 0.2), (46, 0.3)):
+                top.shapes(ly.layer(lay, 0)).insert(db.Box(um(x - hh), um(yb - hh), um(x + hh), um(yb + hh)))
+            for lay in (35, 38, 40):
+                top.shapes(ly.layer(lay, 0)).insert(db.Box(um(x - 0.13), um(yb - 0.13), um(x + 0.13), um(yb + 0.13)))
+        if key == "PD":
+            top.shapes(ly.layer(46, 0)).insert(db.Box(um(694.0), um(yb - 0.3), um(xs[-1] + 0.3), um(yb + 0.3)))
+        else:
+            for x in xs:
+                top.shapes(ly.layer(41, 0)).insert(db.Box(um(x - 0.13), um(yb - 0.13), um(x + 0.13), um(yb + 0.13)))
+            top.shapes(ly.layer(81, 0)).insert(db.Box(um(xs[0] - 0.5), um(yb - 0.7), um(VSS3_PIN[2]), um(yb + 0.7)))
+            assert VSS3_PIN[1] + 0.7 <= yb <= VSS3_PIN[3] - 0.7
+        out[key] = (c, (x0, y0))
+    return out
+
+
+def load(path, ly):''')
+rep('''    ctrl = load(os.path.join(CTRL, "s16_ctrl.gds"), ly)''','''    slot_cells = place_slot_cells(ly, top)
+    ctrl = load(os.path.join(CTRL, "s16_ctrl.gds"), ly)''')
+rep('''    slot_route.route_slot(sys.modules[__name__], ly, top, core_ports, bg_ports, ctrl_ports, rep, cap_boxes, first)''',
+'''    slot_route.route_slot(sys.modules[__name__], ly, top, core_ports, bg_ports, ctrl_ports, rep, cap_boxes, first,
+                          slot_cells)''')
+# reference
+rep('''        top_txt += f"Xctrl {' '.join(cconn.get(p, 'n_' + p) for p in cports)} s16_ctrl\\n"''','''        top_txt += f"Xctrl {' '.join(cconn.get(p, 'n_' + p) for p in cports)} s16_ctrl\\n"
+        # slot-level nfets (g2-slot slot_16.spice XPDV / XPDR, XDO0..11); vss_3v3 is vss_5v0 here (JOINED)
+        pdir = os.path.join(ROOT, "macros", "s16_core", "layout", "klayout", "prims")
+        for cell in ("l2s_pd", "l2s_do"):
+            txt += "".join(l for l in open(os.path.join(pdir, cell + ".cdl")) if not l.startswith("*"))
+        top_txt += "Xpd s16_an_0_vcm s16_an_0_vref n_en5_b vss_5v0 l2s_pd\\n"
+        top_txt += ("Xdo " + " ".join(f"dig_out[{k}]" for k in range(6)) + " vdd_3v3 "
+                    + " ".join(f"dig_out[{k}]" for k in range(6, 12)) + " vss_5v0 l2s_do\\n")''')
+open(p,'w').write(s)
+EOF
+echo ok
+```
+
+</details>
+
+*[Check ring bottom bar and nearby metal (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+for c in ("l2s_pd","l2s_do"):
+    ly=db.Layout(); ly.read(f"macros/s16_core/layout/klayout/prims/{c}.gds"); t=ly.top_cell()
+    w=t.dbbox().width()
+    for lay in (34,36,35):
+        r=db.Region(t.begin_shapes_rec(ly.layer(lay,0))).merged()
+        win=db.Region(db.Box(0,0,int(w*1000),1300))
+        print(c, lay, [p.bbox().to_dtype(0.001) for p in (r & win).each()][:6])
+EOF
+```
+
+</details>
+
+*[Add cell and strap terminals and new nets to slot router (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/slot_route.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a[:70]; s=s.replace(a,b)
+rep('''    "en5_b": [("ctrl", "en5_b"), ("core", "en5_b"), ("bg", "bg5_b")],''','''    "en5_b": [("ctrl", "en5_b"), ("core", "en5_b"), ("bg", "bg5_b"), ("cell", "PD", "en_b")],''')
+rep('''    "vcm_pad": [("ctrl", "vcm_pad"), ("pin", "s16_an_0_vcm"), ("rb", "vcm")],
+    "vref_pad": [("ctrl", "vref_pad"), ("pin", "s16_an_0_vref"), ("pin", "s16_an_1_vref"), ("rb", "vref")],''',
+'''    # g2-slot slot_16.spice: Vsv0 / Vsv1: vcm to s16_an_0_vcm and s16_an_1_vref; Vsr0: vref to s16_an_0_vref
+    "vcm_pad": [("ctrl", "vcm_pad"), ("pin", "s16_an_0_vcm"), ("pin", "s16_an_1_vref"), ("rb", "vcm"),
+                ("cell", "PD", "vcm")],
+    "vref_pad": [("ctrl", "vref_pad"), ("pin", "s16_an_0_vref"), ("rb", "vref"), ("cell", "PD", "vref")],
+    "vdd3": [("strap", "vdd3"), ("cell", "DO", "g")],
+    **{f"dout{k}": [("cell", "DO", f"do{k}"), ("pin", f"dig_out[{k}]")] for k in range(12)},''')
+rep('''def route_slot(T, ly, top, core_ports, bg_ports, ctrl_ports, rep, cap_boxes, first=()):''',
+'''def route_slot(T, ly, top, core_ports, bg_ports, ctrl_ports, rep, cap_boxes, first=(), slot_cells=None):''')
+# vdd3 strap: not an obstacle, committed to net vdd3 later
+rep('''    sup = {2: db.Region()}
+    e, yv3 = ctrl_ports["vdd3"]
+    yv3 += CY
+    sup[2].insert(db.Box(um(CX + CW), um(yv3 - hp), um(1266.3), um(yv3 + hp)))''','''    sup = {2: db.Region()}
+    e, yv3 = ctrl_ports["vdd3"]
+    yv3 += CY
+    vdd3_strap = db.Region(db.Box(um(CX + CW), um(yv3 - hp), um(1266.3), um(yv3 + hp)))   # routed net vdd3''')
+# want: pins and cells pins
+rep('''    want = {t[1] for ts in NETS.values() for t in ts if t[0] == "pin"}''','''    want = {t[1] for ts in NETS.values() for t in ts if t[0] == "pin"}
+    cellpins = {}                     # (cell key, pin) -> bar (db.Box, slot frame), from the cells' Metal2 labels
+    for key, (c, (cx0, cy0)) in (slot_cells or {}).items():
+        draw = db.Region(c.begin_shapes_rec(ly.layer(36, 0))).merged()
+        for it in c.begin_shapes_rec(ly.layer(36, 10)):
+            if it.shape().is_text():
+                tx = it.shape().text.transformed(it.trans())
+                hit = [q for q in draw.each() if q.inside(db.Point(tx.x, tx.y))]
+                cellpins[(key, tx.string)] = hit[0].bbox().moved(um(cx0), um(cy0))''')
+# terminals: strap and cell
+rep('''            elif kind == "rb":''','''            elif kind == "strap":
+                commit(net, 2, vdd3_strap)
+                i, j = g.ci(1250.0), g.cj(yv3)
+                assert abs(g.y(j) - yv3) < 1e-6
+                terms[net].append((2, i, j))
+            elif kind == "cell":
+                key = ts[[t[0] for t in ts].index("cell")][1]
+                bars = sorted([k2 for k2 in cellpins if k2[0] == key], key=lambda k2: cellpins[k2].bottom)
+                rank = bars.index((key, ts[[t[0] for t in ts].index("cell")][2]))
+                bb = cellpins[(key, ts[[t[0] for t in ts].index("cell")][2])]
+                i = g.ci(bb.left * DBU + 0.7)
+                while g.x(i) < bb.left * DBU + 0.6:
+                    i += 1
+                i += rank                                     # one column per bar of the cell
+                x = g.x(i)
+                yc = round((bb.bottom + bb.top) / 2 * DBU / 0.005) * 0.005
+                j = g.cj(yc)
+                vias.append(("V2", x, yc))
+                commit(net, 2, db.Region(db.Box(um(x - hp), um(min(yc, g.y(j)) - hp), um(x + hp),
+                                                um(max(yc, g.y(j)) + hp))))
+                terms[net].append((2, i, j))
+            elif kind == "rb":''')
+open(p,'w').write(s)
+EOF
+grep -n 'for kind, p in ts:' scripts/l2_slot/slot_route.py
+```
+
+</details>
+
+The new three-part `cell` terminal doesn't fit the existing two-part loops. Cleaning that up.
+
+*[Fix terminal loops for three-part terminals (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/slot_route.py'
+s=open(p).read()
+def rep(a,b,cnt=1):
+    global s
+    assert s.count(a)==cnt, (s.count(a), a[:70]); s=s.replace(a,b)
+rep('''        for kind, p in ts:''','''        for t in ts:
+            kind, p, pin = t[0], t[1], (t[2] if len(t) > 2 else None)''',2)
+rep('''                key = ts[[t[0] for t in ts].index("cell")][1]
+                bars = sorted([k2 for k2 in cellpins if k2[0] == key], key=lambda k2: cellpins[k2].bottom)
+                rank = bars.index((key, ts[[t[0] for t in ts].index("cell")][2]))
+                bb = cellpins[(key, ts[[t[0] for t in ts].index("cell")][2])]''','''                bars = sorted([k2 for k2 in cellpins if k2[0] == p], key=lambda k2: cellpins[k2].bottom)
+                rank = bars.index((p, pin))
+                bb = cellpins[(p, pin)]''')
+open(p,'w').write(s)
+EOF
+python3 -c "import ast;ast.parse(open('scripts/l2_slot/slot_route.py').read())" && sed -n '/for t in ts:/,+3p' scripts/l2_slot/slot_route.py | head -8; grep -n "sup\[2\]" scripts/l2_slot/slot_route.py
+```
+
+</details>
+
+Running the slot assembly and all slot checks in the background (about 15 minutes).
+
+*[Reassemble slot with new cells and nets, run checks (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 scripts/l2_slot/slot16_top.py > $SP/slot_build.log 2>&1; tail -3 $SP/slot_build.log; S=macros/slot_16; bash scripts/l2_slot/drc.sh $S/layout/klayout/slot_16.gds slot_16 $S/verification/drc; DECKS=all bash scripts/l2_slot/drc.sh $S/layout/klayout/slot_16.gds slot_16 $S/verification/drc_all; python3 scripts/l2_slot/check_box.py $S/layout/klayout/slot_16.gds $SP/base/slot_16.gds > $S/verification/check_box.txt; tail -1 $S/verification/check_box.txt; bash scripts/l2_slot/lvs.sh $S/layout/klayout/slot_16.gds slot_16 $S/netlist/source/slot_16.cdl $S/verification/lvs_slot_16 | tail -1; python3 scripts/l2_slot/lvs_compare.py $S/verification/lvs_slot_16/slot_16.lvsdb > $S/verification/lvs_slot_16/compare.txt 2>&1; grep -v "net None" $S/verification/lvs_slot_16/compare.txt | cut -c1-200 | head -12; grep -c "net None" $S/verification/lvs_slot_16/compare.txt
+```
+
+</details>
+
+While that runs, I'm correcting my earlier report to the coordinator: I had said both pads' vref were joined, which was wrong.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 7 to in_progress.]*
+
+*[Wait for slot build or an error (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "COMPARISON\|Traceback\|Error" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/ble9o7q4t.output 2>/dev/null || grep -q "Traceback" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/slot_build.log 2>/dev/null; do sleep 20; done; tail -5 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/slot_build.log | cut -c1-300
+```
+
+</details>
+
+*[Peek at slot build log (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 1; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/slot_build.log | cut -c1-300 | tail -5
+```
+
+</details>
+
+The slot build is running without errors so far (the log is still empty because it prints only at the end of each attempt). I'll check again when the background job reports.
+
+*[Wait for build watcher to report (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -s /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bk38b2geq.output ]; do sleep 20; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bk38b2geq.output
+```
+
+</details>
+
+*[Read slot_build.log (in the cloud container; 7 lines of output).]*
+
+Six attempts so far, converging (failures down to `outp`). Waiting for the final attempts and the checks.
+
+*[Wait for slot checks to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "COMPARISON\|Traceback" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/ble9o7q4t.output 2>/dev/null; do sleep 20; done; cut -c1-200 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/ble9o7q4t.output
+```
+
+</details>
+
+The checks are queued behind the build, and I'll be notified when they finish.
+
+*[Block until slot check results are written (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -s /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/b7u7d66no.output ]; do sleep 30; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/b7u7d66no.output
+```
+
+</details>
+
+*[s16_analog LVS and summary update for slot devices (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; bash scripts/l2_slot/lvs.sh macros/slot_16/layout/klayout/s16_analog.gds s16_analog macros/slot_16/netlist/source/s16_analog.cdl macros/slot_16/verification/lvs_s16_analog | tail -1; python3 - <<'EOF'
+p='docs/migration/l2-slot/SUMMARY.md'
+s=open(p).read()
+i0=s.index("8. **Joined pad pins:**")
+i1=s.index("\n\n", i0)
+s=s[:i0]+"""8. **Joined pins (g2-slot's `slot_16.spice`, accepted by the coordinator 08:01):** both pads' `en_3v3`, both pads'
+   `en_3v3_b` (Vse0/1, Vseb0/1), and `vcm` = `s16_an_0_vcm` + `s16_an_1_vref` (Vsv1; `vref` goes to `s16_an_0_vref`
+   only). The deck merges two pin labels on one net into one pin (`a,b`) and its port check (`check_ports`) then
+   fails, so its overall verdict on `slot_16` reads "Netlists don't match" although every circuit, net, device and
+   pin matches; `lvs_compare.py` is the verdict (row 15). `vss_3v3` and `vss_5v0` are one net in the extraction as
+   well (the p-substrate under every NMOS; one net in the harness): the fourth merged pin.
+9. **Slot-level devices of `slot_16.spice`** (missing until 09:10, found against the netlist): XPDV / XPDR (vcm / vref
+   pull-downs, gate en5_b, 1 / 1 um; cell `l2s_pd` at (696, 140), ring tied to the control row's Metal4 vss strip)
+   and XDO0..11 (hold `dig_out0..11` low, gate `vdd_3v3`, 1 / 0.7 um as the netlist; cell `l2s_do` at (1225, 120),
+   ring and sources tied to the `vss_3v3` Metal5 pin, gate from the `vdd_3v3` strap); both cells from the
+   l1-nmos-arrays generator (`extra_prims.py`), DRC 0, LVS match."""+s[i1:]
+a="LVS comparison \"circuit slot_16: Match\" with the three joined pad-pin pairs as the only merged pins; the deck's overall verdict fails on its port check for exactly those (item 8 of section 0)."
+if s.count(a)==1:
+    s=s.replace(a,"LVS comparison \"circuit slot_16: Match\"; the only merged pins are the four joins of section 0 item 8; the deck's overall verdict fails on its port check for exactly those.")
+else:
+    print("row 15 text not found")
+s=s.replace("full deck only die coverage (DCF.1a 15, DCF.1b, PL.8, M1..M5.4, MT.3 1 each); box check PASS","full deck only die coverage (DCF.1a 18, DCF.1b, PL.8, M1..M5.4, MT.3 1 each); box check PASS")
+open(p,'w').write(s)
+EOF
+grep -n "DCF.1a 18\|four joins" docs/migration/l2-slot/SUMMARY.md | cut -c1-80
+```
+
+</details>
+
+Summary updated. Committing, then sending the coordinator the acceptance commands.
+
+*[Commit and push slot netlist fixes (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A scripts/l2_slot macros/s16_core/layout/klayout/prims macros/s16_core/verification/prims macros/slot_16 docs/migration/l2-slot/SUMMARY.md && git commit -q -m "l2-slot: slot_16 matches g2-slot's top netlist: s16_an_1_vref on vcm, XPDV/XPDR (l2s_pd) and XDO0..11 (l2s_do) added; DRC 0, box PASS, LVS comparison match
+
+Cells from the l1-nmos-arrays generator (extra_prims.py, DRC 0 / LVS match); PD ring to the control row's
+Metal4 vss strip, DO ring to the vss_3v3 Metal5 pin, DO gate from the vdd_3v3 strap. Merged pins in the
+LVS: both pads' en_3v3, en_3v3_b, s16_an_0_vcm + s16_an_1_vref, vss_3v3 + vss_5v0 (substrate).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Append RUNLOG, export chat log, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-02 09:02 to 09:25 slot_16 against g2-slot's top netlist
+
+- Coordinator's 08:01 note (shared nets accepted; "vcm net to s16_an_0_vcm + s16_an_1_vref") made me compare the slot
+  with g2-slot's slot_16.spice (unchanged since cd9e1fb): my layout had s16_an_1_vref on vref (wrong: Vsv1 puts it on
+  vcm) and lacked XPDV / XPDR and XDO0..11. Told the coordinator, fixed.
+- Cells l2s_pd (2 x nfet 1/1, shared source) and l2s_do (12 x nfet 1/0.7, pairs) with the l1-nmos-arrays generator
+  (extra_prims.py): DRC 0, LVS match. Ties: PD ring by Via1..3 stacks + Metal4 to the control row's vss strip; DO
+  ring by Via1..4 stacks + a Metal5 strap into the vss_3v3 pin. Router: terminals on the cells' Metal2 bars (Via2,
+  one column per bar), the vdd_3v3 strap as a routed net (gate of DO), 12 dout nets to the dig_out pins.
+- slot_16 (7 attempts): DRC 0, full deck die coverage only (DCF.1a 18), box PASS, LVS comparison Match; merged pins:
+  en_3v3 pair, en_3v3_b pair, s16_an_0_vcm + s16_an_1_vref, vss_3v3 + vss_5v0 (substrate). Pushed a1920aa;
+  acceptance commands sent.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-slot sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: RUNLOG (slot against the top netlist), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break || (sleep $((2**i)); git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD); done; git log --oneline -1
+```
+
+</details>
+
+*[Set task 7 to completed.]*
+
+Checking the coordinator's 08:01 note against g2-slot's slot netlist (`slot_16.spice`) showed that the slot I had reported as finished didn't match it. It does now: `a1920aa`, pushed.
+
+What was wrong:
+- **One pad pin on the wrong net:** the output pad's `vref` pin (`s16_an_1_vref`) belongs on the **vcm** net, together with `s16_an_0_vcm` and the bus resistor RB2. I had tied it to vref.
+- **Fourteen small nfets missing:**
+  - The vcm and vref pull-downs (XPDV, XPDR) are now cell `l2s_pd`, with its ground ring tied to vss_5v0.
+  - The twelve transistors that hold `dig_out` low (XDO0..11) are now cell `l2s_do`, with its ground ring and sources tied to the vss_3v3 pin and its gate on vdd_3v3.
+  - Both cells come from the NMOS generator of the l1-nmos-arrays session and pass DRC and LVS.
+
+Results on `slot_16`:
+
+| Check | Result |
+|---|---|
+| DRC | 743 rules, 0 violations; the full rule set adds only die coverage and density rules |
+| Art-box check | PASS |
+| LVS comparison | every circuit, net, device and pin matches |
+| `s16_analog` LVS | match |
+
+The LVS shows four merged pins, all intended joins:
+- Both pads' `en_3v3`.
+- Both pads' `en_3v3_b`.
+- `s16_an_0_vcm` with `s16_an_1_vref`.
+- `vss_3v3` with `vss_5v0`: the shared p-substrate joins them, and they are one net in the harness anyway.
+
+The deck's port check still prints "Netlists don't match" because of these merges. The coordinator accepted the shared pad nets as they are and asked that `lvs_compare.py` stand as the verdict. Both points are written up in the summary.
+
+I told the coordinator about the error and sent the acceptance commands. They plan extraction and simulation of the control row as the next step. The summary, run log and chat log are updated (notes at `b8f6370`).
+
+## Turn 20 — 2026-12-02 10:20
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+*[Read the input pad's equivalence script (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && F=macros/gf180mcu_IOPadSingle2Diff/scripts/layout/lvs_equiv.py; git show origin/migration:$F | wc -l; git show origin/migration:$F | sed -n 1,60p
+```
+
+</details>
+
+*[Read the rest of the equivalence script (in the cloud container; 175 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+F=macros/gf180mcu_IOPadSingle2Diff/scripts/layout/lvs_equiv.py; git show origin/migration:$F | sed -n 60,234p
+```
+
+</details>
+
+Now checking which files on `migration` define the blocks that g2-slot's `slot_16.spice` instantiates.
+
+*[Locate block subcircuit definitions on migration (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:macros/slot_16/netlist/source/slot_16.spice | grep -i "^\.inc\|^\.lib\|^\* .*include\|^\.subckt" | head -20; for s in oa_core_pd bg_core_pd bias_dist_pd pad_ref_rb s16_ctrl s16_mode bias_tree_rb vcm_rb vref_s2d_rb; do echo "$s: $(git grep -l "^\.subckt $s\b" origin/migration -- '*.spice' '*.cdl' 2>/dev/null | head -3 | tr '\n' ' ')"; done
+```
+
+</details>
+
+I have the source files. One thing to check before writing: which netgen setup l2-input-pad used for the comparison.
+
+*[Read netgen setup used for pad equivalence (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:macros/gf180_cm_io/scripts/netgen_setup_pads.tcl | grep -v "^#" | head -30; ls /foss/pdks/gf180mcuD/libs.tech/netgen/
+```
+
+</details>
+
+I'll use the PDK's netgen setup directly. Checking which parameter names it compares for MOS, resistors and capacitors.
+
+*[Read property handling in the netgen setup (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/foss/pdks/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl; grep -n "property\|permute\|ppolyf_u_1k_6p0\|cap_nmos_06v0_b\|pnp_05p00x05p00" $S | head -40
+```
+
+</details>
+
+*[Created task "Prove LVS references equal g2-slot's netlists".  
+Wrote lvs_equiv_slot.py (in the cloud container; 1 lines of output).]*
+
+*[Run the control-block equivalence check (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; python3 scripts/l2_slot/lvs_equiv_slot.py ctrl 2>&1 | tail -12
+```
+
+</details>
+
+No local `migration` branch here; the default revision should be `origin/migration`.
+
+*[Rerun control equivalence with origin/migration (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/rev = a\[a.index("--rev") + 1\] if "--rev" in a else "migration"/rev = a[a.index("--rev") + 1] if "--rev" in a else "origin\/migration"/; s/\[--rev migration\]/[--rev origin\/migration]/' scripts/l2_slot/lvs_equiv_slot.py && export USER=root && source .designinit >/dev/null 2>&1; python3 scripts/l2_slot/lvs_equiv_slot.py ctrl 2>&1 | tail -12
+```
+
+</details>
+
+Device counts agree exactly (266 on each side after reduction), but netgen reports a top-level pin mismatch. Looking at which pins.
+
+*[Inspect netgen pin mismatch (in the cloud container; 64 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+O=macros/slot_16/verification/lvs_equiv/ctrl; grep -n -B2 -A30 "pin matching\|Subcircuit pins" $O/equiv.out | head -60; head -2 $O/ref_reduced.spice | cut -c1-300; head -2 $O/src_reduced.spice | cut -c1-300
+```
+
+</details>
+
+*[Read lvs_equiv_slot.py (in the cloud container; 25 lines of output).  
+Read lvs_equiv_slot.py (in the cloud container; 30 lines of output).]*
+
+*[Prefer shared port names, rerun control equivalence (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/lvs_equiv_slot.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a[:60]; s=s.replace(a,b)
+rep('''def reduce(devs, shorts, ports, side, log):''','''def reduce(devs, shorts, ports, side, log, both=()):''')
+rep('''        pm = sorted(p for p in mem if p in ports or p in JOIN.values())
+        pm = [p for p in pm if p not in JOIN] or pm''','''        # the kept name: a port name both sides have, else the alphabetically first port name (cosmetic only)
+        pm = sorted(p for p in mem if p in ports or p in JOIN.values())
+        pm = [p for p in pm if p not in JOIN] or pm
+        pm = [p for p in pm if p in both] or pm''')
+rep('''    for side, text in (("ref", open(ref).read()), ("src", src)):
+        subs = parse(text)
+        devs, shorts = [], []
+        flatten(subs, top, subs[top][0], "", devs, shorts)
+        n0 = len(devs)
+        devs, ports = reduce(devs, shorts, subs[top][0], side, log)''','''    parsed = {side: parse(text) for side, text in (("ref", open(ref).read()), ("src", src))}
+    both = set(norm_port(p) for p in parsed["ref"][top][0]) & set(norm_port(p) for p in parsed["src"][top][0])
+    for side, subs in parsed.items():
+        devs, shorts = [], []
+        flatten(subs, top, subs[top][0], "", devs, shorts)
+        n0 = len(devs)
+        devs, ports = reduce(devs, shorts, subs[top][0], side, log, both)''')
+open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; python3 scripts/l2_slot/lvs_equiv_slot.py ctrl 2>&1 | tail -5; grep -i "property errors\|mismatch\|Circuits match" macros/slot_16/verification/lvs_equiv/ctrl/equiv.out | tail -4
+```
+
+</details>
+
+The control-row reference matches g2-slot's `s16_ctrl` (netgen: "Circuits match uniquely"). Running the slot case now.
+
+*[Run the slot equivalence check (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; time python3 scripts/l2_slot/lvs_equiv_slot.py slot 2>&1 | tail -8 | cut -c1-400; grep -n "dropped\|known" macros/slot_16/verification/lvs_equiv/slot/report.txt | head -20
+```
+
+</details>
+
+g2-slot's block netlists use `.param` with expressions such as `W={wpu}`. Checking how they are used before extending the parser.
+
+*[Inspect param usage in block netlists (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for b in oa_core_pd bg_core_pd bias_dist_pd pad_ref_rb; do git show origin/migration:macros/$b/netlist/source/$b.spice | grep -v "^\*" | grep -i "param\|{" | head -4; done; git show origin/migration:macros/slot_16/netlist/source/slot_16.spice | grep -i "param\|{" | head -3; git show origin/migration:macros/pad_ref_rb/netlist/source/pad_ref_rb.spice | grep -v "^\*" | grep -i "^X.*pad_ref\|^\.subckt\|^X.*rvcm\|^C\|cap_" | head -12
+```
+
+</details>
+
+Adding `.param` support (subcircuit-scoped values, `{...}` expressions) to the parser, then rerunning the slot case.
+
+*[Add param support, rerun slot equivalence (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/lvs_equiv_slot.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a[:60]; s=s.replace(a,b)
+rep('''def num(v):
+    m = re.match(r"^([-+0-9.eE]+)(meg|[fpnumk]?)", str(v).strip().strip("'").lower())
+    return float(m.group(1)) * SUF[m.group(2)]''','''PARAMS = {}                               # .param values in scope while flattening (subcircuit-local first)
+
+
+def num(v):
+    v = str(v).strip().strip("'")
+    if v.startswith("{") and v.endswith("}"):       # expression with .param names, e.g. {8*wpu}
+        e = re.sub(r"(?<![A-Za-z_])([0-9.]+(?:[eE][-+]?[0-9]+)?)(meg|[fpnumk])(?![A-Za-z_])",
+                   lambda m: repr(float(m.group(1)) * SUF[m.group(2).lower()]), v[1:-1])
+        return float(eval(e, {"__builtins__": {}}, dict(PARAMS)))
+    m = re.match(r"^([-+0-9.eE]+)(meg|[fpnumk]?)", v.lower())
+    if not m:
+        return float(PARAMS[v])
+    return float(m.group(1)) * SUF[m.group(2)]''')
+rep('''def flatten(subs, cell, conn, path, devs, shorts):
+    ports, body = subs[cell]
+    m = dict(zip(ports, conn))
+    for l in body:
+        t = l.split()''','''def flatten(subs, cell, conn, path, devs, shorts):
+    ports, body = subs[cell]
+    m = dict(zip(ports, conn))
+    saved = dict(PARAMS)
+    for l in body:                                   # .param lines of this subcircuit first
+        if l.lower().startswith(".param"):
+            for k, v in (x.split("=", 1) for x in l.split()[1:] if "=" in x):
+                PARAMS[k] = num(v)
+    for l in body:
+        if l.startswith("."):
+            continue
+        t = l.split()''')
+rep('''        devs.append([model, nets, p, f"{path}{name}"])''','''        devs.append([model, nets, p, f"{path}{name}"])
+    PARAMS.clear()
+    PARAMS.update(saved)''')
+# continue statement inside loop after X expansion: the "continue" exists; fine. Also need PARAMS restore when early return? none.
+open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; python3 scripts/l2_slot/lvs_equiv_slot.py slot 2>&1 | tail -7 | cut -c1-400
+```
+
+</details>
+
+*[Normalize nets, merge parallel bipolars, rerun (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:macros/bg_core_pd/netlist/source/bg_core_pd.spice | grep -i "pnp"; python3 - <<'EOF'
+p='scripts/l2_slot/lvs_equiv_slot.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a[:60]; s=s.replace(a,b)
+rep('''        else:
+            p = {}
+        devs.append([model, nets, p, f"{path}{name}"])''','''        else:
+            p = dict(m=num(kv.get("m", "1")))
+        devs.append([model, nets, p, f"{path}{name}"])''')
+rep('''    ports = [norm_port(p) for p in ports]
+    cls = collections.defaultdict(list)''','''    ports = [norm_port(p) for p in ports]
+    for d in devs:
+        d[1] = [norm_port(n) for n in d[1]]
+    cls = collections.defaultdict(list)''')
+rep('''    for a, b, nm in shorts:
+        parent[find(a)] = find(b)''','''    for a, b, nm in shorts:
+        a, b = norm_port(a), norm_port(b)
+        parent[find(a)] = find(b)''')
+rep('''        key = (t, frozenset([nets[0], nets[2]]), nets[1], nets[3], round(p["l"], 12)) if t in MOS else (id(d),)''',
+'''        if t in MOS:
+            key = (t, frozenset([nets[0], nets[2]]), nets[1], nets[3], round(p["l"], 12))
+        elif t in RES or t in CAP:
+            key = (id(d),)
+        else:                                        # bipolars: parallel devices of one type and nets add up (m)
+            key = (t, tuple(nets))''')
+rep('''        if len(g) > 1:
+            d[2] = dict(d[2], w=sum(x[2]["w"] for x in g))''','''        if len(g) > 1 and d[0] in MOS:
+            d[2] = dict(d[2], w=sum(x[2]["w"] for x in g))
+            log.append(f"{side}: merged {len(g)} parallel {d[0]} ({' '.join(d[1])})")
+        elif len(g) > 1:
+            d[2] = dict(d[2], m=sum(x[2]["m"] for x in g))''')
+rep('''            else:
+                f.write(f"X{k} {' '.join(nets)} {t}\\n")''','''            else:
+                f.write(f"X{k} {' '.join(nets)} {t} m={p['m']:.6g}\\n")''')
+open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; python3 scripts/l2_slot/lvs_equiv_slot.py slot 2>&1 | tail -5 | cut -c1-400
+```
+
+</details>
+
+Ports and PNPs agree now. One PMOS remains extra on my side. Comparing the PMOS sizes on both sides to find it.
+
+*[Compare PMOS size histograms (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import collections, re
+D="macros/slot_16/verification/lvs_equiv/slot/"
+def load(f):
+    c=collections.Counter(); rows=[]
+    for l in open(D+f):
+        t=l.split()
+        if len(t)>5 and t[5]=="pfet_06v0":
+            kv=dict(x.split("=") for x in t[6:])
+            c[(kv["w"],kv["l"])]+=1; rows.append(t)
+    return c, rows
+a,ra=load("ref_reduced.spice"); b,rb=load("src_reduced.spice")
+for k in sorted(set(a)|set(b)):
+    if a[k]!=b[k]: print(k, "ref",a[k],"src",b[k])
+EOF
+```
+
+</details>
+
+*[Show the 4/4 PMOS on both sides (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=macros/slot_16/verification/lvs_equiv/slot; grep "pfet_06v0 w=4e-06 l=4e-06" $D/ref_reduced.spice $D/src_reduced.spice; grep -n "DOAP0\|DOAE\|\"P0\"\|(\"P0\"" scripts/l2_slot/s16_core_ref.py | head
+```
+
+</details>
+
+*[Add off-device reduction, rerun both cases (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/lvs_equiv_slot.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a[:60]; s=s.replace(a,b)
+rep('''        if (t in MOS and nets[0] == nets[2]) or (t in RES + CAP and nets[0] == nets[1]):
+            log.append(f"{side}: dummy {t} {nm} ({' '.join(nets)})")
+            continue''','''        if (t in MOS and nets[0] == nets[2]) or (t in RES + CAP and nets[0] == nets[1]):
+            log.append(f"{side}: dummy {t} {nm} ({' '.join(nets)})")
+            continue
+        if t in MOS and nets[1] == nets[3] and nets[1] in (nets[0], nets[2]):
+            log.append(f"{side}: off device (gate = bulk = one diffusion, V_GS = 0) {t} {nm} ({' '.join(nets)})")
+            continue''')
+rep('''  1. dummies: a MOS with drain = source, a resistor or capacitor with both ends on one net''','''  1. dummies: a MOS with drain = source, a resistor or capacitor with both ends on one net; and off devices: a MOS
+     whose gate, bulk and one diffusion are one net (V_GS = 0: no channel current; the drawn dummies of
+     docs/migration/l2-slot/BACKANNOTATION.md 1, e.g. DOAP0, that g2-slot's netlist does not carry yet)''')
+open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; for c in slot ctrl; do python3 scripts/l2_slot/lvs_equiv_slot.py $c 2>&1 | tail -4 | cut -c1-300; done; grep "off device" macros/slot_16/verification/lvs_equiv/slot/report.txt
+```
+
+</details>
+
+*[Add pin-join class check, rerun slot (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/lvs_equiv_slot.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a[:60]; s=s.replace(a,b)
+rep('''    ports = list(dict.fromkeys(name.get(p, p) for p in ports))
+    # 1. dummies''','''    joins = [frozenset(p for p in mem if p in ports and p not in JOIN and p not in JOIN.values())
+             for mem in cls.values()]
+    joins = set(j for j in joins if len(j) > 1)            # port names one net joins (besides the substrate join)
+    ports = list(dict.fromkeys(name.get(p, p) for p in ports))
+    # 1. dummies''')
+rep('''    return out, [p for p in ports if p in used]''','''    return out, [p for p in ports if p in used], joins''')
+rep('''        devs, ports = reduce(devs, shorts, subs[top][0], side, log, both)''','''        devs, ports, joins[side] = reduce(devs, shorts, subs[top][0], side, log, both)''')
+rep('''    parsed = {side: parse(text) for side, text in (("ref", open(ref).read()), ("src", src))}''','''    parsed = {side: parse(text) for side, text in (("ref", open(ref).read()), ("src", src))}
+    joins = {}''')
+# after netgen: join check for slot
+rep('''    log.append("EQUIV: MATCH" if ok else "EQUIV: MISMATCH")''','''    if a[0] == "slot":
+        # pins joined to one net: the source's 0 V joins, the reference's JOINED table (slot16_top.py, which names one
+        # pin per joined net), and the layout's merged pins (the LVS database) must be the same classes
+        sys.path.insert(0, HERE)
+        import slot16_top
+        jt = dict(slot16_top.JOINED)
+        if "--joined" in a:                       # negative test: another table
+            jt = dict(x.split("=") for x in a[a.index("--joined") + 1].split(","))
+        cl = collections.defaultdict(set)
+        for k, v in jt.items():
+            if k not in JOIN:
+                cl[v] |= {k, v}
+        tab = set(frozenset(norm_port(x) for x in c) for c in cl.values())
+        lvsdb = os.path.join(ROOT, a[a.index("--lvsdb") + 1]) if "--lvsdb" in a else \\
+            os.path.join(ROOT, "macros/slot_16/verification/lvs_slot_16/slot_16.lvsdb")
+        import klayout.db as kdb
+        lv = kdb.LayoutVsSchematic()
+        lv.read(lvsdb)
+        lay = set()
+        for c in lv.netlist().each_circuit_top_down():
+            for pn in c.each_pin():
+                nms = set(norm_port(x) for x in pn.name().split(",")) - set(JOIN) - set(JOIN.values())
+                if len(nms) > 1:
+                    lay.add(frozenset(nms))
+            break
+        fmt = lambda S: sorted(sorted(x) for x in S)    # noqa: E731
+        log.append(f"joined pins, source (0 V joins): {fmt(joins['src'])}")
+        log.append(f"joined pins, reference table JOINED: {fmt(tab)}")
+        log.append(f"joined pins, layout ({os.path.relpath(lvsdb, ROOT)}): {fmt(lay)}")
+        jok = joins["src"] == tab == lay
+        log.append("joined pins: " + ("SAME" if jok else "DIFFERENT"))
+        ok = ok and jok
+    log.append("EQUIV: MATCH" if ok else "EQUIV: MISMATCH")''')
+rep('''    python3 scripts/l2_slot/lvs_equiv_slot.py slot|ctrl [--rev origin/migration] [--ref <wrong.cdl> --out <dir>]''','''    python3 scripts/l2_slot/lvs_equiv_slot.py slot|ctrl [--rev origin/migration] [--ref <wrong.cdl> --out <dir>]
+        slot only: [--lvsdb <layout LVS database>] [--joined a=b,c=d (another JOINED table, negative tests)]
+  slot also compares the pins joined to one net: the source's 0 V joins, the reference's JOINED table and the
+  layout's merged pins (a pin join carries no device, so the device comparison alone cannot see it)''')
+open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; python3 scripts/l2_slot/lvs_equiv_slot.py slot 2>&1 | tail -6 | cut -c1-300
+```
+
+</details>
+
+*[Run the negative equivalence tests (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; N=macros/slot_16/verification/lvs_equiv/negative; mkdir -p $N; R=macros/slot_16/netlist/source/slot_16.cdl
+# N1: the old JOINED table (s16_an_1_vref on vref)
+python3 scripts/l2_slot/lvs_equiv_slot.py slot --out $N/n1_joined --joined s16_an_1_en_3v3=s16_an_0_en_3v3,s16_an_1_en_3v3_b=s16_an_0_en_3v3_b,s16_an_1_vref=s16_an_0_vref,vss_3v3=vss_5v0 2>&1 | grep "joined pins: \|EQUIV"
+# N2: the earlier layout (b6599cd) and its reference
+git show b6599cd:macros/slot_16/verification/lvs_slot_16/slot_16.lvsdb > $N/b6599cd_slot_16.lvsdb; git show b6599cd:macros/slot_16/netlist/source/slot_16.cdl > $N/b6599cd_slot_16.cdl
+python3 scripts/l2_slot/lvs_equiv_slot.py slot --ref $N/b6599cd_slot_16.cdl --lvsdb $N/b6599cd_slot_16.lvsdb --out $N/n2_b6599cd --joined s16_an_1_en_3v3=s16_an_0_en_3v3,s16_an_1_en_3v3_b=s16_an_0_en_3v3_b,s16_an_1_vref=s16_an_0_vref,vss_3v3=vss_5v0 2>&1 | grep "netgen\|joined pins: \|EQUIV"
+# N3: one XDO dropped
+awk 'BEGIN{d=0} /^MXdo_/ && d==0 {d=1; next} {print}' $R > $N/drop_xdo.cdl; diff <(grep -c . $R) <(grep -c . $N/drop_xdo.cdl) >/dev/null || true
+python3 scripts/l2_slot/lvs_equiv_slot.py slot --ref $N/drop_xdo.cdl --out $N/n3_drop_xdo 2>&1 | grep "netgen\|EQUIV"
+# N4: one W changed (XPDV 1u -> 2u)
+awk 'BEGIN{d=0} /^MXpd_M0 / && d==0 {sub(/W=1u/,"W=2u"); d=1} {print}' $R > $N/w_xpdv.cdl; grep "^MXpd_M0 " $N/w_xpdv.cdl
+python3 scripts/l2_slot/lvs_equiv_slot.py slot --ref $N/w_xpdv.cdl --out $N/n4_w 2>&1 | grep "netgen\|EQUIV"
+# N5: control row, one device dropped
+awk 'BEGIN{d=0} /^M/ && d==0 {d=1; next} {print}' macros/s16_ctrl/netlist/lvs/s16_ctrl.cdl > $N/ctrl_drop.cdl
+python3 scripts/l2_slot/lvs_equiv_slot.py ctrl --ref $N/ctrl_drop.cdl --out $N/n5_ctrl_drop 2>&1 | grep "netgen\|EQUIV"
+```
+
+</details>
+
+*[Check property errors and XPDV line names (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; N=macros/slot_16/verification/lvs_equiv/negative; R=macros/slot_16/netlist/source/slot_16.cdl; grep -i "property errors\|mismatch" $N/n5_ctrl_drop/equiv.out | head -3; grep -B2 -A6 "Property errors" $N/n5_ctrl_drop/equiv.out | head -14; grep -n "Xpd" $R | head -3
+```
+
+</details>
+
+*[Redo the W-change negative test correctly (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; N=macros/slot_16/verification/lvs_equiv/negative; R=macros/slot_16/netlist/source/slot_16.cdl; sed 's/^MXpd_0 \(.*\) W=1u$/MXpd_0 \1 W=2u/' $R > $N/w_xpdv.cdl; grep "^MXpd_0" $N/w_xpdv.cdl; rm -rf $N/n4_w; python3 scripts/l2_slot/lvs_equiv_slot.py slot --ref $N/w_xpdv.cdl --out $N/n4_w 2>&1 | grep "netgen\|EQUIV"; grep -c "Property errors were found" $N/n4_w/equiv.out; grep "^MXdo_" $R | head -1; grep -c "^MXdo_" $R $N/drop_xdo.cdl
+```
+
+</details>
+
+*[Wrote lvs_equiv_all.sh (in the cloud container; 1 lines of output).]*
+
+*[Run all equivalence checks and negatives (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; bash scripts/l2_slot/lvs_equiv_all.sh
+```
+
+</details>
+
+All seven runs give the expected verdict. Adding this to the summary: the evidence chain, the reductions, and why `s16_core`/`s16_bg` are covered by the slot case. Then committing and reporting.
+
+*[Summary row for equivalence, commit and push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-slot/SUMMARY.md'
+s=open(p).read()
+anchor="\n\n## 3. Layout facts"
+assert s.count(anchor)==1
+row16=("\n| 16 | The LVS references are the design: `slot_16.cdl` and `s16_ctrl.cdl` (written by `slot16_top.py` / `s16_ctrl.py`) "
+"against migration's `macros/slot_16/netlist/source/slot_16.spice` with g2-slot's block netlists (`oa_core_pd`, `bg_core_pd`, "
+"`bias_dist_pd`, `pad_ref_rb`, `s16_ctrl`) and the glue cells' CDL, both flattened to devices with the same listed reductions "
+"(0 V joins as shorts, substrate join vss_3v3 = vss_5v0, dummies D = S, off devices G = B = one diffusion, series resistor "
+"segments, parallel fingers), netgen; plus the pins joined to one net: source's 0 V joins = the reference's `JOINED` table = "
+"the layout's merged pins | `lvs_equiv_all.sh` (`lvs_equiv_slot.py`) | `macros/slot_16/verification/lvs_equiv/RESULTS.txt`, "
+"`slot/report.txt`, `ctrl/report.txt`, `negative/` | PASS: slot and ctrl \"EQUIV: MATCH\" (netgen \"Circuits match uniquely\", "
+"360 / 266 devices after reduction, joined pins SAME); five negative tests MISMATCH as they must (the old JOINED table; the "
+"earlier layout b6599cd with its reference; one XDO dropped; XPDV W 1 -> 2 um (property); one control device dropped). "
+"Evidence chain: layout = `slot_16.cdl` (row 15, KLayout LVS) and `slot_16.cdl` = g2-slot's netlist (this row). "
+"`s16_core` / `s16_bg` are cut differently from g2-slot's blocks (one OA / BG / replica split per the art box): their union is "
+"inside the slot case; the one reduction that is not a plain dummy is the drawn off device DOAP0 (BACKANNOTATION 1) [V] |")
+i=s.index(anchor)
+# insert after the last table row before section 3
+s=s[:i]+row16+s[i:]
+a="python3 scripts/l2_slot/lvs_compare.py macros/slot_16/verification/lvs_slot_16/slot_16.lvsdb"
+assert s.count(a)==1
+s=s.replace(a, a+"\nbash scripts/l2_slot/lvs_equiv_all.sh                  # references = migration's netlists; 5 negative tests")
+open(p,'w').write(s)
+EOF
+git add scripts/l2_slot/lvs_equiv_slot.py scripts/l2_slot/lvs_equiv_all.sh macros/slot_16/verification/lvs_equiv docs/migration/l2-slot/SUMMARY.md && git commit -q -m "l2-slot: equivalence of the LVS references with migration's netlists (lvs_equiv_slot.py): slot and ctrl MATCH, joined pins SAME, 5 negative tests MISMATCH
+
+Same method as l2-input-pad's lvs_equiv.py: both sides flattened to devices, the same listed reductions,
+netgen; plus a check of the pins joined to one net (source 0 V joins = JOINED table = layout merged pins),
+which the device comparison cannot see.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Append RUNLOG, export chat log, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-02 09:20 to 09:30 equivalence of the references with the netlists
+
+- Coordinator: prove the references (written by write_ref from connection maps) equal g2-slot's netlists, as
+  l2-input-pad did. lvs_equiv_slot.py (slot, ctrl): flatten both sides to devices, same listed reductions, netgen.
+- Iterations: ctrl first failed on pin naming only (bg5 vs en5 kept for a joined net) -> prefer a name both sides
+  have; slot: g2-slot's blocks use .param expressions -> evaluator; "dig_in[0]" vs "dig_in0"; 8 PNPs vs one m=8 ->
+  parallel bipolars as m; one extra PMOS = DOAP0, the drawn off dummy (gate = bulk = source at vdd) -> reduction
+  "off device", listed. Then slot and ctrl MATCH.
+- A pin join carries no device: the device compare could not have caught the s16_an_1_vref error. Added a check that
+  the source's 0 V joins, the JOINED table and the layout's merged pins are the same classes.
+- Negatives (lvs_equiv_all.sh): old JOINED, earlier layout b6599cd, one XDO dropped, XPDV W changed (first attempt of
+  this one changed nothing: wrong device name in my sed; fixed), one ctrl device dropped: all MISMATCH. Pushed 564bff5.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-slot sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: RUNLOG (reference equivalence), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break || (sleep $((2**i)); git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD); done; git log --oneline -1
+```
+
+</details>
+
+*[Set task 8 to completed.]*
+
+The LVS references are now shown equal to g2-slot's netlists on `migration`. So the layout's LVS match now proves the layout matches the actual design, not just a reference I wrote by hand.
+
+The coordinator asked for proof rather than a rewrite, following the method l2-input-pad used. The new script `scripts/l2_slot/lvs_equiv_slot.py` flattens both sides to devices: my reference for the slot or the control row, and g2-slot's netlist with its blocks and the cells' netlists. It applies the same listed reductions to both and compares them with netgen. Each reduction is written to a report:
+- 0 V net joins treated as shorts
+- the substrate join vss_3v3 = vss_5v0
+- dummy and always-off devices
+- series resistor segments and parallel fingers
+
+**Pin joins:** joining two pad pins adds no device, so a device comparison alone could not have caught the earlier `s16_an_1_vref` error. The script also checks that three things agree on which pins share a net: g2-slot's netlist, my reference's join table, and the layout's merged pins.
+
+| Run | Expected | Result |
+|---|---|---|
+| Slot | MATCH | MATCH (360 devices per side after reduction; joined pins agree) |
+| Control row | MATCH | MATCH (266 devices per side) |
+| N1: the old join table (`s16_an_1_vref` on vref) | MISMATCH | MISMATCH |
+| N2: the earlier wrong layout (`b6599cd`) with its reference | MISMATCH | MISMATCH |
+| N3: one dig_out hold-low transistor removed | MISMATCH | MISMATCH |
+| N4: one pull-down's width changed, 1 → 2 µm | MISMATCH | MISMATCH (property error, so sizes are compared) |
+| N5: one control-row device removed | MISMATCH | MISMATCH |
+
+- **Off device:** one device, `DOAP0`, is removed only by the "always off" rule. It's an off dummy drawn in the layout (listed in `BACKANNOTATION.md`) that g2-slot's netlist doesn't include yet.
+- **Block coverage:** `s16_core` and `s16_bg` are split differently from g2-slot's blocks, so they can't be compared block by block. Both are inside the slot comparison.
+
+Everything reruns with `bash scripts/l2_slot/lvs_equiv_all.sh`; results are in `macros/slot_16/verification/lvs_equiv/RESULTS.txt`. Pushed to `claude/l2-slot` (`564bff5`). The summary has the new check, and the run log and chat log are updated (`7058d29`). I've sent the coordinator the command and results; they plan to rerun the checks on the committed layout and then move on to extracting and simulating the control row.
+
+## Turn 21 — 2026-12-02 10:27
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Locate reference files and references to their paths (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git status --short | head; for f in slot_16.spice slot_16.cdl s16_analog.spice s16_analog.cdl; do p=macros/slot_16/netlist/source/$f; m=$(git cat-file -e origin/migration:$p 2>/dev/null && echo on-migration || echo absent); d=$(git diff --quiet origin/migration HEAD -- $p 2>/dev/null && echo same || echo differs); echo "$p: $m, $d"; done; git log --oneline -3 origin/migration -- macros/slot_16/netlist/source/s16_analog.cdl; grep -rn "netlist/source/s16_analog\|netlist/source/slot_16\|netlist\", \"source\"\|\"source\")" scripts/l2_slot/*.py scripts/l2_slot/*.sh docs/migration/l2-slot/*.md | cut -c1-160
+```
+
+</details>
+
+*[Check users of the s16_analog source path (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -n "netlist/source/s16_analog" origin/migration -- ':!docs/migration/l2-slot' | head; git grep -n "s16_analog" origin/migration -- 'macros/slot_16/netlist/source/slot_16.spice' 'scripts/g2slot/*' | head -3
+```
+
+</details>
+
+Nothing else uses it. Moving my references to `netlist/lvs/`, restoring the design files, and updating every path.
+
+*[Move references to netlist/lvs and restore design netlist (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+p='scripts/l2_slot/slot16_top.py'
+s=open(p).read()
+a='''    d = os.path.join(ROOT, "macros", "slot_16", "netlist", "source")'''
+assert s.count(a)==1
+s=s.replace(a,'''    d = os.path.join(ROOT, "macros", "slot_16", "netlist", "lvs")      # LVS references; netlist/source is g2-slot's design''')
+open(p,'w').write(s)
+for p in ('scripts/l2_slot/lvs_equiv_slot.py',):
+    s=open(p).read()
+    s=s.replace('ref="macros/slot_16/netlist/source/slot_16.cdl"','ref="macros/slot_16/netlist/lvs/slot_16.cdl"')
+    s=s.replace("  slot:  macros/slot_16/netlist/source/slot_16.cdl (written by slot16_top.py","  slot:  macros/slot_16/netlist/lvs/slot_16.cdl (written by slot16_top.py")
+    open(p,'w').write(s)
+p='scripts/l2_slot/lvs_equiv_all.sh'
+s=open(p).read()
+s=s.replace("R=macros/slot_16/netlist/source/slot_16.cdl","R=macros/slot_16/netlist/lvs/slot_16.cdl")
+s=s.replace("git show b6599cd:macros/slot_16/netlist/source/slot_16.cdl","git show b6599cd:macros/slot_16/netlist/source/slot_16.cdl   # (where b6599cd kept it)\n:") if False else s
+open(p,'w').write(s)
+p='docs/migration/l2-slot/SUMMARY.md'
+s=open(p).read()
+s=s.replace("macros/slot_16/netlist/source/s16_analog.cdl","macros/slot_16/netlist/lvs/s16_analog.cdl")
+s=s.replace("macros/slot_16/netlist/source/slot_16.cdl","macros/slot_16/netlist/lvs/slot_16.cdl")
+s=s.replace("`macros/slot_16/netlist/source/s16_analog.*`, `slot_16.cdl`","`macros/slot_16/netlist/lvs/s16_analog.*`, `slot_16.*`")
+open(p,'w').write(s)
+EOF
+export USER=root && source .designinit >/dev/null 2>&1; python3 -c "import sys; sys.path.insert(0,'scripts/l2_slot'); import slot16_top as T; T.write_ref()" && ls macros/slot_16/netlist/lvs/ && git rm -q macros/slot_16/netlist/source/slot_16.cdl macros/slot_16/netlist/source/s16_analog.cdl macros/slot_16/netlist/source/s16_analog.spice && git checkout origin/migration -- macros/slot_16/netlist/source/slot_16.spice && git status --short | head -12; grep -n "netlist/source" docs/migration/l2-slot/SUMMARY.md | grep slot_16 | cut -c1-140
+```
+
+</details>
+
+*[Verify references unchanged, commit, merge migration (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in slot_16.cdl slot_16.spice s16_analog.cdl s16_analog.spice; do git show HEAD:macros/slot_16/netlist/source/$f > /tmp/old_$f 2>/dev/null; cmp -s /tmp/old_$f macros/slot_16/netlist/lvs/$f && echo "$f identical" || echo "$f DIFFERS"; done; git add -A macros/slot_16/netlist scripts/l2_slot docs/migration/l2-slot/SUMMARY.md && git commit -q -m "l2-slot: LVS references of slot_16 / s16_analog to macros/slot_16/netlist/lvs/; netlist/source/slot_16.spice restored to migration's (g2-slot's design)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && git merge --no-edit origin/migration 2>&1 | tail -5; git status --short | grep -v "^??" | head
+```
+
+</details>
+
+The references are identical after the move, and `migration` merged without conflicts. Checking that none of g2-slot's design folders differ from `migration`.
+
+*[Check design folders match migration (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -2; echo "--- diff vs origin/migration (g2-slot design dirs):"; git diff origin/migration --stat -- macros/slot_16/netlist/source macros/slot_16/schematic macros/s16_ctrl/netlist/source; echo "(end)"; echo "--- other paths outside my areas that differ:"; git diff origin/migration --stat | grep -v "scripts/l2_slot\|docs/migration/l2-slot\|macros/s16_core\|macros/s16_bg\|macros/s16_ctrl/layout\|macros/s16_ctrl/netlist/lvs\|macros/s16_ctrl/verification\|macros/slot_16/layout\|macros/slot_16/verification\|macros/slot_16/netlist/lvs" | tail -8
+```
+
+</details>
+
+*[List changed paths outside the session's areas (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff origin/migration --name-status | grep -v "scripts/l2_slot/\|docs/migration/l2-slot/\|macros/s16_core/\|macros/s16_bg/\|macros/s16_ctrl/layout\|macros/s16_ctrl/netlist/lvs\|macros/s16_ctrl/verification\|macros/slot_16/layout\|macros/slot_16/verification\|macros/slot_16/netlist/lvs"
+```
+
+</details>
+
+*[List differences in design folders directly (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff origin/migration --name-status -- macros/slot_16/netlist macros/slot_16/schematic macros/s16_ctrl/netlist macros/glue scripts/g2slot docs/migration/g2-slot | head
+```
+
+</details>
+
+*[Rerun slot LVS, s16_analog LVS and equivalence suite (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; S=macros/slot_16; bash scripts/l2_slot/lvs.sh $S/layout/klayout/slot_16.gds slot_16 $S/netlist/lvs/slot_16.cdl $S/verification/lvs_slot_16 | tail -1; python3 scripts/l2_slot/lvs_compare.py $S/verification/lvs_slot_16/slot_16.lvsdb > $S/verification/lvs_slot_16/compare.txt 2>&1; cut -c1-120 $S/verification/lvs_slot_16/compare.txt; bash scripts/l2_slot/lvs.sh $S/layout/klayout/s16_analog.gds s16_analog $S/netlist/lvs/s16_analog.cdl $S/verification/lvs_s16_analog | tail -1; bash scripts/l2_slot/lvs_equiv_all.sh
+```
+
+</details>
+
+*[Commit reruns and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A macros/slot_16/verification scripts/l2_slot docs/migration/l2-slot && git commit -q -m "l2-slot: LVS and equivalence rerun with the references in netlist/lvs (after merging migration): slot LVS comparison match, s16_analog match, lvs_equiv MATCH, N1..N5 MISMATCH
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5"; for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1; git diff origin/migration --name-status -- macros/slot_16/netlist/source macros/slot_16/schematic macros/s16_ctrl/netlist/source | wc -l
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*

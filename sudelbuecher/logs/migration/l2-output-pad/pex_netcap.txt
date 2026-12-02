@@ -1,20 +1,20 @@
 /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/pex/gf180mcu_IOPadDiff2Single.pex.spice
 | net | wiring C (fF) | largest partners (fF) |
 |---|---|---|
-| vbn | 246.7 | VSS 120.6, DVDD 58.6, en_hv 7.9 |
-| en_hv | 91.6 | VSS 33.2, DVDD 19.7, vbn 7.9 |
-| vabp | 206.5 | VSS 84.6, a 46.6, DVDD 36.0 |
-| vabn | 106.9 | VSS 42.1, VDD 13.7, vcn2 10.2 |
-| vcn2 | 98.8 | VSS 26.9, DVDD 19.7, a_18862_45176# 12.2 |
-| vbp | 356.1 | DVDD 196.3, VSS 76.1, vabp 13.1 |
-| vbnc | 119.4 | VSS 63.3, DVDD 13.0, en_b 12.5 |
-| iref | 62.0 | VSS 26.2, DVDD 13.2, ni 11.0 |
-| a | 392.2 | DVDD 144.1, PAD 95.7, VSS 66.1 |
-| b | 312.0 | VSS 166.4, DVDD 55.8, PAD 32.5 |
-| vfb | 124.3 | VSS 52.9, DVDD 52.6, VDD 4.0 |
-| x | 105.2 | VSS 33.2, y 19.0, DVDD 18.6 |
-| y | 106.5 | VSS 30.4, x 19.0, DVDD 15.7 |
-| l1 | 60.3 | VSS 19.9, DVDD 8.6, x 8.0 |
-| l2 | 74.8 | DVDD 30.1, VSS 20.1, pl 5.4 |
-| pa | 76.1 | VSS 66.5, a 5.5, DVDD 1.3 |
-| pb | 27.3 | VSS 12.2, b 6.4, VDD 3.0 |
+| vbn | 251.5 | VSS 117.0, DVDD 61.4, vbp 10.2 |
+| en_hv | 79.3 | VSS 32.8, DVDD 15.7, en_b 11.2 |
+| vabp | 123.8 | VSS 57.5, DVDD 24.1, vbp 13.7 |
+| vabn | 204.3 | VSS 94.4, DVDD 36.0, VDD 20.8 |
+| vcn2 | 110.3 | VSS 28.9, DVDD 24.1, a_19042_43524# 12.2 |
+| vbp | 376.8 | DVDD 199.9, VSS 76.7, vabp 13.7 |
+| vbnc | 122.8 | VSS 64.7, DVDD 15.1, a_19042_43004# 11.7 |
+| iref | 65.3 | VSS 33.0, DVDD 13.5, ni 8.6 |
+| a | 302.5 | DVDD 129.0, PAD 93.9, VSS 37.0 |
+| b | 313.6 | VSS 164.5, DVDD 55.3, PAD 32.4 |
+| vfb | 125.3 | DVDD 52.6, VSS 52.1, vbp 4.3 |
+| x | 105.0 | VSS 33.0, y 19.0, DVDD 18.5 |
+| y | 105.0 | VSS 30.9, x 19.0, DVDD 16.4 |
+| l1 | 61.0 | VSS 19.4, DVDD 8.6, x 8.0 |
+| l2 | 76.8 | DVDD 24.8, VSS 21.8, pl 6.2 |
+| pa | 75.9 | VSS 66.7, a 6.9, DVDD 1.0 |
+| pb | 27.9 | VSS 11.7, b 6.3, VDD 3.1 |
