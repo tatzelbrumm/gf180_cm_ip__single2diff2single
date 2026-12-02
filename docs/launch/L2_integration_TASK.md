@@ -41,11 +41,11 @@ kept ESD blocks are on the same nets as in the gutted pad (the check of `scripts
 
 ## Finalizing the layouts (owner, 2026-12-02 01:58 UTC; for the next round, no action before then)
 
-- **Folders, per macro:** the hierarchical layout (primitives as subcells, the editing source) goes into
-  `macros/<macro>/layout/klayout/`; only the finalized layout, exported once it matches the finalized schematic, goes
-  into `macros/<macro>/layout/gds/` (what every Makefile target and the harness read). Template: the IHP repository
+- **Folders, per macro (owner, 03:30):** module layouts go into `macros/<macro>/layout/klayout/`, not into
+  `layout/gds/`; move what is already in `layout/gds/` there (git mv). `layout/gds/` is reserved for the final
+  exported tapeout files. Template: the IHP repository
   `tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`, branch `claude/c4-replica-bias`, `macros/*/layout/klayout/` and
-  `layout/gds/`; there the pads have no `layout/gds/` yet: here they get one.
+  `layout/gds/`; the IHP pads likewise have only `layout/klayout/`.
 - **Wide pads: the area enclosed by the `5LM_METAL_RAIL` structure** of the gutted pad is widened to the full pad
   width (155 um for absorb=4,4); the rail itself stays as narrow as it is, and the height stays the same (owner,
   03:20). The pad cell is then 155 um wide. Do this when finalizing the pad layout; check DRC, the rail
