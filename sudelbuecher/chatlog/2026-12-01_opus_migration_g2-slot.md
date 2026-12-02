@@ -8,7 +8,7 @@ Session `session_01XU3KH6pTLucUWETDmtd5F9`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-01 19:04; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 00:05; later turns are not in this file.
 
 ## Turn 1 — 16:03
 
@@ -4889,7 +4889,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git 
 
 Final notes-branch update (RUNLOG and chat log export) for this state.
 
-*[Final RUNLOG and chatlog push (in the cloud container).]*
+*[Final RUNLOG and chatlog push (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -4911,6 +4911,668 @@ J=$(ls ~/.claude/projects/*/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl); python3
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin sudel_buecher 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+*[Set task 4 to completed.  
+Set task 7 to completed.]*
+
+The slot circuits for `g2-slot` exist as schematic-level netlists and pass the slot-level checks, with three things still open. Everything is pushed to `claude/g2-slot` (latest `32d8ea1`); logs, tool outputs and the chat log are pushed to `sudel_buecher` under `sudelbuecher/logs/migration/g2-slot/`. There is no layout yet. The details and rerun commands are in `docs/migration/g2-slot/SUMMARY.md`.
+
+**What exists**
+- **`INTERFACE.md`:** the 13 slot–pad nets, the supplies and the enable rule. All slot analog runs on the slot's `vdd_5v0`, which is the pads' 5 V ring behind the slot's power switch. The pads must switch off on `en_3v3` low alone, because both enables sit near 0 V when the slot is unpowered.
+- **Oguey-Aebischer reference (`macros/oa_core_pd`):** 4.33–5.91 µA over all 60 joint corners. At ss, −40 °C, 3.0 V it is only 1.4 % below its 5.5 V value, after I fixed a collapse to 1.7 µA there.
+- **Bandgap (`macros/bg_core_pd`):** 6 V devices and the pads' 1 kΩ/sq resistor. I tuned it so its current times the pads' unit resistor is constant within 0.4 % over −40 to 125 °C.
+- **Distribution (`macros/bias_dist_pd`):** I changed the IHP structure. The IHP version's outputs moved 5 % between 3.0 and 5.5 V; each output is now a leg of the selected reference's own mirror, and moves 0.3–1.4 %. I dropped the IHP spare fourth output to save area; that is for the owner to confirm.
+- **Replica bias (`macros/pad_ref_rb`):** sizes copied from the input pad's device table.
+  - **vcm:** the coordinator changed it to a fixed value, 1.12 V within 1.08–1.15 V. The IHP replica tracks the supply (1.10–2.18 V here), so I rebuilt vcm from the bandgap current through a resistor. It now gives 1.082–1.144 V over all joint corners; a constant 5 µA would give 0.80–1.39 V.
+  - **Side effects of the vcm change:** the bandgap now runs whenever the slot is enabled (about 15 µA extra in the default mode). Reference selection now switches the bandgap's output legs instead of turning the bandgap off.
+- **Control and top:** `macros/s16_ctrl` and `macros/slot_16`, with a top-level schematic sheet that netlists back with 0 mismatches.
+- **`DEVICES.md` v3:** about 16,600 µm² of the 17,000 µm² under the art. The bypass capacitors, the vcm resistor and the control sit outside that area; the coordinator accepted this.
+
+**Results**
+- **Modes:** all modes and power states behave correctly at 3.0 V (ss corner), 3.3 V, 5.0 V and 5.5 V (ff corner), with behavioural pads.
+- **Supply current:** 39.5–53.4 µA from `vdd_5v0` in the default mode.
+- **Unit-resistor check (iref × unit resistor over all corners):** the bandgap holds it within ±2.9 %, the Oguey-Aebischer reference −12.8…+19.6 %, a constant ideal 5 µA −23…+33 %.
+
+**The three first criteria**
+1. **Headroom at 3.0 V:** both references, the distribution, vcm/vref and every slot mode work at the worst corners.
+2. **Device voltages at 5.5 V:** no device sees more than 5.5 V. I moved every switch that can see the full supply from minimum length to 1 µm.
+3. **Pad nets with the slot unpowered:** a pad net forced to 5.5 V through 1 kΩ drives 4.6 mA into the dead `vdd_5v0` through switch diodes. That only happens with a faulty or externally driven pad, since disabled pads hold these nets low.
+
+**`g1-test-decks` acceptance decks run on the design** (I ran the coordinator's repair script first, to get CACE)
+- **Replica bias deck:** vcm passes every band. Three groups fail against IHP limits that no longer fit, and I left the limits unchanged:
+  - supply current is 32 µA against 25 µA, because my wrapper includes the bandgap;
+  - vref sits above the IHP temperature bands;
+  - the mismatch rows check vcm against the old 1.2–1.32 V band.
+- **Enable-control deck:** all functional rows pass.
+
+**Open problems**
+- **Level-shifter fail-safe:** if `vdd_3v3` is off while `vdd_5v0` is on, the level shifters come up randomly. In simulation both references turned on, monitor switches closed onto the shared buses, and the control drew up to 66 µA. The pads stay off. The glue library's shifter has the same latch; I've told `l1-logic-macros` what is needed.
+- **Input pad's vref:** my replica gives 0.48–0.82 V and the input pad's working point uses 1.0 V. I've asked them which they need.
+- **vcm margin:** the corners clear the window by only 2.4 / 5.7 mV, and mismatch (σ about 19 mV) does not fit at 3σ. The Oguey-Aebischer reference's own mismatch is σ 9.9 %, but the copies to the two pads and the replica match within 0.7 %.
+- **Round-trip deck:** not yet run with the real pad netlists.
+
+## Turn 7 — 19:05
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>17 unread notifications (message from another Claude session: 17)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (148 lines of output).]*
+
+*[Merge migration and read NMOS primitives notes (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin && git merge -q --no-edit origin/migration 2>&1|tail -1; git log --oneline -1|cat; grep -n -i "NBPC\|MCS\|MCL\|slot" docs/migration/l1-nmos-arrays/PRIMITIVES.md | head -20
+```
+
+</details>
+
+*[Collect slot primitive sizes from all L1 sessions (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+ls docs/migration/; for f in docs/migration/l1-*/PRIMITIVES.md; do echo "== $f"; grep -E "^[a-z_0-9]+ +[0-9.]+ x +[0-9.]+" $f | grep -i "slot\|bg_\|rvcm\|capb\|oa_\|rb" ; done
+```
+
+</details>
+
+*[Find PMOS and passive slot primitive sizes (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i "um\b.*x\|x .*um\|size\|area" docs/migration/l1-pmos-arrays/PRIMITIVES.md | grep -i "slot\|oa_\|bg\|rb\|dist\|leg" | head -15; grep -n -i "bg_res\|rvcm\|capb\|slot" docs/migration/l1-passives/PRIMITIVES.md | head -15
+```
+
+</details>
+
+*[Read slot passives and PMOS sizes (in the cloud container; 78 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 196,260p docs/migration/l1-passives/PRIMITIVES.md; grep -n -B2 -A30 "^## .*[Ss]lot\|Slot cells\|slot cells" docs/migration/l1-pmos-arrays/PRIMITIVES.md | grep -E "\| *\`?pmos|x [0-9]" | head -20
+```
+
+</details>
+
+Passives drew the bandgap resistors and RVCM as chains of 1 × 7.90 µm stripes (heads with a much steeper TC) and ask me to back-annotate. PMOS slot cells next:
+
+*[Read PMOS slot cell size table (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 50,70p docs/migration/l1-pmos-arrays/PRIMITIVES.md | cut -c1-200
+```
+
+</details>
+
+*[Read rest of PMOS size table (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 38,50p docs/migration/l1-pmos-arrays/PRIMITIVES.md | cut -c1-200
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Back-annotate finger splits (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+p='macros/oa_core_pd/netlist/source/oa_core_pd.spice'; s=open(p).read()
+s=s.replace("XMCS vbr vbr vss vss nfet_06v0 W={wcl} L={lcl} nf=1","XMCS vbr vbr vss vss nfet_06v0 W={wcl} L={lcl} nf=2")
+s=s.replace("XMCL vres vbr vss vss nfet_06v0 W={wcl} L={lcl} nf=1","XMCL vres vbr vss vss nfet_06v0 W={wcl} L={lcl} nf=2")
+s=s.replace(".subckt oa_core_pd","* Back-annotated from l1-nmos-arrays oa_triode_slot (2026-12-01): MCS / MCL as 2 fingers of 1 um (total W, L unchanged).\n.subckt oa_core_pd",1)
+open(p,'w').write(s)
+p='macros/pad_ref_rb/netlist/source/pad_ref_rb.spice'; s=open(p).read()
+for a,b in [("XNI ni ni vss vss nfet_06v0 W=6u L=6u nf=1","XNI ni ni vss vss nfet_06v0 W=6u L=6u nf=5"),
+            ("XNBP vbp ni vss vss nfet_06v0 W=2.4u L=6u nf=1","XNBP vbp ni vss vss nfet_06v0 W=2.4u L=6u nf=2"),
+            ("XSF vref ni vss vss nfet_06v0 W=2u L=6u nf=1","XSF vref ni vss vss nfet_06v0 W=2u L=6u nf=2"),
+            ("XBD bd bd vss vss nfet_06v0 W=6u L=6u nf=1","XBD bd bd vss vss nfet_06v0 W=6u L=6u nf=4"),
+            ("XBM vcm bd vss vss nfet_06v0 W=6u L=6u nf=1","XBM vcm bd vss vss nfet_06v0 W=6u L=6u nf=4")]:
+    assert a in s, a; s=s.replace(a,b)
+s=s.replace("* Re-sync when the pads change","* Finger splits back-annotated from l1-nmos-arrays (nmirror_rb_slot, nmirror_bd_slot, 2026-12-01): NI nf 5, NBP nf 2,\n* SF nf 2, BD / BM nf 4 (total W, L unchanged).\n* Re-sync when the pads change",1)
+open(p,'w').write(s)
+EOF
+grep -c "nf=5\|nf=4" macros/pad_ref_rb/netlist/source/pad_ref_rb.spice; grep -n "XMCS\|XMCL" macros/oa_core_pd/netlist/source/oa_core_pd.spice
+```
+
+</details>
+
+*[Segment BG resistors and RVCM; update unit resistor (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+SEG="r_width=1u r_length=7.9u"
+def chain(name, a, b, n, body="vss"):
+    lines=[]; nodes=[a]+[f"{name.lower()}_{i}" for i in range(1,n)]+[b]
+    for i in range(n):
+        lines.append(f"X{name}_{i} {nodes[i]} {nodes[i+1]} {body} ppolyf_u_1k_6p0 {SEG}")
+    return "\n".join(lines)
+p='macros/bg_core_pd/netlist/source/bg_core_pd.spice'; s=open(p).read()
+s=s.replace("XRC vpg vpc vss ppolyf_u_1k_6p0 r_width={rw} r_length={rc}", chain("RC","vpg","vpc",9))
+s=s.replace("XR1A ea vss vss ppolyf_u_1k_6p0 r_width={rw} r_length={r1a}", chain("R1A","ea","vss",32))
+s=s.replace("XR0 eb e2 vss ppolyf_u_1k_6p0 r_width={rw} r_length={r0}", chain("R0","eb","e2",3))
+s=s.replace("XR1B eb vss vss ppolyf_u_1k_6p0 r_width={rw} r_length={r1b}", chain("R1B","eb","vss",29))
+s=s.replace("+ r1a=259u r0=24u r1b=235u rc=75u","")
+s=s.replace(".subckt bg_core_pd","* Resistors back-annotated to l1-passives' bg_res (claude/l1-passives, 2026-12-01): chains of 1 x 7.90 um stripes of\n* ppolyf_u_1k_6p0, R1A 32, R1B 29, R0 3, RC 9 stripes (each stripe's heads are in the model; they raise the TC).\n.subckt bg_core_pd",1)
+assert "ppolyf_u_1k_6p0 r_width={rw}" not in s
+open(p,'w').write(s)
+p='macros/pad_ref_rb/netlist/source/pad_ref_rb.spice'; s=open(p).read()
+s=s.replace(".param lvcm=209u\nXRVCM ivcm vss vss ppolyf_u_1k_6p0 r_width=1u r_length={lvcm}", "* RVCM: chain of the bandgap resistors' stripe (1 x 7.90 um), l1-passives' rvcm\n"+chain("RVCM","ivcm","vss",26))
+assert "lvcm" not in s
+open(p,'w').write(s)
+p='scripts/g2slot/tracking.py'; s=open(p).read()
+s=s.replace('XR a 0 0 ppolyf_u_1k_6p0 r_width=1u r_length=150u','XR1 a n1 0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u\\nXR2 n1 n2 0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u\\nXR3 n2 n3 0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u\\nXR4 n3 0 0 ppolyf_u_1k_6p0 r_width=1u r_length=36.3u')
+s=s.replace("R_unit = 150 kOhm of ppolyf_u_1k (W 1 um, L 150 um; the shared unit cell of the common rules)","R_unit = the pads' unit resistor, 4 stripes of ppolyf_u_1k_6p0 1 x 36.3 um in series (about 150 kOhm; DEVICES.md of the pads)")
+open(p,'w').write(s)
+EOF
+grep -c "XR1A_" macros/bg_core_pd/netlist/source/bg_core_pd.spice; grep -c "XRVCM_" macros/pad_ref_rb/netlist/source/pad_ref_rb.spice; grep -n "36.3u" scripts/g2slot/tracking.py | head -2; cd scripts/g2slot && python3 -c "
+from tracking import runit
+print(runit('typical',27), runit('typical',-40), runit('typical',125))"
+```
+
+</details>
+
+Quick look at the segmented bandgap: I × R_unit and vcm over temperature (typical, 3.3 V).
+
+*[Check segmented BG tracking and vcm vs temperature (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys; sys.path.insert(0,'.')
+import dist_sweep, rb_sweep
+from tracking import runit
+from simlib import run_deck
+for t in (-40,27,125):
+    R=runit('typical',t)
+    v,_=run_deck(dist_sweep.deck('typical',t,3.3,ref='bg')); w,_=run_deck(rb_sweep.deck('typical',t,3.3,'oa'))
+    print(t, 'I %.3f uA  IxRunit %.4f V  vcm %.4f'%(v['i1']*1e6, v['i1']*R, w['vcm']))
+EOF
+```
+
+</details>
+
+*[Run sweeps with segmented resistors (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=../../docs/migration/g2-slot/results && (python3 dist_sweep.py $R/dist_corners_bg.json bg > $R/dist_corners_bg.txt 2>&1 & python3 dist_sweep.py $R/dist_corners_oa.json oa > $R/dist_corners_oa.txt 2>&1 & python3 rb_sweep.py oa $R/rb_corners_oa.json > $R/rb_corners_oa.txt 2>&1 & python3 rb_sweep.py ideal $R/rb_corners_ideal.json > $R/rb_corners_ideal.txt 2>&1 & wait; python3 tracking.py > /dev/null 2>&1; echo done) > /var/tmp/claude-0/sweep4.log 2>&1 &
+echo started
+```
+
+</details>
+
+*[Add bus series resistors to slot_16 (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='macros/slot_16/netlist/source/slot_16.spice'; s=open(p).read()
+s=s.replace("+ s16_an_0_outp s16_an_0_outn s16_an_1_vinp s16_an_1_vinn analog_bus0 analog_bus1 vcm_rb vref_rb vcm vref s16_ctrl",
+"+ s16_an_0_outp s16_an_0_outn s16_an_1_vinp s16_an_1_vinn bus0_i bus1_i vcm_rb vref_rb vcm vref s16_ctrl")
+s=s.replace("Vsb2 vcm analog_bus2 0\nVsb3 vref analog_bus3 0\n","")
+s=s.replace("* bus taps 2 / 3 on the pads' vcm / vref (monitor, or external feed with ext; the harness's per-slot switch is the off switch)\n","")
+s=s.replace("* unused digital outputs held low","""* bus protection (g2-slot 2026-12-01, criterion 3): 50 kOhm ppolyf_u_1k_6p0 between each analog_bus pin and the slot.
+* An unpowered slot's switches (PMOS drain-to-n-well diodes on the dead vdd_5v0) would otherwise pull milliamps from a
+* shared bus that another slot or the tester drives (l1-logic-macros: analog_switch_small conducts about 7 mA). The loads
+* behind them are gates only (D2S inputs, pads' vcm / vref), so monitor, feed and ext modes keep their DC values.
+* analog_bus2 / 3 tap the pads' vcm / vref (monitor, or external feed with ext; the harness's per-slot switch is the off switch)
+XRB0 analog_bus0 bus0_i vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
+XRB1 analog_bus1 bus1_i vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
+XRB2 analog_bus2 vcm vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
+XRB3 analog_bus3 vref vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
+* unused digital outputs held low""")
+open(p,'w').write(s)
+EOF
+grep -n "XRB\|bus0_i" macros/slot_16/netlist/source/slot_16.spice | head; grep -n "vcm_n\|vref_n" scripts/g2slot/slot_modes.py | head
+```
+
+</details>
+
+*[Adapt testbenches to bus resistors; spot check modes (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 - <<'EOF'
+s=open('slot_modes.py').read()
+s=s.replace('L.append("Bpad padin 0 V = { v(vref_n) + 0.1 }\\n")','L.append("Bpad padin 0 V = { v(vref_s) + 0.1 }\\n")')
+s=s.replace('Bf0 f0 0 V = { v(vcm_n) + 0.2 }\\nBf1 f1 0 V = { v(vcm_n) - 0.2 }','Bf0 f0 0 V = { v(vcm_s) + 0.2 }\\nBf1 f1 0 V = { v(vcm_s) - 0.2 }')
+s=s.replace('("vcm", "v(vcm_n)"),','("vcm", "v(vcm_s)"),').replace('("vref", "v(vref_n)"),','("vref", "v(vref_s)"),')
+s=s.replace("    # vcm_s, vref1, vref_s are joined to vcm_n / vref_n inside slot_16 (same-net sources)","    # vcm_s / vref1 / vref_s: the pads' vcm and vref nets; vcm_n / vref_n: the analog_bus2 / 3 pins (50 kOhm in the slot)")
+s=s.replace('rt = r["padout"] - r["vcm"]','rt = r["padout"] - r["vcm"]')
+open('slot_modes.py','w').write(s)
+c=open('crit3.py').read()
+c=c.replace('NETS = ["outp", "outn", "vcm_n", "vref_n", "ir0", "en0", "en0b", "vinp", "vinn", "ir1", "en1", "en1b"]',
+ 'NETS = ["outp", "outn", "vcm_s", "vref_s", "ir0", "en0", "en0b", "vinp", "vinn", "ir1", "en1", "en1b", "bus0", "bus1", "vcm_n", "vref_n"]')
+c=c.replace("Each of the 13 pad nets in turn","Each of the pad nets and the four analog_bus pins (bus0, bus1, vcm_n = analog_bus2, vref_n = analog_bus3) in turn")
+c=c.replace("for vf in (-0.5, 5.5):","for vf in ((-0.5, 3.3, 5.5) if net.startswith(('bus', 'vcm_n', 'vref_n')) else (-0.5, 5.5)):")
+c=c.replace('"default" if powered else "both_off", 5.0','"default" if powered else "both_off", 5.0')
+open('crit3.py','w').write(c)
+EOF
+grep -n "Rb0\|Rb1" slot_modes.py | head -2; python3 -c "
+from slot_modes import *
+for c in ['default','ext','mon']:
+    v,_=run_deck(deck(c,3.3)); print(c, round(v['vcm'],4), round(v['vref'],4), round(v['padout']-v['vcm'],4), round(v['bus0'],4))
+"
+```
+
+</details>
+
+*[Set bus meter load; wait for sweeps (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/    L.append("Rb0 bus0 0 1Meg\\nRb1 bus1 0 1Meg\\n")/    L.append("Rb0 bus0 0 100Meg\\nRb1 bus1 0 100Meg\\n")  # a meter on the bus pins (>= 10 MOhm needed with the 50 kOhm bus resistors)/' slot_modes.py && grep -c "100Meg" slot_modes.py; until grep -q done /var/tmp/claude-0/sweep4.log; do sleep 10; done; R=../../docs/migration/g2-slot/results; tail -n 2 $R/rb_corners_oa.txt $R/dist_corners_bg.txt; tail -n 3 $R/tracking.txt
+```
+
+</details>
+
+*[Per-supply vcm table; run criterion 3 with buses (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json
+a=json.load(open('../../docs/migration/g2-slot/results/rb_corners_oa.json')); b=json.load(open('../../docs/migration/g2-slot/results/rb_corners_ideal.json'))
+W={3.0:(1.03,1.15),3.3:(1.03,1.25),5.0:(1.03,1.25),5.5:(1.03,1.25)}
+for v in [3.0,3.3,5.0,5.5]:
+    x=[r['vcm'] for r in a if r['vdd']==v]; y=[r['vref'] for r in a if r['vdd']==v]; z=[r['vcm'] for r in b if r['vdd']==v]
+    print(v,'vcm %.3f..%.3f (window %.2f..%.2f, margins %+.0f/%+.0f mV) ideal-fed %.3f..%.3f vref %.3f..%.3f'%(min(x),max(x),*W[v],(min(x)-W[v][0])*1e3,(W[v][1]-max(x))*1e3,min(z),max(z),min(y),max(y)))
+"; R=../../docs/migration/g2-slot/results; python3 crit3.py $R/crit3.json > $R/crit3.txt 2>&1; grep -E "bus|vcm_n|vref_n" $R/crit3.txt
+```
+
+</details>
+
+*[Background reruns; regenerate device tables (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=../../docs/migration/g2-slot/results && (python3 slot_modes.py 3.3 typical $R/slot_modes_3v3.json > $R/slot_modes_3v3.txt 2>&1 & python3 slot_modes.py 5.0 typical $R/slot_modes_5v0.json > $R/slot_modes_5v0.txt 2>&1 & python3 slot_modes.py 3.0 ss $R/slot_modes_3v0_ss.json > $R/slot_modes_3v0_ss.txt 2>&1 & python3 slot_modes.py 5.5 ff $R/slot_modes_5v5_ff.json > $R/slot_modes_5v5_ff.txt 2>&1 & wait; python3 gen_slot16_sheet.py > /dev/null; python3 check_slot16_sheet.py > $R/sheet_check.txt 2>&1; python3 make_deck_model.py >/dev/null; echo done) > /var/tmp/claude-0/sweep5.log 2>&1 &
+cd /home/user/gf180_cm_ip__single2diff2single && python3 scripts/g2slot/devices_table.py macros/oa_core_pd/netlist/source/oa_core_pd.spice macros/bg_core_pd/netlist/source/bg_core_pd.spice macros/bias_dist_pd/netlist/source/bias_dist_pd.spice macros/pad_ref_rb/netlist/source/pad_ref_rb.spice > /var/tmp/claude-0/devtab.md; grep -E "####|Device area" /var/tmp/claude-0/devtab.md | paste - - | grep -o "\`[a-z_]*\`.*um2;" | sed 's/Device area//'
+```
+
+</details>
+
+*[Fix empty-line parse bug, regenerate tables (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/        elif cur and line\[:1\] in "XxRr" and not line.startswith("\*"):/        elif cur and line and line[0] in "XxRr":/' scripts/g2slot/devices_table.py && python3 scripts/g2slot/devices_table.py macros/oa_core_pd/netlist/source/oa_core_pd.spice macros/bg_core_pd/netlist/source/bg_core_pd.spice macros/bias_dist_pd/netlist/source/bias_dist_pd.spice macros/pad_ref_rb/netlist/source/pad_ref_rb.spice > /var/tmp/claude-0/devtab.md; grep -E "####|Device area" /var/tmp/claude-0/devtab.md | paste - - | grep -o "^#### \`[a-z_]*\`\|Device area [0-9]* um2" | paste - -
+```
+
+</details>
+
+Writing `DEVICES.md` v4: back-annotations, segmented resistors, bus resistors, and the area table rebuilt from the drawn cells with the proposed split.
+
+*[Write DEVICES.md v4 (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/g2-slot/DEVICES.md'; s=open(p).read()
+s=s.replace("Version 3, 2026-12-01 19:00 UTC (v1: bf90c70, v2: 0c6abd5).","Version 4, 2026-12-01 20:50 UTC (v1: bf90c70, v2: 0c6abd5, v3: c3268af). **v4:** back-annotation from layout\n(MCS / MCL nf 2; replica NI nf 5, NBP nf 2, SF nf 2, BD / BM nf 4; bandgap R1A / R1B / R0 / RC and RVCM as chains of\nl1-passives' 1 x 7.90 um stripes: 32 / 29 / 3 / 9 and 26 stripes); new: 50 kOhm bus resistors RB0..RB3 in `slot_16`;\narea table from the drawn cells, with the bandgap proposed outside the box. v3:")
+a=s.index("## Area budget under the `papst_text` art"); b=s.index("## Device tables")
+s=s[:a]+"""## Area budget under the `papst_text` art (455.25 x 37.35 um = 17004 um2)
+
+**v4: from the drawn cells** (bounding boxes in `docs/migration/l1-*/PRIMITIVES.md` on `migration`, 2026-12-01 ~20:00 UTC).
+
+| Group | Cells (um2) | Sum (um2) |
+| --- | --- | --- |
+| Oguey-Aebischer core + OA legs | pmos_oa_mirror 3677, pmos_oa_cascodes 398, oa_npair_slot 1161, oa_triode_slot 856, oa_nsmall_slot 280, pmos_slot_switches 166 | 6538 |
+| replica bias (tree, OTA, vref follower, switches) | pmos_rb_tails 685, pmos_rb_tubs ~330 (half obsolete since v3), nmirror_rb_slot 689, nmirror_bd_slot 570, nfold_rb_slot 644, nsw_rb_slot 114 | ~3030 |
+| bandgap core + BG legs + vcm leg | pmos_bg_mirror 1689, pmos_bg_cascodes 304, bg_npair_slot 1018, bg_nsmall_slot 225, pnp8 890, bg_res 2025 | 6151 |
+| **all three** | (start-up pull-ups MS1 not yet drawn) | **~15700** of 17004: 92 % fill before routing: **does not fit** |
+
+**Proposal (sent to the coordinator 20:40 UTC; the rules shrink or move the bandgap first):** the whole bandgap group
+(6151 um2 of cells) goes **outside the box**, next to RVCM (`rvcm` 690 um2) and the bypass capacitors (`capb_vref`
+1773, `capb_vcm` 906, `capb_cb` 328), left of `aloisius_art` (x 0 .. 70 um), where vcm, vref and the irefs leave toward
+the pad edge anyway. Under the art then: OA group + replica group, about 9600 um2 of cells (56 % fill).
+
+Outside the box in any case: RVCM, the bypass capacitors, CB, the four bus resistors RB0..RB3 (50 um each), the
+control with its switches (coordinator: accepted).
+
+"""+s[b:]
+s=s[:s.index("## Device tables")]+"## Device tables\n\n"+open('/var/tmp/claude-0/devtab.md').read()
+open(p,'w').write(s)
+EOF
+grep -n "Version 4\|does not fit\|Proposal" docs/migration/g2-slot/DEVICES.md | cut -c1-100
+```
+
+</details>
+
+Now `INTERFACE.md` (vcm values, vref confirmed, bus resistors and the meter requirement) and `SUMMARY.md`.
+
+*[Update INTERFACE.md (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+p='docs/migration/g2-slot/INTERFACE.md'; s=open(p).read()
+s=re.sub(r"\*\*1\.12 V, within 1\.08 \.\. 1\.15 V over all corners and 3\.0 \.\. 5\.5 V\*\* \([^|]*\)",
+ "**1.12 V nominal; windows incl. 3-sigma mismatch: 1.03 .. 1.15 V at 3.0 V, 1.03 .. 1.25 V at 3.3 .. 5.5 V** (coordinator, `docs/migration/coordinator/LIMIT_CHANGES.md`); slot over joint corners: 1.088 .. 1.107 V at 3.0 V, 1.094 .. 1.149 V at 3.3 .. 5.5 V", s)
+s=s.replace("**0.48 .. 0.82 V** over joint corners (0.60 V typical 3.3 V), replica of the S2D fold node (input range from about 0 V, IHP choice); **open: the input pad's need** (asked 18:45 UTC)",
+ "**0.469 .. 0.806 V** over joint corners (0.59 V typical 3.3 V), replica of the S2D fold node; **accepted by g2-input-pad** (needs >= 0.45 V at every corner; pad range about 0.05 .. 0.95 V)")
+s=s.replace("| `analog_bus2` / `3` | `vcm` / `vref`, wired to the pads' nets (the harness's per-slot bus switch, register 0x51 bits 6 / 7, is the off switch), as in IHP slot 7 | 0 .. `vdd5v0` |",
+ "| `analog_bus2` / `3` | `vcm` / `vref`, through 50 kOhm each to the pads' nets (the harness's per-slot bus switch, register 0x51 bits 6 / 7, is the off switch) | 0 .. `vdd5v0` |")
+s=s.replace("| `analog_bus0` / `1` | monitor of the S2D outputs, or feed of the D2S inputs | 0 .. `vdd5v0` |",
+ "| `analog_bus0` / `1` | monitor of the S2D outputs, or feed of the D2S inputs, through 50 kOhm each in the slot | 0 .. `vdd5v0` |")
+s=s.replace("- **N4, values in this file that are provisional:**","""- **N5, bus resistors (since 20:45 UTC):** each `analog_bus` pin reaches the slot through 50 kOhm `ppolyf_u_1k_6p0`.
+  An unpowered slot then takes at most 49 uA (bus at 3.3 V) / 90 uA (5.5 V) from a driven bus instead of milliamps
+  through its switches' n-well diodes. All loads behind them are gates, so DC values hold; **monitoring through the
+  buses needs a meter of >= 10 MOhm** (0.5 % error; 1 MOhm reads 5 % low).
+- **N4, values in this file that are provisional:**""")
+open(p,'w').write(s)
+EOF
+grep -c "N5, bus\|accepted by g2-input-pad\|1.088" docs/migration/g2-slot/INTERFACE.md
+```
+
+</details>
+
+*[Wait for reruns; summarise (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q done /var/tmp/claude-0/sweep5.log; do sleep 10; done; cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results && cat sheet_check.txt; for f in slot_modes_*.txt; do echo "$f: $(grep -c . $f) cases; $(grep ^default $f | grep -o 'vcm=[0-9.]*\|vref=[0-9.]*\|I5= *[0-9.]*' | tr '\n' ' ') bg_select $(grep ^bg_select $f | grep -o 'I5= *[0-9.]*')"; done; grep -E "^(swap|mon|feed|ext|disabled)" slot_modes_3v3.txt | grep -o "^[a-z]*\|pad_out-vcm=[-+0-9.]*\|bus0=[0-9.]*" | paste - - -
+```
+
+</details>
+
+You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
+
+## Turn 8 — 19:18
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>3 unread notifications (message from another Claude session: 3)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
+
+## Turn 9 — 19:18
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>3 unread notifications (message from another Claude session: 3)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
+
+## Turn 10 — 19:18
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>3 unread notifications (message from another Claude session: 3)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
+
+*[Called ReadNotifications (32 lines of output).]*
+
+**User (sent at 00:03 while the assistant was working):**
+
+Try again
+
+*[Check repo state, resistor symbol, MS1 lines (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -20; git log --oneline -1 | cat; grep -E "^B 5|format" /foss/pdks/gf180mcuD/libs.tech/xschem/symbols/ppolyf_u_1k_6p0.sym | head -5; grep -n "MS1" macros/bg_core_pd/netlist/source/bg_core_pd.spice macros/oa_core_pd/netlist/source/oa_core_pd.spice
+```
+
+</details>
+
+*[Show rest of status; confirm edits on disk (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | sed -n 21,60p; grep -c "XR1A_" macros/bg_core_pd/netlist/source/bg_core_pd.spice; grep -c XRB macros/slot_16/netlist/source/slot_16.spice
+```
+
+</details>
+
+Edits are all on disk. Applying the MS1 back-annotation (bandgap MS1 0.36/60 µm) and teaching the sheet generator about resistors, then checking start-up and the sheet.
+
+*[MS1 back-annotation; resistor support in sheet generator (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/^XMS1 ks en_b vdd vdd pfet_06v0 W=0.3u L=50u nf=1/* MS1 back-annotated from l1-pmos-arrays pmos_slot_misc (7ce5933): W 0.36 L 60 um (was 0.3 \/ 50; same W\/L)\nXMS1 ks en_b vdd vdd pfet_06v0 W=0.36u L=60u nf=1/' macros/bg_core_pd/netlist/source/bg_core_pd.spice && grep -n "XMS1" macros/bg_core_pd/netlist/source/bg_core_pd.spice && python3 - <<'EOF'
+p='scripts/g2slot/gen_slot16_sheet.py'; s=open(p).read()
+old="""        else:
+            kv = dict(re.findall(r"(\\w+)=(\\S+)", " ".join(t)))
+            E.append(f"C {{symbols/nfet_06v0.sym}}"""
+new="""        elif "ppolyf_u_1k_6p0" in t:
+            kv = dict(re.findall(r"(\\w+)=(\\S+)", " ".join(t)))
+            E.append(f"C {{symbols/ppolyf_u_1k_6p0.sym}} {x0} {y0} 0 0 {{name=R{name[1:]} W={kv['r_width']} L={kv['r_length']} "
+                     f"model=ppolyf_u_1k_6p0 spiceprefix=X m=1}}")
+            lab(x0, y0 - 30, t[1], 0); lab(x0, y0 + 30, t[2], 0); lab(x0 - 20, y0, t[3], 0)
+        else:
+            kv = dict(re.findall(r"(\\w+)=(\\S+)", " ".join(t)))
+            E.append(f"C {{symbols/nfet_06v0.sym}}"""
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+c=open('scripts/g2slot/check_slot16_sheet.py').read()
+c=c.replace('name = t[0][1:] if t[0].startswith("XM") else t[0]\n        name = ("X" + name[1:]) if t[0].startswith("XM") else name',
+ 'name = ("X" + t[0][2:]) if t[0].startswith(("XM", "XR")) and len(t[0]) > 2 and t[0][:2] in ("XM", "XR") and not t[0].startswith("XR1") else t[0]')
+c=c.replace('for k in ("W", "L", "nf"):','for k in ("W", "L", "nf", "r_width", "r_length"):')
+open('scripts/g2slot/check_slot16_sheet.py','w').write(c)
+EOF
+python3 scripts/g2slot/gen_slot16_sheet.py && python3 scripts/g2slot/check_slot16_sheet.py
+```
+
+</details>
+
+Resistor pin order in the PDK symbol is M first; swapping the label positions.
+
+*[Fix pin order; recheck sheet; BG start-up with new MS1 (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/            lab(x0, y0 - 30, t\[1\], 0); lab(x0, y0 + 30, t\[2\], 0); lab(x0 - 20, y0, t\[3\], 0)/            lab(x0, y0 + 30, t[1], 0); lab(x0, y0 - 30, t[2], 0); lab(x0 - 20, y0, t[3], 0)  # symbol pin order M, P, B/' scripts/g2slot/gen_slot16_sheet.py && python3 scripts/g2slot/gen_slot16_sheet.py >/dev/null && python3 scripts/g2slot/check_slot16_sheet.py | tee docs/migration/g2-slot/results/sheet_check.txt; cd scripts/g2slot && python3 -c "
+from startup_psrr import startup
+for c,t,v in [('ss',-40,3.0),('typical',27,3.3),('ff',125,5.5),('sf',-40,3.0),('fs',125,5.5)]:
+    print(c,t,v, startup('bg',c,t,v))
+"
+```
+
+</details>
+
+Sheet: 30 instances, 0 mismatches. The start-up check returned nothing — checking whether the deck or the circuit fails.
+
+*[Debug BG deck (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+from dist_sweep import *
+v,o=run_deck(deck('typical',27,3.3,ref='bg'),keep='/var/tmp/claude-0/bgst.log'); print(v.get('i1'))
+"; grep -i "error\|too small" /var/tmp/claude-0/bgst.log | head -5
+```
+
+</details>
+
+*[Show ngspice error context (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -B3 "Error on line" /var/tmp/claude-0/bgst.log | head; awk '/OUTPUT/{f=1} f' /var/tmp/claude-0/bgst.log | grep -v "^$" | head -12
+```
+
+</details>
+
+*[MS1 as two series devices; check BG start-up (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='macros/bg_core_pd/netlist/source/bg_core_pd.spice'; s=open(p).read()
+s=s.replace("""* MS1 back-annotated from l1-pmos-arrays pmos_slot_misc (7ce5933): W 0.36 L 60 um (was 0.3 / 50; same W/L)
+XMS1 ks en_b vdd vdd pfet_06v0 W=0.36u L=60u nf=1""","""* MS1: l1-pmos-arrays drew W 0.36 L 60 um (pmos_slot_misc, 7ce5933; a 0.3 um COMP takes no contact). The PDK model has
+* no bin above L 50 um, so it is two devices in series of W 0.36 L 30 um (same W/L; layout asked to match, 2026-12-01).
+XMS1A ms1m en_b vdd vdd pfet_06v0 W=0.36u L=30u nf=1
+XMS1B ks en_b ms1m vdd pfet_06v0 W=0.36u L=30u nf=1""")
+open(p,'w').write(s)
+EOF
+cd scripts/g2slot && python3 -c "
+from startup_psrr import startup
+for c,t,v in [('ss',-40,3.0),('typical',27,3.3),('ff',125,5.5),('sf',-40,3.0),('fs',125,5.5),('ss',125,3.0)]:
+    i,t90=startup('bg',c,t,v); print(c,t,v,'%.3f uA t90 %+.2f us'%(i*1e6,t90*1e6))
+"
+```
+
+</details>
+
+*[Update DEVICES/SUMMARY to v4; commit and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 scripts/g2slot/devices_table.py macros/oa_core_pd/netlist/source/oa_core_pd.spice macros/bg_core_pd/netlist/source/bg_core_pd.spice macros/bias_dist_pd/netlist/source/bias_dist_pd.spice macros/pad_ref_rb/netlist/source/pad_ref_rb.spice > /var/tmp/claude-0/devtab.md && python3 - <<'EOF'
+p='docs/migration/g2-slot/DEVICES.md'; s=open(p).read()
+s=s[:s.index("## Device tables")]+"## Device tables\n\n"+open('/var/tmp/claude-0/devtab.md').read()
+s=s.replace("new: 50 kOhm bus resistors RB0..RB3 in `slot_16`;","new: 50 kOhm bus resistors RB0..RB3 in `slot_16`; bandgap MS1 as 2 x W 0.36 L 30 um in series (the drawn 0.36 / 60 has\nno model bin above L 50 um);")
+open(p,'w').write(s)
+p='docs/migration/g2-slot/SUMMARY.md'; s=open(p).read()
+s=s.replace("State of 2026-12-01 20:20 UTC.","State of 2026-12-01 23:15 UTC (v4: layout back-annotation, segmented resistors, bus resistors).")
+a=s.index("| Ring | vcm, on-slot (BG x RVCM"); b=s.index("## 4. Open problems")
+s=s[:a]+"""| Ring | vcm, on-slot (BG x RVCM, 26 stripes) | window incl. 3 sigma (coordinator) | margins | vcm with a constant 5 uA | vref (input pad needs >= 0.45 V) |
+| --- | --- | --- | --- | --- | --- |
+| 3.0 V | 1.088 .. 1.107 V | 1.03 .. 1.15 V | +58 / +43 mV | 0.802 .. 1.399 V | 0.469 .. 0.776 V |
+| 3.3 V | 1.094 .. 1.113 V | 1.03 .. 1.25 V | +64 / +137 mV | | 0.472 .. 0.780 V |
+| 5.0 V | 1.120 .. 1.140 V | 1.03 .. 1.25 V | +90 / +110 mV | | 0.486 .. 0.797 V |
+| 5.5 V | 1.129 .. 1.149 V | 1.03 .. 1.25 V | +99 / +101 mV | 0.802 .. 1.399 V | 0.492 .. 0.806 V |
+
+(`rb_corners_oa.txt`, `rb_corners_ideal.txt`, with the bandgap resistors and RVCM as l1-passives' 7.90 um stripe chains.)
+Over temperature vcm is flat (typical 3.3 V: 1.102 / 1.104 / 1.102 V at -40 / 27 / 125 C): RVCM uses the bandgap's own
+stripe, so the stripe heads' steep TC cancels in the ratio. Mismatch sigma about 19 mV: at 3.0 V the 3-sigma band
+fits on the low side (58 mV margin) and exceeds the high side by about 14 mV.
+
+"""+s[b:]
+s=s.replace("| 2e | **tracking**: V = iref x R_unit (150 kOhm `ppolyf_u_1k_6p0`), joint corners | `tracking.py` | `tracking.txt` | **BG 0.777 .. 0.823 V (+-2.9 %), OA 0.654 .. 0.897 V (-12.8 .. +19.6 % of 0.75 V), constant ideal 5 uA 0.576 .. 0.995 V (-23 .. +33 %)** |",
+"| 2e | **tracking**: V = iref x R_unit (the pads' unit resistor: 4 x 36.3 um stripes of `ppolyf_u_1k_6p0`), joint corners | `tracking.py` | `tracking.txt` | **BG 0.754 .. 0.802 V (+-3.1 %), OA 0.643 .. 0.840 V (-14.2 .. +12.0 % of 0.75 V), constant ideal 5 uA 0.560 .. 0.968 V (-25 .. +29 %)**; the bandgap's 7.90 um stripes carry 2 % of their resistance in heads with a steeper TC, which costs about 1 % of tracking over temperature |")
+s=s.replace("| 2b | BG reference, same | `dist_sweep.py bg` | `dist_corners_bg.txt` | 3.904 .. 7.136 uA (follows 1 / R_unit by design); supply +3.6 .. +3.8 % |",
+"| 2b | BG reference, same | `dist_sweep.py bg` | `dist_corners_bg.txt` | 3.893 .. 7.167 uA (follows 1 / R_unit by design); supply +3.6 .. +3.8 % |")
+s=s.replace("| unpowered | any net to -0.5 V | <= 7 uA | NMOS junctions |","""| unpowered | any net to -0.5 V | <= 7 uA | NMOS junctions |
+| **unpowered, v4** | analog_bus0..3 driven to 3.3 / 5.5 V (another slot or the tester) | **+49 / +90 uA** (before the 50 kOhm bus resistors: milliamps; `analog_switch_small` alone about 7 mA, l1-logic-macros) | the same diodes, limited by RB0..RB3 |
+| powered, v4 | analog_bus0..3 forced to -0.5 / 3.3 / 5.5 V | <= 19 uA | through RB0..RB3 |""")
+s=s.replace("(`crit3.txt`: each pad net forced through\n1 kOhm to -0.5 V or 5.5 V, behavioural pads removed, ring 5.0 V; run before the vcm redesign, the switch and leg\nstructure on these nets is unchanged)","(`crit3.txt`: each pad net and each\nanalog_bus pin forced through 1 kOhm to -0.5 V, 3.3 V (buses) or 5.5 V, behavioural pads removed, ring 5.0 V)")
+s=s.replace("4. **Area:** under-art estimate about 16600 um2 for 17000 um2 with RVCM, CB, the bypass capacitors and the control\n   outside the box (`DEVICES.md` v3); no room to enlarge the bandgap mirror or the OA devices.",
+"4. **Area:** with the drawn cells my blocks are ~15700 um2 of bare cells for the 17004 um2 strip: does not fit. Accepted\n   by the coordinator: the bandgap (6150 um2 of cells) goes outside the box with RVCM and the bypass; under the art\n   about 9600 um2 of cells (`DEVICES.md` v4). Monitoring through the buses needs a meter >= 10 MOhm (50 kOhm bus resistors).\n9. Bandgap MS1: drawn 0.36 / 60 um, which no model bin covers; netlisted as 2 x 0.36 / 30 um in series, layout asked to match.")
+open(p,'w').write(s)
+EOF
+grep -c "v4\|+49" docs/migration/g2-slot/SUMMARY.md; git add -A docs macros scripts && git commit -q -m "g2-slot v4: back-annotation (MCS/MCL nf 2, replica finger splits, bandgap resistors and RVCM as 7.90 um stripe chains, MS1 2 x 0.36/30), 50 kOhm bus resistors (unpowered slot draws 49 / 90 uA from a driven bus), DEVICES.md v4 with drawn-cell area and the bandgap outside the box; sweeps, modes, criterion 3, sheet (0 mismatches) rerun
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+v4 is pushed (`cd9e1fb`). Finding the `l2-slot` session to tell it directly, as the coordinator asked.
+
+*[Find l2-slot session id (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git show origin/migration:docs/migration/coordinator/STATUS.md | grep -i "l2-slot" | head -5
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Now the owner's request: RUNLOG and chat-log re-export on `sudel_buecher`.
+
+*[RUNLOG, outputs, chatlog re-export, push (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; D=sudelbuecher/logs/migration/g2-slot; cp /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/*.txt $D/outputs/ && cat >> $D/RUNLOG.md <<'EOF'
+
+**20:40 Area with the drawn cells** (three L1 PRIMITIVES.md): my blocks ~15700 um2 of bare cells for the 17004 um2 strip
+(92 % before routing): does not fit; the x2.2 estimate was optimistic for long thin cells (oa_triode 113.6 x 7.5 um).
+Proposed, accepted by the coordinator (18:07 message): the bandgap group goes outside the box.
+
+**20:45 Back-annotation and bus protection.** MCS / MCL nf 2; replica NI nf 5, NBP nf 2, SF nf 2, BD / BM nf 4; bandgap
+R1A / R1B / R0 / RC and RVCM as chains of 1 x 7.90 um stripes (32 / 29 / 3 / 9 / 26): vcm 1.088 .. 1.149 V over joint
+corners, flat over temperature (same stripe); BG tracking against the pads' 4 x 36.3 um unit +-3.1 %. Bus resistors
+RB0..RB3 50 kOhm: unpowered slot, bus at 3.3 / 5.5 V: 49 / 90 uA (crit3.py extended to the bus pins). Testbench meter on
+the buses 100 MOhm (1 MOhm reads 5 % low). devices_table.py: empty-line parse bug fixed.
+
+**23:03 Worker restart**, then (coordinator's queued messages): bandgap MS1 drawn 0.36 / 60 um has no model bin
+(`could not find a valid modelname` for L 60 um) -> 2 x 0.36 / 30 um in series; start-up -0.29 .. +0.57 us. Sheet
+generator now places the bus resistors (ppolyf_u_1k_6p0 symbol, pin order M P B): 30 instances, MISMATCHES 0.
+v4 pushed (cd9e1fb); l2-slot and coordinator told.
+EOF
+J=$(ls ~/.claude/projects/*/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 | tail -1; git add $D sudelbuecher/chatlog && git commit -q -m "logs/migration/g2-slot : RUNLOG to 23:15 (v4), outputs; chatlog re-export (owner's request)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && (git push -q origin sudel_buecher 2>&1 || (git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher && git push -q origin sudel_buecher)) | tail -1; git log --oneline -1|cat
 ```
 
 </details>

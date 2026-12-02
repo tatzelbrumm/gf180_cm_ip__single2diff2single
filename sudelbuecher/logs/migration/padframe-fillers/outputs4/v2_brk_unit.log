@@ -1,0 +1,15 @@
+Error:  spacer run 82 (left) holds the ring break brk5;  it separates supply domains and must not be absorbed:  s99_an[0] (2)
+errors 1
+place_pad_left pad_vss3v3_6 gf180mcu_ocd_io__vss
+place_spacers_left 82 s
+place_pad_left pad_s99_an_0 x
+# place_spacers_left 81	(1 fill10 taken by s99_an[0] (1);  wide_pads.py)
+place_pad_left spacer_81a	gf180mcu_ocd_io__fill10
+place_pad_left spacer_81b	gf180mcu_ocd_io__fill10
+place_pad_left spacer_81c	gf180mcu_ocd_io__fill10
+place_pad_left spacer_81d	gf180mcu_ocd_io__fill10
+place_pad_left spacer_81e	gf180mcu_ocd_io__fill10
+place_pad_left spacer_81f	gf180mcu_ocd_io__fill10
+place_pad_left spacer_81g	gf180mcu_ocd_io__fill10
+place_pad_left spacer_81h	gf180mcu_ocd_io__fill10
+place_pad_left spacer_81i	gf180mcu_ocd_io__fill5

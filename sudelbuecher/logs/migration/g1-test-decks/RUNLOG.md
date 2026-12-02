@@ -41,3 +41,17 @@ Session `g1-test-decks` of the gf180mcuD migration; design files on branch `clau
   Report `docs/migration/g1-test-decks/MATCHED_VARIATION*.md`.
 - Full rerun `bash scripts/acceptance/run_all_models.sh`: 8 min 25 s, counts as in SUMMARY.md (unchanged).
 - docs/SPEC.md generated from the decks (`scripts/acceptance/spec_table.py`), SUMMARY.md written.
+
+## 2026-12-02
+
+- 00:19: g2-input-pad ran the input-pad deck on its design (49 pass, 6 fail, 37 error) and found two bugs, both
+  confirmed here: (1) `CACE[CACE{cload}*1e-12]` scaled the load twice: CACE already converts a condition with unit pF
+  (fF) to farads, so the netlists had `Cp outp 0 5e-25` (input pad) and `5e-29` F (enable control): those decks ran
+  unloaded; the pass / fail counts of the ideal / wrong models did not depend on it. Now `CACE{cload}`; checked in
+  the run netlists: `Cp outp 0 5e-13` / `1e-15`, `Cen en_3v3 0 5e-14`. (2) `abstol=1e-15 gmin=1e-15` kept the real
+  pad cell (pfet_06v0_dss, junction resistor) from an operating point: every template now uses ngspice's defaults
+  for abstol and gmin (reltol 1e-4 kept).
+- The merge of `migration` brought g2-output-pad's probes (`@m.xdut.xpad.xmp0.m0[id]`) into the output-pad deck,
+  which broke the model runs (63 errors). `run_deck.py` now reads `models/model_conditions.yaml` for model runs.
+- Rerun of everything: counts unchanged (input 92/0, 89/3; output 114/0, 108/6; replica 45/0, 42/3; enable 15/0,
+  12/3; round trip 39/0, 37/2; exploration 45, 80, 15, 18, 6, 4, 0). Pushed 6b5a4d9.

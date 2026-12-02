@@ -1,0 +1,7 @@
+./scripts/parse_config.py
+Error:  s16_an[0] absorb=2 needs a 115 um wide pad, but gf180_cm_io__asig_in_w3 is 135.0 um wide
+Done with generating project wrapper verilog netlist
+Done with generating padframe verilog netlist
+Done with generating layout Tcl script
+Error:  1 wide pad error(s) (absorb=);  the generated files are not usable.
+make: *** [Makefile:82: config] Error 1

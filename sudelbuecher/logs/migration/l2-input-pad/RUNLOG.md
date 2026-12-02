@@ -17,3 +17,80 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
 - Wrote `docs/migration/l2-input-pad/FLOORPLAN.md`: proposal 1 = amplifier block `s2d_core` beside the pad (slot or core
   margin), pad keeps CDM block + clamp gate ties + `ana` pin at the core edge. Pushed `claude/l2-input-pad`.
 - Assumption to keep moving: build `s2d_pad_in` (pad + ties, needed in every option) first, then `s2d_core` 70 um wide.
+
+## 2026-12-01 18:00-18:25 UTC: s2d_pad_in, s2d_core started
+
+- `s2d_pad_in` (`macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_pad_in.py`): pad + `rtie_pair`, ng/pg stub joins,
+  ties to the DVDD/DVSS rails, `ana` riser. First Magic LVS failed: Magic keeps a subcell's rail labels as
+  hierarchical non-port names, so the rail bands stayed apart; fixed by lifting the pad's labels into the top cell.
+  Then KLayout DRC 743 rules 0 items, all decks only PL.8/DCF.1a; netgen "Circuits match uniquely"; negative tests
+  open_pg / short fail; contact check (`check_pad_contacts.py`) PASS. Pushed `6e59537`.
+- Contact check first failed on DVDD/DVSS because they are several rail bands each; rewritten to compare net by net.
+- `gen_prims.py`: `pmos_unit_array6_g56` (56 um channel for the jogs to `deg_r6_ab`), `pmos_s2d_ip` (IP 1/50): DRC 0, LVS match.
+- `build_core.py` (s2d_core beside the pad) written, not run: superseded at 22:32 (wide pads, below).
+
+## 2026-12-01 22:32 UTC: resumed after the pause; plan changed by the coordinator
+
+- Wide pads (155 x 350 um, COMMON_RULES section 2 "Wide pads"): the whole amplifier goes into the pad, `ana` pin and
+  s2d_core split dropped. Merged `migration` @ 285e3be. Chat log exported (owner's request of 18:08).
+
+## 2026-12-01 22:35-23:10 UTC: wide pad, whole amplifier in the pad
+
+- Floorplan (FLOORPLAN.md section 0, pushed 705ee18): strips EL / EH 35.75 x 282 um and the pad part. Findings: D0 is
+  split on Metal2 by the bond-pad strap (x 36.5-38.5), so no full-width sink array there; Metal1/Metal2 cross the
+  pad's left edge only at y 325-350, the right edge not at all; 17 full-width Metal3 gaps between the rail bands
+  plus a band at y 66-69.5 (gap scan: Metal3 region of the w4_4 pad, wire 0.38 um with 0.28 um space, x -39.5..114.5).
+- Asked l1-nmos-arrays for a sink form <= 35 um; meanwhile generated `nsink_s2d_9x2` (35.26 x 91.73) with their
+  generator (`nsink_s2d_pad(rows=9, cols=2)`): KLayout DRC/LVS, Magic DRC, netgen all PASS.
+- gen_prims.py: `pmos_unit_array4_g53`, `pmos_unit_array2_g50` (jog channels), `deg_r2_ab` (l1-passives `deg_r.py
+  --units 2 --ab --dummies 1`, all checks PASS), `pmos_s2d_ip`.
+- build_pad_wide.py: placement DRC clean first; routing iterations: corridor allocation order (left-edge order works),
+  IP abutted to the 2-unit array and turned so en_b is low (EH corridor 13 tracks beside IP), tree turned 90 degrees
+  (8 -> 16 tracks), sink taps by search (bus, corridor position, gap per net).
+- DRC rounds: 8 items (coincident vias in a resistor jog; strap ending at a ring notch; riser 0.25 um from the pad's
+  DVDD strap) -> 0.
+- LVS rounds: (1) pfet_03v3 extracted for the input tubs: subcells without Dualgate (coordinator's rule of 18:09)
+  -> flatten the primitives into the top cell; (2) a strap over BPC's drain strip shorted DVDD and vbpc (found with
+  check_conn.py: a text with the intended net on every wire, gut_pad extraction); (3) pd switches: pin lines stop
+  0.9-1.7 um short of the cell edge and the ring's east side ends at 6.3 um -> stubs start at the label points,
+  strap at 5 um. Then Magic+netgen "Circuits match uniquely", 97 devices, 40 nets.
+- Final checks (`run_checks.sh`, copies in wide/): DRC 743 rules 0 items; all decks DCF.1a 5, PL.8 1, M1.4 1, M2.4 1
+  (die coverage); LVS match; contact check PASS with `--internal ana`; check_conn 0 opens 0 shorts. Pushed 6cd311b.
+- PEX: pex_magic.sh (Magic, C and coupling C, no R): 592 capacitors. Deck at typical corner (deck_typ.py) on the
+  extracted netlist (--model pex) and on the source netlist (--model src) started 23:10.
+
+## 2026-12-01 23:10-24:00 UTC: deck at the typical corner, extracted layout against source netlist
+
+- `scripts/layout/deck_typ.py` -> `verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml` (g1-test-decks' deck,
+  corners typical / 27 C, Monte Carlo parameters left out). Models `pex` (*@include of the extracted netlist) and
+  `src` (*@include of the source netlists + pad). `run_deck.py ... --model pex|src --tag typ`.
+- First PEX run: DC operating point did not converge: the pad's three Metal2 label pieces at the core edge are
+  nodes with capacitors only. pex_magic.sh now gives every capacitor-only node 1 TOhm to ground (Rfloat*).
+- Results (`results/{pex_typ,src_typ}/summary.md`, side by side in `docs/migration/l2-input-pad/deck_typ_pex_vs_src.md`,
+  `scripts/sim_l2/compare_decks.py`): both 79 pass / 7 not passed. DC identical to 3-4 digits (gain 1.99935, INL,
+  CM error, ring current 95.6-96.4 uA, input range). Closed-loop BW 7.5 MHz (src) -> 3.85 MHz (pex); PM CM 54.3 deg
+  (src, fails 55) -> 62.0 deg (pex). Both fail INL at 5.0/5.5 V (6.0-6.4 mV > 2 mV) and the input range at 5 V
+  (1.41 V < 1.515 V PROPOSED): design, not layout. src: step test simulation error; pex: enable test error.
+- Enable test on the extracted netlist: ngspice "Timestep too small" at 51 ps (vcm#branch) in every enable row.
+  Not fixed by: removing the caps on vcm, zeroing all caps, gmin, rshunt, hierarchical caps. The same testbench with
+  the extracted netlist without any capacitor runs (scratch run d): enable at 1 us, t1 (output settled) 1.824 us
+  -> 0.82 us, vd_end 0.5002 V, ring current 95.57 uA. Delta debugging over the 592 capacitors started 23:44.
+- Pushed 35fb8a5 (deck results, comparison, SUMMARY.md deck section).
+
+## 2026-12-02 00:00-01:05 UTC: the transient errors, first criteria, SUMMARY
+
+- Enable test on the extracted netlist: `tran 1p 48p` with `save all` fails at 7.5e-17 s already; only the internal
+  currents of the two load capacitors (`cap_nmos_06v0`, PDK model c='...tanh(v(1,2))...', ngspice-47 builds a 1 F
+  auxiliary capacitor and a 1e9 controlled source) move: cc_moscap -1.1e-4 A next to gc_moscap -1.2e9 A.
+- The source netlist's step test (deck run of 23:25) fails the same way ("Timestep too small", vcm#branch, at
+  2.4-3.0 us). Linear 0.22 pF in place of the two MOS capacitors: both tests run (scratch logs in
+  `wide/transient_diag/`). method=trap and cshunt do not help. Delta-debugging over the wiring capacitors stopped
+  (cause found).
+- Diagnostic deck run, models `pexlin` / `srclin` (`scripts/sim_l2/lincl.py`), `-p enable_params tran_params`:
+  every row passes; enable 0.576-0.904 us (pex) / 0.577-0.597 us (src), limit 3 us; step rise 91 / 47 ns,
+  settling 194-197 / 99-101 ns, CM deviation 31.8-41.2 / 23.6-33.8 mV (limit 50). Not an acceptance result.
+- SUMMARY.md: first criteria 1 (headroom at 3.0 V: range 1.080-1.189 V, swing 0.976-1.284 V, passes) and 3 (fault
+  cases: only the pad's diodes conduct; the 1752 / 3932 A of the "DVDD held at 0 V through 1 mOhm" case is the
+  testbench's missing source resistance), open problems rewritten; BACKANNOTATION.md item 6 now nsink_s2d_el.
+  Pushed d290e00.
+- Chat log re-exported (the exporter follows the transcript across the compaction: all turns from 18:48).

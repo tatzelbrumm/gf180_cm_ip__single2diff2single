@@ -89,3 +89,44 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   37.25 x 137.0 um, x 2.5-39.75. Pushed `c36e949`, reported.
 - 17:28 A command of mine wrote a stray file `/tmp_merge_out` (git merge output) at the container root; its removal
   was blocked by the safety check and is left to the owner (harmless, ephemeral container).
+- 17:51 Coordinator (info): h-harness fixed the harness views' core pins (point labels -> rectangle labels, `aeab8ef`
+  in my `make_harness_views.py`); merged `migration` (fast-forward to 8150f4f), pushed.
+- 18:04 Coordinator, from h-harness: our pads fail the harness's pad-frame LVS at cell level (in 12 vs 10 nets, out
+  13 vs 11): the plain extraction leaves the rail bands as separate ports. Reproduced with `scripts/rail_groups.py`
+  (KLayout connectivity, no substrate): DVDD 4 groups, DVSS 3, VDD 2, VSS 1, both pads. Fix in
+  `make_pad_layouts.py` step 4: three vertical Metal2 straps in the top cell with Via2 under their own net's bands
+  (VDD left edge, DVDD and DVSS right edge, outside the free zone). First DRC: `V2.4a` 5 (vias where the DVDD bands
+  have notches near x 72.5); vias now placed only where Metal3 covers them by 0.06 um (DVDD 76 -> 70 vias). Then:
+  RAILS_JOINED in all four layouts; `lvs_magic.sh` got `NOTOPPORTS=0` (plain extraction): ports once each, netgen match
+  for defaults, variants and harness views (`outputs/straps_plain_*.lvs.out`, `outputs/harness_*.lvs.out`); the
+  pre-strap layout in that mode gives DVDD x4, DVSS x3, VDD x2; notopports and xschem-netlist LVS still match; DRC
+  `PL.8` + `DCF.1a` only on all six GDS (`outputs/drc_summary.txt`); gut_pad contact check identical before/after the
+  straps and for the move. Harness views regenerated (round trip identical, edge check ok). Pushed `0615202`, told
+  the coordinator and h-harness.
+- 22:15 Coordinator: new task after the pause, wide pads (COMMON_RULES section 2 "Wide pads", `migration` 4dce405; study
+  `docs/migration/padframe-fillers/REPORT.md` on `claude/padframe-fillers`). Merged `migration`; read the decision and
+  the report (extension at pad-local x > 75, rails-only PDK filler copies, prototype `_w` cell).
+- 22:25 `make_pad_layouts.py --wide n10[,n5]`: rails-only `gf180_cm_io__fill10_rails` / `__fill5_rails` from the PDK GDS
+  (layers 42/0 40/0 46/0 41/0 81/0; XOR 0 against `gf180mcu_ocd_io__fill10`), placed at x 75.., PR boundary replaced
+  by 0 0 75+W 350 (first run added a second boundary; the fork's edge check showed two, fixed), cell renamed `_w`.
+  First pair `--wide 5` (125 um). Checks: RAILS_JOINED; LVS match both modes (`outputs/wide_plain_*.lvs.out`); DRC only
+  coverage rules, now also `DCF.1b`, `M1.4`, `M2.4` (cell density with the empty extension; `outputs/wide_drc_summary.txt`);
+  contact check 75 vs 125 um identical. `free_zone.py` got edge margins (2 um devices, 0.5 um metal at the side edges):
+  extension 45.75 x 282 um device rectangle. Harness views with `_w` cells (`FIXED_BBOX`/LEF width from the PR
+  boundary); shared sub-cells first pointed to the wide GDS (Magic keeps the last read) -> wide pads read first, so the
+  75 um views stay byte-identical and self-contained; round trips identical for all four from another directory;
+  the fork's edge/abutment checks reject `_w` only for the width. Pushed `d1c6569`, told the coordinator.
+- 22:26 Coordinator, three messages (owner's correction 22:25): the widening is SYMMETRIC, whole fill10 stripes only,
+  n = 4 per side for both pads, 155 x 350 um, abutment (-10n,0,75+10n,350) as padframe-fillers' `make_wide_pad.py`
+  (fork_patches/0001 on `claude/padframe-fillers`). My one-sided `d1c6569` crossed with it.
+- 22:40 `make_pad_layouts.py --wide n` rewritten (n stripes each side, cell `<pad>_w<n>_<n>`, no fill5); one-sided
+  files removed (`git rm`). n = 4: RAILS_JOINED, LVS match both modes, DRC only coverage rules (`DCF.1a` x3 now),
+  contact check identical; room: two strips 35.75 x 282 um. Harness views with `_w4_4` (ORIGIN 40 0, SIZE 155 x 350);
+  round trips identical; fork patch 0001 applied to a scratch copy of the fork: edge check `--absorb 4,4` ok, abutment
+  check WIDE 4+4 CUSTOM_OK (`outputs/wide_abutment_check_patched.txt`). Ran the patch's `make_wide_pad.py` on my 75 um
+  views and XORed against my `_w4_4`: its build loses ESD_MK (24/5, 2754 um2) and turns three 36/10 boxes into Metal2,
+  because it strips GDS_* of the top cell; reported. Pushed `f007ef2`.
+- 22:31 Coordinator, owner: keep the one-sided commits (d1c6569 stays; nothing was reverted or rewritten) and keep the
+  one-sided option in `make_pad_layouts.py`; the symmetric pair is the default. Restored the d1c6569 code as
+  `--wide-onesided n10[,n5]` (cell `<pad>_w`); `--wide` takes `n` or `lo,hi`. Flat XOR: `--wide 4` = committed
+  `_w4_4`, `--wide-onesided 5` = d1c6569's `_w`, both pads, identical. Pushed `8484f13`, reported.

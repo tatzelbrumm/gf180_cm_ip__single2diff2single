@@ -100,3 +100,15 @@ One `[file](file)` + one sentence per log. The logs are made with [`export_chatl
 
 [2026-12-01_opus_migration_g2-output-pad.md](2026-12-01_opus_migration_g2-output-pad.md)
 : Migration session g2-output-pad (`docs/launch/G2_output_pad_TASK.md` on `migration`): the output pad in 6 V devices (6 V netlist, DEVICES.md, the impact-ionization sign flip of the loop gain above 4.8 V and its cascode fix, draft xschem sheets verified by netlisting back, acceptance runs over corners, the en_3v3-low-alone disable, tails L 4 and the pad cell's replica legs, the area decision basis AREA_OPTIONS.md, the vcm window). Design on branch `claude/g2-output-pad`, notes `../logs/migration/g2-output-pad/`.
+
+[2026-12-01_opus_migration_padframe-fillers.md](2026-12-01_opus_migration_padframe-fillers.md)
+: Migration session padframe-fillers (`docs/launch/PADFRAME_FILLER_TASK.md` on `migration`): feasibility of wider custom pads absorbing the harness pad-frame fillers (filler inventory of all 80 pads, a 170 um wide prototype pad through make padframe/wrappers of the fork, required script changes, slot 15 transmitter cells, area for slot 16). Report on branch `claude/padframe-fillers`, notes `../logs/migration/padframe-fillers/`.
+
+[2026-12-01_opus_migration_l2-input-pad.md](2026-12-01_opus_migration_l2-input-pad.md)
+: Migration session l2-input-pad (`docs/launch/L2_integration_TASK.md` on `migration`): integration layout of the input pad: fit check (primitives 12805 um2 against 7960 free in the 75 um pad), s2d_pad_in (gutted pad + clamp gate ties, DRC/LVS/contact check), then the wide pad (155 um) with the whole amplifier (DRC clean, LVS match, contacts PASS, Magic extraction, typical deck on extracted and source netlist; transient errors traced to the `cap_nmos_06v0` load model). Design on branch `claude/l2-input-pad`, notes `../logs/migration/l2-input-pad/`.
+
+[2026-12-01_opus_migration_l2-output-pad.md](2026-12-01_opus_migration_l2-output-pad.md)
+: Migration session l2-output-pad (`docs/launch/L2_integration_TASK.md` on `migration`): integration layout of the output pad: fit check (13910 um2 of primitives against 7960 free in the 75 um pad), split A1 at the fold nodes (dropped), then the wide pad (155 um) with the whole amplifier; grid router `scripts/l2_output_pad/`. Design on branch `claude/l2-output-pad`, notes `../logs/migration/l2-output-pad/`.
+
+[2026-12-01_opus_migration_l2-slot.md](2026-12-01_opus_migration_l2-slot.md)
+: Migration session l2-slot (`docs/launch/L2_integration_TASK.md` on `migration`): integration layout of the slot circuits under the `papst_text` art (Metal4 shield, bandgap and replica placement, grid router `scripts/l2_slot/`). Design on branch `claude/l2-slot`, notes `../logs/migration/l2-slot/`.
