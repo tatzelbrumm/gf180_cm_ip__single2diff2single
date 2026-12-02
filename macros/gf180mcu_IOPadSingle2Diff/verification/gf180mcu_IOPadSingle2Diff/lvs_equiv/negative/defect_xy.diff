@@ -1,0 +1,4 @@
+304c304
+< Xa4 outn y a4_u2_sa vcm x a4_u2_sb ana y a4_u0_sa vref x a4_u0_sb vref x a4_u1_sb ana y a4_u1_sa outp x a4_u3_sb vcm y a4_u3_sa DVDD vbp pmos_unit_array4_g53
+---
+> Xa4 outn y a4_u2_sa vcm x a4_u2_sb ana x a4_u0_sa vref y a4_u0_sb vref x a4_u1_sb ana y a4_u1_sa outp x a4_u3_sb vcm y a4_u3_sa DVDD vbp pmos_unit_array4_g53
