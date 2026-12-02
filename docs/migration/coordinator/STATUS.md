@@ -158,3 +158,10 @@ sink width that 3,3 would need. Modified rail cells get the suffix `_w4_4` (PDK 
 output clamps release ~0.3 us after the bias. Full enable set passes: glitch_min -255..-2 mV (limit -400), t_on
 1.04..1.40 us (limit 5). Typical gain 0.5000, I_Q 198..236 uA, PM 76..77 deg. Deck parts p2..p4 still running.
 Acceptance rerun and merge after the deck.
+
+**2026-12-02 04:10 UTC.** l2-input-pad (`claude/l2-input-pad`): delivered pad 155 um (absorb 4,4) on
+`gf180_cm_io__asig_in_wr4_4` with the tap ring at the wide edges; DRC 0, LVS match (97 devices / 40 nets). Compaction
+cannot go below 4 stripes per side: 3,3 needs a sink <= 25 um wide (l1-nmos-arrays) and two-row tails/cascodes
+(owner decision, not started). The asymmetric 145 um attempt is kept, unfinished. Typical deck rerunning with the
+fixed 0.5 pF load (g1 template fix). g2-input-pad asked to recheck its typical numbers against that fix.
+l2-slot resumed (was paused for the quota): layout move, BACKANNOTATION.md, extraction, bandgap, art merge.
