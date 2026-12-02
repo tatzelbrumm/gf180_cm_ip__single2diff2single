@@ -1,0 +1,8 @@
+# Render-only rc for the project top and the testbenches (render_sheet.sh): the slot rc plus the pad, top and testbench
+# directories. The repository's schematic/xschem/xschemrc is the one for work and netlisting; with xschem's GUI under
+# xvfb it waits on a dialog, so the renders use this one.
+source [file dirname [info script]]/../../macros/slot_16/schematic/xschem/xschemrc
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../macros/gf180mcu_IOPadSingle2Diff/schematic/xschem]
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../macros/gf180mcu_IOPadDiff2Single/schematic/xschem]
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../schematic/xschem]
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../testbenches/xschem]

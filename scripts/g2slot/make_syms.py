@@ -32,11 +32,21 @@ SYMS = {
                  "s16_mode: mode decoder of slot 16 (glue gates on vdd_3v3)"),
     "s16_ls5": (f"{xs.ROOT}/macros/s16_ctrl/netlist/source/s16_ctrl.spice", "s16_ctrl", None, {}, {},
                 "s16_ls5: 3.3 V -> vdd_5v0 shift with out / out_b (level_shift_5v)"),
+    "gf180_cm_ip__single2diff2single": (f"{xs.ROOT}/netlist/source/gf180_cm_ip__single2diff2single.spice", "@top", None, {},
+                                        {"s16_an_0": "R", "s16_an_1": "R", **{f"dig_out{i}": "R" for i in range(12)}},
+                                        "gf180_cm_ip__single2diff2single: project top, slot 16 with its two analog pads"),
+    "slot_16": (f"{xs.ROOT}/macros/slot_16/netlist/source/slot_16.spice", "slot_16", None, {},
+                {**{p: "R" for p in ("s16_an_0_outp", "s16_an_0_outn", "s16_an_0_vcm", "s16_an_0_vref", "s16_an_0_iref",
+                                     "s16_an_0_en_3v3", "s16_an_0_en_3v3_b", "s16_an_1_vinp", "s16_an_1_vinn", "s16_an_1_vref",
+                                     "s16_an_1_iref", "s16_an_1_en_3v3", "s16_an_1_en_3v3_b")},
+                 **{f"dig_out{i}": "R" for i in range(12)}},
+                "slot_16: slot 16 (references, distribution, replica bias, control)"),
     "s16_ctrl": (f"{xs.ROOT}/macros/s16_ctrl/netlist/source/s16_ctrl.spice", "s16_ctrl", None, {}, {},
                  "s16_ctrl: enable, mode decode and switch matrix of slot 16"),
 }
-SUPPLY_TOP = {"vdd", "vdd3", "vdd5", "vddh"}
-SUPPLY_BOT = {"vss", "vssh"}
+PITCH = {"slot_16": 40}   # pin spacing where 20 crowds the wires of the sheet that places the symbol
+SUPPLY_TOP = {"vdd", "vdd3", "vdd5", "vddh", "vdd5v0", "vddd", "vdd_3v3", "vdd_5v0"}
+SUPPLY_BOT = {"vss", "vssh", "vss5v0", "vss3v3", "vss_3v3", "vss_5v0"}
 OUTS = {"vpg", "vpc", "vcm", "vref", "ni", "vbp", "vbnc", "out", "out_b", "iout0", "iout1", "iout2", "ivcm_o",
         "en", "ld", "lx", "sb", "bd", "rc", "oa", "bs", "en_3v3", "en_3v3_b", "en5", "en5_b", "oa5", "oa5_b", "bg5",
         "bg5_b", "bs5", "bs5_b", "outp", "outn", "bus0", "bus1", "vcm_pad", "vref_pad", "iout0", "ivcm"}
@@ -99,11 +109,12 @@ def write(cell):
                 pos[p] = ((-W - 20) if s == "L" else (W + 20), y0 + 20 * i)
                 H = max(H, abs(y0 + 20 * i) + 20)
     else:
-        W = 80 if cell != "s16_ctrl" else 100
-        H = max(nl, nr) * 10 + 20
+        pitch = PITCH.get(cell, 20)
+        W = {"s16_ctrl": 100, "slot_16": 140, "gf180_cm_ip__single2diff2single": 140}.get(cell, 80)
+        H = max(nl, nr) * pitch // 2 + 20
         for s in "LR":
             for i, p in enumerate(sides[s]):
-                pos[p] = ((-W - 20) if s == "L" else (W + 20), -H + 20 + 20 * i)
+                pos[p] = ((-W - 20) if s == "L" else (W + 20), -H + 20 + pitch * i)
     for s, sgn in (("T", -1), ("B", 1)):
         for i, p in enumerate(sides[s]):
             pos[p] = (40 * i - 20 * (len(sides[s]) - 1), sgn * (H + 20))
@@ -131,7 +142,7 @@ def write(cell):
     L.append(f"P 4 5 {-W:g} {-H:g} {W:g} {-H:g} {W:g} {H:g} {-W:g} {H:g} {-W:g} {-H:g} {{}}")
     L.append(f"T {{@symname}} {-W + 10:g} {H + 4:g} 0 0 0.25 0.25 {{}}")
     L.append(f"T {{@name}} {W - 20:g} {-H - 20:g} 0 0 0.2 0.2 {{}}")
-    out = f"{xs.ROOT}/macros/{d}/schematic/xschem/{cell}.sym"
+    out = f"{xs.ROOT}/schematic/xschem/{cell}.sym" if d == "@top" else f"{xs.ROOT}/macros/{d}/schematic/xschem/{cell}.sym"
     open(out, "w").write("\n".join(L) + "\n")
     xs._cache.clear()
     return out

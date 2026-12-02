@@ -4,6 +4,8 @@ set PDK_ROOT $env(PDK_ROOT)
 append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library/devices
 append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library
 append XSCHEM_LIBRARY_PATH :$PDK_ROOT/gf180mcuD/libs.tech/xschem
+# this directory (slot_16.sym), when sourced from the project top's rc
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]]
 append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../oa_core_pd/schematic/xschem
 append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../bg_core_pd/schematic/xschem
 append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../bias_dist_pd/schematic/xschem
