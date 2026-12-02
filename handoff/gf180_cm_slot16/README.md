@@ -4,8 +4,8 @@ Built in `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/h-harness
 by `scripts/harness/build_handoff.py` (session `h-harness` of the gf180mcuD migration). It has the layout of the
 delivery repository `tatzelbrumm/gf180_cm_slot16` and replaces its content there (the owner pushes).
 
-**State (2026-12-02, harness run 7):** the real slot 16: `final/gds/slot_16.gds` is `macros/slot_16/layout/klayout/slot_16.gds`
-of the design repository (`migration`, the slot of `l2-slot`: references, distribution, replica bias, control row under the
+**State (2026-12-02, harness run 8; frozen wide-pad version):** the real slot 16: `final/gds/slot_16.gds` is `macros/slot_16/layout/klayout/slot_16.gds`
+of the design repository (`migration` @ `457c21d`, the slot of `l2-slot` `7a1a93e` with the control row laid out from the schematic: references, distribution, replica bias, control row under the
 `papst_text` art, Metal4 shield, pad nets), byte for byte; the two real custom pads `gf180mcu_IOPadSingle2Diff` (input, at
 `s16_an[0]`) and `gf180mcu_IOPadDiff2Single` (output, at `s16_an[1]`), each 155 x 350 um, absorbing 4 + 4 `fill10` stripes
 of the pad frame with their own rails (`absorb=4,4`), bond pad where the 75 um pad had it.
@@ -37,7 +37,7 @@ written by `scripts/harness/make_readme_table.py`.
 <!-- PROVENANCE BEGIN -->
 | file here | sha256 (of the file here) | made from (repository @ commit, path) | how |
 |---|---|---|---|
-| `final/gds/slot_16.gds` | `4da547608c4f7b22e34c728348e964c6a143af52f61fc4a3fac2953e35c8b993` | `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `855669a`, `macros/slot_16/layout/klayout/slot_16.gds` | byte copy |
+| `final/gds/slot_16.gds` | `52d88cd71877f2e896f4cb07c965029c00c42000e52dec55f51a9713c743bf73` | `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `f78d2ac`, `macros/slot_16/layout/klayout/slot_16.gds` | byte copy |
 | `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.gds.gz` | `c02840bd459d0ee71fd9d6256e1aaaec2202e3a4b6b27a4fbf42f515a3d15193` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views_both/gds/gf180mcu_IOPadDiff2Single.gds` | gzip -9, mtime 0, no name |
 | `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.lef` | `d180cc8081b7fe7a7e9099eb55ed8dd3dcc809f1a88936c190afd4e43404b1d2` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views_both/lef/gf180mcu_IOPadDiff2Single.lef` | byte copy |
 | `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.spice` | `b603c6b30266183e059d386aa63238b9a884b5dbc78e00e94cf5051904fcbaac` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views_both/spice/gf180_cm_io.spice` | header comment lines + .subckt gf180mcu_IOPadDiff2Single block |
