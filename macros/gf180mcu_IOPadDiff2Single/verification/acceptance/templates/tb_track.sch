@@ -59,7 +59,7 @@ save v(pad) v(vref) v(dp) i(VDVDD) @b.xir.bout[i] CACE\{probe_ip\}
 op
 let Iref = @b.xir.bout[i]
 let Iio = -i(VDVDD)
-let IqP = abs(CACE\{probe_ip\})
+let IqP = CACE\{probe_kp=1\} * abs(CACE\{probe_ip\})
 set s_iref = $&Iref
 set s_iio = $&Iio
 set s_iqp = $&IqP
