@@ -228,3 +228,13 @@ shows the first run's swing (-1.368 V) for the tracking rows; g1-test-decks to r
 
 Coordinator rerun: pad_ref_rb ideal 45/0, wrong 41/4 (now 10 % low; vcm below 1.03 V), g2slot 43/2 (Ib only, owner);
 round trip designsrc ac + tracking (ideal and slot reference) 23/0. Merge conflict-free.
+
+## 2026-12-02 11:00 UTC: l2-output-pad final pad (`claude/l2-output-pad`, 2 Dec 10:30) + l1-nmos-arrays BN fix — ACCEPTED, merged
+
+Coordinator rerun in a clean worktree: `make_pad_wr.py 4 4`, `cells.py`, `check_all.sh` (rebuild, routing complete):
+DRC only DCF.1a 5, PL.8, M1.4, M2.4; connectivity no open / short (49 nets); Magic/netgen LVS MATCH; `lvs_equiv.py`
+(structural reference vs back-annotated schematic): "Circuits match uniquely"; `esd_contacts.py` PASS (16500, XOR 0);
+fork edge check (`wide-custom-pads-cm`, `--pins --absorb 4,4`) EDGE_SUMMARY ok (2 Metal2 warnings as for the input
+pad); rebuild XOR 0 against the committed GDS, one top cell; `iq_trace.py`: layout devices 198.9 / 205.9 / 237.0 uA
+vs schematic 198.4 / 205.4 / 236.5 uA (3.0 / 3.3 / 5.5 V). Not rerun: extraction + sims, fail-safe, stress.
+l1-nmos-arrays `nmirror_tree_pad` (BN one 6 um finger) merged with it. Open for g2-output-pad: BACKANNOTATION 1, 2.
