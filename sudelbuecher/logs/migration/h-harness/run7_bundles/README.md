@@ -18,4 +18,5 @@ git fetch --tags <final stage>/chipalooza_logs.bundle      # the final stage als
 git push origin chipalooza_artifacts_run7 custom_padframe_run7_tree chipalooza_logs   # plus the tag, no force
 ```
 
-Stages (fetch in this order): none yet. Two earlier stage1-gds were withdrawn (10:55: slot re-pin error; 11:15: output pad before its DVSS/VSS separation); run 7 reran from config at 11:06 UTC with migration's output pad.
+Stages (fetch in this order; two earlier stage1-gds were withdrawn):
+- `stage1-gds` (11:25 UTC; run reran from config at 11:06 UTC with migration's output pad): GDS packed, config to gds-final, custom pad checks, chip and slot checked; extract-top, lvs-top, pad-frame and frame LVS, drc-final running.
