@@ -1,5 +1,5 @@
 * slot_16, flat (layout subcells without a counterpart are flattened by the deck's align)
-.subckt slot_16 s16_an_0_outp s16_an_0_outn s16_an_0_vcm s16_an_0_vref s16_an_0_iref s16_an_0_en_3v3 s16_an_0_en_3v3_b s16_an_1_vinp s16_an_1_vinn s16_an_1_vref s16_an_1_iref s16_an_1_en_3v3 s16_an_1_en_3v3_b analog_bus3 analog_bus2 analog_bus1 analog_bus0 vbias ibias0 ibias1 dig_out[0] dig_out[1] dig_out[2] dig_out[3] dig_out[4] dig_out[5] dig_out[6] dig_out[7] dig_out[8] dig_out[9] dig_out[10] dig_out[11] dig_in[0] dig_in[1] dig_in[2] dig_in[3] dig_in[4] dig_in[5] dig_in[6] dig_in[7] dig_in[8] dig_in[9] dig_in[10] dig_in[11] dig_in[12] dig_in[13] dig_in[14] dig_in[15] dig_in[16] dig_in[17] dig_in[18] dig_in[19] dig_in[20] dig_in[21] dig_in[22] dig_in[23] reset enable clk vdd_3v3 vss_5v0 vdd_5v0 vss_3v3
+.subckt slot_16 s16_an_0_outp s16_an_0_outn s16_an_0_vcm s16_an_0_vref s16_an_0_iref s16_an_0_en_3v3 s16_an_0_en_3v3_b s16_an_1_vinp s16_an_1_vinn s16_an_1_iref analog_bus3 analog_bus2 analog_bus1 analog_bus0 vbias ibias0 ibias1 dig_out[0] dig_out[1] dig_out[2] dig_out[3] dig_out[4] dig_out[5] dig_out[6] dig_out[7] dig_out[8] dig_out[9] dig_out[10] dig_out[11] dig_in[0] dig_in[1] dig_in[2] dig_in[3] dig_in[4] dig_in[5] dig_in[6] dig_in[7] dig_in[8] dig_in[9] dig_in[10] dig_in[11] dig_in[12] dig_in[13] dig_in[14] dig_in[15] dig_in[16] dig_in[17] dig_in[18] dig_in[19] dig_in[20] dig_in[21] dig_in[22] dig_in[23] reset enable clk vdd_3v3 vss_5v0 vdd_5v0 vss_3v3
 XXa_Xc_P0 Xa/Xc/vpg_oa Xa/Xc/vpg_oa vdd_5v0 vdd_5v0 pfet_06v0 W=4u L=4u nf=1
 XXa_Xc_P0C Xa/Xc/vpc_oa Xa/Xc/vpc_oa Xa/Xc/vpg_oa vdd_5v0 pfet_06v0 W=1u L=1u nf=1
 XXa_Xc_P8 Xa/Xc/c8 Xa/Xc/vpg_oa vdd_5v0 vdd_5v0 pfet_06v0 W=32u L=4u nf=8
@@ -26,10 +26,10 @@ XXa_Xc_PS1 s16_an_0_iref n_en5_b Xa/d1 vdd_5v0 pfet_06v0 W=4u L=1u nf=1
 XXa_Xc_PO2 Xa/Xc/co2 Xa/Xc/vpg_oa vdd_5v0 vdd_5v0 pfet_06v0 W=80u L=4u nf=20
 XXa_Xc_POC2 Xa/d2 Xa/Xc/vpc_oa Xa/Xc/co2 vdd_5v0 pfet_06v0 W=20u L=1u nf=5
 XXa_Xc_PS2 s16_an_1_iref n_en5_b Xa/d2 vdd_5v0 pfet_06v0 W=4u L=1u nf=1
-XXa_Xc_TSN Xa/vpc_bg n_selbg Xa/vpcl vss_5v0 nfet_06v0 W=1u L=1u nf=1
-XXa_Xc_TSP Xa/vpc_bg n_selbg_b Xa/vpcl vdd_5v0 pfet_06v0 W=1u L=1u nf=1
-XXa_Xc_SPU Xa/vpcl n_selbg vdd_5v0 vdd_5v0 pfet_06v0 W=1u L=1u nf=1
-XXa_Xc_SPG Xa/vpg_bg n_bg5 vdd_5v0 vdd_5v0 pfet_06v0 W=1u L=1u nf=1
+XXa_Xc_TSN Xa/vpc_bg n_bs5 Xa/vpcl vss_5v0 nfet_06v0 W=1u L=1u nf=1
+XXa_Xc_TSP Xa/vpc_bg n_bs5_b Xa/vpcl vdd_5v0 pfet_06v0 W=1u L=1u nf=1
+XXa_Xc_SPU Xa/vpcl n_bs5 vdd_5v0 vdd_5v0 pfet_06v0 W=1u L=1u nf=1
+XXa_Xc_SPG Xa/vpg_bg n_en5 vdd_5v0 vdd_5v0 pfet_06v0 W=1u L=1u nf=1
 XXa_Xc_TGN Xa/Xc/iout0 n_en5 Xa/Xc/ni vss_5v0 nfet_06v0 W=1u L=1u nf=1
 XXa_Xc_TGP Xa/Xc/ni n_en5_b Xa/Xc/iout0 vdd_5v0 pfet_06v0 W=1u L=1u nf=1
 XXa_Xc_TDN Xa/Xc/ni n_en5_b vss_5v0 vss_5v0 nfet_06v0 W=1u L=1u nf=1
@@ -62,11 +62,11 @@ XXa_Xb_PA Xa/Xb/ca Xa/vpg_bg vdd_5v0 vdd_5v0 pfet_06v0 W=24u L=4u nf=4
 XXa_Xb_PAC Xa/Xb/g Xa/vpc_bg Xa/Xb/ca vdd_5v0 pfet_06v0 W=12u L=1u nf=2
 XXa_Xb_NA Xa/Xb/g Xa/Xb/g Xa/Xb/ea vss_5v0 nfet_06v0 W=10u L=10u nf=2
 XXa_Xb_NB Xa/vpc_bg Xa/Xb/g Xa/Xb/eb vss_5v0 nfet_06v0 W=10u L=10u nf=2
-XXa_Xb_MS1A Xa/Xb/ms1m n_bg5_b vdd_5v0 vdd_5v0 pfet_06v0 W=0.36u L=30u nf=1
-XXa_Xb_MS1B Xa/Xb/ks_bg n_bg5_b Xa/Xb/ms1m vdd_5v0 pfet_06v0 W=0.36u L=30u nf=1
+XXa_Xb_MS1A Xa/Xb/ms1m n_en5_b vdd_5v0 vdd_5v0 pfet_06v0 W=0.36u L=30u nf=1
+XXa_Xb_MS1B Xa/Xb/ks_bg n_en5_b Xa/Xb/ms1m vdd_5v0 pfet_06v0 W=0.36u L=30u nf=1
 XXa_Xb_MS2 Xa/Xb/ks_bg Xa/Xb/g vss_5v0 vss_5v0 nfet_06v0 W=10u L=1u nf=1
 XXa_Xb_MS3 Xa/vpg_bg Xa/Xb/ks_bg vss_5v0 vss_5v0 nfet_06v0 W=0.5u L=2u nf=1
-XXa_Xb_SKS Xa/Xb/ks_bg n_bg5_b vss_5v0 vss_5v0 nfet_06v0 W=1u L=1u nf=1
+XXa_Xb_SKS Xa/Xb/ks_bg n_en5_b vss_5v0 vss_5v0 nfet_06v0 W=1u L=1u nf=1
 XXa_Xb_PB0 Xa/Xb/cb0 Xa/vpg_bg vdd_5v0 vdd_5v0 pfet_06v0 W=24u L=4u nf=4
 XXa_Xb_PBC0 Xa/d0 Xa/vpcl Xa/Xb/cb0 vdd_5v0 pfet_06v0 W=12u L=1u nf=2
 XXa_Xb_PB1 Xa/Xb/cb1 Xa/vpg_bg vdd_5v0 vdd_5v0 pfet_06v0 W=24u L=4u nf=4
@@ -195,12 +195,336 @@ XXa_Xb_Q2_6 vss_5v0 vss_5v0 Xa/Xb/e2 pnp_05p00x05p00
 XXa_Xb_Q2_7 vss_5v0 vss_5v0 Xa/Xb/e2 pnp_05p00x05p00
 XXrb_R0 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1.000u r_length=50.000u
 XXrb_R1 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1.000u r_length=50.000u
-XXrb_R2 n_bus0_i analog_bus0 vss_5v0 ppolyf_u_1k_6p0 r_width=1.000u r_length=50.000u
-XXrb_R3 n_bus1_i analog_bus1 vss_5v0 ppolyf_u_1k_6p0 r_width=1.000u r_length=50.000u
-XXrb_R4 n_vcm_pad analog_bus2 vss_5v0 ppolyf_u_1k_6p0 r_width=1.000u r_length=50.000u
-XXrb_R5 n_vref_pad analog_bus3 vss_5v0 ppolyf_u_1k_6p0 r_width=1.000u r_length=50.000u
+XXrb_R2 n_bus0 analog_bus0 vss_5v0 ppolyf_u_1k_6p0 r_width=1.000u r_length=50.000u
+XXrb_R3 n_bus1 analog_bus1 vss_5v0 ppolyf_u_1k_6p0 r_width=1.000u r_length=50.000u
+XXrb_R4 s16_an_0_vcm analog_bus2 vss_5v0 ppolyf_u_1k_6p0 r_width=1.000u r_length=50.000u
+XXrb_R5 s16_an_0_vref analog_bus3 vss_5v0 ppolyf_u_1k_6p0 r_width=1.000u r_length=50.000u
 XXrb_R6 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1.000u r_length=50.000u
 XXrb_R7 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1.000u r_length=50.000u
+MXctrl_XM_XI3_x1__M0 vdd_3v3 dig_in[3] Xctrl/XM_d3_b vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XI3_x1__M1 Xctrl/XM_d3_b dig_in[3] vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XI3_x1__M2 Xctrl/XM_d3_b dig_in[3] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XI3_x1__M3 vss_5v0 dig_in[3] Xctrl/XM_d3_b vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XIE_x1__M0 vdd_3v3 enable Xctrl/XM_en_b vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XIE_x1__M1 Xctrl/XM_en_b enable vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XIE_x1__M2 Xctrl/XM_en_b enable vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XIE_x1__M3 vss_5v0 enable Xctrl/XM_en_b vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XIE2_x1__M0 vdd_3v3 Xctrl/XM_en_b Xctrl/en vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XIE2_x1__M1 Xctrl/en Xctrl/XM_en_b vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XIE2_x1__M2 Xctrl/en Xctrl/XM_en_b vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XIE2_x1__M3 vss_5v0 Xctrl/XM_en_b Xctrl/en vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XNV_x1__M0 Xctrl/XM_XNV/x1/a_28_440# Xctrl/XM_d3_b vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XNV_x1__M1 Xctrl/XM_valid Xctrl/XM_d3_b vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XNV_x1__M2 Xctrl/XM_valid dig_in[4] Xctrl/XM_XNV/x1/a_28_440# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XNV_x1__M3 vss_5v0 dig_in[4] Xctrl/XM_valid vss_5v0 nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XNV_x1__M4 Xctrl/XM_XNV/x1/a_28_440# dig_in[4] Xctrl/XM_valid vdd_3v3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XNV_x1__M5 Xctrl/XM_valid dig_in[4] vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XNV_x1__M6 vdd_3v3 Xctrl/XM_d3_b Xctrl/XM_XNV/x1/a_28_440# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XNV_x1__M7 vss_5v0 Xctrl/XM_d3_b Xctrl/XM_valid vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XAS_x1__M0 vdd_3v3 dig_in[0] Xctrl/XM_s_b vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XAS_x1__M1 vss_5v0 dig_in[0] Xctrl/XM_XAS/x1/a_28_68# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XAS_x1__M2 Xctrl/XM_s_b Xctrl/XM_valid vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XAS_x1__M3 Xctrl/XM_XAS/x1/a_28_68# Xctrl/XM_valid Xctrl/XM_s_b vss_5v0 nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XAS_x1__M4 vdd_3v3 Xctrl/XM_valid Xctrl/XM_s_b vdd_3v3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XAS_x1__M5 Xctrl/XM_s_b Xctrl/XM_valid Xctrl/XM_XAS/x1/a_28_68# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XAS_x1__M6 Xctrl/XM_s_b dig_in[0] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XAS_x1__M7 Xctrl/XM_XAS/x1/a_28_68# dig_in[0] vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XAM_x1__M0 vdd_3v3 dig_in[1] Xctrl/XM_m_b vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XAM_x1__M1 vss_5v0 dig_in[1] Xctrl/XM_XAM/x1/a_28_68# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XAM_x1__M2 Xctrl/XM_m_b Xctrl/XM_valid vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XAM_x1__M3 Xctrl/XM_XAM/x1/a_28_68# Xctrl/XM_valid Xctrl/XM_m_b vss_5v0 nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XAM_x1__M4 vdd_3v3 Xctrl/XM_valid Xctrl/XM_m_b vdd_3v3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XAM_x1__M5 Xctrl/XM_m_b Xctrl/XM_valid Xctrl/XM_XAM/x1/a_28_68# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XAM_x1__M6 Xctrl/XM_m_b dig_in[1] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XAM_x1__M7 Xctrl/XM_XAM/x1/a_28_68# dig_in[1] vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XAF_x1__M0 vdd_3v3 dig_in[2] Xctrl/XM_f_b vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XAF_x1__M1 vss_5v0 dig_in[2] Xctrl/XM_XAF/x1/a_28_68# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XAF_x1__M2 Xctrl/XM_f_b Xctrl/XM_valid vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XAF_x1__M3 Xctrl/XM_XAF/x1/a_28_68# Xctrl/XM_valid Xctrl/XM_f_b vss_5v0 nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XAF_x1__M4 vdd_3v3 Xctrl/XM_valid Xctrl/XM_f_b vdd_3v3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XAF_x1__M5 Xctrl/XM_f_b Xctrl/XM_valid Xctrl/XM_XAF/x1/a_28_68# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XAF_x1__M6 Xctrl/XM_f_b dig_in[2] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XAF_x1__M7 Xctrl/XM_XAF/x1/a_28_68# dig_in[2] vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XAX_x1__M0 vdd_3v3 dig_in[5] Xctrl/XM_x_b vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XAX_x1__M1 vss_5v0 dig_in[5] Xctrl/XM_XAX/x1/a_28_68# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XAX_x1__M2 Xctrl/XM_x_b Xctrl/XM_valid vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XAX_x1__M3 Xctrl/XM_XAX/x1/a_28_68# Xctrl/XM_valid Xctrl/XM_x_b vss_5v0 nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XAX_x1__M4 vdd_3v3 Xctrl/XM_valid Xctrl/XM_x_b vdd_3v3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XAX_x1__M5 Xctrl/XM_x_b Xctrl/XM_valid Xctrl/XM_XAX/x1/a_28_68# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XAX_x1__M6 Xctrl/XM_x_b dig_in[5] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XAX_x1__M7 Xctrl/XM_XAX/x1/a_28_68# dig_in[5] vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XAB_x1__M0 vdd_3v3 dig_in[6] Xctrl/XM_b_b vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XAB_x1__M1 vss_5v0 dig_in[6] Xctrl/XM_XAB/x1/a_28_68# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XAB_x1__M2 Xctrl/XM_b_b Xctrl/XM_valid vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XAB_x1__M3 Xctrl/XM_XAB/x1/a_28_68# Xctrl/XM_valid Xctrl/XM_b_b vss_5v0 nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XAB_x1__M4 vdd_3v3 Xctrl/XM_valid Xctrl/XM_b_b vdd_3v3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XAB_x1__M5 Xctrl/XM_b_b Xctrl/XM_valid Xctrl/XM_XAB/x1/a_28_68# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XAB_x1__M6 Xctrl/XM_b_b dig_in[6] vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XAB_x1__M7 Xctrl/XM_XAB/x1/a_28_68# dig_in[6] vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XIS_x1__M0 vdd_3v3 Xctrl/XM_s_b Xctrl/XM_s vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XIS_x1__M1 Xctrl/XM_s Xctrl/XM_s_b vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XIS_x1__M2 Xctrl/XM_s Xctrl/XM_s_b vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XIS_x1__M3 vss_5v0 Xctrl/XM_s_b Xctrl/XM_s vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XIM_x1__M0 vdd_3v3 Xctrl/XM_m_b Xctrl/XM_m vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XIM_x1__M1 Xctrl/XM_m Xctrl/XM_m_b vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XIM_x1__M2 Xctrl/XM_m Xctrl/XM_m_b vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XIM_x1__M3 vss_5v0 Xctrl/XM_m_b Xctrl/XM_m vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XIX_x1__M0 vdd_3v3 Xctrl/XM_x_b Xctrl/XM_x vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XIX_x1__M1 Xctrl/XM_x Xctrl/XM_x_b vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XIX_x1__M2 Xctrl/XM_x Xctrl/XM_x_b vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XIX_x1__M3 vss_5v0 Xctrl/XM_x_b Xctrl/XM_x vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XIB_x1__M0 vdd_3v3 Xctrl/XM_b_b Xctrl/bs vdd_3v3 pfet_03v3 ad=0.6072p pd=3.64u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XIB_x1__M1 Xctrl/bs Xctrl/XM_b_b vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XIB_x1__M2 Xctrl/bs Xctrl/XM_b_b vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XIB_x1__M3 vss_5v0 Xctrl/XM_b_b Xctrl/bs vss_5v0 nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XT1_x1__M0 vdd_3v3 Xctrl/XM_f_b Xctrl/XM_t1 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XT1_x1__M1 vss_5v0 Xctrl/XM_f_b Xctrl/XM_XT1/x1/a_28_68# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XT1_x1__M2 Xctrl/XM_t1 Xctrl/XM_s_b vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XT1_x1__M3 Xctrl/XM_XT1/x1/a_28_68# Xctrl/XM_s_b Xctrl/XM_t1 vss_5v0 nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XT1_x1__M4 vdd_3v3 Xctrl/XM_s_b Xctrl/XM_t1 vdd_3v3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XT1_x1__M5 Xctrl/XM_t1 Xctrl/XM_s_b Xctrl/XM_XT1/x1/a_28_68# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XT1_x1__M6 Xctrl/XM_t1 Xctrl/XM_f_b vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XT1_x1__M7 Xctrl/XM_XT1/x1/a_28_68# Xctrl/XM_f_b vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XT2_x1__M0 vdd_3v3 Xctrl/XM_f_b Xctrl/XM_t2 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XT2_x1__M1 vss_5v0 Xctrl/XM_f_b Xctrl/XM_XT2/x1/a_28_68# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XT2_x1__M2 Xctrl/XM_t2 Xctrl/XM_s vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XT2_x1__M3 Xctrl/XM_XT2/x1/a_28_68# Xctrl/XM_s Xctrl/XM_t2 vss_5v0 nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XT2_x1__M4 vdd_3v3 Xctrl/XM_s Xctrl/XM_t2 vdd_3v3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XT2_x1__M5 Xctrl/XM_t2 Xctrl/XM_s Xctrl/XM_XT2/x1/a_28_68# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XT2_x1__M6 Xctrl/XM_t2 Xctrl/XM_f_b vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XT2_x1__M7 Xctrl/XM_XT2/x1/a_28_68# Xctrl/XM_f_b vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XT3_x1__M0 vdd_3v3 Xctrl/XM_m Xctrl/XM_t3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XT3_x1__M1 vss_5v0 Xctrl/XM_m Xctrl/XM_XT3/x1/a_28_68# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XT3_x1__M2 Xctrl/XM_t3 Xctrl/XM_f_b vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XT3_x1__M3 Xctrl/XM_XT3/x1/a_28_68# Xctrl/XM_f_b Xctrl/XM_t3 vss_5v0 nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XT3_x1__M4 vdd_3v3 Xctrl/XM_f_b Xctrl/XM_t3 vdd_3v3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XT3_x1__M5 Xctrl/XM_t3 Xctrl/XM_f_b Xctrl/XM_XT3/x1/a_28_68# vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XT3_x1__M6 Xctrl/XM_t3 Xctrl/XM_m vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XT3_x1__M7 Xctrl/XM_XT3/x1/a_28_68# Xctrl/XM_m vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XOLD_x1__M0 Xctrl/XM_XOLD/x1/a_28_440# Xctrl/XM_en_b vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XOLD_x1__M1 Xctrl/ld Xctrl/XM_en_b vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XOLD_x1__M2 Xctrl/ld Xctrl/XM_t1 Xctrl/XM_XOLD/x1/a_28_440# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XOLD_x1__M3 vss_5v0 Xctrl/XM_t1 Xctrl/ld vss_5v0 nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XOLD_x1__M4 Xctrl/XM_XOLD/x1/a_28_440# Xctrl/XM_t1 Xctrl/ld vdd_3v3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XOLD_x1__M5 Xctrl/ld Xctrl/XM_t1 vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XOLD_x1__M6 vdd_3v3 Xctrl/XM_en_b Xctrl/XM_XOLD/x1/a_28_440# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XOLD_x1__M7 vss_5v0 Xctrl/XM_en_b Xctrl/ld vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XOLX_x1__M0 Xctrl/XM_XOLX/x1/a_28_440# Xctrl/XM_en_b vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XOLX_x1__M1 Xctrl/lx Xctrl/XM_en_b vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XOLX_x1__M2 Xctrl/lx Xctrl/XM_t2 Xctrl/XM_XOLX/x1/a_28_440# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XOLX_x1__M3 vss_5v0 Xctrl/XM_t2 Xctrl/lx vss_5v0 nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XOLX_x1__M4 Xctrl/XM_XOLX/x1/a_28_440# Xctrl/XM_t2 Xctrl/lx vdd_3v3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XOLX_x1__M5 Xctrl/lx Xctrl/XM_t2 vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XOLX_x1__M6 vdd_3v3 Xctrl/XM_en_b Xctrl/XM_XOLX/x1/a_28_440# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XOLX_x1__M7 vss_5v0 Xctrl/XM_en_b Xctrl/lx vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XOSB_x1__M0 Xctrl/XM_XOSB/x1/a_28_440# Xctrl/XM_en_b vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XOSB_x1__M1 Xctrl/sb Xctrl/XM_en_b vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XOSB_x1__M2 Xctrl/sb Xctrl/XM_t3 Xctrl/XM_XOSB/x1/a_28_440# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XOSB_x1__M3 vss_5v0 Xctrl/XM_t3 Xctrl/sb vss_5v0 nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XOSB_x1__M4 Xctrl/XM_XOSB/x1/a_28_440# Xctrl/XM_t3 Xctrl/sb vdd_3v3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XOSB_x1__M5 Xctrl/sb Xctrl/XM_t3 vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XOSB_x1__M6 vdd_3v3 Xctrl/XM_en_b Xctrl/XM_XOSB/x1/a_28_440# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XOSB_x1__M7 vss_5v0 Xctrl/XM_en_b Xctrl/sb vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XOBD_x1__M0 Xctrl/XM_XOBD/x1/a_28_440# Xctrl/XM_en_b vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XOBD_x1__M1 Xctrl/bd Xctrl/XM_en_b vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XOBD_x1__M2 Xctrl/bd Xctrl/XM_f_b Xctrl/XM_XOBD/x1/a_28_440# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XOBD_x1__M3 vss_5v0 Xctrl/XM_f_b Xctrl/bd vss_5v0 nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XOBD_x1__M4 Xctrl/XM_XOBD/x1/a_28_440# Xctrl/XM_f_b Xctrl/bd vdd_3v3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XOBD_x1__M5 Xctrl/bd Xctrl/XM_f_b vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XOBD_x1__M6 vdd_3v3 Xctrl/XM_en_b Xctrl/XM_XOBD/x1/a_28_440# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XOBD_x1__M7 vss_5v0 Xctrl/XM_en_b Xctrl/bd vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XORC_x1__M0 Xctrl/XM_XORC/x1/a_28_440# Xctrl/XM_en_b vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XORC_x1__M1 Xctrl/rc Xctrl/XM_en_b vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XORC_x1__M2 Xctrl/rc Xctrl/XM_x Xctrl/XM_XORC/x1/a_28_440# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XORC_x1__M3 vss_5v0 Xctrl/XM_x Xctrl/rc vss_5v0 nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XORC_x1__M4 Xctrl/XM_XORC/x1/a_28_440# Xctrl/XM_x Xctrl/rc vdd_3v3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XORC_x1__M5 Xctrl/rc Xctrl/XM_x vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XORC_x1__M6 vdd_3v3 Xctrl/XM_en_b Xctrl/XM_XORC/x1/a_28_440# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XORC_x1__M7 vss_5v0 Xctrl/XM_en_b Xctrl/rc vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XOOA_x1__M0 Xctrl/XM_XOOA/x1/a_28_440# Xctrl/XM_en_b vdd_3v3 vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XOOA_x1__M1 Xctrl/oa Xctrl/XM_en_b vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXctrl_XM_XOOA_x1__M2 Xctrl/oa Xctrl/bs Xctrl/XM_XOOA/x1/a_28_440# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XOOA_x1__M3 vss_5v0 Xctrl/bs Xctrl/oa vss_5v0 nfet_03v3 ad=0.515p pd=3.03u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XOOA_x1__M4 Xctrl/XM_XOOA/x1/a_28_440# Xctrl/bs Xctrl/oa vdd_3v3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXctrl_XM_XOOA_x1__M5 Xctrl/oa Xctrl/bs vss_5v0 vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XM_XOOA_x1__M6 vdd_3v3 Xctrl/XM_en_b Xctrl/XM_XOOA/x1/a_28_440# vdd_3v3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXctrl_XM_XOOA_x1__M7 vss_5v0 Xctrl/XM_en_b Xctrl/oa vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXctrl_XLE_XL_N1 Xctrl/XLE_XL/x Xctrl/en vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLE_XL_PL1 Xctrl/XLE_XL/x Xctrl/en Xctrl/XLE_XL/l1 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLE_XL_PL2 Xctrl/XLE_XL/l1 Xctrl/en Xctrl/XLE_XL/l2 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLE_XL_PL3 Xctrl/XLE_XL/l2 Xctrl/en Xctrl/XLE_XL/l3 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLE_XL_PL4 Xctrl/XLE_XL/l3 Xctrl/en Xctrl/XLE_XL/l4 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLE_XL_PL5 Xctrl/XLE_XL/l4 Xctrl/en Xctrl/XLE_XL/l5 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLE_XL_PL6 Xctrl/XLE_XL/l5 Xctrl/en Xctrl/XLE_XL/l6 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLE_XL_PL7 Xctrl/XLE_XL/l6 Xctrl/en Xctrl/XLE_XL/l7 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLE_XL_PL8 Xctrl/XLE_XL/l7 Xctrl/en Xctrl/XLE_XL/l8 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLE_XL_PL9 Xctrl/XLE_XL/l8 Xctrl/en Xctrl/XLE_XL/l9 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLE_XL_PL10 Xctrl/XLE_XL/l9 Xctrl/en vdd_5v0 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLE_XL_PF Xctrl/XLE_XL/x Xctrl/XLE_XL/y vdd_5v0 vdd_5v0 pfet_06v0 L=5u W=0.5u nf=1
+MXctrl_XLE_XL_CX vdd_5v0 Xctrl/XLE_XL/x vdd_5v0 vdd_5v0 pfet_06v0 L=4u W=4u nf=1
+MXctrl_XLE_XL_I1P Xctrl/XLE_XL/y Xctrl/XLE_XL/x vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLE_XL_I1N Xctrl/XLE_XL/y Xctrl/XLE_XL/x vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLE_XL_I2P n_en5_b Xctrl/XLE_XL/y vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLE_XL_I2N n_en5_b Xctrl/XLE_XL/y vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLE_XL_I3P n_en5 n_en5_b vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLE_XL_I3N n_en5 n_en5_b vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLO_XL_N1 Xctrl/XLO_XL/x Xctrl/oa vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLO_XL_PL1 Xctrl/XLO_XL/x Xctrl/oa Xctrl/XLO_XL/l1 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLO_XL_PL2 Xctrl/XLO_XL/l1 Xctrl/oa Xctrl/XLO_XL/l2 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLO_XL_PL3 Xctrl/XLO_XL/l2 Xctrl/oa Xctrl/XLO_XL/l3 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLO_XL_PL4 Xctrl/XLO_XL/l3 Xctrl/oa Xctrl/XLO_XL/l4 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLO_XL_PL5 Xctrl/XLO_XL/l4 Xctrl/oa Xctrl/XLO_XL/l5 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLO_XL_PL6 Xctrl/XLO_XL/l5 Xctrl/oa Xctrl/XLO_XL/l6 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLO_XL_PL7 Xctrl/XLO_XL/l6 Xctrl/oa Xctrl/XLO_XL/l7 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLO_XL_PL8 Xctrl/XLO_XL/l7 Xctrl/oa Xctrl/XLO_XL/l8 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLO_XL_PL9 Xctrl/XLO_XL/l8 Xctrl/oa Xctrl/XLO_XL/l9 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLO_XL_PL10 Xctrl/XLO_XL/l9 Xctrl/oa vdd_5v0 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLO_XL_PF Xctrl/XLO_XL/x Xctrl/XLO_XL/y vdd_5v0 vdd_5v0 pfet_06v0 L=5u W=0.5u nf=1
+MXctrl_XLO_XL_CX vdd_5v0 Xctrl/XLO_XL/x vdd_5v0 vdd_5v0 pfet_06v0 L=4u W=4u nf=1
+MXctrl_XLO_XL_I1P Xctrl/XLO_XL/y Xctrl/XLO_XL/x vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLO_XL_I1N Xctrl/XLO_XL/y Xctrl/XLO_XL/x vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLO_XL_I2P n_oa5_b Xctrl/XLO_XL/y vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLO_XL_I2N n_oa5_b Xctrl/XLO_XL/y vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLO_XL_I3P n_oa5 n_oa5_b vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLO_XL_I3N n_oa5 n_oa5_b vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLS_XL_N1 Xctrl/XLS_XL/x Xctrl/bs vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLS_XL_PL1 Xctrl/XLS_XL/x Xctrl/bs Xctrl/XLS_XL/l1 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLS_XL_PL2 Xctrl/XLS_XL/l1 Xctrl/bs Xctrl/XLS_XL/l2 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLS_XL_PL3 Xctrl/XLS_XL/l2 Xctrl/bs Xctrl/XLS_XL/l3 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLS_XL_PL4 Xctrl/XLS_XL/l3 Xctrl/bs Xctrl/XLS_XL/l4 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLS_XL_PL5 Xctrl/XLS_XL/l4 Xctrl/bs Xctrl/XLS_XL/l5 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLS_XL_PL6 Xctrl/XLS_XL/l5 Xctrl/bs Xctrl/XLS_XL/l6 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLS_XL_PL7 Xctrl/XLS_XL/l6 Xctrl/bs Xctrl/XLS_XL/l7 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLS_XL_PL8 Xctrl/XLS_XL/l7 Xctrl/bs Xctrl/XLS_XL/l8 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLS_XL_PL9 Xctrl/XLS_XL/l8 Xctrl/bs Xctrl/XLS_XL/l9 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLS_XL_PL10 Xctrl/XLS_XL/l9 Xctrl/bs vdd_5v0 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLS_XL_PF Xctrl/XLS_XL/x Xctrl/XLS_XL/y vdd_5v0 vdd_5v0 pfet_06v0 L=5u W=0.5u nf=1
+MXctrl_XLS_XL_CX vdd_5v0 Xctrl/XLS_XL/x vdd_5v0 vdd_5v0 pfet_06v0 L=4u W=4u nf=1
+MXctrl_XLS_XL_I1P Xctrl/XLS_XL/y Xctrl/XLS_XL/x vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLS_XL_I1N Xctrl/XLS_XL/y Xctrl/XLS_XL/x vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLS_XL_I2P n_bs5_b Xctrl/XLS_XL/y vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLS_XL_I2N n_bs5_b Xctrl/XLS_XL/y vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLS_XL_I3P n_bs5 n_bs5_b vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLS_XL_I3N n_bs5 n_bs5_b vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLLD_XL_N1 Xctrl/XLLD_XL/x Xctrl/ld vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLLD_XL_PL1 Xctrl/XLLD_XL/x Xctrl/ld Xctrl/XLLD_XL/l1 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLD_XL_PL2 Xctrl/XLLD_XL/l1 Xctrl/ld Xctrl/XLLD_XL/l2 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLD_XL_PL3 Xctrl/XLLD_XL/l2 Xctrl/ld Xctrl/XLLD_XL/l3 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLD_XL_PL4 Xctrl/XLLD_XL/l3 Xctrl/ld Xctrl/XLLD_XL/l4 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLD_XL_PL5 Xctrl/XLLD_XL/l4 Xctrl/ld Xctrl/XLLD_XL/l5 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLD_XL_PL6 Xctrl/XLLD_XL/l5 Xctrl/ld Xctrl/XLLD_XL/l6 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLD_XL_PL7 Xctrl/XLLD_XL/l6 Xctrl/ld Xctrl/XLLD_XL/l7 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLD_XL_PL8 Xctrl/XLLD_XL/l7 Xctrl/ld Xctrl/XLLD_XL/l8 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLD_XL_PL9 Xctrl/XLLD_XL/l8 Xctrl/ld Xctrl/XLLD_XL/l9 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLD_XL_PL10 Xctrl/XLLD_XL/l9 Xctrl/ld vdd_5v0 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLD_XL_PF Xctrl/XLLD_XL/x Xctrl/XLLD_XL/y vdd_5v0 vdd_5v0 pfet_06v0 L=5u W=0.5u nf=1
+MXctrl_XLLD_XL_CX vdd_5v0 Xctrl/XLLD_XL/x vdd_5v0 vdd_5v0 pfet_06v0 L=4u W=4u nf=1
+MXctrl_XLLD_XL_I1P Xctrl/XLLD_XL/y Xctrl/XLLD_XL/x vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLLD_XL_I1N Xctrl/XLLD_XL/y Xctrl/XLLD_XL/x vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLLD_XL_I2P Xctrl/ld5_b Xctrl/XLLD_XL/y vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLLD_XL_I2N Xctrl/ld5_b Xctrl/XLLD_XL/y vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLLD_XL_I3P Xctrl/ld5 Xctrl/ld5_b vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLLD_XL_I3N Xctrl/ld5 Xctrl/ld5_b vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLLX_XL_N1 Xctrl/XLLX_XL/x Xctrl/lx vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLLX_XL_PL1 Xctrl/XLLX_XL/x Xctrl/lx Xctrl/XLLX_XL/l1 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLX_XL_PL2 Xctrl/XLLX_XL/l1 Xctrl/lx Xctrl/XLLX_XL/l2 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLX_XL_PL3 Xctrl/XLLX_XL/l2 Xctrl/lx Xctrl/XLLX_XL/l3 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLX_XL_PL4 Xctrl/XLLX_XL/l3 Xctrl/lx Xctrl/XLLX_XL/l4 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLX_XL_PL5 Xctrl/XLLX_XL/l4 Xctrl/lx Xctrl/XLLX_XL/l5 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLX_XL_PL6 Xctrl/XLLX_XL/l5 Xctrl/lx Xctrl/XLLX_XL/l6 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLX_XL_PL7 Xctrl/XLLX_XL/l6 Xctrl/lx Xctrl/XLLX_XL/l7 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLX_XL_PL8 Xctrl/XLLX_XL/l7 Xctrl/lx Xctrl/XLLX_XL/l8 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLX_XL_PL9 Xctrl/XLLX_XL/l8 Xctrl/lx Xctrl/XLLX_XL/l9 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLX_XL_PL10 Xctrl/XLLX_XL/l9 Xctrl/lx vdd_5v0 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLLX_XL_PF Xctrl/XLLX_XL/x Xctrl/XLLX_XL/y vdd_5v0 vdd_5v0 pfet_06v0 L=5u W=0.5u nf=1
+MXctrl_XLLX_XL_CX vdd_5v0 Xctrl/XLLX_XL/x vdd_5v0 vdd_5v0 pfet_06v0 L=4u W=4u nf=1
+MXctrl_XLLX_XL_I1P Xctrl/XLLX_XL/y Xctrl/XLLX_XL/x vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLLX_XL_I1N Xctrl/XLLX_XL/y Xctrl/XLLX_XL/x vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLLX_XL_I2P Xctrl/lx5_b Xctrl/XLLX_XL/y vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLLX_XL_I2N Xctrl/lx5_b Xctrl/XLLX_XL/y vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLLX_XL_I3P Xctrl/lx5 Xctrl/lx5_b vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLLX_XL_I3N Xctrl/lx5 Xctrl/lx5_b vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLSB_XL_N1 Xctrl/XLSB_XL/x Xctrl/sb vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLSB_XL_PL1 Xctrl/XLSB_XL/x Xctrl/sb Xctrl/XLSB_XL/l1 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLSB_XL_PL2 Xctrl/XLSB_XL/l1 Xctrl/sb Xctrl/XLSB_XL/l2 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLSB_XL_PL3 Xctrl/XLSB_XL/l2 Xctrl/sb Xctrl/XLSB_XL/l3 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLSB_XL_PL4 Xctrl/XLSB_XL/l3 Xctrl/sb Xctrl/XLSB_XL/l4 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLSB_XL_PL5 Xctrl/XLSB_XL/l4 Xctrl/sb Xctrl/XLSB_XL/l5 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLSB_XL_PL6 Xctrl/XLSB_XL/l5 Xctrl/sb Xctrl/XLSB_XL/l6 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLSB_XL_PL7 Xctrl/XLSB_XL/l6 Xctrl/sb Xctrl/XLSB_XL/l7 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLSB_XL_PL8 Xctrl/XLSB_XL/l7 Xctrl/sb Xctrl/XLSB_XL/l8 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLSB_XL_PL9 Xctrl/XLSB_XL/l8 Xctrl/sb Xctrl/XLSB_XL/l9 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLSB_XL_PL10 Xctrl/XLSB_XL/l9 Xctrl/sb vdd_5v0 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLSB_XL_PF Xctrl/XLSB_XL/x Xctrl/XLSB_XL/y vdd_5v0 vdd_5v0 pfet_06v0 L=5u W=0.5u nf=1
+MXctrl_XLSB_XL_CX vdd_5v0 Xctrl/XLSB_XL/x vdd_5v0 vdd_5v0 pfet_06v0 L=4u W=4u nf=1
+MXctrl_XLSB_XL_I1P Xctrl/XLSB_XL/y Xctrl/XLSB_XL/x vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLSB_XL_I1N Xctrl/XLSB_XL/y Xctrl/XLSB_XL/x vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLSB_XL_I2P Xctrl/sb5_b Xctrl/XLSB_XL/y vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLSB_XL_I2N Xctrl/sb5_b Xctrl/XLSB_XL/y vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLSB_XL_I3P Xctrl/sb5 Xctrl/sb5_b vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLSB_XL_I3N Xctrl/sb5 Xctrl/sb5_b vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLBD_XL_N1 Xctrl/XLBD_XL/x Xctrl/bd vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLBD_XL_PL1 Xctrl/XLBD_XL/x Xctrl/bd Xctrl/XLBD_XL/l1 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLBD_XL_PL2 Xctrl/XLBD_XL/l1 Xctrl/bd Xctrl/XLBD_XL/l2 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLBD_XL_PL3 Xctrl/XLBD_XL/l2 Xctrl/bd Xctrl/XLBD_XL/l3 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLBD_XL_PL4 Xctrl/XLBD_XL/l3 Xctrl/bd Xctrl/XLBD_XL/l4 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLBD_XL_PL5 Xctrl/XLBD_XL/l4 Xctrl/bd Xctrl/XLBD_XL/l5 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLBD_XL_PL6 Xctrl/XLBD_XL/l5 Xctrl/bd Xctrl/XLBD_XL/l6 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLBD_XL_PL7 Xctrl/XLBD_XL/l6 Xctrl/bd Xctrl/XLBD_XL/l7 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLBD_XL_PL8 Xctrl/XLBD_XL/l7 Xctrl/bd Xctrl/XLBD_XL/l8 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLBD_XL_PL9 Xctrl/XLBD_XL/l8 Xctrl/bd Xctrl/XLBD_XL/l9 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLBD_XL_PL10 Xctrl/XLBD_XL/l9 Xctrl/bd vdd_5v0 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLBD_XL_PF Xctrl/XLBD_XL/x Xctrl/XLBD_XL/y vdd_5v0 vdd_5v0 pfet_06v0 L=5u W=0.5u nf=1
+MXctrl_XLBD_XL_CX vdd_5v0 Xctrl/XLBD_XL/x vdd_5v0 vdd_5v0 pfet_06v0 L=4u W=4u nf=1
+MXctrl_XLBD_XL_I1P Xctrl/XLBD_XL/y Xctrl/XLBD_XL/x vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLBD_XL_I1N Xctrl/XLBD_XL/y Xctrl/XLBD_XL/x vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLBD_XL_I2P Xctrl/bd5_b Xctrl/XLBD_XL/y vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLBD_XL_I2N Xctrl/bd5_b Xctrl/XLBD_XL/y vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLBD_XL_I3P Xctrl/bd5 Xctrl/bd5_b vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLBD_XL_I3N Xctrl/bd5 Xctrl/bd5_b vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLRC_XL_N1 Xctrl/XLRC_XL/x Xctrl/rc vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLRC_XL_PL1 Xctrl/XLRC_XL/x Xctrl/rc Xctrl/XLRC_XL/l1 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLRC_XL_PL2 Xctrl/XLRC_XL/l1 Xctrl/rc Xctrl/XLRC_XL/l2 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLRC_XL_PL3 Xctrl/XLRC_XL/l2 Xctrl/rc Xctrl/XLRC_XL/l3 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLRC_XL_PL4 Xctrl/XLRC_XL/l3 Xctrl/rc Xctrl/XLRC_XL/l4 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLRC_XL_PL5 Xctrl/XLRC_XL/l4 Xctrl/rc Xctrl/XLRC_XL/l5 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLRC_XL_PL6 Xctrl/XLRC_XL/l5 Xctrl/rc Xctrl/XLRC_XL/l6 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLRC_XL_PL7 Xctrl/XLRC_XL/l6 Xctrl/rc Xctrl/XLRC_XL/l7 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLRC_XL_PL8 Xctrl/XLRC_XL/l7 Xctrl/rc Xctrl/XLRC_XL/l8 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLRC_XL_PL9 Xctrl/XLRC_XL/l8 Xctrl/rc Xctrl/XLRC_XL/l9 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLRC_XL_PL10 Xctrl/XLRC_XL/l9 Xctrl/rc vdd_5v0 vdd_5v0 pfet_06v0 L=20u W=0.5u nf=1
+MXctrl_XLRC_XL_PF Xctrl/XLRC_XL/x Xctrl/XLRC_XL/y vdd_5v0 vdd_5v0 pfet_06v0 L=5u W=0.5u nf=1
+MXctrl_XLRC_XL_CX vdd_5v0 Xctrl/XLRC_XL/x vdd_5v0 vdd_5v0 pfet_06v0 L=4u W=4u nf=1
+MXctrl_XLRC_XL_I1P Xctrl/XLRC_XL/y Xctrl/XLRC_XL/x vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLRC_XL_I1N Xctrl/XLRC_XL/y Xctrl/XLRC_XL/x vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLRC_XL_I2P Xctrl/rc5_b Xctrl/XLRC_XL/y vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLRC_XL_I2N Xctrl/rc5_b Xctrl/XLRC_XL/y vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XLRC_XL_I3P Xctrl/rc5 Xctrl/rc5_b vdd_5v0 vdd_5v0 pfet_06v0 L=1u W=2u nf=1
+MXctrl_XLRC_XL_I3N Xctrl/rc5 Xctrl/rc5_b vss_5v0 vss_5v0 nfet_06v0 L=1u W=1u nf=1
+MXctrl_XH1_3 s16_an_0_en_3v3_b n_en5 vdd_3v3 vdd_3v3 pfet_05v0 L=0.50u W=2.00u nf=1
+MXctrl_XH1_4 s16_an_0_en_3v3_b n_en5 vss_5v0 vss_5v0 nfet_05v0 L=0.60u W=1.00u nf=1
+MXctrl_XH2_3 s16_an_0_en_3v3 s16_an_0_en_3v3_b vdd_3v3 vdd_3v3 pfet_05v0 L=0.50u W=2.00u nf=1
+MXctrl_XH2_4 s16_an_0_en_3v3 s16_an_0_en_3v3_b vss_5v0 vss_5v0 nfet_05v0 L=0.60u W=1.00u nf=1
+MXctrl_XT1_3 s16_an_0_outp Xctrl/ld5 s16_an_1_vinp vss_5v0 nfet_05v0 L=0.60u W=2.0u nf=1
+MXctrl_XT1_4 s16_an_0_outp Xctrl/ld5_b s16_an_1_vinp vdd_5v0 pfet_05v0 L=0.50u W=2.0u nf=1
+MXctrl_XT2_3 s16_an_0_outn Xctrl/ld5 s16_an_1_vinn vss_5v0 nfet_05v0 L=0.60u W=2.0u nf=1
+MXctrl_XT2_4 s16_an_0_outn Xctrl/ld5_b s16_an_1_vinn vdd_5v0 pfet_05v0 L=0.50u W=2.0u nf=1
+MXctrl_XT3_3 s16_an_0_outp Xctrl/lx5 s16_an_1_vinn vss_5v0 nfet_05v0 L=0.60u W=2.0u nf=1
+MXctrl_XT3_4 s16_an_0_outp Xctrl/lx5_b s16_an_1_vinn vdd_5v0 pfet_05v0 L=0.50u W=2.0u nf=1
+MXctrl_XT4_3 s16_an_0_outn Xctrl/lx5 s16_an_1_vinp vss_5v0 nfet_05v0 L=0.60u W=2.0u nf=1
+MXctrl_XT4_4 s16_an_0_outn Xctrl/lx5_b s16_an_1_vinp vdd_5v0 pfet_05v0 L=0.50u W=2.0u nf=1
+MXctrl_XT5_3 s16_an_0_outp Xctrl/sb5 n_bus0 vss_5v0 nfet_05v0 L=0.60u W=2.0u nf=1
+MXctrl_XT5_4 s16_an_0_outp Xctrl/sb5_b n_bus0 vdd_5v0 pfet_05v0 L=0.50u W=2.0u nf=1
+MXctrl_XT6_3 s16_an_0_outn Xctrl/sb5 n_bus1 vss_5v0 nfet_05v0 L=0.60u W=2.0u nf=1
+MXctrl_XT6_4 s16_an_0_outn Xctrl/sb5_b n_bus1 vdd_5v0 pfet_05v0 L=0.50u W=2.0u nf=1
+MXctrl_XT7_3 n_bus0 Xctrl/bd5 s16_an_1_vinp vss_5v0 nfet_05v0 L=0.60u W=2.0u nf=1
+MXctrl_XT7_4 n_bus0 Xctrl/bd5_b s16_an_1_vinp vdd_5v0 pfet_05v0 L=0.50u W=2.0u nf=1
+MXctrl_XT8_3 n_bus1 Xctrl/bd5 s16_an_1_vinn vss_5v0 nfet_05v0 L=0.60u W=2.0u nf=1
+MXctrl_XT8_4 n_bus1 Xctrl/bd5_b s16_an_1_vinn vdd_5v0 pfet_05v0 L=0.50u W=2.0u nf=1
+MXctrl_XT9_3 n_vcm_rb Xctrl/rc5 s16_an_0_vcm vss_5v0 nfet_05v0 L=0.60u W=2.0u nf=1
+MXctrl_XT9_4 n_vcm_rb Xctrl/rc5_b s16_an_0_vcm vdd_5v0 pfet_05v0 L=0.50u W=2.0u nf=1
+MXctrl_XT10_3 n_vref_rb Xctrl/rc5 s16_an_0_vref vss_5v0 nfet_05v0 L=0.60u W=2.0u nf=1
+MXctrl_XT10_4 n_vref_rb Xctrl/rc5_b s16_an_0_vref vdd_5v0 pfet_05v0 L=0.50u W=2.0u nf=1
 XCBR n_vref_rb vss_5v0 cap_nmos_06v0_b c_width=36u c_length=36u
 XCBM n_vcm_rb vss_5v0 cap_nmos_06v0_b c_width=24u c_length=24u
 .ends slot_16

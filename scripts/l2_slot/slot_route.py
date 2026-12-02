@@ -13,6 +13,7 @@ Terminals, by kind:
   rb     a slot-side pin of the bus resistors (Metal2 stub on the cell's west edge): Metal2 stub west to a column of
          its own, Metal2 jog to the nearest row
 """
+import math
 import os
 import sys
 
@@ -98,9 +99,10 @@ def route_slot(T, ly, top, core_ports, bg_ports, ctrl_ports, rep, cap_boxes, fir
         else:
             vias.append(("V4", x, ytop + 0.3))
             top.shapes(ly.layer(46, 0)).insert(db.Box(um(x - 0.35), um(ytop - 0.05), um(x + 0.35), um(ytop + 0.65)))
-            top.shapes(ly.layer(81, 0)).insert(db.Box(um(T.VDD_M5[0]), um(ytop - 0.3), um(T.VDD_M5[1]),
-                                                      um(T.CHANNEL_VDD_Y)))
-            assert T.VDD_M5[0] + 0.4 <= x <= T.VDD_M5[1] - 0.4, x
+            m5 = db.Region(db.Box(um(T.VDD_M5[0]), um(ytop - 0.3), um(T.VDD_M5[1]), um(T.CHANNEL_VDD_Y)))
+            m5 += db.Region(db.Box(um(min(x - 0.6, T.VDD_M5[0])), um(ytop - 0.3), um(max(x + 0.6, T.VDD_M5[1])),
+                                   um(ytop + 0.9)))          # Metal5 from the port east to the drop
+            top.shapes(ly.layer(81, 0)).insert(m5.merged())
     top.shapes(m3).insert(sup[2].merged())
 
     # ---- obstacles
@@ -208,8 +210,10 @@ def route_slot(T, ly, top, core_ports, bg_ports, ctrl_ports, rep, cap_boxes, fir
                 terms[net].append((2, i, j))
             elif kind == "pin":
                 bb = pinbox[p]
-                yp = (bb.bottom + bb.top) / 2 * DBU
-                hh = (bb.top - bb.bottom) / 2 * DBU
+                yb5 = math.ceil(bb.bottom * DBU / 0.005 - 1e-6) * 0.005      # the stub inside the pin's height, on
+                yt5 = math.floor(bb.top * DBU / 0.005 + 1e-6) * 0.005        # the 5 nm grid
+                yp = round((yb5 + yt5) / 2 / 0.005) * 0.005
+                commit(net, 2, db.Region(bb))                                 # the pin itself is this net's metal
                 if bb.left == 0:
                     i = g.ci(bb.right * DBU) + 3 + 2 * west[p]
                     xa, xb = bb.right * DBU, g.x(i) + 0.19
@@ -218,12 +222,15 @@ def route_slot(T, ly, top, core_ports, bg_ports, ctrl_ports, rep, cap_boxes, fir
                     xa, xb = g.x(i) - 0.19, bb.left * DBU
                 x = g.x(i)
                 j = g.cj(yp)
-                commit(net, 2, db.Region(db.Box(um(xa), um(yp - hh), um(xb), um(yp + hh))))
+                commit(net, 2, db.Region(db.Box(um(xa), um(yb5), um(xb), um(yt5))))
                 m2 = db.Region(db.Box(um(x - 0.19), um(yp - 0.19), um(x + 0.19), um(yp + 0.19)))
                 m2 += db.Region(db.Box(um(x - 0.15), um(min(yp, g.y(j)) - 0.15), um(x + 0.15),
                                        um(max(yp, g.y(j)) + 0.15)))
                 commit(net, 1, m2.merged())
                 vias.append(("V2", x, yp))
+                for jj in (j - 1, j, j + 1):  # no router Via2 within the via space of the access via
+                    if 0 <= jj < ny and abs(g.y(jj) - yp) < 0.52 + 1e-6:
+                        g.node[2, i, jj] = -1
                 terms[net].append((1, i, j))
             elif kind == "rb":
                 yp = RB_PINS[p]

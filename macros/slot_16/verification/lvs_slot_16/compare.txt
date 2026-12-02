@@ -1,0 +1,5 @@
+circuit slot_16 / SLOT_16: Match
+  pin s16_an_0_en_3v3,s16_an_1_en_3v3 / S16_AN_0_EN_3V3: Match
+  pin s16_an_0_en_3v3_b,s16_an_1_en_3v3_b / S16_AN_0_EN_3V3_B: Match
+  pin s16_an_0_vref,s16_an_1_vref / S16_AN_0_VREF: Match
+COMPARISON: MATCH
