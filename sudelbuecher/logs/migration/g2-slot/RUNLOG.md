@@ -178,3 +178,12 @@ vref driven, buses driven in mon); ramp_glitch 18/20 off, but typical 3.3 V 1 us
 (1.08 mA, probe deck) and ff 5.5 V 1 us comes up on; en_ctrl 13 / 2 with a new 4.12 mA fail (vdd_3v3 off, -40 C: the
 floating latch node sits at the leakage balance). Keeper study (keeper_cost.py): 4 x 0.5/50 um fixes it at 50..578 nA
 per on-bit. Reported to the coordinator: options A (keeper) / B (ls_up_fs) / C (rule only). Waiting for the decision.
+
+**18:45 Drawn xschem sheets (owner's request via the coordinator).** Skill xschem-analog-schematic: netlist first, IHP sheets
+(sg13cmos5l_cm_ip__single2diff2single, claude/c4-replica-bias, read-only clone) as templates. port_sheets.py swaps IHP devices
+for gf180 ones at the same positions (same MOS pin geometry), trims what deleted devices leave, edits per block (sheet_specs.py);
+draw_logic.py for the logic and top sheets (columns, neighbour nets wired, long nets labelled, xschem round trip until clean).
+Pitfalls found: trimming every dangling wire cuts rails (now only from deleted pins); xschemrc lacked xschem's devices library
+(labels silently missing); another macro's std_inv_2.sym shadowed the glue one in my lookup (now in rc order); leftover IHP wires
+under new devices (vcm_rb chain shorted to vss) - all caught by the compare. Result: 12 sheets, 0 mismatches (check_sheets.py),
+renders in render/; symbols in IHP style (outline, no filled box, owner's remark). Owner: "reasonable starting point".
