@@ -214,14 +214,23 @@ def compare(sch, src_path, cell):
     net = xschem_netlist(sch)
     got = read_spice(net)
     src = read_spice(src_path)[cell]
-    g = got.get(cell)
+    g = got.get(cell) or got.get(os.path.basename(sch)[:-4])
     if g is None:
         return [f"{cell}: xschem netlist has no .subckt {cell} (has {list(got)})"]
     bad = []
     if g["ports"] != src["ports"]:
         bad.append(f"ports: sheet {g['ports']} source {src['ports']}")
-    gi = {k.lstrip("Xx").upper(): v for k, v in g["insts"].items()}
-    si = {k.lstrip("Xx").upper(): v for k, v in src["insts"].items()}
+    norm = lambda k: re.sub(r"\[(\d+)\]", r"\1", k.lstrip("Xx").upper())
+    gi = {norm(k): v for k, v in g["insts"].items()}
+    si = {norm(k): v for k, v in src["insts"].items()}
+    # internal (non-port) nets may carry other names in the sheet: they must map one to one (checked over all pins)
+    fwd, back = {}, {}
+    def same(a, b):
+        if a in src["ports"] or b in src["ports"]:
+            return a == b
+        if fwd.setdefault(a, b) != b or back.setdefault(b, a) != a:
+            return False
+        return True
     for n, s in si.items():
         x = gi.get(n)
         if x is None:
@@ -230,7 +239,7 @@ def compare(sch, src_path, cell):
             bad.append(f"{n}: cell sheet {x['cell']} source {s['cell']}")
         sn = s["nodes"][:2] if s["cell"] == "vsource" else s["nodes"]
         xn = x["nodes"][:2] if s["cell"] == "vsource" else x["nodes"]
-        if xn != sn:
+        if len(xn) != len(sn) or not all(same(a, b) for a, b in zip(sn, xn)):
             bad.append(f"{n}: nodes sheet {xn} source {sn}")
         ps, px = _norm_params(s["params"]), _norm_params(x["params"])
         for k in set(ps) | set(px):

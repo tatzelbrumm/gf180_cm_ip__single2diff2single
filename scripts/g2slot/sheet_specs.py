@@ -9,6 +9,25 @@ def note(lines, x=60, y=-1220, size=0.3):
     return [f"T {{{t}}} {x} {y + 26 * i} 0 0 {size} {size} {{}}" for i, t in enumerate(lines)]
 PORTED = ("Ported from the hand-drawn IHP sheet (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, claude/c4-replica-bias)\n"
           "by scripts/g2slot/port_sheets.py: same placement and wiring, gf180 devices and sizes from {0}.")
+# RVCM serpentine of vcm_rb: columns RX, 9 / 9 / 8 stripes, pitch 80; bulk trunks beside each column down to vss
+RX = (300, 460, 620)
+def _chain():
+    inst, wires = [], []
+    x0, x1, x2 = RX
+    inst += [(f"RVCM_{i}", x0, -860 + 80 * i, 2, 0) for i in range(9)]
+    inst += [(f"RVCM_{9 + j}", x1, -220 - 80 * j, 0, 0) for j in range(9)]
+    inst += [(f"RVCM_{18 + i}", x2, -860 + 80 * i, 2, 0) for i in range(8)]
+    wires += [(x0, -830 + 80 * i, x0, -810 + 80 * i) for i in range(8)]
+    wires += [(x0, -190, x0, -150), (x0, -150, x1, -150), (x1, -150, x1, -190)]
+    wires += [(x1, -250 - 80 * j, x1, -270 - 80 * j) for j in range(8)]
+    wires += [(x1, -890, x1, -910), (x1, -910, x2, -910), (x2, -910, x2, -890)]
+    wires += [(x2, -830 + 80 * i, x2, -810 + 80 * i) for i in range(7)]
+    wires += [(x2, -270, x2, -80, "vss"), (x0 + 20, -860, x0 + 20, -80, "vss"), (x1 - 20, -860, x1 - 20, -80, "vss"),
+              (x2 + 20, -860, x2 + 20, -80, "vss")]
+    labels = [("rvcm_9", (x0 + x1) // 2, -150, 0), ("rvcm_18", (x1 + x2) // 2, -910, 0)]
+    return dict(inst=inst, wires=wires, labels=labels)
+RCHAIN = _chain()
+
 SPECS = {
     "oa_core_pd": dict(
         template=T.format("oa_core_pd", "oa_core_pd"),
@@ -66,5 +85,32 @@ SPECS = {
                     "(diode); NBP / BP make vbp for vcm_rb, PBNC / BNC make vbnc for vref_s2d_rb. Disabled (en low): the gate opens,",
                     "TDN pulls ni to vss. MDPBN, MDTN6 / MDTN7: layout dummies of the netlist (D = S = rail).",
                     PORTED.format("macros/pad_ref_rb/netlist/source/pad_ref_rb.spice")], y=-1160),
+    ),
+    "vcm_rb": dict(
+        template=T.format("vcm_rb", "vcm_rb"),
+        src=f"{R}/macros/pad_ref_rb/netlist/source/pad_ref_rb.spice",
+        out=f"{R}/macros/pad_ref_rb/schematic/xschem/vcm_rb.sch",
+        inst={**{n: None for n in ("TR", "MR", "SH1", "SH2", "CY", "SY", "SU", "SL1", "SL2", "CB",
+                                   "MDU[1:0]", "MDAU[1:0]", "MDAL[1:0]")}},
+        bus={"MDT[1:0]": "MDT1", "MDM[1:0]": "MDM1"},
+        bus_members={"MDT[1:0]": ("MDT1", "MDT0"), "MDM[1:0]": ("MDM1", "MDM0")},
+        del_wires=[(400, -580, 400, -200), (400, -200, 400, -80), (660, -320, 660, -200), (660, -200, 720, -200)],
+        nets={"en_3v3_b": "en_b"},
+        add_pins=[("ivcm", "ipin", 100, -920, 0, 0)],
+        add_inst=[("CB", 1470, -170, 0, 0)] + RCHAIN["inst"],
+        add_wires=[(1470, -140, 1470, -80, "vss"),
+                   (100, -920, RX[0], -920, "ivcm"), (RX[0], -920, RX[0], -890, "ivcm"),
+                   (RX[0], -920, 1060, -920, "ivcm"), (1060, -920, 1060, -690, "ivcm"), (1060, -690, 1090, -690, "ivcm")]
+                  + RCHAIN["wires"],
+        add_labels=RCHAIN["labels"],
+        drop_labels=("m", "xp"),
+        drop_raw=[r"^T \{(?!\[)", r"^P 10 5 (500 -1190|525 -380|640 -845|125 -640|300 -250) ", r"^T \{\[[123]\]"],
+        texts=["P 10 5 220 -950 700 -950 700 -110 220 -110 220 -950 {dash=6}",
+               "T {[1] RVCM: 26 x ppolyf_u_1k_6p0 1 / 7.9 um in series, ivcm to vss} 225 -973.5 0 0 0.35 0.35 {layer=10}"]
+             + note(["vcm_rb (gf180mcuD): the pads' vcm. ivcm (a 5 uA leg of bias_dist_pd) flows through RVCM (26 x ppolyf_u_1k_6p0",
+                     "1 x 7.9 um in series, 209 um, bulks on vss), so the target ivcm * R tracks the pads' unit resistors; the OTA BT / BA / BB /",
+                     "BD / BM (unity-gain follower, CB compensation) copies it onto vcm. SPD pulls vcm to vss when disabled.",
+                     "The IHP replica stage (TR, MR, SH, CY, SY, SU, SL) is replaced by RVCM [1]; the OTA [4] is the IHP one.",
+                     PORTED.format("macros/pad_ref_rb/netlist/source/pad_ref_rb.spice")], y=-1420),
     ),
 }

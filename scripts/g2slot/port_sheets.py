@@ -130,7 +130,7 @@ def port(cell, spec, verbose=True):
             if e["sym"] in PORTSYM or e["sym"] in LABSYM:
                 lab = e["props"].get("lab", "")
                 lab = nets.get(lab, lab)
-                if (e["sym"] in PORTSYM and lab not in src["ports"]) or lab is None:
+                if (e["sym"] in PORTSYM and lab not in src["ports"]) or lab is None or lab in spec.get("drop_labels", ()):
                     seeds.append((round(e["x"], 3), round(e["y"], 3)))
                     continue  # port / label the gf180 cell does not have
                 e["props"]["lab"] = lab
@@ -142,6 +142,12 @@ def port(cell, spec, verbose=True):
                 if new is None:
                     seeds += _ihp_pins(e)
                     continue
+                busref = spec.get("bus", {}).get(nm)
+                if busref:
+                    key = next(k for k in src["insts"] if k.lstrip("Xx") == busref)
+                    inst = src["insts"][key]; e["sym"] = sym_for(inst["cell"])
+                    e["props"] = dev_props(nm, inst, e["sym"]); e["_src"] = key; e["_bus"] = nm
+                    out.append(e); continue
                 key = next((k for k in src["insts"] if k.lstrip("Xx") == new.lstrip("Xx")), None)
                 if key is None:
                     seeds += _ihp_pins(e)
@@ -165,6 +171,8 @@ def port(cell, spec, verbose=True):
     for w in spec.get("add_wires", []):
         els.append(dict(kind="N", x1=w[0], y1=w[1], x2=w[2], y2=w[3], props={"lab": w[4]} if len(w) > 4 else {}))
     placed = {e.get("_src") for e in els if e["kind"] == "C"}
+    for nm, members in spec.get("bus_members", {}).items():
+        placed |= {k for k in src["insts"] if k.lstrip("Xx") in members}
     for name, x, y, rot, flip in spec.get("add_inst", []):
         key = next(k for k in src["insts"] if k.lstrip("Xx") == name.lstrip("Xx"))
         inst = src["insts"][key]; sym = sym_for(inst["cell"])
@@ -196,8 +204,10 @@ def port(cell, spec, verbose=True):
                 k += 1; stub(els, p[0], p[1], d[0], d[1], net, k)
         for kk in info["extra"]:
             e["props"][kk] = inst["nodes"][order.__len__() + info["extra"].index(kk)]
+    pins = {e["props"].get("lab"): e for e in els if e["kind"] == "C" and e["sym"] in PORTSYM}
+    els = [pins[p] for p in src["ports"] if p in pins] + [e for e in els if not (e["kind"] == "C" and e["sym"] in PORTSYM)]
     for e in els:
-        e.pop("_src", None)
+        e.pop("_src", None); e.pop("_bus", None)
     os.makedirs(os.path.dirname(spec["out"]), exist_ok=True)
     xs.write_sch(spec["out"], els)
     if verbose:
