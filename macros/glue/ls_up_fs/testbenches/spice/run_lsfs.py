@@ -11,12 +11,14 @@ Results: testbenches/spice/results/<tag>.md and .csv. Variants are derived from 
 """
 import os, sys, re
 here = os.path.dirname(os.path.abspath(__file__))
+os.environ.setdefault("LSFS_DUAL", "1")       # the cell has the complementary input in_b (2026-12-02)
 sys.path.insert(0, os.path.join(here, "../../../scripts"))
 from tb_lsfs import run_all
 cell = os.path.abspath(os.path.join(here, "../.."))
 mode = sys.argv[1] if len(sys.argv) > 1 else "cell"
-T = ("XN1 nfet_06v0 1/1 um; leaker 10 x pfet_06v0 0.5/20 um in series, gates on vss; XPF pfet_06v0 0.5/5 um; XCX "
-     "pfet_06v0 4/4 um as a capacitor from x to vddh; inverters pfet_06v0 2/1 um + nfet_06v0 1/1 um.")
+T = ("Inputs in and in_b (in_b from a second Avalon inv_2 on the slot's 3.3 V). XN1 nfet_06v0 1/1 um; XN2 (in_b, pulls y low) "
+     "nfet_06v0 2/1 um; leaker 10 x pfet_06v0 0.5/20 um in series, gates on vss; XPF pfet_06v0 0.5/5 um; XCX "
+     "pfet_06v0 4/4 um as a capacitor from x to vddh; first inverter pfet_06v0 1/2 um + nfet_06v0 1/1 um; the other inverters pfet_06v0 2/1 um + nfet_06v0 1/1 um.")
 
 
 def variant(nocap, ingated):

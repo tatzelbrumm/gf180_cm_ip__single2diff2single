@@ -33,9 +33,9 @@ Subcircuit summary:
 Circuit 1: ls_up_fs                        |Circuit 2: ls_up_fs                        
 -------------------------------------------|-------------------------------------------
 pfet_06v0 (15)                             |pfet_06v0 (15)                             
-nfet_06v0 (4)                              |nfet_06v0 (4)                              
-Number of devices: 19                      |Number of devices: 19                      
-Number of nets: 16                         |Number of nets: 16                         
+nfet_06v0 (5)                              |nfet_06v0 (5)                              
+Number of devices: 20                      |Number of devices: 20                      
+Number of nets: 17                         |Number of nets: 17                         
 ---------------------------------------------------------------------------------------
 Netlists match uniquely.
 
@@ -43,6 +43,7 @@ Subcircuit pins:
 Circuit 1: ls_up_fs                        |Circuit 2: ls_up_fs                        
 -------------------------------------------|-------------------------------------------
 in                                         |in                                         
+in_b                                       |in_b                                       
 out_b                                      |out_b                                      
 vddh                                       |vddh                                       
 vss                                        |vss                                        

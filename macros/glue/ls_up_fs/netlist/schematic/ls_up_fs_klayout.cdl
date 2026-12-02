@@ -1,6 +1,6 @@
 ** sch_path: /home/user/gf180_cm_ip__single2diff2single/macros/glue/ls_up_fs/schematic/xschem/ls_up_fs.sch
-.subckt ls_up_fs vddh vss in out out_b
-*.PININFO vddh:B vss:B in:I out:O out_b:O
+.subckt ls_up_fs vddh vss in in_b out out_b
+*.PININFO vddh:B vss:B in:I in_b:I out:O out_b:O
 MN1 x in vss vss nfet_06v0 L=1u W=1u nf=1
 MPL1 x vss l1 vddh pfet_06v0 L=20u W=0.5u nf=1
 MPL2 l1 vss l2 vddh pfet_06v0 L=20u W=0.5u nf=1
@@ -14,8 +14,9 @@ MPL9 l8 vss l9 vddh pfet_06v0 L=20u W=0.5u nf=1
 MPL10 l9 vss vddh vddh pfet_06v0 L=20u W=0.5u nf=1
 MPF x y vddh vddh pfet_06v0 L=5u W=0.5u nf=1
 MCX vddh x vddh vddh pfet_06v0 L=4u W=4u nf=1
-MI1P y x vddh vddh pfet_06v0 L=1u W=2u nf=1
+MI1P y x vddh vddh pfet_06v0 L=2u W=1u nf=1
 MI1N y x vss vss nfet_06v0 L=1u W=1u nf=1
+MN2 y in_b vss vss nfet_06v0 L=1u W=2u nf=1
 MI2P out_b y vddh vddh pfet_06v0 L=1u W=2u nf=1
 MI2N out_b y vss vss nfet_06v0 L=1u W=1u nf=1
 MI3P out out_b vddh vddh pfet_06v0 L=1u W=2u nf=1

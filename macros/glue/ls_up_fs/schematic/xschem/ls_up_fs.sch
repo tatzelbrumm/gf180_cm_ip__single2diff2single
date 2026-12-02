@@ -70,7 +70,7 @@ C {lab_pin.sym} 1220 210 0 1 {name=lMCXD sig_type=std_logic lab=vddh}
 C {lab_pin.sym} 1180 180 0 0 {name=lMCXG sig_type=std_logic lab=x}
 C {lab_pin.sym} 1220 150 0 1 {name=lMCXS sig_type=std_logic lab=vddh}
 C {lab_pin.sym} 1220 180 0 1 {name=lMCXB sig_type=std_logic lab=vddh}
-C {symbols/pfet_06v0.sym} 1440 180 0 0 {name=MI1P L=1u W=2u nf=1 m=1 model=pfet_06v0 spiceprefix=X}
+C {symbols/pfet_06v0.sym} 1440 180 0 0 {name=MI1P L=2u W=1u nf=1 m=1 model=pfet_06v0 spiceprefix=X}
 C {lab_pin.sym} 1460 210 0 1 {name=lMI1PD sig_type=std_logic lab=y}
 C {lab_pin.sym} 1420 180 0 0 {name=lMI1PG sig_type=std_logic lab=x}
 C {lab_pin.sym} 1460 150 0 1 {name=lMI1PS sig_type=std_logic lab=vddh}
@@ -80,28 +80,34 @@ C {lab_pin.sym} 20 330 0 1 {name=lMI1ND sig_type=std_logic lab=y}
 C {lab_pin.sym} -20 360 0 0 {name=lMI1NG sig_type=std_logic lab=x}
 C {lab_pin.sym} 20 390 0 1 {name=lMI1NS sig_type=std_logic lab=vss}
 C {lab_pin.sym} 20 360 0 1 {name=lMI1NB sig_type=std_logic lab=vss}
-C {symbols/pfet_06v0.sym} 240 360 0 0 {name=MI2P L=1u W=2u nf=1 m=1 model=pfet_06v0 spiceprefix=X}
-C {lab_pin.sym} 260 390 0 1 {name=lMI2PD sig_type=std_logic lab=out_b}
-C {lab_pin.sym} 220 360 0 0 {name=lMI2PG sig_type=std_logic lab=y}
-C {lab_pin.sym} 260 330 0 1 {name=lMI2PS sig_type=std_logic lab=vddh}
-C {lab_pin.sym} 260 360 0 1 {name=lMI2PB sig_type=std_logic lab=vddh}
-C {symbols/nfet_06v0.sym} 480 360 0 0 {name=MI2N L=1u W=1u nf=1 m=1 model=nfet_06v0 spiceprefix=X}
-C {lab_pin.sym} 500 330 0 1 {name=lMI2ND sig_type=std_logic lab=out_b}
-C {lab_pin.sym} 460 360 0 0 {name=lMI2NG sig_type=std_logic lab=y}
-C {lab_pin.sym} 500 390 0 1 {name=lMI2NS sig_type=std_logic lab=vss}
-C {lab_pin.sym} 500 360 0 1 {name=lMI2NB sig_type=std_logic lab=vss}
-C {symbols/pfet_06v0.sym} 720 360 0 0 {name=MI3P L=1u W=2u nf=1 m=1 model=pfet_06v0 spiceprefix=X}
-C {lab_pin.sym} 740 390 0 1 {name=lMI3PD sig_type=std_logic lab=out}
-C {lab_pin.sym} 700 360 0 0 {name=lMI3PG sig_type=std_logic lab=out_b}
-C {lab_pin.sym} 740 330 0 1 {name=lMI3PS sig_type=std_logic lab=vddh}
-C {lab_pin.sym} 740 360 0 1 {name=lMI3PB sig_type=std_logic lab=vddh}
-C {symbols/nfet_06v0.sym} 960 360 0 0 {name=MI3N L=1u W=1u nf=1 m=1 model=nfet_06v0 spiceprefix=X}
-C {lab_pin.sym} 980 330 0 1 {name=lMI3ND sig_type=std_logic lab=out}
-C {lab_pin.sym} 940 360 0 0 {name=lMI3NG sig_type=std_logic lab=out_b}
-C {lab_pin.sym} 980 390 0 1 {name=lMI3NS sig_type=std_logic lab=vss}
-C {lab_pin.sym} 980 360 0 1 {name=lMI3NB sig_type=std_logic lab=vss}
+C {symbols/nfet_06v0.sym} 240 360 0 0 {name=MN2 L=1u W=2u nf=1 m=1 model=nfet_06v0 spiceprefix=X}
+C {lab_pin.sym} 260 330 0 1 {name=lMN2D sig_type=std_logic lab=y}
+C {lab_pin.sym} 220 360 0 0 {name=lMN2G sig_type=std_logic lab=in_b}
+C {lab_pin.sym} 260 390 0 1 {name=lMN2S sig_type=std_logic lab=vss}
+C {lab_pin.sym} 260 360 0 1 {name=lMN2B sig_type=std_logic lab=vss}
+C {symbols/pfet_06v0.sym} 480 360 0 0 {name=MI2P L=1u W=2u nf=1 m=1 model=pfet_06v0 spiceprefix=X}
+C {lab_pin.sym} 500 390 0 1 {name=lMI2PD sig_type=std_logic lab=out_b}
+C {lab_pin.sym} 460 360 0 0 {name=lMI2PG sig_type=std_logic lab=y}
+C {lab_pin.sym} 500 330 0 1 {name=lMI2PS sig_type=std_logic lab=vddh}
+C {lab_pin.sym} 500 360 0 1 {name=lMI2PB sig_type=std_logic lab=vddh}
+C {symbols/nfet_06v0.sym} 720 360 0 0 {name=MI2N L=1u W=1u nf=1 m=1 model=nfet_06v0 spiceprefix=X}
+C {lab_pin.sym} 740 330 0 1 {name=lMI2ND sig_type=std_logic lab=out_b}
+C {lab_pin.sym} 700 360 0 0 {name=lMI2NG sig_type=std_logic lab=y}
+C {lab_pin.sym} 740 390 0 1 {name=lMI2NS sig_type=std_logic lab=vss}
+C {lab_pin.sym} 740 360 0 1 {name=lMI2NB sig_type=std_logic lab=vss}
+C {symbols/pfet_06v0.sym} 960 360 0 0 {name=MI3P L=1u W=2u nf=1 m=1 model=pfet_06v0 spiceprefix=X}
+C {lab_pin.sym} 980 390 0 1 {name=lMI3PD sig_type=std_logic lab=out}
+C {lab_pin.sym} 940 360 0 0 {name=lMI3PG sig_type=std_logic lab=out_b}
+C {lab_pin.sym} 980 330 0 1 {name=lMI3PS sig_type=std_logic lab=vddh}
+C {lab_pin.sym} 980 360 0 1 {name=lMI3PB sig_type=std_logic lab=vddh}
+C {symbols/nfet_06v0.sym} 1200 360 0 0 {name=MI3N L=1u W=1u nf=1 m=1 model=nfet_06v0 spiceprefix=X}
+C {lab_pin.sym} 1220 330 0 1 {name=lMI3ND sig_type=std_logic lab=out}
+C {lab_pin.sym} 1180 360 0 0 {name=lMI3NG sig_type=std_logic lab=out_b}
+C {lab_pin.sym} 1220 390 0 1 {name=lMI3NS sig_type=std_logic lab=vss}
+C {lab_pin.sym} 1220 360 0 1 {name=lMI3NB sig_type=std_logic lab=vss}
 C {iopin.sym} -200 -120 0 0 {name=p1 lab=vddh}
 C {iopin.sym} -200 -90 0 0 {name=p2 lab=vss}
 C {ipin.sym} -200 -60 0 0 {name=p3 lab=in}
-C {opin.sym} -200 -30 0 0 {name=p4 lab=out}
-C {opin.sym} -200 0 0 0 {name=p5 lab=out_b}
+C {ipin.sym} -200 -30 0 0 {name=p4 lab=in_b}
+C {opin.sym} -200 0 0 0 {name=p5 lab=out}
+C {opin.sym} -200 30 0 0 {name=p6 lab=out_b}

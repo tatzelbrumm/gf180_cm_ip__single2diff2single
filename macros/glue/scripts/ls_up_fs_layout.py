@@ -11,10 +11,10 @@ Floorplan (Metal1 and Metal2 only):
            gate heads up to a Metal2 strap (net vss: the leaker gates are on vss, see the netlist)
     row B  leaker XPL1..XPL5, gate heads down to a Metal2 strap (vss); the l5 ends of A and B joined in Metal1
     row C  XPF, XCX, XI1P, XI2P, XI3P (separate strips), gate heads down
-  routing channel: Metal2 tracks vddh, x, y, out_b, out, in, vss; Metal1 risers from every terminal
+  routing channel: Metal2 tracks vddh, x, y, out_b, out, in, in_b, vss; Metal1 risers from every terminal
   p-substrate, p+ tap ring on south / east / west (vss):
-    row D  XN1, XI1N, XI2N, XI3N, gate heads up
-Pins (labels on 36/10): in, out, out_b on their tracks at the west end; vddh on the n-tap ring, vss on the p-tap ring
+    row D  XN1, XN2, XI1N, XI2N, XI3N, gate heads up
+Pins (labels on 36/10): in, in_b, out, out_b on their tracks at the west end; vddh on the n-tap ring, vss on the p-tap ring
 (34/10). Dualgate over everything (6 V devices).
 """
 import argparse, os, sys
@@ -59,7 +59,7 @@ def build(name="ls_up_fs"):
     xc = 3.0
     for devs, w, l in (([F("PF", "y", "x", "vddh", "bottom")], 0.5, 5.0),
                        ([F("CX", "x", "vddh", "vddh", "bottom")], 4.0, 4.0),
-                       ([F("I1P", "x", "y", "vddh", "bottom")], 2.0, 1.0),
+                       ([F("I1P", "x", "y", "vddh", "bottom")], 1.0, 2.0),
                        ([F("I2P", "y", "out_b", "vddh", "bottom")], 2.0, 1.0),
                        ([F("I3P", "out_b", "out", "vddh", "bottom")], 2.0, 1.0)):
         r = mos.mos_row(b, "p", devs, w=w, l=l, x0=xc, y0=tech.snap(yC - w))
@@ -75,7 +75,7 @@ def build(name="ls_up_fs"):
     assert n0 == "vddh"
     b.box("m1", Box(west.x2 - 0.01, m0.y1, m0.x2, m0.y2))
     # ---- channel tracks ---------------------------------------------------------------------------------------
-    order = ["vddh", "x", "y", "out_b", "out", "in", "vss"]
+    order = ["vddh", "x", "y", "out_b", "out", "in", "in_b", "vss"]
     pitch, tw = 0.80, 0.44
     y_top = tech.snap(nring["well"].y1 - 1.0)
     ty = {n: tech.snap(y_top - k * pitch) for k, n in enumerate(order)}
@@ -83,9 +83,10 @@ def build(name="ls_up_fs"):
     yD = tech.snap(ty["vss"] - 1.6)
     rowsD = []
     xd = tech.snap(xc + 1.0)
-    for devs in ([F("N1", "in", "x", "vss", "top")], [F("I1N", "x", "y", "vss", "top")],
-                 [F("I2N", "y", "out_b", "vss", "top")], [F("I3N", "out_b", "out", "vss", "top")]):
-        r = mos.mos_row(b, "n", devs, w=1.0, l=1.0, x0=xd, y0=tech.snap(yD - 1.0 - 1.1))
+    for devs, wn in (([F("N1", "in", "x", "vss", "top")], 1.0), ([F("N2", "in_b", "y", "vss", "top")], 2.0),
+                     ([F("I1N", "x", "y", "vss", "top")], 1.0), ([F("I2N", "y", "out_b", "vss", "top")], 1.0),
+                     ([F("I3N", "out_b", "out", "vss", "top")], 1.0)):
+        r = mos.mos_row(b, "n", devs, w=wn, l=1.0, x0=xd, y0=tech.snap(yD - wn - 1.1))
         rowsD.append(r)
         xd = tech.snap(r.comp.x2 + 1.6)
     nm_inner = Box.around(*[r.extent for r in rowsD])
@@ -123,10 +124,10 @@ def build(name="ls_up_fs"):
     for n in order:
         xs = used[n]
         x1 = min(xs) - VH; x2 = max(xs) + VH
-        if n in ("in", "out", "out_b"):
+        if n in ("in", "in_b", "out", "out_b"):
             x1 = x_pin
         route.strap(b, "m2", x1, ty[n], x2, ty[n], w=tw)
-        if n in ("in", "out", "out_b"):
+        if n in ("in", "in_b", "out", "out_b"):
             b.label("m2_label", x_pin + 0.3, ty[n], n)
     nb = nring["sides"]["n"]; b.label("m1_label", nb.cx, nb.cy, "vddh")
     ps = pring["sides"]["s"]; b.label("m1_label", ps.cx, ps.cy, "vss")
