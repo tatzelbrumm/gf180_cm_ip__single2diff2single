@@ -1,2 +1,2 @@
 python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml --model linc --tag p2l -p tran_params thd_params
-started 2026-12-02T03:56:11+00:00, CACE exit code 0
+started 2026-12-02T08:17:38+00:00, CACE exit code 0

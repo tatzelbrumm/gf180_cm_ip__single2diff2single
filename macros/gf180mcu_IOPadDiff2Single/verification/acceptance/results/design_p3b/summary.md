@@ -87,9 +87,9 @@
 | Output offset, mismatch | ngspice              | Vos_out              |          -20 mV |          ​ |          any |          ​ |        20 mV |          ​ |   Skip 🟧    |
 | Gain, mismatch       | ngspice              | Gain                 |            0.49 |          ​ |          any |          ​ |         0.51 |          ​ |   Skip 🟧    |
 | IqP, mismatch        | ngspice              | IqP                  |          100 uA |          ​ |          any |          ​ |       400 uA |          ​ |   Skip 🟧    |
-| Pad current under fault (report: first criterion 3) | ngspice              | Ipad_f               |             any | -138.291 mA |          any |  15.259 mA |          any | 3937270.000 mA |   Pass ✅    |
-| Ring current under fault | ngspice              | Iring_f              |             any | -3937270.000 mA |          any |  -0.004 mA |          any | 137.468 mA |   Pass ✅    |
-| DVDD under fault     | ngspice              | Vdvdd_f              |             any |    1.648 V |          any |    3.560 V |          any |    5.500 V |   Pass ✅    |
+| Pad current under fault (report: first criterion 3) | ngspice              | Ipad_f               |             any | -138.289 mA |          any |   1.277 mA |          any | 120.080 mA |   Pass ✅    |
+| Ring current under fault | ngspice              | Iring_f              |             any |  -4.904 mA |          any |  -0.004 mA |          any | 137.468 mA |   Pass ✅    |
+| DVDD under fault     | ngspice              | Vdvdd_f              |             any |    0.000 V |          any |    3.300 V |          any |    5.500 V |   Pass ✅    |
 | VDD current under fault | ngspice              | Ivdd_f               |             any |  -0.000 mA |          any |   0.000 mA |          any |   0.000 mA |   Pass ✅    |
 | Gain, ideal 5 uA, 3.0 / 3.3 V | ngspice              | Gain                 |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
 | Bandwidth, ideal 5 uA, 3.0 / 3.3 V | ngspice              | f3dB                 |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |

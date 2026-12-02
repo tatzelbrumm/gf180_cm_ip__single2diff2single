@@ -1,2 +1,2 @@
-python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml --model design --tag p3 -p fault_params track_ideal_3v3_params track_ref_3v3_params
-started 2026-12-02T03:54:12+00:00, CACE exit code 0
+python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml --model design --tag p3 -p track_ideal_3v3_params track_ref_3v3_params
+started 2026-12-02T08:11:41+00:00, CACE exit code 0

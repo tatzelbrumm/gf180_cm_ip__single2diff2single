@@ -78,12 +78,12 @@
 | Pad leakage, off     | ngspice              | Ipad_pd              |         -100 nA |          ​ |          any |          ​ |       100 nA |          ​ |   Skip 🟧    |
 | Enable time          | ngspice              | t_on                 |             any |   1.035 us |          any |   1.078 us |         5 us |   1.126 us |   Pass ✅    |
 | Max of pad - vref after enable | ngspice              | Glitch_max           |             any |   0.821 mV |          any |   0.979 mV |       400 mV |   1.210 mV |   Pass ✅    |
-| Min of pad - vref after enable | ngspice              | Glitch_min           |         -400 mV | -254.756 mV |          any | -179.827 mV |          any | -73.770 mV |   Pass ✅    |
-| Ring current at the end | ngspice              | Iio_end              |          200 uA | 285.114 uA |          any | 296.708 uA |       400 uA | 311.026 uA |   Pass ✅    |
+| Min of pad - vref after enable | ngspice              | Glitch_min           |         -400 mV | -254.757 mV |          any | -179.774 mV |          any | -73.771 mV |   Pass ✅    |
+| Ring current at the end | ngspice              | Iio_end              |          200 uA | 285.114 uA |          any | 296.715 uA |       400 uA | 311.026 uA |   Pass ✅    |
 | Enable time          | ngspice              | t_on                 |             any |   1.114 us |          any |   1.293 us |         5 us |   1.400 us |   Pass ✅    |
-| Max of pad - vref after enable | ngspice              | Glitch_max           |             any |   0.737 mV |          any |   1.085 mV |       400 mV | 149.977 mV |   Pass ✅    |
-| Min of pad - vref after enable | ngspice              | Glitch_min           |         -400 mV | -230.072 mV |          any | -82.819 mV |          any |  -2.069 mV |   Pass ✅    |
-| Ring current at the end (PROPOSED max 400 uA x 5.0/3.3) | ngspice              | Iio_end              |          200 uA | 320.351 uA |          any | 334.491 uA |       606 uA | 353.221 uA |   Pass ✅    |
+| Max of pad - vref after enable | ngspice              | Glitch_max           |             any |   0.737 mV |          any |   1.085 mV |       400 mV | 149.926 mV |   Pass ✅    |
+| Min of pad - vref after enable | ngspice              | Glitch_min           |         -400 mV | -230.118 mV |          any | -82.806 mV |          any |  -2.069 mV |   Pass ✅    |
+| Ring current at the end (PROPOSED max 400 uA x 5.0/3.3) | ngspice              | Iio_end              |          200 uA | 320.358 uA |          any | 334.496 uA |       606 uA | 353.221 uA |   Pass ✅    |
 | Output offset, mismatch | ngspice              | Vos_out              |          -20 mV |          ​ |          any |          ​ |        20 mV |          ​ |   Skip 🟧    |
 | Gain, mismatch       | ngspice              | Gain                 |            0.49 |          ​ |          any |          ​ |         0.51 |          ​ |   Skip 🟧    |
 | IqP, mismatch        | ngspice              | IqP                  |          100 uA |          ​ |          any |          ​ |       400 uA |          ​ |   Skip 🟧    |
