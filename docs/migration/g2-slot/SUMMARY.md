@@ -112,7 +112,7 @@ fits on the low side (58 mV margin) and exceeds the high side by about 14 mV.
 
 ## 4. Open problems
 
-1. **Fail-safe of the level shifters:** with `vdd_3v3` off and `vdd_5v0` on (`enable` = 1), the cross-coupled
+1. **(Closed 2026-12-02 by the gate-level control, section 7.)** Fail-safe of the level shifters: with `vdd_3v3` off and `vdd_5v0` on (`enable` = 1), the cross-coupled
    shifters (stand-in `sw_lvl_shift`; `macros/glue` `level_shift_5v` is the same latch) come up in a random state:
    references on (43 .. 64 uA) and monitor switches closed onto `analog_bus0/1` (`slot_modes_*.txt`, `v3_off_en1`);
    in the `en_ctrl` deck the control alone draws up to 66 uA from vdd_5v0 in that state.
@@ -167,3 +167,18 @@ python3 make_deck_model.py                             # model for the g1-test-d
 
 ngspice of the container, models `/foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice`; `scripts/g2slot/simlib.py`
 applies each MOS corner jointly with its resistor and MOS-capacitor corner.
+
+## 7. Control at gate level (2026-12-02, coordinator's request; commit after cd9e1fb)
+
+`macros/s16_ctrl/netlist/source/s16_ctrl.spice` now uses glue cells only: decoder `s16_mode` of 22 gates
+(`std_inv_2` x7, `std_nand2_2` x8, `std_nor2_2` x7) on `vdd_3v3`; every 3.3 -> 5 V crossing through the fail-safe
+`ls_up_fs` (x8; from `claude/l1-logic-macros` f0f2940 until it is on `migration`, via
+`scripts/g2slot/make_glue_include.py`); the 10 switches are `xgate` (each pair driven by its own `ls_up_fs`) instead of
+`analog_switch_small`, whose internal `sw_lvl_shift` latch was not fail-safe; `hv_inv_1` x2 for `en_3v3`. Pin list:
+`docs/migration/g2-slot/CONTROL_PINLIST.md`. Sheets `macros/slot_16/schematic/xschem/{s16_ctrl,s16_mode,s16_ls5}.sch`:
+46 instances, MISMATCHES 0 (`check_ctrl_sheets.py`). Area about 25 000 um2, outside the art (`ls_up_fs` 108.4 x 27.5 um each).
+
+| Check | Output | Result |
+| --- | --- | --- |
+| all 12 modes x 3.0 / 3.3 / 5.0 / 5.5 V typical, gate level vs B-source | `results/ctrl_compare/compare.txt` | functional values equal within 2 mV / 5 nA; idle bus pins 0.7 .. 1.2 mV (was 3 .. 5 mV) into 100 MOhm; disabled D2S inputs float near 0.06 V (was 0.5 .. 0.8 V); **vdd_3v3 off, vdd_5v0 on: slot fully off, vdd_5v0 < 10 nA (was ~50 uA), buses isolated: open problem 1 closed** |
+| `g1-test-decks` `en_ctrl` deck | `macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md` | all functional rows pass; vdd_5v0 static current now passes (<= 347 nA, was 66 uA). **Fail:** vdd_3v3 static 1.14 uA (limit 240 nA) only at ff / 125 C with vdd_3v3 3.6 V above vdd_5v0 3.0 V (case 2): `hv_inv_1` on vdd_3v3 driven by a 3.0 V high conducts slightly. **Fail:** disable delay enable -> en_3v3 falling 1.39 us (limit 410 ns): the fall of `ls_up_fs` through its weak leaker. Limits not changed; both reported to the coordinator |
