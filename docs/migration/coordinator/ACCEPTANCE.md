@@ -243,3 +243,9 @@ l1-nmos-arrays `nmirror_tree_pad` (BN one 6 um finger) merged with it. Open for 
 
 Coordinator rerun: `m1.py` identical to before (gain 0.5000, I_Q 198..236 uA, PM 76.2..77.1 deg); `check_sheets.py`
 MISMATCHES 0. Deck: 114 rows, 1 fail = mm offset 21.3 mV (statistical; LIMIT_CHANGES 11:10, owner).
+
+## 2026-12-02 11:25 UTC: l2-output-pad PDK-cell fix (`claude/l2-output-pad`, 2 Dec 10:52) — ACCEPTED, merged
+
+Coordinator rerun: `pdk_cells_check.py` PDK_CELLS SAME for the output pad and the input pad GDS; drawn-layer XOR
+against migration's output pad empty (only restored 36/10 texts in comp018green_esd_cdm differ); `lvs_equiv.py`
+"Circuits match uniquely".
