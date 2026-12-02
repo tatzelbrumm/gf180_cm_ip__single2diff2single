@@ -81,6 +81,7 @@ def deck():
             "i_ref": cond("Ideal reference current", "Iref", 5e-06, "A"),
             "iref_on": cond("iref legs on", "Iref on", 1),
             "mismatch": cond("Local mismatch on", "Mismatch", 0),
+            "slot_bias": cond("1: the DUT makes vcm, vref, iref (design model with the slot); 0: ideal sources", "Slot bias", 0),
             "ven": cond("en_3v3 level", "en", 3.3, "V"),
             "venb": cond("en_3v3_b level", "enb", 0, "V"),
         },
