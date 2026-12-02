@@ -293,3 +293,10 @@ strategy is decided. Keeper: open owner decision.
 Coordinator rerun: `scripts/check_xschem.py` 8 of 8 sheets match the source netlist device by device. Templates from
 the IHP repository (claude/c5-slot7-schematics). PNGs on sudel_buecher `sudelbuecher/logs/migration/g2-input-pad/
 xschem_drawn/`. The owner will hand-edit unit_r2; afterwards hand-edited sheets are the source (generators not rerun).
+
+## 2026-12-02 19:55 UTC: l2-slot control row from the schematic (`claude/l2-slot`, 2 Dec 19:33) — ACCEPTED, merged
+
+Schematic master (owner): s16_ctrl with level_shift_5v x8 (inverted inputs) + hv_inv_1, no keeper (58 x 8 um strip
+reserved per shifter). Coordinator rerun on the committed GDS: s16_ctrl DRC 743 rules {} and "Netlists match";
+slot_16 DRC 743 rules {}; check_box PASS; lvs_compare MATCH; lvs_equiv_all slot/ctrl MATCH, N1..N5 MISMATCH;
+check_pad_pins PASS. slot_16 layout now matches migration's schematic. s16_bg unchanged (hold).
