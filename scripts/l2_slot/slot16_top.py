@@ -68,6 +68,16 @@ RBUS_T = (1199.6, 207.4)
 BUS_PINS = {"analog_bus0": 204.80, "analog_bus1": 201.405, "analog_bus2": 198.015, "analog_bus3": 194.625}   # 5 nm grid
 BUS_JOG_X = {"analog_bus0": 1258.0, "analog_bus1": 1262.0, "analog_bus2": 1262.0, "analog_bus3": 1258.0}
 TOP_Y = (92.15, 330.0)
+# control row (s16_ctrl, scripts/l2_slot/s16_ctrl.py) in the free band along the slot's bottom edge, its grid on the
+# slot grid (columns 0.65 + 0.7 i, rows 0.45 + 0.7 j); slot-level nets: scripts/l2_slot/slot_route.py
+CTRL = os.path.join(ROOT, "macros", "s16_ctrl", "layout", "klayout")
+CTRL_ORIGIN = (8.7, 11.3)
+CTRL_SIZE = (1180.0, 88.0)
+CAP_H = {"CBR": 41.77, "CBM": 29.77}      # top edge of each capacitor's gate bar above its origin
+CHANNEL_VDD_Y = None                       # set by build(): y of the vdd landing in the channel
+# wrapper pins joined in metal to another one (the deck merges their labels into one pin): pin -> the name kept
+JOINED = {"s16_an_1_en_3v3": "s16_an_0_en_3v3", "s16_an_1_en_3v3_b": "s16_an_0_en_3v3_b",
+          "s16_an_1_vref": "s16_an_0_vref"}
 
 
 def write_ref():
@@ -87,13 +97,24 @@ def write_ref():
         txt += ".ends s16_analog\n"
         open(os.path.join(d, f"s16_analog.{ext}"), "w").write(txt)
         # slot_16: the 63 wrapper pins; so far only the supplies reach s16_analog, its other ports are internal nets
-        pins = wrapper_pins()
-        conn = {"vdd": "vdd_5v0", "vss": "vss_5v0", **{k: v for k, v in TOP_NETS.items() if isinstance(v, str)}}
+        pins = [p for p in wrapper_pins() if p not in JOINED]
+        conn = {"vdd": "vdd_5v0", "vss": "vss_5v0", **{k: v for k, v in TOP_NETS.items() if isinstance(v, str)},
+                "bg5": "n_en5", "bg5_b": "n_en5_b", "selbg": "n_bs5", "selbg_b": "n_bs5_b"}
         top_txt = f"Xa {' '.join(conn.get(p, 'n_' + p) for p in ports)} s16_analog\n"
         rb = os.path.join(ROOT, "macros", "s16_core", "layout", "klayout", "prims", "l2s_rbus." + ext)
         txt += "".join(l for l in open(rb) if not l.startswith("*"))
-        top_txt += ("Xrb analog_bus0 n_bus0_i analog_bus1 n_bus1_i analog_bus2 n_vcm_pad analog_bus3 n_vref_pad "
+        top_txt += ("Xrb analog_bus0 n_bus0 analog_bus1 n_bus1 analog_bus2 s16_an_0_vcm analog_bus3 s16_an_0_vref "
                     "vss_5v0 l2s_rbus\n")
+        # control row: g2-slot's s16_ctrl at glue-cell level (scripts/l2_slot/s16_ctrl.py), ports -> slot nets
+        cl = open(os.path.join(ROOT, "macros", "s16_ctrl", "netlist", "lvs", "s16_ctrl_cells.spice")).read()
+        txt += "".join(l + "\n" for l in cl.splitlines() if not l.startswith("*"))
+        cports = next(l.split()[2:] for l in cl.splitlines() if l.startswith(".subckt s16_ctrl "))
+        cconn = {"vdd3": "vdd_3v3", "vdd5": "vdd_5v0", "vss": "vss_5v0", "enable": "enable",
+                 **{f"d{k}": f"dig_in[{k}]" for k in range(7)},
+                 "en_3v3": "s16_an_0_en_3v3", "en_3v3_b": "s16_an_0_en_3v3_b", "outp": "s16_an_0_outp",
+                 "outn": "s16_an_0_outn", "vinp": "s16_an_1_vinp", "vinn": "s16_an_1_vinn",
+                 "vcm_pad": "s16_an_0_vcm", "vref_pad": "s16_an_0_vref"}
+        top_txt += f"Xctrl {' '.join(cconn.get(p, 'n_' + p) for p in cports)} s16_ctrl\n"
         for name, (cell, _, net, _) in CAPS.items():
             w = {"capb_vref": 36, "capb_vcm": 24}[cell]
             top_txt += (f"C{name} n_{net} vss_5v0 cap_nmos_06v0_b W={w}u L={w}u\n" if ext == "cdl" else
@@ -231,86 +252,6 @@ def place_caps(ly, top):
     return boxes
 
 
-def route_top(ly, top, ana, core_ports, rep, cap_boxes=()):
-    """Pad nets from s16_core's bottom-edge ports to the west pins, around aloisius_art, on Metal1..Metal3."""
-    hp = R.PAD / 2
-    x0 = BOX[0] + 0.35 - R.P * 331                        # 0.65: the core's columns
-    nx = int((SUP_X1 - x0) / R.P) + 1
-    ny = int((TOP_Y[1] - TOP_Y[0]) / R.P) + 1
-    g = R.Grid(x0, TOP_Y[0], nx, ny)                      # rows on the channel's rows (187.35 - 0.7 m)
-    names = list(TOP_NETS)
-    nid = {n: k + 1 for k, n in enumerate(names)}
-    stubs = {n: db.Box(um(BOX[0] + core_ports[n] - hp), um(BOX[1]), um(BOX[0] + core_ports[n] + hp),
-                       um(BOX[1] + 0.35 + hp)) for n in names}
-    for L, (ll, dd) in ((0, (34, 0)), (1, (36, 0)), (2, (42, 0))):
-        obs = db.Region(ana.begin_shapes_rec(ly.layer(ll, dd))).merged()
-        if L == 2:
-            for b in stubs.values():
-                obs -= db.Region(b)
-        g.block_region(L, obs, -1)
-        # the box (above its bottom 0.6 um), s16_bg, aloisius_art: no slot-level route enters them
-        g.block_box(L, BOX[0], BOX[1] + 0.6, BOX[2], BOX[3], -1)
-        g.block_box(L, BG_X, BG_Y, BG_X + BG_W, BG_Y + BG_H - 0.6, -1)
-        g.block_box(L, *ALOISIUS, -1)
-        for (cx0, cy0, cx1, cy1) in cap_boxes:          # capacitors: only their gate bar is reached, from above
-            g.block_box(L, cx0, cy0, cx1, cy1 - 0.6, -1)
-    m3 = ly.layer(42, 0)
-    pins = {}
-    for b in top.shapes(m3).each():                       # wrapper pins: obstacles, except the targets
-        bb = b.bbox()
-        if bb.left == 0 or bb.right * DBU > 1269:
-            yc = (bb.top + bb.bottom) / 2 * DBU
-            hit = [n for n, y in PAD_PINS.items() if abs(y - yc) < 0.01 and bb.left == 0]
-            pins[hit[0] if hit else f"pin@{yc:.2f}"] = bb
-    for n, bb in pins.items():
-        if n not in TOP_NETS.values():
-            g.block_box(2, bb.left * DBU, bb.bottom * DBU, bb.right * DBU, bb.top * DBU, -1)
-    terms = {}
-    for n in names:
-        k = nid[n]
-        xc = BOX[0] + core_ports[n]
-        ic, jc = g.ci(xc), g.cj(BOX[1] - 0.35)
-        ext = db.Region(db.Box(um(xc - hp), um(g.y(jc) - hp), um(xc + hp), um(BOX[1])))
-        g.commit(2, k, ext + db.Region(stubs[n]))
-        top.shapes(m3).insert(ext)
-        tgt = TOP_NETS[n]
-        if isinstance(tgt, str):                          # a pad pin on the west edge
-            yp = PAD_PINS[tgt]
-            ip = g.ci(PIN_W + 2.0)
-            jp = int((yp - g.y0) / R.P + 1e-9)           # the row at or below the pin (away from the pin above)
-            xp = g.x(ip)
-            acc = db.Region(db.Box(um(PIN_W - 0.3), um(yp - 0.19), um(xp + hp), um(yp + 0.19)))
-            acc += db.Region(db.Box(um(xp - hp), um(g.y(jp) - hp), um(xp + hp), um(yp + 0.19)))
-        else:                                             # a capacitor's gate bar: Via2 0.4 um below its top edge
-            _, xp, yt = tgt
-            ip = g.ci(xp)
-            jp = int((yt - g.y0) / R.P + 1e-9) + 1       # the first row above the cell
-            ya = yt - 0.4
-            acc = db.Region(db.Box(um(xp - hp), um(ya - hp), um(xp + hp), um(g.y(jp) + hp)))
-            top.shapes(ly.layer(38, 0)).insert(db.Box(um(xp - 0.13), um(ya - 0.13), um(xp + 0.13), um(ya + 0.13)))
-        g.commit(2, k, acc.merged())
-        top.shapes(m3).insert(acc.merged())
-        terms[n] = [(2, ic, jc), (2, ip, jp)]
-    vias = []
-    for n in names:
-        p = g.route(nid[n], {terms[n][0]}, {terms[n][1]}, max_exp=3000000)
-        if p is None:
-            rep["failed"].append(n)
-            continue
-        regs, pv = g.path_geometry(p)
-        for L in regs:
-            if not regs[L].is_empty():
-                g.commit(L, nid[n], regs[L])
-        vias += pv
-    for Lr, (ll, dd) in ((0, (34, 0)), (1, (36, 0)), (2, (42, 0))):
-        out = db.Region()
-        for n, reg in g.shapes[Lr].items():
-            out += reg.merged().sized(um(0.15)).sized(-um(0.15)) | reg
-        top.shapes(ly.layer(ll, dd)).insert(out.merged())
-    for kind, x, y in set(vias):
-        top.shapes(ly.layer(*R.GDS[kind])).insert(db.Box(um(x - 0.13), um(y - 0.13), um(x + 0.13), um(y + 0.13)))
-
-
 def load(path, ly):
     src = db.Layout()
     src.read(path)
@@ -389,7 +330,7 @@ def build(first=()):
         terms[n] = [(2, ic, ny - 1), (2, ib, 0)]
     terms["vdd"].append((2, iv, jv))
     order = sorted(names, key=lambda n: -abs(terms[n][0][1] - terms[n][1][1]))
-    order = [n for n in first] + [n for n in order if n not in first]
+    order = [n for n in first if n in names] + [n for n in order if n not in first]
     for n in order:
         tree = {terms[n][0]}
         for t in terms[n][1:]:
@@ -415,8 +356,14 @@ def build(first=()):
     top.insert(db.CellInstArray(ana.cell_index(), db.Trans()))
     repin(ly, top)
     cap_boxes = place_caps(ly, top)
-    route_top(ly, top, ana, core_ports, rep, cap_boxes)
     place_rbus(ly, top)
+    ctrl = load(os.path.join(CTRL, "s16_ctrl.gds"), ly)
+    top.insert(db.CellInstArray(ctrl.cell_index(), db.Trans(um(CTRL_ORIGIN[0]), um(CTRL_ORIGIN[1]))))
+    ctrl_ports = json.load(open(os.path.join(CTRL, "s16_ctrl_route.json")))["ports"]
+    global CHANNEL_VDD_Y
+    CHANNEL_VDD_Y = yv
+    import slot_route
+    slot_route.route_slot(sys.modules[__name__], ly, top, core_ports, bg_ports, ctrl_ports, rep, cap_boxes, first)
     m5, v4 = ly.layer(81, 0), ly.layer(41, 0)
     top.shapes(m5).insert(db.Box(um(VSS_M5[0]), um(SPINE[1] + 8.0), um(VSS_M5[1]), um(VSS_STRAP_Y[1])))
     top.shapes(m5).insert(db.Box(um(VSS_M5[0]), um(VSS_STRAP_Y[0]), um(VSS_PIN[2]), um(VSS_STRAP_Y[1])))

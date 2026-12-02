@@ -1,27 +1,36 @@
-* s16_sw: switch matrix + en_3v3 drivers of slot 16 (session l2-slot), scripts/l2_slot/s16_sw.py;
-* function of g2-slot s16_ctrl @ cd9e1fb; cells macros/glue @ f0f2940 (l1-logic-macros), devices flat
-.subckt analog_switch_small dvdd dvss avdd in avss enable out
-*.PININFO in:B out:B enable:I dvdd:B dvss:B avdd:B avss:B
-x5 net4 net2 net3 net1 avdd avss sw_lvl_shift
-x1[1] avss avdd gf180mcu_as_sc_mcu7t3v3__tap_2
-x1[0] avss avdd gf180mcu_as_sc_mcu7t3v3__tap_2
-M3 in net3 out avss nfet_05v0 L=0.60u W=6.0u nf=1 m=4
-M4 out net1 in avdd pfet_05v0 L=0.50u W=6.0u nf=1 m=4
-x1 dvdd dvdd dvss dvss net2 enable gf180mcu_as_sc_mcu7t3v3__inv_4
-x7 dvdd dvdd dvss dvss enable gf180mcu_as_sc_mcu7t3v3__diode_2
-x8 dvdd dvdd dvss dvss gf180mcu_as_sc_mcu7t3v3__fillcap_4
-x9 dvdd dvdd dvss dvss net4 net2 gf180mcu_as_sc_mcu7t3v3__inv_4
+* s16_ctrl, flat LVS reference (session l2-slot, scripts/l2_slot/s16_ctrl.py): g2-slot's s16_ctrl @ d3d0896 expanded to its glue cells
+* (macros/glue @ f0f2940) and their devices; bg5 = en5, bg5_b = en5_b (the netlist's 0 V joins)
+.subckt hv_inv_1 vdd A X vss
+*.PININFO A:I vdd:B vss:B X:O
+M3 X A vdd vdd pfet_05v0 L=0.50u W=2.00u nf=1
+M4 X A vss vss nfet_05v0 L=0.60u W=1.00u nf=1
 .ends
-.subckt sw_lvl_shift in_p in_n out outn avdd avss
-*.PININFO in_n:I in_p:I out:O outn:O
-M9 net1 S1_N avdd avdd pfet_05v0 L=0.50u W=0.50u nf=1
-M10 S1_N net1 avdd avdd pfet_05v0 L=0.50u W=0.50u nf=1
-M11 outn S1_N avdd avdd pfet_05v0 L=0.50u W=2.0u nf=1 m=2
-M12 out outn avdd avdd pfet_05v0 L=0.50u W=2.0u nf=1 m=2
-M13 net1 in_p avss avss nfet_05v0 L=0.60u W=2.0u nf=1
-M14 S1_N in_n avss avss nfet_05v0 L=0.60u W=2.0u nf=1
-M15 outn S1_N avss avss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
-M16 out outn avss avss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+.subckt ls_up_fs vddh vss in out out_b
+*.PININFO vddh:B vss:B in:I out:O out_b:O
+MN1 x in vss vss nfet_06v0 L=1u W=1u nf=1
+MPL1 x in l1 vddh pfet_06v0 L=20u W=0.5u nf=1
+MPL2 l1 in l2 vddh pfet_06v0 L=20u W=0.5u nf=1
+MPL3 l2 in l3 vddh pfet_06v0 L=20u W=0.5u nf=1
+MPL4 l3 in l4 vddh pfet_06v0 L=20u W=0.5u nf=1
+MPL5 l4 in l5 vddh pfet_06v0 L=20u W=0.5u nf=1
+MPL6 l5 in l6 vddh pfet_06v0 L=20u W=0.5u nf=1
+MPL7 l6 in l7 vddh pfet_06v0 L=20u W=0.5u nf=1
+MPL8 l7 in l8 vddh pfet_06v0 L=20u W=0.5u nf=1
+MPL9 l8 in l9 vddh pfet_06v0 L=20u W=0.5u nf=1
+MPL10 l9 in vddh vddh pfet_06v0 L=20u W=0.5u nf=1
+MPF x y vddh vddh pfet_06v0 L=5u W=0.5u nf=1
+MCX vddh x vddh vddh pfet_06v0 L=4u W=4u nf=1
+MI1P y x vddh vddh pfet_06v0 L=1u W=2u nf=1
+MI1N y x vss vss nfet_06v0 L=1u W=1u nf=1
+MI2P out_b y vddh vddh pfet_06v0 L=1u W=2u nf=1
+MI2N out_b y vss vss nfet_06v0 L=1u W=1u nf=1
+MI3P out out_b vddh vddh pfet_06v0 L=1u W=2u nf=1
+MI3N out out_b vss vss nfet_06v0 L=1u W=1u nf=1
+.ends
+.subckt std_inv_2 VDD VSS A Y
+*.PININFO VDD:B VSS:B A:I Y:O
+x1 VDD VDD VSS VSS Y A gf180mcu_as_sc_mcu7t3v3__inv_2
+x0 VSS VDD gf180mcu_as_sc_mcu7t3v3__tap_2
 .ends
 .subckt gf180mcu_as_sc_mcu7t3v3__and2_2 VDD VNW VPW VSS B A Y
 M_M0 VDD B a_28_68# VNW pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
@@ -1926,22 +1935,62 @@ M_M25 a_172_440# B a_28_440# VNW pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64
 M_M26 a_1420_68# a_956_68# VSS VPW nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
 M_M27 VSS A a_28_440# VPW nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
 .ends
-.subckt hv_inv_1 vdd A X vss
-*.PININFO A:I vdd:B vss:B X:O
-M3 X A vdd vdd pfet_05v0 L=0.50u W=2.00u nf=1
-M4 X A vss vss nfet_05v0 L=0.60u W=1.00u nf=1
+.subckt std_nand2_2 VDD VSS A B Y
+*.PININFO VDD:B VSS:B A:I B:I Y:O
+x1 VDD VDD VSS VSS Y B A gf180mcu_as_sc_mcu7t3v3__nand2_2
+x0 VSS VDD gf180mcu_as_sc_mcu7t3v3__tap_2
 .ends
-.subckt s16_sw vdd3 vdd5 vss outp outn vinp vinn vcm_pad vref_pad en_3v3 en_3v3_b ld lx sb bd rc en5 bus0 bus1 vcm_rb vref_rb
-XT1 vdd3 vss vdd5 outp vss ld vinp analog_switch_small
-XT2 vdd3 vss vdd5 outn vss ld vinn analog_switch_small
-XT3 vdd3 vss vdd5 outp vss lx vinn analog_switch_small
-XT4 vdd3 vss vdd5 outn vss lx vinp analog_switch_small
-XT5 vdd3 vss vdd5 outp vss sb bus0 analog_switch_small
-XT6 vdd3 vss vdd5 outn vss sb bus1 analog_switch_small
-XT7 vdd3 vss vdd5 bus0 vss bd vinp analog_switch_small
-XT8 vdd3 vss vdd5 bus1 vss bd vinn analog_switch_small
-XT9 vdd3 vss vdd5 vcm_rb vss rc vcm_pad analog_switch_small
-XT10 vdd3 vss vdd5 vref_rb vss rc vref_pad analog_switch_small
+.subckt std_nor2_2 VDD VSS A B Y
+*.PININFO VDD:B VSS:B A:I B:I Y:O
+x1 VDD VDD VSS VSS Y B A gf180mcu_as_sc_mcu7t3v3__nor2_2
+x0 VSS VDD gf180mcu_as_sc_mcu7t3v3__tap_2
+.ends
+.subckt xgate ena_b vdd in out vss ena
+*.PININFO out:B in:B vdd:B vss:B ena_b:I ena:I
+M3 in ena out vss nfet_05v0 L=0.60u W=2.0u nf=1
+M4 in ena_b out vdd pfet_05v0 L=0.50u W=2.0u nf=1
+.ends
+.subckt s16_ctrl vdd3 vdd5 vss enable d0 d1 d2 d3 d4 d5 d6 en_3v3 en_3v3_b en5 en5_b oa5 oa5_b bs5 bs5_b outp outn vinp vinn bus0 bus1 vcm_rb vref_rb vcm_pad vref_pad
+XM_XI3 vdd3 vss d3 XM_d3_b std_inv_2
+XM_XIE vdd3 vss enable XM_en_b std_inv_2
+XM_XIE2 vdd3 vss XM_en_b en std_inv_2
+XM_XNV vdd3 vss XM_d3_b d4 XM_valid std_nor2_2
+XM_XAS vdd3 vss d0 XM_valid XM_s_b std_nand2_2
+XM_XAM vdd3 vss d1 XM_valid XM_m_b std_nand2_2
+XM_XAF vdd3 vss d2 XM_valid XM_f_b std_nand2_2
+XM_XAX vdd3 vss d5 XM_valid XM_x_b std_nand2_2
+XM_XAB vdd3 vss d6 XM_valid XM_b_b std_nand2_2
+XM_XIS vdd3 vss XM_s_b XM_s std_inv_2
+XM_XIM vdd3 vss XM_m_b XM_m std_inv_2
+XM_XIX vdd3 vss XM_x_b XM_x std_inv_2
+XM_XIB vdd3 vss XM_b_b bs std_inv_2
+XM_XT1 vdd3 vss XM_f_b XM_s_b XM_t1 std_nand2_2
+XM_XT2 vdd3 vss XM_f_b XM_s XM_t2 std_nand2_2
+XM_XT3 vdd3 vss XM_m XM_f_b XM_t3 std_nand2_2
+XM_XOLD vdd3 vss XM_en_b XM_t1 ld std_nor2_2
+XM_XOLX vdd3 vss XM_en_b XM_t2 lx std_nor2_2
+XM_XOSB vdd3 vss XM_en_b XM_t3 sb std_nor2_2
+XM_XOBD vdd3 vss XM_en_b XM_f_b bd std_nor2_2
+XM_XORC vdd3 vss XM_en_b XM_x rc std_nor2_2
+XM_XOOA vdd3 vss XM_en_b bs oa std_nor2_2
+XLE_XL vdd5 vss en en5 en5_b ls_up_fs
+XLO_XL vdd5 vss oa oa5 oa5_b ls_up_fs
+XLS_XL vdd5 vss bs bs5 bs5_b ls_up_fs
+XLLD_XL vdd5 vss ld ld5 ld5_b ls_up_fs
+XLLX_XL vdd5 vss lx lx5 lx5_b ls_up_fs
+XLSB_XL vdd5 vss sb sb5 sb5_b ls_up_fs
+XLBD_XL vdd5 vss bd bd5 bd5_b ls_up_fs
+XLRC_XL vdd5 vss rc rc5 rc5_b ls_up_fs
 XH1 vdd3 en5 en_3v3_b vss hv_inv_1
 XH2 vdd3 en_3v3_b en_3v3 vss hv_inv_1
-.ends s16_sw
+XT1 ld5_b vdd5 outp vinp vss ld5 xgate
+XT2 ld5_b vdd5 outn vinn vss ld5 xgate
+XT3 lx5_b vdd5 outp vinn vss lx5 xgate
+XT4 lx5_b vdd5 outn vinp vss lx5 xgate
+XT5 sb5_b vdd5 outp bus0 vss sb5 xgate
+XT6 sb5_b vdd5 outn bus1 vss sb5 xgate
+XT7 bd5_b vdd5 bus0 vinp vss bd5 xgate
+XT8 bd5_b vdd5 bus1 vinn vss bd5 xgate
+XT9 rc5_b vdd5 vcm_rb vcm_pad vss rc5 xgate
+XT10 rc5_b vdd5 vref_rb vref_pad vss rc5 xgate
+.ends s16_ctrl

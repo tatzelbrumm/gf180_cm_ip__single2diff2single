@@ -41,7 +41,7 @@ LOCK = {
     "capb_cb": PASS, "rvcm": PASS, "capb_vcm": PASS, "capb_vref": PASS,
     # control: mode decoder gates, fail-safe shifters, 5 V inverters for en_3v3, switch matrix
     "std_inv_2": GLUE, "std_nand2_2": GLUE, "std_nor2_2": GLUE, "ls_up_fs": GLUE, "hv_inv_1": GLUE,
-    "analog_switch_small": GLUE,
+    "analog_switch_small": GLUE, "xgate": GLUE,
 }
 
 
