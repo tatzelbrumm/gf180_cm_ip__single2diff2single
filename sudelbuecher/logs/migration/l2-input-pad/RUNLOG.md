@@ -142,3 +142,11 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   cap_nmos_06v0 17/18 (ss/-40C/5.5V stops at t = 0.44 ps: the MOS-capacitor stall), source 18/18. t_on 1.06-1.60 us
   (layout) vs 0.81-1.06 us (source). My earlier "cause = cap_nmos_06v0" held only for the unloaded testbench.
   Pushed bab0de9 (ENABLE_DIAG.md).
+
+## 2026-12-02 09:08-09:35 UTC: LVS reference vs source netlist (coordinator's check)
+
+- write_lvs_netlist.py writes the reference from the primitives' netlists with hand-transcribed connectivity; no
+  check against the source existed. Added lvs_equiv.py: flatten both, same reductions both sides (D = S dummies,
+  resistor dummy stripes, series segments, parallel fingers; each listed), source's Rsub DVSS-VSS dropped; netgen
+  on the reduced flat netlists. Against migration's netlist/source (v5): 68 = 68 devices, Circuits match uniquely.
+  Negative tests (unit x/y swap; nsw en_3v3_b on en_3v3): MISMATCH. Pushed 6d80219 (one push retry after a proxy 503).
