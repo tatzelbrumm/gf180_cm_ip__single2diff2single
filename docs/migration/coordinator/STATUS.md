@@ -207,3 +207,9 @@ pad diode from an ideal source): note for g1-test-decks. `ls_up_fs` merged (05:5
 | Slot top `slot_16.gds` with the art | — | — | exists without control row; check_box PASS | re-pin to real pads: scratch, after output pad |
 | Harness fork `wide-custom-pads(-cm)` | — | — | — | parse_config, edge and abutment checks fixed for wide pads |
 | Full harness run 7 (real pads) | — | — | — | **missing**: after the output pad |
+
+**2026-12-02 06:15 UTC.** l2-output-pad (`claude/l2-output-pad`): layout routed (46 nets), DRC clean (coverage only),
+Magic/netgen LVS match (110 devices / 50 nets), ESD contact check pass; extracted typical gain 0.5000, BW 1.88 MHz.
+I_Q +15 % on the layout (BN drawn as 4 x 1.5 um fingers): l1-nmos-arrays redraws BN as one 6 um finger. Pad cell
+form (wide 155 um, ring, one top cell) being finalized as for the input pad. Disabled-pad overstress of the pad
+library's own output devices (6.15 V) in LIMIT_CHANGES for the owner.
