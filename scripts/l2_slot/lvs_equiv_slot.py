@@ -35,7 +35,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 GLUE = [f"macros/glue/{c}/netlist/schematic/{c}_klayout.cdl" for c in
-        ("std_inv_2", "std_nand2_2", "std_nor2_2", "ls_up_fs", "xgate", "hv_inv_1")]
+        ("std_inv_2", "std_nand2_2", "std_nor2_2", "ls_up_fs", "level_shift_5v", "xgate", "hv_inv_1")]
 CASES = {
     "slot": dict(top="slot_16", ref="macros/slot_16/netlist/lvs/slot_16.cdl",
                  src=["macros/slot_16/netlist/source/slot_16.spice"]

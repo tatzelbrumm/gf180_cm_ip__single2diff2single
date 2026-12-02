@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""s16_ctrl: the control row of slot 16 (session l2-slot): mode decoder, fail-safe level shifters, switch matrix,
-en_3v3 drivers, all from macros/glue cells, as one block in the free band along the slot's bottom edge.
+"""s16_ctrl: the control row of slot 16 (session l2-slot): mode decoder, level shifters, switch matrix, en_3v3
+drivers, all from macros/glue cells, as one block in the free band along the slot's bottom edge.
 
-Netlist: g2-slot's `s16_ctrl` (on `migration` @ be8e28c, macros/s16_ctrl/netlist/source/s16_ctrl.spice;
-pin list docs/migration/g2-slot/CONTROL_PINLIST.md), read with `git show` and expanded here to its glue-cell
-instances (s16_mode: 22 gates on vdd3; 8 x s16_ls5 = ls_up_fs on vdd5; 2 x hv_inv_1; 10 x xgate on vdd5). The two
-0 V joins of the netlist are one net each: bg5 = en5, bg5_b = en5_b (ports en5 / en5_b only). Cells: macros/glue of
-`migration` @ be8e28c (scripts/l2_slot/prims.py), unchanged; s16_ls5 = std_inv_2 + ls_up_fs (in / in_b).
+Netlist (schematic is master, owner 2 Dec 19:25 UTC): g2-slot's `s16_ctrl` on `migration` @ 2475ada6
+(macros/s16_ctrl/netlist/source/s16_ctrl.spice, drawn sheets macros/s16_ctrl/schematic/xschem/; pin list
+docs/migration/g2-slot/CONTROL_PINLIST.md), read with `git show` and expanded here to its glue-cell instances
+(s16_mode: 22 gates on vdd3; 8 x s16_ls5 = std_inv_2 + level_shift_5v (wired inverted: in_n = bit, in_p = NOT bit,
+out = out_b) + hv_inv_1 on vdd5; 2 x hv_inv_1 for en_3v3 / en_3v3_b; 10 x xgate on vdd5). The two 0 V joins of the
+netlist are one net each: bg5 = en5, bg5_b = en5_b (ports en5 / en5_b only). Cells: macros/glue of `migration` @
+2475ada6 (scripts/l2_slot/prims.py), unchanged (identical to be8e28c).
 
 Floorplan (block frame; the block sits at slot_16 (CTRL_X, CTRL_Y) below aloisius_art and s16_bg): west end the
-switches and the en_3v3 drivers (pad side, left-edge ports), middle the eight ls_up_fs in two rows (room left for a
-larger ls_up_fs), east end the decoder in two abutted rows (dig_in / enable on the right edge). Same builder and
-router as s16_core (scripts/l2_slot/s16_core.py, glue mode).
+switches and the en_3v3 drivers (pad side, left-edge ports), middle the eight shifters in two rows, each with a kept
+free strip (KEEP) east of it for a later keeper (owner's open decision: a 0.5 / 50 um x 4 PMOS stack, about 2 x 52 um;
+no Metal1 / Metal2 of the routing there), east end the decoder in two abutted rows (dig_in / enable on the right
+edge). Same builder and router as s16_core (scripts/l2_slot/s16_core.py, glue mode).
 
     python3 scripts/l2_slot/s16_ctrl.py -> macros/s16_ctrl/layout/klayout/s16_ctrl.gds, netlist/lvs/s16_ctrl.cdl
 """
@@ -27,11 +30,12 @@ import prims  # noqa: E402
 
 ROOT = B.ROOT
 MAC = os.path.join(ROOT, "macros", "s16_ctrl")
-NETLIST = ("be8e28c", "migration", "macros/s16_ctrl/netlist/source/s16_ctrl.spice")
+NETLIST = ("2475ada6", "migration", "macros/s16_ctrl/netlist/source/s16_ctrl.spice")
 JOIN = {"bg5": "en5", "bg5_b": "en5_b"}
 W, H = 1180.0, 88.0
 CTRL_X, CTRL_Y = 8.0, 12.0          # origin in slot_16
-LEAF = {"std_inv_2", "std_nand2_2", "std_nor2_2", "ls_up_fs", "hv_inv_1", "xgate"}
+LEAF = {"std_inv_2", "std_nand2_2", "std_nor2_2", "level_shift_5v", "hv_inv_1", "xgate"}
+KEEP = (18.0, 1.0, 76.0, 9.0)      # keeper room per shifter, relative to its level_shift_5v origin: x1, y1, x2, y2
 
 
 def cell_pins(c):
@@ -95,6 +99,7 @@ B.SHIELD = None
 B.GROUND = "vss"
 B.I.clear()
 B.PORTS.clear()
+B.KEEPOUT.clear()
 
 
 def put(name, x, y, skip=()):
@@ -107,12 +112,17 @@ put("XH1", 4.0, 40.0)
 put("XH2", 11.0, 40.0)
 for k in range(10):
     put(f"XT{k + 1}", 24.0 + 18.0 * k, 40.0)
-# middle: the eight fail-safe shifters; switch controls on the lower row, the core enables on the upper row
-# (ls_up_fs 108.41 x 29.32 um; its input inverter XI of s16_ls5 just west of it, level with its in / in_b pins)
+# middle: the eight shifters; switch controls on the lower row, the core enables on the upper row (level_shift_5v
+# 9.75 x 16.30 um; the input inverter XI of s16_ls5 just west of it, the output inverter XO (hv_inv_1) just east,
+# then the keeper room KEEP, kept free of routing Metal1 / Metal2)
 for row, y, names in ((0, 6.0, ["XLLD", "XLLX", "XLSB", "XLBD"]), (1, 50.0, ["XLRC", "XLE", "XLO", "XLS"])):
     for k, n in enumerate(names):
-        put(n + "_XL", 225.0 + 125.0 * k, y)
-        put(n + "_XI", 225.0 + 125.0 * k - 7.0, y + 6.0)
+        x0 = 225.0 + 125.0 * k
+        put(n + "_XL", x0, y)
+        put(n + "_XI", x0 - 7.0, y + 6.0)
+        put(n + "_XO", x0 + 12.75, y + 4.0)
+        for lay in (0, 1):
+            B.KEEPOUT.append((lay, x0 + KEEP[0], y + KEEP[1], x0 + KEEP[2], y + KEEP[3]))
 # east: the decoder, two rows of standard cells (PR 3.92 um high), 2.1 um apart (room for the pin accesses; each
 # cell's VDD / VSS routed)
 ROWS = [["XM_XI3", "XM_XIE", "XM_XIE2", "XM_XNV", "XM_XAS", "XM_XAM", "XM_XAF", "XM_XAX", "XM_XAB", "XM_XIS",
@@ -133,8 +143,13 @@ RIGHT = ["enable", "d0", "d1", "d2", "d3", "d4", "d5", "d6", "vdd3", "bus0", "bu
 TOP = {"vcm_rb": (240.0, 340.0), "vref_rb": (240.0, 340.0), "en5": (300.0, 640.0), "en5_b": (300.0, 640.0),
        "oa5": (540.0, 676.0), "oa5_b": (540.0, 676.0), "bs5": (540.0, 676.0), "bs5_b": (540.0, 676.0),
        "vss": (676.0, 700.0), "vdd5": (676.0, 700.0)}
+# west ports at the positions of the last slot build that routed (f9fb151): adjacent ports crowd the 8.7 um channel
+# between the slot edge and the block, through which they reach the pads' pins
+LEFT_AT = {"vref_pad": 33.95, "vcm_pad": 34.65, "vinp": 37.45, "vinn": 38.15, "en_3v3_b": 42.35, "en_3v3": 43.75,
+           "outn": 45.15, "outp": 47.25}
 for n in LEFT:
-    B.PORTS[n] = ("left", 2.0, H - 2.0)
+    B.PORTS[n] = ("left", LEFT_AT[n] - 0.05, LEFT_AT[n] + 0.05) if os.environ.get("CTRL_LEFT_FIXED") else \
+        ("left", 2.0, H - 2.0)
 for n in RIGHT:
     B.PORTS[n] = ("right", 2.0, H - 2.0)
 for n, (a, b) in TOP.items():
@@ -174,7 +189,7 @@ def write_ref():
     cells = sorted({c for _, c, _ in INST})
     lib = lib_text(cells)
     head = ("* s16_ctrl, flat LVS reference (session l2-slot, scripts/l2_slot/s16_ctrl.py): g2-slot's s16_ctrl @ "
-            f"{NETLIST[0]} expanded to its glue cells\n* (macros/glue @ be8e28c) and their devices; bg5 = en5, "
+            f"{NETLIST[0]} expanded to its glue cells\n* (macros/glue @ {prims.GLUE[0]}) and their devices; bg5 = en5, "
             "bg5_b = en5_b (the netlist's 0 V joins)\n")
     with open(os.path.join(out, "s16_ctrl.cdl"), "w") as f:
         f.write(head + f".subckt s16_ctrl {' '.join(PORTS)}\n" + flatten(lib, body()) + ".ends s16_ctrl\n")
@@ -184,10 +199,11 @@ def write_ref():
 
 if __name__ == "__main__":
     write_ref()
-    out = os.path.join(MAC, "layout", "klayout", "s16_ctrl.gds")
-    first = []
+    od = os.environ.get("CTRL_OUT_DIR", os.path.join(MAC, "layout", "klayout"))
+    out = os.path.join(od, "s16_ctrl.gds")
+    first = [n for n in os.environ.get("CTRL_FIRST", "").split(",") if n]
     for attempt in range(12):
-        r = B.build(out, os.path.join(MAC, "layout", "klayout", "s16_ctrl_route.json"), first)
+        r = B.build(out, os.path.join(od, "s16_ctrl_route.json"), first)
         bad = [f.split(":")[0] for f in r["failed"]]
         print(f"attempt {attempt}: failed {r['failed']} ({r['time_s']} s)", flush=True)
         if not bad:

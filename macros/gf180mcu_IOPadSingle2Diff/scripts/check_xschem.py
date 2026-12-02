@@ -140,7 +140,7 @@ def compare(cell, src, xs):
 
 def main():
     args = sys.argv[1:]
-    sheet_dir = G.OUT
+    sheet_dir = os.path.join(G.MACRO, 'schematic', 'xschem')
     log = None
     if '--sheets' in args:
         i = args.index('--sheets'); sheet_dir = os.path.abspath(args[i + 1]); del args[i:i + 2]

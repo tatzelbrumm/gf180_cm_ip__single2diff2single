@@ -546,15 +546,24 @@ def nmisc_d2s_pad(**k):
 
 
 # Bandgap of the slot (claude/g2-slot, macros/bg_core_pd/netlist/source/bg_core_pd.spice, fde9cd5).
-def bg_npair_slot(**k):
-    """Bandgap NMOS pair (`bg_core_pd`): NA (diode `g`, s `ea`) and NB (d `vpc`, g `g`, s `eb`), 10 / 10 um each
-    as 2 fingers of 5 um, interdigitated A B B A (sources differ: NA's fingers are single strips, NB's two a
-    leg); end dummies as off strips on `vss` (no load on the emitter nodes)."""
-    devs = dict(A=dict(s="ea", d="g", g="g"), B=dict(s="eb", d="vpc", g="g"))
-    row = finger_row(list("ABBA"), devs, dummy_gate="g", dummy_strip="vss")
-    spec = ArraySpec(name="bg_npair_slot", rows=[row], w=5.0, l=10.0, polarity="n", ring_net="vss", **k)
-    spec.meta = dict(kind="finger_row", pattern=["ABBA"], legend=dict(NA="A", NB="B"),
-                     devices=dict(NA=devs["A"], NB=devs["B"]), dummy_gate="vss (off strips)", end_dummies=1)
+def bg_npair_slot(dummies=1, **k):
+    """Bandgap NMOS pair (`bg_core_pd`): NA (diode `g`, s `ea`) and NB (d `vpc`, g `g`, s `eb`), W 10 / L 10 um
+    each, as ONE vertical stack with abutted gates (owner, 2026-12-02): a single poly finger, L 10 um, runs
+    through four islands of 5 um, NA NB NB NA from the bottom (common centroid in y, same x), every island with
+    its source on the left (same orientation for NA and NB). The two NB islands are joined by Metal1 across
+    their gap. Dummy columns (one finger through four 5 um islands each, D = S = G = `vss`) on both sides;
+    `dummies=0` leaves them out. Layout decision: NA and NB nf 2 as two 5 um islands each, as in the schematic
+    (W 10 nf 2)."""
+    from stack_array import StackSpec
+    spec = StackSpec(name="bg_npair_slot", rows=[], w=5.0, l=10.0, polarity="n", ring_net="vss", **k)
+    spec.stack = dict(dummies=dummies, levels=[
+        dict(dev="NA", s="ea", d="g", g="g", route="down"),
+        dict(dev="NB", s="eb", d="vpc", g="g", route="join"),
+        dict(dev="NB", s="eb", d="vpc", g="g", route="down"),
+        dict(dev="NA", s="ea", d="g", g="g", route="down")])
+    spec.meta = dict(kind="stack", pattern=["NA / NB / NB / NA (bottom to top), one finger, abutted gates"],
+                     legend=dict(NA="level 0, 3", NB="level 1, 2"), dummy_gate="vss (dummy columns)",
+                     end_dummies=dummies)
     return spec
 
 

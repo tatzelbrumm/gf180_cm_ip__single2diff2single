@@ -3,11 +3,14 @@
 # SPDX-License-Identifier: Apache-2.0
 """Netlist each sheet of schematic/xschem with xschem (as a .subckt) and compare with netlist/source, device by
 device: model, terminal nets, W / L / nf (MOS), r_width / r_length (resistors), c_width / c_length (capacitors),
-area / pj / m (diodes), port order. Exit 1 on any difference."""
+area / pj / m (diodes), port order. Exit 1 on any difference.
+Run: python3 check_sheets.py [cell ...]; SHEETS=<folder> checks the sheets there instead of schematic/xschem."""
 import os, re, sys, subprocess, shutil
 import gen_sheets as G
 
 OUT = '/home/user/work/xnet'
+# sheets to check: the drawn sheets in schematic/xschem (default) or another folder (SHEETS=..., e.g. the drafts)
+SCHDIR = os.environ.get('SHEETS', G.SCH)
 
 
 def xnet(sub):
@@ -15,10 +18,10 @@ def xnet(sub):
     f = os.path.join(OUT, sub + '.spice')
     if os.path.exists(f):
         os.remove(f)
-    env = dict(os.environ, PWD=G.SCH)
-    r = subprocess.run(['xschem', '--rcfile', os.path.join(G.SCH, 'xschemrc'), '-n', '-s', '-q', '-x', '--no_x',
-                        '--tcl', 'set top_is_subckt 1', '-o', OUT, os.path.join(G.SCH, sub + '.sch')],
-                       cwd=G.SCH, env=env, capture_output=True, text=True)
+    env = dict(os.environ, PWD=SCHDIR)
+    r = subprocess.run(['xschem', '--rcfile', os.path.join(SCHDIR, 'xschemrc'), '-n', '-s', '-q', '-x', '--no_x',
+                        '--tcl', 'set top_is_subckt 1', '-o', OUT, os.path.join(SCHDIR, sub + '.sch')],
+                       cwd=SCHDIR, env=env, capture_output=True, text=True)
     txt = open(f).read()
     if 'IS MISSING' in txt:
         raise SystemExit('missing symbol in ' + sub)
@@ -42,11 +45,18 @@ def parse_x(txt, sub):
 
 def main():
     bad = 0
+    only = sys.argv[1:]
     for fn, sub, dirs in G.CELLS:
+        if only and sub not in only:
+            continue
         sports, sdevs = G.parse(fn, sub)
         xports, xdevs = parse_x(xnet(sub), sub)
         if [p.lower() for p in sports] != [p.lower() for p in xports]:
             print(sub, 'PORT ORDER', sports, xports); bad += 1
+        # the sheet's own pins: xschem takes the header from the .sym, so a pin missing on the sheet passes unseen there
+        spins = re.findall(r'^C \{devices/(?:i|o|io)pin\.sym\}[^{]*\{[^}]*lab=([^ }]+)', open(os.path.join(SCHDIR, sub + '.sch')).read(), re.M)
+        if sorted(p.lower() for p in spins) != sorted(p.lower() for p in sports):
+            print(sub, 'SHEET PINS', sorted(set(sports) - set(spins)), 'missing,', sorted(set(spins) - set(sports)), 'extra'); bad += 1
         for d in sdevs:
             n = d['name']
             x = xdevs.get(n) or xdevs.get(n.upper())
@@ -61,7 +71,10 @@ def main():
             xm = x['toks'][1 + nn]
             if xm != d['model']:
                 print(sub, n, 'model', d['model'], xm); bad += 1
-            if [a.lower() for a in xn] != [a.lower() for a in d['nets']]:
+            same = [a.lower() for a in xn] == [a.lower() for a in d['nets']]
+            if not same and d['model'] in G.RES:   # the two ends of a resistor are interchangeable (body stays 3rd)
+                same = [a.lower() for a in xn] == [a.lower() for a in [d['nets'][1], d['nets'][0]] + d['nets'][2:]]
+            if not same:
                 print(sub, n, 'nets', d['nets'], xn); bad += 1
             v, kv = d['val'], {k.lower(): val for k, val in x['kv'].items()}
             checks = []

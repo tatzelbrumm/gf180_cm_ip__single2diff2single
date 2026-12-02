@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 02/12/2026 10:51
+* Extracted by KLayout with GF180MCU LVS runset on : 02/12/2026 19:30
 
 .SUBCKT s16_analog bg5 bg5_b en5 en5_b iout1 iout2 oa5 oa5_b selbg selbg_b
 + vcm_rb vdd vref_rb vss

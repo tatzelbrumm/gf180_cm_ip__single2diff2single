@@ -55,7 +55,7 @@ Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_pri
 | `nen_s2d_pad` | 32.18 x 16.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nab_d2s_pad` | 25.46 x 23.18 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmisc_d2s_pad` | 60.30 x 26.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `bg_npair_slot` | 71.50 x 14.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `bg_npair_slot` | 39.04 x 33.31 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `bg_nsmall_slot` | 12.26 x 18.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 
 All of these are verified: they are read from the logs (`DRC RESULT: SUCCESS (0 violations)`,

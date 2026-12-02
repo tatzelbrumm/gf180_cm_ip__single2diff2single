@@ -267,3 +267,45 @@ contacts PASS; pdk_cells_check SAME; edge check ok. Fixes the cell-level LVS fai
 Coordinator check: flattened XOR of the top cell against migration's (11:50 entry) empty on every layer; no 23/5
 shape directly in the top cell; children = pad cell + gf180mcu_IOPadDiff2Single_isosub. Session's DRC/LVS/equiv/ESD/
 edge/pdk-cell checks pass (geometry unchanged, so the 11:50 rerun results carry over).
+
+## 2026-12-02 18:25 UTC: l1-nmos-arrays bg_npair_slot stacked (`claude/l1-nmos-arrays`, 2 Dec 18:12) — ACCEPTED, merged
+
+Owner's request (common-gate devices side by side, abutted gates). Coordinator rerun:
+`run_nmos.py bg_npair_slot`: 39.04 x 33.31 um, KLayout DRC / LVS, Magic DRC, netgen all PASS. s16_bg re-integration
+by l2-slot pending.
+
+## 2026-12-02 19:30 UTC: g2-slot drawn schematics + level_shift_5v control (`claude/g2-slot`, 2 Dec 19:04) — ACCEPTED, merged
+
+Coordinator rerun: `scripts/g2slot/check_sheets.py` 12 sheets, TOTAL MISMATCHES 0; `check_ctrl_sheets.py` 48 / 0.
+Owner (19:25): for the slot, the schematic is master; the layout follows it (s16_ctrl with level_shift_5v x8, inputs
+inverted, hv_inv_1 output buffers; keeper an open owner decision, not drawn). Until l2-slot relays out the control
+row, migration's slot_16 layout still has the ls_up_fs control row (layout behind schematic).
+
+## 2026-12-02 19:40 UTC: g2-output-pad drawn schematics (`claude/g2-output-pad`, 2 Dec 19:10) — ACCEPTED, merged
+
+Coordinator rerun: `check_sheets.py` 6 sheets (unit_r2, bias_tree_pd, d2s_mpdda_pd, d2s_sp2k, en_delay, top),
+MISMATCHES 0 (now also checks sheet pins against .subckt ports). Netlist includes the swapped level-shifter inputs
+(ae7d3e2); the output pad layout (archived wide pad) predates the swap: layout behind schematic until the pad
+strategy is decided. Keeper: open owner decision.
+
+## 2026-12-02 19:45 UTC: g2-input-pad drawn schematics (`claude/g2-input-pad`, 2 Dec 19:10) — ACCEPTED, merged
+
+Coordinator rerun: `scripts/check_xschem.py` 8 of 8 sheets match the source netlist device by device. Templates from
+the IHP repository (claude/c5-slot7-schematics). PNGs on sudel_buecher `sudelbuecher/logs/migration/g2-input-pad/
+xschem_drawn/`. The owner will hand-edit unit_r2; afterwards hand-edited sheets are the source (generators not rerun).
+
+## 2026-12-02 19:55 UTC: l2-slot control row from the schematic (`claude/l2-slot`, 2 Dec 19:33) — ACCEPTED, merged
+
+Schematic master (owner): s16_ctrl with level_shift_5v x8 (inverted inputs) + hv_inv_1, no keeper (58 x 8 um strip
+reserved per shifter). Coordinator rerun on the committed GDS: s16_ctrl DRC 743 rules {} and "Netlists match";
+slot_16 DRC 743 rules {}; check_box PASS; lvs_compare MATCH; lvs_equiv_all slot/ctrl MATCH, N1..N5 MISMATCH;
+check_pad_pins PASS. slot_16 layout now matches migration's schematic. s16_bg unchanged (hold).
+
+## 2026-12-02 20:45 UTC: project top sheet and testbenches (`claude/g2-slot`, 2 Dec 20:29) — ACCEPTED, merged
+
+`schematic/xschem/gf180_cm_ip__single2diff2single.sch` (slot_16 + both pads) and `testbenches/xschem/` (_tb_tran,
+_tb_mode, _tb_powerup). Coordinator rerun: check_sheets 13 sheets TOTAL MISMATCHES 0; `tb_sheets.py tran mode` from
+the sheets' own netlists (21/21 instances, 0 mismatches each): round-trip gain 0.997011, offset to vcm -0.345 mV,
+I(vdd_5v0) 43.75 uA; modes out-vcm default +0.0991, mon +0.0994 (bus 1.204 / 1.006 V), swap -0.0994, bg_select
++0.0856, disabled en_3v3 0, 0.197 uA. Not rerun: powerup (85 s; session: 3.3 V off 0.014 uA, after 3.3 V drop
+38.87 uA held on: keeper open). Also fixed: slot xschemrc PDK defaults (as_sc symbols found).

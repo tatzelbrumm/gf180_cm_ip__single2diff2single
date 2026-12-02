@@ -35,24 +35,24 @@ in 6 V devices; the output stage is the pad's own output block with one replica 
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
 | XI1 | std_inv_2 | VDD DVSS en_3v3 ls_inn |  |  | 1 |  |  |  |  |
 | XI2 | std_inv_2 | VDD DVSS ls_inn ls_inp |  |  | 1 |  |  |  |  |
-| XM8 | nfet_06v0 | ls_net1 ls_inp DVSS DVSS | 8 | 0.7 | 2 | 3.63e-06 | 6.06e-06 | 0.00 / 0.00 |  |
-| XM1 | nfet_06v0 | ls_s1n ls_inn DVSS DVSS | 8 | 0.7 | 2 | 1.37e-07 | 2.1e-07 | 3.30 / 5.50 |  |
-| XM10 | pfet_06v0 | ls_net1 ls_s1n DVDD DVDD | 2 | 0.55 | 2 | 4.19e-10 | 6.27e-10 | 3.30 / 5.50 |  |
-| XM9 | pfet_06v0 | ls_s1n ls_net1 DVDD DVDD | 2 | 0.55 | 2 | 3.45e-06 | 5.75e-06 | 0.00 / 0.00 |  |
-| XM4 | pfet_06v0 | ls_s2n ls_s1n DVDD DVDD | 4 | 0.55 | 2 | 6.28e-10 | 9.59e-10 | 3.30 / 5.50 |  |
-| XM3 | nfet_06v0 | ls_s2n ls_s1n DVSS DVSS | 2 | 0.7 | 2 | 3.79e-06 | 6.32e-06 | 0.00 / 0.00 |  |
-| XM2 | pfet_06v0 | en_hv ls_s2n DVDD DVDD | 8 | 0.55 | 4 | 3.4e-06 | 5.67e-06 | 0.00 / 0.00 |  |
-| XM5 | nfet_06v0 | en_hv ls_s2n DVSS DVSS | 4 | 0.7 | 4 | 9.23e-08 | 1.42e-07 | 3.30 / 5.50 |  |
-| XIEP | pfet_06v0 | en_b en_hv DVDD DVDD | 2 | 0.7 | 1 | 1.62e-10 | 1.91e-10 | 3.30 / 5.50 |  |
-| XIEN | nfet_06v0 | en_b en_hv DVSS DVSS | 1 | 0.7 | 1 | 3.52e-06 | 5.87e-06 | 0.00 / 0.00 |  |
+| XM8 | nfet_06v0 | ls_net1 ls_inn DVSS DVSS | 8 | 0.7 | 2 | 1.37e-07 | 2.1e-07 | 3.30 / 5.50 |  |
+| XM1 | nfet_06v0 | ls_s1n ls_inp DVSS DVSS | 8 | 0.7 | 2 | 3.63e-06 | 6.06e-06 | 0.00 / 0.00 |  |
+| XM10 | pfet_06v0 | ls_net1 ls_s1n DVDD DVDD | 2 | 0.55 | 2 | 3.45e-06 | 5.75e-06 | 0.00 / 0.00 |  |
+| XM9 | pfet_06v0 | ls_s1n ls_net1 DVDD DVDD | 2 | 0.55 | 2 | 4.19e-10 | 6.27e-10 | 3.30 / 5.50 |  |
+| XM4 | pfet_06v0 | ls_s2n ls_s1n DVDD DVDD | 4 | 0.55 | 2 | 3.36e-06 | 5.59e-06 | 0.00 / 0.00 |  |
+| XM3 | nfet_06v0 | ls_s2n ls_s1n DVSS DVSS | 2 | 0.7 | 2 | 4.62e-08 | 7.08e-08 | 3.30 / 5.50 |  |
+| XM2 | pfet_06v0 | en_b ls_s2n DVDD DVDD | 8 | 0.55 | 4 | 1.26e-09 | 1.92e-09 | 3.30 / 5.50 |  |
+| XM5 | nfet_06v0 | en_b ls_s2n DVSS DVSS | 4 | 0.7 | 4 | 4.27e-06 | 7.15e-06 | 0.00 / 0.00 |  |
+| XIEP | pfet_06v0 | en_hv en_b DVDD DVDD | 8 | 0.55 | 4 | 3.4e-06 | 5.67e-06 | 0.00 / 0.00 |  |
+| XIEN | nfet_06v0 | en_hv en_b DVSS DVSS | 4 | 0.7 | 4 | 9.23e-08 | 1.42e-07 | 3.30 / 5.50 |  |
 | XPDE1 | nfet_06v0 | en_3v3 en_3v3 pde DVSS | 0.5 | 50 | 1 | 1.26 | 1.26 | 2.67 / 2.67 |  |
 | XPDE2 | nfet_06v0 | pde en_3v3 DVSS DVSS | 0.5 | 50 | 1 | 1.26 | 1.26 | 0.63 / 0.63 |  |
 | XCMA | cap_nmos_06v0_b | a pa | 20 | 20 | 1 |  |  |  | G14 |
 | XCMB | cap_nmos_06v0_b | pb b | 20 | 20 | 1 |  |  |  | G14 |
-| Xd.XA | unit_r2 | x y vinp vref vdd vss vbp |  |  | 1 |  |  |  |  |
-| Xd.XB | unit_r2 | x y vref vinn vdd vss vbp |  |  | 1 |  |  |  |  |
-| Xd.XC1 | unit_r2 | x y vref vfb vdd vss vbp |  |  | 1 |  |  |  |  |
-| Xd.XC2 | unit_r2 | x y vref vfb vdd vss vbp |  |  | 1 |  |  |  |  |
+| Xd.XA | d2s_unit_r2 | x y vinp vref vdd vss vbp |  |  | 1 |  |  |  |  |
+| Xd.XB | d2s_unit_r2 | x y vref vinn vdd vss vbp |  |  | 1 |  |  |  |  |
+| Xd.XC1 | d2s_unit_r2 | x y vref vfb vdd vss vbp |  |  | 1 |  |  |  |  |
+| Xd.XC2 | d2s_unit_r2 | x y vref vfb vdd vss vbp |  |  | 1 |  |  |  |  |
 | Xd.XSX | nfet_06v0 | x vbn vss vss | 36 | 6 | 8 | 30.5 | 32.1 | 0.42 / 0.44 | G4 |
 | Xd.XSY | nfet_06v0 | y vbn vss vss | 36 | 6 | 8 | 30.5 | 32.1 | 0.42 / 0.44 | G4 |
 | Xd.XCX | nfet_06v0 | l1 vbnc x vss | 30 | 3 | 4 | 10.2 | 10.7 | 0.37 / 0.37 | G5 |
