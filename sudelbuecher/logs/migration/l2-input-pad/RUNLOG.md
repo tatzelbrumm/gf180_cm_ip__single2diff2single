@@ -76,3 +76,21 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   the extracted netlist without any capacitor runs (scratch run d): enable at 1 us, t1 (output settled) 1.824 us
   -> 0.82 us, vd_end 0.5002 V, ring current 95.57 uA. Delta debugging over the 592 capacitors started 23:44.
 - Pushed 35fb8a5 (deck results, comparison, SUMMARY.md deck section).
+
+## 2026-12-02 00:00-01:05 UTC: the transient errors, first criteria, SUMMARY
+
+- Enable test on the extracted netlist: `tran 1p 48p` with `save all` fails at 7.5e-17 s already; only the internal
+  currents of the two load capacitors (`cap_nmos_06v0`, PDK model c='...tanh(v(1,2))...', ngspice-47 builds a 1 F
+  auxiliary capacitor and a 1e9 controlled source) move: cc_moscap -1.1e-4 A next to gc_moscap -1.2e9 A.
+- The source netlist's step test (deck run of 23:25) fails the same way ("Timestep too small", vcm#branch, at
+  2.4-3.0 us). Linear 0.22 pF in place of the two MOS capacitors: both tests run (scratch logs in
+  `wide/transient_diag/`). method=trap and cshunt do not help. Delta-debugging over the wiring capacitors stopped
+  (cause found).
+- Diagnostic deck run, models `pexlin` / `srclin` (`scripts/sim_l2/lincl.py`), `-p enable_params tran_params`:
+  every row passes; enable 0.576-0.904 us (pex) / 0.577-0.597 us (src), limit 3 us; step rise 91 / 47 ns,
+  settling 194-197 / 99-101 ns, CM deviation 31.8-41.2 / 23.6-33.8 mV (limit 50). Not an acceptance result.
+- SUMMARY.md: first criteria 1 (headroom at 3.0 V: range 1.080-1.189 V, swing 0.976-1.284 V, passes) and 3 (fault
+  cases: only the pad's diodes conduct; the 1752 / 3932 A of the "DVDD held at 0 V through 1 mOhm" case is the
+  testbench's missing source resistance), open problems rewritten; BACKANNOTATION.md item 6 now nsink_s2d_el.
+  Pushed d290e00.
+- Chat log re-exported (the exporter follows the transcript across the compaction: all turns from 18:48).
