@@ -18,5 +18,7 @@ git fetch --tags <final stage>/chipalooza_logs.bundle      # the final stage als
 git push origin chipalooza_artifacts_run6 custom_padframe_run6_tree chipalooza_logs   # plus the tag, no force
 ```
 
-Stages: `stage1-gds` (2026-12-02 00:2x UTC): GDS packed, all steps up to gds-final, extract-frame, lvs-frame,
+Stages (fetch in this order):
 lvs-verilog; extract-top (rerun), lvs-top and drc-final still running.
+- `stage2-lvs` (00:40 UTC): extract-top (rerun), lvs-top, extract-padframe, lvs-padframe done; interim RUN6_RESULTS.md
+  with the comparison to run 5. `stage2b-lvs-fix`: one line of RUN6_RESULTS.md corrected (run 5 drc-final numbers).
