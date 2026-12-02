@@ -1,10 +1,10 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 02/12/2026 04:25
+* Extracted by KLayout with GF180MCU LVS runset on : 02/12/2026 04:33
 
 .SUBCKT s16_analog bg5 bg5_b en5 en5_b iout1 iout2 oa5 oa5_b selbg selbg_b
 + vcm_rb vdd vref_rb vss
-X$1 \$2 \$5 \$1 vdd \$6 \$4 \$3 \$7 bg5_b vss s16_bg
-X$2 vref_rb vcm_rb en5 \$4 selbg_b bg5 \$1 \$7 \$2 oa5_b oa5 selbg \$5 vdd
-+ en5_b \$3 iout1 \$6 iout2 vss s16_core
+X$1 vref_rb vcm_rb en5 \$3 selbg_b bg5 \$7 \$8 \$6 oa5_b oa5 selbg \$4 vdd
++ en5_b \$2 iout1 \$5 iout2 vss s16_core
+X$2 \$6 \$4 \$7 vdd \$5 \$3 \$2 \$8 bg5_b vss s16_bg
 .ENDS s16_analog
 
 .SUBCKT s16_bg vpg_bg ivcm vpc_bg vdd d0 d1 d2 vpcl bg5_b vss

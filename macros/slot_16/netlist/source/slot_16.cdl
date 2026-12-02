@@ -1,0 +1,196 @@
+* slot_16, flat (layout subcells without a counterpart are flattened by the deck's align)
+.subckt slot_16 s16_an_0_outp s16_an_0_outn s16_an_0_vcm s16_an_0_vref s16_an_0_iref s16_an_0_en_3v3 s16_an_0_en_3v3_b s16_an_1_vinp s16_an_1_vinn s16_an_1_vref s16_an_1_iref s16_an_1_en_3v3 s16_an_1_en_3v3_b analog_bus3 analog_bus2 analog_bus1 analog_bus0 vbias ibias0 ibias1 dig_out[0] dig_out[1] dig_out[2] dig_out[3] dig_out[4] dig_out[5] dig_out[6] dig_out[7] dig_out[8] dig_out[9] dig_out[10] dig_out[11] dig_in[0] dig_in[1] dig_in[2] dig_in[3] dig_in[4] dig_in[5] dig_in[6] dig_in[7] dig_in[8] dig_in[9] dig_in[10] dig_in[11] dig_in[12] dig_in[13] dig_in[14] dig_in[15] dig_in[16] dig_in[17] dig_in[18] dig_in[19] dig_in[20] dig_in[21] dig_in[22] dig_in[23] reset enable clk vdd_3v3 vss_5v0 vdd_5v0 vss_3v3
+MXa_Xc_P0 Xa/Xc/vpg_oa Xa/Xc/vpg_oa vdd_5v0 vdd_5v0 pfet_06v0 W=4u L=4u
+MXa_Xc_P0C Xa/Xc/vpc_oa Xa/Xc/vpc_oa Xa/Xc/vpg_oa vdd_5v0 pfet_06v0 W=1u L=1u
+MXa_Xc_P8 Xa/Xc/c8 Xa/Xc/vpg_oa vdd_5v0 vdd_5v0 pfet_06v0 W=32u L=4u
+MXa_Xc_P8C Xa/Xc/vnc Xa/Xc/vpc_oa Xa/Xc/c8 vdd_5v0 pfet_06v0 W=8u L=1u
+MXa_Xc_P2 Xa/Xc/c2 Xa/Xc/vpg_oa vdd_5v0 vdd_5v0 pfet_06v0 W=8u L=4u
+MXa_Xc_P2C Xa/Xc/vbr Xa/Xc/vpc_oa Xa/Xc/c2 vdd_5v0 pfet_06v0 W=2u L=1u
+MXa_Xc_M11 Xa/Xc/vnc Xa/Xc/vnc vss_5v0 vss_5v0 nfet_06v0 W=45u L=2u
+MXa_Xc_M10 Xa/Xc/d10 Xa/Xc/vnc Xa/Xc/vres vss_5v0 nfet_06v0 W=90u L=2u
+MXa_Xc_MC10 Xa/Xc/vpc_oa Xa/Xc/vbr Xa/Xc/d10 vss_5v0 nfet_06v0 W=10u L=1u
+MXa_Xc_MCS Xa/Xc/vbr Xa/Xc/vbr vss_5v0 vss_5v0 nfet_06v0 W=2u L=17.5u
+MXa_Xc_MCL Xa/Xc/vres Xa/Xc/vbr vss_5v0 vss_5v0 nfet_06v0 W=2u L=17.5u
+MXa_Xc_MS1A Xa/Xc/ms1 n_oa5_b vdd_5v0 vdd_5v0 pfet_06v0 W=0.5u L=50u
+MXa_Xc_MS1B Xa/Xc/ks_oa n_oa5_b Xa/Xc/ms1 vdd_5v0 pfet_06v0 W=0.5u L=50u
+MXa_Xc_MS2 Xa/Xc/ks_oa Xa/Xc/vbr vss_5v0 vss_5v0 nfet_06v0 W=10u L=1u
+MXa_Xc_MS3 Xa/Xc/vpc_oa Xa/Xc/ks_oa vss_5v0 vss_5v0 nfet_06v0 W=0.5u L=2u
+MXa_Xc_SVPG Xa/Xc/vpg_oa n_oa5 vdd_5v0 vdd_5v0 pfet_06v0 W=1u L=1u
+MXa_Xc_SKS Xa/Xc/ks_oa n_oa5_b vss_5v0 vss_5v0 nfet_06v0 W=1u L=1u
+MXa_Xc_PO0 Xa/Xc/co0 Xa/Xc/vpg_oa vdd_5v0 vdd_5v0 pfet_06v0 W=80u L=4u
+MXa_Xc_POC0 Xa/d0 Xa/Xc/vpc_oa Xa/Xc/co0 vdd_5v0 pfet_06v0 W=20u L=1u
+MXa_Xc_PS0 Xa/Xc/iout0 n_en5_b Xa/d0 vdd_5v0 pfet_06v0 W=4u L=1u
+MXa_Xc_PO1 Xa/Xc/co1 Xa/Xc/vpg_oa vdd_5v0 vdd_5v0 pfet_06v0 W=80u L=4u
+MXa_Xc_POC1 Xa/d1 Xa/Xc/vpc_oa Xa/Xc/co1 vdd_5v0 pfet_06v0 W=20u L=1u
+MXa_Xc_PS1 n_iout1 n_en5_b Xa/d1 vdd_5v0 pfet_06v0 W=4u L=1u
+MXa_Xc_PO2 Xa/Xc/co2 Xa/Xc/vpg_oa vdd_5v0 vdd_5v0 pfet_06v0 W=80u L=4u
+MXa_Xc_POC2 Xa/d2 Xa/Xc/vpc_oa Xa/Xc/co2 vdd_5v0 pfet_06v0 W=20u L=1u
+MXa_Xc_PS2 n_iout2 n_en5_b Xa/d2 vdd_5v0 pfet_06v0 W=4u L=1u
+MXa_Xc_TSN Xa/vpc_bg n_selbg Xa/vpcl vss_5v0 nfet_06v0 W=1u L=1u
+MXa_Xc_TSP Xa/vpc_bg n_selbg_b Xa/vpcl vdd_5v0 pfet_06v0 W=1u L=1u
+MXa_Xc_SPU Xa/vpcl n_selbg vdd_5v0 vdd_5v0 pfet_06v0 W=1u L=1u
+MXa_Xc_SPG Xa/vpg_bg n_bg5 vdd_5v0 vdd_5v0 pfet_06v0 W=1u L=1u
+MXa_Xc_TGN Xa/Xc/iout0 n_en5 Xa/Xc/ni vss_5v0 nfet_06v0 W=1u L=1u
+MXa_Xc_TGP Xa/Xc/ni n_en5_b Xa/Xc/iout0 vdd_5v0 pfet_06v0 W=1u L=1u
+MXa_Xc_TDN Xa/Xc/ni n_en5_b vss_5v0 vss_5v0 nfet_06v0 W=1u L=1u
+MXa_Xc_NI Xa/Xc/ni Xa/Xc/ni vss_5v0 vss_5v0 nfet_06v0 W=6u L=6u
+MXa_Xc_NBP Xa/Xc/vbp Xa/Xc/ni vss_5v0 vss_5v0 nfet_06v0 W=2.4u L=6u
+MXa_Xc_BP Xa/Xc/vbp Xa/Xc/vbp vdd_5v0 vdd_5v0 pfet_06v0 W=8u L=4u
+MXa_Xc_PBNC Xa/Xc/vbnc Xa/Xc/vbp vdd_5v0 vdd_5v0 pfet_06v0 W=8u L=4u
+MXa_Xc_BNC Xa/Xc/vbnc Xa/Xc/vbnc vss_5v0 vss_5v0 nfet_06v0 W=1u L=15u
+MXa_Xc_BT Xa/Xc/bt Xa/Xc/vbp vdd_5v0 vdd_5v0 pfet_06v0 W=20u L=4u
+MXa_Xc_BA Xa/Xc/bd Xa/ivcm Xa/Xc/bt Xa/Xc/bt pfet_06v0 W=20u L=1u
+MXa_Xc_BB n_vcm_rb n_vcm_rb Xa/Xc/bt Xa/Xc/bt pfet_06v0 W=20u L=1u
+MXa_Xc_BD Xa/Xc/bd Xa/Xc/bd vss_5v0 vss_5v0 nfet_06v0 W=6u L=6u
+MXa_Xc_BM n_vcm_rb Xa/Xc/bd vss_5v0 vss_5v0 nfet_06v0 W=6u L=6u
+MXa_Xc_SPDC n_vcm_rb n_en5_b vss_5v0 vss_5v0 nfet_06v0 W=1u L=1u
+MXa_Xc_F vdd_5v0 Xa/Xc/vbnc n_vref_rb vss_5v0 nfet_06v0 W=40u L=2u
+MXa_Xc_SF n_vref_rb Xa/Xc/ni vss_5v0 vss_5v0 nfet_06v0 W=2u L=6u
+MXa_Xc_SPDR n_vref_rb n_en5_b vss_5v0 vss_5v0 nfet_06v0 W=1u L=1u
+MXa_Xc_DOAE vdd_5v0 vdd_5v0 vdd_5v0 vdd_5v0 pfet_06v0 W=24u L=4u
+MXa_Xc_DOAP0 Xa/Xc/vpg_oa vdd_5v0 vdd_5v0 vdd_5v0 pfet_06v0 W=4u L=4u
+MXa_Xc_DNPR Xa/Xc/vres Xa/Xc/vnc Xa/Xc/vres vss_5v0 nfet_06v0 W=10u L=2u
+MXa_Xc_DTRI Xa/Xc/vbr Xa/Xc/vbr Xa/Xc/vbr vss_5v0 nfet_06v0 W=2u L=17.5u
+MXa_Xc_DNRB vss_5v0 Xa/Xc/ni vss_5v0 vss_5v0 nfet_06v0 W=2.4u L=6u
+MXa_Xc_DNBD vss_5v0 Xa/Xc/bd vss_5v0 vss_5v0 nfet_06v0 W=3u L=6u
+MXa_Xc_DFLD vdd_5v0 Xa/Xc/vbnc vdd_5v0 vss_5v0 nfet_06v0 W=20u L=2u
+MXa_Xc_DTL vdd_5v0 Xa/Xc/vbp vdd_5v0 vdd_5v0 pfet_06v0 W=8u L=4u
+CXa_Xc_CB n_vcm_rb vss_5v0 cap_nmos_06v0_b W=12u L=12u
+MXa_Xb_PB Xa/Xb/cb Xa/vpg_bg vdd_5v0 vdd_5v0 pfet_06v0 W=24u L=4u
+MXa_Xb_PBC Xa/vpg_bg Xa/vpc_bg Xa/Xb/cb vdd_5v0 pfet_06v0 W=12u L=1u
+MXa_Xb_PA Xa/Xb/ca Xa/vpg_bg vdd_5v0 vdd_5v0 pfet_06v0 W=24u L=4u
+MXa_Xb_PAC Xa/Xb/g Xa/vpc_bg Xa/Xb/ca vdd_5v0 pfet_06v0 W=12u L=1u
+MXa_Xb_NA Xa/Xb/g Xa/Xb/g Xa/Xb/ea vss_5v0 nfet_06v0 W=10u L=10u
+MXa_Xb_NB Xa/vpc_bg Xa/Xb/g Xa/Xb/eb vss_5v0 nfet_06v0 W=10u L=10u
+MXa_Xb_MS1A Xa/Xb/ms1m n_bg5_b vdd_5v0 vdd_5v0 pfet_06v0 W=0.36u L=30u
+MXa_Xb_MS1B Xa/Xb/ks_bg n_bg5_b Xa/Xb/ms1m vdd_5v0 pfet_06v0 W=0.36u L=30u
+MXa_Xb_MS2 Xa/Xb/ks_bg Xa/Xb/g vss_5v0 vss_5v0 nfet_06v0 W=10u L=1u
+MXa_Xb_MS3 Xa/vpg_bg Xa/Xb/ks_bg vss_5v0 vss_5v0 nfet_06v0 W=0.5u L=2u
+MXa_Xb_SKS Xa/Xb/ks_bg n_bg5_b vss_5v0 vss_5v0 nfet_06v0 W=1u L=1u
+MXa_Xb_PB0 Xa/Xb/cb0 Xa/vpg_bg vdd_5v0 vdd_5v0 pfet_06v0 W=24u L=4u
+MXa_Xb_PBC0 Xa/d0 Xa/vpcl Xa/Xb/cb0 vdd_5v0 pfet_06v0 W=12u L=1u
+MXa_Xb_PB1 Xa/Xb/cb1 Xa/vpg_bg vdd_5v0 vdd_5v0 pfet_06v0 W=24u L=4u
+MXa_Xb_PBC1 Xa/d1 Xa/vpcl Xa/Xb/cb1 vdd_5v0 pfet_06v0 W=12u L=1u
+MXa_Xb_PB2 Xa/Xb/cb2 Xa/vpg_bg vdd_5v0 vdd_5v0 pfet_06v0 W=24u L=4u
+MXa_Xb_PBC2 Xa/d2 Xa/vpcl Xa/Xb/cb2 vdd_5v0 pfet_06v0 W=12u L=1u
+MXa_Xb_PBV Xa/Xb/cbv Xa/vpg_bg vdd_5v0 vdd_5v0 pfet_06v0 W=24u L=4u
+MXa_Xb_PBCV Xa/ivcm Xa/vpc_bg Xa/Xb/cbv vdd_5v0 pfet_06v0 W=12u L=1u
+MXa_Xb_DBGE vdd_5v0 vdd_5v0 vdd_5v0 vdd_5v0 pfet_06v0 W=24u L=4u
+MXa_Xb_DNBG vss_5v0 vss_5v0 vss_5v0 vss_5v0 nfet_06v0 W=10u L=10u
+RXa_Xb_RC_0 Xa/vpg_bg Xa/Xb/rc_1 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RC_1 Xa/Xb/rc_1 Xa/Xb/rc_2 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RC_2 Xa/Xb/rc_2 Xa/Xb/rc_3 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RC_3 Xa/Xb/rc_3 Xa/Xb/rc_4 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RC_4 Xa/Xb/rc_4 Xa/Xb/rc_5 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RC_5 Xa/Xb/rc_5 Xa/Xb/rc_6 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RC_6 Xa/Xb/rc_6 Xa/Xb/rc_7 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RC_7 Xa/Xb/rc_7 Xa/Xb/rc_8 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RC_8 Xa/Xb/rc_8 Xa/vpc_bg vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_0 Xa/Xb/ea Xa/Xb/r1a_1 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_1 Xa/Xb/r1a_1 Xa/Xb/r1a_2 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_2 Xa/Xb/r1a_2 Xa/Xb/r1a_3 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_3 Xa/Xb/r1a_3 Xa/Xb/r1a_4 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_4 Xa/Xb/r1a_4 Xa/Xb/r1a_5 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_5 Xa/Xb/r1a_5 Xa/Xb/r1a_6 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_6 Xa/Xb/r1a_6 Xa/Xb/r1a_7 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_7 Xa/Xb/r1a_7 Xa/Xb/r1a_8 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_8 Xa/Xb/r1a_8 Xa/Xb/r1a_9 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_9 Xa/Xb/r1a_9 Xa/Xb/r1a_10 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_10 Xa/Xb/r1a_10 Xa/Xb/r1a_11 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_11 Xa/Xb/r1a_11 Xa/Xb/r1a_12 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_12 Xa/Xb/r1a_12 Xa/Xb/r1a_13 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_13 Xa/Xb/r1a_13 Xa/Xb/r1a_14 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_14 Xa/Xb/r1a_14 Xa/Xb/r1a_15 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_15 Xa/Xb/r1a_15 Xa/Xb/r1a_16 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_16 Xa/Xb/r1a_16 Xa/Xb/r1a_17 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_17 Xa/Xb/r1a_17 Xa/Xb/r1a_18 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_18 Xa/Xb/r1a_18 Xa/Xb/r1a_19 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_19 Xa/Xb/r1a_19 Xa/Xb/r1a_20 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_20 Xa/Xb/r1a_20 Xa/Xb/r1a_21 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_21 Xa/Xb/r1a_21 Xa/Xb/r1a_22 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_22 Xa/Xb/r1a_22 Xa/Xb/r1a_23 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_23 Xa/Xb/r1a_23 Xa/Xb/r1a_24 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_24 Xa/Xb/r1a_24 Xa/Xb/r1a_25 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_25 Xa/Xb/r1a_25 Xa/Xb/r1a_26 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_26 Xa/Xb/r1a_26 Xa/Xb/r1a_27 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_27 Xa/Xb/r1a_27 Xa/Xb/r1a_28 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_28 Xa/Xb/r1a_28 Xa/Xb/r1a_29 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_29 Xa/Xb/r1a_29 Xa/Xb/r1a_30 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_30 Xa/Xb/r1a_30 Xa/Xb/r1a_31 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1A_31 Xa/Xb/r1a_31 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R0_0 Xa/Xb/eb Xa/Xb/r0_1 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R0_1 Xa/Xb/r0_1 Xa/Xb/r0_2 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R0_2 Xa/Xb/r0_2 Xa/Xb/e2 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_0 Xa/Xb/eb Xa/Xb/r1b_1 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_1 Xa/Xb/r1b_1 Xa/Xb/r1b_2 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_2 Xa/Xb/r1b_2 Xa/Xb/r1b_3 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_3 Xa/Xb/r1b_3 Xa/Xb/r1b_4 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_4 Xa/Xb/r1b_4 Xa/Xb/r1b_5 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_5 Xa/Xb/r1b_5 Xa/Xb/r1b_6 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_6 Xa/Xb/r1b_6 Xa/Xb/r1b_7 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_7 Xa/Xb/r1b_7 Xa/Xb/r1b_8 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_8 Xa/Xb/r1b_8 Xa/Xb/r1b_9 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_9 Xa/Xb/r1b_9 Xa/Xb/r1b_10 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_10 Xa/Xb/r1b_10 Xa/Xb/r1b_11 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_11 Xa/Xb/r1b_11 Xa/Xb/r1b_12 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_12 Xa/Xb/r1b_12 Xa/Xb/r1b_13 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_13 Xa/Xb/r1b_13 Xa/Xb/r1b_14 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_14 Xa/Xb/r1b_14 Xa/Xb/r1b_15 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_15 Xa/Xb/r1b_15 Xa/Xb/r1b_16 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_16 Xa/Xb/r1b_16 Xa/Xb/r1b_17 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_17 Xa/Xb/r1b_17 Xa/Xb/r1b_18 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_18 Xa/Xb/r1b_18 Xa/Xb/r1b_19 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_19 Xa/Xb/r1b_19 Xa/Xb/r1b_20 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_20 Xa/Xb/r1b_20 Xa/Xb/r1b_21 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_21 Xa/Xb/r1b_21 Xa/Xb/r1b_22 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_22 Xa/Xb/r1b_22 Xa/Xb/r1b_23 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_23 Xa/Xb/r1b_23 Xa/Xb/r1b_24 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_24 Xa/Xb/r1b_24 Xa/Xb/r1b_25 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_25 Xa/Xb/r1b_25 Xa/Xb/r1b_26 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_26 Xa/Xb/r1b_26 Xa/Xb/r1b_27 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_27 Xa/Xb/r1b_27 Xa/Xb/r1b_28 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_R1B_28 Xa/Xb/r1b_28 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_0 Xa/ivcm Xa/Xb/rvcm_1 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_1 Xa/Xb/rvcm_1 Xa/Xb/rvcm_2 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_2 Xa/Xb/rvcm_2 Xa/Xb/rvcm_3 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_3 Xa/Xb/rvcm_3 Xa/Xb/rvcm_4 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_4 Xa/Xb/rvcm_4 Xa/Xb/rvcm_5 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_5 Xa/Xb/rvcm_5 Xa/Xb/rvcm_6 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_6 Xa/Xb/rvcm_6 Xa/Xb/rvcm_7 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_7 Xa/Xb/rvcm_7 Xa/Xb/rvcm_8 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_8 Xa/Xb/rvcm_8 Xa/Xb/rvcm_9 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_9 Xa/Xb/rvcm_9 Xa/Xb/rvcm_10 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_10 Xa/Xb/rvcm_10 Xa/Xb/rvcm_11 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_11 Xa/Xb/rvcm_11 Xa/Xb/rvcm_12 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_12 Xa/Xb/rvcm_12 Xa/Xb/rvcm_13 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_13 Xa/Xb/rvcm_13 Xa/Xb/rvcm_14 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_14 Xa/Xb/rvcm_14 Xa/Xb/rvcm_15 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_15 Xa/Xb/rvcm_15 Xa/Xb/rvcm_16 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_16 Xa/Xb/rvcm_16 Xa/Xb/rvcm_17 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_17 Xa/Xb/rvcm_17 Xa/Xb/rvcm_18 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_18 Xa/Xb/rvcm_18 Xa/Xb/rvcm_19 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_19 Xa/Xb/rvcm_19 Xa/Xb/rvcm_20 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_20 Xa/Xb/rvcm_20 Xa/Xb/rvcm_21 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_21 Xa/Xb/rvcm_21 Xa/Xb/rvcm_22 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_22 Xa/Xb/rvcm_22 Xa/Xb/rvcm_23 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_23 Xa/Xb/rvcm_23 Xa/Xb/rvcm_24 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_24 Xa/Xb/rvcm_24 Xa/Xb/rvcm_25 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_RVCM_25 Xa/Xb/rvcm_25 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_DUM0 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_DUM1 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_DUM2 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_DUM3 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_DUM4 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_DUM5 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_DUM6 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+RXa_Xb_DUM7 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=7.9u
+QXa_Xb_Q1 vss_5v0 vss_5v0 Xa/Xb/ea pnp_05p00x05p00
+QXa_Xb_Q2_0 vss_5v0 vss_5v0 Xa/Xb/e2 pnp_05p00x05p00
+QXa_Xb_Q2_1 vss_5v0 vss_5v0 Xa/Xb/e2 pnp_05p00x05p00
+QXa_Xb_Q2_2 vss_5v0 vss_5v0 Xa/Xb/e2 pnp_05p00x05p00
+QXa_Xb_Q2_3 vss_5v0 vss_5v0 Xa/Xb/e2 pnp_05p00x05p00
+QXa_Xb_Q2_4 vss_5v0 vss_5v0 Xa/Xb/e2 pnp_05p00x05p00
+QXa_Xb_Q2_5 vss_5v0 vss_5v0 Xa/Xb/e2 pnp_05p00x05p00
+QXa_Xb_Q2_6 vss_5v0 vss_5v0 Xa/Xb/e2 pnp_05p00x05p00
+QXa_Xb_Q2_7 vss_5v0 vss_5v0 Xa/Xb/e2 pnp_05p00x05p00
+.ends slot_16

@@ -35,6 +35,16 @@ CH = 8.4                                 # channel height between s16_bg and the
 BG_X = 232.0 + 0.7 * 310                 # 449.0: s16_bg's grid columns on s16_core's
 BG_Y = BOX[1] - CH - BG_H                # 127.3
 SHARED = ["d0", "d1", "d2", "vpcl", "vpc_bg", "vpg_bg", "ivcm", "vdd"]
+# supplies (all outside the art box): wrapper pins on Metal5 at the east edge (slot16_wrapper)
+VDD_PIN = (1269.94, 251.145, 1274.25, 352.985)
+VSS_PIN = (1269.92, 368.95, 1274.25, 398.95)
+SPINE = (BOX[2], 180.0, 698.0, BOX[3])          # Metal4 vss spine east of the box, abutting the shield strips
+VSS_BAR_Y = (180.0, 181.5)                        # Metal4 bar in the channel from s16_bg's vss port to the spine
+VSS_M5 = (689.0, 697.0)                           # Metal5 from the vss_5v0 pin down to the spine (x)
+VSS_STRAP_Y = (372.0, 380.0)
+VDD_M5 = (700.5, 707.8)                           # Metal5 from the vdd_5v0 pin down to the channel (x)
+VDD_STRAP_Y = (255.0, 262.0)
+SUP_X1 = 712.0                                    # the channel grid reaches the vdd landing
 
 
 def write_ref():
@@ -53,6 +63,59 @@ def write_ref():
         txt += f".subckt s16_analog {' '.join(ports)}\nXc {' '.join(core_p)} s16_core\nXb {' '.join(bg_p)} s16_bg\n"
         txt += ".ends s16_analog\n"
         open(os.path.join(d, f"s16_analog.{ext}"), "w").write(txt)
+        # slot_16: the 63 wrapper pins; so far only the supplies reach s16_analog, its other ports are internal nets
+        pins = wrapper_pins()
+        conn = {"vdd": "vdd_5v0", "vss": "vss_5v0"}
+        top_txt = f"Xa {' '.join(conn.get(p, 'n_' + p) for p in ports)} s16_analog\n"
+        flat = flatten(txt, top_txt)
+        open(os.path.join(d, f"slot_16.{ext}"), "w").write(
+            "* slot_16, flat (layout subcells without a counterpart are flattened by the deck's align)\n"
+            f".subckt slot_16 {' '.join(pins)}\n" + flat + ".ends slot_16\n")
+
+
+def flatten(lib, body):
+    """Expand X instances of the subcircuits in `lib` (SPICE text) into their devices; nets get instance prefixes."""
+    subs, cur = {}, None
+    for line in lib.splitlines():
+        t = line.split()
+        if not t:
+            continue
+        if t[0].lower() == ".subckt":
+            cur = t[1]
+            subs[cur] = (t[2:], [])
+        elif t[0].lower().startswith(".ends"):
+            cur = None
+        elif cur and not t[0].startswith("*"):
+            subs[cur][1].append(t)
+
+    def expand(lines, prefix, nmap):
+        out = []
+        for t in lines:
+            name = t[0]
+            # device or instance: nets are the tokens before the model / subckt name
+            k = next(i for i in range(1, len(t)) if "=" in t[i] or t[i] in subs or t[i].startswith(("pfet", "nfet",
+                     "ppolyf", "pnp", "cap_")))
+            nets, rest = t[1:k], t[k:]
+            m = [nmap.get(n, prefix + n) for n in nets]
+            if name[0] in "Xx" and rest[0] in subs:
+                pins, body = subs[rest[0]]
+                out += expand(body, prefix + name + "/", dict(zip(pins, m)))
+            else:
+                out.append(" ".join([name[0] + prefix.replace("/", "_") + name[1:]] + m + rest))
+        return out
+    return "\n".join(expand([l.split() for l in body.splitlines() if l.strip()], "", {})) + "\n"
+
+
+def wrapper_pins():
+    ly = db.Layout()
+    ly.read(SLOT16)
+    names = []
+    for lay in ((42, 10), (81, 10)):
+        li = ly.find_layer(*lay)
+        for sh in ly.top_cell().shapes(li).each():
+            if sh.is_text() and sh.text_string not in names:
+                names.append(sh.text_string)
+    return names
 
 
 def load(path, ly):
@@ -79,7 +142,7 @@ def build(first=()):
     ana.insert(db.CellInstArray(bg.cell_index(), db.Trans(um(BG_X), um(BG_Y))))
 
     # channel grid: columns on s16_core's grid (slot x = 232.35 + 0.7 i), rows from 0.35 below the box down
-    x0, x1 = BOX[0] + 0.35, BOX[2] - 0.35
+    x0, x1 = BOX[0] + 0.35, SUP_X1
     nx = int((x1 - x0) / R.P) + 1
     ytop = BOX[1] - 0.35
     ny = int((CH - 0.7) / R.P) + 1
@@ -91,6 +154,26 @@ def build(first=()):
     vias = []
     rep = {"failed": []}
     terms = {}
+    # vss of s16_bg: Metal3 up from its port stub, Via3, Metal4 bar to the spine (the shield's vss)
+    xs = BG_X + bg_ports["vss"]
+    ext = (xs - hp, BG_Y + BG_H, xs + hp, VSS_BAR_Y[1] + 0.06)
+    g.block_box(2, *ext, -1)
+    m4 = db.Region()
+    ana.shapes(ly.layer(42, 0)).insert(db.Box(*[um(v) for v in ext]))
+    ana.shapes(ly.layer(40, 0)).insert(db.Box(um(xs - 0.13), um(sum(VSS_BAR_Y) / 2 - 0.13), um(xs + 0.13),
+                                              um(sum(VSS_BAR_Y) / 2 + 0.13)))
+    m4.insert(db.Box(um(xs - hp), um(VSS_BAR_Y[0]), um(SPINE[2]), um(VSS_BAR_Y[1])))
+    m4.insert(db.Box(*[um(v) for v in SPINE]))
+    ana.shapes(ly.layer(46, 0)).insert(m4.merged())
+    # vdd landing: a channel node east of the box, Via3 / Via4 up to the Metal5 drop from the vdd_5v0 pin
+    iv = g.ci((VDD_M5[0] + VDD_M5[1]) / 2)
+    jv = ny // 2
+    xv, yv = g.x(iv), g.y(jv)
+    for lay, h in ((42, hp), (46, hp)):
+        ana.shapes(ly.layer(lay, 0)).insert(db.Box(um(xv - h), um(yv - h), um(xv + h), um(yv + h)))
+    for lay in (40, 41):
+        ana.shapes(ly.layer(lay, 0)).insert(db.Box(um(xv - 0.13), um(yv - 0.13), um(xv + 0.13), um(yv + 0.13)))
+    g.commit(2, nid["vdd"], db.Region(db.Box(um(xv - hp), um(yv - hp), um(xv + hp), um(yv + hp))))
     # ports that leave the blocks elsewhere: their Metal3 stubs at the block edges are obstacles for the channel
     for n, x in core_ports.items():
         if n not in SHARED:
@@ -111,19 +194,23 @@ def build(first=()):
             g.commit(2, nid[n], s)
             metal[2] += s
         terms[n] = [(2, ic, ny - 1), (2, ib, 0)]
+    terms["vdd"].append((2, iv, jv))
     order = sorted(names, key=lambda n: -abs(terms[n][0][1] - terms[n][1][1]))
     order = [n for n in first] + [n for n in order if n not in first]
     for n in order:
-        p = g.route(nid[n], {terms[n][1]}, {terms[n][0]})
-        if p is None:
-            rep["failed"].append(n)
-            continue
-        regs, pv = g.path_geometry(p)
-        for L in regs:
-            if not regs[L].is_empty():
-                g.commit(L, nid[n], regs[L])
-                metal[L] += regs[L]
-        vias += pv
+        tree = {terms[n][0]}
+        for t in terms[n][1:]:
+            p = g.route(nid[n], {t}, tree)
+            if p is None:
+                rep["failed"].append(n)
+                continue
+            regs, pv = g.path_geometry(p)
+            for L in regs:
+                if not regs[L].is_empty():
+                    g.commit(L, nid[n], regs[L])
+                    metal[L] += regs[L]
+            vias += pv
+            tree |= set(p)
     L = {k: ly.layer(*v) for k, v in R.GDS.items()}
     for Lr, nm in ((0, "M1"), (1, "M2"), (2, "M3")):
         out = db.Region()
@@ -133,6 +220,15 @@ def build(first=()):
     for kind, x, y in set(vias):
         ana.shapes(L[kind]).insert(db.Box(um(x - 0.13), um(y - 0.13), um(x + 0.13), um(y + 0.13)))
     top.insert(db.CellInstArray(ana.cell_index(), db.Trans()))
+    m5, v4 = ly.layer(81, 0), ly.layer(41, 0)
+    top.shapes(m5).insert(db.Box(um(VSS_M5[0]), um(SPINE[1] + 8.0), um(VSS_M5[1]), um(VSS_STRAP_Y[1])))
+    top.shapes(m5).insert(db.Box(um(VSS_M5[0]), um(VSS_STRAP_Y[0]), um(VSS_PIN[2]), um(VSS_STRAP_Y[1])))
+    for k in range(12):                                # Via4 on the spine, below the Metal5 drop
+        y = SPINE[1] + 9.0 + 2.5 * k
+        x = (VSS_M5[0] + VSS_M5[1]) / 2
+        top.shapes(v4).insert(db.Box(um(x - 0.13), um(y - 0.13), um(x + 0.13), um(y + 0.13)))
+    top.shapes(m5).insert(db.Box(um(VDD_M5[0]), um(yv - 1.0), um(VDD_M5[1]), um(VDD_STRAP_Y[1])))
+    top.shapes(m5).insert(db.Box(um(VDD_M5[0]), um(VDD_STRAP_Y[0]), um(VDD_PIN[2]), um(VDD_STRAP_Y[1])))
     os.makedirs(OUT, exist_ok=True)
     ly.write(os.path.join(OUT, "slot_16.gds"))
     # s16_analog alone (with its own labels: the ports of both blocks that leave it)
