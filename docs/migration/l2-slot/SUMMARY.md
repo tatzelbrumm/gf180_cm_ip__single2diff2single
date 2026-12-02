@@ -1,0 +1,124 @@
+# l2-slot: summary
+
+Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l2-slot`. Task
+`docs/launch/L2_integration_TASK.md` (branch `migration`), session `l2-slot`. State 2026-12-02 04:35 UTC. Every number
+names the command (section 6) and the output file it comes from. [V] verified here, [I] inferred, [U] unverified.
+
+## 0. Assumptions and departures (read first)
+
+1. **Fit:** the slot cells meant for the art box sum to 17232 um2 of outlines against 17004 um2 of box [V]
+   (`FLOORPLAN.md`). Split as the coordinator accepted (2026-12-01 18:08): under the art `s16_core` (OA core with its
+   legs, all distribution switches, replica bias, CB, OA start-up), 10473 um2 = 61.6 %; the bandgap group (`s16_bg`)
+   outside, directly below the box (not at x 0..70 um as g2-slot proposed: 7 bandgap-to-core nets would need about
+   500 um of wire around `aloisius_art`).
+2. **Metal3** carries all wiring between primitives under the art (the primitives occupy Metal1 / Metal2, no
+   channels); the coordinator accepted it (2026-12-02 04:03). No Metal4 / Metal5 of the circuits; Metal4 is the shield.
+3. **Shield ground: `vss` = `vss_5v0`**, because every device under the box is on the slot's 5 V domain
+   (`vdd_5v0` / `vss_5v0`, g2-slot INTERFACE.md); its substrate rings are `vss_5v0`. The shield is two strips
+   (0..18.375 and 18.975..37.35 um of the box height, full width): the deck's MSLOT4.1 forbids unslotted metal wider
+   than 30 um [V]; no slot-mark layer used (its handling in the Magic / harness flow is unknown). 47 Via1-Via2-Via3
+   stacks on the NMOS substrate rings, 23 / 24 per strip; no Via4 (the art's Metal5 stays floating) [V].
+4. **Sources:** schematics g2-slot DEVICES.md v4 (`claude/g2-slot` @ `cd9e1fb`); primitives pinned in
+   `scripts/l2_slot/prims.py` (PMOS `ff6264e`, NMOS `2686c53`, passives `a242703`); five cells made here with the L1
+   generators (`scripts/l2_slot/extra_prims.py`: `l2s_su_oa`, `l2s_su_bg` (MS1 2 x 0.36/30, v4), `l2s_tgp`,
+   `l2s_tsn`, `l2s_rvcm` (RVCM 26 stripes; l1-passives' `rvcm` has 27)). Art: `tatzelbrumm/gf180_cm_slot16` @
+   `0033b25` `final/gds/slot_16.gds`, read only.
+5. **Layout forced changes** (drawn dummies, three finger splits) are in `BACKANNOTATION.md` for g2-slot's block
+   sheets; the LVS references here already carry them.
+6. **Not built yet** (section 4): bypass capacitors, control row, bus resistors, pad-net wiring, supply straps, the
+   metal tie of `s16_bg`'s `vss` to the shield.
+
+## 1. The three first criteria
+
+(1) **Headroom at 3.0 V** [V], extracted `s16_core` with the schematic bandgap group around it, typical, 27 C
+(`macros/s16_core/verification/sim/tb_extracted.txt`): pad currents iout1 = iout2 = 4.876 uA at 3.0 V vs 4.898 uA at
+5.5 V (OA selected, -0.45 %), 5.095 vs 5.281 uA (bandgap selected, -3.5 %); vcm_rb 1.099 V at 3.0 V (1.139 V at
+5.5 V); vref_rb 0.589 V at 3.0 V. Equal to the reference netlist at DC within 0.001 uA / 0.1 mV
+(`tb_reference.txt`). Joint corners: g2-slot's sweeps (`docs/migration/g2-slot/`), not rerun on the extracted netlist.
+
+(2) **Device voltages at 5.5 V** [I]: the layout adds only dummies (BACKANNOTATION.md). The worst new one is the
+`nfold_rb_slot` end dummy (`nfet_06v0` 10/2, D = S = `vdd`, G = `vbnc`, B = `vss`): 5.5 V drain-bulk reverse, about
+4 V gate-drain, within the 6 V device. All other dummies have D = S = their bulk or rail. Everything else as g2-slot's
+`devv_5v5_*.txt`.
+
+(3) **Pad pin outside the rails / ring unpowered** [I]: the layout puts no device on a pad net beyond the schematic
+(LVS match of `s16_core`, `s16_bg` and `s16_analog`); g2-slot's `crit3.txt` applies unchanged. The pad nets themselves
+are not wired yet.
+
+## 2. Acceptance checks of the task
+
+| # | Check | Command (section 6) | Output file (branch `claude/l2-slot`) | Result |
+| --- | --- | --- | --- | --- |
+| 1 | DRC, PDK deck, nothing beyond die coverage: `s16_core` | `drc.sh` | `macros/s16_core/verification/drc/s16_core.drc.lyrdb` | PASS: 743 rules, 0 [V] |
+| 2 | the same, `s16_bg` | `drc.sh` | `macros/s16_bg/verification/drc/s16_bg.drc.lyrdb` | PASS: 743 rules, 0 [V] |
+| 3 | DRC with the art merged in (`slot_16`) | `drc.sh`, and `DECKS=all` | `macros/slot_16/verification/drc/`, `drc_all/`; the art file alone: `drc_base/`, `drc_base_all/` | PASS: 743 rules, 0 (art alone: 0); full deck (777 rules) only die coverage: DCF.1a 5 (art alone 1), DCF.1b, PL.8, M1.4 to M5.4, MT.3 1 each; no antenna item [V] |
+| 4 | Nothing of the circuits on Metal4 / Metal5 in the box; shield over the circuits, tied to ground, no via to the art | `check_box.py` | `macros/slot_16/verification/check_box.txt` | PASS: Metal5 in the box = the art's (XOR 0), Via4 0, Metal4 in the box 16730 um2 = the shield only, 47 Via3 all under it [V] |
+| 5 | LVS `s16_core` (KLayout, `combine`, `check_ports`) | `lvs.sh` | `macros/s16_core/verification/lvs/s16_core.lvs.log` | PASS: "Congratulations! Netlists match." Negative test (d0 / d1 labels swapped): fails as it should (`lvs_negative/`) [V] |
+| 6 | LVS `s16_core`, Magic + netgen on the hierarchy (common rules: Dualgate per cell) | `sak-drc.sh -m`, `sak-lvs.sh` | `macros/s16_core/verification/magic/` | PASS: Magic DRC COUNT 0; "Circuits match uniquely"; all 203 MOS extracted as 6 V devices [V] |
+| 7 | LVS `s16_bg`, KLayout and Magic + netgen | `lvs.sh`, `sak-*` | `macros/s16_bg/verification/lvs/`, `magic/` | PASS: "Netlists match"; Magic DRC 0; "Circuits match uniquely" [V] |
+| 8 | LVS of both blocks with the channel wiring (`s16_analog`) | `lvs.sh` | `macros/slot_16/verification/lvs_s16_analog/s16_analog.lvsdb` | PASS: "Netlists match" (ground of `s16_bg` joined through the substrate only, see 4) [V] |
+| 9 | Extraction and the block's deck on the extracted netlist, typical | `kpex`, `tb_s16_core.py` | `macros/s16_core/verification/pex/s16_core_kpex25d_CC.spice`, `verification/sim/tb_*.txt` | PASS: 204 MOS, 383 coupling capacitors; DC = reference; start-up after a 1 us supply ramp, t90 of iout1 1.48 us extracted vs 1.10 us reference (OA, 3.0 V), 0.89 / 0.89 us (bandgap) [V]. kpex's internal LVS runs without `combine` and reports a mismatch; irrelevant to the extracted netlist [V] |
+| 10 | Extraction of `s16_bg` | | | not done |
+
+Stretto (task method 2): the primitives are placed with their own rings (no ring merged); the only sharing is the
+ground through the shield stacks. Not done: merging rings / dummies between neighbours; under the art it buys nothing
+the box needs (38 % is free), so it was left for after the supply and control wiring.
+
+## 3. Layout facts
+
+- `s16_core` (`macros/s16_core/layout/klayout/s16_core.gds`): frame = the art box, 455.25 x 37.35 um; 16 instances;
+  wiring Metal3 992 um2 in 132 shapes, Metal2 only as via pads, no Metal1 routing; ports Metal3 stubs on the bottom
+  edge (positions in `s16_core_route.json`).
+- `s16_bg` (`macros/s16_bg/layout/klayout/s16_bg.gds`): 238 x 52 um, 9 instances, ports on its top edge.
+- `slot_16` (`macros/slot_16/layout/klayout/slot_16.gds`): the art file + `s16_analog` (`s16_core` at (232.0, 187.7),
+  `s16_bg` at (449.0, 127.3), channel 8.4 um high between them, Metal1..Metal3).
+- The final export to `layout/gds/` is not done (reserved for the tapeout files; owner's rule 2026-12-02).
+
+## 4. Open problems
+
+1. **Not drawn:** bypass capacitors (`capb_vref`, `capb_vcm`), control row (`macros/glue`), bus resistors RB0..RB3,
+   wiring of the pad nets (`iout1`, `iout2`, `vcm`, `vref`, `en_3v3`, `en_3v3_b`, `outp`, `outn`, `vinp`, `vinn`) to
+   the west edge, supply straps from the Metal5 pins (`vdd_5v0` y 251..353, `vss_5v0` y 369..399 at x 1274) and the
+   metal tie of `s16_bg`'s `vss` to the shield.
+2. Joint-corner and mismatch runs on the extracted netlist: not done (typical only).
+3. Extraction of `s16_bg`: not done.
+4. The core's ports `iout1` / `iout2` / `vcm_rb` / `vref_rb` / control inputs end on the box's bottom edge; their
+   routes to the pads (west edge, around `aloisius_art`) are still to be planned with the control row.
+
+## 5. Files
+
+| What | Where |
+| --- | --- |
+| block layouts | `macros/s16_core/layout/klayout/`, `macros/s16_bg/layout/klayout/`, `macros/slot_16/layout/klayout/` |
+| LVS references | `macros/s16_core/netlist/source/s16_core.cdl` / `.spice`, `macros/s16_bg/netlist/source/`, `macros/slot_16/netlist/source/s16_analog.*` |
+| scripts | `scripts/l2_slot/` (`prims.py`, `extra_prims.py`, `router.py`, `s16_core.py`, `s16_core_ref.py`, `s16_bg.py`, `slot16_top.py`, `drc.sh`, `lvs.sh`, `lvs_diff.py`, `check_box.py`, `tb_s16_core.py`) |
+| documents | `docs/migration/l2-slot/FLOORPLAN.md`, `BACKANNOTATION.md`, this file |
+| run log, tool logs | branch `sudel_buecher`, `sudelbuecher/logs/migration/l2-slot/` |
+
+## 6. Rerun everything
+
+```
+cd <repository root>; source .designinit; export USER=root; pip install --break-system-packages docopt-ng
+git clone https://github.com/tatzelbrumm/gf180_cm_slot16 /tmp/s16 && git -C /tmp/s16 checkout 0033b25
+python3 scripts/l2_slot/prims.py fetch                 # primitives at their pinned commits -> scripts/l2_slot/.cache
+python3 scripts/l2_slot/extra_prims.py                 # extra cells + their DRC / LVS
+python3 scripts/l2_slot/s16_core_ref.py                # LVS reference of s16_core
+python3 scripts/l2_slot/s16_core.py                    # s16_core layout ("failed": [])
+python3 scripts/l2_slot/s16_bg.py                      # s16_bg layout + reference
+SLOT16_GDS=/tmp/s16/final/gds/slot_16.gds python3 scripts/l2_slot/slot16_top.py   # slot_16, s16_analog + reference
+for b in s16_core s16_bg; do
+  bash scripts/l2_slot/drc.sh macros/$b/layout/klayout/$b.gds $b macros/$b/verification/drc
+  bash scripts/l2_slot/lvs.sh macros/$b/layout/klayout/$b.gds $b macros/$b/netlist/source/$b.cdl macros/$b/verification/lvs
+  sak-drc.sh -m -f "*" -w $PWD/macros/$b/verification/magic $PWD/macros/$b/layout/klayout/$b.gds
+  sak-lvs.sh -w $PWD/macros/$b/verification/magic -s $PWD/macros/$b/netlist/source/$b.spice -l $PWD/macros/$b/layout/klayout/$b.gds -c $b
+done
+bash scripts/l2_slot/drc.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/verification/drc
+DECKS=all bash scripts/l2_slot/drc.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/verification/drc_all
+python3 scripts/l2_slot/check_box.py macros/slot_16/layout/klayout/slot_16.gds /tmp/s16/final/gds/slot_16.gds
+bash scripts/l2_slot/lvs.sh macros/slot_16/layout/klayout/s16_analog.gds s16_analog macros/slot_16/netlist/source/s16_analog.cdl macros/slot_16/verification/lvs_s16_analog
+P=$PWD/macros/s16_core/verification/pex; kpex extract --pdk gf180mcuD --cell s16_core \
+  --gds $PWD/macros/s16_core/layout/klayout/s16_core.gds --schematic $PWD/macros/s16_core/netlist/source/s16_core.cdl \
+  --2.5D --mode CC --out_dir $P/kpex --out_spice $P/s16_core_kpex25d_CC.spice
+python3 scripts/l2_slot/tb_s16_core.py macros/s16_core/netlist/source/s16_core.spice reference
+python3 scripts/l2_slot/tb_s16_core.py macros/s16_core/verification/pex/s16_core_kpex25d_CC.spice extracted
+```
