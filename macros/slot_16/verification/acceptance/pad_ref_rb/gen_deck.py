@@ -29,7 +29,10 @@ HEADER = """# SPDX-FileCopyrightText: 2026 Christoph Maier
 # vcm limits (2026-12-02): the interface window set by the coordinator, docs/migration/coordinator/LIMIT_CHANGES.md
 # row 2026-12-01 17:25 (revised 18:01): 1.03 to 1.15 V at 3.0 V, 1.03 to 1.25 V at 3.3 to 5.5 V, including 3 sigma
 # mismatch (so the mismatch group uses the 3.3 V window); "coordinator interface value, owner may override".
-# The IHP bands (1.031 to 1.53 / 1.262 V, mismatch 1.2 to 1.32 V) are replaced. vref and Ib rows: unchanged (IHP).
+# The IHP bands (1.031 to 1.53 / 1.262 V, mismatch 1.2 to 1.32 V) are replaced.
+# vref limits (2026-12-02 10:15, LIMIT_CHANGES): coordinator interface value from g2-input-pad's scan (INL <= 2 mV over
+# u = +-0.35 V at vcm 1.12 V, all supplies): -40 C 0.10-1.15 V, 27 C 0.13-1.20 V, 125 C 0.37-1.28 V; the mismatch row
+# uses the 27 C band (IHP had 0.35-0.50 / 0.47-0.51 / 0.55-0.70 V, mismatch 0.47-0.52 V). Ib: unchanged (IHP 25 uA).
 # vcm and vref are device-referred bias voltages (replicas of pad devices), not supply-referred ranges: their IHP
 # bands hold at every supply; only the supply current is scaled by 5.0/3.3 at 5.0 / 5.5 V (PROPOSED).
 # The IHP bands were set for IHP devices; the real criterion is the round trip (../roundtrip) and the pads' decks
@@ -86,9 +89,9 @@ def deck():
     P["vcm_5v0_params"] = param("tb_dc.sch", v,
                                 sp(vcm=(1.03, 1.25), ib=round(25 * S), tag=", 5.0 / 5.5 V (coordinator interface value, owner may override)",
                                    itag=" (PROPOSED 25 uA x 5.0/3.3)"), dict(full, vdd=enum(5.0, 5.5)))
-    for name, t, lo, hi in (("room", 27, 0.47, 0.51), ("hot", 125, 0.55, 0.7), ("cold", -40, 0.35, 0.5)):
+    for name, t, lo, hi in (("room", 27, 0.13, 1.20), ("hot", 125, 0.37, 1.28), ("cold", -40, 0.10, 1.15)):
         P[f"vref_{name}_params"] = param(
-            "tb_dc.sch", v, sp(vref=(lo, hi), ib=ANY, tag=f" at {t} C"),
+            "tb_dc.sch", v, sp(vref=(lo, hi), ib=ANY, tag=f" at {t} C (coordinator interface value, owner may override)"),
             {"vdd": VALL, "corner_mos": MOS, "corner_r": RES, "temp": typ(t)})
     P["pd_params"] = param(
         "tb_dc.sch", v, {"Vcm": spec("Vcm, disabled", "V", ANY, ANY, 0.001),
@@ -98,7 +101,7 @@ def deck():
          "temp": enum(27, 125)})
     P["mm_params"] = param(
         "tb_dc.sch", v, {"Vcm": spec("Vcm, mismatch, 3.3 V (coordinator interface value, owner may override)", "V", 1.03, ANY, 1.25),
-                         "Vref": spec("Vref, mismatch", "V", 0.47, ANY, 0.52)},
+                         "Vref": spec("Vref, mismatch, 27 C band (coordinator interface value, owner may override)", "V", 0.13, ANY, 1.20)},
         {"iterations": iterations(30), "mismatch": typ(1), "vdd": typ(3.3)}, collate="iterations")
     for sup, vv in (("3v3", enum(3.0, 3.3)), ("5v0", enum(5.0, 5.5))):
         grp = "3.0 / 3.3 V" if sup == "3v3" else "5.0 / 5.5 V"

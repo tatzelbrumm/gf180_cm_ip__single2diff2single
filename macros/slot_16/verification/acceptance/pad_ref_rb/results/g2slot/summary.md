@@ -17,23 +17,23 @@
 | Vref, 5.0 / 5.5 V (coordinator interface value, owner may override) | ngspice              | Vref                 |             any |    0.486 V |          any |    0.617 V |          any |    0.803 V |   Pass ✅    |
 | Supply current, without the reference (PROPOSED 25 uA x 5.0/3.3) | ngspice              | Ib                   |             any |  24.001 uA |          any |  27.935 uA |        38 uA |  33.842 uA |   Pass ✅    |
 | Reference current (reported, never limited) | ngspice              | Iref                 |             any |   5.000 uA |          any |   5.000 uA |          any |   5.000 uA |   Pass ✅    |
-| Vcm at 27 C          | ngspice              | Vcm                  |             any |    1.091 V |          any |    1.118 V |          any |    1.148 V |   Pass ✅    |
-| Vref at 27 C         | ngspice              | Vref                 |          0.47 V |    0.562 V |          any |    0.606 V |       0.51 V |    0.655 V |   Fail ❌    |
+| Vcm at 27 C (coordinator interface value, owner may override) | ngspice              | Vcm                  |             any |    1.091 V |          any |    1.118 V |          any |    1.148 V |   Pass ✅    |
+| Vref at 27 C (coordinator interface value, owner may override) | ngspice              | Vref                 |          0.13 V |    0.562 V |          any |    0.606 V |        1.2 V |    0.655 V |   Pass ✅    |
 | Supply current, without the reference | ngspice              | Ib                   |             any |  23.558 uA |          any |  27.051 uA |          any |  32.545 uA |   Pass ✅    |
 | Reference current (reported, never limited) | ngspice              | Iref                 |             any |   5.000 uA |          any |   5.000 uA |          any |   5.000 uA |   Pass ✅    |
-| Vcm at 125 C         | ngspice              | Vcm                  |             any |    1.088 V |          any |    1.116 V |          any |    1.149 V |   Pass ✅    |
-| Vref at 125 C        | ngspice              | Vref                 |          0.55 V |    0.688 V |          any |    0.742 V |        0.7 V |    0.803 V |   Fail ❌    |
+| Vcm at 125 C (coordinator interface value, owner may override) | ngspice              | Vcm                  |             any |    1.088 V |          any |    1.116 V |          any |    1.149 V |   Pass ✅    |
+| Vref at 125 C (coordinator interface value, owner may override) | ngspice              | Vref                 |          0.37 V |    0.688 V |          any |    0.742 V |       1.28 V |    0.803 V |   Pass ✅    |
 | Supply current, without the reference | ngspice              | Ib                   |             any |  24.494 uA |          any |  28.123 uA |          any |  33.842 uA |   Pass ✅    |
 | Reference current (reported, never limited) | ngspice              | Iref                 |             any |   5.000 uA |          any |   5.000 uA |          any |   5.000 uA |   Pass ✅    |
-| Vcm at -40 C         | ngspice              | Vcm                  |             any |    1.090 V |          any |    1.116 V |          any |    1.144 V |   Pass ✅    |
-| Vref at -40 C        | ngspice              | Vref                 |          0.35 V |    0.470 V |          any |    0.506 V |        0.5 V |    0.548 V |   Fail ❌    |
+| Vcm at -40 C (coordinator interface value, owner may override) | ngspice              | Vcm                  |             any |    1.090 V |          any |    1.116 V |          any |    1.144 V |   Pass ✅    |
+| Vref at -40 C (coordinator interface value, owner may override) | ngspice              | Vref                 |           0.1 V |    0.470 V |          any |    0.506 V |       1.15 V |    0.548 V |   Pass ✅    |
 | Supply current, without the reference | ngspice              | Ib                   |             any |  22.582 uA |          any |  25.955 uA |          any |  31.264 uA |   Pass ✅    |
 | Reference current (reported, never limited) | ngspice              | Iref                 |             any |   5.000 uA |          any |   5.000 uA |          any |   5.000 uA |   Pass ✅    |
 | Vcm, disabled        | ngspice              | Vcm                  |             any |    0.000 V |          any |    0.000 V |      0.001 V |    0.000 V |   Pass ✅    |
 | Vref, disabled       | ngspice              | Vref                 |             any |    0.000 V |          any |    0.000 V |      0.001 V |    0.000 V |   Pass ✅    |
 | Supply current, disabled | ngspice              | Ib                   |             any |   0.001 uA |          any |   0.002 uA |       0.1 uA |   0.011 uA |   Pass ✅    |
 | Vcm, mismatch, 3.3 V (coordinator interface value, owner may override) | ngspice              | Vcm                  |          1.03 V |    1.053 V |          any |    1.104 V |       1.25 V |    1.133 V |   Pass ✅    |
-| Vref, mismatch       | ngspice              | Vref                 |          0.47 V |    0.584 V |          any |    0.598 V |       0.52 V |    0.607 V |   Fail ❌    |
+| Vref, mismatch, 27 C band (coordinator interface value, owner may override) | ngspice              | Vref                 |          0.13 V |    0.584 V |          any |    0.598 V |        1.2 V |    0.607 V |   Pass ✅    |
 | Vcm, ideal 5 uA, 3.0 / 3.3 V | ngspice              | Vcm                  |             any |    1.088 V |          any |    1.100 V |          any |    1.112 V |   Pass ✅    |
 | Vref, ideal 5 uA, 3.0 / 3.3 V | ngspice              | Vref                 |             any |    0.470 V |          any |    0.597 V |          any |    0.780 V |   Pass ✅    |
 | Supply current, ideal 5 uA, 3.0 / 3.3 V | ngspice              | Ib                   |             any |  22.582 uA |          any |  26.378 uA |          any |  32.010 uA |   Pass ✅    |

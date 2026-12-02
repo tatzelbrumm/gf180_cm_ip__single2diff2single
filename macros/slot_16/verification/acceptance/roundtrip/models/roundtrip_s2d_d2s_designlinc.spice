@@ -2,7 +2,7 @@
 * SPDX-License-Identifier: Apache-2.0
 *
 * roundtrip_s2d_d2s, DESIGN model 'designlinc' (g1-test-decks, 2026-12-02): input pad -> output pad with the slot's own
-* bias: s16_analog (g2-slot / l2-slot, macros/slot_16/netlist/source/s16_analog.spice) makes vcm, vref (replica bias)
+* bias: s16_analog (g2-slot / l2-slot, macros/slot_16/netlist/lvs/s16_analog.spice) makes vcm, vref (replica bias)
 * and the two iref legs (iout1 -> S2D, iout2 -> D2S); default mode: Oguey-Aebischer reference selected, bandgap on
 * (it makes vcm), all on the ring DVDD (= slot vdd_5v0). Pads: the pads' linear-capacitor variants (models lincap / linc of the pad decks), for transients where the MOS capacitors stall.
 * The wrapper's vcm / vref pins carry the slot's values out to the testbench (deck condition slot_bias = 1 via
@@ -20,6 +20,6 @@ XD2S DVDD DVSS VDD VSS pad_out outp outn vcm iout2 en_3v3 en_3v3_b gf180mcu_IOPa
 Riri iref_in DVSS 1e9
 Riro iref_out DVSS 1e9
 .ends roundtrip_s2d_d2s
-*@include macros/slot_16/netlist/source/s16_analog.spice
+*@include macros/slot_16/netlist/lvs/s16_analog.spice
 *@include macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/models/gf180mcu_IOPadSingle2Diff_lincap.spice
 *@include macros/gf180mcu_IOPadDiff2Single/verification/acceptance/models/gf180mcu_IOPadDiff2Single_linc.spice
