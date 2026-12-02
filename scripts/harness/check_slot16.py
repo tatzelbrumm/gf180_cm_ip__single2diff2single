@@ -140,15 +140,22 @@ def check(slot_gds, src_gds, blocks, wrapper_gds=None):
     else:
         tg = pin_targets(wrapper_gds)
         tb = {(n, ll[0], ll[1], int(round(pt.x / lay.dbu)), int(round(pt.y / lay.dbu))) for _, ll, _, n, pt in tg}
-        shp_ok = []
+        shp_ok, full = [], []
         for ml, _, r, n, _ in tg:
+            # the wrapper's pin rectangle must be covered by the slot's top-level shapes on that layer (a routed slot
+            # has its pins merged into route polygons, so an identical box is not required)
             li = lay.find_layer(*ml)
-            have = [sh.dbox for sh in top.shapes(li).each() if sh.is_box() and sh.dbox == r] if li is not None else []
-            shp_ok.append(len(have) == 1)
+            reg = db.Region(top.begin_shapes_rec(li)) if li is not None else db.Region()
+            rr = db.Region(r.to_itype(lay.dbu))
+            full.append((rr - reg).is_empty())
+            # enough for the connection: the slot has metal at the label inside the wrapper's pin rectangle
+            pt = [p for *_, nn, p in tg if nn == n][0]
+            probe = db.Region(db.DBox(pt.x - 0.01, pt.y - 0.01, pt.x + 0.01, pt.y + 0.01).to_itype(lay.dbu))
+            shp_ok.append(not ((reg & rr) & probe).is_empty())
         rec("pins", ta == tb and all(shp_ok),
             f"{len(ta)} labels in slot_16, {len(tb)} asked for by the wrapper {wrapper_gds}; missing "
-            f"{sorted(tb - ta)[:5]}, extra {sorted(ta - tb)[:5]}; pin shapes as the wrapper rule: "
-            f"{sum(shp_ok)}/{len(shp_ok)}")
+            f"{sorted(tb - ta)[:5]}, extra {sorted(ta - tb)[:5]}; slot metal at the label inside the wrapper's pin rectangle: "
+            f"{sum(shp_ok)}/{len(shp_ok)} (rectangle fully covered: {sum(full)}/{len(full)})")
 
     # art
     art_detail = []

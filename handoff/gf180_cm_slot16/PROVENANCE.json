@@ -1,19 +1,19 @@
 {
  "files": {
   "final/gds/slot_16.gds": {
-   "how": "KLayout: slot_src, pins replaced by those of the wrapper",
+   "how": "byte copy",
    "made_from": {
     "blocks": [],
     "slot_src": {
-     "blob_at_commit": "6f36b99fb3946d213d263c6995a912d1041f26f1",
-     "commit": "9abcca0fa7076462cbafca3a5467bcdc279bb2e8",
+     "blob_at_commit": "3de52c69e8b25ee2e19b69d176141f9f22f5e25b",
+     "commit": "f9fb15196687dfefbd7312ab65fffa5b7b8d7544",
      "path": "macros/slot_16/layout/klayout/slot_16.gds",
      "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
-     "sha256": "69ca4858c493a86c9ba5bb88e09c913bed9b70d4b579443f0637b07ffb82231b",
+     "sha256": "4da547608c4f7b22e34c728348e964c6a143af52f61fc4a3fac2953e35c8b993",
      "uncommitted_changes": false
     }
    },
-   "sha256": "3f9c4f124a790d21b3e83a7e1e79273b7c1b4f9be94507e8dea538cb7a120070"
+   "sha256": "4da547608c4f7b22e34c728348e964c6a143af52f61fc4a3fac2953e35c8b993"
   },
   "pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.gds.gz": {
    "how": "gzip -9, mtime 0, no name",
@@ -103,30 +103,21 @@
  "inputs": {
   "blocks": {
    "blob_at_commit": "624afd6645490f97cf3c08c0d23a847b406e7927",
-   "commit": "9abcca0fa7076462cbafca3a5467bcdc279bb2e8",
+   "commit": "c35f07d7ba0566914360db99571ad24d177d7995",
    "file": "handoff/slot_blocks.json",
    "path": "handoff/slot_blocks.json",
    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
    "sha256": "1bb18af0dd8d5eae6d6ba9a75e46872253292e95cc363401eb7b58047d049bd2",
    "uncommitted_changes": false
-  },
-  "wrapper": {
-   "blob_at_commit": "497224cda67f741f3b10b1d990bee4527b80b319",
-   "commit": "ba94c12fb4c331c4d62eb523b29b473b6efad088",
-   "file": "/var/tmp/hh_both/harness/gds/slot16_wrapper.gds",
-   "path": "gds/slot16_wrapper.gds",
-   "repo": "https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza",
-   "sha256": "128c4d7ae048c69f276db41c45927d729ccb736e00a144d2e2f58368c0f61edf",
-   "uncommitted_changes": true
   }
  },
  "pad_pin_checks": "ok: core pins of spice = verilog = lef order",
  "slot_checks": {
   "lines": [
    "CHECK top        PASS  top cells ['slot_16'], bbox (0,0;1274.27,412.71)",
-   "CHECK pins       PASS  63 labels in slot_16, 63 asked for by the wrapper /var/tmp/hh_both/harness/gds/slot16_wrapper.gds; missing [], extra []; pin shapes as the wrapper rule: 63/63",
+   "CHECK pins       PASS  63 labels in slot_16, 63 in source, missing [], extra []",
    "CHECK art        PASS  papst_text at 232,187.7: XOR 0, texts same; aloisius_art at 70,103.2: XOR 0, texts same",
-   "CHECK source     PASS  slot without the 0 block instance(s) [] vs source, top-level pin layers left out: XOR 0",
+   "CHECK source     PASS  slot without the 0 block instance(s) [] vs source: XOR 0",
    "CHECK inside     PASS  no blocks",
    "CHECK papst_m45  PASS  no blocks",
    "CHECK papst_m3   PASS  no blocks",
