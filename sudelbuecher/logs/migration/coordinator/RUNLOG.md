@@ -199,3 +199,17 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   disable delay 1.39 us vs 410 ns being fixed (complementary input accepted as fallback).
 - LIMIT_CHANGES for the owner: replica bias 35 uA typical / 46 uA corners; control vdd_3v3 static current when
   vdd_3v3 > vdd_5v0.
+
+## 2026-12-02 05:20–08:05 UTC
+
+- Merged after coordinator rerun: l1-logic-macros ls_up_fs (in/in_b; glitch <= 0.28 V, disable <= 5.6 ns), g2-slot
+  gate-level control (8 ls_up_fs, 10 xgates), g2-output-pad full deck (114 rows pass). Merge error: the g2-output-pad
+  merge commit carried conflict markers in 6 deck templates (commit -a during a conflicted merge); fixed in the next
+  commit with the session's versions; noted in ACCEPTANCE.md.
+- Decision point 06:00 report sent (STATUS.md table).
+- l2-output-pad: layout LVS match (110 dev); I_Q +15 % from narrow BN fingers -> l1-nmos-arrays redrew BN (2fb5dac).
+- l2-input-pad: extracted enable stall = testbench (ideal iref source to 13.5 kV) -> g1-test-decks clamp.
+- 06:34 usage limit stopped l2-output-pad and g1-test-decks; resumed 08:05.
+- l2-slot control row built from superseded glue/netlist: told to rebuild from migration.
+- Owner's address: full address only in the owner's own 2026-11-13 chat log (added 20 Nov); tonight's logs only had
+  search-pattern fragments, redacted at the tip; history rewrite is the owner's call.
