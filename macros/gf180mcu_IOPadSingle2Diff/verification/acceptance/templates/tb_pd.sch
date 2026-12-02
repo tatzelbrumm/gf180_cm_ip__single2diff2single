@@ -37,15 +37,15 @@ Vref vref 0 dc \{(pds < 2) ? CACE\{v_ref=1.2\} : 0\}
 Vcm vcm 0 dc \{(pds < 2) ? CACE\{v_cm=1.2\} : 0\}
 Rir iref 0 1e12
 Vpad pad 0 dc CACE[CACE\{vpad_rel=0.5\}*CACE\{vdd\}]
-Cp outp 0 CACE[CACE\{cload=0.5\}*1e-12]
-Cn outn 0 CACE[CACE\{cload=0.5\}*1e-12]
+Cp outp 0 CACE\{cload=0.5e-12\}
+Cn outn 0 CACE\{cload=0.5e-12\}
 XDUT dvdd dvss vdd3 0 pad outp outn vcm vref iref en enb gf180mcu_IOPadSingle2Diff
 "}
 C {devices/code_shown.sym} 1800 -460 0 0 {name=NGSPICE simulator=ngspice only_toplevel=false
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 rshunt=1e14
+.options savecurrents method=gear reltol=1e-4 rshunt=1e14
 .option warn=1
 .control
 save all

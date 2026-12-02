@@ -17,6 +17,7 @@ pad's left edge on Metal2 at y 337. Core-side pins (Metal2 to the core edge y = 
 outn, vcm, iref, en_3v3, en_3v3_b at the top of EH.
 
 usage: build_pad_wide.py [out.gds.gz] [--place-only] [--sink <gds>]
+(--sink: another form of the sink group S, e.g. the earlier stand-in layout/klayout/prims/nsink_s2d_9x2.gds)
 """
 import json
 import os
@@ -35,9 +36,12 @@ ROOT = L.ROOT
 P = os.path.join(ROOT, "macros/l1_pmos_primitives/layout")
 N = os.path.join(ROOT, "macros/nmos_primitives/layout/gds")
 PS = os.path.join(ROOT, "macros/passives/layout/gds")
-OWN = os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/prims")
-PAD = os.path.join(ROOT, "macros/gf180_cm_io/layout/gf180_cm_io__asig_in_w4_4.gds.gz")
-SINK_DEFAULT = os.path.join(OWN, "nsink_s2d_9x2.gds")
+OWN = os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims")
+# the wide pad with its VSS tap ring widened to the full 155 um (make_pad_lohi.py 4 4; owner's rule of 03:20); the
+# 75 um part keeps the coordinates of g1-pad-devices' gf180_cm_io__asig_in_w4_4
+PAD = os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180_cm_io__asig_in_wr4_4.gds.gz")
+PAD_CELL = "gf180_cm_io__asig_in_wr4_4"
+SINK_DEFAULT = os.path.join(N, "nsink_s2d_el.gds")      # l1-nmos-arrays' narrow form for strip EL (migration fdb93f9)
 
 # Metal3 gap wires (centre y) between the rail bands, free over the whole 155 um (FLOORPLAN.md 0.1)
 GAP = {"vcm": 205.5, "vbp": 293.5,
@@ -106,7 +110,7 @@ class Wide:
             raise RuntimeError(f"no {net} band over {inst.name} ({lo:.1f}..{hi:.1f})")
         if side == "W":
             xr = x_ring if x_ring is not None else inst.x + 0.82
-            xo = inst.x - 0.6
+            xo = inst.x - 0.45      # 0.35 um from the widened tap ring's Metal1 at the low-x cell edge (x -39.59)
         else:
             xr = x_ring if x_ring is not None else inst.x1 - 0.82
             xo = inst.x1 + 0.6
@@ -125,7 +129,7 @@ class Wide:
     def build(self, place_only=False):
         b, r = self.b, self.r
         # pad with gate ties (labels lifted, PAD renamed pad, internal labels dropped)
-        info = build_pad_in.build(b, pad_gds=PAD, pad_cell="gf180_cm_io__asig_in_w4_4", ana_riser=False,
+        info = build_pad_in.build(b, pad_gds=PAD, pad_cell=PAD_CELL, ana_riser=False,
                                   drop=("ana", "IP_IN"))
         for li in b.layout.layer_indexes():
             sh = b.cell.shapes(li)
@@ -145,7 +149,9 @@ class Wide:
         i["res4"] = res4 = Inst(b, "res4", os.path.join(PS, "deg_r4_ab.gds"),
                                 arr4.x + ch[0] + (ch[2] - ch[0] - rw) / 2, arr4.y + ch[1] + (ch[3] - ch[1] - rh) / 2,
                                 isosub=True)
-        i["sink"] = sink = Inst(b, "sink", self.sink_gds, -38.6, 109.89, isosub=True)
+        sink_h = R.read_pins(self.sink_gds)[1][1]
+        i["sink"] = sink = Inst(b, "sink", self.sink_gds, -38.6, 201.62 - sink_h, isosub=True)   # top 0.6 below H_B
+        assert sink.y > 88.5, sink.y
         i["capl"] = capl = Inst(b, "capl", os.path.join(PS, "capl_pair.gds"), -38.6, 72.0, mirror=True, isosub=True)
         # ---------------- EH (right-aligned)
         XN, XP = 113.4, 113.85
@@ -188,6 +194,12 @@ class Wide:
             if not inst.cell.name.startswith("gf180_cm_io__asig_in"):
                 inst.flatten()
         self.b.layout.cleanup()
+        # the flattened primitives are no longer referenced: remove them, so that the GDS has one top cell and no
+        # primitive cell names that could clash with other blocks' cells in the chip GDS
+        ly = self.b.layout
+        for c in list(ly.top_cells()):
+            if c.cell_index() != self.b.cell.cell_index():
+                ly.prune_cell(c.cell_index(), -1)
 
     # ---------------------------------------------------------------- unit arrays: source jogs to the resistor
     def jogs(self, arr, a_json, res, rj, units):
@@ -607,7 +619,8 @@ class Wide:
         # EH: NMOS rings (east side), PMOS rings (east side), array vdd line
         for k in ("nen", "nsw", "ncasc"):
             self.ring_tap(i[k], "DVSS", "E")
-        self.ring_tap(i["tails"], "DVDD", "E", x_ring=i["tails"].x1 - 1.19)
+        # tails: west (corridor) side; on the east side the stub would touch the widened VSS tap ring at x 114.59
+        self.ring_tap(i["tails"], "DVDD", "W", x_ring=i["tails"].x + 1.19)
         # pd switches: no DVDD band over them -> Metal1 strap from their ring's east side up to the tails' ring
         # east ring sides of both cells (x1 - 1.20; BPC's drain strip is at x1 - 2.4); the pd switches' east side
         # ends 6.3 um above their bottom, the tails' bottom side starts 1.55 um above theirs
@@ -648,7 +661,7 @@ def main():
         args.remove("--sink")
         args.remove(sink)
     args = [a for a in args if not a.startswith("--")]
-    out = args[0] if args else os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz")
+    out = args[0] if args else os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz")
     w = Wide(sink)
     w.build(place_only=place_only)
     errs = w.r.check()

@@ -141,3 +141,27 @@ counts per pad, no overlap, ring breaks, abutment check, n = 4, lighter rails ce
 pad's GDS) follow as new commits. Resumed: `l2-output-pad`, `l2-input-pad` (whole amplifiers in the wide pads, the
 slot split dropped), `h-harness` (test build on `wide-custom-pads-cm`). Still paused: the schematic, primitive,
 logic and slot sessions (called only when needed), `l2-slot`.
+
+**2026-12-02 03:40 UTC.** Owner confirmed the wide `5LM_METAL_RAIL` drawing (ring at full 155 um width, ring width
+unchanged); written into `docs/launch/L2_integration_TASK.md`. g2-output-pad: enable tests on a linear-cap model
+(`cap_nmos_06v0_b` stalls the disabled-state transient): t_on, ring current, glitch_max pass; glitch_min -331..-450 mV
+fails against -400 mV (ss all, typical -40 C at 5.0/5.5 V). Cause: the NMOS output fingers sink before vabn/vcn2 settle.
+Coordinator told the session to fix it with a delayed SA/SB clamp release, then rerun.
+
+**2026-12-02 03:45 UTC.** l2-input-pad (`claude/l2-input-pad`): module layouts moved to
+`macros/gf180mcu_IOPadSingle2Diff/layout/klayout/`. Compaction: low side needs 4 stripes (sink array 34.8 um wide);
+the session proposed an asymmetric 4,3 pad (145 um). Coordinator refused: symmetric only, so 4,4 stays; asked for the
+sink width that 3,3 would need. Modified rail cells get the suffix `_w4_4` (PDK names would clash at chip level).
+
+**2026-12-02 03:50 UTC.** g2-output-pad (`claude/g2-output-pad`): enable glitch fixed with a new delay block
+`en_delay` (sheet `macros/gf180mcu_IOPadDiff2Single/schematic/xschem/en_delay.sch`, ~250 um2, no static current); the
+output clamps release ~0.3 us after the bias. Full enable set passes: glitch_min -255..-2 mV (limit -400), t_on
+1.04..1.40 us (limit 5). Typical gain 0.5000, I_Q 198..236 uA, PM 76..77 deg. Deck parts p2..p4 still running.
+Acceptance rerun and merge after the deck.
+
+**2026-12-02 04:10 UTC.** l2-input-pad (`claude/l2-input-pad`): delivered pad 155 um (absorb 4,4) on
+`gf180_cm_io__asig_in_wr4_4` with the tap ring at the wide edges; DRC 0, LVS match (97 devices / 40 nets). Compaction
+cannot go below 4 stripes per side: 3,3 needs a sink <= 25 um wide (l1-nmos-arrays) and two-row tails/cascodes
+(owner decision, not started). The asymmetric 145 um attempt is kept, unfinished. Typical deck rerunning with the
+fixed 0.5 pF load (g1 template fix). g2-input-pad asked to recheck its typical numbers against that fix.
+l2-slot resumed (was paused for the quota): layout move, BACKANNOTATION.md, extraction, bandgap, art merge.

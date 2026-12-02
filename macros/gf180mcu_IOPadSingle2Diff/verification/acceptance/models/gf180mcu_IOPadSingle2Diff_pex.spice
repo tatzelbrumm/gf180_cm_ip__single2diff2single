@@ -1,0 +1,4 @@
+* gf180mcu_IOPadSingle2Diff: the extracted layout (Magic, parasitic C), session l2-input-pad.
+* Layout macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz, extraction
+* macros/gf180mcu_IOPadSingle2Diff/scripts/layout/pex_magic.sh.
+*@include macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/pex/gf180mcu_IOPadSingle2Diff_pex.spice

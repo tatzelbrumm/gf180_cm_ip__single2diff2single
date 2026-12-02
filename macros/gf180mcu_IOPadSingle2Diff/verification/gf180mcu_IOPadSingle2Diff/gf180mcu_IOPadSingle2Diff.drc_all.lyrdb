@@ -4750,7 +4750,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-40,0;-40,71;0,71;0,65.485;7.5,65.485;7.5,0)</value>
+    <value>polygon: (-40.16,0;-40.16,65.485;7.5,65.485;7.5,0)</value>
    </values>
   </item>
   <item>
@@ -4762,7 +4762,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (67.5,0;67.5,65.485;75,65.485;75,71;115,71;115,0)</value>
+    <value>polygon: (67.5,0;67.5,65.485;115.16,65.485;115.16,0)</value>
    </values>
   </item>
   <item>
@@ -4774,7 +4774,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-40,88.77;-40,108.89;0,108.89;0,88.77)</value>
+    <value>polygon: (47.52,207.53;47.52,265.56;53.66,265.56;53.66,292.415;53.675,292.415;53.675,311;69.38,311;69.38,328.62;47.52,328.62;47.52,348.89;90.31,348.89;90.31,267.44;84.37,267.44;84.37,207.53)</value>
    </values>
   </item>
   <item>
@@ -4786,19 +4786,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (21.8,207.53;21.8,225.4;0.465,225.4;0.465,311;21.325,311;21.325,292.415;21.34,292.415;21.34,265.56;53.66,265.56;53.66,292.415;53.675,292.415;53.675,311;74.535,311;74.535,207.53)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'DCF.1a'</category>
-   <cell>gf180mcu_IOPadSingle2Diff</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (47.52,328.62;47.52,348.89;74.535,348.89;74.535,328.62)</value>
+    <value>polygon: (21.8,207.53;21.8,225.4;-1.43,225.4;-1.43,311;21.325,311;21.325,292.415;21.34,292.415;21.34,265.56;47.52,265.56;47.52,207.53)</value>
    </values>
   </item>
   <item>
@@ -4810,7 +4798,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-40,0;-40,350;115,350;115,0)</value>
+    <value>polygon: (-40.16,0;-40.16,350;115.16,350;115.16,0)</value>
    </values>
   </item>
   <item>
@@ -4822,7 +4810,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-40,0;-40,350;115,350;115,0)</value>
+    <value>polygon: (-40.16,0;-40.16,350;115.16,350;115.16,0)</value>
    </values>
   </item>
   <item>
@@ -4834,7 +4822,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-40,0;-40,350;115,350;115,0)</value>
+    <value>polygon: (-40.16,0;-40.16,350;115.16,350;115.16,0)</value>
    </values>
   </item>
  </items>
