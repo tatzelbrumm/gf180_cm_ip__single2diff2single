@@ -1,0 +1,48 @@
+v {xschem version=3.4.8RC file_version=1.2}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=X1"
+}
+V {}
+S {}
+E {}
+B 4 -120 -20 120 180 {}
+T {s16_mode} -40 -45 0 0 0.3 0.3 {}
+T {@name} -40 185 0 0 0.25 0.25 {}
+B 5 -122.5 -2.5 -117.5 2.5 {name=vdd3 dir=inout}
+T {vdd3} -110 -7 0 0 0.2 0.2 {}
+B 5 -122.5 17.5 -117.5 22.5 {name=vss dir=inout}
+T {vss} -110 13 0 0 0.2 0.2 {}
+B 5 -122.5 37.5 -117.5 42.5 {name=enable dir=inout}
+T {enable} -110 33 0 0 0.2 0.2 {}
+B 5 -122.5 57.5 -117.5 62.5 {name=d0 dir=inout}
+T {d0} -110 53 0 0 0.2 0.2 {}
+B 5 -122.5 77.5 -117.5 82.5 {name=d1 dir=inout}
+T {d1} -110 73 0 0 0.2 0.2 {}
+B 5 -122.5 97.5 -117.5 102.5 {name=d2 dir=inout}
+T {d2} -110 93 0 0 0.2 0.2 {}
+B 5 -122.5 117.5 -117.5 122.5 {name=d3 dir=inout}
+T {d3} -110 113 0 0 0.2 0.2 {}
+B 5 -122.5 137.5 -117.5 142.5 {name=d4 dir=inout}
+T {d4} -110 133 0 0 0.2 0.2 {}
+B 5 -122.5 157.5 -117.5 162.5 {name=d5 dir=inout}
+T {d5} -110 153 0 0 0.2 0.2 {}
+B 5 117.5 -2.5 122.5 2.5 {name=d6 dir=inout}
+T {d6} 110 -7 0 1 0.2 0.2 {}
+B 5 117.5 17.5 122.5 22.5 {name=en dir=inout}
+T {en} 110 13 0 1 0.2 0.2 {}
+B 5 117.5 37.5 122.5 42.5 {name=ld dir=inout}
+T {ld} 110 33 0 1 0.2 0.2 {}
+B 5 117.5 57.5 122.5 62.5 {name=lx dir=inout}
+T {lx} 110 53 0 1 0.2 0.2 {}
+B 5 117.5 77.5 122.5 82.5 {name=sb dir=inout}
+T {sb} 110 73 0 1 0.2 0.2 {}
+B 5 117.5 97.5 122.5 102.5 {name=bd dir=inout}
+T {bd} 110 93 0 1 0.2 0.2 {}
+B 5 117.5 117.5 122.5 122.5 {name=rc dir=inout}
+T {rc} 110 113 0 1 0.2 0.2 {}
+B 5 117.5 137.5 122.5 142.5 {name=oa dir=inout}
+T {oa} 110 133 0 1 0.2 0.2 {}
+B 5 117.5 157.5 122.5 162.5 {name=bs dir=inout}
+T {bs} 110 153 0 1 0.2 0.2 {}

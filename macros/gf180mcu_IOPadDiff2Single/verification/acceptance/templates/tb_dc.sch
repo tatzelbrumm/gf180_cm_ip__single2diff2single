@@ -68,8 +68,8 @@ let iio = -i(VDVDD)
 meas dc Iio find iio at=0
 let icore = -i(VVDD)
 meas dc Icore find icore at=0
-let ip = abs(CACE\{probe_ip\})
-let inn = abs(CACE\{probe_in\})
+let ip = CACE\{probe_kp=1\} * abs(CACE\{probe_ip\})
+let inn = CACE\{probe_kn=1\} * abs(CACE\{probe_in\})
 meas dc IqP find ip at=0
 meas dc IqN find inn at=0
 let imn = 0.5*(ip + inn - abs(ip - inn))

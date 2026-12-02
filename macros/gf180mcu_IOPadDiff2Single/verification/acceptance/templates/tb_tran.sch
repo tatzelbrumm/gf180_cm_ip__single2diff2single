@@ -70,8 +70,9 @@ meas tran vnmax max vn from=1u to=5u
 let Overshoot = vnmax - 1
 let er = abs(vn - 1)
 let ef = abs(vn)
-let tsr = 1u
-let tsf = 5u
+* a failed settling measure gives 1 s (fails), not 0
+let tsr = 1
+let tsf = 1
 meas tran tsr when er=0.01 cross=last from=1u to=5u
 meas tran tsf when ef=0.01 cross=last from=5u to=9u
 let ts_rise = tsr - 1u

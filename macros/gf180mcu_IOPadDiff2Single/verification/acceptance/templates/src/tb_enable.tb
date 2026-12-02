@@ -13,8 +13,16 @@ meas tran e_end find e at=CACE{tstop=20u}
 meas tran Glitch_max max e from=1u to=CACE{tstop=20u}
 meas tran Glitch_min min e from=1u to=CACE{tstop=20u}
 let ee = abs(e - e_end)
-let t1 = 1u
+* t_on = 0 only when the output never left the 1 mV band after the edge; a failed measure gives t_on = 1 s
+let t1 = 1
+let eemax = 1
+meas tran eemax max ee from=1u to=CACE{tstop=20u}
 meas tran t1 when ee=1m cross=last from=1u to=CACE{tstop=20u}
+if t1 > 0.5
+  if eemax < 1m
+    let t1 = 1u
+  end
+end
 let t_on = t1 - 1u
 let iio = -i(VDVDD)
 meas tran Iio_end find iio at=CACE{tstop=20u}

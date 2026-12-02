@@ -5,7 +5,10 @@ merged up to `160eb85`). Task: `docs/launch/L1_logic_macros_TASK.md`. Deliverabl
 `macros/glue/README.md`. Log: `sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md` on `sudel_buecher`.
 Labels: [V] verified by a run whose output is named, [I] inferred, [U] unverified.
 
-**No departure from the shared unit cell** (this session has none). **Departure from "low interconnect layers":**
+**One cell designed here (the authorized exception): `ls_up_fs`**, the fail-safe 3.3 V -> `vdd_5v0` shifter for the
+slot's control, a port of the IHP cell with three changes, each from a failing simulation, and a **second input
+`in_b`** (agreed with the coordinator and g2-slot on 2026-12-02); section 2a. **No departure from the shared unit
+cell** (this session has none). **Departure from "low interconnect layers":**
 none by this session; the placer adds Metal1 / Metal2 only. Four unchanged harness cells use Metal3 internally and
 `analog_switch_med` uses Metal4 (section 4).
 
@@ -16,9 +19,10 @@ none by this session; the placer adds Metal1 / Metal2 only. Four unchanged harne
    pads; the task says "take the cells, do not design them". Consequence in section 3, criterion 2.
 2. The plain 3.3 V gates are the Avalon cells `gf180mcu_as_sc_mcu7t3v3` (the library the harness cells already use),
    each paired with its well tap `tap_2` as a library entry `std_<gate>`.
-3. The fail-safe question is answered against g2-slot's enable scheme (`docs/migration/g2-slot/INTERFACE.md` on
-   `claude/g2-slot`, as the coordinator asked): the pads make the complement and level shift from `en_3v3` on their
-   always-on supplies. Under that scheme `level_shift_5v` is fail-safe, so `ls_up_fs` was not ported.
+3. The fail-safe question: for the **pads**, against g2-slot's enable scheme (`docs/migration/g2-slot/INTERFACE.md`
+   on `claude/g2-slot`: complement and level shift made in the pad on its always-on supplies), `level_shift_5v` is
+   fail-safe. For the **slot's own control** (no always-on 3.3 V there) no source cell is, so `ls_up_fs` was ported
+   (coordinator, 2026-12-01 17:15; the message reached this session at 18:00).
 4. Testbench supplies: 3.3 V cells at 3.0 and 3.3 V only; 5 V cells at 3.0 / 3.3 / 5.0 / 5.5 V; level shifter
    input side at 3.0 and 3.3 V; analog switches with `dvdd` = 3.0 V.
 5. Environment: the container's setup had failed (apt 503). Until the coordinator's `scripts/env/repair_setup.sh`
@@ -32,13 +36,14 @@ placer produces a DRC-clean row of at least three different macros whose layout-
 
 | check | command | output file | result |
 | --- | --- | --- | --- |
-| Magic DRC, 14 cells | `make magic-drc` in `macros/glue/<cell>` | `<cell>/verification/drc/<cell>.magic.drc/<cell>.magic.drc.rpt` | **pass**, `COUNT: 0` for all 14 [V] |
-| KLayout DRC, 14 cells | `make klayout-drc` (`sak-drc.sh -k -l macro`, PDK deck, 743 rules) | `<cell>/verification/drc/<cell>.klayout.drc/` | **pass**, `SUCCESS (0 violations)` for all 14 [V] |
-| netgen LVS, 14 cells | `make magic-lvs` | `<cell>/verification/lvs/<cell>.magic.lvs/<cell>.lvs.out` | **13 pass** (`Circuits match uniquely`); **`sw_lvl_shift` fails** on its pin names only (`Netlists match uniquely`, `Top level cell failed pin matching`: layout `vdd`/`vss`, schematic `avdd`/`avss`; with those two names changed in a copy it matches, `sw_lvl_shift/verification/lvs/diag_pin_rename/`) [V] |
-| KLayout LVS, 14 cells | `make klayout-lvs` (PDK deck, `combine=true`, `check_ports=true`; flat copy where `KLAYOUT_LVS_FLAT = 1`) | `<cell>/verification/lvs/<cell>.klayout.lvs/<cell>.lvs.log`, `.lvsdb` | **13 pass** (`Netlists match`); `sw_lvl_shift` fails, same pin names [V] |
+| Magic DRC, 15 cells | `make magic-drc` in `macros/glue/<cell>` | `<cell>/verification/drc/<cell>.magic.drc/<cell>.magic.drc.rpt` | **pass**, `COUNT: 0` for all 15 [V] |
+| KLayout DRC, 15 cells | `make klayout-drc` (`sak-drc.sh -k -l macro`, PDK deck, 743 rules) | `<cell>/verification/drc/<cell>.klayout.drc/` | **pass**, `SUCCESS (0 violations)` for all 15 [V] |
+| netgen LVS, 15 cells | `make magic-lvs` | `<cell>/verification/lvs/<cell>.magic.lvs/<cell>.lvs.out` | **14 pass** (`Circuits match uniquely`); **`sw_lvl_shift` fails** on its pin names only (`Netlists match uniquely`, `Top level cell failed pin matching`: layout `vdd`/`vss`, schematic `avdd`/`avss`; with those two names changed in a copy it matches, `sw_lvl_shift/verification/lvs/diag_pin_rename/`) [V] |
+| KLayout LVS, 15 cells | `make klayout-lvs` (PDK deck, `combine=true`, `check_ports=true`; flat copy where `KLAYOUT_LVS_FLAT = 1`) | `<cell>/verification/lvs/<cell>.klayout.lvs/<cell>.lvs.log`, `.lvsdb` | **14 pass** (`Netlists match`); `sw_lvl_shift` fails, same pin names [V] |
 | Layout = author's GDS (biasgen cells) | `python3 macros/glue/scripts/xor_cells.py <cell>/layout/<cell>.gds <cell> <biasgen>/gds/gf180mcu_ocd_ip__voltgen.gds.gz <cell>` | `<cell>/verification/import/<cell>.xor_vs_voltgen_gds.txt` | **pass**, 0 differing layers, same labels, for `xgate`, `level_shift_5v`, `hv_inv_1` [V] |
-| Testbench per cell, 3.0 / 3.3 / 5.0 / 5.5 V | `python3 <cell>/testbenches/spice/run_*.py` | `<cell>/testbenches/spice/results/*.md`, `.csv` | **done** for all 14 (switch Ron and leakage; level shifter thresholds and delays; gate thresholds and delays; tie levels) [V] |
+| Testbench per cell, 3.0 / 3.3 / 5.0 / 5.5 V | `python3 <cell>/testbenches/spice/run_*.py` | `<cell>/testbenches/spice/results/*.md`, `.csv` | **done** for all 15 (switch Ron and leakage; level shifter thresholds and delays; gate thresholds and delays; tie levels) [V] |
 | Fail-safe (task item 4) | `run_levelshift.py` (failsafe), `run_failsafe_padscheme.py` | `level_shift_5v/.../results/level_shift_5v_failsafe.md`, `level_shift_5v_failsafe_padscheme.md`, `sw_lvl_shift/.../sw_lvl_shift_failsafe.md` | answered: not fail-safe when driven from the slot's 3.3 V (latch holds, 15/15); fail-safe in g2-slot's scheme (out 0 V, 60/60) [V] |
+| `ls_up_fs` fail-safe and function (section 2a) | `python3 macros/glue/ls_up_fs/testbenches/spice/run_lsfs.py` | `ls_up_fs/testbenches/spice/results/ls_up_fs.md`, `.csv` | **pass** all of the coordinator's targets: inputs unpowered -> `out` <= 41 nV in 240/240; power-up peak <= 0.277 V (< 0.8 V); disable delay <= 4.11 ns (<= 300 ns); enabled current <= 581 nA at 5.5 V (< 1.5 uA) [V] |
 | Row placer, >= 3 different macros, DRC clean, LVS match | `python3 macros/glue/scripts/row_placer.py macros/glue/rows/demo_row/demo_row.json; macros/glue/scripts/check_cell.sh macros/glue/rows/demo_row glue_demo_row` | `macros/glue/rows/demo_row/verification/` | **pass**: Magic DRC `COUNT: 0`, KLayout DRC `SUCCESS (0 violations)`, netgen `Circuits match uniquely` and `Cell pin lists are equivalent`, KLayout `Netlists match` [V] |
 | Second row, two supply domains, 4 macros | same with `rows/two_domain_row/two_domain_row.json` | `macros/glue/rows/two_domain_row/verification/` | **pass**, all four checks [V] |
 
@@ -46,6 +51,24 @@ So: **acceptance met except `sw_lvl_shift`'s LVS**, which fails on the source ce
 fixed without changing the cell. It is usable inside `analog_switch_small` (which passes) or with the placer's
 `pin_alias`.
 
+
+### 2a. `ls_up_fs`
+
+Ports `vddh vss in in_b out out_b`; 20 devices, all `nfet_06v0` / `pfet_06v0` at L >= 1 um; layout 108.41 x 29.32 um,
+Metal1 / Metal2 only (`macros/glue/ls_up_fs/`). Changes against IHP's `ls_up_fs`, each from a simulation that failed:
+
+| change | failure it fixes (all corners, -40 / 27 / 125 C) | evidence |
+| --- | --- | --- |
+| `XCX`, `pfet_06v0` 4/4 um from `x` to `vddh` | 1 us `vddh` power-up with the slot off: `out` at the full `vddh` for up to 3.2 us | `results/ls_up_fs_ingated_nocap.md` |
+| leaker gates on `vss` instead of `in` | 100 us `vddh` ramp: the undriven input coupled to ~0.4 V through the leaker's gate area; in fs `XN1` held `x` low until `vddh` ~ 2 V; `out` up to 2.20 V | `results/ls_up_fs_ingated.md`; node traces in the RUNLOG |
+| input `in_b`, `XN2` 2/1 um pulls `y` low; `XI1P` 1/2 um | disable delay up to 1.16 us at 3.0 V (target 300 ns) | `results/ls_up_fs.md` at commit `9ea4933` |
+
+Result of the cell as committed (`results/ls_up_fs.md`, 5 corners x 3 temperatures x `vddh` 3.0 / 3.3 / 5.0 / 5.5 V):
+power-up peak with the slot off <= 0.271 V (1 us ramp) / 0.277 V (100 us); `out` at the end <= 41 nV in all 240
+fail-safe cases; slot 3.3 V switched off while enabled: `out` low <= 1.68 us after a 1 us ramp starts; threshold
+1.58 .. 2.02 V; enable <= 7.59 ns, disable <= 4.11 ns; `vddh` current enabled <= 581 nA at 5.5 V, 143 nA at 3.0 V,
+disabled <= 0.12 nA. Magic DRC `COUNT: 0`, KLayout DRC `SUCCESS (0 violations)`, netgen `Circuits match uniquely`,
+KLayout `Netlists match` (`ls_up_fs/verification/`). `in` and `in_b` both high is not a valid input.
 ## 3. The three first criteria
 
 1. **Headroom at 3.0 V** [V]: every cell works at 3.0 V at all corners and temperatures. Switches lose most:
@@ -61,6 +84,7 @@ fixed without changing the cell. It is usable inside `analog_switch_small` (whic
    for the 5 V domain; the library cannot change them. **For the owner:** accept them up to 5.5 V, or limit the ring
    with these cells to 5.0 V, or ask for a longer-channel variant. The 3.3 V cells (`std_*`, `gate_drive_3v3`, the
    inverters inside the analog switches) must stay on 3.3 V supplies (3.6 V max).
+   `ls_up_fs` uses 6 V devices at L >= 1 um throughout, within the owner's rule.
 3. **Pin driven outside the rails or ring unpowered** [V, `results/*_unpowered.md`]: an unpowered switch does
    **not** isolate. With its supply off (10 kOhm to ground in the bench) and its control at 0 V, a pin driven above
    about 0.6 V forward-biases the PMOS drain / n-well diode, back-powers the dead rail (to about `in` - 0.9 V) and the
@@ -89,12 +113,13 @@ pip install --break-system-packages docopt-ng
 bash scripts/env/repair_setup.sh          # only in a container whose setup hit the apt 503 of 2026-12-01
 cd macros/glue
 for c in xgate level_shift_5v hv_inv_1 sw_lvl_shift analog_switch_small analog_switch_med analog_pswitch_small \
-         gate_drive_3v3 std_inv_2 std_nand2_2 std_nor2_2 std_tiel_4 std_tieh_4; do
+         gate_drive_3v3 std_inv_2 std_nand2_2 std_nor2_2 std_tiel_4 std_tieh_4 ls_up_fs; do
   (cd $c && make magic-drc magic-lvs klayout-drc klayout-lvs && for t in testbenches/spice/run_*.py; do python3 $t; done)
 done
 python3 scripts/row_placer.py rows/demo_row/demo_row.json && scripts/check_cell.sh rows/demo_row glue_demo_row
 python3 scripts/row_placer.py rows/two_domain_row/two_domain_row.json && scripts/check_cell.sh rows/two_domain_row glue_two_domain_row
 python3 scripts/cell_info.py
+python3 scripts/ls_up_fs_layout.py          # regenerates ls_up_fs/layout/ls_up_fs.gds (then the four checks)
 ```
 
 Re-import from the sources (overwrites the copies; the GDS XOR check needs the author's GDS):

@@ -9,7 +9,7 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l2-inpu
 extracted layout, input range up to 1.080 V (limit 1.0 V), INL <= 1.12 mV; (2) at 5.5 V no device sees more than
 5.5 V, all 6 V devices; (3) with the pad outside the rails or the ring unpowered only the pad's own diodes conduct,
 the amplifier's outputs stay at or below 1 uV unpowered. Acceptance: DRC clean, LVS match, contacts PASS,
-extraction and the typical deck done; the enable test on the extracted netlist needs a simulator fix (Open problems 1).
+extraction and the typical deck done; the enable test on the extracted netlist needs a testbench fix, a compliance clamp on the reference current (Open problems 1); with it all 18 corners finish with linear load capacitors, 17 of 18 with cap_nmos_06v0.
 
 ## Finalizing round (2026-12-02, coordinator's message of 03:21; task section "Finalizing the layouts")
 
@@ -95,6 +95,7 @@ Layout of 2026-12-02 (pad with the widened tap ring, `019c90e`); every check rer
 | KLayout DRC, PDK deck, all but density / antenna | `run_checks.sh` (below) | `macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.drc.lyrdb`, `RESULTS.txt` | **PASS**: 743 rules, 0 items [V] |
 | KLayout DRC, all decks | same | `...drc_all.lyrdb` | only die coverage: `DCF.1a` 4, `PL.8` 1, `M1.4` 1, `M2.4` 1 [V] (the bare wide pad shows the same kinds) |
 | LVS, Magic + netgen (pads) | same (`macros/gf180_cm_io/scripts/lvs_magic.sh`) | `.../magic_lvs/gf180mcu_IOPadSingle2Diff.lvs.out` against `netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice` | **PASS**: "Circuits match uniquely", 97 devices, 40 nets, pin lists equivalent [V] |
+| LVS reference against the design's source netlist (equivalence) | `python3 macros/gf180mcu_IOPadSingle2Diff/scripts/layout/lvs_equiv.py --rev origin/migration` | `.../lvs_equiv/report.txt`, `equiv.out` | **MATCH** [V]: both sides flattened. The same reductions are applied to both sides and every removed device is listed: devices with drain = source or both ends on one net (26 in the reference: array, load, tail and sink dummies, resistor dummy stripes; 2 sink dummies in the source), series resistor segments, parallel fingers. The source's `Rsub DVSS VSS 1` (a simulation element) is dropped. Then 68 = 68 devices, and netgen reports "Circuits match uniquely", no property errors. Negative tests (one unit's x / y swapped, nsw's `en_3v3_b` on `en_3v3`) give MISMATCH (`lvs_equiv/negative/`). The reference itself is written by `write_lvs_netlist.py` from the primitives' netlists, not derived from the source netlist; this check closes that gap. |
 | Contacts of the kept ESD blocks on the same nets as in the gutted pad (reference: `gf180_cm_io__asig_in_wr4_4`, the pad with the widened tap ring) | `check_pad_contacts.py ... --internal ana` | `.../contacts.txt` | **PASS**: DVDD, DVSS, VSS, PAD, ana (internal) keep all their contacts on one net each; the 8 ng and 8 pg stubs on one net each [V] |
 | Extraction | `pex_magic.sh` | `.../pex/gf180mcu_IOPadSingle2Diff_pex.spice` | done: Magic, capacitance and coupling, 592 capacitors, no resistance [V] |
 | Test deck on the extracted netlist, typical corner | `run_deck.py ..._typ.yaml --model pex --tag typ` | `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pex_typ/summary.md` | see "Deck" below |
@@ -145,10 +146,10 @@ wiring capacitance (about 170 fF per output, BACKANNOTATION.md) lowers the bandw
 lengthens settling from at most 313 to at most 409 ns (limit 1 us). Phase margins stay near 88 deg (differential) and
 75 deg (common mode). Two rows fail in both netlists, so they are design items for g2-input-pad: INL at 5.0 / 5.5 V
 (about 6.2 mV, limit 2 mV) and the input range at 5 V (1.41 V, PROPOSED limit 1.515 V). The enable test on the
-extracted netlist still stops in ngspice (next paragraph); with linear load capacitors it passes (diagnostic run of
-2026-12-01, unloaded testbench).
+extracted netlist stops in ngspice because the testbench's ideal reference current drives the disabled iref pin
+to 13.5 kV. With a compliance clamp all 18 corners pass (Open problems 1, `ENABLE_DIAG.md`).
 
-**Cause of the simulation errors** [V by substitution, I for the mechanism]: the first transient step already fails
+**Cause of the simulation errors (superseded 2026-12-02: the enable failure's root cause is the testbench's unclamped reference current, Open problems 1 and `ENABLE_DIAG.md`; the paragraph below is the analysis of the old, unloaded testbench)** [V by substitution, I for the mechanism]: the first transient step already fails
 (7.5e-17 s with a 1 ps step), before any stimulus changes; the currents that do not settle are those of the two
 built-in load capacitors `cap_nmos_06v0` (PDK model `c='...tanh(v(1,2))...'`, which ngspice-47 turns into a 1 F
 auxiliary capacitor and a 1e9 controlled source: about 1e-4 A of round-off on 1.2e9 A). In the unloaded runs of 2026-12-01 the
@@ -203,11 +204,18 @@ side in `docs/migration/l2-input-pad/deck_typ_pex_vs_src.md`; [V] for the number
 ## Open problems
 
 0. **4 stripes per side** (155 um): delivered, as the coordinator decided (symmetric only). 3 + 3 (135 um) is the owner's decision; what it needs is in Finalizing round, item 3.
-1. **Enable test stops in ngspice on the extracted netlist** ("Timestep too small", `vcm#branch`; with the old,
-   unloaded testbench the source netlist's step test failed the same way, with the fixed one it runs). Cause: the PDK's voltage-dependent MOS capacitor `cap_nmos_06v0`
-   (the two built-in 0.22 pF loads); with linear 0.22 pF in their place both tests run and pass (section "Deck",
-   diagnostic). Not a layout problem; the fix belongs to the deck or to the load capacitor's model
-   (`g2-input-pad` / `g1-test-decks`).
+1. **Enable test on the extracted netlist: cause found (2026-12-02), the testbench's reference current.**
+   `acc_iref` (`scripts/acceptance/iref_source.spice`, g1-test-decks) is an ideal 5 uA source without compliance.
+   While the pad is disabled, nothing takes the current, and the iref pin sits at 13.5 kV in the source and in the
+   extracted netlist alike [V]. At the enable edge it collapses within 5 ns. Through the extracted wiring capacitance
+   (about 70 fF from iref to its neighbours) that edge kicks internal nodes to tens of volts: "Timestep too small",
+   output common mode -17 .. -74 V. The source netlist has no such capacitance and passes.
+   With a junction clamp from iref to the source's supply vslot (what a real PMOS mirror output has), the enable group
+   finishes on the extracted netlist in all 18 corners with linear load capacitors. With the original `cap_nmos_06v0`
+   loads it finishes in 17 of 18: ss / -40 C / 5.5 V still stops at t = 0.44 ps, the MOS-capacitor stall at t = 0. Enable time
+   1.06 .. 1.60 us against 0.81 .. 1.06 us for the source (limit 3 us) (`ENABLE_DIAG.md`). So the MOS-capacitor
+   model is a second, smaller issue. Fix for g1-test-decks: give `acc_iref` a compliance clamp. No change in the
+   extraction or the design.
 2. Monte Carlo and the corner deck on the extracted netlist not run (time; the typical run took about 16 minutes per
    netlist with 4 jobs).
 3. INL and input range at 5.0 / 5.5 V fail in both netlists (design, `g2-input-pad`).

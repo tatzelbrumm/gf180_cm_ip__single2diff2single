@@ -1,0 +1,48 @@
+3.0 V default    : i5 -4.348e-05 -> -4.382e-05
+3.0 V key_only   : i5 -4.348e-05 -> -4.382e-05
+3.0 V bad_key    : i5 -4.348e-05 -> -4.382e-05
+3.0 V swap       : i5 -4.348e-05 -> -4.382e-05
+3.0 V mon        : i5 -4.348e-05 -> -4.391e-05
+3.0 V feed       : i5 -4.348e-05 -> -4.382e-05
+3.0 V ext        : i5 -4.348e-05 -> -4.374e-05
+3.0 V bg_select  : i5 -4.175e-05 -> -4.209e-05
+3.0 V disabled   : same (within 2 mV / 5 nA / 0.2 uA)
+3.0 V v3_off_en1 : same (within 2 mV / 5 nA / 0.2 uA)
+3.0 V v5_off_en1 : same (within 2 mV / 5 nA / 0.2 uA)
+3.0 V both_off   : same (within 2 mV / 5 nA / 0.2 uA)
+3.3 V default    : i5 -4.374e-05 -> -4.418e-05
+3.3 V key_only   : i5 -4.374e-05 -> -4.418e-05
+3.3 V bad_key    : i5 -4.374e-05 -> -4.418e-05
+3.3 V swap       : i5 -4.374e-05 -> -4.418e-05
+3.3 V mon        : i5 -4.374e-05 -> -4.429e-05
+3.3 V feed       : i5 -4.374e-05 -> -4.418e-05
+3.3 V ext        : i5 -4.374e-05 -> -4.407e-05
+3.3 V bg_select  : i5 -4.208e-05 -> -4.252e-05
+3.3 V disabled   : same (within 2 mV / 5 nA / 0.2 uA)
+3.3 V v3_off_en1 : same (within 2 mV / 5 nA / 0.2 uA)
+3.3 V v5_off_en1 : same (within 2 mV / 5 nA / 0.2 uA)
+3.3 V both_off   : same (within 2 mV / 5 nA / 0.2 uA)
+5.0 V default    : i5 -4.543e-05 -> -4.656e-05
+5.0 V key_only   : i5 -4.543e-05 -> -4.656e-05
+5.0 V bad_key    : i5 -4.543e-05 -> -4.656e-05
+5.0 V swap       : i5 -4.543e-05 -> -4.656e-05
+5.0 V mon        : i5 -4.544e-05 -> -4.686e-05
+5.0 V feed       : i5 -4.543e-05 -> -4.656e-05
+5.0 V ext        : i5 -4.542e-05 -> -4.627e-05
+5.0 V bg_select  : i5 -4.398e-05 -> -4.511e-05
+5.0 V disabled   : vinp 0.06559 -> 0.09703; vinn 0.06559 -> 0.09703
+5.0 V v3_off_en1 : same (within 2 mV / 5 nA / 0.2 uA)
+5.0 V v5_off_en1 : same (within 2 mV / 5 nA / 0.2 uA)
+5.0 V both_off   : same (within 2 mV / 5 nA / 0.2 uA)
+5.5 V default    : i5 -4.617e-05 -> -4.75e-05
+5.5 V key_only   : i5 -4.617e-05 -> -4.75e-05
+5.5 V bad_key    : i5 -4.617e-05 -> -4.75e-05
+5.5 V swap       : i5 -4.617e-05 -> -4.75e-05
+5.5 V mon        : i5 -4.621e-05 -> -4.787e-05
+5.5 V feed       : i5 -4.617e-05 -> -4.75e-05
+5.5 V ext        : i5 -4.614e-05 -> -4.714e-05
+5.5 V bg_select  : i5 -4.474e-05 -> -4.607e-05
+5.5 V disabled   : vinp -0.01438 -> 0.1054; vinn -0.01438 -> 0.1054
+5.5 V v3_off_en1 : same (within 2 mV / 5 nA / 0.2 uA)
+5.5 V v5_off_en1 : same (within 2 mV / 5 nA / 0.2 uA)
+5.5 V both_off   : same (within 2 mV / 5 nA / 0.2 uA)
