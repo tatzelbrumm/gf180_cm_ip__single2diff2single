@@ -43,8 +43,9 @@ value="
 save v(enable) v(en_3v3)
 tran 0.5n 5u
 let ven = v(en_3v3)
-let ton = 1.0005u
-let toff = 2.0005u
+* a failed delay measure gives about 1 s (fails), not 0
+let ton = 1
+let toff = 1
 meas tran ton when ven=CACE[CACE\{vdd3=3.3\}/2] rise=1 from=1u
 meas tran toff when ven=CACE[CACE\{vdd3=3.3\}/2] fall=1 from=1u
 let td_on = ton - 1.0005u
