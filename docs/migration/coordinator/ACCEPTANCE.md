@@ -273,3 +273,10 @@ edge/pdk-cell checks pass (geometry unchanged, so the 11:50 rerun results carry 
 Owner's request (common-gate devices side by side, abutted gates). Coordinator rerun:
 `run_nmos.py bg_npair_slot`: 39.04 x 33.31 um, KLayout DRC / LVS, Magic DRC, netgen all PASS. s16_bg re-integration
 by l2-slot pending.
+
+## 2026-12-02 19:30 UTC: g2-slot drawn schematics + level_shift_5v control (`claude/g2-slot`, 2 Dec 19:04) — ACCEPTED, merged
+
+Coordinator rerun: `scripts/g2slot/check_sheets.py` 12 sheets, TOTAL MISMATCHES 0; `check_ctrl_sheets.py` 48 / 0.
+Owner (19:25): for the slot, the schematic is master; the layout follows it (s16_ctrl with level_shift_5v x8, inputs
+inverted, hv_inv_1 output buffers; keeper an open owner decision, not drawn). Until l2-slot relays out the control
+row, migration's slot_16 layout still has the ls_up_fs control row (layout behind schematic).
