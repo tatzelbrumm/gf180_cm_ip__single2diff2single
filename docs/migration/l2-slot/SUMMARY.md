@@ -25,8 +25,14 @@ names the command (section 6) and the output file it comes from. [V] verified he
    `0033b25` `final/gds/slot_16.gds`, read only.
 5. **Layout forced changes** (drawn dummies, three finger splits) are in `BACKANNOTATION.md` for g2-slot's block
    sheets; the LVS references here already carry them.
-6. **Not built yet** (section 4): bypass capacitors, control row, bus resistors, pad-net wiring, supply straps, the
-   metal tie of `s16_bg`'s `vss` to the shield.
+6. **Built since (2026-12-02 04:30 to 04:45, coordinator's order):** supply straps from the wrapper's Metal5 pins and
+   the metal tie of `s16_bg`'s `vss` to the shield; `iout1` / `iout2` to the pads' `iref` pins; bus resistors RB0..RB3;
+   bypass capacitors. **Input pad pins re-pinned** to the real input pad (`s16_an_0_*` at y 251.40..256.68, `vref`
+   335.33; from claude/h-harness's harness LEF of `gf180mcu_IOPadSingle2Diff`, slot y = 332.37 - pad x); the output
+   pad's pins stay at the dummy positions (one table `PAD_PINS` in `scripts/l2_slot/slot16_top.py`).
+7. **Not built yet:** the control row (blocked: no gate-level mode decoder, shifter choice open; asked 04:44), hence
+   also the pad nets that pass through it (`vcm`, `vref`, `en_3v3`, `en_3v3_b`, `outp`, `outn`, `vinp`, `vinn`) and
+   the slot sides of RB0..RB3.
 
 ## 1. The three first criteria
 
@@ -34,7 +40,14 @@ names the command (section 6) and the output file it comes from. [V] verified he
 (`macros/s16_core/verification/sim/tb_extracted.txt`): pad currents iout1 = iout2 = 4.876 uA at 3.0 V vs 4.898 uA at
 5.5 V (OA selected, -0.45 %), 5.095 vs 5.281 uA (bandgap selected, -3.5 %); vcm_rb 1.099 V at 3.0 V (1.139 V at
 5.5 V); vref_rb 0.589 V at 3.0 V. Equal to the reference netlist at DC within 0.001 uA / 0.1 mV
-(`tb_reference.txt`). Joint corners: g2-slot's sweeps (`docs/migration/g2-slot/`), not rerun on the extracted netlist.
+(`tb_reference.txt`).
+**Joint corners, both blocks extracted** [V] (`python3 scripts/l2_slot/tb_corners.py`, 120 runs per netlist set:
+5 MOS corners with their resistor / MOS-capacitor corners x -40 / 27 / 125 C x 3.0 / 3.3 / 5.0 / 5.5 V x 2 modes;
+`macros/slot_16/verification/sim/corners_extracted.txt`, `corners_reference.txt`): at 3.0 V, OA selected iout1 =
+iout2 = 4.099 .. 5.996 uA (at 5.5 V 4.144 .. 6.037), bandgap selected 3.893 .. 6.905 uA (5.5 V: 4.036 .. 7.167);
+vcm_rb 1.0882 .. 1.1072 V at 3.0 V, 1.0882 .. 1.1495 V over all (window 1.08 .. 1.15 V); vref_rb 0.461 .. 0.852 V;
+I(vdd) 31.9 .. 60.1 uA. Extracted against reference, largest difference over all 120 runs: 0.002 uA, 0.02 mV (vcm),
+0.21 mV (vref), 0.15 uA (I(vdd)).
 
 **Supply current by block** [V] (`python3 scripts/l2_slot/idd_split.py`, `macros/s16_core/verification/sim/idd_split.txt`;
 reference netlist, equal to the extracted one at DC), uA from `vdd_5v0`, typical, 27 C, OA selected (bandgap selected
@@ -66,7 +79,8 @@ are not wired yet.
 | 7 | LVS `s16_bg`, KLayout and Magic + netgen | `lvs.sh`, `sak-*` | `macros/s16_bg/verification/lvs/`, `magic/` | PASS: "Netlists match"; Magic DRC 0; "Circuits match uniquely" [V] |
 | 8 | LVS of both blocks with the channel wiring (`s16_analog`) | `lvs.sh` | `macros/slot_16/verification/lvs_s16_analog/s16_analog.lvsdb` | PASS: "Netlists match" (ground of `s16_bg` joined through the substrate only, see 4) [V] |
 | 9 | Extraction and the block's deck on the extracted netlist, typical | `kpex`, `tb_s16_core.py` | `macros/s16_core/verification/pex/s16_core_kpex25d_CC.spice`, `verification/sim/tb_*.txt` | PASS: 204 MOS, 383 coupling capacitors; DC = reference; start-up after a 1 us supply ramp, t90 of iout1 1.48 us extracted vs 1.10 us reference (OA, 3.0 V), 0.89 / 0.89 us (bandgap) [V]. kpex's internal LVS runs without `combine` and reports a mismatch; irrelevant to the extracted netlist [V] |
-| 10 | Extraction of `s16_bg` | | | not done |
+| 10 | Supplies, ground tie, pad nets `iout1` / `iout2`, bus resistors, bypass capacitors in `slot_16` (items 1, 2, 4) | `slot16_top.py`, `drc.sh`, `check_box.py`, `lvs.sh` on `slot_16` (flat reference with the 63 wrapper pins) | `macros/slot_16/verification/drc/`, `drc_all/`, `check_box.txt`, `lvs_slot_16/slot_16.lvs.log` | PASS: DRC 743 rules 0; full deck only die coverage (DCF.1a 7, art alone 1); box check PASS; "Netlists match" [V] |
+| 11 | Extraction of `s16_bg`; joint corners on both blocks extracted | `kpex`, `tb_corners.py` | `macros/s16_bg/verification/pex/s16_bg_kpex25d_CC.spice`, `macros/slot_16/verification/sim/corners_*.txt` | section 1 |
 
 Stretto (task method 2): the primitives are placed with their own rings (no ring merged); the only sharing is the
 ground through the shield stacks. Not done: merging rings / dummies between neighbours; under the art it buys nothing
@@ -80,18 +94,23 @@ the box needs (38 % is free), so it was left for after the supply and control wi
 - `s16_bg` (`macros/s16_bg/layout/klayout/s16_bg.gds`): 238 x 52 um, 9 instances, ports on its top edge.
 - `slot_16` (`macros/slot_16/layout/klayout/slot_16.gds`): the art file + `s16_analog` (`s16_core` at (232.0, 187.7),
   `s16_bg` at (449.0, 127.3), channel 8.4 um high between them, Metal1..Metal3).
+- Outside the box in `slot_16` (top cell): Metal4 spine x 687.25..698 joined to both shield strips, Metal4 bar along
+  the channel to `s16_bg`'s `vss`; Metal5 `vss_5v0` strap y 372..380 down at x 689..697 (12 Via4 on the spine), `vdd_5v0`
+  strap y 255..262 down at x 700.5..707.8 to a Via4 / Via3 landing in the channel; `iout1` / `iout2` on Metal1..3
+  around `aloisius_art` (slot-level grid); RB0..RB3 (`l2s_rbus`) at (1199.6, 207.4) rotated, joined to the
+  `analog_bus` pins on Metal3; `capb_vref` at (269.93, 136.23), `capb_vcm` at (315.13, 148.23), rings strapped to
+  the shield's bottom edge with Metal4.
 - The final export to `layout/gds/` is not done (reserved for the tapeout files; owner's rule 2026-12-02).
 
 ## 4. Open problems
 
-1. **Not drawn:** bypass capacitors (`capb_vref`, `capb_vcm`), control row (`macros/glue`), bus resistors RB0..RB3,
-   wiring of the pad nets (`iout1`, `iout2`, `vcm`, `vref`, `en_3v3`, `en_3v3_b`, `outp`, `outn`, `vinp`, `vinn`) to
-   the west edge, supply straps from the Metal5 pins (`vdd_5v0` y 251..353, `vss_5v0` y 369..399 at x 1274) and the
-   metal tie of `s16_bg`'s `vss` to the shield.
-2. Joint-corner and mismatch runs on the extracted netlist: not done (typical only).
-3. Extraction of `s16_bg`: not done.
-4. The core's ports `iout1` / `iout2` / `vcm_rb` / `vref_rb` / control inputs end on the box's bottom edge; their
-   routes to the pads (west edge, around `aloisius_art`) are still to be planned with the control row.
+1. **Control row not drawn** (blocked on a gate-level `s16_mode` decoder of `macros/glue` cells and the choice between
+   `sw_lvl_shift` and the fail-safe `ls_up_fs`); with it the pad nets `vcm`, `vref`, `en_3v3`, `en_3v3_b`, `outp`,
+   `outn`, `vinp`, `vinn`, the slot sides of RB0..RB3, the `vdd_3v3` / `vss_3v3` supplies and the digital pins.
+2. RB0..RB3's substrate ring reaches `vss_5v0` through the substrate only (no current flows in it).
+3. Mismatch runs on the extracted netlists: not done.
+4. The output pad's pin positions are the dummy ones; when they are final, change `PAD_PINS` and rerun
+   `slot16_top.py`.
 
 ## 5. Files
 
@@ -132,4 +151,11 @@ P=$PWD/macros/s16_core/verification/pex; kpex extract --pdk gf180mcuD --cell s16
 python3 scripts/l2_slot/tb_s16_core.py macros/s16_core/netlist/source/s16_core.spice reference
 python3 scripts/l2_slot/tb_s16_core.py macros/s16_core/verification/pex/s16_core_kpex25d_CC.spice extracted
 python3 scripts/l2_slot/idd_split.py                   # supply current by block
+P=$PWD/macros/s16_bg/verification/pex; kpex extract --pdk gf180mcuD --cell s16_bg \
+  --gds $PWD/macros/s16_bg/layout/klayout/s16_bg.gds --schematic $PWD/macros/s16_bg/netlist/source/s16_bg.cdl \
+  --2.5D --mode CC --out_dir $P/kpex --out_spice $P/s16_bg_kpex25d_CC.spice
+python3 scripts/l2_slot/tb_corners.py macros/s16_core/verification/pex/s16_core_kpex25d_CC.spice \
+  macros/s16_bg/verification/pex/s16_bg_kpex25d_CC.spice macros/slot_16/verification/sim/corners_extracted.json extracted
+python3 scripts/l2_slot/tb_corners.py macros/s16_core/netlist/source/s16_core.spice \
+  macros/s16_bg/netlist/source/s16_bg.spice macros/slot_16/verification/sim/corners_reference.json reference
 ```
