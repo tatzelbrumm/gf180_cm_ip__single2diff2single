@@ -93,7 +93,7 @@ def write_ref():
               "vpc_bg", "vpg_bg", "selbg", "selbg_b", "oa5", "oa5_b", "bg5"]
     bg_p = ["vdd", "vss", "d0", "d1", "d2", "vpcl", "vpc_bg", "vpg_bg", "ivcm", "bg5_b"]
     ports = [p for p in core_p if p not in SHARED or p == "vdd"] + ["bg5_b"]
-    d = os.path.join(ROOT, "macros", "slot_16", "netlist", "source")
+    d = os.path.join(ROOT, "macros", "slot_16", "netlist", "lvs")      # LVS references; netlist/source is g2-slot's design
     os.makedirs(d, exist_ok=True)
     for ext in ("cdl", "spice"):
         txt = "* s16_analog = s16_core + s16_bg + channel (session l2-slot, scripts/l2_slot/slot16_top.py)\n"

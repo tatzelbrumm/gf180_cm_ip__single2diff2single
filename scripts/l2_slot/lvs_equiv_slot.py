@@ -2,7 +2,7 @@
 """Equivalence of this session's LVS references with the design's netlists (session l2-slot, coordinator 2026-12-02 09:20;
 method of l2-input-pad's lvs_equiv.py).
 
-  slot:  macros/slot_16/netlist/source/slot_16.cdl (written by slot16_top.py, the reference the layout's LVS matches)
+  slot:  macros/slot_16/netlist/lvs/slot_16.cdl (written by slot16_top.py, the reference the layout's LVS matches)
          against migration's macros/slot_16/netlist/source/slot_16.spice with g2-slot's block netlists
          (oa_core_pd, bg_core_pd, bias_dist_pd, pad_ref_rb, s16_ctrl) and the glue cells' CDL expanded
   ctrl:  macros/s16_ctrl/netlist/lvs/s16_ctrl.cdl (written by s16_ctrl.py) against migration's s16_ctrl.spice + glue CDL
@@ -37,7 +37,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 GLUE = [f"macros/glue/{c}/netlist/schematic/{c}_klayout.cdl" for c in
         ("std_inv_2", "std_nand2_2", "std_nor2_2", "ls_up_fs", "xgate", "hv_inv_1")]
 CASES = {
-    "slot": dict(top="slot_16", ref="macros/slot_16/netlist/source/slot_16.cdl",
+    "slot": dict(top="slot_16", ref="macros/slot_16/netlist/lvs/slot_16.cdl",
                  src=["macros/slot_16/netlist/source/slot_16.spice"]
                  + [f"macros/{b}/netlist/source/{b}.spice" for b in ("oa_core_pd", "bg_core_pd", "bias_dist_pd",
                                                                       "pad_ref_rb", "s16_ctrl")] + GLUE),

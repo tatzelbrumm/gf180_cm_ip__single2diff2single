@@ -156,7 +156,7 @@ the box needs (38 % is free), so it was left for after the supply and control wi
 | What | Where |
 | --- | --- |
 | block layouts | `macros/s16_core/layout/klayout/`, `macros/s16_bg/layout/klayout/`, `macros/s16_ctrl/layout/klayout/`, `macros/slot_16/layout/klayout/` |
-| LVS references | `macros/s16_core/netlist/source/s16_core.cdl` / `.spice`, `macros/s16_bg/netlist/source/`, `macros/slot_16/netlist/source/s16_analog.*`, `slot_16.cdl`, `macros/s16_ctrl/netlist/lvs/` |
+| LVS references | `macros/s16_core/netlist/source/s16_core.cdl` / `.spice`, `macros/s16_bg/netlist/source/`, `macros/slot_16/netlist/lvs/s16_analog.*`, `slot_16.*`, `macros/s16_ctrl/netlist/lvs/` |
 | scripts | `scripts/l2_slot/` (`prims.py`, `extra_prims.py`, `router.py`, `s16_core.py`, `s16_core_ref.py`, `s16_bg.py`, `slot16_top.py`, `drc.sh`, `lvs.sh`, `lvs_diff.py`, `check_box.py`, `tb_s16_core.py`, `idd_split.py`, `tb_corners.py`, `tb_mc.py`, `s16_ctrl.py`, `slot_route.py`, `lvs_compare.py`) |
 | documents | `docs/migration/l2-slot/FLOORPLAN.md`, `BACKANNOTATION.md`, this file |
 | run log, tool logs | branch `sudel_buecher`, `sudelbuecher/logs/migration/l2-slot/` |
@@ -185,7 +185,7 @@ done
 bash scripts/l2_slot/drc.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/verification/drc
 DECKS=all bash scripts/l2_slot/drc.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/verification/drc_all
 python3 scripts/l2_slot/check_box.py macros/slot_16/layout/klayout/slot_16.gds /tmp/s16/final/gds/slot_16.gds
-bash scripts/l2_slot/lvs.sh macros/slot_16/layout/klayout/s16_analog.gds s16_analog macros/slot_16/netlist/source/s16_analog.cdl macros/slot_16/verification/lvs_s16_analog
+bash scripts/l2_slot/lvs.sh macros/slot_16/layout/klayout/s16_analog.gds s16_analog macros/slot_16/netlist/lvs/s16_analog.cdl macros/slot_16/verification/lvs_s16_analog
 P=$PWD/macros/s16_core/verification/pex; kpex extract --pdk gf180mcuD --cell s16_core \
   --gds $PWD/macros/s16_core/layout/klayout/s16_core.gds --schematic $PWD/macros/s16_core/netlist/source/s16_core.cdl \
   --2.5D --mode CC --out_dir $P/kpex --out_spice $P/s16_core_kpex25d_CC.spice
@@ -209,7 +209,7 @@ python3 scripts/l2_slot/s16_ctrl.py                    # control row (git show o
 bash scripts/l2_slot/drc.sh macros/s16_ctrl/layout/klayout/s16_ctrl.gds s16_ctrl macros/s16_ctrl/verification/drc
 bash scripts/l2_slot/lvs.sh macros/s16_ctrl/layout/klayout/s16_ctrl.gds s16_ctrl macros/s16_ctrl/netlist/lvs/s16_ctrl.cdl macros/s16_ctrl/verification/lvs
 # then slot16_top.py again (it places s16_ctrl and routes the slot-level nets), and for slot_16:
-bash scripts/l2_slot/lvs.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/netlist/source/slot_16.cdl macros/slot_16/verification/lvs_slot_16
+bash scripts/l2_slot/lvs.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/netlist/lvs/slot_16.cdl macros/slot_16/verification/lvs_slot_16
 python3 scripts/l2_slot/lvs_compare.py macros/slot_16/verification/lvs_slot_16/slot_16.lvsdb
 bash scripts/l2_slot/lvs_equiv_all.sh                  # references = migration's netlists; 5 negative tests
 ```

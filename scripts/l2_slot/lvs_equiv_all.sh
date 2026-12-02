@@ -5,7 +5,7 @@
 #   bash scripts/l2_slot/lvs_equiv_all.sh
 set -u
 cd "$(dirname "$0")/../.."
-E=macros/slot_16/verification/lvs_equiv; N=$E/negative; R=macros/slot_16/netlist/source/slot_16.cdl
+E=macros/slot_16/verification/lvs_equiv; N=$E/negative; R=macros/slot_16/netlist/lvs/slot_16.cdl
 mkdir -p $N
 OLDJ=s16_an_1_en_3v3=s16_an_0_en_3v3,s16_an_1_en_3v3_b=s16_an_0_en_3v3_b,s16_an_1_vref=s16_an_0_vref,vss_3v3=vss_5v0
 v() { python3 scripts/l2_slot/lvs_equiv_slot.py "$@" 2>&1 | tail -1; }
