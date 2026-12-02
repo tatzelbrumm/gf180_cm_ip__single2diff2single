@@ -1,0 +1,8 @@
+3.3 typical 27.0 1.12 0.65 {'gain': np.float64(1.9965), 'vos_mV': np.float64(0.0059), 'inl05_mV': np.float64(0.5444), 'cmerr_mV': np.float64(2.5292), 'idd_uA': np.float64(96.3675), 'win1mV': (np.float64(-0.55), np.float64(0.59)), 'win2mV': (np.float64(-0.595), np.float64(0.62))}
+3.0 typical 27.0 1.12 0.65 {'gain': np.float64(1.9958), 'vos_mV': np.float64(0.0065), 'inl05_mV': np.float64(0.7701), 'cmerr_mV': np.float64(2.0635), 'idd_uA': np.float64(95.5844), 'win1mV': (np.float64(-0.525), np.float64(0.575)), 'win2mV': (np.float64(-0.575), np.float64(0.605))}
+3.3 typical 27 0.5p dm {'dc': np.float64(69.6412888056725), 'fc_MHz': np.float64(1.7211101247199965), 'pm': np.float64(89.4009083705619), 'gm': np.float64(43.344071344357246)}
+3.3 typical 27 0.5p cm {'dc': np.float64(70.41754982573674), 'fc_MHz': np.float64(1.8835740350583179), 'pm': np.float64(79.88834451954537), 'gm': np.float64(47.606518322204046)}
+{'gain_dB': np.float64(6.012879026525921), 'bw_MHz': np.float64(1.716804252574147), 'peak_dB': np.float64(2.9965646696353202e-09), 'onoise_uV': 406.163, 'in_1k_nV': np.float64(552.565873), 'in_100k_nV': np.float64(136.119934)}
+{'idd_nA': 0.227212, 'ipad_nA': -0.0663312, 'vd_mV': 0.0, 'cmerr_mV': 3.15593e-05, 'viref': 3.81808}
+{'idd_nA': 0.241821, 'ipad_nA': -0.0663312, 'vd_mV': 8.30218e-05, 'cmerr_mV': 0.000153096, 'viref': 2.42493e-131}
+{'ten_us': np.float64(1.3508202200000001), 'vd_end': np.float64(0.499719872), 'cm_glitch_hi': np.float64(0.16386048000000009), 'cm_glitch_lo': np.float64(-0.04416831500000007)}
