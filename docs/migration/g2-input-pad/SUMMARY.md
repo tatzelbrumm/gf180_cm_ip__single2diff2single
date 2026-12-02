@@ -239,13 +239,22 @@ tree is the owner's.**
 
 ## 6. Schematics
 
-`schematic/xschem/`: sheets and symbols for `unit_r2`, `s2d_mpdda`, `s2d_mpdda_pd`, `s2d_bias_diodes`,
-`s2d_bias_tree`, `s2d_en`, `s2d_pad_in`, `gf180mcu_IOPadSingle2Diff`, generated from the netlists by
-`scripts/gen_xschem.py`. **Draft style** (devices in rows, nets joined by labels, not wires). Round trip:
-`python3 -I scripts/check_xschem.py` netlists each sheet with xschem and compares device by device with
-`netlist/source`: **8 of 8 equal** (`LOG/check_xschem.log`); the checker was shown to fail on a renamed port, a wrong
-internal label and a wrong W. The PDK transistor symbols add ad/as/pd/ps, which the source netlists do not have; the
-checker ignores them.
+`schematic/xschem/`: **drawn sheets** (wires, analog style; owner's request 2 Dec) and symbols for `unit_r2`,
+`s2d_bias_diodes`, `s2d_en`, `s2d_pad_in`, `s2d_bias_tree`, `s2d_mpdda`, `s2d_mpdda_pd`, `gf180mcu_IOPadSingle2Diff`.
+Layout after the IHP sheets of `tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single` (branch `claude/c5-slot7-schematics`,
+2c1903e): `s2d_mpdda` and `s2d_mpdda_pd` carried over by `scripts/port_ihp_sheet.py` (same placement and wires,
+gf180mcuD devices; the load caps are `cap_nmos_06v0`, the IHP dummies removed, the sink dummies MDS1 / MDS2 added;
+TPN / TNN mirrored because the IHP sheet has their drain and source the other way round than its netlist), the others
+drawn by `scripts/draw_xschem.py` in the same style (`unit_r2` after the IHP `unit_r2` of the output pad, the top
+sheet in the arrangement of the IHP top sheet; `s2d_en`, `s2d_bias_tree`, `s2d_bias_diodes`, `s2d_pad_in` have no IHP
+counterpart). The symbols of `unit_r2`, `s2d_mpdda`, `s2d_mpdda_pd` and the top cell have the IHP pin geometry.
+Labels only where a wire would cross a whole signal bundle (block supplies in the top sheet, `en_b` at Xa, resistor
+bodies in `s2d_pad_in`). Once edited by hand, a sheet is the source; do not rerun the generators over it.
+Round trip: `python3 -I scripts/check_xschem.py` netlists each sheet with xschem and compares device by device with
+`netlist/source`: **8 of 8 equal** (notes `xschem_drawn/check_xschem.log`, PNGs `xschem_drawn/<cell>.png` on
+`sudel_buecher`); negative test: a renamed internal net (`n1` -> `n9` in `unit_r2`) fails with 2 differences. xschem
+exits with status 10 on three correct sheets while writing complete netlists. The label-only drafts of
+`scripts/gen_xschem.py` now go to `schematic/xschem_draft/` (not committed; 8 of 8 equal as well).
 
 ## 7. Open problems
 
