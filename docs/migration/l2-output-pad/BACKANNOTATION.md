@@ -25,6 +25,7 @@ Sheets: `macros/gf180mcu_IOPadDiff2Single/schematic/xschem/`.
 | 11 | `en_delay` (XED) drawn as three cells: `d2s_edp` (XDLP, XDIP, XD2P, XD3P), `d2s_edn3` (XDIN, XD2N, XD3N) and `d2s_edc` (XDC, one finger 10 / 10 um), all at the schematic's sizes, nf 1, in the pad part right of the CDM block | `XED en_b vbp en_hvd en_bd DVDD DVSS en_delay` | none | none | `en_delay.sch` (unchanged) |
 | 12 | Switch gates as the new schematic: `d2s_psw2` (variant of `pmos_d2s_switches`: SA, SABP on `en_hvd`, IEP on `en_hv`), `d2s_nsb` (SB on `en_bd`), `d2s_nmisc2` (SABN on `en_bd`, XTDI added, iref to DVSS, gate `en_b`) | as drawn | none | none | none |
 | 13 | Pad cell: `gf180_cm_io__asig_out_wr4_4`, the VSS tap ring of the pad's rail cell moved out to the wide cell's edges (x -40 / 115), rail cells renamed `*_wro4_4` (`scripts/l2_output_pad/make_pad_wr.py`, the procedure of l2-input-pad) | pad symbol `gf180_cm_io__asig_out` | none (same pins, same devices) | none | none |
+| 14 | NMOS bulks (and the bodies of the resistors, capacitors and diodes) on DVSS through the cells' own p+ rings; each such cell stands in an ISOSUB (23/5) region over its outline, as the pad's own DVSS devices do; outside them the substrate is VSS (the pad's tap ring) | DVSS | as drawn | substrate under the amplifier tied to DVSS locally; DVSS and VSS separate nodes in the extraction too (the harness's pad-frame LVS) | none | every sheet with NMOS |
 
 No device size had to change for the floorplan on the wide pad.
 

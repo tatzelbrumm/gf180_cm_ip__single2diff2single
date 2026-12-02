@@ -29,9 +29,12 @@ extracted and simulated at typical; I_Q equals the schematic's.**
    against the design schematic plus the back-annotation, netgen (`scripts/l2_output_pad/lvs_equiv.py`; the
    primitives' dummies are appended to the schematic side, `bias_tree_pd`'s internal node `ni` is made a port in the LVS
    copy because a dummy of the mirror tree has its gate on it).
-5. **DVSS and VSS in Magic's LVS:** Magic's extraction makes them one node through the p-substrate (both carry substrate
-   taps; `macros/gf180_cm_io/README.md`). Step (a) uses a reference with DVSS named VSS (`..._struct_sub.spice`); that
-   the two are separate in metal is checked by `conn_check.py` (KLayout connectivity of the whole metal stack).
+5. **DVSS and VSS are separate nodes, also in Magic's extraction** (coordinator, 2026-12-02 10:55, for the harness's
+   pad-frame LVS): every placed cell with p+ substrate taps (its ring on DVSS: all NMOS cells, the resistor, capacitor
+   and diode cells, the two `std_inv_2`) stands in an ISOSUB (23/5) region over its outline, as the pad's own DVSS
+   devices and l2-input-pad's cells do (its BACKANNOTATION item 9); outside them the substrate belongs to the pad's VSS
+   tap ring. The Magic LVS compares against the structural reference with DVSS and VSS as separate pins (the earlier
+   reference with DVSS named VSS is gone).
 6. **Typical** = MOS, resistor, capacitor and diode models typical, 27 C; the g2 bench of
    `macros/gf180mcu_IOPadDiff2Single/scripts/d2s_sim.py`: VDD 3.3 V, vref 1.0 V, vinp / vinn = vref +- vd / 2,
    iref 5 uA from the slot's 3.3 V, load 1 kOhm // 100 pF to vref. DVDD 3.0, 3.3, 5.0, 5.5 V.
@@ -56,7 +59,7 @@ Output files below are relative to `macros/gf180mcu_IOPadDiff2Single/verificatio
 | DRC, PDK deck (`gf180mcu.drc`, all decks but antenna, deep) | `check_all.sh` | `drc/gf180mcu_IOPadDiff2Single.klayout.lyrdb`, `check_all.log` | **pass**: only DCF.1a (5, dummy COMP fill), PL.8 (poly density), M1.4, M2.4 (metal coverage), all die coverage / fill rules |
 | DRC, antenna deck | `klayout -b -r .../gf180mcu.drc ... -rd decks=antenna` | `drc/gf180mcu_IOPadDiff2Single.antenna.lyrdb`, `.antenna.log` | **pass**: 0 violations |
 | Connectivity against the router's terminals (KLayout, whole stack) | `python3 scripts/l2_output_pad/conn_check.py` (in `check_all.sh`) | `check_all.log` | **pass**: no open, no short |
-| LVS, Magic + netgen, layout vs structural reference | `macros/gf180_cm_io/scripts/lvs_magic.sh` (in `check_all.sh`) | `lvs/gf180mcu_IOPadDiff2Single.magic.lvs/gf180mcu_IOPadDiff2Single.lvs.out` | **pass**: "Circuits match uniquely" |
+| LVS, Magic + netgen, layout vs structural reference (DVSS, VSS separate pins) | `macros/gf180_cm_io/scripts/lvs_magic.sh` (in `check_all.sh`) | `lvs/gf180mcu_IOPadDiff2Single.magic.lvs/gf180mcu_IOPadDiff2Single.lvs.out` | **pass**: "Circuits match uniquely"; the extracted cell has DVDD, DVSS, VDD, VSS as separate pins, once each (2026-12-02 11:10, ISOSUB regions added; geometry XOR vs the previous GDS: only 23/5 differs) |
 | Structural reference vs design schematic (+ back-annotation) | `python3 scripts/l2_output_pad/lvs_equiv.py` | `lvs/equiv/equiv.lvs.out` | **pass**: "Circuits match uniquely", 95 devices, 55 nets, no property errors |
 | Contacts of the kept ESD blocks | `python3 scripts/l2_output_pad/esd_contacts.py` | `results/esd_contacts.txt` | **pass**: 16500 contacts in the window (kept blocks + 2 um), XOR 0 against the ring-widened pad; DVDD 7461, DVSS 6335, VSS 1174, PAD 889, each on the same net |
 | Extraction (Magic, C only) | `bash scripts/l2_output_pad/pex_magic.sh` | `pex/gf180mcu_IOPadDiff2Single.pex.spice` | done |
