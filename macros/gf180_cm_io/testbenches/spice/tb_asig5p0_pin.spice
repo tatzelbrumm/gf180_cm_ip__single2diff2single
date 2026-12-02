@@ -1,0 +1,30 @@
+* asig_5p0 at the analog pin: DC leakage and small-signal capacitance (devices only), typical
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
+* gf180mcu_ocd_io__asig_5p0 of $PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_io/spice/gf180mcu_ocd_io.spice:2-10,
+* without XC1 (36 MOS caps DVDD-DVSS, not on the pin; its model does not expand here)
+.subckt asig_pin ASIG5V DVDD DVSS
+D1 DVSS DVDD diode_nd2ps_06v0 area='1u * 40u ' pj='2*1u + 2*40u ' m=4
+D2 DVSS ASIG5V diode_nd2ps_06v0 area='3u * 50u ' pj='2*3u + 2*50u ' m=4
+D3 ASIG5V DVDD diode_pd2nw_06v0 area='3u * 50u ' pj='2*3u + 2*50u ' m=4
+.ends
+.option gmin=1e-18
+VDVDD dvdd 0 5.5
+VDVSS dvss 0 0
+VPAD pad 0 dc 2.5 ac 1
+X1 pad dvdd dvss asig_pin
+.control
+foreach t 27 125
+  set temp=$t
+  echo "T=$t C, DVDD 5.5 V: pad voltage, pad current (positive = into the pad)"
+  dc vpad 0 5.5 2.75
+  let ip=-i(vpad)
+  print ip
+  op
+  ac lin 1 1meg 1meg
+  let c=imag(-i(vpad))/(2*pi*1e6)
+  print c
+end
+.endc
+.end
