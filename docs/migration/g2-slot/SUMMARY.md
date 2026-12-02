@@ -193,7 +193,7 @@ applies each MOS corner jointly with its resistor and MOS-capacitor corner.
 | --- | --- | --- | --- |
 | 12 modes x 4 supplies typical, vs B-source | `slot_modes.py <v> typical results/ctrl_compare/gate_<v>.json` | `results/ctrl_compare/compare.txt`, `gate_51ae119_vs_19fbd78.txt` | functional values unchanged (within 2 mV); vdd_3v3 off: vdd_5v0 2.0 .. 9.1 nA, all slot nets 0; **enabled vdd_5v0 current +0.34 uA (3.0 V) .. +1.33 uA (5.5 V)**: about 0.33 uA at 5.5 V per shifter whose input is high (ext 3 high: +1.0 uA; mon 5 high: +1.7 uA) |
 | vdd_3v3 off, enable high, vdd_5v0 ramped 1 / 100 us, 5 corners | `ramp_glitch.py results/ramp_glitch_19fbd78.json` | `results/ramp_glitch_19fbd78.txt` | same as 51ae119: 100 us ramp bus / vcm <= 0.026 V, vdd_5v0 peak <= 0.23 uA, en_3v3 0.000 V; 1 us ramp bus0 0.53 / 0.84 V (capacitive, on the floating testbench pin), en_3v3 0.001 V |
-| `g1-test-decks` `en_ctrl` | `run_deck.py macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml --model g2slot -j 4` | `macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md` | **disable delay now passes: 1.35 .. 3.03 ns (limit 410 ns, was 1.39 us)**; enable delay 2.3 .. 6.0 ns; functional rows and vdd_5v0-off row pass. **Fail:** vdd_3v3 static 1.16 uA (limit 240 nA), unchanged cause (`hv_inv_1`, case 2, ff 125 C, vdd_3v3 3.6 > vdd_5v0 3.0). **New fail:** vdd_5v0 static 1.19 / 2.32 uA (limit, proposed, 364 nA; was <= 347 nA) |
+| `g1-test-decks` `en_ctrl` | `run_deck.py macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml --model g2slot -j 4` | `macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md` | **disable delay now passes: 1.35 .. 3.03 ns (limit 410 ns, was 1.39 us)**; enable delay 2.3 .. 6.0 ns; functional rows and vdd_5v0-off row pass. **Fail, limit proposed, owner** (coordinator's LIMIT_CHANGES): vdd_3v3 static 1.16 uA (limit 240 nA), unchanged cause (`hv_inv_1`, case 2, ff 125 C, vdd_3v3 3.6 > vdd_5v0 3.0). **New fail, limit proposed, owner** (coordinator's LIMIT_CHANGES, 3 uA proposed for the enabled state): vdd_5v0 static 1.19 / 2.32 uA (deck limit 364 nA; was <= 347 nA) |
 
 Cause of the new vdd_5v0 fail, one `ls_up_fs` alone, `in` = 3.6 V, `in_b` = 0 (`.op`, this session's check):
 I(vddh) at 5.5 V = 0.37 uA typical 27 C, 0.58 uA ff -40 C, 0.22 uA ss 125 C; at 3.0 V 0.05 .. 0.14 uA. The pull-down
@@ -203,5 +203,5 @@ fail-safe disable. The cell's own bench (`macros/glue/ls_up_fs/testbenches/spice
 shifters are high (en, oa or bs, ld or lx, rc), so 4 x 0.58 = 2.3 uA, as the deck shows. One shifter alone exceeds the
 proposed 364 nA, so the slot cannot fix it by wiring; the decision (deck limit for enabled operation, a weaker leaker
 with slower disable, or fewer shifters, e.g. one shifter for the master enable and the rest gated in the 5 V domain) is
-the coordinator's and l1-logic-macros'. Limit not changed. Against the slot's own enabled vdd_5v0 current (44 .. 48 uA)
+the owner's: the coordinator put it into LIMIT_CHANGES (3 uA proposed), no circuit change. Limit not changed here. Against the slot's own enabled vdd_5v0 current (44 .. 48 uA)
 it is 3 %.
