@@ -27,8 +27,9 @@ names the command (section 6) and the output file it comes from. [V] verified he
    sheets; the LVS references here already carry them.
 6. **Built since (2026-12-02 04:30 to 04:45, coordinator's order):** supply straps from the wrapper's Metal5 pins and
    the metal tie of `s16_bg`'s `vss` to the shield; `iout1` / `iout2` to the pads' `iref` pins; bus resistors RB0..RB3;
-   bypass capacitors. **Input pad pins re-pinned** to the real input pad (`s16_an_0_*` at y 251.40..256.68, `vref`
-   335.33; from claude/h-harness's harness LEF of `gf180mcu_IOPadSingle2Diff`, slot y = 332.37 - pad x); the output
+   bypass capacitors. **Input pad pins re-pinned** to the real input pad (`s16_an_0_*` at y 251.385..256.665, `vref`
+   335.315 since 2026-12-02 10:50; from claude/h-harness's harness LEF of `gf180mcu_IOPadSingle2Diff`, slot y = 332.355 - pad x,
+   corrected from 332.37 by h-harness's run 7 (wrapper labels in claude/h-harness c35f07d)); the output
    pad's pins stay at the dummy positions (one table `PAD_PINS` in `scripts/l2_slot/slot16_top.py`).
 7. **Control row (2026-12-02 05:10 to 08:40):** g2-slot's final `s16_ctrl`, on `migration` @ `be8e28c`
    (`macros/s16_ctrl/netlist/source/s16_ctrl.spice`, pin list `docs/migration/g2-slot/CONTROL_PINLIST.md`): the
@@ -112,6 +113,7 @@ Stretto (task method 2): the primitives are placed with their own rings (no ring
 ground through the shield stacks. Not done: merging rings / dummies between neighbours; under the art it buys nothing
 the box needs (38 % is free), so it was left for after the supply and control wiring.
 | 16 | The LVS references are the design: `slot_16.cdl` and `s16_ctrl.cdl` (written by `slot16_top.py` / `s16_ctrl.py`) against migration's `macros/slot_16/netlist/source/slot_16.spice` with g2-slot's block netlists (`oa_core_pd`, `bg_core_pd`, `bias_dist_pd`, `pad_ref_rb`, `s16_ctrl`) and the glue cells' CDL, both flattened to devices with the same listed reductions (0 V joins as shorts, substrate join vss_3v3 = vss_5v0, dummies D = S, off devices G = B = one diffusion, series resistor segments, parallel fingers), netgen; plus the pins joined to one net: source's 0 V joins = the reference's `JOINED` table = the layout's merged pins | `lvs_equiv_all.sh` (`lvs_equiv_slot.py`) | `macros/slot_16/verification/lvs_equiv/RESULTS.txt`, `slot/report.txt`, `ctrl/report.txt`, `negative/` | PASS: slot and ctrl "EQUIV: MATCH" (netgen "Circuits match uniquely", 360 / 266 devices after reduction, joined pins SAME); five negative tests MISMATCH as they must (the old JOINED table; the earlier layout b6599cd with its reference; one XDO dropped; XPDV W 1 -> 2 um (property); one control device dropped). Evidence chain: layout = `slot_16.cdl` (row 15, KLayout LVS) and `slot_16.cdl` = g2-slot's netlist (this row). `s16_core` / `s16_bg` are cut differently from g2-slot's blocks (one OA / BG / replica split per the art box): their union is inside the slot case; the one reduction that is not a plain dummy is the drawn off device DOAP0 (BACKANNOTATION 1) [V] |
+| 17 | Pad pins of `slot_16` against the harness wrapper (h-harness `c35f07d`, `handoff/gf180_cm_slot16/final/gds/slot_16.gds`): label name / layer / position equal, each slot pin rectangle inside the wrapper's (input pad rule y = 332.355 - x since 2026-12-02 10:50) | `check_pad_pins.py` | `macros/slot_16/verification/pad_pins/check_pad_pins.txt` | PASS: 13 of 13 pins (7 `s16_an_0`, 6 `s16_an_1`); rebuilt slot: DRC 0, box PASS, LVS comparison Match, `lvs_equiv_all` unchanged [V] |
 
 ## 3. Layout facts
 
@@ -212,4 +214,6 @@ bash scripts/l2_slot/lvs.sh macros/s16_ctrl/layout/klayout/s16_ctrl.gds s16_ctrl
 bash scripts/l2_slot/lvs.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/netlist/lvs/slot_16.cdl macros/slot_16/verification/lvs_slot_16
 python3 scripts/l2_slot/lvs_compare.py macros/slot_16/verification/lvs_slot_16/slot_16.lvsdb
 bash scripts/l2_slot/lvs_equiv_all.sh                  # references = migration's netlists; 5 negative tests
+git show c35f07d:handoff/gf180_cm_slot16/final/gds/slot_16.gds > /tmp/hh_slot_16.gds   # (git fetch origin claude/h-harness)
+python3 scripts/l2_slot/check_pad_pins.py macros/slot_16/layout/klayout/slot_16.gds /tmp/hh_slot_16.gds
 ```

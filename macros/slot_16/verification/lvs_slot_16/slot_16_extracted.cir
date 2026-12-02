@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 02/12/2026 09:28
+* Extracted by KLayout with GF180MCU LVS runset on : 02/12/2026 10:50
 
 .SUBCKT slot_16 analog_bus0 analog_bus1 analog_bus2 analog_bus3 dig_in[0]
 + dig_in[1] dig_in[2] dig_in[3] dig_in[4] dig_in[5] dig_in[6] dig_out[0]
