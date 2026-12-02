@@ -50,7 +50,7 @@ C {devices/code_shown.sym} 1800 -460 0 0 {name=NGSPICE simulator=ngspice only_to
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-12 gmin=1e-12
+.options savecurrents method=gear reltol=1e-4
 .option warn=1
 .control
 * ---- en_3v3 0 -> vddio at 1 us (ven0 = 0, venb0 = vddio in the deck)

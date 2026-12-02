@@ -6,6 +6,8 @@ behavioural model `models/matched_slot_behav.spice`:
 then `python3 scripts/acceptance/matched_report.py`. Tables per corner set: `MATCHED_VARIATION_behav.md` (this folder);
 every run: `macros/slot_16/verification/acceptance/matched/results/behav/parameters/*.md`. Not an acceptance gate.
 
+Rerun 2026-12-02 after the template fixes (loads in farads, ngspice default abstol / gmin): counts unchanged.
+
 **What the numbers can and cannot say.** The pads here are controlled sources with three ASSUMED dependencies on
 k = I x R_unit / 0.7603 V (bandwidth ~ k, linear input range ~ k with +-0.6 V at k = 1 for the input pad and +-1.2 V
 for the output pad, output headroom DVDD - 0.9 V - 0.25 V sqrt(I/5 uA)). They show the mechanism of the design
@@ -22,7 +24,7 @@ interpretation is inferred.
 | broken: reference resistor ff, pads ss | 18 | 6 | 0.991 ... 1.313 V | only the 3.0 V headroom and 125 C window runs; k > 1 widens the range |
 | broken: temperatures differ (typical) | 8 | 4 | 0.661 ... 0.875 V | reference cold / pads hot: 84 mV |
 | broken: replica supply differs from the ring | 4 | 0 | 0.760 V | none (the behavioural replica has no supply dependence: not informative) |
-| mismatch (20 iterations) | 20 | 0 | 0.760 V | none (behavioural models carry no mismatch: not informative) |
+| mismatch (20 iterations, collated) | 20 | 0 | 0.760 V | none (behavioural models carry no mismatch: not informative) |
 
 Conclusions (inferred from the table):
 

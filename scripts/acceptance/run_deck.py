@@ -94,6 +94,12 @@ def main():
         ds["paths"]["schematic"] = os.path.relpath(os.path.join(work, "no_schematic"), root)
         ds["paths"]["netlist"] = os.path.relpath(os.path.join(work, "netlist"), root)
         ds["paths"]["verilog"] = os.path.relpath(nl, root)
+        # condition defaults that belong to the models, not to the design (e.g. probe vectors of the output
+        # stage): models/model_conditions.yaml, {condition: typical value}
+        mc = os.path.join(deckdir, "models", "model_conditions.yaml")
+        if os.path.isfile(mc):
+            for c, v in (yaml.safe_load(open(mc)) or {}).items():
+                ds["default_conditions"].setdefault(c, {})["typical"] = v
         # the temporary deck sits next to the original, so root and templates stay valid as written
         run_yaml = os.path.join(deckdir, f"_run_{tag}.yaml")
         with open(run_yaml, "w") as f:

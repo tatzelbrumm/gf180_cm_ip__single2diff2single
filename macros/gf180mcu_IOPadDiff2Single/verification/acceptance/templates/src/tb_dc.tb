@@ -2,7 +2,7 @@
 ** BLOCK NGSPICE
 .include CACE{DUT_path}
 .temp CACE{temp}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
+.options savecurrents method=gear reltol=1e-4 seed=CACE[CACE{seed=12345} + CACE{iterations=0}]
 .option warn=1
 .control
 * output-stage probes: CACE{probe_ip} and CACE{probe_in} (deck conditions; the design names its own devices)
