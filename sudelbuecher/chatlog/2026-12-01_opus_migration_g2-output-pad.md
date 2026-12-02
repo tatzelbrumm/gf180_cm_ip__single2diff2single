@@ -8,7 +8,7 @@ Session `session_01XU3KH5Q76xzib2yN8ogsoQ`, Claude (configured model `Opus`; the
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 10:00; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 11:43; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -10264,5 +10264,710 @@ Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git 
 ```
 
 </details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Update run log, export redacted chat log, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && echo "- Coordinator: fallback fix on migration (a failed measure never reads as the best case). Merged (460b72b), reran track / ac / tran+thd / enable (12 min): 114 rows, 0 Fail, 0 Error, no row changed vs 345b772 (da22b59). Reported." >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md && f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (rerun on the fallback fix), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
+```
+
+</details>
+
+The output pad still passes the full acceptance deck after the coordinator's fix, which makes a failed measurement fail its row instead of reading as the best case. It's 114 rows, 0 Fail, 0 Error, and no row changed.
+
+I merged `migration` (fast‑forward to 460b72b) and reran the four groups whose testbenches changed:
+- tracking at 3.3 V and 5 V, and AC, on the design;
+- the transient and distortion tests, and enable, on the linear‑cap model.
+
+Compared row by row with the previous run (345b772), every value is within 0.1 % and every status is the same. So no measurement in these groups was failing. The tracking swing maxima from the last run (2.32 / 2.47 / 2.52 V) were already real values.
+
+The result is committed and pushed as da22b59 on `claude/g2-output-pad`, with a note in the results README. The coordinator has the counts, and the run log and redacted chat log are pushed to `sudel_buecher`. I'm standing by.
+
+## Turn 38 — 2026-12-02 11:31
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Read the layout session's back-annotation (in the cloud container; 63 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l2-output-pad && git show FETCH_HEAD:docs/migration/l2-output-pad/BACKANNOTATION.md
+```
+
+</details>
+
+The layout session lists two items for me: replace the behavioural level shifter with the real circuit, and put the 2 kΩ resistor bodies on DVSS. Reading the current netlist and the glue cells.
+
+*[Find the level shifter, resistors and includes in the source netlists (in the cloud container; 43 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && grep -n -i -E 'XLS|ls_ideal|include|^\.subckt|^\.ends|std_inv' netlist/source/*.spice | head -40; grep -rn -E 'XR0|XR1|ppolyf' netlist/source/*.spice | head; ls /home/user/gf180_cm_ip__single2diff2single/macros/glue/ 2>/dev/null
+```
+
+</details>
+
+*[Read the top netlist and the std_inv_2 glue folder (in the cloud container; 92 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,67p netlist/source/gf180mcu_IOPadDiff2Single.spice; ls ../glue/std_inv_2 ../glue/std_inv_2/*/ 2>/dev/null | head -30
+```
+
+</details>
+
+*[Read the std_inv_2 netlist and port order (in the cloud container; 44 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls ../glue/std_inv_2/netlist/*/ ../glue/std_inv_2/schematic/xschem/; cat ../glue/std_inv_2/netlist/schematic/*.spice 2>/dev/null | head -30; ls ../glue/level_shift_5v/netlist/schematic/
+```
+
+</details>
+
+*[Find how netlists are assembled for simulation (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn -E 'units\.spice|asig_out\.spice|@include' scripts/*.py verification/acceptance/*.py ../../scripts/acceptance/run_deck.py 2>/dev/null | head -20; grep -rn 'std_inv_2\|ls_up_fs' ../../macros/*/netlist/source/*.spice 2>/dev/null | grep -i include | head
+```
+
+</details>
+
+*[Read the simulation assembly and the deck design model (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 20,40p scripts/d2s_sim.py; ls verification/acceptance/models/; head -20 verification/acceptance/models/gf180mcu_IOPadDiff2Single_design.spice 2>/dev/null; grep -c '^\.subckt' ../glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice; grep -n '^\.include\|^\.lib' ../glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice | head
+```
+
+</details>
+
+*[Read how run_deck assembles the design model (in the cloud container; 56 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 40,95p ../../scripts/acceptance/run_deck.py
+```
+
+</details>
+
+I'm taking the layout's two schematic items: the real level shifter and the resistor body on DVSS. I've found every place the netlist gets assembled and am now updating them.
+
+*[Find how the deck's design netlist is produced (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+head -15 verification/acceptance/netlist/schematic/gf180mcu_IOPadDiff2Single.spice; grep -n 'begin\|^\.include' verification/acceptance/netlist/schematic/gf180mcu_IOPadDiff2Single.spice | head; grep -rln 'acceptance/netlist/schematic' scripts verification/acceptance/*.py ../../scripts/acceptance 2>/dev/null
+```
+
+</details>
+
+*[Read the sheet generator's cell list and external-cell handling (in the cloud container; 130 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,60p scripts/gen_sheets.py; sed -n 215,300p scripts/gen_sheets.py
+```
+
+</details>
+
+*[Check how the sheet checker handles external cells; find ls_ideal users (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i 'asig_out\|pad_symbol\|include\|def \|subpins\|primitive' scripts/check_sheets.py | head -30; grep -n 'ls_ideal\|XLS' scripts/*.py docs 2>/dev/null | head; grep -rn 'ls_ideal' --include=*.py --include=*.md -l .. ../../docs 2>/dev/null | head
+```
+
+</details>
+
+*[Read the sheet checker and symbol writer (in the cloud container; 247 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat scripts/check_sheets.py; sed -n 60,215p scripts/gen_sheets.py
+```
+
+</details>
+
+I'll take a baseline with `m1.py` on the current netlist first, so the comparison after the edits is like for like.
+
+*[Run the typical checks on the current netlist as a baseline (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd scripts && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && time python3 m1.py > /home/user/work/m1_before.txt 2>&1; tail -30 /home/user/work/m1_before.txt
+```
+
+</details>
+
+Baseline taken. Now the netlist edits.
+
+*[Replace ls_ideal with the real level shifter, move the resistor body to vss (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd .. && python3 - <<'EOF'
+p='netlist/source/gf180mcu_IOPadDiff2Single.spice'
+s=open(p).read()
+rep=[
+("* Pins: DVDD DVSS (ring, 3.0 ... 5.5 V), VDD VSS (core ring; VDD only references the placeholder level shifter),",
+ "* Pins: DVDD DVSS (ring, 3.0 ... 5.5 V), VDD VSS (core ring; VDD supplies the level shifter's input inverters),"),
+("""*   XLS  placeholder for the level shifter of macros/glue: en_hv = ring-level copy of en_3v3 (ideal, behavioural,
+*        threshold 1.2 V above VSS); XIEP / XIEN make its complement en_b on the ring""",
+"""*   XI1, XI2, XM1 .. XM10  level shifter en_3v3 -> en_hv (layout back-annotation l2-output-pad item 1, replaces the
+*        behavioural ls_ideal): two glue std_inv_2 on VDD, ground DVSS (ls_inn = not en_3v3, ls_inp = not ls_inn), then
+*        the circuit of glue level_shift_5v (cross-coupled pair, two-stage buffer) on the ring in 6 V devices at their
+*        minimum lengths; no static current in either state. XIEP / XIEN make the complement en_b on the ring"""),
+("""*   pa / pb each behind a 2 kOhm stage d2s_sp2k from the pad""",
+"""*   pa / pb each behind a 2 kOhm stage d2s_sp2k from the pad (resistor body on vss = DVSS: the layout puts it on the
+*        p-substrate, back-annotation item 2)"""),
+("XR0 pad core vdd ppolyf_u_1k_6p0 r_width=2u r_length=4u","XR0 pad core vss ppolyf_u_1k_6p0 r_width=2u r_length=4u"),
+(""".subckt ls_ideal in out vdd vss dvdd dvss
+BLS out dvss v = v(dvdd,dvss) * 0.5 * (1 + tanh(40 * (v(in,vss) - 1.2)))
+.ends ls_ideal
+
+""",""),
+("XLS en_3v3 en_hv VDD VSS DVDD DVSS ls_ideal\n",
+"""XI1 VDD DVSS en_3v3 ls_inn std_inv_2
+XI2 VDD DVSS ls_inn ls_inp std_inv_2
+XM8 ls_net1 ls_inp DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM1 ls_s1n ls_inn DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM10 ls_net1 ls_s1n DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
+XM9 ls_s1n ls_net1 DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
+XM4 ls_s2n ls_s1n DVDD DVDD pfet_06v0 w=4u l=0.55u nf=2
+XM3 ls_s2n ls_s1n DVSS DVSS nfet_06v0 w=2u l=0.7u nf=2
+XM2 en_hv ls_s2n DVDD DVDD pfet_06v0 w=8u l=0.55u nf=4
+XM5 en_hv ls_s2n DVSS DVSS nfet_06v0 w=4u l=0.7u nf=4
+"""),
+]
+for a,b in rep:
+    assert a in s, a[:60]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+grep -n 'std_inv_2\|XM\|XR0' netlist/source/gf180mcu_IOPadDiff2Single.spice | head -20
+```
+
+</details>
+
+*[Apply the netlist edits with the corrected comment anchor (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='netlist/source/gf180mcu_IOPadDiff2Single.spice'
+s=open(p).read()
+rep=[
+("* Pins: DVDD DVSS (ring, 3.0 ... 5.5 V), VDD VSS (core ring; VDD only references the placeholder level shifter),",
+ "* Pins: DVDD DVSS (ring, 3.0 ... 5.5 V), VDD VSS (core ring; VDD supplies the level shifter's input inverters),"),
+("""*   XLS  placeholder for the level shifter of macros/glue: en_hv = ring-level copy of en_3v3 (ideal, behavioural,
+*        threshold 1.2 V above VSS); XIEP / XIEN make its complement en_b on the ring""",
+"""*   XI1, XI2, XM1 .. XM10  level shifter en_3v3 -> en_hv (layout back-annotation l2-output-pad item 1, replaces the
+*        behavioural ls_ideal): two glue std_inv_2 on VDD, ground DVSS (ls_inn = not en_3v3, ls_inp = not ls_inn), then
+*        the circuit of glue level_shift_5v (cross-coupled pair, two-stage buffer) on the ring in 6 V devices at their
+*        minimum lengths; no static current in either state. XIEP / XIEN make the complement en_b on the ring"""),
+("pa / pb each behind a 2 kOhm stage d2s_sp2k from the pad\n",
+"pa / pb each behind a 2 kOhm stage d2s_sp2k from the pad\n*        (resistor body on vss = DVSS, the p-substrate as laid out: back-annotation item 2)\n"),
+("XR0 pad core vdd ppolyf_u_1k_6p0 r_width=2u r_length=4u","XR0 pad core vss ppolyf_u_1k_6p0 r_width=2u r_length=4u"),
+(""".subckt ls_ideal in out vdd vss dvdd dvss
+BLS out dvss v = v(dvdd,dvss) * 0.5 * (1 + tanh(40 * (v(in,vss) - 1.2)))
+.ends ls_ideal
+
+""",""),
+("XLS en_3v3 en_hv VDD VSS DVDD DVSS ls_ideal\n",
+"""XI1 VDD DVSS en_3v3 ls_inn std_inv_2
+XI2 VDD DVSS ls_inn ls_inp std_inv_2
+XM8 ls_net1 ls_inp DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM1 ls_s1n ls_inn DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM10 ls_net1 ls_s1n DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
+XM9 ls_s1n ls_net1 DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
+XM4 ls_s2n ls_s1n DVDD DVDD pfet_06v0 w=4u l=0.55u nf=2
+XM3 ls_s2n ls_s1n DVSS DVSS nfet_06v0 w=2u l=0.7u nf=2
+XM2 en_hv ls_s2n DVDD DVDD pfet_06v0 w=8u l=0.55u nf=4
+XM5 en_hv ls_s2n DVSS DVSS nfet_06v0 w=4u l=0.7u nf=4
+"""),
+]
+for a,b in rep:
+    assert a in s, a[:60]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+grep -n 'std_inv_2\|XM\|XR0\|ls_ideal' netlist/source/gf180mcu_IOPadDiff2Single.spice | head -20
+```
+
+</details>
+
+The topology checks out: en_3v3 high gives en_hv high through the cross‑coupled pair and two inverters. Now I'm adding the glue `std_inv_2` netlist wherever the pad netlist gets assembled.
+
+*[Add the std_inv_2 netlist to the simulation and linc model includes (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+p='scripts/d2s_sim.py'; s=open(p).read()
+a="""DUT_FILES = ['units.spice', 'bias_tree_pd.spice', 'd2s_mpdda_pd.spice',"""
+b="""# glue std_inv_2 (the level shifter's input inverters, Avalon standard cell, 3.3 V devices)
+STDINV = os.path.join(MAC, '..', 'glue', 'std_inv_2', 'netlist', 'schematic', 'std_inv_2_magic.spice')
+DUT_FILES = ['units.spice', 'bias_tree_pd.spice', 'd2s_mpdda_pd.spice', STDINV,"""
+assert a in s; s=s.replace(a,b); open(p,'w').write(s)
+p='verification/acceptance/make_model_linc.py'; s=open(p).read()
+a='out.append(f"*@include {PAD}")'
+b='out.append(f"*@include {PAD}")\nout.append("*@include macros/glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice")'
+assert a in s; s=s.replace(a,b)
+s=s.replace("Enabled transients (tran_params) run with the MOS caps.","All transient parameters (enable, tran, thd) run on this model (results/README.md).")
+open(p,'w').write(s)
+EOF
+grep -n "DUT_FILES" scripts/*.py | head; grep -n 'os.path.join(SRC\|DUT_FILES' scripts/d2s_sim.py | head
+```
+
+</details>
+
+*[Run m1.py on the new netlist and compare (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n '^MAC\|^SRC' scripts/d2s_sim.py; sed -n 212,230p scripts/d2s_sim.py; cd scripts && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && python3 m1.py > /home/user/work/m1_after.txt 2>&1; tail -5 /home/user/work/m1_after.txt; diff <(tail -4 /home/user/work/m1_before.txt) <(tail -4 /home/user/work/m1_after.txt) && echo IDENTICAL
+```
+
+</details>
+
+`m1.py` is identical at 3.0 / 3.3 / 5.0 / 5.5 V. To be sure the real level shifter actually ran, I'm checking en_hv, en_b and the VDD current in one operating point, enabled and disabled.
+
+*[Check en_hv and VDD current enabled and disabled (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -i -c 'error\|missing' /home/user/work/m1_after.txt; grep -n '^def head\|^def bench' d2s_sim.py; python3 - <<'EOF'
+import d2s_sim as S, subprocess, os, re
+for en in (3.3, 0.0):
+    for vdd in (3.0, 5.5):
+        b = S.bench(vdd, 1.12, 'ideal')
+        b = re.sub(r'^(V\w*\s+en_3v3\s+0\s+)\S+.*$', lambda m: m.group(1)+f'{en}', b, flags=re.M)
+        deck = S.head('typical','typical',27) + b + """
+.control
+op
+print v(x1.en_hv) v(x1.en_b) v(x1.ls_s1n) v(pad) i(VVDD)
+.endc
+.end
+"""
+        open('/home/user/work/ls_op.spice','w').write(deck)
+        r = subprocess.run(['ngspice','-b','/home/user/work/ls_op.spice'],capture_output=True,text=True)
+        print(en, vdd, ' '.join(l.strip() for l in r.stdout.splitlines() if '=' in l and ('v(' in l or 'i(' in l)))
+EOF
+grep -n 'en_3v3\|VVDD\|^V' /home/user/work/ls_op.spice | head
+```
+
+</details>
+
+My substitution missed the enable source (it is `VEN en`). Using the bench's own `en=False` for the disabled case.
+
+*[Check the level shifter enabled and disabled (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import d2s_sim as S, subprocess
+for en in (True, False):
+    for vdd in (3.0, 5.5):
+        deck = S.head('typical','typical',27) + S.bench(vdd, 1.12, 'ideal', en=en) + """
+.control
+op
+print v(x1.en_hv) v(x1.en_b) v(x1.en_hvd) v(x1.ls_s1n) v(pad) i(VVDD) i(VDVDD)
+.endc
+.end
+"""
+        open('/home/user/work/ls_op.spice','w').write(deck)
+        r = subprocess.run(['ngspice','-b','/home/user/work/ls_op.spice'],capture_output=True,text=True)
+        print(en, vdd, ' '.join(l.strip().replace(' = ','=') for l in r.stdout.splitlines() if '=' in l and ('v(' in l or 'i(' in l)))
+EOF
+```
+
+</details>
+
+*[Add the std_inv_2 symbol, drop ls_ideal, regenerate and check the sheets (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='gen_sheets.py'; s=open(p).read()
+s=s.replace("    ('gf180mcu_IOPadDiff2Single.spice', 'ls_ideal', dict(out='out')),\n","")
+a="\n\ndef main():\n    subpins = {'gf180_cm_io__asig_out': pad_symbol()}"
+b='''
+
+STDINV = os.path.join(MAC, '..', 'glue', 'std_inv_2', 'netlist', 'schematic', 'std_inv_2_magic.spice')
+
+
+def stdinv_symbol():
+    """Symbol of glue std_inv_2 (Avalon inverter, 3.3 V devices; the level shifter's input inverters, layout
+    back-annotation l2-output-pad item 1): its subckt comes from the glue cell's netlist."""
+    t = re.sub(r'\\n\\+', ' ', open(STDINV).read())
+    ports = re.search(r'^\\.subckt std_inv_2 (.*)$', t, re.M).group(1).split()
+    pos = write_sym('std_inv_2', ports, {'A': 'in', 'Y': 'out'})
+    f = os.path.join(SCH, 'std_inv_2.sym')
+    s = open(f).read().replace('K {type=subcircuit\\nformat="@name @pinlist @symname"\\ntemplate="name=x1"\\n}',
+        'K {type=subcircuit\\nformat="@name @pinlist @symname"\\ntemplate="name=XI1"\\n'
+        'spice_sym_def="tcleval(.include [file normalize [file dirname [abs_sym_path std_inv_2.sym]]'
+        '/../../../glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice])"\\n}')
+    open(f, 'w').write(s)
+    return pos
+
+
+def main():
+    subpins = {'gf180_cm_io__asig_out': pad_symbol(), 'std_inv_2': stdinv_symbol()}'''
+assert a in s; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+git rm -q ../schematic/xschem/ls_ideal.sch ../schematic/xschem/ls_ideal.sym && python3 gen_sheets.py && grep -c spice_sym_def ../schematic/xschem/std_inv_2.sym && python3 check_sheets.py
+```
+
+</details>
+
+*[Regenerate linc model and rerun enable, pd and DC parts (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n 'std_inv_2' /home/user/work/xnet/gf180mcu_IOPadDiff2Single.spice | head -4; cd /home/user/gf180_cm_ip__single2diff2single && python3 macros/gf180mcu_IOPadDiff2Single/verification/acceptance/make_model_linc.py && grep -c 'std_inv_2' macros/gf180mcu_IOPadDiff2Single/verification/acceptance/models/gf180mcu_IOPadDiff2Single_linc.spice && export PDK_ROOT=/foss/pdks PDK=gf180mcuD && D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml && cp macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design/summary.md /home/user/work/summary_before_ls.md && (python3 scripts/acceptance/run_deck.py $D --model linc --tag dly -j 2 -p enable_3v3_params enable_5v0_params > /home/user/work/deck_dly.log 2>&1 &
+python3 scripts/acceptance/run_deck.py $D --model design --tag p2d -j 1 -p pd_3v3_params pd_5v0_params > /home/user/work/deck_p2d.log 2>&1 &
+python3 scripts/acceptance/run_deck.py $D --model design --tag p1b -j 1 -p dc_3v3_params dc_3v0_params dc_5v0_params dc_iref_params range_params mm_params > /home/user/work/deck_p1b.log 2>&1; wait); tail -3 /home/user/work/deck_dly.log /home/user/work/deck_p2d.log /home/user/work/deck_p1b.log
+```
+
+</details>
+
+*[Show the three run logs (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for f in dly p2d p1b; do echo "== $f"; tail -n 3 /home/user/work/deck_$f.log; done; sed -n 40,46p /home/user/work/xnet/gf180mcu_IOPadDiff2Single.spice
+```
+
+</details>
+
+All three parts finished; the exit code came from my `tail` call. Combining and comparing.
+
+*[Combine and compare against the summary before the change (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance && python3 combine_summary.py && for t in linc_dly design_p2d design_p1b; do r=$(ls -d _work/$t/runs/RUN_* | tail -1); echo "$t data=$(find $r -name '*.data' | wc -l)"; done && python3 - <<'EOF'
+import re
+def rows(p):
+    out=[]; blk=''
+    for l in open(p):
+        if l.startswith('## '): blk=l.split('—')[0][3:].strip()
+        if l.startswith('|') and 'Parameter' not in l and ':--' not in l:
+            out.append((blk,[x.strip() for x in l.strip().strip('|').split('|')]))
+    return out
+a=rows('/home/user/work/summary_before_ls.md'); b=rows('results/design/summary.md')
+num=lambda s:(lambda m: float(m.group(1)) if m else None)(re.match(r'([-\d.]+)',s.replace('​','')))
+n=0
+for (ba,ca),(bb,cb) in zip(a,b):
+    d=[]
+    for i,k in ((4,'min'),(6,'typ'),(8,'max')):
+        x,y=ca[i],cb[i]
+        if x!=y:
+            fx,fy=num(x),num(y)
+            if fx is None or fy is None or abs(fx-fy)>max(1e-3*max(abs(fx),abs(fy)),1e-9): d.append(f"{k} {x} -> {y}")
+    if d or ca[-1]!=cb[-1]:
+        n+=1; print(f"{bb[:25]} | {cb[0][:55]} | {cb[2]} | "+"; ".join(d))
+print('changed',n, len(a), len(b))
+EOF
+```
+
+</details>
+
+*[Compute the Monte Carlo offset spread before and after (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+head -4 results/design_p1b/parameters/mm_params.md; python3 - <<'EOF'
+import statistics as st, subprocess
+def vals(txt):
+    rows=[l for l in txt.splitlines() if l.startswith('| run_')]
+    hdr=[l for l in txt.splitlines() if l.startswith('| run |')][0]
+    cols=[c.strip() for c in hdr.strip('|').split('|')]
+    i=cols.index('Vos_out')
+    return [float(r.strip('|').split('|')[i]) for r in rows], cols
+new,cols=vals(open('results/design_p1b/parameters/mm_params.md').read())
+old,_=vals(subprocess.run(['git','show','HEAD:macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_p1b/parameters/mm_params.md'],capture_output=True,text=True).stdout)
+print(cols)
+for n,v in (('before',old),('now',new)):
+    v=[x*1e3 if abs(x)<1 else x for x in v]
+    print(n, 'N', len(v), 'mean %.2f mV sigma %.2f mV min %.2f max %.2f'%(st.mean(v), st.stdev(v), min(v), max(v)))
+EOF
+```
+
+</details>
+
+*[Find the raw Monte Carlo data files (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+r=$(ls -d _work/design_p1b/runs/RUN_* | tail -1)/parameters/mm_params; ls $r | head; ls $r/run_00 | head; head -3 $r/run_00/*.data; grep -A3 'mm_params:' gf180mcu_IOPadDiff2Single.yaml | head; grep -n -A6 'iterations' gf180mcu_IOPadDiff2Single.yaml | grep -A5 mm | head
+```
+
+</details>
+
+*[Look at the Monte Carlo summary CSV (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+r=$(ls -d _work/design_p1b/runs/RUN_* | tail -1)/parameters/mm_params; head -c 600 $r/simulation_summary.csv; echo; ls $r/run_0 | head
+```
+
+</details>
+
+*[Compute the offset statistics from the raw Monte Carlo files (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import glob,statistics as st,os
+r=sorted(glob.glob('_work/design_p1b/runs/RUN_*'))[-1]+'/parameters/mm_params/run_0'
+fs=glob.glob(r+'/run_*/*.data')
+v=[]
+for f in fs:
+    t=open(f).read().split()
+    v.append(float(t[1])*1e3)
+print(len(fs), open(fs[0]).read().strip()[:120])
+print('N %d mean %.2f sigma %.2f min %.2f max %.2f'%(len(v),st.mean(v),st.stdev(v),min(v),max(v)))
+print(sorted(v)[-3:], sorted(v)[:3])
+EOF
+```
+
+</details>
+
+*[Get the offset sigma from my own Monte Carlo results (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls ../sim/results/ | grep -i mc; python3 - <<'EOF'
+import csv,statistics as st
+rows=list(csv.DictReader(open('../sim/results/mc.csv')))
+print(rows[0].keys())
+for k in rows[0]:
+    if 'off' in k.lower() or 'vos' in k.lower():
+        v=[float(r[k]) for r in rows if r[k] not in ('','nan')]
+        print(k, len(v), 'mean %.3g sigma %.3g min %.3g max %.3g'%(st.mean(v),st.stdev(v),min(v),max(v)))
+EOF
+grep -n -i 'offset' ../../scripts/SUMMARY_head.md | cut -c1-250 | head -5
+```
+
+</details>
+
+*[Regenerate DEVICES.md and show its changes (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd ../../scripts && python3 gen_devices_md.py 2>&1 | tail -3; cd /home/user/gf180_cm_ip__single2diff2single && git diff --stat; git diff docs/migration/g2-output-pad/DEVICES.md | grep '^[-+]|' | head -20
+```
+
+</details>
+
+DEVICES.md now lists the ten level‑shifter devices and the resistor bodies on vss. `d2s_mpdda_pd.sch` also changed although I didn't touch that cell, so I'm checking why.
+
+*[Show the d2s_mpdda_pd sheet diff (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff macros/gf180mcu_IOPadDiff2Single/schematic/xschem/d2s_mpdda_pd.sch | head -20
+```
+
+</details>
+
+*[Trace when the sheet lost the delayed enable wiring (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -4 -- macros/gf180mcu_IOPadDiff2Single/schematic/xschem/d2s_mpdda_pd.sch; for c in $(git log --format=%h -4 -- macros/gf180mcu_IOPadDiff2Single/schematic/xschem/d2s_mpdda_pd.sch); do echo "$c $(git show $c:macros/gf180mcu_IOPadDiff2Single/schematic/xschem/d2s_mpdda_pd.sch | grep -o 'lab=en_hvd' | wc -l)"; done; git log --oneline -3 -- macros/gf180mcu_IOPadDiff2Single/netlist/source/d2s_mpdda_pd.spice
+```
+
+</details>
+
+*[Find stale level-shifter mentions in docs (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i 'ls_ideal\|placeholder level\|level shifter' macros/gf180mcu_IOPadDiff2Single/README.md macros/gf180mcu_IOPadDiff2Single/scripts/SUMMARY_head.md docs/migration/g2-output-pad/BACKANNOTATION.md | cut -c1-260
+```
+
+</details>
+
+*[Read the SUMMARY head lines to change (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single && sed -n 15,19p scripts/SUMMARY_head.md; sed -n 126,133p scripts/SUMMARY_head.md
+```
+
+</details>
+
+*[Update SUMMARY head and README for the real level shifter (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/SUMMARY_head.md'; s=open(p).read()
+rep=[("""it comes from an **ideal behavioural level
+   shifter** (`ls_ideal`, threshold 1.2 V above VSS) until `macros/glue` delivers one. Its complement""",
+"""it comes from the **level shifter** the layout
+   drew (l2-output-pad back-annotation item 1): two glue `std_inv_2` on VDD, then the circuit of glue `level_shift_5v`
+   on the ring in 6 V devices (XI1, XI2, XM1 .. XM10; no static current; m1.py unchanged). Its complement"""),
+("7. **Level shifter** for `en_hv` is ideal; the glue cell from l1-logic-macros is still to be placed.",
+ "7. **Level shifter:** taken from the layout (item 1, 2026-12-02); the 2 kOhm resistor bodies are on DVSS (item 2)."),
+("""its
+   back-annotation (with a redrawn level shifter, the circuit of level_shift_5v) is to be taken into the schematic when
+   it arrives.""","""its
+   back-annotation (`docs/migration/l2-output-pad/BACKANNOTATION.md` on claude/l2-output-pad) items 1 and 2 are in the
+   schematic (2026-12-02); the other items need no schematic change."""),
+]
+for a,b in rep:
+    assert a in s, a[:50]; s=s.replace(a,b)
+open(p,'w').write(s)
+p='README.md'; s=open(p).read()
+rep=[("| VDD, VSS | core ring; only the placeholder level shifter references VDD |","| VDD, VSS | core ring; VDD supplies the level shifter's two input inverters (glue std_inv_2) |"),
+("| XLS | `ls_ideal` | placeholder: ideal level shifter en_3v3 -> en_hv (ring level) for the PMOS switches, until `macros/glue` |",
+ "| XI1, XI2, XM1 .. XM10 | glue `std_inv_2`, 6 V devices | level shifter en_3v3 -> en_hv (ring level): the circuit of glue `level_shift_5v`, as laid out (l2-output-pad back-annotation item 1) |")]
+for a,b in rep:
+    assert a in s, a[:50]; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+echo ok
+```
+
+</details>
+
+*[Find rows that state the deck passes (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n 'every row passes\|^| 5 ' scripts/SUMMARY_head.md | cut -c1-200; grep -n '0 Fail\|^| mm' scripts/SUMMARY_deck.md | cut -c1-200; grep -n 'Isc 3.3 V: source' verification/acceptance/results/README.md
+```
+
+</details>
+
+*[Record the Fail row in SUMMARY and results README (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/SUMMARY_head.md'; s=open(p).read()
+a='| 5 | g1-test-decks deck | its limits | see "Acceptance deck" below: every row passes | pass | verification/acceptance/results/design/summary.md |'
+b=('| 5 | g1-test-decks deck | its limits | see "Acceptance deck" below: 113 / 114 rows pass; **mm Vos_out fails** (max 21.3 mV, limit 20 mV) '
+   'since the level shifter went in: 30 mismatch samples, sigma 8.6 mV; the circuit\'s offset spread (sigma 8.2 mV over 120 runs, '
+   'mc.csv, open problem 2) puts +-20 mV at about 2.4 sigma, so 30 samples pass or fail by chance | **fail** (1 row) | verification/acceptance/results/design/summary.md |')
+assert a in s; s=s.replace(a,b); open(p,'w').write(s)
+p='scripts/SUMMARY_deck.md'; s=open(p).read()
+a="**114 rows, 0 Fail, 0 Error**, rerun after merging migration"
+b="**114 rows, 1 Fail (mm Vos_out, below), 0 Error**, rerun after merging migration"
+assert a in s; s=s.replace(a,b)
+a="| mm (design_p1b) | offset -8.7 .. 13.2 mV (+-20), gain 0.4995 .. 0.5003, IqP 184 .. 241 uA |"
+b=("| mm (design_p1b) | **offset -13.0 .. 21.3 mV: FAIL** (+-20 mV), 30 samples, mean -0.4 mV, sigma 8.6 mV; gain 0.4995 .. 0.5005, IqP 182 .. 229 uA. "
+   "With the level shifter's devices added, every sample draws different mismatch numbers; the spread itself is the circuit's (sigma 8.2 mV, "
+   "120 runs, `verification/sim/results/mc.csv`, extremes -21.1 / +24.2 mV), so +-20 mV at about 2.4 sigma is decided by the draw |")
+assert a in s; s=s.replace(a,b); open(p,'w').write(s)
+p='verification/acceptance/results/README.md'; s=open(p).read()
+a="Changes against the run before the merge"
+add=("Rerun 2026-12-02 10:35 after the layout back-annotation items 1 / 2 (real level shifter XI1 / XI2 / XM1 .. XM10 instead of "
+     "ls_ideal; 2 kOhm resistor bodies on DVSS): dc_* / dc_iref / range / mm (design_p1b), pd (design_p2d), enable (linc_dly). "
+     "114 rows, **1 Fail**: mm Vos_out max 21.263 mV (limit 20 mV; 30 samples, mean -0.42 mV, sigma 8.58 mV, from the raw "
+     "`_work/design_p1b/.../mm_params/run_0/run_*/*.data`). The level shifter is not in the signal path; its new devices change "
+     "every sample's mismatch draw, and the circuit's own spread (sigma 8.2 mV over 120 runs, `../../sim/results/mc.csv`) puts "
+     "+-20 mV at about 2.4 sigma. Other changes: Icore (VDD) up to 4.0 nA (the two std_inv_2 on VDD; limit 100 nA), "
+     "pd ring current off up to 4.2 / 6.1 nA (limits 1000 / 1515 nA), enable t_on max 1.128 us (was 1.126). The sheet "
+     "d2s_mpdda_pd.sch had SABP / SABN still on en_hv / en_b since 2533d14 (regenerated now; static results and the "
+     "linc enable runs, built from the source, are unaffected).\n\n")
+s=s.replace(a, add+a,1); open(p,'w').write(s)
+EOF
+grep -E 'Gain, mismatch|IqP, mismatch' verification/acceptance/results/design/summary.md | awk -F'|' '{print $2,$6,$8,$10}' | tr -s ' '
+```
+
+</details>
+
+*[Write my back-annotation record, rebuild SUMMARY, commit and push (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/gain 0.4995 .. 0.5005, IqP 182 .. 229 uA/gain 0.4996 .. 0.5005, IqP 182 .. 229 uA/' scripts/SUMMARY_deck.md && grep -c '0.4996 .. 0.5005' scripts/SUMMARY_deck.md && python3 - <<'EOF'
+p='/home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-output-pad/BACKANNOTATION.md'; s=open(p).read()
+a="## 2026-12-02: enable sequencing"
+add='''## 2026-12-02: taken from the layout (l2-output-pad BACKANNOTATION.md, items 1 .. 3)
+
+Source: `docs/migration/l2-output-pad/BACKANNOTATION.md` on `claude/l2-output-pad`. The remaining items there (4 .. 13)
+ask for no schematic change.
+
+| item | change in `netlist/source/` and the sheets | check |
+|---|---|---|
+| 1 + 3 | `XLS ... ls_ideal` removed (subcircuit and `ls_ideal.sch / .sym` deleted). In the top cell: `XI1`, `XI2` = glue `std_inv_2` on VDD, ground DVSS (`ls_inn = not en_3v3`, `ls_inp = not ls_inn`); `XM8 XM1 XM10 XM9 XM4 XM3 XM2 XM5` = glue `level_shift_5v` in 6 V devices (NMOS L 0.7 um, PMOS L 0.55 um), sizes and fingers as the layout's netlist; output `en_hv`. Symbol `std_inv_2.sym` includes the glue netlist `macros/glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice` | op, tt 27 C: enabled en_hv = DVDD (3.0 / 5.5 V), disabled 0 V; VDD current 15 pA; ring off 0.14 / 0.28 nA |
+| 2 | `d2s_sp2k`: `XR0 pad core vss ...` (body on vss = DVSS, was vdd = DVDD) | `d2s_sp2k.sch` |
+
+`scripts/m1.py` (3.0 / 3.3 / 5.0 / 5.5 V, tt 27 C) prints the same numbers before and after (gain 0.5000, I_Q 198 /
+205 / 231 / 236 uA, PM 76.2 .. 77.1 deg). `scripts/check_sheets.py`: MISMATCHES 0 (the top sheet 22 devices). Deck rerun
+of the affected groups: `verification/acceptance/results/README.md`.
+
+'''
+assert a in s; s=s.replace(a, add+a,1); open(p,'w').write(s)
+EOF
+python3 scripts/build_summary.py && cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros docs && git status --short | grep -v results/ ; git commit -qm "g2-output-pad: layout back-annotation items 1 / 2 (real level shifter for ls_ideal, 2 kOhm resistor bodies on DVSS); m1.py unchanged, sheets MISMATCHES 0; deck DC / pd / enable rerun: mm Vos_out fails (21.3 mV, statistical)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
+```
+
+</details>
+
+Both layout items are in, committed and pushed as 3e524f8. I'm reporting to the coordinator now, including one deck row that now fails.
 
 *[Called mcp__claude-code-remote__send_message (1 lines of output).]*
