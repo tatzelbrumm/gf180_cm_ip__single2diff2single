@@ -113,4 +113,18 @@ SPECS = {
                      "The IHP replica stage (TR, MR, SH, CY, SY, SU, SL) is replaced by RVCM [1]; the OTA [4] is the IHP one.",
                      PORTED.format("macros/pad_ref_rb/netlist/source/pad_ref_rb.spice")], y=-1420),
     ),
+    "pad_ref_rb": dict(
+        template=T.format("pad_ref_rb", "pad_ref_rb"),
+        src=f"{R}/macros/pad_ref_rb/netlist/source/pad_ref_rb.spice",
+        out=f"{R}/macros/pad_ref_rb/schematic/xschem/pad_ref_rb.sch",
+        nets={"vddh": "vdd", "vssh": "vss", "en_3v3": "en", "en_3v3_b": "en_b"},
+        add_pins=[("ivcm", "ipin", 100, -470, 0, 0)],
+        del_wires=[(680, -440, 900, -440)],
+        add_wires=[(870, -440, 900, -440, "ivcm")],
+        add_labels=[("ivcm", 870, -440, 0)],
+        drop_raw=[r"^T \{(?!\[)"],
+        texts=note(["pad_ref_rb (gf180mcuD): replica bias of the pads, all on vdd_5v0: bias_tree_rb takes iref (5 uA) and makes ni / vbp / vbnc;",
+                    "vcm_rb makes vcm from ivcm (a second 5 uA leg) through RVCM; vref_s2d_rb makes vref; bypass_rb holds both.",
+                    PORTED.format("macros/pad_ref_rb/netlist/source/pad_ref_rb.spice")], y=-700),
+    ),
 }

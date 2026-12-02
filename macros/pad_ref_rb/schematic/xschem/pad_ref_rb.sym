@@ -1,28 +1,38 @@
-v {xschem version=3.4.8RC file_version=1.2}
+v {xschem version=3.4.8RC file_version=1.3}
 G {}
-K {type=primitive
+K {type=subcircuit
 format="@name @pinlist @symname"
-template="name=X1"
+template="name=x1"
+description="pad_ref_rb: replica bias of the pads (vcm, vref) from iref / ivcm"
 }
 V {}
 S {}
+F {}
 E {}
-B 4 -200 -20 200 80 {}
-T {pad_ref_rb} -60 -45 0 0 0.35 0.35 {}
-T {@name} -60 85 0 0 0.3 0.3 {}
-B 5 -202.5 -2.5 -197.5 2.5 {name=vdd dir=inout}
-T {vdd} -190 -7 0 0 0.2 0.2 {}
-B 5 -202.5 17.5 -197.5 22.5 {name=vss dir=inout}
-T {vss} -190 13 0 0 0.2 0.2 {}
-B 5 -202.5 37.5 -197.5 42.5 {name=iref dir=inout}
-T {iref} -190 33 0 0 0.2 0.2 {}
-B 5 -202.5 57.5 -197.5 62.5 {name=ivcm dir=inout}
-T {ivcm} -190 53 0 0 0.2 0.2 {}
-B 5 197.5 -2.5 202.5 2.5 {name=vcm dir=inout}
-T {vcm} 190 -7 0 1 0.2 0.2 {}
-B 5 197.5 17.5 202.5 22.5 {name=vref dir=inout}
-T {vref} 190 13 0 1 0.2 0.2 {}
-B 5 197.5 37.5 202.5 42.5 {name=en dir=inout}
-T {en} 190 33 0 1 0.2 0.2 {}
-B 5 197.5 57.5 202.5 62.5 {name=en_b dir=inout}
-T {en_b} 190 53 0 1 0.2 0.2 {}
+L 4 0 -70 0 -50 {}
+L 4 0 70 0 50 {}
+L 4 -100 -30 -80 -30 {}
+L 4 -100 30 -80 30 {}
+L 4 100 -10 80 -10 {}
+L 4 100 10 80 10 {}
+L 4 -100 -10 -80 -10 {}
+L 4 -100 10 -80 10 {}
+B 5 -2.5 -72.5 2.5 -67.5 {name=vdd dir=inout}
+B 5 -2.5 67.5 2.5 72.5 {name=vss dir=inout}
+B 5 -102.5 -32.5 -97.5 -27.5 {name=iref dir=in}
+B 5 -102.5 27.5 -97.5 32.5 {name=ivcm dir=in}
+B 5 97.5 -12.5 102.5 -7.5 {name=vcm dir=out}
+B 5 97.5 7.5 102.5 12.5 {name=vref dir=out}
+B 5 -102.5 -12.5 -97.5 -7.5 {name=en dir=in}
+B 5 -102.5 7.5 -97.5 12.5 {name=en_b dir=in}
+T {vdd} 4 -48 0 0 0.2 0.2 {}
+T {vss} 4 28 0 0 0.2 0.2 {}
+T {iref} -76 -37 0 0 0.2 0.2 {}
+T {ivcm} -76 23 0 0 0.2 0.2 {}
+T {vcm} 76 -17 0 1 0.2 0.2 {}
+T {vref} 76 3 0 1 0.2 0.2 {}
+T {en} -76 -17 0 0 0.2 0.2 {}
+T {en_b} -76 3 0 0 0.2 0.2 {}
+P 4 5 -80 -50 80 -50 80 50 -80 50 -80 -50 {}
+T {@symname} -70 54 0 0 0.25 0.25 {}
+T {@name} 60 -70 0 0 0.2 0.2 {}
