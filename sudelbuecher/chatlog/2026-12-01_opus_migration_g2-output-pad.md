@@ -8,7 +8,7 @@ Session `session_01XU3KH5Q76xzib2yN8ogsoQ`, Claude (configured model `Opus`; the
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 14:29; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 14:56; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -11683,6 +11683,599 @@ python3 scripts/build_summary.py | tail -1; cd /home/user/gf180_cm_ip__single2di
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Update run log, export redacted chat log, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md <<'EOF'
+- Coordinator chose `swap` (keeper held). Done: XM8 / XM1 inputs swapped, shifter output en_b, XIEP / XIEN 8 / 4 um nf 4
+  make en_hv. m1.py identical, sheets 0, enable set 36 / 36 unchanged, power-up over tt / ss / ff x -40 / 125 C: ramps
+  off 20 / 20, VDD loss still latches on 10 / 10. Margin: 2 fF on ls_s1n keeps it off, 5 fF flips it on (needs the
+  layout's PEX to confirm the sign). Commit ae7d3e2; reported.
+EOF
+f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (level shifter polarity swap), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
+```
+
+</details>
+
+I made the polarity swap the coordinator chose. In every simulated corner the output pad now powers up disabled when the ring rises with the 3.3 V supply off. One thing it does not fix: if the 3.3 V supply drops while the pad is enabled, the pad stays latched on.
+
+**Change:**
+- The level shifter's two input gates are swapped, so its output is now en_b. The shifter itself is unchanged.
+- The pad's own inverter now makes en_hv from en_b. I sized it to match the shifter's output stage (8 / 4 µm, 4 fingers) so en_hv keeps its drive.
+- The pull‑up keeper that would also fix the 3.3 V‑loss case is on hold; it goes to the owner of `level_shift_5v`.
+
+**Checks:**
+- `m1.py` gives identical numbers, and the regenerated sheets have 0 mismatches against the netlist.
+- The enable tests pass, 36/36, unchanged within 2 ns: turn‑on 1.04–1.40 µs, glitch −255 to +150 mV.
+- The combined deck still has the one statistical mismatch‑offset failure from before; nothing new fails.
+
+**Power‑up simulations:** typical at 27 °C, ss and ff at −40 / 125 °C, DVDD 3.0 / 5.5 V, ramps of 1 µs and 100 µs.
+
+| Case | Result |
+|---|---|
+| Ring ramps with 3.3 V off | off in 20/20; ring ≤ 6.3 nA at the end, peaks of 59 µA ring and 28 µA pad during the ramp |
+| 3.3 V supply lost while enabled | stays on in 10/10: pad at 1.12 V driving 1.12 mA into the 1 kΩ test load |
+| Normal disabled | off in 10/10 |
+
+**Margin:** a small capacitive imbalance on the shifter's internal node `ls_s1n` tips it over. Up to 2 fF it still comes up off; 5 fF makes it come up on, the same at every corner. So the safe power‑up depends on a few fF of asymmetry in the layout. l1's simulations show the right direction, but only a simulation on the layout's extracted netlist can confirm it holds in the re‑laid pad. The keeper would remove that dependence too.
+
+The coordinator has the full report. Per its instruction the layout session hasn't been told yet. It's pushed as ae7d3e2 on `claude/g2-output-pad`; the details are in `verification/sim/results/POWERUP_LS.md`, and the run log and chat log are on `sudel_buecher`.
+
+## Turn 41 — 2026-12-02 14:46
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+Two new cases: VDD returns at 60 µs with en_3v3 low, and with en_3v3 high. Adding them to the script.
+
+*[Locate the case definitions in the script (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/scripts && git diff --stat HEAD -- powerup_ls.py; grep -n "elif case == 'vddoff'" -A4 powerup_ls.py; grep -n "cases += " powerup_ls.py
+```
+
+</details>
+
+*[Add the VDD-return cases and rerun all power-up cases (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a="""    elif case == 'vddoff':"""
+b="""    elif case in ('vddback0', 'vddback1'):
+        # enabled, VDD (and en_3v3) off at 20 us, VDD back at 60 us with en_3v3 = 0 (vddback0) or = VDD (vddback1)
+        en = "pwl(0 3.3 20u 3.3 21u 0)" if case == 'vddback0' else "pwl(0 3.3 20u 3.3 21u 0 60u 0 61u 3.3)"
+        src = f"VDVDD DVDD 0 {vring}\\nVVDD VDD 0 pwl(0 3.3 20u 3.3 21u 0 60u 0 61u 3.3)\\nVEN en 0 {en}\\n"
+        tstop, tmax, tfrom = 100e-6, 50e-9, 62e-6   # peaks after VDD is back
+    elif case == 'vddoff':"""
+assert a in s; s=s.replace(a,b,1)
+s=s.replace("for c in ('vddoff', 'dis') for v in (3.0, 5.5)]","for c in ('vddoff', 'dis', 'vddback0', 'vddback1') for v in (3.0, 5.5)]")
+s=s.replace("""  dis        DVDD constant, VDD 3.3 V, en_3v3 = 0: the normal disabled state""","""  dis        DVDD constant, VDD 3.3 V, en_3v3 = 0: the normal disabled state
+  vddback0   as vddoff, then VDD back at 60 us (1 us edge) with en_3v3 = 0: does the shifter return to disabled?
+  vddback1   the same with en_3v3 back high with VDD: enabled again? (end values at 100 us, peaks from 62 us)""")
+open(p,'w').write(s)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && python3 powerup_ls.py > /home/user/work/pu_back.log 2>&1; tail -1 /home/user/work/pu_back.log; python3 - <<'EOF'
+import csv
+rows=list(csv.DictReader(open('../verification/sim/results/powerup_ls.csv')))
+for c in ('ramp','ramp_kick','vddoff','dis','vddback0','vddback1'):
+    rs=[r for r in rows if r['case']==c]
+    f=lambda k: [float(r[k]) for r in rs if r[k]]
+    print(c, len(rs),'runs; ON', sum(r['class_ab']=='ON' for r in rs), 'err', sum(bool(r['error']) for r in rs),
+      '| en_hv/DVDD %.3g..%.3g, ipad end %.3g..%.3g A, iring end %.3g..%.3g A, iring peak %.3g A'%(min(float(r['enhv_end'])/float(r['dvdd']) for r in rs),max(float(r['enhv_end'])/float(r['dvdd']) for r in rs),min(f('ipad_end')),max(f('ipad_end')),min(f('iring_end')),max(f('iring_end')),max(f('iring_max'))))
+EOF
+```
+
+</details>
+
+*[Look for the output pad's extracted netlist on migration (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git fetch -q origin migration && git log --oneline -3 FETCH_HEAD && git ls-tree -r --name-only FETCH_HEAD | grep -i -E 'IOPadDiff2Single.*(pex|extract|\.ext|lvs|layout/).*(spice|spc|cir)$|l2_output_pad.*(pex|ext)' | head -20
+```
+
+</details>
+
+*[Look for PEX files and the shifter primitive netlists (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree -r --name-only FETCH_HEAD | grep -i -E 'pex|_ext|extract|netcap' | grep -i -E 'Diff2Single|l2_output' | head; git show FETCH_HEAD:macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_lsp.spice | head -20; git show FETCH_HEAD:macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/d2s_lsn.spice | head -20
+```
+
+</details>
+
+*[Fetch the PEX netlist and the layout session's simulation script (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /home/user/work/pex && cd /home/user/work/pex && for f in macros/gf180mcu_IOPadDiff2Single/verification/pex/gf180mcu_IOPadDiff2Single.pex.spice macros/gf180mcu_IOPadDiff2Single/verification/pex/pex_wrapped.spice scripts/l2_output_pad/sim_extracted.py; do git -C /home/user/gf180_cm_ip__single2diff2single show FETCH_HEAD:$f > $(basename $f); done; wc -l *; grep -n '^\.subckt' *.spice | head; sed -n 1,40p sim_extracted.py
+```
+
+</details>
+
+*[Find the shifter nodes and capacitors in the PEX netlist (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && grep -c '^C' gf180mcu_IOPadDiff2Single.pex.spice; grep -o -i -E '\b[a-z_0-9./]*(s1n|net1|s2n|ls_in[np]|en_hv|en_b)[a-z_0-9./]*' gf180mcu_IOPadDiff2Single.pex.spice | sort | uniq -c | head -20; grep -n -i 'cap_nmos\|^X.*cap' gf180mcu_IOPadDiff2Single.pex.spice | head -3; grep -n 'std_inv\|inv_2\|^\.include' gf180mcu_IOPadDiff2Single.pex.spice | head
+```
+
+</details>
+
+*[Sum the parasitic caps on the latch nodes and list their devices (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && python3 - <<'EOF'
+import re
+t=re.sub(r'\n\+',' ',open('gf180mcu_IOPadDiff2Single.pex.spice').read())
+cap={}
+for l in t.splitlines():
+    if l.startswith('C'):
+        tok=l.split(); a,b=tok[1],tok[2]; v=tok[3]
+        m=re.match(r'([\d.eE+-]+)([fpn]?)',v); x=float(m.group(1))*{'f':1e-15,'p':1e-12,'n':1e-9,'':1}[m.group(2)]
+        for n,o in ((a,b),(b,a)):
+            cap.setdefault(n,{}); cap[n][o]=cap[n].get(o,0)+x
+for n in ('ls_s1n','ls_net1','ls_s2n','ls_inn','ls_inp'):
+    d=cap.get(n,{})
+    print(n,'total %.2f fF'%(sum(d.values())*1e15), {k:round(v*1e15,2) for k,v in sorted(d.items(),key=lambda x:-x[1])[:6]})
+for l in t.splitlines():
+    if re.search(r'\bls_(s1n|net1)\b',l) and not l.startswith('C'): print(l[:140])
+EOF
+```
+
+</details>
+
+*[List the device models the PEX netlist uses (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && grep -E '^X' gf180mcu_IOPadDiff2Single.pex.spice | awk '{print $NF}' | grep -v '=' | sort | uniq -c; grep -E '^X' gf180mcu_IOPadDiff2Single.pex.spice | grep -v -E 'nfet_06v0|pfet_06v0|cap_nmos|ppolyf' | awk '{for(i=1;i<=NF;i++) if($i ~ /^(nfet|pfet|ppolyf|diode|cap|gf180|std)/) print $i}' | sort | uniq -c; grep -c '^D' gf180mcu_IOPadDiff2Single.pex.spice; grep -E '^D' gf180mcu_IOPadDiff2Single.pex.spice | awk '{print $4}' | sort | uniq -c
+```
+
+</details>
+
+*[Run the ramp cases on the layout's extracted netlist (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/scripts && python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a="""def main():
+    if os.environ.get('KICK_SWEEP'):
+        return kick_sweep()"""
+b='''def pex_ramp(pex):
+    """The ramp cases on l2-output-pad's extracted netlist (flat, Magic; DVSS = VSS; Miller caps made linear as above).
+    That layout predates the polarity swap, but with VDD off both shifter inputs are low, so the power-up state of the
+    cross-coupled pair (ls_s1n high or low) is the same in both polarities: ls_s1n high = disabled since the swap
+    (enabled in the extracted, old polarity). Writes powerup_ls_pex.csv."""
+    d0 = tempfile.mkdtemp(prefix='pu_pex_', dir=S.RUNROOT if os.path.isdir(S.RUNROOT) else None)
+    t = open(pex).read()
+    name = re.search(r"^\\.subckt\\s+(\\S+)", t, re.M).group(1)
+    ports = re.search(r"^\\.subckt\\s+\\S+(.*?)\\n(?!\\+)", t, re.M | re.S).group(1).replace("\\n+", " ").split()
+    t = re.sub(r"(^\\.(subckt|ends)\\s+)%s\\b" % name, r"\\1pex_top", t, flags=re.M)
+    caps = iter(CM.values())
+    t = re.sub(r"^(X\\S+) (\\S+) (\\S+) cap_nmos_06v0_b[^\\n]*$", lambda m: f"C{m.group(1)[1:]} {m.group(2)} {m.group(3)} {next(caps)}p", t, flags=re.M)
+    conn = " ".join({"PAD": "pad"}.get(p, p) for p in ports)
+    top = os.path.join(d0, 'pex_linc.spice')
+    open(top, 'w').write(t + f"\\n.subckt gf180mcu_IOPadDiff2Single DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b\\n"
+                         f"Xe {conn} pex_top\\n.ends gf180mcu_IOPadDiff2Single\\n")
+    rows = []
+    for (m, tt) in CORNERS:
+        for v in (3.0, 5.5):
+            for tr in (1e-6, 100e-6):
+                dk = deck('ramp', v, tr, top, m, tt)
+                dk = re.sub(r"^\\.include .*netlist/source/.*$", "", dk, flags=re.M)   # the flat PEX needs no source cells
+                dk = dk.replace('X1.', 'X1.Xe.')
+                dk = dk.replace('echo $&enhv_end', 'meas tran s1n_end find v(X1.Xe.ls_s1n) at=%g\\necho $&s1n_end > s1n.txt\\necho $&enhv_end' % (tr + 40e-6))
+                d, out = S.run(dk, 'pu_pex')
+                try:
+                    s1 = float(open(os.path.join(d, 's1n.txt')).read().split()[0])
+                    vals = open(os.path.join(d, 'res.txt')).read().split()
+                    rows.append(dict(mos=m, temp=tt, dvdd=v, ramp_us=round(tr * 1e6, 3), ls_s1n_end=s1,
+                                     latch='s1n high (disabled after the swap)' if s1 > v / 2 else 's1n LOW (ENABLED after the swap)',
+                                     iring_end=float(vals[5]), error=''))
+                except Exception:
+                    rows.append(dict(mos=m, temp=tt, dvdd=v, ramp_us=round(tr * 1e6, 3), error=out[-300:].replace('\\n', ' ')))
+                print(rows[-1])
+    f = OUT.replace('.csv', '_pex.csv')
+    with open(f, 'w', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=['mos', 'temp', 'dvdd', 'ramp_us', 'ls_s1n_end', 'latch', 'iring_end', 'error'])
+        w.writeheader()
+        w.writerows(rows)
+    print('wrote', f)
+
+
+def main():
+    if os.environ.get('PEX'):
+        return pex_ramp(os.environ['PEX'])
+    if os.environ.get('KICK_SWEEP'):
+        return kick_sweep()'''
+assert a in s; s=s.replace(a,b,1)
+s=s.replace("Run: python3 powerup_ls.py; KICK_SWEEP=1","Run: python3 powerup_ls.py; PEX=<extracted .spice> python3 powerup_ls.py (powerup_ls_pex.csv); KICK_SWEEP=1")
+open(p,'w').write(s)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && PEX=/home/user/work/pex/gf180mcu_IOPadDiff2Single.pex.spice python3 powerup_ls.py 2>&1 | tail -22
+```
+
+</details>
+
+My include filter also stripped the slot reference's includes, which live in another macro's `netlist/source/`. Narrowing it to this pad's source folder.
+
+*[Rerun the extracted-netlist ramps with the corrected includes (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a='''                dk = re.sub(r"^\\.include .*netlist/source/.*$", "", dk, flags=re.M)   # the flat PEX needs no source cells'''
+b='''                dk = re.sub(r"^\\.include %s/.*$" % re.escape(S.SRC), "", dk, flags=re.M)   # the flat PEX needs no source cells
+                dk = re.sub(r"^\\.include .*std_inv_2_magic\\.spice$", "", dk, flags=re.M)'''
+assert a in s; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && PEX=/home/user/work/pex/gf180mcu_IOPadDiff2Single.pex.spice python3 powerup_ls.py 2>&1 | python3 -c "
+import sys,ast
+for l in sys.stdin:
+    if l.startswith('{'):
+        r=ast.literal_eval(l); print(r['mos'],r['temp'],r['dvdd'],r['ramp_us'],r.get('ls_s1n_end'),r.get('latch'),r.get('iring_end'),r.get('error','')[:150])
+    else: print(l.strip())"
+```
+
+</details>
+
+The renamed Miller caps clash with existing capacitor names in the PEX. Giving them unique names.
+
+*[Rerun the extracted-netlist ramps with unique cap names (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a='''lambda m: f"C{m.group(1)[1:]} {m.group(2)} {m.group(3)} {next(caps)}p"'''
+b='''lambda m: f"CMILL_{m.group(1)[1:]} {m.group(2)} {m.group(3)} {next(caps)}p"'''
+assert a in s; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && PEX=/home/user/work/pex/gf180mcu_IOPadDiff2Single.pex.spice python3 powerup_ls.py 2>&1 | python3 -c "
+import sys,ast
+for l in sys.stdin:
+    if l.startswith('{'):
+        r=ast.literal_eval(l); print(r['mos'],r['temp'],r['dvdd'],r['ramp_us'],r.get('ls_s1n_end'),r.get('latch'),r.get('iring_end'),r.get('error','')[:150])
+    else: print(l.strip())"
+```
+
+</details>
+
+The extracted‑netlist results look wrong. `ls_s1n` ends near half of DVDD (1.47 V at 3.0 V), which is no logic level for a latch, and every 100 µs run failed. I'm checking one case node by node.
+
+*[Find the PEX run folders (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -td /tmp/d2s_runs/pu_pex_* 2>/dev/null | head -2; python3 -c "import d2s_sim as S; print(S.RUNROOT)"; d=$(ls -td $(python3 -c "import d2s_sim as S; print(S.RUNROOT)")/pu_pex_*/ | head -1); ls $d | head; f=$(ls -td $(python3 -c "import d2s_sim as S; print(S.RUNROOT)")/pu_pex_* | head -1); echo $f
+```
+
+</details>
+
+*[Print the shifter nodes at the end of one PEX ramp (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/runs && d=$(ls -td pu_pex_*/ | sed -n 2p); ls -td pu_pex_*/ | wc -l; grep -l 'pwl(0 0 1e-06 3.0)' pu_pex_*/deck.spice | head -1; D=$(dirname $(grep -l 'pwl(0 0 1e-06 3.0)' pu_pex_*/deck.spice | head -1)); grep -n 'sm141064\|\.temp' $D/deck.spice | head -3; cp $D/deck.spice /home/user/work/pex/dbg.spice; cd /home/user/work/pex && sed -i 's#^echo \$&enhv_end.*#print v(X1.Xe.ls_inn) v(X1.Xe.ls_inp) v(X1.Xe.ls_net1) v(X1.Xe.ls_s1n) v(X1.Xe.ls_s2n) v(X1.Xe.en_hv) v(X1.Xe.en_b) v(VDD) v(en)\n&#' dbg.spice && grep -n 'print v(X1' dbg.spice && sed -i 's/^tran .*/tran 5e-9 41e-6 0 5e-9 uic/' dbg.spice && sed -i 's/^\(.*\)print v(X1.Xe.ls_inn)/print v(X1.Xe.ls_inn)/' dbg.spice && cp ../runs/$(basename $D)/.spiceinit . 2>/dev/null; timeout 300 ngspice -b dbg.spice 2>&1 | grep -E '^v\(|= ' | head -20
+```
+
+</details>
+
+*[Measure the shifter nodes at the end of the ramp (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && python3 - <<'EOF'
+s=open('dbg.spice').read()
+nodes=['ls_inn','ls_inp','ls_net1','ls_s1n','ls_s2n','en_hv','en_b']
+meas='\n'.join(f'meas tran m_{n} find v(X1.Xe.{n}) at=40e-6' for n in nodes)+'\nmeas tran m_ring find iring at=40e-6\nmeas tran m_vdd find v(VDD) at=40e-6'
+import re
+s=re.sub(r'^print v\(X1\.Xe\.ls_inn\).*$', meas, s, flags=re.M)
+open('dbg.spice','w').write(s)
+EOF
+ls -a /home/user/work/runs/pu_pex_0rnhrg8p/; cp /home/user/work/runs/pu_pex_0rnhrg8p/.spiceinit . ; grep -n 'pwl\|^tran' dbg.spice | head; timeout 300 ngspice -b dbg.spice 2>&1 | grep -E '^m_'
+```
+
+</details>
+
+*[Run the debug deck and show the log (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && timeout 300 ngspice -b dbg.spice > dbg.log 2>&1; echo exit $?; grep -i -E 'm_|error|abort|timestep' dbg.log | head -20; tail -5 dbg.log
+```
+
+</details>
+
+I grabbed a deck from the earlier failed attempt. Picking one from the last run.
+
+*[Measure the shifter nodes on a valid PEX deck (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/runs && D=$(grep -l 'pwl(0 0 1e-06 3.0)' $(grep -l 'sm141064.ngspice typical' $(grep -l 'pex_linc' pu_pex_*/deck.spice)) | xargs ls -t | head -1); echo $D; grep -c CMILL $(grep -o '/home[^ ]*pex_linc.spice' $D | head -1); cd /home/user/work/pex && python3 - "$D" <<'EOF'
+import sys,re
+s=open('/home/user/work/runs/'+sys.argv[1]).read()
+nodes=['ls_inn','ls_inp','ls_net1','ls_s1n','ls_s2n','en_hv','en_b']
+meas='\n'.join(f'meas tran m_{n} find v(X1.Xe.{n}) at=40e-6' for n in nodes)+'\nmeas tran m_ring find iring at=40e-6\n'
+s=s.replace('echo $&enhv_end', meas+'echo $&enhv_end',1)
+open('dbg.spice','w').write(s)
+EOF
+timeout 300 ngspice -b dbg.spice > dbg.log 2>&1; echo exit $?; grep -E '^m_' dbg.log
+```
+
+</details>
+
+*[Follow ls_s1n over 400 us and check the std cells' n-well (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && python3 - <<'EOF'
+import re
+s=open('dbg.spice').read()
+s=re.sub(r'^tran .*$','tran 50e-9 400e-6 0 50e-9 uic',s,flags=re.M)
+add='\n'.join(f'meas tran s1n_{t}u find v(X1.Xe.ls_s1n) at={t}e-6' for t in (2,10,40,100,200,400))
+add+='\n'+'\n'.join(f'meas tran s2n_{t}u find v(X1.Xe.ls_s2n) at={t}e-6' for t in (40,400))
+add+='\nmeas tran inn_400u find v(X1.Xe.ls_inn) at=400e-6\nmeas tran inp_400u find v(X1.Xe.ls_inp) at=400e-6\n'
+s=s.replace('echo $&enhv_end', add+'echo $&enhv_end',1)
+s=re.sub(r'^meas tran (\w+_end|m_\w+) find (.*) at=4.*$', lambda m: m.group(0), s, flags=re.M)
+open('dbg2.spice','w').write(s)
+EOF
+timeout 590 ngspice -b dbg2.spice > dbg2.log 2>&1; echo exit $?; grep -E '^(s1n|s2n|inn|inp)_' dbg2.log; grep -n -i 'std_inv\|VNW\|X.* pfet_03v3' /home/user/work/pex/gf180mcu_IOPadDiff2Single.pex.spice | head -6
+```
+
+</details>
+
+*[Follow the latch for 5 ms at tt 27 C and ff 125 C (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && D=/home/user/work/runs/$(cd /home/user/work/runs && grep -l 'pwl(0 0 1e-06 3.0)' $(grep -l 'pex_linc' pu_pex_*/deck.spice) | xargs grep -l 'sm141064.ngspice ff' | xargs grep -l '.temp 125' | xargs ls -t | head -1); echo $D; for src in /home/user/work/pex/dbg.spice $D; do python3 - "$src" <<'EOF'
+import sys,re
+s=open(sys.argv[1]).read()
+tag='tt27' if 'sm141064.ngspice typical' in s else 'ff125'
+s=re.sub(r'^tran .*$','tran 1e-6 5e-3 0 1e-6 uic',s,flags=re.M)
+s=re.sub(r'^meas tran .*$','',s,flags=re.M)
+s=re.sub(r'^echo .*$','',s,flags=re.M)
+add='\n'.join(f'meas tran s1n_{t} find v(X1.Xe.ls_s1n) at={t}' for t in ('40e-6','200e-6','1e-3','2e-3','5e-3'))
+add+='\n'+'\n'.join(f'meas tran out_{t} find v(X1.Xe.en_hv) at={t}' for t in ('40e-6','1e-3','2e-3','5e-3'))
+add+='\nmeas tran inn_5ms find v(X1.Xe.ls_inn) at=5e-3\n'
+s=s.replace('.endc', add+'\n.endc',1)
+open(f'long_{tag}.spice','w').write(s)
+EOF
+done; ls long_*; (timeout 590 ngspice -b long_tt27.spice > long_tt27.log 2>&1 &  timeout 590 ngspice -b long_ff125.spice > long_ff125.log 2>&1; wait); for f in long_tt27 long_ff125; do echo == $f; grep -E '^(s1n|out|inn)_' $f.log; done
+```
+
+</details>
+
+*[Measure the cross-conduction current of the inverter after the latch (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && python3 - <<'EOF'
+import re
+s=open('long_tt27.spice').read()
+s=re.sub(r'^tran .*$','tran 1e-6 100e-6 0 1e-6 uic',s,flags=re.M)
+s=re.sub(r'^meas tran .*$','',s,flags=re.M)
+s=s.replace('.control\n','.control\nsave all @m.x1.xe.x198.m0[id] @m.x1.xe.x221.m0[id] @m.x1.xe.x13.m0[id] @m.x1.xe.x194.m0[id]\n',1)
+s=s.replace('.endc','meas tran ixm4a find @m.x1.xe.x198.m0[id] at=100e-6\nmeas tran ixm4b find @m.x1.xe.x221.m0[id] at=100e-6\nmeas tran ixm3a find @m.x1.xe.x13.m0[id] at=100e-6\nmeas tran ixm3b find @m.x1.xe.x194.m0[id] at=100e-6\nmeas tran s1n find v(X1.Xe.ls_s1n) at=100e-6\n.endc',1)
+open('shoot.spice','w').write(s)
+EOF
+timeout 300 ngspice -b shoot.spice > shoot.log 2>&1; grep -E '^(ixm|s1n)' shoot.log; grep -i error shoot.log | head -3
+```
+
+</details>
+
+*[Rerun the cross-conduction measurement inside the interval (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/pex && sed -i 's/at=100e-6/at=99e-6/g' shoot.spice && timeout 300 ngspice -b shoot.spice > shoot.log 2>&1; grep -E '^(ixm|s1n)' shoot.log; grep -i 'error' shoot.log | head -3
+```
+
+</details>
+
+*[Read the log of a failed 100 us PEX ramp (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/runs && D=$(grep -l 'pwl(0 0 0.0001 3.0)' $(grep -l 'CMILL' $(grep -o -l 'pex_linc' pu_pex_*/deck.spice) 2>/dev/null) 2>/dev/null | head -1); [ -z "$D" ] && D=$(grep -l 'pwl(0 0 0.0001 3.0)' $(grep -l pex_linc pu_pex_*/deck.spice) | xargs ls -t | head -1); echo $D; grep -i -E 'error|timestep|out of interval|abort' $(dirname $D)/ngspice.log | head -5; tail -3 $(dirname $D)/ngspice.log
+```
+
+</details>
+
+*[Run the extracted netlist for 2 ms, with and without the trial keeper (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/scripts && python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a=s[s.index("                dk = deck('ramp', v, tr, top, m, tt)"):s.index("                d, out = S.run(dk, 'pu_pex')")]
+b='''                dk = deck('ramp', v, tr, top, m, tt)
+                dk = re.sub(r"^\\.include %s/.*$" % re.escape(S.SRC), "", dk, flags=re.M)   # the flat PEX needs no source cells
+                dk = re.sub(r"^\\.include .*std_inv_2_magic\\.spice$", "", dk, flags=re.M)
+                dk = dk.replace('X1.', 'X1.Xe.')
+                # 2 ms: with VDD off the latch node is set by leakage and drifts for about 1 ms (POWERUP_LS.md)
+                T = tr + 2e-3
+                dk = re.sub(r"^tran .*$", f"tran 1e-6 {T} 0 1e-6 uic", dk, flags=re.M)
+                dk = re.sub(r"at=[0-9.e+-]+", f"at={0.999 * T}", dk)
+                dk = dk.replace('echo $&enhv_end', f'meas tran s1n_end find v(X1.Xe.ls_s1n) at={0.999 * T}\\n'
+                                f'meas tran s1n_40u find v(X1.Xe.ls_s1n) at={tr + 40e-6}\\n'
+                                f'meas tran out_40u find v(X1.Xe.en_hv) at={tr + 40e-6}\\n'
+                                'echo $&s1n_end $&s1n_40u $&out_40u > s1n.txt\\necho $&enhv_end')
+'''
+s=s.replace(a,b)
+a='''                    s1 = float(open(os.path.join(d, 's1n.txt')).read().split()[0])
+                    vals = open(os.path.join(d, 'res.txt')).read().split()
+                    rows.append(dict(mos=m, temp=tt, dvdd=v, ramp_us=round(tr * 1e6, 3), ls_s1n_end=s1,
+                                     latch='s1n high (disabled after the swap)' if s1 > v / 2 else 's1n LOW (ENABLED after the swap)',
+                                     iring_end=float(vals[5]), error=''))'''
+b='''                    s1, s40, o40 = (float(x) for x in open(os.path.join(d, 's1n.txt')).read().split()[:3])
+                    vals = open(os.path.join(d, 'res.txt')).read().split()
+                    out_end = float(vals[0])   # X1.Xe.en_hv = the shifter's output in the extracted (old) wiring
+                    rows.append(dict(mos=m, temp=tt, dvdd=v, ramp_us=round(tr * 1e6, 3), ls_s1n_40us=s40, out_40us=o40,
+                                     ls_s1n_end=s1, out_end=out_end,
+                                     after_swap='disabled' if out_end > v / 2 else 'ENABLED', error=''))'''
+assert a in s; s=s.replace(a,b)
+s=s.replace("fieldnames=['mos', 'temp', 'dvdd', 'ramp_us', 'ls_s1n_end', 'latch', 'iring_end', 'error']",
+            "fieldnames=['mos', 'temp', 'dvdd', 'ramp_us', 'ls_s1n_40us', 'out_40us', 'ls_s1n_end', 'out_end', 'after_swap', 'error']")
+a='''    conn = " ".join({"PAD": "pad"}.get(p, p) for p in ports)'''
+b='''    if os.environ.get('LS_VARIANT') == 'keep':
+        # TRIAL ONLY: the held keeper (weak pull-up on ls_s1n) added to the extracted netlist (DVSS = VSS there)
+        t = t.replace('.ends pex_top', 'XKP ls_s1n VSS DVDD DVDD pfet_06v0 w=0.5u l=50u nf=1\\n.ends pex_top', 1)
+    conn = " ".join({"PAD": "pad"}.get(p, p) for p in ports)'''
+assert a in s; s=s.replace(a,b)
+s=s.replace("    f = OUT.replace('.csv', '_pex.csv')","    f = OUT.replace('.csv', '_pex.csv') if 'keep' not in OUT else OUT.replace('_keep.csv', '_pex_keep.csv')")
+s=s.replace('''    (enabled in the extracted, old polarity). Writes powerup_ls_pex.csv."""''','''    (enabled in the extracted, old polarity). Runs 2 ms (the undriven node drifts by leakage). Writes
+    powerup_ls_pex.csv (with LS_VARIANT=keep: the held keeper added, powerup_ls_pex_keep.csv)."""''')
+open(p,'w').write(s)
+EOF
+grep -n "pex_keep\|'.ends pex_top'" powerup_ls.py | head; export PDK_ROOT=/foss/pdks PDK=gf180mcuD && (PEX=/home/user/work/pex/gf180mcu_IOPadDiff2Single.pex.spice python3 powerup_ls.py > /home/user/work/pu_pex.log 2>&1 & LS_VARIANT=keep PEX=/home/user/work/pex/gf180mcu_IOPadDiff2Single.pex.spice python3 powerup_ls.py > /home/user/work/pu_pex_keep.log 2>&1; wait); tail -1 /home/user/work/pu_pex.log /home/user/work/pu_pex_keep.log 2>&1 | grep wrote
+```
+
+</details>
+
+*[Show the end of both PEX run logs (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+tail -3 /home/user/work/pu_pex.log; tail -3 /home/user/work/pu_pex_keep.log
+```
+
+</details>
+
+The keeper and no‑keeper runs ended identically, which suggests the keeper never got inserted. Checking the extracted file's `.ends` line.
+
+*[Check whether the trial keeper was added (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n '^\.ends' /home/user/work/pex/gf180mcu_IOPadDiff2Single.pex.spice; f=$(ls -td /home/user/work/runs/pu_pex_*/ | head -1); grep -c XKP $f/pex_linc.spice 2>/dev/null; ls -td /home/user/work/runs/pu_pex_*/ | head -3; for d in $(ls -td /home/user/work/runs/pu_pex_*/ | head -4); do ls $d; done | sort | uniq -c | head
+```
+
+</details>
+
+Confirmed: the file ends with a bare `.ends`, so the keeper was never inserted and the keeper CSV is invalid. Fixing the insertion and rerunning the keeper trial.
+
+*[Rerun the keeper trial and tabulate both PEX results (in the cloud container; 44 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd macros/gf180mcu_IOPadDiff2Single/scripts && python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a="""        t = t.replace('.ends pex_top', 'XKP ls_s1n VSS DVDD DVDD pfet_06v0 w=0.5u l=50u nf=1\\n.ends pex_top', 1)"""
+b="""        t, k = re.subn(r"^\\.ends\\b.*$", "XKP ls_s1n VSS DVDD DVDD pfet_06v0 w=0.5u l=50u nf=1\\n.ends pex_top", t, count=1, flags=re.M)
+        assert k == 1, 'no .ends in the extracted netlist'"""
+assert a in s; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && LS_VARIANT=keep PEX=/home/user/work/pex/gf180mcu_IOPadDiff2Single.pex.spice python3 powerup_ls.py > /home/user/work/pu_pex_keep.log 2>&1; grep -c XKP $(ls -td /home/user/work/runs/pu_pex_*/ | sed -n '1,40p' | while read d; do [ -f $d/pex_linc.spice ] && echo $d/pex_linc.spice; done | head -1); tail -1 /home/user/work/pu_pex_keep.log; python3 - <<'EOF'
+import csv
+for f in ('powerup_ls_pex.csv','powerup_ls_pex_keep.csv'):
+    rows=list(csv.DictReader(open('../verification/sim/results/'+f)))
+    print('==',f, len(rows),'runs; ENABLED after swap:', sum(r['after_swap']=='ENABLED' for r in rows), 'errors', sum(bool(r['error']) for r in rows))
+    for r in rows:
+        print('  %-7s %4s %s V %6s us  s1n@40us %.3g  out@40us %.3g  s1n@end %.3g  out@end %.3g  -> %s'%(r['mos'],r['temp'],r['dvdd'],r['ramp_us'],float(r['ls_s1n_40us'] or 'nan'),float(r['out_40us'] or 'nan'),float(r['ls_s1n_end'] or 'nan'),float(r['out_end'] or 'nan'),r['after_swap']))
+EOF
+```
+
+</details>
+
+*[Write up the VDD-return and PEX results, commit and push (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd ../verification/sim/results && python3 - <<'EOF'
+p='POWERUP_LS.md'; s=open(p).read()
+a="**Margin of the power-up state.**"
+add='''**VDD comes back** (`vddback0` / `vddback1` in `powerup_ls.csv`, all corners, DVDD 3.0 / 5.5 V): enabled, VDD and
+en_3v3 off at 20 us, VDD back at 60 us. With en_3v3 = 0 the pad is disabled again in 10 / 10 (en_hv <= 1e-8 x DVDD,
+ring 10 .. 23 nA at 100 us, peak after the return 0.67 uA); with en_3v3 = 1 it is enabled in 10 / 10 (pad 1.12 V,
+ring 1.23 .. 1.33 mA). The shifter follows the command once VDD is back.
+
+**On the extracted layout** (`powerup_ls_pex.csv`; l2-output-pad's `verification/pex/gf180mcu_IOPadDiff2Single.pex.spice`
+from migration at 3b7568e, Magic, DVSS = VSS; Miller caps linear; 2 ms per run). The layout predates the swap, but with
+VDD off both shifter inputs are dead, so the latch powers up the same in both wirings; the table reads its output as
+the swapped design would. The latch nodes carry more parasitic capacitance on ls_s1n than on ls_net1 (26.4 against
+15.0 fF in total; to VSS 6.44 against 2.62 fF), more than the 2 .. 5 fF flip point above. Result: the pair resolves with
+ls_net1 HIGH, and ls_s1n is left undriven (XM1 is off with VDD down), its level set by leakage:
+
+| corner | ls_s1n after 2 ms (DVDD 3.0 / 5.5 V) | pad after the swap |
+|---|---|---|
+| tt 27 C, ss -40 C, ff -40 C | 1.39 .. 1.53 / 2.59 .. 2.79 V (mid-supply, still drifting) | disabled (the next inverter still reads it high) |
+| ss 125 C | 1.31 .. 1.34 / 2.45 .. 2.52 V | **ENABLED** (4 / 4) |
+| ff 125 C, 1 us ramp | 0 V within 200 us | **ENABLED** (2 / 2) |
+| ff 125 C, 100 us ramp | = DVDD | disabled |
+
+6 / 20 runs come up enabled. Where it comes up disabled, ls_s1n sits at mid-supply and the next inverter (XM4 / XM3)
+conducts through: 51 uA from DVDD at tt 27 C, 3.0 V (device currents at 99 us). So on the layout as drawn, the swap
+alone does not make the power-up state safe.
+
+**The keeper on the extracted layout** (`powerup_ls_pex_keep.csv`, trial: pfet 0.5 / 50 um from DVDD to ls_s1n, gate
+VSS, added to the extracted netlist): ls_s1n = DVDD and the pad disabled in 20 / 20, no mid-supply node.
+
+'''
+assert a in s; s=s.replace(a, add+a,1)
+open(p,'w').write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single && git status --short && git commit -qm "g2-output-pad POWERUP_LS: VDD-return cases (follows the command), extracted layout: swap alone comes up enabled in 6 / 20 (ss / ff 125 C) or leaves ls_s1n at mid-supply; keeper on the PEX 20 / 20 disabled
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1
 ```
 
 </details>

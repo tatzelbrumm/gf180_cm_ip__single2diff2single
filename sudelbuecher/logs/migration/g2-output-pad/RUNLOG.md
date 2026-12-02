@@ -151,3 +151,8 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   make en_hv. m1.py identical, sheets 0, enable set 36 / 36 unchanged, power-up over tt / ss / ff x -40 / 125 C: ramps
   off 20 / 20, VDD loss still latches on 10 / 10. Margin: 2 fF on ls_s1n keeps it off, 5 fF flips it on (needs the
   layout's PEX to confirm the sign). Commit ae7d3e2; reported.
+- VDD-return cases: the swapped shifter follows en_3v3 once VDD is back (10 / 10 each). Extracted layout (l2 PEX from
+  migration 3b7568e, 2 ms runs): ls_s1n carries 26.4 fF against ls_net1 15.0 fF; the latch resolves ls_net1 high and
+  leaves ls_s1n undriven: enabled after the swap in 6 / 20 (ss 125 C, ff 125 C fast ramp), mid-supply s1n with 51 uA
+  cross-conduction elsewhere. Keeper on the PEX: 20 / 20 disabled. Reported (bf931ca). Two of my bugs on the way: the
+  include filter dropped the OA reference; the keeper was not inserted (bare .ends): both fixed before the numbers.
