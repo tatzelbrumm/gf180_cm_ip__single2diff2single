@@ -46,8 +46,8 @@ XM3 X A vdd vdd pfet_05v0 L=0.50u W=2.00u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u'
 XM4 X A vss vss nfet_05v0 L=0.60u W=1.00u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
 + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 .ends
-* ls_up_fs from branch claude/l1-logic-macros, macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice (not yet on migration), sha256 327a95d0ed4ec842
-.subckt ls_up_fs vddh vss in out out_b
+* ls_up_fs from branch claude/l1-logic-macros, macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice (not yet on migration), sha256 0cc6df19910921e1
+.subckt ls_up_fs vddh vss in in_b out out_b
 XN1 x in vss vss nfet_06v0 W=1u L=1u nf=1
 XPL1 x vss l1 vddh pfet_06v0 W=0.5u L=20u nf=1
 XPL2 l1 vss l2 vddh pfet_06v0 W=0.5u L=20u nf=1
@@ -62,8 +62,10 @@ XPL10 l9 vss vddh vddh pfet_06v0 W=0.5u L=20u nf=1
 XPF x y vddh vddh pfet_06v0 W=0.5u L=5u nf=1
 XCX vddh x vddh vddh pfet_06v0 W=4u L=4u nf=1
 * inverters: pfet_06v0 2u/1u, nfet_06v0 1u/1u
-XI1P y x vddh vddh pfet_06v0 W=2u L=1u nf=1
+XI1P y x vddh vddh pfet_06v0 W=1u L=2u nf=1
 XI1N y x vss vss nfet_06v0 W=1u L=1u nf=1
+* XN2: the complementary input pulls y low on disable (fast disable); XI1P is weak so that XN2 wins
+XN2 y in_b vss vss nfet_06v0 W=2u L=1u nf=1
 XI2P out_b y vddh vddh pfet_06v0 W=2u L=1u nf=1
 XI2N out_b y vss vss nfet_06v0 W=1u L=1u nf=1
 XI3P out out_b vddh vddh pfet_06v0 W=2u L=1u nf=1

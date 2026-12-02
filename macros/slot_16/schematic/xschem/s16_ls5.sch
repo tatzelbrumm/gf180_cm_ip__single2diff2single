@@ -11,9 +11,15 @@ C {iopin.sym} -900 -580 0 1 {name=p3 lab=vss}
 C {iopin.sym} -900 -560 0 1 {name=p4 lab=in}
 C {iopin.sym} -900 -540 0 1 {name=p5 lab=out}
 C {iopin.sym} -900 -520 0 1 {name=p6 lab=out_b}
-C {ls_up_fs.sym} -500 -600 0 0 {name=XL}
-C {lab_pin.sym} -500.0 -650.0 0 0 {name=l1 sig_type=std_logic lab=vdd5}
+C {std_inv_2.sym} -500 -600 0 0 {name=XI}
+C {lab_pin.sym} -500.0 -650.0 0 0 {name=l1 sig_type=std_logic lab=vdd3}
 C {lab_pin.sym} -500.0 -550.0 0 0 {name=l2 sig_type=std_logic lab=vss}
-C {lab_pin.sym} -570.0 -610.0 0 0 {name=l3 sig_type=std_logic lab=in}
-C {lab_pin.sym} -430.0 -610.0 0 0 {name=l4 sig_type=std_logic lab=out}
-C {lab_pin.sym} -430.0 -590.0 0 0 {name=l5 sig_type=std_logic lab=out_b}
+C {lab_pin.sym} -560.0 -610.0 0 0 {name=l3 sig_type=std_logic lab=in}
+C {lab_pin.sym} -440.0 -610.0 0 0 {name=l4 sig_type=std_logic lab=in_b}
+C {ls_up_fs.sym} -200 -600 0 0 {name=XL}
+C {lab_pin.sym} -200.0 -650.0 0 0 {name=l5 sig_type=std_logic lab=vdd5}
+C {lab_pin.sym} -200.0 -550.0 0 0 {name=l6 sig_type=std_logic lab=vss}
+C {lab_pin.sym} -270.0 -610.0 0 0 {name=l7 sig_type=std_logic lab=in}
+C {lab_pin.sym} -270.0 -590.0 0 0 {name=l8 sig_type=std_logic lab=in_b}
+C {lab_pin.sym} -130.0 -610.0 0 0 {name=l9 sig_type=std_logic lab=out}
+C {lab_pin.sym} -130.0 -590.0 0 0 {name=l10 sig_type=std_logic lab=out_b}

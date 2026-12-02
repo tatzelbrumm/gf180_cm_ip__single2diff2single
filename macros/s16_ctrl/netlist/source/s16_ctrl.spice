@@ -5,7 +5,7 @@
 * macros/slot_7/netlist/source/slot_7.spice) plus the reference select. Every cell is from the glue library macros/glue
 * (session l1-logic-macros); no logic cell is designed here:
 *   std_inv_2 (VDD VSS A Y), std_nand2_2 / std_nor2_2 (VDD VSS A B Y)  3.3 V gates on the slot's vdd_3v3
-*   ls_up_fs (vddh vss in out out_b)   fail-safe 3.3 V -> vdd_5v0 shifter: out = 0 whenever in is low or vdd_3v3 is off
+*   ls_up_fs (vddh vss in in_b out out_b) fail-safe 3.3 V -> vdd_5v0 shifter: out = 0 whenever in is low or vdd_3v3 is off
 *   xgate (ena_b vdd in out vss ena)   transmission gate on vdd_5v0, driven by one ls_up_fs per enable pair
 *   hv_inv_1 (vdd A X vss)             en_3v3 / en_3v3_b drivers on vdd_3v3, input from the 5 V domain
 * No latch shifter is left in the slot: with vdd_3v3 off and vdd_5v0 on every 5 V enable is 0 (cores off, switches
@@ -47,9 +47,11 @@ XORC vdd3 vss en_b x rc std_nor2_2
 XOOA vdd3 vss en_b bs oa std_nor2_2
 .ends s16_mode
 
-* --- 3.3 V -> 5 V shift with complementary outputs: the glue library's fail-safe shifter
+* --- 3.3 V -> 5 V shift with complementary outputs: the glue library's fail-safe shifter (ls_up_fs, complementary
+*     input since claude/l1-logic-macros 19fbd78: vddh vss in in_b out out_b); in_b from a std_inv_2 on vdd_3v3.
 .subckt s16_ls5 vdd3 vdd5 vss in out out_b
-XL vdd5 vss in out out_b ls_up_fs
+XI vdd3 vss in in_b std_inv_2
+XL vdd5 vss in in_b out out_b ls_up_fs
 .ends s16_ls5
 
 .subckt s16_ctrl vdd3 vdd5 vss enable d0 d1 d2 d3 d4 d5 d6

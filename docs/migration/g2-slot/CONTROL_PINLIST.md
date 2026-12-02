@@ -100,7 +100,8 @@ each). Supplies: `vdd3` = slot `vdd_3v3`, `vdd5` = slot `vdd_5v0`, `vss` = `vss_
 
 | Instance | Cell | Pins (pin = net) |
 | --- | --- | --- |
-| XL | `ls_up_fs` | vddh = `vdd5`, vss = `vss`, in = `in`, out = `out`, out_b = `out_b` |
+| XI | `std_inv_2` | VDD = `vdd3`, VSS = `vss`, A = `in`, Y = `in_b` |
+| XL | `ls_up_fs` | vddh = `vdd5`, vss = `vss`, in = `in`, in_b = `in_b`, out = `out`, out_b = `out_b` |
 
 ## Cell count
 
@@ -108,7 +109,7 @@ each). Supplies: `vdd3` = slot `vdd_3v3`, `vdd5` = slot `vdd_5v0`, `vss` = `vss_
 | --- | --- |
 | `hv_inv_1` | 2 |
 | `ls_up_fs` | 8 |
-| `std_inv_2` | 7 |
+| `std_inv_2` | 15 |
 | `std_nand2_2` | 8 |
 | `std_nor2_2` | 7 |
 | `xgate` | 10 |
