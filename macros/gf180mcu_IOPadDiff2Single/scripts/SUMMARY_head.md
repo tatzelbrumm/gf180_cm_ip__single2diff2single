@@ -45,6 +45,14 @@ split tails, 150 kOhm `ppolyf_u_1k_6p0`), tails 20/4 nf 2 (L 4 um, coordinator d
   replica legs give I_Q about 200 uA with 10 uA stacks.
 - Miller capacitors `cap_nmos_06v0_b` 20 x 20 um (accumulation, n-well terminals free); feedback tap `vfb` = the pad's
   protected node `ana`.
+- **New (2026-12-02): enable sequencing `en_delay` (XED).** A starved inverter on the tree's `vbp` (2 / 4 um PMOS,
+  about 0.5 uA) charges a 10 x 10 um nfet gate capacitor; two inverters square it into `en_hvd` / `en_bd`. The
+  output-gate clamps SA / SB **and** the class-AB clamps SABP / SABN are released on the delayed enable, after the
+  bias tree has settled; disable acts at once. Without it the pad dipped by up to 450 mV on enable (b rose before a
+  fell while the tree settled); releasing SA / SB alone made it jump by 1.8 V (ABN bridges `a` to the clamped `b`).
+- **New: XTDI** pulls `iref` to DVSS when disabled, so a slot leg that is still on has a path (the deck's ideal
+  5 uA drove the open node to 73 kV).
+- Both are listed for the layout in `docs/migration/g2-output-pad/BACKANNOTATION.md`.
 - Sizes: `docs/migration/g2-output-pad/DEVICES.md` (generated). Area: about 12900 um2 against about 7960 um2 free;
   decision basis in `docs/migration/g2-output-pad/AREA_OPTIONS.md`.
 
@@ -77,8 +85,9 @@ Numbers from `verification/sim/results/` (CSV per group, `scripts/accept.py <gro
 | 2 | output range at 3.0 / 3.3 / 5.0 / 5.5 V | state | linear (vref 1.0 V): 0.31 .. 1.69 / 0.05 .. 2.01 / 0.03 .. 2.05 / 0.03 .. 2.09 V; full overdrive into 1 kOhm: 0.03 .. 2.90 / 0.03 .. 3.20 / 0.02 .. 2.36 / 0.02 .. 2.86 V (at 5 V the high end is limited by the input common mode at vref 1.0 V; with vref = DVDD / 2 the linear range is 1.55 .. 3.53 V at 5.0 V) | reported | drive.csv |
 | 3 | all corners and temperatures | | 180 joint runs, 0 errors | done | corners.csv |
 | 3 | mismatch Monte Carlo | gain, offset, I_Q | 60 + 60 runs: gain sigma 0.0003, **offset sigma 8.0 .. 8.2 mV** (IHP about 5), I_Q sigma 15 uA | reported | mc.csv |
-| 4 | tracking comparison | report | gain / BW / PM spread the same with both references; **I_Q 139 .. 302 uA and ring current up to 434 uA at 3.3 V with the tracking reference vs 191 .. 212 uA / <= 310 uA with 5 uA** | reported; fails I_Q and ring limits at extreme joint corners (open problem 3) | track.csv |
-| 5 | g1-test-decks deck | its limits | see "Acceptance deck" below | | results/design/summary.md |
+| 4 | tracking comparison, three references | report | at 3.3 V over 45 joint corners: **slot OA reference (oa_core_pd + bias_dist_pd) I_Q 169 .. 252 uA, ring 252 .. 367 uA**; resistor stand-in 146 .. 302 / 219 .. 434 uA; ideal 5 uA 197 .. 212 / 293 .. 310 uA. Gain / BW the same with all three | **pass with the OA reference**; the stand-in exceeds at extreme corners (open problem 3) | track_oa.csv, track.csv |
+| 5 | g1-test-decks deck | its limits | see "Acceptance deck" below: every row passes | pass | verification/acceptance/results/design/summary.md |
+| - | enable transient (deck) | t_on <= 5 us, glitch within +-400 mV | t_on 1.04 .. 1.40 us, glitch -255 .. +150 mV with en_delay (was -450 mV without) | pass | results/linc_dly |
 | - | Miller capacitance over the output swing | state | CMA 0.71 .. 0.86 pF; CMB 0.17 .. 0.85 pF (drops when the pad falls below `b` ~ 0.8 V); PM at 100 pF stays >= 77 deg over the swing (tt) | reported | cmiller.json |
 | - | known weak points | numbers | 3.0 V range: above; 1 nF: PM 34 .. 41 deg; **PSRR at 100 kHz 24.7 .. 25.5 dB** (IHP 31 dB), 61 .. 65.5 dB at 1 kHz | reported | loads.csv, psrr.csv |
 | - | sheets = source netlists | 0 mismatches | xschem netlist of every sheet compared device by device: MISMATCHES 0 | pass | `scripts/check_sheets.py` |
@@ -87,7 +96,9 @@ Numbers from `verification/sim/results/` (CSV per group, `scripts/accept.py <gro
 
 1. **Area:** about 12900 um2 against about 7960 um2 free (DEVICES.md, AREA_OPTIONS.md); owner decision pending.
 2. **Offset:** mismatch sigma 8 mV at the output (the PMOS pairs 20/1 in 6 V oxide). Larger pairs cost area.
-3. **Tracking:** with iref following the unit resistor, I_Q spreads 139 .. 302 uA (outside 150 .. 300 uA in 10 of 90
+3. **Tracking (resolved with the slot's reference):** with the slot's OA reference the I_Q and ring limits hold at
+   every joint corner (169 .. 252 uA, ring <= 367 uA at 3.3 V; `track_oa.csv`). What follows is the stand-in case.
+   With iref following the unit resistor, I_Q spreads 139 .. 302 uA (outside 150 .. 300 uA in 10 of 90
    joint cases: 139 .. 149 uA at res ss / -40 C, 302 uA at res ff / 125 C), with 5 uA ideal 191 .. 212 uA. The output stage's I_Q scales with iref; gain, BW and PM do not depend on
    it noticeably. The design principle (reference tracks the pad) holds for the loop, not for I_Q.
    **Ring current too:** with the tracking reference the ring current at 3.3 V is 219 .. 434 uA (limit 400 uA), with
@@ -119,7 +130,17 @@ Numbers from `verification/sim/results/` (CSV per group, `scripts/accept.py <gro
 9. **Layout integration:** the whole amplifier is going into the 155 um wide pad (session l2-output-pad); its
    back-annotation (with a redrawn level shifter, the circuit of level_shift_5v) is to be taken into the schematic when
    it arrives. The area numbers of DEVICES.md / AREA_OPTIONS.md refer to the 75 um pad.
-10. The draft sheets are connectivity-exact but in label style; a hand-tidied drawing is not done. The October 03v3 CACE
+10. **Simulator limit:** the PDK's `cap_nmos_06v0_b` (an expression capacitor) stalls ngspice 47 in every transient
+   of the deck ("timestep too small"); the transient parameters (enable, tran, thd) run on the model `linc` with
+   linear Miller caps of the MOS caps' value at vd = 0 (`verification/acceptance/make_model_linc.py`,
+   `verification/acceptance/results/README.md`). DC, AC and noise run with the MOS caps. The transient behaviour
+   with the real voltage-dependent caps is therefore not simulated; the C variation over swing is stated
+   (cmiller.json).
+11. **Deck templates changed** (in this pad's copy, `verification/acceptance/templates/src/`): probe multipliers for
+   the output fingers, tracking AC before its DC sweeps and sweeps outward from 0, drive sweeps outward from 0,
+   abstol 1e-12 / rshunt 1e12 in drive / pd / fault. No limit changed. Reason for each in the template comments;
+   g1-test-decks to take them over for the other decks if it agrees.
+12. The draft sheets are connectivity-exact but in label style; a hand-tidied drawing is not done. The October 03v3 CACE
    templates in `verification/cace/` place the old symbol and are superseded.
 
 ## Rerun everything
@@ -132,8 +153,21 @@ for g in corners loads off stress float psrr vref mc drive track; do python3 acc
 python3 cmiller.py; python3 summarize.py         # results/summary.md
 python3 gen_devices_md.py                        # docs/migration/g2-output-pad/DEVICES.md
 python3 gen_sheets.py && python3 gen_tb.py && python3 check_sheets.py
-cd ../../.. && python3 scripts/acceptance/run_deck.py \
-    macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml --model design
+cd ../verification/acceptance && python3 make_model_linc.py && cd ../../../..
+D=macros/gf180mcu_IOPadDiff2Single/verification/acceptance/gf180mcu_IOPadDiff2Single.yaml
+R="python3 scripts/acceptance/run_deck.py $D -j 2"
+$R --model design --tag p1b -p dc_3v3_params dc_3v0_params dc_5v0_params dc_iref_params range_params mm_params
+$R --model design --tag p1  -p ac_params ac_load_params ac_1nF_params   # (p1 also ran the DC groups, superseded by p1b)
+$R --model linc   --tag p2l -p tran_params thd_params
+$R --model design --tag p2  -p noise_params
+$R --model design --tag p2c -p drive_3v3_params drive_5v0_params
+$R --model design --tag p2d -p pd_3v3_params pd_5v0_params
+$R --model linc   --tag dly -p enable_3v3_params enable_5v0_params
+$R --model design --tag p3b -p fault_params
+$R --model design --tag p3  -p track_ideal_3v3_params track_ref_3v3_params
+$R --model design --tag p4  -p track_ideal_5v0_params track_ref_5v0_params
+python3 macros/gf180mcu_IOPadDiff2Single/verification/acceptance/combine_summary.py   # results/design/summary.md
 ```
-Run times on 4 cores: corners about 20 min, vref about 40 min, track about 30 min (background commands are stopped
+Each deck part fits in a 2-hour background job (drive is the slowest: about 9 min per run). Run times on 4 cores:
+corners about 20 min, vref about 40 min, track about 30 min (background commands are stopped
 after 30 min unless given a longer timeout).
