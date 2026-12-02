@@ -142,3 +142,8 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   VDD 15 pA. d2s_mpdda_pd.sch had been stale since 2533d14 (SABP / SABN on en_hv / en_b), redrawn. Deck rerun of DC / pd /
   enable: 1 Fail, mm Vos_out 21.3 mV (30 samples, sigma 8.6 mV; mc.csv sigma 8.2 mV over 120 runs): statistical, limit
   untouched, options sent to the coordinator. Commit 3e524f8.
+- Coordinator: level_shift_5v comes up HIGH (l1-logic-macros e67fee0). powerup_ls.py (tt 27 C, linc, OA iref, vref 1.12 V
+  held): with VDD off the pad comes up ENABLED on every ring ramp (1 / 100 us, 3.3 / 5.0 V), pad 1.12 V / 1.12 mA, ring
+  1.27 mA; VDD loss while enabled latches it ON. Trials on temporary copies: polarity swap fixes power-up only; swap +
+  weak pull-up on ls_s1n (pfet 0.5 / 50) fixes both (keeper 0.3 .. 1.4 uA only while enabled); a pull-down keeper in
+  the original polarity fails. Recommended swapkeep; no circuit change until the coordinator answers (b23ba54).

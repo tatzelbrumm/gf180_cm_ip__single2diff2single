@@ -8,7 +8,7 @@ Session `session_01XU3KH5Q76xzib2yN8ogsoQ`, Claude (configured model `Opus`; the
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 11:43; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 14:21; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -10969,5 +10969,323 @@ Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git 
 </details>
 
 Both layout items are in, committed and pushed as 3e524f8. I'm reporting to the coordinator now, including one deck row that now fails.
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Update run log, export redacted chat log, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md <<'EOF'
+- l2-output-pad back-annotation items 1 / 2 (coordinator): real level shifter (glue std_inv_2 x 2 on VDD + level_shift_5v
+  in 6 V devices) for ls_ideal, d2s_sp2k resistor body on DVSS. m1.py identical; check_sheets 0; op: en_hv = DVDD / 0,
+  VDD 15 pA. d2s_mpdda_pd.sch had been stale since 2533d14 (SABP / SABN on en_hv / en_b), redrawn. Deck rerun of DC / pd /
+  enable: 1 Fail, mm Vos_out 21.3 mV (30 samples, sigma 8.6 mV; mc.csv sigma 8.2 mV over 120 runs): statistical, limit
+  untouched, options sent to the coordinator. Commit 3e524f8.
+EOF
+f=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl $f "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus >/dev/null && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $f && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (layout back-annotation 1 / 2), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short
+```
+
+</details>
+
+I've taken both layout items into the schematic and netlist. The typical results didn't move, but one acceptance‑deck row now fails: the mismatch offset reaches 21.3 mV against the ±20 mV limit.
+
+**The changes** (pushed on `claude/g2-output-pad` as 3e524f8):
+- **Level shifter:** the behavioural `ls_ideal` is gone. In its place is the circuit the layout drew: two glue `std_inv_2` inverters on VDD, then `level_shift_5v` in 6 V devices with the layout's sizes.
+- **2 kΩ resistors:** their body terminal is now on DVSS instead of DVDD, matching the substrate in the layout.
+
+**Checks:**
+- **Typical results:** `m1.py` at 3.0 / 3.3 / 5.0 / 5.5 V prints the same numbers as before the change.
+- **Sheets:** they netlist back to the source with no mismatches.
+- **Operating point, enabled:** en_hv sits at DVDD.
+- **Operating point, disabled:** en_hv sits at 0 V. The 3.3 V supply draws 15 pA and the ring 0.14–0.28 nA.
+
+**The failing row:** the offset spread over 30 Monte Carlo samples is 8.6 mV (one sigma), so the ±20 mV limit sits at only about 2.4 sigma.
+- **Cause:** the level shifter isn't in the signal path. Its new devices change each sample's random draw, so this run's 30 samples happened to include one past 20 mV.
+- **Not a new problem:** my own 120‑run Monte Carlo already gives 8.2 mV and extremes of −21.1 / +24.2 mV; this is open problem 2. The earlier passes came from the same chance.
+- **Limit unchanged:** I sent the coordinator three options:
+  - state the limit statistically (this design doesn't meet ±20 mV at 3 sigma);
+  - enlarge the input pairs to lower the spread;
+  - record it as a known deviation.
+
+  That decision is theirs.
+
+**Stale sheet:** since commit 2533d14, the sheet for `d2s_mpdda_pd` still had two clamp transistors on the undelayed enable. The netlist, the layout and the enable tests (which run from the netlist) were right; regenerating the sheets has fixed it. The other deck results don't depend on that wiring, because the delayed and undelayed enables are equal in steady state.
+
+Other changes in the rerun all stay well within their limits. `BACKANNOTATION.md`, the device list, the README and `SUMMARY.md` are updated, and the run log and redacted chat log are pushed to `sudel_buecher`.
+
+## Turn 39 — 2026-12-02 14:16
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator asks me to simulate power‑up with the 3.3 V supply off, and the 3.3 V supply dropping while enabled. I'm setting up a transient bench on the linear‑cap model.
+
+*[Read the simulation bench helpers (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -3; grep -n '^def bench' -A38 macros/gf180mcu_IOPadDiff2Single/scripts/d2s_sim.py | head -45; sed -n 119,140p macros/gf180mcu_IOPadDiff2Single/scripts/d2s_sim.py
+```
+
+</details>
+
+*[Read the iref source helper (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && grep -n '^def iref_lines' -A22 d2s_sim.py | head -30; grep -n '^def dut_includes' -A4 d2s_sim.py; grep -n 'SPICEINIT\|PDKNG =' d2s_sim.py | head -3
+```
+
+</details>
+
+*[Wrote powerup_ls.py (in the cloud container; 1 lines of output).]*
+
+*[Run the power-sequencing simulations (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && time python3 powerup_ls.py 2>&1 | tail -15
+```
+
+</details>
+
+*[Measure the VDD-off peaks after the start-up and rerun (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+s=s.replace("meas tran iring_max max iring\n","meas tran iring_max max iring from={tfrom}\n")
+s=s.replace("""        tstop, tmax = 60e-6, 50e-9
+""","""        tstop, tmax = 60e-6, 50e-9
+        tfrom = 10e-6   # peaks after the start-up at t = 0 (uic), i.e. around the VDD edge at 20 us
+""")
+s=s.replace("""        tstop, tmax = tr + 40e-6, max(tr / 200, 20e-9)
+""","""        tstop, tmax = tr + 40e-6, max(tr / 200, 20e-9)
+        tfrom = 0
+""")
+s=s.replace("meas tran pad_max max v(pad)\n","meas tran pad_max max v(pad) from={tfrom}\n").replace("meas tran ipad_max max ipad\n","meas tran ipad_max max ipad from={tfrom}\n")
+s=s.replace("Output: verification/sim/results/powerup_ls.csv (values at the end of each run, peaks over the run).",
+ "Output: verification/sim/results/powerup_ls.csv (values at the end of each run; peaks over the run, for vddoff from 10 us\n(after the uic start-up)).")
+open(p,'w').write(s)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && python3 powerup_ls.py 2>&1 | grep vddoff
+```
+
+</details>
+
+*[Trial the polarity swap on a temporary netlist copy (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a="""    f = os.path.join(d, 'top_linc.spice')"""
+b="""    if os.environ.get('LS_VARIANT') == 'swap':
+        # TRIAL ONLY (not the design): shifter inputs swapped, so its output is en_b; XIEP / XIEN make en_hv from it
+        t = t.replace('XM8 ls_net1 ls_inp ', 'XM8 ls_net1 ls_inn ').replace('XM1 ls_s1n ls_inn ', 'XM1 ls_s1n ls_inp ')
+        t = t.replace('XM2 en_hv ls_s2n', 'XM2 en_b ls_s2n').replace('XM5 en_hv ls_s2n', 'XM5 en_b ls_s2n')
+        t = t.replace('XIEP en_b en_hv ', 'XIEP en_hv en_b ').replace('XIEN en_b en_hv ', 'XIEN en_hv en_b ')
+    f = os.path.join(d, 'top_linc.spice')"""
+assert a in s; s=s.replace(a,b,1)
+s=s.replace("OUT = os.path.join(S.MAC, 'verification', 'sim', 'results', 'powerup_ls.csv')",
+ "OUT = os.path.join(S.MAC, 'verification', 'sim', 'results', 'powerup_ls%s.csv' % ('_swap' if os.environ.get('LS_VARIANT') == 'swap' else ''))")
+s=s.replace("Run: python3 powerup_ls.py\n", "Run: python3 powerup_ls.py; LS_VARIANT=swap python3 powerup_ls.py (trial: shifter polarity swapped, powerup_ls_swap.csv)\n")
+open(p,'w').write(s)
+EOF
+grep -n 'XIEP\|XIEN' ../netlist/source/gf180mcu_IOPadDiff2Single.spice; export PDK_ROOT=/foss/pdks PDK=gf180mcuD && LS_VARIANT=swap python3 powerup_ls.py 2>&1 | python3 -c "
+import sys,ast
+for l in sys.stdin:
+    if l.startswith('{'):
+        r=ast.literal_eval(l); print(r['case'],r['dvdd'],r['ramp_us'],'en_hv %.3g en_hvd %.3g pad %.3g ipad %.3g iring %.3g'%(r.get('enhv_end',-1),r.get('enhvd_end',-1),r.get('pad_end',-1),r.get('ipad_end',-1),r.get('iring_end',-1)),r.get('class_ab'),r.get('error','')[:80])
+    else: print(l.strip())"
+```
+
+</details>
+
+*[Trial the swap and swap-plus-keeper variants against all cases (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a="""    if os.environ.get('LS_VARIANT') == 'swap':"""
+b="""    if os.environ.get('LS_VARIANT') in ('swap', 'swapkeep'):"""
+s=s.replace(a,b)
+a="""        t = t.replace('XIEP en_b en_hv ', 'XIEP en_hv en_b ').replace('XIEN en_b en_hv ', 'XIEN en_hv en_b ')
+"""
+b=a+"""    if os.environ.get('LS_VARIANT') == 'swapkeep':
+        # TRIAL ONLY: plus a weak always-on pull-up on ls_s1n (long PMOS, gate DVSS): with both inputs low (VDD off)
+        # the latch falls to s1n high = disabled; while enabled, XM1 (gate ls_inp) holds s1n low against it
+        t = t.replace('XM9 ls_s1n ls_net1 DVDD DVDD', 'XKP ls_s1n DVSS DVDD DVDD pfet_06v0 w=0.5u l=50u nf=1\\nXM9 ls_s1n ls_net1 DVDD DVDD')
+"""
+assert a in s; s=s.replace(a,b,1)
+s=s.replace("""'powerup_ls%s.csv' % ('_swap' if os.environ.get('LS_VARIANT') == 'swap' else '')""",
+            """'powerup_ls%s.csv' % ('_' + os.environ['LS_VARIANT'] if os.environ.get('LS_VARIANT') else '')""")
+a="""    if case == 'vddoff':"""
+b="""    if case == 'dis':
+        src = f"VDVDD DVDD 0 {vring}\\nVVDD VDD 0 3.3\\nVEN en 0 0\\n"
+        tstop, tmax, tfrom = 40e-6, 50e-9, 10e-6
+    elif case == 'vddoff':"""
+assert a in s; s=s.replace(a,b,1)
+s=s.replace("    cases += [('vddoff', v, 1e-6) for v in (3.3, 5.0)]","    cases += [(c, v, 1e-6) for c in ('vddoff', 'dis') for v in (3.3, 5.0)]")
+s=s.replace("""  vddoff   DVDD constant, VDD 3.3 V and en_3v3 = VDD, pad enabled; VDD (and with it en_3v3) falls to 0 in 1 us at 20 us""",
+"""  vddoff   DVDD constant, VDD 3.3 V and en_3v3 = VDD, pad enabled; VDD (and with it en_3v3) falls to 0 in 1 us at 20 us
+  dis      DVDD constant, VDD 3.3 V, en_3v3 = 0: the normal disabled state (check that a variant still disables)
+Trial variants (LS_VARIANT, temporary netlist copies, not the design): swap = shifter inputs swapped so that its
+output is en_b (XIEP / XIEN then make en_hv); swapkeep = swap plus a weak pull-up (pfet 0.5 / 50 um, gate DVSS) on
+ls_s1n.""")
+open(p,'w').write(s)
+EOF
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && for v in "" swap swapkeep; do echo "== variant ${v:-design}"; LS_VARIANT=$v python3 powerup_ls.py 2>&1 | python3 -c "
+import sys,ast
+for l in sys.stdin:
+    if l.startswith('{'):
+        r=ast.literal_eval(l); print(' ',r['case'],r['dvdd'],r['ramp_us'],'en_hv %.3g pad %.3g ipad %.3g iring_end %.3g iring_pk %.3g'%(r.get('enhv_end',-1),r.get('pad_end',-1),r.get('ipad_end',-1),r.get('iring_end',-1),r.get('iring_max',-1)),r.get('class_ab'),r.get('error','')[:80])"; done
+```
+
+</details>
+
+*[Measure the keeper current and turn-off delay of the trial (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD && LS_VARIANT=swapkeep python3 - <<'EOF'
+import os, tempfile
+import d2s_sim as S, powerup_ls as P
+d0 = tempfile.mkdtemp(prefix='pu_', dir=S.RUNROOT)
+top = P.linc_top(d0)
+for v in (3.0, 3.3, 5.0, 5.5):
+    dk = P.deck('vddoff', v, 1e-6, top).replace('echo $&enhv_end', """meas tran enhv_19 find v(X1.en_hv) at=19u
+meas tran ikp_19 find @m.x1.xkp.m0[id] at=19u
+meas tran iring_19 find iring at=19u
+meas tran t_off when v(X1.en_hv)={0} fall=1
+echo $&enhv_19 $&ikp_19 $&iring_19 $&t_off $&iring_end > res2.txt
+echo $&enhv_end""".format(v/2))
+    dk = dk.replace('.control\n', '.control\nsave all @m.x1.xkp.m0[id]\n', 1)
+    d, out = S.run(dk, 'pu_keep')
+    try:
+        a = open(os.path.join(d, 'res2.txt')).read().split()
+        print(v, 'enabled: en_hv %.3g V, keeper %.3g A, ring %.4g A; en_hv falls at %.3g s (VDD edge 20..21 us); ring at 60 us %.3g A' % tuple(map(float, a)))
+    except Exception:
+        print(v, out[-400:])
+EOF
+```
+
+</details>
+
+*[Trial a single weak pull-down keeper without the swap (in the cloud container; 59 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='powerup_ls.py'; s=open(p).read()
+a="""    f = os.path.join(d, 'top_linc.spice')"""
+b="""    if os.environ.get('LS_VARIANT') == 'keepn':
+        # TRIAL ONLY: original polarity plus a weak always-on pull-down on ls_s1n (long NMOS, gate DVDD): with both
+        # inputs low the latch falls to s1n low = disabled; while enabled, XM9 holds s1n high against it
+        t = t.replace('XM9 ls_s1n ls_net1 DVDD DVDD', 'XKN ls_s1n DVDD DVSS DVSS nfet_06v0 w=0.5u l=50u nf=1\\nXM9 ls_s1n ls_net1 DVDD DVDD')
+    f = os.path.join(d, 'top_linc.spice')"""
+assert a in s; s=s.replace(a,b,1)
+s=s.replace("""ls_s1n.\"\"\"""", """ls_s1n; keepn = the original polarity plus a weak pull-down (nfet 0.5 / 50 um, gate DVDD) on ls_s1n.\"\"\"""")
+open(p,'w').write(s)
+EOF
+grep -n 'keepn = ' powerup_ls.py | head -2; export PDK_ROOT=/foss/pdks PDK=gf180mcuD && LS_VARIANT=keepn python3 powerup_ls.py 2>&1 | python3 -c "
+import sys,ast
+for l in sys.stdin:
+    if l.startswith('{'):
+        r=ast.literal_eval(l); print(' ',r['case'],r['dvdd'],r['ramp_us'],'en_hv %.3g pad %.3g ipad %.3g iring_end %.3g iring_pk %.3g'%(r.get('enhv_end',-1),r.get('pad_end',-1),r.get('ipad_end',-1),r.get('iring_end',-1),r.get('iring_max',-1)),r.get('class_ab'),r.get('error','')[:80])" && LS_VARIANT=keepn python3 - <<'EOF'
+import os, tempfile
+import d2s_sim as S, powerup_ls as P
+d0 = tempfile.mkdtemp(prefix='pu_', dir=S.RUNROOT)
+top = P.linc_top(d0)
+for v in (3.0, 3.3, 5.0, 5.5):
+    dk = P.deck('vddoff', v, 1e-6, top).replace('echo $&enhv_end', """meas tran enhv_19 find v(X1.en_hv) at=19u
+meas tran ik_19 find @m.x1.xkn.m0[id] at=19u
+meas tran iring_19 find iring at=19u
+meas tran t_off when v(X1.en_hv)={0} fall=1
+echo $&enhv_19 $&ik_19 $&iring_19 $&t_off $&iring_end > res2.txt
+echo $&enhv_end""".format(v/2)).replace('.control\n', '.control\nsave all @m.x1.xkn.m0[id]\n', 1)
+    d, out = S.run(dk, 'pu_keepn')
+    try:
+        a = open(os.path.join(d, 'res2.txt')).read().split()
+        print(v, 'enabled: en_hv %.3g V, keeper %.3g A, ring %.4g A; en_hv falls at %.3g s; ring at 60 us %.3g A' % tuple(map(float, a)))
+    except Exception:
+        print(v, out[-400:])
+EOF
+```
+
+</details>
+
+*[Write the power-sequencing note, commit and push (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd ../verification/sim/results && ls powerup_ls*.csv && cat > POWERUP_LS.md <<'EOF'
+# Enable level shifter: power sequencing (g2-output-pad, 2026-12-02)
+
+Question from the coordinator after l1-logic-macros e67fee0 (`macros/glue/README.md` section 3): glue `level_shift_5v`
+comes up HIGH when the ring rises with its 3.3 V inputs unpowered, and holds HIGH if VDD goes off while high. Script:
+`scripts/powerup_ls.py` (cases, bench and variants in its docstring). tt, 27 C, Miller caps linear (transient), the slot's
+OA reference on DVDD feeding iref, vref = vinp = vinn = 1.12 V held, load 1 kOhm || 100 pF to 0 V. Not run over corners
+or mismatch.
+
+## The design as it is (`powerup_ls.csv`)
+
+| case | en_hv at the end | class-AB stage | pad | pad current | ring current |
+|---|---|---|---|---|---|
+| DVDD ramp 0 -> 3.3 / 5.0 V in 1 us or 100 us, VDD off, en_3v3 = 0 | = DVDD (high) | **ON** | 1.12 V (driven to vref) | 1.12 mA | 1.27 / 1.28 mA (peak 1.9 / 2.4 mA in the 1 us ramp) |
+| same with a kick towards HIGH | = DVDD | **ON** | 1.12 V | 1.12 mA | as above |
+| enabled, then VDD (and en_3v3) off at 20 us | stays = DVDD | **ON** (latched) | 1.12 V | 1.12 mA | 1.27 / 1.29 mA |
+| VDD on, en_3v3 = 0 (normal disabled state) | 0 | off | 0 V | 0.1 nA | 0.2 / 0.4 nA |
+
+So in this netlist the shifter comes up HIGH on every ramp (as l1 found, 30 / 30), and the pad comes up **enabled** and
+drives the pad, with the slot's 3.3 V logic off. A VDD loss while enabled leaves the pad enabled.
+
+## Trial variants (temporary netlist copies, no change to the design)
+
+| variant | ring ramps (8 runs) | VDD off while enabled | normal disabled | file |
+|---|---|---|---|---|
+| `swap`: shifter inputs swapped (XM8 gate ls_inn, XM1 gate ls_inp), its output is en_b, XIEP / XIEN make en_hv | off (ring 0.4 .. 0.6 nA) | still **ON** | off | `powerup_ls_swap.csv` |
+| `swapkeep`: swap + weak pull-up on ls_s1n (pfet_06v0 0.5 / 50 um, gate DVSS) | off | **off**: en_hv falls at 20.9 us (VDD edge 20 .. 21 us); ring 13 nA at 60 us | off | `powerup_ls_swapkeep.csv` |
+| `keepn`: original polarity + weak pull-down on ls_s1n (nfet 0.5 / 50 um, gate DVDD) | 1 us ramps still ON, 100 us off | still ON | off | `powerup_ls_keepn.csv` |
+
+`swapkeep`: the keeper carries 0.34 / 0.44 / 1.17 / 1.44 uA at DVDD 3.0 / 3.3 / 5.0 / 5.5 V while the pad is enabled
+(against about 0.3 mA of the pad) and nothing while it is disabled (s1n high). Why it works: after the swap the enabled
+state's low node is ls_s1n, held low only by XM1 (gate ls_inp, from VDD); with VDD gone nothing holds it and the keeper
+pulls it to the disabled state; at power-up the keeper sets the same state. In the original polarity the enabled state
+is held by the cross-coupled PMOS XM9, which a weak pull-down cannot overcome (`keepn`).
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/scripts/powerup_ls.py macros/gf180mcu_IOPadDiff2Single/verification/sim/results/powerup_ls*.csv macros/gf180mcu_IOPadDiff2Single/verification/sim/results/POWERUP_LS.md && git status --short && git commit -qm "g2-output-pad: enable level shifter power sequencing (powerup_ls.py): pad comes up enabled on a ring ramp with VDD off and latches on VDD loss; trial variants, no circuit change
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1
+```
+
+</details>
 
 *[Called mcp__claude-code-remote__send_message (1 lines of output).]*
