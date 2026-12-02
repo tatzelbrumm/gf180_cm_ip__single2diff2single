@@ -187,3 +187,21 @@ one strip `[vss, vbn]`, W 6 / L 6 um, in the fourth row (new `strips` argument o
 - `nmirror_tree_slot` unchanged (BN in legs there).
 
 Coordinator and `l2-output-pad` told.
+
+## 2026-12-02, about 18:10 to 18:45: bandgap pair as a vertical stack with abutted gates
+
+Owner, relayed by `l2-slot` ("rearrange the transistors so that they're side by side, with abutted gates") and
+then directly in this session ("stack the transistors vertically so that the gates connect by abutment").
+`s16_bg.gds` is `l2-slot`'s assembly; its NMOS pair is this session's `bg_npair_slot`.
+
+New builder `scripts/primitives/nmos/stack_array.py`: one poly finger runs straight through a column of COMP
+islands.
+- `bg_npair_slot`: L 10 um, four 5 um islands from the bottom NA, NB, NB, NA, all with the source on the left; the
+  two NB islands joined by Metal1 across their gap.
+- Each lower level's terminals hang down into a gap holding its buses.
+- Dummy columns: one finger through four `vss` islands each.
+- First build: 39.04 x 31.51 um, all four checks pass (e7ee03a). NA and NB were 0.9 um apart in y because the inner
+  gaps differed in height. Inner gaps made mirror-symmetric: centroids exact, 39.04 x 33.31 um, all four checks
+  pass (69808bb).
+
+`l2-slot` and the coordinator told; the dummies are now W 40 in total, all `vss`.
