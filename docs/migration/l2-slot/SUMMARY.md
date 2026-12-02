@@ -36,6 +36,14 @@ names the command (section 6) and the output file it comes from. [V] verified he
 5.5 V); vref_rb 0.589 V at 3.0 V. Equal to the reference netlist at DC within 0.001 uA / 0.1 mV
 (`tb_reference.txt`). Joint corners: g2-slot's sweeps (`docs/migration/g2-slot/`), not rerun on the extracted netlist.
 
+**Supply current by block** [V] (`python3 scripts/l2_slot/idd_split.py`, `macros/s16_core/verification/sim/idd_split.txt`;
+reference netlist, equal to the extracted one at DC), uA from `vdd_5v0`, typical, 27 C, OA selected (bandgap selected
+in brackets) at 3.0 / 5.5 V: OA core 2.85 / 3.43 (0); distribution, three 5 uA legs incl. iout0 into the replica tree
+and the two pad currents, 14.63 / 14.69 (15.28 / 15.84); `pad_ref_rb` without its 5 uA input 10.50 / 11.14 (10.97 /
+11.98); vcm leg into RVCM 5.10 / 5.28; bandgap core 10.40 / 11.50; total 43.48 / 46.04 (41.75 / 44.61). The replica
+bias function (its own 10.5..12.0 + iout0 about 4.9..5.3 + vcm leg 5.1..5.3 + bandgap core 10.4..11.5) takes about
+31 to 34 uA, against the proposed 35 uA (`docs/migration/coordinator/LIMIT_CHANGES.md`).
+
 (2) **Device voltages at 5.5 V** [I]: the layout adds only dummies (BACKANNOTATION.md). The worst new one is the
 `nfold_rb_slot` end dummy (`nfet_06v0` 10/2, D = S = `vdd`, G = `vbnc`, B = `vss`): 5.5 V drain-bulk reverse, about
 4 V gate-drain, within the 6 V device. All other dummies have D = S = their bulk or rail. Everything else as g2-slot's
@@ -100,6 +108,8 @@ the box needs (38 % is free), so it was left for after the supply and control wi
 ```
 cd <repository root>; source .designinit; export USER=root; pip install --break-system-packages docopt-ng
 git clone https://github.com/tatzelbrumm/gf180_cm_slot16 /tmp/s16 && git -C /tmp/s16 checkout 0033b25
+# prims.py and the decks read pinned commits of other branches with `git show`: fetch them into the clone first
+git fetch origin claude/l1-pmos-arrays claude/l1-nmos-arrays claude/l1-passives claude/g2-slot
 python3 scripts/l2_slot/prims.py fetch                 # primitives at their pinned commits -> scripts/l2_slot/.cache
 python3 scripts/l2_slot/extra_prims.py                 # extra cells + their DRC / LVS
 python3 scripts/l2_slot/s16_core_ref.py                # LVS reference of s16_core
@@ -121,4 +131,5 @@ P=$PWD/macros/s16_core/verification/pex; kpex extract --pdk gf180mcuD --cell s16
   --2.5D --mode CC --out_dir $P/kpex --out_spice $P/s16_core_kpex25d_CC.spice
 python3 scripts/l2_slot/tb_s16_core.py macros/s16_core/netlist/source/s16_core.spice reference
 python3 scripts/l2_slot/tb_s16_core.py macros/s16_core/verification/pex/s16_core_kpex25d_CC.spice extracted
+python3 scripts/l2_slot/idd_split.py                   # supply current by block
 ```
