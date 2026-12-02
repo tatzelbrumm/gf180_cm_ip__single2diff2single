@@ -4,7 +4,7 @@ K {}
 V {}
 S {}
 E {}
-T {d2s_mpdda_pd: MP-DDA (4 x unit_r2), folded cascode, class-AB drive of the output gates a / b, power down} 0 -1715 0 0 0.45 0.45 {}
+T {d2s_mpdda_pd: MP-DDA (4 x d2s_unit_r2), folded cascode, class-AB drive of the output gates a / b, power down} 0 -1715 0 0 0.45 0.45 {}
 T {[1] units A: vinp - vref, B: vref - vinn, C1 = C2: vref - vfb -> with vfb on the pad: pad - vref = (vinp - vinn) / 2.} 0 -1670 0 0 0.25 0.25 {}
 T {[2] fold: sinks SX / SY (vbn), cascodes CX / CY (vbnc). [3] mirror PL / PCL -> PR / PCR into a (cascode gates vbpc).} 0 -1645 0 0 0.25 0.25 {}
 T {[4] class-AB control ABP (vabp) / ABN (vabn) between a and b, NCA (vcn2) on the drain of ABN; [5] FPL / NCL / FNL: its copy in the mirror input branch.} 0 -1620 0 0 0.25 0.25 {}
@@ -199,10 +199,10 @@ C {devices/ipin.sym} 100 -900 0 0 {name=p10 lab=vbpc}
 C {devices/ipin.sym} 100 -560 0 0 {name=p11 lab=vbnc}
 C {devices/ipin.sym} 100 -600 0 0 {name=p12 lab=vabp}
 C {devices/ipin.sym} 100 -580 0 0 {name=p13 lab=vabn}
-C {unit_r2.sym} 340 -780 0 0 {name=XA}
-C {unit_r2.sym} 580 -780 0 0 {name=XB}
-C {unit_r2.sym} 820 -780 0 0 {name=XC1}
-C {unit_r2.sym} 1060 -780 0 0 {name=XC2}
+C {d2s_unit_r2.sym} 340 -780 0 0 {name=XA}
+C {d2s_unit_r2.sym} 580 -780 0 0 {name=XB}
+C {d2s_unit_r2.sym} 820 -780 0 0 {name=XC1}
+C {d2s_unit_r2.sym} 1060 -780 0 0 {name=XC2}
 C {symbols/nfet_06v0.sym} 1280 -680 0 0 {name=FNL L=1u W=12u nf=3 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 C {symbols/nfet_06v0.sym} 1280 -520 0 0 {name=CX L=3u W=30u nf=4 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 C {symbols/nfet_06v0.sym} 1280 -340 0 0 {name=SX L=6u W=36u nf=8 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}

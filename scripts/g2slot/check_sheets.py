@@ -12,7 +12,9 @@ SHEETS = [  # (sheet, source netlist, subckt)
 ] + [(f"macros/pad_ref_rb/schematic/xschem/{c}.sch", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", c)
      for c in ("bias_tree_rb", "vcm_rb", "vref_s2d_rb", "bypass_rb", "pad_ref_rb")] + [
     (f"macros/s16_ctrl/schematic/xschem/{c}.sch", "macros/s16_ctrl/netlist/source/s16_ctrl.spice", c) for c in ("s16_ls5", "s16_mode", "s16_ctrl")] + [
-    ("macros/slot_16/schematic/xschem/slot_16.sch", "macros/slot_16/netlist/source/slot_16.spice", "slot_16")]
+    ("macros/slot_16/schematic/xschem/slot_16.sch", "macros/slot_16/netlist/source/slot_16.spice", "slot_16"),
+    ("schematic/xschem/gf180_cm_ip__single2diff2single.sch", "netlist/source/gf180_cm_ip__single2diff2single.spice",
+     "gf180_cm_ip__single2diff2single")]
 tot = 0
 for sch, src, cell in SHEETS:
     bad = xs.compare(f"{R}/{sch}", f"{R}/{src}", cell)

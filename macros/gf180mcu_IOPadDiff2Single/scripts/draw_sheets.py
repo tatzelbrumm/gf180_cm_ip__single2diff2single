@@ -9,12 +9,12 @@ and connections are those of netlist/source/ (the source of truth). Every coordi
 per cell, so the drawing is reviewable as text; check_sheets.py netlists each sheet back and compares it with the
 source device by device. The label-only drafts of gen_sheets.py go to schematic/xschem_draft/.
 
-d2s_mpdda_pd.sch and the block symbols d2s_mpdda_pd / bias_tree_pd / d2s_sp2k / unit_r2 are converted from the IHP
+d2s_mpdda_pd.sch and the block symbols d2s_mpdda_pd / bias_tree_pd / d2s_sp2k / d2s_unit_r2 (IHP unit_r2) are converted from the IHP
 files, read from $IHP_SHEETS: git clone https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, then
   git show origin/claude/c4-replica-bias:macros/sg13cmos5l_IOPadDiff2Single/schematic/xschem/<f> > $IHP_SHEETS/<f>
 for d2s_mpdda_pd.sch / .sym, unit_r2.sym, d2s_sp2k.sym, and macros/bias_tree_pd/schematic/xschem/bias_tree_pd.sym.
-The other sheets are written out here in full. The pad cell's symbol is the owner's (macros/gf180_cm_io) with the
-include of its netlist added; the top-level symbol, en_delay.sym and std_inv_2.sym stay as gen_sheets.py made them
+The other sheets are written out here in full. The pad cell's symbol and sheet are the owner's (macros/gf180_cm_io,
+on the xschemrc path; no local copy, so that both pads resolve the same file in the project top); the top-level symbol, en_delay.sym and std_inv_2.sym stay as gen_sheets.py made them
 (the top-level symbol is placed by the testbenches and the CACE templates).
 
 Run: python3 draw_sheets.py [syms] [cell ...]   (writes ../schematic/xschem/<cell>.sch; SHEETS=<folder> elsewhere)
@@ -119,13 +119,13 @@ def d2s_sp2k():
     s.save('d2s_sp2k')
 
 
-def unit_r2():
+def d2s_unit_r2():
     """Split-tail PMOS pair with the 4-segment ppolyf degeneration (IHP unit_r2: same device places and wires)."""
-    s = Sheet('unit_r2: split-tail PMOS pair, ppolyf_u_1k_6p0 degeneration (unit of d2s_mpdda_pd)',
+    s = Sheet('d2s_unit_r2 (IHP: unit_r2): split-tail PMOS pair, ppolyf_u_1k_6p0 degeneration (unit of d2s_mpdda_pd)',
               ['Ta / Tb pfet_06v0 20u / 4u nf 2 (tails, 5 uA each); Ma / Mb pfet_06v0 20u / 1u nf 2 in their own n-wells (bulk = source).',
                'R: 4 x ppolyf_u_1k_6p0 1u x 36.3u in series sa -> n1 -> n2 -> n3 -> sb (rl default; about 155 kOhm), bodies on vss.',
                'gp drains to y, gn drains to x; x and y go to the folding nodes.',
-               SRC % ('units.spice', 'unit_r2')])
+               SRC % ('units.spice', 'd2s_unit_r2')])
     s.top = -440
     P = 'pfet_06v0'
     # ports (.subckt order x y gp gn vdd vss vbp): vdd top, vbp at the tails, gp / gn at the pair, vss bottom, x / y right
@@ -171,7 +171,7 @@ def unit_r2():
     s.w((xs[-1] + 30, -220), (xs[-1] + 60, -220), net='sb')
     s.lab(xs[-1] + 60, -220, 'sb', 1)
     s.w((60, 100), (xs[-1], 100), net='vss')
-    s.save('unit_r2')
+    s.save('d2s_unit_r2')
 
 
 def en_delay():
@@ -379,6 +379,7 @@ def convert(s, blocks, devs, drop=lambda e: False, rename=None):
         elif sym == 'devices/title.sym':
             continue
         else:
+            sym = {'unit_r2.sym': 'd2s_unit_r2.sym'}.get(sym, sym)
             s.o.append('C {%s} %d %d %d %d {name=%s}' % (sym, x, y, rot, flip, name))
 
 
@@ -388,7 +389,7 @@ def d2s_mpdda_pd():
     down; the clamps on the delayed enables en_hvd / en_bd; no dummies on the sheet (they are layout only)."""
     ports, dl = G.parse('d2s_mpdda_pd.spice', 'd2s_mpdda_pd')
     devs = {d['name']: d for d in dl}
-    s = Sheet('d2s_mpdda_pd: MP-DDA (4 x unit_r2), folded cascode, class-AB drive of the output gates a / b, power down',
+    s = Sheet('d2s_mpdda_pd: MP-DDA (4 x d2s_unit_r2), folded cascode, class-AB drive of the output gates a / b, power down',
               ['[1] units A: vinp - vref, B: vref - vinn, C1 = C2: vref - vfb -> with vfb on the pad: pad - vref = (vinp - vinn) / 2.',
                '[2] fold: sinks SX / SY (vbn), cascodes CX / CY (vbnc). [3] mirror PL / PCL -> PR / PCR into a (cascode gates vbpc).',
                '[4] class-AB control ABP (vabp) / ABN (vabn) between a and b, NCA (vcn2) on the drain of ABN; [5] FPL / NCL / FNL: its copy in the mirror input branch.',
@@ -500,17 +501,13 @@ def write_syms():
     t = t.replace('T {@symname} -80 74 0 0', 'T {@symname} -80 94 0 0')
     open(os.path.join(OUT, 'bias_tree_pd.sym'), 'w').write(t)
     build('d2s_sp2k', 'd2s_sp2k', 'gf180mcu_IOPadDiff2Single.spice', {'iovdd': 'vdd', 'iovss': 'vss'}, {})
+    # the unit: the IHP unit_r2.sym (same pins and order), renamed d2s_unit_r2 so that it does not clash with the input
+    # pad's unit_r2 when both pads are in one hierarchy (coordinator / g2-slot, 2026-12-02)
     t = open(os.path.join(IHP, 'unit_r2.sym')).read()
-    open(os.path.join(OUT, 'unit_r2.sym'), 'w').write(t)
-    print('wrote unit_r2.sym (IHP, same pins)')
-    # the pad cell: the owner's symbol (macros/gf180_cm_io, session g1-pad-devices) with the include of its netlist
-    t = open(os.path.join(G.MAC, '..', 'gf180_cm_io', 'schematic', 'xschem', 'gf180_cm_io__asig_out.sym')).read()
-    t = t.replace('template="name=x1"\n}', 'template="name=Xpad"\n'
-                  'spice_sym_def="tcleval(.include [file normalize [file dirname [abs_sym_path gf180_cm_io__asig_out.sym]]'
-                  '/../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice])"\n}', 1)
-    assert 'spice_sym_def' in t
-    open(os.path.join(OUT, 'gf180_cm_io__asig_out.sym'), 'w').write(t)
-    print('wrote gf180_cm_io__asig_out.sym (owner symbol + netlist include)')
+    open(os.path.join(OUT, 'd2s_unit_r2.sym'), 'w').write(t)
+    print('wrote d2s_unit_r2.sym (IHP unit_r2.sym, same pins)')
+    # the pad cell: the owner's symbol in macros/gf180_cm_io (on the xschemrc path); xschem descends into its sheet
+
 
 
 def top():
@@ -707,7 +704,7 @@ def top():
     s.save('gf180mcu_IOPadDiff2Single')
 
 
-CELLS = {'d2s_sp2k': d2s_sp2k, 'unit_r2': unit_r2, 'en_delay': en_delay, 'bias_tree_pd': bias_tree_pd,
+CELLS = {'d2s_sp2k': d2s_sp2k, 'd2s_unit_r2': d2s_unit_r2, 'en_delay': en_delay, 'bias_tree_pd': bias_tree_pd,
          'd2s_mpdda_pd': d2s_mpdda_pd, 'gf180mcu_IOPadDiff2Single': top}
 
 if __name__ == '__main__':

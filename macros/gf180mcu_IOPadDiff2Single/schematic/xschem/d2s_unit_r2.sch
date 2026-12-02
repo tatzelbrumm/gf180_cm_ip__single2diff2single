@@ -4,11 +4,11 @@ K {}
 V {}
 S {}
 E {}
-T {unit_r2: split-tail PMOS pair, ppolyf_u_1k_6p0 degeneration (unit of d2s_mpdda_pd)} 0 -600 0 0 0.45 0.45 {}
+T {d2s_unit_r2 (IHP: unit_r2): split-tail PMOS pair, ppolyf_u_1k_6p0 degeneration (unit of d2s_mpdda_pd)} 0 -600 0 0 0.45 0.45 {}
 T {Ta / Tb pfet_06v0 20u / 4u nf 2 (tails, 5 uA each); Ma / Mb pfet_06v0 20u / 1u nf 2 in their own n-wells (bulk = source).} 0 -555 0 0 0.25 0.25 {}
 T {R: 4 x ppolyf_u_1k_6p0 1u x 36.3u in series sa -> n1 -> n2 -> n3 -> sb (rl default; about 155 kOhm), bodies on vss.} 0 -530 0 0 0.25 0.25 {}
 T {gp drains to y, gn drains to x; x and y go to the folding nodes.} 0 -505 0 0 0.25 0.25 {}
-T {Netlist reference: ../../netlist/source/units.spice (.subckt unit_r2); placement after the IHP sheet of the same cell.} 0 -480 0 0 0.25 0.25 {}
+T {Netlist reference: ../../netlist/source/units.spice (.subckt d2s_unit_r2); placement after the IHP sheet of the same cell.} 0 -480 0 0 0.25 0.25 {}
 C {devices/opin.sym} 520 -20 0 0 {name=p1 lab=x}
 C {devices/opin.sym} 520 20 0 0 {name=p2 lab=y}
 C {devices/ipin.sym} 60 -140 0 0 {name=p3 lab=gp}

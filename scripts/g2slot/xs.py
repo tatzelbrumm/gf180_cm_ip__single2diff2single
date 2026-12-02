@@ -20,6 +20,8 @@ def sym_dirs():
     rc = open(RC).read()
     d += [f"{ROOT}/macros/{m}/schematic/xschem" for m in re.findall(r"\.\./\.\./\.\./(\w+)/schematic/xschem", rc)]
     d += [f"{ROOT}/macros/glue/{c}/schematic/xschem" for c in sorted(os.listdir(f"{ROOT}/macros/glue"))]
+    d += [f"{ROOT}/macros/gf180mcu_IOPadSingle2Diff/schematic/xschem", f"{ROOT}/macros/gf180mcu_IOPadDiff2Single/schematic/xschem",
+          f"{ROOT}/schematic/xschem"]   # pads and the project top (after the glue cells; my sheets name glue cells by full path)
     d += [f"{ROOT}/macros"]   # for full-path symbol references such as glue/std_inv_2/schematic/xschem/std_inv_2.sym
     return [x for x in d if os.path.isdir(x)]
 
@@ -189,11 +191,17 @@ def read_spice(path):
     return subs
 
 # ---------------- netlist a sheet and compare ----------------
+RC_TOP = f"{ROOT}/schematic/xschem/xschemrc"
+def rc_for(sch):
+    """the project top and the testbenches use the repository's top-level rc (pads first, then slot 16's rc)"""
+    a = os.path.abspath(sch)
+    return RC_TOP if (a.startswith(f"{ROOT}/schematic/") or a.startswith(f"{ROOT}/testbenches/")) else RC
+
 def xschem_netlist(sch, subckt=True):
     out = tempfile.mkdtemp()
     d = os.path.dirname(os.path.abspath(sch))
     env = dict(os.environ, PDK_ROOT=PDK_ROOT, PDK="gf180mcuD", PWD=d)
-    cmd = ["xschem", "-n", "-s", "-q", "-x", "--no_x", "--rcfile", RC, "-o", out]
+    cmd = ["xschem", "-n", "-s", "-q", "-x", "--no_x", "--rcfile", rc_for(sch), "-o", out]
     if subckt:
         cmd += ["--tcl", "set top_is_subckt 1"]
     r = subprocess.run(cmd + [os.path.abspath(sch)], cwd=d, env=env, capture_output=True, text=True, timeout=180)

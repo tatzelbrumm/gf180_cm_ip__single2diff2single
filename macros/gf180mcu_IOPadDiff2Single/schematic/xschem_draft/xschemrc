@@ -46,6 +46,8 @@ if {![llength [info commands append_xschem_library_path_unique]]} {
 # Add current directory to xschem library path
 append_xschem_library_path_unique [file dirname [info script]]
 append_xschem_library_path_unique [file join [file dirname [info script]] ../../testbenches/xschem]
+# the pad device cells (gf180_cm_io__asig_out: symbol and sheet of their owner, session g1-pad-devices)
+append_xschem_library_path_unique [file join [file dirname [info script]] ../../../gf180_cm_io/schematic/xschem]
 append_xschem_library_path_unique [file join [file dirname [info script]] ../../../ClassABDriver/schematic/xschem]
 append_xschem_library_path_unique [file join [file dirname [info script]] ../../../ClassABBias/schematic/xschem]
 append_xschem_library_path_unique [file join [file dirname [info script]] ../../../PadEnable/schematic/xschem]
