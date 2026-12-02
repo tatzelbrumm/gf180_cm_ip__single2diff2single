@@ -175,7 +175,7 @@ ROWS = {
     's2d_mpdda_pd': [['Xs'], ['TPP', 'TNP'], ['TPN', 'TNN']],
     's2d_bias_diodes': [['BP', 'BPC'], ['BN', 'BNC']],
     's2d_bias_tree': [['PBN', 'PBNC'], ['NBP', 'NBPC', '!NI'], ['TGN', 'TDN'], ['Xd']],
-    's2d_en': [['IP'], ['IN', 'KP']],
+    's2d_en': [['IP', 'KP1'], ['IN', 'KP2']],
     's2d_pad_in': [['Xpad'], ['RN', 'RP']],
     'gf180mcu_IOPadSingle2Diff': [['Xp', 'Xe'], ['Xt', 'Xa'], ['Rsub']],
 }

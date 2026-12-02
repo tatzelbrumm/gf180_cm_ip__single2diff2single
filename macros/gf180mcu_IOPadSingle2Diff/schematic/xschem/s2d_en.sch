@@ -18,19 +18,28 @@ C {devices/lab_pin.sym} 160 110 0 0 {name=l2 lab=vss}
 N 220 80 220 60 {lab=vdd}
 C {devices/lab_pin.sym} 220 60 0 1 {name=l3 lab=vdd}
 N 220 110 220 80 {lab=vdd}
+C {symbols/nfet_06v0.sym} 540 110 0 0 {name=KP1 L=25u W=1u nf=1 m=1 ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X}
+N 560 80 560 60 {lab=en_3v3}
+C {devices/lab_pin.sym} 560 60 0 1 {name=l4 lab=en_3v3}
+N 520 110 500 110 {lab=en_b}
+C {devices/lab_pin.sym} 500 110 0 0 {name=l5 lab=en_b}
+N 560 140 560 160 {lab=kpm}
+C {devices/lab_pin.sym} 560 160 0 1 {name=l6 lab=kpm}
+N 560 110 640 110 {lab=vss}
+C {devices/lab_pin.sym} 640 110 0 1 {name=l7 lab=vss}
 C {symbols/nfet_06v0.sym} 200 330 0 0 {name=IN L=1u W=2u nf=1 m=1 ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X}
 N 220 300 220 280 {lab=en_b}
-C {devices/lab_pin.sym} 220 280 0 1 {name=l4 lab=en_b}
+C {devices/lab_pin.sym} 220 280 0 1 {name=l8 lab=en_b}
 N 180 330 160 330 {lab=en_3v3}
-C {devices/lab_pin.sym} 160 330 0 0 {name=l5 lab=en_3v3}
+C {devices/lab_pin.sym} 160 330 0 0 {name=l9 lab=en_3v3}
 N 220 360 220 380 {lab=vss}
-C {devices/lab_pin.sym} 220 380 0 1 {name=l6 lab=vss}
+C {devices/lab_pin.sym} 220 380 0 1 {name=l10 lab=vss}
 N 220 330 220 360 {lab=vss}
-C {symbols/nfet_06v0.sym} 540 330 0 0 {name=KP L=50u W=1u nf=1 m=1 ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X}
-N 560 300 560 280 {lab=en_3v3}
-C {devices/lab_pin.sym} 560 280 0 1 {name=l7 lab=en_3v3}
+C {symbols/nfet_06v0.sym} 540 330 0 0 {name=KP2 L=25u W=1u nf=1 m=1 ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0 model=nfet_06v0 spiceprefix=X}
+N 560 300 560 280 {lab=kpm}
+C {devices/lab_pin.sym} 560 280 0 1 {name=l11 lab=kpm}
 N 520 330 500 330 {lab=en_b}
-C {devices/lab_pin.sym} 500 330 0 0 {name=l8 lab=en_b}
+C {devices/lab_pin.sym} 500 330 0 0 {name=l12 lab=en_b}
 N 560 360 560 380 {lab=vss}
-C {devices/lab_pin.sym} 560 380 0 1 {name=l9 lab=vss}
+C {devices/lab_pin.sym} 560 380 0 1 {name=l13 lab=vss}
 N 560 330 560 360 {lab=vss}
