@@ -2473,7 +2473,7 @@ X_M27 VSS A a_28_440# VPW nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0
 * gf180mcu_IOPadDiff2Single: differential-in, single-ended-out class-AB pad (gain 1/2), gf180mcuD, 6 V devices.
 * Port of IHP sg13cmos5l_IOPadDiff2Single (branch claude/c4-replica-bias) into the gutted pad gf180_cm_io__asig_out
 * (layout/klayout/custom_pads/, scripts/pad_gut/README.md): pad - vref = (vinp - vinn) / 2.
-* Pins: DVDD DVSS (ring, 3.0 ... 5.5 V), VDD VSS (core ring; VDD only references the placeholder level shifter),
+* Pins: DVDD DVSS (ring, 3.0 ... 5.5 V), VDD VSS (core ring; VDD supplies the level shifter's input inverters),
 *   pad, vinp vinn vref (from the slot), iref (5 uA sourced into the pin), en_3v3 / en_3v3_b (3.3 V logic).
 * Blocks:
 *   Xt   bias_tree_pd: bias lines from iref
@@ -2485,9 +2485,12 @@ X_M27 VSS A a_28_440# VPW nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0
 *        (222 um, ng0 ng1 ng4 ng5 ng6 ng7 on b); replicas RP1 = prep (120 um) on dabp, RN1 = nrep (74 um) on dabn.
 *   XCMA, XCMB  Miller capacitors, cap_nmos_06v0_b (NMOS in n-well, accumulation): CMA gate a, n-well on pa;
 *        CMB gate pb, n-well on b; pa / pb each behind a 2 kOhm stage d2s_sp2k from the pad
+*        (resistor body on vss = DVSS, the p-substrate as laid out: back-annotation item 2)
 *   vfb (Kelvin tap) is the pad's protected node ana (no DC current flows there).
-*   XLS  placeholder for the level shifter of macros/glue: en_hv = ring-level copy of en_3v3 (ideal, behavioural,
-*        threshold 1.2 V above VSS); XIEP / XIEN make its complement en_b on the ring
+*   XI1, XI2, XM1 .. XM10  level shifter en_3v3 -> en_hv (layout back-annotation l2-output-pad item 1, replaces the
+*        behavioural ls_ideal): two glue std_inv_2 on VDD, ground DVSS (ls_inn = not en_3v3, ls_inp = not ls_inn), then
+*        the circuit of glue level_shift_5v (cross-coupled pair, two-stage buffer) on the ring in 6 V devices at their
+*        minimum lengths; no static current in either state. XIEP / XIEN make the complement en_b on the ring
 *   XED  en_delay: delayed release of the output-gate clamps SA / SB (en_hvd, en_bd), see the subcircuit
 *   XPDE1, XPDE2 weak pull-down on en_3v3 (two diode-connected NMOS 0.5 x 50 um in series, about 1 uA from the slot's 3.3 V logic while enabled): the pad is disabled when
 *        en_3v3 is low or floating, whatever en_3v3_b does (slot interface, session g2-slot, 2026-12-01: en_3v3_b is
@@ -2498,7 +2501,6 @@ XR0 pad core vss ppolyf_u_1k_6p0 r_width=2u r_length=4u
 D1 vss core diode_nd2ps_06v0 area=2e-12 pj=6e-6
 D0 core vdd diode_pd2nw_06v0 area=2e-12 pj=6e-6
 .ends d2s_sp2k
-
 
 .subckt en_delay en_b vbp en_hvd en_bd dvdd dvss
 * Delayed release of the output-gate clamps (enable sequencing). Disabled (en_b high): XDIN holds x low at once,
@@ -2519,14 +2521,14 @@ XD3N en_hvd en_bd dvss dvss nfet_06v0 w=1u l=0.7u nf=1
 
 XI1 VDD DVSS en_3v3 ls_inn std_inv_2
 XI2 VDD DVSS ls_inn ls_inp std_inv_2
-XM8 ls_net1 ls_inp DVSS DVSS nfet_06v0 W=8u L=0.7u nf=2
-XM1 ls_s1n ls_inn DVSS DVSS nfet_06v0 W=8u L=0.7u nf=2
-XM10 ls_net1 ls_s1n DVDD DVDD pfet_06v0 W=2u L=0.55u nf=2
-XM9 ls_s1n ls_net1 DVDD DVDD pfet_06v0 W=2u L=0.55u nf=2
-XM4 ls_s2n ls_s1n DVDD DVDD pfet_06v0 W=4u L=0.55u nf=2
-XM3 ls_s2n ls_s1n DVSS DVSS nfet_06v0 W=2u L=0.7u nf=2
-XM2 en_hv ls_s2n DVDD DVDD pfet_06v0 W=8u L=0.55u nf=4
-XM5 en_hv ls_s2n DVSS DVSS nfet_06v0 W=4u L=0.7u nf=4
+XM8 ls_net1 ls_inp DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM1 ls_s1n ls_inn DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM10 ls_net1 ls_s1n DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
+XM9 ls_s1n ls_net1 DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
+XM4 ls_s2n ls_s1n DVDD DVDD pfet_06v0 w=4u l=0.55u nf=2
+XM3 ls_s2n ls_s1n DVSS DVSS nfet_06v0 w=2u l=0.7u nf=2
+XM2 en_hv ls_s2n DVDD DVDD pfet_06v0 w=8u l=0.55u nf=4
+XM5 en_hv ls_s2n DVSS DVSS nfet_06v0 w=4u l=0.7u nf=4
 XIEP en_b en_hv DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
 XIEN en_b en_hv DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
 XPDE1 en_3v3 en_3v3 pde DVSS nfet_06v0 w=0.5u l=50u nf=1
