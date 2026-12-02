@@ -52,7 +52,7 @@ value="
 *      (constant ideal i_ref) and iref_sel = 1 (the slot reference or its placeholder), over the joint corners
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15
+.options savecurrents method=gear reltol=1e-4
 .option warn=1
 .control
 save v(pad) v(vref) v(dp) i(VDVDD) @b.xir.bout[i] CACE\{probe_ip\}
