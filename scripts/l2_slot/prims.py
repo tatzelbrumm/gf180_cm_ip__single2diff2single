@@ -22,6 +22,9 @@ NMOS = ("2686c53", "claude/l1-nmos-arrays", "macros/nmos_primitives/layout/gds/{
         "macros/nmos_primitives/netlist/schematic/{c}_klayout.cdl")
 PASS = ("a242703", "claude/l1-passives", "macros/passives/layout/gds/{c}.gds",
         "macros/passives/netlist/source/{c}.spice")
+# glue cells (l1-logic-macros, unchanged harness / PDK cells + ls_up_fs) for the control blocks
+GLUE = ("f0f2940", "claude/l1-logic-macros", "macros/glue/{c}/layout/{c}.gds",
+        "macros/glue/{c}/netlist/schematic/{c}_klayout.cdl")
 
 LOCK = {
     # Oguey-Aebischer core + OA legs of the distribution
@@ -36,6 +39,9 @@ LOCK = {
     "nmirror_rb_slot": NMOS, "nmirror_bd_slot": NMOS, "nfold_rb_slot": NMOS, "nsw_rb_slot": NMOS,
     "pmos_rb_tails": PMOS, "pmos_rb_tubs": PMOS,
     "capb_cb": PASS, "rvcm": PASS, "capb_vcm": PASS, "capb_vref": PASS,
+    # control: mode decoder gates, fail-safe shifters, 5 V inverters for en_3v3, switch matrix
+    "std_inv_2": GLUE, "std_nand2_2": GLUE, "std_nor2_2": GLUE, "ls_up_fs": GLUE, "hv_inv_1": GLUE,
+    "analog_switch_small": GLUE,
 }
 
 

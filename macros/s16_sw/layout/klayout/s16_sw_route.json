@@ -1,0 +1,257 @@
+{
+ "nets": {
+  "vss": {
+   "terminals": 22,
+   "ok": true
+  },
+  "vdd3": {
+   "terminals": 12,
+   "ok": true
+  },
+  "vdd5": {
+   "terminals": 10,
+   "ok": true
+  },
+  "outn": {
+   "terminals": 3,
+   "ok": true
+  },
+  "outp": {
+   "terminals": 3,
+   "ok": true
+  },
+  "vinn": {
+   "terminals": 3,
+   "ok": true
+  },
+  "vinp": {
+   "terminals": 3,
+   "ok": true
+  },
+  "bd": {
+   "terminals": 2,
+   "ok": true
+  },
+  "bus0": {
+   "terminals": 2,
+   "ok": true
+  },
+  "bus1": {
+   "terminals": 2,
+   "ok": true
+  },
+  "en_3v3_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "ld": {
+   "terminals": 2,
+   "ok": true
+  },
+  "lx": {
+   "terminals": 2,
+   "ok": true
+  },
+  "rc": {
+   "terminals": 2,
+   "ok": true
+  },
+  "sb": {
+   "terminals": 2,
+   "ok": true
+  },
+  "en5": {
+   "terminals": 1,
+   "ok": true
+  },
+  "en_3v3": {
+   "terminals": 1,
+   "ok": true
+  },
+  "vcm_pad": {
+   "terminals": 1,
+   "ok": true
+  },
+  "vcm_rb": {
+   "terminals": 1,
+   "ok": true
+  },
+  "vref_pad": {
+   "terminals": 1,
+   "ok": true
+  },
+  "vref_rb": {
+   "terminals": 1,
+   "ok": true
+  }
+ },
+ "vss_stacks": 0,
+ "failed": [],
+ "order": [
+  "vss",
+  "vdd3",
+  "vdd5",
+  "outn",
+  "outp",
+  "vinn",
+  "vinp",
+  "bd",
+  "bus0",
+  "bus1",
+  "en_3v3_b",
+  "ld",
+  "lx",
+  "rc",
+  "sb",
+  "en5",
+  "en_3v3",
+  "vcm_pad",
+  "vcm_rb",
+  "vref_pad",
+  "vref_rb"
+ ],
+ "vss_per_strip": [],
+ "ports": {
+  "vss": [
+   "right",
+   43.05
+  ],
+  "vdd3": [
+   "right",
+   20.65
+  ],
+  "vdd5": [
+   "right",
+   30.45
+  ],
+  "outn": [
+   "left",
+   33.25
+  ],
+  "outp": [
+   "left",
+   3.15
+  ],
+  "vinn": [
+   "left",
+   2.45
+  ],
+  "vinp": [
+   "left",
+   17.15
+  ],
+  "bd": [
+   "right",
+   44.45
+  ],
+  "bus0": [
+   "right",
+   10.85
+  ],
+  "bus1": [
+   "right",
+   45.85
+  ],
+  "en_3v3_b": [
+   "left",
+   24.85
+  ],
+  "ld": [
+   "right",
+   2.45
+  ],
+  "lx": [
+   "right",
+   3.15
+  ],
+  "rc": [
+   "right",
+   43.75
+  ],
+  "sb": [
+   "right",
+   46.55
+  ],
+  "en5": [
+   "right",
+   47.25
+  ],
+  "en_3v3": [
+   "left",
+   26.95
+  ],
+  "vcm_pad": [
+   "left",
+   47.95
+  ],
+  "vcm_rb": 225.75,
+  "vref_pad": [
+   "left",
+   48.65
+  ],
+  "vref_rb": 277.55
+ },
+ "time_s": 22.7,
+ "instances": {
+  "T1": {
+   "cell": "analog_switch_small",
+   "x": 22.0,
+   "y": 2.0
+  },
+  "T2": {
+   "cell": "analog_switch_small",
+   "x": 74.0,
+   "y": 2.0
+  },
+  "T3": {
+   "cell": "analog_switch_small",
+   "x": 126.0,
+   "y": 2.0
+  },
+  "T4": {
+   "cell": "analog_switch_small",
+   "x": 178.0,
+   "y": 2.0
+  },
+  "T5": {
+   "cell": "analog_switch_small",
+   "x": 230.0,
+   "y": 2.0
+  },
+  "T6": {
+   "cell": "analog_switch_small",
+   "x": 22.0,
+   "y": 30.0
+  },
+  "T7": {
+   "cell": "analog_switch_small",
+   "x": 74.0,
+   "y": 30.0
+  },
+  "T8": {
+   "cell": "analog_switch_small",
+   "x": 126.0,
+   "y": 30.0
+  },
+  "T9": {
+   "cell": "analog_switch_small",
+   "x": 178.0,
+   "y": 30.0
+  },
+  "T10": {
+   "cell": "analog_switch_small",
+   "x": 230.0,
+   "y": 30.0
+  },
+  "H1": {
+   "cell": "hv_inv_1",
+   "x": 3.0,
+   "y": 20.0
+  },
+  "H2": {
+   "cell": "hv_inv_1",
+   "x": 10.0,
+   "y": 20.0
+  }
+ }
+}

@@ -1,0 +1,308 @@
+* s16_sw: switch matrix + en_3v3 drivers of slot 16 (session l2-slot), scripts/l2_slot/s16_sw.py;
+* function of g2-slot s16_ctrl @ cd9e1fb; cells macros/glue @ f0f2940 (l1-logic-macros), devices flat
+.subckt s16_sw vdd3 vdd5 vss outp outn vinp vinn vcm_pad vref_pad en_3v3 en_3v3_b ld lx sb bd rc en5 bus0 bus1 vcm_rb vref_rb
+MXT1_x5_9 XT1/x5/net1 XT1/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT1_x5_10 XT1/x5/S1_N XT1/x5/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT1_x5_11 XT1/net1 XT1/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT1_x5_12 XT1/net3 XT1/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT1_x5_13 XT1/x5/net1 XT1/net4 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT1_x5_14 XT1/x5/S1_N XT1/net2 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT1_x5_15 XT1/net1 XT1/x5/S1_N vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT1_x5_16 XT1/net3 XT1/net1 vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT1_3 outp XT1/net3 vinp vss nfet_05v0 L=0.60u W=6.0u nf=1 m=4
+MXT1_4 vinp XT1/net1 outp vdd5 pfet_05v0 L=0.50u W=6.0u nf=1 m=4
+MXT1_x1__M0 vdd3 ld XT1/net2 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT1_x1__M1 XT1/net2 ld vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT1_x1__M2 XT1/net2 ld vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT1_x1__M3 vss ld XT1/net2 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT1_x1__M4 vdd3 ld XT1/net2 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT1_x1__M5 XT1/net2 ld vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT1_x1__M6 XT1/net2 ld vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT1_x1__M7 vss ld XT1/net2 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+DXT1_x7_0 ld vdd3 diode_pd2nw_03v3 pj=1.93u area=0.2295p
+DXT1_x7_1 vss ld diode_nd2ps_03v3 pj=1.83u area=0.209p
+MXT1_x8__M0 XT1/x8/a_126_408# XT1/x8/a_28_500# vss vss nfet_03v3 ad=0.44p pd=2.88u as=0.49p ps=2.98u w=1u l=1.03u
+MXT1_x8__M1 vdd3 XT1/x8/a_126_408# XT1/x8/a_28_500# vdd3 pfet_03v3 ad=0.4752p pd=3.04u as=0.5292p ps=3.14u w=1.08u l=1.03u
+MXT1_x9__M0 vdd3 XT1/net2 XT1/net4 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT1_x9__M1 XT1/net4 XT1/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT1_x9__M2 XT1/net4 XT1/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT1_x9__M3 vss XT1/net2 XT1/net4 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT1_x9__M4 vdd3 XT1/net2 XT1/net4 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT1_x9__M5 XT1/net4 XT1/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT1_x9__M6 XT1/net4 XT1/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT1_x9__M7 vss XT1/net2 XT1/net4 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT2_x5_9 XT2/x5/net1 XT2/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT2_x5_10 XT2/x5/S1_N XT2/x5/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT2_x5_11 XT2/net1 XT2/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT2_x5_12 XT2/net3 XT2/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT2_x5_13 XT2/x5/net1 XT2/net4 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT2_x5_14 XT2/x5/S1_N XT2/net2 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT2_x5_15 XT2/net1 XT2/x5/S1_N vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT2_x5_16 XT2/net3 XT2/net1 vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT2_3 outn XT2/net3 vinn vss nfet_05v0 L=0.60u W=6.0u nf=1 m=4
+MXT2_4 vinn XT2/net1 outn vdd5 pfet_05v0 L=0.50u W=6.0u nf=1 m=4
+MXT2_x1__M0 vdd3 ld XT2/net2 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT2_x1__M1 XT2/net2 ld vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT2_x1__M2 XT2/net2 ld vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT2_x1__M3 vss ld XT2/net2 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT2_x1__M4 vdd3 ld XT2/net2 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT2_x1__M5 XT2/net2 ld vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT2_x1__M6 XT2/net2 ld vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT2_x1__M7 vss ld XT2/net2 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+DXT2_x7_0 ld vdd3 diode_pd2nw_03v3 pj=1.93u area=0.2295p
+DXT2_x7_1 vss ld diode_nd2ps_03v3 pj=1.83u area=0.209p
+MXT2_x8__M0 XT2/x8/a_126_408# XT2/x8/a_28_500# vss vss nfet_03v3 ad=0.44p pd=2.88u as=0.49p ps=2.98u w=1u l=1.03u
+MXT2_x8__M1 vdd3 XT2/x8/a_126_408# XT2/x8/a_28_500# vdd3 pfet_03v3 ad=0.4752p pd=3.04u as=0.5292p ps=3.14u w=1.08u l=1.03u
+MXT2_x9__M0 vdd3 XT2/net2 XT2/net4 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT2_x9__M1 XT2/net4 XT2/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT2_x9__M2 XT2/net4 XT2/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT2_x9__M3 vss XT2/net2 XT2/net4 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT2_x9__M4 vdd3 XT2/net2 XT2/net4 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT2_x9__M5 XT2/net4 XT2/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT2_x9__M6 XT2/net4 XT2/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT2_x9__M7 vss XT2/net2 XT2/net4 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT3_x5_9 XT3/x5/net1 XT3/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT3_x5_10 XT3/x5/S1_N XT3/x5/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT3_x5_11 XT3/net1 XT3/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT3_x5_12 XT3/net3 XT3/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT3_x5_13 XT3/x5/net1 XT3/net4 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT3_x5_14 XT3/x5/S1_N XT3/net2 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT3_x5_15 XT3/net1 XT3/x5/S1_N vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT3_x5_16 XT3/net3 XT3/net1 vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT3_3 outp XT3/net3 vinn vss nfet_05v0 L=0.60u W=6.0u nf=1 m=4
+MXT3_4 vinn XT3/net1 outp vdd5 pfet_05v0 L=0.50u W=6.0u nf=1 m=4
+MXT3_x1__M0 vdd3 lx XT3/net2 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT3_x1__M1 XT3/net2 lx vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT3_x1__M2 XT3/net2 lx vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT3_x1__M3 vss lx XT3/net2 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT3_x1__M4 vdd3 lx XT3/net2 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT3_x1__M5 XT3/net2 lx vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT3_x1__M6 XT3/net2 lx vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT3_x1__M7 vss lx XT3/net2 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+DXT3_x7_0 lx vdd3 diode_pd2nw_03v3 pj=1.93u area=0.2295p
+DXT3_x7_1 vss lx diode_nd2ps_03v3 pj=1.83u area=0.209p
+MXT3_x8__M0 XT3/x8/a_126_408# XT3/x8/a_28_500# vss vss nfet_03v3 ad=0.44p pd=2.88u as=0.49p ps=2.98u w=1u l=1.03u
+MXT3_x8__M1 vdd3 XT3/x8/a_126_408# XT3/x8/a_28_500# vdd3 pfet_03v3 ad=0.4752p pd=3.04u as=0.5292p ps=3.14u w=1.08u l=1.03u
+MXT3_x9__M0 vdd3 XT3/net2 XT3/net4 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT3_x9__M1 XT3/net4 XT3/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT3_x9__M2 XT3/net4 XT3/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT3_x9__M3 vss XT3/net2 XT3/net4 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT3_x9__M4 vdd3 XT3/net2 XT3/net4 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT3_x9__M5 XT3/net4 XT3/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT3_x9__M6 XT3/net4 XT3/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT3_x9__M7 vss XT3/net2 XT3/net4 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT4_x5_9 XT4/x5/net1 XT4/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT4_x5_10 XT4/x5/S1_N XT4/x5/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT4_x5_11 XT4/net1 XT4/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT4_x5_12 XT4/net3 XT4/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT4_x5_13 XT4/x5/net1 XT4/net4 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT4_x5_14 XT4/x5/S1_N XT4/net2 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT4_x5_15 XT4/net1 XT4/x5/S1_N vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT4_x5_16 XT4/net3 XT4/net1 vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT4_3 outn XT4/net3 vinp vss nfet_05v0 L=0.60u W=6.0u nf=1 m=4
+MXT4_4 vinp XT4/net1 outn vdd5 pfet_05v0 L=0.50u W=6.0u nf=1 m=4
+MXT4_x1__M0 vdd3 lx XT4/net2 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT4_x1__M1 XT4/net2 lx vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT4_x1__M2 XT4/net2 lx vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT4_x1__M3 vss lx XT4/net2 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT4_x1__M4 vdd3 lx XT4/net2 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT4_x1__M5 XT4/net2 lx vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT4_x1__M6 XT4/net2 lx vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT4_x1__M7 vss lx XT4/net2 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+DXT4_x7_0 lx vdd3 diode_pd2nw_03v3 pj=1.93u area=0.2295p
+DXT4_x7_1 vss lx diode_nd2ps_03v3 pj=1.83u area=0.209p
+MXT4_x8__M0 XT4/x8/a_126_408# XT4/x8/a_28_500# vss vss nfet_03v3 ad=0.44p pd=2.88u as=0.49p ps=2.98u w=1u l=1.03u
+MXT4_x8__M1 vdd3 XT4/x8/a_126_408# XT4/x8/a_28_500# vdd3 pfet_03v3 ad=0.4752p pd=3.04u as=0.5292p ps=3.14u w=1.08u l=1.03u
+MXT4_x9__M0 vdd3 XT4/net2 XT4/net4 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT4_x9__M1 XT4/net4 XT4/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT4_x9__M2 XT4/net4 XT4/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT4_x9__M3 vss XT4/net2 XT4/net4 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT4_x9__M4 vdd3 XT4/net2 XT4/net4 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT4_x9__M5 XT4/net4 XT4/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT4_x9__M6 XT4/net4 XT4/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT4_x9__M7 vss XT4/net2 XT4/net4 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT5_x5_9 XT5/x5/net1 XT5/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT5_x5_10 XT5/x5/S1_N XT5/x5/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT5_x5_11 XT5/net1 XT5/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT5_x5_12 XT5/net3 XT5/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT5_x5_13 XT5/x5/net1 XT5/net4 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT5_x5_14 XT5/x5/S1_N XT5/net2 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT5_x5_15 XT5/net1 XT5/x5/S1_N vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT5_x5_16 XT5/net3 XT5/net1 vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT5_3 outp XT5/net3 bus0 vss nfet_05v0 L=0.60u W=6.0u nf=1 m=4
+MXT5_4 bus0 XT5/net1 outp vdd5 pfet_05v0 L=0.50u W=6.0u nf=1 m=4
+MXT5_x1__M0 vdd3 sb XT5/net2 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT5_x1__M1 XT5/net2 sb vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT5_x1__M2 XT5/net2 sb vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT5_x1__M3 vss sb XT5/net2 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT5_x1__M4 vdd3 sb XT5/net2 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT5_x1__M5 XT5/net2 sb vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT5_x1__M6 XT5/net2 sb vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT5_x1__M7 vss sb XT5/net2 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+DXT5_x7_0 sb vdd3 diode_pd2nw_03v3 pj=1.93u area=0.2295p
+DXT5_x7_1 vss sb diode_nd2ps_03v3 pj=1.83u area=0.209p
+MXT5_x8__M0 XT5/x8/a_126_408# XT5/x8/a_28_500# vss vss nfet_03v3 ad=0.44p pd=2.88u as=0.49p ps=2.98u w=1u l=1.03u
+MXT5_x8__M1 vdd3 XT5/x8/a_126_408# XT5/x8/a_28_500# vdd3 pfet_03v3 ad=0.4752p pd=3.04u as=0.5292p ps=3.14u w=1.08u l=1.03u
+MXT5_x9__M0 vdd3 XT5/net2 XT5/net4 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT5_x9__M1 XT5/net4 XT5/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT5_x9__M2 XT5/net4 XT5/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT5_x9__M3 vss XT5/net2 XT5/net4 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT5_x9__M4 vdd3 XT5/net2 XT5/net4 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT5_x9__M5 XT5/net4 XT5/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT5_x9__M6 XT5/net4 XT5/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT5_x9__M7 vss XT5/net2 XT5/net4 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT6_x5_9 XT6/x5/net1 XT6/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT6_x5_10 XT6/x5/S1_N XT6/x5/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT6_x5_11 XT6/net1 XT6/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT6_x5_12 XT6/net3 XT6/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT6_x5_13 XT6/x5/net1 XT6/net4 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT6_x5_14 XT6/x5/S1_N XT6/net2 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT6_x5_15 XT6/net1 XT6/x5/S1_N vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT6_x5_16 XT6/net3 XT6/net1 vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT6_3 outn XT6/net3 bus1 vss nfet_05v0 L=0.60u W=6.0u nf=1 m=4
+MXT6_4 bus1 XT6/net1 outn vdd5 pfet_05v0 L=0.50u W=6.0u nf=1 m=4
+MXT6_x1__M0 vdd3 sb XT6/net2 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT6_x1__M1 XT6/net2 sb vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT6_x1__M2 XT6/net2 sb vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT6_x1__M3 vss sb XT6/net2 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT6_x1__M4 vdd3 sb XT6/net2 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT6_x1__M5 XT6/net2 sb vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT6_x1__M6 XT6/net2 sb vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT6_x1__M7 vss sb XT6/net2 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+DXT6_x7_0 sb vdd3 diode_pd2nw_03v3 pj=1.93u area=0.2295p
+DXT6_x7_1 vss sb diode_nd2ps_03v3 pj=1.83u area=0.209p
+MXT6_x8__M0 XT6/x8/a_126_408# XT6/x8/a_28_500# vss vss nfet_03v3 ad=0.44p pd=2.88u as=0.49p ps=2.98u w=1u l=1.03u
+MXT6_x8__M1 vdd3 XT6/x8/a_126_408# XT6/x8/a_28_500# vdd3 pfet_03v3 ad=0.4752p pd=3.04u as=0.5292p ps=3.14u w=1.08u l=1.03u
+MXT6_x9__M0 vdd3 XT6/net2 XT6/net4 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT6_x9__M1 XT6/net4 XT6/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT6_x9__M2 XT6/net4 XT6/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT6_x9__M3 vss XT6/net2 XT6/net4 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT6_x9__M4 vdd3 XT6/net2 XT6/net4 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT6_x9__M5 XT6/net4 XT6/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT6_x9__M6 XT6/net4 XT6/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT6_x9__M7 vss XT6/net2 XT6/net4 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT7_x5_9 XT7/x5/net1 XT7/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT7_x5_10 XT7/x5/S1_N XT7/x5/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT7_x5_11 XT7/net1 XT7/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT7_x5_12 XT7/net3 XT7/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT7_x5_13 XT7/x5/net1 XT7/net4 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT7_x5_14 XT7/x5/S1_N XT7/net2 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT7_x5_15 XT7/net1 XT7/x5/S1_N vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT7_x5_16 XT7/net3 XT7/net1 vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT7_3 bus0 XT7/net3 vinp vss nfet_05v0 L=0.60u W=6.0u nf=1 m=4
+MXT7_4 vinp XT7/net1 bus0 vdd5 pfet_05v0 L=0.50u W=6.0u nf=1 m=4
+MXT7_x1__M0 vdd3 bd XT7/net2 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT7_x1__M1 XT7/net2 bd vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT7_x1__M2 XT7/net2 bd vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT7_x1__M3 vss bd XT7/net2 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT7_x1__M4 vdd3 bd XT7/net2 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT7_x1__M5 XT7/net2 bd vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT7_x1__M6 XT7/net2 bd vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT7_x1__M7 vss bd XT7/net2 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+DXT7_x7_0 bd vdd3 diode_pd2nw_03v3 pj=1.93u area=0.2295p
+DXT7_x7_1 vss bd diode_nd2ps_03v3 pj=1.83u area=0.209p
+MXT7_x8__M0 XT7/x8/a_126_408# XT7/x8/a_28_500# vss vss nfet_03v3 ad=0.44p pd=2.88u as=0.49p ps=2.98u w=1u l=1.03u
+MXT7_x8__M1 vdd3 XT7/x8/a_126_408# XT7/x8/a_28_500# vdd3 pfet_03v3 ad=0.4752p pd=3.04u as=0.5292p ps=3.14u w=1.08u l=1.03u
+MXT7_x9__M0 vdd3 XT7/net2 XT7/net4 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT7_x9__M1 XT7/net4 XT7/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT7_x9__M2 XT7/net4 XT7/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT7_x9__M3 vss XT7/net2 XT7/net4 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT7_x9__M4 vdd3 XT7/net2 XT7/net4 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT7_x9__M5 XT7/net4 XT7/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT7_x9__M6 XT7/net4 XT7/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT7_x9__M7 vss XT7/net2 XT7/net4 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT8_x5_9 XT8/x5/net1 XT8/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT8_x5_10 XT8/x5/S1_N XT8/x5/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT8_x5_11 XT8/net1 XT8/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT8_x5_12 XT8/net3 XT8/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT8_x5_13 XT8/x5/net1 XT8/net4 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT8_x5_14 XT8/x5/S1_N XT8/net2 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT8_x5_15 XT8/net1 XT8/x5/S1_N vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT8_x5_16 XT8/net3 XT8/net1 vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT8_3 bus1 XT8/net3 vinn vss nfet_05v0 L=0.60u W=6.0u nf=1 m=4
+MXT8_4 vinn XT8/net1 bus1 vdd5 pfet_05v0 L=0.50u W=6.0u nf=1 m=4
+MXT8_x1__M0 vdd3 bd XT8/net2 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT8_x1__M1 XT8/net2 bd vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT8_x1__M2 XT8/net2 bd vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT8_x1__M3 vss bd XT8/net2 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT8_x1__M4 vdd3 bd XT8/net2 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT8_x1__M5 XT8/net2 bd vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT8_x1__M6 XT8/net2 bd vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT8_x1__M7 vss bd XT8/net2 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+DXT8_x7_0 bd vdd3 diode_pd2nw_03v3 pj=1.93u area=0.2295p
+DXT8_x7_1 vss bd diode_nd2ps_03v3 pj=1.83u area=0.209p
+MXT8_x8__M0 XT8/x8/a_126_408# XT8/x8/a_28_500# vss vss nfet_03v3 ad=0.44p pd=2.88u as=0.49p ps=2.98u w=1u l=1.03u
+MXT8_x8__M1 vdd3 XT8/x8/a_126_408# XT8/x8/a_28_500# vdd3 pfet_03v3 ad=0.4752p pd=3.04u as=0.5292p ps=3.14u w=1.08u l=1.03u
+MXT8_x9__M0 vdd3 XT8/net2 XT8/net4 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT8_x9__M1 XT8/net4 XT8/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT8_x9__M2 XT8/net4 XT8/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT8_x9__M3 vss XT8/net2 XT8/net4 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT8_x9__M4 vdd3 XT8/net2 XT8/net4 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT8_x9__M5 XT8/net4 XT8/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT8_x9__M6 XT8/net4 XT8/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT8_x9__M7 vss XT8/net2 XT8/net4 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT9_x5_9 XT9/x5/net1 XT9/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT9_x5_10 XT9/x5/S1_N XT9/x5/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT9_x5_11 XT9/net1 XT9/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT9_x5_12 XT9/net3 XT9/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT9_x5_13 XT9/x5/net1 XT9/net4 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT9_x5_14 XT9/x5/S1_N XT9/net2 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT9_x5_15 XT9/net1 XT9/x5/S1_N vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT9_x5_16 XT9/net3 XT9/net1 vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT9_3 vcm_rb XT9/net3 vcm_pad vss nfet_05v0 L=0.60u W=6.0u nf=1 m=4
+MXT9_4 vcm_pad XT9/net1 vcm_rb vdd5 pfet_05v0 L=0.50u W=6.0u nf=1 m=4
+MXT9_x1__M0 vdd3 rc XT9/net2 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT9_x1__M1 XT9/net2 rc vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT9_x1__M2 XT9/net2 rc vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT9_x1__M3 vss rc XT9/net2 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT9_x1__M4 vdd3 rc XT9/net2 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT9_x1__M5 XT9/net2 rc vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT9_x1__M6 XT9/net2 rc vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT9_x1__M7 vss rc XT9/net2 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+DXT9_x7_0 rc vdd3 diode_pd2nw_03v3 pj=1.93u area=0.2295p
+DXT9_x7_1 vss rc diode_nd2ps_03v3 pj=1.83u area=0.209p
+MXT9_x8__M0 XT9/x8/a_126_408# XT9/x8/a_28_500# vss vss nfet_03v3 ad=0.44p pd=2.88u as=0.49p ps=2.98u w=1u l=1.03u
+MXT9_x8__M1 vdd3 XT9/x8/a_126_408# XT9/x8/a_28_500# vdd3 pfet_03v3 ad=0.4752p pd=3.04u as=0.5292p ps=3.14u w=1.08u l=1.03u
+MXT9_x9__M0 vdd3 XT9/net2 XT9/net4 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT9_x9__M1 XT9/net4 XT9/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT9_x9__M2 XT9/net4 XT9/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT9_x9__M3 vss XT9/net2 XT9/net4 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT9_x9__M4 vdd3 XT9/net2 XT9/net4 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT9_x9__M5 XT9/net4 XT9/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT9_x9__M6 XT9/net4 XT9/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT9_x9__M7 vss XT9/net2 XT9/net4 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT10_x5_9 XT10/x5/net1 XT10/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT10_x5_10 XT10/x5/S1_N XT10/x5/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=0.50u nf=1
+MXT10_x5_11 XT10/net1 XT10/x5/S1_N vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT10_x5_12 XT10/net3 XT10/net1 vdd5 vdd5 pfet_05v0 L=0.50u W=2.0u nf=1 m=2
+MXT10_x5_13 XT10/x5/net1 XT10/net4 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT10_x5_14 XT10/x5/S1_N XT10/net2 vss vss nfet_05v0 L=0.60u W=2.0u nf=1
+MXT10_x5_15 XT10/net1 XT10/x5/S1_N vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT10_x5_16 XT10/net3 XT10/net1 vss vss nfet_05v0 L=0.60u W=1.0u nf=1 m=2
+MXT10_3 vref_rb XT10/net3 vref_pad vss nfet_05v0 L=0.60u W=6.0u nf=1 m=4
+MXT10_4 vref_pad XT10/net1 vref_rb vdd5 pfet_05v0 L=0.50u W=6.0u nf=1 m=4
+MXT10_x1__M0 vdd3 rc XT10/net2 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT10_x1__M1 XT10/net2 rc vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT10_x1__M2 XT10/net2 rc vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT10_x1__M3 vss rc XT10/net2 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT10_x1__M4 vdd3 rc XT10/net2 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT10_x1__M5 XT10/net2 rc vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT10_x1__M6 XT10/net2 rc vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT10_x1__M7 vss rc XT10/net2 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+DXT10_x7_0 rc vdd3 diode_pd2nw_03v3 pj=1.93u area=0.2295p
+DXT10_x7_1 vss rc diode_nd2ps_03v3 pj=1.83u area=0.209p
+MXT10_x8__M0 XT10/x8/a_126_408# XT10/x8/a_28_500# vss vss nfet_03v3 ad=0.44p pd=2.88u as=0.49p ps=2.98u w=1u l=1.03u
+MXT10_x8__M1 vdd3 XT10/x8/a_126_408# XT10/x8/a_28_500# vdd3 pfet_03v3 ad=0.4752p pd=3.04u as=0.5292p ps=3.14u w=1.08u l=1.03u
+MXT10_x9__M0 vdd3 XT10/net2 XT10/net4 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT10_x9__M1 XT10/net4 XT10/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+MXT10_x9__M2 XT10/net4 XT10/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT10_x9__M3 vss XT10/net2 XT10/net4 vss nfet_03v3 ad=0.52p pd=3.04u as=0.26p ps=1.52u w=1u l=0.28u
+MXT10_x9__M4 vdd3 XT10/net2 XT10/net4 vdd3 pfet_03v3 ad=0.7176p pd=3.8u as=0.3588p ps=1.9u w=1.38u l=0.28u
+MXT10_x9__M5 XT10/net4 XT10/net2 vss vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXT10_x9__M6 XT10/net4 XT10/net2 vdd3 vdd3 pfet_03v3 ad=0.3588p pd=1.9u as=0.6072p ps=3.64u w=1.38u l=0.28u
+MXT10_x9__M7 vss XT10/net2 XT10/net4 vss nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+MXH1_3 en_3v3_b en5 vdd3 vdd3 pfet_05v0 L=0.50u W=2.00u nf=1
+MXH1_4 en_3v3_b en5 vss vss nfet_05v0 L=0.60u W=1.00u nf=1
+MXH2_3 en_3v3 en_3v3_b vdd3 vdd3 pfet_05v0 L=0.50u W=2.00u nf=1
+MXH2_4 en_3v3 en_3v3_b vss vss nfet_05v0 L=0.60u W=1.00u nf=1
+.ends s16_sw

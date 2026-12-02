@@ -44,8 +44,8 @@ def prim_gds(cell):
 I = {}
 
 
-def place(name, cell, x, y, nets=None):
-    I[name] = dict(cell=cell, x=x, y=y, nets=nets or {})
+def place(name, cell, x, y, nets=None, orient=None):
+    I[name] = dict(cell=cell, x=x, y=y, nets=nets or {}, orient=orient)
 
 
 # replica bias (west end, toward the pads)
@@ -85,6 +85,13 @@ PORTS = {
 GROUND = "vss"
 PORT_EDGE = "bottom"     # edge of the block where the ports end (Metal3 stubs): "bottom" or "top"
 SHIELD = ((0.0, 18.375), (18.975, BOX_H))      # Metal4 shield strips (y), gap 0.6 um at the centre line
+# glue-cell mode (the control blocks; off for s16_core / s16_bg, whose results it does not change): a placement's
+# (x, y) is the lower left corner of the cell's bounding box after `orient` (R0, MX, MY, R180); outlines are bounding
+# boxes; pins are the top cell's labels only; the cells' Metal2 / Metal3 / vias are obstacles checked exactly at every
+# pin access; pins on Metal1, Metal2 and Metal3; PORTS values may be (edge, lo, hi) with edge bottom / top / left /
+# right. Nets whose name starts with "_" are not routed (e.g. supply pins joined by abutted rails).
+GLUE = False
+ORIENT = {"R0": 0, "R180": 2, "MX": 4, "MY": 6}   # KLayout fixpoint codes: M0 = mirror at the x axis, M90 = at y
 
 
 def build(out_gds, report, first=()):
@@ -104,6 +111,10 @@ def build(out_gds, report, first=()):
             nc.copy_tree(src.top_cell())
             cells[c] = nc
         tr = db.Trans(um(ins["x"]), um(ins["y"]))
+        if GLUE:
+            tro = db.Trans(ORIENT[ins.get("orient") or "R0"], False, 0, 0)
+            bb = cells[c].bbox().transformed(tro)
+            tr = db.Trans(db.Vector(um(ins["x"]) - bb.left, um(ins["y"]) - bb.bottom)) * tro
         top.insert(db.CellInstArray(cells[c].cell_index(), tr))
         ins["trans"] = tr
 
@@ -111,6 +122,8 @@ def build(out_gds, report, first=()):
     boxes = {}
     for name, ins in I.items():
         bnd = db.Region(cells[ins["cell"]].begin_shapes_rec(ly.layer(0, 0))).bbox().transformed(ins["trans"])
+        if GLUE:
+            bnd = cells[ins["cell"]].bbox().transformed(ins["trans"])
         boxes[name] = bnd
         assert bnd.left >= 0 and bnd.bottom >= 0 and bnd.right <= um(BOX_W) and bnd.top <= um(BOX_H), (name, bnd)
     for a in boxes:
@@ -143,7 +156,10 @@ def build(out_gds, report, first=()):
                 if li is None:
                     continue
                 draw = db.Region(st.begin_shapes_rec(src.layer(dl, dd))).merged()
-                for it in st.begin_shapes_rec(li):
+                itr = st.begin_shapes_rec(li)
+                if GLUE:
+                    itr.max_depth = 0
+                for it in itr.each():
                     sh = it.shape()
                     if not sh.is_text():
                         continue
@@ -157,6 +173,8 @@ def build(out_gds, report, first=()):
             bn = ins["nets"].get(pn, GROUND if pn in ("vss", "sub") else None)
             if bn is None:
                 raise SystemExit(f"{name}/{c}: pin {pn} has no block net")
+            if bn.startswith("_"):
+                continue
             nets.setdefault(bn, {}).setdefault(name if (bn == GROUND and SHIELD) else f"{name}.{pn}", []).append(
                 (lay, poly.transformed(ins["trans"])))
 
@@ -168,6 +186,21 @@ def build(out_gds, report, first=()):
     vias = []                 # (kind, x, y)
     metal = {0: db.Region(), 1: db.Region(), 2: db.Region()}
     hp = R.PAD / 2
+    if GLUE:
+        pin3 = db.Region()
+        for net, d in nets.items():
+            for lst in d.values():
+                for lay, poly in lst:
+                    if lay == (42, 0):
+                        pin3.insert(poly)
+        fixed[2] = db.Region(top.begin_shapes_rec(L["M3"])).merged()
+        fixed_v2 = db.Region(top.begin_shapes_rec(L["V2"]))
+        g.block_region(2, fixed[2] - pin3, -1)
+        for net, d in nets.items():
+            for lst in d.values():
+                for lay, poly in lst:
+                    if lay == (42, 0):
+                        g.commit(2, nid[net], db.Region(poly))
 
     def sq(x, y, h=hp):
         return db.Box(um(x - h), um(y - h), um(x + h), um(y + h))
@@ -237,6 +270,17 @@ def build(out_gds, report, first=()):
             rep.setdefault("vss_per_inst", {})[name] = len(picked)
 
     # ---- terminals: one access per (instance, net) -----------------------------------------------------------
+    def port_spec(net):
+        v = PORTS[net]
+        return (PORT_EDGE, v[0], v[1]) if len(v) == 2 else v
+
+    def port_point(net):
+        e, a, b = port_spec(net)
+        m = (a + b) / 2
+        if not GLUE:
+            return (m, 0)       # what s16_core / s16_bg were built with (y 0 for either edge), kept for them
+        return {"bottom": (m, 0), "top": (m, BOX_H), "left": (0, m), "right": (BOX_W, m)}[e]
+
     def centroid(net):
         xs, ys = [], []
         for d in nets[net].values():
@@ -245,8 +289,9 @@ def build(out_gds, report, first=()):
                 xs.append(c.x * DBU)
                 ys.append(c.y * DBU)
         if net in PORTS:
-            xs.append(sum(PORTS[net]) / 2)
-            ys.append(0)
+            px, py = port_point(net)
+            xs.append(px)
+            ys.append(py)
         return sum(xs) / len(xs), sum(ys) / len(ys)
 
     def accesses(net, lay, poly):
@@ -297,17 +342,72 @@ def build(out_gds, report, first=()):
             out.append(dict(x=x, y=y, node=(2, i, j), m3=m3, m2=db.Region(sq(x, y)), vias=[("V1", x, y), ("V2", x, y)]))
         return out
 
+    def glue_accesses(net, lay, poly):
+        """Pin access in glue mode, any pin layer: Via1 + Metal2 pad + Via2 (Metal1 pin), Via2 (Metal2 pin) or
+        nothing (Metal3 pin), then a Metal3 jog to the nearest grid node; each checked against the cells' metal."""
+        out = []
+        reg = db.Region(poly)
+        k = nid[net]
+
+        def inside(b):
+            return (reg & db.Region(b)).area() == b.area()
+        pts = []
+        for tz in poly.decompose_trapezoids():
+            bb = tz.bbox()
+            l, b, r, t = bb.left * DBU, bb.bottom * DBU, bb.right * DBU, bb.top * DBU
+            w, h = r - l, t - b
+            if min(w, h) < 0.28 - 1e-6:
+                continue
+            if w >= h - 1e-6:
+                pts += [(g.x(i), (b + t) / 2) for i in range(nx) if l + 0.2 <= g.x(i) <= r - 0.2]
+            if h >= w - 1e-6:
+                pts += [((l + r) / 2, g.y(j)) for j in range(ny) if b + 0.2 <= g.y(j) <= t - 0.2]
+            pts.append(((l + r) / 2, (b + t) / 2))
+        other3 = fixed[2] - reg if lay == (42, 0) else fixed[2]
+        other2 = fixed[1] - reg if lay == (36, 0) else fixed[1]
+        for x, y in pts:
+            x, y = round(x / 0.005) * 0.005, round(y / 0.005) * 0.005
+            if lay == (42, 0):
+                if not inside(sq(x, y, 0.14)):
+                    continue
+            elif not (inside(db.Box(um(x - 0.14), um(y - 0.19), um(x + 0.14), um(y + 0.19)))
+                      or inside(db.Box(um(x - 0.19), um(y - 0.14), um(x + 0.19), um(y + 0.14)))):
+                continue
+            i, j = g.ci(x), g.cj(y)
+            if not (0 <= i < nx and 0 <= j < ny) or g.node[2, i, j] not in (0, k):
+                continue
+            gx, gy = g.x(i), g.y(j)
+            m3 = db.Region(db.Box(um(min(x, gx) - hp), um(min(y, gy) - hp), um(max(x, gx) + hp), um(max(y, gy) + hp)))
+            if not (other3.sized(um(0.28)) & m3).is_empty():
+                continue
+            m2, vs = None, []
+            if lay in ((34, 0), (36, 0)):
+                m2 = db.Region(sq(x, y))
+                if not (other2.sized(um(0.28)) & m2).is_empty():
+                    continue
+                if not (fixed_v2.sized(um(0.26)) & db.Region(sq(x, y, 0.13))).is_empty():
+                    continue
+                vs = [("V2", x, y)]
+            if lay == (34, 0):
+                if not (fixed_v1.sized(um(0.26)) & db.Region(sq(x, y, 0.13))).is_empty():
+                    continue
+                vs = [("V1", x, y), ("V2", x, y)]
+            out.append(dict(x=x, y=y, node=(2, i, j), m3=m3, m2=m2, vias=vs))
+        return out
+
     terms = {}     # net -> list of terminal nodes
     for net in names:
         if net == GROUND and SHIELD:
             continue
         k = nid[net]
-        cx0, cy0 = centroid(net) if net in nets else (sum(PORTS[net]) / 2, 0)
+        cx0, cy0 = centroid(net) if net in nets else port_point(net)
         tl = []
         for inst, d in nets.get(net, {}).items():
             cands = []
             for lay, poly in d:
-                if lay == (34, 0):
+                if GLUE:
+                    cands += glue_accesses(net, lay, poly)
+                elif lay == (34, 0):
                     cands += ring_accesses(net, poly)
                 else:
                     cands += accesses(net, lay, poly)
@@ -363,9 +463,13 @@ def build(out_gds, report, first=()):
             tree |= set(p)
             path_all.append(p)
         if net in PORTS:
-            xa, xb = PORTS[net]
-            jp = 0 if PORT_EDGE == "bottom" else ny - 1
-            tgt = {(2, i, jp) for i in range(nx) if xa <= g.x(i) <= xb and g.node[2, i, jp] in (0, k)}
+            edge, xa, xb = port_spec(net)
+            if edge in ("bottom", "top"):
+                jp = 0 if edge == "bottom" else ny - 1
+                tgt = {(2, i, jp) for i in range(nx) if xa <= g.x(i) <= xb and g.node[2, i, jp] in (0, k)}
+            else:
+                ip = 0 if edge == "left" else nx - 1
+                tgt = {(2, ip, j) for j in range(ny) if xa <= g.y(j) <= xb and g.node[2, ip, j] in (0, k)}
             p = g.route(k, tree, tgt)
             if p is None:
                 rep["failed"].append(f"{net}: no path to its port window {PORTS[net]}")
@@ -378,14 +482,18 @@ def build(out_gds, report, first=()):
                         metal[Lr] += regs[Lr]
                 vias += pv
                 end = p[-1]
-                x = g.x(end[1])
-                if PORT_EDGE == "bottom":
+                x, y = g.x(end[1]), g.y(end[2])
+                if edge == "bottom":
                     stub = db.Region(db.Box(um(x - hp), 0, um(x + hp), um(g.y(0) + hp)))
-                else:
+                elif edge == "top":
                     stub = db.Region(db.Box(um(x - hp), um(g.y(ny - 1) - hp), um(x + hp), um(BOX_H)))
+                elif edge == "left":
+                    stub = db.Region(db.Box(0, um(y - hp), um(g.x(0) + hp), um(y + hp)))
+                else:
+                    stub = db.Region(db.Box(um(g.x(nx - 1) - hp), um(y - hp), um(BOX_W), um(y + hp)))
                 g.commit(2, k, stub)
                 metal[2] += stub
-                port_at[net] = round(x, 3)
+                port_at[net] = round(x, 3) if edge in ("bottom", "top") else (edge, round(y, 3))
         rep["nets"][net] = dict(terminals=len(tl), ok=okn)
 
     # ---- write geometry --------------------------------------------------------------------------------------------
@@ -397,6 +505,16 @@ def build(out_gds, report, first=()):
             c = reg.merged().sized(um(0.15)).sized(-um(0.15))
             out += c | reg
         top.shapes(L[nm]).insert(out.merged())
+    if GLUE:
+        # an off-grid pin access and a router via of the same net closer than the via space (their pads overlap or
+        # are closed by the per-net closing above): keep the first (the access)
+        kept = []
+        for kind, x, y in vias:
+            if any(k2 == kind and (x, y) != (x2, y2) and abs(x - x2) < 0.52 - 1e-6 and abs(y - y2) < 0.52 - 1e-6
+                   for k2, x2, y2 in kept):
+                continue
+            kept.append((kind, x, y))
+        vias = kept
     seen = set()
     for kind, x, y in vias:
         key = (kind, round(x, 3), round(y, 3))
@@ -412,13 +530,19 @@ def build(out_gds, report, first=()):
     rep["vss_per_strip"] = [sum(1 for k, x, y in set(vias) if k == "V3" and a + 0.19 <= y <= b - 0.19)
                             for a, b in (SHIELD or ())]
     for net, x in port_at.items():
-        top.shapes(lab["M3"]).insert(db.Text(net, db.Trans(um(x), um(0.2 if PORT_EDGE == "bottom" else BOX_H - 0.2))))
+        if isinstance(x, tuple):
+            e, y = x
+            top.shapes(lab["M3"]).insert(db.Text(net, db.Trans(um(0.2 if e == "left" else BOX_W - 0.2), um(y))))
+            continue
+        e = port_spec(net)[0]
+        top.shapes(lab["M3"]).insert(db.Text(net, db.Trans(um(x), um(0.2 if e == "bottom" else BOX_H - 0.2))))
     top.shapes(ly.layer(0, 0)).insert(db.Box(0, 0, um(BOX_W), um(BOX_H)))
     os.makedirs(os.path.dirname(out_gds), exist_ok=True)
     ly.write(out_gds)
     rep["ports"] = port_at
     rep["time_s"] = round(time.time() - t0, 1)
-    rep["instances"] = {n: dict(cell=v["cell"], x=v["x"], y=v["y"]) for n, v in I.items()}
+    rep["instances"] = {n: dict(cell=v["cell"], x=v["x"], y=v["y"], **({"orient": v["orient"]} if v.get("orient") else {}))
+                        for n, v in I.items()}
     with open(report, "w") as f:
         json.dump(rep, f, indent=1)
     return rep

@@ -125,7 +125,7 @@ def flatten(lib, body):
             name = t[0]
             # device or instance: nets are the tokens before the model / subckt name
             k = next(i for i in range(1, len(t)) if "=" in t[i] or t[i] in subs or t[i].startswith(("pfet", "nfet",
-                     "ppolyf", "pnp", "cap_")))
+                     "ppolyf", "pnp", "cap_", "diode")))
             nets, rest = t[1:k], t[k:]
             m = [nmap.get(n, prefix + n) for n in nets]
             if name[0] in "Xx" and rest[0] in subs:
