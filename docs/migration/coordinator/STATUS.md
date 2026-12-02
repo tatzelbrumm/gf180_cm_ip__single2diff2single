@@ -223,3 +223,13 @@ then l2-slot relays out the control row. The output pad already uses `level_shif
 `claude/archive-wide-pads-20261202` (= migration at "COMMON_RULES/STATUS: no IHP-style emergency level shifters").
 h-harness run 7 stopped. New target: standard 75 um gutted pads, what fits goes into the pad, the rest into the slot.
 Next: partition proposal per pad (l2-input-pad, l2-output-pad), then schematic/slot sessions.
+
+**2026-12-02 15:20 UTC.** Owner asked to move the wide pads' circuits into the slot, pads standard. Findings:
+g1-pad-devices (`claude/g1-pad-devices`, `docs/migration/g1-pad-devices/ASIG5P0_ANALYSIS.md`): stock `asig_5p0` has
+HBM diodes only (pin->DVDD, DVSS->pin, 600 um2 each), ~2 pF at the pin, 10 mA DC; the slot must add CDM protection
+(comp018green_esd_cdm meets the library rule). l2-slot (`claude/l2-slot`, `docs/migration/l2-slot/PADS_INTO_SLOT.md`):
+as drawn the output amplifier lands ~850 um from its pin; feasible with a compact re-layout of both amplifiers and the
+output stage (paddrv, now inside the gutted pad) plus s16_ctrl compaction; pad nets < 50 um. Level shifters: plain
+level_shift_5v not reliably off at power-up (2/20 schematic, 6/20 extracted); keeper per bit or sequencing rule.
+Waiting for the owner: (1) go-ahead stock pads + compact re-layout, (2) CDM up-diode, (3) keeper vs rule,
+(4) output short-circuit current vs the pad's 10 mA.
