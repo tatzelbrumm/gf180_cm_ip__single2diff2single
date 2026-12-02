@@ -124,3 +124,8 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   names fine. 04:05-04:15: found 16 unreferenced primitive top cells in the layout GDS (since the first wide
   layout) -> pruned in flatten_primitives (XOR 0); DRC 0, LVS match, contacts PASS again. Free width at 4 + 4 and the
   sink size for 3 + 3 (<= 24.5 x 113 um) in SUMMARY.md.
+- 04:30 coordinator / h-harness: 16 extra PR boundaries (0/0) in the top cell (the flattened primitives'). Fixed in
+  flatten_primitives (one 0/0 box, -40,0;115,350); XOR 0 on every other layer against migration's layout; DRC 0,
+  LVS match, contacts PASS; harness fork wide-custom-pads-cm @ fed8813 pad_edge_check.py --pins --absorb 4,4:
+  EDGE_SUMMARY ok (2 EDGE_WARN: Metal2 VSS strips absent at the wide edges, as in the fill10_rails filler).
+  Pushed 4163601 + merge of migration 5da1063.
