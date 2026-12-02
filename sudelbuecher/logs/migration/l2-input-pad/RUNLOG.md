@@ -94,3 +94,26 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   testbench's missing source resistance), open problems rewritten; BACKANNOTATION.md item 6 now nsink_s2d_el.
   Pushed d290e00.
 - Chat log re-exported (the exporter follows the transcript across the compaction: all turns from 18:48).
+
+## 2026-12-02 03:21-05:30 UTC: finalizing round (coordinator's message of 03:21)
+
+- Merged `migration` @ ab703f3 (L2 task "Finalizing the layouts"; g1-test-decks' template fix 6b5a4d9).
+- Module layouts moved to `layout/klayout/` (git mv), integration primitives to `layout/klayout/prims/`; pushed
+  616fa52. Asked the coordinator about the rail cells' names (no answer yet; chose `*_wr<lo>_<hi>`).
+- `make_pad_lohi.py`: pad with lo / hi rails-only stripes and the VSS tap ring (3LM_METAL_RAIL: COMP, p+, contacts,
+  Metal1) moved to the cell edges, cells renamed. wr4_4 and wr4_3: rails one net each, plain Magic/netgen LVS match,
+  DRC 0 (`verification/pad_wr4_*`).
+- Compaction to 4 + 3 stripes (145 um), `build_pad_compact.py`:
+  - Placement works: the 2-unit array straddles the right pad edge, its Metal2 gap 71.55..76.54 holding the
+    DVDD/DVSS straps; IP beside it; tree and nen turned in D0 with gap-wire Via2 drops; EH cells left-aligned at
+    75.9 with an east corridor.
+  - Routing fails in the corridor beside the bias tails (22.5 um) and fold cascodes (22.8 um): 7 tracks for 9 nets
+    in every stack order tried. Variant with the cascodes at the bottom dropping x / y / outputs onto the bottom
+    band: the low strip's sink taps then have no solution (the sink buses would cross the long x / y segments).
+  - Stopped there; FLOORPLAN.md 0.4 lists the ways out (two-row tails or cascodes, Metal1 corridor).
+- Delivered layout rebuilt on the wr4_4 pad. The contact check found DVDD-VSS shorted: the tails' east DVDD tap
+  touched the new ring's Metal1 at x 114.59. Also 4 x M1.2a at the sink / capl west taps (0.2 um from the ring).
+  Fixed: tails tap on the west side, west taps 0.15 um further in. Then DRC 0 / 743, all decks only die coverage
+  (DCF.1a 4, PL.8, M1.4, M2.4), LVS match 97 / 40, contacts PASS, check_conn 0 / 0. Pushed 019c90e.
+- Re-extracted (592 C); typical deck rerun on pex and src with g1's fixed templates (loads 0.5 pF now really
+  there), started about 05:05.
