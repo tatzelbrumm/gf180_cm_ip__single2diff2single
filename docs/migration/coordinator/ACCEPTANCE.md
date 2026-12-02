@@ -95,3 +95,22 @@ commands from the session's message (prims.py fetch needs the `claude/l1-*` bran
 | kpex 2.5D + `tb_s16_core.py` on the extracted netlist | iout1 = iout2 4.876 / 4.879 / 4.891 / 4.898 uA (OA) and 5.095 / 5.120 / 5.243 / 5.281 uA (BG) at 3.0 / 3.3 / 5.0 / 5.5 V; vcm_rb 1.099..1.139 V; vref_rb 0.589..0.636 V; I(vdd) 41.8..46.1 uA; start-up t90 iout1 1.48 us (OA, 3.0 V) — same as the session's numbers |
 
 Open in l2-slot: bandgap block `s16_bg` outside the box, merge with the art in `slot_16`, SUMMARY.md.
+
+## 2026-12-02 05:10 UTC: l2-slot steps 4-6 (`claude/l2-slot`, 2 Dec 04:29) — ACCEPTED, merged
+
+Rerun in a clean worktree; slot art from `tatzelbrumm/gf180_cm_slot16` (`final/gds/slot_16.gds`, first delivery version).
+
+| Check | Rerun result |
+| --- | --- |
+| `s16_bg.py` rebuild | "failed": []; XOR 0 against the committed `macros/s16_bg/layout/klayout/s16_bg.gds` |
+| s16_bg KLayout DRC / LVS | 743 rules, violations {} / "Netlists match" |
+| s16_bg Magic DRC / netgen LVS | no errors / "Circuits match uniquely" |
+| `slot16_top.py` rebuild | "failed": []; XOR 0 for `slot_16.gds` and `s16_analog.gds` |
+| slot_16 KLayout DRC (no density/antenna) | 743 rules, violations {} |
+| slot_16 KLayout DRC, all decks | 777 rules: DCF.1a 5, DCF.1b, PL.8, M1.4..M5.4, MT.3 1 each (die coverage only, as reported) |
+| `check_box.py` (art box) | PASS: Via4 0 in box, Metal4 16730 um2 shield, 47 Via3 all under Metal4 |
+| s16_analog KLayout LVS | "Netlists match" |
+| `extra_prims.py` | **not reproducible from the documented commands**: needs `scripts/l2_slot/.cache/src_pmos/`, which `prims.py fetch` does not create (its outputs are committed and pass); session asked to fix |
+
+Open (session's list): s16_bg vss tie to the shield (substrate only today), supply straps, pad nets + RB0..RB3,
+control row, bypass caps, s16_bg extraction, corners.
