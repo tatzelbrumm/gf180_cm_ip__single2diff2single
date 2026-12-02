@@ -54,6 +54,12 @@ five `std_` cells. Metal3 inside the cell (unchanged harness layouts): `level_sh
   **Caution (criterion 3 of the common rules):** none of these isolates while its `avdd` is off. A pad output or bus
   driven above about 0.6 V forward-biases the PMOS drain / n-well diode, back-powers the dead rail and the switch
   conducts (milliamps for `analog_switch_small`, `results/*_unpowered.md`). g2-slot's note N1 asks for this.
+  **Which use would isolate:** `xgate` with its `vdd` (the PMOS n-well) on a supply that stays up and its gates held
+  off from that supply (`ena` = 0, `ena_b` = `vdd`, e.g. from `ls_up_fs` `out` / `out_b` on the same supply): that is
+  its ordinary off state, leakage <= 1.42 nA (`xgate/.../xgate_switch.md`). The slot has no such supply (its
+  `vdd_5v0` is switched), so inside the slot no source cell isolates while unpowered. An NMOS-only switch would
+  (its drain / source diodes go to the substrate), but no source cell is one; `analog_pswitch_small` is the opposite
+  (PMOS only).
 - **3.3 V to the ring for `en_3v3` / `en_3v3_b`:** in the scheme of `docs/migration/g2-slot/INTERFACE.md`
   (branch `claude/g2-slot`) the pad makes it: `en_3v3` (weak pull-down) -> `std_inv_2` -> `in_n` -> `std_inv_2` ->
   `in_p`, both inverters on the pads' **always-on** 3.3 V `VDD`, then `level_shift_5v` on `DVDD`. Simulated
