@@ -1,0 +1,4 @@
+* l2s_tsn: PDK subcircuit calls with nf, for simulation (include sm141064.ngspice)
+.subckt l2s_tsn vpc_bg vpcl selbg vss
+X0 vpc_bg selbg vpcl vss nfet_06v0 L=1u W=1u nf=1
+.ends l2s_tsn

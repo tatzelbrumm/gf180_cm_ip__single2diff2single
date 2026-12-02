@@ -1,0 +1,16 @@
+# reference: macros/s16_core/netlist/source/s16_core.spice
+mode  vdd   iout1/uA iout2/uA vcm_rb/V vref_rb/V I(vdd)/uA
+oa    3.0     4.876    4.876   1.0986   0.5885     43.48
+oa    3.3     4.879    4.879   1.1040   0.5915     43.74
+oa    5.0     4.891    4.891   1.1307   0.6073     45.38
+oa    5.5     4.897    4.897   1.1391   0.6139     46.04
+bg    3.0     5.095    5.095   1.0987   0.6011     41.75
+bg    3.3     5.120    5.120   1.1041   0.6054     42.08
+bg    5.0     5.243    5.243   1.1307   0.6278     43.92
+bg    5.5     5.281    5.281   1.1392   0.6362     44.61
+start-up, supply and controls ramp 0 -> vdd in 1 us: time to 90 % of the final value
+mode  vdd   iout1 t90/us  vcm_rb t90/us  iout1 at 20 us/uA
+oa    3.0         1.096          1.282              4.885
+oa    5.5         0.702          0.799              4.907
+bg    3.0         0.890          1.237              5.095
+bg    5.5         0.582          0.875              5.281
