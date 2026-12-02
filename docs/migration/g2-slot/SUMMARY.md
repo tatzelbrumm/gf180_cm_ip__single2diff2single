@@ -262,7 +262,9 @@ Single cell (`scripts/g2slot/keeper_cost.py N`, 7 corner / temperature points x 
 With enable high 4 of the 8 bits are on (en, oa or bs, ld or lx, rc; 5 in mon), so the slot pays 4 x that: 0.8 .. 8.9 uA
 (N = 1) or 0.2 .. 2.3 uA (N = 4). The keeper fights the latch's 'on' state, so its cost is of the same kind as
 `ls_up_fs`'s leaker (0.58 uA per on bit at ff -40 C 5.5 V, N = 4 equals it). A keeper modifies the infrastructure cell
-(owner decision pending); not added. Without it, the operating rule is: **set enable = 0 (or all mode bits off) before
-clearing the slot's vdd_3v3 power bit (register 0x51 bit 2)**; with enable = 0 every latch already holds 'off'.
+(owner decision pending); not added. Without it, an operating rule (not simulated for the power-up order): **switch on:
+enable = 0, slot vdd_3v3 (register 0x51 bit 2) before vdd_5v0 (bit 1), so the latch inputs are defined when vdd_5v0
+rises; switch off: enable = 0 first, then vdd_5v0 before vdd_3v3**. With enable = 0 every latch holds 'off'. The rule
+does not cover the bits' order at chip reset (harness document) or a software fault; the keeper does.
 Simulation note: inside the slot each deck now needs about 37 Newton iterations per time point (chatter on the latch's
 internal node), 9 min per case instead of seconds; the cell alone converges normally.
