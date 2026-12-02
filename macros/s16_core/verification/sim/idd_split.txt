@@ -1,0 +1,11 @@
+typical, 27 C; uA drawn from vdd (vdd_5v0). dist includes the 5 uA legs into the replica tree and the 2 pads;
+bg = bg_core_pd incl. SPG; vcml = the vcm leg into RVCM; total = I(vdd)
+mode  vdd     oa_core  dist(3 legs)  pad_ref_rb  vcm_leg  bg_core   total   (pads take iout1+iout2)
+oa    3.0       2.85        14.63       10.50     5.10    10.40    43.48
+oa    3.3       2.90        14.64       10.57     5.12    10.52    43.74
+oa    5.0       3.29        14.67       10.93     5.24    11.24    45.38
+oa    5.5       3.43        14.69       11.14     5.28    11.50    46.04
+bg    3.0       0.00        15.28       10.97     5.10    10.40    41.75
+bg    3.3       0.00        15.36       11.08     5.12    10.52    42.08
+bg    5.0       0.00        15.73       11.70     5.24    11.24    43.92
+bg    5.5       0.00        15.84       11.98     5.28    11.50    44.61

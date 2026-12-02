@@ -55,3 +55,111 @@ Output files of the 17:11 rows: `sudelbuecher/logs/migration/coordinator/accepta
 | 2026-12-01 22:50 | `l1-nmos-arrays` | `claude/l1-nmos-arrays` @ `5378770` | `run_nmos.py all` (3 min 36 s) | `acc_n10.log` | PASS: 22 cells, all four checks; new `nsink_s2d_el` 34.78 x 93.53 um (fits the wide pad's 35.75 um strip) | merge after `07ccf7b` |
 | 2026-12-01 23:20 | `l2-input-pad` | `claude/l2-input-pad` @ `6cd311b` (first integrated pad) | `macros/gf180mcu_IOPadSingle2Diff/scripts/layout/run_checks.sh <gds> gf180mcu_IOPadSingle2Diff netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice <out>`; separately the full PDK KLayout DRC | `acc_l2in_checks.log`, `acc_l2in_full.lyrdb`, `magic_lvs/*.lvs.out` | PASS: DRC 743 rules 0 items without density; full deck only coverage rules (DCF.1a 5, PL.8, M1.4, M2.4); netgen "Circuits match uniquely" (97 devices). Not rerun: the contact check of the kept ESD blocks (session's RESULTS.txt: PASS). Open: the sink array is a stand-in until nsink_s2d_el is swapped in; extraction and the deck on the extracted netlist pending | merge after `fd3b708` |
 | 2026-12-02 00:40 | `g1-test-decks` | `claude/g1-test-decks` @ `6b5a4d9` (deck fixes found by `g2-input-pad`) | `bash scripts/acceptance/run_all_models.sh` (5 min) | `acc_td2.log` | PASS: all ten ideal / wrong counts unchanged (input pad 92/0, 89/3; output pad 114/0, 108/6; replica bias 45/0, 42/3; enable control 15/0, 12/3; round trip 39/0, 37/2) | merge after `677d663` |
+
+## 2026-12-02 04:25 UTC: l2-input-pad finalizing round (`claude/l2-input-pad`, 2 Dec 04:04) — ACCEPTED, merged
+
+Rerun by the coordinator in a clean worktree of the branch (commands from `docs/migration/l2-input-pad/SUMMARY.md`):
+`make_pad_lohi.py 4 4`, `build_pad_wide.py`, `write_lvs_netlist.py`, `run_checks.sh` on
+`macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz`, `check_pad_contacts.py ... --internal ana`.
+
+| Check | Rerun result |
+| --- | --- |
+| Rebuilt layout vs committed | identical geometry (KLayout LayoutDiff) |
+| KLayout DRC, PDK deck without density/antenna | 0 items |
+| KLayout DRC, all decks | 7: DCF.1a 4, PL.8 1, M1.4 1, M2.4 1 (die coverage only, as reported) |
+| Magic/netgen LVS | "Circuits match uniquely", 97 devices / 40 nets |
+| Pad contact check | PASS |
+
+Typical deck (not rerun; session's numbers, fixed templates): see STATUS 04:10. Open: INL at 5.0/5.5 V and the 5 V
+input range fail in source and layout (g2-input-pad); enable test on the extracted netlist stalls (simulator).
+
+## 2026-12-02 04:35 UTC: l2-input-pad, one top cell (`claude/l2-input-pad`, 2 Dec 04:07) — ACCEPTED, merged
+
+The pad GDS had 16 unreferenced flattened primitives as extra top cells; now one top cell `gf180mcu_IOPadSingle2Diff`.
+Coordinator check: XOR of the top cell against the layout accepted at 04:25 is empty on every layer, so the 04:25 DRC /
+LVS / contact results carry over. Core-side pins (Metal2, 36/10 labels at y 349.75, pad-local um; cell -40..115):
+vref -2.96, en_3v3_b 75.69, outn 76.35, outp 77.01, en_3v3 78.33, vcm 79.65, iref 80.97.
+
+## 2026-12-02 04:45 UTC: l2-slot steps 1-3 (`claude/l2-slot`, 2 Dec 04:16) — ACCEPTED, merged
+
+Block under the art `s16_core` (`macros/s16_core/layout/klayout/s16_core.gds`). Coordinator rerun in a clean worktree,
+commands from the session's message (prims.py fetch needs the `claude/l1-*` branches fetched first).
+
+| Check | Rerun result |
+| --- | --- |
+| Rebuild (`scripts/l2_slot/s16_core.py`) | "failed": [], XOR 0 against the committed GDS on every layer, one top cell |
+| KLayout DRC (`scripts/l2_slot/drc.sh`) | 743 rules, violations {} |
+| KLayout LVS (`scripts/l2_slot/lvs.sh`) | "Congratulations! Netlists match." |
+| Magic DRC (`sak-drc.sh -m`) | no DRC errors |
+| Magic/netgen LVS (`sak-lvs.sh`) | "Circuits match uniquely." |
+| kpex 2.5D + `tb_s16_core.py` on the extracted netlist | iout1 = iout2 4.876 / 4.879 / 4.891 / 4.898 uA (OA) and 5.095 / 5.120 / 5.243 / 5.281 uA (BG) at 3.0 / 3.3 / 5.0 / 5.5 V; vcm_rb 1.099..1.139 V; vref_rb 0.589..0.636 V; I(vdd) 41.8..46.1 uA; start-up t90 iout1 1.48 us (OA, 3.0 V) — same as the session's numbers |
+
+Open in l2-slot: bandgap block `s16_bg` outside the box, merge with the art in `slot_16`, SUMMARY.md.
+
+## 2026-12-02 05:10 UTC: l2-slot steps 4-6 (`claude/l2-slot`, 2 Dec 04:29) — ACCEPTED, merged
+
+Rerun in a clean worktree; slot art from `tatzelbrumm/gf180_cm_slot16` (`final/gds/slot_16.gds`, first delivery version).
+
+| Check | Rerun result |
+| --- | --- |
+| `s16_bg.py` rebuild | "failed": []; XOR 0 against the committed `macros/s16_bg/layout/klayout/s16_bg.gds` |
+| s16_bg KLayout DRC / LVS | 743 rules, violations {} / "Netlists match" |
+| s16_bg Magic DRC / netgen LVS | no errors / "Circuits match uniquely" |
+| `slot16_top.py` rebuild | "failed": []; XOR 0 for `slot_16.gds` and `s16_analog.gds` |
+| slot_16 KLayout DRC (no density/antenna) | 743 rules, violations {} |
+| slot_16 KLayout DRC, all decks | 777 rules: DCF.1a 5, DCF.1b, PL.8, M1.4..M5.4, MT.3 1 each (die coverage only, as reported) |
+| `check_box.py` (art box) | PASS: Via4 0 in box, Metal4 16730 um2 shield, 47 Via3 all under Metal4 |
+| s16_analog KLayout LVS | "Netlists match" |
+| `extra_prims.py` | **not reproducible from the documented commands**: needs `scripts/l2_slot/.cache/src_pmos/`, which `prims.py fetch` does not create (its outputs are committed and pass); session asked to fix |
+
+Open (session's list): s16_bg vss tie to the shield (substrate only today), supply straps, pad nets + RB0..RB3,
+control row, bypass caps, s16_bg extraction, corners.
+
+## 2026-12-02 05:15 UTC: l2-input-pad, one PR boundary (`claude/l2-input-pad`, 2 Dec 04:32) — ACCEPTED, merged
+
+Coordinator check: no geometry change against the 04:25-accepted layout (XOR empty on every layer; the 16 removed
+boundaries lay inside the kept one), one top cell; the fork's edge check (`wide-custom-pads-cm`,
+`custom_pads/tools/pad_edge_check.py --pins --absorb 4,4`) gives EDGE_SUMMARY ok with 2 warnings (Metal2 tap straps
+absent at the wide edges, as in the frame's rails-only stripe).
+
+## 2026-12-02 05:58 UTC: l1-logic-macros, fail-safe shifter `ls_up_fs` (`claude/l1-logic-macros`, 2 Dec 05:39) — ACCEPTED, merged
+
+Rerun in a clean worktree: `python3 macros/glue/scripts/ls_up_fs_layout.py` (XOR 0 against the committed GDS);
+`make magic-drc magic-lvs klayout-drc klayout-lvs` in `macros/glue/ls_up_fs`: Magic DRC COUNT 0, KLayout DRC 0 items,
+netgen "Circuits match uniquely", KLayout "Netlists match"; `testbenches/spice/run_lsfs.py`: results file identical
+to the committed `testbenches/spice/results/ls_up_fs.md` (power-up peak <= 0.28 V, disable delay <= 5.6 ns, enabled
+vddh current <= 581 nA at 5.5 V, disabled <= 116 pA). Earlier version (single input) rejected by the coordinator's
+rerun at 04:55: 2.2 V power-up glitch, 1.39 us disable delay. Enabled-state current: limit proposal in LIMIT_CHANGES.
+
+## 2026-12-02 06:10 UTC: g2-slot gate-level control (`claude/g2-slot`, 2 Dec 05:47) — ACCEPTED, merged
+
+Rerun in a clean worktree with the session's commands:
+
+| Check | Rerun result |
+| --- | --- |
+| `run_deck.py .../en_ctrl/en_ctrl.yaml --model g2slot` | summary rows identical to the committed ones: all functional rows pass; td_off <= 3.03 ns (limit 410 ns); I_vdd3 1.16 uA and I_vdd5 2.32 uA fail against 240 / 364 nA (limit proposals in LIMIT_CHANGES, owner) |
+| `slot_modes.py` 3.0 / 3.3 / 5.0 / 5.5 V | outputs identical to the committed `gate_<v>.txt` |
+| `ramp_glitch.py` | identical to `ramp_glitch_19fbd78.txt` (100 us ramp <= 0.026 V, en_3v3 0 V) |
+| `check_ctrl_sheets.py` | "instances 47 MISMATCHES 0" (needs the `ls_up_fs` symbol from migration in `/var/tmp/claude-0/lsfs_sym/` until the session drops that path) |
+
+## 2026-12-02 06:50 UTC: g2-output-pad full deck (`claude/g2-output-pad`, 2 Dec 06:20) — ACCEPTED, merged
+
+Combined deck `macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design/summary.md`: 114 rows, 0 fail,
+0 error. Coordinator rerun (clean worktree): `m1.py` (gain 0.5000, I_Q 198..236 uA, PM 76.2..77.1 deg, BW 2.00 MHz);
+`make_model_linc.py`; enable set `--model linc --tag dly`: summary identical; DC/range/mismatch `--model design --tag
+p1b` on the head netlist (the committed one predates en_delay): every row passes, only the Monte Carlo rows move
+(offset -8.7..13.2 mV vs -14.8..13.8 mV, limit 20) because the added devices change the random draws. Not rerun
+(2 h jobs each): tran/thd, noise, drive, pd, fault, tracking. Known limits: all transient groups use linear
+compensation caps (cap_nmos_06v0_b stalls ngspice); PSRR definitions reconciled (deck 29.3 dB min, limit 25).
+Correction (06:55): the merge commit above was created with `commit -a` while 6 deck templates of the output pad were in
+conflict, so it carried conflict markers in `templates/{tb_pd,tb_drive,tb_fault}.sch` and `templates/src/*.tb`.
+Fixed in the next commit ("Fix the merge of claude/g2-output-pad ..."): the session's versions, byte-identical to
+`claude/g2-output-pad`. No other file was affected (`git grep` for markers is empty).
+
+## 2026-12-02 08:40 UTC: g1-test-decks template fixes (`claude/g1-test-decks`, 2 Dec 08:09) — ACCEPTED, merged
+
+Iref compliance clamp in `scripts/acceptance/iref_source.spice` (diagnosis: l2-input-pad `ENABLE_DIAG.md`), fault
+states 2/3 through 1 kOhm in both pad decks, shared templates from g2-output-pad (probe multipliers, tb_drive outward
+sweeps + itl1/itl2 500, tb_track AC first, rshunt 1e12). Output pad operating point vref = vicm = vterm = 1.12 V
+(slot vcm); drive group keeps 1.65 V. Coordinator rerun: output pad deck `--model ideal`: 114 pass / 0 fail (as
+reported). Merge checked conflict-free before committing. Both pad decks to be rerun on their designs.

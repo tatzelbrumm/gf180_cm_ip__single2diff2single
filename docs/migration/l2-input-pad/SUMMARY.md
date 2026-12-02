@@ -1,7 +1,7 @@
 # Summary, session `l2-input-pad` (gf180mcuD migration)
 
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l2-input-pad` (from `migration`, last merged
-`285e3be`). Task `docs/launch/L2_integration_TASK.md`; plan changed by the coordinator at 22:20 UTC to the wide pad
+`ab703f3` on 2026-12-02). Task `docs/launch/L2_integration_TASK.md`; plan changed by the coordinator at 22:20 UTC to the wide pad
 (COMMON_RULES section 2, "Wide pads"). Notes and tool logs: branch `sudel_buecher`,
 `sudelbuecher/logs/migration/l2-input-pad/` (`RUNLOG.md`, `wide/`).
 
@@ -11,6 +11,53 @@ extracted layout, input range up to 1.080 V (limit 1.0 V), INL <= 1.12 mV; (2) a
 the amplifier's outputs stay at or below 1 uV unpowered. Acceptance: DRC clean, LVS match, contacts PASS,
 extraction and the typical deck done; the enable test on the extracted netlist needs a simulator fix (Open problems 1).
 
+## Finalizing round (2026-12-02, coordinator's message of 03:21; task section "Finalizing the layouts")
+
+1. **Folders:** the module layouts moved from `layout/gds/` to `macros/gf180mcu_IOPadSingle2Diff/layout/klayout/`,
+   the integration primitives to `layout/klayout/prims/`; scripts and docs follow (`616fa52`). `layout/gds/` is empty
+   (reserved for the exported tapeout files).
+2. **Tap ring (owner, 03:20):** the pad of the delivered layout is now `gf180_cm_io__asig_in_wr4_4`
+   (`scripts/layout/make_pad_lohi.py 4 4`). The VSS tap ring of 3LM_METAL_RAIL (COMP, p+, contacts, Metal1) is
+   moved to the cell edges x -40 / 115, with the same widths and heights, so it encloses the full 155 um. Its inner
+   sides at x 0 / 75 are removed. Metal3..Metal5 rails and stripes are unchanged. The changed cells are renamed
+   (`*_wr4_4`) so that they cannot clash with the PDK's or g1-pad-devices' cells; if the harness looks for the
+   PDK names, h-harness must say so. The bare pad passes: rails one net each, plain Magic/netgen LVS match, DRC 0
+   (`verification/pad_wr4_4/`). Two supply taps of the amplifier sat too close to the new ring and were moved: the
+   tails' DVDD tap (it touched the ring: DVDD-VSS short, found by the contact check and LVS) and the 0.2 um spacing
+   of the sink / capl DVSS taps (`M1.2a`). Then all checks pass (table below).
+3. **Compaction:** the pad still needs **4 stripes on each side** (155 um) with the present primitives. The 145 um
+   form (4 + 3) is placed but not routed: beside the bias tails and the fold cascodes there are 7 corridor tracks
+   for 9 nets. The ways out are new primitive forms (two-row tails or cascodes) or a second corridor layer.
+   3 stripes on the low side need a sink no wider than 25 um. Details, numbers and the stretto merges with their
+   areas (about 300 um2 possible, none changes a strip's width) are in `FLOORPLAN.md` section 0.4. The 145 um pad cell
+   `gf180_cm_io__asig_in_wr4_3` is built and checked on its own (`verification/pad_wr4_3/`). The builder
+   `build_pad_compact.py` is marked unfinished.
+   **Coordinator's decision (04:03): symmetric absorption only (owner), so the delivered pad stays at 4 + 4
+   (155 um); the 145 um work stays committed and marked unfinished; the 3 + 3 option goes to the owner.**
+   Free width left at 4 + 4 [V, from the builder's placed outlines and corridor tracks]:
+   - low side: none beside the 4-unit array (it and the corridor fill the strip), 0.4 um beside the sink, 9.4 um
+     beside capl_pair (y 72-88 only);
+   - high side: 0.65 um beside IP, 1.8 um beside nen, 2.1 nsw, 2.7 tree, 3.3 tails, 5.4 ncasc, 6.6 the 2-unit array,
+     14.4 the pd switches (13 corridor tracks used, x 75.69 .. 83.61).
+
+   For 3 + 3 (135 um), the sink must fit the low strip's 3-stripe room beside the corridor: outline (with its
+   ring) at most 24.5 um wide (x -28.0 .. -3.4) and at most 113 um tall (between capl_pair and the 4-unit array's south
+   channel, y 88.4 .. 201.6). It keeps the bus pins on its east side, the 17 fingers W 6 L 6 and the SX / SY centroid
+   matching. The plain one-column form (about 19 um wide, about 200 um tall) does not fit; a form with the fingers
+   turned or split into two blocks might. The other conditions for 3 + 3 are also needed:
+   - the 4-unit array straddling the left pad edge (VDD strap in its Metal2 gap);
+   - on the high side, the 145 um arrangement (FLOORPLAN.md 0.4) with two-row tails or cascodes.
+4. **Single top cell:** the layout GDS used to carry the 16 flattened primitives as unreferenced top cells, since the
+   first wide layout. The builder now prunes them; the geometry is identical (XOR 0 on every layer). DRC, LVS and the
+   contact check were rerun and pass.
+5. **Back-annotation:** `BACKANNOTATION.md` now names the xschem sheet of each item. Items 1, 2, 5, 6, 7 and 8 are
+   the layout-forced changes for the sheets (8 is already in g2-input-pad's v4.1). Item 12 is the tap ring (pad
+   only).
+6. **Deck:** g1-test-decks fixed its templates (`6b5a4d9`, merged). The loads had been scaled twice, so the earlier
+   runs below had no 0.5 pF load. The typical deck was rerun on the extracted and the source netlist (section "Deck"):
+   extracted 79 pass / 7 not passed, source 84 / 2; the 2 shared fails are design items, the other 5 are the enable
+   test's simulation error on the extracted netlist.
+
 ## Departures and assumptions (read first)
 
 1. **Shared unit cell kept**, but the six units sit in two arrays: A1 A2 F1 F2 in a 4-unit array in the left strip,
@@ -19,7 +66,7 @@ extraction and the typical deck done; the enable test on the extracted netlist n
    placement matching between the CMFB units and the signal units; to be checked by Monte Carlo on the layout.
 2. **Sink array:** `nsink_s2d_el` of `l1-nmos-arrays` (34.78 x 93.53 um, 9 x 2 grid, SX / SY centroids within
    0.14 um; on `migration` at `fdb93f9`). Until it landed a stand-in from their generator (`nsink_s2d_9x2`) was used;
-   it stays in `layout/prims/` (`build_pad_wide.py --sink <gds>` takes either).
+   it stays in `layout/klayout/prims/` (`build_pad_wide.py --sink <gds>` takes either).
 3. **Metal3 is used for crossings** between the strips and the pad part: one 0.38 um wire in each 1 um gap between
    the pad's rail bands (0.31 um from the bands, never touching a band, ending inside the cell), 66 shapes, 440 um2 in
    all. Metal1/Metal2 cannot cross the pad's right edge at all and the left edge only at y 325-350 (tap ring and rail
@@ -41,59 +88,72 @@ extraction and the typical deck done; the enable test on the extracted netlist n
 
 ## Acceptance checks (task file)
 
+Layout of 2026-12-02 (pad with the widened tap ring, `019c90e`); every check rerun on it.
+
 | Check | Command | Output (branch `claude/l2-input-pad` unless noted) | Result |
 | --- | --- | --- | --- |
 | KLayout DRC, PDK deck, all but density / antenna | `run_checks.sh` (below) | `macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.drc.lyrdb`, `RESULTS.txt` | **PASS**: 743 rules, 0 items [V] |
-| KLayout DRC, all decks | same | `...drc_all.lyrdb` | only die coverage: `DCF.1a` 5, `PL.8` 1, `M1.4` 1, `M2.4` 1 [V] (the bare wide pad shows the same kinds) |
+| KLayout DRC, all decks | same | `...drc_all.lyrdb` | only die coverage: `DCF.1a` 4, `PL.8` 1, `M1.4` 1, `M2.4` 1 [V] (the bare wide pad shows the same kinds) |
 | LVS, Magic + netgen (pads) | same (`macros/gf180_cm_io/scripts/lvs_magic.sh`) | `.../magic_lvs/gf180mcu_IOPadSingle2Diff.lvs.out` against `netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice` | **PASS**: "Circuits match uniquely", 97 devices, 40 nets, pin lists equivalent [V] |
-| Contacts of the kept ESD blocks on the same nets as in the gutted pad | `check_pad_contacts.py ... --internal ana` | `.../contacts.txt` | **PASS**: DVDD, DVSS, VSS, PAD, ana (internal) keep all their contacts on one net each; the 8 ng and 8 pg stubs on one net each [V] |
+| Contacts of the kept ESD blocks on the same nets as in the gutted pad (reference: `gf180_cm_io__asig_in_wr4_4`, the pad with the widened tap ring) | `check_pad_contacts.py ... --internal ana` | `.../contacts.txt` | **PASS**: DVDD, DVSS, VSS, PAD, ana (internal) keep all their contacts on one net each; the 8 ng and 8 pg stubs on one net each [V] |
 | Extraction | `pex_magic.sh` | `.../pex/gf180mcu_IOPadSingle2Diff_pex.spice` | done: Magic, capacitance and coupling, 592 capacitors, no resistance [V] |
 | Test deck on the extracted netlist, typical corner | `run_deck.py ..._typ.yaml --model pex --tag typ` | `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pex_typ/summary.md` | see "Deck" below |
 | Gate-tie cell `s2d_pad_in` alone (first milestone) | `run_checks.sh` on `s2d_pad_in.gds.gz` | `verification/s2d_pad_in/RESULTS.txt` | DRC 0; all decks PL.8 / DCF.1a; netgen match; negative tests (open_pg, short) fail as they must; contact check PASS [V] |
-| Wiring connectivity (debug aid, not acceptance) | `check_conn.py` | stdout in `RESULTS.txt` | 0 opens, 0 shorts [V] |
+| Wiring connectivity (debug aid, not acceptance) | `check_conn.py` | `.../check_conn.txt` | 0 opens, 0 shorts [V] |
 
 ## Deck (typical corner) on the extracted netlist, against the source netlist
 
-Command: `python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml
---model pex --tag typ` (and `--model src`), deck = g1-test-decks' input pad deck with corners at typical / 27 C (all
-supplies, references, loads and states kept; Monte Carlo left out; `scripts/layout/deck_typ.py`). Summaries:
+Run of 2026-12-02 on the layout with the widened tap ring (`019c90e`), with g1-test-decks' fixed templates
+(`6b5a4d9`: the 0.5 pF loads per output are now really in the testbench; the earlier runs had them scaled twice, i.e.
+unloaded). Command: `python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml
+--model pex --tag typ` (and `--model src`), deck = g1-test-decks' input pad deck at typical / 27 C (all supplies,
+references, loads and states; Monte Carlo left out; `scripts/layout/deck_typ.py`). Summaries:
 `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/{pex_typ,src_typ}/summary.md`; side by side:
-`docs/migration/l2-input-pad/deck_typ_pex_vs_src.md` (`scripts/sim_l2/compare_decks.py`). [V] for every number:
+`docs/migration/l2-input-pad/deck_typ_pex_vs_src.md` (`scripts/sim_l2/compare_decks.py`). [V] for every number
+(min .. max over the deck's conditions):
 
-| Quantity (3.0 / 3.3 V unless noted) | Source netlist | Extracted layout | Limit |
-| --- | --- | --- | --- |
-| Gain | 1.99935 | 1.99935 | 1.99 .. 2.01 |
-| INL (3.0 / 3.3 V) | 0.386 .. 1.109 mV | 0.386 .. 1.117 mV | 2 mV |
-| INL (5.0 / 5.5 V) | 6.0 .. 6.4 mV | 6.0 .. 6.4 mV | 2 mV: **fails in both** (design, not layout) |
-| Output CM error | -2.9 .. -1.5 mV | -2.9 .. -1.5 mV | +-30 mV |
-| Ring current | 95.6 .. 96.4 uA | 95.6 .. 96.4 uA | 135 uA |
-| Input range high end, 3.0 / 3.3 V | 1.081 .. 1.188 V | 1.080 .. 1.189 V | >= 1.0 V |
-| Input range high end, 5.0 / 5.5 V | 1.408 .. 1.421 V | 1.409 .. 1.422 V | >= 1.515 V (PROPOSED): **fails in both** |
-| Closed-loop bandwidth | 7.48 .. 7.60 MHz | 3.85 .. 3.89 MHz | >= 1 MHz |
-| Phase margin, differential (equivalent) | 86.8 .. 87.0 deg | 86.3 .. 86.4 deg | >= 60 deg |
-| Phase margin, common mode (equivalent) | 54.2 .. 54.6 deg (fails) | 61.9 .. 62.2 deg | >= 55 deg |
-| PSRR DVDD / DVSS at 1 kHz | 124 / 124 dB | 117 / 118 dB | >= 60 dB |
-| CMRR at 1 kHz | 118 dB | 113 dB | >= 70 dB |
-| Step: rise / settling to 1 % / overshoot / CM deviation | simulation error | 91 ns / 193 ns / 0 % / 41 mV | settling <= 1 us, overshoot <= 5 %, CM <= 50 mV |
-| Input noise at 1 kHz / 100 kHz | 552 / 136 nV/rtHz | 552 / 137 nV/rtHz | 1000 / 250 |
-| Off: ring current, pad leakage, outputs | 0.2 nA, -0.03 nA, 0 mV | 0.5 nA, -0.03 nA, 0 mV | 1 uA, 100 nA, 1 mV |
-| Enable time | 0.61 .. 0.68 us | **simulation error** (see below) | 3 us |
-| Fault: pad current, DVDD, outputs | same | same | report |
+| Quantity | Source netlist | Extracted layout | Limit (min / max) | Status (extracted / source) |
+| --- | --- | --- | --- | --- |
+| Gain | 1.99935 .. 1.99936 | 1.99935 | 1.99 / 2.01 | Pass / Pass |
+| INL (3.0 / 3.3 V) | 0.386 mV .. 1.109 mV | 0.386 mV .. 1.117 mV | any / 2 mV | Pass / Pass |
+| INL (5.0 / 5.5 V) | 6.024 mV .. 6.417 mV | 5.990 mV .. 6.380 mV | any / 2 mV | Fail / Fail |
+| Output CM error (3.0 / 3.3 V) | -2.878 mV .. -1.513 mV | -2.870 mV .. -1.498 mV | -30 mV / 30 mV | Pass / Pass |
+| Ring current (3.0 / 3.3 V) | 95.584 uA .. 96.367 uA | 95.572 uA .. 96.355 uA | any / 135 uA | Pass / Pass |
+| Input range high end, 3.0 / 3.3 V | 1.081 V .. 1.188 V | 1.080 V .. 1.189 V | 1.0 V / any | Pass / Pass |
+| Input range high end, 5.0 / 5.5 V (PROPOSED) | 1.408 V .. 1.421 V | 1.409 V .. 1.422 V | 1.515 V / any | Fail / Fail |
+| Closed-loop bandwidth | 2.360 MHz .. 2.380 MHz | 1.816 MHz .. 1.832 MHz | 1 MHz / any | Pass / Pass |
+| Phase margin, differential (equivalent) | 88.973 ° .. 89.054 ° | 88.198 ° .. 88.264 ° | 60 ° / any | Pass / Pass |
+| Phase margin, common mode (equivalent) | 75.528 ° .. 75.938 ° | 74.875 ° .. 75.247 ° | 55 ° / any | Pass / Pass |
+| PSRR DVDD at 1 kHz | 123.165 dB .. 124.905 dB | 116.374 dB .. 117.189 dB | 60 dB / any | Pass / Pass |
+| CMRR at 1 kHz | 117.434 dB .. 118.290 dB | 112.660 dB .. 113.203 dB | 70 dB / any | Pass / Pass |
+| Step: rise 10-90 % | 46.201 ns .. 148.633 ns | 90.282 ns .. 192.986 ns | any / any | Pass / Pass |
+| Step: settling to 1 % | 98.067 ns .. 313.237 ns | 192.471 ns .. 408.673 ns | any / 1000 ns | Pass / Pass |
+| Step: overshoot | 0.000 % | 0.000 % | any / 5 % | Pass / Pass |
+| Step: output CM deviation | 7.271 mV .. 33.091 mV | 14.933 mV .. 40.857 mV | any / 50 mV | Pass / Pass |
+| Input noise at 1 kHz | 552.054 nV/rtHz | 552.073 nV/rtHz | any / 1000 nV/rtHz | Pass / Pass |
+| Input noise at 100 kHz | 136.137 nV/rtHz | 136.785 nV/rtHz | any / 250 nV/rtHz | Pass / Pass |
+| Off: ring current | 0.126 nA .. 0.281 nA | 0.367 nA .. 0.571 nA | any / 1000 nA | Pass / Pass |
+| Off: pad leakage | -0.123 nA .. 0.061 nA | -0.123 nA .. 0.061 nA | -100 nA / 100 nA | Pass / Pass |
+| Enable time | 0.862 us .. 0.959 us | simulation error | any / 3 us | Error / Pass |
+| Enable: ring current | 95.583 uA .. 103.565 uA | simulation error | any / any | Error / Pass |
 
-Count: extracted 79 pass / 7 not passed (2 design fails shared with the source, 5 enable rows with a simulation
-error); source 79 / 7 (the same 2, the CM phase margin, 4 step rows with a simulation error).
+Count: extracted layout 79 pass / 7 not passed (the 2 design fails below, 5 enable rows with a simulation error);
+source netlist 84 pass / 2 fail (the same 2 design fails). The step test now runs on both netlists.
 
-Reading [I]: the layout reproduces the source's DC behaviour to 3 to 4 digits. The wiring capacitance (about 170 fF
-per output, BACKANNOTATION.md) halves the bandwidth (7.5 -> 3.9 MHz, still 3.9 x the limit) and raises the CM phase
-margin above its limit. **Enable transient on the extracted netlist:** ngspice stops at 51 ps ("timestep too small",
-`vcm` source) in both runs; the same testbench on the extracted netlist without its capacitors runs and gives an
-enable time of 0.82 us, final differential output 0.500 V, ring current 95.6 uA (by hand, RUNLOG).
+Reading [I]: the layout reproduces the source's DC behaviour to 3 or 4 digits. With the 0.5 pF load per output, the
+wiring capacitance (about 170 fF per output, BACKANNOTATION.md) lowers the bandwidth from 2.37 to 1.82 MHz (limit 1 MHz) and
+lengthens settling from at most 313 to at most 409 ns (limit 1 us). Phase margins stay near 88 deg (differential) and
+75 deg (common mode). Two rows fail in both netlists, so they are design items for g2-input-pad: INL at 5.0 / 5.5 V
+(about 6.2 mV, limit 2 mV) and the input range at 5 V (1.41 V, PROPOSED limit 1.515 V). The enable test on the
+extracted netlist still stops in ngspice (next paragraph); with linear load capacitors it passes (diagnostic run of
+2026-12-01, unloaded testbench).
 
 **Cause of the simulation errors** [V by substitution, I for the mechanism]: the first transient step already fails
 (7.5e-17 s with a 1 ps step), before any stimulus changes; the currents that do not settle are those of the two
 built-in load capacitors `cap_nmos_06v0` (PDK model `c='...tanh(v(1,2))...'`, which ngspice-47 turns into a 1 F
-auxiliary capacitor and a 1e9 controlled source: about 1e-4 A of round-off on 1.2e9 A). The source netlist's step
-test fails the same way ("Timestep too small", `vcm#branch`, at 2.4 .. 3.0 us). `method=trap`, `cshunt=1e-18`,
+auxiliary capacitor and a 1e9 controlled source: about 1e-4 A of round-off on 1.2e9 A). In the unloaded runs of 2026-12-01 the
+source netlist's step test failed the same way ("Timestep too small", `vcm#branch`, at 2.4 .. 3.0 us); with the
+fixed templates (0.5 pF loads) it runs, while the enable test on the extracted netlist still fails. `method=trap`, `cshunt=1e-18`,
 `rshunt=1e12`, `gmin`, removing the wiring capacitors on `vcm` do not help; removing all wiring capacitors or
 replacing the two MOS capacitors by linear 0.22 pF (their value at 1.0 .. 1.4 V: 2.11 .. 2.17 fF/um2 x 100 um2) does.
 **Diagnostic run, not an acceptance result** (`scripts/sim_l2/lincl.py`, models `pexlin` / `srclin`,
@@ -142,8 +202,9 @@ side in `docs/migration/l2-input-pad/deck_typ_pex_vs_src.md`; [V] for the number
 
 ## Open problems
 
-1. **Transient tests stop in ngspice** ("Timestep too small", `vcm#branch`): the enable test on the extracted
-   netlist, the step test on the source netlist. Cause: the PDK's voltage-dependent MOS capacitor `cap_nmos_06v0`
+0. **4 stripes per side** (155 um): delivered, as the coordinator decided (symmetric only). 3 + 3 (135 um) is the owner's decision; what it needs is in Finalizing round, item 3.
+1. **Enable test stops in ngspice on the extracted netlist** ("Timestep too small", `vcm#branch`; with the old,
+   unloaded testbench the source netlist's step test failed the same way, with the fixed one it runs). Cause: the PDK's voltage-dependent MOS capacitor `cap_nmos_06v0`
    (the two built-in 0.22 pF loads); with linear 0.22 pF in their place both tests run and pass (section "Deck",
    diagnostic). Not a layout problem; the fix belongs to the deck or to the load capacitor's model
    (`g2-input-pad` / `g1-test-decks`).
@@ -165,13 +226,14 @@ M=macros/gf180mcu_IOPadSingle2Diff; L=$M/scripts/layout; V=$M/verification/gf180
 python3 $L/fit_check.py                                  # first fit check (75 um pad)
 python3 $L/gen_prims.py                                  # integration primitives with their checks
 python3 $L/build_pad_in.py                               # s2d_pad_in (gate ties)
-bash $L/run_checks.sh $M/layout/gds/s2d_pad_in.gds.gz s2d_pad_in $M/netlist/lvs/s2d_pad_in_lvs.flat.spice $M/verification/s2d_pad_in
-python3 $L/build_pad_wide.py                             # the wide pad -> $M/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz
+bash $L/run_checks.sh $M/layout/klayout/s2d_pad_in.gds.gz s2d_pad_in $M/netlist/lvs/s2d_pad_in_lvs.flat.spice $M/verification/s2d_pad_in
+python3 $L/make_pad_lohi.py 4 4                          # the pad with the widened tap ring (and 4 3 for the 145 um cell)
+python3 $L/build_pad_wide.py                             # the wide pad -> $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz
 python3 $L/write_lvs_netlist.py                          # LVS reference
-bash $L/run_checks.sh $M/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff $M/netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice $V
-python3 $L/check_pad_contacts.py macros/gf180_cm_io/layout/gf180_cm_io__asig_in_w4_4.gds.gz gf180_cm_io__asig_in_w4_4 $M/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff --internal ana
+bash $L/run_checks.sh $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff $M/netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice $V
+python3 $L/check_pad_contacts.py $M/layout/klayout/gf180_cm_io__asig_in_wr4_4.gds.gz gf180_cm_io__asig_in_wr4_4 $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff --internal ana
 python3 $L/check_conn.py
-bash $L/pex_magic.sh $M/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff $V/pex
+bash $L/pex_magic.sh $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff $V/pex
 python3 $L/deck_typ.py
 source .designinit; python3 scripts/acceptance/run_deck.py $M/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml --model pex --tag typ
 python3 scripts/acceptance/run_deck.py $M/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml --model src --tag typ

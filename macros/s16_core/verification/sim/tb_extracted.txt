@@ -1,0 +1,16 @@
+# extracted: macros/s16_core/verification/pex/s16_core_kpex25d_CC.spice
+mode  vdd   iout1/uA iout2/uA vcm_rb/V vref_rb/V I(vdd)/uA
+oa    3.0     4.876    4.876   1.0986   0.5885     43.50
+oa    3.3     4.879    4.879   1.1040   0.5915     43.76
+oa    5.0     4.891    4.891   1.1307   0.6074     45.40
+oa    5.5     4.898    4.898   1.1391   0.6140     46.06
+bg    3.0     5.095    5.095   1.0987   0.6011     41.77
+bg    3.3     5.120    5.120   1.1041   0.6054     42.10
+bg    5.0     5.243    5.243   1.1307   0.6279     43.95
+bg    5.5     5.281    5.281   1.1392   0.6363     44.63
+start-up, supply and controls ramp 0 -> vdd in 1 us: time to 90 % of the final value
+mode  vdd   iout1 t90/us  vcm_rb t90/us  iout1 at 20 us/uA
+oa    3.0         1.477          1.671              4.896
+oa    5.5         0.891          0.976              4.918
+bg    3.0         0.891          1.250              5.095
+bg    5.5         0.581          0.850              5.281

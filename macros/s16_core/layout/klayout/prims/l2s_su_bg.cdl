@@ -1,0 +1,5 @@
+* l2s_su_bg: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt l2s_su_bg en_b ms1m ks vdd
+MMS1A ms1m en_b vdd vdd pfet_06v0 W=0.36u L=30u nf=1
+MMS1B ms1m en_b ks vdd pfet_06v0 W=0.36u L=30u nf=1
+.ends

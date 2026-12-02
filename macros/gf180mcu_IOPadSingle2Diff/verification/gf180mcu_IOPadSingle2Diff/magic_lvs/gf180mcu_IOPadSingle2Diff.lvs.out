@@ -133,8 +133,8 @@ Subcircuit summary:
 Circuit 1: gf180mcu_IOPadSingle2Diff       |Circuit 2: gf180mcu_IOPadSingle2Diff       
 -------------------------------------------|-------------------------------------------
 pfet_06v0 (147->39)                        |pfet_06v0 (54->39)                         
-nfet_06v0 (68->23)                         |nfet_06v0 (23)                             
 ppolyf_u_1k_6p0 (34->10)                   |ppolyf_u_1k_6p0 (34->10)                   
+nfet_06v0 (68->23)                         |nfet_06v0 (23)                             
 cap_nmos_06v0 (2)                          |cap_nmos_06v0 (2)                          
 nfet_06v0_dss (8)                          |nfet_06v0_dss (8)                          
 pfet_06v0_dss (12)                         |pfet_06v0_dss (12)                         

@@ -14,7 +14,7 @@
                          = bulk vdd; no primitive of l1-pmos-arrays holds it (as of migration b49b44e).
 Each is checked like the l1 primitives (l1_checks: KLayout DRC, KLayout LVS with combine / check_ports).
 
-usage: gen_prims.py [outdir]   (default macros/gf180mcu_IOPadSingle2Diff/layout/prims)
+usage: gen_prims.py [outdir]   (default macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims)
 """
 import functools
 import json
@@ -57,7 +57,7 @@ def sink_9x2(out):
 
 
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/prims")
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims")
     os.makedirs(out, exist_ok=True)
     sink_9x2(out)
     # deg_r2_ab with the passives generator (l1-passives' deg_r.py), into <out>/passives/

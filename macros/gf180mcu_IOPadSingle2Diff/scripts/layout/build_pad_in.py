@@ -21,7 +21,7 @@ macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md):
     x 36.975-37.975, label `ana` at the core edge (new core-side pin; FLOORPLAN.md proposal 1).
 Nothing on Metal3 and above except the Via2 taps under the existing rails.
 
-usage: build_pad_in.py [out.gds] [defect]   (default macros/gf180mcu_IOPadSingle2Diff/layout/gds/s2d_pad_in.gds.gz;
+usage: build_pad_in.py [out.gds] [defect]   (default macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_pad_in.gds.gz;
        defect open_pg | short: deliberately wrong layouts for the negative LVS test)
 """
 import os
@@ -104,7 +104,7 @@ def build(b, defect=None, pad_gds=PAD_GDS, pad_cell="gf180_cm_io__asig_in", ana_
 
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-        L.ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/gds/s2d_pad_in.gds.gz")
+        L.ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_pad_in.gds.gz")
     b = L.Builder("s2d_pad_in")
     build(b, sys.argv[2] if len(sys.argv) > 2 else None)
     os.makedirs(os.path.dirname(out), exist_ok=True)
