@@ -6944,7 +6944,7 @@ The only match is my own check command, which quotes part of the email address. 
 <details><summary>command</summary>
 
 ```sh
-cd /home/user/sudel && sed -i 's/cm\.hardware/<private-email-pattern>/g' sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && grep -c "hardware.software" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md; grep -n "g2-slot" sudelbuecher/chatlog/README.md | head -3
+cd /home/user/sudel && sed -i 's/cm\.hardware/<private-email-pattern>/g' sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && grep -c "<private-email-pattern>" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md; grep -n "g2-slot" sudelbuecher/chatlog/README.md | head -3
 ```
 
 </details>
@@ -7214,7 +7214,7 @@ full fail-safe margin), coordinator: no circuit change. Merged migration (ls_up_
 from there (sha 0cc6df19910921e1 unchanged), /var/tmp symbol path dropped; sheets 47 / 0 with the temp dir moved away (c01c63b).
 Standing by.
 EOF
-python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 && sed -i 's/cm\.hardware/<private-email-pattern>/g' sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && grep -c "hardware.software" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md; git add sudelbuecher/logs/migration/g2-slot/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && git commit -q -m "g2-slot: RUNLOG (accepted, cleanup), chatlog re-export
+python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 && sed -i 's/cm\.hardware/<private-email-pattern>/g' sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && grep -c "<private-email-pattern>" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md; git add sudelbuecher/logs/migration/g2-slot/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && git commit -q -m "g2-slot: RUNLOG (accepted, cleanup), chatlog re-export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin HEAD:sudel_buecher 2>&1|tail -2; git log --oneline -1
