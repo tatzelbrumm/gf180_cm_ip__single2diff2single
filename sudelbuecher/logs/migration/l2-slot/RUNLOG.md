@@ -74,3 +74,15 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
 - Box check: first run printed Metal4 0 (regions lost their layout when the reading function returned); fixed: PASS.
 - `s16_analog` LVS: the deck merges the two blocks' grounds through the p-substrate; reference ties them; match.
 - SUMMARY.md pushed (`claude/l2-slot`); acceptance commands of steps 4-5 sent to the coordinator.
+
+## 2026-12-02 04:30 to 04:42 coordinator's items 1 and 2 (supplies, pad nets, bus resistors)
+
+- Supply I(vdd) split by block (`idd_split.py`) sent to the coordinator (replica-bias function 31..34 uA, typical).
+- Item 1: Metal4 spine east of the box joined to both shield strips (MSLOT4.1 still clean: spine 10.75 um wide);
+  s16_bg's vss via Metal3 / Via3 / Metal4 bar to it; Metal5 straps from the wrapper's supply pins. Slot-level LVS
+  first "don't match": hierarchical compare drops a subcell's pins that connect to nothing outside it; a flat
+  reference (slot_16 with all devices, wrapper's 63 pins) matches.
+- Item 2: input pad pins re-pinned (positions from h-harness's LEF and summary, slot y = 332.37 - pad x); iout1 / iout2
+  routed at slot level (grid 1017 x 340 x 3, 2.7 s); RB0..RB3 cell `l2s_rbus` placed and joined to the bus pins.
+  DRC: 8 x metal3_OFFGRID from two wrapper pin centres off the 5 nm grid (201.4075, 194.6225); snapped. Then DRC 0,
+  box check PASS, slot LVS match. Pushed `a025d5c`, `19616e5`.

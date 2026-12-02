@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 05:28; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 05:41; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -2642,7 +2642,7 @@ Step 6: writing SUMMARY.md.
 
 *[Wrote SUMMARY.md (in the cloud container; 1 lines of output).]*
 
-*[Push summary, RUNLOG, logs and chat log (in the cloud container).]*
+*[Push summary, RUNLOG, logs and chat log (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -2669,6 +2669,743 @@ J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Set task 3 to completed.  
+Set task 4 to completed.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I've finished all six steps of the coordinator's order and pushed them (branch `claude/l2-slot` @ `8ac26a7`). Every check passes, but the slot is not complete: the analog circuits are placed and checked, while the decoupling capacitors, control logic and the wiring to the pads and supply pins are not drawn yet.
+
+| Step | Result |
+| --- | --- |
+| 1. Move layouts to `layout/klayout/` | Done; rebuilding from the scripts gives an identical layout (XOR 0) |
+| 2. BACKANNOTATION.md | Lists, per schematic sheet, the dummy devices the cells draw and three transistors split into more fingers |
+| 3. Extraction and test deck | 204 transistors and 383 parasitic capacitors extracted. At typical corner the DC results equal the schematic's: 4.88 µA per pad output (Oguey-Aebischer reference) and 5.12 µA (bandgap), vcm 1.10 V, at 3.3 V |
+| 4. Bandgap block `s16_bg` outside the box | 238 × 52 µm; DRC 0, LVS match in both KLayout and Magic/netgen |
+| 5. Merge with the art in `slot_16` | DRC 0 on 743 rules, same as the art file alone; the circuits put nothing on Metal4/Metal5 inside the box except the shield, and there is no via up to the art; LVS of both blocks with the wiring between them matches |
+| 6. SUMMARY.md | Pushed, with the acceptance table and the commands to rerun everything |
+
+Things that behave differently from what you might expect:
+- **Start-up is slower in the extracted layout:** after a 1 µs supply ramp, the outputs reach 90 % at 1.48 µs, against 1.10 µs in the schematic (Oguey-Aebischer reference, 3.0 V). With the bandgap selected the time is unchanged.
+- **The bandgap block's ground reaches the shield's ground only through the substrate.** The LVS deck treats them as one net, but no metal connection is drawn yet.
+- **The full rule deck flags 5 unfilled-area items (DCF.1a) instead of 1 on the art file alone.** These are whole-die fill rules, and no antenna violations appear.
+- **The vcm resistor was regenerated with 26 stripes,** as the latest schematic version has it; the cell from the passives session still has 27.
+- **One cleanup was refused:** the safety check blocked deleting the extraction tool's 672 KB work folder, so I git-ignored it instead. You can delete `macros/s16_core/verification/pex/kpex/` by hand if you want it gone.
+
+Not done yet:
+- the decoupling capacitors on vcm and vref;
+- the control logic row;
+- the four series resistors at the analog bus pins;
+- the wiring of the pad nets to the west edge;
+- the supply straps from the Metal5 pins;
+- the metal ground tie mentioned above;
+- the joint corners on the extracted netlist;
+- the extraction of the bandgap block.
+
+The coordinator has the acceptance commands, and the run log and chat log are pushed to `sudel_buecher`. I've stopped there until you or the coordinator say which of the remaining items comes next.
+
+## Turn 10 — 2026-12-02 05:28
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).  
+Wrote idd_split.py (in the cloud container; 1 lines of output).]*
+
+*[Run per-block supply current split (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; TMPDIR=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad timeout 900 python3 scripts/l2_slot/idd_split.py 2>&1 | tee macros/s16_core/verification/sim/idd_split.txt | tail -12
+```
+
+</details>
+
+The split adds up to the measured total (2.85 + 14.63 + 10.50 + 5.10 + 10.40 = 43.48 µA at 3.0 V). Adding it and the fetch note to SUMMARY.md, then answering the coordinator.
+
+*[Add current split to summary, commit, push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+~~~~sh
+python3 - <<'EOF'
+p='docs/migration/l2-slot/SUMMARY.md'
+s=open(p).read()
+s=s.replace('''(2) **Device voltages at 5.5 V** [I]''','''**Supply current by block** [V] (`python3 scripts/l2_slot/idd_split.py`, `macros/s16_core/verification/sim/idd_split.txt`;
+reference netlist, equal to the extracted one at DC), uA from `vdd_5v0`, typical, 27 C, OA selected (bandgap selected
+in brackets) at 3.0 / 5.5 V: OA core 2.85 / 3.43 (0); distribution, three 5 uA legs incl. iout0 into the replica tree
+and the two pad currents, 14.63 / 14.69 (15.28 / 15.84); `pad_ref_rb` without its 5 uA input 10.50 / 11.14 (10.97 /
+11.98); vcm leg into RVCM 5.10 / 5.28; bandgap core 10.40 / 11.50; total 43.48 / 46.04 (41.75 / 44.61). The replica
+bias function (its own 10.5..12.0 + iout0 about 4.9..5.3 + vcm leg 5.1..5.3 + bandgap core 10.4..11.5) takes about
+31 to 34 uA, against the proposed 35 uA (`docs/migration/coordinator/LIMIT_CHANGES.md`).
+
+(2) **Device voltages at 5.5 V** [I]''')
+s=s.replace('''git clone https://github.com/tatzelbrumm/gf180_cm_slot16 /tmp/s16 && git -C /tmp/s16 checkout 0033b25
+python3 scripts/l2_slot/prims.py fetch                 # primitives at their pinned commits -> scripts/l2_slot/.cache''','''git clone https://github.com/tatzelbrumm/gf180_cm_slot16 /tmp/s16 && git -C /tmp/s16 checkout 0033b25
+# prims.py and the decks read pinned commits of other branches with `git show`: fetch them into the clone first
+git fetch origin claude/l1-pmos-arrays claude/l1-nmos-arrays claude/l1-passives claude/g2-slot
+python3 scripts/l2_slot/prims.py fetch                 # primitives at their pinned commits -> scripts/l2_slot/.cache''')
+s=s.replace('''python3 scripts/l2_slot/tb_s16_core.py macros/s16_core/verification/pex/s16_core_kpex25d_CC.spice extracted
+```''','''python3 scripts/l2_slot/tb_s16_core.py macros/s16_core/verification/pex/s16_core_kpex25d_CC.spice extracted
+python3 scripts/l2_slot/idd_split.py                   # supply current by block
+```''')
+open(p,'w').write(s)
+EOF
+git add docs/migration/l2-slot/SUMMARY.md scripts/l2_slot/idd_split.py macros/s16_core/verification/sim/idd_split.txt && git commit -q -m "l2-slot: supply current split by block (scripts/l2_slot/idd_split.py): replica-bias function 31..34 uA incl. bandgap core and vcm leg; SUMMARY: fetch the L1 / g2-slot branches before prims.py fetch
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && git push -q origin claude/l2-slot 2>&1|tail -1; git log --oneline -1
+~~~~
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I added the two things the coordinator asked for in a message sent before steps 4 and 5 were done; both are pushed (`claude/l2-slot` @ `0a7b9b3`).
+
+**SUMMARY fix:** the rerun commands now fetch the L1 branches (`l1-pmos-arrays`, `l1-nmos-arrays`, `l1-passives`) and `claude/g2-slot` before `prims.py fetch`. Without that a fresh clone can't read the pinned commits.
+
+**Supply current by block:** typical corner, 27 °C, current drawn from `vdd_5v0`, with the Oguey-Aebischer reference selected. It comes from the new `scripts/l2_slot/idd_split.py` and adds up exactly to the measured total.
+
+| Block | 3.0 V | 5.5 V |
+| --- | --- | --- |
+| Oguey-Aebischer core | 2.85 µA | 3.43 µA |
+| Distribution (three ~5 µA legs: replica bias and the two pads) | 14.63 µA | 14.69 µA |
+| Replica bias, without its 5 µA input | 10.50 µA | 11.14 µA |
+| vcm leg into the vcm resistor | 5.10 µA | 5.28 µA |
+| Bandgap core | 10.40 µA | 11.50 µA |
+| **Total** | **43.48 µA** | **46.04 µA** |
+
+With the bandgap selected, the reference core draws nothing and the total is 41.75 to 44.61 µA.
+
+Against the proposed 35 µA limit for the replica bias: everything that serves it adds up to about 31 to 33 µA with the Oguey-Aebischer reference selected, and up to about 34 µA at 5.5 V with the bandgap selected. That counts its own current, its 5 µA input leg, the vcm leg and the bandgap core, which in Oguey-Aebischer mode runs only to make vcm. These numbers are typical corner only; I haven't run corners. The coordinator has the numbers and the command.
+
+I'm stopped again until you or the coordinator say which of the remaining items comes next: the decoupling capacitors, the control logic, the bus resistors, the pad and supply wiring, or the ground tie.
+
+## Turn 11 — 2026-12-02 05:31
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Locate edit points in the slot assembly script (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "x0, x1 = \|nx = int\|terms = {}\|top.insert(db.CellInstArray(ana\|for n in names:\|terms\[n\] = \|SHARED = " scripts/l2_slot/slot16_top.py
+```
+
+</details>
+
+*[Add ground tie, vdd landing and supply straps (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/slot16_top.py'
+s=open(p).read()
+# 1. grid extends east of the box to the supply landing
+s=s.replace('''    x0, x1 = BOX[0] + 0.35, BOX[2] - 0.35''','''    x0, x1 = BOX[0] + 0.35, SUP_X1''')
+s=s.replace('''SHARED = ["d0", "d1", "d2", "vpcl", "vpc_bg", "vpg_bg", "ivcm", "vdd"]''','''SHARED = ["d0", "d1", "d2", "vpcl", "vpc_bg", "vpg_bg", "ivcm", "vdd"]
+# supplies (all outside the art box): wrapper pins on Metal5 at the east edge (slot16_wrapper)
+VDD_PIN = (1269.94, 251.145, 1274.25, 352.985)
+VSS_PIN = (1269.92, 368.95, 1274.25, 398.95)
+SPINE = (BOX[2], 180.0, 698.0, BOX[3])          # Metal4 vss spine east of the box, abutting the shield strips
+VSS_BAR_Y = (180.0, 181.5)                        # Metal4 bar in the channel from s16_bg's vss port to the spine
+VSS_M5 = (689.0, 697.0)                           # Metal5 from the vss_5v0 pin down to the spine (x)
+VSS_STRAP_Y = (372.0, 380.0)
+VDD_M5 = (700.5, 707.8)                           # Metal5 from the vdd_5v0 pin down to the channel (x)
+VDD_STRAP_Y = (255.0, 262.0)
+SUP_X1 = 712.0                                    # the channel grid reaches the vdd landing''')
+# 2. vss tie and vdd landing before routing
+s=s.replace('''    terms = {}
+    # ports that leave the blocks elsewhere''','''    terms = {}
+    # vss of s16_bg: Metal3 up from its port stub, Via3, Metal4 bar to the spine (the shield's vss)
+    xs = BG_X + bg_ports["vss"]
+    ext = (xs - hp, BG_Y + BG_H, xs + hp, VSS_BAR_Y[1] + 0.06)
+    g.block_box(2, *ext, -1)
+    m4 = db.Region()
+    ana.shapes(L[...] if False else ly.layer(42, 0)).insert(db.Box(*[um(v) for v in ext]))
+    ana.shapes(ly.layer(40, 0)).insert(db.Box(um(xs - 0.13), um(sum(VSS_BAR_Y) / 2 - 0.13), um(xs + 0.13),
+                                              um(sum(VSS_BAR_Y) / 2 + 0.13)))
+    m4.insert(db.Box(um(xs - hp), um(VSS_BAR_Y[0]), um(SPINE[2]), um(VSS_BAR_Y[1])))
+    m4.insert(db.Box(*[um(v) for v in SPINE]))
+    ana.shapes(ly.layer(46, 0)).insert(m4.merged())
+    # vdd landing: a channel node east of the box, Via3 / Via4 up to the Metal5 drop from the vdd_5v0 pin
+    iv = g.ci((VDD_M5[0] + VDD_M5[1]) / 2)
+    jv = ny // 2
+    xv, yv = g.x(iv), g.y(jv)
+    for lay, h in ((42, hp), (46, hp)):
+        ana.shapes(ly.layer(lay, 0)).insert(db.Box(um(xv - h), um(yv - h), um(xv + h), um(yv + h)))
+    for lay in (40, 41):
+        ana.shapes(ly.layer(lay, 0)).insert(db.Box(um(xv - 0.13), um(yv - 0.13), um(xv + 0.13), um(yv + 0.13)))
+    g.commit(2, nid["vdd"], db.Region(db.Box(um(xv - hp), um(yv - hp), um(xv + hp), um(yv + hp))))
+    # ports that leave the blocks elsewhere''')
+s=s.replace('''        terms[n] = [(2, ic, ny - 1), (2, ib, 0)]''','''        terms[n] = [(2, ic, ny - 1), (2, ib, 0)]
+    terms["vdd"].append((2, iv, jv))''')
+# route all terminals of each net (vdd has three)
+s=s.replace('''        p = g.route(nid[n], {terms[n][1]}, {terms[n][0]})
+        if p is None:
+            rep["failed"].append(n)
+            continue
+        regs, pv = g.path_geometry(p)
+        for L in regs:
+            if not regs[L].is_empty():
+                g.commit(L, nid[n], regs[L])
+                metal[L] += regs[L]
+        vias += pv''','''        tree = {terms[n][0]}
+        for t in terms[n][1:]:
+            p = g.route(nid[n], {t}, tree)
+            if p is None:
+                rep["failed"].append(n)
+                continue
+            regs, pv = g.path_geometry(p)
+            for L in regs:
+                if not regs[L].is_empty():
+                    g.commit(L, nid[n], regs[L])
+                    metal[L] += regs[L]
+            vias += pv
+            tree |= set(p)''')
+# 3. Metal5 straps and Via4 on the spine in slot_16 itself
+s=s.replace('''    top.insert(db.CellInstArray(ana.cell_index(), db.Trans()))''','''    top.insert(db.CellInstArray(ana.cell_index(), db.Trans()))
+    m5, v4 = ly.layer(81, 0), ly.layer(41, 0)
+    top.shapes(m5).insert(db.Box(um(VSS_M5[0]), um(SPINE[1] + 8.0), um(VSS_M5[1]), um(VSS_STRAP_Y[1])))
+    top.shapes(m5).insert(db.Box(um(VSS_M5[0]), um(VSS_STRAP_Y[0]), um(VSS_PIN[2]), um(VSS_STRAP_Y[1])))
+    for k in range(12):                                # Via4 on the spine, below the Metal5 drop
+        y = SPINE[1] + 9.0 + 2.5 * k
+        x = (VSS_M5[0] + VSS_M5[1]) / 2
+        top.shapes(v4).insert(db.Box(um(x - 0.13), um(y - 0.13), um(x + 0.13), um(y + 0.13)))
+    top.shapes(m5).insert(db.Box(um(VDD_M5[0]), um(yv - 1.0), um(VDD_M5[1]), um(VDD_STRAP_Y[1])))
+    top.shapes(m5).insert(db.Box(um(VDD_M5[0]), um(VDD_STRAP_Y[0]), um(VDD_PIN[2]), um(VDD_STRAP_Y[1])))''')
+open(p,'w').write(s)
+EOF
+grep -n "L\[\.\.\.\]" scripts/l2_slot/slot16_top.py
+```
+
+</details>
+
+*[Rebuild slot with supplies, DRC, box check, LVS (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/    ana.shapes(L\[\.\.\.\] if False else ly.layer(42, 0)).insert(db.Box(\*\[um(v) for v in ext\]))/    ana.shapes(ly.layer(42, 0)).insert(db.Box(*[um(v) for v in ext]))/' scripts/l2_slot/slot16_top.py && grep -n "ly.layer(42, 0)).insert(db.Box(\*" scripts/l2_slot/slot16_top.py && python3 scripts/l2_slot/slot16_top.py 2>&1 | tail -2 && export USER=root && source .designinit >/dev/null 2>&1; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; scripts/l2_slot/drc.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/verification/drc; python3 scripts/l2_slot/check_box.py macros/slot_16/layout/klayout/slot_16.gds $SP/base/slot_16.gds | tee macros/slot_16/verification/check_box.txt | tail -4; scripts/l2_slot/lvs.sh macros/slot_16/layout/klayout/s16_analog.gds s16_analog macros/slot_16/netlist/source/s16_analog.cdl macros/slot_16/verification/lvs_s16_analog
+```
+
+</details>
+
+*[Write slot-level reference and run slot LVS (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/slot16_top.py'
+s=open(p).read()
+s=s.replace('''        txt += ".ends s16_analog\\n"
+        open(os.path.join(d, f"s16_analog.{ext}"), "w").write(txt)''','''        txt += ".ends s16_analog\\n"
+        open(os.path.join(d, f"s16_analog.{ext}"), "w").write(txt)
+        # slot_16: the 63 wrapper pins; so far only the supplies reach s16_analog, its other ports are internal nets
+        pins = wrapper_pins()
+        conn = {"vdd": "vdd_5v0", "vss": "vss_5v0"}
+        txt += f".subckt slot_16 {' '.join(pins)}\\nXa {' '.join(conn.get(p, 'n_' + p) for p in ports)} s16_analog\\n"
+        txt += ".ends slot_16\\n"
+        open(os.path.join(d, f"slot_16.{ext}"), "w").write(txt)
+
+
+def wrapper_pins():
+    ly = db.Layout()
+    ly.read(SLOT16)
+    names = []
+    for lay in ((42, 10), (81, 10)):
+        li = ly.find_layer(*lay)
+        for sh in ly.top_cell().shapes(li).each():
+            if sh.is_text() and sh.text_string not in names:
+                names.append(sh.text_string)
+    return names''')
+open(p,'w').write(s)
+EOF
+python3 scripts/l2_slot/slot16_top.py 2>&1 | tail -1; grep -c "" macros/slot_16/netlist/source/slot_16.cdl; tail -3 macros/slot_16/netlist/source/slot_16.cdl | cut -c1-300; export USER=root; source .designinit >/dev/null 2>&1; time scripts/l2_slot/lvs.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/netlist/source/slot_16.cdl macros/slot_16/verification/lvs_slot_16
+```
+
+</details>
+
+*[Show slot-level LVS differences (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/l2_slot/lvs_diff.py macros/slot_16/verification/lvs_slot_16/slot_16.lvsdb 2>&1 | head -30
+```
+
+</details>
+
+*[Compare extracted subcircuit pins at slot level (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -i "^.subckt" macros/slot_16/verification/lvs_slot_16/slot_16_extracted.cir | cut -c1-400; grep -n -i "warn\|error" macros/slot_16/verification/lvs_slot_16/slot_16.lvs.log | grep -v "Comp labels" | head -10
+```
+
+</details>
+
+*[Flatten slot reference and rerun slot LVS (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/slot16_top.py'
+s=open(p).read()
+s=s.replace('''        txt += f".subckt slot_16 {' '.join(pins)}\\nXa {' '.join(conn.get(p, 'n_' + p) for p in ports)} s16_analog\\n"
+        txt += ".ends slot_16\\n"
+        open(os.path.join(d, f"slot_16.{ext}"), "w").write(txt)''','''        top_txt = f"Xa {' '.join(conn.get(p, 'n_' + p) for p in ports)} s16_analog\\n"
+        flat = flatten(txt, top_txt)
+        open(os.path.join(d, f"slot_16.{ext}"), "w").write(
+            "* slot_16, flat (layout subcells without a counterpart are flattened by the deck's align)\\n"
+            f".subckt slot_16 {' '.join(pins)}\\n" + flat + ".ends slot_16\\n")
+
+
+def flatten(lib, body):
+    """Expand X instances of the subcircuits in `lib` (SPICE text) into their devices; nets get instance prefixes."""
+    subs, cur = {}, None
+    for line in lib.splitlines():
+        t = line.split()
+        if not t:
+            continue
+        if t[0].lower() == ".subckt":
+            cur = t[1]
+            subs[cur] = (t[2:], [])
+        elif t[0].lower().startswith(".ends"):
+            cur = None
+        elif cur and not t[0].startswith("*"):
+            subs[cur][1].append(t)
+
+    def expand(lines, prefix, nmap):
+        out = []
+        for t in lines:
+            name = t[0]
+            # device or instance: nets are the tokens before the model / subckt name
+            k = next(i for i in range(1, len(t)) if "=" in t[i] or t[i] in subs or t[i].startswith(("pfet", "nfet",
+                     "ppolyf", "pnp", "cap_")))
+            nets, rest = t[1:k], t[k:]
+            m = [nmap.get(n, prefix + n) for n in nets]
+            if name[0] in "Xx" and rest[0] in subs:
+                pins, body = subs[rest[0]]
+                out += expand(body, prefix + name + "/", dict(zip(pins, m)))
+            else:
+                out.append(" ".join([name[0] + prefix.replace("/", "_") + name[1:]] + m + rest))
+        return out
+    return "\\n".join(expand([l.split() for l in body.splitlines() if l.strip()], "", {})) + "\\n"''')
+open(p,'w').write(s)
+EOF
+python3 scripts/l2_slot/slot16_top.py 2>&1 | tail -1; grep -c "" macros/slot_16/netlist/source/slot_16.cdl; sed -n 3,6p macros/slot_16/netlist/source/slot_16.cdl | cut -c1-200; export USER=root; source .designinit >/dev/null 2>&1; scripts/l2_slot/lvs.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/netlist/source/slot_16.cdl macros/slot_16/verification/lvs_slot_16; python3 scripts/l2_slot/lvs_diff.py macros/slot_16/verification/lvs_slot_16/slot_16.lvsdb 2>&1 | head -12
+```
+
+</details>
+
+Slot-level LVS matches: both supplies now reach every device from the wrapper's Metal5 pins, and the bandgap block's ground is tied to the shield in metal. Committing item 1.
+
+*[Commit supply work and read new pad pin positions (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+rm -rf scripts/l2_slot/__pycache__ && git add -A macros/slot_16/layout macros/slot_16/netlist/source/s16_analog.* macros/slot_16/netlist/source/slot_16.* macros/slot_16/verification/drc macros/slot_16/verification/check_box.txt macros/slot_16/verification/lvs_s16_analog macros/slot_16/verification/lvs_slot_16 scripts/l2_slot && git commit -q -m "slot_16: vss of s16_bg tied to the shield (Metal4 bar + spine east of the box), supply straps from the wrapper's Metal5 pins vdd_5v0 / vss_5v0 (outside the box); DRC 743 rules 0, box check PASS, s16_analog LVS match, slot_16 LVS (flat reference, 63 wrapper pins) match
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && git push -q origin claude/l2-slot 2>&1|tail -1; git log --oneline -1; git fetch -q origin claude/h-harness && git show origin/claude/h-harness:docs/migration/h-harness/SUMMARY.md 2>/dev/null | grep -n -i -A12 "real input pad" | head -40
+```
+
+</details>
+
+*[Read the rest of the real input pad section (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/claude/h-harness:docs/migration/h-harness/SUMMARY.md | sed -n 20,60p
+```
+
+</details>
+
+The new input-pad pin positions are only given as a range in the summary (0.66 µm pitch). Looking for the exact per-pin positions in the harness session's outputs.
+
+*[Find exact real input pad pin positions (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; ls sudelbuecher/logs/migration/h-harness/outputs/real_input_pad/ 2>/dev/null | head -30; grep -rl "251\.\|335\.3" sudelbuecher/logs/migration/h-harness/outputs/real_input_pad/ 2>/dev/null | head
+```
+
+</details>
+
+*[Read real input pad pin rectangles from LEF (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree -r --name-only origin/claude/h-harness | grep -i "IOPadSingle2Diff/harness.*lef" | head -3; F=$(git ls-tree -r --name-only origin/claude/h-harness | grep -i "IOPadSingle2Diff/harness.*\.lef" | head -1); git show origin/claude/h-harness:$F | awk '/PIN /{p=$2} /RECT/{if(p!="")print p, $0}' | head -30
+```
+
+</details>
+
+*[Read current channel grid setup (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 60,100p scripts/l2_slot/slot16_top.py
+```
+
+</details>
+
+*[Read build function of slot assembly (in the cloud container; 131 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 130,260p scripts/l2_slot/slot16_top.py
+```
+
+</details>
+
+*[Add slot-level pad routing and re-pinning (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/slot16_top.py'
+s=open(p).read()
+s=s.replace('''SUP_X1 = 712.0                                    # the channel grid reaches the vdd landing''','''SUP_X1 = 712.0                                    # the channel grid reaches the vdd landing
+# pad pins on the west edge (Metal3, x 0 .. 6.24, 0.38 um high), y of the centre line. s16_an_0: the real input pad
+# (claude/h-harness SUMMARY 2026-12-02 04:30: slot y = 332.37 - pad x, from its harness LEF); s16_an_1: the dummy
+# positions of slot16_wrapper (output pad pins not final yet). Change a value here to move a pin.
+PAD_PINS = {
+    "s16_an_0_iref": 251.40, "s16_an_0_vcm": 252.72, "s16_an_0_en_3v3": 254.04, "s16_an_0_outp": 255.36,
+    "s16_an_0_outn": 256.02, "s16_an_0_en_3v3_b": 256.68, "s16_an_0_vref": 335.33,
+    "s16_an_1_vinp": 142.165, "s16_an_1_vinn": 137.165, "s16_an_1_vref": 132.165, "s16_an_1_iref": 127.165,
+    "s16_an_1_en_3v3": 122.165, "s16_an_1_en_3v3_b": 117.165,
+}
+PIN_W = 6.24
+TOP_NETS = {"iout1": "s16_an_0_iref", "iout2": "s16_an_1_iref"}   # core port -> pad pin, routed at slot level
+ALOISIUS = (70.0, 103.2, 207.3, 310.0)
+TOP_Y = (92.15, 330.0)''')
+# re-pin the west pins and route the pad nets, after the channel stage and before writing
+s=s.replace('''    top.insert(db.CellInstArray(ana.cell_index(), db.Trans()))
+    m5, v4 = ly.layer(81, 0), ly.layer(41, 0)''','''    top.insert(db.CellInstArray(ana.cell_index(), db.Trans()))
+    repin(ly, top)
+    route_top(ly, top, ana, core_ports, rep)
+    m5, v4 = ly.layer(81, 0), ly.layer(41, 0)''')
+s=s.replace('''def load(path, ly):''','''def repin(ly, top):
+    """Move the west-edge pad pins (Metal3 rectangle + 42/10 label) of slot_16 to PAD_PINS."""
+    m3, lab = ly.layer(42, 0), ly.layer(42, 10)
+    for sh in list(top.shapes(lab).each()):
+        n = sh.text_string
+        if n not in PAD_PINS:
+            continue
+        y_old = sh.text.y * DBU
+        for b in list(top.shapes(m3).each()):
+            bb = b.bbox()
+            if bb.left == 0 and bb.bottom * DBU <= y_old <= bb.top * DBU:
+                top.shapes(m3).erase(b)
+        top.shapes(lab).erase(sh)
+    for n, y in PAD_PINS.items():
+        top.shapes(m3).insert(db.Box(0, um(y - 0.19), um(PIN_W), um(y + 0.19)))
+        top.shapes(lab).insert(db.Text(n, db.Trans(um(2.24), um(y))))
+
+
+def route_top(ly, top, ana, core_ports, rep):
+    """Pad nets from s16_core's bottom-edge ports to the west pins, around aloisius_art, on Metal1..Metal3."""
+    hp = R.PAD / 2
+    x0 = BOX[0] + 0.35 - R.P * 331                        # 0.65: the core's columns
+    nx = int((SUP_X1 - x0) / R.P) + 1
+    ny = int((TOP_Y[1] - TOP_Y[0]) / R.P) + 1
+    g = R.Grid(x0, TOP_Y[0], nx, ny)                      # rows on the channel's rows (187.35 - 0.7 m)
+    names = list(TOP_NETS)
+    nid = {n: k + 1 for k, n in enumerate(names)}
+    stubs = {n: db.Box(um(BOX[0] + core_ports[n] - hp), um(BOX[1]), um(BOX[0] + core_ports[n] + hp),
+                       um(BOX[1] + 0.35 + hp)) for n in names}
+    for L, (ll, dd) in ((0, (34, 0)), (1, (36, 0)), (2, (42, 0))):
+        obs = db.Region(ana.begin_shapes_rec(ly.layer(ll, dd))).merged()
+        if L == 2:
+            for b in stubs.values():
+                obs -= db.Region(b)
+        g.block_region(L, obs, -1)
+        # the box (above its bottom 0.6 um), s16_bg, aloisius_art: no slot-level route enters them
+        g.block_box(L, BOX[0], BOX[1] + 0.6, BOX[2], BOX[3], -1)
+        g.block_box(L, BG_X, BG_Y, BG_X + BG_W, BG_Y + BG_H - 0.6, -1)
+        g.block_box(L, *ALOISIUS, -1)
+    m3 = ly.layer(42, 0)
+    pins = {}
+    for b in top.shapes(m3).each():                       # wrapper pins: obstacles, except the targets
+        bb = b.bbox()
+        if bb.left == 0 or bb.right * DBU > 1269:
+            yc = (bb.top + bb.bottom) / 2 * DBU
+            hit = [n for n, y in PAD_PINS.items() if abs(y - yc) < 0.01 and bb.left == 0]
+            pins[hit[0] if hit else f"pin@{yc:.2f}"] = bb
+    for n, bb in pins.items():
+        if n not in TOP_NETS.values():
+            g.block_box(2, bb.left * DBU, bb.bottom * DBU, bb.right * DBU, bb.top * DBU, -1)
+    terms = {}
+    for n in names:
+        k = nid[n]
+        xc = BOX[0] + core_ports[n]
+        ic, jc = g.ci(xc), g.cj(BOX[1] - 0.35)
+        ext = db.Region(db.Box(um(xc - hp), um(g.y(jc) - hp), um(xc + hp), um(BOX[1])))
+        g.commit(2, k, ext + db.Region(stubs[n]))
+        top.shapes(m3).insert(ext)
+        yp = PAD_PINS[TOP_NETS[n]]
+        ip = g.ci(PIN_W + 2.0)
+        jp = int((yp - g.y0) / R.P + 1e-9)               # the row at or below the pin (away from the pin above)
+        xp = g.x(ip)
+        acc = db.Region(db.Box(um(PIN_W - 0.3), um(yp - 0.19), um(xp + hp), um(yp + 0.19)))
+        acc += db.Region(db.Box(um(xp - hp), um(g.y(jp) - hp), um(xp + hp), um(yp + 0.19)))
+        g.commit(2, k, acc.merged())
+        top.shapes(m3).insert(acc.merged())
+        terms[n] = [(2, ic, jc), (2, ip, jp)]
+    vias = []
+    for n in names:
+        p = g.route(nid[n], {terms[n][0]}, {terms[n][1]}, max_exp=3000000)
+        if p is None:
+            rep["failed"].append(n)
+            continue
+        regs, pv = g.path_geometry(p)
+        for L in regs:
+            if not regs[L].is_empty():
+                g.commit(L, nid[n], regs[L])
+        vias += pv
+    for Lr, (ll, dd) in ((0, (34, 0)), (1, (36, 0)), (2, (42, 0))):
+        out = db.Region()
+        for n, reg in g.shapes[Lr].items():
+            out += reg.merged().sized(um(0.15)).sized(-um(0.15)) | reg
+        top.shapes(ly.layer(ll, dd)).insert(out.merged())
+    for kind, x, y in set(vias):
+        top.shapes(ly.layer(*R.GDS[kind])).insert(db.Box(um(x - 0.13), um(y - 0.13), um(x + 0.13), um(y + 0.13)))
+
+
+def load(path, ly):''')
+# reference: iout1 / iout2 to the pad pins
+s=s.replace('''        conn = {"vdd": "vdd_5v0", "vss": "vss_5v0"}''','''        conn = {"vdd": "vdd_5v0", "vss": "vss_5v0", **TOP_NETS}''')
+open(p,'w').write(s)
+EOF
+time python3 scripts/l2_slot/slot16_top.py 2>&1 | tail -3
+```
+
+</details>
+
+Both pad nets routed. Checking: slot DRC, box check, slot-level LVS (now with `iout1` → `s16_an_0_iref` and `iout2` → `s16_an_1_iref`).
+
+*[DRC, box check and LVS after pad routing (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; scripts/l2_slot/drc.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/verification/drc; python3 scripts/l2_slot/check_box.py macros/slot_16/layout/klayout/slot_16.gds $SP/base/slot_16.gds | tail -1; scripts/l2_slot/lvs.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/netlist/source/slot_16.cdl macros/slot_16/verification/lvs_slot_16; python3 scripts/l2_slot/lvs_diff.py macros/slot_16/verification/lvs_slot_16/slot_16.lvsdb 2>&1 | grep -v "N_\|MatchWithWarning" | head; python3 - <<'EOF'
+import klayout.db as db
+ly=db.Layout(); ly.read('macros/slot_16/layout/klayout/slot_16.gds'); t=ly.top_cell()
+r=db.Region(t.shapes(ly.layer(42,0)))
+print('top-level M3 shapes', r.count(), 'bbox', r.bbox().to_dtype(0.001))
+for s in t.shapes(ly.layer(42,10)).each():
+    if s.text_string.startswith('s16_an_0'): print(s.text_string, s.dtext.y)
+EOF
+```
+
+</details>
+
+Slot DRC 0, box check PASS, slot LVS match, and the input pad's pins are at the new positions. Next the four bus resistors; checking how g2-slot v4 defines them.
+
+*[Read bus resistor definitions in v4 (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show cd9e1fb:macros/slot_16/netlist/source/slot_16.spice | grep -n -i "RB\|analog_bus" | head -20
+```
+
+</details>
+
+*[Generate bus resistor cell and inspect pins (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/extra_prims.py'
+s=open(p).read()
+s=s.replace('''def build_rvcm():''','''def build_rbus():
+    """Bus resistors RB0..RB3 (g2-slot v4: 50 kOhm, ppolyf_u_1k_6p0 1 x 50 um each, analog_bus<k> - slot side), one
+    stripe each, with l1-passives' bg_res generator (a242703): analog_bus<k> on the top edge, slot side on the bottom."""
+    import re
+    import shutil
+    import tempfile
+    src = os.path.join(CACHE, "src_pass", "scripts", "primitives")
+    spec = "RB0:analog_bus0:bus0_i:1,RB1:analog_bus1:bus1_i:1,RB2:analog_bus2:vcm:1,RB3:analog_bus3:vref:1"
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run([sys.executable, "-m", "passives.bg_res", "--out", d, "--name", "l2s_rbus", "--unit-l", "50",
+                        "--res", spec], cwd=src, check=True, stdout=subprocess.DEVNULL)
+        for f in ("layout/gds/l2s_rbus.gds", "layout/gds/l2s_rbus.json", "netlist/source/l2s_rbus.spice"):
+            shutil.copy(os.path.join(d, f), OUT)
+    with open(os.path.join(OUT, "l2s_rbus.spice")) as f, open(os.path.join(OUT, "l2s_rbus.cdl"), "w") as g:
+        for line in f:
+            m = re.match(r"X(\\S+)\\s+(\\S+)\\s+(\\S+)\\s+(\\S+)\\s+(ppolyf\\S+)\\s+r_width=(\\S+)\\s+r_length=(\\S+)", line)
+            g.write(f"R{m.group(1)} {m.group(2)} {m.group(3)} {m.group(4)} {m.group(5)} W={m.group(6)} L={m.group(7)}\\n"
+                    if m else line)
+    return {"l2s_rbus": (os.path.join(OUT, "l2s_rbus.gds"), os.path.join(OUT, "l2s_rbus.cdl"))}
+
+
+def build_rvcm():''')
+s=s.replace('''    cells.update(build_rvcm())''','''    cells.update(build_rvcm())
+    cells.update(build_rbus())''')
+s=s.replace('''  l2s_rvcm    RVCM, 26 stripes''','''  l2s_rbus    bus resistors RB0..RB3, 1 x 50 um each (g2-slot v4), the same generator
+  l2s_rvcm    RVCM, 26 stripes''')
+open(p,'w').write(s)
+EOF
+export USER=root; source .designinit >/dev/null 2>&1; python3 scripts/l2_slot/extra_prims.py 2>&1 | tail -2; cat macros/s16_core/layout/klayout/prims/l2s_rbus.cdl; python3 - <<'EOF'
+import sys; sys.path.insert(0,'scripts/l2_slot')
+import prims
+orig=prims.path
+prims.path=lambda c,k='gds': f'macros/s16_core/layout/klayout/prims/{c}.gds'
+b,ps=prims.pins('l2s_rbus'); print(b)
+for q in ps: print(q)
+EOF
+```
+
+</details>
+
+*[Place and connect bus resistors, DRC, LVS (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/slot16_top.py'
+s=open(p).read()
+s=s.replace('''ALOISIUS = (70.0, 103.2, 207.3, 310.0)''','''ALOISIUS = (70.0, 103.2, 207.3, 310.0)
+# bus resistors RB0..RB3 (cell l2s_rbus, 15.4 x 55.4 um) next to the analog_bus pins, rotated by 270 degrees: its
+# analog_bus<k> pins face east, its slot-side pins (bus0_i, bus1_i, vcm, vref) face west, toward the control row
+RBUS_T = (1199.6, 207.4)
+BUS_PINS = {"analog_bus0": 204.80, "analog_bus1": 201.4075, "analog_bus2": 198.015, "analog_bus3": 194.6225}
+BUS_JOG_X = {"analog_bus0": 1258.0, "analog_bus1": 1262.0, "analog_bus2": 1262.0, "analog_bus3": 1258.0}''')
+s=s.replace('''    repin(ly, top)
+    route_top(ly, top, ana, core_ports, rep)''','''    repin(ly, top)
+    route_top(ly, top, ana, core_ports, rep)
+    place_rbus(ly, top)''')
+s=s.replace('''def repin(ly, top):''','''def place_rbus(ly, top):
+    """RB0..RB3 at RBUS_T (rotation 270), each analog_bus<k> pin of the cell joined to the wrapper's pin on Metal3:
+    Via2 on the cell's Metal2 pin, then east, a vertical jog at BUS_JOG_X, east into the wrapper pin."""
+    rb = load(os.path.join(ROOT, "macros", "s16_core", "layout", "klayout", "prims", "l2s_rbus.gds"), ly)
+    tr = db.Trans(db.Trans.R270, um(RBUS_T[0]), um(RBUS_T[1]))
+    top.insert(db.CellInstArray(rb.cell_index(), tr))
+    m3, v2 = ly.layer(42, 0), ly.layer(38, 0)
+    xs = {"analog_bus0": 5.6, "analog_bus1": 7.0, "analog_bus2": 8.4, "analog_bus3": 9.8}   # pin x in the cell
+    h = 0.2
+    for n, xc in xs.items():
+        yr = RBUS_T[1] - xc                         # (x, y) -> (y, -x) then translated
+        xr = RBUS_T[0] + 55.4 - 0.6                 # on the pin stub, 0.6 um inside the cell's east edge
+        yb, xj = BUS_PINS[n], BUS_JOG_X[n]
+        top.shapes(v2).insert(db.Box(um(xr - 0.13), um(yr - 0.13), um(xr + 0.13), um(yr + 0.13)))
+        r = db.Region()
+        r.insert(db.Box(um(xr - h), um(yr - h), um(xj + h), um(yr + h)))
+        r.insert(db.Box(um(xj - h), um(min(yr, yb) - h), um(xj + h), um(max(yr, yb) + h)))
+        r.insert(db.Box(um(xj - h), um(yb - h), um(1270.5), um(yb + h)))
+        top.shapes(m3).insert(r.merged())
+
+
+def repin(ly, top):''')
+# reference: RB cell in slot_16
+s=s.replace('''        top_txt = f"Xa {' '.join(conn.get(p, 'n_' + p) for p in ports)} s16_analog\\n"''','''        top_txt = f"Xa {' '.join(conn.get(p, 'n_' + p) for p in ports)} s16_analog\\n"
+        rb = os.path.join(ROOT, "macros", "s16_core", "layout", "klayout", "prims", "l2s_rbus." + ext)
+        txt += "".join(l for l in open(rb) if not l.startswith("*"))
+        top_txt += ("Xrb analog_bus0 n_bus0_i analog_bus1 n_bus1_i analog_bus2 n_vcm_pad analog_bus3 n_vref_pad "
+                    "vss_5v0 l2s_rbus\\n")''')
+open(p,'w').write(s)
+EOF
+ls macros/s16_core/layout/klayout/prims/l2s_rbus.*; python3 scripts/l2_slot/slot16_top.py 2>&1 | tail -1 && export USER=root && source .designinit >/dev/null 2>&1; scripts/l2_slot/drc.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/verification/drc; scripts/l2_slot/lvs.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/netlist/source/slot_16.cdl macros/slot_16/verification/lvs_slot_16; python3 scripts/l2_slot/lvs_diff.py macros/slot_16/verification/lvs_slot_16/slot_16.lvsdb 2>&1 | grep -v "N_\|MatchWithWarning" | head
+```
+
+</details>
+
+LVS matches with the resistors in. DRC flags 8 `metal3_OFFGRID`: two bus-pin centres I took from the wrapper are off the 5 nm grid (201.4075, 194.6225). Snapping them.
+
+*[Snap bus pin coordinates and recheck (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/BUS_PINS = {"analog_bus0": 204.80, "analog_bus1": 201.4075, "analog_bus2": 198.015, "analog_bus3": 194.6225}/BUS_PINS = {"analog_bus0": 204.80, "analog_bus1": 201.405, "analog_bus2": 198.015, "analog_bus3": 194.625}   # 5 nm grid/' scripts/l2_slot/slot16_top.py && grep -n "^BUS_PINS" scripts/l2_slot/slot16_top.py && python3 scripts/l2_slot/slot16_top.py 2>&1 | tail -1 && export USER=root && source .designinit >/dev/null 2>&1; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; scripts/l2_slot/drc.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/verification/drc; python3 scripts/l2_slot/check_box.py macros/slot_16/layout/klayout/slot_16.gds $SP/base/slot_16.gds | tee macros/slot_16/verification/check_box.txt | tail -1; scripts/l2_slot/lvs.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/netlist/source/slot_16.cdl macros/slot_16/verification/lvs_slot_16; scripts/l2_slot/lvs.sh macros/slot_16/layout/klayout/s16_analog.gds s16_analog macros/slot_16/netlist/source/s16_analog.cdl macros/slot_16/verification/lvs_s16_analog
+```
+
+</details>
+
+Item 2 checks out: slot DRC 0, box check PASS, slot LVS and block LVS both match. Committing, then reporting to the coordinator.
+
+*[Commit pad wiring and bus resistors, push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+rm -rf scripts/l2_slot/__pycache__ && git add -A macros/slot_16/layout macros/slot_16/netlist/source/s16_analog.* macros/slot_16/netlist/source/slot_16.* macros/slot_16/verification/drc macros/slot_16/verification/check_box.txt macros/slot_16/verification/lvs_s16_analog macros/slot_16/verification/lvs_slot_16 macros/s16_core/layout/klayout/prims macros/s16_core/verification/prims scripts/l2_slot && git commit -q -m "slot_16: input pad pins moved to the real pad's positions (s16_an_0_* y 251.40..256.68, vref 335.33; table PAD_PINS), iout1 / iout2 routed to the pads' iref pins around aloisius_art (Metal1-3, outside the box), bus resistors RB0..RB3 (l2s_rbus, 4 x 1 x 50 um) at the analog_bus pins; DRC 743 rules 0, box check PASS, slot_16 LVS match
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && git push -q origin claude/l2-slot 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Pushed and reported. Updating the RUNLOG and chat log, then sizing up item 3 (the control row).
+
+*[Update RUNLOG, export chat log, read control netlist (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher; G=/home/user/gf180_cm_ip__single2diff2single; cp $G/macros/slot_16/verification/lvs_slot_16/slot_16.lvs.log sudelbuecher/logs/migration/l2-slot/slot_16_lvs_2026-12-02.log; cp $G/macros/slot_16/verification/drc/slot_16.drc.log sudelbuecher/logs/migration/l2-slot/slot_16_drc_2026-12-02.log; cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-02 04:30 to 04:42 coordinator's items 1 and 2 (supplies, pad nets, bus resistors)
+
+- Supply I(vdd) split by block (`idd_split.py`) sent to the coordinator (replica-bias function 31..34 uA, typical).
+- Item 1: Metal4 spine east of the box joined to both shield strips (MSLOT4.1 still clean: spine 10.75 um wide);
+  s16_bg's vss via Metal3 / Via3 / Metal4 bar to it; Metal5 straps from the wrapper's supply pins. Slot-level LVS
+  first "don't match": hierarchical compare drops a subcell's pins that connect to nothing outside it; a flat
+  reference (slot_16 with all devices, wrapper's 63 pins) matches.
+- Item 2: input pad pins re-pinned (positions from h-harness's LEF and summary, slot y = 332.37 - pad x); iout1 / iout2
+  routed at slot level (grid 1017 x 340 x 3, 2.7 s); RB0..RB3 cell `l2s_rbus` placed and joined to the bus pins.
+  DRC: 8 x metal3_OFFGRID from two wrapper pin centres off the 5 nm grid (201.4075, 194.6225); snapped. Then DRC 0,
+  box check PASS, slot LVS match. Pushed `a025d5c`, `19616e5`.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 claude-opus-5-5 && git add sudelbuecher && git commit -q -m "logs/migration/l2-slot : RUNLOG 04:42, logs, chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git log --oneline -1; cd /home/user/gf180_cm_ip__single2diff2single && git show cd9e1fb:macros/s16_ctrl/netlist/source/s16_ctrl.spice | grep -v "^\*" | grep -v "^$" | head -60
 ```
 
 </details>
