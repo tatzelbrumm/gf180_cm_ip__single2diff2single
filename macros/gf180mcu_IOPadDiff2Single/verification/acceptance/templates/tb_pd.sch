@@ -46,7 +46,9 @@ C {devices/code_shown.sym} 1800 -460 0 0 {name=NGSPICE simulator=ngspice only_to
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 rshunt=1e14
+* rshunt 1e12 (was 1e14): with 1e14 about half the states had no operating point (g2-output-pad, 2026-12-02);
+* 1 pA/V per node, about 0.5 nA in the ring current at 3 V, against limits of 100 / 1000 nA
+.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 rshunt=1e12
 .option warn=1
 .control
 save all

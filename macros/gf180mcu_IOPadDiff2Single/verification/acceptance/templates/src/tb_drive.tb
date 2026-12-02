@@ -7,16 +7,23 @@
 .control
 * ---- output range into rload to vterm at vd = +-vdbig, then the pad shorted to vterm (Rf = 1 mOhm)
 save v(pad) i(Vforce)
-dc Vd -CACE{vdbig=3} CACE{vdbig=3} CACE[2*CACE{vdbig=3}]
+* sweeps OUTWARD from vd = 0 in 0.1 V steps (was one step from -vdbig to +vdbig: the solver could settle on a spurious
+* saturated state, e.g. pad 0.06 V at vd = +vdbig; g2-output-pad, 2026-12-02). dc1 / dc3: positive, dc2 / dc4: negative
+dc Vd 0 CACE{vdbig=3} 0.1
 meas dc Vout_max find v(pad) at=CACE{vdbig=3}
-meas dc Vout_min find v(pad) at=-CACE{vdbig=3}
 set s_vmax = $&Vout_max
+dc Vd 0 -CACE{vdbig=3} -0.1
+meas dc Vout_min find v(pad) at=-CACE{vdbig=3}
 set s_vmin = $&Vout_min
 alter @Rf[resistance]=1m
-dc Vd -CACE{vdbig=3} CACE{vdbig=3} CACE[2*CACE{vdbig=3}]
+dc Vd 0 CACE{vdbig=3} 0.1
 let isc = i(Vforce)
 meas dc Isc_src find isc at=CACE{vdbig=3}
+set s_isrc = $&Isc_src
+dc Vd 0 -CACE{vdbig=3} -0.1
+let isc = i(Vforce)
 meas dc isnk find isc at=-CACE{vdbig=3}
+let Isc_src = $s_isrc
 let Isc_snk = -isnk
 let Vout_max = $s_vmax
 let Vout_min = $s_vmin
