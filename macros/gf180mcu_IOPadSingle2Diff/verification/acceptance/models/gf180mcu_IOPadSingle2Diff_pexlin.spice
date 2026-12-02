@@ -1,0 +1,3 @@
+* DIAGNOSTIC (session l2-input-pad): the extracted layout with the two load capacitors cap_nmos_06v0 as linear
+* 0.22 pF (scripts/sim_l2/lincl.py says why). Not an acceptance model.
+*@include macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/models/diag/gf180mcu_IOPadSingle2Diff_pex_lincl.spice
