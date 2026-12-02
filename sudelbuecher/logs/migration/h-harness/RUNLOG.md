@@ -110,3 +110,4 @@ Session `h-harness`, branch `claude/h-harness` of `tatzelbrumm/gf180_cm_ip__sing
   outputs/real_input_pad/.
 
 ## 2026-12-02 04:30-04:55 rerun on wide-custom-pads-cm fed8813 (real input pad): see SUMMARY; outputs/real_input_pad_fed8813/. Abutment check of that branch is 75 um only.
+- 04:55 abutment check of wide-custom-pads-cm ba94c12: all 5 pads CUSTOM_OK (3 WIDE 4+4); with a pad-only dir (symlinks to the 5 pad .mag) custom_bad 0; with the full mag dir the 8 sub-cells are CUSTOM_BAD (not pads).
