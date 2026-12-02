@@ -1,0 +1,6 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 02/12/2026 04:18
+
+.SUBCKT l2s_rvcm ivcm sub vssv
+R$1 sub sub sub 1975 ppolyf_u_1k_6p0 L=7.9U W=4U
+R$21 vssv ivcm sub 205400 ppolyf_u_1k_6p0 L=205.4U W=1U
+.ENDS l2s_rvcm

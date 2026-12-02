@@ -11,7 +11,7 @@
 * Enables, both at ring level, made in the pad top level: en_hv (high = vdd = enabled) drives the PMOS switches
 *   SA, SABP; en_b (its complement, high = vdd = disabled) the NMOS switches SB, SABN. en_hv comes from a level
 *   shifter of macros/glue (session l1-logic-macros) fed by en_3v3; until it exists, an ideal behavioural one.
-.subckt d2s_mpdda_pd vdd vss vddo vsso vinp vinn vref vfb a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b
+.subckt d2s_mpdda_pd vdd vss vddo vsso vinp vinn vref vfb a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b en_hvd en_bd
 + wab_p=8u wab_n=4u wrp2=6.5u wrn2=3.25u lab=1u lcn=3u lcp=3u wcn=30u wcp=30u wnc=8u
 XA x y vinp vref vdd vss vbp unit_r2
 XB x y vref vinn vdd vss vbp unit_r2
@@ -44,8 +44,10 @@ XABN nda vabn b vss nfet_06v0 w={wab_n} l={lab} nf=1
 XRP2 vabp vabp dabp dabp pfet_06v0 w={wrp2} l={lab} nf=1
 XRN2 vabn vabn dabn vss nfet_06v0 w={wrn2} l={lab} nf=1
 * disable switches
-XSA a en_hv vddo vddo pfet_06v0 w=2u l=0.7u nf=1
-XSB b en_b vsso vsso nfet_06v0 w=2u l=0.7u nf=1
-XSABP vabp en_hv vdd vdd pfet_06v0 w=1u l=0.7u nf=1
-XSABN vabn en_b vss vss nfet_06v0 w=1u l=0.7u nf=1
+* output-gate clamps SA / SB and the class-AB clamps SABP / SABN on the DELAYED enable (en_delay in the top cell):
+* released together after the bias tree has settled (with SABP / SABN early, ABN bridges a to the clamped b)
+XSA a en_hvd vddo vddo pfet_06v0 w=2u l=0.7u nf=1
+XSB b en_bd vsso vsso nfet_06v0 w=2u l=0.7u nf=1
+XSABP vabp en_hvd vdd vdd pfet_06v0 w=1u l=0.7u nf=1
+XSABN vabn en_bd vss vss nfet_06v0 w=1u l=0.7u nf=1
 .ends d2s_mpdda_pd

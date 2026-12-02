@@ -141,3 +141,75 @@ counts per pad, no overlap, ring breaks, abutment check, n = 4, lighter rails ce
 pad's GDS) follow as new commits. Resumed: `l2-output-pad`, `l2-input-pad` (whole amplifiers in the wide pads, the
 slot split dropped), `h-harness` (test build on `wide-custom-pads-cm`). Still paused: the schematic, primitive,
 logic and slot sessions (called only when needed), `l2-slot`.
+
+**2026-12-02 03:40 UTC.** Owner confirmed the wide `5LM_METAL_RAIL` drawing (ring at full 155 um width, ring width
+unchanged); written into `docs/launch/L2_integration_TASK.md`. g2-output-pad: enable tests on a linear-cap model
+(`cap_nmos_06v0_b` stalls the disabled-state transient): t_on, ring current, glitch_max pass; glitch_min -331..-450 mV
+fails against -400 mV (ss all, typical -40 C at 5.0/5.5 V). Cause: the NMOS output fingers sink before vabn/vcn2 settle.
+Coordinator told the session to fix it with a delayed SA/SB clamp release, then rerun.
+
+**2026-12-02 03:45 UTC.** l2-input-pad (`claude/l2-input-pad`): module layouts moved to
+`macros/gf180mcu_IOPadSingle2Diff/layout/klayout/`. Compaction: low side needs 4 stripes (sink array 34.8 um wide);
+the session proposed an asymmetric 4,3 pad (145 um). Coordinator refused: symmetric only, so 4,4 stays; asked for the
+sink width that 3,3 would need. Modified rail cells get the suffix `_w4_4` (PDK names would clash at chip level).
+
+**2026-12-02 03:50 UTC.** g2-output-pad (`claude/g2-output-pad`): enable glitch fixed with a new delay block
+`en_delay` (sheet `macros/gf180mcu_IOPadDiff2Single/schematic/xschem/en_delay.sch`, ~250 um2, no static current); the
+output clamps release ~0.3 us after the bias. Full enable set passes: glitch_min -255..-2 mV (limit -400), t_on
+1.04..1.40 us (limit 5). Typical gain 0.5000, I_Q 198..236 uA, PM 76..77 deg. Deck parts p2..p4 still running.
+Acceptance rerun and merge after the deck.
+
+**2026-12-02 04:10 UTC.** l2-input-pad (`claude/l2-input-pad`): delivered pad 155 um (absorb 4,4) on
+`gf180_cm_io__asig_in_wr4_4` with the tap ring at the wide edges; DRC 0, LVS match (97 devices / 40 nets). Compaction
+cannot go below 4 stripes per side: 3,3 needs a sink <= 25 um wide (l1-nmos-arrays) and two-row tails/cascodes
+(owner decision, not started). The asymmetric 145 um attempt is kept, unfinished. Typical deck rerunning with the
+fixed 0.5 pF load (g1 template fix). g2-input-pad asked to recheck its typical numbers against that fix.
+l2-slot resumed (was paused for the quota): layout move, BACKANNOTATION.md, extraction, bandgap, art merge.
+
+**2026-12-02 05:00 UTC.** h-harness (`claude/h-harness`): harness views of the real input pad in
+`macros/gf180mcu_IOPadSingle2Diff/harness/gf180_cm_io/`; frame LVS matches, one net per bus (tested on fork branch
+`slot16-wide-gutted-pads`). Found on fork branch `wide-custom-pads-cm`: the `parse_config.py` wide-pad change was
+missing (only its doc line had landed) and `custom_pads/tools/pad_edge_check.py` checked only x 0..75. Coordinator
+fixed both on `wide-custom-pads-cm` (new commits, ~04:50 UTC; `CHANGED_BUILD_FILES.md` row added). l2-input-pad
+removes 16 stray PR boundary shapes from the pad top cell. h-harness reruns on `wide-custom-pads-cm`.
+
+**2026-12-02 05:25 UTC.** l2-slot (`claude/l2-slot`, 04:45): bypass caps placed (rings tied to the shield in metal);
+s16_bg extracted; joint corners (120 runs) on extracted s16_core + s16_bg: iout 4.10..6.00 uA (OA, 3.0 V) /
+4.14..6.04 (5.5 V), bandgap selected 3.89..7.17 uA; vcm_rb 1.088..1.150 V (window 1.03..1.15 at 3.0 V, 1.03..1.25
+above: inside); vref_rb 0.461..0.852 V; slot I(vdd) 31.9..60.1 uA; extracted vs reference <= 0.002 uA / 0.21 mV.
+Control row blocked on the gate-level s16_mode decoder: g2-slot resumed for it (glue cells, `ls_up_fs` shifter).
+Fork `wide-custom-pads-cm`: `pad_abutment_check_custom.tcl` wide-pad support restored (h-harness finding).
+h-harness rerun on the fixed fork: real input pad edge check ok, pad-frame LVS match, one net per bus.
+
+**2026-12-02 05:15 UTC.** g2-slot (`claude/g2-slot`): control block gate-level (22 glue gates, no B-sources);
+the 10 analog switches replaced by xgates, each pair driven by its own fail-safe `ls_up_fs` (8 shifters, ~25 000 um2
+outside the art): with vdd_3v3 off the slot is fully off (vdd_5v0 < 10 nA, buses isolated). Modes equal to the
+behavioural version within 2 mV / 5 nA. Netlist `macros/s16_ctrl/netlist/source/s16_ctrl.spice`, pins
+`docs/migration/g2-slot/CONTROL_PINLIST.md`. `ls_up_fs` not yet merged: coordinator rerun found a power-up glitch
+(100 us vdd_5v0 ramp, output up to 2.2 V at fs corners); l1-logic-macros fixing. Replica-bias current over corners
+24..46 uA: proposal for the owner in LIMIT_CHANGES.
+
+**2026-12-02 05:58 UTC.** g2-input-pad (`claude/g2-input-pad`): deck with fixed templates on the back-annotated
+netlist: 86 of 92 rows pass; the 6 fails are the input window / INL at the deck's fixed vcm 1.2 V (open owner item);
+CM phase margin 70.9..79.2 deg now passes. Enable/tran from the linear-cap model (simulator limit). On the extracted
+netlist the enable test stalls / gives a non-physical -16.9 V: given to l2-input-pad. Fault 2 deck row (kA into the
+pad diode from an ideal source): note for g1-test-decks. `ls_up_fs` merged (05:58); g2-slot control rerun running.
+
+## Decision point 2 Dec 06:00 UTC — exists / missing (branch `migration`)
+
+| Part | Schematic (xschem, back-annotated) | Simulation / deck | Layout | Harness |
+| --- | --- | --- | --- | --- |
+| Input pad `gf180mcu_IOPadSingle2Diff` | exists (`claude/g2-input-pad`, not yet merged) | 86/92 rows pass; 6 = vcm item (owner) | **exists**, 155 um (4,4), DRC 0, LVS match | views + edge/abutment/frame LVS pass (`claude/h-harness`) |
+| Output pad `gf180mcu_IOPadDiff2Single` | exists incl. `en_delay` (`claude/g2-output-pad`) | all groups pass except drive (running) | **missing**: `claude/l2-output-pad` in LVS | dummy only |
+| Slot block under the art `s16_core` | exists (slot sheets) | typical + 120 corners on extracted | **exists**, DRC/LVS clean | — |
+| Bandgap `s16_bg`, bypass caps, bus resistors, straps | exists | corners on extracted | **exists** | — |
+| Slot control `s16_ctrl` (gate-level, 8 `ls_up_fs`, 10 xgates) | **exists** (merged 06:10) | en_ctrl passes except 2 static-current rows (owner) | **missing**: control row being laid out | — |
+| Slot top `slot_16.gds` with the art | — | — | exists without control row; check_box PASS | re-pin to real pads: scratch, after output pad |
+| Harness fork `wide-custom-pads(-cm)` | — | — | — | parse_config, edge and abutment checks fixed for wide pads |
+| Full harness run 7 (real pads) | — | — | — | **missing**: after the output pad |
+
+**2026-12-02 06:15 UTC.** l2-output-pad (`claude/l2-output-pad`): layout routed (46 nets), DRC clean (coverage only),
+Magic/netgen LVS match (110 devices / 50 nets), ESD contact check pass; extracted typical gain 0.5000, BW 1.88 MHz.
+I_Q +15 % on the layout (BN drawn as 4 x 1.5 um fingers): l1-nmos-arrays redraws BN as one 6 um finger. Pad cell
+form (wide 155 um, ring, one top cell) being finalized as for the input pad. Disabled-pad overstress of the pad
+library's own output devices (6.15 V) in LIMIT_CHANGES for the owner.

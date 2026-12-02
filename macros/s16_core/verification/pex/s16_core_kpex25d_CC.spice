@@ -1,0 +1,801 @@
+*********************************************************
+*** NGSPICE file created by KLayout-PEX 0.6.8
+*** -----------------------------------------------------
+***     Extraction Engine: KPEX/2.5D
+***     Technology: gf180mcud
+***     Date: 2026-12-02 04:14:05
+*********************************************************
+
+.SUBCKT s16_core bg5 d0 d1 d2 en5 en5_b iout1 iout2 ivcm oa5 oa5_b selbg
++ selbg_b vcm_rb vdd vpc_bg vpcl vpg_bg vref_rb vss
+X$1 \$33 en5_b d0 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.76e-12 ad=1.76e-12
++ ps=8.88e-06 pd=8.88e-06
+X$2 iout2 en5_b d2 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.76e-12 ad=1.76e-12
++ ps=8.88e-06 pd=8.88e-06
+X$3 \$34 oa5 vdd vdd pfet_06v0 l=1e-06 w=1e-06 as=4.4e-13 ad=4.4e-13
++ ps=2.88e-06 pd=2.88e-06
+X$4 iout1 en5_b d1 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.76e-12 ad=1.76e-12
++ ps=8.88e-06 pd=8.88e-06
+X$5 vpg_bg bg5 vdd vdd pfet_06v0 l=1e-06 w=1e-06 as=4.4e-13 ad=4.4e-13
++ ps=2.88e-06 pd=2.88e-06
+X$6 vpcl selbg vdd vdd pfet_06v0 l=1e-06 w=1e-06 as=4.4e-13 ad=4.4e-13
++ ps=2.88e-06 pd=2.88e-06
+X$7 vpcl selbg_b vpc_bg vdd pfet_06v0 l=1e-06 w=1e-06 as=4.4e-13 ad=4.4e-13
++ ps=2.88e-06 pd=2.88e-06
+X$8 d2 \$21 \$31 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.76e-12 ad=1.04e-12
++ ps=8.88e-06 pd=4.52e-06
+X$9 \$31 \$21 d2 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$10 d2 \$21 \$31 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$11 \$31 \$21 d2 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$12 d2 \$21 \$31 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.04e-12 ad=1.76e-12
++ ps=4.52e-06 pd=8.88e-06
+X$13 \$21 \$21 \$34 vdd pfet_06v0 l=1e-06 w=1e-06 as=4.4e-13 ad=4.4e-13
++ ps=2.88e-06 pd=2.88e-06
+X$14 \$18 \$21 \$27 vdd pfet_06v0 l=1e-06 w=2e-06 as=8.8e-13 ad=8.8e-13
++ ps=4.88e-06 pd=4.88e-06
+X$15 \$23 \$21 \$28 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.76e-12 ad=1.04e-12
++ ps=8.88e-06 pd=4.52e-06
+X$16 \$28 \$21 \$23 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.04e-12 ad=1.76e-12
++ ps=4.52e-06 pd=8.88e-06
+X$17 d0 \$21 \$29 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.76e-12 ad=1.04e-12
++ ps=8.88e-06 pd=4.52e-06
+X$18 \$29 \$21 d0 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$19 d0 \$21 \$29 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$20 \$29 \$21 d0 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$21 d0 \$21 \$29 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.04e-12 ad=1.76e-12
++ ps=4.52e-06 pd=8.88e-06
+X$22 d1 \$21 \$30 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.76e-12 ad=1.04e-12
++ ps=8.88e-06 pd=4.52e-06
+X$23 \$30 \$21 d1 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$24 d1 \$21 \$30 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$25 \$30 \$21 d1 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$26 d1 \$21 \$30 vdd pfet_06v0 l=1e-06 w=4e-06 as=1.04e-12 ad=1.76e-12
++ ps=4.52e-06 pd=8.88e-06
+X$27 \$38 \$18 vss vss nfet_06v0 l=1e-06 w=1e-05 as=4.8e-12 ad=4.8e-12
++ ps=2.096e-05 pd=2.096e-05
+X$28 \$21 \$18 \$20 vss nfet_06v0 l=1e-06 w=1e-05 as=4.8e-12 ad=4.8e-12
++ ps=2.096e-05 pd=2.096e-05
+X$29 \$38 oa5_b vss vss nfet_06v0 l=1e-06 w=1e-06 as=4.8e-13 ad=4.8e-13
++ ps=2.96e-06 pd=2.96e-06
+X$30 \$21 \$38 vss vss nfet_06v0 l=2e-06 w=5e-07 as=2.4e-13 ad=2.4e-13
++ ps=1.96e-06 pd=1.96e-06
+X$31 \$20 \$23 \$16 vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=1.5e-12
++ ps=1.096e-05 pd=5.6e-06
+X$32 \$16 \$23 \$20 vss nfet_06v0 l=2e-06 w=5e-06 as=1.5e-12 ad=2.4e-12
++ ps=5.6e-06 pd=1.096e-05
+X$33 vss \$23 \$23 vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=2.4e-12
++ ps=1.096e-05 pd=1.096e-05
+X$34 vss \$23 \$23 vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=2.4e-12
++ ps=1.096e-05 pd=1.096e-05
+X$35 vss \$23 \$23 vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=2.4e-12
++ ps=1.096e-05 pd=1.096e-05
+X$36 \$16 \$23 \$20 vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=1.5e-12
++ ps=1.096e-05 pd=5.6e-06
+X$37 \$16 \$23 \$16 vss nfet_06v0 l=2e-06 w=5e-06 as=1.5e-12 ad=2.4e-12
++ ps=5.6e-06 pd=1.096e-05
+X$38 \$20 \$23 \$16 vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=1.5e-12
++ ps=1.096e-05 pd=5.6e-06
+X$39 \$16 \$23 \$20 vss nfet_06v0 l=2e-06 w=5e-06 as=1.5e-12 ad=2.4e-12
++ ps=5.6e-06 pd=1.096e-05
+X$40 \$20 \$23 \$16 vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=1.5e-12
++ ps=1.096e-05 pd=5.6e-06
+X$41 \$16 \$23 \$20 vss nfet_06v0 l=2e-06 w=5e-06 as=1.5e-12 ad=2.4e-12
++ ps=5.6e-06 pd=1.096e-05
+X$42 \$20 \$23 \$16 vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=1.5e-12
++ ps=1.096e-05 pd=5.6e-06
+X$43 \$16 \$23 \$20 vss nfet_06v0 l=2e-06 w=5e-06 as=1.5e-12 ad=2.4e-12
++ ps=5.6e-06 pd=1.096e-05
+X$44 \$23 \$23 vss vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=2.4e-12
++ ps=1.096e-05 pd=1.096e-05
+X$45 \$23 \$23 vss vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=2.4e-12
++ ps=1.096e-05 pd=1.096e-05
+X$46 \$23 \$23 vss vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=2.4e-12
++ ps=1.096e-05 pd=1.096e-05
+X$47 vss \$23 \$23 vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=2.4e-12
++ ps=1.096e-05 pd=1.096e-05
+X$48 \$20 \$23 \$16 vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=1.5e-12
++ ps=1.096e-05 pd=5.6e-06
+X$49 \$16 \$23 \$20 vss nfet_06v0 l=2e-06 w=5e-06 as=1.5e-12 ad=2.4e-12
++ ps=5.6e-06 pd=1.096e-05
+X$50 \$16 \$23 \$16 vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=1.5e-12
++ ps=1.096e-05 pd=5.6e-06
+X$51 \$20 \$23 \$16 vss nfet_06v0 l=2e-06 w=5e-06 as=1.5e-12 ad=2.4e-12
++ ps=5.6e-06 pd=1.096e-05
+X$52 \$23 \$23 vss vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=2.4e-12
++ ps=1.096e-05 pd=1.096e-05
+X$53 \$20 \$23 \$16 vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=1.5e-12
++ ps=1.096e-05 pd=5.6e-06
+X$54 \$16 \$23 \$20 vss nfet_06v0 l=2e-06 w=5e-06 as=1.5e-12 ad=2.4e-12
++ ps=5.6e-06 pd=1.096e-05
+X$55 \$23 \$23 vss vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=2.4e-12
++ ps=1.096e-05 pd=1.096e-05
+X$56 \$20 \$23 \$16 vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=1.5e-12
++ ps=1.096e-05 pd=5.6e-06
+X$57 \$16 \$23 \$20 vss nfet_06v0 l=2e-06 w=5e-06 as=1.5e-12 ad=2.4e-12
++ ps=5.6e-06 pd=1.096e-05
+X$58 \$20 \$23 \$16 vss nfet_06v0 l=2e-06 w=5e-06 as=2.4e-12 ad=1.5e-12
++ ps=1.096e-05 pd=5.6e-06
+X$59 \$16 \$23 \$20 vss nfet_06v0 l=2e-06 w=5e-06 as=1.5e-12 ad=2.4e-12
++ ps=5.6e-06 pd=1.096e-05
+X$60 vpcl selbg vpc_bg vss nfet_06v0 l=1e-06 w=1e-06 as=4.8e-13 ad=4.8e-13
++ ps=2.96e-06 pd=2.96e-06
+X$61 \$18 \$18 \$18 vss nfet_06v0 l=1.75e-05 w=1e-06 as=4.8e-13 ad=3e-13
++ ps=2.96e-06 pd=1.6e-06
+X$62 vss \$18 \$18 vss nfet_06v0 l=1.75e-05 w=1e-06 as=3e-13 ad=3e-13
++ ps=1.6e-06 pd=1.6e-06
+X$63 \$16 \$18 vss vss nfet_06v0 l=1.75e-05 w=1e-06 as=3e-13 ad=3e-13
++ ps=1.6e-06 pd=1.6e-06
+X$64 vss \$18 \$16 vss nfet_06v0 l=1.75e-05 w=1e-06 as=3e-13 ad=3e-13
++ ps=1.6e-06 pd=1.6e-06
+X$65 \$18 \$18 vss vss nfet_06v0 l=1.75e-05 w=1e-06 as=3e-13 ad=3e-13
++ ps=1.6e-06 pd=1.6e-06
+X$66 \$18 \$18 \$18 vss nfet_06v0 l=1.75e-05 w=1e-06 as=3e-13 ad=4.8e-13
++ ps=1.6e-06 pd=2.96e-06
+X$67 \$40 oa5_b \$38 vdd pfet_06v0 l=5e-05 w=5e-07 as=2.2e-13 ad=2.2e-13
++ ps=1.88e-06 pd=1.88e-06
+X$68 \$40 oa5_b vdd vdd pfet_06v0 l=5e-05 w=5e-07 as=2.2e-13 ad=2.2e-13
++ ps=1.88e-06 pd=1.88e-06
+X$69 vdd vdd vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.76e-12 ad=1.04e-12
++ ps=8.88e-06 pd=4.52e-06
+X$70 \$30 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$71 vdd \$34 \$30 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$72 \$30 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$73 vdd \$34 \$30 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$74 \$31 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$75 vdd \$34 \$31 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$76 \$31 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$77 vdd \$34 \$31 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$78 \$28 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$79 vdd \$34 \$28 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$80 \$30 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$81 vdd \$34 \$30 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$82 \$31 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$83 vdd \$34 \$31 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$84 \$29 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$85 vdd \$34 \$29 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$86 \$29 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$87 vdd \$34 \$29 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$88 \$28 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$89 vdd \$34 \$28 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$90 \$31 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$91 vdd \$34 \$31 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$92 \$31 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$93 vdd \$34 \$31 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$94 vdd vdd vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.76e-12
++ ps=4.52e-06 pd=8.88e-06
+X$95 vdd vdd vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.76e-12 ad=1.04e-12
++ ps=8.88e-06 pd=4.52e-06
+X$96 \$29 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$97 vdd \$34 \$29 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$98 \$29 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$99 vdd \$34 \$29 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$100 \$30 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$101 vdd \$34 \$30 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$102 \$30 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$103 vdd \$34 \$30 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$104 \$29 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$105 vdd \$34 \$29 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$106 \$34 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$107 vdd vdd \$34 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$108 \$27 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$109 vdd \$34 \$27 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$110 \$29 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$111 vdd \$34 \$29 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$112 \$30 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$113 vdd \$34 \$30 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$114 \$30 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$115 vdd \$34 \$30 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$116 \$29 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$117 vdd \$34 \$29 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$118 \$29 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$119 vdd \$34 \$29 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$120 vdd vdd vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.76e-12
++ ps=4.52e-06 pd=8.88e-06
+X$121 vdd vdd vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.76e-12 ad=1.04e-12
++ ps=8.88e-06 pd=4.52e-06
+X$122 \$31 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$123 vdd \$34 \$31 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$124 \$31 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$125 vdd \$34 \$31 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$126 \$28 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$127 vdd \$34 \$28 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$128 \$29 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$129 vdd \$34 \$29 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$130 \$29 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$131 vdd \$34 \$29 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$132 \$31 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$133 vdd \$34 \$31 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$134 \$30 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$135 vdd \$34 \$30 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$136 \$28 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$137 vdd \$34 \$28 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$138 \$31 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$139 vdd \$34 \$31 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$140 \$31 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$141 vdd \$34 \$31 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$142 \$30 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$143 vdd \$34 \$30 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$144 \$30 \$34 vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$145 vdd \$34 \$30 vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.04e-12
++ ps=4.52e-06 pd=4.52e-06
+X$146 vdd vdd vdd vdd pfet_06v0 l=4e-06 w=4e-06 as=1.04e-12 ad=1.76e-12
++ ps=4.52e-06 pd=8.88e-06
+X$147 \$14 en5_b \$33 vdd pfet_06v0 l=1e-06 w=1e-06 as=4.4e-13 ad=4.4e-13
++ ps=2.88e-06 pd=2.88e-06
+X$148 vref_rb en5_b vss vss nfet_06v0 l=1e-06 w=1e-06 as=4.8e-13 ad=4.8e-13
++ ps=2.96e-06 pd=2.96e-06
+X$149 \$14 en5 \$33 vss nfet_06v0 l=1e-06 w=1e-06 as=4.8e-13 ad=3e-13
++ ps=2.96e-06 pd=1.6e-06
+X$150 vss en5_b \$14 vss nfet_06v0 l=1e-06 w=1e-06 as=3e-13 ad=3e-13 ps=1.6e-06
++ pd=1.6e-06
+X$151 vcm_rb en5_b vss vss nfet_06v0 l=1e-06 w=1e-06 as=3e-13 ad=4.8e-13
++ ps=1.6e-06 pd=2.96e-06
+X$152 vcm_rb vss cap_nmos_06v0_b c_width=1.2e-05 c_length=1.2e-05
+X$153 vdd \$24 vdd vss nfet_06v0 l=2e-06 w=1e-05 as=4.8e-12 ad=3e-12
++ ps=2.096e-05 pd=1.06e-05
+X$154 vref_rb \$24 vdd vss nfet_06v0 l=2e-06 w=1e-05 as=3e-12 ad=3e-12
++ ps=1.06e-05 pd=1.06e-05
+X$155 vdd \$24 vref_rb vss nfet_06v0 l=2e-06 w=1e-05 as=3e-12 ad=3e-12
++ ps=1.06e-05 pd=1.06e-05
+X$156 vref_rb \$24 vdd vss nfet_06v0 l=2e-06 w=1e-05 as=3e-12 ad=3e-12
++ ps=1.06e-05 pd=1.06e-05
+X$157 vdd \$24 vref_rb vss nfet_06v0 l=2e-06 w=1e-05 as=3e-12 ad=3e-12
++ ps=1.06e-05 pd=1.06e-05
+X$158 vdd \$24 vdd vss nfet_06v0 l=2e-06 w=1e-05 as=3e-12 ad=4.8e-12
++ ps=1.06e-05 pd=2.096e-05
+X$159 \$24 \$24 vss vss nfet_06v0 l=1.5e-05 w=1e-06 as=4.8e-13 ad=4.8e-13
++ ps=2.96e-06 pd=2.96e-06
+X$160 vcm_rb vcm_rb \$25 \$25 pfet_06v0 l=1e-06 w=1e-05 as=4.4e-12 ad=2.6e-12
++ ps=2.088e-05 pd=1.052e-05
+X$161 \$25 vcm_rb vcm_rb \$25 pfet_06v0 l=1e-06 w=1e-05 as=2.6e-12 ad=4.4e-12
++ ps=1.052e-05 pd=2.088e-05
+X$162 \$15 ivcm \$25 \$25 pfet_06v0 l=1e-06 w=1e-05 as=4.4e-12 ad=2.6e-12
++ ps=2.088e-05 pd=1.052e-05
+X$163 \$25 ivcm \$15 \$25 pfet_06v0 l=1e-06 w=1e-05 as=2.6e-12 ad=4.4e-12
++ ps=1.052e-05 pd=2.088e-05
+X$164 vdd \$13 vdd vdd pfet_06v0 l=4e-06 w=1e-06 as=4.4e-13 ad=2.6e-13
++ ps=2.88e-06 pd=1.52e-06
+X$165 vdd \$13 vdd vdd pfet_06v0 l=4e-06 w=1e-06 as=2.6e-13 ad=2.6e-13
++ ps=1.52e-06 pd=1.52e-06
+X$166 vdd \$13 vdd vdd pfet_06v0 l=4e-06 w=1e-06 as=2.6e-13 ad=2.6e-13
++ ps=1.52e-06 pd=1.52e-06
+X$167 vdd \$13 vdd vdd pfet_06v0 l=4e-06 w=1e-06 as=2.6e-13 ad=4.4e-13
++ ps=1.52e-06 pd=2.88e-06
+X$168 \$24 \$13 vdd vdd pfet_06v0 l=4e-06 w=2e-06 as=8.8e-13 ad=5.2e-13
++ ps=4.88e-06 pd=2.52e-06
+X$169 vdd \$13 \$24 vdd pfet_06v0 l=4e-06 w=2e-06 as=5.2e-13 ad=5.2e-13
++ ps=2.52e-06 pd=2.52e-06
+X$170 \$24 \$13 vdd vdd pfet_06v0 l=4e-06 w=2e-06 as=5.2e-13 ad=5.2e-13
++ ps=2.52e-06 pd=2.52e-06
+X$171 vdd \$13 \$24 vdd pfet_06v0 l=4e-06 w=2e-06 as=5.2e-13 ad=8.8e-13
++ ps=2.52e-06 pd=4.88e-06
+X$172 vdd \$13 vdd vdd pfet_06v0 l=4e-06 w=1e-06 as=4.4e-13 ad=2.6e-13
++ ps=2.88e-06 pd=1.52e-06
+X$173 vdd \$13 vdd vdd pfet_06v0 l=4e-06 w=1e-06 as=2.6e-13 ad=2.6e-13
++ ps=1.52e-06 pd=1.52e-06
+X$174 vdd \$13 vdd vdd pfet_06v0 l=4e-06 w=1e-06 as=2.6e-13 ad=2.6e-13
++ ps=1.52e-06 pd=1.52e-06
+X$175 vdd \$13 vdd vdd pfet_06v0 l=4e-06 w=1e-06 as=2.6e-13 ad=4.4e-13
++ ps=1.52e-06 pd=2.88e-06
+X$176 \$13 \$13 vdd vdd pfet_06v0 l=4e-06 w=2e-06 as=8.8e-13 ad=5.2e-13
++ ps=4.88e-06 pd=2.52e-06
+X$177 vdd \$13 \$13 vdd pfet_06v0 l=4e-06 w=2e-06 as=5.2e-13 ad=5.2e-13
++ ps=2.52e-06 pd=2.52e-06
+X$178 \$13 \$13 vdd vdd pfet_06v0 l=4e-06 w=2e-06 as=5.2e-13 ad=5.2e-13
++ ps=2.52e-06 pd=2.52e-06
+X$179 vdd \$13 \$13 vdd pfet_06v0 l=4e-06 w=2e-06 as=5.2e-13 ad=8.8e-13
++ ps=2.52e-06 pd=4.88e-06
+X$180 \$25 \$13 vdd vdd pfet_06v0 l=4e-06 w=5e-06 as=2.2e-12 ad=1.3e-12
++ ps=1.088e-05 pd=5.52e-06
+X$181 vdd \$13 \$25 vdd pfet_06v0 l=4e-06 w=5e-06 as=1.3e-12 ad=1.3e-12
++ ps=5.52e-06 pd=5.52e-06
+X$182 \$25 \$13 vdd vdd pfet_06v0 l=4e-06 w=5e-06 as=1.3e-12 ad=1.3e-12
++ ps=5.52e-06 pd=5.52e-06
+X$183 vdd \$13 \$25 vdd pfet_06v0 l=4e-06 w=5e-06 as=1.3e-12 ad=2.2e-12
++ ps=5.52e-06 pd=1.088e-05
+X$184 vss \$15 vss vss nfet_06v0 l=6e-06 w=1.5e-06 as=7.2e-13 ad=4.5e-13
++ ps=3.96e-06 pd=2.1e-06
+X$185 \$15 \$15 vss vss nfet_06v0 l=6e-06 w=1.5e-06 as=4.5e-13 ad=4.5e-13
++ ps=2.1e-06 pd=2.1e-06
+X$186 vss \$15 \$15 vss nfet_06v0 l=6e-06 w=1.5e-06 as=4.5e-13 ad=4.5e-13
++ ps=2.1e-06 pd=2.1e-06
+X$187 vcm_rb \$15 vss vss nfet_06v0 l=6e-06 w=1.5e-06 as=4.5e-13 ad=4.5e-13
++ ps=2.1e-06 pd=2.1e-06
+X$188 vss \$15 vcm_rb vss nfet_06v0 l=6e-06 w=1.5e-06 as=4.5e-13 ad=4.5e-13
++ ps=2.1e-06 pd=2.1e-06
+X$189 vcm_rb \$15 vss vss nfet_06v0 l=6e-06 w=1.5e-06 as=4.5e-13 ad=4.5e-13
++ ps=2.1e-06 pd=2.1e-06
+X$190 vss \$15 vcm_rb vss nfet_06v0 l=6e-06 w=1.5e-06 as=4.5e-13 ad=4.5e-13
++ ps=2.1e-06 pd=2.1e-06
+X$191 \$15 \$15 vss vss nfet_06v0 l=6e-06 w=1.5e-06 as=4.5e-13 ad=4.5e-13
++ ps=2.1e-06 pd=2.1e-06
+X$192 vss \$15 \$15 vss nfet_06v0 l=6e-06 w=1.5e-06 as=4.5e-13 ad=4.5e-13
++ ps=2.1e-06 pd=2.1e-06
+X$193 vss \$15 vss vss nfet_06v0 l=6e-06 w=1.5e-06 as=4.5e-13 ad=7.2e-13
++ ps=2.1e-06 pd=3.96e-06
+X$194 \$14 \$14 vss vss nfet_06v0 l=6e-06 w=1.2e-06 as=5.76e-13 ad=3.6e-13
++ ps=3.36e-06 pd=1.8e-06
+X$195 vss \$14 \$14 vss nfet_06v0 l=6e-06 w=1.2e-06 as=3.6e-13 ad=3.6e-13
++ ps=1.8e-06 pd=1.8e-06
+X$196 vss \$14 vss vss nfet_06v0 l=6e-06 w=1.2e-06 as=3.6e-13 ad=5.76e-13
++ ps=1.8e-06 pd=3.36e-06
+X$197 vref_rb \$14 vss vss nfet_06v0 l=6e-06 w=1e-06 as=4.8e-13 ad=3e-13
++ ps=2.96e-06 pd=1.6e-06
+X$198 vss \$14 vref_rb vss nfet_06v0 l=6e-06 w=1e-06 as=3e-13 ad=4.8e-13
++ ps=1.6e-06 pd=2.96e-06
+X$199 vss \$14 vss vss nfet_06v0 l=6e-06 w=1.2e-06 as=5.76e-13 ad=3.6e-13
++ ps=3.36e-06 pd=1.8e-06
+X$200 \$14 \$14 vss vss nfet_06v0 l=6e-06 w=1.2e-06 as=3.6e-13 ad=3.6e-13
++ ps=1.8e-06 pd=1.8e-06
+X$201 vss \$14 \$14 vss nfet_06v0 l=6e-06 w=1.2e-06 as=3.6e-13 ad=3.6e-13
++ ps=1.8e-06 pd=1.8e-06
+X$202 \$13 \$14 vss vss nfet_06v0 l=6e-06 w=1.2e-06 as=3.6e-13 ad=5.76e-13
++ ps=1.8e-06 pd=3.36e-06
+X$203 vss \$14 \$14 vss nfet_06v0 l=6e-06 w=1.2e-06 as=5.76e-13 ad=3.6e-13
++ ps=3.36e-06 pd=1.8e-06
+X$204 \$13 \$14 vss vss nfet_06v0 l=6e-06 w=1.2e-06 as=3.6e-13 ad=5.76e-13
++ ps=1.8e-06 pd=3.36e-06
+Cext_1 \$13 \$14 3.45961f
+Cext_2 \$13 \$15 8.65397a
+Cext_3 \$13 \$24 1.58665f
+Cext_4 \$13 \$25 2.45583f
+Cext_5 \$13 ivcm 539.047a
+Cext_6 \$13 vdd 28.7171f
+Cext_7 \$13 vref_rb 2.87146f
+Cext_8 \$13 vss 11.1594f
+Cext_9 \$13 vss 4.61139f
+Cext_10 \$14 \$15 111.793a
+Cext_11 \$14 \$24 61.6024a
+Cext_12 \$14 \$25 1.33324a
+Cext_13 \$14 \$33 907.67a
+Cext_14 \$14 en5 343.336a
+Cext_15 \$14 en5_b 577.201a
+Cext_16 \$14 ivcm 173.348a
+Cext_17 \$14 vcm_rb 1.07744f
+Cext_18 \$14 vdd 354.12a
+Cext_19 \$14 vref_rb 1.83462f
+Cext_20 \$14 vss 21.6439f
+Cext_21 \$14 vss 22.6486f
+Cext_22 \$15 \$24 1.39552f
+Cext_23 \$15 \$25 751.179a
+Cext_24 \$15 \$34 4.341a
+Cext_25 \$15 en5 220.864a
+Cext_26 \$15 en5_b 216.748a
+Cext_27 \$15 ivcm 883.858a
+Cext_28 \$15 vcm_rb 7.53364f
+Cext_29 \$15 vdd 272.471a
+Cext_30 \$15 vref_rb 216.711a
+Cext_31 \$15 vss 22.3107f
+Cext_32 \$15 vss 19.2729f
+Cext_33 \$16 \$18 4.5013f
+Cext_34 \$16 \$20 5.68229f
+Cext_35 \$16 \$23 11.0499f
+Cext_36 \$16 \$31 22.9686a
+Cext_37 \$16 \$34 1.46567a
+Cext_38 \$16 bg5 199.55a
+Cext_39 \$16 d0 142.598a
+Cext_40 \$16 d1 139.692a
+Cext_41 \$16 d2 102.523a
+Cext_42 \$16 iout1 564.213a
+Cext_43 \$16 iout2 328.11a
+Cext_44 \$16 oa5 248.369a
+Cext_45 \$16 oa5_b 79.2584a
+Cext_46 \$16 selbg_b 128.177a
+Cext_47 \$16 vdd 286.51a
+Cext_48 \$16 vpc_bg 5.32306a
+Cext_49 \$16 vpcl 3.96202a
+Cext_50 \$16 vpg_bg 85.1534a
+Cext_51 \$16 vss 14.2986f
+Cext_52 \$16 vss 7.54824f
+Cext_53 \$18 \$20 439.762a
+Cext_54 \$18 \$21 809.554a
+Cext_55 \$18 \$23 1.08197f
+Cext_56 \$18 \$27 42.6763a
+Cext_57 \$18 \$31 61.8745a
+Cext_58 \$18 \$33 74.3961a
+Cext_59 \$18 \$34 650.663a
+Cext_60 \$18 \$38 1.10017f
+Cext_61 \$18 bg5 1.76283f
+Cext_62 \$18 d0 190.011a
+Cext_63 \$18 d1 152.616a
+Cext_64 \$18 d2 785.538a
+Cext_65 \$18 en5_b 435.149a
+Cext_66 \$18 iout1 154.169a
+Cext_67 \$18 iout2 272.573a
+Cext_68 \$18 oa5 1.27313f
+Cext_69 \$18 oa5_b 2.66497f
+Cext_70 \$18 selbg 22.3738a
+Cext_71 \$18 selbg_b 208.285a
+Cext_72 \$18 vdd 1.2672f
+Cext_73 \$18 vpc_bg 555.873a
+Cext_74 \$18 vpcl 421.871a
+Cext_75 \$18 vpg_bg 212.794a
+Cext_76 \$18 vss 26.9319f
+Cext_77 \$18 vss 31.3283f
+Cext_78 \$20 \$21 965.392a
+Cext_79 \$20 \$23 8.16737f
+Cext_80 \$20 \$31 11.6966a
+Cext_81 \$20 \$34 1.19509a
+Cext_82 \$20 \$38 213.004a
+Cext_83 \$20 bg5 34.0728a
+Cext_84 \$20 d0 54.0934a
+Cext_85 \$20 d1 46.0131a
+Cext_86 \$20 d2 88.0736a
+Cext_87 \$20 iout1 65.4223a
+Cext_88 \$20 iout2 68.9339a
+Cext_89 \$20 oa5 61.6455a
+Cext_90 \$20 oa5_b 134.787a
+Cext_91 \$20 selbg_b 81.3331a
+Cext_92 \$20 vdd 107.214a
+Cext_93 \$20 vpc_bg 24.6935a
+Cext_94 \$20 vpg_bg 58.4568a
+Cext_95 \$20 vss 7.63672f
+Cext_96 \$20 vss 3.61609f
+Cext_97 \$21 \$23 759.743a
+Cext_98 \$21 \$27 124.298a
+Cext_99 \$21 \$28 432.337a
+Cext_100 \$21 \$29 900.613a
+Cext_101 \$21 \$30 948.736a
+Cext_102 \$21 \$31 941.071a
+Cext_103 \$21 \$33 244.895a
+Cext_104 \$21 \$34 132.436a
+Cext_105 \$21 \$38 1.26418f
+Cext_106 \$21 bg5 18.9934a
+Cext_107 \$21 d0 1.49954f
+Cext_108 \$21 d1 1.37369f
+Cext_109 \$21 d2 1.06953f
+Cext_110 \$21 en5_b 575.751a
+Cext_111 \$21 iout1 19.3341a
+Cext_112 \$21 iout2 19.5829a
+Cext_113 \$21 oa5 19.1578a
+Cext_114 \$21 oa5_b 2.63571f
+Cext_115 \$21 selbg 515.316a
+Cext_116 \$21 selbg_b 37.0702a
+Cext_117 \$21 vdd 7.5708f
+Cext_118 \$21 vpc_bg 146.385a
+Cext_119 \$21 vpcl 165.616a
+Cext_120 \$21 vpg_bg 19.7198a
+Cext_121 \$21 vss 9.81152f
+Cext_122 \$21 vss 5.65262f
+Cext_123 \$23 \$27 24.3341a
+Cext_124 \$23 \$28 220.827a
+Cext_125 \$23 \$29 2.10345a
+Cext_126 \$23 \$30 8.67341a
+Cext_127 \$23 \$31 316.203a
+Cext_128 \$23 \$33 38.9174a
+Cext_129 \$23 \$34 228.159a
+Cext_130 \$23 \$38 325.277a
+Cext_131 \$23 bg5 155.37a
+Cext_132 \$23 d0 366.022a
+Cext_133 \$23 d1 265.152a
+Cext_134 \$23 d2 373.805a
+Cext_135 \$23 en5_b 326.013a
+Cext_136 \$23 iout1 206.897a
+Cext_137 \$23 iout2 394.376a
+Cext_138 \$23 oa5 350.682a
+Cext_139 \$23 oa5_b 56.4013a
+Cext_140 \$23 selbg_b 151.563a
+Cext_141 \$23 vdd 831.309a
+Cext_142 \$23 vpc_bg 6.23944a
+Cext_143 \$23 vpg_bg 139.74a
+Cext_144 \$23 vss 25.4952f
+Cext_145 \$23 vss 23.9812f
+Cext_146 \$24 \$25 732.943a
+Cext_147 \$24 ivcm 272.968a
+Cext_148 \$24 vcm_rb 1.04753f
+Cext_149 \$24 vdd 6.34513f
+Cext_150 \$24 vref_rb 3.50917f
+Cext_151 \$24 vss 13.6185f
+Cext_152 \$24 vss 26.583f
+Cext_153 \$25 ivcm 1.90996f
+Cext_154 \$25 vcm_rb 2.10264f
+Cext_155 \$25 vdd 1.55728f
+Cext_156 \$25 vref_rb 0.928408a
+Cext_157 \$25 vss 4.38645f
+Cext_158 \$25 vss 2.58549f
+Cext_159 \$27 \$28 26.3557f
+Cext_160 \$27 \$29 529.548a
+Cext_161 \$27 \$30 493.023a
+Cext_162 \$27 \$31 849.921a
+Cext_163 \$27 \$34 24.6728f
+Cext_164 \$27 \$38 23.3548a
+Cext_165 \$27 d0 23.6016a
+Cext_166 \$27 d1 14.5684a
+Cext_167 \$27 en5_b 0.106368a
+Cext_168 \$27 vdd 6.87538f
+Cext_169 \$27 vss 4.74414f
+Cext_170 \$27 vss 475.477a
+Cext_171 \$28 \$29 25.9612f
+Cext_172 \$28 \$30 1.16627f
+Cext_173 \$28 \$31 817.55a
+Cext_174 \$28 \$34 2.95469f
+Cext_175 \$28 \$38 40.3513a
+Cext_176 \$28 d0 47.9495a
+Cext_177 \$28 d1 118.454a
+Cext_178 \$28 en5_b 7.45841a
+Cext_179 \$28 oa5_b 0.276441a
+Cext_180 \$28 vdd 6.40211f
+Cext_181 \$28 vss 4.49395f
+Cext_182 \$28 vss 493.38a
+Cext_183 \$29 \$30 26.0998f
+Cext_184 \$29 \$31 606.064a
+Cext_185 \$29 \$33 0.378682a
+Cext_186 \$29 \$34 6.51307f
+Cext_187 \$29 \$38 97.556a
+Cext_188 \$29 d0 539.052a
+Cext_189 \$29 en5_b 26.344a
+Cext_190 \$29 oa5_b 0.276441a
+Cext_191 \$29 vdd 8.14801f
+Cext_192 \$29 vss 5.72495f
+Cext_193 \$29 vss 308.363a
+Cext_194 \$30 \$31 26.6683f
+Cext_195 \$30 \$34 6.39003f
+Cext_196 \$30 \$38 73.0387a
+Cext_197 \$30 d0 185.896a
+Cext_198 \$30 d1 535.187a
+Cext_199 \$30 en5_b 23.9709a
+Cext_200 \$30 oa5_b 0.276441a
+Cext_201 \$30 vdd 7.82386f
+Cext_202 \$30 vss 6.31593f
+Cext_203 \$30 vss 524.294a
+Cext_204 \$31 \$34 14.9993f
+Cext_205 \$31 \$38 55.2272a
+Cext_206 \$31 d0 76.7133a
+Cext_207 \$31 d1 40.574a
+Cext_208 \$31 d2 506.567a
+Cext_209 \$31 en5_b 0.106368a
+Cext_210 \$31 oa5_b 0.691102a
+Cext_211 \$31 vdd 15.4919f
+Cext_212 \$31 vss 8.98042f
+Cext_213 \$31 vss 1.98001f
+Cext_214 \$33 \$34 304.91a
+Cext_215 \$33 \$38 9.09348a
+Cext_216 \$33 \$40 170.367a
+Cext_217 \$33 d0 229.497a
+Cext_218 \$33 d1 217.486a
+Cext_219 \$33 d2 268.944a
+Cext_220 \$33 en5 400.416a
+Cext_221 \$33 en5_b 6.68297f
+Cext_222 \$33 iout1 11.5677a
+Cext_223 \$33 oa5_b 5.50677f
+Cext_224 \$33 vcm_rb 56.203a
+Cext_225 \$33 vdd 2.23195f
+Cext_226 \$33 vref_rb 59.665a
+Cext_227 \$33 vss 15.5832f
+Cext_228 \$33 vss 4.25452f
+Cext_229 \$34 \$38 65.2178a
+Cext_230 \$34 \$40 0.798774a
+Cext_231 \$34 bg5 34.7896a
+Cext_232 \$34 d0 77.8439a
+Cext_233 \$34 d1 59.1698a
+Cext_234 \$34 d2 81.5754a
+Cext_235 \$34 en5_b 337.314a
+Cext_236 \$34 iout1 103.959a
+Cext_237 \$34 iout2 131.859a
+Cext_238 \$34 oa5 272.193a
+Cext_239 \$34 oa5_b 191.462a
+Cext_240 \$34 vcm_rb 1.95091a
+Cext_241 \$34 vdd 106.854f
+Cext_242 \$34 vpg_bg 5.53496a
+Cext_243 \$34 vss 35.1228f
+Cext_244 \$34 vss 2.67504f
+Cext_245 \$38 \$40 13.7223a
+Cext_246 \$38 bg5 51.4418a
+Cext_247 \$38 d0 324.646a
+Cext_248 \$38 d1 1.21078f
+Cext_249 \$38 d2 537.107a
+Cext_250 \$38 en5_b 1.15085f
+Cext_251 \$38 iout1 75.5847a
+Cext_252 \$38 iout2 62.8428a
+Cext_253 \$38 oa5 42.3263a
+Cext_254 \$38 oa5_b 2.83021f
+Cext_255 \$38 selbg 1.64249a
+Cext_256 \$38 selbg_b 109.626a
+Cext_257 \$38 vdd 2.6774f
+Cext_258 \$38 vpc_bg 995.783a
+Cext_259 \$38 vpcl 8.7568a
+Cext_260 \$38 vpg_bg 52.2535a
+Cext_261 \$38 vss 17.2065f
+Cext_262 \$38 vss 7.7795f
+Cext_263 \$40 en5_b 95.2753a
+Cext_264 \$40 oa5_b 1.79135f
+Cext_265 \$40 vdd 628.445a
+Cext_266 \$40 vss 835.099a
+Cext_267 \$40 vss 3.84559f
+Cext_268 bg5 en5_b 0.104658a
+Cext_269 bg5 iout2 0.380845a
+Cext_270 bg5 oa5 2.39352f
+Cext_271 bg5 oa5_b 116.914a
+Cext_272 bg5 selbg 1.07128a
+Cext_273 bg5 selbg_b 49.8798a
+Cext_274 bg5 vdd 1.39202f
+Cext_275 bg5 vpc_bg 24.9603a
+Cext_276 bg5 vpcl 0.232341a
+Cext_277 bg5 vpg_bg 271.057a
+Cext_278 bg5 vss 4.05341f
+Cext_279 d0 d1 2.37031f
+Cext_280 d0 d2 55.1325a
+Cext_281 d0 en5_b 398.876a
+Cext_282 d0 iout1 1.09007a
+Cext_283 d0 oa5_b 61.6025a
+Cext_284 d0 vdd 2.12674f
+Cext_285 d0 vss 5.38571f
+Cext_286 d1 d2 723.272a
+Cext_287 d1 en5_b 399.854a
+Cext_288 d1 iout1 109.696a
+Cext_289 d1 oa5_b 62.2275a
+Cext_290 d1 vdd 1.06879f
+Cext_291 d1 vss 4.16606f
+Cext_292 d2 en5_b 447.877a
+Cext_293 d2 iout1 1.35695f
+Cext_294 d2 iout2 118.266a
+Cext_295 d2 oa5_b 61.9329a
+Cext_296 d2 vdd 1.2094f
+Cext_297 d2 vpg_bg 2.45041a
+Cext_298 d2 vss 3.42584f
+Cext_299 en5 en5_b 1.27867f
+Cext_300 en5 vcm_rb 114.997a
+Cext_301 en5 vdd 171.38a
+Cext_302 en5 vref_rb 38.2892a
+Cext_303 en5 vss 2.99865f
+Cext_304 en5_b iout1 424.933a
+Cext_305 en5_b iout2 279.209a
+Cext_306 en5_b oa5 9.23709a
+Cext_307 en5_b oa5_b 2.22551f
+Cext_308 en5_b vcm_rb 113.161a
+Cext_309 en5_b vdd 3.91714f
+Cext_310 en5_b vpg_bg 3.54193a
+Cext_311 en5_b vref_rb 42.8827a
+Cext_312 en5_b vss 21.0593f
+Cext_313 iout1 iout2 202.602a
+Cext_314 iout1 oa5_b 37.1581a
+Cext_315 iout1 vdd 436.157a
+Cext_316 iout1 vss 1.97274f
+Cext_317 iout2 oa5 129.83a
+Cext_318 iout2 oa5_b 81.9207a
+Cext_319 iout2 selbg_b 0.139242a
+Cext_320 iout2 vdd 623.042a
+Cext_321 iout2 vpg_bg 1.57251a
+Cext_322 iout2 vss 3.18568f
+Cext_323 ivcm vcm_rb 53.6798a
+Cext_324 ivcm vdd 115.289a
+Cext_325 ivcm vref_rb 70.9084a
+Cext_326 ivcm vss 3.4675f
+Cext_327 oa5 oa5_b 193.47a
+Cext_328 oa5 selbg_b 85.9544a
+Cext_329 oa5 vdd 924.597a
+Cext_330 oa5 vpc_bg 0.28458a
+Cext_331 oa5 vpg_bg 34.5617a
+Cext_332 oa5 vss 5.04994f
+Cext_333 oa5_b selbg 0.702699a
+Cext_334 oa5_b selbg_b 340.439a
+Cext_335 oa5_b vdd 29.5421f
+Cext_336 oa5_b vpc_bg 365.148a
+Cext_337 oa5_b vpcl 45.2475a
+Cext_338 oa5_b vpg_bg 155.918a
+Cext_339 oa5_b vss 17.8758f
+Cext_340 selbg selbg_b 19.5636a
+Cext_341 selbg vdd 994.171a
+Cext_342 selbg vpc_bg 277.548a
+Cext_343 selbg vpcl 3.73433f
+Cext_344 selbg vss 7.76209f
+Cext_345 selbg_b vdd 593.379a
+Cext_346 selbg_b vpc_bg 1.29729f
+Cext_347 selbg_b vpcl 165.462a
+Cext_348 selbg_b vpg_bg 2.32488f
+Cext_349 selbg_b vss 3.9275f
+Cext_350 vcm_rb vdd 620.152a
+Cext_351 vcm_rb vref_rb 909.015a
+Cext_352 vcm_rb vss 19.7305f
+Cext_353 vdd vpc_bg 616.708a
+Cext_354 vdd vpcl 587.061a
+Cext_355 vdd vpg_bg 2.51873f
+Cext_356 vdd vref_rb 3.32567f
+Cext_357 vdd vss 71.4184f
+Cext_358 vpc_bg vpcl 1.24884f
+Cext_359 vpc_bg vpg_bg 40.1603a
+Cext_360 vpc_bg vss 6.63784f
+Cext_361 vpcl vpg_bg 5.51906a
+Cext_362 vpcl vss 6.4419f
+Cext_363 vpg_bg vss 3.10543f
+Cext_364 vref_rb vss 12.4437f
+Cext_365 vss bg5 460.518a
+Cext_366 vss d0 909.503a
+Cext_367 vss d1 565.858a
+Cext_368 vss d2 597.83a
+Cext_369 vss en5 1.23371f
+Cext_370 vss en5_b 5.61677f
+Cext_371 vss iout1 339.356a
+Cext_372 vss iout2 754.927a
+Cext_373 vss ivcm 1.09564f
+Cext_374 vss oa5 1.20618f
+Cext_375 vss oa5_b 12.1271f
+Cext_376 vss selbg 3.45547f
+Cext_377 vss selbg_b 787.15a
+Cext_378 vss vcm_rb 7.72434f
+Cext_379 vss vdd 34.8758f
+Cext_380 vss vpc_bg 2.13342f
+Cext_381 vss vpcl 2.36294f
+Cext_382 vss vpg_bg 553.493a
+Cext_383 vss vref_rb 6.04425f
+.ENDS s16_core

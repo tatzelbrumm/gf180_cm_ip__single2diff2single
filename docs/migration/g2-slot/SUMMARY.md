@@ -57,9 +57,8 @@ pairs, OA selected, BG selected, disabled, slot 3.3 V off)
   the ring: the harness's own cell, for the glue library to judge.
 - Gate oxide: up to 5.5 V V_GS on pull-ups with V_DS = 0 (within the 6 V oxide).
 
-**(3) Pad nets outside the rails, ring up with the slot unpowered** (`crit3.txt`: each pad net forced through
-1 kOhm to -0.5 V or 5.5 V, behavioural pads removed, ring 5.0 V; run before the vcm redesign, the switch and leg
-structure on these nets is unchanged)
+**(3) Pad nets outside the rails, ring up with the slot unpowered** (`crit3.txt`: each pad net and each
+analog_bus pin forced through 1 kOhm to -0.5 V, 3.3 V (buses) or 5.5 V, behavioural pads removed, ring 5.0 V)
 
 | Slot state | Net forced | Current into the slot | Mechanism |
 | --- | --- | --- | --- |
@@ -71,6 +70,8 @@ structure on these nets is unchanged)
 | **unpowered** | outp, outn, vinp, vinn, vcm, vref to 5.5 V | **+4.6 mA** | PMOS drain-to-n-well diodes of the switches into the dead vdd_5v0 (back-powering it) |
 | unpowered | iref, en_3v3, en_3v3_b to 5.5 V | +0.42 .. +0.45 mA | the same diodes into the dead rails |
 | unpowered | any net to -0.5 V | <= 7 uA | NMOS junctions |
+| **unpowered, v4** | analog_bus0..3 driven to 3.3 / 5.5 V (another slot or the tester) | **+49 / +90 uA** (before the 50 kOhm bus resistors: milliamps; `analog_switch_small` alone about 7 mA, l1-logic-macros) | the same diodes, limited by RB0..RB3 |
+| powered, v4 | analog_bus0..3 forced to -0.5 / 3.3 / 5.5 V | <= 19 uA | through RB0..RB3 |
 
 In normal operation nothing drives these nets above the slot's rails (with the slot unpowered the pads are disabled
 and hold outp / outn at vcm = 0 V); the 4.6 mA case needs a faulty or externally driven pad.
@@ -81,10 +82,10 @@ and hold outp / outn at vcm = 0 V); the 4.6 mA case needs a faulty or externally
 | --- | --- | --- | --- | --- |
 | 1 | first criteria | | section 1 | see there |
 | 2a | OA reference, joint corners (5 MOS with their res / moscap corners, -40 / 27 / 125 C, 3.0 / 3.3 / 5.0 / 5.5 V) | `dist_sweep.py oa` | `dist_corners_oa.txt` | 4.334 .. 5.907 uA; typical 27 C 3.3 V 4.959 uA; supply 3.0 -> 5.5 V +0.3 .. +1.4 % |
-| 2b | BG reference, same | `dist_sweep.py bg` | `dist_corners_bg.txt` | 3.904 .. 7.136 uA (follows 1 / R_unit by design); supply +3.6 .. +3.8 % |
+| 2b | BG reference, same | `dist_sweep.py bg` | `dist_corners_bg.txt` | 3.893 .. 7.167 uA (follows 1 / R_unit by design); supply +3.6 .. +3.8 % |
 | 2c | start-up after a 1 us ramp, 5 MOS x 3 T x 3.0 / 5.5 V | `startup_psrr.py` | `startup_psrr.txt` | OA: 90 % within -0.41 .. +0.35 us of the ramp end; BG: -0.58 .. +0.44 us |
 | 2d | supply rejection, typical 27 C | `startup_psrr.py` | `startup_psrr.txt` | OA 0.27 / 9.1 / 10.1 %/V at 1 kHz / 100 kHz / 1 MHz (3.3 V); BG 1.5 / 1.9 / 9.1 %/V |
-| 2e | **tracking**: V = iref x R_unit (150 kOhm `ppolyf_u_1k_6p0`), joint corners | `tracking.py` | `tracking.txt` | **BG 0.777 .. 0.823 V (+-2.9 %), OA 0.654 .. 0.897 V (-12.8 .. +19.6 % of 0.75 V), constant ideal 5 uA 0.576 .. 0.995 V (-23 .. +33 %)** |
+| 2e | **tracking**: V = iref x R_unit (the pads' unit resistor: 4 x 36.3 um stripes of `ppolyf_u_1k_6p0`), joint corners | `tracking.py` | `tracking.txt` | **BG 0.754 .. 0.802 V (+-3.1 %), OA 0.643 .. 0.840 V (-14.2 .. +12.0 % of 0.75 V), constant ideal 5 uA 0.560 .. 0.968 V (-25 .. +29 %)**; the bandgap's 7.90 um stripes carry 2 % of their resistance in heads with a steeper TC, which costs about 1 % of tracking over temperature |
 | 2f | vcm, vref over joint corners, on-slot references vs ideal 5 uA | `rb_sweep.py oa / ideal` | `rb_corners_oa.txt`, `rb_corners_ideal.txt` | section 3 |
 | 2g | mismatch Monte Carlo, typical 27 C 3.3 V, 60 runs (`nf`, not `m`) | `mc.py` | `mc_oa.txt`, `mc_bg.txt`, `mc_rb.txt`, `mc_rb_idealfed.txt` | OA leg sigma 9.9 % abs., leg to leg 0.64 .. 0.74 %; BG sigma 1.67 %, leg to leg 0.78 %; vcm sigma 19.4 mV (1.089 .. 1.183 V); vref sigma 29 mV OA-fed, 5.2 mV with an ideal feed |
 | 2h | total slot current, `vdd_5v0`, slot_16 with behavioural pads | `slot_modes.py` | `slot_modes_*.txt` | OA selected 39.5 (3.0 V ss) / 44.3 (3.3 V) / 46.0 (5.0 V) / 53.4 uA (5.5 V ff); BG selected 34.5 / 42.2 / 44.0 / 56.4 uA; 10 uA of it into the pads; `vdd_3v3` 0.66 uA; disabled <= 0.01 uA |
@@ -97,20 +98,21 @@ and hold outp / outn at vcm = 0 V); the 4.6 mA case needs a faulty or externally
 
 (`rb_corners_oa.txt`, `rb_corners_ideal.txt`; joint corners per supply)
 
-| Ring | vcm, on-slot (BG x RVCM 209 um) | vcm if fed by a constant 5 uA | interface value | vref (input pad, replica) |
-| --- | --- | --- | --- | --- |
-| 3.0 V | 1.082 .. 1.102 V | 0.802 .. 1.385 V | 1.08 .. 1.15 V (1.12 V) | 0.475 .. 0.792 V |
-| 3.3 V | 1.088 .. 1.108 V | 0.802 .. 1.385 V | 1.08 .. 1.15 V (1.12 V) | 0.478 .. 0.795 V |
-| 5.0 V | 1.115 .. 1.135 V | 0.802 .. 1.385 V | 1.08 .. 1.15 V (1.12 V) | 0.493 .. 0.813 V |
-| 5.5 V | 1.123 .. 1.144 V | 0.802 .. 1.385 V | 1.08 .. 1.15 V (1.12 V) | 0.499 .. 0.820 V |
+| Ring | vcm, on-slot (BG x RVCM, 26 stripes) | window incl. 3 sigma (coordinator) | margins | vcm with a constant 5 uA | vref (input pad needs >= 0.45 V) |
+| --- | --- | --- | --- | --- | --- |
+| 3.0 V | 1.088 .. 1.107 V | 1.03 .. 1.15 V | +58 / +43 mV | 0.802 .. 1.399 V | 0.469 .. 0.776 V |
+| 3.3 V | 1.094 .. 1.113 V | 1.03 .. 1.25 V | +64 / +137 mV | | 0.472 .. 0.780 V |
+| 5.0 V | 1.120 .. 1.140 V | 1.03 .. 1.25 V | +90 / +110 mV | | 0.486 .. 0.797 V |
+| 5.5 V | 1.129 .. 1.149 V | 1.03 .. 1.25 V | +99 / +101 mV | 0.802 .. 1.399 V | 0.492 .. 0.806 V |
 
-All 60 joint corners inside the revised window 1.08 .. 1.15 V (LIMIT_CHANGES 17:57): 1.082 .. 1.144 V, margins
-+2.4 / +5.7 mV. The spread is mostly the bandgap's supply dependence (+3.7 % from 3.0 to 5.5 V). Mismatch sigma about
-19 mV (bandgap sigma 1.67 %) is not inside the window at 3 sigma. Halving it needs about twice the bandgap mirror area (open 3).
+(`rb_corners_oa.txt`, `rb_corners_ideal.txt`, with the bandgap resistors and RVCM as l1-passives' 7.90 um stripe chains.)
+Over temperature vcm is flat (typical 3.3 V: 1.102 / 1.104 / 1.102 V at -40 / 27 / 125 C): RVCM uses the bandgap's own
+stripe, so the stripe heads' steep TC cancels in the ratio. Mismatch sigma about 19 mV: at 3.0 V the 3-sigma band
+fits on the low side (58 mV margin) and exceeds the high side by about 14 mV.
 
 ## 4. Open problems
 
-1. **Fail-safe of the level shifters:** with `vdd_3v3` off and `vdd_5v0` on (`enable` = 1), the cross-coupled
+1. **(Closed 2026-12-02 by the gate-level control, section 7.)** Fail-safe of the level shifters: with `vdd_3v3` off and `vdd_5v0` on (`enable` = 1), the cross-coupled
    shifters (stand-in `sw_lvl_shift`; `macros/glue` `level_shift_5v` is the same latch) come up in a random state:
    references on (43 .. 64 uA) and monitor switches closed onto `analog_bus0/1` (`slot_modes_*.txt`, `v3_off_en1`);
    in the `en_ctrl` deck the control alone draws up to 66 uA from vdd_5v0 in that state.
@@ -119,8 +121,10 @@ All 60 joint corners inside the revised window 1.08 .. 1.15 V (LIMIT_CHANGES 17:
 3. **vcm margins:** corners fit 1.08 .. 1.15 V with 2.4 / 5.7 mV to spare; mismatch sigma about 19 mV does not fit
    at 3 sigma. Reducing the bandgap's 3.7 % supply dependence would widen the margins (NB's V_DS follows vdd; a cascode
    does not fit the 3.0 V headroom).
-4. **Area:** under-art estimate about 16600 um2 for 17000 um2 with RVCM, CB, the bypass capacitors and the control
-   outside the box (`DEVICES.md` v3); no room to enlarge the bandgap mirror or the OA devices.
+4. **Area:** with the drawn cells my blocks are ~15700 um2 of bare cells for the 17004 um2 strip: does not fit. Accepted
+   by the coordinator: the bandgap (6150 um2 of cells) goes outside the box with RVCM and the bypass; under the art
+   about 9600 um2 of cells (`DEVICES.md` v4). Monitoring through the buses needs a meter >= 10 MOhm (50 kOhm bus resistors).
+9. Bandgap MS1: drawn 0.36 / 60 um, which no model bin covers; netlisted as 2 x 0.36 / 30 um in series, layout asked to match.
 5. **OA reference mismatch sigma 9.9 %** of its absolute current; leg to leg 0.7 %, so pads and replica tree track.
 6. IHP's spare fourth distribution output dropped; the bandgap now always runs (+15 uA in OA mode).
 7. Unused harness inputs (`dig_in7..23`, `clk`, `reset`, `ibias0/1`, `vbias`) open; tie-offs with the final modes.
@@ -163,3 +167,45 @@ python3 make_deck_model.py                             # model for the g1-test-d
 
 ngspice of the container, models `/foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice`; `scripts/g2slot/simlib.py`
 applies each MOS corner jointly with its resistor and MOS-capacitor corner.
+
+## 7. Control at gate level (2026-12-02, coordinator's request; commit after cd9e1fb)
+
+`macros/s16_ctrl/netlist/source/s16_ctrl.spice` now uses glue cells only: decoder `s16_mode` of 22 gates
+(`std_inv_2` x7, `std_nand2_2` x8, `std_nor2_2` x7) on `vdd_3v3`; every 3.3 -> 5 V crossing through the fail-safe
+`ls_up_fs` (x8; from `claude/l1-logic-macros` f0f2940 until it is on `migration`, via
+`scripts/g2slot/make_glue_include.py`); the 10 switches are `xgate` (each pair driven by its own `ls_up_fs`) instead of
+`analog_switch_small`, whose internal `sw_lvl_shift` latch was not fail-safe; `hv_inv_1` x2 for `en_3v3`. Pin list:
+`docs/migration/g2-slot/CONTROL_PINLIST.md`. Sheets `macros/slot_16/schematic/xschem/{s16_ctrl,s16_mode,s16_ls5}.sch`:
+46 instances, MISMATCHES 0 (`check_ctrl_sheets.py`). Area about 25 000 um2, outside the art (`ls_up_fs` 108.4 x 27.5 um each).
+
+| Check | Output | Result |
+| --- | --- | --- |
+| all 12 modes x 3.0 / 3.3 / 5.0 / 5.5 V typical, gate level vs B-source | `results/ctrl_compare/compare.txt` | functional values equal within 2 mV / 5 nA; idle bus pins 0.7 .. 1.2 mV (was 3 .. 5 mV) into 100 MOhm; disabled D2S inputs float near 0.06 V (was 0.5 .. 0.8 V); **vdd_3v3 off, vdd_5v0 on: slot fully off, vdd_5v0 < 10 nA (was ~50 uA), buses isolated: open problem 1 closed** |
+| `g1-test-decks` `en_ctrl` deck | `macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md` | all functional rows pass; vdd_5v0 static current now passes (<= 347 nA, was 66 uA). **Fail:** vdd_3v3 static 1.14 uA (limit 240 nA) only at ff / 125 C with vdd_3v3 3.6 V above vdd_5v0 3.0 V (case 2): `hv_inv_1` on vdd_3v3 driven by a 3.0 V high conducts slightly. **Fail:** disable delay enable -> en_3v3 falling 1.39 us (limit 410 ns): the fall of `ls_up_fs` through its weak leaker. Limits not changed; both reported to the coordinator |
+
+### 7.1 Final `ls_up_fs` (claude/l1-logic-macros 19fbd78; supersedes the deck row above)
+
+`s16_ls5` = `std_inv_2` (makes `in_b` on `vdd_3v3`) + `ls_up_fs` (`vddh vss in in_b out out_b`, glue include sha256
+0cc6df19910921e1). Sheets: 47 instances, MISMATCHES 0. Pin list: `std_inv_2` x15, `std_nand2_2` x8, `std_nor2_2` x7,
+`ls_up_fs` x8, `xgate` x10, `hv_inv_1` x2.
+
+| Check | Command | Output | Result |
+| --- | --- | --- | --- |
+| 12 modes x 4 supplies typical, vs B-source | `slot_modes.py <v> typical results/ctrl_compare/gate_<v>.json` | `results/ctrl_compare/compare.txt`, `gate_51ae119_vs_19fbd78.txt` | functional values unchanged (within 2 mV); vdd_3v3 off: vdd_5v0 2.0 .. 9.1 nA, all slot nets 0; **enabled vdd_5v0 current +0.34 uA (3.0 V) .. +1.33 uA (5.5 V)**: about 0.33 uA at 5.5 V per shifter whose input is high (ext 3 high: +1.0 uA; mon 5 high: +1.7 uA) |
+| vdd_3v3 off, enable high, vdd_5v0 ramped 1 / 100 us, 5 corners | `ramp_glitch.py results/ramp_glitch_19fbd78.json` | `results/ramp_glitch_19fbd78.txt` | same as 51ae119: 100 us ramp bus / vcm <= 0.026 V, vdd_5v0 peak <= 0.23 uA, en_3v3 0.000 V; 1 us ramp bus0 0.53 / 0.84 V (capacitive, on the floating testbench pin), en_3v3 0.001 V |
+| `g1-test-decks` `en_ctrl` | `run_deck.py macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml --model g2slot -j 4` | `macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md` | **disable delay now passes: 1.35 .. 3.03 ns (limit 410 ns, was 1.39 us)**; enable delay 2.3 .. 6.0 ns; functional rows and vdd_5v0-off row pass. **Fail, limit proposed, owner** (coordinator's LIMIT_CHANGES): vdd_3v3 static 1.16 uA (limit 240 nA), unchanged cause (`hv_inv_1`, case 2, ff 125 C, vdd_3v3 3.6 > vdd_5v0 3.0). **New fail, limit proposed, owner** (coordinator's LIMIT_CHANGES, 3 uA proposed for the enabled state): vdd_5v0 static 1.19 / 2.32 uA (deck limit 364 nA; was <= 347 nA) |
+
+Cause of the new vdd_5v0 fail, one `ls_up_fs` alone, `in` = 3.6 V, `in_b` = 0 (`.op`, this session's check):
+I(vddh) at 5.5 V = 0.37 uA typical 27 C, 0.58 uA ff -40 C, 0.22 uA ss 125 C; at 3.0 V 0.05 .. 0.14 uA. The pull-down
+`XN1` holds `x` low against the leaker chain `XPL1..10` whenever the input is high: the static price of the fast,
+fail-safe disable. The cell's own bench (`macros/glue/ls_up_fs/testbenches/spice/results/ls_up_fs.md` on
+`claude/l1-logic-macros`) lists the same ("I(vddh) enabled max" 476 nA at 5.0 V). With enable high at least 4 of the 8
+shifters are high (en, oa or bs, ld or lx, rc), so 4 x 0.58 = 2.3 uA, as the deck shows. One shifter alone exceeds the
+proposed 364 nA, so the slot cannot fix it by wiring; the decision (deck limit for enabled operation, a weaker leaker
+with slower disable, or fewer shifters, e.g. one shifter for the master enable and the rest gated in the 5 V domain) is
+the owner's: the coordinator put it into LIMIT_CHANGES (3 uA proposed), no circuit change. Limit not changed here. Against the slot's own enabled vdd_5v0 current (44 .. 48 uA)
+it is 3 %.
+
+`ls_up_fs` is on `migration` since the coordinator's merge (merged into this branch): the glue include now takes it from
+`macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice` (sha256 unchanged, 0cc6df19910921e1), the sheets find its symbol
+through `macros/glue/xschemrc_glue.tcl` (no `/var/tmp` path left; `check_ctrl_sheets.py`: 47 instances, MISMATCHES 0).

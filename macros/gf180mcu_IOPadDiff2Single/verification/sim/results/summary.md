@@ -22,6 +22,19 @@ Source: `verification/sim/results/loads.csv`.
 | 300p | 55.9 .. 63.6 | 1.18 .. 1.36 | 27.0 .. 31.9 | 2.00 .. 2.24 | 0.05 .. 0.70 |
 | 1n | 34.1 .. 40.5 | 0.81 .. 0.99 | 26.9 .. 31.9 | 1.33 .. 1.68 | 3.27 .. 4.70 |
 
+### Drive and output range (5 MOS corners x 3 temperatures, typical resistors)
+
+Source: `verification/sim/results/drive.csv`. Linear range: pad levels over which the output stays within 10 mV of 0.5 vd (vd swept to +-6 V, 1 kOhm to vref); "full swing": the extremes at full overdrive into 1 kOhm.
+
+| DVDD | short-circuit source (mA) | sink (mA) | linear range, vref 1.0 V (V) | linear range, vref DVDD/2 (V) | full swing, vref 1.0 V (V) |
+|---|---|---|---|---|---|
+| 3.0 | 22.0 .. 52.1 | 25.1 .. 54.0 | 0.31 .. 1.69 | 1.37 .. 1.63 | 0.03 .. 2.90 |
+| 3.3 | 27.6 .. 63.6 | 30.2 .. 63.6 | 0.05 .. 2.01 | 1.36 .. 1.94 | 0.03 .. 3.20 |
+| 5.0 | 67.8 .. 136.0 | 60.9 .. 119.9 | 0.03 .. 2.05 | 1.55 .. 3.53 | 0.02 .. 2.36 |
+| 5.5 | 81.7 .. 158.7 | 70.2 .. 136.8 | 0.03 .. 2.09 | 1.80 .. 3.80 | 0.02 .. 2.86 |
+
+(ranges are the intersection over corners: every corner reaches at least this)
+
 ### Disabled (5 MOS corners x 3 temperatures x 4 supplies, pad held at 0, DVDD/2, DVDD)
 
 Source: `verification/sim/results/off.csv`.
@@ -103,6 +116,17 @@ Source: `verification/sim/results/psrr.csv`.
 | 5.0 | 63.5 .. 65.3 | 24.7 .. 25.4 | 5.6 .. 6.2 |
 | 5.5 | 61.0 .. 65.2 | 24.7 .. 25.4 | 5.6 .. 6.2 |
 
+### vref window (= input common mode; tt 27 C, ss and ff at -40 and 125 C, typical resistors, vd +-1 V; grid 0.1 V at 3.x V, 0.25 V at 5.x V)
+
+Source: `verification/sim/results/vref.csv`. vref values (grid as stated) at which every corner meets the limit.
+
+| DVDD | INL <= 10 mV and gain 0.49 .. 0.51 | INL <= 2 mV |
+|---|---|---|
+| 3.0 | 0.6 .. 1.1 V | 0.6 .. 1.0 V |
+| 3.3 | 0.6 .. 1.4 V | 0.6 .. 1.3 V |
+| 5.0 | 0.7 .. 3.0 V | 0.7 .. 3.0 V |
+| 5.5 | 0.7 .. 3.5 V | 0.7 .. 3.5 V |
+
 ### Mismatch Monte Carlo (tt, 27 C, MOS mismatch of the PDK; no resistor mismatch model for ppolyf_u_1k_6p0)
 
 Source: `verification/sim/results/mc.csv`.
@@ -112,12 +136,37 @@ Source: `verification/sim/results/mc.csv`.
 | 3.3 | 60 | 0.5000 / 0.0003 / 0.4994..0.5008 | -1.70 / 8.19 / -21.1..15.9 | 202 / 15.1 / 174..241 |
 | 3.0 | 60 | 0.5000 / 0.0003 / 0.4994..0.5005 | 0.98 / 7.99 / -18.4..24.2 | 198 / 14.7 / 153..243 |
 
+### Tracking comparison (joint corners: 5 MOS x 3 resistor corners x 3 temperatures, per supply)
+
+Source: `verification/sim/results/track.csv` (`accept.py track`). "track": iref = 0.75 V across a 150 kOhm ppolyf_u_1k_6p0 of the same corner and temperature; "ideal": 5 uA. Range over the 45 joint corners, and the spread (max - min) / mean.
+
+| DVDD | iref | gain | BW (MHz) | PM (deg) | I_Q (uA) | linear range, vref 1.0 V (V) | spread BW / PM / I_Q |
+|---|---|---|---|---|---|---|---|
+| 3.0 | track | 0.4951 .. 0.5 | 1.33 .. 2.99 | 69.7 .. 80.4 | 139 .. 295 | 0.31 .. 1.69 | 78 % / 14 % / 75 % |
+| 3.0 | ideal | 0.4963 .. 0.5 | 1.41 .. 2.99 | 68.7 .. 81.5 | 191 .. 205 | 0.35 .. 1.65 | 76 % / 17 % / 7 % |
+| 3.3 | track | 0.4952 .. 0.5 | 1.33 .. 2.99 | 70.0 .. 80.6 | 146 .. 302 | 0.05 .. 1.89 | 78 % / 14 % / 73 % |
+| 3.3 | ideal | 0.4963 .. 0.5 | 1.41 .. 2.99 | 69.0 .. 81.6 | 197 .. 212 | 0.17 .. 1.87 | 76 % / 17 % / 8 % |
+
+### Tracking with three references (joint corners: 5 MOS x 3 resistor corners x 3 temperatures, vref 1.0 V)
+
+Sources: `track_oa.csv` (oa: the slot's Oguey-Aebischer core + bias_dist_pd leg, g2-slot, its own supply current not counted), `track.csv` (stand-in: 0.75 V across a 150 kOhm unit resistor; ideal: 5 uA). Limits at 3.3 V: I_Q 150 .. 300 uA, ring <= 400 uA, gain 0.49 .. 0.51, BW >= 1 MHz, PM >= 60 deg.
+
+| DVDD | iref | I_Q (uA) | ring (uA) | class-AB floor (uA) | gain | BW (MHz) | PM (deg) |
+|---|---|---|---|---|---|---|---|
+| 3.0 | oa | 160 .. 246 | 241 .. 360 | 59 .. 121 | 0.4948 .. 0.5 | 1.41 .. 2.99 | n/a |
+| 3.0 | stand-in | 139 .. 295 | 212 .. 425 | 49 .. 157 | 0.4951 .. 0.5 | 1.33 .. 2.99 | 69.7 .. 80.4 |
+| 3.0 | ideal | 191 .. 205 | 285 .. 301 | 77 .. 94 | 0.4963 .. 0.5 | 1.41 .. 2.99 | 68.7 .. 81.5 |
+| 3.3 | oa | 169 .. 252 | 252 .. 367 | 65 .. 125 | 0.4949 .. 0.5 | 1.41 .. 2.99 | n/a |
+| 3.3 | stand-in | 146 .. 302 | 219 .. 434 | 53 .. 163 | 0.4952 .. 0.5 | 1.33 .. 2.99 | 70.0 .. 80.6 |
+| 3.3 | ideal | 197 .. 212 | 293 .. 310 | 83 .. 99 | 0.4963 .. 0.5 | 1.41 .. 2.99 | 69.0 .. 81.6 |
+| 5.0 | oa | 197 .. 278 | 285 .. 397 | 82 .. 141 | 0.4948 .. 0.5 | 1.41 .. 2.99 | n/a |
+
 ### Miller capacitors over the linear output range (tt, 27 C, vref 1.0 V; `scripts/cmiller.py`, `results/cmiller.json`)
 
 | DVDD | pad range (V) | CMA min / at vd = 0 / max (pF) | CMB min / at vd = 0 / max (pF) |
 |---|---|---|---|
-| 3.0 | 0.05 .. 1.95 | 0.713 / 0.845 / 0.860 | 0.306 / 0.771 / 0.850 |
+| 3.0 | 0.04 .. 1.97 | 0.707 / 0.845 / 0.860 | 0.263 / 0.771 / 0.851 |
 | 3.3 | 0.02 .. 2.01 | 0.763 / 0.853 / 0.862 | 0.183 / 0.770 / 0.852 |
-| 5.0 | 0.01 .. 2.00 | 0.859 / 0.862 / 0.862 | 0.173 / 0.769 / 0.851 |
-| 5.5 | 0.01 .. 2.00 | 0.861 / 0.862 / 0.862 | 0.172 / 0.768 / 0.851 |
+| 5.0 | 0.01 .. 2.00 | 0.859 / 0.862 / 0.862 | 0.173 / 0.769 / 0.852 |
+| 5.5 | 0.01 .. 2.00 | 0.861 / 0.862 / 0.862 | 0.172 / 0.769 / 0.851 |
 

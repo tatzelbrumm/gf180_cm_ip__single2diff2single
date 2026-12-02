@@ -34,10 +34,12 @@ HEADER = f"""# SPDX-FileCopyrightText: 2026 Christoph Maier
 # probe_in hold the ngspice vectors; their defaults name the ideal model's sources. The design session sets them to
 # its own devices (for example @m.xdut.xout.m0[id]; the PDK's fets are subcircuits, so the name has the form
 # @m.xdut.<path>.<instance>.m0[id]) in default_conditions below or in gen_deck.py.
+# Here: one finger each (@m.xdut.xpad.xmp0.m0[id], @m.xdut.xpad.xmn0.m0[id]) times probe_kp = 10, probe_kn = 6 (the
+# templates multiply; default 1). The ideal / wrong models need probe_ip / probe_in back on their sources and k = 1.
 #
 # Supplies: vdd = the ring DVDD (3.0 / 3.3 V group with the IHP limits; 5.0 / 5.5 V group with voltage ranges and
 # supply currents scaled by 5.0/3.3 = {S:.3f}, marked PROPOSED); vddio = the pad's VDD (3.3 V, always on).
-# Default load 1 kOhm to vterm = vref = 1.65 V, parallel 100 pF (IHP); at 5.0 V the drive test uses vref = vterm =
+# Default load 1 kOhm to vterm = vref = 1.12 V (g2-output-pad, 2026-12-01: the slot's vcm 1.12 V; was 1.65 V of IHP), parallel 100 pF; at 5.0 V the drive test uses vref = vterm =
 # 2.5 V and vd = +-4.55 V (scaled, PROPOSED). The slot's vref for this pad is its vcm (1.2 ... 1.6 V, g2-slot
 # INTERFACE.md); range_params reports the pad over vref.
 # Corners (common rules): corner_mos typical ff ss sf fs; corner_r typical ff ss; temp -40 27 125 C, joint with the
@@ -78,9 +80,9 @@ def deck():
         "default_conditions": {
             "vdd": cond("Ring supply DVDD", "DVDD", 3.3, "V"),
             "vddio": cond("Pad 3.3 V supply VDD", "VDD", 3.3, "V"),
-            "v_ref": cond("Output reference", "Vref", 1.65, "V"),
-            "vicm": cond("Input common mode", "Vicm", 1.65, "V"),
-            "vterm": cond("Load termination voltage", "Vterm", 1.65, "V"),
+            "v_ref": cond("Output reference", "Vref", 1.12, "V"),
+            "vicm": cond("Input common mode", "Vicm", 1.12, "V"),
+            "vterm": cond("Load termination voltage", "Vterm", 1.12, "V"),
             "rload": cond("Load resistance", "Rload", 1000, "Ω"),
             "cload": cond("Load capacitance", "Cload", 1e-10, "F"),
             "corner_mos": cond("MOS corner", "Corner MOS", "typical"),
@@ -103,6 +105,10 @@ def deck():
             "venb0": cond("en_3v3_b before 1 us", "enb0", 0, "V"),
             "probe_ip": cond("ngspice vector: drain current of the PMOS output device", "probe P", "@m.xdut.xpad.xmp0.m0[id]"),
             "probe_in": cond("ngspice vector: drain current of the NMOS output device", "probe N", "@m.xdut.xpad.xmn0.m0[id]"),
+            # one finger per probe (a probe must be ONE saved vector); the multipliers give the totals: the pad has
+            # 10 equal PMOS output fingers (on gate a) and 6 equal NMOS output fingers (on gate b), DEVICES.md
+            "probe_kp": cond("multiplier of probe_ip (number of equal PMOS output fingers)", "k P", 10),
+            "probe_kn": cond("multiplier of probe_in (number of equal NMOS output fingers)", "k N", 6),
         },
         "parameters": {},
     }
