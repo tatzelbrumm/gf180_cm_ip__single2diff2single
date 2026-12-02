@@ -164,3 +164,8 @@ l1-logic-macros offered a weaker leaker (options a/b); I recommended keeping the
 full fail-safe margin), coordinator: no circuit change. Merged migration (ls_up_fs now in macros/glue/ls_up_fs); glue include
 from there (sha 0cc6df19910921e1 unchanged), /var/tmp symbol path dropped; sheets 47 / 0 with the temp dir moved away (c01c63b).
 Standing by.
+
+**08:50 Deck fallback fix.** Merged migration (460b72b, g1-test-decks fallback fix). Reran en_ctrl and pad_ref_rb on the
+g2slot model: en_ctrl 12 / 3, rows identical; pad_ref_rb 38 / 7, same rows, values moved because the committed summary was
+stale (a8a66e1, before the vcm recentring and v4): vcm 1.088 .. 1.149 V. Round trip: no g2slot model (DUT = both pads).
+SUMMARY 4a and 7.2 (db161f0).
