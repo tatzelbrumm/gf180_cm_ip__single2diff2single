@@ -8,7 +8,7 @@ Session `session_01XU3KH9tDeSTYVyEJmYgyyg`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 09:37; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 09:58; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -6186,7 +6186,7 @@ cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; 
 
 Round trip 8/8, the sheet generator leaves the tree clean, and the typical DC check reproduces exactly. Updating RUNLOG and chat log, then reporting.
 
-*[RUNLOG, chat log export, push notes (in the cloud container).]*
+*[RUNLOG, chat log export, push notes (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -6201,6 +6201,267 @@ cd /home/user/sudel; cat >> sudelbuecher/logs/migration/g2-input-pad/RUNLOG.md <
   (deck_v5/clampcheck.txt). Committed a3435f9. Round trip 8/8 and dc.py 3.3 typical reproduce after the merge.
 E
 T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg claude-opus-5-5 | tail -1; sed -i 's/cm\.hardware/<email-local-part>/g' $T; grep -c "cm\.hardware\|@gmail\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: deck rerun after the iref clamp, clamp check on the design; chatlog export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I mistakenly sent a one-word test message ("placeholder") to this session's own id instead of the coordinator's. It goes nowhere else and needs no action. Sending the real report to the coordinator:
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I merged `migration` and reran the deck. Results on the design side are unchanged: 86 of 92 rows pass. The extracted-layout enable test now passes, thanks to g1-test-decks' new limit on the iref source (the "iref compliance clamp"). The coordinator has the counts and my acceptance commands.
+
+| Run | Groups | Result |
+| --- | --- | --- |
+| design | all except enable and step | 77 pass, 6 fail, 0 errors |
+| `lincap` | enable, step | 9 of 9 pass |
+| `pexlincap` (extracted layout) | enable, step | 9 of 9 pass: enable time 1.06–1.60 µs, common-mode glitch −0.12 to +0.52 V |
+
+- **The six fails** are the same input-window limit questions at the deck's fixed vcm of 1.2 V, not circuit faults.
+- **The fault test** now gives a sensible 2.5–4.7 mA where it reported kiloamps, because the deck puts 1 kΩ in series with the pad.
+- **The iref clamp doesn't remove the simulator problem on the design.** On the design with the MOS load caps, all 18 enable conditions now stop within the first nanosecond ("Timestep too small"). None of the 36 step-test conditions finished in 15 minutes. So enable and step on the design still run with linear load caps (`lincap`), and SUMMARY.md says so.
+- **The merge left the existing checks intact:** the schematic round trip still matches 8 of 8 sheets, and the typical DC check gives the same numbers as before.
+
+**Pushed:**
+- **`claude/g2-input-pad`** at `a3435f9`: the merge, the new results and the updated SUMMARY.md.
+- **`sudel_buecher`**: the notes in `logs/migration/g2-input-pad/deck_v5/`, the RUNLOG entry and the re-exported chat log, with the email fragment still redacted.
+
+**Acceptance commands sent to the coordinator**, each with expected numbers:
+- **Back-annotation (`ccb79c2`):** the schematic round trip, the typical checks, the phase margin over corners, and optionally the Monte Carlo.
+- **Deck:** regenerate the linear-cap netlists, then the three runs above. The note says not to run enable or step on the design model.
+
+I also sent a stray one-word test message ("placeholder") to this session's own id instead of the coordinator's. It reached no one else and needs no action.
+
+## Turn 29 — 2026-12-02 09:37
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The only new message was my own stray "placeholder" test, sent from this session to itself; it needs no action. Nothing else is pending. I'm waiting for the coordinator to rerun my acceptance commands and merge `claude/g2-input-pad`.
+
+## Turn 30 — 2026-12-02 09:45
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator reran my acceptance commands, reproduced every result exactly, and merged `claude/g2-input-pad` into `migration`.
+
+Next, once the coordinator merges g1-test-decks' fallback fix and tells me, I rerun the deck groups it changes (range, track, ac, enable) on my design. Until then I'm standing by.
+
+## Turn 31 — 2026-12-02 09:47
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Merge migration with fallback fix, save previous results (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git status --short | head -3; git fetch -q origin migration && git merge --no-edit FETCH_HEAD 2>&1 | tail -2; git log --oneline -3 | cat; git diff HEAD~1 --stat -- scripts/acceptance macros/gf180mcu_IOPadSingle2Diff | cat | tail -20; A=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results; mkdir -p /var/tmp/prev_results; cp -r $A/design $A/lincap $A/pexlincap /var/tmp/prev_results/
+```
+
+</details>
+
+*[Show what changed for this macro since a3435f9 (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git log --oneline -1 a3435f9..HEAD | cat; git diff a3435f9 HEAD --stat -- macros/gf180mcu_IOPadSingle2Diff scripts/acceptance | cat | tail -25; git status -sb | head -1
+```
+
+</details>
+
+The merge is a fast-forward. It changes the ac, enable, range and track templates. Rerunning those groups (plus `ac_mm`, which uses the ac template too):
+
+*[Map deck groups to templates (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -l "tb_ac\b\|tb_ac.sch\|template.*tb_ac" macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml >/dev/null; grep -nE "_params:|tb_[a-z_]+" macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml | grep -oE "^[0-9]+:  [a-z0-9_]+_params:|tb_[a-z_]+\.(sch|spice)" | paste - - | head -20
+```
+
+</details>
+
+To keep each summary complete, I'm rerunning all 17 design groups (about 6 min) plus enable and step on `lincap` and `pexlincap`, not only the changed groups.
+
+*[Rerun deck after fallback fix (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; export PDK_ROOT=/foss/pdks PDK=gf180mcuD; D=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml; for m in lincap pexlincap; do s=$SECONDS; timeout 1800 python3 scripts/acceptance/run_deck.py $D --model $m -p enable_params tran_params -j 4 > /var/tmp/deck5_$m.log 2>&1; echo "$m exit $? after $((SECONDS-s)) s"; done; s=$SECONDS; timeout 3600 python3 scripts/acceptance/run_deck.py $D --model design -p dc_3v3_params dc_5v0_params dc_iref_params range_params window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params -j 4 > /var/tmp/deck5_design.log 2>&1; echo "design exit $? after $((SECONDS-s)) s"
+```
+
+</details>
+
+*[Wait for all three deck runs (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+F=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/tasks/bjvu5zi8i.output; until grep -q "design exit" $F; do sleep 20; done; cat $F
+```
+
+</details>
+
+*[Compare new deck results with previous (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results; for m in design lincap pexlincap; do echo "$m: pass $(grep -c 'Pass ✅' $m/summary.md) fail $(grep -c 'Fail ❌' $m/summary.md) error $(grep -c 'Error ❗' $m/summary.md)"; done; python3 - <<'E'
+def rows(f):
+    out=[]
+    for l in open(f):
+        if l.startswith('|') and ('✅' in l or '❌' in l or '❗' in l or 'Skip' in l):
+            c=[x.strip() for x in l.split('|')]
+            out.append((c[1],c[5],c[7],c[9],c[10]))
+    return out
+for m in ['design','lincap','pexlincap']:
+    a=rows('/var/tmp/prev_results/%s/summary.md'%m); b=rows('%s/summary.md'%m)
+    assert len(a)==len(b),(m,len(a),len(b))
+    for x,y in zip(a,b):
+        if x!=y: print(m,'|',y[0][:55],'| was',x[1:],'| now',y[1:])
+E
+cd ..; for f in results/design/parameters/*.md results/lincap/parameters/*.md results/pexlincap/parameters/*.md; do g=/var/tmp/prev_results/${f#results/}; cmp -s $f $g || echo "changed: $f"; done
+```
+
+</details>
+
+Only one row changed: the 5 V input-range low end, worst case 0.310 → 0.758 V. Looking at which conditions changed:
+
+*[Diff window_5v0 table and range template (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; diff /var/tmp/prev_results/design/parameters/window_5v0_params.md results/design/parameters/window_5v0_params.md; head -4 results/design/parameters/window_5v0_params.md; git diff a3435f9 HEAD -- templates/src/tb_range.tb | head -50
+```
+
+</details>
+
+*[Inspect the changed window_5v0 condition (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; R=$(ls -d _work/design/runs/RUN_* | tail -1)/parameters/window_5v0_params/run_05; grep -hE "v_ref|vdd|corner|temp|v_cm" $R/conditions.yaml | tr '\n' ' '; echo; grep -E "^\.?dc |^Vu|^Vpad|u |meas dc|^let" $R/tb_range.spice | head -20; grep -iE "ulo|uhi|vin_|error|warn|fail" $R/ngspice_stdout.out $R/ngspice_stderr.out | grep -v "Pd_max\|IKR" | head
+```
+
+</details>
+
+*[Print the error near the sweep start (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; R=$(ls -d _work/design/runs/RUN_* | tail -1)/parameters/window_5v0_params/run_05; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/w5; rm -rf $S; cp -r $R $S; cd $S; sed -i 's|^let nlast = length(err) - 1|let nlast = length(err) - 1\nprint v(u)[0] err[0] v(u)[1] err[1] v(u)[2] err[2] v(u)[3] err[3] v(u)[5] err[5] v(u)[10] err[10] v(u)[30] err[30] v(u)[60] err[60]|' tb_range.spice; timeout 300 ngspice -b tb_range.spice 2>/dev/null | grep -E "^v\(u\)|^err" | head -20
+```
+
+</details>
+
+*[Locate window_5v0 row in SUMMARY (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -n "window_5v0 (proposed limits)" docs/migration/g2-input-pad/SUMMARY.md
+```
+
+</details>
+
+*[Update SUMMARY, save notes, commit and push (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'E'
+p='docs/migration/g2-input-pad/SUMMARY.md'
+s=open(p).read()
+old='| Input range low / high, window_5v0 (proposed limits) | <= 0.152 / >= 1.515 V | 0.310 / 1.239 V | fixed vcm, window set by the output swing | replaced by +-0.35 V (coordinator) |'
+new='| Input range low / high, window_5v0 (proposed limits) | <= 0.152 / >= 1.515 V | 0.758 (template artifact, see below; otherwise 0.310) / 1.239 V | fixed vcm, window set by the output swing | replaced by +-0.35 V (coordinator) |'
+assert old in s; s=s.replace(old,new)
+a=s.index('The common-mode phase margin fail of the first run is gone')
+add='''**Rerun after g1-test-decks' fallback fix** (migration 145d268, "a failed measure never reads as the best case"; same
+three commands, design 340 s, lincap 82 s, pexlincap 151 s): counts unchanged (design 77 / 6 / 0, lincap 9, pexlincap
+9); every per-condition table identical except one value: `window_5v0`, ff, 5.5 V, -40 C, Vin_min 0.000 -> 0.758 V.
+That is an artifact of the new template: the error crosses 1 mV inside the first sweep step (err 1.145 mV at
+u = -0.758 V, 0.964 mV at u = -0.748 V, printed by rerunning that run's `tb_range.spice` with a `print`, notes
+`deck_v5/fallback/`), so the true edge is u = -0.750 V (Vin_min = 0.008 V); `meas dc ulo when err=1m fall=last to=0`
+reports "out of interval" for a crossing in the first interval, and the fallback then sets the edge to the centre
+(u = 0). The row fails either way. Reported to g1-test-decks: interpolate between the first two points (or start the
+sweep one step lower) before falling back to the centre.
+
+'''
+s=s[:a]+add+s[a:]
+open(p,'w').write(s)
+E
+N=/home/user/sudel/sudelbuecher/logs/migration/g2-input-pad/deck_v5/fallback; mkdir -p $N; cp /var/tmp/deck5_*.log $N/; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/w5; cp $S/tb_range.spice $N/window_5v0_run05_tb_range_print.spice; (cd $S && timeout 300 ngspice -b tb_range.spice 2>&1 | grep -E "^v\(u\)|^err|ulo|uhi") > $N/window_5v0_run05_err.txt; cat $N/window_5v0_run05_err.txt | head -6; A=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results; git add docs/migration/g2-input-pad/SUMMARY.md $A/design $A/lincap $A/pexlincap; git status --short | head; git commit -q -m "g2-input-pad: deck rerun after g1-test-decks' fallback fix (migration 145d268)
+
+Counts unchanged: design 77 pass / 6 fail / 0 error, lincap 9, pexlincap 9.
+One value changed: window_5v0 ff 5.5 V -40 C Vin_min 0.000 -> 0.758 V, a
+template artifact (crossing inside the first sweep step not found by meas;
+fallback sets the centre). True edge Vin_min ~0.008 V. SUMMARY.md updated.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg" && git push origin claude/g2-input-pad 2>&1 | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+Pushed `b3fa81d`. Notes and chat log next, then the report.
+
+*[RUNLOG, chat log export, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; cat >> sudelbuecher/logs/migration/g2-input-pad/RUNLOG.md <<'E'
+- Coordinator accepted g2-input-pad by rerun and merged it. Then: g1-test-decks' fallback fix on migration (145d268);
+  merged (fast-forward to 460b72b), reran design (17 groups, 340 s), lincap and pexlincap enable+tran (82 / 151 s):
+  counts unchanged (77/6/0, 9, 9); all per-condition tables identical except window_5v0 run_05 (ff, 5.5 V, -40 C)
+  Vin_min 0.000 -> 0.758 V: template artifact, err crosses 1 mV inside the first sweep step (1.145 mV at u = -0.758,
+  0.964 mV at -0.748), meas "out of interval", fallback sets the centre. deck_v5/fallback/. Committed b3fa81d.
+E
+T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg claude-opus-5-5 | tail -1; sed -i 's/cm\.hardware/<email-local-part>/g' $T; grep -c "cm\.hardware\|@gmail\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: deck rerun after the fallback fix; chatlog export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1

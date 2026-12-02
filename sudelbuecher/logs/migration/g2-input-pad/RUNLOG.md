@@ -102,3 +102,8 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   window fails); fault 2 now 2.5 .. 4.7 mA. Design enable/tran with the clamp (--tag clampcheck, 15 min cap): enable
   18/18 abort in the first ns (Timestep too small, vcm#branch), tran 0/36 finished: cap_nmos_06v0 limit stands
   (deck_v5/clampcheck.txt). Committed a3435f9. Round trip 8/8 and dc.py 3.3 typical reproduce after the merge.
+- Coordinator accepted g2-input-pad by rerun and merged it. Then: g1-test-decks' fallback fix on migration (145d268);
+  merged (fast-forward to 460b72b), reran design (17 groups, 340 s), lincap and pexlincap enable+tran (82 / 151 s):
+  counts unchanged (77/6/0, 9, 9); all per-condition tables identical except window_5v0 run_05 (ff, 5.5 V, -40 C)
+  Vin_min 0.000 -> 0.758 V: template artifact, err crosses 1 mV inside the first sweep step (1.145 mV at u = -0.758,
+  0.964 mV at -0.748), meas "out of interval", fallback sets the centre. deck_v5/fallback/. Committed b3fa81d.
