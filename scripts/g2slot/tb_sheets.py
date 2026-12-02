@@ -104,9 +104,9 @@ write gf180_cm_ip__single2diff2single_tb_tran.raw
                "everything off and I(vdd_5v0) ~ 0 when disabled."],
         src={"V5": "\\{v5\\}", "V3": "\\{v3\\}", "Vddd": "\\{vddd\\}", "Vring": "\\{vring\\}",
              "Ven": "pulse(0 \\{v3\\} 2u 1u 1u 87u)", "Vin": "\\{vin\\}",
-             "Vd0": "pulse(0 \\{v3\\} 50u 1n 1n 20u)", "Vd1": "pulse(0 \\{v3\\} 30u 1n 1n 20u)",
-             "Vd2": "0", "Vd3": "pulse(0 \\{v3\\} 30u 1n 1n 60u)", "Vd4": "0", "Vd5": "0",
-             "Vd6": "pulse(0 \\{v3\\} 70u 1n 1n 20u)"},
+             "Vd0": "pulse(0 \\{v3\\} 50u 1u 1u 20u)", "Vd1": "pulse(0 \\{v3\\} 30u 1u 1u 20u)",
+             "Vd2": "0", "Vd3": "pulse(0 \\{v3\\} 30u 1u 1u 60u)", "Vd4": "0", "Vd5": "0",
+             "Vd6": "pulse(0 \\{v3\\} 70u 1u 1u 20u)"},
         ctrl=(r"""
 .param vring=3.3 vddd=3.3 v3=3.3 v5=3.3 vin=0.691 vterm=1.1
 .temp 27

@@ -1,4 +1,5 @@
 # xschemrc of the slot_16 top sheet (g2-slot)
+if {![info exists ::env(PDK_ROOT)]} { set ::env(PDK_ROOT) /foss/pdks }
 set PDK_ROOT $env(PDK_ROOT)
 # xschem's own generic symbols (devices/lab_pin.sym, ipin, opin, title, ...)
 append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library/devices
@@ -12,7 +13,12 @@ append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../bias_dist_pd/s
 append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../pad_ref_rb/schematic/xschem
 append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../s16_ctrl/schematic/xschem
 # glue library symbols (every macros/glue/<cell>/schematic/xschem, ls_up_fs included)
-proc append_xschem_library_path_unique {p} {global XSCHEM_LIBRARY_PATH; append XSCHEM_LIBRARY_PATH :$p}
+# the glue library rc needs env(PDK) (for the gf180mcu_as_sc_mcu7t3v3 symbols used inside std_nand2_2 / std_nor2_2) and
+# the project rcs' append_xschem_library_path_unique; set both only where the caller has not (standalone use of this rc)
+if {![info exists ::env(PDK)]} { set ::env(PDK) gf180mcuD }
+if {![llength [info commands append_xschem_library_path_unique]]} {
+  proc append_xschem_library_path_unique {p} {global XSCHEM_LIBRARY_PATH; append XSCHEM_LIBRARY_PATH :[file normalize $p]}
+}
 source [file dirname [info script]]/../../../glue/xschemrc_glue.tcl
 # full-path symbol references below macros/ (glue/<cell>/schematic/xschem/<cell>.sym)
 append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../..]

@@ -63,14 +63,14 @@ N 720 -270 720 -220 {lab=GND}
 C {devices/lab_pin.sym} 720 -1160 0 0 {name=l6
 sig_type=std_logic lab=enable}
 C {devices/vsource.sym} 900 -300 0 0 {name=Vd0
-value="pulse(0 \{v3\} 50u 1n 1n 20u)"}
+value="pulse(0 \{v3\} 50u 1u 1u 20u)"}
 N 900 -330 900 -1120 {lab=dig_in0}
 N 900 -1120 3120 -1120 {lab=dig_in0}
 N 900 -270 900 -220 {lab=GND}
 C {devices/lab_pin.sym} 900 -1120 0 0 {name=l7
 sig_type=std_logic lab=dig_in0}
 C {devices/vsource.sym} 1080 -300 0 0 {name=Vd1
-value="pulse(0 \{v3\} 30u 1n 1n 20u)"}
+value="pulse(0 \{v3\} 30u 1u 1u 20u)"}
 N 1080 -330 1080 -1080 {lab=dig_in1}
 N 1080 -1080 3120 -1080 {lab=dig_in1}
 N 1080 -270 1080 -220 {lab=GND}
@@ -84,7 +84,7 @@ N 1260 -270 1260 -220 {lab=GND}
 C {devices/lab_pin.sym} 1260 -1040 0 0 {name=l9
 sig_type=std_logic lab=dig_in2}
 C {devices/vsource.sym} 1440 -300 0 0 {name=Vd3
-value="pulse(0 \{v3\} 30u 1n 1n 60u)"}
+value="pulse(0 \{v3\} 30u 1u 1u 60u)"}
 N 1440 -330 1440 -1000 {lab=dig_in3}
 N 1440 -1000 3120 -1000 {lab=dig_in3}
 N 1440 -270 1440 -220 {lab=GND}
@@ -105,7 +105,7 @@ N 1800 -270 1800 -220 {lab=GND}
 C {devices/lab_pin.sym} 1800 -920 0 0 {name=l12
 sig_type=std_logic lab=dig_in5}
 C {devices/vsource.sym} 1980 -300 0 0 {name=Vd6
-value="pulse(0 \{v3\} 70u 1n 1n 20u)"}
+value="pulse(0 \{v3\} 70u 1u 1u 20u)"}
 N 1980 -330 1980 -880 {lab=dig_in6}
 N 1980 -880 3120 -880 {lab=dig_in6}
 N 1980 -270 1980 -220 {lab=GND}
