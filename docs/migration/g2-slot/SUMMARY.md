@@ -254,6 +254,15 @@ whatever the ramp's capacitive coupling left. The schematic's 'off at power-up' 
 agreement with g2-output-pad's extracted result. A keeper on that node is what defines it (table below: off at
 power-up and after 3.3 V loss in 14/14).
 
+**`en_ctrl` deck** (`run_deck.py .../en_ctrl.yaml --model g2slot -j 4`, `macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md`):
+13 pass / 2 fail (was 12 / 3). Better: vdd_5v0 static of the first block now passes (0.99 nA, was 1.19 uA: no leaker);
+delays pass (td_on <= 2.78 ns, td_off <= 3.29 ns). Unchanged fail: vdd_3v3 static 1.16 uA (`hv_inv_1`, case 2, limit
+proposed). **New fail: vdd_5v0 static up to 4.12 mA in case 4 (vdd_3v3 off, vdd_5v0 on)**, every corner at -40 C
+(63 uA .. 4.1 mA) and sf at 125 C (165 uA) (`parameters/pvt_params.md`). This is a DC solution: with vdd_3v3 off the
+latch's low node is held only by leakage, so its steady state is where the off-leakages balance; at -40 C that is
+near mid-supply and the next inverter cross-conducts. So without a keeper, a slot left with vdd_3v3 off and vdd_5v0
+on can drift into mA-level cross-conduction even if it powered up 'off'. The keeper defines that node.
+
 Single cell (`scripts/g2slot/keeper_cost.py N`, 7 corner / temperature points x vdd_5v0 3.0 / 5.5 V):
 
 | keeper on the 'off' node | static I(vdd_5v0) per **on** bit | vdd_3v3 lost while on | power-up, vdd_3v3 off | file |
