@@ -179,3 +179,12 @@ A failed measure never reads as the best case (swing/window edges, bandwidth/cro
 enable delays; all templates). Coordinator rerun: input pad deck `--model ideal` 92 pass / 0 fail, `--model wrong`
 89 / 3 (as reported). Design decks to rerun: input pad range/track/ac/enable, output pad track/ac/tran/enable,
 round trip ac/track/tran, enable control tran.
+
+## 2026-12-02 09:15 UTC: note on the l2-slot LVS acceptances (05:10 and later)
+
+l2-slot reported that its `slot_16` layout (`claude/l2-slot` b6599cd) does not match g2-slot's top netlist
+(`macros/slot_16/netlist/source/slot_16.spice`): s16_an_1_vref joined to vref instead of vcm, and the slot-level
+nfets XPDV / XPDR / XDO0..11 missing. Its LVS still said "match" because the LVS reference was written by the layout
+builder (`slot16_top.py`), not derived from g2-slot's netlist. So the 05:10 acceptance of `slot_16` / `s16_analog`
+LVS proved layout = builder reference only, not layout = design. Ordered: references generated mechanically from
+migration's netlists, script in the acceptance commands; coordinator reruns then. b6599cd not merged.
