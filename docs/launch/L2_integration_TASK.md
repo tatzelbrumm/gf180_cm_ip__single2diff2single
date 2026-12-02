@@ -46,7 +46,8 @@ kept ESD blocks are on the same nets as in the gutted pad (the check of `scripts
   into `macros/<macro>/layout/gds/` (what every Makefile target and the harness read). Template: the IHP repository
   `tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`, branch `claude/c4-replica-bias`, `macros/*/layout/klayout/` and
   `layout/gds/`; there the pads have no `layout/gds/` yet: here they get one.
-- **Wide pads: the `5LM_METAL_RAIL` structure** of the gutted pad is widened to enclose the whole width of the wide pad
-  (155 um for absorb=4,4); its height stays the same. Do this when finalizing the pad layout; check DRC, the rail
+- **Wide pads: the area enclosed by the `5LM_METAL_RAIL` structure** of the gutted pad is widened to the full pad
+  width (155 um for absorb=4,4); the rail itself stays as narrow as it is, and the height stays the same (owner,
+  03:20). The pad cell is then 155 um wide. Do this when finalizing the pad layout; check DRC, the rail
   extraction (one net per supply) and the harness's edge/abutment checks afterwards.
 - **Stretto / compaction pass** before finalizing (task method item 2): list each merge with the area saved.
