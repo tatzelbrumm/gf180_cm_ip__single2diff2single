@@ -50,27 +50,29 @@ C {devices/code_shown.sym} 1800 -460 0 0 {name=NGSPICE simulator=ngspice only_to
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-15 seed=CACE[CACE\{seed=12345\} + CACE\{iterations=0\}]
+* abstol 1e-12 (was 1e-15): deep-saturation points at -40 C had no operating point; results are mA
+.options savecurrents method=gear reltol=1e-4 abstol=1e-12 gmin=1e-15 seed=CACE[CACE\{seed=12345\} + CACE\{iterations=0\}]
 .option warn=1
 .control
 * ---- output range into rload to vterm at vd = +-vdbig, then the pad shorted to vterm (Rf = 1 mOhm)
 save v(pad) i(Vforce)
-* sweeps OUTWARD from vd = 0 in 0.1 V steps (was one step from -vdbig to +vdbig: the solver could settle on a spurious
-* saturated state, e.g. pad 0.06 V at vd = +vdbig; g2-output-pad, 2026-12-02). dc1 / dc3: positive, dc2 / dc4: negative
-dc Vd 0 CACE\{vdbig=3\} 0.1
-meas dc Vout_max find v(pad) at=CACE\{vdbig=3\}
+* sweeps OUTWARD from vd = 0 (was one step from -vdbig to +vdbig: the solver could settle on a spurious
+* saturated state, e.g. pad 0.06 V at vd = +vdbig; g2-output-pad, 2026-12-02), 30 steps; read at 0.999 vdbig so
+* that the end point is inside the sweep (a sweep that stops early fails the measure instead of reading a wrong point). dc1 / dc3: positive, dc2 / dc4: negative
+dc Vd 0 CACE\{vdbig=3\} CACE[CACE\{vdbig=3\}/30]
+meas dc Vout_max find v(pad) at=CACE[0.999*CACE\{vdbig=3\}]
 set s_vmax = $&Vout_max
-dc Vd 0 -CACE\{vdbig=3\} -0.1
-meas dc Vout_min find v(pad) at=-CACE\{vdbig=3\}
+dc Vd 0 -CACE\{vdbig=3\} -CACE[CACE\{vdbig=3\}/30]
+meas dc Vout_min find v(pad) at=-CACE[0.999*CACE\{vdbig=3\}]
 set s_vmin = $&Vout_min
 alter @Rf[resistance]=1m
-dc Vd 0 CACE\{vdbig=3\} 0.1
+dc Vd 0 CACE\{vdbig=3\} CACE[CACE\{vdbig=3\}/30]
 let isc = i(Vforce)
-meas dc Isc_src find isc at=CACE\{vdbig=3\}
+meas dc Isc_src find isc at=CACE[0.999*CACE\{vdbig=3\}]
 set s_isrc = $&Isc_src
-dc Vd 0 -CACE\{vdbig=3\} -0.1
+dc Vd 0 -CACE\{vdbig=3\} -CACE[CACE\{vdbig=3\}/30]
 let isc = i(Vforce)
-meas dc isnk find isc at=-CACE\{vdbig=3\}
+meas dc isnk find isc at=-CACE[0.999*CACE\{vdbig=3\}]
 let Isc_src = $s_isrc
 let Isc_snk = -isnk
 let Vout_max = $s_vmax
