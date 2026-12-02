@@ -33,7 +33,7 @@ SYMS = {
     "s16_ls5": (f"{xs.ROOT}/macros/s16_ctrl/netlist/source/s16_ctrl.spice", "s16_ctrl", None, {}, {},
                 "s16_ls5: 3.3 V -> vdd_5v0 shift with out / out_b (level_shift_5v)"),
     "gf180_cm_ip__single2diff2single": (f"{xs.ROOT}/netlist/source/gf180_cm_ip__single2diff2single.spice", "@top", None, {},
-                                        {"s16_an_0": "R", "s16_an_1": "R", **{f"dig_out{i}": "R" for i in range(12)}},
+                                        {"s16_an_0": "L", "s16_an_1": "R", **{f"dig_out{i}": "R" for i in range(12)}},
                                         "gf180_cm_ip__single2diff2single: project top, slot 16 with its two analog pads"),
     "slot_16": (f"{xs.ROOT}/macros/slot_16/netlist/source/slot_16.spice", "slot_16", None, {},
                 {**{p: "R" for p in ("s16_an_0_outp", "s16_an_0_outn", "s16_an_0_vcm", "s16_an_0_vref", "s16_an_0_iref",
@@ -44,7 +44,7 @@ SYMS = {
     "s16_ctrl": (f"{xs.ROOT}/macros/s16_ctrl/netlist/source/s16_ctrl.spice", "s16_ctrl", None, {}, {},
                  "s16_ctrl: enable, mode decode and switch matrix of slot 16"),
 }
-PITCH = {"slot_16": 40}   # pin spacing where 20 crowds the wires of the sheet that places the symbol
+PITCH = {"slot_16": 40, "gf180_cm_ip__single2diff2single": 40}   # pin spacing where 20 crowds the wires of the sheet that places the symbol
 SUPPLY_TOP = {"vdd", "vdd3", "vdd5", "vddh", "vdd5v0", "vddd", "vdd_3v3", "vdd_5v0"}
 SUPPLY_BOT = {"vss", "vssh", "vss5v0", "vss3v3", "vss_3v3", "vss_5v0"}
 OUTS = {"vpg", "vpc", "vcm", "vref", "ni", "vbp", "vbnc", "out", "out_b", "iout0", "iout1", "iout2", "ivcm_o",
