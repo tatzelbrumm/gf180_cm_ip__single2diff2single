@@ -98,6 +98,11 @@ if __name__ == "__main__":
         if name.startswith("V"):
             E.append(f"C {{vsource.sym}} {x0} {y0} 0 0 {{name={name} value=0 savecurrent=false}}")
             lab(x0, y0 - 30, t[1], 0); lab(x0, y0 + 30, t[2], 0)
+        elif "ppolyf_u_1k_6p0" in t:
+            kv = dict(re.findall(r"(\w+)=(\S+)", " ".join(t)))
+            E.append(f"C {{symbols/ppolyf_u_1k_6p0.sym}} {x0} {y0} 0 0 {{name=R{name[1:]} W={kv['r_width']} L={kv['r_length']} "
+                     f"model=ppolyf_u_1k_6p0 spiceprefix=X m=1}}")
+            lab(x0, y0 + 30, t[1], 0); lab(x0, y0 - 30, t[2], 0); lab(x0 - 20, y0, t[3], 0)  # symbol pin order M, P, B
         else:
             kv = dict(re.findall(r"(\w+)=(\S+)", " ".join(t)))
             E.append(f"C {{symbols/nfet_06v0.sym}} {x0} {y0} 0 0 {{name=M{name[1:]} L={kv['L']} W={kv['W']} nf={kv['nf']} "
