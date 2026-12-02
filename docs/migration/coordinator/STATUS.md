@@ -194,3 +194,16 @@ netlist: 86 of 92 rows pass; the 6 fails are the input window / INL at the deck'
 CM phase margin 70.9..79.2 deg now passes. Enable/tran from the linear-cap model (simulator limit). On the extracted
 netlist the enable test stalls / gives a non-physical -16.9 V: given to l2-input-pad. Fault 2 deck row (kA into the
 pad diode from an ideal source): note for g1-test-decks. `ls_up_fs` merged (05:58); g2-slot control rerun running.
+
+## Decision point 2 Dec 06:00 UTC — exists / missing (branch `migration`)
+
+| Part | Schematic (xschem, back-annotated) | Simulation / deck | Layout | Harness |
+| --- | --- | --- | --- | --- |
+| Input pad `gf180mcu_IOPadSingle2Diff` | exists (`claude/g2-input-pad`, not yet merged) | 86/92 rows pass; 6 = vcm item (owner) | **exists**, 155 um (4,4), DRC 0, LVS match | views + edge/abutment/frame LVS pass (`claude/h-harness`) |
+| Output pad `gf180mcu_IOPadDiff2Single` | exists incl. `en_delay` (`claude/g2-output-pad`) | all groups pass except drive (running) | **missing**: `claude/l2-output-pad` in LVS | dummy only |
+| Slot block under the art `s16_core` | exists (slot sheets) | typical + 120 corners on extracted | **exists**, DRC/LVS clean | — |
+| Bandgap `s16_bg`, bypass caps, bus resistors, straps | exists | corners on extracted | **exists** | — |
+| Slot control `s16_ctrl` (gate-level, 8 `ls_up_fs`, 10 xgates) | **exists** (merged 06:10) | en_ctrl passes except 2 static-current rows (owner) | **missing**: control row being laid out | — |
+| Slot top `slot_16.gds` with the art | — | — | exists without control row; check_box PASS | re-pin to real pads: scratch, after output pad |
+| Harness fork `wide-custom-pads(-cm)` | — | — | — | parse_config, edge and abutment checks fixed for wide pads |
+| Full harness run 7 (real pads) | — | — | — | **missing**: after the output pad |
