@@ -63,22 +63,8 @@ let IqP = CACE\{probe_kp=1\} * abs(CACE\{probe_ip\})
 set s_iref = $&Iref
 set s_iio = $&Iio
 set s_iqp = $&IqP
-* ---- gain and usable output swing (deviation from the small-signal line at most 10 mV) around pad = vref
-dc Vd -CACE\{vdbig=3\} CACE\{vdbig=3\} 0.01
-let vo = v(pad) - v(vref)
-meas dc vo0 find vo at=0
-meas dc vop find vo at=0.2
-meas dc vom find vo at=-0.2
-let Gain = (vop - vom)/0.4
-let err = abs(vo - vo0 - Gain*v(dp))
-let dlo = -CACE\{vdbig=3\}
-let dhi = CACE\{vdbig=3\}
-meas dc dlo when err=10m fall=last to=0
-meas dc dhi when err=10m rise=1 from=0
-let Swing = Gain*(dhi - dlo)
-set s_gain = $&Gain
-set s_swing = $&Swing
-* ---- bandwidth and equivalent phase margin
+* ---- bandwidth and equivalent phase margin, FIRST (from the initial operating point; after the DC sweeps the
+*      solver may settle the AC operating point on a spurious saturated state, g2-output-pad 2026-12-02)
 alter @Vd[acmag] = 1
 ac dec 50 1 1G
 let H = v(pad)
@@ -94,8 +80,38 @@ let fc = 1e12
 meas ac fc when Lm=1 fall=1
 meas ac lpc find Lp at=fc
 let PM_eq = 180 + lpc
+set s_f3db = $&f3dB
+set s_pm = $&PM_eq
+alter @Vd[acmag] = 0
+* ---- gain and usable output swing (deviation from the small-signal line at most 10 mV) around pad = vref
+* two half sweeps OUTWARD from vd = 0: a sweep that starts at -vdbig must find an operating point deep in output
+* saturation first, which fails for some designs and corners (g2-output-pad, 2026-12-02); from 0 every step starts
+* next to a converged solution. dc1 = negative half (0 -> -vdbig), dc2 = positive half (0 -> +vdbig).
+dc Vd 0 -CACE\{vdbig=3\} -0.01
+let von = v(pad) - v(vref)
+meas dc vom find von at=-0.2
+set s_vom = $&vom
+dc Vd 0 CACE\{vdbig=3\} 0.01
+let vo = v(pad) - v(vref)
+meas dc vo0 find vo at=0
+meas dc vop find vo at=0.2
+let Gain = (vop - $s_vom)/0.4
+set s_gain = $&Gain
+set s_vo0 = $&vo0
+let err = abs(vo - vo0 - Gain*v(dp))
+let dhi = CACE\{vdbig=3\}
+meas dc dhi when err=10m rise=1
+set s_dhi = $&dhi
+setplot dc1
+let errn = abs(v(pad) - v(vref) - $s_vo0 - $s_gain*v(dp))
+let dlo = -CACE\{vdbig=3\}
+meas dc dlo when errn=10m rise=1
+let Swing = $s_gain*($s_dhi - dlo)
+set s_swing = $&Swing
 let Gain = $s_gain
+let f3dB = $s_f3db
 let Swing = $s_swing
+let PM_eq = $s_pm
 let Iio = $s_iio
 let IqP = $s_iqp
 let Iref = $s_iref
