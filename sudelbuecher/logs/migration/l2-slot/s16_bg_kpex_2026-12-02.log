@@ -1,0 +1,1274 @@
+──────────────────────────── Command line arguments ────────────────────────────
+/usr/local/bin/kpex extract --pdk gf180mcuD --cell s16_bg --gds                 
+/home/user/gf180_cm_ip__single2diff2single/macros/s16_bg/layout/klayout/s16_bg.g
+ds --schematic                                                                  
+/home/user/gf180_cm_ip__single2diff2single/macros/s16_bg/netlist/source/s16_bg.c
+dl --2.5D --mode CC --out_dir                                                   
+/home/user/gf180_cm_ip__single2diff2single/macros/s16_bg/verification/pex/kpex  
+--out_spice                                                                     
+/home/user/gf180_cm_ip__single2diff2single/macros/s16_bg/verification/pex/s16_bg
+_kpex25d_CC.spice                                                               
+───────────────────────────────── Input Layout ─────────────────────────────────
+[04:44:21] INFO     GDS input file passed, running in LVS mode   kpex_cli.py:598
+[04:44:21] INFO     Found cell s16_bg in GDS                     kpex_cli.py:623
+                    /home/user/gf180_cm_ip__single2diff2single/m                
+                    acros/s16_bg/layout/klayout/s16_bg.gds (only                
+                    top cell)                                                   
+──────────────────────────────── Tool versions ─────────────────────────────────
+Tool     Found    Effective range                                               
+KLayout  0.30.12  >=0.30.1,>=0.30.2,>=0.30.3                                    
+──────────────────────────────── Prepare LVSDB ─────────────────────────────────
+[04:44:21] INFO     Cache miss: there is no cached LVSDB        kpex_cli.py:1198
+/home/user/gf180_cm_ip__single2diff2single/macros/s16_bg/verification/pex/kpex/.
+kpex_cache/gf180mcuD/home/user/gf180_cm_ip__single2diff2single/macros/s16_bg/lay
+out/klayout/s16_bg.gds/s16_bg.lvsdb.gz                                          
+────────────────────────── Calling KLayout LVS script ──────────────────────────
+klayout -b -r                                                                   
+/usr/local/lib/python3.13/dist-packages/klayout_pex/pdk/gf180mcuD/libs.tech/kpex
+/gf180mcu.lvs -rd                                                               
+input=/home/user/gf180_cm_ip__single2diff2single/macros/s16_bg/layout/klayout/s1
+6_bg.gds -rd                                                                    
+report=/home/user/gf180_cm_ip__single2diff2single/macros/s16_bg/verification/pex
+/kpex/s16_bg__s16_bg/s16_bg.lvsdb.gz -rd                                        
+target_netlist=/home/user/gf180_cm_ip__single2diff2single/macros/s16_bg/verifica
+tion/pex/kpex/s16_bg__s16_bg/s16_bg_extracted.cir -rd                           
+schematic=/home/user/gf180_cm_ip__single2diff2single/macros/s16_bg/netlist/sourc
+e/s16_bg.cdl -rd thr=22 -rd run_mode=deep -rd spice_net_names=true -rd          
+spice_comments=false -rd scale=false -rd schematic_simplify=false -rd           
+net_only=false -rd top_lvl_pins=true -rd combine=false -rd combine_devices=false
+-rd purge=false -rd purge_nets=false -rd no_simplify=true -rd verbose=false     
+/home/user/gf180_cm_ip__single2diff2single/macros/s16_bg/verification/pex/kpex/s
+16_bg__s16_bg/s16_bg_lvs.log                                                    
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Starting running GF180MCU   
+Klayout LVS runset on                                                           
+/home/user/gf180_cm_ip__single2diff2single/macros/s16_bg/layout/klayout/s16_bg.g
+ds                                                                              
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Ruby Version for klayout:   
+3.2.3                                                                           
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Loading database to memory  
+is complete.                                                                    
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : GF180MCU Klayout LVS runset 
+output at:                                                                      
+/home/user/gf180_cm_ip__single2diff2single/macros/s16_bg/verification/pex/kpex/s
+16_bg__s16_bg/s16_bg.lvsdb.gz                                                   
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Evaluate switches.          
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : schematic translate: false  
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Extracted netlist with net  
+names: true                                                                     
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Extracted netlist with      
+comments in details: false                                                      
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : LVS extracted netlist at:   
+/home/user/gf180_cm_ip__single2diff2single/macros/s16_bg/verification/pex/kpex/s
+16_bg__s16_bg/s16_bg_extracted.cir                                              
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Selected SIMPLIFY option:   
+false                                                                           
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Selected NET_ONLY option:   
+false                                                                           
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Selected CHECK_PORTS option:
+true                                                                            
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Selected TOP_LVL_PINS       
+option: true                                                                    
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Selected COMBINE option:    
+false                                                                           
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Selected PURGE option: false
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Selected PURGE_NETS option: 
+false                                                                           
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Selected IMPLICIT_CONNECT   
+option: false                                                                   
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Selected                    
+CONSIDER_DN_DW_FEATURES option: false                                           
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Verbose mode: false         
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : deep  mode is enabled.      
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : METAL_TOP Selected is 11K   
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : METAL_STACK Selected is 5LM 
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : POLY_RES Selected is 1k     
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : MIM Option selected: B      
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : MIM CAP selected: 2         
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Input schematic file:       
+/home/user/gf180_cm_ip__single2diff2single/macros/s16_bg/netlist/source/s16_bg.c
+dl                                                                              
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : Read in polygons from       
+layers.                                                                         
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : comp has 135 polygons       
+2026-12-02 04:44:23 +0000: Memory Usage (641540K) : dnwell has 0 polygons       
+2026-12-02 04:44:23 +0000: Memory Usage (642072K) : nwell has 13 polygons       
+2026-12-02 04:44:23 +0000: Memory Usage (642072K) : lvpwell has 0 polygons      
+2026-12-02 04:44:23 +0000: Memory Usage (642072K) : dualgate has 8 polygons     
+2026-12-02 04:44:23 +0000: Memory Usage (642072K) : poly2 has 228 polygons      
+2026-12-02 04:44:23 +0000: Memory Usage (642072K) : nplus has 27 polygons       
+2026-12-02 04:44:23 +0000: Memory Usage (642072K) : pplus has 73 polygons       
+2026-12-02 04:44:23 +0000: Memory Usage (642072K) : sab has 2 polygons          
+2026-12-02 04:44:23 +0000: Memory Usage (642072K) : esd has 0 polygons          
+2026-12-02 04:44:23 +0000: Memory Usage (642072K) : resistor has 2 polygons     
+2026-12-02 04:44:23 +0000: Memory Usage (642072K) : fhres has 0 polygons        
+2026-12-02 04:44:23 +0000: Memory Usage (642072K) : fusetop has 0 polygons      
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : fusewindow_d has 0 polygons 
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : polyfuse has 0 polygons     
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : mvsd has 0 polygons         
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : mvpsd has 0 polygons        
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : nat has 0 polygons          
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : comp_dummy has 0 polygons   
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : poly2_dummy has 0 polygons  
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : schottky_diode has 0        
+polygons                                                                        
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : zener has 0 polygons        
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : res_mk has 107 polygons     
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : opc_drc has 0 polygons      
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : ndmy has 0 polygons         
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : pmndmy has 0 polygons       
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : v5_xtor has 0 polygons      
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : cap_mk has 0 polygons       
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : mos_cap_mk has 0 polygons   
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : ind_mk has 0 polygons       
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : diode_mk has 0 polygons     
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : drc_bjt has 9 polygons      
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : lvs_bjt has 9 polygons      
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : mim_l_mk has 0 polygons     
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : latchup_mk has 0 polygons   
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : guard_ring_mk has 0 polygons
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : otp_mk has 0 polygons       
+2026-12-02 04:44:23 +0000: Memory Usage (642484K) : mtpmark has 0 polygons      
+2026-12-02 04:44:24 +0000: Memory Usage (642484K) : neo_ee_mk has 0 polygons    
+2026-12-02 04:44:24 +0000: Memory Usage (642484K) : sramcore has 0 polygons     
+2026-12-02 04:44:24 +0000: Memory Usage (642484K) : lvs_rf has 0 polygons       
+2026-12-02 04:44:24 +0000: Memory Usage (642484K) : lvs_drain has 0 polygons    
+2026-12-02 04:44:24 +0000: Memory Usage (642484K) : hvpolyrs has 0 polygons     
+2026-12-02 04:44:24 +0000: Memory Usage (642484K) : lvs_io has 0 polygons       
+2026-12-02 04:44:24 +0000: Memory Usage (642484K) : probe_mk has 0 polygons     
+2026-12-02 04:44:24 +0000: Memory Usage (642484K) : esd_mk has 0 polygons       
+2026-12-02 04:44:24 +0000: Memory Usage (642484K) : lvs_source has 0 polygons   
+2026-12-02 04:44:24 +0000: Memory Usage (642484K) : well_diode_mk has 0 polygons
+2026-12-02 04:44:24 +0000: Memory Usage (642908K) : ldmos_xtor has 0 polygons   
+2026-12-02 04:44:24 +0000: Memory Usage (642908K) : plfuse has 0 polygons       
+2026-12-02 04:44:24 +0000: Memory Usage (642908K) : efuse_mk has 0 polygons     
+2026-12-02 04:44:24 +0000: Memory Usage (642908K) : mcell_feol_mk has 0 polygons
+2026-12-02 04:44:24 +0000: Memory Usage (642908K) : ymtp_mk has 0 polygons      
+2026-12-02 04:44:24 +0000: Memory Usage (642908K) : dev_wf_mk has 0 polygons    
+Warning: Comp labels are ignored, as comp is not defined as a valid conductive  
+layer                                                                           
+2026-12-02 04:44:24 +0000: Memory Usage (642908K) : comp_label has 0 polygons   
+2026-12-02 04:44:24 +0000: Memory Usage (643336K) : poly2_label has 0 polygons  
+2026-12-02 04:44:24 +0000: Memory Usage (643336K) : mdiode has 0 polygons       
+2026-12-02 04:44:24 +0000: Memory Usage (643336K) : contact has 6340 polygons   
+2026-12-02 04:44:24 +0000: Memory Usage (643336K) : metal1_drawn has 615        
+polygons                                                                        
+2026-12-02 04:44:24 +0000: Memory Usage (643336K) : metal1_dummy has 0 polygons 
+2026-12-02 04:44:24 +0000: Memory Usage (643736K) : metal1_label has 15 polygons
+2026-12-02 04:44:24 +0000: Memory Usage (643736K) : metal1_slot has 0 polygons  
+2026-12-02 04:44:24 +0000: Memory Usage (643736K) : metal1_blk has 0 polygons   
+2026-12-02 04:44:24 +0000: Memory Usage (643736K) : metal1_res has 0 polygons   
+2026-12-02 04:44:24 +0000: Memory Usage (643736K) : via1 has 236 polygons       
+2026-12-02 04:44:24 +0000: Memory Usage (643736K) : metal2_drawn has 244        
+polygons                                                                        
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal2_dummy has 0 polygons 
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal2_label has 56 polygons
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal2_slot has 0 polygons  
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal2_blk has 0 polygons   
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal2_res has 0 polygons   
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : via2 has 97 polygons        
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal3_drawn has 133        
+polygons                                                                        
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal3_dummy has 0 polygons 
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal3_label has 10 polygons
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal3_slot has 0 polygons  
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal3_blk has 0 polygons   
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal3_res has 0 polygons   
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : via3 has 0 polygons         
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal4_drawn has 0 polygons 
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal4_dummy has 0 polygons 
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal4_label has 0 polygons 
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal4_slot has 0 polygons  
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal4_blk has 0 polygons   
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal4_res has 0 polygons   
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : via4 has 0 polygons         
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal5_drawn has 0 polygons 
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal5_dummy has 0 polygons 
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal5_label has 0 polygons 
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal5_slot has 0 polygons  
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal5_blk has 0 polygons   
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : metal5_res has 0 polygons   
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : pad has 0 polygons          
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : ubmpperi has 0 polygons     
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : ubmparray has 0 polygons    
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : ubmeplate has 0 polygons    
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : pr_bndry has 10 polygons    
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : border has 0 polygons       
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : isosub has 0 polygons       
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : Total no. of polygons in the
+design is 8369                                                                  
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : Starting GF180MCU LVS runset
+2026-12-02 04:44:24 +0000: Memory Usage (644144K) : Starting base layers        
+derivations                                                                     
+2026-12-02 04:44:24 +0000: Memory Usage (795256K) : Starting MOSFET DERIVATIONS 
+2026-12-02 04:44:24 +0000: Memory Usage (796068K) : Starting PMOS layers        
+DERIVATIONS                                                                     
+2026-12-02 04:44:24 +0000: Memory Usage (798104K) : Starting NMOS layers        
+DERIVATIONS                                                                     
+2026-12-02 04:44:24 +0000: Memory Usage (798104K) : Starting BJT DERIVATIONS    
+2026-12-02 04:44:24 +0000: Memory Usage (798104K) : Starting vnpn layers        
+DERIVATIONS                                                                     
+2026-12-02 04:44:24 +0000: Memory Usage (798104K) : Starting vpnp layers        
+DERIVATIONS                                                                     
+2026-12-02 04:44:25 +0000: Memory Usage (799716K) : Starting RESISTOR           
+DERIVATIONS                                                                     
+2026-12-02 04:44:25 +0000: Memory Usage (811120K) : Starting MIMCAP DERIVATIONS 
+2026-12-02 04:44:25 +0000: Memory Usage (811120K) : Starting MOSCAP DERIVATIONS 
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting MOS SAB DERIVATIONS
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting PMOS SAB           
+DERIVATIONS                                                                     
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting NMOS SAB           
+DERIVATIONS                                                                     
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting NMOS EFUSE         
+DERIVATIONS                                                                     
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting GF180 LVS          
+connectivity setup                                                              
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting GF180 LVS          
+connectivity setup (Inter-layer)                                                
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting GF180 LVS          
+connectivity setup (Global)                                                     
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting LVS MOSFET         
+CONNECTIONS                                                                     
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting LVS BJT CONNECTIONS
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting LVS MIMCAP         
+CONNECTIONS                                                                     
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting LVS RESISTOR       
+CONNECTIONS                                                                     
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting LVS EFUSE          
+CONNECTIONS                                                                     
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting GF180 LVS DEVICES  
+EXTRACTION                                                                      
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting MOSFET EXTRACTION  
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting PMOS EXTRACTION    
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Extracting 3.3V PMOS        
+transistor outside DNWEL                                                        
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Extracting 5V PMOS          
+transistor outside DNWELL                                                       
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Extracting 6V PMOS          
+transistor outside DNWELL                                                       
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Extracting 3.3V PMOS        
+transistor inside DNWELL as regular 3.3V PMOS transistor                        
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Extracting 5V PMOS          
+transistor inside DNWELL as regular 5V PMOS transistor                          
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Extracting 6V PMOS          
+transistor inside DNWELL as regular, no dw device                               
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Extracting LDPMOS transistor
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting NMOS EXTRACTION    
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : 3.3V NMOS transistor outside
+DNWELL                                                                          
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : 5V NMOS transistor outside  
+DNWELL                                                                          
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : 6V NMOS transistor outside  
+DNWELL                                                                          
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : 3.3V NMOS transistor inside 
+DNWELL as regular, non dw device                                                
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : 5V NMOS transistor inside   
+DNWELL as regular, non dw device                                                
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : 6V NMOS transistor inside   
+DNWELL, as regular, non dw device                                               
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Native Vt NMOS transistor   
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Extracting LDNMOS transistor
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting BJT EXTRACTION     
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting vnpn BJT EXTRACTION
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Extracting npn_10p00x10p00  
+BJT                                                                             
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Extracting npn_05p00x05p00  
+BJT                                                                             
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Extracting npn_00p54x16p00  
+BJT                                                                             
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Extracting npn_00p54x08p00  
+BJT                                                                             
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Extracting npn_00p54x04p00  
+BJT                                                                             
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Extracting npn_00p54x02p00  
+BJT                                                                             
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Starting vpnp BJT EXTRACTION
+2026-12-02 04:44:25 +0000: Memory Usage (806768K) : Extracting pnp_10p00x10p00  
+BJT                                                                             
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting pnp_05p00x05p00  
+BJT                                                                             
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting pnp_10p00x00p42  
+BJT                                                                             
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting pnp_05p00x00p42  
+BJT                                                                             
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Starting DIODE EXTRACTION   
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting diode_nd2ps_03v3 
+diode                                                                           
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting                  
+diode_nd2ps_03v3_dn diode as diode_nd2ps_03v3                                   
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting diode_nd2ps_06v0 
+diode                                                                           
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting                  
+diode_nd2ps_06v0_dn diode as diode_nd2ps_06v0                                   
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting diode_pd2nw_03v3 
+diode                                                                           
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting                  
+diode_pd2nw_03v3_dn diode as diode_pd2nw_03v3                                   
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting diode_pd2nw_06v0 
+diode                                                                           
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting                  
+diode_pd2nw_06v0_dn diode as diode_pd2nw_06v0                                   
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting diode_nw2ps_03v3 
+diode                                                                           
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting diode_nw2ps_06v0 
+diode                                                                           
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting diode_pw2dw_03v3 
+diode                                                                           
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting diode_pw2dw_06v0 
+diode                                                                           
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting diode_dw2ps_03v3 
+diode                                                                           
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting diode_dw2ps_06v0 
+diode                                                                           
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting sc_diode diode   
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Starting RESISTOR EXTRACTION
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting NPLUS_U device   
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting NPLUS_U_DW device
+as NPLUS_U                                                                      
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting PPLUS_U device   
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting PPLUS_U_DW device
+as PPLUS_U                                                                      
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting NPLUS_S device   
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting NPLUS_S_DW device
+NPLUS_S                                                                         
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting PPLUS_S device   
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting PPLUS_S_DW device
+as PPLUS_S                                                                      
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting NWELL device     
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting PWELL device     
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting NPOLYF_U SUB     
+device                                                                          
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting NPOLYF_U LVPWELL 
+device                                                                          
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting NPOLYF_U_DW      
+device NPOLYF_U                                                                 
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting PPOLYF_U SUB     
+device                                                                          
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting PPOLYF_U NWELL   
+device                                                                          
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting PPOLYF_U_DW      
+device as PPOLYF_U                                                              
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting NPOLYF_S SUB     
+device                                                                          
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting NPOLYF_S NWELL   
+device                                                                          
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting NPOLYF_S_DW      
+device as NPOLYF_S                                                              
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting PPOLYF_S SUB     
+device                                                                          
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting PPOLYF_S NWELL   
+device                                                                          
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting PPOLYF_S_DW      
+device as PPOLYF_S                                                              
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting PPOLYF_U_1K SUB  
+device                                                                          
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting PPOLYF_U_1K NWELL
+device                                                                          
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting PPOLYF_U_1K_DW   
+device as PPOLYF_U_1K                                                           
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting PPOLYF_U_1K_6p0  
+SUB device                                                                      
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting PPOLYF_U_1K_6p0  
+NWELL device                                                                    
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting                  
+PPOLYF_U_DW_1K_6p0_dw device as PPOLYF_U_DW_1k_6p0                              
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting RM1 device       
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting RM2 device       
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting RM3 device       
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting RM4 device       
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting TM11K device     
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Starting MIMCAP EXTRACTION  
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting cap_mim_2f0fF    
+device                                                                          
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Starting MOSCAP EXTRACTION  
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting cap_nmos_03v3    
+device                                                                          
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting cap_nmos_03v3_dn 
+device as cap_nmos_03v3                                                         
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting cap_pmos_03v3    
+device                                                                          
+2026-12-02 04:44:26 +0000: Memory Usage (806768K) : Extracting cap_pmos_03v3_dn 
+device as cap_pmos_03v3                                                         
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting cap_nmos_06v0    
+device                                                                          
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting cap_nmos_06v0_dn 
+device as cap_nmos_06v0                                                         
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting cap_pmos_06v0    
+device                                                                          
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting cap_pmos_06v0_dn 
+device as cap_pmos_06v0                                                         
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting cap_pmos_03v3_b  
+device                                                                          
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting cap_nmos_06v0_b  
+device                                                                          
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting cap_pmos_06v0_b  
+device                                                                          
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Starting MOS SAB EXTRACTION 
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Starting PMOS SAB EXTRACTION
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting 3.3V ESD PMOS    
+transistor outside DNWELL device                                                
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting 5V ESD PMOS      
+transistor outside DNWELL device                                                
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting 6V ESD PMOS      
+transistor outside DNWELL device                                                
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting 3.3V ESD PMOS    
+transistor inside DNWELL device, as regular, non dw device                      
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting 5V ESD PMOS      
+transistor inside DNWELL device as regular, non dw device                       
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting 6V ESD PMOS      
+transistor inside DNWELL device as regular, non dw device                       
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Starting NMOS SAB EXTRACTION
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting 3.3V ESD NMOS    
+transistor outside DNWELL device                                                
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting 5V ESD NMOS      
+transistor outside DNWELL device                                                
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting 6V ESD NMOS      
+transistor outside DNWELL device                                                
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting 3.3V ESD NMOS    
+transistor inside DNWELL device, as regular, non dw device                      
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting 5V ESD NMOS      
+transistor inside DNWELL device as regular, non dw device                       
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Extracting 6V ESD NMOS      
+transistor inside DNWELL device as regular, non dw device                       
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Starting EFUSE EXTRACTION   
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : Starting GF180 LVS          
+comparison section                                                              
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : LVS Total Run time 4.069052 
+seconds                                                                         
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) :                             
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                      
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) : ERROR : Netlists don't match
+2026-12-02 04:44:27 +0000: Memory Usage (806768K) :                             
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                                      
+────────────────────────────────────────────────────────────────────────────────
+[04:44:27] INFO     klayout LVS succeeded after 5.71s          lvs_runner.py:156
+[04:44:27] WARNING  The extraction leaves out these LVS   lvsdb_extractor.py:395
+                    layers, as the tech info doesn't know                       
+                    them:                                                       
+                      - contact (Contact): 900 of 6340                          
+                    shapes are not within                                       
+                    contact_nsd_con, contact_psd_con,                           
+                    contact_poly_con, contact_ntap_con,                         
+                    contact_ptap_con,                                           
+                    contact_ntap_dw_con,                                        
+                    contact_ptap_dw_con                                         
+─────────────────────── Non-empty layers in LVS database ───────────────────────
+[04:44:27] INFO     (35, 0) -> (via1)                           kpex_cli.py:1435
+[04:44:27] INFO     (32, 0) -> (nsd)                            kpex_cli.py:1435
+[04:44:27] INFO     (22, 244) -> (ptap)                         kpex_cli.py:1435
+[04:44:27] INFO     (31, 0) -> (psd)                            kpex_cli.py:1435
+[04:44:27] INFO     (22, 144) -> (ntap)                         kpex_cli.py:1435
+[04:44:27] INFO     (21, 0) -> (nwell_con)                      kpex_cli.py:1435
+[04:44:27] INFO     (30, 0) -> (poly2_con)                      kpex_cli.py:1435
+[04:44:27] INFO     (34, 0) -> (metal1_con)                     kpex_cli.py:1435
+[04:44:27] INFO     (36, 0) -> (metal2_con)                     kpex_cli.py:1435
+[04:44:27] INFO     (42, 0) -> (metal3_con)                     kpex_cli.py:1435
+[04:44:27] INFO     (38, 144) -> (via2_n_cap)                   kpex_cli.py:1435
+[04:44:27] INFO     (33, 4405) -> (contact_ptap_con)            kpex_cli.py:1435
+[04:44:27] INFO     (33, 4404) -> (contact_ntap_con)            kpex_cli.py:1435
+[04:44:27] INFO     (33, 4403) -> (contact_poly_con)            kpex_cli.py:1435
+[04:44:27] INFO     (33, 4402) -> (contact_psd_con)             kpex_cli.py:1435
+[04:44:27] INFO     (33, 4401) -> (contact_nsd_con)             kpex_cli.py:1435
+───────────────────────────── kpex/2.5D PEX Engine ─────────────────────────────
+─────────────────── kpex/2.5D extracted netlist (CSV format) ───────────────────
+Device;Net1;Net2;Capacitance [fF];Resistance [Ω]                                
+C1;$1;$20;3.925;                                                                
+C2;$1;$4;0.123;                                                                 
+C3;$1;$I42;0.032;                                                               
+C4;$1;$I78;0.001;                                                               
+C5;$1;$I79;0.001;                                                               
+C6;$1;vpc_bg;4.927;                                                             
+C7;$1;vpg_bg;0.314;                                                             
+C8;$1;vss;1.818;                                                                
+C9;$1;VSUBS;6.219;                                                              
+C10;$10;$16;0.252;                                                              
+C11;$10;$17;0.162;                                                              
+C12;$10;$18;0.18;                                                               
+C13;$10;$4;0.063;                                                               
+C14;$10;$7;0.0;                                                                 
+C15;$10;$8;14.41;                                                               
+C16;$10;$9;0.663;                                                               
+C17;$10;$I80;0.004;                                                             
+C18;$10;d0;0.023;                                                               
+C19;$10;d1;0.019;                                                               
+C20;$10;d2;0.283;                                                               
+C21;$10;ivcm;0.046;                                                             
+C22;$10;vdd;12.285;                                                             
+C23;$10;vpc_bg;0.139;                                                           
+C24;$10;vpcl;0.684;                                                             
+C25;$10;vpg_bg;1.613;                                                           
+C26;$10;vss;0.001;                                                              
+C27;$10;VSUBS;0.94;                                                             
+C28;$16;$17;0.655;                                                              
+C29;$16;$18;13.916;                                                             
+C30;$16;$20;0.284;                                                              
+C31;$16;$4;0.001;                                                               
+C32;$16;$8;0.263;                                                               
+C33;$16;$9;0.216;                                                               
+C34;$16;$I80;0.001;                                                             
+C35;$16;d0;0.164;                                                               
+C36;$16;d1;0.0;                                                                 
+C37;$16;d2;0.02;                                                                
+C38;$16;vdd;5.021;                                                              
+C39;$16;vpc_bg;0.585;                                                           
+C40;$16;vpcl;0.094;                                                             
+C41;$16;vpg_bg;12.126;                                                          
+C42;$16;vss;0.0;                                                                
+C43;$16;VSUBS;0.193;                                                            
+C44;$17;$18;13.934;                                                             
+C45;$17;$20;0.017;                                                              
+C46;$17;$4;0.009;                                                               
+C47;$17;$8;0.415;                                                               
+C48;$17;$9;13.673;                                                              
+C49;$17;$I80;0.001;                                                             
+C50;$17;d0;0.051;                                                               
+C51;$17;d1;0.145;                                                               
+C52;$17;d2;0.214;                                                               
+C53;$17;ivcm;0.402;                                                             
+C54;$17;vdd;3.937;                                                              
+C55;$17;vpc_bg;0.594;                                                           
+C56;$17;vpcl;0.116;                                                             
+C57;$17;vpg_bg;1.819;                                                           
+C58;$17;VSUBS;0.477;                                                            
+C59;$18;$20;0.011;                                                              
+C60;$18;$4;0.002;                                                               
+C61;$18;$8;0.295;                                                               
+C62;$18;$9;0.2;                                                                 
+C63;$18;$I80;0.001;                                                             
+C64;$18;d0;0.149;                                                               
+C65;$18;d1;0.115;                                                               
+C66;$18;d2;0.081;                                                               
+C67;$18;ivcm;0.015;                                                             
+C68;$18;vdd;3.829;                                                              
+C69;$18;vpc_bg;0.639;                                                           
+C70;$18;vpcl;0.049;                                                             
+C71;$18;vpg_bg;2.129;                                                           
+C72;$18;vss;0.0;                                                                
+C73;$18;VSUBS;0.272;                                                            
+C74;$19;$20;0.859;                                                              
+C75;$19;$22;0.019;                                                              
+C76;$19;$7;0.0;                                                                 
+C77;$19;bg5_b;1.542;                                                            
+C78;$19;vdd;1.3;                                                                
+C79;$19;vpg_bg;0.552;                                                           
+C80;$19;vss;2.264;                                                              
+C81;$19;VSUBS;6.885;                                                            
+C82;$20;$4;4.291;                                                               
+C83;$20;$7;0.351;                                                               
+C84;$20;$I21;0.0;                                                               
+C85;$20;$I22;0.0;                                                               
+C86;$20;$I23;0.0;                                                               
+C87;$20;$I24;0.0;                                                               
+C88;$20;$I25;0.0;                                                               
+C89;$20;bg5_b;0.742;                                                            
+C90;$20;d0;0.057;                                                               
+C91;$20;d1;0.062;                                                               
+C92;$20;d2;0.111;                                                               
+C93;$20;ivcm;0.132;                                                             
+C94;$20;vdd;0.695;                                                              
+C95;$20;vpc_bg;1.354;                                                           
+C96;$20;vpcl;0.0;                                                               
+C97;$20;vpg_bg;0.519;                                                           
+C98;$20;vss;12.152;                                                             
+C99;$20;VSUBS;19.426;                                                           
+C100;$22;bg5_b;0.972;                                                           
+C101;$22;vdd;0.508;                                                             
+C102;$22;VSUBS;2.55;                                                            
+C103;$4;$7;2.545;                                                               
+C104;$4;$8;0.112;                                                               
+C105;$4;$9;0.024;                                                               
+C106;$4;$I1;0.007;                                                              
+C107;$4;$I10;0.007;                                                             
+C108;$4;$I11;0.007;                                                             
+C109;$4;$I12;0.007;                                                             
+C110;$4;$I13;0.007;                                                             
+C111;$4;$I14;0.004;                                                             
+C112;$4;$I15;0.004;                                                             
+C113;$4;$I16;0.004;                                                             
+C114;$4;$I17;0.004;                                                             
+C115;$4;$I18;0.004;                                                             
+C116;$4;$I19;0.004;                                                             
+C117;$4;$I2;0.007;                                                              
+C118;$4;$I20;0.003;                                                             
+C119;$4;$I21;0.004;                                                             
+C120;$4;$I22;0.004;                                                             
+C121;$4;$I23;0.004;                                                             
+C122;$4;$I24;0.003;                                                             
+C123;$4;$I25;0.004;                                                             
+C124;$4;$I26;0.001;                                                             
+C125;$4;$I3;0.007;                                                              
+C126;$4;$I4;0.007;                                                              
+C127;$4;$I5;0.007;                                                              
+C128;$4;$I6;0.007;                                                              
+C129;$4;$I61;0.051;                                                             
+C130;$4;$I62;0.015;                                                             
+C131;$4;$I63;0.003;                                                             
+C132;$4;$I64;0.005;                                                             
+C133;$4;$I65;0.011;                                                             
+C134;$4;$I7;0.007;                                                              
+C135;$4;$I71;0.0;                                                               
+C136;$4;$I73;0.007;                                                             
+C137;$4;$I76;0.0;                                                               
+C138;$4;$I78;0.017;                                                             
+C139;$4;$I79;0.001;                                                             
+C140;$4;$I8;0.007;                                                              
+C141;$4;$I80;0.042;                                                             
+C142;$4;$I9;0.007;                                                              
+C143;$4;$I93;0.002;                                                             
+C144;$4;$I94;0.005;                                                             
+C145;$4;d2;0.001;                                                               
+C146;$4;ivcm;0.539;                                                             
+C147;$4;vdd;0.396;                                                              
+C148;$4;vpc_bg;2.312;                                                           
+C149;$4;vpcl;0.006;                                                             
+C150;$4;vpg_bg;0.366;                                                           
+C151;$4;vss;7.629;                                                              
+C152;$4;VSUBS;8.354;                                                            
+C153;$7;$I43;0.001;                                                             
+C154;$7;$I73;0.04;                                                              
+C155;$7;$I76;0.033;                                                             
+C156;$7;$I77;0.046;                                                             
+C157;$7;$I78;0.08;                                                              
+C158;$7;$I79;0.14;                                                              
+C159;$7;$I80;0.341;                                                             
+C160;$7;$I81;0.004;                                                             
+C161;$7;$I82;0.006;                                                             
+C162;$7;$I83;0.004;                                                             
+C163;$7;$I84;0.008;                                                             
+C164;$7;$I85;0.02;                                                              
+C165;$7;$I86;0.004;                                                             
+C166;$7;$I87;0.006;                                                             
+C167;$7;$I88;0.004;                                                             
+C168;$7;$I89;0.006;                                                             
+C169;$7;$I90;0.004;                                                             
+C170;$7;$I91;0.008;                                                             
+C171;$7;$I92;0.004;                                                             
+C172;$7;$I93;0.006;                                                             
+C173;$7;$I94;0.002;                                                             
+C174;$7;bg5_b;0.0;                                                              
+C175;$7;ivcm;0.149;                                                             
+C176;$7;vdd;0.675;                                                              
+C177;$7;vpc_bg;0.028;                                                           
+C178;$7;vpg_bg;0.709;                                                           
+C179;$7;vss;26.684;                                                             
+C180;$7;VSUBS;2.548;                                                            
+C181;$8;$9;14.932;                                                              
+C182;$8;$I80;0.003;                                                             
+C183;$8;d0;0.0;                                                                 
+C184;$8;d1;0.283;                                                               
+C185;$8;d2;0.0;                                                                 
+C186;$8;ivcm;0.004;                                                             
+C187;$8;vdd;4.297;                                                              
+C188;$8;vpc_bg;0.188;                                                           
+C189;$8;vpcl;0.551;                                                             
+C190;$8;vpg_bg;1.683;                                                           
+C191;$8;vss;0.002;                                                              
+C192;$8;VSUBS;0.443;                                                            
+C193;$9;$I80;0.002;                                                             
+C194;$9;d0;0.283;                                                               
+C195;$9;d1;0.0;                                                                 
+C196;$9;vdd;4.015;                                                              
+C197;$9;vpc_bg;0.168;                                                           
+C198;$9;vpcl;0.507;                                                             
+C199;$9;vpg_bg;1.676;                                                           
+C200;$9;vss;0.001;                                                              
+C201;$9;VSUBS;0.168;                                                            
+C202;$I1;$I14;0.001;                                                            
+C203;$I1;$I2;0.031;                                                             
+C204;$I1;ivcm;0.001;                                                            
+C205;$I1;vpc_bg;0.021;                                                          
+C206;$I1;vss;0.09;                                                              
+C207;$I1;VSUBS;0.526;                                                           
+C208;$I10;$I11;0.031;                                                           
+C209;$I10;$I22;0.001;                                                           
+C210;$I10;$I23;0.001;                                                           
+C211;$I10;$I9;0.031;                                                            
+C212;$I10;vpc_bg;0.021;                                                         
+C213;$I10;vss;0.058;                                                            
+C214;$I10;VSUBS;0.526;                                                          
+C215;$I11;$I12;0.031;                                                           
+C216;$I11;$I23;0.001;                                                           
+C217;$I11;$I24;0.001;                                                           
+C218;$I11;vpc_bg;0.021;                                                         
+C219;$I11;vss;0.058;                                                            
+C220;$I11;VSUBS;0.526;                                                          
+C221;$I12;$I13;0.031;                                                           
+C222;$I12;$I24;0.001;                                                           
+C223;$I12;$I25;0.001;                                                           
+C224;$I12;vpc_bg;0.021;                                                         
+C225;$I12;vss;0.059;                                                            
+C226;$I12;VSUBS;0.526;                                                          
+C227;$I13;$I25;0.001;                                                           
+C228;$I13;vpc_bg;0.021;                                                         
+C229;$I13;vss;0.091;                                                            
+C230;$I13;VSUBS;0.526;                                                          
+C231;$I14;$I15;0.031;                                                           
+C232;$I14;$I2;0.001;                                                            
+C233;$I14;ivcm;0.032;                                                           
+C234;$I14;vss;0.061;                                                            
+C235;$I14;VSUBS;0.526;                                                          
+C236;$I15;$I16;0.031;                                                           
+C237;$I15;$I2;0.001;                                                            
+C238;$I15;$I3;0.001;                                                            
+C239;$I15;vss;0.059;                                                            
+C240;$I15;VSUBS;0.526;                                                          
+C241;$I16;$I17;0.031;                                                           
+C242;$I16;$I3;0.001;                                                            
+C243;$I16;$I4;0.001;                                                            
+C244;$I16;vss;0.058;                                                            
+C245;$I16;VSUBS;0.526;                                                          
+C246;$I17;$I18;0.031;                                                           
+C247;$I17;$I4;0.001;                                                            
+C248;$I17;$I5;0.001;                                                            
+C249;$I17;vss;0.058;                                                            
+C250;$I17;VSUBS;0.526;                                                          
+C251;$I18;$I19;0.031;                                                           
+C252;$I18;$I5;0.001;                                                            
+C253;$I18;$I6;0.001;                                                            
+C254;$I18;vss;0.058;                                                            
+C255;$I18;VSUBS;0.526;                                                          
+C256;$I19;$I20;0.031;                                                           
+C257;$I19;$I6;0.001;                                                            
+C258;$I19;$I7;0.001;                                                            
+C259;$I19;vss;0.058;                                                            
+C260;$I19;VSUBS;0.526;                                                          
+C261;$I2;$I3;0.031;                                                             
+C262;$I2;vpc_bg;0.021;                                                          
+C263;$I2;vss;0.059;                                                             
+C264;$I2;VSUBS;0.526;                                                           
+C265;$I20;$I21;0.031;                                                           
+C266;$I20;$I7;0.001;                                                            
+C267;$I20;$I8;0.001;                                                            
+C268;$I20;vss;0.064;                                                            
+C269;$I20;VSUBS;0.526;                                                          
+C270;$I21;$I22;0.031;                                                           
+C271;$I21;$I8;0.001;                                                            
+C272;$I21;$I9;0.001;                                                            
+C273;$I21;vss;0.069;                                                            
+C274;$I21;VSUBS;0.526;                                                          
+C275;$I22;$I23;0.031;                                                           
+C276;$I22;$I9;0.001;                                                            
+C277;$I22;vss;0.069;                                                            
+C278;$I22;VSUBS;0.526;                                                          
+C279;$I23;$I24;0.031;                                                           
+C280;$I23;vss;0.069;                                                            
+C281;$I23;VSUBS;0.526;                                                          
+C282;$I24;$I25;0.031;                                                           
+C283;$I24;vss;0.072;                                                            
+C284;$I24;VSUBS;0.526;                                                          
+C285;$I25;vss;0.101;                                                            
+C286;$I25;VSUBS;0.526;                                                          
+C287;$I26;$I27;0.031;                                                           
+C288;$I26;$I61;0.001;                                                           
+C289;$I26;vpg_bg;0.023;                                                         
+C290;$I26;vss;0.067;                                                            
+C291;$I26;VSUBS;0.547;                                                          
+C292;$I27;$I28;0.031;                                                           
+C293;$I27;$I62;0.001;                                                           
+C294;$I27;vpg_bg;0.02;                                                          
+C295;$I27;vss;0.037;                                                            
+C296;$I27;VSUBS;0.547;                                                          
+C297;$I28;$I29;0.031;                                                           
+C298;$I28;$I61;0.001;                                                           
+C299;$I28;$I63;0.001;                                                           
+C300;$I28;vpg_bg;0.018;                                                         
+C301;$I28;vss;0.036;                                                            
+C302;$I28;VSUBS;0.547;                                                          
+C303;$I29;$I30;0.031;                                                           
+C304;$I29;$I62;0.001;                                                           
+C305;$I29;$I64;0.001;                                                           
+C306;$I29;vpg_bg;0.018;                                                         
+C307;$I29;vss;0.036;                                                            
+C308;$I29;VSUBS;0.547;                                                          
+C309;$I3;$I4;0.031;                                                             
+C310;$I3;vpc_bg;0.021;                                                          
+C311;$I3;vss;0.058;                                                             
+C312;$I3;VSUBS;0.526;                                                           
+C313;$I30;$I31;0.031;                                                           
+C314;$I30;$I65;0.001;                                                           
+C315;$I30;vpc_bg;0.001;                                                         
+C316;$I30;vpg_bg;0.018;                                                         
+C317;$I30;vss;0.036;                                                            
+C318;$I30;VSUBS;0.547;                                                          
+C319;$I31;$I32;0.031;                                                           
+C320;$I31;$I63;0.001;                                                           
+C321;$I31;$I66;0.001;                                                           
+C322;$I31;vpg_bg;0.018;                                                         
+C323;$I31;vss;0.036;                                                            
+C324;$I31;VSUBS;0.547;                                                          
+C325;$I32;$I33;0.031;                                                           
+C326;$I32;$I64;0.001;                                                           
+C327;$I32;$I67;0.001;                                                           
+C328;$I32;vpg_bg;0.018;                                                         
+C329;$I32;vss;0.036;                                                            
+C330;$I32;VSUBS;0.547;                                                          
+C331;$I33;$I34;0.031;                                                           
+C332;$I33;$I66;0.001;                                                           
+C333;$I33;$I68;0.001;                                                           
+C334;$I33;vpg_bg;0.018;                                                         
+C335;$I33;vss;0.036;                                                            
+C336;$I33;VSUBS;0.547;                                                          
+C337;$I34;$I35;0.031;                                                           
+C338;$I34;$I67;0.001;                                                           
+C339;$I34;$I69;0.001;                                                           
+C340;$I34;vpg_bg;0.018;                                                         
+C341;$I34;vss;0.036;                                                            
+C342;$I34;VSUBS;0.547;                                                          
+C343;$I35;$I36;0.031;                                                           
+C344;$I35;$I68;0.001;                                                           
+C345;$I35;$I70;0.001;                                                           
+C346;$I35;vpg_bg;0.018;                                                         
+C347;$I35;vss;0.036;                                                            
+C348;$I35;VSUBS;0.547;                                                          
+C349;$I36;$I37;0.031;                                                           
+C350;$I36;$I69;0.001;                                                           
+C351;$I36;$I71;0.001;                                                           
+C352;$I36;vpg_bg;0.018;                                                         
+C353;$I36;vss;0.036;                                                            
+C354;$I36;VSUBS;0.547;                                                          
+C355;$I37;$I38;0.031;                                                           
+C356;$I37;$I70;0.001;                                                           
+C357;$I37;$I72;0.001;                                                           
+C358;$I37;vpg_bg;0.018;                                                         
+C359;$I37;vss;0.036;                                                            
+C360;$I37;VSUBS;0.547;                                                          
+C361;$I38;$I39;0.031;                                                           
+C362;$I38;$I65;0.001;                                                           
+C363;$I38;$I73;0.001;                                                           
+C364;$I38;vpg_bg;0.018;                                                         
+C365;$I38;vss;0.036;                                                            
+C366;$I38;VSUBS;0.547;                                                          
+C367;$I39;$I40;0.031;                                                           
+C368;$I39;$I71;0.001;                                                           
+C369;$I39;$I74;0.001;                                                           
+C370;$I39;vpg_bg;0.018;                                                         
+C371;$I39;vss;0.036;                                                            
+C372;$I39;VSUBS;0.547;                                                          
+C373;$I4;$I5;0.031;                                                             
+C374;$I4;vpc_bg;0.021;                                                          
+C375;$I4;vss;0.058;                                                             
+C376;$I4;VSUBS;0.526;                                                           
+C377;$I40;$I41;0.031;                                                           
+C378;$I40;$I72;0.001;                                                           
+C379;$I40;$I75;0.001;                                                           
+C380;$I40;vpg_bg;0.018;                                                         
+C381;$I40;vss;0.036;                                                            
+C382;$I40;VSUBS;0.547;                                                          
+C383;$I41;$I42;0.031;                                                           
+C384;$I41;$I74;0.001;                                                           
+C385;$I41;$I76;0.001;                                                           
+C386;$I41;vpg_bg;0.02;                                                          
+C387;$I41;vss;0.036;                                                            
+C388;$I41;VSUBS;0.547;                                                          
+C389;$I42;$I75;0.001;                                                           
+C390;$I42;$I77;0.001;                                                           
+C391;$I42;vpg_bg;0.023;                                                         
+C392;$I42;vss;0.036;                                                            
+C393;$I42;VSUBS;0.547;                                                          
+C394;$I43;$I44;0.031;                                                           
+C395;$I43;$I79;0.001;                                                           
+C396;$I43;vpc_bg;0.027;                                                         
+C397;$I43;vpg_bg;0.032;                                                         
+C398;$I43;vss;0.036;                                                            
+C399;$I43;VSUBS;0.547;                                                          
+C400;$I44;$I45;0.031;                                                           
+C401;$I44;$I77;0.001;                                                           
+C402;$I44;$I81;0.001;                                                           
+C403;$I44;vpc_bg;0.022;                                                         
+C404;$I44;vss;0.036;                                                            
+C405;$I44;VSUBS;0.547;                                                          
+C406;$I45;$I46;0.031;                                                           
+C407;$I45;$I76;0.001;                                                           
+C408;$I45;$I82;0.001;                                                           
+C409;$I45;vpc_bg;0.019;                                                         
+C410;$I45;vss;0.036;                                                            
+C411;$I45;VSUBS;0.547;                                                          
+C412;$I46;$I47;0.031;                                                           
+C413;$I46;$I81;0.001;                                                           
+C414;$I46;$I83;0.001;                                                           
+C415;$I46;vpc_bg;0.018;                                                         
+C416;$I46;vss;0.036;                                                            
+C417;$I46;VSUBS;0.547;                                                          
+C418;$I47;$I48;0.031;                                                           
+C419;$I47;$I82;0.001;                                                           
+C420;$I47;$I84;0.001;                                                           
+C421;$I47;vpc_bg;0.018;                                                         
+C422;$I47;vss;0.036;                                                            
+C423;$I47;VSUBS;0.547;                                                          
+C424;$I48;$I49;0.031;                                                           
+C425;$I48;$I73;0.001;                                                           
+C426;$I48;$I85;0.001;                                                           
+C427;$I48;vpc_bg;0.018;                                                         
+C428;$I48;vss;0.036;                                                            
+C429;$I48;VSUBS;0.547;                                                          
+C430;$I49;$I50;0.031;                                                           
+C431;$I49;$I83;0.001;                                                           
+C432;$I49;$I86;0.001;                                                           
+C433;$I49;vpc_bg;0.018;                                                         
+C434;$I49;vss;0.036;                                                            
+C435;$I49;VSUBS;0.547;                                                          
+C436;$I5;$I6;0.031;                                                             
+C437;$I5;vpc_bg;0.021;                                                          
+C438;$I5;vss;0.058;                                                             
+C439;$I5;VSUBS;0.526;                                                           
+C440;$I50;$I51;0.031;                                                           
+C441;$I50;$I84;0.001;                                                           
+C442;$I50;$I87;0.001;                                                           
+C443;$I50;vpc_bg;0.018;                                                         
+C444;$I50;vss;0.036;                                                            
+C445;$I50;VSUBS;0.547;                                                          
+C446;$I51;$I52;0.031;                                                           
+C447;$I51;$I86;0.001;                                                           
+C448;$I51;$I88;0.001;                                                           
+C449;$I51;vpc_bg;0.018;                                                         
+C450;$I51;vss;0.036;                                                            
+C451;$I51;VSUBS;0.547;                                                          
+C452;$I52;$I53;0.031;                                                           
+C453;$I52;$I87;0.001;                                                           
+C454;$I52;$I89;0.001;                                                           
+C455;$I52;vpc_bg;0.018;                                                         
+C456;$I52;vss;0.036;                                                            
+C457;$I52;VSUBS;0.547;                                                          
+C458;$I53;$I54;0.031;                                                           
+C459;$I53;$I88;0.001;                                                           
+C460;$I53;$I90;0.001;                                                           
+C461;$I53;vpc_bg;0.018;                                                         
+C462;$I53;vss;0.036;                                                            
+C463;$I53;VSUBS;0.547;                                                          
+C464;$I54;$I55;0.031;                                                           
+C465;$I54;$I89;0.001;                                                           
+C466;$I54;$I91;0.001;                                                           
+C467;$I54;vpc_bg;0.018;                                                         
+C468;$I54;vss;0.036;                                                            
+C469;$I54;VSUBS;0.547;                                                          
+C470;$I55;$I56;0.031;                                                           
+C471;$I55;$I90;0.001;                                                           
+C472;$I55;$I92;0.001;                                                           
+C473;$I55;vpc_bg;0.018;                                                         
+C474;$I55;vss;0.036;                                                            
+C475;$I55;VSUBS;0.547;                                                          
+C476;$I56;$I57;0.031;                                                           
+C477;$I56;$I80;0.001;                                                           
+C478;$I56;$I85;0.001;                                                           
+C479;$I56;vpc_bg;0.018;                                                         
+C480;$I56;vss;0.036;                                                            
+C481;$I56;VSUBS;0.547;                                                          
+C482;$I57;$I58;0.031;                                                           
+C483;$I57;$I91;0.001;                                                           
+C484;$I57;$I93;0.001;                                                           
+C485;$I57;vpc_bg;0.018;                                                         
+C486;$I57;vss;0.036;                                                            
+C487;$I57;VSUBS;0.547;                                                          
+C488;$I58;$I59;0.031;                                                           
+C489;$I58;$I92;0.001;                                                           
+C490;$I58;$I94;0.001;                                                           
+C491;$I58;vpc_bg;0.018;                                                         
+C492;$I58;vss;0.036;                                                            
+C493;$I58;VSUBS;0.547;                                                          
+C494;$I59;$I60;0.031;                                                           
+C495;$I59;$I78;0.001;                                                           
+C496;$I59;$I93;0.001;                                                           
+C497;$I59;vpc_bg;0.018;                                                         
+C498;$I59;vss;0.036;                                                            
+C499;$I59;VSUBS;0.547;                                                          
+C500;$I6;$I7;0.031;                                                             
+C501;$I6;vpc_bg;0.021;                                                          
+C502;$I6;vss;0.058;                                                             
+C503;$I6;VSUBS;0.526;                                                           
+C504;$I60;$I94;0.001;                                                           
+C505;$I60;vpc_bg;0.018;                                                         
+C506;$I60;vss;0.068;                                                            
+C507;$I60;VSUBS;0.547;                                                          
+C508;$I61;$I62;0.09;                                                            
+C509;$I61;$I63;0.049;                                                           
+C510;$I61;vpg_bg;0.003;                                                         
+C511;$I61;vss;0.231;                                                            
+C512;$I61;VSUBS;0.811;                                                          
+C513;$I62;$I63;0.09;                                                            
+C514;$I62;$I64;0.074;                                                           
+C515;$I62;vpg_bg;0.001;                                                         
+C516;$I62;vss;0.319;                                                            
+C517;$I62;VSUBS;0.937;                                                          
+C518;$I63;$I64;0.047;                                                           
+C519;$I63;$I65;0.089;                                                           
+C520;$I63;$I66;0.049;                                                           
+C521;$I63;vpc_bg;0.047;                                                         
+C522;$I63;vss;0.317;                                                            
+C523;$I63;VSUBS;0.86;                                                           
+C524;$I64;$I65;0.223;                                                           
+C525;$I64;$I66;0.09;                                                            
+C526;$I64;$I67;0.074;                                                           
+C527;$I64;vpc_bg;0.119;                                                         
+C528;$I64;vss;0.368;                                                            
+C529;$I64;VSUBS;0.856;                                                          
+C530;$I65;$I66;0.003;                                                           
+C531;$I65;$I67;0.19;                                                            
+C532;$I65;$I68;0.003;                                                           
+C533;$I65;$I69;0.19;                                                            
+C534;$I65;$I70;0.003;                                                           
+C535;$I65;$I71;0.223;                                                           
+C536;$I65;$I72;0.089;                                                           
+C537;$I65;$I73;0.087;                                                           
+C538;$I65;vpc_bg;0.129;                                                         
+C539;$I65;vss;0.181;                                                            
+C540;$I65;VSUBS;1.648;                                                          
+C541;$I66;$I67;0.09;                                                            
+C542;$I66;$I68;0.049;                                                           
+C543;$I66;vpc_bg;0.006;                                                         
+C544;$I66;vss;0.206;                                                            
+C545;$I66;VSUBS;0.764;                                                          
+C546;$I67;$I68;0.09;                                                            
+C547;$I67;$I69;0.074;                                                           
+C548;$I67;vpc_bg;0.009;                                                         
+C549;$I67;vss;0.257;                                                            
+C550;$I67;VSUBS;0.789;                                                          
+C551;$I68;$I69;0.09;                                                            
+C552;$I68;$I70;0.049;                                                           
+C553;$I68;vpc_bg;0.006;                                                         
+C554;$I68;vss;0.206;                                                            
+C555;$I68;VSUBS;0.764;                                                          
+C556;$I69;$I70;0.09;                                                            
+C557;$I69;$I71;0.074;                                                           
+C558;$I69;vpc_bg;0.009;                                                         
+C559;$I69;vss;0.257;                                                            
+C560;$I69;VSUBS;0.789;                                                          
+C561;$I7;$I8;0.031;                                                             
+C562;$I7;vpc_bg;0.021;                                                          
+C563;$I7;vss;0.058;                                                             
+C564;$I7;VSUBS;0.526;                                                           
+C565;$I70;$I71;0.09;                                                            
+C566;$I70;$I72;0.049;                                                           
+C567;$I70;vpc_bg;0.006;                                                         
+C568;$I70;vss;0.206;                                                            
+C569;$I70;VSUBS;0.764;                                                          
+C570;$I71;$I72;0.047;                                                           
+C571;$I71;$I73;0.172;                                                           
+C572;$I71;$I74;0.074;                                                           
+C573;$I71;vpc_bg;0.011;                                                         
+C574;$I71;vss;0.367;                                                            
+C575;$I71;VSUBS;0.816;                                                          
+C576;$I72;$I73;0.046;                                                           
+C577;$I72;$I74;0.09;                                                            
+C578;$I72;$I75;0.049;                                                           
+C579;$I72;vpc_bg;0.007;                                                         
+C580;$I72;vss;0.317;                                                            
+C581;$I72;VSUBS;0.86;                                                           
+C582;$I73;$I74;0.19;                                                            
+C583;$I73;$I75;0.003;                                                           
+C584;$I73;$I76;0.579;                                                           
+C585;$I73;$I77;0.003;                                                           
+C586;$I73;$I78;0.772;                                                           
+C587;$I73;$I79;0.059;                                                           
+C588;$I73;$I80;0.028;                                                           
+C589;$I73;$I81;0.003;                                                           
+C590;$I73;$I82;0.19;                                                            
+C591;$I73;$I83;0.046;                                                           
+C592;$I73;$I84;0.172;                                                           
+C593;$I73;$I85;0.087;                                                           
+C594;$I73;vpc_bg;0.058;                                                         
+C595;$I73;vpg_bg;0.03;                                                          
+C596;$I73;vss;0.185;                                                            
+C597;$I73;VSUBS;1.433;                                                          
+C598;$I74;$I75;0.09;                                                            
+C599;$I74;$I76;0.074;                                                           
+C600;$I74;vpc_bg;0.009;                                                         
+C601;$I74;vpg_bg;0.001;                                                         
+C602;$I74;vss;0.257;                                                            
+C603;$I74;VSUBS;0.789;                                                          
+C604;$I75;$I76;0.09;                                                            
+C605;$I75;$I77;0.049;                                                           
+C606;$I75;vpc_bg;0.006;                                                         
+C607;$I75;vpg_bg;0.003;                                                         
+C608;$I75;vss;0.206;                                                            
+C609;$I75;VSUBS;0.764;                                                          
+C610;$I76;$I77;0.006;                                                           
+C611;$I76;$I78;0.04;                                                            
+C612;$I76;$I79;0.065;                                                           
+C613;$I76;$I80;0.029;                                                           
+C614;$I76;$I81;0.09;                                                            
+C615;$I76;$I82;0.074;                                                           
+C616;$I76;vpc_bg;0.038;                                                         
+C617;$I76;vpg_bg;0.031;                                                         
+C618;$I76;vss;0.649;                                                            
+C619;$I76;VSUBS;0.865;                                                          
+C620;$I77;$I78;0.089;                                                           
+C621;$I77;$I79;0.131;                                                           
+C622;$I77;$I80;0.044;                                                           
+C623;$I77;$I81;0.049;                                                           
+C624;$I77;vpc_bg;0.042;                                                         
+C625;$I77;vpg_bg;0.04;                                                          
+C626;$I77;vss;0.373;                                                            
+C627;$I77;VSUBS;0.907;                                                          
+C628;$I78;$I79;0.334;                                                           
+C629;$I78;$I80;0.789;                                                           
+C630;$I78;$I81;0.002;                                                           
+C631;$I78;$I82;0.004;                                                           
+C632;$I78;$I83;0.002;                                                           
+C633;$I78;$I84;0.024;                                                           
+C634;$I78;$I85;0.856;                                                           
+C635;$I78;$I86;0.002;                                                           
+C636;$I78;$I87;0.004;                                                           
+C637;$I78;$I88;0.002;                                                           
+C638;$I78;$I89;0.004;                                                           
+C639;$I78;$I90;0.002;                                                           
+C640;$I78;$I91;0.059;                                                           
+C641;$I78;$I92;0.002;                                                           
+C642;$I78;$I93;0.165;                                                           
+C643;$I78;$I94;0.089;                                                           
+C644;$I78;ivcm;0.001;                                                           
+C645;$I78;vpc_bg;0.038;                                                         
+C646;$I78;vpg_bg;0.035;                                                         
+C647;$I78;vss;0.208;                                                            
+C648;$I78;VSUBS;1.864;                                                          
+C649;$I79;$I80;0.263;                                                           
+C650;$I79;vpc_bg;0.06;                                                          
+C651;$I79;vpg_bg;0.044;                                                         
+C652;$I79;vss;0.08;                                                             
+C653;$I79;VSUBS;0.989;                                                          
+C654;$I8;$I9;0.031;                                                             
+C655;$I8;vpc_bg;0.021;                                                          
+C656;$I8;vss;0.058;                                                             
+C657;$I8;VSUBS;0.526;                                                           
+C658;$I80;$I81;0.001;                                                           
+C659;$I80;$I82;0.001;                                                           
+C660;$I80;$I83;0.001;                                                           
+C661;$I80;$I84;0.001;                                                           
+C662;$I80;$I85;0.085;                                                           
+C663;$I80;$I86;0.001;                                                           
+C664;$I80;$I87;0.001;                                                           
+C665;$I80;$I88;0.001;                                                           
+C666;$I80;$I89;0.001;                                                           
+C667;$I80;$I90;0.001;                                                           
+C668;$I80;$I91;0.103;                                                           
+C669;$I80;$I92;0.044;                                                           
+C670;$I80;ivcm;0.001;                                                           
+C671;$I80;vdd;0.018;                                                            
+C672;$I80;vpc_bg;0.071;                                                         
+C673;$I80;vpg_bg;0.012;                                                         
+C674;$I80;vss;0.44;                                                             
+C675;$I80;VSUBS;2.564;                                                          
+C676;$I81;$I82;0.09;                                                            
+C677;$I81;$I83;0.049;                                                           
+C678;$I81;vpc_bg;0.002;                                                         
+C679;$I81;vss;0.206;                                                            
+C680;$I81;VSUBS;0.764;                                                          
+C681;$I82;$I83;0.09;                                                            
+C682;$I82;$I84;0.074;                                                           
+C683;$I82;vpc_bg;0.0;                                                           
+C684;$I82;vss;0.257;                                                            
+C685;$I82;VSUBS;0.789;                                                          
+C686;$I83;$I84;0.047;                                                           
+C687;$I83;$I85;0.089;                                                           
+C688;$I83;$I86;0.049;                                                           
+C689;$I83;vss;0.317;                                                            
+C690;$I83;VSUBS;0.86;                                                           
+C691;$I84;$I85;0.223;                                                           
+C692;$I84;$I86;0.09;                                                            
+C693;$I84;$I87;0.074;                                                           
+C694;$I84;vss;0.366;                                                            
+C695;$I84;VSUBS;0.792;                                                          
+C696;$I85;$I86;0.003;                                                           
+C697;$I85;$I87;0.19;                                                            
+C698;$I85;$I88;0.003;                                                           
+C699;$I85;$I89;0.19;                                                            
+C700;$I85;$I90;0.003;                                                           
+C701;$I85;$I91;0.223;                                                           
+C702;$I85;$I92;0.089;                                                           
+C703;$I85;vss;0.147;                                                            
+C704;$I85;VSUBS;1.049;                                                          
+C705;$I86;$I87;0.09;                                                            
+C706;$I86;$I88;0.049;                                                           
+C707;$I86;vss;0.206;                                                            
+C708;$I86;VSUBS;0.764;                                                          
+C709;$I87;$I88;0.09;                                                            
+C710;$I87;$I89;0.074;                                                           
+C711;$I87;vss;0.257;                                                            
+C712;$I87;VSUBS;0.789;                                                          
+C713;$I88;$I89;0.09;                                                            
+C714;$I88;$I90;0.049;                                                           
+C715;$I88;vss;0.206;                                                            
+C716;$I88;VSUBS;0.764;                                                          
+C717;$I89;$I90;0.09;                                                            
+C718;$I89;$I91;0.074;                                                           
+C719;$I89;vss;0.257;                                                            
+C720;$I89;VSUBS;0.789;                                                          
+C721;$I9;vpc_bg;0.021;                                                          
+C722;$I9;vss;0.058;                                                             
+C723;$I9;VSUBS;0.526;                                                           
+C724;$I90;$I91;0.09;                                                            
+C725;$I90;$I92;0.049;                                                           
+C726;$I90;vss;0.206;                                                            
+C727;$I90;VSUBS;0.764;                                                          
+C728;$I91;$I92;0.047;                                                           
+C729;$I91;$I93;0.074;                                                           
+C730;$I91;vss;0.366;                                                            
+C731;$I91;VSUBS;0.799;                                                          
+C732;$I92;$I93;0.09;                                                            
+C733;$I92;$I94;0.049;                                                           
+C734;$I92;vss;0.317;                                                            
+C735;$I92;VSUBS;0.86;                                                           
+C736;$I93;$I94;0.09;                                                            
+C737;$I93;vss;0.257;                                                            
+C738;$I93;VSUBS;0.818;                                                          
+C739;$I94;vss;0.252;                                                            
+C740;$I94;VSUBS;0.77;                                                           
+C741;bg5_b;vdd;17.865;                                                          
+C742;bg5_b;vpg_bg;0.001;                                                        
+C743;bg5_b;vss;0.327;                                                           
+C744;d0;d1;0.063;                                                               
+C745;d0;d2;0.044;                                                               
+C746;d0;vdd;0.511;                                                              
+C747;d0;vpc_bg;0.29;                                                            
+C748;d0;vpcl;1.069;                                                             
+C749;d0;vpg_bg;0.079;                                                           
+C750;d1;d2;0.156;                                                               
+C751;d1;ivcm;0.121;                                                             
+C752;d1;vdd;0.492;                                                              
+C753;d1;vpc_bg;0.156;                                                           
+C754;d1;vpcl;0.496;                                                             
+C755;d1;vpg_bg;0.394;                                                           
+C756;d2;ivcm;0.404;                                                             
+C757;d2;vdd;0.498;                                                              
+C758;d2;vpc_bg;0.199;                                                           
+C759;d2;vpcl;0.485;                                                             
+C760;d2;vpg_bg;0.634;                                                           
+C761;d2;vss;0.001;                                                              
+C762;ivcm;vdd;0.911;                                                            
+C763;ivcm;vpc_bg;0.628;                                                         
+C764;ivcm;vpcl;0.083;                                                           
+C765;ivcm;vpg_bg;0.137;                                                         
+C766;ivcm;vss;1.251;                                                            
+C767;vdd;vpc_bg;2.853;                                                          
+C768;vdd;vpcl;2.994;                                                            
+C769;vdd;vpg_bg;39.78;                                                          
+C770;vdd;vss;2.407;                                                             
+C771;vpc_bg;vpcl;0.05;                                                          
+C772;vpc_bg;vpg_bg;3.938;                                                       
+C773;vpc_bg;vss;2.812;                                                          
+C774;vpcl;vpg_bg;0.045;                                                         
+C775;vpcl;vss;0.003;                                                            
+C776;vpg_bg;vss;2.946;                                                          
+C777;VSUBS;bg5_b;6.194;                                                         
+C778;VSUBS;d0;0.328;                                                            
+C779;VSUBS;d1;0.428;                                                            
+C780;VSUBS;d2;0.306;                                                            
+C781;VSUBS;ivcm;2.466;                                                          
+C782;VSUBS;vdd;16.072;                                                          
+C783;VSUBS;vpc_bg;8.947;                                                        
+C784;VSUBS;vpcl;0.85;                                                           
+C785;VSUBS;vpg_bg;7.593;                                                        
+C786;VSUBS;vss;69.227;                                                          
+──────────────────────────── Extracted netlist CSV ─────────────────────────────
+/home/user/gf180_cm_ip__single2diff2single/macros/s16_bg/verification/pex/kpex/s
+16_bg__s16_bg/s16_bg_k25d_pex_netlist.csv                                       
+────────────────── kpex/2.5D extracted netlist (SPICE format) ──────────────────
+Wrote expanded netlist to:                                                      
+/home/user/gf180_cm_ip__single2diff2single/macros/s16_bg/verification/pex/kpex/s
+16_bg__s16_bg/s16_bg_k25d_pex_netlist.spice                                     
+[04:44:35] INFO     Copied expanded SPICE netlist to:           kpex_cli.py:1101
+                    /home/user/gf180_cm_ip__single2diff2single/                 
+                    macros/s16_bg/verification/pex/s16_bg_kpex2                 
+                    5d_CC.spice                                                 
+
+real	0m14.547s
+user	0m12.722s
+sys	0m2.259s

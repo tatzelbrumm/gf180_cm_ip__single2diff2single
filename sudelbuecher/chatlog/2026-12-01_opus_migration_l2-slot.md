@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 05:41; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 05:45; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -3383,7 +3383,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && git 
 
 Pushed and reported. Updating the RUNLOG and chat log, then sizing up item 3 (the control row).
 
-*[Update RUNLOG, export chat log, read control netlist (in the cloud container).]*
+*[Update RUNLOG, export chat log, read control netlist (in the cloud container; 57 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -3409,3 +3409,312 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && git 
 ```
 
 </details>
+
+*[Check glue library state (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/glue/ 2>/dev/null | head -30; git log --oneline -3 origin/claude/l1-logic-macros 2>/dev/null; git fetch -q origin claude/l1-logic-macros; git log --oneline -3 origin/claude/l1-logic-macros; git merge-base --is-ancestor origin/claude/l1-logic-macros HEAD && echo merged || echo not-merged
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Inspect bypass capacitor pins and rings (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/l2_slot/prims.py pins capb_vref capb_vcm 2>&1 | head -12; python3 -c "
+import klayout.db as db
+for c in ['capb_vref','capb_vcm']:
+    ly=db.Layout(); ly.read(f'scripts/l2_slot/.cache/{c}.gds'); t=ly.top_cell()
+    r=db.Region(t.begin_shapes_rec(ly.layer(34,0))).merged()
+    for p in r.each():
+        b=p.bbox().to_dtype(0.001)
+        if b.width()>20: print(c,'M1 ring', b, p.num_points())
+    m2=db.Region(t.begin_shapes_rec(ly.layer(36,0))).merged(); print(c,'M2', [str(p.bbox().to_dtype(0.001)) for p in m2.each()])
+"
+```
+
+</details>
+
+*[Add bypass capacitor placement and routing (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/slot16_top.py'
+s=open(p).read()
+s=s.replace('''TOP_NETS = {"iout1": "s16_an_0_iref", "iout2": "s16_an_1_iref"}   # core port -> pad pin, routed at slot level''','''# bypass capacitors of the replica outputs (pad_ref_rb's bypass_rb), below the box's west part: cell, origin, net,
+# gate pin x in the cell (the Metal2 bar on the top edge); origins put the pin on a column of the slot grid
+CAPS = {"CBR": ("capb_vref", (269.93, 136.23), "vref_rb", 21.22), "CBM": ("capb_vcm", (315.13, 148.23), "vcm_rb", 15.22)}
+# core port -> target, routed at slot level: a pad pin (name) or a capacitor's gate bar ("m2", x, top edge y)
+TOP_NETS = {"iout1": "s16_an_0_iref", "iout2": "s16_an_1_iref",
+            "vref_rb": ("m2", 269.93 + 21.22, 136.23 + 41.77), "vcm_rb": ("m2", 315.13 + 15.22, 148.23 + 29.77)}''')
+s=s.replace('''    repin(ly, top)
+    route_top(ly, top, ana, core_ports, rep)''','''    repin(ly, top)
+    cap_boxes = place_caps(ly, top)
+    route_top(ly, top, ana, core_ports, rep, cap_boxes)''')
+s=s.replace('''def route_top(ly, top, ana, core_ports, rep):''','''def place_caps(ly, top):
+    """The bypass capacitors, each with its ring (vss) strapped to the shield: Via1-Via3 stacks on the ring's side bars,
+    Metal4 straps up to the shield's bottom edge (outside the box, abutting it)."""
+    boxes = []
+    for name, (cell, (x, y), net, px) in CAPS.items():
+        src = db.Layout()
+        src.read(os.path.join(ROOT, "scripts", "l2_slot", ".cache", cell + ".gds"))
+        bb = src.top_cell().dbbox()
+        c = load(os.path.join(ROOT, "scripts", "l2_slot", ".cache", cell + ".gds"), ly)
+        top.insert(db.CellInstArray(c.cell_index(), db.Trans(um(x), um(y))))
+        boxes.append((x, y, x + bb.width(), y + bb.height()))
+        for xb in (x + 0.8, x + bb.width() - 0.8):            # centre lines of the ring's side bars
+            for yb in (y + bb.height() * 0.3, y + bb.height() * 0.6):
+                for lay, hh in ((36, 0.2), (42, 0.2)):
+                    top.shapes(ly.layer(lay, 0)).insert(db.Box(um(xb - hh), um(yb - hh), um(xb + hh), um(yb + hh)))
+                for lay in (35, 38, 40):
+                    top.shapes(ly.layer(lay, 0)).insert(db.Box(um(xb - 0.13), um(yb - 0.13), um(xb + 0.13),
+                                                              um(yb + 0.13)))
+            top.shapes(ly.layer(46, 0)).insert(db.Box(um(xb - 0.5), um(y + bb.height() * 0.3 - 0.5), um(xb + 0.5),
+                                                      um(BOX[1])))
+    return boxes
+
+
+def route_top(ly, top, ana, core_ports, rep, cap_boxes=()):''')
+s=s.replace('''        g.block_box(L, *ALOISIUS, -1)''','''        g.block_box(L, *ALOISIUS, -1)
+        for (cx0, cy0, cx1, cy1) in cap_boxes:          # capacitors: only their gate bar is reached, from above
+            g.block_box(L, cx0, cy0, cx1, cy1 - 0.6, -1)''')
+s=s.replace('''        yp = PAD_PINS[TOP_NETS[n]]
+        ip = g.ci(PIN_W + 2.0)
+        jp = int((yp - g.y0) / R.P + 1e-9)               # the row at or below the pin (away from the pin above)
+        xp = g.x(ip)
+        acc = db.Region(db.Box(um(PIN_W - 0.3), um(yp - 0.19), um(xp + hp), um(yp + 0.19)))
+        acc += db.Region(db.Box(um(xp - hp), um(g.y(jp) - hp), um(xp + hp), um(yp + 0.19)))
+        g.commit(2, k, acc.merged())
+        top.shapes(m3).insert(acc.merged())
+        terms[n] = [(2, ic, jc), (2, ip, jp)]''','''        tgt = TOP_NETS[n]
+        if isinstance(tgt, str):                          # a pad pin on the west edge
+            yp = PAD_PINS[tgt]
+            ip = g.ci(PIN_W + 2.0)
+            jp = int((yp - g.y0) / R.P + 1e-9)           # the row at or below the pin (away from the pin above)
+            xp = g.x(ip)
+            acc = db.Region(db.Box(um(PIN_W - 0.3), um(yp - 0.19), um(xp + hp), um(yp + 0.19)))
+            acc += db.Region(db.Box(um(xp - hp), um(g.y(jp) - hp), um(xp + hp), um(yp + 0.19)))
+        else:                                             # a capacitor's gate bar: Via2 0.4 um below its top edge
+            _, xp, yt = tgt
+            ip = g.ci(xp)
+            jp = int((yt - g.y0) / R.P + 1e-9) + 1       # the first row above the cell
+            ya = yt - 0.4
+            acc = db.Region(db.Box(um(xp - hp), um(ya - hp), um(xp + hp), um(g.y(jp) + hp)))
+            top.shapes(ly.layer(38, 0)).insert(db.Box(um(xp - 0.13), um(ya - 0.13), um(xp + 0.13), um(ya + 0.13)))
+        g.commit(2, k, acc.merged())
+        top.shapes(m3).insert(acc.merged())
+        terms[n] = [(2, ic, jc), (2, ip, jp)]''')
+# reference: caps in slot_16, nets of vref_rb / vcm_rb
+s=s.replace('''        top_txt += ("Xrb analog_bus0 n_bus0_i analog_bus1 n_bus1_i analog_bus2 n_vcm_pad analog_bus3 n_vref_pad "
+                    "vss_5v0 l2s_rbus\\n")''','''        top_txt += ("Xrb analog_bus0 n_bus0_i analog_bus1 n_bus1_i analog_bus2 n_vcm_pad analog_bus3 n_vref_pad "
+                    "vss_5v0 l2s_rbus\\n")
+        for name, (cell, _, net, _) in CAPS.items():
+            w = {"capb_vref": 36, "capb_vcm": 24}[cell]
+            top_txt += (f"C{name} n_{net} vss_5v0 cap_nmos_06v0_b W={w}u L={w}u\\n" if ext == "cdl" else
+                        f"X{name} n_{net} vss_5v0 cap_nmos_06v0_b c_width={w}u c_length={w}u\\n")''')
+open(p,'w').write(s)
+EOF
+grep -n "conn = {" scripts/l2_slot/slot16_top.py
+```
+
+</details>
+
+*[Build with caps, DRC, box check, LVS (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/        conn = {"vdd": "vdd_5v0", "vss": "vss_5v0", \*\*TOP_NETS}/        conn = {"vdd": "vdd_5v0", "vss": "vss_5v0", **{k: v for k, v in TOP_NETS.items() if isinstance(v, str)}}/' scripts/l2_slot/slot16_top.py && python3 scripts/l2_slot/slot16_top.py 2>&1 | tail -2 && export USER=root && source .designinit >/dev/null 2>&1; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; scripts/l2_slot/drc.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/verification/drc; python3 scripts/l2_slot/check_box.py macros/slot_16/layout/klayout/slot_16.gds $SP/base/slot_16.gds | tee macros/slot_16/verification/check_box.txt | tail -1; scripts/l2_slot/lvs.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/netlist/source/slot_16.cdl macros/slot_16/verification/lvs_slot_16; python3 scripts/l2_slot/lvs_diff.py macros/slot_16/verification/lvs_slot_16/slot_16.lvsdb 2>&1 | grep -v "N_IOUT\|MatchWithWarning" | head -8
+```
+
+</details>
+
+LVS matches with the capacitors in; DRC flags only off-grid coordinates from the stack heights (30 % and 60 % of the cell height). Snapping them to the 5 nm grid.
+
+*[Snap stacks, recheck DRC, box, LVS, full deck (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/slot16_top.py'
+s=open(p).read()
+s=s.replace('''            for yb in (y + bb.height() * 0.3, y + bb.height() * 0.6):''','''            for yb in (sn(y + bb.height() * 0.3), sn(y + bb.height() * 0.6)):''')
+s=s.replace('''            top.shapes(ly.layer(46, 0)).insert(db.Box(um(xb - 0.5), um(y + bb.height() * 0.3 - 0.5), um(xb + 0.5),''','''            top.shapes(ly.layer(46, 0)).insert(db.Box(um(xb - 0.5), um(sn(y + bb.height() * 0.3) - 0.5), um(xb + 0.5),''')
+s=s.replace('''def place_caps(ly, top):''','''def sn(v):
+    """snap to the 5 nm manufacturing grid"""
+    return round(round(v / 0.005) * 0.005, 3)
+
+
+def place_caps(ly, top):''')
+open(p,'w').write(s)
+EOF
+python3 scripts/l2_slot/slot16_top.py 2>&1 | tail -1 && export USER=root && source .designinit >/dev/null 2>&1; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; scripts/l2_slot/drc.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/verification/drc; python3 scripts/l2_slot/check_box.py macros/slot_16/layout/klayout/slot_16.gds $SP/base/slot_16.gds | tee macros/slot_16/verification/check_box.txt | tail -1; scripts/l2_slot/lvs.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/netlist/source/slot_16.cdl macros/slot_16/verification/lvs_slot_16; DECKS=all scripts/l2_slot/drc.sh macros/slot_16/layout/klayout/slot_16.gds slot_16 macros/slot_16/verification/drc_all
+```
+
+</details>
+
+Item 4 checks out: DRC 0, box check PASS, slot LVS match; the full deck still shows only whole-die coverage rules (DCF.1a 7). Committing.
+
+*[Commit bypass capacitors, push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+rm -rf scripts/l2_slot/__pycache__ && git add -A macros/slot_16/layout macros/slot_16/netlist/source macros/slot_16/verification/drc macros/slot_16/verification/drc_all macros/slot_16/verification/check_box.txt macros/slot_16/verification/lvs_slot_16 scripts/l2_slot && git commit -q -m "slot_16: bypass capacitors capb_vref (CBR) / capb_vcm (CBM) below the box's west part on vref_rb / vcm_rb, rings strapped to the shield by Via1-3 stacks and Metal4 straps outside the box; DRC 743 rules 0, full deck only die coverage (DCF.1a 7), box check PASS, slot_16 LVS match
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && git push -q origin claude/l2-slot 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+Item 4 pushed. Item 5: extracting `s16_bg` (kpex 2.5D), then running the joint corners on both blocks extracted, against the same deck on the reference netlists.
+
+*[Extract s16_bg with kpex (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && source .designinit >/dev/null 2>&1; P=$(readlink -f macros/s16_bg/verification)/pex; mkdir -p $P && echo "kpex/" > $P/.gitignore; (time kpex extract --pdk gf180mcuD --cell s16_bg --gds $(readlink -f macros/s16_bg/layout/klayout/s16_bg.gds) --schematic $(readlink -f macros/s16_bg/netlist/source/s16_bg.cdl) --2.5D --mode CC --out_dir $P/kpex --out_spice $P/s16_bg_kpex25d_CC.spice) > $P/kpex.log 2>&1; tail -2 $P/kpex.log; grep -i "^.subckt" -A2 $P/s16_bg_kpex25d_CC.spice; grep -c "^C" $P/s16_bg_kpex25d_CC.spice; grep -i "pnp\|ppolyf" $P/s16_bg_kpex25d_CC.spice | head -4
+```
+
+</details>
+
+*[Check PNP devices in extracted bandgap (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -i "pnp\|^Q" macros/s16_bg/verification/pex/s16_bg_kpex25d_CC.spice | head -4; grep -ic "pnp" macros/s16_bg/verification/pex/s16_bg_kpex25d_CC.spice
+```
+
+</details>
+
+*[Wrote tb_corners.py (in the cloud container; 1 lines of output).]*
+
+*[Run joint corners on extracted and reference (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; S=macros/slot_16/verification/sim; mkdir -p $S; (time python3 scripts/l2_slot/tb_corners.py macros/s16_core/verification/pex/s16_core_kpex25d_CC.spice macros/s16_bg/verification/pex/s16_bg_kpex25d_CC.spice $S/corners_extracted.json extracted) > $S/corners_extracted.txt 2>&1; (time python3 scripts/l2_slot/tb_corners.py macros/s16_core/netlist/source/s16_core.spice macros/s16_bg/netlist/source/s16_bg.spice $S/corners_reference.json reference) > $S/corners_reference.txt 2>&1; cat $S/corners_extracted.txt; cat $S/corners_reference.txt
+```
+
+</details>
+
+Corners running in the background (240 operating points). Meanwhile updating SUMMARY.md with items 1–4.
+
+*[Update SUMMARY with items 1 to 4 (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-slot/SUMMARY.md'
+s=open(p).read()
+s=s.replace('''6. **Not built yet** (section 4): bypass capacitors, control row, bus resistors, pad-net wiring, supply straps, the
+   metal tie of `s16_bg`'s `vss` to the shield.''','''6. **Built since (2026-12-02 04:30 to 04:45, coordinator's order):** supply straps from the wrapper's Metal5 pins and
+   the metal tie of `s16_bg`'s `vss` to the shield; `iout1` / `iout2` to the pads' `iref` pins; bus resistors RB0..RB3;
+   bypass capacitors. **Input pad pins re-pinned** to the real input pad (`s16_an_0_*` at y 251.40..256.68, `vref`
+   335.33; from claude/h-harness's harness LEF of `gf180mcu_IOPadSingle2Diff`, slot y = 332.37 - pad x); the output
+   pad's pins stay at the dummy positions (one table `PAD_PINS` in `scripts/l2_slot/slot16_top.py`).
+7. **Not built yet:** the control row (blocked: no gate-level mode decoder, shifter choice open; asked 04:44), hence
+   also the pad nets that pass through it (`vcm`, `vref`, `en_3v3`, `en_3v3_b`, `outp`, `outn`, `vinp`, `vinn`) and
+   the slot sides of RB0..RB3.''')
+s=s.replace('''| 10 | Extraction of `s16_bg` | | | not done |''','''| 10 | Supplies, ground tie, pad nets `iout1` / `iout2`, bus resistors, bypass capacitors in `slot_16` (items 1, 2, 4) | `slot16_top.py`, `drc.sh`, `check_box.py`, `lvs.sh` on `slot_16` (flat reference with the 63 wrapper pins) | `macros/slot_16/verification/drc/`, `drc_all/`, `check_box.txt`, `lvs_slot_16/slot_16.lvs.log` | PASS: DRC 743 rules 0; full deck only die coverage (DCF.1a 7, art alone 1); box check PASS; "Netlists match" [V] |
+| 11 | Extraction of `s16_bg`; joint corners on both blocks extracted | `kpex`, `tb_corners.py` | `macros/s16_bg/verification/pex/s16_bg_kpex25d_CC.spice`, `macros/slot_16/verification/sim/corners_*.txt` | section 1 |''')
+s=s.replace('''- The final export to `layout/gds/` is not done''','''- Outside the box in `slot_16` (top cell): Metal4 spine x 687.25..698 joined to both shield strips, Metal4 bar along
+  the channel to `s16_bg`'s `vss`; Metal5 `vss_5v0` strap y 372..380 down at x 689..697 (12 Via4 on the spine), `vdd_5v0`
+  strap y 255..262 down at x 700.5..707.8 to a Via4 / Via3 landing in the channel; `iout1` / `iout2` on Metal1..3
+  around `aloisius_art` (slot-level grid); RB0..RB3 (`l2s_rbus`) at (1199.6, 207.4) rotated, joined to the
+  `analog_bus` pins on Metal3; `capb_vref` at (269.93, 136.23), `capb_vcm` at (315.13, 148.23), rings strapped to
+  the shield's bottom edge with Metal4.
+- The final export to `layout/gds/` is not done''')
+s=s.replace('''1. **Not drawn:** bypass capacitors (`capb_vref`, `capb_vcm`), control row (`macros/glue`), bus resistors RB0..RB3,
+   wiring of the pad nets (`iout1`, `iout2`, `vcm`, `vref`, `en_3v3`, `en_3v3_b`, `outp`, `outn`, `vinp`, `vinn`) to
+   the west edge, supply straps from the Metal5 pins (`vdd_5v0` y 251..353, `vss_5v0` y 369..399 at x 1274) and the
+   metal tie of `s16_bg`'s `vss` to the shield.
+2. Joint-corner and mismatch runs on the extracted netlist: not done (typical only).
+3. Extraction of `s16_bg`: not done.
+4. The core's ports `iout1` / `iout2` / `vcm_rb` / `vref_rb` / control inputs end on the box's bottom edge; their
+   routes to the pads (west edge, around `aloisius_art`) are still to be planned with the control row.''','''1. **Control row not drawn** (blocked on a gate-level `s16_mode` decoder of `macros/glue` cells and the choice between
+   `sw_lvl_shift` and the fail-safe `ls_up_fs`); with it the pad nets `vcm`, `vref`, `en_3v3`, `en_3v3_b`, `outp`,
+   `outn`, `vinp`, `vinn`, the slot sides of RB0..RB3, the `vdd_3v3` / `vss_3v3` supplies and the digital pins.
+2. RB0..RB3's substrate ring reaches `vss_5v0` through the substrate only (no current flows in it).
+3. Mismatch runs on the extracted netlists: not done.
+4. The output pad's pin positions are the dummy ones; when they are final, change `PAD_PINS` and rerun
+   `slot16_top.py`.''')
+s=s.replace('''python3 scripts/l2_slot/idd_split.py                   # supply current by block''','''python3 scripts/l2_slot/idd_split.py                   # supply current by block
+P=$PWD/macros/s16_bg/verification/pex; kpex extract --pdk gf180mcuD --cell s16_bg \\
+  --gds $PWD/macros/s16_bg/layout/klayout/s16_bg.gds --schematic $PWD/macros/s16_bg/netlist/source/s16_bg.cdl \\
+  --2.5D --mode CC --out_dir $P/kpex --out_spice $P/s16_bg_kpex25d_CC.spice
+python3 scripts/l2_slot/tb_corners.py macros/s16_core/verification/pex/s16_core_kpex25d_CC.spice \\
+  macros/s16_bg/verification/pex/s16_bg_kpex25d_CC.spice macros/slot_16/verification/sim/corners_extracted.json extracted
+python3 scripts/l2_slot/tb_corners.py macros/s16_core/netlist/source/s16_core.spice \\
+  macros/s16_bg/netlist/source/s16_bg.spice macros/slot_16/verification/sim/corners_reference.json reference''')
+open(p,'w').write(s)
+EOF
+grep -c "" docs/migration/l2-slot/SUMMARY.md
+```
+
+</details>
+
+*[Show corner results and compare (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/slot_16/verification/sim/corners_extracted.txt macros/slot_16/verification/sim/corners_reference.txt; python3 - <<'EOF'
+import json
+a=json.load(open('macros/slot_16/verification/sim/corners_extracted.json'))['runs']
+b=json.load(open('macros/slot_16/verification/sim/corners_reference.json'))['runs']
+k=lambda r:(r['corner'],r['temp'],r['vdd'],r['mode'])
+B={k(r):r for r in b}
+mx={q:0 for q in ('i1','vcm','vref','idd')}
+for r in a:
+    if 'error' in r or 'error' in B[k(r)]: continue
+    for q in mx: mx[q]=max(mx[q],abs(r[q]-B[k(r)][q]))
+print('max |extracted - reference| over all runs:', mx)
+EOF
+```
+
+</details>
+
+*[Commit corner results and summary, push (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-slot/SUMMARY.md'
+s=open(p).read()
+s=s.replace('''Equal to the reference netlist at DC within 0.001 uA / 0.1 mV
+(`tb_reference.txt`). Joint corners: g2-slot's sweeps (`docs/migration/g2-slot/`), not rerun on the extracted netlist.''','''Equal to the reference netlist at DC within 0.001 uA / 0.1 mV
+(`tb_reference.txt`).
+**Joint corners, both blocks extracted** [V] (`python3 scripts/l2_slot/tb_corners.py`, 120 runs per netlist set:
+5 MOS corners with their resistor / MOS-capacitor corners x -40 / 27 / 125 C x 3.0 / 3.3 / 5.0 / 5.5 V x 2 modes;
+`macros/slot_16/verification/sim/corners_extracted.txt`, `corners_reference.txt`): at 3.0 V, OA selected iout1 =
+iout2 = 4.099 .. 5.996 uA (at 5.5 V 4.144 .. 6.037), bandgap selected 3.893 .. 6.905 uA (5.5 V: 4.036 .. 7.167);
+vcm_rb 1.0882 .. 1.1072 V at 3.0 V, 1.0882 .. 1.1495 V over all (window 1.08 .. 1.15 V); vref_rb 0.461 .. 0.852 V;
+I(vdd) 31.9 .. 60.1 uA. Extracted against reference, largest difference over all 120 runs: 0.002 uA, 0.02 mV (vcm),
+0.21 mV (vref), 0.15 uA (I(vdd)).''')
+open(p,'w').write(s)
+EOF
+rm -rf scripts/l2_slot/__pycache__; git add -A docs/migration/l2-slot/SUMMARY.md scripts/l2_slot macros/s16_bg/verification/pex macros/slot_16/verification/sim && git status --short | head && git commit -q -m "l2-slot: s16_bg extracted (kpex 2.5D, 785 coupling capacitors, 9 PNP); joint corners (120 runs) on s16_core + s16_bg extracted vs reference (scripts/l2_slot/tb_corners.py): vcm_rb 1.088..1.150 V, iout 3.89..7.17 uA, extracted = reference within 2 nA / 0.2 mV; SUMMARY updated for items 1-5
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && git push -q origin claude/l2-slot 2>&1|tail -1; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
