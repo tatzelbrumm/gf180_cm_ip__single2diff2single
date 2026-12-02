@@ -13,7 +13,7 @@ Written by `python3 scripts/acceptance/matched_report.py --model behav` from `ma
 | Vcm | 1.244 | 1.258 | 1.1 % |
 | Vref | 0.405 | 0.618 | 42.3 % |
 | f3dB_s2d (limited) | 4.243e+06 | 4.243e+06 | 0.0 % |
-| Swing_s2d | 0.933 | 1 | 6.7 % |
+| Swing_s2d | 0.396 | 1 | 65.1 % |
 | PM_s2d (limited) | 65.51 | 65.51 | 0.0 % |
 | Iq_s2d | 6.209e-05 | 0.0001072 | 54.8 % |
 | PM_d2s (limited) | 65.49 | 65.49 | 0.0 % |
@@ -28,7 +28,7 @@ Written by `python3 scripts/acceptance/matched_report.py --model behav` from `ma
 | IqP (limited) | 0.0001552 | 0.000268 | 54.8 % |
 | Gain_rt (limited) | 1 | 1 | 0.0 % |
 | f3dB_rt (limited) | 3.403e+06 | 3.403e+06 | 0.0 % |
-| Err_rt (limited) | 7.598e-05 | 0.04344 | 913.3 % |
+| Err_rt (limited) | 7.598e-05 | 0.04343 | 913.6 % |
 
 Runs that fail an overall limit (conditions; failed quantities with value):
 
@@ -37,25 +37,25 @@ Runs that fail an overall limit (conditions; failed quantities with value):
 - corner_mos ss, corner_r ff, vdd 3.0, temp -40: Err_rt 6.851e-03; Iref 5.818e-06, IR 0.760, Vref 0.413, Hdrm_s2d 1.170
 - corner_mos sf, corner_r ff, vdd 3.0, temp -40: Err_rt 6.851e-03; Iref 5.818e-06, IR 0.760, Vref 0.413, Hdrm_s2d 1.170
 - corner_mos fs, corner_r ff, vdd 3.0, temp -40: Err_rt 6.851e-03; Iref 5.818e-06, IR 0.760, Vref 0.413, Hdrm_s2d 1.170
-- corner_mos typical, corner_r typical, vdd 3.0, temp 125: Err_rt 1.668e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
-- corner_mos ff, corner_r typical, vdd 3.0, temp 125: Err_rt 1.668e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
-- corner_mos ss, corner_r typical, vdd 3.0, temp 125: Err_rt 1.668e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
-- corner_mos sf, corner_r typical, vdd 3.0, temp 125: Err_rt 1.668e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
-- corner_mos fs, corner_r typical, vdd 3.0, temp 125: Err_rt 1.668e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
-- corner_mos typical, corner_r ff, vdd 3.0, temp 125: Err_rt 4.344e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
-- corner_mos ff, corner_r ff, vdd 3.0, temp 125: Err_rt 4.344e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
-- corner_mos ss, corner_r ff, vdd 3.0, temp 125: Err_rt 4.344e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
-- corner_mos sf, corner_r ff, vdd 3.0, temp 125: Err_rt 4.344e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
-- corner_mos fs, corner_r ff, vdd 3.0, temp 125: Err_rt 4.344e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
-- corner_mos typical, corner_r typical, vdd 3.3, temp 125: Err_rt 9.871e-03; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.445
-- corner_mos ff, corner_r typical, vdd 3.3, temp 125: Err_rt 9.871e-03; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.445
-- corner_mos ss, corner_r typical, vdd 3.3, temp 125: Err_rt 9.871e-03; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.445
-- corner_mos sf, corner_r typical, vdd 3.3, temp 125: Err_rt 9.871e-03; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.445
-- corner_mos fs, corner_r typical, vdd 3.3, temp 125: Err_rt 9.871e-03; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.445
-- corner_mos typical, corner_r ff, vdd 3.3, temp 125: Err_rt 1.801e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.438
-- corner_mos ff, corner_r ff, vdd 3.3, temp 125: Err_rt 1.801e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.438
-- corner_mos ss, corner_r ff, vdd 3.3, temp 125: Err_rt 1.801e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.438
-- corner_mos sf, corner_r ff, vdd 3.3, temp 125: Err_rt 1.801e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.438
+- corner_mos typical, corner_r typical, vdd 3.0, temp 125: Err_rt 1.667e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
+- corner_mos ff, corner_r typical, vdd 3.0, temp 125: Err_rt 1.667e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
+- corner_mos ss, corner_r typical, vdd 3.0, temp 125: Err_rt 1.667e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
+- corner_mos sf, corner_r typical, vdd 3.0, temp 125: Err_rt 1.667e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
+- corner_mos fs, corner_r typical, vdd 3.0, temp 125: Err_rt 1.667e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
+- corner_mos typical, corner_r ff, vdd 3.0, temp 125: Err_rt 4.343e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
+- corner_mos ff, corner_r ff, vdd 3.0, temp 125: Err_rt 4.343e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
+- corner_mos ss, corner_r ff, vdd 3.0, temp 125: Err_rt 4.343e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
+- corner_mos sf, corner_r ff, vdd 3.0, temp 125: Err_rt 4.343e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
+- corner_mos fs, corner_r ff, vdd 3.0, temp 125: Err_rt 4.343e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
+- corner_mos typical, corner_r typical, vdd 3.3, temp 125: Err_rt 9.861e-03; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.445
+- corner_mos ff, corner_r typical, vdd 3.3, temp 125: Err_rt 9.861e-03; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.445
+- corner_mos ss, corner_r typical, vdd 3.3, temp 125: Err_rt 9.861e-03; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.445
+- corner_mos sf, corner_r typical, vdd 3.3, temp 125: Err_rt 9.861e-03; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.445
+- corner_mos fs, corner_r typical, vdd 3.3, temp 125: Err_rt 9.861e-03; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.445
+- corner_mos typical, corner_r ff, vdd 3.3, temp 125: Err_rt 1.800e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.438
+- corner_mos ff, corner_r ff, vdd 3.3, temp 125: Err_rt 1.800e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.438
+- corner_mos ss, corner_r ff, vdd 3.3, temp 125: Err_rt 1.800e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.438
+- corner_mos sf, corner_r ff, vdd 3.3, temp 125: Err_rt 1.800e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.438
 - ... and 21 more (see the parameter file)
 
 ## const5u_params
@@ -125,7 +125,7 @@ Runs that fail an overall limit (conditions; failed quantities with value):
 | Vcm | 1.244 | 1.258 | 1.1 % |
 | Vref | 0.405 | 0.618 | 42.3 % |
 | f3dB_s2d (limited) | 4.243e+06 | 4.243e+06 | 0.0 % |
-| Swing_s2d | 0.933 | 1 | 6.8 % |
+| Swing_s2d | 0.396 | 1 | 65.5 % |
 | PM_s2d (limited) | 65.51 | 65.51 | 0.0 % |
 | Iq_s2d | 6.209e-05 | 0.0001072 | 54.8 % |
 | PM_d2s (limited) | 65.49 | 65.49 | 0.0 % |
@@ -140,7 +140,7 @@ Runs that fail an overall limit (conditions; failed quantities with value):
 | IqP (limited) | 0.0001552 | 0.000268 | 54.8 % |
 | Gain_rt (limited) | 1 | 1 | 0.0 % |
 | f3dB_rt (limited) | 3.403e+06 | 3.403e+06 | 0.0 % |
-| Err_rt (limited) | 7.598e-05 | 0.04344 | 543.6 % |
+| Err_rt (limited) | 7.598e-05 | 0.04343 | 543.8 % |
 
 Runs that fail an overall limit (conditions; failed quantities with value):
 
@@ -149,16 +149,16 @@ Runs that fail an overall limit (conditions; failed quantities with value):
 - corner_mos ss, corner_r ff, temp -40: Err_rt 6.851e-03; Iref 5.818e-06, IR 0.760, Vref 0.413, Hdrm_s2d 1.170
 - corner_mos sf, corner_r ff, temp -40: Err_rt 6.851e-03; Iref 5.818e-06, IR 0.760, Vref 0.413, Hdrm_s2d 1.170
 - corner_mos fs, corner_r ff, temp -40: Err_rt 6.851e-03; Iref 5.818e-06, IR 0.760, Vref 0.413, Hdrm_s2d 1.170
-- corner_mos typical, corner_r typical, temp 125: Err_rt 1.668e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
-- corner_mos ff, corner_r typical, temp 125: Err_rt 1.668e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
-- corner_mos ss, corner_r typical, temp 125: Err_rt 1.668e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
-- corner_mos sf, corner_r typical, temp 125: Err_rt 1.668e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
-- corner_mos fs, corner_r typical, temp 125: Err_rt 1.668e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
-- corner_mos typical, corner_r ff, temp 125: Err_rt 4.344e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
-- corner_mos ff, corner_r ff, temp 125: Err_rt 4.344e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
-- corner_mos ss, corner_r ff, temp 125: Err_rt 4.344e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
-- corner_mos sf, corner_r ff, temp 125: Err_rt 4.344e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
-- corner_mos fs, corner_r ff, temp 125: Err_rt 4.344e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
+- corner_mos typical, corner_r typical, temp 125: Err_rt 1.667e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
+- corner_mos ff, corner_r typical, temp 125: Err_rt 1.667e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
+- corner_mos ss, corner_r typical, temp 125: Err_rt 1.667e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
+- corner_mos sf, corner_r typical, temp 125: Err_rt 1.667e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
+- corner_mos fs, corner_r typical, temp 125: Err_rt 1.667e-02; Iref 5.361e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
+- corner_mos typical, corner_r ff, temp 125: Err_rt 4.343e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
+- corner_mos ff, corner_r ff, temp 125: Err_rt 4.343e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
+- corner_mos ss, corner_r ff, temp 125: Err_rt 4.343e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
+- corner_mos sf, corner_r ff, temp 125: Err_rt 4.343e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
+- corner_mos fs, corner_r ff, temp 125: Err_rt 4.343e-02; Iref 6.700e-06, IR 0.760, Vref 0.618, Hdrm_s2d 1.189
 
 ## mm_params
 
@@ -175,9 +175,9 @@ Iterations collated by CACE (one row of lists): see the parameter file; the beha
 | Vcm | 1.244 | 1.247 | 0.2 % |
 | Vref | 0.405 | 0.604 | 39.9 % |
 | f3dB_s2d (limited) | 2.458e+06 | 3.257e+06 | 28.1 % |
-| Swing_s2d | 0.695 | 0.868 | 21.8 % |
+| Swing_s2d | 0.401 | 0.868 | 62.3 % |
 | PM_s2d (limited) | 65.51 | 65.52 | 0.0 % |
-| Iq_s2d | 6.21e-05 | 7.146e-05 | 14.0 % |
+| Iq_s2d | 6.21e-05 | 7.147e-05 | 14.0 % |
 | PM_d2s (limited) | 65.5 | 65.51 | 0.0 % |
 | IqP (limited) | 0.0001552 | 0.0001787 | 14.1 % |
 | Iq_d2s | 0.0002173 | 0.0002501 | 14.0 % |
@@ -190,7 +190,7 @@ Iterations collated by CACE (one row of lists): see the parameter file; the beha
 | IqP (limited) | 0.0001552 | 0.0001787 | 14.1 % |
 | Gain_rt (limited) | 1 | 1 | 0.0 % |
 | f3dB_rt (limited) | 1.971e+06 | 2.612e+06 | 28.2 % |
-| Err_rt (limited) | 0.08372 | 0.253 | 100.3 % |
+| Err_rt (limited) | 0.08372 | 0.253 | 100.4 % |
 
 Runs that fail an overall limit (conditions; failed quantities with value):
 
@@ -210,8 +210,8 @@ Runs that fail an overall limit (conditions; failed quantities with value):
 - ref_temp 27, vdd 3.0, temp 125: Err_rt 0.229; Iref 4.167e-06, IR 0.473, Vref 0.603, Hdrm_s2d 1.378
 - ref_temp 125, vdd 3.0, temp 125: Err_rt 0.204; Iref 4.466e-06, IR 0.507, Vref 0.604, Hdrm_s2d 1.350
 - ref_temp -40, vdd 5.5, temp 125: Err_rt 0.253; Iref 3.881e-06, IR 0.440, Vref 0.601, Hdrm_s2d 3.902
-- ref_temp 27, vdd 5.5, temp 125: Err_rt 0.230; Iref 4.167e-06, IR 0.473, Vref 0.603, Hdrm_s2d 3.875
-- ref_temp 125, vdd 5.5, temp 125: Err_rt 0.205; Iref 4.466e-06, IR 0.507, Vref 0.604, Hdrm_s2d 3.847
+- ref_temp 27, vdd 5.5, temp 125: Err_rt 0.229; Iref 4.167e-06, IR 0.473, Vref 0.603, Hdrm_s2d 3.875
+- ref_temp 125, vdd 5.5, temp 125: Err_rt 0.204; Iref 4.466e-06, IR 0.507, Vref 0.604, Hdrm_s2d 3.847
 
 ## broken_refff_padss_params
 
@@ -266,7 +266,7 @@ Runs that fail an overall limit (conditions; failed quantities with value):
 | Iq_s2d | 7.452e-05 | 8.576e-05 | 14.0 % |
 | PM_d2s (limited) | 65.49 | 65.5 | 0.0 % |
 | IqP (limited) | 0.0001863 | 0.0002144 | 14.0 % |
-| Iq_d2s | 0.0002608 | 0.0003001 | 14.0 % |
+| Iq_d2s | 0.0002608 | 0.0003002 | 14.0 % |
 | Hdrm_s2d | 1.157 | 3.725 | 106.0 % |
 | Gain_s2d (limited) | 2 | 2 | 0.0 % |
 | f3dB_s2d (limited) | 3.686e+06 | 4.884e+06 | 28.1 % |
@@ -276,14 +276,14 @@ Runs that fail an overall limit (conditions; failed quantities with value):
 | IqP (limited) | 0.0001863 | 0.0002144 | 14.0 % |
 | Gain_rt (limited) | 1 | 1 | 0.0 % |
 | f3dB_rt (limited) | 2.957e+06 | 3.917e+06 | 28.1 % |
-| Err_rt (limited) | 7.603e-05 | 0.08435 | 342.4 % |
+| Err_rt (limited) | 7.603e-05 | 0.08434 | 342.4 % |
 
 Runs that fail an overall limit (conditions; failed quantities with value):
 
-- ref_temp -40, vdd 3.0, temp 125: Err_rt 8.430e-02; Iref 4.657e-06, IR 0.661, Vref 0.606, Hdrm_s2d 1.227
-- ref_temp 125, vdd 3.0, temp 125: Err_rt 1.671e-02; Iref 5.360e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
-- ref_temp -40, vdd 5.5, temp 125: Err_rt 8.435e-02; Iref 4.657e-06, IR 0.661, Vref 0.606, Hdrm_s2d 3.725
-- ref_temp 125, vdd 5.5, temp 125: Err_rt 9.998e-03; Iref 5.360e-06, IR 0.760, Vref 0.610, Hdrm_s2d 3.643
+- ref_temp -40, vdd 3.0, temp 125: Err_rt 8.429e-02; Iref 4.657e-06, IR 0.661, Vref 0.606, Hdrm_s2d 1.227
+- ref_temp 125, vdd 3.0, temp 125: Err_rt 1.670e-02; Iref 5.360e-06, IR 0.760, Vref 0.610, Hdrm_s2d 1.159
+- ref_temp -40, vdd 5.5, temp 125: Err_rt 8.434e-02; Iref 4.657e-06, IR 0.661, Vref 0.606, Hdrm_s2d 3.725
+- ref_temp 125, vdd 5.5, temp 125: Err_rt 9.988e-03; Iref 5.360e-06, IR 0.760, Vref 0.610, Hdrm_s2d 3.643
 
 ## broken_supply_params
 

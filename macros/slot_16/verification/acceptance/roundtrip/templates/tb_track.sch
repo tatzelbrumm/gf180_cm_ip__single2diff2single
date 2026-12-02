@@ -49,6 +49,7 @@ value="
 .options savecurrents method=gear reltol=1e-4
 .option warn=1
 .control
+* failed measures read as failing values: bandwidth 0, phase margin 0 (g1-test-decks 2026-12-02)
 save v(pad_in) v(pad_out) v(src) i(VDVDD) @b.xiri.bout[i]
 op
 let Iref = @b.xiri.bout[i]
@@ -62,10 +63,27 @@ meas dc v0 find v(pad_out) when v(src)=CACE\{v_ref=0.5\}
 let Gain_rt = (vp - vm)/0.2
 let dev = abs(v(pad_out) - v0 - Gain_rt*(v(src) - CACE\{v_ref=0.5\}))
 let dsrc = v(src) - CACE\{v_ref=0.5\}
-let ulo = -CACE\{v_ref=0.5\}
-let uhi = CACE[CACE\{vdd\} - CACE\{v_ref=0.5\}]
+* a failed measure never reads as the best case (g1-test-decks 2026-12-02): a sweep end counts as a window edge only
+* when the sweep reached it and the error there is within the threshold; otherwise the edge is set to the centre
+let ulo = -1e30
+let uhi = -1e30
 meas dc ulo find dsrc when dev=2m fall=last
 meas dc uhi find dsrc when dev=2m rise=1
+let nlast = length(dev) - 1
+if ulo < -1e29
+  let ulo = 0
+  if dev[0] < 2m
+    let ulo = dsrc[0]
+  end
+end
+if uhi < -1e29
+  let uhi = 0
+  if dev[nlast] < 2m
+    if v(src)[nlast] > CACE[CACE\{vdd\} - 0.006]
+      let uhi = dsrc[nlast]
+    end
+  end
+end
 let Swing = uhi - ulo
 set s_g = $&Gain_rt
 set s_sw = $&Swing
@@ -74,7 +92,7 @@ ac dec 50 10 1G
 let A = mag(v(pad_out))
 meas ac a1k find A at=1k
 let adn = 20*log10(A/a1k)
-let f3dB = 1e12
+let f3dB = 0
 meas ac f3dB when adn=-3 fall=1
 let Gain_rt = $s_g
 let Swing = $s_sw

@@ -1,2 +1,2 @@
 python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/pad_ref_rb/pad_ref_rb.yaml --model wrong
-started 2026-12-02T00:23:58+00:00, CACE exit code 0
+started 2026-12-02T08:40:04+00:00, CACE exit code 0

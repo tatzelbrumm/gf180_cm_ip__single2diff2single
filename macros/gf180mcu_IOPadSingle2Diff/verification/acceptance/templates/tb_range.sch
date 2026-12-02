@@ -57,10 +57,27 @@ meas dc vd0 find vd at=0
 let Gain = (vdp - vdm)/0.2
 let err = abs(vd - vd0 - Gain*v(u))/Gain
 * the contiguous range around u = 0 that is linear to 1 mV (input-referred); the sweep ends by default
-let ulo = -CACE\{v_ref=1.2\}
-let uhi = CACE[CACE\{vdd\} - CACE\{v_ref=1.2\}]
+* a failed measure never reads as the best case (g1-test-decks 2026-12-02): a sweep end counts as a window edge only
+* when the sweep reached it and the error there is within the threshold; otherwise the edge is set to the centre
+let ulo = -1e30
+let uhi = -1e30
 meas dc ulo when err=1m fall=last to=0
 meas dc uhi when err=1m rise=1 from=0
+let nlast = length(err) - 1
+if ulo < -1e29
+  let ulo = 0
+  if err[0] < 1m
+    let ulo = v(u)[0]
+  end
+end
+if uhi < -1e29
+  let uhi = 0
+  if err[nlast] < 1m
+    if v(u)[nlast] > CACE[CACE\{vdd\} - CACE\{v_ref=1.2\} - 0.011]
+      let uhi = v(u)[nlast]
+    end
+  end
+end
 let Vin_min = ulo + CACE\{v_ref=1.2\}
 let Vin_max = uhi + CACE\{v_ref=1.2\}
 echo $&Vin_min $&Vin_max > CACE\{filename\}_CACE\{N\}.data

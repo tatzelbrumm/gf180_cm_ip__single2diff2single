@@ -55,6 +55,7 @@ value="
 .options savecurrents method=gear reltol=1e-4
 .option warn=1
 .control
+* failed measures read as failing values: bandwidth 0, phase margin 0 (g1-test-decks 2026-12-02)
 save v(pad) v(vref) v(dp) i(VDVDD) @b.xir.bout[i] CACE\{probe_ip\}
 op
 let Iref = @b.xir.bout[i]
@@ -71,13 +72,14 @@ let H = v(pad)
 let A = mag(H)
 meas ac a1k find A at=1k
 let a3 = a1k/sqrt(2)
-let f3dB = 1e12
+let f3dB = 0
 meas ac f3dB when A=a3 fall=1
 let L = H/(0.5 - H)
 let Lm = mag(L)
 let Lp = 180/pi*cph(L)
-let fc = 1e12
+let fc = 0
 meas ac fc when Lm=1 fall=1
+let lpc = -180
 meas ac lpc find Lp at=fc
 let PM_eq = 180 + lpc
 set s_f3db = $&f3dB
@@ -99,13 +101,33 @@ let Gain = (vop - $s_vom)/0.4
 set s_gain = $&Gain
 set s_vo0 = $&vo0
 let err = abs(vo - vo0 - Gain*v(dp))
-let dhi = CACE\{vdbig=3\}
+* a failed measure never reads as the best case (g1-test-decks 2026-12-02): a sweep end counts as a window edge only
+* when the sweep reached it and the error there is within the threshold; otherwise the edge is set to the centre
+let dhi = -1e30
 meas dc dhi when err=10m rise=1
+let nlast = length(err) - 1
+if dhi < -1e29
+  let dhi = 0
+  if err[nlast] < 10m
+    if v(dp)[nlast] > CACE[0.999*CACE\{vdbig=3\}]
+      let dhi = v(dp)[nlast]
+    end
+  end
+end
 set s_dhi = $&dhi
 setplot dc1
 let errn = abs(v(pad) - v(vref) - $s_vo0 - $s_gain*v(dp))
-let dlo = -CACE\{vdbig=3\}
+let dlo = -1e30
 meas dc dlo when errn=10m rise=1
+let nlastn = length(errn) - 1
+if dlo < -1e29
+  let dlo = 0
+  if errn[nlastn] < 10m
+    if v(dp)[nlastn] < CACE[-0.999*CACE\{vdbig=3\}]
+      let dlo = v(dp)[nlastn]
+    end
+  end
+end
 let Swing = $s_gain*($s_dhi - dlo)
 set s_swing = $&Swing
 let Gain = $s_gain

@@ -55,7 +55,8 @@ let vn = (v(pad_out) - v0)/(v1 - v0)
 meas tran vnmax max vn from=1u to=4.9u
 let Overshoot = vnmax - 1
 let er = abs(vn - 1)
-let tsr = 1u
+* a failed settling measure gives 1 s (fails), not 0
+let tsr = 1
 meas tran tsr when er=0.01 cross=last from=1u to=4.9u
 let t_settle = tsr - 1.0005u
 echo $&t_settle $&Overshoot > CACE\{filename\}_CACE\{N\}.data
