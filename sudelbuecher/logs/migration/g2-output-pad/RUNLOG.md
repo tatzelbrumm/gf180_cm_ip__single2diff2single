@@ -147,3 +147,7 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   1.27 mA; VDD loss while enabled latches it ON. Trials on temporary copies: polarity swap fixes power-up only; swap +
   weak pull-up on ls_s1n (pfet 0.5 / 50) fixes both (keeper 0.3 .. 1.4 uA only while enabled); a pull-down keeper in
   the original polarity fails. Recommended swapkeep; no circuit change until the coordinator answers (b23ba54).
+- Coordinator chose `swap` (keeper held). Done: XM8 / XM1 inputs swapped, shifter output en_b, XIEP / XIEN 8 / 4 um nf 4
+  make en_hv. m1.py identical, sheets 0, enable set 36 / 36 unchanged, power-up over tt / ss / ff x -40 / 125 C: ramps
+  off 20 / 20, VDD loss still latches on 10 / 10. Margin: 2 fF on ls_s1n keeps it off, 5 fF flips it on (needs the
+  layout's PEX to confirm the sign). Commit ae7d3e2; reported.
