@@ -147,6 +147,20 @@ Source: `verification/sim/results/track.csv` (`accept.py track`). "track": iref 
 | 3.3 | track | 0.4952 .. 0.5 | 1.33 .. 2.99 | 70.0 .. 80.6 | 146 .. 302 | 0.05 .. 1.89 | 78 % / 14 % / 73 % |
 | 3.3 | ideal | 0.4963 .. 0.5 | 1.41 .. 2.99 | 69.0 .. 81.6 | 197 .. 212 | 0.17 .. 1.87 | 76 % / 17 % / 8 % |
 
+### Tracking with three references (joint corners: 5 MOS x 3 resistor corners x 3 temperatures, vref 1.0 V)
+
+Sources: `track_oa.csv` (oa: the slot's Oguey-Aebischer core + bias_dist_pd leg, g2-slot, its own supply current not counted), `track.csv` (stand-in: 0.75 V across a 150 kOhm unit resistor; ideal: 5 uA). Limits at 3.3 V: I_Q 150 .. 300 uA, ring <= 400 uA, gain 0.49 .. 0.51, BW >= 1 MHz, PM >= 60 deg.
+
+| DVDD | iref | I_Q (uA) | ring (uA) | class-AB floor (uA) | gain | BW (MHz) | PM (deg) |
+|---|---|---|---|---|---|---|---|
+| 3.0 | oa | 160 .. 246 | 241 .. 360 | 59 .. 121 | 0.4948 .. 0.5 | 1.41 .. 2.99 | n/a |
+| 3.0 | stand-in | 139 .. 295 | 212 .. 425 | 49 .. 157 | 0.4951 .. 0.5 | 1.33 .. 2.99 | 69.7 .. 80.4 |
+| 3.0 | ideal | 191 .. 205 | 285 .. 301 | 77 .. 94 | 0.4963 .. 0.5 | 1.41 .. 2.99 | 68.7 .. 81.5 |
+| 3.3 | oa | 169 .. 252 | 252 .. 367 | 65 .. 125 | 0.4949 .. 0.5 | 1.41 .. 2.99 | n/a |
+| 3.3 | stand-in | 146 .. 302 | 219 .. 434 | 53 .. 163 | 0.4952 .. 0.5 | 1.33 .. 2.99 | 70.0 .. 80.6 |
+| 3.3 | ideal | 197 .. 212 | 293 .. 310 | 83 .. 99 | 0.4963 .. 0.5 | 1.41 .. 2.99 | 69.0 .. 81.6 |
+| 5.0 | oa | 197 .. 278 | 285 .. 397 | 82 .. 141 | 0.4948 .. 0.5 | 1.41 .. 2.99 | n/a |
+
 ### Miller capacitors over the linear output range (tt, 27 C, vref 1.0 V; `scripts/cmiller.py`, `results/cmiller.json`)
 
 | DVDD | pad range (V) | CMA min / at vd = 0 / max (pF) | CMB min / at vd = 0 / max (pF) |
