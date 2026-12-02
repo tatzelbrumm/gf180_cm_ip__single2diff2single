@@ -46,6 +46,7 @@ GRID = (0.7, 209.7, 74.3, 350.0)   # router area x0 y0 x1 y1
 SUPPLIES = ("DVDD", "DVSS")
 PIN_VIAS = set()
 PORT_Y0 = {}       # per port: lower end of its Metal2 stub (default 348.4)
+BRIDGES = []       # (net, y, [x taps]): Metal3 track in a gap between rail bands, Via2 + Metal2 pad at each tap
 DV, DS = "DVDD", "DVSS"
 # instance, cell, x, y (lower-left of the placed bounding box), rotation (deg), {cell net: top net} (None: internal)
 PLACE = [
@@ -185,8 +186,23 @@ class Build:
         m1.insert(bus)
         for x1, x2 in straps:
             m1.insert(db.Box(um(x1), um(209.2), um(x2), um(209.7)))
-        self.terms["a"] = [t for t in self.terms["a"] if not (t[0] == "m2" and t[1].bbox().top < um(209.7))]
+        # the bus replaces the gate stubs (pad part, below the bus); cell terminals of a elsewhere stay
+        self.terms["a"] = [t for t in self.terms["a"] if not (t[0] == "m2" and t[1].bbox().top < um(209.7)
+                                                              and t[1].bbox().left > um(0) and t[1].bbox().right < um(75))]
         self.add_term("a", "m1", db.Region(bus))
+
+    def bridges(self):
+        """Metal3 crossings between the rail bands (COMMON_RULES, "Metal3 crossings in wide pads"): one 0.38 um track
+        per gap (0.31 um from the bands), Via2 and a Metal2 pad at each tap; the pads are terminals of the net."""
+        li3 = self.ly.layer(42, 0)
+        for net, y, xs in BRIDGES:
+            self.top.shapes(li3).insert(db.Box(um(min(xs) - 0.19), um(y - 0.19), um(max(xs) + 0.19), um(y + 0.19)))
+            for x in xs:
+                pad = db.Box(um(x - 0.19), um(y - 0.19), um(x + 0.19), um(y + 0.19))
+                self.top.shapes(self.li["via2"]).insert(db.Box(um(x - 0.13), um(y - 0.13), um(x + 0.13), um(y + 0.13)))
+                self.top.shapes(self.li["m2"]).insert(pad)
+                self.add_term(net, "m2", db.Region(pad))
+            print(f"bridge {net}: Metal3 at y {y}, taps {xs}")
 
     def rail_labels(self):
         """Copy the pad cell's rail labels (Metal3 / Metal4 / Metal5 label layers) into the top cell, so that the supply
@@ -256,13 +272,17 @@ class Build:
                 if own.is_empty():
                     continue
                 own.merge()
-                closed = own.sized(dd, dd, 0).sized(-dd, -dd, 0)
+                closed = own.sized(dd, dd, 2).sized(-dd, -dd, 2)   # mode 2: square corners on Manhattan shapes
                 add = closed - own
                 if add.is_empty():
                     continue
                 foreign = (rt.obst[lay] - own) + (allw - sh[lay])
                 ok = db.Region()
                 for p in add.each():
+                    if not p.is_box() and any(e.dx() != 0 and e.dy() != 0 for e in p.each_edge()):
+                        continue                      # not Manhattan: skip
+                    if any(q.x % 5 or q.y % 5 for q in p.each_point_hull()):
+                        continue                      # off the 5 nm grid: skip
                     pr = db.Region(p)
                     if (pr.sized(um(sp)) & foreign).is_empty():
                         ok += pr
@@ -328,7 +348,36 @@ class Build:
                 if not done:
                     failed.append((net, pr))
         print(f"supplies: {n_ok} rings tapped in place, {len(failed)} to route")
+        self.supply_straps()
         return failed
+
+    def supply_straps(self):
+        """Metal2 supply straps of cells without a Metal1 ring of that net (the unit array's vdd): a Via2 centred on
+        the strap every 2 um where a band of its net lies above (Metal3 checked), inside the strap's own width."""
+        m3 = db.Region(self.top.begin_shapes_rec(self.ly.layer(42, 0))).merged()
+        for net in SUPPLIES:
+            bands = [(y0, y1) for n, y0, y1 in RAILS if n == net]
+            m1t = db.Region()
+            for lay, reg in self.terms.get(net, []):
+                if lay == "m1":
+                    m1t += reg
+            n_via = 0
+            for lay, reg in self.terms.get(net, []):
+                if lay != "m2" or not reg.interacting(m1t).is_empty():
+                    continue
+                for y0, y1 in bands:
+                    win = reg & db.Region(db.Box(um(GRID[0]), um(y0 + 0.6), um(GRID[2]), um(y1 - 0.6)))
+                    for bx in [p.bbox() for p in win.each() if p.is_box()]:
+                        if bx.width() < um(0.38) or bx.height() < um(0.5):
+                            continue
+                        xc = (bx.left + bx.right) // 2 // 5 * 5
+                        for yy in range(bx.bottom + um(0.25), bx.top - um(0.25), um(2.0)):
+                            v = db.Box(xc - um(0.13), yy - um(0.13), xc + um(0.13), yy + um(0.13))
+                            if (db.Region(v) - m3).is_empty():
+                                self.top.shapes(self.li["via2"]).insert(v)
+                                n_via += 1
+            if n_via:
+                print(f"supplies: {net} Metal2 straps without ring: {n_via} Via2 to the rails")
 
     def supplies_routed(self, rt, failed):
         via2 = []
@@ -384,6 +433,7 @@ def main():
     b = Build()
     b.place()
     b.prewire()
+    b.bridges()
     b.rail_labels()
     b.ports()
     if not a.place_only:

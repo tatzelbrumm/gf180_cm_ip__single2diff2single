@@ -103,14 +103,92 @@ B.PLACE = [
           dc2=None, pde=None, en_3v3="en_3v3", vss=DS)),
     # --- EH top: level shifter en_3v3 -> en_hv (glue level_shift_5v circuit, BACKANNOTATION.md) and its two input
     #     inverters (glue std_inv_2 on the pad's always-on VDD)
-    ("Xlsn", "d2s_lsn", 80.0, 329.0, 0, dict(net1="ls_net1", in_p="ls_inp", s1n="ls_s1n", in_n="ls_inn",
+    ("Xlsn", "d2s_lsn", 77.6, 329.0, 0, dict(net1="ls_net1", in_p="ls_inp", s1n="ls_s1n", in_n="ls_inn",
                                               s2n="ls_s2n", out="en_hv", vss=DS)),
-    ("Xlsp", "d2s_lsp", 95.2, 331.0, 0, dict(net1="ls_net1", s1n="ls_s1n", s2n="ls_s2n", out="en_hv", vdd=DV)),
+    ("Xlsp", "d2s_lsp", 95.6, 331.0, 0, dict(net1="ls_net1", s1n="ls_s1n", s2n="ls_s2n", out="en_hv", vdd=DV)),
     ("Xinv1", "std_inv_2", 107.6, 318.8, 0, dict(A="en_3v3", Y="ls_inn", VDD="VDD", VSS=DS)),
     ("Xinv2", "std_inv_2", 107.6, 311.6, 0, dict(A="ls_inn", Y="ls_inp", VDD="VDD", VSS=DS)),
 ]
 B.PIN_VIAS = {"Xinv1", "Xinv2"}          # cells whose small Metal1 signal pins get a Via1 + Metal2 pad (router access from above)
-B.PORT_Y0 = {"en_3v3_b": 349.4}   # unused pin: short stub, so that en_3v3 can pass below it along the core edge
+# Metal3 crossings (COMMON_RULES "Metal3 crossings in wide pads"): bias lines and enables only; the EH tap sits in the
+# lane right of the EH cells, next to the cells that use the net. vbnc's crossing (gap y 325.5) is drawn by
+# prewire_ncasc below.
+B.BRIDGES = [("vbp", 285.5, [-1.5, 106.6]), ("vbn", 197.5, [-1.5, 105.4]),
+             ("iref", 333.5, [53.0, 111.9]), ("en_hv", 229.5, [58.5, 108.2]), ("vabp", 245.5, [40.0, 108.2]),
+             ("vabn", 253.5, [1.3, 108.2]), ("vcn2", 261.5, [30.0, 108.2])]
+
+# --- hand-drawn escapes of the fold cascodes (d2s_ncasc2 at (8.0, 313.2)). The cell's Metal2 buses run its full width
+# in two stacks of four (bottom row: b y l1 x, top row: y b x l1) plus vbnc/vss in the middle, reachable only at the
+# ends; right of the cell is a pocket closed by the pad's DVSS Metal2 strip (x 45.6-47.6, y 286-333) and the CDM block
+# below. Each net's two buses are joined by a Metal1 strap at one end: x, y on the left (then Metal2 through the left
+# crossing window into EL), b, l1 on the right (then Metal1 under the DVSS strip into the open channel x 52-72), vbnc
+# on the right (Metal2 to a Metal3 crossing in the gap y 325.5 to EH).
+NC_X0, NC_Y0 = 8.0, 313.2
+NC_BUS = dict(bot=dict(b=1.84, y=2.74, l1=3.64, x=4.54), mid=dict(vbnc=(14.39, 15.49)),
+              top=dict(y=25.34, b=26.24, x=27.14, l1=28.04))
+NC_L, NC_R = NC_X0 + 0.14, NC_X0 + 31.76          # bus ends
+
+
+def _box(b, lay, x1, y1, x2, y2):
+    s = db.Box(B.um(min(x1, x2)), B.um(min(y1, y2)), B.um(max(x1, x2)), B.um(max(y1, y2)))
+    b.top.shapes(b.li[lay]).insert(s)
+    return db.Region(s)
+
+
+def _via1(b, x, y):
+    _box(b, "via1", x - 0.13, y - 0.13, x + 0.13, y + 0.13)
+    _box(b, "m1", x - 0.2, y - 0.2, x + 0.2, y + 0.2)
+    _box(b, "m2", x - 0.2, y - 0.2, x + 0.2, y + 0.2)
+
+
+def prewire_ncasc(b):
+    bus = lambda row, n: NC_Y0 + NC_BUS[row][n] + 0.25          # bus centre line
+    ncbox = db.Box(B.um(NC_X0), B.um(NC_Y0), B.um(NC_X0 + 31.9), B.um(NC_Y0 + 30.38))
+    for net in ("x", "y", "b", "l1", "vbnc"):                      # the cell's bus terminals are replaced below
+        b.terms[net] = [t for t in b.terms.get(net, []) if not (t[0] == "m2" and (t[1].bbox() & ncbox) == t[1].bbox())]
+    # left: straps x 2.6 (y), 3.6 (x); bottom buses extended left to the straps; top buses on to x -2.5 (EL)
+    for net, xs in (("y", 2.6), ("x", 3.6)):
+        yb, yt = bus("bot", net), bus("top", net)
+        _box(b, "m2", xs - 0.29, yb - 0.25, NC_L, yb + 0.25)
+        _box(b, "m1", xs - 0.2, yb - 0.2, xs + 0.2, yt + 0.2)
+        _via1(b, xs, yb); _via1(b, xs, yt)
+        t = _box(b, "m2", -2.5, yt - 0.25, NC_L, yt + 0.25)
+        b.add_term(net, "m2", t)
+    # right: straps x 40.6 (l1, inner) and 42.0 (b, outer); exits on Metal1 to x 56: b at y 319.5 from its strap, l1 at
+    # y 321.0 (Metal2 over the b strap, Via1 down at x 43.0)
+    for net, xs in (("l1", 40.6), ("b", 42.0)):
+        yb, yt = bus("bot", net), bus("top", net)
+        _box(b, "m2", NC_R, yb - 0.25, xs + 0.29, yb + 0.25)
+        _box(b, "m2", NC_R, yt - 0.25, xs + 0.29, yt + 0.25)
+        _box(b, "m1", xs - 0.2, yb - 0.2, xs + 0.2, yt + 0.2)
+        _via1(b, xs, yb); _via1(b, xs, yt)
+    b.add_term("b", "m1", _box(b, "m1", 42.0, 319.31, 56.0, 319.69))
+    _via1(b, 40.6, 321.0); _box(b, "m2", 40.4, 320.81, 43.2, 321.19); _via1(b, 43.0, 321.0)
+    b.add_term("l1", "m1", _box(b, "m1", 42.8, 320.81, 56.0, 321.19))
+    # vbnc: both buses joined at the right end, Metal2 to (44.6, 325.5), Metal3 in the gap to the EH tap (111.9, 325.5)
+    y1, y2 = (NC_Y0 + v for v in NC_BUS["mid"]["vbnc"])
+    _box(b, "m2", NC_R, y1, NC_R + 0.58, y2 + 0.5)
+    _box(b, "m2", NC_R, 328.2, 44.79, 328.58)
+    _box(b, "m2", 44.41, 325.31, 44.79, 328.58)
+    li3 = b.ly.layer(42, 0)
+    b.top.shapes(li3).insert(db.Box(B.um(44.41), B.um(325.31), B.um(112.09), B.um(325.69)))
+    for x in (44.6, 111.9):
+        _box(b, "via2", x - 0.13, 325.37, x + 0.13, 325.63)
+        pad = _box(b, "m2", x - 0.19, 325.31, x + 0.19, 325.69)
+    b.add_term("vbnc", "m2", pad)
+    print("prewire: d2s_ncasc2 escapes (x, y left; b, l1 right; vbnc Metal3 at y 325.5)")
+
+
+_prewire = B.Build.prewire
+
+
+def _prewire_all(self):
+    _prewire(self)
+    prewire_ncasc(self)
+
+
+B.Build.prewire = _prewire_all
+B.PORT_Y0 = {"en_3v3_b": 349.6}   # unused pin: short stub, so that en_3v3 can pass below it along the core edge
 B.PORTS = [("vinp", 20.19), ("vinn", 25.19), ("vref", 30.19), ("iref", 35.19), ("en_3v3", 40.19), ("en_3v3_b", 45.19)]
 _bands = [(70, 85, DS), (86, 101, DS), (102, 117, DS), (118, 125, DV), (126, 133, DS), (134, 149, DV), (150, 165, DV),
           (166, 181, DV), (182, 197, DV), (198, 205, DS), (206, 213, DV), (214, 229, DV), (230, 245, DS),
@@ -118,9 +196,10 @@ _bands = [(70, 85, DS), (86, 101, DS), (102, 117, DS), (118, 125, DV), (126, 133
           (294, 301, DV), (302, 309, DS), (310, 317, "VDD"), (318, 325, "VSS"), (326, 333, DS), (334, 341, DV),
           (342, 348.39, DS)]
 B.RAILS = [(n, float(a), float(b)) for a, b, n in _bands]
-B.ROUTE_ORDER = ["x", "y", "vref", "vfb", "vbp", "vbn", "b", "l1", "vbnc", "l2", "a", "vbpc", "vabp", "vabn", "vcn2",
-                 "en_hv", "en_b", "iref", "en_3v3", "dabn", "dabp", "rt_u2", "rt_u0", "rt_u1", "rt_u3", "rb_u2", "rb_u0",
-                 "rb_u1", "rb_u3", "pl", "pr", "vinp", "vinn", "ni", "ls_inn", "ls_inp", "ls_net1", "ls_s1n", "ls_s2n", "pa", "pb", "PAD"]
+B.ROUTE_ORDER = ["b", "x", "y", "vref", "vfb", "vbp", "vbn", "l1", "vbnc", "l2", "a", "vbpc", "vabp", "vabn", "vcn2",
+                 "en_hv", "en_b", "iref", "en_3v3", "ls_inn", "ls_inp", "ls_net1", "ls_s1n", "ls_s2n", "dabn", "dabp",
+                 "rt_u2", "rt_u0", "rt_u1", "rt_u3", "rb_u2", "rb_u0", "rb_u1", "rb_u3", "pl", "pr", "vinp", "vinn", "ni",
+                 "pa", "pb", "PAD"]
 
 if __name__ == "__main__":
     B.main()
