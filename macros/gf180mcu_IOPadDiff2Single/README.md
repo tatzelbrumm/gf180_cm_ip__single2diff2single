@@ -21,7 +21,7 @@ Results and the acceptance table: `docs/migration/g2-output-pad/SUMMARY.md`. Dev
 | pin | |
 |---|---|
 | DVDD, DVSS | pad ring, 3.0 ... 5.5 V; the whole circuit runs on it |
-| VDD, VSS | core ring; only the placeholder level shifter references VDD |
+| VDD, VSS | core ring; VDD supplies the level shifter's two input inverters (glue std_inv_2) |
 | pad | bond pad: drains of the output legs; the feedback is taken at `ana`, behind the pad's resistor block |
 | vinp, vinn, vref | from the slot; vref = input common mode (nominal 1.0 V, see SUMMARY for the window per supply) |
 | iref | 5 uA sourced into the pin |
@@ -36,7 +36,7 @@ Results and the acceptance table: `docs/migration/g2-output-pad/SUMMARY.md`. Dev
 | Xfp, Xfn | `d2s_out_p`, `d2s_out_n` (`d2s_out.spice`) | the pad's output block: OP = 5 PMOS legs (600 um, L 0.7), ON = 3 NMOS legs (222 um, L 0.8), replica legs RP1 (120 um) / RN1 (74 um), diode-connected |
 | XCMA, XCMB | `cap_nmos_06v0_b` 20 x 20 um | Miller capacitors a - pa, pb - b; pa / pb behind 2 kOhm stages `d2s_sp2k` |
 | Xcdm | `pad_cdm_block` | the pad's resistor-and-diode block (4 x ppolyf_u, two diodes); `ana` = vfb |
-| XLS | `ls_ideal` | placeholder: ideal level shifter en_3v3 -> en_hv (ring level) for the PMOS switches, until `macros/glue` |
+| XI1, XI2, XM1 .. XM10 | glue `std_inv_2`, 6 V devices | level shifter en_3v3 -> en_hv (ring level): the circuit of glue `level_shift_5v`, as laid out (l2-output-pad back-annotation item 1) |
 
 ## Scripts
 

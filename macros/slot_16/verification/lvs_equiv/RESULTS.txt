@@ -1,4 +1,4 @@
-# lvs_equiv_all.sh, 2026-12-02 09:29 UTC, origin/migration 8334122
+# lvs_equiv_all.sh, 2026-12-02 10:51 UTC, origin/migration 8334122
 slot   (expect MATCH):    EQUIV: MATCH
 ctrl   (expect MATCH):    EQUIV: MATCH
 N1 slot, JOINED with s16_an_1_vref on vref (expect MISMATCH):  EQUIV: MISMATCH

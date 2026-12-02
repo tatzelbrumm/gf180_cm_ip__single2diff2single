@@ -252,8 +252,8 @@ C {devices/lab_pin.sym} 920 660 0 1 {name=l250 sig_type=std_logic lab=vsso}
 C {symbols/pfet_06v0.sym} 1420 660 0 0 {name=SABP L=0.7u W=1u nf=1 m=1 model=pfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 1440 690 1480 690 {lab=vabp}
 C {devices/lab_pin.sym} 1480 690 0 1 {name=l253 sig_type=std_logic lab=vabp}
-N 1400 660 1360 660 {lab=en_hv}
-C {devices/lab_pin.sym} 1360 660 0 0 {name=l255 sig_type=std_logic lab=en_hv}
+N 1400 660 1360 660 {lab=en_hvd}
+C {devices/lab_pin.sym} 1360 660 0 0 {name=l255 sig_type=std_logic lab=en_hvd}
 N 1440 630 1480 630 {lab=vdd}
 C {devices/lab_pin.sym} 1480 630 0 1 {name=l257 sig_type=std_logic lab=vdd}
 N 1440 660 1480 660 {lab=vdd}
@@ -261,8 +261,8 @@ C {devices/lab_pin.sym} 1480 660 0 1 {name=l259 sig_type=std_logic lab=vdd}
 C {symbols/nfet_06v0.sym} 1980 660 0 0 {name=SABN L=0.7u W=1u nf=1 m=1 model=nfet_06v0 spiceprefix=X ad="'int((nf+1)/2) * W/nf * 0.18u'" pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'" as="'int((nf+2)/2) * W/nf * 0.18u'" ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'" nrd="'0.18u / W'" nrs="'0.18u / W'" sa=0 sb=0 sd=0}
 N 2000 630 2040 630 {lab=vabn}
 C {devices/lab_pin.sym} 2040 630 0 1 {name=l262 sig_type=std_logic lab=vabn}
-N 1960 660 1920 660 {lab=en_b}
-C {devices/lab_pin.sym} 1920 660 0 0 {name=l264 sig_type=std_logic lab=en_b}
+N 1960 660 1920 660 {lab=en_bd}
+C {devices/lab_pin.sym} 1920 660 0 0 {name=l264 sig_type=std_logic lab=en_bd}
 N 2000 690 2040 690 {lab=vss}
 C {devices/lab_pin.sym} 2040 690 0 1 {name=l266 sig_type=std_logic lab=vss}
 N 2000 660 2040 660 {lab=vss}

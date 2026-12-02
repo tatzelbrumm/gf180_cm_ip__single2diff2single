@@ -129,7 +129,9 @@ class Build:
         self.terms.setdefault(net, []).append((layer, region))
 
     def stub_terms(self):
-        for name, lay, pt in self.texts(self.pad):
+        # keep=True: the pad's subcells include PDK cells (comp018green_esd_cdm, ...) whose labels must stay as in the PDK
+        # (a same-name cell with other content must not ship); only the stub labels of the pad cell itself go, below
+        for name, lay, pt in self.texts(self.pad, keep=True):
             if name in STUBS:
                 self.add_term(STUBS[name], lay, self.poly_at(self.pad, lay, pt, db.Trans()))
         # remove the stub labels from the pad cell (they would become ports); keep PAD and the rails
@@ -174,6 +176,12 @@ class Build:
                     reg, lay = db.Region(pad), "m2"
                 self.add_term(net, lay, reg)
             self.top.insert(db.DCellInstArray(c.cell_index(), t))
+            # a cell with p+ substrate taps (its ring on DVSS) stands in an ISOSUB (23/5) region, as the pad's own DVSS
+            # devices and l2-input-pad's cells do: there the substrate is the cell's DVSS, outside it the substrate is
+            # VSS (the pad's tap ring), so that extraction keeps DVSS and VSS apart
+            rg = lambda l, d: db.Region(c.begin_shapes_rec(self.ly.layer(l, d))).merged()
+            if not ((rg(22, 0) & rg(31, 0)) - rg(21, 0)).is_empty():
+                self.top.shapes(self.ly.layer(23, 5)).insert(db.DBox(x, y, x + bb.width(), y + bb.height()))
             print(f"{inst:8s} {cname:24s} at ({x:.2f}, {y:.2f}) rot {rot}: "
                   f"{bb.width():.2f} x {bb.height():.2f} -> x {x + bb.width():.2f}, y {y + bb.height():.2f}")
 

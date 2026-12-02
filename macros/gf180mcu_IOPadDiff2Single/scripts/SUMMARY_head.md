@@ -13,8 +13,9 @@ split tails, 150 kOhm `ppolyf_u_1k_6p0`), tails 20/4 nf 2 (L 4 um, coordinator d
 1. **vref = input common mode = 1.12 V** (the slot's vcm, coordinator, held within 1.08 .. 1.15 V). My earlier runs
    (corners, loads, drive, Monte Carlo, tracking) used vref 1.0 V; the window check shows both inside the window at
    every supply (section "vref window").
-2. **Enable:** the PMOS disable switches need a ring-level enable `en_hv`; it comes from an **ideal behavioural level
-   shifter** (`ls_ideal`, threshold 1.2 V above VSS) until `macros/glue` delivers one. Its complement `en_b` is made in
+2. **Enable:** the PMOS disable switches need a ring-level enable `en_hv`; it comes from the **level shifter** the layout
+   drew (l2-output-pad back-annotation item 1): two glue `std_inv_2` on VDD, then the circuit of glue `level_shift_5v`
+   on the ring in 6 V devices (XI1, XI2, XM1 .. XM10; no static current; m1.py unchanged). Its complement `en_b` is made in
    the pad (inverter on the ring). The pad is disabled when `en_3v3` is low or floating (weak pull-down), whatever
    `en_3v3_b` does (slot interface of g2-slot); the pin `en_3v3_b` stays and is not connected inside. The analog
    switches themselves are real 6 V MOS devices (as in the IHP pad), not glue cells.
@@ -86,7 +87,7 @@ Numbers from `verification/sim/results/` (CSV per group, `scripts/accept.py <gro
 | 3 | all corners and temperatures | | 180 joint runs, 0 errors | done | corners.csv |
 | 3 | mismatch Monte Carlo | gain, offset, I_Q | 60 + 60 runs: gain sigma 0.0003, **offset sigma 8.0 .. 8.2 mV** (IHP about 5), I_Q sigma 15 uA | reported | mc.csv |
 | 4 | tracking comparison, three references | report | at 3.3 V over 45 joint corners: **slot OA reference (oa_core_pd + bias_dist_pd) I_Q 169 .. 252 uA, ring 252 .. 367 uA**; resistor stand-in 146 .. 302 / 219 .. 434 uA; ideal 5 uA 197 .. 212 / 293 .. 310 uA. Gain / BW the same with all three | **pass with the OA reference**; the stand-in exceeds at extreme corners (open problem 3) | track_oa.csv, track.csv |
-| 5 | g1-test-decks deck | its limits | see "Acceptance deck" below: every row passes | pass | verification/acceptance/results/design/summary.md |
+| 5 | g1-test-decks deck | its limits | see "Acceptance deck" below: 113 / 114 rows pass; **mm Vos_out fails** (max 21.3 mV, limit 20 mV) since the level shifter went in: 30 mismatch samples, sigma 8.6 mV; the circuit's offset spread (sigma 8.2 mV over 120 runs, mc.csv, open problem 2) puts +-20 mV at about 2.4 sigma, so 30 samples pass or fail by chance | **fail** (1 row) | verification/acceptance/results/design/summary.md |
 | - | enable transient (deck) | t_on <= 5 us, glitch within +-400 mV | t_on 1.04 .. 1.40 us, glitch -255 .. +150 mV with en_delay (was -450 mV without) | pass | results/linc_dly |
 | - | Miller capacitance over the output swing | state | CMA 0.71 .. 0.86 pF; CMB 0.17 .. 0.85 pF (drops when the pad falls below `b` ~ 0.8 V); PM at 100 pF stays >= 77 deg over the swing (tt) | reported | cmiller.json |
 | - | known weak points | numbers | 3.0 V range: above; 1 nF: PM 34 .. 41 deg; **PSRR at 100 kHz 24.7 .. 25.5 dB** (IHP 31 dB), 61 .. 65.5 dB at 1 kHz | reported | loads.csv, psrr.csv |
@@ -125,11 +126,11 @@ Numbers from `verification/sim/results/` (CSV per group, `scripts/accept.py <gro
    at 1 nF, BW 1.19 MHz at 100 pF, earlier sizing).
 6. **CMB** loses capacitance at low output levels: an antiparallel pair (half each way, as g1-devices measured) would
    keep it within a few per cent; not applied.
-7. **Level shifter** for `en_hv` is ideal; the glue cell from l1-logic-macros is still to be placed.
+7. **Level shifter:** taken from the layout (item 1, 2026-12-02); the 2 kOhm resistor bodies are on DVSS (item 2).
 8. **vref upper end at 3.0 V / -40 C** is 1.1 .. 1.15 V; the slot's 1.15 V edge is marginal (INL 10.6 mV).
 9. **Layout integration:** the whole amplifier is going into the 155 um wide pad (session l2-output-pad); its
-   back-annotation (with a redrawn level shifter, the circuit of level_shift_5v) is to be taken into the schematic when
-   it arrives. The area numbers of DEVICES.md / AREA_OPTIONS.md refer to the 75 um pad.
+   back-annotation (`docs/migration/l2-output-pad/BACKANNOTATION.md` on claude/l2-output-pad) items 1 and 2 are in the
+   schematic (2026-12-02); the other items need no schematic change. The area numbers of DEVICES.md / AREA_OPTIONS.md refer to the 75 um pad.
 10. **Simulator limit:** the PDK's `cap_nmos_06v0_b` (an expression capacitor) stalls ngspice 47 in every transient
    of the deck ("timestep too small"); the transient parameters (enable, tran, thd) run on the model `linc` with
    linear Miller caps of the MOS caps' value at vd = 0 (`verification/acceptance/make_model_linc.py`,

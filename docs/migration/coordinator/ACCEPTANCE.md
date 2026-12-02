@@ -238,3 +238,26 @@ fork edge check (`wide-custom-pads-cm`, `--pins --absorb 4,4`) EDGE_SUMMARY ok (
 pad); rebuild XOR 0 against the committed GDS, one top cell; `iq_trace.py`: layout devices 198.9 / 205.9 / 237.0 uA
 vs schematic 198.4 / 205.4 / 236.5 uA (3.0 / 3.3 / 5.5 V). Not rerun: extraction + sims, fail-safe, stress.
 l1-nmos-arrays `nmirror_tree_pad` (BN one 6 um finger) merged with it. Open for g2-output-pad: BACKANNOTATION 1, 2.
+
+## 2026-12-02 11:10 UTC: g2-output-pad layout back-annotation 1/2 (`claude/g2-output-pad`, 2 Dec 10:43) — ACCEPTED, merged
+
+Coordinator rerun: `m1.py` identical to before (gain 0.5000, I_Q 198..236 uA, PM 76.2..77.1 deg); `check_sheets.py`
+MISMATCHES 0. Deck: 114 rows, 1 fail = mm offset 21.3 mV (statistical; LIMIT_CHANGES 11:10, owner).
+
+## 2026-12-02 11:25 UTC: l2-output-pad PDK-cell fix (`claude/l2-output-pad`, 2 Dec 10:52) — ACCEPTED, merged
+
+Coordinator rerun: `pdk_cells_check.py` PDK_CELLS SAME for the output pad and the input pad GDS; drawn-layer XOR
+against migration's output pad empty (only restored 36/10 texts in comp018green_esd_cdm differ); `lvs_equiv.py`
+"Circuits match uniquely".
+
+## 2026-12-02 11:30 UTC: l2-slot pin fix (`claude/l2-slot`, 2 Dec 10:52) — ACCEPTED, merged
+
+Coordinator rerun on the committed GDS: DRC 743 rules {}; check_box PASS; lvs_compare MATCH; lvs_equiv_all slot/ctrl
+MATCH, N1..N5 MISMATCH; `check_pad_pins.py` against h-harness's package slot_16.gds (claude/h-harness): PAD PINS PASS.
+
+## 2026-12-02 11:50 UTC: l2-output-pad DVSS / VSS separation (`claude/l2-output-pad`, 2 Dec 11:00) — ACCEPTED, merged
+
+Coordinator rerun (clean worktree, full rebuild): rebuild XOR 0 vs committed; vs migration only layer 23/5 (ISOSUB)
+differs; DRC coverage only; connectivity no open / short; Magic/netgen LVS against the reference with separate DVSS
+and VSS: "Circuits match uniquely", extracted subckt ports DVDD DVSS PAD VDD VSS + signals; lvs_equiv match; ESD
+contacts PASS; pdk_cells_check SAME; edge check ok. Fixes the cell-level LVS failure in h-harness's pad frame.

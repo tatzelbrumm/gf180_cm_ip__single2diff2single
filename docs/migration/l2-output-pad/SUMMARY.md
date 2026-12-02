@@ -23,15 +23,18 @@ extracted and simulated at typical; I_Q equals the schematic's.**
 3. **Schematic:** `migration` as merged on 2026-12-02 (g2-output-pad f3cb84d / 2533d14): `en_delay` (XED), XTDI, switch
    gates SA / SABP on `en_hvd`, SB / SABN on `en_bd`. The level shifter is the glue `level_shift_5v` circuit re-laid in
    6 V devices with two glue `std_inv_2` on the pad's `VDD` (coordinator's conditions, 2026-12-01 22:35), netlist in
-   `BACKANNOTATION.md` item 1 (not yet in the source netlist).
+   `BACKANNOTATION.md` item 1 (taken into the source netlist by g2-output-pad).
 4. **LVS in two steps.** (a) Layout against a *structural reference* (`scripts/l2_output_pad/lvs_ref.py`: the placed
    cells' own reference netlists wired as placed, plus the pad's device netlist), Magic + netgen. (b) That reference
    against the design schematic plus the back-annotation, netgen (`scripts/l2_output_pad/lvs_equiv.py`; the
    primitives' dummies are appended to the schematic side, `bias_tree_pd`'s internal node `ni` is made a port in the LVS
    copy because a dummy of the mirror tree has its gate on it).
-5. **DVSS and VSS in Magic's LVS:** Magic's extraction makes them one node through the p-substrate (both carry substrate
-   taps; `macros/gf180_cm_io/README.md`). Step (a) uses a reference with DVSS named VSS (`..._struct_sub.spice`); that
-   the two are separate in metal is checked by `conn_check.py` (KLayout connectivity of the whole metal stack).
+5. **DVSS and VSS are separate nodes, also in Magic's extraction** (coordinator, 2026-12-02 10:55, for the harness's
+   pad-frame LVS): every placed cell with p+ substrate taps (its ring on DVSS: all NMOS cells, the resistor, capacitor
+   and diode cells, the two `std_inv_2`) stands in an ISOSUB (23/5) region over its outline, as the pad's own DVSS
+   devices and l2-input-pad's cells do (its BACKANNOTATION item 9); outside them the substrate belongs to the pad's VSS
+   tap ring. The Magic LVS compares against the structural reference with DVSS and VSS as separate pins (the earlier
+   reference with DVSS named VSS is gone).
 6. **Typical** = MOS, resistor, capacitor and diode models typical, 27 C; the g2 bench of
    `macros/gf180mcu_IOPadDiff2Single/scripts/d2s_sim.py`: VDD 3.3 V, vref 1.0 V, vinp / vinn = vref +- vd / 2,
    iref 5 uA from the slot's 3.3 V, load 1 kOhm // 100 pF to vref. DVDD 3.0, 3.3, 5.0, 5.5 V.
@@ -56,7 +59,7 @@ Output files below are relative to `macros/gf180mcu_IOPadDiff2Single/verificatio
 | DRC, PDK deck (`gf180mcu.drc`, all decks but antenna, deep) | `check_all.sh` | `drc/gf180mcu_IOPadDiff2Single.klayout.lyrdb`, `check_all.log` | **pass**: only DCF.1a (5, dummy COMP fill), PL.8 (poly density), M1.4, M2.4 (metal coverage), all die coverage / fill rules |
 | DRC, antenna deck | `klayout -b -r .../gf180mcu.drc ... -rd decks=antenna` | `drc/gf180mcu_IOPadDiff2Single.antenna.lyrdb`, `.antenna.log` | **pass**: 0 violations |
 | Connectivity against the router's terminals (KLayout, whole stack) | `python3 scripts/l2_output_pad/conn_check.py` (in `check_all.sh`) | `check_all.log` | **pass**: no open, no short |
-| LVS, Magic + netgen, layout vs structural reference | `macros/gf180_cm_io/scripts/lvs_magic.sh` (in `check_all.sh`) | `lvs/gf180mcu_IOPadDiff2Single.magic.lvs/gf180mcu_IOPadDiff2Single.lvs.out` | **pass**: "Circuits match uniquely" |
+| LVS, Magic + netgen, layout vs structural reference (DVSS, VSS separate pins) | `macros/gf180_cm_io/scripts/lvs_magic.sh` (in `check_all.sh`) | `lvs/gf180mcu_IOPadDiff2Single.magic.lvs/gf180mcu_IOPadDiff2Single.lvs.out` | **pass**: "Circuits match uniquely"; the extracted cell has DVDD, DVSS, VDD, VSS as separate pins, once each (2026-12-02 11:10, ISOSUB regions added; geometry XOR vs the previous GDS: only 23/5 differs) |
 | Structural reference vs design schematic (+ back-annotation) | `python3 scripts/l2_output_pad/lvs_equiv.py` | `lvs/equiv/equiv.lvs.out` | **pass**: "Circuits match uniquely", 95 devices, 55 nets, no property errors |
 | Contacts of the kept ESD blocks | `python3 scripts/l2_output_pad/esd_contacts.py` | `results/esd_contacts.txt` | **pass**: 16500 contacts in the window (kept blocks + 2 um), XOR 0 against the ring-widened pad; DVDD 7461, DVSS 6335, VSS 1174, PAD 889, each on the same net |
 | Extraction (Magic, C only) | `bash scripts/l2_output_pad/pex_magic.sh` | `pex/gf180mcu_IOPadDiff2Single.pex.spice` | done |
@@ -66,6 +69,7 @@ Output files below are relative to `macros/gf180mcu_IOPadDiff2Single/verificatio
 | Pad cell: edge / abutment (fork `tatzelbrumm/gf180mcu_ocd_chipalooza`, `wide-custom-pads-cm` ba94c12) | `python3 -I custom_pads/tools/pad_edge_check.py --pins --absorb 4,4 <gds> gf180mcu_IOPadDiff2Single` | `pad_edge_check.txt` | **EDGE_SUMMARY ok**, 2 warnings (Metal2 tap straps absent at the wide edges, as in the frame's rails-only stripe; the input pad has the same) |
 | Pad cell: rails one net per supply | `python3 -I macros/gf180_cm_io/scripts/rail_groups.py <gds> <cell>` (bare pad and layout) | `pad_wr4_4/rail_groups.txt` | **RAILS_JOINED** for both |
 | Pad cell: bare widened pad vs the pad netlist (plain extraction, the harness's way) | `NOTOPPORTS=0 bash macros/gf180_cm_io/scripts/lvs_magic.sh <wr4_4 gds> gf180_cm_io__asig_out_wr4_4 macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice gf180_cm_io__asig_out <dir>` | `pad_wr4_4/magic_lvs_plain/` | **MATCH** |
+| PDK cells unchanged (h-harness run 7: a same-name cell with other content must not ship) | `python3 scripts/l2_output_pad/pdk_cells_check.py <gds>` | `pdk_cells_check.txt` | **PDK_CELLS SAME**: `Bondpad_5LM`, `comp018green_esd_cdm` equal to `gf180mcu_ocd_io` (geometry per layer, texts, instances); the build had stripped the CDM cell's four labels (fixed 2026-12-02 10:50, `stub_terms` keeps the pad's subcell labels; geometry XOR vs the previous GDS empty on every drawn layer) |
 | One top cell, one PR boundary | `build_pad.finalize_hierarchy` (in the build) | the GDS | top cell `gf180mcu_IOPadDiff2Single` only; its only child is the pad cell (the primitives are flattened into the top, as in the input pad; XOR against the hierarchical form empty on every layer); 0/0 in the top cell: (-40,0;115,350) only (the pad cell and its two rail cells keep their own, as in the input pad) |
 
 Against g2-output-pad's own limits (its SUMMARY, typical): gain 0.49 ... 0.51 pass; INL <= 10 mV pass; BW >= 1 MHz
@@ -110,8 +114,7 @@ not used by the circuit). Supplies DVDD, DVSS, VDD, VSS: the pad's Metal3-5 band
    300 fF each, `results/pex_netcap.txt`); above the 1 MHz limit.
 3. Die coverage / fill (DCF.1a, PL.8, M1.4, M2.4) belongs to the chip-level fill.
 4. Phase margin not measured on the extracted netlist; corners not run on it (typical only, as the task asks).
-5. Source netlist still has `ls_ideal` and the 2 kOhm resistor bodies on `vdd` (BACKANNOTATION items 1, 2, for
-   g2-output-pad).
+5. ~~Source netlist still has `ls_ideal` and the 2 kOhm bodies on `vdd`~~: taken by g2-output-pad (on `migration`, 2026-12-02); `lvs_equiv.py` against `migration`'s source applies no overlay and matches uniquely (95 devices, 55 nets, no property errors).
 
 ## Rerun everything
 
@@ -135,6 +138,7 @@ python3 scripts/l2_output_pad/sim_stress.py              # first criteria
 python3 scripts/l2_output_pad/sim_failsafe.py            # enable path fail-safe on the extracted pad
 python3 scripts/l2_output_pad/esd_contacts.py            # contacts of the kept ESD blocks
 python3 scripts/l2_output_pad/iq_trace.py                # output-stage I_Q, layout's devices vs schematic
+python3 scripts/l2_output_pad/pdk_cells_check.py macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz
 # pad cell checks
 (cd <gf180mcu_ocd_chipalooza, branch wide-custom-pads-cm> && python3 -I custom_pads/tools/pad_edge_check.py --pins --absorb 4,4 \
         $OLDPWD/macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz gf180mcu_IOPadDiff2Single)

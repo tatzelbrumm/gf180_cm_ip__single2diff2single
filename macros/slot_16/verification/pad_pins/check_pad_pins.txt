@@ -1,0 +1,15 @@
+pins: slot 13, wrapper 13
+s16_an_0_en_3v3      label slot (2.240, 254.025) wrapper (2.240, 254.025) same; rect slot (0,253.835;6,254.215) in wrapper (0,253.835;6,254.23): yes
+s16_an_0_en_3v3_b    label slot (2.240, 256.665) wrapper (2.240, 256.665) same; rect slot (0,256.475;6,256.855) in wrapper (0,256.475;6,256.87): yes
+s16_an_0_iref        label slot (2.240, 251.385) wrapper (2.240, 251.385) same; rect slot (0,251.195;6,251.575) in wrapper (0,251.195;6,251.59): yes
+s16_an_0_outn        label slot (2.240, 256.005) wrapper (2.240, 256.005) same; rect slot (0,255.815;6,256.195) in wrapper (0,255.815;6,256.21): yes
+s16_an_0_outp        label slot (2.240, 255.345) wrapper (2.240, 255.345) same; rect slot (0,255.155;6,255.535) in wrapper (0,255.155;6,255.55): yes
+s16_an_0_vcm         label slot (2.240, 252.705) wrapper (2.240, 252.705) same; rect slot (0,252.515;6,252.895) in wrapper (0,252.515;6,252.91): yes
+s16_an_0_vref        label slot (2.240, 335.315) wrapper (2.240, 335.315) same; rect slot (0,335.125;6,335.505) in wrapper (0,335.125;6,335.52): yes
+s16_an_1_en_3v3      label slot (2.240, 122.165) wrapper (2.240, 122.165) same; rect slot (0,121.975;6,122.355) in wrapper (0,121.915;6,122.415): yes
+s16_an_1_en_3v3_b    label slot (2.240, 117.165) wrapper (2.240, 117.165) same; rect slot (0,116.975;6,117.355) in wrapper (0,116.915;6,117.415): yes
+s16_an_1_iref        label slot (2.240, 127.165) wrapper (2.240, 127.165) same; rect slot (0,126.975;6,127.355) in wrapper (0,126.915;6,127.415): yes
+s16_an_1_vinn        label slot (2.240, 137.165) wrapper (2.240, 137.165) same; rect slot (0,136.975;6,137.355) in wrapper (0,136.915;6,137.415): yes
+s16_an_1_vinp        label slot (2.240, 142.165) wrapper (2.240, 142.165) same; rect slot (0,141.975;6,142.355) in wrapper (0,141.915;6,142.415): yes
+s16_an_1_vref        label slot (2.240, 132.165) wrapper (2.240, 132.165) same; rect slot (0,131.975;6,132.355) in wrapper (0,131.915;6,132.415): yes
+PAD PINS: PASS
