@@ -70,11 +70,11 @@
 | Output low, vd = -vdbig, 1 kOhm to vterm (PROPOSED, x 5.0/3.3) | ngspice              | Vout_min             |             any |          ​ |          any |          ​ |      1.364 V |          ​ |   Skip 🟧    |
 | Short-circuit current, sourcing | ngspice              | Isc_src              |           20 mA |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
 | Short-circuit current, sinking | ngspice              | Isc_snk              |           20 mA |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
-| Ring current, off    | ngspice              | Iio_pd               |             any |   0.398 nA |          any |   0.586 nA |      1000 nA |   2.884 nA |   Pass ✅    |
-| VDD current, off     | ngspice              | Icore_pd             |             any |   0.003 nA |          any |   0.003 nA |       100 nA |   0.003 nA |   Pass ✅    |
+| Ring current, off    | ngspice              | Iio_pd               |             any |   0.441 nA |          any |   0.672 nA |      1000 nA |   4.187 nA |   Pass ✅    |
+| VDD current, off     | ngspice              | Icore_pd             |             any |   0.021 nA |          any |   0.229 nA |       100 nA |   4.002 nA |   Pass ✅    |
 | Pad leakage, off     | ngspice              | Ipad_pd              |         -100 nA |  -1.076 nA |          any |   0.104 nA |       100 nA |  12.464 nA |   Pass ✅    |
-| Ring current, off (PROPOSED 1 uA x 5.0/3.3) | ngspice              | Iio_pd               |             any |   0.697 nA |          any |   0.991 nA |      1515 nA |   3.929 nA |   Pass ✅    |
-| VDD current, off     | ngspice              | Icore_pd             |             any |   0.003 nA |          any |   0.003 nA |       100 nA |   0.003 nA |   Pass ✅    |
+| Ring current, off (PROPOSED 1 uA x 5.0/3.3) | ngspice              | Iio_pd               |             any |   0.769 nA |          any |   1.111 nA |      1515 nA |   6.145 nA |   Pass ✅    |
+| VDD current, off     | ngspice              | Icore_pd             |             any |   0.021 nA |          any |   0.229 nA |       100 nA |   4.002 nA |   Pass ✅    |
 | Pad leakage, off     | ngspice              | Ipad_pd              |         -100 nA |  -1.334 nA |          any |   0.167 nA |       100 nA |  19.465 nA |   Pass ✅    |
 | Enable time          | ngspice              | t_on                 |             any |          ​ |          any |          ​ |         5 us |          ​ |   Skip 🟧    |
 | Max of pad - vref after enable | ngspice              | Glitch_max           |             any |          ​ |          any |          ​ |       400 mV |          ​ |   Skip 🟧    |

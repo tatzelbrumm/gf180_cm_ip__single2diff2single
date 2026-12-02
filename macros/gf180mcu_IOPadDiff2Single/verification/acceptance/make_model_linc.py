@@ -10,7 +10,7 @@ expression of v(1,2); ngspice builds it from internal elements carrying about 1e
 cap current is the difference of two ~1.9e9 A numbers (nA of rounding noise, against abstol 1e-12). Shown on the deck's
 tb_enable (tt, -40 C, 3.0 V): fails with both MOS caps or with either one alone (it crawls), and passes with both
 linear; it also fails with method=trap, reltol 1e-3, tmax 5 ns, a hard-switching level shifter, or without
-savecurrents (RUNLOG g2-output-pad, 2026-12-02). Enabled transients (tran_params) run with the MOS caps.
+savecurrents (RUNLOG g2-output-pad, 2026-12-02). All transient parameters (enable, tran, thd) run on this model (results/README.md).
 
 Values: the MOS caps at vd = 0, tt, 27 C, 3.3 V (verification/sim/results/cmiller.json): CMA 0.853 pF, CMB 0.770 pF.
 Run with: python3 make_model_linc.py; run_deck.py <deck> --model linc -p enable_3v3 enable_5v0
@@ -46,6 +46,7 @@ out = ["* SPDX-FileCopyrightText: 2026 Christoph Maier",
 for f in ("units.spice", "bias_tree_pd.spice", "d2s_mpdda_pd.spice"):
     out.append(f"*@include macros/gf180mcu_IOPadDiff2Single/netlist/source/{f}")
 out.append(f"*@include {PAD}")
+out.append("*@include macros/glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice")
 body = "\n".join(l for l in top.splitlines() if not l.startswith("* SPDX"))
 out.append(body)
 dst = os.path.join(HERE, "models", "gf180mcu_IOPadDiff2Single_linc.spice")
