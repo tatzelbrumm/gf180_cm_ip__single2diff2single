@@ -1,10 +1,8 @@
 {
  "failed": [
-  "outn",
   "outp",
-  "en_3v3",
-  "en_3v3",
-  "vinn"
+  "en_3v3_b",
+  "en_3v3_b"
  ],
  "slot_nets": {
   "iout1": 2,
