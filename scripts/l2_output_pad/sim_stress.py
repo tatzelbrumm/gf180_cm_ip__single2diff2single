@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Christoph Maier
 # SPDX-License-Identifier: Apache-2.0
-"""First criteria (2) and (3) of COMMON_RULES on the extracted output pad (typical, 27 C), from DC operating points:
+"""First criteria of COMMON_RULES on the extracted output pad (typical, 27 C), next to the source netlist where useful:
+
+  (1) headroom at DVDD = 3.0 V: linear output range at vref 1.0 V (vd swept -3 .. +3 V, error <= 10 mV against the
+      straight line fitted over vd = -1 .. +1 V; the measure of g2-output-pad, which reports pad 0.31 .. 1.69 V);
 
   (2) the largest |Vgs|, |Vgd|, |Vds| of every MOS device class at DVDD = 5.5 V, enabled (vd = -1, 0, +1 V) and
       disabled;
-  (3) the pad pin forced outside the rails (-0.7 / -0.3 V, DVDD + 0.3 / + 0.7 V; ring up, enabled and disabled) and
-      with the ring unpowered (DVDD = VDD = 0, pad forced 0 ... 5.5 V): current into the pad and the largest device
-      voltages.
+  (3) the pad pin forced through 1 kOhm (the bench's load) to -1 / -0.5 V and DVDD + 0.5 / + 1 V (ring up, enabled and
+      disabled), and with the ring unpowered (DVDD = VDD = 0 V, pad forced 0 ... 5.5 V): current into the pad, the
+      pad voltage, and the largest device voltages.
 
 The pad's own ESD devices are in the extracted netlist (kept blocks of the gutted pad). Device voltages are taken from
 the node voltages of the flat extracted netlist; the limits are 6.0 V for the 6 V devices (*_06v0*) and 3.6 V for the
@@ -23,9 +26,11 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import sim_extracted as X
+import numpy as np
 
 S = X.S
 LIMIT = {"06v0": 6.0, "03v3": 3.6}
+RSRC = "1k"            # source impedance of the forcing source in (3): the bench's load resistance
 
 
 def devices(pex):
@@ -66,7 +71,7 @@ def op_case(vdd, vcore, vd, en, pad_v=None):
     b = S.bench(vdd, vd=vd, en=en, vcore=vcore)
     if not en:
         b = b.replace(f"VENB enb 0 {vcore}", "VENB enb 0 0")    # en_3v3_b is unused: tie low
-    load = "RL pad vref 1k" if pad_v is None else f"VPAD pad 0 {pad_v}"
+    load = "RL pad vref 1k" if pad_v is None else f"VPAD padf 0 {pad_v}\nRPAD padf pad {RSRC}"
     deck = S.head("typical", "typical", 27) + b + load + """
 .control
 op
@@ -119,14 +124,48 @@ def fmt(worst):
     return "; ".join(parts), ok
 
 
+def headroom(vdd=3.0, tol=0.010):
+    deck = S.head("typical", "typical", 27) + S.bench(vdd) + """
+RL pad vref 1k
+.control
+dc VD -3 3 0.01
+let vo = v(pad)-v(vref)
+wrdata hr.txt vo
+.endc
+.end
+"""
+    d, out = S.run(deck, "headroom")
+    a = S.wr(d, "hr.txt")
+    vd, vo = a[:, 0], a[:, 1]
+    m = np.abs(vd) <= 1.0
+    k, c = np.polyfit(vd[m], vo[m], 1)
+    ok = np.abs(vo - (k * vd + c)) <= tol
+    i0 = int(np.argmin(np.abs(vd)))
+    lo = i0
+    while lo > 0 and ok[lo - 1]:
+        lo -= 1
+    hi = i0
+    while hi < len(vd) - 1 and ok[hi + 1]:
+        hi += 1
+    return dict(k=k, vd_lo=vd[lo], vd_hi=vd[hi], pad_lo=1.0 + vo[lo], pad_hi=1.0 + vo[hi])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pex", default=os.path.join(X.MAC, "verification", "pex", "gf180mcu_IOPadDiff2Single.pex.spice"))
     a = ap.parse_args()
     pex = os.path.abspath(a.pex)
-    S.DUT_FILES = [X.wrap_pex(pex)]
+    S.DUT_FILES_SRC = list(S.DUT_FILES)
     devs, pm = devices(pex), port_map(pex)
     print(f"{len(devs)} MOS devices in {pex}; ports {pm}")
+    print("\n## (1) headroom at DVDD = 3.0 V (vref 1.0 V, load 1 kOhm to vref)\n")
+    print("| netlist | gain (fit +-1 V) | linear range of vd (V) | pad range (V) |\n|---|---|---|---|")
+    for tag, files in (("source", list(X.S.DUT_FILES_SRC)), ("extracted", [X.wrap_pex(pex)])):
+        S.DUT_FILES = files
+        h = headroom()
+        print(f"| {tag} | {h['k']:.4f} | {h['vd_lo']:+.2f} .. {h['vd_hi']:+.2f} | {h['pad_lo']:.3f} .. {h['pad_hi']:.3f} |",
+              flush=True)
+    S.DUT_FILES = [X.wrap_pex(pex)]
     print("\n## (2) device voltages at DVDD = 5.5 V (VDD 3.3 V, load 1 kOhm to vref = 1.0 V)\n")
     print("| case | largest device voltages (V) | within limits |\n|---|---|---|")
     allw = {}
@@ -142,17 +181,19 @@ def main():
                   f"{'yes' if ok else 'NO'} |", flush=True)
     print("\nworst devices:", {f"{c}/{k}": f"{v[0]:+.2f} V {v[1]} ({v[2]})" for (c, k), v in sorted(allw.items())})
     print("\n## (3) pad pin forced outside the rails / ring unpowered\n")
-    print("| case | V(pad) forced (V) | I into pad (mA) | largest device voltages (V) | within limits |\n|---|---|---|---|---|")
+    print("| case | source (V, through 1 kOhm) | V(pad) (V) | I into pad (mA) | largest device voltages (V) | within limits |"
+          "\n|---|---|---|---|---|---|")
     cases = []
     for en in (True, False):
-        for pv in (-0.7, -0.3, 5.8, 6.2):
+        for pv in (-1.0, -0.5, 6.0, 6.5):
             cases.append((f"DVDD 5.5 V, {'enabled' if en else 'disabled'}", 5.5, 3.3, en, pv))
-    for pv in (-0.3, 0.0, 1.0, 3.3, 5.5):
+    for pv in (-0.5, 0.0, 1.0, 3.3, 5.5):
         cases.append(("DVDD = VDD = 0 (unpowered)", 0.0, 0.0, False, pv))
     for name, vdd, vcore, en, pv in cases:
         vals, ip = op_case(vdd, vcore, 0.0, en, pad_v=pv)
         s, ok = fmt(stress(vals, devs, pm))
-        print(f"| {name} | {pv:+.1f} | {ip * 1e3:+.3f} | {s} | {'yes' if ok else 'NO'} |", flush=True)
+        print(f"| {name} | {pv:+.1f} | {vals.get('pad', float('nan')):+.3f} | {ip * 1e3:+.3f} | {s} | "
+              f"{'yes' if ok else 'NO'} |", flush=True)
 
 
 if __name__ == "__main__":

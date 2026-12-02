@@ -31,7 +31,7 @@ XMb x gn sb sb pfet_06v0 w=20u l=1u nf=2
 * iref (ni is about 1 V).
 * vcn2: gate line of the class-AB cascodes in d2s_mpdda_pd (PCN2 + DC1..DC3).
 * Class-AB stack current 10 uA each (NABP, PABN = 2 x the 5 uA mirror devices).
-.subckt bias_tree_pd vdd vss iref vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b lbnc=12u
+.subckt bias_tree_pd vdd vss iref vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b ni lbnc=12u
 XTGN iref en_hv ni vss nfet_06v0 w=2u l=0.7u nf=1
 XTDN ni en_b vss vss nfet_06v0 w=1u l=0.7u nf=1
 XNI ni ni vss vss nfet_06v0 w=6u l=6u nf=1
@@ -2511,14 +2511,14 @@ XIEP en_b en_hv DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
 XIEN en_b en_hv DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
 XPDE1 en_3v3 en_3v3 pde DVSS nfet_06v0 w=0.5u l=50u nf=1
 XPDE2 pde en_3v3 DVSS DVSS nfet_06v0 w=0.5u l=50u nf=1
-Xt DVDD DVSS iref vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b bias_tree_pd
+Xt DVDD DVSS iref vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b ni bias_tree_pd
 Xd DVDD DVSS DVDD DVSS vinp vinn vref ana a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b d2s_mpdda_pd
 
 Xpad pad ana b b dabn b b b b a a a dabp a a a a DVDD DVSS VDD VSS gf180_cm_io__asig_out
 XSPA pa DVDD DVSS pad d2s_sp2k
 XSPB pb DVDD DVSS pad d2s_sp2k
-XCMA a pa cap_nmos_06v0_b c_width={wcm} c_length={lcm}
-XCMB pb b cap_nmos_06v0_b c_width={wcm} c_length={lcm}
+XCMA a pa cap_nmos_06v0_b c_width=20u c_length=20u
+XCMB pb b cap_nmos_06v0_b c_width=20u c_length=20u
 * dummies of the primitives (lvs_equiv.py)
 X2_Xncasc DVSS DVSS DVSS DVSS nfet_06v0 L=3u W=30u nf=4
 XTD0_Xunits DVDD vbp DVDD DVDD pfet_06v0 W=4u L=4u nf=4

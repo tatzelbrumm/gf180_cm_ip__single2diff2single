@@ -92,9 +92,16 @@ def schematic(dum):
                  flags=re.M)
     top = top.replace("\n.ends gf180mcu_IOPadDiff2Single", "\n* dummies of the primitives (lvs_equiv.py)\n"
                       + "\n".join(dum) + "\n.ends gf180mcu_IOPadDiff2Single")
-    # parameters of the top cell are not used by netgen: drop the + line of defaults
+    # parameters of the top cell: netgen does not evaluate them; substitute their defaults, drop the + line of defaults
+    m = re.search(r"^\+ (wab_p=.*)$", top, flags=re.M)
+    for k, v in (kv.split("=") for kv in m.group(1).split()):
+        top = top.replace("{%s}" % k, v)
     top = re.sub(r"^\+ wab_p=.*$", "", top, flags=re.M)
     parts = [open(os.path.join(SRC, f)).read() for f in ("units.spice", "bias_tree_pd.spice", "d2s_mpdda_pd.spice")]
+    # the bias tree's internal node ni carries a dummy gate of the layout's mirror (appended at the top level): make it
+    # a port of bias_tree_pd in this LVS copy (no change of the circuit)
+    parts[1] = re.sub(r"^(\.subckt bias_tree_pd .*?en_b)( lbnc=)", r"\1 ni\2", parts[1], flags=re.M)
+    top = re.sub(r"^(Xt DVDD DVSS .*? en_b) bias_tree_pd", r"\1 ni bias_tree_pd", top, flags=re.M)
     parts.append(open(os.path.join(R, "macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice")).read())
     parts.append(open(os.path.join(R, "macros/glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice")).read())
     return "\n".join(parts) + "\n" + top

@@ -256,18 +256,6 @@ Flattening unmatched subcell d2s_sp2k in circuit gf180mcu_IOPadDiff2Single (1)(2
 
 Cell gf180mcu_IOPadDiff2Single (0) disconnected node: en_3v3_b
 Cell gf180mcu_IOPadDiff2Single (1) disconnected node: en_3v3_b
-Flattening instances of std_inv_2 in cell gf180mcu_IOPadDiff2Single (0) makes a better match
-Flattening instances of std_inv_2 in cell gf180mcu_IOPadDiff2Single (1) makes a better match
-Making another compare attempt.
-
-Cell gf180mcu_IOPadDiff2Single (0) disconnected node: en_3v3_b
-Cell gf180mcu_IOPadDiff2Single (1) disconnected node: en_3v3_b
-Flattening instances of gf180mcu_as_sc_mcu7t3v3__inv_2 in cell gf180mcu_IOPadDiff2Single (0) makes a better match
-Flattening instances of gf180mcu_as_sc_mcu7t3v3__inv_2 in cell gf180mcu_IOPadDiff2Single (1) makes a better match
-Making another compare attempt.
-
-Cell gf180mcu_IOPadDiff2Single (0) disconnected node: en_3v3_b
-Cell gf180mcu_IOPadDiff2Single (1) disconnected node: en_3v3_b
 Class gf180mcu_IOPadDiff2Single (0):  Merged 17 parallel devices.
 Class gf180mcu_IOPadDiff2Single (0):  Merged 12 series devices.
 Class gf180mcu_IOPadDiff2Single (1):  Merged 15 parallel devices.
@@ -278,188 +266,45 @@ Subcircuit summary:
 Circuit 1: gf180mcu_IOPadDiff2Single       |Circuit 2: gf180mcu_IOPadDiff2Single       
 -------------------------------------------|-------------------------------------------
 gf180_cm_io__asig_out (1)                  |gf180_cm_io__asig_out (1)                  
-nfet_06v0 (32->30)                         |nfet_06v0 (34->32) **Mismatch**            
-pfet_06v0 (48->36)                         |pfet_06v0 (48->38) **Mismatch**            
+nfet_06v0 (34->32)                         |nfet_06v0 (34->32)                         
+pfet_06v0 (50->38)                         |pfet_06v0 (48->38)                         
 ppolyf_u_1k_6p0 (22->7)                    |ppolyf_u_1k_6p0 (22->7)                    
 cap_nmos_06v0_b (2)                        |cap_nmos_06v0_b (2)                        
 diode_nd2ps_06v0 (2)                       |diode_nd2ps_06v0 (2)                       
 diode_pd2nw_06v0 (2)                       |diode_pd2nw_06v0 (2)                       
-pfet_03v3 (2->1)                           |pfet_03v3 (4->2) **Mismatch**              
-nfet_03v3 (2->1)                           |nfet_03v3 (4->2) **Mismatch**              
-Number of devices: 82 **Mismatch**         |Number of devices: 88 **Mismatch**         
-Number of nets: 48 **Mismatch**            |Number of nets: 52 **Mismatch**            
+std_inv_2 (2)                              |std_inv_2 (2)                              
+Number of devices: 86                      |Number of devices: 86                      
+Number of nets: 51                         |Number of nets: 51                         
 ---------------------------------------------------------------------------------------
-NET mismatches: Class fragments follow (with fanout counts):
-Circuit 1: gf180mcu_IOPadDiff2Single       |Circuit 2: gf180mcu_IOPadDiff2Single       
-
----------------------------------------------------------------------------------------
-Net: VDD                                   |Net: VDD                                   
-  pfet_03v3/(1|3) = 1                      |  pfet_03v3/(1|3) = 2                      
-  pfet_03v3/4 = 1                          |  pfet_03v3/4 = 2                          
-  gf180_cm_io__asig_out/VDD = 1            |  gf180_cm_io__asig_out/VDD = 1            
-                                           |                                           
-Net: DVDD                                  |Net: DVDD                                  
-  pfet_06v0/(1|3) = 25                     |  pfet_06v0/(1|3) = 27                     
-  pfet_06v0/4 = 25                         |  pfet_06v0/4 = 27                         
-  gf180_cm_io__asig_out/DVDD = 1           |  gf180_cm_io__asig_out/DVDD = 1           
-  diode_pd2nw_06v0/cathode = 2             |  diode_pd2nw_06v0/cathode = 2             
-  pfet_06v0/2 = 1                          |  pfet_06v0/2 = 1                          
-                                           |                                           
-Net: DVSS                                  |Net: DVSS                                  
-  nfet_03v3/(1|3) = 1                      |  nfet_03v3/(1|3) = 2                      
-  nfet_03v3/4 = 1                          |  nfet_03v3/4 = 2                          
-  nfet_06v0/(1|3) = 22                     |  nfet_06v0/(1|3) = 24                     
-  nfet_06v0/4 = 30                         |  nfet_06v0/4 = 32                         
-  ppolyf_u_1k_6p0/3 = 7                    |  ppolyf_u_1k_6p0/3 = 7                    
-  gf180_cm_io__asig_out/DVSS = 1           |  gf180_cm_io__asig_out/DVSS = 1           
-  diode_nd2ps_06v0/anode = 2               |  diode_nd2ps_06v0/anode = 2               
-  nfet_06v0/2 = 1                          |  nfet_06v0/2 = 1                          
-  ppolyf_u_1k_6p0/(1|2) = 2                |  ppolyf_u_1k_6p0/(1|2) = 2                
-                                           |                                           
-Net: en_3v3                                |Net: en_3v3                                
-  pfet_03v3/2 = 1                          |  pfet_03v3/2 = 1                          
-  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
-  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
-  nfet_06v0/2 = 3                          |  nfet_06v0/2 = 2                          
-                                           |                                           
-Net: en_hv                                 |Net: en_hv                                 
-  pfet_06v0/(1|3) = 1                      |  pfet_06v0/(1|3) = 1                      
-  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
-  pfet_06v0/2 = 4                          |  pfet_06v0/2 = 3                          
-  nfet_06v0/2 = 2                          |  nfet_06v0/2 = 2                          
-                                           |                                           
-Net: ni                                    |Net: ni                                    
-  nfet_06v0/2 = 5                          |  nfet_06v0/2 = 1                          
-  nfet_06v0/(1|3) = 3                      |                                           
-                                           |                                           
-(no matching net)                          |Net: ls_inn                                
-                                           |  pfet_03v3/(1|3) = 1                      
-                                           |  nfet_03v3/(1|3) = 1                      
-                                           |  pfet_03v3/2 = 1                          
-                                           |  nfet_03v3/2 = 1                          
-                                           |  nfet_06v0/2 = 1                          
-                                           |                                           
-(no matching net)                          |Net: ls_s2n                                
-                                           |  pfet_06v0/(1|3) = 1                      
-                                           |  nfet_06v0/(1|3) = 1                      
-                                           |  pfet_06v0/2 = 1                          
-                                           |  nfet_06v0/2 = 1                          
-                                           |                                           
-(no matching net)                          |Net: ls_s1n                                
-                                           |  nfet_06v0/(1|3) = 1                      
-                                           |  pfet_06v0/2 = 2                          
-                                           |  pfet_06v0/(1|3) = 1                      
-                                           |  nfet_06v0/2 = 1                          
-                                           |                                           
-(no matching net)                          |Net: bias_tree_pd:t/ni                     
-                                           |  nfet_06v0/(1|3) = 3                      
-                                           |  nfet_06v0/2 = 4                          
----------------------------------------------------------------------------------------
-
----------------------------------------------------------------------------------------
-Net: en3b                                  |Net: ls_inp                                
-  nfet_06v0/2 = 1                          |  nfet_06v0/2 = 1                          
-  pfet_03v3/(1|3) = 1                      |  pfet_03v3/(1|3) = 1                      
-  nfet_03v3/(1|3) = 1                      |  nfet_03v3/(1|3) = 1                      
----------------------------------------------------------------------------------------
-
----------------------------------------------------------------------------------------
-Net: n1                                    |Net: ls_net1                               
-  nfet_06v0/(1|3) = 1                      |  nfet_06v0/(1|3) = 1                      
-  pfet_06v0/(1|3) = 1                      |  pfet_06v0/(1|3) = 1                      
-  pfet_06v0/2 = 1                          |  pfet_06v0/2 = 1                          
----------------------------------------------------------------------------------------
-DEVICE mismatches: Class fragments follow (with node fanout counts):
-Circuit 1: gf180mcu_IOPadDiff2Single       |Circuit 2: gf180mcu_IOPadDiff2Single       
-
----------------------------------------------------------------------------------------
-Instance: d2s_ncasc2:ncasc/nfet_06v0:2     |Instance: nfet_06v0:M1                     
-  (1,3) = (67,67)                          |  (1,3) = (73,5)                           
-  2 = 67                                   |  2 = 5                                    
-  4 = 67                                   |  4 = 73                                   
-                                           |                                           
-Instance: nmirror_tree_pad:tree/nfet_06v0: |Instance: nfet_06v0:M3                     
-  (1,3) = (67,8)                           |  (1,3) = (73,4)                           
-  2 = 8                                    |  2 = 5                                    
-  4 = 67                                   |  4 = 73                                   
-                                           |                                           
-Instance: nmirror_tree_pad:tree/nfet_06v0: |Instance: nfet_06v0:M5                     
-  (1,3) = (67,67)                          |  (1,3) = (73,7)                           
-  2 = 8                                    |  2 = 4                                    
-  4 = 67                                   |  4 = 73                                   
-                                           |                                           
-Instance: d2s_lsn:lsn/nfet_06v0:0          |Instance: bias_tree_pd:t/nfet_06v0:NI      
-  (1,3) = (67,8)                           |  (1,3) = (73,7)                           
-  2 = 3                                    |  2 = 7                                    
-  4 = 67                                   |  4 = 73                                   
-                                           |                                           
-Instance: d2s_lsn:lsn/nfet_06v0:1          |Instance: nfet_06v0:2_Xncasc               
-  (1,3) = (67,3)                           |  (1,3) = (73,73)                          
-  2 = 6                                    |  2 = 73                                   
-  4 = 67                                   |  4 = 73                                   
-                                           |                                           
-Instance: pmos_d2s_loads:loads/pfet_06v0:D |Instance: nfet_06v0:M5_Xtree               
-  (1,3) = (54,54)                          |  (1,3) = (73,73)                          
-  2 = 54                                   |  2 = 1                                    
-  4 = 54                                   |  4 = 73                                   
-                                           |                                           
-(no matching instance)                     |Instance: nfet_06v0:M8                     
-                                           |  (1,3) = (73,3)                           
-                                           |  2 = 3                                    
-                                           |  4 = 73                                   
-                                           |                                           
-                                           |                                           
-(no matching instance)                     |Instance: pfet_06v0:M4                     
-                                           |  (1,3) = (58,4)                           
-                                           |  2 = 5                                    
-                                           |  4 = 58                                   
-                                           |                                           
-                                           |                                           
-(no matching instance)                     |Instance: pfet_06v0:M2                     
-                                           |  (1,3) = (58,7)                           
-                                           |  2 = 4                                    
-                                           |  4 = 58                                   
-                                           |                                           
-                                           |                                           
-(no matching instance)                     |Instance: pfet_06v0:DE0_r0_Xloads          
-                                           |  (1,3) = (58,58)                          
-                                           |  2 = 58                                   
-                                           |  4 = 58                                   
-                                           |                                           
-                                           |                                           
-(no matching instance)                     |Instance: std_inv_2:I1/gf180mcu_as_sc_mcu7 
-                                           |  (1,3) = (5,5)                            
-                                           |  2 = 5                                    
-                                           |  4 = 5                                    
-                                           |                                           
-                                           |                                           
-(no matching instance)                     |Instance: std_inv_2:I1/gf180mcu_as_sc_mcu7 
-                                           |  (1,3) = (73,5)                           
-                                           |  2 = 5                                    
-                                           |  4 = 73                                   
-                                           |                                           
----------------------------------------------------------------------------------------
-Netlists do not match.
-Port matching may fail to disambiguate symmetries.
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Resolving symmetries by net name.
+Netlists match with 7 symmetries with property errors.
+nmisc_d2s_pad:nmisc/nfet_06v0:M6 vs. bias_tree_pd:t/nfet_06v0:TDN:
+ W circuit1: 2e-06   circuit2: 1e-06   (delta=66.7%, cutoff=1%)
+nmisc_d2s_pad:nmisc/nfet_06v0:M8 vs. d2s_mpdda_pd:d/nfet_06v0:SABN:
+ W circuit1: 2e-06   circuit2: 1e-06   (delta=66.7%, cutoff=1%)
 
 Subcircuit pins:
 Circuit 1: gf180mcu_IOPadDiff2Single       |Circuit 2: gf180mcu_IOPadDiff2Single       
 -------------------------------------------|-------------------------------------------
-VDD                                        |(no pin, node is ni)                       
-DVDD                                       |VDD **Mismatch**                           
-DVSS                                       |en_3v3 **Mismatch**                        
-en_3v3                                     |(no pin, node is ls_inn)                   
+en_3v3                                     |en_3v3                                     
 vref                                       |vref                                       
 iref                                       |iref                                       
-vinp                                       |vinp                                       
 vinn                                       |vinn                                       
+vinp                                       |vinp                                       
 VSS                                        |VSS                                        
+DVSS                                       |DVSS                                       
+DVDD                                       |DVDD                                       
+VDD                                        |VDD                                        
 PAD                                        |PAD                                        
 en_3v3_b                                   |en_3v3_b                                   
-(no pin, node is ni)                       |DVDD                                       
-(no pin, node is ni)                       |DVSS                                       
 ---------------------------------------------------------------------------------------
-Cell pin lists for gf180mcu_IOPadDiff2Single and gf180mcu_IOPadDiff2Single altered to match.
+Cell pin lists are equivalent.
+Device classes gf180mcu_IOPadDiff2Single and gf180mcu_IOPadDiff2Single are equivalent.
 
-Final result: Netlists do not match.
-Port matching may fail to disambiguate symmetries.
+Final result: Circuits match uniquely.
+Property errors were found.
+
+The following cells had property errors:
+ gf180mcu_IOPadDiff2Single

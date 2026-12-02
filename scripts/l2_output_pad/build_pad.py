@@ -420,6 +420,20 @@ class Build:
                 return True
         return False
 
+    def net_labels(self):
+        """A label on each routed signal net (its first Metal1 / Metal2 terminal), so that extraction names the node
+        (PEX readability, LVS by name). Supplies are named by the rail labels, pins by the pin labels."""
+        named = set(SUPPLIES) | {"VSS", "VDD"} | {n for n, _ in PORTS}
+        for net, lst in self.terms.items():
+            if net in named:
+                continue
+            for lay, reg in lst:
+                if lay in ("m1", "m2") and not reg.is_empty():
+                    bx = reg.decompose_trapezoids_to_region().each().__next__().bbox()
+                    # on the drawing layer: Magic reads those texts as plain labels (the label purpose 10 makes ports)
+                    self.top.shapes(self.li[lay]).insert(db.Text(net, db.Trans(bx.center().x, bx.center().y)))
+                    break
+
     def write(self, path):
         self.top.flatten(-1, False) if False else None
         self.ly.write(path)
@@ -438,6 +452,7 @@ def main():
     b.ports()
     if not a.place_only:
         b.route()
+        b.net_labels()
         for line in b.rt.log:
             if any(n in line for n in b.failed):
                 print("  ", line)
