@@ -38,3 +38,26 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
 ## 2026-12-01 23:10 resumed
 
 - This RUNLOG and the chat log export pushed (owner's request).
+
+## 2026-12-01 23:10 to 23:30 s16_core built and checked
+
+- Merged `migration` (wide pads; no slot-side pad blocks). Floorplan per the coordinator's split (bandgap outside).
+- `scripts/l2_slot/s16_core.py`: 16 cells placed in the art box (10473 um2, 61.6 %), grid router (Metal1-3, pitch
+  0.70 um, off-grid pin access by Via2 + Metal3 jog), 47 ground stacks Via1-Via3 to the Metal4 shield.
+- First DRC: `MSLOT4.1` (unslotted metal wider than 30 um: the 37.35 um shield) and 6 x `M3.2a` (same-net notches
+  at pin jogs). Fixes: shield as two strips (0.6 um gap); per-net closing of gaps below 0.3 um. Then 743 rules, 0.
+- First LVS: mismatch, because one access per (cell, net) left `en1_b` / `en2_b` and `BB_s` unconnected (separate
+  pins of a primitive on one block net); fixed to one access per pin. Then the MOS capacitor card format (`W= L=`).
+  Then "Netlists match"; negative test (d0 / d1 labels swapped) fails as it should.
+- Magic DRC COUNT 0; Magic + netgen on the hierarchy "Circuits match uniquely", all MOS extracted as 6 V devices.
+- Pushed `cb12b00` (FLOORPLAN.md), `8713a7a`; reported to the coordinator.
+
+## 2026-12-01 23:30 to 2026-12-02 04:05 paused (user stopped the session; resumed at the user's word "Go!")
+
+## 2026-12-02 04:05 steps 1 to 3 of the coordinator's order
+
+- Layout moved to `macros/s16_core/layout/klayout/` (rebuild XOR 0). BACKANNOTATION.md written.
+- kpex 2.5D CC extraction, 42 s (`s16_core_kpex_2026-12-02.log`; its internal LVS runs without combine and says "don't
+  match", irrelevant to the extracted netlist). Typical deck `scripts/l2_slot/tb_s16_core.py`: extracted = reference
+  at DC; start-up t90 1.48 vs 1.10 us (OA, 3.0 V). Pushed `f7db94e`; acceptance commands sent to the coordinator.
+- Tried to delete the kpex work folder (`rm -rf .../pex/kpex/*`): refused by the safety check; git-ignored instead.
