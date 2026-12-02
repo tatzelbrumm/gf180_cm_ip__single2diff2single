@@ -82,7 +82,7 @@ n-well to the p+ ring 0.85 + 0.40 = 1.25 um apart (DF.16_MV / DF.17_MV hold).
 
 | Primitive | Source (branch, file, 2026-12-01) | As drawn |
 | --- | --- | --- |
-| `nmirror_tree_slot`, `nmirror_tree_pad` | `claude/g2-output-pad`, `macros/gf180mcu_IOPadDiff2Single/netlist/source/bias_tree_pd.spice`: NI 6/6, NBP 6/6, NABP 12/6, NBPC 2.4/6, BN 6/6 um | legs of 2 x 1.5 / 6 um: NI 2, NBP 2, NABP 4, BN 2; NBPC 2 fingers of 1.2 um as its own strip (not in the common centroid; a cascode bias). Pad form: NI, NBP, NABP on a 3 x 3 grid of legs (`cc_grid`), BN and NBPC in a fourth row |
+| `nmirror_tree_slot`, `nmirror_tree_pad` | `claude/g2-output-pad`, `macros/gf180mcu_IOPadDiff2Single/netlist/source/bias_tree_pd.spice`: NI 6/6, NBP 6/6, NABP 12/6, NBPC 2.4/6, BN 6/6 um | legs of 2 x 1.5 / 6 um: NI 2, NBP 2, NABP 4, BN 2; NBPC 2 fingers of 1.2 um as its own strip (not in the common centroid; a cascode bias). Pad form: NI, NBP, NABP on a 3 x 3 grid of legs (`cc_grid`), BN (**one finger 6 / 6 um**, l2-output-pad BACKANNOTATION.md item 10) and NBPC in a fourth row |
 | `oa_npair_slot` | `claude/g2-slot`, `macros/oa_core_pd/netlist/source/oa_core_pd.spice` and `docs/migration/g2-slot/DEVICES.md` (matching group "OA NMOS pair"): M11 9 x 5/2, M10 18 x 5/2 um | 27 fingers of 5 / 2 um, `ABAABAABA` x 3 in one row |
 | `oa_triode_slot` | the same, MCS and MCL 2/17.5 um, nf 1 | **nf 2**: 2 fingers of 1 / 17.5 um each, `MCS MCL MCL MCS` in one strip (layout decision, to be back-annotated) |
 | `nsink_d2s_pad` | `claude/g2-output-pad` `docs/migration/g2-output-pad/DEVICES.md`, XSX / XSY 36/6 um (group G4; nf 8 taken over from this session) | legs of 2 x 4.5 / 6 um, 4 each, on a 3 x 3 grid of legs with a dummy leg in the centre: both centred exactly |
