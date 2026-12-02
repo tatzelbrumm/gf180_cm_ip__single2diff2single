@@ -8,7 +8,7 @@ branches since the previous stage; fetch the stages in order. `SHA256SUMS` per f
 | --- | --- | --- |
 | `chipalooza_artifacts_run7` | orphan (as run 5's) | stage1-gds: a commit with no parent |
 | `custom_padframe_run7_tree` | `ba94c12` (`wide-custom-pads-cm`) | stage1-gds: part 1, part 2 |
-| `chipalooza_logs` | `af5b81f` (run 6 final) | stage1-gds: folder `run-20261202T1036Z` |
+| `chipalooza_logs` | `af5b81f` (run 6 final) | stage1-gds: folder `run-20261202T1054Z` |
 
 ```
 # in a clone of the fork, per stage folder <s>, in order:
@@ -18,6 +18,4 @@ git fetch --tags <final stage>/chipalooza_logs.bundle      # the final stage als
 git push origin chipalooza_artifacts_run7 custom_padframe_run7_tree chipalooza_logs   # plus the tag, no force
 ```
 
-Stages (fetch in this order):
-- `stage1-gds` (2026-12-02 10:55 UTC): both real pads and the real slot_16; GDS packed; config to gds-final; custom pad
-  checks; chip GDS checked against the package. extract-top, lvs-top, pad-frame and frame LVS, drc-final running.
+Stages (fetch in this order): none yet. A first stage1-gds (10:55 UTC) was withdrawn: its slot_16 had a Metal3 spacing error from my re-pin; run 7 restarted 10:54 UTC with the slot of claude/l2-slot f9fb151.
