@@ -138,7 +138,8 @@ Numbers from `verification/sim/results/` (CSV per group, `scripts/accept.py <gro
    (cmiller.json).
 11. **Deck templates changed** (in this pad's copy, `verification/acceptance/templates/src/`): probe multipliers for
    the output fingers, tracking AC before its DC sweeps and sweeps outward from 0, drive sweeps outward from 0,
-   abstol 1e-12 / rshunt 1e12 in drive / pd / fault. No limit changed. Reason for each in the template comments;
+   abstol 1e-12 / rshunt 1e12 in drive / pd / fault, itl1 / itl2 500 in drive (the shorted-pad sink sweep at -40 C
+   took over 25 min per run in gmin stepping; now seconds). No limit changed. Reason for each in the template comments;
    g1-test-decks to take them over for the other decks if it agrees.
 12. The draft sheets are connectivity-exact but in label style; a hand-tidied drawing is not done. The October 03v3 CACE
    templates in `verification/cace/` place the old symbol and are superseded.
@@ -168,6 +169,6 @@ $R --model design --tag p3  -p track_ideal_3v3_params track_ref_3v3_params
 $R --model design --tag p4  -p track_ideal_5v0_params track_ref_5v0_params
 python3 macros/gf180mcu_IOPadDiff2Single/verification/acceptance/combine_summary.py   # results/design/summary.md
 ```
-Each deck part fits in a 2-hour background job (drive is the slowest: about 9 min per run). Run times on 4 cores:
+Each deck part fits in a 2-hour background job. Run times on 4 cores:
 corners about 20 min, vref about 40 min, track about 30 min (background commands are stopped
 after 30 min unless given a longer timeout).
