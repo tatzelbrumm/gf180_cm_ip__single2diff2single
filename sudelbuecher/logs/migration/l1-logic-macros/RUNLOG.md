@@ -141,3 +141,4 @@ Times UTC, 2026-12-01.
   100 us power-up): <= 0.12 V at -40 / 27 C (ss, typical), ~0 V at 125 C (ff, fs, sf).
 - Options sent to g2-slot and the coordinator: (a) leaker 8x weaker (<= 73 nA per bit), (b) plus stacked XN1,
   (c) keep the cell and raise the limit to 2.3 uA. Waiting for the coordinator's decision; nothing changed.
+- 05:51 UTC, coordinator: option (c), the cell stays as is; enabled-state limit to the owner as 3 uA. Standing by.

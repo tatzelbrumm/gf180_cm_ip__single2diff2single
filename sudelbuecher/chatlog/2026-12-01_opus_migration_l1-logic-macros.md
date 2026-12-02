@@ -8,7 +8,7 @@ Session `session_01XU3KH6qFhyAEUE5BXxRsEe`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 06:39; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 06:51; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -4748,7 +4748,7 @@ Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
 Both delivered. Now the notes branch: final RUNLOG entry, the `ls_up_fs` tool logs, and the chat log export.
 
-*[Finish RUNLOG, copy logs, export chat log (in the cloud container).]*
+*[Finish RUNLOG, copy logs, export chat log (in the cloud container; 10 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -4759,7 +4759,222 @@ cat >> /home/user/sudel/sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<
 - README (section 3, library row, slot-control guide) and SUMMARY (section 2a) updated (19fbd78). Coordinator and
   g2-slot informed with commit, pins and size.
 EOF
-cd /home/user/gf180_cm_ip__single2diff2single/macros/glue && N=/home/user/sudel/sudelbuecher/logs/migration/l1-logic-macros/tool_logs && find ls_up_fs/verification -name "*.log" -o -name "*.stdout" | while read f; do mkdir -p $N/$(dirname $f); cp $f $N/$f; done; cp /var/tmp/claude-0/lsvar/sweep.py /var/tmp/claude-0/lsvar/gen.py $N/ls_up_fs/ 2>/dev/null; ls $N/ls_up_fs; cd /home/user/sudel/sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl 2026-12-01_opus_migration_l1-logic-macros.md "Migration session l1-logic-macros: glue and test logic library" session_01XU3KH6qFhyAEUE5BXxRsEe claude-opus-5-5 && sed -i 's/cm\.hardware/[redacted]/g' 2026-12-01_opus_migration_l1-logic-macros.md && grep -c "[redacted]\|@gmail" 2026-12-01_opus_migration_l1-logic-macros.md; grep -c "^## \|^### " 2026-12-01_opus_migration_l1-logic-macros.md; grep -m2 -n "Exported through" 2026-12-01_opus_migration_l1-logic-macros.md
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue && N=/home/user/sudel/sudelbuecher/logs/migration/l1-logic-macros/tool_logs && find ls_up_fs/verification -name "*.log" -o -name "*.stdout" | while read f; do mkdir -p $N/$(dirname $f); cp $f $N/$f; done; cp /var/tmp/claude-0/lsvar/sweep.py /var/tmp/claude-0/lsvar/gen.py $N/ls_up_fs/ 2>/dev/null; ls $N/ls_up_fs; cd /home/user/sudel/sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl 2026-12-01_opus_migration_l1-logic-macros.md "Migration session l1-logic-macros: glue and test logic library" session_01XU3KH6qFhyAEUE5BXxRsEe claude-opus-5-5 && sed -i 's/cm\.hardware/[redacted]/g' 2026-12-01_opus_migration_l1-logic-macros.md && grep -c "[redacted]\|[redacted]" 2026-12-01_opus_migration_l1-logic-macros.md; grep -c "^## \|^### " 2026-12-01_opus_migration_l1-logic-macros.md; grep -m2 -n "Exported through" 2026-12-01_opus_migration_l1-logic-macros.md
+```
+
+</details>
+
+The export covers the whole session (15 turns, through now). The only remaining match is the literal `[redacted]` pattern text in my own grep command, not the address. Committing and pushing the notes.
+
+*[Commit notes and push sudel_buecher (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git add sudelbuecher/logs/migration/l1-logic-macros sudelbuecher/chatlog/2026-12-01_opus_migration_l1-logic-macros.md && git commit -q -m "logs/migration/l1-logic-macros : ls_up_fs (glitch fix, in_b), tool logs, sweep scripts; chatlog re-export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && git fetch -q origin sudel_buecher && git merge --no-edit -q origin/sudel_buecher 2>&1 | tail -2; git push origin HEAD:sudel_buecher 2>&1 | tail -1; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -3
+```
+
+</details>
+
+*[Set task 6 to completed.  
+Set task 5 to completed.]*
+
+The fail-safe level shifter `ls_up_fs` now meets all of the coordinator's targets, and is committed and pushed. Design branch `claude/l1-logic-macros` is at `19fbd78`; the notes, logs and chat log export are on `sudel_buecher` at `6fedb7d`. The coordinator and g2-slot have the commit, pin list and size.
+
+**The cell.** Its pins are `vddh vss in in_b out out_b`:
+- `vddh` is the slot's switched 5 V supply.
+- `in` and `in_b` are complementary 3.3 V inputs from the slot's decoder.
+- `out` follows `in`, and `out_b` is its complement.
+
+The layout is 108.41 × 29.32 µm, uses Metal1 and Metal2 only, and fits under the art. All 20 devices are 6 V types at least 1 µm long. Magic DRC, KLayout DRC, netgen LVS and KLayout LVS all pass.
+
+**Results** (full bench: 5 corners × −40/27/125 °C × `vddh` 3.0/3.3/5.0/5.5 V):
+
+| Quantity | Result | Target |
+| --- | --- | --- |
+| Output peak while `vddh` powers up with the slot's 3.3 V off (1 µs or 100 µs ramp) | ≤ 0.277 V | < 0.8 V |
+| Output at the end, 3.3 V absent | ≤ 41 nV in all 240 cases | low |
+| Disable delay (input falling → output falling) | ≤ 4.11 ns | ≤ 300 ns |
+| Enable delay | ≤ 7.59 ns | — |
+| Supply current while enabled, at 5.5 V | ≤ 581 nA (143 nA at 3.0 V) | < 1.5 µA per bit |
+| Supply current while disabled | ≤ 0.12 nA | — |
+
+**Changes from the IHP original.** Each one fixes a failure the simulations showed:
+- **Capacitor `XCX`:** stops the output glitching to full supply on a fast power-up.
+- **Pull-up chain gates on ground instead of on the input:** fixes the slow-ramp glitch the coordinator reported. On a slow ramp, the unpowered input was coupled up to about 0.4 V through the chain's gate area. In the fs corner the input transistor then leaked more than the weak chain could supply, so the output followed the supply up to 2.2 V.
+- **Second input `in_b`:** a transistor on `in_b` pulls the output low directly, which brings the disable from 1.16 µs down to 4 ns. The coordinator agreed to the extra input. I tried single-input variants first; the best one met the delay but glitched to 1.22 V on power-up.
+
+Do not drive `in` and `in_b` high at the same time; that draws a large current while it lasts.
+
+I also put in the README which use of a library switch would isolate when its supply is off. Only `xgate` would, and only if its supply and gate drive stay powered. Inside the slot no such supply exists, so none of the switches isolate there.
+
+The details are in `macros/glue/README.md` (section 3), `docs/migration/l1-logic-macros/SUMMARY.md` (section 2a) and `macros/glue/ls_up_fs/testbenches/spice/results/ls_up_fs.md`.
+
+## Turn 16 — 2026-12-02 06:46
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Measure XN1 off-current vs gate voltage (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/lsvar/leak && cat > /var/tmp/claude-0/lsvar/leak/xn1.py <<'EOF'
+import sys
+sys.path.insert(0, "/home/user/gf180_cm_ip__single2diff2single/macros/glue/scripts")
+import glue_sim as g
+def one(job):
+    c, t, vd = job
+    tag = f"xn1_{c}_{t}_{vd}".replace("-", "m").replace(".", "p")
+    deck = (f"* XN1 off current\n{g.models(c)}.temp {t}\nVd d 0 {vd}\nVg gg 0 0\nX1 d gg 0 0 nfet_06v0 W=1u L=1u nf=1\n"
+            f".control\ndc Vg 0 0.5 0.1\nwrdata {tag}.i.dat i(Vd)\n.endc\n.end\n")
+    _, d = g.run(deck, tag, "/var/tmp/claude-0/lsvar/leak/runs")
+    return (c, t, vd, {round(r[0], 2): abs(r[1]) for r in d["i"]})
+res = g.pmap(one, [(c, t, vd) for c in g.CORNERS for t in g.TEMPS for vd in (3.0, 5.5)])
+for vg in (0.0, 0.2, 0.3, 0.4, 0.5):
+    w = max(res, key=lambda r: r[3][vg])
+    print(f"Vgs {vg}: XN1 current max {w[3][vg]*1e9:.3f} nA ({w[0]} {w[1]} C, Vds {w[2]})")
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks USER=root && source .designinit && timeout 300 python3 -I /var/tmp/claude-0/lsvar/leak/xn1.py
+```
+
+</details>
+
+*[Compute leaker-to-XN1 margin per corner (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> /var/tmp/claude-0/lsvar/leak/xn1.py <<'EOF'
+import csv
+fu = list(csv.DictReader(open("/home/user/gf180_cm_ip__single2diff2single/macros/glue/ls_up_fs/testbenches/spice/results/ls_up_fs_function.csv")))
+xn = {(r[0], r[1], r[2]): r[3] for r in res}
+for vh in (3.0, 5.5):
+    rows = []
+    for c in g.CORNERS:
+        for t in g.TEMPS:
+            ion = max(float(r["i_on"]) for r in fu if r["corner"] == c and int(float(r["temp"])) == t and float(r["vddh"]) == vh)
+            rows.append((ion / xn[(c, t, vh)][0.3], ion, xn[(c, t, vh)][0.3], c, t))
+    rows.sort()
+    print(f"vddh {vh}: leaker / XN1(0.3 V) worst {rows[0][0]:.1f} at {rows[0][3]} {rows[0][4]} C (leaker {rows[0][1]*1e9:.0f} nA, XN1 {rows[0][2]*1e9:.2f} nA); "
+          f"leaker min {min(r[1] for r in rows)*1e9:.0f} nA, max {max(r[1] for r in rows)*1e9:.0f} nA")
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks USER=root && source .designinit && timeout 300 python3 -I /var/tmp/claude-0/lsvar/leak/xn1.py | tail -n 2
+```
+
+</details>
+
+*[Measure unpowered input rest levels (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/glue/ls_up_fs/testbenches/spice/runs && export PDK_ROOT=/foss/pdks && for c in ff_125 typical_27 ss_m40 fs_125 sf_125; do for v in 5p5 3p0; do f=$(ls ls_up_fs_fs_up_100us_${c}_${v}.spice 2>/dev/null); [ -z "$f" ] && continue; sed 's/^meas tran iend.*/meas tran vin_end find v(in) at=300u\nmeas tran vinb_end find v(inb) at=300u\nmeas tran vin_max max v(in)/' $f > /var/tmp/claude-0/lsvar/leak/rest.spice; (cd /var/tmp/claude-0/lsvar/leak && timeout 120 ngspice -b rest.spice 2>/dev/null | grep -E "^vin_end|^vinb_end|^vin_max" | awk -v t="$c $v" '{printf "%s %s=%s ", t, $1, $3} END {print ""}'); done; done
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Filing the leakage script, its output and the rest-level check in the notes so the numbers I sent have a source.
+
+*[File leakage analysis in notes and push (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+N=/home/user/sudel/sudelbuecher/logs/migration/l1-logic-macros/tool_logs/ls_up_fs && mkdir -p $N && cp /var/tmp/claude-0/lsvar/leak/xn1.py $N/ && cd /home/user/gf180_cm_ip__single2diff2single && export PDK_ROOT=/foss/pdks USER=root && source .designinit && timeout 300 python3 -I /var/tmp/claude-0/lsvar/leak/xn1.py > $N/xn1_leakage.out 2>&1; cat $N/xn1_leakage.out | tail -n 7; cat >> /home/user/sudel/sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+
+## 2026-12-02, 05:46 UTC: static current question (g2-slot's deck: 2.32 uA vs 364 nA proposed)
+
+- XN1 off-current (`tool_logs/ls_up_fs/xn1.py` -> `xn1_leakage.out`): ff 125 C, Vds 5.5 V: 0.06 / 2.7 / 17 / 94 nA at
+  Vgs 0 / 0.2 / 0.3 / 0.4 V. Leaker vs XN1 at Vgs 0.3 V, worst corner: 7.0x (vddh 3.0, ff 125 C: 84 vs 12.1 nA).
+- Rest level of the unpowered inputs in the fail-safe decks (`run_lsfs.py` runs, `meas v(in)` at 300 us of the
+  100 us power-up): <= 0.12 V at -40 / 27 C (ss, typical), ~0 V at 125 C (ff, fs, sf).
+- Options sent to g2-slot and the coordinator: (a) leaker 8x weaker (<= 73 nA per bit), (b) plus stacked XN1,
+  (c) keep the cell and raise the limit to 2.3 uA. Waiting for the coordinator's decision; nothing changed.
+EOF
+cd /home/user/sudel && git add sudelbuecher/logs/migration/l1-logic-macros && git commit -q -m "logs/migration/l1-logic-macros : ls_up_fs static-current analysis (XN1 leakage, input rest level)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && git fetch -q origin sudel_buecher && git merge --no-edit -q origin/sudel_buecher 2>&1 | tail -1; git push origin HEAD:sudel_buecher 2>&1 | tail -1; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -3
+```
+
+</details>
+
+g2-slot's 2.32 µA is the shifter working as designed; whether to change it is the coordinator's call, and I recommend keeping `ls_up_fs` as it is and raising the limit. g2-slot found that the slot's 5 V supply draws 2.32 µA with the slot enabled, against a proposed limit of 364 nA, and asked how weak the shifter's always-on pull-up (the "leaker") can be made. With 4 of the 8 shifters enabled, that is 4 × 581 nA, the per-bit current my bench reported. Nothing in the cell has changed since the last commit.
+
+**What the leaker still does.** It no longer sets the disable delay; the second input `in_b` handles that. It still:
+- keeps the output low when the slot's 3.3 V is off, which needs it to out-pull the input transistor's leakage;
+- sets how fast the output falls when the slot's 3.3 V switches off while enabled, currently ≤ 1.68 µs.
+
+**The numbers behind the decision:**
+- **Input transistor leakage at 5.5 V, worst corner (ff, 125 °C):**
+
+  | Gate voltage | Leakage |
+  | --- | --- |
+  | 0 V | 0.06 nA |
+  | 0.2 V | 2.7 nA |
+  | 0.3 V | 17 nA |
+  | 0.4 V | 94 nA |
+
+- **Where an unpowered input actually sits in my simulations:** ≤ 0.12 V when cold, about 0 V at 125 °C. The margin there is large.
+- **The risk:** a real input wire in the slot floating higher than that. At 0.3 V the present leaker still wins by only 7× (vddh 3.0 V, ff, 125 °C); at 0.4 V it would lose. Only g2-slot's layout can say how high the wire can float.
+
+**Options I sent to the coordinator and g2-slot:**
+- **(a) Leaker 8× weaker:** ≤ 73 nA per enabled bit, about 290 nA for 4 bits, inside the limit.
+  - Margin: about 5× if the input floats at 0.2 V, none at 0.3 V.
+  - Cost: the cell grows to about 36 µm tall, which is tight under the 37.35 µm art.
+  - Cost: the output takes about 13 µs instead of 1.7 µs to fall after the slot's 3.3 V switches off.
+- **(b)** Option (a) plus a stacked input transistor to cut its leakage. I have not verified this.
+- **(c) Keep the cell** and set the limit to 2.3 µA.
+
+My recommendation is (c). Take (a) only if g2-slot can keep the input wires below about 0.2 V while the slot is off. Either change takes about an hour including layout and the full bench. The analysis and scripts are in the notes on `sudel_buecher` (`f9df599`), and the design branch is unchanged at `19fbd78`.
+
+## Turn 17 — 2026-12-02 06:51
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator chose (c): the cell stays as it is, and the limit goes to the owner as 3 µA. Exporting the chat log as asked.
+
+*[Export chat log, note decision, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2fa22d1a-8f60-58cd-bccc-011a3ed5fad8.jsonl 2026-12-01_opus_migration_l1-logic-macros.md "Migration session l1-logic-macros: glue and test logic library" session_01XU3KH6qFhyAEUE5BXxRsEe claude-opus-5-5 && sed -i 's/cm\.hardware/[redacted]/g; s/[redacted]/[redacted]/g' 2026-12-01_opus_migration_l1-logic-macros.md && grep -n "Exported through" 2026-12-01_opus_migration_l1-logic-macros.md | head -1 && cat >> ../logs/migration/l1-logic-macros/RUNLOG.md <<'EOF'
+- 05:51 UTC, coordinator: option (c), the cell stays as is; enabled-state limit to the owner as 3 uA. Standing by.
+EOF
+cd /home/user/sudel && git add sudelbuecher/chatlog/2026-12-01_opus_migration_l1-logic-macros.md sudelbuecher/logs/migration/l1-logic-macros/RUNLOG.md && git commit -q -m "chatlog : l1-logic-macros export through the static-current decision; RUNLOG
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6qFhyAEUE5BXxRsEe" && git fetch -q origin sudel_buecher && git merge --no-edit -q origin/sudel_buecher 2>&1 | tail -1; git push origin HEAD:sudel_buecher 2>&1 | tail -1; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -3
 ```
 
 </details>
