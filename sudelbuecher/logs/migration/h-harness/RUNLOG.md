@@ -108,3 +108,5 @@ Session `h-harness`, branch `claude/h-harness` of `tatzelbrumm/gf180_cm_ip__sing
 - wide-custom-pads-cm head 62f46b9 refuses all wide pads (code not changed by that commit); test on
   slot16-wide-gutted-pads: real pad CUSTOM_OK, pad-frame LVS cell match (7 symmetries), one net per bus.
   outputs/real_input_pad/.
+
+## 2026-12-02 04:30-04:55 rerun on wide-custom-pads-cm fed8813 (real input pad): see SUMMARY; outputs/real_input_pad_fed8813/. Abutment check of that branch is 75 um only.
