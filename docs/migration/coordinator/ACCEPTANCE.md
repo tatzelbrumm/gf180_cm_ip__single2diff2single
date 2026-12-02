@@ -155,3 +155,11 @@ Correction (06:55): the merge commit above was created with `commit -a` while 6 
 conflict, so it carried conflict markers in `templates/{tb_pd,tb_drive,tb_fault}.sch` and `templates/src/*.tb`.
 Fixed in the next commit ("Fix the merge of claude/g2-output-pad ..."): the session's versions, byte-identical to
 `claude/g2-output-pad`. No other file was affected (`git grep` for markers is empty).
+
+## 2026-12-02 08:40 UTC: g1-test-decks template fixes (`claude/g1-test-decks`, 2 Dec 08:09) — ACCEPTED, merged
+
+Iref compliance clamp in `scripts/acceptance/iref_source.spice` (diagnosis: l2-input-pad `ENABLE_DIAG.md`), fault
+states 2/3 through 1 kOhm in both pad decks, shared templates from g2-output-pad (probe multipliers, tb_drive outward
+sweeps + itl1/itl2 500, tb_track AC first, rshunt 1e12). Output pad operating point vref = vicm = vterm = 1.12 V
+(slot vcm); drive group keeps 1.65 V. Coordinator rerun: output pad deck `--model ideal`: 114 pass / 0 fail (as
+reported). Merge checked conflict-free before committing. Both pad decks to be rerun on their designs.
