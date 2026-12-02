@@ -68,7 +68,11 @@ def one(name, out, ports=False):
     for p in d.values():
         os.makedirs(p, exist_ok=True)
     spec = nmos_arrays.PRIMITIVES[name]()
-    arr = nmos_arrays.MosArray(spec)
+    if getattr(spec, "stack", None):
+        from stack_array import StackArray
+        arr = StackArray(spec)
+    else:
+        arr = nmos_arrays.MosArray(spec)
     gds = os.path.join(d["layout/gds"], f"{name}.gds")
     arr.ly.write(gds)
     cdl = os.path.join(d["netlist/schematic"], f"{name}_klayout.cdl")
