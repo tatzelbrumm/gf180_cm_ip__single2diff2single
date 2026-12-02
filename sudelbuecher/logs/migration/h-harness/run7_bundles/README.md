@@ -18,4 +18,5 @@ git fetch --tags <final stage>/chipalooza_logs.bundle      # the final stage als
 git push origin chipalooza_artifacts_run7 custom_padframe_run7_tree chipalooza_logs   # plus the tag, no force
 ```
 
-Stages (fetch in this order): none yet. A first stage1-gds (10:55 UTC) was withdrawn: its slot_16 had a Metal3 spacing error from my re-pin; run 7 restarted 10:54 UTC with the slot of claude/l2-slot f9fb151.
+Stages (fetch in this order):
+- `stage1-gds` (11:15 UTC, run restarted 10:54 UTC with the slot of claude/l2-slot f9fb151; an earlier stage1 was withdrawn): GDS packed, config to gds-final, custom pad checks, chip and slot checked; extract-top, lvs-top, pad-frame and frame LVS, drc-final running.
