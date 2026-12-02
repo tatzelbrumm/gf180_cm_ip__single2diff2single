@@ -8,7 +8,8 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l1-logi
 `l1-logic-macros`, task `docs/launch/L1_logic_macros_TASK.md` on `migration`). Every cell is a harness or PDK cell
 **taken unchanged**; nothing here is a new design. One macro per cell, in the folder form of the GF180 project
 template (`Makefile`, `schematic/xschem`, `layout`, `netlist`, `testbenches`, `verification`), with a
-`PROVENANCE.md` (repository, commit, path, licence, sha256 of every source file).
+`PROVENANCE.md` (repository, commit, path, licence, sha256 of every source file). **One exception, designed here:**
+`ls_up_fs`, the fail-safe level shifter for the slot's control (section 3), a port of the IHP cell of that name.
 
 Sources (Apache-2.0, `LICENSES/Apache-2.0.txt`; copyright Open Circuit Design, LLC):
 `RTimothyEdwards/gf180mcu_ocd_ip__biasgen` at `96a93f8`, `RTimothyEdwards/gf180mcu_ocd_ip__analog_switches` at
@@ -28,6 +29,7 @@ Supplies: `3.3 V` = slot `vdd_3v3` or the pads' always-on `VDD`; `5 V` = slot `v
 | `analog_pswitch_small` | PMOS-only switch (4 x 6 um), same enable path | as above; conducts only for signals above about 1 V | 31.14 x 14.30, M1 M2 M3 | `dvdd dvss avdd in avss enable out` | `avdd` off: 3.1 mA at 3.3 V (typ) [V] | Ron at `avdd` 252 .. 408 Ohm (typ); open below ~1 V; leakage <= 285 pA |
 | `level_shift_5v` | differential-input latch level shifter, 3.3 V -> `vdd` | `vdd` 3.0 .. 5.5 V only, inputs `in_p`/`in_n` complementary 3.3 V levels | 9.75 x 16.30, M1 M2 M3 | `in_n in_p out vdd vss` | `vdd` off: unpowered, about 0 V [I]; input drivers off: **holds its last state** (latch) [V] | input threshold (through two Avalon inverters) 1.17 .. 1.57 V; flips at `in_p` >= 1.45 V; delay <= 1.12 ns (20 fF); static <= 8.6 nA |
 | `sw_lvl_shift` | the analog switches' level shifter, outputs `out` and `outn` | `avdd` only, inputs as above | 10.77 x 13.02, M1 M2 M3 | `in_p in_n out outn avdd avss` (layout labels `vdd` / `vss`, section 5) | as `level_shift_5v` [V] | threshold 1.17 .. 1.57 V; flips at `in_p` >= 1.43 V; delay <= 1.87 ns; static <= 3.1 nA |
+| `ls_up_fs` | **fail-safe** 3.3 V -> `vddh` level shifter, needs no 3.3 V supply (designed here, port of IHP `ls_up_fs`) | `vddh` = slot `vdd_5v0`, 3.0 .. 5.5 V; inputs `in`, `in_b` complementary 3.3 V levels | 108.41 x 29.32, M1 M2 | `vddh vss in in_b out out_b` | inputs unpowered (slot 3.3 V off): `out` = 0 V, `out_b` = `vddh` in every case; `vddh` power-up peak <= 0.28 V [V] | threshold 1.58 .. 2.02 V; enable <= 7.6 ns, disable <= 4.1 ns (50 fF); `vddh` current enabled <= 581 nA at 5.5 V (143 nA at 3.0 V), disabled <= 0.12 nA |
 | `hv_inv_1` | 5 V inverter pfet_05v0 2/0.5, nfet_05v0 1/0.6 | `vdd` 3.0 .. 5.5 V | 3.18 x 7.09, M1 | `vdd A X vss` | about 0 V [I] | threshold 1.15 .. 2.84 V (3.0 .. 5.5 V); delay <= 375 ps |
 | `gate_drive_3v3` | strong 3.3 V **inverting** driver (out = NOT in) | `dvdd` 3.0 .. 3.6 V | 44.70 x 5.11, M1 M2 | `dvdd dvss out in` | about 0 V [I] | delay <= 587 ps into 1 pF; static <= 77 nA |
 | `std_inv_2` | Avalon inv_2 + tap_2 | 3.0 .. 3.6 V | 4.22 x 4.78, M1 | `VDD VSS A Y` | rests <= 0.31 V when its supply is switched off (as the slot's `en_3v3` driver) [V] | threshold 1.15 .. 1.55 V; delay <= 124 ps (20 fF) |
@@ -40,8 +42,8 @@ Supplies: `3.3 V` = slot `vdd_3v3` or the pads' always-on `VDD`; `5 V` = slot `v
 `cell_info.md` (`scripts/cell_info.py`).
 
 **Under the `papst_text` art** (common rules: no Metal4 / Metal5, if possible no Metal3; 37.35 um high): every cell
-except `analog_switch_med` (Metal4, 77.8 um high). Metal1 / Metal2 only: `xgate`, `hv_inv_1`, `gate_drive_3v3`, the
-five `std_` cells. Metal3 inside the cell (unchanged harness layouts): `level_shift_5v`, `sw_lvl_shift`,
+except `analog_switch_med` (Metal4, 77.8 um high). Metal1 / Metal2 only: `ls_up_fs`, `xgate`, `hv_inv_1`,
+`gate_drive_3v3`, the five `std_` cells. Metal3 inside the cell (unchanged harness layouts): `level_shift_5v`, `sw_lvl_shift`,
 `analog_switch_small`, `analog_pswitch_small`.
 
 ## 2. Which cell for which job
@@ -60,6 +62,11 @@ five `std_` cells. Metal3 inside the cell (unchanged harness layouts): `level_sh
   `vdd_5v0` is switched), so inside the slot no source cell isolates while unpowered. An NMOS-only switch would
   (its drain / source diodes go to the substrate), but no source cell is one; `analog_pswitch_small` is the opposite
   (PMOS only).
+- **Slot control from the slot's switched 3.3 V into its `vdd_5v0` domain** (reference select and power-down, bus
+  switch enables, the master enable): `ls_up_fs`, one per bit, `in` and `in_b` from the 3.3 V decoder, `vddh` =
+  `vdd_5v0`; `out` / `out_b` drive the 5 V side (e.g. `xgate` `ena` / `ena_b`). With the slot's 3.3 V off the outputs
+  are `out` = 0, `out_b` = `vddh`. The harness shifters (`level_shift_5v`, `sw_lvl_shift`, also the one inside
+  `analog_switch_small`) latch in that state and must not be used for this.
 - **3.3 V to the ring for `en_3v3` / `en_3v3_b`:** in the scheme of `docs/migration/g2-slot/INTERFACE.md`
   (branch `claude/g2-slot`) the pad makes it: `en_3v3` (weak pull-down) -> `std_inv_2` -> `in_n` -> `std_inv_2` ->
   `in_p`, both inverters on the pads' **always-on** 3.3 V `VDD`, then `level_shift_5v` on `DVDD`. Simulated
@@ -80,9 +87,41 @@ With the slot's supplies off and the pad ring up, what does the level shifter's 
 | inverters on the **slot's** 3.3 V (as inside `analog_switch_small`) | out **stays high** (15 of 15) | out came up **high** (15 of 15) | `level_shift_5v/.../level_shift_5v_failsafe.md`, `sw_lvl_shift/.../sw_lvl_shift_failsafe.md` |
 | inverters on the pads' **always-on** `VDD`, `en_3v3` from the slot's driver (g2-slot's scheme) | out = 0.000 V (30 of 30, with and without a 0.5/10 um pull-down on `en_3v3`) | out = 0.000 V (30 of 30) | `level_shift_5v/.../level_shift_5v_failsafe_padscheme.md` |
 
-So no source cell is fail-safe on its own, but `level_shift_5v` with two `std_inv_2` on an always-on 3.3 V supply
-is, and that is g2-slot's scheme. The IHP fail-safe shifter (`ls_up_fs`) was therefore **not** ported. It would
-only be needed if no always-on low-voltage supply existed at the pad.
+So no source cell is fail-safe on its own. For the pads, `level_shift_5v` with two `std_inv_2` on their always-on
+3.3 V supply is (g2-slot's scheme). **The slot itself has no always-on 3.3 V**, and g2-slot showed the harness
+shifter latching there with `vdd_3v3` off (reference cores on, bus switches closed). For the slot the IHP fail-safe
+shifter was therefore ported as `ls_up_fs`, the one authorized exception to "do not design".
+
+### `ls_up_fs`
+
+- **Principle (IHP):** `XN1` (gate `in`) pulls node `x` low; a weak leaker (10 x `pfet_06v0` 0.5/20 um in series)
+  always pulls `x` high; `XPF` (gate `y`) latches `x` high once disabled; `y` = NOT `x`, then two inverters to `out`
+  and `out_b`. Inputs unpowered: nothing pulls `x` low, so `out` = 0. All devices 6 V, at least 1 um long.
+- **Changes against IHP, each from a failing simulation:**
+  1. `XCX` (`pfet_06v0` 4/4 um, gate `x`, source / drain / well on `vddh`): `x` follows a fast `vddh` power-up.
+     Without it `out` glitched to the full `vddh` for up to 3.2 us on a 1 us ramp (`results/ls_up_fs_ingated_nocap.md`).
+  2. Leaker gates on `vss` instead of `in`: with them on `in`, a slow `vddh` ramp coupled into the undriven input
+     (~0.4 V) through the leaker's gate area, and in the fs corner `XN1`'s subthreshold current held `x` low until
+     `vddh` ~ 2 V: `out` peaked at 2.20 V on a 100 us ramp (`results/ls_up_fs_ingated.md`).
+  3. Complementary input `in_b` with `XN2` (`nfet_06v0` 2/1 um) pulling `y` low, `XI1P` weakened to 1/2 um: the
+     disable no longer waits for the leaker (it took up to 1.16 us at 3.0 V, version `51ae119`, `results/ls_up_fs.md`
+     in commit `9ea4933`). A single-input variant with a stronger leaker met the delay but glitched to 1.22 V on
+     power-up and drew 1.45 uA (scratch sweep, RUNLOG on `sudel_buecher`).
+- **Results** (`testbenches/spice/run_lsfs.py`, `results/ls_up_fs.md`, 5 corners x -40 / 27 / 125 C, `vddh` 3.0 / 3.3
+  / 5.0 / 5.5 V, inputs from Avalon `inv_2` on the slot's 3.3 V, 50 fF loads) [V]:
+
+| quantity | result | target (coordinator, 2026-12-02) |
+| --- | --- | --- |
+| slot 3.3 V off, `vddh` up in 1 us / 100 us: `out` peak | <= 0.271 V / <= 0.277 V | < 0.8 V |
+| `out` at the end, all 240 fail-safe cases | <= 41 nV | low |
+| slot 3.3 V switched off while enabled (1 us / 100 us): `out` low after | <= 1.68 us / <= 88.3 us from the start of the ramp (follows the input) | low |
+| input threshold (rising / falling) | 1.58 .. 2.02 V | |
+| enable delay `in` -> `out` | <= 7.59 ns | |
+| disable delay `in` falling -> `out` falling | <= 4.11 ns | <= 300 ns |
+| `vddh` current, enabled, at 5.5 / 5.0 / 3.3 / 3.0 V | <= 581 / 476 / 182 / 143 nA | < 1.5 uA per bit |
+| `vddh` current, disabled or unpowered input | <= 0.12 nA | |
+
+- `in` and `in_b` both high is not a valid input (`XN2` against `XI1P`: a crowbar current while it lasts).
 
 ## 4. Checks, results and how to rerun them
 
@@ -91,6 +130,7 @@ rules); in a container set up on 2026-12-01 first `bash scripts/env/repair_setup
 
 | cell | Magic DRC | KLayout DRC | netgen LVS | KLayout LVS | testbench results |
 | --- | --- | --- | --- | --- | --- |
+| `ls_up_fs` | COUNT 0 | 0 violations | match | match | `results/ls_up_fs.md` (and the `ls_up_fs_ingated*` comparisons) |
 | `xgate` | COUNT 0 | 0 violations | match | match | `results/xgate_switch.md`, `xgate_unpowered.md` |
 | `level_shift_5v` | COUNT 0 | 0 violations | match | match | `results/level_shift_5v_levelshift.md`, `_failsafe.md`, `_failsafe_padscheme.md` |
 | `hv_inv_1` | COUNT 0 | 0 violations | match | match | `results/hv_inv_1_gate.md` |
@@ -123,6 +163,10 @@ for t in testbenches/spice/run_*.py; do python3 $t; done
   Magic 8.3.706, writes `PROVENANCE.md`). The three biasgen GDS XOR to zero against the same cells in the author's
   `gds/gf180mcu_ocd_ip__voltgen.gds.gz` (`<cell>/verification/import/*.xor_vs_voltgen_gds.txt`); the
   analog_switches repository publishes no GDS to compare with. Avalon entries: `scripts/make_std_macro.py <gate>`.
+- `ls_up_fs`: source `netlist/source/ls_up_fs.spice`; schematic and symbol from it by `scripts/spice2sch.py`; layout by
+  `scripts/ls_up_fs_layout.py` (on `scripts/primitives/gf180prim`):
+  `python3 macros/glue/scripts/ls_up_fs_layout.py; cd macros/glue/ls_up_fs; python3 ../scripts/spice2sch.py
+  netlist/source/ls_up_fs.spice ls_up_fs schematic/xschem --cols 7 --inputs in,in_b`, then the four checks.
 
 ## 5. Known issues
 
