@@ -117,3 +117,12 @@
   cells rebuilt, rails copy beside them removed). XOR on the gutted pads: 0 on mask layers, ESD_MK kept, only 36/10 pin
   boxes. cm: config reproduces committed generated files, padframe / wrappers / checks pass. Patches in
   `fork_patches/fix_on_*`; report section 6.5a; pushed `fe9ddc6`.
+
+## 2026-12-02 (03:00 to about 03:40 UTC): fold into Tim's flow
+
+- Owner's order via the coordinator: no new Python/Tcl files; use Tim's custom pad support; default byte-identical;
+  CHANGED_BUILD_FILES.md one table. Fork heads fetched: wide-custom-pads 54b2a33, wide-custom-pads-cm ae57686.
+- Design: the custom pad stays 75 x 350 (setup_custom.sh / magic/custom_io); absorb=<lo>,<hi> = room for its circuits;
+  gen_padframe.tcl places rails-only fill10 (generated inline from the PDK fill10) there. All in parse_config.py.
+- Byte test identical on both; overlap refused; cm 4,4: config/padframe/wrappers pass, pad positions unchanged, 16 rails
+  cells, labels unchanged, abutment check ok, 18 unbroken bands. Patches fold_on_* (git am checked). Report 6.5b.
