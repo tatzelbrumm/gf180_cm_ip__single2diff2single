@@ -121,3 +121,11 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   (tran / thd also stall on cap_nmos_06v0_b; an earlier note that enabled transients run with the MOS caps was wrong).
 - p2c (drive alone, -j 2) stopped at the 2 h limit: 7 / 20 runs (5 V: tt, ff, sf..), each a few seconds to 74 min;
   5 V ss / sf / fs at -40 C and all 3.3 V runs missing. Diagnosing those three directly (ngspice, 25 min cap).
+- Cause of the slow drive: the 4th sweep (pad shorted, sinking, -40 C) fell to dynamic gmin stepping at every point.
+  tb_drive `.options itl1=500 itl2=500`: that sweep at ss -40 C 5 V took 1.8 s instead of > 25 min (Isc_snk 86 mA);
+  commit 19180c3. p2c rerun (-j 3): 20 / 20 pass; 3.3 V 0.014 .. 3.27 V, Isc >= 25.7 mA; 5 V high >= 4.93 V, low
+  1.28 .. 1.35 V (PROPOSED max 1.364 V, cause of the high low end not investigated), Isc >= 57.9 mA.
+- combine_summary.py: results/design/summary.md, 114 rows, 0 Fail, 0 Error (f78426c). scripts/SUMMARY_deck.md: per-group
+  worst cases. fault 2 (1.76 / 3.94 kA) is set by the bench's 1 mOhm in series with DVDD = 0 V: bench artefact.
+  Deck PSRR (-20 log |pad / DVDD|) vs psrr.csv (also / 0.5): 6.02 dB apart, consistent (f8b5453).
+- Sent the coordinator the acceptance commands and summary paths (one message, plus a PSRR correction).
