@@ -248,3 +248,5 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
   s16_analog match; lvs_equiv_all slot / ctrl MATCH, N1..N5 MISMATCH; pad pins PASS. SUMMARY row 18.
 - Intermediate routing states were committed because a stop hook asks for a clean tree at every turn end; each says
   "not verified". Final: claude/l2-slot 8ad7645a.
+
+- 19:35 coordinator: accepted by rerun and merged into migration; s16_bg stays on hold; standing by.
