@@ -1,0 +1,59 @@
+{
+ "gds": "/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/layout/prims/passives/layout/gds/deg_r2_ab.gds",
+ "cell": "deg_r2_ab",
+ "reference": "/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/layout/prims/passives/netlist/source/deg_r2_ab.spice",
+ "magic_drc_total": 0,
+ "magic_drc_rules": {},
+ "magic_drc_style": "drc(fast) drc(full) drc(routing) empty",
+ "magic_loaded": true,
+ "magic_drc_pass": true,
+ "lvs_final": "Circuits match uniquely.",
+ "lvs_property_errors": false,
+ "lvs_pass": true,
+ "lvs_pins_ok": true,
+ "klayout_drc_rules": {
+  "DCF.1b": 1,
+  "M1.4": 1,
+  "M2.4": 1,
+  "M3.4": 1,
+  "M4.4": 1,
+  "M5.4": 1,
+  "MT.3": 1
+ },
+ "klayout_drc_pass": true,
+ "klayout_lvs_pass": true,
+ "klayout_lvs_result": "Netlists match",
+ "flow_pass": true,
+ "flow_summary": "drc        PASS  743 rules, violations none\nlvs        PASS  match\nmagic_drc  PASS  COUNT 0\nmagic_lvs  PASS  /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/layout/prims/passives/verification/deg_r2_ab/flow/magic/deg_r2_ab.magic_lvs.out",
+ "flow": {
+  "drc": {
+   "pass": true,
+   "report": "/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/layout/prims/passives/verification/deg_r2_ab/flow/drc/deg_r2_ab.drc.lyrdb",
+   "log": "/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/layout/prims/passives/verification/deg_r2_ab/flow/drc/deg_r2_ab.drc.log",
+   "violations": {},
+   "rules_executed": 743,
+   "deck_result": [
+    "SUCCESS",
+    "0"
+   ]
+  },
+  "lvs": {
+   "pass": true,
+   "report": "/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/layout/prims/passives/verification/deg_r2_ab/flow/lvs/deg_r2_ab.lvsdb",
+   "extracted": "/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/layout/prims/passives/verification/deg_r2_ab/flow/lvs/deg_r2_ab_extracted.cir",
+   "log": "/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/layout/prims/passives/verification/deg_r2_ab/flow/lvs/deg_r2_ab.lvs.log",
+   "result": "match"
+  },
+  "magic_drc": {
+   "pass": true,
+   "report": "/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/layout/prims/passives/verification/deg_r2_ab/flow/magic/deg_r2_ab.magic.drc/deg_r2_ab.magic.drc.rpt",
+   "log": "/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/layout/prims/passives/verification/deg_r2_ab/flow/magic/deg_r2_ab.magic_drc.out",
+   "count": "0"
+  },
+  "magic_lvs": {
+   "pass": true,
+   "report_dir": "/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/layout/prims/passives/verification/deg_r2_ab/flow/magic/deg_r2_ab.magic.lvs",
+   "log": "/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/layout/prims/passives/verification/deg_r2_ab/flow/magic/deg_r2_ab.magic_lvs.out"
+  }
+ }
+}

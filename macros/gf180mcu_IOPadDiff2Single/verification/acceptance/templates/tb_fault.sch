@@ -44,7 +44,7 @@ C {devices/code_shown.sym} 1800 -460 0 0 {name=NGSPICE simulator=ngspice only_to
 value="
 .include CACE\{DUT_path\}
 .temp CACE\{temp\}
-.options savecurrents method=gear reltol=1e-4 abstol=1e-15 gmin=1e-12 rshunt=1e14
+.options savecurrents method=gear reltol=1e-4 rshunt=1e14
 .option warn=1
 .control
 save all

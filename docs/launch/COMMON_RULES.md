@@ -48,6 +48,11 @@ read only: `https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`
   sides, the bond pad stays centred) and **some fillers stay between neighbouring pads** (owner, 22:25). The harness change lives on a branch of the owner's fork and needs the
   harness maintainer's acceptance; until he accepts it, the 75 um gutted pads remain the fallback (protected pad
   without amplifier, `COORDINATOR_TASK.md` section 4).
+  **Metal3 crossings in wide pads (coordinator, 22:58):** signals between the two extension strips may cross the
+  pad on Metal3 **inside the gaps between the rail bands**, at DRC spacing from the bands, never touching a band and
+  never reaching the cell's outer edges (abutment). Prefer low-impedance nets (bias, enables, supplies of the
+  circuit); a high-impedance signal node crosses only if the integration session states its added capacitance to
+  the rails and the schematic session checks it.
 - **Slot layout under the art (owner, 2026-12-01):** every slot circuit that can go under the art goes there: the
   current references (Oguey-Aebischer, bandgap), the current distribution, the replica bias (`vcm`, `vref`), and the
   control logic and switches where they fit. Those circuits use **no Metal4 and no Metal5, and if possible no
