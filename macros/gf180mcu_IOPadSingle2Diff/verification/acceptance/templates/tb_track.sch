@@ -77,12 +77,24 @@ if ulo < -1e29
   if err[0] < 1m
     let ulo = v(u)[0]
   end
+* the edge in the first interval (meas cannot see it): interpolate
+  if err[0] >= 1m
+    if err[1] < 1m
+      let ulo = v(u)[0] + (1m - err[0])*(v(u)[1] - v(u)[0])/(err[1] - err[0])
+    end
+  end
 end
 if uhi < -1e29
   let uhi = 0
   if err[nlast] < 1m
     if v(u)[nlast] > CACE[CACE\{vdd\} - CACE\{v_ref=1.2\} - 0.011]
       let uhi = v(u)[nlast]
+    end
+  end
+* the edge in the last interval: interpolate
+  if err[nlast] >= 1m
+    if err[nlast-1] < 1m
+      let uhi = v(u)[nlast-1] + (1m - err[nlast-1])*(v(u)[nlast] - v(u)[nlast-1])/(err[nlast] - err[nlast-1])
     end
   end
 end

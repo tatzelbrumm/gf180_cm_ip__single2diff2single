@@ -1,0 +1,2 @@
+python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/roundtrip/roundtrip_s2d_d2s.yaml --model designlinc -p tran_params
+started 2026-12-02T08:55:55+00:00, CACE exit code 0

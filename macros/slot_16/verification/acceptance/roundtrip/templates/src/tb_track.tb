@@ -8,30 +8,44 @@
 .option warn=1
 .control
 * failed measures read as failing values: bandwidth 0, phase margin 0 (g1-test-decks 2026-12-02)
-save v(pad_in) v(pad_out) v(src) i(VDVDD) @b.xiri.bout[i]
+save v(pad_in) v(pad_out) v(src) v(vref) i(VDVDD) @b.xiri.bout[i]
 op
 let Iref = @b.xiri.bout[i]
 let Iring = -i(VDVDD)
 set s_iref = $&Iref
 set s_iring = $&Iring
+* centre = the actual vref (the slot's, with slot_bias = 1), not the condition
+let vr = v(vref)
+let vrp = vr + 0.1
+let vrm = vr - 0.1
+set s_vr = $&vr
+set s_vrp = $&vrp
+set s_vrm = $&vrm
 dc Vpin 0 CACE{vdd} 0.005
-meas dc vp find v(pad_out) when v(src)=CACE[CACE{v_ref=0.5} + 0.1]
-meas dc vm find v(pad_out) when v(src)=CACE[CACE{v_ref=0.5} - 0.1]
-meas dc v0 find v(pad_out) when v(src)=CACE{v_ref=0.5}
+meas dc vp find v(pad_out) when v(src)=$s_vrp
+meas dc vm find v(pad_out) when v(src)=$s_vrm
+meas dc v0 find v(pad_out) when v(src)=$s_vr
 let Gain_rt = (vp - vm)/0.2
-let dev = abs(v(pad_out) - v0 - Gain_rt*(v(src) - CACE{v_ref=0.5}))
-let dsrc = v(src) - CACE{v_ref=0.5}
+let dev = abs(v(pad_out) - v0 - Gain_rt*(v(src) - $s_vr))
+let dsrc = v(src) - $s_vr
 * a failed measure never reads as the best case (g1-test-decks 2026-12-02): a sweep end counts as a window edge only
 * when the sweep reached it and the error there is within the threshold; otherwise the edge is set to the centre
 let ulo = -1e30
 let uhi = -1e30
-meas dc ulo find dsrc when dev=2m fall=last
-meas dc uhi find dsrc when dev=2m rise=1
+* each edge searched on its own side of the centre
+meas dc ulo find dsrc when dev=2m fall=last to=$s_vr
+meas dc uhi find dsrc when dev=2m rise=1 from=$s_vr
 let nlast = length(dev) - 1
 if ulo < -1e29
   let ulo = 0
   if dev[0] < 2m
     let ulo = dsrc[0]
+  end
+* the edge in the first interval: interpolate
+  if dev[0] >= 2m
+    if dev[1] < 2m
+      let ulo = dsrc[0] + (2m - dev[0])*(dsrc[1] - dsrc[0])/(dev[1] - dev[0])
+    end
   end
 end
 if uhi < -1e29
@@ -39,6 +53,12 @@ if uhi < -1e29
   if dev[nlast] < 2m
     if v(src)[nlast] > CACE[CACE{vdd} - 0.006]
       let uhi = dsrc[nlast]
+    end
+  end
+* the edge in the last interval: interpolate
+  if dev[nlast] >= 2m
+    if dev[nlast-1] < 2m
+      let uhi = dsrc[nlast-1] + (2m - dev[nlast-1])*(dsrc[nlast] - dsrc[nlast-1])/(dev[nlast] - dev[nlast-1])
     end
   end
 end

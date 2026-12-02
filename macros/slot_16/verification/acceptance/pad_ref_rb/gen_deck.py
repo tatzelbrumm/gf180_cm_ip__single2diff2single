@@ -26,6 +26,10 @@ HEADER = """# SPDX-FileCopyrightText: 2026 Christoph Maier
 # DUT NAME AND PINS ARE AN ASSUMPTION of g1-test-decks (IHP name and pin order): pad_ref_rb vdd vss iref vcm vref
 # en_3v3 en_3v3_b, on the slot's vdd_5v0 (= the ring behind its switch, g2-slot INTERFACE.md). When g2-slot names
 # its block, change "name", "pins", paths.schematic and the XDUT line of templates/src/tb_dc.tb.
+# vcm limits (2026-12-02): the interface window set by the coordinator, docs/migration/coordinator/LIMIT_CHANGES.md
+# row 2026-12-01 17:25 (revised 18:01): 1.03 to 1.15 V at 3.0 V, 1.03 to 1.25 V at 3.3 to 5.5 V, including 3 sigma
+# mismatch (so the mismatch group uses the 3.3 V window); "coordinator interface value, owner may override".
+# The IHP bands (1.031 to 1.53 / 1.262 V, mismatch 1.2 to 1.32 V) are replaced. vref and Ib rows: unchanged (IHP).
 # vcm and vref are device-referred bias voltages (replicas of pad devices), not supply-referred ranges: their IHP
 # bands hold at every supply; only the supply current is scaled by 5.0/3.3 at 5.0 / 5.5 V (PROPOSED).
 # The IHP bands were set for IHP devices; the real criterion is the round trip (../roundtrip) and the pads' decks
@@ -77,10 +81,10 @@ def deck():
                 "Ib": spec("Supply current, without the reference" + itag, "uA", ANY, ANY, ib),
                 "Iref": spec("Reference current (reported, never limited)", "uA")}
     full = {"corner_mos": MOS, "corner_r": RES, "temp": TEMP}
-    P["vcm_3v3_params"] = param("tb_dc.sch", v, sp(vcm=(1.031, 1.53), tag=", 3.3 V"), dict(full, vdd=typ(3.3)))
-    P["vcm_3v0_params"] = param("tb_dc.sch", v, sp(vcm=(1.031, 1.262), tag=", 3.0 V"), dict(full, vdd=typ(3.0)))
+    P["vcm_3v3_params"] = param("tb_dc.sch", v, sp(vcm=(1.03, 1.25), tag=", 3.3 V (coordinator interface value, owner may override)"), dict(full, vdd=typ(3.3)))
+    P["vcm_3v0_params"] = param("tb_dc.sch", v, sp(vcm=(1.03, 1.15), tag=", 3.0 V (coordinator interface value, owner may override)"), dict(full, vdd=typ(3.0)))
     P["vcm_5v0_params"] = param("tb_dc.sch", v,
-                                sp(vcm=(1.031, 1.53), ib=round(25 * S), tag=", 5.0 / 5.5 V (IHP band, not scaled)",
+                                sp(vcm=(1.03, 1.25), ib=round(25 * S), tag=", 5.0 / 5.5 V (coordinator interface value, owner may override)",
                                    itag=" (PROPOSED 25 uA x 5.0/3.3)"), dict(full, vdd=enum(5.0, 5.5)))
     for name, t, lo, hi in (("room", 27, 0.47, 0.51), ("hot", 125, 0.55, 0.7), ("cold", -40, 0.35, 0.5)):
         P[f"vref_{name}_params"] = param(
@@ -93,7 +97,7 @@ def deck():
         {"ven": typ(0), "venb": typ(3.3), "iref_on": typ(0), "vdd": enum(3.6, 5.5), "corner_mos": enum("typical", "ff"),
          "temp": enum(27, 125)})
     P["mm_params"] = param(
-        "tb_dc.sch", v, {"Vcm": spec("Vcm, mismatch", "V", 1.2, ANY, 1.32),
+        "tb_dc.sch", v, {"Vcm": spec("Vcm, mismatch, 3.3 V (coordinator interface value, owner may override)", "V", 1.03, ANY, 1.25),
                          "Vref": spec("Vref, mismatch", "V", 0.47, ANY, 0.52)},
         {"iterations": iterations(30), "mismatch": typ(1), "vdd": typ(3.3)}, collate="iterations")
     for sup, vv in (("3v3", enum(3.0, 3.3)), ("5v0", enum(5.0, 5.5))):

@@ -100,6 +100,11 @@ def main():
         if os.path.isfile(mc):
             for c, v in (yaml.safe_load(open(mc)) or {}).items():
                 ds["default_conditions"].setdefault(c, {})["typical"] = v
+        # and per model: models/<name>_<model>.conditions.yaml (applied after the shared file)
+        mc1 = os.path.join(deckdir, "models", f"{name}_{a.model}.conditions.yaml")
+        if os.path.isfile(mc1):
+            for c, v in (yaml.safe_load(open(mc1)) or {}).items():
+                ds["default_conditions"].setdefault(c, {})["typical"] = v
         # the temporary deck sits next to the original, so root and templates stay valid as written
         run_yaml = os.path.join(deckdir, f"_run_{tag}.yaml")
         with open(run_yaml, "w") as f:

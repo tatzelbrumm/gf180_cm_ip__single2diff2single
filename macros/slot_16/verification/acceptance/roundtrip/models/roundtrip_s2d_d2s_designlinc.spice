@@ -1,0 +1,25 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+*
+* roundtrip_s2d_d2s, DESIGN model 'designlinc' (g1-test-decks, 2026-12-02): input pad -> output pad with the slot's own
+* bias: s16_analog (g2-slot / l2-slot, macros/slot_16/netlist/source/s16_analog.spice) makes vcm, vref (replica bias)
+* and the two iref legs (iout1 -> S2D, iout2 -> D2S); default mode: Oguey-Aebischer reference selected, bandgap on
+* (it makes vcm), all on the ring DVDD (= slot vdd_5v0). Pads: the pads' linear-capacitor variants (models lincap / linc of the pad decks), for transients where the MOS capacitors stall.
+* The wrapper's vcm / vref pins carry the slot's values out to the testbench (deck condition slot_bias = 1 via
+* models/roundtrip_s2d_d2s_designlinc.conditions.yaml disconnects the testbench sources); iref_in / iref_out are unused.
+* 5 V-domain controls: from en_3v3 (B sources, as g2-slot's pad_ref_rb_g2slot model).
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.subckt roundtrip_s2d_d2s DVDD DVSS VDD VSS pad_in pad_out vcm vref iref_in iref_out en_3v3 en_3v3_b
+Ben5 en5 DVSS V = { v(DVDD,DVSS) * 0.5 * (1 + tanh(20 * (v(en_3v3,DVSS) - 1.65))) }
+Benb5 en5_b DVSS V = { v(DVDD,DVSS) - v(en5,DVSS) }
+Vselbg selbg DVSS dc 0
+Eselbgb selbg_b DVSS DVDD DVSS 1
+Xslot DVDD DVSS vref vcm en5 en5_b iout1 iout2 selbg selbg_b en5 en5_b en5 en5_b s16_analog
+XS2D DVDD DVSS VDD VSS pad_in outp outn vcm vref iout1 en_3v3 en_3v3_b gf180mcu_IOPadSingle2Diff
+XD2S DVDD DVSS VDD VSS pad_out outp outn vcm iout2 en_3v3 en_3v3_b gf180mcu_IOPadDiff2Single
+Riri iref_in DVSS 1e9
+Riro iref_out DVSS 1e9
+.ends roundtrip_s2d_d2s
+*@include macros/slot_16/netlist/source/s16_analog.spice
+*@include macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/models/gf180mcu_IOPadSingle2Diff_lincap.spice
+*@include macros/gf180mcu_IOPadDiff2Single/verification/acceptance/models/gf180mcu_IOPadDiff2Single_linc.spice

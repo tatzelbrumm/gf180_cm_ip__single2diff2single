@@ -4,7 +4,7 @@
 * pad_ref_rb (replica bias of the pads: vcm for both pads = the output pad's vref, and the input pad's vref),
 * DELIBERATELY WRONG behavioural model (g1-test-decks): vcm and vref 5 % low; the deck must fail.
 *   (2 % would lie inside every IHP band of this block; the narrowest, vref at 27 C, 0.47 ... 0.51 V, is +-4 %.)
-*   vcm  = 1.25 V * (1 + 0.02 (k - 1)),                       k = iref / 5 uA
+*   vcm  = 1.12 V * (1 + 0.02 (k - 1))  (the slot design value; 1.25 V until 2026-12-02),                       k = iref / 5 uA
 *   vref = (0.49 V + 1.2 mV/K (T - 27 C)) * (1 + 0.05 (k - 1))  (follows the S2D input edge, IHP bands)
 *   output resistance 20 kOhm each (g2-slot INTERFACE.md: <= 30 kOhm); supply current 4 iref (20 uA)
 *   disabled (en_3v3 below 1.65 V or vdd below 2 V): outputs pulled to vss through 20 kOhm, no current
@@ -17,7 +17,7 @@ Vir irs irm dc 0
 Eir irm vss vol = '0.9'
 Bk kk 0 V = max(i(Vir), 0) / 5e-6
 Ben en 0 V = ( v(en_3v3, vss) > 1.65 && v(vdd, vss) > 2.0 ) ? 1 : 0
-Bvcm vcmi vss V = scale * v(en) * 1.25 * (1 + 0.02*(v(kk) - 1))
+Bvcm vcmi vss V = scale * v(en) * 1.12 * (1 + 0.02*(v(kk) - 1))
 Bvref vrefi vss V = scale * v(en) * (0.49 + 1.2e-3*(temper - 27)) * (1 + 0.05*(v(kk) - 1))
 Rvcm vcmi vcm 20k
 Rvref vrefi vref 20k

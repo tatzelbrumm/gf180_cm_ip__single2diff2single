@@ -65,6 +65,12 @@ if dhi < -1e29
       let dhi = v(dp)[nlast]
     end
   end
+* the edge in the last interval: interpolate
+  if err[nlast] >= 10m
+    if err[nlast-1] < 10m
+      let dhi = v(dp)[nlast-1] + (10m - err[nlast-1])*(v(dp)[nlast] - v(dp)[nlast-1])/(err[nlast] - err[nlast-1])
+    end
+  end
 end
 set s_dhi = $&dhi
 setplot dc1
@@ -77,6 +83,12 @@ if dlo < -1e29
   if errn[nlastn] < 10m
     if v(dp)[nlastn] < CACE[-0.999*CACE{vdbig=3}]
       let dlo = v(dp)[nlastn]
+    end
+  end
+* the edge in the last interval: interpolate
+  if errn[nlastn] >= 10m
+    if errn[nlastn-1] < 10m
+      let dlo = v(dp)[nlastn-1] + (10m - errn[nlastn-1])*(v(dp)[nlastn] - v(dp)[nlastn-1])/(errn[nlastn] - errn[nlastn-1])
     end
   end
 end
