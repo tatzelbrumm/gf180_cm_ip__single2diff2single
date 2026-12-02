@@ -29,7 +29,7 @@ on the left, and a DVSS / DVDD pair in the band for the cells on the right, join
 No Metal4 / Metal5. External pins: Metal3 labels at the top edge (outp outn vcm vref iref en_3v3 DVDD DVSS) and
 ana at the bottom edge.
 
-usage: build_core.py [out.gds]   (default macros/gf180mcu_IOPadSingle2Diff/layout/gds/s2d_core.gds)
+usage: build_core.py [out.gds]   (default macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_core.gds)
 """
 import itertools
 import json
@@ -46,7 +46,7 @@ R = L.ROOT
 P = os.path.join(R, "macros/l1_pmos_primitives/layout")
 N = os.path.join(R, "macros/nmos_primitives/layout/gds")
 PS = os.path.join(R, "macros/passives/layout/gds")
-OWN = os.path.join(R, "macros/gf180mcu_IOPadSingle2Diff/layout/prims")
+OWN = os.path.join(R, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims")
 
 X0 = 3.0          # left edge of the cells (x 0 .. 3 holds the supply tracks)
 PITCH = 0.66      # track pitch, Metal1 / Metal3 (0.38 wide + 0.28 space)
@@ -483,7 +483,7 @@ def build(c, have_nen=None):
 
 
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, "macros/gf180mcu_IOPadSingle2Diff/layout/gds/s2d_core.gds")
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_core.gds")
     c = Core()
     info = build(c)
     errs = c.check()

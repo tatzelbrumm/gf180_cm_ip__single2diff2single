@@ -1,7 +1,7 @@
 # Back-annotation for the input pad schematic (session `l2-input-pad`)
 
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l2-input-pad`. For `g2-input-pad`: where the
-layout `macros/gf180mcu_IOPadSingle2Diff/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz` (wide pad, 155 x 350 um)
+layout `macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz` (wide pad, 155 x 350 um)
 departs from the source netlists `macros/gf180mcu_IOPadSingle2Diff/netlist/source/*.spice` on `migration`. The layout's
 LVS reference `macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice` (written by
 `scripts/layout/write_lvs_netlist.py`) holds every item below as drawn; netgen matches it to the layout

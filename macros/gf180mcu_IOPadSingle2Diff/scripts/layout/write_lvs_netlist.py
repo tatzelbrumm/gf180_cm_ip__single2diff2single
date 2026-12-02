@@ -21,7 +21,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "../../../.."))
 M = os.path.join(ROOT, "macros")
-OWN = os.path.join(M, "gf180mcu_IOPadSingle2Diff/layout/prims")
+OWN = os.path.join(M, "gf180mcu_IOPadSingle2Diff/layout/klayout/prims")
 SRC = {
     "gf180_cm_io__asig_in": f"{M}/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice",
     "rtie_pair": f"{M}/passives/netlist/source/rtie_pair.spice",

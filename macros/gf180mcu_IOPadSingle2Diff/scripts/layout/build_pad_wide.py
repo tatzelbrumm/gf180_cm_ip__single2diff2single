@@ -17,7 +17,7 @@ pad's left edge on Metal2 at y 337. Core-side pins (Metal2 to the core edge y = 
 outn, vcm, iref, en_3v3, en_3v3_b at the top of EH.
 
 usage: build_pad_wide.py [out.gds.gz] [--place-only] [--sink <gds>]
-(--sink: another form of the sink group S, e.g. the earlier stand-in layout/prims/nsink_s2d_9x2.gds)
+(--sink: another form of the sink group S, e.g. the earlier stand-in layout/klayout/prims/nsink_s2d_9x2.gds)
 """
 import json
 import os
@@ -36,7 +36,7 @@ ROOT = L.ROOT
 P = os.path.join(ROOT, "macros/l1_pmos_primitives/layout")
 N = os.path.join(ROOT, "macros/nmos_primitives/layout/gds")
 PS = os.path.join(ROOT, "macros/passives/layout/gds")
-OWN = os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/prims")
+OWN = os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims")
 PAD = os.path.join(ROOT, "macros/gf180_cm_io/layout/gf180_cm_io__asig_in_w4_4.gds.gz")
 SINK_DEFAULT = os.path.join(N, "nsink_s2d_el.gds")      # l1-nmos-arrays' narrow form for strip EL (migration fdb93f9)
 
@@ -651,7 +651,7 @@ def main():
         args.remove("--sink")
         args.remove(sink)
     args = [a for a in args if not a.startswith("--")]
-    out = args[0] if args else os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz")
+    out = args[0] if args else os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz")
     w = Wide(sink)
     w.build(place_only=place_only)
     errs = w.r.check()

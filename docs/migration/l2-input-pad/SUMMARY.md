@@ -19,7 +19,7 @@ extraction and the typical deck done; the enable test on the extracted netlist n
    placement matching between the CMFB units and the signal units; to be checked by Monte Carlo on the layout.
 2. **Sink array:** `nsink_s2d_el` of `l1-nmos-arrays` (34.78 x 93.53 um, 9 x 2 grid, SX / SY centroids within
    0.14 um; on `migration` at `fdb93f9`). Until it landed a stand-in from their generator (`nsink_s2d_9x2`) was used;
-   it stays in `layout/prims/` (`build_pad_wide.py --sink <gds>` takes either).
+   it stays in `layout/klayout/prims/` (`build_pad_wide.py --sink <gds>` takes either).
 3. **Metal3 is used for crossings** between the strips and the pad part: one 0.38 um wire in each 1 um gap between
    the pad's rail bands (0.31 um from the bands, never touching a band, ending inside the cell), 66 shapes, 440 um2 in
    all. Metal1/Metal2 cannot cross the pad's right edge at all and the left edge only at y 325-350 (tap ring and rail
@@ -165,13 +165,13 @@ M=macros/gf180mcu_IOPadSingle2Diff; L=$M/scripts/layout; V=$M/verification/gf180
 python3 $L/fit_check.py                                  # first fit check (75 um pad)
 python3 $L/gen_prims.py                                  # integration primitives with their checks
 python3 $L/build_pad_in.py                               # s2d_pad_in (gate ties)
-bash $L/run_checks.sh $M/layout/gds/s2d_pad_in.gds.gz s2d_pad_in $M/netlist/lvs/s2d_pad_in_lvs.flat.spice $M/verification/s2d_pad_in
-python3 $L/build_pad_wide.py                             # the wide pad -> $M/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz
+bash $L/run_checks.sh $M/layout/klayout/s2d_pad_in.gds.gz s2d_pad_in $M/netlist/lvs/s2d_pad_in_lvs.flat.spice $M/verification/s2d_pad_in
+python3 $L/build_pad_wide.py                             # the wide pad -> $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz
 python3 $L/write_lvs_netlist.py                          # LVS reference
-bash $L/run_checks.sh $M/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff $M/netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice $V
-python3 $L/check_pad_contacts.py macros/gf180_cm_io/layout/gf180_cm_io__asig_in_w4_4.gds.gz gf180_cm_io__asig_in_w4_4 $M/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff --internal ana
+bash $L/run_checks.sh $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff $M/netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice $V
+python3 $L/check_pad_contacts.py macros/gf180_cm_io/layout/gf180_cm_io__asig_in_w4_4.gds.gz gf180_cm_io__asig_in_w4_4 $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff --internal ana
 python3 $L/check_conn.py
-bash $L/pex_magic.sh $M/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff $V/pex
+bash $L/pex_magic.sh $M/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz gf180mcu_IOPadSingle2Diff $V/pex
 python3 $L/deck_typ.py
 source .designinit; python3 scripts/acceptance/run_deck.py $M/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml --model pex --tag typ
 python3 scripts/acceptance/run_deck.py $M/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml --model src --tag typ
