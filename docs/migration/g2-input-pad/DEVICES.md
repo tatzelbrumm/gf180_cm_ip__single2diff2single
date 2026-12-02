@@ -4,7 +4,8 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/g2-inpu
 `macros/gf180mcu_IOPadSingle2Diff/netlist/source/` (`s2d_units.spice`, `s2d_mpdda.spice`, `s2d_pd.spice`,
 `s2d_pad_in.spice`, `macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice` (g1-pad-devices), `gf180mcu_IOPadSingle2Diff.spice`). This file follows them; when they change, it changes.
 
-**Version 4.1, 2026-12-01** (v4.1: keeper KP as two 1u / 25u in series, layout back-annotation; v4, coordinator decisions: shared-cell tails L 4 um in both pads, load capacitors 10 x 10 um;
+**Version 5, 2026-12-02** (v5: layout back-annotation of l2-input-pad `docs/migration/l2-input-pad/BACKANNOTATION.md`:
+unit tails and loads 4 fingers, 19 dummy sink fingers on vbn, RN / RP body on VSS; v4.1: keeper KP as two 1u / 25u in series, layout back-annotation; v4, coordinator decisions: shared-cell tails L 4 um in both pads, load capacitors 10 x 10 um;
 sinks stay L 6 um, see section 7. v3: fail-safe enable `s2d_en`, section 4b; v1 had tails L 4 um; v2 took the shared unit cell exactly as the output pad has it, and the pad subcircuit of g1-pad-devices). Sizes are plausible (working at typical / ss / ff / sf / fs, -40 / 27 / 125 C, 3.0 to 5.5 V
 at schematic level; see `SUMMARY.md`), not final. Layout wins: tell this session (or write in your own notes) where a
 layout choice departs from this table, and the schematic is back-annotated.
@@ -23,7 +24,7 @@ Shared with the output pad and the replica bias (common rules); identical to `ma
 
 | Device | Type | W | L | nf | Id | Nets (D G S B) | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Ta, Tb | pfet_06v0 | 20u | 4u | 2 | 5.1 | sa/sb, vbp, vdd, vdd | split tails; match each other, all 12 tails, BP and PBN |
+| Ta, Tb | pfet_06v0 | 20u | 4u | 4 | 5.1 | sa/sb, vbp, vdd, vdd | split tails; match each other, all 12 tails, BP and PBN |
 | Ma | pfet_06v0 | 20u | 1u | 2 | 5.1 | y, gp, sa, **sa** | input; **bulk = source: own n-well** |
 | Mb | pfet_06v0 | 20u | 1u | 2 | 5.1 | x, gn, sb, **sb** | input; **bulk = source: own n-well** |
 | R3..R0 | ppolyf_u_1k_6p0 | 1u | 36.3u | - | - | sa-n1-n2-n3-sb, body vss | 4 segments in series, 37.5 kOhm each, 150 kOhm total |
@@ -46,10 +47,11 @@ IHP layout: "tub" wells). Tying the input bulks to `vdd` instead raises |Vth| by
 | CX, CY | nfet_06v0 | 10u | 2u | 1 | 5.1 | voutp / voutn, vbnc, x / y, vss | CN |
 | CXC | nfet_06v0 | 10u | 2u | 1 | 5.1 | vcmfb, vbnc, xc, vss | CN |
 | CYC | nfet_06v0 | 10u | 2u | 1 | 5.1 | vdd, vbnc, yc, vss | CN |
-| LP, LN | pfet_06v0 | 24u | 4u | 2 | 5.1 | lp / ln, vcmfb, vdd, vdd | L |
-| D | pfet_06v0 | 24u | 4u | 2 | 5.1 | dd, vcmfb, vdd, vdd | L (CMFB diode, a replica of a load) |
+| LP, LN | pfet_06v0 | 24u | 4u | 4 | 5.1 | lp / ln, vcmfb, vdd, vdd | L |
+| D | pfet_06v0 | 24u | 4u | 4 | 5.1 | dd, vcmfb, vdd, vdd | L (CMFB diode, a replica of a load) |
 | LPC, LNC | pfet_06v0 | 10u | 2u | 1 | 5.1 | voutp / voutn, vbpc, lp / ln, vdd | CP |
 | DC | pfet_06v0 | 10u | 2u | 1 | 5.1 | vcmfb, vbpc, dd, vdd | CP |
+| MDS1, MDS2 | nfet_06v0 | 60u, 54u | 6u | 10, 9 | 0 | vss, vbn, vss, vss | S: the 19 dummy fingers of nsink_s2d_el |
 | CLP, CLN | cap_nmos_06v0 | 10u | 10u | - | - | voutp / voutn (gate), vss | C: 0.22 pF each above 1 V |
 
 ## 3. `s2d_mpdda_pd` (core + output ties to `vcm` while disabled)
@@ -95,8 +97,8 @@ The pad is off whenever `en_3v3` is low (g2-slot `INTERFACE.md`). The complement
 | DP1, DP2 | diode_pd2nw_06v0 | 20u x 1u each | ana to DVDD | in the pad |
 | MN0..MN7 | nfet_06v0_dss | 8 fingers 38u, L 1.15u | PAD, ng0..ng7, DVSS | in the pad (paddrv_16T); all ng* joined to `ng` |
 | MP0..MP11 | pfet_06v0_dss | 12 fingers 40u, L 0.7u | PAD, pg0..pg7, DVDD | in the pad; all pg* joined to `pg` |
-| **RN** | ppolyf_u_1k_6p0 | 1u x 5u (5.3 kOhm) | ng (= ng0..ng7, joined on Metal2) to DVSS | **new, ours**: clamp gate tie (IHP: rppd RN) |
-| **RP** | ppolyf_u_1k_6p0 | 1u x 5u (5.3 kOhm) | pg (= pg0..pg7, joined) to DVDD | **new, ours**: clamp gate tie (IHP: rppd RP) |
+| **RN** | ppolyf_u_1k_6p0 | 1u x 5u (5.3 kOhm) | ng (= ng0..ng7, joined on Metal2) to DVSS, body VSS | **new, ours**: clamp gate tie (IHP: rppd RN) |
+| **RP** | ppolyf_u_1k_6p0 | 1u x 5u (5.3 kOhm) | pg (= pg0..pg7, joined) to DVDD, body VSS | **new, ours**: clamp gate tie (IHP: rppd RP) |
 
 Only RN and RP are new devices in the pad block; all other rows are already drawn in the gutted pad.
 
