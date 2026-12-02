@@ -43,10 +43,10 @@
 | PSRR DVDD at 1 kHz, mismatch | ngspice              | PSRRp_1k             |           60 dB |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
 | PSRR DVSS at 1 kHz, mismatch | ngspice              | PSRRn_1k             |           60 dB |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
 | CMRR at 1 kHz, mismatch | ngspice              | CMRR_1k              |           70 dB |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
-| Rise time 10-90 %    | ngspice              | t_rise               |             any |  85.777 ns |          any | 140.024 ns |          any | 202.933 ns |   Pass ✅    |
-| Settling time to 1 % | ngspice              | t_settle             |             any | 184.282 ns |          any | 297.924 ns |      1000 ns | 429.126 ns |   Pass ✅    |
+| Rise time 10-90 %    | ngspice              | t_rise               |             any |  85.794 ns |          any | 140.041 ns |          any | 202.950 ns |   Pass ✅    |
+| Settling time to 1 % | ngspice              | t_settle             |             any | 184.315 ns |          any | 297.959 ns |      1000 ns | 429.163 ns |   Pass ✅    |
 | Overshoot            | ngspice              | Overshoot            |             any |    0.000 % |          any |    0.000 % |          5 % |    0.000 % |   Pass ✅    |
-| Largest output CM deviation during the step | ngspice              | Vcm_dev              |             any |  13.818 mV |          any |  26.376 mV |        50 mV |  45.167 mV |   Pass ✅    |
+| Largest output CM deviation during the step | ngspice              | Vcm_dev              |             any |  13.817 mV |          any |  26.373 mV |        50 mV |  45.162 mV |   Pass ✅    |
 | Input noise density at 1 kHz | ngspice              | En_1k                |             any |          ​ |          any |          ​ | 1000 nV/rtHz |          ​ |   Skip 🟧    |
 | Input noise density at 100 kHz | ngspice              | En_100k              |             any |          ​ |          any |          ​ |  250 nV/rtHz |          ​ |   Skip 🟧    |
 | Differential output noise, 10 Hz - 10 MHz | ngspice              | Vn_out               |             any |          ​ |          any |          ​ |      1000 uV |          ​ |   Skip 🟧    |
@@ -60,11 +60,11 @@
 | Pad leakage, off     | ngspice              | Ipad_pd              |         -100 nA |          ​ |          any |          ​ |       100 nA |          ​ |   Skip 🟧    |
 | Differential output, off | ngspice              | Vod_pd               |           -1 mV |          ​ |          any |          ​ |         1 mV |          ​ |   Skip 🟧    |
 | Output common mode - vcm, off | ngspice              | Voc_pd               |           -1 mV |          ​ |          any |          ​ |         1 mV |          ​ |   Skip 🟧    |
-| Enable time          | ngspice              | t_on                 |             any |          ​ |          any |          ​ |         3 us |          ​ |   Error ❗   |
-| Output CM glitch, high | ngspice              | Vc_max               |             any |          ​ |          any |          ​ |          any |          ​ |   Error ❗   |
-| Output CM glitch, low | ngspice              | Vc_min               |             any |          ​ |          any |          ​ |          any |          ​ |   Error ❗   |
-| Differential output at the end (ideal 0.5 V) | ngspice              | Vd_end               |             any |          ​ |        0.5 V |          ​ |          any |          ​ |   Error ❗   |
-| Ring current, enabled | ngspice              | Iio_on               |             any |          ​ |          any |          ​ |          any |          ​ |   Error ❗   |
+| Enable time          | ngspice              | t_on                 |             any |   1.060 us |          any |   1.340 us |         3 us |   1.597 us |   Pass ✅    |
+| Output CM glitch, high | ngspice              | Vc_max               |             any |    0.178 V |          any |    0.302 V |          any |    0.516 V |   Pass ✅    |
+| Output CM glitch, low | ngspice              | Vc_min               |             any |   -0.119 V |          any |   -0.050 V |          any |   -0.044 V |   Pass ✅    |
+| Differential output at the end (ideal 0.5 V) | ngspice              | Vd_end               |             any |    0.500 V |        0.5 V |    0.500 V |          any |    0.501 V |   Pass ✅    |
+| Ring current, enabled | ngspice              | Iio_on               |             any |  94.450 uA |          any |  98.962 uA |          any | 106.730 uA |   Pass ✅    |
 | Input offset, mismatch | ngspice              | Vos_in               |          -20 mV |          ​ |          any |          ​ |        20 mV |          ​ |   Skip 🟧    |
 | Gain, mismatch       | ngspice              | Gain                 |            1.93 |          ​ |          any |          ​ |         2.07 |          ​ |   Skip 🟧    |
 | Output CM error, mismatch | ngspice              | Vcm_err              |          -60 mV |          ​ |          any |          ​ |        60 mV |          ​ |   Skip 🟧    |

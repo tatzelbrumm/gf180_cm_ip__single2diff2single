@@ -64,7 +64,7 @@
 | Output CM glitch, high | ngspice              | Vc_max               |             any |    0.135 V |          any |    0.309 V |          any |    0.485 V |   Pass ✅    |
 | Output CM glitch, low | ngspice              | Vc_min               |             any |   -0.057 V |          any |   -0.007 V |          any |   -0.002 V |   Pass ✅    |
 | Differential output at the end (ideal 0.5 V) | ngspice              | Vd_end               |             any |    0.500 V |        0.5 V |    0.500 V |          any |    0.501 V |   Pass ✅    |
-| Ring current, enabled | ngspice              | Iio_on               |             any |  94.487 uA |          any |  98.999 uA |          any | 106.651 uA |   Pass ✅    |
+| Ring current, enabled | ngspice              | Iio_on               |             any |  94.487 uA |          any |  99.001 uA |          any | 106.651 uA |   Pass ✅    |
 | Input offset, mismatch | ngspice              | Vos_in               |          -20 mV |          ​ |          any |          ​ |        20 mV |          ​ |   Skip 🟧    |
 | Gain, mismatch       | ngspice              | Gain                 |            1.93 |          ​ |          any |          ​ |         2.07 |          ​ |   Skip 🟧    |
 | Output CM error, mismatch | ngspice              | Vcm_err              |          -60 mV |          ​ |          any |          ​ |        60 mV |          ​ |   Skip 🟧    |

@@ -1,2 +1,2 @@
 python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model lincap -p enable_params tran_params
-started 2026-12-02T05:28:39+00:00, CACE exit code 0
+started 2026-12-02T08:11:05+00:00, CACE exit code 0
