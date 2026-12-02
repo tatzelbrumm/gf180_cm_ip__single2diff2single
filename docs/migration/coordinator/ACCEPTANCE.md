@@ -72,3 +72,10 @@ Rerun by the coordinator in a clean worktree of the branch (commands from `docs/
 
 Typical deck (not rerun; session's numbers, fixed templates): see STATUS 04:10. Open: INL at 5.0/5.5 V and the 5 V
 input range fail in source and layout (g2-input-pad); enable test on the extracted netlist stalls (simulator).
+
+## 2026-12-02 04:35 UTC: l2-input-pad, one top cell (`claude/l2-input-pad`, 2 Dec 04:07) — ACCEPTED, merged
+
+The pad GDS had 16 unreferenced flattened primitives as extra top cells; now one top cell `gf180mcu_IOPadSingle2Diff`.
+Coordinator check: XOR of the top cell against the layout accepted at 04:25 is empty on every layer, so the 04:25 DRC /
+LVS / contact results carry over. Core-side pins (Metal2, 36/10 labels at y 349.75, pad-local um; cell -40..115):
+vref -2.96, en_3v3_b 75.69, outn 76.35, outp 77.01, en_3v3 78.33, vcm 79.65, iref 80.97.
