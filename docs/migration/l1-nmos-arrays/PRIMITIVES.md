@@ -124,7 +124,7 @@ nsw_s2d_pad              29.18 x  13.93     406.5  PASS         PASS         PAS
 nen_s2d_pad              32.18 x  16.53     531.9  PASS         PASS         PASS       PASS
 nab_d2s_pad              25.46 x  23.18     590.2  PASS         PASS         PASS       PASS
 nmisc_d2s_pad            60.30 x  26.33    1587.7  PASS         PASS         PASS       PASS
-bg_npair_slot            39.04 x  31.51    1230.2  PASS         PASS         PASS       PASS
+bg_npair_slot            39.04 x  33.31    1300.4  PASS         PASS         PASS       PASS
 bg_nsmall_slot           12.26 x  18.33     224.7  PASS         PASS         PASS       PASS
 ```
 
@@ -1347,16 +1347,16 @@ their gap. Dummy columns (one finger through four 5 um islands each, D = S = G =
 `dummies=0` leaves them out. Layout decision: NA and NB nf 2 as two 5 um islands each, as in the schematic
 (W 10 nf 2).
 
-- Outline (PR_bndry): **39.04 x 31.51 um**, area 1230.15 um2, origin at the lower-left corner.
+- Outline (PR_bndry): **39.04 x 33.31 um**, area 1300.42 um2, origin at the lower-left corner.
 - Device `nfet_06v0`, finger w = 5.0 um, l = 10.0 um; ring net `vss`, ring sides NSEW.
 - Fingers: level 0, 3 = NA, level 1, 2 = NB; end dummies 1 finger(s) per row end, gate `vss (dummy columns)`.
 - Pattern, west to east, row 0 (bottom) first: `NA / NB / NB / NA (bottom to top), one finger, abutted gates`
 - Metal1 straps in the east gap join the buses of: `ea`, `g`.
 - Centroid of each device (terminal gate terminal), offset from the centre of all fingers: `NA` 2 fingers, dx 0.0 um, drow 0; `NB` 2 fingers, dx 0.0 um, drow 0
-- Row 0 (level NA): COMP x 1.84 to 35.44 um, y 4.04 to 9.04 um; S/D buses (y um) `ea` [3.39, 22.29], `g` [2.49, 23.19, 29.42]; gate buses `g` 29.42.
-- Row 1 (level NB): COMP x 1.84 to 35.44 um, y 9.44 to 14.44 um; S/D buses (y um) `eb` [15.09], `vpc` [15.99]; gate buses `g` 29.42.
-- Row 2 (level NB): COMP x 1.84 to 35.44 um, y 16.64 to 21.64 um; S/D buses (y um) `eb` [15.09], `vpc` [15.99]; gate buses `g` 29.42.
-- Row 3 (level NA): COMP x 1.84 to 35.44 um, y 23.84 to 28.84 um; S/D buses (y um) `ea` [3.39, 22.29], `g` [2.49, 23.19, 29.42]; gate buses `g` 29.42.
+- Row 0 (level NA): COMP x 1.84 to 35.44 um, y 4.04 to 9.04 um; S/D buses (y um) `ea` [3.39, 24.09], `g` [2.49, 24.99, 31.22]; gate buses `g` 31.22.
+- Row 1 (level NB): COMP x 1.84 to 35.44 um, y 11.24 to 16.24 um; S/D buses (y um) `eb` [16.89], `vpc` [17.79]; gate buses `g` 31.22.
+- Row 2 (level NB): COMP x 1.84 to 35.44 um, y 18.44 to 23.44 um; S/D buses (y um) `eb` [16.89], `vpc` [17.79]; gate buses `g` 31.22.
+- Row 3 (level NA): COMP x 1.84 to 35.44 um, y 25.64 to 30.64 um; S/D buses (y um) `ea` [3.39, 24.09], `g` [2.49, 24.99, 31.22]; gate buses `g` 31.22.
 
 ![bg_npair_slot](../../../macros/nmos_primitives/render/bg_npair_slot.png)
 
@@ -1368,22 +1368,22 @@ Pins:
 | --- | --- | --- | --- | --- | --- |
 | `ea` | Metal2 | W | 0.140 | 3.390 | 0.5 |
 | `ea` | Metal2 | E | 38.900 | 3.390 | 0.5 |
-| `ea` | Metal2 | W | 0.140 | 22.290 | 0.5 |
-| `ea` | Metal2 | E | 38.900 | 22.290 | 0.5 |
+| `ea` | Metal2 | W | 0.140 | 24.090 | 0.5 |
+| `ea` | Metal2 | E | 38.900 | 24.090 | 0.5 |
 | `g` | Metal2 | W | 0.140 | 2.490 | 0.5 |
 | `g` | Metal2 | E | 38.900 | 2.490 | 0.5 |
-| `g` | Metal2 | W | 0.140 | 23.190 | 0.5 |
-| `g` | Metal2 | E | 38.900 | 23.190 | 0.5 |
-| `g` | Metal2 | W | 0.140 | 29.420 | 0.5 |
-| `g` | Metal2 | E | 38.900 | 29.420 | 0.5 |
-| `eb` | Metal2 | W | 0.140 | 15.090 | 0.5 |
-| `eb` | Metal2 | E | 38.900 | 15.090 | 0.5 |
-| `vpc` | Metal2 | W | 0.140 | 15.990 | 0.5 |
-| `vpc` | Metal2 | E | 38.900 | 15.990 | 0.5 |
+| `g` | Metal2 | W | 0.140 | 24.990 | 0.5 |
+| `g` | Metal2 | E | 38.900 | 24.990 | 0.5 |
+| `g` | Metal2 | W | 0.140 | 31.220 | 0.5 |
+| `g` | Metal2 | E | 38.900 | 31.220 | 0.5 |
+| `eb` | Metal2 | W | 0.140 | 16.890 | 0.5 |
+| `eb` | Metal2 | E | 38.900 | 16.890 | 0.5 |
+| `vpc` | Metal2 | W | 0.140 | 17.790 | 0.5 |
+| `vpc` | Metal2 | E | 38.900 | 17.790 | 0.5 |
 | `vss` | Metal1 ring | S | 19.520 | 0.820 | 0.84 |
-| `vss` | Metal1 ring | N | 19.520 | 30.690 | 0.84 |
-| `vss` | Metal1 ring | W | 0.820 | 15.755 | 0.84 |
-| `vss` | Metal1 ring | E | 38.220 | 15.755 | 0.84 |
+| `vss` | Metal1 ring | N | 19.520 | 32.490 | 0.84 |
+| `vss` | Metal1 ring | W | 0.820 | 16.655 | 0.84 |
+| `vss` | Metal1 ring | E | 38.220 | 16.655 | 0.84 |
 
 - Checks (`macros/nmos_primitives/verification/bg_npair_slot/summary.txt`):
 

@@ -77,13 +77,19 @@ class StackArray(MosArray):
                 if net not in gap_nets[gk]:
                     gap_nets[gk].append(net)
         joined_gap = set(k + 1 for k, lv in enumerate(levels) if lv["route"] == "join")
-        y = 0
-        gap_y, lev_y = [], []
+        hs = []
         for k in range(n + 1):
             nb = len(gap_nets[k])
             h = (clear + nb * BP - BS + clear) if nb else R["comp_sp"] + 40
             if k == 0:
                 h = max(h, R["poly_endcap"] + clear)
+            hs.append(h)
+        for k in range(1, n):                            # inner gaps mirror-symmetric: centroids exact in y
+            hs[k] = hs[n - k] = max(hs[k], hs[n - k])
+        y = 0
+        gap_y, lev_y = [], []
+        for k in range(n + 1):
+            h = hs[k]
             gap_y.append((y, y + h))
             y += h
             if k < n:
