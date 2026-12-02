@@ -1,0 +1,23 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* gf180_cm_ip__single2diff2single (gf180mcuD): project top. Slot 16 (slot_16) and its two analog pads:
+*   s16_an[0] = gf180mcu_IOPadSingle2Diff (input pad, S2D), s16_an[1] = gf180mcu_IOPadDiff2Single (output pad, D2S).
+* Pins: the slot wrapper's (supplies, enable, dig_in, analog_bus, dig_out) plus the two pad pins and the pads' ring
+* supplies. Pad supplies as in docs/migration/g2-slot/INTERFACE.md: DVDD / DVSS = chip vdd5v0 / vss5v0 (ring, not
+* switched), VDD / VSS = vddd (housekeeping 3.3 V, always on) / vss3v3. The slot's vdd_5v0 / vdd_3v3 are its switched
+* supplies (register 0x51 bits 1 / 2). Netlist first: the sheet schematic/xschem/gf180_cm_ip__single2diff2single.sch is
+* compared against this file (scripts/g2slot/check_sheets.py).
+.subckt gf180_cm_ip__single2diff2single vdd5v0 vss5v0 vddd vss3v3 vdd_3v3 vss_3v3 vdd_5v0 vss_5v0
++ enable dig_in0 dig_in1 dig_in2 dig_in3 dig_in4 dig_in5 dig_in6
++ analog_bus0 analog_bus1 analog_bus2 analog_bus3 s16_an_0 s16_an_1 dig_out0 dig_out1
++ dig_out2 dig_out3 dig_out4 dig_out5 dig_out6 dig_out7 dig_out8 dig_out9
++ dig_out10 dig_out11
+XS vdd_3v3 vss_3v3 vdd_5v0 vss_5v0 enable dig_in0 dig_in1 dig_in2
++ dig_in3 dig_in4 dig_in5 dig_in6 analog_bus0 analog_bus1 analog_bus2 analog_bus3
++ s16_an_0_outp s16_an_0_outn s16_an_0_vcm s16_an_0_vref s16_an_0_iref s16_an_0_en_3v3 s16_an_0_en_3v3_b s16_an_1_vinp
++ s16_an_1_vinn s16_an_1_vref s16_an_1_iref s16_an_1_en_3v3 s16_an_1_en_3v3_b dig_out0 dig_out1 dig_out2
++ dig_out3 dig_out4 dig_out5 dig_out6 dig_out7 dig_out8 dig_out9 dig_out10
++ dig_out11 slot_16
+XP0 vdd5v0 vss5v0 vddd vss3v3 s16_an_0 s16_an_0_outp s16_an_0_outn s16_an_0_vcm s16_an_0_vref s16_an_0_iref s16_an_0_en_3v3 s16_an_0_en_3v3_b gf180mcu_IOPadSingle2Diff
+XP1 vdd5v0 vss5v0 vddd vss3v3 s16_an_1 s16_an_1_vinp s16_an_1_vinn s16_an_1_vref s16_an_1_iref s16_an_1_en_3v3 s16_an_1_en_3v3_b gf180mcu_IOPadDiff2Single
+.ends gf180_cm_ip__single2diff2single

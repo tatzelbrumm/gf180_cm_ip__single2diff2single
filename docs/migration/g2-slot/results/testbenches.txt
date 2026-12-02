@@ -1,0 +1,37 @@
+Project-top testbenches (testbenches/xschem/), typical corner, 27 C, all supplies 3.3 V. 2026-12-02, after merging migration
+(the output pad's unit_r2 -> d2s_unit_r2 and its pad cell symbol from macros/gf180_cm_io; no name clashes left: the top netlists
+with 34 subckts, no duplicates, nothing missing; both pads' subckts in it are identical to each pad netlisted alone).
+Generator: scripts/g2slot/tb_sheets.py. Each sheet is netlisted back with xschem and every instance is compared with the table the
+sheet was drawn from: 21 instances each, 0 mismatches. The checker was mutation-tested: a wrong net name is reported, and so is a source moved off its wire.
+All numbers below come from the sheets' own xschem netlists (no patching).
+
+To netlist and simulate (from the repository root):
+  xschem -n -s -q -x --no_x --rcfile testbenches/xschem/xschemrc -o testbenches/xschem/simulations \
+         testbenches/xschem/gf180_cm_ip__single2diff2single_tb_<kind>.sch
+  cd testbenches/xschem/simulations && ngspice -b gf180_cm_ip__single2diff2single_tb_<kind>.spice   # prints RESULT lines
+or: python3 scripts/g2slot/tb_sheets.py [tran mode powerup]   (run times: tran 4 s, mode 15 s, powerup 85 s)
+
+tran (round trip; enable DC on, sine 0.591 V +- 50 mV at 100 kHz into s16_an_0, load 1 kOhm to 1.1 V || 100 pF)
+  RESULT gain 0.997011 offset_to_vcm -0.000345 V vcm 1.10373 V I_vdd_5v0 43.7546 uA I_vdd_3v3 1.2554 uA
+
+mode (input DC 0.691 V = vref + 0.1 V; out-vcm = s16_an_1 - vcm; d2s_in = the D2S pad's vinp - vinn; all edges 1 us)
+  default   (20-29 us)   out-vcm +0.0991  d2s_in +0.198  bus0 0.001  bus1 0.001  en_3v3 3.29  I(vdd_5v0) 43.78 uA
+  mon       (40-49 us)   out-vcm +0.0994  d2s_in +0.199  bus0 1.204  bus1 1.006  en_3v3 3.29  I(vdd_5v0) 43.75 uA
+  swap      (60-69 us)   out-vcm -0.0994  d2s_in -0.199  bus0 0.001  bus1 0.001  en_3v3 3.29  I(vdd_5v0) 43.75 uA
+  bg_select (80-89 us)   out-vcm +0.0856  d2s_in +0.171 (vref 0.605 V with the bandgap)  en_3v3 3.29  I(vdd_5v0) 42.09 uA
+  disabled  (100-109 us) en_3v3 0.00, I(vdd_5v0) 0.20 uA; vcm 0 V and s16_an_1 at the 1.1 V termination (the output pad is off)
+  (1 ns dig_in edges stopped the transient at 30.001 us in the S2D pad's ESD diode, "timestep too small"; 1 us edges run through)
+
+powerup (ring and vddd on; vdd_5v0 ramps 5-10 us with vdd_3v3 off; vdd_3v3 40-45 us; enable 50 us; vdd_3v3 drops at 100-102 us;
+         reltol 3e-3 / abstol 1e-10 / vntol 1e-5: at the default tolerances 48-60 us alone takes 7.5 min and the run > 25 min)
+  vdd_5v0 on, vdd_3v3 off (30-39 us): I(vdd_5v0) 0.014 uA, vcm 0.000 V, en_3v3 0.00   -> power-up means off
+  peak I(vdd_5v0) while vdd_3v3 is off: 0.91 uA
+  all on, enabled         (85-94 us): I(vdd_5v0) 43.75 uA, I(vdd_3v3) 1.26 uA, vcm 1.104 V, s16_an_1 1.203 V (= vcm + 0.1 V)
+  after the vdd_3v3 drop (125-134 us): I(vdd_5v0) 38.87 uA, vcm 1.103 V, en_3v3 0.00, output pad off -> the latches hold 'on'
+  (open owner decision: keeper, see SUMMARY section 9; no keeper added)
+
+Modelling notes:
+ - cap_nmos_06v0 / cap_nmos_06v0_b use linear stand-ins of 2.1 fF/um2 (MODEL block), as in the slot decks. This includes the
+   output pad's Miller caps CMA / CMB: 0.84 pF each, against 0.853 / 0.770 pF in g2-output-pad's linc model.
+   With the sm141064 moscap model, the transient stops at t = 0.
+ - std_inv_2 enters the netlist through the spice_sym_def of the output pad's std_inv_2.sym.

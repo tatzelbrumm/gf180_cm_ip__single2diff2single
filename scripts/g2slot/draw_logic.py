@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import xs
 from port_sheets import sym_for, dev_props, PRIM
 from sheet_specs import note
-SUPPLIES = {"vdd3", "vdd5", "vss", "vdd_3v3", "vss_3v3", "vdd_5v0", "vss_5v0", "VDD", "VSS"}
+SUPPLIES = {"vdd3", "vdd5", "vss", "vdd_3v3", "vss_3v3", "vdd_5v0", "vss_5v0", "VDD", "VSS", "vdd5v0", "vss5v0", "vddd", "vss3v3"}
 OUTPINS = {"Y", "X", "out", "out_b", "ZERO", "ONE"}
 
 def _syminfo_dirs(sym):
@@ -137,7 +137,9 @@ def _route(pinpos, drivers, labelled, ncols, x0, xpitch):
                 if e is None:
                     continue   # ports name their net
                 # stub away from the body: left for pins left of the instance origin, right otherwise; vertical supplies
-                if net in SUPPLIES and abs(p[1] - e["y"]) > abs(p[0] - e["x"]):
+                xmax = max(abs(dx_) for _, dx_, _ in xs.sym_info(e["sym"])["pins"]) if e["kind"] == "C" else 0
+                on_side = abs(abs(p[0] - e["x"]) - xmax) < 1e-6      # pin on the symbol's left / right edge
+                if net in SUPPLIES and not on_side and abs(p[1] - e["y"]) > abs(p[0] - e["x"]) * 0:
                     k_ = len(labs) + 1; up = p[1] < e["y"]
                     nth = e.setdefault("_nsup", {}).setdefault(up, 0); e["_nsup"][up] += 1
                     L_ = 20 + 20 * nth          # neighbouring supply pins: staggered stubs, labels do not overlap
@@ -151,6 +153,7 @@ def _route(pinpos, drivers, labelled, ncols, x0, xpitch):
 # ---------------- layouts ----------------
 S_CTRL = f"{xs.ROOT}/macros/s16_ctrl/netlist/source/s16_ctrl.spice"
 S_SLOT = f"{xs.ROOT}/macros/slot_16/netlist/source/slot_16.spice"
+S_TOP = f"{xs.ROOT}/netlist/source/gf180_cm_ip__single2diff2single.spice"
 OUT = f"{xs.ROOT}/macros/slot_16/schematic/xschem"
 OUTC = f"{xs.ROOT}/macros/s16_ctrl/schematic/xschem"   # the control sheets live with their netlist and symbol
 KEEPER = ("level_shift_5v (harness cell, R. T. Edwards) wired inverted: in_p = NOT bit, in_n = bit, so the latch's power-up state means 'bit off'.\n"
@@ -200,6 +203,18 @@ LAYOUT = {
                                 "Pads (s16_an_0: S2D, s16_an_1: D2S) sit outside the slot; the 0 V sources join slot nets to the pad pin names.",
                                 "RB0..3: 50 kOhm (ppolyf_u_1k_6p0 1 / 50 um) between the shared analog buses and the slot. dig_out0..11 held low (XDO).",
                                 "Same block structure as the IHP slot_7 sheet (s7_ctrl, cores, bias_dist_pd, pad_ref_rb, dig_out hold-low)."], y=-1160)),
+    "gf180_cm_ip__single2diff2single": dict(
+        src=S_TOP, out=f"{xs.ROOT}/schematic/xschem/gf180_cm_ip__single2diff2single.sch", xpitch=900,
+        cols=[["XS"], ["XP0", ("XP1", 120)]],
+        left=["vdd5v0", "vss5v0", "vddd", "vss3v3", "vdd_3v3", "vss_3v3", "vdd_5v0", "vss_5v0", "enable"]
+             + [f"dig_in{i}" for i in range(7)] + [f"analog_bus{i}" for i in range(4)],
+        right=["s16_an_0", "s16_an_1"] + [f"dig_out{i}" for i in range(12)],
+        io=tuple([f"analog_bus{i}" for i in range(4)] + ["s16_an_0", "s16_an_1"]),
+        texts=note(["gf180_cm_ip__single2diff2single (gf180mcuD): project top. Slot 16 (slot_16) and its two analog pads, connected as in the chip:",
+                    "s16_an[0] = gf180mcu_IOPadSingle2Diff (S2D input pad), s16_an[1] = gf180mcu_IOPadDiff2Single (D2S output pad).",
+                    "Pad supplies (INTERFACE.md): DVDD / DVSS = vdd5v0 / vss5v0 (ring, not switched); VDD / VSS = vddd (always-on 3.3 V) / vss3v3.",
+                    "Slot supplies vdd_3v3 / vdd_5v0 are the slot's switched supplies. Source netlist: netlist/source/gf180_cm_ip__single2diff2single.spice.",
+                    "Template: the IHP top sheet sg13cmos5l_cm_ip__single2diff2single.sch (pads beside the core, ports in a column on the left)."], y=-1160)),
 }
 
 if __name__ == "__main__":
