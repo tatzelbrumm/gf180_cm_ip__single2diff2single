@@ -30,13 +30,16 @@ names the command (section 6) and the output file it comes from. [V] verified he
    bypass capacitors. **Input pad pins re-pinned** to the real input pad (`s16_an_0_*` at y 251.40..256.68, `vref`
    335.33; from claude/h-harness's harness LEF of `gf180mcu_IOPadSingle2Diff`, slot y = 332.37 - pad x); the output
    pad's pins stay at the dummy positions (one table `PAD_PINS` in `scripts/l2_slot/slot16_top.py`).
-7. **Control row (2026-12-02 05:10 to 06:30):** g2-slot's `s16_ctrl` (`claude/g2-slot` @ `d3d0896`,
-   `macros/s16_ctrl/netlist/source/s16_ctrl.spice`, pin list `docs/migration/g2-slot/CONTROL_PINLIST.md`): 22 gates
-   (`std_inv_2` 7, `std_nand2_2` 8, `std_nor2_2` 7), 8 fail-safe shifters `ls_up_fs`, 10 transmission gates `xgate`,
-   2 `hv_inv_1`; glue cells of `claude/l1-logic-macros` @ `f0f2940`, unchanged (to be re-pinned to the merge on
-   `migration`; `ls_up_fs` may still change, coordinator 05:08). One block `s16_ctrl` (1180 x 88 um) in the free band
+7. **Control row (2026-12-02 05:10 to 08:40):** g2-slot's final `s16_ctrl`, on `migration` @ `be8e28c`
+   (`macros/s16_ctrl/netlist/source/s16_ctrl.spice`, pin list `docs/migration/g2-slot/CONTROL_PINLIST.md`): the
+   decoder's 22 gates (`std_inv_2` 7, `std_nand2_2` 8, `std_nor2_2` 7), 8 x `s16_ls5` = `std_inv_2` + fail-safe
+   `ls_up_fs` (in / in_b, 108.41 x 29.32 um), 10 transmission gates `xgate`, 2 `hv_inv_1`: 50 cells; glue cells of
+   `migration` @ `be8e28c` (the merge of l1-logic-macros), unchanged. First built 06:30 from `claude/g2-slot` @
+   `d3d0896` with the earlier `ls_up_fs`, rebuilt from the final netlist (08:00 to 09:01). Builder fix on the way: a
+   router node of a net placed next to its own off-grid access pad without a solid overlap left a 0.08 um neck after
+   the closing (M2.1); such nodes / edges are now blocked for the net itself (`guard()` in `s16_core.py`, glue mode). One block `s16_ctrl` (1180 x 88 um) in the free band
    along the slot's bottom edge at (8.7, 11.3): switches and `en_3v3` drivers at the west end (pad side), shifters in
-   the middle (two rows of four, 16 um left between rows for a larger `ls_up_fs`), decoder at the east end (next to
+   the middle (two rows of four, 14.7 um between the rows), decoder at the east end (next to
    `dig_in` / `enable`). The netlist's two 0 V joins are one net each (`bg5` = `en5`, `bg5_b` = `en5_b`). Supplies:
    `vdd3` = `vdd_3v3` (Metal5 pin, east edge), `vdd5` = `vdd_5v0` (Metal5 drop at x 700.5..707.8 extended down),
    `vss` = `vss_5v0` (Metal4 from the block up to the shield's spine; g2-slot's table: `vss` -> `vss_5v0`; `vss_3v3`
@@ -95,7 +98,7 @@ are not wired yet.
 | 11 | Extraction of `s16_bg`; joint corners on both blocks extracted | `kpex`, `tb_corners.py` | `macros/s16_bg/verification/pex/s16_bg_kpex25d_CC.spice`, `macros/slot_16/verification/sim/corners_*.txt` | section 1 |
 | 12 | Mismatch Monte Carlo on both blocks, extracted and reference (typical, 27 C, 3.3 V, 200 seeds per mode, g2-slot's method) | `tb_mc.py` | `macros/slot_16/verification/sim/mc_extracted.txt`, `mc_reference.txt` (+ `.json`) | extracted / reference: OA iout1 4.889 / 4.890 uA, sigma 9.48 / 9.51 %; bandgap 5.116 / 5.120 uA, sigma 1.77 / 1.82 %; iout1 vs iout2 sigma 0.64 / 0.66 % (OA), 0.67 / 0.70 % (bandgap); vcm_rb sigma 19.35 / 20.14 mV; vref_rb sigma 26.94 / 27.71 mV (OA), 7.29 / 8.66 mV (bandgap). g2-slot's schematic run (n = 60, `docs/migration/g2-slot/results/mc_*.txt`): 9.87 %, 1.67 %, 0.74 / 0.78 %, 19.37 mV, 29.41 mV. The layout adds nothing measurable [V] |
 | 13 | Supply of the replica-bias function over the 120 joint corners (coordinator's request; proposal 35 uA) | `idd_split.py corners` | `macros/slot_16/verification/sim/idd_split_corners.txt` / `.json` | pad_ref_rb + dist/3 + vcm leg + bandgap core: OA 24.8..42.1 uA, bandgap 24.1..45.7 uA (typical 27 C 30.9..34.1); above 35 uA at all ff corners and fs / sf / typical at 125 C. Split on the reference netlists; their I(vdd) = the extracted corner runs within 0.145 uA [V] |
-| 14 | Control row `s16_ctrl` (g2-slot d3d0896, 42 glue cells) | `s16_ctrl.py`, `drc.sh`, `lvs.sh`, `sak-drc.sh -m` | `macros/s16_ctrl/verification/drc/`, `lvs/`, `magic/` | PASS: KLayout 743 rules 0; Magic DRC COUNT 0; "Netlists match" (flat reference from g2-slot's netlist and the cells' CDL) [V] |
+| 14 | Control row `s16_ctrl` (`migration` be8e28c, 50 glue cells) | `s16_ctrl.py`, `drc.sh`, `lvs.sh`, `sak-drc.sh -m` | `macros/s16_ctrl/verification/drc/`, `lvs/`, `magic/` | PASS: KLayout 743 rules 0; Magic DRC COUNT 0; "Netlists match" (flat reference from g2-slot's netlist and the cells' CDL) [V] |
 | 15 | `slot_16` with the control row: all slot-level nets (pads, `dig_in[0..6]`, `enable`, RB0..RB3 slot sides, the core / bandgap enables, replica outputs to the row), supply straps | `slot16_top.py`, `drc.sh` (+ `DECKS=all`), `check_box.py`, `lvs.sh`, `lvs_compare.py` | `macros/slot_16/verification/drc/`, `drc_all/`, `check_box.txt`, `lvs_slot_16/` (`compare.txt`) | PASS: 743 rules 0; full deck only die coverage (DCF.1a 15, DCF.1b, PL.8, M1..M5.4, MT.3 1 each); box check PASS (Metal5 XOR 0, Via4 0, Metal4 in the box = the shield); LVS comparison "circuit slot_16: Match" with the three joined pad-pin pairs as the only merged pins; the deck's overall verdict fails on its port check for exactly those (item 8 of section 0). `s16_analog` "Netlists match" [V] |
 
 Stretto (task method 2): the primitives are placed with their own rings (no ring merged); the only sharing is the
@@ -120,7 +123,7 @@ the box needs (38 % is free), so it was left for after the supply and control wi
   the shield's bottom edge with Metal4.
 - `s16_ctrl` (`macros/s16_ctrl/layout/klayout/s16_ctrl.gds`, 1180 x 88 um at slot (8.7, 11.3), below
   `aloisius_art` and `s16_bg`; no Metal4 / Metal5): 10 `xgate` at 18 um pitch and the two `hv_inv_1` at the west end,
-  8 `ls_up_fs` at x 225..708 in two rows, the 22 gates at x 1060..1180 in two rows (2.1 um apart, each with its own
+  8 `ls_up_fs` at x 225..708 in two rows, each with its input inverter 7 um west of it, the 22 gates at x 1060..1180 in two rows (2.1 um apart, each with its own
   supply access). Routed by the block builder in glue mode (Metal1..Metal3, Metal2 preferred horizontal, Metal3
   vertical). Slot level (`slot_route.py`, one grid over the slot's west strip, the area around the caps and
   `s16_bg`, the channel and the east region): 30 nets incl. `iout1` / `iout2` (rerouted), 10 min per attempt,
@@ -194,7 +197,7 @@ python3 scripts/l2_slot/tb_mc.py macros/s16_core/netlist/source/s16_core.spice \
   macros/s16_bg/netlist/source/s16_bg.spice macros/slot_16/verification/sim/mc_reference.json reference 200
 python3 scripts/l2_slot/idd_split.py corners macros/slot_16/verification/sim/idd_split_corners.json \
   macros/slot_16/verification/sim/corners_extracted.json
-python3 scripts/l2_slot/s16_ctrl.py                    # control row (git show of g2-slot d3d0896; glue cells: prims.py fetch)
+python3 scripts/l2_slot/s16_ctrl.py                    # control row (git show of migration be8e28c; glue cells: prims.py fetch)
 bash scripts/l2_slot/drc.sh macros/s16_ctrl/layout/klayout/s16_ctrl.gds s16_ctrl macros/s16_ctrl/verification/drc
 bash scripts/l2_slot/lvs.sh macros/s16_ctrl/layout/klayout/s16_ctrl.gds s16_ctrl macros/s16_ctrl/netlist/lvs/s16_ctrl.cdl macros/s16_ctrl/verification/lvs
 # then slot16_top.py again (it places s16_ctrl and routes the slot-level nets), and for slot_16:

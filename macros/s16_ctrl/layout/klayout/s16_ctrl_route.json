@@ -1,15 +1,23 @@
 {
  "nets": {
+  "XLS_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
   "bs": {
-   "terminals": 3,
+   "terminals": 4,
+   "ok": true
+  },
+  "oa5_b": {
+   "terminals": 1,
    "ok": true
   },
   "vss": {
-   "terminals": 42,
+   "terminals": 50,
    "ok": true
   },
   "vdd3": {
-   "terminals": 24,
+   "terminals": 32,
    "ok": true
   },
   "vdd5": {
@@ -48,6 +56,10 @@
    "terminals": 3,
    "ok": true
   },
+  "bd": {
+   "terminals": 3,
+   "ok": true
+  },
   "bd5": {
    "terminals": 3,
    "ok": true
@@ -64,6 +76,10 @@
    "terminals": 2,
    "ok": true
   },
+  "en": {
+   "terminals": 3,
+   "ok": true
+  },
   "en5": {
    "terminals": 2,
    "ok": true
@@ -72,11 +88,19 @@
    "terminals": 2,
    "ok": true
   },
+  "ld": {
+   "terminals": 3,
+   "ok": true
+  },
   "ld5": {
    "terminals": 3,
    "ok": true
   },
   "ld5_b": {
+   "terminals": 3,
+   "ok": true
+  },
+  "lx": {
    "terminals": 3,
    "ok": true
   },
@@ -88,11 +112,23 @@
    "terminals": 3,
    "ok": true
   },
+  "oa": {
+   "terminals": 3,
+   "ok": true
+  },
+  "rc": {
+   "terminals": 3,
+   "ok": true
+  },
   "rc5": {
    "terminals": 3,
    "ok": true
   },
   "rc5_b": {
+   "terminals": 3,
+   "ok": true
+  },
+  "sb": {
    "terminals": 3,
    "ok": true
   },
@@ -102,6 +138,34 @@
   },
   "sb5_b": {
    "terminals": 3,
+   "ok": true
+  },
+  "XLBD_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XLE_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XLLD_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XLLX_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XLO_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XLRC_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XLSB_in_b": {
+   "terminals": 2,
    "ok": true
   },
   "XM_b_b": {
@@ -144,10 +208,6 @@
    "terminals": 2,
    "ok": true
   },
-  "bd": {
-   "terminals": 2,
-   "ok": true
-  },
   "bs5": {
    "terminals": 1,
    "ok": true
@@ -184,10 +244,6 @@
    "terminals": 1,
    "ok": true
   },
-  "en": {
-   "terminals": 2,
-   "ok": true
-  },
   "en5_b": {
    "terminals": 1,
    "ok": true
@@ -200,32 +256,8 @@
    "terminals": 1,
    "ok": true
   },
-  "ld": {
-   "terminals": 2,
-   "ok": true
-  },
-  "lx": {
-   "terminals": 2,
-   "ok": true
-  },
-  "oa": {
-   "terminals": 2,
-   "ok": true
-  },
   "oa5": {
    "terminals": 1,
-   "ok": true
-  },
-  "oa5_b": {
-   "terminals": 1,
-   "ok": true
-  },
-  "rc": {
-   "terminals": 2,
-   "ok": true
-  },
-  "sb": {
-   "terminals": 2,
    "ok": true
   },
   "vcm_pad": {
@@ -248,7 +280,9 @@
  "vss_stacks": 0,
  "failed": [],
  "order": [
+  "XLS_in_b",
   "bs",
+  "oa5_b",
   "vss",
   "vdd3",
   "vdd5",
@@ -260,20 +294,34 @@
   "vinn",
   "vinp",
   "XM_s_b",
+  "bd",
   "bd5",
   "bd5_b",
   "bus0",
   "bus1",
+  "en",
   "en5",
   "en_3v3_b",
+  "ld",
   "ld5",
   "ld5_b",
+  "lx",
   "lx5",
   "lx5_b",
+  "oa",
+  "rc",
   "rc5",
   "rc5_b",
+  "sb",
   "sb5",
   "sb5_b",
+  "XLBD_in_b",
+  "XLE_in_b",
+  "XLLD_in_b",
+  "XLLX_in_b",
+  "XLO_in_b",
+  "XLRC_in_b",
+  "XLSB_in_b",
   "XM_b_b",
   "XM_d3_b",
   "XM_m",
@@ -284,7 +332,6 @@
   "XM_t3",
   "XM_x",
   "XM_x_b",
-  "bd",
   "bs5",
   "bs5_b",
   "d0",
@@ -294,17 +341,10 @@
   "d4",
   "d5",
   "d6",
-  "en",
   "en5_b",
   "en_3v3",
   "enable",
-  "ld",
-  "lx",
-  "oa",
   "oa5",
-  "oa5_b",
-  "rc",
-  "sb",
   "vcm_pad",
   "vcm_rb",
   "vref_pad",
@@ -312,6 +352,7 @@
  ],
  "vss_per_strip": [],
  "ports": {
+  "oa5_b": 540.05,
   "vss": 685.65,
   "vdd3": [
    "right",
@@ -336,70 +377,69 @@
   ],
   "bus0": [
    "right",
-   39.55
+   47.25
   ],
   "bus1": [
    "right",
-   47.25
+   39.55
   ],
-  "en5": 351.05,
+  "en5": 350.35,
   "en_3v3_b": [
    "left",
    42.35
   ],
-  "bs5": 614.25,
-  "bs5_b": 614.95,
+  "bs5": 614.95,
+  "bs5_b": 617.05,
   "d0": [
-   "right",
-   57.75
-  ],
-  "d1": [
    "right",
    58.45
   ],
+  "d1": [
+   "right",
+   59.15
+  ],
   "d2": [
    "right",
-   56.35
+   55.65
   ],
   "d3": [
    "right",
-   49.35
+   47.95
   ],
   "d4": [
    "right",
-   48.65
+   46.55
   ],
   "d5": [
    "right",
-   47.95
+   56.35
   ],
   "d6": [
    "right",
-   52.85
+   59.85
   ],
-  "en5_b": 391.65,
+  "en5_b": 397.25,
   "en_3v3": [
    "left",
    43.75
   ],
   "enable": [
    "right",
-   46.55
+   60.55
   ],
-  "oa5": 540.05,
-  "oa5_b": 540.75,
+  "oa5": 540.75,
   "vcm_pad": [
    "left",
-   49.35
+   34.65
   ],
   "vcm_rb": 240.45,
   "vref_pad": [
    "left",
-   33.25
+   33.95
   ],
   "vref_rb": 241.15
  },
- "time_s": 149.4,
+ "time_s": 207.0,
  "instances": {
   "XH1": {
    "cell": "hv_inv_1",
@@ -466,40 +506,80 @@
    "x": 225.0,
    "y": 6.0
   },
+  "XLLD_XI": {
+   "cell": "std_inv_2",
+   "x": 218.0,
+   "y": 12.0
+  },
   "XLLX_XL": {
    "cell": "ls_up_fs",
    "x": 350.0,
    "y": 6.0
+  },
+  "XLLX_XI": {
+   "cell": "std_inv_2",
+   "x": 343.0,
+   "y": 12.0
   },
   "XLSB_XL": {
    "cell": "ls_up_fs",
    "x": 475.0,
    "y": 6.0
   },
+  "XLSB_XI": {
+   "cell": "std_inv_2",
+   "x": 468.0,
+   "y": 12.0
+  },
   "XLBD_XL": {
    "cell": "ls_up_fs",
    "x": 600.0,
    "y": 6.0
+  },
+  "XLBD_XI": {
+   "cell": "std_inv_2",
+   "x": 593.0,
+   "y": 12.0
   },
   "XLRC_XL": {
    "cell": "ls_up_fs",
    "x": 225.0,
    "y": 50.0
   },
+  "XLRC_XI": {
+   "cell": "std_inv_2",
+   "x": 218.0,
+   "y": 56.0
+  },
   "XLE_XL": {
    "cell": "ls_up_fs",
    "x": 350.0,
    "y": 50.0
+  },
+  "XLE_XI": {
+   "cell": "std_inv_2",
+   "x": 343.0,
+   "y": 56.0
   },
   "XLO_XL": {
    "cell": "ls_up_fs",
    "x": 475.0,
    "y": 50.0
   },
+  "XLO_XI": {
+   "cell": "std_inv_2",
+   "x": 468.0,
+   "y": 56.0
+  },
   "XLS_XL": {
    "cell": "ls_up_fs",
    "x": 600.0,
    "y": 50.0
+  },
+  "XLS_XI": {
+   "cell": "std_inv_2",
+   "x": 593.0,
+   "y": 56.0
   },
   "XM_XI3": {
    "cell": "std_inv_2",

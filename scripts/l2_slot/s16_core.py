@@ -463,6 +463,35 @@ def build(out_gds, report, first=()):
             return m2, vs
 
     dbg = {}
+
+    def guard(L, k, reg, keep):
+        """glue mode: a node pad or wire of the net itself that would come near an off-grid access shape without a
+        solid overlap (at least the minimum width both ways) leaves a gap or a neck: block those for the net too"""
+        bb = reg.bbox()
+        w = um(0.28)
+        i0, i1 = max(0, g.ci(bb.left * DBU) - 2), min(nx - 1, g.ci(bb.right * DBU) + 2)
+        j0, j1 = max(0, g.cj(bb.bottom * DBU) - 2), min(ny - 1, g.cj(bb.top * DBU) + 2)
+        near = reg.sized(w)
+
+        def bad(box):
+            rb = db.Region(box)
+            if (rb & near).is_empty():
+                return False
+            ov = (rb & reg).bbox()
+            return ov.empty() or ov.width() < w or ov.height() < w
+        hw = R.WW / 2
+        for i in range(i0, i1 + 1):
+            for j in range(j0, j1 + 1):
+                if (L, i, j) == keep:
+                    continue
+                if g.node[L, i, j] == k and bad(sq(g.x(i), g.y(j))):
+                    g.node[L, i, j] = -1
+                if i < nx - 1 and g.he[L, i, j] == k and (L, i + 1, j) != keep and \
+                        bad(db.Box(um(g.x(i) - hw), um(g.y(j) - hw), um(g.x(i + 1) + hw), um(g.y(j) + hw))):
+                    g.he[L, i, j] = -1
+                if j < ny - 1 and g.ve[L, i, j] == k and (L, i, j + 1) != keep and \
+                        bad(db.Box(um(g.x(i) - hw), um(g.y(j) - hw), um(g.x(i) + hw), um(g.y(j + 1) + hw))):
+                    g.ve[L, i, j] = -1
     terms = {}     # net -> list of terminal nodes
     reqs = [(net, inst, d) for net in names if not (net == GROUND and SHIELD) for inst, d in nets.get(net, {}).items()]
     pre = {}
@@ -518,6 +547,10 @@ def build(out_gds, report, first=()):
                 metal[2] += ok["m3"]
             if GLUE:
                 used_cols.setdefault(inst.split(".")[0], set()).add(ok["node"][1])
+                if ok["m2"] is not None:
+                    guard(1, k, ok["m2"], ok["node"])
+                if ok["m3"] is not None:
+                    guard(2, k, ok["m3"], ok["node"])
             if ok["m2"] is not None:
                 g.commit(1, k, ok["m2"])
                 metal[1] += ok["m2"]

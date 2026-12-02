@@ -2,11 +2,11 @@
 """s16_ctrl: the control row of slot 16 (session l2-slot): mode decoder, fail-safe level shifters, switch matrix,
 en_3v3 drivers, all from macros/glue cells, as one block in the free band along the slot's bottom edge.
 
-Netlist: g2-slot's `s16_ctrl` (branch claude/g2-slot @ d3d0896, macros/s16_ctrl/netlist/source/s16_ctrl.spice;
+Netlist: g2-slot's `s16_ctrl` (on `migration` @ be8e28c, macros/s16_ctrl/netlist/source/s16_ctrl.spice;
 pin list docs/migration/g2-slot/CONTROL_PINLIST.md), read with `git show` and expanded here to its glue-cell
 instances (s16_mode: 22 gates on vdd3; 8 x s16_ls5 = ls_up_fs on vdd5; 2 x hv_inv_1; 10 x xgate on vdd5). The two
 0 V joins of the netlist are one net each: bg5 = en5, bg5_b = en5_b (ports en5 / en5_b only). Cells: macros/glue of
-claude/l1-logic-macros @ f0f2940 (scripts/l2_slot/prims.py), unchanged.
+`migration` @ be8e28c (scripts/l2_slot/prims.py), unchanged; s16_ls5 = std_inv_2 + ls_up_fs (in / in_b).
 
 Floorplan (block frame; the block sits at slot_16 (CTRL_X, CTRL_Y) below aloisius_art and s16_bg): west end the
 switches and the en_3v3 drivers (pad side, left-edge ports), middle the eight ls_up_fs in two rows (room left for a
@@ -27,7 +27,7 @@ import prims  # noqa: E402
 
 ROOT = B.ROOT
 MAC = os.path.join(ROOT, "macros", "s16_ctrl")
-NETLIST = ("d3d0896", "claude/g2-slot", "macros/s16_ctrl/netlist/source/s16_ctrl.spice")
+NETLIST = ("be8e28c", "migration", "macros/s16_ctrl/netlist/source/s16_ctrl.spice")
 JOIN = {"bg5": "en5", "bg5_b": "en5_b"}
 W, H = 1180.0, 88.0
 CTRL_X, CTRL_Y = 8.0, 12.0          # origin in slot_16
@@ -108,10 +108,11 @@ put("XH2", 11.0, 40.0)
 for k in range(10):
     put(f"XT{k + 1}", 24.0 + 18.0 * k, 40.0)
 # middle: the eight fail-safe shifters; switch controls on the lower row, the core enables on the upper row
-for k, n in enumerate(["XLLD_XL", "XLLX_XL", "XLSB_XL", "XLBD_XL"]):
-    put(n, 225.0 + 125.0 * k, 6.0)
-for k, n in enumerate(["XLRC_XL", "XLE_XL", "XLO_XL", "XLS_XL"]):
-    put(n, 225.0 + 125.0 * k, 50.0)
+# (ls_up_fs 108.41 x 29.32 um; its input inverter XI of s16_ls5 just west of it, level with its in / in_b pins)
+for row, y, names in ((0, 6.0, ["XLLD", "XLLX", "XLSB", "XLBD"]), (1, 50.0, ["XLRC", "XLE", "XLO", "XLS"])):
+    for k, n in enumerate(names):
+        put(n + "_XL", 225.0 + 125.0 * k, y)
+        put(n + "_XI", 225.0 + 125.0 * k - 7.0, y + 6.0)
 # east: the decoder, two rows of standard cells (PR 3.92 um high), 2.1 um apart (room for the pin accesses; each
 # cell's VDD / VSS routed)
 ROWS = [["XM_XI3", "XM_XIE", "XM_XIE2", "XM_XNV", "XM_XAS", "XM_XAM", "XM_XAF", "XM_XAX", "XM_XAB", "XM_XIS",
@@ -173,7 +174,7 @@ def write_ref():
     cells = sorted({c for _, c, _ in INST})
     lib = lib_text(cells)
     head = ("* s16_ctrl, flat LVS reference (session l2-slot, scripts/l2_slot/s16_ctrl.py): g2-slot's s16_ctrl @ "
-            f"{NETLIST[0]} expanded to its glue cells\n* (macros/glue @ f0f2940) and their devices; bg5 = en5, "
+            f"{NETLIST[0]} expanded to its glue cells\n* (macros/glue @ be8e28c) and their devices; bg5 = en5, "
             "bg5_b = en5_b (the netlist's 0 V joins)\n")
     with open(os.path.join(out, "s16_ctrl.cdl"), "w") as f:
         f.write(head + f".subckt s16_ctrl {' '.join(PORTS)}\n" + flatten(lib, body()) + ".ends s16_ctrl\n")

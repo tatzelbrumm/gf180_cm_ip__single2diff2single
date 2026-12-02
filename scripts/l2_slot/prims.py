@@ -23,7 +23,7 @@ NMOS = ("2686c53", "claude/l1-nmos-arrays", "macros/nmos_primitives/layout/gds/{
 PASS = ("a242703", "claude/l1-passives", "macros/passives/layout/gds/{c}.gds",
         "macros/passives/netlist/source/{c}.spice")
 # glue cells (l1-logic-macros, unchanged harness / PDK cells + ls_up_fs) for the control blocks
-GLUE = ("f0f2940", "claude/l1-logic-macros", "macros/glue/{c}/layout/{c}.gds",
+GLUE = ("be8e28c", "migration", "macros/glue/{c}/layout/{c}.gds",
         "macros/glue/{c}/netlist/schematic/{c}_klayout.cdl")
 
 LOCK = {
