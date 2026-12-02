@@ -59,10 +59,10 @@ in 6 V devices; the output stage is the pad's own output block with one replica 
 | Xd.XABN | nfet_06v0 | nda vabn b vss | 4 | 1 | 1 | 2.6 | 2.58 | 1.07 / 1.45 | G9 |
 | Xd.XRP2 | pfet_06v0 | vabp vabp dabp dabp | 6.5 | 1 | 1 | 10 | 10.3 | 1.22 / 1.22 | G8 |
 | Xd.XRN2 | nfet_06v0 | vabn vabn dabn vss | 3.25 | 1 | 1 | 10.2 | 10.7 | 1.22 / 1.23 | G9 |
-| Xd.XSA | pfet_06v0 | a en_hv vddo vddo | 2 | 0.7 | 1 | 1.31e-10 | 1.31e-10 | 0.96 / 0.96 |  |
-| Xd.XSB | nfet_06v0 | b en_b vsso vsso | 2 | 0.7 | 1 | 1.57e-08 | 1.58e-08 | 0.81 / 0.82 |  |
-| Xd.XSABP | pfet_06v0 | vabp en_hv vdd vdd | 1 | 0.7 | 1 | 9.48e-11 | 9.49e-11 | 2.09 / 2.10 |  |
-| Xd.XSABN | nfet_06v0 | vabn en_b vss vss | 1 | 0.7 | 1 | 1.56e-08 | 1.57e-08 | 1.93 / 1.94 |  |
+| Xd.XSA | pfet_06v0 | a en_hvd vddo vddo | 2 | 0.7 | 1 | 1.31e-10 | 1.31e-10 | 0.96 / 0.96 |  |
+| Xd.XSB | nfet_06v0 | b en_bd vsso vsso | 2 | 0.7 | 1 | 1.57e-08 | 1.58e-08 | 0.81 / 0.82 |  |
+| Xd.XSABP | pfet_06v0 | vabp en_hvd vdd vdd | 1 | 0.7 | 1 | 9.48e-11 | 9.49e-11 | 2.09 / 2.10 |  |
+| Xd.XSABN | nfet_06v0 | vabn en_bd vss vss | 1 | 0.7 | 1 | 1.56e-08 | 1.57e-08 | 1.93 / 1.94 |  |
 | Xd.XA.XTa | pfet_06v0 | sa vbp vdd vdd | 20 | 4 | 2 | 5.08 | 5.36 | 1.31 / 3.51 | G2 |
 | Xd.XA.XTb | pfet_06v0 | sb vbp vdd vdd | 20 | 4 | 2 | 5.08 | 5.36 | 1.31 / 3.51 | G2 |
 | Xd.XA.XR3 | ppolyf_u_1k_6p0 | sa n1 vss | 1 | 36.3 | 1 |  |  |  | G3 |
@@ -113,6 +113,14 @@ in 6 V devices; the output stage is the pad's own output block with one replica 
 | Xt.XDC3 | nfet_06v0 | vcn2 vcn2 dc2 vss | 2 | 2 | 1 | 0.496 | 2.11 | 1.41 / 1.60 |  |
 | Xt.XDC2 | nfet_06v0 | dc2 dc2 dc1 vss | 2 | 2 | 1 | 0.496 | 2.11 | 1.08 / 1.24 |  |
 | Xt.XDC1 | nfet_06v0 | dc1 dc1 vss vss | 2 | 2 | 1 | 0.496 | 2.11 | 0.77 / 0.90 |  |
+| XED.XDLP | pfet_06v0 | xs vbp dvdd dvdd | 2 | 4 | 1 | 3.33e-06 | 5.55e-06 | 0.00 / 0.00 |  |
+| XED.XDIP | pfet_06v0 | x en_b xs dvdd | 1 | 0.7 | 1 | 3.33e-06 | 5.55e-06 | 0.00 / 0.00 |  |
+| XED.XDIN | nfet_06v0 | x en_b dvss dvss | 1 | 0.7 | 1 | 2.31e-08 | 3.54e-08 | 3.30 / 5.50 |  |
+| XED.XDC | nfet_06v0 | dvss x dvss dvss | 10 | 10 | 1 | 0 | 0 | 0.00 / 0.00 |  |
+| XED.XD2P | pfet_06v0 | en_bd x dvdd dvdd | 1 | 0.7 | 1 | 1.05e-10 | 1.23e-10 | 3.30 / 5.50 |  |
+| XED.XD2N | nfet_06v0 | en_bd x dvss dvss | 1 | 0.7 | 1 | 3.44e-06 | 5.74e-06 | 0.00 / 0.00 |  |
+| XED.XD3P | pfet_06v0 | en_hvd en_bd dvdd dvdd | 2 | 0.7 | 1 | 3.33e-06 | 5.55e-06 | 0.00 / 0.00 |  |
+| XED.XD3N | nfet_06v0 | en_hvd en_bd dvss dvss | 1 | 0.7 | 1 | 2.31e-08 | 3.54e-08 | 3.30 / 5.50 |  |
 | XSPA.XR0 | ppolyf_u_1k_6p0 | pad core vdd | 2 | 4 | 1 |  |  |  |  |
 | XSPA.D1 | diode_nd2ps_06v0 | vss core | area 2 um2 | pj 6 um | 1 |  |  |  |  |
 | XSPA.D0 | diode_pd2nw_06v0 | core vdd | area 2 um2 | pj 6 um | 1 |  |  |  |  |

@@ -20,6 +20,7 @@ CELLS = [  # file, subckt, {port: dir}
     ('d2s_mpdda_pd.spice', 'd2s_mpdda_pd', dict(a='out', b='out', dabp='inout', dabn='inout')),
     ('gf180mcu_IOPadDiff2Single.spice', 'd2s_sp2k', dict(core='out', pad='inout')),
     ('gf180mcu_IOPadDiff2Single.spice', 'ls_ideal', dict(out='out')),
+    ('gf180mcu_IOPadDiff2Single.spice', 'en_delay', dict(en_hvd='out', en_bd='out')),
     ('gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single', dict(pad='inout')),
 ]
 SUPPLIES = {'vdd', 'vss', 'vddo', 'vsso', 'dvdd', 'dvss', 'DVDD', 'DVSS', 'VDD', 'VSS'}
