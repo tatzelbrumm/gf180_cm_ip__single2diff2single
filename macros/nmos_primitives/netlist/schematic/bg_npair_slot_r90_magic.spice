@@ -1,0 +1,6 @@
+* reference netlist of bg_npair_slot_r90 for Magic + netgen LVS (gf180prim)
+.subckt bg_npair_slot_r90 ea g eb vpc vss
+XM0 ea g g vss nfet_06v0 L=10u W=10u nf=2 m=1
+XM1 eb g vpc vss nfet_06v0 L=10u W=10u nf=2 m=1
+XM2 vss vss vss vss nfet_06v0 L=10u W=40u nf=8 m=1
+.ends

@@ -567,6 +567,17 @@ def bg_npair_slot(dummies=1, **k):
     return spec
 
 
+def bg_npair_slot_r90(**k):
+    """`bg_npair_slot` turned by 90 degrees (owner, 2026-12-02: "rotate the transistors to allow abutment of the
+    gates", for review): the shared L 10 um gate runs horizontally, NA NB NB NA sit side by side from the west
+    (a 90-degree rotation of the stack: NA at the east end ... ), dummy rows below and above. Pins become Metal2
+    lines on the S / N edges."""
+    spec = bg_npair_slot(**k)
+    spec.name = "bg_npair_slot_r90"
+    spec.stack["rotate"] = 90
+    return spec
+
+
 def bg_nsmall_slot(**k):
     """Small NMOS of the bandgap (`bg_core_pd`): MS2 (d `ks`, g `g`, s `vss`, 10 / 1 um), SKS (d `ks`, g `en_b`,
     s `vss`, 1 / 1 um), MS3 (d `vpg`, g `ks`, s `vss`, 0.5 / 2 um). One strip each."""
@@ -600,6 +611,7 @@ PRIMITIVES = {
     "nab_d2s_pad": nab_d2s_pad,
     "nmisc_d2s_pad": nmisc_d2s_pad,
     "bg_npair_slot": bg_npair_slot,
+    "bg_npair_slot_r90": bg_npair_slot_r90,
     "bg_nsmall_slot": bg_nsmall_slot,
 }
 
