@@ -48,6 +48,68 @@ vref iref en_3v3 en_3v3_b`, task file); positions to `h-harness` when drawn. `en
 `ISOSUB` (23/5) marker over its outline, as the pad's own DVSS devices have, so that Magic keeps their substrate apart
 from the pad's VSS-tapped substrate.
 
+### 0.4 Compaction pass (2026-12-02, owner's "Finalizing the layouts"): how many stripes the pad needs
+
+Question: fewer than 4 fill10 stripes per side (the harness takes a 75 + 10 (lo + hi) um cell whose VSS tap ring
+encloses the full width). Numbers from the placed outlines (`build_pad_wide.py --place-only`), the pad geometry
+(`make_pad_lohi.py`, room map) and the routing builders; [V] where a tool ran, [I] for the judgement.
+
+**Result: the pad still needs 4 stripes on each side with the present primitives (155 um, as drawn).** A 145 um
+cell (4 low + 3 high) is possible on paper but was not reached in this round; 3 on the low side needs a new sink form.
+
+What sets the width of each strip [V]:
+
+| Strip, stripes | Device room (x) | Cells wider than that room |
+| --- | --- | --- |
+| low, 4 (as drawn) | -38.0 .. -2.25 = 35.75 | none (4-unit array 36.42 incl. its ring, 0.85 past the room map's 2 um margin) |
+| low, 3 | -28.0 .. -2.25 = 25.75 | `nsink_s2d_el` 34.78, `pmos_unit_array4_g53` 36.42 |
+| high, 4 (as drawn) | 77.25 .. 113.0 = 35.75 | none |
+| high, 3 | 75.9 .. 103.0 = 27.1 (pad COMP ends at 73.91 below y 209.75) | `nen_s2d_pad` 32.18, `nsw_s2d_pad` 29.18, `nmirror_tree_s2d_pad` 32.2 x 26.63, `pmos_s2d_bias_tails` 26.48 x 22.52, `pmos_unit_array2_g50` + IP 28.48 |
+
+**High side to 3 stripes, the plan tried here** (`scripts/layout/build_pad_compact.py`, unfinished; base pad
+`layout/klayout/gf180_cm_io__asig_in_wr4_3.gds.gz`, which passes on its own: rails one net each, Magic/netgen LVS
+match, DRC 0, `verification/pad_wr4_3/`):
+- The 2-unit array straddles the pad's right edge at x 68.5 .. 91.04. Its full-height Metal2 gap (x 71.55 .. 76.54)
+  holds the pad's DVDD / DVSS rail straps (Metal2 72.1 .. 74.1), 1.46 um and 2.44 um clear. deg_r2_ab's Metal2
+  starts at x 74.68 there. IP abuts it on the left, in D0. [V, geometry]
+- The tree and the enable cell nen go into D0, turned 90 degrees so that their bus lines run vertically. Metal3
+  wires in the four gaps over D0 (y 229.5, 245.5, 253.5, 261.5) drop onto them by Via2. rtie_pair moves to x 39.3;
+  its stub bars reach there.
+- The high strip keeps the fold cascodes, the bias tails, nsw (turned) and the pd switches, left-aligned at x 75.9,
+  with the Metal2 corridor east of them (19 tracks beside the array).
+- **Blocker** [V, corridor allocation]: beside the bias tails (22.52 um wide either way) and the fold cascodes
+  (22.83 / 23.24 um) the corridor has 7 tracks, and 9 nets must pass them, whichever order the stack takes:
+  voutp, voutn (from the bottom band), xc, yc (to the array), vcmfb, vbnc, vbn, and x, y. x and y cannot use the
+  bottom band: in the low strip, the sink's buses would have to cross the long x / y corridor segments. Ways out, each
+  untried:
+  1. the tails drawn in two rows, about 13 um wide (l1-pmos-arrays' `tail_row` draws one row only);
+  2. the fold cascodes in two rows (`finger_row` "AX" / "YB", about 12 um wide);
+  3. a second corridor layer: Metal1 verticals beside those two cells.
+  Expected result after any one of them: 145 um (4 + 3).
+
+**Low side to 3 stripes** needs both:
+1. A sink no wider than 25 um. The generator's other forms are no narrower: 6 x 3 is 42.6 um; 1 column is about
+   22 um wide and 180 um tall, and does not fit under the array.
+2. The 4-unit array straddling the left pad edge. Its Metal2 gap 18.4 .. 21.92 (relative) would hold the VDD rail
+   strap (x 0.75 .. 1.95), with the array's origin at x -18.8.
+
+Both are new primitive work for l1-nmos-arrays and l1-pmos-arrays, not compaction.
+
+**Stretto merges** (rings, taps, wells, dummies shared where the potentials agree). Drawn, as in 0.2: IP abuts the
+2-unit array (shared DVDD n-well, about 66 um2); the pd switches strap to the tails' ring and the load cascodes to
+the loads' ring (no separate taps). Possible but not drawn, because none of them changes the strip width: nen / nsw
+(both DVSS rings, 1.97 um apart) about 3 x 29 = 90 um2; tree / ncasc (DVSS, 2.5 um apart) about 3.7 x 23 = 85 um2;
+loads / load cascodes abutted (DVDD wells, 6.5 um apart) about 7.7 x 15.6 = 120 um2. Total about 300 um2 of
+54250 um2 (0.6 %). [I]
+
+**Tap ring.** The owner's rule of 03:20 ("the area enclosed by 5LM_METAL_RAIL widened to the full pad width, the rail
+itself as narrow as it is") is applied to the drawn 155 um pad:
+- `make_pad_lohi.py 4 4` moves the VSS tap ring (COMP, p+, contacts, Metal1 of 3LM_METAL_RAIL) out to x -40 / 115,
+  with the same widths and heights. The inner sides at x 0 / 75 are gone. Metal3..Metal5 are not touched.
+- The cells are renamed (`gf180_cm_io__asig_in_wr4_4`, `3LM_METAL_RAIL_wr4_4`, ...) so that they cannot clash with
+  the PDK's or g1-pad-devices' cells.
+- Checks: `verification/pad_wr4_4/`.
+
 ## (superseded) First fit check, 75 um pad
 
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l2-input-pad`, 2026-12-01 18:05 UTC.
