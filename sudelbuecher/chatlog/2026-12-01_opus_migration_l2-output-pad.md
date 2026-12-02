@@ -8,7 +8,7 @@ Session `session_01XU3KH8goWzmPrLvQxZr794`, Claude (configured model `not stated
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 12:20; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 15:43; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -9756,7 +9756,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; git pu
 
 </details>
 
-*[Push notes, outputs and chat log (in the cloud container).]*
+*[Push notes, outputs and chat log (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -9776,6 +9776,691 @@ python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-u
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher 2>/dev/null && break; sleep $((i*3)); done; git ls-remote origin sudel_buecher | cut -c1-8; git rev-parse --short=8 HEAD
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The output pad's 17 ISOSUB regions now sit in a subcell, so the harness's final GDS step should keep its DVSS isolation instead of dropping it. The fix is pushed to `claude/l2-output-pad` at `365d0c4`.
+
+**What changed:** the regions (10,188 µm² in total) are in a new cell, `gf180mcu_IOPadDiff2Single_isosub`, placed at the origin. The top cell itself holds no 23/5 shapes any more; its children are the pad cell and that new cell. The build does this when it finalizes the cell hierarchy, so a rebuild reproduces it.
+
+**Checks after the rebuild:**
+
+| Check | Result |
+|---|---|
+| Flattened geometry vs `migration` | identical on all 35 layers; labels identical |
+| DRC | only the die coverage/fill rules |
+| Connectivity | no opens, no shorts |
+| Magic/netgen LVS, DVSS separate | match |
+| Layout reference vs schematic | match |
+| ESD contact check | pass |
+| PDK cells | identical to the PDK |
+| Fork edge check | ok |
+
+I've told the coordinator and h-harness. The run log entry and a fresh chat-log export are on `sudel_buecher` at `047ee74`, and I'm standing by.
+
+## Turn 15 — 2026-12-02 13:13
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+h-harness has withdrawn the ISOSUB finding: it had checked an out-of-date copy of the chip GDS, and the harness does keep 23/5 shapes in a pad's top cell. The coordinator says the subcell move I made can stay, since the geometry is identical and it does no harm. Nothing else is needed from me; the last pushed state is `365d0c4` on `claude/l2-output-pad`, and I'm standing by.
+
+## Turn 16 — 2026-12-02 15:32
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+## Turn 17 — 2026-12-02 15:33
+
+**Assistant:**
+
+*[The context was compacted automatically at 15:33. The record of this turn up to that point was replaced by a summary, which is not exported; the turn continues below.]*
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Check repo state and read the updated common rules (in the cloud container; 82 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head; git log --oneline -1; git fetch origin migration 2>&1 | tail -1; git show FETCH_HEAD:docs/launch/COMMON_RULES.md | sed -n '1,80p'
+```
+
+</details>
+
+*[Read the rest of the common rules and new migration commits (in the cloud container; 113 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:docs/launch/COMMON_RULES.md | sed -n '80,200p'; git log --oneline 5457876..03c82de | head -20
+```
+
+</details>
+
+*[Read the pad free-room document (in the cloud container; 120 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md | head -120
+```
+
+</details>
+
+*[Show the source top netlist of the output pad (in the cloud container; 79 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/gf180mcu_IOPadDiff2Single/netlist/source/ && sed -n '1,200p' macros/gf180mcu_IOPadDiff2Single/netlist/source/gf180mcu_IOPadDiff2Single.spice
+```
+
+</details>
+
+Coordinator asked (2 Dec 15:30 UTC) for a proposal to return the output pad to the standard 75 µm gutted pad. I'm now measuring the blocks' drawn areas and the pad's free room to write it.
+
+*[Show the front-end and bias-tree source netlists (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '1,200p' macros/gf180mcu_IOPadDiff2Single/netlist/source/d2s_mpdda_pd.spice | grep -v '^\*' | head -80; echo ----; grep -v '^\*' macros/gf180mcu_IOPadDiff2Single/netlist/source/bias_tree_pd.spice | head -40
+```
+
+</details>
+
+*[Measure bounding boxes of all layout primitives (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls layout/klayout/prims/ | head -60; python3 - <<'EOF'
+import klayout.db as db, glob, os
+d="layout/klayout/prims"
+for f in sorted(glob.glob(d+"/*.gds*")):
+    ly=db.Layout(); ly.read(f)
+    for c in ly.top_cells():
+        b=c.dbbox()
+        print(f"{os.path.basename(f):40s} {c.name:32s} {b.width():7.2f} x {b.height():7.2f} = {b.width()*b.height():8.1f}")
+EOF
+```
+
+</details>
+
+*[Locate the primitives folder (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "CELLDIR\|PAD_GDS" scripts/l2_output_pad/build_wide.py | head; ls macros/gf180mcu_IOPadDiff2Single/layout/klayout/ | head -50
+```
+
+</details>
+
+*[Measure bounding boxes of the output pad primitives (in the cloud container; 73 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '20,72p' scripts/l2_output_pad/build_wide.py; python3 - <<'EOF'
+import klayout.db as db, glob, os
+d="macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims"
+for f in sorted(glob.glob(d+"/*.gds*")):
+    ly=db.Layout(); ly.read(f)
+    for c in ly.top_cells():
+        b=c.dbbox()
+        print(f"{os.path.basename(f):36s} {c.name:30s} {b.width():7.2f} x {b.height():7.2f} = {b.width()*b.height():8.1f}")
+EOF
+```
+
+</details>
+
+*[Measure the remaining primitives from l1 libraries (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db, os
+for f in ["macros/passives/layout/gds/deg_r4_ab.gds","macros/nmos_primitives/layout/gds/nsink_d2s_pad.gds","macros/nmos_primitives/layout/gds/nmirror_tree_pad.gds","macros/nmos_primitives/layout/gds/nab_d2s_pad.gds","macros/l1_pmos_primitives/layout/pmos_d2s_bias_tails.gds","macros/l1_pmos_primitives/layout/pmos_d2s_classab_tubs.gds","macros/l1_pmos_primitives/layout/pmos_d2s_load_cascodes.gds","macros/l1_pmos_primitives/layout/pmos_d2s_loads.gds","macros/glue/std_inv_2/layout/std_inv_2.gds"]:
+    if not os.path.exists(f): print("missing",f); continue
+    ly=db.Layout(); ly.read(f)
+    c=ly.top_cells()[0]; b=c.dbbox()
+    print(f"{c.name:30s} {b.width():7.2f} x {b.height():7.2f} = {b.width()*b.height():8.1f}")
+EOF
+grep -n '"nab_d2s_pad"\|"pmos_d2s_load_cascodes"\|"pmos_d2s_loads"\|"d2s_cma"\|"d2s_rsa"\|"d2s_dio"' scripts/l2_output_pad/build_pad.py | head
+```
+
+</details>
+
+*[Read the standard-pad placement in build_pad.py (in the cloud container; 101 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '20,120p' scripts/l2_output_pad/build_pad.py
+```
+
+</details>
+
+Still on the coordinator's proposal: measured all primitive areas; now checking the earlier 75 µm floorplan (in `build_pad.py`) to see what it already proved fits.
+
+*[Check history of the 75 um floorplan and the runlog (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline --follow scripts/l2_output_pad/build_pad.py | tail -8; ls /home/user/sudel/sudelbuecher/logs/migration/l2-output-pad/ 2>/dev/null | head -30; grep -n "75 um\|fit\|split\|d2s_frontend" /home/user/sudel/sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md | head -40
+```
+
+</details>
+
+*[Read the earlier split analysis and simulation results (in the cloud container; 74 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher/logs/migration/l2-output-pad/ && sed -n '1,30p' RUNLOG.md; cat sim_split_vs_source_tt.txt | head -40; cd /home/user/gf180_cm_ip__single2diff2single && ls netlist/split macros/gf180mcu_IOPadDiff2Single/netlist/split 2>/dev/null; git show 0165632 --stat | head -30
+```
+
+</details>
+
+*[Inspect the earlier split netlists and rerun the area budget (in the cloud container; 71 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=macros/gf180mcu_IOPadDiff2Single/netlist/split; head -30 $D/d2s_pad_c.spice; echo ...; grep -n "^\.subckt\|^X" $D/d2s_frontend.spice $D/gf180mcu_IOPadDiff2Single_split.spice | head -60; ls scripts/l2_output_pad/area_budget.py && python3 scripts/l2_output_pad/area_budget.py 2>&1 | tail -40
+```
+
+</details>
+
+*[Read the change-of-course commit on migration (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show 03c82de --stat; git show 03c82de -- docs/launch/STATUS.md 2>/dev/null | head -80
+```
+
+</details>
+
+*[Read the status change and look for slot/pad interface notes (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show 03c82de -- docs/migration/coordinator/STATUS.md | sed -n '1,40p'; git show origin/migration:docs/migration/coordinator/STATUS.md | grep -n -i "slot\b\|core-side\|pin\|distance\|route" | head -30
+```
+
+</details>
+
+*[Read the earlier split discussion in coordinator status (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/coordinator/STATUS.md | sed -n '78,108p'
+```
+
+</details>
+
+Writing the partition proposal next; first one quick lookup of how far the pad sits from slot 16 (sets the line lengths for the crossing signals).
+
+*[Look for slot-to-pad routing distance in the slot interface doc (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/g2-slot/INTERFACE.md 2>/dev/null | grep -n -i "length\|distance\| um\b\|route\|pad position\|x =\|mm" | head -30
+```
+
+</details>
+
+*[Check time and harness config for pad/slot positions (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date -u +%H:%M; cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza 2>/dev/null && git --no-optional-locks log --oneline -1 && grep -rn -i "asig_out\|IOPadDiff2Single\|slot_16\|slot16" config.txt scripts/*.py 2>/dev/null | head -15
+```
+
+</details>
+
+*[Read harness config for slot and pad placement (in the cloud container; 99 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && sed -n '1,70p' config.txt | grep -v "^#\s*$" | head -50; sed -n '140,200p' config.txt
+```
+
+</details>
+
+*[Find slot 16 placement in harness magic views (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && ls; grep -ln "slot16_wrapper" magic/*.mag 2>/dev/null | head; grep -n -A3 "use slot16_wrapper" magic/*.mag 2>/dev/null | head -12
+```
+
+</details>
+
+*[Find the custom pad placements in the chip frame (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && grep -n -B1 -A3 "^use gf180_cm_io__asig\|^use .*asig_out\|^use .*asig_in" magic/chipalooza_frame.mag | head -20; grep -n "s16_an" magic/chipalooza_frame.mag | head -10
+```
+
+</details>
+
+*[List harness magic files and search for slot 16 pads (in the cloud container; 46 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && ls magic | head -40; grep -ln "s16_an" magic/*.mag def/* 2>/dev/null | head
+```
+
+</details>
+
+Getting the pad-to-slot distance from the harness views (one more lookup), then writing the proposal.
+
+*[Locate s16_an pin labels in the harness views (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && grep -n "s16_an" magic/slot16_wrapper.mag | head -4; grep -n "s16_an" magic/chipalooza_frame_wrapper.mag magic/padframe_pins.mag | head -6; grep -n -A3 "^use chipalooza_frame \|^use gf180mcu_padframe \|^use chipalooza_frame_wrapper " magic/gf180mcu_ocd_chipalooza.mag | head -12
+```
+
+</details>
+
+*[Find custom pad instances in the padframe (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && grep -n -A2 "^use gf180_cm_io\|^use gf180mcu_ocd_io__asig_5p0" magic/gf180mcu_padframe.mag | grep -A2 "cm_io" | head -12; grep -n "s16_an_1" magic/chipalooza_frame_wrapper.mag | head -3
+```
+
+</details>
+
+*[List the output pad's core-side pins as the harness has them (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && grep -o "s16_an_1_[a-z0-9_]*" magic/chipalooza_frame_wrapper.mag | sort -u | tr '\n' ' '; echo; grep -n "s16_an_1" magic/slot16_wrapper.mag | awk '{print $4*0.005, $NF}'; cat custom_pads/gf180_cm_io/verilog/*asig_out*.v 2>/dev/null | head -30; git --no-optional-locks log --oneline -3 -- custom_pads/gf180_cm_io/verilog
+```
+
+</details>
+
+*[Read the custom output pad's Verilog in the harness (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && ls custom_pads custom_pads/* | head -20; grep -rn "module gf180_cm_io__asig_out" -A12 custom_pads 2>/dev/null | head -20
+```
+
+</details>
+
+*[Check supply mapping between pad ring and slot (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:docs/migration/g2-slot/INTERFACE.md | sed -n '12,26p' | cut -c1-400
+```
+
+</details>
+
+*[Read the I_Q trace results for replica currents (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat docs/migration/l2-output-pad/results/iq_trace_tt.txt | head -40; ls scripts/l2_output_pad/ | head -40
+```
+
+</details>
+
+Found the key constraint (the harness gives the output pad exactly 6 core-side pins). Getting the DC currents of the nets that would cross, then writing the proposal.
+
+*[Read the I_Q trace script to reuse its testbench (in the cloud container; 73 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '1,80p' scripts/l2_output_pad/iq_trace.py
+```
+
+</details>
+
+*[Run operating point for crossing-net voltages and currents (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; cat > $S/xing_op.py <<'EOF'
+import os, re, sys
+sys.path.insert(0, "/home/user/gf180_cm_ip__single2diff2single/scripts/l2_output_pad")
+import sim_extracted as X
+S = X.S
+for vdd in (3.0, 3.3, 5.5):
+    deck = S.head("typical", "typical", 27) + S.bench(vdd) + """
+RL pad vref 1k
+.control
+op
+print v(x1.a) v(x1.b) v(x1.dabp) v(x1.dabn) v(x1.ana) v(x1.vabp) v(x1.vabn) v(x1.vcn2) v(x1.en_hvd) v(x1.en_bd) > op.txt
+print @m.x1.xd.xrp2.m0[id] @m.x1.xd.xrn2.m0[id] @m.x1.xd.xabp.m0[id] @m.x1.xd.xabn.m0[id] >> op.txt
+.endc
+.end
+"""
+    d, out = S.run(deck, "xop")
+    print("DVDD", vdd, open(os.path.join(d, "op.txt")).read().replace("\n", " | "))
+EOF
+timeout 600 python3 $S/xing_op.py 2>&1 | tail -8
+```
+
+</details>
+
+*[Read the output pad pin rectangles from the harness LEF (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date -u +%H:%M; cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && awk '/MACRO gf180_cm_io__asig_out/,/END gf180_cm_io__asig_out/' custom_pads/gf180_cm_io/lef/*.lef | grep -A6 "PIN \(vinp\|en_3v3_b\)" | grep -i "PIN\|RECT" | head -6; git --no-optional-locks branch -a | head
+```
+
+</details>
+
+*[Check how sim_split measures phase margin (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def \|PM\|DUT_FILES\|argv" scripts/l2_output_pad/sim_split.py | head -30
+```
+
+</details>
+
+*[Read the split simulation run function (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '25,75p' scripts/l2_output_pad/sim_split.py
+```
+
+</details>
+
+*[Inspect the loop-gain fixture used by the simulations (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "S = \|^import\|sys.path" scripts/l2_output_pad/sim_extracted.py | head; python3 - <<'EOF' 2>&1 | head -40
+import sys; sys.path.insert(0,"scripts/l2_output_pad")
+import sim_extracted as X, inspect
+S=X.S
+print(S.__file__); print(S.DUT_FILES)
+print(inspect.getsource(S.fixture_loop))
+EOF
+```
+
+</details>
+
+Running a quick loop-stability check with line parasitics on the crossing nets (a, b, dabp, dabn, vfb), then writing it up.
+
+*[Simulate loop stability with crossing-line parasitics (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; export USER=root; SC=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; cat > $SC/xing_stab.py <<'EOF'
+import os, re, sys, shutil, tempfile
+R = "/home/user/gf180_cm_ip__single2diff2single"
+sys.path.insert(0, R + "/scripts/l2_output_pad")
+import sim_extracted as X
+S = X.S
+src0 = S.SRC
+def variant(cl, rl, cc):
+    d = tempfile.mkdtemp(prefix="xing_")
+    for f in os.listdir(src0):
+        shutil.copy(os.path.join(src0, f), d)
+    p = os.path.join(d, "gf180mcu_IOPadDiff2Single.spice")
+    t = open(p).read()
+    if cl is not None:
+        t = t.replace("Xpad pad ana b b dabn b b b b a a a dabp a a a a",
+                      "Xpad pad ana_p b_p b_p dabn_p b_p b_p b_p b_p a_p a_p a_p dabp_p a_p a_p a_p a_p")
+        t = t.replace("XCMA a pa", "XCMA a_p pa").replace("XCMB pb b", "XCMB pb b_p")
+        lines = []
+        for n in ("a", "b", "dabp", "dabn", "ana"):
+            lines += [f"RLN_{n} {n} {n}_p {rl}", f"CLA_{n} {n} DVSS {cl/2}", f"CLB_{n} {n}_p DVSS {cl/2}"]
+        lines += [f"CCAB1 a_p dabp_p {cc}", f"CCAB2 b dabp {cc}", f"CCAB3 b_p dabn_p {cc}"]
+        t = t.replace("\n.ends gf180mcu_IOPadDiff2Single", "\n" + "\n".join(lines) + "\n.ends gf180mcu_IOPadDiff2Single")
+    open(p, "w").write(t)
+    return d
+for tag, cl, rl, cc in (("no lines", None, 0, 0), ("200 um lines: 40 fF, 50 Ohm, 5 fF coupling", 40e-15, 50, 5e-15),
+                        ("800 um lines: 160 fF, 200 Ohm, 20 fF coupling", 160e-15, 200, 20e-15)):
+    S.SRC = variant(cl, rl, cc)
+    for v in (3.0, 5.5):
+        r = S.dc(vdd=v); r.update(S.loop(vdd=v)); r.update(S.acl(vdd=v))
+        if "error" in r:
+            print(tag, v, "ERROR", str(r.get("error"))[:300]); continue
+        print(f"{tag} | {v} V | gain {r['gain']:.4f} | iq {r['iq_p']*1e6:.0f} uA | T0 {r['T0_db']:.1f} dB | fc {r['fc']/1e6:.2f} MHz | PM {r['pm']:.1f} deg | bw {r['bw']/1e6:.2f} MHz", flush=True)
+EOF
+timeout 1500 python3 $SC/xing_stab.py 2>&1 | tail -12
+```
+
+</details>
+
+*[Check how the sim library resolves netlist files (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "DUT_FILES\|SRC" macros/gf180mcu_IOPadDiff2Single/scripts/d2s_sim.py | head -12
+```
+
+</details>
+
+While the stability run finishes, I'm writing the proposal file.
+
+*[Check time and interim stability results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date -u +%H:%M; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/bmz9kylva.output
+```
+
+</details>
+
+*[Wrote PARTITION_75UM.md (in the cloud container; 1 lines of output).]*
+
+*[Check stability simulation progress (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date -u +%H:%M; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/bmz9kylva.output
+```
+
+</details>
+
+*[Save the line-parasitics simulation script into the repo (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SC=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; { printf '#!/usr/bin/env python3\n# SPDX-FileCopyrightText: 2026 Christoph Maier\n# SPDX-License-Identifier: Apache-2.0\n"""Partition proposal for the 75 um pad (docs/migration/l2-output-pad/PARTITION_75UM.md, cut G): the source netlist with a\npi line (C/2 to DVSS at each end, series R) on each net that would cross pad <-> slot (a, b, dabp, dabn, vfb = ana) and\nneighbour coupling; loop gain, phase margin and closed-loop bandwidth at typical, 27 C, 3.0 and 5.5 V.\n\n    python3 scripts/l2_output_pad/sim_partition_lines.py  ->  stdout (docs/migration/l2-output-pad/results/partition_lines_tt.txt)\n"""\n'; sed '1,0d' $SC/xing_stab.py; } > scripts/l2_output_pad/sim_partition_lines.py; sed -i 's|The script is `PARTITION_75UM_stab.py` next to this file.|Script: `scripts/l2_output_pad/sim_partition_lines.py`.|' docs/migration/l2-output-pad/PARTITION_75UM.md; head -12 scripts/l2_output_pad/sim_partition_lines.py; python3 -c "import ast;ast.parse(open('scripts/l2_output_pad/sim_partition_lines.py').read())" && echo ok
+```
+
+</details>
+
+*[Restore the import line in the saved script (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's|^R = "/home/user/gf180_cm_ip__single2diff2single"$|import os, shutil, sys, tempfile\nR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))|' scripts/l2_output_pad/sim_partition_lines.py && sed -n '9,14p' scripts/l2_output_pad/sim_partition_lines.py; python3 -c "import ast;ast.parse(open('scripts/l2_output_pad/sim_partition_lines.py').read())" && echo ok; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/bmz9kylva.output
+```
+
+</details>
+
+*[Check notes worktree state and runlog tail (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head -5; git log --oneline -1; tail -15 sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md
+```
+
+</details>
+
+The partition proposal is written; waiting on the stability simulation with line parasitics before pushing it and replying to the coordinator.
+
+*[Called ToolSearch (0 lines of output).  
+Called Monitor (1 lines of output).]*
+
+*[Check that simulations are running (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ps aux | grep -c "[n]gspice"; date -u +%H:%M
+```
+
+</details>
+
+The line-parasitics simulation is still running. I'll finish the write-up and reply to the coordinator when its results arrive.
+
+*[Commit and push the partition proposal (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add docs/migration/l2-output-pad/PARTITION_75UM.md scripts/l2_output_pad/sim_partition_lines.py && git commit -q -m "l2-output-pad: partition proposal for the standard 75 um pad (cut at the output gates, 6 harness pins); line-parasitics sim script
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -u origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git status --short | head
+```
+
+</details>
+
+Pushed the proposal to `claude/l2-output-pad`. Its section 6 (the stability results) gets filled in once the simulation reports.
+
+## Turn 18 — 2026-12-02 15:43
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).  
+Called ToolSearch (0 lines of output).  
+Called TaskStop (1 lines of output).  
+Called TaskStop (1 lines of output).]*
+
+*[Stop simulations and mark the proposal as stopped (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f xing_stab.py; pkill -f "ngspice.*xing" ; sleep 1; pgrep -fa "xing_stab|ngspice" | head -3; cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p = "docs/migration/l2-output-pad/PARTITION_75UM.md"
+t = open(p).read()
+t = t.replace("[I] = inferred, [U] = unverified.\n",
+  "[I] = inferred, [U] = unverified.\n\n**Status: stopped unfinished (coordinator, 2 Dec 14:41 UTC).** The owner changed the plan again: the wide pads'\n"
+  "circuits may move into the slot whole. This file is kept as it stood. The pin and geometry findings of section 0,\n"
+  "and risks 3 and 4 of section 5, also apply to that plan, because the output transistors are the pad's own.\n", 1)
+t = t.replace("Results:\nsee section 6.", "Not finished; see section 6.")
+t = t.replace("Simulated\n   results are in section 6.", "Not simulated\n   (section 6).")
+t = t.replace("27 C. Output: `results/partition_lines_tt.txt`.\n\n(see results file)\n",
+  "27 C.\n\n**Not finished.** The run was stopped when the plan changed. There are no results and no output file.\n")
+open(p, "w").write(t)
+EOF
+grep -n "Status: stopped\|Not finished\|Not simulated" docs/migration/l2-output-pad/PARTITION_75UM.md
+```
+
+</details>
+
+*[Commit and push the stopped proposal (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A docs/migration/l2-output-pad/PARTITION_75UM.md && git commit -q -m "l2-output-pad: 75 um partition proposal stopped as is (plan changed by the owner); line sim not finished
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -u origin claude/l2-output-pad 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -2; git status --short | head -3
+```
+
+</details>
+
+*[Write runlog, export chat log, push notes branch (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md <<'EOF'
+
+## 2026-12-02 14:33-14:45: 75 um partition proposal (stopped)
+
+- Coordinator, after the owner's change of course (COMMON_RULES section 2 on `migration` @ `03c82de`: standard 75 um pads,
+  no harness changes): asked for a partition proposal. Wrote `docs/migration/l2-output-pad/PARTITION_75UM.md` (design
+  branch `2e49c1f`).
+- Findings:
+  - The harness gives the output pad exactly 6 core-side pins: `vinp vinn vref iref en_3v3 en_3v3_b`. Source: harness
+    fork `wide-custom-pads-cm` @ `ba94c12`, the pad's Verilog, LEF (Metal2 at x 20..45 um) and `slot16_wrapper.mag`
+    (slot y 117..142 um).
+  - The pad's core edge faces slot 16's left edge directly (frame x 350 / 349.76 um).
+  - Blocks' drawn areas: 16354 um2 in total.
+  - Only a cut at the output gates fits 6 nets: `a`, `b`, `dabp`, `dabn`, `vfb`, `en_hvd`. Kept in the pad: Miller
+    capacitors with the 2 kOhm stages, plus clamps SA / SB with a local pull-down and inverter (about 2100 um2).
+  - Risk: with the slot's 5 V gated off, SA holds `a` at DVDD and back-powers the slot through PCR's drain-well diode.
+  - DC values of the crossing nets: operating point at typical.
+- 14:41 coordinator: the plan changed again (circuits may move into the slot whole); proposal stopped. The
+  line-parasitics stability run (`scripts/l2_output_pad/sim_partition_lines.py`) was killed before it gave results. The
+  file is marked "stopped unfinished" (design branch `4ebc534`).
+EOF
+J=$(ls -t /root/.claude/projects/*/*.jsonl | head -1); echo $J; python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -2; git add sudelbuecher/logs/migration/l2-output-pad/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG (75 um partition proposal, stopped), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git log --oneline -1; git status --short | head -3
 ```
 
 </details>

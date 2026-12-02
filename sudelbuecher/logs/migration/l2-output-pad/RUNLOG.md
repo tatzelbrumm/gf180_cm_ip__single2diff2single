@@ -125,3 +125,22 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   `migration` (8609e34) empty on all 35 layers, texts identical, no 23/5 in the top cell; DRC coverage only,
   connectivity clean, Magic/netgen LVS (DVSS separate) match, lvs_equiv match, ESD contacts pass, PDK cells SAME, edge
   check ok. Design branch 365d0c4.
+
+## 2026-12-02 14:33-14:45: 75 um partition proposal (stopped)
+
+- Coordinator, after the owner's change of course (COMMON_RULES section 2 on `migration` @ `03c82de`: standard 75 um pads,
+  no harness changes): asked for a partition proposal. Wrote `docs/migration/l2-output-pad/PARTITION_75UM.md` (design
+  branch `2e49c1f`).
+- Findings:
+  - The harness gives the output pad exactly 6 core-side pins: `vinp vinn vref iref en_3v3 en_3v3_b`. Source: harness
+    fork `wide-custom-pads-cm` @ `ba94c12`, the pad's Verilog, LEF (Metal2 at x 20..45 um) and `slot16_wrapper.mag`
+    (slot y 117..142 um).
+  - The pad's core edge faces slot 16's left edge directly (frame x 350 / 349.76 um).
+  - Blocks' drawn areas: 16354 um2 in total.
+  - Only a cut at the output gates fits 6 nets: `a`, `b`, `dabp`, `dabn`, `vfb`, `en_hvd`. Kept in the pad: Miller
+    capacitors with the 2 kOhm stages, plus clamps SA / SB with a local pull-down and inverter (about 2100 um2).
+  - Risk: with the slot's 5 V gated off, SA holds `a` at DVDD and back-powers the slot through PCR's drain-well diode.
+  - DC values of the crossing nets: operating point at typical.
+- 14:41 coordinator: the plan changed again (circuits may move into the slot whole); proposal stopped. The
+  line-parasitics stability run (`scripts/l2_output_pad/sim_partition_lines.py`) was killed before it gave results. The
+  file is marked "stopped unfinished" (design branch `4ebc534`).
