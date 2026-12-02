@@ -121,3 +121,12 @@ Coordinator check: no geometry change against the 04:25-accepted layout (XOR emp
 boundaries lay inside the kept one), one top cell; the fork's edge check (`wide-custom-pads-cm`,
 `custom_pads/tools/pad_edge_check.py --pins --absorb 4,4`) gives EDGE_SUMMARY ok with 2 warnings (Metal2 tap straps
 absent at the wide edges, as in the frame's rails-only stripe).
+
+## 2026-12-02 05:58 UTC: l1-logic-macros, fail-safe shifter `ls_up_fs` (`claude/l1-logic-macros`, 2 Dec 05:39) — ACCEPTED, merged
+
+Rerun in a clean worktree: `python3 macros/glue/scripts/ls_up_fs_layout.py` (XOR 0 against the committed GDS);
+`make magic-drc magic-lvs klayout-drc klayout-lvs` in `macros/glue/ls_up_fs`: Magic DRC COUNT 0, KLayout DRC 0 items,
+netgen "Circuits match uniquely", KLayout "Netlists match"; `testbenches/spice/run_lsfs.py`: results file identical
+to the committed `testbenches/spice/results/ls_up_fs.md` (power-up peak <= 0.28 V, disable delay <= 5.6 ns, enabled
+vddh current <= 581 nA at 5.5 V, disabled <= 116 pA). Earlier version (single input) rejected by the coordinator's
+rerun at 04:55: 2.2 V power-up glitch, 1.39 us disable delay. Enabled-state current: limit proposal in LIMIT_CHANGES.
