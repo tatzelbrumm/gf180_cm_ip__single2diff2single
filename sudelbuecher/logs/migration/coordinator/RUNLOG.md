@@ -169,3 +169,8 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   (chipalooza_artifacts_run6 4009a1d, custom_padframe_run6_tree 5e794c0, chipalooza_logs 07da7d2); lvs-top,
   padframe, frame and verilog LVS identical to run 5; drc-final running. g1-test-decks fix 6b5a4d9 (double load
   scaling, abstol/gmin): rerun of all decks running for acceptance.
+- 02:00 to 02:55: CHANGED_BUILD_FILES.md on fork branches wide-custom-pads and wide-custom-pads-cm (one table each,
+  no hashes). Run 6 final pushed (branches; the tag push is refused by policy, owner tags). Owner: fold the new
+  Python/Tcl files into Tim's existing build files and make targets, use Tim's custom pad support: sent to
+  padframe-fillers for after 03:00. Output pad I_Q with the real OA reference inside the limits (no change).
+  Layout rules for finalizing (klayout/ vs gds/, 5LM_METAL_RAIL widened) in L2_integration_TASK.md (90cef68).
