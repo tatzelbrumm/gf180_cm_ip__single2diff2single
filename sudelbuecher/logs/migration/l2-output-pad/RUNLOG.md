@@ -35,3 +35,31 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   L 0.55 instead of the 5 V cell's 0.6 / 0.5), two glue `std_inv_2` on VDD, LVS against that netlist, fail-safe rerun on the
   extracted pad (`sim_failsafe.py`). Placed at the top of EH; `en_3v3` reaches it along the core edge below a shortened `en_3v3_b`
   stub. Netlist in BACKANNOTATION.md.
+
+## 2026-12-02 (morning)
+
+- 03:16 coordinator: resume after the usage reset; finish routing, DRC, Magic/netgen LVS, push; then BACKANNOTATION.md;
+  do not finalize the pad cell form yet. Merged `migration`.
+- Metal3 crossings for eight bias / enable nets in the 1 um gaps between the rail bands (COMMON_RULES). check8: 3 nets
+  still open (l1, y, b). Cause: `d2s_ncasc2`'s Metal2 buses (two stacks of four, full width) are reachable only at their
+  ends, and the right end is a pocket closed by the pad's DVSS Metal2 strip (x 45.6-47.6, y 286-333) and the CDM block;
+  two crossing taps sat in it. Fix: hand pre-wire of the escapes (x, y left into EL; b, l1 right on Metal1 under the
+  DVSS strip; vbnc to a crossing at y 325.5), iref tap moved. check9: all nets routed.
+- check9 LVS mismatch. New `conn_check.py` (KLayout connectivity vs the router's terminals): DVDD open: the unit array
+  has no ring, its DVDD straps (Metal2) were never tapped -> Via2 from ring-less supply straps to the rails. Magic LVS
+  then showed node `a` missing one load-cascode drain: the a-bus pre-wire dropped every Metal2 `a` terminal below
+  y 209.7, which on the wide pad included the load cascodes in EH -> filter limited to the pad part. Magic joins DVSS and
+  VSS through the substrate (pad README) -> Magic LVS against a reference with DVSS named VSS; metal separation by
+  conn_check.
+- check10: LVS netlists match, pin matching failed: the new net labels (Metal2 label purpose) became ports in Magic ->
+  labels on the drawing layers. check11: DRC coverage rules only, conn clean, **LVS match**. Antenna deck 0 violations.
+  `lvs_equiv.py`: ni (internal to bias_tree_pd in the schematic) exposed as a port in the LVS copy, top parameters
+  substituted -> match uniquely; property difference TDN / SABN W 2 vs 1 um (nmisc_d2s_pad).
+- PEX + decks on the extracted netlist (typical): gain 0.5000, INL = source, BW 1.88 vs 2.00 MHz, I(DVDD) +29..32 uA.
+  Traced with the structural netlist: all of it is output-stage I_Q (+15 %), caused by BN (vbn diode in
+  nmirror_tree_pad) drawn as 4 x 1.5 um against the fold sinks' 4.5 um fingers; BN as one 6 um finger restores the
+  schematic's I_Q within 0.5 uA. BACKANNOTATION item 10. First criteria: headroom at 3.0 V = source (pad 0.038 ... 1.969
+  V linear); max 5.50 V on any device at 5.5 V; disabled pad pulled 0.57 / 0.65 V past a rail puts 6.07 / 6.15 V on the
+  pad's own output devices. ESD contact check pass (17100 contacts, XOR 0).
+- Outputs cited in SUMMARY.md copied here: check_all.log, sim_extracted_tt.txt, sim_stress_tt.txt, sim_failsafe_tt.txt,
+  esd_contacts.txt, iq_trace_tt.txt, pex_netcap.txt.
