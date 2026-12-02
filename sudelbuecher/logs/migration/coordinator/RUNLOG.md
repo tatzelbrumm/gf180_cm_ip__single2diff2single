@@ -174,3 +174,9 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   Python/Tcl files into Tim's existing build files and make targets, use Tim's custom pad support: sent to
   padframe-fillers for after 03:00. Output pad I_Q with the real OA reference inside the limits (no change).
   Layout rules for finalizing (klayout/ vs gds/, 5LM_METAL_RAIL widened) in L2_integration_TASK.md (90cef68).
+- 03:05: pushed padframe-fillers' fold commits (fork wide-custom-pads 54b2a33 -> d5634d0: only parse_config.py
+  changes, +189 lines, no new scripts or targets; wide-custom-pads-cm ae57686 -> fc7262a). Custom pads stay 75 x 350;
+  circuits extend under frame-placed rails-only stripes. Asked the owner: fold vs widened 5LM_METAL_RAIL.
+- 03:16 check-in (window reset 03:00): resumed l2-output-pad (finish routing / LVS, cell form on hold),
+  l2-slot (v4, hierarchy check, s16_bg), g2-input-pad (back-annotated schematics for the owner, cap timestep).
+  Still paused: l2-input-pad (stretto, after the cell-form answer), g2-output-pad, g2-slot, l1-logic-macros.
