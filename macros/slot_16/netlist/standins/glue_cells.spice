@@ -46,7 +46,7 @@ XM3 X A vdd vdd pfet_05v0 L=0.50u W=2.00u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u'
 XM4 X A vss vss nfet_05v0 L=0.60u W=1.00u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
 + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 .ends
-* ls_up_fs from branch claude/l1-logic-macros, macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice (not yet on migration), sha256 0cc6df19910921e1
+* ls_up_fs from macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice, sha256 0cc6df19910921e1
 .subckt ls_up_fs vddh vss in in_b out out_b
 XN1 x in vss vss nfet_06v0 W=1u L=1u nf=1
 XPL1 x vss l1 vddh pfet_06v0 W=0.5u L=20u nf=1
