@@ -244,3 +244,9 @@ Waiting for the owner: (1) go-ahead stock pads + compact re-layout, (2) CDM up-d
 | s16_bg | owner request in progress (l2-slot, l1-pmos-arrays, l1-nmos-arrays): common-gate transistors side by side with abutted gates |
 | Harness run 7 | aborted (wide-pad flow abandoned) |
 | Owner decisions open | pad strategy; level shifter; vcm; replica Ib; control currents; output offset sigma; disabled-pad overstress |
+
+**2026-12-02 19:15 UTC.** Owner: readable xschem sheets for the slot (g2-slot), input pad (g2-input-pad), output pad
+(g2-output-pad), plus the project top schematic `schematic/xschem/gf180_cm_ip__single2diff2single.sch` and
+testbenches in `testbenches/xschem/` (g2-slot, after its block sheets). Top-cell name conflict (CLAUDE.md section 1:
+`gf180_cm_ip__single2diff2single` vs harness `slot_16`): resolved by the owner by copying to the hand-over repository.
+l2-slot and l1-pmos-arrays on hold for the owner's review of the l1 arrays.
