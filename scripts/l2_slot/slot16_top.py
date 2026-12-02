@@ -168,6 +168,21 @@ def place_rbus(ly, top):
         r.insert(db.Box(um(xj - h), um(min(yr, yb) - h), um(xj + h), um(max(yr, yb) + h)))
         r.insert(db.Box(um(xj - h), um(yb - h), um(1270.5), um(yb + h)))
         top.shapes(m3).insert(r.merged())
+    # the cell's substrate ring to vss_5v0 in metal: Via1-Via3 stacks on its west-facing bar (slot y 206.6 after the
+    # rotation), a Metal4 bar along it and Metal4 up to the vss_5v0 strap (crossing the vdd_5v0 strap below it), Via4
+    yr = RBUS_T[1] - 0.8
+    xs4 = (1210.0, 1230.0)
+    for x in xs4:
+        for lay, hh in ((36, 0.2), (42, 0.2)):
+            top.shapes(ly.layer(lay, 0)).insert(db.Box(um(x - hh), um(yr - hh), um(x + hh), um(yr + hh)))
+        for lay in (35, 38, 40):
+            top.shapes(ly.layer(lay, 0)).insert(db.Box(um(x - 0.13), um(yr - 0.13), um(x + 0.13), um(yr + 0.13)))
+    m4 = db.Region()
+    m4.insert(db.Box(um(xs4[0] - 0.5), um(yr - 0.5), um(xs4[1] + 0.5), um(yr + 0.5)))
+    m4.insert(db.Box(um(xs4[1] - 0.5), um(yr - 0.5), um(xs4[1] + 0.5), um(VSS_STRAP_Y[1] - 1.0)))
+    top.shapes(ly.layer(46, 0)).insert(m4.merged())
+    yv = VSS_STRAP_Y[1] - 2.0
+    top.shapes(ly.layer(41, 0)).insert(db.Box(um(xs4[1] - 0.13), um(yv - 0.13), um(xs4[1] + 0.13), um(yv + 0.13)))
 
 
 def repin(ly, top):

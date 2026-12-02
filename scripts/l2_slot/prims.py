@@ -53,9 +53,21 @@ def fetch():
             with open(path(cell, kind), "wb") as f:
                 f.write(data)
         prov[cell] = {"commit": commit, "branch": branch, "gds": gpath.format(c=cell), "netlist": npath.format(c=cell)}
+    # generator sources at the same commits (extra_prims.py builds the extra cells with them)
+    import shutil
+    import tarfile
+    import io
+    for d, (commit, _, _, _), sub in (("src_pmos", PMOS, "scripts/primitives"), ("src_nmos", NMOS, "scripts/primitives"),
+                                      ("src_pass", PASS, "scripts/primitives/passives")):
+        tgt = os.path.join(CACHE, d)
+        shutil.rmtree(tgt, ignore_errors=True)
+        os.makedirs(tgt)
+        tar = subprocess.run(["git", "-C", ROOT, "archive", commit, sub], capture_output=True, check=True).stdout
+        tarfile.open(fileobj=io.BytesIO(tar)).extractall(tgt, filter="data")
+        prov[d] = {"commit": commit, "path": sub}
     with open(os.path.join(CACHE, "provenance.json"), "w") as f:
         json.dump(prov, f, indent=1)
-    print(f"fetched {len(LOCK)} primitives into {CACHE}")
+    print(f"fetched {len(LOCK)} primitives and the generator sources into {CACHE}")
 
 
 LABEL_LAYERS = {(34, 10): (34, 0), (36, 10): (36, 0), (42, 10): (42, 0)}

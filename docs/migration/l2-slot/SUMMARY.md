@@ -98,7 +98,9 @@ the box needs (38 % is free), so it was left for after the supply and control wi
   the channel to `s16_bg`'s `vss`; Metal5 `vss_5v0` strap y 372..380 down at x 689..697 (12 Via4 on the spine), `vdd_5v0`
   strap y 255..262 down at x 700.5..707.8 to a Via4 / Via3 landing in the channel; `iout1` / `iout2` on Metal1..3
   around `aloisius_art` (slot-level grid); RB0..RB3 (`l2s_rbus`) at (1199.6, 207.4) rotated, joined to the
-  `analog_bus` pins on Metal3; `capb_vref` at (269.93, 136.23), `capb_vcm` at (315.13, 148.23), rings strapped to
+  `analog_bus` pins on Metal3, its substrate ring tied to `vss_5v0` in metal (two Via1..Via3 stacks on the ring's
+  west bar at y 206.6, Metal4 x 1229.5..1230.5 up to the `vss_5v0` strap, one Via4 at y 378; it crosses the `vdd_5v0`
+  strap on Metal4 without a via); `capb_vref` at (269.93, 136.23), `capb_vcm` at (315.13, 148.23), rings strapped to
   the shield's bottom edge with Metal4.
 - The final export to `layout/gds/` is not done (reserved for the tapeout files; owner's rule 2026-12-02).
 
@@ -107,9 +109,8 @@ the box needs (38 % is free), so it was left for after the supply and control wi
 1. **Control row not drawn** (blocked on a gate-level `s16_mode` decoder of `macros/glue` cells and the choice between
    `sw_lvl_shift` and the fail-safe `ls_up_fs`); with it the pad nets `vcm`, `vref`, `en_3v3`, `en_3v3_b`, `outp`,
    `outn`, `vinp`, `vinn`, the slot sides of RB0..RB3, the `vdd_3v3` / `vss_3v3` supplies and the digital pins.
-2. RB0..RB3's substrate ring reaches `vss_5v0` through the substrate only (no current flows in it).
-3. Mismatch runs on the extracted netlists: not done.
-4. The output pad's pin positions are the dummy ones; when they are final, change `PAD_PINS` and rerun
+2. Mismatch runs on the extracted netlists: not done.
+3. The output pad's pin positions are the dummy ones; when they are final, change `PAD_PINS` and rerun
    `slot16_top.py`.
 
 ## 5. Files
@@ -118,7 +119,7 @@ the box needs (38 % is free), so it was left for after the supply and control wi
 | --- | --- |
 | block layouts | `macros/s16_core/layout/klayout/`, `macros/s16_bg/layout/klayout/`, `macros/slot_16/layout/klayout/` |
 | LVS references | `macros/s16_core/netlist/source/s16_core.cdl` / `.spice`, `macros/s16_bg/netlist/source/`, `macros/slot_16/netlist/source/s16_analog.*` |
-| scripts | `scripts/l2_slot/` (`prims.py`, `extra_prims.py`, `router.py`, `s16_core.py`, `s16_core_ref.py`, `s16_bg.py`, `slot16_top.py`, `drc.sh`, `lvs.sh`, `lvs_diff.py`, `check_box.py`, `tb_s16_core.py`) |
+| scripts | `scripts/l2_slot/` (`prims.py`, `extra_prims.py`, `router.py`, `s16_core.py`, `s16_core_ref.py`, `s16_bg.py`, `slot16_top.py`, `drc.sh`, `lvs.sh`, `lvs_diff.py`, `check_box.py`, `tb_s16_core.py`, `idd_split.py`, `tb_corners.py`) |
 | documents | `docs/migration/l2-slot/FLOORPLAN.md`, `BACKANNOTATION.md`, this file |
 | run log, tool logs | branch `sudel_buecher`, `sudelbuecher/logs/migration/l2-slot/` |
 
@@ -129,7 +130,9 @@ cd <repository root>; source .designinit; export USER=root; pip install --break-
 git clone https://github.com/tatzelbrumm/gf180_cm_slot16 /tmp/s16 && git -C /tmp/s16 checkout 0033b25
 # prims.py and the decks read pinned commits of other branches with `git show`: fetch them into the clone first
 git fetch origin claude/l1-pmos-arrays claude/l1-nmos-arrays claude/l1-passives claude/g2-slot
-python3 scripts/l2_slot/prims.py fetch                 # primitives at their pinned commits -> scripts/l2_slot/.cache
+python3 scripts/l2_slot/prims.py fetch                 # primitives at their pinned commits -> scripts/l2_slot/.cache,
+                                                       # and the L1 generator sources at the same commits (.cache/src_pmos,
+                                                       # src_nmos, src_pass; extra_prims.py needs them)
 python3 scripts/l2_slot/extra_prims.py                 # extra cells + their DRC / LVS
 python3 scripts/l2_slot/s16_core_ref.py                # LVS reference of s16_core
 python3 scripts/l2_slot/s16_core.py                    # s16_core layout ("failed": [])
