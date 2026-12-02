@@ -1,0 +1,19 @@
+# pexlincap enable_params per condition (run folder RUN_2026-12-02_05-30-11). Columns: run | corner_mos temp vdd | abort | t_on Vc_max Vc_min Vd_end Iio_on
+run_00 | ss -40 3.0  | doAnalyses: TRAN:  Timestep too small; time = 1.00027e-06, timestep = 3.73834e-20: cause unrecorded. | 0 0.000581169 -0.0329122
+run_01 | typical -40 3.0  | doAnalyses: TRAN:  Timestep too small; time = 1.00026e-06, timestep = 6.25e-21: trouble with node "vdvss#branch" | 0 5.23192 -74.0282
+run_02 | ff -40 3.0  | none | 7.77583E-07 1.89802 -16.941 0.500108 9.65367E-05
+run_03 | ss -40 5.5  | doAnalyses: TRAN:  Timestep too small; time = 1.00027e-06, timestep = 4.45653e-20: cause unrecorded. | 0 0.000572383 -0.020745
+run_04 | typical -40 5.5  | doAnalyses: TRAN:  Timestep too small; time = 1.00025e-06, timestep = 6.25e-21: trouble with node "pad" | 0 0.000633378 -73.9665
+run_05 | ff -40 5.5  | none | no data (run_05: stopped by hand after 22 min CPU)
+run_06 | ss 27 3.0  | doAnalyses: TRAN:  Timestep too small; time = 1.00031e-06, timestep = 6.25e-21: trouble with node "d.xdut.xpex.d2#internal" | 0 0.000712046 -11.6195
+run_07 | typical 27 3.0  | none | 7.90077E-07 0.265238 -2.0873 0.500187 9.5571E-05
+run_08 | ff 27 3.0  | none | 7.8437E-07 0.357343 -0.948427 0.50007 9.65805E-05
+run_09 | ss 27 5.5  | doAnalyses: TRAN:  Timestep too small; time = 1.00031e-06, timestep = 6.25e-21: trouble with node "d.xdut.xpex.d2#internal" | 0 0.000700158 -11.5884
+run_10 | typical 27 5.5  | none | 1.105E-06 2.03264 -2.09329 0.499726 0.000103541
+run_11 | ff 27 5.5  | none | 1.16039E-06 2.11589 -0.963402 0.499694 0.000105429
+run_12 | ss 125 3.0  | none | 8.275E-07 0.228738 -0.861902 0.500253 9.49796E-05
+run_13 | typical 125 3.0  | none | 8.20796E-07 0.32842 -0.885279 0.500075 9.58005E-05
+run_14 | ff 125 3.0  | none | 6.88112E-07 0.185682 -0.240883 0.50003 9.67393E-05
+run_15 | ss 125 5.5  | none | 1.0987E-06 1.97821 -0.910627 0.499817 0.00010118
+run_16 | typical 125 5.5  | none | 1.12945E-06 1.97703 -0.906947 0.499813 0.000102657
+run_17 | ff 125 5.5  | none | 8.53728E-07 0.454931 -0.0464925 0.499798 0.000104425

@@ -80,3 +80,18 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
 - Back-annotation of l2-input-pad (BACKANNOTATION.md) applied, sheets 8/8; wiring 170 fF / 52 fF in the benches.
   Typical checks in v5_backannotated/.
 - Deck rerun on design (full) and lincap (enable, tran) in progress.
+- 5 V INL check (v5_backannotated/inl_5v_check.txt): 6.0 / 6.4 mV over +-0.758 V at vcm 1.2 V (5.0 / 5.5 V), 0.11 /
+  0.13 mV over +-0.35 V; at vcm 1.6 V 0.2 mV. Limit question, sent to the coordinator.
+- pexlincap model (03ff971): extracted netlist with linear load caps.
+- Full design deck (--model design, all groups) stopped by the 2 h time limit inside enable_params (cap_nmos_06v0
+  stall); run folder RUN_2026-12-02_03-28-21, flow log deck_v5/design_full_run_stopped_flow.log (if present).
+- Deck rerun split (deck_v5/): design without enable/tran 447 s: 77 pass, 6 fail (INL 43.3 mV dc_3v3 at 3.0 V ss
+  -40 C; INL 19.9 mV dc_5v0 ss 125 C; window_3v3 / window_5v0 ends), 0 error. CM phase margin now 70.9 .. 79.2 deg
+  (cload fix). lincap enable+tran 69 s: 9 pass (t_on 0.96 .. 1.27 us, settle <= 328 ns, CM dev <= 46.2 mV of 50).
+- pexlincap: first run 4 s, all error: "device already exists" (linear cap named C4, taken by the extraction) ->
+  make_lincap.py names them Clin_*. Second run: tran 4 pass; enable 7 of 18 conditions without value (6 timestep
+  too small at t = 1.0003 us, one names d.xdut.xpex.d2#internal = CDM diode; ff -40 C 5.5 V stopped by hand after 22
+  min CPU). Finished ones: t_on 0.69 .. 1.16 us, Vc_min down to -16.9 V (not physical). deck_v5/pexlincap_enable.txt.
+- Fault group, fault 2: 1.6 .. 3.9 kA pad current = ideal pad source into the forward pad diode, DVDD 1 mOhm to 0 V.
+  Bench artifact, report-only row (deck_v5/fault_params_design.md).
+- Committed c62b1e6 (results design / lincap / pexlincap, SUMMARY.md deck section, README).
