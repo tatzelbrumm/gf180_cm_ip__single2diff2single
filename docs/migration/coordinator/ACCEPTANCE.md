@@ -249,3 +249,8 @@ MISMATCHES 0. Deck: 114 rows, 1 fail = mm offset 21.3 mV (statistical; LIMIT_CHA
 Coordinator rerun: `pdk_cells_check.py` PDK_CELLS SAME for the output pad and the input pad GDS; drawn-layer XOR
 against migration's output pad empty (only restored 36/10 texts in comp018green_esd_cdm differ); `lvs_equiv.py`
 "Circuits match uniquely".
+
+## 2026-12-02 11:30 UTC: l2-slot pin fix (`claude/l2-slot`, 2 Dec 10:52) — ACCEPTED, merged
+
+Coordinator rerun on the committed GDS: DRC 743 rules {}; check_box PASS; lvs_compare MATCH; lvs_equiv_all slot/ctrl
+MATCH, N1..N5 MISMATCH; `check_pad_pins.py` against h-harness's package slot_16.gds (claude/h-harness): PAD PINS PASS.
