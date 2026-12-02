@@ -24,8 +24,9 @@ PASS = ("a242703", "claude/l1-passives", "macros/passives/layout/gds/{c}.gds",
         "macros/passives/netlist/source/{c}.spice")
 # bandgap group with abutted gates (owner, 2 Dec 17:59 UTC, handed down to the L1 sessions): newer commits per cell
 NMOS_BG = ("69808bb", "claude/l1-nmos-arrays", NMOS[2], NMOS[3])
-# glue cells (l1-logic-macros, unchanged harness / PDK cells + ls_up_fs) for the control blocks
-GLUE = ("be8e28c", "migration", "macros/glue/{c}/layout/{c}.gds",
+# glue cells (l1-logic-macros, unchanged harness / PDK cells + ls_up_fs) for the control blocks; migration @ 2475ada6
+# (macros/glue identical to be8e28c, used before)
+GLUE = ("2475ada6", "migration", "macros/glue/{c}/layout/{c}.gds",
         "macros/glue/{c}/netlist/schematic/{c}_klayout.cdl")
 
 LOCK = {
@@ -43,7 +44,7 @@ LOCK = {
     "capb_cb": PASS, "rvcm": PASS, "capb_vcm": PASS, "capb_vref": PASS,
     # control: mode decoder gates, fail-safe shifters, 5 V inverters for en_3v3, switch matrix
     "std_inv_2": GLUE, "std_nand2_2": GLUE, "std_nor2_2": GLUE, "ls_up_fs": GLUE, "hv_inv_1": GLUE,
-    "analog_switch_small": GLUE, "xgate": GLUE,
+    "analog_switch_small": GLUE, "xgate": GLUE, "level_shift_5v": GLUE,
 }
 
 
