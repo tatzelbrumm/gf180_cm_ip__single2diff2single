@@ -67,10 +67,10 @@ Source: `macros/slot_16/verification/acceptance/roundtrip/results/ideal/summary.
 | 3.0 / 3.3 V | Round-trip gain | 0.999 / 0.999 / 0.999 | 0.0 % | 0.999 / 0.999 / 0.999 | 0.0 % |
 | 3.0 / 3.3 V | Round-trip bandwidth | 3.399 / 3.399 / 3.399 MHz | 0.0 % | 2.638 / 3.399 / 4.556 MHz | 56.4 % |
 | 3.0 / 3.3 V | Usable input swing (within 2 mV of the line) | 1.557 / 1.557 / 1.557 V | 0.0 % | 1.557 / 1.557 / 1.557 V | 0.0 % |
-| 3.0 / 3.3 V | Ring current, both pads | 360.077 / 360.08 / 360.083 uA | 0.0 % | 279.457 / 360.093 / 482.483 uA | 56.4 % |
+| 3.0 / 3.3 V | Ring current, both pads | 360.077 / 360.083 / 360.09 uA | 0.0 % | 279.457 / 360.094 / 482.49 uA | 56.4 % |
 | 3.0 / 3.3 V | Reference current itself | 5 / 5 / 5 uA | 0.0 % | 3.88 / 5 / 6.7 uA | 56.4 % |
 | 5.0 / 5.5 V | Round-trip gain | 0.999005 / 0.999005 / 0.999005 | 0.0 % | 0.999005 / 0.999005 / 0.999005 | 0.0 % |
 | 5.0 / 5.5 V | Round-trip bandwidth | 3.399 / 3.399 / 3.399 MHz | 0.0 % | 2.638 / 3.399 / 4.556 MHz | 56.4 % |
 | 5.0 / 5.5 V | Usable input swing (within 2 mV of the line) | 1.817 / 1.817 / 1.817 V | 0.0 % | 1.817 / 1.817 / 1.817 V | 0.0 % |
-| 5.0 / 5.5 V | Ring current, both pads | 360.002 / 360.002 / 360.002 uA | 0.0 % | 279.382 / 360.016 / 482.402 uA | 56.4 % |
+| 5.0 / 5.5 V | Ring current, both pads | 360.002 / 360.002 / 360.009 uA | 0.0 % | 279.382 / 360.016 / 482.409 uA | 56.4 % |
 | 5.0 / 5.5 V | Reference current itself | 5 / 5 / 5 uA | 0.0 % | 3.88 / 5 / 6.7 uA | 56.4 % |

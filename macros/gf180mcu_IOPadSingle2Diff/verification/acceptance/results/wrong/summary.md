@@ -50,14 +50,14 @@
 | Input noise density at 1 kHz | ngspice              | En_1k                |             any | 1.548 nV/rtHz |          any | 1.756 nV/rtHz | 1000 nV/rtHz | 2.022 nV/rtHz |   Pass ✅    |
 | Input noise density at 100 kHz | ngspice              | En_100k              |             any | 1.548 nV/rtHz |          any | 1.756 nV/rtHz |  250 nV/rtHz | 2.022 nV/rtHz |   Pass ✅    |
 | Differential output noise, 10 Hz - 10 MHz | ngspice              | Vn_out               |             any |   7.019 uV |          any |   7.964 uV |      1000 uV |   9.172 uV |   Pass ✅    |
-| Ring current, off    | ngspice              | Iio_pd               |             any |   1.000 nA |          any |   1.002 nA |      1000 nA |   1.012 nA |   Pass ✅    |
-| VDD current, off     | ngspice              | Icore_pd             |             any |   0.000 nA |          any |   0.000 nA |       100 nA |   0.000 nA |   Pass ✅    |
-| Pad leakage, off     | ngspice              | Ipad_pd              |         -100 nA |  -0.012 nA |          any |   0.000 nA |       100 nA |   0.012 nA |   Pass ✅    |
+| Ring current, off    | ngspice              | Iio_pd               |             any |   1.003 nA |          any |   1.005 nA |      1000 nA |   1.016 nA |   Pass ✅    |
+| VDD current, off     | ngspice              | Icore_pd             |             any |   0.003 nA |          any |   0.003 nA |       100 nA |   0.003 nA |   Pass ✅    |
+| Pad leakage, off     | ngspice              | Ipad_pd              |         -100 nA |  -0.012 nA |          any |   0.005 nA |       100 nA |   0.022 nA |   Pass ✅    |
 | Differential output, off | ngspice              | Vod_pd               |           -1 mV |   0.000 mV |          any |   0.000 mV |         1 mV |   0.000 mV |   Pass ✅    |
 | Output common mode - vcm, off | ngspice              | Voc_pd               |           -1 mV |  -0.000 mV |          any |  -0.000 mV |         1 mV |   0.000 mV |   Pass ✅    |
-| Ring current, off (PROPOSED 1 uA x 5.0/3.3) | ngspice              | Iio_pd               |             any |   1.000 nA |          any |   1.004 nA |      1515 nA |   1.015 nA |   Pass ✅    |
-| VDD current, off     | ngspice              | Icore_pd             |             any |   0.000 nA |          any |   0.000 nA |       100 nA |   0.000 nA |   Pass ✅    |
-| Pad leakage, off     | ngspice              | Ipad_pd              |         -100 nA |  -0.015 nA |          any |   0.000 nA |       100 nA |   0.015 nA |   Pass ✅    |
+| Ring current, off (PROPOSED 1 uA x 5.0/3.3) | ngspice              | Iio_pd               |             any |   1.005 nA |          any |   1.009 nA |      1515 nA |   1.020 nA |   Pass ✅    |
+| VDD current, off     | ngspice              | Icore_pd             |             any |   0.003 nA |          any |   0.003 nA |       100 nA |   0.003 nA |   Pass ✅    |
+| Pad leakage, off     | ngspice              | Ipad_pd              |         -100 nA |  -0.015 nA |          any |   0.008 nA |       100 nA |   0.031 nA |   Pass ✅    |
 | Differential output, off | ngspice              | Vod_pd               |           -1 mV |   0.000 mV |          any |   0.000 mV |         1 mV |   0.000 mV |   Pass ✅    |
 | Output common mode - vcm, off | ngspice              | Voc_pd               |           -1 mV |  -0.000 mV |          any |  -0.000 mV |         1 mV |   0.000 mV |   Pass ✅    |
 | Enable time          | ngspice              | t_on                 |             any |   1.861 us |          any |   1.861 us |         3 us |   1.861 us |   Pass ✅    |
