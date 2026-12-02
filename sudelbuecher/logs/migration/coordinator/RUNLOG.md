@@ -199,3 +199,55 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   disable delay 1.39 us vs 410 ns being fixed (complementary input accepted as fallback).
 - LIMIT_CHANGES for the owner: replica bias 35 uA typical / 46 uA corners; control vdd_3v3 static current when
   vdd_3v3 > vdd_5v0.
+
+## 2026-12-02 05:20–08:05 UTC
+
+- Merged after coordinator rerun: l1-logic-macros ls_up_fs (in/in_b; glitch <= 0.28 V, disable <= 5.6 ns), g2-slot
+  gate-level control (8 ls_up_fs, 10 xgates), g2-output-pad full deck (114 rows pass). Merge error: the g2-output-pad
+  merge commit carried conflict markers in 6 deck templates (commit -a during a conflicted merge); fixed in the next
+  commit with the session's versions; noted in ACCEPTANCE.md.
+- Decision point 06:00 report sent (STATUS.md table).
+- l2-output-pad: layout LVS match (110 dev); I_Q +15 % from narrow BN fingers -> l1-nmos-arrays redrew BN (2fb5dac).
+- l2-input-pad: extracted enable stall = testbench (ideal iref source to 13.5 kV) -> g1-test-decks clamp.
+- 06:34 usage limit stopped l2-output-pad and g1-test-decks; resumed 08:05.
+- l2-slot control row built from superseded glue/netlist: told to rebuild from migration.
+- Owner's address: full address only in the owner's own 2026-11-13 chat log (added 20 Nov); tonight's logs only had
+  search-pattern fragments, redacted at the tip; history rewrite is the owner's call.
+
+## 2026-12-02 08:05–09:20 UTC
+
+- Merged after rerun: g1-test-decks (iref clamp, fault through 1 kOhm, shared templates; then the fallback fix:
+  a failed measure never reads as the best case), g2-input-pad back-annotation + deck (86/92), the pads' and slot's
+  deck reruns (counts unchanged), l2-input-pad LVS-reference equivalence (68 = 68, EQUIV MATCH, negatives MISMATCH).
+- Found: l2-slot's LVS reference was written by its layout builder; its slot_16 had two wiring errors that LVS could not
+  see (output pad vref on vref instead of vcm; pull-down / dig_out hold nfets missing). The 05:10 acceptance of slot_16 /
+  s16_analog LVS is void as a design check; references now to be generated from the design netlists. The input pad's
+  reference was also hand-transcribed; now proven equivalent. Output pad already had lvs_equiv.py.
+- g1-test-decks: pad_ref_rb vcm limits to the coordinator window, round-trip design model, first-interval range edge.
+
+## 2026-12-02 09:20–11:20 UTC
+
+- Merged after rerun: g1-test-decks (vcm/vref interface windows in pad_ref_rb, round-trip design models 23/0,
+  edge interpolation); l2-slot complete slot_16 (control row, pad nets, pull-downs; references now in netlist/lvs/
+  after its write_ref had overwritten the design-netlist path; equivalence MATCH + 5 negatives; pin fix 0.015 um);
+  l2-output-pad final pad (155 um), PDK-cell copy fix, DVSS/VSS separation (ISOSUB); g2-output-pad back-annotation
+  1/2; l1-nmos-arrays BN fix.
+- Coordinator error: an ACCEPTANCE entry for l2-slot said "merged" before the merge (conflict); corrected in place.
+- Fork: new branches absorb-fill10 (one file vs Tim's main fd1c3ba) and absorb-fill10-example; plain-text examples
+  for the owner (unmodified config: generated files identical; absorb=4,4: only gen_padframe.tcl changes).
+- vref interface window set from the input pad's working range. Owner items: vcm constant vs rising, replica Ib,
+  control currents, output pad offset sigma 8.2 mV vs +-20 mV, 135 um pads.
+- h-harness run 7 restarted 11:06 UTC with both real pads (DVSS separate); drc-final ~15:40 UTC.
+
+## 2026-12-02 11:20–13:20 UTC
+
+- Merged after rerun: l2-output-pad ISOSUB sub-cell (h-harness's ISOSUB-loss finding later withdrawn: stale .gz).
+- Fork, new one-topic branches from Tim's main: magic-extract-locking ("locking disable" in magic/run_extract_*.sh;
+  extraction with both real pads needed > 1024 open files), gds-final-gzip-force (gzip -f in
+  run_gen_filled_final_gds.sh; a rerun kept the old final .gds.gz).
+- Run 7 stage 1 (GDS + LVS): pads and slot XOR 0 vs package, chip LVS 508 = 508 devices, both pads match at cell
+  level; drc-final since ~12:20, due ~16:50 UTC. Hand-off bundle for gf180_cm_slot16 (branch run7-real-pads) on
+  sudel_buecher for the owner.
+- Owner 12:30: no IHP-style emergency level shifters (ls_up_fs) in the glue logic; infrastructure shifters
+  (level_shift_5v, PDK lvlshift_up). COMMON_RULES updated; l1-logic-macros characterizes lvlshift_up, g2-slot
+  redesigns s16_ctrl; l2-slot relays out after that.

@@ -157,3 +157,15 @@ coordinator (d3d0896, d50e488).
 disable delay 3 ns (passes, was 1.39 us); vdd_3v3 static 1.16 uA fail unchanged (hv_inv_1, case 2); **new fail vdd_5v0
 static 2.32 uA (limit 364 nA)**: one ls_up_fs with in high draws 0.37 uA typ / 0.58 uA ff -40 C at 5.5 V (XN1 against the
 leaker chain), 4 shifters high when enabled. Cell bench agrees (476 nA at 5.0 V). Reported, limit not changed.
+
+**08:00 Accepted, cleanup.** Coordinator accepted the control by rerun (494bbee on migration) and moved both en_ctrl static
+rows to LIMIT_CHANGES (3 uA proposed for the enabled vdd_5v0 current); SUMMARY marks them "limit proposed, owner" (2808e20).
+l1-logic-macros offered a weaker leaker (options a/b); I recommended keeping the cell (3 % of the slot's enabled current,
+full fail-safe margin), coordinator: no circuit change. Merged migration (ls_up_fs now in macros/glue/ls_up_fs); glue include
+from there (sha 0cc6df19910921e1 unchanged), /var/tmp symbol path dropped; sheets 47 / 0 with the temp dir moved away (c01c63b).
+Standing by.
+
+**08:50 Deck fallback fix.** Merged migration (460b72b, g1-test-decks fallback fix). Reran en_ctrl and pad_ref_rb on the
+g2slot model: en_ctrl 12 / 3, rows identical; pad_ref_rb 38 / 7, same rows, values moved because the committed summary was
+stale (a8a66e1, before the vcm recentring and v4): vcm 1.088 .. 1.149 V. Round trip: no g2slot model (DUT = both pads).
+SUMMARY 4a and 7.2 (db161f0).

@@ -126,3 +126,80 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
   match. Pushed `2704d4f`.
 - Coordinator's request: `idd_split.py corners` (120 joint corners, 7.5 s): replica function 24.1..45.7 uA, above 35 uA
   at ff and hot corners; split deck's I(vdd) = extracted runs within 0.145 uA. Sent; pushed `f01c531`.
+
+## 2026-12-02 05:09 to 06:32 control row from g2-slot's netlist
+
+- g2-slot d3d0896: s16_ctrl with xgate x 10 (instead of analog_switch_small), ls_up_fs x 8, 22 gates, hv_inv_1 x 2.
+  s16_sw (analog_switch_small) retired. `s16_ctrl.py` expands the netlist (`git show`) to 42 glue-cell instances.
+- Block builds: first run: access failures on std-cell pins and xgate enable bars (Metal2 pad 0.4 on 0.28 bars came
+  within 0.23 of the neighbouring bars) -> no Metal2 pad on Metal2 pins. Then xgate pins walled in each other, routes
+  all on Metal3 (render of the area) -> one xgate row at 18 um, directional costs (M2 x, M3 y), L-jogs within 2 grid
+  steps, one column per pin of a cell, most-constrained-first access order. Gate Y pins (fixed narrow bar) still lost
+  to their own A pins' Metal3 jogs -> Metal1 pins may end on Metal2 (Via1 + Metal2 jog). Then routed (2nd attempt,
+  149 s): KLayout DRC 0, LVS match, Magic DRC 0. Pushed `4ee1a3f`.
+- KLayout LVS test (toy cell): two labels on one net -> one pin "X,Z"; the circuit compare matches a reference pin "X",
+  but the deck's `flag_missing_ports` (check_ports) fails it -> `lvs_compare.py` reports the comparison apart.
+- Slot level `slot_route.py` (one grid 1812 x 492 x 3, 30 nets): first full run (10 min, 7 attempts): DRC V2 /
+  off-grid / M3.2a errors and LVS with all west pad pins on one net: the target pins' own rectangles had been cut
+  from the obstacles but not given to their nets -> the router ran other nets over them. Fixed (pin = its net's
+  metal), stubs and vias snapped to 5 nm, no router Via2 within 0.52 of an access via. Then DRC 743 rules 0, full deck
+  die coverage only (DCF.1a 15), box check PASS, LVS comparison Match with the three intended joined pin pairs.
+  Pushed `ff691cb`, summary `0eadf7a`; reported to the coordinator.
+
+## 2026-12-02 08:01 to 09:05 control row on the final netlist (after a session pause)
+
+- Four messages queued during the pause (05:46..06:05): g2-slot a93a092 / migration: s16_ls5 = std_inv_2 + ls_up_fs
+  (in / in_b, 108.41 x 29.32); coordinator: pin migration for netlist and glue cells; BN question.
+- BN answer: no nmirror_tree_slot / BN in the slot (nmirror_rb_slot, NI 5 x 1.2 um fingers drawn and referenced);
+  g2-slot's dist_corners typical 27 C vs extracted: equal within 0.001 uA (OA 4.876..4.897, bandgap 5.095..5.281).
+- Re-pinned GLUE and NETLIST to migration be8e28c (only ls_up_fs changed vs f0f2940). Rebuild: one M2.1 (0.08 um neck,
+  a same-net router node 0.09 um from an off-grid access pad, joined by the closing). Square patches made it worse
+  (4), a 0.3 um closing too (5); fixed at the source: `guard()` blocks same-net nodes / edges near an access shape
+  without a solid overlap. Then s16_ctrl DRC 0, Magic 0, LVS match (3rd attempt, ~200 s each).
+- slot_16 (7 attempts, ~10 min): DRC 0, full deck die coverage only (DCF.1a 15), box PASS, LVS comparison Match with
+  the three joined pad-pin pairs; s16_analog match. Pushed b6599cd; reported to the coordinator.
+
+## 2026-12-02 09:02 to 09:25 slot_16 against g2-slot's top netlist
+
+- Coordinator's 08:01 note (shared nets accepted; "vcm net to s16_an_0_vcm + s16_an_1_vref") made me compare the slot
+  with g2-slot's slot_16.spice (unchanged since cd9e1fb): my layout had s16_an_1_vref on vref (wrong: Vsv1 puts it on
+  vcm) and lacked XPDV / XPDR and XDO0..11. Told the coordinator, fixed.
+- Cells l2s_pd (2 x nfet 1/1, shared source) and l2s_do (12 x nfet 1/0.7, pairs) with the l1-nmos-arrays generator
+  (extra_prims.py): DRC 0, LVS match. Ties: PD ring by Via1..3 stacks + Metal4 to the control row's vss strip; DO
+  ring by Via1..4 stacks + a Metal5 strap into the vss_3v3 pin. Router: terminals on the cells' Metal2 bars (Via2,
+  one column per bar), the vdd_3v3 strap as a routed net (gate of DO), 12 dout nets to the dig_out pins.
+- slot_16 (7 attempts): DRC 0, full deck die coverage only (DCF.1a 18), box PASS, LVS comparison Match; merged pins:
+  en_3v3 pair, en_3v3_b pair, s16_an_0_vcm + s16_an_1_vref, vss_3v3 + vss_5v0 (substrate). Pushed a1920aa;
+  acceptance commands sent.
+
+## 2026-12-02 09:20 to 09:30 equivalence of the references with the netlists
+
+- Coordinator: prove the references (written by write_ref from connection maps) equal g2-slot's netlists, as
+  l2-input-pad did. lvs_equiv_slot.py (slot, ctrl): flatten both sides to devices, same listed reductions, netgen.
+- Iterations: ctrl first failed on pin naming only (bg5 vs en5 kept for a joined net) -> prefer a name both sides
+  have; slot: g2-slot's blocks use .param expressions -> evaluator; "dig_in[0]" vs "dig_in0"; 8 PNPs vs one m=8 ->
+  parallel bipolars as m; one extra PMOS = DOAP0, the drawn off dummy (gate = bulk = source at vdd) -> reduction
+  "off device", listed. Then slot and ctrl MATCH.
+- A pin join carries no device: the device compare could not have caught the s16_an_1_vref error. Added a check that
+  the source's 0 V joins, the JOINED table and the layout's merged pins are the same classes.
+- Negatives (lvs_equiv_all.sh): old JOINED, earlier layout b6599cd, one XDO dropped, XPDV W changed (first attempt of
+  this one changed nothing: wrong device name in my sed; fixed), one ctrl device dropped: all MISMATCH. Pushed 564bff5.
+
+## 2026-12-02 09:28 to 09:32 references out of g2-slot's netlist/source; migration merged
+
+- Coordinator could not merge: write_ref() wrote my LVS references over g2-slot's macros/slot_16/netlist/source/
+  slot_16.spice. Moved slot_16 / s16_analog references to macros/slot_16/netlist/lvs/ (regenerated, byte-identical),
+  restored slot_16.spice from origin/migration, removed my slot_16.cdl there; s16_analog.* (mine, on migration since
+  4738bef) renamed to netlist/lvs/. Merged origin/migration (8334122), no conflicts; g2-slot's source / schematic
+  folders identical to migration except those two renames. Rerun: slot LVS comparison match, s16_analog match,
+  lvs_equiv_all MATCH + N1..N5 MISMATCH. Pushed 2a3113b; reported.
+
+## 2026-12-02 10:48 to 10:58 input-pad pin rule 332.355 - x
+
+- h-harness run 7: my rule y = 332.37 - x was 0.015 um off its wrapper (332.355 - x). PAD_PINS s16_an_0_* shifted
+  by -0.015 um at the source; slot rebuilt with SLOT_FIRST = the last good routing order (1 attempt instead of 7).
+  DRC 0, box PASS, LVS comparison match (4 joins), s16_analog match, lvs_equiv_all unchanged (MATCH, N1..N5 MISMATCH).
+- check_pad_pins.py: labels and pin rectangles against h-harness's package (c35f07d): PASS (13 / 13); the previous
+  slot FAILs on the 7 s16_an_0 labels. First version compared merged Metal3 incl. the routes; clipped to the pin
+  window at the edge. Noted to h-harness: its s16_an_0 rectangles are 0.265 um apart (Metal3 space 0.28).
+  Pushed f9fb151; told coordinator and h-harness.

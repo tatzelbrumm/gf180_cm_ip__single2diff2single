@@ -110,3 +110,35 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   Full set (results/linc_dly): t_on 1.04..1.40 us, Glitch_min >= -255 mV, Glitch_max <= 150 mV: all pass.
   m1.py unchanged. BACKANNOTATION.md written. Commits 2533d14, c7e1fb6.
 - p1b / p2 netlisted before en_delay; enabled-state and power-down results unaffected (results/README.md).
+- Deck templates fixed in this pad's copy (no limits changed): tb_track AC first, DC half-sweeps outward from 0
+  (c864f89, tracking had no gain / PM in many runs: sweep started in saturation, AC on a spurious op);
+  tb_fault / tb_pd rshunt 1e12, abstol 1e-12 (pd had no op in half the runs); tb_drive sweeps outward from 0 in
+  30 steps, read at 0.999 vdbig (one-step sweep settled on spurious saturated states, pad 0.06 V at +vdbig).
+  A spurious DC state (pad 0.02 V, a 2.62 V, b 2.53 V at vd = 0) is not a latch: a transient -3 -> 0 -> +3 -> 0 V
+  recovers to 34 uV.
+- Parts on the present netlist: p3 / p4 tracking (360 runs, gain >= 0.4947, PM >= 70.5 deg), p3b fault (48 / 48,
+  report only), p2d pd (192 runs, ring <= 2.9 / 3.9 nA, pad leakage -1.3 .. 19.5 nA), linc_p2l tran / thd
+  (tran / thd also stall on cap_nmos_06v0_b; an earlier note that enabled transients run with the MOS caps was wrong).
+- p2c (drive alone, -j 2) stopped at the 2 h limit: 7 / 20 runs (5 V: tt, ff, sf..), each a few seconds to 74 min;
+  5 V ss / sf / fs at -40 C and all 3.3 V runs missing. Diagnosing those three directly (ngspice, 25 min cap).
+- Cause of the slow drive: the 4th sweep (pad shorted, sinking, -40 C) fell to dynamic gmin stepping at every point.
+  tb_drive `.options itl1=500 itl2=500`: that sweep at ss -40 C 5 V took 1.8 s instead of > 25 min (Isc_snk 86 mA);
+  commit 19180c3. p2c rerun (-j 3): 20 / 20 pass; 3.3 V 0.014 .. 3.27 V, Isc >= 25.7 mA; 5 V high >= 4.93 V, low
+  1.28 .. 1.35 V (PROPOSED max 1.364 V, cause of the high low end not investigated), Isc >= 57.9 mA.
+- combine_summary.py: results/design/summary.md, 114 rows, 0 Fail, 0 Error (f78426c). scripts/SUMMARY_deck.md: per-group
+  worst cases. fault 2 (1.76 / 3.94 kA) is set by the bench's 1 mOhm in series with DVDD = 0 V: bench artefact.
+  Deck PSRR (-20 log |pad / DVDD|) vs psrr.csv (also / 0.5): 6.02 dB apart, consistent (f8b5453).
+- Sent the coordinator the acceptance commands and summary paths (one message, plus a PSRR correction).
+- Coordinator: accepted by its own rerun (m1.py, enable set identical, DC / range / mismatch on the head netlist) and merged claude/g2-output-pad into migration; tb_pd / tb_drive / tb_fault taken over as these versions. Standing by.
+- Coordinator: migration has the shared templates (iref clamp, faults 2 / 3 through 1 kOhm, default abstol / gmin,
+  drive_3v3 at 1.65 V). Merged migration (fast-forward ae8a534); all ten parts rerun detached (/home/user/work/deck_all.sh,
+  two workers, -j 2): 20 min. 114 rows, 0 Fail, 0 Error; 14 rows changed (results/README.md), commit 345b772.
+  Tracking swing maxima were artefacts before: without the iref clamp the op failed, `meas dlo` failed and the
+  template's fallback dlo = -vdbig gave the largest swing (track_ideal_5v0 run_00: 2.596 -> 2.202 V; old abstol / gmin
+  also give 2.202). drive_3v3 low end 0.65 .. 0.78 V at 1.65 V (input pairs, inferred). Reported to the coordinator.
+- Coordinator: fallback fix on migration (a failed measure never reads as the best case). Merged (460b72b), reran track / ac / tran+thd / enable (12 min): 114 rows, 0 Fail, 0 Error, no row changed vs 345b772 (da22b59). Reported.
+- l2-output-pad back-annotation items 1 / 2 (coordinator): real level shifter (glue std_inv_2 x 2 on VDD + level_shift_5v
+  in 6 V devices) for ls_ideal, d2s_sp2k resistor body on DVSS. m1.py identical; check_sheets 0; op: en_hv = DVDD / 0,
+  VDD 15 pA. d2s_mpdda_pd.sch had been stale since 2533d14 (SABP / SABN on en_hv / en_b), redrawn. Deck rerun of DC / pd /
+  enable: 1 Fail, mm Vos_out 21.3 mV (30 samples, sigma 8.6 mV; mc.csv sigma 8.2 mV over 120 runs): statistical, limit
+  untouched, options sent to the coordinator. Commit 3e524f8.

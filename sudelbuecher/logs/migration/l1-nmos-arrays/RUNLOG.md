@@ -175,3 +175,15 @@ the wide input pad; height free up to about 110 um.
   difference of the SX and SY centroids: 0.14 um in the EL form, 0 in `nsink_s2d_pad`.
 
 Twenty-two primitives pass the four checks (design branch 5378770). `l2-input-pad` and the coordinator told.
+
+## 2026-12-02, about 06:05 to 06:20: BN as one 6 um finger
+
+Coordinator, from `l2-output-pad` `BACKANNOTATION.md` item 10: in `nmirror_tree_pad`, BN was 4 fingers of 1.5 um. The
+narrow-width effect raised the output stage's I_Q by 15 %; one 6 um finger brings it back within 0.5 uA. BN is now
+one strip `[vss, vbn]`, W 6 / L 6 um, in the fourth row (new `strips` argument of `nmirror`).
+- Outline 60.88 x 24.68 -> 60.16 x 29.18 um.
+- Pins of rows 0-2 unchanged; the row-3 buses 4.5 um higher.
+- All four checks pass (2fb5dac).
+- `nmirror_tree_slot` unchanged (BN in legs there).
+
+Coordinator and `l2-output-pad` told.

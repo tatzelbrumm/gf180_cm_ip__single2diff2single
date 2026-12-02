@@ -35,3 +35,93 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   L 0.55 instead of the 5 V cell's 0.6 / 0.5), two glue `std_inv_2` on VDD, LVS against that netlist, fail-safe rerun on the
   extracted pad (`sim_failsafe.py`). Placed at the top of EH; `en_3v3` reaches it along the core edge below a shortened `en_3v3_b`
   stub. Netlist in BACKANNOTATION.md.
+
+## 2026-12-02 (morning)
+
+- 03:16 coordinator: resume after the usage reset; finish routing, DRC, Magic/netgen LVS, push; then BACKANNOTATION.md;
+  do not finalize the pad cell form yet. Merged `migration`.
+- Metal3 crossings for eight bias / enable nets in the 1 um gaps between the rail bands (COMMON_RULES). check8: 3 nets
+  still open (l1, y, b). Cause: `d2s_ncasc2`'s Metal2 buses (two stacks of four, full width) are reachable only at their
+  ends, and the right end is a pocket closed by the pad's DVSS Metal2 strip (x 45.6-47.6, y 286-333) and the CDM block;
+  two crossing taps sat in it. Fix: hand pre-wire of the escapes (x, y left into EL; b, l1 right on Metal1 under the
+  DVSS strip; vbnc to a crossing at y 325.5), iref tap moved. check9: all nets routed.
+- check9 LVS mismatch. New `conn_check.py` (KLayout connectivity vs the router's terminals): DVDD open: the unit array
+  has no ring, its DVDD straps (Metal2) were never tapped -> Via2 from ring-less supply straps to the rails. Magic LVS
+  then showed node `a` missing one load-cascode drain: the a-bus pre-wire dropped every Metal2 `a` terminal below
+  y 209.7, which on the wide pad included the load cascodes in EH -> filter limited to the pad part. Magic joins DVSS and
+  VSS through the substrate (pad README) -> Magic LVS against a reference with DVSS named VSS; metal separation by
+  conn_check.
+- check10: LVS netlists match, pin matching failed: the new net labels (Metal2 label purpose) became ports in Magic ->
+  labels on the drawing layers. check11: DRC coverage rules only, conn clean, **LVS match**. Antenna deck 0 violations.
+  `lvs_equiv.py`: ni (internal to bias_tree_pd in the schematic) exposed as a port in the LVS copy, top parameters
+  substituted -> match uniquely; property difference TDN / SABN W 2 vs 1 um (nmisc_d2s_pad).
+- PEX + decks on the extracted netlist (typical): gain 0.5000, INL = source, BW 1.88 vs 2.00 MHz, I(DVDD) +29..32 uA.
+  Traced with the structural netlist: all of it is output-stage I_Q (+15 %), caused by BN (vbn diode in
+  nmirror_tree_pad) drawn as 4 x 1.5 um against the fold sinks' 4.5 um fingers; BN as one 6 um finger restores the
+  schematic's I_Q within 0.5 uA. BACKANNOTATION item 10. First criteria: headroom at 3.0 V = source (pad 0.038 ... 1.969
+  V linear); max 5.50 V on any device at 5.5 V; disabled pad pulled 0.57 / 0.65 V past a rail puts 6.07 / 6.15 V on the
+  pad's own output devices. ESD contact check pass (17100 contacts, XOR 0).
+- Outputs cited in SUMMARY.md copied here: check_all.log, sim_extracted_tt.txt, sim_stress_tt.txt, sim_failsafe_tt.txt,
+  esd_contacts.txt, iq_trace_tt.txt, pex_netcap.txt.
+
+## 2026-12-02 (06:34 - 10:30): new schematic, new tree, finalized pad cell
+
+- 06:34 usage limit stopped the session (fail-safe case C transient still running; never finished). 08:02 resumed with the
+  coordinator's decisions: take l1-nmos-arrays' tree (BN one 6 um finger, 2fb5dac), finalize the pad cell as
+  l2-input-pad did, merge `migration` (g2-output-pad's `en_delay`, XTDI, switch gates on en_hvd / en_bd).
+- Pad: `make_pad_wr.py` (l2-input-pad's `make_pad_lohi.build()` on the output pad; rail copies `*_wro4_4`). Layout
+  folders moved: module GDS and primitives to `layout/klayout/` (+ `prims/`), `layout/gds/` empty.
+- New cells with the l1 generators: `d2s_psw2` (SA / SABP on en_hvd), `d2s_nmisc2` (SABN on en_bd, XTDI, TDN / SABN at
+  1 um), `en_delay` as `d2s_edp`, `d2s_edn3`, `d2s_edc`.
+- Routing did not converge at first (check12-15): (a) en_delay at first in the free corner right of the CDM block: its
+  cells' bus ends faced the DVDD strap; (b) then under the loads in EH: en_hvd / en_bd had to cross into D through the
+  already full door between the driver and the Miller cap; (c) back in D, the switch / PMOS cells turned 90 deg so that
+  the bus ends face up and down, the cap XDC in a cell of its own; (d) the six nets on d2s_nmisc2's bus ends failed in
+  every pass although each routes alone: their pin access was taken by the bias lines routed earlier -> those six first
+  in ROUTE_ORDER: converged in pass 0. Rip-up now keeps its best state. Also: vbp's EH crossing tap fell inside the wider
+  tree (moved), EH stack re-spaced.
+- DRC after the move of the tap ring: DV.3 (unit array's Dualgate 0.235 um from the ring's COMP) -> units 0.1 um right;
+  NW.2b_MV (level-shifter PMOS n-well 1.4 um from the inverters' VDD n-well) -> 1.8 um. Then only coverage rules.
+- Finalized: primitives flattened into the top (only child: the pad), one 0/0 box; XOR against the hierarchical form
+  empty. LVS then failed pin matching: the std cells' well labels VNW / VPW became top ports -> only the build's own
+  texts are kept. Fork edge check (wide-custom-pads-cm ba94c12) EDGE_SUMMARY ok, 2 warnings; rails joined; bare pad LVS
+  match.
+- Results (typical, extracted): gain 0.5000, INL = source, BW 1.78 MHz, I(DVDD) 294 uA at 3.0 V (source 293); I_Q of
+  the layout's devices 205.9 uA at 3.3 V (schematic 205.4); fail-safe A, B inactive, C active (C as an operating point);
+  first criteria as before; ESD contacts pass against the widened pad; structural reference vs schematic: match, no
+  property errors.
+
+## 2026-12-02 10:44: accepted and merged; lvs_equiv against migration's source
+
+- Coordinator: accepted by rerun, merged into `migration`; g2-output-pad took BACKANNOTATION items 1 (real level shifter)
+  and 2 (2 kOhm bodies on DVSS). Merged `migration`, reran `lvs_equiv.py`: overlay applied 0 times, "Circuits match
+  uniquely", 95 devices, 55 nets, no property errors (`equiv.lvs.out`). Design branch 5350401. Standing by.
+
+## 2026-12-02 10:48: PDK cell with stripped labels (h-harness run 7)
+
+- Coordinator: the GDS carried its own copy of `comp018green_esd_cdm` without 4 labels (DVDD, DVSS, IP_IN, PAD). Cause:
+  `build_pad.stub_terms` read the pad's labels with `texts(self.pad)`, which clears 34/10 and 36/10 in the pad and all
+  its subcells; meant were only the pad cell's own stub labels. Fixed (keep=True), rebuilt: geometry XOR empty on every
+  drawn layer, DRC coverage only, connectivity clean, Magic/netgen LVS match, lvs_equiv match, ESD contacts pass, edge
+  check ok. New `pdk_cells_check.py`: output pad SAME; input pad's two GDS files SAME (12 PDK-named cells each, also
+  before the fix of the output pad: `pdk_cells_check_before_and_input_pad.txt`). Design branch b8f8357.
+
+## 2026-12-02 10:55-11:15: DVSS and VSS separate (harness pad-frame LVS)
+
+- Coordinator (h-harness's pad-frame LVS): Magic extracted DVSS and VSS as one node through the substrate, so the cell
+  had no DVSS pin; my own LVS hid it with a DVSS->VSS reference. Input pad's way (its BACKANNOTATION item 9): each cell
+  with DVSS substrate taps stands in an ISOSUB (23/5) region; outside, the substrate is the VSS tap ring.
+- Done the same in build_pad.place (cells detected by p+ COMP outside n-well: all NMOS, resistor, capacitor, diode cells
+  and the two std_inv_2; 17 regions; no overlap with the pad's 3 ISOSUB regions, no pad tap inside). The DVSS->VSS
+  reference is removed; Magic LVS against the plain structural reference: match, extracted pins DVDD DVSS PAD VDD VSS
+  once each. XOR vs the previous GDS: only 23/5. DRC coverage only, connectivity clean, lvs_equiv match, ESD contacts
+  pass, edge check ok, PDK cells SAME. Design branch 8609e34.
+
+## 2026-12-02 11:16-11:35: ISOSUB in a sub-cell
+
+- h-harness: the harness's gds-final rewrites a custom pad's top cell from Magic's geometry and drops 23/5 drawn directly
+  in it (10188 um2 here); ISOSUB in sub-cells survives (the input pad keeps all of it in sub-cells). finalize_hierarchy
+  now moves the 17 regions into `gf180mcu_IOPadDiff2Single_isosub` at the origin. Rebuilt: flattened XOR against
+  `migration` (8609e34) empty on all 35 layers, texts identical, no 23/5 in the top cell; DRC coverage only,
+  connectivity clean, Magic/netgen LVS (DVSS separate) match, lvs_equiv match, ESD contacts pass, PDK cells SAME, edge
+  check ok. Design branch 365d0c4.

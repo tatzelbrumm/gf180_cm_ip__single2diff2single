@@ -55,3 +55,33 @@ Session `g1-test-decks` of the gf180mcuD migration; design files on branch `clau
   which broke the model runs (63 errors). `run_deck.py` now reads `models/model_conditions.yaml` for model runs.
 - Rerun of everything: counts unchanged (input 92/0, 89/3; output 114/0, 108/6; replica 45/0, 42/3; enable 15/0,
   12/3; round trip 39/0, 37/2; exploration 45, 80, 15, 18, 6, 4, 0). Pushed 6b5a4d9.
+- 06:14 (coordinator): iref compliance clamp and fault source resistance. `scripts/acceptance/iref_source.spice`:
+  `Dclamp out vsup dclamp_iref` (IS 1e-15, N 1); fault states 2 and 3 of both pad decks drive the pad through
+  1 kOhm. Input pad design fault group: max 4.9 mA (was kA). Pushed 1d52617.
+- 06:20 (coordinator): took g2-output-pad's generic template changes: probe multipliers `probe_kp` / `probe_kn`
+  (deck 10 / 6, models 1 via models/model_conditions.yaml), tb_drive outward sweeps with itl1/itl2 500, tb_track AC
+  first and outward half sweeps, rshunt 1e12 in tb_pd / tb_fault of both pads. Not taken: their abstol/gmin lines
+  (the shared templates already use the ngspice defaults). Pushed ede7dcd. 06:34 to 08:00 stopped by the usage limit.
+- 08:05: merged `migration` (conflicts in the output-pad templates resolved to the shared set). Kept g2-output-pad's
+  operating point vref = vicm = vterm = 1.12 V; the drive group keeps IHP's 1.65 V (at 1.12 V the ideal model
+  reaches only 2.617 V against the 3.0 V limit, which assumes a mid-supply reference). Output pad ideal 114/0,
+  wrong 108/6. Output pad design fault group (results/design_g1check): pad current -138 ... +120 mA in faults 0 / 1
+  (pad forced beyond the rails with the output stage enabled), DVDD back-powering as reported. The design drive
+  group did not finish here (run interrupted by a worker restart). Pushed a535e18.
+- 08:35-10:00 (coordinator): fallback fix (4e2bdc1: a failed measure never reads as the best case; models unchanged,
+  a40da65); edge in the first / last sweep interval interpolated (59dc855). pad_ref_rb vcm window = coordinator
+  interface value 1.03-1.15 V (3.0 V) / 1.03-1.25 V (3.3-5.5 V, incl. mismatch); ideal model vcm 1.12 V; ideal 45/0,
+  wrong 43/2, g2slot 39/6 (Ib 31.8-32.0 uA > 25; vref 27 C 0.562-0.655, 125 C 0.688-0.803, -40 C 0.470-0.548,
+  mismatch 0.584-0.607 V against the IHP bands). Round trip on the designs (models designsrc / designlinc: pads'
+  netlists + s16_analog, slot_bias = 1): ac 3/3 pass (gain -0.108..-0.012 dB, f3dB 1.38-2.53 MHz, peaking 0),
+  tran (linear caps) 2/2 pass (settling 0.34-0.44 us, overshoot <= 0.04 %), tracking 10/10 (gain 0.985-0.999,
+  swing 0.82-1.27 V at 3.0/3.3 V, ring 333-521 uA). tb_track of the round trip now centres on the actual vref
+  (the first design run gave swing -1.368 V: the edge search was not anchored). Commits 4f39862 ... latest.
+- 10:00-11:10: designsrc ac + tracking rerun (the committed summary still had the first run's swing -1.368 V; a first attempt at the rerun never started: wrong working directory). Now 23/0, swing 0.822-1.269 V (3.0/3.3 V), 0.868-1.272 V (5.0/5.5 V).
+- CORRECTION to the line above: that rerun did not run. The migration merge had moved s16_analog.spice from
+  macros/slot_16/netlist/source/ to netlist/lvs/ (l2-slot), so run_deck.py failed in the model expansion before
+  CACE started, and the committed designsrc summary is still the 08:59 one. Both round-trip design models now
+  include netlist/lvs/s16_analog.spice; the rerun follows.
+- 09:32-10:05: designsrc rerun done (COMMAND.txt: started 09:32): 23/0, swing 0.822-1.269 V (3.0/3.3 V), 0.868-1.272 V
+  (5.0/5.5 V). pad_ref_rb vref bands = coordinator interface value (-40 C 0.10-1.15, 27 C 0.13-1.20, 125 C 0.37-1.28 V,
+  mismatch on the 27 C band); wrong model 10 % low; ideal 45/0, wrong 41/4, g2slot 43/2 (Ib only).

@@ -1,0 +1,30 @@
+/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/before_labels.gds.gz: 2 cells named as gf180mcu_ocd_io cells
+   Bondpad_5LM: same as the PDK
+   comp018green_esd_cdm: DIFFERS: 34/10 texts 0 vs PDK 2, 36/10 texts 0 vs PDK 2
+macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz: 12 cells named as gf180mcu_ocd_io cells
+   pmos_6p0_esd_40: same as the PDK
+   GR_NMOS_4T: same as the PDK
+   nmos_4T_metal_stack: same as the PDK
+   comp018green_out_drv_nleg_4T: same as the PDK
+   PMOS_4T_metal_stack: same as the PDK
+   comp018green_out_drv_pleg_4T_X: same as the PDK
+   comp018green_out_drv_pleg_4T_Y: same as the PDK
+   comp018green_out_paddrv_4T_NMOS_GROUP: same as the PDK
+   comp018green_out_paddrv_4T_PMOS_GROUP: same as the PDK
+   Bondpad_5LM: same as the PDK
+   comp018green_esd_cdm: same as the PDK
+   comp018green_out_paddrv_16T: same as the PDK
+macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180_cm_io__asig_in_wr4_4.gds.gz: 12 cells named as gf180mcu_ocd_io cells
+   pmos_6p0_esd_40: same as the PDK
+   comp018green_out_drv_pleg_4T_Y: same as the PDK
+   comp018green_out_drv_pleg_4T_X: same as the PDK
+   PMOS_4T_metal_stack: same as the PDK
+   comp018green_out_drv_nleg_4T: same as the PDK
+   nmos_4T_metal_stack: same as the PDK
+   GR_NMOS_4T: same as the PDK
+   comp018green_out_paddrv_4T_PMOS_GROUP: same as the PDK
+   comp018green_out_paddrv_4T_NMOS_GROUP: same as the PDK
+   comp018green_out_paddrv_16T: same as the PDK
+   comp018green_esd_cdm: same as the PDK
+   Bondpad_5LM: same as the PDK
+PDK_CELLS DIFFER (1)

@@ -1,0 +1,4 @@
+macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz: 2 cells named as gf180mcu_ocd_io cells
+   Bondpad_5LM: same as the PDK
+   comp018green_esd_cdm: same as the PDK
+PDK_CELLS SAME

@@ -1,0 +1,8 @@
+window: kept blocks + 2.0 um, 12885 um2
+DVDD  contacts before  7461  after  7461  XOR 0
+DVSS  contacts before  6335  after  6335  XOR 0
+VDD   contacts before     0  after     0  XOR 0
+VSS   contacts before  1174  after  1174  XOR 0
+PAD   contacts before   889  after   889  XOR 0
+all contacts in the window: before 16500, after 16500, XOR 0
+CONTACT CHECK PASS
