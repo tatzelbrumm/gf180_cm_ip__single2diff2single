@@ -199,3 +199,18 @@ Findings:
   checks miss it. Reported to the coordinator; scratch --padfix gives the round trip gain 0.997.
 - With the D2S pad correct, enable edges give "timestep too small" in the D2S pad cell, so the round trip holds enable DC on.
 Results: docs/migration/g2-slot/results/testbenches.txt (claude/g2-slot c0fe0141).
+
+### 2026-12-02 ~20:40-21:40 — testbenches on the fixed pads (coordinator)
+Merged migration (g2-output-pad: d2s_unit_r2, pad-cell symbol from macros/gf180_cm_io). The top now netlists with 34 subckts,
+no duplicates, nothing missing, and both pads are identical to each pad netlisted alone. The merged S2D symbol moved its pins
+(same order), so the top sheet was redrawn (0 mismatches).
+slot_16 xschemrc: env(PDK)/PDK_ROOT defaults, and the caller's path proc is no longer overridden (the glue rc's $env(PDK)
+failed when the rc was used alone, which was the source of the IS MISSING tap_2 / nand2_2 / nor2_2 reports).
+Reruns from the sheet netlists, without patching:
+- tran: gain 0.997, offset -0.35 mV.
+- mode: +0.099 / +0.099 / -0.099 / +0.086 V; disabled 0.20 uA. It needed 1 us bit edges: with 1 ns edges the transient stops
+  in the S2D ESD diode.
+- powerup: off 0.014 uA, on 43.75 uA, latches hold 38.87 uA. At the default tolerances the enable after the 3.3 V ramp crawls
+  (> 25 min), so reltol 3e-3 is used (85 s).
+The output pad's Miller caps were already linear in these decks (2.1 fF/um2 stand-ins), so they do not explain the crawl.
+--padfix removed. claude/g2-slot 3ce54ec3.
