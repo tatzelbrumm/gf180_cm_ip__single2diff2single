@@ -131,3 +131,19 @@ the buses 100 MOhm (1 MOhm reads 5 % low). devices_table.py: empty-line parse bu
 (`could not find a valid modelname` for L 60 um) -> 2 x 0.36 / 30 um in series; start-up -0.29 .. +0.57 us. Sheet
 generator now places the bus resistors (ppolyf_u_1k_6p0 symbol, pin order M P B): 30 instances, MISMATCHES 0.
 v4 pushed (cd9e1fb); l2-slot and coordinator told.
+
+## 2026-12-02
+
+**04:53 Resumed** (coordinator: l2-slot blocked on the control row). Merged `migration` (fc64ff5).
+
+**05:00 Gate-level control.** `s16_mode` from 22 glue gates (std_inv_2 / nand2 / nor2); `ls_up_fs` (claude/l1-logic-macros
+f0f2940, not yet on migration; 108.4 x 27.5 um, static <= 38 nA, rise 5.3 us at in = 3.3 V) for every 3.3 -> 5 V crossing;
+`xgate` replaces `analog_switch_small` (its sw_lvl_shift latch is not fail-safe). First draft fed the master shifter from
+the `enable` pin directly (high with vdd_3v3 off) -> through two std_inv_2 on vdd_3v3. Glue include
+`standins/glue_cells.spice` cut from each cell's netlist (each carries the whole Avalon library).
+
+**05:30 Checks.** Mode comparison gate vs B-source, 12 cases x 4 supplies typical: functional values equal within 2 mV;
+vdd_3v3-off case now fully off (< 10 nA). Sheets s16_ctrl / s16_mode / s16_ls5 generated (`gen_ctrl_sheets.py`):
+46 instances, 0 mismatches. en_ctrl deck: vdd_5v0 static passes; fails: vdd_3v3 static 1.14 uA (ff 125 C, vdd_3v3 3.6 >
+vdd_5v0 3.0, hv_inv_1 crowbar) and disable delay 1.39 us (ls_up_fs fall). Netlist + pin list sent to l2-slot and the
+coordinator (d3d0896, d50e488).

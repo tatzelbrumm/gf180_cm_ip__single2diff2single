@@ -8,9 +8,9 @@ Session `session_01XU3KH6pTLucUWETDmtd5F9`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 00:05; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 06:13; later turns are not in this file.
 
-## Turn 1 — 16:03
+## Turn 1 — 2026-12-01 16:03
 
 **User:**
 
@@ -2761,7 +2761,7 @@ echo ok
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 2 — 16:41
+## Turn 2 — 2026-12-01 16:41
 
 **User:**
 
@@ -2776,7 +2776,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 3 — 16:52
+## Turn 3 — 2026-12-01 16:52
 
 **User:**
 
@@ -2792,7 +2792,7 @@ You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 4 — 16:52
+## Turn 4 — 2026-12-01 16:52
 
 **User:**
 
@@ -2808,7 +2808,7 @@ You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 5 — 16:53
+## Turn 5 — 2026-12-01 16:53
 
 **User:**
 
@@ -2823,7 +2823,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 6 — 16:53
+## Turn 6 — 2026-12-01 16:53
 
 **User:**
 
@@ -4954,7 +4954,7 @@ The slot circuits for `g2-slot` exist as schematic-level netlists and pass the s
 - **vcm margin:** the corners clear the window by only 2.4 / 5.7 mV, and mismatch (σ about 19 mV) does not fit at 3σ. The Oguey-Aebischer reference's own mismatch is σ 9.9 %, but the copies to the two pads and the replica match within 0.7 %.
 - **Round-trip deck:** not yet run with the real pad netlists.
 
-## Turn 7 — 19:05
+## Turn 7 — 2026-12-01 19:05
 
 **User:**
 
@@ -5317,7 +5317,7 @@ until grep -q done /var/tmp/claude-0/sweep5.log; do sleep 10; done; cd /home/use
 
 You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
-## Turn 8 — 19:18
+## Turn 8 — 2026-12-01 19:18
 
 **User:**
 
@@ -5332,7 +5332,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
-## Turn 9 — 19:18
+## Turn 9 — 2026-12-01 19:18
 
 **User:**
 
@@ -5347,7 +5347,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
-## Turn 10 — 19:18
+## Turn 10 — 2026-12-01 19:18
 
 **User:**
 
@@ -5547,7 +5547,7 @@ Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
 Now the owner's request: RUNLOG and chat-log re-export on `sudel_buecher`.
 
-*[RUNLOG, outputs, chatlog re-export, push (in the cloud container).]*
+*[RUNLOG, outputs, chatlog re-export, push (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -5576,3 +5576,655 @@ Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && (git
 ```
 
 </details>
+
+*[Verify notes branch push landed (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status -sb | head -2; git log origin/sudel_buecher --oneline -1 | cat
+```
+
+</details>
+
+I picked up after the restart and finished v4. Everything is pushed: design on `claude/g2-slot` (`cd9e1fb`), and the RUNLOG plus a fresh chat-log export on `sudel_buecher` (the first push there was rejected; I merged and pushed again). The coordinator and `l2-slot` have both been told.
+
+**What changed in v4**
+- **Layout back-annotation:** the netlists now use the finger splits the primitives were drawn with, for the two core transistors MCS/MCL and the replica's NMOS devices. Total widths and lengths are unchanged.
+- **Bandgap and vcm resistors:** these are now the chains of 7.90 µm stripes that `l1-passives` drew.
+  - vcm is 1.088–1.107 V at 3.0 V and 1.094–1.149 V at 3.3–5.5 V. That is inside the coordinator's windows (1.03–1.15 / 1.03–1.25 V) with at least 43 mV margin over all corners.
+  - vcm stays flat over temperature because its resistor uses the same stripe as the bandgap's.
+  - The bandgap's tracking of the pads' unit resistor loosens from ±2.9 % to ±3.1 %, because the short stripes' ends have a steeper temperature coefficient.
+- **Bandgap start-up transistor:** it is drawn 0.36 × 60 µm, but the PDK model stops at 50 µm length, so it cannot be simulated or LVS-checked that way. The netlist now has two 0.36 × 30 µm devices in series; start-up is checked and fine. I've asked `l2-slot` to draw it to match.
+- **Shared-bus protection:** I added 50 kΩ resistors between each `analog_bus` pin and the slot.
+  - With the slot unpowered and a bus driven to 3.3 / 5.5 V, the slot now draws 49 / 90 µA. Unprotected, the harness switch alone draws about 7 mA.
+  - Monitoring through the buses now needs a meter of at least 10 MΩ; a 1 MΩ meter reads 5 % low.
+- **Area:** with the real cell sizes my blocks need about 15 700 µm² of the 17 000 µm² strip, so they don't fit. The coordinator accepted my proposal to move the whole bandgap outside the box. That leaves about 9 600 µm² of cells under the art, recorded in `DEVICES.md` v4.
+- **Checks:** all slot modes are correct at the four supply/corner points, and the top sheet netlists back to the source with 0 mismatches.
+
+**Still open**
+- The level shifters can latch on when only the 3.3 V supply is off (both references come on; the pads stay safe). `l1-logic-macros` is porting the fail-safe shifter.
+- vcm mismatch (σ about 19 mV) exceeds the 3.0 V upper window edge by about 14 mV at 3σ.
+- The round-trip acceptance deck with the real pad netlists has not been run yet.
+
+## Turn 11 — 2026-12-02 05:52
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (22 lines of output).]*
+
+Resuming with the coordinator's control-row task. Merging `migration` and reading the glue library.
+
+*[Merge migration; list glue library (in the cloud container; 44 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin && git merge -q --no-edit origin/migration 2>&1|tail -1; git log --oneline -1|cat; ls macros/glue; ls macros/glue/README.md 2>&1; git ls-tree --name-only origin/claude/l1-logic-macros macros/glue/ | head -30
+```
+
+</details>
+
+`ls_up_fs` is not on `migration` yet (only on `claude/l1-logic-macros`). Reading the glue README for the cells' pins, and `ls_up_fs` from that branch read-only.
+
+*[Read glue README and cell ports (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^| \`std_\|^| \`ls_up\|^| \`hv_inv\|^| \`analog_switch_small\|unpowered\|fail" macros/glue/README.md | cut -c1-260 | head -20; for c in std_inv_2 std_nand2_2 std_nor2_2 std_tiel_4 std_tieh_4; do f=$(ls macros/glue/$c/netlist/schematic/*.spice macros/glue/$c/netlist/*.spice 2>/dev/null | head -1); echo "$c: $f: $(grep -i '^\.subckt' $f)"; done
+```
+
+</details>
+
+*[Read fail-safe section and netlist locations (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 55,100p macros/glue/README.md | cut -c1-300; for c in std_inv_2 std_nand2_2 std_nor2_2 std_tiel_4 std_tieh_4; do ls macros/glue/$c/netlist/*/ 2>/dev/null | head -3; done
+```
+
+</details>
+
+The README on `migration` predates `ls_up_fs`; that cell exists only on `claude/l1-logic-macros`. Reading its netlist and README section there, and the std cells' schematic netlists.
+
+*[List ls_up_fs files and std cell netlists (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree -r --name-only origin/claude/l1-logic-macros macros/glue/ls_up_fs | grep -v "verification\|layout/" | head; find macros/glue/std_inv_2 macros/glue/std_nand2_2 -name "*.spice" | head; git log -1 --format="%h %s" origin/claude/l1-logic-macros | cat
+```
+
+</details>
+
+*[Read ls_up_fs netlist and std cell subckts (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/claude/l1-logic-macros:macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice | head -40; for c in std_inv_2 std_nand2_2 std_nor2_2 std_tiel_4 std_tieh_4; do grep -h "^\.subckt" macros/glue/$c/netlist/schematic/${c}_magic.spice; done; grep -c "include\|^X" macros/glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice
+```
+
+</details>
+
+*[Get std cell subckt headers and rest of ls_up_fs (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in std_inv_2 std_nand2_2 std_nor2_2 std_tiel_4 std_tieh_4 hv_inv_1 analog_switch_small; do f=macros/glue/$c/netlist/schematic/${c}_magic.spice; echo "$c $(wc -l < $f) lines: $(grep -m3 '^\.subckt' $f | cut -c1-90 | tr '\n' ';')"; done; git show origin/claude/l1-logic-macros:macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice | sed -n 30,60p | grep -v "^\*\*"
+```
+
+</details>
+
+*[Read ls_up_fs and xgate rows in glue README (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/claude/l1-logic-macros:macros/glue/README.md | grep -n "ls_up_fs" | cut -c1-330 | head -8; grep -n "xgate" macros/glue/README.md | head -3 | cut -c1-300
+```
+
+</details>
+
+*[Find ls_up_fs layout size (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/lsfs && git ls-tree -r --name-only origin/claude/l1-logic-macros macros/glue/ls_up_fs | grep -i "gds\|PROVENANCE\|results" | head; git show origin/claude/l1-logic-macros:macros/glue/ls_up_fs/PROVENANCE.md | grep -i "size\|um\b\|x " | head -5
+```
+
+</details>
+
+*[Measure ls_up_fs layout size (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/claude/l1-logic-macros:macros/glue/ls_up_fs/layout/ls_up_fs.gds > /var/tmp/claude-0/lsfs/ls_up_fs.gds && python3 -I -c "
+import klayout.db as db
+l=db.Layout(); l.read('/var/tmp/claude-0/lsfs/ls_up_fs.gds'); b=l.top_cell().dbbox(); print(l.top_cell().name, round(b.width(),2), 'x', round(b.height(),2))"
+```
+
+</details>
+
+*[Simulate ls_up_fs static current and outputs (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/claude/l1-logic-macros:macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice > /var/tmp/claude-0/lsfs/ls_up_fs.spice && cd scripts/g2slot && python3 - <<'EOF'
+import sys; sys.path.insert(0,'.')
+from simlib import header, run_deck
+for c,t,v in [('typical',27,3.0),('typical',27,5.5),('ff',125,5.5),('ss',-40,3.0)]:
+    res=[]
+    for vin in (0.0, 3.3):
+        d=header(c,temp=t)+f""".include /var/tmp/claude-0/lsfs/ls_up_fs.spice
+Vh vh 0 PWL(0 0 2u {v})
+Vi in 0 PWL(0 0 5u 0 6u {vin})
+X1 vh 0 in out outb ls_up_fs
+.control
+tran 10n 60u
+meas tran ih avg i(vh) from=40u to=60u
+meas tran vo avg v(out) from=40u to=60u
+meas tran tr when v(out)={v/2} rise=1
+echo MEAS ih $&ih
+echo MEAS vo $&vo
+echo MEAS tr $&tr
+.endc
+.end
+"""
+        r,_=run_deck(d); res.append((vin, r.get('vo'), -r.get('ih',0)*1e6, r.get('tr')))
+    print(c,t,v, ' | '.join('in=%.1f out=%.2f V Idd=%.3f uA tr=%s'%x for x in res))
+EOF
+```
+
+</details>
+
+*[Check ls_up_fs on migration; xgate subckt (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git fetch -q origin migration && git ls-tree --name-only origin/migration macros/glue/ | grep -c ls_up_fs; grep -n "^\.subckt xgate\|^\.subckt" macros/glue/xgate/netlist/schematic/xgate_magic.spice | head -3; sed -n 1,12p macros/s16_ctrl/netlist/source/s16_ctrl.spice | head -3
+```
+
+</details>
+
+*[Wrote s16_ctrl.spice (in the cloud container; 1 lines of output).]*
+
+*[Route enable through vdd3 inverters (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='macros/s16_ctrl/netlist/source/s16_ctrl.spice'; s=open(p).read()
+s=s.replace(".subckt s16_mode vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 ld lx sb bd rc oa bs",".subckt s16_mode vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bs")
+s=s.replace("XIE vdd3 vss enable en_b std_inv_2","XIE vdd3 vss enable en_b std_inv_2\nXIE2 vdd3 vss en_b en std_inv_2")
+s=s.replace("* --- mode decoder (21 gates).","* --- mode decoder (22 gates). en = enable through two inverters on vdd_3v3, so it is 0 whenever vdd_3v3 is off.")
+s=s.replace("XM vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 ld lx sb bd rc oa bs s16_mode","XM vdd3 vss enable d0 d1 d2 d3 d4 d5 d6 en ld lx sb bd rc oa bs s16_mode")
+s=s.replace("XLE vdd3 vdd5 vss enable en5 en5_b s16_ls5","XLE vdd3 vdd5 vss en en5 en5_b s16_ls5")
+open(p,'w').write(s)
+EOF
+grep -n "XIE2\|XLE" macros/s16_ctrl/netlist/source/s16_ctrl.spice
+```
+
+</details>
+
+*[Build glue include; test gate-level control (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > scripts/g2slot/make_glue_include.py <<'EOF'
+"""Writes macros/slot_16/netlist/standins/glue_cells.spice: the top subcircuit of each glue cell the control uses, cut
+from macros/glue/<cell>/netlist/schematic/<cell>_magic.spice (each of those files also carries the whole Avalon library,
+which the decks include once from the PDK instead), and ls_up_fs from macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice,
+or, until that cell is on this branch, from branch claude/l1-logic-macros (git show)."""
+import os, subprocess, hashlib
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
+CELLS = ["std_inv_2", "std_nand2_2", "std_nor2_2", "std_tiel_4", "std_tieh_4", "xgate", "hv_inv_1"]
+
+def first_subckt(text, name):
+    out, on = [], False
+    for l in text.splitlines():
+        if l.lower().startswith(".subckt") and l.split()[1] == name:
+            on = True
+        if on:
+            out.append(l)
+            if l.lower().startswith(".ends"):
+                return "\n".join(out)
+    raise SystemExit(f"{name} not found")
+
+parts = ["* GENERATED by scripts/g2slot/make_glue_include.py; do not edit. Needs the PDK library",
+         "* $PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice (included by the decks)."]
+for c in CELLS:
+    p = f"{ROOT}/macros/glue/{c}/netlist/schematic/{c}_magic.spice"
+    t = open(p).read()
+    parts.append(f"* from macros/glue/{c}/netlist/schematic/{c}_magic.spice, sha256 {hashlib.sha256(t.encode()).hexdigest()[:16]}")
+    parts.append(first_subckt(t, c))
+p = f"{ROOT}/macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice"
+if os.path.exists(p):
+    t = open(p).read(); src = "macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice"
+else:
+    t = subprocess.run(["git", "show", "origin/claude/l1-logic-macros:macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice"],
+                       cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    src = "branch claude/l1-logic-macros, macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice (not yet on migration)"
+parts.append(f"* ls_up_fs from {src}, sha256 {hashlib.sha256(t.encode()).hexdigest()[:16]}")
+parts.append(first_subckt(t, "ls_up_fs"))
+open(f"{ROOT}/macros/slot_16/netlist/standins/glue_cells.spice", "w").write("\n".join(parts) + "\n")
+print("ok")
+EOF
+python3 scripts/g2slot/make_glue_include.py && grep -c "^\.subckt" macros/slot_16/netlist/standins/glue_cells.spice && python3 - <<'EOF'
+p='scripts/g2slot/slot_modes.py'; s=open(p).read()
+s=s.replace('f".include {ROOT}/macros/slot_16/netlist/standins/analog_switch_small.spice\\n"','f".include {ROOT}/macros/slot_16/netlist/standins/glue_cells.spice\\n"')
+s=s.replace('       f".include {ROOT}/macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_magic.spice\\n"\n','')
+open(p,'w').write(s)
+p='scripts/g2slot/devv.py'; s=open(p).read()
+s=s.replace('FILES.append(f"{ROOT}/macros/slot_16/netlist/standins/analog_switch_small.spice")\nFILES.append(f"{ROOT}/macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_magic.spice")','FILES.append(f"{ROOT}/macros/slot_16/netlist/standins/glue_cells.spice")')
+open(p,'w').write(s)
+EOF
+grep -n "include" scripts/g2slot/slot_modes.py | head -5; cd scripts/g2slot && python3 -c "
+from slot_modes import *
+for c in ['default','swap','v3_off_en1']:
+    v,o=run_deck(deck(c,3.3),keep='/var/tmp/claude-0/gl.log'); print(c, v.get('en3'), v.get('vcm'), v.get('padout') and round(v['padout']-v['vcm'],4), v.get('i5'))
+"; grep -i "error" /var/tmp/claude-0/gl.log | head -3
+```
+
+</details>
+
+*[Fix include line, retest (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's#{ROOT}/macros/slot_16/netlist/standins/analog_switch_small.spice#{ROOT}/macros/slot_16/netlist/standins/glue_cells.spice#; /macros\/glue\/hv_inv_1\/netlist\/schematic\/hv_inv_1_magic.spice/d' slot_modes.py && grep -n "glue_cells\|hv_inv_1" slot_modes.py devv.py; python3 -c "
+from slot_modes import *
+for c in ['default','swap','v3_off_en1']:
+    v,o=run_deck(deck(c,3.3),keep='/var/tmp/claude-0/gl.log'); print(c, v.get('en3'), v.get('vcm'), v.get('padout') and round(v['padout']-v['vcm'],4), v.get('i5'))
+"; grep -i "error" /var/tmp/claude-0/gl.log | head -3
+```
+
+</details>
+
+*[Run gate-level vs B-source mode comparison (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git show HEAD:macros/s16_ctrl/netlist/source/s16_ctrl.spice > /var/tmp/claude-0/s16_ctrl_bsrc.spice && python3 - <<'EOF'
+p='scripts/g2slot/slot_modes.py'; s=open(p).read()
+if "G2_CTRL" not in s:
+    s=s.replace('def deck(case,','''def _inc():
+    """G2_CTRL=<file>: an alternative s16_ctrl netlist (e.g. the B-source version) with the harness switch stand-ins."""
+    alt = os.environ.get("G2_CTRL")
+    if not alt:
+        return INC
+    return (INC.replace(f"{ROOT}/macros/s16_ctrl/netlist/source/s16_ctrl.spice", alt)
+               .replace(f"{ROOT}/macros/slot_16/netlist/standins/glue_cells.spice",
+                        f"{ROOT}/macros/slot_16/netlist/standins/analog_switch_small.spice\\n.include {ROOT}/macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_magic.spice"))
+
+def deck(case,''',1)
+    s=s.replace("L = [header(corner, temp=temp), INC]","L = [header(corner, temp=temp), _inc()]")
+open(p,'w').write(s)
+EOF
+grep -n "_inc()" scripts/g2slot/slot_modes.py | head -2; cd scripts/g2slot && R=../../docs/migration/g2-slot/results && mkdir -p $R/ctrl_compare && (for v in 3.0 3.3 5.0 5.5; do python3 slot_modes.py $v typical $R/ctrl_compare/gate_$v.json > $R/ctrl_compare/gate_$v.txt 2>&1 & G2_CTRL=/var/tmp/claude-0/s16_ctrl_bsrc.spice python3 slot_modes.py $v typical $R/ctrl_compare/bsrc_$v.json > $R/ctrl_compare/bsrc_$v.txt 2>&1 & wait; done; echo done) > /var/tmp/claude-0/cmp.log 2>&1 &
+echo started
+```
+
+</details>
+
+While the comparison runs: the control block's xschem sheets. Checking the glue cells' symbols (pins and type) to place them.
+
+*[Inspect glue cell xschem symbols (in the cloud container; 44 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in std_inv_2 std_nand2_2 std_nor2_2 xgate hv_inv_1; do f=macros/glue/$c/schematic/xschem/$c.sym; echo "== $c $(ls $f 2>&1)"; grep -E "^K|type=|^B 5" $f | cut -c1-90 | head -8; done; git show origin/claude/l1-logic-macros:macros/glue/ls_up_fs/schematic/xschem/ls_up_fs.sym | grep -E "type=|^B 5" | cut -c1-90; cat macros/glue/xschemrc_glue.tcl | grep -v "^#" | head
+```
+
+</details>
+
+*[Write and run control sheet generator (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/lsfs_sym && cd /home/user/gf180_cm_ip__single2diff2single && for f in ls_up_fs.sym ls_up_fs.sch; do git show origin/claude/l1-logic-macros:macros/glue/ls_up_fs/schematic/xschem/$f > /var/tmp/claude-0/lsfs_sym/$f; done && cat > scripts/g2slot/gen_ctrl_sheets.py <<'EOF'
+"""Writes the xschem sheets of the control block, macros/slot_16/schematic/xschem/{s16_ctrl,s16_mode,s16_ls5}.sch, and
+symbols for s16_mode / s16_ls5, from macros/s16_ctrl/netlist/source/s16_ctrl.spice. Glue cells are placed with their
+own symbols (macros/glue/<cell>/schematic/xschem/<cell>.sym); every pin carries a net label at its coordinate (read
+from the symbol), ports are iopins, 0 V joins are vsources. Check: scripts/g2slot/check_ctrl_sheets.py."""
+import os, re, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from gen_slot16_sheet import ROOT, read_lines, instances, subckt_ports, HDR
+NET = f"{ROOT}/macros/s16_ctrl/netlist/source/s16_ctrl.spice"
+OUT = f"{ROOT}/macros/slot_16/schematic/xschem"
+LOCAL = ["s16_mode", "s16_ls5", "s16_ctrl"]
+
+def sym_path(cell):
+    for p in (f"{OUT}/{cell}.sym", f"{ROOT}/macros/glue/{cell}/schematic/xschem/{cell}.sym", f"/var/tmp/claude-0/lsfs_sym/{cell}.sym"):
+        if os.path.exists(p):
+            return p
+    raise SystemExit(f"no symbol for {cell}")
+
+def sym_pins(cell):
+    pins = []
+    for l in open(sym_path(cell)):
+        m = re.match(r"B 5 (\S+) (\S+) (\S+) (\S+) \{name=(\S+)", l)
+        if m:
+            x1, y1, x2, y2 = map(float, m.groups()[:4]); pins.append((m.group(5), (x1 + x2) / 2, (y1 + y2) / 2))
+    return pins
+
+def write_sym(cell, ports):
+    n = len(ports); left = ports[: (n + 1) // 2]; right = ports[(n + 1) // 2:]
+    h = max(len(left), len(right)) * 20
+    s = [HDR + f'K {{type=subcircuit\nformat="@name @pinlist @symname"\ntemplate="name=X1"\n}}\nV {{}}\nS {{}}\nE {{}}',
+         f"B 4 -120 -20 120 {h} {{}}", f"T {{{cell}}} -40 -45 0 0 0.3 0.3 {{}}", f"T {{@name}} -40 {h+5} 0 0 0.25 0.25 {{}}"]
+    for i, p in enumerate(left):
+        s.append(f"B 5 -122.5 {i*20-2.5} -117.5 {i*20+2.5} {{name={p} dir=inout}}\nT {{{p}}} -110 {i*20-7} 0 0 0.2 0.2 {{}}")
+    for i, p in enumerate(right):
+        s.append(f"B 5 117.5 {i*20-2.5} 122.5 {i*20+2.5} {{name={p} dir=inout}}\nT {{{p}}} 110 {i*20-7} 0 1 0.2 0.2 {{}}")
+    open(f"{OUT}/{cell}.sym", "w").write("\n".join(s) + "\n")
+
+def write_sch(cell):
+    E = [HDR + "K {}\nV {}\nS {}\nE {}",
+         f"T {{{cell} (g2-slot): generated by scripts/g2slot/gen_ctrl_sheets.py from macros/s16_ctrl/netlist/source/s16_ctrl.spice}} -900 -700 0 0 0.35 0.35 {{}}"]
+    k = [0]
+    def lab(x, y, net):
+        k[0] += 1; E.append(f"C {{lab_pin.sym}} {x} {y} 0 0 {{name=l{k[0]} sig_type=std_logic lab={net}}}")
+    for i, p in enumerate(subckt_ports(NET, cell)):
+        E.append(f"C {{iopin.sym}} -900 {-620 + i*20} 0 1 {{name=p{i+1} lab={p}}}")
+    for j, t in enumerate(instances(NET, cell)):
+        name = t[0]; nodes = [x for x in t[1:] if "=" not in x]
+        x0, y0 = -500 + (j % 5) * 300, -600 + (j // 5) * 220
+        if name.startswith("V"):
+            E.append(f"C {{vsource.sym}} {x0} {y0} 0 0 {{name={name} value=0 savecurrent=false}}")
+            lab(x0, y0 - 30, nodes[0]); lab(x0, y0 + 30, nodes[1]); continue
+        sub = nodes[-1]; conns = nodes[:-1]
+        if sub in LOCAL:
+            ports = subckt_ports(NET, sub)
+        else:
+            ports = subckt_ports(f"{ROOT}/macros/slot_16/netlist/standins/glue_cells.spice", sub)
+        pins = {p: (x, y) for p, x, y in sym_pins(sub)}
+        E.append(f"C {{{sub}.sym}} {x0} {y0} 0 0 {{name={name}}}")
+        for p, net in zip(ports, conns):
+            x, y = pins[p]; lab(x0 + x, y0 + y, net)
+    open(f"{OUT}/{cell}.sch", "w").write("\n".join(E) + "\n")
+
+if __name__ == "__main__":
+    for c in ("s16_mode", "s16_ls5"):
+        write_sym(c, subckt_ports(NET, c))
+    for c in LOCAL:
+        write_sch(c)
+    rc = open(f"{OUT}/xschemrc").read()
+    if "xschemrc_glue.tcl" not in rc:
+        rc += ("# glue library symbols (and ls_up_fs while it is only on claude/l1-logic-macros: copy its symbol dir to\n"
+               "# /var/tmp/claude-0/lsfs_sym, see check_ctrl_sheets.py)\n"
+               "proc append_xschem_library_path_unique {p} {global XSCHEM_LIBRARY_PATH; append XSCHEM_LIBRARY_PATH :$p}\n"
+               "source [file dirname [info script]]/../../../glue/xschemrc_glue.tcl\n"
+               "append XSCHEM_LIBRARY_PATH :/var/tmp/claude-0/lsfs_sym\n")
+        open(f"{OUT}/xschemrc", "w").write(rc)
+    print("wrote", OUT)
+EOF
+python3 scripts/g2slot/gen_ctrl_sheets.py && ls macros/slot_16/schematic/xschem/
+```
+
+</details>
+
+Now the netlist-back check for the three control sheets.
+
+*[Write and run control sheet check (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > scripts/g2slot/check_ctrl_sheets.py <<'EOF'
+"""Netlists macros/slot_16/schematic/xschem/s16_ctrl.sch (hierarchically) with xschem and compares every instance of
+s16_ctrl, s16_mode and s16_ls5 with macros/s16_ctrl/netlist/source/s16_ctrl.spice: names, cells, nodes in order.
+Prints MISMATCHES <n>."""
+import os, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(__file__))
+from gen_slot16_sheet import ROOT, read_lines, instances
+NET = f"{ROOT}/macros/s16_ctrl/netlist/source/s16_ctrl.spice"
+d = f"{ROOT}/macros/slot_16/schematic/xschem"; out = tempfile.mkdtemp()
+env = dict(os.environ, PDK_ROOT=os.environ.get("PDK_ROOT", "/foss/pdks"), PDK="gf180mcuD")
+r = subprocess.run(["xschem", "-n", "-s", "-q", "-x", "--rcfile", f"{d}/xschemrc", "-o", out, f"{d}/s16_ctrl.sch"],
+                   cwd=d, env=env, capture_output=True, text=True, timeout=120)
+lines = read_lines(f"{out}/s16_ctrl.spice")
+blocks, cur = {"s16_ctrl": {}}, "s16_ctrl"
+for l in lines:
+    t = l.split()
+    if not t or t[0].startswith("*"):
+        continue
+    if t[0].lower() == ".subckt":
+        cur = t[1]; blocks.setdefault(cur, {})
+    elif t[0].lower() == ".ends":
+        cur = "s16_ctrl"
+    elif t[0][0] in "XV":
+        blocks.setdefault(cur, {})[t[0]] = [x for x in t[1:] if "=" not in x]
+bad = n = 0
+for cell in ("s16_ctrl", "s16_mode", "s16_ls5"):
+    sch = blocks.get(cell, {})
+    for t in instances(NET, cell):
+        n += 1; src = [x for x in t[1:] if "=" not in x]; s = sch.get(t[0])
+        if t[0].startswith("V"):
+            src, s = src[:2], (s or [])[:2]
+        if s != src:
+            print(cell, t[0], "\n  src", src, "\n  sch", s); bad += 1
+    extra = set(sch) - {t[0] for t in instances(NET, cell)}
+    for e in extra:
+        print(cell, "extra in sheet:", e); bad += 1
+print("instances", n, "MISMATCHES", bad)
+if bad and r.stderr:
+    print(r.stderr[-800:])
+EOF
+python3 scripts/g2slot/check_ctrl_sheets.py 2>&1 | tail -12
+```
+
+</details>
+
+Control sheets netlist back with 0 mismatches over 46 instances (s16_ctrl 19, s16_mode 22, s16_ls5 1 + joins). Checking the mode comparison.
+
+*[Compare gate-level vs B-source results (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q done /var/tmp/claude-0/cmp.log; do sleep 15; done; cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare && python3 - <<'EOF'
+import json
+keys=['en3','en3b','iref0','iref1','vcm','vref','outp','outn','vinp','vinn','padout','bus0','bus1','i5','i3']
+tol={'iref0':5e-9,'iref1':5e-9,'i5':0.2e-6,'i3':0.2e-6}
+lines=[]
+for v in ['3.0','3.3','5.0','5.5']:
+    g={r['case']:r for r in json.load(open(f'gate_{v}.json'))}; b={r['case']:r for r in json.load(open(f'bsrc_{v}.json'))}
+    for c in g:
+        diffs=[]
+        for k in keys:
+            d=g[c][k]-b[c][k]
+            if abs(d) > tol.get(k,2e-3): diffs.append(f"{k} {b[c][k]:.4g} -> {g[c][k]:.4g}")
+        lines.append(f"{v} V {c:11s}: " + ("same (within 2 mV / 5 nA / 0.2 uA)" if not diffs else "; ".join(diffs)))
+open('compare.txt','w').write("\n".join(lines)+"\n"); print("\n".join(lines))
+EOF
+```
+
+</details>
+
+While the comparison finishes: generating the pin list for `l2-slot` (every control instance with cell, pin → net, and the block's ports with their `slot_16` nets).
+
+*[Generate control pin list (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > scripts/g2slot/ctrl_pinlist.py <<'EOF'
+"""Writes docs/migration/g2-slot/CONTROL_PINLIST.md: every instance of the control block (s16_ctrl and its sub-blocks)
+with cell, pin -> net, and the block's ports with the slot_16 nets they connect to. From the source netlists."""
+import os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from gen_slot16_sheet import ROOT, instances, subckt_ports
+NET = f"{ROOT}/macros/s16_ctrl/netlist/source/s16_ctrl.spice"
+GLUE = f"{ROOT}/macros/slot_16/netlist/standins/glue_cells.spice"
+TOP = f"{ROOT}/macros/slot_16/netlist/source/slot_16.spice"
+out = ["# Control block of slot 16: pin list for the layout (g2-slot)", "",
+       "Generated by `scripts/g2slot/ctrl_pinlist.py` from `macros/s16_ctrl/netlist/source/s16_ctrl.spice` (branch",
+       "`claude/g2-slot`); the netlist is the authority. Cells: `macros/glue/<cell>` (`ls_up_fs` from `claude/l1-logic-macros`",
+       "until it is on `migration`). Hierarchy: `s16_ctrl` contains `s16_mode` (decoder) and 8 x `s16_ls5` (one `ls_up_fs`",
+       "each). Supplies: `vdd3` = slot `vdd_3v3`, `vdd5` = slot `vdd_5v0`, `vss` = `vss_5v0` / `vss_3v3` (one net).", ""]
+xc = [t for t in instances(TOP, "slot_16") if t[0] == "XC"][0]
+ports = subckt_ports(NET, "s16_ctrl"); conns = [x for x in xc[1:] if "=" not in x][:-1]
+out += ["## Ports of `s16_ctrl` and their nets in `slot_16`", "", "| Port | slot_16 net |", "| --- | --- |"]
+out += [f"| `{p}` | `{n}` |" for p, n in zip(ports, conns)] + [""]
+for cell in ("s16_ctrl", "s16_mode", "s16_ls5"):
+    out += [f"## Instances in `{cell}`", "", "| Instance | Cell | Pins (pin = net) |", "| --- | --- | --- |"]
+    for t in instances(NET, cell):
+        nodes = [x for x in t[1:] if "=" not in x]
+        if t[0].startswith("V"):
+            out.append(f"| {t[0]} | same-net join (one net in the layout) | `{nodes[0]}` = `{nodes[1]}` |"); continue
+        sub = nodes[-1]
+        pp = subckt_ports(NET, sub) if sub in ("s16_mode", "s16_ls5") else subckt_ports(GLUE, sub)
+        out.append(f"| {t[0]} | `{sub}` | " + ", ".join(f"{p} = `{n}`" for p, n in zip(pp, nodes[:-1])) + " |")
+    out.append("")
+cnt = {}
+def count(cell, mult=1):
+    for t in instances(NET, cell):
+        if t[0].startswith("V"): continue
+        sub = [x for x in t[1:] if "=" not in x][-1]
+        if sub in ("s16_mode", "s16_ls5"): count(sub, mult)
+        else: cnt[sub] = cnt.get(sub, 0) + mult
+count("s16_ctrl")
+out += ["## Cell count", "", "| Cell | Count |", "| --- | --- |"] + [f"| `{k}` | {v} |" for k, v in sorted(cnt.items())]
+open(f"{ROOT}/docs/migration/g2-slot/CONTROL_PINLIST.md", "w").write("\n".join(out) + "\n")
+print(cnt)
+EOF
+python3 scripts/g2slot/ctrl_pinlist.py
+```
+
+</details>
+
+*[Wait for comparison; show differences (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q done /var/tmp/claude-0/cmp.log; do sleep 15; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/tasks/bzjmmlqfw.output | grep -v "same" ; grep -c "same" /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare/compare.txt
+```
+
+</details>
+
+*[Compute comparison directly (in the cloud container; 49 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare && ls; python3 - <<'EOF'
+import json
+keys=['en3','en3b','iref0','iref1','vcm','vref','outp','outn','vinp','vinn','padout','bus0','bus1','i5','i3']
+tol={'iref0':5e-9,'iref1':5e-9,'i5':0.2e-6,'i3':0.2e-6}
+lines=[]
+for v in ['3.0','3.3','5.0','5.5']:
+    g={r['case']:r for r in json.load(open(f'gate_{v}.json'))}; b={r['case']:r for r in json.load(open(f'bsrc_{v}.json'))}
+    for c in g:
+        diffs=[f"{k} {b[c][k]:.4g} -> {g[c][k]:.4g}" for k in keys if abs(g[c][k]-b[c][k]) > tol.get(k,2e-3)]
+        lines.append(f"{v} V {c:11s}: " + ("same (within 2 mV / 5 nA / 0.2 uA)" if not diffs else "; ".join(diffs)))
+open('compare.txt','w').write("B-source control (s16_ctrl at cd9e1fb, harness analog_switch_small / sw_lvl_shift) -> gate-level control (glue cells, ls_up_fs, xgate); slot_modes.py, typical, 27 C\n"+"\n".join(lines)+"\n")
+print("\n".join(l for l in lines if "same" not in l)); print(sum("same" in l for l in lines), "of", len(lines), "same")
+EOF
+```
+
+</details>
+
+*[Update en_ctrl model; commit and push (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='macros/slot_16/verification/acceptance/en_ctrl/models/en_ctrl_g2slot.spice'; s=open(p).read()
+s=s.replace("*@include macros/slot_16/netlist/standins/analog_switch_small.spice\n*@include macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_magic.spice\n","*@include macros/slot_16/netlist/standins/glue_cells.spice\n")
+s=s.replace("* Parts: s16_ctrl (mode decoder behavioural), harness sw_lvl_shift / analog_switch_small stand-ins, glue hv_inv_1.","* Parts: s16_ctrl at gate level (2026-12-02): glue std_inv_2 / std_nand2_2 / std_nor2_2, ls_up_fs, xgate, hv_inv_1.")
+open(p,'w').write(s)
+EOF
+grep -n "include\|Parts" macros/slot_16/verification/acceptance/en_ctrl/models/en_ctrl_g2slot.spice; git add -A macros scripts docs/migration/g2-slot && git commit -q -m "s16_ctrl at gate level: glue std_inv_2/nand2/nor2 decoder (22 gates), fail-safe ls_up_fs shifters (8), xgate switches (10) instead of analog_switch_small, hv_inv_1 (2); control sheets s16_ctrl/s16_mode/s16_ls5 (46 instances, 0 mismatches); CONTROL_PINLIST.md; mode comparison vs B-source version
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+Delivering the netlist and pin list to `l2-slot` and the coordinator now (l2-slot is blocked on it), then the `en_ctrl` deck.
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Rerun en_ctrl deck with gate-level control (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root && rm -rf macros/slot_16/verification/acceptance/en_ctrl/_work && timeout 3000 python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml --model g2slot -j 4 > /var/tmp/claude-0/deck_en.log 2>&1; awk -F'|' 'NR>7{for(i=2;i<=11;i++){gsub(/^ +| +$/,"",$i)}; print $2" | max "$9" got "$10" | "$11}' macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md | sed 's/\xe2\x80\x8b//g' | grep -v "^ |"; rm -rf macros/slot_16/verification/acceptance/en_ctrl/_work
+```
+
+</details>
+
+*[Find case with high vdd3 static current (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/parameters && head -5 pvt_params.md | cut -c1-200; grep -E "1138|1\.13" pvt_params.md | head -3 | cut -c1-300; awk -F'|' 'NR>2 && $0 ~ /[0-9]/ {print}' pvt_params.md | sort -t'|' -k8 -g | tail -3 | cut -c1-300
+```
+
+</details>
+
+*[Update SUMMARY, commit deck results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='docs/migration/g2-slot/SUMMARY.md'; s=open(p).read()
+add="""
+## 7. Control at gate level (2026-12-02, coordinator's request; commit after cd9e1fb)
+
+`macros/s16_ctrl/netlist/source/s16_ctrl.spice` now uses glue cells only: decoder `s16_mode` of 22 gates
+(`std_inv_2` x7, `std_nand2_2` x8, `std_nor2_2` x7) on `vdd_3v3`; every 3.3 -> 5 V crossing through the fail-safe
+`ls_up_fs` (x8; from `claude/l1-logic-macros` f0f2940 until it is on `migration`, via
+`scripts/g2slot/make_glue_include.py`); the 10 switches are `xgate` (each pair driven by its own `ls_up_fs`) instead of
+`analog_switch_small`, whose internal `sw_lvl_shift` latch was not fail-safe; `hv_inv_1` x2 for `en_3v3`. Pin list:
+`docs/migration/g2-slot/CONTROL_PINLIST.md`. Sheets `macros/slot_16/schematic/xschem/{s16_ctrl,s16_mode,s16_ls5}.sch`:
+46 instances, MISMATCHES 0 (`check_ctrl_sheets.py`). Area about 25 000 um2, outside the art (`ls_up_fs` 108.4 x 27.5 um each).
+
+| Check | Output | Result |
+| --- | --- | --- |
+| all 12 modes x 3.0 / 3.3 / 5.0 / 5.5 V typical, gate level vs B-source | `results/ctrl_compare/compare.txt` | functional values equal within 2 mV / 5 nA; idle bus pins 0.7 .. 1.2 mV (was 3 .. 5 mV) into 100 MOhm; disabled D2S inputs float near 0.06 V (was 0.5 .. 0.8 V); **vdd_3v3 off, vdd_5v0 on: slot fully off, vdd_5v0 < 10 nA (was ~50 uA), buses isolated: open problem 1 closed** |
+| `g1-test-decks` `en_ctrl` deck | `macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md` | all functional rows pass; vdd_5v0 static current now passes (<= 347 nA, was 66 uA). **Fail:** vdd_3v3 static 1.14 uA (limit 240 nA) only at ff / 125 C with vdd_3v3 3.6 V above vdd_5v0 3.0 V (case 2): `hv_inv_1` on vdd_3v3 driven by a 3.0 V high conducts slightly. **Fail:** disable delay enable -> en_3v3 falling 1.39 us (limit 410 ns): the fall of `ls_up_fs` through its weak leaker. Limits not changed; both reported to the coordinator |
+"""
+s=s.rstrip("\n")+"\n"+add
+s=s.replace("1. **Fail-safe of the level shifters:**","1. **(Closed 2026-12-02 by the gate-level control, section 7.)** Fail-safe of the level shifters:")
+open(p,'w').write(s)
+EOF
+git add -A docs macros scripts && git commit -q -m "g2-slot: en_ctrl deck rerun on the gate-level control (vdd_5v0 static passes; vdd_3v3 static 1.14 uA and disable delay 1.39 us fail, reported); SUMMARY section 7
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
