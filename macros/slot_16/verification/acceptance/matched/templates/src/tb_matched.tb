@@ -84,12 +84,24 @@ if ulo < -1e29
   if e1[0] < 1m
     let ulo = u[0]
   end
+* the edge in the first interval: interpolate
+  if e1[0] >= 1m
+    if e1[1] < 1m
+      let ulo = u[0] + (1m - e1[0])*(u[1] - u[0])/(e1[1] - e1[0])
+    end
+  end
 end
 if uhi < -1e29
   let uhi = 0
   if e1[nlast] < 1m
     if v(src)[nlast] > 0.994
       let uhi = u[nlast]
+    end
+  end
+* the edge in the last interval: interpolate
+  if e1[nlast] >= 1m
+    if e1[nlast-1] < 1m
+      let uhi = u[nlast-1] + (1m - e1[nlast-1])*(u[nlast] - u[nlast-1])/(e1[nlast] - e1[nlast-1])
     end
   end
 end

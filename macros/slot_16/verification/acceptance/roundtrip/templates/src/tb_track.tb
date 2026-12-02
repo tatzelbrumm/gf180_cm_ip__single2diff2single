@@ -33,12 +33,24 @@ if ulo < -1e29
   if dev[0] < 2m
     let ulo = dsrc[0]
   end
+* the edge in the first interval: interpolate
+  if dev[0] >= 2m
+    if dev[1] < 2m
+      let ulo = dsrc[0] + (2m - dev[0])*(dsrc[1] - dsrc[0])/(dev[1] - dev[0])
+    end
+  end
 end
 if uhi < -1e29
   let uhi = 0
   if dev[nlast] < 2m
     if v(src)[nlast] > CACE[CACE{vdd} - 0.006]
       let uhi = dsrc[nlast]
+    end
+  end
+* the edge in the last interval: interpolate
+  if dev[nlast] >= 2m
+    if dev[nlast-1] < 2m
+      let uhi = dsrc[nlast-1] + (2m - dev[nlast-1])*(dsrc[nlast] - dsrc[nlast-1])/(dev[nlast] - dev[nlast-1])
     end
   end
 end
