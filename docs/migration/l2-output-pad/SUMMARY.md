@@ -66,6 +66,7 @@ Output files below are relative to `macros/gf180mcu_IOPadDiff2Single/verificatio
 | Pad cell: edge / abutment (fork `tatzelbrumm/gf180mcu_ocd_chipalooza`, `wide-custom-pads-cm` ba94c12) | `python3 -I custom_pads/tools/pad_edge_check.py --pins --absorb 4,4 <gds> gf180mcu_IOPadDiff2Single` | `pad_edge_check.txt` | **EDGE_SUMMARY ok**, 2 warnings (Metal2 tap straps absent at the wide edges, as in the frame's rails-only stripe; the input pad has the same) |
 | Pad cell: rails one net per supply | `python3 -I macros/gf180_cm_io/scripts/rail_groups.py <gds> <cell>` (bare pad and layout) | `pad_wr4_4/rail_groups.txt` | **RAILS_JOINED** for both |
 | Pad cell: bare widened pad vs the pad netlist (plain extraction, the harness's way) | `NOTOPPORTS=0 bash macros/gf180_cm_io/scripts/lvs_magic.sh <wr4_4 gds> gf180_cm_io__asig_out_wr4_4 macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice gf180_cm_io__asig_out <dir>` | `pad_wr4_4/magic_lvs_plain/` | **MATCH** |
+| PDK cells unchanged (h-harness run 7: a same-name cell with other content must not ship) | `python3 scripts/l2_output_pad/pdk_cells_check.py <gds>` | `pdk_cells_check.txt` | **PDK_CELLS SAME**: `Bondpad_5LM`, `comp018green_esd_cdm` equal to `gf180mcu_ocd_io` (geometry per layer, texts, instances); the build had stripped the CDM cell's four labels (fixed 2026-12-02 10:50, `stub_terms` keeps the pad's subcell labels; geometry XOR vs the previous GDS empty on every drawn layer) |
 | One top cell, one PR boundary | `build_pad.finalize_hierarchy` (in the build) | the GDS | top cell `gf180mcu_IOPadDiff2Single` only; its only child is the pad cell (the primitives are flattened into the top, as in the input pad; XOR against the hierarchical form empty on every layer); 0/0 in the top cell: (-40,0;115,350) only (the pad cell and its two rail cells keep their own, as in the input pad) |
 
 Against g2-output-pad's own limits (its SUMMARY, typical): gain 0.49 ... 0.51 pass; INL <= 10 mV pass; BW >= 1 MHz
@@ -134,6 +135,7 @@ python3 scripts/l2_output_pad/sim_stress.py              # first criteria
 python3 scripts/l2_output_pad/sim_failsafe.py            # enable path fail-safe on the extracted pad
 python3 scripts/l2_output_pad/esd_contacts.py            # contacts of the kept ESD blocks
 python3 scripts/l2_output_pad/iq_trace.py                # output-stage I_Q, layout's devices vs schematic
+python3 scripts/l2_output_pad/pdk_cells_check.py macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz
 # pad cell checks
 (cd <gf180mcu_ocd_chipalooza, branch wide-custom-pads-cm> && python3 -I custom_pads/tools/pad_edge_check.py --pins --absorb 4,4 \
         $OLDPWD/macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz gf180mcu_IOPadDiff2Single)

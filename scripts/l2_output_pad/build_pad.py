@@ -129,7 +129,9 @@ class Build:
         self.terms.setdefault(net, []).append((layer, region))
 
     def stub_terms(self):
-        for name, lay, pt in self.texts(self.pad):
+        # keep=True: the pad's subcells include PDK cells (comp018green_esd_cdm, ...) whose labels must stay as in the PDK
+        # (a same-name cell with other content must not ship); only the stub labels of the pad cell itself go, below
+        for name, lay, pt in self.texts(self.pad, keep=True):
             if name in STUBS:
                 self.add_term(STUBS[name], lay, self.poly_at(self.pad, lay, pt, db.Trans()))
         # remove the stub labels from the pad cell (they would become ports); keep PAD and the rails
