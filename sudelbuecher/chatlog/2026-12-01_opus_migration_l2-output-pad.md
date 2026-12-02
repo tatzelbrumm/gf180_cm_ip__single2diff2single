@@ -8,7 +8,7 @@ Session `session_01XU3KH8goWzmPrLvQxZr794`, Claude (configured model `not stated
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 11:30; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 12:20; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -8844,7 +8844,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git 
 
 Pushed (`dd58b91`). Now the notes branch: cited outputs, RUNLOG and the chat log export.
 
-*[Push notes, outputs and chat log to sudel_buecher (in the cloud container).]*
+*[Push notes, outputs and chat log to sudel_buecher (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -8860,6 +8860,922 @@ git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md sudel
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; git push -q origin HEAD:sudel_buecher 2>&1 | tail -2; git ls-remote origin sudel_buecher | cut -c1-12; git rev-parse --short=12 HEAD
+```
+
+</details>
+
+Both branches are pushed and the remote heads match. Reporting to the coordinator (acceptance commands, pins) and the pin positions to h-harness:
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 10 to completed.  
+Set task 5 to completed.]*
+
+*[Confirm clean working tree (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git status --short | head -5; git log --oneline -3
+```
+
+</details>
+
+The output pad is finished and pushed: it includes the coordinator's latest schematic changes, and the pad cell is in its final form. Layout, DRC, LVS, extraction and the typical-corner simulations all pass. The design is on `claude/l2-output-pad` at `dd58b91`; notes, run log and the chat log export are on `sudel_buecher` at `d4f6e80`.
+
+**What changed this round**
+- **Schematic changes laid out:** I merged `migration` first; it brings g2-output-pad's new `en_delay` block, the extra pull-down XTDI, and four switch gates moved to new nets. The new and changed cells were made with the l1 generators. As a side effect, TDN and SABN are now 1 µm as in the schematic, so the earlier width difference is gone.
+- **New mirror tree:** I took l1's redrawn tree with BN as one 6 µm finger. The output stage's quiescent current is back to the schematic's value: 205.9 µA at 3.3 V against 205.4.
+- **Pad cell finalized like the input pad:** the substrate tap ring is moved out to the 155 µm cell edges. I gave the copied rail cells their own suffix (`_wro4_4`) so they can't clash with the input pad's (`_wr4_4`). The layout is now in `layout/klayout/` and `layout/gds/` is empty. There is one top cell whose only child is the pad, and one PR boundary (−40, 0; 115, 350).
+- **Stripes per side: 4 and 4.** Narrowing towards 75 µm isn't possible: the left strip holds the 35.72 µm unit array and the right strip the 34.28 µm loads, and a 3-stripe side is 30 µm.
+
+**Checks on the final layout**
+
+| Check | Result |
+|---|---|
+| DRC (all decks except antenna) | only the die coverage/fill rules |
+| Antenna deck | 0 violations |
+| Connectivity (all metal layers) | no opens, no shorts |
+| LVS, Magic + netgen | match |
+| Structural reference vs schematic | match, no property differences |
+| ESD contacts of the kept pad blocks | pass |
+| Fork edge check | `EDGE_SUMMARY ok`, same 2 warnings as the input pad |
+| Supply rails, one net each | joined |
+| Bare widened pad LVS | match |
+
+**Extracted, typical corner**
+- Gain 0.5000 and INL equal to the schematic.
+- Supply current at 3.0 V: 294 µA against 293.
+- Bandwidth 1.78 MHz against 2.00 MHz in the schematic; the 1 MHz limit is met.
+- Fail-safe: both power-sequencing cases leave the pad inactive, and the control case shows it active. That control case is now an operating point: all its sources are DC, and its transient never finished on the flat extracted netlist (it was killed when the session stopped at 06:34).
+- The three first criteria are unchanged, including the 6.07 / 6.15 V on the pad's own output devices when it is disabled and pulled past a rail. The coordinator has recorded that for you.
+
+**Getting there**
+- Routing at first failed to converge for several runs. Routing the six nets on the small-NMOS cell's pins first fixed it, and rip-up now keeps its best state.
+- Moving the tap ring caused two new spacing errors (Dualgate to tap, n-well to n-well), fixed by small shifts.
+- Flattening the primitives into the top briefly broke LVS: the standard cells' well labels became ports. The build now keeps only its own labels.
+
+**Left open**
+- For g2-output-pad: putting the real level shifter in place of `ls_ideal`, and the 2 kΩ resistor bodies on DVSS (BACKANNOTATION items 1 and 2).
+- Phase margin and process corners were not run on the extracted netlist.
+- l1-nmos-arrays asked whether the slot's copy of the tree should get the same one-finger BN fix. That's for the slot side to decide, so I passed the question to the coordinator.
+
+I sent the coordinator the acceptance commands and the core-side pin positions, and sent the pins to h-harness: vinp 20.19, vinn 25.19, vref 30.19, iref 35.19, en_3v3 40.19, en_3v3_b 45.19 µm. To run the fork's edge check I cloned `tatzelbrumm/gf180mcu_ocd_chipalooza` read-only. The full list is in `docs/migration/l2-output-pad/SUMMARY.md`.
+
+## Turn 11 — 2026-12-02 11:44
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator accepted and merged the layout, and g2-output-pad has taken back-annotation items 1 and 2. Merging `migration` and checking what the source netlist now holds:
+
+*[Merge migration and inspect the updated source (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git fetch -q origin migration && git merge --no-edit FETCH_HEAD 2>&1 | tail -2; git log --oneline -1; S=macros/gf180mcu_IOPadDiff2Single/netlist/source; grep -n "^XLS\|ls_ideal\|^XR0\|^XI[12]\|std_inv_2\|level_shift\|^XM[0-9]* ls_\|^\.include\|^\.subckt" $S/gf180mcu_IOPadDiff2Single.spice | head -30; ls $S
+```
+
+</details>
+
+*[Read the overlay part of lvs_equiv (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -n "def schematic" -A12 scripts/l2_output_pad/lvs_equiv.py | head -16
+```
+
+</details>
+
+*[Rerun equivalence against migration's source (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p="scripts/l2_output_pad/lvs_equiv.py"; t=open(p).read()
+old='''    top = open(os.path.join(SRC, "gf180mcu_IOPadDiff2Single.spice")).read()
+    top = top.replace("XR0 pad core vdd ppolyf_u_1k_6p0", "XR0 pad core vss ppolyf_u_1k_6p0")'''
+new='''    top = open(os.path.join(SRC, "gf180mcu_IOPadDiff2Single.spice")).read()
+    # back-annotation overlay (BACKANNOTATION items 1, 2): applied only where the source does not have them yet
+    n_overlay = top.count("XR0 pad core vdd ppolyf_u_1k_6p0") + len(re.findall(r"^XLS ", top, re.M))
+    print(f"back-annotation overlay: {n_overlay} substitution(s) applied to the source "
+          f"({'none: the source carries items 1 and 2 itself' if n_overlay == 0 else 'items 1 / 2 not yet in the source'})")
+    top = top.replace("XR0 pad core vdd ppolyf_u_1k_6p0", "XR0 pad core vss ppolyf_u_1k_6p0")'''
+assert old in t; t=t.replace(old,new); open(p,"w").write(t)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD PDK_ROOT=/foss/pdks; python3 scripts/l2_output_pad/lvs_ref.py >/dev/null; timeout 900 python3 scripts/l2_output_pad/lvs_equiv.py 2>&1 | tail -3; F=macros/gf180mcu_IOPadDiff2Single/verification/lvs/equiv/equiv.lvs.out; grep -n "Number of devices\|Number of nets\|Final result\|Property errors" $F | tail -4
+```
+
+</details>
+
+*[Update docs, commit and push the equivalence rerun (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p="docs/migration/l2-output-pad/SUMMARY.md"; t=open(p).read()
+old_start=t.index("5. Source netlist still has `ls_ideal`")
+old_end=t.index("\n\n", old_start)
+t=t[:old_start]+"5. ~~Source netlist still has `ls_ideal` and the 2 kOhm bodies on `vdd`~~: taken by g2-output-pad (on `migration`, 2026-12-02); `lvs_equiv.py` against `migration`'s source applies no overlay and matches uniquely (95 devices, 55 nets, no property errors)."+t[old_end:]
+t=t.replace("netlist in\n   `BACKANNOTATION.md` item 1 (not yet in the source netlist).","netlist in\n   `BACKANNOTATION.md` item 1 (taken into the source netlist by g2-output-pad).")
+open(p,"w").write(t)
+p="docs/migration/l2-output-pad/BACKANNOTATION.md"; t=open(p).read()
+t=t.replace("| `XLS ... ls_ideal` (behavioural) | replace `XLS` by the netlist below |","| was `XLS ... ls_ideal` (behavioural); **taken** (source on `migration`, 2026-12-02) | done |")
+t=t.replace("| `XR0 pad core vdd ppolyf_u_1k_6p0 ...` (body terminal `vdd`) | body terminal `DVSS` |","| was body terminal `vdd`; **taken** (`XR0 pad core vss`, source on `migration`, 2026-12-02) | done |")
+open(p,"w").write(t)
+EOF
+grep -c "taken" docs/migration/l2-output-pad/BACKANNOTATION.md; rm -rf scripts/l2_output_pad/__pycache__; git add -A docs/migration/l2-output-pad scripts/l2_output_pad macros/gf180mcu_IOPadDiff2Single/verification/lvs/equiv macros/gf180mcu_IOPadDiff2Single/netlist/layout; git commit -q -m "l2-output-pad: lvs_equiv against migration's source (level shifter and 2 kOhm bodies taken by g2): no overlay applied, match uniquely
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; git push -q origin claude/l2-output-pad 2>&1 | tail -1; git ls-remote origin claude/l2-output-pad | cut -c1-8; git rev-parse --short=8 HEAD
+```
+
+</details>
+
+*[Push RUNLOG, equivalence output and chat log (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; L=sudelbuecher/logs/migration/l2-output-pad; cp /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/lvs/equiv/equiv.lvs.out $L/equiv.lvs.out; cat >> $L/RUNLOG.md <<'EOF'
+
+## 2026-12-02 10:44: accepted and merged; lvs_equiv against migration's source
+
+- Coordinator: accepted by rerun, merged into `migration`; g2-output-pad took BACKANNOTATION items 1 (real level shifter)
+  and 2 (2 kOhm bodies on DVSS). Merged `migration`, reran `lvs_equiv.py`: overlay applied 0 times, "Circuits match
+  uniquely", 95 devices, 55 nets, no property errors (`equiv.lvs.out`). Design branch 5350401. Standing by.
+EOF
+python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: lvs_equiv against migration's source (match, no overlay), RUNLOG, chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git ls-remote origin sudel_buecher | cut -c1-8; git rev-parse --short=8 HEAD
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The coordinator re-ran my checks on the output pad layout, accepted it and merged it into `migration`. The schematic session has now taken back-annotation items 1 and 2 into the source netlist: the real level shifter and the 2 kΩ resistor bodies on DVSS.
+
+I merged `migration` again and reran the layout-reference-vs-schematic check against its source. The one line the coordinator asked for: **"Circuits match uniquely", 95 devices, 55 nets, no property errors.** I changed the script to count how many back-annotation substitutions it applies, and it applied none, so the match is against the schematic as it stands.
+
+I updated SUMMARY.md and BACKANNOTATION.md to show items 1 and 2 as taken, and pushed to `claude/l2-output-pad` at `5350401`. The run log entry, the check output and a fresh chat-log export are on `sudel_buecher` at `2502333`. I reported the result to the coordinator and am standing by for its next instruction.
+
+## Turn 12 — 2026-12-02 11:48
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Compare PDK-named cells in pad GDS files with the PDK (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; cat > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/cellcmp.py <<'EOF'
+import sys, klayout.db as kdb
+PDK = "/foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds"
+def sig(ly, c):
+    """per layer: merged-geometry area/count and sorted texts of the cell itself (not children); child instances"""
+    s = {}
+    for li in ly.layer_indexes():
+        info = ly.get_info(li)
+        sh = c.shapes(li)
+        if sh.is_empty(): continue
+        r = kdb.Region(sh)
+        texts = sorted((t.text.string, t.text.x, t.text.y) for t in sh.each() if t.is_text())
+        s[(info.layer, info.datatype)] = (r.count(), r.area(), tuple(texts))
+    insts = sorted((i.cell.name, str(i.trans)) for i in c.each_inst())
+    return s, insts
+def compare(path):
+    pdk = kdb.Layout(); pdk.read(PDK)
+    ly = kdb.Layout(); ly.read(path)
+    pnames = {c.name for c in pdk.each_cell()}
+    out = []
+    for c in ly.each_cell():
+        if c.name in pnames:
+            a = sig(ly, c); b = sig(pdk, pdk.cell(c.name))
+            if a != b:
+                da = {k: v for k, v in a[0].items() if b[0].get(k) != v}
+                db = {k: v for k, v in b[0].items() if a[0].get(k) != v}
+                out.append((c.name, sorted(set(da) | set(db)), a[1] != b[1]))
+    return out, sum(1 for c in ly.each_cell() if c.name in pnames)
+for p in sys.argv[1:]:
+    diff, n = compare(p)
+    print(p.split("/")[-1], f"{n} cells named as PDK cells; differing: {len(diff)}")
+    for name, layers, inst in diff:
+        print("   ", name, "layers differ:", layers, "instances differ" if inst else "")
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; timeout 900 python3 $S/cellcmp.py macros/gf180_cm_io/layout/gf180_cm_io__asig_out_w4_4.gds.gz macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180_cm_io__asig_out_wr4_4.gds.gz macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180_cm_io__asig_in_wr4_4.gds.gz
+```
+
+</details>
+
+*[Find label removal in build_pad (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -n "def texts" -A22 scripts/l2_output_pad/build_pad.py | head -30; grep -n "erase\|\.clear()" scripts/l2_output_pad/build_pad.py | head
+```
+
+</details>
+
+*[Find callers of texts() and stub_terms (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -n "self.texts(" scripts/l2_output_pad/build_pad.py; sed -n 130,145p scripts/l2_output_pad/build_pad.py
+```
+
+</details>
+
+*[Keep PDK subcell labels in the build (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p="scripts/l2_output_pad/build_pad.py"; t=open(p).read()
+old='''    def stub_terms(self):
+        for name, lay, pt in self.texts(self.pad):'''
+new='''    def stub_terms(self):
+        # keep=True: the pad's subcells include PDK cells (comp018green_esd_cdm, ...) whose labels must stay as in the PDK
+        # (a same-name cell with other content must not ship); only the stub labels of the pad cell itself go, below
+        for name, lay, pt in self.texts(self.pad, keep=True):'''
+assert old in t; t=t.replace(old,new); open(p,"w").write(t)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; cp macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz $S/before_labels.gds.gz; echo saved
+```
+
+</details>
+
+*[Rebuild with labels kept and run checks (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; bash scripts/l2_output_pad/check_all.sh > /var/tmp/check20.log 2>&1; grep "^pass\|wrote\|^DRC\|^CONN\|^LVS" /var/tmp/check20.log
+```
+
+</details>
+
+While that runs, I'll make the PDK-cell comparison a committed check with stricter criteria: per-layer XOR of each cell's own shapes, exact text lists, and identical child instances.
+
+*[Wrote pdk_cells_check.py (in the cloud container; 1 lines of output).]*
+
+*[Run the PDK cell check on old output and input pad (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; timeout 900 python3 scripts/l2_output_pad/pdk_cells_check.py $S/before_labels.gds.gz macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180_cm_io__asig_in_wr4_4.gds.gz 2>&1 | tee $S/pdkcells_before.txt
+```
+
+</details>
+
+*[Wait for rebuild and checks (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; sleep 30; timeout 1500 bash -c 'until grep -q "^LVS\|build failed" /var/tmp/check20.log; do sleep 20; done'; grep "^pass\|wrote\|^DRC\|^CONN\|^LVS" /var/tmp/check20.log; grep "^pass" macros/gf180mcu_IOPadDiff2Single/verification/build.log
+```
+
+</details>
+
+Rebuild: DRC coverage only, connectivity clean, **LVS match**. Now the rest the coordinator listed, plus a geometry XOR against the previous GDS:
+
+*[XOR, PDK cells, equivalence, ESD and edge checks (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD PDK_ROOT=/foss/pdks; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; M=macros/gf180mcu_IOPadDiff2Single; G=$M/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz; R=$(pwd)
+python3 - <<EOF
+import klayout.db as db
+def flat(p):
+    ly=db.Layout(); ly.read(p); return ly, ly.cell("gf180mcu_IOPadDiff2Single")
+la,ta=flat("$S/before_labels.gds.gz"); lb,tb=flat("$G")
+d=[]
+for li in la.layer_indexes():
+    i=la.get_info(li); j=lb.find_layer(i.layer,i.datatype)
+    x=db.Region(ta.begin_shapes_rec(li)) ^ (db.Region(tb.begin_shapes_rec(j)) if j is not None else db.Region())
+    if not x.is_empty(): d.append((i.layer,i.datatype))
+print("geometry XOR vs previous GDS, non-empty layers:", d)
+EOF
+python3 scripts/l2_output_pad/pdk_cells_check.py $G | tee $M/verification/pdk_cells_check.txt | tail -4
+python3 scripts/l2_output_pad/lvs_equiv.py 2>&1 | tail -1
+python3 scripts/l2_output_pad/esd_contacts.py > docs/migration/l2-output-pad/results/esd_contacts.txt 2>&1; tail -2 docs/migration/l2-output-pad/results/esd_contacts.txt
+(cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && git log --oneline -1 && python3 -I custom_pads/tools/pad_edge_check.py --pins --absorb 4,4 $R/$G gf180mcu_IOPadDiff2Single) > $M/verification/pad_edge_check.txt 2>&1; tail -1 $M/verification/pad_edge_check.txt; cp /var/tmp/check20.log $M/verification/check_all.log
+```
+
+</details>
+
+*[Commit the PDK cell fix and push (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p="docs/migration/l2-output-pad/SUMMARY.md"; t=open(p).read()
+anchor="| One top cell, one PR boundary |"
+row="| PDK cells unchanged (h-harness run 7: a same-name cell with other content must not ship) | `python3 scripts/l2_output_pad/pdk_cells_check.py <gds>` | `pdk_cells_check.txt` | **PDK_CELLS SAME**: `Bondpad_5LM`, `comp018green_esd_cdm` equal to `gf180mcu_ocd_io` (geometry per layer, texts, instances); the build had stripped the CDM cell's four labels (fixed 2026-12-02 10:50, `stub_terms` keeps the pad's subcell labels; geometry XOR vs the previous GDS empty on every drawn layer) |\n"
+i=t.index(anchor); t=t[:i]+row+t[i:]
+t=t.replace("python3 scripts/l2_output_pad/iq_trace.py                # output-stage I_Q, layout's devices vs schematic",
+ "python3 scripts/l2_output_pad/iq_trace.py                # output-stage I_Q, layout's devices vs schematic\npython3 scripts/l2_output_pad/pdk_cells_check.py macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz")
+open(p,"w").write(t)
+EOF
+rm -rf scripts/l2_output_pad/__pycache__; git add -A scripts/l2_output_pad docs/migration/l2-output-pad macros/gf180mcu_IOPadDiff2Single/layout/klayout macros/gf180mcu_IOPadDiff2Single/verification macros/gf180mcu_IOPadDiff2Single/netlist/layout; git status --short | head; git commit -q -m "l2-output-pad: PDK cell comp018green_esd_cdm kept as in the PDK (its 4 labels were stripped by the build)
+
+- build_pad.stub_terms reads the pad's labels with keep=True; only the pad cell's own stub labels are removed
+- pdk_cells_check.py: cells named as gf180mcu_ocd_io cells equal the PDK (geometry per layer, texts, instances):
+  output pad SAME (Bondpad_5LM, comp018green_esd_cdm); input pad GDS files SAME (12 cells each)
+- rebuild: geometry XOR vs the previous GDS empty on every drawn layer (only 36/10 label texts differ); DRC coverage
+  rules only, connectivity clean, Magic/netgen LVS match, lvs_equiv match, ESD contacts pass, edge check ok
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; git push -q origin claude/l2-output-pad 2>&1 | tail -1; git ls-remote origin claude/l2-output-pad | cut -c1-8; git rev-parse --short=8 HEAD
+```
+
+</details>
+
+Pushed (`b8f8357`). Notes, chat log, then the two messages:
+
+*[Push notes, check outputs and chat log (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; L=sudelbuecher/logs/migration/l2-output-pad; R=/home/user/gf180_cm_ip__single2diff2single; cp $R/macros/gf180mcu_IOPadDiff2Single/verification/pdk_cells_check.txt $L/; cp /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/pdkcells_before.txt $L/pdk_cells_check_before_and_input_pad.txt; cp /var/tmp/check20.log $L/check_all.log; cat >> $L/RUNLOG.md <<'EOF'
+
+## 2026-12-02 10:48: PDK cell with stripped labels (h-harness run 7)
+
+- Coordinator: the GDS carried its own copy of `comp018green_esd_cdm` without 4 labels (DVDD, DVSS, IP_IN, PAD). Cause:
+  `build_pad.stub_terms` read the pad's labels with `texts(self.pad)`, which clears 34/10 and 36/10 in the pad and all
+  its subcells; meant were only the pad cell's own stub labels. Fixed (keep=True), rebuilt: geometry XOR empty on every
+  drawn layer, DRC coverage only, connectivity clean, Magic/netgen LVS match, lvs_equiv match, ESD contacts pass, edge
+  check ok. New `pdk_cells_check.py`: output pad SAME; input pad's two GDS files SAME (12 PDK-named cells each, also
+  before the fix of the output pad: `pdk_cells_check_before_and_input_pad.txt`). Design branch b8f8357.
+EOF
+python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: PDK cell label fix (RUNLOG, check outputs), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git ls-remote origin sudel_buecher | cut -c1-8; git rev-parse --short=8 HEAD
+```
+
+</details>
+
+The notes push was rejected: the remote moved between my fetch and push. Fetching, merging and pushing again:
+
+*[Merge remote notes and retry the push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher 2>/dev/null && break; sleep $((i*3)); done; git ls-remote origin sudel_buecher | cut -c1-8; git rev-parse --short=8 HEAD
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I've fixed the output pad's copy of the PDK cell `comp018green_esd_cdm`, which was missing its four labels (DVDD, DVSS, IP_IN, PAD). It now matches the PDK. The fix is pushed to `claude/l2-output-pad` at `b8f8357`.
+
+**Cause:** when my build read the gutted pad's gate-stub labels, it cleared all labels on the Metal1/Metal2 label layers in the pad and in every cell below it, including that PDK cell. It was only meant to drop the stub labels from the pad cell itself. It now leaves the cells below the pad untouched.
+
+**Rebuilt and rechecked:**
+
+| Check | Result |
+|---|---|
+| Geometry vs previous GDS | no drawn layer differs; only the restored labels |
+| DRC | only the die coverage/fill rules |
+| Connectivity | no opens, no shorts |
+| Magic/netgen LVS | match |
+| Layout reference vs schematic | match |
+| ESD contact check | pass |
+| Fork edge check | ok |
+
+**New check:** `scripts/l2_output_pad/pdk_cells_check.py <gds>` compares every cell that carries a PDK I/O cell name with the PDK: shapes per layer, labels, and child instances.
+- **Output pad:** both such cells (`Bondpad_5LM`, `comp018green_esd_cdm`) now match the PDK.
+- **Input pad:** the coordinator asked me to check it too. Both of its GDS files are clean, 12 PDK-named cells each, none differing.
+
+I reported this to the coordinator and to h-harness. The run log and a fresh chat-log export are on `sudel_buecher` at `eb0c8a0`; the first push there was rejected because the branch had moved, and went through after a fetch and merge. I'm standing by.
+
+## Turn 13 — 2026-12-02 11:55
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator wants DVSS and VSS separated in the output pad itself, the way the input pad does it, instead of my LVS renaming DVSS to VSS. First, how the input pad keeps them apart:
+
+*[Search input pad docs for substrate handling (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -n -i "substrate\|isosub\|ISOSUB\|tap ring\|bulk" docs/migration/l2-input-pad/SUMMARY.md docs/migration/l2-input-pad/BACKANNOTATION.md macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md | head -30
+```
+
+</details>
+
+*[Find ISOSUB drawing in the input pad scripts (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -n -i "isosub\|23, 5\|(23,5)" macros/gf180mcu_IOPadSingle2Diff/scripts/layout/*.py | head -20
+```
+
+</details>
+
+*[Find substrate taps in each placed cell (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - 2>&1 <<'EOF' | grep -v "^X.*at (\|^bridge\|^prewire"
+import sys; sys.path.insert(0,"scripts/l2_output_pad")
+import build_wide; B=build_wide.B
+import klayout.db as db, os
+for inst, cell, x, y, rot, nm in B.PLACE:
+    ly=db.Layout(); ly.read(os.path.join(B.R, B.CELLS[cell])); t=ly.top_cells()[0]
+    def R(l,d):
+        i=ly.find_layer(l,d); return db.Region(t.begin_shapes_rec(i)).merged() if i is not None else db.Region()
+    comp, pp, nw, poly, res = R(22,0), R(31,0), R(21,0), R(30,0), R(62,0)
+    tap = (comp & pp) - nw
+    ndiff_sub = (comp - pp) - nw   # n+ in substrate (NMOS or nd2ps diodes)
+    polyres = poly & R(110,5)
+    sub_nets = {k:v for k,v in nm.items() if v in ("DVSS","VSS")}
+    print(f"{inst:8s} {cell:24s} p+tap {tap.area()/1e6:8.1f} um2  n+/substrate {ndiff_sub.area()/1e6:8.1f}  nwell {nw.area()/1e6:8.1f}  map {sub_nets}")
+EOF
+```
+
+</details>
+
+*[Find bbox handling in place() (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -n "def place" -A45 scripts/l2_output_pad/build_pad.py | grep -n "bbox\|insert\|print\|flatten\|def \|for inst" | head -20
+```
+
+</details>
+
+*[Read the place() method (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; sed -n 151,181p scripts/l2_output_pad/build_pad.py
+```
+
+</details>
+
+Adding the ISOSUB box right after each instance is placed:
+
+*[Add ISOSUB, drop DVSS=VSS reference, check overlaps (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p="scripts/l2_output_pad/build_pad.py"; t=open(p).read()
+old='''            self.top.insert(db.DCellInstArray(c.cell_index(), t))
+            print(f"{inst:8s} {cname:24s} at ({x:.2f}, {y:.2f}) rot {rot}: "'''
+new='''            self.top.insert(db.DCellInstArray(c.cell_index(), t))
+            # a cell with p+ substrate taps (its ring on DVSS) stands in an ISOSUB (23/5) region, as the pad's own DVSS
+            # devices and l2-input-pad's cells do: there the substrate is the cell's DVSS, outside it the substrate is
+            # VSS (the pad's tap ring), so that extraction keeps DVSS and VSS apart
+            rg = lambda l, d: db.Region(c.begin_shapes_rec(self.ly.layer(l, d))).merged()
+            if not ((rg(22, 0) & rg(31, 0)) - rg(21, 0)).is_empty():
+                self.top.shapes(self.ly.layer(23, 5)).insert(db.DBox(x, y, x + bb.width(), y + bb.height()))
+            print(f"{inst:8s} {cname:24s} at ({x:.2f}, {y:.2f}) rot {rot}: "'''
+assert old in t; t=t.replace(old,new); open(p,"w").write(t)
+p="scripts/l2_output_pad/lvs_ref.py"; t=open(p).read()
+i=t.index("    # Magic's extraction joins DVSS to VSS through the p-substrate")
+j=t.index("    print(path)\n", i)+len("    print(path)\n")
+t=t[:i]+t[j:]
+open(p,"w").write(t)
+p="scripts/l2_output_pad/check_all.sh"; t=open(p).read()
+t=t.replace("$M/netlist/layout/${T}_struct_sub.spice $T","$M/netlist/layout/${T}_struct.spice $T")
+t=t.replace("# Magic + netgen LVS against the structural reference (DVSS joined to VSS: substrate, see lvs_ref.py).","# Magic + netgen LVS against the structural reference (DVSS and VSS separate: the DVSS cells stand in ISOSUB regions).")
+open(p,"w").write(t)
+EOF
+git rm -q macros/gf180mcu_IOPadDiff2Single/netlist/layout/gf180mcu_IOPadDiff2Single_struct_sub.spice; grep -n "struct" scripts/l2_output_pad/check_all.sh; tail -5 scripts/l2_output_pad/lvs_ref.py; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad; export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD PDK_ROOT=/foss/pdks; timeout 300 python3 scripts/l2_output_pad/build_wide.py --place-only --out $S/place_iso.gds.gz > /dev/null 2>&1; python3 - <<EOF
+import klayout.db as db
+ly=db.Layout(); ly.read("$S/place_iso.gds.gz"); top=ly.cell("gf180mcu_IOPadDiff2Single")
+mine=db.Region(top.shapes(ly.layer(23,5))).merged()
+alli=db.Region(top.begin_shapes_rec(ly.layer(23,5))).merged()
+pad=alli-mine
+print("my ISOSUB regions:", mine.count(), "pad's own:", db.Region(ly.cell("gf180_cm_io__asig_out_wr4_4_gutted").begin_shapes_rec(ly.layer(23,5))).merged().count())
+padiso=db.Region(ly.cell("gf180_cm_io__asig_out_wr4_4_gutted").begin_shapes_rec(ly.layer(23,5))).merged()
+print("overlap mine/pad ISOSUB:", [str(p.bbox().to_dtype(0.001)) for p in (mine & padiso).each()])
+# VSS taps (p+ outside nwell) of the pad inside my ISOSUB?
+pc=ly.cell("gf180_cm_io__asig_out_wr4_4_gutted")
+R=lambda l,d: db.Region(pc.begin_shapes_rec(ly.layer(l,d))).merged()
+padtaps=(R(22,0)&R(31,0))-R(21,0)-padiso
+print("pad substrate taps (outside its ISOSUB) inside my ISOSUB:", [str(p.bbox().to_dtype(0.001)) for p in (padtaps & mine).each()][:5])
+EOF
+```
+
+</details>
+
+*[Rebuild with ISOSUB and run checks (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; bash scripts/l2_output_pad/check_all.sh > /var/tmp/check21.log 2>&1; grep "^pass\|wrote\|^DRC\|^CONN\|^LVS" /var/tmp/check21.log
+```
+
+</details>
+
+While it runs, updating SUMMARY (the DVSS/VSS assumption and LVS row) and BACKANNOTATION (a new item mirroring the input pad's item 9):
+
+*[Update SUMMARY and BACKANNOTATION for DVSS/VSS (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p="docs/migration/l2-output-pad/SUMMARY.md"; t=open(p).read()
+i=t.index("5. **DVSS and VSS in Magic's LVS:**")
+j=t.index("\n6. **Typical**", i)
+t=t[:i]+"""5. **DVSS and VSS are separate nodes, also in Magic's extraction** (coordinator, 2026-12-02 10:55, for the harness's
+   pad-frame LVS): every placed cell with p+ substrate taps (its ring on DVSS: all NMOS cells, the resistor, capacitor
+   and diode cells, the two `std_inv_2`) stands in an ISOSUB (23/5) region over its outline, as the pad's own DVSS
+   devices and l2-input-pad's cells do (its BACKANNOTATION item 9); outside them the substrate belongs to the pad's VSS
+   tap ring. The Magic LVS compares against the structural reference with DVSS and VSS as separate pins (the earlier
+   reference with DVSS named VSS is gone)."""+t[j:]
+t=t.replace("| LVS, Magic + netgen, layout vs structural reference | `macros/gf180_cm_io/scripts/lvs_magic.sh` (in `check_all.sh`) | `lvs/gf180mcu_IOPadDiff2Single.magic.lvs/gf180mcu_IOPadDiff2Single.lvs.out` | **pass**: \"Circuits match uniquely\" |",
+            "| LVS, Magic + netgen, layout vs structural reference (DVSS, VSS separate pins) | `macros/gf180_cm_io/scripts/lvs_magic.sh` (in `check_all.sh`) | `lvs/gf180mcu_IOPadDiff2Single.magic.lvs/gf180mcu_IOPadDiff2Single.lvs.out` | LVS_RESULT |")
+open(p,"w").write(t)
+p="docs/migration/l2-output-pad/BACKANNOTATION.md"; t=open(p).read()
+anchor="\nNo device size had to change for the floorplan on the wide pad."
+row="| 14 | NMOS bulks (and the bodies of the resistors, capacitors and diodes) on DVSS through the cells' own p+ rings; each such cell stands in an ISOSUB (23/5) region over its outline, as the pad's own DVSS devices do; outside them the substrate is VSS (the pad's tap ring) | DVSS | as drawn | substrate under the amplifier tied to DVSS locally; DVSS and VSS separate nodes in the extraction too (the harness's pad-frame LVS) | none | every sheet with NMOS |"
+i=t.index(anchor); t=t[:i]+"\n"+row+t[i:]
+open(p,"w").write(t)
+EOF
+grep -n "^| 1[34] " docs/migration/l2-output-pad/BACKANNOTATION.md | cut -c1-80
+```
+
+</details>
+
+*[Check the table rows around item 14 (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; sed -n 27,31p docs/migration/l2-output-pad/BACKANNOTATION.md | cut -c1-60
+```
+
+</details>
+
+*[Fix table spacing around item 14 (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p="docs/migration/l2-output-pad/BACKANNOTATION.md"; t=open(p).read()
+i=t.index("| 14 | NMOS bulks")
+# remove the blank line before row 14, add one after it
+t=t[:i].rstrip("\n")+"\n"+t[i:]
+j=t.index("\nNo device size had to change")
+t=t[:j]+"\n"+t[j:]
+open(p,"w").write(t)
+EOF
+sed -n 27,31p docs/migration/l2-output-pad/BACKANNOTATION.md | cut -c1-60
+```
+
+</details>
+
+*[Wait for rebuild and checks with ISOSUB (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; sleep 60; timeout 1500 bash -c 'until grep -q "^LVS\|build failed" /var/tmp/check21.log; do sleep 20; done'; grep "^pass\|^DRC\|^CONN\|^LVS" /var/tmp/check21.log; grep "^pass" macros/gf180mcu_IOPadDiff2Single/verification/build.log
+```
+
+</details>
+
+*[Pins, XOR, PDK cells, equivalence, ESD, edge checks (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD PDK_ROOT=/foss/pdks; M=macros/gf180mcu_IOPadDiff2Single; G=$M/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz; R=$(pwd); S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad
+head -3 $M/verification/lvs/gf180mcu_IOPadDiff2Single.magic.lvs/gf180mcu_IOPadDiff2Single.ext.spc | grep subckt; sed -n '/Subcircuit pins/,/Final result/p' $M/verification/lvs/gf180mcu_IOPadDiff2Single.magic.lvs/gf180mcu_IOPadDiff2Single.lvs.out | tail -18
+git show HEAD:$G > $S/prev_iso.gds.gz; python3 - <<EOF
+import klayout.db as db
+def flat(p):
+    ly=db.Layout(); ly.read(p); return ly, ly.cell("gf180mcu_IOPadDiff2Single")
+la,ta=flat("$S/prev_iso.gds.gz"); lb,tb=flat("$G")
+keys={(la.get_info(i).layer,la.get_info(i).datatype) for i in la.layer_indexes()}|{(lb.get_info(i).layer,lb.get_info(i).datatype) for i in lb.layer_indexes()}
+d=[]
+for k in sorted(keys):
+    i=la.find_layer(*k); j=lb.find_layer(*k)
+    ra=db.Region(ta.begin_shapes_rec(i)) if i is not None else db.Region()
+    rb=db.Region(tb.begin_shapes_rec(j)) if j is not None else db.Region()
+    if not (ra^rb).is_empty(): d.append(k)
+print("XOR vs previous GDS, layers that differ:", d)
+EOF
+python3 scripts/l2_output_pad/pdk_cells_check.py $G > $M/verification/pdk_cells_check.txt; tail -1 $M/verification/pdk_cells_check.txt
+python3 scripts/l2_output_pad/lvs_equiv.py 2>&1 | tail -1
+python3 scripts/l2_output_pad/esd_contacts.py > docs/migration/l2-output-pad/results/esd_contacts.txt 2>&1; tail -1 docs/migration/l2-output-pad/results/esd_contacts.txt
+(cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && git log --oneline -1 && python3 -I custom_pads/tools/pad_edge_check.py --pins --absorb 4,4 $R/$G gf180mcu_IOPadDiff2Single) > $M/verification/pad_edge_check.txt 2>&1; tail -1 $M/verification/pad_edge_check.txt; cp /var/tmp/check21.log $M/verification/check_all.log
+```
+
+</details>
+
+*[Commit DVSS/VSS separation and push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p="docs/migration/l2-output-pad/SUMMARY.md"; t=open(p).read()
+t=t.replace("| LVS_RESULT |","| **pass**: \"Circuits match uniquely\"; the extracted cell has DVDD, DVSS, VDD, VSS as separate pins, once each (2026-12-02 11:10, ISOSUB regions added; geometry XOR vs the previous GDS: only 23/5 differs) |")
+open(p,"w").write(t)
+EOF
+grep -c "LVS_RESULT" docs/migration/l2-output-pad/SUMMARY.md; rm -rf scripts/l2_output_pad/__pycache__; git add -A scripts/l2_output_pad docs/migration/l2-output-pad macros/gf180mcu_IOPadDiff2Single/layout/klayout macros/gf180mcu_IOPadDiff2Single/verification macros/gf180mcu_IOPadDiff2Single/netlist/layout; git commit -q -m "l2-output-pad: DVSS and VSS separate in the extraction (ISOSUB over the DVSS-tapped cells)
+
+- build_pad.place: every placed cell with p+ substrate taps (ring on DVSS: NMOS, resistor, capacitor, diode cells,
+  std_inv_2) gets an ISOSUB (23/5) box over its outline, as the pad's own DVSS devices and l2-input-pad's cells;
+  outside, the substrate is the pad's VSS tap ring. No overlap with the pad's ISOSUB, no pad tap inside.
+- Magic LVS against the structural reference with DVSS and VSS as separate pins (the DVSS->VSS reference is
+  removed): Circuits match uniquely; extracted pins DVDD DVSS PAD VDD VSS ... once each
+- geometry XOR vs the previous GDS: only 23/5; DRC coverage rules only; connectivity clean; lvs_equiv match;
+  ESD contacts pass; edge check ok; PDK cells SAME
+- SUMMARY assumption 5, BACKANNOTATION item 14
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; git push -q origin claude/l2-output-pad 2>&1 | tail -1; git ls-remote origin claude/l2-output-pad | cut -c1-8; git rev-parse --short=8 HEAD
+```
+
+</details>
+
+*[Push notes, outputs and chat log (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; L=sudelbuecher/logs/migration/l2-output-pad; R=/home/user/gf180_cm_ip__single2diff2single; M=$R/macros/gf180mcu_IOPadDiff2Single/verification; cp /var/tmp/check21.log $L/check_all.log; cp $M/lvs/gf180mcu_IOPadDiff2Single.magic.lvs/gf180mcu_IOPadDiff2Single.lvs.out $L/magic_netgen.lvs.out; cp $M/pdk_cells_check.txt $M/pad_edge_check.txt $L/; cp $R/docs/migration/l2-output-pad/results/esd_contacts.txt $L/; cat >> $L/RUNLOG.md <<'EOF'
+
+## 2026-12-02 10:55-11:15: DVSS and VSS separate (harness pad-frame LVS)
+
+- Coordinator (h-harness's pad-frame LVS): Magic extracted DVSS and VSS as one node through the substrate, so the cell
+  had no DVSS pin; my own LVS hid it with a DVSS->VSS reference. Input pad's way (its BACKANNOTATION item 9): each cell
+  with DVSS substrate taps stands in an ISOSUB (23/5) region; outside, the substrate is the VSS tap ring.
+- Done the same in build_pad.place (cells detected by p+ COMP outside n-well: all NMOS, resistor, capacitor, diode cells
+  and the two std_inv_2; 17 regions; no overlap with the pad's 3 ISOSUB regions, no pad tap inside). The DVSS->VSS
+  reference is removed; Magic LVS against the plain structural reference: match, extracted pins DVDD DVSS PAD VDD VSS
+  once each. XOR vs the previous GDS: only 23/5. DRC coverage only, connectivity clean, lvs_equiv match, ESD contacts
+  pass, edge check ok, PDK cells SAME. Design branch 8609e34.
+EOF
+python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: DVSS / VSS separate (RUNLOG, outputs), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher 2>/dev/null && break; sleep $((i*3)); done; git ls-remote origin sudel_buecher | cut -c1-8; git rev-parse --short=8 HEAD
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+DVSS and VSS are now separate nodes in the output pad's extraction, so the pad has its own DVSS pin and the harness's pad-frame LVS should no longer fail on it. Pushed to `claude/l2-output-pad` at `8609e34`.
+
+**How:** the same way the input pad does it. Every placed cell whose substrate taps sit on DVSS now stands in an ISOSUB (23/5) region drawn over its outline. That covers all NMOS cells, the resistor, capacitor and diode cells, and the two standard-cell inverters, 17 regions in all. Outside those regions the substrate belongs to the pad's VSS tap ring. None of the new regions overlaps the pad's own three, and no pad substrate tap falls inside one. I removed the LVS reference that renamed DVSS to VSS.
+
+**Rechecked:**
+
+| Check | Result |
+|---|---|
+| Magic extraction pins | DVDD, DVSS, VDD, VSS each once |
+| Magic/netgen LVS (DVSS, VSS as separate pins) | "Circuits match uniquely" |
+| Geometry vs previous GDS | only the new ISOSUB layer differs |
+| DRC | only the die coverage/fill rules |
+| Connectivity | no opens, no shorts |
+| Layout reference vs schematic | match |
+| ESD contacts | pass |
+| Fork edge check | ok |
+| PDK cells | identical to the PDK |
+
+I did not rerun the extraction and simulations. The geometry is unchanged, and the DVSS devices' bulk terminals move from VSS to DVSS, both of which are 0 V in every deck.
+
+SUMMARY.md now describes the separation (assumption 5), and BACKANNOTATION.md has a new item 14 matching the input pad's item 9. The run log and a fresh chat-log export are on `sudel_buecher` at `d26fbaa`. I've told the coordinator and h-harness, and I'm standing by.
+
+## Turn 14 — 2026-12-02 12:16
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Move ISOSUB shapes into a subcell in finalize (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p="scripts/l2_output_pad/build_pad.py"; t=open(p).read()
+old='''    l0 = ly.layer(0, 0)
+    box = db.Region(pad.shapes(l0)).bbox()'''
+new='''    # ISOSUB (23/5) of the placed cells: in a sub-cell at the origin, not in the top cell (the harness's gds-final
+    # rewrites a custom pad's top cell from Magic's geometry and drops 23/5 shapes drawn directly in it; h-harness)
+    li_iso = ly.layer(23, 5)
+    if not top.shapes(li_iso).is_empty():
+        iso = ly.cell(top.name + "_isosub") or ly.create_cell(top.name + "_isosub")
+        iso.shapes(li_iso).insert(top.shapes(li_iso))
+        top.shapes(li_iso).clear()
+        top.insert(db.CellInstArray(iso.cell_index(), db.Trans()))
+    l0 = ly.layer(0, 0)
+    box = db.Region(pad.shapes(l0)).bbox()'''
+assert old in t; t=t.replace(old,new)
+t=t.replace('''    """One top cell whose only child is the pad cell, and one PR boundary''','''    """One top cell whose children are the pad cell and the ISOSUB cell, and one PR boundary''')
+open(p,"w").write(t)
+EOF
+grep -n "_isosub" scripts/l2_output_pad/build_pad.py | head -3
+```
+
+</details>
+
+*[Rebuild with ISOSUB subcell and run checks (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; bash scripts/l2_output_pad/check_all.sh > /var/tmp/check22.log 2>&1; grep "^pass\|wrote\|^DRC\|^CONN\|^LVS" /var/tmp/check22.log
+```
+
+</details>
+
+*[Fetch migration's output pad GDS for XOR (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git fetch -q origin migration; git log --oneline -1 FETCH_HEAD; git show FETCH_HEAD:macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/migration_out.gds.gz && ls -la /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/migration_out.gds.gz; git log --oneline -3 FETCH_HEAD -- macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz
+```
+
+</details>
+
+`migration` carries my previous GDS (`8609e34`), which is the XOR reference. Waiting for the rebuild:
+
+*[Wait for rebuild and checks (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; sleep 60; timeout 1500 bash -c 'until grep -q "^LVS\|build failed" /var/tmp/check22.log; do sleep 20; done'; grep "^pass\|^DRC\|^CONN\|^LVS" /var/tmp/check22.log; grep "^pass" macros/gf180mcu_IOPadDiff2Single/verification/build.log
+```
+
+</details>
+
+DRC coverage only, connectivity clean, LVS match (DVSS separate). Now the flattened XOR against `migration` on every layer, the top cell's 23/5 content, and the remaining checks:
+
+*[XOR vs migration, 23/5 placement and other checks (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD PDK_ROOT=/foss/pdks; M=macros/gf180mcu_IOPadDiff2Single; G=$M/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz; R=$(pwd); S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad
+python3 - <<EOF
+import klayout.db as db
+def load(p):
+    ly=db.Layout(); ly.read(p); return ly, ly.cell("gf180mcu_IOPadDiff2Single")
+la,ta=load("$S/migration_out.gds.gz"); lb,tb=load("$G")
+keys={(la.get_info(i).layer,la.get_info(i).datatype) for i in la.layer_indexes()}|{(lb.get_info(i).layer,lb.get_info(i).datatype) for i in lb.layer_indexes()}
+d=[]
+for k in sorted(keys):
+    i=la.find_layer(*k); j=lb.find_layer(*k)
+    ra=db.Region(ta.begin_shapes_rec(i)) if i is not None else db.Region()
+    rb=db.Region(tb.begin_shapes_rec(j)) if j is not None else db.Region()
+    if not (ra^rb).is_empty(): d.append(k)
+    # texts too
+    tx=lambda ly,c,li: sorted((it.shape().text.string, str((it.trans()*it.shape().text.trans).disp)) for it in [c.begin_shapes_rec(li)] for _ in [0]) if False else None
+print("flattened XOR vs migration (8609e34), layers that differ:", d if d else "none", f"({len(keys)} layers)")
+li=lb.find_layer(23,5)
+print("23/5 shapes directly in the top cell:", tb.shapes(li).size() if li is not None else 0)
+print("top's children:", sorted({i.cell.name for i in tb.each_inst()}))
+iso=lb.cell("gf180mcu_IOPadDiff2Single_isosub"); print("isosub cell 23/5 area um2:", round(db.Region(iso.shapes(li)).merged().area()/1e6,1))
+# texts flattened compare
+def texts(ly,c):
+    out=[]
+    for li in ly.layer_indexes():
+        it=c.begin_shapes_rec(li)
+        while not it.at_end():
+            s=it.shape()
+            if s.is_text():
+                p=it.trans()*s.text.trans.disp
+                out.append((ly.get_info(li).layer, ly.get_info(li).datatype, s.text.string, p.x, p.y))
+            it.next()
+    return sorted(out)
+print("texts identical (flattened):", texts(la,ta)==texts(lb,tb))
+EOF
+python3 scripts/l2_output_pad/pdk_cells_check.py $G > $M/verification/pdk_cells_check.txt; tail -1 $M/verification/pdk_cells_check.txt
+python3 scripts/l2_output_pad/lvs_equiv.py 2>&1 | tail -1
+python3 scripts/l2_output_pad/esd_contacts.py > docs/migration/l2-output-pad/results/esd_contacts.txt 2>&1; tail -1 docs/migration/l2-output-pad/results/esd_contacts.txt
+(cd /home/user/tatzelbrumm/gf180mcu_ocd_chipalooza && git log --oneline -1 && python3 -I custom_pads/tools/pad_edge_check.py --pins --absorb 4,4 $R/$G gf180mcu_IOPadDiff2Single) > $M/verification/pad_edge_check.txt 2>&1; tail -1 $M/verification/pad_edge_check.txt; cp /var/tmp/check22.log $M/verification/check_all.log
+head -3 $M/verification/lvs/gf180mcu_IOPadDiff2Single.magic.lvs/gf180mcu_IOPadDiff2Single.ext.spc | grep subckt
+```
+
+</details>
+
+*[Commit ISOSUB subcell change and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p="docs/migration/l2-output-pad/SUMMARY.md"; t=open(p).read()
+old="top cell `gf180mcu_IOPadDiff2Single` only; its only child is the pad cell (the primitives are flattened into the top, as in the input pad; XOR against the hierarchical form empty on every layer);"
+new="top cell `gf180mcu_IOPadDiff2Single` only; its children are the pad cell and `gf180mcu_IOPadDiff2Single_isosub` (the 17 ISOSUB regions, at the origin: the harness's gds-final rewrites a custom pad's top cell from Magic's geometry and would drop 23/5 drawn in it; flattened XOR against `migration` 8609e34 empty on all 35 layers); the primitives are flattened into the top, as in the input pad;"
+assert old in t; t=t.replace(old,new)
+t=t.replace("stands in an ISOSUB (23/5) region over its outline, as the pad's own DVSS\n   devices and l2-input-pad's cells do","stands in an ISOSUB (23/5) region over its outline (all of them in the sub-cell\n   `gf180mcu_IOPadDiff2Single_isosub`), as the pad's own DVSS devices and l2-input-pad's cells do")
+open(p,"w").write(t)
+EOF
+rm -rf scripts/l2_output_pad/__pycache__; git add -A scripts/l2_output_pad docs/migration/l2-output-pad macros/gf180mcu_IOPadDiff2Single/layout/klayout macros/gf180mcu_IOPadDiff2Single/verification; git commit -q -m "l2-output-pad: ISOSUB regions in a sub-cell (gf180mcu_IOPadDiff2Single_isosub), none in the top cell
+
+The harness's gds-final rewrites a custom pad's top cell from Magic's geometry and drops 23/5 drawn in it
+(h-harness). finalize_hierarchy moves the 17 ISOSUB regions (10188 um2) into a sub-cell at the origin.
+Flattened XOR against migration (8609e34) empty on all 35 layers, texts identical; DRC coverage only,
+connectivity clean, Magic/netgen LVS (DVSS separate) match, lvs_equiv match, ESD contacts pass, PDK cells
+SAME, edge check ok.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; git push -q origin claude/l2-output-pad 2>&1 | tail -1; git ls-remote origin claude/l2-output-pad | cut -c1-8; git rev-parse --short=8 HEAD
+```
+
+</details>
+
+*[Push notes, outputs and chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; L=sudelbuecher/logs/migration/l2-output-pad; R=/home/user/gf180_cm_ip__single2diff2single; M=$R/macros/gf180mcu_IOPadDiff2Single/verification; cp /var/tmp/check22.log $L/check_all.log; cp $M/pdk_cells_check.txt $M/pad_edge_check.txt $L/; cat >> $L/RUNLOG.md <<'EOF'
+
+## 2026-12-02 11:16-11:35: ISOSUB in a sub-cell
+
+- h-harness: the harness's gds-final rewrites a custom pad's top cell from Magic's geometry and drops 23/5 drawn directly
+  in it (10188 um2 here); ISOSUB in sub-cells survives (the input pad keeps all of it in sub-cells). finalize_hierarchy
+  now moves the 17 regions into `gf180mcu_IOPadDiff2Single_isosub` at the origin. Rebuilt: flattened XOR against
+  `migration` (8609e34) empty on all 35 layers, texts identical, no 23/5 in the top cell; DRC coverage only,
+  connectivity clean, Magic/netgen LVS (DVSS separate) match, lvs_equiv match, ESD contacts pass, PDK cells SAME, edge
+  check ok. Design branch 365d0c4.
+EOF
+python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: ISOSUB in a sub-cell (RUNLOG, outputs), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher 2>/dev/null && break; sleep $((i*3)); done; git ls-remote origin sudel_buecher | cut -c1-8; git rev-parse --short=8 HEAD
 ```
 
 </details>

@@ -90,3 +90,38 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   the layout's devices 205.9 uA at 3.3 V (schematic 205.4); fail-safe A, B inactive, C active (C as an operating point);
   first criteria as before; ESD contacts pass against the widened pad; structural reference vs schematic: match, no
   property errors.
+
+## 2026-12-02 10:44: accepted and merged; lvs_equiv against migration's source
+
+- Coordinator: accepted by rerun, merged into `migration`; g2-output-pad took BACKANNOTATION items 1 (real level shifter)
+  and 2 (2 kOhm bodies on DVSS). Merged `migration`, reran `lvs_equiv.py`: overlay applied 0 times, "Circuits match
+  uniquely", 95 devices, 55 nets, no property errors (`equiv.lvs.out`). Design branch 5350401. Standing by.
+
+## 2026-12-02 10:48: PDK cell with stripped labels (h-harness run 7)
+
+- Coordinator: the GDS carried its own copy of `comp018green_esd_cdm` without 4 labels (DVDD, DVSS, IP_IN, PAD). Cause:
+  `build_pad.stub_terms` read the pad's labels with `texts(self.pad)`, which clears 34/10 and 36/10 in the pad and all
+  its subcells; meant were only the pad cell's own stub labels. Fixed (keep=True), rebuilt: geometry XOR empty on every
+  drawn layer, DRC coverage only, connectivity clean, Magic/netgen LVS match, lvs_equiv match, ESD contacts pass, edge
+  check ok. New `pdk_cells_check.py`: output pad SAME; input pad's two GDS files SAME (12 PDK-named cells each, also
+  before the fix of the output pad: `pdk_cells_check_before_and_input_pad.txt`). Design branch b8f8357.
+
+## 2026-12-02 10:55-11:15: DVSS and VSS separate (harness pad-frame LVS)
+
+- Coordinator (h-harness's pad-frame LVS): Magic extracted DVSS and VSS as one node through the substrate, so the cell
+  had no DVSS pin; my own LVS hid it with a DVSS->VSS reference. Input pad's way (its BACKANNOTATION item 9): each cell
+  with DVSS substrate taps stands in an ISOSUB (23/5) region; outside, the substrate is the VSS tap ring.
+- Done the same in build_pad.place (cells detected by p+ COMP outside n-well: all NMOS, resistor, capacitor, diode cells
+  and the two std_inv_2; 17 regions; no overlap with the pad's 3 ISOSUB regions, no pad tap inside). The DVSS->VSS
+  reference is removed; Magic LVS against the plain structural reference: match, extracted pins DVDD DVSS PAD VDD VSS
+  once each. XOR vs the previous GDS: only 23/5. DRC coverage only, connectivity clean, lvs_equiv match, ESD contacts
+  pass, edge check ok, PDK cells SAME. Design branch 8609e34.
+
+## 2026-12-02 11:16-11:35: ISOSUB in a sub-cell
+
+- h-harness: the harness's gds-final rewrites a custom pad's top cell from Magic's geometry and drops 23/5 drawn directly
+  in it (10188 um2 here); ISOSUB in sub-cells survives (the input pad keeps all of it in sub-cells). finalize_hierarchy
+  now moves the 17 regions into `gf180mcu_IOPadDiff2Single_isosub` at the origin. Rebuilt: flattened XOR against
+  `migration` (8609e34) empty on all 35 layers, texts identical, no 23/5 in the top cell; DRC coverage only,
+  connectivity clean, Magic/netgen LVS (DVSS separate) match, lvs_equiv match, ESD contacts pass, PDK cells SAME, edge
+  check ok. Design branch 365d0c4.

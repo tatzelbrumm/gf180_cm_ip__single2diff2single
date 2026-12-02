@@ -142,3 +142,18 @@ Times UTC, 2026-12-01.
 - Options sent to g2-slot and the coordinator: (a) leaker 8x weaker (<= 73 nA per bit), (b) plus stacked XN1,
   (c) keep the cell and raise the limit to 2.3 uA. Waiting for the coordinator's decision; nothing changed.
 - 05:51 UTC, coordinator: option (c), the cell stays as is; enabled-state limit to the owner as 3 uA. Standing by.
+
+## 2026-12-02, 12:54 UTC: owner's decision, infrastructure level shifters
+
+- Owner (via the coordinator): no IHP-style emergency shifters (ls_up_fs) in the glue logic; import and characterize
+  the PDK pad library's lvlshift_up; compare. ls_up_fs kept, marked not used.
+- lvlshift_up: in the PDK only as mag + a cell of the library GDS (no standalone spice; the spice has io_lvlshft with
+  the 3.3 V inverter, which is not in the layout cell). No pin labels in the cell. Nets found by KLayout connectivity
+  extraction (scratch `/var/tmp/claude-0/lsu/nets.py`), OUT vs net1 decided by netgen (first guess matched).
+  Imported (f42feca); as delivered DRC clean in both tools, LVS fails only on the missing pins; wrapper
+  lvlshift_up_glue passes all four.
+- Bench (504 s): threshold 1.17 .. 1.57 V, latch flips at IN >= 2.38 V, delay <= 1.59 ns, static <= 0.35 nA; 3.3 V off:
+  powers up low (<= 0.77 V floating), latches high if switched off while high (30/30) (eaa5783).
+- tb_levelshift.failsafe() extended (vddh 3.0 / 5.5 V, 1 us / 100 us power-up, peaks); level_shift_5v rerun (458 s):
+  powers up HIGH with the 3.3 V off (30/30), latches high (30/30) (20a4367).
+- README section 3 comparison table, SUMMARY 2b (e67fee0); coordinator and g2-slot informed.

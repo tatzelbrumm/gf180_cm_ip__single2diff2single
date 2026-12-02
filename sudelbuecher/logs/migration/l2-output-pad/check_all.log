@@ -1,3 +1,6 @@
+pass 0: 40 nets routed, failed: ['l1', 'ls_inn', 'ls_inp', 'ls_net1', 'ls_s2n']
+pass 0 after rip-up: failed: []
+wrote /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz
 DRC {'DCF.1a': 5, 'PL.8': 1, 'M1.4': 1, 'M2.4': 1}
 CONN 49 nets, 357 terminals; not probed: 0
 CONN OPEN (net: clusters): none
