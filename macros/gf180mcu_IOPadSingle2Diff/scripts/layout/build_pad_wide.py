@@ -194,6 +194,12 @@ class Wide:
             if not inst.cell.name.startswith("gf180_cm_io__asig_in"):
                 inst.flatten()
         self.b.layout.cleanup()
+        # the flattened primitives are no longer referenced: remove them, so that the GDS has one top cell and no
+        # primitive cell names that could clash with other blocks' cells in the chip GDS
+        ly = self.b.layout
+        for c in list(ly.top_cells()):
+            if c.cell_index() != self.b.cell.cell_index():
+                ly.prune_cell(c.cell_index(), -1)
 
     # ---------------------------------------------------------------- unit arrays: source jogs to the resistor
     def jogs(self, arr, a_json, res, rj, units):
