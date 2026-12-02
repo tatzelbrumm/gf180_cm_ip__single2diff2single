@@ -24,7 +24,7 @@ How to read it:
 | drive_5v0 (design_p2c) | high >= 4.93 V; low 1.28 .. 1.35 V against the PROPOSED 1.364 V (15 mV margin; the low end is not set by the output stage, which sinks >= 57.9 mA shorted; cause not investigated); short circuit >= 60.7 / 57.9 mA |
 | pd (design_p2d) | ring off <= 2.9 / 3.9 nA, VDD 3 pA, pad leakage -1.3 .. 19.5 nA |
 | enable (linc_dly) | t_on 1.04 .. 1.40 us, glitch -255 .. +150 mV (+-400), ring at the end 285 .. 353 uA |
-| fault (design_p3b) | report, 48 / 48 runs: faults 0 / 1 (pad 0.5 V beyond a rail, ring on) -138 .. +137 mA; fault 2 up to 3.9 kA: an ideal source forces the pad to 3.0 .. 5.5 V while DVDD is held at 0 V through 1 mOhm, so the pad-to-DVDD diode path is forward-biased by volts with no source resistance (bench artefact, not a pad current a real source could deliver) |
+| fault (design_p3b) | report, 48 / 48 runs (`results/design_p3b/parameters/fault_params.md`): faults 0 / 1 (pad 0.5 V beyond a rail, ring on) -138 .. +120 mA; fault 3 (ring floating through 1 MOhm) 2.8 .. 5.2 uA, DVDD back-powered to 2.75 .. 5.19 V; fault 2 1.76 kA (3.3 V) / 3.94 kA (5.5 V): an ideal source forces the pad while DVDD is held at 0 V through the bench's 1 mOhm, and the current is set by that 1 mOhm (DVDD reads 1.76 / 3.94 V); a bench artefact, not a current a real source could deliver |
 | track_* (design_p3, design_p4) | ideal 5 uA and slot reference: gain >= 0.4947, BW >= 1.43 MHz, PM >= 70.5 deg, swing >= 1.06 V; slot reference I_Q 139 .. 343 uA, ring 212 .. 479 uA |
 
 The slot-reference stand-in of the deck spreads iref 3.88 .. 6.70 uA; with the OA reference of the slot itself
