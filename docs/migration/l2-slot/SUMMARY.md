@@ -82,6 +82,8 @@ are not wired yet.
 | 10 | Supplies, ground tie, pad nets `iout1` / `iout2`, bus resistors, bypass capacitors in `slot_16` (items 1, 2, 4) | `slot16_top.py`, `drc.sh`, `check_box.py`, `lvs.sh` on `slot_16` (flat reference with the 63 wrapper pins) | `macros/slot_16/verification/drc/`, `drc_all/`, `check_box.txt`, `lvs_slot_16/slot_16.lvs.log` | PASS: DRC 743 rules 0; full deck only die coverage (DCF.1a 7, art alone 1); box check PASS; "Netlists match" [V] |
 | 11 | Extraction of `s16_bg`; joint corners on both blocks extracted | `kpex`, `tb_corners.py` | `macros/s16_bg/verification/pex/s16_bg_kpex25d_CC.spice`, `macros/slot_16/verification/sim/corners_*.txt` | section 1 |
 | 12 | Mismatch Monte Carlo on both blocks, extracted and reference (typical, 27 C, 3.3 V, 200 seeds per mode, g2-slot's method) | `tb_mc.py` | `macros/slot_16/verification/sim/mc_extracted.txt`, `mc_reference.txt` (+ `.json`) | extracted / reference: OA iout1 4.889 / 4.890 uA, sigma 9.48 / 9.51 %; bandgap 5.116 / 5.120 uA, sigma 1.77 / 1.82 %; iout1 vs iout2 sigma 0.64 / 0.66 % (OA), 0.67 / 0.70 % (bandgap); vcm_rb sigma 19.35 / 20.14 mV; vref_rb sigma 26.94 / 27.71 mV (OA), 7.29 / 8.66 mV (bandgap). g2-slot's schematic run (n = 60, `docs/migration/g2-slot/results/mc_*.txt`): 9.87 %, 1.67 %, 0.74 / 0.78 %, 19.37 mV, 29.41 mV. The layout adds nothing measurable [V] |
+| 13 | Supply of the replica-bias function over the 120 joint corners (coordinator's request; proposal 35 uA) | `idd_split.py corners` | `macros/slot_16/verification/sim/idd_split_corners.txt` / `.json` | pad_ref_rb + dist/3 + vcm leg + bandgap core: OA 24.8..42.1 uA, bandgap 24.1..45.7 uA (typical 27 C 30.9..34.1); above 35 uA at all ff corners and fs / sf / typical at 125 C. Split on the reference netlists; their I(vdd) = the extracted corner runs within 0.145 uA [V] |
+| 14 | Control row, west part `s16_sw` (T1..T10 `analog_switch_small`, `hv_inv_1` x 2; g2-slot cd9e1fb switch matrix; glue cells of l1-logic-macros f0f2940 unchanged) | `s16_sw.py`, `drc.sh`, `lvs.sh` | `macros/s16_sw/verification/drc/`, `lvs/` | PASS: 743 rules 0; "Netlists match" (flat reference). Not yet placed in `slot_16` [V] |
 
 Stretto (task method 2): the primitives are placed with their own rings (no ring merged); the only sharing is the
 ground through the shield stacks. Not done: merging rings / dummies between neighbours; under the art it buys nothing
@@ -107,11 +109,16 @@ the box needs (38 % is free), so it was left for after the supply and control wi
 
 ## 4. Open problems
 
-1. **Control row not drawn** (blocked on a gate-level `s16_mode` decoder of `macros/glue` cells and the choice between
-   `sw_lvl_shift` and the fail-safe `ls_up_fs`); with it the pad nets `vcm`, `vref`, `en_3v3`, `en_3v3_b`, `outp`,
+1. **Control row not finished**: the west part `s16_sw` is built (row 14), not yet placed; the east part (decoder + 4 `ls_up_fs`) waits for g2-slot's gate-level `s16_mode`
+   (coordinator 04:52: `ls_up_fs` ships, `sw_lvl_shift` is out); with it the pad nets `vcm`, `vref`, `en_3v3`, `en_3v3_b`, `outp`,
    `outn`, `vinp`, `vinn`, the slot sides of RB0..RB3, the `vdd_3v3` / `vss_3v3` supplies and the digital pins.
 2. The output pad's pin positions are the dummy ones; when they are final, change `PAD_PINS` and rerun
    `slot16_top.py`.
+3. Replica-bias supply above the 35 uA proposal at fast / hot corners (row 13, up to 42.1 uA OA / 45.7 uA bandgap);
+   a design question for g2-slot / the owner, not a layout effect.
+4. `analog_switch_small` drives its transmission gate through its own `sw_lvl_shift` from inverters on `dvdd`: with
+   `vdd_3v3` off and `vdd_5v0` on, T1..T10 keep their last state (l1-logic-macros README section 3); `ls_up_fs`
+   covers only en5 / oa5 / bg5 / bs5. Raised with the coordinator (g2-slot to decide).
 
 ## 5. Files
 
@@ -165,4 +172,9 @@ python3 scripts/l2_slot/tb_mc.py macros/s16_core/verification/pex/s16_core_kpex2
   macros/s16_bg/verification/pex/s16_bg_kpex25d_CC.spice macros/slot_16/verification/sim/mc_extracted.json extracted 200
 python3 scripts/l2_slot/tb_mc.py macros/s16_core/netlist/source/s16_core.spice \
   macros/s16_bg/netlist/source/s16_bg.spice macros/slot_16/verification/sim/mc_reference.json reference 200
+python3 scripts/l2_slot/idd_split.py corners macros/slot_16/verification/sim/idd_split_corners.json \
+  macros/slot_16/verification/sim/corners_extracted.json
+python3 scripts/l2_slot/s16_sw.py                      # control row, west part (glue cells: prims.py fetch)
+bash scripts/l2_slot/drc.sh macros/s16_sw/layout/klayout/s16_sw.gds s16_sw macros/s16_sw/verification/drc
+bash scripts/l2_slot/lvs.sh macros/s16_sw/layout/klayout/s16_sw.gds s16_sw macros/s16_sw/netlist/source/s16_sw.cdl macros/s16_sw/verification/lvs
 ```
