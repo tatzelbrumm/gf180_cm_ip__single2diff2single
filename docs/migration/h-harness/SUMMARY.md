@@ -3,7 +3,19 @@
 Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/h-harness` (from `migration` @ `afa32f0`).
 Task `docs/launch/H_harness_TASK.md` on `migration`. Run log and the tool outputs cited here:
 `sudelbuecher/logs/migration/h-harness/` on branch `sudel_buecher` (`RUNLOG.md`, `outputs/`). Marks: [V] verified by the
-named output, [I] inferred, [U] unverified. State: 2026-12-02 14:35 UTC (run 7 aborted, wide-pad flow abandoned; next section); 2026-12-01 23:00 UTC (wide pads); sections below the next one are the 18:15 state with the 75 um pads.
+named output, [I] inferred, [U] unverified. State: 2026-12-02 23:10 UTC (run 8, next section); 14:35 UTC (run 7 aborted); 2026-12-01 23:00 UTC (wide pads); sections below the next one are the 18:15 state with the 75 um pads.
+
+## 2026-12-02 23:10 UTC: run 8 on Tim's 1 Dec harness: slot 16 not connected to its pads
+
+Fork `absorb-fill10-example` `cd187f2` (Tim's `main` `fd1c3ba` + `parse_config.py` absorb), real pads (absorb=4,4) and
+`slot_16` of migration `457c21d` (package `9a3581e`), fetched by the harness's own `setup_custom.sh` from a local
+`gf180_cm_slot16`; up to `gds-final` (`RUN8_RESULTS.md` on `sudel_buecher`, `outputs/`). [V]:
+- **Tim's `gen_padframe.tcl` does not wire a custom pad's core pins** (only `label_pad`, Metal5 + label `s16_an[k]`): the
+  slot 16 wrapper has 52 labels instead of 63, and all 13 pad core pins are open in the final GDS (run 7: all connected).
+- `setup_custom.sh`: the LEF annotation sets FIXED_BBOX to (0,0,SIZE), dropping `ORIGIN 40 0`: pads 40 um off (pass 1).
+  Without the pad LEF (pass 2) the pads sit at run 7's positions; slot and pads XOR 0 against the package.
+- `make setup` fails: `scripts/setup.sh` is missing in `fd1c3ba`.
+Bundles (no tag): `run8_bundles/` on `sudel_buecher`.
 
 ## 2026-12-02 14:31 UTC: run 7 ABORTED, wide-pad flow abandoned
 
