@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 10:29; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 11:52; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -8652,4 +8652,297 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5"; for i 
 
 </details>
 
-*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Append RUNLOG, export chat log, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-02 09:28 to 09:32 references out of g2-slot's netlist/source; migration merged
+
+- Coordinator could not merge: write_ref() wrote my LVS references over g2-slot's macros/slot_16/netlist/source/
+  slot_16.spice. Moved slot_16 / s16_analog references to macros/slot_16/netlist/lvs/ (regenerated, byte-identical),
+  restored slot_16.spice from origin/migration, removed my slot_16.cdl there; s16_analog.* (mine, on migration since
+  4738bef) renamed to netlist/lvs/. Merged origin/migration (8334122), no conflicts; g2-slot's source / schematic
+  folders identical to migration except those two renames. Rerun: slot LVS comparison match, s16_analog match,
+  lvs_equiv_all MATCH + N1..N5 MISMATCH. Pushed 2a3113b; reported.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-slot sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: RUNLOG (references moved, migration merged), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break || (sleep $((2**i)); git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD); done; git log --oneline -1
+```
+
+</details>
+
+I fixed the merge blocker the coordinator found: my branch had been overwriting g2-slot's design netlist. `claude/l2-slot` (`2a3113b`) can now merge without touching g2-slot's files.
+
+**The problem.** My slot script wrote its LVS reference to `macros/slot_16/netlist/source/slot_16.spice`, which is g2-slot's design netlist. Merging would have replaced the design with my reference.
+
+**What I changed:**
+- **References moved:** my LVS references for `slot_16` and `s16_analog` now go to `macros/slot_16/netlist/lvs/`. They regenerate byte-identical to before.
+- **Design netlist restored:** g2-slot's `slot_16.spice` is back to the `migration` version, and my stray `slot_16.cdl` is gone from that folder.
+- **Old copies moved:** my two `s16_analog` reference files had already reached `migration` with an earlier merge. They are moved unchanged to `netlist/lvs/`; nothing on `migration` used the old location.
+- **`migration` merged:** at `8334122`, with no conflicts.
+- **Paths updated:** the summary and the equivalence scripts point at the new reference location.
+
+**Check against `migration`:**
+- **Unchanged against `migration`:** g2-slot's netlist and schematic folders, apart from the two moved `s16_analog` files.
+- **Elsewhere:** the only other differences are in my own folders.
+
+**Reruns** (no layout rebuild needed):
+
+| Check | Result |
+|---|---|
+| Slot LVS | every circuit, net, device and pin matches; merged pins are exactly the 4 intended joins |
+| `s16_analog` LVS | Netlists match |
+| Equivalence with g2-slot's netlists | slot and control row MATCH; all 5 negative tests MISMATCH as they must |
+
+The coordinator has the details. The run log and chat log are updated on `sudel_buecher` (`b105a3a`).
+
+## Turn 22 — 2026-12-02 11:48
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Fetch h-harness package and locate the pin constants (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/h-harness && git cat-file -t c35f07d && git ls-tree -r --name-only c35f07d handoff/gf180_cm_slot16 | head -30; grep -n "PAD_PINS = {" -A4 scripts/l2_slot/slot16_top.py; grep -n "332.37" scripts/l2_slot/*.py docs/migration/l2-slot/*.md | cut -c1-150
+```
+
+</details>
+
+*[Read west pad pins in the h-harness handoff slot (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show c35f07d:handoff/gf180_cm_slot16/README.md | grep -n -i "pin\|332\|label\|wrapper" | head -20; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; mkdir -p $SP/hh && git show c35f07d:handoff/gf180_cm_slot16/final/gds/slot_16.gds > $SP/hh/slot_16.gds && python3 - $SP/hh/slot_16.gds <<'EOF'
+import sys, klayout.db as db
+ly=db.Layout(); ly.read(sys.argv[1]); t=ly.top_cell(); print(t.name, t.dbbox())
+for lay in ((42,10),(42,16),(42,5)):
+    li=ly.find_layer(*lay)
+    if li is None: continue
+    for it in t.begin_shapes_rec(li):
+        sh=it.shape()
+        if sh.is_text():
+            tx=sh.text.transformed(it.trans())
+            if tx.x < 7000 and tx.string.startswith("s16_an"): print("label", lay, tx.string, tx.x/1000, tx.y/1000)
+m3=db.Region(t.begin_shapes_rec(ly.layer(42,0)))
+for p in (m3 & db.Region(db.Box(0,100000,7000,340000))).merged().each():
+    print("M3", p.bbox().to_dtype(0.001))
+EOF
+```
+
+</details>
+
+*[Recover the routing order of the last slot build (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; cat $SP/slot_build.log; python3 - $SP/slot_build.log <<'EOF'
+import sys, ast, re
+first=[]
+for l in open(sys.argv[1]):
+    m=re.match(r"attempt \d+: failed (\[.*\])", l)
+    if m:
+        bad=ast.literal_eval(m.group(1))
+        if bad: first=list(dict.fromkeys(bad+first))
+print(",".join(first))
+EOF
+```
+
+</details>
+
+*[Created task "Correct input-pad pin positions (332.355 - x)".]*
+
+*[Correct pin constants, rebuild slot and run checks (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/slot16_top.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a[:60]; s=s.replace(a,b)
+rep('''    "s16_an_0_iref": 251.40, "s16_an_0_vcm": 252.72, "s16_an_0_en_3v3": 254.04, "s16_an_0_outp": 255.36,
+    "s16_an_0_outn": 256.02, "s16_an_0_en_3v3_b": 256.68, "s16_an_0_vref": 335.33,''','''    "s16_an_0_iref": 251.385, "s16_an_0_vcm": 252.705, "s16_an_0_en_3v3": 254.025, "s16_an_0_outp": 255.345,
+    "s16_an_0_outn": 256.005, "s16_an_0_en_3v3_b": 256.665, "s16_an_0_vref": 335.315,''')
+rep("slot y = 332.37 - pad x","slot y = 332.355 - pad x; corrected 2026-12-02 from 332.37 by h-harness run 7, its wrapper's labels at\n# claude/h-harness c35f07d handoff/gf180_cm_slot16")
+rep('''if __name__ == "__main__":
+    write_ref()
+    first = []''','''if __name__ == "__main__":
+    write_ref()
+    # optional: the routing order of a previous successful run (its failed nets, latest first), saves the retries
+    first = [n for n in os.environ.get("SLOT_FIRST", "").split(",") if n]''')
+open(p,'w').write(s)
+p='docs/migration/l2-slot/SUMMARY.md'
+s=open(p).read()
+s=s.replace("""   335.33; from claude/h-harness's harness LEF of `gf180mcu_IOPadSingle2Diff`, slot y = 332.37 - pad x)""","""   335.315 since 2026-12-02 10:50; from claude/h-harness's harness LEF of `gf180mcu_IOPadSingle2Diff`, slot y = 332.355 - pad x,
+   corrected from 332.37 by h-harness's run 7 (wrapper labels in claude/h-harness c35f07d))""")
+s=s.replace("`s16_an_0_*` at y 251.40..256.68","`s16_an_0_*` at y 251.385..256.665")
+open(p,'w').write(s)
+EOF
+grep -n "251.385\|332.355" docs/migration/l2-slot/SUMMARY.md scripts/l2_slot/slot16_top.py | cut -c1-120; export USER=root && source .designinit >/dev/null 2>&1; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; (SLOT_FIRST=outp,outn,en_3v3,en_3v3_b,vinn,vinp,vcm_pad python3 scripts/l2_slot/slot16_top.py > $SP/slot_build.log 2>&1; S=macros/slot_16; bash scripts/l2_slot/drc.sh $S/layout/klayout/slot_16.gds slot_16 $S/verification/drc; DECKS=all bash scripts/l2_slot/drc.sh $S/layout/klayout/slot_16.gds slot_16 $S/verification/drc_all; python3 scripts/l2_slot/check_box.py $S/layout/klayout/slot_16.gds $SP/base/slot_16.gds > $S/verification/check_box.txt; tail -1 $S/verification/check_box.txt; bash scripts/l2_slot/lvs.sh $S/layout/klayout/slot_16.gds slot_16 $S/netlist/lvs/slot_16.cdl $S/verification/lvs_slot_16 | tail -1; python3 scripts/l2_slot/lvs_compare.py $S/verification/lvs_slot_16/slot_16.lvsdb > $S/verification/lvs_slot_16/compare.txt 2>&1; cut -c1-110 $S/verification/lvs_slot_16/compare.txt; bash scripts/l2_slot/lvs.sh $S/layout/klayout/s16_analog.gds s16_analog $S/netlist/lvs/s16_analog.cdl $S/verification/lvs_s16_analog | tail -1; bash scripts/l2_slot/lvs_equiv_all.sh) > $SP/fix_run.log 2>&1 &
+echo started
+```
+
+</details>
+
+*[Check the rebuild is running (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 5; ps aux | grep -c "slot16_top.py" ; ps aux | grep "slot16_top" | grep -v grep | head -2 | cut -c1-150
+```
+
+</details>
+
+The rebuild is running. Meanwhile I'm writing the pin check: for both pads, every pin's label position and rectangle in my `slot_16` against h-harness's wrapper.
+
+*[Wrote check_pad_pins.py (in the cloud container; 1 lines of output).]*
+
+*[Wait for the rebuild and checks to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "lvs_equiv_all\|EQUIV\|Traceback" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/fix_run.log 2>/dev/null && [ $(grep -c "EQUIV" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/fix_run.log) -ge 7 -o $(grep -c Traceback /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/fix_run.log) -ge 1 ]; do sleep 20; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/slot_build.log; cut -c1-160 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/fix_run.log
+```
+
+</details>
+
+While that runs, a quick negative of the new check against the committed (uncorrected) slot: it should flag `s16_an_0`.
+
+*[Run pin check on the uncorrected slot (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; git show HEAD:macros/slot_16/layout/klayout/slot_16.gds > $SP/hh/slot_16_before.gds; python3 scripts/l2_slot/check_pad_pins.py $SP/hh/slot_16_before.gds $SP/hh/slot_16.gds | cut -c1-200
+```
+
+</details>
+
+*[Clip pin rectangles to the edge window, recheck (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_slot/check_pad_pins.py'
+s=open(p).read()
+a='''            p = db.Point(sh.text.x, sh.text.y)
+            rect = [q.bbox() for q in m3.each() if q.inside(p)]'''
+b='''            p = db.Point(sh.text.x, sh.text.y)
+            # the pin itself: Metal3 in the window at the slot edge (x 0 .. 6 um, label y +- 0.33 um; neighbouring
+            # pins are >= 0.66 um apart, the routes leave the pins east of x 6.24)
+            win = db.Region(db.Box(0, p.y - 330, 6000, p.y + 330))
+            rect = [q.bbox() for q in (m3 & win).each() if q.bbox().contains(p)]'''
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 scripts/l2_slot/check_pad_pins.py $SP/hh/slot_16_before.gds $SP/hh/slot_16.gds | cut -c1-210 | sed -n '1,3p;9,10p;15p'
+```
+
+</details>
+
+Now the check compares only the pin shapes. Even before the fix, my pins lay inside the wrapper's rectangles; only the labels were 0.015 µm off. Waiting for the rebuild.
+
+*[Block until rebuild and checks report (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -s /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bysxjxlpa.output ]; do sleep 30; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/tasks/bysxjxlpa.output | cut -c1-170
+```
+
+</details>
+
+*[Check rebuilt slot pins against wrapper (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; mkdir -p macros/slot_16/verification/pad_pins; python3 scripts/l2_slot/check_pad_pins.py macros/slot_16/layout/klayout/slot_16.gds $SP/hh/slot_16.gds | tee macros/slot_16/verification/pad_pins/check_pad_pins.txt | cut -c1-200
+```
+
+</details>
+
+*[Summary row for pad pins, commit and push (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-slot/SUMMARY.md'
+s=open(p).read()
+anchor="\n\n## 3. Layout facts"
+row=("\n| 17 | Pad pins of `slot_16` against the harness wrapper (h-harness `c35f07d`, `handoff/gf180_cm_slot16/final/gds/slot_16.gds`): "
+"label name / layer / position equal, each slot pin rectangle inside the wrapper's (input pad rule y = 332.355 - x since "
+"2026-12-02 10:50) | `check_pad_pins.py` | `macros/slot_16/verification/pad_pins/check_pad_pins.txt` | PASS: 13 of 13 pins "
+"(7 `s16_an_0`, 6 `s16_an_1`); rebuilt slot: DRC 0, box PASS, LVS comparison Match, `lvs_equiv_all` unchanged [V] |")
+i=s.index(anchor); s=s[:i]+row+s[i:]
+a="bash scripts/l2_slot/lvs_equiv_all.sh                  # references = migration's netlists; 5 negative tests"
+assert s.count(a)==1
+s=s.replace(a,a+"\ngit show c35f07d:handoff/gf180_cm_slot16/final/gds/slot_16.gds > /tmp/hh_slot_16.gds   # (git fetch origin claude/h-harness)\npython3 scripts/l2_slot/check_pad_pins.py macros/slot_16/layout/klayout/slot_16.gds /tmp/hh_slot_16.gds")
+open(p,'w').write(s)
+EOF
+git add -A scripts/l2_slot macros/slot_16 docs/migration/l2-slot/SUMMARY.md && git commit -q -m "l2-slot: input-pad pins at y = 332.355 - x (h-harness run 7); slot rebuilt: DRC 0, box PASS, LVS comparison match, equivalence unchanged; pad pins PASS against the wrapper
+
+check_pad_pins.py: labels and pin rectangles of both pads against h-harness's package (c35f07d).
+slot16_top.py: optional SLOT_FIRST routing order.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__list_sessions (4 lines of output).  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Append RUNLOG, export chat log, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-02 10:48 to 10:58 input-pad pin rule 332.355 - x
+
+- h-harness run 7: my rule y = 332.37 - x was 0.015 um off its wrapper (332.355 - x). PAD_PINS s16_an_0_* shifted
+  by -0.015 um at the source; slot rebuilt with SLOT_FIRST = the last good routing order (1 attempt instead of 7).
+  DRC 0, box PASS, LVS comparison match (4 joins), s16_analog match, lvs_equiv_all unchanged (MATCH, N1..N5 MISMATCH).
+- check_pad_pins.py: labels and pin rectangles against h-harness's package (c35f07d): PASS (13 / 13); the previous
+  slot FAILs on the 7 s16_an_0 labels. First version compared merged Metal3 incl. the routes; clipped to the pin
+  window at the edge. Noted to h-harness: its s16_an_0 rectangles are 0.265 um apart (Metal3 space 0.28).
+  Pushed f9fb151; told coordinator and h-harness.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-slot sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: RUNLOG (pad pin rule), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break || (sleep $((2**i)); git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD); done; git log --oneline -1
+```
+
+</details>
