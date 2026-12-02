@@ -1,0 +1,2 @@
+python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model design --tag g1check -p fault_params
+started 2026-12-02T06:18:36+00:00, CACE exit code 0

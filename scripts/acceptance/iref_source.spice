@@ -14,11 +14,16 @@
 *            tc2 2.51e-6); rc = 1 (res_typical), 1.2 (res_ss), 0.8 (res_ff), measured ratios 1.1999 and 0.8001
 *            (ngspice op of this file at 27 C, RUNLOG g1-test-decks 2026-12-01)
 *   on  = 0  the slot leg is off (high impedance, 0 A): power-down states
-* The source is ideal (no compliance limit), so the pad decides the node voltage of out.
+* The source is ideal up to one diode drop above vsup (compliance clamp below), so the pad decides the node
+* voltage of out.
 .subckt acc_iref out vsup vss sel=0 i0=5u vu=0.7603 on=1 rc=1 tr=27
 Vu ru vss dc {vu}
 Xru ru rb vss ppolyf_u_1k r_width=2e-6 r_length=300e-6
 Vrs rb vss dc 0
 Bout vsup out I = {on} * ( {sel} < 0.5 ? {i0} : ( {sel} > 2.5 ? {vu / (152.05e3 * rc * (1 - 9.39e-4*(tr - 25) + 2.51e-6*(tr - 25)*(tr - 25)) / (1 - 9.39e-4*2 + 2.51e-6*4))} : i(Vrs) ) )
 Rpar out vss 1e15
+* compliance clamp: a real slot mirror output cannot rise above its supply; without it the ideal source drove a
+* disabled pad's iref pin to kilovolts and kicked neighbouring nodes at the enable edge (l2-input-pad ENABLE_DIAG.md)
+Dclamp out vsup dclamp_iref
+.model dclamp_iref D(IS=1e-15 N=1)
 .ends acc_iref
