@@ -251,3 +251,16 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - Owner 12:30: no IHP-style emergency level shifters (ls_up_fs) in the glue logic; infrastructure shifters
   (level_shift_5v, PDK lvlshift_up). COMMON_RULES updated; l1-logic-macros characterizes lvlshift_up, g2-slot
   redesigns s16_ctrl; l2-slot relays out after that.
+
+## 2026-12-02 13:20–17:20 UTC
+
+- Owner/Tim (15:30): no harness changes; wide-pad state archived on claude/archive-wide-pads-20261202; run 7
+  stopped (bundles stage2-aborted). Options studied, nothing redrawn: 75 um gutted pads + rest in slot (l2-input-pad
+  PAD75_PROPOSAL), stock asig_5p0 analysis (g1-pad-devices ASIG5P0_ANALYSIS: HBM diodes only, ~2 pF, 10 mA DC, CDM in
+  the slot), pads into the slot (l2-slot PADS_INTO_SLOT: as drawn 850 um from the pin; compact re-layout or, with the
+  art blocks moved/omitted, both pad blocks at the west edge).
+- Level shifters: infrastructure level_shift_5v / PDK lvlshift_up characterized; latching, not fail-safe; slot with
+  level_shift_5v: up to 4.1 mA at -40 C with 3.3 V off, 2/20 power-ups wrong; output pad on extracted layout 6/20
+  wrong. Keeper (4 x 0.5/50 in series) fixes it. Slot 15 uses its own latching lv2hv.
+- Owner's inspection session asked for a level-shifter survey (Tim's harness, PDK, public).
+- Waiting for the owner: pad strategy, keeper vs ls_up_fs, limit items.
