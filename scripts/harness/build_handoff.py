@@ -123,9 +123,47 @@ def assemble_slot(slot_src, blocks, out_gds, wrapper=None):
     lay.write(out_gds, opt)
 
 
+def find_file(files, pattern):
+    for f in files:
+        if re.search(pattern, open(f).read(), re.M | re.I):
+            return f
+    sys.exit(f"no file of {files} matches {pattern}")
+
+
+def subckt_blocks(lines):
+    """{name: [lines]} of every .subckt ... .ends block (continuation lines joined)."""
+    blocks, cur = {}, None
+    for ln in lines:
+        m = re.match(r"\.subckt\s+(\S+)", ln, re.I)
+        if m:
+            cur = m.group(1); blocks[cur] = []
+        if cur:
+            blocks[cur].append(ln)
+            if re.match(r"\.ends\b", ln, re.I):
+                cur = None
+    return blocks
+
+
 def split_spice(src, pad):
-    """Return the header comment lines of the file plus the .subckt <pad> ... .ends block."""
+    """Header comment lines of the file, the .subckt <pad> block and every subcircuit it uses (children first)."""
     lines = open(src).read().splitlines()
+    blocks = subckt_blocks(lines)
+    order, todo = [], [pad]
+    while todo:
+        n = todo.pop()
+        if n in order or n not in blocks:
+            continue
+        order.append(n)
+        for ln in re.sub(r"\n\+", " ", "\n".join(blocks[n][1:])).splitlines():
+            if ln[:1].upper() == "X":
+                w = [t for t in ln.split() if "=" not in t]
+                todo.append(w[-1])
+    if len(order) > 1:
+        header = [ln for ln in lines if ln.startswith("*")][:3]
+        out = []
+        for n in reversed(order):
+            out += blocks[n] + [""]
+        return "\n".join(header + [""] + out) + "\n", blocks[pad][0].split()[2:]
     header = []
     for ln in lines:
         if ln.startswith("*"):
@@ -224,9 +262,10 @@ def main():
     pads = [tuple(x.split(":")) for x in a.pad] if a.pad else [(c, pos) for c, pos in PADS]
     wide = any(len(x) > 2 for x in pads)
     padtxt = ["# cell  config.txt-pad  " + ("absorb=<n> (config.txt field; pad width 75 + 20 n um)  " if wide else "") +
-              "core-side pins in order along the core edge (same as the port order of the .spice file)"]
-    spice_src = os.path.join(a.pads_src, "spice", "gf180_cm_io.spice")
-    vlog_src = os.path.join(a.pads_src, "verilog", "gf180_cm_io.v")
+              "core-side pins in the port order of the .spice file (the order along the core edge, where different, in brackets)"]
+    import glob
+    spice_files = sorted(glob.glob(os.path.join(a.pads_src, "spice", "*.spice")))
+    vlog_files = sorted(glob.glob(os.path.join(a.pads_src, "verilog", "*.v")))
     problems = []
     for pe in pads:
         pad, pos = pe[0], pe[1]
@@ -241,6 +280,8 @@ def main():
                 shutil.copyfileobj(fi, gz)
         lsrc = os.path.join(a.pads_src, "lef", pad + ".lef")
         shutil.copyfile(lsrc, os.path.join(d, pad + ".lef"))
+        spice_src = find_file(spice_files, rf"^\.subckt\s+{re.escape(pad)}\s")
+        vlog_src = find_file(vlog_files, rf"module\s+{re.escape(pad)}\s*\(")
         sp, ports = split_spice(spice_src, pad)
         with open(os.path.join(d, pad + ".spice"), "w") as f:
             f.write(sp)
@@ -248,12 +289,15 @@ def main():
         core_sp = [p for p in ports if p not in SUPPLY_PINS]
         core_v = [p for p in vports if p not in SUPPLY_PINS]
         core_lef = lef_core_pins(lsrc)
-        if not (core_sp == core_v == core_lef):
+        # the harness takes the pins by name: spice, verilog and LEF must have the same set; the order along the core
+        # edge is the pad's own business (the gutted dummies happen to have spice order = edge order)
+        if not (sorted(core_sp) == sorted(core_v) == sorted(core_lef)) or core_sp != core_v:
             problems.append(f"{pad}: core pins differ: spice {core_sp} verilog {core_v} lef {core_lef}")
         width = lef_width(lsrc)
         if width is None or abs(width - (75 + 20 * absorb)) > 1e-6:
             problems.append(f"{pad}: LEF width {width} um, absorb={absorb} asks for {75 + 20 * absorb} um")
-        padtxt.append(f"{pad:<26} {pos}  " + (f"absorb={absorb}  " if wide else "") + " ".join(core_sp))
+        padtxt.append(f"{pad:<26} {pos}  " + (f"absorb={absorb}  " if wide else "") + " ".join(core_sp) +
+                      (f"  [edge: {' '.join(core_lef)}]" if core_lef != core_sp else ""))
         for v, s in (("gds.gz", gsrc), ("lef", lsrc), ("spice", spice_src)):
             rel = f"pads/{pad}/{pad}.{v}"
             prov["files"][rel] = {"sha256": sha256(os.path.join(out, rel)),

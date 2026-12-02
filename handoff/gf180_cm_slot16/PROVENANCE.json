@@ -19,7 +19,7 @@
    "how": "gzip -9, mtime 0, no name",
    "made_from": {
     "blob_at_commit": "764f05952cb0f29c2e06027e4afa4554f3902a5b",
-    "commit": "0f02b542f821fa4fe0d71afaa7bf383c053563b4",
+    "commit": "eed6386967310d3b865490c4fbe863851008b41d",
     "path": "macros/gf180_cm_io/harness/gf180_cm_io/gds/gf180_cm_io__asig_in_w4_4.gds",
     "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
     "sha256": "a7c2fed776adcb793edf50839e46843656a2d03bc108e193c774c9629338628a",
@@ -31,7 +31,7 @@
    "how": "byte copy",
    "made_from": {
     "blob_at_commit": "e645df85559d1172f526bf653608c5b679f840e2",
-    "commit": "0f02b542f821fa4fe0d71afaa7bf383c053563b4",
+    "commit": "eed6386967310d3b865490c4fbe863851008b41d",
     "path": "macros/gf180_cm_io/harness/gf180_cm_io/lef/gf180_cm_io__asig_in_w4_4.lef",
     "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
     "sha256": "937c4992d309f664484744c432bbc2291ecbf254c27e953cbea6afeb93d808cb",
@@ -43,7 +43,7 @@
    "how": "header comment lines + .subckt gf180_cm_io__asig_in_w4_4 block",
    "made_from": {
     "blob_at_commit": "9092b9382b34a1dcbd0046b43fb2c0b74d00b054",
-    "commit": "0f02b542f821fa4fe0d71afaa7bf383c053563b4",
+    "commit": "eed6386967310d3b865490c4fbe863851008b41d",
     "path": "macros/gf180_cm_io/harness/gf180_cm_io/spice/gf180_cm_io.spice",
     "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
     "sha256": "ad32fc2ad944e3355a38cb657aca8a2dd99579feeb88da3cf258b89284fd6410",
@@ -55,7 +55,7 @@
    "how": "gzip -9, mtime 0, no name",
    "made_from": {
     "blob_at_commit": "8ff3896946740887b18c367a77f98c53b462c03b",
-    "commit": "0f02b542f821fa4fe0d71afaa7bf383c053563b4",
+    "commit": "eed6386967310d3b865490c4fbe863851008b41d",
     "path": "macros/gf180_cm_io/harness/gf180_cm_io/gds/gf180_cm_io__asig_out_w4_4.gds",
     "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
     "sha256": "254464ac1758a716d8ed89ba5d248fa25e4dcaef508467c6a3d5a7851fd2c815",
@@ -67,7 +67,7 @@
    "how": "byte copy",
    "made_from": {
     "blob_at_commit": "6b406f08de4420e33c5e16aa5e7426a72fdbfaea",
-    "commit": "0f02b542f821fa4fe0d71afaa7bf383c053563b4",
+    "commit": "eed6386967310d3b865490c4fbe863851008b41d",
     "path": "macros/gf180_cm_io/harness/gf180_cm_io/lef/gf180_cm_io__asig_out_w4_4.lef",
     "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
     "sha256": "cb610e88484683b37c8f5c7d9a73d3385a20712e18ee1fdc5e23777919cbb522",
@@ -79,7 +79,7 @@
    "how": "header comment lines + .subckt gf180_cm_io__asig_out_w4_4 block",
    "made_from": {
     "blob_at_commit": "9092b9382b34a1dcbd0046b43fb2c0b74d00b054",
-    "commit": "0f02b542f821fa4fe0d71afaa7bf383c053563b4",
+    "commit": "eed6386967310d3b865490c4fbe863851008b41d",
     "path": "macros/gf180_cm_io/harness/gf180_cm_io/spice/gf180_cm_io.spice",
     "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
     "sha256": "ad32fc2ad944e3355a38cb657aca8a2dd99579feeb88da3cf258b89284fd6410",
@@ -91,19 +91,19 @@
    "how": "port order of the verilog modules, checked against .spice and .lef",
    "made_from": {
     "blob_at_commit": "696d0a34103714c2a9b3bc0e75209b37ba847a21",
-    "commit": "0f02b542f821fa4fe0d71afaa7bf383c053563b4",
+    "commit": "eed6386967310d3b865490c4fbe863851008b41d",
     "path": "macros/gf180_cm_io/harness/gf180_cm_io/verilog/gf180_cm_io.v",
     "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
     "sha256": "a2f888fc67491bf6a2f8d25f04da73eeba23fecad98d5033996a4e1d82148f40",
     "uncommitted_changes": false
    },
-   "sha256": "10698ee1b84e51c63432e40e3f87a3630f11d247bdf709457725b7a5eee0b413"
+   "sha256": "09e17a1da940531e1dd6ceae5ef1e56089eed07d526614f3c219c098b5b65057"
   }
  },
  "inputs": {
   "blocks": {
    "blob_at_commit": "624afd6645490f97cf3c08c0d23a847b406e7927",
-   "commit": "0f02b542f821fa4fe0d71afaa7bf383c053563b4",
+   "commit": "eed6386967310d3b865490c4fbe863851008b41d",
    "file": "handoff/slot_blocks.json",
    "path": "handoff/slot_blocks.json",
    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
