@@ -112,28 +112,64 @@ fallback costs about 0.1 V of window at 3.0 / 3.3 V.
 
 ### Acceptance deck of g1-test-decks (task item 5)
 
-Run on the v4.1 schematic (`run_deck.py ... --model design -j 4`, deck on `migration` 619ef2f), summary in
-`macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/design/summary.md`, per-condition tables and the CACE
-log in `LOG/deck_design/`. The deck runs at its own defaults vcm = vref = 1.2 V. **Of 92 result rows, 49 pass, 6 fail
-and 37 have no value (Error):** the groups `dc_5v0`, `tran`, `pd_3v3`, `pd_5v0`, `enable`, `track_ideal_5v0` and
-`track_ref_5v0` did not run, because their DC operating point did not converge (`Timestep too small ... vref#branch`,
-`The operating point could not be simulated` in the CACE log). Those quantities are covered by my own benches
-(sections 1, 2 and 3: DC at 5.0 / 5.5 V, power down, enable, tracking); the deck's own numbers for them are missing.
-Cause under investigation (the deck's options `gmin=1e-15 abstol=1e-15`; my benches use the defaults and converge).
+Deck `gf180mcu_IOPadSingle2Diff.yaml` as merged from `migration` (last deck commit d38d53c, with the template fixes of
+6b5a4d9: `cload` no longer scaled twice, default `abstol`/`gmin`). Netlist: v5 (back-annotated). The deck runs at its
+own defaults vcm = vref = 1.2 V. Two runs, because the transient groups stall on `cap_nmos_06v0` (see below):
 
-The six fails:
-
-| Fail | Worst | Cause | Status |
+| Run | Groups | Command (from the repository root) | Result |
 | --- | --- | --- | --- |
-| INL (dc_3v3), limit 2 mV over u = +-0.5 V | 42.8 mV at 3.0 V, ss, ss, -40 C | 3.0 V window at vcm 1.2 V is about +-0.29 V | limit changed (LIMIT_CHANGES): INL <= 2 mV over +-0.35 V at vcm ~1.12 V; holds over all joint corners (section 4). At 3.3 V the deck's INL passes |
-| Input range low / high end (window_3v3), 0.1 / 1.0 V at vref 0.5 | 0.189 / 0.836 V | same window | same limit change |
-| Input range low / high end (window_5v0, proposed), 0.152 / 1.515 V | 0.302 / 1.249 V | fixed vcm, window set by output swing | replaced by +-0.35 V (coordinator) |
-| Phase margin, common mode (equivalent), >= 55 deg | 46.4 deg (sf, resistor ff, 125 C) | **deck bug: the load is 5e-25 F, not 0.5 pF** (template `tb_ac.sch` writes `cload*1e-12`, but CACE already hands `cload` over in farads; seen in `_work/.../ac_params/run_005/tb_ac.spice`: `Cp outp 0 5e-25`). The deck's bandwidth (5.9 .. 9.4 MHz against 1.87 .. 3.0 MHz with 0.5 pF) shows the same | at 0.5 pF: 71.3 deg (loop break) and 70.6 deg (the deck's own Hc-equivalent method, my bench, same corner); with no load: 45.4 deg, caused by the 10 x 10 um load capacitors (15 x 15: 62.5 deg) |
+| design | all except `enable`, `tran` (17 groups) | `run_deck.py <deck> --model design -p dc_3v3_params ... track_ref_5v0_params -j 3`, 447 s | `results/design/summary.md`: 77 pass, 6 fail, 0 error (9 rows skipped = the two transient groups) |
+| lincap | `enable`, `tran` | `run_deck.py <deck> --model lincap -p enable_params tran_params -j 4`, 69 s | `results/lincap/summary.md`: 9 pass |
 
-Passing groups (49 rows): `dc_3v3` except INL at 3.0 V, `dc_iref`, `range`, `ac` except the CM margin (bandwidth,
-differential margin, PSRR >= 122 dB at 1 kHz, CMRR), `ac_mm`, `noise`, `mm` (30 seeds: offset -10.0 .. +10.7 mV, gain
-1.9977 .. 2.0016, CM error -30.8 .. +24.1 mV), `fault`, `track_ideal_3v3`, `track_ref_3v3`. The `tran` group, had it
-run, would also be unloaded (its cload values go through the same factor).
+(`results/` is `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/`; exact commands in each `COMMAND.txt`,
+per-condition tables in `parameters/`.) **Together: of 92 rows, 86 pass and 6 fail; no row is without a value.**
+
+The six fails, all the input window at the fixed vcm = 1.2 V, none a circuit fault:
+
+| Fail | Limit | Worst (corner) | Cause | Status |
+| --- | --- | --- | --- | --- |
+| INL, dc_3v3, over u = +-0.5 V | <= 2 mV | 43.3 mV (ss, res ss, 3.0 V, -40 C) | 3.0 V window at vcm 1.2 V is about +-0.29 V | limit changed (LIMIT_CHANGES): INL <= 2 mV over +-0.35 V at vcm ~1.12 V; holds over all joint corners (section 4). At 3.3 V the deck's INL passes |
+| INL, dc_5v0, over u = +-0.758 V | <= 2 mV | 19.9 mV (ss, res ff, 5.5 V, 125 C) | u = 0.758 V drives one output to about 0.44 V at vcm 1.2 V, under the output floor (about 0.7 V) | limit question; over +-0.35 V: 0.11 / 0.13 mV (typical, 5.0 / 5.5 V); passes at vcm 1.6 V (0.2 mV over +-0.758 V); proposed: the same +-0.35 V limit as at 3.3 V |
+| Input range low / high, window_3v3 | <= 0.1 V / >= 1.0 V (vref 0.5 V) | 0.186 / 0.840 V | same 3.0 V window | same limit change |
+| Input range low / high, window_5v0 (proposed limits) | <= 0.152 / >= 1.515 V | 0.310 / 1.239 V | fixed vcm, window set by the output swing | replaced by +-0.35 V (coordinator) |
+
+The common-mode phase margin fail of the first run is gone with the `cload` fix: 70.9 .. 79.2 deg (limit 55 deg),
+differential 88.2 .. 89.5 deg, bandwidth 1.91 .. 2.93 MHz, all at 0.5 pF. Other numbers from `results/design/summary.md`:
+gain 1.9978 .. 1.9996, PSRR >= 122.9 dB at 1 kHz, CMRR >= 117.1 dB, output noise 453 .. 474 uV (10 Hz .. 10 MHz),
+off ring current <= 2.5 nA (3.3 V) / 3.1 nA (5.5 V), mismatch (30 seeds) offset -10.7 .. +17.6 mV, gain 1.9974 .. 2.0011,
+CM error -36.3 .. +21.5 mV. Transient (lincap): enable time 0.96 .. 1.27 us (limit 3 us), settling to 1 % <= 328 ns
+(limit 1 us), overshoot 0 %, CM deviation during the step <= 46.2 mV (limit 50 mV: the closest margin of the deck).
+
+**Simulator limit, `cap_nmos_06v0` in transients (ngspice-47).** With the two MOS load capacitors as the PDK model, the
+`enable` group did not finish in two hours (the first full run, `--model design`, was stopped by the time limit with
+17 enable conditions done; `/var/tmp/deck_design2.log`, run folder `_work/design/runs/RUN_2026-12-02_03-28-21`). The
+model's capacitance `A*(cvar1 + cvar2*tanh(...))` becomes a 1 F auxiliary capacitor and the step size collapses
+(l2-input-pad found the same). The `lincap` model (`netlist/sim/s2d_mpdda_lincap.spice`, generated by
+`scripts/sim/make_lincap.py`) replaces only those two capacitors by linear 0.2177 pF (2.177 fF/um2 x 100 um2, the
+model's value above 1 V); the design and LVS keep `cap_nmos_06v0`. Simulation only.
+
+**Extracted netlist (`pexlincap`): linear caps are not enough for `enable`.** `run_deck.py <deck> --model pexlincap
+-p enable_params tran_params -j 4` (the same substitution on l2-input-pad's Magic extraction; the linear caps are named
+`Clin_*` because the extraction's own `C<n>` names are taken), `results/pexlincap/summary.md`:
+
+- `tran`: 4 of 4 rows pass: settling to 1 % 184 .. 429 ns (limit 1 us), overshoot 0 %, CM deviation <= 45.2 mV (50 mV).
+- `enable`: all 5 rows Error, because 7 of 18 conditions have no value. Six abort at the enable edge with
+  `Timestep too small; time = 1.0003e-06` (ss -40 C 3.0 / 5.5 V, typical -40 C 3.0 / 5.5 V, ss 27 C 3.0 / 5.5 V; one
+  names `d.xdut.xpex.d2#internal`, the series node of a CDM diode of the pad); one (ff, -40 C, 5.5 V) ran 22 min of CPU
+  without finishing and was stopped by hand. The 11 finished conditions give enable time 0.69 .. 1.16 us (limit 3 us)
+  and the right end value (vd 0.4997 .. 0.5003 V), but output CM dips of -0.05 .. -2.1 V, and -16.9 V in one (ff, -40 C,
+  3.0 V), which is not physical; the source netlist (lincap) dips at most -0.057 V.
+  Per-condition values: run folder `_work/pexlincap/runs/RUN_2026-12-02_05-30-11/parameters/enable_params/run_*/`
+  (not committed), table in the notes (`deck_v5/pexlincap_enable.txt`).
+
+Recorded as an open simulator problem of the extracted netlist at the enable edge (inferred, not proven: the aborts
+sit on a pad diode node, not on the load caps). Enable time is covered by the source netlist (lincap, above) and by my
+own benches (section 3).
+
+**Fault group, test-bench artifact (report-only row).** In fault 2 (ring off, DVDD held at 0 V through 1 mOhm, pad
+forced to vdd by an ideal source) the deck reports 1.6 .. 3.9 kA pad current: an ideal source into the forward pad
+diode, limited only by its series resistance (Vdvdd 1.752 V = 1752 A x 1 mOhm). The row has no limit; a source
+resistance in the bench (1 kOhm in my own benches `crit3.py` / `crit3_own.py`, through `stress.py`) would make it meaningful. Reported to g1-test-decks.
 
 ## 3. Enable and power down
 
@@ -208,5 +244,13 @@ pip install --break-system-packages docopt-ng; export USER=root PDK_ROOT=/foss/p
                                     # vcmscan.py, takes another 20 minutes)
 python3 mc.py 200 3.3               # mismatch Monte Carlo alone
 cd ../.. && python3 -I scripts/gen_xschem.py && python3 -I scripts/check_xschem.py   # sheets and round trip
-cd ../.. && python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model design
+python3 scripts/sim/make_lincap.py                  # lincap / pexlincap netlists (after any change of s2d_mpdda.spice)
+cd ../.. ; D=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml
+python3 scripts/acceptance/run_deck.py $D --model design -p dc_3v3_params dc_5v0_params dc_iref_params range_params \
+  window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params \
+  fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params -j 3   # 8 min
+python3 scripts/acceptance/run_deck.py $D --model lincap -p enable_params tran_params -j 4      # 1 min
+python3 scripts/acceptance/run_deck.py $D --model pexlincap -p enable_params tran_params -j 4   # stops on one condition
 ```
+
+`--model design` with `enable_params` does not finish (cap_nmos_06v0 in ngspice-47, section 2).

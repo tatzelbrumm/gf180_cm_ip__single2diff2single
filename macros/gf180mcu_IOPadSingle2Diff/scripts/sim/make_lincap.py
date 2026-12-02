@@ -24,7 +24,7 @@ if os.path.exists(pexf):
     pex = open(pexf).read()
     def linp(m):
         w = float(m.group(4).rstrip('u')); l = float(m.group(5).rstrip('u'))
-        return f"C{m.group(1)} {m.group(2)} {m.group(3)} {2.177e-15*w*l:.4g}"
+        return f"Clin_{m.group(1)} {m.group(2)} {m.group(3)} {2.177e-15*w*l:.4g}"  # Clin_: extracted C<n> names are taken
     pout, k = re.subn(r'^X(\S+) (\S+) (\S+) cap_nmos_06v0 c_width=(\S+) c_length=(\S+)$', linp, pex, flags=re.M)
     assert k == 2, k
     open(os.path.join(M, 'netlist', 'sim', 'gf180mcu_IOPadSingle2Diff_pex_lincap.spice'), 'w').write(
