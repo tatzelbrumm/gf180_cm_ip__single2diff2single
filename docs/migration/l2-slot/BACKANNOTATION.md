@@ -41,7 +41,16 @@ NBP nf 2, SF nf 2, BD / BM nf 4).
   (2026-12-02 04:03). Parasitics enter through the extracted netlist (SUMMARY.md).
 - `en0_b`, `en1_b`, `en2_b` of `bias_dist_pd` are one net `en5_b` inside `s16_core`, as `slot_16` ties them already.
 
-## 4. Coming with `s16_bg` (outside the box)
+## 4. `s16_bg` (bandgap group outside the box, `macros/s16_bg/layout/klayout/s16_bg.gds`)
 
-Bandgap MS1 as two `pfet_06v0` 0.36 / 30 in series (v4) is drawn that way; the bandgap's own dummies and finger
-splits will be listed here when that block is checked.
+Matches `macros/s16_bg/netlist/source/s16_bg.cdl` (KLayout LVS "Netlists match", netgen "Circuits match uniquely"),
+which carries these items:
+
+| Sheet | Schematic (v4) | Drawn | Change |
+| --- | --- | --- | --- |
+| `bg_core_pd.sch` / `bias_dist_pd.sch` | none | `pmos_bg_mirror` (PA, PB, PBV, PB0..2 in one array): 4 row-end dummies `pfet_06v0` 6/4, D = G = S = B = `vdd` (W 24) | add (in `bg_core_pd`, the array's home) |
+| `bg_core_pd.sch` | none | `bg_npair_slot`: 2 end fingers `nfet_06v0` 5/10, D = G = S = B = `vss` (W 10) | add |
+| `bg_core_pd.sch` | none | `bg_res`: 4 dummy stripes `ppolyf_u_1k_6p0` 1 x 7.90, all terminals on `vss` | add |
+| `pad_ref_rb.sch` (`vcm_rb`) | none | `l2s_rvcm`: 4 dummy stripes 1 x 7.90 on `vss` | add |
+| `bg_core_pd.sch` | XMS1 2 x 0.36 / 30 in series (v4) | `l2s_su_bg`, the same | none |
+| `pad_ref_rb.sch` (`vcm_rb`) | RVCM 26 stripes (v4) | `l2s_rvcm`, 26 stripes (l1-passives' `rvcm` at `a242703` has 27; regenerated here with their generator) | none |

@@ -3,7 +3,8 @@
 commits (scripts/l2_slot/prims.py: `fetch` first, it also unpacks the generator sources into the cache).
 
   l2s_su_oa   OA core start-up MS1A, MS1B (pfet_06v0 W 0.5 L 50, vdd - ms1 - ks, gate en_b)   [pmos switch_row]
-  l2s_su_bg   BG core start-up MS1 (table W 0.3 L 50, drawn W 0.36 L 60 as l1-pmos-arrays drew it) [pmos switch_row]
+  l2s_su_bg   BG core start-up MS1 as 2 x W 0.36 L 30 in series (g2-slot v4, cd9e1fb)          [pmos switch_row]
+  l2s_rvcm    RVCM, 26 stripes of 1 x 7.90 um (g2-slot v4), l1-passives' bg_res generator at a242703
   l2s_tgp     replica bias tree TGP (pfet_06v0 W 1 L 1, iref - ni, gate en_b)                   [pmos switch_row]
   l2s_tsn     distribution TSN (nfet_06v0 W 1 L 1, vpc_bg - vpcl, gate selbg)                 [nmos strips]
 
@@ -31,7 +32,8 @@ def build_pmos():
     import pmos_arrays  # noqa
     specs = {
         "l2s_su_oa": [("MS1A", 0.5, 50.0, "vdd", "ms1", "en_b"), ("MS1B", 0.5, 50.0, "ks", "ms1", "en_b")],
-        "l2s_su_bg": [("MS1", 0.36, 60.0, "vdd", "ks", "en_b")],
+        # g2-slot v4: MS1 as two 0.36 / 30 um in series (vdd - ms1m - ks; L 60 has no model bin)
+        "l2s_su_bg": [("MS1A", 0.36, 30.0, "vdd", "ms1m", "en_b"), ("MS1B", 0.36, 30.0, "ks", "ms1m", "en_b")],
         "l2s_tgp": [("TGP", 1.0, 1.0, "iref", "ni", "en_b")],
     }
     out = {}
@@ -62,6 +64,28 @@ def build_nmos():
     return {"l2s_tsn": (gds, cdl)}
 
 
+def build_rvcm():
+    """l1-passives' generator (scripts/primitives/passives, a242703) with RVCM = 26 stripes (v4; the cell there has 27)."""
+    import shutil
+    import tempfile
+    src = os.path.join(CACHE, "src_pass", "scripts", "primitives")
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run([sys.executable, "-m", "passives.bg_res", "--out", d, "--name", "l2s_rvcm", "--unit-l", "7.90",
+                        "--res", "RVCM:ivcm:vssv:26"], cwd=src, check=True, stdout=subprocess.DEVNULL)
+        shutil.copy(os.path.join(d, "layout", "gds", "l2s_rvcm.gds"), OUT)
+        shutil.copy(os.path.join(d, "layout", "gds", "l2s_rvcm.json"), OUT)
+        net = os.path.join(d, "netlist", "source", "l2s_rvcm.spice")
+        shutil.copy(net, os.path.join(OUT, "l2s_rvcm.spice"))
+    # KLayout reference: the generator's netlist (dummy stripes included) as R cards with W / L
+    import re
+    with open(os.path.join(OUT, "l2s_rvcm.spice")) as f, open(os.path.join(OUT, "l2s_rvcm.cdl"), "w") as g:
+        for line in f:
+            m = re.match(r"X(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(ppolyf\S+)\s+r_width=(\S+)\s+r_length=(\S+)", line)
+            g.write(f"R{m.group(1)} {m.group(2)} {m.group(3)} {m.group(4)} {m.group(5)} W={m.group(6)} L={m.group(7)}\n"
+                    if m else line)
+    return {"l2s_rvcm": (os.path.join(OUT, "l2s_rvcm.gds"), os.path.join(OUT, "l2s_rvcm.cdl"))}
+
+
 def check(cells):
     sys.path.insert(0, os.path.join(CACHE, "src_pmos", "scripts", "primitives"))
     import l1_checks  # noqa
@@ -82,5 +106,6 @@ if __name__ == "__main__":
     cells = {}
     cells.update(build_pmos())
     cells.update(build_nmos())
+    cells.update(build_rvcm())
     if "--nocheck" not in sys.argv:
         check(cells)

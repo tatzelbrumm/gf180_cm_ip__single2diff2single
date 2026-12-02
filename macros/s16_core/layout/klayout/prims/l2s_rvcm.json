@@ -1,0 +1,103 @@
+{
+ "cell": "l2s_rvcm",
+ "gds": "/var/tmp/tmpqoonxl44/layout/gds/l2s_rvcm.gds",
+ "device": "ppolyf_u_1k_6p0",
+ "W_um": 1.0,
+ "unit_L_um": 7.9,
+ "R_unit_ohm": 8317.0,
+ "resistors": {
+  "RVCM": {
+   "a": "ivcm",
+   "b": "vssv",
+   "stripes": 26,
+   "R_ohm": 216242.0,
+   "b_edge": "top"
+  }
+ },
+ "arrangement": [
+  "RVCM",
+  "RVCM",
+  "RVCM",
+  "RVCM",
+  "RVCM",
+  "RVCM",
+  "RVCM",
+  "RVCM",
+  "RVCM",
+  "RVCM",
+  "RVCM",
+  "RVCM",
+  "RVCM"
+ ],
+ "stripe_owner": [
+  "dummy",
+  "dummy",
+  "RVCM.p0a",
+  "RVCM.p0b",
+  "RVCM.p1a",
+  "RVCM.p1b",
+  "RVCM.p2a",
+  "RVCM.p2b",
+  "RVCM.p3a",
+  "RVCM.p3b",
+  "RVCM.p4a",
+  "RVCM.p4b",
+  "RVCM.p5a",
+  "RVCM.p5b",
+  "RVCM.p6a",
+  "RVCM.p6b",
+  "RVCM.p7a",
+  "RVCM.p7b",
+  "RVCM.p8a",
+  "RVCM.p8b",
+  "RVCM.p9a",
+  "RVCM.p9b",
+  "RVCM.p10a",
+  "RVCM.p10b",
+  "RVCM.p11a",
+  "RVCM.p11b",
+  "RVCM.p12a",
+  "RVCM.p12b",
+  "dummy",
+  "dummy"
+ ],
+ "outline_um": [
+  0.0,
+  0.0,
+  46.2,
+  13.3
+ ],
+ "size_um": [
+  46.2,
+  13.3
+ ],
+ "area_um2": 614.5,
+ "pins": {
+  "ivcm": [
+   "Metal2",
+   5.6,
+   13.1
+  ],
+  "vssv": [
+   "Metal2",
+   40.6,
+   13.1
+  ],
+  "sub": [
+   "Metal1",
+   0.8,
+   6.65
+  ]
+ },
+ "tracks_top": {},
+ "tracks_bottom": {},
+ "ports": [
+  "ivcm",
+  "vssv",
+  "sub"
+ ],
+ "body_y_um": [
+  2.7,
+  10.6
+ ]
+}
