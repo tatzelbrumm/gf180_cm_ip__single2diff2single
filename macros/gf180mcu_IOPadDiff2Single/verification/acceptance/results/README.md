@@ -13,7 +13,7 @@ The design was run in parts (`--tag`) so that each run stays inside the 2-hour l
 | `design_p2c`, `design_p2d` | design | drive_* (p2c), pd_* (p2d) | with en_delay; drive sweeps outward from 0 (30 steps, read at 0.999 vdbig), pd rshunt 1e12, abstol 1e-12 in drive / pd / fault (da9afd6). Drive also itl1 / itl2 500: without it the shorted-pad sink sweep at -40 C ran in gmin stepping at every point (> 25 min per run, the first p2c stopped at the 2 h limit with 7 / 20 runs). (A run p2b with the first fixes still lost the 5 V drive end point and a third of the pd states; not kept.) |
 | `linc_p2l` | design with linear Miller caps | tran, thd | with en_delay |
 | `design_p3` | design | fault, track_*_3v3 | with en_delay; tracking AC first and DC outward from 0 (c864f89). **Use for tracking**; fault 47 / 48 |
-| `design_p3b` | design | fault | fault abstol 1e-12 (da9afd6) |
+| `design_p3b` | design | fault | fault abstol 1e-12 (da9afd6). **Use for fault** (report only). Fault 2 reads up to 3.9 kA: the ideal Vpad forces 3.0 .. 5.5 V with DVDD held at 0 V through 1 mOhm, so the pad-to-DVDD diodes conduct with no series resistance; a bench artefact |
 | `design_p4` | design | track_*_5v0 | as p3 |
 | `linc` | design with linear Miller caps | enable_* | **before** the enable sequencing: Glitch_min fails (-331 .. -450 mV) |
 | `linc_dly` | design with linear Miller caps | enable_* | with en_delay (delayed release of SA / SB / SABP / SABN): all pass |
