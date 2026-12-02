@@ -8,7 +8,7 @@ Session `session_01XU3KH8goWzmPrLvQxZr794`, Claude (configured model `not stated
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 11:30; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 11:45; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -8844,7 +8844,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git 
 
 Pushed (`dd58b91`). Now the notes branch: cited outputs, RUNLOG and the chat log export.
 
-*[Push notes, outputs and chat log to sudel_buecher (in the cloud container).]*
+*[Push notes, outputs and chat log to sudel_buecher (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -8860,6 +8860,169 @@ git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md sudel
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; git push -q origin HEAD:sudel_buecher 2>&1 | tail -2; git ls-remote origin sudel_buecher | cut -c1-12; git rev-parse --short=12 HEAD
+```
+
+</details>
+
+Both branches are pushed and the remote heads match. Reporting to the coordinator (acceptance commands, pins) and the pin positions to h-harness:
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 10 to completed.  
+Set task 5 to completed.]*
+
+*[Confirm clean working tree (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git status --short | head -5; git log --oneline -3
+```
+
+</details>
+
+The output pad is finished and pushed: it includes the coordinator's latest schematic changes, and the pad cell is in its final form. Layout, DRC, LVS, extraction and the typical-corner simulations all pass. The design is on `claude/l2-output-pad` at `dd58b91`; notes, run log and the chat log export are on `sudel_buecher` at `d4f6e80`.
+
+**What changed this round**
+- **Schematic changes laid out:** I merged `migration` first; it brings g2-output-pad's new `en_delay` block, the extra pull-down XTDI, and four switch gates moved to new nets. The new and changed cells were made with the l1 generators. As a side effect, TDN and SABN are now 1 µm as in the schematic, so the earlier width difference is gone.
+- **New mirror tree:** I took l1's redrawn tree with BN as one 6 µm finger. The output stage's quiescent current is back to the schematic's value: 205.9 µA at 3.3 V against 205.4.
+- **Pad cell finalized like the input pad:** the substrate tap ring is moved out to the 155 µm cell edges. I gave the copied rail cells their own suffix (`_wro4_4`) so they can't clash with the input pad's (`_wr4_4`). The layout is now in `layout/klayout/` and `layout/gds/` is empty. There is one top cell whose only child is the pad, and one PR boundary (−40, 0; 115, 350).
+- **Stripes per side: 4 and 4.** Narrowing towards 75 µm isn't possible: the left strip holds the 35.72 µm unit array and the right strip the 34.28 µm loads, and a 3-stripe side is 30 µm.
+
+**Checks on the final layout**
+
+| Check | Result |
+|---|---|
+| DRC (all decks except antenna) | only the die coverage/fill rules |
+| Antenna deck | 0 violations |
+| Connectivity (all metal layers) | no opens, no shorts |
+| LVS, Magic + netgen | match |
+| Structural reference vs schematic | match, no property differences |
+| ESD contacts of the kept pad blocks | pass |
+| Fork edge check | `EDGE_SUMMARY ok`, same 2 warnings as the input pad |
+| Supply rails, one net each | joined |
+| Bare widened pad LVS | match |
+
+**Extracted, typical corner**
+- Gain 0.5000 and INL equal to the schematic.
+- Supply current at 3.0 V: 294 µA against 293.
+- Bandwidth 1.78 MHz against 2.00 MHz in the schematic; the 1 MHz limit is met.
+- Fail-safe: both power-sequencing cases leave the pad inactive, and the control case shows it active. That control case is now an operating point: all its sources are DC, and its transient never finished on the flat extracted netlist (it was killed when the session stopped at 06:34).
+- The three first criteria are unchanged, including the 6.07 / 6.15 V on the pad's own output devices when it is disabled and pulled past a rail. The coordinator has recorded that for you.
+
+**Getting there**
+- Routing at first failed to converge for several runs. Routing the six nets on the small-NMOS cell's pins first fixed it, and rip-up now keeps its best state.
+- Moving the tap ring caused two new spacing errors (Dualgate to tap, n-well to n-well), fixed by small shifts.
+- Flattening the primitives into the top briefly broke LVS: the standard cells' well labels became ports. The build now keeps only its own labels.
+
+**Left open**
+- For g2-output-pad: putting the real level shifter in place of `ls_ideal`, and the 2 kΩ resistor bodies on DVSS (BACKANNOTATION items 1 and 2).
+- Phase margin and process corners were not run on the extracted netlist.
+- l1-nmos-arrays asked whether the slot's copy of the tree should get the same one-finger BN fix. That's for the slot side to decide, so I passed the question to the coordinator.
+
+I sent the coordinator the acceptance commands and the core-side pin positions, and sent the pins to h-harness: vinp 20.19, vinn 25.19, vref 30.19, iref 35.19, en_3v3 40.19, en_3v3_b 45.19 µm. To run the fork's edge check I cloned `tatzelbrumm/gf180mcu_ocd_chipalooza` read-only. The full list is in `docs/migration/l2-output-pad/SUMMARY.md`.
+
+## Turn 11 — 2026-12-02 11:44
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator accepted and merged the layout, and g2-output-pad has taken back-annotation items 1 and 2. Merging `migration` and checking what the source netlist now holds:
+
+*[Merge migration and inspect the updated source (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git fetch -q origin migration && git merge --no-edit FETCH_HEAD 2>&1 | tail -2; git log --oneline -1; S=macros/gf180mcu_IOPadDiff2Single/netlist/source; grep -n "^XLS\|ls_ideal\|^XR0\|^XI[12]\|std_inv_2\|level_shift\|^XM[0-9]* ls_\|^\.include\|^\.subckt" $S/gf180mcu_IOPadDiff2Single.spice | head -30; ls $S
+```
+
+</details>
+
+*[Read the overlay part of lvs_equiv (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -n "def schematic" -A12 scripts/l2_output_pad/lvs_equiv.py | head -16
+```
+
+</details>
+
+*[Rerun equivalence against migration's source (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p="scripts/l2_output_pad/lvs_equiv.py"; t=open(p).read()
+old='''    top = open(os.path.join(SRC, "gf180mcu_IOPadDiff2Single.spice")).read()
+    top = top.replace("XR0 pad core vdd ppolyf_u_1k_6p0", "XR0 pad core vss ppolyf_u_1k_6p0")'''
+new='''    top = open(os.path.join(SRC, "gf180mcu_IOPadDiff2Single.spice")).read()
+    # back-annotation overlay (BACKANNOTATION items 1, 2): applied only where the source does not have them yet
+    n_overlay = top.count("XR0 pad core vdd ppolyf_u_1k_6p0") + len(re.findall(r"^XLS ", top, re.M))
+    print(f"back-annotation overlay: {n_overlay} substitution(s) applied to the source "
+          f"({'none: the source carries items 1 and 2 itself' if n_overlay == 0 else 'items 1 / 2 not yet in the source'})")
+    top = top.replace("XR0 pad core vdd ppolyf_u_1k_6p0", "XR0 pad core vss ppolyf_u_1k_6p0")'''
+assert old in t; t=t.replace(old,new); open(p,"w").write(t)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD PDK_ROOT=/foss/pdks; python3 scripts/l2_output_pad/lvs_ref.py >/dev/null; timeout 900 python3 scripts/l2_output_pad/lvs_equiv.py 2>&1 | tail -3; F=macros/gf180mcu_IOPadDiff2Single/verification/lvs/equiv/equiv.lvs.out; grep -n "Number of devices\|Number of nets\|Final result\|Property errors" $F | tail -4
+```
+
+</details>
+
+*[Update docs, commit and push the equivalence rerun (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'EOF'
+p="docs/migration/l2-output-pad/SUMMARY.md"; t=open(p).read()
+old_start=t.index("5. Source netlist still has `ls_ideal`")
+old_end=t.index("\n\n", old_start)
+t=t[:old_start]+"5. ~~Source netlist still has `ls_ideal` and the 2 kOhm bodies on `vdd`~~: taken by g2-output-pad (on `migration`, 2026-12-02); `lvs_equiv.py` against `migration`'s source applies no overlay and matches uniquely (95 devices, 55 nets, no property errors)."+t[old_end:]
+t=t.replace("netlist in\n   `BACKANNOTATION.md` item 1 (not yet in the source netlist).","netlist in\n   `BACKANNOTATION.md` item 1 (taken into the source netlist by g2-output-pad).")
+open(p,"w").write(t)
+p="docs/migration/l2-output-pad/BACKANNOTATION.md"; t=open(p).read()
+t=t.replace("| `XLS ... ls_ideal` (behavioural) | replace `XLS` by the netlist below |","| was `XLS ... ls_ideal` (behavioural); **taken** (source on `migration`, 2026-12-02) | done |")
+t=t.replace("| `XR0 pad core vdd ppolyf_u_1k_6p0 ...` (body terminal `vdd`) | body terminal `DVSS` |","| was body terminal `vdd`; **taken** (`XR0 pad core vss`, source on `migration`, 2026-12-02) | done |")
+open(p,"w").write(t)
+EOF
+grep -c "taken" docs/migration/l2-output-pad/BACKANNOTATION.md; rm -rf scripts/l2_output_pad/__pycache__; git add -A docs/migration/l2-output-pad scripts/l2_output_pad macros/gf180mcu_IOPadDiff2Single/verification/lvs/equiv macros/gf180mcu_IOPadDiff2Single/netlist/layout; git commit -q -m "l2-output-pad: lvs_equiv against migration's source (level shifter and 2 kOhm bodies taken by g2): no overlay applied, match uniquely
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; git push -q origin claude/l2-output-pad 2>&1 | tail -1; git ls-remote origin claude/l2-output-pad | cut -c1-8; git rev-parse --short=8 HEAD
+```
+
+</details>
+
+*[Push RUNLOG, equivalence output and chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; L=sudelbuecher/logs/migration/l2-output-pad; cp /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/lvs/equiv/equiv.lvs.out $L/equiv.lvs.out; cat >> $L/RUNLOG.md <<'EOF'
+
+## 2026-12-02 10:44: accepted and merged; lvs_equiv against migration's source
+
+- Coordinator: accepted by rerun, merged into `migration`; g2-output-pad took BACKANNOTATION items 1 (real level shifter)
+  and 2 (2 kOhm bodies on DVSS). Merged `migration`, reran `lvs_equiv.py`: overlay applied 0 times, "Circuits match
+  uniquely", 95 devices, 55 nets, no property errors (`equiv.lvs.out`). Design branch 5350401. Standing by.
+EOF
+python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: lvs_equiv against migration's source (match, no overlay), RUNLOG, chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -1; git ls-remote origin sudel_buecher | cut -c1-8; git rev-parse --short=8 HEAD
 ```
 
 </details>

@@ -90,3 +90,9 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   the layout's devices 205.9 uA at 3.3 V (schematic 205.4); fail-safe A, B inactive, C active (C as an operating point);
   first criteria as before; ESD contacts pass against the widened pad; structural reference vs schematic: match, no
   property errors.
+
+## 2026-12-02 10:44: accepted and merged; lvs_equiv against migration's source
+
+- Coordinator: accepted by rerun, merged into `migration`; g2-output-pad took BACKANNOTATION items 1 (real level shifter)
+  and 2 (2 kOhm bodies on DVSS). Merged `migration`, reran `lvs_equiv.py`: overlay applied 0 times, "Circuits match
+  uniquely", 95 devices, 55 nets, no property errors (`equiv.lvs.out`). Design branch 5350401. Standing by.
