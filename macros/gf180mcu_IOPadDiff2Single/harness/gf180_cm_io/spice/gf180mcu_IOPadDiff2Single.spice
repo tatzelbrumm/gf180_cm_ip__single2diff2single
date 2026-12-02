@@ -1,4 +1,4 @@
-* harness view of gf180mcu_IOPadDiff2Single (made by scripts/harness/make_pad_views.py from ../../../var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/d2s_src/lvs.spice)
+* harness view of gf180mcu_IOPadDiff2Single (made by scripts/harness/make_pad_views.py from macros/gf180mcu_IOPadDiff2Single/verification/lvs/equiv/gf180mcu_IOPadDiff2Single_sch_lvs.spice)
 * SPDX-FileCopyrightText: 2026 Christoph Maier
 * SPDX-License-Identifier: Apache-2.0
 * unit_r2 for gf180mcuD, 6 V devices (port of IHP unit_r2, branch claude/c4-replica-bias, units.spice).
@@ -228,14 +228,14 @@ D0 core vdd diode_pd2nw_06v0 area=2e-12 pj=6e-6
 
 XI1 VDD DVSS en_3v3 ls_inn std_inv_2
 XI2 VDD DVSS ls_inn ls_inp std_inv_2
-XM8 ls_net1 ls_inp DVSS DVSS nfet_06v0 W=8u L=0.7u nf=2
-XM1 ls_s1n ls_inn DVSS DVSS nfet_06v0 W=8u L=0.7u nf=2
-XM10 ls_net1 ls_s1n DVDD DVDD pfet_06v0 W=2u L=0.55u nf=2
-XM9 ls_s1n ls_net1 DVDD DVDD pfet_06v0 W=2u L=0.55u nf=2
-XM4 ls_s2n ls_s1n DVDD DVDD pfet_06v0 W=4u L=0.55u nf=2
-XM3 ls_s2n ls_s1n DVSS DVSS nfet_06v0 W=2u L=0.7u nf=2
-XM2 en_hv ls_s2n DVDD DVDD pfet_06v0 W=8u L=0.55u nf=4
-XM5 en_hv ls_s2n DVSS DVSS nfet_06v0 W=4u L=0.7u nf=4
+XM8 ls_net1 ls_inp DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM1 ls_s1n ls_inn DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM10 ls_net1 ls_s1n DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
+XM9 ls_s1n ls_net1 DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
+XM4 ls_s2n ls_s1n DVDD DVDD pfet_06v0 w=4u l=0.55u nf=2
+XM3 ls_s2n ls_s1n DVSS DVSS nfet_06v0 w=2u l=0.7u nf=2
+XM2 en_hv ls_s2n DVDD DVDD pfet_06v0 w=8u l=0.55u nf=4
+XM5 en_hv ls_s2n DVSS DVSS nfet_06v0 w=4u l=0.7u nf=4
 XIEP en_b en_hv DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
 XIEN en_b en_hv DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
 XPDE1 en_3v3 en_3v3 pde DVSS nfet_06v0 w=0.5u l=50u nf=1

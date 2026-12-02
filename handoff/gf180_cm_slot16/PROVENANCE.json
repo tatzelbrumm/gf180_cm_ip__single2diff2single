@@ -6,7 +6,7 @@
     "blocks": [],
     "slot_src": {
      "blob_at_commit": "3de52c69e8b25ee2e19b69d176141f9f22f5e25b",
-     "commit": "f9fb15196687dfefbd7312ab65fffa5b7b8d7544",
+     "commit": "3371abdcf31bad52345d6ccec2d3947252e4844d",
      "path": "macros/slot_16/layout/klayout/slot_16.gds",
      "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",
      "sha256": "4da547608c4f7b22e34c728348e964c6a143af52f61fc4a3fac2953e35c8b993",
@@ -22,10 +22,10 @@
     "commit": null,
     "path": "/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views_both/gds/gf180mcu_IOPadDiff2Single.gds",
     "repo": null,
-    "sha256": "7637a47c45318d245bc68ad47c660a3f5d853c6412842b5dc811948a5582a45d",
+    "sha256": "045cb24de4d0b14780b8ec44ef404a9668e2f4134cfe4c2be097c4bae1db2f51",
     "uncommitted_changes": null
    },
-   "sha256": "9d9edf68cf206239d73edf13beb580ae3a4b4aa02fae205947732be3b02cb66c"
+   "sha256": "31637d5c223821118fb6f830bef09db6888022cf347e760d009ba7b6a8c644d4"
   },
   "pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.lef": {
    "how": "byte copy",
@@ -34,10 +34,10 @@
     "commit": null,
     "path": "/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views_both/lef/gf180mcu_IOPadDiff2Single.lef",
     "repo": null,
-    "sha256": "52f26d986b35dfb8b2e3c0738c85d4ec3958d69e196daa6ac3d598dc6a44f942",
+    "sha256": "d180cc8081b7fe7a7e9099eb55ed8dd3dcc809f1a88936c190afd4e43404b1d2",
     "uncommitted_changes": null
    },
-   "sha256": "52f26d986b35dfb8b2e3c0738c85d4ec3958d69e196daa6ac3d598dc6a44f942"
+   "sha256": "d180cc8081b7fe7a7e9099eb55ed8dd3dcc809f1a88936c190afd4e43404b1d2"
   },
   "pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.spice": {
    "how": "header comment lines + .subckt gf180mcu_IOPadDiff2Single block",
@@ -46,10 +46,10 @@
     "commit": null,
     "path": "/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views_both/spice/gf180_cm_io.spice",
     "repo": null,
-    "sha256": "6262d562748f8f26e36312928b6969baaf149077a2e1a7611d03a82bf9f51242",
+    "sha256": "ff27f36adf3b15da6146970c8dd39d7159d0129b7a04a1c12ec549acf1d3f10a",
     "uncommitted_changes": null
    },
-   "sha256": "f8c08b93daac4e062bf9c6d6ca5a8d21d46eff82c8ed60c24bd55df6d8289f8f"
+   "sha256": "b603c6b30266183e059d386aa63238b9a884b5dbc78e00e94cf5051904fcbaac"
   },
   "pads/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.gds.gz": {
    "how": "gzip -9, mtime 0, no name",
@@ -82,7 +82,7 @@
     "commit": null,
     "path": "/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views_both/spice/gf180_cm_io.spice",
     "repo": null,
-    "sha256": "6262d562748f8f26e36312928b6969baaf149077a2e1a7611d03a82bf9f51242",
+    "sha256": "ff27f36adf3b15da6146970c8dd39d7159d0129b7a04a1c12ec549acf1d3f10a",
     "uncommitted_changes": null
    },
    "sha256": "18ec1eab0def34c7cb58503ae13d52dfe4bf457319928125ab09b1b36c6171fa"
@@ -103,7 +103,7 @@
  "inputs": {
   "blocks": {
    "blob_at_commit": "624afd6645490f97cf3c08c0d23a847b406e7927",
-   "commit": "c35f07d7ba0566914360db99571ad24d177d7995",
+   "commit": "3371abdcf31bad52345d6ccec2d3947252e4844d",
    "file": "handoff/slot_blocks.json",
    "path": "handoff/slot_blocks.json",
    "repo": "https://github.com/tatzelbrumm/gf180_cm_ip__single2diff2single",

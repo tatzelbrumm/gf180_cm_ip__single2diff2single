@@ -1,7 +1,7 @@
 magic
 tech gf180mcuD
 magscale 1 10
-timestamp 1150324596
+timestamp 1637482401
 << checkpaint >>
 rect -2472 -3105 15948 29686
 << isosubstrate >>
@@ -50951,8 +50951,13 @@ rect 11339 676 11415 762
 rect 11339 620 11349 676
 rect 11405 620 11415 676
 rect 11339 610 11415 620
+<< labels >>
+rlabel metal1 s 5602 5143 5602 5143 4 nrep1
+port 1 nsew
+rlabel metal1 s 5855 19443 5855 19443 4 prep2
+port 2 nsew
 << properties >>
-string GDS_END 8938624
+string GDS_END 8938870
 string GDS_FILE ../gds/gf180mcu_IOPadDiff2Single.gds
-string GDS_START 7319148
+string GDS_START 7319310
 << end >>

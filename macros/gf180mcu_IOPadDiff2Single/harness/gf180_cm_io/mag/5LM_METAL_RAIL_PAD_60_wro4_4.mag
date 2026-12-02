@@ -13,7 +13,7 @@ timestamp 896284963
 transform 1 0 1100 0 1 0
 box -400 0 13200 13065
 << properties >>
-string GDS_END 8938770
+string GDS_END 8939016
 string GDS_FILE ../gds/gf180mcu_IOPadDiff2Single.gds
-string GDS_START 8938684
+string GDS_START 8938930
 << end >>

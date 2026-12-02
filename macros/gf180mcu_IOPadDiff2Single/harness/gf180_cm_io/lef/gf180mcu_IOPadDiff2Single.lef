@@ -14,14 +14,68 @@ MACRO gf180mcu_IOPadDiff2Single
     USE SIGNAL ;
     ANTENNADIFFAREA 271.259979 ;
     PORT
-      LAYER Metal5 ;
-        RECT 37.280 1.510 37.710 62.605 ;
-    END
-    PORT
       LAYER Metal2 ;
         RECT 36.500 199.235 38.500 259.300 ;
     END
+    PORT
+      LAYER Metal5 ;
+        RECT 37.280 1.510 37.710 62.605 ;
+    END
   END pad
+  PIN vinp
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 20.000000 ;
+    PORT
+      LAYER Metal2 ;
+        RECT 19.940 348.400 20.440 350.000 ;
+    END
+  END vinp
+  PIN vinn
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 20.000000 ;
+    PORT
+      LAYER Metal2 ;
+        RECT 24.940 348.400 25.440 350.000 ;
+    END
+  END vinn
+  PIN vref
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 80.000000 ;
+    PORT
+      LAYER Metal2 ;
+        RECT 29.940 348.590 30.440 350.000 ;
+    END
+  END vref
+  PIN iref
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 1.440000 ;
+    PORT
+      LAYER Metal2 ;
+        RECT 34.940 348.320 35.440 350.000 ;
+    END
+  END iref
+  PIN en_3v3
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 51.332798 ;
+    ANTENNADIFFAREA 0.240000 ;
+    PORT
+      LAYER Metal2 ;
+        RECT 39.940 348.590 40.440 350.000 ;
+    END
+  END en_3v3
+  PIN en_3v3_b
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal2 ;
+        RECT 44.940 349.600 45.440 350.000 ;
+    END
+  END en_3v3_b
   PIN DVDD
     USE POWER ;
     PORT
@@ -254,60 +308,6 @@ MACRO gf180mcu_IOPadDiff2Single
         RECT -0.470 249.265 72.085 249.695 ;
     END
   END VSS
-  PIN vinp
-    DIRECTION INPUT ;
-    USE SIGNAL ;
-    ANTENNAGATEAREA 20.000000 ;
-    PORT
-      LAYER Metal2 ;
-        RECT 19.940 348.400 20.440 350.000 ;
-    END
-  END vinp
-  PIN vinn
-    DIRECTION INPUT ;
-    USE SIGNAL ;
-    ANTENNAGATEAREA 20.000000 ;
-    PORT
-      LAYER Metal2 ;
-        RECT 24.940 348.400 25.440 350.000 ;
-    END
-  END vinn
-  PIN vref
-    DIRECTION INPUT ;
-    USE SIGNAL ;
-    ANTENNAGATEAREA 80.000000 ;
-    PORT
-      LAYER Metal2 ;
-        RECT 29.940 348.590 30.440 350.000 ;
-    END
-  END vref
-  PIN iref
-    DIRECTION INOUT ;
-    USE SIGNAL ;
-    ANTENNADIFFAREA 1.440000 ;
-    PORT
-      LAYER Metal2 ;
-        RECT 34.940 348.320 35.440 350.000 ;
-    END
-  END iref
-  PIN en_3v3
-    DIRECTION INPUT ;
-    USE SIGNAL ;
-    ANTENNAGATEAREA 51.332798 ;
-    ANTENNADIFFAREA 0.240000 ;
-    PORT
-      LAYER Metal2 ;
-        RECT 39.940 348.590 40.440 350.000 ;
-    END
-  END en_3v3
-  PIN en_3v3_b
-    DIRECTION INPUT ;
-    USE SIGNAL ;
-    PORT
-      LAYER Metal2 ;
-        RECT 44.940 349.600 45.440 350.000 ;
-    END
-  END en_3v3_b
   OBS
       LAYER Nwell ;
         RECT -38.700 67.400 114.020 345.780 ;

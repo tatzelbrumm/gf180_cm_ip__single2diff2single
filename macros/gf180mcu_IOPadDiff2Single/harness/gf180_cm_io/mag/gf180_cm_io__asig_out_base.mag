@@ -1,7 +1,7 @@
 magic
 tech gf180mcuD
 magscale 1 10
-timestamp 404302928
+timestamp 1283261783
 << checkpaint >>
 rect -2010 -1640 17074 59537
 << psubdiff >>
@@ -3023,15 +3023,15 @@ rect 231 1652 317 1708
 rect 373 1652 383 1708
 rect 165 1642 383 1652
 use comp018green_esd_cdm comp018green_esd_cdm_0 $PDKPATH/libs.ref/gf180mcu_ocd_io/mag
-timestamp 1761285962
+timestamp 1033409482
 transform 1 0 4583 0 -1 49459
 box -205 -86 5984 8547
 use gf180_cm_io__asig_out_outdrv_24T_n1_p2_diode gf180_cm_io__asig_out_outdrv_24T_n1_p2_diode_0
-timestamp 1150324596
+timestamp 1637482401
 transform 1 0 796 0 1 1465
 box -462 -1095 13938 27676
 << properties >>
-string GDS_END 9041910
+string GDS_END 9042156
 string GDS_FILE ../gds/gf180mcu_IOPadDiff2Single.gds
-string GDS_START 8938828
+string GDS_START 8939074
 << end >>
