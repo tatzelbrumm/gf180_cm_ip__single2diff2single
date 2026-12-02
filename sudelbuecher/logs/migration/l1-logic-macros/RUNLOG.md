@@ -132,3 +132,13 @@ Times UTC, 2026-12-01.
   out at the end <= 41 nV (240/240), disable <= 4.11 ns, enable <= 7.59 ns, enabled current <= 581 nA at 5.5 V.
 - README (section 3, library row, slot-control guide) and SUMMARY (section 2a) updated (19fbd78). Coordinator and
   g2-slot informed with commit, pins and size.
+
+## 2026-12-02, 05:46 UTC: static current question (g2-slot's deck: 2.32 uA vs 364 nA proposed)
+
+- XN1 off-current (`tool_logs/ls_up_fs/xn1.py` -> `xn1_leakage.out`): ff 125 C, Vds 5.5 V: 0.06 / 2.7 / 17 / 94 nA at
+  Vgs 0 / 0.2 / 0.3 / 0.4 V. Leaker vs XN1 at Vgs 0.3 V, worst corner: 7.0x (vddh 3.0, ff 125 C: 84 vs 12.1 nA).
+- Rest level of the unpowered inputs in the fail-safe decks (`run_lsfs.py` runs, `meas v(in)` at 300 us of the
+  100 us power-up): <= 0.12 V at -40 / 27 C (ss, typical), ~0 V at 125 C (ff, fs, sf).
+- Options sent to g2-slot and the coordinator: (a) leaker 8x weaker (<= 73 nA per bit), (b) plus stacked XN1,
+  (c) keep the cell and raise the limit to 2.3 uA. Waiting for the coordinator's decision; nothing changed.
+- 05:51 UTC, coordinator: option (c), the cell stays as is; enabled-state limit to the owner as 3 uA. Standing by.

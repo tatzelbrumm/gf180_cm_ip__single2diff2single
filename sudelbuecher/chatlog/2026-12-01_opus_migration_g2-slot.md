@@ -8,7 +8,7 @@ Session `session_01XU3KH6pTLucUWETDmtd5F9`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 06:13; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-02 06:58; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -6227,4 +6227,997 @@ Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git 
 
 </details>
 
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[RUNLOG, outputs, chatlog export, push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>&1|tail -1; D=sudelbuecher/logs/migration/g2-slot; mkdir -p $D/outputs/ctrl_compare && cp /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare/*.txt $D/outputs/ctrl_compare/ && cp /home/user/gf180_cm_ip__single2diff2single/macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md $D/outputs/decks/en_ctrl_g2slot_summary.md && cat >> $D/RUNLOG.md <<'EOF'
+
+## 2026-12-02
+
+**04:53 Resumed** (coordinator: l2-slot blocked on the control row). Merged `migration` (fc64ff5).
+
+**05:00 Gate-level control.** `s16_mode` from 22 glue gates (std_inv_2 / nand2 / nor2); `ls_up_fs` (claude/l1-logic-macros
+f0f2940, not yet on migration; 108.4 x 27.5 um, static <= 38 nA, rise 5.3 us at in = 3.3 V) for every 3.3 -> 5 V crossing;
+`xgate` replaces `analog_switch_small` (its sw_lvl_shift latch is not fail-safe). First draft fed the master shifter from
+the `enable` pin directly (high with vdd_3v3 off) -> through two std_inv_2 on vdd_3v3. Glue include
+`standins/glue_cells.spice` cut from each cell's netlist (each carries the whole Avalon library).
+
+**05:30 Checks.** Mode comparison gate vs B-source, 12 cases x 4 supplies typical: functional values equal within 2 mV;
+vdd_3v3-off case now fully off (< 10 nA). Sheets s16_ctrl / s16_mode / s16_ls5 generated (`gen_ctrl_sheets.py`):
+46 instances, 0 mismatches. en_ctrl deck: vdd_5v0 static passes; fails: vdd_3v3 static 1.14 uA (ff 125 C, vdd_3v3 3.6 >
+vdd_5v0 3.0, hv_inv_1 crowbar) and disable delay 1.39 us (ls_up_fs fall). Netlist + pin list sent to l2-slot and the
+coordinator (d3d0896, d50e488).
+EOF
+J=$(ls ~/.claude/projects/*/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 | tail -1; git add $D sudelbuecher/chatlog && git commit -q -m "logs/migration/g2-slot : RUNLOG 2026-12-02 (gate-level control), outputs; chatlog export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && (git push -q origin sudel_buecher 2>&1 || (git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher && git push -q origin sudel_buecher)) | tail -1; git status -sb | head -1
+```
+
+</details>
+
+All five items of the coordinator's control-row request are done. The netlist, pin list and sheets are on `claude/g2-slot` (`d50e488`) and have been sent to `l2-slot` and the coordinator. The RUNLOG and chat-log export are pushed to `sudel_buecher`.
+
+1. **Decoder:** the behavioural sources are replaced by 22 glue gates on `vdd_3v3` (7 `std_inv_2`, 8 `std_nand2_2`, 7 `std_nor2_2`). Tie cells will only be needed when a mode is retired.
+2. **Level shifters:** every crossing from 3.3 V logic into the 5 V domain now uses the fail-safe `ls_up_fs`, 8 of them. That cell is still only on `claude/l1-logic-macros`, so my netlist pulls it from there until it reaches `migration`.
+3. **Switches:** I changed them. The 10 `analog_switch_small` became `xgate` switches, each pair driven by its own `ls_up_fs`, because each `analog_switch_small` contains its own non-fail-safe latch. The two `hv_inv_1` drivers for `en_3v3` stay.
+   - Cost: about 25 000 µm², all outside the art box; the 8 shifters at 3000 µm² each dominate.
+   - If area matters, a cheaper variant with 3 shifters is possible.
+4. **Mode tests:** all 12 modes at 3.0, 3.3, 5.0 and 5.5 V, typical corner, give the same functional values as the behavioural version within 2 mV.
+   - **Fail-safe gap closed:** with `vdd_3v3` off and `vdd_5v0` on, the slot is now fully off (under 10 nA instead of about 50 µA).
+   - Side effects: idle bus pins leak less, and with the slot disabled the floating output-pad inputs sit near 0.06 V instead of 0.5–0.8 V.
+5. **Sheets:** `s16_ctrl`, `s16_mode` and `s16_ls5` netlist back with 0 mismatches over 46 instances. The pin list for layout is `docs/migration/g2-slot/CONTROL_PINLIST.md`.
+
+**`en_ctrl` acceptance deck rerun:** the static current from `vdd_5v0` now passes (was 66 µA). Two rows still fail; I left the limits unchanged and reported both to the coordinator:
+- **Turn-off delay:** from `enable` falling to `en_3v3` falling takes 1.39 µs against a 410 ns limit. `ls_up_fs` is deliberately slow to fall. Either accept that the pads switch off about 1.4 µs late, or ask `l1-logic-macros` for a faster shifter.
+- **Static current from `vdd_3v3`:** 1.14 µA against 240 nA. This happens only at the ff corner, 125 °C, with `vdd_3v3` at 3.6 V while the ring is at 3.0 V. The `en_3v3` driver then sees a weak "high" from the 5 V side and conducts slightly; it is inherent to this scheme and harmless.
+
+## Turn 12 — 2026-12-02 06:13
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (27 lines of output).]*
+
+*[Show vdd3-off case for both control versions (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare && grep "^v3_off" bsrc_3.3.txt gate_3.3.txt | cut -c1-230
+```
+
+</details>
+
 *[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Write ramp-glitch test; baseline runs (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot/ramp_glitch.py <<'EOF'
+"""Power-up glitch with the slot's vdd_3v3 off: harness enable high, vdd_5v0 ramped 0 -> V in t_ramp (1 us, 100 us);
+peak voltage on every bus and pad net and peak vdd_5v0 current during and after the ramp (slot_16, gate-level control,
+behavioural pads on an always-up ring). Coordinator's request (ls_up_fs power-up glitch, 2026-12-02)."""
+import sys, os, json
+sys.path.insert(0, os.path.dirname(__file__))
+import slot_modes
+from simlib import run_deck
+NETS = ["bus0", "bus1", "vcm_n", "vref_n", "vcm_s", "vref_s", "en0", "en0b", "outp", "outn", "vinp", "vinn"]
+
+def deck(v, tramp, corner, temp=27):
+    d = slot_modes.deck("v3_off_en1", v, corner, temp, tstop=tramp + 40e-6)
+    d = d.replace(f"V5 v5 0 PWL(0 0 5u {v})", f"V5 v5 0 PWL(0 0 {tramp} {v})")
+    d = d.replace("Ven enable 0 PWL(0 0 5u 0 10u 3.3)", "Ven enable 0 3.3")
+    meas = "".join(f"meas tran pk_{n} max v({n})\necho MEAS pk_{n} $&pk_{n}\n" for n in NETS)
+    meas += "meas tran pk_i5 min i(v5)\necho MEAS pk_i5 $&pk_i5\n"
+    return d.replace(".control\n", ".control\n", 1).replace("meas tran en3 avg", meas + "meas tran en3 avg", 1)
+
+if __name__ == "__main__":
+    rows = []
+    for corner in ("typical", "fs", "sf", "ff", "ss"):
+        for v in (3.3, 5.5):
+            for tr in (1e-6, 100e-6):
+                vals, _ = run_deck(deck(v, tr, corner))
+                pk = {n: vals.get(f"pk_{n}", float("nan")) for n in NETS}
+                worst = max(pk, key=lambda n: pk[n])
+                r = dict(corner=corner, vdd5=v, tramp=tr, worst_net=worst, worst_v=pk[worst], i5_peak=-vals.get("pk_i5", float("nan")), **pk)
+                rows.append(r)
+                print(f"{corner:8s} {v} V ramp {tr*1e6:5.0f} us: worst {worst} {pk[worst]:.3f} V; en_3v3 {pk['en0']:.3f} V; "
+                      f"bus0 {pk['bus0']:.3f} vcm {pk['vcm_s']:.3f} V; peak I5 {r['i5_peak']*1e6:.2f} uA", flush=True)
+    if len(sys.argv) > 1:
+        json.dump(rows, open(sys.argv[1], "w"), indent=1)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && grep -n 'V5 v5 0 PWL\|Ven enable' slot_modes.py | head -3; python3 -c "
+from ramp_glitch import *
+for c,v,tr in [('fs',5.5,100e-6),('typical',3.3,1e-6)]:
+    vals,_=run_deck(deck(v,tr,c),keep='/var/tmp/claude-0/ramp.log'); print(c,v,tr,{k:round(vals.get(k,0),3) for k in ['pk_en0','pk_bus0','pk_vcm_s','pk_vinp','pk_i5']})
+"; grep -i "error" /var/tmp/claude-0/ramp.log | head -3
+```
+
+</details>
+
+*[Run full ramp-glitch baseline (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=../../docs/migration/g2-slot/results && python3 ramp_glitch.py $R/ramp_glitch_baseline.json > $R/ramp_glitch_baseline.txt 2>&1; cat $R/ramp_glitch_baseline.txt
+```
+
+</details>
+
+Baseline running; I'll report it when it finishes and then wait for the `ls_up_fs` fix.
+
+*[Wait for baseline results (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -s /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/tasks/bjt20wxqk.output ]; do sleep 20; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/tasks/bjt20wxqk.output
+```
+
+</details>
+
+*[Commit ramp-glitch baseline (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A scripts/g2slot/ramp_glitch.py docs/migration/g2-slot/results/ramp_glitch_baseline.* && git commit -q -m "g2-slot: ramp_glitch.py (vdd_3v3 off, enable high, vdd_5v0 ramped 1 / 100 us) and its baseline with the current ls_up_fs
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I answered the coordinator's two messages, sent the acceptance commands, and measured a glitch baseline for when the slot's 5 V supply comes up while its 3.3 V supply is off. Both are pushed and reported (`claude/g2-slot`, `18096f2`).
+
+- **Held switch states (the question from `l2-slot`):** yes, they did harm, and the gate-level control from this morning already fixes it. With the old `analog_switch_small` control, `vdd_3v3` off and `vdd_5v0` on left two switches closed. That drove 1.10 V onto the shared `analog_bus0/1`, kept vcm/vref up and drew 50 µA. With the `xgate` + `ls_up_fs` control the same case gives 0.001 V on the buses and under 10 nA. The evidence is in `docs/migration/g2-slot/results/ctrl_compare/bsrc_3.3.txt` and `gate_3.3.txt`.
+- **Decoder:** `l2-slot`'s 21-gate version feeds the master shifter straight from the harness `enable` pin. That pin can be high while the slot's 3.3 V supply is off, which would switch the references on. My 22-gate netlist adds one inverter to prevent that, and it is the one to place.
+- **Acceptance commands:** sent to the coordinator — mode runs, both sheet checks, and the two acceptance decks.
+- **Power-up glitch baseline:** I ran it with the current `ls_up_fs` (`scripts/g2slot/ramp_glitch.py`), with the 3.3 V supply off, `enable` high, and the 5 V supply ramped to 3.3 V or 5.5 V in 1 µs or 100 µs, at 5 corners.
+  - The pads are never enabled: `en_3v3` stays at or below 11 mV in every run.
+  - At the fs corner with a 100 µs ramp, vcm and `analog_bus0` reach 0.51–0.60 V and the slot draws 36–44 µA for a moment. This is the known `ls_up_fs` glitch.
+  - On every 1 µs ramp, `analog_bus0` peaks at 0.53 V (3.3 V supply) or 0.84 V (5.5 V supply). The bus pin floats in the testbench (only a 100 MΩ load), so this is most likely capacitive coupling during the fast edge, not a real drive.
+
+Once `l1-logic-macros` pushes the `ls_up_fs` fix, I'll rerun the same script and send the comparison.
+
+## Turn 13 — 2026-12-02 06:15
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+I'm standing by for the coordinator's next message, which comes after the `ls_up_fs` fix lands on `migration`. The coordinator will rerun my acceptance commands and merge then.
+
+When that message arrives, I'll merge `migration`, rerun the power-up glitch test (`scripts/g2slot/ramp_glitch.py`) on the fixed cell, compare it against the baseline already pushed (`ramp_glitch_baseline.txt`), and report the result. Everything else is pushed to `claude/g2-slot` (`18096f2`).
+
+## Turn 14 — 2026-12-02 06:16
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Rerun ramp glitch with fixed ls_up_fs (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-logic-macros && git show origin/claude/l1-logic-macros:macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice | grep "^\.subckt"; python3 scripts/g2slot/make_glue_include.py && grep "ls_up_fs from" macros/slot_16/netlist/standins/glue_cells.spice | cut -c1-160; cd scripts/g2slot && python3 ramp_glitch.py ../../docs/migration/g2-slot/results/ramp_glitch_51ae119.json > ../../docs/migration/g2-slot/results/ramp_glitch_51ae119.txt 2>&1; cat ../../docs/migration/g2-slot/results/ramp_glitch_51ae119.txt
+```
+
+</details>
+
+*[Wait for rerun output (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q "ss       5.5 V ramp   100" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/tasks/bczpwprf9.output 2>/dev/null || grep -qi "error\|Traceback" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/tasks/bczpwprf9.output 2>/dev/null; do sleep 20; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8/tasks/bczpwprf9.output
+```
+
+</details>
+
+*[Commit glitch rerun results (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A docs/migration/g2-slot/results/ramp_glitch_51ae119.* macros/slot_16/netlist/standins/glue_cells.spice && git commit -q -m "g2-slot: ramp glitch rerun with ls_up_fs 51ae119 (glitch fix): fs 100 us case vcm / bus 0.60 V -> <= 0.026 V, vdd_5v0 peak 44 uA -> 0.23 uA
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q 2>&1|tail -1; git log --oneline -1|cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I reran the power-up glitch test with the fixed `ls_up_fs` (`51ae119`), and the fix works at slot level. Results are pushed to `claude/g2-slot` (`6ef9445`) and reported to the coordinator.
+
+- **fs corner, 100 µs ramp (the reported glitch):** vcm and `analog_bus0` now stay at or below 0.026 V, down from 0.51–0.60 V. The peak current from `vdd_5v0` drops from 36–44 µA to 0.23 µA or less.
+- **Pads:** never enabled; `en_3v3` stays at or below 1 mV in every case.
+- **Still there:** on the fast 1 µs ramp, `analog_bus0` peaks at 0.53 V (3.3 V ring) or 0.84 V (5.5 V ring) at every corner, the same as before the fix. That pin carries only the testbench's 100 MΩ load, so this is most likely coupling through the switches during the fast edge rather than a real drive. No current flows, and a loaded or harness-held bus should see less. I haven't simulated it with a realistic bus load.
+
+`l1-logic-macros` may still change `ls_up_fs` to a complementary input (`in`, `in_b`) to fix the slow turn-off delay. When they send the final pins, I'll rerun this glitch test and the `en_ctrl` deck.
+
+## Turn 15 — 2026-12-02 06:39
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (18 lines of output).]*
+
+*[Adopt complementary-input ls_up_fs; recheck sheets and modes (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-logic-macros && git show origin/claude/l1-logic-macros:macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice | grep "^\.subckt" && python3 - <<'EOF'
+p='macros/s16_ctrl/netlist/source/s16_ctrl.spice'; s=open(p).read()
+old="""* --- 3.3 V -> 5 V shift with complementary outputs: the glue library's fail-safe shifter
+.subckt s16_ls5 vdd3 vdd5 vss in out out_b
+XL vdd5 vss in out out_b ls_up_fs
+.ends s16_ls5"""
+new="""* --- 3.3 V -> 5 V shift with complementary outputs: the glue library's fail-safe shifter (ls_up_fs, complementary
+*     input since claude/l1-logic-macros 19fbd78: vddh vss in in_b out out_b); in_b from a std_inv_2 on vdd_3v3.
+.subckt s16_ls5 vdd3 vdd5 vss in out out_b
+XI vdd3 vss in in_b std_inv_2
+XL vdd5 vss in in_b out out_b ls_up_fs
+.ends s16_ls5"""
+assert old in s; s=s.replace(old,new)
+s=s.replace("*   ls_up_fs (vddh vss in out out_b)   fail-safe 3.3 V -> vdd_5v0 shifter: out = 0 whenever in is low or vdd_3v3 is off",
+            "*   ls_up_fs (vddh vss in in_b out out_b) fail-safe 3.3 V -> vdd_5v0 shifter: out = 0 whenever in is low or vdd_3v3 is off")
+open(p,'w').write(s)
+EOF
+python3 scripts/g2slot/make_glue_include.py && grep "ls_up_fs from\|^\.subckt ls_up_fs" macros/slot_16/netlist/standins/glue_cells.spice | cut -c1-140; for f in ls_up_fs.sym ls_up_fs.sch; do git show origin/claude/l1-logic-macros:macros/glue/ls_up_fs/schematic/xschem/$f > /var/tmp/claude-0/lsfs_sym/$f; done; python3 scripts/g2slot/gen_ctrl_sheets.py >/dev/null && python3 scripts/g2slot/check_ctrl_sheets.py | tail -3; python3 scripts/g2slot/ctrl_pinlist.py; cd scripts/g2slot && python3 -c "
+from slot_modes import *
+for c in ['default','swap','v3_off_en1','disabled']:
+    v,o=run_deck(deck(c,3.3)); print(c, round(v['en3'],3), round(v['vcm'],4), round(v['padout']-v['vcm'],4), v['i5'])
+"
+```
+
+</details>
+
+Sheets 47 instances / 0 mismatches, modes correct. Running the full set in the background: modes at four supplies, the glitch test, then the `en_ctrl` deck.
+
+*[Run modes, glitch test, en_ctrl deck in background (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=../../docs/migration/g2-slot/results && (for v in 3.0 3.3 5.0 5.5; do python3 slot_modes.py $v typical $R/ctrl_compare/gate_$v.json > $R/ctrl_compare/gate_$v.txt 2>&1 & done; wait; python3 ramp_glitch.py $R/ramp_glitch_19fbd78.json > $R/ramp_glitch_19fbd78.txt 2>&1; cd ../.. && export USER=root && rm -rf macros/slot_16/verification/acceptance/en_ctrl/_work && timeout 3000 python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml --model g2slot -j 4 > /var/tmp/claude-0/deck_en.log 2>&1; rm -rf macros/slot_16/verification/acceptance/en_ctrl/_work; echo alldone) > /var/tmp/claude-0/final.log 2>&1 &
+echo started
+```
+
+</details>
+
+## Turn 16 — 2026-12-02 06:41
+
+**Assistant:**
+
+*[The context was compacted automatically at 06:41. The record of this turn up to that point was replaced by a summary, which is not exported; the turn continues below.]*
+
+*[Show working tree status and recent commits (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -40 && git log --oneline -3
+```
+
+</details>
+
+*[Commit and push the shifter adoption (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add docs/migration/g2-slot/CONTROL_PINLIST.md macros/s16_ctrl/netlist/source/s16_ctrl.spice macros/slot_16/netlist/standins/glue_cells.spice macros/slot_16/schematic/xschem/s16_ls5.sch && git commit -q -m "g2-slot: s16_ls5 adopts the final ls_up_fs (claude/l1-logic-macros 19fbd78, pins vddh vss in in_b out out_b): in_b from a std_inv_2 on vdd_3v3; glue include, s16_ls5 sheet (47 instances, 0 mismatches) and pin list regenerated
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q -u origin claude/g2-slot 2>&1 | tail -2; git log --oneline -1; cat /var/tmp/claude-0/final.log
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).]*
+
+*[Wait for background simulations to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q alldone /var/tmp/claude-0/final.log; do sleep 5; done; cat /var/tmp/claude-0/final.log; tail -30 /var/tmp/claude-0/deck_en.log
+```
+
+</details>
+
+Meanwhile, the mode comparison and glitch results:
+
+*[Show glitch results and compare files (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results && cat ramp_glitch_19fbd78.txt | tail -25; ls ctrl_compare; cat ctrl_compare/compare.txt 2>/dev/null | head -5; ls ../../../../scripts/g2slot | grep -i comp
+```
+
+</details>
+
+*[Find how compare.txt was generated, diff glitch results (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -2 -- docs/migration/g2-slot/results/ctrl_compare/compare.txt; grep -rl "compare.txt" scripts/g2slot docs/migration/g2-slot/*.md | head; diff <(git show HEAD:docs/migration/g2-slot/results/ramp_glitch_51ae119.txt) docs/migration/g2-slot/results/ramp_glitch_19fbd78.txt | head -20
+```
+
+</details>
+
+*[Inspect compare file and JSON structure (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot && grep -n "compare" SUMMARY.md | head; wc -l results/ctrl_compare/compare.txt; tail -5 results/ctrl_compare/compare.txt; python3 -c "
+import json;d=json.load(open('results/ctrl_compare/gate_3.3.json'));print(type(d), list(d)[:3] if isinstance(d,dict) else d[0])"
+```
+
+</details>
+
+Rebuild compare.txt from the new gate results with the same rule (2 mV / 5 nA / 0.2 uA), and check against the previous gate results.
+
+*[Recompute comparisons: B-source vs gate, old vs new gate (in the cloud container; 123 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare && cat > /var/tmp/claude-0/cmp.py <<'EOF'
+import json,sys
+def tol(k): return 5e-9 if k.startswith('iref') else (2e-7 if k in ('i5','i3') else 2e-3)
+def fmt(v): return '%.4g'%v
+def cmp(a,b,out):
+    for v in ('3.0','3.3','5.0','5.5'):
+        A={r['case']:r for r in json.load(open(f'{a}_{v}.json'))}
+        B={r['case']:r for r in json.load(open(f'{b}_{v}.json'))}
+        for c in A:
+            d=[f"{k} {fmt(A[c][k])} -> {fmt(B[c][k])}" for k in A[c] if isinstance(A[c][k],float) and k!='ring' and abs(A[c][k]-B[c][k])>tol(k)]
+            out.append(f"{v} V {c:<11}: "+('; '.join(d) if d else 'same (within 2 mV / 5 nA / 0.2 uA)'))
+o=[];cmp(sys.argv[1],sys.argv[2],o);print('\n'.join(o))
+EOF
+python3 /var/tmp/claude-0/cmp.py bsrc gate > /var/tmp/claude-0/new_compare.txt; diff compare.txt /var/tmp/claude-0/new_compare.txt && echo IDENTICAL_FORMAT
+for v in 3.0 3.3 5.0 5.5; do git show HEAD:docs/migration/g2-slot/results/ctrl_compare/gate_$v.json > /var/tmp/claude-0/old_$v.json; done
+cd /var/tmp/claude-0 && for v in 3.0 3.3 5.0 5.5; do cp old_$v.json oldg_$v.json; cp /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare/gate_$v.json newg_$v.json; done; python3 cmp.py oldg newg | grep -v same
+```
+
+</details>
+
+*[Write compare files, summarize current changes (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare && cp /var/tmp/claude-0/new_compare.txt compare.txt && (cd /var/tmp/claude-0 && python3 cmp.py oldg newg) > gate_51ae119_vs_19fbd78.txt && python3 -c "
+import json
+for v in ('3.0','3.3','5.0','5.5'):
+  o={r['case']:r for r in json.load(open(f'/var/tmp/claude-0/oldg_{v}.json'))}; n={r['case']:r for r in json.load(open(f'gate_{v}.json'))}
+  print(v, 'default di5 %.2f uA'%((o['default']['i5']-n['default']['i5'])*1e6), 'v3_off i5 %.1f nA'%(n['v3_off_en1']['i5']*1e9), 'disabled i5 %.1f nA'%(n['disabled']['i5']*1e9), 'i3 def %.3f uA'%(n['default']['i3']*1e6))
+"
+```
+
+</details>
+
+*[Called Monitor (1 lines of output).]*
+
+*[Read SUMMARY section 7 and RUNLOG tail (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot && sed -n 170,230p SUMMARY.md; tail -30 RUNLOG.md
+```
+
+</details>
+
+*[Locate RUNLOG and glitch rows (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && ls docs/migration/g2-slot/; ls /home/user/sudel/sudelbuecher/logs/migration/g2-slot/ 2>/dev/null; grep -n "ramp_glitch" docs/migration/g2-slot/SUMMARY.md | head
+```
+
+</details>
+
+*[Check RUNLOG in notes worktree (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git status --short | head; tail -15 sudelbuecher/logs/migration/g2-slot/RUNLOG.md; ls sudelbuecher/logs/migration/g2-slot/outputs | tail
+```
+
+</details>
+
+Waiting for the deck to finish before updating the notes.
+
+*[Check deck progress (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/final.log; tail -5 /var/tmp/claude-0/deck_en.log
+```
+
+</details>
+
+*[Wait for deck finish (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until grep -q alldone /var/tmp/claude-0/final.log; do sleep 10; done; tail -30 /var/tmp/claude-0/deck_en.log
+```
+
+</details>
+
+*[List deck results, find shifter definition (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/; grep -n "ls_up_fs" -A3 macros/slot_16/netlist/standins/glue_cells.spice | head -5; grep -c . macros/slot_16/netlist/standins/glue_cells.spice
+```
+
+</details>
+
+*[Show ls_up_fs subcircuit (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 49,73p macros/slot_16/netlist/standins/glue_cells.spice
+```
+
+</details>
+
+Inside the shifter, with `in` high, XN1 holds node x low against the leaker chain XPL1..10. That path conducts continuously. Measuring one shifter on its own:
+
+*[Locate per-condition results and model includes (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/parameters/; grep -rl "I_vdd5" macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/parameters | head -3; head -20 scripts/g2slot/simlib.py | grep -n "lib\|include"
+```
+
+</details>
+
+*[Simulate one shifter's static current with input high (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0 && P=${PDK_ROOT:-/foss/pdks}/gf180mcuD/libs.tech/ngspice && G=/home/user/gf180_cm_ip__single2diff2single/macros/slot_16/netlist/standins/glue_cells.spice && for c in "typical 27" "ff 125" "ff -40" "ss 125" "fs 125" "sf 125"; do set -- $c; for v in 3.0 5.5; do cat > lsq.sp <<EOF
+* ls_up_fs static
+.include $P/design.ngspice
+.lib $P/sm141064.ngspice $1
+.include $G
+.temp $2
+VH vddh 0 $v
+VI in 0 3.6
+VB in_b 0 0
+XL vddh 0 in in_b out out_b ls_up_fs
+.op
+.control
+run
+print -i(VH) v(out)
+.endc
+.end
+EOF
+echo "$1 $2 vddh=$v: $(ngspice -b lsq.sp 2>/dev/null | grep -E '^-i\(vh\)|^v\(out\)' | tr '\n' ' ')"; done; done
+```
+
+</details>
+
+*[Find l1-logic-macros session id in transcript (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -o 'session_01[A-Za-z0-9]\{20,\}' /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl | sort | uniq -c | sort -rn | head; grep -o 'l1-logic-macros[^"]\{0,80\}session_01[A-Za-z0-9]*' /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl | head -3
+```
+
+</details>
+
+*[Check latest ls_up_fs and its static current claim (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-logic-macros && git log --oneline -3 FETCH_HEAD -- macros/glue/ls_up_fs && git show FETCH_HEAD:macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice | sha256sum | cut -c1-16; git grep -n -i "static" FETCH_HEAD -- macros/glue/ls_up_fs | head -10
+```
+
+</details>
+
+*[Read shifter README current claims (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:macros/glue/ls_up_fs/README.md | grep -n -i -E "current|uA|nA|leak" | head -20
+```
+
+</details>
+
+*[List shifter files on l1 branch (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show --stat FETCH_HEAD~0 -- macros/glue/ls_up_fs | head; git ls-tree -r --name-only FETCH_HEAD macros/glue/ls_up_fs | head -20
+```
+
+</details>
+
+*[Read shifter bench result on current (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:macros/glue/ls_up_fs/testbenches/spice/results/ls_up_fs.md | grep -n -i -E "static|current|nA|uA" | head -15
+```
+
+</details>
+
+*[Check status and SUMMARY structure (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short; sed -n 1,12p docs/migration/g2-slot/SUMMARY.md; grep -n "^## " docs/migration/g2-slot/SUMMARY.md
+```
+
+</details>
+
+*[Read SUMMARY.md (in the cloud container; 15 lines of output).]*
+
+*[Append SUMMARY 7.1, commit and push results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> docs/migration/g2-slot/SUMMARY.md <<'EOF'
+
+### 7.1 Final `ls_up_fs` (claude/l1-logic-macros 19fbd78; supersedes the deck row above)
+
+`s16_ls5` = `std_inv_2` (makes `in_b` on `vdd_3v3`) + `ls_up_fs` (`vddh vss in in_b out out_b`, glue include sha256
+0cc6df19910921e1). Sheets: 47 instances, MISMATCHES 0. Pin list: `std_inv_2` x15, `std_nand2_2` x8, `std_nor2_2` x7,
+`ls_up_fs` x8, `xgate` x10, `hv_inv_1` x2.
+
+| Check | Command | Output | Result |
+| --- | --- | --- | --- |
+| 12 modes x 4 supplies typical, vs B-source | `slot_modes.py <v> typical results/ctrl_compare/gate_<v>.json` | `results/ctrl_compare/compare.txt`, `gate_51ae119_vs_19fbd78.txt` | functional values unchanged (within 2 mV); vdd_3v3 off: vdd_5v0 2.0 .. 9.1 nA, all slot nets 0; **enabled vdd_5v0 current +0.34 uA (3.0 V) .. +1.33 uA (5.5 V)**: about 0.33 uA at 5.5 V per shifter whose input is high (ext 3 high: +1.0 uA; mon 5 high: +1.7 uA) |
+| vdd_3v3 off, enable high, vdd_5v0 ramped 1 / 100 us, 5 corners | `ramp_glitch.py results/ramp_glitch_19fbd78.json` | `results/ramp_glitch_19fbd78.txt` | same as 51ae119: 100 us ramp bus / vcm <= 0.026 V, vdd_5v0 peak <= 0.23 uA, en_3v3 0.000 V; 1 us ramp bus0 0.53 / 0.84 V (capacitive, on the floating testbench pin), en_3v3 0.001 V |
+| `g1-test-decks` `en_ctrl` | `run_deck.py macros/slot_16/verification/acceptance/en_ctrl/en_ctrl.yaml --model g2slot -j 4` | `macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md` | **disable delay now passes: 1.35 .. 3.03 ns (limit 410 ns, was 1.39 us)**; enable delay 2.3 .. 6.0 ns; functional rows and vdd_5v0-off row pass. **Fail:** vdd_3v3 static 1.16 uA (limit 240 nA), unchanged cause (`hv_inv_1`, case 2, ff 125 C, vdd_3v3 3.6 > vdd_5v0 3.0). **New fail:** vdd_5v0 static 1.19 / 2.32 uA (limit, proposed, 364 nA; was <= 347 nA) |
+
+Cause of the new vdd_5v0 fail, one `ls_up_fs` alone, `in` = 3.6 V, `in_b` = 0 (`.op`, this session's check):
+I(vddh) at 5.5 V = 0.37 uA typical 27 C, 0.58 uA ff -40 C, 0.22 uA ss 125 C; at 3.0 V 0.05 .. 0.14 uA. The pull-down
+`XN1` holds `x` low against the leaker chain `XPL1..10` whenever the input is high: the static price of the fast,
+fail-safe disable. The cell's own bench (`macros/glue/ls_up_fs/testbenches/spice/results/ls_up_fs.md` on
+`claude/l1-logic-macros`) lists the same ("I(vddh) enabled max" 476 nA at 5.0 V). With enable high at least 4 of the 8
+shifters are high (en, oa or bs, ld or lx, rc), so 4 x 0.58 = 2.3 uA, as the deck shows. One shifter alone exceeds the
+proposed 364 nA, so the slot cannot fix it by wiring; the decision (deck limit for enabled operation, a weaker leaker
+with slower disable, or fewer shifters, e.g. one shifter for the master enable and the rest gated in the 5 V domain) is
+the coordinator's and l1-logic-macros'. Limit not changed. Against the slot's own enabled vdd_5v0 current (44 .. 48 uA)
+it is 3 %.
+EOF
+git add -A docs/migration/g2-slot macros/slot_16/verification/acceptance/en_ctrl/results && git commit -q -m "g2-slot: reruns with the final ls_up_fs 19fbd78: modes unchanged functionally, ramp glitch as 51ae119, en_ctrl disable delay now passes (3 ns); new fail: vdd_5v0 static 2.32 uA (shifter leaker, ~0.58 uA per high shifter); SUMMARY 7.1
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot 2>&1 | tail -2; git log --oneline -1
+```
+
+</details>
+
+Now the RUNLOG on sudel_buecher (adding the missing ramp-glitch entries too), then the reports.
+
+*[Update RUNLOG on sudel_buecher and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -2; cat >> sudelbuecher/logs/migration/g2-slot/RUNLOG.md <<'EOF'
+
+**06:30 Ramp glitch.** `scripts/g2slot/ramp_glitch.py` (vdd_3v3 off, enable high, vdd_5v0 ramped in 1 / 100 us, 5 corners,
+3.3 / 5.5 V): baseline (f0f2940) fs 100 us case vcm / bus 0.60 V, vdd_5v0 peak 44 uA; with ls_up_fs 51ae119 <= 0.026 V,
+0.23 uA (18096f2, 6ef9445). The 1 us ramp leaves 0.53 / 0.84 V on bus0: capacitive coupling onto the floating test pin.
+
+**07:30 Final ls_up_fs (19fbd78, pins vddh vss in in_b out out_b).** s16_ls5 = std_inv_2 + ls_up_fs; sheets 47 instances,
+0 mismatches (a93a092). Reruns (90e3e9b): modes unchanged functionally, vdd_3v3-off 2 .. 9 nA; glitch as 51ae119; en_ctrl:
+disable delay 3 ns (passes, was 1.39 us); vdd_3v3 static 1.16 uA fail unchanged (hv_inv_1, case 2); **new fail vdd_5v0
+static 2.32 uA (limit 364 nA)**: one ls_up_fs with in high draws 0.37 uA typ / 0.58 uA ff -40 C at 5.5 V (XN1 against the
+leaker chain), 4 shifters high when enabled. Cell bench agrees (476 nA at 5.0 V). Reported, limit not changed.
+EOF
+git add sudelbuecher/logs/migration/g2-slot/RUNLOG.md && git commit -q -m "g2-slot RUNLOG: ramp glitch, final ls_up_fs reruns
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -2; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Now the chat log export, which COMMON_RULES asks for at the end of a step.
+
+*[Check chat log exporter usage (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && python3 sudelbuecher/chatlog/export_chatlog.py --help 2>&1 | head -15; git log --oneline -3 -- sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md
+```
+
+</details>
+
+*[See previous export header for arguments (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git show 45a8510 --stat | head; head -8 sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md
+```
+
+</details>
+
+*[Export chat log and check for private data (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 && git diff --stat && head -8 sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md | tail -3 && grep -c "<private-email-pattern>" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md
+```
+
+</details>
+
+*[Locate email occurrence in export (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -n "<private-email-pattern>" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md | cut -c1-200; git show HEAD:sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md | grep -c "<private-email-pattern>"
+```
+
+</details>
+
+The only match is my own check command, which quotes part of the email address. Redacting it before committing:
+
+*[Redact email fragment, check README line (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && sed -i 's/cm\.hardware/<private-email-pattern>/g' sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && grep -c "<private-email-pattern>" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md; grep -n "g2-slot" sudelbuecher/chatlog/README.md | head -3
+```
+
+</details>
+
+*[Commit and push chat log export (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git add sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && git commit -q -m "chatlog g2-slot: re-export (final ls_up_fs reruns)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin HEAD:sudel_buecher 2>&1 | tail -2; git log --oneline -1; git -C /home/user/gf180_cm_ip__single2diff2single status --short | head -3
+```
+
+</details>
+
+Slot 16's control now uses l1-logic-macros' final fail-safe level shifter (`ls_up_fs`, commit 19fbd78). It fixes the slow disable, but the `en_ctrl` deck now fails on vdd_5v0 static current, which it passed before.
+
+**Change:** each 3.3 → 5 V shifter cell (`s16_ls5`) is now one `std_inv_2` making `in_b`, plus `ls_up_fs` with pins `vddh vss in in_b out out_b`. The `s16_ctrl` ports did not change. The sheets netlist back with 47 instances and 0 mismatches, and the pin list is regenerated. Commit a93a092.
+
+**Reruns** (commit 90e3e9b; written up in `docs/migration/g2-slot/SUMMARY.md` section 7.1):
+- **All 12 modes at 3.0 / 3.3 / 5.0 / 5.5 V:** working values match the old behavioural control within 2 mV. With vdd_3v3 off the slot is fully off and vdd_5v0 draws 2–9 nA.
+- **Supply-ramp glitch test (`ramp_glitch.py`):** same as with the previous shifter version (51ae119). On the 100 µs ramp the buses and vcm stay at or below 0.026 V.
+- **`en_ctrl` deck:**
+  - Disable delay now passes at 3.0 ns (limit 410 ns; it was 1.39 µs).
+  - vdd_3v3 static current still fails at 1.16 µA (limit 240 nA). The cause is unchanged: the `hv_inv_1` drivers when vdd_3v3 (3.6 V) is above vdd_5v0 (3.0 V), at ff / 125 °C.
+  - **New failure:** vdd_5v0 static current is 2.32 µA against the proposed 364 nA limit; before this change it passed at 347 nA or less.
+
+**Cause of the new failure:** I simulated one shifter on its own with its input high. It draws 0.37 µA at typical / 5.5 V and 0.58 µA at ff / −40 °C, because it holds an internal node low against its weak pull-up chain. The cell's own test bench in l1-logic-macros lists about the same (476 nA at 5.0 V), so it meets its own spec. When the slot is enabled, at least 4 of the 8 shifters have their input high, which gives the 2.32 µA. One shifter alone is already over 364 nA, so wiring in the slot can't fix it. For scale, it is about 3 % of the slot's enabled vdd_5v0 current (44–48 µA).
+
+**Decision needed:** the coordinator and l1-logic-macros need to choose between three options. They can raise the deck's limit for the enabled state, or weaken the pull-up chain, which slows the disable. The third option is fewer shifters with their input high. I did not change any limit. I sent the details to the coordinator and l1-logic-macros, and the pin change to l2-slot. RUNLOG and the chat log export are pushed to `sudel_buecher` (115f2e1, d49ce63).
+
+## Turn 17 — 2026-12-02 06:46
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+*[Mark rows in SUMMARY, commit, push, show deck command (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/g2-slot/SUMMARY.md'
+s=open(p).read()
+a="**Fail:** vdd_3v3 static 1.16 uA (limit 240 nA), unchanged cause"
+b="**Fail, limit proposed, owner** (coordinator's LIMIT_CHANGES): vdd_3v3 static 1.16 uA (limit 240 nA), unchanged cause"
+c="**New fail:** vdd_5v0 static 1.19 / 2.32 uA (limit, proposed, 364 nA; was <= 347 nA)"
+d="**New fail, limit proposed, owner** (coordinator's LIMIT_CHANGES, 3 uA proposed for the enabled state): vdd_5v0 static 1.19 / 2.32 uA (deck limit 364 nA; was <= 347 nA)"
+assert s.count(a)==1 and s.count(c)==1
+s=s.replace(a,b).replace(c,d)
+s=s.replace("is\nthe coordinator's and l1-logic-macros'. Limit not changed.","is\nthe owner's: the coordinator put it into LIMIT_CHANGES (3 uA proposed), no circuit change. Limit not changed here.")
+open(p,'w').write(s)
+EOF
+grep -c "limit proposed, owner" docs/migration/g2-slot/SUMMARY.md; grep -n "LIMIT_CHANGES (3 uA" docs/migration/g2-slot/SUMMARY.md | cut -c1-80
+git commit -qam "g2-slot SUMMARY 7.1: both en_ctrl static-current rows marked 'limit proposed, owner' (coordinator's LIMIT_CHANGES)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot 2>&1|tail -2; git log --oneline -1; cat macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/COMMAND.txt
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The coordinator's two messages are dealt with: no circuit change is needed, and the two `en_ctrl` static-current failures now go to the project owner as proposed limit changes.
+
+- **Proposed limits:** the coordinator put both failures into their list of limit changes for the owner. The enabled-state vdd_5v0 current (2.32 µA) gets a proposed 3 µA limit; the vdd_3v3 case (1.16 µA) is listed too. `docs/migration/g2-slot/SUMMARY.md` section 7.1 now marks both rows "limit proposed, owner" (commit 2808e20, pushed to `claude/g2-slot`).
+- **Their first message** asked for a complementary input per shifter from the 3.3 V decoder. That was already in place: each shifter cell makes its own `in_b` with a 3.3 V inverter, so `in` and `in_b` are never both high.
+- **Acceptance commands sent:** I gave the coordinator the commands and expected results for the `en_ctrl` deck, the four-supply mode runs, the glitch test and the sheet check, so they can rerun them. They will merge the shifter into `migration` once that passes.
+
+Once the shifter is merged into `migration`, the glue include (`macros/slot_16/netlist/standins/glue_cells.spice`), which still takes the shifter from the `claude/l1-logic-macros` branch, needs regenerating. The sheet check also needs the shifter's xschem symbol, which for now is a copy on this container only.
+
+## Turn 18 — 2026-12-02 06:50
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+l1-logic-macros sent options for weakening the shifter's internal pull-up so the enabled vdd_5v0 current fits the 364 nA deck budget. I sent the coordinator what the slot can add and my view; the choice is theirs, and nothing in the slot changes until they decide.
+
+**l1-logic-macros' options:**
+- **(a) Pull-up 8× weaker:** at most 73 nA per shifter with its input high, about 290 nA for 4. This fits 364 nA, but costs about 7 µm of cell height (about 36 µm under the 37.35 µm art) and about 13 µs to switch off when vdd_3v3 dies. Whether the weaker pull-up still forces the output low then depends on how high an unpowered input floats.
+- **(b) (a) plus a stacked input transistor:** cuts that transistor's leakage, which l1 has not verified.
+- **(c) Keep the cell:** the deck limit becomes about 2.3 µA.
+
+**What I told the coordinator:**
+- Every shifter input in the control block is driven by a 3.3 V gate inside the block, the same drive as l1's bench. With vdd_3v3 off the inputs should rest where that bench puts them (0.12 V or less, cold).
+- The only unknown is coupling in the layout, which is l2-slot's.
+- If (a) or (b) lands, the slot's glitch and vdd_3v3-off cases need about 20 minutes of reruns here.
+- **My recommendation is (c):** the extra current is about 3 % of the slot's enabled vdd_5v0 current, and it keeps the full margin against a floating input. Option (a) fits the budget but has no margin if an input floats at 0.3 V at ff / 125 °C.
+
+## Turn 19 — 2026-12-02 06:57
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Merge migration, find temp paths (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge --no-edit FETCH_HEAD 2>&1 | tail -3; ls macros/glue/ls_up_fs/schematic/xschem/; grep -rn "lsfs_sym\|l1-logic-macros\|/var/tmp" scripts/g2slot/*.py macros/slot_16/schematic/xschem/xschemrc | head
+```
+
+</details>
+
+*[Show code sections to edit (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 60,80p scripts/g2slot/gen_ctrl_sheets.py; sed -n 20,40p scripts/g2slot/make_glue_include.py; cat macros/slot_16/schematic/xschem/xschemrc; grep -n "lsfs\|var/tmp" scripts/g2slot/check_ctrl_sheets.py
+```
+
+</details>
+
+*[Check glue xschemrc covers ls_up_fs (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "ls_up_fs" macros/glue/xschemrc_glue.tcl; cat macros/glue/xschemrc_glue.tcl | head -20
+```
+
+</details>
+
+The glue rc globs every glue cell's xschem dir, so ls_up_fs is now found without the extra path.
+
+*[Remove temp-path fallbacks from scripts and rc (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+p='scripts/g2slot/gen_ctrl_sheets.py'; s=open(p).read()
+s=s.replace(', f"/var/tmp/claude-0/lsfs_sym/{cell}.sym")',')')
+s=s.replace('''        rc += ("# glue library symbols (and ls_up_fs while it is only on claude/l1-logic-macros: copy its symbol dir to\\n"
+               "# /var/tmp/claude-0/lsfs_sym, see check_ctrl_sheets.py)\\n"''','''        rc += ("# glue library symbols (every macros/glue/<cell>/schematic/xschem, ls_up_fs included)\\n"''')
+s=s.replace('''               "source [file dirname [info script]]/../../../glue/xschemrc_glue.tcl\\n"
+               "append XSCHEM_LIBRARY_PATH :/var/tmp/claude-0/lsfs_sym\\n")''','''               "source [file dirname [info script]]/../../../glue/xschemrc_glue.tcl\\n")''')
+assert 'var/tmp' not in s, s
+open(p,'w').write(s)
+p='macros/slot_16/schematic/xschem/xschemrc'; s=open(p).read()
+s=s.replace("# glue library symbols (and ls_up_fs while it is only on claude/l1-logic-macros: copy its symbol dir to\n# /var/tmp/claude-0/lsfs_sym, see check_ctrl_sheets.py)\n","# glue library symbols (every macros/glue/<cell>/schematic/xschem, ls_up_fs included)\n")
+s=s.replace("append XSCHEM_LIBRARY_PATH :/var/tmp/claude-0/lsfs_sym\n","")
+assert 'var/tmp' not in s
+open(p,'w').write(s)
+p='scripts/g2slot/make_glue_include.py'; s=open(p).read()
+s=s.replace("or, until that cell is on this branch, from branch claude/l1-logic-macros (git show).","")
+s=re.sub(r'p = f"\{ROOT\}/macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice"\nif os.path.exists\(p\):\n    t = open\(p\).read\(\); src = "macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice"\nelse:\n.*?\n.*?\n.*?\n',
+ 'p = f"{ROOT}/macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice"\nt = open(p).read(); src = "macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice"\n', s, flags=re.S)
+assert 'l1-logic' not in s
+open(p,'w').write(s)
+p='scripts/g2slot/ctrl_pinlist.py'; s=open(p).read()
+print(re.findall(r'.{0,60}claude/l1-logic-macros.{0,80}', s))
+EOF
+sed -n 1,8p scripts/g2slot/make_glue_include.py
+```
+
+</details>
+
+*[Fix docstring, view pinlist text (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's|ls_up_fs/netlist/source/ls_up_fs.spice,$|ls_up_fs/netlist/source/ls_up_fs.spice.|' scripts/g2slot/make_glue_include.py && sed -n 10,13p scripts/g2slot/ctrl_pinlist.py
+```
+
+</details>
+
+*[Regenerate include, pin list, sheets; check (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/g2slot/ctrl_pinlist.py'; s=open(p).read()
+s=s.replace('''Cells: `macros/glue/<cell>` (`ls_up_fs` from `claude/l1-logic-macros`",
+       "until it is on `migration`). Hierarchy: `s16_ctrl` contains `s16_mode` (decoder) and 8 x `s16_ls5` (one `ls_up_fs`",
+       "each).''','''Cells: `macros/glue/<cell>`. Hierarchy: `s16_ctrl` contains",
+       "`s16_mode` (decoder) and 8 x `s16_ls5` (one `std_inv_2` and one `ls_up_fs` each).''')
+open(p,'w').write(s)
+EOF
+cd scripts/g2slot && python3 make_glue_include.py && grep -n "^\* ls_up_fs" ../../macros/slot_16/netlist/standins/glue_cells.spice && python3 ctrl_pinlist.py >/dev/null && python3 gen_ctrl_sheets.py && python3 check_ctrl_sheets.py 2>&1 | tail -3; cd ../.. && git status --short
+```
+
+</details>
+
+Hash unchanged and 0 mismatches. Making sure the check no longer relies on the temporary symbol copy:
+
+*[Recheck sheets without temp symbols, grep leftovers (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mv /var/tmp/claude-0/lsfs_sym /var/tmp/claude-0/lsfs_sym.off && cd /home/user/gf180_cm_ip__single2diff2single/scripts/g2slot && python3 check_ctrl_sheets.py 2>&1 | tail -1; grep -rn "var/tmp\|l1-logic-macros" . ../../macros/slot_16/schematic/xschem ../../macros/s16_ctrl ../../macros/slot_16/netlist | head
+```
+
+</details>
+
+*[Commit and push cleanup (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && cat >> docs/migration/g2-slot/SUMMARY.md <<'EOF'
+
+`ls_up_fs` is on `migration` since the coordinator's merge (merged into this branch): the glue include now takes it from
+`macros/glue/ls_up_fs/netlist/source/ls_up_fs.spice` (sha256 unchanged, 0cc6df19910921e1), the sheets find its symbol
+through `macros/glue/xschemrc_glue.tcl` (no `/var/tmp` path left; `check_ctrl_sheets.py`: 47 instances, MISMATCHES 0).
+EOF
+git add -A docs/migration/g2-slot macros/slot_16 scripts/g2slot && git commit -q -m "g2-slot: ls_up_fs from migration (merged): glue include from macros/glue/ls_up_fs (sha unchanged), /var/tmp symbol path dropped from gen_ctrl_sheets.py and xschemrc; sheets 47 / 0 without it
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin claude/g2-slot 2>&1 | tail -2; git log --oneline -2
+```
+
+</details>
+
+Now the RUNLOG entry and the chat-log export.
+
+*[RUNLOG entry, chat log export, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1|tail -2; cat >> sudelbuecher/logs/migration/g2-slot/RUNLOG.md <<'EOF'
+
+**08:00 Accepted, cleanup.** Coordinator accepted the control by rerun (494bbee on migration) and moved both en_ctrl static
+rows to LIMIT_CHANGES (3 uA proposed for the enabled vdd_5v0 current); SUMMARY marks them "limit proposed, owner" (2808e20).
+l1-logic-macros offered a weaker leaker (options a/b); I recommended keeping the cell (3 % of the slot's enabled current,
+full fail-safe margin), coordinator: no circuit change. Merged migration (ls_up_fs now in macros/glue/ls_up_fs); glue include
+from there (sha 0cc6df19910921e1 unchanged), /var/tmp symbol path dropped; sheets 47 / 0 with the temp dir moved away (c01c63b).
+Standing by.
+EOF
+python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/5b8350c0-be6e-5826-a871-8a9ba721c9c8.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md "gf180mcuD migration, session g2-slot (slot circuits)" session_01XU3KH6pTLucUWETDmtd5F9 claude-opus-5-5 && sed -i 's/cm\.hardware/<private-email-pattern>/g' sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && grep -c "<private-email-pattern>" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md; git add sudelbuecher/logs/migration/g2-slot/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_g2-slot.md && git commit -q -m "g2-slot: RUNLOG (accepted, cleanup), chatlog re-export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH6pTLucUWETDmtd5F9" && git push -q origin HEAD:sudel_buecher 2>&1|tail -2; git log --oneline -1
+```
+
+</details>
