@@ -233,3 +233,14 @@ output stage (paddrv, now inside the gutted pad) plus s16_ctrl compaction; pad n
 level_shift_5v not reliably off at power-up (2/20 schematic, 6/20 extracted); keeper per bit or sequencing rule.
 Waiting for the owner: (1) go-ahead stock pads + compact re-layout, (2) CDM up-diode, (3) keeper vs rule,
 (4) output short-circuit current vs the pad's 10 mA.
+
+## Decision point 2 Dec 18:00 UTC
+
+| Part | State |
+| --- | --- |
+| Wide pads (155 um) | done (DRC/LVS/equiv clean), archived on `claude/archive-wide-pads-20261202`; unusable without Tim's acceptance of `absorb=` |
+| Pad strategy after 15:30 | studied, not drawn: 75 um gutted + rest in slot; stock asig_5p0 + compact re-layout; whole pad blocks at the slot's west edge if the art blocks move or are omitted |
+| Slot control level shifters | level_shift_5v not safe without a keeper (power-up / 3.3 V-off cross-conduction up to 4.1 mA); keeper or ls_up_fs: owner |
+| s16_bg | owner request in progress (l2-slot, l1-pmos-arrays, l1-nmos-arrays): common-gate transistors side by side with abutted gates |
+| Harness run 7 | aborted (wide-pad flow abandoned) |
+| Owner decisions open | pad strategy; level shifter; vcm; replica Ib; control currents; output offset sigma; disabled-pad overstress |
