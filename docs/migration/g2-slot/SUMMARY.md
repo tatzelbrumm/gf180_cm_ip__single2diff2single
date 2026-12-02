@@ -217,3 +217,83 @@ through `macros/glue/xschemrc_glue.tcl` (no `/var/tmp` path left; `check_ctrl_sh
 | `en_ctrl` (g2slot) | 12 pass / 3 fail | 12 pass / 3 fail | none (summary rows identical) |
 | `pad_ref_rb` (g2slot) | 38 / 7 | 38 / 7 | same rows pass and fail; values moved because the committed summary (a8a66e1) predated the vcm recentring (bbf8984) and v4 (cd9e1fb): vcm 1.088 .. 1.149 V, Ib 3.0 / 3.3 V max 32.0 uA (fail, limit 25 uA), mismatch vcm 1.053 .. 1.133 V (fail against the IHP band). Not an effect of the fix |
 | round trip (ac, track, tran) | not run on this design | - | the deck's DUT is both pads; no g2slot model exists (pads are g2-input-pad's / g2-output-pad's) |
+
+## 8. Infrastructure shifters only (owner decision 2026-12-02 12:30 UTC)
+
+`ls_up_fs` is out. Each `s16_ls5` is now `std_inv_2` (in_b on `vdd_3v3`) + the harness's `level_shift_5v` (unchanged,
+R. T. Edwards) **wired inverted** (`in_p` = NOT bit, `in_n` = bit, latch `out` = NOT bit: its power-up state 'high'
+means 'bit off') + `hv_inv_1` on `vdd_5v0` for the true output (038cc26a). Sheets: 48 instances, MISMATCHES 0.
+Cells: `std_inv_2` x15, `std_nand2_2` x8, `std_nor2_2` x7, `level_shift_5v` x8, `hv_inv_1` x10, `xgate` x10.
+Why not the PDK's `lvlshift_up` (l1-logic-macros e67fee0): it powers up 'low', but as a floating latch node at
+0.36 .. 0.77 V; the inverted `level_shift_5v` gives a driven full-rail 'off' in the schematic. `lvlshift_up` is smaller
+(5.54 x 12.91 vs 9.75 x 16.30 um). **Caveat (g2-output-pad, extracted pad):** a drawn `level_shift_5v`'s power-up state
+is set by layout parasitics (6/20 corners wrong, 14/20 cross-conducting at mid-supply), so the schematic's 'off at
+power-up' below is not a guarantee for the layout.
+
+| Check (3.3 V typical) | Output | Result |
+| --- | --- | --- |
+| 12 modes, vs the `ls_up_fs` version | `results/ctrl_compare/lsv_3.3.txt` / `.json` (`G2_JOBS=4 G2_TIMEOUT=3000 python3 slot_modes.py 3.3 typical ...`) | functional values identical (2 mV); vdd_5v0 0.44 .. 0.55 uA lower (no shifter static current): 43.74 uA |
+| vdd_5v0 power-up, vdd_3v3 off, enable high (`v3_off_en1`, schematic) | same | every bit off: cores off, switches open, vdd_5v0 0.00 uA, buses 1 mV |
+| **vdd_3v3 removed at 60 us while enabled, default mode (`v3_drop_def`)** | same | **the latches hold 'on'**: OA / bandgap / distribution / replica stay on, vdd_5v0 34.0 uA; vcm 1.104 V and vref 0.591 V stay driven onto the pads' vcm / vref nets (`rc` switch closed); pads off (en_3v3 = 0, iref 0) |
+| **same in mon mode (`v3_drop_mon`)** | same | as above, and **the bus switches stay closed: analog_bus0 / 1 driven at 1.103 V** (through the 50 kOhm resistors) while the slot is meant to be off |
+
+5.5 V typical (`results/ctrl_compare/lsv_5.5.txt`): modes identical to the `ls_up_fs` version within 2 mV, vdd_5v0 46.04 uA
+(1.46 .. 1.83 uA lower); power-up with vdd_3v3 off: all off, 0.01 uA; vdd_3v3 removed while enabled: held on, vdd_5v0
+36.25 uA, vcm 1.139 V / vref 0.614 V driven, in mon analog_bus0 / 1 at 1.139 V.
+3.0 / 5.0 V typical (`lsv_3.0.txt`, `lsv_5.0.txt`): all 14 cases functionally within 2 mV of the `ls_up_fs` version;
+vdd_5v0 43.48 / 45.38 uA; power-up with vdd_3v3 off off; vdd_3v3 loss holds on (33.73 / 35.60 uA, buses 1.098 / 1.130 V
+in mon).
+
+**vdd_5v0 power-up with vdd_3v3 off, enable high, 5 corners x 3.3 / 5.5 V x 1 / 100 us ramps**
+(`G2_JOBS=4 G2_TIMEOUT=3000 python3 ramp_glitch.py results/ramp_glitch_lsv.json` -> `results/ramp_glitch_lsv.txt`): 18 of 20
+end off (vdd_5v0 1.4 .. 125 nA, all slot nets <= 1.2 mV). **Two 1 us ramps do not:** typical 3.3 V ends with vdd_5v0
+**1.08 mA**: all 8 latches have `S1_N` at 1.50 .. 1.51 V (mid-supply, `net1` 3.30 V) and the next inverter cross-conducts
+(probe deck `results/ramp_glitch_lsv_typ33_probe.spice`); **ff 5.5 V comes up on**: vcm / outp / analog_bus0 at 1.148 V,
+vdd_5v0 2.6 mA. Reason: with vdd_3v3 off the latch's low node has no pull-down at all (both inputs 0), so its level is
+whatever the ramp's capacitive coupling left. The schematic's 'off at power-up' is therefore not reliable either, in
+agreement with g2-output-pad's extracted result. A keeper on that node is what defines it (table below: off at
+power-up and after 3.3 V loss in 14/14).
+
+**`en_ctrl` deck** (`run_deck.py .../en_ctrl.yaml --model g2slot -j 4`, `macros/slot_16/verification/acceptance/en_ctrl/results/g2slot/summary.md`):
+13 pass / 2 fail (was 12 / 3). Better: vdd_5v0 static of the first block now passes (0.99 nA, was 1.19 uA: no leaker);
+delays pass (td_on <= 2.78 ns, td_off <= 3.29 ns). Unchanged fail: vdd_3v3 static 1.16 uA (`hv_inv_1`, case 2, limit
+proposed). **New fail: vdd_5v0 static up to 4.12 mA in case 4 (vdd_3v3 off, vdd_5v0 on)**, every corner at -40 C
+(63 uA .. 4.1 mA) and sf at 125 C (165 uA) (`parameters/pvt_params.md`). This is a DC solution: with vdd_3v3 off the
+latch's low node is held only by leakage, so its steady state is where the off-leakages balance; at -40 C that is
+near mid-supply and the next inverter cross-conducts. So without a keeper, a slot left with vdd_3v3 off and vdd_5v0
+on can drift into mA-level cross-conduction even if it powered up 'off'. The keeper defines that node.
+
+Single cell (`scripts/g2slot/keeper_cost.py N`, 7 corner / temperature points x vdd_5v0 3.0 / 5.5 V):
+
+| keeper on the 'off' node | static I(vdd_5v0) per **on** bit | vdd_3v3 lost while on | power-up, vdd_3v3 off | file |
+| --- | --- | --- | --- | --- |
+| none | 0.1 .. 7.9 nA | stays **on** (14/14) | off (14/14, schematic only) | `results/keeper_cost_n0.txt` |
+| 1 x pfet_06v0 0.5/50 um (g2-output-pad's) | 0.20 .. 2.23 uA | off within 1 us (14/14) | off (14/14) | `results/keeper_cost_n1.txt` |
+| 4 x 0.5/50 um in series | 50 .. 578 nA | off within 2.5 us (14/14) | off (14/14) | `results/keeper_cost_n4.txt` |
+
+With enable high 4 of the 8 bits are on (en, oa or bs, ld or lx, rc; 5 in mon), so the slot pays 4 x that: 0.8 .. 8.9 uA
+(N = 1) or 0.2 .. 2.3 uA (N = 4). The keeper fights the latch's 'on' state, so its cost is of the same kind as
+`ls_up_fs`'s leaker (0.58 uA per on bit at ff -40 C 5.5 V, N = 4 equals it). A keeper modifies the infrastructure cell
+(owner decision pending); not added. Without it, an operating rule (not simulated for the power-up order): **switch on:
+enable = 0, slot vdd_3v3 (register 0x51 bit 2) before vdd_5v0 (bit 1), so the latch inputs are defined when vdd_5v0
+rises; switch off: enable = 0 first, then vdd_5v0 before vdd_3v3**. With enable = 0 every latch holds 'off'. The rule
+does not cover the bits' order at chip reset (harness document) or a software fault; the keeper does.
+Simulation note: inside the slot each deck now needs about 37 Newton iterations per time point (chatter on the latch's
+internal node), 9 min per case instead of seconds; the cell alone converges normally.
+
+## 9. Drawn xschem sheets (owner's request 2026-12-02 18:45)
+
+Hierarchy and layout follow the IHP sheets (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, claude/c4-replica-bias); devices,
+sizes and connections come from the gf180 netlists. Every sheet is netlisted back with xschem and compared device by device
+(`python3 scripts/g2slot/check_sheets.py` -> `results/sheet_check_drawn.txt`: 12 sheets, TOTAL MISMATCHES 0; the compare
+was mutation-tested). Renders: `render/<cell>.png` next to each sheet (`scripts/g2slot/render_sheet.sh`). Block symbols in the
+IHP style (outline, pin stubs; `make_syms.py`). These are starting points for manual edits.
+
+| sheet | how | notes |
+| --- | --- | --- |
+| `macros/oa_core_pd/schematic/xschem/oa_core_pd.sch` | IHP sheet ported (`port_sheets.py`) | no output leg, start-up 2 x 0.5/50, no dummies |
+| `macros/bg_core_pd/schematic/xschem/bg_core_pd.sch` | IHP sheet ported | resistor strings as vector instances with bus labels (as IHP); PB / PBC rewired as self-biased cascode with RC[0:8] |
+| `macros/bias_dist_pd/schematic/xschem/bias_dist_pd.sch` | new, IHP style | IHP's bias_dist_pd is another circuit |
+| `macros/pad_ref_rb/schematic/xschem/{pad_ref_rb,bias_tree_rb,vcm_rb,vref_s2d_rb,bypass_rb}.sch` | IHP sheets ported (bypass_rb redrawn) | vcm_rb: IHP OTA kept, RVCM serpentine in place of the IHP replica stage |
+| `macros/s16_ctrl/schematic/xschem/{s16_ls5,s16_mode,s16_ctrl}.sch` | `draw_logic.py` (columns, neighbour nets wired, long nets labelled) | keeper noted on s16_ls5 / s16_ctrl as an open owner decision |
+| `macros/slot_16/schematic/xschem/slot_16.sch` | `draw_logic.py` | block structure as IHP slot_7 |

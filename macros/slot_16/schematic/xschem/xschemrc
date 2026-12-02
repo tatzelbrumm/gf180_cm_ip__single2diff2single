@@ -1,5 +1,8 @@
 # xschemrc of the slot_16 top sheet (g2-slot)
 set PDK_ROOT $env(PDK_ROOT)
+# xschem's own generic symbols (devices/lab_pin.sym, ipin, opin, title, ...)
+append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library/devices
+append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library
 append XSCHEM_LIBRARY_PATH :$PDK_ROOT/gf180mcuD/libs.tech/xschem
 append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../oa_core_pd/schematic/xschem
 append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../bg_core_pd/schematic/xschem
@@ -9,3 +12,5 @@ append XSCHEM_LIBRARY_PATH :[file dirname [info script]]/../../../s16_ctrl/schem
 # glue library symbols (every macros/glue/<cell>/schematic/xschem, ls_up_fs included)
 proc append_xschem_library_path_unique {p} {global XSCHEM_LIBRARY_PATH; append XSCHEM_LIBRARY_PATH :$p}
 source [file dirname [info script]]/../../../glue/xschemrc_glue.tcl
+# full-path symbol references below macros/ (glue/<cell>/schematic/xschem/<cell>.sym)
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../..]

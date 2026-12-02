@@ -1,4 +1,6 @@
-"""Writes the xschem sheets of the control block, macros/slot_16/schematic/xschem/{s16_ctrl,s16_mode,s16_ls5}.sch, and
+"""SUPERSEDED (2026-12-02) for the sheets: the drawn sheets come from draw_logic.py / port_sheets.py (check_sheets.py).
+Running this overwrites them with the old label-only drafts; it is kept for its symbol / pin helpers.
+Writes the xschem sheets of the control block, macros/slot_16/schematic/xschem/{s16_ctrl,s16_mode,s16_ls5}.sch, and
 symbols for s16_mode / s16_ls5, from macros/s16_ctrl/netlist/source/s16_ctrl.spice. Glue cells are placed with their
 own symbols (macros/glue/<cell>/schematic/xschem/<cell>.sym); every pin carries a net label at its coordinate (read
 from the symbol), ports are iopins, 0 V joins are vsources. Check: scripts/g2slot/check_ctrl_sheets.py."""
@@ -54,9 +56,12 @@ def write_sch(cell):
         else:
             ports = subckt_ports(f"{ROOT}/macros/slot_16/netlist/standins/glue_cells.spice", sub)
         pins = {p: (x, y) for p, x, y in sym_pins(sub)}
-        E.append(f"C {{{sub}.sym}} {x0} {y0} 0 0 {{name={name}}}")
+        # ports without a pin are the symbol's 'extra' attributes (e.g. level_shift_5v: vdd=, vss=)
+        attrs = "".join(f" {p}={net}" for p, net in zip(ports, conns) if p not in pins)
+        E.append(f"C {{{sub}.sym}} {x0} {y0} 0 0 {{name={name}{attrs}}}")
         for p, net in zip(ports, conns):
-            x, y = pins[p]; lab(x0 + x, y0 + y, net)
+            if p in pins:
+                x, y = pins[p]; lab(x0 + x, y0 + y, net)
     open(f"{OUT}/{cell}.sch", "w").write("\n".join(E) + "\n")
 
 if __name__ == "__main__":
