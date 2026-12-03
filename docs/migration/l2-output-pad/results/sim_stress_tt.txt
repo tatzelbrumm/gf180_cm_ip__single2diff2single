@@ -1,37 +1,6 @@
-271 MOS devices in /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/pex/gf180mcu_IOPadDiff2Single.pex.spice; ports {'dvdd': 'dvdd', 'pad': 'pad', 'vdd': 'vdd', 'vss': '0', 'vinp': 'vinp', 'vinn': 'vinn', 'vref': 'vref', 'iref': 'iref', 'en_3v3': 'en', 'en_3v3_b': 'enb'}
+277 MOS devices in /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/pex/gf180mcu_IOPadDiff2Single.pex.spice; ports {'dvdd': 'dvdd', 'dvss': '0', 'pad': 'pad', 'vdd': 'vdd', 'vss': '0', 'vinp': 'vinp', 'vinn': 'vinn', 'vref': 'vref', 'iref': 'iref', 'en_3v3': 'en', 'en_3v3_b': 'enb'}
 
 ## (1) headroom at DVDD = 3.0 V (vref 1.0 V, load 1 kOhm to vref)
 
 | netlist | gain (fit +-1 V) | linear range of vd (V) | pad range (V) |
 |---|---|---|---|
-| source | 0.5000 | -1.94 .. +1.92 | 0.038 .. 1.969 |
-| extracted | 0.5000 | -1.94 .. +1.92 | 0.039 .. 1.969 |
-
-## (2) device voltages at DVDD = 5.5 V (VDD 3.3 V, load 1 kOhm to vref = 1.0 V)
-
-| case | largest device voltages (V) | within limits |
-|---|---|---|
-| enabled, vd = -1.0 V, pad = 0.500 V | 06v0 |vgs| 5.50; 06v0 |vgd| 5.50; 06v0 |vds| 5.50; 03v3 |vgs| 3.30; 03v3 |vgd| 3.30; 03v3 |vds| 3.30 | yes |
-| enabled, vd = +0.0 V, pad = 1.000 V | 06v0 |vgs| 5.50; 06v0 |vgd| 5.50; 06v0 |vds| 5.50; 03v3 |vgs| 3.30; 03v3 |vgd| 3.30; 03v3 |vds| 3.30 | yes |
-| enabled, vd = +1.0 V, pad = 1.500 V | 06v0 |vgs| 5.50; 06v0 |vgd| 5.50; 06v0 |vds| 5.50; 03v3 |vgs| 3.30; 03v3 |vgd| 3.30; 03v3 |vds| 3.30 | yes |
-| disabled, vd = +0.0 V, pad = 1.000 V | 06v0 |vgs| 5.50; 06v0 |vgd| 5.50; 06v0 |vds| 5.50; 03v3 |vgs| 3.30; 03v3 |vgd| 3.30; 03v3 |vds| 3.30 | yes |
-
-worst devices: {'03v3/vds': '+3.30 V X18 (nfet_03v3)', '03v3/vgd': '+3.30 V X226 (nfet_03v3)', '03v3/vgs': '+3.30 V X285 (nfet_03v3)', '06v0/vds': '-5.50 V X1 (nfet_06v0)', '06v0/vgd': '+5.50 V X13 (nfet_06v0)', '06v0/vgs': '+5.50 V X136 (nfet_06v0)'}
-
-## (3) pad pin forced outside the rails / ring unpowered
-
-| case | source (V, through 1 kOhm) | V(pad) (V) | I into pad (mA) | largest device voltages (V) | within limits |
-|---|---|---|---|---|---|
-| DVDD 5.5 V, enabled | -1.0 | +1.000 | -2.000 | 06v0 |vgs| 5.50; 06v0 |vgd| 5.50; 06v0 |vds| 5.50; 03v3 |vgs| 3.30; 03v3 |vgd| 3.30; 03v3 |vds| 3.30 | yes |
-| DVDD 5.5 V, enabled | -0.5 | +1.000 | -1.500 | 06v0 |vgs| 5.50; 06v0 |vgd| 5.50; 06v0 |vds| 5.50; 03v3 |vgs| 3.30; 03v3 |vgd| 3.30; 03v3 |vds| 3.30 | yes |
-| DVDD 5.5 V, enabled | +6.0 | +1.000 | +5.000 | 06v0 |vgs| 5.50; 06v0 |vgd| 5.50; 06v0 |vds| 5.50; 03v3 |vgs| 3.30; 03v3 |vgd| 3.30; 03v3 |vds| 3.30 | yes |
-| DVDD 5.5 V, enabled | +6.5 | +1.000 | +5.500 | 06v0 |vgs| 5.50; 06v0 |vgd| 5.50; 06v0 |vds| 5.50; 03v3 |vgs| 3.30; 03v3 |vgd| 3.30; 03v3 |vds| 3.30 | yes |
-| DVDD 5.5 V, disabled | -1.0 | -0.567 | -0.433 | 06v0 |vgs| 6.07; 06v0 |vgd| 6.07; 06v0 |vds| 6.07; 03v3 |vgs| 3.30; 03v3 |vgd| 3.30; 03v3 |vds| 3.30 | NO |
-| DVDD 5.5 V, disabled | -0.5 | -0.464 | -0.036 | 06v0 |vgs| 5.96; 06v0 |vgd| 5.96; 06v0 |vds| 5.96; 03v3 |vgs| 3.30; 03v3 |vgd| 3.30; 03v3 |vds| 3.30 | yes |
-| DVDD 5.5 V, disabled | +6.0 | +5.996 | +0.004 | 06v0 |vgs| 6.00; 06v0 |vgd| 6.00; 06v0 |vds| 6.00; 03v3 |vgs| 3.30; 03v3 |vgd| 3.30; 03v3 |vds| 3.30 | yes |
-| DVDD 5.5 V, disabled | +6.5 | +6.153 | +0.347 | 06v0 |vgs| 6.15; 06v0 |vgd| 6.15; 06v0 |vds| 6.15; 03v3 |vgs| 3.30; 03v3 |vgd| 3.30; 03v3 |vds| 3.30 | NO |
-| DVDD = VDD = 0 (unpowered) | -0.5 | -0.464 | -0.036 | 06v0 |vgs| 3.30; 06v0 |vgd| 1.00; 06v0 |vds| 3.30; 03v3 |vgs| 0.00; 03v3 |vgd| 0.00; 03v3 |vds| 0.00 | yes |
-| DVDD = VDD = 0 (unpowered) | +0.0 | +0.000 | -0.000 | 06v0 |vgs| 3.30; 06v0 |vgd| 1.00; 06v0 |vds| 3.30; 03v3 |vgs| 0.00; 03v3 |vgd| 0.00; 03v3 |vds| 0.00 | yes |
-| DVDD = VDD = 0 (unpowered) | +1.0 | +0.653 | +0.347 | 06v0 |vgs| 3.30; 06v0 |vgd| 1.00; 06v0 |vds| 3.30; 03v3 |vgs| 0.00; 03v3 |vgd| 0.00; 03v3 |vds| 0.00 | yes |
-| DVDD = VDD = 0 (unpowered) | +3.3 | +0.740 | +2.560 | 06v0 |vgs| 3.30; 06v0 |vgd| 1.00; 06v0 |vds| 3.30; 03v3 |vgs| 0.00; 03v3 |vgd| 0.00; 03v3 |vds| 0.00 | yes |
-| DVDD = VDD = 0 (unpowered) | +5.5 | +0.762 | +4.738 | 06v0 |vgs| 3.30; 06v0 |vgd| 1.00; 06v0 |vds| 3.30; 03v3 |vgs| 0.00; 03v3 |vgd| 0.00; 03v3 |vds| 0.00 | yes |
