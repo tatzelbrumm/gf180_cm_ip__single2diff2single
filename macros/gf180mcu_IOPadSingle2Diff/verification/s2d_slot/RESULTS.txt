@@ -13,7 +13,7 @@ negative test (unit u0 of the 2-unit array with its drains xc / yc swapped, nega
 scripts/layout/lvs_equiv.py --top s2d_slot --rev origin/claude/g2-input-pad --ref netlist/lvs/s2d_slot_lvs.spice --out verification/s2d_slot/lvs_equiv
 EQUIV: MATCH (the LVS reference = g2-input-pad's s2d_slot sheet netlist at 98cbd21c; 45 devices each side after reduction)
 
-lu_check.py --per-well (scripts/l2_slot/lu_check.py, eea9710f): 11 n-wells LU.4 <= 9.64 um, LU.7 >= 3.2 %; substrate
+lu_check.py --per-well (scripts/l2_slot/lu_check.py, 1e76e21b; same as with eea9710f): 11 n-wells LU.4 <= 9.64 um, LU.7 >= 3.2 %; substrate
 LU.3 10.43 um, LU.7 6.0 % (lu_check_per_well.md): all ok
 
 scripts/layout/pex_magic.sh layout/klayout/s2d_slot.gds.gz s2d_slot verification/s2d_slot/pex "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn"

@@ -16,7 +16,7 @@ file named; [I] estimate.
 
 | Item | Where | Notes |
 | --- | --- | --- |
-| Pad | `cdm_right` variant of g1-pad-devices (`macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz`, cell `gf180_cm_io__asig_in_cdmr`, `31a2a1c5`): resistor-and-diode block moved 19.6 um right | stub labels ng*/pg* dropped, `ana` / `IP_IN` dropped (internal), `PAD` renamed `pad` |
+| Pad | `cdm_right` variant of g1-pad-devices (`macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz`, cell `gf180_cm_io__asig_in_cdmr`, `36276de7`: names `31a2a1c5`, three orphan 36/10 boxes removed): resistor-and-diode block moved 19.6 um right | stub labels ng*/pg* dropped, `ana` / `IP_IN` dropped (internal), `PAD` renamed `pad` |
 | Gate ties `rtie_pair` | (59.5, 214.0), right of the PAD riser (Metal2 x 56.1-58.1) | ng / pg bars as in `s2d_pad_in`; the pg bar lengthened from x 63.485 to 65.29 to reach the pg pin |
 | `pmos_unit_array4_g53` + `deg_r4_ab` | lower left (2.0, 215.5), 37.42 x 125.78 (l1-pmos-arrays `af5c76d1`: two contact rows on the tail-well rings); resistor centred in the array's channel (ISOSUB box), source jogs as in the 155 um layout | A1 A2 = u0 u1 (`ana` / `vref`), F2 = u2 (`outn` / `vcm`), F1 = u3 (`vcm` / `outp`) |
 | South channel | Metal1 tracks y 213.3 + 0.66 k (k = 0..4), between the ng bar (top 212.8) and the array | k 0: `vref` west + `ana` east; k 1 empty (no fold node beside `ana`); k 2 `y`, 3 `vcm`, 4 `x` |
@@ -35,7 +35,7 @@ as proposed.
 rails: 8 under DVDD (the array's two vdd lines at y 265.5, 273.5, 281.5, 297.5), 1 under DVSS (`deg_r4_ab` body), and
 `rtie_pair`'s dvdd / dvss taps as in `s2d_pad_in`.
 
-**Cell names:** the pad file is used as g1-pad-devices delivers it (`31a2a1c5`): its top and base cells, whose
+**Cell names:** the pad file is used as g1-pad-devices delivers it (`31a2a1c5`, cleaned in `36276de7`): its top and base cells, whose
 content differs from the default pad's, are `gf180_cm_io__asig_in_cdmr` / `gf180_cm_io__asig_in_base_cdmr`; every
 other cell keeps its PDK name and content. Check [V] (`scripts/layout/check_pdk_cells.py <gds>`, file `pdk_cells.txt`):
 every cell of this GDS whose name is in `gf180mcu_ocd_io.gds` is flat-identical there (merged-region XOR per layer
@@ -59,10 +59,10 @@ primitives are flattened into the top cell; one top cell.
 | Contacts of the kept ESD blocks | `scripts/layout/check_pad_contacts.py <cdm_right pad _cdmr> gf180_cm_io__asig_in_cdmr <gds> gf180mcu_IOPadSingle2Diff --internal ana` | `contacts.txt` | **PASS**: DVDD, DVSS, VDD, VSS, PAD, `ana` keep all contacts on one net each; ng0..7 on one net, pg0..7 on one net |
 | PDK-named cells = PDK library | `scripts/layout/check_pdk_cells.py <gds>` | `pdk_cells.txt` | **SAME**, 16 common cells (flat XOR 0, texts equal) |
 | Harness pad edge check | `pad_edge_check.py --pins` (fork branch `wide-custom-pads-cm` `ba94c12`, read only) | `pad_edge_check.txt` | `EDGE_SUMMARY ok`; the seven pins found; two warnings on the pad's own Metal2 VSS abutment strips (0.15 um shifted, from the base cell) |
-| Latch-up, core rules | `lu_check.py --per-well <gds>` (`scripts/l2_slot/lu_check.py`, `claude/l2-slot` `eea9710f`) | `lu_check_per_well.md` | amplifier wells: LU.4 <= 9.53 um (ok); LU.7 15.5 % (eight tub wells) and 6.0 % (the two tail wells, two contact rows; 2.9 % with the one-row array, section 4). Pad's own clamps (Latchup_MK, I/O rules IO.1-IO.4; coordinator 02:23): LU.4 22.66 / LU.3 21.02 um, as in the bare pad |
+| Latch-up, core rules | `lu_check.py --per-well <gds>` (`scripts/l2_slot/lu_check.py` as on migration, `1e76e21b`: diffusion under Latchup_MK reported separately, I/O rules IO.1-IO.4) | `lu_check_per_well.md` | amplifier wells: LU.4 <= 9.53 um (ok); LU.7 15.5 % (eight tub wells) and 6.0 % (the two tail wells, two contact rows; 2.9 % with the one-row array, section 4); substrate LU.3 0.84 um. The pad's own clamps (Latchup_MK, 2136 um2 in n-wells, 1798 um2 in the substrate) are under IO.1-IO.4 (coordinator, 02:23) |
 
 Primitives (pinned): `pmos_unit_array4_g53` `af5c76d1` (l1-pmos-arrays, `macros/l1_pmos_primitives/layout/`; the
-earlier one-row copy in this macro's `layout/klayout/prims/` is no longer used by the pad part), `deg_r4_ab` and `rtie_pair` `c80d8d2b` (l1-passives), pad `cdm_right` `_cdmr` `31a2a1c5`, pad
+earlier one-row copy in this macro's `layout/klayout/prims/` is no longer used by the pad part), `deg_r4_ab` and `rtie_pair` `c80d8d2b` (l1-passives), pad `cdm_right` `_cdmr` `36276de7`, pad
 netlist `92bbe8d6`. No NMOS primitive is in the pad part.
 
 ## 3. Wiring capacitance inside the pad part [V]
@@ -70,7 +70,8 @@ netlist `92bbe8d6`. No NMOS primitive is in the pad part.
 `scripts/layout/pex_magic.sh <gds> gf180mcu_IOPadSingle2Diff verification/gf180mcu_IOPadSingle2Diff/pex "DVDD DVSS
 VDD VSS pad outn outp vref vbp vcm x y"` (Magic, C and coupling C, no R; 313 capacitors), then
 `scripts/sim_l2/net_caps.py pex/gf180mcu_IOPadSingle2Diff.pex.spc ...` -> `pex/net_caps.md`. Layout capacitance only
-(device capacitances stay in the models). With the two-row array (314 capacitors):
+(device capacitances stay in the models). With the two-row array and the cleaned pad (301 capacitors, no floating node;
+the three orphan 36/10 boxes were the floating nodes tied by 1 TOhm before):
 
 | Net | C total (fF) | largest partners (fF) |
 | --- | --- | --- |
@@ -101,7 +102,13 @@ The one-row array had the two tail wells at 2.9 % [V] (`lu_check.py --per-well`)
 right lane (x 38.9 / 39.8 / 40.7), the `ana` riser (41.75) and the `vbp` pin (36.97) stay where they were; the north
 tracks moved up 2 um (y 340.75 ..). Tail wells now 6.0 % [V]; all checks of section 2 rerun on this layout.
 
-## 5. Next
+## 5. Rebuild on the cleaned pad (2026-12-03)
+
+g1-pad-devices removed three orphan 36/10 boxes (in_c's PU / PD / Y pins) from the pads' top cells (`36276de7`, migration
+`60643a0c`). The pad part rebuilt on it: flat XOR against `a3bb07f8` = those three 36/10 boxes, nothing else [V].
+All checks of section 2 rerun on the rebuild with the same results; the extraction has no floating node any more.
+
+## 6. Next
 
 - Slot part `s2d_slot` (new layout cell; sheet `s2d_slot.sch` of g2-input-pad): compact, Metal1 / Metal2; the sink
   cells with the merged S/D channels are now on `migration` (`6b5bf901`, l1-nmos-arrays `20604d0c`).

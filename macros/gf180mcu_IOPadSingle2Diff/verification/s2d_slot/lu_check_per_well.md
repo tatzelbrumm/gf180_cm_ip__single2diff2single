@@ -1,4 +1,4 @@
-# python3 -I scripts/l2_slot/lu_check.py --per-well <gds>  (eea9710f)
+# python3 -I scripts/l2_slot/lu_check.py --per-well <gds>  (1e76e21b)
 | region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
 | --- | --- | --- | --- |
 | n-well 1 (82.0, 14.8; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
