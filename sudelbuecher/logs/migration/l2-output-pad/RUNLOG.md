@@ -201,3 +201,15 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   - stress: identical;
   - I_Q: identical.
   Design branch 82d06f94.
+
+## 2026-12-03 06:10-06:25: pad cell regenerated from the cleaned _w4_4
+
+- Coordinator: 82d06f94 accepted (migration 529e2f98). Merged migration (fast-forward to f98ce6c5, includes
+  g1-pad-devices 36276de7: the 8 orphan 36/10 boxes deleted from `_w4_4`).
+- `make_pad_wr.py 4 4`: new `gf180_cm_io__asig_out_wr4_4`; XOR against the previous pad 36/10 only (8 boxes), texts
+  identical (b7266033).
+- `check_all.sh`:
+  - rebuilt block XOR against dd26b72b over 35 layers: 36/10 only (8), texts identical, routing reproduced;
+  - DRC coverage only, antenna 0, conn clean, Magic/netgen LVS match;
+  - lvs_equiv match (97 devices, 55 nets); lu_block 12.78 / 9.53 um; ESD contacts pass; PDK cells same; edge ok.
+- PEX: 0 FLOATING nodes. Fail-safe unchanged (534.63 uA in C), no ties used. Design branch cfefa3e2.
