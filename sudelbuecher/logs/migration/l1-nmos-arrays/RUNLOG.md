@@ -262,3 +262,43 @@ Departures, reported to the coordinator:
 Owner, 01:00, after the `bg_npair_slot` picture: "Much better."
 Docs: PRIMITIVES.md regenerated, SUMMARY.md and `macros/nmos_primitives/verification/RELAYOUT.md` updated (389ce580).
 The pad blocks (`l2-input-pad`, `l2-output-pad`) rebuild once the coordinator accepts.
+
+## 2026-12-03, about 01:06 to 02:10: compact alternatives, shared centre buses
+
+Coordinator, 01:06: cells 6-9 received but not accepted. All four grew in area, and so did `oa_npair_slot`;
+`nfold_rb_slot`'s upper half was empty. It asked for compact alternatives, without replacing the pushed cells, with
+an area for each; the owner decides. Owner, in this session: "ncasc_s2d_pad ncasc_d2s_pad: unnecessary duplication
+of center routes."
+
+`line_array.py` got new options:
+- `share`: one set of buses between facing lines;
+- `orient`: the orientation of each line;
+- `tb`: COMP to the first bus;
+- `ring_gap`;
+- `lying`: devices with the gate length along the line, in a band beyond the buses of a ring side.
+
+Metal1 stubs that meet in a shared gap are checked for collisions and moved within their island if needed. Two
+first-run DRC errors on `nab_d2s_pad_c` were fixed by that check: V1.2a (two same-net vias 0.03 um apart) and
+M1.2a (same-net stubs 0.14 um apart).
+
+With the options off the builder gives the pushed cells: XOR 0 on all nine.
+
+| Compact cell | um | um2 (before / pushed) |
+| --- | --- | --- |
+| `oa_npair_slot_c` | 59.17 x 17.68 | 1046 (1161 / 1699) |
+| `nfold_rb_slot_c` (BNC lying, DFLD back as end dummies) | 67.48 x 10.57 | 713 (644 / 1280) |
+| `nfold_rb_slot_c0` (without DFLD) | 45.88 x 9.91 | 455 |
+| `ncasc_d2s_pad_c` | 45.76 x 16.04 | 734 (718 / 1295) |
+| `ncasc_s2d_pad_c` | 35.88 x 15.36 | 551 (531 / 995) |
+| `nab_d2s_pad_c` | 33.46 x 13.36 | 447 (590 / 714) |
+
+Compact settings:
+- Metal2 buses 0.38 / 0.28 um;
+- COMP to bus 0.15 um;
+- islands 0.36 um apart;
+- outermost bus to ring 0.30 um;
+- end dummies back to their old D / S nets and total W; the gate stays the line's net.
+
+All six pass PDK KLayout DRC, PDK KLayout LVS, Magic DRC and netgen, and every negative test fails to match, as it
+should (83c92c8b). Table: `macros/nmos_primitives/verification/COMPACT.md`. Reported to the coordinator; renders
+sent to the owner.

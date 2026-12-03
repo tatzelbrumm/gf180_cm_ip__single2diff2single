@@ -8,7 +8,7 @@ Session `session_01XU3KH7CEmfZthdVDdKb9nL`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 02:08; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 02:26; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -6099,12 +6099,1278 @@ cd /home/user/sudel/sudelbuecher/chatlog && S=/var/tmp/claude-0/-home-user-gf180
 
 </details>
 
-*[Export chat log to scratchpad and compare (in the cloud container).]*
+*[Export chat log to scratchpad and compare (in the cloud container; 18 lines of output).]*
 
 <details><summary>command</summary>
 
 ```sh
 cd /home/user/sudel/sudelbuecher/chatlog && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; T="Migration session l1-nmos-arrays (NMOS matching primitives)"; CHATLOG_COMPACT_INLINE=1 python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl $S/chat.md "$T" session_01XU3KH7CEmfZthdVDdKb9nL claude-opus-5-5 && wc -l $S/chat.md && diff <(sed -n '1,4970p' 2026-12-01_opus_migration_l1-nmos-arrays.md) <(sed -n '1,4970p' $S/chat.md) | head -20; grep -n "^## Turn" $S/chat.md | tail -6; grep -n "compaction\|Much better" $S/chat.md | tail -5
+```
+
+</details>
+
+*[Check turn headers of the new export (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; sed -n '5037,5060p;5143,5175p' $S/chat.md | cut -c1-200
+```
+
+</details>
+
+*[Reconstruct timeline of the rotation work (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json
+p="/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl"
+first={}
+for line in open(p):
+    try: e=json.loads(line)
+    except: continue
+    ts=e.get("timestamp")
+    if not ts or ts<"2026-12-02T18:20": continue
+    for k in ["line_array.py","bg_npair_slot_r90","SendUserFile","PRIMITIVE_RELAYOUT_TASK","send_message"]:
+        if k in line and k not in first: first[k]=ts
+    if e.get("type")=="assistant":
+        for b in e["message"].get("content",[]):
+            if b.get("type")=="tool_use" and b["name"] in ("SendUserFile","mcp__claude-code-remote__send_message"):
+                print(ts, b["name"], json.dumps(b["input"])[:150])
+print(first)
+EOF
+```
+
+</details>
+
+*[Append RUNLOG entry, update chat log, push notes (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && cat >> sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-02 18:21 to 2026-12-03 01:10: transistors rotated, gates connected by abutment (nine cells)
+
+Owner, 18:21: "rotate the transistors to allow abutment of the gates. use bg_npair_slot.gds as example", then
+"rotate bg_npair_slot.gds and show me the results before you work on other blocks."
+- 18:23: `bg_npair_slot_r90`, the vertical stack turned by 90 degrees, shown next to the stack.
+- Owner's question, answered: abutted gates (one poly line through several COMP islands, islands at least 0.36 um
+  apart, `DF.3a_MV`) are legal in gf180mcuD.
+
+Coordinator, 00:52: `docs/launch/PRIMITIVE_RELAYOUT_TASK.md` (migration 46ba5808, owner remarks per cell). This
+session re-lays out nine cells. Device content stays (devices, W, L, total nf, nets); each cell must pass the four
+checks and one negative test (the reference with one device W x 0.75 must not match). Per cell: size before and
+after, a picture. Rule 0 (c9dde1c4): only these nine cells; `bg_nsmall_slot`, `nsw_rb_slot`, `oa_nsmall_slot` go
+to `l2-slot`.
+
+New builder `scripts/primitives/nmos/line_array.py`:
+- Devices that share a gate net sit on ONE horizontal poly line through their COMP islands, 0.40 um apart.
+- Gate contacts at both ends of the line.
+- Sources below and drains above go to Metal2 buses; alternate lines are flipped.
+- `vss` ring and east straps as before.
+`run_nmos.py` additions:
+- the negative test;
+- legible renders: few layers, Poly2 red, COMP green, Metal1 blue, Metal2 pink, contacts white, vias yellow;
+  the whole cell plus a zoom on the first gate abutment.
+The `r90` trial is removed.
+
+| Cell | Before (um) | After (um) | Commit |
+| --- | --- | --- | --- |
+| `bg_npair_slot` | 39.04 x 33.31 | 37.20 x 18.24 | 878fa926 |
+| `oa_triode_slot` | 113.62 x 7.53 | 13.20 x 24.16 | 49df2047 |
+| `oa_npair_slot` | 93.38 x 12.43 | 66.74 x 25.46 | 6d6f83b7 |
+| `nmirror_rb_slot` | 79.78 x 8.63 | 22.00 x 13.56 | 3356ac1e |
+| `nmirror_bd_slot` | 71.02 x 8.03 | 23.80 x 12.66 | e7527dc5 |
+| `nfold_rb_slot` | 36.94 x 17.43 | 47.38 x 27.02 | 034c28db |
+| `ncasc_d2s_pad` | 42.92 x 16.73 | 56.30 x 23.00 | bdacf5f1 |
+| `ncasc_s2d_pad` | 23.24 x 22.83 | 47.38 x 21.00 | 687f73b0 |
+| `nab_d2s_pad` | 25.46 x 23.18 | 35.86 x 19.90 | 8d0785d9 |
+
+All nine pass. Read from the logs:
+- PDK KLayout DRC: `DRC RESULT: SUCCESS (0 violations)`, 743 rules.
+- PDK KLayout LVS: `Congratulations! Netlists match.`
+- Magic DRC: `COUNT: 0`.
+- netgen: `Circuits match uniquely.`
+- Every negative test fails to match, as it should.
+
+Departures, reported to the coordinator:
+- **End dummies:** a dummy on a gate line takes the line's gate net (D = S = `vss`), so in seven cells its gate is
+  no longer `vss` (or `vres` / `vbr`), and its W follows the island width. The alternative, a dummy on its own
+  poly segment with G = `vss`, is offered.
+- **`nfold_rb_slot`, rearranged** as the owner asked:
+  - F (40/2, nf 4) as four 10 um islands on one `vbnc` line;
+  - BNC (1/15) on a second `vbnc` line;
+  - the end dummies DFLD (on no sheet) removed.
+
+Owner, 01:00, after the `bg_npair_slot` picture: "Much better."
+Docs: PRIMITIVES.md regenerated, SUMMARY.md and `macros/nmos_primitives/verification/RELAYOUT.md` updated (389ce580).
+The pad blocks (`l2-input-pad`, `l2-output-pad`) rebuild once the coordinator accepts.
+EOF
+cp $S/chat.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git add sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (nine cells re-laid out with abutted gates); chat log updated
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q origin sudel_buecher 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; cat /var/tmp/claude-0/push.err | tail -2; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done
+```
+
+</details>
+
+The notes push was rejected once because `sudel_buecher` had new commits. I merged them and the second push went through. I'm checking the merge now.
+
+*[Verify the notes merge and push (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git log --oneline -4 && git status --short | head -3 && git diff --stat HEAD~1 HEAD | tail -3
+```
+
+</details>
+
+All nine cells are re-laid out with their gates connected by abutment, and each one passes the checks. The coordinator has the report and must accept the cells by rerunning them; the pad blocks wait for that.
+
+**The nine cells.** Devices that share a gate net now sit on one horizontal poly line that runs through their transistors. Device content is unchanged except for the dummies (below).
+
+| Cell | Before (µm) | After (µm) |
+| --- | --- | --- |
+| `bg_npair_slot` | 39.04 x 33.31 | 37.20 x 18.24 |
+| `oa_triode_slot` | 113.62 x 7.53 | 13.20 x 24.16 |
+| `oa_npair_slot` | 93.38 x 12.43 | 66.74 x 25.46 |
+| `nmirror_rb_slot` | 79.78 x 8.63 | 22.00 x 13.56 |
+| `nmirror_bd_slot` | 71.02 x 8.03 | 23.80 x 12.66 |
+| `nfold_rb_slot` | 36.94 x 17.43 | 47.38 x 27.02 |
+| `ncasc_d2s_pad` | 42.92 x 16.73 | 56.30 x 23.00 |
+| `ncasc_s2d_pad` | 23.24 x 22.83 | 47.38 x 21.00 |
+| `nab_d2s_pad` | 25.46 x 23.18 | 35.86 x 19.90 |
+
+The slot cells got much shorter (up to 27 µm tall, inside the 33 µm target). The pad cells got wider.
+
+**Checks.** All nine pass the PDK KLayout DRC and LVS, Magic DRC and netgen; I read each result from the log files. Each cell's negative test also fails as it should: with one device's W cut by a quarter in the reference, LVS no longer matches.
+
+**Decision for you: the end dummies.** Your rule was "dummies as now", and in seven cells I couldn't keep them that way:
+- **What changed:** a dummy at the end of a gate line now shares that line's gate net, so its gate is no longer `vss` (or `vres` / `vbr`). Its width also follows the neighbouring transistors.
+- **Effect:** drain and source stay on `vss`, so the dummy carries no current. It only adds gate capacitance.
+- **Alternative:** I can give each dummy its own short poly piece with gate on `vss`. The dummy then no longer abuts the gate line. I offered this to the coordinator; tell me if you want it.
+
+**`nfold_rb_slot`.** I rearranged it as you asked:
+- F is four 10 µm transistors on one gate line.
+- BNC is on a second line.
+- I removed the end dummies DFLD, which appear on no schematic sheet.
+
+You have the pictures of all nine cells. Each cell also has a close-up of the gate abutment, `macros/nmos_primitives/render/<cell>_abutment.png`. The before/after table is in `macros/nmos_primitives/verification/RELAYOUT.md`.
+
+`PRIMITIVES.md`, `SUMMARY.md`, the run log and the chat log are updated and pushed.
+
+## Turn 17 — 2026-12-03 02:09
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).  
+Read line_array.py (in the cloud container; 258 lines of output).]*
+
+*[Area breakdown of the five grown cells (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json
+for c in ["oa_npair_slot","nfold_rb_slot","ncasc_d2s_pad","ncasc_s2d_pad","nab_d2s_pad"]:
+    i=json.load(open(f"macros/nmos_primitives/layout/{c}.json"))
+    print("==",c,i["width"],"x",i["height"],"straps",i["straps"])
+    for r in i["rows"]:
+        print("  ",r["orient"],"comp_y",r["comp_y"],"comp_x",r["comp_x"],"len",r["length"])
+        print("     sd",r["sd_buses"],"g",r["gate_buses"])
+EOF
+grep -n "bus_w\|bus_sp\|row_gap\|ring_w\|ring_margin\|side_gap\|strap_sp" scripts/primitives/nmos/mos_array.py | head -12; git show HEAD~12:macros/nmos_primitives/layout/nfold_rb_slot.json 2>/dev/null | head -0; git log --format=%h -1 878fa926~1
+```
+
+</details>
+
+**User (sent at 02:09 while the assistant was working):**
+
+ncasc_s2d_pad ncasc_d2s_pad: unnecessary duplication of center routes.
+
+*[Read design-rule constants and device merge (in the cloud container; 62 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^R = \|^R=" -A 45 scripts/primitives/nmos/mos_array.py | head -60; grep -n "def devices_merged" -A 15 scripts/primitives/nmos/mos_array.py
+```
+
+</details>
+
+*[Read drawing helper signatures (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "    def box\|    def text\|    def contacts_x\|    def contacts_y\|    def via1\|    def __init__" -A 12 scripts/primitives/nmos/mos_array.py | head -90
+```
+
+</details>
+
+I'll track this round as tasks, then rewrite the line builder. With the new options off, it must reproduce the nine pushed cells exactly; I'll verify that by XOR.
+
+*[Called ToolSearch (0 lines of output).  
+Created task "Line builder: shared centre buses, lying devices, bus pitch options".  
+Created task "Compact alternatives for the five grown cells".  
+Created task "Report compact alternatives to coordinator and owner".  
+Set task 5 to in_progress.]*
+
+I'm rewriting `line_array.py` with the new options. With all of them off, it must produce the same geometry as before.
+
+*[Rewrite the line builder with sharing and lying devices (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cp scripts/primitives/nmos/line_array.py /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/line_array_v1.py && python3 - <<'EOF'
+p='scripts/primitives/nmos/line_array.py'
+s=open(p).read()
+start=s.index('class LineArray(MosArray):')
+end_=s.index('    def centroids(self):')
+new_cls='''class LineArray(MosArray):
+    """spec.lines: list of dict(gate, l, islands=[dict(dev, w, s, d)], lying=[dict(dev, w, l, s, d, g, side)]);
+    spec.line_opts: dict(rotate=0|90, gap=island gap um, alternate=True, orient=[+1|-1 per line],
+    share=False, tb=0.40).
+
+    share=True: the two sides of neighbouring lines that face each other get ONE set of buses between them
+    (nets of the lower line only, then nets of both, then nets of the upper line only), instead of one set per
+    line. orient: +1 = source below / drain above, -1 = mirrored. tb: COMP edge to the first bus, um.
+    lying: devices turned the other way (gate length along x, W along y), in a band beyond the buses of a side
+    that faces the ring; their gate contacts sit on the poly next to the island, towards the buses."""
+
+    def _build(self):
+        s = self.s
+        lo_ = dict(rotate=0, gap=0.40, alternate=True, share=False, tb=0.40, orient=None)
+        lo_.update(getattr(s, "line_opts", {}) or {})
+        um = lambda v: snap(v * 1000)
+        co, e, m1e = R["co"], R["comp_enc_co"], R["m1_enc_co"]
+        pe = R["poly_enc_co"]
+        SDg = (um(s.sd) - co) // 2                               # contact to gate, 0.19 um
+        end = snap(max(R["comp_ext_gate"], SDg + co + e))        # terminal length across the line, 0.48 um
+        BW, BS = um(s.bus_w), um(s.bus_sp)
+        BP = BW + BS
+        TB = um(lo_["tb"])                                       # COMP edge to the first bus
+        v1 = R["v1"]; land = v1 + 2 * R["mx_enc_v1"]
+        strip = co + 2 * m1e
+        GX = um(lo_["gap"])                                      # island to island (>= DF.3a_MV 0.36)
+        PADG = 400                                               # outer island to gate contact column
+        PADW = co + 2 * pe                                       # gate pad width (poly)
+        EC = R["poly_endcap"]
+        RG = um(s.row_gap)
+        M1S = R["m1_sp"]
+        LY_PAD, LY_CO = pe + co + pe, R["polyco_comp"]           # lying device: gate contact pad, contact to COMP
+        ring_net = s.ring_net
+        lines = s.lines
+        nl = len(lines)
+        orient = list(lo_["orient"]) if lo_["orient"] else \\
+            [(-1 if (lo_["alternate"] and i % 2 == 1) else 1) for i in range(nl)]
+        share = lo_["share"]
+        gh = lambda n: n * BP - BS if n else 0                   # height of a group of n buses
+
+        # ---- per line plan, local coordinates (source side at y < 0 .. drain side at y > ytop) ---------------
+        plans = []
+        for i, ln in enumerate(lines):
+            o = orient[i]
+            Lg = um(ln["l"])
+            x = 0
+            isl = []
+            for d in ln["islands"]:
+                w = um(d["w"])
+                isl.append(dict(d, x0=x, x1=x + w))
+                x += w + GX
+            x_last = x - GX
+            ytop = 2 * end + Lg
+            bot, top = ("s", "d") if o == 1 else ("d", "s")      # local side facing global bottom / top
+            out = set()
+            if i == 0:
+                out.add(bot)
+            if i == nl - 1:
+                out.add(top)
+            ly = [dict(d, side=d.get("side", "d"), W=um(d["w"]), L=um(d["l"])) for d in ln.get("lying", [])]
+            for q in ly:
+                assert q["side"] in out, "lying devices only on a side that faces the ring"
+                q["len"] = 2 * end + q["L"]
+            ly_sides = {q["side"] for q in ly}
+            need = {"s": [], "d": []}
+
+            def add(side, net, island=True):
+                # a ring-net terminal on a ring side goes straight into the ring, unless lying devices sit there
+                if net == ring_net and side in out and not (island and side in ly_sides):
+                    return
+                if net not in need[side]:
+                    need[side].append(net)
+            for d in isl:
+                add("s", d["s"])
+                add("d", d["d"])
+            add("d", ln["gate"])
+            for q in ly:
+                for t in ("s", "d", "g"):
+                    add(q["side"], q[t], island=False)
+            if ly:
+                tot = sum(q["len"] for q in ly) + GX * (len(ly) - 1)
+                xs = snap((x_last - tot) / 2)
+                for q in ly:
+                    q["x0"] = xs
+                    q["x1"] = xs + q["len"]
+                    xs = q["x1"] + GX
+            px0 = -PADG - PADW                                    # poly line extent incl. pads
+            px1 = x_last + PADG + PADW
+            ex0 = min([px0] + [q["x0"] for q in ly])
+            ex1 = max([px1] + [q["x1"] for q in ly])
+            plans.append(dict(o=o, Lg=Lg, isl=isl, x_last=x_last, ytop=ytop, bot=bot, top=top, out=out, need=need,
+                              ly=ly, px0=px0, px1=px1, ex0=ex0, ex1=ex1))
+
+        def ext(p, side):
+            """Extent of a line's own bus group (and lying band) beyond its COMP edge on a local side."""
+            n = len(p["need"][side])
+            base = (TB + gh(n)) if n else 0
+            if side == "s":
+                base = max(base, EC)
+            lys = [q for q in p["ly"] if q["side"] == side]
+            if lys:
+                band0 = (TB + gh(n) + 400) if n else TB
+                base = band0 + LY_PAD + LY_CO + max(q["W"] for q in lys) + EC
+            return base
+
+        def merged(k):
+            lower = plans[k]["need"][plans[k]["top"]]
+            upper = plans[k + 1]["need"][plans[k + 1]["bot"]]
+            return ([n for n in lower if n not in upper] + [n for n in lower if n in upper]
+                    + list(reversed([n for n in upper if n not in lower])))
+
+        # common x origin: centre the lines on the longest one
+        xmax = max(p["ex1"] - p["ex0"] for p in plans)
+        for p in plans:
+            p["dx"] = snap((xmax - (p["ex1"] - p["ex0"])) / 2) - p["ex0"]
+
+        # ---- stack the lines and place the buses (global y) -------------------------------------------
+        yoff, busy = [], [dict(s={}, d={}) for _ in range(nl)]
+        gap_nets = {}
+        y = ext(plans[0], plans[0]["bot"])
+        for i, p in enumerate(plans):
+            core0 = y
+            yoff.append(core0 if p["o"] == 1 else core0 + p["ytop"])
+            y = core0 + p["ytop"]
+            if i < nl - 1:
+                q = plans[i + 1]
+                if share:
+                    nets = merged(i)
+                    gap_nets[i] = nets
+                    for j, net in enumerate(nets):
+                        gy = y + TB + BW // 2 + j * BP
+                        if net in p["need"][p["top"]]:
+                            busy[i][p["top"]][net] = gy
+                        if net in q["need"][q["bot"]]:
+                            busy[i + 1][q["bot"]][net] = gy
+                    y += (TB + gh(len(nets)) + TB) if nets else RG + 2 * EC
+                else:
+                    for j, net in enumerate(p["need"][p["top"]]):
+                        busy[i][p["top"]][net] = y + TB + BW // 2 + j * BP
+                    y += ext(p, p["top"]) + RG + ext(q, q["bot"])
+                    for j, net in enumerate(q["need"][q["bot"]]):
+                        busy[i + 1][q["bot"]][net] = y - TB - BW // 2 - j * BP
+        for j, net in enumerate(plans[0]["need"][plans[0]["bot"]]):
+            busy[0][plans[0]["bot"]][net] = (yoff[0] if plans[0]["o"] == 1 else yoff[0] - plans[0]["ytop"]) \\
+                - TB - BW // 2 - j * BP
+        pl = plans[-1]
+        for j, net in enumerate(pl["need"][pl["top"]]):
+            busy[nl - 1][pl["top"]][net] = y + TB + BW // 2 + j * BP
+        y += ext(pl, pl["top"])
+        y_lo, y_hi = 0, y
+        Y = lambda i, yy: yoff[i] + plans[i]["o"] * yy
+        X = lambda i, xx: plans[i]["dx"] + xx
+        gdir = lambda i, side: plans[i]["o"] * (1 if side == "d" else -1)   # global direction away from COMP
+
+        buses = {}                                               # net -> list of (global y, line index)
+        for i in range(nl):
+            for side in "sd":
+                for net, gy in busy[i][side].items():
+                    if all(abs(gy - g0) > 1 for g0, _ in buses.get(net, [])):
+                        buses.setdefault(net, []).append((gy, i))
+        strap_nets = [n for n, ys in buses.items() if len(ys) > 1 and n != ring_net]
+        x_lines_end = xmax
+        strap_pitch = land + um(s.strap_sp)
+        straps = {net: x_lines_end + 600 + k * strap_pitch + land // 2 for k, net in enumerate(strap_nets)}
+        x_right = (max(straps.values()) + land // 2) if straps else x_lines_end
+
+        RWd, RM, SG = um(s.ring_w), um(s.ring_margin), um(s.side_gap)
+        in_w, in_e = -SG, max(x_lines_end + SG, x_right + 600)
+        in_s, in_n = y_lo - 600, y_hi + 600
+        ox0, ox1 = in_w - RWd - RM, in_e + RWd + RM
+        oy0, oy1 = in_s - RWd - RM, in_n + RWd + RM
+        ring_box = dict(S=(in_w - RWd, in_s - RWd, in_e + RWd, in_s), N=(in_w - RWd, in_n, in_e + RWd, in_n + RWd),
+                        W=(in_w - RWd, in_s - RWd, in_w, in_n + RWd), E=(in_e, in_s - RWd, in_e + RWd, in_n + RWd))
+        bus_x0, bus_x1 = ox0 + R["m2_sp"] // 2, ox1 - R["m2_sp"] // 2
+
+        # ---- stubs (Metal1, vertical), collected first so that crossings in a shared gap can be resolved ----
+        stubs = []
+
+        def stub(net, x, xmin, xmax_, ya, yb, w, yend=None, via=True):
+            stubs.append(dict(net=net, x=x, xmin=xmin, xmax=xmax_, ya=ya, yb=yb, w=w,
+                              yend=yb if yend is None else yend, via=via))
+
+        ie = R["imp_enc_comp"]
+        for i, p in enumerate(plans):
+            Lg, ytop, o = p["Lg"], p["ytop"], p["o"]
+            g = lines[i]["gate"]
+            gy = busy[i]["d"][g]
+            for xc in (p["px0"] + PADW // 2, p["px1"] - PADW // 2):
+                stub(g, X(i, xc), X(i, xc), X(i, xc), Y(i, end + pe - m1e), gy, strip,
+                     yend=gy + gdir(i, "d") * (land // 2))
+            for d in p["isl"]:
+                x0, x1 = d["x0"], d["x1"]
+                xm = (x0 + x1) // 2
+                sw = min(land, (x1 - x0) - 2 * (e - m1e))
+                lo_x, hi_x = (X(i, x0 + land // 2), X(i, x1 - land // 2)) if x1 - x0 >= land else (X(i, xm),) * 2
+                for side, net, yc in (("s", d["s"], e + co // 2), ("d", d["d"], ytop - e - co // 2)):
+                    if net == ring_net and side in p["out"] and net not in busy[i][side]:
+                        edge = in_n if gdir(i, side) > 0 else in_s
+                        stub(net, X(i, xm), X(i, xm), X(i, xm), Y(i, yc), edge - gdir(i, side) * 10, sw, via=False)
+                        continue
+                    stub(net, X(i, xm), lo_x, hi_x, Y(i, yc), busy[i][side][net], sw)
+            # lying devices: band beyond the buses of their side
+            for q in p["ly"]:
+                sd = q["side"]
+                n = len(p["need"][sd])
+                band0 = (TB + gh(n) + 400) if n else TB
+                base = (ytop + band0) if sd == "d" else -band0
+                dr = 1 if sd == "d" else -1                      # local direction away from the line
+                LY = lambda rel: Y(i, base + dr * rel)
+                W_, L_ = q["W"], q["L"]
+                xg0 = q["x0"] + end
+                i0, i1 = LY_PAD + LY_CO, LY_PAD + LY_CO + W_
+                self.box("nplus", X(i, q["x0"] - ie), LY(i0 - ie), X(i, q["x1"] + ie), LY(i1 + ie))
+                self.box("comp", X(i, q["x0"]), LY(i0), X(i, q["x1"]), LY(i1))
+                self.box("poly", X(i, xg0), LY(0), X(i, xg0 + L_), LY(i1 + EC))
+                ya_, yb_ = sorted((LY(i0 + e), LY(i1 - e)))
+                for tnet, xc in ((q["s"], xg0 - SDg - co // 2), (q["d"], xg0 + L_ + SDg + co // 2)):
+                    self.contacts_y(X(i, xc), ya_, yb_)
+                    self.box("m1", X(i, xc) - strip // 2, LY(i0 + e - m1e), X(i, xc) + strip // 2, LY(i1 - e + m1e))
+                    if tnet == ring_net and sd in p["out"]:
+                        edge = in_n if gdir(i, sd) > 0 else in_s
+                        stub(tnet, X(i, xc), X(i, xc), X(i, xc), LY((i0 + i1) // 2), edge - gdir(i, sd) * 10, strip,
+                             via=False)
+                    else:
+                        stub(tnet, X(i, xc), X(i, xc), X(i, xc), LY((i0 + i1) // 2), busy[i][sd][tnet], strip)
+                gx0, gx1 = xg0 + 500, xg0 + L_ - 500
+                if gx1 - gx0 < co:
+                    gx0 = gx1 = xg0 + L_ // 2
+                self.contacts_x(X(i, gx0), X(i, max(gx1, gx0 + co)), LY(pe + co // 2))
+                self.box("m1", X(i, gx0) - co // 2 - m1e, LY(pe - m1e), X(i, max(gx1, gx0 + co)) + co // 2 + m1e,
+                         LY(pe + co + m1e))
+                gxm = X(i, xg0 + L_ // 2)
+                stub(q["g"], gxm, X(i, gx0 + land // 2), X(i, max(gx1, gx0 + land) - land // 2), LY(pe + co // 2),
+                     busy[i][sd][q["g"]], strip)
+                self.info["fingers"].append(dict(row=i, g=q["g"], a=q["s"], b=q["d"],
+                                                 x=X(i, (q["x0"] + q["x1"]) // 2) / 1000,
+                                                 y=LY((i0 + i1) // 2) / 1000, w=W_ / 1000, l=L_ / 1000,
+                                                 dev=q.get("dev", "?"), lying=True))
+
+        def rect(t):
+            hw = max(t["w"], land if t["via"] else 0) // 2
+            ys = [t["ya"], t["yend"]] + ([t["yb"] - land // 2, t["yb"] + land // 2] if t["via"] else [])
+            return t["x"] - hw, min(ys), t["x"] + hw, max(ys)
+
+        def clash(a, b):
+            if a["net"] == b["net"]:
+                return False
+            ax0, ay0, ax1, ay1 = rect(a)
+            bx0, by0, bx1, by1 = rect(b)
+            return max(bx0 - ax1, ax0 - bx1) < M1S and max(by0 - ay1, ay0 - by1) < M1S
+
+        moved = 0
+        for k, a in enumerate(stubs):
+            if not any(clash(a, b) for b in stubs if b is not a):
+                continue
+            if a["xmax"] <= a["xmin"]:
+                continue                                         # fixed; the other one moves when its turn comes
+            cands = sorted(range(a["xmin"], a["xmax"] + 1, 10), key=lambda xx: abs(xx - a["x"]))
+            for xx in cands:
+                a["x"] = xx
+                if not any(clash(a, b) for b in stubs if b is not a):
+                    moved += 1
+                    break
+        bad = [(a["net"], b["net"], a["x"]) for k, a in enumerate(stubs) for b in stubs[k + 1:] if clash(a, b)]
+        assert not bad, f"Metal1 stubs collide in a shared gap: {bad[:4]}"
+        self.info["stubs_moved"] = moved
+
+        # ---- draw the lines --------------------------------------------------------------------------
+        for i, p in enumerate(plans):
+            Lg, ytop = p["Lg"], p["ytop"]
+            g = lines[i]["gate"]
+            self.box("nplus", X(i, -ie), Y(i, -ie), X(i, p["x_last"] + ie), Y(i, ytop + ie))
+            self.box("poly", X(i, p["px0"]), Y(i, end), X(i, p["px1"]), Y(i, end + Lg))
+            for xc in (p["px0"] + PADW // 2, p["px1"] - PADW // 2):
+                ya, yb = sorted((Y(i, end + pe), Y(i, end + Lg - pe)))
+                self.contacts_y(X(i, xc), ya, yb)
+            for d in p["isl"]:
+                x0, x1 = d["x0"], d["x1"]
+                self.box("comp", X(i, x0), Y(i, 0), X(i, x1), Y(i, ytop))
+                xm = (x0 + x1) // 2
+                self.info["fingers"].append(dict(row=i, g=g, a=d["s"], b=d["d"], x=X(i, xm) / 1000,
+                                                 y=Y(i, ytop // 2) / 1000, w=(x1 - x0) / 1000, l=Lg / 1000,
+                                                 dev=d.get("dev", "?")))
+                for yc in (e + co // 2, ytop - e - co // 2):
+                    ya, yb = sorted((Y(i, yc - co // 2), Y(i, yc + co // 2)))
+                    self.contacts_x(X(i, x0 + e), X(i, x1 - e), (ya + yb) // 2)
+                    self.box("m1", X(i, x0 + e - m1e), Y(i, yc - co // 2 - m1e), X(i, x1 - e + m1e),
+                             Y(i, yc + co // 2 + m1e))
+            own = {**busy[i]["s"], **busy[i]["d"]}
+            self.info["rows"].append(dict(row=i, orient=("up" if p["o"] == 1 else "down") + f", gate {g}",
+                                          comp_y=tuple(sorted((Y(i, 0) / 1000, Y(i, ytop) / 1000))),
+                                          comp_x=(X(i, 0) / 1000, X(i, p["x_last"]) / 1000),
+                                          sd_buses={k: v / 1000 for k, v in own.items() if k != g},
+                                          gate_buses={g: busy[i]["d"][g] / 1000},
+                                          length=(p["px1"] - p["px0"]) / 1000))
+        for t in stubs:
+            self.box("m1", t["x"] - t["w"] // 2, t["ya"], t["x"] + t["w"] // 2, t["yend"])
+            if t["via"]:
+                self.box("m1", t["x"] - land // 2, t["yb"] - land // 2, t["x"] + land // 2, t["yb"] + land // 2)
+                self.via1(t["x"], t["yb"])
+        for net, lst in buses.items():
+            for gy, i in lst:
+                self.box("m2", bus_x0, gy - BW // 2, bus_x1, gy + BW // 2)
+                for xe, side in ((bus_x0, "W"), (bus_x1, "E")):
+                    self.text("m2_lbl", net, xe + (200 if side == "W" else -200), gy)
+                    self.info["pins"].append(dict(net=net, layer="Metal2", side=side, row=i,
+                                                  x=xe / 1000, y=gy / 1000, width=s.bus_w))
+                if net == ring_net:
+                    for side in "WE":
+                        bx0, _, bx1, _ = ring_box[side]
+                        self.via1((bx0 + bx1) // 2, gy)
+        for net, xs in straps.items():
+            ys = sorted(gy for gy, _ in buses[net])
+            self.box("m1", xs - land // 2, ys[0] - land // 2, xs + land // 2, ys[-1] + land // 2)
+            for yv in ys:
+                self.via1(xs, yv)
+
+        # ---- ring, Dualgate, PR boundary ------------------------------------------------------------
+        for side in "SNWE":
+            x0, y0, x1, y1 = ring_box[side]
+            self.box("comp", x0, y0, x1, y1)
+            self.box("m1", x0, y0, x1, y1)
+            iq = R["imp_to_comp"]
+            if side == "S":
+                self.box("pplus", ox0, oy0, ox1, y1 + iq)
+            elif side == "N":
+                self.box("pplus", ox0, y0 - iq, ox1, oy1)
+            elif side == "W":
+                self.box("pplus", ox0, oy0, x1 + iq, oy1)
+            else:
+                self.box("pplus", x0 - iq, oy0, ox1, oy1)
+            if side in "SN":
+                for yc in (y0 + e + co // 2, y1 - e - co // 2):
+                    self.contacts_x(x0 + e, x1 - e, yc)
+            else:
+                for xc in (x0 + e + co // 2, x1 - e - co // 2):
+                    self.contacts_y(xc, y0 + RWd + 350, y1 - RWd - 350)
+            self.text("m1_lbl", ring_net, (x0 + x1) // 2, (y0 + y1) // 2)
+            self.info["pins"].append(dict(net=ring_net, layer="Metal1 ring", side=side,
+                                          x=(x0 + x1) / 2000, y=(y0 + y1) / 2000, width=s.ring_w))
+        self.box("dualgate", ox0, oy0, ox1, oy1)
+        self.box("prbnd", ox0, oy0, ox1, oy1)
+
+        # ---- origin lower left; optional rotation --------------------------------------------------
+        dx, dy = -ox0, -oy0
+        self.cell.transform(kdb.Trans(dx, dy))
+        for pn in self.info["pins"]:
+            pn["x"] = round(pn["x"] + dx / 1000, 3); pn["y"] = round(pn["y"] + dy / 1000, 3)
+        for f in self.info["fingers"]:
+            f["x"] = round(f["x"] + dx / 1000, 3); f["y"] = round(f["y"] + dy / 1000, 3)
+        for rw in self.info["rows"]:
+            rw["comp_y"] = tuple(round(v + dy / 1000, 3) for v in rw["comp_y"])
+            rw["comp_x"] = tuple(round(v + dx / 1000, 3) for v in rw["comp_x"])
+            rw["sd_buses"] = {k: round(v + dy / 1000, 3) for k, v in rw["sd_buses"].items()}
+            rw["gate_buses"] = {k: round(v + dy / 1000, 3) for k, v in rw["gate_buses"].items()}
+        W_, H_ = ox1 - ox0, oy1 - oy0
+        if lo_["rotate"] == 90:
+            self.cell.transform(kdb.Trans(kdb.Trans.R90, H_, 0))
+            side_map = dict(W="S", E="N", N="W", S="E")
+            for pn in self.info["pins"]:
+                pn["x"], pn["y"] = round(H_ / 1000 - pn["y"], 3), pn["x"]
+                pn["side"] = side_map[pn["side"]]
+            for f in self.info["fingers"]:
+                f["x"], f["y"] = round(H_ / 1000 - f["y"], 3), f["x"]
+            for rw in self.info["rows"]:
+                rw["orient"] += " (cell rotated 90 deg)"
+            W_, H_ = H_, W_
+        self.info.update(outline=(0, 0, W_ / 1000, H_ / 1000), width=W_ / 1000, height=H_ / 1000,
+                         area=round(W_ * H_ / 1e6, 2), straps=list(straps), w=s.w, l=s.l, model=s.model,
+                         ring_net=ring_net, ring=dict(N=True, S=True, E=True, W=True),
+                         shared_gaps={k: v for k, v in gap_nets.items()},
+                         abutment=[dict(line=i, gate=lines[i]["gate"], l=lines[i]["l"],
+                                        islands=len(lines[i]["islands"])) for i in range(nl)])
+
+'''
+s=s[:start]+new_cls+s[end_:]
+open(p,'w').write(s)
+EOF
+python3 -c "import ast,sys;ast.parse(open('scripts/primitives/nmos/line_array.py').read());print('ok')"
+```
+
+</details>
+
+Found a sign error in the ring-stub end while re-reading: it must point into the ring, at `edge + gdir*10`. Fixing it, then comparing old and new builder output for the nine cells by XOR.
+
+*[Fix sign, XOR old vs new builder on the nine cells (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/edge - gdir(i, side) \* 10, sw, via=False)/edge + gdir(i, side) * 10, sw, via=False)/; s/LY((i0 + i1) \/\/ 2), edge - gdir(i, sd) \* 10, strip,/LY((i0 + i1) \/\/ 2), edge + gdir(i, sd) * 10, strip,/' scripts/primitives/nmos/line_array.py && grep -n "edge [+-] gdir" scripts/primitives/nmos/line_array.py && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && mkdir -p $S/xor/old $S/xor/new && cat > $S/xor/gen.py <<'EOF'
+import sys, os, importlib
+which, outd = sys.argv[1], sys.argv[2]
+sys.path.insert(0, "scripts/primitives/nmos"); sys.path.insert(0, "scripts/primitives")
+if which == "old":
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("line_array", sys.argv[3]); m = importlib.util.module_from_spec(spec)
+    sys.modules["line_array"] = m; spec.loader.exec_module(m)
+import nmos_arrays
+from line_array import LineArray
+for n in ["bg_npair_slot","oa_npair_slot","oa_triode_slot","nmirror_rb_slot","nmirror_bd_slot","nfold_rb_slot","ncasc_d2s_pad","ncasc_s2d_pad","nab_d2s_pad"]:
+    a = LineArray(nmos_arrays.PRIMITIVES[n]()); a.ly.write(os.path.join(outd, n + ".gds"))
+    print(n, a.info["width"], a.info["height"])
+EOF
+python3 $S/xor/gen.py old $S/xor/old $S/line_array_v1.py > $S/xor/old.txt && python3 $S/xor/gen.py new $S/xor/new > $S/xor/new.txt && diff $S/xor/old.txt $S/xor/new.txt && echo sizes-same && python3 - <<EOF
+import klayout.db as db
+S="$S/xor"
+for n in open(S+"/old.txt").read().split("\n"):
+    if not n: continue
+    n=n.split()[0]
+    a=db.Layout(); a.read(f"{S}/old/{n}.gds"); b=db.Layout(); b.read(f"{S}/new/{n}.gds")
+    tot=0
+    for li in a.layer_indexes():
+        info=a.get_info(li); lb=b.find_layer(info)
+        ra=db.Region(a.top_cell().begin_shapes_rec(li)); rb=db.Region(b.top_cell().begin_shapes_rec(lb)) if lb is not None else db.Region()
+        tot+=(ra^rb).count()
+    # layers only in b
+    for li in b.layer_indexes():
+        if a.find_layer(b.get_info(li)) is None: tot+=db.Region(b.top_cell().begin_shapes_rec(li)).count()
+    # texts
+    ta=sorted((t.string,t.x,t.y) for li in a.layer_indexes() for t in [s.text for s in a.top_cell().shapes(li).each() if s.is_text()])
+    tb=sorted((t.string,t.x,t.y) for li in b.layer_indexes() for t in [s.text for s in b.top_cell().shapes(li).each() if s.is_text()])
+    print(n, "xor shapes", tot, "texts same", ta==tb)
+EOF
+```
+
+</details>
+
+Seven cells are identical. `oa_npair_slot` and `ncasc_d2s_pad` differ in 24 and 30 shapes; I'm finding which layers.
+
+*[Locate the XOR differences (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/xor && python3 - <<EOF
+import klayout.db as db
+S="$S"
+for n in ["oa_npair_slot","ncasc_d2s_pad"]:
+    a=db.Layout(); a.read(f"{S}/old/{n}.gds"); b=db.Layout(); b.read(f"{S}/new/{n}.gds")
+    for li in a.layer_indexes():
+        info=a.get_info(li); lb=b.find_layer(info)
+        ra=db.Region(a.top_cell().begin_shapes_rec(li)); rb=db.Region(b.top_cell().begin_shapes_rec(lb))
+        x=(ra-rb); y=(rb-ra)
+        if x.count() or y.count(): print(n, info, "old-only", [str(p.bbox()) for p in x.each()][:4], "new-only", [str(p.bbox()) for p in y.each()][:4])
+EOF
+```
+
+</details>
+
+The differences are only the order of the east straps (bus nets inserted s-before-d instead of d-before-s). I'll restore the original order and run the XOR again.
+
+*[Restore strap order and re-run XOR (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/line_array.py'
+s=open(p).read()
+old='''        for i in range(nl):
+            for side in "sd":
+                for net, gy in busy[i][side].items():'''
+new='''        for i in range(nl):
+            for side in "ds":                                    # drain side first (strap order as before)
+                for net, gy in busy[i][side].items():'''
+assert s.count(old)==1
+s=s.replace(old,new); open(p,'w').write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/xor; python3 $S/gen.py new $S/new > $S/new.txt && python3 - <<EOF
+import klayout.db as db
+S="$S"
+for n in [l.split()[0] for l in open(S+"/old.txt") if l.strip()]:
+    a=db.Layout(); a.read(f"{S}/old/{n}.gds"); b=db.Layout(); b.read(f"{S}/new/{n}.gds")
+    tot=0
+    for li in a.layer_indexes():
+        lb=b.find_layer(a.get_info(li))
+        tot+=(db.Region(a.top_cell().begin_shapes_rec(li))^db.Region(b.top_cell().begin_shapes_rec(lb))).count()
+    print(n, tot, len(a.layer_indexes())==len(b.layer_indexes()))
+EOF
+```
+
+</details>
+
+With the new options off, the builder reproduces all nine cells exactly (0 XOR shapes). Next, the compact variants. I'm reading the current definitions first.
+
+*[Read the relayout cell definitions (in the cloud container; 122 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^def _line_spec" scripts/primitives/nmos/nmos_arrays.py && sed -n "$(grep -n '^def _line_spec' scripts/primitives/nmos/nmos_arrays.py | cut -d: -f1),\$p" scripts/primitives/nmos/nmos_arrays.py
+```
+
+</details>
+
+The builder task is done; moving on to the five compact variants.
+
+*[Set task 5 to completed.  
+Set task 6 to in_progress.]*
+
+*[Add compact variants and print their sizes (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/nmos_arrays.py'
+s=open(p).read()
+old='''PRIMITIVES.update(RELAYOUT)
+PRIMITIVES.pop("bg_npair_slot_r90", None)'''
+new='''PRIMITIVES.update(RELAYOUT)
+PRIMITIVES.pop("bg_npair_slot_r90", None)
+
+
+# ---- compact alternatives (coordinator, 2026-12-03: cells 6-9 and oa_npair_slot grew; owner: "ncasc_s2d_pad
+# ncasc_d2s_pad: unnecessary duplication of center routes"). Same devices; the pushed cells stay as they are.
+# - share: facing lines use ONE set of buses between them (no duplicated centre routes);
+# - Metal2 buses 0.38 um wide at 0.28 um space (Via1 land 0.38), COMP to first bus 0.15 um, islands 0.36 apart;
+# - end dummies back to their old D / S nets and old total W where the line allows (the gate is the line's).
+COMPACT = dict(share=True, tb=0.15, gap=0.36)
+CKW = dict(bus_w=0.38, bus_sp=0.28)
+
+
+def _dumn(w, net):
+    return dict(dev="dummy", w=w, s=net, d=net)
+
+
+def ncasc_d2s_pad_c(**k):
+    """Compact `ncasc_d2s_pad`: two gate lines `vbnc`, L 3, each dummy CX CY CY CX dummy (CX: s `x`, d `l1`; CY:
+    s `y`, d `b`; 7.5 um islands), drain sides facing: ONE set of centre buses `vss`, `l1`, `b`, `vbnc` for both
+    lines. End dummies D = S = `vss`, 3.75 um each (15 um in total, as before the re-layout)."""
+    X, Yd = _isl("CX", 7.5, "x", "l1"), _isl("CY", 7.5, "y", "b")
+    row = [_dum(3.75), dict(X), dict(Yd), dict(Yd), dict(X), _dum(3.75)]
+    lines = [dict(gate="vbnc", l=3.0, islands=[dict(x) for x in row]) for _ in range(2)]
+    return _line_spec("ncasc_d2s_pad_c", lines, 7.5, 3.0, opts=dict(COMPACT),
+                      meta=dict(pattern=["*XYYX*"] * 2), **{**CKW, **k})
+
+
+def ncasc_s2d_pad_c(**k):
+    """Compact `ncasc_s2d_pad`: gate lines `vbnc`, L 2: dummy CX CY dummy / dummy CXC CYC dummy (10 um islands),
+    drain sides facing: ONE set of centre buses (`voutp`, `voutn`, `vss`, `vbnc`, `vdd`, `vcmfb`). End dummies
+    D = S = `vss`, 5 um each (20 um in total, as before the re-layout)."""
+    l0 = [_dum(5.0), _isl("CX", 10.0, "x", "voutp"), _isl("CY", 10.0, "y", "voutn"), _dum(5.0)]
+    l1 = [_dum(5.0), _isl("CXC", 10.0, "xc", "vcmfb"), _isl("CYC", 10.0, "yc", "vdd"), _dum(5.0)]
+    return _line_spec("ncasc_s2d_pad_c", [dict(gate="vbnc", l=2.0, islands=l0), dict(gate="vbnc", l=2.0, islands=l1)],
+                      10.0, 2.0, opts=dict(COMPACT), meta=dict(pattern=["*  CX CY  *", "*  CXC CYC  *"]),
+                      **{**CKW, **k})
+
+
+def nab_d2s_pad_c(**k):
+    """Compact `nab_d2s_pad`: both lines turned down, so that the sources `ndl`, `nda` of line `vcn2` (NCL, NCA)
+    and the drains `ndl`, `nda` of line `vabn` (FNL, ABN) share ONE set of centre buses; no straps. Islands and
+    dummies as in `nab_d2s_pad` (dummy W 11.25 um in total, as before)."""
+    spec = nab_d2s_pad_line(**{**CKW, **k})
+    spec.name = "nab_d2s_pad_c"
+    spec.line_opts = dict(COMPACT, orient=[-1, -1])
+    return spec
+
+
+def nfold_rb_slot_c(**k):
+    """Compact `nfold_rb_slot`: F (s `vref`, d `vdd`, g `vbnc`, four 10 um islands, L 2) on one gate line with the
+    end dummies DFLD back (D = S = `vdd`, G = `vbnc`, 10 um each: as before the re-layout); BNC (the `vbnc`
+    diode, 1 / 15 um) LYING above the line's buses (gate length along the line, W across), its source straight
+    into the ring, gate and drain on the `vbnc` bus."""
+    F = _isl("F", 10.0, "vref", "vdd")
+    D = dict(dev="DFLD", w=10.0, s="vdd", d="vdd")
+    lines = [dict(gate="vbnc", l=2.0, islands=[dict(D)] + [dict(F) for _ in range(4)] + [dict(D)],
+                  lying=[dict(dev="BNC", w=1.0, l=15.0, s="vss", d="vbnc", g="vbnc", side="d")])]
+    return _line_spec("nfold_rb_slot_c", lines, 10.0, 2.0, opts=dict(COMPACT),
+                      meta=dict(pattern=["DFLD F F F F DFLD", "BNC lying"]), **{**CKW, **k})
+
+
+def nfold_rb_slot_c0(**k):
+    """As `nfold_rb_slot_c`, without the dummies DFLD (as in the pushed `nfold_rb_slot`)."""
+    F = _isl("F", 10.0, "vref", "vdd")
+    lines = [dict(gate="vbnc", l=2.0, islands=[dict(F) for _ in range(4)],
+                  lying=[dict(dev="BNC", w=1.0, l=15.0, s="vss", d="vbnc", g="vbnc", side="d")])]
+    return _line_spec("nfold_rb_slot_c0", lines, 10.0, 2.0, opts=dict(COMPACT),
+                      meta=dict(pattern=["F F F F", "BNC lying"]), **{**CKW, **k})
+
+
+def oa_npair_slot_c(**k):
+    """Compact `oa_npair_slot`: three gate lines `vnc`, L 2, of dummy A B A A B A A B A dummy (A = M10: s `vres`,
+    d `d10`; B = M11: s `vss`, d = g = `vnc`; 5 um islands), up / down / up with shared buses between facing
+    lines. End dummies D = S = `vres` (as before the re-layout), 1.665 um each (9.99 um in total; was 10)."""
+    A, B = _isl("M10", 5.0, "vres", "d10"), _isl("M11", 5.0, "vss", "vnc")
+    row = [_dumn(1.665, "vres")] + [dict(A) if c == "A" else dict(B) for c in "ABAABAABA"] + [_dumn(1.665, "vres")]
+    lines = [dict(gate="vnc", l=2.0, islands=[dict(x) for x in row]) for _ in range(3)]
+    return _line_spec("oa_npair_slot_c", lines, 5.0, 2.0, opts=dict(COMPACT),
+                      meta=dict(pattern=["*ABAABAABA*"] * 3), **{**CKW, **k})
+
+
+COMPACT_CELLS = {
+    "oa_npair_slot_c": oa_npair_slot_c,
+    "nfold_rb_slot_c": nfold_rb_slot_c,
+    "nfold_rb_slot_c0": nfold_rb_slot_c0,
+    "ncasc_d2s_pad_c": ncasc_d2s_pad_c,
+    "ncasc_s2d_pad_c": ncasc_s2d_pad_c,
+    "nab_d2s_pad_c": nab_d2s_pad_c,
+}
+PRIMITIVES.update(COMPACT_CELLS)'''
+assert s.count(old)==1
+s=s.replace(old,new); open(p,'w').write(s)
+EOF
+cd scripts/primitives/nmos && python3 -c "
+import sys; sys.path.insert(0,'..')
+import nmos_arrays
+from line_array import LineArray
+for n in nmos_arrays.COMPACT_CELLS:
+    a=LineArray(nmos_arrays.PRIMITIVES[n]())
+    print(f'{n:20s} {a.info[\"width\"]:6.2f} x {a.info[\"height\"]:6.2f} = {a.info[\"area\"]:7.1f}  straps {a.info[\"straps\"]}  moved {a.info[\"stubs_moved\"]}  gaps {a.info[\"shared_gaps\"]}')
+"
+```
+
+</details>
+
+*[Parametrise ring gap and recompute sizes (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='scripts/primitives/nmos/line_array.py'
+s=open(p).read()
+rep=[('''        lo_ = dict(rotate=0, gap=0.40, alternate=True, share=False, tb=0.40, orient=None)''',
+'''        lo_ = dict(rotate=0, gap=0.40, alternate=True, share=False, tb=0.40, orient=None, ring_gap=0.60)'''),
+('''        in_w, in_e = -SG, max(x_lines_end + SG, x_right + 600)
+        in_s, in_n = y_lo - 600, y_hi + 600''',
+'''        RGP = um(lo_["ring_gap"])                                # outermost bus / band / strap to the ring
+        in_w, in_e = -SG, max(x_lines_end + SG, x_right + RGP)
+        in_s, in_n = y_lo - RGP, y_hi + RGP'''),
+('''    share=False, tb=0.40).''','''    share=False, tb=0.40, ring_gap=0.60).'''),
+]
+for a,b in rep:
+    assert s.count(a)==1, a
+    s=s.replace(a,b)
+open(p,'w').write(s)
+p='scripts/primitives/nmos/nmos_arrays.py'
+s=open(p).read()
+rep=[('COMPACT = dict(share=True, tb=0.15, gap=0.36)\nCKW = dict(bus_w=0.38, bus_sp=0.28)',
+      'COMPACT = dict(share=True, tb=0.15, gap=0.36, ring_gap=0.30)\nCKW = dict(bus_w=0.38, bus_sp=0.28, side_gap=0.40)'),
+     ('# - Metal2 buses 0.38 um wide at 0.28 um space (Via1 land 0.38), COMP to first bus 0.15 um, islands 0.36 apart;',
+      '# - Metal2 buses 0.38 um wide at 0.28 um space (Via1 land 0.38), COMP to first bus 0.15 um, islands 0.36 apart,\n#   outermost bus to ring 0.30 um, line end to west ring 0.40 um;')]
+for a,b in rep:
+    assert s.count(a)==1, a
+    s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/xor; python3 $S/gen.py new $S/new > $S/new.txt && diff $S/old.txt $S/new.txt && echo defaults-unchanged; cd scripts/primitives/nmos && python3 -c "
+import sys; sys.path.insert(0,'..')
+import nmos_arrays
+from line_array import LineArray
+for n in nmos_arrays.COMPACT_CELLS:
+    a=LineArray(nmos_arrays.PRIMITIVES[n]())
+    print(f'{n:20s} {a.info[\"width\"]:6.2f} x {a.info[\"height\"]:6.2f} = {a.info[\"area\"]:7.1f}')
+"
+```
+
+</details>
+
+Defaults still reproduce the pushed cells. Now the full checks on the six compact cells: PDK KLayout DRC and LVS, Magic DRC, netgen, and the negative test.
+
+*[Run all checks on the compact cells (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/primitives/nmos/run_nmos.py oa_npair_slot_c nfold_rb_slot_c nfold_rb_slot_c0 ncasc_d2s_pad_c ncasc_s2d_pad_c nab_d2s_pad_c 2>&1 | tail -8
+```
+
+</details>
+
+Five pass everything. `nab_d2s_pad_c` fails PDK KLayout DRC; I'm reading which rule.
+
+*[Read the DRC violations of nab_d2s_pad_c (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/verification/nab_d2s_pad_c && ls drc/; python3 - <<'EOF'
+import klayout.rdb as rdb, glob
+for f in glob.glob("drc/*.lyrdb"):
+    db=rdb.ReportDatabase(""); db.load(f)
+    for c in db.each_category():
+        if c.num_items():
+            print(c.name(), c.num_items(), c.description()[:120])
+            for it in db.each_item_per_category(c.rdb_id()):
+                for v in it.each_value():
+                    print("   ", str(v)[:160])
+                break
+EOF
+```
+
+</details>
+
+*[Read the DRC violations of nab_d2s_pad_c (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/verification/nab_d2s_pad_c && python3 - <<'EOF'
+import klayout.rdb as rdb
+db=rdb.ReportDatabase(""); db.load("drc/nab_d2s_pad_c.drc.lyrdb")
+for c in db.each_category():
+    if c.num_items():
+        print(c.name(), c.num_items(), c.description[:140])
+        n=0
+        for it in db.each_item_per_category(c.rdb_id()):
+            for v in it.each_value():
+                print("   ", str(v)[:200])
+            n+=1
+            if n>=3: break
+EOF
+```
+
+</details>
+
+*[Fix close same-net vias, re-XOR, re-run checks (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='scripts/primitives/nmos/line_array.py'
+s=open(p).read()
+old='''        def clash(a, b):
+            if a["net"] == b["net"]:
+                return False'''
+new='''        VV = R["v1"] + R["v1_sp"]
+
+        def clash(a, b):
+            if a["net"] == b["net"]:                             # same net: only two vias on one bus too close
+                return bool(a["via"] and b["via"] and a["yb"] == b["yb"] and 0 < abs(a["x"] - b["x"]) < VV)'''
+assert s.count(old)==1; s=s.replace(old,new)
+old='''            cands = sorted(range(a["xmin"], a["xmax"] + 1, 10), key=lambda xx: abs(xx - a["x"]))'''
+new='''            same = {b["x"] for b in stubs if b is not a and b["net"] == a["net"] and b["via"] and a["via"]
+                    and b["yb"] == a["yb"] and a["xmin"] <= b["x"] <= a["xmax"]}
+            cands = sorted(set(range(a["xmin"], a["xmax"] + 1, 10)) | same, key=lambda xx: abs(xx - a["x"]))'''
+assert s.count(old)==1; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/xor; python3 $S/gen.py new $S/new > $S/new.txt && python3 - <<EOF
+import klayout.db as db
+S="$S"
+for n in [l.split()[0] for l in open(S+"/old.txt") if l.strip()]:
+    a=db.Layout(); a.read(f"{S}/old/{n}.gds"); b=db.Layout(); b.read(f"{S}/new/{n}.gds")
+    tot=sum((db.Region(a.top_cell().begin_shapes_rec(li))^db.Region(b.top_cell().begin_shapes_rec(b.find_layer(a.get_info(li))))).count() for li in a.layer_indexes())
+    print(n, tot, end="; ")
+EOF
+echo; cd /home/user/gf180_cm_ip__single2diff2single && export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/primitives/nmos/run_nmos.py oa_npair_slot_c nfold_rb_slot_c nfold_rb_slot_c0 ncasc_d2s_pad_c ncasc_s2d_pad_c nab_d2s_pad_c 2>&1 | tail -7
+```
+
+</details>
+
+*[Inspect the remaining via spacing error (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.rdb as rdb
+db=rdb.ReportDatabase(""); db.load("macros/nmos_primitives/verification/nab_d2s_pad_c/drc/nab_d2s_pad_c.drc.lyrdb")
+for c in db.each_category():
+    if c.num_items():
+        print(c.name(), c.num_items(), c.description[:140])
+        for it in db.each_item_per_category(c.rdb_id()):
+            for v in it.each_value(): print("   ", str(v)[:200])
+EOF
+cd scripts/primitives/nmos && python3 -c "
+import sys; sys.path.insert(0,'..')
+import nmos_arrays
+from line_array import LineArray
+a=LineArray(nmos_arrays.PRIMITIVES['nab_d2s_pad_c']())
+import klayout.db as db
+li=a.ly.layer(35,0)
+vs=[s.bbox for s in a.cell.shapes(li).each()]
+print(a.info['stubs_moved'])
+r=db.Region(a.cell.begin_shapes_rec(li))
+print(r.space_check(260).count())
+for ep in r.space_check(260).each(): print(ep)
+"
+```
+
+</details>
+
+*[Model stubs as boxes; re-XOR and quick space checks (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='scripts/primitives/nmos/line_array.py'
+s=open(p).read()
+i0=s.index('        def rect(t):')
+i1=s.index('        moved = 0')
+new='''        def rects(t):
+            out = [(t["x"] - t["w"] // 2, min(t["ya"], t["yend"]), t["x"] + t["w"] // 2, max(t["ya"], t["yend"]))]
+            if t["via"]:
+                out.append((t["x"] - land // 2, t["yb"] - land // 2, t["x"] + land // 2, t["yb"] + land // 2))
+            return out
+
+        VV = R["v1"] + R["v1_sp"]
+
+        def clash(a, b):
+            """Different nets closer than M1.2a; same net: a gap narrower than M1.2a, or two vias on one bus
+            closer than V1.2a without being the same via."""
+            same = a["net"] == b["net"]
+            if same and a["via"] and b["via"] and a["yb"] == b["yb"] and 0 < abs(a["x"] - b["x"]) < VV:
+                return True
+            for (ax0, ay0, ax1, ay1) in rects(a):
+                for (bx0, by0, bx1, by1) in rects(b):
+                    g = max(bx0 - ax1, ax0 - bx1, by0 - ay1, ay0 - by1)
+                    if (0 < g < M1S) if same else (g < M1S):
+                        return True
+            return False
+
+'''
+s=s[:i0]+new+s[i1:]
+open(p,'w').write(s)
+EOF
+grep -n "VV = R" scripts/primitives/nmos/line_array.py; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/xor; python3 $S/gen.py new $S/new > $S/new.txt && python3 - <<EOF
+import klayout.db as db
+S="$S"
+for n in [l.split()[0] for l in open(S+"/old.txt") if l.strip()]:
+    a=db.Layout(); a.read(f"{S}/old/{n}.gds"); b=db.Layout(); b.read(f"{S}/new/{n}.gds")
+    tot=sum((db.Region(a.top_cell().begin_shapes_rec(li))^db.Region(b.top_cell().begin_shapes_rec(b.find_layer(a.get_info(li))))).count() for li in a.layer_indexes())
+    print(n, tot, end="; ")
+EOF
+echo; cd scripts/primitives/nmos && python3 -c "
+import sys; sys.path.insert(0,'..')
+import nmos_arrays, klayout.db as db
+from line_array import LineArray
+for n in nmos_arrays.COMPACT_CELLS:
+    a=LineArray(nmos_arrays.PRIMITIVES[n]())
+    m1=db.Region(a.cell.begin_shapes_rec(a.ly.layer(34,0))); v1=db.Region(a.cell.begin_shapes_rec(a.ly.layer(35,0)))
+    print(n, a.info['area'], 'moved', a.info['stubs_moved'], 'M1 space<0.23:', m1.space_check(230).count(), 'V1 space<0.26:', v1.space_check(260).count())
+"
+```
+
+</details>
+
+Quick space checks are clean, and the defaults still give 0 XOR shapes. Re-running the PDK checks on `nab_d2s_pad_c`.
+
+*[Re-run checks on nab_d2s_pad_c (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/primitives/nmos/run_nmos.py nab_d2s_pad_c 2>&1 | tail -2
+```
+
+</details>
+
+All six compact cells pass. The other five were checked before the clash change, so I'm confirming by XOR that their geometry didn't move, then looking at the renders.
+
+*[Confirm checked GDS equals current builder output (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && python3 -c "
+import sys; sys.path.insert(0,'..')
+import nmos_arrays, klayout.db as db
+from line_array import LineArray
+for n in nmos_arrays.COMPACT_CELLS:
+    a=LineArray(nmos_arrays.PRIMITIVES[n]())
+    b=db.Layout(); b.read(f'../../../macros/nmos_primitives/layout/gds/{n}.gds')
+    tot=sum((db.Region(a.cell.begin_shapes_rec(li))^db.Region(b.top_cell().begin_shapes_rec(b.find_layer(a.ly.get_info(li))))).count() for li in a.ly.layer_indexes() if b.find_layer(a.ly.get_info(li)) is not None)
+    print(n, 'xor vs checked gds:', tot)
+"
+```
+
+</details>
+
+*[Read ncasc_s2d_pad_c_legible.png (in the cloud container; image shown to the assistant).  
+Read nfold_rb_slot_c_legible.png (in the cloud container; image shown to the assistant).  
+Read nab_d2s_pad_c_legible.png (in the cloud container; image shown to the assistant).  
+Read ncasc_d2s_pad_c_legible.png (in the cloud container; image shown to the assistant).]*
+
+*[Write the compact comparison table (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+import json
+M="macros/nmos_primitives"
+before={"oa_npair_slot":(93.38,12.43),"nfold_rb_slot":(36.94,17.43),"ncasc_d2s_pad":(42.92,16.73),"ncasc_s2d_pad":(23.24,22.83),"nab_d2s_pad":(25.46,23.18)}
+rows=[("oa_npair_slot","oa_npair_slot_c","3 lines up/down/up, shared buses in both gaps; dummies D = S = `vres` (as before), 9.99 um in total"),
+("nfold_rb_slot","nfold_rb_slot_c","F line with DFLD back as end dummies (D = S = `vdd`, G = `vbnc`, W 20: as before); BNC lying above the buses"),
+("nfold_rb_slot","nfold_rb_slot_c0","as `_c`, without DFLD (as in the pushed cell)"),
+("ncasc_d2s_pad","ncasc_d2s_pad_c","drain sides facing, ONE set of centre buses (`vss`, `l1`, `b`, `vbnc`); dummies D = S = `vss`, 15 um in total (as before)"),
+("ncasc_s2d_pad","ncasc_s2d_pad_c","drain sides facing, ONE set of centre buses (6 instead of 8); no straps; dummies D = S = `vss`, 20 um in total (as before)"),
+("nab_d2s_pad","nab_d2s_pad_c","both lines turned down: `ndl`, `nda` (sources of line `vcn2`, drains of line `vabn`) share the centre buses; no straps"),
+]
+out=["# Compact alternatives to five re-laid-out cells (coordinator / owner, 2026-12-03)","",
+"The coordinator did not accept `nfold_rb_slot`, `ncasc_d2s_pad`, `ncasc_s2d_pad`, `nab_d2s_pad` and `oa_npair_slot`",
+"as pushed: their area grew. The owner: \"ncasc_s2d_pad ncasc_d2s_pad: unnecessary duplication of center routes\".",
+"The pushed cells stay as they are; the alternatives below have their own names (`_c`), the same devices, ports and",
+"gate lines. The owner decides between them.","",
+"What the compact form changes (`scripts/primitives/nmos/line_array.py`, options `share`, `orient`, `tb`, `ring_gap`,",
+"`lying`; with the options off the builder reproduces the pushed cells exactly, XOR 0 on all nine):","",
+"- **Shared centre buses.** Two lines whose sides face each other get ONE set of Metal2 buses between them, instead",
+"  of one set per line.",
+"- **Tighter buses.** Metal2 buses are 0.38 um wide at 0.28 um space (Via1 land 0.38, M2 0.28 / 0.28), not",
+"  0.50 / 0.40. COMP to the first bus is 0.15 um, the islands are 0.36 um apart (DF.3a_MV), and the outermost bus",
+"  is 0.30 um from the ring.",
+"- **BNC lying** (`nfold_rb_slot_c`): gate length along the line, in a band above the F line's buses. Its source goes",
+"  straight into the ring; gate and drain go to the `vbnc` bus.",
+"- **End dummies:** their D / S nets and total W are as before the re-layout. Their gate is the line's gate net",
+"  wherever a dummy sits on a gate line, and that is still an owner decision.","",
+"Checks per cell, from `python3 scripts/primitives/nmos/run_nmos.py <cell>`: PDK KLayout DRC, PDK KLayout LVS",
+"(combine, check_ports), Magic DRC, netgen, and the negative test (first device W x 0.75 must not match). All six",
+"pass all five. Renders: `render/<cell>_legible.png`, `render/<cell>_abutment.png`.","",
+"| Cell | Before re-layout (um, um2) | Pushed re-layout (um, um2) | Compact alternative | Compact (um, um2) | vs before | What changes |",
+"| --- | --- | --- | --- | --- | --- | --- |"]
+for base, c, what in rows:
+    b=json.load(open(f"{M}/layout/{base}.json")); n=json.load(open(f"{M}/layout/{c}.json"))
+    bw,bh=before[base]; ba=bw*bh
+    s=open(f"{M}/verification/{c}/summary.txt").read()
+    neg=open(f"{M}/verification/{c}/negative/result.txt").read()
+    assert s.count("PASS")==4 and "-> PASS" in neg, c
+    out.append(f"| `{base}` | {bw:.2f} x {bh:.2f}, {ba:.0f} | {b['width']:.2f} x {b['height']:.2f}, {b['area']:.0f} | `{c}` | "
+               f"{n['width']:.2f} x {n['height']:.2f}, **{n['area']:.0f}** | {100*(n['area']/ba-1):+.0f} % | {what} |")
+out+=["","Not built: opening or sharing ring sides with neighbouring cells. Each open side would save the ring",
+"(0.84 um) and its margin to the outline (0.40 um), but the block must then provide the tie-down there.",""]
+open(f"{M}/verification/COMPACT.md","w").write("\n".join(out))
+print("\n".join(out[-14:]))
+EOF
+```
+
+</details>
+
+Adding a short paragraph on the compact cells to the docs generator, then committing and pushing.
+
+*[Regenerate docs, commit and push compact cells (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/doc_nmos.py'
+s=open(p).read()
+old='''Finger counts that differ from the schematics are layout decisions'''
+new='''**Compact alternatives** (`_c`, coordinator and owner, 2026-12-03): `oa_npair_slot_c`, `nfold_rb_slot_c`,
+`nfold_rb_slot_c0`, `ncasc_d2s_pad_c`, `ncasc_s2d_pad_c`, `nab_d2s_pad_c`. Facing lines share ONE set of centre
+buses, the buses are narrower (0.38 / 0.28 um), and BNC lies above the F line. The end dummies return to their old
+D / S nets and total W. Areas before, pushed and compact: `macros/nmos_primitives/verification/COMPACT.md`. The
+owner decides between them; the pushed cells are unchanged.
+
+Finger counts that differ from the schematics are layout decisions'''
+assert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+python3 scripts/primitives/nmos/doc_nmos.py && git add scripts/primitives/nmos/line_array.py scripts/primitives/nmos/nmos_arrays.py scripts/primitives/nmos/doc_nmos.py docs/migration/l1-nmos-arrays/PRIMITIVES.md macros/nmos_primitives/verification/COMPACT.md && for c in oa_npair_slot_c nfold_rb_slot_c nfold_rb_slot_c0 ncasc_d2s_pad_c ncasc_s2d_pad_c nab_d2s_pad_c; do git add macros/nmos_primitives/layout/gds/$c.gds macros/nmos_primitives/layout/$c.json macros/nmos_primitives/netlist/schematic/${c}_* macros/nmos_primitives/verification/$c macros/nmos_primitives/render/${c}*.png; done; git status --short | grep -v "^A \|^M " | head; git diff --cached --stat | tail -2; git commit -q -m "l1-nmos-arrays: compact alternatives for five re-laid-out cells (shared centre buses, BNC lying)
+
+Coordinator: cells 6-9 and oa_npair_slot grew in area; owner: \"ncasc_s2d_pad
+ncasc_d2s_pad: unnecessary duplication of center routes\". New cells, the pushed
+ones unchanged: oa_npair_slot_c 1046 um2, nfold_rb_slot_c 713 (DFLD back) and
+_c0 455 (no DFLD), ncasc_d2s_pad_c 734, ncasc_s2d_pad_c 551, nab_d2s_pad_c 447.
+line_array.py: share (one bus set between facing lines), orient, tb, ring_gap,
+lying devices, Metal1 stub collision resolution; options off = pushed cells
+(XOR 0 on all nine). All six: PDK KLayout DRC/LVS, Magic DRC, netgen, negative
+test pass. Table: macros/nmos_primitives/verification/COMPACT.md.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q -u origin claude/l1-nmos-arrays 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -2 /var/tmp/claude-0/push.err; sleep $((2**i)); done
+```
+
+</details>
+
+*[Set task 6 to completed.  
+Set task 7 to in_progress.  
+Called mcp__claude-code-remote__send_message.  
+Called SendUserFile (6 lines of output).]*
+
+Last step: a RUNLOG entry and the chat log on `sudel_buecher`.
+
+*[Append RUNLOG, refresh chat log, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && cat >> sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-03, about 01:06 to 02:10: compact alternatives, shared centre buses
+
+Coordinator, 01:06: cells 6-9 received but not accepted. All four grew in area, and so did `oa_npair_slot`;
+`nfold_rb_slot`'s upper half was empty. It asked for compact alternatives, without replacing the pushed cells, with
+an area for each; the owner decides. Owner, in this session: "ncasc_s2d_pad ncasc_d2s_pad: unnecessary duplication
+of center routes."
+
+`line_array.py` got new options:
+- `share`: one set of buses between facing lines;
+- `orient`: the orientation of each line;
+- `tb`: COMP to the first bus;
+- `ring_gap`;
+- `lying`: devices with the gate length along the line, in a band beyond the buses of a ring side.
+
+Metal1 stubs that meet in a shared gap are checked for collisions and moved within their island if needed. Two
+first-run DRC errors on `nab_d2s_pad_c` were fixed by that check: V1.2a (two same-net vias 0.03 um apart) and
+M1.2a (same-net stubs 0.14 um apart).
+
+With the options off the builder gives the pushed cells: XOR 0 on all nine.
+
+| Compact cell | um | um2 (before / pushed) |
+| --- | --- | --- |
+| `oa_npair_slot_c` | 59.17 x 17.68 | 1046 (1161 / 1699) |
+| `nfold_rb_slot_c` (BNC lying, DFLD back as end dummies) | 67.48 x 10.57 | 713 (644 / 1280) |
+| `nfold_rb_slot_c0` (without DFLD) | 45.88 x 9.91 | 455 |
+| `ncasc_d2s_pad_c` | 45.76 x 16.04 | 734 (718 / 1295) |
+| `ncasc_s2d_pad_c` | 35.88 x 15.36 | 551 (531 / 995) |
+| `nab_d2s_pad_c` | 33.46 x 13.36 | 447 (590 / 714) |
+
+Compact settings:
+- Metal2 buses 0.38 / 0.28 um;
+- COMP to bus 0.15 um;
+- islands 0.36 um apart;
+- outermost bus to ring 0.30 um;
+- end dummies back to their old D / S nets and total W; the gate stays the line's net.
+
+All six pass PDK KLayout DRC, PDK KLayout LVS, Magic DRC and netgen, and every negative test fails to match, as it
+should (83c92c8b). Table: `macros/nmos_primitives/verification/COMPACT.md`. Reported to the coordinator; renders
+sent to the owner.
+EOF
+CHATLOG_COMPACT_INLINE=1 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl $S/chat.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL claude-opus-5-5 && diff <(sed -n '12,5000p' sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md) <(sed -n '12,5000p' $S/chat.md) | head -3; cp $S/chat.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git add sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (compact alternatives, shared centre buses); chat log updated
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q origin sudel_buecher 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -1 /var/tmp/claude-0/push.err; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done
 ```
 
 </details>
