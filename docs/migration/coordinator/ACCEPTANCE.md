@@ -718,3 +718,8 @@ diffusion, expected to drop out as Latchup_MK under the 1e76e21b rules), then th
 `lu_block.txt` exactly: block LU.3 12.78, LU.4 9.53 um, LU.7 40.6 % / 23.3 %; pad cell 0.84 / 0.84 um; 4851 um2 COMP
 under Latchup_MK (pad driver, IO.1-IO.4, not checked by lu_check). **ACCEPTED, merged.** PEX (05143835) and fail-safe
 deck (bd14eb6c) come along as results files; their acceptance follows with the typical / stress report.
+
+Note 06:10 UTC: the fail-safe results file of bd14eb6c (on migration via 6bc0bb6a) came from a singular operating point:
+8 floating Metal2 islands (36/10 pin boxes of the pad cell, core edge y 348.8..349.8). Its case C I(DVDD) 462.8 uA is
+**superseded**. With l2-output-pad d709fde2 (floating nodes tied through 1 TOhm in the wrapper), case C gives 534.63 uA,
+the same as the 2 Dec extraction. The rerun of fail-safe, typical, stress and I_Q is pending.
