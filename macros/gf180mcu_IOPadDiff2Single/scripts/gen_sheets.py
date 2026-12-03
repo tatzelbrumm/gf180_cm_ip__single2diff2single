@@ -23,7 +23,12 @@ CELLS = [  # file, subckt, {port: dir}
     ('d2s_mpdda_pd.spice', 'd2s_mpdda_pd', dict(a='out', b='out', dabp='inout', dabn='inout')),
     ('gf180mcu_IOPadDiff2Single.spice', 'd2s_sp2k', dict(core='out', pad='inout')),
     ('gf180mcu_IOPadDiff2Single.spice', 'en_delay', dict(en_hvd='out', en_bd='out')),
+    # split (option (c), 2026-12-03): the main file's top cell is the pad part; the drawn sheets of these cells are made by
+    # draw_sheets.py, not here (do not run this generator over them)
     ('gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single', dict(pad='inout')),
+    ('d2s_slot.spice', 'd2s_amp_slot', dict(a='out', b='out')),
+    ('d2s_slot.spice', 'd2s_slot', dict(en_hvd='out', vabp='out', a='out', vcn2='out', b='out', vabn='out')),
+    ('d2s_sys.spice', 'd2s_sys', dict(pad='inout')),
 ]
 SUPPLIES = {'vdd', 'vss', 'vddo', 'vsso', 'dvdd', 'dvss', 'DVDD', 'DVSS', 'VDD', 'VSS'}
 
