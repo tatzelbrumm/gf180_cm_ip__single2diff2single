@@ -630,3 +630,16 @@ gf180mcu_ocd_io.gds; lu_check --per-well: tail wells LU.4 9.53 um / LU.7 6.0 %, 
 and substrate (22.66 / 21.02 um) are pad devices under Latchup_MK (IO.1-IO.4, LATCHUP_PADS.md). Cell 75 x 350 um;
 core-edge pins outn 20.0, outp 25.0, vref 30.0, vbp 36.97, vcm 39.8, x 45.0, y 50.0 (pad-local x, Metal2 to y 350).
 **ACCEPTED**. Merge into migration together with g2-input-pad's split (held for the deck's DUT switch).
+
+## g2-slot: s2d_slot in slot_16 (input pad split, coordinator's net plan 04:35), 2026-12-03 05:15 UTC
+
+`claude/g2-slot` @ 0c4561a9 (merges claude/g2-input-pad 98cbd21c unedited). Rerun:
+`python3 -I scripts/g2slot/check_slot_split.py docs/migration/g2-slot/results/split/gf180_cm_ip__single2diff2single_before_split.spice docs/migration/g2-slot/results/split/slot_16_before_split.spice`:
+PASS, 362 devices, 274 nets, 0 mismatches; one declared difference, s2d_slot's 49 devices on the slot's vdd_5v0 /
+vss_5v0 instead of the ring vdd5v0 / vss5v0 (net plan). Negative test (x / y swapped at XS2D): FAIL, 8 mismatches, rc 1.
+`check_sheets.py`: TOTAL MISMATCHES 0; `check_split.py --sheet`: PASS. `tb_sheets.py tran mode`: 21 instances, 0
+mismatches each; tran gain 0.997001, offset -0.36 mV, vcm 1.1037 V; mode out-vcm 0.0989 / 0.0994 / -0.0994 / 0.0856 V,
+disabled I(vdd_5v0) 0.25 uA. I(vdd_5v0) 98.2 uA (was 43.75 uA: the S2D core moved from the ring to the slot supply;
+g2-slot's slot + ring total 434.021 vs 434.022 uA). Pad pins of slot_16 for the input pad: outn outp vref vbp vcm x y.
+powerup testbench: not yet reported. **ACCEPTED** (powerup to follow). Merge into migration together with the
+g2-input-pad split (held for g1-test-decks' DUT switch).
