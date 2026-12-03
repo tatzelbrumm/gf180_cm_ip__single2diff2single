@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Christoph Maier
 # SPDX-License-Identifier: Apache-2.0
-"""Identity check of the split output pad: flattened d2s_sys == the unsplit pad, device by device, plus exactly the five
-devices the split adds (option (c), docs/migration/l2-output-pad/PARTITION_75UM.md).
+"""Identity check of the split output pad: flattened d2s_sys == the unsplit pad, device by device, strictly 1:1 (cut G7,
+docs/migration/l2-output-pad/PARTITION_75UM.md rev 2; no device added, no net identified).
 
     python3 -I scripts/check_split.py [--sheet]
 
@@ -14,10 +14,9 @@ sheet schematic/xschem/d2s_sys.sch (hierarchical, every sub-sheet netlisted by x
 Both are flattened to primitive devices; the pad cell gf180_cm_io__asig_out and the glue std_inv_2 count as leaf
 devices. Every reference device is mapped to its candidate by instance path (MAP below); per device the model, the sizes
 (w, l, nf, r_width, r_length, c_width, c_length, area, pj, m) and the nets are compared, the nets through ONE net map that
-must be a bijection with the 11 ports mapped to themselves. Two identifications are declared, nothing else:
-  ag  == a        the pass switch XPS splits today's net a into a (slot side) and ag (the OP gates, pad side);
-  en_bdp == en_bd  SB / SABN now take the pad part's local en_bdp instead of en_delay's en_bd.
-The candidate devices left over must be exactly ADDED. Exit status 0 only if everything matches. Standard library only.
+must be a bijection with the 11 ports mapped to themselves. IDENT (declared net identifications) and ADDED (candidate
+devices without a reference) are empty for G7: every candidate device must be mapped. Exit status 0 only if everything
+matches. Standard library only.
 """
 import os, re, subprocess, sys, tempfile
 
@@ -28,14 +27,14 @@ SCH = os.path.join(MAC, 'schematic', 'xschem')
 LEAF = {'gf180_cm_io__asig_out', 'std_inv_2'}
 PRIM = re.compile(r'^(nfet|pfet|ppolyf|cap_|diode_)')
 SIZE = ('w', 'l', 'nf', 'r_width', 'r_length', 'c_width', 'c_length', 'area', 'pj', 'm')
-MOVED = ('XSA', 'XSB', 'XABP', 'XNCA', 'XABN', 'XRP2', 'XRN2', 'XSABP', 'XSABN')
-MAP = [(r'^Xd\.(%s)$' % '|'.join(MOVED), r'Xpad.\1'),        # class-AB control, replica halves, clamps -> pad part
+MOVED = ('XSA', 'XSB')
+MAP = [(r'^Xd\.(%s)$' % '|'.join(MOVED), r'Xpad.\1'),        # output-gate clamps SA / SB -> pad part
        (r'^Xd\.', 'Xslot.Xd.'),                                # the rest of the amplifier -> d2s_amp_slot
        (r'^(Xt|XED)\.', r'Xslot.\1.'),                         # bias tree, en_delay
        (r'^(XI1|XI2|XM\d+|XIEP|XIEN|XPDE\d)$', r'Xslot.\1'),   # level shifter, complement, pull-down on en_3v3
        (r'^(Xpad|XCMA|XCMB)$', r'Xpad.\1'), (r'^(XSPA|XSPB)\.', r'Xpad.\1.')]
-ADDED = {'Xpad.XPIP', 'Xpad.XPIN', 'Xpad.XPDH1', 'Xpad.XPDH2', 'Xpad.XPS'}
-IDENT = {'Xpad.ag': 'a', 'Xpad.en_bdp': 'Xslot.en_bd'}
+ADDED = set()
+IDENT = {}
 PORTS = 'DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b'.split()
 UNIT = {'f': 1e-15, 'p': 1e-12, 'n': 1e-9, 'u': 1e-6, 'm': 1e-3, 'k': 1e3, 'meg': 1e6}
 
@@ -157,8 +156,8 @@ def compare(ref, cand, label):
     left = {p for p, *_ in cand} - used
     if left != ADDED:
         bad.append(f'left-over candidate devices {sorted(left)} != ADDED {sorted(ADDED)}')
-    print(f'{label}: reference {len(ref)} devices, candidate {len(cand)} devices ({len(cand) - len(ADDED)} mapped 1:1 + '
-          f'{len(ADDED)} ADDED: {" ".join(sorted(ADDED))}), nets mapped {len(nmap)}; MISMATCHES {len(bad)}')
+    print(f'{label}: reference {len(ref)} devices, candidate {len(cand)} devices ({len(cand) - len(ADDED)} mapped 1:1, '
+          f'{len(ADDED)} ADDED{(": " + " ".join(sorted(ADDED))) if ADDED else ""}), nets mapped {len(nmap)}; MISMATCHES {len(bad)}')
     for b in bad[:30]:
         print('   ', b)
     return len(bad)

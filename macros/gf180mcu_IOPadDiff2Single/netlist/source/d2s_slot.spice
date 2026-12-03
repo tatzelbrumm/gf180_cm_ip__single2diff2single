@@ -1,15 +1,15 @@
 * SPDX-FileCopyrightText: 2026 Christoph Maier
 * SPDX-License-Identifier: Apache-2.0
-* d2s_slot: SLOT PART of the split output pad (option (c), docs/migration/l2-output-pad/PARTITION_75UM.md): the level
+* d2s_slot: SLOT PART of the split output pad, cut G7 (docs/migration/l2-output-pad/PARTITION_75UM.md rev 2): the level
 * shifter with its input inverters and the pull-down on en_3v3, the complement XIEP / XIEN, the bias tree, en_delay and
-* the amplifier without the devices that moved into the pad part (d2s_amp_slot). Devices and sizes as before (same
+* the amplifier without the output-gate clamps SA / SB (d2s_amp_slot: d2s_mpdda_pd minus XSA XSB; class-AB control
+* ABP NCA ABN with FPL NCL FNL, replica halves RP2 RN2, clamps SABP SABN stay here). Devices and sizes as before (same
 * names). Supplies: vdd / vss = the slot's vdd_5v0 / vss_5v0 (DVDD / DVSS in d2s_sys); vdd3 = the slot's vdd_3v3 (it
-* feeds only XI1 / XI2, which sat on the pad's VDD before). en_3v3_b: port kept, not used (as before). en_bd of en_delay
-* drives nothing now (the pad part makes its own en_bdp from en_hvd).
-* Core-edge ports (to the pad part): en_hvd vfb vabp a vcn2 b vabn.
+* feeds only XI1 / XI2, which sat on the pad's VDD before). en_3v3_b: port kept, not used (as before).
+* Core-edge ports (to the pad part): en_hvd en_bd vfb dabp a dabn b.
 * Includes: units.spice bias_tree_pd.spice gf180mcu_IOPadDiff2Single.spice (en_delay) and the glue std_inv_2 netlist
-.subckt d2s_amp_slot vdd vss vinp vinn vref vfb a b vbp vbn vbpc vbnc vabp vabn vcn2
-+ wab_p=8u wab_n=4u lab=1u lcn=3u lcp=3u wcn=30u wcp=30u wnc=8u
+.subckt d2s_amp_slot vdd vss vinp vinn vref vfb a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hvd en_bd
++ wab_p=8u wab_n=4u wrp2=6.5u wrn2=3.25u lab=1u lcn=3u lcp=3u wcn=30u wcp=30u wnc=8u
 XA x y vinp vref vdd vss vbp d2s_unit_r2
 XB x y vref vinn vdd vss vbp d2s_unit_r2
 XC1 x y vref vfb vdd vss vbp d2s_unit_r2
@@ -24,13 +24,30 @@ XPL pl l2 vdd vdd pfet_06v0 w=24u l=4u nf=4
 XPR pr l2 vdd vdd pfet_06v0 w=24u l=4u nf=4
 XPCL l2 vbpc pl vdd pfet_06v0 w={wcp} l={lcp} nf=2
 XPCR a vbpc pr vdd pfet_06v0 w={wcp} l={lcp} nf=2
-* the copy of the class-AB control in the mirror input branch (FPL / NCL / FNL); ABP / NCA / ABN are in the pad part
+* class-AB control (ABP / ABN) and its copy in the mirror input branch (FPL / FNL).
+* ABP, FPL and RP2 sit in n-wells of their own on their sources: their impact-ionization current then stays inside
+* the a-b branch. ABN and FNL have the NMOS cascodes NCA / NCL on their drains, gate vcn2 (about 3.3 V above vss,
+* from bias_tree_pd, near vdd when the ring is low): at 5.5 V they take about half of a - b off ABN / FNL; at 3.0 V
+* they are in triode and transparent. Without them the NMOS impact-ionization current of ABN (Vds 3.7 V at 5.5 V)
+* is a negative conductance on the high-impedance node a / b that is larger than the cascodes' output conductance:
+* the DC loop gain changes sign above about 4.8 V (found 2026-12-01; gone with alpha0 = alpha1 = 0 in the models).
 XFPL l1 vabp l2 l2 pfet_06v0 w={wab_p} l={lab} nf=1
 XNCL l2 vcn2 ndl vss nfet_06v0 w={wnc} l=1u nf=1
 XFNL ndl vabn l1 vss nfet_06v0 w={3*wab_n} l={lab} nf=3
+XABP b vabp a a pfet_06v0 w={wab_p} l={lab} nf=1
+XNCA a vcn2 nda vss nfet_06v0 w={wnc} l=1u nf=1
+XABN nda vabn b vss nfet_06v0 w={wab_n} l={lab} nf=1
+* upper halves of the class-AB diode stacks (replicas of ABP / ABN)
+XRP2 vabp vabp dabp dabp pfet_06v0 w={wrp2} l={lab} nf=1
+XRN2 vabn vabn dabn vss nfet_06v0 w={wrn2} l={lab} nf=1
+* disable switches
+* output-gate clamps SA / SB and the class-AB clamps SABP / SABN on the DELAYED enable (en_delay in the top cell):
+* released together after the bias tree has settled (with SABP / SABN early, ABN bridges a to the clamped b)
+XSABP vabp en_hvd vdd vdd pfet_06v0 w=1u l=0.7u nf=1
+XSABN vabn en_bd vss vss nfet_06v0 w=1u l=0.7u nf=1
 .ends d2s_amp_slot
 
-.subckt d2s_slot vdd vss vdd3 vinp vinn vref iref en_3v3 en_3v3_b en_hvd vfb vabp a vcn2 b vabn
+.subckt d2s_slot vdd vss vdd3 vinp vinn vref iref en_3v3 en_3v3_b en_hvd en_bd vfb dabp a dabn b
 * level shifter (inputs swapped: its output is en_b), XI1 / XI2 on vdd3, complement XIEP / XIEN, pull-down on en_3v3
 XI1 vdd3 vss en_3v3 ls_inn std_inv_2
 XI2 vdd3 vss ls_inn ls_inp std_inv_2
@@ -48,5 +65,5 @@ XPDE1 en_3v3 en_3v3 pde vss nfet_06v0 w=0.5u l=50u nf=1
 XPDE2 pde en_3v3 vss vss nfet_06v0 w=0.5u l=50u nf=1
 Xt vdd vss iref vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b bias_tree_pd
 XED en_b vbp en_hvd en_bd vdd vss en_delay
-Xd vdd vss vinp vinn vref vfb a b vbp vbn vbpc vbnc vabp vabn vcn2 d2s_amp_slot
+Xd vdd vss vinp vinn vref vfb a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hvd en_bd d2s_amp_slot
 .ends d2s_slot

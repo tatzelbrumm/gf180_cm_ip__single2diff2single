@@ -17,7 +17,7 @@ The other sheets are written out here in full. The pad cell's symbol and sheet a
 on the xschemrc path; no local copy, so that both pads resolve the same file in the project top); the top-level symbol, en_delay.sym and std_inv_2.sym stay as gen_sheets.py made them
 (the top-level symbol is placed by the testbenches and the CACE templates).
 
-Split (option (c), 2026-12-03): gf180mcu_IOPadDiff2Single is now the PAD PART (padpart()); d2s_slot (top(split=True))
+Split (cut G7, owner 2026-12-03): gf180mcu_IOPadDiff2Single is now the PAD PART (padpart()); d2s_slot (top(split=True))
 with d2s_amp_slot (d2s_mpdda_pd pruned) is the slot part; d2s_sys joins both. The unsplit pad: cell 'unsplit' (top()),
 written to ../schematic/xschem_unsplit/ with its symbol there.
 
@@ -77,10 +77,6 @@ class Sheet:
     def dio(self, name, model, x, y, rot=0, flip=0, r_w='1u', r_l='1u'):
         self.o.append('C {symbols/%s.sym} %d %d %d %d {name=%s model=%s r_w=%s r_l=%s m=1}' % (
             model, x, y, rot, flip, name, model, r_w, r_l))
-
-    def box(self, x1, y1, x2, y2):
-        """A dashed frame (graphics only)."""
-        self.o.append('B 4 %d %d %d %d {dash=5 fill=false}' % (x1, y1, x2, y2))
 
     def inst(self, sym, name, x, y, rot=0, flip=0):
         self.o.append('C {%s.sym} %d %d %d %d {name=%s}' % (sym, x, y, rot, flip, name))
@@ -540,13 +536,13 @@ def top(split=False):
                '(verification/sim/results/POWERUP_LS.md: without a keeper ls_s1n can be left undriven when VDD is lost first).',
                SRC % ('unsplit/gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single')])
     if split:
-        s = Sheet('d2s_slot: SLOT PART of the split output pad (option (c)): enable, level shifter, bias tree, en_delay, amplifier d2s_amp_slot',
-                  ['Everything of the unsplit pad (schematic/xschem_unsplit) except the pad part: the pad cell, CMA / CMB with XSPA / XSPB, SA SB ABP NCA ABN RP2 RN2 SABP SABN.',
+        s = Sheet('d2s_slot: SLOT PART of the split output pad (cut G7): enable, level shifter, bias tree, en_delay, amplifier d2s_amp_slot',
+                  ['Everything of the unsplit pad (schematic/xschem_unsplit) except the pad part: the pad cell, CMA / CMB with XSPA / XSPB, and the output-gate clamps SA / SB.',
                    'Supplies: vdd / vss = the slot\'s vdd_5v0 / vss_5v0 (DVDD / DVSS in d2s_sys), vdd3 = vdd_3v3 (only XI1 / XI2, on the pad\'s VDD before the split).',
                    'Enable (top left): XPDE1 / XPDE2 pull en_3v3 down (disabled when low or floating; en_3v3_b is a port, not used inside). XI1 / XI2 (std_inv_2) feed the level shifter',
-                   '(XM1 .. XM10, inputs SWAPPED: its output is en_b, its power-up state with vdd3 off means disabled). XIEP / XIEN make en_hv; XED (en_delay) makes en_hvd (to the pad part).',
-                   'en_bd of XED drives nothing now (the pad part makes its own en_bdp = not en_hvd). No keepers (owner, 2026-12-03): enable 0 while the supplies change,',
-                   'vdd_3v3 on before vdd_5v0, vdd_5v0 off before vdd_3v3. Core-edge outputs (right) to the pad part: en_hvd vfb vabp a vcn2 b vabn (vfb comes back from the pad).',
+                   '(XM1 .. XM10, inputs SWAPPED: its output is en_b, its power-up state with vdd3 off means disabled). XIEP / XIEN make en_hv; XED (en_delay) makes en_hvd / en_bd',
+                   '(the clamps SABP / SABN in Xd here, SA / SB in the pad part). Owner\'s rule (G7 is fail-safe only under it): the slot\'s vdd_5v0 is on whenever DVDD is up;',
+                   'no keepers: enable 0 while the supplies change, vdd_3v3 on before vdd_5v0, vdd_5v0 off before vdd_3v3. Core-edge ports (right): en_hvd en_bd vfb dabp a dabn b.',
                    SRC % ('d2s_slot.spice', 'd2s_slot')])
     s.top = -1060
     N, P = 'nfet_06v0', 'pfet_06v0'
@@ -641,16 +637,15 @@ def top(split=False):
     s.lab(1280, -640, 'DVDD', 1)
     s.w((1280, -500), (1280, -480), net='DVSS')
     s.lab(1280, -480, 'DVSS', 1)
-    if split:   # en_hvd to the pad part; en_bd drives nothing (the pad part makes en_bdp)
-        s.w((1420, -570), (2100, -570), net='en_hvd')
+    s.w((1420, -570), (1470, -570), (1470, -460), (1520, -460), net='en_hvd')
+    s.w((1420, -550), (1450, -550), (1450, -440), (1520, -440), net='en_bd')
+    s.lab(1490, -460, 'en_hvd', 1, wire=True)
+    s.lab(1490, -440, 'en_bd', 1, wire=True)
+    if split:   # en_hvd / en_bd also to the pad part (SA / SB)
+        s.w((1470, -570), (2100, -570), net='en_hvd')
         s.pin('opin', 2100, -570, 'en_hvd')
-        s.w((1420, -550), (1460, -550), net='en_bd')
-        s.lab(1460, -550, 'en_bd', 1)
-    else:
-        s.w((1420, -570), (1470, -570), (1470, -460), (1520, -460), net='en_hvd')
-        s.w((1420, -550), (1450, -550), (1450, -440), (1520, -440), net='en_bd')
-        s.lab(1490, -460, 'en_hvd', 1, wire=True)
-        s.lab(1490, -440, 'en_bd', 1, wire=True)
+        s.w((1450, -550), (2100, -550), net='en_bd')
+        s.pin('opin', 2100, -550, 'en_bd')
     # ---- amplifier Xd (d2s_mpdda_pd; split: d2s_amp_slot, the same symbol without the moved devices' pins)
     s.inst('d2s_amp_slot' if split else 'd2s_mpdda_pd', 'Xd', 1700, -400)
     s.w((60, -340), (1480, -340), (1480, -420), (1520, -420), net='vinp')
@@ -678,11 +673,8 @@ def top(split=False):
         s.w((1500, y), (x, y), (x, -300), net=n)
     for y, n in ((-170, 'vbp'), (-150, 'vbpc'), (-130, 'vabp'), (-110, 'vabn'), (-90, 'vbnc'), (-70, 'vbn'), (-50, 'vcn2')):
         s.lab(1560, y, n, 1, wire=True)
-    if split:   # core-edge outputs to the pad part (right edge); vfb comes back from the pad
-        for (x, y, n) in ((1680, -130, 'vabp'), (1720, -110, 'vabn'), (1700, -50, 'vcn2')):
-            s.w((x, y), (2100, y), net=n)
-            s.pin('opin', 2100, y, n)
-        for y, n, k in ((-440, 'a', 'opin'), (-400, 'vfb', 'ipin'), (-360, 'b', 'opin')):
+    if split:   # core-edge outputs to the pad part (right edge); vfb comes back from the pad, dabp / dabn are the replica legs
+        for y, n, k in ((-460, 'dabp', 'iopin'), (-440, 'a', 'opin'), (-400, 'vfb', 'ipin'), (-360, 'b', 'opin'), (-340, 'dabn', 'iopin')):
             s.w((1880, y), (2100, y), net=n)
             s.pin(k, 2100, y, n, 1 if k == 'ipin' else 0)
         import re
@@ -748,7 +740,8 @@ def top(split=False):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# The split (option (c), coordinator GO 2026-12-03; docs/migration/l2-output-pad/PARTITION_75UM.md): pad part
+# The split, cut G7 (owner 2026-12-03 13:42 UTC: "Rule, for now."; docs/migration/l2-output-pad/PARTITION_75UM.md rev 2,
+# "Cells and sheets (G7)"; option (c) is in the git history only): pad part
 # gf180mcu_IOPadDiff2Single (the cell in the 75 um pad frame), slot part d2s_slot (with d2s_amp_slot), wrapper d2s_sys.
 # The unsplit pad sheet and symbol are kept in schematic/xschem_unsplit (top(), netlist/source/unsplit/).
 UNSPLIT = os.path.join(os.path.dirname(OUT.rstrip('/')), 'xschem_unsplit')
@@ -780,7 +773,7 @@ def place(x0, y0, rot, flip, px, py):
 def prune(s, drop_inst, drop_nets):
     """Remove the instances named in drop_inst, the pins / labels of drop_nets, then the wires left dangling: a wire end
     that touches no pin of a remaining device or port, no other wire end and no other wire is cut back to the last point
-    where something attaches (removed if nothing does); repeated until stable. Labels left off every wire go too."""
+    where something attaches (removed if nothing does); repeated until stable. Labels of kept nets anchor wires."""
     import re
     head, body = s.o[:6], s.o[6:]
     insts, wires, other = [], [], []
@@ -804,7 +797,9 @@ def prune(s, drop_inst, drop_nets):
             wires.append([(round(float(m.group(1))), round(float(m.group(2)))), (round(float(m.group(3))), round(float(m.group(4)))), m.group(5)])
             continue
         other.append(l)
-    anchors = {p for l, islab, pins in insts if not islab for p in pins}
+    # every remaining instance pin anchors a wire end, labels included (a label names the net there: a stub that ends in
+    # a label of a kept net is a real connection)
+    anchors = {p for l, islab, pins in insts for p in pins}
 
     def on(p, w):   # p strictly inside segment w
         (x1, y1), (x2, y2) = w[0], w[1]
@@ -838,158 +833,76 @@ def prune(s, drop_inst, drop_nets):
     return s
 
 
-MOVED = ('SA', 'SB', 'ABP', 'NCA', 'ABN', 'RP2', 'RN2', 'SABP', 'SABN')
+MOVED = ('SA', 'SB')
 
 
 def d2s_amp_slot():
-    """d2s_mpdda_pd as drawn, without the nine devices that moved into the pad part and their wires (pruned)."""
+    """d2s_mpdda_pd as drawn, without the output-gate clamps SA / SB (moved into the pad part) and their wires (pruned)."""
     s = d2s_mpdda_pd(save=False)
-    s.title = 'd2s_amp_slot: the amplifier in the slot (split, option (c)): d2s_mpdda_pd without the devices that moved into the pad part'
+    s.title = 'd2s_amp_slot: the amplifier in the slot (split, cut G7): d2s_mpdda_pd without the output-gate clamps SA / SB'
     s.notes = ['[1] units A: vinp - vref, B: vref - vinn, C1 = C2: vref - vfb -> with vfb on the pad: pad - vref = (vinp - vinn) / 2.',
-               '[2] fold: sinks SX / SY (vbn), cascodes CX / CY (vbnc); CY drives b. [3] mirror PL / PCL -> PR / PCR, PCR drives a (cascode gates vbpc).',
-               '[5] FPL / NCL / FNL: the copy of the class-AB control in the mirror input branch (vabp, vcn2, vabn).',
-               'Moved into the pad part (gf180mcu_IOPadDiff2Single): ABP NCA ABN (class-AB control between a and b), RP2 RN2 (replica halves), SA SB SABP SABN (clamps).',
-               'Placement and wires: those of d2s_mpdda_pd.sch (scripts/draw_sheets.py prune()); a / b / vabp / vabn / vcn2 are ports to the pad part.',
+               '[2] fold: sinks SX / SY (vbn), cascodes CX / CY (vbnc). [3] mirror PL / PCL -> PR / PCR into a (cascode gates vbpc).',
+               '[4] class-AB control ABP (vabp) / ABN (vabn) between a and b, NCA (vcn2) on the drain of ABN; [5] FPL / NCL / FNL: its copy in the mirror input branch.',
+               '[8] RP2 / RN2: upper halves of the class-AB diode stacks (sources dabp / dabn on the replica legs RP1 / RN1 in the pad part).',
+               '[E] clamps SABP vabp -> vdd (en_hvd), SABN vabn -> vss (en_bd). Moved into the pad part: SA (a -> DVDD) and SB (b -> DVSS).',
+               'Placement and wires: those of d2s_mpdda_pd.sch (scripts/draw_sheets.py prune()); a / b / dabp / dabn / en_hvd / en_bd are ports to the pad part.',
                SRC % ('d2s_slot.spice', 'd2s_amp_slot')]
-    prune(s, set(MOVED), {'vddo', 'vsso', 'dabp', 'dabn', 'en_hv', 'en_b', 'en_hvd', 'en_bd', 'nda'})
+    prune(s, set(MOVED), {'vddo', 'vsso', 'en_hv', 'en_b'})
     s.save('d2s_amp_slot')
 
 
 def padpart():
-    """The pad part: the pad cell with CMA / CMB and their 2 kOhm stages (right, as in the unsplit sheet), the class-AB
-    control ABP / NCA / ABN between the gate rails ag (top) and b (bottom), the clamps SA / SB, the replica halves RP2 /
-    RN2 with their clamps SABP / SABN (left), and the five ADDED devices (XPIP / XPIN, XPDH1 / XPDH2, XPS)."""
-    s = Sheet('gf180mcu_IOPadDiff2Single (split, option (c)): the PAD PART, in the 75 x 350 um pad frame (gf180_cm_io__asig_out)',
-              ['Pad cell Xpad (10 PMOS fingers on ag, 6 NMOS fingers on b, replica legs prep -> dabp / nrep -> dabn, pad resistors and diodes; ana = vfb, back to the slot).',
-               'CMA ag -> pa and CMB pb -> b (cap_nmos_06v0_b 20u x 20u) behind the 2 kOhm stages XSPA / XSPB. Class-AB control ABP (vabp) / NCA (vcn2) + ABN (vabn) between ag and b;',
-               'RP2 / RN2: upper halves of the class-AB diode stacks (on the replica legs). Clamps: SA ag -> DVDD and SABP vabp -> DVDD on en_hvd; SB b -> DVSS and SABN vabn -> DVSS on en_bdp.',
-               'ADDED by the split (5 devices; remove them to undo it, G7 alternative): XPIP / XPIN (2 / 1 um) make en_bdp = not en_hvd locally (was en_bd of en_delay);',
-               'XPDH1 / XPDH2 (0.5 / 30 um, in series; L 30 so that it fits the pad) pull en_hvd low while the slot is unpowered (enabled: 1.7 / 6.1 uA at 3.0 / 5.5 V, tt 27 C); XPS (8 / 0.7 um, gate en_bdp, body DVDD) passes a (slot) -> ag (OP gates), open when disabled.',
-               'Without them: ag = a, SB / SABN gates on en_bd (a port again). scripts/check_split.py: d2s_sys = the unsplit pad + exactly these five.',
-               'No keepers (owner, 2026-12-03): enable 0 while the supplies change; vdd_3v3 on before vdd_5v0, vdd_5v0 off before vdd_3v3. Core-edge pins at pad x 26 .. 56 um: en_hvd vfb vabp a vcn2 b vabn.',
+    """The pad part (cut G7): the pad cell with CMA / CMB and their 2 kOhm stages (right, as in the unsplit sheet) and the
+    output-gate clamps SA / SB; core-edge pins on the left in the pad-edge order."""
+    s = Sheet('gf180mcu_IOPadDiff2Single (split, cut G7): the PAD PART, in the 75 x 350 um pad frame (gf180_cm_io__asig_out)',
+              ['Pad cell Xpad (10 PMOS fingers on a, 6 NMOS fingers on b, replica legs prep -> dabp / nrep -> dabn, pad resistors and diodes; ana = vfb, back to the slot).',
+               'CMA a -> pa and CMB pb -> b (cap_nmos_06v0_b 20u x 20u) behind the 2 kOhm stages XSPA / XSPB. Clamps: SA a -> DVDD on en_hvd, SB b -> DVSS on en_bd (both from the slot).',
+               'No device added: flattened d2s_sys = the unsplit pad 1:1 (scripts/check_split.py). The rest of the amplifier is in d2s_slot.',
+               'Owner\'s rule (G7 is fail-safe only under it): the slot\'s vdd_5v0 is on whenever DVDD is up. No keepers: enable 0 while the supplies change,',
+               'vdd_3v3 on before vdd_5v0, vdd_5v0 off before vdd_3v3. Core-edge pins at pad x 26 .. 56 um: en_hvd en_bd vfb dabp a dabn b.',
                SRC2 % ('gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single')])
     s.top = -1060
     N, P = 'nfet_06v0', 'pfet_06v0'
     # ---- ports: supplies, the core-edge pins (left, in the pad-edge order), pad (right)
     s.pin('iopin', 60, -1000, 'DVDD', 1)
     s.pin('iopin', 60, -960, 'VDD', 1)
-    for y, n in ((-880, 'en_hvd'), (-840, 'vfb'), (-800, 'vabp'), (-760, 'a'), (-720, 'vcn2'), (-680, 'b'), (-640, 'vabn')):
-        s.pin('iopin' if n == 'vfb' else 'ipin', 60, y, n, 1 if n == 'vfb' else 0)
+    for y, n in ((-880, 'en_hvd'), (-840, 'en_bd'), (-800, 'vfb'), (-760, 'dabp'), (-720, 'a'), (-680, 'dabn'), (-640, 'b')):
+        s.pin('ipin' if n in ('en_hvd', 'en_bd', 'a', 'b') else 'iopin', 60, y, n, 0 if n in ('en_hvd', 'en_bd', 'a', 'b') else 1)
     s.pin('iopin', 60, 20, 'VSS', 1)
     s.pin('iopin', 60, 60, 'DVSS', 1)
     s.pin('iopin', 2700, -420, 'pad')
     s.w((60, -1000), (2320, -1000), net='DVDD')
     s.w((60, 60), (2320, 60), net='DVSS')
-    s.w((60, -960), (120, -960), net='VDD')
-    s.lab(120, -960, 'VDD', 1)
-    s.w((60, 20), (120, 20), net='VSS')
-    s.lab(120, 20, 'VSS', 1)
-    s.w((60, -840), (120, -840), net='vfb')
-    s.lab(120, -840, 'vfb', 1)
-    s.w((60, -880), (1620, -880), (1620, -830), net='en_hvd')
-    s.w((60, -800), (300, -800), (300, -380), (1280, -380), net='vabp')
-    s.w((60, -760), (840, -760), (840, -560), (910, -560), net='a')
-    s.w((60, -720), (1460, -720), (1460, -460), (1480, -460), net='vcn2')
-    s.w((60, -680), (1000, -680), (1000, -200), (2040, -200), (2040, -470), (2120, -470), net='b')
-    s.w((60, -640), (260, -640), (260, -320), (1480, -320), net='vabn')
-    s.lab(1100, -380, 'vabp', 1, wire=True)
-    s.lab(1100, -320, 'vabn', 1, wire=True)
-    s.lab(1240, -720, 'vcn2', 1, wire=True)
-    s.lab(1200, -200, 'b', 1, wire=True)
-    # ---- replica halves and their clamps (left): RP2 / SABP on vabp, RN2 / SABN on vabn
-    s.mos('RP2', P, 400, -460, W='6.5u', L='1u')
-    s.w((420, -430), (420, -380), net='vabp')
-    s.w((380, -460), (360, -460), (360, -410), (420, -410), net='vabp')
-    s.w((420, -490), (420, -520), net='dabp')
-    s.lab(420, -520, 'dabp', 1)
-    s.w((420, -460), (450, -460), (450, -505), (420, -505), net='dabp')
-    s.mos('SABP', P, 560, -460, W='1u', L='0.7u')
-    s.w((580, -430), (580, -380), net='vabp')
-    s.w((580, -490), (580, -520), net='DVDD')
-    s.lab(580, -520, 'DVDD', 1)
-    s.w((580, -460), (610, -460), (610, -505), (580, -505), net='DVDD')
-    s.w((540, -460), (480, -460), (480, -880), net='en_hvd')
-    s.mos('RN2', N, 400, -260, W='3.25u', L='1u')
-    s.w((420, -290), (420, -320), net='vabn')
-    s.w((380, -260), (360, -260), (360, -305), (420, -305), net='vabn')
-    s.w((420, -230), (420, -200), net='dabn')
-    s.lab(420, -200, 'dabn', 1)
-    s.w((420, -260), (450, -260), net='DVSS')
-    s.lab(450, -260, 'DVSS', 1)
-    s.mos('SABN', N, 560, -260, W='1u', L='0.7u')
-    s.w((580, -290), (580, -320), net='vabn')
-    s.w((580, -230), (580, -200), (610, -200), net='DVSS')
-    s.w((580, -260), (610, -260), (610, -200), net='DVSS')
-    s.lab(610, -200, 'DVSS', 1)
-    s.w((540, -260), (480, -260), (480, -140), net='en_bdp')
-    # ---- ADDED: XPIP / XPIN (en_bdp = not en_hvd), XPS (a -> ag, gate en_bdp), XPDH1 / XPDH2 (pull-down on en_hvd)
-    s.box(690, -670, 990, -470)
-    s.text('ADDED', 880, -662, 0.3)
-    s.mos('PIP', P, 760, -600, W='2u', L='0.7u')
-    s.mos('PIN', N, 760, -480, W='1u', L='0.7u')
-    s.w((780, -630), (780, -660), net='DVDD')
-    s.lab(780, -660, 'DVDD', 1)
-    s.w((780, -600), (810, -600), (810, -650), (780, -650), net='DVDD')
-    s.w((780, -450), (780, -420), net='DVSS')
-    s.lab(780, -420, 'DVSS', 1)
-    s.w((780, -480), (810, -480), (810, -430), (780, -430), net='DVSS')
-    s.w((740, -600), (720, -600), (720, -480), (740, -480), net='en_hvd')
-    s.w((720, -880), (720, -600), net='en_hvd')
-    s.w((780, -570), (780, -510), net='en_bdp')
-    s.w((780, -540), (860, -540), (860, -140), net='en_bdp')
-    s.lab(860, -260, 'en_bdp', 1, wire=True)
-    s.w((860, -500), (940, -500), (940, -520), net='en_bdp')
-    s.w((480, -140), (1680, -140), net='en_bdp')
-    s.mos('PS', P, 940, -540, rot=1, flip=1, W='8u', L='0.7u')
-    s.w((940, -560), (940, -580), (970, -580), (970, -620), net='DVDD')
-    s.lab(970, -620, 'DVDD', 1)
-    s.box(1530, -860, 1700, -600)
-    s.text('ADDED', 1540, -910, 0.3)
-    s.mos('PDH1', N, 1600, -800, W='0.5u', L='30u')   # L 30, not 50: fits the 75 um pad (l2-output-pad FLOORPLAN_SPLIT.md)
-    s.mos('PDH2', N, 1600, -680, W='0.5u', L='30u')
-    s.w((1580, -800), (1560, -800), (1560, -850), (1620, -850), net='en_hvd')
-    s.w((1580, -680), (1560, -680), (1560, -800), net='en_hvd')
-    s.w((1620, -770), (1620, -710), net='pdh')
-    s.lab(1620, -740, 'pdh', 1, wire=True)
-    s.w((1620, -650), (1620, -620), (1650, -620), net='DVSS')
-    s.w((1620, -800), (1650, -800), (1650, -620), net='DVSS')
-    s.w((1620, -680), (1650, -680), net='DVSS')
-    s.lab(1650, -620, 'DVSS', 1)
-    # ---- class-AB control and clamps between the gate rails ag (y -560) and b (y -200)
-    s.w((970, -560), (2060, -560), (2060, -310), (2120, -310), net='ag')
-    s.lab(1200, -560, 'ag', 1, wire=True)
-    s.mos('SA', P, 1100, -640, W='2u', L='0.7u')
-    s.w((1120, -610), (1120, -560), net='ag')
-    s.w((1120, -670), (1120, -700), net='DVDD')
-    s.lab(1120, -700, 'DVDD', 1)
-    s.w((1120, -640), (1150, -640), (1150, -690), (1120, -690), net='DVDD')
-    s.w((1080, -640), (1060, -640), (1060, -880), net='en_hvd')
-    s.mos('ABP', P, 1300, -380, W='8u', L='1u')
-    s.w((1320, -410), (1320, -560), net='ag')
-    s.w((1320, -380), (1350, -380), (1350, -470), (1320, -470), net='ag')
-    s.w((1320, -350), (1320, -200), net='b')
-    s.mos('NCA', N, 1500, -460, W='8u', L='1u')
-    s.w((1520, -490), (1520, -560), net='ag')
-    s.w((1520, -430), (1520, -350), net='nda')
-    s.lab(1520, -390, 'nda', 1, wire=True)
-    s.w((1520, -460), (1550, -460), net='DVSS')
-    s.lab(1550, -460, 'DVSS', 1)
-    s.mos('ABN', N, 1500, -320, W='4u', L='1u')
-    s.w((1520, -290), (1520, -200), net='b')
-    s.w((1520, -320), (1550, -320), net='DVSS')
-    s.lab(1550, -320, 'DVSS', 1)
-    s.mos('SB', N, 1700, -140, W='2u', L='0.7u')
-    s.w((1720, -170), (1720, -200), net='b')
-    s.w((1720, -110), (1720, 60), net='DVSS')
-    s.w((1720, -140), (1750, -140), (1750, -90), (1720, -90), net='DVSS')
-    # ---- output stage: the pad cell Xpad; gate buses b (ng*) and ag (pg*) on its left (as in the unsplit sheet)
+    for y, n in ((-960, 'VDD'), (20, 'VSS'), (-800, 'vfb'), (-760, 'dabp'), (-680, 'dabn')):
+        s.w((60, y), (120, y), net=n)
+        s.lab(120, y, n, 1)
+    s.w((60, -880), (1760, -880), (1760, -780), (1780, -780), net='en_hvd')
+    s.w((60, -840), (1660, -840), (1660, -580), (1680, -580), net='en_bd')
+    s.w((60, -720), (2040, -720), (2040, -310), (2120, -310), net='a')
+    s.w((60, -640), (2000, -640), (2000, -470), (2120, -470), net='b')
+    s.lab(1200, -880, 'en_hvd', 1, wire=True)
+    s.lab(1200, -840, 'en_bd', 1, wire=True)
+    s.lab(1200, -720, 'a', 1, wire=True)
+    s.lab(1200, -640, 'b', 1, wire=True)
+    # ---- output-gate clamps: SA (a -> DVDD, gate en_hvd), SB (b -> DVSS, gate en_bd)
+    s.mos('SA', P, 1800, -780, W='2u', L='0.7u')
+    s.w((1820, -750), (1820, -720), net='a')
+    s.w((1820, -810), (1820, -900), net='DVDD')
+    s.lab(1820, -900, 'DVDD', 1)
+    s.w((1820, -780), (1850, -780), (1850, -830), (1820, -830), net='DVDD')
+    s.mos('SB', N, 1700, -580, W='2u', L='0.7u')
+    s.w((1720, -610), (1720, -640), net='b')
+    s.w((1720, -550), (1720, -520), net='DVSS')
+    s.lab(1720, -520, 'DVSS', 1)
+    s.w((1720, -580), (1750, -580), (1750, -530), (1720, -530), net='DVSS')
+    # ---- output stage: the pad cell Xpad; gate buses b (ng*) and a (pg*) on its left (as in the unsplit sheet)
     s.inst('gf180_cm_io__asig_out', 'Xpad', 2300, -400)
     for y in (-540, -520, -480, -460, -440, -420):
         s.w((2160, y), (2120, y), net='b')
     for y in (-400, -380, -360, -320, -300, -280, -260):
-        s.w((2160, y), (2120, y), net='ag')
+        s.w((2160, y), (2120, y), net='a')
     s.w((2120, -760), (2120, -420), net='b')
-    s.w((2120, -400), (2120, -40), net='ag')
+    s.w((2120, -400), (2120, -40), net='a')
     s.w((2160, -500), (2080, -500), net='dabn')
     s.lab(2080, -500, 'dabn', 0)
     s.w((2160, -340), (2080, -340), net='dabp')
@@ -1004,7 +917,7 @@ def padpart():
     s.lab(2260, -200, 'DVSS', 0)
     s.w((2340, -220), (2340, -200), net='VSS')
     s.lab(2340, -200, 'VSS', 1)
-    # ---- pad trunk, Miller capacitors behind their 2 kOhm stages (CMB on b above, CMA on ag below)
+    # ---- pad trunk, Miller capacitors behind their 2 kOhm stages (CMB on b above, CMA on a below)
     s.w((2440, -420), (2500, -420), net='pad')
     s.w((2500, -420), (2700, -420), net='pad')
     s.w((2500, -760), (2500, -40), net='pad')
@@ -1018,7 +931,7 @@ def padpart():
     s.w((2320, -680), (2320, -660), net='DVSS')
     s.lab(2320, -660, 'DVSS', 1)
     s.cap('CMA', 2200, -40, 3, 0, W='20u', L='20u')
-    s.w((2120, -40), (2170, -40), net='ag')
+    s.w((2120, -40), (2170, -40), net='a')
     s.inst('d2s_sp2k', 'XSPA', 2320, -40, 0, 1)
     s.w((2230, -40), (2240, -40), net='pa')
     s.lab(2240, -40, 'pa', 0, wire=True)
@@ -1039,12 +952,12 @@ def d2s_sys():
     s = Sheet('d2s_sys: the split output pad = slot part d2s_slot (Xslot) + pad part gf180mcu_IOPadDiff2Single (Xpad), the 11 pins of the unsplit pad',
               ['For simulation and the deck only (the project top places the two parts itself: Xpad in the pad frame, Xslot = XD2S in slot_16).',
                'Pins as the unsplit gf180mcu_IOPadDiff2Single (same symbol geometry): DVDD / DVSS = vdd_5v0 / vss_5v0 (slot vdd / vss), VDD = vdd_3v3 (slot vdd3), en_3v3 / en_3v3_b as in the deck.',
-               'scripts/check_split.py --sheet: flattened d2s_sys = the unsplit pad + the five devices the split adds (XPIP XPIN XPDH1 XPDH2 XPS in Xpad).',
+               'scripts/check_split.py --sheet: flattened d2s_sys = the unsplit pad, device by device, 1:1 (cut G7, no device added).',
                SRC2 % ('d2s_sys.spice', 'd2s_sys')])
     s.top = -400
     s.inst('d2s_slot', 'Xslot', 400, 0)
     s.inst('gf180mcu_IOPadDiff2Single', 'Xpad', 840, 0, 0, 0)
-    for i, n in enumerate(('en_hvd', 'vfb', 'vabp', 'a', 'vcn2', 'b', 'vabn')):
+    for i, n in enumerate(CORE):
         y = -120 + 40 * i
         s.w((580, y), (660, y), net=n)
         s.lab(620, y, n, 1, wire=True)
@@ -1095,7 +1008,7 @@ def box_sym(cell, fn, box, pins, notes=()):
     print('wrote', cell + '.sym')
 
 
-CORE = ('en_hvd', 'vfb', 'vabp', 'a', 'vcn2', 'b', 'vabn')
+CORE = ('en_hvd', 'en_bd', 'vfb', 'dabp', 'a', 'dabn', 'b')   # cut G7, pad-edge order
 
 
 def split_syms():
@@ -1103,21 +1016,21 @@ def split_syms():
     right, at the same heights, so that d2s_sys wires them straight), d2s_amp_slot (d2s_mpdda_pd.sym without the moved
     devices' pins), d2s_sys (the unsplit pad's symbol, same pins and places, so a testbench only renames the symbol)."""
     import re
-    cdir = {'en_hvd': 'in', 'vfb': 'out', 'vabp': 'in', 'a': 'in', 'vcn2': 'in', 'b': 'in', 'vabn': 'in'}
+    cdir = {'en_hvd': 'in', 'en_bd': 'in', 'vfb': 'out', 'dabp': 'inout', 'a': 'in', 'dabn': 'inout', 'b': 'in'}
     pins = {n: (-180, -120 + 40 * i, cdir[n]) for i, n in enumerate(CORE)}
     pins.update(DVDD=(-40, -180, 'inout'), VDD=(40, -180, 'inout'), DVSS=(-40, 180, 'inout'), VSS=(40, 180, 'inout'),
                 pad=(180, 0, 'inout'))
     box_sym('gf180mcu_IOPadDiff2Single', 'gf180mcu_IOPadDiff2Single.spice', (-160, -160, 160, 160), pins,
-            ['pad part (split, (c))', 'output stage, CMA / CMB,', 'class-AB control, clamps,', '+ 5 ADDED'])
-    sdir = {'en_hvd': 'out', 'vfb': 'in', 'vabp': 'out', 'a': 'out', 'vcn2': 'out', 'b': 'out', 'vabn': 'out'}
+            ['pad part (split, G7)', 'output stage, CMA / CMB,', 'clamps SA / SB'])
+    sdir = {'en_hvd': 'out', 'en_bd': 'out', 'vfb': 'in', 'dabp': 'inout', 'a': 'out', 'dabn': 'inout', 'b': 'out'}
     pins = {n: (180, -120 + 40 * i, sdir[n]) for i, n in enumerate(CORE)}
     for i, n in enumerate(('vinp', 'vinn', 'vref', 'iref', 'en_3v3', 'en_3v3_b')):
         pins[n] = (-180, -100 + 40 * i, 'inout' if n == 'iref' else 'in')
     pins.update(vdd=(-40, -180, 'inout'), vdd3=(40, -180, 'inout'), vss=(-40, 180, 'inout'))
     box_sym('d2s_slot', 'd2s_slot.spice', (-160, -160, 160, 160), pins,
-            ['slot part (split, (c))', 'enable, level shifter,', 'bias, en_delay,', 'amplifier'])
+            ['slot part (split, G7)', 'enable, level shifter,', 'bias, en_delay,', 'amplifier'])
     # d2s_amp_slot: d2s_mpdda_pd.sym minus the pins of the moved devices
-    gone = ('vddo', 'vsso', 'dabp', 'dabn', 'en_hv', 'en_b', 'en_hvd', 'en_bd')
+    gone = ('vddo', 'vsso', 'en_hv', 'en_b')
     t = open(os.path.join(OUT, 'd2s_mpdda_pd.sym')).read().splitlines()
     ctr = {}
     for l in t:
@@ -1131,8 +1044,6 @@ def split_syms():
         if m and {(float(m.group(1)), float(m.group(2))), (float(m.group(3)), float(m.group(4)))} & dead:
             continue
         if re.match(r'^B 5 .*name=(%s) ' % '|'.join(gone), l) or re.match(r'^T \{(%s)\}' % '|'.join(gone), l):
-            continue
-        if l.startswith('A 4 -165 -40 '):   # the bubble of en_bd
             continue
         out.append(l.replace('gates a / b of the output devices; vfb = the pad', 'a / b to the pad part; vfb = the pad'))
     ports, _ = G.parse('d2s_slot.spice', 'd2s_amp_slot')
