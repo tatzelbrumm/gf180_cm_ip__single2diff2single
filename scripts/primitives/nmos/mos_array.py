@@ -108,6 +108,7 @@ class ArraySpec:
     model: str = None              # device name; default nfet_06v0 / pfet_06v0
     alternate: bool = True         # rows 1, 3, ... mirrored ("down")
     strap_sp: float = 0.40         # space between the Metal1 straps in the east gap (>= M1.2a 0.23), um
+    taps_after: list = field(default_factory=list)   # P+ substrate tap strips after these rows (LU.3 / LU.7)
 
     def __post_init__(self):
         if self.model is None:
@@ -231,11 +232,17 @@ class MosArray:
             plans.append(self._row_plan(i, segs, facing))
         # stack rows: y0[i] is where the row's local y = 0 (COMP bottom edge for up rows) lands
         RG = um(s.row_gap)
+        TW = um(s.ring_w)                                  # tap strip: as wide as the ring, one contact row
+        taps_after = set(getattr(s, "taps_after", None) or [])
+        tap_strips = []                                    # (y0, y1) of each tap strip between rows
         yoff, top = [], None
         for i, p in enumerate(plans):
             lo, hi = (p["lo"], p["hi"]) if orient[i] == 1 else (-p["hi"], -p["lo"])
             if top is None:
                 y0 = -lo
+            elif (i - 1) in taps_after:                    # 0.6 um, strip, 0.6 um: the ring's clearances
+                tap_strips.append((top + 600, top + 600 + TW))
+                y0 = top + 600 + TW + 600 - lo
             else:
                 y0 = top + RG - lo
             yoff.append(y0)
@@ -393,6 +400,17 @@ class MosArray:
             self.text("m1_lbl", s.ring_net, (x0 + x1) // 2, (y0 + y1) // 2)
             self.info["pins"].append(dict(net=s.ring_net, layer="Metal1 ring", side=side,
                                           x=(x0 + x1) / 2000, y=(y0 + y1) / 2000, width=s.ring_w))
+        # tap strips between rows: joined to the west ring; east end short of the straps, or into the east ring
+        for (ya, yb) in tap_strips:
+            assert ring["W"], "a tap strip needs the west ring"
+            xa = in_w - RWd
+            xb = (x_strap0 - land // 2 - 260) if straps else (in_e + RWd if ring["E"] else x_end + 150)
+            self.box("comp", xa, ya, xb, yb)
+            self.box("m1", xa, ya, xb, yb)
+            iq = R["imp_to_comp"]
+            self.box(imp_tap, xa, ya - iq, xb + (0 if (not straps and ring["E"]) else iq), yb + iq)
+            cb = (in_e - 300) if (not straps and ring["E"]) else (xb - e)
+            self.contacts_x(in_w + 300, cb, (ya + yb) // 2)
         if s.polarity == "p":
             self.box("nwell", ox0, oy0, ox1, oy1)
         self.box("dualgate", ox0, oy0, ox1, oy1)
@@ -413,7 +431,8 @@ class MosArray:
         self.info.update(outline=(ox0 / 1000, oy0 / 1000, ox1 / 1000, oy1 / 1000),
                          width=(ox1 - ox0) / 1000, height=(oy1 - oy0) / 1000,
                          area=round((ox1 - ox0) * (oy1 - oy0) / 1e6, 2), straps=list(straps),
-                         w=s.w, l=s.l, model=s.model, ring_net=s.ring_net, ring=ring)
+                         w=s.w, l=s.l, model=s.model, ring_net=s.ring_net, ring=ring,
+                         tap_strips=[(round((a + dy) / 1000, 3), round((b + dy) / 1000, 3)) for a, b in tap_strips])
 
     # -- matching report -------------------------------------------------------------------------
     def centroids(self):

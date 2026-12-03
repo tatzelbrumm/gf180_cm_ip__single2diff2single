@@ -56,30 +56,42 @@ checked with l2-slot's `lu_check.py`, on the double-ring and on the single-ring 
 | --- | --- | --- | --- | --- | --- | --- |
 | `nmirror_tree_slot` | 164.92 x 11.63, 1918 | 164.00 x 10.71, 1756 | 162 | 3.83 | 33.5 % | 16.6 % |
 | `nmirror_tree_pad` | 60.16 x 29.18, 1755 | 59.24 x 28.26, 1674 | 81 | 13.28 | 13.2 % | 6.4 % |
-| `nsink_d2s_pad` | 59.38 x 27.83, 1653 | 58.46 x 26.91, 1573 | 79 | 12.63 | 5.3 % | 2.6 % **< 3 %** |
+| `nsink_d2s_pad` | 59.38 x 27.83, 1653 | 58.46 x 27.89, 1630 (with tap strips) | (see below) | 5.93 | 5.3 % | 3.4 % |
 | `oa_nsmall_slot` | 14.58 x 19.23, 280 | 13.66 x 18.31, 250 | 30 | 4.88 | 55.4 % | 26.8 % |
 | `nsw_rb_slot` | 11.16 x 10.23, 114 | 10.24 x 9.31, 95 | 19 | 3.33 | 179.1 % | 84.7 % |
-| `nsink_s2d_pad` | 63.10 x 39.53, 2494 | 62.18 x 38.61, 2401 | 94 | 18.47 **> 15** | 4.7 % | 2.3 % **< 3 %** |
-| `nsink_s2d_narrow` | 42.58 x 65.18, 2775 | 41.66 x 64.26, 2677 | 98 | 19.82 **> 15** | 4.0 % | 1.9 % **< 3 %** |
-| `nsink_s2d_el` | 34.78 x 93.53, 3253 | 33.86 x 92.61, 3136 | 117 | 15.00 (at the limit) | 3.9 % | 1.8 % **< 3 %** |
+| `nsink_s2d_pad` | 63.10 x 39.53, 2494 | 62.18 x 40.57, 2523 (with tap strips) | (see below) | 6.32 | 4.7 % | 3.7 % |
+| `nsink_s2d_narrow` | 42.58 x 65.18, 2775 | 41.66 x 68.18, 2840 (with tap strips) | (see below) | 9.52 | 4.0 % | 3.3 % |
+| `nsink_s2d_el` | 34.78 x 93.53, 3253 | 33.86 x 98.49, 3335 (with tap strips) | (see below) | 9.52 | 3.9 % | 3.3 % |
 | `nmirror_tree_s2d_pad` | 32.20 x 26.63, 857 | 31.28 x 25.71, 804 | 53 | 12.03 | 14.3 % | 6.7 % |
 | `nsw_s2d_pad` | 29.18 x 13.93, 406 | 28.26 x 13.01, 368 | 39 | 5.23 | 80.3 % | 39.2 % |
 | `nen_s2d_pad` | 32.18 x 16.53, 532 | 31.26 x 15.61, 488 | 44 | 3.62 | 35.4 % | 16.9 % |
 | `nmisc_d2s_pad` | 60.30 x 26.33, 1588 | 59.38 x 25.41, 1509 | 79 | 10.02 | 42.9 % | 21.0 % |
 | `bg_nsmall_slot` | 12.26 x 18.33, 225 | 11.34 x 17.41, 197 | 27 | 3.62 | 90.3 % | 43.6 % |
 
-Findings:
+Findings with the single ring alone (89ed17e7), and the fix:
 
-- **LU.3, rule: `nsink_s2d_pad` (18.47 um) and `nsink_s2d_narrow` (19.82 um) exceed 15 um.** Both already did
-  with the double ring: narrowing the ring does not move its inner edge, so LU.3 is unchanged. The diffusions
-  in the middle of these grids are too far from every ring side. Block taps outside the cell cannot fix that; it
-  needs a P+ tap strip inside the cell, for example between the grid rows. `nsink_s2d_el` is at exactly 15.00 um.
-  Not changed yet: the owner decides, and the input pad (l2-input-pad) places these cells.
-- **LU.7, guideline:** one contact row halves the tap contact area. The four sink cells `nsink_d2s_pad`,
-  `nsink_s2d_pad`, `nsink_s2d_narrow` and `nsink_s2d_el` drop below 3 % (1.8 to 2.6 %; 3.9 to 5.3 % with two
-  rows). Remedies: the double ring back on these four, or a tap strip inside, which would also fix LU.3.
-- `bg_nsmall_slot`, `nsw_rb_slot` and `oa_nsmall_slot` are broken up by l2-slot in the block (rule 0). Their
-  generator output changes with the ring like the others.
+- **LU.3 (rule):** `nsink_s2d_pad` (18.47 um) and `nsink_s2d_narrow` (19.82 um) exceeded 15 um, and `nsink_s2d_el`
+  was at 15.00 um. All three were the same with the double ring.
+- **LU.7 (guideline):** the four sink cells were below 3 % with one contact row.
+- **Fix** (owner decision "tap strip", 2026-12-03): P+ substrate tap strips between the grid rows (option
+  `taps_after` of `mos_array.py`):
+  - each strip is 0.38 um wide with one contact row, 0.6 um from the rows on both sides, so 0.98 um of height;
+  - it joins the west ring and ends 0.26 um short of the Metal1 straps;
+  - the strips are placed symmetrically about the grid's centre, with the fewest strips that give LU.7 >= 3.25 %.
+
+| Cell | Strips after rows | W x H (um), area (um2) | LU.3, max (um) | LU.7 | Metal2 pins dy vs 89ed17e7 (um) |
+| --- | --- | --- | --- | --- | --- |
+| `nsink_d2s_pad` | 0 | 58.46 x 27.89, 1630 | 5.93 | 3.4 % | rows 1, 2: +0.98 |
+| `nsink_s2d_pad` | 0, 1 | 62.18 x 40.57, 2523 | 6.32 | 3.7 % | row 1: +0.98, row 2: +1.96 |
+| `nsink_s2d_narrow` | 0, 1, 3, 4 | 41.66 x 68.18, 2840 | 9.52 | 3.3 % | rows 1 / 2, 3 / 4, 5: +0.98 / +1.96, +1.96 / +2.94, +3.92 |
+| `nsink_s2d_el` | 0, 1, 3, 4, 6, 7 | 33.86 x 98.49, 3335 | 9.52 | 3.3 % | rows 1 / 2, 3 / 4, 5 / 6, 7 / 8: +0.98 / +1.96, +1.96 / +2.94, +3.92 / +3.92, +4.90 / +5.88 |
+
+Pins against the double-ring version that the pad blocks place (1a0459ac):
+- x: west pins unchanged, east pins -0.92 um (the outline is 0.92 um narrower);
+- y: row 0 -0.46 um, then +0.98 um for each strip below the row.
+All four pass PDK KLayout DRC, PDK KLayout LVS, Magic DRC, netgen and the negative test.
+`bg_nsmall_slot`, `nsw_rb_slot` and `oa_nsmall_slot` are broken up by l2-slot in the block (rule 0). Their generator
+output changes with the ring like the others.
 
 At the stretto stage the owner's rule is that cells sitting together share one ring or tap strip and the block
 supplies the tie-down. LU.3 (15 um, MV) then applies to the block's taps.

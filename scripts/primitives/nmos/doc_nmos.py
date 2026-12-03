@@ -135,7 +135,8 @@ Sizes before / after: `macros/nmos_primitives/verification/RELAYOUT.md`; the alt
 GUARD RING MAY BE EXCESSIVE"). Latch-up rule LU.3 of the design manual (MV: every NCOMP edge point within 15 um
 of a Psub tap; not in the KLayout deck) is checked per cell; the worst case is 7.83 um. Since the owner's "Yes"
 (2026-12-03) the other 13 cells have the single ring too (row builder default 0.38 um). LU.3 and LU.7 of all 22
-cells, with two findings on the input-pad sinks: `macros/nmos_primitives/verification/RING.md`.
+cells: `macros/nmos_primitives/verification/RING.md`. The four sink cells (`nsink_*`) have P+ tap strips between
+their grid rows (owner: "tap strip"), so that LU.3 and the LU.7 guideline hold with the one-row ring.
 
 Finger counts that differ from the schematics are layout decisions (common rules: "Layout decides"); the total
 W and L are those of the schematics.
