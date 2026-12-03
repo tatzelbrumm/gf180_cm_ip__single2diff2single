@@ -95,3 +95,36 @@ output changes with the ring like the others.
 
 At the stretto stage the owner's rule is that cells sitting together share one ring or tap strip and the block
 supplies the tie-down. LU.3 (15 um, MV) then applies to the block's taps.
+
+## Merged S/D channels (owner: "the wires between the top rows look redundant", 2026-12-03)
+
+Where two rows face each other with their source/drain sides, they now share ONE Metal2 channel. This is
+`share_sd` in `mos_array.py`, on by default; cells without such a pair do not change, XOR 0 on the other 15.
+
+How the channel works:
+- **Track order** (bottom to top): where a terminal of the lower row and one of the upper row are closer in x
+  than a via land plus the Metal1 space, the lower row's net goes below the upper row's. The lower row's stub
+  then ends at its bus before the upper row's begins. Among the orders that satisfy every such pair, the one with
+  the shortest stubs is used.
+- **Two `vss` tracks:** in `nsink_s2d_pad` (rows 1 / 2) no order exists, so `vss` gets two tracks, the bottom
+  one for the lower row and the top one for the upper row. That channel has 6 tracks instead of 10.
+- **Tap strip:** a strip after the lower row of a merged pair is that channel's `vss` track (the bottom one when
+  split), so it costs no height. Its P+ COMP is continuous. Its Metal1 is broken where other stubs cross it, it
+  has no contact under a via, and each Metal1 piece has a via to the `vss` bus above it. Strips between gate
+  heads are as before.
+- Strip placement was chosen again for the lowest height with LU.7 of about 3.25 % or better.
+
+| Cell | Before (um) | After (um) | Strips after rows | LU.3 (um) | LU.7 | Metal2 pins |
+| --- | --- | --- | --- | --- | --- | --- |
+| `nsink_d2s_pad` | 58.46 x 27.89 | 58.46 x 24.91 | 1 (in the channel) | 7.12 | 3.2 % | 10 -> 8 per side |
+| `nsink_s2d_pad` | 62.18 x 40.57 | 62.18 x 35.79 | 0, 1 (1 in the channel) | 6.32 | 3.4 % | 18 -> 14 per side |
+| `nsink_s2d_narrow` | 41.66 x 68.18 | 41.66 x 64.10 | 0, 1, 2, 3, 4 (1, 3 in channels) | 5.43 | 3.5 % | 24 -> 21 per side |
+| `nsink_s2d_el` | 33.86 x 98.49 | 33.86 x 88.45 | 0, 1, 3, 4, 5, 6, 7 (1, 3, 5, 7 in channels) | 8.48 | 3.2 % | 33 -> 26 per side |
+| `nmirror_tree_pad` | 59.24 x 28.26 | 59.24 x 27.16 | - | 12.78 | 6.4 % | 14 -> 13 per side |
+| `nmirror_tree_s2d_pad` | 31.28 x 25.71 | 30.50 x 22.61 | - | 10.43 | 6.3 % | 14 -> 11 per side |
+| `nen_s2d_pad` | 31.26 x 15.61 | 30.48 x 14.51 | - | 2.84 | 16.2 % | 8 -> 7 per side |
+| `nmisc_d2s_pad` | 59.38 x 25.41 | 58.60 x 24.31 | - | 10.02 | 20.6 % | 20 -> 19 per side |
+
+All eight pass PDK KLayout DRC, PDK KLayout LVS, Magic DRC, netgen and the negative test. The Metal2 pin y
+positions before and after, per net, are in `MERGED_PINS.txt`. A bus that served two rows is now one pin. The
+widths of `nmirror_tree_s2d_pad`, `nen_s2d_pad` and `nmisc_d2s_pad` shrink because fewer nets need east straps.

@@ -141,3 +141,29 @@ Block order: bias_dist_pd, bg_core_pd (no differences), then vcm_rb, oa_core_pd,
 The slot_16 rebuild places neither `papst_text` nor `aloisius_art` nor a Metal4 shield; no space is reserved for them.
 This replaces "papst_text keeps a place with a Metal4 shield under it" (answer 5) for the rebuild. The owner adds the
 art at the end if space allows. Supply routing above Metal3 at slot level stays allowed.
+
+## Owner, 2026-12-03 ~02:30 UTC: input pad floorplan
+
+"input pair in the 75um pad for now." That is option B of `docs/migration/l2-input-pad/PAD75_PROPOSAL.md`
+(claude/l2-input-pad): in the 75 um gutted pad, `rtie_pair` and the 4-unit array (A1 A2 F1 F2), in the `cdm_right`
+variant (resistor-and-diode block moved 19.6 um right, made and LVS-checked by g1-pad-devices). The rest of the
+input amplifier becomes a compact block in the slot, right behind the pad (estimate 20000 um2 routed).
+
+Consequences:
+1. Layout follows sheets: the slot part needs its own xschem sheet, and the pad sheet instantiates only what stays in
+   the pad. l2-input-pad proposes the split (cell names, ports, the 7 core-edge signals); g2-input-pad (owner of the
+   input pad sheets) draws it; check_sheets / netlist identity of the whole amplifier before and after.
+2. l2-input-pad builds the pad part and the slot part; l2-slot reserves room for the slot part right behind the
+   pad in the slot_16 floorplan and instantiates it there (slot_16.sch gets the instance: g2-slot).
+3. "for now": the choice may be revisited; keep the split reversible (the whole amplifier netlist unchanged).
+
+## Owner, 2026-12-03 ~02:35 UTC: LU.7 below 3 %, second contact row
+
+Asked about bias_dist_pd (claude/l2-slot eea9710f): three PMOS wells below the LU.7 guideline (OA mirror 2.2 %, BG
+mirror 2.9 %, PBCV 2.8 %), LU.3 / LU.4 pass. Owner: **"Second contact row"** on those rings.
+
+- l1-pmos-arrays: second contact row on the ring of pmos_dist_oa_mirror and pmos_dist_bg_mirror.
+- l2-slot: second contact row on l2s_p_w12l1nf2 (PBCV); rebuild bias_dist_pd.
+- Coordinator, following this answer: the same applies to any well of an assembled block whose LU.7 stays below 3 %
+  (block-level lu_check --per-well); the cell's generator adds the second row. This replaces item 3 of the
+  "compactness first" section (7d7948c7) for LU.7.

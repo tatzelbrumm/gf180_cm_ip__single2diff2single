@@ -88,7 +88,8 @@ n-well to the p+ ring 0.85 + 0.40 = 1.25 um apart (DF.16_MV / DF.17_MV hold).
 | `nsink_d2s_pad` | `claude/g2-output-pad` `docs/migration/g2-output-pad/DEVICES.md`, XSX / XSY 36/6 um (group G4; nf 8 taken over from this session) | legs of 2 x 4.5 / 6 um, 4 each, on a 3 x 3 grid of legs with a dummy leg in the centre: both centred exactly |
 | `ncasc_d2s_pad` | the same, XCX / XCY 30/3 um nf 2 (group G5) | 4 islands of 7.5 / 3 um each (**nf 4** instead of 2) on two `vbnc` lines `* CX CY CY CX *`, up / down, ONE set of centre buses |
 
-| `nmirror_rb_slot` | `claude/g2-slot` c3268af (`DEVICES.md` v3), `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`: NI 6/6, NBP 2.4/6, SF 2/6 | ONE `ni` line, L 6: islands of 1.2 um NI 5, NBP 2 as `IIPIPII` (both centred), then SF 2 x 1.0 um |
+| `nmirror_rb_slot` (**retired**, replaced by `nmirror_tree_rb`) | `claude/g2-slot` c3268af (`DEVICES.md` v3), `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`: NI 6/6, NBP 2.4/6, SF 2/6 | ONE `ni` line, L 6: islands of 1.2 um NI 5, NBP 2 as `IIPIPII` (both centred), then SF 2 x 1.0 um |
+| `nmirror_tree_rb` | `claude/g2-slot` 11839d6e, `pad_ref_rb.spice` `bias_tree_rb`: NI 6/6 nf 5, NBP 2.4/6 nf 2, MDTN6 2/6, MDTN7 2.4/6 (D = S = `vss`) | **new** (owner decision 3: SF separate from NI): ONE `ni` line, L 6: MDTN7 MDTN6 I I P I P I I MDTN6 MDTN7 (1.2 / 1.0 um islands); replaces `nmirror_rb_slot` (accepted, 6a567e6a) |
 | `nmirror_bd_slot` | the same, BD / BM 6/6 (`vcm_rb` OTA mirror) | ONE `bd` line, L 6: four 1.5 um islands each, `* BD BD BM BM BM BM BD BD *` |
 | `nfold_rb_slot` | the same (v3: CY dropped), F 40/2 nf 4, BNC 1/15 | **rearranged** (owner): F as four 10 / 2 um islands on one `vbnc` line; BNC 1 / 15 **taken out** (owner: l2-slot places it as a single transistor); the end dummies DFLD (on no sheet) removed (owner decision) |
 | `oa_nsmall_slot` | `macros/oa_core_pd/netlist/source/oa_core_pd.spice` (v3): MC10 10/1, MS2 10/1, MS3 0.5/2, SKS 1/1 | one strip each, as in the schematic |
@@ -115,7 +116,7 @@ outward, and the dummy has D = S on that net and its gate on the row's gate (as 
 cells on gate lines (below) follow their own rule.
 
 **Gate lines** (`docs/launch/PRIMITIVE_RELAYOUT_TASK.md`, owner 2026-12-03; builder
-`scripts/primitives/nmos/line_array.py`): in `bg_npair_slot`, `oa_npair_slot`, `oa_triode_slot`, `nmirror_rb_slot`,
+`scripts/primitives/nmos/line_array.py`): in `bg_npair_slot`, `oa_npair_slot`, `oa_triode_slot`, `nmirror_tree_rb`,
 `nmirror_bd_slot`, `nfold_rb_slot`, `ncasc_d2s_pad`, `ncasc_s2d_pad` and `nab_d2s_pad`, the devices that share a gate
 net sit on ONE horizontal poly line that runs through their COMP islands (gates connected by abutment; gate
 contacts at both ends of the line). Sources below and drains above the line (or the reverse) go to Metal2 buses.
@@ -137,6 +138,10 @@ of a Psub tap; not in the KLayout deck) is checked per cell; the worst case is 7
 (2026-12-03) the other 13 cells have the single ring too (row builder default 0.38 um). LU.3 and LU.7 of all 22
 cells: `macros/nmos_primitives/verification/RING.md`. The four sink cells (`nsink_*`) have P+ tap strips between
 their grid rows (owner: "tap strip"), so that LU.3 and the LU.7 guideline hold with the one-row ring.
+
+**Merged S/D channels** (owner: "the wires between the top rows look redundant"): in the row builder, two rows that
+face each other with their source/drain sides share ONE Metal2 channel (`share_sd`). A tap strip there is the
+channel's `vss` track. Track order and pin changes: `macros/nmos_primitives/verification/RING.md`.
 
 Finger counts that differ from the schematics are layout decisions (common rules: "Layout decides"); the total
 W and L are those of the schematics.

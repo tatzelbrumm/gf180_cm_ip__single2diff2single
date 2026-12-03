@@ -478,3 +478,100 @@ commit: 0 for all 22; against the 89ed17e7 rebuild: 0 for the 18 other cells, so
 
 **ACCEPTED**. All 22 l1-nmos-arrays cells are now accepted at b38a9b66. Pins moved (port names unchanged); the pad
 sessions re-place the sink cells (pin coordinates in `macros/nmos_primitives/layout/<cell>.json`).
+
+## nmirror_tree_rb (l1-nmos-arrays 6a567e6a) and SF single transistor (l2-slot 75230c7b), 2026-12-03 02:30 UTC
+
+| Cell | Command | Result |
+| --- | --- | --- |
+| nmirror_tree_rb (bias_tree_rb: NI, NBP, MDTN6, MDTN7; 20.28 x 10.53 um) | `run_nmos.py nmirror_tree_rb --out <tmp>` | all PASS (KLayout DRC / LVS, Magic DRC, netgen, negative test); XOR 0 vs commit; LU.3 1.97 um, LU.7 7.4 % |
+| l2s_n_w2l6nf2 (SF, W 2 L 6 nf 2, source = bulk; 15.02 x 3.68 um) | `relayout_prims.py fetch; relayout_prims.py l2s_n_w2l6nf2 ...` | KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match; XOR 0 vs commit; LU.3 1.52 um, LU.7 10.9 % |
+| l2-slot's 14 accepted cells, rebuilt with the s=bulk code change | same, 14 cells | all pass; XOR 0 vs 75230c7b and vs the accepted state (411fee12 / b7ad4fa8) |
+
+**ACCEPTED**: nmirror_tree_rb, l2s_n_w2l6nf2. nmirror_rb_slot is retired (l1-nmos-arrays removes it from the generator).
+Back-annotation for g2-slot: MDTN6 and MDTN7 are drawn as nf 2 each (LVS merges them; sheet W unchanged).
+
+## l1-pmos-arrays: second contact row where LU.7 < 3 % (owner), 2026-12-03 02:35 UTC
+
+`claude/l1-pmos-arrays` @ fddad169. Rerun of the 9-cell set (`pmos_build.py`, `--magic`, `ring_check.py`): rc 0, 9/9
+KLayout DRC clean, LVS match, negative test fails, Magic DRC 0, netgen match. XOR 0 for all 9 against the commit;
+against f1a75251 only the three mirrors changed.
+
+| Cell | W x H um | LU.7 before | LU.7 now |
+| --- | --- | --- | --- |
+| pmos_oa_core_mirror | 27.56 x 25.46 | below 3 % | 8.1 % |
+| pmos_dist_oa_mirror | 95.46 x 25.46 | 2.2 % | 4.5 % |
+| pmos_dist_bg_mirror | 42.56 x 26.08 | 2.9 % | 5.8 % |
+
+**ACCEPTED**. Pins moved by +0.5 um x / +1.0 um y; l2-slot re-places the mirrors.
+
+## l2-slot: block bg_core_pd, 2026-12-03 02:35 UTC
+
+`claude/l2-slot` @ 6b3e9b1b, sheets from `claude/g2-slot` @ 11839d6e. Rerun in a clean worktree:
+`relayout_prims.py fetch; p3prims.py fetch; p3block.py <g2-slot checkout> bg_core_pd all`. bg_core_pd 116.2 x 59.7 um:
+KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen match; XOR 0 against the commit; lu_check all wells
+ok (lowest LU.7 3.8 %, the mirror well). **ACCEPTED**.
+
+Not accepted: bias_dist_pd at eea9710f / 6b3e9b1b. Checks pass and XOR is 0, but three wells have LU.7 2.2 / 2.9 / 2.8 %.
+It is rebuilt with the fddad169 mirrors and the second-row PBCV cell (l2s_p_w12l1nf2, 797633ce).
+
+Rerun note: in a clean worktree `p3block.py` fails with `ModuleNotFoundError: l1_checks` unless
+`relayout_prims.py fetch` runs first.
+
+## l2-slot: PBCV second contact row and blocks bias_tree_rb, vref_s2d_rb, bypass_rb, 2026-12-03 02:45 UTC
+
+`claude/l2-slot` @ 797633ce / 0b14d29f / b8d0bd3d, sheets from `claude/g2-slot` @ 11839d6e. Rerun in a clean
+worktree: `relayout_prims.py fetch; relayout_prims.py l2s_p_w12l1nf2; p3prims.py fetch; p3block.py <g2-slot checkout> <block> all`.
+Every row: KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen match, XOR 0 against the commit.
+
+| Cell / block | W x H um | Latch-up (lu_check) | Metal3 (owner: Metal1/2, Metal3 only where needed) |
+| --- | --- | --- | --- |
+| l2s_p_w12l1nf2 (PBCV, two tap contact rows) | 6.30 x 9.98 | LU.4 6.52 um, LU.7 5.6 % (was 2.8 %) | none |
+| bias_tree_rb | 40.3 x 29.52 | n-wells 19.4 % / 6.2 %, substrate 8.2 % | 24 um2 vs Metal2 74 um2: port stubs, crossings, pin jogs (per net in BLOCKS.md) |
+| vref_s2d_rb | 49.16 x 18.92 | substrate LU.3 1.97 um, LU.7 12.4 % | 19 um2 vs Metal2 24 um2: same reasons |
+| bypass_rb (capb_vref + capb_vcm, a242703) | 79.18 x 46.27 | no MOS, nothing to check | 7 shapes |
+
+**ACCEPTED**. bias_dist_pd is rebuilt next with the fddad169 mirrors and this PBCV.
+
+## l1-nmos-arrays: one S/D channel for facing rows (owner remark on nsink_s2d_pad), 2026-12-03 04:10 UTC
+
+`claude/l1-nmos-arrays` @ 20604d0c. Rerun `run_nmos.py all --out <tmp>` (USER=root, PDK=gf180mcuD): rc 0, all 22 cells
+PASS (KLayout DRC, KLayout LVS, Magic DRC, netgen, negative test). XOR 0 against the commit for the 8 changed cells.
+
+| Cell | W x H um before | after | LU.3 um | LU.7 |
+| --- | --- | --- | --- | --- |
+| nsink_d2s_pad | 58.46 x 27.89 | 58.46 x 24.91 | 7.12 | 3.2 % |
+| nsink_s2d_pad | 62.18 x 40.57 | 62.18 x 35.79 | 6.32 | 3.4 % |
+| nsink_s2d_narrow | 41.66 x 68.18 | 41.66 x 64.10 | 5.43 | 3.5 % |
+| nsink_s2d_el | 33.86 x 98.49 | 33.86 x 88.45 | 8.48 | 3.2 % |
+| nmirror_tree_pad | 59.24 x 28.26 | 59.24 x 27.16 | 12.78 | 6.4 % |
+| nmirror_tree_s2d_pad | 31.28 x 25.71 | 30.50 x 22.61 | 10.43 | 6.3 % |
+| nen_s2d_pad | 31.26 x 15.61 | 30.48 x 14.51 | 2.84 | 16.2 % |
+| nmisc_d2s_pad | 59.38 x 25.41 | 58.60 x 24.31 | 10.02 | 20.6 % |
+
+**ACCEPTED**. nmirror_rb_slot retired (files kept, `macros/nmos_primitives/RETIRED.md`). Pins per net before / after:
+`macros/nmos_primitives/verification/MERGED_PINS.txt`; users l2-input-pad and l2-output-pad re-place the cells.
+
+## g2-slot: NMOS sheet dummies, block testbench limits, pad_ref_rb deck 35 / 46 uA, 2026-12-03 04:10 UTC
+
+`claude/g2-slot` @ fd5d2c48. Rerun: `scripts/g2slot/check_sheets.py` (13 sheets, 0 mismatches); all 11
+`macros/<block>/testbenches/xschem/run_<block>_tb.py --corners all`: rc 0, no FAIL row (CT-P1 <= 10 kOhm: 0.67 .. 5.98
+kOhm; LS-P1 0.2 .. 0.8: 0.283 .. 0.483; PRB-R1 9.6 .. 12.7 uA: 10.68 .. 11.56 uA);
+`scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/pad_ref_rb/pad_ref_rb.yaml --model g2slot -j 4`:
+49 pass, 0 fail. **ACCEPTED**. Layout blocks are LVS-checked against these sheets from now on (l2-slot told).
+
+## g2-input-pad: split into pad part, s2d_slot, s2d_sys (owner: input pair in the 75 um pad), 2026-12-03 04:10 UTC
+
+`claude/g2-input-pad` @ 98cbd21c, in `macros/gf180mcu_IOPadSingle2Diff/`: `python3 -I scripts/check_split.py` and
+`--sheet`: PASS, 89 devices, 59 nets, 0 mismatches against the unsplit amplifier; `check_xschem.py` 10 of 10 sheets
+match; `--unsplit` 1 of 1. Negative test (XTPN drain and source swapped in `s2d_slot.spice`): mismatches reported.
+**ACCEPTED**. Not merged yet: the acceptance deck's `--model design` still netlists `gf180mcu_IOPadSingle2Diff.sch`,
+now the pad part alone; merge after g1-test-decks switches that DUT to `s2d_sys`.
+
+## h-harness: absent art reported "absent, not checked" (owner: art out for now), 2026-12-03 04:25 UTC
+
+`claude/h-harness` @ f113a30. Rerun `python3 -I scripts/harness/check_slot16.py macros/slot_16/layout/klayout/slot_16.gds
+handoff/gf180_cm_slot16/final/gds/slot_16.gds handoff/slot_blocks.json`: art present: CHECK_SLOT16 ok, new line
+"shield PASS 16730.44 um2". papst_text and aloisius_art pruned from both files: CHECK_SLOT16 ok with SKIP lines for art,
+shield, papst_m45, papst_m3, aloisius. Pruned slot against the source with art: CHECK_SLOT16 FAIL (art, source), as it
+must. `check_chip.py` not rerun here (the run 8 chip GDS is not in this container). **ACCEPTED** (check scripts only;
+the branch's other commits are not part of this acceptance and are not merged).

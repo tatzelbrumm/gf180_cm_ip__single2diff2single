@@ -306,7 +306,7 @@ def nsink_d2s_pad(**k):
     4 legs each, on a 3 x 3 grid of legs (one dummy leg in the centre) placed by search: SX and SY both
     centred. Width under 70 um."""
     args = dict(legs=dict(SX=4, SY=4), drains=dict(SX="x", SY="y"), gate="vbn", w=4.5, l=6.0, grid=(3, 3),
-                taps_after=[0])     # P+ tap strip after row 0: LU.3 / LU.7 with the one-row ring (owner, 2026-12-03)
+                taps_after=[1])     # P+ tap strip as the vss track of the merged channel of rows 1 / 2 (LU.3 / LU.7)
     args.update(k)
     return nmirror(name="nsink_d2s_pad", rows=3, **args)
 
@@ -435,8 +435,9 @@ def nsink_s2d_pad(rows=3, cols=6, name="nsink_s2d_pad", **k):
                    pairs=[("X", "Y", 40.0), ("P", "Q", 4.0)])
     rws = [finger_row(q, devs, dummy_gate="vbn") for q in grid]          # grid rows are physical (west to east)
     # P+ substrate tap strips between rows (owner, 2026-12-03, "tap strip"): LU.3 (MV 15 um) with margin and the
-    # LU.7 guideline (tap contacts / gate area > 3 %) with the one-row ring; placed symmetrically about the centre
-    k.setdefault("taps_after", {3: [0, 1], 6: [0, 1, 3, 4], 9: [0, 1, 3, 4, 6, 7]}.get(rows, []))
+    # LU.7 guideline (tap contacts / gate area > 3 %) with the one-row ring. After an odd row the strip is the vss
+    # track of the merged S/D channel (no extra height); after an even row it sits between the gate heads.
+    k.setdefault("taps_after", {3: [0, 1], 6: [0, 1, 2, 3, 4], 9: [0, 1, 3, 4, 5, 6, 7]}.get(rows, []))
     spec = ArraySpec(name=name, rows=rws, w=6.0, l=6.0, polarity="n", ring_net="vss", **k)
     spec.meta = dict(kind="cc_grid", pattern=["".join(q) for q in grid],
                      legend=dict(SX="X", SY="Y", SXC="P", SYC="Q", BN="B"),
@@ -807,16 +808,33 @@ def nab_d2s_pad_line(**k):
                       meta=dict(pattern=["*LLAAAALL*", "*FFF ABN RN2*"]), **{**CKW, **k})
 
 
+def nmirror_tree_rb_line(**k):
+    """Bias tree of `bias_tree_rb` without SF (owner decision 3, 2026-12-03: SF separate from NI; l2-slot places SF
+    as a single transistor). Sheet: claude/g2-slot 11839d6e, `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`:
+    NI (d = g = `ni`, s `vss`, 6 / 6 um nf 5), NBP (d `vbp`, g `ni`, s `vss`, 2.4 / 6 um nf 2), MDTN6 (D = S = `vss`,
+    G = `ni`, 2 / 6 um) and MDTN7 (D = S = `vss`, G = `ni`, 2.4 / 6 um). ONE gate line `ni`, L 6 um: MDTN7 MDTN6 NI NI
+    NBP NI NBP NI NI MDTN6 MDTN7, islands of 1.2 um (NI, NBP, MDTN7) and 1.0 um (MDTN6): NI and NBP centred, MDTN7
+    the end islands, MDTN6 where SF was, split over both ends (layout split: MDTN6 and MDTN7 nf 2 each)."""
+    I, P = _isl("NI", 1.2, "vss", "ni"), _isl("NBP", 1.2, "vss", "vbp")
+    D7, D6 = _isl("MDTN7", 1.2, "vss", "vss"), _isl("MDTN6", 1.0, "vss", "vss")
+    isl = [dict(D7), dict(D6)] + [dict(I) if c == "I" else dict(P) for c in "IIPIPII"] + [dict(D6), dict(D7)]
+    return _line_spec("nmirror_tree_rb", [dict(gate="ni", l=6.0, islands=isl)], 1.2, 6.0, opts=dict(COMPACT),
+                      meta=dict(pattern=["7 6 IIPIPII 6 7"]), **{**CKW, **k})
+
+
 RELAYOUT = {
     "bg_npair_slot": bg_npair_slot_line,
     "oa_npair_slot": oa_npair_slot_line,
     "oa_triode_slot": oa_triode_slot_line,
     "nmirror_bd_slot": nmirror_bd_slot_line,
-    "nmirror_rb_slot": nmirror_rb_slot_line,
     "nfold_rb_slot": nfold_rb_slot_line,
     "ncasc_d2s_pad": ncasc_d2s_pad_line,
     "ncasc_s2d_pad": ncasc_s2d_pad_line,
     "nab_d2s_pad": nab_d2s_pad_line,
+    "nmirror_tree_rb": nmirror_tree_rb_line,
 }
 PRIMITIVES.update(RELAYOUT)
 PRIMITIVES.pop("bg_npair_slot_r90", None)
+# Retired (coordinator, 2026-12-03: nmirror_tree_rb accepted, 6a567e6a): nmirror_rb_slot (NI, NBP and SF on one line).
+# Its generator functions stay above; its files stay in macros/nmos_primitives, marked in RETIRED.md.
+PRIMITIVES.pop("nmirror_rb_slot", None)
