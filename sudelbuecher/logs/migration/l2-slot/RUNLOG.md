@@ -282,3 +282,22 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
 - frame_list.py: 35 frames for the recommended options; 13 not adjacent on the sheets (bias_dist_pd drawn leg by leg,
   OA and BG columns interleaved; split frames or owner moves devices); previews render/<sheet>_frames.png (temporary
   copies). S16_CORE_PARTITION.md section 8, b4401cec / 0f4de7b4.
+
+## 2026-12-03 00:52 to 01:14 primitive re-layout of the l2-slot cells (owner's remarks, migration 46ba5808)
+
+- Task: docs/launch/PRIMITIVE_RELAYOUT_TASK.md. Same devices / W / L / nf / nets, cell names and ports kept; per cell
+  KLayout DRC + LVS, negative test, Magic DRC, netgen; renders whole + zoom; no s16_core / s16_bg rebuild until the
+  coordinator accepts the L1 cells. Generator scripts/l2_slot/relayout_prims.py, outputs macros/l2_slot_primitives/.
+- Drawn again, all checks pass: l2s_su_oa 107.30 x 6.72 -> 54.42 x 7.20 (1e83197d; the user: "much better now"),
+  nsw_rb_slot 11.16 x 10.23 -> 6.54 x 5.28 without a guard ring (e9d61b47; negative pair en / en_b, as vcm / vref
+  is interchangeable), l2s_tgp 6.22 x 5.94 -> 4.78 x 4.48 and l2s_tsn 5.64 x 7.53 -> 3.50 x 3.68 as simple
+  transistors (7143a0ec), bg_nsmall_slot 12.26 x 18.33 -> 8.44 x 12.68 by stretto (c0ccb995).
+- Broken up (bebbf7d5): oa_nsmall_slot and pmos_slot_switches into five generic simple transistors (l2s_n_w10l1,
+  l2s_n_w1l1, l2s_n_w0p5l2, l2s_p_w4l1, l2s_p_w1l1; all checks pass) and group previews with a joined tap strip
+  (KLayout DRC 0): 15.00 x 12.68 (was 14.58 x 19.23) and 33.46 x 7.48 (was 24.70 x 9.32, +9 % area in one row).
+  The NMOS preview's joined strip sat 0.16 um low (implant offset), corrected before the commit.
+- capb_cb (833c8481): PDK model area-only (sm141064.spice:39070), so W x L = 144 um2 keeps C; variants from the
+  passives generator 12x12 (reproduces the cell), 8x18 (24.44 x 13.77, +3 %), 6x24 (30.44 x 11.77, +9 %), all
+  checks pass, variants fail against the 12x12 netlist (negative). Recommendation: keep 12 x 12 until the s16_core
+  rebuild; a ring-less moscap would save ~25 % [I] (l1-passives' generator, not asked).
+- docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md, SUMMARY row 19; each step reported to the coordinator.
