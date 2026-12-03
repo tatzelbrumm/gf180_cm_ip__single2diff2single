@@ -4595,30 +4595,104 @@
    <references>
    </references>
   </cell>
-  <cell>
-   <name>gf180_cm_io__asig_out_wr4_4_gutted</name>
-   <variant/>
-   <layout-name>gf180_cm_io__asig_out_wr4_4_gutted</layout-name>
-   <references>
-    <ref>
-     <parent>gf180mcu_IOPadDiff2Single</parent>
-     <trans>r0 *1 0,0</trans>
-    </ref>
-   </references>
-  </cell>
-  <cell>
-   <name>gf180_cm_io__asig_out_base</name>
-   <variant/>
-   <layout-name>gf180_cm_io__asig_out_base</layout-name>
-   <references>
-    <ref>
-     <parent>gf180mcu_IOPadDiff2Single</parent>
-     <trans>r0 *1 -0.16,61.91</trans>
-    </ref>
-   </references>
-  </cell>
  </cells>
  <items>
+  <item>
+   <tags/>
+   <category>metal2_OFFGRID</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.11,225.382;60.11,225.382)/(60.11,225.382;60.11,225.382)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>metal2_OFFGRID</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.21,225.382;60.21,225.382)/(60.21,225.382;60.21,225.382)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>metal2_OFFGRID</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.254,225.36;60.254,225.36)/(60.254,225.36;60.254,225.36)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>metal2_OFFGRID</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.254,225.12;60.254,225.12)/(60.254,225.12;60.254,225.12)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>metal2_OFFGRID</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.21,225.098;60.21,225.098)/(60.21,225.098;60.21,225.098)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>metal2_OFFGRID</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.11,225.098;60.11,225.098)/(60.11,225.098;60.11,225.098)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>metal2_OFFGRID</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.066,225.12;60.066,225.12)/(60.066,225.12;60.066,225.12)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>metal2_OFFGRID</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.066,225.36;60.066,225.36)/(60.066,225.36;60.066,225.36)</value>
+   </values>
+  </item>
   <item>
    <tags/>
    <category>'DCF.1a'</category>
@@ -4717,14 +4791,134 @@
   </item>
   <item>
    <tags/>
-   <category>'M2.2a'</category>
+   <category>'M2.1'</category>
    <cell>gf180mcu_IOPadDiff2Single</cell>
    <visited>false</visited>
    <multiplicity>1</multiplicity>
    <comment/>
    <image/>
    <values>
-    <value>edge-pair: (60.21,225.098;60.21,225.12)|(60.11,225.382;60.11,225.36)</value>
+    <value>edge-pair: (60.066,225.12;60.066,225.36)|(60.11,225.637;60.11,225.382)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'M2.1'</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.11,225.12;60.066,225.12)|(60.11,225.382;60.209,225.382)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'M2.1'</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.066,225.36;59.87,225.36)|(60.11,225.382;60.21,225.382)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'M2.1'</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.11,225.098;60.11,225.12)|(60.21,225.382;60.21,225.36)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'M2.1'</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.066,225.12;60.066,225.36)|(60.21,225.382;60.21,225.36)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'M2.1'</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.21,225.098;60.111,225.098)|(60.21,225.36;60.254,225.36)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'M2.1'</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.11,225.12;60.066,225.12)|(60.21,225.36;60.254,225.36)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'M2.1'</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.21,225.01;60.21,225.098)|(60.254,225.36;60.254,225.12)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'M2.1'</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.11,225.098;60.11,225.12)|(60.254,225.36;60.254,225.12)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'M2.1'</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.066,225.12;60.066,225.36)|(60.254,225.36;60.254,225.12)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'M2.1'</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.21,225.098;60.11,225.098)|(60.254,225.12;60.489,225.12)</value>
    </values>
   </item>
   <item>
@@ -4736,31 +4930,67 @@
    <comment/>
    <image/>
    <values>
-    <value>edge-pair: (60.21,225.12;60.254,225.12)|(60.11,225.36;60.066,225.36)</value>
+    <value>edge-pair: (59.87,225.01;60.12,225.01)|(60.11,225.12;60.066,225.12)</value>
    </values>
   </item>
   <item>
    <tags/>
-   <category>'M3.2a'</category>
+   <category>'M2.2a'</category>
    <cell>gf180mcu_IOPadDiff2Single</cell>
    <visited>false</visited>
    <multiplicity>1</multiplicity>
    <comment/>
    <image/>
    <values>
-    <value>edge-pair: (74.34,317.69;75.14,317.69)|(74.93,317.875;74.55,317.875)</value>
+    <value>edge-pair: (60.11,225.098;60.11,225.12)|(59.87,225.264;59.87,225.01)</value>
    </values>
   </item>
   <item>
    <tags/>
-   <category>'M3.2a'</category>
-   <cell>gf180_cm_io__asig_out_base</cell>
+   <category>'M2.2a'</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
    <visited>false</visited>
    <multiplicity>1</multiplicity>
    <comment/>
    <image/>
    <values>
-    <value>edge-pair: (74.5,255.78;75.3,255.78)|(75.09,255.965;74.71,255.965)</value>
+    <value>edge-pair: (59.87,225.01;60.12,225.01)|(60.21,225.098;60.11,225.098)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'M2.2a'</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (59.87,225.01;60.21,225.01)|(60.21,225.098;60.11,225.098)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'M2.2a'</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (60.066,225.12;60.066,225.36)|(59.87,225.36;59.87,225.01)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'M2.2a'</category>
+   <cell>gf180mcu_IOPadDiff2Single</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (59.87,225.01;60.21,225.01)|(60.11,225.12;60.066,225.12)</value>
    </values>
   </item>
  </items>
