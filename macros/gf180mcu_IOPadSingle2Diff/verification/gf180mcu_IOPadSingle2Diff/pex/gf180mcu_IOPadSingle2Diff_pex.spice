@@ -1,12 +1,12 @@
 * gf180mcu_IOPadSingle2Diff: Magic extraction with parasitic C (pex_magic.sh), wrapped to the pin order DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y
-* extracted ports: outn outp vref vbp vcm x y DVDD DVSS pad VDD VSS
+* extracted ports: DVDD DVSS pad VDD VSS outn outp vref vbp vcm x y
 .subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y
-Xpex outn outp vref vbp vcm x y DVDD DVSS pad VDD VSS gf180mcu_IOPadSingle2Diff_pex
+Xpex DVDD DVSS pad VDD VSS outn outp vref vbp vcm x y gf180mcu_IOPadSingle2Diff_pex
 .ends gf180mcu_IOPadSingle2Diff
 
 * NGSPICE file created from gf180mcu_IOPadSingle2Diff.ext - technology: gf180mcuD
 
-.subckt gf180mcu_IOPadSingle2Diff_pex outn outp vref vbp vcm x y DVDD DVSS pad VDD VSS
+.subckt gf180mcu_IOPadSingle2Diff_pex DVDD DVSS pad VDD VSS outn outp vref vbp vcm x y
 X0 w_1774_65574# a_3062_51591# DVSS ppolyf_u_1k_6p0 r_width=1u r_length=36.3u
 X1 w_5938_43270# vcm y w_5938_43270# pfet_06v0 ad=4.4p pd=20.88u as=2.6p ps=10.52u w=10u l=1u
 X2 w_1774_43270# vbp DVDD DVDD pfet_06v0 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=4u

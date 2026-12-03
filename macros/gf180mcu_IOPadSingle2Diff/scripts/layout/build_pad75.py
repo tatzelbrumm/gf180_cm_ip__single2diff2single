@@ -24,10 +24,10 @@ of s2d_pad_in (build_pad_in.py). Pad-local um, core edge y = 350.
       vbp line, straight up), vcm 39.8 (its lane, straight up), x 45, y 50.
 Metal3 and above: only the Via2 taps (Metal3 pads) under the pad's own rails: DVDD for the array's vdd lines and
 rtie_pair's dvdd end, DVSS for deg_r4_ab's body and rtie_pair's dvss end. No Metal3 wiring.
-Cells of the base pad that differ from the default gutted pad under the same name are renamed with the suffix
-`_cdmr`, so that they cannot clash with the default pad's cells in the merged chip GDS.
+The pad is used as g1-pad-devices delivers it: its top and base cells are *_cdmr, every other cell has the PDK name
+and the PDK content (scripts/layout/check_pdk_cells.py checks the result against gf180mcu_ocd_io.gds).
 
-usage: build_pad75.py [out.gds.gz]   (default macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz)
+usage: build_pad75.py [out.gds.gz] [--pad <gds>]   (--pad: another copy of the same pad file; default macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz)
 """
 import json
 import os
@@ -46,11 +46,10 @@ ROOT = L.ROOT
 PS = os.path.join(ROOT, "macros/passives/layout/gds")
 # the 4-unit array of l1-pmos-arrays (af5c76d1, two contact rows on the tail-well rings: LU.7 >= 3 %)
 ARR4 = os.path.join(ROOT, "macros/l1_pmos_primitives/layout/pmos_unit_array4_g53")
-PAD = os.path.join(ROOT, "macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in.gds.gz")
-PAD_CELL = "gf180_cm_io__asig_in"
-RENAME = ("gf180_cm_io__asig_in", "gf180_cm_io__asig_in_base", "comp018green_esd_cdm",
-          "comp018green_out_paddrv_4T_PMOS_GROUP")      # content differs from the default pad's cells of these names
-TAG = "_cdmr"
+# g1-pad-devices' cdm_right pad with its own cell names (31a2a1c5): the top and base cells, whose content differs from
+# the default pad's, are *_cdmr; all other cells keep the PDK names and content (check_pdk_cells.py)
+PAD = os.path.join(ROOT, "macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz")
+PAD_CELL = "gf180_cm_io__asig_in_cdmr"
 ABUT = (0.0, 0.0, 75.0, 350.0)
 TOP = "gf180mcu_IOPadSingle2Diff"
 
@@ -94,9 +93,6 @@ class Pad75:
                     t = s.text
                     t.string = "pad"
                     sh.replace(s, t)
-        for c in b.layout.each_cell():
-            if c.name in RENAME:
-                c.name = c.name + TAG
         self.i["arr4"] = arr4 = Inst(b, "arr4", ARR4 + ".gds", X0, Y0)
         a4 = json.load(open(ARR4 + ".json"))
         ch = a4["channel"]
@@ -196,7 +192,13 @@ class Pad75:
 
 
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
+    global PAD
+    args = sys.argv[1:]
+    if "--pad" in args:
+        k = args.index("--pad")
+        PAD = os.path.abspath(args[k + 1])
+        del args[k:k + 2]
+    out = args[0] if args else os.path.join(
         ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz")
     p = Pad75()
     p.build()

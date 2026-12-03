@@ -1,4 +1,4 @@
-# python3 -I scripts/l2_slot/lu_check.py --per-well <gds>  (migration eea9710f)
+# python3 -I scripts/l2_slot/lu_check.py --per-well <gds>  (eea9710f)
 | region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
 | --- | --- | --- | --- |
 | n-well 2 (6.5, 131.6; 62.0 x 67.6 um) | LU.4 | 22.66 (**> 15**) | 66.1 % (ok) |

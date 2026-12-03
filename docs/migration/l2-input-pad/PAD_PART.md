@@ -16,7 +16,7 @@ file named; [I] estimate.
 
 | Item | Where | Notes |
 | --- | --- | --- |
-| Pad | `cdm_right` variant of g1-pad-devices (`macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in.gds.gz`, `0615202e`): resistor-and-diode block moved 19.6 um right | stub labels ng*/pg* dropped, `ana` / `IP_IN` dropped (internal), `PAD` renamed `pad` |
+| Pad | `cdm_right` variant of g1-pad-devices (`macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz`, cell `gf180_cm_io__asig_in_cdmr`, `31a2a1c5`): resistor-and-diode block moved 19.6 um right | stub labels ng*/pg* dropped, `ana` / `IP_IN` dropped (internal), `PAD` renamed `pad` |
 | Gate ties `rtie_pair` | (59.5, 214.0), right of the PAD riser (Metal2 x 56.1-58.1) | ng / pg bars as in `s2d_pad_in`; the pg bar lengthened from x 63.485 to 65.29 to reach the pg pin |
 | `pmos_unit_array4_g53` + `deg_r4_ab` | lower left (2.0, 215.5), 37.42 x 125.78 (l1-pmos-arrays `af5c76d1`: two contact rows on the tail-well rings); resistor centred in the array's channel (ISOSUB box), source jogs as in the 155 um layout | A1 A2 = u0 u1 (`ana` / `vref`), F2 = u2 (`outn` / `vcm`), F1 = u3 (`vcm` / `outp`) |
 | South channel | Metal1 tracks y 213.3 + 0.66 k (k = 0..4), between the ng bar (top 212.8) and the array | k 0: `vref` west + `ana` east; k 1 empty (no fold node beside `ana`); k 2 `y`, 3 `vcm`, 4 `x` |
@@ -35,10 +35,13 @@ as proposed.
 rails: 8 under DVDD (the array's two vdd lines at y 265.5, 273.5, 281.5, 297.5), 1 under DVSS (`deg_r4_ab` body), and
 `rtie_pair`'s dvdd / dvss taps as in `s2d_pad_in`.
 
-**Cell names:** four cells of the `cdm_right` pad have the default pad's names but different content
-(`gf180_cm_io__asig_in`, `gf180_cm_io__asig_in_base`, `comp018green_esd_cdm`, `comp018green_out_paddrv_4T_PMOS_GROUP`;
-compared shape by shape). In this GDS they carry the suffix `_cdmr`, so that a chip GDS with both pad forms cannot mix
-them up. The primitives are flattened into the top cell; one top cell.
+**Cell names:** the pad file is used as g1-pad-devices delivers it (`31a2a1c5`): its top and base cells, whose
+content differs from the default pad's, are `gf180_cm_io__asig_in_cdmr` / `gf180_cm_io__asig_in_base_cdmr`; every
+other cell keeps its PDK name and content. Check [V] (`scripts/layout/check_pdk_cells.py <gds>`, file `pdk_cells.txt`):
+every cell of this GDS whose name is in `gf180mcu_ocd_io.gds` is flat-identical there (merged-region XOR per layer
+empty, texts equal): **PDK CELLS: SAME (16 common cells)**. (Until 6cffbf50 this builder renamed four cells itself,
+two of them on a wrong, shape-order-dependent comparison; geometry unchanged by the switch, flat XOR 0.) The
+primitives are flattened into the top cell; one top cell.
 
 **Room left in the pad [V, from the free-zone map]:** D1' below the block (x 39.75..72.5, y 209.75..264.5) except
 `rtie_pair` (59.5..69.3 x 214..224.4), the PAD riser (56.1..58.1) and the `ana` riser (x 41.75); D2' above the block
@@ -53,12 +56,13 @@ them up. The primitives are flattened into the top cell; one top cell.
 | Magic + netgen LVS against the pad-part LVS reference | same (`macros/gf180_cm_io/scripts/lvs_magic.sh`) | `magic_lvs/gf180mcu_IOPadSingle2Diff.lvs.out` | **match uniquely**, 48 devices, 22 nets, 12 ports |
 | LVS reference = g2-input-pad's pad-part sheet netlist | `scripts/layout/lvs_equiv.py --rev origin/claude/g2-input-pad --ref netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice --out verification/gf180mcu_IOPadSingle2Diff/lvs_equiv_pad75` | `lvs_equiv_pad75/report.txt` | **EQUIV: MATCH** at `98cbd21c` (23 devices each side after the listed reductions; `Rsub` dropped as a simulation element) |
 | negative test of the equivalence | same with `--ref lvs_equiv_pad75/negative/wrong_outp_outn_swapped.spice --out .../negative` (F1 / F2 gates swapped) | `lvs_equiv_pad75/negative/report.txt` | MISMATCH, as it must |
-| Contacts of the kept ESD blocks | `scripts/layout/check_pad_contacts.py <cdm_right pad> gf180_cm_io__asig_in <gds> gf180mcu_IOPadSingle2Diff --internal ana` | `contacts.txt` | **PASS**: DVDD, DVSS, VDD, VSS, PAD, `ana` keep all contacts on one net each; ng0..7 on one net, pg0..7 on one net |
+| Contacts of the kept ESD blocks | `scripts/layout/check_pad_contacts.py <cdm_right pad _cdmr> gf180_cm_io__asig_in_cdmr <gds> gf180mcu_IOPadSingle2Diff --internal ana` | `contacts.txt` | **PASS**: DVDD, DVSS, VDD, VSS, PAD, `ana` keep all contacts on one net each; ng0..7 on one net, pg0..7 on one net |
+| PDK-named cells = PDK library | `scripts/layout/check_pdk_cells.py <gds>` | `pdk_cells.txt` | **SAME**, 16 common cells (flat XOR 0, texts equal) |
 | Harness pad edge check | `pad_edge_check.py --pins` (fork branch `wide-custom-pads-cm` `ba94c12`, read only) | `pad_edge_check.txt` | `EDGE_SUMMARY ok`; the seven pins found; two warnings on the pad's own Metal2 VSS abutment strips (0.15 um shifted, from the base cell) |
 | Latch-up, core rules | `lu_check.py --per-well <gds>` (`scripts/l2_slot/lu_check.py`, `claude/l2-slot` `eea9710f`) | `lu_check_per_well.md` | amplifier wells: LU.4 <= 9.53 um (ok); LU.7 15.5 % (eight tub wells) and 6.0 % (the two tail wells, two contact rows; 2.9 % with the one-row array, section 4). Pad's own clamps (Latchup_MK, I/O rules IO.1-IO.4; coordinator 02:23): LU.4 22.66 / LU.3 21.02 um, as in the bare pad |
 
 Primitives (pinned): `pmos_unit_array4_g53` `af5c76d1` (l1-pmos-arrays, `macros/l1_pmos_primitives/layout/`; the
-earlier one-row copy in this macro's `layout/klayout/prims/` is no longer used by the pad part), `deg_r4_ab` and `rtie_pair` `c80d8d2b` (l1-passives), pad `cdm_right` `0615202e`, pad
+earlier one-row copy in this macro's `layout/klayout/prims/` is no longer used by the pad part), `deg_r4_ab` and `rtie_pair` `c80d8d2b` (l1-passives), pad `cdm_right` `_cdmr` `31a2a1c5`, pad
 netlist `92bbe8d6`. No NMOS primitive is in the pad part.
 
 ## 3. Wiring capacitance inside the pad part [V]
