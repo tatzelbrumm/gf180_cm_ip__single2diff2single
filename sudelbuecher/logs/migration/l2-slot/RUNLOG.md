@@ -342,3 +342,19 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
 - slot_16 floorplan (scripts/l2_slot/p3slot.py plan, docs/migration/l2-slot/SLOT_PLAN.md): blocks in the west
   370 um next to the pads, s2d_slot room 150 x 140 against the input pad's pins, about 84 % of the slot free before
   routing. Open: the s2d_slot interface (pad pins change once s2d_slot is inside the slot), keeper room in s16_ls5.
+
+## 2026-12-03 05:30 to 07:20 s2d_slot box, slot cells, slot_16 routed and checked
+
+- Coordinator: the 8 earlier blocks and the frame list accepted by rerun (merged into migration d7c918d0). New
+  slot_16 sheet with XS2D (g2-slot 0c4561a9; RR dummies 6d458b1e); frame list rerun on 6d458b1e (0ac80fac).
+- s2d_slot box agreed with l2-input-pad: 150 x 140 at (4.2, 225.4), pad-side pins on its west edge at the pad pins' y
+  (straight 4.2 um Metal2 stubs), a lane for vref / outp / outn / vcm, south pins; GDS delivered (d062c2ed).
+- bypass_rb rebuilt with the true MX, pad_ref_rb on it (a6b25a33); slot cells l2s_pd / l2s_do / l2s_rbus checked
+  (p3slotcells.py, all pass).
+- slot_16 (p3slotroute.py, 5657c983): router at slot scale needed two fixes: Region growth cached per pin (profile:
+  149 of 240 s in Region.sized; blocks unchanged by repro XOR) and the A* limit raised for the corridor detour.
+  KLayout DRC 0, LVS match (ports by p3slotroute.port_check: the deck's flag_missing_ports rejects the two joined
+  pins), negative fails, Magic DRC 0, netgen match, LU ok, pad stubs cover the pad pins. Free 79 %, largest
+  rectangle 809 x 360 um free on every layer.
+- Open: keeper room (owner; my dialog was cut off twice by worker restarts), the retired klayout/slot_16.gds
+  alongside the new one, wrapper names of the input pad pins (h-harness).
