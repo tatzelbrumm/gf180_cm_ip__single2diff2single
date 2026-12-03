@@ -89,6 +89,12 @@ These are properties of the circuits; a layout primitive does not change them ex
   `pmos_oa_cascodes` (four rows on 5 common vertical gate fingers: 11.50 x 21.60 um), PRIMITIVES.md sections 2 and 3.
   To be back-annotated by `g2-slot`: P8C is now 5 fingers of 1.6 um (W 8, was 2 of 4 um); P0C and P2C left the
   cascode cell (ports `vpg`, `c2`, `vbr`) and must be placed as single transistors by the integration.
+- Guard rings (owner note "DOUBLE GUARD RING MAY BE EXCESSIVE", migration 67245e31), checked for `pmos_oa_mirror` and
+  `pmos_oa_cascodes` only (rule 0) with `python3 -I scripts/primitives/ring_check.py pmos_oa_mirror pmos_oa_cascodes`:
+  each has one closed n+ tap ring, COMP 0.36 um wide on all four sides (contact 0.22 + 2 x 0.07), one contact row,
+  and no second ring (no COMP outside the n-well). Nothing to remove; areas unchanged (3292 um2, 248 um2). The
+  1.01 um between ring and outline is the outline convention (n-well 0.16 over the ring + 0.85 to the edge), not a
+  ring. The PDK KLayout deck has no latch-up tap-distance rule (GR.* apply to the die's GUARD_RING_MK only).
 - MS1 (BG start-up) drawn W 0.36 L 60 instead of W 0.3 L 50 (same W/L; a 0.3 um COMP takes no contact without a
   dogbone): to be back-annotated by `g2-slot`.
 - Slot cells follow `g2-slot` DEVICES.md v3 (c3268af); regenerate on the next change.
