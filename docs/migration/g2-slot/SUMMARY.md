@@ -469,4 +469,18 @@ each sheet, nothing else changed. Log: `results/frames.txt`.
   driving `s16_an_1` to 1.103 V (= `vcm`)**: `d2s_slot`'s own level shifter now has its input inverters `XI1` / `XI2` on the
   slot's `vdd_3v3` (before: the pad's always-on `VDD`), so its latch holds 'on' like `s16_ls5`. The sequencing rule
   (section 8) excludes that state; the coordinator takes it into the owner report.
-- Slot benches (`slot_modes.py` with the real pad part instead of `d2s_beh`, `crit3`, `devv`): running.
+- **Slot benches** (real pad part instead of `d2s_beh`; on the merged tree: `XPS` w 40u nf 5, `XPDH` L 30):
+  - **The slot decks now run without KLU.** With KLU they crawled after the output stage's enable delay (about 30 us: one
+    `slot_modes` deck > 3000 s, run lost); without it the 14 cases take 23 s with the same values.
+  - `slot_modes` 3.3 V typical (`results/split_d2s/slot_modes_3v3_d2s.txt`): 14 / 14; signals as before; `I5` 184.09 uA,
+    `I3` 1.26 uA (`d2s_slot`'s `XI1` / `XI2` on `vdd_3v3`); `v3_drop_*`: output pad stays on (`pad_out` - `vcm` 0.000 V),
+    `I5` 124.79 uA.
+  - Output pad core-edge levels at 3.0 / 3.3 / 5.0 / 5.5 V: INTERFACE.md section 2 (`results/split_d2s/d2s_edge_levels.txt`).
+  - `crit3` (`results/split_d2s/crit3_d2s.txt`, 76 decks, 51 s): slot unpowered, a new net forced to 5.5 V through 1 kOhm:
+    `vabn` 0.84 mA, `a` 0.47 mA, `en_hvd` 0.33 mA, `vcn2` 0.23 mA into the dead `vdd_5v0` (PMOS drains of the bias
+    tree, `XPCR`, `en_delay`); `vfb`, `vabp`, `b` about 0. In the circuit the pad part holds these nets with the slot off
+    (`en_hvd` pulled down, `vabn` clamped low by `XSABN`, `vabp` high by `XSABP` onto NMOS only, `a` isolated by `XPS`), so
+    the currents need a fault. Powered: forcing `en_hvd` to -0.5 V draws 0.33 mA (I5 526 uA).
+  - `devv` default, 5.5 V ff -40 C (`results/split_d2s/devv_5v5_ff_m40_d2s.txt`): 644 devices, 0 without node data, worst
+    5.50 V (the ring). devv now uses `rshunt` 1e9: `s2d_en`'s keeper midpoint `kpm` (two series 25 um NMOS without junction
+    areas) is held by gmin only and drifted to 139 V without KLU; reported to g2-input-pad's owner via the coordinator.

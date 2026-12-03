@@ -64,6 +64,10 @@ def run(case, ring, corner, temp):
     # the raw is written right after the transient: the deck's meas results are named like nodes (outp, outn, bus0, bus1,
     # vinp, vinn, ...) and replace those node vectors once measured (2026-12-03: they were missing from the raw before)
     d = d.replace(".control\n", f".control\nset filetype=ascii\n", 1)
+    # rshunt 1e9 here (not 1e12 as in slot_modes): s2d_en's keeper midpoint kpm sits between two off 25 um NMOS without
+    # junction areas (no ad / as / pd / ps), so it is held by gmin only; without KLU it drifted to 139 V (2026-12-03).
+    # 1 nA per volt pins such nodes and changes no driven node measurably.
+    d = d.replace(".option rshunt=1e12", ".option rshunt=1e9")
     d = re.sub(r"^(tran [^\n]*\n)", lambda m: m.group(1) + f"linearize\nwrite {raw}\n", d, count=1, flags=re.M)
     p = os.path.join(tmp, "d.spice"); open(p, "w").write(d)
     subprocess.run(["ngspice", "-b", p], capture_output=True, text=True, cwd=tmp, timeout=int(os.environ.get("G2_TIMEOUT", "3000")))
