@@ -775,26 +775,35 @@ def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94
     other 2-unit device go into the centre column: lower slot the 2-unit device, upper slot the diode on the outer
     finger (source on the ring), the inner finger a dummy with all terminals on the gate net (its inner source
     strip is cut from the bus). All other devices in 2-unit slots, point-symmetric about the centre; one dummy slot
-    pair (drain on src) at the outermost positions fills the grid.
+    pair (drain on src) at the outermost positions fills the grid. Without a diode device (2026-12-03 repartition:
+    PO0..2, PA / PB, PB0..2 / PBV) every column is a normal one and the channel has no gate track.
     """
     diode = [d for d in devices if d[1] == gate]
-    assert len(diode) == 1 and diode[0][2] == 1, "one diode device of 1 unit (P0)"
-    rest = [d for d in devices if d[1] != gate]
-    two = [d for d in rest if d[2] == 2]
-    assert two, "one 2-unit device for the centre column (P2)"
-    centre_lo = two[0]
-    others = [d for d in rest if d is not centre_lo]
+    assert len(diode) <= 1, "at most one diode device"
+    if diode:
+        assert diode[0][2] == 1, "the diode device has 1 unit (P0)"
+        rest = [d for d in devices if d[1] != gate]
+        two = [d for d in rest if d[2] == 2]
+        assert two, "one 2-unit device for the centre column (P2)"
+        centre_lo = two[0]
+        others = [d for d in rest if d is not centre_lo]
+        ncn = ncols - 1                                      # normal columns
+    else:
+        centre_lo, others, ncn = None, list(devices), ncols
+    assert all(u % 2 == 0 for (_, _, u) in others), "2-unit slots"
     need = {n: u // 2 for (n, _, u) in others}
     nslots = sum(need.values())
-    ncn = ncols - 1                                          # normal columns
     ndum = 2 * ncn - nslots
     assert ndum >= 0 and ndum % 2 == 0, (nslots, ncols)
     pre = {}
     for i in range(ndum // 2):                               # dummy pairs on the outermost columns
         pre[(0, i)] = pre[(1, ncn - 1 - i)] = "DUM"
     place = _sym_assign(2, ncn, need, pre)
-    col_of = lambda c: c if c < ncn // 2 else c + 1          # noqa: E731  normal column -> physical column
-    cc = ncn // 2                                            # physical centre column
+    if diode:
+        col_of = lambda c: c if c < ncn // 2 else c + 1      # noqa: E731  normal column -> physical column
+        cc = ncn // 2                                        # physical centre column
+    else:
+        col_of, cc = (lambda c: c), None                     # noqa: E731
     drain_of = {n: d for (n, d, _) in devices}
     drain_of["DUM"] = src
 
@@ -804,8 +813,8 @@ def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94
     ne, rw, rg = R["nw_enc_n"], R["ring_w"], R["ring_gap"]
     nf = 2
     lu = 2 * R["sd_end"] + nf * l + (nf - 1) * R["sd_mid"]
-    nets = list(dict.fromkeys([gate, centre_lo[1]] + [drain_of[place[(r, c)]] for r in (0, 1) for c in range(ncn)
-                                                       if place[(r, c)] != "DUM"]))
+    nets = list(dict.fromkeys(([gate, centre_lo[1]] if diode else []) +
+                              [drain_of[place[(r, c)]] for r in (0, 1) for c in range(ncn) if place[(r, c)] != "DUM"]))
     all_nets = [n for n in nets if n != gate]
     ct0 = round(rg + lu, 3)                                  # lower row: COMP from rg (ring inner edge at y = 0)
     y_tr = [round(ct0 + 0.25 + i * TRACK_P, 3) for i in range(len(nets))]
@@ -845,8 +854,11 @@ def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94
     c = sd[0][2]
     g.box("m1", rx1, c - 0.19, rx2, c + 0.19)
     c = sd[1][0]
-    g.box("m1", rx1, c - 0.19, xs[cc] - 0.40, c + 0.19)
-    g.box("m1", x_st[1][cc] + 0.19 + 0.40, c - 0.19, rx2, c + 0.19)
+    if diode:
+        g.box("m1", rx1, c - 0.19, xs[cc] - 0.40, c + 0.19)
+        g.box("m1", x_st[1][cc] + 0.19 + 0.40, c - 0.19, rx2, c + 0.19)
+    else:
+        g.box("m1", rx1, c - 0.19, rx2, c + 0.19)
     pins, devs = [], []
 
     def track_y(net):
@@ -883,24 +895,25 @@ def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94
                 devs.append((f"{dev}_r{r}c{k}", drain_of[dev], gate, src, src, 2 * w, l, 2))
     # centre column: lower slot the 2-unit device; upper: the diode (outer finger, source on the ring) and a dummy
     # on the gate net (inner finger; its inner source strip goes onto the drain line, i.e. the gate net)
-    k = cc
-    drain_to(k, 0, centre_lo[1])
-    devs.append((f"{centre_lo[0]}_c{k}", centre_lo[1], gate, src, src, 2 * w, l, 2))
-    drain_to(k, 1, gate)
-    c = sd[1][0]
-    g.box("m1", xs[k] + w - 0.1, c - 0.19, x_st[1][k] + 0.19, c + 0.19)
-    g.via_at(x_st[1][k], c, m1=False, m2=False)
-    devs.append((f"{diode[0][0]}_c{k}", gate, gate, src, src, w, l, 1))
-    devs.append((f"D{diode[0][0]}_c{k}", gate, gate, gate, src, w, l, 1))
-    grid[0][k], grid[1][k] = centre_lo[0], diode[0][0] + "+d"
+    if diode:
+        k = cc
+        drain_to(k, 0, centre_lo[1])
+        devs.append((f"{centre_lo[0]}_c{k}", centre_lo[1], gate, src, src, 2 * w, l, 2))
+        drain_to(k, 1, gate)
+        c = sd[1][0]
+        g.box("m1", xs[k] + w - 0.1, c - 0.19, x_st[1][k] + 0.19, c + 0.19)
+        g.via_at(x_st[1][k], c, m1=False, m2=False)
+        devs.append((f"{diode[0][0]}_c{k}", gate, gate, src, src, w, l, 1))
+        devs.append((f"D{diode[0][0]}_c{k}", gate, gate, gate, src, w, l, 1))
+        grid[0][k], grid[1][k] = centre_lo[0], diode[0][0] + "+d"
     # end dummies: all strips on src
     for side, x1 in (("L", xdl), ("R", xdr)):
         for r in (0, 1):
             jumper(x1, w_dum, r)
         devs.append((f"DE{side}", src, gate, src, src, 2 * nf * w_dum, l, 2 * nf))
-    # tracks in the channel; the gate track only from the left gate line to the centre column
+    # tracks in the channel; the gate track (diode only) from the left gate line to the centre column
     for net, ty in zip(nets, y_tr):
-        if net == gate:
+        if net == gate and diode:
             g.box("m1", vg[0] - 0.19, ty, x_st[1][cc] + 0.25, ty + TRACK_W)
             g.via_at(vg[0], ty + TRACK_W / 2, m1=False, m2=False)
         else:
@@ -927,7 +940,7 @@ def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94
     info = dict(cell=cell_name, kind="rot_mirror", devices_spec=devices, w=w, l=l, ncols=ncols, placement=grid,
                 bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
                 size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
-                detail=[round(bb.left, 3), round(bb.bottom, 3), round(xs[2] + w + gap, 3), round(bb.top, 3)])
+                detail=[round(bb.left, 3), round(bb.bottom, 3), round(xs[min(2, ncols - 1)] + w + gap, 3), round(bb.top, 3)])
     return ly, top, info, ports
 
 
@@ -1011,15 +1024,14 @@ def oa_cascodes_rot(**kw):
 
 
 # OA cascodes stacked (owner, 2026-12-03: "rotated back 90 degrees for better aspect ratio"): vertical gate fingers
-# again, the four devices as rows on 5 common gate fingers (gate_stack). POC0..2 keep 5 fingers of 4 um; P8C (W 8)
-# becomes 5 fingers of 1.6 um (was 2 of 4 um). P0C and P2C stay broken out. Bottom row first.
-OA_CASCODES_STACK = [("POC0", 4.0, "co0", "d0"), ("POC1", 4.0, "co1", "d1"), ("P8C", 1.6, "c8", "vnc"),
-                     ("POC2", 4.0, "co2", "d2")]
+# again, the devices as rows on 5 common gate fingers (gate_stack). Repartition (2026-12-03, one cell per sheet):
+# only bias_dist_pd's POC0..2 (5 fingers of 4 um); P8C, P0C, P2C are single transistors placed by l2-slot.
+OA_CASCODES_STACK = [("POC0", 4.0, "co0", "d0"), ("POC1", 4.0, "co1", "d1"), ("POC2", 4.0, "co2", "d2")]
 
 
 def oa_cascodes_stack(**kw):
     kw.setdefault("cell_name", "pmos_oa_cascodes")
-    return gate_stack(OA_CASCODES_STACK, nf=5, l=1.0, gate="vpc", **kw)
+    return gate_stack(OA_CASCODES_STACK, nf=5, l=1.0, gate="vpc_oa", **kw)
 
 
 OA_DEVICES = [("P0", "vpg", 1), ("P2", "c2", 2), ("P8", "c8", 8), ("PO0", "co0", 20), ("PO1", "co1", 20),

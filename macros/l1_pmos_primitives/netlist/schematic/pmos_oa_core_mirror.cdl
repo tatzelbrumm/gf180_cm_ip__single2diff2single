@@ -1,0 +1,12 @@
+* pmos_oa_core_mirror: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt pmos_oa_core_mirror vpg_oa c2 c8 vdd
+MP8_r0c0 c8 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+MP8_r1c0 c8 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+MP8_r0c2 c8 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+MP8_r1c2 c8 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+MP2_c1 c2 vpg_oa vdd vdd pfet_06v0 W=8u L=4u nf=2
+MP0_c1 vpg_oa vpg_oa vdd vdd pfet_06v0 W=4u L=4u nf=1
+MDP0_c1 vpg_oa vpg_oa vpg_oa vdd pfet_06v0 W=4u L=4u nf=1
+MDEL vdd vpg_oa vdd vdd pfet_06v0 W=4u L=4u nf=4
+MDER vdd vpg_oa vdd vdd pfet_06v0 W=4u L=4u nf=4
+.ends

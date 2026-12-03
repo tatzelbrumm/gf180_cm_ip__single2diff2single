@@ -34,7 +34,8 @@ def check(cell):
                         (db.Box(bb.center().x, bb.center().y - 10, bb.right, bb.center().y + 10), "w")):   # right
         cut = (ring & db.Region(box)).merged()
         widths.append(sum(p.bbox().height() if across == "h" else p.bbox().width() for p in cut.each()) / um)
-    side = ring & db.Region(db.Box(bb.center().x - 3000, bb.bottom, bb.center().x + 3000, bb.bottom + 2000))
+    wb = int(round(widths[0] * um))                   # bottom side only, between the left and right sides
+    side = ring & db.Region(db.Box(bb.left + wb, bb.bottom, bb.right - wb, bb.bottom + wb))
     rows = len({p.bbox().bottom for p in (co & side).each()})
     outside = (comp - nw).count()
     d = dg.bbox()

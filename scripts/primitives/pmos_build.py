@@ -41,17 +41,41 @@ PRIMITIVES = {
     "pmos_unit_stack6": (pmos_arrays.unit_stack, dict(n_units=6, cell_name="pmos_unit_stack6"), ("u0_gp", "u0_gn")),
     "pmos_unit_stack4": (pmos_arrays.unit_stack, dict(n_units=4, cell_name="pmos_unit_stack4"), ("u0_gp", "u0_gn")),
     "pmos_unit_stack2": (pmos_arrays.unit_stack, dict(n_units=2, cell_name="pmos_unit_stack2"), ("u1_x", "u1_y")),
-    # slot, under papst_text: Oguey-Aebischer PMOS mirror P0 / P2 / P8 and the three distribution legs PO0..PO2
+    # RETIRED by the repartition (2026-12-03, owner: "split with the two arrays abutted"): replaced by
+    # pmos_oa_core_mirror + pmos_dist_oa_mirror; kept buildable until l2-slot's blocks are accepted.
+    # slot: Oguey-Aebischer PMOS mirror P0 / P2 / P8 and the three distribution legs PO0..PO2
     # re-layout 2026-12-03 (owner: "rotate transistors so gates are connected by abutment", then "source contacts
     # on the outside, if connected to well tap, and wiring in the middle of the array"): rot_mirror, 19 columns,
     # two rows of 2 horizontal gate fingers, each finger one poly bar through all columns, outer sources on the
     # ring, one drain channel between the rows; was mirror_array(rows=3), then 4 fingers with channels outside
     "pmos_oa_mirror": (pmos_slot.oa_mirror_rot, dict(cell_name="pmos_oa_mirror"), ("c2", "c8")),
-    # slot: the cascodes of that mirror, gate vpc (P0C diode), one row
-    # re-layout 2026-12-03 (owner: "abut gates, maybe rotate transistors, break out small transistors", then
-    # "rotated back 90 degrees for better aspect ratio"): gate_stack, POC0..2 and P8C as rows on 5 common vertical
-    # gate fingers; P0C and P2C broken out (they leave the cell); was device_row, then rot_row (one gate bar)
-    "pmos_oa_cascodes": (pmos_slot.oa_cascodes_stack, dict(cell_name="pmos_oa_cascodes"), ("d0", "vnc")),
+    # repartition 2026-12-03 (migration 717ddc1a, S16_CORE_PARTITION.md section 4): one cell per sheet, style of the
+    # accepted pmos_oa_mirror v2 (rot_mirror), column gap 1.60 (drain lines at +-0.34 um in the gap). The two OA
+    # arrays have the same row heights (3 channel tracks each), so they abut with their rows aligned. Negative
+    # tests of arrays of equal devices swap a drain with the gate (two equal drains swapped are an equivalent circuit).
+    # oa_core_pd: P0 (diode) / P2 / P8 on vpg_oa; 3 columns, centre P2 / P0 + partner, P8 in the side columns
+    "pmos_oa_core_mirror": (functools.partial(pmos_slot.rot_mirror, [("P0", "vpg_oa", 1), ("P2", "c2", 2),
+                                                                     ("P8", "c8", 8)]),
+                            dict(gate="vpg_oa", ncols=3, gap=1.60, cell_name="pmos_oa_core_mirror"), ("c2", "c8")),
+    # bias_dist_pd: OA legs PO0..2, 80/4/20 each, 15 columns x 2 rows, point-symmetric
+    "pmos_dist_oa_mirror": (functools.partial(pmos_slot.rot_mirror, [("PO0", "co0", 20), ("PO1", "co1", 20),
+                                                                     ("PO2", "co2", 20)]),
+                            dict(gate="vpg_oa", ncols=15, gap=1.60, cell_name="pmos_dist_oa_mirror"), ("co0", "vpg_oa")),
+    # bias_dist_pd: cascodes POC0..2 only (gate_stack, 3 rows on 5 common vertical gate fingers); P8C, P0C, P2C are
+    # single transistors (l2-slot). Was device_row, then rot_row, then gate_stack with P8C.
+    "pmos_oa_cascodes": (pmos_slot.oa_cascodes_stack, dict(cell_name="pmos_oa_cascodes"), ("d0", "d1")),
+    # bias_dist_pd: BG legs PB0..2 and PBV (decision 1 a, "move the legs"), 24/4/4 each as 6 um fingers, 4 x 2
+    "pmos_dist_bg_mirror": (functools.partial(pmos_slot.rot_mirror, [("PB0", "cb0", 4), ("PB1", "cb1", 4),
+                                                                     ("PB2", "cb2", 4), ("PBV", "cbv", 4)]),
+                            dict(w=6.0, gate="vpg_bg", ncols=4, gap=1.60, cell_name="pmos_dist_bg_mirror"),
+                            ("cb0", "vpg_bg")),
+    # bias_dist_pd: the BG legs' cascodes PBC0..2 on vpcl (12/1/2, 6 um fingers), rows on 2 common gate fingers
+    "pmos_dist_bg_cascodes": (functools.partial(pmos_slot.gate_stack, [
+        ("PBC0", 6.0, "cb0", "d0"), ("PBC1", 6.0, "cb1", "d1"), ("PBC2", 6.0, "cb2", "d2")]),
+        dict(nf=2, l=1.0, gate="vpcl", cell_name="pmos_dist_bg_cascodes"), ("d0", "vpcl")),
+    # bias_dist_pd: PBCV (12/1/2) alone, gate vpc_bg (no gate shared with PBC0..2)
+    "pmos_dist_bgv_cascode": (functools.partial(pmos_slot.gate_stack, [("PBCV", 6.0, "cbv", "ivcm")]),
+                              dict(nf=2, l=1.0, gate="vpc_bg", cell_name="pmos_dist_bgv_cascode"), ("ivcm", "vpc_bg")),
     # input pad (g2-input-pad DEVICES.md v1): loads LP, LN and the CMFB diode D, W 24 L 4 as 4 fingers of 6 um,
     # gate vcmfb, 2 x 3 slots, D in the middle pair, LP / LN on the diagonals
     "pmos_s2d_loads": (functools.partial(pmos_slot.mirror_array, [("D", "dd", 4), ("LP", "lp", 4), ("LN", "ln", 4)]),
@@ -83,30 +107,16 @@ PRIMITIVES = {
     # slot, replica OTA pair BA, BB (v3; the unit's input device), each in its own n-well
     "pmos_rb_tubs": (functools.partial(pmos_slot.tub_row, pmos_slot.RB_TUBS), dict(cell_name="pmos_rb_tubs"),
                      ("BA_g", "BB_d")),
-    # slot, bandgap (g2-slot bg_core_pd.spice, bias_dist_pd.spice): core mirror PA, PB and the distribution's BG legs
-    # PB0..PB2, all W 24 L 4 (4 fingers of 6 um), gate vpg_bg; 2 x 5 slots, PA / PB innermost
-    # slot bandgap group s16_bg (owner, 2026-12-02: transistors that share a gate stacked along their width, gates
-    # connected by abutment): core mirror PA, PB, vcm leg PBV and BG legs PB0..PB2, W 24 L 4 (4 fingers of 6 um),
-    # gate vpg_bg, 2 x 6 slots on continuous gate fingers through both rows, one gate strap above the stack
-    "pmos_bg_mirror": (functools.partial(pmos_slot.mirror_array, [("PA", "ca", 4), ("PB", "cb", 4), ("PBV", "cbv", 4),
-                                                                  ("PB0", "cb0", 4), ("PB1", "cb1", 4),
-                                                                  ("PB2", "cb2", 4)]),
-                       dict(rows=2, w=6.0, l=4.0, gate="vpg_bg", abut=True, cell_name="pmos_bg_mirror"),
-                       ("ca", "vpg_bg")),
-    # cascodes on vpc_bg: PBC (drain vpg_bg, closes the diode), PAC (drain g), PBCV (drain ivcm), W 12 L 1 as
-    # 2 fingers of 6 um, one stack on shared gate fingers
+    # s16_bg, bg_core_pd (repartition 2026-12-03; the hold is lifted): core mirror PA, PB only, 24/4/4 each as 6 um
+    # fingers, gate vpg_bg; rot_mirror, 2 columns x 2 rows, cross-coupled. The legs PB0..2 / PBV moved to
+    # pmos_dist_bg_mirror; pmos_bg_leg_cascodes (PBC0..2) retired (-> pmos_dist_bg_cascodes); pmos_bg_startup dropped
+    "pmos_bg_mirror": (functools.partial(pmos_slot.rot_mirror, [("PA", "ca", 4), ("PB", "cb", 4)]),
+                       dict(w=6.0, gate="vpg_bg", ncols=2, gap=1.60, cell_name="pmos_bg_mirror"), ("ca", "vpg_bg")),
+    # bg_core_pd: cascodes on vpc_bg, PBC (drain vpg_bg, closes the diode), PAC (drain g), 12/1/2 as 2 fingers of
+    # 6 um, rows on common gate fingers (PBCV moved to pmos_dist_bgv_cascode)
     "pmos_bg_cascodes": (functools.partial(pmos_slot.gate_stack, [
-        ("PBC", 6.0, "cb", "vpg_bg"), ("PAC", 6.0, "ca", "g"), ("PBCV", 6.0, "cbv", "ivcm")]),
+        ("PBC", 6.0, "cb", "vpg_bg"), ("PAC", 6.0, "ca", "g")]),
         dict(nf=2, l=1.0, gate="vpc_bg", cell_name="pmos_bg_cascodes"), ("g", "vpc_bg")),
-    # the BG legs' cascodes PBC0..PBC2 on the switched gate vpcl, one stack on shared gate fingers
-    "pmos_bg_leg_cascodes": (functools.partial(pmos_slot.gate_stack, [
-        ("PBC0", 6.0, "cb0", "d0"), ("PBC1", 6.0, "cb1", "d1"), ("PBC2", 6.0, "cb2", "d2")]),
-        dict(nf=2, l=1.0, gate="vpcl", cell_name="pmos_bg_leg_cascodes"), ("d0", "vpcl")),
-    # bandgap start-up MS1 as MS1A, MS1B in series (vdd - ms1m - ks), W 0.36 L 30 each, gate en_b, under one 30 um
-    # gate (took over l2-slot's l2s_su_bg); MS1B drawn with source and drain swapped so that ms1m is on one side
-    "pmos_bg_startup": (functools.partial(pmos_slot.gate_stack, [
-        ("MS1A", 0.36, "vdd", "ms1m"), ("MS1B", 0.36, "ks", "ms1m")]),
-        dict(nf=1, l=30.0, gate="en_b", cell_name="pmos_bg_startup"), ("ks", "en_b")),
     # input pad power-down (g2-input-pad s2d_pd): TPP, TNP tie the outputs to vcm while disabled, W 1 L 1
     # + BPC, the cascode bias diode of the bias tree (W 2 L 6, gate = drain = vbpc, source vdd)
     "pmos_s2d_pd_switches": (functools.partial(pmos_slot.switch_row, [

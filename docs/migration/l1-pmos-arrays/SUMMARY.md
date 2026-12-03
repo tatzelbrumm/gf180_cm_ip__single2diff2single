@@ -73,14 +73,9 @@ These are properties of the circuits; a layout primitive does not change them ex
 
 ## Open problems
 
-- **UNFINISHED (2026-12-02, on hold by the owner):** abutted-gate versions of the s16_bg PMOS cells (owner's request,
-  passed on by `l2-slot`): `mirror_array(..., abut=True)` (gate fingers continuous through both rows, one strap
-  above) and the new `gate_stack` (cascodes and the start-up pair stacked on shared gate fingers) are in
-  `scripts/primitives/pmos_slot.py`, and `pmos_build.py` now configures `pmos_bg_mirror`, `pmos_bg_cascodes`,
-  `pmos_bg_leg_cascodes` with them plus a new `pmos_bg_startup`. **Not built:** the files in
-  `macros/l1_pmos_primitives/` are still the previous versions. Scratch checks only (outside the build): the
-  abutted `pmos_bg_mirror` gave KLayout DRC 0 and LVS match; the three `gate_stack` cells KLayout DRC 0, LVS with the
-  right connectivity but devices extracted as `pfet_03v3` because the scratch run had no Dualgate (the build adds it).
+- **Done (was unfinished 2026-12-02, on hold):** the abutted-gate s16_bg cells. With the repartition the s16_bg
+  cells are `pmos_bg_mirror` (PA / PB, `rot_mirror`) and `pmos_bg_cascodes` (PBC / PAC, `gate_stack`), built and
+  checked; `mirror_array(..., abut=True)` stays in `pmos_slot.py` unused.
 
 - Input pad area: `pmos_unit_stack4` (A1, A2, F1, F2) fits the pad's 37.25 um strip; the CMFB units (stack2,
   22.54 x 68.58) and the resistor blocks do not fit with it; placement is the integration's / coordinator's call.
@@ -107,6 +102,14 @@ These are properties of the circuits; a layout primitive does not change them ex
   **Decision (coordinator, owner rule migration 7d7948c7, compactness first outside the pads): no second contact
   row; `l2-slot`'s block-level `lu_check` decides with the shared taps. `pmos_oa_mirror` v2 accepted as is.** Both
   cells are routed in Metal1 and Metal2 only (no Metal3).
+- **Repartition of 2026-12-03 (one cell per sheet, migration 717ddc1a), done:** new `pmos_oa_core_mirror`,
+  `pmos_dist_oa_mirror`, `pmos_dist_bg_mirror`, `pmos_dist_bg_cascodes`, `pmos_dist_bgv_cascode`; changed
+  `pmos_oa_cascodes` (POC0..2 only), `pmos_bg_mirror` (PA / PB only), `pmos_bg_cascodes` (PBC / PAC only); retired
+  `pmos_oa_mirror`, `pmos_bg_leg_cascodes` (files kept until the blocks are accepted); `pmos_bg_startup` dropped.
+  PRIMITIVES.md section 9. For `g2-slot`'s sheets: P0's partner finger is D = G = S = `vpg_oa`, B = `vdd`; mirror
+  end dummies D = S = B = `vdd`, G = the gate net. LU.7 below 3 % in `pmos_dist_oa_mirror` (2.2 %) and
+  `pmos_dist_bg_mirror` (2.9 %), left to the block-level check. The s16_bg hold is lifted; the unfinished abutted
+  `mirror_array` / `gate_stack` work of 2026-12-02 is superseded by these cells.
 - MS1 (BG start-up) drawn W 0.36 L 60 instead of W 0.3 L 50 (same W/L; a 0.3 um COMP takes no contact without a
   dogbone): to be back-annotated by `g2-slot`.
 - Slot cells follow `g2-slot` DEVICES.md v3 (c3268af); regenerate on the next change.

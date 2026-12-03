@@ -42,8 +42,13 @@ below are rounded from it). Check results: `macros/l1_pmos_primitives/verificati
 | `pmos_unit_stack6` | 6 units, compact (no channel) | 50.30 x 68.58 | 1b |
 | `pmos_unit_stack4` | 4 units, compact | 36.42 x 68.58 | 1b |
 | `pmos_unit_stack2` | 2 units, compact | 22.54 x 68.58 | 1b |
-| `pmos_oa_mirror` | slot: OA mirror + distribution legs (rotated, abutted gates, sources on the ring, drain channel in the middle) | 125.06 x 26.32 | 2 |
-| `pmos_oa_cascodes` | slot: OA cascodes POC0..2, P8C (4 rows on 5 common vertical gate fingers; P0C, P2C broken out) | 11.50 x 21.60 | 3 |
+| `pmos_oa_mirror` | **retired** by the repartition (-> `pmos_oa_core_mirror` + `pmos_dist_oa_mirror`); slot: OA mirror + distribution legs | 125.06 x 26.32 | 2 |
+| `pmos_oa_core_mirror` | `oa_core_pd`: P0, P2, P8 (rotated, abutted gates) | 26.56 x 24.46 | 9 |
+| `pmos_dist_oa_mirror` | `bias_dist_pd`: PO0..2 (rotated, abutted gates; abuts `pmos_oa_core_mirror`, rows aligned) | 94.46 x 24.46 | 9 |
+| `pmos_oa_cascodes` | `bias_dist_pd`: POC0..2 (3 rows on 5 common vertical gate fingers; P8C, P0C, P2C single transistors, l2-slot) | 11.50 x 19.10 | 3, 9 |
+| `pmos_dist_bg_mirror` | `bias_dist_pd`: BG legs PB0..2, PBV (rotated, abutted gates) | 41.56 x 25.08 | 9 |
+| `pmos_dist_bg_cascodes` | `bias_dist_pd`: PBC0..2 (gate `vpcl`, common gate fingers) | 6.94 x 25.10 | 9 |
+| `pmos_dist_bgv_cascode` | `bias_dist_pd`: PBCV (gate `vpc_bg`) | 6.94 x 11.30 | 9 |
 | `pmos_s2d_loads` | input pad: LP, D, LN | 44.02 x 24.12 | 4 |
 | `pmos_s2d_load_cascodes` | input pad: LPC, DC, LNC | 15.38 x 15.62 | 4 |
 | `pmos_d2s_loads` | output pad: PL, PR | 34.28 x 22.88 | 4 |
@@ -52,9 +57,9 @@ below are rounded from it). Check results: `macros/l1_pmos_primitives/verificati
 | `pmos_d2s_bias_tails` | output pad: BP, PBN, PBNC | 26.48 x 22.52 | 5 |
 | `pmos_rb_tails` | slot replica: BP, BT, PBNC (v3) | 23.48 x 22.52 | 5 |
 | `pmos_rb_tubs` | slot replica OTA pair: BA, BB (v3) | 13.88 x 14.26 | 6 |
-| `pmos_bg_mirror` | slot bandgap: PA, PB, vcm leg PBV + BG legs PB0..2 | 73.24 x 27.84 | 7 |
-| `pmos_bg_cascodes` | slot bandgap cascodes PAC, PBC, PBCV (gate `vpc_bg`) | 16.94 x 11.62 | 7 |
-| `pmos_bg_leg_cascodes` | slot BG legs' cascodes PBC0..2 (gate `vpcl`) | 16.94 x 11.62 | 7 |
+| `pmos_bg_mirror` | `s16_bg` (`bg_core_pd`): PA, PB (rotated, abutted gates) | 24.96 x 23.84 | 7, 9 |
+| `pmos_bg_cascodes` | `s16_bg` (`bg_core_pd`): PBC, PAC (gate `vpc_bg`, common gate fingers) | 6.94 x 18.20 | 7, 9 |
+| `pmos_bg_leg_cascodes` | **retired** by the repartition (-> `pmos_dist_bg_cascodes`); files of `ff6264e` kept | 16.94 x 11.62 | 7 |
 | `pmos_s2d_pd_switches` | input pad: TPP, TNP, BPC | 17.38 x 8.60 | 8 |
 | `pmos_d2s_switches` | output pad: XIEP, XSA, XSABP, XBPC | 17.56 x 8.22 | 8 |
 | `pmos_d2s_classab_tubs` | output pad class-AB: FPL, ABP, RP2 (own n-wells) | 16.26 x 12.26 | 6 |
@@ -136,6 +141,9 @@ does not fit below it with routing room, nor in the 32.75 x 54.75 / 32.75 x 35 b
 
 ## 2. `pmos_oa_mirror`: Oguey-Aebischer mirror with the distribution legs (slot)
 
+**Retired by the repartition of 2026-12-03 (section 9):** split into `pmos_oa_core_mirror` and `pmos_dist_oa_mirror`,
+same style. The cell stays buildable, and its files stay, until `l2-slot`'s blocks are accepted.
+
 **Re-laid out 2026-12-03, in two steps** (owner: "rotate transistors so gates are connected by abutment",
 `docs/launch/PRIMITIVE_RELAYOUT_TASK.md`; then "maybe put source contacts on the outside, if connected to well tap,
 and wiring in the middle of the array to avoid duplication"). Generator `rot_mirror` in `pmos_slot.py`. Same
@@ -185,6 +193,9 @@ strips on the ring, the drain channel between the rows with the `vpg` track reac
 ![pmos_oa_mirror detail](../../../macros/l1_pmos_primitives/render/img/pmos_oa_mirror_detail.png)
 
 ## 3. `pmos_oa_cascodes` (slot)
+
+**Repartition of 2026-12-03 (section 9):** P8C left the cell too (a single transistor placed by `l2-slot`, like
+P0C / P2C); the cell holds POC0..2 only, gate port `vpc_oa`, 11.50 x 19.10 um. The text below is the version with P8C.
 
 **Re-laid out 2026-12-03, in two steps** (owner: "abut gates, maybe rotate transistors, break out small
 transistors"; then "should actually be rotated back 90 degrees for better aspect ratio"). Generator `gate_stack` in
@@ -250,6 +261,10 @@ FPL (W 8 L 1, gate `vabp`, drain `l1`, source `l2`), ABP (W 8 L 1, `vabp`, `b`, 
 
 ## 7. Bandgap PMOS (slot): `pmos_bg_mirror`, `pmos_bg_cascodes`
 
+**Repartition of 2026-12-03 (section 9):** `pmos_bg_mirror` holds PA / PB only, `pmos_bg_cascodes` PBC / PAC only;
+the legs PB0..2 / PBV and their cascodes moved to `bias_dist_pd`'s cells; `pmos_bg_leg_cascodes` is retired. The
+text below is the earlier version.
+
 From `claude/g2-slot` DEVICES.md v3, `bg_core_pd.spice` and `bias_dist_pd.spice`. Mirror: PA, PB (core), PBV (the
 vcm leg, drain `cbv`) and the distribution's BG legs PB0..2, all W 24 L 4 as 4 fingers of 6 um on `vpg_bg`,
 2 x 6 slots `PB2 PB0 PB PA PBV PB1` / `PB1 PBV PA PB PB0 PB2` (PA and PB cross-coupled in the centre, every device
@@ -273,6 +288,122 @@ W 0.3 L 50; **drawn W 0.36 L 60**, the same W/L, because a 0.3 um COMP takes no 
 `en_b_bg`, drain `ks_bg`), replica TGP (W 1 L 1, `iref` to `ni`, gate `en_b_rb`); net names with `_bg` / `_rb`
 are this cell's, to keep the three blocks' local names apart. 172 um long because of the L 50 / 60 gates: better
 placed outside the art box (the control area) or in an L-shaped gap.
+
+## 9. Repartition of 2026-12-03: one cell per sheet
+
+Owner's answers to the partition questions (`docs/launch/l2_s16_core_REPARTITION_TASK.md`, migration 717ddc1a;
+`docs/migration/l2-slot/S16_CORE_PARTITION.md` section 4, `claude/l2-slot` e8299413): every primitive holds the
+devices of one sheet only. Mirrors in the style of the accepted `pmos_oa_mirror` v2 (`rot_mirror`: horizontal gate
+fingers, each one poly bar through all columns and the end dummies; outer sources on the n+ ring; one drain channel
+between the two rows; column gap 1.60 um), cascodes as `gate_stack` (rows on common vertical gate fingers, one poly
+strap). Port names are the s16-level nets (S16_CORE_PARTITION.md section 2); the sheet's name in brackets.
+
+| cell | sheet | devices (W / L / nf) | placement (upper row / lower row) | ports | size um |
+| --- | --- | --- | --- | --- | --- |
+| `pmos_oa_core_mirror` | `oa_core_pd` | P0 4/4/1 (diode), P2 8/4/2, P8 32/4/8; P0 partner; end dummies | `P8 P0+d P8` / `P8 P2 P8` | `vpg_oa` (`vpg`), `c2`, `c8`, `vdd` | 26.56 x 24.46 |
+| `pmos_dist_oa_mirror` | `bias_dist_pd` | PO0, PO1, PO2 80/4/20 each; end dummies | 15 columns, point-symmetric (`OUTLINES`) | `vpg_oa`, `co0..2` (`net1/3/5`), `vdd` | 94.46 x 24.46 |
+| `pmos_oa_cascodes` | `bias_dist_pd` | POC0..2 20/1/5 each, 3 rows on 5 fingers | | `vpc_oa`, `co0..2`, `d0..2`, `vdd` | 11.50 x 19.10 |
+| `pmos_dist_bg_mirror` | `bias_dist_pd` | PB0, PB1, PB2, PBV 24/4/4 each (6 um fingers); end dummies | `PBV PB1 PB0 PB2` / `PB2 PB0 PB1 PBV` | `vpg_bg`, `cb0..2`, `cbv` (`net2/4/6/7`), `vdd` | 41.56 x 25.08 |
+| `pmos_dist_bg_cascodes` | `bias_dist_pd` | PBC0..2 12/1/2 each, 3 rows on 2 fingers | | `vpcl`, `cb0..2`, `d0..2`, `vdd` | 6.94 x 25.10 |
+| `pmos_dist_bgv_cascode` | `bias_dist_pd` | PBCV 12/1/2 (gate shared with no other device here) | | `vpc_bg`, `cbv`, `ivcm`, `vdd` | 6.94 x 11.30 |
+| `pmos_bg_mirror` | `bg_core_pd` (`s16_bg`) | PA, PB 24/4/4 each (6 um fingers); end dummies | `PB PA` / `PA PB` (cross-coupled) | `vpg_bg` (`vpg`), `ca`, `cb`, `vdd` | 24.96 x 23.84 |
+| `pmos_bg_cascodes` | `bg_core_pd` (`s16_bg`) | PBC (`cb` -> `vpg_bg`), PAC (`ca` -> `g`) 12/1/2, 2 rows on 2 fingers | | `vpc_bg` (`vpc`), `ca`, `cb`, `g`, `vpg_bg`, `vdd` | 6.94 x 18.20 |
+
+Note on placement: the JSON files hold the exact grid (`placement`, lower row first); every device of a mirror is a
+point-symmetric set of 2-finger slots about the array centre.
+
+- **Abutment of the OA mirrors:** `pmos_oa_core_mirror` and `pmos_dist_oa_mirror` have the same height (24.46 um)
+  and the same row and track positions (3 channel tracks each), so placed side by side on their outlines their rows
+  line up; P0 / P2 / P8 and PO0..2 then sit a few um apart. Together 121.02 x 24.46 um (2960 um2) against 125.06 x
+  26.32 um (3292 um2) for the retired `pmos_oa_mirror`.
+- **Dummies (for `g2-slot`'s sheets, owner: "go on the sheets"; gate-line end dummies on the gate net):** each
+  mirror has end dummies at both ends of both rows, 2 fingers of W 1 L 4 per row end, D = S = B = `vdd`, G = the
+  mirror's gate net; in KLayout's combined netlist W 8 per cell. P0's partner finger (W 4 L 4) in
+  `pmos_oa_core_mirror`: **D = G = S = `vpg_oa`, B = `vdd`** (the gate bar is continuous, so it cannot have its gate
+  on `vdd` as section 4's table proposed). The cascode cells have no dummies.
+- **Moved out:** P8C (with P0C, P2C) is a single transistor of `l2-slot`; PBCV got its own cell
+  `pmos_dist_bgv_cascode` (the coordinator may make it a single transistor instead).
+- **Retired:** `pmos_oa_mirror` (-> `pmos_oa_core_mirror` + `pmos_dist_oa_mirror`), `pmos_bg_leg_cascodes` (->
+  `pmos_dist_bg_cascodes`); their files stay until `l2-slot`'s blocks are accepted. `pmos_bg_startup` (unfinished,
+  never built) is dropped from the build.
+
+Checks, every cell: KLayout DRC 0, KLayout LVS match, negative test fails (equal-device arrays swap a drain label
+with the gate label, because two equal drains swapped give an equivalent circuit), Magic DRC 0, netgen "Circuits
+match uniquely", `ring_check.py`: one n+ ring, COMP 0.36 um, one contact row, no COMP outside the n-well; Metal1 and
+Metal2 only. Latch-up (`l2-slot`'s `scripts/l2_slot/lu_check.py`, design manual 14.3.1):
+
+| cell | LU.4 (MV <= 15 um) | LU.7 (guideline >= 3 %) |
+| --- | --- | --- |
+| `pmos_oa_core_mirror` | 9.80 ok | 4.0 % ok |
+| `pmos_dist_oa_mirror` | 9.80 ok | **2.2 %** |
+| `pmos_oa_cascodes` | 3.88 ok | 8.2 % ok |
+| `pmos_dist_bg_mirror` | 9.80 ok | **2.9 %** |
+| `pmos_dist_bg_cascodes` | 2.01 ok | 14.5 % ok |
+| `pmos_dist_bgv_cascode` | 1.84 ok | 21.0 % ok |
+| `pmos_bg_mirror` | 9.80 ok | 3.8 % ok |
+| `pmos_bg_cascodes` | 2.01 ok | 16.1 % ok |
+
+The two LU.7 shortfalls are left to `l2-slot`'s block-level check, as decided for `pmos_oa_mirror` (coordinator,
+owner rule migration 7d7948c7).
+
+```
+export USER=root
+C="pmos_oa_core_mirror pmos_dist_oa_mirror pmos_oa_cascodes pmos_dist_bg_mirror pmos_dist_bg_cascodes pmos_dist_bgv_cascode pmos_bg_mirror pmos_bg_cascodes"
+python3 -I scripts/primitives/pmos_build.py $C
+python3 -I scripts/primitives/pmos_build.py --magic $C
+python3 -I scripts/primitives/ring_check.py $C
+python3 -I scripts/l2_slot/lu_check.py $(for c in $C; do echo macros/l1_pmos_primitives/layout/$c.gds; done)   # claude/l2-slot
+```
+
+Renders (whole cell; zoom on the gate abutment), `macros/l1_pmos_primitives/render/img/`:
+
+![pmos_oa_core_mirror](../../../macros/l1_pmos_primitives/render/img/pmos_oa_core_mirror.png)
+
+`pmos_oa_core_mirror` zoom (left end: gate bars through the columns, their heads, the channel):
+
+![pmos_oa_core_mirror detail](../../../macros/l1_pmos_primitives/render/img/pmos_oa_core_mirror_detail.png)
+
+![pmos_dist_oa_mirror](../../../macros/l1_pmos_primitives/render/img/pmos_dist_oa_mirror.png)
+
+`pmos_dist_oa_mirror` zoom (left end):
+
+![pmos_dist_oa_mirror detail](../../../macros/l1_pmos_primitives/render/img/pmos_dist_oa_mirror_detail.png)
+
+![pmos_oa_cascodes](../../../macros/l1_pmos_primitives/render/img/pmos_oa_cascodes.png)
+
+`pmos_oa_cascodes` zoom (top rows and the gate strap):
+
+![pmos_oa_cascodes detail](../../../macros/l1_pmos_primitives/render/img/pmos_oa_cascodes_detail.png)
+
+![pmos_dist_bg_mirror](../../../macros/l1_pmos_primitives/render/img/pmos_dist_bg_mirror.png)
+
+`pmos_dist_bg_mirror` zoom (left end):
+
+![pmos_dist_bg_mirror detail](../../../macros/l1_pmos_primitives/render/img/pmos_dist_bg_mirror_detail.png)
+
+![pmos_dist_bg_cascodes](../../../macros/l1_pmos_primitives/render/img/pmos_dist_bg_cascodes.png)
+
+`pmos_dist_bg_cascodes` zoom (top rows and the gate strap):
+
+![pmos_dist_bg_cascodes detail](../../../macros/l1_pmos_primitives/render/img/pmos_dist_bg_cascodes_detail.png)
+
+![pmos_dist_bgv_cascode](../../../macros/l1_pmos_primitives/render/img/pmos_dist_bgv_cascode.png)
+
+`pmos_dist_bgv_cascode` zoom (whole cell):
+
+![pmos_dist_bgv_cascode detail](../../../macros/l1_pmos_primitives/render/img/pmos_dist_bgv_cascode_detail.png)
+
+![pmos_bg_mirror](../../../macros/l1_pmos_primitives/render/img/pmos_bg_mirror.png)
+
+`pmos_bg_mirror` zoom (left end):
+
+![pmos_bg_mirror detail](../../../macros/l1_pmos_primitives/render/img/pmos_bg_mirror_detail.png)
+
+![pmos_bg_cascodes](../../../macros/l1_pmos_primitives/render/img/pmos_bg_cascodes.png)
+
+`pmos_bg_cascodes` zoom (top row and the gate strap):
+
+![pmos_bg_cascodes detail](../../../macros/l1_pmos_primitives/render/img/pmos_bg_cascodes_detail.png)
 
 ## Checks (all cells)
 
