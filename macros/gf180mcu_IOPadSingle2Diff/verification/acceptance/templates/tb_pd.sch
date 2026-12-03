@@ -48,6 +48,9 @@ value="
 * rshunt 1e12 (was 1e14): with 1e14 states of the real output pad had no operating point (g2-output-pad, 2026-12-02);
 * 1 pA/V per node against nA ... mA results
 .options savecurrents method=gear reltol=1e-4 rshunt=1e12
+* itl1 1000 (default 100): op aid only (coordinator 2026-12-03). With the s2d_sys / reordered netlist 2 of 96 pd_3v3 points
+* (typical, ring 3.0 V, pad at the ring) need more DC Newton iterations; a converged solution does not depend on it
+.options itl1=1000
 .option warn=1
 .control
 save all
