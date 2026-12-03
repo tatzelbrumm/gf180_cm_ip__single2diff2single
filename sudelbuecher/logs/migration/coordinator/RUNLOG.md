@@ -337,3 +337,7 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 
 - l2-input-pad s2d_slot ee02c918: rerun all pass, accepted as fallback; compaction (~110 x 120) requested, l2-slot to confirm the box first. Pad part 76aaa1ec (cleaned cdmr pad): rerun all pass, accepted; held with g2-input-pad. migration 65722061.
 - l2-output-pad 82d06f94: fail-safe / typical / stress rerun byte-identical, no singular OP. Merged 529e2f98, acceptance f98ce6c5. Next: pad rebuild on cleaned _w4_4.
+
+### 2026-12-03 07:05 UTC — l2-output-pad cfefa3e2 merged
+
+- Pad regenerated on the cleaned asig_out_w4_4; rerun: rebuild XOR none, vs migration 36/10 only (8 boxes); DRC / conn / LVS as before. Merged 5b46acea, acceptance 9951d5d0. Output pad milestone complete.
