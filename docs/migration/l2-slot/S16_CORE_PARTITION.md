@@ -289,3 +289,11 @@ would make the layout's net names follow the sheet (optional).
    slot-level LVS against the `slot_16` sheet's netlist; box check; `lvs_equiv_all.sh` updated.
 3. The old flat cell stays in git history and on the branch until the new block is accepted. If decision 1 is (a),
    `s16_bg` changes too (outside this task's scope while it is on hold).
+
+## 6. Primitive-to-schematic map (task item 5)
+
+`docs/migration/l2-slot/PRIM_SHEET_MAP.md`: per primitive cell the sheet instances it draws (sheet file, instance,
+xschem x / y, finger / row / slot index inside the primitive), and one annotated image per sheet under `slot_16.sch`
+(`render/<sheet>_prims.svg` / `.png`, xschem export, every MOSFET boxed and labelled with its primitive), with the
+primitive dummies that have no sheet instance listed under each image. Sheets netlisted again on `migration` @
+`eec51b5e`: 13 sheets, 0 mismatches [V].
