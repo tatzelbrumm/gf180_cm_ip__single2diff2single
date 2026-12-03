@@ -1,0 +1,6 @@
+gds /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/pinswrap/B/gf180_cm_io/gds/gf180_cm_io__asig_in.gds
+gds /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/pinswrap/B/gf180_cm_io/gds/gf180_cm_io__asig_out.gds
+gds /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/pinswrap/B/gf180_cm_io/gds/gf180_cm_io__asig_in_w4_4.gds
+gds /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/pinswrap/B/gf180_cm_io/gds/gf180_cm_io__asig_out_w4_4.gds
+magic exit 0 ; error lines: []
+views in /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/pinswrap/B/gf180_cm_io ['gds', 'lef', 'mag', 'spice', 'verilog']

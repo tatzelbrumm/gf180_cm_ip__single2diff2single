@@ -175,3 +175,14 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   MATCH, tracked reports byte-identical (`lvs_all.txt`). Harness views (h-harness) and l2's `_wr4_4` not touched.
   Pushed `36276de7`, reported.
 - 3 Dec 05:51 Coordinator: `36276de7` accepted and merged (migration `60643a0c`); its rerun XOR 0 against the commit, only the 3 / 8 boxes against migration. No further action.
+- 3 Dec 09:49 Coordinator: harness views (`harness/gf180_cm_io`, my `make_harness_views.py`) still carried the orphan
+  boxes (h-harness's finding). Fast-forwarded my branch to migration `a1e5727e`, regenerated. XOR old vs new per cell:
+  only 36/10, 3 boxes (1.305 um2) per input pad, 8 (2.934 um2) per output pad, removed; labels identical; LEF Metal2 OBS
+  strips at the core edge now end at 348.39; mag: box rects gone, core-pin port indices shifted (count unchanged);
+  base cells, replica block, spice, verilog byte-identical; round trip identical; harness LVS (plain) MATCH, reports
+  unchanged (`outputs/harness_regen/`). Pushed `aaab30c9`, reported.
+- 3 Dec 09:53 Coordinator: `aaab30c9` accepted and merged (migration `4fab7e04`, record `7d6f4632`); its rerun: lef/mag/spice/verilog identical, gds XOR 0 against the commit. Standing by.
+- 3 Dec 10:53 Coordinator (owner decision): label the body pins of R1..R4 in `gf180_cm_io__asig_in.sch` DVDD (the owner's
+  hand edit `e218eb73` had dropped labels l83 l86 l89 l92). Fast-forwarded locally to migration `d6938eca`, located the
+  resistors (2600, -540..-360, rot 3 flip 1) and the symbol's body pin B (-20, 0). Then the coordinator CANCELLED the task
+  (the owner fixes the sheet himself). Nothing edited, committed or pushed; remote branch stays `aaab30c9`. Standing by.

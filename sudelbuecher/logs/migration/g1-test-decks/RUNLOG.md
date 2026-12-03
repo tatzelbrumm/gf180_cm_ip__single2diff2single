@@ -101,3 +101,9 @@ Session `g1-test-decks` of the gf180mcuD migration; design files on branch `clau
 - Coordinator 05:17 / 05:20: slot_modes etc. are g2-slot's files (rule 0): delivered as a patch only,
   `docs/migration/g1-test-decks/slot_modes_split/` (3802dea2). Before 14/14 cases fail at 0c4561a9; after 14/14 run, signal
   numbers unchanged, I5 +54.4 uA, I3 -0.33 uA. ~10 min per case (real loop now).
+- 07:07-07:16: tb_pd op aid. Unconditional `.options itl1=1000` (60aa58e0) moved 58 of 94 converged points; replaced by
+  a retry only after a failed op (`if length(v(outp)) > 0`; `$curplot` is `op1` even after a failure). Converged
+  points bit-identical, failing ones converge, both tie models 77/6/0 (a2f967c2).
+- 11:06: owner fixed the sheet (5d7b49dd, migration dba1ba5d). `--model design` 77/6/0; netlist equals sysbodytie; all 17
+  parameter tables byte-identical. Removed the *bodytie models and my four results folders (0fd0d8cb). l2-input-pad's
+  sysbodytie_mc / _typ17 still cite `--model sysbodytie`: reported to the coordinator, not edited.

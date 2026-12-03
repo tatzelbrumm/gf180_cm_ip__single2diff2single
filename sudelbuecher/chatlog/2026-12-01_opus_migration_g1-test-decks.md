@@ -8,7 +8,7 @@ Session `session_01XU3KH5VcVZn4fAksGFB2A4`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 08:07; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 12:12; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -7692,7 +7692,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git 
 
 I'll update the RUNLOG on `sudel_buecher` and export the chat log.
 
-*[Ran a command (in the cloud container).]*
+*[Ran a command (in the cloud container; 2 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -7716,6 +7716,792 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
   numbers unchanged, I5 +54.4 uA, I3 -0.33 uA. ~10 min per case (real loop now).
 EOF
 python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 claude-opus-5-5 >/dev/null && git add sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md && git commit -q -m "g1-test-decks: RUNLOG (s2d_sys switch, floating R1..R4 bodies, slot_modes patch), chatlog export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin sudel_buecher && git log --oneline -1
+```
+
+</details>
+
+The input-pad deck now uses `s2d_sys` as its design DUT. On its own the run hangs: ngspice can't find an operating point. The cause is not the split but a schematic error that came in with a hand edit to a sheet I don't own. With that error worked around, the split changes no deterministic number.
+
+**The hang:** in `macros/gf180_cm_io/schematic/xschem/gf180_cm_io__asig_in.sch`, the body pins of resistors R1..R4 are no longer connected. They were on DVDD until the hand edit e218eb73 ("hand edited macros/", 2026-12-02), which moved them on the sheet. The unsplit sheet just before the split hangs the same way, and tying the four bodies back to DVDD fixes it (operating point in 0.3 s). I did not edit the sheet. The coordinator confirmed the finding and has asked the owner to reconnect the pins.
+
+**Comparison with the pre-split 77 pass / 6 fail:** I ran two models with only that tie applied, both labelled as workarounds:
+
+| Run | Pass | Fail | Error |
+| --- | ---: | ---: | ---: |
+| Pre-split result | 77 | 6 | 0 |
+| Unsplit sheet at 98cbd21c^, with the tie | 72 | 6 | 5 |
+| `s2d_sys`, with the tie | 72 | 6 | 5 |
+
+- **The split alone:** 86 of 92 rows are identical. The 6 that differ are the mismatch Monte Carlo rows, which all still pass. They differ because the instances were renamed, which changes the random draws, not because the circuit changed.
+- **The other differences from 77/6** come from the two sheet edits before the split (d2d92dce, e218eb73). Netlisted and sorted line by line, the sheet behind the 77/6 run and the sheet just before the split are identical apart from the four resistor bodies. So those edits only reordered the netlist, and the effects are numerical:
+  - The integral nonlinearity row changes in its last digit.
+  - One input-range point (ff, 5.5 V, −40 °C) now finds the true edge, 0.008 V, instead of the template's 0.758 V fallback.
+  - Two of 96 operating points in `pd_3v3` no longer converge, which turns its 5 rows into Error.
+
+The command (unchanged, 17 parameters):
+`python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model design -p dc_3v3_params dc_5v0_params dc_iref_params range_params window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params`
+The full row-by-row table is in `docs/migration/g1-test-decks/S2D_SYS_DECK.md` (pushed as f719affa) and has gone to the coordinator.
+
+**Slot bench patch:** the coordinator also asked me to update g2-slot's behavioural-pad slot bench (`slot_modes.py`) to the split pad's pins, then corrected that those are g2-slot's files. So I delivered a patch, not a commit, in `docs/migration/g1-test-decks/slot_modes_split/` (3802dea2). Before the patch all 14 cases fail at 3.3 V; after it all 14 run.
+- The signal numbers are unchanged, except for 1–2 mV in the `mon` case and 1 mV in `v3_drop_mon`.
+- The slot's 5 V current rises by about 54 µA, because the input amplifier now runs from it.
+- Three related scripts got the same pin renames but were not run.
+
+The coordinator has passed the patch to g2-slot.
+
+Decisions waiting on others:
+- **The resistor pins:** once the owner fixes them, I'll rerun `--model design` and delete the two workaround models.
+- **`pd_3v3` convergence:** the two failing operating points depend on netlist line order. Adding an operating-point aid to that testbench would be a deck change, so I've left that call to the coordinator.
+
+The RUNLOG and chat log are updated on `sudel_buecher`.
+
+## Turn 32 — 2026-12-03 08:07
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+The coordinator approved an operating-point aid in `tb_pd`, limited to `.nodeset` or ngspice options. I'll look at the template, then try options directly on the failing run_32 deck.
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance && cat templates/src/tb_pd.tb
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance && P=$(ls -d _work/sysbodytie/runs/*/parameters/pd_3v3_params); S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/pd; rm -rf $S; mkdir -p $S; for r in 32 34 30; do cp $P/run_$r/tb_pd.spice $S/r$r.spice; done; grep -n "^V\|^R\|^X\|vpad\|^\.option\|^B" $S/r32.spice | head -30; cat $P/run_30/conditions.yaml | tr '\n' ' '
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/pd; cd $S; source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; try(){ tag=$1; opt=$2; for r in 32 34; do sed "s/^.option warn=1/.option warn=1\n$opt/; s/> tb_pd_$r.data/> $tag_$r.data/" r$r.spice > ${tag}_$r.spice; timeout 120 ngspice --batch ${tag}_$r.spice > ${tag}_$r.log 2>&1; echo "$tag r$r rc=$? $(grep -o 'Error[^!]*' ${tag}_$r.log | head -1) data: $(cat ${tag}_$r.data 2>/dev/null)"; done; }; try A ".option itl1=1000 gminsteps=100 srcsteps=100"
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/pd; cd $S; ls; cat _32.data _34.data 2>/dev/null; grep -i "fail\|error\|too small" A_32.log | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/pd; cd $S; cat 32.data 34.data; grep -i "gmin\|source step" A_32.log | head -5
+```
+
+</details>
+
+Raising the iteration limits makes both failing points converge directly. I'll check whether `itl1` alone is enough, to keep the aid minimal.
+
+*[Ran a command (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/pd; cd $S; rm -f 32.data 34.data; source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; for r in 32 34; do sed "s/^.option warn=1/.option warn=1\n.option itl1=1000/; s/> tb_pd_$r.data/> B_$r.data/" r$r.spice > B_$r.spice; timeout 120 ngspice --batch B_$r.spice > B_$r.log 2>&1; echo "B r$r: $(cat B_$r.data 2>/dev/null) $(grep -c 'stepping' B_$r.log)"; done
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance && python3 - <<'EOF'
+p='templates/src/tb_pd.tb'
+s=open(p).read()
+a='''.options savecurrents method=gear reltol=1e-4 rshunt=1e12
+'''
+assert a in s
+s=s.replace(a,a+'''* itl1 1000 (default 100): op aid only (coordinator 2026-12-03). With the s2d_sys / reordered netlist 2 of 96 pd_3v3 points
+* (typical, ring 3.0 V, pad at the ring) need more DC Newton iterations; a converged solution does not depend on it
+.options itl1=1000
+''')
+open(p,'w').write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && cat scripts/acceptance/make_templates.py | sed -n 1,15p | grep -i usage -A3; git status --short
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+head -20 scripts/acceptance/make_templates.py; grep -rn "make_templates" docs/migration/g1-test-decks/*.md scripts/acceptance/*.sh | head -3
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 scripts/acceptance/make_templates.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/templates >/dev/null && git status --short && git diff --stat; source .designinit >/dev/null 2>&1; export USER=root; for m in sysbodytie presplitbodytie; do python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model $m --tag opaid -p pd_3v3_params pd_5v0_params > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/opaid_$m.log 2>&1; echo "$m $?"; done
+```
+
+</details>
+
+The pd reruns with the aid are running on both workaround models. I'll compare them run by run with the earlier results when they finish.
+
+*[Ran a command (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short && git add macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/templates && git commit -q -m "acceptance (input pad): tb_pd op aid .options itl1=1000 (coordinator 2026-12-03); circuit and limits unchanged
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
+```
+
+</details>
+
+I committed and pushed the `tb_pd` operating-point aid (`.options itl1=1000`) as `60aa58e0`. The `pd_3v3` and `pd_5v0` reruns on both workaround models are still running.
+
+## Turn 33 — 2026-12-03 08:09
+
+**User:**
+
+<task-notification>
+<task-id>b5n51l9nu</task-id>
+<tool-use-id>toolu_0111mY1vKaYK7VywnWDTCi79</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/tasks/b5n51l9nu.output</output-file>
+<status>completed</status>
+<summary>Background command "python3 scripts/acceptance/make_templates.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/templates &gt;/dev/null &amp;&amp; git status --short &amp;&amp; git diff --stat; source .designinit &gt;/dev/null 2&gt;&amp;1; export USER=root; for m in sysbodytie presplitbodytie; do python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model $m --tag opaid -p pd_3v3_params pd_5v0_params &gt; /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/opaid_$m.log 2&gt;&amp;1; echo "$m $?"; done" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Ran a command (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance && cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/tasks/b5n51l9nu.output; for m in sysbodytie presplitbodytie; do tail -1 results/${m}_opaid/COMMAND.txt; done; python3 - <<'EOF'
+def tab(f):
+    d={}
+    for l in open(f):
+        if l.startswith("| run_"):
+            c=[x.strip() for x in l.strip().strip("|").split("|")]; d[c[0]]=c[1:]
+    return d
+def rows(f):
+    return [[x.strip() for x in l.strip().strip("|").split("|")] for l in open(f) if l.startswith("|") and not l.startswith("| :") and "Parameter" not in l]
+for m in ("sysbodytie","presplitbodytie"):
+    for p in ("pd_3v3_params","pd_5v0_params"):
+        a=tab(f"results/{m}/parameters/{p}.md"); b=tab(f"results/{m}_opaid/parameters/{p}.md")
+        same=sum(1 for k in a if a[k]==b.get(k)); diff=[k for k in a if a[k]!=b.get(k)]
+        print(m,p,len(a),len(b),"same",same,"diff",diff)
+        for k in diff: print("   before",k,a[k]); print("   after ",k,b[k])
+    S=rows(f"results/{m}_opaid/summary.md")
+    for r in S: print("  ", " | ".join(r[:1]+r[4:10]))
+EOF
+```
+
+</details>
+
+Both reruns started at 07:08, only 15 s apart, which is suspiciously fast. Also, the earlier result folders have no `pd_3v3` table because that parameter errored. I'll check what the reruns produced.
+
+*[Ran a command (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance && ls results/sysbodytie_opaid results/sysbodytie_opaid/parameters results/sysbodytie/parameters | head -40; grep -c "" results/sysbodytie_opaid/summary.md
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import glob,os
+for m in ("sysbodytie","presplitbodytie"):
+  for p in ("pd_3v3_params","pd_5v0_params"):
+    A=glob.glob(f"_work/{m}/runs/*/parameters/{p}/run_*/*.data"); B=glob.glob(f"_work/{m}_opaid/runs/*/parameters/{p}/run_*/*.data")
+    a={os.path.basename(os.path.dirname(f)):open(f).read().split() for f in A}
+    b={os.path.basename(os.path.dirname(f)):open(f).read().split() for f in B}
+    fmt=lambda v:[f"{float(x):.3e}" for x in v]
+    exact=sum(1 for k in a if a[k] and a[k]==b[k]); printed=sum(1 for k in a if a[k] and fmt(a[k])==fmt(b[k]))
+    empty=[k for k in a if not a[k]]
+    diffs=[k for k in a if a[k] and fmt(a[k])!=fmt(b[k])]
+    print(m,p,"runs",len(a),len(b),"converged before",len(a)-len(empty),"identical exact",exact,"to printed digit",printed,"diff",diffs)
+    for k in empty: print("   now",k,fmt(b[k]))
+EOF
+grep -n "run_32\|run_34" results/sysbodytie_opaid/parameters/pd_3v3_params.md | cut -c1-200; head -4 results/sysbodytie_opaid/parameters/pd_3v3_params.md | sed -n 3p
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/pd; cd $S; source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; P=$(ls -d /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/_work/sysbodytie/runs/*/parameters/pd_3v3_params); cp $P/run_00/tb_pd.spice r00.spice; for r in 32 00 30; do python3 - r$r.spice C_$r.spice $r <<'EOF'
+import sys
+s=open(sys.argv[1]).read()
+s=s.replace("save all\nop\n","save all\nop\nif $curplot eq 'const'\n  echo OPAID retry with itl1=1000\n  option itl1=1000\n  op\nend\n",1)
+s=s.replace(f"> tb_pd_{sys.argv[3]}.data",f"> C_{sys.argv[3]}.data")
+open(sys.argv[2],"w").write(s)
+EOF
+timeout 120 ngspice --batch C_$r.spice > C_$r.log 2>&1; echo "r$r retry=$(grep -c 'OPAID retry' C_$r.log) C: $(cat C_$r.data) orig: $(cat $P/run_$r/tb_pd_$r.data)"; done; grep -i "curplot\|error" C_00.log | head -3
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/pd; cd $S; source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; sed -i "s/^if \$curplot eq 'const'/echo CURPLOT \$curplot\nif \$curplot eq 'const'/" C_32.spice; timeout 120 ngspice --batch C_32.spice 2>&1 | grep -v IKR | grep -i "curplot\|opaid\|error" | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/pd; cd $S; grep -n -A8 "^save all" C_32.spice
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/pd; cd $S; source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; timeout 120 ngspice --batch C_32.spice > C_32.log 2>&1; grep -v "IKR\|Pd=inf\|^ *$" C_32.log | sed -n 1,40p | cut -c1-150
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/pd; cd $S; grep -n "CURPLOT\|OPAID\|op simulation\|aborted\|doAnalyses" C_32.log | head
+```
+
+</details>
+
+After a failed `op`, `$curplot` is `op1`, not `const`, so that test can't detect the failure. I'll test another way to detect it, by checking whether the output vectors exist.
+
+*[Ran a command (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/pd; cd $S; source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; for r in 32 30; do python3 - r$r.spice D_$r.spice $r <<'EOF'
+import sys
+s=open(sys.argv[1]).read()
+s=s.replace("save all\nop\n","save all\nop\nset opaid_ok = 0\nif length(v(outp)) > 0\n  set opaid_ok = 1\nend\necho OPAIDOK $opaid_ok\nif $opaid_ok eq 0\n  echo OPAID retry with itl1=1000\n  option itl1=1000\n  op\nend\n",1)
+s=s.replace(f"> tb_pd_{sys.argv[3]}.data",f"> D_{sys.argv[3]}.data")
+open(sys.argv[2],"w").write(s)
+EOF
+timeout 120 ngspice --batch D_$r.spice > D_$r.log 2>&1; echo "r$r: $(grep -o 'OPAID[A-Z]* *[^ ]*' D_$r.log | tr '\n' ' ') D: $(cat D_$r.data 2>/dev/null)"; done
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance && python3 - <<'EOF'
+p='templates/src/tb_pd.tb'
+s=open(p).read()
+old='''* itl1 1000 (default 100): op aid only (coordinator 2026-12-03). With the s2d_sys / reordered netlist 2 of 96 pd_3v3 points
+* (typical, ring 3.0 V, pad at the ring) need more DC Newton iterations; a converged solution does not depend on it
+.options itl1=1000
+'''
+assert old in s
+s=s.replace(old,'')
+old2='''save all
+op
+'''
+assert old2 in s
+s=s.replace(old2,'''save all
+op
+* op aid (coordinator 2026-12-03): only if this op failed (no vectors), retry once with itl1 1000 (default 100). With the
+* s2d_sys / reordered netlist 2 of 96 pd_3v3 points (typical, ring 3.0 V, pad at the ring) need it. Points that converge
+* on the first op never reach the retry, so their numbers are unchanged (an unconditional itl1 changed the solver path).
+set opaid_ok = 0
+if length(v(outp)) > 0
+  set opaid_ok = 1
+end
+if $opaid_ok eq 0
+  echo op aid: first op failed, retry with itl1=1000
+  option itl1=1000
+  op
+end
+''')
+open(p,'w').write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && python3 scripts/acceptance/make_templates.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/templates >/dev/null && grep -n "opaid\|itl1" macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/templates/tb_pd.sch
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; export USER=root; for m in sysbodytie presplitbodytie; do python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model $m --tag opaid -p pd_3v3_params pd_5v0_params > /dev/null 2>&1; echo "$m $? $(tail -1 macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/${m}_opaid/COMMAND.txt)"; done
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance && python3 - <<'EOF'
+import glob,os
+for m in ("sysbodytie","presplitbodytie"):
+  for p in ("pd_3v3_params","pd_5v0_params"):
+    A=glob.glob(f"_work/{m}/runs/*/parameters/{p}/run_*/*.data"); B=glob.glob(f"_work/{m}_opaid/runs/*/parameters/{p}/run_*/*.data")
+    a={os.path.basename(os.path.dirname(f)):open(f).read().split() for f in A}
+    b={os.path.basename(os.path.dirname(f)):open(f).read().split() for f in B}
+    retried=[os.path.basename(os.path.dirname(f)) for f in glob.glob(f"_work/{m}_opaid/runs/*/parameters/{p}/run_*/ngspice_stdout.out") if "op aid: first op failed" in open(f).read()]
+    exact=sum(1 for k in a if a[k] and a[k]==b[k]); empty=[k for k in a if not a[k]]
+    print(m,p,"runs",len(a),"converged before",len(a)-len(empty),"bit-identical",exact,"retried",sorted(retried))
+    for k in sorted(empty): print("   now",k,b[k])
+EOF
+for m in sysbodytie presplitbodytie; do echo "== $m"; grep "Ring current, off\|VDD current, off\|Pad leakage, off\|Differential output, off\|Output common mode - vcm, off" results/${m}_opaid/summary.md | cut -c1-200; done
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep "run_16 \|run_18 " results/presplitbodytie_opaid/parameters/pd_3v3_params.md; grep "Ring current, off  " results/design/summary.md | cut -c1-200
+```
+
+</details>
+
+Now I'll add this to the report, commit and push.
+
+*[Ran a command (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && cat >> docs/migration/g1-test-decks/S2D_SYS_DECK.md <<'EOF'
+
+## pd_3v3 op aid (coordinator 2026-12-03 07:07)
+
+`templates/src/tb_pd.tb`, control block only: after `op`, if `v(outp)` does not exist (the op failed), the template
+prints `op aid: first op failed, retry with itl1=1000` and runs `op` again with the DC iteration limit raised from 100 to
+1000. There is no new element, no `.nodeset`, and no limit change.
+
+A first attempt set `itl1=1000` unconditionally (60aa58e0). It made the 2 points converge but moved 58 of the 94
+converged points at the printed digit, because it changed the solver path. Hence the conditional retry.
+
+Rerun: the command above with `--model sysbodytie --tag opaid -p pd_3v3_params pd_5v0_params` and the same with
+`--model presplitbodytie --tag opaid` (`results/*_opaid/`, started 07:13:48 / 07:15:03 UTC).
+
+| Model | Parameter | Converged before | Bit-identical after | Retried (now converge) |
+| --- | --- | ---: | ---: | --- |
+| sysbodytie | pd_3v3 | 94 / 96 | 94 | run_32, run_34 (typical, ring 3.0 V, pad 3.0 V, pdstate 0 / 1) |
+| sysbodytie | pd_5v0 | 96 / 96 | 96 | none |
+| presplitbodytie | pd_3v3 | 92 / 96 | 92 | run_32, run_34 (as above), run_16, run_18 (typical, ring 3.0 V, pad 1.5 V, pdstate 0 / 1) |
+| presplitbodytie | pd_5v0 | 96 / 96 | 96 | none |
+
+Values of the retried points (Iio, Icore, Ipad, Vod, Voc):
+- sysbodytie run_32 / run_34: 0.863 nA, 3.3 pA, 0.244 nA, -12.6 nV, -0.194 uV.
+- presplitbodytie run_32 / run_34: 0.863 nA, 3.3 pA, 0.244 nA, -12.4 nV, -0.194 uV.
+- presplitbodytie run_16 / run_18: 0.918 nA, 3.3 pA, 0.068 nA, -2.1 nV, -0.199 uV.
+
+Rows 45-49 (pd_3v3), min / typ / max:
+
+| Row | Pre-split 77/6 | Before aid (both tie models) | After aid: sysbodytie | After aid: presplitbodytie |
+| --- | --- | --- | --- | --- |
+| Ring current, off (limit 1000 nA) | 0.468 / 0.681 / 2.864 nA Pass | Error | 0.468 / 0.689 / 2.864 Pass | 0.468 / 0.711 / 2.864 Pass |
+| VDD current, off (100 nA) | 0.003 / 0.003 / 0.003 nA Pass | Error | 0.003 / 0.003 / 0.003 Pass | 0.003 / 0.003 / 0.003 Pass |
+| Pad leakage, off (+-100 nA) | -0.887 / 0.095 / 7.727 nA Pass | Error | -0.887 / 0.095 / 7.727 Pass | -0.887 / 0.110 / 7.727 Pass |
+| Differential output, off (+-1 mV) | -0.003 / 0.000 / 0.002 mV Pass | Error | -0.003 / 0.000 / 0.002 Pass | same |
+| Output CM - vcm, off (+-1 mV) | -0.000 / 0.000 / 0.002 mV Pass | Error | -0.000 / 0.000 / 0.002 Pass | same |
+
+The typ moves (0.681 -> 0.689 / 0.711 nA; 0.095 -> 0.110 nA) come from the retried points, whose currents are near the solver's
+tolerance level (abstol 1 pA, reltol 1e-4 on nA currents). pd_5v0 rows 50-54 are unchanged. With the aid, both tie models
+give **77 pass / 6 fail / 0 error**, the same counts as before the split.
+EOF
+git add docs/migration/g1-test-decks/S2D_SYS_DECK.md macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/templates macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/sysbodytie_opaid macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/presplitbodytie_opaid && git status --short && git commit -q -m "acceptance (input pad): tb_pd op aid as a conditional retry (itl1 1000 only if the first op failed)
+
+Unconditional itl1 (60aa58e0) moved 58 of 94 converged points; the retry leaves every converged point bit-identical
+(94/94 + 96/96 sysbodytie, 92/92 + 96/96 presplitbodytie) and the failing points converge (2 / 4). pd_3v3 rows 45-49:
+Error -> Pass. Both tie models: 77 pass / 6 fail / 0 error. S2D_SYS_DECK.md updated.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I added the operating-point aid to the power-down testbench (`tb_pd`), and with it both workaround runs give 77 pass / 6 fail / 0 error, the same counts as before the split. Limits and circuit are unchanged.
+
+- **What the aid does:** if the first `op` fails, the testbench raises ngspice's iteration limit (`itl1`) from 100 to 1000 and runs `op` once more. Points that converge on the first try never reach the retry.
+- **Why not simpler:** my first version raised the limit for every point. It fixed the 2 failing points but shifted 58 of the 94 good ones at the printed digit, which broke the coordinator's condition. I replaced it with the conditional retry.
+- **Previously converged points:** all are bit-identical before and after (`pd_3v3` 94/94 on `s2d_sys`, 92/92 on the unsplit sheet; `pd_5v0` 96/96 on both).
+- **Failing points:** all converge now: 2 on `s2d_sys` (typical, 3.0 V ring, pad at 3.0 V) and 4 on the unsplit sheet. The five power-down rows go from Error to Pass. Two typical values move slightly because they now include these points: ring current 0.681 → 0.689 / 0.711 nA, pad leakage 0.095 → 0.110 nA (unsplit sheet). Those currents are at the solver's tolerance level, far below their limits.
+
+The coordinator's own rerun of `s2d_sys` started before this change, so it will still show the 5 errors; a rerun at a2f967c2 should match these numbers. Everything is pushed as a2f967c2, the details are in `docs/migration/g1-test-decks/S2D_SYS_DECK.md`, and the full numbers have gone to the coordinator.
+
+The two workaround models stay until the owner reconnects the R1..R4 body pins; then I'll rerun `--model design` and delete them.
+
+## Turn 34 — 2026-12-03 08:16
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+You've hit your 5-hour limit · resets 9am (UTC) · out of usage credits
+
+Nothing left to do on the current task. The coordinator has accepted and merged my comparison report (f719affa) into `migration` as ca2fadce. Its own rerun of the deck on the `s2d_sys` workaround model gave parameter files identical to mine.
+
+Its last message asked for rows 45-49 before and after the operating-point aid, plus proof that the 94 points that converged before are unchanged. That message was written before my report, which already covers both points. The aid is now a retry only when the first operating point fails, so every previously converged point is bit-identical, and both workaround models give 77 pass / 6 fail / 0 error. That version is pushed as a2f967c2.
+
+Still open, waiting on others:
+- **The pad cell sheet:** once its owner reconnects the R1..R4 body pins, I rerun `--model design` and delete the two workaround models.
+- **The slot bench patch:** the coordinator has passed it to g2-slot to apply and rerun.
+
+## Turn 35 — 2026-12-03 12:06
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (22 lines of output).]*
+
+The owner fixed the R1..R4 body pins. I'll merge `migration` dba1ba5d and run the deck on the drawn sheets.
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -3; git fetch -q origin migration && git merge-base --is-ancestor dba1ba5d FETCH_HEAD && echo ok-anc; git merge -q --no-edit dba1ba5d && git log --oneline -1 && grep -n "ppolyf_u r_width\|^XR[1-4]" macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice | head -4
+```
+
+</details>
+
+The merge was a fast-forward to dba1ba5d. I'll start the full design run in the background.
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/design_top.txt && grep -c "op aid" macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/templates/tb_pd.sch && source .designinit >/dev/null 2>&1; export USER=root; python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model design -j 4 -p dc_3v3_params dc_5v0_params dc_iref_params range_params window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/design_final.log 2>&1; echo exit $?
+```
+
+</details>
+
+I'll check in a few minutes that data files are appearing, since the last design run hung silently.
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 240; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; for d in _work/design/runs/*/parameters/*/; do echo "$(basename $d) $(find $d -name '*.data' | wc -l)/$(find $d -name '*.spice' | wc -l)"; done; head -3 _work/design/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice | cut -c1-150; grep -c "ana PAD DVDD ppolyf_u" _work/design/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice
+```
+
+</details>
+
+The full design run on the fixed sheets is going. A check in 4 minutes confirms that data files are appearing and that the netlist has the R1..R4 bodies on DVDD.
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git push -q origin claude/g1-test-decks && git status -sb | head -1
+```
+
+</details>
+
+I pushed the fast-forward to dba1ba5d. The branch now matches `migration` with the owner's sheet fix. The design run is still in progress.
+
+## Turn 36 — 2026-12-03 12:10
+
+**User:**
+
+<task-notification>
+<task-id>bvzmfvzd8</task-id>
+<tool-use-id>toolu_013aHCdjPY2Rh248AcpgyPnY</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/tasks/bvzmfvzd8.output</output-file>
+<status>completed</status>
+<summary>Background command "sleep 240; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; for d in _work/design/runs/*/parameters/*/; do echo "$(basename $d) $(find $d -name '*.data' | wc -l)/$(find $d -name '*.spice' | wc -l)"; done; head -3 _work/design/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice | cut -c1-150; grep -c "ana PAD DVDD ppolyf_u" _work/design/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Ran a command (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/tasks/bvzmfvzd8.output
+```
+
+</details>
+
+The run is healthy and nearly done: data files are in for every parameter, and the netlist has the four resistor bodies on DVDD. Only the tracking parameters are still running.
+
+## Turn 37 — 2026-12-03 12:11
+
+**User:**
+
+<task-notification>
+<task-id>bn6y77ctm</task-id>
+<tool-use-id>toolu_01YYZ9oksezzAEppKS6FsDDL</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/tasks/bn6y77ctm.output</output-file>
+<status>completed</status>
+<summary>Background command "cat macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/design_top.txt &amp;&amp; grep -c "op aid" macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/templates/tb_pd.sch &amp;&amp; source .designinit &gt;/dev/null 2&gt;&amp;1; export USER=root; python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model design -j 4 -p dc_3v3_params dc_5v0_params dc_iref_params range_params window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params &gt; /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/design_final.log 2&gt;&amp;1; echo exit $?" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+The run finished. I'll check the netlist against the `sysbodytie` model, then compare every summary row and parameter table.
+
+*[Ran a command (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance && cat results/design/COMMAND.txt; diff <(grep -v "^\*" _work/design/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice) <(grep -v "^\*" models/gf180mcu_IOPadSingle2Diff_sysbodytie.spice) && echo NETLIST-IDENTICAL; python3 - <<'EOF'
+import glob,os
+def rows(f): return [[x.strip() for x in l.strip().strip("|").split("|")] for l in open(f) if l.startswith("|") and not l.startswith("| :") and "Parameter" not in l]
+D=rows("results/design/summary.md"); S=rows("results/sysbodytie/summary.md"); O=rows("results/sysbodytie_opaid/summary.md")
+st=lambda R:(sum("Pass" in r[9] for r in R),sum("Fail" in r[9] for r in R),sum("Error" in r[9] for r in R))
+print("design",len(D),st(D)); print("sysbodytie",len(S),st(S))
+# substitute pd rows (opaid summary covers pd_3v3 + pd_5v0 = 10 rows) into S
+pdnames=[r[:3] for r in O]
+Sx=list(S); j=0
+for i,r in enumerate(Sx):
+    if j<len(O) and r[:3]==O[j][:3] and r[2].endswith("_pd"): Sx[i]=O[j]; j+=1
+print("substituted",j)
+diff=[i for i,(a,b) in enumerate(zip(D,Sx)) if a!=b]
+print("rows differing from sysbodytie(+opaid pd):",diff)
+for i in diff: print(" ",D[i][0],"|",D[i][4:10],"vs",Sx[i][4:10])
+for f in sorted(glob.glob("results/design/parameters/*.md")):
+    n=os.path.basename(f); g="results/sysbodytie_opaid/parameters/"+n if n.startswith("pd_") else "results/sysbodytie/parameters/"+n
+    print(n, "identical" if os.path.exists(g) and open(f).read()==open(g).read() else "DIFFERS/missing")
+EOF
+```
+
+</details>
+
+Only rows 45-49 differ from `sysbodytie`, where that run errored without the operating-point aid. I'll check those 5 rows against the `sysbodytie_opaid` rerun.
+
+*[Ran a command (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+r=lambda f:[l for l in open(f) if l.startswith('|') and not l.startswith('| :') and 'Parameter' not in l]
+D=r('results/design/summary.md');O=r('results/sysbodytie_opaid/summary.md')
+print(all(l in O for l in D[45:55]), [D.index(l) for l in O])"
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+r=lambda f:[l for l in open(f) if l.startswith('|') and not l.startswith('| :') and 'Parameter' not in l]
+D=r('results/design/summary.md');O=[l for l in r('results/sysbodytie_opaid/summary.md') if 'Skip' not in l]
+print(len(O), [D.index(l) if l in D else None for l in O])"
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 80 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git grep -n -l "bodytie" ; git ls-files | grep -i bodytie
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for p in macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/sysbodytie_mc macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/sysbodytie_typ17 docs/migration/l2-input-pad/SPLIT_DECK.md; do git log --format="%h %s" -1 -- $p | cut -c1-110; git log --format="%(trailers:key=Claude-Session,valueonly)" -1 -- $p; done; git grep -n "bodytie" docs/migration/coordinator/ACCEPTANCE.md | cut -c1-160 | head -5
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results && head -2 sysbodytie_mc/COMMAND.txt sysbodytie_typ17/COMMAND.txt | cut -c1-200
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && A=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; B=$(git rev-parse --short HEAD); git rm -q -r $A/models/gf180mcu_IOPadSingle2Diff_sysbodytie.spice $A/models/gf180mcu_IOPadSingle2Diff_presplitbodytie.spice $A/results/sysbodytie $A/results/sysbodytie_opaid $A/results/presplitbodytie $A/results/presplitbodytie_opaid && echo "last commit with them: $B"; git status --short | grep -v "^D" | head
+```
+
+</details>
+
+Now I'll add the final result to `S2D_SYS_DECK.md`.
+
+*[Ran a command (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/g1-test-decks/S2D_SYS_DECK.md'
+s=open(p).read()
+note='''
+> **Final (2026-12-03 11:06 UTC):** the owner fixed the sheet (R1..R4 bodies to DVDD, 5d7b49dd, migration dba1ba5d), and
+> `--model design` now runs: **77 pass / 6 fail / 0 error**. The workaround models `sysbodytie` / `presplitbodytie` and their
+> results (`results/{sys,presplit}bodytie{,_opaid}/`), cited below, were removed after that run. They are in git at
+> dba1ba5d. See "Final design run" at the end.
+'''
+i=s.index('\n',s.index('# Input-pad deck on s2d_sys'))
+s=s[:i+1]+note+s[i+1:]
+s+='''
+## Final design run (after the owner's fix)
+
+Merged migration dba1ba5d (sheet fix 5d7b49dd). Command:
+`python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model design -j 4 -p dc_3v3_params dc_5v0_params dc_iref_params range_params window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params`
+(started 11:06:28 UTC, `results/design/`).
+
+- **Counts:** 77 pass / 6 fail / 0 error (92 rows; the same counts as the pre-split b3fa81da).
+- **Netlist:** the DUT netlist that run_deck wrote from `s2d_sys.sch` equals the `sysbodytie` model with its comment lines
+  removed: `diff` is empty. The fixed sheet gives exactly the netlist the workaround had.
+- **Against sysbodytie:** all 17 per-parameter tables are byte-identical to `results/sysbodytie/parameters/*.md`; the
+  pd tables are compared with `results/sysbodytie_opaid/`, the rerun with the op aid. The summary differs only in rows
+  45-49: the old sysbodytie run (without the op aid) had Error there. Those 5 rows, and all 10 pd rows, are verbatim the
+  `sysbodytie_opaid` rows. **No unexplained difference.**
+- **Against the pre-split 77/6:** the numbers differ exactly as the table above says. The deterministic rows differ only
+  through netlist line order (d2d92dce / e218eb73); the mismatch MC rows differ by sampling.
+- **Removed:** both models and the four results folders. References outside my files are not edited:
+  - l2-input-pad's `results/sysbodytie_mc/`, `results/sysbodytie_typ17/`, and `docs/migration/l2-input-pad/SPLIT_DECK.md`
+    with its `split_deck_*_vs_sysbodytie.md` files (their runs used `--model sysbodytie`; `--model design` now
+    reproduces that DUT exactly);
+  - `docs/migration/coordinator/ACCEPTANCE.md` (history).
+'''
+open(p,'w').write(s)
+EOF
+git add -A docs/migration/g1-test-decks/S2D_SYS_DECK.md macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/design && git status --short | grep -v "^D " | head; git commit -q -m "acceptance (input pad): --model design on s2d_sys after the owner's sheet fix: 77 pass / 6 fail / 0 error
+
+Merged migration dba1ba5d (R1..R4 bodies to DVDD, 5d7b49dd). The DUT netlist equals the sysbodytie model; all 17 parameter
+tables are byte-identical to sysbodytie (pd: sysbodytie_opaid); the only summary differences are rows 45-49, Error in
+the run without the op aid. Removed the workaround models sysbodytie / presplitbodytie and their four results folders
+(last at dba1ba5d). S2D_SYS_DECK.md: final section.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1 && git grep -l "bodytie" | head
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md <<'EOF'
+- 07:07-07:16: tb_pd op aid. Unconditional `.options itl1=1000` (60aa58e0) moved 58 of 94 converged points; replaced by
+  a retry only after a failed op (`if length(v(outp)) > 0`; `$curplot` is `op1` even after a failure). Converged
+  points bit-identical, failing ones converge, both tie models 77/6/0 (a2f967c2).
+- 11:06: owner fixed the sheet (5d7b49dd, migration dba1ba5d). `--model design` 77/6/0; netlist equals sysbodytie; all 17
+  parameter tables byte-identical. Removed the *bodytie models and my four results folders (0fd0d8cb). l2-input-pad's
+  sysbodytie_mc / _typ17 still cite `--model sysbodytie`: reported to the coordinator, not edited.
+EOF
+python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 claude-opus-5-5 >/dev/null && git add sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md && git commit -q -m "g1-test-decks: RUNLOG (op aid, final design run on the fixed sheet), chatlog export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin sudel_buecher && git log --oneline -1
