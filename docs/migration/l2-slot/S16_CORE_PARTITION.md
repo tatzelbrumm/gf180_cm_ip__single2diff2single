@@ -247,6 +247,19 @@ from the control row: one more net there).
 
 ## 4. For the owner: decisions and dummies (sheets not edited)
 
+**The owner's answers (2026-12-03, in the l2-slot session):**
+
+| question | answer | consequence |
+| --- | --- | --- |
+| 1, bandgap legs | "(a) move the legs" | PB0..2 / PBV go in the `bias_dist_pd` cell (own array, end dummies); `s16_bg`'s `pmos_bg_mirror` holds PA / PB only, `pmos_bg_cascodes` PBC / PAC only; `pmos_bg_leg_cascodes` goes away; five nets between `s16_core` and `s16_bg` disappear |
+| 2, OA mirror | "split with the two arrays abutted" | `pmos_oa_core_mirror` (P0, P2, P8) and `pmos_dist_oa_mirror` (PO0..2) as two arrays, abutted; the cascodes split as well, so P8C leaves the row with POC0..2 (l1-pmos-arrays' `pmos_oa_cascodes`, 5f96ffe0); proposal: P8C a single transistor like P0C / P2C (l2-slot) |
+| 3, cross-sheet copies | "separate cells side by side" | BT (`vcm_rb`) next to BP (`bias_tree_rb`), SF (`vref_s2d_rb`) next to NI (`bias_tree_rb`), separate cells |
+| 4, dummies | "go on the sheets" | the dummies listed below are added to the sheets (g2-slot's sheets), with the connections in the table, gate-line end dummies on the gate net (owner, 01:26); then each cell's LVS reference is the sheet alone |
+| 5, supply pins on Metal5 | "the blocks should not go above metal 3, but supply routing can, just as long as there's space for WIR SIND PAPST with metal 4 shield underneath somewhere" | blocks: Metal1 to Metal3; slot-level supply routing may use Via3 to Metal5; `papst_text` keeps a place in the slot with a Metal4 shield under it (`aloisius_art` may still go) |
+
+The recommended options are those the frame list (section 8) already assumed, so the frames stay as they are,
+except P8C.
+
 **Decision 1, bandgap legs.** `bias_dist_pd`'s PB0..2 / PBV share a common-centroid array with `bg_core_pd`'s PA /
 PB in `s16_bg`. One cell per sheet means either (a) the legs move into the `bias_dist_pd` cell under the art
 (placed at the box's east end, about 20 to 40 um above `s16_bg`'s mirror), losing the shared centroid with PA / PB;
@@ -321,7 +334,7 @@ necessary and so can WIR SIND PAPST. They completely got in the way for the firs
 | `slot_16` (top) | 17 | 13 | 17 | 11 | supply straps from the wrapper's Metal5 pins, the control row's Metal4 `vss` strip |
 | `aloisius_art`, `papst_text` | - | 10 | - | 106 | the art |
 
-**Conflict, for the owner (via the coordinator):** the wrapper's four supply pins `vdd_3v3`, `vss_3v3`, `vdd_5v0`
+**Conflict, answered by the owner (section 4, question 5: supply routing may go above Metal3; space for `papst_text` with a Metal4 shield under it):** the wrapper's four supply pins `vdd_3v3`, `vss_3v3`, `vdd_5v0`
 and `vss_5v0` are on **Metal5** at the east edge (labels 81/10 at x 1273.095). All the other slot pins are on
 Metal3 (42/10). The harness wrapper defines these pins; they were checked against it in SUMMARY row 17. With
 nothing of the circuit on Via3 to Metal5, the circuit cannot reach its supplies. Proposal: one via stack (Metal3 -

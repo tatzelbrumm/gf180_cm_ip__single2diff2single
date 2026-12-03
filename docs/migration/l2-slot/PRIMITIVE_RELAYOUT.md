@@ -190,8 +190,9 @@ p+ ring is the substrate tie only, so the stretto stage can share it with the ne
 3. Tap contacts on the full strip length at the contact pitch, aiming at LU.7's 3 %. Where a source is on the bulk
    rail, its contact is butted to the tap (LU.8).
 4. End dummies on gate lines take the gate net (section 4).
-5. Metal1 to Metal3 only, no Metal4 shield; the art is no constraint (owner, migration f381e89e;
-   `S16_CORE_PARTITION.md` 5.1, with the open question of the wrapper's Metal5 supply pins).
+5. Blocks in Metal1 to Metal3 only; the art is no constraint (owner, migration f381e89e). Slot-level supply
+   routing may go above Metal3, "just as long as there's space for WIR SIND PAPST with metal 4 shield underneath
+   somewhere" (owner, 2026-12-03; `S16_CORE_PARTITION.md` section 4, question 5).
 6. Compactness is the main layout goal outside the pads (owner, migration 7d7948c7: "Outside the pad, the
    constraint for layout is mostly compactness, and for current bias and voltage replica bias, try to stick to
    metals 1 and 2, metal 3 if necessary is ok").
