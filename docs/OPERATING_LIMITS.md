@@ -32,8 +32,9 @@ So the harness owner must follow this order:
 | **Switch on** | `enable` = 0; slot `vdd_3v3` (register 0x51 bit 2) **before** slot `vdd_5v0` (bit 1); then `enable` = 1 |
 | **Switch off** | `enable` = 0 **first**; then `vdd_5v0` **before** `vdd_3v3` |
 
-With `enable` = 0 every latch holds 'off'. What happens otherwise [R] (`docs/migration/g2-slot/SUMMARY.md` section 8,
-@ `b3769791`; decks on the slot schematic):
+Decided text: g2-slot `2ef727b4` (`docs/migration/g2-slot/SUMMARY.md` section 8 and `INTERFACE.md` section 3, on
+`claude/g2-slot`; not yet on `migration` when this was written). With `enable` = 0 every latch holds 'off'. What happens
+otherwise [R] (same section 8; decks on the slot schematic):
 
 | Violation | Result |
 | --- | --- |

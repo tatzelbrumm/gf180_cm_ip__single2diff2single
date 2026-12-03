@@ -93,7 +93,7 @@ See `docs/OPERATING_LIMITS.md` of the design repository (same branch); the summa
 - **Power sequencing, a hard limit** (owner 2026-12-03: no keepers on the slot's 5 V level shifters): switch on with
   `enable` = 0, slot `vdd_3v3` before `vdd_5v0`; switch off with `enable` = 0 first, then `vdd_5v0` before `vdd_3v3`.
   `vdd_3v3` off with `vdd_5v0` on can draw up to 4.1 mA (-40 C), and the slot may come up on
-  (`docs/migration/g2-slot/SUMMARY.md` section 8).
+  (decided text: g2-slot `2ef727b4`, `docs/migration/g2-slot/SUMMARY.md` section 8 and `INTERFACE.md` section 3).
 - Pad ring `DVDD`/`DVSS`: 3.0 to 5.5 V (nominal 5.0 V, may be run at 3.3 V). Pad `VDD`/`VSS`: 3.3 V. Slot: `vdd_5v0`
   (the ring behind the slot's power gate) for all analog, `vdd_3v3` for logic; digital levels 3.3 V.
 - Pad pins `s16_an[0]`, `s16_an[1]`: keep them within the ring (DVSS - 0.3 V to DVDD + 0.3 V). Driven 0.5 V outside,
