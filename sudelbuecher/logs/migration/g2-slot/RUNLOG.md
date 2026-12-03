@@ -217,3 +217,14 @@ The output pad's Miller caps were already linear in these decks (2.1 fF/um2 stan
 
 **~22:10** Power-up cross-check at default tolerances (60 min) agrees with the relaxed run to 4 digits (claude/g2-slot 6cdfdc7d).
 Coordinator merged claude/g2-slot into migration. Standing by.
+
+### 2026-12-03 ~01:45-03:00 — layout dummies on the sheets, per-block testbenches (coordinator, owner decisions)
+Dummies (owner decision 4): added as a [D] frame to oa_core_pd, bias_dist_pd, bg_core_pd, vcm_rb and to their source
+netlists (add_dummies.py). PMOS mirror ends copied from l1-pmos-arrays' committed cells (c33b0ab6: two W 4 L 4 nf 4 per
+mirror, gate on the gate net; P0's partner D = G = S = vpg); NMOS pair / triode ends; resistor dummy stripes. 23 lines
+added, none changed; 13 sheets 0 mismatches; testbenches unchanged (b62b57d9, c628af29, dab9aed8, 11839d6e).
+Per-block testbenches (plan 7352f3dc approved): 11 sheets + run scripts + results + renders (454f3bd9). Lessons: a
+regression window must come from the source run's full corner set (the bandgap's temperature window did not); a stand-in
+must match today's neighbour (the 0.788 V bandgap value was stale); supply current in a transient is not static current
+(DC sweep instead); a least-squares switch solve over loops mixes operating points (black-box residual instead).
+Two proposed limits fail at one corner (LS-P1, CT-P1): kept, proposals sent.
