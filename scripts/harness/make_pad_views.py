@@ -31,8 +31,12 @@ import make_harness_views as mhv  # noqa: E402
 # of l2-input-pad d5a19fc7, "The 7 signals across the pad's core edge"): vbp, outn, outp (gates driven by s2d_slot),
 # vref, vcm (driven by the slot's replica bias) are inputs; x, y (A/F drains) are outputs. outp / outn were outputs of
 # the earlier whole-converter input pad (wide-pad views, frozen). Output pad: vinp, vinn, vref, iref, en_3v3, en_3v3_b.
+# The 75 um output pad of the split, option (c) (l2-output-pad 16c69ca0, PARTITION_75UM.md, crossing-net table and
+# "Option (c)"): en_hvd (en_delay in the slot), vabp / vabn (10 uA feeds of the slot's tree), vcn2 (cascode bias),
+# a / b (the slot's folded-cascode nodes) are inputs; vfb (the pad's protected node `ana`) is an output.
 DIRS = {"outp": "input", "outn": "input", "vbp": "input", "vcm": "input", "vref": "input", "x": "output", "y": "output",
-        "iref": "inout", "en_3v3": "input", "en_3v3_b": "input", "vinp": "input", "vinn": "input"}
+        "iref": "inout", "en_3v3": "input", "en_3v3_b": "input", "vinp": "input", "vinn": "input",
+        "en_hvd": "input", "vfb": "output", "vabp": "input", "a": "input", "vcn2": "input", "b": "input", "vabn": "input"}
 
 
 def subckt_blocks(lines):

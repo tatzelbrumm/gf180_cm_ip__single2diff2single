@@ -50957,7 +50957,7 @@ port 1 nsew
 rlabel metal1 s 5855 19443 5855 19443 4 prep2
 port 2 nsew
 << properties >>
-string GDS_END 8938870
+string GDS_END 4131958
 string GDS_FILE ../gds/gf180mcu_IOPadDiff2Single.gds
-string GDS_START 7319310
+string GDS_START 2512398
 << end >>
