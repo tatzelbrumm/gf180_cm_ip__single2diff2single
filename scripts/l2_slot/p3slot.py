@@ -35,16 +35,16 @@ OUT = os.path.join(ROOT, "macros", "slot_16", "layout", "plan")
 DOC = os.path.join(ROOT, "docs", "migration", "l2-slot")
 OLD = os.path.join(ROOT, "macros", "s16_core", "layout", "klayout", "prims")   # l2s_pd / l2s_do / l2s_rbus @ b7ad4fa8
 
-# s2d_slot (l2-input-pad builds it; ports vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn): the box sent to
-# l2-input-pad (2026-12-03): 150 x 140, its west edge 4.2 um from the slot's (a lane for vref, outp / outn / vcm), its
+# s2d_slot (l2-input-pad builds it; ports vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn): the box agreed with
+# l2-input-pad (2026-12-03): 150 x 140 first, compacted to 112 x 133 (same corner), its west edge 4.2 um from the slot's (a lane for vref, outp / outn / vcm), its
 # pad-side pins on the west edge at the pad pins' y (slot y = 332.355 - pad x: outn 312.355 .. y 282.355)
-S2D = (4.2, 225.4, 154.2, 365.4)
+S2D = (4.2, 225.4, 116.2, 358.4)
 # s2d_slot's pins as l2-input-pad confirmed them (2026-12-03 05:21), box frame: west edge Metal2 0.38 high, x 0 .. 1.2
 # (box y = 106.955 - pad x); south edge Metal2 stubs y 0 .. 1.2 (x centre, or x range for the supplies)
 S2D_PINS = {"outn": ("west", 86.955), "outp": ("west", 81.955), "vbp": ("west", 69.985), "vcm": ("west", 67.155),
             "x": ("west", 61.955), "y": ("west", 56.955),
             "iref": ("south", 15.05), "en_3v3": ("south", 25.55), "en_3v3_b": ("south", 50.75),
-            "vdd": ("south", (119.05, 121.05)), "vss": ("south", (134.05, 136.05))}
+            "vdd": ("south", (73.55, 75.55)), "vss": ("south", (80.55, 82.55))}     # compacted box (e28c3c62)
 # (instance, cell, x, y, orient): lower left of the outline after orient, slot frame; on the 0.7 um grid
 PLACE = [
     ("XC", "s16_ctrl", 8.4, 150.5, None),           # ports left (pad nets) and right (to the blocks, from the east)
@@ -173,6 +173,9 @@ def main():
               open(os.path.join(OUT, "slot_16_plan.json"), "w"), indent=1)
     md = f"""# slot_16 floorplan, phase 3 (session l2-slot): placement, before routing
 
+Rerun: `SLOT16_GDS=<checkout of tatzelbrumm/gf180_cm_slot16 @ 0033b25>/final/gds/slot_16.gds python3
+scripts/l2_slot/p3slot.py plan`.
+
 Slot frame 1274.27 x 412.71 um = {W * H:.0f} um2 (`gf180_cm_slot16` @ 0033b25, wrapper pins kept except the input
 pad's old ones; Metal2 stubs over the input pad's seven core-edge pins instead; art left out). Blocks: the checked
 phase 3 blocks (`BLOCKS.md`); s2d_slot: the box agreed with l2-input-pad (empty here). Script: `python3 scripts/l2_slot/p3slot.py plan` (`scripts/l2_slot/p3slot.py` holds the
@@ -198,7 +201,7 @@ Largest free rectangles (disjoint, largest first, from 2000 um2):
 
 1. s2d_slot: g2-slot's sheet with XS2D is accepted (claude/g2-slot 0c4561a9). The input pad's core-edge pins are
    Metal2 at slot y 312.355 (outn), 307.355 (outp), 302.355 (vref), 295.385 (vbp), 292.555 (vcm), 287.355 (x),
-   282.355 (y). Box sent to l2-input-pad: 150 x 140 at (4.2, 225.4); its outn / outp / vbp / vcm / x / y on its west
+   282.355 (y). Box agreed with l2-input-pad: 150 x 140 at (4.2, 225.4), compacted to 112 x 133 (e28c3c62); its outn / outp / vbp / vcm / x / y on its west
    edge at those y (straight 4.2 um Metal2 stubs from the pad pins), the lane x 0 .. 4.2 for vref and for the
    branches of outp / outn / vcm down to s16_ctrl (Metal3), iref / en_3v3 / en_3v3_b / vdd / vss on its south edge.
    l2-input-pad confirmed the box and the pins (`p3slot.S2D_PINS`); en_3v3_b is a lone stub inside s2d_slot (fail-safe

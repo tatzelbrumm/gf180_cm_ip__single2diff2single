@@ -1,5 +1,8 @@
 # slot_16 floorplan, phase 3 (session l2-slot): placement, before routing
 
+Rerun: `SLOT16_GDS=<checkout of tatzelbrumm/gf180_cm_slot16 @ 0033b25>/final/gds/slot_16.gds python3
+scripts/l2_slot/p3slot.py plan`.
+
 Slot frame 1274.27 x 412.71 um = 525904 um2 (`gf180_cm_slot16` @ 0033b25, wrapper pins kept except the input
 pad's old ones; Metal2 stubs over the input pad's seven core-edge pins instead; art left out). Blocks: the checked
 phase 3 blocks (`BLOCKS.md`); s2d_slot: the box agreed with l2-input-pad (empty here). Script: `python3 scripts/l2_slot/p3slot.py plan` (`scripts/l2_slot/p3slot.py` holds the
@@ -15,11 +18,11 @@ placement and the reasons). Render: `render/slot_16_plan.png`; GDS `macros/slot_
 | XPD | `l2s_pd` | 128.80, 140.00 | 7.24 x 7.53 | 55 |
 | XDO | `l2s_do` | 1225.00, 120.00 | 14.26 x 19.18 | 274 |
 | XRB | `l2s_rbus` | 1199.60, 192.00 | 55.40 x 15.40 | 853 |
-| XS2D | `s2d_slot (reserved)` | 4.20, 225.40 | 150.00 x 140.00 | 21000 |
+| XS2D | `s2d_slot (reserved)` | 4.20, 225.40 | 112.00 x 133.00 | 14896 |
 
-Blocks and reservation: 62408 um2 (11.9 % of the slot). Counted as used for the
+Blocks and reservation: 56304 um2 (10.7 % of the slot). Counted as used for the
 free area: every outline grown by 5.0 um (routing), and 10 um strips along the west and east edges (pin fan-in /
-fan-out): 82937 um2. Free: 442967 um2 (84.2 %), before the slot-level
+fan-out): 76459 um2. Free: 449445 um2 (85.5 %), before the slot-level
 routing (the bundle of digital inputs, bus nets and supplies from the east edge, about 20 nets over about 900 um,
 will take a corridor of about 15 um x 900 um = 13500 um2 of it).
 
@@ -28,12 +31,12 @@ Largest free rectangles (disjoint, largest first, from 2000 um2):
 | # | from, to (um) | size (um) | area (um2) |
 | --- | --- | --- | --- |
 | 1 | 374.0, 0.0 to 1194.5, 412.5 | 820.5 x 412.5 | 338456 |
-| 2 | 159.5, 255.0 to 374.0, 412.5 | 214.5 x 157.5 | 33784 |
+| 2 | 121.5, 255.0 to 374.0, 412.5 | 252.5 x 157.5 | 39769 |
 | 3 | 10.0, 0.0 to 174.0, 135.0 | 164.0 x 135.0 | 22140 |
 | 4 | 1194.5, 212.5 to 1264.0, 412.5 | 69.5 x 200.0 | 13900 |
 | 5 | 1194.5, 0.0 to 1264.0, 115.0 | 69.5 x 115.0 | 7992 |
-| 6 | 10.0, 370.5 to 159.5, 412.5 | 149.5 x 42.0 | 6279 |
-| 7 | 321.0, 140.0 to 374.0, 255.0 | 53.0 x 115.0 | 6095 |
+| 6 | 321.0, 140.0 to 374.0, 255.0 | 53.0 x 115.0 | 6095 |
+| 7 | 10.0, 363.5 to 121.5, 412.5 | 111.5 x 49.0 | 5464 |
 | 8 | 174.0, 0.0 to 374.0, 16.0 | 200.0 x 16.0 | 3200 |
 | 9 | 1194.5, 144.5 to 1264.0, 187.0 | 69.5 x 42.5 | 2954 |
 | 10 | 174.0, 86.0 to 374.0, 96.5 | 200.0 x 10.5 | 2100 |
@@ -42,7 +45,7 @@ Largest free rectangles (disjoint, largest first, from 2000 um2):
 
 1. s2d_slot: g2-slot's sheet with XS2D is accepted (claude/g2-slot 0c4561a9). The input pad's core-edge pins are
    Metal2 at slot y 312.355 (outn), 307.355 (outp), 302.355 (vref), 295.385 (vbp), 292.555 (vcm), 287.355 (x),
-   282.355 (y). Box sent to l2-input-pad: 150 x 140 at (4.2, 225.4); its outn / outp / vbp / vcm / x / y on its west
+   282.355 (y). Box agreed with l2-input-pad: 150 x 140 at (4.2, 225.4), compacted to 112 x 133 (e28c3c62); its outn / outp / vbp / vcm / x / y on its west
    edge at those y (straight 4.2 um Metal2 stubs from the pad pins), the lane x 0 .. 4.2 for vref and for the
    branches of outp / outn / vcm down to s16_ctrl (Metal3), iref / en_3v3 / en_3v3_b / vdd / vss on its south edge.
    l2-input-pad confirmed the box and the pins (`p3slot.S2D_PINS`); en_3v3_b is a lone stub inside s2d_slot (fail-safe
