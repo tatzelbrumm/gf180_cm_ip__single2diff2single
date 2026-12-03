@@ -31,10 +31,8 @@ XMS3 vpc ks vss vss nfet_06v0 W=0.5u L=2u nf=1
 XSVPG vpg en vdd vdd pfet_06v0 W=1u L=1u nf=1
 XSKS ks en_b vss vss nfet_06v0 W=1u L=1u nf=1
 * layout dummies (owner decision 4, 2026-12-03; S16_CORE_PARTITION.md section 4): gate-line end dummies on the gate net
-XDMP0 vdd vpg vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
-XDMP1 vdd vpg vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
-XDMP2 vdd vpg vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
-XDMP3 vdd vpg vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
+XDMPL vdd vpg vdd vdd pfet_06v0 W={wpu} L={lpm} nf=4
+XDMPR vdd vpg vdd vdd pfet_06v0 W={wpu} L={lpm} nf=4
 XDP0 vpg vpg vpg vdd pfet_06v0 W={wpu} L={lpm} nf=1
 XDN0 vres vnc vres vss nfet_06v0 W={wnu} L={lnm} nf=1
 XDN1 vres vnc vres vss nfet_06v0 W={wnu} L={lnm} nf=1

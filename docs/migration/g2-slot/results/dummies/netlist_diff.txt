@@ -1,23 +1,19 @@
 == oa_core_pd
-> XDMP0 vdd vpg vdd vdd pfet_06v0 L=4u W=4u nf=1
-> XDMP1 vdd vpg vdd vdd pfet_06v0 L=4u W=4u nf=1
-> XDMP2 vdd vpg vdd vdd pfet_06v0 L=4u W=4u nf=1
-> XDMP3 vdd vpg vdd vdd pfet_06v0 L=4u W=4u nf=1
+> XDMPL vdd vpg vdd vdd pfet_06v0 L=4u W=4u nf=4
+> XDMPR vdd vpg vdd vdd pfet_06v0 L=4u W=4u nf=4
 > XDP0 vpg vpg vpg vdd pfet_06v0 L=4u W=4u nf=1
 > XDN0 vres vnc vres vss nfet_06v0 L=2u W=5u nf=1
 > XDN1 vres vnc vres vss nfet_06v0 L=2u W=5u nf=1
 > XDT0 vbr vbr vbr vss nfet_06v0 L=17.5u W=1u nf=1
 > XDT1 vbr vbr vbr vss nfet_06v0 L=17.5u W=1u nf=1
 == bias_dist_pd
-> XDPO0 vdd vpg_oa vdd vdd pfet_06v0 L=4u W=4u nf=1
-> XDPO1 vdd vpg_oa vdd vdd pfet_06v0 L=4u W=4u nf=1
-> XDPO2 vdd vpg_oa vdd vdd pfet_06v0 L=4u W=4u nf=1
-> XDPO3 vdd vpg_oa vdd vdd pfet_06v0 L=4u W=4u nf=1
-> XDPB0 vdd vpg_bg vdd vdd pfet_06v0 L=4u W=6u nf=1
-> XDPB1 vdd vpg_bg vdd vdd pfet_06v0 L=4u W=6u nf=1
-> XDPB2 vdd vpg_bg vdd vdd pfet_06v0 L=4u W=6u nf=1
-> XDPB3 vdd vpg_bg vdd vdd pfet_06v0 L=4u W=6u nf=1
+> XDPOL vdd vpg_oa vdd vdd pfet_06v0 L=4u W=4u nf=4
+> XDPOR vdd vpg_oa vdd vdd pfet_06v0 L=4u W=4u nf=4
+> XDPBL vdd vpg_bg vdd vdd pfet_06v0 L=4u W=4u nf=4
+> XDPBR vdd vpg_bg vdd vdd pfet_06v0 L=4u W=4u nf=4
 == bg_core_pd
+> XDPL vdd vpg vdd vdd pfet_06v0 L=4u W=4u nf=4
+> XDPR vdd vpg vdd vdd pfet_06v0 L=4u W=4u nf=4
 > XDNP0 vss g vss vss nfet_06v0 L=10u W=5u nf=1
 > XDNP1 vss g vss vss nfet_06v0 L=10u W=5u nf=1
 > XDR0 vss vss vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6

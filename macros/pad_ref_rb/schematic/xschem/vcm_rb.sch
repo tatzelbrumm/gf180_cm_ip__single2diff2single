@@ -466,8 +466,8 @@ T {The IHP replica stage (TR, MR, SH, CY, SY, SU, SL) is replaced by RVCM [1]; t
 T {Ported from the hand-drawn IHP sheet (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, claude/c4-replica-bias)} 60 -1316 0 0 0.3 0.3 {}
 T {by scripts/g2slot/port_sheets.py: same placement and wiring, gf180 devices and sizes from macros/pad_ref_rb/netlist/source/pad_ref_rb.spice.} 60 -1290 0 0 0.3 0.3 {}
 P 10 5 2160.0 -1120.0 2800.0 -1120.0 2800.0 -860.0 2160.0 -860.0 2160.0 -1120.0 {dash=6}
-T {[D] layout dummies (owner 2026-12-03; l2-slot BACKANNOTATION.md)} 2165.0 -1186.0 0 0 0.3 0.3 {layer=10}
-T {DRV0..3: l2s_rvcm dummy stripes, ppolyf_u_1k_6p0 1 x 7.90 um, all terminals on vss} 2165.0 -1160.0 0 0 0.2 0.2 {layer=10}
+T {[D] layout dummies (owner 2026-12-03; l2-slot BACKANNOTATION.md)} 2165.0 -1168.0 0 0 0.3 0.3 {layer=10}
+T {DRV0..3: l2s_rvcm dummy stripes, ppolyf_u_1k_6p0 1 x 7.90 um, all terminals on vss} 2165.0 -1142.0 0 0 0.2 0.2 {layer=10}
 C {symbols/ppolyf_u_1k_6p0.sym} 2280 -980 0 0 {name=DRV0
 W=1e-6
 L=7.9e-6

@@ -331,23 +331,23 @@ Lists: `S16_CORE_PARTITION.md` section 4 (`claude/l2-slot` @ e8299413) and, as t
 is the sheet alone. Gate-line end dummies take the gate net (owner); PMOS rules from l1-pmos-arrays via the
 coordinator (continuous gate bar). Added by `scripts/g2slot/add_dummies.py` to each sheet as it was (a dashed frame
 "[D] layout dummies" in free space, nothing else redrawn) and to the source netlist. Sheet vs source 0 mismatches
-each; xschem netlists before / after in `results/dummies/` (`netlist_diff.txt`: 27 added lines, none removed).
+each; xschem netlists before / after in `results/dummies/` (`netlist_diff.txt`: 23 added lines, none removed).
 
-| sheet | dummies | connection | source of the count |
+| sheet | dummies | connection | source |
 | --- | --- | --- | --- |
-| `oa_core_pd` | DMP0..3 pfet 4/4 (P0 / P2 / P8 mirror row ends) | D = S = B = vdd, G = vpg | `pmos_oa_core_mirror`, 2 rows (plan) |
-| `oa_core_pd` | DP0 pfet 4/4 (P0's partner finger) | D = G = S = vpg, B = vdd | continuous gate bar |
+| `oa_core_pd` | DMPL, DMPR pfet W 4 L 4 nf 4 (mirror end dummies) | D = S = B = vdd, G = vpg | `pmos_oa_core_mirror` XDEL / XDER (claude/l1-pmos-arrays c33b0ab6) |
+| `oa_core_pd` | DP0 pfet W 4 L 4 nf 1 (P0's partner finger) | D = G = S = vpg, B = vdd | `pmos_oa_core_mirror` XDP0_c1 |
 | `oa_core_pd` | DN0, DN1 nfet W 5 L 2 (M10 / M11 row ends) | D = S = vres, G = vnc, B = vss | `oa_npair_slot` |
 | `oa_core_pd` | DT0, DT1 nfet W 1 L 17.5 (MCS / MCL row ends) | D = G = S = vbr, B = vss | `oa_triode_slot` |
-| `bias_dist_pd` | DPO0..3 pfet 4/4 (PO0..2 array ends) | D = S = B = vdd, G = vpg_oa | `pmos_dist_oa_mirror`, 15 columns x 2 rows (plan) |
-| `bias_dist_pd` | DPB0..3 pfet 6/4 (PB0..2 / PBV array ends; 6 um fingers) | D = S = B = vdd, G = vpg_bg | `pmos_dist_bg_mirror`, 4 columns x 2 rows (plan) |
+| `bias_dist_pd` | DPOL, DPOR pfet W 4 L 4 nf 4 | D = S = B = vdd, G = vpg_oa | `pmos_dist_oa_mirror` XDEL / XDER (c33b0ab6) |
+| `bias_dist_pd` | DPBL, DPBR pfet W 4 L 4 nf 4 | D = S = B = vdd, G = vpg_bg | `pmos_dist_bg_mirror` XDEL / XDER (c33b0ab6) |
+| `bg_core_pd` | DPL, DPR pfet W 4 L 4 nf 4 | D = S = B = vdd, G = vpg | `pmos_bg_mirror` XDEL / XDER (c33b0ab6) |
 | `bg_core_pd` | DNP0, DNP1 nfet W 5 L 10 (NA / NB pair end fingers) | D = S = B = vss, G = g | `bg_npair_slot` (claude/l1-nmos-arrays 2b1982e1: W 10 in all) |
 | `bg_core_pd` | DR0..3 ppolyf_u_1k_6p0 1 x 7.90 um (bg_res dummy stripes) | all terminals vss | `bg_res` (4 stripes on sub) |
 | `vcm_rb` | DRV0..3 ppolyf_u_1k_6p0 1 x 7.90 um (l2s_rvcm dummy stripes) | all terminals vss | `l2s_rvcm` (4 stripes on sub) |
 
-Not added: the F row ends of `vref_s2d_rb` (DFLD; removed by the owner). Pending: the PA / PB end dummies on
-`bg_core_pd`, from l1-pmos-arrays' new `pmos_bg_mirror` (not committed yet); the PMOS counts above are l1-pmos-arrays'
-plan and are checked against its netlists when its cells are committed.
+Not added: the F row ends of `vref_s2d_rb` (DFLD; removed by the owner). The PMOS dummies are copied from
+l1-pmos-arrays' committed netlists (c33b0ab6): each mirror has exactly two end dummies W 4 L 4 nf 4 (1 um fingers).
 Testbenches after the change: round trip gain 0.997; mode and power-up windows within 0.5 mV / 0.01 uA of before.
 P8C is unchanged: the coordinator withdrew the 5 x 1.6 um remark; P8C is l2-slot's single transistor `l2s_p_w8l1nf2`
 (W 8 L 1 nf 2), as on the sheet.

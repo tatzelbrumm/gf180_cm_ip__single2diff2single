@@ -34,13 +34,11 @@ SPEC = {
         src="macros/oa_core_pd/netlist/source/oa_core_pd.spice",
         frame=(1000, -440, 1800, -90),
         title="[D] layout dummies (owner 2026-12-03, S16_CORE_PARTITION section 4)",
-        sub=["DMP0..3: P0 / P2 / P8 mirror array row ends (2 rows, 2 per row), 4 / 4 um, gate on vpg; DP0: P0's partner finger, D = G = S = vpg (l1-pmos-arrays: continuous gate bar)",
+        sub=["DMPL, DMPR: pmos_oa_core_mirror end dummies (XDEL / XDER), W 4 L 4 nf 4, gate on vpg; DP0: P0's partner finger, D = G = S = vpg (continuous gate bar)",
              "DN0, DN1: M10 / M11 row ends, W 5 L 2, gate vnc, D = S = vres; DT0, DT1: MCS / MCL row ends, W 1 L 17.5, all on vbr"],
         rows=[("pmos_rail", -330, 1060, 120, [
-                  ("DMP0", "4u", "4u", 1, "vdd", "vpg", "vdd", "vdd", "{wpu}", "{lpm}"),
-                  ("DMP1", "4u", "4u", 1, "vdd", "vpg", "vdd", "vdd", "{wpu}", "{lpm}"),
-                  ("DMP2", "4u", "4u", 1, "vdd", "vpg", "vdd", "vdd", "{wpu}", "{lpm}"),
-                  ("DMP3", "4u", "4u", 1, "vdd", "vpg", "vdd", "vdd", "{wpu}", "{lpm}")]),
+                  ("DMPL", "4u", "4u", 4, "vdd", "vpg", "vdd", "vdd", "{wpu}", "{lpm}"),
+                  ("DMPR", "4u", "4u", 4, "vdd", "vpg", "vdd", "vdd", "{wpu}", "{lpm}")]),
               ("labels", -330, 1620, 0, [
                   ("DP0", "4u", "4u", 1, "vpg", "vpg", "vpg", "vdd", "{wpu}", "{lpm}")]),
               ("nmos_labels", -170, 1080, 200, [
@@ -52,19 +50,22 @@ SPEC = {
         sch="macros/bias_dist_pd/schematic/xschem/bias_dist_pd.sch",
         src="macros/bias_dist_pd/netlist/source/bias_dist_pd.spice",
         frame=None, title="[D] layout dummies (owner 2026-12-03, S16_CORE_PARTITION section 4)",
-        sub=["DPO0..3: PO0..2 array row ends (pmos_dist_oa_mirror, 15 columns x 2 rows), 4 / 4 um, gate on vpg_oa",
-             "DPB0..3: PB0..2 / PBV array row ends (pmos_dist_bg_mirror, 4 columns x 2 rows), 6 / 4 um (the PB finger), gate on vpg_bg"],
+        sub=["DPOL, DPOR: pmos_dist_oa_mirror end dummies (XDEL / XDER), W 4 L 4 nf 4, gate on vpg_oa",
+             "DPBL, DPBR: pmos_dist_bg_mirror end dummies (XDEL / XDER), W 4 L 4 nf 4, gate on vpg_bg"],
         rows=[("pmos_rail", None, None, 120, [
-                  (f"DPO{i}", "4u", "4u", 1, "vdd", "vpg_oa", "vdd", "vdd", "{wpu}", "{lpm}") for i in range(4)]),
+                  (f"DPO{i}", "4u", "4u", 4, "vdd", "vpg_oa", "vdd", "vdd", "{wpu}", "{lpm}") for i in "LR"]),
               ("pmos_rail", None, None, 120, [
-                  (f"DPB{i}", "6u", "4u", 1, "vdd", "vpg_bg", "vdd", "vdd", "{wbo/4}", "{lbo}") for i in range(4)])]),
+                  (f"DPB{i}", "4u", "4u", 4, "vdd", "vpg_bg", "vdd", "vdd", "{wpu}", "{lbo}") for i in "LR"])]),
     "bg_core_pd": dict(
         sch="macros/bg_core_pd/schematic/xschem/bg_core_pd.sch",
         src="macros/bg_core_pd/netlist/source/bg_core_pd.spice",
         frame=None, title="[D] layout dummies (owner 2026-12-03; l2-slot BACKANNOTATION.md, l1-nmos-arrays bg_npair_slot)",
         sub=["DNP0, DNP1: NA / NB pair end fingers (bg_npair_slot), W 5 L 10, gate on g, D = S = B = vss",
-             "DR0..3: bg_res dummy stripes, ppolyf_u_1k_6p0 1 x 7.90 um, all terminals on vss. PA / PB end dummies: when pmos_bg_mirror is redrawn"],
-        rows=[("nmos_rail", None, None, 120, [
+             "DR0..3: bg_res dummy stripes, ppolyf_u_1k_6p0 1 x 7.90 um, all terminals on vss",
+             "DPL, DPR: pmos_bg_mirror end dummies (XDEL / XDER, l1-pmos-arrays c33b0ab6), W 4 L 4 nf 4, gate on vpg"],
+        rows=[("pmos_rail", None, None, 120, [
+                  (f"DP{i}", "4u", "4u", 4, "vdd", "vpg", "vdd", "vdd", "4u", "{lpm}") for i in "LR"]),
+              ("nmos_rail", None, None, 120, [
                   (f"DNP{i}", "5u", "10u", 1, "vss", "g", "vss", "vss", "{wn/2}", "{lnp}") for i in range(2)]),
               ("res_rail", None, None, 120, [
                   (f"DR{i}", "1e-6", "7.9e-6", 1, "vss", None, "vss", "vss", "{rw}", "7.9u") for i in range(4)])]),
@@ -190,9 +191,10 @@ def add(cell):
     o = Out()
     fx0, fy0, fx1, fy1 = sp["frame"]
     o.L.append(f"P 10 5 {fx0} {fy0} {fx1} {fy0} {fx1} {fy1} {fx0} {fy1} {fx0} {fy0} {{dash=6}}")
-    o.L.append(f"T {{{sp['title']}}} {fx0 + 5} {fy0 - 66} 0 0 0.3 0.3 {{layer=10}}")
+    n = len(sp["sub"])                   # caption block grows upwards with its line count
+    o.L.append(f"T {{{sp['title']}}} {fx0 + 5} {fy0 - 30 - 18 * n} 0 0 0.3 0.3 {{layer=10}}")
     for i, t in enumerate(sp["sub"]):
-        o.L.append(f"T {{{t}}} {fx0 + 5} {fy0 - 40 + 18 * i} 0 0 0.2 0.2 {{layer=10}}")
+        o.L.append(f"T {{{t}}} {fx0 + 5} {fy0 - 22 - 18 * (n - i - 1)} 0 0 0.2 0.2 {{layer=10}}")
     draw_rows(o, rows)
     # the sheet's own note "No dummies." becomes a pointer to the frame
     text = text.replace(" No dummies.}", " Layout dummies: frame [D].}")
