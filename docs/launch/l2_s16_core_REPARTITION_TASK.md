@@ -65,3 +65,15 @@ necessary and so can WIR SIND PAPST. They completely got in the way for the firs
    must not cover or short anything (its own DRC and the slot's DRC with it).
 4. The box check (Metal5 = art, Metal4 = shield) is replaced by: no shape of the circuit on Via3, Metal4, Via4,
    Metal5; slot boundary and pins as before.
+
+## Owner, 2026-12-03 ~01:50 UTC: compactness first, Metal1 and Metal2
+
+"Outside the pad, the constraint for layout is mostly compactness, and for current bias and voltage replica bias,
+try to stick to metals 1 and 2, metal 3 if necessary is ok."
+
+1. Slot blocks (everything outside the pads): compactness is the main layout goal.
+2. Current bias (oa_core_pd, bias_dist_pd, bg_core_pd) and voltage replica bias (pad_ref_rb: bias_tree_rb, vcm_rb,
+   vref_s2d_rb, bypass_rb): route in Metal1 and Metal2; Metal3 only where needed (say where and why). This tightens
+   the Metal1-Metal3 limit of the previous section.
+3. Coordinator, following 1: the LU.7 guideline shortfall of pmos_oa_mirror (2.3 % < 3 %) is not fixed in the cell
+   (no second ring row); l2-slot's block-level lu_check decides, with the shared taps of the assembled block.
