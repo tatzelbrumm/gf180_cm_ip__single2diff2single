@@ -89,3 +89,8 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   sit side by side, retire `pmos_rb_tails`. Both as `tail_row`, gap 1.0, end dummies = the sheets' dummies. First
   build: heights 22.52 / 21.98 (only the tree mirror has the diode jumper below the ring); `tail_row` now reserves
   that level in the outline (`outline_min`), both 22.52 with gate bars at the same y. All checks pass. f1a75251.
+- 02:20 Coordinator: f1a75251 accepted (all 9, XOR 0). Hold.
+- 02:40 Owner (migration 1e1e840c): "Second contact row" where LU.7 < 3 %. `tap_ring(rows=2)` (COMP 0.86 um),
+  `rot_mirror(ring_rows=2)` for `pmos_dist_oa_mirror` (2.2 -> 4.5 %), `pmos_dist_bg_mirror` (2.9 -> 5.8 %) and, to
+  stay aligned, `pmos_oa_core_mirror` (4.0 -> 8.1 %). +0.50 um on every side; all checks pass at the first run; a
+  one-row cell regenerates XOR-identical. fddad169, reported.
