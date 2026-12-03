@@ -131,3 +131,10 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   check_split.py --sheet: 89 devices, 59 nets, 0 mismatches (source and sheet); negative test 8 mismatches.
   dc.py with s2d_sys as DUT = unsplit (gain 1.99653, INL 0.5444 mV). Sim scripts now include the unsplit netlist.
   Deck --model design needs the DUT switch to s2d_sys (g1-test-decks). Committed 98cbd21c.
+- Coordinator (owner: input range too small): cost estimate sent, no design work. From vcmscan_v4_quick / vcm108scan /
+  SUMMARY 4: A (vcm rising with supply, amp unchanged) meets 3.3 V -0.53..+0.59 (vcm 1.3) and 5 V ~+-0.80 (vcm 1.6),
+  0 h schematic, 2-3 h confirmation, needs vref >= ~0.8 V at 5 V; B (floor/ceiling) 7-8 h, s2d_slot layout, high risk,
+  5 V still floor-limited at vcm 1.12; C1 vcm = 0.37 DVDD divider in s2d_slot 3-4 h, marginal. 3.0 V stays ~+-0.4
+  at any vcm (0.7 V output span). Recommended A.
+- Coordinator: input window with g2-slot's vcm law (range_vcmlaw/): 3.0 V +-0.39..0.43 (floor), 3.3 V -0.48..+0.50 (meets), 5 V +-0.758 needs vref ~1.0 V (pad >= 0.05 V; at vref 0.758 -0.71..+0.73).
+- g2-slot: vref band at the vcm law (range_vcmlaw/vrefscan_law.txt): 0.48..0.66 inside at 3.0/3.3 V all temps (worst 0.96 mV); 5 V INL fine, but pad 0 V not reachable (0.05 V) and 1.515 V needs vref >= ~0.78 V.
