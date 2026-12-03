@@ -32,11 +32,13 @@ MAGIC = {"glue": "macros/glue/{c}/netlist/schematic/{c}_magic.spice"}   # netgen
 # l2-input-pad's s2d_slot_lvs.spice (= g2's sheet by lvs_equiv)
 S2D = ("e28c3c62", "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/{c}.gds.gz",
        "macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/{c}_lvs.spice")
-# d2s_slot: l2-output-pad's slot part of the split output pad (box 155 x 135 at slot (4.2, 2), coordinator 3 Dec 13:16).
-# Not in LOCK until the coordinator accepts its GDS: then set the commit (and the paths, if they differ) and add
-# "d2s_slot": D2S to LOCK; p3slotroute.py places it once g2-slot's sheet has XD2S
-D2S_PENDING = (None, "macros/gf180mcu_IOPadDiff2Single/layout/klayout/{c}.gds.gz",
-               "macros/gf180mcu_IOPadDiff2Single/netlist/lvs/{c}_lvs.spice")
+# d2s_slot: l2-output-pad's slot part of the split output pad, option (c) (box 155 x 135 at slot (4.2, 2); final in
+# layout at claude/l2-output-pad 16c69ca0, unchanged since 61ae4656; coordinator 3 Dec 16:07). Its LVS reference is the
+# netlist l2-output-pad's own LVS matched ("Circuits match uniquely"): the schematic hierarchy lvs_src/<c>_sch_lvs.spice;
+# p3slotroute.refs flattens it (FLAT_PARTS: the GDS is one flat cell, and std_inv_2 / inv_2 / tap_2 are also layout
+# cells in s16_ctrl, so KLayout would not flatten them inside d2s_slot)
+D2S = ("16c69ca0", "macros/gf180mcu_IOPadDiff2Single/layout/klayout/{c}.gds.gz",
+       "macros/gf180mcu_IOPadDiff2Single/verification/split/slot/lvs_src/{c}_sch_lvs.spice")
 OLDMINE = ("b7ad4fa8", "macros/s16_core/layout/klayout/prims/{c}.gds", "macros/s16_core/layout/klayout/prims/{c}.cdl")
 
 LOCK = {
@@ -55,7 +57,7 @@ LOCK = {
     "l2s_su_oa": MINE, "l2s_tgp": MINE, "l2s_tsn": MINE, "l2s_su_bg": OLDMINE, "l2s_rvcm": OLDMINE,
     # slot_16's own devices (accepted with slot_16 on 2 Dec; checked by p3slotcells.py)
     "l2s_pd": OLDMINE, "l2s_do": OLDMINE, "l2s_rbus": OLDMINE,
-    "s2d_slot": S2D,
+    "s2d_slot": S2D, "d2s_slot": D2S,
     # control: s16_mode gates, s16_ls5 (std_inv_2, level_shift_5v, hv_inv_1), switch matrix, en_3v3 drivers
     "std_inv_2": GLUE, "std_nand2_2": GLUE, "std_nor2_2": GLUE, "level_shift_5v": GLUE, "hv_inv_1": GLUE,
     "xgate": GLUE,

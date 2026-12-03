@@ -58,7 +58,7 @@ Largest free rectangles (disjoint, largest first, from 2000 um2):
    The output pad's seven core-edge pins (Metal2) at slot y 136.355, 131.355, 126.355, 121.355, 116.355, 111.355, 106.355 (pad x 26 .. 56,
    l2-output-pad 6596c001), straight 4.2 um Metal2 stubs to d2s_slot's west pins; all inside the harness Metal3 strip
    s16_an[1] (y 102.695 .. 147.015), so Metal2 only at x < 4.52 there. Crossing nets in that order
-   (option (c)): en_hvd vfb vabp a vcn2 b vabn. Routing waits for d2s_slot's GDS and g2-slot's sheet with XD2S.
+   (option (c)): en_hvd vfb vabp a vcn2 b vabn. Placed and routed (d2s_slot at l2-output-pad 16c69ca0; `SLOT_16.md`).
 3. Keepers on the level shifters: none (owner, 3 Dec 11:35). s16_ls5 and s16_ctrl stay as built (they never had
    keeper room).
 4. The slot-level devices l2s_pd (XPDV / XPDR), l2s_do (XDO0..11) and l2s_rbus (RB0..3) stay as accepted with

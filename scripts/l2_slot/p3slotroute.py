@@ -545,6 +545,44 @@ RN = {"en_3v3": "s16_an_1_en_3v3", "en_3v3_b": "s16_an_1_en_3v3_b", "vcm": "s16_
       "vref": "s16_an_0_vref", "bg5": "en5", "bg5_b": "en5_b", "vss_3v3": "vss_5v0",
       # the harness pins' names in the wrapper (dig_out[k], dig_in[k]); the sheet writes dig_outk, dig_ink
       **{f"dig_out{k}": f"dig_out[{k}]" for k in range(12)}, **{f"dig_in{k}": f"dig_in[{k}]" for k in range(7)}}
+FLAT_PARTS = {"d2s_slot"}     # pad slot parts whose LVS reference is flattened (flat GDS; std cells shared with s16_ctrl)
+
+
+def flatten_spice(text, top):
+    """one flat .subckt `top` of devices from a SPICE hierarchy (case kept; subcircuit calls without parameters):
+    instance names and internal nets get the instance path joined by "_" ("#" of Magic names becomes "h")"""
+    subs, cur = {}, None
+    for line in text.replace("\n+", " ").splitlines():
+        t = line.split()
+        if not t or t[0].startswith("*"):
+            continue
+        if t[0].lower() == ".subckt":
+            cur = t[1].lower()
+            subs[cur] = ([x.lower() for x in t[2:] if "=" not in x], [])
+        elif t[0].lower() == ".ends":
+            cur = None
+        elif cur and not t[0].startswith("."):
+            subs[cur][1].append(t)
+    out = []
+
+    def walk(c, path, nmap):
+        for t in subs[c][1]:
+            nodes = [x for x in t[1:] if "=" not in x]
+            params = [x for x in t[1:] if "=" in x]
+            model, nodes = nodes[-1], nodes[:-1]
+            m = lambda n: nmap.get(n.lower(), "_".join(path + [n]).replace("#", "h"))  # noqa: E731
+            if t[0][0] in "xX" and model.lower() in subs:
+                assert not params, (c, t)
+                walk(model.lower(), path + [t[0]], dict(zip(subs[model.lower()][0], (m(n) for n in nodes))))
+            else:
+                name = t[0] if not path else t[0][0] + "_".join(path + [t[0]])
+                out.append(" ".join([name] + [m(n) for n in nodes] + [model] + params))
+    ports = subs[top.lower()][0]
+    walk(top.lower(), [], {p: p for p in ports})
+    return f"* {top}: flattened by p3slotroute.flatten_spice\n.subckt {top} {' '.join(ports)}\n" + "\n".join(out) + \
+        f"\n.ends {top}\n"
+
+
 def rn_for(sheet):
     """RN restricted to the sheet's own joins: an entry applies if its net is on the sheet and its name is a net of the
     sheet too (or a wrapper bus name dig_out[k] / dig_in[k]). The output pad split (XD2S) removed the joins
@@ -580,6 +618,11 @@ def refs(sheets, d):
     ports = list(dict.fromkeys(rn(p) for p in subs["slot_16"]["ports"]))
     used = {ins["cell"] for ins in subs["slot_16"]["insts"].values()}
     part_refs = {c: P.path(c, "net") for c in SLOT_PARTS if c in used}      # s2d_slot, and d2s_slot after the split
+    os.makedirs(d, exist_ok=True)
+    for c in FLAT_PARTS & set(part_refs):
+        flat = os.path.join(d, c + "_flat.spice")
+        open(flat, "w").write(flatten_spice(open(part_refs[c]).read(), c))
+        part_refs[c] = flat
     lines = []
     for iname, ins in subs["slot_16"]["insts"].items():
         cell = ins["cell"]
@@ -724,7 +767,9 @@ def report():
     tot = {Lr: sum(v.get(Lr, 0) for v in mu.values()) for Lr in ("M1", "M2", "M3")}
     used, rs = free_area(os.path.join(OUT, "slot_16.gds"))
     rows = "\n".join(f"| {n} | `{c}` | {x:g}, {y:g} | {o or 'R0'} |" for n, c, x, y, o in
-                     SL.PLACE + [("XS2D", "s2d_slot", SL.S2D[0], SL.S2D[1], None)])
+                     SL.PLACE + [("XS2D", "s2d_slot", SL.S2D[0], SL.S2D[1], None),
+                                 ("XD2S", "d2s_slot", SL.D2S[0], SL.D2S[1], None)])
+    d2s = P.LOCK["d2s_slot"][0]
     frs = "\n".join(f"| {k + 1} | {x0:.1f}, {y0:.1f} to {x1:.1f}, {y1:.1f} | {x1 - x0:.1f} x {y1 - y0:.1f} | "
                     f"{(x1 - x0) * (y1 - y0):.0f} |" for k, (x0, y0, x1, y1) in enumerate(rs[:6]))
     hs = r["harness_strips"]
@@ -737,9 +782,11 @@ def report():
     md = f"""# slot_16, phase 3 (session l2-slot): assembled, routed, checked
 
 Layout `macros/slot_16/layout/slot_16.gds` (1274.27 x 412.71 um, top cell `slot_16`), built by
-`scripts/l2_slot/p3slotroute.py` from the phase 3 blocks (`BLOCKS.md`), s2d_slot (l2-input-pad e28c3c62) and the slot
-cells (`l2s_pd`, `l2s_do`, `l2s_rbus`, b7ad4fa8), against g2-slot's slot_16 sheet at {r['sheets_commit']} (XS2D, the
-input pad split; the l2s_rbus dummies on the sheet). Floorplan and its reasons: `SLOT_PLAN.md`, `p3slot.py`.
+`scripts/l2_slot/p3slotroute.py` from the phase 3 blocks (`BLOCKS.md`), the two pads' slot parts s2d_slot
+(l2-input-pad e28c3c62) and d2s_slot (l2-output-pad {d2s}, option (c), 155 x 135 at (4.2, 2)), and the slot cells
+(`l2s_pd`, `l2s_do`, `l2s_rbus`, b7ad4fa8), against the slot_16 sheet at {r['sheets_commit']} (migration; g2-slot's
+XS2D and XD2S, the l2s_rbus dummies). Floorplan and its reasons: `SLOT_PLAN.md`, `p3slot.py`. Pre-checks of d2s_slot:
+`p3d2s.py` (cell) and `p3d2s.py --plan` (everything up to routing), both PASS.
 
 | inst | cell | lower left (um) | orientation |
 | --- | --- | --- | --- |
@@ -749,15 +796,18 @@ input pad split; the l2s_rbus dummies on the sheet). Floorplan and its reasons: 
 
 Router of the blocks (`s16_core.py` glue mode, Metal1 to Metal3, 0.7 um grid) over the whole slot, A* limit raised to
 {MAX_EXP} expansions (the harness pins' nets detour through the bottom corridor). A keep-out over x 380 .. 1190 above
-y 14 keeps the routing in a corridor along the bottom edge. Wrapper pins: Metal2 stubs over the input pad's seven
-core-edge pins (x 0 .. 4.2, abutting s2d_slot's west pins; vref 0 .. 2.8 into the lane), the output pad's pins
-(Metal2, the wrapper's pin boxes) reached directly, the east harness pins (0.58 um apart) through a staggered fan-in
+y 14 keeps the routing in a corridor along the bottom edge. Pad pins: Metal2 stubs x 0 .. 4.2 over the input pad's
+seven core-edge pins (`p3_pad0`, abutting s2d_slot's west pins; vref 0 .. 2.8 into the lane) and over the output
+pad's seven (`p3_pad1`, abutting d2s_slot's west pins en_hvd vfb vabp a vcn2 b vabn, slot y 136.355 .. 106.355,
+named by the sheet nets s16_an_1_*); the east harness pins (0.58 um apart) through a staggered fan-in
 (`p3_fane`). Routing metal: Metal1 {tot['M1']:.0f} um2, Metal2 {tot['M2']:.0f} um2, Metal3 {tot['M3']:.0f} um2.
 
 Supplies: every supply port of a block is routed (as its own net, e.g. `vdd_5v0~XR`) to a tap beside it (Metal3 pad,
 four Via3, Metal4 pad); Metal4 drops (1 um) join the taps to Metal5 trunks along the top edge (vss_5v0 y 391 .. 399,
 vdd_5v0 y 379 .. 387 with a riser to its pin) and the bottom edge (vdd_3v3 y 9 .. 17), and vss_3v3 (XDO's source)
-by a short trunk to its pin (y 116 .. 124); Via4 columns where a drop meets its trunk. Different supplies' Metal4 stay
+by a short trunk to its pin (y 116 .. 124); Via4 columns where a drop meets its trunk. d2s_slot: vdd / vss taps
+0.55 um above its north edge (x 143.15 / 152.05, east of l2s_pd and its drop), vdd3 just east of it under the
+vdd_3v3 trunk's west end (159.85, 9.3). Different supplies' Metal4 stay
 at least 0.3 um apart (checked when drawn). The owner allows supply routing above Metal3; the blocks use Metal1 to
 Metal3 only.
 
@@ -770,7 +820,8 @@ stubs, the output pad's six pins on Metal3), so in the chip all seven input pad 
 pad nets another (found by h-harness's test build of 912d235b). Now the router treats both strips, from x 0 and
 {STRIP_MARGIN} um larger each way, as fixed Metal3 (`s16_core.FIXED_M3`): grid nodes and every pin access keep the
 Metal3 space to them, so the pad nets stay on Metal1 / Metal2 there and go up to Metal3 only east of x
-{4.24 + M3_SPACE:.2f}. The output pad pins are Metal2 (also the rule for d2s_slot's pins after the split).
+{4.24 + M3_SPACE:.2f}. The output pad's stubs and d2s_slot's west pins are Metal2; d2s_slot keeps its own Metal3 /
+Via2 out of that zone (cell x < 0.32 above cell y 100.4; `p3d2s.py`).
 
 Checked on every run (`strip_check`, `strip_probe`; `macros/slot_16/verification/layout/strip_probe/`):
 
@@ -788,26 +839,31 @@ Checked on every run (`strip_check`, `strip_probe`; `macros/slot_16/verification
 | negative LVS ({r['negative']['changed']} W doubled in the reference) | {'fails as expected' if r['negative']['fails'] else 'DID NOT FAIL'} |
 | Magic DRC / netgen | {r['magic_drc']} / {'match' if r['netgen'] else 'MISMATCH'} |
 | harness strips: slot Metal3 / Via2 within {M3_SPACE} um; probe with the strips inserted | {'none' if hs['check']['ok'] else 'PRESENT'}; {'ok' if hs['probe']['ok'] else 'FAILS'} |
-| input pad stubs over the pad pins (x 0 .. 0.24, whole height) | {', '.join(k.replace('s16_an_0_', '') + (' ok' if v else ' MISSING') for k, v in r['pad_stubs'].items())} |
+| pad stubs over the pad pins (x 0 .. 0.24, whole height): input pad; output pad | {', '.join(k.replace('s16_an_0_', '') + (' ok' if v else ' MISSING') for k, v in r['pad_stubs'].items() if k.startswith('s16_an_0_'))}; {', '.join(k.replace('s16_an_1_', '') + (' ok' if v else ' MISSING') for k, v in r['pad_stubs'].items() if k.startswith('s16_an_1_'))} |
 
 ### Joined nets
 
-One net each in the layout; the LVS reference (`RN` in `p3slotroute.py`) names each group by its slot port:
+One net each in the layout; the LVS reference (`RN` in `p3slotroute.py`, restricted by `rn_for` to the sheet's own
+joins) names each group by its slot port:
 
 | nets | joined by | layout labels on the net |
 | --- | --- | --- |
-| en_3v3 = s16_an_1_en_3v3 | the sheet's 0 V source Vse1 | s16_an_1_en_3v3 (wrapper) |
-| en_3v3_b = s16_an_1_en_3v3_b | Vseb1 | s16_an_1_en_3v3_b (wrapper) |
-| vcm = s16_an_0_vcm = s16_an_1_vref | Vsv0, Vsv1 | s16_an_0_vcm (input pad stub) **and** s16_an_1_vref (wrapper) |
+| vcm = s16_an_0_vcm | the sheet's 0 V source Vsv0 | s16_an_0_vcm (input pad stub) |
 | vref = s16_an_0_vref | Vsr0 | s16_an_0_vref (input pad stub) |
 | bg5 = en5, bg5_b = en5_b | s16_ctrl's 0 V sources Vbg5, Vbg5b | none (inside the slot) |
 | vss_3v3 = vss_5v0 | the substrate (XDO's source on vss_3v3 sits in the same p-substrate as every vss_5v0 tap; the harness joins the two grounds outside the slot too) | vss_3v3 **and** vss_5v0 (wrapper, Metal5) |
 
-The two nets in bold carry two wrapper labels, both kept (they are the harness's pin names; coordinator). KLayout names
-such a net "a,b", and the deck's own port check (`flag_missing_ports`) compares names one to one, so it fails although
-the compare matches. The LVS above therefore runs the deck with `check_ports=false`, and `p3slotroute.port_check`
+The output pad split removed the sheet's joins en_3v3 = s16_an_1_en_3v3, en_3v3_b = s16_an_1_en_3v3_b and
+vcm = s16_an_1_vref: en_3v3 / en_3v3_b / vcm reach d2s_slot inside the slot, and the output pad's core-edge nets are
+the seven s16_an_1_* above. The net in bold carries two wrapper labels, both kept (the harness's pin names). KLayout
+names such a net "a,b", and the deck's own port check (`flag_missing_ports`) compares names one to one, so it fails
+although the compare matches. The LVS above therefore runs the deck with `check_ports=false`, and `p3slotroute.port_check`
 checks that every one of the reference's ports names a labelled net of the layout (either name of a joined net
 counts).
+
+d2s_slot's reference: l2-output-pad's own LVS source (`lvs_src/d2s_slot_sch_lvs.spice` at {d2s}, "Circuits match
+uniquely" there) flattened to one subcircuit (`FLAT_PARTS`): its GDS is one flat cell, and the std_inv_2 / inv_2 /
+tap_2 its hierarchy calls are layout cells in s16_ctrl too, so KLayout would keep them as subcircuits inside d2s_slot.
 
 Port names: the reference uses the wrapper's `dig_out[k]` / `dig_in[k]` where the sheet writes `dig_outk` / `dig_ink`
 (with the sheet's names the twelve identical dig_out pull-downs pair up arbitrarily).
@@ -834,7 +890,8 @@ The slot frame (wrapper pins) is read from tatzelbrumm/gf180_cm_slot16 @ 0033b25
 
     export SLOT16_GDS=<checkout of tatzelbrumm/gf180_cm_slot16 @ 0033b25>/final/gds/slot_16.gds
     python3 scripts/l2_slot/p3prims.py fetch
-    python3 scripts/l2_slot/p3slotroute.py <checkout of claude/g2-slot {r['sheets_commit']}> route
+    python3 scripts/l2_slot/p3d2s.py --plan <sheets> scripts/l2_slot/.cache/p3/d2s_slot.gds scripts/l2_slot/.cache/p3/d2s_slot.net
+    python3 scripts/l2_slot/p3slotroute.py <sheets: checkout of migration {r['sheets_commit']}> route
     python3 scripts/l2_slot/p3slotroute.py <same> supplies
     python3 scripts/l2_slot/p3slotroute.py <same> check
     python3 scripts/l2_slot/p3slotroute.py <same> report

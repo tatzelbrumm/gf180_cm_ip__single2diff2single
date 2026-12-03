@@ -1,5 +1,5 @@
 {
- "note": "p3d2s.py --plan, before routing: g2-slot's sheet with XD2S (migration ee8fb83b, merged as claude/l2-slot 2fd01e4b); stand-ins until the accepted d2s_slot exists: GDS = l2-output-pad 31a75b82 macros/gf180mcu_IOPadDiff2Single/layout/plan/d2s_slot_plan.gds.gz, LVS netlist = the sheet's macros/gf180mcu_IOPadDiff2Single/netlist/source/d2s_slot.spice. Nothing routed.",
+ "note": "p3d2s.py --plan before routing, with the accepted inputs: sheets = migration a315b53d (slot_16.spice = 0d3c2188's, XD2S option (c)); d2s_slot = LOCK (claude/l2-output-pad 16c69ca0: layout/klayout/d2s_slot.gds.gz, verification/split/slot/lvs_src/d2s_slot_sch_lvs.spice). The earlier run with stand-ins (31a75b82 plan GDS) is in git history (8d74f25c).",
  "pad1": {
   "s16_an_1_en_hvd": 136.355,
   "s16_an_1_vfb": 131.355,
