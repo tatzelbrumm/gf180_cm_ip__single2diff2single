@@ -517,8 +517,42 @@ def group_preview(group):
     return res
 
 
+CAPB_CB = [(12, 12), (8, 18), (6, 24)]     # gate W (y) x L (x), all 144 um2: the PDK model is C = W * L * f(V)
+
+
+def capb_cb_variant(w, l):
+    """capb_cb (vcm_rb XCB, cap_nmos_06v0_b, well on vss) regenerated with the passives generator (moscap.py) at
+    gate W x L; same gate area, so the same capacitance by the PDK model (sm141064.spice, cap_nmos_06v0_b:
+    c = l * w * (...)), only the sheet's W / L would change. Checked by the passives checks (KLayout DRC + LVS, Magic
+    DRC, netgen); written as capb_cb_w<W>l<L> next to the other l2-slot cells, the passives cell is not touched."""
+    name = f"capb_cb_w{w}l{l}"
+    env = dict(os.environ, PYTHONPATH=os.path.join(ROOT, "scripts", "primitives"), USER=os.environ.get("USER", "root"))
+    subprocess.run([sys.executable, "-m", "passives.moscap", "--kind", "nb", "--w", str(w), "--l", str(l),
+                    "--caps", "vcm:vss", "--out", OUT, "--name", name], cwd=ROOT, env=env, check=True,
+                   stdout=subprocess.DEVNULL)
+    gds = os.path.join(OUT, "layout", "gds", name + ".gds")
+    vd = os.path.join(OUT, "verification", name)
+    shutil.rmtree(vd, ignore_errors=True)
+    subprocess.run([sys.executable, "-m", "passives.checks", gds, name,
+                    os.path.join(OUT, "netlist", "source", name + ".spice"), vd], cwd=ROOT, env=env, check=True,
+                   stdout=subprocess.DEVNULL)
+    s = json.load(open(os.path.join(vd, "summary.json")))
+    info = json.load(open(os.path.join(OUT, "layout", "gds", name + ".json")))
+    img = os.path.join(OUT, "render")
+    draw(gds, os.path.join(img, name + ".png"))
+    sx, sy = info["size_um"]
+    draw(gds, os.path.join(img, name + "_zoom.png"), [0.0, sy - 6.0, 6.0, sy])   # gate head, vcm pin, ring corner
+    die = {"PL.8", "M1.4", "M2.4", "M3.4", "M4.4", "M5.4", "MT.3", "DCF.1a", "DCF.1b", "DCF.1d", "CO.12"}
+    real = {k: v for k, v in s.get("klayout_drc_rules", {}).items() if k not in die}
+    print(f"{name}: KLayout DRC {real or 0} (density rules of a lone cell only) ; KLayout LVS "
+          f"{s.get('klayout_lvs_result')} ; Magic DRC {s['magic_drc_total']} ; netgen {s['lvs_final']} ; "
+          f"{sx} x {sy} um = {info['area_um2']} um2", flush=True)
+    return s
+
+
 CELLS = {"l2s_su_oa": l2s_su_oa, "nsw_rb_slot": nsw_rb_slot, "l2s_tgp": l2s_tgp, "l2s_tsn": l2s_tsn,
          "bg_nsmall_slot": bg_nsmall_slot}
+CELLS.update({f"capb_cb_w{w}l{l}": (lambda w=w, l=l: capb_cb_variant(w, l)) for w, l in CAPB_CB})
 CELLS.update({c: (lambda c=c: generic(c)) for c in GENERIC})
 CELLS.update({g + "_preview": (lambda g=g: group_preview(g)) for g in GROUPS})
 
