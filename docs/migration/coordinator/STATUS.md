@@ -407,3 +407,9 @@ Open for the owner:
 - Magic CO.4 (PDK diode PCell) / CO.1 (pmos_d2s_loads), pre-existing, KLayout DRC clean;
 - after the review: merge l2-output-pad 7d37b47f (deterministic GDS, XOR 0); s2d_en keeper XKP1 / XKP2 junction areas
   (simulation only); custom pad LEF rail pins (extraction in Tim's flow only).
+
+**2026-12-03 ~19:50 UTC. `tatzelbrumm/gf180_cm_slot16` `main` updated** (owner: push, fast-forward): `0033b25..3c0aabb`, content =
+`handoff/gf180_cm_slot16/` of `migration` @ 4a8d07b9 (slot_16.gds md5 e6867f65, pads `gf180mcu_IOPadSingle2Diff` /
+`gf180mcu_IOPadDiff2Single` 75 x 350 um, placeholder pads removed, LICENSE unchanged). Harness run artifacts on the fork:
+`chipalooza_artifacts_run10` e7c44a4, `chipalooza_artifacts_run11` 782e564; runs 7 / 8 supplements, run 9 and the early
+test builds follow. Run 11 drc-final was killed by a container restart (19:35) and is rerunning.
