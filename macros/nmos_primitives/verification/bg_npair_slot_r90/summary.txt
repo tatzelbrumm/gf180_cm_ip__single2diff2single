@@ -1,4 +1,0 @@
-drc        PASS  743 rules, violations none
-lvs        PASS  match
-magic_drc  PASS  COUNT 0
-magic_lvs  PASS  verification/bg_npair_slot_r90/magic/bg_npair_slot_r90.magic_lvs.out

@@ -665,3 +665,130 @@ if __name__ == "__main__":
     arr, gds = build(spec, out)
     i = arr.info
     print(f"{spec.name}: {i['width']:.2f} x {i['height']:.2f} um, area {i['area']} um2 -> {gds}")
+
+
+# ---- re-layout with gates connected by abutment (owner, 2026-12-03, docs/launch/PRIMITIVE_RELAYOUT_TASK.md) --------
+# Every transistor (finger) is an island on a horizontal poly line shared by all devices of the same gate net and L
+# (line_array.py). Device content as before (devices, W, L, total nf, nets); dummies are islands at the line ends,
+# D = S = vss, gate = the line's gate.
+def _line_spec(name, lines, w, l, opts=None, meta=None, **k):
+    from line_array import LineSpec
+    spec = LineSpec(name=name, rows=[], w=w, l=l, polarity="n", ring_net="vss", **k)
+    spec.lines = lines
+    spec.line_opts = opts or {}
+    spec.meta = dict(kind="gate lines", **(meta or {}))
+    return spec
+
+
+def _isl(dev, w, s, d):
+    return dict(dev=dev, w=w, s=s, d=d)
+
+
+def _dum(w):
+    return dict(dev="dummy", w=w, s="vss", d="vss")
+
+
+def bg_npair_slot_line(**k):
+    """Bandgap NMOS pair NA (s `ea`, d = g = `g`) and NB (s `eb`, d `vpc`, g `g`), W 10 / L 10 um each as two
+    islands of 5 um: ONE gate line, L 10 um, through dummy NA NB NB NA dummy (common centroid along the line),
+    sources below, drains above."""
+    isl = [_dum(5.0), _isl("NA", 5.0, "ea", "g"), _isl("NB", 5.0, "eb", "vpc"), _isl("NB", 5.0, "eb", "vpc"),
+           _isl("NA", 5.0, "ea", "g"), _dum(5.0)]
+    return _line_spec("bg_npair_slot", [dict(gate="g", l=10.0, islands=isl)], 5.0, 10.0,
+                      meta=dict(pattern=["*  NA NB NB NA  *"]), **k)
+
+
+def oa_npair_slot_line(**k):
+    """Oguey-Aebischer pair M10 (A: s `vres`, d `d10`) and M11 (B: s `vss`, d = g = `vnc`), 18 : 9 islands of
+    5 / 2 um: three gate lines of A B A A B A A B A (the IHP rows), each with a dummy island at both ends;
+    lines alternate up / down (common centroid in x and y)."""
+    A, B = _isl("M10", 5.0, "vres", "d10"), _isl("M11", 5.0, "vss", "vnc")
+    row = [_dum(5.0)] + [dict(A) if c == "A" else dict(B) for c in "ABAABAABA"] + [_dum(5.0)]
+    lines = [dict(gate="vnc", l=2.0, islands=[dict(x) for x in row]) for _ in range(3)]
+    return _line_spec("oa_npair_slot", lines, 5.0, 2.0, meta=dict(pattern=["*ABAABAABA*"] * 3), **k)
+
+
+def oa_triode_slot_line(**k):
+    """Oguey-Aebischer triode pair MCS (s `vss`, d = g = `vbr`) and MCL (s `vss`, d `vres`, g `vbr`), W 2 / L 17.5 um
+    each as two islands of 1 um: ONE gate line through dummy MCS MCL MCL MCS dummy."""
+    S, Lx = _isl("MCS", 1.0, "vss", "vbr"), _isl("MCL", 1.0, "vss", "vres")
+    isl = [_dum(1.0), dict(S), dict(Lx), dict(Lx), dict(S), _dum(1.0)]
+    return _line_spec("oa_triode_slot", [dict(gate="vbr", l=17.5, islands=isl)], 1.0, 17.5,
+                      meta=dict(pattern=["*  MCS MCL MCL MCS  *"]), **k)
+
+
+def nmirror_bd_slot_line(**k):
+    """OTA mirror of `vcm_rb`: BD (s `vss`, d = g = `bd`) and BM (s `vss`, d `vcm`), 6 / 6 um each as four islands
+    of 1.5 um: ONE gate line through dummy BD BD BM BM BM BM BD BD dummy."""
+    D, M = _isl("BD", 1.5, "vss", "bd"), _isl("BM", 1.5, "vss", "vcm")
+    isl = [_dum(1.5)] + [dict(D) if c == "D" else dict(M) for c in "DDMMMMDD"] + [_dum(1.5)]
+    return _line_spec("nmirror_bd_slot", [dict(gate="bd", l=6.0, islands=isl)], 1.5, 6.0,
+                      meta=dict(pattern=["*DDMMMMDD*"]), **k)
+
+
+def nmirror_rb_slot_line(**k):
+    """Replica tree on gate `ni`, L 6 um: NI (s `vss`, d = g = `ni`, 5 islands of 1.2 um), NBP (`vbp`, 2 islands of
+    1.2 um), SF (`vref`, 2 islands of 1.0 um): ONE gate line through dummy I I P I P I I SF SF dummy."""
+    I, P = _isl("NI", 1.2, "vss", "ni"), _isl("NBP", 1.2, "vss", "vbp")
+    F = _isl("SF", 1.0, "vss", "vref")
+    isl = [_dum(1.2)] + [dict(I) if c == "I" else dict(P) for c in "IIPIPII"] + [dict(F), dict(F), _dum(1.0)]
+    return _line_spec("nmirror_rb_slot", [dict(gate="ni", l=6.0, islands=isl)], 1.2, 6.0,
+                      meta=dict(pattern=["*IIPIPII FF*"]), **k)
+
+
+def nfold_rb_slot_line(**k):
+    """Rearranged (owner: "where is this in the schematics? Needs to be completely rearranged"). Two devices, two
+    sheets: F of `vref_s2d_rb` (d `vdd`, g `vbnc`, s `vref`, 40 / 2 um nf 4) as one gate line of four 10 um
+    islands, and BNC of `bias_tree_rb` (the `vbnc` diode, 1 / 15 um) as a gate line of its own (other L). The
+    dummies DFLD (on no sheet) are gone."""
+    F = _isl("F", 10.0, "vref", "vdd")
+    lines = [dict(gate="vbnc", l=2.0, islands=[dict(F) for _ in range(4)]),
+             dict(gate="vbnc", l=15.0, islands=[_isl("BNC", 1.0, "vss", "vbnc")])]
+    return _line_spec("nfold_rb_slot", lines, 10.0, 2.0, meta=dict(pattern=["FFFF", "BNC"]), **k)
+
+
+def ncasc_d2s_pad_line(**k):
+    """Fold cascodes of the output pad: CX (s `x`, d `l1`) and CY (s `y`, d `b`), gate `vbnc`, 30 / 3 um each as four
+    islands of 7.5 um: two gate lines of dummy CX CY CY CX dummy (up and down: common centroid in x and y)."""
+    X, Yd = _isl("CX", 7.5, "x", "l1"), _isl("CY", 7.5, "y", "b")
+    row = [_dum(7.5), dict(X), dict(Yd), dict(Yd), dict(X), _dum(7.5)]
+    lines = [dict(gate="vbnc", l=3.0, islands=[dict(x) for x in row]) for _ in range(2)]
+    return _line_spec("ncasc_d2s_pad", lines, 7.5, 3.0, meta=dict(pattern=["*XYYX*"] * 2), **k)
+
+
+def ncasc_s2d_pad_line(**k):
+    """Fold cascodes of the input pad, 10 / 2 um each, gate `vbnc`: line 0 dummy CX CY dummy (CX: s `x`, d `voutp`;
+    CY: s `y`, d `voutn`; the signal pair side by side), line 1 dummy CXC CYC dummy (CXC: s `xc`, d `vcmfb`;
+    CYC: s `yc`, d `vdd`)."""
+    l0 = [_dum(10.0), _isl("CX", 10.0, "x", "voutp"), _isl("CY", 10.0, "y", "voutn"), _dum(10.0)]
+    l1 = [_dum(10.0), _isl("CXC", 10.0, "xc", "vcmfb"), _isl("CYC", 10.0, "yc", "vdd"), _dum(10.0)]
+    return _line_spec("ncasc_s2d_pad", [dict(gate="vbnc", l=2.0, islands=l0), dict(gate="vbnc", l=2.0, islands=l1)],
+                      10.0, 2.0, meta=dict(pattern=["*  CX CY  *", "*  CXC CYC  *"]), **k)
+
+
+def nab_d2s_pad_line(**k):
+    """Class-AB NMOS of the output pad, L 1 um: gate line `vcn2`: dummy NCL NCL NCA NCA NCA NCA NCL NCL dummy (NCL:
+    s `ndl`, d `l2`; NCA: s `nda`, d `a`; 4 islands of 2 um each, group G10); gate line `vabn`: dummy FNL FNL FNL
+    ABN RN2 dummy (FNL: s `l1`, d `ndl`, 3 x 4 um; ABN: s `b`, d `nda`, 4 um; RN2: s `dabn`, d = g = `vabn`, 3.25 um;
+    group G9)."""
+    Lc, Ac = _isl("NCL", 2.0, "ndl", "l2"), _isl("NCA", 2.0, "nda", "a")
+    l0 = [_dum(2.0)] + [dict(Lc) if c == "L" else dict(Ac) for c in "LLAAAALL"] + [_dum(2.0)]
+    l1 = [_dum(4.0), _isl("FNL", 4.0, "l1", "ndl"), _isl("FNL", 4.0, "l1", "ndl"), _isl("FNL", 4.0, "l1", "ndl"),
+          _isl("ABN", 4.0, "b", "nda"), _isl("RN2", 3.25, "dabn", "vabn"), _dum(3.25)]
+    return _line_spec("nab_d2s_pad", [dict(gate="vcn2", l=1.0, islands=l0), dict(gate="vabn", l=1.0, islands=l1)],
+                      2.0, 1.0, meta=dict(pattern=["*LLAAAALL*", "*FFF ABN RN2*"]), **k)
+
+
+RELAYOUT = {
+    "bg_npair_slot": bg_npair_slot_line,
+    "oa_npair_slot": oa_npair_slot_line,
+    "oa_triode_slot": oa_triode_slot_line,
+    "nmirror_bd_slot": nmirror_bd_slot_line,
+    "nmirror_rb_slot": nmirror_rb_slot_line,
+    "nfold_rb_slot": nfold_rb_slot_line,
+    "ncasc_d2s_pad": ncasc_d2s_pad_line,
+    "ncasc_s2d_pad": ncasc_s2d_pad_line,
+    "nab_d2s_pad": nab_d2s_pad_line,
+}
+PRIMITIVES.update(RELAYOUT)
+PRIMITIVES.pop("bg_npair_slot_r90", None)
