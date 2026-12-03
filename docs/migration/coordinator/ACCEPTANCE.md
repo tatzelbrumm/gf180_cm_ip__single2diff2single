@@ -748,3 +748,11 @@ MATCH; `lvs_equiv.py --rev origin/claude/g2-input-pad` (98cbd21c): MATCH; contac
 PDK cells SAME (16); lu_check --per-well: amplifier wells ok (LU.4 <= 9.53 um, LU.7 6.0 % / 15.5 %), substrate LU.3
 0.84 um, Latchup_MK diffusion reported separately (IO.1-IO.4). **ACCEPTED**. Merge held with g2-input-pad (g1-test-decks
 s2d_sys deck).
+
+## l2-output-pad 82d06f94 (extracted-pad decks of dd26b72b), 2026-12-03 06:55 UTC
+
+Clean worktree @ 82d06f94: `sim_failsafe.py`, `sim_extracted.py`, `sim_stress.py` rerun; all three results files
+byte-identical to the commit; no "singular matrix" in any log. Case C I(DVDD) 534.63 uA = 2 Dec extraction (schematic
+534.04 uA); typical gain 0.5000, I(DVDD) 294 / 302 / 333 / 339 uA, BW 1.78 MHz at all four supplies; stress values
+identical to 2 Dec, including the known disabled-pad overstress (6.07 / 6.15 V at -1 / +6.5 V on the pin). Supersedes
+the bd14eb6c fail-safe file. **ACCEPTED, merged.** I_Q trace (`iq_trace.py`) not rerun (identical to 2 Dec as reported).
