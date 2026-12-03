@@ -4,11 +4,15 @@ Built in `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/h-harness
 by `scripts/harness/build_handoff.py` (session `h-harness` of the gf180mcuD migration). It has the layout of the
 delivery repository `tatzelbrumm/gf180_cm_slot16` and replaces its content there (the owner pushes).
 
-**State (2026-12-02, harness run 8; frozen wide-pad version):** the real slot 16: `final/gds/slot_16.gds` is `macros/slot_16/layout/klayout/slot_16.gds`
-of the design repository (`migration` @ `457c21d`, the slot of `l2-slot` `7a1a93e` with the control row laid out from the schematic: references, distribution, replica bias, control row under the
-`papst_text` art, Metal4 shield, pad nets), byte for byte; the two real custom pads `gf180mcu_IOPadSingle2Diff` (input, at
-`s16_an[0]`) and `gf180mcu_IOPadDiff2Single` (output, at `s16_an[1]`), each 155 x 350 um, absorbing 4 + 4 `fill10` stripes
-of the pad frame with their own rails (`absorb=4,4`), bond pad where the 75 um pad had it.
+**State (2026-12-03, harness update on `migration` @ `912d235b`; no harness run yet):** the rebuilt slot 16:
+`final/gds/slot_16.gds` is `macros/slot_16/layout/slot_16.gds` of the design repository (l2-slot `3f5dbfdc`, merged
+`df8a385c`: re-routed on the compacted `s2d_slot`, hierarchy after the sheets; no `papst_text` / `aloisius_art` art and no
+Metal4 shield, owner 2026-12-03), byte for byte. Pads: `gf180mcu_IOPadSingle2Diff` (input, `s16_an[0]`) is the 75 x 350 um
+pad part of the split (l2-input-pad `76aaa1ec`, `absorb=0`), seven core-edge pins `outn outp vref vbp vcm x y`; the slot
+labels them on Metal2 at slot x 0.12 um, inside the 0.24 um overlap with the pad (Tim's pad frame does not strap custom
+pad pins, harness run 8; the connection in a chip GDS is not checked yet);
+`gf180mcu_IOPadDiff2Single` (output, `s16_an[1]`) is still the 155 x 350 um wide pad (`absorb=4`) on `migration`
+(l2-output-pad `cfefa3e2`).
 
 ## What the harness reads
 
@@ -37,14 +41,14 @@ written by `scripts/harness/make_readme_table.py`.
 <!-- PROVENANCE BEGIN -->
 | file here | sha256 (of the file here) | made from (repository @ commit, path) | how |
 |---|---|---|---|
-| `final/gds/slot_16.gds` | `52d88cd71877f2e896f4cb07c965029c00c42000e52dec55f51a9713c743bf73` | `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `f78d2ac`, `macros/slot_16/layout/klayout/slot_16.gds` | byte copy |
-| `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.gds.gz` | `c02840bd459d0ee71fd9d6256e1aaaec2202e3a4b6b27a4fbf42f515a3d15193` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views_both/gds/gf180mcu_IOPadDiff2Single.gds` | gzip -9, mtime 0, no name |
-| `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.lef` | `d180cc8081b7fe7a7e9099eb55ed8dd3dcc809f1a88936c190afd4e43404b1d2` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views_both/lef/gf180mcu_IOPadDiff2Single.lef` | byte copy |
-| `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.spice` | `b603c6b30266183e059d386aa63238b9a884b5dbc78e00e94cf5051904fcbaac` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views_both/spice/gf180_cm_io.spice` | header comment lines + .subckt gf180mcu_IOPadDiff2Single block |
-| `pads/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.gds.gz` | `264b7437c66ec4794f4d236c79b179edd9722ede118d159d8b965f660d0cb736` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views_both/gds/gf180mcu_IOPadSingle2Diff.gds` | gzip -9, mtime 0, no name |
-| `pads/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.lef` | `43cbdd845d2df39cdcf8ec67ca39734b30c5a355b23f2fced2db4ecf1456f731` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views_both/lef/gf180mcu_IOPadSingle2Diff.lef` | byte copy |
-| `pads/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.spice` | `18ec1eab0def34c7cb58503ae13d52dfe4bf457319928125ab09b1b36c6171fa` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views_both/spice/gf180_cm_io.spice` | header comment lines + .subckt gf180mcu_IOPadSingle2Diff block |
-| `pads/pads.txt` | `ad7936f0eed8dc99d59e36f8bb49477242c1274b2150267379b187256968ad05` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views_both/verilog/gf180mcu_IOPadDiff2Single.v` | port order of the verilog modules, checked against .spice and .lef |
+| `final/gds/slot_16.gds` | `0de89eba53b48a37058cab15c66b00197e9ef6100bf0c385f5bf2d37c191e54f` | `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `0c69f53`, `macros/slot_16/layout/slot_16.gds` | byte copy |
+| `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.gds.gz` | `08e398f21c7dcb3f585c0db3f8d155d492bf23b4497a8ef09b7c7b451473b141` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views9/views_both/gds/gf180mcu_IOPadDiff2Single.gds` | gzip -9, mtime 0, no name |
+| `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.lef` | `089b4dc042aaf8b98bfd417da3684458d5bb6fb34ed30e19c8cc9cfe8a7d61e3` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views9/views_both/lef/gf180mcu_IOPadDiff2Single.lef` | byte copy |
+| `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.spice` | `4c3952fe5e5dbbd47de615a8e4ae797211afbf54493289d91d4b2f4a81e6e5ca` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views9/views_both/spice/gf180mcu_IOPadDiff2Single.spice` | header comment lines + .subckt gf180mcu_IOPadDiff2Single block |
+| `pads/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.gds.gz` | `4459e38d22cb1d689e034fa62183c34e104056ac08b25462449bbf3778c34c3e` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views9/views_both/gds/gf180mcu_IOPadSingle2Diff.gds` | gzip -9, mtime 0, no name |
+| `pads/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.lef` | `325b7f5dcf2f3c2ea5c727848fd8402dd59b780a2a62b385dc67ca6cc5c9a8f5` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views9/views_both/lef/gf180mcu_IOPadSingle2Diff.lef` | byte copy |
+| `pads/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff.spice` | `50e179c7596fad9e0db6fbbe13dd939961ffbd0533b3dc5a7a3a4b497c010ff4` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views9/views_both/spice/gf180mcu_IOPadSingle2Diff.spice` | header comment lines + .subckt gf180mcu_IOPadSingle2Diff block |
+| `pads/pads.txt` | `cc014f47cdab477b92d3a282b3f302ad153b21024be19b7158d4b40307d298d7` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views9/views_both/verilog/gf180mcu_IOPadDiff2Single.v` | port order of the verilog modules, checked against .spice and .lef |
 <!-- PROVENANCE END -->
 
 `LICENSE` is not made here; the delivery repository keeps its own (identical to `LICENSE` of the design repository,

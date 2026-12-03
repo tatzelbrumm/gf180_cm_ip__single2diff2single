@@ -1,7 +1,7 @@
 * harness view of gf180mcu_IOPadDiff2Single (made by scripts/harness/make_pad_views.py from macros/gf180mcu_IOPadDiff2Single/verification/lvs/equiv/gf180mcu_IOPadDiff2Single_sch_lvs.spice)
 * SPDX-FileCopyrightText: 2026 Christoph Maier
 * SPDX-License-Identifier: Apache-2.0
-* unit_r2 for gf180mcuD, 6 V devices (port of IHP unit_r2, branch claude/c4-replica-bias, units.spice).
+* d2s_unit_r2 (was unit_r2; renamed 2026-12-02 so that it does not clash with the input pad's unit_r2 in one hierarchy) for gf180mcuD, 6 V devices (port of IHP unit_r2, branch claude/c4-replica-bias, units.spice).
 * Shared unit cell of both pads and the replica bias (common rules, gf180 migration 2026-12-01):
 *   input pair pfet_06v0 W 20u L 1u 2 fingers, split tails (5 uA each), 150 kOhm of ppolyf_u_1k_6p0 between the
 *   sources, drawn as a chain of 4 segments sa -> n1 -> n2 -> n3 -> sb (as the IHP layout), body on vss.
@@ -54,7 +54,7 @@ XD3P en_hvd en_bd dvdd dvdd pfet_06v0 w=2u l=0.7u nf=1
 XD3N en_hvd en_bd dvss dvss nfet_06v0 w=1u l=0.7u nf=1
 .ends en_delay
 
-.subckt unit_r2 x y gp gn vdd vss vbp rl=36.3u
+.subckt d2s_unit_r2 x y gp gn vdd vss vbp rl=36.3u
 XTa sa vbp vdd vdd pfet_06v0 w=20u l=4u nf=2
 XTb sb vbp vdd vdd pfet_06v0 w=20u l=4u nf=2
 XR3 sa n1 vss ppolyf_u_1k_6p0 r_width=1u r_length={rl}
@@ -63,14 +63,14 @@ XR1 n2 n3 vss ppolyf_u_1k_6p0 r_width=1u r_length={rl}
 XR0 n3 sb vss ppolyf_u_1k_6p0 r_width=1u r_length={rl}
 XMa y gp sa sa pfet_06v0 w=20u l=1u nf=2
 XMb x gn sb sb pfet_06v0 w=20u l=1u nf=2
-.ends unit_r2
+.ends d2s_unit_r2
 
 .subckt d2s_mpdda_pd vdd vss vddo vsso vinp vinn vref vfb a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b en_hvd en_bd
 + wab_p=8u wab_n=4u wrp2=6.5u wrn2=3.25u lab=1u lcn=3u lcp=3u wcn=30u wcp=30u wnc=8u
-XA x y vinp vref vdd vss vbp unit_r2
-XB x y vref vinn vdd vss vbp unit_r2
-XC1 x y vref vfb vdd vss vbp unit_r2
-XC2 x y vref vfb vdd vss vbp unit_r2
+XA x y vinp vref vdd vss vbp d2s_unit_r2
+XB x y vref vinn vdd vss vbp d2s_unit_r2
+XC1 x y vref vfb vdd vss vbp d2s_unit_r2
+XC2 x y vref vfb vdd vss vbp d2s_unit_r2
 * fold sinks (6 x BN = 30 uA each) and fold cascodes; fingers as laid out (l1-nmos-arrays: SX / SY nf 8, CX / CY nf 4)
 XSX x vbn vss vss nfet_06v0 w=36u l=6u nf=8
 XSY y vbn vss vss nfet_06v0 w=36u l=6u nf=8
@@ -228,16 +228,16 @@ D0 core vdd diode_pd2nw_06v0 area=2e-12 pj=6e-6
 
 XI1 VDD DVSS en_3v3 ls_inn std_inv_2
 XI2 VDD DVSS ls_inn ls_inp std_inv_2
-XM8 ls_net1 ls_inp DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
-XM1 ls_s1n ls_inn DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM8 ls_net1 ls_inn DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM1 ls_s1n ls_inp DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
 XM10 ls_net1 ls_s1n DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
 XM9 ls_s1n ls_net1 DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
 XM4 ls_s2n ls_s1n DVDD DVDD pfet_06v0 w=4u l=0.55u nf=2
 XM3 ls_s2n ls_s1n DVSS DVSS nfet_06v0 w=2u l=0.7u nf=2
-XM2 en_hv ls_s2n DVDD DVDD pfet_06v0 w=8u l=0.55u nf=4
-XM5 en_hv ls_s2n DVSS DVSS nfet_06v0 w=4u l=0.7u nf=4
-XIEP en_b en_hv DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
-XIEN en_b en_hv DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
+XM2 en_b ls_s2n DVDD DVDD pfet_06v0 w=8u l=0.55u nf=4
+XM5 en_b ls_s2n DVSS DVSS nfet_06v0 w=4u l=0.7u nf=4
+XIEP en_hv en_b DVDD DVDD pfet_06v0 w=8u l=0.55u nf=4
+XIEN en_hv en_b DVSS DVSS nfet_06v0 w=4u l=0.7u nf=4
 XPDE1 en_3v3 en_3v3 pde DVSS nfet_06v0 w=0.5u l=50u nf=1
 XPDE2 pde en_3v3 DVSS DVSS nfet_06v0 w=0.5u l=50u nf=1
 Xt DVDD DVSS iref vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b ni bias_tree_pd
@@ -260,7 +260,8 @@ XR1_Xdeg DVSS DVSS DVSS ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
 XR18_Xdeg DVSS DVSS DVSS ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
 XR19_Xdeg DVSS DVSS DVSS ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
 XM0_Xsink DVSS vbn DVSS DVSS nfet_06v0 L=6u W=36u nf=8 m=1
-XM5_Xnab DVSS DVSS DVSS DVSS nfet_06v0 L=1u W=11.25u nf=4 m=1
+XM5_Xnab DVSS vabn DVSS DVSS nfet_06v0 L=1u W=7.25u nf=2 m=1
+XM6_Xnab DVSS vcn2 DVSS DVSS nfet_06v0 L=1u W=4u nf=2 m=1
 XM5_Xtree DVSS ni DVSS DVSS nfet_06v0 L=6u W=12u nf=8 m=1
 XTD0_Xptails DVDD vbp DVDD DVDD pfet_06v0 W=4u L=4u nf=4
 XTD1_Xptails DVDD vbp DVDD DVDD pfet_06v0 W=4u L=4u nf=4

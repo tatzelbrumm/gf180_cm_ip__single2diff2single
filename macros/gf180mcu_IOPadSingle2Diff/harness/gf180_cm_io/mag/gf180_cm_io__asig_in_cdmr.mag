@@ -1,13 +1,10 @@
 magic
 tech gf180mcuD
 magscale 1 10
-timestamp 994329791
+timestamp 269493140
 << checkpaint >>
-rect -10042 -2010 25042 71980
+rect -2042 -2010 17042 71978
 << metal2 >>
-rect 1193 69741 1269 69970
-rect 2066 69741 2142 69970
-rect 14172 69741 14248 69970
 rect 14660 69508 14820 69678
 rect 14660 69452 14712 69508
 rect 14768 69452 14820 69508
@@ -674,49 +671,17 @@ rect 14000 17200 15000 20200
 rect 0 14000 1000 17000
 rect 14000 14000 15000 17000
 rect 1500 400 13500 12400
-use 5LM_METAL_RAIL_PAD_60_wr4_4 5LM_METAL_RAIL_PAD_60_0
-timestamp 1378771055
+use 5LM_METAL_RAIL_PAD_60 5LM_METAL_RAIL_PAD_60_0 $PDKPATH/libs.ref/gf180mcu_ocd_io/mag
+timestamp 965293897
 transform 1 0 0 0 1 0
-box -8032 0 23032 69968
-use gf180_cm_io__fill10_rails gf180_cm_io__fill10_rails_0
-timestamp 1894454677
-transform 1 0 21000 0 1 0
-box 0 14000 2000 69678
-use gf180_cm_io__fill10_rails gf180_cm_io__fill10_rails_1
-timestamp 1894454677
-transform 1 0 19000 0 1 0
-box 0 14000 2000 69678
-use gf180_cm_io__fill10_rails gf180_cm_io__fill10_rails_2
-timestamp 1894454677
-transform 1 0 17000 0 1 0
-box 0 14000 2000 69678
-use gf180_cm_io__fill10_rails gf180_cm_io__fill10_rails_3
-timestamp 1894454677
-transform 1 0 15000 0 1 0
-box 0 14000 2000 69678
-use gf180_cm_io__fill10_rails gf180_cm_io__fill10_rails_4
-timestamp 1894454677
-transform 1 0 -8000 0 1 0
-box 0 14000 2000 69678
-use gf180_cm_io__fill10_rails gf180_cm_io__fill10_rails_5
-timestamp 1894454677
-transform 1 0 -6000 0 1 0
-box 0 14000 2000 69678
-use gf180_cm_io__fill10_rails gf180_cm_io__fill10_rails_6
-timestamp 1894454677
-transform 1 0 -4000 0 1 0
-box 0 14000 2000 69678
-use gf180_cm_io__fill10_rails gf180_cm_io__fill10_rails_7
-timestamp 1894454677
-transform 1 0 -2000 0 1 0
-box 0 14000 2000 69678
-use gf180_cm_io__asig_in_base GF_NI_IN_C_BASE_0
-timestamp 2044785010
+box -32 0 15032 69968
+use gf180_cm_io__asig_in_base_cdmr GF_NI_IN_C_BASE_0
+timestamp 1251840746
 transform 1 0 -32 0 1 12400
 box 0 0 15064 57527
 << properties >>
 string FIXED_BBOX 0 0 15000 70000
-string GDS_END 9314416
+string GDS_END 8555296
 string GDS_FILE ../gds/gf180mcu_IOPadSingle2Diff.gds
-string GDS_START 9296120
+string GDS_START 8537594
 << end >>
