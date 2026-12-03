@@ -1,7 +1,7 @@
-* NGSPICE file created from gf180_cm_io__asig_in.ext - technology: gf180mcuD
+* NGSPICE file created from gf180_cm_io__asig_in_cdmr.ext - technology: gf180mcuD
 
-.subckt gf180_cm_io__asig_in DVDD DVSS PAD VDD VSS ana ng0 ng1 ng2 ng3 ng4 ng5 ng6
-+ ng7 pg0 pg1 pg2 pg3 pg4 pg5 pg6 pg7
+.subckt gf180_cm_io__asig_in_cdmr ana ng0 ng1 ng2 ng3 ng4 ng5 ng6 ng7 pg0 pg1 pg2
++ pg3 pg4 pg5 pg6 pg7 DVDD DVSS PAD VDD VSS
 D0 ana DVDD diode_pd2nw_06v0 pj=42u area=20p
 X0 DVDD pg4 PAD DVDD pfet_06v0_dss d_sab=0.28u s_sab=2.78u ad=11.2p pd=80.56u as=0.1112n ps=85.56u w=40u l=0.7u
 X1 PAD ng0 DVSS DVSS nfet_06v0_dss d_sab=3.78u s_sab=0.28u ad=0.14364n pd=83.56u as=10.64p ps=76.56u w=38u l=1.15u

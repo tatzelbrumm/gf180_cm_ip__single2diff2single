@@ -22,14 +22,14 @@ checkable against them. Session `g1-pad-devices` of the gf180mcuD migration, 202
 | `scripts/make_pad_layouts.py` | builds those two files from `layout/klayout/custom_pads/*.gds.gz` (and the PCell `esd_outdrv`) |
 | `scripts/lvs_magic.sh`, `scripts/netgen_setup_pads.tcl` | Magic + netgen LVS of a pad (item 2); differences from `sak-lvs.sh` in the script head; `NOTOPPORTS=0` runs the plain extraction of the harness |
 | `scripts/rail_groups.py` | which supply bands of a pad are one net (the rail straps of `make_pad_layouts.py` step 4 join them; `docs/ROOM_AND_LAYERS.md` section 7) |
-| `verification/lvs/<cell>.plain.magic.lvs/`, `verification/variants/cdm_right/<cell>.plain.magic.lvs/` | LVS with plain extraction (no `notopports`): one port per supply |
+| `verification/lvs/<cell>.plain.magic.lvs/`, `verification/variants/cdm_right/<cell>_cdmr.plain.magic.lvs/` | LVS with plain extraction (no `notopports`): one port per supply |
 | `verification/lvs/<cell>[.sch].magic.lvs/` | netgen reports (`*.lvs.out`), extracted netlists (`*.ext.spc`); `.sch` = against the xschem netlist of the sheet |
 | `netlist/schematic/<cell>_magic.spice` | xschem netlists of the sheets (template recipe `magic-lvs-netlist`) |
 | `verification/drc/<cell>.klayout.lyrdb`, `scripts/drc_summary.py` | KLayout DRC, PDK deck `gf180mcu.drc`, variant `gf180mcuD`, deep |
 | `harness/gf180_cm_io/{gds,mag,lef,spice,verilog}`, `harness/README.md` | item 5: views of the two pads in the form of the harness fork's `custom_pads/gf180_cm_io`, with their checks |
-| `layout/variants/cdm_right/`, `scripts/move_cdm.py`, `verification/variants/cdm_right/`, `docs/variants/cdm_right/` | variant (not the default): the resistor-and-diode block moved 19.6 um to the right, PAD strap rerouted; frees one 37.25 x 137 um device rectangle; `docs/ROOM_AND_LAYERS.md` section 6 |
+| `layout/variants/cdm_right/<cell>_cdmr.gds.gz`, `scripts/move_cdm.py`, `scripts/rename_variant_cells.py`, `verification/variants/cdm_right/`, `docs/variants/cdm_right/` | variant (not the default): the resistor-and-diode block moved 19.6 um to the right, PAD strap rerouted; frees one 37.25 x 137 um device rectangle; the cells that differ from the default pad (top and base cell) carry the suffix `_cdmr`, so both forms can share one GDS; `docs/ROOM_AND_LAYERS.md` section 6 |
 | `layout/<pad>_w4_4.gds.gz`, `verification/wide/`, `docs/wide/` | wide pads (`make_pad_layouts.py --wide 4`: 4 rails-only fill10 stripes on each side, 155 x 350 um, abutment -40 0 115 350), checks, room map; `docs/ROOM_AND_LAYERS.md` section 8 |
-| `scripts/make_harness_views.py`, `scripts/xor_gds.py` | writes the harness views; flat XOR of two GDS (round-trip check) |
+| `scripts/make_harness_views.py`, `scripts/xor_gds.py` | writes the harness views; flat XOR of two GDS (round-trip check; optional fourth argument: top cell name in the second file) |
 | `docs/ROOM_AND_LAYERS.md`, `docs/free_zone_*.{md,json,png}` | item 4: free zone per layer, Metal3 rails and tap windows, core-side pin edge, the 17 stubs |
 | `scripts/free_zone.py` | writes the `docs/free_zone_*` files from a pad GDS and its gut report |
 

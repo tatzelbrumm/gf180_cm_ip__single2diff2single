@@ -41,6 +41,9 @@ PAD strap rerouted on Metal2 (jog at y 210.1-212.1). Free device rectangle **37.
 and `DCF.1a`, `gut_pad.py` contact check identical for every named net. `pmos_unit_array4` (38.4 um) fits only with
 about 1.5 um side spacing; `pmos_unit_array6` (52.3 um) cannot fit beside the block in any horizontal position.
 Details: `macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md` section 6.
+2026-12-03: the variant's top and base cells (the only cells that differ from the default pad) renamed `<name>_cdmr`,
+files `layout/variants/cdm_right/<cell>_cdmr.gds.gz`, so both pad forms can share one chip GDS (`scripts/rename_variant_cells.py`;
+geometry identical, LVS and DRC rerun).
 
 ## Added: rail straps (harness pad-frame LVS)
 
