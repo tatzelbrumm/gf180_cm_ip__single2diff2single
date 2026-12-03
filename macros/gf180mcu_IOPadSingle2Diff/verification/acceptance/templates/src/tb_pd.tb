@@ -27,13 +27,22 @@ XDUT dvdd dvss vdd3 0 pad outp outn vcm vref iref en enb gf180mcu_IOPadSingle2Di
 * rshunt 1e12 (was 1e14): with 1e14 states of the real output pad had no operating point (g2-output-pad, 2026-12-02);
 * 1 pA/V per node against nA ... mA results
 .options savecurrents method=gear reltol=1e-4 rshunt=1e12
-* itl1 1000 (default 100): op aid only (coordinator 2026-12-03). With the s2d_sys / reordered netlist 2 of 96 pd_3v3 points
-* (typical, ring 3.0 V, pad at the ring) need more DC Newton iterations; a converged solution does not depend on it
-.options itl1=1000
 .option warn=1
 .control
 save all
 op
+* op aid (coordinator 2026-12-03): only if this op failed (no vectors), retry once with itl1 1000 (default 100). With the
+* s2d_sys / reordered netlist 2 of 96 pd_3v3 points (typical, ring 3.0 V, pad at the ring) need it. Points that converge
+* on the first op never reach the retry, so their numbers are unchanged (an unconditional itl1 changed the solver path).
+set opaid_ok = 0
+if length(v(outp)) > 0
+  set opaid_ok = 1
+end
+if $opaid_ok eq 0
+  echo op aid: first op failed, retry with itl1=1000
+  option itl1=1000
+  op
+end
 let Iio_pd = -i(VDVDD)
 let Icore_pd = -i(VVDD)
 let Ipad_pd = -i(Vpad)
