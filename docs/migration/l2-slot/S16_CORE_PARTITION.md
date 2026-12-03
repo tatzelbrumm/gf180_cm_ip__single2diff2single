@@ -449,7 +449,7 @@ extents plus 14 units.
 | bypass_rb | `capb_vcm` | CBM |  | 265 -272.5 335 -167.5 | yes | existing, passives (MOS capacitor) |
 | bypass_rb | `capb_vref` | CBR |  | 465 -272.5 535 -167.5 | yes | existing, passives (MOS capacitor) |
 
-**Not adjacent (13 of 36 frames): one rectangle would also hold another primitive's instances.** The devices are not
+**Not adjacent (13 of 35 frames): one rectangle would also hold another primitive's instances.** The devices are not
 moved without the owner. Options per case: (a) split the frame into two or more dashed rectangles with the same
 label (`[P] cell (1/2)`, `(2/2)`); (b) the owner moves the instances together; (c) another grouping into primitives.
 
@@ -466,6 +466,6 @@ label (`[P] cell (1/2)`, `(2/2)`); (b) the owner moves the instances together; (
 | bias_tree_rb | `nsw_tree_rb` | TGN / TDN on the left, BNC in the middle (around NI / NBP) | (a), or BNC with `nmirror_tree_rb` |
 | vcm_rb | `nmirror_bd_slot` | BD / BM and the dummies MDM, with CB between | (a) |
 
-Adjacent as drawn: 23 frames, including all of `vref_s2d_rb`, `bypass_rb`, `slot_16`, `pmos_vcm_tail`,
+Adjacent as drawn: 22 frames, including all of `vref_s2d_rb`, `bypass_rb`, `slot_16`, `pmos_vcm_tail`,
 `pmos_rb_tubs`, `pmos_tree_mirror`, `oa_npair_slot`, `oa_triode_slot` and `pmos_oa_core_mirror` / `_cascodes`.
 `s16_ctrl`, `s16_mode`, `s16_ls5` get no frames: each glue symbol is one layout cell.
