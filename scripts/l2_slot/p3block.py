@@ -38,8 +38,9 @@ CHECKS = os.path.join(HERE, ".cache", "src_pmos_abut", "scripts", "primitives")
 BLOCKS = {}
 
 
-def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detail=None):
+def block(name, netlist, macro, W, H, place, ports, cost=None, keepout=(), detail=None, join=None):
     BLOCKS[name] = dict(name=name, netlist=netlist, macro=macro, W=W, H=H, place=place, ports=ports, detail=detail,
+                        join=join or {},
                         cost=cost or {0: (3.0, 3.0), 1: (1.0, 1.6), 2: (4.0, 4.0)}, keepout=list(keepout))
 
 
@@ -149,53 +150,160 @@ block("bypass_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref
     detail=(30.0, 0.0, 60.0, 15.0))
 
 
+# ---- control (macros/s16_ctrl/, sheets s16_ls5, s16_mode, s16_ctrl): glue cells of migration 2475ada6 ----------
+_CTRL = "macros/s16_ctrl/netlist/source/s16_ctrl.spice"
+# s16_ls5: input inverter (std_inv_2, vdd3), level_shift_5v, output inverter (hv_inv_1, vdd5), as in the flat
+# s16_ctrl before; no keeper room (open owner decision; compactness first). Nets from the sheet.
+block("s16_ls5", _CTRL, "s16_ctrl", 27.13, 23.3, [
+    ("XI", "std_inv_2", 2.1, 9.5, None, None),
+    ("XL", "level_shift_5v", 9.1, 3.5, None, None),
+    ("XO", "hv_inv_1", 21.85, 7.5, None, None),
+], {"vdd3": ("bottom", 2, 12), "in": ("bottom", 2, 12), "vss": ("bottom", 2, 26), "vdd5": ("bottom", 8, 26),
+    "out_b": ("bottom", 8, 26), "out": ("bottom", 15, 26)})
+
+
 # ---- reference netlists from the sheet ------------------------------------------------------------------------------
-def sheet_subckt(sheets, blk):
+def load_sheet(sheets, blk):
     sys.path.insert(0, os.path.join(sheets, "scripts", "g2slot"))
     import xs
     subs = xs.read_spice(os.path.join(sheets, blk["netlist"]))
     rev = subprocess.run(["git", "-C", sheets, "rev-parse", "--short=8", "HEAD"], capture_output=True,
                          text=True).stdout.strip()
-    return subs[blk["name"]], rev
+    return subs, rev
 
 
 def fmt_um(v):
     return f"{v * 1e6:.6g}u"
 
 
-def write_refs(sheets, blk, d):
-    sub, rev = sheet_subckt(sheets, blk)
-    name = blk["name"]
-    cards = []
-    for iname, ins in sub["insts"].items():
-        p, model, nodes = ins["params"], ins["cell"], ins["nodes"]
-        base = iname[1:] if iname[0] in "Xx" else iname
-        if "fet" in model:
-            kv = f"W={fmt_um(p['w'])} L={fmt_um(p['l'])} nf={int(p.get('nf', 1))}"
-        elif "ppolyf" in model:
-            kv = f"r_width={fmt_um(p['r_width'])} r_length={fmt_um(p['r_length'])}"
-        elif "cap" in model:
-            kv = f"c_width={fmt_um(p['c_width'])} c_length={fmt_um(p['c_length'])}"
+def jn(blk, n):
+    return blk.get("join", {}).get(n, n)
+
+
+def sub_ports(blk, subs, name):
+    return list(dict.fromkeys(jn(blk, p) for p in subs[name]["ports"]))
+
+
+def needed(subs, name, out=None):
+    """the sheet subcircuits a block uses, children first"""
+    out = [] if out is None else out
+    for ins in subs[name]["insts"].values():
+        if ins["cell"] in subs and ins["cell"] not in out:
+            needed(subs, ins["cell"], out)
+    if name not in out:
+        out.append(name)
+    return out
+
+
+def leaf_cells(subs, names):
+    return sorted({ins["cell"] for n in names for ins in subs[n]["insts"].values()
+                   if ins["cell"] not in subs and ins["cell"] in P.LOCK and P.LOCK[ins["cell"]] is P.GLUE})
+
+
+def card(blk, subs, iname, ins, pre):
+    p, model = ins["params"], ins["cell"]
+    nodes = [jn(blk, n) for n in ins["nodes"]]
+    base = iname[1:] if iname[0] in "Xx" else iname
+    if model == "vsource":                   # 0 V joins: one net (blk["join"])
+        return None
+    if "fet" in model:
+        return f"{pre}{base} {' '.join(nodes)} {model} W={fmt_um(p['w'])} L={fmt_um(p['l'])} nf={int(p.get('nf', 1))}"
+    if "ppolyf" in model:
+        return f"X{base} {' '.join(nodes)} {model} r_width={fmt_um(p['r_width'])} r_length={fmt_um(p['r_length'])}"
+    if "cap" in model:
+        return f"X{base} {' '.join(nodes)} {model} c_width={fmt_um(p['c_width'])} c_length={fmt_um(p['c_length'])}"
+    kv = " ".join(f"{k}={int(v) if isinstance(v, float) and v.is_integer() else v}" for k, v in p.items())
+    return f"X{base} {' '.join(nodes)} {model}{' ' + kv if kv else ''}"
+
+
+def flatten_glue(text, lib):
+    """expand the X calls of the subcircuits defined in `lib` (glue cells, recursively) into their devices"""
+    subs, cur = {}, None
+    for line in lib.splitlines():
+        t = line.split()
+        if not t or t[0].startswith("*"):
+            continue
+        if t[0].lower() == ".subckt":
+            cur = t[1]
+            subs[cur] = ([x for x in t[2:] if "=" not in x], [])
+        elif t[0].lower().startswith(".ends"):
+            cur = None
+        elif cur:
+            subs[cur][1].append(t)
+
+    def split(t):
+        k = next((i for i in range(1, len(t)) if "=" in t[i]), len(t))     # nets + model / subckt, then params
+        return t[1:k - 1], t[k - 1], t[k:]
+
+    def expand(t, prefix, nmap):
+        nets, model, prm = split(t)
+        m = [nmap.get(n, prefix + n) for n in nets]
+        if t[0][0] in "Xx" and model in subs:
+            pins, body = subs[model]
+            res = []
+            for u in body:
+                res += expand(u, prefix + t[0] + "_", dict(zip(pins, m)))
+            return res
+        return [" ".join([t[0][0] + prefix + t[0][1:]] + m + [model] + prm)]
+    out = []
+    for line in text.splitlines():
+        t = line.split()
+        if t and t[0][0] in "Xx" and len(t) > 2 and split(t)[1] in subs:
+            out += expand(t, "", {})
         else:
-            kv = " ".join(f"{k}={int(v) if isinstance(v, float) and v.is_integer() else v}" for k, v in p.items())
-        cards.append((base, nodes, model, kv))
-    hdr = f"* {name}: block reference from its sheet ({blk['netlist']} at {rev}), written by scripts/l2_slot/p3block.py"
+            out.append(line)
+    return "\n".join(out) + "\n"
+
+
+def write_refs(sheets, blk, d):
+    """CDL (KLayout dialect, the PDK converter's output plus the glue cells' KLayout CDL) and SPICE (xschem dialect
+    plus the glue cells' Magic netlists, for netgen) of the block and every sub-sheet it instantiates"""
+    subs, rev = load_sheet(sheets, blk)
+    name = blk["name"]
+    names = needed(subs, name)
+    leaves = leaf_cells(subs, names)
+    hdr = (f"* {name}: block reference from its sheet ({blk['netlist']} at {rev}), written by scripts/l2_slot/p3block.py"
+           + (f"\n* 0 V joins as one net: {blk['join']}" if blk.get("join") else ""))
     os.makedirs(d, exist_ok=True)
     out = {}
     for kind, pre in (("cdl", "M"), ("spice", "X")):
         f = os.path.join(d, f"{name}.{kind}")
         with open(f, "w") as fh:
-            fh.write(f"{hdr}\n.subckt {name} {' '.join(sub['ports'])}\n")
-            for base, nodes, model, kv in cards:
-                c = (pre if "fet" in model else "X") + base     # resistors, capacitors, PNPs as X cards (as passives)
-                fh.write(f"{c} {' '.join(nodes)} {model} {kv}\n")
-            fh.write(".ends\n")
+            fh.write(hdr + "\n")
+            for n in names:
+                fh.write(f".subckt {n} {' '.join(sub_ports(blk, subs, n))}\n")
+                for iname, ins in subs[n]["insts"].items():
+                    c = card(blk, subs, iname, ins, pre)
+                    if c:
+                        fh.write(c + "\n")
+                fh.write(f".ends {n}\n")
         out[kind] = f
     # KLayout's reference: the SPICE (X cards, xschem dialect) through the PDK's converter, as passives' checks do
-    # (resistors and PNPs are only read as devices in KLayout's dialect)
+    # (resistors and PNPs are only read as devices in KLayout's dialect); then the glue cells' KLayout CDL
     conv = os.path.join(os.environ.get("PDK_ROOT", "/foss/pdks"), os.environ.get("PDK", "gf180mcuD"), "libs.tech",
                         "klayout", "tech", "lvs", "gf180_xschem_klayout_spice_convert.py")
     subprocess.run([sys.executable, conv, "-o", out["cdl"], out["spice"]], check=True, capture_output=True)
+    # the converter drops the X of subcircuit calls (a sub-sheet or a glue cell): put it back
+    calls = set(names) | set(leaves)
+    fixed = []
+    for line in open(out["cdl"]).read().splitlines():
+        t = line.split()
+        if t and not t[0].startswith(("*", ".", "X", "x")) and t[-1] in calls:
+            line = "X" + line
+        fixed.append(line)
+    with open(out["cdl"], "w") as fh:
+        fh.write("\n".join(fixed) + "\n")
+    # glue cells: KLayout cannot match a standard cell on its own (its NMOS bulk is the substrate, not its VSS pin), so
+    # in the KLayout reference they are flattened into their devices (KLayout then flattens the layout's glue cells,
+    # which have no schematic counterpart); the netgen reference keeps them as subcircuits (their Magic netlists)
+    if leaves:
+        lib = "\n".join(open(P.path(c, "net")).read() for c in leaves)
+        flat = flatten_glue(open(out["cdl"]).read(), lib)
+        with open(out["cdl"], "w") as fh:
+            fh.write(flat)
+        with open(out["spice"], "a") as fh:
+            for c in leaves:
+                fh.write(f"* {c} ({P.LOCK[c][0]})\n" + open(P.path(c, "mspice")).read().rstrip() + "\n")
     # negative: the first MOS device's W doubled must make LVS fail
     neg = os.path.join(d, f"{name}_negative.cdl")
     txt = open(out["cdl"]).read()
@@ -204,19 +312,31 @@ def write_refs(sheets, blk, d):
     with open(neg, "w") as fh:
         fh.write(txt[:m.start(2)] + f"{float(m.group(2)) * 2:g}" + txt[m.end(2):])
     out["neg"], out["neg_dev"] = neg, m.group(1).split()[0]
-    out["rev"], out["ports"] = rev, sub["ports"]
+    out["rev"], out["ports"] = rev, sub_ports(blk, subs, name)
+    out["subs"] = subs
     return out
 
 
 # ---- build --------------------------------------------------------------------------------------------------------
-def build(blk, out_dir):
+def block_gds(c):
+    return os.path.join(ROOT, "macros", BLOCKS[c]["macro"], "layout", c + ".gds") if c in BLOCKS else P.path(c)
+
+
+def cell_ports(c, subs):
+    return subs[c]["ports"] if c in subs else P.subckt_ports(c)
+
+
+def build(blk, out_dir, subs=None):
     B.I.clear()
     for inst, cell, x, y, orient, nets in blk["place"]:
+        if nets is None:          # from the sheet: the instance's nodes on the cell's ports, in order
+            ins = subs[blk["name"]]["insts"][inst]
+            nets = {p: jn(blk, n) for p, n in zip(cell_ports(cell, subs), ins["nodes"])}
         B.place(inst, cell, x, y, nets, orient)
     B.BOX_W, B.BOX_H, B.CELL = blk["W"], blk["H"], blk["name"]
     B.PORTS, B.GROUND, B.SHIELD, B.GLUE = blk["ports"], "vss", None, True
     B.GLUE_COST, B.KEEPOUT, B.PORT_EDGE = blk["cost"], blk["keepout"], "bottom"
-    B.prim_gds = P.path
+    B.prim_gds = block_gds
     B.prims = P
     B.M2_PIN_JOG = True
     gds = os.path.join(out_dir, blk["name"] + ".gds")
@@ -280,7 +400,7 @@ def main():
     refs = write_refs(sheets, blk, os.path.join(base, "netlist", "lvs"))
     gds = os.path.join(out_dir, name + ".gds")
     if what in ("build", "all"):
-        gds, r = build(blk, out_dir)
+        gds, r = build(blk, out_dir, refs["subs"])
         if r["failed"]:
             raise SystemExit(f"{name}: routing failed: {r['failed']}")
     if what in ("check", "all"):

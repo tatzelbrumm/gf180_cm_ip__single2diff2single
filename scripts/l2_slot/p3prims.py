@@ -22,6 +22,9 @@ PASS = ("a242703", "macros/passives/layout/gds/{c}.gds", "macros/passives/netlis
 MINE = ("b7ad4fa8", "macros/l2_slot_primitives/layout/{c}.gds", "macros/l2_slot_primitives/netlist/{c}.cdl")
 MINE_SF = ("75230c7b", MINE[1], MINE[2])
 NMOS_TREE = ("6a567e6a", NMOS[1], NMOS[2])      # nmirror_tree_rb (NI, NBP, MDTN6, MDTN7), accepted 02:17
+# glue cells (l1-logic-macros / harness / PDK cells) of migration @ 2475ada6, as accepted for s16_ctrl (2 Dec)
+GLUE = ("2475ada6", "macros/glue/{c}/layout/{c}.gds", "macros/glue/{c}/netlist/schematic/{c}_klayout.cdl")
+MAGIC = {"glue": "macros/glue/{c}/netlist/schematic/{c}_magic.spice"}   # netgen references of the glue cells
 OLDMINE = ("b7ad4fa8", "macros/s16_core/layout/klayout/prims/{c}.gds", "macros/s16_core/layout/klayout/prims/{c}.cdl")
 
 LOCK = {
@@ -38,12 +41,15 @@ LOCK = {
     "l2s_n_w10l1": MINE, "l2s_n_w1l1": MINE, "l2s_n_w0p5l2": MINE, "l2s_n_w1l15": MINE, "l2s_p_w4l1": MINE,
     "l2s_p_w1l1": MINE, "l2s_p_w2l1": MINE, "l2s_p_w8l1nf2": MINE, "l2s_p_w12l1nf2": MINE, "l2s_n_w2l6nf2": MINE_SF,
     "l2s_su_oa": MINE, "l2s_tgp": MINE, "l2s_tsn": MINE, "l2s_su_bg": OLDMINE, "l2s_rvcm": OLDMINE,
+    # control: s16_mode gates, s16_ls5 (std_inv_2, level_shift_5v, hv_inv_1), switch matrix, en_3v3 drivers
+    "std_inv_2": GLUE, "std_nand2_2": GLUE, "std_nor2_2": GLUE, "level_shift_5v": GLUE, "hv_inv_1": GLUE,
+    "xgate": GLUE,
 }
 LABEL_LAYERS = {(34, 10): (34, 0), (36, 10): (36, 0), (42, 10): (42, 0)}
 
 
 def path(cell, kind="gds"):
-    return os.path.join(CACHE, f"{cell}.{'gds' if kind == 'gds' else 'net'}")
+    return os.path.join(CACHE, f"{cell}.{kind if kind in ('gds', 'mspice') else 'net'}")
 
 
 def fetch(cells=None):
@@ -57,6 +63,12 @@ def fetch(cells=None):
             with open(path(cell, kind), "wb") as f:
                 f.write(data)
         prov[cell] = {"commit": commit, "gds": gpath.format(c=cell), "netlist": npath.format(c=cell)}
+        if LOCK[cell] is GLUE:          # the glue cells' netgen (Magic dialect) netlist as well
+            mp = MAGIC["glue"].format(c=cell)
+            data = subprocess.run(["git", "-C", ROOT, "show", f"{commit}:{mp}"], capture_output=True, check=True).stdout
+            with open(path(cell, "mspice"), "wb") as f:
+                f.write(data)
+            prov[cell]["netgen"] = mp
     with open(os.path.join(CACHE, "provenance.json"), "w") as f:
         json.dump(prov, f, indent=1)
     print(f"fetched {len(prov)} primitives into {CACHE}")
