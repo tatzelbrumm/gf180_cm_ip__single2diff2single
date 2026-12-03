@@ -968,3 +968,9 @@ T {RB0..3: 50 kOhm (ppolyf_u_1k_6p0 1 / 50 um) between the shared analog buses a
 T {Same block structure as the IHP slot_7 sheet (s7_ctrl, cores, bias_dist_pd, pad_ref_rb, dig_out hold-low).} 60 -1506 0 0 0.3 0.3 {}
 C {devices/title.sym} 160 950 0 0 {name=l0
 author="g2-slot (style of the IHP sheets)"}
+P 10 5 1997.5 -582.5 2082.5 -582.5 2082.5 -357.5 1997.5 -357.5 1997.5 -582.5 {dash=6}
+T {[P] l2s_pd} 2002.5 -604.5 0 0 0.25 0.25 {layer=10}
+P 10 5 3677.5 -772.5 3762.5 -772.5 3762.5 652.5 3677.5 652.5 3677.5 -772.5 {dash=6}
+T {[P] l2s_do} 3682.5 -794.5 0 0 0.25 0.25 {layer=10}
+P 10 5 3117.5 -202.5 3187.5 -202.5 3187.5 262.5 3117.5 262.5 3117.5 -202.5 {dash=6}
+T {[P] l2s_rbus} 3122.5 -224.5 0 0 0.25 0.25 {layer=10}

@@ -326,3 +326,17 @@ T {(diode); NBP / BP make vbp for vcm_rb, PBNC / BNC make vbnc for vref_s2d_rb. 
 T {TDN pulls ni to vss. MDPBN, MDTN6 / MDTN7: layout dummies of the netlist (D = S = rail).} 60 -1108 0 0 0.3 0.3 {}
 T {Ported from the hand-drawn IHP sheet (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, claude/c4-replica-bias)} 60 -1082 0 0 0.3 0.3 {}
 T {by scripts/g2slot/port_sheets.py: same placement and wiring, gf180 devices and sizes from macros/pad_ref_rb/netlist/source/pad_ref_rb.spice.} 60 -1056 0 0 0.3 0.3 {}
+P 10 5 397.5 -272.5 602.5 -272.5 602.5 -167.5 397.5 -167.5 397.5 -272.5 {dash=6}
+T {[P] nmirror_tree_rb (1/2)} 402.5 -294.5 0 0 0.25 0.25 {layer=10}
+P 10 5 1057.5 -452.5 1282.5 -452.5 1282.5 -347.5 1057.5 -347.5 1057.5 -452.5 {dash=6}
+T {[P] nmirror_tree_rb (2/2)} 1062.5 -474.5 0 0 0.25 0.25 {layer=10}
+P 10 5 397.5 -952.5 802.5 -952.5 802.5 -847.5 397.5 -847.5 397.5 -952.5 {dash=6}
+T {[P] pmos_tree_mirror} 402.5 -974.5 0 0 0.25 0.25 {layer=10}
+P 10 5 157.5 -572.5 242.5 -572.5 242.5 -467.5 157.5 -467.5 157.5 -572.5 {dash=6}
+T {[P] l2s_n_w1l1} 162.5 -594.5 0 0 0.25 0.25 {layer=10}
+P 10 5 157.5 -272.5 242.5 -272.5 242.5 -167.5 157.5 -167.5 157.5 -272.5 {dash=6}
+T {[P] l2s_n_w1l1} 162.5 -294.5 0 0 0.25 0.25 {layer=10}
+P 10 5 757.5 -272.5 842.5 -272.5 842.5 -167.5 757.5 -167.5 757.5 -272.5 {dash=6}
+T {[P] l2s_n_w1l15} 762.5 -294.5 0 0 0.25 0.25 {layer=10}
+P 10 5 277.5 -692.5 362.5 -692.5 362.5 -587.5 277.5 -587.5 277.5 -692.5 {dash=6}
+T {[P] l2s_tgp} 282.5 -714.5 0 0 0.25 0.25 {layer=10}

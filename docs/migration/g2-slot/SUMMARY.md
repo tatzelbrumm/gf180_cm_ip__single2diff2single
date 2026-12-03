@@ -385,5 +385,26 @@ P8C is unchanged: the coordinator withdrew the 5 x 1.6 um remark; P8C is l2-slot
   ("timestep too small") and the full run did not finish in 30 min; without, 6 s.
 - **New state to note (INTERFACE N6):** with the slot's 5 V off and the ring up, `vbp` is undriven (0 V), so the pad part's
   tails are on; `x` / `y` see only NMOS in the slot and rise to the ring: 1.8 nA ring current (2.1 nA before), no device above 5.5 V.
-- **Not updated (not requested):** the behavioural-pad slot decks (`slot_modes.py`, `pads_behavioural` `s2d_beh`) still model
-  the old pad pins.
+- **Out of date (coordinator: g1-test-decks updates them, not g2-slot):** the behavioural-pad slot decks (`slot_modes.py`,
+  `pads_behavioural` `s2d_beh`) still model the old input pad pins (`iref`, `en_3v3`, `en_3v3_b`; no `vbp` / `x` / `y`).
+- Status: 0c4561a9 and e6ac9bcf accepted by the coordinator (rerun). Merge into `migration` waits for g1-test-decks' deck DUT
+  switch (same hold as g2-input-pad's split).
+
+## 13. Primitive frames [P] from l2-slot's list (coordinator 2026-12-03 04:24 / 05:26)
+
+l2-slot's list `claude/l2-slot` 7c94103e (`docs/migration/l2-slot/frames/<sheet>.frames`, `frames.json`; made on the sheets of
+fd5d2c48; supersedes 56ed83e6), accepted by the coordinator, is drawn on 8 sheets by `scripts/g2slot/draw_frames.py` (reads
+l2-slot's files from git, edits none of them): 74 rectangles (`P` layer 10, dash 6, text `[P] cell (k/n)` at 0.25), appended to
+each sheet, nothing else changed. Log: `results/frames.txt`.
+- Per frame the script finds the instances it enclosed on the fd5d2c48 sheet and requires the same set inside it on the
+  current sheet. 7 sheets are unchanged since fd5d2c48: their lines are l2-slot's, verbatim. On `slot_16` (redrawn for
+  `s2d_slot`) two frames move with their instances: `l2s_do` by (560, 30) (XDO0..11), `l2s_rbus` by (560, -210) (XRB0..3);
+  `l2s_pd` (XPDV, XPDR) stays. 0 errors.
+- Each sheet netlisted with xschem before and after: identical (8 of 8). `check_sheets.py`: TOTAL MISMATCHES 0. The script is
+  idempotent (it removes its own [P] frames before appending). Renders: `render/<cell>.png` next to each sheet.
+- Edge crossings with frames already on the sheets (reported to l2-slot; not changed): small-device [P] rectangles over the
+  slightly smaller function frames `[E] enable` (oa_core_pd XSVPG, XSKS; bg_core_pd two), the `[L] legs` frame of bias_dist_pd
+  (three `l2s_p_w4l1`), bias_tree_rb (`nmirror_tree_rb (1/2)`, `pmos_tree_mirror` over the dummy area `[3]`), vcm_rb
+  (`pmos_vcm_tail` over `[DM] layout dummies`), vref_s2d_rb (`[1]`, `[2] disable`). Text: on oa_core_pd the `[P]` titles of XSVPG
+  and XSKS overlap the `[E] enable` titles, and the cascode row's `[P]` titles sit on the lower edge of
+  `pmos_oa_core_mirror (1/2)`.
