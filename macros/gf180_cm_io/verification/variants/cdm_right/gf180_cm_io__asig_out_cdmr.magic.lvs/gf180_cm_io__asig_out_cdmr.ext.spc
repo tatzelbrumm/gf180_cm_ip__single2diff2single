@@ -1,7 +1,7 @@
-* NGSPICE file created from gf180_cm_io__asig_out.ext - technology: gf180mcuD
+* NGSPICE file created from gf180_cm_io__asig_out_cdmr.ext - technology: gf180mcuD
 
-.subckt gf180_cm_io__asig_out DVDD DVSS PAD VDD VSS ana ng0 ng1 nrep ng4 ng5 ng6 ng7
-+ pg0 pg1 pg2 prep pg4 pg5 pg6 pg7
+.subckt gf180_cm_io__asig_out_cdmr ana ng0 ng1 nrep ng4 ng5 ng6 ng7 pg0 pg1 pg2 prep
++ pg4 pg5 pg6 pg7 DVDD DVSS PAD VDD VSS
 X0 ana PAD DVDD ppolyf_u r_width=2.5u r_length=2.8u
 X1 ana PAD DVDD ppolyf_u r_width=2.5u r_length=2.8u
 X2 ana PAD DVDD ppolyf_u r_width=2.5u r_length=2.8u

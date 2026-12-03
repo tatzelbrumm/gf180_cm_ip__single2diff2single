@@ -116,8 +116,9 @@ the PMOS row, all ending at the same height. Everything above the stub tops is f
 ## 6. Variant: resistor-and-diode block moved to the right edge (2026-12-01, not the default)
 
 Asked for by the coordinator because the first pad-circuit arrays (`pmos_unit_array6` 52.3 x 116.8 um,
-`pmos_unit_array4` 38.4 x 132.8 um) do not fit D0-D3. Layouts `layout/variants/cdm_right/<cell>.gds.gz`, made by
-`scripts/move_cdm.py layout/<cell>.gds.gz <cell> layout/variants/cdm_right/<cell>.gds.gz 19.6`.
+`pmos_unit_array4` 38.4 x 132.8 um) do not fit D0-D3. Layouts `layout/variants/cdm_right/<cell>_cdmr.gds.gz`, made by
+`scripts/move_cdm.py layout/<cell>.gds.gz <cell> <scratch>/<cell>.gds.gz 19.6`, then
+`scripts/rename_variant_cells.py layout/<cell>.gds.gz <scratch>/<cell>.gds.gz layout/variants/cdm_right` (below).
 
 - **Only a horizontal move keeps the block on its rails.** Its five supply parts reach the Metal3 rails through its
   own Via2/Metal3 and through base-cell Via2 (one DVSS part rises on Metal2 to the DVSS rail 326-333). The rails run
@@ -149,6 +150,18 @@ both pads (`<cell>.magic.lvs/<cell>.lvs.out`); KLayout DRC, PDK deck: `PL.8` 1 a
 net before and after, the moved ones shifted back): identical for DVDD, DVSS, PAD, VSS, `ana` and all stubs
 (`<cell>.move_cdm.txt`). A first run without the base-cell Via2 left 30 Via2 uncovered (`V2.3b`); LVS had still
 matched because that DVSS tap is redundant. Free zone: `docs/variants/cdm_right/free_zone_<pad>.{md,png}`.
+
+**Cell names (2026-12-03, coordinator's request).** A chip GDS that holds both pad forms merges cells of the same
+name. `scripts/rename_variant_cells.py` compares every cell of the variant with the default pad's cell of that name
+(shapes and texts per layer, instances by child name, transformation and array), bottom-up, and gives each cell that
+differs the suffix `_cdmr`; the file is named after the new top cell. Renamed, in both pads: the top cell
+(`gf180_cm_io__asig_in` / `_out` -> `..._cdmr`; it carries the moved `ana` label) and the base cell
+(`gf180_cm_io__asig_in_base` / `gf180_cm_io__asig_out_base` -> `..._cdmr`; moved Metal1/Via1/Metal2/Via2, PAD strap).
+Every other cell, `comp018green_esd_cdm` and `comp018green_out_paddrv_4T_PMOS_GROUP` included, is identical to the
+default pad's and to the PDK library's (`gf180mcu_ocd_io.gds`) and keeps its name. Checks [V]: flat XOR of the renamed
+against the previous variant identical (30 layers, texts); the four pads read into one layout and written out, each top
+cell XOR-identical to its own file (with the previous names the default `asig_in` picked up the variant's `ana` label);
+LVS and DRC of the renamed files as above (`verification/variants/cdm_right/<cell>_cdmr.*`).
 
 ## 7. Rail straps (2026-12-01, in the default layouts and the variant)
 

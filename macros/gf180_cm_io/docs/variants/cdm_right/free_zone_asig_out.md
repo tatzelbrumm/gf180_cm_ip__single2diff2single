@@ -1,6 +1,6 @@
 # Free zone of `gf180_cm_io__asig_out` (pad coordinates, um)
 
-Source: `layout/variants/cdm_right/gf180_cm_io__asig_out.gds.gz`; made by `macros/gf180_cm_io/scripts/free_zone.py`. Rules in the script head.
+Source: `layout/variants/cdm_right/gf180_cm_io__asig_out.gds.gz` (since 2026-12-03 `gf180_cm_io__asig_out_cdmr.gds.gz`, geometry identical); made by `macros/gf180_cm_io/scripts/free_zone.py`. Rules in the script head.
 
 ## device (COMP/Poly2): largest free rectangles
 
