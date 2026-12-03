@@ -113,6 +113,9 @@ These are properties of the circuits; a layout primitive does not change them ex
   (PBCV a single transistor of `l2-slot`), `pmos_tree_mirror` + `pmos_vcm_tail` built (split of `pmos_rb_tails`, now
   retired; side by side, gate bars aligned). The s16_bg hold is lifted; the unfinished abutted
   `mirror_array` / `gate_stack` work of 2026-12-02 is superseded by these cells.
+- `pmos_unit_array4_g53` (2026-12-03, owner: second contact row where LU.7 < 3 %): `unit_array(tail_ring_rows=2)`,
+  tail wells 2.9 % -> 6.0 %, 37.42 x 125.78 um (was 36.42 x 123.78, `l2-input-pad`'s 616fa52a); PRIMITIVES.md
+  section 1. Every other cell regenerates XOR-identical.
 - MS1 (BG start-up) drawn W 0.36 L 60 instead of W 0.3 L 50 (same W/L; a 0.3 um COMP takes no contact without a
   dogbone): to be back-annotated by `g2-slot`.
 - Slot cells follow `g2-slot` DEVICES.md v3 (c3268af); regenerate on the next change.

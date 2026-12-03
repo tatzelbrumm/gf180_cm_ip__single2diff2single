@@ -94,6 +94,7 @@ GLUE = False
 GLUE_COST = {0: (3.0, 3.0), 1: (1.0, 1.8), 2: (1.8, 1.0)}    # (horizontal, vertical) per layer: M2 x, M3 y preferred
 ORIENT = {"R0": 0, "R180": 2, "MX": 4, "MY": 6}   # KLayout fixpoint codes: M0 = mirror at the x axis, M90 = at y
 KEEPOUT = []      # (layer 0..2, x1, y1, x2, y2) in the box frame: grid nodes blocked for every net (room kept free)
+M2_PIN_JOG = False   # glue mode: also offer a Metal2 pin an access on Metal2 (no Via2 / Metal3); phase 3 blocks set it
 
 
 def outline(cell):
@@ -416,6 +417,26 @@ def build(out_gds, report, first=()):
                     no("cell M3")
                     continue
                 cand(x, y, i, j, m3)
+            if lay == (36, 0) and M2_PIN_JOG:   # a Metal2 pin can stay on Metal2: an L-shaped Metal2 jog, no via
+                for di, dj in JOGS:
+                    i, j = i0 + di, j0 + dj
+                    if not (0 <= i < nx and 0 <= j < ny) or g.node[1, i, j] not in (0, k):
+                        no("node2")
+                        continue
+                    gx, gy = g.x(i), g.y(j)
+                    m2 = db.Region(db.Box(um(min(x, gx) - hp), um(y - hp), um(max(x, gx) + hp), um(y + hp)))
+                    m2 += db.Region(db.Box(um(gx - hp), um(min(y, gy) - hp), um(gx + hp), um(max(y, gy) + hp)))
+                    m2.merge()
+                    if not (other2.sized(um(0.28)) & m2).is_empty():
+                        no("cell M2")
+                        continue
+                    nb = [(a, b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= i + a < nx and 0 <= j + b < ny
+                          and g.node[1, i + a, j + b] in (0, k)]
+                    if not nb and g.node[2, i, j] not in (0, k):
+                        no("walled")
+                        continue
+                    out.append(dict(x=x, y=y, node=(1, i, j), m3=None, m2=m2, vias=[],
+                                    jog=abs(gx - x) + abs(gy - y) - 0.01))
             if lay == (34, 0):         # a Metal1 pin can also end on Metal2: Via1 and an L-shaped Metal2 jog
                 for di, dj in JOGS:
                     i, j = i0 + di, j0 + dj
@@ -669,6 +690,10 @@ def build(out_gds, report, first=()):
     os.makedirs(os.path.dirname(out_gds), exist_ok=True)
     ly.write(out_gds)
     rep["ports"] = port_at
+    inv = {v: k for k, v in nid.items()}
+    rep["metal_um2"] = {inv.get(n, str(n)): {R.LAYER_NAMES[Lr]: round(g.shapes[Lr][n].area() * DBU * DBU, 2)
+                                             for Lr in (0, 1, 2) if n in g.shapes[Lr]}
+                         for n in sorted({n for Lr in (0, 1, 2) for n in g.shapes[Lr]})}
     rep["time_s"] = round(time.time() - t0, 1)
     rep["instances"] = {n: dict(cell=v["cell"], x=v["x"], y=v["y"], **({"orient": v["orient"]} if v.get("orient") else {}))
                         for n, v in I.items()}
