@@ -410,7 +410,18 @@ class Build:
             end = paths[-1][-1] if paths[-1][-1] in tg else paths[-1][0]
             x, y = rt.g.xy(end[1], end[2])
             via2.append(db.Box(um(x - 0.13), um(y - 0.13), um(x + 0.13), um(y + 0.13)))
-            pad = db.Box(um(x - 0.19), um(y - 0.19), um(x + 0.19), um(y + 0.19))
+            # the landing pad keeps the wire's width (0.28 um) across the wire and 0.06 um end-of-line enclosure along
+            # it: the router cleared the node for a wire, not for a 0.38 um square (M2.2a next to foreign Metal2)
+            p = paths[-1]
+            nb = (p[-2] if end == p[-1] else p[1]) if len(p) > 1 else None
+            hx = hy = 0.19
+            if nb is not None and nb[0] == end[0]:
+                xn, yn = rt.g.xy(nb[1], nb[2])
+                if abs(xn - x) < 1e-6:
+                    hx = 0.14
+                elif abs(yn - y) < 1e-6:
+                    hy = 0.14
+            pad = db.Box(um(x - hx), um(y - hy), um(x + hx), um(y + hy))
             rt.wires["m2"].insert(pad)
             rt.netshapes.setdefault(net, {"m1": db.Region(), "m2": db.Region(), "via1": db.Region()})["m2"].insert(pad)
         return via2

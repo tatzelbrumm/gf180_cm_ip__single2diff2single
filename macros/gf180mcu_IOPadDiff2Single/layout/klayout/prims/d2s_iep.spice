@@ -1,0 +1,4 @@
+* d2s_iep: reference netlist (PDK subcircuit calls, Magic/netgen)
+.subckt d2s_iep en_hv en_b vdd
+X0 en_hv en_b vdd vdd pfet_06v0 L=0.55u W=8u nf=4
+.ends d2s_iep

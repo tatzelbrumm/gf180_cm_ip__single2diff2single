@@ -38,7 +38,8 @@ B.CELLS.update({
     "pmos_d2s_switches": "macros/l1_pmos_primitives/layout/pmos_d2s_switches.gds",
     "std_inv_2": "macros/glue/std_inv_2/layout/std_inv_2.gds",
 })
-for c in ("d2s_ptails2", "d2s_nsb", "d2s_lsn", "d2s_lsp", "d2s_edp", "d2s_edn3", "d2s_edc", "d2s_psw2", "d2s_nmisc2"):
+for c in ("d2s_ptails2", "d2s_nsb", "d2s_lsn", "d2s_lsp", "d2s_edp", "d2s_edn3", "d2s_edc", "d2s_psw3", "d2s_nmisc3",
+          "d2s_iep"):
     B.CELLS[c] = f"{CELLDIR}/{c}.gds"
 
 DV, DS = "DVDD", "DVSS"
@@ -104,8 +105,7 @@ B.PLACE = [
     ("Xtubs", "pmos_d2s_classab_tubs", 46.09, 213.0, 0,
      dict(ABP_g="vabp", ABP_d="b", ABP_s="a", FPL_g="vabp", FPL_d="l1", FPL_s="l2", RP2_d="vabp", RP2_s="dabp")),
     # switches: SA / SABP on en_hvd, SB on en_bd (g2-output-pad, en_delay)
-    ("Xpsw", "d2s_psw2", 46.09, 227.6, 0,
-     dict(a="a", en_b="en_b", en_hv="en_hv", en_hvd="en_hvd", vabp="vabp", vbpc="vbpc", vdd=DV)),
+    ("Xpsw", "d2s_psw3", 46.09, 227.6, 0, dict(a="a", en_hvd="en_hvd", vabp="vabp", vbpc="vbpc", vdd=DV)),
     ("Xnsb", "d2s_nsb", 63.35, 213.0, 0, dict(b="b", en_b="en_bd", vss=DS)),
     ("Xrsb", "d2s_rsb", 39.0, 250.0, 0, dict(pb="pb", pad="PAD", vss=DS)),
     ("Xcmb", "d2s_cmb", 46.2, 237.8, 0, dict(pb="pb", b="b", vss=DS)),
@@ -118,7 +118,7 @@ B.PLACE = [
                                                                vdd=DV)),
     ("Xloads", "pmos_d2s_loads", 79.6, 78.0, 0, dict(l2="l2", pl="pl", pr="pr", vdd=DV)),
     ("Xptails2", "d2s_ptails2", 80.0, 154.0, 0, dict(vbp="vbp", vabn="vabn", vcn2="vcn2", vdd=DV)),
-    ("Xnmisc", "d2s_nmisc2", 80.0, 190.0, 90,
+    ("Xnmisc", "d2s_nmisc3", 80.0, 190.0, 90,
      dict(iref="iref", ni="ni", en_hv="en_hv", en_b="en_b", en_bd="en_bd", vabn="vabn", vbnc="vbnc", vcn2="vcn2",
           dc1=None, dc2=None, pde=None, en_3v3="en_3v3", vss=DS)),
     # --- D top right, right of the CDM block: en_delay (XED), the delayed release of the switches. The MOS cells'
@@ -130,9 +130,12 @@ B.PLACE = [
                                               vdd=DV)),
     # --- EH top: level shifter en_3v3 -> en_hv (glue level_shift_5v circuit, BACKANNOTATION.md) and its two input
     #     inverters (glue std_inv_2 on the pad's always-on VDD)
-    ("Xlsn", "d2s_lsn", 77.6, 329.0, 0, dict(net1="ls_net1", in_p="ls_inp", s1n="ls_s1n", in_n="ls_inn",
-                                              s2n="ls_s2n", out="en_hv", vss=DS)),
-    ("Xlsp", "d2s_lsp", 93.8, 331.0, 0, dict(net1="ls_net1", s1n="ls_s1n", s2n="ls_s2n", out="en_hv", vdd=DV)),
+    # polarity of g2-output-pad ae7d3e20: inputs swapped (XM8 gate ls_inn, XM1 gate ls_inp), output en_b; en_hv from en_b
+    # by XIEP (d2s_iep, below) and XIEN (4 fingers in d2s_nmisc3)
+    ("Xlsn", "d2s_lsn", 77.6, 329.0, 0, dict(net1="ls_net1", in_p="ls_inn", s1n="ls_s1n", in_n="ls_inp",
+                                              s2n="ls_s2n", out="en_b", vss=DS)),
+    ("Xlsp", "d2s_lsp", 93.8, 331.0, 0, dict(net1="ls_net1", s1n="ls_s1n", s2n="ls_s2n", out="en_b", vdd=DV)),
+    ("Xiep", "d2s_iep", 85.2, 254.5, 0, dict(en_hv="en_hv", en_b="en_b", vdd=DV)),
     ("Xinv1", "std_inv_2", 109.8, 339.9, 0, dict(A="en_3v3", Y="ls_inn", VDD="VDD", VSS=DS)),
     ("Xinv2", "std_inv_2", 109.8, 334.6, 0, dict(A="ls_inn", Y="ls_inp", VDD="VDD", VSS=DS)),
 ]
@@ -141,7 +144,7 @@ B.PIN_VIAS = {"Xinv1", "Xinv2"}          # cells whose small Metal1 signal pins 
 # lane right of the EH cells, next to the cells that use the net. vbnc's crossing (gap y 325.5) is drawn by
 # prewire_ncasc below.
 B.BRIDGES = [("vbp", 285.5, [-1.5, 111.0]), ("vbn", 197.5, [-1.5, 109.5]),
-             ("iref", 333.5, [53.0, 111.9]), ("en_hv", 229.5, [58.5, 108.2]), ("vabp", 245.5, [40.0, 108.2]),
+             ("iref", 333.5, [53.0, 111.9]), ("vabp", 245.5, [40.0, 108.2]),
              ("vabn", 253.5, [1.3, 108.2]), ("vcn2", 261.5, [30.0, 108.2])]
 
 # --- hand-drawn escapes of the fold cascodes (d2s_ncasc2 at (NC_X0, NC_Y0), above). The cell's Metal2 buses run its full width
