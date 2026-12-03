@@ -8,7 +8,7 @@ Session `session_01XU3KH7CEmfZthdVDdKb9nL`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 02:39; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 02:41; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -8501,7 +8501,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for 
 
 *[Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
-*[Log latch-up table on sudel_buecher (in the cloud container).]*
+*[Log latch-up table on sudel_buecher (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -8519,6 +8519,78 @@ LU.4 and the LU.7 guideline. Run unchanged on the nine cells:
 Added to `macros/nmos_primitives/verification/RING.md` (2b1982e1) and sent to the coordinator.
 EOF
 CHATLOG_COMPACT_INLINE=1 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl $S/chat.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL claude-opus-5-5 && cp $S/chat.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git add sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (latch-up table); chat log updated
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q origin sudel_buecher 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -1 /var/tmp/claude-0/push.err; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done
+```
+
+</details>
+
+I ran l2-slot's latch-up checker unchanged on the nine cells, and all of them meet the design manual's latch-up limits. The coordinator now has the results.
+
+| Cell | LU.3: farthest diffusion from a substrate tap (limit 15 µm) | LU.7: tap contacts / gate area (guideline ≥ 3 %) |
+| --- | --- | --- |
+| `bg_npair_slot` | 2.88 µm | 3.5 % |
+| `oa_npair_slot` | 6.27 µm | 4.9 % |
+| `oa_triode_slot` | 2.88 µm | 6.4 % |
+| `nmirror_rb_slot` | 3.78 µm | 8.2 % |
+| `nmirror_bd_slot` | 2.88 µm | 7.2 % |
+| `nfold_rb_slot` | 1.97 µm | 12.6 % |
+| `ncasc_d2s_pad` | 5.45 µm | 5.1 % |
+| `ncasc_s2d_pad` | 4.45 µm | 7.7 % |
+| `nab_d2s_pad` | 4.11 µm | 18.1 % |
+
+- **LU.3 distances:** the checker measures only source and drain diffusion. My own check also counts the channel edges; its worst case is 7.83 µm, still within the limit.
+- **Tightest margin:** `bg_npair_slot` is at 3.5 % for LU.7, close to the 3 % guideline, because of its long L 10 µm gates.
+- **Other latch-up rules:** LU.4 doesn't apply because these cells have no PMOS. I didn't use the guideline LU.8 (source contact butted against the substrate tap).
+
+Both tables are in `macros/nmos_primitives/verification/RING.md`, and the change is pushed.
+
+## Turn 21 — 2026-12-03 02:41
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator reports acceptance. I'm confirming the acceptance record on `migration`, then logging it.
+
+*[Verify the acceptance commit on migration (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git log --oneline -3 origin/migration && git show acd6d4d5 --stat | head -8 && git show acd6d4d5 | grep -i "l1-nmos\|6e33ad80" | head -8
+```
+
+</details>
+
+*[Log the acceptance on sudel_buecher (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && cat >> sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-03, 01:41: nine cells accepted
+
+The coordinator accepted the nine gate-line cells at 6e33ad80 (migration acd6d4d5, `ACCEPTANCE.md`):
+- rerun rc 0, all checks PASS;
+- XOR 0 against the committed GDS for all nine;
+- `lu_check.py` gives the same values as mine.
+
+`nfold_rb_slot` without end dummies is confirmed as correct, since the owner removed DFLD. The other 13 double-ring
+cells: no action until the owner decides. The pad blocks can now rebuild on the new cells.
+EOF
+CHATLOG_COMPACT_INLINE=1 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl $S/chat.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL claude-opus-5-5 && cp $S/chat.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git add sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (nine cells accepted); chat log updated
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q origin sudel_buecher 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -1 /var/tmp/claude-0/push.err; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done

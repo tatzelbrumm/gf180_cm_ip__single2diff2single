@@ -367,3 +367,13 @@ LU.4 and the LU.7 guideline. Run unchanged on the nine cells:
 - Everything ok; LU.4 does not apply (no PMOS).
 
 Added to `macros/nmos_primitives/verification/RING.md` (2b1982e1) and sent to the coordinator.
+
+## 2026-12-03, 01:41: nine cells accepted
+
+The coordinator accepted the nine gate-line cells at 6e33ad80 (migration acd6d4d5, `ACCEPTANCE.md`):
+- rerun rc 0, all checks PASS;
+- XOR 0 against the committed GDS for all nine;
+- `lu_check.py` gives the same values as mine.
+
+`nfold_rb_slot` without end dummies is confirmed as correct, since the owner removed DFLD. The other 13 double-ring
+cells: no action until the owner decides. The pad blocks can now rebuild on the new cells.
