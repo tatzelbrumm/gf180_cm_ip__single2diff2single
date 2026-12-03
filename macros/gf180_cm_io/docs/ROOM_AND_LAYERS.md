@@ -226,3 +226,23 @@ Magic writes the pad's top cell from the `.mag` geometry. Built that way from th
 from this folder's `_w4_4` GDS [V, flat XOR]: `ESD_MK` (24/5, 2754 um2 over the output transistors) is lost, and three
 36/10 label boxes at the core edge (x 5.97, 10.33, 70.86) become Metal2 (36/0). The `_w4_4` views here keep `GDS_FILE`
 and are copied verbatim; use them, or let `make_wide_pad.py` instance the 75 um pad instead of copying its text.
+
+## 9. Orphaned pin boxes removed (2026-12-03)
+
+l2-output-pad found 8 Metal2 islands that Magic marks FLOATING in `gf180_cm_io__asig_out_wr4_4`. They are the 36/10 boxes
+of the stock pad's digital pins in the pad's top cell (`gf180mcu_ocd_io__bi_24t`: CS PU PD IE SL A OE Y;
+`gf180mcu_ocd_io__in_c`: PU PD Y). Gutting removed the Metal2 (36/0) stubs under them and their texts, not the boxes.
+They are the same three boxes as in the note above. `scripts/make_pad_layouts.py` step 3 now deletes every top-cell
+36/10 box or polygon with no 36/0 under it. Texts and every other shape stay.
+
+| Pad forms | Boxes deleted (0.38 um wide each), x0 in um |
+| --- | --- |
+| `gf180_cm_io__asig_in`, `_w4_4`, `_cdmr` (and l2-input-pad's `_wr4_4`, built from `_w4_4`) | 3, y 348.705-349.850: 5.965, 10.330, 70.860 |
+| `gf180_cm_io__asig_out`, `_w4_4`, `_cdmr` (and l2-output-pad's `_wr4_4`) | 8, y 348.795-349.760: 3.360, 5.965, 10.330, 11.385, 68.670, 69.400, 70.130, 70.860 |
+
+Checks [V]: before the change, the script rebuilt every committed form XOR-identical, and l2-input-pad's and
+l2-output-pad's `make_pad_lohi.py` / `make_pad_wr.py` (run unchanged in a scratch copy of the tree) rebuilt the archived
+`_wr4_4` files XOR-identical. After it, a flat XOR old against new, per layer, for all eight forms: only 36/10 differs,
+by exactly the boxes in the table, all of them removed; the other 29 layers and all texts are unchanged. Magic/netgen
+LVS of the pads: unchanged (match). The harness views (`harness/gf180_cm_io/`, now h-harness's) still carry the boxes
+until they are regenerated.

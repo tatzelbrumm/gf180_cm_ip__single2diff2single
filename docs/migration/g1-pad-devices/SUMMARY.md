@@ -44,6 +44,9 @@ Details: `macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md` section 6.
 2026-12-03: the variant's top and base cells (the only cells that differ from the default pad) renamed `<name>_cdmr`,
 files `layout/variants/cdm_right/<cell>_cdmr.gds.gz`, so both pad forms can share one chip GDS (`scripts/rename_variant_cells.py`;
 geometry identical, LVS and DRC rerun).
+2026-12-03: the digital-pin 36/10 boxes that gutting left in the top cells (3 in the input pad, 8 in the output pad;
+Magic reads them as floating Metal2) are deleted by `make_pad_layouts.py` step 3, in every form; XOR: only these boxes
+differ; LVS unchanged (`docs/ROOM_AND_LAYERS.md` section 9).
 
 ## Added: rail straps (harness pad-frame LVS)
 
