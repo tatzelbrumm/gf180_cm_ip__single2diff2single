@@ -167,3 +167,10 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   texts but left the boxes (0 % 36/0 under them, no text; 100 % with text in the stock cells). Present in every form of
   both pads (default, w4_4, cdmr, wr4_4, harness views). Not from asig_5p0 (its own 8 boxes are elsewhere).
   `outputs/orphan_m2pin_boxes.txt`. Replied with cell names and coordinates; offered a prune step, no change made.
+- 3 Dec 05:47 Coordinator: prepare the fix. `make_pad_layouts.py` step 3 `drop_orphan_pin_boxes()` (top-cell 36/10
+  boxes with no 36/0 under them). Baseline first: unchanged script rebuilt all six committed forms XOR-identical
+  (`outputs/orphan_fix/build_all.sh`); l2's `make_pad_lohi.py` / `make_pad_wr.py` (archive branch, unchanged, in a
+  scratch mirror of the tree) rebuilt the archived `_wr4_4` XOR-identical. After the change: per-layer XOR old vs new for
+  all eight forms, only 36/10, 3 boxes per input form and 8 per output form, all removed (`xor_table.txt`); 16 LVS runs
+  MATCH, tracked reports byte-identical (`lvs_all.txt`). Harness views (h-harness) and l2's `_wr4_4` not touched.
+  Pushed `36276de7`, reported.

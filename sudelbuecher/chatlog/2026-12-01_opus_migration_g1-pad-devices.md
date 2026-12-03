@@ -8,7 +8,7 @@ Session `session_01XU3KH5fDwG165z1ik4FxNH`, Claude (configured model `opus`; the
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 06:46; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 06:50; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -6441,6 +6441,436 @@ for f in sys.argv[1:]:
     print(f.split('/')[-1], t.name); print("   " + "\n   ".join(out))
 EOF
 M=macros/gf180_cm_io/layout; python3 -I $S/m2iso/under.py $S/lu/gf180mcu_ocd_io__bi_24t.gds $S/lu/gf180mcu_ocd_io__in_c.gds $M/gf180_cm_io__asig_out.gds.gz $M/gf180_cm_io__asig_in.gds.gz; git log --oneline -1 -- scripts/pad_gut/gut_pad.py | cat; grep -n "36, 10\|36/10\|pin_dt\|PIN" scripts/pad_gut/gut_pad.py | head
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[File outputs, RUNLOG entry, chat log; push notes (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad; O=/home/user/sudel/sudelbuecher/logs/migration/g1-pad-devices/outputs; cd /home/user/gf180_cm_ip__single2diff2single && M=macros/gf180_cm_io/layout; { python3 -I $S/m2iso/boxes.py $S/lu/gf180mcu_ocd_io__asig_5p0.gds $S/lu/gf180mcu_ocd_io__bi_24t.gds $S/lu/gf180mcu_ocd_io__in_c.gds $M/gf180_cm_io__asig_in.gds.gz $M/gf180_cm_io__asig_out.gds.gz $M/gf180_cm_io__asig_in_w4_4.gds.gz $M/gf180_cm_io__asig_out_w4_4.gds.gz $M/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz $M/variants/cdm_right/gf180_cm_io__asig_out_cdmr.gds.gz $S/m2iso/asig_in_wr4_4.gds.gz $S/m2iso/asig_out_wr4_4.gds.gz; python3 -I $S/m2iso/under.py $S/lu/gf180mcu_ocd_io__bi_24t.gds $S/lu/gf180mcu_ocd_io__in_c.gds $M/gf180_cm_io__asig_out.gds.gz $M/gf180_cm_io__asig_in.gds.gz; } > $O/orphan_m2pin_boxes.txt 2>&1; cp $S/m2iso/boxes.py $O/orphan_m2pin_boxes.py; cp $S/m2iso/under.py $O/orphan_m2pin_under.py; cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md <<'EOF'
+- 3 Dec 05:45 Coordinator (information request, answer only): l2-output-pad's 8 floating Metal2 islands in
+  `gf180_cm_io__asig_out_wr4_4` (36/10 boxes, y 348.795-349.76). They are the digital-pin boxes of the stock source
+  pads (bi_24t: CS PU PD IE SL A OE Y; in_c: PU PD Y), in the top cell; gut_pad.py removed the 36/0 stubs and the pin
+  texts but left the boxes (0 % 36/0 under them, no text; 100 % with text in the stock cells). Present in every form of
+  both pads (default, w4_4, cdmr, wr4_4, harness views). Not from asig_5p0 (its own 8 boxes are elsewhere).
+  `outputs/orphan_m2pin_boxes.txt`. Replied with cell names and coordinates; offered a prune step, no change made.
+EOF
+cd sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101.jsonl 2026-12-01_opus_migration_g1-pad-devices.md "Migration session g1-pad-devices: the gutted pads as schematic devices, LVS, replica legs, room map, harness views" session_01XU3KH5fDwG165z1ik4FxNH opus 2>&1 | tail -1; cd /home/user/sudel && git add sudelbuecher/chatlog/2026-12-01_opus_migration_g1-pad-devices.md sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md sudelbuecher/logs/migration/g1-pad-devices/outputs/orphan_m2pin_* && git commit -q -m "g1-pad-devices: orphaned 36/10 pin boxes traced (RUNLOG, outputs), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && for i in 1 2 3 4; do
+  if git push origin sudel_buecher 2>&1 | tail -1; then
+    git fetch -q origin sudel_buecher && [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] && echo PUSHED && break
+  fi
+  git fetch -q origin sudel_buecher && { git merge --no-edit FETCH_HEAD >/dev/null 2>&1 || { python3 -I $S/resolve_readme.py sudelbuecher/chatlog/README.md && git add sudelbuecher/chatlog/README.md && git commit -q --no-edit; }; }
+  sleep $((2**i))
+done
+```
+
+</details>
+
+The eight floating Metal2 islands in the output pad do not come from the stock analog pad `asig_5p0`. They are leftovers from cutting our pads down from stock PDK digital pads, and the input pad has three of its own. I've sent the cell names and coordinates to the coordinator.
+
+**Where they come from.** Each is a pin box (layer 36/10) in the pad's top cell, at a position where the stock pad had a digital pin. The gutting script (`scripts/pad_gut/gut_pad.py`) removed the Metal2 wire and pin name under each box but left the box. In the stock cells every box sits on Metal2 and carries its pin name; in ours none has either, so Magic reads each as an unconnected Metal2 piece.
+
+**Output pad: 8 boxes**, from `gf180mcu_ocd_io__bi_24t`:
+- Each is 0.38 µm wide, at y 348.795–349.760.
+- x0 in µm (stock pin name): 3.360 (CS), 5.965 (PU), 10.330 (PD), 11.385 (IE), 68.670 (SL), 69.400 (A), 70.130 (OE), 70.860 (Y).
+- Present in `gf180_cm_io__asig_out`, `_w4_4`, `_cdmr`, `_wr4_4` and the harness view `harness/gf180_cm_io/gds/gf180_cm_io__asig_out.gds`.
+
+**Input pad: 3 boxes**, from `gf180mcu_ocd_io__in_c`:
+- Each is 0.38 µm wide, at y 348.705–349.850.
+- x0 in µm (stock pin name): 5.965 (PU), 10.330 (PD), 70.860 (Y).
+- Present in `gf180_cm_io__asig_in`, `_w4_4`, `_cdmr` and `_wr4_4`.
+- These are the three boxes I reported on 1 Dec, when the wide-pad builder of the padframe-fillers session turned them into real Metal2.
+
+`asig_5p0` has eight pin boxes of its own on that layer, but at other positions (x 15.34–59.66, 2.54 µm wide), so they're unrelated.
+
+I changed nothing, since the coordinator asked for an answer only. The fix is one step in `make_pad_layouts.py` that deletes top-cell pin boxes with no Metal2 under them; I offered it and am waiting for a go-ahead. The run log, outputs and chat log export are pushed to `sudel_buecher`.
+
+## Turn 21 — 2026-12-03 06:47
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (26 lines of output).]*
+
+*[Find origin and generator of the wr4_4 pads (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -3; git log --oneline -1 | cat; B=origin/claude/archive-wide-pads-20261202; git log --oneline -3 $B -- macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180_cm_io__asig_out_wr4_4.gds.gz | cat; git show $B:macros/gf180mcu_IOPadSingle2Diff/verification/pad_wr4_4/README.md | head -30; grep -n "wr\b\|_wr\|wr4" macros/gf180_cm_io/scripts/*.py | head
+```
+
+</details>
+
+*[Read make_pad_layouts.py structure and build commands (in the cloud container; 95 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io && sed -n 1,60p scripts/make_pad_layouts.py; grep -n "^def \|step\|Step\|argv\|--wide\|--no-straps\|prune" scripts/make_pad_layouts.py | head -60; grep -n "make_pad_layouts.py" README.md docs/ROOM_AND_LAYERS.md | head
+```
+
+</details>
+
+*[Read main() of make_pad_layouts and find inputs (in the cloud container; 66 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 156,240p scripts/make_pad_layouts.py; grep -n "make_pad_layouts.py layout/klayout\|make_pad_layouts.py ../\|custom_pads/gf180" README.md docs/*.md ../../docs/migration/g1-pad-devices/*.md /home/user/sudel/sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md | head; ls layout/klayout/custom_pads/ 2>/dev/null | cat; ls layout/ | cat
+```
+
+</details>
+
+*[Locate make_pad_lohi.py and its dependencies (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && B=origin/claude/archive-wide-pads-20261202; git ls-tree -r --name-only $B | grep -i "make_pad_lohi\|pad_wr4_4/README\|IOPadDiff2Single/verification/pad_wr4_4" | cat; git ls-tree -r --name-only $B | grep "^scripts/layout/" | head -30
+```
+
+</details>
+
+*[Read make_pad_lohi.py interface (in the cloud container; 67 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+B=origin/claude/archive-wide-pads-20261202; git show $B:macros/gf180mcu_IOPadSingle2Diff/scripts/layout/make_pad_lohi.py | head -60; git show $B:macros/gf180mcu_IOPadSingle2Diff/scripts/layout/make_pad_lohi.py | grep -n "import\|argv\|read(\|write(" | head -20
+```
+
+</details>
+
+`make_pad_lohi.py` handles only the input pad, and its source path is hard-coded relative to the repository. Looking for whatever builds `asig_out_wr4_4`:
+
+*[Find the script that builds asig_out_wr4_4 (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for b in origin/claude/archive-wide-pads-20261202 origin/claude/l2-output-pad origin/migration; do git grep -l "asig_out_wr\|asig_out_w4_4" $b -- '*.py' 2>/dev/null; done | sort -u | cat
+```
+
+</details>
+
+*[Read make_pad_wr.py interface (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/claude/archive-wide-pads-20261202:scripts/l2_output_pad/make_pad_wr.py | sed -n 1,40p; git show origin/claude/archive-wide-pads-20261202:scripts/l2_output_pad/make_pad_wr.py | grep -n "import\|argv\|SRC\|ROOT\|read(\|write(" | head
+```
+
+</details>
+
+*[Rebuild all forms with current script, compare to committed (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/orphan; mkdir -p $S && cat > $S/build_all.sh <<'EOF'
+#!/bin/bash
+# build every pad form of g1-pad-devices into $1 (run from macros/gf180_cm_io)
+set -eu
+O=$1; mkdir -p "$O/tmp" "$O/variants"
+G=../../layout/klayout/custom_pads
+python3 -I scripts/make_pad_layouts.py $G/gf180_cm_io__asig_in.gds.gz gf180_cm_io__asig_in "$O/gf180_cm_io__asig_in.gds.gz" > "$O/build_in.log"
+python3 -I scripts/make_pad_layouts.py $G/gf180_cm_io__asig_out.gds.gz gf180_cm_io__asig_out "$O/gf180_cm_io__asig_out.gds.gz" 1 2 > "$O/build_out.log"
+python3 -I scripts/make_pad_layouts.py $G/gf180_cm_io__asig_in.gds.gz gf180_cm_io__asig_in "$O/gf180_cm_io__asig_in_w4_4.gds.gz" --wide 4 > "$O/build_in_w4_4.log"
+python3 -I scripts/make_pad_layouts.py $G/gf180_cm_io__asig_out.gds.gz gf180_cm_io__asig_out "$O/gf180_cm_io__asig_out_w4_4.gds.gz" 1 2 --wide 4 > "$O/build_out_w4_4.log"
+for p in in out; do c=gf180_cm_io__asig_$p
+  python3 -I scripts/move_cdm.py "$O/$c.gds.gz" $c "$O/tmp/$c.gds.gz" 19.6 > "$O/$c.move_cdm.txt"
+  python3 -I scripts/rename_variant_cells.py "$O/$c.gds.gz" "$O/tmp/$c.gds.gz" "$O/variants" > "$O/rename_$p.txt"
+done
+echo built "$O"
+EOF
+chmod +x $S/build_all.sh; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io && bash $S/build_all.sh $S/old 2>&1 | tail -2; for c in gf180_cm_io__asig_in gf180_cm_io__asig_out gf180_cm_io__asig_in_w4_4 gf180_cm_io__asig_out_w4_4; do echo -n "$c committed vs rebuilt: "; python3 -I scripts/xor_gds.py layout/$c.gds.gz $S/old/$c.gds.gz $c | tail -1; done; for c in gf180_cm_io__asig_in_cdmr gf180_cm_io__asig_out_cdmr; do echo -n "$c committed vs rebuilt: "; python3 -I scripts/xor_gds.py layout/variants/cdm_right/$c.gds.gz $S/old/variants/$c.gds.gz $c | tail -1; done; grep CONTACT_CHECK $S/old/*.move_cdm.txt; grep RENAMED $S/old/rename_*.txt | cut -c1-150
+```
+
+</details>
+
+All six of my committed forms rebuild exactly. Now adding the step to `make_pad_layouts.py`:
+
+*[Add orphan pin box step; rebuild all forms (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I - <<'EOF'
+p = "scripts/make_pad_layouts.py"; s = open(p).read()
+def rep(old, new):
+    global s
+    assert s.count(old) == 1, old
+    s = s.replace(old, new)
+rep("""  3. the cells that gutting left unreferenced (extra top cells, and the replaced PDK block's tree) are deleted;
+""", """  3. the cells that gutting left unreferenced (extra top cells, and the replaced PDK block's tree) are deleted;
+     orphaned pin boxes (added 2026-12-03, coordinator, from l2-output-pad's floating-Metal2 finding): the top cell
+     keeps the 36/10 boxes of the digital pins of the stock pad (in_c: PU PD Y; bi_24t: CS PU PD IE SL A OE Y) at the
+     core edge, while gutting removed the Metal2 36/0 stubs under them and their texts; Magic reads each as a floating
+     Metal2 island. Every top-cell 36/10 box or polygon with no 36/0 under it (flat, all cells) is deleted; texts and
+     every other shape stay;
+""")
+rep("""def replica_names(nrep, prep):""", """def drop_orphan_pin_boxes(ly, top):
+    \"\"\"delete the top cell's 36/10 boxes/polygons that have no Metal2 36/0 under them (step 3); returns their boxes\"\"\"
+    li = ly.layer(*TXT)
+    m2 = kdb.Region(top.begin_shapes_rec(ly.layer(36, 0))).merged()
+    dropped = []
+    for sh in list(top.shapes(li).each()):
+        if sh.is_text() or not (sh.is_box() or sh.is_polygon() or sh.is_path()):
+            continue
+        if (m2 & kdb.Region(sh.polygon)).is_empty():
+            dropped.append(sh.dbox)
+            top.shapes(li).erase(sh)
+    return dropped
+
+
+def replica_names(nrep, prep):""")
+rep("""    for m in sorted(moved):
+        print("label", *m)
+""", """    for m in sorted(moved):
+        print("label", *m)
+    for b in sorted(drop_orphan_pin_boxes(ly, top), key=lambda b: (b.left, b.bottom)):
+        print(f"orphan pin box 36/10 deleted: x {b.left:.3f}-{b.right:.3f} y {b.bottom:.3f}-{b.top:.3f}")
+""")
+open(p, "w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/orphan; bash $S/build_all.sh $S/new 2>&1 | tail -1; grep -h "orphan" $S/new/build_*.log | sort | uniq -c; grep CONTACT_CHECK $S/new/*.move_cdm.txt | sed 's|.*/||'; grep -h RENAMED $S/new/rename_*.txt | sed 's/; written.*//'
+```
+
+</details>
+
+*[Build wr4_4 forms in mirror trees, check reproducibility (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/orphan; B=origin/claude/archive-wide-pads-20261202; cd /home/user/gf180_cm_ip__single2diff2single && for v in old new; do T=$S/wrtree_$v; mkdir -p $T/macros/gf180mcu_IOPadSingle2Diff/scripts/layout $T/scripts/l2_output_pad $T/macros/gf180_cm_io/layout $T/macros/gf180mcu_IOPadSingle2Diff/layout/klayout $T/macros/gf180mcu_IOPadDiff2Single/layout/klayout; git show $B:macros/gf180mcu_IOPadSingle2Diff/scripts/layout/make_pad_lohi.py > $T/macros/gf180mcu_IOPadSingle2Diff/scripts/layout/make_pad_lohi.py; git show $B:scripts/l2_output_pad/make_pad_wr.py > $T/scripts/l2_output_pad/make_pad_wr.py; cp $S/$v/gf180_cm_io__asig_{in,out}_w4_4.gds.gz $T/macros/gf180_cm_io/layout/; (cd $T && python3 -I macros/gf180mcu_IOPadSingle2Diff/scripts/layout/make_pad_lohi.py 4 4 && python3 -I scripts/l2_output_pad/make_pad_wr.py 4 4) 2>&1 | tail -2; cp $T/macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180_cm_io__asig_in_wr4_4.gds.gz $T/macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180_cm_io__asig_out_wr4_4.gds.gz $S/$v/; done; ls $S/new/*.gds.gz | sed 's|.*/||'; for p in in out; do echo -n "asig_${p}_wr4_4 archived vs rebuilt from committed w4_4: "; python3 -I macros/gf180_cm_io/scripts/xor_gds.py $S/../m2iso/asig_${p}_wr4_4.gds.gz $S/old/gf180_cm_io__asig_${p}_wr4_4.gds.gz gf180_cm_io__asig_${p}_wr4_4 | tail -1; done
+```
+
+</details>
+
+Their scripts rebuild the archived `_wr4_4` files exactly from my committed `_w4_4`, so the old-vs-new comparison is clean. Now the per-layer XOR table for all eight forms:
+
+*[Per-layer XOR old vs new for all eight forms (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/orphan; cat > $S/xor_table.py <<'EOF'
+"""flat per-layer XOR old vs new for a top cell: every layer (shapes merged), texts as sets; 36/10 XOR pieces listed.
+usage: xor_table.py <old.gds> <new.gds> <top>"""
+import sys, klayout.db as kdb
+a, b, top = sys.argv[1:4]
+la, lb = kdb.Layout(), kdb.Layout(); la.read(a); lb.read(b)
+ca, cb = la.cell(top), lb.cell(top)
+keys = sorted({(i.layer, i.datatype) for i in la.layer_infos()} | {(i.layer, i.datatype) for i in lb.layer_infos()})
+def get(ly, c, k):
+    li = ly.find_layer(*k)
+    if li is None: return kdb.Region(), set()
+    r = kdb.Region(c.begin_shapes_rec(li)); r.merge()
+    t = set(); it = c.begin_shapes_rec(li)
+    while not it.at_end():
+        s = it.shape()
+        if s.is_text(): tt = s.text.transformed(it.trans()); t.add((tt.string, tt.x, tt.y))
+        it.next()
+    return r, t
+diff = []
+for k in keys:
+    (ra, ta), (rb, tb) = get(la, ca, k), get(lb, cb, k)
+    x = ra ^ rb
+    if not x.is_empty() or ta != tb:
+        pieces = sorted((p.bbox() for p in x.each()), key=lambda bb: (bb.left, bb.bottom))
+        gone = (ra - rb).count(); new = (rb - ra).count()
+        desc = f"{k[0]}/{k[1]}: {x.count()} XOR pieces ({gone} only old, {new} only new), texts old-only {len(ta-tb)} new-only {len(tb-ta)}"
+        if k == (36, 10):
+            desc += "; boxes " + ", ".join(f"x {bb.left/1e3:.3f}-{bb.right/1e3:.3f} y {bb.bottom/1e3:.3f}-{bb.top/1e3:.3f}" for bb in pieces)
+        diff.append(desc)
+print(f"{top}: layers {len(keys)}, differing {len(diff)}" + ("".join("\n    " + d for d in diff)))
+EOF
+for c in gf180_cm_io__asig_in gf180_cm_io__asig_in_w4_4 gf180_cm_io__asig_in_wr4_4 gf180_cm_io__asig_out gf180_cm_io__asig_out_w4_4 gf180_cm_io__asig_out_wr4_4; do python3 -I $S/xor_table.py $S/old/$c.gds.gz $S/new/$c.gds.gz $c; done > $S/xor_table.txt; for c in gf180_cm_io__asig_in_cdmr gf180_cm_io__asig_out_cdmr; do python3 -I $S/xor_table.py $S/old/variants/$c.gds.gz $S/new/variants/$c.gds.gz $c; done >> $S/xor_table.txt; cat $S/xor_table.txt
+```
+
+</details>
+
+*[List the existing LVS result directories (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io && find verification -maxdepth 3 -name "*.lvs" -type d | sort | cat; ls verification/wide | cat
+```
+
+</details>
+
+*[Find norep and sch LVS invocation details (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls verification/lvs/gf180_cm_io__asig_out_norep.magic.lvs/ verification/lvs/gf180_cm_io__asig_in.sch.magic.lvs/ | cat; git ls-files verification/lvs | grep "norep\|sch" | cat; grep -n "norep\|\.sch\.magic" /home/user/sudel/sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md ../../docs/migration/g1-pad-devices/SUMMARY.md | cut -c1-240 | head
+```
+
+</details>
+
+*[Read the recorded LVS command block (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 125,140p ../../docs/migration/g1-pad-devices/SUMMARY.md
+```
+
+</details>
+
+*[Install new layouts; prepare full LVS script (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/orphan; python3 -I scripts/make_pad_layouts.py ../../layout/klayout/custom_pads/gf180_cm_io__asig_out.gds.gz gf180_cm_io__asig_out $S/new/gf180_cm_io__asig_out_norep.gds.gz > $S/new/build_norep.log; grep -c "orphan" $S/new/build_norep.log; for c in gf180_cm_io__asig_in gf180_cm_io__asig_out gf180_cm_io__asig_in_w4_4 gf180_cm_io__asig_out_w4_4; do cp $S/new/$c.gds.gz layout/$c.gds.gz; done; cp $S/new/variants/gf180_cm_io__asig_{in,out}_cdmr.gds.gz layout/variants/cdm_right/; cat > $S/lvs_all.sh <<'EOF'
+#!/bin/bash
+# all LVS runs of g1-pad-devices' pad layouts (run from macros/gf180_cm_io); $1 = norep layout
+L=scripts/lvs_magic.sh; N=netlist/schematic
+for c in gf180_cm_io__asig_in gf180_cm_io__asig_out; do
+  bash $L layout/$c.gds.gz $c $N/$c.spice $c verification/lvs/$c.magic.lvs | tail -1
+  NOTOPPORTS=0 bash $L layout/$c.gds.gz $c $N/$c.spice $c verification/lvs/$c.plain.magic.lvs | tail -1
+  bash $L layout/$c.gds.gz $c $N/${c}_magic.spice $c verification/lvs/$c.sch.magic.lvs | tail -1
+  bash $L layout/variants/cdm_right/${c}_cdmr.gds.gz ${c}_cdmr $N/$c.spice $c verification/variants/cdm_right/${c}_cdmr.magic.lvs | tail -1
+  NOTOPPORTS=0 bash $L layout/variants/cdm_right/${c}_cdmr.gds.gz ${c}_cdmr $N/$c.spice $c verification/variants/cdm_right/${c}_cdmr.plain.magic.lvs | tail -1
+  bash $L layout/${c}_w4_4.gds.gz ${c}_w4_4 $N/$c.spice $c verification/wide/${c}_w4_4.magic.lvs | tail -1
+  NOTOPPORTS=0 bash $L layout/${c}_w4_4.gds.gz ${c}_w4_4 $N/$c.spice $c verification/wide/${c}_w4_4.plain.magic.lvs | tail -1
+done
+c=gf180_cm_io__asig_out
+bash $L "$1" $c $N/${c}_norep.spice ${c}_norep verification/lvs/${c}_norep.magic.lvs | tail -1
+bash $L "$1" $c $N/${c}_norep_magic.spice ${c}_norep verification/lvs/${c}_norep.sch.magic.lvs | tail -1
+EOF
+echo ok
+```
+
+</details>
+
+*[Rerun all pad LVS on the fixed layouts (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/orphan; bash $S/lvs_all.sh $S/new/gf180_cm_io__asig_out_norep.gds.gz 2>&1 | sed 's| (/home.*||' | tee $S/lvs_all.txt
+```
+
+</details>
+
+*[Check the end and sections of ROOM_AND_LAYERS (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+tail -5 docs/ROOM_AND_LAYERS.md; grep -n "^## " docs/ROOM_AND_LAYERS.md | cat
+```
+
+</details>
+
+*[Document the fix in ROOM_AND_LAYERS and SUMMARY (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat >> docs/ROOM_AND_LAYERS.md <<'EOF'
+
+## 9. Orphaned pin boxes removed (2026-12-03)
+
+l2-output-pad found 8 Metal2 islands that Magic marks FLOATING in `gf180_cm_io__asig_out_wr4_4`. They are the 36/10 boxes
+of the stock pad's digital pins in the pad's top cell (`gf180mcu_ocd_io__bi_24t`: CS PU PD IE SL A OE Y;
+`gf180mcu_ocd_io__in_c`: PU PD Y). Gutting removed the Metal2 (36/0) stubs under them and their texts, not the boxes.
+They are the same three boxes as in the note above. `scripts/make_pad_layouts.py` step 3 now deletes every top-cell
+36/10 box or polygon with no 36/0 under it. Texts and every other shape stay.
+
+| Pad forms | Boxes deleted (0.38 um wide each), x0 in um |
+| --- | --- |
+| `gf180_cm_io__asig_in`, `_w4_4`, `_cdmr` (and l2-input-pad's `_wr4_4`, built from `_w4_4`) | 3, y 348.705-349.850: 5.965, 10.330, 70.860 |
+| `gf180_cm_io__asig_out`, `_w4_4`, `_cdmr` (and l2-output-pad's `_wr4_4`) | 8, y 348.795-349.760: 3.360, 5.965, 10.330, 11.385, 68.670, 69.400, 70.130, 70.860 |
+
+Checks [V]: before the change, the script rebuilt every committed form XOR-identical, and l2-input-pad's and
+l2-output-pad's `make_pad_lohi.py` / `make_pad_wr.py` (run unchanged in a scratch copy of the tree) rebuilt the archived
+`_wr4_4` files XOR-identical. After it, a flat XOR old against new, per layer, for all eight forms: only 36/10 differs,
+by exactly the boxes in the table, all of them removed; the other 29 layers and all texts are unchanged. Magic/netgen
+LVS of the pads: unchanged (match). The harness views (`harness/gf180_cm_io/`, now h-harness's) still carry the boxes
+until they are regenerated.
+EOF
+python3 -I - <<'EOF'
+p = "../../docs/migration/g1-pad-devices/SUMMARY.md"; s = open(p).read()
+old = "geometry identical, LVS and DRC rerun)."
+assert old in s
+s = s.replace(old, old + "\n2026-12-03: the digital-pin 36/10 boxes that gutting left in the top cells (3 in the input pad, 8 in the output pad;\n"
+    "Magic reads them as floating Metal2) are deleted by `make_pad_layouts.py` step 3, in every form; XOR: only these boxes\n"
+    "differ; LVS unchanged (`docs/ROOM_AND_LAYERS.md` section 9).", 1)
+open(p, "w").write(s)
+EOF
+git -C /home/user/gf180_cm_ip__single2diff2single status --short | cat
+```
+
+</details>
+
+Docs are updated. The LVS reruns (16 runs, ending with the no-replica output pad and the sheet-netlist runs) are still going in the background. I'll commit and report when they finish.
+
+*[Check LVS progress (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/tasks/bm680gd7x.output
+```
+
+</details>
+
+All 16 LVS runs match. Checking whether the tracked LVS reports changed in content:
+
+*[Show changes in tracked LVS outputs (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git status --short | cat; git diff --stat -- macros/gf180_cm_io/verification | cat; git diff -- macros/gf180_cm_io/verification | grep "^[-+]" | grep -v "^+++\|^---" | head -20
+```
+
+</details>
+
+The tracked netgen reports and extracted netlists came out byte-identical, so the LVS result is unchanged. Committing and pushing:
+
+*[Commit and push the orphan pin box fix (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add docs/migration/g1-pad-devices/SUMMARY.md macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md macros/gf180_cm_io/layout/gf180_cm_io__asig_in.gds.gz macros/gf180_cm_io/layout/gf180_cm_io__asig_in_w4_4.gds.gz macros/gf180_cm_io/layout/gf180_cm_io__asig_out.gds.gz macros/gf180_cm_io/layout/gf180_cm_io__asig_out_w4_4.gds.gz macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in_cdmr.gds.gz macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_out_cdmr.gds.gz macros/gf180_cm_io/scripts/make_pad_layouts.py && git commit -q -m "macros/gf180_cm_io: orphaned digital-pin 36/10 boxes deleted from the pads' top cells
+
+l2-output-pad found 8 floating Metal2 islands in asig_out_wr4_4: the 36/10 boxes of the stock pad's
+digital pins (bi_24t: CS PU PD IE SL A OE Y; in_c: PU PD Y), left in the top cell after gutting
+removed the 36/0 stubs under them and their texts. make_pad_layouts.py step 3 now deletes every
+top-cell 36/10 box/polygon with no 36/0 under it. Rebuilt: asig_in, asig_out, _w4_4, _cdmr
+(move_cdm.py + rename_variant_cells.py). Before the change all forms (and l2's _wr4_4, built by their
+unchanged scripts in a scratch tree) rebuilt XOR-identical; after it, flat per-layer XOR old vs new:
+only 36/10, 3 boxes per input form, 8 per output form, all removed; texts and other layers unchanged.
+Magic/netgen LVS (16 runs): match, reports and extracted netlists byte-identical.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && git push origin claude/g1-pad-devices 2>&1 | tail -1; git log --oneline -1 | cat; git status --short | cat
 ```
 
 </details>
