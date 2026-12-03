@@ -52,3 +52,16 @@ until the owner lifts it). Each primitive: KLayout DRC 0, LVS match against its 
    until the new block is accepted.
 
 s16_bg stays on hold (owner's l1 array review). No harness changes.
+
+## Owner, 2026-12-03 ~01:45 UTC: the rebuild ignores the art
+
+"For the rebuild, do not take the art into account. Do not go above metal 3, but Aloisius can be removed entirely if
+necessary and so can WIR SIND PAPST. They completely got in the way for the first premature layout."
+
+1. Floorplan of the rebuilt slot: the art (`aloisius_art`, the "WIR SIND PAPST" text `papst_text`) is no constraint;
+   the art box (455.25 x 37.35 um) and its frame no longer bound s16_core. Place the blocks for the circuit.
+2. Metal stack of the rebuilt circuit: Metal1 to Metal3 only. No Metal4 shield, no Via3 or above in the circuit.
+3. The art may be removed entirely if it is in the way; if it stays, it goes where the circuit leaves room, and it
+   must not cover or short anything (its own DRC and the slot's DRC with it).
+4. The box check (Metal5 = art, Metal4 = shield) is replaced by: no shape of the circuit on Via3, Metal4, Via4,
+   Metal5; slot boundary and pins as before.
