@@ -938,3 +938,16 @@ pad pins reach slot metal, no shared nets, strips touch 0 slot Metal3. OPERATING
 1c4eea28) read: written for migration ffecbeec; still to add today's owner decisions (offsets tolerated, input range
 known limit +-0.35 V, output pad split). **ACCEPTED**, merged 085c9753. Fallback variant `handoff/variants/fallback_75um/`
 kept frozen (option a).
+
+## g2-slot 281261bb (devv fix and rerun, sequencing rule, frame crossings), 2026-12-03 12:20 UTC
+
+- devv (b9433f86 / 4e994ed0 fix: every node and every cell read): clean worktree @ 0f11a3da,
+  `cd scripts/g2slot; G2_TIMEOUT=3000 python3 devv.py 5.5 ff -40 default,bg_select,disabled` (47 min):
+  output identical to `docs/migration/g2-slot/results/slot_modes_split/devv_5v5_ff_m40_split.txt` (diff: SAME).
+  555 devices, 0 without node data, worst 5.50 V = the ring. devv.py unchanged up to 281261bb.
+- devv ss 125 C (281261bb): same script, other corner; not rerun at merge time; spot rerun of the `default` case
+  started 12:20 UTC, result appended below.
+- Frame crossings (1f80aa66, owner: the [P] frames win): checked earlier in a clean worktree @ 1f80aa66: 0 crossings left,
+  drop_crossing_frames.py idempotent, check_sheets 0 mismatches. Later commits: docs and results only.
+- Sequencing rule (2ef727b4, 6fe2325d): documentation of the owner's decision; matches OPERATING_LIMITS (h-harness).
+**ACCEPTED**, merged 140ff016.
