@@ -6,7 +6,7 @@ your assumptions against this file; where you need something different, say so (
 note in your SUMMARY) and this file is changed, not your pad silently.
 
 Labels: **[V]** verified in the named file, **[I]** inferred, **[A]** assumption of this session (decision that keeps
-work moving; may change).
+work moving; may change), **[O]** open: a property this file depends on that another session must confirm.
 
 ## 1. Supplies: who sits on what
 
@@ -98,11 +98,18 @@ Pads enabled while the slot is off cannot happen by this rule (`en_3v3` is low).
 - switch on: `enable` = 0; slot `vdd_3v3` (register 0x51 bit 2) on **before** slot `vdd_5v0` (bit 1); then `enable` = 1;
 - switch off: `enable` = 0 first; then `vdd_5v0` off **before** `vdd_3v3`.
 
-The rows "slot 3.3 V off (5 V on)" above hold only when that state is reached by this rule. Not covered: the order of
-bits 1 / 2 at chip reset, and software faults that turn `vdd_3v3` off while `vdd_5v0` stays on. Then the latches keep
-their last state or drift (held by leakage only): after a `vdd_3v3` loss while enabled the slot stays on (`vcm` / `vref`
-driven onto the pads' nets; in `mon` mode also `analog_bus0` / `1`), and `vdd_5v0` can draw **up to 4.1 mA at -40 C**
-through cross-conducting inverters (`SUMMARY.md` section 8).
+Harness facts (h-harness, from the RTL): 0x51's power bits act only on the slot selected in 0x50 and reset to off.
+**[O] firmware requirements** that follow:
+1. write 0x51 in two steps, bit 2 (`vdd_3v3`) first, then bit 1 (`vdd_5v0`), not in one write;
+2. switch the bits off in the reverse order (`enable` = 0, bit 1, bit 2) before changing the selection in 0x50, because a
+   change of selection drops both supplies at once.
+
+The rows "slot 3.3 V off (5 V on)" above hold only when that state is reached by this rule. Not covered: a reset or
+software fault that turns `vdd_3v3` off while `vdd_5v0` stays on. Then the latches keep their last state or drift (held by
+leakage only): after a `vdd_3v3` loss while enabled the slot stays on (`vcm` / `vref` driven onto the pads' nets; in `mon`
+mode also `analog_bus0` / `1`), and `vdd_5v0` can draw **up to 4.1 mA at -40 C** through cross-conducting inverters
+(`SUMMARY.md` section 8). (A rule "slot `vdd_5v0` on whenever the ring is up", owner 13:42, was dropped at about 14:10
+UTC: the RTL facts above make it impossible.)
 
 ## 4. Harness pins used by the slot [A] (as IHP slot 7, plus the reference select)
 

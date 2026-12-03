@@ -18,7 +18,9 @@ LATER ADDITIONS (not part of the split): l2s_rbus's dummy stripes XRR0 / 1 / 6 /
 listed, checked to have every terminal on vss_5v0, and not compared.
 The sheets follow from their sources: scripts/g2slot/check_sheets.py (slot_16, the top) and g2-input-pad's
 check_split.py --sheet (s2d_sys.sch with s2d_slot and the pad part).
-Usage: python3 scripts/g2slot/check_slot_split.py <old_top.spice> <old_slot_16.spice>"""
+Usage: python3 scripts/g2slot/check_slot_split.py <old_top.spice> <old_slot_16.spice> [<new_top.spice> <new_slot_16.spice>]
+(new side default: the current netlists. Since the output pad split (2026-12-03) the state right after this split is
+results/split_d2s/*_before_d2s_split.spice; the output split itself is proven by check_slot_split_d2s.py.)"""
 import os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
@@ -82,10 +84,10 @@ def mapped(path):
     return path
 
 
-def main(old_top, old_slot):
+def main(old_top, old_slot, new_top=None, new_slot=None):
     pad_common = [f"{PAD_SRC}/{f}" for f in CS.COMMON]
     old = parse([old_top, old_slot] + BLOCKS + pad_common + [f"{PAD_SRC}/unsplit/gf180mcu_IOPadSingle2Diff.spice"])
-    new = parse([f"{ROOT}/netlist/source/{TOP}.spice", f"{ROOT}/macros/slot_16/netlist/source/slot_16.spice"] + BLOCKS
+    new = parse([new_top or f"{ROOT}/netlist/source/{TOP}.spice", new_slot or f"{ROOT}/macros/slot_16/netlist/source/slot_16.spice"] + BLOCKS
                 + pad_common + [f"{PAD_SRC}/gf180mcu_IOPadSingle2Diff.spice", f"{PAD_SRC}/s2d_slot.spice"])
     ports = [p.lower() for p in old[TOP]["pins"]]
     if [p.lower() for p in new[TOP]["pins"]] != ports:
@@ -149,4 +151,4 @@ def main(old_top, old_slot):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1], sys.argv[2]))
+    sys.exit(main(*sys.argv[1:5]))
