@@ -374,7 +374,10 @@ full-chip and pad-ring LVS scripts are unchanged since his IHP translation b8d5e
 `validate/comp_gf180mcu_ocd_chipalooza.out` of 11 Oct also ends "Netlists do not match"); the LVS he maintains is
 `run_lvs_chipalooza_frame.sh` (PDK pad netlist, SRAM spice; frame LVS clean per 20cfe39). So most items are unfinished
 top-level LVS, not bugs in a finished flow; not a list to send Tim. Checked by the coordinator in fd1c3ba: 1, 2, 3, 4, 5,
-8. Item 6 is being verified by h-harness (generator step vs our config edit). Worth raising with Tim: only the
+8, and 6 (19:20): `scripts/parse_config.py` (`make config`) handles only pad types `gf180mcu_ocd_io__in*`, `__asig_5p0`,
+`__bi_*` in the SIGNALS branch (else "Bad pad type", placeholder kept, lines 241-242), and writes `.PAD(signal_name)` at
+line 201 before `signal_name` is set for that pad (line 203), so a custom pad gets the previous pad's name. Reference
+verilog only; the GDS is unaffected. It applies to any custom pad, Tim's placeholders `gf180_cm_io__asig_in` / `_out` too. Worth raising with Tim: only the
 `config.txt` lines below and how custom pads enter the top-level LVS (item 6, once verified).
 1. `netlist/schematic/gf180mcu_ocd_io.spice` read by the LVS scripts, never in the repository;
 2. SRAM read from `libs.ref/gf180mcu_ocd_ip_sram/cdl/`, which the PDK (open_pdks e7a6777) does not ship;
