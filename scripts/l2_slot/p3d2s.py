@@ -9,7 +9,7 @@ harness Metal3 strip s16_an[1] over x 0.24 .. 4.24, y 102.695 .. 147.015 (p3slot
 Checks:
   outline     top cell d2s_slot; outline (PR boundary 0/0, else the bounding box) 155 x 135; nothing outside it
   west pins   Metal2 labels on the west edge: seven, at slot y PAD1_Y, named top to bottom as PAD1_NETS[PAD1_CUT] (cut
-              G7: en_hvd en_bd vfb dabp a dabn b); each on Metal2 reaching x 0, at least 0.38 high
+              option (c): en_hvd vfb vabp a vcn2 b vabn); each on Metal2 reaching x 0, at least 0.38 high
   strip       no Metal3 and no Via2 at slot x < 4.24 + 0.28 in the strip's y range grown by 0.28 (cell frame:
               x < 0.32, y > 100.415)
   layers      metal / via layers used (Metal4 / Metal5 decide where supply drops and trunks may cross the cell)
@@ -230,6 +230,7 @@ def selftest():
         p = os.path.join(d, name + ".gds")
         ly.write(p)
         return p
+    other = next(k for k in SL.PAD1_NETS if k != SL.PAD1_CUT)       # the cut not chosen: its names must fail
     s2d = subckts(open(P.path("s2d_slot", "net")).read())
     body = "\n".join(s2d["deg_r2_ab"][1])
     ports = " ".join(SL.PAD1_NETS[SL.PAD1_CUT])
@@ -240,8 +241,8 @@ def selftest():
     open(net_bad, "w").write(f".subckt d2s_slot {ports}\n.ends d2s_slot\n.subckt deg_r2_ab a b\nR1 a b 1k\n.ends\n")
     cases = [("good", precheck(mock("good"), net_ok), lambda r: r["ok"] and "std_inv_2" in r["cells_shared"]["same"]),
              ("pin shifted 0.7 um", precheck(mock("shift", pin_shift=0.7)), lambda r: not r["west_pins"]["ok"]),
-             ("pins named for option (c), not G7", precheck(mock("cutc", cut="c")),
-              lambda r: not r["west_pins"]["ok"] and r["west_pins"]["order"] == SL.PAD1_NETS["c"]),
+             (f"pins named for cut {other}, not {SL.PAD1_CUT}", precheck(mock("other", cut=other)),
+              lambda r: not r["west_pins"]["ok"] and r["west_pins"]["order"] == SL.PAD1_NETS[other]),
              ("Metal3 / Via2 in the strip zone", precheck(mock("strip", strip=True)),
               lambda r: set(r["strip"]["hits"]) == {"Metal3", "Via2"}),
              ("borrowed name s16_ctrl, other body", precheck(mock("borrow", borrow=True)),

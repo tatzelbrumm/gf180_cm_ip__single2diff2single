@@ -51,14 +51,14 @@ Largest free rectangles (disjoint, largest first, from 2000 um2):
    branches of outp / outn / vcm down to s16_ctrl (Metal3), iref / en_3v3 / en_3v3_b / vdd / vss on its south edge.
    l2-input-pad confirmed the box and the pins (`p3slot.S2D_PINS`); en_3v3_b is a lone stub inside s2d_slot (fail-safe
    enable), routed to for LVS.
-2. d2s_slot (the output pad's split, built by l2-output-pad, cut G7 chosen by the owner): box decided by the coordinator
+2. d2s_slot (the output pad's split, built by l2-output-pad, option (c), the owner's choice): box decided by the coordinator
    (3 Dec 13:16), 155 x 135 at (4.2, 2.0), up to (159.2, 137.0); nothing else moves (l2s_pd stays).
    Fallback if the 135 um box does not close: 155 x 145 with l2s_pd at (128.8, 214.9) above s16_ctrl
    (`D2S_BOX=145`). Clearances: XC (s16_ctrl) 13.5 um above; XR (pad_ref_rb) 20.0 um east; XD (bias_dist_pd) 20.0 um east; XOA (oa_core_pd) 20.0 um east; XPD (l2s_pd) 3.0 um above.
    The output pad's seven core-edge pins (Metal2) at slot y 136.355, 131.355, 126.355, 121.355, 116.355, 111.355, 106.355 (pad x 26 .. 56,
    l2-output-pad 6596c001), straight 4.2 um Metal2 stubs to d2s_slot's west pins; all inside the harness Metal3 strip
-   s16_an[1] (y 102.695 .. 147.015), so Metal2 only at x < 4.52 there. Crossing nets in that order (cut
-   G7): en_hvd en_bd vfb dabp a dabn b. Routing waits for d2s_slot's GDS and g2-slot's sheet with XD2S.
+   s16_an[1] (y 102.695 .. 147.015), so Metal2 only at x < 4.52 there. Crossing nets in that order
+   (option (c)): en_hvd vfb vabp a vcn2 b vabn. Routing waits for d2s_slot's GDS and g2-slot's sheet with XD2S.
 3. Keepers on the level shifters: none (owner, 3 Dec 11:35). s16_ls5 and s16_ctrl stay as built (they never had
    keeper room).
 4. The slot-level devices l2s_pd (XPDV / XPDR), l2s_do (XDO0..11) and l2s_rbus (RB0..3) stay as accepted with

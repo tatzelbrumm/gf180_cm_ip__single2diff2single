@@ -56,10 +56,13 @@ D2S_BOX = os.environ.get("D2S_BOX", "135")
 D2S = D2S_BOXES[D2S_BOX]
 XPD_AT = {"135": (128.8, 140.0), "145": (128.8, 214.9)}[D2S_BOX]   # 145: between s16_ctrl (top 212.6) and s2d_slot's y
 PAD1_Y = [136.355, 131.355, 126.355, 121.355, 116.355, 111.355, 106.355]     # top to bottom
-# the crossing nets in that order (top to bottom); the owner chose cut G7 (3 Dec 13:42 UTC, migration 98b32e74)
-PAD1_NETS = {"G7": ["en_hvd", "en_bd", "vfb", "dabp", "a", "dabn", "b"],
-             "c": ["en_hvd", "vfb", "vabp", "a", "vcn2", "b", "vabn"]}             # option (c), not chosen
-PAD1_CUT = "G7"
+# the crossing nets in that order (top to bottom). The owner chose cut G7 at 13:42 UTC (migration 98b32e74) and
+# reversed it to option (c) at about 14:10 UTC: the harness RTL turns slot 16's supplies off after every reset and
+# whenever another slot is selected, so G7's supply rule cannot be met (coordinator 14:12)
+PAD1_NETS = {"c": ["en_hvd", "vfb", "vabp", "a", "vcn2", "b", "vabn"],
+             "G7": ["en_hvd", "en_bd", "vfb", "dabp", "a", "dabn", "b"]}            # G7: chosen 13:42, reversed
+PAD1_CUT = "c"
+CUT_NAME = {"c": "option (c)", "G7": "cut G7"}
 # (instance, cell, x, y, orient): lower left of the outline after orient, slot frame; on the 0.7 um grid
 PLACE = [
     ("XC", "s16_ctrl", 8.4, 150.5, None),           # ports left (pad nets) and right (to the blocks, from the east)
@@ -82,7 +85,7 @@ PAD0 = {"s16_an_0_outn": 312.355, "s16_an_0_outp": 307.355, "s16_an_0_vref": 302
 def pad_stubs(ly, top):
     """drop the wrapper's old s16_an_0 / s16_an_1 pins (dummy positions, old names, Metal3 under the harness strips);
     draw slot_16's Metal2 stubs over the input pad's core-edge pins: x 0 .. 4.2 (to s2d_slot's west edge), vref
-    0 .. 2.8 (it turns into the lane); and over the output pad's (to d2s_slot's west edge; cut G7's names)"""
+    0 .. 2.8 (it turns into the lane); and over the output pad's (to d2s_slot's west edge; PAD1_CUT's names)"""
     m3, lab3 = ly.layer(42, 0), ly.layer(42, 10)
     m2, lab2 = ly.layer(36, 0), ly.layer(36, 10)
     for sh in list(top.shapes(lab3).each()):
@@ -241,14 +244,14 @@ Largest free rectangles (disjoint, largest first, from 2000 um2):
    branches of outp / outn / vcm down to s16_ctrl (Metal3), iref / en_3v3 / en_3v3_b / vdd / vss on its south edge.
    l2-input-pad confirmed the box and the pins (`p3slot.S2D_PINS`); en_3v3_b is a lone stub inside s2d_slot (fail-safe
    enable), routed to for LVS.
-2. d2s_slot (the output pad's split, built by l2-output-pad, cut G7 chosen by the owner): box decided by the coordinator
+2. d2s_slot (the output pad's split, built by l2-output-pad, {CUT_NAME[PAD1_CUT]}, the owner's choice): box decided by the coordinator
    (3 Dec 13:16), {D2S[2] - D2S[0]:g} x {D2S[3] - D2S[1]:g} at ({D2S[0]}, {D2S[1]}), up to ({D2S[2]}, {D2S[3]}); {'nothing else moves (l2s_pd stays)' if D2S_BOX == '135' else 'fallback: l2s_pd moved to ' + str(XPD_AT)}.
    Fallback if the 135 um box does not close: 155 x 145 with l2s_pd at (128.8, 214.9) above s16_ctrl
    (`D2S_BOX=145`). Clearances: {'; '.join(clr)}.
    The output pad's seven core-edge pins (Metal2) at slot y {', '.join(f'{y:g}' for y in PAD1_Y)} (pad x 26 .. 56,
    l2-output-pad 6596c001), straight 4.2 um Metal2 stubs to d2s_slot's west pins; all inside the harness Metal3 strip
-   s16_an[1] (y 102.695 .. 147.015), so Metal2 only at x < 4.52 there. Crossing nets in that order (cut
-   {PAD1_CUT}): {' '.join(PAD1_NETS[PAD1_CUT])}. Routing waits for d2s_slot's GDS and g2-slot's sheet with XD2S.
+   s16_an[1] (y 102.695 .. 147.015), so Metal2 only at x < 4.52 there. Crossing nets in that order
+   ({CUT_NAME[PAD1_CUT]}): {' '.join(PAD1_NETS[PAD1_CUT])}. Routing waits for d2s_slot's GDS and g2-slot's sheet with XD2S.
 3. Keepers on the level shifters: none (owner, 3 Dec 11:35). s16_ls5 and s16_ctrl stay as built (they never had
    keeper room).
 4. The slot-level devices l2s_pd (XPDV / XPDR), l2s_do (XDO0..11) and l2s_rbus (RB0..3) stay as accepted with
