@@ -26,7 +26,14 @@ INC = (f".include {AS}\n.include {ROOT}/macros/slot_16/netlist/standins/glue_cel
                  ["s2d_units", "s2d_pd"])
        + _inline_linear_caps(f"{ROOT}/macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_slot.spice", 2.1e-15,
                              "cap_nmos_06v0")
-       + _inline_linear_caps(f"{ROOT}/macros/pad_ref_rb/netlist/source/pad_ref_rb.spice"))
+       + _inline_linear_caps(f"{ROOT}/macros/pad_ref_rb/netlist/source/pad_ref_rb.spice")
+       # output pad split (option (c), 2026-12-03): slot_16's d2s_slot and the REAL pad part (gf180mcu_IOPadDiff2Single,
+       # with the gutted pad cell gf180_cm_io__asig_out as devices); its Miller caps cap_nmos_06v0_b as linear 2.0 fF/um2
+       # like the slot's own; std_inv_2 (XI1 / XI2) comes from glue_cells.spice
+       + "".join(f".include {ROOT}/macros/gf180mcu_IOPadDiff2Single/netlist/source/{f}.spice\n" for f in
+                 ["units", "bias_tree_pd", "d2s_slot"])
+       + _inline_linear_caps(f"{ROOT}/macros/gf180mcu_IOPadDiff2Single/netlist/source/gf180mcu_IOPadDiff2Single.spice")
+       + f".include {ROOT}/macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice\n")
 
 # name: (enable, {dig_in bits}, v3 on, v5 on, ext drive on bus2/3)
 CASES = {
@@ -59,7 +66,10 @@ def _inc():
 def deck(case, ring=3.3, corner="typical", temp=27, tstop=120e-6):
     en, bits, v3, v5, ext = CASES[case]
     d = [bits.get(k, 0) for k in range(7)]
-    L = [header(corner, temp=temp), _inc()]
+    # no KLU (2026-12-03): with the real output pad part (d2s_slot + pad part) KLU crawls after the output stage's
+    # enable delay (about 30 us: 37 us not done in 250 s); the default sparse solver runs it in 4 s with the same values
+    # (as in tb_sheets' power-up deck). crit3 / ramp_glitch / devv build their decks here too.
+    L = [header(corner, temp=temp).replace(".option savecurrents=0 klu", ".option savecurrents=0"), _inc()]
     L.append(f"Vring ring 0 {ring}\nVddd vddd 0 3.3\n")
     v3pwl = "PWL(0 0 5u 3.3 60u 3.3 62u 0)" if v3 == "drop" else f"PWL(0 0 5u {3.3*v3})"
     L.append(f"V3 v3 0 {v3pwl}\nV5 v5 0 PWL(0 0 5u {ring*v5})\n")
@@ -74,17 +84,19 @@ def deck(case, ring=3.3, corner="typical", temp=27, tstop=120e-6):
     if ext:
         L.append("Ve2 e2 0 PWL(0 0 20u 0 25u 1.25)\nVe3 e3 0 PWL(0 0 20u 0 25u 0.55)\nRe2 e2 vcm_n 10k\nRe3 e3 vref_n 10k\n")
     L.append("XS v3 0 v5 0 enable d0 d1 d2 d3 d4 d5 d6 bus0 bus1 vcm_n vref_n "
-             "outp outn vcm_s vref_s vbp0 x0 y0 vinp vinn vref1 ir1 en1 en1b "
+             "outp outn vcm_s vref_s vbp0 x0 y0 en_hvd1 vfb1 vabp1 a1 vcn21 b1 vabn1 "
              + " ".join(f"do{k}" for k in range(12)) + " slot_16\n")
     # vcm_s / vref1 / vref_s: the pads' vcm and vref nets; vcm_n / vref_n: the analog_bus2 / 3 pins (50 kOhm in the slot)
     # input pad split (2026-12-03): iref / en_3v3 / en_3v3_b of the S2D pad are slot-internal (s2d_slot); the pad part
     # (s2d_beh) joins the slot through outn outp vref vbp vcm x y. en3 / en3b are read inside the slot (xs.en_3v3),
     # iref0 is not reachable without a probe in slot_16 and is no longer reported.
-    L.append("Vai1 ir1 ir1p 0\n")
+
     L.append("XP0 ring 0 vddd 0 padin outn outp vref_s vbp0 vcm_s x0 y0 s2d_beh\n")
-    L.append("XP1 ring 0 vddd 0 padout vinp vinn vref1 ir1p en1 en1b d2s_beh\nRload padout 0 1k\n")
-    meas = [("en3", "v(xs.en_3v3)"), ("en3b", "v(xs.en_3v3_b)"), ("iref1", "i(vai1)"), ("vcm", "v(vcm_s)"),
-            ("vref", "v(vref_s)"), ("outp", "v(outp)"), ("outn", "v(outn)"), ("vinp", "v(vinp)"), ("vinn", "v(vinn)"),
+    # output pad split (2026-12-03): the real pad part; vinp / vinn / vref / iref / en_3v3 of the D2S are slot-internal
+    # (xs.d2s_vinp / xs.d2s_vinn / vcm / xs.d2s_iref / xs.en_3v3)
+    L.append("XP1 ring 0 vddd 0 padout en_hvd1 vfb1 vabp1 a1 vcn21 b1 vabn1 gf180mcu_IOPadDiff2Single\nRload padout 0 1k\n")
+    meas = [("en3", "v(xs.en_3v3)"), ("en3b", "v(xs.en_3v3_b)"), ("vcm", "v(vcm_s)"),
+            ("vref", "v(vref_s)"), ("outp", "v(outp)"), ("outn", "v(outn)"), ("vinp", "v(xs.d2s_vinp)"), ("vinn", "v(xs.d2s_vinn)"),
             ("padout", "v(padout)"), ("bus0", "v(bus0)"), ("bus1", "v(bus1)"), ("i5", "i(v5)"), ("i3", "i(v3)")]
     L.append(".option rshunt=1e12\n" + f".control\ntran 0.5u {tstop} 0 {TMAX}\n" + "".join(
         f"meas tran {n} avg {e} from={tstop*0.8} to={tstop}\necho MEAS {n} $&{n}\n" for n, e in meas) + ".endc\n.end\n")
@@ -105,7 +117,7 @@ if __name__ == "__main__":
         r = dict(case=case, ring=ring, corner=corner, **vals)
         rows.append(r)
         rt = r["padout"] - r["vcm"]
-        print(f"{case:12s} en3={r['en3']:.2f} en3b={r['en3b']:.2f} iref D2S={r['iref1']*1e6:6.3f}uA "
+        print(f"{case:12s} en3={r['en3']:.2f} en3b={r['en3b']:.2f} "
               f"vcm={r['vcm']:.3f} vref={r['vref']:.3f} outp-outn={r['outp']-r['outn']:+.3f} vinp-vinn={r['vinp']-r['vinn']:+.3f} "
               f"pad_out-vcm={rt:+.3f} bus0={r['bus0']:.3f} bus1={r['bus1']:.3f} I5={-r['i5']*1e6:7.2f}uA I3={-r['i3']*1e6:7.2f}uA", flush=True)
     if len(sys.argv) > 3:

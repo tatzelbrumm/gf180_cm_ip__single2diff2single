@@ -7,7 +7,7 @@ import slot_modes
 from simlib import run_deck
 # en0 / en0b: the S2D enables, slot-internal since the input pad split (2026-12-03): read as xs.en_3v3 / xs.en_3v3_b
 NETS = ["bus0", "bus1", "vcm_n", "vref_n", "vcm_s", "vref_s", "en0", "en0b", "outp", "outn", "vinp", "vinn"]
-NODE = {"en0": "xs.en_3v3", "en0b": "xs.en_3v3_b"}
+NODE = {"en0": "xs.en_3v3", "en0b": "xs.en_3v3_b", "vinp": "xs.d2s_vinp", "vinn": "xs.d2s_vinn"}   # vinp / vinn: slot-internal since the output pad split
 
 def deck(v, tramp, corner, temp=27):
     d = slot_modes.deck("v3_off_en1", v, corner, temp, tstop=tramp + 40e-6)

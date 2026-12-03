@@ -7,7 +7,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 import slot_modes
 from simlib import header, run_deck
 
-NETS = ["outp", "outn", "vcm_s", "vref_s", "vbp0", "x0", "y0", "vinp", "vinn", "ir1", "en1", "en1b", "bus0", "bus1", "vcm_n", "vref_n"]
+# output pad split (2026-12-03, option (c)): vinp / vinn / ir1 / en1 / en1b are slot-internal; the output pad's core-edge
+# nets en_hvd1 vfb1 vabp1 a1 vcn21 b1 vabn1 take their rows
+NETS = ["outp", "outn", "vcm_s", "vref_s", "vbp0", "x0", "y0", "en_hvd1", "vfb1", "vabp1", "a1", "vcn21", "b1", "vabn1",
+        "bus0", "bus1", "vcm_n", "vref_n"]
 
 def deck(net, vforce, powered, tstop=60e-6):
     d = slot_modes.deck("default" if powered else "both_off", 5.0, "typical", 27, tstop)
