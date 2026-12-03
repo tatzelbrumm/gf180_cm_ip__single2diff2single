@@ -80,6 +80,8 @@ reference (run as `sysbodytie`, rerun now as `--model design`: same netlist, g1-
 | Output CM error (mV) | -1.00 / 12.40 / -26.63 / 22.00 | -4.72 / 11.01 / -25.74 / 16.44 |
 | INL (mV) | 0.40 / 0.20 / 0.04 / 0.80 | 0.35 / 0.21 / 0.10 / 0.89 |
 
+Input offset Vos_in: known deviation, owner 3 Dec; see `docs/migration/coordinator/LIMIT_CHANGES.md` (`aa4f2061`).
+
 The offset's spread is the same: sd 6.5 vs 7.5 mV, ratio 0.88, well within the sampling error of 30 draws. The
 -20.54 mV draw is 3.1 sd from the mean. The limit (+-20 mV) is only about 2.7 .. 3.1 sd. So a set of 30 draws exceeds
 it with a probability of roughly 10 .. 15 % [I] on either netlist. The row's result depends on the draws, not on the
