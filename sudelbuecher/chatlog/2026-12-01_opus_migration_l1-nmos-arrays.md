@@ -8,7 +8,7 @@ Session `session_01XU3KH7CEmfZthdVDdKb9nL`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 03:11; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 03:28; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -9630,7 +9630,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for 
 *[Called mcp__claude-code-remote__send_message.  
 Called SendUserFile (2 lines of output).]*
 
-*[Log nmirror_tree_rb on sudel_buecher (in the cloud container).]*
+*[Log nmirror_tree_rb on sudel_buecher (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -9656,6 +9656,872 @@ All checks and the negative test pass (6a567e6a); lu_check LU.3 1.97 um, LU.7 7.
 LVS (same terminals). `nmirror_rb_slot` is retired once the coordinator accepts.
 EOF
 CHATLOG_COMPACT_INLINE=1 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl $S/chat.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL claude-opus-5-5 && cp $S/chat.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git add sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (nmirror_tree_rb); chat log updated
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q origin sudel_buecher 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -1 /var/tmp/claude-0/push.err; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done
+```
+
+</details>
+
+I built the new cell `nmirror_tree_rb`, following your decision to keep SF separate from NI. It is the `bias_tree_rb` bias tree without SF and passes all checks. The coordinator has it and accepts by rerunning.
+
+- **Devices:** NI, NBP and the two dummy transistors MDTN6 and MDTN7, with sizes and nets taken from the slot session's `bias_tree_rb` sheet. SF goes to the slot block as a single transistor.
+- **Layout:** one L 6 µm gate line on `ni`: MDTN7, MDTN6, NI, NI, NBP, NI, NBP, NI, NI, MDTN6, MDTN7. MDTN6 sits where SF used to be, split over both ends to keep the line symmetric. NI and NBP are exactly centred.
+- **Size:** 20.28 x 10.53 µm (214 µm²), against 266 µm² for `nmirror_rb_slot` with SF. It has the single-row guard ring and the compact bus spacing.
+- **Checks:** PDK KLayout DRC and LVS, Magic DRC and netgen pass, and the negative test fails to match, as it should. Latch-up is well within limits: 1.97 µm to the nearest tap (limit 15), tap contacts 7.4 % of gate area (guideline 3 %).
+
+One thing to know: MDTN6 and MDTN7 connect to the same nets, so LVS counts them as a single 4.4 µm transistor. A block-level comparison against the sheet merges them the same way, so it still matches.
+
+Once `nmirror_tree_rb` is accepted, I'll remove `nmirror_rb_slot` from the generator. You have the picture of the new cell, and everything is pushed.
+
+## Turn 26 — 2026-12-03 03:13
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Read the row plan of the row builder (in the cloud container; 63 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 160,222p scripts/primitives/nmos/mos_array.py
+```
+
+</details>
+
+*[Read the stub and bus drawing of the row builder (in the cloud container; 63 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 300,362p scripts/primitives/nmos/mos_array.py
+```
+
+</details>
+
+*[Analyse stub conflicts of facing channels (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/primitives/nmos && python3 - <<'EOF'
+import sys; sys.path.insert(0,'..')
+import nmos_arrays
+from mos_array import MosArray, R
+import itertools
+land=R["v1"]+2*R["mx_enc_v1"]; M1S=R["m1_sp"]
+for n in ["nsink_s2d_pad","nsink_s2d_narrow","nsink_s2d_el","nsink_d2s_pad"]:
+    spec=nmos_arrays.PRIMITIVES[n](); a=MosArray(spec)
+    nrows=len(spec.rows)
+    plans=[a._row_plan(i, spec.rows[i], False) for i in range(nrows)]
+    print("==",n, "rows", nrows, "sd buses per row", [list(p["ysd"]) for p in plans])
+    for i in range(1, nrows-1, 2):   # pairs (down i, up i+1) facing with S/D channels
+        lo, up = plans[i], plans[i+1]
+        T1=[(t[3],t[2]) for t in lo["terms"]]; T2=[(t[3],t[2]) for t in up["terms"]]
+        cons=set(); same_close=0
+        for (x1,n1) in T1:
+            for (x2,n2) in T2:
+                if abs(x1-x2) < land + M1S:
+                    if n1!=n2: cons.add((n1,n2))
+                    elif x1!=x2: same_close+=1
+        nets=sorted(set(lo["ysd"])|set(up["ysd"]))
+        # find an order (bottom..top) satisfying lower-row net below upper-row net
+        ok=None
+        for perm in itertools.permutations(nets):
+            pos={k:j for j,k in enumerate(perm)}
+            if all(pos[a]<pos[b] for a,b in cons): ok=perm; break
+        print(f"  pair rows {i}/{i+1}: constraints {sorted(cons)}; same-net near-misses {same_close}; order {ok}")
+EOF
+```
+
+</details>
+
+*[Re-read the stacking code to patch (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && sed -n 222,262p scripts/primitives/nmos/mos_array.py
+```
+
+</details>
+
+*[Created task "Merge facing S/D channels in the row builder (sink cells and others)".  
+Set task 9 to in_progress.]*
+
+*[Patch stacking, bus override and drawing for merged channels (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cp scripts/primitives/nmos/mos_array.py /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/mos_array_before_share.py && python3 - <<'EOF'
+p='scripts/primitives/nmos/mos_array.py'
+s=open(p).read()
+rep=[
+# 1. spec field
+('''    taps_after: list = field(default_factory=list)   # P+ substrate tap strips after these rows (LU.3 / LU.7)''',
+'''    taps_after: list = field(default_factory=list)   # P+ substrate tap strips after these rows (LU.3 / LU.7)
+    share_sd: bool = False         # rows facing with their S/D sides share ONE bus channel (no doubled routes)'''),
+# 2. stacking with merged channels
+('''        yoff, top = [], None
+        for i, p in enumerate(plans):
+            lo, hi = (p["lo"], p["hi"]) if orient[i] == 1 else (-p["hi"], -p["lo"])
+            if top is None:
+                y0 = -lo
+            elif (i - 1) in taps_after:                    # 0.6 um, strip, 0.6 um: the ring's clearances''',
+'''        BW = um(s.bus_w)
+        BP = BW + um(s.bus_sp)
+        EC = R["poly_endcap"]
+        land_ = R["v1"] + 2 * R["mx_enc_v1"]
+        pairs = {}                                         # lower row index -> merged S/D channel
+        if getattr(s, "share_sd", False):
+            for i in range(1, nrows - 1, 2):
+                if orient[i] == -1 and orient[i + 1] == 1 and plans[i]["ysd"] and plans[i + 1]["ysd"]:
+                    pairs[i] = self._merge_channel(plans[i], plans[i + 1], i in taps_after, land_)
+        yoff, top = [], None
+        for i, p in enumerate(plans):
+            lo, hi = (p["lo"], p["hi"]) if orient[i] == 1 else (-p["hi"], -p["lo"])
+            if top is None:
+                y0 = -lo
+            elif (i - 1) in pairs:                         # one channel: tracks between the two rows' S/D sides
+                ch = pairs[i - 1]
+                ch["G0"] = yoff[i - 1] + EC + 400 + BW // 2
+                y0 = ch["G0"] + (len(ch["tracks"]) - 1) * BP + BW // 2 + 400 + EC
+            elif (i - 1) in taps_after:                    # 0.6 um, strip, 0.6 um: the ring's clearances'''),
+# 3. override ysd of merged rows, dedupe buses
+('''        Y = lambda i, y: yoff[i] + orient[i] * y          # local -> global y
+        x_end = max(p["x_end"] for p in plans)
+
+        # nets that need straps: more than one bus anywhere
+        buses = {}   # net -> list of global y
+        for i, p in enumerate(plans):
+            for net, yy in list(p["ysd"].items()) + list(p["yg"].items()):
+                buses.setdefault(net, []).append(Y(i, yy))
+        strap_nets = [n for n, ys in buses.items() if len(ys) > 1 and n != s.ring_net]
+        BW = um(s.bus_w)''',
+'''        Y = lambda i, y: yoff[i] + orient[i] * y          # local -> global y
+        x_end = max(p["x_end"] for p in plans)
+        for i, ch in pairs.items():                        # bus y of the merged rows, in their local coordinates
+            gy = [ch["G0"] + k * BP for k in range(len(ch["tracks"]))]
+            ch["gy"] = gy
+            for r, key in ((i, "lo"), (i + 1, "hi")):
+                plans[r]["ysd"] = {net: (gy[k] - yoff[r]) * orient[r] for net, k in ch[key].items()}
+                plans[r]["lo"] = min([v - BW // 2 for v in plans[r]["ysd"].values()] + [-EC])
+            if ch["strip"] is not None:
+                k = ch["strip"]
+                tap_strips.append((gy[k] - TW // 2, gy[k] + TW // 2, i))
+
+        # nets that need straps: more than one bus anywhere
+        buses = {}   # net -> global y of its buses
+        for i, p in enumerate(plans):
+            for net, yy in list(p["ysd"].items()) + list(p["yg"].items()):
+                buses.setdefault(net, set()).add(Y(i, yy))
+        strap_nets = [n for n, ys in buses.items() if len(ys) > 1 and n != s.ring_net]'''),
+# 4. bus drawing: once per (net, y)
+('''            # buses
+            for net, yb in list(p["ysd"].items()) + list(p["yg"].items()):
+                gy = Y(i, yb)
+                self.box("m2", bus_x0, gy - BW // 2, bus_x1, gy + BW // 2)''',
+'''            # buses (a bus of a merged channel is drawn once)
+            for net, yb in list(p["ysd"].items()) + list(p["yg"].items()):
+                gy = Y(i, yb)
+                if (net, gy) in drawn_buses:
+                    continue
+                drawn_buses.add((net, gy))
+                self.box("m2", bus_x0, gy - BW // 2, bus_x1, gy + BW // 2)'''),
+('''        for i, p in enumerate(plans):
+            W = p["W"]
+            # diffusion, implant, poly fingers''',
+'''        drawn_buses = set()
+        for i, p in enumerate(plans):
+            W = p["W"]
+            # diffusion, implant, poly fingers'''),
+]
+for a,b in rep:
+    assert s.count(a)==1, a[:70]
+    s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+grep -n "tap_strips.append((top" scripts/primitives/nmos/mos_array.py; grep -n "for (ya, yb) in tap_strips" -A 12 scripts/primitives/nmos/mos_array.py
+```
+
+</details>
+
+Now the channel-planning method and the in-channel strip drawing:
+
+*[Add channel merge planning and in-channel strip drawing (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/primitives/nmos/mos_array.py'
+s=open(p).read()
+# gap strips become 3-tuples
+a='''                tap_strips.append((top + 600, top + 600 + TW))'''
+assert s.count(a)==1; s=s.replace(a,'''                tap_strips.append((top + 600, top + 600 + TW, None))''')
+# merge method before _build
+a='''    # -- build ------------------------------------------------------------------------------------
+    def _build(self):'''
+b='''    # -- one S/D bus channel for two facing rows --------------------------------------------------
+    def _merge_channel(self, pl, pu, strip, land):
+        """Track order (bottom to top) of the channel between a lower "down" row pl and an upper "up" row pu.
+        Where a terminal of pl and one of pu are closer in x than a via land plus Metal1 space, pl's net must lie
+        below pu's (pl's stub ends at its bus before pu's begins). If no order of the nets satisfies all such
+        pairs, the ring net gets two tracks, the bottom one for pl and the top one for pu. Among valid orders the
+        one with the shortest stubs wins. strip: the ring-net track (the bottom one when split) is a P+ tap
+        strip under its Metal2 bus."""
+        import itertools
+        rn = self.s.ring_net
+        M1S, VV = R["m1_sp"], R["v1"] + R["v1_sp"]
+        tl = [(t[3], t[2]) for t in pl["terms"] if t[2] in pl["ysd"]]
+        tu = [(t[3], t[2]) for t in pu["terms"] if t[2] in pu["ysd"]]
+        near = [(a, b) for (xa, a) in tl for (xb, b) in tu if abs(xa - xb) < land + M1S and a != b]
+        close_same = [(a, xa, xb) for (xa, a) in tl for (xb, b) in tu if a == b and 0 < abs(xa - xb) < VV]
+        nl = list(pl["ysd"])
+        union = nl + [n for n in pu["ysd"] if n not in nl]
+
+        def search(nets, lo_fixed, hi_fixed, skip):
+            best = None
+            for perm in itertools.permutations(nets):
+                order = lo_fixed + list(perm) + hi_fixed
+                pl_pos = {n: k for k, n in enumerate(order) if not (n == rn and hi_fixed and k == len(order) - 1)}
+                pu_pos = {n: k for k, n in enumerate(order) if not (n == rn and lo_fixed and k == 0)}
+                if any(pl_pos[a] >= pu_pos[b] for (a, b) in near if not (skip and rn in (a, b))):
+                    continue
+                score = sum(pl_pos[n] for _, n in tl) + sum(len(order) - 1 - pu_pos[n] for _, n in tu)
+                if best is None or score < best[0]:
+                    best = (score, order, pl_pos, pu_pos)
+            return best
+
+        res = None if close_same else search(union, [], [], False)
+        split = False
+        if res is None and rn in union:
+            split = True
+            res = search([n for n in union if n != rn], [rn], [rn], True)
+        assert res is not None, f"no track order for the merged channel: {near} {close_same}"
+        _, order, pl_pos, pu_pos = res
+        lo = {n: pl_pos[n] for n in pl["ysd"]}
+        hi = {n: pu_pos[n] for n in pu["ysd"]}
+        k_strip = None
+        if strip:
+            if rn not in order:
+                order = [rn] + order
+                lo = {n: k + 1 for n, k in lo.items()}
+                hi = {n: k + 1 for n, k in hi.items()}
+            k_strip = 0 if split else order.index(rn)
+        return dict(tracks=order, lo=lo, hi=hi, strip=k_strip, split=split)
+
+    # -- build ------------------------------------------------------------------------------------
+    def _build(self):'''
+assert s.count(a)==1; s=s.replace(a,b)
+# strip drawing
+a='''        for (ya, yb) in tap_strips:
+            assert ring["W"], "a tap strip needs the west ring"
+            xa = in_w - RWd
+            xb = (x_strap0 - land // 2 - 260) if straps else (in_e + RWd if ring["E"] else x_end + 150)
+            self.box("comp", xa, ya, xb, yb)
+            self.box("m1", xa, ya, xb, yb)
+            iq = R["imp_to_comp"]
+            self.box(imp_tap, xa, ya - iq, xb + (0 if (not straps and ring["E"]) else iq), yb + iq)
+            cb = (in_e - 300) if (not straps and ring["E"]) else (xb - e)
+            self.contacts_x(in_w + 300, cb, (ya + yb) // 2)'''
+b='''        M1S = R["m1_sp"]
+        for (ya, yb, prow) in tap_strips:
+            assert ring["W"], "a tap strip needs the west ring"
+            xa = in_w - RWd
+            xb = (x_strap0 - land // 2 - 260) if straps else (in_e + RWd if ring["E"] else x_end + 150)
+            self.box("comp", xa, ya, xb, yb)
+            iq = R["imp_to_comp"]
+            self.box(imp_tap, xa, ya - iq, xb + (0 if (not straps and ring["E"]) else iq), yb + iq)
+            cb = (in_e - 300) if (not straps and ring["E"]) else (xb - e)
+            yc = (ya + yb) // 2
+            if prow is None:                               # between rows: plain strip
+                self.box("m1", xa, ya, xb, yb)
+                self.contacts_x(in_w + 300, cb, yc)
+                continue
+            # strip as the ring-net track of a merged channel: Metal1 broken where other stubs cross it,
+            # no contact under a via; every Metal1 piece tied to the Metal2 bus above it by a via
+            ch = pairs[prow]
+            k = ch["strip"]
+            cross, vias = [], []
+            for r, key in ((prow, "lo"), (prow + 1, "hi")):
+                for (tx0, tx1, net, xc, Ws) in plans[r]["terms"]:
+                    kk = ch[key].get(net)
+                    if kk is None:
+                        continue
+                    if kk == k:
+                        vias.append(xc)
+                    elif (r == prow and kk > k) or (r == prow + 1 and kk < k):
+                        cross.append(xc)
+            segs = [(xa, xb)]
+            for xc in sorted(cross):
+                g0, g1 = xc - strip_w // 2 - M1S, xc + strip_w // 2 + M1S
+                nxt = []
+                for (sa, sb) in segs:
+                    if g1 <= sa or g0 >= sb:
+                        nxt.append((sa, sb))
+                    else:
+                        nxt += [(sa, g0), (g1, sb)]
+                segs = [(sa, sb) for (sa, sb) in nxt if sb - sa >= land]
+            for (sa, sb) in segs:
+                self.box("m1", sa, ya, sb, yb)
+                own = [xv for xv in vias if sa + land // 2 <= xv <= sb - land // 2]
+                if not own and sa > xa:                    # a piece without a landing stub gets its own via
+                    xv = snap((sa + sb) // 2)
+                    self.via1(xv, yc)
+                    own = [xv]
+                lo_x = max(sa + m1e, in_w + 300)
+                hi_x = min(sb - m1e, cb)
+                free = [(lo_x, hi_x)]
+                for xv in own:
+                    f0, f1 = xv - land // 2 - R["co_sp"], xv + land // 2 + R["co_sp"]
+                    free = [q for (fa, fb) in free for q in ((fa, min(fb, f0)), (max(fa, f1), fb)) if q[1] > q[0]]
+                for (fa, fb) in free:
+                    if fb - fa >= R["co"]:
+                        self.contacts_x(fa, fb, yc)'''
+assert s.count(a)==1; s=s.replace(a,b)
+a='''                         tap_strips=[(round((a + dy) / 1000, 3), round((b + dy) / 1000, 3)) for a, b in tap_strips])'''
+b='''                         tap_strips=[(round((a + dy) / 1000, 3), round((b + dy) / 1000, 3)) for a, b, _ in tap_strips],
+                         merged_channels={i: dict(tracks=ch["tracks"], split=ch["split"], strip=ch["strip"])
+                                          for i, ch in pairs.items()})'''
+assert s.count(a)==1; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+python3 -c "import ast;ast.parse(open('scripts/primitives/nmos/mos_array.py').read());print('ok')"
+```
+
+</details>
+
+Before using the new option, a regression check: with `share_sd` off, all 23 cells must match the committed versions exactly.
+
+*[Regression XOR with sharing off (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "BP\b" scripts/primitives/nmos/mos_array.py | sed -n 1,20p | grep -v "_row_plan" ; cd scripts/primitives/nmos && python3 -c "
+import sys; sys.path.insert(0,'..')
+import nmos_arrays, klayout.db as db
+from line_array import LineArray
+from mos_array import MosArray
+bad=0
+for n in nmos_arrays.PRIMITIVES:
+    spec=nmos_arrays.PRIMITIVES[n]()
+    a=LineArray(spec) if getattr(spec,'lines',None) else MosArray(spec)
+    b=db.Layout(); b.read(f'../../../macros/nmos_primitives/layout/gds/{n}.gds')
+    tot=sum((db.Region(a.cell.begin_shapes_rec(li))^db.Region(b.top_cell().begin_shapes_rec(b.find_layer(a.ly.get_info(li))))).count() for li in a.ly.layer_indexes() if b.find_layer(a.ly.get_info(li)) is not None)
+    bad+=tot>0
+    print(n, tot, end='; ')
+print(); print('cells differing:', bad)
+"
+```
+
+</details>
+
+No change with sharing off. Now, which of my row-builder cells have rows facing source/drain side to source/drain side, and with which nets in common:
+
+*[Find cells with facing S/D channels (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import sys; sys.path.insert(0,'..')
+import nmos_arrays
+from mos_array import MosArray
+for n in nmos_arrays.PRIMITIVES:
+    spec=nmos_arrays.PRIMITIVES[n]()
+    if getattr(spec,'lines',None): continue
+    nrows=len(spec.rows)
+    if nrows<3: 
+        print(f'{n:22s} rows {nrows}: no facing S/D pair'); continue
+    a=MosArray(spec)
+    plans=[a._row_plan(i, spec.rows[i], False) for i in range(nrows)]
+    out=[]
+    for i in range(1,nrows-1,2):
+        L=list(plans[i]['ysd']); U=list(plans[i+1]['ysd'])
+        common=[x for x in L if x in U]
+        out.append(f'rows {i}/{i+1}: {len(L)}+{len(U)} tracks, common {common}')
+    print(f'{n:22s} rows {nrows}: ' + '; '.join(out))
+"
+```
+
+</details>
+
+*[Build all cells with merged channels; sizes and LU (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && sed -i 's/    share_sd: bool = False         # rows facing with their S\/D sides share ONE bus channel (no doubled routes)/    share_sd: bool = True          # rows facing with their S\/D sides share ONE bus channel (no doubled routes)/' scripts/primitives/nmos/mos_array.py && grep -n "share_sd: bool" scripts/primitives/nmos/mos_array.py && cd scripts/primitives/nmos && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && mkdir -p $S/share && SDIR=$S python3 - <<'EOF'
+import sys, os, json, importlib.util; sys.path.insert(0,'..')
+import nmos_arrays
+from mos_array import MosArray
+S=os.environ["SDIR"]
+spec=importlib.util.spec_from_file_location("lu",f"{S}/lu/lu_check.py"); lu=importlib.util.module_from_spec(spec); spec.loader.exec_module(lu)
+for n in ["nsink_d2s_pad","nsink_s2d_pad","nsink_s2d_narrow","nsink_s2d_el","nmirror_tree_pad","nmirror_tree_s2d_pad","nen_s2d_pad","nmisc_d2s_pad"]:
+    a=MosArray(nmos_arrays.PRIMITIVES[n]())
+    f=f"{S}/share/{n}.gds"; a.ly.write(f)
+    o=json.load(open(f"../../../macros/nmos_primitives/layout/{n}.json"))
+    _,l3,_,r7,_=lu.check(f)
+    print(f"{n:22s} {o['width']:6.2f} x {o['height']:6.2f} -> {a.info['width']:6.2f} x {a.info['height']:6.2f}  LU.3 {l3:5.2f}  LU.7 {r7:4.2f} %  channels {a.info['merged_channels']}", flush=True)
+EOF
+```
+
+</details>
+
+*[Evaluate strip placements with merged channels (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && SDIR=$S python3 - <<'EOF'
+import sys, os, importlib.util; sys.path.insert(0,'..')
+import nmos_arrays
+from mos_array import MosArray
+S=os.environ["SDIR"]
+spec=importlib.util.spec_from_file_location("lu",f"{S}/lu/lu_check.py"); lu=importlib.util.module_from_spec(spec); spec.loader.exec_module(lu)
+opts={"nsink_d2s_pad":[[0],[1],[0,1]],
+      "nsink_s2d_pad":[[1],[0,1]],
+      "nsink_s2d_narrow":[[1,3],[0,1,3],[1,2,3],[0,1,3,4]],
+      "nsink_s2d_el":[[1,3,5,7],[1,2,3,5,7],[0,1,3,5,7,8],[1,3,4,5,7],[0,1,3,4,5,7],[1,2,3,5,6,7],[0,1,3,5,7]]}
+for n,cands in opts.items():
+    for t in cands:
+        a=MosArray(nmos_arrays.PRIMITIVES[n](taps_after=t))
+        f=f"{S}/share/{n}_{'_'.join(map(str,t))}.gds"; a.ly.write(f)
+        _,l3,_,r7,_=lu.check(f)
+        print(f"{n:18s} taps {str(t):22s} {a.info['width']:6.2f} x {a.info['height']:6.2f}  LU.3 {l3:5.2f}  LU.7 {r7:4.2f} %", flush=True)
+EOF
+```
+
+</details>
+
+*[Evaluate more strip options for narrow and el (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && SDIR=$S python3 - <<'EOF'
+import sys, os, importlib.util; sys.path.insert(0,'..')
+import nmos_arrays
+from mos_array import MosArray
+S=os.environ["SDIR"]
+spec=importlib.util.spec_from_file_location("lu",f"{S}/lu/lu_check.py"); lu=importlib.util.module_from_spec(spec); spec.loader.exec_module(lu)
+opts={"nsink_s2d_narrow":[[0,1,2,3,4]],
+      "nsink_s2d_el":[[0,1,3,4,5,6,7],[0,1,2,3,4,5,6,7],[0,1,2,3,5,6,7]]}
+for n,cands in opts.items():
+    for t in cands:
+        a=MosArray(nmos_arrays.PRIMITIVES[n](taps_after=t))
+        f=f"{S}/share/{n}_{'_'.join(map(str,t))}.gds"; a.ly.write(f)
+        _,l3,_,r7,_=lu.check(f)
+        print(f"{n:18s} taps {str(t):24s} {a.info['width']:6.2f} x {a.info['height']:6.2f}  LU.3 {l3:5.2f}  LU.7 {r7:4.2f} %", flush=True)
+EOF
+```
+
+</details>
+
+*[Set strip placements, run all checks (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='scripts/primitives/nmos/nmos_arrays.py'; s=open(p).read()
+rep=[('''                taps_after=[0])     # P+ tap strip after row 0: LU.3 / LU.7 with the one-row ring (owner, 2026-12-03)''',
+'''                taps_after=[1])     # P+ tap strip as the vss track of the merged channel of rows 1 / 2 (LU.3 / LU.7)'''),
+('''    # P+ substrate tap strips between rows (owner, 2026-12-03, "tap strip"): LU.3 (MV 15 um) with margin and the
+    # LU.7 guideline (tap contacts / gate area > 3 %) with the one-row ring; placed symmetrically about the centre
+    k.setdefault("taps_after", {3: [0, 1], 6: [0, 1, 3, 4], 9: [0, 1, 3, 4, 6, 7]}.get(rows, []))''',
+'''    # P+ substrate tap strips between rows (owner, 2026-12-03, "tap strip"): LU.3 (MV 15 um) with margin and the
+    # LU.7 guideline (tap contacts / gate area > 3 %) with the one-row ring. After an odd row the strip is the vss
+    # track of the merged S/D channel (no extra height); after an even row it sits between the gate heads.
+    k.setdefault("taps_after", {3: [0, 1], 6: [0, 1, 2, 3, 4], 9: [0, 1, 3, 4, 5, 6, 7]}.get(rows, []))''')]
+for a,b in rep:
+    assert s.count(a)==1, a[:60]
+    s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/primitives/nmos/run_nmos.py all > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/share/run_all.txt 2>&1; echo rc=$? >> /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/share/run_all.txt
+```
+
+</details>
+
+The checks on all 23 cells are running in the background, which takes about ten minutes. When they finish I'll confirm the results from the logs and check that the 15 cells without a merged channel are unchanged. Then I'll run the latch-up check, work out the pin moves for the pad blocks, and commit and report.
+
+Those uncommitted files are the ones the background check run is rewriting right now. Committing before it finishes would push cells that are half regenerated and not yet checked, so I'm waiting for the run. Its completion will bring me back, and I'll commit and push then.
+
+## Turn 27 — 2026-12-03 03:19
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Check background run progress (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls -t /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/layout/gds/ | head -3; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/share/run_all.txt | tail -3
+```
+
+</details>
+
+The run is still on its first cell. When it finishes I'll remove `nmirror_rb_slot` from the generator, mark its files retired, and finish the merged-channel work, all in one commit.
+
+The hook keeps asking for a commit while the run is still rewriting files. Rather than end the turn again, I'll wait here until the run finishes:
+
+*[Called Monitor (1 lines of output).]*
+
+While the run goes on, I'll prepare the retirement of `nmirror_rb_slot` in the generator source. The running process already loaded the old source, so this can't disturb it.
+
+*[Retire nmirror_rb_slot in the generator (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='scripts/primitives/nmos/nmos_arrays.py'; s=open(p).read()
+old='''    "nmirror_rb_slot": nmirror_rb_slot_line,
+'''
+assert s.count(old)==1; s=s.replace(old,'')
+old='''PRIMITIVES.update(RELAYOUT)
+PRIMITIVES.pop("bg_npair_slot_r90", None)'''
+new='''PRIMITIVES.update(RELAYOUT)
+PRIMITIVES.pop("bg_npair_slot_r90", None)
+# Retired (coordinator, 2026-12-03: nmirror_tree_rb accepted, 6a567e6a): nmirror_rb_slot (NI, NBP and SF on one line).
+# Its generator functions stay above; its files stay in macros/nmos_primitives, marked in RETIRED.md.
+PRIMITIVES.pop("nmirror_rb_slot", None)'''
+assert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)
+p='scripts/primitives/nmos/doc_nmos.py'; s=open(p).read()
+old='''| `nmirror_bd_slot` | the same, BD / BM 6/6 (`vcm_rb` OTA mirror)'''
+assert s.count(old)==1
+s=s.replace("| `nmirror_rb_slot` | `claude/g2-slot` c3268af", "| `nmirror_rb_slot` (**retired**, replaced by `nmirror_tree_rb`) | `claude/g2-slot` c3268af",1)
+open(p,'w').write(s)
+EOF
+grep -n "nmirror_rb_slot" scripts/primitives/nmos/doc_nmos.py | head -3; cat > macros/nmos_primitives/RETIRED.md <<'EOF'
+# Retired primitives
+
+Files of these cells stay here for reference. The generator no longer builds them (`nmos_arrays.PRIMITIVES`), and
+`run_nmos.py all` no longer checks them.
+
+| Cell | Retired | Replaced by | Why |
+| --- | --- | --- | --- |
+| `nmirror_rb_slot` | 2026-12-03 (coordinator accepted `nmirror_tree_rb` at 6a567e6a) | `nmirror_tree_rb` | owner decision 3: SF separate from NI; l2-slot places SF as a single transistor |
+
+The last checked state of `nmirror_rb_slot` (one-row ring, gate line `ni`, 21.08 x 12.64 um, all checks PASS) is at
+commit 6a567e6a.
+EOF
+echo ok
+```
+
+</details>
+
+Updating the text that still says "once accepted", and the cell lists that name `nmirror_rb_slot`:
+
+*[Mark nmirror_rb_slot retired in docs (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+p='scripts/primitives/nmos/doc_nmos.py'; s=open(p).read()
+s=s.replace("(1.2 / 1.0 um islands); replaces `nmirror_rb_slot` once accepted |","(1.2 / 1.0 um islands); replaces `nmirror_rb_slot` (accepted, 6a567e6a) |")
+s=s.replace("`scripts/primitives/nmos/line_array.py`): in `bg_npair_slot`, `oa_npair_slot`, `oa_triode_slot`, `nmirror_rb_slot`,",
+            "`scripts/primitives/nmos/line_array.py`): in `bg_npair_slot`, `oa_npair_slot`, `oa_triode_slot`, `nmirror_tree_rb`,")
+open(p,'w').write(s)
+p='docs/migration/l1-nmos-arrays/SUMMARY.md'; s=open(p).read()
+s=s.replace("transistor). It replaces `nmirror_rb_slot` once accepted.","transistor). Accepted (6a567e6a); `nmirror_rb_slot` is retired (`macros/nmos_primitives/RETIRED.md`).")
+s=re.sub(r"^\| `nmirror_rb_slot` \(gate lines\)", "| `nmirror_rb_slot` (retired 2026-12-03)", s, flags=re.M)
+open(p,'w').write(s)
+p='macros/nmos_primitives/verification/RELAYOUT.md'; s=open(p).read()
+s=s.replace("`nmirror_tree_rb` is accepted.\n","`nmirror_tree_rb` is accepted. Accepted at 6a567e6a; `nmirror_rb_slot` retired (`../RETIRED.md`).\n")
+open(p,'w').write(s)
+EOF
+grep -n "nmirror_rb_slot" docs/migration/l1-nmos-arrays/SUMMARY.md macros/nmos_primitives/verification/RELAYOUT.md | head
+```
+
+</details>
+
+The documentation is ready. Meanwhile I'm writing the script that compares the pins of each changed cell with its committed version.
+
+*[Prepare the pin comparison script (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; cat > $S/share/pins.py <<'EOF'
+"""Metal2 pins per net (y list) before (git rev) and after (working tree) for the cells given."""
+import json, subprocess, sys
+from collections import defaultdict
+M = "macros/nmos_primitives"
+rev = sys.argv[1]
+for n in sys.argv[2:]:
+    old = json.loads(subprocess.run(["git", "show", f"{rev}:{M}/layout/{n}.json"], capture_output=True, text=True).stdout)
+    new = json.load(open(f"{M}/layout/{n}.json"))
+    def ys(i):
+        d = defaultdict(list)
+        for p in i["pins"]:
+            if p["layer"] == "Metal2" and p["side"] == "W":
+                d[p["net"]].append(p["y"])
+        return {k: sorted(v) for k, v in d.items()}
+    o, w = ys(old), ys(new)
+    print(f"{n}: {old['width']:.2f} x {old['height']:.2f} -> {new['width']:.2f} x {new['height']:.2f}; "
+          f"Metal2 pins {sum(len(v) for v in o.values())} -> {sum(len(v) for v in w.values())}")
+    for k in sorted(set(o) | set(w)):
+        print(f"    {k:8s} y {o.get(k)} -> {w.get(k)}")
+EOF
+echo written
+```
+
+</details>
+
+The pin script is ready. Waiting for the check run to finish.
+
+## Turn 28 — 2026-12-03 03:26
+
+**User:**
+
+<task-notification>
+<task-id>bd3p7ljbo</task-id>
+<tool-use-id>toolu_017FPrwG4sj9g5K7FtKJJrAZ</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/tasks/bd3p7ljbo.output</output-file>
+<status>completed</status>
+<summary>Background command "Set strip placements, run all checks" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Read the check results (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+tail -26 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/share/run_all.txt
+```
+
+</details>
+
+All 23 cells pass. Now: confirm the eight changed cells from their logs, check that the other 15 are unchanged (XOR against HEAD), and run the latch-up check on the eight.
+
+*[Verify logs, XOR the unchanged cells, latch-up (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && C8="nsink_d2s_pad nsink_s2d_pad nsink_s2d_narrow nsink_s2d_el nmirror_tree_pad nmirror_tree_s2d_pad nen_s2d_pad nmisc_d2s_pad"; for c in $C8; do d=macros/nmos_primitives/verification/$c; printf "%-21s drc:%s lvs:%s magic:%s netgen:%s neg:%s\n" $c "$(grep -rhc 'DRC RESULT: SUCCESS (0 violations)' $d/drc/*.log)" "$(grep -c 'Congratulations! Netlists match' $d/lvs/$c.lvs.log)" "$(grep -rh 'COUNT' $d/magic/ | sort -u | tr -d '\n')" "$(grep -c 'Circuits match uniquely' $d/magic/$c.magic.lvs/$c.lvs.out)" "$(grep -c 'does not match -> PASS' $d/negative/result.txt)"; done; python3 - <<'EOF'
+import klayout.db as db, subprocess, tempfile, os
+C8="nsink_d2s_pad nsink_s2d_pad nsink_s2d_narrow nsink_s2d_el nmirror_tree_pad nmirror_tree_s2d_pad nen_s2d_pad nmisc_d2s_pad".split()
+import sys; sys.path.insert(0,"scripts/primitives/nmos"); sys.path.insert(0,"scripts/primitives")
+others=[n for n in "nmirror_tree_slot oa_npair_slot oa_triode_slot ncasc_d2s_pad nmirror_rb_slot nmirror_bd_slot nfold_rb_slot oa_nsmall_slot nsw_rb_slot ncasc_s2d_pad nsw_s2d_pad nab_d2s_pad bg_npair_slot bg_nsmall_slot nmirror_tree_rb".split()]
+for n in others:
+    f=os.path.join(tempfile.mkdtemp(),"r.gds"); open(f,"wb").write(subprocess.run(["git","show",f"HEAD:macros/nmos_primitives/layout/gds/{n}.gds"],capture_output=True).stdout)
+    a=db.Layout(); a.read(f); b=db.Layout(); b.read(f"macros/nmos_primitives/layout/gds/{n}.gds")
+    print(n, sum((db.Region(a.top_cell().begin_shapes_rec(li))^db.Region(b.top_cell().begin_shapes_rec(b.find_layer(a.get_info(li))))).count() for li in a.layer_indexes()), end="; ")
+print()
+EOF
+python3 -I $S/lu/lu_check.py $(for c in $C8; do echo macros/nmos_primitives/layout/gds/$c.gds; done) | tee $S/share/lu8.md
+```
+
+</details>
+
+*[Compare Metal2 pins before and after (in the cloud container; 56 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/share/pins.py HEAD nsink_d2s_pad nsink_s2d_pad nsink_s2d_narrow nsink_s2d_el nmirror_tree_pad nmirror_tree_s2d_pad nen_s2d_pad nmisc_d2s_pad 2>&1 | tee /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/share/pins.txt | head -80
+```
+
+</details>
+
+The pin count drops in every changed cell. Three cells also got narrower (by 0.78 µm), because merged buses no longer need some of the east straps. Looking at the `nsink_s2d_pad` render:
+
+*[Read nsink_s2d_pad_legible.png (in the cloud container; image shown to the assistant).]*
+
+*[Record merged channels in RING, SUMMARY and docs (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad SDIR=$S python3 - <<'EOF'
+import json, re, os, subprocess
+S=os.environ["SDIR"]; M="macros/nmos_primitives"
+C8="nsink_d2s_pad nsink_s2d_pad nsink_s2d_narrow nsink_s2d_el nmirror_tree_pad nmirror_tree_s2d_pad nen_s2d_pad nmisc_d2s_pad".split()
+def head(n): return json.loads(subprocess.run(["git","show",f"HEAD:{M}/layout/{n}.json"],capture_output=True,text=True).stdout)
+lu={}
+for l in open(f"{S}/share/lu8.md"):
+    m=re.match(r"\| `(\w+)` \| ([0-9.]+) \(ok\) \| - \| ([0-9.]+) %", l)
+    if m: lu[m.group(1)]=(m.group(2),m.group(3))
+# summary.txt: drop the retired cell
+p=f"{M}/verification/summary.txt"; L=[l for l in open(p).read().split("\n") if not l.startswith("nmirror_rb_slot ")]
+open(p,"w").write("\n".join(L))
+# RING.md: merged-channel section
+taps={"nsink_d2s_pad":"1 (in the channel)","nsink_s2d_pad":"0, 1 (1 in the channel)","nsink_s2d_narrow":"0, 1, 2, 3, 4 (1, 3 in channels)","nsink_s2d_el":"0, 1, 3, 4, 5, 6, 7 (1, 3, 5, 7 in channels)"}
+T=["","## Merged S/D channels (owner: \"the wires between the top rows look redundant\", 2026-12-03)","",
+"Where two rows face each other with their source/drain sides, they now share ONE Metal2 channel. This is",
+"`share_sd` in `mos_array.py`, on by default; cells without such a pair do not change, XOR 0 on the other 15.",
+"","How the channel works:",
+"- **Track order** (bottom to top): where a terminal of the lower row and one of the upper row are closer in x",
+"  than a via land plus the Metal1 space, the lower row's net goes below the upper row's. The lower row's stub",
+"  then ends at its bus before the upper row's begins. Among the orders that satisfy every such pair, the one with",
+"  the shortest stubs is used.",
+"- **Two `vss` tracks:** in `nsink_s2d_pad` (rows 1 / 2) no order exists, so `vss` gets two tracks, the bottom",
+"  one for the lower row and the top one for the upper row. That channel has 6 tracks instead of 10.",
+"- **Tap strip:** a strip after the lower row of a merged pair is that channel's `vss` track (the bottom one when",
+"  split), so it costs no height. Its P+ COMP is continuous. Its Metal1 is broken where other stubs cross it, it",
+"  has no contact under a via, and each Metal1 piece has a via to the `vss` bus above it. Strips between gate",
+"  heads are as before.",
+"- Strip placement was chosen again for the lowest height with LU.7 of about 3.25 % or better.","",
+"| Cell | Before (um) | After (um) | Strips after rows | LU.3 (um) | LU.7 | Metal2 pins |",
+"| --- | --- | --- | --- | --- | --- | --- |"]
+for n in C8:
+    o=head(n); a=json.load(open(f"{M}/layout/{n}.json"))
+    po=sum(1 for p in o["pins"] if p["layer"]=="Metal2" and p["side"]=="W"); pa=sum(1 for p in a["pins"] if p["layer"]=="Metal2" and p["side"]=="W")
+    T.append(f"| `{n}` | {o['width']:.2f} x {o['height']:.2f} | {a['width']:.2f} x {a['height']:.2f} | {taps.get(n,'-')} | {lu[n][0]} | {lu[n][1]} % | {po} -> {pa} per side |")
+T+=["","All eight pass PDK KLayout DRC, PDK KLayout LVS, Magic DRC, netgen and the negative test. The Metal2 pin y",
+"positions before and after, per net, are in `MERGED_PINS.txt`. A bus that served two rows is now one pin. The",
+"widths of `nmirror_tree_s2d_pad`, `nen_s2d_pad` and `nmisc_d2s_pad` shrink because fewer nets need east straps.",""]
+p=f"{M}/verification/RING.md"; s=open(p).read().rstrip()+"\n"+"\n".join(T)
+open(p,"w").write(s)
+open(f"{M}/verification/MERGED_PINS.txt","w").write("Metal2 pins (west edge; the east edge has the same y) before (HEAD before the merge) -> after\n"+open(f"{S}/share/pins.txt").read())
+# SUMMARY.md rows + note
+p='docs/migration/l1-nmos-arrays/SUMMARY.md'; s=open(p).read()
+for n in C8:
+    a=json.load(open(f"{M}/layout/{n}.json"))
+    s,k=re.subn(rf"^\| `{n}` \| [0-9.]+ x [0-9.]+ \|", f"| `{n}` | {a['width']:.2f} x {a['height']:.2f} |", s, flags=re.M); assert k==1, n
+old='''- **Latch-up in the sink cells, solved:**'''
+new='''- **Merged S/D channels** (owner: "the wires between the top rows look redundant"): rows that face each other with
+  their S/D sides share ONE bus channel (`share_sd`). Eight cells get 1.1 to 10.0 um lower: the four sinks,
+  `nmirror_tree_pad`, `nmirror_tree_s2d_pad`, `nen_s2d_pad` and `nmisc_d2s_pad`. Tap strips there are the channel's
+  `vss` track. Pin y positions change, see `macros/nmos_primitives/verification/RING.md` and `MERGED_PINS.txt`.
+- **Latch-up in the sink cells, solved:**'''
+assert s.count(old)==1; s=s.replace(old,new)
+s=s.replace("`nsink_s2d_pad` (62.2 x 40.6 um) fits D0","`nsink_s2d_pad` (62.2 x 35.8 um) fits D0")
+s=s.replace("`nsink_s2d_el` (33.86 x 98.5 um, nine rows of two fingers)","`nsink_s2d_el` (33.86 x 88.5 um, nine rows of two fingers)")
+s=s.replace("The narrow form `nsink_s2d_narrow` (41.7 x 68.2 um) is still wider","The narrow form `nsink_s2d_narrow` (41.7 x 64.1 um) is still wider")
+open(p,'w').write(s)
+p='scripts/primitives/nmos/doc_nmos.py'; s=open(p).read()
+old='''their grid rows (owner: "tap strip"), so that LU.3 and the LU.7 guideline hold with the one-row ring.'''
+new='''their grid rows (owner: "tap strip"), so that LU.3 and the LU.7 guideline hold with the one-row ring.
+
+**Merged S/D channels** (owner: "the wires between the top rows look redundant"): in the row builder, two rows that
+face each other with their source/drain sides share ONE Metal2 channel (`share_sd`). A tap strip there is the
+channel's `vss` track. Track order and pin changes: `macros/nmos_primitives/verification/RING.md`.'''
+assert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)
+print("ok")
+EOF
+python3 scripts/primitives/nmos/doc_nmos.py && grep -n "62.2 x\|88.5\|64.1 um" docs/migration/l1-nmos-arrays/SUMMARY.md | head -4; grep -c nmirror_rb_slot macros/nmos_primitives/verification/summary.txt
+```
+
+</details>
+
+One stale number remains: the `SUMMARY.md` latch-up line still quotes the figures from before the merge. Updating it, then committing:
+
+*[Commit and push merged channels and retirement (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l1-nmos-arrays/SUMMARY.md'; s=open(p).read()
+a='''P+ tap strips between the grid rows (`taps_after`) bring LU.3 to at most 9.52 um
+  and LU.7 to at least 3.3 %.'''
+b='''P+ tap strips between the grid rows (`taps_after`) bring LU.3 to at most 8.48 um
+  and LU.7 to at least 3.2 % (after the channel merge).'''
+assert s.count(a)==1, "missing"
+s=s.replace(a,b); open(p,'w').write(s)
+EOF
+git add -A macros/nmos_primitives scripts/primitives/nmos docs/migration/l1-nmos-arrays && git status --short | grep -v "^[MADR] " | head -3; git diff --cached --stat | tail -1; git commit -q -m "l1-nmos-arrays: one S/D channel for facing rows; nmirror_rb_slot retired
+
+Owner: \"the wires between the top rows look redundant\". mos_array.py share_sd
+(default on): two rows facing with their S/D sides share ONE Metal2 channel;
+track order from the stub overlaps of both rows, ring net split into a bottom
+and a top track where no order exists (nsink_s2d_pad: 6 tracks instead of 10);
+a tap strip there is the channel's vss track (P+ COMP continuous, Metal1 broken
+at crossing stubs, vias to the vss bus). Eight cells lower by 1.1 to 10.0 um:
+nsink_d2s_pad 24.91, nsink_s2d_pad 35.79, nsink_s2d_narrow 64.10,
+nsink_s2d_el 88.45, nmirror_tree_pad 27.16, nmirror_tree_s2d_pad 22.61,
+nen_s2d_pad 14.51, nmisc_d2s_pad 24.31 um high. All 23 cells pass PDK KLayout
+DRC/LVS, Magic DRC, netgen, negative test; the other 15 unchanged (XOR 0);
+lu_check LU.3 <= 12.78 um, LU.7 >= 3.2 %. Pins: verification/MERGED_PINS.txt.
+nmirror_rb_slot leaves the generator (nmirror_tree_rb accepted); files kept,
+macros/nmos_primitives/RETIRED.md.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q -u origin claude/l1-nmos-arrays 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -2 /var/tmp/claude-0/push.err; sleep $((2**i)); done; git status --short | wc -l
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called SendUserFile (2 lines of output).]*
+
+*[Log the merge work on sudel_buecher (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && cat >> sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-03, about 02:13 to 02:45: one S/D channel for facing rows; nmirror_rb_slot retired
+
+Coordinator, owner remark on `nsink_s2d_pad`: "the wires between the top rows look redundant". Rows 1 and 2 had a
+5-track channel each, with the same nets, back to back. Task: one channel for facing rows, in the four sink cells
+and in every other cell with back-to-back channels of the same nets; LU.3 / LU.7 must still pass.
+
+`mos_array.py` `share_sd` (default on):
+- **Track order:** where a terminal of the lower row and one of the upper row are closer in x than a via land plus
+  the Metal1 space, the lower row's net goes below the upper row's. The shortest-stub valid order is used.
+- **Split ring net:** where no order exists (`nsink_s2d_pad`), the ring net gets a bottom and a top track.
+- **Tap strip:** a strip in a merged channel is the `vss` track. P+ COMP continuous, Metal1 broken at crossing
+  stubs, no contact under a via, a via from each Metal1 piece to the `vss` bus.
+- **Strip placement:** chosen again for the lowest height with LU.7 of about 3.25 %.
+- **Regression:** with sharing off, all 23 cells are XOR 0 against HEAD.
+
+The eight cells with facing channels get lower:
+
+| Cell | Height (um) | LU.3 (um) | LU.7 |
+| --- | --- | --- | --- |
+| `nsink_d2s_pad` | 27.89 -> 24.91 | 7.12 | 3.2 % |
+| `nsink_s2d_pad` | 40.57 -> 35.79 | 6.32 | 3.4 % |
+| `nsink_s2d_narrow` | 68.18 -> 64.10 | 5.43 | 3.5 % |
+| `nsink_s2d_el` | 98.49 -> 88.45 | 8.48 | 3.2 % |
+| `nmirror_tree_pad` | 28.26 -> 27.16 | | |
+| `nmirror_tree_s2d_pad` | 25.71 -> 22.61 | | |
+| `nen_s2d_pad` | 15.61 -> 14.51 | | |
+| `nmisc_d2s_pad` | 25.41 -> 24.31 | | |
+
+The last three are also 0.78 um narrower, because fewer nets need straps. All 23 cells pass the four checks and
+the negative test; the other 15 are XOR 0. Pins: `macros/nmos_primitives/verification/MERGED_PINS.txt`.
+
+The coordinator accepted `nmirror_tree_rb` (6a567e6a). `nmirror_rb_slot` is out of the generator; its files are
+kept, with a note in `macros/nmos_primitives/RETIRED.md`. Pushed 20604d0c.
+
+The hook asked twice to commit while `run_nmos.py all` was rewriting the files. I waited for the run to finish (a
+Monitor on its result file) and committed after all checks.
+EOF
+CHATLOG_COMPACT_INLINE=1 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl $S/chat.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL claude-opus-5-5 && cp $S/chat.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git add sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (merged S/D channels, nmirror_rb_slot retired); chat log updated
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q origin sudel_buecher 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -1 /var/tmp/claude-0/push.err; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done
