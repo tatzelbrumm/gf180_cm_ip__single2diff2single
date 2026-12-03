@@ -420,3 +420,10 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - Input range: owner found it too small; g2-input-pad / g2-slot estimated vcm-law (6-7 h) and vcm+vref (9-10 h); owner ~12:15 "keep today's design" (e9823d06). g1-test-decks deck at +-0.35 V and v_cm 1.12 V (rerun identical), merged eb286d50: 82/1/0; INL 4.31 mV at 3.0 V / -40 C (ss, res ss) added to the known limit.
 - devv ff -40 rerun identical (47 min), ss 125 default spot rerun identical; g2-slot merged 140ff016.
 - Output pad split rev 2 (l2-output-pad, G7 default, option (c) pass switch): sim rerun identical; pins moved to pad x 26..56 to fit 155 x 135 without moving l2s_pd; merged 5633df2b. Owner asked 12:20, no answer by 13:15: work continues on (c) (STATUS bb445f6a); g2-output-pad go for sheets.
+
+### 2026-12-03 13:20 - 14:10 UTC
+
+- g2-output-pad 3a9bd7de (option (c) sheets): rerun check_sheets 0 / 0, check_split 0 mismatches with the 5 added devices, sim_split identical; merged 7b459279, record f2e62c3d. Now superseded.
+- Owner 13:42 "Rule, for now": cut G7 plus the operating rule "slot 16's vdd_5v0 on whenever the pad ring is up" (STATUS / LIMIT_CHANGES 23076f62). I first wrote the time as ~13:50; corrected to 13:42 in 98b32e74.
+- 13:43 messages: g2-output-pad redraws for G7, l2-output-pad switches placement to G7, g2-slot and g1-test-decks on hold, l2-slot keeps the G7 net names, h-harness adds the rule to OPERATING_LIMITS.
+- 13:44 usage limit: g2-output-pad, l2-output-pad, l2-slot, h-harness and g2-slot stopped. After the 14:00 reset, the 13:43 instructions were resent with the corrected time. g1-test-decks restarted on its own: unsplit reference run (results/unsplit/); d2s_sys run waits for the G7 sheets.

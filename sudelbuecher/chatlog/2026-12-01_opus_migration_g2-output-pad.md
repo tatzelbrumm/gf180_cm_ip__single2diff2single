@@ -8,7 +8,7 @@ Session `session_01XU3KH5Q76xzib2yN8ogsoQ`, Claude (configured model `Opus`; the
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 12:20; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 15:49; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -14268,7 +14268,7 @@ sed -n 1,30p macros/gf180mcu_IOPadSingle2Diff/scripts/check_split.py; cat macros
 
 *[Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
-*[Update run log, export redacted chat log, push notes (in the cloud container).]*
+*[Update run log, export redacted chat log, push notes (in the cloud container; 2 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -14277,6 +14277,5124 @@ cd /home/user/sudel && echo "- 3 Dec: owner decision to split the output pad (pa
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1 && git status --short; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -3
+```
+
+</details>
+
+The owner has decided to split the output pad the way the input pad was split:
+- the pad part on the standard 75 µm gutted pad cell;
+- the rest in a slot block, `d2s_slot`;
+- a wrapper, `d2s_sys`, for the acceptance decks.
+
+The layout session writes the partition proposal (due 13:30). I draw the three sheets only after the coordinator accepts it, so nothing in the design has changed yet.
+
+**Done so far:**
+- Merged `migration` (ffecbeec) into `claude/g2-output-pad` and pushed.
+- Read the input pad's split commit (98cbd21c), including its check that the flattened wrapper equals the unsplit pad.
+- Read the partition document on the branch. It is the old 2 Dec version, marked as stopped unfinished.
+
+**What I sent the coordinator to settle before I draw**, based on that old proposal:
+1. **The equivalence check can't be exact.** That cut adds a pull‑down and a small inverter to the pad part, devices today's pad doesn't have. Either the check accepts a listed set of additions, or one more net must cross, which is over the six‑pin limit.
+2. **The slot can be back‑powered.** With the slot's 5 V off and the pad disabled, the clamp holds one output gate net at DVDD. That net reaches a transistor in the slot whose n‑well sits on the switched‑off 5 V, so current flows into the dead slot rail. The choice between an operating rule and a weaker pull‑up is the owner's; I can simulate both.
+3. **The class‑AB loop across pad and slot is a smaller risk than the old proposal says.** Its matched halves stay together, so a temperature difference between pad and slot mostly cancels. I still plan to simulate it.
+4. **The level‑shifter power‑up issue survives the split.** If the slot's 5 V comes up before its 3.3 V, the pad can still come up enabled. So the held keeper matters as much after the split.
+5. **Pin mapping.** The pad pins get new meanings; for example `en_3v3_b` would carry the delayed enable. The wrapper must map them back to the deck's pins.
+
+The run log and redacted chat log are pushed to `sudel_buecher`.
+
+## Turn 45 — 2026-12-03 12:20
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (22 lines of output).]*
+
+*[Record the no-keeper decision, push code and notes (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 - <<'EOF'
+p='verification/sim/results/POWERUP_LS.md'; s=open(p).read()
+a="## Now: polarity swapped (coordinator decision `swap`, keeper held)"
+b="""**Owner decision (3 Dec, 11:35 UTC, via the coordinator): no keeper.** The operating limit is the power sequencing
+rule: with enable 0, the slot's vdd_3v3 comes up before vdd_5v0; with enable 0, vdd_5v0 goes off before vdd_3v3. That
+rule covers the case of the shifter's 3.3 V inputs being unpowered while its 5 V side is up (the cases below). The
+keeper results stay here as the record of the alternative.
+
+""" + a
+assert a in s; s=s.replace(a,b,1); open(p,'w').write(s)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros && git commit -qm "POWERUP_LS: owner decision no keeper, power sequencing rule as the operating limit
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1; cd /home/user/sudel && echo "- Coordinator: 6-pin limit gone (up to 7 nets; prefer a cut with no added devices, strict 1:1). Owner 11:35: no keepers; sequencing rule (enable 0: vdd_3v3 before vdd_5v0 on, vdd_5v0 off before vdd_3v3) is the operating limit; noted in POWERUP_LS.md. Back-powering (a)/(b) and delta-T to simulate after the partition. Waiting for the go after 13:30." >> sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md && git add -A sudelbuecher && git commit -qm "g2-output-pad: RUNLOG (coordinator answers on the split)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && git log --oneline -1
+```
+
+</details>
+
+Another session pushed to `sudel_buecher` in between, so I'm merging and pushing again.
+
+*[Merge the concurrent notes update and push again (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher && break; sleep 3; done; git log --oneline -1; git status --short | head -3
+```
+
+</details>
+
+The owner decided against the keeper, and the coordinator answered my other points. I recorded the keeper decision in `POWERUP_LS.md` (56218084, pushed on `claude/g2-output-pad`). I'm now waiting for the coordinator's go after the 13:30 partition proposal.
+
+**The coordinator's answers:**
+- **Keeper:** none, in the unsplit pad or after the split. Instead, a power‑sequencing rule is the operating limit:
+  - with enable low, the slot's 3.3 V comes up before its 5 V;
+  - with enable low, its 5 V goes off before its 3.3 V.
+  
+  That covers the case where the level shifter powers up with its 3.3 V inputs dead.
+- **Partition:** the six‑pin limit no longer applies; up to seven nets may cross. So the preferred cut adds no devices to the pad part, and the check that the flattened wrapper equals today's pad can be strict 1:1. The coordinator has forwarded this to the layout session writing the proposal.
+- **Back‑powering through the clamp:** once the partition is fixed, I simulate both options for the owner: the current into the dead 5 V rail against time and temperature, and the effect on the pad output.
+- **Class‑AB loop across pad and slot:** the temperature‑difference simulation comes after the split sheets.
+- **Pin mapping:** the wrapper maps `en_3v3` / `en_3v3_b` back to their deck meaning.
+
+The top sheet's note still calls the keeper an open decision; I'll correct it when I redraw the top for the split. The run log is updated on `sudel_buecher`.
+
+## Turn 46 — 2026-12-03 12:46
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Find open problem 2 in the SUMMARY head (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && grep -n '^2\. \*\*Offset' scripts/SUMMARY_head.md; sed -n "$(grep -n '^2\. \*\*Offset' scripts/SUMMARY_head.md | cut -d: -f1),+2p" scripts/SUMMARY_head.md
+```
+
+</details>
+
+*[Mark the offset as a known deviation, rebuild SUMMARY, push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/SUMMARY_head.md'; s=open(p).read()
+a="2. **Offset:** mismatch sigma 8 mV at the output (the PMOS pairs 20/1 in 6 V oxide). Larger pairs cost area."
+b=("2. **Offset: known deviation, owner 3 Dec; see docs/migration/coordinator/LIMIT_CHANGES.md (f34e774f).** Mismatch sigma\n"
+   "   8 mV at the output (the PMOS pairs 20/1 in 6 V oxide); the 30-sample deck row (mm Vos_out, limit +-20 mV, kept) passes\n"
+   "   or fails by the draw. No circuit or layout change.")
+assert a in s; s=s.replace(a,b)
+s=s.replace("113 / 114 rows pass; **mm Vos_out fails** (max 21.3 mV, limit 20 mV)","113 / 114 rows pass; **mm Vos_out fails** (max 21.3 mV, limit 20 mV; known deviation, owner 3 Dec, open problem 2)")
+open(p,'w').write(s)
+EOF
+python3 scripts/build_summary.py | tail -1; cd /home/user/gf180_cm_ip__single2diff2single && grep -c 'known deviation, owner 3 Dec' docs/migration/g2-output-pad/SUMMARY.md && git add -A macros docs && git commit -qm "g2-output-pad SUMMARY: offset (open problem 2) a known deviation, owner 3 Dec (LIMIT_CHANGES f34e774f)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad && git log --oneline -1 && git status --short | head -2
+```
+
+</details>
+
+The owner accepted the output offset as a known deviation: the ±20 mV limit stays, and there's no circuit or layout change. `SUMMARY.md` now says so in two places:
+- **Open problem 2** (offset spread σ ≈ 8 mV, so the 30‑sample row passes or fails by the random draw) is marked as a known deviation, owner 3 Dec, with a pointer to `docs/migration/coordinator/LIMIT_CHANGES.md` (f34e774f).
+- **The failing deck row** (mismatch offset, 21.3 mV against 20 mV) carries the same note.
+
+Pushed as 01be12c9 on `claude/g2-output-pad`. I'm still waiting for the coordinator's go after the 13:30 partition proposal before drawing the split sheets.
+
+## Turn 47 — 2026-12-03 14:16
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (29 lines of output).]*
+
+*[Merge migration and read the new partition proposal (in the cloud container; 370 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -1; git log --oneline -1; cat docs/migration/l2-output-pad/PARTITION_75UM.md | head -400
+```
+
+</details>
+
+*[Find option (c) in the layout session's split script (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+wc -l scripts/l2_output_pad/sim_split_cut.py && grep -n 'GABS\|XPS\|XPIP\|XPIN\|XPDH\|en_bdp\|ag\b' scripts/l2_output_pad/sim_split_cut.py | head -60
+```
+
+</details>
+
+*[Read how the script builds the pad and slot parts (in the cloud container; 150 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 30,180p scripts/l2_output_pad/sim_split_cut.py
+```
+
+</details>
+
+*[Read the input pad's split netlists and layout of files (in the cloud container; 77 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && cat netlist/source/s2d_slot.spice | head -40; sed -n 1,30p netlist/source/gf180mcu_IOPadSingle2Diff.spice; ls netlist/source netlist/source/unsplit schematic/xschem_unsplit
+```
+
+</details>
+
+*[Read the measurement code and the reference GABS results (in the cloud container; 225 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && sed -n 180,378p scripts/l2_output_pad/sim_split_cut.py; ls docs/migration/l2-output-pad/results/ | grep -i split; grep -n 'GABS' docs/migration/l2-output-pad/results/split_cut_tt.txt | head -40
+```
+
+</details>
+
+*[Keep the unsplit top netlist; read the current top file layout (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && mkdir -p netlist/source/unsplit && cp netlist/source/gf180mcu_IOPadDiff2Single.spice netlist/source/unsplit/gf180mcu_IOPadDiff2Single.spice && sed -n 1,35p netlist/source/gf180mcu_IOPadDiff2Single.spice | head -40; grep -n '^\.subckt\|^\.ends' netlist/source/gf180mcu_IOPadDiff2Single.spice
+```
+
+</details>
+
+*[Write the pad part, slot part and wrapper netlists (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/netlist/source && python3 - <<'EOF'
+t = open('unsplit/gf180mcu_IOPadDiff2Single.spice').read()
+lines = t.splitlines()
+cells = "\n".join(lines[32:52])          # d2s_sp2k and en_delay, unchanged
+hdr = """* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* gf180mcu_IOPadDiff2Single: PAD PART of the split output pad (owner 2026-12-03, "for now, split the output pad";
+* option (c) = cut G+AB with the pass switch XPS, docs/migration/l2-output-pad/PARTITION_75UM.md, coordinator's go
+* 3 Dec). The cell the pad frame places, on the standard 75 x 350 um gutted pad gf180_cm_io__asig_out. Everything else
+* is in d2s_slot (d2s_slot.spice); d2s_sys (d2s_sys.spice) joins both with today's 11 deck pins. Before the split this
+* file held the whole amplifier: unsplit/gf180mcu_IOPadDiff2Single.spice (reverting = that file back here, and
+* d2s_slot's devices back into the pad; the five devices marked ADDED come out again).
+* Pad pins DVDD DVSS VDD VSS pad; core-edge pins (to the slot), in this order at pad x 26, 31, 36, 41, 46, 51, 56 um:
+*   en_hvd vfb vabp a vcn2 b vabn.
+* Content (today's devices, same names and sizes):
+*   Xpad the gutted pad as a device (output stage OP / ON, replicas RP1 = prep -> dabp, RN1 = nrep -> dabn, the CDM
+*        block: vfb = its protected node ana). The OP gates are the net ag, behind the pass switch XPS.
+*   XSPA XSPB (2 kOhm stages), XCMA XCMB (Miller capacitors), XSA XSB (output-gate clamps),
+*   the class-AB control XABP XNCA XABN, the replica halves XRP2 XRN2 and their clamps XSABP XSABN (from d2s_mpdda_pd).
+* ADDED for the split (fail-safe with the slot's 5 V gated off; owner may choose cut G7 instead, then these go):
+*   XPIP XPIN  inverter en_bdp = not en_hvd: SB and SABN clamp without the slot (today their gate en_bd came from en_delay)
+*   XPDH1 XPDH2  weak pull-down on en_hvd (as XPDE1 / XPDE2): an undriven en_hvd reads "disabled"
+*   XPS  PMOS pass switch a -> ag, gate en_bdp, n-well DVDD: opens with the clamps, so the slot's PMOS drain on a (XPCR,
+*        in the gated n-well) cannot pull the clamped OP gates down
+* Includes: units.spice ../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice"""
+pad = """.subckt gf180mcu_IOPadDiff2Single DVDD DVSS VDD VSS pad en_hvd vfb vabp a vcn2 b vabn
+Xpad pad vfb b b dabn b b b b ag ag ag dabp ag ag ag ag DVDD DVSS VDD VSS gf180_cm_io__asig_out
+XSPA pa DVDD DVSS pad d2s_sp2k
+XSPB pb DVDD DVSS pad d2s_sp2k
+XCMA ag pa cap_nmos_06v0_b c_width=20u c_length=20u
+XCMB pb b cap_nmos_06v0_b c_width=20u c_length=20u
+* output-gate clamps (SA on the OP gates ag, SB on the ON gates b)
+XSA ag en_hvd DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
+XSB b en_bdp DVSS DVSS nfet_06v0 w=2u l=0.7u nf=1
+* class-AB control between ag and b, replica halves (sources on dabp / dabn, the pad's replica legs), their clamps
+XABP b vabp ag ag pfet_06v0 w=8u l=1u nf=1
+XNCA ag vcn2 nda DVSS nfet_06v0 w=8u l=1u nf=1
+XABN nda vabn b DVSS nfet_06v0 w=4u l=1u nf=1
+XRP2 vabp vabp dabp dabp pfet_06v0 w=6.5u l=1u nf=1
+XRN2 vabn vabn dabn DVSS nfet_06v0 w=3.25u l=1u nf=1
+XSABP vabp en_hvd DVDD DVDD pfet_06v0 w=1u l=0.7u nf=1
+XSABN vabn en_bdp DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
+* ADDED (5): local inverter, weak pull-down on en_hvd, pass switch
+XPIP en_bdp en_hvd DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
+XPIN en_bdp en_hvd DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
+XPDH1 en_hvd en_hvd pdh DVSS nfet_06v0 w=0.5u l=50u nf=1
+XPDH2 pdh en_hvd DVSS DVSS nfet_06v0 w=0.5u l=50u nf=1
+XPS a en_bdp ag DVDD pfet_06v0 w=8u l=0.7u nf=1
+.ends gf180mcu_IOPadDiff2Single"""
+open('gf180mcu_IOPadDiff2Single.spice', 'w').write(hdr + "\n" + cells + "\n\n" + pad + "\n")
+u = t.replace("* gf180mcu_IOPadDiff2Single: differential-in, single-ended-out class-AB pad (gain 1/2), gf180mcuD, 6 V devices.",
+              "* UNSPLIT reference (before the split of 3 Dec; the split: ../gf180mcu_IOPadDiff2Single.spice, ../d2s_slot.spice,\n"
+              "* ../d2s_sys.spice; scripts/check_split.py compares them). Do not include together with ../gf180mcu_IOPadDiff2Single.spice.\n"
+              "* gf180mcu_IOPadDiff2Single: differential-in, single-ended-out class-AB pad (gain 1/2), gf180mcuD, 6 V devices.", 1)
+open('unsplit/gf180mcu_IOPadDiff2Single.spice', 'w').write(u)
+
+# slot part
+d = open('d2s_mpdda_pd.spice').read()
+import re
+m = re.search(r'\.subckt d2s_mpdda_pd .*?\n(\+.*?)\n(.*?)\.ends d2s_mpdda_pd', d, re.S)
+par, body = m.group(1), m.group(2)
+moved = {'XSA', 'XSB', 'XABP', 'XNCA', 'XABN', 'XRP2', 'XRN2', 'XSABP', 'XSABN'}
+keep = []
+for ln in body.splitlines():
+    if ln.split() and ln.split()[0] in moved:
+        continue
+    keep.append(ln)
+body = "\n".join(keep)
+body = re.sub(r'\n\* class-AB control \(ABP / ABN\).*?(?=\nXFPL)', '\n* the copy of the class-AB control in the mirror input branch (FPL / NCL / FNL); ABP / NCA / ABN are in the pad part', body, flags=re.S)
+body = re.sub(r'\n\* upper halves.*', '', body, flags=re.S)
+par = par.replace(' wrp2=6.5u wrn2=3.25u', '')
+top = t[t.index('.subckt gf180mcu_IOPadDiff2Single'):]
+ls = [l for l in top.splitlines() if re.match(r'X(I1|I2|M\d+|IEP|IEN|PDE\d) ', l)]
+ls = [re.sub(r'\bDVDD\b', 'vdd', re.sub(r'\bDVSS\b', 'vss', re.sub(r'^(XI\d) VDD DVSS', r'\1 vdd3 vss', l))) for l in ls]
+slot = """* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* d2s_slot: SLOT PART of the split output pad (option (c), docs/migration/l2-output-pad/PARTITION_75UM.md): the level
+* shifter with its input inverters and the pull-down on en_3v3, the complement XIEP / XIEN, the bias tree, en_delay and
+* the amplifier without the devices that moved into the pad part (d2s_amp_slot). Devices and sizes as before (same
+* names). Supplies: vdd / vss = the slot's vdd_5v0 / vss_5v0 (DVDD / DVSS in d2s_sys); vdd3 = the slot's vdd_3v3 (it
+* feeds only XI1 / XI2, which sat on the pad's VDD before). en_3v3_b: port kept, not used (as before). en_bd of en_delay
+* drives nothing now (the pad part makes its own en_bdp from en_hvd).
+* Core-edge ports (to the pad part): en_hvd vfb vabp a vcn2 b vabn.
+* Includes: units.spice bias_tree_pd.spice gf180mcu_IOPadDiff2Single.spice (en_delay) and the glue std_inv_2 netlist
+.subckt d2s_amp_slot vdd vss vinp vinn vref vfb a b vbp vbn vbpc vbnc vabp vabn vcn2
+""" + par + "\n" + body.rstrip() + """
+.ends d2s_amp_slot
+
+.subckt d2s_slot vdd vss vdd3 vinp vinn vref iref en_3v3 en_3v3_b en_hvd vfb vabp a vcn2 b vabn
+* level shifter (inputs swapped: its output is en_b), XI1 / XI2 on vdd3, complement XIEP / XIEN, pull-down on en_3v3
+""" + "\n".join(ls) + """
+Xt vdd vss iref vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b bias_tree_pd
+XED en_b vbp en_hvd en_bd vdd vss en_delay
+Xd vdd vss vinp vinn vref vfb a b vbp vbn vbpc vbnc vabp vabn vcn2 d2s_amp_slot
+.ends d2s_slot
+"""
+open('d2s_slot.spice', 'w').write(slot)
+sys_ = """* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* d2s_sys: simulation wrapper of the split output pad (no layout cell): pad part + slot part with the 11 deck pins of
+* the unsplit gf180mcu_IOPadDiff2Single (unsplit/gf180mcu_IOPadDiff2Single.spice). vdd = DVDD, vss = DVSS, vdd3 = VDD;
+* en_3v3 / en_3v3_b keep their deck meaning (they enter the slot part). Flattened, it equals the unsplit pad device by
+* device plus the five ADDED devices of the pad part (scripts/check_split.py).
+* Includes: gf180mcu_IOPadDiff2Single.spice d2s_slot.spice (and theirs)
+.subckt d2s_sys DVDD DVSS VDD VSS pad vinp vinn vref iref en_3v3 en_3v3_b
+Xpad DVDD DVSS VDD VSS pad en_hvd vfb vabp a vcn2 b vabn gf180mcu_IOPadDiff2Single
+Xslot DVDD DVSS VDD vinp vinn vref iref en_3v3 en_3v3_b en_hvd vfb vabp a vcn2 b vabn d2s_slot
+.ends d2s_sys
+"""
+open('d2s_sys.spice', 'w').write(sys_)
+EOF
+sed -n '/subckt d2s_amp_slot/,/ends d2s_amp_slot/p' d2s_slot.spice; sed -n '/subckt d2s_slot /,/ends d2s_slot/p' d2s_slot.spice
+```
+
+</details>
+
+*[Wrote check_split.py (in the cloud container; 1 lines of output).]*
+
+*[Run the source-level split equivalence check (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 -I scripts/check_split.py
+```
+
+</details>
+
+*[Run two negative tests on the split checker (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys, os, shutil, tempfile
+sys.argv=['x']; sys.path.insert(0,'scripts')
+import check_split as C
+d=tempfile.mkdtemp(); 
+for f in os.listdir(C.SRC):
+    p=os.path.join(C.SRC,f)
+    if os.path.isfile(p): shutil.copy(p,d)
+os.makedirs(os.path.join(d,'unsplit')); shutil.copy(os.path.join(C.SRC,'unsplit','gf180mcu_IOPadDiff2Single.spice'),os.path.join(d,'unsplit'))
+s=open(os.path.join(d,'d2s_slot.spice')).read().replace('XCY b vbnc y vss','XCY a vbnc y vss'); open(os.path.join(d,'d2s_slot.spice'),'w').write(s)
+C.SRC=d
+common=[os.path.join(d,f) for f in ('units.spice','bias_tree_pd.spice')]
+ref=C.flatten(C.read(common+[os.path.join(d,'d2s_mpdda_pd.spice'),os.path.join(d,'unsplit','gf180mcu_IOPadDiff2Single.spice')]),'gf180mcu_IOPadDiff2Single')
+cand=C.flatten(C.read(common+[os.path.join(d,f) for f in ('gf180mcu_IOPadDiff2Single.spice','d2s_slot.spice','d2s_sys.spice')]),'d2s_sys')
+print('wrong net ->', C.compare(ref,cand,'negative 1 (XCY drain on a)'))
+C.IDENT={'Xpad.ag':'a'}
+s=open(os.path.join(d,'d2s_slot.spice')).read().replace('XCY a vbnc y vss','XCY b vbnc y vss'); open(os.path.join(d,'d2s_slot.spice'),'w').write(s)
+cand=C.flatten(C.read(common+[os.path.join(d,f) for f in ('gf180mcu_IOPadDiff2Single.spice','d2s_slot.spice','d2s_sys.spice')]),'d2s_sys')
+print('without en_bdp identification ->', C.compare(ref,cand,'negative 2'))
+EOF
+```
+
+</details>
+
+*[Created task "Split option (c): netlists, check_split, GABS numbers".  
+Created task "Split sheets: pad part, d2s_amp_slot, d2s_slot, d2s_sys + symbols".  
+Wrote sim_split.py (in the cloud container; 1 lines of output).]*
+
+*[Run the GABS reproduction on this netlist (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "DUT_FILES\|STDINV = \|PAD\b" scripts/d2s_sim.py | head -5; export PDK_ROOT=/foss/pdks PDK=gf180mcuD && timeout 3000 python3 scripts/sim_split.py 2>&1 | tail -20
+```
+
+</details>
+
+*[Find scripts that read the top netlist file (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "gf180mcu_IOPadDiff2Single.spice" scripts/*.py verification/acceptance/*.py | grep -v "check_split\|sim_split\|gen_sheets.py:.*CELLS" | head -20
+```
+
+</details>
+
+## Turn 48 — 2026-12-03 14:24
+
+**Assistant:**
+
+*[The context was compacted automatically at 14:24. The record of this turn up to that point was replaced by a summary, which is not exported; the turn continues below.]*
+
+*[Show status and how d2s_sim loads netlists (in the cloud container; 57 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short && git log --oneline -3 && sed -n 15,40p scripts/d2s_sim.py && sed -n 210,230p scripts/d2s_sim.py
+```
+
+</details>
+
+*[Find all users of the top netlist file across the repo (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -rn "DUT_FILES\|IOPadDiff2Single.spice" --include=*.py --include=*.yaml --include=*.txt --include=Makefile --include=*.sh . | grep -v "^./macros/gf180mcu_IOPadSingle2Diff" | grep -v "check_split\|sim_split.py" | head -40
+```
+
+</details>
+
+*[List files referencing the top netlist, excluding run outputs (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rln "IOPadDiff2Single.spice\|DUT_FILES" --include=*.py --include=*.yaml --include=Makefile --include=*.sh --include=*.tcl . 2>/dev/null | grep -v "_work/\|runs/\|IOPadSingle2Diff" ; ls macros/gf180mcu_IOPadDiff2Single/netlist/
+```
+
+</details>
+
+*[Inspect linc model builder and the input pad's split handling (in the cloud container; 77 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros && sed -n 1,60p gf180mcu_IOPadDiff2Single/verification/acceptance/make_model_linc.py; ls gf180mcu_IOPadSingle2Diff/netlist/source gf180mcu_IOPadSingle2Diff/netlist/source/unsplit; grep -rn "unsplit" gf180mcu_IOPadSingle2Diff/scripts/*.py gf180mcu_IOPadSingle2Diff/verification -r --include=*.py | head
+```
+
+</details>
+
+*[See how the input pad's flow uses its split cells (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && grep -rn "s2d_sys\|s2d_slot" --include=*.py --include=*.yaml --include=*.md . | grep -v "_work\|runs/" | head -20; head -30 netlist/source/gf180mcu_IOPadSingle2Diff.spice
+```
+
+</details>
+
+Status: committing the split netlists and checks, then repointing my simulation scripts to the unsplit reference, then drawing the split sheets.
+
+*[Locate top-file reads in my scripts (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && grep -n "gf180mcu_IOPadDiff2Single.spice\|SRC" scripts/powerup_ls.py scripts/gen_devices_md.py scripts/gen_tb.py | head -20; grep -n "DUT_FILES" scripts/*.py verification/acceptance/*.py
+```
+
+</details>
+
+*[Repoint simulation scripts to the unsplit top netlist (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+def sub(f, a, b, n=None):
+    t = open(f).read(); k = t.count(a)
+    assert k and (n is None or k == n), (f, a, k)
+    open(f, 'w').write(t.replace(a, b))
+U = "'unsplit/gf180mcu_IOPadDiff2Single.spice'"
+sub('scripts/d2s_sim.py', "             'gf180mcu_IOPadDiff2Single.spice']",
+    "             TOPFILE]")
+sub('scripts/d2s_sim.py', "DUT_FILES = [",
+    "# the unsplit pad (netlist/source/unsplit/): today's deck DUT until the deck switches to d2s_sys; the main\n"
+    "# gf180mcu_IOPadDiff2Single.spice is now the split's pad part (scripts/check_split.py)\nTOPFILE = " + U + "\nDUT_FILES = [", 1)
+sub('scripts/d2s_sim.py', "open(os.path.join(SRC, 'gf180mcu_IOPadDiff2Single.spice'))", "open(os.path.join(SRC, TOPFILE))", 1)
+sub('scripts/powerup_ls.py', "open(os.path.join(S.SRC, 'gf180mcu_IOPadDiff2Single.spice'))", "open(os.path.join(S.SRC, S.TOPFILE))", 1)
+sub('scripts/gen_devices_md.py', "devices('gf180mcu_IOPadDiff2Single.spice'", "devices(" + U, 4)
+sub('scripts/gen_tb.py', "G.parse('gf180mcu_IOPadDiff2Single.spice'", "G.parse(" + U, 1)
+sub('verification/acceptance/make_model_linc.py', 'open(os.path.join(SRC, "gf180mcu_IOPadDiff2Single.spice"))',
+    'open(os.path.join(SRC, "unsplit", "gf180mcu_IOPadDiff2Single.spice"))  # unsplit pad (the main file is the pad part)', 1)
+sub('scripts/sim_split.py', "    open(os.path.join(d, 'gf180mcu_IOPadDiff2Single.spice'), 'w')",
+    "    os.makedirs(os.path.join(d, 'unsplit'), exist_ok=True)   # d2s_sim reads its DUT top from TOPFILE (unsplit/)\n"
+    "    open(os.path.join(d, S.TOPFILE), 'w')", 1)
+EOF
+grep -n "G.parse\|def parse" scripts/gen_sheets.py | head -5; python3 -c "
+import sys; sys.path.insert(0,'scripts'); import d2s_sim as S, os
+print(S.DUT_FILES[-1], os.path.exists(os.path.join(S.SRC,S.TOPFILE))); print(S.fixture_loop()[:80])"
+```
+
+</details>
+
+*[Regenerate linc model, check it is unchanged, rerun split check (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 verification/acceptance/make_model_linc.py && git diff --stat verification/acceptance/models/ ; grep -n "open(\|write" scripts/gen_devices_md.py | tail -3; python3 -I scripts/check_split.py | tail -2
+```
+
+</details>
+
+My inline comment landed between `open(...)` and `.read()`; fixing that.
+
+*[Fix the misplaced comment and regenerate linc model (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "unsplit" verification/acceptance/make_model_linc.py && sed -i 's|^top = open(os.path.join(SRC, "unsplit", "gf180mcu_IOPadDiff2Single.spice"))  # unsplit pad (the main file is the pad part).read()|# the unsplit pad (the main file is the split'"'"'s pad part)\ntop = open(os.path.join(SRC, "unsplit", "gf180mcu_IOPadDiff2Single.spice")).read()|' verification/acceptance/make_model_linc.py && sed -n 30,33p verification/acceptance/make_model_linc.py && python3 verification/acceptance/make_model_linc.py && git diff --stat verification/acceptance/models/
+```
+
+</details>
+
+*[Show linc model diff (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff verification/acceptance/models/ | head -20
+```
+
+</details>
+
+*[Rerun split simulation after repointing and compare to previous results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cp verification/sim/results/split_gabs.md /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/split_gabs_prev.md && timeout 1700 python3 scripts/sim_split.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/sim_split.log 2>&1; diff /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/split_gabs_prev.md verification/sim/results/split_gabs.md && echo SAME
+```
+
+</details>
+
+Meanwhile, starting the sheets: first the unsplit copy.
+
+*[Inspect the input pad's unsplit sheet folder and my xschem folder (in the cloud container; 161 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros && ls gf180mcu_IOPadSingle2Diff/schematic/xschem_unsplit/; cat gf180mcu_IOPadSingle2Diff/schematic/xschem_unsplit/README.md gf180mcu_IOPadSingle2Diff/schematic/xschem_unsplit/xschemrc; cat gf180mcu_IOPadDiff2Single/schematic/xschem/xschemrc; ls gf180mcu_IOPadDiff2Single/schematic/xschem/
+```
+
+</details>
+
+*[Outline draw_sheets.py (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && wc -l scripts/draw_sheets.py && grep -n "^def \|^    def \|^[A-Z_]* = " scripts/draw_sheets.py
+```
+
+</details>
+
+*[Read the Sheet class, d2s_mpdda_pd, write_syms and top functions (in the cloud container; 420 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,90p scripts/draw_sheets.py && sed -n 386,715p scripts/draw_sheets.py
+```
+
+</details>
+
+*[Show slot netlist and the amplifier netlist (in the cloud container; 79 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat netlist/source/d2s_slot.spice; grep -v "^\*" netlist/source/d2s_mpdda_pd.spice
+```
+
+</details>
+
+*[Set task 7 to completed.  
+Set task 8 to in_progress.  
+Read d2s_mpdda_pd.png (in the cloud container; image shown to the assistant).]*
+
+*[Read check_sheets header and the IHP conversion helpers (in the cloud container; 100 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,40p scripts/check_sheets.py; grep -n "def " scripts/check_sheets.py; sed -n 330,386p scripts/draw_sheets.py
+```
+
+</details>
+
+Now drawing the split sheets. I'm deriving the d2s_amp_slot sheet from the d2s_mpdda_pd sheet by removing the 9 moved devices and pruning the wires left dangling.
+
+*[Find who places the top symbol and show it (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -rln "gf180mcu_IOPadDiff2Single.sym" --include=*.sch --include=*.py --include=*.yaml --include=*.txt . | grep -v "_work\|/runs/" ; cat macros/gf180mcu_IOPadDiff2Single/schematic/xschem/gf180mcu_IOPadDiff2Single.sym | head -60
+```
+
+</details>
+
+*[Check how the project top places the pad cells (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "IOPad\|s2d_\|d2s_" schematic/xschem/gf180_cm_ip__single2diff2single.sch | cut -c1-250; grep "name=" macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/gf180mcu_IOPadSingle2Diff.sym | grep "B 5"; git log --oneline -3 -- schematic/xschem/gf180_cm_ip__single2diff2single.sch
+```
+
+</details>
+
+*[Get pin geometry of the symbols used in the sheets (in the cloud container; 77 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros && grep "B 5\|^P\|subckt" gf180_cm_io/schematic/xschem/gf180_cm_io__asig_out.sym; grep -n "^.subckt" gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice; grep "B 5\|^P" gf180mcu_IOPadDiff2Single/schematic/xschem/d2s_sp2k.sym gf180mcu_IOPadDiff2Single/schematic/xschem/en_delay.sym gf180mcu_IOPadDiff2Single/schematic/xschem/bias_tree_pd.sym gf180mcu_IOPadDiff2Single/schematic/xschem/d2s_mpdda_pd.sym gf180mcu_IOPadDiff2Single/schematic/xschem/std_inv_2.sym
+```
+
+</details>
+
+*[Show the amplifier symbol (in the cloud container; 85 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/schematic/xschem && cat d2s_mpdda_pd.sym
+```
+
+</details>
+
+*[Locate symbol libraries for pin geometry (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls $PDK_ROOT/gf180mcuD/libs.tech/xschem/symbols/nfet_06v0.sym; find / -path /proc -prune -o -name lab_pin.sym -print 2>/dev/null | head -3; grep "B 5" $PDK_ROOT/gf180mcuD/libs.tech/xschem/symbols/nfet_06v0.sym $PDK_ROOT/gf180mcuD/libs.tech/xschem/symbols/pfet_06v0.sym; echo $PDK_ROOT
+```
+
+</details>
+
+*[Check the split simulation rerun result (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/b3d3lrjal.output; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/sim_split.log
+```
+
+</details>
+
+The split simulation gives the same numbers after repointing. Committing and pushing the netlist part of the split now; sheets come next.
+
+*[Commit and push the split netlists and checks (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/netlist/source macros/gf180mcu_IOPadDiff2Single/scripts/check_split.py macros/gf180mcu_IOPadDiff2Single/scripts/sim_split.py macros/gf180mcu_IOPadDiff2Single/scripts/d2s_sim.py macros/gf180mcu_IOPadDiff2Single/scripts/powerup_ls.py macros/gf180mcu_IOPadDiff2Single/scripts/gen_devices_md.py macros/gf180mcu_IOPadDiff2Single/scripts/gen_tb.py macros/gf180mcu_IOPadDiff2Single/verification/acceptance/make_model_linc.py macros/gf180mcu_IOPadDiff2Single/verification/acceptance/models macros/gf180mcu_IOPadDiff2Single/verification/sim/results/split_gabs.md && git status --short | head && git commit -q -m "g2-output-pad: split option (c) netlists: pad part, d2s_slot, d2s_sys; check_split (0 mismatches, 5 ADDED), sim_split (GABS rows reproduced)
+
+The main gf180mcu_IOPadDiff2Single.spice is now the pad part (output stage, CMA/CMB with the 2 kOhm stages,
+SA SB ABP NCA ABN RP2 RN2 SABP SABN, plus XPIP XPIN XPDH1 XPDH2 XPS). The unsplit pad is in netlist/source/unsplit/.
+d2s_sim, powerup_ls, gen_devices_md, gen_tb and make_model_linc read the unsplit file, the deck DUT until it switches
+to d2s_sys. The linc model changed in comments only.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && for i in 1 2 3; do git push -q -u origin claude/g2-output-pad && break || sleep 5; done; git log --oneline -1
+```
+
+</details>
+
+*[Check what netlist the acceptance deck uses for the design model (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "source\|\.spice\|netlist" scripts/acceptance/run_deck.py | head -40; ls macros/gf180mcu_IOPadDiff2Single/verification/acceptance/
+```
+
+</details>
+
+*[Check how the input pad deck handles the split DUT (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros && grep -rln "s2d_sys\|design-top" gf180mcu_IOPadSingle2Diff/verification gf180mcu_IOPadSingle2Diff/testbenches ../docs 2>/dev/null | grep -v "_work\|runs/" | head; grep -rn "gf180mcu_IOPadDiff2Single" gf180mcu_IOPadDiff2Single/verification/acceptance/templates/*.sch 2>/dev/null | head -3; ls gf180mcu_IOPadDiff2Single/verification/acceptance/templates | head
+```
+
+</details>
+
+*[Read g1-test-decks' preparation note for the d2s_sys deck (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && sed -n 1,200p docs/migration/g1-test-decks/D2S_SYS_PREP.md | head -80
+```
+
+</details>
+
+*[Read gen_sheets CELLS and check_sheets main (in the cloud container; 105 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && sed -n 15,60p scripts/gen_sheets.py; sed -n 46,140p scripts/check_sheets.py
+```
+
+</details>
+
+Writing the split sheet functions now (pad part, d2s_amp_slot, d2s_slot, d2s_sys, symbols, unsplit copy).
+
+*[Locate edit points and view the input pad-part symbol style (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "s.save('d2s_mpdda_pd')\|^def d2s_mpdda_pd\|^def top\|s.save('gf180mcu_IOPadDiff2Single')\|    def save" scripts/draw_sheets.py && cat ../gf180mcu_IOPadSingle2Diff/schematic/xschem/gf180mcu_IOPadSingle2Diff.sym | head -30
+```
+
+</details>
+
+*[Parametrize the amplifier and save functions (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+f = 'scripts/draw_sheets.py'
+t = open(f).read()
+def sub(a, b, n=1):
+    global t
+    assert t.count(a) == n, (a, t.count(a))
+    t = t.replace(a, b)
+sub("def d2s_mpdda_pd():", "def d2s_mpdda_pd(save=True):")
+sub("    s.save('d2s_mpdda_pd')\n", "    if save:\n        s.save('d2s_mpdda_pd')\n    return s\n")
+sub("    def save(self, cell):\n", "    def save(self, cell, out=None):\n")
+sub("        open(os.path.join(OUT, cell + '.sch'), 'w')", "        open(os.path.join(out or OUT, cell + '.sch'), 'w')")
+open(f, 'w').write(t)
+EOF
+sed -n 513,530p scripts/draw_sheets.py
+```
+
+</details>
+
+*[Add the split mode to the top-sheet function (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+f = 'scripts/draw_sheets.py'
+t = open(f).read()
+def sub(a, b, n=1):
+    global t
+    assert t.count(a) == n, (a, t.count(a))
+    t = t.replace(a, b)
+sub('''def top():
+    """The pad (IHP''', '''def top(split=False):
+    """split=False: the UNSPLIT pad, written to schematic/xschem_unsplit (netlist/source/unsplit/); split=True: the slot
+    part d2s_slot (the same drawing without the pad cell and the devices that moved into the pad part; supplies renamed
+    DVDD -> vdd, DVSS -> vss, VDD -> vdd3), written to schematic/xschem.
+
+    The pad (IHP''')
+sub("""               'OPEN (owner decision): a weak keeper on ls_s1n (pfet 0.5 / 50 um from DVDD) would also disable the pad on a VDD loss and on the extracted layout',
+               '(verification/sim/results/POWERUP_LS.md); it is not in this netlist.',
+               SRC % ('gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single')])
+    s.top = -1060
+""", """               'DECIDED (owner, 2026-12-03): no keepers. Operating rule instead: enable 0 while the supplies change; vdd_3v3 (VDD) on before vdd_5v0 (DVDD), DVDD off before VDD',
+               '(verification/sim/results/POWERUP_LS.md: without a keeper ls_s1n can be left undriven when VDD is lost first).',
+               SRC % ('unsplit/gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single')])
+    if split:
+        s = Sheet('d2s_slot: SLOT PART of the split output pad (option (c)): enable, level shifter, bias tree, en_delay, amplifier d2s_amp_slot',
+                  ['Everything of the unsplit pad (schematic/xschem_unsplit) except the pad part: the pad cell, CMA / CMB with XSPA / XSPB, SA SB ABP NCA ABN RP2 RN2 SABP SABN.',
+                   'Supplies: vdd / vss = the slot\\'s vdd_5v0 / vss_5v0 (DVDD / DVSS in d2s_sys), vdd3 = vdd_3v3 (only XI1 / XI2, on the pad\\'s VDD before the split).',
+                   'Enable (top left): XPDE1 / XPDE2 pull en_3v3 down (disabled when low or floating; en_3v3_b is a port, not used inside). XI1 / XI2 (std_inv_2) feed the level shifter',
+                   '(XM1 .. XM10, inputs SWAPPED: its output is en_b, its power-up state with vdd3 off means disabled). XIEP / XIEN make en_hv; XED (en_delay) makes en_hvd (to the pad part).',
+                   'en_bd of XED drives nothing now (the pad part makes its own en_bdp = not en_hvd). No keepers (owner, 2026-12-03): enable 0 while the supplies change,',
+                   'vdd_3v3 on before vdd_5v0, vdd_5v0 off before vdd_3v3. Core-edge outputs (right) to the pad part: en_hvd vfb vabp a vcn2 b vabn (vfb comes back from the pad).',
+                   SRC % ('d2s_slot.spice', 'd2s_slot')])
+    s.top = -1060
+""")
+sub("""    s.pin('iopin', 60, 20, 'VSS', 1)
+    s.pin('iopin', 60, 60, 'DVSS', 1)
+    s.pin('iopin', 2700, -420, 'pad')
+    s.w((60, -1000), (2320, -1000), net='DVDD')
+    s.w((60, -960), (520, -960), net='VDD')
+    s.w((60, 60), (2320, 60), net='DVSS')
+    s.w((60, 20), (120, 20), net='VSS')
+    s.lab(120, 20, 'VSS', 1)
+""", """    s.pin('iopin', 60, 60, 'DVSS', 1)
+    s.w((60, -1000), (1600 if split else 2320, -1000), net='DVDD')
+    s.w((60, -960), (520, -960), net='VDD')
+    s.w((60, 60), (1340 if split else 2320, 60), net='DVSS')
+    if not split:
+        s.pin('iopin', 60, 20, 'VSS', 1)
+        s.pin('iopin', 2700, -420, 'pad')
+        s.w((60, 20), (120, 20), net='VSS')
+        s.lab(120, 20, 'VSS', 1)
+""")
+sub("""    s.w((1420, -570), (1470, -570), (1470, -460), (1520, -460), net='en_hvd')
+    s.w((1420, -550), (1450, -550), (1450, -440), (1520, -440), net='en_bd')
+    s.lab(1490, -460, 'en_hvd', 1, wire=True)
+    s.lab(1490, -440, 'en_bd', 1, wire=True)
+    # ---- amplifier Xd (d2s_mpdda_pd)
+    s.inst('d2s_mpdda_pd', 'Xd', 1700, -400)
+""", """    if split:   # en_hvd to the pad part; en_bd drives nothing (the pad part makes en_bdp)
+        s.w((1420, -570), (2100, -570), net='en_hvd')
+        s.pin('opin', 2100, -570, 'en_hvd')
+        s.w((1420, -550), (1460, -550), net='en_bd')
+        s.lab(1460, -550, 'en_bd', 1)
+    else:
+        s.w((1420, -570), (1470, -570), (1470, -460), (1520, -460), net='en_hvd')
+        s.w((1420, -550), (1450, -550), (1450, -440), (1520, -440), net='en_bd')
+        s.lab(1490, -460, 'en_hvd', 1, wire=True)
+        s.lab(1490, -440, 'en_bd', 1, wire=True)
+    # ---- amplifier Xd (d2s_mpdda_pd; split: d2s_amp_slot, the same symbol without the moved devices' pins)
+    s.inst('d2s_amp_slot' if split else 'd2s_mpdda_pd', 'Xd', 1700, -400)
+""")
+sub("""    s.lab(1520, -380, 'en_hv', 0)
+    s.lab(1520, -340, 'en_b', 0)
+    s.w((1600, -500), (1600, -1000), net='DVDD')
+    s.w((1820, -500), (1820, -1000), net='DVDD')
+    s.w((1580, -300), (1580, -280), net='DVSS')
+    s.lab(1580, -280, 'DVSS', 1)
+    s.w((1800, -300), (1800, -280), net='DVSS')
+    s.lab(1800, -280, 'DVSS', 1)
+""", """    s.w((1600, -500), (1600, -1000), net='DVDD')
+    s.w((1580, -300), (1580, -280), net='DVSS')
+    s.lab(1580, -280, 'DVSS', 1)
+    if not split:
+        s.lab(1520, -380, 'en_hv', 0)
+        s.lab(1520, -340, 'en_b', 0)
+        s.w((1820, -500), (1820, -1000), net='DVDD')
+        s.w((1800, -300), (1800, -280), net='DVSS')
+        s.lab(1800, -280, 'DVSS', 1)
+""")
+sub("""    for y, n in ((-170, 'vbp'), (-150, 'vbpc'), (-130, 'vabp'), (-110, 'vabn'), (-90, 'vbnc'), (-70, 'vbn'), (-50, 'vcn2')):
+        s.lab(1560, y, n, 1, wire=True)
+""", """    for y, n in ((-170, 'vbp'), (-150, 'vbpc'), (-130, 'vabp'), (-110, 'vabn'), (-90, 'vbnc'), (-70, 'vbn'), (-50, 'vcn2')):
+        s.lab(1560, y, n, 1, wire=True)
+    if split:   # core-edge outputs to the pad part (right edge); vfb comes back from the pad
+        for (x, y, n) in ((1680, -130, 'vabp'), (1720, -110, 'vabn'), (1700, -50, 'vcn2')):
+            s.w((x, y), (2100, y), net=n)
+            s.pin('opin', 2100, y, n)
+        for y, n, k in ((-440, 'a', 'opin'), (-400, 'vfb', 'ipin'), (-360, 'b', 'opin')):
+            s.w((1880, y), (2100, y), net=n)
+            s.pin(k, 2100, y, n, 1 if k == 'ipin' else 0)
+        import re
+        ren = {'DVDD': 'vdd', 'DVSS': 'vss', 'VDD': 'vdd3'}
+        s.o = [re.sub(r'\\blab=(DVDD|DVSS|VDD)(?=[ }])', lambda m: 'lab=' + ren[m.group(1)], l) for l in s.o]
+        s.o = [re.sub(r'(\\{devices/iopin\\.sym\\} 60 -?\\d+ 0 1 \\{name=p\\d+ lab=)(vdd3?|vss)\\}', r'\\1\\2}', l) for l in s.o]
+        s.save('d2s_slot')
+        return
+""")
+sub("""    s.save('gf180mcu_IOPadDiff2Single')
+""", """    s.save('gf180mcu_IOPadDiff2Single', UNSPLIT)
+""")
+open(f, 'w').write(t)
+EOF
+grep -n "^UNSPLIT\|UNSPLIT" scripts/draw_sheets.py | head
+```
+
+</details>
+
+*[Remove a no-op line (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+f = 'scripts/draw_sheets.py'
+t = open(f).read()
+a = """        s.o = [re.sub(r'(\\{devices/iopin\\.sym\\} 60 -?\\d+ 0 1 \\{name=p\\d+ lab=)(vdd3?|vss)\\}', r'\\1\\2}', l) for l in s.o]\n"""
+assert t.count(a) == 1
+t = t.replace(a, '')
+open(f, 'w').write(t)
+EOF
+grep -n "^CELLS" scripts/draw_sheets.py
+```
+
+</details>
+
+*[Add split drawing functions to draw_sheets.py (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/split_block.py <<'EOF'
+# ---------------------------------------------------------------------------------------------------------------------
+# The split (option (c), coordinator GO 2026-12-03; docs/migration/l2-output-pad/PARTITION_75UM.md): pad part
+# gf180mcu_IOPadDiff2Single (the cell in the 75 um pad frame), slot part d2s_slot (with d2s_amp_slot), wrapper d2s_sys.
+# The unsplit pad sheet and symbol are kept in schematic/xschem_unsplit (top(), netlist/source/unsplit/).
+UNSPLIT = os.path.join(os.path.dirname(OUT.rstrip('/')), 'xschem_unsplit')
+SYMLIB = [OUT, os.path.join(G.MAC, '..', 'gf180_cm_io', 'schematic', 'xschem'),
+          os.path.join(os.environ.get('PDK_ROOT', '/foss/pdks'), 'gf180mcuD', 'libs.tech', 'xschem'),
+          '/foss/tools/xschem/share/xschem/xschem_library']
+
+
+def sym_pins(ref):
+    """Pin centres of a symbol (by its reference as written in the sheet)."""
+    import re
+    for d in SYMLIB:
+        f = os.path.join(d, ref)
+        if os.path.exists(f):
+            return [((float(a) + float(c)) / 2, (float(b) + float(e)) / 2)
+                    for a, b, c, e in re.findall(r'^B 5 (\S+) (\S+) (\S+) (\S+) \{', open(f).read(), re.M)]
+    raise SystemExit('symbol not found: ' + ref)
+
+
+def place(x0, y0, rot, flip, px, py):
+    """xschem's placement of a symbol point: mirror x (flip), then rotate by rot x 90 degrees."""
+    if flip:
+        px = -px
+    rx, ry = [(px, py), (-py, px), (-px, -py), (py, -px)][rot]
+    return (round(x0 + rx), round(y0 + ry))
+
+
+def prune(s, drop_inst, drop_nets):
+    """Remove the instances named in drop_inst, the pins / labels of drop_nets, then the wires left dangling: a wire end
+    that touches no pin of a remaining device or port, no other wire end and no other wire is cut back to the last point
+    where something attaches (removed if nothing does); repeated until stable. Labels left off every wire go too."""
+    import re
+    head, body = s.o[:6], s.o[6:]
+    insts, wires, other = [], [], []
+    for l in body:
+        m = re.match(r'^C \{([^}]*)\} (\S+) (\S+) (\d) (\d) \{(.*)\}$', l)
+        if m:
+            props = m.group(6)
+            name = re.search(r'name=(\S+)', props).group(1)
+            lab = re.search(r'lab=([^ }]+)', props)
+            lab = lab.group(1) if lab else None
+            if name in drop_inst or (lab is not None and lab in drop_nets):
+                continue
+            pins = [place(float(m.group(2)), float(m.group(3)), int(m.group(4)), int(m.group(5)), px, py)
+                    for px, py in sym_pins(m.group(1))]
+            insts.append((l, m.group(1).startswith('devices/lab_'), pins))
+            continue
+        m = re.match(r'^N (\S+) (\S+) (\S+) (\S+) \{lab=([^}]*)\}$', l)
+        if m:
+            if m.group(5) in drop_nets:
+                continue
+            wires.append([(round(float(m.group(1))), round(float(m.group(2)))), (round(float(m.group(3))), round(float(m.group(4)))), m.group(5)])
+            continue
+        other.append(l)
+    anchors = {p for l, islab, pins in insts if not islab for p in pins}
+
+    def on(p, w):   # p strictly inside segment w
+        (x1, y1), (x2, y2) = w[0], w[1]
+        return (x1 == x2 == p[0] and min(y1, y2) < p[1] < max(y1, y2)) or (y1 == y2 == p[1] and min(x1, x2) < p[0] < max(x1, x2))
+
+    changed = True
+    while changed:
+        changed = False
+        for w in list(wires):
+            for k in (0, 1):
+                p, q = w[k], w[1 - k]
+                others = [v for v in wires if v is not w]
+                if p in anchors or any(p in v[:2] or on(p, v) for v in others):
+                    continue
+                # cut back to the attachment point nearest to p (anchors, other wire ends on w)
+                pts = [a for a in anchors if on(a, w)] + [e for v in others for e in v[:2] if on(e, w)]
+                if pts:
+                    w[k] = min(pts, key=lambda a: abs(a[0] - p[0]) + abs(a[1] - p[1]))
+                else:
+                    wires.remove(w)
+                changed = True
+                break
+            if changed:
+                break
+    keep = []
+    for l, islab, pins in insts:
+        if islab and not any(pins[0] in w[:2] or on(pins[0], w) for w in wires) and pins[0] not in anchors:
+            continue
+        keep.append(l)
+    s.o = head + other + keep + ['N %d %d %d %d {lab=%s}' % (w[0][0], w[0][1], w[1][0], w[1][1], w[2]) for w in wires]
+    return s
+
+
+MOVED = ('SA', 'SB', 'ABP', 'NCA', 'ABN', 'RP2', 'RN2', 'SABP', 'SABN')
+
+
+def d2s_amp_slot():
+    """d2s_mpdda_pd as drawn, without the nine devices that moved into the pad part and their wires (pruned)."""
+    s = d2s_mpdda_pd(save=False)
+    s.title = 'd2s_amp_slot: the amplifier in the slot (split, option (c)): d2s_mpdda_pd without the devices that moved into the pad part'
+    s.notes = ['[1] units A: vinp - vref, B: vref - vinn, C1 = C2: vref - vfb -> with vfb on the pad: pad - vref = (vinp - vinn) / 2.',
+               '[2] fold: sinks SX / SY (vbn), cascodes CX / CY (vbnc); CY drives b. [3] mirror PL / PCL -> PR / PCR, PCR drives a (cascode gates vbpc).',
+               '[5] FPL / NCL / FNL: the copy of the class-AB control in the mirror input branch (vabp, vcn2, vabn).',
+               'Moved into the pad part (gf180mcu_IOPadDiff2Single): ABP NCA ABN (class-AB control between a and b), RP2 RN2 (replica halves), SA SB SABP SABN (clamps).',
+               'Placement and wires: those of d2s_mpdda_pd.sch (scripts/draw_sheets.py prune()); a / b / vabp / vabn / vcn2 are ports to the pad part.',
+               SRC % ('d2s_slot.spice', 'd2s_amp_slot')]
+    prune(s, set(MOVED), {'vddo', 'vsso', 'dabp', 'dabn', 'en_hv', 'en_b', 'en_hvd', 'en_bd', 'nda'})
+    s.save('d2s_amp_slot')
+
+
+def padpart():
+    """The pad part: the pad cell with CMA / CMB and their 2 kOhm stages (right, as in the unsplit sheet), the class-AB
+    control ABP / NCA / ABN between the gate rails ag (top) and b (bottom), the clamps SA / SB, the replica halves RP2 /
+    RN2 with their clamps SABP / SABN (left), and the five ADDED devices (XPIP / XPIN, XPDH1 / XPDH2, XPS)."""
+    s = Sheet('gf180mcu_IOPadDiff2Single (split, option (c)): the PAD PART, in the 75 x 350 um pad frame (gf180_cm_io__asig_out)',
+              ['Pad cell Xpad (10 PMOS fingers on ag, 6 NMOS fingers on b, replica legs prep -> dabp / nrep -> dabn, pad resistors and diodes; ana = vfb, back to the slot).',
+               'CMA ag -> pa and CMB pb -> b (cap_nmos_06v0_b 20u x 20u) behind the 2 kOhm stages XSPA / XSPB. Class-AB control ABP (vabp) / NCA (vcn2) + ABN (vabn) between ag and b;',
+               'RP2 / RN2: upper halves of the class-AB diode stacks (on the replica legs). Clamps: SA ag -> DVDD and SABP vabp -> DVDD on en_hvd; SB b -> DVSS and SABN vabn -> DVSS on en_bdp.',
+               'ADDED by the split (5 devices; remove them to undo it, G7 alternative): XPIP / XPIN (2 / 1 um) make en_bdp = not en_hvd locally (was en_bd of en_delay);',
+               'XPDH1 / XPDH2 (0.5 / 50 um, in series) pull en_hvd low while the slot is unpowered; XPS (8 / 0.7 um, gate en_bdp, body DVDD) passes a (slot) -> ag (OP gates), open when disabled.',
+               'Without them: ag = a, SB / SABN gates on en_bd (a port again). scripts/check_split.py: d2s_sys = the unsplit pad + exactly these five.',
+               'No keepers (owner, 2026-12-03): enable 0 while the supplies change; vdd_3v3 on before vdd_5v0, vdd_5v0 off before vdd_3v3. Core-edge pins at pad x 26 .. 56 um: en_hvd vfb vabp a vcn2 b vabn.',
+               SRC % ('gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single')])
+    s.top = -1060
+    N, P = 'nfet_06v0', 'pfet_06v0'
+    # ---- ports: supplies, the core-edge pins (left, in the pad-edge order), pad (right)
+    s.pin('iopin', 60, -1000, 'DVDD', 1)
+    s.pin('iopin', 60, -960, 'VDD', 1)
+    for y, n in ((-880, 'en_hvd'), (-840, 'vfb'), (-800, 'vabp'), (-760, 'a'), (-720, 'vcn2'), (-680, 'b'), (-640, 'vabn')):
+        s.pin('iopin' if n == 'vfb' else 'ipin', 60, y, n, 1 if n == 'vfb' else 0)
+    s.pin('iopin', 60, 20, 'VSS', 1)
+    s.pin('iopin', 60, 60, 'DVSS', 1)
+    s.pin('iopin', 2700, -420, 'pad')
+    s.w((60, -1000), (2320, -1000), net='DVDD')
+    s.w((60, 60), (2320, 60), net='DVSS')
+    s.w((60, -960), (120, -960), net='VDD')
+    s.lab(120, -960, 'VDD', 1)
+    s.w((60, 20), (120, 20), net='VSS')
+    s.lab(120, 20, 'VSS', 1)
+    s.w((60, -840), (120, -840), net='vfb')
+    s.lab(120, -840, 'vfb', 1)
+    s.w((60, -880), (1620, -880), (1620, -830), net='en_hvd')
+    s.w((60, -800), (300, -800), (300, -380), (1280, -380), net='vabp')
+    s.w((60, -760), (840, -760), (840, -560), (910, -560), net='a')
+    s.w((60, -720), (1460, -720), (1460, -460), (1480, -460), net='vcn2')
+    s.w((60, -680), (1000, -680), (1000, -200), (2040, -200), (2040, -470), (2120, -470), net='b')
+    s.w((60, -640), (260, -640), (260, -320), (1480, -320), net='vabn')
+    s.lab(1100, -380, 'vabp', 1, wire=True)
+    s.lab(1100, -320, 'vabn', 1, wire=True)
+    s.lab(1240, -720, 'vcn2', 1, wire=True)
+    s.lab(1200, -200, 'b', 1, wire=True)
+    # ---- replica halves and their clamps (left): RP2 / SABP on vabp, RN2 / SABN on vabn
+    s.mos('RP2', P, 400, -460, W='6.5u', L='1u')
+    s.w((420, -430), (420, -380), net='vabp')
+    s.w((380, -460), (360, -460), (360, -410), (420, -410), net='vabp')
+    s.w((420, -490), (420, -520), net='dabp')
+    s.lab(420, -520, 'dabp', 1)
+    s.w((420, -460), (450, -460), (450, -505), (420, -505), net='dabp')
+    s.mos('SABP', P, 520, -460, W='1u', L='0.7u')
+    s.w((540, -430), (540, -380), net='vabp')
+    s.w((540, -490), (540, -520), net='DVDD')
+    s.lab(540, -520, 'DVDD', 1)
+    s.w((540, -460), (570, -460), (570, -505), (540, -505), net='DVDD')
+    s.w((500, -460), (480, -460), (480, -880), net='en_hvd')
+    s.mos('RN2', N, 400, -260, W='3.25u', L='1u')
+    s.w((420, -290), (420, -320), net='vabn')
+    s.w((380, -260), (360, -260), (360, -305), (420, -305), net='vabn')
+    s.w((420, -230), (420, -200), net='dabn')
+    s.lab(420, -200, 'dabn', 1)
+    s.w((420, -260), (450, -260), net='DVSS')
+    s.lab(450, -260, 'DVSS', 1)
+    s.mos('SABN', N, 520, -260, W='1u', L='0.7u')
+    s.w((540, -290), (540, -320), net='vabn')
+    s.w((540, -230), (540, -200), (570, -200), net='DVSS')
+    s.w((540, -260), (570, -260), (570, -200), net='DVSS')
+    s.lab(570, -200, 'DVSS', 1)
+    s.w((500, -260), (480, -260), (480, -140), net='en_bdp')
+    # ---- ADDED: XPIP / XPIN (en_bdp = not en_hvd), XPS (a -> ag, gate en_bdp), XPDH1 / XPDH2 (pull-down on en_hvd)
+    s.text('ADDED (split): XPIP / XPIN, XPS', 700, -700, 0.3)
+    s.mos('PIP', P, 760, -600, W='2u', L='0.7u')
+    s.mos('PIN', N, 760, -480, W='1u', L='0.7u')
+    s.w((780, -630), (780, -660), net='DVDD')
+    s.lab(780, -660, 'DVDD', 1)
+    s.w((780, -600), (810, -600), (810, -650), (780, -650), net='DVDD')
+    s.w((780, -450), (780, -420), net='DVSS')
+    s.lab(780, -420, 'DVSS', 1)
+    s.w((780, -480), (810, -480), (810, -430), (780, -430), net='DVSS')
+    s.w((740, -600), (720, -600), (720, -480), (740, -480), net='en_hvd')
+    s.w((720, -880), (720, -600), net='en_hvd')
+    s.w((780, -570), (780, -510), net='en_bdp')
+    s.w((780, -540), (860, -540), (860, -140), net='en_bdp')
+    s.lab(860, -260, 'en_bdp', 1, wire=True)
+    s.w((860, -500), (940, -500), (940, -520), net='en_bdp')
+    s.w((480, -140), (1680, -140), net='en_bdp')
+    s.mos('PS', P, 940, -540, rot=1, flip=1, W='8u', L='0.7u')
+    s.w((940, -560), (940, -600), net='DVDD')
+    s.lab(940, -600, 'DVDD', 1)
+    s.text('ADDED (split): XPDH1 / XPDH2', 1580, -940, 0.3)
+    s.mos('PDH1', N, 1600, -800, W='0.5u', L='50u')
+    s.mos('PDH2', N, 1600, -680, W='0.5u', L='50u')
+    s.w((1580, -800), (1560, -800), (1560, -850), (1620, -850), net='en_hvd')
+    s.w((1580, -680), (1560, -680), (1560, -800), net='en_hvd')
+    s.w((1620, -770), (1620, -710), net='pdh')
+    s.lab(1620, -740, 'pdh', 1, wire=True)
+    s.w((1620, -650), (1620, -620), (1650, -620), net='DVSS')
+    s.w((1620, -800), (1650, -800), (1650, -620), net='DVSS')
+    s.w((1620, -680), (1650, -680), net='DVSS')
+    s.lab(1650, -620, 'DVSS', 1)
+    # ---- class-AB control and clamps between the gate rails ag (y -560) and b (y -200)
+    s.w((970, -560), (2060, -560), (2060, -310), (2120, -310), net='ag')
+    s.lab(1200, -560, 'ag', 1, wire=True)
+    s.mos('SA', P, 1100, -640, W='2u', L='0.7u')
+    s.w((1120, -610), (1120, -560), net='ag')
+    s.w((1120, -670), (1120, -700), net='DVDD')
+    s.lab(1120, -700, 'DVDD', 1)
+    s.w((1120, -640), (1150, -640), (1150, -690), (1120, -690), net='DVDD')
+    s.w((1080, -640), (1060, -640), (1060, -880), net='en_hvd')
+    s.mos('ABP', P, 1300, -380, W='8u', L='1u')
+    s.w((1320, -410), (1320, -560), net='ag')
+    s.w((1320, -380), (1350, -380), (1350, -470), (1320, -470), net='ag')
+    s.w((1320, -350), (1320, -200), net='b')
+    s.mos('NCA', N, 1500, -460, W='8u', L='1u')
+    s.w((1520, -490), (1520, -560), net='ag')
+    s.w((1520, -430), (1520, -350), net='nda')
+    s.lab(1520, -390, 'nda', 1, wire=True)
+    s.w((1520, -460), (1550, -460), net='DVSS')
+    s.lab(1550, -460, 'DVSS', 1)
+    s.mos('ABN', N, 1500, -320, W='4u', L='1u')
+    s.w((1520, -290), (1520, -200), net='b')
+    s.w((1520, -320), (1550, -320), net='DVSS')
+    s.lab(1550, -320, 'DVSS', 1)
+    s.mos('SB', N, 1700, -140, W='2u', L='0.7u')
+    s.w((1720, -170), (1720, -200), net='b')
+    s.w((1720, -110), (1720, 60), net='DVSS')
+    s.w((1720, -140), (1750, -140), (1750, -90), (1720, -90), net='DVSS')
+    # ---- output stage: the pad cell Xpad; gate buses b (ng*) and ag (pg*) on its left (as in the unsplit sheet)
+    s.inst('gf180_cm_io__asig_out', 'Xpad', 2300, -400)
+    for y in (-540, -520, -480, -460, -440, -420):
+        s.w((2160, y), (2120, y), net='b')
+    for y in (-400, -380, -360, -320, -300, -280, -260):
+        s.w((2160, y), (2120, y), net='ag')
+    s.w((2120, -760), (2120, -420), net='b')
+    s.w((2120, -400), (2120, -40), net='ag')
+    s.w((2160, -500), (2080, -500), net='dabn')
+    s.lab(2080, -500, 'dabn', 0)
+    s.w((2160, -340), (2080, -340), net='dabp')
+    s.lab(2080, -340, 'dabp', 0)
+    s.w((2440, -380), (2480, -380), net='vfb')
+    s.lab(2480, -380, 'vfb', 1)
+    s.w((2260, -580), (2260, -600), net='DVDD')
+    s.lab(2260, -600, 'DVDD', 0)
+    s.w((2340, -580), (2340, -600), net='VDD')
+    s.lab(2340, -600, 'VDD', 1)
+    s.w((2260, -220), (2260, -200), net='DVSS')
+    s.lab(2260, -200, 'DVSS', 0)
+    s.w((2340, -220), (2340, -200), net='VSS')
+    s.lab(2340, -200, 'VSS', 1)
+    # ---- pad trunk, Miller capacitors behind their 2 kOhm stages (CMB on b above, CMA on ag below)
+    s.w((2440, -420), (2500, -420), net='pad')
+    s.w((2500, -420), (2700, -420), net='pad')
+    s.w((2500, -760), (2500, -40), net='pad')
+    s.cap('CMB', 2200, -760, 1, 0, W='20u', L='20u')
+    s.w((2120, -760), (2170, -760), net='b')
+    s.inst('d2s_sp2k', 'XSPB', 2320, -760, 0, 1)
+    s.w((2230, -760), (2240, -760), net='pb')
+    s.lab(2240, -760, 'pb', 0, wire=True)
+    s.w((2400, -760), (2500, -760), net='pad')
+    s.w((2320, -840), (2320, -1000), net='DVDD')
+    s.w((2320, -680), (2320, -660), net='DVSS')
+    s.lab(2320, -660, 'DVSS', 1)
+    s.cap('CMA', 2200, -40, 3, 0, W='20u', L='20u')
+    s.w((2120, -40), (2170, -40), net='ag')
+    s.inst('d2s_sp2k', 'XSPA', 2320, -40, 0, 1)
+    s.w((2230, -40), (2240, -40), net='pa')
+    s.lab(2240, -40, 'pa', 0, wire=True)
+    s.w((2400, -40), (2500, -40), net='pad')
+    s.w((2320, -120), (2320, -140), net='DVDD')
+    s.lab(2320, -140, 'DVDD', 1)
+    s.w((2320, 40), (2320, 60), net='DVSS')
+    s.save('gf180mcu_IOPadDiff2Single')
+
+
+def d2s_slot():
+    top(split=True)
+
+
+def d2s_sys():
+    """The wrapper: slot part Xslot (left) and pad part Xpad (right), the seven core-edge nets straight across; the 11
+    pins of the unsplit pad (the deck DUT)."""
+    s = Sheet('d2s_sys: the split output pad = slot part d2s_slot (Xslot) + pad part gf180mcu_IOPadDiff2Single (Xpad), the 11 pins of the unsplit pad',
+              ['For simulation and the deck only (the project top places the two parts itself: Xpad in the pad frame, Xslot = XD2S in slot_16).',
+               'Pins as the unsplit gf180mcu_IOPadDiff2Single (same symbol geometry): DVDD / DVSS = vdd_5v0 / vss_5v0 (slot vdd / vss), VDD = vdd_3v3 (slot vdd3), en_3v3 / en_3v3_b as in the deck.',
+               'scripts/check_split.py --sheet: flattened d2s_sys = the unsplit pad + the five devices the split adds (XPIP XPIN XPDH1 XPDH2 XPS in Xpad).',
+               SRC % ('d2s_sys.spice', 'd2s_sys')])
+    s.top = -360
+    s.inst('d2s_slot', 'Xslot', 400, 0)
+    s.inst('gf180mcu_IOPadDiff2Single', 'Xpad', 840, 0, 0, 0)
+    for i, n in enumerate(('en_hvd', 'vfb', 'vabp', 'a', 'vcn2', 'b', 'vabn')):
+        y = -120 + 40 * i
+        s.w((580, y), (660, y), net=n)
+        s.lab(620, y, n, 1, wire=True)
+    for i, n in enumerate(('vinp', 'vinn', 'vref', 'iref', 'en_3v3', 'en_3v3_b')):
+        y = -100 + 40 * i
+        s.pin('ipin' if n != 'iref' else 'iopin', 60, y, n, 0 if n != 'iref' else 1)
+        s.w((60, y), (220, y), net=n)
+    s.pin('iopin', 60, -300, 'DVDD', 1)
+    s.pin('iopin', 60, -260, 'VDD', 1)
+    s.pin('iopin', 60, 260, 'DVSS', 1)
+    s.pin('iopin', 60, 300, 'VSS', 1)
+    s.pin('iopin', 1160, 0, 'pad')
+    s.w((60, -300), (800, -300), (800, -180), net='DVDD')
+    s.w((360, -300), (360, -180), net='DVDD')
+    s.w((60, -260), (440, -260), (440, -180), net='VDD')
+    s.w((440, -260), (880, -260), (880, -180), net='VDD')
+    s.w((60, 260), (800, 260), (800, 180), net='DVSS')
+    s.w((360, 260), (360, 180), net='DVSS')
+    s.w((60, 300), (880, 300), (880, 180), net='VSS')
+    s.w((1020, 0), (1160, 0), net='pad')
+    s.save('d2s_sys')
+
+
+def box_sym(cell, fn, box, pins, notes=()):
+    """A block symbol: pins (name -> (x, y, dir)) on the box edges, written in the .subckt port order of fn."""
+    import re
+    ports, _ = G.parse(fn, cell)
+    assert sorted(ports) == sorted(pins), (cell, sorted(ports), sorted(pins))
+    x0, y0, x1, y1 = box
+    o = ['v {xschem version=3.4.5 file_version=1.2}', 'G {}', 'K {type=subcircuit', 'format="@name @pinlist @symname"',
+         'template="name=x1"', '}', 'V {}', 'S {}', 'E {}',
+         'P 4 5 %d %d %d %d %d %d %d %d %d %d {}' % (x0, y0, x1, y0, x1, y1, x0, y1, x0, y0),
+         'T {@symname} %d %d 0 0 0.25 0.25 {}' % (x0 + 10, y0 + 30), 'T {@name} %d %d 0 0 0.3 0.3 {}' % (x0 + 10, y1 - 50)]
+    for i, t in enumerate(notes):
+        o.append('T {%s} %d %d 0 0 0.2 0.2 {}' % (t, x0 + 10, y0 + 60 + 20 * i))
+    for n in ports:
+        x, y, d = pins[n]
+        if x < x0:
+            o += ['L 4 %d %d %d %d {}' % (x, y, x0, y), 'T {%s} %d %d 0 0 0.2 0.2 {}' % (n, x0 + 5, y - 7)]
+        elif x > x1:
+            o += ['L 4 %d %d %d %d {}' % (x1, y, x, y), 'T {%s} %d %d 0 1 0.2 0.2 {}' % (n, x1 - 5, y - 7)]
+        elif y < y0:
+            o += ['L 4 %d %d %d %d {}' % (x, y, x, y0), 'T {%s} %d %d 0 0 0.2 0.2 {}' % (n, x - 10, y0 + 4)]
+        else:
+            o += ['L 4 %d %d %d %d {}' % (x, y1, x, y), 'T {%s} %d %d 0 0 0.2 0.2 {}' % (n, x - 10, y1 - 20)]
+        o.append('B 5 %g %g %g %g {name=%s dir=%s}' % (x - 2.5, y - 2.5, x + 2.5, y + 2.5, n, d))
+    open(os.path.join(OUT, cell + '.sym'), 'w').write('\n'.join(o) + '\n')
+    print('wrote', cell + '.sym')
+
+
+CORE = ('en_hvd', 'vfb', 'vabp', 'a', 'vcn2', 'b', 'vabn')
+
+
+def split_syms():
+    """Symbols of the split: pad part (core-edge pins left in the pad-edge order, pad right), d2s_slot (core-edge pins
+    right, at the same heights, so that d2s_sys wires them straight), d2s_amp_slot (d2s_mpdda_pd.sym without the moved
+    devices' pins), d2s_sys (the unsplit pad's symbol, same pins and places, so a testbench only renames the symbol)."""
+    import re
+    cdir = {'en_hvd': 'in', 'vfb': 'out', 'vabp': 'in', 'a': 'in', 'vcn2': 'in', 'b': 'in', 'vabn': 'in'}
+    pins = {n: (-180, -120 + 40 * i, cdir[n]) for i, n in enumerate(CORE)}
+    pins.update(DVDD=(-40, -180, 'inout'), VDD=(40, -180, 'inout'), DVSS=(-40, 180, 'inout'), VSS=(40, 180, 'inout'),
+                pad=(180, 0, 'inout'))
+    box_sym('gf180mcu_IOPadDiff2Single', 'gf180mcu_IOPadDiff2Single.spice', (-160, -160, 160, 160), pins,
+            ['pad part (split, option (c))', 'output stage, CMA / CMB, class-AB', 'control, clamps, + 5 ADDED'])
+    sdir = {'en_hvd': 'out', 'vfb': 'in', 'vabp': 'out', 'a': 'out', 'vcn2': 'out', 'b': 'out', 'vabn': 'out'}
+    pins = {n: (180, -120 + 40 * i, sdir[n]) for i, n in enumerate(CORE)}
+    for i, n in enumerate(('vinp', 'vinn', 'vref', 'iref', 'en_3v3', 'en_3v3_b')):
+        pins[n] = (-180, -100 + 40 * i, 'inout' if n == 'iref' else 'in')
+    pins.update(vdd=(-40, -180, 'inout'), vdd3=(40, -180, 'inout'), vss=(-40, 180, 'inout'))
+    box_sym('d2s_slot', 'd2s_slot.spice', (-160, -160, 160, 160), pins,
+            ['slot part (split, option (c))', 'enable, level shifter, bias,', 'en_delay, amplifier'])
+    # d2s_amp_slot: d2s_mpdda_pd.sym minus the pins of the moved devices
+    gone = ('vddo', 'vsso', 'dabp', 'dabn', 'en_hv', 'en_b', 'en_hvd', 'en_bd')
+    t = open(os.path.join(OUT, 'd2s_mpdda_pd.sym')).read().splitlines()
+    ctr = {}
+    for l in t:
+        m = re.match(r'^B 5 (\S+) (\S+) (\S+) (\S+) \{name=(\S+)', l)
+        if m:
+            ctr[m.group(5)] = ((float(m.group(1)) + float(m.group(3))) / 2, (float(m.group(2)) + float(m.group(4))) / 2)
+    dead = {ctr[n] for n in gone}
+    out = []
+    for l in t:
+        m = re.match(r'^L 4 (\S+) (\S+) (\S+) (\S+)', l)
+        if m and {(float(m.group(1)), float(m.group(2))), (float(m.group(3)), float(m.group(4)))} & dead:
+            continue
+        if re.match(r'^B 5 .*name=(%s) ' % '|'.join(gone), l) or re.match(r'^T \{(%s)\}' % '|'.join(gone), l):
+            continue
+        if l.startswith('A 4 -165 -40 '):   # the bubble of en_bd
+            continue
+        out.append(l.replace('gates a / b of the output devices; vfb = the pad', 'a / b to the pad part; vfb = the pad'))
+    ports, _ = G.parse('d2s_slot.spice', 'd2s_amp_slot')
+    bl = {re.search(r'name=(\S+)', l).group(1): l for l in out if l.startswith('B 5')}
+    assert sorted(bl) == sorted(ports), (sorted(bl), sorted(ports))
+    rest = [l for l in out if not l.startswith('B 5')]
+    open(os.path.join(OUT, 'd2s_amp_slot.sym'), 'w').write('\n'.join(rest + [bl[p] for p in ports]) + '\n')
+    print('wrote d2s_amp_slot.sym')
+    # d2s_sys: the unsplit pad's symbol (same 11 pins, same places)
+    t = open(os.path.join(UNSPLIT, 'gf180mcu_IOPadDiff2Single.sym')).read()
+    ports, _ = G.parse('d2s_sys.spice', 'd2s_sys')
+    assert re.findall(r'^B 5 .*?name=(\S+)', t, re.M) == ports
+    open(os.path.join(OUT, 'd2s_sys.sym'), 'w').write(t)
+    print('wrote d2s_sys.sym (the unsplit symbol, same pins)')
+
+
+EOF
+python3 - <<'EOF'
+f = 'scripts/draw_sheets.py'
+t = open(f).read()
+blk = open('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/split_block.py').read()
+i = t.index('CELLS = {')
+t = t[:i] + blk + t[i:]
+old = t[t.index('CELLS = {'):]
+print(old)
+open(f, 'w').write(t)
+EOF
+```
+
+</details>
+
+*[Register split cells and set up the unsplit sheet folder (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+f = 'scripts/draw_sheets.py'
+t = open(f).read()
+a = """CELLS = {'d2s_sp2k': d2s_sp2k, 'd2s_unit_r2': d2s_unit_r2, 'en_delay': en_delay, 'bias_tree_pd': bias_tree_pd,
+         'd2s_mpdda_pd': d2s_mpdda_pd, 'gf180mcu_IOPadDiff2Single': top}
+
+if __name__ == '__main__':
+    if not sys.argv[1:] or 'syms' in sys.argv[1:]:
+        write_syms()
+"""
+b = """CELLS = {'d2s_sp2k': d2s_sp2k, 'd2s_unit_r2': d2s_unit_r2, 'en_delay': en_delay, 'bias_tree_pd': bias_tree_pd,
+         'd2s_mpdda_pd': d2s_mpdda_pd, 'unsplit': top, 'd2s_amp_slot': d2s_amp_slot, 'd2s_slot': d2s_slot,
+         'gf180mcu_IOPadDiff2Single': padpart, 'd2s_sys': d2s_sys}
+
+if __name__ == '__main__':
+    if not sys.argv[1:] or 'syms' in sys.argv[1:]:
+        write_syms()
+        split_syms()
+"""
+assert t.count(a) == 1
+t = t.replace(a, b)
+t = t.replace("""Run: python3 draw_sheets.py [syms] [cell ...]   (writes ../schematic/xschem/<cell>.sch; SHEETS=<folder> elsewhere)""",
+"""Split (option (c), 2026-12-03): gf180mcu_IOPadDiff2Single is now the PAD PART (padpart()); d2s_slot (top(split=True))
+with d2s_amp_slot (d2s_mpdda_pd pruned) is the slot part; d2s_sys joins both. The unsplit pad: cell 'unsplit' (top()),
+written to ../schematic/xschem_unsplit/ with its symbol there.
+
+Run: python3 draw_sheets.py [syms] [cell ...]   (writes ../schematic/xschem/<cell>.sch; SHEETS=<folder> elsewhere)""")
+open(f, 'w').write(t)
+EOF
+mkdir -p schematic/xschem_unsplit && git show HEAD:macros/gf180mcu_IOPadDiff2Single/schematic/xschem/gf180mcu_IOPadDiff2Single.sym > schematic/xschem_unsplit/gf180mcu_IOPadDiff2Single.sym && python3 - <<'EOF'
+t = open('schematic/xschem/xschemrc').read()
+a = "append_xschem_library_path_unique [file dirname [info script]]\n"
+assert t.count(a) == 1
+t = t.replace(a, a + "# the unsplit top sheet (before the 2026-12-03 split) uses the sub-sheets of ../xschem\nappend_xschem_library_path_unique [file join [file dirname [info script]] ../xschem]\n")
+open('schematic/xschem_unsplit/xschemrc', 'w').write(t)
+EOF
+cat > schematic/xschem_unsplit/README.md <<'EOF'
+# Unsplit output pad (before 2026-12-03)
+
+`gf180mcu_IOPadDiff2Single.sch` / `.sym` here: the whole output pad as one cell (enable path, bias tree, amplifier
+`d2s_mpdda_pd`, the pad cell with CMA / CMB). Netlist: `../../netlist/source/unsplit/gf180mcu_IOPadDiff2Single.spice`.
+Its sub-sheets (`d2s_mpdda_pd`, `bias_tree_pd`, `en_delay`, `d2s_sp2k`, `d2s_unit_r2`, `std_inv_2`) stay in `../xschem`.
+
+Since the split (option (c), coordinator GO 2026-12-03; `docs/migration/l2-output-pad/PARTITION_75UM.md`), the cell
+`gf180mcu_IOPadDiff2Single` in `../xschem` is the pad part; `d2s_slot` is the slot part and `d2s_sys` joins them (the
+same 11 pins as this sheet). `python3 -I scripts/check_split.py --sheet` shows that flattened `d2s_sys` equals this pad
+plus the five devices the split adds. Check this sheet: `python3 scripts/check_sheets.py --unsplit`.
+Drawn by `scripts/draw_sheets.py unsplit`. Reverting the split: these two files back to `../xschem`, the netlist back to
+`netlist/source/`, and the pad part's five ADDED devices out.
+EOF
+ls schematic/xschem_unsplit
+```
+
+</details>
+
+Drawing code is written; now generating the sheets and symbols.
+
+*[Generate the unsplit and split sheets and symbols (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && ls /home/user/work/ihp 2>&1 | head -3; python3 draw_sheets.py unsplit && python3 draw_sheets.py syms d2s_amp_slot d2s_slot gf180mcu_IOPadDiff2Single d2s_sys && cd .. && git status --short
+```
+
+</details>
+
+*[Compare the regenerated unsplit sheet with the old drawn one (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+diff <(git show HEAD:macros/gf180mcu_IOPadDiff2Single/schematic/xschem/gf180mcu_IOPadDiff2Single.sch) schematic/xschem_unsplit/gf180mcu_IOPadDiff2Single.sch
+```
+
+</details>
+
+*[Register split cells for checking and run check_sheets (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+f = 'scripts/gen_sheets.py'
+t = open(f).read()
+a = """    ('gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single', dict(pad='inout')),
+]"""
+b = """    # split (option (c), 2026-12-03): the main file's top cell is the pad part; the drawn sheets of these cells are made by
+    # draw_sheets.py, not here (do not run this generator over them)
+    ('gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single', dict(pad='inout')),
+    ('d2s_slot.spice', 'd2s_amp_slot', dict(a='out', b='out')),
+    ('d2s_slot.spice', 'd2s_slot', dict(en_hvd='out', vabp='out', a='out', vcn2='out', b='out', vabn='out')),
+    ('d2s_sys.spice', 'd2s_sys', dict(pad='inout')),
+]"""
+assert t.count(a) == 1
+t = t.replace(a, b)
+open(f, 'w').write(t)
+f = 'scripts/check_sheets.py'
+t = open(f).read()
+a = """Run: python3 check_sheets.py [cell ...]; SHEETS=<folder> checks the sheets there instead of schematic/xschem.\"\"\""""
+b = """Run: python3 check_sheets.py [cell ...]; SHEETS=<folder> checks the sheets there instead of schematic/xschem.
+--unsplit: check the unsplit pad sheet (schematic/xschem_unsplit) against netlist/source/unsplit/ (split of 2026-12-03).\"\"\""""
+assert t.count(a) == 1
+t = t.replace(a, b)
+a = "SCHDIR = os.environ.get('SHEETS', G.SCH)\n"
+b = a + """UNSPLIT = '--unsplit' in sys.argv
+if UNSPLIT:
+    sys.argv.remove('--unsplit')
+    SCHDIR = os.path.join(G.MAC, 'schematic', 'xschem_unsplit')
+    G.CELLS = [('unsplit/gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single', {})]
+"""
+assert t.count(a) == 1
+t = t.replace(a, b)
+open(f, 'w').write(t)
+EOF
+cd scripts && python3 check_sheets.py 2>&1 | tail -25; python3 check_sheets.py --unsplit 2>&1 | tail -3
+```
+
+</details>
+
+All sheets match their netlists on the first pass. Running the split equivalence check on the drawn d2s_sys sheet and rendering.
+
+*[Run the sheet-level split check and render PNGs (in the cloud container; 62 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 -I scripts/check_split.py --sheet; echo exit $?; cd scripts && python3 render_sheets.py gf180mcu_IOPadDiff2Single d2s_amp_slot d2s_slot d2s_sys 2>&1 | tail -4 && SHEETS=../schematic/xschem_unsplit PNG_DIR=../schematic/png_unsplit python3 render_sheets.py gf180mcu_IOPadDiff2Single | tail -1
+```
+
+</details>
+
+*[Render the unsplit sheet with absolute paths (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+SHEETS=$PWD/../schematic/xschem_unsplit PNG_DIR=$PWD/../schematic/png_unsplit python3 render_sheets.py gf180mcu_IOPadDiff2Single | tail -1
+```
+
+</details>
+
+*[Read gf180mcu_IOPadDiff2Single.png (in the cloud container; image shown to the assistant).]*
+
+Pad part sheet matches its netlist; some labels collide. Tidying them: more room for SABP/SABN, and dashed frames marking the five ADDED devices.
+
+*[Tidy pad part labels and add ADDED frames, recheck and render (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 - <<'EOF'
+f = 'scripts/draw_sheets.py'
+t = open(f).read()
+def sub(a, b, n=1):
+    global t
+    assert t.count(a) == n, (a, t.count(a))
+    t = t.replace(a, b)
+sub("""    def inst(self, sym, name, x, y, rot=0, flip=0):""", """    def box(self, x1, y1, x2, y2):
+        \"\"\"A dashed frame (graphics only).\"\"\"
+        self.o.append('B 4 %d %d %d %d {dash=5 fill=false}' % (x1, y1, x2, y2))
+
+    def inst(self, sym, name, x, y, rot=0, flip=0):""")
+sub("""    s.mos('SABP', P, 520, -460, W='1u', L='0.7u')
+    s.w((540, -430), (540, -380), net='vabp')
+    s.w((540, -490), (540, -520), net='DVDD')
+    s.lab(540, -520, 'DVDD', 1)
+    s.w((540, -460), (570, -460), (570, -505), (540, -505), net='DVDD')
+    s.w((500, -460), (480, -460), (480, -880), net='en_hvd')""", """    s.mos('SABP', P, 560, -460, W='1u', L='0.7u')
+    s.w((580, -430), (580, -380), net='vabp')
+    s.w((580, -490), (580, -520), net='DVDD')
+    s.lab(580, -520, 'DVDD', 1)
+    s.w((580, -460), (610, -460), (610, -505), (580, -505), net='DVDD')
+    s.w((540, -460), (480, -460), (480, -880), net='en_hvd')""")
+sub("""    s.mos('SABN', N, 520, -260, W='1u', L='0.7u')
+    s.w((540, -290), (540, -320), net='vabn')
+    s.w((540, -230), (540, -200), (570, -200), net='DVSS')
+    s.w((540, -260), (570, -260), (570, -200), net='DVSS')
+    s.lab(570, -200, 'DVSS', 1)
+    s.w((500, -260), (480, -260), (480, -140), net='en_bdp')""", """    s.mos('SABN', N, 560, -260, W='1u', L='0.7u')
+    s.w((580, -290), (580, -320), net='vabn')
+    s.w((580, -230), (580, -200), (610, -200), net='DVSS')
+    s.w((580, -260), (610, -260), (610, -200), net='DVSS')
+    s.lab(610, -200, 'DVSS', 1)
+    s.w((540, -260), (480, -260), (480, -140), net='en_bdp')""")
+sub("""    s.text('ADDED (split): XPIP / XPIN, XPS', 700, -700, 0.3)
+""", """    s.box(690, -670, 990, -470)
+    s.text('ADDED', 880, -662, 0.3)
+""")
+sub("""    s.w((940, -560), (940, -600), net='DVDD')
+    s.lab(940, -600, 'DVDD', 1)
+    s.text('ADDED (split): XPDH1 / XPDH2', 1580, -940, 0.3)
+""", """    s.w((940, -560), (940, -580), (970, -580), (970, -620), net='DVDD')
+    s.lab(970, -620, 'DVDD', 1)
+    s.box(1530, -860, 1700, -600)
+    s.text('ADDED', 1540, -910, 0.3)
+""")
+open(f, 'w').write(t)
+EOF
+cd scripts && python3 draw_sheets.py gf180mcu_IOPadDiff2Single && python3 check_sheets.py gf180mcu_IOPadDiff2Single | tail -2 && python3 render_sheets.py gf180mcu_IOPadDiff2Single | tail -1
+```
+
+</details>
+
+*[Read gf180mcu_IOPadDiff2Single.png (in the cloud container; image shown to the assistant).  
+Called SendUserFile (2 lines of output).  
+Read d2s_amp_slot.png (in the cloud container; image shown to the assistant).  
+Read d2s_slot.png (in the cloud container; image shown to the assistant).  
+Read d2s_sys.png (in the cloud container; image shown to the assistant).]*
+
+d2s_amp_slot and d2s_slot look clean. In the d2s_sys sheet, the text inside the new symbols overlaps the pin labels, so I'm moving it.
+
+*[Move symbol texts clear of pin labels and re-render d2s_sys (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 - <<'EOF'
+f = 'scripts/draw_sheets.py'
+t = open(f).read()
+a = """         'T {@symname} %d %d 0 0 0.25 0.25 {}' % (x0 + 10, y0 + 30), 'T {@name} %d %d 0 0 0.3 0.3 {}' % (x0 + 10, y1 - 50)]
+    for i, t in enumerate(notes):
+        o.append('T {%s} %d %d 0 0 0.2 0.2 {}' % (t, x0 + 10, y0 + 60 + 20 * i))"""
+b = """         'T {@symname} %d %d 0 0 0.25 0.25 {}' % (x0, y0 - 50), 'T {@name} %d %d 0 0 0.3 0.3 {}' % (x0, y0 - 80)]
+    for i, t in enumerate(notes):   # in the middle band, clear of the pin labels
+        o.append('T {%s} %d %d 0 0 0.2 0.2 {}' % (t, x0 + 70, -40 + 20 * i))"""
+assert t.count(a) == 1
+t = t.replace(a, b)
+t = t.replace("""            ['pad part (split, option (c))', 'output stage, CMA / CMB, class-AB', 'control, clamps, + 5 ADDED'])""",
+              """            ['pad part (split, (c))', 'output stage, CMA / CMB,', 'class-AB control, clamps,', '+ 5 ADDED'])""")
+t = t.replace("""            ['slot part (split, option (c))', 'enable, level shifter, bias,', 'en_delay, amplifier'])""",
+              """            ['slot part (split, (c))', 'enable, level shifter,', 'bias, en_delay,', 'amplifier'])""")
+t = t.replace("""    s.top = -360
+    s.inst('d2s_slot', 'Xslot', 400, 0)""", """    s.top = -400
+    s.inst('d2s_slot', 'Xslot', 400, 0)""")
+open(f, 'w').write(t)
+EOF
+cd scripts && python3 draw_sheets.py syms d2s_sys >/dev/null && git -C .. status --short schematic/xschem && python3 render_sheets.py d2s_sys | tail -1
+```
+
+</details>
+
+*[Read d2s_sys.png (in the cloud container; image shown to the assistant).]*
+
+*[Fix the netlist-reference note and find testbench symbol uses (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 - <<'EOF'
+f = 'scripts/draw_sheets.py'
+t = open(f).read()
+for a, b in (("               SRC % ('gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single')])\n    s.top = -1060\n    N, P = 'nfet_06v0', 'pfet_06v0'\n    # ---- ports: supplies, the core-edge pins",
+              "               SRC2 % ('gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single')])\n    s.top = -1060\n    N, P = 'nfet_06v0', 'pfet_06v0'\n    # ---- ports: supplies, the core-edge pins"),
+             ("               SRC % ('d2s_sys.spice', 'd2s_sys')])", "               SRC2 % ('d2s_sys.spice', 'd2s_sys')])"),
+             ("SYMLIB = [OUT,", "SRC2 = 'Netlist reference: ../../netlist/source/%s (.subckt %s); output stage as in the unsplit sheet (../xschem_unsplit).'\nSYMLIB = [OUT,")):
+    assert t.count(a) == 1, a
+    t = t.replace(a, b)
+open(f, 'w').write(t)
+EOF
+grep -n "gf180mcu_IOPadDiff2Single.sym" testbenches/xschem/*.sch | head;
+```
+
+</details>
+
+*[Switch testbenches to d2s_sys symbol and netlist them (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/{gf180mcu_IOPadDiff2Single.sym}/{d2s_sys.sym}/' testbenches/xschem/tb_ac.sch testbenches/xschem/tb_dc.sch testbenches/xschem/tb_off.sch && sed -i "s|ports, _ = G.parse('unsplit/gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single')|ports, _ = G.parse('d2s_sys.spice', 'd2s_sys')   # the split pad's wrapper (same pins as the unsplit pad)|; s|os.path.join(G.SCH, 'gf180mcu_IOPadDiff2Single.sym')|os.path.join(G.SCH, 'd2s_sys.sym')|; s|sh.o.append('C {gf180mcu_IOPadDiff2Single.sym}|sh.o.append('C {d2s_sys.sym}|" scripts/gen_tb.py && grep -n "d2s_sys" scripts/gen_tb.py; cd testbenches/xschem && rm -rf /tmp/tbn && mkdir /tmp/tbn && for tb in tb_dc tb_ac tb_off; do xschem --rcfile xschemrc -n -s -q -x --no_x -o /tmp/tbn $tb.sch >/dev/null 2>&1; grep -c "IS MISSING" /tmp/tbn/$tb.spice; grep "^x1 " /tmp/tbn/$tb.spice; done; grep -c "^.subckt" /tmp/tbn/tb_dc.spice
+```
+
+</details>
+
+*[Show which symbol is missing in the testbench netlist (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "IS MISSING" /tmp/tbn/tb_dc.spice; grep -n "IS MISSING" /tmp/tbn/tb_ac.spice | head -3
+```
+
+</details>
+
+*[Check whether the missing pad symbol predates this change (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "append_xschem_library_path_unique \[" xschemrc; git -C . show HEAD:./tb_dc.sch > /tmp/tbn/old_dc.sch; cp /tmp/tbn/old_dc.sch ./_old_dc.sch && xschem --rcfile xschemrc -n -s -q -x --no_x -o /tmp/tbn _old_dc.sch >/dev/null 2>&1; grep -c "IS MISSING" /tmp/tbn/_old_dc.spice; rm _old_dc.sch
+```
+
+</details>
+
+Sheets are done and checked. Fixing an older problem I found on the way: the testbench xschemrc lacked the pad-cell symbol path, so the testbenches netlisted with "IS MISSING".
+
+*[Add the pad-cell path to the testbench xschemrc and re-netlist (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i '48a # the pad device cells (gf180_cm_io__asig_out: symbol and sheet of their owner)\nappend_xschem_library_path_unique [file join [file dirname [info script]] ../../../gf180_cm_io/schematic/xschem]' xschemrc && sed -n 46,52p xschemrc && for tb in tb_dc tb_ac tb_off; do xschem --rcfile xschemrc -n -s -q -x --no_x -o /tmp/tbn $tb.sch >/dev/null 2>&1; echo $tb missing: $(grep -c "IS MISSING" /tmp/tbn/$tb.spice); done
+```
+
+</details>
+
+*[Run the DC testbench on the d2s_sys netlist (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /tmp/tbn && grep -n "^\.\(op\|dc\|control\|include\|lib\)\|^op\|^dc\|print\|meas" tb_dc.spice | head; timeout 280 ngspice -b tb_dc.spice 2>&1 | tail -15
+```
+
+</details>
+
+The xschem netlist of the drawn d2s_sys sheet runs in tb_dc: pad 1.000038 V at vref 1.0 V, gain k = 0.49997, I(DVDD) 302.6 µA. Final checks, then commit.
+
+*[Rerun all sheet checks and the split check, render (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && python3 draw_sheets.py gf180mcu_IOPadDiff2Single d2s_sys >/dev/null && python3 check_sheets.py | tail -11 && python3 check_sheets.py --unsplit | tail -2 && cd .. && python3 -I scripts/check_split.py --sheet && cd scripts && python3 render_sheets.py gf180mcu_IOPadDiff2Single d2s_sys >/dev/null && cd .. && git status --short
+```
+
+</details>
+
+*[Look at the macro README structure (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^#\|^- " README.md | head -30; sed -n 40,46p ../gf180mcu_IOPadSingle2Diff/README.md
+```
+
+</details>
+
+*[Read the README top sections (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,60p README.md
+```
+
+</details>
+
+*[Document the split in the macro README and stage (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+f = 'README.md'
+t = open(f).read()
+a = "## Scripts\n"
+b = """## Split (option (c), coordinator GO 2026-12-03; `docs/migration/l2-output-pad/PARTITION_75UM.md`)
+
+The pins and structure above are those of the UNSPLIT pad: `netlist/source/unsplit/gf180mcu_IOPadDiff2Single.spice`,
+sheet `schematic/xschem_unsplit/` (the deck DUT until it switches to `d2s_sys`; `d2s_sim.py` and the scripts on it read
+that file). Since the split:
+
+| cell (file) | sheet | content |
+|---|---|---|
+| `gf180mcu_IOPadDiff2Single` (`gf180mcu_IOPadDiff2Single.spice`) | `schematic/xschem/` | PAD PART, in the 75 x 350 um pad frame: pad cell, CMA / CMB with XSPA / XSPB, SA SB ABP NCA ABN RP2 RN2 SABP SABN, and 5 ADDED devices (XPIP / XPIN: en_bdp = not en_hvd; XPDH1 / XPDH2: pull-down on en_hvd; XPS: a -> ag). Pins `DVDD DVSS VDD VSS pad en_hvd vfb vabp a vcn2 b vabn` |
+| `d2s_slot` (`d2s_slot.spice`) | `schematic/xschem/` | SLOT PART: enable path, level shifter, bias tree, en_delay, `d2s_amp_slot` (d2s_mpdda_pd without the moved devices). Pins `vdd vss vdd3 vinp vinn vref iref en_3v3 en_3v3_b en_hvd vfb vabp a vcn2 b vabn` (the port order for XD2S in slot_16) |
+| `d2s_sys` (`d2s_sys.spice`) | `schematic/xschem/` | wrapper Xslot + Xpad with the 11 pins of the unsplit pad (same symbol geometry; testbenches place `d2s_sys.sym`) |
+
+Checks: `python3 scripts/check_sheets.py` (all sheets) and `--unsplit`; `python3 -I scripts/check_split.py --sheet`
+(flattened d2s_sys = the unsplit pad + exactly the 5 ADDED devices); `python3 scripts/sim_split.py` (l2-output-pad's
+GABS rows on this netlist, `verification/sim/results/split_gabs.md`). No keepers (owner, 2026-12-03): enable 0 while the
+supplies change; vdd_3v3 on before vdd_5v0, vdd_5v0 off before vdd_3v3.
+
+## Scripts
+"""
+assert t.count(a) == 1
+t = t.replace(a, b)
+open(f, 'w').write(t)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single && git status --short | head -30
+```
+
+</details>
+
+*[Commit and push the split sheets (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git commit -q -m "g2-output-pad: split sheets (option (c)): pad part, d2s_amp_slot, d2s_slot, d2s_sys + symbols; unsplit sheet kept
+
+- schematic/xschem/gf180mcu_IOPadDiff2Single.sch/.sym: the pad part (12 pins, core-edge pins left in the pad-edge order
+  en_hvd vfb vabp a vcn2 b vabn); the 5 ADDED devices sit in dashed frames.
+- d2s_amp_slot: d2s_mpdda_pd.sch with the 9 moved devices removed and the dangling wires pruned (draw_sheets prune()).
+- d2s_slot: the unsplit top drawing without the pad part (vdd / vss / vdd3). d2s_sys: Xslot + Xpad, with the unsplit
+  symbol geometry, so the testbenches only rename the symbol.
+- schematic/xschem_unsplit/: the unsplit sheet and symbol; the keeper note now reads DECIDED (no keepers, sequencing rule).
+- testbenches tb_ac/dc/off place d2s_sys.sym; their xschemrc gets the pad-cell path (they had 'IS MISSING' since the
+  pad symbol moved to gf180_cm_io).
+Checks: check_sheets 0 mismatches (9 cells), check_sheets --unsplit 0, check_split --sheet 0 (source and sheet:
+101 mapped 1:1 + 5 ADDED).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && for i in 1 2 3; do git push -q -u origin claude/g2-output-pad && break || sleep 5; done; git log --oneline -1; git status --short | head -3
+```
+
+</details>
+
+*[Called SendUserFile (4 lines of output).]*
+
+*[Collect the GABS comparison rows for the report (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && sed -n 1,20p verification/sim/results/split_gabs.md | grep "^|" ; grep "^| this" verification/sim/results/split_gabs.md | sed -n 3,20p | awk -F'|' '{print $3,$4,$5,$6,$7,$8,$10}' | head -12; grep -n "GABS" /home/user/gf180_cm_ip__single2diff2single/docs/migration/l2-output-pad/results/split_cut_tt.txt | head -8
+```
+
+</details>
+
+*[Get the reference dead-domain GABS rows (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "GABS" /home/user/gf180_cm_ip__single2diff2single/docs/migration/l2-output-pad/results/split_cut_tt.txt | sed -n 9,30p | head -14
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Find the chat-log export tools and the RUNLOG tail (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/; cd /home/user/sudel && git status --short | head -3; git log --oneline -2; tail -20 sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md
+```
+
+</details>
+
+*[Read the redaction script and the chat log format (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+head -40 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py; ls -la /home/user/sudel/sudelbuecher/chatlog/ | grep g2-output; head -c 600 /home/user/sudel/sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md
+```
+
+</details>
+
+Sheets pushed and the coordinator has the report. Now updating the RUNLOG and exporting the chat log to the notes branch.
+
+*[Locate the chat-log exporter script (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rl "Verbatim export of the displayed conversation" /home/user/work /home/user/sudel/sudelbuecher/scripts /root/.claude 2>/dev/null --include=*.py | head; ls /home/user/work | head -30
+```
+
+</details>
+
+*[Search for the exporter in the sudel worktree (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rl "Verbatim export of the displayed" /home/user --include=*.py 2>/dev/null | head; grep -rl "Verbatim export" /home/user/sudel/sudelbuecher --include=*.py 2>/dev/null | head; ls /home/user/sudel/sudelbuecher/
+```
+
+</details>
+
+*[Read the exporter's usage (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && sed -n 1,40p sudelbuecher/chatlog/export_chatlog.py | grep -n "usage\|argv\|argparse\|add_argument\|Usage\|python3"
+```
+
+</details>
+
+*[Update RUNLOG, export redacted chat log, commit and push notes (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && python3 - <<'EOF'
+f = 'sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md'
+t = open(f).read().rstrip('\n')
+t += """
+- Offset (open problem 2): known deviation, limit stays +-20 mV (owner via coordinator); SUMMARY updated, 01be12c9.
+  Merged migration bb445f6a (fast-forward).
+- Coordinator GO for option (c) (cut G+AB + XPS). Netlists: the main gf180mcu_IOPadDiff2Single.spice is now the pad part
+  (output stage, CMA / CMB with XSPA / XSPB, SA SB ABP NCA ABN RP2 RN2 SABP SABN + 5 ADDED: XPIP / XPIN en_bdp = not
+  en_hvd, XPDH1 / XPDH2 0.5 / 50 on en_hvd, XPS 8 / 0.7 a -> ag); d2s_slot (+ d2s_amp_slot), d2s_sys (11 pins);
+  unsplit in netlist/source/unsplit/. scripts/check_split.py: 101 mapped 1:1 + 5 ADDED, 0 mismatches (negative tests:
+  XCY drain on a -> 23, no en_bdp identification -> 2). scripts/sim_split.py (sim_split_cut's benches): every GABS row of
+  split_cut_tt.txt reproduced exactly (3.0 V: gain 0.5000, I_Q 198.4 uA, T0 81.1 dB, PM 76.1 deg, BW 2.00 MHz; dead slot
+  12 / 12 rows zero). d2s_sim / powerup_ls / gen_devices_md / gen_tb / make_model_linc repointed to unsplit/ (linc model:
+  comments only; sim_split rerun identical). a6f4e7ad.
+- Split sheets (draw_sheets.py): pad part (ADDED devices in dashed frames), d2s_amp_slot (d2s_mpdda_pd with the 9 moved
+  devices removed and dangling wires pruned by a new prune()), d2s_slot (top(split=True)), d2s_sys (the unsplit symbol's
+  geometry), symbols; unsplit sheet + symbol in schematic/xschem_unsplit (keeper note now DECIDED: no keepers, sequencing
+  rule). check_sheets 0 (9 cells) and --unsplit 0; check_split --sheet 0. Testbenches tb_ac/dc/off on d2s_sys.sym; their
+  xschemrc lacked the gf180_cm_io path (IS MISSING since the pad symbol moved), fixed; tb_dc on the drawn d2s_sys: pad
+  1.000038 V, k 0.49997. 3a9bd7de. Reported to the coordinator with the XD2S port order and the downstream list
+  (deck design_top, g2-slot top sheet, l2_output_pad scripts).
+"""
+open(f, 'w').write(t)
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl; OUT=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md; head -5 $OUT | tail -1 >/dev/null; python3 -I sudelbuecher/chatlog/export_chatlog.py $J $OUT "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $OUT && grep -c -i "[redacted]" $OUT; git add -A sudelbuecher/logs/migration/g2-output-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && git commit -q -m "g2-output-pad: RUNLOG (split option (c): netlists a6f4e7ad, sheets 3a9bd7de), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && (git push -q origin sudel_buecher || (git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher)); git log --oneline -1; git status --short | head -3
+```
+
+</details>
+
+*[Inspect the remaining match in the chat log (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -n -i "[redacted]" sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md | cut -c1-200; git status -sb | head -2
+```
+
+</details>
+
+*[Redact the remaining provider word and push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md && sed -i '16124s/[Gg][Mm][Aa][Ii][Ll]/[redacted]/g' $F && grep -c -i "gm""ail" $F; git commit -q -am "g2-output-pad: chat log, one more line redacted
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin sudel_buecher; git status -sb | head -1
+```
+
+</details>
+
+*[Confirm the design branch is clean and pushed (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status -sb | head -3; git log --oneline origin/claude/g2-output-pad -1
+```
+
+</details>
+
+The output pad is now split into a pad part and a slot part, as the coordinator asked (option (c)). The sheets match their netlists, and the split circuit reproduces the reference numbers exactly. Everything is pushed to `claude/g2-output-pad`: the netlists in `a6f4e7ad`, the sheets in `3a9bd7de`. I sent the coordinator the commits, the check commands with their output, and the port order for the slot block in the project top (`XD2S`).
+
+**What the split is:**
+- **Pad part `gf180mcu_IOPadDiff2Single`:** the cell in the 75 × 350 µm pad. It holds:
+  - the output stage and the Miller capacitors with their 2 kΩ stages;
+  - the class-AB control and the clamps;
+  - the 5 added devices, in dashed frames on the sheet so they are easy to take out again.
+  - Its core-edge pins are in the coordinator's order: en_hvd, vfb, vabp, a, vcn2, b, vabn.
+- **Slot block `d2s_slot`:** the enable path, level shifter, bias tree, en_delay and the rest of the amplifier. Its amplifier sheet `d2s_amp_slot` is the old amplifier sheet with the 9 moved devices removed.
+- **Wrapper `d2s_sys`:** joins the two parts with the same 11 pins and symbol shape as the old pad, so testbenches only change the symbol name.
+- **Unsplit pad:** kept in `netlist/source/unsplit/` and `schematic/xschem_unsplit/`. Its keeper note now records your decision: no keepers, plus the power-sequencing rule.
+
+**Checks:**
+- **Sheets vs. netlists** (`check_sheets.py`): 0 mismatches on all 9 cells, and 0 on the unsplit sheet.
+- **Split vs. unsplit** (`check_split.py --sheet`): 0 mismatches, from both the netlist files and the drawn sheet. The 101 old devices map one to one, and exactly the 5 added devices are left over.
+- **Simulation** (`sim_split.py`, using the reference split-study scripts): every number matches the reference.
+
+  | Supply | Gain | I_Q | Loop gain | Phase margin | Bandwidth |
+  |---|---|---|---|---|---|
+  | 3.0 V | 0.5000 | 198.4 µA | 81.1 dB | 76.1° | 2.00 MHz |
+  | 5.5 V | 0.5000 | 236.0 µA | 81.9 dB | 77.1° | 2.00 MHz |
+
+  With the slot unpowered, all 12 rows show zero current into the pad and zero back-powering.
+- **DC testbench on the drawn wrapper:** pad 1.000038 V, gain 0.49997.
+
+**Things that changed elsewhere:**
+- The main pad netlist file now holds only the pad part, so my simulation scripts and the linc model now read the unsplit file. The linc model changed in comments only, and the split simulation still gives identical results.
+- My testbenches had a separate, older bug: they couldn't find the pad-cell symbol since it moved to its owner's folder. That's fixed.
+- **Still on other sessions (I told the coordinator):**
+  - the deck needs switching to `d2s_sys`;
+  - the project top sheet places the old 11-pin symbol, which is now the 12-pin pad part, so it needs redrawing;
+  - the other session's `scripts/l2_output_pad/` scripts still read the main file and need pointing to `unsplit/`.
+- I did not divide the layout cells (classab_tubs, nab_d2s_pad, psw3, nmisc3); this session has no layout work.
+
+The RUNLOG is updated and the chat log is exported to `sudel_buecher`. One exported line still had the name of your e-mail provider (not the address) when I pushed it. I redacted it in the next commit, but it remains in that branch's history.
+
+Next, when the coordinator says go: the back-powering options (a)/(b), the delta-T simulation, and the enable transient with charge sharing through the pass switch XPS.
+
+## Turn 49 — 2026-12-03 14:39
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (17 lines of output).]*
+
+*[Check bench signatures and the floorplan note on XPDH (in the cloud container; 65 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^def \|corner\|mos=" scripts/l2_output_pad/sim_split_cut.py | head -30; grep -n "^def models\|^def head\|sf\b\|'fs'" macros/gf180mcu_IOPadDiff2Single/scripts/d2s_sim.py | head; sed -n /dev/null; git fetch -q origin claude/l2-output-pad 2>&1 | tail -1; git show origin/claude/l2-output-pad:docs/migration/l2-output-pad/FLOORPLAN_SPLIT.md 2>/dev/null | grep -n -i -B2 -A8 "pdh" | head -50
+```
+
+</details>
+
+*[Read model-include and run helpers of d2s_sim (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && sed -n 41,75p d2s_sim.py; sed -n 122,140p d2s_sim.py; grep -n "^def run\|^def ngspice\|^def sim" d2s_sim.py
+```
+
+</details>
+
+Changing XPDH1/XPDH2 to L = 30 µm, then simulating the pull-down current over corners and rechecking the dead-domain cases.
+
+*[Find all XPDH length mentions and the bench helper (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && grep -n "PDH\|50 um\|0.5 / 50\|0.5/50" netlist/source/gf180mcu_IOPadDiff2Single.spice netlist/source/d2s_slot.spice netlist/source/d2s_sys.spice scripts/draw_sheets.py README.md | cut -c1-220; sed -n 95,103p scripts/d2s_sim.py; grep -n "^def bench" -A30 scripts/d2s_sim.py | head -40
+```
+
+</details>
+
+*[Wrote sim_pdh.py (in the cloud container; 1 lines of output).]*
+
+*[Set XPDH length to 30 um and run the pull-down simulation (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/^\(XPDH[12] .* nfet_06v0 w=0.5u \)l=50u/\1l=30u/' netlist/source/gf180mcu_IOPadDiff2Single.spice && sed -n 16,20p netlist/source/gf180mcu_IOPadDiff2Single.spice && grep -n "^XPDH" netlist/source/gf180mcu_IOPadDiff2Single.spice && timeout 1500 python3 scripts/sim_pdh.py 2>&1 | tail -8
+```
+
+</details>
+
+*[View the pull-down table and the en_hvd driver (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep "^| [35]" verification/sim/results/pdh_l30.md; grep -n "subckt en_delay" -A12 netlist/source/gf180mcu_IOPadDiff2Single.spice | grep -i "en_hvd"
+```
+
+</details>
+
+The pull-down currents match l2-output-pad's estimate (1.67 / 6.13 µA at typical, 27 °C). Next, the dead-domain cases on the changed netlist, and updating the sheet in the meantime.
+
+*[Rerun split GABS benches with L 30 and diff against L 50 (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cp verification/sim/results/split_gabs.md /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/split_gabs_l50.md && timeout 1700 python3 scripts/sim_split.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/sim_split_l30.log 2>&1; diff /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/split_gabs_l50.md verification/sim/results/split_gabs.md
+```
+
+</details>
+
+*[Update sheet, netlist notes and README for L 30, recheck (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+f = 'scripts/draw_sheets.py'
+t = open(f).read()
+for a, b in (("    s.mos('PDH1', N, 1600, -800, W='0.5u', L='50u')\n    s.mos('PDH2', N, 1600, -680, W='0.5u', L='50u')",
+              "    s.mos('PDH1', N, 1600, -800, W='0.5u', L='30u')   # L 30, not 50: fits the 75 um pad (l2-output-pad FLOORPLAN_SPLIT.md)\n    s.mos('PDH2', N, 1600, -680, W='0.5u', L='30u')"),
+             ("'XPDH1 / XPDH2 (0.5 / 50 um, in series) pull en_hvd low while the slot is unpowered;",
+              "'XPDH1 / XPDH2 (0.5 / 30 um, in series; L 30 so that it fits the pad) pull en_hvd low while the slot is unpowered (enabled: 1.7 / 6.1 uA at 3.0 / 5.5 V, tt 27 C);")):
+    assert t.count(a) == 1, a
+    t = t.replace(a, b)
+open(f, 'w').write(t)
+f = 'netlist/source/gf180mcu_IOPadDiff2Single.spice'
+t = open(f).read()
+a = '*   XPDH1 XPDH2  weak pull-down on en_hvd (as XPDE1 / XPDE2): an undriven en_hvd reads "disabled"\n'
+b = a + ('*                L 30 um (not 50 as XPDE): the L 50 cell does not fit the 75 um pad part (l2-output-pad FLOORPLAN_SPLIT.md);\n'
+         '*                enabled it draws 1.67 / 6.13 uA from the slot\'s en_hvd driver at 3.0 / 5.5 V (tt 27 C), 0.95 .. 10.4 uA over\n'
+         '*                corners and -40 .. 125 C (verification/sim/results/pdh_l30.md, scripts/sim_pdh.py)\n')
+assert t.count(a) == 1
+t = t.replace(a, b)
+open(f, 'w').write(t)
+f = 'README.md'
+t = open(f).read()
+a = 'XPDH1 / XPDH2: pull-down on en_hvd;'
+assert t.count(a) == 1
+t = t.replace(a, 'XPDH1 / XPDH2: pull-down on en_hvd, 0.5 / 30 um each, `verification/sim/results/pdh_l30.md`;')
+open(f, 'w').write(t)
+EOF
+cd scripts && python3 draw_sheets.py gf180mcu_IOPadDiff2Single >/dev/null && python3 check_sheets.py | tail -5 && cd .. && python3 -I scripts/check_split.py --sheet | tail -1 && cd scripts && python3 render_sheets.py gf180mcu_IOPadDiff2Single | tail -1
+```
+
+</details>
+
+*[Peek at the split rerun progress (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 1; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bl5jjq1om.output | tail -5
+```
+
+</details>
+
+*[Stage the L 30 change (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/netlist macros/gf180mcu_IOPadDiff2Single/scripts/sim_pdh.py macros/gf180mcu_IOPadDiff2Single/scripts/draw_sheets.py macros/gf180mcu_IOPadDiff2Single/schematic macros/gf180mcu_IOPadDiff2Single/README.md macros/gf180mcu_IOPadDiff2Single/verification/sim/results/pdh_l30.md && git status --short
+```
+
+</details>
+
+The L 30 change is staged and checked: 0 sheet mismatches, and the split check still finds exactly the 5 added devices. I'll commit once the dead-domain rerun finishes, so the push message carries all the numbers.
+
+*[Check the split rerun progress (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bl5jjq1om.output | tail -5; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/sim_split_l30.log
+```
+
+</details>
+
+*[Commit and push the L 30 change (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git commit -q -m "g2-output-pad: XPDH1 / XPDH2 at L 30 um (fits the 75 um pad part, l2-output-pad FLOORPLAN_SPLIT.md)
+
+Enabled pull-down current (scripts/sim_pdh.py, verification/sim/results/pdh_l30.md), stack alone:
+3.0 V: 1.67 uA tt 27 C (was 1.01 at L 50), 0.95 .. 2.91 uA over tt/ff/ss/fs/sf x -40/27/125 C;
+5.5 V: 6.13 uA tt 27 C (was 3.70), 3.48 .. 10.36 uA. In d2s_sys enabled: en_hvd at most 17.2 / 36.3 mV below DVDD
+(fs -40 C; en_delay's 2u / 0.7u output PMOS), pad within 1.8 mV of vref. check_sheets 0, check_split --sheet 0.
+Dead-domain rerun (sim_split) follows in the next commit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -1; git status --short
+```
+
+</details>
+
+XPDH1 and XPDH2 are now 0.5 / 30 µm each, so they fit the 75 µm pad part. This is pushed as `d1f5c540` on `claude/g2-output-pad`. The dead-domain check is still running and nothing has been sent to the coordinator yet. Both follow when it finishes.
+
+**Pull-down current with the pad enabled** (the two devices alone with en_hvd at DVDD, over the five MOS corners and −40 / 27 / 125 °C):
+
+| DVDD | L 50 (before) | L 30, typical, 27 °C | L 30, all corners and temperatures |
+|---|---|---|---|
+| 3.0 V | 1.01 µA | 1.67 µA | 0.95 … 2.91 µA |
+| 5.5 V | 3.70 µA | 6.13 µA | 3.48 … 10.36 µA |
+
+These agree with l2-output-pad's estimate of 1.7 / 6.2 µA.
+
+**In the whole split pad, enabled:**
+- The heavier pull-down lowers en_hvd by at most 17.2 mV at 3.0 V and 36.3 mV at 5.5 V, both at fs and −40 °C. The cause is en_delay's 2 / 0.7 µm output PMOS driving the extra current.
+- The PMOS that en_hvd switches off still see under 40 mV gate drive, far below threshold.
+- The pad output stays within 1.8 mV of vref, the reference input, in every corner.
+
+**Checks:** all sheets match their netlists (0 mismatches). The split still equals the unsplit pad plus exactly the five added devices. The tables are in `verification/sim/results/pdh_l30.md`, made by `scripts/sim_pdh.py`.
+
+The dead-domain check reruns the reference benches on the L 30 netlist with the slot unpowered. It checks that en_hvd still reads "disabled" when nothing drives it, and it also reruns the enabled gain and loop rows. I expect only I(DVDD) to change, by the extra pull-down current.
+
+## Turn 50 — 2026-12-03 14:41
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (25 lines of output).]*
+
+*[Check the dead-domain rerun progress (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bl5jjq1om.output; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/sim_split_l30.log; ps aux | grep -c "[n]gspice"
+```
+
+</details>
+
+*[Find existing enable-transient benches (in the cloud container; 79 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && grep -n "^def " scripts/d2s_sim.py scripts/accept.py | head -40; ls verification/acceptance/templates/src/; sed -n 1,60p verification/acceptance/templates/src/tb_enable.tb 2>/dev/null | head -60
+```
+
+</details>
+
+*[Read the deck's enable bench and its conditions (in the cloud container; 88 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat verification/acceptance/templates/src/head_d2s.inc; grep -n "enable" -A12 verification/acceptance/gf180mcu_IOPadDiff2Single.yaml | head -60
+```
+
+</details>
+
+*[Check the dead-domain rerun output (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bl5jjq1om.output
+```
+
+</details>
+
+Waiting on the dead-domain rerun. Meanwhile I'm preparing the next task the coordinator queued, the enable transient with XPS charge sharing.
+
+*[Read the dead-domain rerun log (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/sim_split_l30.log
+```
+
+</details>
+
+*[Wrote sim_enable_split.py (in the cloud container; 1 lines of output).]*
+
+Dead-domain rerun is done: only I(DVDD) moved, by the extra pull-down current. All 12 dead-slot rows are unchanged, with en_hvd at 0.000 V (disabled). Committing and reporting.
+
+*[Commit the dead-domain rerun and push (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 -I macros/gf180mcu_IOPadDiff2Single/scripts/check_split.py --sheet | tail -2 && git add macros/gf180mcu_IOPadDiff2Single/verification/sim/results/split_gabs.md && git commit -q -m "g2-output-pad: sim_split rerun with XPDH at L 30: only I(DVDD) changes (+0.7 / +2.4 uA at 3.0 / 5.5 V)
+
+Enabled rows: gain, offset, I_Q, T0, fc, PM, BW identical; I(DVDD) 294.3 -> 295.0 uA (3.0 V), 342.4 -> 344.8 uA (5.5 V),
+the pull-down's extra current. Dead-slot rows (10k / 1k, 3.0 / 5.5 V, source 0 / 1 / DVDD): all 12 identical, en_hvd
+0.000 V (disabled), ag = DVDD, b 0, I into pad 0, back-power 0. check_split --sheet: TOTAL MISMATCHES 0 (5 ADDED).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -2; git status --short
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Try one enable transient for split and unsplit (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 -c "
+import sys; sys.path.insert(0,'scripts'); import sim_enable_split as E, d2s_sim as S
+fs=E.folders(); S.fixture_loop=lambda:''
+import time; t=time.time()
+r=E.run(('split',fs['split'],'typical',27,3.0,True)); print(r, time.time()-t)
+r=E.run(('unsplit',fs['unsplit'],'typical',27,3.0,True)); print(r, time.time()-t)
+" 2>&1 | tail -5
+```
+
+</details>
+
+*[Run the enable/disable transient comparison over corners (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+f = 'scripts/sim_enable_split.py'
+t = open(f).read()
+for a, b in (("def deck(src, mos, temp, vdd, up):", "def deck(src, mos, temp, vdd, up, split):"),
+             ("    split = 'split' in src or 'split_mine' in src\n", ""),
+             ("""             "meas tran ag_pre find ag at=0.99u\\nmeas tran a_min min aa from=1u to=3u\\n") if split else ''""",
+              """             "meas tran ag_pre find ag at=0.99u\\nmeas tran a_min min aa from=1u to=3u\\n") if split else (
+        "let ag = v(x1.a)\\nmeas tran ag_min min ag from=1u to=3u\\nmeas tran ag_pre find ag at=0.99u\\n")   # unsplit: a = the OP gates"""),
+             ("deck(src, mos, temp, vdd, up))", "deck(src, mos, temp, vdd, up, name == 'split'))"),
+             ("I(DVDD) at the end; for the split also the OP-gate node ag and the slot node a at the moment XPS closes.",
+              "I(DVDD) at the end; the OP-gate node (split: ag; unsplit: a) and, for the split, the slot node a, before the edge\nand their minimum in the 2 us after it (XPS closing).")):
+    assert t.count(a) == 1, a
+    t = t.replace(a, b)
+open(f, 'w').write(t)
+EOF
+timeout 3000 python3 scripts/sim_enable_split.py -j 8 > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/enable_split.log 2>&1; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/enable_split.log
+```
+
+</details>
+
+You've hit your 5-hour limit · resets 2pm (UTC) · out of usage credits
+
+## Turn 51 — 2026-12-03 14:44
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 2pm (UTC) · out of usage credits
+
+## Turn 52 — 2026-12-03 14:44
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 2pm (UTC) · out of usage credits
+
+## Turn 53 — 2026-12-03 14:44
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 2pm (UTC) · out of usage credits
+
+*[Called ReadNotifications (46 lines of output).]*
+
+The owner chose cut G7 instead of option (c). Merging `migration`, then redrawing the split for G7.
+
+*[Merge migration and locate the G7 definition (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short; git fetch -q origin migration && git merge --no-edit -q FETCH_HEAD && git log --oneline -3; grep -n "G7" docs/migration/l2-output-pad/PARTITION_75UM.md | head -40
+```
+
+</details>
+
+*[Read the G7 cells section, reference rows and cut definition (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 74,100p docs/migration/l2-output-pad/PARTITION_75UM.md; grep -n "G7" docs/migration/l2-output-pad/results/split_cut_tt.txt | head -30; grep -n "'G7'\|G7" scripts/l2_output_pad/sim_split_cut.py | head -20
+```
+
+</details>
+
+*[Read the cut builder and measurement code (in the cloud container; 156 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 55,212p scripts/l2_output_pad/sim_split_cut.py
+```
+
+</details>
+
+*[View the current pad-part netlist and wrapper (in the cloud container; 73 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && sed -n 1,30p netlist/source/gf180mcu_IOPadDiff2Single.spice; grep -n "^\.subckt\|^\.ends" netlist/source/gf180mcu_IOPadDiff2Single.spice; sed -n 44,80p netlist/source/gf180mcu_IOPadDiff2Single.spice; cat netlist/source/d2s_sys.spice | head -12
+```
+
+</details>
+
+Writing the G7 netlists.
+
+*[Rewrite pad part, slot and wrapper netlists for cut G7 (in the cloud container; 56 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+f = 'netlist/source/gf180mcu_IOPadDiff2Single.spice'
+t = open(f).read()
+i = t.index('.subckt d2s_sp2k')
+head = """* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* gf180mcu_IOPadDiff2Single: PAD PART of the split output pad, cut G7 (owner 2026-12-03 13:42 UTC: "Rule, for now.";
+* docs/migration/l2-output-pad/PARTITION_75UM.md rev 2, "Cells and sheets (G7)"). The cell the pad frame places, on the
+* standard 75 x 350 um gutted pad gf180_cm_io__asig_out. Everything else is in d2s_slot (d2s_slot.spice); d2s_sys
+* (d2s_sys.spice) joins both with today's 11 deck pins. No device is added: flattened d2s_sys equals the unsplit pad
+* 1:1 (scripts/check_split.py). Before the split this file held the whole amplifier: unsplit/gf180mcu_IOPadDiff2Single.spice
+* (reverting = that file back here and d2s_slot's devices back into the pad).
+* Fail-safe condition of G7 (owner's rule): the slot's vdd_5v0 is on whenever the ring (DVDD) is up; with the slot dead,
+* en_hvd / en_bd are undriven and the pad is not clamped (PARTITION_75UM.md, dead-slot rows of split_cut_tt.txt).
+* Pad pins DVDD DVSS VDD VSS pad; core-edge pins (to the slot), in this order at pad x 26, 31, 36, 41, 46, 51, 56 um:
+*   en_hvd en_bd vfb dabp a dabn b.
+* Content (today's devices, same names and sizes):
+*   Xpad the gutted pad as a device (output stage OP on a / ON on b, replicas RP1 = prep -> dabp, RN1 = nrep -> dabn, the
+*        CDM block: vfb = its protected node ana).
+*   XSPA XSPB (2 kOhm stages), XCMA XCMB (Miller capacitors), XSA XSB (output-gate clamps, out of d2s_mpdda_pd).
+* Includes: units.spice ../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice
+"""
+t = head + t[i:]
+i = t.index('.subckt gf180mcu_IOPadDiff2Single')
+t = t[:i] + """.subckt gf180mcu_IOPadDiff2Single DVDD DVSS VDD VSS pad en_hvd en_bd vfb dabp a dabn b
+Xpad pad vfb b b dabn b b b b a a a dabp a a a a DVDD DVSS VDD VSS gf180_cm_io__asig_out
+XSPA pa DVDD DVSS pad d2s_sp2k
+XSPB pb DVDD DVSS pad d2s_sp2k
+XCMA a pa cap_nmos_06v0_b c_width=20u c_length=20u
+XCMB pb b cap_nmos_06v0_b c_width=20u c_length=20u
+* output-gate clamps (SA: OP gates a -> DVDD on en_hvd; SB: ON gates b -> DVSS on en_bd; both enables from the slot)
+XSA a en_hvd DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
+XSB b en_bd DVSS DVSS nfet_06v0 w=2u l=0.7u nf=1
+.ends gf180mcu_IOPadDiff2Single
+"""
+open(f, 'w').write(t)
+
+# d2s_slot: d2s_amp_slot = d2s_mpdda_pd without XSA / XSB (vddo / vsso, en_hv / en_b dropped: they fed nothing else)
+mp = open('netlist/source/d2s_mpdda_pd.spice').read()
+m = re.search(r'\.subckt d2s_mpdda_pd .*?\n(\+.*?)\n(.*?)\.ends d2s_mpdda_pd', mp, re.S)
+par, body = m.group(1), m.group(2)
+body = '\n'.join(l for l in body.splitlines() if not (l.split() and l.split()[0] in ('XSA', 'XSB')))
+for n in ('vddo', 'vsso', 'en_hv', 'en_b'):
+    assert not re.search(r'(?<![\w.])%s(?![\w])' % n, '\n'.join(l for l in body.splitlines() if not l.startswith('*'))), n
+s = open('netlist/source/d2s_slot.spice').read()
+hdr = """* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* d2s_slot: SLOT PART of the split output pad, cut G7 (docs/migration/l2-output-pad/PARTITION_75UM.md rev 2): the level
+* shifter with its input inverters and the pull-down on en_3v3, the complement XIEP / XIEN, the bias tree, en_delay and
+* the amplifier without the output-gate clamps SA / SB (d2s_amp_slot: d2s_mpdda_pd minus XSA XSB; class-AB control
+* ABP NCA ABN with FPL NCL FNL, replica halves RP2 RN2, clamps SABP SABN stay here). Devices and sizes as before (same
+* names). Supplies: vdd / vss = the slot's vdd_5v0 / vss_5v0 (DVDD / DVSS in d2s_sys); vdd3 = the slot's vdd_3v3 (it
+* feeds only XI1 / XI2, which sat on the pad's VDD before). en_3v3_b: port kept, not used (as before).
+* Core-edge ports (to the pad part): en_hvd en_bd vfb dabp a dabn b.
+* Includes: units.spice bias_tree_pd.spice gf180mcu_IOPadDiff2Single.spice (en_delay) and the glue std_inv_2 netlist
+"""
+i = s.index('.subckt d2s_slot')
+slot = s[i:]
+slot = slot.replace('.subckt d2s_slot vdd vss vdd3 vinp vinn vref iref en_3v3 en_3v3_b en_hvd vfb vabp a vcn2 b vabn',
+                    '.subckt d2s_slot vdd vss vdd3 vinp vinn vref iref en_3v3 en_3v3_b en_hvd en_bd vfb dabp a dabn b')
+slot = slot.replace('Xd vdd vss vinp vinn vref vfb a b vbp vbn vbpc vbnc vabp vabn vcn2 d2s_amp_slot',
+                    'Xd vdd vss vinp vinn vref vfb a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hvd en_bd d2s_amp_slot')
+assert 'en_hvd en_bd vfb dabp a dabn b' in slot and 'en_hvd en_bd d2s_amp_slot' in slot
+amp = ('.subckt d2s_amp_slot vdd vss vinp vinn vref vfb a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hvd en_bd\n'
+       + par + '\n' + body.rstrip('\n') + '\n.ends d2s_amp_slot\n\n')
+open('netlist/source/d2s_slot.spice', 'w').write(hdr + amp + slot)
+
+f = 'netlist/source/d2s_sys.spice'
+t = open(f).read()
+t = t.replace('device by\n* device plus the five ADDED devices of the pad part (scripts/check_split.py).',
+              'device by\n* device, 1:1, no device added (cut G7; scripts/check_split.py).')
+t = t.replace('Xpad DVDD DVSS VDD VSS pad en_hvd vfb vabp a vcn2 b vabn gf180mcu_IOPadDiff2Single',
+              'Xpad DVDD DVSS VDD VSS pad en_hvd en_bd vfb dabp a dabn b gf180mcu_IOPadDiff2Single')
+t = t.replace('Xslot DVDD DVSS VDD vinp vinn vref iref en_3v3 en_3v3_b en_hvd vfb vabp a vcn2 b vabn d2s_slot',
+              'Xslot DVDD DVSS VDD vinp vinn vref iref en_3v3 en_3v3_b en_hvd en_bd vfb dabp a dabn b d2s_slot')
+open(f, 'w').write(t)
+EOF
+cat netlist/source/d2s_sys.spice; grep -v "^\*" netlist/source/d2s_slot.spice | head -60
+```
+
+</details>
+
+*[Retarget check_split and sim_split to G7 and run the source check (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+f = 'scripts/check_split.py'
+t = open(f).read()
+reps = [
+("""\"\"\"Identity check of the split output pad: flattened d2s_sys == the unsplit pad, device by device, plus exactly the five
+devices the split adds (option (c), docs/migration/l2-output-pad/PARTITION_75UM.md).""",
+ """\"\"\"Identity check of the split output pad: flattened d2s_sys == the unsplit pad, device by device, strictly 1:1 (cut G7,
+docs/migration/l2-output-pad/PARTITION_75UM.md rev 2; no device added, no net identified)."""),
+("""must be a bijection with the 11 ports mapped to themselves. Two identifications are declared, nothing else:
+  ag  == a        the pass switch XPS splits today's net a into a (slot side) and ag (the OP gates, pad side);
+  en_bdp == en_bd  SB / SABN now take the pad part's local en_bdp instead of en_delay's en_bd.
+The candidate devices left over must be exactly ADDED. Exit status 0 only if everything matches. Standard library only.""",
+ """must be a bijection with the 11 ports mapped to themselves. IDENT (declared net identifications) and ADDED (candidate
+devices without a reference) are empty for G7: every candidate device must be mapped. Exit status 0 only if everything
+matches. Standard library only."""),
+("MOVED = ('XSA', 'XSB', 'XABP', 'XNCA', 'XABN', 'XRP2', 'XRN2', 'XSABP', 'XSABN')", "MOVED = ('XSA', 'XSB')"),
+("""MAP = [(r'^Xd\\.(%s)$' % '|'.join(MOVED), r'Xpad.\\1'),        # class-AB control, replica halves, clamps -> pad part""",
+ """MAP = [(r'^Xd\\.(%s)$' % '|'.join(MOVED), r'Xpad.\\1'),        # output-gate clamps SA / SB -> pad part"""),
+("ADDED = {'Xpad.XPIP', 'Xpad.XPIN', 'Xpad.XPDH1', 'Xpad.XPDH2', 'Xpad.XPS'}\nIDENT = {'Xpad.ag': 'a', 'Xpad.en_bdp': 'Xslot.en_bd'}",
+ "ADDED = set()\nIDENT = {}"),
+("""    print(f'{label}: reference {len(ref)} devices, candidate {len(cand)} devices ({len(cand) - len(ADDED)} mapped 1:1 + '
+          f'{len(ADDED)} ADDED: {" ".join(sorted(ADDED))}), nets mapped {len(nmap)}; MISMATCHES {len(bad)}')""",
+ """    print(f'{label}: reference {len(ref)} devices, candidate {len(cand)} devices ({len(cand) - len(ADDED)} mapped 1:1, '
+          f'{len(ADDED)} ADDED{(": " + " ".join(sorted(ADDED))) if ADDED else ""}), nets mapped {len(nmap)}; MISMATCHES {len(bad)}')"""),
+]
+for a, b in reps:
+    assert t.count(a) == 1, a[:80]
+    t = t.replace(a, b)
+open(f, 'w').write(t)
+
+f = 'scripts/sim_split.py'
+t = open(f).read()
+reps = [
+("""\"\"\"The split output pad (netlist/source: pad part gf180mcu_IOPadDiff2Single, d2s_slot, d2s_sys) run through the same
+benches as l2-output-pad's scripts/l2_output_pad/sim_split_cut.py, to reproduce its cut GABS (option (c)) rows on this""",
+ """\"\"\"The split output pad (netlist/source: pad part gf180mcu_IOPadDiff2Single, d2s_slot, d2s_sys) run through the same
+benches as l2-output-pad's scripts/l2_output_pad/sim_split_cut.py, to reproduce its cut G7 rows on this"""),
+("X = 'en_hvd vfb vabp a vcn2 b vabn'.split()", "X = 'en_hvd en_bd vfb dabp a dabn b'.split()   # core-edge nets (cut G7)"),
+("C.measure('GABS', v, 'on')", "C.measure('G7', v, 'on')"),
+("C.measure('GABS', v, 'dead', vpad=vp, rload=rload)", "C.measure('G7', v, 'dead', vpad=vp, rload=rload)"),
+("'## 1. Slot powered", "'## 1. Slot powered"),
+("cut GABS rows in `docs/migration/l2-output-pad/results/split_cut_tt.txt`.']", "cut G7 rows in `docs/migration/l2-output-pad/results/split_cut_tt.txt`.']"),
+("lines = ['# Split output pad, option (c), on this netlist", "lines = ['# Split output pad, cut G7, on this netlist"),
+("| V(OP gates ag) |", "| V(OP gates a) |"),
+]
+for a, b in reps:
+    assert t.count(a) == 1, a[:80]
+    t = t.replace(a, b)
+open(f, 'w').write(t)
+EOF
+grep -n "GABS\|option (c)\|ag" scripts/sim_split.py scripts/check_split.py | head; python3 -I scripts/check_split.py
+```
+
+</details>
+
+*[Negative tests of the G7 identity check (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && python3 -c "
+import check_split as C, os
+common=[os.path.join(C.SRC,f) for f in ('units.spice','bias_tree_pd.spice')]
+ref=C.flatten(C.read(common+[os.path.join(C.SRC,'d2s_mpdda_pd.spice'),os.path.join(C.SRC,'unsplit','gf180mcu_IOPadDiff2Single.spice')]),'gf180mcu_IOPadDiff2Single')
+cand=C.flatten(C.read(common+[os.path.join(C.SRC,f) for f in ('gf180mcu_IOPadDiff2Single.spice','d2s_slot.spice','d2s_sys.spice')]),'d2s_sys')
+c2=[(p,m,(['en_hvd' if n=='en_bd' else n for n in nets] if p=='Xpad.XSB' else nets),s) for p,m,nets,s in cand]
+C.compare(ref,c2,'neg: XSB gate on en_hvd')
+c3=[x for x in cand if x[0]!='Xslot.Xd.XRP2']
+C.compare(ref,c3,'neg: XRP2 missing')
+" | grep -v "^    "
+```
+
+</details>
+
+Identity check works: 0 mismatches at 1:1, and both negative tests are caught. Starting the G7 simulation rerun in the background while I redraw the sheets.
+
+*[Run the G7 split benches (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && timeout 3000 python3 scripts/sim_split.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/sim_split_g7.log 2>&1; tail -16 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/sim_split_g7.log
+```
+
+</details>
+
+Now redrawing the sheets for G7: the pad part becomes much simpler (pad cell, Miller branches, SA, SB).
+
+*[Locate the split functions in draw_sheets.py (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^def \|^MOVED\|^CORE\|^UNSPLIT\|^SRC2\|^# ----\|^# The split\|^# gf180mcu\|^# The unsplit" draw_sheets.py | sed -n 1,60p
+```
+
+</details>
+
+*[Created task "Split redone for cut G7 (owner decision): netlists, sheets, checks, sim_split".]*
+
+*[View the split-related parts of draw_sheets.py (in the cloud container; 148 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 523,545p draw_sheets.py && sed -n 590,606p draw_sheets.py && sed -n 640,660p draw_sheets.py && sed -n 841,860p draw_sheets.py && sed -n 1032,1070p draw_sheets.py && sed -n 1098,1125p draw_sheets.py
+```
+
+</details>
+
+Applying the G7 edits to draw_sheets.py.
+
+*[Redraw the split sheets for G7 and run all checks (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+f = 'draw_sheets.py'
+t = open(f).read()
+def sub(a, b):
+    global t
+    assert t.count(a) == 1, a[:100]
+    t = t.replace(a, b)
+# ---- d2s_slot (top(split=True))
+i = t.index("        s = Sheet('d2s_slot: SLOT PART of the split output pad (option (c))")
+j = t.index("    s.top = -1060\n", i)
+t = t[:i] + """        s = Sheet('d2s_slot: SLOT PART of the split output pad (cut G7): enable, level shifter, bias tree, en_delay, amplifier d2s_amp_slot',
+                  ['Everything of the unsplit pad (schematic/xschem_unsplit) except the pad part: the pad cell, CMA / CMB with XSPA / XSPB, and the output-gate clamps SA / SB.',
+                   'Supplies: vdd / vss = the slot\\'s vdd_5v0 / vss_5v0 (DVDD / DVSS in d2s_sys), vdd3 = vdd_3v3 (only XI1 / XI2, on the pad\\'s VDD before the split).',
+                   'Enable (top left): XPDE1 / XPDE2 pull en_3v3 down (disabled when low or floating; en_3v3_b is a port, not used inside). XI1 / XI2 (std_inv_2) feed the level shifter',
+                   '(XM1 .. XM10, inputs SWAPPED: its output is en_b, its power-up state with vdd3 off means disabled). XIEP / XIEN make en_hv; XED (en_delay) makes en_hvd / en_bd',
+                   '(the clamps SABP / SABN in Xd here, SA / SB in the pad part). Owner\\'s rule (G7 is fail-safe only under it): the slot\\'s vdd_5v0 is on whenever DVDD is up;',
+                   'no keepers: enable 0 while the supplies change, vdd_3v3 on before vdd_5v0, vdd_5v0 off before vdd_3v3. Core-edge ports (right): en_hvd en_bd vfb dabp a dabn b.',
+                   SRC % ('d2s_slot.spice', 'd2s_slot')])
+""" + t[j:]
+sub("""    if split:   # en_hvd to the pad part; en_bd drives nothing (the pad part makes en_bdp)
+        s.w((1420, -570), (2100, -570), net='en_hvd')
+        s.pin('opin', 2100, -570, 'en_hvd')
+        s.w((1420, -550), (1460, -550), net='en_bd')
+        s.lab(1460, -550, 'en_bd', 1)
+    else:
+        s.w((1420, -570), (1470, -570), (1470, -460), (1520, -460), net='en_hvd')
+        s.w((1420, -550), (1450, -550), (1450, -440), (1520, -440), net='en_bd')
+        s.lab(1490, -460, 'en_hvd', 1, wire=True)
+        s.lab(1490, -440, 'en_bd', 1, wire=True)
+""", """    s.w((1420, -570), (1470, -570), (1470, -460), (1520, -460), net='en_hvd')
+    s.w((1420, -550), (1450, -550), (1450, -440), (1520, -440), net='en_bd')
+    s.lab(1490, -460, 'en_hvd', 1, wire=True)
+    s.lab(1490, -440, 'en_bd', 1, wire=True)
+    if split:   # en_hvd / en_bd also to the pad part (SA / SB)
+        s.w((1470, -570), (2100, -570), net='en_hvd')
+        s.pin('opin', 2100, -570, 'en_hvd')
+        s.w((1450, -550), (2100, -550), net='en_bd')
+        s.pin('opin', 2100, -550, 'en_bd')
+""")
+i = t.index("    if split:   # core-edge outputs to the pad part (right edge); vfb comes back from the pad")
+j = t.index("        import re\n", i)
+t = t[:i] + """    if split:   # core-edge outputs to the pad part (right edge); vfb comes back from the pad, dabp / dabn are the replica legs
+        for y, n, k in ((-460, 'dabp', 'iopin'), (-440, 'a', 'opin'), (-400, 'vfb', 'ipin'), (-360, 'b', 'opin'), (-340, 'dabn', 'iopin')):
+            s.w((1880, y), (2100, y), net=n)
+            s.pin(k, 2100, y, n, 1 if k == 'ipin' else 0)
+""" + t[j:]
+# the unsplit-only labels dabp / dabn at Xd and the right part are drawn after; check that the split returns before them
+# ---- split block header
+sub("""# The split (option (c), coordinator GO 2026-12-03; docs/migration/l2-output-pad/PARTITION_75UM.md): pad part""",
+    """# The split, cut G7 (owner 2026-12-03 13:42 UTC: "Rule, for now."; docs/migration/l2-output-pad/PARTITION_75UM.md rev 2,
+# "Cells and sheets (G7)"; option (c) is in the git history only): pad part""")
+sub("MOVED = ('SA', 'SB', 'ABP', 'NCA', 'ABN', 'RP2', 'RN2', 'SABP', 'SABN')", "MOVED = ('SA', 'SB')")
+i = t.index("def d2s_amp_slot():")
+j = t.index("def d2s_slot():")
+t = t[:i] + '''def d2s_amp_slot():
+    """d2s_mpdda_pd as drawn, without the output-gate clamps SA / SB (moved into the pad part) and their wires (pruned)."""
+    s = d2s_mpdda_pd(save=False)
+    s.title = 'd2s_amp_slot: the amplifier in the slot (split, cut G7): d2s_mpdda_pd without the output-gate clamps SA / SB'
+    s.notes = ['[1] units A: vinp - vref, B: vref - vinn, C1 = C2: vref - vfb -> with vfb on the pad: pad - vref = (vinp - vinn) / 2.',
+               '[2] fold: sinks SX / SY (vbn), cascodes CX / CY (vbnc). [3] mirror PL / PCL -> PR / PCR into a (cascode gates vbpc).',
+               '[4] class-AB control ABP (vabp) / ABN (vabn) between a and b, NCA (vcn2) on the drain of ABN; [5] FPL / NCL / FNL: its copy in the mirror input branch.',
+               '[8] RP2 / RN2: upper halves of the class-AB diode stacks (sources dabp / dabn on the replica legs RP1 / RN1 in the pad part).',
+               '[E] clamps SABP vabp -> vdd (en_hvd), SABN vabn -> vss (en_bd). Moved into the pad part: SA (a -> DVDD) and SB (b -> DVSS).',
+               'Placement and wires: those of d2s_mpdda_pd.sch (scripts/draw_sheets.py prune()); a / b / dabp / dabn / en_hvd / en_bd are ports to the pad part.',
+               SRC % ('d2s_slot.spice', 'd2s_amp_slot')]
+    prune(s, set(MOVED), {'vddo', 'vsso', 'en_hv', 'en_b'})
+    s.save('d2s_amp_slot')
+
+
+def padpart():
+    """The pad part (cut G7): the pad cell with CMA / CMB and their 2 kOhm stages (right, as in the unsplit sheet) and the
+    output-gate clamps SA / SB; core-edge pins on the left in the pad-edge order."""
+    s = Sheet('gf180mcu_IOPadDiff2Single (split, cut G7): the PAD PART, in the 75 x 350 um pad frame (gf180_cm_io__asig_out)',
+              ['Pad cell Xpad (10 PMOS fingers on a, 6 NMOS fingers on b, replica legs prep -> dabp / nrep -> dabn, pad resistors and diodes; ana = vfb, back to the slot).',
+               'CMA a -> pa and CMB pb -> b (cap_nmos_06v0_b 20u x 20u) behind the 2 kOhm stages XSPA / XSPB. Clamps: SA a -> DVDD on en_hvd, SB b -> DVSS on en_bd (both from the slot).',
+               'No device added: flattened d2s_sys = the unsplit pad 1:1 (scripts/check_split.py). The rest of the amplifier is in d2s_slot.',
+               'Owner\\'s rule (G7 is fail-safe only under it): the slot\\'s vdd_5v0 is on whenever DVDD is up. No keepers: enable 0 while the supplies change,',
+               'vdd_3v3 on before vdd_5v0, vdd_5v0 off before vdd_3v3. Core-edge pins at pad x 26 .. 56 um: en_hvd en_bd vfb dabp a dabn b.',
+               SRC2 % ('gf180mcu_IOPadDiff2Single.spice', 'gf180mcu_IOPadDiff2Single')])
+    s.top = -1060
+    N, P = 'nfet_06v0', 'pfet_06v0'
+    # ---- ports: supplies, the core-edge pins (left, in the pad-edge order), pad (right)
+    s.pin('iopin', 60, -1000, 'DVDD', 1)
+    s.pin('iopin', 60, -960, 'VDD', 1)
+    for y, n in ((-880, 'en_hvd'), (-840, 'en_bd'), (-800, 'vfb'), (-760, 'dabp'), (-720, 'a'), (-680, 'dabn'), (-640, 'b')):
+        s.pin('ipin' if n in ('en_hvd', 'en_bd', 'a', 'b') else 'iopin', 60, y, n, 0 if n in ('en_hvd', 'en_bd', 'a', 'b') else 1)
+    s.pin('iopin', 60, 20, 'VSS', 1)
+    s.pin('iopin', 60, 60, 'DVSS', 1)
+    s.pin('iopin', 2700, -420, 'pad')
+    s.w((60, -1000), (2320, -1000), net='DVDD')
+    s.w((60, 60), (2320, 60), net='DVSS')
+    for y, n in ((-960, 'VDD'), (20, 'VSS'), (-800, 'vfb'), (-760, 'dabp'), (-680, 'dabn')):
+        s.w((60, y), (120, y), net=n)
+        s.lab(120, y, n, 1)
+    s.w((60, -880), (1760, -880), (1760, -780), (1780, -780), net='en_hvd')
+    s.w((60, -840), (1660, -840), (1660, -580), (1680, -580), net='en_bd')
+    s.w((60, -720), (2040, -720), (2040, -310), (2120, -310), net='a')
+    s.w((60, -640), (2000, -640), (2000, -470), (2120, -470), net='b')
+    s.lab(1200, -880, 'en_hvd', 1, wire=True)
+    s.lab(1200, -840, 'en_bd', 1, wire=True)
+    s.lab(1200, -720, 'a', 1, wire=True)
+    s.lab(1200, -640, 'b', 1, wire=True)
+    # ---- output-gate clamps: SA (a -> DVDD, gate en_hvd), SB (b -> DVSS, gate en_bd)
+    s.mos('SA', P, 1800, -780, W='2u', L='0.7u')
+    s.w((1820, -750), (1820, -720), net='a')
+    s.w((1820, -810), (1820, -900), net='DVDD')
+    s.lab(1820, -900, 'DVDD', 1)
+    s.w((1820, -780), (1850, -780), (1850, -830), (1820, -830), net='DVDD')
+    s.mos('SB', N, 1700, -580, W='2u', L='0.7u')
+    s.w((1720, -610), (1720, -640), net='b')
+    s.w((1720, -550), (1720, -520), net='DVSS')
+    s.lab(1720, -520, 'DVSS', 1)
+    s.w((1720, -580), (1750, -580), (1750, -530), (1720, -530), net='DVSS')
+    # ---- output stage: the pad cell Xpad; gate buses b (ng*) and a (pg*) on its left (as in the unsplit sheet)
+    s.inst('gf180_cm_io__asig_out', 'Xpad', 2300, -400)
+    for y in (-540, -520, -480, -460, -440, -420):
+        s.w((2160, y), (2120, y), net='b')
+    for y in (-400, -380, -360, -320, -300, -280, -260):
+        s.w((2160, y), (2120, y), net='a')
+    s.w((2120, -760), (2120, -420), net='b')
+    s.w((2120, -400), (2120, -40), net='a')
+    s.w((2160, -500), (2080, -500), net='dabn')
+    s.lab(2080, -500, 'dabn', 0)
+    s.w((2160, -340), (2080, -340), net='dabp')
+    s.lab(2080, -340, 'dabp', 0)
+    s.w((2440, -380), (2480, -380), net='vfb')
+    s.lab(2480, -380, 'vfb', 1)
+    s.w((2260, -580), (2260, -600), net='DVDD')
+    s.lab(2260, -600, 'DVDD', 0)
+    s.w((2340, -580), (2340, -600), net='VDD')
+    s.lab(2340, -600, 'VDD', 1)
+    s.w((2260, -220), (2260, -200), net='DVSS')
+    s.lab(2260, -200, 'DVSS', 0)
+    s.w((2340, -220), (2340, -200), net='VSS')
+    s.lab(2340, -200, 'VSS', 1)
+    # ---- pad trunk, Miller capacitors behind their 2 kOhm stages (CMB on b above, CMA on a below)
+    s.w((2440, -420), (2500, -420), net='pad')
+    s.w((2500, -420), (2700, -420), net='pad')
+    s.w((2500, -760), (2500, -40), net='pad')
+    s.cap('CMB', 2200, -760, 1, 0, W='20u', L='20u')
+    s.w((2120, -760), (2170, -760), net='b')
+    s.inst('d2s_sp2k', 'XSPB', 2320, -760, 0, 1)
+    s.w((2230, -760), (2240, -760), net='pb')
+    s.lab(2240, -760, 'pb', 0, wire=True)
+    s.w((2400, -760), (2500, -760), net='pad')
+    s.w((2320, -840), (2320, -1000), net='DVDD')
+    s.w((2320, -680), (2320, -660), net='DVSS')
+    s.lab(2320, -660, 'DVSS', 1)
+    s.cap('CMA', 2200, -40, 3, 0, W='20u', L='20u')
+    s.w((2120, -40), (2170, -40), net='a')
+    s.inst('d2s_sp2k', 'XSPA', 2320, -40, 0, 1)
+    s.w((2230, -40), (2240, -40), net='pa')
+    s.lab(2240, -40, 'pa', 0, wire=True)
+    s.w((2400, -40), (2500, -40), net='pad')
+    s.w((2320, -120), (2320, -140), net='DVDD')
+    s.lab(2320, -140, 'DVDD', 1)
+    s.w((2320, 40), (2320, 60), net='DVSS')
+    s.save('gf180mcu_IOPadDiff2Single')
+
+
+''' + t[j:]
+sub("""               'scripts/check_split.py --sheet: flattened d2s_sys = the unsplit pad + the five devices the split adds (XPIP XPIN XPDH1 XPDH2 XPS in Xpad).',""",
+    """               'scripts/check_split.py --sheet: flattened d2s_sys = the unsplit pad, device by device, 1:1 (cut G7, no device added).',""")
+sub("""    for i, n in enumerate(('en_hvd', 'vfb', 'vabp', 'a', 'vcn2', 'b', 'vabn')):
+        y = -120 + 40 * i""", """    for i, n in enumerate(CORE):
+        y = -120 + 40 * i""")
+sub("CORE = ('en_hvd', 'vfb', 'vabp', 'a', 'vcn2', 'b', 'vabn')", "CORE = ('en_hvd', 'en_bd', 'vfb', 'dabp', 'a', 'dabn', 'b')   # cut G7, pad-edge order")
+sub("""    cdir = {'en_hvd': 'in', 'vfb': 'out', 'vabp': 'in', 'a': 'in', 'vcn2': 'in', 'b': 'in', 'vabn': 'in'}""",
+    """    cdir = {'en_hvd': 'in', 'en_bd': 'in', 'vfb': 'out', 'dabp': 'inout', 'a': 'in', 'dabn': 'inout', 'b': 'in'}""")
+sub("""            ['pad part (split, (c))', 'output stage, CMA / CMB,', 'class-AB control, clamps,', '+ 5 ADDED'])""",
+    """            ['pad part (split, G7)', 'output stage, CMA / CMB,', 'clamps SA / SB'])""")
+sub("""    sdir = {'en_hvd': 'out', 'vfb': 'in', 'vabp': 'out', 'a': 'out', 'vcn2': 'out', 'b': 'out', 'vabn': 'out'}""",
+    """    sdir = {'en_hvd': 'out', 'en_bd': 'out', 'vfb': 'in', 'dabp': 'inout', 'a': 'out', 'dabn': 'inout', 'b': 'out'}""")
+sub("""            ['slot part (split, (c))', 'enable, level shifter,', 'bias, en_delay,', 'amplifier'])""",
+    """            ['slot part (split, G7)', 'enable, level shifter,', 'bias, en_delay,', 'amplifier'])""")
+sub("""    gone = ('vddo', 'vsso', 'dabp', 'dabn', 'en_hv', 'en_b', 'en_hvd', 'en_bd')""", """    gone = ('vddo', 'vsso', 'en_hv', 'en_b')""")
+sub("""        if l.startswith('A 4 -165 -40 '):   # the bubble of en_bd
+            continue
+""", "")
+sub("""Split (option (c), 2026-12-03): gf180mcu_IOPadDiff2Single is now the PAD PART (padpart()); d2s_slot (top(split=True))""",
+    """Split (cut G7, owner 2026-12-03): gf180mcu_IOPadDiff2Single is now the PAD PART (padpart()); d2s_slot (top(split=True))""")
+# box() is unused now: remove
+sub('''    def box(self, x1, y1, x2, y2):
+        """A dashed frame (graphics only)."""
+        self.o.append('B 4 %d %d %d %d {dash=5 fill=false}' % (x1, y1, x2, y2))
+
+''', '')
+open(f, 'w').write(t)
+EOF
+grep -n "option (c)\|ADDED\|XPS\|ag'" draw_sheets.py | head; python3 draw_sheets.py syms d2s_amp_slot d2s_slot gf180mcu_IOPadDiff2Single d2s_sys | tail -6 && sed -i "s/    ('d2s_slot.spice', 'd2s_slot', dict(en_hvd='out', vabp='out', a='out', vcn2='out', b='out', vabn='out')),/    ('d2s_slot.spice', 'd2s_slot', dict(en_hvd='out', en_bd='out', a='out', b='out', dabp='inout', dabn='inout')),/; s/    ('d2s_slot.spice', 'd2s_amp_slot', dict(a='out', b='out')),/    ('d2s_slot.spice', 'd2s_amp_slot', dict(a='out', b='out', dabp='inout', dabn='inout')),/; s/# split (option (c), 2026-12-03)/# split (cut G7, 2026-12-03)/" gen_sheets.py && grep -n "d2s_slot\|split" gen_sheets.py && python3 check_sheets.py | tail -6; python3 check_sheets.py --unsplit | tail -1; cd .. && python3 -I scripts/check_split.py --sheet
+```
+
+</details>
+
+The pruning dropped label-terminated wires at RP2/RN2 (labels weren't counted as anchors). Fixing prune() so kept-net labels anchor wires.
+
+*[Fix pruning anchors, recheck, and read the G7 simulation output (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+f = 'draw_sheets.py'
+t = open(f).read()
+a = """    anchors = {p for l, islab, pins in insts if not islab for p in pins}
+"""
+b = """    # every remaining instance pin anchors a wire end, labels included (a label names the net there: a stub that ends in
+    # a label of a kept net is a real connection)
+    anchors = {p for l, islab, pins in insts for p in pins}
+"""
+assert t.count(a) == 1
+t = t.replace(a, b)
+t = t.replace("""    where something attaches (removed if nothing does); repeated until stable. Labels left off every wire go too.\"\"\"""",
+              """    where something attaches (removed if nothing does); repeated until stable. Labels of kept nets anchor wires.\"\"\"""")
+open(f, 'w').write(t)
+EOF
+python3 draw_sheets.py d2s_amp_slot && python3 check_sheets.py | tail -6; cd .. && python3 -I scripts/check_split.py --sheet | grep -v "^    "; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/sim_split_g7.log
+```
+
+</details>
+
+*[Compare reference and this netlist at dead-slot 1k with different initial guesses (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && cat > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/g7_ops.py <<'EOF'
+import sys, os
+sys.path.insert(0, '/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts')
+sys.path.insert(0, '/home/user/gf180_cm_ip__single2diff2single/scripts/l2_output_pad')
+import d2s_sim as S, sim_split
+S0 = S.SRC
+import sim_split_cut as C
+ref = C.make('G7')
+mine = sim_split.folder()
+orig = C.op_deck
+def with_nodeset(ns):
+    def od(*a, **k):
+        d = orig(*a, **k)
+        return d + ('.nodeset ' + ' '.join(f'v(x1.{n})={v}' for n, v in ns.items()) + '\n' if ns else '')
+    return od
+keys = ['ipad', 'vg', 'v(x1.b)', 'v(x1.en_hvd)', 'v(x1.vdd_s)', 'i(vdvdd)', 'iqp']
+for vdd in (5.5, 3.0):
+  for label, src in (('reference make(G7)', ref), ('this netlist', mine)):
+    for ns in ({}, {'a': 4.765, 'b': 4.765}, {'a': 3.886, 'b': 3.886}) if vdd == 5.5 else ({}, {'a': 2.114, 'b': 2.114}):
+        S.SRC = src
+        C.op_deck = with_nodeset(ns)
+        o = C.measure('G7', vdd, 'dead', vpad=0.0, rload='1k')
+        print(vdd, label, ns or 'no nodeset', ' '.join(f'{k}={o.get(k, float("nan")):.4g}' for k in keys), flush=True)
+EOF
+timeout 1200 python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/g7_ops.py 2>&1 | grep -v "^ *$" | tail -12
+```
+
+</details>
+
+*[Rerun the operating-point comparison with a pre-split reference folder (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = '/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/g7_ops.py'
+t = open(p).read()
+t = t.replace("ref = C.make('G7')", """import tempfile, shutil
+pre = tempfile.mkdtemp(prefix='presplit_')   # the source folder as before the split (unsplit top as the main file)
+for f in os.listdir(S0):
+    if os.path.isfile(os.path.join(S0, f)):
+        shutil.copy(os.path.join(S0, f), pre)
+shutil.copy(os.path.join(S0, 'unsplit', 'gf180mcu_IOPadDiff2Single.spice'), pre)
+C.SRC0 = pre
+ref = C.make('G7')
+os.makedirs(os.path.join(ref, 'unsplit'), exist_ok=True)
+shutil.copy(os.path.join(ref, 'gf180mcu_IOPadDiff2Single.spice'), os.path.join(ref, 'unsplit'))""")
+open(p, 'w').write(t)
+EOF
+timeout 1200 python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/g7_ops.py 2>&1 | grep -v "^ *$" | tail -12
+```
+
+</details>
+
+*[Fix import order and rerun the comparison (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = '/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/g7_ops.py'
+t = open(p).read()
+t = t.replace("""sys.path.insert(0, '/home/user/gf180_cm_ip__single2diff2single/scripts/l2_output_pad')
+import d2s_sim as S, sim_split""", """import d2s_sim as S, sim_split
+sys.path.append('/home/user/gf180_cm_ip__single2diff2single/scripts/l2_output_pad')""")
+open(p, 'w').write(t)
+EOF
+timeout 1200 python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/g7_ops.py 2>&1 | grep -v "^ *$" | tail -12
+```
+
+</details>
+
+*[View the sys-cell builder of sim_split (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 30,52p sim_split.py
+```
+
+</details>
+
+*[Add the 1 mOhm core-edge links to sim_split's wrapper (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+f = 'sim_split.py'
+t = open(f).read()
+a = t[t.index("    def sys_cell(name, pins, loopfix):"):t.index("    cells = sys_cell(")]
+b = """    def sys_cell(name, pins, loopfix):
+        # as sim_split_cut's wrapper: the slot side of each core-edge net (<n>_s) joins the pad side through 1 mOhm
+        # (RLN_<n>); with links=False the two sides are one net. In d2s_loopfix the slot's vfb is the loop-break pin.
+        sn = lambda n: ('vfb' if (loopfix and n == 'vfb') else (n + '_s' if links else n))  # noqa: E731
+        s = [f'.subckt {name} {pins} rgate=1 rload=1e12 rgate3=1 rload3=1e12',
+             'RG5 DVDD vdd_s {rgate}', 'RL5 vdd_s DVSS {rload}', 'RG3 VDD vdd3_s {rgate3}', 'RL3 vdd3_s DVSS {rload3}',
+             'Xs vdd_s DVSS vdd3_s vinp vinn vref iref en_3v3 en_3v3_b ' + ' '.join(sn(n) for n in X) + ' d2s_slot',
+             'Xp DVDD DVSS VDD VSS pad ' + ' '.join(('ana' if (loopfix and n == 'vfb') else n) for n in X) + ' d2s_padpart']
+        if links:
+            s += [f'RLN_{n} {n}_s {n} 1m' for n in X if not (loopfix and n == 'vfb')]
+        s.append(f'.ends {name}')
+        return s
+
+"""
+t = t.replace(a, b)
+t = t.replace("def folder():\n    d = tempfile.mkdtemp(prefix='split_mine_')", "def folder(links=True):\n    d = tempfile.mkdtemp(prefix='split_mine_')")
+open(f, 'w').write(t)
+EOF
+sed -n 55,110p sim_split.py
+```
+
+</details>
+
+*[Run G7 split benches with and without the 1 mOhm links (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+f = 'sim_split.py'
+t = open(f).read()
+reps = [
+("""        for rload in ('10k', '1k'):
+            for v in (3.0, 5.5):
+                for vp in (0.0, 1.0, v):
+                    o = C.measure('G7', v, 'dead', vpad=vp, rload=rload)
+                    if 'error' in o:
+                        lines.append(f'| this netlist | {rload} | {v} | {vp} | ERROR {o["error"][:150]} |')""",
+"""        for links in (True, False):
+          S.SRC = folder(links)
+          tag = 'this netlist' if links else 'this netlist, one net (no 1 mOhm links)'
+          for rload in ('10k', '1k'):
+            for v in (3.0, 5.5):
+                for vp in (0.0, 1.0, v):
+                    o = C.measure('G7', v, 'dead', vpad=vp, rload=rload)
+                    if 'error' in o:
+                        lines.append(f'| {tag} | {rload} | {v} | {vp} | ERROR {o["error"][:150]} |')"""),
+("""                    lines.append(f"| this netlist | {rload} | {v} | {vp:.1f} |""", """                    lines.append(f"| {tag} | {rload} | {v} | {vp:.1f} |"""),
+("""             'cut G7 rows in `docs/migration/l2-output-pad/results/split_cut_tt.txt`.']""",
+ """             'cut G7 rows in `docs/migration/l2-output-pad/results/split_cut_tt.txt`. As there, each core-edge net is two nodes '
+             '(slot side, pad side) joined by 1 mOhm. Section 3 also without those links (one net): with the slot dead, '
+             'en_hvd / en_bd are undriven in G7 and set by leakage only, so the dead-slot operating point is ill-conditioned '
+             'and need not be unique (1 kOhm, 5.5 V: see the second table).']"""),
+]
+for a, b in reps:
+    assert t.count(a) == 1, a[:90]
+    t = t.replace(a, b)
+open(f, 'w').write(t)
+EOF
+python3 -c "import ast;ast.parse(open('sim_split.py').read())" && cd .. && timeout 3000 python3 scripts/sim_split.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/sim_split_g7b.log 2>&1; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/sim_split_g7b.log
+```
+
+</details>
+
+*[Render the G7 sheets (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 render_sheets.py gf180mcu_IOPadDiff2Single d2s_amp_slot d2s_slot d2s_sys | tail -4
+```
+
+</details>
+
+*[Read gf180mcu_IOPadDiff2Single.png (in the cloud container; image shown to the assistant).  
+Read d2s_amp_slot.png (in the cloud container; image shown to the assistant).]*
+
+*[Remove option (c)-only files and update READMEs for G7 (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && git rm -q scripts/sim_pdh.py verification/sim/results/pdh_l30.md && rm -f verification/sim/results/enable_split.md && python3 - <<'EOF'
+f = 'README.md'
+t = open(f).read()
+i = t.index('## Split (option (c)')
+j = t.index('## Scripts\n')
+t = t[:i] + """## Split (cut G7, owner 2026-12-03 13:42 UTC; `docs/migration/l2-output-pad/PARTITION_75UM.md` rev 2)
+
+The pins and structure above are those of the UNSPLIT pad: `netlist/source/unsplit/gf180mcu_IOPadDiff2Single.spice`,
+sheet `schematic/xschem_unsplit/` (the deck DUT until it switches to `d2s_sys`; `d2s_sim.py` and the scripts on it read
+that file). Since the split:
+
+| cell (file) | sheet | content |
+|---|---|---|
+| `gf180mcu_IOPadDiff2Single` (`gf180mcu_IOPadDiff2Single.spice`) | `schematic/xschem/` | PAD PART, in the 75 x 350 um pad frame: pad cell, CMA / CMB with XSPA / XSPB, the output-gate clamps SA / SB. No device added. Pins `DVDD DVSS VDD VSS pad en_hvd en_bd vfb dabp a dabn b` (core-edge pins in the pad-edge order, x 26 .. 56 um) |
+| `d2s_slot` (`d2s_slot.spice`) | `schematic/xschem/` | SLOT PART: enable path, level shifter, bias tree, en_delay, `d2s_amp_slot` (d2s_mpdda_pd without SA / SB: class-AB control, replica halves RP2 / RN2, clamps SABP / SABN stay here). Pins `vdd vss vdd3 vinp vinn vref iref en_3v3 en_3v3_b en_hvd en_bd vfb dabp a dabn b` (the port order for XD2S in slot_16) |
+| `d2s_sys` (`d2s_sys.spice`) | `schematic/xschem/` | wrapper Xslot + Xpad with the 11 pins of the unsplit pad (same symbol geometry; testbenches place `d2s_sys.sym`) |
+
+Checks: `python3 scripts/check_sheets.py` (all sheets) and `--unsplit`; `python3 -I scripts/check_split.py --sheet`
+(flattened d2s_sys = the unsplit pad, strictly 1:1); `python3 scripts/sim_split.py` (l2-output-pad's G7 rows on this
+netlist, `verification/sim/results/split_gabs.md`). Owner's rule, under which G7 is fail-safe: the slot's vdd_5v0 is on
+whenever DVDD is up (with the slot dead, en_hvd / en_bd are undriven and the pad is not clamped). No keepers: enable 0
+while the supplies change; vdd_3v3 on before vdd_5v0, vdd_5v0 off before vdd_3v3. Option (c) (pad part with the
+class-AB control and five added devices) was drawn first and is in the git history only (3a9bd7de, d1f5c540).
+
+""" + t[j:]
+open(f, 'w').write(t)
+f = 'schematic/xschem_unsplit/README.md'
+t = open(f).read()
+t = t.replace("""Since the split (option (c), coordinator GO 2026-12-03; `docs/migration/l2-output-pad/PARTITION_75UM.md`), the cell""",
+              """Since the split (cut G7, owner 2026-12-03; `docs/migration/l2-output-pad/PARTITION_75UM.md` rev 2), the cell""")
+t = t.replace("""same 11 pins as this sheet). `python3 -I scripts/check_split.py --sheet` shows that flattened `d2s_sys` equals this pad
+plus the five devices the split adds. Check this sheet: `python3 scripts/check_sheets.py --unsplit`.""",
+              """same 11 pins as this sheet). `python3 -I scripts/check_split.py --sheet` shows that flattened `d2s_sys` equals this pad
+1:1. Check this sheet: `python3 scripts/check_sheets.py --unsplit`.""")
+t = t.replace("""`netlist/source/`, and the pad part's five ADDED devices out.""", """`netlist/source/`.""")
+open(f, 'w').write(t)
+EOF
+grep -n "option (c)\|ADDED\|five" schematic/xschem_unsplit/README.md README.md scripts/*.py netlist/source/*.spice | grep -v "sim_enable_split" | head
+```
+
+</details>
+
+G7 sheets are drawn and checked (0 mismatches, strictly 1:1). The G7 dead-slot rerun is still running. Meanwhile I'm adapting the enable-transient script to G7.
+
+*[Adapt the enable-transient script to cut G7 (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && python3 - <<'EOF'
+f = 'sim_enable_split.py'
+t = open(f).read()
+i = t.index('"""Enable / disable')
+j = t.index('import argparse')
+t = t[:i] + '''"""Enable / disable transients of the split output pad (cut G7) against the unsplit pad: the same devices, now in two
+parts joined by the seven core-edge nets (en_hvd en_bd vfb dabp a dabn b). Asked for by the coordinator after the
+split; the deck (g1-test-decks) runs the full enable_3v3 / enable_5v0 parameters on d2s_sys later.
+
+Bench = the deck's tb_enable (head_d2s.inc): en_3v3 edge at 1 us (5 ns), vd = 0, vref = 1.0 V, 1 kOhm to vref || 100 pF,
+iref 5 uA. Netlists: the split (netlist/source as sim_split.py arranges it: d2s_sys as the 11-pin cell, the slot and pad
+sides of each core-edge net joined by 1 mOhm) and the unsplit (netlist/source/unsplit/), both with CMA / CMB as linear
+capacitors (the deck's 'linc' workaround: ngspice cannot step the disabled-state transient with cap_nmos_06v0_b; values
+from verification/sim/results/cmiller.json). Measured after the edge: pad - vref max / min, t_settle (last exit from
+the 1 mV band around the final value), I(DVDD) at the end, the OP-gate node a before the edge and its minimum in the
+2 us after it.
+
+    python3 scripts/sim_enable_split.py [-j 8]   -> verification/sim/results/enable_split.md
+"""
+''' + t[j:]
+reps = [
+("def deck(src, mos, temp, vdd, up, split):", "def deck(src, mos, temp, vdd, up):"),
+("deck(src, mos, temp, vdd, up, name == 'split'))", "deck(src, mos, temp, vdd, up))"),
+("'| DVDD (V) | mos | T (C) | netlist | t_settle (us) | max pad - vref (mV) | min pad - vref (mV) | final pad - vref (mV) | I(DVDD) end (uA) | a before (V) | ag before (V) | min a 1-3 us (V) | min ag 1-3 us (V) |',\n              '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |']",
+ "'| DVDD (V) | mos | T (C) | netlist | t_settle (us) | max pad - vref (mV) | min pad - vref (mV) | final pad - vref (mV) | I(DVDD) end (uA) | a before (V) | min a 1-3 us (V) |',\n              '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |']"),
+("""                     f'{f(r, "e_end", 1e3)} | {f(r, "iio_end", 1e6, 1)} | {f(r, "a_pre", 1, 3)} | {f(r, "ag_pre", 1, 3)} | '
+                     f'{f(r, "a_min", 1, 3)} | {f(r, "ag_min", 1, 3)} |')""",
+ """                     f'{f(r, "e_end", 1e3)} | {f(r, "iio_end", 1e6, 1)} | {f(r, "a_pre", 1, 3)} | {f(r, "a_min", 1, 3)} |')"""),
+("# Enable / disable transients: split (option (c)) against unsplit", "# Enable / disable transients: split (cut G7) against unsplit"),
+]
+for a, b in reps:
+    assert t.count(a) == 1, a[:90]
+    t = t.replace(a, b)
+i = t.index("    extra = (")
+j = t.index("    return h + b + ")
+t = t[:i] + '    extra = "let aa = v(x1.a)\\nmeas tran a_pre find aa at=0.99u\\nmeas tran a_min min aa from=1u to=3u\\n"   # the OP gates\n' + t[j:]
+open(f, 'w').write(t)
+EOF
+grep -n "split\b\|ag\b\|split'" sim_enable_split.py | head; python3 -c "import ast;ast.parse(open('sim_enable_split.py').read())"
+```
+
+</details>
+
+*[Check the G7 rerun output (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/b1li5d42r.output
+```
+
+</details>
+
+*[Commit and push the G7 split (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single && git status --short && git commit -q -m "g2-output-pad: split redone for cut G7 (owner 2026-12-03 13:42 UTC: \"Rule, for now.\"); option (c) in history only
+
+d2s_slot port order (for XD2S in slot_16):
+  vdd vss vdd3 vinp vinn vref iref en_3v3 en_3v3_b en_hvd en_bd vfb dabp a dabn b
+Pad part gf180mcu_IOPadDiff2Single: Xpad, XSPA XSPB, XCMA XCMB, XSA XSB; no device added. Ports
+  DVDD DVSS VDD VSS pad en_hvd en_bd vfb dabp a dabn b (core-edge pins in the pad-edge order, x 26 .. 56 um).
+d2s_slot: the rest (d2s_amp_slot = d2s_mpdda_pd minus XSA XSB). d2s_sys: same 11 pins.
+Checks: check_sheets 0 mismatches (9 cells) and --unsplit 0; check_split --sheet: source and sheet 101 devices mapped
+1:1, 0 ADDED, TOTAL MISMATCHES 0 (negative tests: XSB gate on en_hvd -> 1, XRP2 removed -> 1).
+draw_sheets prune(): labels of kept nets now anchor wires (the G7 amp sheet lost RP2 / RN2 stubs without it; caught
+by check_sheets). sim_split now builds the wrapper as sim_split_cut does (1 mOhm between the slot and pad sides of
+each core-edge net); its G7 rerun follows. Option (c) files removed (sim_pdh.py, pdh_l30.md); sim_enable_split.py
+added for the next task.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -1
+```
+
+</details>
+
+The G7 split is pushed as `26c2adcb`. Everything is checked except the dead-slot simulation rows.
+
+- **What changed:** the pad part is now only the pad cell, the Miller capacitors with their 2 kΩ stages, and the clamps SA / SB, with no added devices. Everything else of the amplifier is in `d2s_slot`.
+- **Port order of `d2s_slot`** (for `XD2S` in slot_16): `vdd vss vdd3 vinp vinn vref iref en_3v3 en_3v3_b en_hvd en_bd vfb dabp a dabn b`
+- **Sheets:** all match their netlists (0 mismatches), and the unsplit sheet still matches too.
+- **Split vs. unsplit:** the flattened `d2s_sys` equals the unsplit pad one to one: 101 devices, none added, 0 mismatches. Two deliberate faults were each caught.
+- **Enabled rows:** identical to l2-output-pad's G7 reference at 3.0 and 5.5 V (gain, offset, I_Q, I(DVDD), loop gain, crossover, phase margin, bandwidth).
+- **Dead slot, 10 kΩ load:** all 6 rows identical to the reference.
+- **Dead slot, 1 kΩ load:** these rows do not match yet.
+  - At 3.0 V they differ by a few tenths of a µA.
+  - At 5.5 V my netlist settles in a different state: about 7 mA from DVDD through the output stage, against 78 µA in the reference.
+  - The reference build, rebuilt from today's files, still gives its published rows. The only difference between the two netlists is the reference's 1 mΩ link between the slot side and the pad side of each crossing net.
+  - With the slot dead, en_hvd and en_bd are undriven in G7 and set only by leakage, so the solver can land in different states. I have not yet shown that both states exist in the same netlist.
+  - Under the owner's rule (the slot's vdd_5v0 is on whenever DVDD is up) this state does not occur.
+- **Running now:** the dead-slot cases with the same 1 mΩ links as the reference, and again without them. If the linked version matches the reference, the netlists are confirmed the same and the 5.5 V difference is a second solution.
+
+The option (c) files are gone from the branch and remain in git history. Once the run finishes I'll send the coordinator the numbers. Then I'll do the enable transient (script ready) and after it the delta-T simulation.
+
+*[Show what is uncommitted (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short; git diff --stat | tail -3
+```
+
+</details>
+
+With the same 1 mΩ links, all G7 rows reproduce the reference exactly: 2 enabled and 12 dead-slot. Without the links, the 1 kΩ / 5.5 V dead state jumps to about 7 mA. Committing and reporting.
+
+*[Commit and push the G7 simulation results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add macros/gf180mcu_IOPadDiff2Single/verification/sim/results/split_gabs.md && git commit -q -m "g2-output-pad: sim_split G7 rerun: all G7 rows of split_cut_tt.txt reproduced; dead-slot 1k / 5.5 V not unique
+
+With the wrapper built as sim_split_cut's (1 mOhm between the slot and pad sides of each core-edge net): the 2 enabled
+rows and the 12 dead-slot rows equal the G7 rows of docs/migration/l2-output-pad/results/split_cut_tt.txt.
+With the two sides as one net (no links), only the 1 kOhm rows move: 3.0 V by < 0.3 uA, and at 5.5 V the dead
+operating point jumps from a = b = 4.765 V, I(DVDD) 78 uA to a = b = 3.886 V, I(DVDD) 7.0 mA (I_Q 6.6 mA through
+OP / ON). en_hvd / en_bd are undriven with the slot dead in G7 (set by leakage only), so 1 mOhm picks the solution:
+the dead state is not unique. Under the owner's rule (slot vdd_5v0 on whenever DVDD is up) it does not arise.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -1; git status --short
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Set task 9 to completed.]*
+
+Now the enable transient (split vs. unsplit, 72 runs).
+
+*[Run the enable/disable transient comparison for G7 (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && timeout 5000 python3 scripts/sim_enable_split.py -j 8 > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/enable_g7.log 2>&1; tail -4 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/enable_g7.log
+```
+
+</details>
+
+While that runs, checking how to give the pad part and the slot different temperatures in ngspice for the delta-T task.
+
+*[Look at how PDK devices are defined (for per-instance temperature) (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /tmp && grep -n "subckt nfet_06v0\b" -A12 /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice 2>/dev/null | head -20; grep -n "^\.subckt ppolyf_u_1k_6p0\|^\.subckt diode_nd2ps_06v0\|^\.subckt cap_nmos_06v0_b" -A4 /foss/pdks/gf180mcuD/libs.tech/ngspice/*.ngspice | head -20
+```
+
+</details>
+
+*[Test per-instance temperature on PDK devices in ngspice (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /tmp/dt && cd /tmp/dt && printf 'set ngbehavior=hsa\nset ng_nomodcheck\n' > .spiceinit && cat > t.spice <<'EOF'
+* dtemp test
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.temp 27
+VD d 0 1
+VG g 0 1
+X1 d g 0 0 nfet_06v0 w=1u l=1u
+R1 d 0 1k
+.control
+op
+print -i(VD)
+showmod m.x1.m0 : level version
+show m.x1.m0 : temp dtemp
+alter m.x1.m0 dtemp=50
+op
+print -i(VD)
+.endc
+.end
+EOF
+ngspice -b t.spice 2>&1 | grep -v "^$" | grep -i "i(vd)\|temp\|level\|error\|version" | head; grep -n "dtemp\|tc1\|tc2" /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice | sed -n 1,5p; sed -n 38844,38870p /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice | grep -n "^r\|^R\|dtemp\|temp"
+```
+
+</details>
+
+*[Test dtemp on raw BSIM4 instances (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /tmp/dt && cat > t2.spice <<'EOF'
+* dtemp test 2
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.temp 27
+VD d 0 1
+VG g 0 1
+M1 d g 0 0 nfet_06v0 w=1u l=1u
+VD2 d2 0 1
+M2 d2 g 0 0 nfet_06v0 w=1u l=1u dtemp=50
+VD3 d3 0 1
+M3 d3 g 0 0 nfet_06v0 w=1u l=1u
+.control
+op
+print -i(VD) -i(VD2)
+alter m3 dtemp=50
+op
+print -i(VD3)
+set temp=77
+.endc
+.end
+EOF
+ngspice -b t2.spice 2>&1 | grep -i "i(vd\|error\|warn" | head; cat > t3.spice <<'EOF'
+* temp 77 reference
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.temp 77
+VD d 0 1
+VG g 0 1
+M1 d g 0 0 nfet_06v0 w=1u l=1u
+.control
+op
+print -i(VD)
+.endc
+.end
+EOF
+ngspice -b t3.spice 2>&1 | grep -i "i(vd\|error" ; cd /home/user
+```
+
+</details>
+
+*[Find the delta-T simulation definition in the docs (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn -i "delta-T\|delta T\|ΔT\|dT \|temperature difference\|thermal" docs/migration/l2-output-pad/PARTITION_75UM.md docs/migration/coordinator/*.md docs/migration/g2-output-pad/*.md 2>/dev/null | head -20
+```
+
+</details>
+
+*[Read the context of the delta-T requirement (in the cloud container; 79 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 200,275p docs/migration/l2-output-pad/PARTITION_75UM.md; grep -rn -i "delta-T\|delta T" docs/ --include=*.md | grep -v "^docs/migration/l2-output-pad/PARTITION_75UM.md:221" | head; grep -n -i "delta\|thermal" /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl | grep -i "delta-T\|delta T" | head -3 | cut -c1-600
+```
+
+</details>
+
+*[Test the per-instance temp parameter on BSIM4 (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /tmp/dt && sed -e 's/M2 d2 g 0 0 nfet_06v0 w=1u l=1u dtemp=50/M2 d2 g 0 0 nfet_06v0 w=1u l=1u temp=77/' -e 's/alter m3 dtemp=50/alter m3 temp=77/' -e 's/print -i(VD) -i(VD2)/print i(VD2)/' t2.spice > t4.spice && ngspice -b t4.spice 2>&1 | grep -i "i(vd\|error\|warn\|unknown" | head; ngspice -v 2>&1 | head -2; cd /home/user
+```
+
+</details>
+
+*[Test dtemp with the model cards switched to BSIM4 4.8 (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /tmp/dt && grep -n "version" /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice | awk -F: '{print $3}' | sort | uniq -c | head; sed 's/version *= *4\.5/version = 4.8/I' /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice > sm48.ngspice && grep -c "4.8" sm48.ngspice; sed 's|/foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice|/tmp/dt/sm48.ngspice|' t2.spice > t5.spice && ngspice -b t5.spice 2>&1 | grep -i "i(vd\|error" ; sed 's|/foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice|/tmp/dt/sm48.ngspice|' t3.spice > t6.spice && ngspice -b t6.spice 2>&1 | grep -i "i(vd\|error"; cd /home/user
+```
+
+</details>
+
+Enable-transient results are in; reading them first.
+
+*[Read the enable/disable transient results (in the cloud container; 87 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && cat verification/sim/results/enable_split.md | sed -n 1,90p
+```
+
+</details>
+
+*[Find the failed split enable run and read its log (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/runs && d=$(grep -l "temp 27" ens_*/deck.spice | xargs -n1 dirname | while read x; do grep -q "VDVDD DVDD 0 3.0" $x/deck.spice && grep -q "pulse(0 3.3" $x/deck.spice && grep -q "split_mine" $x/deck.spice && grep -q "typical" $x/deck.spice && echo $x; done | tail -3); echo $d; for x in $d; do tail -5 $x/ngspice.log; done
+```
+
+</details>
+
+*[Find the failing run's error (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/runs && grep -l "TIMEOUT\|too small\b.*timestep\|timestep too small\|Error" ens_*/ngspice.log 2>/dev/null | head; for x in $(grep -l "TIMEOUT\|timestep too small" ens_*/ngspice.log | xargs -n1 dirname); do grep -m3 "^\.temp\|VDVDD\|^VEN" $x/deck.spice; tail -3 $x/ngspice.log; done
+```
+
+</details>
+
+*[Inspect the runs with errors (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/runs && for x in ens_c2n3uihr ens_np8t_hxs; do ls -la --time-style=+%H:%M $x/ngspice.log | awk '{print $6}'; grep -m4 "^\.temp\|^VDVDD\|^VEN\|split_mine\|unsplit_linc" $x/deck.spice | cut -c1-120; grep -n "Error" $x/ngspice.log | head -3; done
+```
+
+</details>
+
+*[Read the failing transient's log (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/runs/ens_c2n3uihr && sed -n 20,35p ngspice.log; grep "^\.temp\|^VDVDD\|^VEN" deck.spice
+```
+
+</details>
+
+*[Retry the failed transient with more DC iterations (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/runs/ens_c2n3uihr && sed 's/^\.options savecurrents method=gear reltol=1e-4/.options savecurrents method=gear reltol=1e-4 itl1=500 itl2=500/' deck.spice > deck2.spice && grep -c itl1 deck2.spice && timeout 900 ngspice -b deck2.spice > log2 2>&1; grep -i "^tset\|^gmax\|^gmin\|^e_end\|^iio_end\|^a_pre\|^a_min\|too small\|failed" log2 | head
+```
+
+</details>
+
+That fixes it. Adding an automatic retry with these options to the script (retried rows are marked in the table), then rerunning the whole set for consistency.
+
+*[Add retry logic and rerun the enable transients (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 - <<'EOF'
+f = 'scripts/sim_enable_split.py'
+t = open(f).read()
+a = t[t.index("def run(args):"):t.index("def main():")]
+b = '''def run(args):
+    """One transient; if it gives no result (the disabled-state initial op can fail gmin and source stepping, and the
+    transient then stalls before the edge), once more with itl1 = itl2 = 500 (as the deck's tb_drive); marked 'retry'."""
+    name, src, mos, temp, vdd, up = args
+    for retry in (False, True):
+        d = tempfile.mkdtemp(prefix='ens_', dir=S.RUNROOT if os.path.isdir(S.RUNROOT) else None)
+        open(os.path.join(d, '.spiceinit'), 'w').write(S.SPICEINIT)
+        dk = deck(src, mos, temp, vdd, up)
+        if retry:
+            dk = dk.replace('.options savecurrents method=gear reltol=1e-4', '.options savecurrents method=gear reltol=1e-4 itl1=500 itl2=500')
+        open(os.path.join(d, 'deck.spice'), 'w').write(dk)
+        try:
+            r = subprocess.run(['ngspice', '-b', 'deck.spice'], cwd=d, capture_output=True, text=True, timeout=1500)
+            out = r.stdout + r.stderr
+        except subprocess.TimeoutExpired:
+            out = 'TIMEOUT'
+        open(os.path.join(d, 'ngspice.log'), 'w').write(out)
+        v = {k.lower(): float(x) for k, x in re.findall(r'^(\\w+)\\s*=\\s*([-+\\d.eE]+)', out, re.M)}
+        v['dir'], v['retry'] = d, retry
+        if 'tset' in v:
+            break
+    return v
+
+
+'''
+t = t.replace(a, b)
+a = "            L.append(f'| {c[4]} | {c[2]} | {c[3]} | {c[0]} | "
+assert t.count(a) == 1
+t = t.replace(a, "            L.append(f'| {c[4]} | {c[2]} | {c[3]} | {c[0]}{\" (retry)\" if r.get(\"retry\") else \"\"} | ")
+a = "    bad = [c for c, r in zip(cases, res) if 'tset' not in r]"
+t = t.replace(a, a + "\n    L.append('(retry) = the first run gave no result (disabled-state initial op failed, transient stalled before the edge); rerun with itl1 = itl2 = 500.')")
+open(f, 'w').write(t)
+EOF
+python3 -c "import ast;ast.parse(open('scripts/sim_enable_split.py').read())" && timeout 5000 python3 scripts/sim_enable_split.py -j 8 > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/enable_g7b.log 2>&1; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/enable_g7b.log
+```
+
+</details>
+
+Meanwhile, checking the delta-T method again: my version-4.8 test may not have taken effect, so I'm looking at how the model cards are written.
+
+*[Inspect the BSIM4 model card version field (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i "version" /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice | head -5; grep -n -i "^\.model nfet_06v0\b\|^\.model nfet_06v0 " -A3 /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice | head -8
+```
+
+</details>
+
+*[Find level, version and temperature params of the 6 V NMOS model (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 37055,37400p /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice | grep -n -i "level\|version\|tnom\|kt1\b\|ute\b\|binunit" | head
+```
+
+</details>
+
+*[Check whether the version swap applied (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /tmp/dt && grep -c "version=4.8" sm48.ngspice; grep -c "version=4.5" sm48.ngspice; grep -c "version=4.5" /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice; grep -n "^\.lib\|^\.endl\|^\.include" t5.spice; grep -n "include\|\.lib" /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice | sed -n 1,12p; cd /home/user
+```
+
+</details>
+
+*[Test dtemp with BSIM4 4.8 model cards (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /tmp/dt/ng48 && cp /foss/pdks/gf180mcuD/libs.tech/ngspice/* /tmp/dt/ng48/ 2>/dev/null; cd /tmp/dt/ng48 && ls; grep -c "version *= *4.5" sm141064.spice; sed -i 's/version *= *4\.5/version=4.8/' sm141064.spice; grep -c "version=4.8" sm141064.spice; cd /tmp/dt && sed 's|/foss/pdks/gf180mcuD/libs.tech/ngspice/|/tmp/dt/ng48/|g' t2.spice > t7.spice && sed -i 's/print -i(VD) -i(VD2)/print i(VD) i(VD2)/' t7.spice && ngspice -b t7.spice 2>&1 | grep -i "i(vd\|error" ; sed 's|/foss/pdks/gf180mcuD/libs.tech/ngspice/|/tmp/dt/ng48/|g' t3.spice > t8.spice && ngspice -b t8.spice 2>&1 | grep -i "i(vd\|error"; cd /home/user
+```
+
+</details>
+
+*[Test run-time alter of delvto and mulu0 on PDK MOS (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /tmp/dt && cat > t9.spice <<'EOF'
+* alter delvto / mulu0 on the PDK subckt's m0
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.temp 27
+VD d 0 3
+VG g 0 1.2
+X1 d g 0 0 nfet_06v0 w=10u l=1u
+.control
+op
+print i(VD)
+alter m.x1.m0 delvto=-0.05
+op
+print i(VD)
+alter m.x1.m0 delvto=0
+alter m.x1.m0 mulu0=0.9
+op
+print i(VD)
+.endc
+.end
+EOF
+ngspice -b t9.spice 2>&1 | grep -i "i(vd\|error"; cd /home/user
+```
+
+</details>
+
+*[List the pad part's device geometries and diode model form (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bgjwppnar.output | tail -3; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && python3 -c "
+import check_split as C, os, collections
+cells=C.read([os.path.join(C.SRC,f) for f in ('units.spice','gf180mcu_IOPadDiff2Single.spice')]+['/home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice'])
+C.LEAF.discard('gf180_cm_io__asig_out')
+fl=C.flatten(cells,'gf180mcu_IOPadDiff2Single')
+c=collections.Counter((m, tuple(sorted(s.items()))) for p,m,n,s in fl)
+for k,v in sorted(c.items()): print(v,k)
+print(len(fl))
+"; grep -n "^\.subckt diode_nd2ps_06v0\|^\.subckt diode_pd2nw_06v0" /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice | head -3
+```
+
+</details>
+
+The enable rerun finished with every case giving a result. Summarizing split vs. unsplit against the deck limits.
+
+*[Summarize the enable transient results (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 - <<'EOF'
+import re
+rows = []
+sec = None
+for l in open('verification/sim/results/enable_split.md'):
+    if l.startswith('## Enable'): sec = 'up'
+    if l.startswith('## Disable'): sec = 'down'
+    m = re.match(r'^\| ([\d.]+) \| (\w+) \| (-?\d+) \| (\w+)( \(retry\))? \| (\S+) \| (\S+) \| (\S+) \| (\S+) \| (\S+) \| (\S+) \| (\S+) \|', l)
+    if m:
+        rows.append((sec, float(m[1]), m[2], int(m[3]), m[4], bool(m[5]), *[float(x) for x in m.groups()[5:]]))
+for sec in ('up', 'down'):
+    for n in ('unsplit', 'split'):
+        r = [x for x in rows if x[0] == sec and x[4] == n]
+        print(sec, n, len(r), 'tset max %.2f us' % max(x[6] for x in r), 'gmax %.1f' % max(x[7] for x in r), 'gmin %.1f' % min(x[8] for x in r),
+              'final |e| max %.2f mV' % max(abs(x[9]) for x in r), 'retries', sum(x[5] for x in r))
+    d = [(a, b) for a in rows for b in rows if a[0] == sec == b[0] and a[4] == 'unsplit' and b[4] == 'split' and a[1:4] == b[1:4]]
+    print(sec, 'max |split - unsplit|: tset %.2f us, gmax %.1f mV, gmin %.1f mV, final %.3f mV, Iend %.1f uA' % (
+        max(abs(a[6]-b[6]) for a,b in d), max(abs(a[7]-b[7]) for a,b in d), max(abs(a[8]-b[8]) for a,b in d), max(abs(a[9]-b[9]) for a,b in d), max(abs(a[10]-b[10]) for a,b in d)))
+EOF
+grep "retry" verification/sim/results/enable_split.md | head -5
+```
+
+</details>
+
+*[Check the enable glitch difference against the timestep (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && timeout 1500 python3 -c "
+import sim_enable_split as E, d2s_sim as S
+fs=E.folders(); S.fixture_loop=lambda:''
+orig=E.deck
+for tmax in ('5n','1n','0.2n'):
+    E.deck=lambda *a, tm=tmax: orig(*a).replace('tran 5n ', 'tran 1n ' if tm!='5n' else 'tran 5n ').replace(' 2e-05\n', ' 2e-05 0 %s\n' % tm if tm!='5n' else ' 2e-05\n')
+    for n in ('unsplit','split'):
+        r=E.run((n,fs[n],'typical',-40,5.5,True))
+        print(tmax, n, 'gmin %.1f mV gmax %.1f mV tset %.2f us' % (r.get('gmin',float('nan'))*1e3, r.get('gmax',float('nan'))*1e3, r.get('tset',float('nan'))*1e6), r.get('retry'), flush=True)
+" 2>&1 | grep -v "^ *$" | tail -8
+```
+
+</details>
+
+*[Compare disabled-state internal nodes and glitch with and without links (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+timeout 1500 python3 -c "
+import sim_enable_split as E, d2s_sim as S, sim_split, re
+fs=E.folders(); S.fixture_loop=lambda:''
+one=sim_split.folder(links=False); E.linc(S.os.path.join(one, S.TOPFILE)) if False else None
+import os
+E.linc(os.path.join(one, S.TOPFILE))
+orig=E.deck
+probe='let vx=v(x1.xs.xd.x)\nlet vy=v(x1.xs.xd.y)\nlet vl1=v(x1.xs.xd.l1)\nlet vl2=v(x1.xs.xd.l2)\nmeas tran x_pre find vx at=0.99u\nmeas tran y_pre find vy at=0.99u\nmeas tran l1_pre find vl1 at=0.99u\nmeas tran l2_pre find vl2 at=0.99u\n'
+probe_u=probe.replace('x1.xs.xd.','x1.xd.')
+for n,src,pr in (('unsplit',fs['unsplit'],probe_u),('split links',fs['split'],probe),('split one net',one,probe)):
+    E.deck=lambda *a, pr=pr: orig(*a).replace('print tset', pr+'print tset')
+    r=E.run((n,src,'typical',-40,5.5,True))
+    print(n, 'gmin %.1f mV' % (r.get('gmin',float('nan'))*1e3), ' '.join('%s=%.3f' % (k, r.get(k,float('nan'))) for k in ('x_pre','y_pre','l1_pre','l2_pre','a_pre')), flush=True)
+" 2>&1 | grep -v "^ *$" | tail -4
+```
+
+</details>
+
+*[Rerun the enable comparison on the one-net split (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 - <<'EOF'
+f = 'scripts/sim_enable_split.py'
+t = open(f).read()
+for a, b in (("    sp = sim_split.folder()\n", "    sp = sim_split.folder(links=False)   # one net per core-edge signal, as in d2s_sys\n"),
+             ("""Bench = the deck's tb_enable (head_d2s.inc): en_3v3 edge at 1 us (5 ns), vd = 0, vref = 1.0 V, 1 kOhm to vref || 100 pF,
+iref 5 uA. Netlists: the split (netlist/source as sim_split.py arranges it: d2s_sys as the 11-pin cell, the slot and pad
+sides of each core-edge net joined by 1 mOhm) and the unsplit""",
+              """Bench = the deck's tb_enable (head_d2s.inc): en_3v3 edge at 1 us (5 ns), vd = 0, vref = 1.0 V, 1 kOhm to vref || 100 pF,
+iref 5 uA. Netlists: the split (netlist/source as sim_split.py arranges it, d2s_sys as the 11-pin cell, each core-edge
+signal ONE net as in d2s_sys: with sim_split_cut's 1 mOhm links the enable glitch moved by up to 53 mV although
+nothing physical changes; one net reproduces the unsplit glitch, RUNLOG 2026-12-03) and the unsplit""")):
+    assert t.count(a) == 1, a[:60]
+    t = t.replace(a, b)
+open(f, 'w').write(t)
+EOF
+timeout 5000 python3 scripts/sim_enable_split.py -j 8 > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/enable_g7c.log 2>&1; tail -2 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/enable_g7c.log
+```
+
+</details>
+
+*[Created task "G7 enable transient (split vs unsplit) and pad/slot delta-T simulation".]*
+
+*[Inspect the PDK MOS wrapper subckts (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+F=/foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice; grep -n "^\.lib\|^\.endl" $F | awk -F: '$1>46000 && $1<48000' | head; grep -n "^\.subckt pfet_06v0_dss\|^\.subckt nfet_06v0_dss\|^\.subckt pfet_06v0 \|^\.subckt nfet_06v0 " $F; sed -n "$(grep -n '^\.subckt pfet_06v0_dss' $F | head -1 | cut -d: -f1),+20p" $F
+```
+
+</details>
+
+*[Read the gain, loop and closed-loop bench code (in the cloud container; 101 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && sed -n 213,233p scripts/l2_output_pad/sim_split_cut.py; sed -n 174,260p macros/gf180mcu_IOPadDiff2Single/scripts/d2s_sim.py | grep -v "^\s*$" | head -80
+```
+
+</details>
+
+*[Summarize the one-net enable results (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && tail -2 verification/sim/results/enable_split.md && python3 - <<'EOF'
+import re
+rows = []
+sec = None
+for l in open('verification/sim/results/enable_split.md'):
+    if l.startswith('## Enable'): sec = 'up'
+    if l.startswith('## Disable'): sec = 'down'
+    m = re.match(r'^\| ([\d.]+) \| (\w+) \| (-?\d+) \| (\w+)( \(retry\))? \| (\S+) \| (\S+) \| (\S+) \| (\S+) \| (\S+) \| (\S+) \| (\S+) \|', l)
+    if m:
+        rows.append((sec, float(m[1]), m[2], int(m[3]), m[4], bool(m[5]), *[float(x) for x in m.groups()[5:]]))
+for sec in ('up', 'down'):
+    for n in ('unsplit', 'split'):
+        r = [x for x in rows if x[0] == sec and x[4] == n]
+        print(sec, n, len(r), 'tset max %.2f us' % max(x[6] for x in r), 'gmax %.1f' % max(x[7] for x in r), 'gmin %.1f' % min(x[8] for x in r),
+              'final |e| max %.2f mV' % max(abs(x[9]) for x in r), 'Iend %.1f..%.1f' % (min(x[10] for x in r), max(x[10] for x in r)), 'retries', sum(x[5] for x in r))
+    d = [(a, b) for a in rows for b in rows if a[0] == sec == b[0] and a[4] == 'unsplit' and b[4] == 'split' and a[1:4] == b[1:4]]
+    worst = max(d, key=lambda p: max(abs(p[0][7]-p[1][7]), abs(p[0][8]-p[1][8])))
+    print(sec, 'max |split - unsplit|: tset %.3f us, gmax %.1f mV, gmin %.1f mV, final %.3f mV, Iend %.1f uA; worst at' % (
+        max(abs(a[6]-b[6]) for a,b in d), max(abs(a[7]-b[7]) for a,b in d), max(abs(a[8]-b[8]) for a,b in d), max(abs(a[9]-b[9]) for a,b in d), max(abs(a[10]-b[10]) for a,b in d)), worst[0][1:4], worst[0][7:9], worst[1][7:9])
+EOF
+```
+
+</details>
+
+With one net per signal, split and unsplit match within 0.1 mV in all 72 transients, and no retry was needed. Committing and reporting.
+
+*[Commit and push the enable transient results (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/scripts/sim_enable_split.py macros/gf180mcu_IOPadDiff2Single/verification/sim/results/enable_split.md && git commit -q -m "g2-output-pad: enable / disable transients, split (G7) vs unsplit: identical within 0.1 mV
+
+scripts/sim_enable_split.py -> verification/sim/results/enable_split.md: the deck's tb_enable bench, linc caps,
+tt/ff/ss x -40/27/125 C x 3.0/5.5 V, enable and disable edges (72 runs, all with a result).
+Enable: t_settle <= 1.40 us (limit 5 us), pad - vref +150.8 / -253.6 mV worst (limit +-400 mV), the same for split and
+unsplit (max difference 0.1 mV, t_settle 0.000 us, I(DVDD) 0.0 uA). Disable: t_settle <= 0.20 us, +3.8 / -2.3 mV, identical.
+The split is built with one net per core-edge signal, as in d2s_sys. With sim_split_cut's 1 mOhm links the enable
+glitch moved by up to 53 mV (5.5 V tt -40 C: -75.3 vs -128.7 mV, unchanged at tmax 1 / 0.2 ns), and one disabled-state
+initial op failed; one net reproduces the unsplit glitch (-128.6 mV). The script retries a run without result with
+itl1 = itl2 = 500 (none needed now). G7 has no XPS, so there is no charge sharing to measure.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -1; git status --short
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The owner reversed the choice back to option (c). Reverting the three G7 commits (new commits, no force), then merging `migration`.
+
+*[Revert the three G7 commits and diff against 3165a258 (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short && git log --oneline -6 && git revert --no-edit 43122820 d4d46a8d 26c2adcb 2>&1 | tail -3; git log --oneline -4; echo "--- diff vs 3165a258:"; git diff 3165a258 --stat -- macros/gf180mcu_IOPadDiff2Single | tail -5; echo "(end of diff)"
+```
+
+</details>
+
+The diff against 3165a258 is empty. The revert commits lack the required attribution lines and are not pushed yet, so I'm redoing them as one revert commit with a proper message.
+
+*[Single revert commit, verify diff, merge migration, push (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git reset -q --hard 43122820 && git revert --no-commit 43122820 d4d46a8d 26c2adcb && git commit -q -m "g2-output-pad: revert the G7 split (26c2adcb, d4d46a8d, 43122820): the owner reversed to option (c) at ~14:10 UTC
+
+The harness RTL turns slot 16's supplies off after every power-on reset and whenever another slot is selected, so the
+G7 rule (slot vdd_5v0 on whenever DVDD is up) cannot be met (coordinator). Back to option (c), G+AB + XPS, as accepted
+in 3165a258 (XPDH at L 30). git diff 3165a258 -- macros/gf180mcu_IOPadDiff2Single is empty after this commit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git diff 3165a258 --stat -- macros/gf180mcu_IOPadDiff2Single; echo "diff lines: $(git diff 3165a258 -- macros/gf180mcu_IOPadDiff2Single | wc -l)"; git fetch -q origin migration && git merge --no-edit -q FETCH_HEAD && git log --oneline -3 && git diff 3165a258 --stat -- macros/gf180mcu_IOPadDiff2Single | tail -3; git push -q origin claude/g2-output-pad; git status -sb | head -1
+```
+
+</details>
+
+*[Adapt the enable script to option (c) and run it (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && git show 43122820:macros/gf180mcu_IOPadDiff2Single/scripts/sim_enable_split.py > scripts/sim_enable_split.py && grep -n "def folder" -A3 scripts/sim_split.py && python3 - <<'EOF'
+f = 'scripts/sim_enable_split.py'
+t = open(f).read()
+reps = [
+("""\"\"\"Enable / disable transients of the split output pad (cut G7) against the unsplit pad: the same devices, now in two
+parts joined by the seven core-edge nets (en_hvd en_bd vfb dabp a dabn b). Asked for by the coordinator after the
+split; the deck (g1-test-decks) runs the full enable_3v3 / enable_5v0 parameters on d2s_sys later.""",
+ """\"\"\"Enable / disable transients of the split output pad (option (c), G+AB + XPS) against the unsplit pad. The split adds
+the pass switch XPS (a -> ag, gate en_bdp) and the local inverter XPIP / XPIN: at the enable edge XPS closes and the
+slot node a shares charge with the OP gates ag; this bench measures what that does to the pad (coordinator's request).
+The deck (g1-test-decks) runs the full enable_3v3 / enable_5v0 parameters on d2s_sys later."""),
+("""iref 5 uA. Netlists: the split (netlist/source as sim_split.py arranges it, d2s_sys as the 11-pin cell, each core-edge
+signal ONE net as in d2s_sys: with sim_split_cut's 1 mOhm links the enable glitch moved by up to 53 mV although
+nothing physical changes; one net reproduces the unsplit glitch, RUNLOG 2026-12-03) and the unsplit""",
+ """iref 5 uA. Netlists: the split (netlist/source as sim_split.py arranges it, d2s_sys as the 11-pin cell, each core-edge
+signal ONE net as in d2s_sys; on cut G7, sim_split_cut's 1 mOhm links between the slot and pad sides moved the enable
+glitch by up to 53 mV and changed a disabled-state initial op although nothing physical changes, RUNLOG 2026-12-03)
+and the unsplit"""),
+("""from verification/sim/results/cmiller.json). Measured after the edge: pad - vref max / min, t_settle (last exit from
+the 1 mV band around the final value), I(DVDD) at the end, the OP-gate node a before the edge and its minimum in the
+2 us after it.""",
+ """from verification/sim/results/cmiller.json). Measured after the edge: pad - vref max / min, t_settle (last exit from
+the 1 mV band around the final value), I(DVDD) at the end; the OP-gate node (split: ag, behind XPS; unsplit: a) and,
+for the split, the slot node a: before the edge and their minimum in the 2 us after it."""),
+("    sp = sim_split.folder(links=False)   # one net per core-edge signal, as in d2s_sys\n",
+ "    sp = sim_split.folder()   # one net per core-edge signal, as in d2s_sys\n"),
+("# Enable / disable transients: split (cut G7) against unsplit", "# Enable / disable transients: split (option (c), with XPS) against unsplit"),
+("def deck(src, mos, temp, vdd, up):", "def deck(src, mos, temp, vdd, up, split):"),
+("deck(src, mos, temp, vdd, up)\n", "deck(src, mos, temp, vdd, up, name == 'split')\n"),
+("'| DVDD (V) | mos | T (C) | netlist | t_settle (us) | max pad - vref (mV) | min pad - vref (mV) | final pad - vref (mV) | I(DVDD) end (uA) | a before (V) | min a 1-3 us (V) |',\n              '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |']",
+ "'| DVDD (V) | mos | T (C) | netlist | t_settle (us) | max pad - vref (mV) | min pad - vref (mV) | final pad - vref (mV) | I(DVDD) end (uA) | OP gates before (V) | min OP gates 1-3 us (V) | slot a before (V) | min slot a 1-3 us (V) |',\n              '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |']"),
+("""                     f'{f(r, "e_end", 1e3)} | {f(r, "iio_end", 1e6, 1)} | {f(r, "a_pre", 1, 3)} | {f(r, "a_min", 1, 3)} |')""",
+ """                     f'{f(r, "e_end", 1e3)} | {f(r, "iio_end", 1e6, 1)} | {f(r, "ag_pre", 1, 3)} | {f(r, "ag_min", 1, 3)} | '
+                     f'{f(r, "a_pre", 1, 3)} | {f(r, "a_min", 1, 3)} |')"""),
+]
+for a, b in reps:
+    assert t.count(a) == 1, a[:80]
+    t = t.replace(a, b)
+i = t.index("    extra = ")
+j = t.index("    return h + b + ")
+t = t[:i] + '''    if split:   # OP gates ag (pad part, behind XPS) and the slot node a
+        extra = ("let ag = v(x1.xp.ag)\\nlet aa = v(x1.a)\\nmeas tran ag_pre find ag at=0.99u\\nmeas tran ag_min min ag from=1u to=3u\\n"
+                 "meas tran a_pre find aa at=0.99u\\nmeas tran a_min min aa from=1u to=3u\\n")
+    else:       # unsplit: a is the OP gates
+        extra = "let ag = v(x1.a)\\nmeas tran ag_pre find ag at=0.99u\\nmeas tran ag_min min ag from=1u to=3u\\n"
+''' + t[j:]
+open(f, 'w').write(t)
+EOF
+grep -n "links\|G7" scripts/sim_enable_split.py; python3 -c "import ast;ast.parse(open('scripts/sim_enable_split.py').read())" && timeout 5000 python3 scripts/sim_enable_split.py -j 8 > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/enable_c.log 2>&1; tail -2 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/enable_c.log
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+While that runs, building the delta-T script. First, how the PDK wraps the devices in the typical section, and what the pad cell netlist contains.
+
+*[Map PDK subckt definitions to lib sections and inspect leaf netlists (in the cloud container; 66 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+F=/foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice; awk '/^\.lib /{sec=$2} /^\.subckt (nfet_06v0|pfet_06v0|nfet_06v0_dss|pfet_06v0_dss|nfet_03v3|pfet_03v3|diode_nd2ps_06v0|diode_pd2nw_06v0|ppolyf_u|ppolyf_u_1k_6p0|cap_nmos_06v0_b) /{print NR, sec, $2}' $F; sed -n 105,140p $F | head -40; grep -v "^\*" /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice | awk '{print $1, $NF}' | head -50 | sort | uniq -c | sort -rn | head; grep -v "^\*" /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice | head
+```
+
+</details>
+
+*[Wrote sim_deltat.py (in the cloud container; 1 lines of output).]*
+
+*[Check the flattener and the wrapper copies (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && python3 -c "
+import sim_deltat as D, collections
+devs=D.flatten(D.cells())
+print(len(devs), collections.Counter(x[2] for x in devs).most_common(20))
+print([x for x in devs if x[0].startswith('Xpad.Xpad.XMP0')])
+print(D.wrappers()[:1500])
+"
+```
+
+</details>
+
+Enable results on option (c) are in. Summarizing them before starting the delta-T run.
+
+*[Summarize the option (c) enable transients (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && tail -3 verification/sim/results/enable_split.md; python3 - <<'EOF'
+import re
+rows = []
+sec = None
+for l in open('verification/sim/results/enable_split.md'):
+    if l.startswith('## Enable'): sec = 'up'
+    if l.startswith('## Disable'): sec = 'down'
+    m = re.match(r'^\| ([\d.]+) \| (\w+) \| (-?\d+) \| (\w+)( \(retry\))? \|' + r' (\S+) \|' * 9, l)
+    if m:
+        f = lambda x: float('nan') if x == 'n/a' else float(x)
+        rows.append((sec, float(m[1]), m[2], int(m[3]), m[4], bool(m[5]), *[f(x) for x in m.groups()[5:]]))
+for sec in ('up', 'down'):
+    for n in ('unsplit', 'split'):
+        r = [x for x in rows if x[0] == sec and x[4] == n]
+        print(sec, n, len(r), 'tset max %.2f' % max(x[6] for x in r), 'gmax %.1f' % max(x[7] for x in r), 'gmin %.1f' % min(x[8] for x in r),
+              'final max %.2f' % max(abs(x[9]) for x in r), 'retries', sum(x[5] for x in r),
+              'OPgate drop max %.3f' % max(x[11]-x[12] for x in r), ('slot a drop max %.3f' % max(x[13]-x[14] for x in r)) if n == 'split' else '')
+    d = [(a, b) for a in rows for b in rows if a[0] == sec == b[0] and a[4] == 'unsplit' and b[4] == 'split' and a[1:4] == b[1:4]]
+    k = max(d, key=lambda p: max(abs(p[0][7]-p[1][7]), abs(p[0][8]-p[1][8])))
+    print(sec, 'max |split-unsplit| tset %.3f gmax %.1f gmin %.1f final %.3f Iend %.1f' % (max(abs(a[6]-b[6]) for a,b in d), max(abs(a[7]-b[7]) for a,b in d), max(abs(a[8]-b[8]) for a,b in d), max(abs(a[9]-b[9]) for a,b in d), max(abs(a[10]-b[10]) for a,b in d)), 'worst', k[0][1:4], k[0][7:9], k[1][7:9])
+EOF
+grep "^| 5.5 | typical | 27\|^| 3.0 | ss | -40" verification/sim/results/enable_split.md | head -4
+```
+
+</details>
+
+Option (c) is within the deck limits and even reduces the worst enable glitch (−201 vs. −254 mV). One disable run (split, ff, 125 °C, 5.5 V) failed even with the retry; reading its log.
+
+*[Find and read the failed disable run's logs (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/runs && for x in $(ls -td ens_* | head -80); do if grep -q "^\.temp 125" $x/deck.spice && grep -q "VDVDD DVDD 0 5.5" $x/deck.spice && grep -q "pulse(3.3 0" $x/deck.spice && grep -q "split_mine" $x/deck.spice && grep -q "sm141064.ngspice ff" $x/deck.spice; then echo $x; grep -c itl1 $x/deck.spice; grep -i "too small\|error\|abort" $x/ngspice.log | head -3; fi; done
+```
+
+</details>
+
+*[Try convergence options on the failed disable run (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/runs/ens_4olsba7g && for v in "method=trap" "rshunt=1e15" "rshunt=1e13"; do sed "s/^\.options savecurrents method=gear reltol=1e-4 itl1=500 itl2=500/.options savecurrents method=gear reltol=1e-4 itl1=500 itl2=500 $v/" deck.spice | sed "s/method=gear reltol=1e-4 itl1=500 itl2=500 method=trap/method=trap reltol=1e-4 itl1=500 itl2=500/" > d_$$.spice; timeout 600 ngspice -b d_$$.spice > l_$$ 2>&1; echo "$v: $(grep -c 'too small' l_$$) $(grep -i '^tset\|^gmin\|^gmax' l_$$ | tr '\n' ' ')"; done
+```
+
+</details>
+
+*[Try node shunt capacitance and looser abstol (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/runs/ens_4olsba7g && for v in "cshunt=1e-17" "cshunt=1e-15" "abstol=1e-12"; do sed "s/^\.options savecurrents method=gear reltol=1e-4 itl1=500 itl2=500/.options savecurrents method=gear reltol=1e-4 itl1=500 itl2=500 $v/" deck.spice > d_x.spice; timeout 900 ngspice -b d_x.spice > l_x 2>&1; echo "$v: $(grep -c 'too small' l_x) $(grep -i '^tset\|^gmin\|^gmax\|^e_end' l_x | tr -s ' ' | tr '\n' ' ')"; done
+```
+
+</details>
+
+*[Add the cshunt retry and rerun the option (c) enable set (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 - <<'EOF'
+f = 'scripts/sim_enable_split.py'
+t = open(f).read()
+reps = [
+("""    transient then stalls before the edge), once more with itl1 = itl2 = 500 (as the deck's tb_drive); marked 'retry'.\"\"\"""",
+ """    transient then stalls before the edge), once more with itl1 = itl2 = 500 (as the deck's tb_drive), marked 'retry';
+    if that fails too, with cshunt = 1 fF on every node in addition (option (c), ff 125 C 5.5 V disable: the timestep
+    collapsed at the XPDH mid node pdh, which floats once en_hvd falls), marked 'retry, cshunt 1 fF'.\"\"\""""),
+("    for retry in (False, True):", "    for retry in (0, 1, 2):"),
+("""            dk = dk.replace('.options savecurrents method=gear reltol=1e-4', '.options savecurrents method=gear reltol=1e-4 itl1=500 itl2=500')""",
+ """            dk = dk.replace('.options savecurrents method=gear reltol=1e-4', '.options savecurrents method=gear reltol=1e-4 itl1=500 itl2=500'
+                            + (' cshunt=1e-15' if retry == 2 else ''))"""),
+("""{\" (retry)\" if r.get(\"retry\") else \"\"}""", """{[\"\", \" (retry)\", \" (retry, cshunt 1 fF)\"][r.get(\"retry\", 0)]}"""),
+("""    L.append('(retry) = the first run gave no result (disabled-state initial op failed, transient stalled before the edge); rerun with itl1 = itl2 = 500.')""",
+ """    L.append('(retry) = the first run gave no result (disabled-state initial op failed, transient stalled before the edge); rerun with itl1 = itl2 = 500. '
+             '(retry, cshunt 1 fF) = that failed too (timestep collapse at a floating node); rerun with 1 fF from every node to ground in addition.')"""),
+]
+for a, b in reps:
+    assert t.count(a) == 1, a[:70]
+    t = t.replace(a, b)
+open(f, 'w').write(t)
+EOF
+python3 -c "import ast;ast.parse(open('scripts/sim_enable_split.py').read())" && grep -n "retry" scripts/sim_enable_split.py | head; timeout 5000 python3 scripts/sim_enable_split.py -j 8 > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/enable_c2.log 2>&1; tail -2 verification/sim/results/enable_split.md; grep "retry" verification/sim/results/enable_split.md | head -4
+```
+
+</details>
+
+While that runs, testing the delta-T fitting on one case (3.0 V, ΔT = +20 K).
+
+*[Test the per-device delta-T calibration (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && timeout 1500 python3 -c "
+import sim_deltat as D, numpy as np, time
+t=time.time()
+devs=D.flatten(D.cells())
+fv,err=D.fit(devs,3.0,20,4)
+print('time %.0f s' % (time.time()-t))
+e=sorted(err.items(), key=lambda x:-x[1])
+print('worst', [(p,round(v,4)) for p,v in e[:6]])
+print('median', np.median(list(err.values())))
+for p in ('Xpad.Xpad.XMP0','Xpad.Xpad.XMN0','Xslot.Xd.XSX','Xslot.Xd.XA.XMa' if 'Xslot.Xd.XA.XMa' in fv else 'Xslot.Xd.XPL','Xpad.XRP2','Xpad.XABP'):
+    print(p, fv.get(p), err.get(p))
+" 2>&1 | tail -12
+```
+
+</details>
+
+Devices that stay off make the mobility column nearly singular, so the fit step blew up. Adding light regularization and step limits.
+
+*[Rerun the calibration test with regularization (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+f = 'sim_deltat.py'
+t = open(f).read()
+a = """            dx, *_ = np.linalg.lstsq(J, y, rcond=None)
+            dvt, mu, dtv = vals[x[0]]
+            new[x[0]] = (dvt + dx[0], mu * math.exp(dx[1]), dtv)"""
+b = """            # columns scaled to unit norm, a little ridge (devices that stay off barely see mu), steps limited
+            sc = np.linalg.norm(J, axis=0) + 1e-30
+            Js = J / sc
+            dx = np.linalg.solve(Js.T @ Js + 1e-6 * np.eye(2), Js.T @ y) / sc
+            dx = np.clip(dx, [-0.2, -0.5], [0.2, 0.5])
+            dvt, mu, dtv = vals[x[0]]
+            new[x[0]] = (dvt + dx[0], mu * math.exp(dx[1]), dtv)"""
+assert t.count(a) == 1
+t = t.replace(a, b)
+open(f, 'w').write(t)
+EOF
+timeout 1500 python3 -c "
+import sim_deltat as D, numpy as np, time
+t=time.time()
+devs=D.flatten(D.cells())
+fv,err=D.fit(devs,3.0,20,4)
+print('time %.0f s' % (time.time()-t))
+e=sorted(err.items(), key=lambda x:-x[1])
+print('worst', [(p,round(v,4)) for p,v in e[:6]])
+print('median', np.median(list(err.values())))
+for p in ('Xpad.Xpad.XMP0','Xpad.Xpad.XMN0','Xslot.Xd.XSX','Xslot.Xd.XPL','Xpad.XRP2','Xpad.XABP','Xpad.XSA'):
+    print(p, fv.get(p), err.get(p))
+" 2>&1 | tail -12
+```
+
+</details>
+
+*[Recalibrate with standard bias for off/switch devices (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+f = 'sim_deltat.py'
+t = open(f).read()
+reps = [
+("def calib_deck(md, bias, temp, variant, vals):", "def calib_deck(md, bias, temp, variant, vals, over):"),
+("""        d, g, src, b = [bias[nn(n).lower()] for n in nets[:4]]
+        pmos = model.startswith('p')
+        vgs, vds, vbs = g - src, d - src, b - src
+        sgn = -1 if pmos else 1""",
+ """        d, g, src, b = [bias[nn(n).lower()] for n in nets[:4]]
+        pmos = model.startswith('p')
+        vgs, vds, vbs = g - src, d - src, b - src
+        sgn = -1 if pmos else 1
+        if path in over:   # off or switch at the operating point: calibrate at a standard conducting bias
+            vgs, vds, vbs = sgn * 1.2, sgn * 1.0, 0.0"""),
+("def calib_run(md, bias, temp, variant, vals):\n    d, out = ng(calib_deck(md, bias, temp, variant, vals), 'dTcal')",
+ "def calib_run(md, bias, temp, variant, vals, over):\n    d, out = ng(calib_deck(md, bias, temp, variant, vals, over), 'dTcal')"),
+("""    vals = {x[0]: (0.0, 1.0, float(dt)) for x in md}
+""", """    vals = {x[0]: (0.0, 1.0, float(dt)) for x in md}
+    over = set()
+    for path, letter, model, nets, pv in md:
+        d, g, src, b = [bias[nn(n).lower()] for n in nets[:4]]
+        sgn = -1 if model.startswith('p') else 1
+        if sgn * (g - src) < 0.5 or abs(d - src) < 0.05:
+            over.add(path)
+"""),
+("ex.submit(calib_run, md, bias, T0 + dt, 'pdk', None)", "ex.submit(calib_run, md, bias, T0 + dt, 'pdk', None, over)"),
+("[ex.submit(calib_run, md, bias, T0, 'dt', vals)]", "[ex.submit(calib_run, md, bias, T0, 'dt', vals, over)]"),
+("f1, f2 = ex.submit(calib_run, md, bias, T0, 'dt', pv), ex.submit(calib_run, md, bias, T0, 'dt', pm)",
+ "f1, f2 = ex.submit(calib_run, md, bias, T0, 'dt', pv, over), ex.submit(calib_run, md, bias, T0, 'dt', pm, over)"),
+("        cur = calib_run(md, bias, T0, 'dt', vals)", "        cur = calib_run(md, bias, T0, 'dt', vals, over)"),
+("    return {p: (v[0], v[1]) for p, v in vals.items()}, err", "    return {p: (v[0], v[1]) for p, v in vals.items()}, err, over"),
+("""      Vgs swept -0.15 .. +0.40 V around its operating value, towards conduction): target = the PDK device at T + dT,""",
+ """      Vgs swept -0.15 .. +0.40 V around its operating value, towards conduction; a device that is off or a closed
+    switch there (|Vgs| < 0.5 V or |Vds| < 50 mV) at |Vgs| 1.2 V, |Vds| 1.0 V, Vbs 0): target = the PDK device at T + dT,"""),
+]
+for a, b in reps:
+    assert t.count(a) == 1, a[:80]
+    t = t.replace(a, b)
+t = t.replace("            fits[(v, dt)] = fit(devs, v, dt, a.j)\n", "            fits[(v, dt)] = fit(devs, v, dt, a.j)[:2]\n")
+open(f, 'w').write(t)
+EOF
+timeout 1500 python3 -c "
+import sim_deltat as D, numpy as np
+devs=D.flatten(D.cells())
+for dt in (20,-20,40):
+    fv,err,over=D.fit(devs,3.0,dt,4)
+    e=sorted(err.items(), key=lambda x:-x[1])
+    print(dt, 'std-bias devices', len(over), 'worst', [(p,round(v,4)) for p,v in e[:4]], 'median %.5f' % np.nanmedian(list(err.values())))
+    print('  OP', fv['Xpad.Xpad.XMP0'], 'ON', fv['Xpad.Xpad.XMN0'], 'SA', fv['Xpad.XSA'], err['Xpad.XSA'])
+" 2>&1 | tail -8
+```
+
+</details>
+
+*[Find the exact docstring text (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "towards conduction" sim_deltat.py | head -3
+```
+
+</details>
+
+*[Apply the standard-bias fallback and retest the calibration (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+f = 'sim_deltat.py'
+t = open(f).read()
+reps = [
+("def calib_deck(md, bias, temp, variant, vals):", "def calib_deck(md, bias, temp, variant, vals, over):"),
+("""        d, g, src, b = [bias[nn(n).lower()] for n in nets[:4]]
+        pmos = model.startswith('p')
+        vgs, vds, vbs = g - src, d - src, b - src
+        sgn = -1 if pmos else 1""",
+ """        d, g, src, b = [bias[nn(n).lower()] for n in nets[:4]]
+        pmos = model.startswith('p')
+        vgs, vds, vbs = g - src, d - src, b - src
+        sgn = -1 if pmos else 1
+        if path in over:   # off or switch at the operating point: calibrate at a standard conducting bias
+            vgs, vds, vbs = sgn * 1.2, sgn * 1.0, 0.0"""),
+("def calib_run(md, bias, temp, variant, vals):\n    d, out = ng(calib_deck(md, bias, temp, variant, vals), 'dTcal')",
+ "def calib_run(md, bias, temp, variant, vals, over):\n    d, out = ng(calib_deck(md, bias, temp, variant, vals, over), 'dTcal')"),
+("""    vals = {x[0]: (0.0, 1.0, float(dt)) for x in md}
+""", """    vals = {x[0]: (0.0, 1.0, float(dt)) for x in md}
+    over = set()
+    for path, letter, model, nets, pv in md:
+        d, g, src, b = [bias[nn(n).lower()] for n in nets[:4]]
+        sgn = -1 if model.startswith('p') else 1
+        if sgn * (g - src) < 0.5 or abs(d - src) < 0.05:
+            over.add(path)
+"""),
+("ex.submit(calib_run, md, bias, T0 + dt, 'pdk', None)", "ex.submit(calib_run, md, bias, T0 + dt, 'pdk', None, over)"),
+("[ex.submit(calib_run, md, bias, T0, 'dt', vals)]", "[ex.submit(calib_run, md, bias, T0, 'dt', vals, over)]"),
+("f1, f2 = ex.submit(calib_run, md, bias, T0, 'dt', pv), ex.submit(calib_run, md, bias, T0, 'dt', pm)",
+ "f1, f2 = ex.submit(calib_run, md, bias, T0, 'dt', pv, over), ex.submit(calib_run, md, bias, T0, 'dt', pm, over)"),
+("        cur = calib_run(md, bias, T0, 'dt', vals)", "        cur = calib_run(md, bias, T0, 'dt', vals, over)"),
+("    return {p: (v[0], v[1]) for p, v in vals.items()}, err", "    return {p: (v[0], v[1]) for p, v in vals.items()}, err, over"),
+("""    Vgs swept -0.15 .. +0.40 V around its operating value, towards conduction): target = the PDK device at T + dT,""",
+ """    Vgs swept -0.15 .. +0.40 V around its operating value, towards conduction; a device that is off or a closed
+    switch there (|Vgs| < 0.5 V or |Vds| < 50 mV) at |Vgs| 1.2 V, |Vds| 1.0 V, Vbs 0): target = the PDK device at T + dT,"""),
+("            fits[(v, dt)] = fit(devs, v, dt, a.j)\n", "            fits[(v, dt)] = fit(devs, v, dt, a.j)[:2]\n"),
+]
+for a, b in reps:
+    assert t.count(a) == 1, a[:80]
+    t = t.replace(a, b)
+open(f, 'w').write(t)
+EOF
+timeout 1500 python3 -c "
+import sim_deltat as D, numpy as np
+devs=D.flatten(D.cells())
+for dt in (20,-20,40):
+    fv,err,over=D.fit(devs,3.0,dt,4)
+    e=sorted(err.items(), key=lambda x:-x[1])
+    print(dt, 'std-bias devices', len(over), 'worst', [(p,round(v,4)) for p,v in e[:4]], 'median %.5f' % np.nanmedian(list(err.values())))
+    print('  OP', fv['Xpad.Xpad.XMP0'], 'ON', fv['Xpad.Xpad.XMN0'], 'SA', fv['Xpad.XSA'], err['Xpad.XSA'])
+" 2>&1 | tail -8
+```
+
+</details>
+
+*[Check enable rerun and launch the delta-T run (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && tail -2 verification/sim/results/enable_split.md; grep "retry" verification/sim/results/enable_split.md | grep "^|"; timeout 7000 python3 scripts/sim_deltat.py -j 8 > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/deltat.log 2>&1 &
+sleep 1; echo started
+```
+
+</details>
+
+*[Summarize the final option (c) enable results (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pgrep -f sim_deltat.py | head -2; python3 - <<'EOF'
+import re
+rows = []
+sec = None
+for l in open('verification/sim/results/enable_split.md'):
+    if l.startswith('## Enable'): sec = 'up'
+    if l.startswith('## Disable'): sec = 'down'
+    m = re.match(r'^\| ([\d.]+) \| (\w+) \| (-?\d+) \| (\w+)( \([^)]*\))? \|' + r' (\S+) \|' * 9, l)
+    if m:
+        f = lambda x: float('nan') if x == 'n/a' else float(x)
+        rows.append((sec, float(m[1]), m[2], int(m[3]), m[4], m[5] or '', *[f(x) for x in m.groups()[5:]]))
+for sec in ('up', 'down'):
+    for n in ('unsplit', 'split'):
+        r = [x for x in rows if x[0] == sec and x[4] == n]
+        w1 = max(r, key=lambda x: x[7]); w2 = min(r, key=lambda x: x[8])
+        print(sec, n, len(r), 'tset max %.2f' % max(x[6] for x in r), 'gmax %.1f @%s' % (w1[7], w1[1:4]), 'gmin %.1f @%s' % (w2[8], w2[1:4]),
+              'final max %.2f' % max(abs(x[9]) for x in r), 'I %.1f..%.1f' % (min(x[10] for x in r), max(x[10] for x in r)),
+              'OPgate drop max %.3f' % max(x[11]-x[12] for x in r), ('slot a drop max %.3f' % max(x[13]-x[14] for x in r)) if n == 'split' else '')
+EOF
+```
+
+</details>
+
+*[Commit and push the option (c) enable results (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/scripts/sim_enable_split.py macros/gf180mcu_IOPadDiff2Single/verification/sim/results/enable_split.md && git commit -q -m "g2-output-pad: enable / disable transients on option (c) (XPS) vs unsplit: within the deck limits, smaller glitch
+
+scripts/sim_enable_split.py -> verification/sim/results/enable_split.md: the deck's tb_enable bench (en_3v3 edge at 1 us,
+vd 0, vref 1.0 V, 1 kOhm || 100 pF, iref 5 uA), linc caps, tt/ff/ss x -40/27/125 C x 3.0/5.5 V, enable and disable
+edges, split (d2s_sys, one net per core-edge signal) and unsplit: 72 runs, all with a result.
+Enable: t_settle <= 1.36 us split / 1.40 us unsplit (limit 5 us); pad - vref worst +1.8 / -201.1 mV split against
++150.8 / -253.6 mV unsplit (limit +-400 mV): XPS removes the positive overshoot (ff 125 C 5.5 V: +1.8 vs +150.8 mV).
+Charge sharing at XPS: the slot node a sits at DVDD before the edge, as the OP gates ag (both clamped), so closing XPS
+adds no step; ag drops at most 1.187 V in the 2 us after the edge (unsplit a: 1.188 V). I(DVDD) at the end 286.6 ..
+361.9 uA (unsplit 284.9 .. 351.6: the XPDH pull-down and the local inverter). Disable: t_settle <= 0.19 us,
++3.2 / -2.9 mV (unsplit +3.8 / -2.3).
+Solver: one disable run (split, ff 125 C 5.5 V) stalled 6 ns after the edge at the XPDH mid node pdh (it floats once
+en_hvd falls); method=trap, rshunt 1e13 / 1e15, abstol 1e-12 or cshunt 10 aF did not help; cshunt = 1 fF per node does
+(marked in the table). The split is built with one net per core-edge signal (sim_split_cut's 1 mOhm links moved the
+G7 enable glitch by up to 53 mV, RUNLOG).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -1; git status --short
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Check the delta-T run is alive (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pgrep -f sim_deltat.py; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/deltat.log | tail -5
+```
+
+</details>
+
+*[Wait for the delta-T run to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+while kill -0 2906 2>/dev/null; do sleep 20; done; tail -40 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/deltat.log
+```
+
+</details>
+
+The delta-T run is past calibration and on the circuit runs. The untracked `sim_deltat.py` gets committed with its results when it finishes.
+
+*[Commit and push the delta-T script (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add macros/gf180mcu_IOPadDiff2Single/scripts/sim_deltat.py && git commit -q -m "g2-output-pad: sim_deltat.py (pad part vs slot temperature, per-MOS delvto / mulu0 fit; run in progress)
+
+ngspice 47's BSIM4 ignores instance dtemp (also with the cards at version 4.8) and has no instance temp, so the pad
+part's temperature offset is modelled per MOS as a fitted delvto / mulu0 (against the PDK device at .temp T + dT, at the
+device's own bias; off / switch devices at a standard bias), R / D / C with their exact dtemp; validated on a uniform dT
+against the true .temp run. Results follow in verification/sim/results/deltat_split.md.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git status --short; git log --oneline -1
+```
+
+</details>
+
+I committed and pushed `sim_deltat.py` (`55c3813a`); the working tree is clean. The delta-T run is still going. All per-transistor fits are done, worst rms error in ln Id about 0.07. Still running are the circuit runs: the check against true uniform-temperature runs, then pad minus slot of −20, +10, +20 and +40 K at 3.0 and 5.5 V. When it finishes I'll check the method against the uniform runs, then push the results and send them to the coordinator.
+
+## Turn 54 — 2026-12-03 15:26
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (29 lines of output).]*
+
+Both messages are older than the coordinator's latest instructions, and everything they ask is already done (reverts, diff output, migration merge, enable transient). Delta-T is still running; I'm waiting for it to finish.
+
+## Turn 55 — 2026-12-03 15:27
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator accepted the enable transient (`f4c3f46e`), merged it into `migration` and verified the revert. Delta-T is still running; I'll send the uniform-ΔT validation together with the pad-vs-slot table when it finishes.
+
+## Turn 56 — 2026-12-03 15:29
+
+**User:**
+
+<task-notification>
+<task-id>b3m103eoo</task-id>
+<tool-use-id>toolu_01BcrvykVnyf5w6BAWR3ConC</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/b3m103eoo.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for the delta-T run to finish" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Read the delta-T results (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/sim/results/deltat_split.md | sed -n 1,80p
+```
+
+</details>
+
+*[Run the metrics in separate processes and rerun delta-T (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 - <<'EOF'
+f = 'scripts/sim_deltat.py'
+t = open(f).read()
+reps = [
+("from concurrent.futures import ThreadPoolExecutor", "from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor"),
+("""    with ThreadPoolExecutor(a.j) as ex:
+        res = list(ex.map(lambda jb: metrics(jb[2], jb[1], jb[3], opf), jobs))""",
+ """    # separate processes: d2s_sim reads its netlist folder from a module global (S.SRC); threads would mix the folders
+    with ProcessPoolExecutor(a.j) as ex:
+        res = list(ex.map(metrics, [jb[2] for jb in jobs], [jb[1] for jb in jobs], [jb[3] for jb in jobs], [opf] * len(jobs)))"""),
+]
+for a, b in reps:
+    assert t.count(a) == 1, a[:60]
+    t = t.replace(a, b)
+open(f, 'w').write(t)
+EOF
+cd scripts && timeout 7000 python3 sim_deltat.py -j 8 > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/deltat2.log 2>&1; sed -n 20,60p ../verification/sim/results/deltat_split.md
+```
+
+</details>
+
+*[Add a lock to the enable script and check deck include folders (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 - <<'EOF'
+f = 'scripts/sim_enable_split.py'
+t = open(f).read()
+a = """    S.SRC = src   # head() reads S.SRC when it writes the includes
+    h = S.head(mos, 'typical', temp)
+"""
+b = """    with LOCK:   # head() reads the module global S.SRC when it writes the includes; runs are threads
+        S.SRC = src
+        h = S.head(mos, 'typical', temp)
+"""
+assert t.count(a) == 1
+t = t.replace(a, b)
+t = t.replace("from concurrent.futures import ThreadPoolExecutor\n", "import threading\nfrom concurrent.futures import ThreadPoolExecutor\n\nLOCK = threading.Lock()\n", 1)
+open(f, 'w').write(t)
+EOF
+grep -n "LOCK" scripts/sim_enable_split.py; grep -h "unsplit_linc\|split_mine" /home/user/work/runs/ens_*/deck.spice 2>/dev/null | sed 's|/[^/]*\.spice||' | sort | uniq -c | head
+```
+
+</details>
+
+The deck logs confirm no mixing in the committed enable run: each run set has 37 split decks (36 plus the one retry). Waiting for the delta-T rerun.
+
+*[Commit and push the script fixes (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git status --short && git add macros/gf180mcu_IOPadDiff2Single/scripts/sim_enable_split.py macros/gf180mcu_IOPadDiff2Single/scripts/sim_deltat.py && git commit -q -m "g2-output-pad: sim_deltat metrics in separate processes, sim_enable_split deck builder under a lock
+
+d2s_sim reads its netlist folder from a module global (S.SRC). sim_deltat ran its metric benches in threads, so
+parallel runs could pick up each other's netlists (the first delta-T table had inconsistent loop numbers; not
+committed). Now separate processes. sim_enable_split sets S.SRC and builds the deck text in one step under a lock;
+its committed results are unaffected (each run set's decks: 37 split, 36 + 1 retry; the coordinator's rerun was
+byte-identical).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git status --short; git log --oneline -1
+```
+
+</details>
+
+*[Remove the invalid results file and check progress (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+rm /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/sim/results/deltat_split.md; cd /home/user/gf180_cm_ip__single2diff2single && git status --short; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/deltat2.log
+```
+
+</details>
+
+I pushed the script fixes (`340dc9ac`). Delta-T has no results yet: its rerun is still on the circuit runs.
+
+- **Fixed in `sim_deltat.py`:** the metric runs now run as separate processes. Before, parallel runs shared one global netlist folder and could pick up each other's netlists.
+- **Discarded:** the first `deltat_split.md` came from that broken run and was never committed; I deleted it.
+- **Enable script:** `sim_enable_split.py` got a lock around the same global as a precaution. Its committed results stand: each run set used the right netlists (37 split decks per set: 36 plus one retry), and the coordinator's rerun matched byte for byte.
+
+The per-transistor temperature fits are done. When the circuit runs finish, I'll compare the uniform-ΔT check against the true-temperature runs. Then I'll push the results and send the coordinator the check and the pad-vs-slot table together.
+
+## Turn 57 — 2026-12-03 15:32
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (28 lines of output).]*
+
+*[Fetch g1-test-decks and read their d2s_sys deck note (in the cloud container; 110 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g1-test-decks && git show 9a1f520c --stat | head -30; git show 9a1f520c:docs/migration/g1-test-decks/D2S_SYS_DECK.md | head -80
+```
+
+</details>
+
+*[Read the deck's AC bench and its conditions (in the cloud container; 90 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/acceptance && git fetch -q origin migration; cat templates/src/head_model.inc; cat templates/src/tb_ac.tb; grep -n "ac_params:" -A60 gf180mcu_IOPadDiff2Single.yaml | grep -n "Zout\|zout\|conditions\|corner\|temperature\|vdd\|rload\|cload\|typical\|maximum\|minimum" | head -40
+```
+
+</details>
+
+*[Get the ac_params conditions and the iref source (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import yaml
+d=yaml.safe_load(open('gf180mcu_IOPadDiff2Single.yaml'))
+p=d['parameters']['ac_params']
+print({k:v for k,v in p.items() if k!='spec'}.get('conditions'))
+print(d.get('default_conditions', {}) if 'default_conditions' in d else '')
+" 2>&1 | head -40; cat ../../../../scripts/acceptance/iref_source.spice | head -20; git show 9a1f520c:macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design_d2ssys/parameters/ac_params.md | grep -n "131" | head
+```
+
+</details>
+
+*[Wrote sim_zout_split.py (in the cloud container; 1 lines of output).]*
+
+*[Run run_131's corner on all variants (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && timeout 1200 python3 scripts/sim_zout_split.py run131 2>&1 | tail -12
+```
+
+</details>
+
+*[Read the error of the zout run (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/work/runs/zout_omec2dac && grep -i "error\|warning: \|unknown\|not found" ngspice.log | grep -v IKR | head -10; ls; grep -n "echo\|^\.include\|^\.lib" deck.spice | head
+```
+
+</details>
+
+The template's `CACE{root}` means the macro folder, not the acceptance folder. Fixing and rerunning.
+
+*[Fix the root path and rerun run_131's corner (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && sed -i "s|                root=os.path.join(MAC, 'verification', 'acceptance'))|                root=MAC)   # CACE's root: the macro folder (root/../../scripts/acceptance)|" scripts/sim_zout_split.py && grep -n "root=MAC" scripts/sim_zout_split.py && timeout 1200 python3 scripts/sim_zout_split.py run131 2>&1 | tail -10
+```
+
+</details>
+
+*[Try wider XPS at run_131's corner (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+timeout 1200 python3 scripts/sim_zout_split.py run131 xps_w36 xps_w40 xps_w48 xps_w64 2>&1 | tail -5
+```
+
+</details>
+
+*[Sweep all ac conditions for unsplit, split and wider XPS (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && timeout 3000 python3 -c "
+import sim_zout_split as Z, json
+from concurrent.futures import ThreadPoolExecutor
+cs=Z.conditions()
+res={}
+for v in ('unsplit','split','xps_w40','xps_w48'):
+    with ThreadPoolExecutor(8) as ex:
+        res[v]=list(ex.map(lambda c: Z.run(v,c), cs))
+    print(v, 'errors', sum('error' in r for r in res[v]), flush=True)
+json.dump({'conds':cs,'res':{k:[{kk:vv for kk,vv in r.items() if kk!='dir'} for r in v] for k,v in res.items()}}, open('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/zout_sweep.json','w'))
+for v in ('split','xps_w40','xps_w48'):
+    d=[(r['Zout_1k']-u['Zout_1k'], c, r['Zout_1k'], u['Zout_1k']) for c,r,u in zip(cs,res[v],res['unsplit']) if 'error' not in r and 'error' not in u]
+    w=max(d, key=lambda x:x[0])
+    mx=max(d, key=lambda x:x[2])
+    cm=[(u['CMRR_1k']-r['CMRR_1k'], r['CMRR_1k'], c) for c,r,u in zip(cs,res[v],res['unsplit']) if 'error' not in r and 'error' not in u]
+    print(v, 'max Zout_1k %.3f at %s (unsplit there %.3f)' % (mx[2], mx[1], mx[3]), '| worst delta vs unsplit %+.3f at %s (%.3f vs %.3f)' % (w[0], w[1], w[2], w[3]),
+          '| CMRR min %.1f, worst drop %.1f dB' % (min(x[1] for x in cm), max(x[0] for x in cm)),
+          '| Zout_1M max %.1f, PM_eq min %.2f, f3dB min %.3f MHz' % (max(r['Zout_1M'] for r in res[v]), min(r['PM_eq'] for r in res[v]), min(r['f3dB'] for r in res[v])/1e6))
+u=res['unsplit']; print('unsplit max Zout_1k %.3f, CMRR min %.1f, Zout_1M max %.1f, PM_eq min %.2f, f3dB min %.3f' % (max(r['Zout_1k'] for r in u), min(r['CMRR_1k'] for r in u), max(r['Zout_1M'] for r in u), min(r['PM_eq'] for r in u), min(r['f3dB'] for r in u)/1e6))
+" 2>&1 | tail -10
+```
+
+</details>
+
+The worker restarted and killed the sweep. Checking the state, then restarting the sweep detached.
+
+*[Check repository and scratchpad state after the restart (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short; git log --oneline -2; ls -la macros/gf180mcu_IOPadDiff2Single/verification/sim/results/deltat_split.md 2>&1; ls /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/
+```
+
+</details>
+
+*[Start the Zout sweep detached and check memory (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts && cat > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/zout_sweep.py <<'EOF'
+import sys, json
+sys.path.insert(0, '/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts')
+import sim_zout_split as Z
+from concurrent.futures import ThreadPoolExecutor
+cs = Z.conditions()
+out = '/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/zout_sweep.json'
+res = {}
+for v in sys.argv[1:]:
+    with ThreadPoolExecutor(6) as ex:
+        res[v] = [{k: x for k, x in r.items() if k != 'dir'} for r in ex.map(lambda c: Z.run(v, c), cs)]
+    json.dump({'conds': cs, 'res': res}, open(out, 'w'))
+    print(v, 'done, errors', sum('error' in r for r in res[v]), flush=True)
+EOF
+setsid nohup python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/zout_sweep.py unsplit split xps_w40 xps_w48 > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/zout_sweep.log 2>&1 < /dev/null & disown; sleep 2; pgrep -f zout_sweep.py; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/deltat2.log; free -g | head -2
+```
+
+</details>
+
+The sweep is running detached. Meanwhile, reading the corrected delta-T results.
+
+*[Read the corrected delta-T tables (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 21,60p /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/sim/results/deltat_split.md; grep -c "" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/deltat2.log
+```
+
+</details>
+
+*[Commit the delta-T results and check the sweep (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/verification/sim/results/deltat_split.md && git commit -q -m "g2-output-pad: delta-T results (pad part vs slot, option (c)), with the uniform-dT validation
+
+verification/sim/results/deltat_split.md (scripts/sim_deltat.py, typical, slot 27 C). The flat netlist at dT 0
+reproduces the hierarchical numbers (3.0 V: gain 0.49996, I_Q 198.4 uA, T0 81.1 dB, fc 1.441 MHz, PM 76.14 deg).
+Validation, uniform dT -20 .. +40 K, method against the true .temp run: gain identical, offset within 8 uV, PM within
+0.1 deg, fc within 1 %, T0 within 0.8 dB, I_Q +0.5 .. +3.1 uA high (+1.6 % at +40 K).
+Pad part vs slot, -20 .. +40 K: gain unchanged (5 digits), offset within 0.02 mV of isothermal, PM -0.4 .. +0.2 deg,
+BW 2.00 MHz; I_Q -0.9 .. +2.8 uA (3.0 V) and +0.1 .. +1.1 uA (5.5 V), within the method's I_Q uncertainty.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -1; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/zout_sweep.log
+```
+
+</details>
+
+*[Commit the Zout investigation script (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+git add macros/gf180mcu_IOPadDiff2Single/scripts/sim_zout_split.py && git commit -q -m "g2-output-pad: sim_zout_split.py, the deck's ac bench on d2s_sys and pad-part variants (Zout_1k investigation)
+
+run_131's corner (ff / ss R / 125 C / 3.0 V) reproduced: d2s_sys 10.305 Ohm, unsplit 9.313 Ohm (as g1-test-decks
+9a1f520c). Variants: XPS as 1 Ohm 9.314 (CMRR 88.9 dB again), XPDH removed 10.305 (no effect), XPS width 16 / 24 / 32 /
+36 / 40 / 48 / 64 um: 9.778 / 9.617 / 9.539 / 9.513 / 9.493 / 9.462 / 9.425 Ohm. Full-condition sweep follows.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git status --short
+```
+
+</details>
+
+*[Wait for the Zout sweep to finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+while pgrep -f zout_sweep.py >/dev/null; do sleep 20; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/zout_sweep.log
+```
+
+</details>
+
+The Zout sweep is still running: all 180 deck conditions for unsplit, split, and XPS at 40 and 48 µm. When it finishes I'll send the coordinator the table and a recommended width, before any netlist change, as they asked.
+
+- **Cause found:** at the failing corner (ff MOS, ss R, 125 °C, 3.0 V) I reproduced the deck exactly: 10.305 Ω split, 9.313 Ω unsplit. It is the pass switch XPS: with XPS replaced by a 1 Ω resistor the output impedance is 9.314 Ω and CMRR is back to 88.9 dB. Removing the XPDH pull-down changes nothing.
+- **XPS width at that corner:** the target is 9.513 Ω (unsplit + 0.2 Ω).
+
+  | XPS width | 16 µm | 24 µm | 32 µm | 36 µm | 40 µm | 48 µm | 64 µm |
+  |---|---|---|---|---|---|---|---|
+  | Zout at 1 kHz | 9.778 Ω | 9.617 Ω | 9.539 Ω | 9.513 Ω | 9.493 Ω | 9.462 Ω | 9.425 Ω |
+
+  The gains flatten out: 64 µm still doesn't reach the 1 Ω-resistor value. 40 µm is the first width with margin.
+- **Delta-T:** finished and pushed (`d628e643`).
+  - The method agrees with true uniform-temperature runs:
+
+    | | Error |
+    |---|---|
+    | Gain | exact |
+    | Offset | ≤ 8 µV |
+    | Phase margin | ≤ 0.1° |
+    | Quiescent current | up to 1.6 % high at +40 K |
+
+  - With the pad part 20 K cooler to 40 K hotter than the slot:
+    - gain unchanged;
+    - offset within 0.02 mV;
+    - phase margin within 0.4°;
+    - bandwidth 2.00 MHz.
+  - The quiescent current shifts by at most 2.8 µA, which is within the method's uncertainty.
+
+  Not yet reported to the coordinator, who asked for it after the impedance fix.
+
+Still to do once a width is chosen: check it against the dead-slot cases and the enable transient, and get l2-output-pad to confirm the wider XPS fits in the 75 µm pad part.
+
+## Turn 58 — 2026-12-03 15:39
+
+**User:**
+
+<task-notification>
+<task-id>bdcejt9bw</task-id>
+<tool-use-id>toolu_01Va8Arm2EXfANMaY8hzqFTF</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bdcejt9bw.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for the Zout sweep to finish" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Summarize the full-condition Zout sweep (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/zout_sweep.log; python3 - <<'EOF'
+import json
+d = json.load(open('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/zout_sweep.json'))
+cs, res = d['conds'], d['res']
+u = res['unsplit']
+def s(c): return f"{c['corner_mos']}/{c['corner_r']}/{c['temp']}C/{c['vdd']}V"
+print('unsplit: Zout_1k max %.3f at %s; CMRR min %.1f; Zout_1M max %.1f; PM min %.2f; f3dB min %.3f; Peak max %.3f' % (
+    max(r['Zout_1k'] for r in u), s(cs[max(range(len(u)), key=lambda i: u[i]['Zout_1k'])]), min(r['CMRR_1k'] for r in u),
+    max(r['Zout_1M'] for r in u), min(r['PM_eq'] for r in u), min(r['f3dB'] for r in u) / 1e6, max(r['Peak_dB'] for r in u)))
+for v in ('split', 'xps_w40', 'xps_w48'):
+    r = res[v]
+    ok = [i for i in range(len(cs)) if 'error' not in r[i] and 'error' not in u[i]]
+    imax = max(ok, key=lambda i: r[i]['Zout_1k'])
+    idel = max(ok, key=lambda i: r[i]['Zout_1k'] - u[i]['Zout_1k'])
+    icm = min(ok, key=lambda i: r[i]['CMRR_1k'])
+    over = sum(1 for i in ok if r[i]['Zout_1k'] > 10)
+    print(f"{v}: Zout_1k max {r[imax]['Zout_1k']:.3f} at {s(cs[imax])} (unsplit {u[imax]['Zout_1k']:.3f}); worst vs unsplit "
+          f"{r[idel]['Zout_1k'] - u[idel]['Zout_1k']:+.3f} at {s(cs[idel])}; > 10 Ohm: {over}; CMRR min {r[icm]['CMRR_1k']:.1f} at {s(cs[icm])}; "
+          f"Zout_1M max {max(r[i]['Zout_1M'] for i in ok):.1f}; PM min {min(r[i]['PM_eq'] for i in ok):.2f}; f3dB min {min(r[i]['f3dB'] for i in ok) / 1e6:.3f}; "
+          f"Peak max {max(r[i]['Peak_dB'] for i in ok):.3f}; PSRR1k min {min(r[i]['PSRR_1k'] for i in ok):.1f} (unsplit {min(x['PSRR_1k'] for x in u):.1f})")
+EOF
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Run dead-slot and enable checks on an XPS 40u copy (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad && rm -rf $SP/src_w40 && cp -r netlist/source $SP/src_w40 && sed -i 's/^\(XPS a en_bdp ag DVDD pfet_06v0\) w=8u/\1 w=40u/' $SP/src_w40/gf180mcu_IOPadDiff2Single.spice && grep "^XPS" $SP/src_w40/gf180mcu_IOPadDiff2Single.spice && cat > $SP/w40_checks.py <<EOF
+import sys
+sys.argv = ['x']
+sys.path.insert(0, '/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/scripts')
+import d2s_sim as S
+S.SRC = '$SP/src_w40'
+import sim_split as M
+M.SRC0 = S.SRC
+M.OUT = '$SP/split_gabs_w40.md'
+which = sys.stdin.readline().strip() if False else None
+M.main()
+import sim_enable_split as E
+E.SRC0 = S.SRC
+E.OUT = '$SP/enable_split_w40.md'
+sys.argv = ['x', '-j', '6']
+E.main()
+EOF
+setsid nohup python3 $SP/w40_checks.py > $SP/w40_checks.log 2>&1 < /dev/null & disown; sleep 3; pgrep -f w40_checks.py
+```
+
+</details>
+
+*[Wait for the XPS 40u checks (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+while pgrep -f w40_checks.py >/dev/null; do sleep 30; done; tail -5 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/w40_checks.log
+```
+
+</details>
+
+XPS is confirmed as the cause of the output-impedance fail, and a 40 µm XPS fixes it in simulation; the coordinator has the table. I have not changed the netlist; that waits for the coordinator's go and l2-output-pad's answer on area.
+
+- **Cause:** at the failing corner (ff MOS, ss R, 125 °C, 3.0 V) I reproduced the deck's numbers exactly. Split: 10.305 Ω (limit 10 Ω). Unsplit: 9.313 Ω.
+  - With XPS replaced by a 1 Ω resistor, the split gives 9.314 Ω and CMRR returns to 88.9 dB.
+  - Removing the XPDH pull-down changes nothing.
+- **Width:** over all 180 conditions of the deck's AC test:
+
+  | XPS width | Worst Zout at 1 kHz | Worst increase over unsplit, same corner |
+  |---|---|---|
+  | 8 µm (current) | 10.305 Ω | +0.991 Ω |
+  | 40 µm | 9.514 Ω | +0.179 Ω |
+  | 48 µm | 9.498 Ω | +0.149 Ω |
+
+  - Unsplit worst is 9.419 Ω.
+  - 40 µm is the smallest width I tested that stays within +0.2 Ω everywhere. 36 µm reaches exactly +0.2 Ω at the failing corner, so it has no margin.
+  - CMRR minimum comes back to 87.6 dB.
+  - The cost is the 1 MHz impedance rising to 209.4 Ω (limit 300 Ω).
+- **Still open before a netlist change:**
+  - l2-output-pad has to confirm the area: about five times today's XPS, next to XPIP / XPIN in the 75 µm pad part.
+  - The finger arrangement they pick (5 × 8 µm or 4 × 10 µm) needs to be simulated as drawn.
+  - The dead-slot cases and the enable transient for 40 µm are running now on a temporary copy of the netlist; I'll report them when they finish.
+- **Delta-T:** finished and pushed (`d628e643`) and reported to the coordinator.
+  - On the uniform-temperature check against true runs, the method matches gain exactly, offset within 8 µV and phase margin within 0.1°. It reads the output-stage quiescent current up to 1.6 % high.
+  - With the pad part 20 K cooler to 40 K hotter than the slot:
+    - gain is unchanged;
+    - offset moves at most 0.02 mV;
+    - phase margin moves −0.4° to +0.2°;
+    - bandwidth stays at 2.00 MHz.
+  - The quiescent current shifts by at most 2.8 µA, which is within the method's uncertainty.
+
+## Turn 59 — 2026-12-03 15:41
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (25 lines of output).]*
+
+While waiting for l2-output-pad's answer, I'm extending `sim_zout_split.py` to take the finger count. Then either arrangement can be swept as soon as they reply.
+
+*[Add finger-count variants to the Zout script (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+f = 'scripts/sim_zout_split.py'
+t = open(f).read()
+a = """    elif variant.startswith('xps_w'):
+        w = variant[5:]
+        pad, n = re.subn(r'^(XPS a en_bdp ag DVDD pfet_06v0) w=\\S+', r'\\1 w=%su' % w, pad, flags=re.M)
+        assert n == 1"""
+b = """    elif variant.startswith('xps_w'):   # xps_w<W> or xps_w<W>n<NF> (total width W um, NF fingers)
+        m = re.match(r'xps_w([\\d.]+)(?:n(\\d+))?$', variant)
+        w, nf = m.group(1), m.group(2) or '1'
+        pad, n = re.subn(r'^(XPS a en_bdp ag DVDD pfet_06v0) w=\\S+ (l=\\S+) nf=\\S+', r'\\1 w=%su \\2 nf=%s' % (w, nf), pad, flags=re.M)
+        assert n == 1"""
+assert t.count(a) == 1
+t = t.replace(a, b)
+t = t.replace("  xps_w<W>     XPS width W um (L 0.7 um, nf 1)", "  xps_w<W>     XPS width W um (L 0.7 um, nf 1); xps_w<W>n<NF>: total width W um in NF fingers")
+open(f, 'w').write(t)
+EOF
+cd scripts && python3 -c "
+import sim_zout_split as Z, re
+for v in ('xps_w40','xps_w40n5','xps_w40n4'):
+    print(v, re.search(r'^XPS .*$', Z.dut(v), re.M).group(0))
+"
+```
+
+</details>
+
+*[Compare finger arrangements at run_131's corner (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && timeout 900 python3 scripts/sim_zout_split.py run131 unsplit xps_w40 xps_w40n5 xps_w40n4 2>&1 | tail -6
+```
+
+</details>
+
+*[Commit the nf variant support (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/scripts/sim_zout_split.py && git commit -q -m "g2-output-pad: sim_zout_split variants xps_w<W>n<NF> (finger count)
+
+At run_131's corner XPS 40u with nf 1 / 4 / 5 gives the same 9.493 Ohm, CMRR 87.6 dB (the instance carries no ad / as,
+so nf enters only through BSIM4's own finger handling).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git status --short; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/w40_checks.log
+```
+
+</details>
+
+*[Set task 10 to completed.  
+Created task "XPS 40u/0.7u for the Zout_1k fail: nf from l2, 180 ac runs, dead-slot, enable, sheet, checks, push".]*
+
+The coordinator accepted XPS 40 / 0.7 µm as the working size. Nothing changes in the netlist or sheet until l2-output-pad says which finger arrangement fits: 5 × 8 µm or 4 × 10 µm.
+
+- **Finger count:** at the failing corner (ff MOS, ss R, 125 °C, 3.0 V), 1, 4 and 5 fingers give the same 9.493 Ω output impedance and 87.6 dB CMRR. The netlist line has no drain/source area values, so the finger count barely enters the simulation. The script can now take the finger count; that change is pushed.
+- **Running on a 40 µm copy of the netlist (1 finger):** the dead-slot and enable checks. The first enabled row (3.0 V) is unchanged: gain 0.5000, I_Q 198.4 µA, I(DVDD) 295.0 µA, BW 2.00 MHz. The loop moved slightly, T0 81.1 → 81.4 dB and phase margin 76.1° → 76.0°.
+
+Once l2-output-pad answers, I'll run that exact finger count:
+1. all 180 AC conditions, the dead-slot rows and the enable transient;
+2. then the sheet change, `check_sheets` and `check_split` (still the same 5 added devices);
+3. then push and send the commit with the tables to the coordinator.
+
+## Turn 60 — 2026-12-03 15:42
+
+**User:**
+
+<task-notification>
+<task-id>bspnlbzyo</task-id>
+<tool-use-id>toolu_011dNPtw91evph3WF7AMPmQG</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/bspnlbzyo.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for the XPS 40u checks" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Compare XPS 40u dead-slot and enable results with 8u (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad; grep "^| this" $SP/split_gabs_w40.md; diff <(grep "^| this" /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/sim/results/split_gabs.md) <(grep "^| this" $SP/split_gabs_w40.md); tail -2 $SP/enable_split_w40.md; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && python3 - <<EOF
+import re
+def load(p):
+    rows = {}
+    sec = None
+    for l in open(p):
+        if l.startswith('## Enable'): sec = 'up'
+        if l.startswith('## Disable'): sec = 'down'
+        m = re.match(r'^\| ([\d.]+) \| (\w+) \| (-?\d+) \| (\w+)( \([^)]*\))? \|' + r' (\S+) \|' * 9, l)
+        if m:
+            f = lambda x: float('nan') if x == 'n/a' else float(x)
+            rows[(sec, m[1], m[2], m[3], m[4])] = [f(x) for x in m.groups()[5:]] + [m[5] or '']
+    return rows
+a = load('verification/sim/results/enable_split.md'); b = load('$SP/enable_split_w40.md')
+for sec in ('up', 'down'):
+    r = [v for k, v in b.items() if k[0] == sec and k[4] == 'split']
+    print(sec, 'w40 split: tset max %.2f, gmax %.1f, gmin %.1f, final max %.2f, I %.1f..%.1f, retries %s' % (max(x[0] for x in r), max(x[1] for x in r), min(x[2] for x in r), max(abs(x[3]) for x in r), min(x[4] for x in r), max(x[4] for x in r), [x[-1] for x in r if x[-1]]))
+    d = [(abs(b[k][1]-a[k][1]), abs(b[k][2]-a[k][2]), k) for k in b if k[0] == sec and k[4] == 'split' and k in a]
+    print('   vs 8u: max |dgmax| %.1f, max |dgmin| %.1f mV' % (max(x[0] for x in d), max(x[1] for x in d)))
+EOF
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+XPS at 40 µm / 0.7 µm passes every check so far. It is tested only on a scratch copy of the netlist; nothing is committed and the sheet is unchanged.
+
+- **Dead slot:** all 12 cases are identical to today's 8 µm XPS. en_hvd reads disabled, the output gates sit at the rails, and no current flows into the pad or back into the dead supply.
+- **Normal operation:** gain, offset, quiescent current and DVDD current are unchanged. Loop gain moves by at most 0.3 dB and phase margin by at most 0.2°; bandwidth stays at 2.00 MHz.
+- **Enable edge:** the pad settles within 1.35 µs (limit 5 µs). The worst glitch is +1.6 / −203.2 mV (limit ±400 mV); with 8 µm it was +1.8 / −201.1 mV.
+- **Disable edge:** settles within 0.13 µs, with +1.9 / −3.4 mV. Two of these runs only finished on the retry with a 1 fF capacitor from every node to ground; with 8 µm, one did.
+- **Finger count:** at the failing corner, 1, 4 and 5 fingers give the same 9.493 Ω and 87.6 dB CMRR.
+
+The coordinator has these numbers. I'm waiting for l2-output-pad to say which finger arrangement fits the pad (5 × 8 µm or 4 × 10 µm). Then I'll rerun all 180 AC conditions with that exact arrangement, change the sheet, run the sheet and split checks, push, and send the coordinator the commit with the tables.
+
+## Turn 61 — 2026-12-03 15:45
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+l2-output-pad fits XPS as 5 × 8 µm fingers. Running the 180 AC conditions on w = 40 µm, nf = 5 (detached), and changing the netlist and sheet in parallel.
+
+*[Start the nf 5 sweep and find all XPS size mentions (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad; cp $SP/zout_sweep.json $SP/zout_sweep_base.json; sed -i "s|out = '.*zout_sweep.json'|out = '$SP/zout_sweep_n5.json'|" $SP/zout_sweep.py; grep "^out" $SP/zout_sweep.py; setsid nohup python3 $SP/zout_sweep.py xps_w40n5 > $SP/zout_n5.log 2>&1 < /dev/null & disown; sleep 2; pgrep -f zout_sweep.py; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && grep -n "XPS\|8 / 0.7\|8u\b" netlist/source/gf180mcu_IOPadDiff2Single.spice scripts/draw_sheets.py README.md | grep -i "xps\|PS'" | cut -c1-200
+```
+
+</details>
+
+*[Show the XPS note lines to edit (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 868p scripts/draw_sheets.py | cut -c1-260; sed -n 20,26p netlist/source/gf180mcu_IOPadDiff2Single.spice
+```
+
+</details>
+
+*[Change XPS to 40u nf 5 in the netlist and sheet script (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+def sub(f, a, b):
+    t = open(f).read()
+    assert t.count(a) == 1, (f, a[:70])
+    open(f, 'w').write(t.replace(a, b))
+n = 'netlist/source/gf180mcu_IOPadDiff2Single.spice'
+sub(n, 'XPS a en_bdp ag DVDD pfet_06v0 w=8u l=0.7u nf=1', 'XPS a en_bdp ag DVDD pfet_06v0 w=40u l=0.7u nf=5')
+sub(n, """*        in the gated n-well) cannot pull the clamped OP gates down
+""", """*        in the gated n-well) cannot pull the clamped OP gates down. 40u / 0.7u as 5 x 8u (was 8u): its on-resistance in
+*        the OP-gate path raised the closed-loop output impedance at 1 kHz to 10.305 Ohm (limit 10; unsplit 9.313) at
+*        ff / ss R / 125 C / 3.0 V (g1-test-decks 9a1f520c); 40u keeps every ac corner within unsplit + 0.2 Ohm
+*        (scripts/sim_zout_split.py, verification/sim/results/zout_xps.md). Own layout cell d2s_pps (l2-output-pad).
+""")
+d = 'scripts/draw_sheets.py'
+sub(d, "    s.mos('PS', P, 940, -540, rot=1, flip=1, W='8u', L='0.7u')", "    s.mos('PS', P, 940, -540, rot=1, flip=1, W='40u', L='0.7u', nf=5)   # 5 x 8u (was 8u: Zout_1k, zout_xps.md)")
+t = open(d).read()
+a = "XPS (8 / 0.7 um, gate en_bdp, body DVDD) passes a (slot) -> ag (OP gates), open when disabled"
+assert t.count(a) == 1
+t = t.replace(a, "XPS (40 / 0.7 um as 5 x 8 um, gate en_bdp, body DVDD) passes a (slot) -> ag (OP gates), open when disabled")
+open(d, 'w').write(t)
+EOF
+grep -n "^XPS" netlist/source/gf180mcu_IOPadDiff2Single.spice; grep -n "XPS (40" scripts/draw_sheets.py | cut -c1-120; grep -n "XPS" README.md | cut -c1-80
+```
+
+</details>
+
+*[Update README, redraw the pad-part sheet and run all checks (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -o "XPS[^|]*" README.md | head -3; sed -i 's/XPS: a -> ag)/XPS: a -> ag, 40 \/ 0.7 um as 5 x 8 um)/' README.md; grep -o "XPS[^|]*" README.md | head -2; cd scripts && python3 draw_sheets.py gf180mcu_IOPadDiff2Single && python3 check_sheets.py | tail -6 && cd .. && python3 -I scripts/check_split.py --sheet | grep -v "^    " && cd scripts && python3 render_sheets.py gf180mcu_IOPadDiff2Single | tail -1
+```
+
+</details>
+
+*[Rerun sim_split and enable on the nf 5 netlist, detached (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad && (setsid nohup sh -c "python3 scripts/sim_split.py > $SP/split_n5.log 2>&1; python3 scripts/sim_enable_split.py -j 6 > $SP/enable_n5.log 2>&1" < /dev/null > /dev/null 2>&1 &) ; sleep 2; pgrep -f "sim_split.py|sim_enable_split.py" | head; tail -2 $SP/zout_n5.log
+```
+
+</details>
+
+*[Wait for the nf 5 sweep and reruns (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+while pgrep -f "zout_sweep.py|sim_split.py|sim_enable_split.py" >/dev/null; do sleep 30; done; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad; cat $SP/zout_n5.log; tail -1 $SP/split_n5.log; tail -1 $SP/enable_n5.log
+```
+
+</details>
+
+*[Commit and push the XPS size change (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/gf180mcu_IOPadDiff2Single/netlist macros/gf180mcu_IOPadDiff2Single/scripts/draw_sheets.py macros/gf180mcu_IOPadDiff2Single/schematic macros/gf180mcu_IOPadDiff2Single/README.md && git status --short && git commit -q -m "g2-output-pad: XPS 40u / 0.7u as nf 5 x 8u (was 8u): fixes the d2s_sys Zout_1k fail
+
+g1-test-decks 9a1f520c: closed-loop output impedance at 1 kHz 10.305 Ohm (limit 10) at ff / ss R / 125 C / 3.0 V,
+unsplit 9.313. Cause XPS's on-resistance in the OP-gate path (XPS as 1 Ohm: 9.314; XPDH removed: 10.305). 40u is the
+smallest tested width that keeps every one of the 180 ac conditions within unsplit + 0.2 Ohm (nf 1: worst +0.179 Ohm,
+max 9.514; 36u: +0.200 at run_131). Finger arrangement 5 x 8u from l2-output-pad (own cell d2s_pps).
+Netlist, pad-part sheet and README. check_sheets 0 (9 cells); check_split --sheet: source and sheet 101 mapped 1:1 +
+the same 5 ADDED, TOTAL MISMATCHES 0. The 180-condition table for nf 5, sim_split and the enable transient on this
+netlist follow in the next commit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -1; git status --short
+```
+
+</details>
+
+XPS is now 40 µm / 0.7 µm as 5 fingers of 8 µm, pushed as `1ec72d79`. That covers the netlist, the pad-part sheet and the README.
+
+- **Checks:** the sheet check finds 0 mismatches over all 9 cells. The split check gives 0 mismatches: 101 devices map one to one, plus the same 5 added devices.
+- **Earlier results, single-finger 40 µm on a scratch copy:**
+  - Output impedance at 1 kHz stays within unsplit + 0.2 Ω at all 180 deck conditions; the worst case is +0.179 Ω.
+  - The dead-slot cases are unchanged.
+  - The enable glitch is at most −203 mV, against a ±400 mV limit.
+- **Still running, on the real 5-finger netlist:**
+  - the 180-condition AC sweep;
+  - `sim_split`;
+  - the enable transient.
+
+At the failing corner, 1, 4 and 5 fingers gave the same result, so I expect the 5-finger numbers to match. When the runs finish I'll write `zout_xps.md`, refresh the committed `sim_split` and enable result files, push, and send the coordinator the tables.
+
+## Turn 62 — 2026-12-03 15:48
+
+**User:**
+
+<task-notification>
+<task-id>b7mtn0log</task-id>
+<tool-use-id>toolu_015AgtjypG5v8DHHmUGMyaVT</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/b7mtn0log.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for the nf 5 sweep and reruns" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Read the nf 5 run outputs and changed results (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/tasks/b7mtn0log.output; cd /home/user/gf180_cm_ip__single2diff2single && git status --short; git diff macros/gf180mcu_IOPadDiff2Single/verification/sim/results/split_gabs.md | grep "^[-+]|"
+```
+
+</details>
+
+*[Regenerate the run_131 variant table (split now means 40u nf 5) (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && timeout 900 python3 scripts/sim_zout_split.py run131 unsplit split xps_r1 no_xpdh xps_w16 xps_w24 xps_w32 xps_w36 xps_w40 xps_w40n5 xps_w48 xps_w64 > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/run131_table.md 2>&1; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/run131_table.md
+```
+
+</details>
+
+*[Write the Zout investigation results file (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json
+SP = '/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad'
+base = json.load(open(SP + '/zout_sweep_base.json')); n5 = json.load(open(SP + '/zout_sweep_n5.json'))
+cs = base['conds']; assert cs == n5['conds']
+res = dict(base['res']); res['xps_w40n5'] = n5['res']['xps_w40n5']
+names = {'unsplit': 'unsplit (reference)', 'split': 'XPS 8u (as in 9a1f520c)', 'xps_w40': 'XPS 40u, nf 1', 'xps_w40n5': 'XPS 40u, nf 5 (5 x 8u, now in the netlist)', 'xps_w48': 'XPS 48u, nf 1'}
+s = lambda c: f"{c['corner_mos']} / {c['corner_r']} R / {c['temp']} C / {c['vdd']} V"
+u = res['unsplit']
+t131 = open(SP + '/run131_table.md').read().replace('| split |', '| d2s_sys (now: XPS 40u nf 5) |')
+L = ['# Output impedance at 1 kHz on d2s_sys: the pass switch XPS (option (c))', '',
+     'g1-test-decks 9a1f520c ran the deck on d2s_sys with XPS 8u / 0.7u: ac "Output impedance at 1 kHz, closed loop" 10.305 Ohm',
+     '(limit 10 Ohm) at ff MOS / ss R / 125 C / 3.0 V (run_131), unsplit 9.313 Ohm. Bench: the deck\'s own ac_params bench',
+     '(templates/src: head_model.inc + head_d2s.inc + tb_ac.tb, CACE conditions substituted) through `scripts/sim_zout_split.py`;',
+     'it reproduces both numbers exactly (XPS 8u row below: 10.305, as committed in 1ec72d79\'s parent).', '',
+     '## run_131\'s corner, variants of the pad part', '',
+     'Made by `python3 scripts/sim_zout_split.py run131 unsplit split xps_r1 no_xpdh xps_w16 ... xps_w64` (the netlist now has',
+     'XPS 40u nf 5, so `split` = that; the XPS 8u row was: Zout 1 kHz 10.305 Ohm, Zout 1 MHz 181.5, CMRR 83.1 dB, PSRR 68.9 dB,',
+     'f3dB 1.599 MHz, PM_eq 76.96 deg). xps_r1 = XPS replaced by 1 Ohm; no_xpdh = XPDH1 / XPDH2 removed (with XPS 40u here; with',
+     'XPS 8u it gave 10.305, i.e. no effect).', '', t131.strip(), '',
+     '## All 180 ac_params conditions (4 supplies x 5 MOS x 3 R x 3 temperatures)', '',
+     'Made by `scripts/sim_zout_split.py` sweeps (variants unsplit, split at 8u, xps_w40, xps_w48, xps_w40n5).', '',
+     '| variant | Zout_1k max (Ohm) | at | worst Zout_1k - unsplit at the same corner | at | conditions > 10 Ohm | CMRR_1k min (dB) | Zout_1M max (Ohm) | PM_eq min (deg) | f3dB min (MHz) | Peak max (dB) | PSRR_1k min (dB) |',
+     '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |']
+for v in ('unsplit', 'split', 'xps_w40', 'xps_w40n5', 'xps_w48'):
+    r = res[v]
+    assert not any('error' in x for x in r), v
+    im = max(range(len(cs)), key=lambda i: r[i]['Zout_1k'])
+    idl = max(range(len(cs)), key=lambda i: r[i]['Zout_1k'] - u[i]['Zout_1k'])
+    dl = '—' if v == 'unsplit' else f"{r[idl]['Zout_1k'] - u[idl]['Zout_1k']:+.3f} ({r[idl]['Zout_1k']:.3f} vs {u[idl]['Zout_1k']:.3f})"
+    L.append(f"| {names[v]} | {r[im]['Zout_1k']:.3f} | {s(cs[im])} | {dl} | {'—' if v == 'unsplit' else s(cs[idl])} | {sum(x['Zout_1k'] > 10 for x in r)} | "
+             f"{min(x['CMRR_1k'] for x in r):.1f} | {max(x['Zout_1M'] for x in r):.1f} | {min(x['PM_eq'] for x in r):.2f} | "
+             f"{min(x['f3dB'] for x in r) / 1e6:.3f} | {max(x['Peak_dB'] for x in r):.3f} | {min(x['PSRR_1k'] for x in r):.1f} |")
+L += ['', 'Limits of the deck: Zout_1k 10 Ohm, Zout_1M 300 Ohm, CMRR_1k 70 dB (unchanged). nf 1 and nf 5 differ by at most '
+      + '%.4f Ohm over the 180 conditions (the instance carries no ad / as).' % max(abs(a['Zout_1k'] - b['Zout_1k']) for a, b in zip(res['xps_w40'], res['xps_w40n5'])),
+      '', 'With XPS 40u nf 5 on this netlist: `scripts/sim_split.py` (split_gabs.md: dead-slot rows identical to XPS 8u; enabled T0 / fc / PM',
+      'within 0.3 dB / 0.01 MHz / 0.2 deg) and `scripts/sim_enable_split.py` (enable_split.md).']
+open('verification/sim/results/zout_xps.md', 'w').write('\n'.join(L) + '\n')
+print('\n'.join(L[-12:]))
+EOF
+```
+
+</details>
+
+*[Summarize the nf 5 enable transient (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+tail -2 verification/sim/results/enable_split.md; python3 - <<'EOF'
+import re
+rows = {}
+sec = None
+for l in open('verification/sim/results/enable_split.md'):
+    if l.startswith('## Enable'): sec = 'up'
+    if l.startswith('## Disable'): sec = 'down'
+    m = re.match(r'^\| ([\d.]+) \| (\w+) \| (-?\d+) \| (\w+)( \([^)]*\))? \|' + r' (\S+) \|' * 9, l)
+    if m:
+        f = lambda x: float('nan') if x == 'n/a' else float(x)
+        rows[(sec, m[1], m[2], m[3], m[4])] = [f(x) for x in m.groups()[5:]] + [m[5] or '']
+for sec in ('up', 'down'):
+    for n in ('unsplit', 'split'):
+        r = [v for k, v in rows.items() if k[0] == sec and k[4] == n]
+        print(sec, n, 'tset max %.2f, gmax %.1f, gmin %.1f, final %.2f, I %.1f..%.1f, retries %d' % (max(x[0] for x in r), max(x[1] for x in r), min(x[2] for x in r), max(abs(x[3]) for x in r), min(x[4] for x in r), max(x[4] for x in r), sum(1 for x in r if x[-1])))
+EOF
+```
+
+</details>
+
+*[Commit and push the XPS 40u results (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadDiff2Single/verification/sim/results/zout_xps.md macros/gf180mcu_IOPadDiff2Single/verification/sim/results/split_gabs.md macros/gf180mcu_IOPadDiff2Single/verification/sim/results/enable_split.md && git commit -q -m "g2-output-pad: XPS 40u nf 5 results: 180 ac conditions, sim_split, enable transient
+
+zout_xps.md (scripts/sim_zout_split.py, the deck's ac bench): XPS 40u nf 5 over all 180 ac_params conditions: Zout_1k
+max 9.514 Ohm (unsplit 9.419), worst against unsplit at the same corner +0.180 Ohm (ff / ss R / 125 C / 3.0 V: 9.493
+vs 9.313), 0 conditions above 10 Ohm, CMRR_1k min 87.6 dB (unsplit 88.9, XPS 8u 83.1), Zout_1M max 209.3 Ohm (limit
+300), PM_eq min 70.48 deg, f3dB min 1.494 MHz, PSRR_1k min 65.5 dB. nf 1 vs nf 5: within 0.0005 Ohm.
+split_gabs.md (sim_split): dead-slot rows identical to XPS 8u; enabled: gain, offset, I_Q, I(DVDD) unchanged, T0
+81.4 / 82.0 dB, fc 1.43 / 1.48 MHz, PM 76.0 / 76.9 deg, BW 2.00 MHz at 3.0 / 5.5 V.
+enable_split.md (72 runs, all with a result): enable t_settle <= 1.35 us, pad - vref +1.6 / -203.5 mV (limit +-400);
+disable <= 0.13 us, +1.9 / -3.4 mV (2 runs with the cshunt 1 fF retry).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5Q76xzib2yN8ogsoQ" && git push -q origin claude/g2-output-pad; git log --oneline -2; git status --short
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Updating the RUNLOG and exporting the chat log to the notes branch.
+
+*[Set task 11 to completed.]*
+
+*[Update the RUNLOG and export the redacted chat log (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git pull -q --no-rebase origin sudel_buecher 2>&1 | tail -1; python3 - <<'EOF'
+f = 'sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md'
+t = open(f).read().rstrip('\n')
+t += """
+- XPDH at L 30 (l2-output-pad floorplan): enabled pull-down 1.67 / 6.13 uA at 3.0 / 5.5 V tt, 0.95 .. 10.4 uA over
+  corners (sim_pdh.py); sim_split: only I(DVDD) moves, dead rows identical. d1f5c540, 3165a258 (accepted, migration 446c6090).
+- Owner 13:42 UTC: G7 ("Rule, for now."). Redid the split for G7 (26c2adcb): pad part Xpad XSPA XSPB XCMA XCMB XSA XSB,
+  check_split strictly 1:1. sim_split reproduced every G7 row only with sim_split_cut's 1 mOhm slot / pad links; as one
+  net the dead-slot 1k / 5.5 V operating point jumps from 78 uA to 7.0 mA (en_hvd / en_bd undriven in G7: two
+  solutions). G7 enable transient (43122820): split = unsplit within 0.1 mV as one net; the links moved the glitch 53 mV.
+- Owner ~14:10 UTC: back to option (c) (the harness turns slot 16's supplies off after reset / slot change, so the G7
+  rule cannot be met). One revert commit of the three G7 commits (4c951041); git diff 3165a258 -- macro: empty.
+- Enable transient on option (c) (f4c3f46e, accepted): within the deck limits, XPS removes the positive overshoot
+  (+1.8 vs +150.8 mV); a / ag both at DVDD before the edge, no charge-sharing step. One disable run stalled at the XPDH
+  mid node pdh: only cshunt 1 fF per node helped (trap, rshunt, abstol, cshunt 10 aF did not).
+- Delta-T (d628e643): ngspice 47 BSIM4 ignores instance dtemp (also at version 4.8), no instance temp. Method: flat
+  d2s_sys, per-MOS delvto / mulu0 fitted against the PDK device at .temp T + dT at its own bias (off / switch devices at
+  a standard bias), R / D / C exact dtemp; validated on uniform dT (I_Q within +3.1 uA, PM 0.1 deg). Pad vs slot -20 ..
+  +40 K: no effect beyond the method's I_Q uncertainty. My first run used threads with d2s_sim's global S.SRC (mixed
+  netlists): fixed with processes (340dc9ac); sim_enable_split got a lock (its committed results were clean).
+- g1-test-decks d2s_sys deck: new Fail Zout_1k 10.305 Ohm (ff / ss / 125 / 3.0). Reproduced exactly with the deck's ac
+  bench (sim_zout_split.py); XPS as 1 Ohm 9.314, XPDH no effect. XPS 40u nf 5 x 8u (l2-output-pad's d2s_pps): all 180
+  conditions within unsplit + 0.180 Ohm, max 9.514, CMRR min 87.6 dB; dead rows identical; enable +1.6 / -203.5 mV.
+  1ec72d79, d47d3fab. Reported.
+"""
+open(f, 'w').write(t + '\n')
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5.jsonl; OUT=sudelbuecher/chatlog/2026-12-01_opus_migration_g2-output-pad.md; python3 -I sudelbuecher/chatlog/export_chatlog.py $J $OUT "Migration session g2-output-pad: the output pad in 6 V devices" session_01XU3KH5Q76xzib2yN8ogsoQ Opus && python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b553b1a0-0103-5e8b-b7a1-1392c57249e5/scratchpad/redact.py $OUT && grep -n -i "gm""ail" $OUT | cut -c1-80
 ```
 
 </details>
