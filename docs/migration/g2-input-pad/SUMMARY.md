@@ -208,6 +208,24 @@ At a constant vcm of 1.15 V the window above 3.3 V is limited by the output swin
 (`LOG/vrefscan_v4_vcm1p15.txt`, `vcmscan_v4_quick.txt`). vcm usable range: 1.0 .. 1.25 V at 3.0 V, 1.0 .. 1.5 V at
 3.3 V, 1.0 .. 3.2 V at 5.0 V, 1.0 .. 3.6 V at 5.5 V.
 
+### vref range for INL <= 2 mV over +-0.35 V at vcm 1.12 V (coordinator, replica-bias limit proposal)
+
+`cd scripts/sim; python3 vrefscan_inl.py 1.12 0.10 1.60 0.01` (669 s; INL as in the deck's `tb_dc`, MOS ss / typical
+/ ff, resistors typical, ideal iref 5 uA, vref in 10 mV steps; notes `vref_inl/vrefscan_inl_vcm1p12.txt`, worst
+INL in the slot's bands `vref_inl/slot_bands.txt`). Contiguous vref range with worst-corner INL <= 2 mV ("<" / ">":
+the scan's end, 0.10 / 1.60 V, is still inside), and the worst INL inside the vref band the slot delivers
+(g1-test-decks `pad_ref_rb`: -40 C 0.470 .. 0.548, 27 C 0.562 .. 0.655, 125 C 0.688 .. 0.803 V):
+
+| Supply | -40 C | 27 C | 125 C | worst INL in the slot band, -40 / 27 / 125 C |
+| --- | --- | --- | --- | --- |
+| 3.0 V | < 0.10 .. 1.15 V | 0.12 .. 1.20 V | 0.35 .. 1.28 V | 0.87 / 0.55 / 0.73 mV |
+| 3.3 V | < 0.10 .. 1.43 V | 0.12 .. 1.49 V | 0.36 .. 1.58 V | 0.27 / 0.26 / 0.63 mV |
+| 5.0 V | < 0.10 .. > 1.60 V | 0.13 .. > 1.60 V | 0.37 .. > 1.60 V | 0.20 / 0.24 / 0.73 mV |
+| 5.5 V | < 0.10 .. > 1.60 V | 0.13 .. > 1.60 V | 0.37 .. > 1.60 V | 0.13 / 0.19 / 0.76 mV |
+
+The slot's bands lie well inside at every supply and temperature: the nearest edges are the lower end at 125 C
+(0.35 .. 0.37 V against 0.688 V) and the upper end at 3.0 V, -40 C (1.15 V against 0.548 V).
+
 ## 5. Area (task: estimate against the free zone)
 
 Drawn gate and resistor area, v4: about 3780 um2 (`DEVICES.md` section 7); must stay in the pad about 3190 um2
@@ -221,13 +239,22 @@ tree is the owner's.**
 
 ## 6. Schematics
 
-`schematic/xschem/`: sheets and symbols for `unit_r2`, `s2d_mpdda`, `s2d_mpdda_pd`, `s2d_bias_diodes`,
-`s2d_bias_tree`, `s2d_en`, `s2d_pad_in`, `gf180mcu_IOPadSingle2Diff`, generated from the netlists by
-`scripts/gen_xschem.py`. **Draft style** (devices in rows, nets joined by labels, not wires). Round trip:
-`python3 -I scripts/check_xschem.py` netlists each sheet with xschem and compares device by device with
-`netlist/source`: **8 of 8 equal** (`LOG/check_xschem.log`); the checker was shown to fail on a renamed port, a wrong
-internal label and a wrong W. The PDK transistor symbols add ad/as/pd/ps, which the source netlists do not have; the
-checker ignores them.
+`schematic/xschem/`: **drawn sheets** (wires, analog style; owner's request 2 Dec) and symbols for `unit_r2`,
+`s2d_bias_diodes`, `s2d_en`, `s2d_pad_in`, `s2d_bias_tree`, `s2d_mpdda`, `s2d_mpdda_pd`, `gf180mcu_IOPadSingle2Diff`.
+Layout after the IHP sheets of `tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single` (branch `claude/c5-slot7-schematics`,
+2c1903e): `s2d_mpdda` and `s2d_mpdda_pd` carried over by `scripts/port_ihp_sheet.py` (same placement and wires,
+gf180mcuD devices; the load caps are `cap_nmos_06v0`, the IHP dummies removed, the sink dummies MDS1 / MDS2 added;
+TPN / TNN mirrored because the IHP sheet has their drain and source the other way round than its netlist), the others
+drawn by `scripts/draw_xschem.py` in the same style (`unit_r2` after the IHP `unit_r2` of the output pad, the top
+sheet in the arrangement of the IHP top sheet; `s2d_en`, `s2d_bias_tree`, `s2d_bias_diodes`, `s2d_pad_in` have no IHP
+counterpart). The symbols of `unit_r2`, `s2d_mpdda`, `s2d_mpdda_pd` and the top cell have the IHP pin geometry.
+Labels only where a wire would cross a whole signal bundle (block supplies in the top sheet, `en_b` at Xa, resistor
+bodies in `s2d_pad_in`). Once edited by hand, a sheet is the source; do not rerun the generators over it.
+Round trip: `python3 -I scripts/check_xschem.py` netlists each sheet with xschem and compares device by device with
+`netlist/source`: **8 of 8 equal** (notes `xschem_drawn/check_xschem.log`, PNGs `xschem_drawn/<cell>.png` on
+`sudel_buecher`); negative test: a renamed internal net (`n1` -> `n9` in `unit_r2`) fails with 2 differences. xschem
+exits with status 10 on three correct sheets while writing complete netlists. The label-only drafts of
+`scripts/gen_xschem.py` now go to `schematic/xschem_draft/` (not committed; 8 of 8 equal as well).
 
 ## 7. Open problems
 

@@ -28,8 +28,8 @@ Subcircuit pins:
 Circuit 1: oa_triode_slot                  |Circuit 2: oa_triode_slot                  
 -------------------------------------------|-------------------------------------------
 vres                                       |vres                                       
-vbr                                        |vbr                                        
 vss                                        |vss                                        
+vbr                                        |vbr                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes oa_triode_slot and oa_triode_slot are equivalent.

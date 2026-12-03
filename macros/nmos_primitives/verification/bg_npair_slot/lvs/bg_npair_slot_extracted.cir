@@ -1,7 +1,7 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 01/12/2026 22:44
+* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 02:25
 
 .SUBCKT bg_npair_slot ea eb g vpc vss
-M$1 vss vss vss vss nfet_06v0 L=10U W=10U AS=4.8P AD=4.8P PS=21.92U PD=21.92U
-M$2 ea g g vss nfet_06v0 L=10U W=10U AS=4.8P AD=4.8P PS=21.92U PD=21.92U
-M$3 vpc g eb vss nfet_06v0 L=10U W=10U AS=3.9P AD=3.9P PS=16.56U PD=16.56U
+M$1 vss g vss vss nfet_06v0 L=10U W=10U AS=4.8P AD=4.8P PS=21.92U PD=21.92U
+M$2 g g ea vss nfet_06v0 L=10U W=10U AS=4.8P AD=4.8P PS=21.92U PD=21.92U
+M$3 vpc g eb vss nfet_06v0 L=10U W=10U AS=4.8P AD=4.8P PS=21.92U PD=21.92U
 .ENDS bg_npair_slot

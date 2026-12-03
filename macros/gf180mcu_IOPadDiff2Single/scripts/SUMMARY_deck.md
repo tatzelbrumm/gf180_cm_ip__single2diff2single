@@ -1,6 +1,6 @@
 Combined CACE summary: `macros/gf180mcu_IOPadDiff2Single/verification/acceptance/results/design/summary.md`
 (written by `verification/acceptance/combine_summary.py` from the deck parts; folders and their use in
-`verification/acceptance/results/README.md`). **114 rows, 0 Fail, 0 Error**, rerun after merging migration (shared templates of g1-test-decks: iref compliance clamp,
+`verification/acceptance/results/README.md`). **114 rows, 1 Fail (mm Vos_out, below), 0 Error**, rerun after merging migration (shared templates of g1-test-decks: iref compliance clamp,
 faults 2 / 3 through 1 kOhm, default abstol / gmin). vref = vicm = vterm 1.12 V at 3.x V, except drive_3v3 at 1.65 V and
 drive_5v0 at 2.5 V. Rows changed against the run before the merge: `results/README.md`.
 
@@ -17,7 +17,7 @@ How to read it:
 |---|---|
 | dc_3v3 / 3v0 / 5v0 (design_p1b) | gain >= 0.4952, offset <= 1.78 mV, INL <= 2.56 mV (7.48 mV at 3.0 V, report), IqP / IqN 191 .. 251 uA, floor >= 75 uA, ring <= 311 uA (353 uA at 5 V) |
 | dc_iref, range (design_p1b) | IqP 140 .. 314 uA over iref (120 .. 350); vref sweep: report |
-| mm (design_p1b) | offset -8.7 .. 13.2 mV (+-20), gain 0.4995 .. 0.5003, IqP 184 .. 241 uA |
+| mm (design_p1b) | **offset -13.0 .. 21.3 mV: FAIL** (+-20 mV), 30 samples, mean -0.4 mV, sigma 8.6 mV; gain 0.4996 .. 0.5005, IqP 182 .. 229 uA. With the level shifter's devices added, every sample draws different mismatch numbers; the spread itself is the circuit's (sigma 8.2 mV, 120 runs, `verification/sim/results/mc.csv`, extremes -21.1 / +24.2 mV), so +-20 mV at about 2.4 sigma is decided by the draw |
 | ac, ac_load (design_p1) | BW >= 1.50 MHz, PM >= 70.5 deg (>= 41.9 deg at 10 .. 300 pF, stated), peaking <= 2.9 dB, PSRR >= 65.8 dB at 1 kHz / >= 29.3 dB at 100 kHz, CMRR >= 88.9 dB, Zout <= 9.4 / 203 Ohm |
 | ac_1nF (design_p1) | report: BW 1.38 .. 1.66 MHz, peaking 3.6 .. 6.6 dB, PM 27 .. 39 deg |
 | tran, thd (linc_p2l) | SR >= 1.73 V/us, overshoot <= 9.9 %, settling <= 0.78 us, THD <= -69.4 dB |

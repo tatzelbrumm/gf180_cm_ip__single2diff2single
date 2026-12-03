@@ -1,0 +1,4 @@
+* pmos_dist_bgv_cascode: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt pmos_dist_bgv_cascode cbv ivcm vpc_bg vdd
+MPBCV ivcm vpc_bg cbv vdd pfet_06v0 W=12u L=1u nf=2
+.ends

@@ -1,0 +1,47 @@
+
+# CACE Summary for roundtrip_s2d_d2s
+
+**netlist source**: schematic
+
+|      Parameter       |         Tool         |     Result      | Min Limit  |  Min Value   | Typ Target |  Typ Value   | Max Limit  |  Max Value   |  Status  |
+| :------------------- | :------------------- | :-------------- | ---------: | -----------: | ---------: | -----------: | ---------: | -----------: | :------: |
+| Round-trip gain      | ngspice              | Gain_rt              |           0.975 |          ​ |            1 |          ​ |        1.025 |          ​ |   Skip 🟧    |
+| Round-trip offset at pad_in = vref | ngspice              | Offset               |           -6 mV |          ​ |          any |          ​ |         6 mV |          ​ |   Skip 🟧    |
+| Round-trip error max over the window | ngspice              | Err_max              |             any |          ​ |          any |          ​ |       6.5 mV |          ​ |   Skip 🟧    |
+| Ring current, both pads | ngspice              | Iring                |             any |          ​ |          any |          ​ |       535 uA |          ​ |   Skip 🟧    |
+| Round-trip gain      | ngspice              | Gain_rt              |           0.975 |          ​ |            1 |          ​ |        1.025 |          ​ |   Skip 🟧    |
+| Round-trip offset at pad_in = vref | ngspice              | Offset               |           -6 mV |          ​ |          any |          ​ |         6 mV |          ​ |   Skip 🟧    |
+| Round-trip error max over the window (window PROPOSED x 5.0/3.3) | ngspice              | Err_max              |             any |          ​ |          any |          ​ |       6.5 mV |          ​ |   Skip 🟧    |
+| Ring current, both pads (PROPOSED x 5.0/3.3) | ngspice              | Iring                |             any |          ​ |          any |          ​ |       811 uA |          ​ |   Skip 🟧    |
+| Round-trip gain at 1 kHz | ngspice              | Acl_dB               |             any |          ​ |         0 dB |          ​ |          any |          ​ |   Skip 🟧    |
+| Round-trip bandwidth | ngspice              | f3dB                 |        0.64 MHz |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Round-trip peaking   | ngspice              | Peak_dB              |             any |          ​ |          any |          ​ |         1 dB |          ​ |   Skip 🟧    |
+| Round-trip settling to 1 %, 0.5 V step | ngspice              | t_settle             |             any |   0.342 us |          any |   0.381 us |         2 us |   0.435 us |   Pass ✅    |
+| Round-trip overshoot | ngspice              | Overshoot            |             any |   -0.000 % |          any |    0.000 % |         15 % |    0.042 % |   Pass ✅    |
+| Ring current, both pads off | ngspice              | Iring_pd             |             any |          ​ |          any |          ​ |      2000 nA |          ​ |   Skip 🟧    |
+| Input pad leakage, off | ngspice              | Ipad_in              |         -100 nA |          ​ |          any |          ​ |       100 nA |          ​ |   Skip 🟧    |
+| Output pad leakage, off | ngspice              | Ipad_out             |         -100 nA |          ​ |          any |          ​ |       100 nA |          ​ |   Skip 🟧    |
+| Ring current, both pads off (PROPOSED x 5.0/3.3) | ngspice              | Iring_pd             |             any |          ​ |          any |          ​ |      3030 nA |          ​ |   Skip 🟧    |
+| Input pad leakage, off | ngspice              | Ipad_in              |         -100 nA |          ​ |          any |          ​ |       100 nA |          ​ |   Skip 🟧    |
+| Output pad leakage, off | ngspice              | Ipad_out             |         -100 nA |          ​ |          any |          ​ |       100 nA |          ​ |   Skip 🟧    |
+| Round-trip gain, ideal 5 uA, 3.0 / 3.3 V | ngspice              | Gain_rt              |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Round-trip bandwidth, ideal 5 uA, 3.0 / 3.3 V | ngspice              | f3dB                 |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Usable input swing (within 2 mV of the line), ideal 5 uA, 3.0 / 3.3 V | ngspice              | Swing                |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Ring current, both pads, ideal 5 uA, 3.0 / 3.3 V | ngspice              | Iring                |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Reference current itself, ideal 5 uA, 3.0 / 3.3 V (reported, never limited) | ngspice              | Iref                 |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Round-trip gain, slot reference, 3.0 / 3.3 V | ngspice              | Gain_rt              |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Round-trip bandwidth, slot reference, 3.0 / 3.3 V | ngspice              | f3dB                 |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Usable input swing (within 2 mV of the line), slot reference, 3.0 / 3.3 V | ngspice              | Swing                |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Ring current, both pads, slot reference, 3.0 / 3.3 V | ngspice              | Iring                |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Reference current itself, slot reference, 3.0 / 3.3 V (reported, never limited) | ngspice              | Iref                 |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Round-trip gain, ideal 5 uA, 5.0 / 5.5 V | ngspice              | Gain_rt              |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Round-trip bandwidth, ideal 5 uA, 5.0 / 5.5 V | ngspice              | f3dB                 |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Usable input swing (within 2 mV of the line), ideal 5 uA, 5.0 / 5.5 V | ngspice              | Swing                |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Ring current, both pads, ideal 5 uA, 5.0 / 5.5 V | ngspice              | Iring                |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Reference current itself, ideal 5 uA, 5.0 / 5.5 V (reported, never limited) | ngspice              | Iref                 |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Round-trip gain, slot reference, 5.0 / 5.5 V | ngspice              | Gain_rt              |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Round-trip bandwidth, slot reference, 5.0 / 5.5 V | ngspice              | f3dB                 |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Usable input swing (within 2 mV of the line), slot reference, 5.0 / 5.5 V | ngspice              | Swing                |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Ring current, both pads, slot reference, 5.0 / 5.5 V | ngspice              | Iring                |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+| Reference current itself, slot reference, 5.0 / 5.5 V (reported, never limited) | ngspice              | Iref                 |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
+

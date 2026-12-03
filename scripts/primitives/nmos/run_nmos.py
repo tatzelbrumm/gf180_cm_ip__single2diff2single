@@ -55,6 +55,64 @@ def render(gds, png, width=2000):
     return "ok"
 
 
+LEGIBLE = [  # (layer, datatype, name, fill colour, frame colour, dither pattern index, visible)
+    (35, 0, "Via1", 0xffff00, 0xffff00, 0, True),          # first in the list = drawn on top
+    (33, 0, "Contact", 0xffffff, 0xffffff, 0, True),
+    (36, 0, "Metal2", 0xff60ff, 0xff60ff, 1, True),
+    (34, 0, "Metal1", 0x4080ff, 0x4080ff, 1, True),
+    (30, 0, "Poly2", 0xff3030, 0xff3030, 5, True),
+    (22, 0, "COMP", 0x30c030, 0x30c030, 9, True),
+    (0, 0, "PR_bndry", 0xffffff, 0xffffff, 1, True),
+]
+
+
+def render_legible(gds, info, png, png_zoom, width=1800):
+    """Few layers, distinct colours, light hatching: COMP green, Poly2 red, Contact white, Metal1 blue,
+    Via1 yellow, Metal2 pink outline; whole cell and a zoom on the first gate abutment of line 0."""
+    try:
+        import klayout.lay as lay
+        import klayout.db as db
+    except ImportError:
+        return "no klayout.lay"
+    v = lay.LayoutView()
+    v.load_layout(gds, True)
+    v.clear_layers()
+    for (l, dt, nm, fc, frc, dith, vis) in LEGIBLE:
+        lp = lay.LayerPropertiesNode()
+        lp.source = f"{l}/{dt}@1"
+        lp.name = nm
+        lp.fill_color = fc
+        lp.frame_color = frc
+        lp.dither_pattern = dith
+        lp.visible = vis
+        lp.width = 2 if nm in ("Metal1", "Metal2", "Poly2", "COMP") else 1
+        if nm == "PR_bndry":
+            lp.dither_pattern = 1   # hollow
+            lp.fill_color = 0
+        v.insert_layer(v.end_layers(), lp)
+    v.set_config("background-color", "#000000")
+    v.max_hier()
+    v.zoom_fit()
+    bb = v.active_cellview().cell.dbbox()
+    v.save_image(png, width, max(300, int(width * bb.height() / bb.width() * 1.05) + 40))
+    fs = [f for f in info.get("fingers", []) if f.get("row", 0) == 0]
+    if len(fs) >= 2 and "y" in fs[0]:
+        fs.sort(key=lambda f: (f["x"], f["y"]))
+        a, b = fs[0], fs[1]
+        same_y = abs(a["y"] - b["y"]) < 1e-3
+        if same_y:   # horizontal gate line: zoom on the gap between the first two islands, whole terminal height
+            hl = a["l"] / 2 + 2.0
+            box = db.DBox(a["x"] - max(a["w"], 2.0), a["y"] - hl, b["x"] + max(b["w"], 2.0), a["y"] + hl)
+        else:        # vertical gate line (cell rotated): zoom on the first two islands along y
+            fs.sort(key=lambda f: (f["y"], f["x"]))
+            a, b = fs[0], fs[1]
+            hl = a["l"] / 2 + 2.0
+            box = db.DBox(a["x"] - hl, a["y"] - max(a["w"], 2.0), a["x"] + hl, b["y"] + max(b["w"], 2.0))
+        v.zoom_box(box)
+        v.save_image(png_zoom, 1400, max(300, int(1400 * box.height() / box.width())))
+    return "ok"
+
+
 def netlist(arr):
     s = arr.s
     nl = Netlist(s.name, arr.pin_nets())
@@ -68,7 +126,14 @@ def one(name, out, ports=False):
     for p in d.values():
         os.makedirs(p, exist_ok=True)
     spec = nmos_arrays.PRIMITIVES[name]()
-    arr = nmos_arrays.MosArray(spec)
+    if getattr(spec, "lines", None):
+        from line_array import LineArray
+        arr = LineArray(spec)
+    elif getattr(spec, "stack", None):
+        from stack_array import StackArray
+        arr = StackArray(spec)
+    else:
+        arr = nmos_arrays.MosArray(spec)
     gds = os.path.join(d["layout/gds"], f"{name}.gds")
     arr.ly.write(gds)
     cdl = os.path.join(d["netlist/schematic"], f"{name}_klayout.cdl")
@@ -99,7 +164,24 @@ def one(name, out, ports=False):
         okn = test_lvs_port.main(gds, cdl, os.path.join(pd, "lvs_negative.txt"))
         row["ports"] = "PASS" if (n == 0 and okm and okl and okn) else "FAIL"
         row["ok"] &= row["ports"] == "PASS"
+    # negative test: one device of the reference 25 % narrower -> the PDK LVS deck must not match
+    import re as _re
+    neg = os.path.join(d["verification"], name, "negative")
+    os.makedirs(neg, exist_ok=True)
+    txt = open(cdl).read()
+    m = _re.search(r"^M.*?W=([0-9.]+)u", txt, _re.M)
+    i0, i1 = m.span(1)
+    bad = os.path.join(neg, f"{name}_bad.cdl")
+    open(bad, "w").write(txt[:i0] + f"{float(m.group(1)) * 0.75:g}" + txt[i1:])
+    rn = checks.lvs(gds, name, bad, neg)
+    row["neg"] = "PASS" if not rn["pass"] else "FAIL"
+    with open(os.path.join(neg, "result.txt"), "w") as fh:
+        fh.write(f"reference with the first device's W x 0.75 ({os.path.basename(bad)}): PDK KLayout LVS "
+                 f"{'does not match' if not rn['pass'] else 'MATCHES'} -> {row['neg']}\n")
+    row["ok"] &= row["neg"] == "PASS"
     render(gds, os.path.join(d["render"], f"{name}.png"))
+    render_legible(gds, arr.info, os.path.join(d["render"], f"{name}_legible.png"),
+                   os.path.join(d["render"], f"{name}_abutment.png"))
     return row
 
 
@@ -114,11 +196,11 @@ def main(argv):
         names = list(nmos_arrays.PRIMITIVES)
     rows = [one(n, out, ports) for n in names]
     hdr = (f"{'primitive':22s} {'W x H um':>16s} {'area um2':>9s}  KLayout-DRC  KLayout-LVS  Magic-DRC  netgen-LVS"
-           + ("  ports" if ports else ""))
+           + "  LVS-negative" + ("  ports" if ports else ""))
     lines = [hdr]
     for r in rows:
         lines.append(f"{r['name']:22s} {r['w']:7.2f} x {r['h']:6.2f} {r['area']:9.1f}  {r['drc']:11s}  {r['lvs']:11s}  "
-                     f"{r['mdrc']:9s}  {r['mlvs']}" + (f"        {r['ports']}" if ports else ""))
+                     f"{r['mdrc']:9s}  {r['mlvs']:10s}  {r['neg']}" + (f"        {r['ports']}" if ports else ""))
     txt = "\n".join(lines) + "\n"
     print(txt, end="")
     if names == list(nmos_arrays.PRIMITIVES):

@@ -21,7 +21,7 @@ Results and the acceptance table: `docs/migration/g2-output-pad/SUMMARY.md`. Dev
 | pin | |
 |---|---|
 | DVDD, DVSS | pad ring, 3.0 ... 5.5 V; the whole circuit runs on it |
-| VDD, VSS | core ring; only the placeholder level shifter references VDD |
+| VDD, VSS | core ring; VDD supplies the level shifter's two input inverters (glue std_inv_2) |
 | pad | bond pad: drains of the output legs; the feedback is taken at `ana`, behind the pad's resistor block |
 | vinp, vinn, vref | from the slot; vref = input common mode (nominal 1.0 V, see SUMMARY for the window per supply) |
 | iref | 5 uA sourced into the pin |
@@ -32,11 +32,11 @@ Results and the acceptance table: `docs/migration/g2-output-pad/SUMMARY.md`. Dev
 | instance | cell (file) | content |
 |---|---|---|
 | Xt | `bias_tree_pd` (`bias_tree_pd.spice`) | iref -> NI -> vbp vbn vbpc vbnc, 10 uA class-AB stack currents into vabp / vabn, vcn2 (cascode gate line) |
-| Xd | `d2s_mpdda_pd` (`d2s_mpdda_pd.spice`) | 4 x `unit_r2` (`units.spice`), fold sinks / cascodes, cascoded PMOS mirror, class-AB control ABP / ABN with NMOS cascodes NCA / NCL, RP2 / RN2, power-down switches |
+| Xd | `d2s_mpdda_pd` (`d2s_mpdda_pd.spice`) | 4 x `d2s_unit_r2` (`units.spice`; the IHP / common-rules unit_r2, renamed so that it does not clash with the input pad's), fold sinks / cascodes, cascoded PMOS mirror, class-AB control ABP / ABN with NMOS cascodes NCA / NCL, RP2 / RN2, power-down switches |
 | Xfp, Xfn | `d2s_out_p`, `d2s_out_n` (`d2s_out.spice`) | the pad's output block: OP = 5 PMOS legs (600 um, L 0.7), ON = 3 NMOS legs (222 um, L 0.8), replica legs RP1 (120 um) / RN1 (74 um), diode-connected |
 | XCMA, XCMB | `cap_nmos_06v0_b` 20 x 20 um | Miller capacitors a - pa, pb - b; pa / pb behind 2 kOhm stages `d2s_sp2k` |
 | Xcdm | `pad_cdm_block` | the pad's resistor-and-diode block (4 x ppolyf_u, two diodes); `ana` = vfb |
-| XLS | `ls_ideal` | placeholder: ideal level shifter en_3v3 -> en_hv (ring level) for the PMOS switches, until `macros/glue` |
+| XI1, XI2, XM1 .. XM10 | glue `std_inv_2`, 6 V devices | level shifter en_3v3 -> en_hv (ring level): the circuit of glue `level_shift_5v`, as laid out (l2-output-pad back-annotation item 1) |
 
 ## Scripts
 
@@ -46,7 +46,8 @@ Results and the acceptance table: `docs/migration/g2-output-pad/SUMMARY.md`. Dev
 | `scripts/accept.py <group>` | acceptance runs; CSV in `verification/sim/results/` |
 | `scripts/summarize.py` | tables of SUMMARY.md from the CSVs |
 | `scripts/m1.py`, `scripts/cmiller.py`, `scripts/dump_op.py` | first-milestone check, Miller capacitance over the swing, operating points |
-| `scripts/gen_sheets.py`, `scripts/gen_tb.py`, `scripts/check_sheets.py` | draw sheets / testbenches; netlist them back with xschem and compare device by device |
+| `scripts/draw_sheets.py`, `scripts/check_sheets.py`, `scripts/render_sheets.py` | the analog-style sheets (after the IHP sheets) in `schematic/xschem/`; netlist them back with xschem and compare device by device; PNGs in `schematic/png/` |
+| `scripts/gen_sheets.py`, `scripts/gen_tb.py` | label-only draft sheets (`schematic/xschem_draft/`) and testbenches |
 | `scripts/gen_devices_md.py` | DEVICES.md |
 
 ```sh
@@ -55,5 +56,6 @@ cd macros/gf180mcu_IOPadDiff2Single/scripts
 python3 m1.py
 for g in corners loads drive off stress mc track; do python3 accept.py $g -j 4; done
 python3 summarize.py
-python3 gen_sheets.py && python3 gen_tb.py && python3 check_sheets.py
+python3 draw_sheets.py && python3 check_sheets.py && python3 render_sheets.py
+python3 gen_sheets.py && python3 gen_tb.py
 ```

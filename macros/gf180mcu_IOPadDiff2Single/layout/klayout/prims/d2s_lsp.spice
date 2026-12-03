@@ -1,0 +1,7 @@
+* d2s_lsp: reference netlist (PDK subcircuit calls, Magic/netgen)
+.subckt d2s_lsp net1 s1n s2n out vdd
+X0 net1 s1n vdd vdd pfet_06v0 L=0.55u W=2u nf=2
+X1 out s2n vdd vdd pfet_06v0 L=0.55u W=8u nf=4
+X2 s1n net1 vdd vdd pfet_06v0 L=0.55u W=2u nf=2
+X3 s2n s1n vdd vdd pfet_06v0 L=0.55u W=4u nf=2
+.ends d2s_lsp

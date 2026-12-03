@@ -1,0 +1,20 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* d2s_frontend: the part of gf180mcu_IOPadDiff2Single that moves to the slot side (session l2-output-pad,
+* assumption A1 of docs/migration/l2-output-pad/FLOORPLAN.md): the four units unit_r2 (MP-DDA front end), the fold
+* sinks SX / SY, the bias tree bias_tree_pd, and the level shifter en_3v3 -> en_hv (ls_ideal until macros/glue's
+* level_shift_5v is placed; it uses Metal3, which the pad cannot hold). Supply: the slot's vdd_5v0 (= DVDD behind the
+* slot's power gate), ground vss.
+* Pins: vinp vinn vref iref en_3v3 (from the slot), vfb (from the pad), x y vabp vabn vbnc vbpc vcn2 en_hv (to the pad).
+.subckt d2s_frontend vdd vss vdd3 vinp vinn vref vfb iref en_3v3 x y vabp vabn vbnc vbpc vcn2 en_hv
+XLS en_3v3 en_hv vdd3 vss vdd vss ls_ideal
+XIEP en_b en_hv vdd vdd pfet_06v0 w=2u l=0.7u nf=1
+XIEN en_b en_hv vss vss nfet_06v0 w=1u l=0.7u nf=1
+Xt vdd vss iref vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b bias_tree_pd
+XA x y vinp vref vdd vss vbp unit_r2
+XB x y vref vinn vdd vss vbp unit_r2
+XC1 x y vref vfb vdd vss vbp unit_r2
+XC2 x y vref vfb vdd vss vbp unit_r2
+XSX x vbn vss vss nfet_06v0 w=36u l=6u nf=8
+XSY y vbn vss vss nfet_06v0 w=36u l=6u nf=8
+.ends d2s_frontend

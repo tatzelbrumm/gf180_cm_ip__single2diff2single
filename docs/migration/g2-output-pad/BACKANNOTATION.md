@@ -4,6 +4,47 @@ Source of truth: `macros/gf180mcu_IOPadDiff2Single/netlist/source/` and the xsch
 (`schematic/xschem/`, checked device by device with `scripts/check_sheets.py`, MISMATCHES 0). Sizes and operating
 points of every device: `DEVICES.md`. Changes listed newest first.
 
+## 2026-12-02: subcircuit renamed unit_r2 -> d2s_unit_r2 (no device change)
+
+Both pads had a `.subckt unit_r2` with different contents; in the project top only one survives (the input pad's comes
+first on the path). This pad's unit is now `d2s_unit_r2` (`netlist/source/units.spice`, the four instances XA / XB /
+XC1 / XC2 in `d2s_mpdda_pd`, sheet and symbol `schematic/xschem/d2s_unit_r2.*`). LVS references that name the subckt
+take the new name; no layout cell of this pad is called unit_r2 (the layout uses d2s_units4). The pad cell's symbol is
+now the owner's (`macros/gf180_cm_io`), the local copy is gone.
+
+## 2026-12-02: enable level shifter polarity (coordinator decision `swap`) — for the layout after acceptance
+
+Why: glue level_shift_5v comes up with ls_s1n high when the ring rises with VDD off (l1-logic-macros); in the old
+polarity that was ENABLED (the pad drove 1.12 mA with the slot's logic off). Now that state means disabled
+(`verification/sim/results/POWERUP_LS.md`). level_shift_5v itself is unchanged; only its input and output wiring and
+the pad's own enable inverter change:
+
+| instance | before | now |
+|---|---|---|
+| XM8 (nfet 8 / 0.7 nf 2) gate | ls_inp | **ls_inn** |
+| XM1 (nfet 8 / 0.7 nf 2) gate | ls_inn | **ls_inp** |
+| XM2 / XM5 (shifter output stage) drain | en_hv | **en_b** |
+| XIEP (pfet) | D en_b, G en_hv, 2 / 0.7 nf 1 | **D en_hv, G en_b, 8 / 0.55 nf 4** |
+| XIEN (nfet) | D en_b, G en_hv, 1 / 0.7 nf 1 | **D en_hv, G en_b, 4 / 0.7 nf 4** |
+
+XIEP / XIEN take the size of the shifter's output stage so that en_hv keeps its drive. m1.py identical; enable set
+(linc_dly) 36 / 36 pass, unchanged within 2 ns; check_sheets MISMATCHES 0. Not fixed by this: a VDD loss while enabled
+still leaves the pad enabled (a keeper on ls_s1n would fix it; held, it goes to the owner of level_shift_5v).
+
+## 2026-12-02: taken from the layout (l2-output-pad BACKANNOTATION.md, items 1 .. 3)
+
+Source: `docs/migration/l2-output-pad/BACKANNOTATION.md` on `claude/l2-output-pad`. The remaining items there (4 .. 13)
+ask for no schematic change.
+
+| item | change in `netlist/source/` and the sheets | check |
+|---|---|---|
+| 1 + 3 | `XLS ... ls_ideal` removed (subcircuit and `ls_ideal.sch / .sym` deleted). In the top cell: `XI1`, `XI2` = glue `std_inv_2` on VDD, ground DVSS (`ls_inn = not en_3v3`, `ls_inp = not ls_inn`); `XM8 XM1 XM10 XM9 XM4 XM3 XM2 XM5` = glue `level_shift_5v` in 6 V devices (NMOS L 0.7 um, PMOS L 0.55 um), sizes and fingers as the layout's netlist; output `en_hv`. Symbol `std_inv_2.sym` includes the glue netlist `macros/glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice` | op, tt 27 C: enabled en_hv = DVDD (3.0 / 5.5 V), disabled 0 V; VDD current 15 pA; ring off 0.14 / 0.28 nA |
+| 2 | `d2s_sp2k`: `XR0 pad core vss ...` (body on vss = DVSS, was vdd = DVDD) | `d2s_sp2k.sch` |
+
+`scripts/m1.py` (3.0 / 3.3 / 5.0 / 5.5 V, tt 27 C) prints the same numbers before and after (gain 0.5000, I_Q 198 /
+205 / 231 / 236 uA, PM 76.2 .. 77.1 deg). `scripts/check_sheets.py`: MISMATCHES 0 (the top sheet 22 devices). Deck rerun
+of the affected groups: `verification/acceptance/results/README.md`.
+
 ## 2026-12-02: enable sequencing (coordinator decision, option (a)) — commit after f3cb84d
 
 Why: on enable, the bias tree settles about 0.3 us after the class-AB control's PMOS side. The output gates released

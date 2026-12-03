@@ -1,0 +1,2 @@
+python3 scripts/acceptance/run_deck.py macros/slot_16/verification/acceptance/roundtrip/roundtrip_s2d_d2s.yaml --model designsrc --tag track -p track_ideal_3v3_params track_ideal_5v0_params
+started 2026-12-02T09:14:55+00:00, CACE exit code 0

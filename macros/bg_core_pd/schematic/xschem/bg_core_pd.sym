@@ -1,24 +1,32 @@
-v {xschem version=3.4.8RC file_version=1.2}
+v {xschem version=3.4.8RC file_version=1.3}
 G {}
-K {type=primitive
+K {type=subcircuit
 format="@name @pinlist @symname"
-template="name=X1"
+template="name=x1"
+description="bg_core_pd: bandgap-type reference core (ppolyf_u_1k, vertical pnp), 6 V devices"
 }
 V {}
 S {}
+F {}
 E {}
-B 4 -200 -20 200 60 {}
-T {bg_core_pd} -60 -45 0 0 0.35 0.35 {}
-T {@name} -60 65 0 0 0.3 0.3 {}
-B 5 -202.5 -2.5 -197.5 2.5 {name=vdd dir=inout}
-T {vdd} -190 -7 0 0 0.2 0.2 {}
-B 5 -202.5 17.5 -197.5 22.5 {name=vss dir=inout}
-T {vss} -190 13 0 0 0.2 0.2 {}
-B 5 -202.5 37.5 -197.5 42.5 {name=vpg dir=inout}
-T {vpg} -190 33 0 0 0.2 0.2 {}
-B 5 197.5 -2.5 202.5 2.5 {name=vpc dir=inout}
-T {vpc} 190 -7 0 1 0.2 0.2 {}
-B 5 197.5 17.5 202.5 22.5 {name=en dir=inout}
-T {en} 190 13 0 1 0.2 0.2 {}
-B 5 197.5 37.5 202.5 42.5 {name=en_b dir=inout}
-T {en_b} 190 33 0 1 0.2 0.2 {}
+L 4 20 -60 0 -60 {}
+L 4 0 60 20 60 {}
+L 4 60 -40 40 -40 {}
+L 4 60 -20 40 -20 {}
+L 4 -60 -20 -40 -20 {}
+L 4 -60 20 -40 20 {}
+B 5 17.5 -62.5 22.5 -57.5 {name=vdd dir=inout}
+B 5 -2.5 57.5 2.5 62.5 {name=vss dir=inout}
+B 5 57.5 -42.5 62.5 -37.5 {name=vpg dir=out}
+B 5 57.5 -22.5 62.5 -17.5 {name=vpc dir=out}
+B 5 -62.5 -22.5 -57.5 -17.5 {name=en dir=in}
+B 5 -62.5 17.5 -57.5 22.5 {name=en_b dir=in}
+T {vdd} 36 -67 0 1 0.2 0.2 {}
+T {vss} 36 53 0 1 0.2 0.2 {}
+T {vpg} 36 -47 0 1 0.2 0.2 {}
+T {vpc} 36 -27 0 1 0.2 0.2 {}
+T {en} -36 -27 0 0 0.2 0.2 {}
+T {en_b} -36 13 0 0 0.2 0.2 {}
+P 4 5 -40 -60 40 -60 40 60 -40 60 -40 -60 {}
+T {@symname} -30 64 0 0 0.25 0.25 {}
+T {@name} 20 -80 0 0 0.2 0.2 {}

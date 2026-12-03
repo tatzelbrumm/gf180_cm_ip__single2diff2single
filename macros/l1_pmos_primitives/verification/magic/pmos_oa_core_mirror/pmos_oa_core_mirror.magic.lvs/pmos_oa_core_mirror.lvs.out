@@ -1,0 +1,41 @@
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Class pmos_oa_core_mirror (0):  Merged 15 parallel devices.
+Class pmos_oa_core_mirror (1):  Merged 4 parallel devices.
+Subcircuit summary:
+Circuit 1: pmos_oa_core_mirror             |Circuit 2: pmos_oa_core_mirror             
+-------------------------------------------|-------------------------------------------
+pfet_06v0 (20->5)                          |pfet_06v0 (9->5)                           
+Number of devices: 5                       |Number of devices: 5                       
+Number of nets: 4                          |Number of nets: 4                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: pmos_oa_core_mirror             |Circuit 2: pmos_oa_core_mirror             
+-------------------------------------------|-------------------------------------------
+c8                                         |c8                                         
+c2                                         |c2                                         
+vpg_oa                                     |vpg_oa                                     
+vdd                                        |vdd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pmos_oa_core_mirror and pmos_oa_core_mirror are equivalent.
+
+Final result: Circuits match uniquely.
+.

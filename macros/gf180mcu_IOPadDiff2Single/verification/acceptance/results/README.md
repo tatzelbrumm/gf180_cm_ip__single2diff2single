@@ -26,6 +26,10 @@ each folder; the whole set took 20 min on 4 cores (two parts at a time, -j 2 eac
 
 Rerun 2026-12-02 09:00 after merging migration at 460b72b (g1-test-decks: a failed measure never reads as the best case; tb_track, tb_ac, tb_tran, tb_enable): track_*, ac*, tran / thd and enable rerun (180 + 180 + 264 + 60 + 36 runs); combined 114 rows, 0 Fail, 0 Error, no row changed by more than 0.1 %, so no measure of these groups fails.
 
+Rerun 2026-12-02 13:50 after the level shifter polarity swap (XM8 / XM1 inputs swapped, shifter output en_b, XIEP / XIEN 8 / 4 um nf 4 make en_hv): enable set on linc (linc_dly) 36 / 36 pass, t_on 1.035 .. 1.399 us, Glitch_min >= -254.7 mV, unchanged within 2 ns / 0.05 mV. Static groups not rerun (same static states).
+
+Rerun 2026-12-02 10:35 after the layout back-annotation items 1 / 2 (real level shifter XI1 / XI2 / XM1 .. XM10 instead of ls_ideal; 2 kOhm resistor bodies on DVSS): dc_* / dc_iref / range / mm (design_p1b), pd (design_p2d), enable (linc_dly). 114 rows, **1 Fail**: mm Vos_out max 21.263 mV (limit 20 mV; 30 samples, mean -0.42 mV, sigma 8.58 mV, from the raw `_work/design_p1b/.../mm_params/run_0/run_*/*.data`). The level shifter is not in the signal path; its new devices change every sample's mismatch draw, and the circuit's own spread (sigma 8.2 mV over 120 runs, `../../sim/results/mc.csv`) puts +-20 mV at about 2.4 sigma. Other changes: Icore (VDD) up to 4.0 nA (the two std_inv_2 on VDD; limit 100 nA), pd ring current off up to 4.2 / 6.1 nA (limits 1000 / 1515 nA), enable t_on max 1.128 us (was 1.126). The sheet d2s_mpdda_pd.sch had SABP / SABN still on en_hv / en_b since 2533d14 (regenerated now; static results and the linc enable runs, built from the source, are unaffected).
+
 Changes against the run before the merge (114 rows each, all Pass both times; 14 rows changed by more than 0.1 %):
 - drive_3v3 Vout_min 0.654 .. 0.783 V (was 0.014 .. 0.069 V at vref 1.12 V; limit 0.9 V): the deck now runs this group at
   1.65 V. At vd = -vdbig the input vinn sits near DVDD, and the low end is then set by the input pairs, not by the
