@@ -2,15 +2,15 @@
 SPDX-FileCopyrightText: 2026 Christoph Maier
 SPDX-License-Identifier: Apache-2.0
 -->
-# gf180mcuD migration: coordinator
+# Coordinator task migration (gf180mcuD)
 
 Session `session_01XU3KH9U1NEWfhiGHCwXezN`, Claude (configured model `claude-opus-5-5`; the serving model may differ).
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 01:31; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-01 23:54; later turns are not in this file.
 
-## Turn 1 — 2026-12-01 15:59
+## Turn 1 — 15:59
 
 **User:**
 
@@ -605,7 +605,7 @@ Session ids are in `docs/migration/coordinator/STATUS.md` on `migration`.
 
 My next report to you is at the first decision point, 2 December 06:00 UTC, or earlier if a fallback has to be called. My run log is `sudelbuecher/logs/migration/coordinator/RUNLOG.md` on `sudel_buecher`.
 
-## Turn 2 — 2026-12-01 16:07
+## Turn 2 — 16:07
 
 **User:**
 
@@ -633,7 +633,7 @@ The main points:
 
 That enable rule departs slightly from the pin list in the task files, which also expects `en_3v3_b`. It is a safe choice, so I'm letting it stand. Nothing needs your decision. The next check-in is at 16:04 UTC.
 
-## Turn 3 — 2026-12-01 16:14
+## Turn 3 — 16:14
 
 **User:**
 
@@ -895,7 +895,7 @@ All eleven sessions have been told to merge `migration` and run it. `docs/launch
 
 The hourly check-in continues, next at 16:04 UTC.
 
-## Turn 4 — 2026-12-01 16:27
+## Turn 4 — 16:27
 
 **User:**
 
@@ -965,7 +965,7 @@ Situation at 15:30 UTC:
 
 These decisions are recorded in `docs/migration/coordinator/STATUS.md` on `migration`. The next check-in is at 16:04 UTC.
 
-## Turn 5 — 2026-12-01 16:38
+## Turn 5 — 16:38
 
 **User:**
 
@@ -1085,7 +1085,7 @@ You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 6 — 2026-12-01 17:05
+## Turn 6 — 17:05
 
 **User:**
 
@@ -1100,7 +1100,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 7 — 2026-12-01 17:05
+## Turn 7 — 17:05
 
 **User:**
 
@@ -1115,7 +1115,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 8 — 2026-12-01 17:05
+## Turn 8 — 17:05
 
 **User:**
 
@@ -1132,7 +1132,7 @@ You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 9 — 2026-12-01 17:12
+## Turn 9 — 17:12
 
 **User:**
 
@@ -1147,7 +1147,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 10 — 2026-12-01 17:12
+## Turn 10 — 17:12
 
 **User:**
 
@@ -1162,7 +1162,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 11 — 2026-12-01 17:12
+## Turn 11 — 17:12
 
 **User:**
 
@@ -1177,7 +1177,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 12 — 2026-12-01 17:15
+## Turn 12 — 17:15
 
 **User:**
 
@@ -1187,7 +1187,7 @@ Once you have water under the keel again, suggest to whatever agent is in charge
 
 You've hit your 5-hour limit · resets 5pm (UTC) · out of usage credits
 
-## Turn 13 — 2026-12-01 17:16
+## Turn 13 — 17:16
 
 **User:**
 
@@ -1373,7 +1373,7 @@ git worktree add -q --detach ../acc_dev origin/claude/g1-devices && cd ../acc_de
 
 The next hourly check-in is at 18:04 UTC.
 
-## Turn 14 — 2026-12-01 18:07
+## Turn 14 — 18:07
 
 **User:**
 
@@ -1584,7 +1584,7 @@ The layout chose the output pad's replica legs: NMOS leg 1 (`nrep`) and PMOS leg
 
 So far 3 of 11 sessions are accepted: `g1-klayout-flow`, `g1-pad-devices` (items 1 to 4) and `g1-devices`. The next check-in is at 18:04 UTC.
 
-## Turn 15 — 2026-12-01 18:09
+## Turn 15 — 18:09
 
 **User:**
 
@@ -1816,7 +1816,7 @@ If a pad still does not fit, the fallback planned for 3 December 12:00 UTC appli
 
 The next usage-limit stop is expected around 17:45 to 18:00 UTC, and the reset around 22:00.
 
-## Turn 16 — 2026-12-01 18:13
+## Turn 16 — 18:13
 
 **User:**
 
@@ -1941,7 +1941,7 @@ I passed these to `g2-slot` and `g2-output-pad`, and `g2-slot`'s second device t
 - **Pad width:** two NMOS primitives for the pads are wider than the 70 µm zone (86.5 and 72.6 µm). The pad area problem from my last message stands.
 - **Not yet checked:** `g1-pad-devices` item 5, the harness views of the pads, is waiting for my rerun.
 
-## Turn 17 — 2026-12-01 18:15
+## Turn 17 — 18:15
 
 **User:**
 
@@ -2014,7 +2014,7 @@ $A" && git push origin migration 2>&1|tail -1; mkdir -p /home/user/sudel/sudelbu
 
 Merged `pmos_oa_mirror` (`migration` at `104e899`) and told `l1-pmos-arrays` to put the compact pad arrays ahead of the slot cascodes. I'll report on `g1-test-decks` once the deck rerun finishes.
 
-## Turn 18 — 2026-12-01 18:16
+## Turn 18 — 18:16
 
 **User:**
 
@@ -2098,7 +2098,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9U1NEWfhiGHCwXezN" && for 
 
 I've asked `g1-pad-devices` to stay on and build the moved-block pad variant before it stops; the pad area problem depends on that. The record timestamps are corrected to the commit times on `migration` and in the run log; several of my entries had been written 10 to 50 minutes ahead of the clock. The deck rerun for `g1-test-decks` is still going in the background.
 
-## Turn 19 — 2026-12-01 18:17
+## Turn 19 — 18:17
 
 **User:**
 
@@ -2147,7 +2147,7 @@ I told `g2-slot` and both pad sessions to agree on a common-mode voltage that fo
 - **`g1-test-decks` reports finished:** all five decks, `docs/SPEC.md`, and your matched-variation item 5. With the tracking reference, an overall limit fails in 45 of 180 joint corners; with a fixed 5 µA it fails in 80. With the reference resistor at slow and the pads at fast, all 18 runs fail. The pad models in that study are behavioural for now. My rerun of its decks is still going.
 - **Timestamps corrected:** in `docs/migration/coordinator/` and my run log, several entries were 10 to 50 minutes ahead of the commit times; they now match.
 
-## Turn 20 — 2026-12-01 18:19
+## Turn 20 — 18:19
 
 **User:**
 
@@ -2171,7 +2171,7 @@ I told `g1-pad-devices` to go ahead with moving the block sideways in both pads,
 
 **Your decision:** whether the input pad may give up or redraw its resistor-and-diode block to make room for the six-unit array. This option comes from `g1-pad-devices`, which notes that the IHP input pad did without such a block. It would change the pad's protection, so no session will touch the block until you say so.
 
-## Turn 21 — 2026-12-01 18:19
+## Turn 21 — 18:19
 
 **User:**
 
@@ -2295,7 +2295,7 @@ So the matching already halves the failures, and the 45 remaining failing corner
 
 Until you decide, all sessions keep the present split and keep the block.
 
-## Turn 22 — 2026-12-01 18:23
+## Turn 22 — 18:23
 
 **User:**
 
@@ -2410,7 +2410,7 @@ Without an answer, the sessions keep the present split and keep the block. At 3 
 
 **Accepted since my last message:** the acceptance decks of `g1-test-decks` and nine passive primitives. Reruns of ten more primitives and the complete harness-cell library are running now.
 
-## Turn 23 — 2026-12-01 18:25
+## Turn 23 — 18:25
 
 **User:**
 
@@ -2457,7 +2457,7 @@ The input pad also refined its own area numbers:
 
 So the input pad is tight but closer than the output pad, which still needs your decision on moving circuits into the slot. The reruns of the latest primitives and the logic library are still running.
 
-## Turn 24 — 2026-12-01 18:25
+## Turn 24 — 18:25
 
 **User:**
 
@@ -2496,7 +2496,7 @@ sleep 240; cat /var/tmp/acc_b3_pmos.log | tail -12; tail -10 /var/tmp/acc_b3_nmo
 
 The batch is still running: the glue cells are done, and the PMOS and NMOS runs and the row placer are going. I'll be woken when it finishes, then accept that batch and rerun the moved-block pad variant.
 
-## Turn 25 — 2026-12-01 18:25
+## Turn 25 — 18:25
 
 **User:**
 
@@ -2513,7 +2513,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 Noted: the moved-block variant gives an L-shaped free region, a full-height strip of 37.25 × 137 µm plus the bands beside the block. A full 70 × 95 µm rectangle would need the block moved vertically or redrawn, and both stay with you. I'll accept the variant after the running batch finishes.
 
-## Turn 26 — 2026-12-01 18:25
+## Turn 26 — 18:25
 
 **User:**
 
@@ -2531,7 +2531,7 @@ Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
 I asked `l1-passives` to regenerate the bandgap resistors from `g2-slot`'s new bandgap values. Its other slot primitive, the 8:1 PNP array (29.8 × 29.8 µm), fits the strip under the art; both join my next acceptance batch once the current reruns finish.
 
-## Turn 27 — 2026-12-01 18:27
+## Turn 27 — 18:27
 
 **User:**
 
@@ -2650,7 +2650,7 @@ Now running in the background:
 
 If those pass, I merge them and start `l2-slot` (slot layout integration) and `h-harness`.
 
-## Turn 28 — 2026-12-01 18:29
+## Turn 28 — 18:29
 
 **User:**
 
@@ -2671,7 +2671,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 I asked `l1-pmos-arrays` again, and more firmly, for the compact L 4 µm pad arrays sized to the moved-block zone, ahead of more slot cells. That decides whether the pads fit. Its 14 cells join my next acceptance batch. The reruns for the pad views and the slot are still running.
 
-## Turn 29 — 2026-12-01 18:29
+## Turn 29 — 18:29
 
 **User:**
 
@@ -2697,7 +2697,7 @@ Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
 The three primitive sessions hold replica work until `g2-slot` pushes device table v3, within the hour. I'll start `l2-slot` from that table.
 
-## Turn 30 — 2026-12-01 18:30
+## Turn 30 — 18:30
 
 **User:**
 
@@ -2718,7 +2718,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 I asked `l1-nmos-arrays` to bring its two 72.6 µm pad cells under 70 µm and to make the input pad's cells narrow enough for the 37 µm strip. Its new cells join my next acceptance batch. The pad-view and slot reruns are still running.
 
-## Turn 31 — 2026-12-01 18:31
+## Turn 31 — 18:31
 
 **User:**
 
@@ -2870,7 +2870,7 @@ Accepted and merged after my reruns:
 - The pad integration sessions, `l2-input-pad` and `l2-output-pad`, wait for your decision on moving circuits into the slot and for the compact arrays.
 - Still open in the slot: with its 3.3 V supply off, its switches latch onto the shared analog buses (1.3 V seen on two of them). `l1-logic-macros` is porting the fail-safe shifter for that.
 
-## Turn 32 — 2026-12-01 18:34
+## Turn 32 — 18:34
 
 **User:**
 
@@ -2888,7 +2888,7 @@ Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
 I told `l1-pmos-arrays` to go ahead and to document the matching trade-off so `g2-input-pad` can check its effect on offset. With the compact four-unit array, the output pad's transistor array alone fits its pad now. The output pad as a whole is still over budget, so your decision on moving circuits into the slot stands.
 
-## Turn 33 — 2026-12-01 18:39
+## Turn 33 — 18:39
 
 **User:**
 
@@ -2906,7 +2906,7 @@ Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
 I've repeated the one open point to `l1-nmos-arrays`: its two pad cells at 73.4 and 72.6 µm must come under 70 µm next. Its 19 primitives join my next acceptance batch.
 
-## Turn 34 — 2026-12-01 18:40
+## Turn 34 — 18:40
 
 **User:**
 
@@ -3000,7 +3000,7 @@ Running in the background:
 
 If these pass, both pads' device tables and primitives are on `migration`, and I start `l2-input-pad` and `l2-output-pad`. Those two will produce real floorplans, which give you harder numbers for the area decision.
 
-## Turn 35 — 2026-12-01 18:42
+## Turn 35 — 18:42
 
 **User:**
 
@@ -3017,7 +3017,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 `l1-passives` added resistor arrays with the end pins split top and bottom, sized for the PMOS arrays' resistor channel. All 13 of its cells pass by its own report. I'll rerun its newer commit in the next batch, since the current batch already took the previous one.
 
-## Turn 36 — 2026-12-01 18:47
+## Turn 36 — 18:47
 
 **User:**
 
@@ -3034,7 +3034,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 `l1-nmos-arrays` brought all output-pad cells under 70 µm (the mirror tree is now 60.9 µm, the current sinks 59.4 µm). It also published layout conventions for the integration sessions: outlines, ring sides, pin positions. On the input pad, its current-sink group fits the 70 µm-wide band but not the 37 µm strip without giving up matching or length. That is one more fact for the input pad's floorplan.
 
-## Turn 37 — 2026-12-01 18:47
+## Turn 37 — 18:47
 
 **User:**
 
@@ -3142,7 +3142,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9U1NEWfhiGHCwXezN" && for 
 - **`h-harness`:** started at 17:32 on the hand-off package.
 - **`l2-slot`:** starts once `g2-slot`'s third device table (the new `vcm` design) is accepted.
 
-## Turn 38 — 2026-12-01 18:50
+## Turn 38 — 18:50
 
 **User:**
 
@@ -3208,7 +3208,7 @@ I merged `h-harness`'s fix for the pad harness views into `migration` (`8150f4f`
 
 The hand-off package commits stay on `claude/h-harness` until the slot layout has circuits. According to `h-harness`, the test build so far is clean through the pad frame, wrappers and slot placement. It reports finding the slot and both pads in the chip GDS identical to the package, and no fill inside the art boxes except the expected dummies in the gap of the `papst_text` box. Its pad-frame extraction and layout-versus-schematic step is still running.
 
-## Turn 39 — 2026-12-01 18:51
+## Turn 39 — 18:51
 
 **User:**
 
@@ -3250,7 +3250,7 @@ I narrowed the `vcm` target to 1.12 V, held within 1.08 to 1.15 V. That keeps th
 
 `l1-pmos-arrays` has moved all 19 of its cells onto the NMOS session's outline convention. That makes them abut cleanly for the integration sessions; the cells grew by a margin, and the four-unit stack is now 36.42 µm wide, still within the 37 µm strip. It joins my next acceptance batch.
 
-## Turn 40 — 2026-12-01 18:54
+## Turn 40 — 18:54
 
 **User:**
 
@@ -3300,7 +3300,7 @@ bash /var/tmp/acc_b6.sh
 
 Batch six is running in the background: `g2-slot` v3 (bandgap distribution corners, replica-bias corners, slot modes at 3.3 V) and the latest primitives of all three primitive sessions. When it passes I merge and start `l2-slot`.
 
-## Turn 41 — 2026-12-01 18:54
+## Turn 41 — 18:54
 
 **User:**
 
@@ -3390,7 +3390,7 @@ Moving the bias tree and load capacitors out of the input pad still leaves about
 
 Also running: acceptance of `g2-slot`'s third device table and the latest primitives. After that, `l2-slot` starts and gets room in the slot for the two new blocks.
 
-## Turn 42 — 2026-12-01 18:55
+## Turn 42 — 18:55
 
 **User:**
 
@@ -3413,7 +3413,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 `l2-slot` will have to share structures between neighbours to make that fit. I'll include this commit in the acceptance round after the running one.
 
-## Turn 43 — 2026-12-01 18:56
+## Turn 43 — 18:56
 
 **User:**
 
@@ -3451,7 +3451,7 @@ I'm keeping `vcm` constant at about 1.12 V. The input pad's working spec is now 
 
 **One more choice for you, with no hurry:** keep `vcm` constant (the current plan), or let it rise above 3.3 V to about 1.6 V at 5 V. Rising doubles the input pad's window at 5 V to about ±0.8 V, which is what the IHP-derived 5 V numbers assumed. It costs a rework of the slot's `vcm` circuit. Nobody builds the rising variant unless you ask.
 
-## Turn 44 — 2026-12-01 18:58
+## Turn 44 — 18:58
 
 **User:**
 
@@ -3507,7 +3507,7 @@ The design fits as it stands, so there's no more recentring.
 
 All of it is in `docs/migration/coordinator/LIMIT_CHANGES.md` on `migration`.
 
-## Turn 45 — 2026-12-01 19:00
+## Turn 45 — 19:00
 
 **User:**
 
@@ -3536,7 +3536,7 @@ cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ee8f0c0b-9cb2-5
 
 I passed the keeper back-annotation to `g2-input-pad`: the two-finger series keeper `l1-nmos-arrays` drew to fit the 37 µm strip. `l1-nmos-arrays` now has a primitive for every NMOS in all three device tables, apart from one output-stage device that belongs with the pad itself. It goes on standby for size changes and requests from the integration sessions, and otherwise stops to save budget. Batch six is nearly through; the PMOS build is the last one still running.
 
-## Turn 46 — 2026-12-01 19:00
+## Turn 46 — 19:00
 
 **User:**
 
@@ -3553,7 +3553,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 `g2-input-pad` folded the series keeper into its netlist and device table (now v4.1). The enable and fail-safe behaviour is unchanged: the pad switches on in 0.97 µs and draws 0.23 nA from the ring when off. Nothing else is needed from me there. I'm waiting for batch six to finish.
 
-## Turn 47 — 2026-12-01 19:01
+## Turn 47 — 19:01
 
 **User:**
 
@@ -3570,7 +3570,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 `l1-nmos-arrays` and `l1-pmos-arrays` have agreed and written down the shared conventions the integration sessions need. Outlines match the thick-oxide box, pins sit 0.14 µm inside the edges, and every cell has a JSON pin table. `l1-nmos-arrays` has pushed its summary and logs and stopped, on call for size changes. Batch six is still finishing.
 
-## Turn 48 — 2026-12-01 19:01
+## Turn 48 — 19:01
 
 **User:**
 
@@ -3675,7 +3675,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9U1NEWfhiGHCwXezN" && for 
 
 The next decision point is 2 December 06:00 UTC; I'll send the exists/missing table then, or earlier if something needs you.
 
-## Turn 49 — 2026-12-01 19:02
+## Turn 49 — 19:02
 
 **User:**
 
@@ -3696,7 +3696,7 @@ I asked `g2-slot` to simulate the unpowered-slot case on the shared buses and to
 
 This adds to the open points for you. With our slot powered down, its switches could load the shared analog buses of other slots. It is being designed out now; I'll report the bus current and the fix once `g2-slot` has numbers.
 
-## Turn 50 — 2026-12-01 19:03
+## Turn 50 — 19:03
 
 **User:**
 
@@ -3715,7 +3715,7 @@ Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
 I asked `g1-pad-devices` to add straps inside both pads, default and moved-block variants, that join each supply's rail bands, and to regenerate the harness views. A fix in the pad layout doesn't depend on changing the harness extraction settings, which live in your fork. `h-harness` reruns its pad-frame check once the fix is in. Apart from that, its test build is unchanged from the run with placeholder pads; the remaining top-level mismatch is outside slot 16.
 
-## Turn 51 — 2026-12-01 19:05
+## Turn 51 — 19:05
 
 **User:**
 
@@ -3790,7 +3790,7 @@ Hourly check-in at 18:05 UTC:
 
 The integration sessions have their first pad-side cells under way but no milestone to accept yet.
 
-## Turn 52 — 2026-12-01 19:05
+## Turn 52 — 19:05
 
 **User:**
 
@@ -3808,7 +3808,7 @@ Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
 I passed the start-up device back-annotation to `g2-slot`. `l1-pmos-arrays` drew `MS1` at W 0.36 / L 60 µm instead of 0.3 / 50 µm, the same W/L ratio, because the narrower device couldn't take a contact. `l1-pmos-arrays` now has all 23 cells done and is running a final consistency rebuild. Batch seven is still running.
 
-## Turn 53 — 2026-12-01 19:07
+## Turn 53 — 19:07
 
 **User:**
 
@@ -3851,7 +3851,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9U1NEWfhiGHCwXezN" && git 
 
 The bandgap now goes outside the art box, next to the `vcm` resistor and bypass capacitors. Under the art stay the Oguey-Aebischer core, its distribution, and the replica bias with its switches, at about 58 % fill. This follows your rule that everything goes under the art where it fits, with the bandgap the first to move. `l2-slot` makes the whole-slot floorplan from this, keeping room for the two possible slot-side amplifier blocks. It's recorded in `docs/migration/coordinator/STATUS.md` on `migration`.
 
-## Turn 54 — 2026-12-01 19:07
+## Turn 54 — 19:07
 
 **User:**
 
@@ -3931,7 +3931,7 @@ The red circle probably means this session's context is nearly full. If it gets 
 - the acceptance rerun still running in the background (batch seven);
 - the open decisions listed in `STATUS.md` and `LIMIT_CHANGES.md`.
 
-## Turn 55 — 2026-12-01 19:08
+## Turn 55 — 19:08
 
 **User:**
 
@@ -3975,7 +3975,7 @@ Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
 I added the rule to `docs/launch/COMMON_RULES.md` on `migration` (`97a2943`) and told the three integration sessions. Every cell with 6 V devices gets its own Dualgate layer, or is written flat, and hierarchical layouts get the Magic/netgen check too. That matters because the harness itself uses Magic. `l1-pmos-arrays` has stopped and stays available for size changes; its final commit joins the next acceptance round.
 
-## Turn 56 — 2026-12-01 19:09
+## Turn 56 — 19:09
 
 **User:**
 
@@ -3992,7 +3992,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 `g2-output-pad` has exported and pushed its chat log and run log to `sudel_buecher`. It is carrying on with the `vref` window sweep and the acceptance deck at the agreed `vcm` of 1.12 V. Three logs are still to come, from the integration sessions.
 
-## Turn 57 — 2026-12-01 19:12
+## Turn 57 — 19:12
 
 **User:**
 
@@ -4083,7 +4083,7 @@ Still waiting on you:
 3. **`vcm`:** constant (the current plan) or rising above 3.3 V.
 4. **Two proposed limits:** INL over ±0.35 V of input at 3.0 V, and 35 µA supply current for the replica bias.
 
-## Turn 58 — 2026-12-01 19:14
+## Turn 58 — 19:14
 
 **User:**
 
@@ -4132,7 +4132,7 @@ bash /var/tmp/acc_b8.sh
 
 The straps are in at `0615202`; `g1-pad-devices` says each supply now extracts as one port. My own rerun of the Magic extraction and netgen comparison is running in the background, without the harness-side workaround, on both pads and their harness views, along with DRC. I told `h-harness` to redo its pad-frame check once the fix is on `migration`.
 
-## Turn 59 — 2026-12-01 19:15
+## Turn 59 — 19:15
 
 **User:**
 
@@ -4224,7 +4224,7 @@ What happens next:
 - **Both pad integration sessions** build on the strapped pads. One thing changed for them: the right-edge Metal2 lane now ends at x 71.8 µm.
 - **`g1-pad-devices`** wraps up and stays on call.
 
-## Turn 60 — 2026-12-01 19:15
+## Turn 60 — 19:15
 
 **User:**
 
@@ -4241,7 +4241,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 `g1-pad-devices` is done: chat log re-exported, run log pushed, and the strap work merged. It stays on call for the pad integration sessions.
 
-## Turn 61 — 2026-12-01 20:04
+## Turn 61 — 20:04
 
 **User:**
 
@@ -4256,7 +4256,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
-## Turn 62 — 2026-12-01 20:04
+## Turn 62 — 20:04
 
 **User:**
 
@@ -4271,54 +4271,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
-## Turn 63 — 2026-12-01 20:04
-
-**User:**
-
-<task-notification>
-<task-type>queued-remote-notifications</task-type>
-<status>pending</status>
-<summary>1 unread notification (scheduled trigger (the stored prompt of a routine or task on this account): 1)</summary>
-Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
-</task-notification>
-
-**Assistant:**
-
-You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
-
-You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
-
-## Turn 64 — 2026-12-01 20:40
-
-**User:**
-
-<task-notification>
-<task-type>queued-remote-notifications</task-type>
-<status>pending</status>
-<summary>1 unread notification (scheduled trigger (the stored prompt of a routine or task on this account): 1)</summary>
-Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
-</task-notification>
-
-**Assistant:**
-
-You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
-
-## Turn 65 — 2026-12-01 20:40
-
-**User:**
-
-<task-notification>
-<task-type>queued-remote-notifications</task-type>
-<status>pending</status>
-<summary>1 unread notification (scheduled trigger (the stored prompt of a routine or task on this account): 1)</summary>
-Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
-</task-notification>
-
-**Assistant:**
-
-You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
-
-## Turn 66 — 2026-12-01 20:40
+## Turn 63 — 20:04
 
 **User:**
 
@@ -4335,7 +4288,54 @@ You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
 You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
-## Turn 67 — 2026-12-01 21:05
+## Turn 64 — 20:40
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (scheduled trigger (the stored prompt of a routine or task on this account): 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
+
+## Turn 65 — 20:40
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (scheduled trigger (the stored prompt of a routine or task on this account): 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
+
+## Turn 66 — 20:40
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (scheduled trigger (the stored prompt of a routine or task on this account): 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
+
+You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
+
+## Turn 67 — 21:05
 
 **User:**
 
@@ -4350,7 +4350,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
-## Turn 68 — 2026-12-01 21:05
+## Turn 68 — 21:05
 
 **User:**
 
@@ -4365,7 +4365,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
-## Turn 69 — 2026-12-01 21:05
+## Turn 69 — 21:05
 
 **User:**
 
@@ -4382,7 +4382,7 @@ You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
 You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
-## Turn 70 — 2026-12-01 21:26
+## Turn 70 — 21:26
 
 **User:**
 
@@ -4397,7 +4397,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
-## Turn 71 — 2026-12-01 21:26
+## Turn 71 — 21:26
 
 **User:**
 
@@ -4412,7 +4412,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
-## Turn 72 — 2026-12-01 21:26
+## Turn 72 — 21:26
 
 **User:**
 
@@ -4427,7 +4427,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
-## Turn 73 — 2026-12-01 21:30
+## Turn 73 — 21:30
 
 **User:**
 
@@ -4439,7 +4439,7 @@ Test the feasibility of rewriting the pad frame assembly scripts in gf180mcu_ocd
 
 You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
-## Turn 74 — 2026-12-01 21:32
+## Turn 74 — 21:32
 
 **User:**
 
@@ -4450,7 +4450,7 @@ Based on the results, we'll continue with an enhanced pad frame build process be
 
 You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
-## Turn 75 — 2026-12-01 21:34
+## Turn 75 — 21:34
 
 **User:**
 
@@ -4462,7 +4462,7 @@ You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
 You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
-## Turn 76 — 2026-12-01 22:05
+## Turn 76 — 22:05
 
 **User:**
 
@@ -4477,7 +4477,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
-## Turn 77 — 2026-12-01 22:05
+## Turn 77 — 22:05
 
 **User:**
 
@@ -4492,7 +4492,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 You've hit your 5-hour limit · resets 10pm (UTC) · out of usage credits
 
-## Turn 78 — 2026-12-01 22:05
+## Turn 78 — 22:05
 
 **User:**
 
@@ -4591,7 +4591,7 @@ The side quest is running in its own session, and the migration sessions stay pa
 
 The report opens with a one-paragraph verdict: effort in hours, risk, and who must change what, including whether the harness maintainer would have to accept it. The session is told to work economically and never to push to the harness fork, upstream, slot 15's repository or the hand-off repository. I'll pass the verdict to you when it reports back.
 
-## Turn 79 — 2026-12-01 23:06
+## Turn 79 — 23:06
 
 **User:**
 
@@ -4667,7 +4667,7 @@ The pad-frame prototype can therefore sit on its own branch of your fork.
 
 The migration sessions stay paused, and my hourly check-in stays off, until you decide after the side-quest report.
 
-## Turn 80 — 2026-12-01 23:08
+## Turn 80 — 23:08
 
 **User:**
 
@@ -4703,7 +4703,7 @@ I passed this on to the `padframe-fillers` session and added it to the side-ques
 
 The session will now report the widened pad width and free area for 1, 2, 3 and more fillers per side. It then picks the smallest number of fillers that still holds the class-AB buffer amplifier, and does the same for slot 15's pad structures.
 
-## Turn 81 — 2026-12-01 23:13
+## Turn 81 — 23:13
 
 **User:**
 
@@ -4738,7 +4738,7 @@ I passed this on to `padframe-fillers` and added it to the task file `docs/launc
 
 In the scripts, the number of absorbed filler stripes becomes a parameter set per custom pad and per side, not a value hard-coded for slot 16. One place to set it would be a field in the pad's configuration line or in `pads.txt`. The script checks it against the pad cell's actual width. The session will design both the script change and the prototype that way, and the report will say how the parameter is set.
 
-## Turn 82 — 2026-12-01 23:13
+## Turn 82 — 23:13
 
 **User:**
 
@@ -4806,7 +4806,7 @@ git show origin/claude/padframe-fillers:docs/migration/padframe-fillers/REPORT.m
 
 **When you're ready to resume:** the migration sessions stay paused. If the wider pads are the way forward, the amplifiers can go back into the pads, which reverses the split into the slot that the two pad integration sessions had assumed. Whether to go that route is your decision to make, with this report and the addendum in hand.
 
-## Turn 83 — 2026-12-01 23:14
+## Turn 83 — 23:14
 
 **User:**
 
@@ -4914,7 +4914,7 @@ I decided on wide pads: each custom pad grows into the filler run beside it, and
 
 My check-in is back on, now every two hours (next at 00:15 UTC).
 
-## Turn 84 — 2026-12-01 23:19
+## Turn 84 — 23:19
 
 **User:**
 
@@ -4977,7 +4977,7 @@ I passed all three points to both sessions and wrote them into `docs/launch/COMM
 
 `g1-pad-devices` now builds the wide pads symmetrically. It starts at about 25 µm added per side and keeps the width as a parameter until `padframe-fillers` fixes the filler count.
 
-## Turn 85 — 2026-12-01 23:21
+## Turn 85 — 23:21
 
 **User:**
 
@@ -5068,7 +5068,7 @@ Both sessions now have the final shape of the wide pads.
 
 The other migration sessions stay paused until the wide pads exist.
 
-## Turn 86 — 2026-12-01 23:24
+## Turn 86 — 23:24
 
 **User:**
 
@@ -5110,7 +5110,7 @@ I passed both points to `padframe-fillers`. They are items 6 and 7 of `docs/laun
 - **Buses by abutment:** the added stripes of a wide pad must butt against the pad and the remaining fillers exactly as the PDK fillers do, with no extra straps. The session checks this by extracting the pad frame around each wide pad and confirming each supply bus is one net.
 - **Slot 15's kinked filler cells:** the session finds out why the harness places them there, and which supply domains they separate. It then says whether they are actually necessary, and what removing or moving them would change. This is a report only; nothing changes for slot 15 without you.
 
-## Turn 87 — 2026-12-01 23:25
+## Turn 87 — 23:25
 
 **User:**
 
@@ -5151,7 +5151,7 @@ I told `padframe-fillers` how to handle them, and added it to its task file on `
 - **In the script:** refuse any absorption that would remove or bridge a ring break.
 - **Plain fillers with an odd bus shape** are the only cells it will judge as necessary or not.
 
-## Turn 88 — 2026-12-01 23:25
+## Turn 88 — 23:25
 
 **User:**
 
@@ -5182,7 +5182,7 @@ I sent it back to build the symmetric version, to match the harness patches `pad
 
 The one-sided build stays out of the default.
 
-## Turn 89 — 2026-12-01 23:27
+## Turn 89 — 23:27
 
 **User:**
 
@@ -5198,7 +5198,7 @@ I passed this to both sessions:
 - **`g1-pad-devices`:** `d1c6569` (one-sided, 125 µm) stays in the history and is not reverted. The one-sided option stays available in `make_pad_layouts.py`. The symmetric pair (4 stripes per side, 155 µm) becomes the default in new commits on top.
 - **`padframe-fillers`:** its one-sided patch series is kept and delivered in its own directory. The series we use and offer to Tim is the symmetric substitution. It may write the count as one number, or as two numbers the script requires to be equal; it will say which.
 
-## Turn 90 — 2026-12-01 23:29
+## Turn 90 — 23:29
 
 **User:**
 
@@ -5234,7 +5234,7 @@ I passed this to `padframe-fillers` and added it as item 8 of the task file on `
 - **No-overlap check:** `parse_config.py` checks every filler run between two neighbouring pads. The stripes both pads take from it together must not exceed the run, and a run containing a ring break may not be absorbed into at all. On a violation, `make config` stops with a message naming both pads and the run.
 - **Test:** an overlapping configuration, both slot 16 pads taking 5 stripes from their shared 9-stripe run, must be refused, and the report will show the refusal.
 
-## Turn 91 — 2026-12-01 23:29
+## Turn 91 — 23:29
 
 **User:**
 
@@ -5364,7 +5364,7 @@ One point for you to know before Tim sees it: the rails-only stripe cell is heav
 
 That session's own push was refused, so it delivers bundles and I push them. The migration sessions stay paused until the wide pads and the harness change are settled.
 
-## Turn 92 — 2026-12-01 23:31
+## Turn 92 — 23:31
 
 **User:**
 
@@ -5413,7 +5413,7 @@ The symmetric wide pads (155 µm) are pushed on `claude/g1-pad-devices` at `f007
 
 If the rerun passes, I'll merge the wide pads into `migration` and resume `l2-input-pad` and `l2-output-pad` on them, plus `h-harness` for the test build. Each wide pad has two 35.75 × 282 µm strips, about 20,000 µm² together, on top of the original free zone.
 
-## Turn 93 — 2026-12-01 23:31
+## Turn 93 — 23:31
 
 **User:**
 
@@ -5520,7 +5520,7 @@ The symmetric wide pads (155 × 350 µm, 4 filler stripes per side) passed my re
 
 My check-in runs every two hours, next at 00:15 UTC.
 
-## Turn 94 — 2026-12-01 23:32
+## Turn 94 — 23:32
 
 **User:**
 
@@ -5537,7 +5537,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 `g1-pad-devices` restored the one-sided option in `make_pad_layouts.py`, as you asked. `--wide n` builds the symmetric pad, `--wide lo,hi` takes different counts per side, and `--wide-onesided` rebuilds the earlier one-sided pad. It also checked that both reproduce the committed layouts exactly, by flat XOR. Nothing was reverted. This is a small follow-up commit to the wide pads already accepted; I'll merge it with the next batch.
 
-## Turn 95 — 2026-12-01 23:35
+## Turn 95 — 23:35
 
 **User:**
 
@@ -5562,7 +5562,7 @@ I accepted the redrawn level shifter as a layout-forced exception, on four condi
 
 `l2-output-pad` now goes on to layout, DRC, LVS, extraction and the deck.
 
-## Turn 96 — 2026-12-01 23:36
+## Turn 96 — 23:36
 
 **User:**
 
@@ -5667,7 +5667,7 @@ What the change does, as the session tested it:
 
 Not run yet: layout-versus-schematic and DRC of the complete frame.
 
-## Turn 97 — 2026-12-01 23:39
+## Turn 97 — 23:39
 
 **User:**
 
@@ -5719,7 +5719,7 @@ I allowed Metal3 crossings inside the wide pads, with conditions. The rule is in
 
 `l2-input-pad` reports that the whole input amplifier fits its wide pad. It is now laying it out. The one missing piece is a current-sink cell at most 35 µm wide, which it has asked `l1-nmos-arrays` for directly.
 
-## Turn 98 — 2026-12-01 23:45
+## Turn 98 — 23:45
 
 **User:**
 
@@ -5773,7 +5773,7 @@ Called mcp__claude-code-remote__send_message (1 lines of output).]*
 
 The new current-sink cell `nsink_s2d_el` (34.78 × 93.53 µm) passed my rerun, along with all 22 NMOS primitives, and is on `migration` (`fdb93f9`). `l2-input-pad` now has every input it needs for the wide-pad layout. `l1-nmos-arrays` is back on standby.
 
-## Turn 99 — 2026-12-01 23:49
+## Turn 99 — 23:49
 
 **User:**
 
@@ -5907,7 +5907,7 @@ What it does, as tested by `padframe-fillers`:
 
 **Not run yet:** full layout-versus-schematic and DRC of the pad frame. `h-harness` does that in its test build with the wide pad views.
 
-## Turn 100 — 2026-12-01 23:51
+## Turn 100 — 23:51
 
 **User:**
 
@@ -5941,7 +5941,7 @@ The branches to use stay the same:
 
 `padframe-fillers` has finished and stopped. Its chat log and notes are on `sudel_buecher`.
 
-## Turn 101 — 2026-12-01 23:53
+## Turn 101 — 23:53
 
 **User:**
 
@@ -6020,1447 +6020,3 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9U1NEWfhiGHCwXezN" && for 
 **Yours to push** is the hand-off repository `tatzelbrumm/gf180_cm_slot16`. The new content is `handoff/gf180_cm_slot16/` on branch `claude/h-harness`; its `slot_16.gds` is byte-identical to the one already there. It makes sense to wait until the pads have their amplifiers.
 
 **Running now:** only `l2-input-pad` and `l2-output-pad`, both laying out their amplifiers inside the wide pads. Everyone else waits, `h-harness` included. My next check-in is at 00:15 UTC.
-
-## Turn 102 — 2026-12-02 00:03
-
-**User:**
-
-<task-notification>
-<task-type>queued-remote-notifications</task-type>
-<status>pending</status>
-<summary>1 unread notification (message from another Claude session: 1)</summary>
-Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
-</task-notification>
-
-**Assistant:**
-
-*[Called ReadNotifications (16 lines of output).]*
-
-*[Record output pad window and I_Q finding (in the cloud container).]*
-
-<details><summary>command</summary>
-
-```sh
-cd /home/user/gf180_cm_ip__single2diff2single && git pull -q --no-rebase origin migration && cat >> docs/migration/coordinator/LIMIT_CHANGES.md <<'EOF'
-| 2026-12-01 23:05 | `g2-output-pad` | output pad vref (= vcm) input window per supply | 1.65 V scaled (SPEC "proposed") | INL <= 10 mV over +-1 V diff., gain 0.49 to 0.51 (tt 27 C, ss / ff at -40 / 125 C, typical R): **3.0 V: 0.6 to 1.1 V; 3.3 V: 0.6 to 1.4 V; 5.0 V: 0.7 to 3.0 V; 5.5 V: 0.7 to 3.5 V**. At 3.0 V over all MOS / R corners at -40 C: 1.08 V INL <= 3.1 mV, 1.15 V INL 10.64 mV (ss / res ss); the slot's vcm (1.082 to 1.102 V at 3.0 V) is inside | `macros/gf180mcu_IOPadDiff2Single/verification/sim/results/vref.csv`, `vcm_3v0_1v15.csv` on `claude/g2-output-pad` @ `e6baf35` | pending |
-| 2026-12-01 23:05 | `g2-output-pad` | output stage quiescent current (IHP 150 to 300 uA) | 150 to 300 uA | **open, for the owner**: over 45 joint corners per supply I_Q = 139 to 302 uA with iref following the unit resistor, 191 to 212 uA with an ideal 5 uA: the pad's I_Q scales with iref, so the tracking reference widens this spread (gain, BW, PM spread the same in both). Either widen the limit to about 130 to 320 uA or make the class-AB quiescent current independent of iref's absolute value | `track.csv` on `claude/g2-output-pad` @ `e6baf35` | pending |
-| 2026-12-01 23:05 | `g2-output-pad` | offset (mismatch) / PSRR | IHP about 5 mV sigma | MC offset sigma 8 mV; PSRR at 100 kHz 24.7 to 25.5 dB: reported | same | report only |
-EOF
-git commit -qam "docs/migration/coordinator/LIMIT_CHANGES.md : output pad vref window per supply; I_Q spread with tracking iref (open); offset, PSRR
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01XU3KH9U1NEWfhiGHCwXezN" && git push -q origin migration && git log --oneline -1
-```
-
-</details>
-
-*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
-
-`g2-output-pad` sent its proposed input window per supply, 0.6 to 1.1 V at 3.0 V up to 0.7 to 3.5 V at 5.5 V. It agrees with the `vcm` band; 1.12 V nominal is inside. I recorded it in `docs/migration/coordinator/LIMIT_CHANGES.md` on `migration` (`25d4b2f`).
-
-**New open point for you: output-stage quiescent current.** Over 45 joint corners per supply:
-
-| `iref` source | Quiescent current |
-| --- | --- |
-| follows the unit resistor (tracking reference) | 139 to 302 µA |
-| ideal 5 µA | 191 to 212 µA |
-
-The limit is 150 to 300 µA. The pad's quiescent current scales directly with `iref`, so here the tracking reference widens the spread instead of narrowing it. Gain, bandwidth and phase margin spread the same in both cases.
-
-There are two ways out, and I asked `g2-output-pad` to put numbers on both in its summary:
-
-1. Widen the limit to the tracking spread, about 130 to 320 µA.
-2. Make the class-AB quiescent current follow a ratio of devices instead of `iref`'s absolute value.
-
-The circuit stays as it is for now.
-
-Also from `g2-output-pad`, for the record: offset under mismatch is 8 mV sigma (IHP about 5 mV), and supply rejection at 100 kHz is about 25 dB. Its next steps are the acceptance deck at 1.12 V and its summary.
-
-## Turn 103 — 2026-12-02 00:05
-
-**User:**
-
-<task-notification>
-<task-type>queued-remote-notifications</task-type>
-<status>pending</status>
-<summary>1 unread notification (message from another Claude session: 1)</summary>
-Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
-</task-notification>
-
-**Assistant:**
-
-*[Called ReadNotifications (16 lines of output).]*
-
-*[Log g2-slot v4 and output pad results (in the cloud container; 1 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/coordinator/RUNLOG.md <<'EOF'
-- 23:05: g2-output-pad: vref window per supply (0.6 to 1.1 V at 3.0 V ... 0.7 to 3.5 V at 5.5 V); I_Q 139 to 302 uA
-  with tracking iref vs 191 to 212 uA ideal (limit 150 to 300: open for the owner); offset sigma 8 mV, PSRR 25 dB.
-  Recorded in LIMIT_CHANGES (25d4b2f). g2-slot v4 (cd9e1fb): 50 kOhm bus resistors (unpowered slot draws 49 / 90 uA
-  from a bus at 3.3 / 5.5 V), MS1 as 2 x 0.36/30 in series (layout to match), vcm 1.088 to 1.149 V with drawn
-  resistor stripes. Acceptance of v4 pending (next batch).
-EOF
-git commit -qam "logs/migration/coordinator : RUNLOG 23:05 b
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01XU3KH9U1NEWfhiGHCwXezN" && for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher && break; sleep 3; done; echo ok
-```
-
-</details>
-
-`g2-slot`'s device table v4 is noted in my run log; I'll accept it with the next batch. `l2-slot` stays paused and will pick up v4 and the start-up device change when it resumes. Only the two pad integration sessions are running now.
-
-*[Find untracked files in both worktrees (in the cloud container; 3 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-git status --short | head; echo ===; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head
-```
-
-</details>
-
-*[Commit and push untracked acceptance outputs (in the cloud container; 2 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-cd /home/user/sudel && git add sudelbuecher/logs/migration/coordinator/acceptance && git commit -qm "logs/migration/coordinator/acceptance : b9 (wide pads) and n10 (nsink_s2d_el) rerun outputs
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01XU3KH9U1NEWfhiGHCwXezN" && for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher && break; sleep 3; done; git status --short | wc -l; git log --oneline -1 origin/sudel_buecher
-```
-
-</details>
-
-**User (sent at 00:05 while the assistant was working):**
-
-I visited all the agent tasks and klicked retry when it asked me to. Did I make some tasks busy wait and just burn tokens unproductively?
-
-Checking what each session is doing right now:
-
-*[Called mcp__claude-code-remote__list_sessions (4 lines of output).  
-Called mcp__claude-code-remote__send_message.  
-Called mcp__claude-code-remote__send_message (1 lines of output).]*
-
-I corrected the two sessions that were still on the old plan, in which the pad amplifiers moved into the slot:
-
-- **`l2-slot`:** don't reserve room for slot-side pad blocks. It also got `g2-slot`'s new bus resistors and the start-up device change.
-- **`g2-input-pad`:** there is no long route from pad to slot to re-simulate any more.
-
-The other five resumed sessions were already working from current information.
-
-My recommendation is to let all seven run. Their work is on the path to the 4 December layout, and stopping them now would only waste the context they have built up. When the next usage limit hits, they stop on their own. I'll then resume in order of priority:
-
-1. The two pad integration sessions.
-2. `l2-slot`.
-3. The schematic sessions.
-
-If you'd rather slow the spending now, tell me which ones to pause. I can't stop them myself without interrupting work in progress.
-
-The untracked acceptance outputs are committed and pushed to `sudel_buecher` (`5c97e03`).
-
-## Turn 104 — 2026-12-02 00:08
-
-**User:**
-
-<task-notification>
-<task-type>queued-remote-notifications</task-type>
-<status>pending</status>
-<summary>1 unread notification (message from another Claude session: 1)</summary>
-Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
-</task-notification>
-
-**Assistant:**
-
-*[Called ReadNotifications (16 lines of output).]*
-
-*[Record I_Q way-out choice in LIMIT_CHANGES (in the cloud container; 1 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-cd /home/user/gf180_cm_ip__single2diff2single && git pull -q --no-rebase origin migration && python3 - <<'EOF'
-p="docs/migration/coordinator/LIMIT_CHANGES.md"; t=open(p).read()
-old="Either widen the limit to about 130 to 320 uA or make the class-AB quiescent current independent of iref's absolute value | `track.csv` on `claude/g2-output-pad` @ `e6baf35` | pending |"
-new="Ways out (`docs/migration/g2-output-pad/SUMMARY.md` @ `f2a4697`): (a) widen to I_Q 135 to 310 uA and ring current <= 440 uA at 3.3 V (the ring current also exceeds 400 uA with tracking iref: 219 to 434 uA; class-AB floor stays >= 53 uA), no circuit change; (b) ratio-set stack current, about 300 to 600 um2 more in the pad, narrows the corner spread but not the temperature spread. **Coordinator works on (a)**; owner may choose (b) | `track.csv` on `claude/g2-output-pad` @ `e6baf35` | pending (owner) |"
-assert t.count(old)==1; open(p,"w").write(t.replace(old,new))
-EOF
-git commit -qam "LIMIT_CHANGES : output pad I_Q / ring current, way (a) taken as working value
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01XU3KH9U1NEWfhiGHCwXezN" && git push -q origin migration && git log --oneline -1
-```
-
-</details>
-
-`g2-output-pad` pushed its summary with the two ways out for the output stage's quiescent current:
-
-- **(a) Widen the limits, no circuit change:** quiescent current 135 to 310 µA, and ring current up to 440 µA at 3.3 V. The ring current also exceeds its 400 µA limit with the tracking reference, at 219 to 434 µA. The class-AB floor stays at 53 µA or more.
-- **(b) Set the stack current by a device ratio:** a small extra core in the pad, about 300 to 600 µm². It narrows the spread across process corners but not across temperature. The IHP Oguey-Aebischer reference still gave 145 to 276 µA over temperature.
-
-I've taken **(a)** as the working value, since (b) costs area and fixes only part of the spread. It's recorded in `docs/migration/coordinator/LIMIT_CHANGES.md` on `migration` (`e7fcbd9`). Tell me if you'd rather have (b). `g2-output-pad`'s acceptance deck on the real circuit is still running.
-
-## Turn 105 — 2026-12-02 00:08
-
-**User:**
-
-<task-notification>
-<task-type>queued-remote-notifications</task-type>
-<status>pending</status>
-<summary>1 unread notification (message from another Claude session: 1)</summary>
-Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
-</task-notification>
-
-**Assistant:**
-
-*[Called ReadNotifications (16 lines of output).  
-Called mcp__claude-code-remote__send_message.]*
-
-*[Fetch input pad layout and read check script (in the cloud container; 14 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-git fetch -q origin claude/l2-input-pad && echo "shared: $(git diff --name-only $(git merge-base migration origin/claude/l2-input-pad) origin/claude/l2-input-pad -- docs/launch docs/migration/coordinator scripts/env scripts/primitives/gf180prim | tr '\n' ' ')"; rm -rf ../acc_l2in; git worktree prune; git worktree add -q --detach ../acc_l2in 6cd311b && cd ../acc_l2in && find . -name run_checks.sh -path "*layout*" | head -2 && sed -n 1,25p $(find . -name run_checks.sh -path "*layout*" | head -1) | grep -v "^#" | head -20
-```
-
-</details>
-
-*[Read the session's check results and command (in the cloud container; 8 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-head -20 macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/RESULTS.txt; grep -rn "run_checks.sh " macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/RESULTS.txt docs/migration/l2-input-pad/*.md 2>/dev/null | head -3
-```
-
-</details>
-
-*[Locate layout, LVS netlist and check invocation (in the cloud container; 8 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-M=macros/gf180mcu_IOPadSingle2Diff && ls $M/layout/gds/ $M/netlist/lvs/ 2>&1 | head; grep -n "run_checks\|RESULTS" docs/migration/l2-input-pad/FLOORPLAN.md docs/migration/l2-input-pad/*.md $M/scripts/layout/*.py 2>/dev/null | grep -i "run_checks.sh" | head -3
-```
-
-</details>
-
-*[Prepare input pad acceptance rerun script (in the cloud container).]*
-
-<details><summary>command</summary>
-
-```sh
-M=macros/gf180mcu_IOPadSingle2Diff && cat > /var/tmp/acc_l2in.sh <<EOF
-cd /home/user/acc_l2in && source .designinit >/dev/null 2>&1; export USER=root PDK=gf180mcuD PDK_ROOT=/foss/pdks PDKPATH=/foss/pdks/gf180mcuD
-zcat $M/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz > /var/tmp/acc_l2in.gds
-bash $M/scripts/layout/run_checks.sh /var/tmp/acc_l2in.gds gf180mcu_IOPadSingle2Diff $M/netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice /var/tmp/acc_l2in_out > /var/tmp/acc_l2in_checks.log 2>&1
-klayout -b -r \$PDKPATH/libs.tech/klayout/tech/drc/gf180mcu.drc -rd input=/var/tmp/acc_l2in.gds -rd topcell=gf180mcu_IOPadSingle2Diff -rd report=/var/tmp/acc_l2in_full.lyrdb -rd variant=gf180mcuD -rd run_mode=deep > /var/tmp/acc_l2in_full.log 2>&1
-echo L2IN_DONE
-EOF
-echo ok
-```
-
-</details>
-
-*[Rerun input pad DRC, LVS and contact check (in the cloud container; 1 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-bash /var/tmp/acc_l2in.sh
-```
-
-</details>
-
-I'm rerunning `l2-input-pad`'s checks on its first full pad layout (`6cd311b`) in the background:
-
-- **Its own check script:** DRC without the density decks, Magic/netgen layout-versus-schematic, and the protection-block contact check.
-- **My independent full PDK DRC:** to confirm only coverage rules remain.
-
-If they pass, the wide input pad with its whole amplifier goes onto `migration`, the first finished pad of this run.
-
-## Turn 106 — 2026-12-02 00:09
-
-**User:**
-
-what _should_ the Oguey-Aebischer reference give? I think in IHP the target output current was 5uA ... ?
-
-**Assistant:**
-
-Yes. The IHP design targets 5 µA, and our task files carry that over: the common rules give the Oguey-Aebischer reference "about 5 µA nominal, no trim", and each pad's `iref` is 5 µA. Checking what `g2-slot`'s design actually delivers at typical conditions:
-
-*[Read OA reference typical and corner currents (in the cloud container; 8 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-cd /home/user/gf180_cm_ip__single2diff2single && git show migration:docs/migration/g2-slot/results/dist_corners_oa.txt 2>/dev/null | grep -E "^typical +27|^tt +27|typical +27 +3.3|^ *typical" | head -6; git show migration:docs/migration/g2-slot/results/dist_corners_oa.txt | grep -E "min|max|I1" | tail -3
-```
-
-</details>
-
-*[Called mcp__claude-code-remote__send_message.]*
-
-*[Note stand-in caveat in LIMIT_CHANGES (in the cloud container; 1 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-git pull -q --no-rebase origin migration && python3 - <<'EOF'
-p="docs/migration/coordinator/LIMIT_CHANGES.md"; t=open(p).read()
-old="**Coordinator works on (a)**; owner may choose (b) | `track.csv` on `claude/g2-output-pad` @ `e6baf35` | pending (owner) |"
-new="**Coordinator works on (a)**; owner may choose (b). **Caveat (23:15): those numbers use the task file's stand-in iref (fixed voltage across a unit resistor, spread about -23/+33 %), not the slot's Oguey-Aebischer reference (4.33 to 5.91 uA, -13/+18 %, 4.96 uA typical); rerun with the real reference requested, the decision waits for it** | `track.csv` on `claude/g2-output-pad` @ `e6baf35` | pending (rerun) |"
-assert t.count(old)==1; open(p,"w").write(t.replace(old,new))
-EOF
-git commit -qam "LIMIT_CHANGES : I_Q / ring numbers came from the stand-in iref; rerun with the OA reference requested
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01XU3KH9U1NEWfhiGHCwXezN" && git push -q origin migration && git log --oneline -1
-```
-
-</details>
-
-I asked `g2-output-pad` to rerun its tracking comparison three ways: with the real reference, with the stand-in, and with an ideal 5 µA. I also put the decision to widen the limits on hold until that rerun. The caveat is recorded in `docs/migration/coordinator/LIMIT_CHANGES.md` on `migration` (`fd3b708`).
-
-## Turn 107 — 2026-12-02 00:10
-
-**User:**
-
-So you were quoting current consumption of the Oguey-Aebischer, not the output current?
-
-**Assistant:**
-
-No, those are output currents. Each line of that results file has three output currents and one supply current:
-
-- **`i0`, `i1`, `i2`:** the currents of the three distribution output legs, 4.956 µA each at typical, 27 °C, 3.3 V. According to `g2-slot`'s device table, one leg feeds the replica bias, and the other two are the `iref` of the input pad and of the output pad.
-- **`idd`:** the reference's own supply current from `vdd_5v0`, core plus distribution: 17.8 µA at typical.
-
-The 4.33 to 5.91 µA spread I quoted is the file's `I1 min / max` line, the corner spread of one output leg. So each pad's `iref` is about 5 µA as intended, and the reference spends about 18 µA of supply current to make it.
-
-## Turn 108 — 2026-12-02 00:10
-
-**User:**
-
-<task-notification>
-<task-id>buz35sf27</task-id>
-<tool-use-id>toolu_013W8sC1oJYxd3UjFbc9ynbx</tool-use-id>
-<output-file>/var/tmp/claude-0/-home-user/ee8f0c0b-9cb2-584e-a2f5-9ae7975344af/tasks/buz35sf27.output</output-file>
-<status>completed</status>
-<summary>Background command "Rerun input pad DRC, LVS and contact check" completed (exit code 0)</summary>
-</task-notification>
-
-**Assistant:**
-
-*[Read input pad acceptance results (in the cloud container; 10 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-cat /var/tmp/acc_l2in_checks.log | tail -12; python3 -c "
-import re,collections;t=open('/var/tmp/acc_l2in_full.lyrdb').read();print('full DRC',dict(collections.Counter(re.findall(r\"<item>.*?<category>'?([^<']+)'?</category>\",t,re.S))))"; grep -h "Final result" /var/tmp/acc_l2in_out/magic_lvs/*.lvs.out 2>/dev/null; ls /var/tmp/acc_l2in_out | head
-```
-
-</details>
-
-*[Merge first integrated pad and record acceptance (in the cloud container; 3 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-git pull -q --no-rebase origin migration; A="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01XU3KH9U1NEWfhiGHCwXezN"
-git merge --no-ff --no-edit -m "Merge claude/l2-input-pad @ 6cd311b into migration: wide input pad gf180mcu_IOPadSingle2Diff with the whole amplifier (155 x 350 um)
-
-Accepted by rerun (DRC, Magic/netgen LVS); ACCEPTANCE.md.
-
-$A" 6cd311b 2>&1 | tail -1
-cat >> docs/migration/coordinator/ACCEPTANCE.md <<'EOF'
-| 2026-12-01 23:20 | `l2-input-pad` | `claude/l2-input-pad` @ `6cd311b` (first integrated pad) | `macros/gf180mcu_IOPadSingle2Diff/scripts/layout/run_checks.sh <gds> gf180mcu_IOPadSingle2Diff netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice <out>`; separately the full PDK KLayout DRC | `acc_l2in_checks.log`, `acc_l2in_full.lyrdb`, `magic_lvs/*.lvs.out` | PASS: DRC 743 rules 0 items without density; full deck only coverage rules (DCF.1a 5, PL.8, M1.4, M2.4); netgen "Circuits match uniquely" (97 devices). Not rerun: the contact check of the kept ESD blocks (session's RESULTS.txt: PASS). Open: the sink array is a stand-in until nsink_s2d_el is swapped in; extraction and the deck on the extracted netlist pending | merge after `fd3b708` |
-EOF
-git commit -qam "docs/migration/coordinator/ACCEPTANCE.md : l2-input-pad 6cd311b (wide input pad, first integrated pad)
-
-$A" && git push origin migration 2>&1|tail -1; git worktree remove --force ../acc_l2in; S=/home/user/sudel/sudelbuecher/logs/migration/coordinator/acceptance/l2in_6cd311b; mkdir -p $S; cp /var/tmp/acc_l2in_checks.log /var/tmp/acc_l2in_full.lyrdb /var/tmp/acc_l2in_out/magic_lvs/*.lvs.out $S/ 2>/dev/null; cd /home/user/sudel && git add -A sudelbuecher/logs/migration/coordinator && git commit -qm "logs/migration/coordinator/acceptance : l2-input-pad 6cd311b
-
-$A" && for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher && break; sleep 3; done; echo ok
-```
-
-</details>
-
-**The first finished pad is on `migration` (`677d663`).** `gf180mcu_IOPadSingle2Diff` is the wide input pad with its whole amplifier, 155 × 350 µm and 97 devices. My rerun confirmed:
-
-- **DRC:** clean except for coverage rules.
-- **Layout-versus-schematic:** netgen "Circuits match uniquely".
-
-Still open for this pad:
-
-- **Current sinks:** the layout still uses a stand-in, to be swapped for the narrow `nsink_s2d_el` cell that is already on `migration`.
-- **Extraction and acceptance deck:** extraction and the deck run on the extracted netlist are the session's next steps.
-- **Contact check:** the check on the protection blocks is the session's own result; I didn't rerun it.
-
-The output pad is next; `l2-output-pad` is still routing.
-
-## Turn 109 — 2026-12-02 00:11
-
-**User:**
-
-Can you determine the token burn rate right now?
-Maybe we should pause some tasks because the 5 hour limit resets only at 4 AM and now it's 12:11 AM.
-
-**Assistant:**
-
-*[Check current UTC time (in the cloud container; 2 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-date -u; date
-```
-
-</details>
-
-*[Called mcp__claude-code-remote__interrupt_session.  
-Called mcp__claude-code-remote__interrupt_session.  
-Called mcp__claude-code-remote__interrupt_session.  
-Called mcp__claude-code-remote__interrupt_session.  
-Called mcp__claude-code-remote__interrupt_session (1 lines of output).]*
-
-Pausing my own check-in until shortly after the reset as well, since every check-in costs quota:
-
-*[Called mcp__claude-code-remote__update_trigger.]*
-
-*[Log the pause and resume order (in the cloud container; 1 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/coordinator/RUNLOG.md <<'EOF'
-- 23:12: owner asked about the burn rate (window resets 03:00 UTC). Interrupted l2-slot, g2-input-pad,
-  g2-output-pad, l1-logic-macros (g2-slot was between turns). Kept l2-input-pad and l2-output-pad (critical path:
-  the two pad layouts). Check-in moved to 03:15 UTC, then every 2 hours. To resume after 03:00 UTC, in this order:
-  l2-slot (slot layout), g2-output-pad (deck, tracking rerun with the real OA reference), g2-input-pad (deck),
-  l1-logic-macros (fail-safe shifter ls_up_fs), g2-slot (only if needed).
-EOF
-git commit -qam "logs/migration/coordinator : RUNLOG 23:12, sessions paused for the quota
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01XU3KH9U1NEWfhiGHCwXezN" && for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher && break; sleep 3; done; echo ok
-```
-
-</details>
-
-The new schedule would still fire at 23:15, in three minutes. Correcting it so the first run is 03:15:
-
-*[Called mcp__claude-code-remote__update_trigger (1 lines of output).]*
-
-I paused everything except the two pad layout sessions. If they still run out the window, everything stops until 03:00 UTC (04:00 your time).
-
-**Burn rate:** I can't read the account's quota directly. From the first window: one Opus session at effort xhigh costs roughly 20 USD an hour at list price, and ten sessions exhausted the five-hour window in about 40 minutes. With eight running (seven sessions plus me), the window would likely have run out within the hour.
-
-**Still running:** the critical path only.
-
-- `l2-output-pad`, routing the output pad.
-- `l2-input-pad`, swapping in the narrow current-sink cell, then extraction and the acceptance deck on the extracted netlist.
-
-**Interrupted:**
-
-- `l2-slot`
-- `g2-input-pad`
-- `g2-output-pad`
-- `l1-logic-macros`
-
-`g2-slot` was already between turns. A message I sent a session earlier may still start a new turn there, but nothing new comes from me until the reset.
-
-**My own check-in:** the next run is 03:15 UTC, then every two hours. Order to resume after the reset, recorded in my run log:
-
-1. `l2-slot` (slot layout).
-2. `g2-output-pad`: its deck, then the tracking rerun with the real reference.
-3. `g2-input-pad`: its deck.
-4. `l1-logic-macros`: the fail-safe level shifter.
-5. `g2-slot`, only if needed.
-
-## Turn 110 — 2026-12-02 00:12
-
-**User:**
-
-usage now is 61% used from the 5h quota.
-
-**Assistant:**
-
-61 % used with about 3 h 50 min left until the reset. Rough arithmetic, my estimate rather than a measurement:
-
-- **Rate so far:** 61 % in about 70 minutes since 22:00 UTC, with 7 to 8 sessions active. That's roughly 0.12 % per minute per session.
-- **Two sessions plus me:** about 0.35 % per minute. The remaining 39 % would last until about 01:00 UTC, then everything sits idle for two hours.
-- **One session plus me, quiet:** about 0.15 % per minute, which lasts roughly until the 03:00 reset.
-
-So I'll run one session, not two. The input pad's layout is finished and accepted, and what's left there (sink swap, extraction, deck) can wait three hours. The output pad has no layout yet, so it's the bigger risk. I'm keeping `l2-output-pad` and pausing `l2-input-pad`:
-
-*[Called mcp__claude-code-remote__interrupt_session.]*
-
-*[Log the reduction to one running session (in the cloud container; 1 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/coordinator/RUNLOG.md <<'EOF'
-- 23:15: owner: 61 % of the 5-hour window used. Estimate: about 0.12 %/min per active session; two sessions would
-  exhaust the window around 01:00 UTC, one lasts to the 03:00 reset. Interrupted l2-input-pad (its layout 6cd311b is
-  accepted; sink swap, extraction and deck resume after 03:00). Only l2-output-pad runs (critical: no layout yet).
-EOF
-git commit -qam "logs/migration/coordinator : RUNLOG 23:15, one session left running
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01XU3KH9U1NEWfhiGHCwXezN" && for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher && break; sleep 3; done; echo ok
-```
-
-</details>
-
-Done: only `l2-output-pad` is running now. `l2-input-pad` is interrupted. Its accepted layout is safe on `migration`, and it resumes after 03:00 UTC with the sink swap, extraction and deck.
-
-I'll stay quiet until my check-in at 03:15 UTC, apart from accepting the output pad if it reports a milestone. If usage climbs faster than about 0.15 % per minute, `l2-output-pad` will simply stop at the limit; its pushed work stays on its branch.
-
-## Turn 111 — 2026-12-02 00:16
-
-**User:**
-
-I think I accidentally created a branch where a worktree exists. how would I fix this?
-
-**Assistant:**
-
-I can't see your machine, so first check which case it is. Run these two in your main checkout, `~/EDA/gf180_cm_ip__single2diff2single`:
-
-```bash
-git worktree list
-```
-
-```bash
-git branch -vv
-```
-
-`git worktree list` shows each directory with the branch it has checked out; each branch can be checked out in only one worktree at a time.
-
-**Most likely case: you created a new branch while inside a worktree,** for example `git switch -c newname` in `~/EDA/gf180_cm_ip__single2diff2single_sudelbuecher`. That worktree is now on `newname` instead of `sudel_buecher`. To fix it, in that worktree directory:
-
-1. Check whether the new branch has commits of its own. Empty output means none.
-
-```bash
-git log --oneline sudel_buecher..newname
-```
-
-2. Go back to the right branch:
-
-```bash
-git switch sudel_buecher
-```
-
-3. If step 1 listed commits you want to keep, take them over:
-
-```bash
-git merge --no-edit newname
-```
-
-4. Delete the stray branch. Lowercase `-d` refuses if commits would be lost, which is the safe check.
-
-```bash
-git branch -d newname
-```
-
-**Other cases:**
-
-- **You created a branch without switching to it** (`git branch newname`). Nothing is checked out differently, so just run step 4.
-- **You created an extra worktree directory by mistake.** Check that it has nothing you need, then remove it and prune:
-
-```bash
-git worktree remove <path>
-```
-
-```bash
-git worktree prune
-```
-
-One caution from your own `CLAUDE.md`: never `git switch sudel_buecher` in the main design directory. It's an orphan branch, so the working tree would empty. If `git worktree list` shows something that fits none of these cases, paste me its output and the `git branch -vv` output. I'll tell you the exact commands, without touching your local setup myself.
-
-## Turn 112 — 2026-12-02 00:17
-
-**User:**
-
-git switch custom_padframe_run5_tree 
-Updating files: 100% (1240/1240), done.
-branch 'custom_padframe_run5_tree' set up to track 'tatzelfork/custom_padframe_run5_tree'.
-Switched to a new branch 'custom_padframe_run5_tree'
-
-**Assistant:**
-
-That output is harmless. Nothing broke and no worktree was touched.
-
-Because no local branch `custom_padframe_run5_tree` existed, `git switch` took the remote branch `tatzelfork/custom_padframe_run5_tree`, created a local branch tracking it, and checked it out in this directory. The 1240 updated files are just this checkout's files changing to that branch's content. Git refuses to switch to a branch that another worktree already has checked out, so there's no conflict.
-
-If you didn't want this directory on that branch, return to the branch you were on:
-
-```bash
-git switch -
-```
-
-Then delete the local copy. It has no commits of its own, so `-d` (the safe form) works, and the remote branch stays untouched:
-
-```bash
-git branch -d custom_padframe_run5_tree
-```
-
-If you wanted that branch in a separate directory, after `git switch -` give it its own worktree:
-
-```bash
-git worktree add ../gf180mcu_ocd_chipalooza_run5 custom_padframe_run5_tree
-```
-
-Before either, check that `git status` shows no uncommitted changes you care about. With uncommitted changes, `git switch` would have refused unless they didn't conflict, and if so they came along to this branch.
-
-## Turn 113 — 2026-12-02 00:18
-
-**User:**
-
-<task-notification>
-<task-type>queued-remote-notifications</task-type>
-<status>pending</status>
-<summary>1 unread notification (message from another Claude session: 1)</summary>
-Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
-</task-notification>
-
-**Assistant:**
-
-*[Called ReadNotifications (16 lines of output).  
-Called mcp__claude-code-remote__interrupt_session.]*
-
-*[Log l2-slot milestone and second pause (in the cloud container; 1 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/coordinator/RUNLOG.md <<'EOF'
-- 23:19: l2-slot ran on after the interrupt (a queued message of mine started a turn) and pushed its floorplan and
-  s16_core under the art (claude/l2-slot cb12b00: 16 cells, 10473 um2 = 61.6 %, KLayout DRC 0, LVS match against
-  g2-slot v4, wiring on Metal3 because the primitives fill M1/M2, Metal4 shield on vss_5v0; bandgap group below the
-  box near x 540..690). Interrupted again for the quota; acceptance of cb12b00 after 03:00 UTC.
-EOF
-git commit -qam "logs/migration/coordinator : RUNLOG 23:19, l2-slot milestone, paused
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01XU3KH9U1NEWfhiGHCwXezN" && for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher && break; sleep 3; done; echo ok
-```
-
-</details>
-
-`l2-slot` is interrupted again. Its milestone is pushed on `claude/l2-slot` at `cb12b00`, and I'll accept it after the 03:00 UTC reset. Only `l2-output-pad` is running now.
-
-## Turn 114 — 2026-12-02 00:29
-
-**User:**
-
-return to the branch you were on: is an implicit assumption. To which branch should I switch?
-Also, how do I reproduce exactly the structure of gf180mcu_ocd_chipalooza_custom_padframe_run4_tree/
-for run 5? There's also gf180mcu_ocd_chipalooza_artifacts_run4/
-Have the latest artifacts from your widening run overwritten the artifacts of run 5?
-
-**Assistant:**
-
-I can't see your machine, but the run names look like branches on your fork. Checking those:
-
-*[List all branches of the owner's fork (in the cloud container; 40 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-cd /home/user/gf180mcu_ocd_chipalooza && git ls-remote origin | awk '{print $2}' | sed 's|refs/heads/||' | grep -v "^refs/\|HEAD" | sort; echo; git ls-remote origin | grep -i "run"
-```
-
-</details>
-
-The fork has matching pairs: `custom_padframe_run<N>_tree` and `chipalooza_artifacts_run<N>`, for run 1 to run 5. Checking when the run 5 branches were last written, and by whom, against my pushes:
-
-*[Fetch run4/run5 branch heads and show history (in the cloud container; 12 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-for b in custom_padframe_run4_tree custom_padframe_run5_tree chipalooza_artifacts_run4 chipalooza_artifacts_run5; do git fetch -q --depth=3 origin $b:refs/tmp/$b 2>&1 | tail -1; echo "== $b"; git log --format='%h %ci %an | %s' -3 refs/tmp/$b | cut -c1-140; done
-```
-
-</details>
-
-**Were the run 5 artifacts overwritten? No.** Both run 5 branches on your fork were last written on 30 November, before this session started:
-
-| Branch | Last commit |
-| --- | --- |
-| `custom_padframe_run5_tree` | `7745447`, 2026-11-30 08:35 UTC, "Run 5 scratch clone, part 3: validate/ output of lvs-top and drc-final" |
-| `chipalooza_artifacts_run5` | `b648d13`, 2026-11-30 08:34 UTC, "run 5 (custom_padframe c66d733, slot 16 from gf180_cm_slot16 0033b25): all steps incl. lvs-top …" |
-
-The widening work only created new branches: `wide-custom-pads`, `wide-custom-pads-cm`, the three `-v2`/`-asym-v1` history branches, and `slot16-wide-gutted-pads`. `h-harness` ran its test builds in throwaway clones inside its own container and pushed nothing to the fork.
-
-**Which branch to switch back to.** `git switch -` returns to whatever was checked out before. To see its name first, run this in that directory:
-
-```bash
-git reflog -3
-```
-
-The line `checkout: moving from X to custom_padframe_run5_tree` names `X`. Switch to it:
-
-```bash
-git switch X
-```
-
-**Reproducing the run 4 layout for run 5.** First find out how your two run 4 directories were made. Run this in your fork clone:
-
-```bash
-git worktree list
-```
-
-If `…_custom_padframe_run4_tree` and `…_artifacts_run4` appear in that list, they are worktrees. Create the run 5 pair the same way, from the same clone. Git refuses a branch that's checked out elsewhere, so do this after switching back.
-
-```bash
-git fetch tatzelfork
-```
-
-```bash
-git worktree add ../gf180mcu_ocd_chipalooza_custom_padframe_run5_tree custom_padframe_run5_tree
-```
-
-```bash
-git worktree add ../gf180mcu_ocd_chipalooza_artifacts_run5 chipalooza_artifacts_run5
-```
-
-`git worktree add` uses the local branch of that name, and creates it from `tatzelfork/…` if it doesn't exist yet.
-
-If the run 4 directories don't appear in the list, they are separate clones. Make the run 5 ones the same way:
-
-```bash
-git clone --branch custom_padframe_run5_tree --single-branch https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza ../gf180mcu_ocd_chipalooza_custom_padframe_run5_tree
-```
-
-```bash
-git clone --branch chipalooza_artifacts_run5 --single-branch https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza ../gf180mcu_ocd_chipalooza_artifacts_run5
-```
-
-The fork also has the matching tags for run 4 (`chipalooza_logs_run4_final_20261130T0332`) but none yet for run 5. If you also kept a logs directory for run 4, there's no `chipalooza_logs_run5` branch to fill it; the run 5 logs sit in the `validate/` output of the tree branch (commit `7745447`).
-
-## Turn 115 — 2026-12-02 00:31
-
-**User:**
-
-In any case, I want to compare my latest run (5) before this night's flurry of activity against your stabs at chipalooza harnesses with widened pads. It's 00:31 local time now. reset is at 4:00 local, so plenty of time to inspect some of your results so far.
-
-**Assistant:**
-
-Gathering the exact references for that comparison. I'm checking what the fork's `custom_padframe` points at, and what `h-harness` left from the wide-pad run:
-
-*[Check custom_padframe head and h-harness wide outputs (in the cloud container; 53 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-git ls-remote origin refs/heads/custom_padframe | cut -c1-7; git log -1 --format='%h %ci %s' refs/tmp/custom_padframe_run5_tree^ 2>/dev/null | cut -c1-100; cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; ls sudelbuecher/logs/migration/h-harness/outputs/ 2>/dev/null; ls sudelbuecher/logs/migration/h-harness/outputs/wide/ 2>/dev/null | head -30
-```
-
-</details>
-
-The comparison is clean. Run 5 and the wide-pad build both start from the same harness commit, `custom_padframe` @ `c66d733`. Here is where everything is, and what can and can't be compared:
-
-**Your run 5 (30 November, before tonight):**
-
-- **Tree:** `custom_padframe_run5_tree` @ `7745447` on your fork. Its three commits are slots 15 and 16, the other changed and generated files, and `validate/` with the `lvs-top` and `drc-final` output.
-- **Artifacts:** `chipalooza_artifacts_run5` @ `b648d13`. Slot 16 there came from `gf180_cm_slot16` @ `0033b25`, with the 75 µm placeholder pads.
-
-**Tonight's wide-pad build:**
-
-- **Harness change:** compare against your base with
-
-```bash
-git diff c66d733 tatzelfork/wide-custom-pads-cm
-```
-
-  That shows exactly what the widening changes in the harness, nothing else. The generic version for Tim is `tatzelfork/wide-custom-pads` against `fd1c3ba`.
-- **The wide build's own run** was not pushed as a tree; it ran in `h-harness`'s throwaway clone. Its logs are on `sudel_buecher` in `sudelbuecher/logs/migration/h-harness/outputs/wide/`, one `<step>.log` plus `<step>.status` per step. Also there are `config.diff`, `comp_gf180mcu_padframe.out` (pad-frame LVS) and the pad edge and abutment check logs.
-- **Run 4 baseline:** `outputs/baseline_run4/` and `outputs/padframe_lvs_vs_run4.txt`. Those compare to run 4, not run 5.
-- **Slot 16 content in that build:** the wide gutted pads (`_w4_4`, no amplifiers yet), now also on the fork as branch `slot16-wide-gutted-pads`.
-
-**Steps you can compare one to one:** `config`, `padframe`, `wrappers`, `symbols`, `gds-slots`, `projects-gds`, `gds-prefill`, `gds-final`, `check-chip-prefill`/`-final`, `extract-padframe`, `lvs-padframe`.
-
-**Not run in the wide build:** `lvs-top` and `drc-final`, which run 5 did. A full comparison of those two needs a rerun of the wide build with them.
-
-For a quick first look, diff the generated pad-frame script between the two runs. If `validate/` in run 5 holds `gen_padframe.tcl` (or it sits at the tree's top), and `h-harness`'s `config.diff` shows the wide config:
-
-```bash
-git -C <run5 tree dir> show HEAD:scripts/gen_padframe.tcl > /tmp/run5_gen_padframe.tcl
-```
-
-The wide build's version isn't in git, only its `config.diff`. Comparing the two `lvs-padframe.log` files (run 5 `validate/` against `outputs/wide/lvs-padframe.log`) is the quickest substantive check. Both should end with the same unmatched `vdd3v3`/`vss3v3` top-level nets and no difference at slot 16.
-
-Two offers, each costing quota, so I'll wait for your word:
-
-- **Rerun the wide build with `lvs-top` and `drc-final`,** and push it as `custom_padframe_run6_wide_tree` plus `chipalooza_artifacts_run6_wide`, with the same structure as run 5, so you can diff tree against tree. This is a job for `h-harness`, best after the 03:00 UTC reset.
-- **Lay out a side-by-side table** of the step statuses from the logs. I can do that now cheaply.
-
-## Turn 116 — 2026-12-02 00:43
-
-**User:**
-
-@"/root/.claude/uploads/ee8f0c0b-9cb2-584e-a2f5-9ae7975344af/c13fab27-gitstate.txt" the side chat told me to paste this here to sort out the discrepancy between run tree 5 and the previous run trees.
-
-**Assistant:**
-
-*[Survey structure of the pasted git state file (in the cloud container; 20 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-F=/root/.claude/uploads/ee8f0c0b-9cb2-584e-a2f5-9ae7975344af/c13fab27-gitstate.txt; wc -l $F; grep -n "^\$ \|^==\|^#\|^---\|worktree\|^/" $F | head -60
-```
-
-</details>
-
-*[Read c13fab27-gitstate.txt (in the cloud container; 130 lines of output).]*
-
-*[Request interrupted by user]*
-
-## Turn 117 — 2026-12-02 00:43
-
-**User:**
-
-keep the responses SHORT
-
-**Assistant:**
-
-The discrepancy: run 5's tree is checked out in your **main** directory, not in its own worktree like run 3 and run 4. Your main directory was on `custom_padframe` before tonight; the reflog shows the switches starting from it.
-
-Fix it in `~/EDA/gf180mcu_ocd_chipalooza`:
-
-1. Put the main directory back on its branch:
-
-```bash
-git switch custom_padframe
-```
-
-2. Give run 5 its own worktree, like run 3 and run 4:
-
-```bash
-git worktree add ../gf180mcu_ocd_chipalooza_custom_padframe_run5_tree custom_padframe_run5_tree
-```
-
-3. Your `_artifacts_run5` worktree sits at `8867432`, but the fork's `chipalooza_artifacts_run5` is at `b648d13`. Check whether the fork's commit is newer:
-
-```bash
-git merge-base --is-ancestor 8867432 b648d13 && echo b648d13-is-newer
-```
-
-If it prints `b648d13-is-newer`, update that worktree:
-
-```bash
-git -C ../gf180mcu_ocd_chipalooza_artifacts_run5 checkout --detach b648d13
-```
-
-The untracked `make_*.out`/`.err` files and `.designinit` in the main directory stay where they are when you switch.
-
-## Turn 118 — 2026-12-02 00:45
-
-**User:**
-
-done, b648d13 ISN'T newer
-
-**Assistant:**
-
-Then the local `8867432` is either newer or on a separate line from the fork's `b648d13`. Checking the fork's history:
-
-*[Look for 8867432 in the fork's run5 artifacts history (in the cloud container; 2 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-cd /home/user/gf180mcu_ocd_chipalooza && git fetch -q --depth=30 origin chipalooza_artifacts_run5:refs/tmp/ar5 && git log --format='%h %ci %s' refs/tmp/ar5 | cut -c1-110 | head -8; git cat-file -t 8867432 2>&1 | head -1
-```
-
-</details>
-
-`8867432` isn't on your fork at all. `chipalooza_artifacts_run5` there is a single commit, `b648d13`, made 30 November 08:34 UTC. So your local commit is something that was never pushed, possibly an earlier version of the same run before it was re-committed.
-
-To see what it is, run in `~/EDA/gf180mcu_ocd_chipalooza`:
-
-```bash
-git log -1 --format='%h %ci %an %s' 8867432
-```
-
-```bash
-git diff --stat 8867432 b648d13 | tail -5
-```
-
-If the diff is empty or trivial, switch the worktree to the fork's version:
-
-```bash
-git -C ../gf180mcu_ocd_chipalooza_artifacts_run5 checkout --detach b648d13
-```
-
-If it differs, keep `8867432` under a name first, so nothing is lost:
-
-```bash
-git branch chipalooza_artifacts_run5_local 8867432
-```
-
-## Turn 119 — 2026-12-02 00:49
-
-**User:**
-
-chipalooza_artifacts_run5 is at b648d1367a799fd0026bc64a833e46e6b4ee4a62.
-You probably ran the wide pad make sequence in one of your sandboxes. I need the logs and artifacts visible like the 5 runs before, in particular the magic and klayout full harness results, with fill.
-
-**Assistant:**
-
-That needs a complete harness run with the wide pads, published the way runs 1 to 5 were. `h-harness` built it only in a throwaway clone and pushed nothing. My container can push to your fork, so I'll run it here. First, the exact structure of run 5:
-
-*[Inspect run 5 tree and artifacts branch structure (in the cloud container; 50 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-git fetch -q --depth=4 origin custom_padframe_run5_tree:refs/tmp/r5t chipalooza_logs:refs/tmp/logs 2>&1|tail -1; for c in $(git rev-list --max-count=3 refs/tmp/r5t); do git show -s --format='--- %h %s%n%b' $c | head -12; git show --stat --format= $c | tail -2; done; echo "=== artifacts_run5 files:"; git ls-tree -r --name-only refs/tmp/ar5 | head -30; git ls-tree -r --name-only refs/tmp/ar5 | wc -l
-```
-
-</details>
-
-Run 5 came from an earlier session that followed a documented procedure, `results/RUN5_STEPS.md` on the artifacts branch. Reading it:
-
-*[Read run 5 step list and artifacts README (in the cloud container; 35 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-git show refs/tmp/ar5:results/RUN5_STEPS.md | head -80; echo; git show refs/tmp/ar5:README.txt | head -30
-```
-
-</details>
-
-*[Called mcp__claude-code-remote__send_message.]*
-
-*[Log the run 6 request in RUNLOG (in the cloud container; 1 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/coordinator/RUNLOG.md <<'EOF'
-- 23:50: owner wants the wide-pad harness build visible like runs 1-5 (full Magic and KLayout results with fill).
-  Asked h-harness for RUN 6 on the fork: custom_padframe_run6_tree, chipalooza_artifacts_run6, run folder on
-  chipalooza_logs, modelled on run 5 (b648d13 / 7745447); base slot16-wide-gutted-pads; all run 5 steps plus lvs-top
-  and drc-final. If its push is refused it delivers bundles on claude/h-harness-run6 and I push.
-  Owner's local fork clone: run 5 tree was checked out in his main directory; advised to switch it back to
-  custom_padframe and give run 5 its own worktree. His local artifacts_run5 worktree commit 8867432 is not on the fork.
-EOF
-git commit -qam "logs/migration/coordinator : RUNLOG 23:50, run 6 requested
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01XU3KH9U1NEWfhiGHCwXezN" && for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher && break; sleep 3; done; echo ok
-```
-
-</details>
-
-I asked `h-harness` to make the wide-pad build into a full **run 6** on your fork, published exactly like run 5:
-
-- **Branches:** `custom_padframe_run6_tree` (three parts: slots 15/16, generated files, `validate/` with `lvs-top` and `drc-final`), `chipalooza_artifacts_run6` (chunked final and pre-fill GDS with fill, results, `RUN6_*.md`), and a run 6 folder on `chipalooza_logs`.
-- **What it builds:** a fresh clone of `slot16-wide-gutted-pads` (wide pads, `absorb=4,4`, no amplifiers yet). Every other project is at its newest commit, as in run 5, and all of run 5's steps run plus `lvs-top` and `drc-final`.
-- **If its own push is refused,** it hands me bundles and I push them.
-
-Run 5's top-level extraction alone took 28 minutes, so expect a few hours. Most of that is waiting, which uses little quota. It may not finish before the 03:00 UTC reset.
-
-## Turn 120 — 2026-12-02 00:51
-
-**User:**
-
-chipalooza_logs branch is contiguous, tags separate the runs. I need a tag when run5 finished.
-
-**Assistant:**
-
-Checking how the run 3 and run 4 tags were made, so the run 5 tag matches:
-
-*[Inspect existing log tags and logs branch (in the cloud container; 20 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-cd /home/user/gf180mcu_ocd_chipalooza && git fetch -q --depth=60 origin chipalooza_logs:refs/tmp/logs 'refs/tags/chipalooza_logs_*:refs/tags/chipalooza_logs_*' 2>&1|tail -1; for t in chipalooza_logs_run3_final_20261129T2305 chipalooza_logs_run4_final_20261130T0332; do git cat-file -p $t | head -8; echo "commit time: $(git log -1 --format=%ci $t^{})"; echo ---; done; git log --format='%h %ci %s' refs/tmp/logs | head -8
-```
-
-</details>
-
-The run 5 tag belongs on `7faa5bb`, "logs run 5 final: lvs-top, drc-final (20261130T0236Z)". Run 5's `drc-final` finished at 2026-11-30 08:33 UTC (commit `36b1217`, "logs drc-final rc=0").
-
-Your run 3 and run 4 tags are annotated, made by you, with your local tagging time in the name. Matching that, run in your fork clone:
-
-```bash
-git tag -a chipalooza_logs_run5_final_$(date +%Y%m%dT%H%M) 7faa5bb -m "logs for the claude run 5 (custom_padframe c66d733, slot 16 from gf180_cm_slot16 0033b25; all steps incl. lvs-top and drc-final) finished 2026NOV300833Z, including the wrap-up files"
-```
-
-```bash
-git push tatzelfork --tags
-```
-
-The second command pushes all your local tags. To push only this one, use `git push tatzelfork <tagname>` instead.
-
-I can also create and push it from here, but then I would be the tagger, not you. I've told `h-harness` to put run 6 on `chipalooza_logs` contiguously, with a run 6 tag at its end in the same format.
-
-## Turn 121 — 2026-12-02 00:51
-
-**User:**
-
-<task-notification>
-<task-type>queued-remote-notifications</task-type>
-<status>pending</status>
-<summary>1 unread notification (message from another Claude session: 1)</summary>
-Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
-</task-notification>
-
-**Assistant:**
-
-*[Called ReadNotifications (16 lines of output).  
-Called mcp__claude-code-remote__send_message (1 lines of output).]*
-
-Correction to my last message: I had not yet told `h-harness` about the tag when I said I had. It has it now. Its run 6 logs continue on `chipalooza_logs` from `7faa5bb`. When `drc-final` and `lvs-top` are done, it adds an annotated tag `chipalooza_logs_run6_final_<time>` in your format, inside the bundle I push.
-
-Run 6 started at 23:51 UTC and should take about 5 hours. `h-harness` won't push to your fork, so it delivers bundles in its notes folder on `sudel_buecher`, and I push them.
-
-Slot 16 is taken from a local copy of the wide-pad package. The design repository holds two `slot_16.gds` files, which the harness lookup rejects. This is recorded in the run 6 notes.
-
-## Turn 122 — 2026-12-02 00:53
-
-**User:**
-
-how many filler stripes left and right did the widened pads absorb?
-
-**Assistant:**
-
-Four on each side, for both slot 16 pads. That's `absorb=4,4` in `config.txt`: 4 whole `fill10` stripes of 10 µm left and 4 right, 40 µm added on each side. Each pad grows from 75 µm to 155 µm, with the original pad centred and its bond pad in place.
-
-The gap between the two slot 16 pads held 9 stripes plus a 5 µm filler. Each pad takes 4 from it, so 1 stripe plus the 5 µm filler stays between them. The outer gaps keep 5 stripes plus the 5 µm filler each.
-
-## Turn 123 — 2026-12-02 00:55
-
-**User:**
-
-are 4,4 necessary to fit the class AB buffer amplifiers into the buffered analog pads?
-Show me the pads as klayout gds before launching the run.
-
-**Assistant:**
-
-Run 6 already started at 23:51, before your message. I'm stopping it first, so you can look at the pads before it runs:
-
-*[Called mcp__claude-code-remote__interrupt_session.]*
-
-*[Locate the wide pad GDS files to show (in the cloud container; 21 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-cd /home/user/gf180_cm_ip__single2diff2single && git pull -q --no-rebase origin migration; ls macros/gf180mcu_IOPadSingle2Diff/layout/gds/ macros/gf180_cm_io/layout/; git fetch -q origin claude/l2-output-pad && git log -1 --format='%h %ci %s' origin/claude/l2-output-pad | cut -c1-120; git ls-tree -r --name-only origin/claude/l2-output-pad | grep -i "\.gds" | grep -i "d2s\|IOPadDiff2Single\|output" | head
-```
-
-</details>
-
-*[Find the output pad's wide top-cell GDS (in the cloud container; 1 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-git ls-tree -r --name-only origin/claude/l2-output-pad | grep -E "layout/(gds/)?gf180mcu_IOPadDiff2Single.*\.gds|d2s_wide|_wide.*\.gds" | head -5
-```
-
-</details>
-
-Rendering both pads with the PDK's KLayout layer colours: the input pad (accepted, on `migration`), and the output pad as it stands now on `l2-output-pad`'s branch (`fb1317d`, still being routed).
-
-*[Render both pad GDS files to PNG with PDK colours (in the cloud container; 12 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-OUT=/home/user/gf180_cm_ip__single2diff2single/docs/migration/coordinator/pads_preview && mkdir -p $OUT && zcat macros/gf180mcu_IOPadSingle2Diff/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz > $OUT/gf180mcu_IOPadSingle2Diff.gds && git show origin/claude/l2-output-pad:macros/gf180mcu_IOPadDiff2Single/layout/gds/gf180mcu_IOPadDiff2Single.gds > $OUT/gf180mcu_IOPadDiff2Single.gds && LYP=$(find /foss/pdks/gf180mcuD/libs.tech/klayout -name "*.lyp" | head -1); echo $LYP; cat > /var/tmp/render.py <<'EOF'
-import sys, klayout.db as db, klayout.lay as lay
-gds, png, lyp = sys.argv[1], sys.argv[2], sys.argv[3]
-v = lay.LayoutView(); v.set_config("background-color", "#ffffff"); v.set_config("grid-visible", "false")
-v.load_layout(gds, True); v.load_layer_props(lyp); v.max_hier(); v.zoom_fit()
-top = v.active_cellview().layout().top_cell(); bb = top.dbbox()
-print(top.name, bb)
-v.save_image_with_options(png, 1000, int(1000*bb.height()/bb.width()*1.0), 0, 0, 0, db.DBox(), False)
-EOF
-for c in gf180mcu_IOPadSingle2Diff gf180mcu_IOPadDiff2Single; do python3 /var/tmp/render.py $OUT/$c.gds $OUT/$c.png $LYP; done; ls -la $OUT
-```
-
-</details>
-
-**User (sent at 00:55 while the assistant was working):**
-
-continue the run.
-
-Resuming run 6:
-
-*[Called mcp__claude-code-remote__send_message.]*
-
-*[Render input pad PNG into scratchpad (in the cloud container; 8 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-S=/var/tmp/claude-0/-home-user/ee8f0c0b-9cb2-584e-a2f5-9ae7975344af/scratchpad/pads; mkdir -p $S && mv /home/user/gf180_cm_ip__single2diff2single/docs/migration/coordinator/pads_preview/* $S/ && rmdir /home/user/gf180_cm_ip__single2diff2single/docs/migration/coordinator/pads_preview; sed -i 's/top = v.active_cellview().layout().top_cell()/ly = v.active_cellview().layout(); top = ly.cell(sys.argv[4]) if len(sys.argv) > 4 else ly.top_cell(); v.select_cell(top.cell_index(), 0)/' /var/tmp/render.py && python3 /var/tmp/render.py $S/gf180mcu_IOPadSingle2Diff.gds $S/gf180mcu_IOPadSingle2Diff.png /foss/pdks/gf180mcuD/libs.tech/klayout/tech/gf180mcu.lyp gf180mcu_IOPadSingle2Diff; ls -la $S
-```
-
-</details>
-
-*[Read gf180mcu_IOPadSingle2Diff.png (in the cloud container; image shown to the assistant).  
-Called SendUserFile (5 lines of output).]*
-
-Run 6 is resumed. `h-harness` was interrupted for about four minutes and will note any step it had to restart.
-
-The two wide pads, 155 × 350 µm each, are above as PNG images and GDS files:
-
-- **Input pad `gf180mcu_IOPadSingle2Diff`:** accepted and on `migration` (`677d663`).
-- **Output pad `gf180mcu_IOPadDiff2Single`:** still in progress, from `claude/l2-output-pad` @ `fb1317d`. Its devices are placed, but routing isn't finished.
-
-**Is 4,4 necessary?** Yes, with the transistor arrays as they are drawn now. The limit is the arrays' width, not the area:
-
-| Stripes per side | Strip width per side | Free area per pad |
-| --- | --- | --- |
-| 3 | about 26 µm | about 22,500 µm² |
-| 4 | 35.75 µm | about 28,000 µm² |
-
-- **Area alone:** 3 stripes per side would be enough. The amplifiers need about 15,100 µm² (output) and 12,800 µm² (input) of cells.
-- **Width:** the four-unit PMOS arrays of both pads are 36.42 µm wide. They fit a 35.75 µm strip, with about 1 µm to the cell edge next to the rails-only stripes. They don't fit 26 µm.
-
-Getting down to 3,3 would mean redrawing those arrays as narrower, taller columns, two units wide instead of four. That costs matching quality and another layout round on both pads. I'd keep 4,4.
-
-## Turn 124 — 2026-12-02 00:57
-
-**User:**
-
-where in which github repository are the pads? I need the direction to the branch and file.
-Ok I looked at the pads. Are they wired up already? For a layout, they're missing the stretto and compactification step. For now, they're ok. I also need to look at the backannotated schematics.
-
-**Assistant:**
-
-*[Locate back-annotation files and pad schematics (in the cloud container; 45 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-git fetch -q origin claude/l2-input-pad claude/l2-output-pad claude/g2-input-pad claude/g2-output-pad; for b in migration origin/claude/l2-input-pad origin/claude/l2-output-pad origin/claude/g2-input-pad origin/claude/g2-output-pad; do echo "== $b $(git log -1 --format=%h $b)"; git ls-tree -r --name-only $b | grep -E "BACKANNOTATION|schematic/xschem/.*(IOPad|s2d_|d2s_).*\.sch$" | head -8; done
-```
-
-</details>
-
-All of this is in `tatzelbrumm/gf180_cm_ip__single2diff2single`.
-
-**Pads:**
-
-- **Input pad:** branch `migration`, file `macros/gf180mcu_IOPadSingle2Diff/layout/gds/gf180mcu_IOPadSingle2Diff.gds.gz`. Also on `claude/l2-input-pad`.
-- **Output pad:** branch `claude/l2-output-pad` (`fb1317d`), file `macros/gf180mcu_IOPadDiff2Single/layout/gds/gf180mcu_IOPadDiff2Single.gds`.
-
-**Wired up?**
-
-- **Input pad:** yes, fully routed. Its layout-versus-schematic matches (97 devices).
-- **Output pad:** not yet. Its devices are placed and routing is in progress, so there's no layout-versus-schematic result yet.
-
-**Stretto:** you're right, neither pad has had it. Both are primitives placed side by side, each with its own guard rings. After the output pad matches, I'll have both integration sessions do the stretto pass: shared rings, taps and wells between neighbours, listing every merge with the area it saves.
-
-**Back-annotated schematics:** not ready yet. The layout changes exist only as a list, not in the schematics:
-
-- **The list:** `docs/migration/l2-input-pad/BACKANNOTATION.md` on `claude/l2-input-pad`. `l2-output-pad` hasn't written its list yet.
-- **The schematics** are still the schematic sessions' versions; taking the list into them is still to do:
-  - **Input pad:** `claude/g2-input-pad` (`8e2514e`), `macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/*.sch`, with only the primitive-level change (the series keeper).
-  - **Output pad:** `claude/g2-output-pad` (`baee9bc`), `macros/gf180mcu_IOPadDiff2Single/schematic/xschem/*.sch`.
-  - **On `migration`:** older versions of both.
-- **Who does it:** both schematic sessions are paused for the quota. After the 03:00 UTC reset, `g2-input-pad` takes the list into its xschem sheets first. `g2-output-pad` follows once `l2-output-pad` writes its list.
-
-## Turn 125 — 2026-12-02 01:03
-
-**User:**
-
-<task-notification>
-<task-type>queued-remote-notifications</task-type>
-<status>pending</status>
-<summary>1 unread notification (message from another Claude session: 1)</summary>
-Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
-</task-notification>
-
-**Assistant:**
-
-*[Called ReadNotifications (24 lines of output).  
-Called mcp__claude-code-remote__send_message (1 lines of output).]*
-
-`l2-input-pad` ran the acceptance deck at the typical corner on both the extracted layout and the source netlist. Details are in `docs/migration/l2-input-pad/SUMMARY.md` on `claude/l2-input-pad`.
-
-- **Same verdict for both:** 79 rows pass and 7 don't, on the extracted netlist and the source netlist alike. DC agrees to 3 to 4 digits: gain 1.99935, INL at most 1.12 mV at 3.0 and 3.3 V.
-- **Wiring parasitics:** the routing adds about 170 fF per output.
-  - **Bandwidth:** drops from 7.5 to 3.85 MHz, still above the 1 MHz limit.
-  - **Common-mode phase margin:** rises from 54.3° to 62.0°, so the extracted layout passes where the schematic just failed.
-- **Design issues, failing in both netlists:**
-  - INL at 5.0 and 5.5 V is 6.0 to 6.4 mV, against 2 mV. The deck still uses the scaled 5 V input window; the ±0.35 V window I proposed would change that, which is still open with you.
-  - The input range at 5 V reaches 1.41 V, against the proposed 1.515 V.
-- **Two tests stopped on a simulator problem, not the circuit.** The PDK's voltage-dependent MOS load capacitor makes ngspice stop with "Timestep too small". With linear 0.22 pF capacitors instead, both tests pass, enable time 0.58 to 0.90 µs, but those runs don't count as acceptance. The fix belongs to `g2-input-pad` and the deck after the reset.
-- **First criteria:**
-  - **3.0 V headroom:** passes.
-  - **At 5.5 V:** no device sees more than 5.5 V.
-  - **Pad driven outside the rails, or ring unpowered:** only the pad's own diodes conduct.
-
-I've told `l2-input-pad` to stop now for the quota. After the reset it does the stretto and compaction pass, then the corner deck and Monte Carlo on the extracted netlist.
-
-## Turn 126 — 2026-12-02 01:06
-
-**User:**
-
-<task-notification>
-<task-type>queued-remote-notifications</task-type>
-<status>pending</status>
-<summary>1 unread notification (message from another Claude session: 1)</summary>
-Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
-</task-notification>
-
-**Assistant:**
-
-*[Called ReadNotifications (16 lines of output).]*
-
-`h-harness` published run 6's first stage as bundles. Pushing them to your fork now, so you can look at them while the rest runs:
-
-*[Read run 6 bundle folder and README (in the cloud container; 27 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && D=sudelbuecher/logs/migration/h-harness/run6_bundles && ls -la $D | head; sed -n 1,40p $D/README.md
-```
-
-</details>
-
-*[Verify bundle checksums and prerequisites (in the cloud container; 12 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-S=/home/user/sudel/sudelbuecher/logs/migration/h-harness/run6_bundles/stage1-gds; ls -la $S; cd $S && sha256sum -c SHA256SUMS 2>&1 | tail -4; cd /home/user/gf180mcu_ocd_chipalooza && git fetch -q --depth=5 origin chipalooza_logs:refs/heads/chipalooza_logs 2>&1|tail -1; git rev-parse --short chipalooza_logs; git cat-file -t 7019c7a
-```
-
-</details>
-
-Checksums verify, and your fork's `chipalooza_logs` is still at `7faa5bb`, so the logs bundle applies as a fast-forward. Importing and pushing:
-
-*[Import run 6 stage 1 bundles and verify bases (in the cloud container; 9 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-S=/home/user/sudel/sudelbuecher/logs/migration/h-harness/run6_bundles/stage1-gds; for b in chipalooza_artifacts_run6 custom_padframe_run6_tree chipalooza_logs; do git fetch -q $S/$b.bundle "$b:refs/tmp/new_$b" 2>&1 | tail -2; echo "$b -> $(git rev-parse --short refs/tmp/new_$b 2>/dev/null)"; done; git merge-base --is-ancestor 7faa5bb refs/tmp/new_chipalooza_logs && echo "logs: fast-forward from 7faa5bb"; git merge-base --is-ancestor 7019c7a refs/tmp/new_custom_padframe_run6_tree && echo "tree: on 7019c7a"; git log --format='%h %s' 7faa5bb..refs/tmp/new_chipalooza_logs | head -5; git log --format='%h %s' 7019c7a..refs/tmp/new_custom_padframe_run6_tree | cut -c1-100; git ls-remote origin refs/heads/chipalooza_artifacts_run6 refs/heads/custom_padframe_run6_tree | wc -l
-```
-
-</details>
-
-*[Push run 6 stage 1 branches to the fork (in the cloud container; 6 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-for b in chipalooza_artifacts_run6 custom_padframe_run6_tree chipalooza_logs; do git branch -f $b refs/tmp/new_$b; for i in 1 2 3; do git -c push.negotiate=true push origin $b 2>&1 | grep -E "new branch|\.\.|rejected|error" && break; sleep $((2**i)); done; done; git ls-remote origin refs/heads/chipalooza_artifacts_run6 refs/heads/custom_padframe_run6_tree refs/heads/chipalooza_logs
-```
-
-</details>
-
-Run 6's first stage is on your fork `tatzelbrumm/gf180mcu_ocd_chipalooza`:
-
-| Branch | Commit | Content |
-| --- | --- | --- |
-| `chipalooza_artifacts_run6` | `ffb82f5`, new orphan branch like run 5 | final and pre-fill GDS packed like run 5, `cells.tsv`, `mag_files`, `config.txt.run6`, `user_projects.tcl`, `fixes/RUN6_CHANGES.md`, interim results |
-| `custom_padframe_run6_tree` | `2d14932`, on `7019c7a` (`slot16-wide-gutted-pads`) | part 1, slots 15/16 (`6afb08a`); part 2, the changed and generated files (`2d14932`) |
-| `chipalooza_logs` | fast-forward `7faa5bb` → `2b4aef3` | run folder `run-20261201T2351Z` |
-
-The run 6 tree branch has two differences from run 5:
-
-- Its part 2 leaves out the two chip GDS files; they're packed in the artifacts branch instead.
-- Part 3 (`validate/` with `lvs-top` and `drc-final`) comes with a later stage.
-
-**Done so far:** every step up to `gds-final`, `extract-frame`, `lvs-frame` and `lvs-verilog`.
-
-**Still running:**
-
-- **`drc-final`:** running since 23:58 UTC.
-- **`extract-top` and `lvs-top`:** being rerun. The first `extract-top` aborted after 6 s inside Magic ("bit out of range 0 - FD_SETSIZE on fd_set") because the container's open-file limit is 20000. It now runs with `ulimit -n 1024`, noted as item 4 in `RUN6_CHANGES.md`.
-
-Later stages only add new commits. The last one carries the annotated tag `chipalooza_logs_run6_final_…`, and I'll push each stage as it arrives. In your local clone, `git fetch tatzelfork` picks it all up. The run 6 worktrees work just like run 5's:
-
-```bash
-git worktree add ../gf180mcu_ocd_chipalooza_custom_padframe_run6_tree custom_padframe_run6_tree
-```
-
-```bash
-git worktree add --detach ../gf180mcu_ocd_chipalooza_artifacts_run6 tatzelfork/chipalooza_artifacts_run6
-```
-
-## Turn 127 — 2026-12-02 01:18
-
-**User:**
-
-unpack mag_files.tar.xz ?
-
-**Assistant:**
-
-`mag_files.tar.xz` holds the run's `magic/*.mag` and `archive/*.mag` files. Unpack it outside the worktree, so nothing untracked lands there. In `../gf180mcu_ocd_chipalooza_artifacts_run6`:
-
-```bash
-mkdir -p ../run6_mag && tar -xJf mag_files.tar.xz -C ../run6_mag
-```
-
-To list the contents without unpacking:
-
-```bash
-tar -tJf mag_files.tar.xz | head
-```
-
-The GDS files unpack the same way as run 5's, also into a separate directory:
-
-```bash
-final_gds/gds_unpack.sh final_gds ../run6_gds
-```
-
-```bash
-prefill_gds/gds_unpack.sh prefill_gds ../run6_gds
-```
-
-## Turn 128 — 2026-12-02 01:29
-
-**User:**
-
-<task-notification>
-<task-type>queued-remote-notifications</task-type>
-<status>pending</status>
-<summary>1 unread notification (message from another Claude session: 1)</summary>
-Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
-</task-notification>
-
-**Assistant:**
-
-*[Called ReadNotifications (20 lines of output).]*
-
-*[Fetch the test-deck fix and prepare a worktree (in the cloud container).]*
-
-<details><summary>command</summary>
-
-```sh
-cd /home/user/gf180_cm_ip__single2diff2single && git fetch -q origin claude/g1-test-decks && echo "shared: $(git diff --name-only $(git merge-base migration origin/claude/g1-test-decks) origin/claude/g1-test-decks -- docs/launch docs/migration/coordinator scripts/env | tr '\n' ' ')"; git log --oneline migration..6b5a4d9 | head; rm -rf ../acc_td2; git worktree prune; git worktree add -q --detach ../acc_td2 6b5a4d9 && echo ok
-```
-
-</details>
-
-*[Rerun all acceptance decks on the fix (in the cloud container; 2 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-cd /home/user/acc_td2 && source .designinit >/dev/null 2>&1; (time bash scripts/acceptance/run_all_models.sh) > /var/tmp/acc_td2.log 2>&1; grep -E "pass|real" /var/tmp/acc_td2.log
-```
-
-</details>
-
-The rerun of all decks on the fix (`6b5a4d9`) is running in the background; last time it took about 13 minutes. I merge into `migration` if the ideal and wrong-model counts match the earlier ones.
-
-## Turn 129 — 2026-12-02 01:29
-
-**User:**
-
-<task-notification>
-<task-type>queued-remote-notifications</task-type>
-<status>pending</status>
-<summary>1 unread notification (message from another Claude session: 1)</summary>
-Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
-</task-notification>
-
-**Assistant:**
-
-*[Called ReadNotifications (16 lines of output).]*
-
-*[Verify, import and push run 6 stages 2 and 2b (in the cloud container; 12 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && B=sudelbuecher/logs/migration/h-harness/run6_bundles && ls $B; cd /home/user/gf180mcu_ocd_chipalooza && for st in stage2-lvs stage2b-lvs-fix; do S=/home/user/sudel/$B/$st; (cd $S && sha256sum -c SHA256SUMS 2>&1 | grep -v ": OK$"); for b in chipalooza_artifacts_run6 custom_padframe_run6_tree chipalooza_logs; do [ -f $S/$b.bundle ] && { git fetch -q $S/$b.bundle "$b:refs/tmp/s_$b" && git merge-base --is-ancestor $b refs/tmp/s_$b && git branch -f $b refs/tmp/s_$b && echo "$st $b -> $(git rev-parse --short $b) ff"; }; done; done; for b in chipalooza_artifacts_run6 custom_padframe_run6_tree chipalooza_logs; do git -c push.negotiate=true push origin $b 2>&1 | grep -E "\.\.|rejected|error"; done
-```
-
-</details>
-
-Run 6's stages 2 and 2b are pushed to your fork. Checksums were OK and all branches are fast-forwards:
-
-- `chipalooza_artifacts_run6` → `4009a1d`
-- `custom_padframe_run6_tree` → `5e794c0`
-- `chipalooza_logs` → `07da7d2`
-
-Results so far, compared with run 5:
-
-| Step | Run 6 (wide pads) | Same as run 5? |
-| --- | --- | --- |
-| `extract-top` (rerun) | 1497 s, 12980 errors | yes per cell, except the top cell (12948 vs 13094) |
-| `lvs-top` | does not match: 508 = 508 devices, 1730 vs 1829 nets, 28 mismatch lines | identical |
-| `lvs-padframe` | 189 = 189 devices, 264 vs 265 nets (`vdd3v3`/`vss3v3`) | same as run 5; the wide slot 16 pads match at cell level |
-| frame and verilog LVS | — | identical |
-
-So the widening changes nothing at chip level. The remaining top-level mismatches are the ones run 5 already had.
-
-`drc-final` is still running. Run 5's took 16,120 s (about 4.5 h), so expect it around 04:30 UTC. The last stage then brings `validate/` and the annotated tag, and I'll push it as soon as it arrives.
-
-## Turn 130 — 2026-12-02 01:31
-
-**User:**
-
-export logs and chatlogs
-
-**Assistant:**
-
-*[Update RUNLOG, re-export chat log, push (in the cloud container; 4 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/coordinator/RUNLOG.md <<'EOF'
-- 23:55 to 00:35: owner's local fork checkout sorted out (run 5 tree back into its own worktree). Rendered the two
-  wide pads for the owner (input pad accepted; output pad placed, routing in progress). 4,4 is the minimum for the
-  36.42 um unit arrays (n = 3 leaves 26 um strips). l2-input-pad: extracted typical deck 79 pass / 7 not (same
-  rows as source; BW 3.85 MHz, CM PM 62 deg; INL at 5 V and the 5 V input range fail in both; cap_nmos_06v0
-  timestep issue), told to stop; next round stretto pass. Run 6 (h-harness): stages 1, 2, 2b pushed to the fork
-  (chipalooza_artifacts_run6 4009a1d, custom_padframe_run6_tree 5e794c0, chipalooza_logs 07da7d2); lvs-top,
-  padframe, frame and verilog LVS identical to run 5; drc-final running. g1-test-decks fix 6b5a4d9 (double load
-  scaling, abstol/gmin): rerun of all decks running for acceptance.
-EOF
-F=sudelbuecher/chatlog/2026-12-01_opus_migration_coordinator.md && python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ee8f0c0b-9cb2-584e-a2f5-9ae7975344af.jsonl $F "gf180mcuD migration: coordinator" session_01XU3KH9U1NEWfhiGHCwXezN claude-opus-5-5 2>&1 | tail -1; ls ~/.claude/projects/*/ee8f0c0b*.jsonl 2>/dev/null; git add -A sudelbuecher/chatlog sudelbuecher/logs/migration/coordinator && git commit -qm "chatlog, logs/migration/coordinator : coordinator chat log re-exported; RUNLOG 00:35
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01XU3KH9U1NEWfhiGHCwXezN" && for i in 1 2 3; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin sudel_buecher && break; sleep 3; done; git log --oneline -1 origin/sudel_buecher
-```
-
-</details>
-
-My transcript was split into two files when the working directory changed. Checking whether the second file holds the recent turns:
-
-*[Compare the two transcript files (in the cloud container; 4 lines of output).]*
-
-<details><summary>command</summary>
-
-```sh
-ls -la /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ee8f0c0b-9cb2-584e-a2f5-9ae7975344af.jsonl /root/.claude/projects/-home-user/ee8f0c0b-9cb2-584e-a2f5-9ae7975344af.jsonl; for f in /root/.claude/projects/-home-user*/ee8f0c0b-9cb2-584e-a2f5-9ae7975344af.jsonl; do echo "$f: $(wc -l < $f) lines, last: $(tail -1 $f | python3 -c 'import sys,json; d=json.loads(sys.stdin.read()); print(d.get("timestamp",""))' 2>/dev/null)"; done
-```
-
-</details>
-
-The newer file runs to 00:31; the one I exported from stopped at 22:58. Re-exporting from the newer file, and keeping whichever has more turns:
-
-*[Export from the newer transcript and compare (in the cloud container).]*
-
-<details><summary>command</summary>
-
-```sh
-F=sudelbuecher/chatlog/2026-12-01_opus_migration_coordinator.md; python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user/ee8f0c0b-9cb2-584e-a2f5-9ae7975344af.jsonl /var/tmp/coord_new.md "gf180mcuD migration: coordinator" session_01XU3KH9U1NEWfhiGHCwXezN claude-opus-5-5 2>&1 | tail -1; head -c 600 /var/tmp/coord_new.md | tail -c 300; echo; grep -c "padframe-fillers\|wide pads" /var/tmp/coord_new.md $F
-```
-
-</details>

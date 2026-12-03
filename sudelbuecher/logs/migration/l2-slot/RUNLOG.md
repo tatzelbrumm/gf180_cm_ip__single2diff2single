@@ -225,3 +225,136 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
 - As drawn: only the input amplifier fits near the west side (O1); compact re-layout: both fit by their pins (O5/O16;
   below aloisius_art after s16_ctrl compaction, O9). 28 mA path: no EM data in the PDK install, assumption stated.
   PADS_INTO_SLOT.md pushed 4ea00165; reported.
+
+## 2026-12-02 17:59 to 18:15 owner: s16_bg transistors "side by side, with abutted gates"
+
+- Request via the helper session (owner's own words checked in its transcript), then the owner in this session: hand
+  it down to the agents that drew the cells. Passed to l1-pmos-arrays (pmos_bg_mirror, pmos_bg_cascodes,
+  pmos_bg_leg_cascodes, start-up MS1A/MS1B) and l1-nmos-arrays (bg_npair_slot, bg_nsmall_slot), with my reading:
+  common-gate devices of one type and L stacked along their width on shared poly fingers.
+- l1-nmos-arrays delivered bg_npair_slot @ 69808bb (NA NB NB NA on one L 10 finger, 39.04 x 33.31 um, DRC/LVS clean).
+  Committed as WIP 54c47b31 (prims.py pin, s16_bg.py dummy W 40), not rebuilt. On hold since ~18:14 (owner reviewing
+  the L1 arrays); l1-pmos-arrays on hold at 3225e7f6 (cells not built).
+
+## 2026-12-02 19:09 to 19:40 control row from migration 2475ada6 (schematic is master)
+
+- s16_ls5 = std_inv_2 + level_shift_5v (wired inverted) + hv_inv_1; 58 glue cells (macros/glue @ 2475ada6, identical
+  to be8e28c). Keeper room per shifter: 58 x 8 um east of the output inverter, router Metal1 / Metal2 blocked there
+  (new KEEPOUT in s16_core.py). s16_ctrl routed in 3 attempts (3 min each): DRC 743 rules 0, Magic DRC 0, LVS match,
+  reference = migration's netlist (EQUIV MATCH).
+- slot_16 routed in 7 attempts (2 min each; west nets oscillated between outp / en_3v3_b and outn / en_3v3, the new
+  block put outn / outp on adjacent tracks); a fixed-port fallback build (CTRL_LEFT_FIXED) was started and stopped,
+  not needed. DRC 743 rules 0; full deck fill / density only (DCF.1a 36, was 18); box PASS; LVS comparison MATCH;
+  s16_analog match; lvs_equiv_all slot / ctrl MATCH, N1..N5 MISMATCH; pad pins PASS. SUMMARY row 18.
+- Intermediate routing states were committed because a stop hook asks for a clean tree at every turn end; each says
+  "not verified". Final: claude/l2-slot 8ad7645a.
+
+- 19:35 coordinator: accepted by rerun and merged into migration; s16_bg stays on hold; standing by.
+
+## 2026-12-03 00:10 to 00:15 s16_core repartition, phase 1 (owner via coordinator; task migration 847e50f6)
+
+- Sheets netlisted with g2-slot's xs.py from a migration worktree (oa_core_pd, bias_dist_pd, bg_core_pd, pad_ref_rb +
+  4 sub-sheets, slot_16); compared device by device with s16_core_ref.py and the primitives' netlists
+  (scripts/l2_slot/s16_core_partition.py).
+- Result: 48 sheet devices in s16_core, all with the sheet's size and nets; 7 of 16 primitives mix sheets (the
+  "mess"); bias_dist_pd's 8 BG-leg devices and RVCM sit in s16_bg, bypass caps at slot level; 2 sheet dummies not
+  drawn, 3 drawn otherwise; 8 layout-only dummy groups + SPG listed.
+- Proposal: one cell per sheet (pad_ref_rb as its 4 sub-sheet cells, bypass_rb outside the box); BG legs and RVCM
+  into the box (~75 % of the box); two owner decisions (BG legs leave PA/PB's array; OA mirror split, abutted).
+  docs/migration/l2-slot/S16_CORE_PARTITION.md, claude/l2-slot f92fa16a. Reported; phase 2 waits for acceptance.
+
+## 2026-12-03 00:17 to 00:25 phase 1 amendments (owner): primitive-to-schematic map, MOSFET primitive inventory
+
+- Map (task item 5): prim_sheet_map.py; 11 annotated sheet exports (xschem, boxes + labels per primitive) and tables
+  with xschem positions and finger / row / slot indices from the primitives' JSON; sheets on migration eec51b5e
+  re-netlisted: check_sheets.py 13 sheets, 0 mismatches. PRIM_SHEET_MAP.md, 95f2e4e9; sent to the coordinator.
+- Inventory (task item 4): S16_CORE_PARTITION.md section 7: per sheet the matched groups; 15 new primitive cells
+  (10 PMOS, 5 NMOS), the fitting cells, the 8 mixed cells to retire; decision 3 (BT / BP and SF / NI cross-sheet
+  copies). d4fb62f9. (The earlier entry's end time corrected: phase 1 items 1 to 3 took 00:10 to 00:15.)
+
+## 2026-12-03 00:25 to 00:32 primitive frames: IHP style and per-sheet frame list (owner via coordinator)
+
+- Phase 1 accepted (coordinator ACCEPTANCE, migration 2d6e775c). New: primitives as dashed frames on the sheets (IHP
+  style), drawn after decisions 1 / 2; now only the frame list.
+- IHP style read from tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single (public, read-only clone; claude/c4-replica-bias
+  oa_core_pd.sch etc.): `P 10 5 ... {dash=6}` + `T {[X] ...} ... 0.3 0.3 {layer=10}`; frames there are function groups
+  and, once, a layout cell ([S] input slices (bdp_slice)).
+- frame_list.py: 35 frames for the recommended options; 13 not adjacent on the sheets (bias_dist_pd drawn leg by leg,
+  OA and BG columns interleaved; split frames or owner moves devices); previews render/<sheet>_frames.png (temporary
+  copies). S16_CORE_PARTITION.md section 8, b4401cec / 0f4de7b4.
+
+## 2026-12-03 00:52 to 01:14 primitive re-layout of the l2-slot cells (owner's remarks, migration 46ba5808)
+
+- Task: docs/launch/PRIMITIVE_RELAYOUT_TASK.md. Same devices / W / L / nf / nets, cell names and ports kept; per cell
+  KLayout DRC + LVS, negative test, Magic DRC, netgen; renders whole + zoom; no s16_core / s16_bg rebuild until the
+  coordinator accepts the L1 cells. Generator scripts/l2_slot/relayout_prims.py, outputs macros/l2_slot_primitives/.
+- Drawn again, all checks pass: l2s_su_oa 107.30 x 6.72 -> 54.42 x 7.20 (1e83197d; the user: "much better now"),
+  nsw_rb_slot 11.16 x 10.23 -> 6.54 x 5.28 without a guard ring (e9d61b47; negative pair en / en_b, as vcm / vref
+  is interchangeable), l2s_tgp 6.22 x 5.94 -> 4.78 x 4.48 and l2s_tsn 5.64 x 7.53 -> 3.50 x 3.68 as simple
+  transistors (7143a0ec), bg_nsmall_slot 12.26 x 18.33 -> 8.44 x 12.68 by stretto (c0ccb995).
+- Broken up (bebbf7d5): oa_nsmall_slot and pmos_slot_switches into five generic simple transistors (l2s_n_w10l1,
+  l2s_n_w1l1, l2s_n_w0p5l2, l2s_p_w4l1, l2s_p_w1l1; all checks pass) and group previews with a joined tap strip
+  (KLayout DRC 0): 15.00 x 12.68 (was 14.58 x 19.23) and 33.46 x 7.48 (was 24.70 x 9.32, +9 % area in one row).
+  The NMOS preview's joined strip sat 0.16 um low (implant offset), corrected before the commit.
+- capb_cb (833c8481): PDK model area-only (sm141064.spice:39070), so W x L = 144 um2 keeps C; variants from the
+  passives generator 12x12 (reproduces the cell), 8x18 (24.44 x 13.77, +3 %), 6x24 (30.44 x 11.77, +9 %), all
+  checks pass, variants fail against the 12x12 netlist (negative). Recommendation: keep 12 x 12 until the s16_core
+  rebuild; a ring-less moscap would save ~25 % [I] (l1-passives' generator, not asked).
+- docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md, SUMMARY row 19; each step reported to the coordinator.
+
+## 2026-12-03 01:14 to 01:40 renders, stretto stage, single transistors, latch-up, Metal1-Metal3
+
+- Coordinator rule 0 (only my rows) acknowledged; render format (cropped, size band, PIL labels): whole batch rerun,
+  all checks pass, geometry XOR 0 against 833c8481 (7965e7e3 .. cb69fc23); coordinator accepted 833c8481 / 826d5eb6.
+- Owner: bg_nsmall_slot, oa_nsmall_slot, pmos_slot_switches go to the stretto stage (8fb9d470); then
+  "pmos_slot_switches need to be broken up": groups by destination ps_out_switches (PS0..2), ps_select_switches
+  (TSP, SPU), SVPG / SPG single (d789706e). Coordinator 01:25: l2-slot places them, l1 cells pmos_dist_switches,
+  pmos_oa_core_misc, pmos_bg_startup dropped; frame list one frame per single transistor (d18964fd; l2s_p_w2l1).
+- Owner via coordinator: CB aspect ratio at the stretto stage; end dummies take the gate net; P8C flag = decision 2
+  (6a1f397a). BNC as l2s_n_w1l15; guard rings: one contact row, shared strips, block tie-down; design manual 14.3.1
+  LU.3 / LU.4 (MV 15 um), LU.7, LU.8 quoted (readthedocs drm_14_3_1); lu_check.py: all cells pass LU.3 / LU.4
+  (max 10.52 um), l2s_n_w10l1 alone 1.9 % < LU.7 3 % (bf1f9e2e).
+- Owner (f381e89e): rebuild ignores the art, Metal1-Metal3 only. Inventory of Via3+ today; conflict: the wrapper's
+  four supply pins are on Metal5; proposal one via stack per supply pin, exempt (4167df23). Reported.
+
+## 2026-12-03 01:40 to 05:30 phase 3: per-sheet blocks ("layout follows sheets")
+
+- Owner: every layout cell above the primitives has a sheet of the same name; blocks built only from accepted
+  primitives pinned by commit (scripts/l2_slot/p3prims.py), routed by the s16_core router (Metal1-Metal3, 0.7 um
+  grid), LVS against g2-slot's sheets (fd5d2c48) at every level: KLayout DRC (PDK deck), KLayout LVS + negative
+  test, Magic DRC + netgen, lu_check.py --per-well (LU.3 / LU.4 / LU.7), renders; report docs/migration/l2-slot/
+  BLOCKS.md (scripts/l2_slot/p3report.py). Driver scripts/l2_slot/p3block.py.
+- Built and passing all checks: bias_dist_pd (rebuilt with second contact rows: owner "Second contact row", LU.7
+  >= 3 % in every well), bg_core_pd, bias_tree_rb, vref_s2d_rb, bypass_rb, vcm_rb, oa_core_pd, s16_ls5, then
+  pad_ref_rb (parent of four sub-blocks, 136.44 x 98.79, 2 x 2 around a 5.6 um channel; 969cce3a) and s16_mode
+  (22 standard cells in four abutted rows, 29.4 x 20.58; 8019c41a).
+- Frame list rerun on g2-slot fd5d2c48 (7c94103e, supersedes 56ed83e6): 74 rectangles, none encloses another
+  instance; sent to g2-slot, cc coordinator.
+- Found and fixed: s16_core.ORIENT passed fixpoint codes as rotations ("MX" placed R0, "MY" R180); earlier blocks
+  relabelled with the orientation they got, both rebuild bit for bit. Router width patch for S-step necks (two
+  M2.1 errors in s16_mode); no-op for the nine earlier blocks (flat XOR empty).
+- A parent copies its sub-blocks' trees: identical copies of a primitive (cell$1) merged after routing.
+- s16_ctrl parent (s16_mode + 8 x s16_ls5 + 10 xgate + 2 hv_inv_1): sub-blocks must sit on the parent's 0.7 um grid
+  (s16_ls5's adjacent stubs out / out_b / vdd5 otherwise unreachable); xgate columns of four not reachable from the
+  channel, rearranged to columns of three: 157.5 x 62.1 um, routed on the eighth attempt, all checks pass
+  (1e76e21b). lu_check.py: Latchup_MK diffusion left out of LU.3 / LU.4 and reported separately (flag for the old
+  behaviour).
+- slot_16 floorplan (scripts/l2_slot/p3slot.py plan, docs/migration/l2-slot/SLOT_PLAN.md): blocks in the west
+  370 um next to the pads, s2d_slot room 150 x 140 against the input pad's pins, about 84 % of the slot free before
+  routing. Open: the s2d_slot interface (pad pins change once s2d_slot is inside the slot), keeper room in s16_ls5.
+
+## 2026-12-03 05:30 to 07:20 s2d_slot box, slot cells, slot_16 routed and checked
+
+- Coordinator: the 8 earlier blocks and the frame list accepted by rerun (merged into migration d7c918d0). New
+  slot_16 sheet with XS2D (g2-slot 0c4561a9; RR dummies 6d458b1e); frame list rerun on 6d458b1e (0ac80fac).
+- s2d_slot box agreed with l2-input-pad: 150 x 140 at (4.2, 225.4), pad-side pins on its west edge at the pad pins' y
+  (straight 4.2 um Metal2 stubs), a lane for vref / outp / outn / vcm, south pins; GDS delivered (d062c2ed).
+- bypass_rb rebuilt with the true MX, pad_ref_rb on it (a6b25a33); slot cells l2s_pd / l2s_do / l2s_rbus checked
+  (p3slotcells.py, all pass).
+- slot_16 (p3slotroute.py, 5657c983): router at slot scale needed two fixes: Region growth cached per pin (profile:
+  149 of 240 s in Region.sized; blocks unchanged by repro XOR) and the A* limit raised for the corridor detour.
+  KLayout DRC 0, LVS match (ports by p3slotroute.port_check: the deck's flag_missing_ports rejects the two joined
+  pins), negative fails, Magic DRC 0, netgen match, LU ok, pad stubs cover the pad pins. Free 79 %, largest
+  rectangle 809 x 360 um free on every layer.
+- Open: keeper room (owner; my dialog was cut off twice by worker restarts), the retired klayout/slot_16.gds
+  alongside the new one, wrapper names of the input pad pins (h-harness).

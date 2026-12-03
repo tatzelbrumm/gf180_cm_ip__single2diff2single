@@ -1,0 +1,3 @@
+gf180mcu_IOPadSingle2Diff: Circuits match uniquely (view GDS vs view spice)
+gf180mcu_IOPadDiff2Single: Circuits match uniquely, 99 = 99 devices (view GDS vs view spice + PDK gf180mcu_as_sc_mcu7t3v3.spice; without the PDK standard cells 99 vs 97: the view spice leaves them out on purpose, the harness LVS reads them from the PDK)
+gf180mcu_IOPadDiff2Single source pad GDS vs verification/lvs/equiv sch_lvs.spice: Circuits match uniquely, 105 = 105; view vs source pad GDS flattened XOR 0

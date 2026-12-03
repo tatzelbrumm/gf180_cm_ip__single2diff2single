@@ -1,0 +1,20 @@
+## gf180mcu_ocd_io__asig_5p0 (io_check.py)
+- pad_net: True
+- nc_area: 600.0
+- pc_area: 600.0
+- nc_mk_area: 0.0
+- pc_mk_area: 0.0
+- nc_pad_unmarked: 600.0
+- pc_pad_unmarked: 600.0
+- IO.1:
+  - a1: 4/4 pieces enclosed, 4 ring(s)/hole(s), max gap 1.01 um, ring width >= 1.0 um, PCOMP-in-Nwell inside 0.0 um2
+  - a2: 4/4 pieces enclosed, 1 ring(s)/hole(s), max gap 3.04 um (<= 15: True), ring width >= 2.0 um (>= 2: True)
+  - b: 1.99 um (<= 2.0: True)
+  - pieces: 4
+  - bbox: (12500,110440;62500,134500)
+- IO.3:
+  - a1: 4/4 pieces enclosed, 4 ring(s)/hole(s), max gap 1.01 um, ring width >= 1.0 um
+  - a2: 4/4 pieces enclosed, 1 ring(s)/hole(s), max gap 3.04 um (<= 15: True), ring width >= 2.0 um (>= 2: True)
+  - b: none in zone
+  - pieces: 4
+  - bbox: (12500,73405;62500,97465)

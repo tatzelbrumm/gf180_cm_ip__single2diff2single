@@ -1,8 +1,9 @@
-pass 0: 40 nets routed, failed: ['l1', 'ls_inn', 'ls_inp', 'ls_net1', 'ls_s2n']
+pass 0: 42 nets routed, failed: ['en_hvd', 'ls_s2n']
 pass 0 after rip-up: failed: []
 wrote /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz
 DRC {'DCF.1a': 5, 'PL.8': 1, 'M1.4': 1, 'M2.4': 1}
-CONN 49 nets, 357 terminals; not probed: 0
+CONN 49 nets, 333 terminals; not probed: 0
 CONN OPEN (net: clusters): none
 CONN SHORT (nets on one cluster): none
 LVS gf180mcu_IOPadDiff2Single vs gf180mcu_IOPadDiff2Single: MATCH (/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/lvs/gf180mcu_IOPadDiff2Single.magic.lvs/gf180mcu_IOPadDiff2Single.lvs.out)
+rc 0
