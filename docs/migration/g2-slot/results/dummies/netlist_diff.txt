@@ -1,40 +1,21 @@
 == oa_core_pd
 > XDMP0 vdd vpg vdd vdd pfet_06v0 L=4u W=4u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 > XDMP1 vdd vpg vdd vdd pfet_06v0 L=4u W=4u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 > XDMP2 vdd vpg vdd vdd pfet_06v0 L=4u W=4u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 > XDMP3 vdd vpg vdd vdd pfet_06v0 L=4u W=4u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
-> XDP0 vpg vdd vdd vdd pfet_06v0 L=4u W=4u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+> XDP0 vpg vpg vpg vdd pfet_06v0 L=4u W=4u nf=1
 > XDN0 vres vnc vres vss nfet_06v0 L=2u W=5u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 > XDN1 vres vnc vres vss nfet_06v0 L=2u W=5u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 > XDT0 vbr vbr vbr vss nfet_06v0 L=17.5u W=1u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 > XDT1 vbr vbr vbr vss nfet_06v0 L=17.5u W=1u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 == bias_dist_pd
 > XDPO0 vdd vpg_oa vdd vdd pfet_06v0 L=4u W=4u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 > XDPO1 vdd vpg_oa vdd vdd pfet_06v0 L=4u W=4u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 > XDPO2 vdd vpg_oa vdd vdd pfet_06v0 L=4u W=4u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 > XDPO3 vdd vpg_oa vdd vdd pfet_06v0 L=4u W=4u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 > XDPO4 vdd vpg_oa vdd vdd pfet_06v0 L=4u W=4u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 > XDPO5 vdd vpg_oa vdd vdd pfet_06v0 L=4u W=4u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 > XDPB0 vdd vpg_bg vdd vdd pfet_06v0 L=4u W=6u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 > XDPB1 vdd vpg_bg vdd vdd pfet_06v0 L=4u W=6u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 > XDPB2 vdd vpg_bg vdd vdd pfet_06v0 L=4u W=6u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
 > XDPB3 vdd vpg_bg vdd vdd pfet_06v0 L=4u W=6u nf=1
-> + ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1

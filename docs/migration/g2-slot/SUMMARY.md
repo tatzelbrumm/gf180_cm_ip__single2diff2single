@@ -334,7 +334,7 @@ nothing else redrawn) and to the source netlist. Sheet vs source: 0 mismatches e
 | sheet | dummies | connection |
 | --- | --- | --- |
 | `oa_core_pd` | DMP0..3 pfet 4/4 (P0 / P2 / P8 mirror row ends, 2 rows x 2) | D = S = B = vdd, G = vpg |
-| `oa_core_pd` | DP0 pfet 4/4 (P0's partner finger, off) | D = vpg, G = S = B = vdd |
+| `oa_core_pd` | DP0 pfet 4/4 (P0's partner finger; continuous gate bar, l1-pmos-arrays via the coordinator) | D = G = S = vpg, B = vdd |
 | `oa_core_pd` | DN0, DN1 nfet W 5 L 2 (M10 / M11 row ends) | D = S = vres, G = vnc, B = vss |
 | `oa_core_pd` | DT0, DT1 nfet W 1 L 17.5 (MCS / MCL row ends) | D = G = S = vbr, B = vss |
 | `bias_dist_pd` | DPO0..5 pfet 4/4 (PO0..2 array, 3 rows x 2) | D = S = B = vdd, G = vpg_oa |
@@ -343,5 +343,4 @@ nothing else redrawn) and to the source netlist. Sheet vs source: 0 mismatches e
 Not added: the F row ends of `vref_s2d_rb` (DFLD; the owner removed them). Assumptions to confirm when the arrays
 are drawn: the row counts (2 / 3 / 2, from section 7's proposals) and the PB dummies' W 6 (the table says 4 / 4).
 Testbenches after the change: round trip gain 0.997; mode windows within 0.5 mV of before.
-P8C is unchanged (W 8 L 1 nf 2): the accepted `pmos_oa_cascodes` on `migration` draws it as 2 x 4 um, and the
-5 x 1.6 um noted in ACCEPTANCE.md is not in any cell or document I can read; waiting for the coordinator.
+P8C is unchanged: the coordinator withdrew the 5 x 1.6 um remark; P8C is a single transistor W 8 L 1 nf 2, as on the sheet.

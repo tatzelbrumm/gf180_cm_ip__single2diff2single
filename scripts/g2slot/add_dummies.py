@@ -34,15 +34,15 @@ SPEC = {
         src="macros/oa_core_pd/netlist/source/oa_core_pd.spice",
         frame=(1000, -440, 1800, -90),
         title="[D] layout dummies (owner 2026-12-03, S16_CORE_PARTITION section 4)",
-        sub=["DMP0..3: P0 / P2 / P8 mirror array row ends (2 rows, 2 per row), 4 / 4 um, gate on vpg; DP0: P0's partner finger (off)",
+        sub=["DMP0..3: P0 / P2 / P8 mirror array row ends (2 rows, 2 per row), 4 / 4 um, gate on vpg; DP0: P0's partner finger, D = G = S = vpg (l1-pmos-arrays: continuous gate bar)",
              "DN0, DN1: M10 / M11 row ends, W 5 L 2, gate vnc, D = S = vres; DT0, DT1: MCS / MCL row ends, W 1 L 17.5, all on vbr"],
         rows=[("pmos_rail", -330, 1060, 120, [
                   ("DMP0", "4u", "4u", 1, "vdd", "vpg", "vdd", "vdd", "{wpu}", "{lpm}"),
                   ("DMP1", "4u", "4u", 1, "vdd", "vpg", "vdd", "vdd", "{wpu}", "{lpm}"),
                   ("DMP2", "4u", "4u", 1, "vdd", "vpg", "vdd", "vdd", "{wpu}", "{lpm}"),
                   ("DMP3", "4u", "4u", 1, "vdd", "vpg", "vdd", "vdd", "{wpu}", "{lpm}")]),
-              ("pmos_off", -330, 1600, 0, [
-                  ("DP0", "4u", "4u", 1, "vpg", "vdd", "vdd", "vdd", "{wpu}", "{lpm}")]),
+              ("labels", -330, 1620, 0, [
+                  ("DP0", "4u", "4u", 1, "vpg", "vpg", "vpg", "vdd", "{wpu}", "{lpm}")]),
               ("nmos_labels", -170, 1080, 200, [
                   ("DN0", "5u", "2u", 1, "vres", "vnc", "vres", "vss", "{wnu}", "{lnm}"),
                   ("DN1", "5u", "2u", 1, "vres", "vnc", "vres", "vss", "{wnu}", "{lnm}"),
@@ -112,12 +112,13 @@ def draw_rows(o, rows):
             o.w(x + 20, y + 30, x + 20, y + 60, d[4])
             o.lab(x + 20, y - 60, d[6], 1)
             o.lab(x + 20, y + 60, d[4], 1)
-        elif kind == "nmos_labels":      # nfet: D (20,-30) top, S (20,30), B (20,0), G (-20,0)
+        elif kind in ("nmos_labels", "labels"):   # labelled stubs; nfet D (20,-30) / S (20,30), pfet the reverse
             for i, d in enumerate(devs):
                 x = x0 + pitch * i
                 o.mos(d, x, y)
-                o.w(x + 20, y - 30, x + 20, y - 50, d[4]); o.lab(x + 20, y - 50, d[4], 1)
-                o.w(x + 20, y + 30, x + 20, y + 50, d[6]); o.lab(x + 20, y + 50, d[6], 1)
+                top, bot = (d[4], d[6]) if d[7] != "vdd" else (d[6], d[4])
+                o.w(x + 20, y - 30, x + 20, y - 50, top); o.lab(x + 20, y - 50, top, 1)
+                o.w(x + 20, y + 30, x + 20, y + 50, bot); o.lab(x + 20, y + 50, bot, 1)
                 o.w(x - 20, y, x - 40, y, d[5]); o.lab(x - 40, y, d[5], 0)
                 o.w(x + 20, y, x + 50, y, d[7]); o.lab(x + 50, y, d[7], 1)
 

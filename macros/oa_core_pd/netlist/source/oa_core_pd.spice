@@ -35,7 +35,7 @@ XDMP0 vdd vpg vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
 XDMP1 vdd vpg vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
 XDMP2 vdd vpg vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
 XDMP3 vdd vpg vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
-XDP0 vpg vdd vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
+XDP0 vpg vpg vpg vdd pfet_06v0 W={wpu} L={lpm} nf=1
 XDN0 vres vnc vres vss nfet_06v0 W={wnu} L={lnm} nf=1
 XDN1 vres vnc vres vss nfet_06v0 W={wnu} L={lnm} nf=1
 XDT0 vbr vbr vbr vss nfet_06v0 W={wcl/2} L={lcl} nf=1
