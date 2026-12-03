@@ -107,3 +107,9 @@ Session `g1-test-decks` of the gf180mcuD migration; design files on branch `clau
 - 11:06: owner fixed the sheet (5d7b49dd, migration dba1ba5d). `--model design` 77/6/0; netlist equals sysbodytie; all 17
   parameter tables byte-identical. Removed the *bodytie models and my four results folders (0fd0d8cb). l2-input-pad's
   sysbodytie_mc / _typ17 still cite `--model sysbodytie`: reported to the coordinator, not edited.
+- 12:15..12:31: owner's input-range limit u = +-0.35 V (412fea35), dc/window rows at v_cm 1.12 V (427359e4): design
+  77/6 -> 82/1 (eec84be4); remaining INL fail 3.0 V / -40 C (ss all R, fs / res ss) recorded as known limit.
+- Output pad split: design_top d2s_sys with probes one level deeper (pre-run probe / pin check in run_deck, 2a1a92c3,
+  0dd8feb3); unsplit reference model (82865bfc, 98/1/0). d2s_sys XPS 8u: 97/2/0, new Zout_1k fail 10.305 Ohm
+  (9a1f520c); XPS 40u nf 5: 98/1/0 (d5973f80). Accepted. Lessons: never write into another session's results folder
+  (use --tag); kill patterns must not match waiting jobs (two unsplit runs collided once).
