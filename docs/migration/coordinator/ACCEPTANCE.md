@@ -951,3 +951,14 @@ kept frozen (option a).
   drop_crossing_frames.py idempotent, check_sheets 0 mismatches. Later commits: docs and results only.
 - Sequencing rule (2ef727b4, 6fe2325d): documentation of the owner's decision; matches OPERATING_LIMITS (h-harness).
 **ACCEPTED**, merged 140ff016.
+
+## l2-output-pad f256b36f (output pad split proposal, revision 2), 2026-12-03 12:21 UTC
+
+Clean worktree @ f256b36f, `python3 scripts/l2_output_pad/sim_split_cut.py` (one sequential run, 20 min): every table
+row identical to `docs/migration/l2-output-pad/results/split_cut_tt.txt` (all sections, cuts source / G7 / G / GAB /
+GABS). Differences only in text: the title line (the script still prints "cuts G, G+AB ..." without G7), section 5's
+title ("in 0.05 V steps") and the committed file's closing note on the parallel parts. Simulation **reproduced**.
+Proposal (PARTITION_75UM.md) read: default cut G7 (7 nets, no added devices) is fail-safe only with the rule "slot
+vdd_5v0 on whenever the ring is up"; option (c) G+AB + pass switch XPS (5 added devices) is fail-safe without it.
+**Option is the owner's; go pending.** Pin box: l2-slot's room check (12:10) needs the pins 6 um lower (pad x 26..56)
+to fit 155 x 135 at slot (4.2, 2) without moving l2s_pd.
