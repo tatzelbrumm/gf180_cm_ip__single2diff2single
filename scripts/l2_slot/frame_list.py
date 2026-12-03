@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Per-sheet list of the dashed primitive frames to draw on the sheets under slot_16.sch (session l2-slot, owner
+2026-12-03: primitives annotated as dashed frames in the IHP style, one frame around all instances of one primitive;
+the primitives are those of phase 2 with the recommended options of S16_CORE_PARTITION.md section 4: decision 1 a,
+decision 2 split, decision 3 split).
+
+For each frame: the primitive cell, its sheet instances, the layout dummies it adds, the rectangle around its
+instances (symbol extents + margin, xschem units) and whether that rectangle stays clear of the other instances of
+the sheet; where it does not, the instances are not adjacent on the sheet and the frame would enclose others (listed;
+the devices are not moved without the owner). Writes Markdown to stdout and, with an output directory, a preview of
+each sheet with the frames drawn in the IHP style (P layer 10, dash=6, label above the top-left corner), exported by
+xschem from a temporary copy (the sheets are not changed).
+
+    python3 scripts/l2_slot/frame_list.py <migration checkout> [<preview dir>] > frames.md
+"""
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import prim_sheet_map as PM  # noqa: E402
+
+# sheet -> [(primitive cell, [instance base names], layout dummies text, library / status)]
+FRAMES = {
+    "oa_core_pd": [
+        ("pmos_oa_core_mirror", ["P0", "P2", "P8"], "row-end dummies 4/4 on vdd; P0's partner finger (off, vpg - vdd)", "new, l1-pmos-arrays"),
+        ("pmos_oa_core_cascodes", ["P0C", "P8C", "P2C"], "", "new, l1-pmos-arrays"),
+        ("pmos_oa_core_misc", ["MS1A", "MS1B", "SVPG"], "", "new, l1-pmos-arrays (replaces l2s_su_oa)"),
+        ("oa_npair_slot", ["M10", "M11"], "row-end dummies on vres, gate vnc", "existing, nmos_primitives"),
+        ("oa_triode_slot", ["MCS", "MCL"], "row-end dummies on vbr", "existing, nmos_primitives"),
+        ("oa_nsmall_slot", ["MC10", "MS2", "SKS", "MS3"], "", "existing, nmos_primitives")],
+    "bias_dist_pd": [
+        ("pmos_dist_oa_mirror", ["PO0", "PO1", "PO2"], "row-end dummies 4/4 on vdd", "new, l1-pmos-arrays"),
+        ("pmos_dist_oa_cascodes", ["POC0", "POC1", "POC2"], "", "new, l1-pmos-arrays"),
+        ("pmos_dist_bg_mirror", ["PB0", "PB1", "PB2", "PBV"], "row-end dummies on vdd", "new, l1-pmos-arrays (decision 1 a)"),
+        ("pmos_dist_bg_cascodes", ["PBC0", "PBC1", "PBC2", "PBCV"], "", "new, l1-pmos-arrays (PBC0..2 + PBCV; two gate nets)"),
+        ("pmos_dist_switches", ["PS0", "PS1", "PS2", "TSP", "SPU"], "", "new, l1-pmos-arrays"),
+        ("l2s_tsn", ["TSN"], "", "existing, l2-slot")],
+    "bg_core_pd": [
+        ("pmos_bg_mirror", ["PA", "PB"], "row-end dummies on vdd", "existing name, l1-pmos-arrays: PA / PB only after decision 1 a"),
+        ("pmos_bg_cascodes", ["PBC", "PAC"], "", "existing name, l1-pmos-arrays: without PBCV after decision 1 a"),
+        ("bg_npair_slot", ["NA", "NB"], "dummy columns, all vss", "existing, nmos_primitives (stacked 69808bb, on hold)"),
+        ("bg_nsmall_slot", ["MS2", "SKS", "MS3"], "", "existing, nmos_primitives"),
+        ("pmos_bg_startup", ["MS1A", "MS1B", "SPG"], "", "l1-pmos-arrays WIP name (MS1A / MS1B); SPG added (now in s16_core)"),
+        ("pnp8", ["Q1", "Q2"], "", "existing, passives (PNP, not a MOSFET)"),
+        ("bg_res", ["RC", "R1A", "R1B", "R0"], "end stripes on vss", "existing, passives (resistors)")],
+    "bias_tree_rb": [
+        ("nmirror_tree_rb", ["NI", "NBP", "MDTN6", "MDTN7"], "", "new, l1-nmos-arrays"),
+        ("pmos_tree_mirror", ["BP", "PBNC", "MDPBN"], "", "new, l1-pmos-arrays"),
+        ("nsw_tree_rb", ["TGN", "TDN", "BNC"], "", "new, l1-nmos-arrays"),
+        ("l2s_tgp", ["TGP"], "", "existing, l2-slot")],
+    "vcm_rb": [
+        ("pmos_vcm_tail", ["MDT", "BT"], "", "new, l1-pmos-arrays"),
+        ("pmos_rb_tubs", ["BA", "BB"], "", "existing, l1_pmos_primitives"),
+        ("nmirror_bd_slot", ["BD", "BM", "MDM"], "", "existing, regenerated with MDM as 2 x W 2 (l1-nmos-arrays)"),
+        ("nsw_vcm_rb", ["SPD"], "", "new, l1-nmos-arrays"),
+        ("capb_cb", ["CB"], "", "existing, passives (MOS capacitor)"),
+        ("l2s_rvcm", [f"RVCM_{k}" for k in range(26)], "end stripes on vss", "existing, l2-slot (resistor)")],
+    "vref_s2d_rb": [
+        ("nfold_vref_rb", ["F", "SF", "SPD"], "F row-end dummies on vdd, gate vbnc", "new, l1-nmos-arrays")],
+    "bypass_rb": [
+        ("capb_vcm", ["CBM"], "", "existing, passives (MOS capacitor)"),
+        ("capb_vref", ["CBR"], "", "existing, passives (MOS capacitor)")],
+    "slot_16": [
+        ("l2s_pd", ["PDV", "PDR"], "", "existing, l2-slot"),
+        ("l2s_do", [f"DO{k}" for k in range(12)], "", "existing, l2-slot"),
+        ("l2s_rbus", ["RB0", "RB1", "RB2", "RB3"], "", "existing, l2-slot (resistors)")],
+}
+SKIP_SYM = re.compile(r"(lab_pin|lab_wire|ipin|opin|iopin|title|noconn|launcher|code|devices/.*pin)")
+MARGIN = 14
+
+
+def main():
+    mig = sys.argv[1]
+    outdir = sys.argv[2] if len(sys.argv) > 2 else None
+    sys.path.insert(0, os.path.join(mig, "scripts", "g2slot"))
+    import xs
+    xs.ROOT = mig
+    xs.RC = f"{mig}/macros/slot_16/schematic/xschem/xschemrc"
+    L = ["| sheet | frame (primitive cell) | instances | layout dummies inside (no sheet instance) | rectangle x1 y1 x2 y2 | "
+         "adjacent? | cell |", "| --- | --- | --- | --- | --- | --- | --- |"]
+    for sheet, rel in PM.SHEETS:
+        if sheet not in FRAMES:
+            continue
+        sch = os.path.join(mig, rel)
+        els = [e for e in xs.read_sch(sch) if e["kind"] == "C" and not SKIP_SYM.search(e["sym"])]
+        boxes = {}
+        for e in els:
+            name = e["props"].get("name", "?").strip('"')
+            base = re.sub(r"\[.*\]$", "", name)
+            base = re.sub(r"^X", "", base) if base.startswith("X") and base[1:2].isupper() else base
+            boxes.setdefault(base, []).append((name, PM.sym_box(xs, e["sym"], e["x"], e["y"], e["rot"], e["flip"])))
+        extra = []
+        for cell, insts, dummies, lib in FRAMES[sheet]:
+            got = [(n, b) for i in insts for (n, b) in boxes.get(i, [])]
+            missing = [i for i in insts if i not in boxes]
+            if not got:
+                L.append(f"| {sheet} | `{cell}` | {', '.join(insts)} (not found: {', '.join(missing)}) | {dummies} | - | - | {lib} |")
+                continue
+            x1 = min(b[0] for _, b in got) - MARGIN
+            y1 = min(b[1] for _, b in got) - MARGIN
+            x2 = max(b[2] for _, b in got) + MARGIN
+            y2 = max(b[3] for _, b in got) + MARGIN
+            mine = {n for n, _ in got}
+            foreign = []
+            for base, lst in boxes.items():
+                for n, b in lst:
+                    if n in mine:
+                        continue
+                    if b[0] < x2 and b[2] > x1 and b[1] < y2 and b[3] > y1:
+                        foreign.append(n)
+            adj = "yes" if not foreign else "**no**: the rectangle also holds " + ", ".join(sorted(foreign))
+            names = ", ".join(n for n, _ in got) + (f" (not on the sheet: {', '.join(missing)})" if missing else "")
+            L.append(f"| {sheet} | `{cell}` | {names} | {dummies} | {x1:g} {y1:g} {x2:g} {y2:g} | {adj} | {lib} |")
+            extra.append(f"P 10 5 {x1:g} {y1:g} {x2:g} {y1:g} {x2:g} {y2:g} {x1:g} {y2:g} {x1:g} {y1:g} {{dash=6}}")
+            extra.append(f"T {{[P] {cell}}} {x1 + 5:g} {y1 - 22:g} 0 0 0.25 0.25 {{layer=10}}")
+        if outdir and extra:
+            os.makedirs(outdir, exist_ok=True)
+            PM.render(xs, mig, sch, extra, os.path.join(outdir, f"{sheet}_frames.svg"),
+                      os.path.join(outdir, f"{sheet}_frames.png"), suffix="_frames_preview")
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    main()

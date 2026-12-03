@@ -388,3 +388,84 @@ shared array this way: BT (`vcm_rb`) copies BP (`bias_tree_rb`), and SF (`vref_s
 (`bias_tree_rb`). Both are bias currents of the replica, where a gradient between neighbouring cells counts little
 next to the devices' random mismatch [I]. They are added to the owner's decisions (decision 3: keep these two
 pairs per sheet, as proposed, or in one shared cell).
+
+## 8. Primitive frames on the sheets (draft; drawn after decisions 1 and 2)
+
+Owner, 2026-12-03 (coordinator 00:18 / 00:22): the primitives are annotated on the transistor-level sheets as
+dashed frames in the IHP style, one frame around all instances of one primitive, labelled with its cell name. This
+replaces the boxed images of section 6 (they stay as the map of the cells as built now). Graphics only: each sheet is
+netlisted before and after drawing, and the two netlists must be identical. Frames show the phase 2 primitives
+(section 7.4, recommended options: decision 1 a, decisions 2 and 3 split), so no primitive spans two sheets. Nothing
+is drawn on the sheets yet; this section is the frame list and a preview.
+
+**IHP style** (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, `claude/c4-replica-bias`, e.g.
+`macros/oa_core_pd/schematic/xschem/oa_core_pd.sch`) [V]: a closed polygon on layer 10 with `dash=6`
+(`P 10 5 x1 y1 x2 y1 x2 y2 x1 y2 x1 y1 {dash=6}`), its label above the top-left corner (`T {[X] text} x1+5 y1-20 0 0
+0.3 0.3 {layer=10}`, details in a second line at 0.2). The IHP frames mark function groups (`[S] start-up`, `[C]
+core`, `[E] enable`, `[R] output`, `[D] / [DM] layout dummies`) and, on `bias_dist_pd`, layout cells: `[S] input
+slices (bdp_slice)`. The gf180 sheets already carry the function frames, ported. Proposal: primitive frames in the
+same style with the tag `[P]` and the cell name (`[P] pmos_oa_core_mirror`). They can sit inside the function frames.
+Layout dummies without a sheet instance go in the label's second line.
+
+**Previews** (`render/<sheet>_frames.svg` / `.png` next to this file): each is an xschem export of a temporary copy
+of the sheet with the frames below drawn in that style. These are not the sheets. Rectangle = the instances' symbol
+extents plus 14 units.
+
+| sheet | frame (primitive cell) | instances | layout dummies inside (no sheet instance) | rectangle x1 y1 x2 y2 | adjacent? | cell |
+| --- | --- | --- | --- | --- | --- | --- |
+| slot_16 | `l2s_pd` | PDV, PDR |  | 1997.5 -582.5 2082.5 -357.5 | yes | existing, l2-slot |
+| slot_16 | `l2s_do` | DO0, DO1, DO2, DO3, DO4, DO5, DO6, DO7, DO8, DO9, DO10, DO11 |  | 3117.5 -802.5 3202.5 622.5 | yes | existing, l2-slot |
+| slot_16 | `l2s_rbus` | RB0, RB1, RB2, RB3 |  | 2557.5 7.5 2627.5 472.5 | yes | existing, l2-slot (resistors) |
+| oa_core_pd | `pmos_oa_core_mirror` | P0, P2, P8 | row-end dummies 4/4 on vdd; P0's partner finger (off, vpg - vdd) | 437.5 -972.5 802.5 -867.5 | yes | new, l1-pmos-arrays |
+| oa_core_pd | `pmos_oa_core_cascodes` | P0C, P8C, P2C |  | 437.5 -852.5 802.5 -747.5 | yes | new, l1-pmos-arrays |
+| oa_core_pd | `pmos_oa_core_misc` | MS1A, MS1B, SVPG |  | 257.5 -1012.5 1182.5 -827.5 | **no**: the rectangle also holds P0, P0C, P2, P2C, P8, P8C | new, l1-pmos-arrays (replaces l2s_su_oa) |
+| oa_core_pd | `oa_npair_slot` | M10, M11 | row-end dummies on vres, gate vnc | 437.5 -372.5 642.5 -267.5 | yes | existing, nmos_primitives |
+| oa_core_pd | `oa_triode_slot` | MCS, MCL | row-end dummies on vbr | 437.5 -252.5 802.5 -147.5 | yes | existing, nmos_primitives |
+| oa_core_pd | `oa_nsmall_slot` | MC10, MS2, SKS, MS3 |  | 117.5 -612.5 522.5 -147.5 | **no**: the rectangle also holds M10, MCL | existing, nmos_primitives |
+| bg_core_pd | `pmos_bg_mirror` | PA, PB | row-end dummies on vdd | 437.5 -972.5 1032.5 -867.5 | **no**: the rectangle also holds SPG | existing name, l1-pmos-arrays: PA / PB only after decision 1 a |
+| bg_core_pd | `pmos_bg_cascodes` | PBC, PAC |  | 437.5 -852.5 1032.5 -747.5 | yes | existing name, l1-pmos-arrays: without PBCV after decision 1 a |
+| bg_core_pd | `bg_npair_slot` | NA, NB | dummy columns, all vss | 437.5 -492.5 1032.5 -387.5 | yes | existing, nmos_primitives (stacked 69808bb, on hold) |
+| bg_core_pd | `bg_nsmall_slot` | MS2, SKS, MS3 |  | 157.5 -612.5 362.5 -147.5 | yes | existing, nmos_primitives |
+| bg_core_pd | `pmos_bg_startup` | MS1A, MS1B, SPG |  | 767.5 -1012.5 1702.5 -827.5 | **no**: the rectangle also holds PA, PAC, RC[0:8] | l1-pmos-arrays WIP name (MS1A / MS1B); SPG added (now in s16_core) |
+| bg_core_pd | `pnp8` | Q1, Q2 |  | 727.5 -252.5 992.5 -147.5 | yes | existing, passives (PNP, not a MOSFET) |
+| bg_core_pd | `bg_res` | RC[0:8], R1A[0:31], R1B[0:28], R0[0:2] | end stripes on vss | 552.5 -912.5 1432.5 -267.5 | **no**: the rectangle also holds NA, PA, PAC, SPG | existing, passives (resistors) |
+| bias_dist_pd | `pmos_dist_oa_mirror` | PO0, PO1, PO2 | row-end dummies 4/4 on vdd | 357.5 -932.5 1402.5 -827.5 | **no**: the rectangle also holds PB0, PB1 | new, l1-pmos-arrays |
+| bias_dist_pd | `pmos_dist_oa_cascodes` | POC0, POC1, POC2 |  | 357.5 -812.5 1402.5 -707.5 | **no**: the rectangle also holds PBC0, PBC1 | new, l1-pmos-arrays |
+| bias_dist_pd | `pmos_dist_bg_mirror` | PB0, PB1, PB2, PBV | row-end dummies on vdd | 557.5 -932.5 1882.5 -827.5 | **no**: the rectangle also holds PO1, PO2 | new, l1-pmos-arrays (decision 1 a) |
+| bias_dist_pd | `pmos_dist_bg_cascodes` | PBC0, PBC1, PBC2, PBCV |  | 557.5 -812.5 1882.5 -707.5 | **no**: the rectangle also holds POC1, POC2 | new, l1-pmos-arrays (PBC0..2 + PBCV; two gate nets) |
+| bias_dist_pd | `pmos_dist_switches` | PS0, PS1, PS2, TSP, SPU |  | 157.5 -692.5 1402.5 -127.5 | **no**: the rectangle also holds TSN | new, l1-pmos-arrays |
+| bias_dist_pd | `l2s_tsn` | TSN |  | 157.5 -352.5 242.5 -247.5 | yes | existing, l2-slot |
+| bias_tree_rb | `nmirror_tree_rb` | NI, NBP, MDTN6, MDTN7 |  | 397.5 -452.5 1282.5 -167.5 | **no**: the rectangle also holds BNC | new, l1-nmos-arrays |
+| bias_tree_rb | `pmos_tree_mirror` | BP, PBNC, MDPBN |  | 397.5 -952.5 802.5 -847.5 | yes | new, l1-pmos-arrays |
+| bias_tree_rb | `nsw_tree_rb` | TGN, TDN, BNC |  | 157.5 -572.5 842.5 -167.5 | **no**: the rectangle also holds NBP, NI | new, l1-nmos-arrays |
+| bias_tree_rb | `l2s_tgp` | TGP |  | 277.5 -692.5 362.5 -587.5 | yes | existing, l2-slot |
+| vcm_rb | `pmos_vcm_tail` | MDT[1:0], BT |  | 1167.5 -1192.5 1842.5 -1007.5 | yes | new, l1-pmos-arrays |
+| vcm_rb | `pmos_rb_tubs` | BA, BB |  | 1067.5 -742.5 1392.5 -637.5 | yes | existing, l1_pmos_primitives |
+| vcm_rb | `nmirror_bd_slot` | BD, BM, MDM[1:0] |  | 1107.5 -532.5 1842.5 -147.5 | **no**: the rectangle also holds CB | existing, regenerated with MDM as 2 x W 2 (l1-nmos-arrays) |
+| vcm_rb | `nsw_vcm_rb` | SPD |  | 877.5 -252.5 962.5 -147.5 | yes | new, l1-nmos-arrays |
+| vcm_rb | `capb_cb` | CB |  | 1435 -222.5 1505 -117.5 | yes | existing, passives (MOS capacitor) |
+| vcm_rb | `l2s_rvcm` | RVCM_0, RVCM_1, RVCM_2, RVCM_3, RVCM_4, RVCM_5, RVCM_6, RVCM_7, RVCM_8, RVCM_9, RVCM_10, RVCM_11, RVCM_12, RVCM_13, RVCM_14, RVCM_15, RVCM_16, RVCM_17, RVCM_18, RVCM_19, RVCM_20, RVCM_21, RVCM_22, RVCM_23, RVCM_24, RVCM_25 | end stripes on vss | 272.5 -912.5 662.5 -167.5 | yes | existing, l2-slot (resistor) |
+| vref_s2d_rb | `nfold_vref_rb` | F, SF, SPD | F row-end dummies on vdd, gate vbnc | 337.5 -572.5 542.5 -167.5 | yes | new, l1-nmos-arrays |
+| bypass_rb | `capb_vcm` | CBM |  | 265 -272.5 335 -167.5 | yes | existing, passives (MOS capacitor) |
+| bypass_rb | `capb_vref` | CBR |  | 465 -272.5 535 -167.5 | yes | existing, passives (MOS capacitor) |
+
+**Not adjacent (13 of 36 frames): one rectangle would also hold another primitive's instances.** The devices are not
+moved without the owner. Options per case: (a) split the frame into two or more dashed rectangles with the same
+label (`[P] cell (1/2)`, `(2/2)`); (b) the owner moves the instances together; (c) another grouping into primitives.
+
+| sheet | frame | why | proposal |
+| --- | --- | --- | --- |
+| bias_dist_pd | `pmos_dist_oa_mirror`, `pmos_dist_bg_mirror`, `pmos_dist_oa_cascodes`, `pmos_dist_bg_cascodes` | the sheet is drawn leg by leg: PO0 PB0 PO1 PB1 PO2 PB2 PBV in one row, the cascodes below, so the OA and BG frames interleave | (b): two groups on the sheet, OA columns and BG columns, the `d_k` nets wired across; else (a) one small frame per column |
+| bias_dist_pd | `pmos_dist_switches` | PS0..2 under the legs, TSP / SPU in the select frame bottom left, with TSN between them | (a): `(1/2)` around PS0..2, `(2/2)` around TSP, SPU |
+| oa_core_pd | `pmos_oa_core_misc` | MS1A / MS1B in the `[S1]` frame on the right, SVPG in `[E] enable` on the left | (a), or SVPG gets its own cell |
+| oa_core_pd | `oa_nsmall_slot` | MC10 in the core column, MS2 / SKS / MS3 in the start-up and enable frames | (a): `(1/2)` MC10, `(2/2)` MS2, SKS, MS3 |
+| bg_core_pd | `pmos_bg_mirror` | PB and PA at the two sides of the core, SPG between them | (a), or the owner moves SPG out of the row |
+| bg_core_pd | `pmos_bg_startup` | MS1A / MS1B on the right, SPG in the middle | (a), or SPG gets its own cell |
+| bg_core_pd | `bg_res` | resistor strings spread over the core | (a), one frame per string |
+| bias_tree_rb | `nmirror_tree_rb` | NI / NBP and the dummies MDTN6 / MDTN7 apart, BNC between | (a) |
+| bias_tree_rb | `nsw_tree_rb` | TGN / TDN on the left, BNC in the middle (around NI / NBP) | (a), or BNC with `nmirror_tree_rb` |
+| vcm_rb | `nmirror_bd_slot` | BD / BM and the dummies MDM, with CB between | (a) |
+
+Adjacent as drawn: 23 frames, including all of `vref_s2d_rb`, `bypass_rb`, `slot_16`, `pmos_vcm_tail`,
+`pmos_rb_tubs`, `pmos_tree_mirror`, `oa_npair_slot`, `oa_triode_slot` and `pmos_oa_core_mirror` / `_cascodes`.
+`s16_ctrl`, `s16_mode`, `s16_ls5` get no frames: each glue symbol is one layout cell.

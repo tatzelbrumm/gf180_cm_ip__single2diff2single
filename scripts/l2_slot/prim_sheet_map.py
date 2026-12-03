@@ -204,9 +204,9 @@ def sym_box(xs, sym, x, y, rot, flip):
             y + max(p[1] for p in pts) + 6)
 
 
-def render(xs, mig, sch, extra, out_svg, out_png):
+def render(xs, mig, sch, extra, out_svg, out_png, suffix="_prims"):
     d = os.path.dirname(sch)
-    tmp = os.path.join(d, os.path.basename(sch)[:-4] + "_prims.sch")      # the name in the title block
+    tmp = os.path.join(d, os.path.basename(sch)[:-4] + suffix + ".sch")      # the name in the title block
     shutil.copy(sch, tmp)
     with open(tmp, "a") as f:
         f.write("\n" + "\n".join(extra) + "\n")
