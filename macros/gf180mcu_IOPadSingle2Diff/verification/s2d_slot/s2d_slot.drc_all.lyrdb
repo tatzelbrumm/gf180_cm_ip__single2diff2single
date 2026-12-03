@@ -4774,30 +4774,6 @@
  <items>
   <item>
    <tags/>
-   <category>'DCF.1a'</category>
-   <cell>s2d_slot</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (99.14,0;99.14,57;150,57;150,0)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'DCF.1a'</category>
-   <cell>s2d_slot</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (42.96,58.79;42.96,77.44;32.76,77.44;32.76,103;36.5,103;36.5,130;74.6,130;74.6,58.79)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
    <category>'DCF.1b'</category>
    <cell>s2d_slot</cell>
    <visited>false</visited>
@@ -4805,7 +4781,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0,0;0,140;150,140;150,0)</value>
+    <value>polygon: (0,0;0,133;112,133;112,0)</value>
    </values>
   </item>
   <item>
@@ -4817,7 +4793,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0,0;0,140;150,140;150,0)</value>
+    <value>polygon: (0,0;0,133;112,133;112,0)</value>
    </values>
   </item>
   <item>
@@ -4829,7 +4805,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0,0;0,140;150,140;150,0)</value>
+    <value>polygon: (0,0;0,133;112,133;112,0)</value>
    </values>
   </item>
   <item>
@@ -4841,7 +4817,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0,0;0,140;150,140;150,0)</value>
+    <value>polygon: (0,0;0,133;112,133;112,0)</value>
    </values>
   </item>
   <item>
@@ -4853,7 +4829,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0,0;0,140;150,140;150,0)</value>
+    <value>polygon: (0,0;0,133;112,133;112,0)</value>
    </values>
   </item>
   <item>
@@ -4865,7 +4841,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0,0;0,140;150,140;150,0)</value>
+    <value>polygon: (0,0;0,133;112,133;112,0)</value>
    </values>
   </item>
   <item>
@@ -4877,7 +4853,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (0,0;0,140;150,140;150,0)</value>
+    <value>polygon: (0,0;0,133;112,133;112,0)</value>
    </values>
   </item>
  </items>

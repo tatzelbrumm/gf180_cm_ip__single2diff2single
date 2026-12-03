@@ -14,7 +14,7 @@ verification/s2d_slot/pex/s2d_slot_pex.spice (slot part), both from pex_magic.sh
 (s2d_padpart, s2d_padpart_pex, s2d_slotpart, s2d_slotpart_pex) so that nothing clashes with the deck's DUT.
 Writes verification/acceptance/models/gf180mcu_IOPadSingle2Diff_pexsplit.spice (run_deck.py --model pexsplit).
 
-usage: split_pex_model.py [cw_out_fF] [cw_stub_fF]   (default 20 1)
+usage: split_pex_model.py [cw_out_fF] [cw_stub_fF] [--slot <slot pex.spice>] [--out <model.spice>]   (default 20 1)
 """
 import os
 import re
@@ -35,8 +35,19 @@ def renamed(path, old, new):
 
 
 def main():
-    cw_out = float(sys.argv[1]) if len(sys.argv) > 1 else 20.0
-    cw_stub = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0
+    global SLOT, OUT
+    args = sys.argv[1:]
+    for opt in ("--slot", "--out"):
+        if opt in args:
+            k = args.index(opt)
+            v = os.path.abspath(args[k + 1])
+            del args[k:k + 2]
+            if opt == "--slot":
+                SLOT = v
+            else:
+                OUT = v
+    cw_out = float(args[0]) if len(args) > 0 else 20.0
+    cw_stub = float(args[1]) if len(args) > 1 else 1.0
     pad = renamed(PAD, "gf180mcu_IOPadSingle2Diff", "s2d_padpart")
     slot = renamed(SLOT, "s2d_slot", "s2d_slotpart")
     rel = lambda p: os.path.relpath(p, os.path.abspath(os.path.join(MAC, "../..")))  # noqa: E731

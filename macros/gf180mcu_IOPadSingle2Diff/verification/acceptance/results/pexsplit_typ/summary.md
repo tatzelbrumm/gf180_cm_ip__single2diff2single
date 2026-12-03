@@ -31,15 +31,15 @@
 | Input range, low end (PROPOSED 0.1 V x 5.0/3.3) | ngspice              | Vin_min              |             any |          ​ |          any |          ​ |      0.152 V |          ​ |   Skip 🟧    |
 | Input range, high end (PROPOSED 1.0 V x 5.0/3.3) | ngspice              | Vin_max              |         1.515 V |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
 | Closed-loop gain at 1 kHz | ngspice              | Acl_dB               |             any |   6.015 dB |      6.02 dB |   6.018 dB |          any |   6.018 dB |   Pass ✅    |
-| Closed-loop -3 dB bandwidth | ngspice              | f3dB                 |           1 MHz |  2.000 MHz |          any |  2.008 MHz |          any |  2.018 MHz |   Pass ✅    |
-| Phase margin, differential (equivalent) | ngspice              | PM_eq                |            60 ° |   89.092 ° |          any |   89.134 ° |          any |   89.169 ° |   Pass ✅    |
-| Phase margin, common mode (equivalent) | ngspice              | PMcm_eq              |            55 ° |   74.854 ° |          any |   75.001 ° |          any |   75.233 ° |   Pass ✅    |
-| PSRR DVDD at 1 kHz, input-referred | ngspice              | PSRRp_1k             |           60 dB | 109.806 dB |          any | 110.017 dB |          any | 110.229 dB |   Pass ✅    |
-| PSRR DVDD at 100 kHz, input-referred | ngspice              | PSRRp_100k           |             any |  69.813 dB |          any |  70.024 dB |          any |  70.235 dB |   Pass ✅    |
-| PSRR DVSS at 1 kHz, input-referred | ngspice              | PSRRn_1k             |           60 dB | 106.714 dB |          any | 106.728 dB |          any | 106.769 dB |   Pass ✅    |
-| PSRR DVSS at 100 kHz, input-referred | ngspice              | PSRRn_100k           |             any |  66.719 dB |          any |  66.734 dB |          any |  66.774 dB |   Pass ✅    |
-| CMRR at 1 kHz (pad and vref together) | ngspice              | CMRR_1k              |           70 dB | 114.268 dB |          any | 114.644 dB |          any | 114.961 dB |   Pass ✅    |
-| Output CM response to DVDD at 1 kHz | ngspice              | CMvdd_1k             |             any | -58.002 dB |          any | -51.203 dB |       -30 dB | -44.586 dB |   Pass ✅    |
+| Closed-loop -3 dB bandwidth | ngspice              | f3dB                 |           1 MHz |  2.053 MHz |          any |  2.061 MHz |          any |  2.072 MHz |   Pass ✅    |
+| Phase margin, differential (equivalent) | ngspice              | PM_eq                |            60 ° |   89.041 ° |          any |   89.084 ° |          any |   89.121 ° |   Pass ✅    |
+| Phase margin, common mode (equivalent) | ngspice              | PMcm_eq              |            55 ° |   75.348 ° |          any |   75.497 ° |          any |   75.728 ° |   Pass ✅    |
+| PSRR DVDD at 1 kHz, input-referred | ngspice              | PSRRp_1k             |           60 dB | 121.550 dB |          any | 122.395 dB |          any | 123.362 dB |   Pass ✅    |
+| PSRR DVDD at 100 kHz, input-referred | ngspice              | PSRRp_100k           |             any |  81.581 dB |          any |  82.427 dB |          any |  83.392 dB |   Pass ✅    |
+| PSRR DVSS at 1 kHz, input-referred | ngspice              | PSRRn_1k             |           60 dB | 118.488 dB |          any | 118.524 dB |          any | 118.694 dB |   Pass ✅    |
+| PSRR DVSS at 100 kHz, input-referred | ngspice              | PSRRn_100k           |             any |  78.502 dB |          any |  78.538 dB |          any |  78.707 dB |   Pass ✅    |
+| CMRR at 1 kHz (pad and vref together) | ngspice              | CMRR_1k              |           70 dB | 114.358 dB |          any | 114.707 dB |          any | 115.010 dB |   Pass ✅    |
+| Output CM response to DVDD at 1 kHz | ngspice              | CMvdd_1k             |             any | -58.003 dB |          any | -51.203 dB |       -30 dB | -44.586 dB |   Pass ✅    |
 | Rise time 10-90 %    | ngspice              | t_rise               |             any |          ​ |          any |          ​ |          any |          ​ |   Skip 🟧    |
 | Settling time to 1 % | ngspice              | t_settle             |             any |          ​ |          any |          ​ |      1000 ns |          ​ |   Skip 🟧    |
 | Overshoot            | ngspice              | Overshoot            |             any |          ​ |          any |          ​ |          5 % |          ​ |   Skip 🟧    |
