@@ -1052,3 +1052,18 @@ committed `results/design_d2ssys/summary.md`, including the **new Fail** Zout_1k
 ff MOS / ss R / 125 C / 3.0 V. Other Fail: mm offset (known deviation, both models). Accepted as a correct run of the
 deck; the Zout_1k Fail is **open**: g2-output-pad proves the cause (XPS / XPDH) and sizes XPS; no limit change.
 **ACCEPTED (deck and results)**, merged df6c8650.
+
+## g2-output-pad 87f2970d (XPS 40u / 0.7u nf 5; Zout investigation; delta-T), 2026-12-03 15:25 UTC
+
+Cause of g1-test-decks' Zout_1k Fail (10.305 Ohm at ff / ss R / 125 C / 3.0 V): XPS on-resistance (XPS -> 1 Ohm gives
+9.314 = unsplit 9.313; XPDH removed: no effect). XPS widened to 40u nf 5 (smallest width within unsplit + 0.2 Ohm at all
+180 ac conditions: max 9.514, worst +0.180 Ohm vs unsplit; l2-output-pad: fits in d2s_pps up to 64 um, nothing moved).
+Clean worktree @ d47d3fab / 87f2970d, in `macros/gf180mcu_IOPadDiff2Single`:
+- `check_sheets.py` 0 / `--unsplit` 0; `check_split.py --sheet` 101 1:1 + 5 ADDED, TOTAL MISMATCHES 0.
+- `sim_split.py`, `sim_enable_split.py -j 4` (72 runs, 0 without result) and `sim_deltat.py -j 4`: split_gabs.md,
+  enable_split.md and deltat_split.md byte-identical to the committed files.
+- `sim_zout_split.py run131 unsplit split xps_r1`: 9.313 / 9.493 / 9.314 Ohm, rows identical to zout_xps.md. The 180-
+  condition sweep was not rerun here; g1-test-decks' d2s_sys deck rerun is the independent check.
+- Delta-T (pad - slot -20 .. +40 K, 3.0 / 5.5 V): gain unchanged, offset within 0.02 mV of isothermal, PM -0.4 .. +0.2 deg,
+  BW 2.00 MHz, I_Q shifts within the method's uncertainty.
+**ACCEPTED**, merged 94c63917.
