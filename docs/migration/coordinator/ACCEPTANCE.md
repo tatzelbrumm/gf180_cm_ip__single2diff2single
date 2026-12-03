@@ -443,3 +443,12 @@ netlists (2 x W 4 L 4 nf 4 per mirror); sent to g2-slot.
 nmirror_tree_s2d_pad, nmisc_d2s_pad, nen_s2d_pad, nsw_s2d_pad, oa_nsmall_slot, nsw_rb_slot, bg_nsmall_slot (the last
 three are not used in the rebuild; l2-slot has its own versions). **NOT ACCEPTED**: the four sink cells,
 until the internal tap strip (owner "tap strip", migration cbca8372) is in.
+
+## g2-slot: layout dummies on the sheets (owner decision 4), 2026-12-03 02:20 UTC
+
+`claude/g2-slot` @ 11839d6e (b62b57d9, c628af29, dab9aed8, 11839d6e). Rerun in a clean worktree:
+`python3 scripts/g2slot/check_sheets.py` gives 13 sheets plus the top, TOTAL MISMATCHES 0. The added source lines
+(`docs/migration/g2-slot/results/dummies/*_after.spice`) were read: the PMOS end dummies are 2 x W 4 L 4 nf 4 per
+mirror with G on the gate net, D = S = B = vdd, as in l1-pmos-arrays' reference netlists (c33b0ab6, accepted);
+DP0 = vpg vpg vpg vdd; DN0/1, DT0/1, DNP0/1 and the resistor stripes DR0..3 / DRV0..3 as listed in g2-slot's SUMMARY
+section 11. No DFLD. **ACCEPTED**. Next: l2-slot reruns `frame_list.py` on this commit; g2-slot draws the frames.
