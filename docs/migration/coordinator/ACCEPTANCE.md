@@ -827,3 +827,67 @@ g2-slot, clean worktree @ 2289080c, `cd scripts/g2slot; G2_TIMEOUT=3000 G2_JOBS=
 
 l2-slot 3f5dbfdc (accepted 09:10, held for g2-slot): `git merge-tree` clean, **merged** (df8a385c).
 slot_16 on migration: `macros/slot_16/layout/slot_16.gds`, top cell slot_16.
+
+## h-harness d20c6d6 (harness update on migration 912d235b), 2026-12-03 10:05 UTC
+
+Clean worktree @ d20c6d6, rerun of steps 1-4 (`make_pad_views.py` for both pads with the commands of the report,
+`build_handoff.py ... --out <scratch>`):
+
+| Check | Result |
+| --- | --- |
+| Input pad views (75 x 350, cdmr) | rebuilt gds vs committed: flat XOR 0; other view files identical |
+| Output pad views (155 um, cfefa3e2) | rebuilt gds vs committed: flat XOR 0; other view files identical |
+| Package `handoff/gf180_cm_slot16` | BUILD_HANDOFF ok; CHECK top / pins (63 = 63) / source XOR 0 / upper PASS; art checks SKIP (absent); pad gds.gz XOR 0; PROVENANCE differs only in commit ids and the sha256 of the regenerated (time-stamped) pad GDS; slot_16 sha256 same |
+
+Not rerun: view LVS, pin-name comparison (step 5), no harness test build. **ACCEPTED (package).** Merge held:
+1. `macros/gf180_cm_io/scripts/make_harness_views.py` is g1-pad-devices' file (70fe67a3); h-harness added `--pins`
+   (c4f70cc8, rule 0). To be moved into h-harness's own script, the file restored to migration's content.
+2. `docs/OPERATING_LIMITS.md` on the branch is the 1 Dec text ("slot circuits exist as schematics, not as layout"); to be
+   brought to the state of migration 912d235b or left out of the merge.
+Open (owner): the output pad is still 155 um (absorb 4); the 15:30 rule of 2 Dec (standard 75 um pads, no harness
+changes) means the harness cannot take it as is.
+
+h-harness 541b1ee (10:15 UTC): the two held items fixed. `git diff migration 541b1ee` outside h-harness's own folders
+(docs/migration/h-harness, scripts/harness, handoff, macros/*/harness): only this file (older copy, not edited there);
+`make_harness_views.py` and `docs/OPERATING_LIMITS.md` identical to migration; d20c6d6..541b1ee changes no package or
+view file. `--pins` now in `scripts/harness/make_harness_views_pins.py`. **Merged** (24c0d14b). Open: OPERATING_LIMITS
+update (listed [O] in docs/migration/h-harness/SUMMARY.md); g1-pad-devices' committed views in
+macros/gf180_cm_io/harness/gf180_cm_io still carry the orphan 36/10 boxes (not regenerated after 36276de7).
+
+## g1-pad-devices aaab30c9 (gutted-pad harness views regenerated), 2026-12-03 10:25 UTC
+
+Clean worktree @ aaab30c9, `cd macros/gf180_cm_io; python3 -I scripts/make_harness_views.py <scratch copy of harness/gf180_cm_io> <rt>`:
+exit 0; lef, mag, spice, verilog identical to the commit; the four top-cell gds flat XOR 0 against the commit. Old
+(a1e5727e) vs new: 36/10 only, asig_in / _w4_4 3 boxes at y 348.705, asig_out / _w4_4 8 boxes at y 348.795 (the
+orphan boxes of 36276de7); all other layers 0. Only macros/gf180_cm_io/harness/ changed. **ACCEPTED, merged** (4fab7e04).
+
+## g2-slot 4ddc8bfa / b05fcece (crit3 after the input pad split), 2026-12-03 11:00 UTC
+
+Clean worktree @ 4ddc8bfa, my own parallel driver over `crit3.deck()` / `simlib.run_deck()` in crit3's loop order
+(G2_TIMEOUT=3000, G2_JOBS=4, 31.5 min): text and json identical to `results/slot_modes_split/crit3_split.txt` / `.json`
+(72 / 72). b05fcece adds g2-slot's driver `scripts/g2slot/crit3_par.py` (no result change). Reported: new core-edge nets
+vbp0 / x0 / y0 draw about 0 mA with the slot unpowered (old pins 0.4-4.6 mA); vbp0 forced to -0.5 V with the slot
+powered pulls 2.9 mA from vdd_5v0 (fault case only, no change proposed); worst case unchanged, about 4.6 mA (slot
+unpowered, pad net at 5.5 V). **ACCEPTED, merged** (c32b4f8a). ramp_glitch d38f5862 and devv b9433f86 pending.
+
+## g2-slot d38f5862 (ramp_glitch after the input pad split), 2026-12-03 11:05 UTC
+
+Clean worktree @ d38f5862, `cd scripts/g2slot; G2_TIMEOUT=3000 G2_JOBS=4 python3 ramp_glitch.py <json>` (12 s; no
+cache in the script, 20 fresh decks; the 9 min per case of the lsv run came from latch chatter): text and json identical
+to `results/slot_modes_split/ramp_glitch_split.txt` / `.json`. All 20 end off (vcm 0.000 V, I5 <= 146 nA); the two lsv
+latch-ups are gone, not counted as a fix (only the en_3v3 load changed; keeper question open). New coupling during the
+1 us ramp from s2d_slot's PMOS capacitances: en_3v3 0.24-0.33 V, vcm 0.13-0.32 V, outp up to 0.63 V, peak I5 39-87 uA.
+**ACCEPTED, merged** (fdc8552d). devv b9433f86 (blind spot fix) pending its rerun.
+
+## R1..R4 body fix (owner 5d7b49dd) and g1-test-decks 0fd0d8cb (deck on the drawn sheets), 2026-12-03 11:30 UTC
+
+Owner decision 11:10: R1..R4 (ppolyf_u, PAD - ana) bodies on DVDD; sheet fixed by the owner (5d7b49dd, merged with
+c82b18e0). xschem netlist of gf180_cm_io__asig_in.sch: only XR1..XR4 change, net1..net4 -> DVDD (vs e218eb73); equal to
+macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice and _magic.spice. The owner's oa_core_pd.sch hand edits
+(ca61c82d) were lost in c82b18e0 and are worked in by dba1ba5d (three-way merge; netlist identical to migration).
+
+g1-test-decks, clean worktree @ 0fd0d8cb: `run_deck.py ... --model design --tag cocheck -j 4 -p <17 parameter sets>`
+(3 min 51 s): all 17 parameter tables identical to results/design/, summary table identical: 77 pass / 6 fail / 0 error.
+Removed (g1-test-decks' files): models *_sysbodytie.spice, *_presplitbodytie.spice and their results (last at dba1ba5d).
+Changes only in g1-test-decks' folders. **ACCEPTED, merged** (a3508bbd). l2-input-pad to switch its rerun commands
+(results/sysbodytie_mc, sysbodytie_typ17, SPLIT_DECK.md) to --model design.

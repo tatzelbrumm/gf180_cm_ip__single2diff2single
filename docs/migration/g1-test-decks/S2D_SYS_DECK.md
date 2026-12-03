@@ -1,5 +1,10 @@
 # Input-pad deck on s2d_sys (after the split 98cbd21c)
 
+> **Final (2026-12-03 11:06 UTC):** the owner fixed the sheet (R1..R4 bodies to DVDD, 5d7b49dd, migration dba1ba5d), and
+> `--model design` now runs: **77 pass / 6 fail / 0 error**. The workaround models `sysbodytie` / `presplitbodytie` and their
+> results (`results/{sys,presplit}bodytie{,_opaid}/`), cited below, were removed after that run. They are in git at
+> dba1ba5d. See "Final design run" at the end.
+
 Coordinator's task of 2026-12-03 04:12 UTC: switch the input-pad acceptance deck's `--model design` DUT to `s2d_sys`
 (pad part + slot part), rerun it, and compare it row by row with the pre-split result (77 pass / 6 fail). Limits unchanged.
 
@@ -118,3 +123,24 @@ Rows 45-49 (pd_3v3), min / typ / max:
 The typ moves (0.681 -> 0.689 / 0.711 nA; 0.095 -> 0.110 nA) come from the retried points, whose currents are near the solver's
 tolerance level (abstol 1 pA, reltol 1e-4 on nA currents). pd_5v0 rows 50-54 are unchanged. With the aid, both tie models
 give **77 pass / 6 fail / 0 error**, the same counts as before the split.
+
+## Final design run (after the owner's fix)
+
+Merged migration dba1ba5d (sheet fix 5d7b49dd). Command:
+`python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model design -j 4 -p dc_3v3_params dc_5v0_params dc_iref_params range_params window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params`
+(started 11:06:28 UTC, `results/design/`).
+
+- **Counts:** 77 pass / 6 fail / 0 error (92 rows; the same counts as the pre-split b3fa81da).
+- **Netlist:** the DUT netlist that run_deck wrote from `s2d_sys.sch` equals the `sysbodytie` model with its comment lines
+  removed: `diff` is empty. The fixed sheet gives exactly the netlist the workaround had.
+- **Against sysbodytie:** all 17 per-parameter tables are byte-identical to `results/sysbodytie/parameters/*.md`; the
+  pd tables are compared with `results/sysbodytie_opaid/`, the rerun with the op aid. The summary differs only in rows
+  45-49: the old sysbodytie run (without the op aid) had Error there. Those 5 rows, and all 10 pd rows, are verbatim the
+  `sysbodytie_opaid` rows. **No unexplained difference.**
+- **Against the pre-split 77/6:** the numbers differ exactly as the table above says. The deterministic rows differ only
+  through netlist line order (d2d92dce / e218eb73); the mismatch MC rows differ by sampling.
+- **Removed:** both models and the four results folders. References outside my files are not edited:
+  - l2-input-pad's `results/sysbodytie_mc/`, `results/sysbodytie_typ17/`, and `docs/migration/l2-input-pad/SPLIT_DECK.md`
+    with its `split_deck_*_vs_sysbodytie.md` files (their runs used `--model sysbodytie`; `--model design` now
+    reproduces that DUT exactly);
+  - `docs/migration/coordinator/ACCEPTANCE.md` (history).
