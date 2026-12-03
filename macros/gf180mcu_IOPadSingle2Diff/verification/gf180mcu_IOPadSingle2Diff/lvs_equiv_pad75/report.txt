@@ -1,0 +1,17 @@
+reference: macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice
+source: macros/gf180mcu_IOPadSingle2Diff/netlist/source/gf180mcu_IOPadSingle2Diff.spice, macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_units.spice, macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_mpdda.spice, macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pd.spice, macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pad_in.spice, macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice at origin/claude/g2-input-pad
+ref: dummy resistor Xtie/XR0 (ppolyf_u_1k_6p0 both ends VSS)
+ref: dummy resistor Xtie/XR3 (ppolyf_u_1k_6p0 both ends VSS)
+ref: dummy MOS Xa4/XTD0 (pfet_06v0 D=S=DVDD G=vbp W=4u L=4u)
+ref: dummy MOS Xa4/XTD1 (pfet_06v0 D=S=DVDD G=vbp W=4u L=4u)
+ref: dummy MOS Xa4/XTD2 (pfet_06v0 D=S=DVDD G=vbp W=4u L=4u)
+ref: dummy MOS Xa4/XTD3 (pfet_06v0 D=S=DVDD G=vbp W=4u L=4u)
+ref: dummy resistor Xra4/XR0 (ppolyf_u_1k_6p0 both ends DVSS)
+ref: dummy resistor Xra4/XR1 (ppolyf_u_1k_6p0 both ends DVSS)
+ref: dummy resistor Xra4/XR18 (ppolyf_u_1k_6p0 both ends DVSS)
+ref: dummy resistor Xra4/XR19 (ppolyf_u_1k_6p0 both ends DVSS)
+ref: 45 devices flat, 23 after reduction; by type {'gf180_cm_io__asig_in': 1, 'ppolyf_u_1k_6p0': 6, 'pfet_06v0': 16}
+src: known difference, dropped: Rsub ['DVSS', 'VSS'] 1 ohm (simulation element)
+src: 35 devices flat, 23 after reduction; by type {'gf180_cm_io__asig_in': 1, 'ppolyf_u_1k_6p0': 6, 'pfet_06v0': 16}
+netgen: Final result: Circuits match uniquely.
+EQUIV: MATCH

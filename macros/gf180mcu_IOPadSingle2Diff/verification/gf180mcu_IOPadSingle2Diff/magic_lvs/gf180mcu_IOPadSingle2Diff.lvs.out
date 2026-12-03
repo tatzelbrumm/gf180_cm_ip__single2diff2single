@@ -71,78 +71,31 @@ Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pfet_06v0 and pfet_06v0 are equivalent.
-
-Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
-Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
-Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
-
-Subcircuit pins:
-Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0                       
--------------------------------------------|-------------------------------------------
-1                                          |1                                          
-2                                          |2                                          
-3                                          |3                                          
-4                                          |4                                          
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Device classes nfet_06v0 and nfet_06v0 are equivalent.
-
-Circuit 1 cell cap_nmos_06v0 and Circuit 2 cell cap_nmos_06v0 are black boxes.
-Warning: Equate pins:  cell cap_nmos_06v0 is a placeholder, treated as a black box.
-Warning: Equate pins:  cell cap_nmos_06v0 is a placeholder, treated as a black box.
-
-Subcircuit pins:
-Circuit 1: cap_nmos_06v0                   |Circuit 2: cap_nmos_06v0                   
--------------------------------------------|-------------------------------------------
-1                                          |1                                          
-2                                          |2                                          
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Device classes cap_nmos_06v0 and cap_nmos_06v0 are equivalent.
 Flattening unmatched subcell gf180_cm_io__asig_in in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
 Flattening unmatched subcell rtie_pair in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
 Flattening unmatched subcell pmos_unit_array4_g53 in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
 Flattening unmatched subcell deg_r4_ab in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
-Flattening unmatched subcell pmos_unit_array2_g50 in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
-Flattening unmatched subcell deg_r2_ab in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
-Flattening unmatched subcell nsink_s2d_el in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
-Flattening unmatched subcell capl_pair in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
-Flattening unmatched subcell ncasc_s2d_pad in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
-Flattening unmatched subcell nmirror_tree_s2d_pad in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
-Flattening unmatched subcell nsw_s2d_pad in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
-Flattening unmatched subcell nen_s2d_pad in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
-Flattening unmatched subcell pmos_s2d_loads in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
-Flattening unmatched subcell pmos_s2d_load_cascodes in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
-Flattening unmatched subcell pmos_s2d_bias_tails in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
-Flattening unmatched subcell pmos_s2d_pd_switches in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
-Flattening unmatched subcell pmos_s2d_ip in circuit gf180mcu_IOPadSingle2Diff (1)(1 instance)
 
 Cell gf180mcu_IOPadSingle2Diff (0) disconnected node: VDD
-Cell gf180mcu_IOPadSingle2Diff (0) disconnected node: en_3v3_b
 Cell gf180mcu_IOPadSingle2Diff (1) disconnected node: VDD
-Cell gf180mcu_IOPadSingle2Diff (1) disconnected node: en_3v3_b
-Class gf180mcu_IOPadSingle2Diff (0):  Merged 164 parallel devices.
-Class gf180mcu_IOPadSingle2Diff (0):  Merged 18 series devices.
-Class gf180mcu_IOPadSingle2Diff (1):  Merged 26 parallel devices.
-Class gf180mcu_IOPadSingle2Diff (1):  Merged 18 series devices.
+Class gf180mcu_IOPadSingle2Diff (0):  Merged 56 parallel devices.
+Class gf180mcu_IOPadSingle2Diff (0):  Merged 12 series devices.
+Class gf180mcu_IOPadSingle2Diff (1):  Merged 12 parallel devices.
+Class gf180mcu_IOPadSingle2Diff (1):  Merged 12 series devices.
 Cell gf180mcu_IOPadSingle2Diff (0) disconnected node: VDD
-Cell gf180mcu_IOPadSingle2Diff (0) disconnected node: en_3v3_b
 Cell gf180mcu_IOPadSingle2Diff (1) disconnected node: VDD
-Cell gf180mcu_IOPadSingle2Diff (1) disconnected node: en_3v3_b
 Subcircuit summary:
 Circuit 1: gf180mcu_IOPadSingle2Diff       |Circuit 2: gf180mcu_IOPadSingle2Diff       
 -------------------------------------------|-------------------------------------------
-pfet_06v0 (147->39)                        |pfet_06v0 (54->39)                         
-ppolyf_u_1k_6p0 (34->10)                   |ppolyf_u_1k_6p0 (34->10)                   
-nfet_06v0 (68->23)                         |nfet_06v0 (23)                             
-cap_nmos_06v0 (2)                          |cap_nmos_06v0 (2)                          
+pfet_06v0 (64->17)                         |pfet_06v0 (20->17)                         
+ppolyf_u_1k_6p0 (24->8)                    |ppolyf_u_1k_6p0 (24->8)                    
 nfet_06v0_dss (8)                          |nfet_06v0_dss (8)                          
+diode_pd2nw_06v0 (2->1)                    |diode_pd2nw_06v0 (2->1)                    
 pfet_06v0_dss (12)                         |pfet_06v0_dss (12)                         
 diode_nd2ps_06v0 (2->1)                    |diode_nd2ps_06v0 (2->1)                    
 ppolyf_u (4->1)                            |ppolyf_u (4->1)                            
-diode_pd2nw_06v0 (2->1)                    |diode_pd2nw_06v0 (2->1)                    
-Number of devices: 97                      |Number of devices: 97                      
-Number of nets: 40                         |Number of nets: 40                         
+Number of devices: 48                      |Number of devices: 48                      
+Number of nets: 22                         |Number of nets: 22                         
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Resolving symmetries by pin name.
@@ -152,18 +105,18 @@ Netlists match with 9 symmetries.
 Subcircuit pins:
 Circuit 1: gf180mcu_IOPadSingle2Diff       |Circuit 2: gf180mcu_IOPadSingle2Diff       
 -------------------------------------------|-------------------------------------------
-iref                                       |iref                                       
-VSS                                        |VSS                                        
-en_3v3                                     |en_3v3                                     
-vref                                       |vref                                       
-pad                                        |pad                                        
-outn                                       |outn                                       
 outp                                       |outp                                       
-vcm                                        |vcm                                        
+outn                                       |outn                                       
+VSS                                        |VSS                                        
+pad                                        |pad                                        
 DVSS                                       |DVSS                                       
+vref                                       |vref                                       
+vcm                                        |vcm                                        
 DVDD                                       |DVDD                                       
+vbp                                        |vbp                                        
+y                                          |y                                          
+x                                          |x                                          
 VDD                                        |VDD                                        
-en_3v3_b                                   |en_3v3_b                                   
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes gf180mcu_IOPadSingle2Diff and gf180mcu_IOPadSingle2Diff are equivalent.

@@ -11,14 +11,17 @@ of s2d_pad_in (build_pad_in.py). Pad-local um, core edge y = 350.
   D0' (x 2.5..39.75): pmos_unit_array4_g53 (A1 A2 = u0 u1, F2 = u2, F1 = u3) with deg_r4_ab in its channel, lower
       left corner (X0, Y0). South channel (Metal1 tracks TS between the gate-tie bars and the array), north channel
       (Metal1 tracks TN between the array and the core-edge tap ring).
-  Lane: the south nets that must reach the north side (x, y, vref, vcm) climb on Metal1 tracks right of the array
-      (x 38.45..40.66, between the array's Metal1 and the moved block's Metal1 at 42.41) and switch to Metal2 at
-      y Y_SW below the north channel.
-  ana: south pin -> Metal2 riser at x 41.0 into the left end of the block's ana stub (y 292.1); north pin -> north
-      track east to x 57.075 -> Metal2 down onto the top of the ana stub (y 309.8). ana is not a port.
+  Lanes: the south nets that must reach the north side climb beside the array. x, vcm, y on Metal1 tracks right of
+      the array at equal pitch, vcm in the middle (x 38.9 / 39.8 / 40.7, between the array's Metal1 and the moved
+      block's Metal1 at 42.41), switching to Metal2 at y Y_SW below the north channel; vref alone on a Metal1 track
+      left of the array (x 2.0). So each bias line sees x and y alike or not at all: their coupling to the fold nodes
+      cancels for the differential signal (first build: x -> vref 17.3 fF, nothing from y; vcm 11.8 / 16.3 fF).
+  ana: south pin -> Metal2 riser at x X_ANA_S into the left end of the block's ana stub (y 292.1), 0.67 um clear of
+      the y lane; north pin -> north track east to x 57.075 -> Metal2 down onto the top of the ana stub (y 309.8).
+      ana is not a port.
   D1' (right of the PAD riser): rtie_pair at RTIE_AT; the pg bar is lengthened to its pg pin.
   Core-edge pins (Metal2 0.38 um, reaching y = 350, labels 36/10): outn 20, outp 25, vref 30, vbp 36.97 (the array's
-      vbp line, straight up), vcm 40.0 (its lane), x 45, y 50.
+      vbp line, straight up), vcm 39.8 (its lane, straight up), x 45, y 50.
 Metal3 and above: only the Via2 taps (Metal3 pads) under the pad's own rails: DVDD for the array's vdd lines and
 rtie_pair's dvdd end, DVSS for deg_r4_ab's body and rtie_pair's dvss end. No Metal3 wiring.
 Cells of the base pad that differ from the default gutted pad under the same name are renamed with the suffix
@@ -55,17 +58,21 @@ RTIE_AT = (59.5, 214.0)             # right of the PAD riser (Metal2 x 56.1..58.
 TS = [round(213.3 + PITCH * k, 3) for k in range(5)]        # south tracks (Metal1), above the ng bar (y 212.8)
 TN = [round(338.75 + PITCH * k, 3) for k in range(6)]       # north tracks (Metal1), below the tap ring (y 348.945)
 Y_SW = 335.0                        # lane: Metal1 below, Metal2 above
-X_ANA_S = 41.0                      # ana riser (Metal2) from the south channel into the block's ana stub
+X_ANA_S = 41.75                     # ana riser (Metal2) from the south channel into the block's ana stub
+X_LANE_W = 2.0                      # vref's lane left of the array (Metal1; pad ring Metal1 to x 0.41, array's 3.51)
 ANA_STUB_S = 292.6                  # 0.5 um into the stub's horizontal part (y 292.1..294.6, x 39.33..57.575)
 X_ANA_N, ANA_STUB_N = 57.075, 309.3  # top of the stub's vertical part (x 56.575..57.575, to y 309.805)
 
 UNIT4 = build_pad_wide.UNIT4        # u0 u1 = A1 A2 (ana / vref), u2 = F2 (outn / vcm), u3 = F1 (vcm / outp)
 NAME = {"voutn": "outn", "voutp": "outp"}
-# south: track index and lane x (the lower the track, the further right its lane: no Metal1 crossings)
-SOUTH = {"ana": (0, None), "y": (1, 40.66), "vcm": (2, 40.0), "x": (3, 39.11), "vref": (4, 38.45)}
-# north: track index; outp above vref and x (its riser at x 25 passes their pin stubs at 24.61 / 25.37)
-NORTH = {"ana": 0, "x": 1, "y": 2, "vref": 3, "outp": 4, "outn": 5}
-CORE = {"outn": 20.0, "outp": 25.0, "vref": 30.0, "vbp": None, "vcm": 40.0, "x": 45.0, "y": 50.0}
+# south: track index and lane x (right lane: the lower the track, the further right its lane, so no Metal1
+# crossings; vref goes west on the lowest track, which it shares with ana going east; track 1 stays empty, so that
+# ana's track has no fold node beside it)
+SOUTH = {"ana": (0, None), "vref": (0, X_LANE_W), "y": (2, 40.7), "vcm": (3, 39.8), "x": (4, 38.9)}
+# north: track index; outp above vref and x (its riser at x 25 passes their pin stubs at 24.61 / 25.37); ana's
+# only neighbour is vref; x and y next to each other
+NORTH = {"ana": 0, "vref": 1, "x": 2, "y": 3, "outp": 4, "outn": 5}
+CORE = {"outn": 20.0, "outp": 25.0, "vref": 30.0, "vbp": None, "vcm": 39.8, "x": 45.0, "y": 50.0}
 DVDD_TAPS = (265.5, 273.5, 281.5, 297.5)      # Via2 on the array's vdd lines under the DVDD rails 262-285, 294-301
 
 
@@ -119,14 +126,18 @@ class Pad75:
                         r.wire("m2", net, px, min(py, top) if edge == "N" else max(py, top), px, yt)
                         r.via(net, px, yt, "m1", "m2")
                         pins.setdefault((edge, net), []).append(px)
-        # south channel: each track from its westmost pin east to its lane (ana: to its riser)
+        # south channel: each track from its pins to its lane (ana: to its riser)
         for net, (k, xl) in SOUTH.items():
             xs = pins[("S", net)]
             xe = X_ANA_S if net == "ana" else xl
-            r.wire("m1", net, min(xs), TS[k], xe, TS[k])
+            r.wire("m1", net, min(xs + [xe]), TS[k], max(xs + [xe]), TS[k])
             if net == "ana":
                 r.via(net, X_ANA_S, TS[k], "m1", "m2")
                 r.wire("m2", net, X_ANA_S, TS[k], X_ANA_S, ANA_STUB_S)
+                continue
+            if xl == X_LANE_W:                                         # west lane: Metal1 up to its north track
+                r.wire("m1", net, xl, TS[k], xl, TN[NORTH[net]])
+                pins[("N", net)].append(xl)
                 continue
             r.wire("m1", net, xl, TS[k], xl, Y_SW)                   # lane, Metal1
             r.via(net, xl, Y_SW, "m1", "m2")
