@@ -723,3 +723,12 @@ Note 06:10 UTC: the fail-safe results file of bd14eb6c (on migration via 6bc0bb6
 8 floating Metal2 islands (36/10 pin boxes of the pad cell, core edge y 348.8..349.8). Its case C I(DVDD) 462.8 uA is
 **superseded**. With l2-output-pad d709fde2 (floating nodes tied through 1 TOhm in the wrapper), case C gives 534.63 uA,
 the same as the 2 Dec extraction. The rerun of fail-safe, typical, stress and I_Q is pending.
+
+## g1-pad-devices 36276de7 (orphaned 36/10 pin boxes removed), 2026-12-03 06:25 UTC
+
+Clean worktree @ 36276de7, `make_pad_layouts.py` rerun for asig_in, asig_out (plain and `--wide 4`): XOR 0 against
+the commit. Flat per-layer XOR, migration vs 36276de7, for all six committed forms: only 36/10 differs; asig_in, _w4_4,
+_cdmr 3 boxes at x 5.965, 10.330, 70.860, y 348.705; asig_out, _w4_4, _cdmr 8 boxes at x 3.360, 5.965, 10.330, 11.385,
+68.670, 69.400, 70.130, 70.860, y 348.795. All other layers 0. Its LVS (16 runs) reported MATCH with byte-identical
+outputs (not rerun: only unconnected pin-datatype boxes removed). **ACCEPTED, merged.** Consumers rebuild at their next
+build: `*_wr4_4` (l2-input-pad `make_pad_lohi.py`, l2-output-pad `make_pad_wr.py`), harness view (h-harness).
