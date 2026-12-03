@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 20:34; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 01:17; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -11173,7 +11173,7 @@ Notifications are queued for this session (more may arrive before you read them)
 
 *[Called ReadNotifications (16 lines of output).]*
 
-*[Log acceptance, export chat log, push notes (in the cloud container).]*
+*[Log acceptance, export chat log, push notes (in the cloud container; 2 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -11182,6 +11182,558 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break || (sleep $((2**i)); git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD); done; git log --oneline -1; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head -3
+```
+
+</details>
+
+The coordinator reran all the checks on the new control row, got the same results, and merged it into `migration`. `s16_bg` stays on hold while you review the new transistor cells.
+
+I've noted the acceptance in the run log and exported the chat log to `sudel_buecher` (`1ed4f868`). I'm standing by for the next instruction.
+
+## Turn 41 — 2026-12-03 01:10
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+A new task from the owner, via the coordinator: partition `s16_core` against the drawn schematic sheets (phase 1, a document only). Reading the task file first.
+
+*[Fetch migration and read the repartition task (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration claude/l2-slot && git log --oneline -5 origin/migration && git show origin/migration:docs/launch/l2_s16_core_REPARTITION_TASK.md
+```
+
+</details>
+
+*[Locate the drawn sheets and their netlists (in the cloud container; 42 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree -r --name-only origin/migration | grep -E "(oa_core_pd|bias_dist_pd|pad_ref_rb|bias_tree_rb|vcm_rb|vref_s2d_rb|bypass_rb|bg_core_pd)" | grep -v -E "\.png$|\.svg$" | head -40; which xschem netgen
+```
+
+</details>
+
+*[Find how g2-slot netlists and checks its sheets (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree -r --name-only origin/migration | grep -E "check_sheets|draw_logic|xschemrc" | head; git show origin/migration:docs/migration/g2-slot/SUMMARY.md | grep -n -i "sheet\|xschem -" | head -30
+```
+
+</details>
+
+*[Created task "s16_core partition vs drawn sheets (phase 1)".]*
+
+*[List g2-slot scripts on migration (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-tree -r --name-only origin/migration scripts/g2slot | head -30
+```
+
+</details>
+
+*[Read how g2-slot netlists the sheets (in the cloud container; 87 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:scripts/g2slot/check_sheets.py | head -80; git show origin/migration:scripts/g2slot/xs.py | head -60
+```
+
+</details>
+
+*[Inspect the sheet netlisting and comparison helpers (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:scripts/g2slot/xs.py | grep -n "^def \|instance\|name" | sed -n 1,60p
+```
+
+</details>
+
+*[Read the netlist and compare functions (in the cloud container; 74 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/migration:scripts/g2slot/xs.py | sed -n 195,275p
+```
+
+</details>
+
+Netlisting the drawn sheets from migration with g2-slot's own helper, to get the sheets' instance and net names, since the schematic is master.
+
+*[Netlist the drawn sheets from a migration worktree (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad && rm -rf $S/mig && git worktree add -q --detach $S/mig origin/migration && cd $S/mig && mkdir -p $S/sheets && python3 - "$S" <<'EOF'
+import sys, os, shutil
+S=sys.argv[1]
+sys.path.insert(0, "scripts/g2slot")
+import xs
+for c, sch in [("oa_core_pd","macros/oa_core_pd/schematic/xschem/oa_core_pd.sch"),("bias_dist_pd","macros/bias_dist_pd/schematic/xschem/bias_dist_pd.sch"),
+               ("bg_core_pd","macros/bg_core_pd/schematic/xschem/bg_core_pd.sch")]+[(c,f"macros/pad_ref_rb/schematic/xschem/{c}.sch") for c in ("pad_ref_rb","bias_tree_rb","vcm_rb","vref_s2d_rb","bypass_rb")]:
+    net = xs.xschem_netlist(sch)
+    shutil.copy(net, f"{S}/sheets/{c}.spice")
+    d = xs.read_spice(net)
+    print(c, {k:(len(v["insts"]), v["ports"]) for k,v in d.items()})
+EOF
+```
+
+</details>
+
+*[Show the sheet netlists of the small macros (in the cloud container; 116 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; for c in oa_core_pd bias_dist_pd bias_tree_rb vref_s2d_rb bypass_rb pad_ref_rb; do echo "== $c"; grep -v "^\*\|^$\|^\.\(param\|include\|lib\|end\b\)" $S/sheets/$c.spice | grep -v "^\.subckt\|^\.ends\|^+" | cut -c1-200; done
+```
+
+</details>
+
+*[Read how the s16_core reference is written (in the cloud container; 98 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,98p scripts/l2_slot/s16_core_ref.py
+```
+
+</details>
+
+Both sides are netlisted. Next I need which layout cell holds each `s16_core` device. Reading the primitives' own netlists.
+
+*[List the devices inside each s16_core primitive (in the cloud container; 98 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/scripts/l2_slot/.cache && for c in pmos_oa_mirror pmos_oa_cascodes oa_npair_slot oa_triode_slot oa_nsmall_slot pmos_slot_switches nmirror_rb_slot nmirror_bd_slot nfold_rb_slot nsw_rb_slot pmos_rb_tails pmos_rb_tubs capb_cb; do echo "== $c"; grep -E "^[MXCmxc]" $c.net | awk '{print $1, $2, $3, $4, $5, $6, $7, $8}' | head -40; done 2>&1 | head -150
+```
+
+</details>
+
+*[Netlist the slot_16 sheet and show block connections (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad && cd $S/mig && python3 - "$S" <<'EOF'
+import sys, shutil
+S=sys.argv[1]; sys.path.insert(0,"scripts/g2slot"); import xs
+net=xs.xschem_netlist("macros/slot_16/schematic/xschem/slot_16.sch"); shutil.copy(net, f"{S}/sheets/slot_16.spice")
+d=xs.read_spice(net)["slot_16"]
+for k,v in d["insts"].items():
+    if v["cell"] in ("oa_core_pd","bg_core_pd","bias_dist_pd","pad_ref_rb") or k.upper().lstrip("X").startswith(("PD","DO","RB","CB")):
+        print(k, v["cell"], v["nodes"])
+print(d["ports"])
+EOF
+```
+
+</details>
+
+Writing a script that produces the device-by-device tables (sheet against `s16_core` against the layout primitive), so the partition is reproducible.
+
+*[Get instance boxes of the current s16_core and s16_bg (in the cloud container; 43 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as db
+for g in ("macros/s16_core/layout/klayout/s16_core.gds","macros/s16_bg/layout/klayout/s16_bg.gds"):
+    ly=db.Layout(); ly.read(g); t=ly.top_cell(); print(t.name, t.dbbox())
+    for i in t.each_inst():
+        print(f"  {i.cell.name:22s} {i.dbbox()}  {i.dbbox().width()*i.dbbox().height():.0f}")
+EOF
+grep -n "^place(" scripts/l2_slot/s16_core.py | cut -c1-60
+```
+
+</details>
+
+*[Wrote s16_core_partition.py (in the cloud container; 1 lines of output).]*
+
+*[Run the partition generator (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad && ls macros/s16_core/layout/klayout/prims/ | head -30; python3 scripts/l2_slot/s16_core_partition.py $S/mig > $S/partition_tables.md 2> $S/partition.err; tail -5 $S/partition.err; wc -l $S/partition_tables.md
+```
+
+</details>
+
+*[Inspect parsed sheet parameter keys (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/mig && python3 -c "
+import sys; sys.path.insert(0,'scripts/g2slot'); import xs
+d=xs.read_spice('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/sheets/oa_core_pd.spice')['oa_core_pd']
+print(list(d['insts'].items())[:2])
+d=xs.read_spice('/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/sheets/bypass_rb.spice')['bypass_rb']
+print(list(d['insts'].items())[:2])"
+```
+
+</details>
+
+*[Fix parameter keys and rerun the generator (in the cloud container; 179 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/l2_slot/s16_core_partition.py"; s=open(p).read()
+old='''            sw, sl, snf = inst["params"].get("W") or inst["params"].get("c_width"), \\
+                inst["params"].get("L") or inst["params"].get("c_length"), inst["params"].get("nf", 1)'''
+new='''            pp = inst["params"]
+            sw, sl, snf = pp.get("w") or pp.get("c_width"), pp.get("l") or pp.get("c_length"), pp.get("nf", 1)'''
+assert old in s; s=s.replace(old,new)
+old='''    g = lambda *k: next((p[x] for x in k if x in p), None)  # noqa: E731
+    w, l, nf, m = g("W", "w", "c_width", "r_width"), g("L", "l", "c_length", "r_length"), g("nf"), g("m")'''
+new='''    g = lambda *k: next((p[x] for x in k if x in p), None)  # noqa: E731
+    w, l, nf, m = g("w", "c_width", "r_width"), g("l", "c_length", "r_length"), g("nf"), g("m")'''
+assert old in s; s=s.replace(old,new)
+open(p,"w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 scripts/l2_slot/s16_core_partition.py $S/mig > $S/partition_tables.md 2> $S/partition.err; tail -3 $S/partition.err; cat $S/partition_tables.md | cut -c1-330
+```
+
+</details>
+
+*[Collapse the resistor rows and regenerate (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/l2_slot/s16_core_partition.py"; s=open(p).read()
+old='''        for r in rows:
+            L.append("| " + " | ".join(str(x) for x in r) + " |")
+        if imap:
+            L += ["", "Internal nets, sheet -> s16_core: " + ", ".join(f"`{a}` -> `{b}`" for a, b in imap.items()
+                                                                    if a != b) + "."]'''
+new='''        rv = [r for r in rows if r[0].startswith("XRVCM_")]
+        if rv:     # one row for the resistor string
+            k = rows.index(rv[0])
+            rows = [r for r in rows if r not in rv]
+            rows.insert(k, (f"XRVCM_0..{len(rv) - 1}", rv[0][1], rv[0][2] + f" each, {len(rv)} in series",
+                            f"ivcm ... vss (taps `rvcm_9`, `gh` named on the sheet)", "-", "", "", rv[0][7], rv[0][8]))
+        for r in rows:
+            L.append("| " + " | ".join(str(x) for x in r) + " |")
+        diff = [f"`{a}` -> `{b}`" for a, b in imap.items() if a != b]
+        if diff:
+            L += ["", "Internal nets, sheet -> s16_core: " + ", ".join(diff) + "."]'''
+assert old in s; s=s.replace(old,new)
+open(p,"w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; python3 scripts/l2_slot/s16_core_partition.py $S/mig > $S/partition_tables.md 2> $S/partition.err; tail -2 $S/partition.err; grep -n "RVCM\|Internal" $S/partition_tables.md | cut -c1-200; wc -l $S/partition_tables.md
+```
+
+</details>
+
+*[Read the current floorplan section (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^## 2/,/^## 3/p' docs/migration/l2-slot/FLOORPLAN.md | head -40
+```
+
+</details>
+
+*[Estimate each macro's share of the current layout area (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys; sys.path.insert(0,"scripts/l2_slot")
+import s16_core_ref as R
+# primitive outline areas (s16_core.gds), and device -> macro
+A={"R1":689,"R2":570,"R5":529,"R6":198,"R3":644,"R7":328,"R4":114,"R8":37,"A":3677,"M":721,"B":856,"G":42,"C":1161,"D":280,"E":398,"F":230}
+from s16_core_partition import LAYOUT
+mac={}
+for d in ["P0","P0C","P8","P8C","P2","P2C","M11","M10","MC10","MCS","MCL","MS1A","MS1B","MS2","MS3","SVPG","SKS","DOAP0","DNPR","DTRI"]: mac[d]="oa_core_pd"
+for d in ["PO0","POC0","PS0","PO1","POC1","PS1","PO2","POC2","PS2","TSN","TSP","SPU"]: mac[d]="bias_dist_pd"
+mac["SPG"]="bg_core_pd"
+for d in ["TGN","TGP","TDN","NI","NBP","BP","PBNC","BNC","DNRB","DTL"]: mac[d]="bias_tree_rb"
+for d in ["BT","BA","BB","BD","BM","SPDC","CB","DNBD"]: mac[d]="vcm_rb"
+for d in ["F","SF","SPDR","DFLD"]: mac[d]="vref_s2d_rb"
+dev={d[0]:d[6]*d[7] for d in R.DEV}; dev["CB"]=144
+# DOAE: split between oa_core and dist by unit count (11 vs 60)
+out={}
+byinst={}
+for d,(i,c,_) in LAYOUT.items(): byinst.setdefault(i,[]).append(d)
+for i,ds in byinst.items():
+    tot=sum(dev[d] for d in ds)
+    for d in ds:
+        if d=="DOAE":
+            for m,f in (("oa_core_pd",11/71),("bias_dist_pd",60/71)): out[m]=out.get(m,0)+A[i]*dev[d]/tot*f
+            continue
+        out[mac[d]]=out.get(mac[d],0)+A[i]*dev[d]/tot
+for k,v in sorted(out.items()): print(f"{k:14s} {v:6.0f}")
+print("sum", round(sum(out.values())))
+# BG legs from s16_bg: mirror 2039 * 4/7, leg cascodes 197, cascodes 197/3; RVCM 614
+legs=2039*4/7+197+197/3; print("bg legs", round(legs), "rvcm 614")
+EOF
+```
+
+</details>
+
+Writing `S16_CORE_PARTITION.md`: findings, the generated tables, the proposed hierarchy, and the decisions the owner needs to make.
+
+*[Assemble the partition document (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad && cat > $S/part_head.md <<'EOF'
+# s16_core: partition against the drawn schematics (phase 1, no layout)
+
+Session `l2-slot`, 2026-12-03. Task: `docs/launch/l2_s16_core_REPARTITION_TASK.md` on `migration` @ `847e50f6`
+(owner: "the `s16_core` layout is a mess; partition it and correlate it to the drawn schematic macros, then lay it
+out"; schematic is master). This file is phase 1 only; nothing in the layout changed.
+
+Sources. Sheets: `migration` @ `847e50f6`, netlisted with xschem by g2-slot's own helper (`scripts/g2slot/xs.py`,
+the sheets' rc `macros/slot_16/schematic/xschem/xschemrc`): `oa_core_pd`, `bias_dist_pd`, `bg_core_pd`,
+`pad_ref_rb` with its sub-sheets `bias_tree_rb`, `vcm_rb`, `vref_s2d_rb`, `bypass_rb`, and `slot_16` for how the
+blocks are tied. Layout: `macros/s16_core/layout/klayout/s16_core.gds` and its LVS reference
+`macros/s16_core/netlist/source/s16_core.cdl` (`scripts/l2_slot/s16_core_ref.py`; the layout matches it, SUMMARY
+rows 1 and 7), the primitives' own netlists (`scripts/l2_slot/prims.py`, pinned commits). Tables of section 2 are
+generated: `python3 scripts/l2_slot/s16_core_partition.py <migration checkout>`. [V] = checked here, [I] = inferred.
+
+## 1. Findings
+
+1. **Every device of the three sheets that is in `s16_core` has the sheet's model, W, L, nf and connections** (54
+   devices: `oa_core_pd` 17 of 17, `bias_dist_pd` 12 of 20, `pad_ref_rb` sub-sheets 24 of 52 counting the 26
+   resistor stripes one by one, plus `bg_core_pd`'s SPG) [V]. Port nets map through the `slot_16` sheet; the only
+   internal-net renames are `ks` -> `ks_oa` (`oa_core_pd`) and `net1` / `net3` / `net5` -> `co0` / `co1` / `co2`
+   (`bias_dist_pd`, unnamed on the sheet) [V]. Two `SPD` instances (`vcm_rb`, `vref_s2d_rb`) are called `SPDC` /
+   `SPDR` in the flat `s16_core` [V].
+2. **The mess is the grouping, not the circuit.** The 16 layout primitives were cut by device kind and matching
+   group across the sheets, so 7 of them hold devices of two or three sheets (section 2.8) [V]:
+   `pmos_oa_mirror` (P0 / P2 / P8 of `oa_core_pd` with PO0..2 of `bias_dist_pd` in one common-centroid array),
+   `pmos_oa_cascodes` (P0C / P2C / P8C with POC0..2), `pmos_slot_switches` (three sheets), `nsw_rb_slot` (three
+   sub-sheets), `nmirror_rb_slot`, `nfold_rb_slot`, `pmos_rb_tails` (two sub-sheets each).
+3. **Sheet devices that are not in `s16_core`** [V]:
+   - `bias_dist_pd`'s bandgap legs PB0..2, PBV, PBC0..2, PBCV (8 devices) are in `s16_bg`: PB0..2 / PBV in the
+     common-centroid `pmos_bg_mirror` with `bg_core_pd`'s PA / PB, the cascodes in `pmos_bg_leg_cascodes` /
+     `pmos_bg_cascodes` (the coordinator's split of 2026-12-01 18:08, for area).
+   - `vcm_rb`'s RVCM (26 stripes) is in `s16_bg` (`l2s_rvcm`); `bypass_rb`'s CBM / CBR are slot-level cells outside
+     the box (`capb_vcm`, `capb_vref`).
+   - Sheet dummies: MDTN6 (`bias_tree_rb`) and MDT[0:1] (`vcm_rb`) are not drawn; MDTN7, MDPBN, MDM[0:1] are drawn
+     as the primitives' own dummies with other sizes (DNRB W 2.4 = MDTN7; DTL 2 x 4 / 4 for MDPBN's 8 / 4; DNBD one
+     W 3 for MDM's 2 x W 2).
+4. **`s16_core` devices in no sheet** (section 2.9): 8 dummy groups drawn by the primitives (DOAE, DOAP0, DNPR,
+   DTRI, DFLD, and the three above) and `bg_core_pd`'s SPG [V]. The owner's list is section 4.
+5. **Ports.** `bias_dist_pd` has `en0_b`, `en1_b`, `en2_b`; the `slot_16` sheet ties all three to `en5_b`, and
+   `s16_core` has the one net (correct as drawn; inside a `bias_dist_pd` cell they stay three pins, tied at the
+   block level) [V]. Because of the split above, `s16_core` has ports that are internal nets of a sheet: `d0`,
+   `d1`, `d2`, `vpcl` (inside `bias_dist_pd`), `ivcm` (a `bias_dist_pd` / `pad_ref_rb` net), `bg5` (SPG's gate,
+   `bg_core_pd`); and `iout0` is internal to `s16_core` while it is the sheets' `irb` (`slot_16`), `iout0`
+   (`bias_dist_pd`) and `iref` (`pad_ref_rb`) [V]. Section 3.3 lists the ports after the repartition.
+
+EOF
+cat > $S/part_tail.md <<'EOF'
+
+## 3. Proposed hierarchy (phase 2)
+
+### 3.1 Cells
+
+One layout cell per drawn sheet, each LVS-clean on its own against the netlist xschem writes from its sheet (plus
+the dummies of section 4 once the owner settles them), assembled in `s16_core` with the same frame (the art box,
+455.25 x 37.35 um), the same Metal4 shield and Metal3 block wiring as now:
+
+| cell | contents (sheet instances) | where | area, rough [I] |
+| --- | --- | --- | --- |
+| `oa_core_pd` | all 17; its own mirror array (P0, P2, P8: 11 units of 4 / 4 um) and cascode row | box | ~3 700 um2 |
+| `bias_dist_pd` | all 20: PO0..2 array (60 units), PB0..2 / PBV array (24 units), the 7 cascodes in one row, PS0..2, TSN, TSP, SPU | box | ~5 100 um2 (3 650 now + 1 430 from `s16_bg`) |
+| `bias_tree_rb` | 11 (with MDTN6, MDTN7, MDPBN as drawn on the sheet) | box | ~1 100 um2 |
+| `vcm_rb` | 37 (with MDT[0:1], MDM[0:1], CB and the 26 RVCM stripes) | box | ~2 100 um2 (1 365 + RVCM 614 from `s16_bg`) |
+| `vref_s2d_rb` | 3 | box | ~700 um2 |
+| `bypass_rb` | CBM, CBR | slot level, outside the box (where `capb_vcm` / `capb_vref` are now) | ~2 300 um2 |
+| `bg_core_pd` | SPG moves to `s16_bg` (with the rest of the sheet) | `s16_bg` | - |
+
+`pad_ref_rb` itself has no layout cell: its four sub-sheet cells are placed directly (three in the box, `bypass_rb`
+outside), and the `slot_16` LVS checks the wiring against the `slot_16` sheet, which instantiates `pad_ref_rb`
+(flattened on both sides). Under the box: ~12 700 um2 of 17 004 (75 %) by the current primitives' density, against
+10 473 (62 %) now; separate cells with their own rings add some of that again [I]. Without the bandgap legs and RVCM
+(decision 1 below, option b): ~10 700 um2 (63 %).
+
+### 3.2 Placement in the box (west = pad side)
+
+| x in the box (um) | cell | reason |
+| --- | --- | --- |
+| 0 .. ~115 | `bias_tree_rb`, `vref_s2d_rb`, `vcm_rb` (two rows) | as now: `vcm_rb` / `vref_rb` leave toward the pads and the control row |
+| ~120 .. ~235 | `oa_core_pd` | as now (its mirror, start-up, triode and pair stay together) |
+| ~240 .. 455 | `bias_dist_pd` | east end, above `s16_bg` (slot x 449..687 = box x 217..455): `vpg_bg` / `vpc_bg` come up from the bandgap, `iout1` / `iout2` leave at the bottom edge as now |
+
+### 3.3 `s16_core` ports after the repartition
+
+`vdd`, `vss` (shield), `vref_rb`, `vcm_rb`, `en5`, `en5_b`, `iout1`, `iout2`, `vpg_bg`, `vpc_bg`, `selbg`,
+`selbg_b`, `oa5`, `oa5_b` (14, from 20). Gone: `d0`, `d1`, `d2`, `vpcl`, `ivcm` (inside `bias_dist_pd` /
+between it and `vcm_rb` once the legs and RVCM are in the box), `bg5` (SPG goes to `s16_bg`, which needs `bg5`
+from the control row: one more net there).
+
+## 4. For the owner: decisions and dummies (sheets not edited)
+
+**Decision 1, bandgap legs.** `bias_dist_pd`'s PB0..2 / PBV share a common-centroid array with `bg_core_pd`'s PA /
+PB in `s16_bg`. One cell per sheet means either (a) the legs move into the `bias_dist_pd` cell under the art
+(placed at the box's east end, about 20 to 40 um above `s16_bg`'s mirror), losing the shared centroid with PA / PB;
+or (b) they stay in `s16_bg`'s array and `bias_dist_pd` is drawn as two cells (OA part in the box, BG part in
+`s16_bg`), LVS-checked as one at the block level. Recommendation: (a). The leg currents' error from two separate
+arrays a few tens of um apart is a gradient effect, small next to the random mismatch of 24 / 4 um devices [I];
+and it removes five nets between `s16_core` and `s16_bg`. It also changes what l1-pmos-arrays is redrawing for
+`s16_bg` now (on hold): `pmos_bg_mirror` would hold only PA / PB (+ dummies), `pmos_bg_leg_cascodes` would go
+away, `pmos_bg_cascodes` would hold PBC / PAC only. That needs to be settled before either session draws.
+
+**Decision 2, OA mirror.** The same holds inside the box: P0 / P2 / P8 (`oa_core_pd`) and PO0..2
+(`bias_dist_pd`) share one 77-unit common-centroid array today, P0C / P2C / P8C and POC0..2 one cascode row.
+Per-sheet cells give two arrays and two rows; placed abutting (the `oa_core_pd` array next to the PO array) the
+distance is a few um [I]. Recommendation: split, abutted.
+
+**Dummies the layout needs that no sheet has** (proposed connections; the owner decides whether they go on the
+sheets; until then each cell's LVS reference is "sheet + this list"):
+
+| sheet | dummies | connection | why |
+| --- | --- | --- | --- |
+| `oa_core_pd` | mirror array row ends, 2 per row (4 / 4 um) | D = G = S = B = `vdd` | edge fingers of the P0 / P2 / P8 array |
+| `oa_core_pd` | partner finger of P0 (one unit in a pair slot) | D = `vpg`, G = S = B = `vdd` (off) | P0 has an odd unit count |
+| `oa_core_pd` | M10 / M11 row ends (W 5, L 2) | D = S = `vres`, G = `vnc` | as now (DNPR) |
+| `oa_core_pd` | MCS / MCL row ends (W 1, L 17.5) | D = G = S = `vbr` | as now (DTRI) |
+| `bias_dist_pd` | PO and PB array row ends (4 / 4 um) | D = G = S = B = `vdd` | edge fingers |
+| `vref_s2d_rb` | F row ends (W 10, L 2) | D = S = `vdd`, G = `vbnc` | as now (DFLD) |
+
+**Sheet dummies drawn differently today** (phase 2 draws the sheet's): MDTN6 (W 2 L 6, gate `ni`) and MDT[0:1]
+(2 x W 10 L 4, gate `vbp`) are missing; MDTN7 = DNRB (same); MDPBN (W 8 L 4) is drawn as 2 x W 4; MDM[0:1]
+(2 x W 2 L 6) is drawn as one W 3.
+
+**Named but unused on the sheets:** `vcm_rb`'s RVCM string carries the labels `rvcm_9` and `gh` at two taps; no
+device connects there [V]. `bias_dist_pd`'s cascode nodes are unnamed (`net1` .. `net7`); names like `co0` / `cb0`
+would make the layout's net names follow the sheet (optional).
+
+## 5. Phase 2 outline (after acceptance)
+
+1. One generator per cell (the L1 generators at their pinned commits, the same KLayout flow), reference netlist =
+   xschem netlist of the sheet (+ section 4); per cell: KLayout DRC 0, KLayout LVS match, Magic DRC 0, netgen match,
+   one negative test (a changed device must fail).
+2. `s16_core` assembled from the cells (placement of 3.2, Metal3 wiring, Metal4 shield as now); `slot_16` rebuilt;
+   slot-level LVS against the `slot_16` sheet's netlist; box check; `lvs_equiv_all.sh` updated.
+3. The old flat cell stays in git history and on the branch until the new block is accepted. If decision 1 is (a),
+   `s16_bg` changes too (outside this task's scope while it is on hold).
+EOF
+{ cat $S/part_head.md; echo "## 2. Device by device"; echo; echo "Columns: the sheet instance; its model and W / L / nf (um); its nodes d g s b with the sheet's ports written as the"; echo "\`s16_core\` nets they become; the \`s16_core\` device and the same for it; the layout primitive (instance letter in"; echo "\`scripts/l2_slot/s16_core.py\`, cell, device name in the primitive's netlist); status. nf is that of the netlists; the"; echo "layout's finger split is the primitive's (LVS compares total W)."; echo; sed 's/^### /### 2.x /' $S/partition_tables.md; cat $S/part_tail.md; } > docs/migration/l2-slot/S16_CORE_PARTITION.md
+python3 - <<'EOF'
+p="docs/migration/l2-slot/S16_CORE_PARTITION.md"; s=open(p).read()
+k=[0]
+import re
+def num(m):
+    k[0]+=1; return f"### 2.{k[0]} "
+s=re.sub(r"^### 2\.x ", num, s, flags=re.M)
+open(p,"w").write(s)
+EOF
+grep -n "^## \|^### " docs/migration/l2-slot/S16_CORE_PARTITION.md
+```
+
+</details>
+
+*[Count matched and unmatched sheet instances per table (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+awk '/^### 2\./{s=$2} /^\| X/{split($0,a,"|"); st=a[10]; gsub(/^ +| +$/,"",st); if (st ~ /same|renamed/) n[s]++; else m[s]++} END{for (k in n) print k, n[k], m[k]+0}' docs/migration/l2-slot/S16_CORE_PARTITION.md | sort
+```
+
+</details>
+
+*[Correct counts and section references (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="docs/migration/l2-slot/S16_CORE_PARTITION.md"; s=open(p).read()
+rep=[
+("""   devices: `oa_core_pd` 17 of 17, `bias_dist_pd` 12 of 20, `pad_ref_rb` sub-sheets 24 of 52 counting the 26
+   resistor stripes one by one, plus `bg_core_pd`'s SPG) [V].""",
+ """   devices: `oa_core_pd` 17 of 17, `bias_dist_pd` 12 of 20, `pad_ref_rb`'s sub-sheets 18 of 53 (`bias_tree_rb` 8 of
+   11, `vcm_rb` 7 of 37 with the 26 resistor stripes counted one by one, `vref_s2d_rb` 3 of 3, `bypass_rb` 0 of 2),
+   plus `bg_core_pd`'s SPG) [V]."""),
+("   group across the sheets, so 7 of them hold devices of two or three sheets (section 2.8) [V]:",
+ "   group across the sheets, so 7 of them hold devices of two or three sheets (section 2.9) [V]:"),
+("4. **`s16_core` devices in no sheet** (section 2.9):", "4. **`s16_core` devices in no sheet** (section 2.8):"),
+("### 2.7 bg_core_pd (`macros/bg_core_pd/schematic/xschem/bg_core_pd.sch`, 87 instances)",
+ "### 2.7 bg_core_pd (`macros/bg_core_pd/schematic/xschem/bg_core_pd.sch`, 87 instances; only SPG is in s16_core, the rest is `s16_bg`)"),
+]
+for a,b in rep:
+    assert a in s, a[:50]; s=s.replace(a,b)
+open(p,"w").write(s)
+EOF
+sed -n 1,60p docs/migration/l2-slot/S16_CORE_PARTITION.md | cut -c1-200 | head -60
+```
+
+</details>
+
+*[Fix count, commit and push the partition document (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/connections\*\* (54$/connections** (48/' docs/migration/l2-slot/S16_CORE_PARTITION.md && grep -n "connections\*\* (48" docs/migration/l2-slot/S16_CORE_PARTITION.md && git add docs/migration/l2-slot/S16_CORE_PARTITION.md scripts/l2_slot/s16_core_partition.py && git commit -q -m "l2-slot: S16_CORE_PARTITION.md (repartition task phase 1, no layout): s16_core device by device against the drawn sheets oa_core_pd, bias_dist_pd, pad_ref_rb (+ sub-sheets), bg_core_pd; s16_core-only dummies, port differences, proposed one-cell-per-sheet hierarchy and placement, owner decisions; generator s16_core_partition.py
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1; git status --short | head -3
+```
+
+</details>
+
+*[Append RUNLOG, export chat log, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-03 00:10 to 01:00 s16_core repartition, phase 1 (owner via coordinator; task migration 847e50f6)
+
+- Sheets netlisted with g2-slot's xs.py from a migration worktree (oa_core_pd, bias_dist_pd, bg_core_pd, pad_ref_rb +
+  4 sub-sheets, slot_16); compared device by device with s16_core_ref.py and the primitives' netlists
+  (scripts/l2_slot/s16_core_partition.py).
+- Result: 48 sheet devices in s16_core, all with the sheet's size and nets; 7 of 16 primitives mix sheets (the
+  "mess"); bias_dist_pd's 8 BG-leg devices and RVCM sit in s16_bg, bypass caps at slot level; 2 sheet dummies not
+  drawn, 3 drawn otherwise; 8 layout-only dummy groups + SPG listed.
+- Proposal: one cell per sheet (pad_ref_rb as its 4 sub-sheet cells, bypass_rb outside the box); BG legs and RVCM
+  into the box (~75 % of the box); two owner decisions (BG legs leave PA/PB's array; OA mirror split, abutted).
+  docs/migration/l2-slot/S16_CORE_PARTITION.md, claude/l2-slot f92fa16a. Reported; phase 2 waits for acceptance.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-slot sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: RUNLOG (s16_core repartition phase 1), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break || (sleep $((2**i)); git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD); done; git log --oneline -1
 ```
 
 </details>
