@@ -3,7 +3,7 @@
 Layout `macros/slot_16/layout/slot_16.gds` (1274.27 x 412.71 um, top cell `slot_16`), built by
 `scripts/l2_slot/p3slotroute.py` from the phase 3 blocks (`BLOCKS.md`), the two pads' slot parts s2d_slot
 (l2-input-pad e28c3c62) and d2s_slot (l2-output-pad 16c69ca0, option (c), 155 x 135 at (4.2, 2)), and the slot cells
-(`l2s_pd`, `l2s_do`, `l2s_rbus`, b7ad4fa8), against the slot_16 sheet at a315b53d (migration; g2-slot's
+(`l2s_pd`, `l2s_do`, `l2s_rbus`, b7ad4fa8), against the slot_16 sheet at 5a268019 (migration; g2-slot's
 XS2D and XD2S, the l2s_rbus dummies). Floorplan and its reasons: `SLOT_PLAN.md`, `p3slot.py`. Pre-checks of d2s_slot:
 `p3d2s.py` (cell) and `p3d2s.py --plan` (everything up to routing), both PASS.
 
@@ -229,7 +229,7 @@ The slot frame (wrapper pins) is read from tatzelbrumm/gf180_cm_slot16 @ 0033b25
     export SLOT16_GDS=<checkout of tatzelbrumm/gf180_cm_slot16 @ 0033b25>/final/gds/slot_16.gds
     python3 scripts/l2_slot/p3prims.py fetch
     python3 scripts/l2_slot/p3d2s.py --plan <sheets> scripts/l2_slot/.cache/p3/d2s_slot.gds scripts/l2_slot/.cache/p3/d2s_slot.net
-    python3 scripts/l2_slot/p3slotroute.py <sheets: checkout of migration a315b53d> route
+    python3 scripts/l2_slot/p3slotroute.py <sheets: checkout of migration 5a268019> route
     python3 scripts/l2_slot/p3slotroute.py <same> supplies
     python3 scripts/l2_slot/p3slotroute.py <same> check
     python3 scripts/l2_slot/p3slotroute.py <same> report

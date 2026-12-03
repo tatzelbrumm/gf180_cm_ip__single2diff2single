@@ -1,26 +1,26 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 16:16
+* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 16:21
 
 .SUBCKT slot_16
-X$1 \$71 \$10 \$60 \$72 s16_an_0_vref \$61 \$66 vdd_3v3 s16_an_0_outn
-+ s16_an_0_outp vdd_5v0 \$14 \$17 \$29 \$65 \$30 \$116 \$28 s16_an_0_vcm \$18
+X$1 \$71 \$11 \$60 \$72 s16_an_0_vref \$61 \$66 vdd_3v3 s16_an_0_outn
++ s16_an_0_outp vdd_5v0 \$14 \$17 \$30 \$65 \$31 \$116 \$29 s16_an_0_vcm \$18
 + enable dig_in[5] dig_in[0] dig_in[4] dig_in[3] dig_in[2] dig_in[1] dig_in[6]
 + vss_3v3|vss_5v0 s16_ctrl
-X$3 s16_an_1_vcn2 s16_an_0_vcm s16_an_1_vfb vdd_5v0 \$27 \$60 s16_an_1_vabp
+X$3 s16_an_1_vcn2 s16_an_0_vcm s16_an_1_vfb vdd_5v0 \$28 \$60 s16_an_1_vabp
 + s16_an_1_b s16_an_1_vabn s16_an_1_a s16_an_1_en_hvd vdd_3v3 \$65 \$66 \$61
 + vss_3v3|vss_5v0 d2s_slot
 X$10 \$60 \$61 s16_an_0_outn s16_an_0_outp s16_an_0_vcm \$35 vdd_5v0 s16_an_0_y
 + s16_an_0_x s16_an_0_vbp vss_3v3|vss_5v0 s2d_slot
-X$12 \$15 \$24 vdd_5v0 \$71 \$30 vss_3v3|vss_5v0 bg_core_pd
-X$13 \$19 \$21 \$24 \$35 \$30 \$36 \$31 \$30 \$15 \$28 \$30 \$27 \$29 vdd_5v0
+X$12 \$15 \$24 vdd_5v0 \$71 \$31 vss_3v3|vss_5v0 bg_core_pd
+X$13 \$19 \$21 \$24 \$35 \$31 \$36 \$32 \$31 \$15 \$29 \$31 \$28 \$30 vdd_5v0
 + vss_3v3|vss_5v0 bias_dist_pd
 X$14 vdd_5v0 \$18 \$21 \$19 \$17 vss_3v3|vss_5v0 oa_core_pd
-X$15 \$116 \$72 \$30 \$36 vdd_5v0 \$71 \$31 vss_3v3|vss_5v0 pad_ref_rb
+X$15 \$116 \$72 \$31 \$36 vdd_5v0 \$71 \$32 vss_3v3|vss_5v0 pad_ref_rb
 R$1 vss_3v3|vss_5v0 vss_3v3|vss_5v0 vss_3v3|vss_5v0 12500 ppolyf_u_1k_6p0 L=50U
 + W=4U
 R$2 s16_an_0_vref analog_bus3 vss_3v3|vss_5v0 50000 ppolyf_u_1k_6p0 L=50U W=1U
 R$3 s16_an_0_vcm analog_bus2 vss_3v3|vss_5v0 50000 ppolyf_u_1k_6p0 L=50U W=1U
 R$5 \$14 analog_bus0 vss_3v3|vss_5v0 50000 ppolyf_u_1k_6p0 L=50U W=1U
-R$7 \$10 analog_bus1 vss_3v3|vss_5v0 50000 ppolyf_u_1k_6p0 L=50U W=1U
+R$7 \$11 analog_bus1 vss_3v3|vss_5v0 50000 ppolyf_u_1k_6p0 L=50U W=1U
 M$9 vss_3v3|vss_5v0 vdd_3v3 dig_out[4] vss_3v3|vss_5v0 nfet_06v0 L=0.7U W=1U
 + AS=0.48P AD=0.3P PS=2.96U PD=1.6U
 M$10 dig_out[5] vdd_3v3 vss_3v3|vss_5v0 vss_3v3|vss_5v0 nfet_06v0 L=0.7U W=1U
@@ -45,9 +45,9 @@ M$19 vss_3v3|vss_5v0 vdd_3v3 dig_out[0] vss_3v3|vss_5v0 nfet_06v0 L=0.7U W=1U
 + AS=0.48P AD=0.3P PS=2.96U PD=1.6U
 M$20 dig_out[1] vdd_3v3 vss_3v3|vss_5v0 vss_3v3|vss_5v0 nfet_06v0 L=0.7U W=1U
 + AS=0.3P AD=0.48P PS=1.6U PD=2.96U
-M$21 vss_3v3|vss_5v0 \$30 s16_an_0_vcm vss_3v3|vss_5v0 nfet_06v0 L=1U W=1U
+M$21 vss_3v3|vss_5v0 \$31 s16_an_0_vcm vss_3v3|vss_5v0 nfet_06v0 L=1U W=1U
 + AS=0.48P AD=0.3P PS=2.96U PD=1.6U
-M$22 s16_an_0_vref \$30 vss_3v3|vss_5v0 vss_3v3|vss_5v0 nfet_06v0 L=1U W=1U
+M$22 s16_an_0_vref \$31 vss_3v3|vss_5v0 vss_3v3|vss_5v0 nfet_06v0 L=1U W=1U
 + AS=0.3P AD=0.48P PS=1.6U PD=2.96U
 .ENDS slot_16
 
@@ -181,7 +181,7 @@ M$44 outp en_3v3 vcm vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
 M$45 outn en_3v3 vcm vdd pfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
 M$46 \$32 \$32 vdd vdd pfet_06v0 L=6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
 M$51 \$28 vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
-M$55 \$30 vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
+M$55 \$31 vbp vdd vdd pfet_06v0 L=4U W=20U AS=6.1P AD=6.1P PS=27.44U PD=27.44U
 M$63 vdd vdd vdd vdd pfet_06v0 L=4U W=24U AS=8.4P AD=8.4P PS=38.8U PD=38.8U
 M$64 \$25 \$24 vdd vdd pfet_06v0 L=4U W=24U AS=6.24P AD=6.24P PS=26.08U
 + PD=26.08U
@@ -191,7 +191,7 @@ M$68 \$27 \$24 vdd vdd pfet_06v0 L=4U W=24U AS=6.24P AD=6.24P PS=26.08U
 + PD=26.08U
 M$79 \$11 vss vdd vdd pfet_06v0 L=50U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
 M$80 \$10 outp \$28 \$28 pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
-M$82 \$18 vcm \$30 \$30 pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
+M$82 \$18 vcm \$31 \$31 pfet_06v0 L=1U W=20U AS=7P AD=7P PS=31.4U PD=31.4U
 M$84 \$11 en_3v3 vss vss nfet_06v0 L=1U W=2U AS=0.96P AD=0.96P PS=4.96U PD=4.96U
 M$85 \$13 \$11 en_3v3 vss nfet_06v0 L=25U W=1U AS=0.48P AD=0.48P PS=2.96U
 + PD=2.96U
@@ -225,7 +225,7 @@ M$140 \$32 \$34 vss vss nfet_06v0 L=6U W=2.4U AS=0.936P AD=0.936P PS=5.16U
 + PD=5.16U
 R$142 vss vss vss 18150 ppolyf_u_1k_6p0 L=36.3U W=2U
 R$144 \$28 \$6 vss 145200 ppolyf_u_1k_6p0 L=145.2U W=1U
-R$146 \$30 \$7 vss 145200 ppolyf_u_1k_6p0 L=145.2U W=1U
+R$146 \$31 \$7 vss 145200 ppolyf_u_1k_6p0 L=145.2U W=1U
 C$152 outp vss 2.3e-13 cap_nmos_06v0 A=100P P=40U
 C$153 outn vss 2.3e-13 cap_nmos_06v0 A=100P P=40U
 .ENDS s2d_slot
@@ -321,24 +321,24 @@ M$121 vpc_bg selbg \$22 vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U
 
 .SUBCKT pad_ref_rb vcm vref en_b ivcm vdd en iref vss
 X$1 vdd \$11 \$5 en_b en iref \$1 vss bias_tree_rb
-X$2 \$1 \$5 vdd vref en_b vss vref_s2d_rb
+X$2 en_b \$5 vdd vref \$1 vss vref_s2d_rb
 X$3 \$11 ivcm vdd en_b vcm vss vcm_rb
-X$4 vref vcm vss bypass_rb
+X$4 vcm vref vss bypass_rb
 .ENDS pad_ref_rb
 
 .SUBCKT s16_ctrl en5 bus1 en_3v3 vref_rb vref_pad en_3v3_b vinn vdd3 outn outp
 + vdd5 bus0 oa5 bs5 vinp en5_b vcm_rb bs5_b vcm_pad oa5_b enable d5 d0 d4 d3 d2
 + d1 d6 vss
-X$1 en5_b vdd5 \$25 en5 vdd3 vss s16_ls5
-X$10 \$14 vdd5 \$43 \$9 vdd3 vss s16_ls5
-X$12 \$15 vdd5 \$36 \$10 vdd3 vss s16_ls5
-X$13 \$23 vdd5 \$24 \$17 vdd3 vss s16_ls5
+X$1 en5_b en5 vdd3 \$25 vdd5 vss s16_ls5
+X$10 \$14 \$9 vdd3 \$43 vdd5 vss s16_ls5
+X$12 \$15 \$10 vdd3 \$36 vdd5 vss s16_ls5
+X$13 \$23 \$17 vdd3 \$24 vdd5 vss s16_ls5
 X$14 d0 vdd3 d3 \$41 \$24 d4 enable \$43 \$25 d5 \$36 \$44 d2 \$32 \$28 d6 d1
 + vss s16_mode
-X$15 oa5_b vdd5 \$28 oa5 vdd3 vss s16_ls5
-X$16 bs5_b vdd5 \$32 bs5 vdd3 vss s16_ls5
-X$17 \$22 vdd5 \$41 \$19 vdd3 vss s16_ls5
-X$18 \$16 vdd5 \$44 \$20 vdd3 vss s16_ls5
+X$15 oa5_b oa5 vdd3 \$28 vdd5 vss s16_ls5
+X$16 bs5_b bs5 vdd3 \$32 vdd5 vss s16_ls5
+X$17 \$22 \$19 vdd3 \$41 vdd5 vss s16_ls5
+X$18 \$16 \$20 vdd3 \$44 vdd5 vss s16_ls5
 M$1 bus1 \$10 outn vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
 M$2 vinn \$20 bus1 vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U PD=4.88U
 M$3 vref_pad \$17 vref_rb vss nfet_05v0 L=0.6U W=2U AS=0.88P AD=0.88P PS=4.88U
@@ -381,12 +381,12 @@ M$24 en_3v3 en_3v3_b vss vss nfet_05v0 L=0.6U W=1U AS=0.44P AD=0.44P PS=2.88U
 + PD=2.88U
 .ENDS s16_ctrl
 
-.SUBCKT bypass_rb vref vcm vss
+.SUBCKT bypass_rb vcm vref vss
 C$1 vcm vss 1.3248e-12 cap_nmos_06v0_b A=576P P=96U
 C$2 vref vss 2.9808e-12 cap_nmos_06v0_b A=1296P P=144U
 .ENDS bypass_rb
 
-.SUBCKT vref_s2d_rb ni vbnc vdd vref en_b vss
+.SUBCKT vref_s2d_rb en_b vbnc vdd vref ni vss
 M$1 vdd vbnc vref vss nfet_06v0 L=2U W=40U AS=19.2P AD=19.2P PS=83.84U PD=83.84U
 M$5 vref ni vss vss nfet_06v0 L=6U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
 M$7 vref en_b vss vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
@@ -545,13 +545,13 @@ M$145 \$26 \$29 vdd3 vdd3 pfet_03v3 L=0.28U W=2.76U AS=0.966P AD=0.966P
 M$147 \$26 \$29 vss vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
 .ENDS s16_mode
 
-.SUBCKT s16_ls5 out_b vdd5 in out vdd3 vss
-M$1 \$4 in vdd3 vdd3 pfet_03v3 L=0.28U W=2.76U AS=0.966P AD=0.966P PS=5.54U
+.SUBCKT s16_ls5 out_b out vdd3 in vdd5 vss
+M$1 \$5 in vdd3 vdd3 pfet_03v3 L=0.28U W=2.76U AS=0.966P AD=0.966P PS=5.54U
 + PD=5.54U
-M$3 \$4 in vss vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
+M$3 \$5 in vss vss nfet_03v3 L=0.28U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
 M$5 \$I6 \$I4 vss vss nfet_05v0 L=0.6U W=2U AS=0.7P AD=0.7P PS=4.4U PD=4.4U
 M$7 out_b \$I6 vss vss nfet_05v0 L=0.6U W=4U AS=1.4P AD=1.4P PS=8.8U PD=8.8U
-M$11 \$I5 \$4 vss vss nfet_05v0 L=0.6U W=8U AS=2.8P AD=2.08P PS=13.4U PD=9.04U
+M$11 \$I5 \$5 vss vss nfet_05v0 L=0.6U W=8U AS=2.8P AD=2.08P PS=13.4U PD=9.04U
 M$13 \$I4 in vss vss nfet_05v0 L=0.6U W=8U AS=2.08P AD=2.8P PS=9.04U PD=13.4U
 M$15 vdd5 \$I4 \$I6 vdd5 pfet_05v0 L=0.5U W=4U AS=1.76P AD=1.04P PS=9.76U
 + PD=5.04U
