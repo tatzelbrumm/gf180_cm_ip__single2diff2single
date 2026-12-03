@@ -12,3 +12,4 @@ Metal1 blue, Via1 yellow, Metal2 pink, PR_bndry white.
 | `oa_triode_slot` | 113.62 x 7.53 | 13.20 x 24.16 | 1 line `vbr`, L 17.5: * MCS MCL MCL MCS * | vbr/vbr/vbr W 2 -> D = S = vss, G = vbr, W 2 | 4 / 4 PASS | PASS |
 | `oa_npair_slot` | 93.38 x 12.43 | 66.74 x 25.46 | 3 lines `vnc`, L 2: * ABAABAABA * each (A M10, B M11), up/down/up | vres/vnc/vres W 10 -> D = S = vss, G = vnc, W 30 | 4 / 4 PASS | PASS |
 | `nmirror_rb_slot` | 79.78 x 8.63 | 22.00 x 13.56 | 1 line `ni`, L 6: * NI NI NBP NI NBP NI NI SF SF * | vss/ni/vss W 2.4 -> same, W 2.4 | 4 / 4 PASS | PASS |
+| `nmirror_bd_slot` | 71.02 x 8.03 | 23.80 x 12.66 | 1 line `bd`, L 6: * BD BD BM BM BM BM BD BD * | vss/bd/vss W 3 -> same, W 3 | 4 / 4 PASS | PASS |
