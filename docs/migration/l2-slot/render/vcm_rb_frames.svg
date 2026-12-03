@@ -735,6 +735,14 @@ text {font-family: Sans-Serif;}
 <path class="l10" stroke-dasharray="1.84743,1.84743" style="fill:none;" d="M568.971 598.723L595.913 598.723L595.913 639.136L568.971 639.136L568.971 598.723"/>
 <path class="l10" stroke-dasharray="1.84743,1.84743" style="fill:none;" d="M121.545 333.155L271.649 333.155L271.649 619.892L121.545 619.892L121.545 333.155"/>
 <path class="l10" stroke-dasharray="1.84743,1.84743" style="fill:none;" d="M877.839 286.969L1043.34 286.969L1043.34 327.382L877.839 327.382L877.839 286.969"/>
+<path class="l10" stroke-dasharray="1.84743,1.84743" style="fill:none;" d="M466.015 225.388L725.81 225.388L725.81 296.591L466.015 296.591L466.015 225.388"/>
+<path class="l10" stroke-dasharray="1.84743,1.84743" style="fill:none;" d="M427.527 398.585L552.613 398.585L552.613 438.997L427.527 438.997L427.527 398.585"/>
+<path class="l10" stroke-dasharray="1.84743,1.84743" style="fill:none;" d="M442.922 587.177L537.218 587.177L537.218 627.59L442.922 627.59L442.922 587.177"/>
+<path class="l10" stroke-dasharray="1.84743,1.84743" style="fill:none;" d="M693.095 479.41L725.81 479.41L725.81 519.823L693.095 519.823L693.095 479.41"/>
+<path class="l10" stroke-dasharray="1.84743,1.84743" style="fill:none;" d="M354.399 587.177L387.114 587.177L387.114 627.59L354.399 627.59L354.399 587.177"/>
+<path class="l10" stroke-dasharray="1.84743,1.84743" style="fill:none;" d="M568.971 598.723L595.913 598.723L595.913 639.136L568.971 639.136L568.971 598.723"/>
+<path class="l10" stroke-dasharray="1.84743,1.84743" style="fill:none;" d="M121.545 333.155L271.649 333.155L271.649 619.892L121.545 619.892L121.545 333.155"/>
+<path class="l10" stroke-dasharray="1.84743,1.84743" style="fill:none;" d="M877.839 286.969L1043.34 286.969L1043.34 327.382L877.839 327.382L877.839 286.969"/>
 <text fill="#0099cc"  xml:space="preserve" font-size="6.60458" transform="translate(35.5157, 209.495)" >vdd</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="6.60458" transform="translate(35.5157, 655.958)" >vss</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="6.60458" transform="translate(35.9367, 286.712)" >vbp</text>
@@ -794,7 +802,7 @@ text {font-family: Sans-Serif;}
 <text fill="#0099cc"  xml:space="preserve" font-size="5.40375" transform="translate(452.544, 528.634)" >bd</text>
 <text fill="#222222"  xml:space="preserve" font-size="8.00555" transform="translate(168.693, 678.158)" >         vcm_rb_frames_preview.sch</text>
 <text fill="#222222"  xml:space="preserve" font-size="8.00555" transform="translate(168.693, 666.611)" >C. Maier (IHP) / g2-slot</text>
-<text fill="#222222"  xml:space="preserve" font-size="8.00555" transform="translate(388.826, 666.611)" >2026-12-03  04:13:43</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.00555" transform="translate(386.826, 666.611)" >2026-12-03  05:22:45</text>
 <text fill="#222222"  xml:space="preserve" font-size="20.0139" transform="translate(80.1706, 677.515)" >SCHEM</text>
 <text fill="#ff0000"  xml:space="preserve" font-size="3.00208" transform="translate(718.113, 285.846)" >D</text>
 <text fill="#ff0000"  xml:space="preserve" font-size="3.00208" transform="translate(718.113, 268.932)" >S</text>
@@ -1154,6 +1162,14 @@ text {font-family: Sans-Serif;}
 <text fill="#222222"  xml:space="preserve" font-size="6.00416" transform="translate(39.7579, 193.314)" >by scripts/g2slot/port_sheets.py: same placement and wiring, gf180 devices and sizes from macros/pad_ref_rb/netlist/source/pad_ref_rb.spice.</text>
 <text fill="#880088"  xml:space="preserve" font-size="6.00416" transform="translate(849.935, 240.269)" >[D] layout dummies (owner 2026-12-03; l2-slot BACKANNOTATION.md)</text>
 <text fill="#880088"  xml:space="preserve" font-size="4.00277" transform="translate(849.935, 248.459)" >DRV0..3: l2s_rvcm dummy stripes, ppolyf_u_1k_6p0 1 x 7.90 um, all terminals on vss</text>
+<text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(467.939, 221.464)" >[P] pmos_vcm_tail</text>
+<text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(429.451, 394.661)" >[P] pmos_rb_tubs</text>
+<text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(444.846, 583.253)" >[P] nmirror_bd_slot (1/2)</text>
+<text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(695.02, 475.486)" >[P] nmirror_bd_slot (2/2)</text>
+<text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(356.323, 583.253)" >[P] l2s_n_w1l1</text>
+<text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(570.895, 594.799)" >[P] capb_cb</text>
+<text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(123.47, 329.231)" >[P] l2s_rvcm (1/2)</text>
+<text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(879.763, 283.045)" >[P] l2s_rvcm (2/2)</text>
 <text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(467.939, 221.464)" >[P] pmos_vcm_tail</text>
 <text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(429.451, 394.661)" >[P] pmos_rb_tubs</text>
 <text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(444.846, 583.253)" >[P] nmirror_bd_slot (1/2)</text>

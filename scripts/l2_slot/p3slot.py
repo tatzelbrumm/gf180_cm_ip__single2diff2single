@@ -39,6 +39,12 @@ OLD = os.path.join(ROOT, "macros", "s16_core", "layout", "klayout", "prims")   #
 # l2-input-pad (2026-12-03): 150 x 140, its west edge 4.2 um from the slot's (a lane for vref, outp / outn / vcm), its
 # pad-side pins on the west edge at the pad pins' y (slot y = 332.355 - pad x: outn 312.355 .. y 282.355)
 S2D = (4.2, 225.4, 154.2, 365.4)
+# s2d_slot's pins as l2-input-pad confirmed them (2026-12-03 05:21), box frame: west edge Metal2 0.38 high, x 0 .. 1.2
+# (box y = 106.955 - pad x); south edge Metal2 stubs y 0 .. 1.2 (x centre, or x range for the supplies)
+S2D_PINS = {"outn": ("west", 86.955), "outp": ("west", 81.955), "vbp": ("west", 69.985), "vcm": ("west", 67.155),
+            "x": ("west", 61.955), "y": ("west", 56.955),
+            "iref": ("south", 15.05), "en_3v3": ("south", 25.55), "en_3v3_b": ("south", 50.75),
+            "vdd": ("south", (119.05, 121.05)), "vss": ("south", (134.05, 136.05))}
 # (instance, cell, x, y, orient): lower left of the outline after orient, slot frame; on the 0.7 um grid
 PLACE = [
     ("XC", "s16_ctrl", 8.4, 150.5, None),           # ports left (pad nets) and right (to the blocks, from the east)
@@ -195,7 +201,8 @@ Largest free rectangles (disjoint, largest first, from 2000 um2):
    282.355 (y). Box sent to l2-input-pad: 150 x 140 at (4.2, 225.4); its outn / outp / vbp / vcm / x / y on its west
    edge at those y (straight 4.2 um Metal2 stubs from the pad pins), the lane x 0 .. 4.2 for vref and for the
    branches of outp / outn / vcm down to s16_ctrl (Metal3), iref / en_3v3 / en_3v3_b / vdd / vss on its south edge.
-   Waiting for l2-input-pad's confirmation.
+   l2-input-pad confirmed the box and the pins (); en_3v3_b is a lone stub inside s2d_slot (fail-safe
+   enable), routed to for LVS.
 2. s16_ctrl has no room for the level shifters' keepers (owner's open decision). With them, each s16_ls5 grows by
    about 2 x 52 um (a 0.5 / 50 um x 4 PMOS stack), about 900 um2 for the eight.
 3. The slot-level devices l2s_pd (XPDV / XPDR), l2s_do (XDO0..11) and l2s_rbus (RB0..3) stay as accepted with

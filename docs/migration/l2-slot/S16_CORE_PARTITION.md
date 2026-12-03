@@ -464,9 +464,9 @@ extents plus 14 units.
 
 | sheet | frame (primitive cell) | instances | sheet dummies among them | rectangle x1 y1 x2 y2 | adjacent? | cell |
 | --- | --- | --- | --- | --- | --- | --- |
-| slot_16 | `l2s_pd` | PDV, PDR |  | 1997.5 -582.5 2082.5 -357.5 | yes | existing, l2-slot |
-| slot_16 | `l2s_do` | DO0, DO1, DO2, DO3, DO4, DO5, DO6, DO7, DO8, DO9, DO10, DO11 |  | 3117.5 -802.5 3202.5 622.5 | yes | existing, l2-slot |
-| slot_16 | `l2s_rbus` | RB0, RB1, RB2, RB3 |  | 2557.5 7.5 2627.5 472.5 | yes | existing, l2-slot (resistors) |
+| slot_16 | `l2s_pd` | PDV, PDR |  | 1997.5 -582.5 2082.5 -357.5 | yes | existing, l2-slot; blocks pin b7ad4fa8 |
+| slot_16 | `l2s_do` | DO0, DO1, DO2, DO3, DO4, DO5, DO6, DO7, DO8, DO9, DO10, DO11 |  | 3677.5 -772.5 3762.5 652.5 | yes | existing, l2-slot; blocks pin b7ad4fa8 |
+| slot_16 | `l2s_rbus` | RR0, RR1, RB0, RB1, RB2, RB3, RR6, RR7 | RR0, RR1, RR6, RR7 | 3117.5 -202.5 3187.5 742.5 | yes | existing, l2-slot (resistors; dummies on the sheet since g2-slot 6d458b1e); blocks pin b7ad4fa8 |
 | oa_core_pd | `pmos_oa_core_mirror (1/2)` | P0, P8, P2 |  | 437.5 -972.5 802.5 -867.5 | split, frame 1 of 2 | accepted, l1-pmos-arrays (second contact row); blocks pin fddad169 |
 | oa_core_pd | `pmos_oa_core_mirror (2/2)` | DMPL, DMPR, DP0 | DMPL, DMPR, DP0 | 1017.5 -382.5 1662.5 -277.5 | split, frame 2 of 2 | accepted, l1-pmos-arrays (second contact row); blocks pin fddad169 |
 | oa_core_pd | `l2s_p_w8l1nf2` | P8C |  | 557.5 -852.5 642.5 -747.5 | yes | single transistor, l2-slot (stretto stage; decision 2, coordinator 717ddc1a); blocks pin b7ad4fa8 |
@@ -550,7 +550,9 @@ two each. The sheets are not redrawn.
 
 **Drawing them on the sheets (coordinator 01:52, 02:01):** g2-slot draws them; the sheets are its files. The table
 above is `frame_list.py` run against the accepted sheets at `claude/g2-slot` fd5d2c48 (it supersedes the list at
-11839d6e, sent as 56ed83e6). Since fd5d2c48 each NMOS cell has the dummies its accepted layout draws: one DN in
+11839d6e, sent as 56ed83e6). Rerun on g2-slot 6d458b1e (2026-12-03): the seven block sheets are unchanged; on
+slot_16 (redrawn for s2d_slot) l2s_do moves with its instances and l2s_rbus also holds its dummy stripes RR0 / RR1 /
+RR6 / RR7, which g2-slot added to the sheet. Since fd5d2c48 each NMOS cell has the dummies its accepted layout draws: one DN in
 `oa_npair_slot`, one DT in `oa_triode_slot`, one DNP in `bg_npair_slot`, MDM as one device (W 3, nf 2) in
 `nmirror_bd_slot`. The other dummies are unchanged: DMPL / DMPR / DP0 in `pmos_oa_core_mirror`, DPOL / DPOR in
 `pmos_dist_oa_mirror`, DPBL / DPBR in `pmos_dist_bg_mirror`, DPL / DPR in `pmos_bg_mirror`, DR0..DR3 in `bg_res`,

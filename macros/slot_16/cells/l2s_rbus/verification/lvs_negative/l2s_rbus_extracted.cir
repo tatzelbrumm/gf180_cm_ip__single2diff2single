@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 05:07
+* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 05:22
 
 .SUBCKT l2s_rbus analog_bus0 analog_bus1 analog_bus2 analog_bus3 bus0_i bus1_i
 + sub vcm vref

@@ -588,6 +588,27 @@ text {font-family: Sans-Serif;}
 <path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M84.6285 596.68L116.678 596.68L116.678 636.27L84.6285 636.27L84.6285 596.68"/>
 <path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M144.957 596.68L177.006 596.68L177.006 636.27L144.957 636.27L144.957 596.68"/>
 <path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M84.6285 551.434L116.678 551.434L116.678 591.024L84.6285 591.024L84.6285 551.434"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M160.039 332.744L192.088 332.744L192.088 372.334L160.039 372.334L160.039 332.744"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M341.023 332.744L373.073 332.744L373.073 372.334L341.023 372.334L341.023 332.744"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M522.008 332.744L554.057 332.744L554.057 372.334L522.008 372.334L522.008 332.744"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M906.6 370.449L983.895 370.449L983.895 410.039L906.6 410.039L906.6 370.449"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M160.039 377.99L192.088 377.99L192.088 417.58L160.039 417.58L160.039 377.99"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M341.023 377.99L373.073 377.99L373.073 417.58L341.023 417.58L341.023 377.99"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M522.008 377.99L554.057 377.99L554.057 417.58L522.008 417.58L522.008 377.99"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M235.449 332.744L267.498 332.744L267.498 372.334L235.449 372.334L235.449 332.744"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M416.433 332.744L448.483 332.744L448.483 372.334L416.433 372.334L416.433 332.744"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M597.418 332.744L735.042 332.744L735.042 372.334L597.418 372.334L597.418 332.744"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M906.6 445.859L983.895 445.859L983.895 485.45L906.6 485.45L906.6 445.859"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M235.449 377.99L267.498 377.99L267.498 417.58L235.449 417.58L235.449 377.99"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M416.433 377.99L448.483 377.99L448.483 417.58L416.433 417.58L416.433 377.99"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M597.418 377.99L629.467 377.99L629.467 417.58L597.418 417.58L597.418 377.99"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M702.992 377.99L735.042 377.99L735.042 417.58L702.992 417.58L702.992 377.99"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M160.039 423.236L192.088 423.236L192.088 462.827L160.039 462.827L160.039 423.236"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M341.023 423.236L373.073 423.236L373.073 462.827L341.023 462.827L341.023 423.236"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M522.008 423.236L554.057 423.236L554.057 462.827L522.008 462.827L522.008 423.236"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M84.6285 596.68L116.678 596.68L116.678 636.27L84.6285 636.27L84.6285 596.68"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M144.957 596.68L177.006 596.68L177.006 636.27L144.957 636.27L144.957 596.68"/>
+<path class="l10" stroke-dasharray="1.80985,1.80985" style="fill:none;" d="M84.6285 551.434L116.678 551.434L116.678 591.024L84.6285 591.024L84.6285 551.434"/>
 <text fill="#0099cc"  xml:space="preserve" font-size="6.4702" transform="translate(28.3839, 309.633)" >vdd</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="6.4702" transform="translate(29.3839, 648.979)" >vss</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="6.4702" transform="translate(17.7963, 324.951)" >vpg_oa</text>
@@ -773,7 +794,7 @@ text {font-family: Sans-Serif;}
 <text fill="#0099cc"  xml:space="preserve" font-size="6.4702" transform="translate(121.53, 377.974)" >vpcl</text>
 <text fill="#222222"  xml:space="preserve" font-size="7.84266" transform="translate(174.178, 678.268)" >         bias_dist_pd_frames_preview.sch</text>
 <text fill="#222222"  xml:space="preserve" font-size="7.84266" transform="translate(174.178, 666.957)" >C. Maier (IHP) / g2-slot</text>
-<text fill="#222222"  xml:space="preserve" font-size="7.84266" transform="translate(388.163, 666.957)" >2026-12-03  04:13:42</text>
+<text fill="#222222"  xml:space="preserve" font-size="7.84266" transform="translate(386.163, 666.957)" >2026-12-03  05:22:44</text>
 <text fill="#222222"  xml:space="preserve" font-size="19.6067" transform="translate(87.4563, 677.639)" >SCHEM</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="6.4702" transform="translate(111.022, 555.188)" >vpc_bg</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="6.4702" transform="translate(65.7432, 574.04)" >selbg</text>
@@ -994,6 +1015,27 @@ text {font-family: Sans-Serif;}
 <text fill="#880088"  xml:space="preserve" font-size="5.882" transform="translate(879.264, 317.913)" >[D] layout dummies (owner 2026-12-03, S16_CORE_PARTITION section 4)</text>
 <text fill="#880088"  xml:space="preserve" font-size="3.92133" transform="translate(879.264, 325.936)" >DPOL, DPOR: pmos_dist_oa_mirror end dummies (XDEL / XDER), W 4 L 4 nf 4, gate on vpg_oa</text>
 <text fill="#880088"  xml:space="preserve" font-size="3.92133" transform="translate(879.264, 332.723)" >DPBL, DPBR: pmos_dist_bg_mirror end dummies (XDEL / XDER), W 4 L 4 nf 4, gate on vpg_bg</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(161.924, 328.9)" >[P] pmos_dist_oa_mirror (1/4)</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(342.908, 328.9)" >[P] pmos_dist_oa_mirror (2/4)</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(523.893, 328.9)" >[P] pmos_dist_oa_mirror (3/4)</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(908.485, 366.605)" >[P] pmos_dist_oa_mirror (4/4)</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(161.924, 374.146)" >[P] pmos_oa_cascodes (1/3)</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(342.908, 374.146)" >[P] pmos_oa_cascodes (2/3)</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(523.893, 374.146)" >[P] pmos_oa_cascodes (3/3)</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(237.334, 328.9)" >[P] pmos_dist_bg_mirror (1/4)</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(418.319, 328.9)" >[P] pmos_dist_bg_mirror (2/4)</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(599.303, 328.9)" >[P] pmos_dist_bg_mirror (3/4)</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(908.485, 442.015)" >[P] pmos_dist_bg_mirror (4/4)</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(237.334, 374.146)" >[P] pmos_dist_bg_cascodes (1/3)</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(418.319, 374.146)" >[P] pmos_dist_bg_cascodes (2/3)</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(599.303, 374.146)" >[P] pmos_dist_bg_cascodes (3/3)</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(704.878, 374.146)" >[P] l2s_p_w12l1nf2</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(161.924, 419.392)" >[P] l2s_p_w4l1</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(342.908, 419.392)" >[P] l2s_p_w4l1</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(523.893, 419.392)" >[P] l2s_p_w4l1</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(86.5137, 592.835)" >[P] l2s_p_w1l1</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(146.842, 592.835)" >[P] l2s_p_w1l1</text>
+<text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(86.5137, 547.589)" >[P] l2s_tsn</text>
 <text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(161.924, 328.9)" >[P] pmos_dist_oa_mirror (1/4)</text>
 <text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(342.908, 328.9)" >[P] pmos_dist_oa_mirror (2/4)</text>
 <text fill="#880088"  xml:space="preserve" font-size="4.90166" transform="translate(523.893, 328.9)" >[P] pmos_dist_oa_mirror (3/4)</text>

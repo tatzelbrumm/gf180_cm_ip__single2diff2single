@@ -9,7 +9,7 @@ l2s_rbus as accepted with slot_16 on 2 Dec, but put them through the same checks
 Cells: macros/s16_core/layout/klayout/prims/<cell>.gds at b7ad4fa8 (pinned in p3prims.LOCK). Reference: the devices
 of g2-slot's slot_16 sheet (macros/slot_16/netlist/source/slot_16.spice at the checkout given), each sheet net mapped
 onto the cell's port, written as SPICE (xschem dialect, netgen) and through the PDK converter as CDL (KLayout); a
-cell's layout-only dummies (devices with every terminal on one port, not on the sheet) are added and listed.
+cell's layout-only dummies (devices with every terminal on one port) that the sheet does not list are added and listed.
 Checks: KLayout DRC (PDK deck), KLayout LVS, negative LVS (the first device's W doubled must fail), Magic DRC +
 netgen, lu_check --per-well, render. Outputs under macros/slot_16/cells/<cell>/.
 
@@ -36,7 +36,7 @@ CELLS = {
     "l2s_pd": (["XPDV", "XPDR"], {"vcm": "vcm", "vref": "vref", "en5_b": "en_b", "vss_5v0": "vss"}),
     "l2s_do": ([f"XDO{k}" for k in range(12)],
                dict({f"dig_out{k}": f"do{k}" for k in range(12)}, vdd_3v3="g", vss_3v3="vss")),
-    "l2s_rbus": ([f"XRB{k}" for k in range(4)],
+    "l2s_rbus": ([f"XRB{k}" for k in range(4)] + ["XRR0", "XRR1", "XRR6", "XRR7"],    # XRR*: on the sheet since 6d458b1e
                  dict({f"analog_bus{k}": f"analog_bus{k}" for k in range(4)}, bus0_i="bus0_i", bus1_i="bus1_i",
                       vcm="vcm", vref="vref", vss_5v0="sub")),
 }
@@ -67,12 +67,14 @@ def refs(sheets, cell, d):
     for iname in insts:
         ins = subs["slot_16"]["insts"].get(iname)
         if ins is None:
-            missing.append(iname)
+            if not iname.startswith("XRR"):      # the dummies are optional (sheets before 6d458b1e lack them)
+                missing.append(iname)
             continue
         ins = dict(ins, nodes=[nmap[n] for n in ins["nodes"]])
         lines.append(PB.card(blk, subs, iname, ins, "X"))
     assert not missing, (cell, missing)
-    dums = cell_dummies(cell)
+    on_sheet = {i[1:] for i in insts if i in subs["slot_16"]["insts"]}
+    dums = [t for t in cell_dummies(cell) if t[0] not in on_sheet]     # the cell's dummies the sheet does not list
     for t in dums:         # the cell's dummies in the sheet's dialect: same model and size
         m = re.search(r"W=([0-9.]+)u L=([0-9.]+)u", " ".join(t))
         model = [x for x in t[1:] if "=" not in x][-1]
