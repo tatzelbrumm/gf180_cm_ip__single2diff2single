@@ -853,3 +853,10 @@ h-harness 541b1ee (10:15 UTC): the two held items fixed. `git diff migration 541
 view file. `--pins` now in `scripts/harness/make_harness_views_pins.py`. **Merged** (24c0d14b). Open: OPERATING_LIMITS
 update (listed [O] in docs/migration/h-harness/SUMMARY.md); g1-pad-devices' committed views in
 macros/gf180_cm_io/harness/gf180_cm_io still carry the orphan 36/10 boxes (not regenerated after 36276de7).
+
+## g1-pad-devices aaab30c9 (gutted-pad harness views regenerated), 2026-12-03 10:25 UTC
+
+Clean worktree @ aaab30c9, `cd macros/gf180_cm_io; python3 -I scripts/make_harness_views.py <scratch copy of harness/gf180_cm_io> <rt>`:
+exit 0; lef, mag, spice, verilog identical to the commit; the four top-cell gds flat XOR 0 against the commit. Old
+(a1e5727e) vs new: 36/10 only, asig_in / _w4_4 3 boxes at y 348.705, asig_out / _w4_4 8 boxes at y 348.795 (the
+orphan boxes of 36276de7); all other layers 0. Only macros/gf180_cm_io/harness/ changed. **ACCEPTED, merged** (4fab7e04).
