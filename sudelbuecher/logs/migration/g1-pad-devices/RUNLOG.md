@@ -139,3 +139,13 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   OCD `analog.rst` (CDM R > 50 Ohm poly, diode perimeter > 25 um): input needs series poly R + CDM diodes at the
   pair (comp018green_esd_cdm meets it), output relies on _dss drains. Written as
   `docs/migration/g1-pad-devices/ASIG5P0_ANALYSIS.md`, pushed `37c03f6`, sent to the coordinator.
+- 3 Dec 02:17 Coordinator: which latch-up rules apply to the pad devices (l2-input-pad got LU.3 21.02 / LU.4 22.66 um
+  on the gutted pad with l2-slot's `lu_check.py`), does stock `asig_5p0` meet them, does the gutted pad. Sparse clone of
+  `google/gf180mcu-pdk` `de3240d` design manual (scratchpad): DRM 14.3 / 14.3.2 assign forward-biasable, pad-connected
+  diffusions (Latchup_MK) to the I/O rules IO.1-IO.4. `lu_check.py` on stock cells: `in_c` 21.02 / 22.66 and `bi_24t`
+  20.55 / 28.09, identical to the gutted pads; `asig_5p0` 9.64 / 1.02 (`outputs/latchup/lu_core.md`); worst points
+  mid-finger in the Latchup_MK output arrays (`lu_where_and_rings.txt`). New `io_check.py` (pad net by L2N from the
+  bond pad, per-piece ring enclosure, bbox spacing, width checks): `asig_5p0` meets IO.1-IO.4 (no Latchup_MK);
+  gutted pads meet IO.1/IO.3 and IO.2/IO.4 for the output blocks; CDM block diode rings 1.95 um (IO.2/IO.4 recommend
+  2 um). First version required one ring around all pieces and missed the per-stripe holes of asig_5p0; fixed.
+  Note `docs/migration/g1-pad-devices/LATCHUP_PADS.md`, pushed `2dcde13`, reported.

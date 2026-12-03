@@ -8,7 +8,7 @@ Session `session_01XU3KH5fDwG165z1ik4FxNH`, Claude (configured model `opus`; the
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 15:45; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 03:23; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -5220,7 +5220,7 @@ cd /home/user/sudel && git status --short | head; tail -20 sudelbuecher/logs/mig
 
 </details>
 
-*[Append RUNLOG entry, copy output, export chat log (in the cloud container).]*
+*[Append RUNLOG entry, copy output, export chat log (in the cloud container; 5 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -5237,6 +5237,566 @@ S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-522
   `docs/migration/g1-pad-devices/ASIG5P0_ANALYSIS.md`, pushed `37c03f6`, sent to the coordinator.
 EOF
 cd sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101.jsonl 2026-12-01_opus_migration_g1-pad-devices.md "Migration session g1-pad-devices: the gutted pads as schematic devices, LVS, replica legs, room map, harness views" session_01XU3KH5fDwG165z1ik4FxNH opus 2>&1 | tail -3; cd /home/user/sudel && git status --short
+```
+
+</details>
+
+*[Compare chat log size with committed version (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git diff --stat | cat; git show HEAD:sudelbuecher/chatlog/2026-12-01_opus_migration_g1-pad-devices.md | wc -c
+```
+
+</details>
+
+The chat log grew (296 → 314 kB), so it's complete. Committing and pushing the notes now.
+
+*[Commit notes and push sudel_buecher with merge loop (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad; cd /home/user/sudel && git add sudelbuecher/chatlog/2026-12-01_opus_migration_g1-pad-devices.md sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md sudelbuecher/logs/migration/g1-pad-devices/outputs/tb_asig5p0_pin.txt && git commit -q -m "g1-pad-devices: asig_5p0 analysis (RUNLOG, deck output), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && for i in 1 2 3 4; do
+  if git push origin sudel_buecher 2>&1 | tail -1; then
+    git fetch -q origin sudel_buecher && [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] && echo PUSHED && break
+  fi
+  git fetch -q origin sudel_buecher && { git merge --no-edit FETCH_HEAD >/dev/null 2>&1 || { python3 -I $S/resolve_readme.py sudelbuecher/chatlog/README.md && git add sudelbuecher/chatlog/README.md && git commit -q --no-edit; }; }
+  sleep $((2**i))
+done; git log --oneline -1 | cat; git status --short | head -3
+```
+
+</details>
+
+I've written the analysis of the stock analog pad `gf180mcu_ocd_io__asig_5p0` and sent it to the coordinator. It's in `docs/migration/g1-pad-devices/ASIG5P0_ANALYSIS.md` on `claude/g1-pad-devices` (pushed as `37c03f6`). The leakage and capacitance figures come from a new ngspice deck, `macros/gf180_cm_io/testbenches/spice/tb_asig5p0_pin.spice`, using the typical models.
+
+1. **What the pad contains:** a diode from the pin to DVDD and one from DVSS to the pin (each 4 × 3×50 µm), a diode between DVSS and DVDD, and a MOS capacitor of about 17.6 pF between the rails. There is no series resistor, no CDM protection cell and no clamp; the nearest DVDD–DVSS clamp is in another pad about 510 µm away. The gutted pads had also kept the output transistors and the `comp018green_esd_cdm` block (about 110 Ω of poly resistor plus small diodes to each rail).
+2. **The pin:**
+   - **Leakage:** at 125 °C, between −41 pA and +93 pA over 0 to 5.5 V; at 27 °C it is below the model's floor. These numbers cover the diodes only. The capacitor's model would not load in ngspice, so it is left out; silicon may leak more.
+   - **Capacitance:** 0.8 pF from the diodes, plus about 1.15 pF of wiring inside the cell. The wiring figure comes from a KLayout estimate that hasn't been checked.
+   - **Voltage range:** DVSS − 0.3 V to DVDD + 0.3 V before the diodes conduct, with DVDD at 4.5 to 5.5 V. The pad is rated for 10 mA DC.
+3. **What the slot must add:**
+   - **Input pair gates:** the pad library's own documentation says its analog pads have only HBM diodes and asks for CDM protection near any gates. That means a poly series resistor of at least 50 Ω (I propose 100–200 Ω) and a diode to each rail with at least 25 µm perimeter, placed at the input pair. `comp018green_esd_cdm` meets this as it is.
+   - **Class-AB output:** no series resistor in the signal path. The output transistors should be drawn like the PDK's own pad drivers, with salicide-blocked drains and guard rings, and their gates must never float.
+4. **Harness rules:** the harness wires each `s16_an[k]` straight to its bond pad with nothing in between. I found no rule on what the slot itself may connect to the pin, but I only checked the files I read.
+
+**Decision needed:** the slot's `vdd_5v0` is switched. A protection diode from the input to `vdd_5v0` will back-power the slot through the pin when the slot is off, limited by the series resistor. The owner should choose between keeping that diode and accepting this, or using only the diode to ground.
+
+The run log, the deck's output and the chat log are pushed to `sudel_buecher`. That push needed a merge with newer commits already on the remote branch; there were no conflicts.
+
+## Turn 17 — 2026-12-03 03:17
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Find latch-up rule sources on disk (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user && grep -rl "LU\.3\|LU\.4" --include=*.rst --include=*.md --include=*.drc --include=*.py --include=*.txt / 2>/dev/null | grep -v "^/proc" | head -30
+```
+
+</details>
+
+*[Locate DRM references and l2 branches (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -rn "drm_14_1\|14\.3\.1\|latch" docs/PAD_STRUCTURES.md docs/*.md 2>/dev/null | head -20; find / -name "drm_*" -not -path "/proc/*" 2>/dev/null | head; git branch -a | grep -i "l2-slot\|l2-input" | cat
+```
+
+</details>
+
+*[Read PAD_STRUCTURES latch-up section, list probes (in the cloud container; 73 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 335,395p docs/PAD_STRUCTURES.md; ls /home/user/sudel/sudelbuecher/logs/migration/g1-devices/probes/ | head -40
+```
+
+</details>
+
+*[Find DRM source definition and local copies (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "DRM:\` *=\|\`DRM:\`\|DRM =\|^- \`DRM" docs/PAD_STRUCTURES.md | head -5; grep -n "OCD:\` *=\|\`OCD:\` " docs/PAD_STRUCTURES.md | head -3; ls /home/user; find / -name "*IO_Latch*" -not -path "/proc/*" 2>/dev/null | head
+```
+
+</details>
+
+Answering the coordinator's latch-up question: I'm fetching the foundry design manual (public `google/gf180mcu-pdk`, read-only) to quote the I/O latch-up rules.
+
+*[Sparse-clone the foundry design manual folder (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad; mkdir -p $S/ext_drm && cd $S/ext_drm && git clone -q --depth 1 --filter=blob:none --sparse https://github.com/google/gf180mcu-pdk.git pdk 2>&1 | tail -2; cd pdk && git sparse-checkout set docs/physical_verification/design_manual 2>&1 | tail -2; git log --oneline -1 | cat; ls docs/physical_verification/design_manual | head -50; ls docs/physical_verification/design_manual/tables_clear 2>/dev/null | grep -i "latch\|IO_"
+```
+
+</details>
+
+*[Read latch-up rule tables and find rst files (in the cloud container; 183 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/ext_drm/pdk/docs/physical_verification/design_manual; cd $D && grep -ln "Latch-up\|latch-up\|Latch\|latch" *.rst | cat; echo ---; for f in tables_clear/55_Latch-up_152.csv tables_clear/56_IO_Latch-up1_156.csv tables_clear/56_IO_Latch-up2_158.csv; do echo "== $f"; cat -n $f; done
+```
+
+</details>
+
+*[Read latch-up sections of the design manual (in the cloud container; 100 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/ext_drm/pdk/docs/physical_verification/design_manual; cd $D && for f in drm_14_3.rst drm_14_3_1.rst drm_14_3_2.rst drm_14_3_3.rst drm_14_3_4.rst; do echo "== $f"; cat -n $f | head -40; done; grep -n -i "latch" drm_02.rst drm_14_4.rst | head
+```
+
+</details>
+
+*[Get GF180 layer numbers and pad GDS list (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; echo $PDK_ROOT; R=$PDK_ROOT/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks; grep -n "polygons(\|= input\|source.input" $R/generic_layers.rb 2>/dev/null | grep -i "comp\|well\|plus\|latch\|esd_mk\|poly2 \|dualgate\|sab\|contact" | head -30; ls $PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/
+```
+
+</details>
+
+*[Find KLayout layer definitions for latch-up layers (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=$(find /foss/pdks/gf180mcuD/libs.tech/klayout -name "*.rb" -path "*drc*" | head -40); echo "$R" | head -5; F=$(grep -l "Latchup_MK\|latchup_mk" $R | head -3); echo "$F"; grep -n -i "^ *\(comp\|dnwell\|nwell\|lvpwell\|nplus\|pplus\|latchup_mk\|esd_mk\|poly2\|dualgate\|sab\|contact\|metal1\) *=\|_ext *=\|^.*= *polygons(.*)" $(echo "$F" | head -1) | grep -i "comp\|well\|plus\|latch\|esd_mk\|poly2\b\|dualgate\|sab\b\|contact\b\|metal1\b" | head -30
+```
+
+</details>
+
+*[Grep layer definitions in generic_layers.rb (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n -i "latchup_mk\|esd_mk\|^comp \|^nwell \|^dnwell\|^lvpwell\|^nplus \|^pplus \|^poly2 \|^dualgate\|^sab \|^contact \|^metal1 \|^ncomp\|^pcomp\|^tap\|^nat " /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/generic_layers.rb | head -30
+```
+
+</details>
+
+Now checking the I/O latch-up rules (IO.1–IO.4) against the stock pad and our gutted pads. First I'm looking up the layer numbers.
+
+*[List layer numbers used by the DRC deck (in the cloud container; 50 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 40,100p /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/generic_layers.rb | grep "call(" | head -50
+```
+
+</details>
+
+*[More layer numbers; fetch l2-slot to find lu_check.py (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 20,40p /foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/generic_layers.rb | grep "call(" ; cd /home/user/gf180_cm_ip__single2diff2single && git fetch -q origin claude/l2-slot 2>&1 | tail -1; git ls-tree -r --name-only FETCH_HEAD | grep -i "lu_check" | cat
+```
+
+</details>
+
+*[Read l2-slot's latch-up checker (in the cloud container; 110 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:scripts/l2_slot/lu_check.py | head -150
+```
+
+</details>
+
+*[Extract stock pad cells, list marker layers (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad; mkdir -p $S/lu && cd /home/user/gf180_cm_ip__single2diff2single && git show FETCH_HEAD:scripts/l2_slot/lu_check.py > $S/lu/lu_check.py && cat > $S/lu/split_cells.py <<'EOF'
+import sys, klayout.db as kdb
+src, out = sys.argv[1], sys.argv[2]
+ly = kdb.Layout(); ly.read(src)
+for name in sys.argv[3:]:
+    c = ly.cell(name)
+    if c is None: print("missing", name); continue
+    l2 = kdb.Layout(); l2.dbu = ly.dbu
+    t = l2.create_cell(name); t.copy_tree(c)
+    l2.write(f"{out}/{name}.gds")
+    li = sorted({(ly.get_info(i).layer, ly.get_info(i).datatype) for i in ly.layer_indexes() if not c.bbox_per_layer(i).empty()})
+    print(name, c.bbox().to_s(), "137/5" in [f"{a}/{b}" for a,b in li], "24/5" in [f"{a}/{b}" for a,b in li], li)
+EOF
+python3 -I $S/lu/split_cells.py /foss/pdks/gf180mcuD/libs.ref/gf180mcu_ocd_io/gds/gf180mcu_ocd_io.gds $S/lu gf180mcu_ocd_io__asig_5p0 gf180mcu_ocd_io__bi_24t gf180mcu_ocd_io__in_c 2>&1 | cut -c1-600
+for f in in out; do zcat macros/gf180_cm_io/layout/gf180_cm_io__asig_$f.gds.gz > $S/lu/gf180_cm_io__asig_$f.gds; done
+python3 -I - <<EOF
+import klayout.db as kdb
+for f in ["in","out"]:
+    ly=kdb.Layout(); ly.read("$S/lu/gf180_cm_io__asig_%s.gds"%f); c=ly.top_cell()
+    li=sorted({(ly.get_info(i).layer, ly.get_info(i).datatype) for i in ly.layer_indexes() if not c.bbox_per_layer(i).empty()})
+    print(c.name, c.bbox(), [x for x in li if x in [(137,5),(24,5),(37,0),(167,5)]])
+EOF
+```
+
+</details>
+
+*[Run core LU check on stock and gutted pads (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/lu; cd $S && timeout 1500 python3 -I lu_check.py gf180mcu_ocd_io__asig_5p0.gds gf180mcu_ocd_io__bi_24t.gds gf180mcu_ocd_io__in_c.gds gf180_cm_io__asig_in.gds gf180_cm_io__asig_out.gds 2>&1 | tee lu_core.md
+```
+
+</details>
+
+*[Check numpy availability (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I -c "import numpy; print(numpy.__version__)"; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/lu; ls $S
+```
+
+</details>
+
+*[Show core LU check results (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/lu/lu_core.md
+```
+
+</details>
+
+*[Wrote io_check.py (in the cloud container; 1 lines of output).]*
+
+*[Clean script, run IO check on stock asig_5p0 (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/lu; cd $S && python3 -I - <<'EOF'
+p="io_check.py"; s=open(p).read()
+a=s.index("    lay = {}\n"); b=s.index("    # LayoutToNetlist from flat regions")
+s=s[:a]+s[b:]; open(p,"w").write(s)
+EOF
+grep -n "LayoutToNetlist\|register\|make_layer\|make_polygon" /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/scripts/kl_extract_pad.py | head; timeout 900 python3 -I io_check.py gf180mcu_ocd_io__asig_5p0.gds 2>&1 | tail -30
+```
+
+</details>
+
+*[Dump diode area geometry of asig_5p0 (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/lu; cd $S && python3 -I - <<'EOF'
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read("gf180mcu_ocd_io__asig_5p0.gds"); t=ly.top_cell()
+g=lambda l,d: kdb.Region(t.begin_shapes_rec(ly.find_layer(l,d))).merged()
+comp,nw,pp,npl,poly=g(22,0),g(21,0),g(31,0),g(32,0),g(30,0)
+win=kdb.Region(kdb.Box(0,60000,75000,145000))
+for name,r in (("N+ COMP outside NW",(comp&npl)-nw),("P+ COMP outside NW",(comp&pp)-nw),("N+ COMP in NW",(comp&npl)&nw),("P+ COMP in NW",(comp&pp)&nw),("NWELL",nw),("POLY",poly)):
+    rr=r&win
+    print(name, rr.count())
+    for p in rr.each():
+        print("   ", p.bbox(), "holes", p.holes(), "area %.1f"%(p.area()/1e6))
+EOF
+```
+
+</details>
+
+The stock pad's diodes sit each in its own hole of a tap grid, and my first version only looked for one ring around all of them. Fixing it to check each diffusion piece.
+
+*[Per-piece ring enclosure; rerun on asig_5p0 (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/lu; cd $S && python3 -I - <<'EOF'
+p="io_check.py"; s=open(p).read()
+old_start=s.index("        a1 = enclosing(tgt, tapr)")
+old_end=s.index("        zone = tgt.sized(int(near * UM))")
+new='''        a1s = ring_report(tgt, tapr, pcomp_nw if tag == "IO.1" else None)
+        a2s = ring_report(tgt, guardr, None, lim15=True)
+'''
+s=s[:old_start]+new+s[old_end:]
+helper='''
+
+def ring_report(tgt, tap_rings, forbid, lim15=False):
+    """every piece of tgt in its innermost enclosing ring; group pieces per ring; gaps per group, ring widths"""
+    groups, missing = {}, 0
+    for p in tgt.each():
+        pr = kdb.Region(p)
+        e = enclosing(pr, tap_rings)
+        if e is None:
+            missing += 1
+            continue
+        key = (str(e[0].bbox()), str(e[1].bbox()))
+        groups.setdefault(key, [e, kdb.Region()])[1].insert(p)
+    if not groups:
+        return f"none of {tgt.count()} pieces enclosed"
+    worst_gap, min_w, bad = 0.0, 9.9, 0.0
+    for (e, grp) in groups.values():
+        worst_gap = max(worst_gap, max(gaps(grp, e[1])))
+        min_w = min(min_w, ring_width(e[0]))
+        if forbid is not None:
+            bad += (forbid & e[1]).area() / UM**2
+    s = f"{tgt.count() - missing}/{tgt.count()} pieces enclosed, {len(groups)} ring(s)/hole(s), max gap {worst_gap:.2f} um"
+    if lim15:
+        s += f" (<= 15: {worst_gap <= 15})"
+    s += f", ring width >= {min_w} um" + (f" (>= 2: {min_w >= 2})" if lim15 else "")
+    if forbid is not None:
+        s += f", PCOMP-in-Nwell inside {bad:.1f} um2"
+    return s
+'''
+i=s.index("\n\ndef gaps(")
+s=s[:i]+helper+s[i:]
+open(p,"w").write(s)
+EOF
+timeout 900 python3 -I io_check.py gf180mcu_ocd_io__asig_5p0.gds 2>&1 | tail -20
+```
+
+</details>
+
+*[Run IO latch-up check on gutted and stock pads (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/lu; cd $S && timeout 2400 python3 -I io_check.py gf180_cm_io__asig_in.gds gf180_cm_io__asig_out.gds gf180mcu_ocd_io__in_c.gds gf180mcu_ocd_io__bi_24t.gds 2>&1 | tee io_gutted.md
+```
+
+</details>
+
+Meanwhile, finding where the worst core-rule points (LU.3 21.02 µm, LU.4 22.66 µm) are in the gutted input pad.
+
+*[Locate worst core latch-up points in gutted pads (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/lu; cd $S && cat > lu_where.py <<'EOF'
+import sys, math, numpy as np, klayout.db as kdb
+ly=kdb.Layout(); ly.read(sys.argv[1]); t=ly.top_cell()
+g=lambda l,d: kdb.Region(t.begin_shapes_rec(ly.find_layer(l,d))).merged() if ly.find_layer(l,d) is not None else kdb.Region()
+comp,nw,poly,pp,npl,cont,dnw,lumk=g(22,0),g(21,0),g(30,0),g(31,0),g(32,0),g(33,0),g(12,0),g(137,5)
+diff=comp-poly; gate=comp&poly
+ncs=((comp&npl)-nw-dnw)-gate; pcs=((comp&pp)&nw)-gate
+pt=((diff&pp)-nw-dnw).interacting(cont); nt=((diff&npl)&nw).interacting(cont)
+def worst(src,taps,label):
+    E=np.array([(e.p1.x,e.p1.y,e.p2.x,e.p2.y) for p in taps.each() for e in p.each_edge()],float)
+    res=[]
+    for p in src.each():
+        P=[]
+        for e in p.each_edge():
+            n=max(1,int(math.ceil(e.length()/250)))
+            P+=[(e.p1.x+(e.p2.x-e.p1.x)*k/n,e.p1.y+(e.p2.y-e.p1.y)*k/n) for k in range(n)]
+        P=np.array(P)
+        x1,y1,x2,y2=(E[:,k][None,:] for k in range(4)); dx,dy=x2-x1,y2-y1
+        t_=np.clip(((P[:,:1]-x1)*dx+(P[:,1:]-y1)*dy)/np.maximum(dx*dx+dy*dy,1),0,1)
+        d=np.hypot(P[:,:1]-(x1+t_*dx),P[:,1:]-(y1+t_*dy)).min(1)
+        i=d.argmax(); res.append((d[i]/1000,P[i]/1000,p.bbox(),(kdb.Region(p)&lumk).area()>0))
+    res.sort(key=lambda r:-r[0])
+    print(label)
+    for r in res[:4]: print("   %.2f um at (%.2f, %.2f) in diffusion %s, Latchup_MK %s"%(r[0],r[1][0],r[1][1],r[2],r[3]))
+    over=[r for r in res if r[0]>15]
+    print("   diffusions > 15 um: %d of %d; marked %d; their y range %s"%(len(over),len(res),sum(r[3] for r in over),
+          (min(r[2].bottom for r in over)/1000,max(r[2].top for r in over)/1000) if over else "-"))
+worst(ncs,pt,"LU.3 NMOS S/D -> psub tap"); worst(pcs,nt,"LU.4 PMOS S/D -> nwell tap")
+EOF
+for c in gf180_cm_io__asig_in gf180_cm_io__asig_out; do echo "== $c"; timeout 900 python3 -I lu_where.py $c.gds; done 2>&1 | tail -30
+```
+
+</details>
+
+*[Show IO check results (in the cloud container; 80 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/lu/io_gutted.md
+```
+
+</details>
+
+*[Report guard ring widths and narrow spots (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/lu; cd $S && cat > io_detail.py <<'EOF'
+import sys, importlib.util
+spec=importlib.util.spec_from_file_location("ioc", sys.argv[1]); ioc=importlib.util.module_from_spec(spec); spec.loader.exec_module(ioc)
+import klayout.db as kdb
+UM=1000
+for gds in sys.argv[2:]:
+    ly=kdb.Layout(); ly.read(gds); top=ly.top_cell()
+    R={k: ioc.reg(ly, top, v) for k, v in ioc.L.items()}
+    nw,dnw=R["nwell"],R["dnwell"]; diff=R["comp"]-R["poly"]; nd,pd=diff&R["nplus"],diff&R["pplus"]
+    psub_tap=pd-nw-dnw; nw_tap=nd&nw
+    print("==", top.name)
+    for name,tap in (("Nwell guard (N+ in NW) rings", nw_tap),("Psub (P+) rings", psub_tap)):
+        for ring,hole in ioc.rings(tap):
+            ob,hb=ring.bbox(),hole.bbox()
+            if hb.width()<5000 or hb.height()<5000: continue  # skip per-stripe holes
+            sides=[(hb.left-ob.left)/UM,(ob.right-hb.right)/UM,(hb.bottom-ob.bottom)/UM,(ob.top-hb.top)/UM]
+            nar=ring.width_check(2000)
+            locs=sorted({(round(e.first.p1.x/UM,1),round(e.first.p1.y/UM,1)) for e in nar.each()})[:6]
+            print(f"  {name}: outer {ob} hole {hb}; bbox side widths L R B T {sides}; <2um spots {nar.count()} e.g. {locs}; "
+                  f"lumk inside {(R['lumk'] & hole).area()/UM**2:.0f} um2")
+EOF
+timeout 900 python3 -I io_detail.py io_check.py gf180_cm_io__asig_in.gds gf180_cm_io__asig_out.gds 2>&1 | tail -30
+```
+
+</details>
+
+*[Write latch-up note, commit and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > docs/migration/g1-pad-devices/LATCHUP_PADS.md <<'EOF'
+# Latch-up rules for the pad devices: which apply, stock `asig_5p0`, gutted pads
+
+Session `g1-pad-devices`, 2026-12-03, on the coordinator's question (l2-input-pad got LU.3 21.02 / LU.4 22.66 um on
+the gutted 75 um pad with `scripts/l2_slot/lu_check.py` of `claude/l2-slot` `bf1f9e2e`). Read-only; no layout change.
+[V] read in the file named; [I] my geometric reading (scripts and outputs: `sudelbuecher/logs/migration/g1-pad-devices/outputs/latchup/`
+on `sudel_buecher`). `DRM:` = `google/gf180mcu-pdk` `de3240d`, `docs/physical_verification/design_manual/`.
+Neither the core (LU.*) nor the I/O (IO.*) latch-up rules are coded in the PDK's KLayout deck (`docs/PAD_STRUCTURES.md` 7.1).
+
+## Which rules apply
+
+| | Quote [V] | Source |
+| --- | --- | --- |
+| scope of the core rules | "core latch-up rules only addresses the latchup immunity from the internal substrate current generation of MOS devices under normal operation. If circuit situations are such that it expects certain device source/drain junctions to be forward biased ... those diffusions must be marked by the “Latchup_MK” layer with zero overlap to that diffusion and follow the I/O latchup rules." | `DRM:drm_14_3.rst:6` |
+| what gets the I/O rules | "Use marking layer “Latchup_MK” coinciding with the boundary of the diffusion directly connected to the I/O pad and other diffusions ... (a) diodes that can be potentially forward biased, such as ESD diodes; (b) Nodes that experience significant over voltage ..." | `DRM:drm_14_3_2.rst:6-10` |
+| LU.3 / LU.4 (core, MV) | max Psub tap space to every point on NCOMP outside NWELL; max Nwell tap space to every point on PCOMP in Nwell: MV 15 um | `DRM:tables_clear/55_Latch-up_152.csv:40-83` |
+| IO.0 | "Non well tap COMP directly connected to PAD is recommended to be marked by “Latchup_MK”" (guideline) | `DRM:tables_clear/56_IO_Latch-up1_156.csv:2-10` |
+| IO.1 (a1) | "NCOMP in PSub directly connected to I/O pad must be surrounded by Psub tap inside the Psub without any PCOMP in NWELL in between" | same, `:12-18` |
+| IO.1 (a2) | "directly surrounded by an Nwell guard ring (Non broken NCOMP ring inside Nwelll) ... connected to the most positive supply. Max space of Nwell guard ring to the NCOMP ...": 15 um | same, `:19-25` |
+| IO.1 (b) | within 15 um of the pad NCOMP: max Nwell tap distance to PCOMP inside Nwell: 2 um | same, `:26-30` |
+| IO.2 | minimum recommended Nwell guard ring width 2 um (contact area > 5 % of ring area, guideline) | same, `:32-38` |
+| IO.3 (a1), (a2), (b) | PCOMP in Nwell to pad: surrounded by Nwell tap; "directly surrounded by PCOMP guard ring outside Nwell ... lowest potential", max space 15 um; within 10 um: max Psub tap distance to NCOMP outside Nwell 5 um | `DRM:tables_clear/56_IO_Latch-up2_158.csv:3-20` |
+| IO.4 | minimum recommended PCOMP guard ring width 2 um | same, `:21-28` |
+| layout practice | "Place HVNMOS and HVPMOS as far apart as possible with double guard ring" (guidelines) | `DRM:drm_14_3_4.rst:6-8` |
+
+So the pad's output devices (drains on the pad, under `Latchup_MK`) and its ESD diodes fall under IO.1 to IO.4, not
+under the core LU.3 / LU.4 [I from the two quotes above; the manual does not say in so many words that marked diffusions
+are exempt from LU.3 / LU.4].
+
+## Results [I]
+
+| Cell | core LU.3 / LU.4 (um, MV <= 15), `lu_check.py` | `Latchup_MK` | IO.1 a1 / a2 (space) / b | IO.2 | IO.3 a1 / a2 (space) / b | IO.4 |
+| --- | --- | --- | --- | --- | --- | --- |
+| stock `gf180mcu_ocd_io__asig_5p0` | 9.64 / 1.02, ok | **none** (IO.0 guideline not followed) | each N+ stripe in its own P+ tap hole / N+ ring 3.04 um / 1.99 um: ok | 2 um: ok | each P+ stripe in its own N+ tap hole / P+ ring 3.04 um / none in zone: ok | 2 um: ok |
+| stock `gf180mcu_ocd_io__in_c` | **21.02 / 22.66** | yes | output block as `asig_in` below | | | |
+| stock `gf180mcu_ocd_io__bi_24t` | **20.55 / 28.09** | yes | output block as `asig_out` below | | | |
+| gutted `gf180_cm_io__asig_in` | **21.02 / 22.66** (same as `in_c`) | yes, output drains | ok / 6.49 um ok / 0.84 um ok | output block ring >= 2 um ok; CDM diodes' ring **1.95 um** | ok / 14.54 um ok / none in zone | output block ring >= 3.57 um ok; CDM diodes' ring **1.95 um** |
+| gutted `gf180_cm_io__asig_out` | **20.55 / 28.09** (same as `bi_24t`) | yes, output drains | ok / 9.02 um ok / 0.84 um ok | as `asig_in` | ok / 10.03 um ok / none in zone | as `asig_in` |
+
+- The LU.3 / LU.4 excess sits in the middle of the output finger arrays (worst points `asig_in` (35.6, 94.3) and
+  (36.2, 165.9) um; all 10 offending diffusions are under `Latchup_MK`). The gutting copied these blocks unchanged; the
+  stock PDK pads carry the same numbers. The foundry pads' output blocks therefore do not meet LU.3 / LU.4 either, which
+  fits the reading that the I/O rules govern them.
+- Output blocks, ring by ring: NMOS block P+ tap ring 1.45-1.98 um (IO.1 a1, no width rule), N+/Nwell guard ring
+  2.01-5.3 um (IO.2 ok); PMOS block N+/Nwell tap ring 1.84 um at the sides (IO.3 a1, no width rule), P+ guard ring
+  3.57-8.1 um (IO.4 ok).
+- The CDM block `comp018green_esd_cdm` (on `ana`, behind the ~110 Ohm resistor) has its diodes in 1.95 um N+ and P+ rings
+  and no `Latchup_MK`, in the PDK cell as in the stock `in_c`. Counted as I/O diffusions (DRM: "ESD diodes"), its rings
+  are 0.05 um short of the 2 um that IO.2 / IO.4 recommend; enclosure and spacing are met. The same holds if the slot
+  instances this cell as secondary protection.
+- Method limits: rings are closed tap COMP polygons; "space" = gap between the enclosed diffusion's bounding box and the
+  ring's inner edge; widths by width checks; connectivity treats the poly resistor as a wire (so the CDM diodes count as
+  pad diffusions); guard-ring potentials (most positive / lowest supply) were not checked.
+
+**Answer:** the stock `asig_5p0` meets IO.1 to IO.4 and the core LU.3 / LU.4 (no `Latchup_MK`, a guideline). The gutted
+pads meet IO.1 and IO.3 (enclosure, spacing, tap distances) and IO.2 / IO.4 for the output blocks. They exceed LU.3 /
+LU.4 exactly as the foundry's `in_c` / `bi_24t` do, in `Latchup_MK`-marked output devices, which the manual assigns to
+the I/O rules. The one shortfall is the CDM block's 1.95 um rings against the 2 um recommendation (PDK cell, unchanged).
+For `lu_check.py`: exclude diffusion under `Latchup_MK` from LU.3 / LU.4 and check it against IO.1 to IO.4 instead.
+EOF
+git add docs/migration/g1-pad-devices/LATCHUP_PADS.md && git commit -q -m "docs/migration/g1-pad-devices/LATCHUP_PADS.md: latch-up rules for the pad devices
+
+Core LU.3/LU.4 vs I/O IO.1-IO.4 (DRM 14.3, 14.3.2), quoted; stock asig_5p0 meets both; gutted pads
+exceed LU.3/LU.4 exactly as stock in_c/bi_24t (Latchup_MK output blocks) and meet IO.1/IO.3 and
+IO.2/IO.4 for the output blocks; CDM block rings 1.95 um vs 2 um recommended.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && git push origin claude/g1-pad-devices 2>&1 | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[File latch-up scripts and outputs to notes (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad; O=/home/user/sudel/sudelbuecher/logs/migration/g1-pad-devices/outputs/latchup; mkdir -p $O && cp $S/lu/io_check.py $S/lu/io_detail.py $S/lu/lu_where.py $S/lu/split_cells.py $S/lu/lu_core.md $S/lu/io_gutted.md $O/ && cd $S/lu && { echo "## gf180mcu_ocd_io__asig_5p0 (io_check.py)"; timeout 600 python3 -I io_check.py gf180mcu_ocd_io__asig_5p0.gds | tail -n +2; } > $O/io_asig5p0.md && { for c in gf180_cm_io__asig_in gf180_cm_io__asig_out; do echo "== $c"; timeout 900 python3 -I lu_where.py $c.gds; done; timeout 900 python3 -I io_detail.py io_check.py gf180_cm_io__asig_in.gds gf180_cm_io__asig_out.gds; } > $O/lu_where_and_rings.txt 2>&1; ls $O
+```
+
+</details>
+
+*[RUNLOG entry, chat log export, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad; cd /home/user/sudel && cat >> sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md <<'EOF'
+- 3 Dec 02:17 Coordinator: which latch-up rules apply to the pad devices (l2-input-pad got LU.3 21.02 / LU.4 22.66 um
+  on the gutted pad with l2-slot's `lu_check.py`), does stock `asig_5p0` meet them, does the gutted pad. Sparse clone of
+  `google/gf180mcu-pdk` `de3240d` design manual (scratchpad): DRM 14.3 / 14.3.2 assign forward-biasable, pad-connected
+  diffusions (Latchup_MK) to the I/O rules IO.1-IO.4. `lu_check.py` on stock cells: `in_c` 21.02 / 22.66 and `bi_24t`
+  20.55 / 28.09, identical to the gutted pads; `asig_5p0` 9.64 / 1.02 (`outputs/latchup/lu_core.md`); worst points
+  mid-finger in the Latchup_MK output arrays (`lu_where_and_rings.txt`). New `io_check.py` (pad net by L2N from the
+  bond pad, per-piece ring enclosure, bbox spacing, width checks): `asig_5p0` meets IO.1-IO.4 (no Latchup_MK);
+  gutted pads meet IO.1/IO.3 and IO.2/IO.4 for the output blocks; CDM block diode rings 1.95 um (IO.2/IO.4 recommend
+  2 um). First version required one ring around all pieces and missed the per-stripe holes of asig_5p0; fixed.
+  Note `docs/migration/g1-pad-devices/LATCHUP_PADS.md`, pushed `2dcde13`, reported.
+EOF
+cd sudelbuecher/chatlog && python3 -I export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101.jsonl 2026-12-01_opus_migration_g1-pad-devices.md "Migration session g1-pad-devices: the gutted pads as schematic devices, LVS, replica legs, room map, harness views" session_01XU3KH5fDwG165z1ik4FxNH opus 2>&1 | tail -1; cd /home/user/sudel && git add sudelbuecher/chatlog/2026-12-01_opus_migration_g1-pad-devices.md sudelbuecher/logs/migration/g1-pad-devices/RUNLOG.md sudelbuecher/logs/migration/g1-pad-devices/outputs/latchup && git commit -q -m "g1-pad-devices: latch-up rules for the pad devices (RUNLOG, scripts, outputs), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5fDwG165z1ik4FxNH" && for i in 1 2 3 4; do
+  if git push origin sudel_buecher 2>&1 | tail -1; then
+    git fetch -q origin sudel_buecher && [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] && echo PUSHED && break
+  fi
+  git fetch -q origin sudel_buecher && { git merge --no-edit FETCH_HEAD >/dev/null 2>&1 || { python3 -I $S/resolve_readme.py sudelbuecher/chatlog/README.md && git add sudelbuecher/chatlog/README.md && git commit -q --no-edit; }; }
+  sleep $((2**i))
+done; git log --oneline -1 | cat; git status --short | head -3
 ```
 
 </details>
