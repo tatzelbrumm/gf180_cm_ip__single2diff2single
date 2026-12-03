@@ -452,3 +452,13 @@ until the internal tap strip (owner "tap strip", migration cbca8372) is in.
 mirror with G on the gate net, D = S = B = vdd, as in l1-pmos-arrays' reference netlists (c33b0ab6, accepted);
 DP0 = vpg vpg vpg vdd; DN0/1, DT0/1, DNP0/1 and the resistor stripes DR0..3 / DRV0..3 as listed in g2-slot's SUMMARY
 section 11. No DFLD. **ACCEPTED**. Next: l2-slot reruns `frame_list.py` on this commit; g2-slot draws the frames.
+
+## l1-pmos-arrays: pmos_tree_mirror, pmos_vcm_tail (owner decision 3), 2026-12-03 02:25 UTC
+
+`claude/l1-pmos-arrays` @ f1a75251. Rerun of the 9-cell set (`pmos_build.py`, `--magic`, `ring_check.py`): rc 0;
+pmos_tree_mirror (bias_tree_rb: BP, PBNC, MDPBN; 13.72 x 22.52 um) and pmos_vcm_tail (vcm_rb: BT, MDT0, MDT1;
+16.72 x 22.52 um): KLayout DRC clean, LVS match, negative test fails, Magic DRC 0, netgen match, one ring, one contact
+row. XOR 0 for all 9 against the commit, and the 7 cells accepted at c33b0ab6 are XOR 0 against that commit.
+lu_check: LU.4 4.99 / 6.99 um, LU.7 6.2 % / 4.1 %. **ACCEPTED**. Retired (files kept): pmos_rb_tails,
+pmos_dist_bgv_cascode, pmos_oa_mirror, pmos_bg_leg_cascodes. Side by side the pair is 686 um2 against 529 um2 for
+pmos_rb_tails (second ring); merging the facing ring sides is a block-stage step (stretto rule: shared rings).
