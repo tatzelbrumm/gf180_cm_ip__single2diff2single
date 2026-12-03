@@ -31,8 +31,8 @@ XBP vbp vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
 XPBNC vbnc vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
 XBNC vbnc vbnc vss vss nfet_06v0 W=1u L=15u nf=1
 XMDPBN vdd vbp vdd vdd pfet_06v0 W=8u L=4u nf=1
-XMDTN6 vss ni vss vss nfet_06v0 W=2u L=6u nf=1
-XMDTN7 vss ni vss vss nfet_06v0 W=2.4u L=6u nf=1
+XMDTN6 vss ni vss vss nfet_06v0 W=2u L=6u nf=2
+XMDTN7 vss ni vss vss nfet_06v0 W=2.4u L=6u nf=2
 .ends bias_tree_rb
 
 * vcm_rb (g2-slot 2026-12-01 18:40, replaces the IHP band-centre detector): the coordinator set vcm as an interface
@@ -77,8 +77,12 @@ XCB vcm vss cap_nmos_06v0_b c_width=12u c_length=12u
 XSPD vcm en_b vss vss nfet_06v0 W=1u L=1u nf=1
 XMDT1 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
 XMDT0 vdd vbp vdd vdd pfet_06v0 W=10u L=4u nf=1
-XMDM1 vss bd vss vss nfet_06v0 W=2u L=6u nf=1
-XMDM0 vss bd vss vss nfet_06v0 W=2u L=6u nf=1
+XMDM vss bd vss vss nfet_06v0 W=3u L=6u nf=2
+* layout dummies (owner decision 4, 2026-12-03; S16_CORE_PARTITION.md section 4): gate-line end dummies on the gate net
+XDRV0 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XDRV1 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XDRV2 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+XDRV3 vss vss vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 .ends vcm_rb
 
 * vref_s2d_rb: vref = vbnc - V_GS(F), an x-node replica at low current density.

@@ -92,8 +92,21 @@ SHIELD = ((0.0, 18.375), (18.975, BOX_H))      # Metal4 shield strips (y), gap 0
 # right. Nets whose name starts with "_" are not routed (e.g. supply pins joined by abutted rails).
 GLUE = False
 GLUE_COST = {0: (3.0, 3.0), 1: (1.0, 1.8), 2: (1.8, 1.0)}    # (horizontal, vertical) per layer: M2 x, M3 y preferred
-ORIENT = {"R0": 0, "R180": 2, "MX": 4, "MY": 6}   # KLayout fixpoint codes: M0 = mirror at the x axis, M90 = at y
+# (rotation in 90 degree steps, mirror at the x axis first): MX = M0 (y -> -y), MY = M90 (x -> -x). Until 2026-12-03
+# this table held fixpoint codes passed as the rotation argument, so "MX" gave R0 and "MY" gave R180 (blocks built
+# before then are labelled with the orientation they got).
+ORIENT = {"R0": (0, False), "R90": (1, False), "R180": (2, False), "R270": (3, False), "MX": (0, True),
+          "MY": (2, True)}
 KEEPOUT = []      # (layer 0..2, x1, y1, x2, y2) in the box frame: grid nodes blocked for every net (room kept free)
+WIDTH_FIX = False    # per-net Euclidean width patch (PDK deck M1.1 / M2.1 / M3.1); phase 3 blocks set it
+MIN_W = {0: 0.23, 1: 0.28, 2: 0.28}
+M2_PIN_JOG = False   # glue mode: also offer a Metal2 pin an access on Metal2 (no Via2 / Metal3); phase 3 blocks set it
+
+
+def span(lo, hi, org, n):
+    """grid indices whose coordinate may lie in [lo, hi] (a superset; callers test the exact condition)"""
+    a = max(0, int((lo - org) / R.P) - 1)
+    return range(a, min(n, int((hi - org) / R.P) + 2))
 
 
 def outline(cell):
@@ -119,7 +132,7 @@ def build(out_gds, report, first=()):
             cells[c] = nc
         tr = db.Trans(um(ins["x"]), um(ins["y"]))
         if GLUE:
-            tro = db.Trans(ORIENT[ins.get("orient") or "R0"], False, 0, 0)
+            tro = db.Trans(*ORIENT[ins.get("orient") or "R0"], 0, 0)
             bb = outline(cells[c]).transformed(tro)
             tr = db.Trans(db.Vector(um(ins["x"]) - bb.left, um(ins["y"]) - bb.bottom)) * tro
         top.insert(db.CellInstArray(cells[c].cell_index(), tr))
@@ -145,6 +158,7 @@ def build(out_gds, report, first=()):
     g = R.Grid(0.35, 0.35, nx, ny)
     fixed = {k: db.Region(top.begin_shapes_rec(L[n])).merged() for k, n in ((0, "M1"), (1, "M2"))}
     fixed_v1 = db.Region(top.begin_shapes_rec(L["V1"]))
+    fv1s = fixed_v1.sized(um(0.26))          # grown once (the checks below test small shapes against it)
     g.block_region(0, fixed[0], -1)
     g.block_region(1, fixed[1], -1)
     for k, x1, y1, x2, y2 in KEEPOUT:
@@ -204,6 +218,7 @@ def build(out_gds, report, first=()):
                         pin3.insert(poly)
         fixed[2] = db.Region(top.begin_shapes_rec(L["M3"])).merged()
         fixed_v2 = db.Region(top.begin_shapes_rec(L["V2"]))
+        fv2s = fixed_v2.sized(um(0.26))
         g.block_region(2, fixed[2] - pin3, -1)
         for net, d in nets.items():
             for lst in d.values():
@@ -243,7 +258,7 @@ def build(out_gds, report, first=()):
         pad = db.Region(sq(x, y))
         if not (m2_all.sized(um(0.28)) & pad).is_empty():
             return False
-        if not (fixed_v1.sized(um(0.26)) & db.Region(sq(x, y, 0.13))).is_empty():
+        if not (fv1s & db.Region(sq(x, y, 0.13))).is_empty():
             return False
         if g.clash(1, net_k, pad) or g.clash(2, net_k, pad):
             return False
@@ -368,19 +383,21 @@ def build(out_gds, report, first=()):
             if min(w, h) < 0.28 - 1e-6:
                 continue
             if w >= h - 1e-6:
-                pts += [(g.x(i), (b + t) / 2) for i in range(nx) if l + 0.2 <= g.x(i) <= r - 0.2]
+                pts += [(g.x(i), (b + t) / 2) for i in span(l, r, g.x0, nx) if l + 0.2 <= g.x(i) <= r - 0.2]
             if h >= w - 1e-6:
-                pts += [((l + r) / 2, g.y(j)) for j in range(ny) if b + 0.2 <= g.y(j) <= t - 0.2]
+                pts += [((l + r) / 2, g.y(j)) for j in span(b, t, g.y0, ny) if b + 0.2 <= g.y(j) <= t - 0.2]
             pts.append(((l + r) / 2, (b + t) / 2))
-        other3 = fixed[2] - reg if lay == (42, 0) else fixed[2]
-        other2 = fixed[1] - reg if lay == (36, 0) else fixed[1]
+        win = db.Region(poly.bbox().enlarged(um(4.0), um(4.0)))
+        other3 = (fixed[2] & win) - reg if lay == (42, 0) else fixed[2] & win
+        other2 = (fixed[1] & win) - reg if lay == (36, 0) else fixed[1] & win
+        o3s, o2s = other3.sized(um(0.28)), other2.sized(um(0.28))
         why = dbg.setdefault(id(poly), {})
 
         def no(r):
             why[r] = why.get(r, 0) + 1
 
         def cand(x, y, i, j, m3):
-            v = glue_vias(lay, x, y, no, other2)
+            v = glue_vias(lay, x, y, no, o2s)
             if v is None:
                 return
             # the node must keep a free neighbour on Metal3 (or Metal2 below it), else the net is walled in
@@ -412,10 +429,30 @@ def build(out_gds, report, first=()):
                 m3 = db.Region(db.Box(um(min(x, gx) - hp), um(y - hp), um(max(x, gx) + hp), um(y + hp)))
                 m3 += db.Region(db.Box(um(gx - hp), um(min(y, gy) - hp), um(gx + hp), um(max(y, gy) + hp)))
                 m3.merge()
-                if not (other3.sized(um(0.28)) & m3).is_empty():
+                if not (o3s & m3).is_empty():
                     no("cell M3")
                     continue
                 cand(x, y, i, j, m3)
+            if lay == (36, 0) and M2_PIN_JOG:   # a Metal2 pin can stay on Metal2: an L-shaped Metal2 jog, no via
+                for di, dj in JOGS:
+                    i, j = i0 + di, j0 + dj
+                    if not (0 <= i < nx and 0 <= j < ny) or g.node[1, i, j] not in (0, k):
+                        no("node2")
+                        continue
+                    gx, gy = g.x(i), g.y(j)
+                    m2 = db.Region(db.Box(um(min(x, gx) - hp), um(y - hp), um(max(x, gx) + hp), um(y + hp)))
+                    m2 += db.Region(db.Box(um(gx - hp), um(min(y, gy) - hp), um(gx + hp), um(max(y, gy) + hp)))
+                    m2.merge()
+                    if not (o2s & m2).is_empty():
+                        no("cell M2")
+                        continue
+                    nb = [(a, b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= i + a < nx and 0 <= j + b < ny
+                          and g.node[1, i + a, j + b] in (0, k)]
+                    if not nb and g.node[2, i, j] not in (0, k):
+                        no("walled")
+                        continue
+                    out.append(dict(x=x, y=y, node=(1, i, j), m3=None, m2=m2, vias=[],
+                                    jog=abs(gx - x) + abs(gy - y) - 0.01))
             if lay == (34, 0):         # a Metal1 pin can also end on Metal2: Via1 and an L-shaped Metal2 jog
                 for di, dj in JOGS:
                     i, j = i0 + di, j0 + dj
@@ -426,10 +463,10 @@ def build(out_gds, report, first=()):
                     m2 = db.Region(db.Box(um(min(x, gx) - hp), um(y - hp), um(max(x, gx) + hp), um(y + hp)))
                     m2 += db.Region(db.Box(um(gx - hp), um(min(y, gy) - hp), um(gx + hp), um(max(y, gy) + hp)))
                     m2.merge()
-                    if not (other2.sized(um(0.28)) & m2).is_empty():
+                    if not (o2s & m2).is_empty():
                         no("cell M2")
                         continue
-                    if not (fixed_v1.sized(um(0.26)) & db.Region(sq(x, y, 0.13))).is_empty():
+                    if not (fv1s & db.Region(sq(x, y, 0.13))).is_empty():
                         no("cell V1")
                         continue
                     nb = [(a, b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= i + a < nx and 0 <= j + b < ny
@@ -445,21 +482,21 @@ def build(out_gds, report, first=()):
     JOGS = sorted([(a, b) for a in range(-2, 3) for b in range(-2, 3)], key=lambda t: (2 * abs(t[0]) + abs(t[1]), t))
     used_cols = {}            # instance -> grid columns its pins' accesses already use
 
-    def glue_vias(lay, x, y, no, other2):
+    def glue_vias(lay, x, y, no, o2s):
         """(m2 pad, vias) of an access at (x, y) on a pin of layer `lay`, or None if a cell's metal / vias forbid it"""
         if True:
             m2, vs = None, []
             if lay in ((34, 0), (36, 0)):
-                if not (fixed_v2.sized(um(0.26)) & db.Region(sq(x, y, 0.13))).is_empty():
+                if not (fv2s & db.Region(sq(x, y, 0.13))).is_empty():
                     no("cell V2")
                     return None
                 vs = [("V2", x, y)]
             if lay == (34, 0):         # Metal1 pin: Via1 and a Metal2 pad (none on a Metal2 pin: the pin encloses Via2)
                 m2 = db.Region(sq(x, y, 0.19))
-                if not (other2.sized(um(0.28)) & m2).is_empty():
+                if not (o2s & m2).is_empty():
                     no("cell M2")
                     return None
-                if not (fixed_v1.sized(um(0.26)) & db.Region(sq(x, y, 0.13))).is_empty():
+                if not (fv1s & db.Region(sq(x, y, 0.13))).is_empty():
                     no("cell V1")
                     return None
                 vs = [("V1", x, y), ("V2", x, y)]
@@ -632,6 +669,24 @@ def build(out_gds, report, first=()):
         out = db.Region()
         for n, reg in g.shapes[Lr].items():
             c = reg.merged().sized(um(0.15)).sized(-um(0.15))
+            if WIDTH_FIX:
+                # a via pad overlapping a wire end at one corner leaves an S-step whose two concave corners are
+                # closer than the width rule (Euclidean, as the PDK deck measures; the closing above keeps concave
+                # corners): put a square of the minimum width, on the 5 nm grid, on the centre of each pair
+                cn = (c | reg).merged()
+                h = um(MIN_W[Lr]) // 2
+                for _ in range(3):
+                    ep = cn.width_check(um(MIN_W[Lr]), False, db.Region.Euclidian)
+                    if ep.is_empty():
+                        break
+                    patch = db.Region()
+                    for e in ep.each():
+                        ce = e.bbox().center()
+                        x, y = round(ce.x / 5) * 5, round(ce.y / 5) * 5
+                        patch.insert(db.Box(x - h, y - h, x + h, y + h))
+                    cn = (cn + patch).merged()
+                out += cn
+                continue
             out += c | reg
         top.shapes(L[nm]).insert(out.merged())
     if GLUE:
@@ -669,6 +724,10 @@ def build(out_gds, report, first=()):
     os.makedirs(os.path.dirname(out_gds), exist_ok=True)
     ly.write(out_gds)
     rep["ports"] = port_at
+    inv = {v: k for k, v in nid.items()}
+    rep["metal_um2"] = {inv.get(n, str(n)): {R.LAYER_NAMES[Lr]: round(g.shapes[Lr][n].area() * DBU * DBU, 2)
+                                             for Lr in (0, 1, 2) if n in g.shapes[Lr]}
+                         for n in sorted({n for Lr in (0, 1, 2) for n in g.shapes[Lr]})}
     rep["time_s"] = round(time.time() - t0, 1)
     rep["instances"] = {n: dict(cell=v["cell"], x=v["x"], y=v["y"], **({"orient": v["orient"]} if v.get("orient") else {}))
                         for n, v in I.items()}

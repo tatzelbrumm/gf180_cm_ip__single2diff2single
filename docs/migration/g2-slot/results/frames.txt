@@ -1,0 +1,33 @@
+slot_16: 3 frames, 0 error(s)
+    netlist before / after the frames: IDENTICAL
+oa_core_pd: 15 frames, 0 error(s)
+    [P] l2s_p_w1l1 (257.5, -972.5, 342.5, -867.5) crosses the existing frame [E] enable (260.0, -965.0, 344.0, -875.0)
+    [P] l2s_n_w1l1 (117.5, -452.5, 202.5, -347.5) crosses the existing frame [S] start-up (120.0, -1070.0, 350.0, -115.0)
+    [P] l2s_n_w1l1 (117.5, -452.5, 202.5, -347.5) crosses the existing frame [E] enable (125.0, -465.0, 215.0, -355.0)
+    netlist before / after the frames: IDENTICAL
+bg_core_pd: 15 frames, 0 error(s)
+    [P] l2s_n_w1l1 (157.5, -252.5, 242.5, -147.5) crosses the existing frame [E] enable (165.0, -255.0, 255.0, -135.0)
+    [P] l2s_p_w1l1 (767.5, -972.5, 852.5, -867.5) crosses the existing frame [E] enable (780.0, -965.0, 854.0, -875.0)
+    netlist before / after the frames: IDENTICAL
+bias_dist_pd: 21 frames, 0 error(s)
+    [P] l2s_p_w4l1 (357.5, -692.5, 442.5, -587.5) crosses the existing frame [L] legs 0..2: OA mirror PO / POC (gates vpg_oa / vpc_oa) or bandgap PB / PBC (vpg_bg / vpcl), merged at d_k, switch PS_k (320.0, -1040.0, 2000.0, -590.0)
+    [P] l2s_p_w4l1 (837.5, -692.5, 922.5, -587.5) crosses the existing frame [L] legs 0..2: OA mirror PO / POC (gates vpg_oa / vpc_oa) or bandgap PB / PBC (vpg_bg / vpcl), merged at d_k, switch PS_k (320.0, -1040.0, 2000.0, -590.0)
+    [P] l2s_p_w4l1 (1317.5, -692.5, 1402.5, -587.5) crosses the existing frame [L] legs 0..2: OA mirror PO / POC (gates vpg_oa / vpc_oa) or bandgap PB / PBC (vpg_bg / vpcl), merged at d_k, switch PS_k (320.0, -1040.0, 2000.0, -590.0)
+    netlist before / after the frames: IDENTICAL
+bias_tree_rb: 7 frames, 0 error(s)
+    [P] nmirror_tree_rb (1/2) (397.5, -272.5, 602.5, -167.5) crosses the existing frame (untitled frame) (485.0, -950.0, 875.0, -140.0)
+    [P] nmirror_tree_rb (1/2) (397.5, -272.5, 602.5, -167.5) crosses the existing frame [1] reference input (130.0, -760.0, 470.0, -140.0)
+    [P] pmos_tree_mirror (397.5, -952.5, 802.5, -847.5) crosses the existing frame (untitled frame) (485.0, -950.0, 875.0, -140.0)
+    [P] pmos_tree_mirror (397.5, -952.5, 802.5, -847.5) crosses the existing frame [3] layout dummy (372.0, -950.0, 476.0, -830.0)
+    netlist before / after the frames: IDENTICAL
+vcm_rb: 8 frames, 0 error(s)
+    [P] pmos_vcm_tail (1167.5, -1192.5, 1842.5, -1007.5) crosses the existing frame (untitled frame) (1060.0, -1190.0, 1405.0, -120.0)
+    [P] pmos_vcm_tail (1167.5, -1192.5, 1842.5, -1007.5) crosses the existing frame [DM] layout dummies (1680.0, -1190.0, 2000.0, -380.0)
+    netlist before / after the frames: IDENTICAL
+vref_s2d_rb: 3 frames, 0 error(s)
+    [P] l2s_n_w2l6nf2 (457.5, -272.5, 542.5, -167.5) crosses the existing frame [1] (450.0, -270.0, 570.0, -140.0)
+    [P] l2s_n_w1l1 (337.5, -272.5, 422.5, -167.5) crosses the existing frame [2] disable (165.0, -270.0, 440.0, -140.0)
+    netlist before / after the frames: IDENTICAL
+bypass_rb: 2 frames, 0 error(s)
+    netlist before / after the frames: IDENTICAL
+frames from claude/l2-slot 0ac80fac (sheets_commit 6d458b1e): 74 frames, 0 error(s)

@@ -1,0 +1,25 @@
+* oa_core_pd: block reference from its sheet (macros/oa_core_pd/netlist/source/oa_core_pd.spice at fd5d2c48), written by scripts/l2_slot/p3block.py
+.subckt oa_core_pd vdd vss vpg vpc en en_b
+MP0 vpg vpg vdd vdd pfet_06v0 W=4u L=4u nf=1
+MP0C vpc vpc vpg vdd pfet_06v0 W=1u L=1u nf=1
+MP8 c8 vpg vdd vdd pfet_06v0 W=32u L=4u nf=8
+MP8C vnc vpc c8 vdd pfet_06v0 W=8u L=1u nf=2
+MP2 c2 vpg vdd vdd pfet_06v0 W=8u L=4u nf=2
+MP2C vbr vpc c2 vdd pfet_06v0 W=2u L=1u nf=1
+MM11 vnc vnc vss vss nfet_06v0 W=45u L=2u nf=9
+MM10 d10 vnc vres vss nfet_06v0 W=90u L=2u nf=18
+MMC10 vpc vbr d10 vss nfet_06v0 W=10u L=1u nf=1
+MMCS vbr vbr vss vss nfet_06v0 W=2u L=17.5u nf=2
+MMCL vres vbr vss vss nfet_06v0 W=2u L=17.5u nf=2
+MMS1A ms1 en_b vdd vdd pfet_06v0 W=0.5u L=50u nf=1
+MMS1B ks en_b ms1 vdd pfet_06v0 W=0.5u L=50u nf=1
+MMS2 ks vbr vss vss nfet_06v0 W=10u L=1u nf=1
+MMS3 vpc ks vss vss nfet_06v0 W=0.5u L=2u nf=1
+MSVPG vpg en vdd vdd pfet_06v0 W=1u L=1u nf=1
+MSKS ks en_b vss vss nfet_06v0 W=1u L=1u nf=1
+MDMPL vdd vpg vdd vdd pfet_06v0 W=4u L=4u nf=4
+MDMPR vdd vpg vdd vdd pfet_06v0 W=4u L=4u nf=4
+MDP0 vpg vpg vpg vdd pfet_06v0 W=4u L=4u nf=1
+MDN vss vnc vss vss nfet_06v0 W=9.99u L=2u nf=6
+MDT vss vbr vss vss nfet_06v0 W=2u L=17.5u nf=2
+.ends oa_core_pd

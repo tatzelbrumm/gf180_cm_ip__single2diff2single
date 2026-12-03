@@ -14,12 +14,12 @@ Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0
 Cell pin lists are equivalent.
 Device classes nfet_06v0 and nfet_06v0 are equivalent.
 
-Class nab_d2s_pad (0):  Merged 11 parallel devices.
+Class nab_d2s_pad (0):  Merged 10 parallel devices.
 Subcircuit summary:
 Circuit 1: nab_d2s_pad                     |Circuit 2: nab_d2s_pad                     
 -------------------------------------------|-------------------------------------------
-nfet_06v0 (17->6)                          |nfet_06v0 (6)                              
-Number of devices: 6                       |Number of devices: 6                       
+nfet_06v0 (17->7)                          |nfet_06v0 (7)                              
+Number of devices: 7                       |Number of devices: 7                       
 Number of nets: 10                         |Number of nets: 10                         
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
@@ -30,14 +30,14 @@ Circuit 1: nab_d2s_pad                     |Circuit 2: nab_d2s_pad
 -------------------------------------------|-------------------------------------------
 vabn                                       |vabn                                       
 vss                                        |vss                                        
-vcn2                                       |vcn2                                       
-nda                                        |nda                                        
-ndl                                        |ndl                                        
 dabn                                       |dabn                                       
 b                                          |b                                          
 l1                                         |l1                                         
-a                                          |a                                          
 l2                                         |l2                                         
+a                                          |a                                          
+vcn2                                       |vcn2                                       
+nda                                        |nda                                        
+ndl                                        |ndl                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nab_d2s_pad and nab_d2s_pad are equivalent.

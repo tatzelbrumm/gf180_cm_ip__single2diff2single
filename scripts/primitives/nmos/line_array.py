@@ -1,0 +1,441 @@
+# SPDX-FileCopyrightText: 2026 Christoph Maier
+# SPDX-License-Identifier: Apache-2.0
+"""Gate lines: transistors turned so that their gates are connected by abutment (gf180mcuD 6 V MOS).
+
+Owner, 2026-12-03 (docs/launch/PRIMITIVE_RELAYOUT_TASK.md): "rotate transistors so gates are connected by
+abutment". Every transistor (every finger of a device) is one COMP island whose width W runs along x; the
+islands of all devices that share a gate net and a gate length sit side by side on ONE horizontal poly line,
+so the gates are one piece of poly, with nothing but field poly between the islands. Same orientation for
+every island: source on one side of the line, drain on the other.
+
+One line ("up"; a "down" line is the same mirrored in y):
+
+    drain-side buses  Metal2, horizontal, full width: the drain nets, then the gate net
+    drain terminals   contact row along each island's top edge, Metal1 pad, Metal1 stub up to its bus
+    gate line         poly, height L, through all islands; contact pads at both ends (field poly), Metal1
+                      stub from each pad to the gate bus
+    source terminals  contact row along each island's bottom edge, Metal1 pad, stub down to its bus
+    source-side buses (or, for the ring net on an outer side, the stub runs straight into the ring)
+
+Several lines stack in y, alternating up / down so that the outer lines face the ring with their source side.
+Nets with more than one bus are strapped on Metal1 east of the lines. Guard ring, Dualgate, PR_bndry, labels
+and pins as in mos_array.py. `rotate=90` turns the whole cell (gate lines vertical, pins on S / N).
+"""
+try:
+    import pya as kdb
+except ImportError:
+    import klayout.db as kdb
+
+from mos_array import MosArray, ArraySpec, R, snap   # noqa: F401
+
+
+class LineSpec(ArraySpec):
+    pass
+
+
+class LineArray(MosArray):
+    """spec.lines: list of dict(gate, l, islands=[dict(dev, w, s, d)], lying=[dict(dev, w, l, s, d, g, side)]);
+    spec.line_opts: dict(rotate=0|90, gap=island gap um, alternate=True, orient=[+1|-1 per line],
+    share=False, tb=0.40, ring_gap=0.60).
+
+    share=True: the two sides of neighbouring lines that face each other get ONE set of buses between them
+    (nets of the lower line only, then nets of both, then nets of the upper line only), instead of one set per
+    line. orient: +1 = source below / drain above, -1 = mirrored. tb: COMP edge to the first bus, um.
+    lying: devices turned the other way (gate length along x, W along y), in a band beyond the buses of a side
+    that faces the ring; their gate contacts sit on the poly next to the island, towards the buses."""
+
+    def _build(self):
+        s = self.s
+        lo_ = dict(rotate=0, gap=0.40, alternate=True, share=False, tb=0.40, orient=None, ring_gap=0.60)
+        lo_.update(getattr(s, "line_opts", {}) or {})
+        um = lambda v: snap(v * 1000)
+        co, e, m1e = R["co"], R["comp_enc_co"], R["m1_enc_co"]
+        pe = R["poly_enc_co"]
+        SDg = (um(s.sd) - co) // 2                               # contact to gate, 0.19 um
+        end = snap(max(R["comp_ext_gate"], SDg + co + e))        # terminal length across the line, 0.48 um
+        BW, BS = um(s.bus_w), um(s.bus_sp)
+        BP = BW + BS
+        TB = um(lo_["tb"])                                       # COMP edge to the first bus
+        v1 = R["v1"]; land = v1 + 2 * R["mx_enc_v1"]
+        strip = co + 2 * m1e
+        GX = um(lo_["gap"])                                      # island to island (>= DF.3a_MV 0.36)
+        PADG = 400                                               # outer island to gate contact column
+        PADW = co + 2 * pe                                       # gate pad width (poly)
+        EC = R["poly_endcap"]
+        RG = um(s.row_gap)
+        M1S = R["m1_sp"]
+        LY_PAD, LY_CO = pe + co + pe, R["polyco_comp"]           # lying device: gate contact pad, contact to COMP
+        ring_net = s.ring_net
+        lines = s.lines
+        nl = len(lines)
+        orient = list(lo_["orient"]) if lo_["orient"] else \
+            [(-1 if (lo_["alternate"] and i % 2 == 1) else 1) for i in range(nl)]
+        share = lo_["share"]
+        gh = lambda n: n * BP - BS if n else 0                   # height of a group of n buses
+
+        # ---- per line plan, local coordinates (source side at y < 0 .. drain side at y > ytop) ---------------
+        plans = []
+        for i, ln in enumerate(lines):
+            o = orient[i]
+            Lg = um(ln["l"])
+            x = 0
+            isl = []
+            for d in ln["islands"]:
+                w = um(d["w"])
+                isl.append(dict(d, x0=x, x1=x + w))
+                x += w + GX
+            x_last = x - GX
+            ytop = 2 * end + Lg
+            bot, top = ("s", "d") if o == 1 else ("d", "s")      # local side facing global bottom / top
+            out = set()
+            if i == 0:
+                out.add(bot)
+            if i == nl - 1:
+                out.add(top)
+            ly = [dict(d, side=d.get("side", "d"), W=um(d["w"]), L=um(d["l"])) for d in ln.get("lying", [])]
+            for q in ly:
+                assert q["side"] in out, "lying devices only on a side that faces the ring"
+                q["len"] = 2 * end + q["L"]
+            ly_sides = {q["side"] for q in ly}
+            need = {"s": [], "d": []}
+
+            def add(side, net, island=True):
+                # a ring-net terminal on a ring side goes straight into the ring, unless lying devices sit there
+                if net == ring_net and side in out and not (island and side in ly_sides):
+                    return
+                if net not in need[side]:
+                    need[side].append(net)
+            for d in isl:
+                add("s", d["s"])
+                add("d", d["d"])
+            add("d", ln["gate"])
+            for q in ly:
+                for t in ("s", "d", "g"):
+                    add(q["side"], q[t], island=False)
+            if ly:
+                tot = sum(q["len"] for q in ly) + GX * (len(ly) - 1)
+                xs = snap((x_last - tot) / 2)
+                for q in ly:
+                    q["x0"] = xs
+                    q["x1"] = xs + q["len"]
+                    xs = q["x1"] + GX
+            px0 = -PADG - PADW                                    # poly line extent incl. pads
+            px1 = x_last + PADG + PADW
+            ex0 = min([px0] + [q["x0"] for q in ly])
+            ex1 = max([px1] + [q["x1"] for q in ly])
+            plans.append(dict(o=o, Lg=Lg, isl=isl, x_last=x_last, ytop=ytop, bot=bot, top=top, out=out, need=need,
+                              ly=ly, px0=px0, px1=px1, ex0=ex0, ex1=ex1))
+
+        def ext(p, side):
+            """Extent of a line's own bus group (and lying band) beyond its COMP edge on a local side."""
+            n = len(p["need"][side])
+            base = (TB + gh(n)) if n else 0
+            if side == "s":
+                base = max(base, EC)
+            lys = [q for q in p["ly"] if q["side"] == side]
+            if lys:
+                band0 = (TB + gh(n) + 400) if n else TB
+                base = band0 + LY_PAD + LY_CO + max(q["W"] for q in lys) + EC
+            return base
+
+        def merged(k):
+            lower = plans[k]["need"][plans[k]["top"]]
+            upper = plans[k + 1]["need"][plans[k + 1]["bot"]]
+            return ([n for n in lower if n not in upper] + [n for n in lower if n in upper]
+                    + list(reversed([n for n in upper if n not in lower])))
+
+        # common x origin: centre the lines on the longest one
+        xmax = max(p["ex1"] - p["ex0"] for p in plans)
+        for p in plans:
+            p["dx"] = snap((xmax - (p["ex1"] - p["ex0"])) / 2) - p["ex0"]
+
+        # ---- stack the lines and place the buses (global y) -------------------------------------------
+        yoff, busy = [], [dict(s={}, d={}) for _ in range(nl)]
+        gap_nets = {}
+        y = ext(plans[0], plans[0]["bot"])
+        for i, p in enumerate(plans):
+            core0 = y
+            yoff.append(core0 if p["o"] == 1 else core0 + p["ytop"])
+            y = core0 + p["ytop"]
+            if i < nl - 1:
+                q = plans[i + 1]
+                if share:
+                    nets = merged(i)
+                    gap_nets[i] = nets
+                    for j, net in enumerate(nets):
+                        gy = y + TB + BW // 2 + j * BP
+                        if net in p["need"][p["top"]]:
+                            busy[i][p["top"]][net] = gy
+                        if net in q["need"][q["bot"]]:
+                            busy[i + 1][q["bot"]][net] = gy
+                    y += (TB + gh(len(nets)) + TB) if nets else RG + 2 * EC
+                else:
+                    for j, net in enumerate(p["need"][p["top"]]):
+                        busy[i][p["top"]][net] = y + TB + BW // 2 + j * BP
+                    y += ext(p, p["top"]) + RG + ext(q, q["bot"])
+                    for j, net in enumerate(q["need"][q["bot"]]):
+                        busy[i + 1][q["bot"]][net] = y - TB - BW // 2 - j * BP
+        for j, net in enumerate(plans[0]["need"][plans[0]["bot"]]):
+            busy[0][plans[0]["bot"]][net] = (yoff[0] if plans[0]["o"] == 1 else yoff[0] - plans[0]["ytop"]) \
+                - TB - BW // 2 - j * BP
+        pl = plans[-1]
+        for j, net in enumerate(pl["need"][pl["top"]]):
+            busy[nl - 1][pl["top"]][net] = y + TB + BW // 2 + j * BP
+        y += ext(pl, pl["top"])
+        y_lo, y_hi = 0, y
+        Y = lambda i, yy: yoff[i] + plans[i]["o"] * yy
+        X = lambda i, xx: plans[i]["dx"] + xx
+        gdir = lambda i, side: plans[i]["o"] * (1 if side == "d" else -1)   # global direction away from COMP
+
+        buses = {}                                               # net -> list of (global y, line index)
+        for i in range(nl):
+            for side in "ds":                                    # drain side first (strap order as before)
+                for net, gy in busy[i][side].items():
+                    if all(abs(gy - g0) > 1 for g0, _ in buses.get(net, [])):
+                        buses.setdefault(net, []).append((gy, i))
+        strap_nets = [n for n, ys in buses.items() if len(ys) > 1 and n != ring_net]
+        x_lines_end = xmax
+        strap_pitch = land + um(s.strap_sp)
+        straps = {net: x_lines_end + 600 + k * strap_pitch + land // 2 for k, net in enumerate(strap_nets)}
+        x_right = (max(straps.values()) + land // 2) if straps else x_lines_end
+
+        RWd, RM, SG = um(s.ring_w), um(s.ring_margin), um(s.side_gap)
+        RGP = um(lo_["ring_gap"])                                # outermost bus / band / strap to the ring
+        in_w, in_e = -SG, max(x_lines_end + SG, x_right + RGP)
+        in_s, in_n = y_lo - RGP, y_hi + RGP
+        ox0, ox1 = in_w - RWd - RM, in_e + RWd + RM
+        oy0, oy1 = in_s - RWd - RM, in_n + RWd + RM
+        ring_box = dict(S=(in_w - RWd, in_s - RWd, in_e + RWd, in_s), N=(in_w - RWd, in_n, in_e + RWd, in_n + RWd),
+                        W=(in_w - RWd, in_s - RWd, in_w, in_n + RWd), E=(in_e, in_s - RWd, in_e + RWd, in_n + RWd))
+        bus_x0, bus_x1 = ox0 + R["m2_sp"] // 2, ox1 - R["m2_sp"] // 2
+
+        # ---- stubs (Metal1, vertical), collected first so that crossings in a shared gap can be resolved ----
+        stubs = []
+
+        def stub(net, x, xmin, xmax_, ya, yb, w, yend=None, via=True):
+            stubs.append(dict(net=net, x=x, xmin=xmin, xmax=xmax_, ya=ya, yb=yb, w=w,
+                              yend=yb if yend is None else yend, via=via))
+
+        ie = R["imp_enc_comp"]
+        for i, p in enumerate(plans):
+            Lg, ytop, o = p["Lg"], p["ytop"], p["o"]
+            g = lines[i]["gate"]
+            gy = busy[i]["d"][g]
+            for xc in (p["px0"] + PADW // 2, p["px1"] - PADW // 2):
+                stub(g, X(i, xc), X(i, xc), X(i, xc), Y(i, end + pe - m1e), gy, strip,
+                     yend=gy + gdir(i, "d") * (land // 2))
+            for d in p["isl"]:
+                x0, x1 = d["x0"], d["x1"]
+                xm = (x0 + x1) // 2
+                sw = min(land, (x1 - x0) - 2 * (e - m1e))
+                lo_x, hi_x = (X(i, x0 + land // 2), X(i, x1 - land // 2)) if x1 - x0 >= land else (X(i, xm),) * 2
+                for side, net, yc in (("s", d["s"], e + co // 2), ("d", d["d"], ytop - e - co // 2)):
+                    if net == ring_net and side in p["out"] and net not in busy[i][side]:
+                        edge = in_n if gdir(i, side) > 0 else in_s
+                        stub(net, X(i, xm), X(i, xm), X(i, xm), Y(i, yc), edge + gdir(i, side) * 10, sw, via=False)
+                        continue
+                    stub(net, X(i, xm), lo_x, hi_x, Y(i, yc), busy[i][side][net], sw)
+            # lying devices: band beyond the buses of their side
+            for q in p["ly"]:
+                sd = q["side"]
+                n = len(p["need"][sd])
+                band0 = (TB + gh(n) + 400) if n else TB
+                base = (ytop + band0) if sd == "d" else -band0
+                dr = 1 if sd == "d" else -1                      # local direction away from the line
+                LY = lambda rel: Y(i, base + dr * rel)
+                W_, L_ = q["W"], q["L"]
+                xg0 = q["x0"] + end
+                i0, i1 = LY_PAD + LY_CO, LY_PAD + LY_CO + W_
+                self.box("nplus", X(i, q["x0"] - ie), LY(i0 - ie), X(i, q["x1"] + ie), LY(i1 + ie))
+                self.box("comp", X(i, q["x0"]), LY(i0), X(i, q["x1"]), LY(i1))
+                self.box("poly", X(i, xg0), LY(0), X(i, xg0 + L_), LY(i1 + EC))
+                ya_, yb_ = sorted((LY(i0 + e), LY(i1 - e)))
+                for tnet, xc in ((q["s"], xg0 - SDg - co // 2), (q["d"], xg0 + L_ + SDg + co // 2)):
+                    self.contacts_y(X(i, xc), ya_, yb_)
+                    self.box("m1", X(i, xc) - strip // 2, LY(i0 + e - m1e), X(i, xc) + strip // 2, LY(i1 - e + m1e))
+                    if tnet == ring_net and sd in p["out"]:
+                        edge = in_n if gdir(i, sd) > 0 else in_s
+                        stub(tnet, X(i, xc), X(i, xc), X(i, xc), LY((i0 + i1) // 2), edge + gdir(i, sd) * 10, strip,
+                             via=False)
+                    else:
+                        stub(tnet, X(i, xc), X(i, xc), X(i, xc), LY((i0 + i1) // 2), busy[i][sd][tnet], strip)
+                gx0, gx1 = xg0 + 500, xg0 + L_ - 500
+                if gx1 - gx0 < co:
+                    gx0 = gx1 = xg0 + L_ // 2
+                self.contacts_x(X(i, gx0), X(i, max(gx1, gx0 + co)), LY(pe + co // 2))
+                self.box("m1", X(i, gx0) - co // 2 - m1e, LY(pe - m1e), X(i, max(gx1, gx0 + co)) + co // 2 + m1e,
+                         LY(pe + co + m1e))
+                gxm = X(i, xg0 + L_ // 2)
+                stub(q["g"], gxm, X(i, gx0 + land // 2), X(i, max(gx1, gx0 + land) - land // 2), LY(pe + co // 2),
+                     busy[i][sd][q["g"]], strip)
+                self.info["fingers"].append(dict(row=i, g=q["g"], a=q["s"], b=q["d"],
+                                                 x=X(i, (q["x0"] + q["x1"]) // 2) / 1000,
+                                                 y=LY((i0 + i1) // 2) / 1000, w=W_ / 1000, l=L_ / 1000,
+                                                 dev=q.get("dev", "?"), lying=True))
+
+        def rects(t):
+            out = [(t["x"] - t["w"] // 2, min(t["ya"], t["yend"]), t["x"] + t["w"] // 2, max(t["ya"], t["yend"]))]
+            if t["via"]:
+                out.append((t["x"] - land // 2, t["yb"] - land // 2, t["x"] + land // 2, t["yb"] + land // 2))
+            return out
+
+        VV = R["v1"] + R["v1_sp"]
+
+        def clash(a, b):
+            """Different nets closer than M1.2a; same net: a gap narrower than M1.2a, or two vias on one bus
+            closer than V1.2a without being the same via."""
+            same = a["net"] == b["net"]
+            if same and a["via"] and b["via"] and a["yb"] == b["yb"] and 0 < abs(a["x"] - b["x"]) < VV:
+                return True
+            for (ax0, ay0, ax1, ay1) in rects(a):
+                for (bx0, by0, bx1, by1) in rects(b):
+                    g = max(bx0 - ax1, ax0 - bx1, by0 - ay1, ay0 - by1)
+                    if (0 < g < M1S) if same else (g < M1S):
+                        return True
+            return False
+
+        moved = 0
+        for k, a in enumerate(stubs):
+            if not any(clash(a, b) for b in stubs if b is not a):
+                continue
+            if a["xmax"] <= a["xmin"]:
+                continue                                         # fixed; the other one moves when its turn comes
+            same = {b["x"] for b in stubs if b is not a and b["net"] == a["net"] and b["via"] and a["via"]
+                    and b["yb"] == a["yb"] and a["xmin"] <= b["x"] <= a["xmax"]}
+            cands = sorted(set(range(a["xmin"], a["xmax"] + 1, 10)) | same, key=lambda xx: abs(xx - a["x"]))
+            for xx in cands:
+                a["x"] = xx
+                if not any(clash(a, b) for b in stubs if b is not a):
+                    moved += 1
+                    break
+        bad = [(a["net"], b["net"], a["x"]) for k, a in enumerate(stubs) for b in stubs[k + 1:] if clash(a, b)]
+        assert not bad, f"Metal1 stubs collide in a shared gap: {bad[:4]}"
+        self.info["stubs_moved"] = moved
+
+        # ---- draw the lines --------------------------------------------------------------------------
+        for i, p in enumerate(plans):
+            Lg, ytop = p["Lg"], p["ytop"]
+            g = lines[i]["gate"]
+            self.box("nplus", X(i, -ie), Y(i, -ie), X(i, p["x_last"] + ie), Y(i, ytop + ie))
+            self.box("poly", X(i, p["px0"]), Y(i, end), X(i, p["px1"]), Y(i, end + Lg))
+            for xc in (p["px0"] + PADW // 2, p["px1"] - PADW // 2):
+                ya, yb = sorted((Y(i, end + pe), Y(i, end + Lg - pe)))
+                self.contacts_y(X(i, xc), ya, yb)
+            for d in p["isl"]:
+                x0, x1 = d["x0"], d["x1"]
+                self.box("comp", X(i, x0), Y(i, 0), X(i, x1), Y(i, ytop))
+                xm = (x0 + x1) // 2
+                self.info["fingers"].append(dict(row=i, g=g, a=d["s"], b=d["d"], x=X(i, xm) / 1000,
+                                                 y=Y(i, ytop // 2) / 1000, w=(x1 - x0) / 1000, l=Lg / 1000,
+                                                 dev=d.get("dev", "?")))
+                for yc in (e + co // 2, ytop - e - co // 2):
+                    ya, yb = sorted((Y(i, yc - co // 2), Y(i, yc + co // 2)))
+                    self.contacts_x(X(i, x0 + e), X(i, x1 - e), (ya + yb) // 2)
+                    self.box("m1", X(i, x0 + e - m1e), Y(i, yc - co // 2 - m1e), X(i, x1 - e + m1e),
+                             Y(i, yc + co // 2 + m1e))
+            own = {**busy[i]["s"], **busy[i]["d"]}
+            self.info["rows"].append(dict(row=i, orient=("up" if p["o"] == 1 else "down") + f", gate {g}",
+                                          comp_y=tuple(sorted((Y(i, 0) / 1000, Y(i, ytop) / 1000))),
+                                          comp_x=(X(i, 0) / 1000, X(i, p["x_last"]) / 1000),
+                                          sd_buses={k: v / 1000 for k, v in own.items() if k != g},
+                                          gate_buses={g: busy[i]["d"][g] / 1000},
+                                          length=(p["px1"] - p["px0"]) / 1000))
+        for t in stubs:
+            self.box("m1", t["x"] - t["w"] // 2, t["ya"], t["x"] + t["w"] // 2, t["yend"])
+            if t["via"]:
+                self.box("m1", t["x"] - land // 2, t["yb"] - land // 2, t["x"] + land // 2, t["yb"] + land // 2)
+                self.via1(t["x"], t["yb"])
+        for net, lst in buses.items():
+            for gy, i in lst:
+                self.box("m2", bus_x0, gy - BW // 2, bus_x1, gy + BW // 2)
+                for xe, side in ((bus_x0, "W"), (bus_x1, "E")):
+                    self.text("m2_lbl", net, xe + (200 if side == "W" else -200), gy)
+                    self.info["pins"].append(dict(net=net, layer="Metal2", side=side, row=i,
+                                                  x=xe / 1000, y=gy / 1000, width=s.bus_w))
+                if net == ring_net:
+                    for side in "WE":
+                        bx0, _, bx1, _ = ring_box[side]
+                        self.via1((bx0 + bx1) // 2, gy)
+        for net, xs in straps.items():
+            ys = sorted(gy for gy, _ in buses[net])
+            self.box("m1", xs - land // 2, ys[0] - land // 2, xs + land // 2, ys[-1] + land // 2)
+            for yv in ys:
+                self.via1(xs, yv)
+
+        # ---- ring, Dualgate, PR boundary ------------------------------------------------------------
+        for side in "SNWE":
+            x0, y0, x1, y1 = ring_box[side]
+            self.box("comp", x0, y0, x1, y1)
+            self.box("m1", x0, y0, x1, y1)
+            iq = R["imp_to_comp"]
+            if side == "S":
+                self.box("pplus", ox0, oy0, ox1, y1 + iq)
+            elif side == "N":
+                self.box("pplus", ox0, y0 - iq, ox1, oy1)
+            elif side == "W":
+                self.box("pplus", ox0, oy0, x1 + iq, oy1)
+            else:
+                self.box("pplus", x0 - iq, oy0, ox1, oy1)
+            two = RWd >= 2 * (co + e) + R["co_sp"]                # two contact rows fit (0.84 um ring)
+            if side in "SN":
+                for yc in ((y0 + e + co // 2, y1 - e - co // 2) if two else ((y0 + y1) // 2,)):
+                    self.contacts_x(x0 + e, x1 - e, yc)
+            else:
+                cols = (x0 + e + co // 2, x1 - e - co // 2) if two else ((x0 + x1) // 2,)
+                segs = [(y0 + RWd + 350, y1 - RWd - 350)]
+                if not two:                                      # no contact under the vias of the ring-net buses
+                    for gy, _ in sorted(buses.get(ring_net, [])):
+                        sa, sb = segs.pop()
+                        segs += [(sa, gy - 400), (gy + 400, sb)]
+                for xc in cols:
+                    for ya, yb in segs:
+                        if yb - ya >= co:
+                            self.contacts_y(xc, ya, yb)
+            self.text("m1_lbl", ring_net, (x0 + x1) // 2, (y0 + y1) // 2)
+            self.info["pins"].append(dict(net=ring_net, layer="Metal1 ring", side=side,
+                                          x=(x0 + x1) / 2000, y=(y0 + y1) / 2000, width=s.ring_w))
+        self.box("dualgate", ox0, oy0, ox1, oy1)
+        self.box("prbnd", ox0, oy0, ox1, oy1)
+
+        # ---- origin lower left; optional rotation --------------------------------------------------
+        dx, dy = -ox0, -oy0
+        self.cell.transform(kdb.Trans(dx, dy))
+        for pn in self.info["pins"]:
+            pn["x"] = round(pn["x"] + dx / 1000, 3); pn["y"] = round(pn["y"] + dy / 1000, 3)
+        for f in self.info["fingers"]:
+            f["x"] = round(f["x"] + dx / 1000, 3); f["y"] = round(f["y"] + dy / 1000, 3)
+        for rw in self.info["rows"]:
+            rw["comp_y"] = tuple(round(v + dy / 1000, 3) for v in rw["comp_y"])
+            rw["comp_x"] = tuple(round(v + dx / 1000, 3) for v in rw["comp_x"])
+            rw["sd_buses"] = {k: round(v + dy / 1000, 3) for k, v in rw["sd_buses"].items()}
+            rw["gate_buses"] = {k: round(v + dy / 1000, 3) for k, v in rw["gate_buses"].items()}
+        W_, H_ = ox1 - ox0, oy1 - oy0
+        if lo_["rotate"] == 90:
+            self.cell.transform(kdb.Trans(kdb.Trans.R90, H_, 0))
+            side_map = dict(W="S", E="N", N="W", S="E")
+            for pn in self.info["pins"]:
+                pn["x"], pn["y"] = round(H_ / 1000 - pn["y"], 3), pn["x"]
+                pn["side"] = side_map[pn["side"]]
+            for f in self.info["fingers"]:
+                f["x"], f["y"] = round(H_ / 1000 - f["y"], 3), f["x"]
+            for rw in self.info["rows"]:
+                rw["orient"] += " (cell rotated 90 deg)"
+            W_, H_ = H_, W_
+        self.info.update(outline=(0, 0, W_ / 1000, H_ / 1000), width=W_ / 1000, height=H_ / 1000,
+                         area=round(W_ * H_ / 1e6, 2), straps=list(straps), w=s.w, l=s.l, model=s.model,
+                         ring_net=ring_net, ring=dict(N=True, S=True, E=True, W=True),
+                         shared_gaps={k: v for k, v in gap_nets.items()},
+                         abutment=[dict(line=i, gate=lines[i]["gate"], l=lines[i]["l"],
+                                        islands=len(lines[i]["islands"])) for i in range(nl)])
+
+    def centroids(self):
+        fs = [f for f in self.info["fingers"] if f.get("dev") not in ("dummy", "*")]
+        out = {}
+        for d in sorted(set(f["dev"] for f in fs)):
+            lst = [f for f in fs if f["dev"] == d]
+            grp = [f for f in fs if f["g"] == lst[0]["g"] and f["l"] == lst[0]["l"]]
+            xc = sum(f["x"] for f in grp) / len(grp)
+            yc = sum(f["y"] for f in grp) / len(grp)
+            out[d] = dict(fingers=len(lst), dx_um=round(sum(f["x"] for f in lst) / len(lst) - xc, 3),
+                          dy_um=round(sum(f["y"] for f in lst) / len(lst) - yc, 3), drow=0)
+        return out

@@ -1,0 +1,10 @@
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* s2d_sys: simulation wrapper of the split input pad (no layout cell): pad part + slot part with the 12 deck pins of the
+* unsplit gf180mcu_IOPadSingle2Diff. vdd = DVDD, vss = DVSS. Flattened, it equals unsplit/gf180mcu_IOPadSingle2Diff.spice
+* device by device (scripts/check_split.py).
+* Includes: gf180mcu_IOPadSingle2Diff.spice s2d_slot.spice (and theirs)
+.subckt s2d_sys DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b
+Xpad DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y gf180mcu_IOPadSingle2Diff
+Xslot DVDD DVSS iref en_3v3 en_3v3_b vcm vbp x y outp outn s2d_slot
+.ends s2d_sys

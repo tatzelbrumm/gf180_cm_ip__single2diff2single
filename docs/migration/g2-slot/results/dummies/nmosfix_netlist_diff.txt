@@ -1,0 +1,20 @@
+== oa_core_pd
+< XDN0 vres vnc vres vss nfet_06v0 L=2u W=5u nf=1
+< XDN1 vres vnc vres vss nfet_06v0 L=2u W=5u nf=1
+< XDT0 vbr vbr vbr vss nfet_06v0 L=17.5u W=1u nf=1
+< XDT1 vbr vbr vbr vss nfet_06v0 L=17.5u W=1u nf=1
+> XDN vss vnc vss vss nfet_06v0 L=2u W=9.99u nf=6
+> XDT vss vbr vss vss nfet_06v0 L=17.5u W=2u nf=2
+== vcm_rb
+< XMDM[1] vss bd vss vss nfet_06v0 L=6u W=2u nf=1
+< XMDM[0] vss bd vss vss nfet_06v0 L=6u W=2u nf=1
+> XMDM vss bd vss vss nfet_06v0 L=6u W=3u nf=2
+== bias_tree_rb
+< XMDTN6 vss ni vss vss nfet_06v0 L=6u W=2u nf=1
+< XMDTN7 vss ni vss vss nfet_06v0 L=6u W=2.4u nf=1
+> XMDTN6 vss ni vss vss nfet_06v0 L=6u W=2u nf=2
+> XMDTN7 vss ni vss vss nfet_06v0 L=6u W=2.4u nf=2
+== bg_core_pd
+< XDNP0 vss g vss vss nfet_06v0 L=10u W=5u nf=1
+< XDNP1 vss g vss vss nfet_06v0 L=10u W=5u nf=1
+> XDNP vss g vss vss nfet_06v0 L=10u W=10u nf=2

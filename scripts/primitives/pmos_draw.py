@@ -192,14 +192,17 @@ def fingers(g, x0, y0, wf, l, nf, pol="p", orient="v", sd_m1=True, implant=True)
     )
 
 
-def tap_ring(g, x1, y1, x2, y2, pol="p", w=None, m1=True, implant=True, well=True):
+def tap_ring(g, x1, y1, x2, y2, pol="p", w=None, m1=True, implant=True, well=True, rows=1):
     """Closed tap ring whose inner edge is the box (x1,y1)-(x2,y2).
+
+    rows: contact rows across the ring (owner, 2026-12-03: a second row where LU.7 stays below 3 %); the default
+    width is then ring_w + (rows - 1) * co_pitch (0.36 um for one row, 0.86 um for two).
 
     pol 'p' (ring around PMOS): n+ COMP in n-well, the well covering the ring by nw_enc_n (the n-well of the
     devices inside is drawn by this call too if `well`). pol 'n' (ring around NMOS): p+ substrate tap.
     Contacts along every side at co_pitch, Metal1 over the full ring. Returns the outer box.
     """
-    w = R["ring_w"] if w is None else w
+    w = (R["ring_w"] + (rows - 1) * R["co_pitch"]) if w is None else w
     X1, Y1, X2, Y2 = x1 - w, y1 - w, x2 + w, y2 + w
     sides = [(X1, Y1, X2, y1), (X1, y2, X2, Y2), (X1, y1, x1, y2), (x2, y1, X2, y2)]
     for s in sides:
@@ -208,12 +211,15 @@ def tap_ring(g, x1, y1, x2, y2, pol="p", w=None, m1=True, implant=True, well=Tru
             g.box("m1", *s)
     # contacts: full rows on the bottom and top sides, columns on the left and right sides between them
     co, p, e = R["co"], R["co_pitch"], R["co_enc"]
+    off = [(w - co) / 2] if rows == 1 else [e + r * p for r in range(rows)]   # contact offsets across the ring
     for yy in (Y1, y2):
-        for xx in positions(X1, X2, co, p, e):
-            g.box("contact", xx, yy + (w - co) / 2, xx + co, yy + (w + co) / 2)
+        for o in off:
+            for xx in positions(X1, X2, co, p, e):
+                g.box("contact", xx, yy + o, xx + co, yy + o + co)
     for xx in (X1, x2):
-        for yy in positions(Y1 + w + 0.21 - e, Y2 - w - 0.21 + e, co, p, e):
-            g.box("contact", xx + (w - co) / 2, yy, xx + (w + co) / 2, yy + co)
+        for o in off:
+            for yy in positions(Y1 + w + 0.21 - e, Y2 - w - 0.21 + e, co, p, e):
+                g.box("contact", xx + o, yy, xx + o + co, yy + co)
     if implant:
         imp = "nplus" if pol == "p" else "pplus"
         ie = R["imp_enc"]

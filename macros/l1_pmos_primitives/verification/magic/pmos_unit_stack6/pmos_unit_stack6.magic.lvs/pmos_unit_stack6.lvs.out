@@ -1,0 +1,76 @@
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Class pmos_unit_stack6 (0):  Merged 63 parallel devices.
+Class pmos_unit_stack6 (1):  Merged 1 parallel devices.
+Subcircuit summary:
+Circuit 1: pmos_unit_stack6                |Circuit 2: pmos_unit_stack6                
+-------------------------------------------|-------------------------------------------
+pfet_06v0 (88->25)                         |pfet_06v0 (26->25)                         
+Number of devices: 25                      |Number of devices: 25                      
+Number of nets: 38                         |Number of nets: 38                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: pmos_unit_stack6                |Circuit 2: pmos_unit_stack6                
+-------------------------------------------|-------------------------------------------
+vbp                                        |vbp                                        
+vdd                                        |vdd                                        
+u3_sb                                      |u3_sb                                      
+u5_sa                                      |u5_sa                                      
+u0_sa                                      |u0_sa                                      
+u0_sb                                      |u0_sb                                      
+u3_sa                                      |u3_sa                                      
+u4_sa                                      |u4_sa                                      
+u4_sb                                      |u4_sb                                      
+u1_sa                                      |u1_sa                                      
+u5_sb                                      |u5_sb                                      
+u2_sa                                      |u2_sa                                      
+u1_sb                                      |u1_sb                                      
+u2_sb                                      |u2_sb                                      
+u5_y                                       |u5_y                                       
+u4_y                                       |u4_y                                       
+u3_y                                       |u3_y                                       
+u4_x                                       |u4_x                                       
+u3_x                                       |u3_x                                       
+u2_y                                       |u2_y                                       
+u0_y                                       |u0_y                                       
+u0_x                                       |u0_x                                       
+u5_x                                       |u5_x                                       
+u1_y                                       |u1_y                                       
+u1_x                                       |u1_x                                       
+u2_x                                       |u2_x                                       
+u5_gp                                      |u5_gp                                      
+u4_gp                                      |u4_gp                                      
+u3_gp                                      |u3_gp                                      
+u4_gn                                      |u4_gn                                      
+u3_gn                                      |u3_gn                                      
+u2_gp                                      |u2_gp                                      
+u0_gp                                      |u0_gp                                      
+u0_gn                                      |u0_gn                                      
+u5_gn                                      |u5_gn                                      
+u1_gp                                      |u1_gp                                      
+u1_gn                                      |u1_gn                                      
+u2_gn                                      |u2_gn                                      
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pmos_unit_stack6 and pmos_unit_stack6 are equivalent.
+
+Final result: Circuits match uniquely.
+.
