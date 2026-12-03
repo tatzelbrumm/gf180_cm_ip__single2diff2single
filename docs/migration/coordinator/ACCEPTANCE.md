@@ -891,3 +891,11 @@ g1-test-decks, clean worktree @ 0fd0d8cb: `run_deck.py ... --model design --tag 
 Removed (g1-test-decks' files): models *_sysbodytie.spice, *_presplitbodytie.spice and their results (last at dba1ba5d).
 Changes only in g1-test-decks' folders. **ACCEPTED, merged** (a3508bbd). l2-input-pad to switch its rerun commands
 (results/sysbodytie_mc, sysbodytie_typ17, SPLIT_DECK.md) to --model design.
+
+## l2-slot 1da17851 / 618f9d01 (no keepers; retired flat s16_ctrl build), 2026-12-03 11:35 UTC
+
+Owner 11:35: no keepers. The accepted s16_ls5 / s16_ctrl / slot_16 never had keeper room; the 58 x 8 um strips existed
+only in the retired flat build. Checked in a clean worktree @ 618f9d01: only l2-slot's files; the only GDS change is the
+deletion of the retired macros/s16_ctrl/layout/klayout/s16_ctrl.gds; slot_16.gds, s16_ctrl.gds, s16_ls5.gds identical;
+`import p3slot, p3slotroute, p3block, p3prims, p3report, p3slotcells` ok without loading slot16_top;
+`python3 slot16_top.py` exits 1 with the retirement message. **ACCEPTED, merged** (7370af22).
