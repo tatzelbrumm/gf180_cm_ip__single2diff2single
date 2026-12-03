@@ -8,7 +8,7 @@ Session `session_01XU3KH5VcVZn4fAksGFB2A4`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 10:44; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 08:07; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -6028,4 +6028,1697 @@ Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git 
 
 </details>
 
-*[Called mcp__claude-code-remote__send_message.]*
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Both items are pushed to `claude/g1-test-decks`; the branch head is 5069ae4. My first message to the coordinator gave the wrong commit hash, and I sent a correction.
+
+**Round-trip design results:** I reran the AC and tracking groups on the real design with the fixed tracking template and committed the summary and per-run files together. The result is 23 pass, 0 fail. Usable swing is now 0.822–1.269 V at 3.0/3.3 V and 0.868–1.272 V at 5.0/5.5 V, so the negative −1.368 V reading is gone.
+
+My first attempt at that rerun never ran. A `migration` merge had moved the slot netlist (`s16_analog.spice`) from `netlist/source/` to `netlist/lvs/`, so the model's include failed before CACE started. I had already logged that rerun as done and pushed the entry to `sudel_buecher`; that entry is now corrected. Both round-trip design models now include the netlist from its new place.
+
+**Replica-bias vref limits (`pad_ref_rb`):** the vref rows now use the coordinator's interface bands, marked "coordinator interface value, owner may override":
+
+| Temperature | vref band |
+| --- | --- |
+| −40 °C | 0.10–1.15 V |
+| 27 °C | 0.13–1.20 V (also used for the mismatch row) |
+| 125 °C | 0.37–1.28 V |
+
+At 5 % low, the deliberately wrong model fell inside every new window and would have passed. I changed it to 10 % low, which puts vcm at 1.008 V, below the 1.03 V floor.
+
+| Model | Pass | Fail | What fails |
+| --- | --- | --- | --- |
+| Ideal | 45 | 0 | — |
+| Wrong | 41 | 4 | the four vcm rows |
+| g2-slot design | 43 | 2 | supply current only: 31.8–32.0 µA against 25 µA |
+
+The 25 µA supply-current limit is unchanged and still waits for the owner's decision. `docs/SPEC.md` is regenerated, and the run log and chat log on `sudel_buecher` are updated.
+
+## Turn 22 — 2026-12-03 05:03
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Ran a command (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status -sb | head -2; git fetch -q origin claude/g2-input-pad migration 2>&1|tail -1; git log --oneline -1 98cbd21c 2>&1 | cut -c1-100; which cace xschem ngspice; python3 -c "import tkinter" 2>&1|tail -1; ldd /usr/local/bin/xschem | grep -c "not found"
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git merge --no-edit 98cbd21c 2>&1 | tail -2; git diff --name-only --diff-filter=U; X=macros/gf180mcu_IOPadSingle2Diff/schematic/xschem; ls $X | head -30; grep "^B 5" $X/s2d_sys.sym | grep -o "name=[^ ]*" | tr '\n' ' '; echo; grep "^B 5" $X/gf180mcu_IOPadSingle2Diff.sym | grep -o "name=[^ ]*" | tr '\n' ' '; echo; grep -n "format=\|template=" $X/s2d_sys.sym | head -3
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && grep -o "devices/[io]*pin.sym[^}]*lab=[^ }]*" schematic/xschem/s2d_sys.sch | sed 's/.*lab=//' | tr '\n' ' '; echo; grep "^C {" schematic/xschem/s2d_sys.sch | grep -v "devices/" | cut -c1-200; git log --oneline -3 -- verification/acceptance | cut -c1-120; ls verification/acceptance/results/
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "pin\|lab=" schematic/xschem/s2d_sys.sch | head -30 | cut -c1-160; head -5 verification/acceptance/results/design/COMMAND.txt; grep -c "Pass ✅" verification/acceptance/results/design/summary.md; grep -c "Fail" verification/acceptance/results/design/summary.md
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && D=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance && grep -n "gf180mcu_IOPadSingle2Diff$" $D/templates/src/*.tb $D/templates/src/*.inc | cut -c1-160
+```
+
+</details>
+
+## Turn 23 — 2026-12-03 05:05
+
+**Assistant:**
+
+*[The context was compacted automatically at 05:05. The record of this turn up to that point was replaced by a summary, which is not exported; the turn continues below.]*
+
+*[Ran a command (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -3 && git status --short | head; D=macros/gf180mcu_IOPadSingle2Diff; ls $D/schematic/xschem/; ls $D/verification/acceptance/_work/ 2>/dev/null; ls $D/verification/acceptance/netlist/schematic 2>/dev/null; grep -n "xschem\|netlist" -i $(python3 -c "import cace,os;print(os.path.dirname(cace.__file__))")/common/cace_regenerate.py | grep -n "\-n\|top_is\|lvs" | head -20
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; export USER=root; D=macros/gf180mcu_IOPadSingle2Diff; head -5 $D/verification/acceptance/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice; grep -n "^\.subckt\|^\.end" $D/verification/acceptance/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice | head; P=$(python3 -c "import cace,os;print(os.path.dirname(cace.__file__))"); grep -rn "xschem" $P/common/cace_regenerate.py | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; which cace; head -1 $(which cace); P=$(find / -name cace_regenerate.py -path "*cace*" 2>/dev/null | head -1); echo $P; grep -n "xschem\|'-n'\|top_is\|-s'" $P | head -30
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 76 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 585,660p /usr/local/lib/python3.12/dist-packages/cace/common/cace_regenerate.py
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; export USER=root; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/nl; mkdir -p $S; cd macros/gf180mcu_IOPadSingle2Diff/schematic/xschem && xschem -n -s -r -x -q --tcl "set top_is_subckt 1" -o $S -N s2d_sys.spice s2d_sys.sch 2>&1 | tail -3; grep -n "^\.subckt\|IS MISSING\|^X" $S/s2d_sys.spice | head -30; python3 -c "import yaml;print(list(yaml.safe_load(open('../../verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml'))['pins']))"
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='scripts/acceptance/run_deck.py'
+s=open(p).read()
+s=s.replace('''design  the block's own schematic (CACE netlists paths.schematic/<name>.sch as usual)
+''','''design  the block's own schematic (CACE netlists paths.schematic/<name>.sch as usual). If the deck folder holds a
+        file design_top.txt naming another cell (or --design-top CELL is given), that cell's schematic is the DUT
+        instead: it is netlisted here exactly as CACE would (xschem -n -s -r -x -q, top_is_subckt 1, the
+        project xschemrc), its subckt is renamed to <name> (a subckt already called <name> inside it becomes
+        <name>__part) and it must have the deck's pins in the deck's order.
+''')
+s=s.replace('''    ap.add_argument("--plot",''','''    ap.add_argument("--design-top", default=None, help="with --model design: netlist this cell's schematic as the DUT "
+                    "(default: the name in design_top.txt next to the deck, else the deck name)")
+    ap.add_argument("--plot",''')
+s=s.replace('''    run_yaml = deck
+    if a.model != "design":
+        model = os.path.join(deckdir, "models", f"{name}_{a.model}.spice")
+        if not os.path.isfile(model):
+            sys.exit(f"no model {model}")
+''','''    run_yaml = deck
+    top = None
+    if a.model == "design":
+        top = a.design_top
+        dt = os.path.join(deckdir, "design_top.txt")
+        if top is None and os.path.isfile(dt):
+            top = open(dt).read().split()[0]
+        if top == name:
+            top = None
+    if a.model != "design" or top:
+        if top:
+            model = design_netlist(ds, deckdir, work, top, name)
+        else:
+            model = os.path.join(deckdir, "models", f"{name}_{a.model}.spice")
+        if not os.path.isfile(model):
+            sys.exit(f"no model {model}")
+''')
+s=s.replace('''        # condition defaults that belong to the models, not to the design (e.g. probe vectors of the output
+        # stage): models/model_conditions.yaml, {condition: typical value}
+        mc = os.path.join(deckdir, "models", "model_conditions.yaml")
+        if os.path.isfile(mc):''','''        # condition defaults that belong to the models, not to the design (e.g. probe vectors of the output
+        # stage): models/model_conditions.yaml, {condition: typical value}
+        mc = os.path.join(deckdir, "models", "model_conditions.yaml")
+        if not top and os.path.isfile(mc):''')
+s=s.replace('''        f.write(f"python3 scripts/acceptance/run_deck.py {rel_deck} --model {a.model}"
+                + (f" --tag {a.tag}" if a.tag else "")''','''        f.write(f"python3 scripts/acceptance/run_deck.py {rel_deck} --model {a.model}"
+                + (f" --design-top {a.design_top}" if a.design_top else "")
+                + (f" --tag {a.tag}" if a.tag else "")''')
+s=s.replace('''        f.write(f"started {t0.isoformat(timespec='seconds')}, CACE exit code {p.returncode}\\n")''','''        f.write(f"started {t0.isoformat(timespec='seconds')}, CACE exit code {p.returncode}\\n")
+        if top:
+            f.write(f"DUT: schematic {top}.sch (netlist renamed to {name}), see run_deck.py --design-top\\n")''')
+s=s.replace('''def main():''','''def design_netlist(ds, deckdir, work, top, name):
+    """Netlist <schematic>/<top>.sch as CACE does and rename its subckt to the deck name. Returns the file."""
+    root = os.path.normpath(os.path.join(deckdir, ds["paths"].get("root", ".")))
+    sdir = os.path.join(root, ds["paths"]["schematic"])
+    out = os.path.join(work, "design_top")
+    os.makedirs(out)
+    cmd = ["xschem", "-n", "-s", "-r", "-x", "-q", "--tcl", "set top_is_subckt 1", "-o", out, "-N", top + ".spice",
+           top + ".sch"]
+    if not os.path.isfile(os.path.join(sdir, "xschemrc")):
+        sys.exit(f"no xschemrc in {sdir}")
+    p = subprocess.run(cmd, cwd=sdir, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    src = os.path.join(out, top + ".spice")
+    if p.returncode or not os.path.isfile(src):
+        sys.exit(p.stdout[-3000:] + f"\\nxschem failed on {top}.sch")
+    txt = open(src).read()
+    if "IS MISSING" in txt:
+        sys.exit(f"{top}.sch: a symbol IS MISSING in the netlist {src}")
+    txt = re.sub(rf"\\b{re.escape(name)}\\b", name + "__part", txt)
+    txt = re.sub(rf"^\\.subckt {re.escape(top)} ", f".subckt {name} ", txt, flags=re.M)
+    m = re.search(rf"^\\.subckt {re.escape(name)} (.*)$", txt, flags=re.M)
+    if not m or m.group(1).split() != list(ds["pins"]):
+        sys.exit(f"{top}: pins {m.group(1).split() if m else None} differ from the deck's {list(ds['pins'])}")
+    dst = os.path.join(out, name + ".spice")
+    open(dst, "w").write(f"* DUT = schematic {top}.sch, subckt renamed to {name} by run_deck.py\\n" + txt)
+    return dst
+
+
+def main():''')
+s=s.replace("import os\n","import os\nimport re\n",1)
+open(p,'w').write(s)
+EOF
+echo s2d_sys > macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/design_top.txt
+grep -n "expand(model)" scripts/acceptance/run_deck.py
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad; rm -rf $S/design_presplit; cp -r macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/design $S/design_presplit; git log -1 --format=%h -- macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/design/summary.md
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; export USER=root; python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model design -p dc_3v3_params dc_5v0_params dc_iref_params range_params window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/design_run.log 2>&1; echo exit $?
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 20; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; head -3 _work/design/netlist/schematic/*.spice; grep -n "^\.subckt\|^Xpad\|^Xslot" _work/design/netlist/schematic/*.spice; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/design_run.log | head -5
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+tail -30 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/design_run.log
+```
+
+</details>
+
+xschem exits non-zero on pin-direction mismatches but still writes the netlist (CACE tolerates this too). I'll match CACE's behaviour: fail only if no netlist is written.
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='scripts/acceptance/run_deck.py'
+s=open(p).read()
+s=s.replace('''    if p.returncode or not os.path.isfile(src):
+        sys.exit(p.stdout[-3000:] + f"\\nxschem failed on {top}.sch")''','''    # like CACE: xschem's exit code is ignored (pin-direction mismatches make it non-zero); a missing netlist is fatal
+    open(os.path.join(work, "xschem_design_top.log"), "w").write(p.stdout)
+    if not os.path.isfile(src):
+        sys.exit(p.stdout[-3000:] + f"\\nxschem wrote no netlist for {top}.sch")''')
+open(p,'w').write(s)
+EOF
+grep -c "Unmatched" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/design_run.log
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; export USER=root; python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model design -p dc_3v3_params dc_5v0_params dc_iref_params range_params window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/design_run.log 2>&1; echo exit $?
+```
+
+</details>
+
+*[Ran a command (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 30; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; head -3 _work/design/netlist/schematic/*.spice; grep -n "^\.subckt\|^Xpad\|^Xslot" _work/design/netlist/schematic/*.spice; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/design_run.log
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; head -3 _work/design/netlist/schematic/*.spice; grep -n "^\.subckt\|^Xpad\|^Xslot" _work/design/netlist/schematic/*.spice; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/design_run.log
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+p='scripts/acceptance/run_deck.py'
+s=open(p).read()
+old='''    txt = re.sub(rf"\\b{re.escape(name)}\\b", name + "__part", txt)
+'''
+assert old in s
+s=s.replace(old,'''    # rename on netlist lines only (the '** sch_path:' comments hold the macro folder of the same name)
+    txt = "".join(l if l.startswith("*") else re.sub(rf"\\b{re.escape(name)}\\b", name + "__part", l)
+                  for l in txt.splitlines(keepends=True))
+''')
+open(p,'w').write(s)
+EOF
+python3 -c "import ast;ast.parse(open('scripts/acceptance/run_deck.py').read())" && echo ok
+```
+
+</details>
+
+While CACE runs, I'll prepare the comparison script.
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad; cat > $S/cmp.py <<'EOF'
+import sys,os,glob,difflib
+a,b=sys.argv[1],sys.argv[2]
+def rows(f): return [l.rstrip() for l in open(f) if l.startswith("|")]
+ra,rb=rows(a+"/summary.md"),rows(b+"/summary.md")
+print("summary rows", len(ra), len(rb), "identical" if ra==rb else "DIFFER")
+for l in difflib.unified_diff(ra,rb,lineterm="",n=0): print(l)
+for f in sorted(glob.glob(a+"/parameters/*.md")):
+    g=os.path.join(b,"parameters",os.path.basename(f))
+    if not os.path.isfile(g): print("missing",g); continue
+    x,y=rows(f),rows(g)
+    nd=sum(1 for i,j in zip(x,y) if i!=j)+abs(len(x)-len(y))
+    print(os.path.basename(f), len(x), "rows", "identical" if nd==0 else f"{nd} differ")
+for k in ("Pass","Fail"):
+    pass
+EOF
+echo ok
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).]*
+
+The design run on `s2d_sys` is running in the background. I'll compare it with the pre-split result (77 pass / 6 fail) when it finishes.
+
+*[Ran a command (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head && git add scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/design_top.txt && git commit -q -m "acceptance: input-pad deck's design DUT is s2d_sys (pad part + slot part after the g2-input-pad split)
+
+run_deck.py --design-top CELL (default from design_top.txt next to the deck): netlist that cell's schematic as CACE
+does, rename its subckt to the deck name (an inner subckt of that name becomes <name>__part), check the pin order.
+Limits unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q -u origin claude/g1-test-decks && git log --oneline -1
+```
+
+</details>
+
+I committed and pushed the script change as `a2e958fc`, together with the merge of 98cbd21c. The run with `--model design` is still going. When it finishes, I'll compare its numbers row by row with the pre-split result (77 pass / 6 fail) and commit that result.
+
+## Turn 24 — 2026-12-03 05:33
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Ran a command (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/g2-slot && git grep -l "slot_modes\|s2d_beh" HEAD | head; echo ---; git grep -l "slot_modes\|s2d_beh" FETCH_HEAD | head; git log --oneline -1 FETCH_HEAD
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --format="%h %s" FETCH_HEAD -- scripts/g2slot/slot_modes.py macros/slot_16/netlist/standins/pads_behavioural.spice | head; git log --format="%h %s" --all --grep="g1-test-decks" -- scripts/g2slot macros/slot_16/netlist | head -3
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -n "an_0_iref\|an_0_en_3v3\|s2d_beh" FETCH_HEAD -- scripts/g2slot macros/slot_16/netlist | head -20; git show --stat FETCH_HEAD | head -30
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/_work/design/runs/*/ 2>/dev/null | head; tail -2 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/design_run.log
+```
+
+</details>
+
+The design run is still going. Meanwhile I'm looking at the coordinator's follow-up task, which is to update the behavioural-pad slot benches to the split pad's pins.
+
+*[Ran a command (in the cloud container; 140 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:macros/slot_16/netlist/standins/pads_behavioural.spice | head -40; echo ----; git show FETCH_HEAD:scripts/g2slot/slot_modes.py | sed -n 1,140p
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:macros/slot_16/netlist/source/slot_16.spice | grep -n "^\.subckt slot_16" | cut -c1-400; git show FETCH_HEAD:macros/slot_16/netlist/source/slot_16.spice | grep -n "s2d_slot\|XS2D" | head; git grep -n "slot_modes\|s2d_beh" FETCH_HEAD -- scripts/g2slot docs/migration/coordinator/ACCEPTANCE.md | grep -v "^FETCH_HEAD:scripts/g2slot/slot_modes.py" | cut -c1-250
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:macros/slot_16/netlist/source/slot_16.spice | sed -n '14,20p'; git show FETCH_HEAD:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_slot.spice 2>/dev/null | grep -n "^\.subckt"; git ls-tree -r --name-only FETCH_HEAD macros/gf180mcu_IOPadSingle2Diff/netlist | head; ls docs/migration/g2-slot/results/ | head -30
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:macros/gf180mcu_IOPadSingle2Diff/netlist/source/gf180mcu_IOPadSingle2Diff.spice | head -60; git log --oneline -2 FETCH_HEAD -- macros/gf180mcu_IOPadSingle2Diff/netlist/source/
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_units.spice | grep -v "^\*\*" | head -40; git show FETCH_HEAD:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_slot.spice | sed -n 1,12p
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git grep -n "s2d_beh\|pads_behavioural" FETCH_HEAD | grep -v "results/.*\.txt" | cut -c1-220
+```
+
+</details>
+
+I'm still waiting on the design run. Meanwhile I'm working out how g2-slot's behavioural-pad slot bench has to change for the split pad.
+
+*[Ran a command (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show FETCH_HEAD:docs/migration/g2-slot/SUMMARY.md | sed -n 378,392p; git ls-tree -r --name-only FETCH_HEAD | grep -i "gate_\|modes_" | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; ls _work/design/runs/*/parameters/ | head -30; ls -d _work/design/runs/*/parameters/*/ | wc -l
+```
+
+</details>
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt && git worktree add -q -b tmp-slotmodes $W HEAD && cd $W && git merge -q --no-edit 0c4561a9 && git log --oneline -1 && git status --short | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 54 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt && sed -n 1,40p scripts/g2slot/simlib.py; head -5 docs/migration/g2-slot/results/ctrl_compare/gate_3.3.txt; ls docs/migration/g2-slot/results/ | grep -i mode
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt && grep -n "iref0\|en3\|vals\[" scripts/g2slot/crit3.py scripts/g2slot/devv.py scripts/g2slot/ramp_glitch.py | head -20; grep -n "XP0\|ir0\|en0" scripts/g2slot/*.py | grep -v slot_modes.py | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 97 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt/scripts/g2slot && sed -n 1,40p crit3.py; echo ----; sed -n 1,40p ramp_glitch.py; echo ----; sed -n 70,95p devv.py
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt && python3 - <<'EOF'
+p='macros/slot_16/netlist/standins/pads_behavioural.spice'
+s=open(p).read()
+a=s.index('.subckt s2d_beh'); b=s.index('.ends s2d_beh')+len('.ends s2d_beh\n')
+new='''* S2D (2026-12-03, g1-test-decks, after the input-pad split 98cbd21c / slot_16 0c4561a9): the PAD PART only, with the pins
+*        of gf180mcu_IOPadSingle2Diff.sym (DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y). The amplifier core, bias,
+*        enable and iref are in slot_16 (s2d_slot), so the closed loop needs the pad part's four signal units: they are
+*        the real unit_r2 (s2d_units.spice, the shared unit cell; tails on DVDD, gate vbp from the slot). Behavioural is
+*        only the pad cell: s2d_pad_in (gf180_cm_io__asig_in, clamps) is a wire pad -> ana. Rsub DVSS-VSS 1 Ohm as in
+*        the pad part. Disabled behaviour comes from the slot (vbp, power-down switches), as in the real split.
+*        Needs .include macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_units.spice (slot_16's s2d_slot needs it too).
+.subckt s2d_beh DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y
+Rpad pad ana 1m
+XA1 x y ana vref DVDD DVSS vbp unit_r2
+XA2 x y ana vref DVDD DVSS vbp unit_r2
+XF1 x y vcm outp DVDD DVSS vbp unit_r2
+XF2 x y outn vcm DVDD DVSS vbp unit_r2
+Rsub DVSS VSS 1
+.ends s2d_beh
+'''
+s=s[:a]+new+s[b:]
+s=s.replace("*   S2D: outp - outn = 2 (pad - vref), output common mode vcm, 1 kOhm output resistance; disabled (en_3v3 low):\n*        outputs tied to vcm (IHP pad behaviour). iref sunk by an nfet_06v0 diode 10u / 4u, gate to DVSS when disabled.\n","*   S2D: see the S2D block below (pad part of the split pad since 2026-12-03; before: ideal amplifier outp - outn = 2 (pad - vref)).\n")
+open(p,'w').write(s)
+EOF
+head -12 macros/slot_16/netlist/standins/pads_behavioural.spice; grep -n "s2d_units\|s2d_slot\|^\.include" macros/slot_16/netlist/source/slot_16.spice | head
+```
+
+</details>
+
+I've rewritten the behavioural input pad as the pad part (pad cell as a wire, the four real signal units). Next I'm wiring `slot_modes.py` to the new `slot_16` pins and includes.
+
+*[Ran a command (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt && grep -n "s2d_slot\|s2d_units\|s2d_pd\|IOPadSingle2Diff" scripts/g2slot/*.py | head; grep -n "^\.subckt\|^\.include\|Includes" macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pd.spice macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_slot.spice
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt && python3 - <<'EOF'
+p='scripts/g2slot/slot_modes.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s, a
+    s=s.replace(a,b)
+rep('''                 ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "s16_ctrl", "slot_16"])
+''','''                 ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "s16_ctrl", "slot_16"])
+       # slot_16's s2d_slot and the input pad part's units (input pad split, 2026-12-03)
+       + "".join(f".include {ROOT}/macros/gf180mcu_IOPadSingle2Diff/netlist/source/{f}.spice\\n" for f in
+                 ["s2d_units", "s2d_pd", "s2d_slot"])
+''')
+rep('''             "outp outn vcm_s vref_s ir0 en0 en0b vinp vinn vref1 ir1 en1 en1b "''',
+    '''             "outp outn vcm_s vref_s vbp0 x0 y0 vinp vinn vref1 ir1 en1 en1b "''')
+rep('''    L.append("Vai0 ir0 ir0p 0\\nVai1 ir1 ir1p 0\\n")
+    L.append("XP0 ring 0 vddd 0 padin outp outn vcm_s vref_s ir0p en0 en0b s2d_beh\\n")''',
+'''    # input pad split (2026-12-03): iref / en_3v3 / en_3v3_b of the S2D pad are slot-internal (s2d_slot); the pad part
+    # (s2d_beh) joins the slot through outn outp vref vbp vcm x y. en3 / en3b are read inside the slot (xs.en_3v3),
+    # iref0 is not reachable without a probe in slot_16 and is no longer reported.
+    L.append("Vai1 ir1 ir1p 0\\n")
+    L.append("XP0 ring 0 vddd 0 padin outn outp vref_s vbp0 vcm_s x0 y0 s2d_beh\\n")''')
+rep('''    meas = [("en3", "v(en0)"), ("en3b", "v(en0b)"), ("iref0", "i(vai0)"), ("iref1", "i(vai1)"),''',
+    '''    meas = [("en3", "v(xs.en_3v3)"), ("en3b", "v(xs.en_3v3_b)"), ("iref1", "i(vai1)"),''')
+rep('''iref S2D={r['iref0']*1e6:6.3f} D2S=''','''iref D2S=''')
+open(p,'w').write(s)
+EOF
+grep -n "en_3v3" macros/slot_16/netlist/source/slot_16.spice | head -5
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt/scripts/g2slot && source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; git show HEAD:scripts/g2slot/slot_modes.py > slot_modes_old_tmp.py; git show HEAD:macros/slot_16/netlist/standins/pads_behavioural.spice > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/pads_beh_old.spice; sed -i "s#{ROOT}/macros/slot_16/netlist/standins/pads_behavioural.spice#/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/pads_beh_old.spice#" slot_modes_old_tmp.py; time G2_CASES=default timeout 900 python3 slot_modes_old_tmp.py 3.3 2>&1 | tail -8 | cut -c1-300
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt/scripts/g2slot && source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; python3 slot_modes_old_tmp.py 3.3 2>&1 | grep -c "FAILED"; rm slot_modes_old_tmp.py; time G2_CASES=default timeout 1200 python3 slot_modes.py 3.3 2>&1 | tail -5 | cut -c1-400
+```
+
+</details>
+
+The design run hit the 30-minute background limit and was stopped before it finished. I'll check how long the pre-split run took, then restart it with the maximum timeout.
+
+*[Ran a command (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pgrep -a ngspice | wc -l; pgrep -af cace | head -3; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; ls _work/design/runs/*/parameters/; grep -i "time\|elapsed\|took" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/design_presplit/cace.log | tail -5; nproc
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cut -c1-400 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/tasks/bq3lnumt2.output; sed -n 1p /home/user/gf180_cm_ip__single2diff2single/docs/migration/g2-slot/results/ctrl_compare/gate_3.3.txt 2>/dev/null || git -C /home/user/gf180_cm_ip__single2diff2single show 0c4561a9:docs/migration/g2-slot/results/ctrl_compare/gate_3.3.txt | head -1
+```
+
+</details>
+
+The new `default` slot case ran past ngspice's 600 s limit, competing for CPU with CACE. First I'll restart the design run with a 2-hour limit.
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; export USER=root; python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model design -p dc_3v3_params dc_5v0_params dc_iref_params range_params window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/design_run.log 2>&1; echo exit $?
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt && grep -n "lincap\|linear\|cap_nmos\|s2d_\|include" scripts/g2slot/tb_sheets.py scripts/g2slot/xs.py | head -20
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt && sed -n 33,44p scripts/g2slot/tb_sheets.py
+```
+
+</details>
+
+g2-slot's own benches replace `cap_nmos_06v0` with a linear 2.1 fF/µm² stand-in because the moscap model stalls the transient. I'll apply the same stand-in to `s2d_slot` in `slot_modes`.
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt && python3 - <<'EOF'
+p='scripts/g2slot/slot_modes.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s, a
+    s=s.replace(a,b)
+rep('''def _inline_linear_caps(path):''','''def _inline_linear_caps(path, cpa=2.0e-15, pat="cap_nmos_06v0_b"):''')
+rep('''        m = re.match(r"^(X\\w+) (\\S+) (\\S+) cap_nmos_06v0_b c_width=([0-9.]+)u c_length=([0-9.]+)u", l)
+        out.append(f"C{m.group(1)[1:]} {m.group(2)} {m.group(3)} {2.0e-15*float(m.group(4))*float(m.group(5))}\\n" if m else l)''',
+'''        m = re.match(rf"^(X\\w+) (\\S+) (\\S+) {pat} c_width=([0-9.]+)u c_length=([0-9.]+)u", l)
+        out.append(f"C{m.group(1)[1:]} {m.group(2)} {m.group(3)} {cpa*float(m.group(4))*float(m.group(5))}\\n" if m else l)''')
+rep('''       + "".join(f".include {ROOT}/macros/gf180mcu_IOPadSingle2Diff/netlist/source/{f}.spice\\n" for f in
+                 ["s2d_units", "s2d_pd", "s2d_slot"])
+''','''       # s2d_slot's load caps (cap_nmos_06v0): linear 2.1 fF/um2, the stand-in of tb_sheets.py (the moscap model stops
+       # the transient)
+       + "".join(f".include {ROOT}/macros/gf180mcu_IOPadSingle2Diff/netlist/source/{f}.spice\\n" for f in
+                 ["s2d_units", "s2d_pd"])
+       + _inline_linear_caps(f"{ROOT}/macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_slot.spice", 2.1e-15,
+                             "cap_nmos_06v0")
+''')
+open(p,'w').write(s)
+EOF
+cd scripts/g2slot && python3 -c "
+import slot_modes as m; d=m.deck('default'); print([l for l in d.splitlines() if l.startswith(('CCLP','CCLN','XCLP','XP0','XS '))])" | cut -c1-600
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt && grep -c cap_nmos macros/gf180mcu_IOPadSingle2Diff/netlist/source/{s2d_units,s2d_pd,s2d_slot}.spice macros/slot_16/netlist/source/*.spice macros/*/netlist/source/{oa_core_pd,bg_core_pd,bias_dist_pd,s16_ctrl}.spice 2>/dev/null | grep -v ":0"
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt/scripts/g2slot && source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; time G2_TIMEOUT=3000 G2_CASES=default python3 slot_modes.py 3.3 2>&1 | tail -5 | cut -c1-500
+```
+
+</details>
+
+Both runs are in the background: the design deck on `s2d_sys`, and the updated slot bench's `default` case at 3.3 V. I'll pick them up when they finish.
+
+## Turn 25 — 2026-12-03 05:56
+
+**User:**
+
+<task-notification>
+<task-id>b1m0l2eak</task-id>
+<tool-use-id>toolu_01B1DVpSoMA7YFhsMWaqvEqS</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/tasks/b1m0l2eak.output</output-file>
+<status>completed</status>
+<summary>Background command "cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt/scripts/g2slot &amp;&amp; source /home/user/gf180_cm_ip__single2diff2single/.designinit &gt;/dev/null 2&gt;&amp;1; time G2_TIMEOUT=3000 G2_CASES=default python3 slot_modes.py 3.3 2&gt;&amp;1 | tail -5 | cut -c1-500" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Ran a command (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/tasks/b1m0l2eak.output | cut -c1-500
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; ls _work/design/runs/*/parameters/ | tr '\n' ' '; echo; grep -h "started" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/design_presplit/COMMAND.txt; ls /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/design_presplit/; date -u
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt/scripts/g2slot && source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; G2_TIMEOUT=3000 G2_JOBS=1 python3 slot_modes.py 3.3 typical ../../docs/migration/g2-slot/results/slot_modes_3v3_split.json > ../../docs/migration/g2-slot/results/slot_modes_3v3_split.txt 2>&1; echo done
+```
+
+</details>
+
+Meanwhile I'm fixing the three scripts that reuse `slot_modes.deck` with the old net names (`crit3.py`, `ramp_glitch.py`, `devv.py`).
+
+*[Ran a command (in the cloud container; 70 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt/scripts/g2slot && sed -n 1,69p devv.py
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt/scripts/g2slot && python3 - <<'EOF'
+import re
+def edit(p, pairs):
+    s=open(p).read()
+    for a,b in pairs:
+        assert a in s,(p,a); s=s.replace(a,b)
+    open(p,'w').write(s)
+edit('devv.py',[('''FILES.append(f"{ROOT}/macros/slot_16/netlist/standins/glue_cells.spice")''','''FILES.append(f"{ROOT}/macros/slot_16/netlist/standins/glue_cells.spice")
+# slot_16's s2d_slot (input pad split, 2026-12-03)
+FILES += [f"{ROOT}/macros/gf180mcu_IOPadSingle2Diff/netlist/source/{f}.spice" for f in ("s2d_units", "s2d_pd", "s2d_slot")]'''),
+ ('''outp outn vcm_s vref_s ir0 en0 en0b vinp "''','''outp outn vcm_s vref_s vbp0 x0 y0 vinp "'''),
+ ('timeout=900)','timeout=int(os.environ.get("G2_TIMEOUT", "3000")))')])
+edit('crit3.py',[('''"vref_s", "ir0", "en0", "en0b", "vinp"''','''"vref_s", "vbp0", "x0", "y0", "vinp"''')])
+edit('ramp_glitch.py',[('''NETS = ["bus0", "bus1", "vcm_n", "vref_n", "vcm_s", "vref_s", "en0", "en0b", "outp", "outn", "vinp", "vinn"]''',
+'''# en0 / en0b: the S2D enables, slot-internal since the input pad split (2026-12-03): read as xs.en_3v3 / xs.en_3v3_b
+NETS = ["bus0", "bus1", "vcm_n", "vref_n", "vcm_s", "vref_s", "en0", "en0b", "outp", "outn", "vinp", "vinn"]
+NODE = {"en0": "xs.en_3v3", "en0b": "xs.en_3v3_b"}'''),
+ ('''meas tran pk_{n} max v({n})''','''meas tran pk_{n} max v({NODE.get(n, n)})''')])
+EOF
+grep -n "en0\|ir0" *.py | grep -v "^ramp_glitch.py" | head
+```
+
+</details>
+
+Both background jobs are still running:
+
+- **Design deck:** the input-pad acceptance deck on `s2d_sys`, restarted with a 2-hour limit after the first attempt hit the 30-minute cap.
+- **Slot bench:** all 14 `slot_modes` cases at 3.3 V on the updated pad part.
+
+**Slot bench so far:**
+- **Before the fix:** at the accepted g2-slot commit 0c4561a9, `slot_modes.py` fails on all 14 cases at 3.3 V, because `slot_16` instantiates `s2d_slot` and the bench neither includes it nor uses the new pins.
+- **After the fix:** the `default` case gives the same signal numbers as the pre-split `gate_3.3.txt` (outp−outn +0.200 V, vcm 1.104 V, vref 0.591 V). The 5 V current rose from 44.18 to 98.17 µA, matching g2-slot's own figure for the new top (98.2 µA). The 3.3 V current fell from 0.66 to 0.33 µA, because the old behavioural pad's 10 MΩ pull-down on `en_3v3` is gone.
+
+**What I changed for the slot bench:**
+- **`pads_behavioural.spice`:** `s2d_beh` now has the pad-part pins. Only the pad cell is behavioural (a wire); the four signal units are the real `unit_r2`.
+- **`slot_modes.py`:**
+  - It now includes `s2d_units`, `s2d_pd` and `s2d_slot`.
+  - It uses the new pins `vbp`, `x` and `y`.
+  - It reads `en_3v3` inside the slot.
+  - It replaces `s2d_slot`'s MOS capacitors with the same linear 2.1 fF/µm² stand-in that g2-slot's own benches use.
+  - The S2D `iref` is no longer reported, because it is now internal to the slot.
+- **`crit3.py`, `ramp_glitch.py`, `devv.py`:** updated to the same net names.
+
+These are g2-slot's files. The edits sit on a temporary branch and are not committed yet; I'll merge them into `claude/g1-test-decks` once the 3.3 V run is done.
+
+When the design run finishes I'll compare it row by row with the pre-split 77 pass / 6 fail, commit both results and report to the coordinator.
+
+## Turn 26 — 2026-12-03 06:15
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator corrected its request: the slot-bench files belong to g2-slot, so those edits will not go on my branch. Once the 3.3 V run finishes, I'll write them as one patch against g2-slot's 0c4561a9, with the before/after numbers, under `docs/migration/g1-test-decks/` for g2-slot to apply. The design-deck switch to `s2d_sys` stays my own work, and I'll commit it as planned. Both runs are still going.
+
+## Turn 27 — 2026-12-03 07:42
+
+**User:**
+
+<task-notification>
+<task-id>bz27o0x9b</task-id>
+<tool-use-id>toolu_01Pf53XyJS3Rb8oMoc6x9Gy3</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/tasks/bz27o0x9b.output</output-file>
+<status>completed</status>
+<summary>Background command "cd /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt/scripts/g2slot &amp;&amp; source /home/user/gf180_cm_ip__single2diff2single/.designinit &gt;/dev/null 2&gt;&amp;1; G2_TIMEOUT=3000 G2_JOBS=1 python3 slot_modes.py 3.3 typical ../../docs/migration/g2-slot/results/slot_modes_3v3_split.json &gt; ../../docs/migration/g2-slot/results/slot_modes_3v3_split.txt 2&gt;&amp;1; echo done" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Ran a command (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt; cut -c1-260 $W/docs/migration/g2-slot/results/slot_modes_3v3_split.txt; echo ----; cut -c1-260 $W/docs/migration/g2-slot/results/ctrl_compare/gate_3.3.txt
+```
+
+</details>
+
+All 14 cases ran. Next I'll compare them with g2-slot's newest pre-split file, which also contains the `v3_drop` cases.
+
+*[Ran a command (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt; cd $W; git log -1 --format="%h %ci" 0c4561a9 -- docs/migration/g2-slot/results/slot_modes_3v3.txt docs/migration/g2-slot/results/ctrl_compare/gate_3.3.txt; grep -l v3_drop docs/migration/g2-slot/results/*.txt docs/migration/g2-slot/results/*/*.txt; grep "v3_drop\|^mon\|^ext\|^bg_sel" docs/migration/g2-slot/results/slot_modes_3v3.txt | cut -c1-260
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt; cd $W; git log -1 --format="%h %ci %s" 0c4561a9 -- docs/migration/g2-slot/results/ctrl_compare/lsv_3.3.txt | cut -c1-150; cut -c1-260 docs/migration/g2-slot/results/ctrl_compare/lsv_3.3.txt
+```
+
+</details>
+
+Pre-split reference: `ctrl_compare/lsv_3.3.txt` at 0c4561a9 (14 cases, with the current level-shifter control). I'll write the comparison and the patch.
+
+*[Ran a command (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt; cd $W && python3 - <<'EOF'
+import re
+def load(f):
+    d={}
+    for l in open(f):
+        t=l.split()
+        if not t: continue
+        kv=dict(re.findall(r"([\w-]+)=\s*([-+0-9.]+)",l.replace("iref S2D=","iref_s2d=").replace("D2S=","iref_d2s=")))
+        d[t[0]]=kv
+    return d
+a=load("docs/migration/g2-slot/results/ctrl_compare/lsv_3.3.txt"); b=load("docs/migration/g2-slot/results/slot_modes_3v3_split.txt")
+keys=["en3","en3b","iref_d2s","vcm","vref","outp-outn","vinp-vinn","pad_out-vcm","bus0","bus1","I5","I3"]
+for c in a:
+    diffs=[f"{k} {a[c][k]} -> {b[c][k]}" for k in keys if float(a[c][k])!=float(b[c][k])]
+    print(f"| {c} | {'; '.join(diffs) or 'identical'} |")
+print(len(a),len(b))
+EOF
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+W=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt; R=/home/user/gf180_cm_ip__single2diff2single; O=$R/docs/migration/g1-test-decks/slot_modes_split; mkdir -p $O; cd $W && git diff 0c4561a9 -- scripts/g2slot/slot_modes.py scripts/g2slot/crit3.py scripts/g2slot/ramp_glitch.py scripts/g2slot/devv.py macros/slot_16/netlist/standins/pads_behavioural.spice > $O/g2slot_s2d_split.patch; git diff --stat 0c4561a9 -- scripts/g2slot macros/slot_16/netlist/standins; cp docs/migration/g2-slot/results/slot_modes_3v3_split.{txt,json} $O/; cp docs/migration/g2-slot/results/ctrl_compare/lsv_3.3.txt $O/before_lsv_3.3_0c4561a9.txt; cd /tmp && rm -rf ptest && git -C $R worktree add -q --detach /tmp/ptest 0c4561a9 && cd /tmp/ptest && git apply --check $O/g2slot_s2d_split.patch && echo APPLIES; cd /; git -C $R worktree remove --force /tmp/ptest
+```
+
+</details>
+
+*[Wrote README.md (in the cloud container; 1 lines of output).]*
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add docs/migration/g1-test-decks/slot_modes_split && git commit -q -m "g1-test-decks: slot_modes with the split input pad, as a patch for g2-slot (not applied here; rule 0)
+
+docs/migration/g1-test-decks/slot_modes_split/: g2slot_s2d_split.patch (git diff 0c4561a9, 5 g2-slot files), before
+(lsv_3.3 at 0c4561a9) and after (slot_modes 3.3 typical on 0c4561a9 + patch). Before: 14/14 cases fail; after 14/14 run,
+signal numbers unchanged (mon 1-2 mV), I5 +54.4 uA (S2D core on the slot 5 V), I3 -0.33 uA.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; ls _work/design/runs/*/parameters/ | tr '\n' ' '; date -u
+```
+
+</details>
+
+The slot patch is delivered to the coordinator. The design run has been going for nearly two hours and still shows only 4 parameter folders, so I'm checking whether it is stuck.
+
+*[Ran a command (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pgrep -af "ngspice|cace" | cut -c1-200 | head; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; for d in _work/design/runs/*/parameters/*/; do echo "$d $(find $d -name '*.data' | wc -l) data, $(find $d -name '*.spice' | wc -l) spice"; done; tail -5 _work/design/runs/*/flow.log
+```
+
+</details>
+
+*[Ran a command (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+ps -o pid,etime,time,args -p 6342,6343 | cut -c1-120; cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; ls -la /proc/6342/cwd; D=$(readlink /proc/6342/cwd); ls $D | head; tail -5 $D/*.log 2>/dev/null
+```
+
+</details>
+
+A single `tb_dc` simulation has been running for two hours, which looks hung. I'll inspect its deck.
+
+*[Ran a command (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/_work/design/runs/RUN_2026-12-03_04-46-14/parameters/dc_iref_params/run_00; grep -n "include\|^XDUT\|^\.lib\|dc \|^\.control\|tran\|op" $D/tb_dc.spice | head -30
+```
+
+</details>
+
+*[Ran a command (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f "_run_design.yaml"; pkill -f "ngspice --batch tb_"; sleep 2; pgrep -af ngspice | head -3; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/dbg; rm -rf $S; mkdir -p $S; D=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/_work/design/runs/RUN_2026-12-03_04-46-14/parameters/dc_iref_params/run_00; sed -n 48,52p $D/tb_dc.spice; python3 - $D/tb_dc.spice $S/op.spice <<'EOF'
+import sys,re
+s=open(sys.argv[1]).read()
+a=s.index(".control"); b=s.index(".endc")
+s=s[:a]+".control\nop\nprint v(outp) v(outn) v(x) \n.endc"+s[b+5:]
+open(sys.argv[2],"w").write(s)
+EOF
+cd $S && source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; time timeout 300 ngspice --batch op.spice 2>&1 | tail -15
+```
+
+</details>
+
+Even a plain operating point does not finish within 5 minutes. I'll run the same deck with the pre-split netlist to compare.
+
+*[Ran a command (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/dbg; A=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; cd $S; git -C /home/user/gf180_cm_ip__single2diff2single log -1 --format=%h -- $A/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice; head -1 $A/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice; sed "s#_work/design/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice#netlist/schematic/gf180mcu_IOPadSingle2Diff.spice#" op.spice > op_old.spice; grep -n "^.include.*IOPad" op_old.spice; source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; time timeout 300 ngspice --batch op_old.spice 2>&1 | tail -6
+```
+
+</details>
+
+The pre-split netlist solves in 0.4 s. I'll diff the two netlists.
+
+*[Ran a command (in the cloud container; 80 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+A=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; diff <(grep -v "^\*" $A/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice) <(grep -v "^\*" $A/_work/design/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice) | head -80
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --format="%h %ci %s" -8 98cbd21c -- macros/gf180mcu_IOPadSingle2Diff/schematic macros/gf180mcu_IOPadSingle2Diff/netlist/source | cut -c1-140; git log -1 --format="%h %ci" b3fa81da; ls macros/gf180mcu_IOPadSingle2Diff/netlist/source/unsplit/ 2>/dev/null
+```
+
+</details>
+
+*[Ran a command (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+git log -1 --format="%h %s" 98cbd21c^ | cut -c1-100; T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/presplit_wt; rm -rf $T; git worktree add -q --detach $T 98cbd21c^ && cd $T/macros/gf180mcu_IOPadSingle2Diff/schematic/xschem && source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/dbg; xschem -n -s -r -x -q --tcl "set top_is_subckt 1" -o $S -N pre.spice gf180mcu_IOPadSingle2Diff.sch >/dev/null 2>&1; ls -la $S/pre.spice; cd $S; sed "s#^.include .*_work/design/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice#.include $S/pre.spice#" op.spice > op_pre.spice; grep -c "pre.spice" op_pre.spice; time timeout 300 ngspice --batch op_pre.spice 2>&1 | tail -4
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/dbg; cd $S; source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; timeout 20 ngspice --batch op_pre.spice > out_pre.txt 2>&1; ls -la out_pre.txt; head -c 3000 out_pre.txt | tail -c 2000; echo; tail -5 out_pre.txt | cut -c1-200
+```
+
+</details>
+
+The operating point fails on floating nodes `net1` and `net3` inside the pad cell (`xdut.xp.xpad`, i.e. `gf180_cm_io__asig_in`). I'll look at that subckt.
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/dbg; A=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; awk '/^.subckt gf180_cm_io__asig_in/,/^.ends/' $S/pre.spice | grep -n "net1\b\|net3\b\|sch_path\|^.subckt" | cut -c1-200; echo ---; awk '/^.subckt gf180_cm_io__asig_in/,/^.ends/' $A/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice | grep -n "net1\b\|net3\b\|^.subckt" | cut -c1-200; grep -n "sch_path.*asig\|spice.*asig" $S/pre.spice | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/dbg; A=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; grep -n "ppolyf_u r_width" $S/pre.spice $A/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice $A/_work/design/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice | cut -c1-220; cd /home/user/gf180_cm_ip__single2diff2single; git log --format="%h %ci %an %s" -5 98cbd21c -- macros/gf180_cm_io/schematic/xschem/gf180_cm_io__asig_in.sch | cut -c1-140
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show --stat e218eb73 | head -30; git show e218eb73 -- macros/gf180_cm_io/schematic/xschem/gf180_cm_io__asig_in.sch | grep -n "ppolyf\|^[-+]C {\|^[-+]N .*DVDD\|^[-+]N" | head -30
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for r in e218eb73^ e218eb73; do echo "== $r"; git show $r:macros/gf180_cm_io/schematic/xschem/gf180_cm_io__asig_in.sch | grep -n -A3 "ppolyf_u.sym" | head -12; done
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/dbg; A=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; cd $S; sed -E 's/^(XR[1-4] ana PAD )net[1-4] ppolyf_u/\1DVDD ppolyf_u/' $A/_work/design/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice > sysfix.spice; grep -c "ana PAD DVDD ppolyf_u" sysfix.spice; sed "s#^.include .*_work/design/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice#.include $S/sysfix.spice#" op.spice > op_fix.spice; source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; time timeout 120 ngspice --batch op_fix.spice 2>&1 | grep -i "v(outp)\|outp =\|outn =\|x =\|singular" | head; ls $A/models/ | grep -i cond
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/dbg; cd $S; source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; timeout 120 ngspice --batch op_fix.spice 2>&1 | tail -8; tail -4 op_fix.spice
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/dbg; A=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; { echo "* s2d_sys netlist (run_deck.py --design-top s2d_sys, schematic at 98cbd21c) with ONE change: the bodies of XR1..XR4 in"; echo "* gf180_cm_io__asig_in tied to DVDD (net1..net4 float since the hand edit e218eb73; singular op). Workaround to compare"; echo "* the split with the pre-split result, NOT a design: delete when the sheet is fixed."; echo "* Made by: sed -E 's/^(XR[1-4] ana PAD )net[1-4] ppolyf_u/\\1DVDD ppolyf_u/' on _work/design/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice"; cat $S/sysfix.spice; } > $A/models/gf180mcu_IOPadSingle2Diff_sysbodytie.spice; ls $A/models/
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/models/gf180mcu_IOPadSingle2Diff_sysbodytie.spice; sed -i 's#macros/gf180mcu_IOPadSingle2Diff__part/#macros/gf180mcu_IOPadSingle2Diff/#' $M; grep -c "__part" $M; source .designinit >/dev/null 2>&1; export USER=root; python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model sysbodytie -p dc_3v3_params dc_5v0_params dc_iref_params range_params window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/sysbodytie_run.log 2>&1; echo exit $?
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I sent the coordinator an interim report. The `s2d_sys` design deck cannot find an operating point at all, and the cause is a schematic error that came before the split, not the split itself:
+
+- **The defect:** in the hand edit e218eb73 ("hand edited macros/"), resistors R1..R4 in `gf180_cm_io__asig_in.sch` were moved, and their body pins are no longer connected. The netlist now reads `XR1 ana PAD net1 …` where it used to read `… PAD DVDD …`.
+- **The effect:** ngspice reports a singular matrix and hangs. CACE ran for 2 hours with no data before I stopped it, and the unsplit schematic just before the split hangs the same way.
+- **The proof:** tying `net1`..`net4` back to `DVDD` makes the operating point converge in 0.3 s.
+
+I have not touched that sheet; it is not my file. Its owner (probably you, or g2-input-pad) needs to reconnect the R1..R4 body pins.
+
+To still answer whether the split changes the numbers, the deck is now running on the `s2d_sys` netlist with only that tie applied. That netlist is labelled as a workaround model (`--model sysbodytie`). When it finishes I'll compare it row by row with the pre-split 77 pass / 6 fail. Other schematic changes also landed between that result and the split, so any difference may come from them rather than from the split.
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head
+```
+
+</details>
+
+The stopped design run overwrote `results/design/COMMAND.txt` without writing a summary. I'll restore it, so the committed pre-split result stays consistent, and commit the workaround model.
+
+*[Ran a command (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/design/COMMAND.txt; git checkout -- macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/design/COMMAND.txt && git add macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/models/gf180mcu_IOPadSingle2Diff_sysbodytie.spice && git commit -q -m "acceptance (input pad): model sysbodytie = s2d_sys netlist with R1..R4 bodies of gf180_cm_io__asig_in tied to DVDD
+
+Workaround, not a design: since the hand edit e218eb73 those bodies float (net1..net4) and the op is singular, so
+--model design hangs. Used only to compare the split with the pre-split result; delete when the sheet is fixed.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
+```
+
+</details>
+
+I committed and pushed the labelled workaround model as `92bf2319`, and restored the pre-split `COMMAND.txt` that the stopped run had overwritten. The `sysbodytie` run is still going; once it finishes I'll compare it with the pre-split 77 pass / 6 fail.
+
+## Turn 28 — 2026-12-03 07:56
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Ran a command (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; for d in _work/sysbodytie/runs/*/parameters/*/; do echo "$(basename $d) $(find $d -name '*.data' | wc -l)/$(find $d -name '*.spice' | wc -l)"; done
+```
+
+</details>
+
+The workaround run is progressing normally: data files are arriving for every parameter, unlike the hung design run. The coordinator has received the slot patch, and the deck comparison follows when the run completes.
+
+## Turn 29 — 2026-12-03 07:56
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+*[Ran a command (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/dbg; A=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; M=$A/models/gf180mcu_IOPadSingle2Diff_presplitbodytie.spice; { echo "* UNSPLIT schematic gf180mcu_IOPadSingle2Diff.sch at 98cbd21c^ (e14b7995, the last commit before the split), netlisted as CACE does"; echo "* (xschem -n -s -r -x -q, top_is_subckt 1), with ONE change: XR1..XR4 bodies of gf180_cm_io__asig_in tied to DVDD (they"; echo "* float since the hand edit e218eb73). Reference for the split comparison with model sysbodytie. Workaround, NOT a design."; sed -E 's/^(XR[1-4] ana PAD )net[1-4] ppolyf_u/\1DVDD ppolyf_u/' $S/pre.spice | sed "s#/var/tmp/claude-0/[^ ]*/presplit_wt/#/home/user/gf180_cm_ip__single2diff2single/#"; } > $M; grep -c "ana PAD DVDD ppolyf_u" $M; grep -n "^.subckt gf180mcu_IOPadSingle2Diff" $M; grep -c presplit_wt $M
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && until ! pgrep -f "_run_sysbodytie.yaml" >/dev/null; do sleep 20; done; source .designinit >/dev/null 2>&1; export USER=root; python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model presplitbodytie -p dc_3v3_params dc_5v0_params dc_iref_params range_params window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/presplit_run.log 2>&1; echo exit $?
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/models/gf180mcu_IOPadSingle2Diff_presplitbodytie.spice && git commit -q -m "acceptance (input pad): model presplitbodytie = unsplit sheet at 98cbd21c^ with the same R1..R4 body tie
+
+Reference for attributing differences between sysbodytie and the pre-split 77/6 result (split vs d2d92dce / e218eb73).
+Workaround, not a design.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
+```
+
+</details>
+
+The `sysbodytie` run, the split `s2d_sys` netlist with the body tie, is still in progress. I've queued `presplitbodytie` to run right after it: the unsplit schematic at 98cbd21c^ with the same tie. That model is pushed as `d0992e08`.
+
+With both runs I can mark each row that differs from the pre-split 77 / 6:
+- **Split:** if `sysbodytie` differs from `presplitbodytie`.
+- **d2d92dce / e218eb73:** if the two agree with each other but both differ from 77 / 6.
+
+## Turn 30 — 2026-12-03 08:00
+
+**User:**
+
+<task-notification>
+<task-id>bj352oia6</task-id>
+<tool-use-id>toolu_01CedPsnBhiY3vAR8h24GeM3</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/tasks/bj352oia6.output</output-file>
+<status>completed</status>
+<summary>Background command "M=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/models/gf180mcu_IOPadSingle2Diff_sysbodytie.spice; sed -i 's#macros/gf180mcu_IOPadSingle2Diff__part/#macros/gf180mcu_IOPadSingle2Diff/#' $M; grep -c "__part" $M; source .designinit &gt;/dev/null 2&gt;&amp;1; export USER=root; python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model sysbodytie -p dc_3v3_params dc_5v0_params dc_iref_params range_params window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params &gt; /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/sysbodytie_run.log 2&gt;&amp;1; echo exit $?" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Ran a command (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance && cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/tasks/bj352oia6.output; cat results/sysbodytie/COMMAND.txt; for f in results/sysbodytie/summary.md results/design/summary.md; do echo "$f pass $(grep -c '| Pass' $f) fail $(grep -c '| Fail' $f)"; done
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+head -8 results/design/summary.md | cut -c1-250; for f in results/sysbodytie/summary.md results/design/summary.md; do echo "$f pass $(grep -c 'Pass' $f) fail $(grep -c 'Fail' $f)"; done
+```
+
+</details>
+
+The workaround run gives 72 pass / 6 fail, against 77 / 6 before; five rows are missing. I'll compare the summaries row by row.
+
+*[Ran a command (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+def rows(f):
+    out=[]
+    for l in open(f):
+        if l.startswith("|") and not l.startswith("| :") and "Parameter" not in l:
+            c=[x.strip() for x in l.strip().strip("|").split("|")]
+            out.append(c)
+    return out
+a=rows("results/design/summary.md"); b=rows("results/sysbodytie/summary.md")
+print(len(a),len(b))
+for i in range(max(len(a),len(b))):
+    x=a[i] if i<len(a) else None; y=b[i] if i<len(b) else None
+    if x is None or y is None or x!=y:
+        print(i, "A:", " | ".join(x[:1]+x[4:10]) if x else None)
+        print(i, "B:", " | ".join(y[:1]+y[4:10]) if y else None)
+EOF
+```
+
+</details>
+
+Differences: five `pd_3v3` rows now error, the 5 V input-range low end moved, the mismatch rows differ, and INL changes in the last digit. I'll look at the `pd_3v3` errors first.
+
+*[Ran a command (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+P=$(ls -d _work/sysbodytie/runs/*/parameters/pd_3v3_params); ls $P | head; find $P -name "*.data" | wc -l; find $P -name "*.spice" | wc -l; head -30 results/sysbodytie/parameters/pd_3v3_params.md | cut -c1-200; grep -i "pd_3v3\|error" results/sysbodytie/cace.log | head
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "pd_3v3_params" results/sysbodytie/cace.log | head; awk '/Started pd_3v3_params/,/Started pd_5v0/' results/sysbodytie/cace.log | grep -v "IKR\|^\s*$" | cut -c1-160 | head -60
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+P=$(ls -d _work/sysbodytie/runs/*/parameters/pd_3v3_params); for f in $(find $P -name "*.data" | sort | head -96); do n=$(wc -w < $f); echo "$n"; done | sort | uniq -c; find $P -name "*.data" -size -2c | head -3; f=$(find $P -name "*.data" | sort | head -1); cat $f | head -3; P5=$(ls -d _work/sysbodytie/runs/*/parameters/pd_5v0_params); cat $(find $P5 -name "*.data" | sort | head -1) | head -3
+```
+
+</details>
+
+Two of the 96 `pd_3v3` runs (32 and 34) wrote empty data, and that turns the whole parameter into Error. I'll check their conditions and the ngspice output.
+
+*[Ran a command (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+P=$(ls -d _work/sysbodytie/runs/*/parameters/pd_3v3_params); for r in 32 34; do echo "== run_$r"; cat $P/run_$r/conditions.yaml 2>/dev/null | tr '\n' ' '; echo; ls $P/run_$r; done; grep -n "control" -A12 $P/run_32/tb_pd_32.spice | head -20
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 50 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+P=$(ls -d _work/sysbodytie/runs/*/parameters/pd_3v3_params/run_32); grep -v IKR $P/ngspice_stderr.out | head -20; tail -15 $P/ngspice_stdout.out; grep -n "^\.control" -A14 $P/tb_pd.spice | head -22
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pgrep -af "_run_presplitbodytie" | head -2 | cut -c1-120; ls /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/_work/presplitbodytie/runs/*/parameters/ 2>/dev/null | tr '\n' ' '
+```
+
+</details>
+
+The split-with-tie run (`sysbodytie`) finished with 72 pass / 6 fail / 5 error, against the pre-split 77 / 6. All 92 rows match except these:
+
+- **pd_3v3 (5 rows): Error.** Two of the 96 operating points fail to converge: ring at 3.0 V, typical, pad at `vpad_rel` 1. The pre-split run passed these.
+- **Input range, low end at 5 V:** typical 0.155 → 0.140 V, maximum 0.758 → 0.310 V; still Fail.
+- **Mismatch rows (offset, gain, CM error, PSRR, CMRR):** different Monte Carlo values, all still Pass.
+- **INL:** 6.766 → 6.767 mV, rounding only; still Fail.
+
+The unsplit run with the same tie (`presplitbodytie`) is now running. It decides whether each difference comes from the split or from the sheet edits d2d92dce / e218eb73. The table goes to the coordinator when it finishes.
+
+*[Ran a command (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git status --short | head; git check-ignore -q macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/_work && echo work-ignored
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/sysbodytie && git commit -q -m "acceptance (input pad): results sysbodytie (s2d_sys + R1..R4 body tie): 72 pass / 6 fail / 5 error (pd_3v3: 2 of 96 ops fail)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
+```
+
+</details>
+
+I committed and pushed the `sysbodytie` results as `f78f361b` (72 pass / 6 fail / 5 error). The `presplitbodytie` reference run is still going. When it finishes I'll attribute each differing row and report to the coordinator.
+
+## Turn 31 — 2026-12-03 08:05
+
+**User:**
+
+<task-notification>
+<task-id>by5c7usph</task-id>
+<tool-use-id>toolu_01VDrKyk4x3ChWBvruHSH9wk</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/tasks/by5c7usph.output</output-file>
+<status>completed</status>
+<summary>Background command "cd /home/user/gf180_cm_ip__single2diff2single &amp;&amp; until ! pgrep -f "_run_sysbodytie.yaml" &gt;/dev/null; do sleep 20; done; source .designinit &gt;/dev/null 2&gt;&amp;1; export USER=root; python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model presplitbodytie -p dc_3v3_params dc_5v0_params dc_iref_params range_params window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params &gt; /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/presplit_run.log 2&gt;&amp;1; echo exit $?" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Ran a command (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance && cat results/presplitbodytie/COMMAND.txt | tail -1; python3 - <<'EOF'
+def rows(f):
+    return [[x.strip() for x in l.strip().strip("|").split("|")] for l in open(f) if l.startswith("|") and not l.startswith("| :") and "Parameter" not in l]
+A=rows("results/design/summary.md"); P=rows("results/presplitbodytie/summary.md"); S=rows("results/sysbodytie/summary.md")
+for n,R in (("design",A),("presplit",P),("sys",S)):
+    st=[r[9] for r in R]; print(n,len(R),sum("Pass" in s for s in st),sum("Fail" in s for s in st),sum("Error" in s for s in st))
+f=lambda r:" | ".join(r[4:10])
+for i,(a,p,s) in enumerate(zip(A,P,S)):
+    if not(a==p==s):
+        print(f"{i} {a[0]}\n  pre-split77: {f(a)}\n  unsplit+tie: {f(p)}\n  s2d_sys+tie: {f(s)}")
+EOF
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+norm(){ grep -v "^\*" "$1" | sed -E 's/ (ad|as|pd|ps|nrd|nrs|sa|sb|sd|m|par)=[^ ]+//g' | grep -v "^+ *$" | grep -v "^$"; }; diff <(norm netlist/schematic/gf180mcu_IOPadSingle2Diff.spice | sort) <(norm models/gf180mcu_IOPadSingle2Diff_presplitbodytie.spice | sort) | cut -c1-170
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && for r in b3fa81da d2d92dce^ d2d92dce e218eb73; do echo "$r: KP1=$(git show $r:macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/s2d_en.sch 2>/dev/null | grep -c 'name=KP1') MDS1=$(git show $r:macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/s2d_mpdda.sch 2>/dev/null | grep -c 'name=MDS1') nf4=$(git show $r:macros/gf180mcu_IOPadSingle2Diff/schematic/xschem/unit_r2.sch 2>/dev/null | grep -c 'nf=4')"; done; ls -la --time-style=full-iso macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/netlist/schematic/
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git ls-files macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/netlist; git log --format="%h %ci %s" -3 -- macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/netlist | cut -c1-120; git check-ignore -v macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/netlist/schematic/gf180mcu_IOPadSingle2Diff.spice; grep -n "regenerat\|newer\|getmtime" /usr/local/lib/python3.12/dist-packages/cace/common/cace_regenerate.py | sed -n 1,20p
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show -s --format="%h %ci %an%n%B" b3fa81da | head -20; git show --stat b3fa81da | tail -8
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance && for m in design presplitbodytie sysbodytie; do f=results/$m/parameters/window_5v0_params.md; echo "== $m"; head -3 $f | cut -c1-300; grep -n "0\.75[0-9]\|0\.31[0-9]\|0\.30[0-9]" $f | cut -c1-300 | head -4; done
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+diff results/design/parameters/window_5v0_params.md results/sysbodytie/parameters/window_5v0_params.md; for p in pd_3v3_params; do ls results/design/parameters/ | grep pd_; done; grep -n "| 3.0 \|run_32\|run_34" results/design/parameters/pd_3v3_params.md | head -4 | cut -c1-250
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/old_wt; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/dbg; rm -rf $T; git worktree add -q --detach $T b3fa81da && cd $T/macros/gf180mcu_IOPadSingle2Diff/schematic/xschem && source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; xschem -n -s -r -x -q --tcl "set top_is_subckt 1" -o $S -N old77.spice gf180mcu_IOPadSingle2Diff.sch >/dev/null 2>&1; cd $S; norm(){ grep -v "^\*" "$1" | sed -E 's/ (ad|as|pd|ps|nrd|nrs|sa|sb|sd|m|par)=[^ ]+//g; s/'"'"'[^'"'"']*'"'"'//g' | grep -v "^+" | grep -v "^$"; }; diff <(norm old77.spice | sort) <(norm pre.spice | sort) | cut -c1-170
+```
+
+</details>
+
+After the tie, the unsplit netlist at 98cbd21c^ matches the 77/6 netlist device for device, ignoring geometry parameters and line order. I'll check those two remaining differences.
+
+*[Ran a command (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/dbg; cd $S; A=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; j(){ grep -v "^\*" "$1" | awk '/^\+/{l=l" "substr($0,2);next}{if(l!="")print l; l=$0}END{print l}' | grep -v "^$"; }; diff <(j old77.spice | sort) <(j $A/models/gf180mcu_IOPadSingle2Diff_presplitbodytie.spice | sort) | wc -l; diff <(j old77.spice | grep -v "^\.") <(j $A/models/gf180mcu_IOPadSingle2Diff_presplitbodytie.spice | grep -v "^\.") | head -20 | cut -c1-120
+```
+
+</details>
+
+*[Wrote S2D_SYS_DECK.md (in the cloud container; 1 lines of output).]*
+
+*[Ran a command (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance && python3 -c "
+r=lambda f:[l for l in open(f) if l.startswith('|') and not l.startswith('| :') and 'Parameter' not in l]
+P=r('results/presplitbodytie/summary.md');S=r('results/sysbodytie/summary.md')
+print([i for i,(a,b) in enumerate(zip(P,S)) if a!=b])"; cd /home/user/gf180_cm_ip__single2diff2single; git worktree remove --force /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/old_wt; git worktree remove --force /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/presplit_wt; git worktree remove --force /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd/scratchpad/wt; git branch -D tmp-slotmodes; git status --short
+```
+
+</details>
+
+*[Ran a command (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add docs/migration/g1-test-decks/S2D_SYS_DECK.md macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/presplitbodytie && git commit -q -m "g1-test-decks: input-pad deck on s2d_sys, row-by-row comparison with the pre-split 77/6 (S2D_SYS_DECK.md)
+
+--model design hangs: R1..R4 bodies in gf180_cm_io__asig_in.sch float since e218eb73 (owner's sheet, not edited).
+With the bodies tied: unsplit (98cbd21c^) and s2d_sys both 72 pass / 6 fail / 5 error. The split changes only the 6
+mismatch Monte Carlo rows (instance paths); every deterministic row is identical. The differences from 77/6 come from
+line order only (d2d92dce / e218eb73; netlists identical when sorted): INL last digit, window_5v0 run_05 fallback
+0.758 -> true edge 0.008 V, 2 of 96 pd_3v3 ops no longer converge.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin claude/g1-test-decks && git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I'll update the RUNLOG on `sudel_buecher` and export the chat log.
+
+*[Ran a command (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md <<'EOF'
+
+## 2026-12-03, s2d_sys DUT switch and slot_modes patch
+
+- 04:12 UTC task: switch the input-pad deck's `--model design` DUT to `s2d_sys` (split 98cbd21c), rerun, compare with the
+  pre-split 77/6. `run_deck.py --design-top` (a2e958fc). xschem exits non-zero on pin-direction mismatches but writes
+  the netlist: tolerated like CACE.
+- First design run killed at the 30 min background limit; second one ran 2 h with 0 data files: op singular
+  (`xdut.xp.xpad.net1`). Cause: R1..R4 bodies in `gf180_cm_io__asig_in.sch` float since the hand edit e218eb73; the
+  unsplit sheet at 98cbd21c^ hangs too. Not edited (owner's sheet); coordinator confirmed and asked the owner.
+- Workaround models `sysbodytie` / `presplitbodytie` (bodies tied to DVDD): both 72/6/5. Sorted netlists of b3fa81da and
+  98cbd21c^ are identical except the bodies: d2d92dce / e218eb73 only reordered lines. Split changes only the 6 mismatch
+  MC rows. Report `docs/migration/g1-test-decks/S2D_SYS_DECK.md` (f719affa). Lesson: a CACE run with 0 data files after
+  minutes is a hang; check `_work/<model>/runs/*/parameters/*/*.data` early.
+- Coordinator 05:17 / 05:20: slot_modes etc. are g2-slot's files (rule 0): delivered as a patch only,
+  `docs/migration/g1-test-decks/slot_modes_split/` (3802dea2). Before 14/14 cases fail at 0c4561a9; after 14/14 run, signal
+  numbers unchanged, I5 +54.4 uA, I3 -0.33 uA. ~10 min per case (real loop now).
+EOF
+python3 sudelbuecher/chatlog/export_chatlog.py ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ec1177c6-f076-5fe3-a3c5-bd5d37a50acd.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md "Migration g1-test-decks: acceptance decks" session_01XU3KH5VcVZn4fAksGFB2A4 claude-opus-5-5 >/dev/null && git add sudelbuecher/logs/migration/g1-test-decks/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_g1-test-decks.md && git commit -q -m "g1-test-decks: RUNLOG (s2d_sys switch, floating R1..R4 bodies, slot_modes patch), chatlog export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH5VcVZn4fAksGFB2A4" && git push -q origin sudel_buecher && git log --oneline -1
+```
+
+</details>

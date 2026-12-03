@@ -85,3 +85,19 @@ Session `g1-test-decks` of the gf180mcuD migration; design files on branch `clau
 - 09:32-10:05: designsrc rerun done (COMMAND.txt: started 09:32): 23/0, swing 0.822-1.269 V (3.0/3.3 V), 0.868-1.272 V
   (5.0/5.5 V). pad_ref_rb vref bands = coordinator interface value (-40 C 0.10-1.15, 27 C 0.13-1.20, 125 C 0.37-1.28 V,
   mismatch on the 27 C band); wrong model 10 % low; ideal 45/0, wrong 41/4, g2slot 43/2 (Ib only).
+
+## 2026-12-03, s2d_sys DUT switch and slot_modes patch
+
+- 04:12 UTC task: switch the input-pad deck's `--model design` DUT to `s2d_sys` (split 98cbd21c), rerun, compare with the
+  pre-split 77/6. `run_deck.py --design-top` (a2e958fc). xschem exits non-zero on pin-direction mismatches but writes
+  the netlist: tolerated like CACE.
+- First design run killed at the 30 min background limit; second one ran 2 h with 0 data files: op singular
+  (`xdut.xp.xpad.net1`). Cause: R1..R4 bodies in `gf180_cm_io__asig_in.sch` float since the hand edit e218eb73; the
+  unsplit sheet at 98cbd21c^ hangs too. Not edited (owner's sheet); coordinator confirmed and asked the owner.
+- Workaround models `sysbodytie` / `presplitbodytie` (bodies tied to DVDD): both 72/6/5. Sorted netlists of b3fa81da and
+  98cbd21c^ are identical except the bodies: d2d92dce / e218eb73 only reordered lines. Split changes only the 6 mismatch
+  MC rows. Report `docs/migration/g1-test-decks/S2D_SYS_DECK.md` (f719affa). Lesson: a CACE run with 0 data files after
+  minutes is a hang; check `_work/<model>/runs/*/parameters/*/*.data` early.
+- Coordinator 05:17 / 05:20: slot_modes etc. are g2-slot's files (rule 0): delivered as a patch only,
+  `docs/migration/g1-test-decks/slot_modes_split/` (3802dea2). Before 14/14 cases fail at 0c4561a9; after 14/14 run, signal
+  numbers unchanged, I5 +54.4 uA, I3 -0.33 uA. ~10 min per case (real loop now).
