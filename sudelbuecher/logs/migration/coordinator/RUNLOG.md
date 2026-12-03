@@ -251,3 +251,39 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - Owner 12:30: no IHP-style emergency level shifters (ls_up_fs) in the glue logic; infrastructure shifters
   (level_shift_5v, PDK lvlshift_up). COMMON_RULES updated; l1-logic-macros characterizes lvlshift_up, g2-slot
   redesigns s16_ctrl; l2-slot relays out after that.
+
+## 2026-12-02 13:20–17:20 UTC
+
+- Owner/Tim (15:30): no harness changes; wide-pad state archived on claude/archive-wide-pads-20261202; run 7
+  stopped (bundles stage2-aborted). Options studied, nothing redrawn: 75 um gutted pads + rest in slot (l2-input-pad
+  PAD75_PROPOSAL), stock asig_5p0 analysis (g1-pad-devices ASIG5P0_ANALYSIS: HBM diodes only, ~2 pF, 10 mA DC, CDM in
+  the slot), pads into the slot (l2-slot PADS_INTO_SLOT: as drawn 850 um from the pin; compact re-layout or, with the
+  art blocks moved/omitted, both pad blocks at the west edge).
+- Level shifters: infrastructure level_shift_5v / PDK lvlshift_up characterized; latching, not fail-safe; slot with
+  level_shift_5v: up to 4.1 mA at -40 C with 3.3 V off, 2/20 power-ups wrong; output pad on extracted layout 6/20
+  wrong. Keeper (4 x 0.5/50 in series) fixes it. Slot 15 uses its own latching lv2hv.
+- Owner's inspection session asked for a level-shifter survey (Tim's harness, PDK, public).
+- Waiting for the owner: pad strategy, keeper vs ls_up_fs, limit items.
+
+## 2026-12-02 17:20–19:20 UTC
+
+- Owner: s16_bg common-gate transistors side by side with abutted gates (bg_npair_slot redrawn, merged after rerun);
+  l2-slot and l1-pmos-arrays on hold for the owner's review of the l1 arrays (WIP committed).
+- Owner: readable drawn schematics. g2-slot (12 sheets: oa_core_pd, bg_core_pd, bias_dist_pd, pad_ref_rb + 4 subs,
+  s16_ls5, s16_mode, s16_ctrl, slot_16), g2-output-pad (6 sheets), g2-input-pad (8 sheets): all 0 mismatches on
+  coordinator rerun, merged. COMMON_RULES: drawn sheets are the source, no generator reruns over them.
+- Owner: for the slot the schematic is master: s16_ctrl with level_shift_5v merged; l2-slot resumed for the control
+  row only (no keeper, room left). Next for g2-slot: project top sheet and testbenches/xschem. Top-cell name conflict
+  resolved by the owner (copy to the hand-over repository).
+
+## 2026-12-02 19:20–21:20 UTC
+
+- Merged after rerun: g2-output-pad / g2-input-pad drawn sheets (6 / 8, 0 mismatches); output pad unit_r2 ->
+  d2s_unit_r2 and pad symbol from macros/gf180_cm_io (name clash found by g2-slot in the project top); l2-slot control
+  row laid out from the schematic (level_shift_5v x8, room for keepers; DRC / LVS / equiv / box / pad pins);
+  project top sheet + testbenches tran / mode / powerup (rerun from the sheets: gain 0.997, modes as reported).
+- All sessions idle or on hold (l1-pmos-arrays, s16_bg restack). Waiting for the owner: keeper, pad strategy,
+  bandgap restack after the l1 review, limit items.
+- 23:20 Run 8 done (h-harness). Bundles verified (SHA256SUMS, git bundle verify), pushed to the fork without force:
+  chipalooza_artifacts_run8 817b700 (new), custom_padframe_run8_tree 7d1b48a (new, on cd187f2), chipalooza_logs
+  adffb42..cadc70d (fast-forward). Tag for the owner: chipalooza_logs_run8_final_20261202T2310 on cadc70d.

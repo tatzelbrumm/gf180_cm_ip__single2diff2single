@@ -187,3 +187,262 @@ one strip `[vss, vbn]`, W 6 / L 6 um, in the fourth row (new `strips` argument o
 - `nmirror_tree_slot` unchanged (BN in legs there).
 
 Coordinator and `l2-output-pad` told.
+
+## 2026-12-02, about 18:10 to 18:45: bandgap pair as a vertical stack with abutted gates
+
+Owner, relayed by `l2-slot` ("rearrange the transistors so that they're side by side, with abutted gates") and
+then directly in this session ("stack the transistors vertically so that the gates connect by abutment").
+`s16_bg.gds` is `l2-slot`'s assembly; its NMOS pair is this session's `bg_npair_slot`.
+
+New builder `scripts/primitives/nmos/stack_array.py`: one poly finger runs straight through a column of COMP
+islands.
+- `bg_npair_slot`: L 10 um, four 5 um islands from the bottom NA, NB, NB, NA, all with the source on the left; the
+  two NB islands joined by Metal1 across their gap.
+- Each lower level's terminals hang down into a gap holding its buses.
+- Dummy columns: one finger through four `vss` islands each.
+- First build: 39.04 x 31.51 um, all four checks pass (e7ee03a). NA and NB were 0.9 um apart in y because the inner
+  gaps differed in height. Inner gaps made mirror-symmetric: centroids exact, 39.04 x 33.31 um, all four checks
+  pass (69808bb).
+
+`l2-slot` and the coordinator told; the dummies are now W 40 in total, all `vss`.
+
+## 2026-12-02 18:21 to 2026-12-03 01:10: transistors rotated, gates connected by abutment (nine cells)
+
+Owner, 18:21: "rotate the transistors to allow abutment of the gates. use bg_npair_slot.gds as example", then
+"rotate bg_npair_slot.gds and show me the results before you work on other blocks."
+- 18:23: `bg_npair_slot_r90`, the vertical stack turned by 90 degrees, shown next to the stack.
+- Owner's question, answered: abutted gates (one poly line through several COMP islands, islands at least 0.36 um
+  apart, `DF.3a_MV`) are legal in gf180mcuD.
+
+Coordinator, 00:52: `docs/launch/PRIMITIVE_RELAYOUT_TASK.md` (migration 46ba5808, owner remarks per cell). This
+session re-lays out nine cells. Device content stays (devices, W, L, total nf, nets); each cell must pass the four
+checks and one negative test (the reference with one device W x 0.75 must not match). Per cell: size before and
+after, a picture. Rule 0 (c9dde1c4): only these nine cells; `bg_nsmall_slot`, `nsw_rb_slot`, `oa_nsmall_slot` go
+to `l2-slot`.
+
+New builder `scripts/primitives/nmos/line_array.py`:
+- Devices that share a gate net sit on ONE horizontal poly line through their COMP islands, 0.40 um apart.
+- Gate contacts at both ends of the line.
+- Sources below and drains above go to Metal2 buses; alternate lines are flipped.
+- `vss` ring and east straps as before.
+`run_nmos.py` additions:
+- the negative test;
+- legible renders: few layers, Poly2 red, COMP green, Metal1 blue, Metal2 pink, contacts white, vias yellow;
+  the whole cell plus a zoom on the first gate abutment.
+The `r90` trial is removed.
+
+| Cell | Before (um) | After (um) | Commit |
+| --- | --- | --- | --- |
+| `bg_npair_slot` | 39.04 x 33.31 | 37.20 x 18.24 | 878fa926 |
+| `oa_triode_slot` | 113.62 x 7.53 | 13.20 x 24.16 | 49df2047 |
+| `oa_npair_slot` | 93.38 x 12.43 | 66.74 x 25.46 | 6d6f83b7 |
+| `nmirror_rb_slot` | 79.78 x 8.63 | 22.00 x 13.56 | 3356ac1e |
+| `nmirror_bd_slot` | 71.02 x 8.03 | 23.80 x 12.66 | e7527dc5 |
+| `nfold_rb_slot` | 36.94 x 17.43 | 47.38 x 27.02 | 034c28db |
+| `ncasc_d2s_pad` | 42.92 x 16.73 | 56.30 x 23.00 | bdacf5f1 |
+| `ncasc_s2d_pad` | 23.24 x 22.83 | 47.38 x 21.00 | 687f73b0 |
+| `nab_d2s_pad` | 25.46 x 23.18 | 35.86 x 19.90 | 8d0785d9 |
+
+All nine pass. Read from the logs:
+- PDK KLayout DRC: `DRC RESULT: SUCCESS (0 violations)`, 743 rules.
+- PDK KLayout LVS: `Congratulations! Netlists match.`
+- Magic DRC: `COUNT: 0`.
+- netgen: `Circuits match uniquely.`
+- Every negative test fails to match, as it should.
+
+Departures, reported to the coordinator:
+- **End dummies:** a dummy on a gate line takes the line's gate net (D = S = `vss`), so in seven cells its gate is
+  no longer `vss` (or `vres` / `vbr`), and its W follows the island width. The alternative, a dummy on its own
+  poly segment with G = `vss`, is offered.
+- **`nfold_rb_slot`, rearranged** as the owner asked:
+  - F (40/2, nf 4) as four 10 um islands on one `vbnc` line;
+  - BNC (1/15) on a second `vbnc` line;
+  - the end dummies DFLD (on no sheet) removed.
+
+Owner, 01:00, after the `bg_npair_slot` picture: "Much better."
+Docs: PRIMITIVES.md regenerated, SUMMARY.md and `macros/nmos_primitives/verification/RELAYOUT.md` updated (389ce580).
+The pad blocks (`l2-input-pad`, `l2-output-pad`) rebuild once the coordinator accepts.
+
+## 2026-12-03, about 01:06 to 02:10: compact alternatives, shared centre buses
+
+Coordinator, 01:06: cells 6-9 received but not accepted. All four grew in area, and so did `oa_npair_slot`;
+`nfold_rb_slot`'s upper half was empty. It asked for compact alternatives, without replacing the pushed cells, with
+an area for each; the owner decides. Owner, in this session: "ncasc_s2d_pad ncasc_d2s_pad: unnecessary duplication
+of center routes."
+
+`line_array.py` got new options:
+- `share`: one set of buses between facing lines;
+- `orient`: the orientation of each line;
+- `tb`: COMP to the first bus;
+- `ring_gap`;
+- `lying`: devices with the gate length along the line, in a band beyond the buses of a ring side.
+
+Metal1 stubs that meet in a shared gap are checked for collisions and moved within their island if needed. Two
+first-run DRC errors on `nab_d2s_pad_c` were fixed by that check: V1.2a (two same-net vias 0.03 um apart) and
+M1.2a (same-net stubs 0.14 um apart).
+
+With the options off the builder gives the pushed cells: XOR 0 on all nine.
+
+| Compact cell | um | um2 (before / pushed) |
+| --- | --- | --- |
+| `oa_npair_slot_c` | 59.17 x 17.68 | 1046 (1161 / 1699) |
+| `nfold_rb_slot_c` (BNC lying, DFLD back as end dummies) | 67.48 x 10.57 | 713 (644 / 1280) |
+| `nfold_rb_slot_c0` (without DFLD) | 45.88 x 9.91 | 455 |
+| `ncasc_d2s_pad_c` | 45.76 x 16.04 | 734 (718 / 1295) |
+| `ncasc_s2d_pad_c` | 35.88 x 15.36 | 551 (531 / 995) |
+| `nab_d2s_pad_c` | 33.46 x 13.36 | 447 (590 / 714) |
+
+Compact settings:
+- Metal2 buses 0.38 / 0.28 um;
+- COMP to bus 0.15 um;
+- islands 0.36 um apart;
+- outermost bus to ring 0.30 um;
+- end dummies back to their old D / S nets and total W; the gate stays the line's net.
+
+All six pass PDK KLayout DRC, PDK KLayout LVS, Magic DRC and netgen, and every negative test fails to match, as it
+should (83c92c8b). Table: `macros/nmos_primitives/verification/COMPACT.md`. Reported to the coordinator; renders
+sent to the owner.
+
+## 2026-12-03, about 01:27 to 01:45: compact forms adopted under the original names
+
+Owner decisions, relayed by the coordinator at 01:26:
+- **Dummies:** a dummy on a gate line takes the line's gate net, whichever is more compact, for all cells.
+- **DFLD removed:** `nfold_rb_slot` takes the `_c0` form.
+- **Compact forms:** they become `oa_npair_slot`, `nfold_rb_slot`, `ncasc_d2s_pad`, `ncasc_s2d_pad` and
+  `nab_d2s_pad`, with the same ports. The `_c` / `_c0` names and the first re-layout of these five are retired.
+
+Gate-net dummies made only `oa_npair_slot` smaller: with D = S = `vss` instead of `vres` the outer drain side needs
+no bus, which takes it to 59.17 x 17.02 um (1007 um2).
+
+Ports were compared with the pushed versions and with the netlists before the re-layout (b8700b04): the same nets.
+
+All nine gate-line cells were rerun: PDK KLayout DRC, PDK KLayout LVS, Magic DRC, netgen and the negative test
+pass, all read from the logs. XOR against the previous commit:
+- 0 for the four unchanged cells;
+- 0 for nfold / ncasc_d2s / ncasc_s2d / nab against their `_c` / `_c0` forms;
+- `oa_npair_slot` differs from `oa_npair_slot_c` in the dummy nets only.
+
+Pushed as 1a0459ac. The coordinator has the commit and the rerun command, and will accept by rerun and XOR.
+
+## 2026-12-03, about 01:32 to 01:55: BNC out of nfold_rb_slot, guard ring of one contact row
+
+Owner remarks, relayed by the coordinator (migration 67245e31):
+1. `nfold_rb_slot`: "maybe the long narrow transistor on top should be taken out of the array structure". BNC
+   leaves the cell, and l2-slot places it as a single transistor. The cell is now F on one `vbnc` gate line. It has
+   no end dummies, since DFLD was removed; I told the coordinator, whose message assumed end dummies.
+2. "DOUBLE GUARD RING MAY BE EXCESSIVE". The nine gate-line cells now have a ring of one contact row: 0.38 um P+
+   COMP and Metal1, one 0.22 um contact with 0.08 um enclosure. The Via1 of a `vss` bus still fits, and the contact
+   column has a gap under it. Each side is 0.46 um smaller.
+
+Latch-up:
+- The KLayout deck has no `LU.*` rule.
+- Design manual 14.3.1 (read on gf180mcu-pdk.readthedocs.io, `drm_14_3_1`), LU.3, LV / MV outside DNWELL: Psub tap
+  to every point on the NCOMP boundary at most 15 um for MV. It limits distance only, not tap width.
+- Checked per cell by sampling every NCOMP edge every 0.1 um. Worst case 7.83 um (`bg_npair_slot`).
+
+Area in um2, before -> after:
+
+| Cell | Before | After |
+| --- | --- | --- |
+| `bg_npair_slot` | 679 | 628 |
+| `oa_npair_slot` | 1007 | 938 |
+| `oa_triode_slot` | 319 | 285 |
+| `nmirror_rb_slot` | 298 | 266 |
+| `nmirror_bd_slot` | 301 | 269 |
+| `nfold_rb_slot` (also without BNC) | 455 | 308 |
+| `ncasc_d2s_pad` | 734 | 678 |
+| `ncasc_s2d_pad` | 551 | 505 |
+| `nab_d2s_pad` | 447 | 405 |
+
+All nine pass the four checks and the negative test (6e33ad80). The other 13 cells keep the double ring; their
+estimated saving (19 to 162 um2) is listed in `macros/nmos_primitives/verification/RING.md`. The coordinator has the
+commit and the rerun command.
+
+## 2026-12-03, about 01:39 to 01:45: latch-up table with l2-slot's checker
+
+The coordinator pointed to l2-slot's `scripts/l2_slot/lu_check.py` (`claude/l2-slot` bf1f9e2e), which checks LU.3,
+LU.4 and the LU.7 guideline. Run unchanged on the nine cells:
+- LU.3 (MV 15 um, source / drain diffusion only): 1.97 to 6.27 um.
+- LU.7 (tap contacts / gate area >= 3 %): 3.5 % (`bg_npair_slot`, L 10 gates) to 18.1 %.
+- Everything ok; LU.4 does not apply (no PMOS).
+
+Added to `macros/nmos_primitives/verification/RING.md` (2b1982e1) and sent to the coordinator.
+
+## 2026-12-03, 01:41: nine cells accepted
+
+The coordinator accepted the nine gate-line cells at 6e33ad80 (migration acd6d4d5, `ACCEPTANCE.md`):
+- rerun rc 0, all checks PASS;
+- XOR 0 against the committed GDS for all nine;
+- `lu_check.py` gives the same values as mine.
+
+`nfold_rb_slot` without end dummies is confirmed as correct, since the owner removed DFLD. The other 13 double-ring
+cells: no action until the owner decides. The pad blocks can now rebuild on the new cells.
+
+## 2026-12-03, about 01:45 to 02:05: one-row guard ring on the other 13 cells
+
+Owner, in this session, to "whether my other 13 cells also move to a single-contact-row guard ring": "Yes."
+
+`mos_array.py` default ring: 0.38 um, one contact row, and no contact under the vias of the ring-net buses.
+`run_nmos.py all`:
+- All 22 cells pass the four checks and the negative test, read from the logs.
+- The nine accepted gate-line cells are unchanged (XOR 0).
+- The 13 are each 0.92 um smaller in W and H (19 to 162 um2).
+- Three of them (`bg_nsmall_slot`, `nsw_rb_slot`, `oa_nsmall_slot`) are l2-slot's to break up; the coordinator was
+  told.
+
+Latch-up (`lu_check.py`, on the double-ring and on the single-ring GDS files):
+- **LU.3 > 15 um in `nsink_s2d_pad` (18.47) and `nsink_s2d_narrow` (19.82); `nsink_s2d_el` at 15.00.**
+  - The numbers are the same with the double ring: the violation predates this change.
+  - The middle of the grid is too far from every ring side, so it needs a tap strip inside the cell.
+  - Left for the owner.
+- LU.7 (guideline, 3 %): the four sink cells drop to 1.8 to 2.6 % with one contact row; they had 3.9 to 5.3 % with
+  two.
+
+Pushed 89ed17e7; table in `macros/nmos_primitives/verification/RING.md`. Reported to the coordinator.
+
+## 2026-12-03, about 01:57 to 02:20: P+ tap strips in the four sink cells
+
+Owner decision "tap strip", relayed by the coordinator: add a P+ substrate tap strip inside `nsink_d2s_pad`,
+`nsink_s2d_pad`, `nsink_s2d_narrow` and `nsink_s2d_el`, between the grid rows. Targets: LU.3 within 15 um with
+margin and LU.7 >= 3 % with the single ring.
+
+New `mos_array.py` option `taps_after`:
+- a 0.38 um P+ strip with one contact row, 0.6 um from the rows on both sides, so 0.98 um of height per strip;
+- joined to the west ring; the east end stops 0.26 um short of the Metal1 straps;
+- the strip contacts start 0.3 um inside the strip, clear of the ring's contact column.
+
+I evaluated the options with `lu_check.py` as a library and chose symmetric placements with the fewest strips that
+give LU.7 >= 3.25 %. LU.3 and LU.7, before -> after:
+
+| Cell | Strips after rows | Size (um) | LU.3 (um) | LU.7 |
+| --- | --- | --- | --- | --- |
+| `nsink_d2s_pad` | 0 | 58.46 x 27.89 | 12.63 -> 5.93 | 2.6 -> 3.4 % |
+| `nsink_s2d_pad` | 0, 1 | 62.18 x 40.57 | 18.47 -> 6.32 | 2.3 -> 3.7 % |
+| `nsink_s2d_narrow` | 0, 1, 3, 4 | 41.66 x 68.18 | 19.82 -> 9.52 | 1.9 -> 3.3 % |
+| `nsink_s2d_el` | 0, 1, 3, 4, 6, 7 | 33.86 x 98.49 | 15.00 -> 9.52 | 1.8 -> 3.3 % |
+
+All four pass the four checks and the negative test (b38a9b66). Pin shifts (W pins in x unchanged, E pins -0.92 um
+against the double ring; y +0.98 um per strip below a row) are in `RING.md`, and were sent to the coordinator for
+l2-input-pad and l2-output-pad.
+
+Slip: one edit script ran in an unquoted heredoc, so the shell tried to run the backtick-quoted names as commands
+(all failed with "not found"). I checked the diffs: the documents were right, and the one missed edit (doc
+generator) was redone with a quoted heredoc.
+
+## 2026-12-03, about 02:09 to 02:25: new cell nmirror_tree_rb
+
+Coordinator, owner decision 3: SF is separate from NI. New cell `nmirror_tree_rb` for the `bias_tree_rb` sheet,
+from g2-slot 11839d6e (`pad_ref_rb.spice`), all on gate `ni`:
+- NI: d = g = `ni`, 6/6 nf 5;
+- NBP: d `vbp`, 2.4/6 nf 2;
+- MDTN6: D = S = `vss`, 2/6;
+- MDTN7: D = S = `vss`, 2.4/6.
+SF is l2-slot's single transistor.
+
+Layout:
+- One gate line `ni`, L 6: MDTN7 MDTN6 NI NI NBP NI NBP NI NI MDTN6 MDTN7.
+- Islands 1.2 / 1.0 um; NI and NBP centred exactly.
+- Compact settings, one-row ring: 20.28 x 10.53 um, 214 um2 (`nmirror_rb_slot` with SF: 266 um2).
+
+All checks and the negative test pass (6a567e6a); lu_check LU.3 1.97 um, LU.7 7.4 %. MDTN6 and MDTN7 merge in
+LVS (same terminals). `nmirror_rb_slot` is retired once the coordinator accepts.

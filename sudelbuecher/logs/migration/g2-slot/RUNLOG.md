@@ -169,3 +169,51 @@ Standing by.
 g2slot model: en_ctrl 12 / 3, rows identical; pad_ref_rb 38 / 7, same rows, values moved because the committed summary was
 stale (a8a66e1, before the vcm recentring and v4): vcm 1.088 .. 1.149 V. Round trip: no g2slot model (DUT = both pads).
 SUMMARY 4a and 7.2 (db161f0).
+
+**12:54 Owner decision: no ls_up_fs; infrastructure shifters only.** s16_ls5 = std_inv_2 + level_shift_5v wired inverted
+(power-up high = off) + hv_inv_1 on vdd_5v0 (038cc26a; sheets 48 / 0). Slot decks now ~9 min each (Newton chatter on the
+latch node inside the slot; the cell alone converges), so slot_modes / ramp_glitch got G2_JOBS / G2_TIMEOUT.
+Results (SUMMARY section 8): modes unchanged at all four supplies; 3.3 V loss while enabled holds ON (34..36 uA, vcm /
+vref driven, buses driven in mon); ramp_glitch 18/20 off, but typical 3.3 V 1 us ends with all latches mid-supply
+(1.08 mA, probe deck) and ff 5.5 V 1 us comes up on; en_ctrl 13 / 2 with a new 4.12 mA fail (vdd_3v3 off, -40 C: the
+floating latch node sits at the leakage balance). Keeper study (keeper_cost.py): 4 x 0.5/50 um fixes it at 50..578 nA
+per on-bit. Reported to the coordinator: options A (keeper) / B (ls_up_fs) / C (rule only). Waiting for the decision.
+
+**18:45 Drawn xschem sheets (owner's request via the coordinator).** Skill xschem-analog-schematic: netlist first, IHP sheets
+(sg13cmos5l_cm_ip__single2diff2single, claude/c4-replica-bias, read-only clone) as templates. port_sheets.py swaps IHP devices
+for gf180 ones at the same positions (same MOS pin geometry), trims what deleted devices leave, edits per block (sheet_specs.py);
+draw_logic.py for the logic and top sheets (columns, neighbour nets wired, long nets labelled, xschem round trip until clean).
+Pitfalls found: trimming every dangling wire cuts rails (now only from deleted pins); xschemrc lacked xschem's devices library
+(labels silently missing); another macro's std_inv_2.sym shadowed the glue one in my lookup (now in rc order); leftover IHP wires
+under new devices (vcm_rb chain shorted to vss) - all caught by the compare. Result: 12 sheets, 0 mismatches (check_sheets.py),
+renders in render/; symbols in IHP style (outline, no filled box, owner's remark). Owner: "reasonable starting point".
+
+### 2026-12-02 ~19:15-20:00 — project top sheet and testbenches (coordinator)
+Top sheet gf180_cm_ip__single2diff2single (slot_16 + both pads) drawn with draw_logic.py from a new source netlist
+(netlist/source/), 0 mismatches at top level; slot_16.sym at 40-unit pin pitch. Testbenches tb_tran / tb_mode / tb_powerup drawn
+by tb_sheets.py (sources in one bottom row, staircase wires, rails across the top, load right, code bottom left), each checked
+instance by instance (0 mismatches, mutation-tested) and simulated from the xschem netlist.
+Findings:
+- The sm141064 moscap (voltage-dependent C) stops the transient at t=0: linear stand-ins 2.1 fF/um2, as in the slot decks.
+- The pad symbol name clashes unit_r2 / gf180_cm_io__asig_out break the D2S pad in the combined hierarchy. Each pad's own
+  checks miss it. Reported to the coordinator; scratch --padfix gives the round trip gain 0.997.
+- With the D2S pad correct, enable edges give "timestep too small" in the D2S pad cell, so the round trip holds enable DC on.
+Results: docs/migration/g2-slot/results/testbenches.txt (claude/g2-slot c0fe0141).
+
+### 2026-12-02 ~20:40-21:40 — testbenches on the fixed pads (coordinator)
+Merged migration (g2-output-pad: d2s_unit_r2, pad-cell symbol from macros/gf180_cm_io). The top now netlists with 34 subckts,
+no duplicates, nothing missing, and both pads are identical to each pad netlisted alone. The merged S2D symbol moved its pins
+(same order), so the top sheet was redrawn (0 mismatches).
+slot_16 xschemrc: env(PDK)/PDK_ROOT defaults, and the caller's path proc is no longer overridden (the glue rc's $env(PDK)
+failed when the rc was used alone, which was the source of the IS MISSING tap_2 / nand2_2 / nor2_2 reports).
+Reruns from the sheet netlists, without patching:
+- tran: gain 0.997, offset -0.35 mV.
+- mode: +0.099 / +0.099 / -0.099 / +0.086 V; disabled 0.20 uA. It needed 1 us bit edges: with 1 ns edges the transient stops
+  in the S2D ESD diode.
+- powerup: off 0.014 uA, on 43.75 uA, latches hold 38.87 uA. At the default tolerances the enable after the 3.3 V ramp crawls
+  (> 25 min), so reltol 3e-3 is used (85 s).
+The output pad's Miller caps were already linear in these decks (2.1 fF/um2 stand-ins), so they do not explain the crawl.
+--padfix removed. claude/g2-slot 3ce54ec3.
+
+**~22:10** Power-up cross-check at default tolerances (60 min) agrees with the relaxed run to 4 digits (claude/g2-slot 6cdfdc7d).
+Coordinator merged claude/g2-slot into migration. Standing by.
