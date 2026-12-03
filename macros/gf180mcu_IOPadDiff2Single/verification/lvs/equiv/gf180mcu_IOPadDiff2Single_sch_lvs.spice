@@ -1,13 +1,13 @@
 * SPDX-FileCopyrightText: 2026 Christoph Maier
 * SPDX-License-Identifier: Apache-2.0
-* unit_r2 for gf180mcuD, 6 V devices (port of IHP unit_r2, branch claude/c4-replica-bias, units.spice).
+* d2s_unit_r2 (was unit_r2; renamed 2026-12-02 so that it does not clash with the input pad's unit_r2 in one hierarchy) for gf180mcuD, 6 V devices (port of IHP unit_r2, branch claude/c4-replica-bias, units.spice).
 * Shared unit cell of both pads and the replica bias (common rules, gf180 migration 2026-12-01):
 *   input pair pfet_06v0 W 20u L 1u 2 fingers, split tails (5 uA each), 150 kOhm of ppolyf_u_1k_6p0 between the
 *   sources, drawn as a chain of 4 segments sa -> n1 -> n2 -> n3 -> sb (as the IHP layout), body on vss.
 *   Ma / Mb in n-wells of their own on their sources (as IHP), no body effect.
 * Pins: x y gp gn vdd vss vbp. Device on gp drains to y, device on gn drains to x (x += f(gp - gn)).
 * Tails: pfet_06v0 W 20u L 4u 2 fingers (L 4 um: common rules / coordinator decision 2026-12-01, area; was L 6u). rl = segment length: 4 x 1u x 37.5u -> 4 x 38.7 kOhm (r_dw 14.8 nm) = 155 kOhm at 25 C, typical.
-.subckt unit_r2 x y gp gn vdd vss vbp rl=36.3u
+.subckt d2s_unit_r2 x y gp gn vdd vss vbp rl=36.3u
 XTa sa vbp vdd vdd pfet_06v0 w=20u l=4u nf=2
 XTb sb vbp vdd vdd pfet_06v0 w=20u l=4u nf=2
 XR3 sa n1 vss ppolyf_u_1k_6p0 r_width=1u r_length={rl}
@@ -16,7 +16,7 @@ XR1 n2 n3 vss ppolyf_u_1k_6p0 r_width=1u r_length={rl}
 XR0 n3 sb vss ppolyf_u_1k_6p0 r_width=1u r_length={rl}
 XMa y gp sa sa pfet_06v0 w=20u l=1u nf=2
 XMb x gn sb sb pfet_06v0 w=20u l=1u nf=2
-.ends unit_r2
+.ends d2s_unit_r2
 
 * SPDX-FileCopyrightText: 2026 Christoph Maier
 * SPDX-License-Identifier: Apache-2.0
@@ -59,7 +59,7 @@ XDC1 dc1 dc1 vss vss nfet_06v0 w=2u l=2u nf=1
 * SPDX-FileCopyrightText: 2026 Christoph Maier
 * SPDX-License-Identifier: Apache-2.0
 * d2s_mpdda_pd for gf180mcuD, 6 V devices: port of IHP d2s_mpdda_pd (branch claude/c4-replica-bias). The
-* Miller-compensated class-AB driver without its output stage: MP-DDA front end (4 x unit_r2), folded cascode,
+* Miller-compensated class-AB driver without its output stage: MP-DDA front end (4 x d2s_unit_r2), folded cascode,
 * class-AB control ABP / ABN with its copy FPL / FNL, the upper halves RP2 / RN2 of the class-AB diode stacks
 * (sources dabp / dabn on the replica legs RP1 / RN1 of the pad's output block), power-down switches.
 * With vfb tied to the pad: pad - vref = (vinp - vinn) / 2.
@@ -71,10 +71,10 @@ XDC1 dc1 dc1 vss vss nfet_06v0 w=2u l=2u nf=1
 *   shifter of macros/glue (session l1-logic-macros) fed by en_3v3; until it exists, an ideal behavioural one.
 .subckt d2s_mpdda_pd vdd vss vddo vsso vinp vinn vref vfb a b dabp dabn vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b en_hvd en_bd
 + wab_p=8u wab_n=4u wrp2=6.5u wrn2=3.25u lab=1u lcn=3u lcp=3u wcn=30u wcp=30u wnc=8u
-XA x y vinp vref vdd vss vbp unit_r2
-XB x y vref vinn vdd vss vbp unit_r2
-XC1 x y vref vfb vdd vss vbp unit_r2
-XC2 x y vref vfb vdd vss vbp unit_r2
+XA x y vinp vref vdd vss vbp d2s_unit_r2
+XB x y vref vinn vdd vss vbp d2s_unit_r2
+XC1 x y vref vfb vdd vss vbp d2s_unit_r2
+XC2 x y vref vfb vdd vss vbp d2s_unit_r2
 * fold sinks (6 x BN = 30 uA each) and fold cascodes; fingers as laid out (l1-nmos-arrays: SX / SY nf 8, CX / CY nf 4)
 XSX x vbn vss vss nfet_06v0 w=36u l=6u nf=8
 XSY y vbn vss vss nfet_06v0 w=36u l=6u nf=8
@@ -2490,7 +2490,11 @@ X_M27 VSS A a_28_440# VPW nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0
 *   XI1, XI2, XM1 .. XM10  level shifter en_3v3 -> en_hv (layout back-annotation l2-output-pad item 1, replaces the
 *        behavioural ls_ideal): two glue std_inv_2 on VDD, ground DVSS (ls_inn = not en_3v3, ls_inp = not ls_inn), then
 *        the circuit of glue level_shift_5v (cross-coupled pair, two-stage buffer) on the ring in 6 V devices at their
-*        minimum lengths; no static current in either state. XIEP / XIEN make the complement en_b on the ring
+*        minimum lengths; no static current in either state. Polarity (coordinator, 2026-12-02): the shifter's inputs are
+*        swapped (XM8 gate ls_inn, XM1 gate ls_inp), so its output is en_b, and XIEP / XIEN (sized as the shifter's output
+*        stage, 8 / 4 um nf 4) make en_hv from it. The cross-coupled pair comes up with ls_s1n high when the ring rises
+*        with VDD off (l1-logic-macros, glue README section 3); in this polarity that state means DISABLED
+*        (verification/sim/results/POWERUP_LS.md)
 *   XED  en_delay: delayed release of the output-gate clamps SA / SB (en_hvd, en_bd), see the subcircuit
 *   XPDE1, XPDE2 weak pull-down on en_3v3 (two diode-connected NMOS 0.5 x 50 um in series, about 1 uA from the slot's 3.3 V logic while enabled): the pad is disabled when
 *        en_3v3 is low or floating, whatever en_3v3_b does (slot interface, session g2-slot, 2026-12-01: en_3v3_b is
@@ -2521,16 +2525,16 @@ XD3N en_hvd en_bd dvss dvss nfet_06v0 w=1u l=0.7u nf=1
 
 XI1 VDD DVSS en_3v3 ls_inn std_inv_2
 XI2 VDD DVSS ls_inn ls_inp std_inv_2
-XM8 ls_net1 ls_inp DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
-XM1 ls_s1n ls_inn DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM8 ls_net1 ls_inn DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
+XM1 ls_s1n ls_inp DVSS DVSS nfet_06v0 w=8u l=0.7u nf=2
 XM10 ls_net1 ls_s1n DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
 XM9 ls_s1n ls_net1 DVDD DVDD pfet_06v0 w=2u l=0.55u nf=2
 XM4 ls_s2n ls_s1n DVDD DVDD pfet_06v0 w=4u l=0.55u nf=2
 XM3 ls_s2n ls_s1n DVSS DVSS nfet_06v0 w=2u l=0.7u nf=2
-XM2 en_hv ls_s2n DVDD DVDD pfet_06v0 w=8u l=0.55u nf=4
-XM5 en_hv ls_s2n DVSS DVSS nfet_06v0 w=4u l=0.7u nf=4
-XIEP en_b en_hv DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
-XIEN en_b en_hv DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
+XM2 en_b ls_s2n DVDD DVDD pfet_06v0 w=8u l=0.55u nf=4
+XM5 en_b ls_s2n DVSS DVSS nfet_06v0 w=4u l=0.7u nf=4
+XIEP en_hv en_b DVDD DVDD pfet_06v0 w=8u l=0.55u nf=4
+XIEN en_hv en_b DVSS DVSS nfet_06v0 w=4u l=0.7u nf=4
 XPDE1 en_3v3 en_3v3 pde DVSS nfet_06v0 w=0.5u l=50u nf=1
 XPDE2 pde en_3v3 DVSS DVSS nfet_06v0 w=0.5u l=50u nf=1
 Xt DVDD DVSS iref vbp vbn vbpc vbnc vabp vabn vcn2 en_hv en_b ni bias_tree_pd
@@ -2553,7 +2557,8 @@ XR1_Xdeg DVSS DVSS DVSS ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
 XR18_Xdeg DVSS DVSS DVSS ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
 XR19_Xdeg DVSS DVSS DVSS ppolyf_u_1k_6p0 r_width=1.000u r_length=36.300u
 XM0_Xsink DVSS vbn DVSS DVSS nfet_06v0 L=6u W=36u nf=8 m=1
-XM5_Xnab DVSS DVSS DVSS DVSS nfet_06v0 L=1u W=11.25u nf=4 m=1
+XM5_Xnab DVSS vabn DVSS DVSS nfet_06v0 L=1u W=7.25u nf=2 m=1
+XM6_Xnab DVSS vcn2 DVSS DVSS nfet_06v0 L=1u W=4u nf=2 m=1
 XM5_Xtree DVSS ni DVSS DVSS nfet_06v0 L=6u W=12u nf=8 m=1
 XTD0_Xptails DVDD vbp DVDD DVDD pfet_06v0 W=4u L=4u nf=4
 XTD1_Xptails DVDD vbp DVDD DVDD pfet_06v0 W=4u L=4u nf=4
