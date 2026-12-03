@@ -8,12 +8,16 @@
    "terminals": 4,
    "ok": true
   },
-  "oa5_b": {
-   "terminals": 1,
+  "XLLD_in_b": {
+   "terminals": 2,
+   "ok": true
+  },
+  "XLSB_in_b": {
+   "terminals": 2,
    "ok": true
   },
   "vss": {
-   "terminals": 50,
+   "terminals": 58,
    "ok": true
   },
   "vdd3": {
@@ -21,7 +25,7 @@
    "ok": true
   },
   "vdd5": {
-   "terminals": 18,
+   "terminals": 26,
    "ok": true
   },
   "XM_en_b": {
@@ -36,12 +40,32 @@
    "terminals": 5,
    "ok": true
   },
+  "bd5_b": {
+   "terminals": 4,
+   "ok": true
+  },
+  "ld5_b": {
+   "terminals": 4,
+   "ok": true
+  },
+  "lx5_b": {
+   "terminals": 4,
+   "ok": true
+  },
   "outn": {
    "terminals": 3,
    "ok": true
   },
   "outp": {
    "terminals": 3,
+   "ok": true
+  },
+  "rc5_b": {
+   "terminals": 4,
+   "ok": true
+  },
+  "sb5_b": {
+   "terminals": 4,
    "ok": true
   },
   "vinn": {
@@ -64,8 +88,8 @@
    "terminals": 3,
    "ok": true
   },
-  "bd5_b": {
-   "terminals": 3,
+  "bs5_b": {
+   "terminals": 2,
    "ok": true
   },
   "bus0": {
@@ -84,6 +108,10 @@
    "terminals": 2,
    "ok": true
   },
+  "en5_b": {
+   "terminals": 2,
+   "ok": true
+  },
   "en_3v3_b": {
    "terminals": 2,
    "ok": true
@@ -96,10 +124,6 @@
    "terminals": 3,
    "ok": true
   },
-  "ld5_b": {
-   "terminals": 3,
-   "ok": true
-  },
   "lx": {
    "terminals": 3,
    "ok": true
@@ -108,12 +132,12 @@
    "terminals": 3,
    "ok": true
   },
-  "lx5_b": {
+  "oa": {
    "terminals": 3,
    "ok": true
   },
-  "oa": {
-   "terminals": 3,
+  "oa5_b": {
+   "terminals": 2,
    "ok": true
   },
   "rc": {
@@ -121,10 +145,6 @@
    "ok": true
   },
   "rc5": {
-   "terminals": 3,
-   "ok": true
-  },
-  "rc5_b": {
    "terminals": 3,
    "ok": true
   },
@@ -136,19 +156,11 @@
    "terminals": 3,
    "ok": true
   },
-  "sb5_b": {
-   "terminals": 3,
-   "ok": true
-  },
   "XLBD_in_b": {
    "terminals": 2,
    "ok": true
   },
   "XLE_in_b": {
-   "terminals": 2,
-   "ok": true
-  },
-  "XLLD_in_b": {
    "terminals": 2,
    "ok": true
   },
@@ -161,10 +173,6 @@
    "ok": true
   },
   "XLRC_in_b": {
-   "terminals": 2,
-   "ok": true
-  },
-  "XLSB_in_b": {
    "terminals": 2,
    "ok": true
   },
@@ -212,10 +220,6 @@
    "terminals": 1,
    "ok": true
   },
-  "bs5_b": {
-   "terminals": 1,
-   "ok": true
-  },
   "d0": {
    "terminals": 1,
    "ok": true
@@ -241,10 +245,6 @@
    "ok": true
   },
   "d6": {
-   "terminals": 1,
-   "ok": true
-  },
-  "en5_b": {
    "terminals": 1,
    "ok": true
   },
@@ -282,46 +282,48 @@
  "order": [
   "XLS_in_b",
   "bs",
-  "oa5_b",
+  "XLLD_in_b",
+  "XLSB_in_b",
   "vss",
   "vdd3",
   "vdd5",
   "XM_en_b",
   "XM_valid",
   "XM_f_b",
+  "bd5_b",
+  "ld5_b",
+  "lx5_b",
   "outn",
   "outp",
+  "rc5_b",
+  "sb5_b",
   "vinn",
   "vinp",
   "XM_s_b",
   "bd",
   "bd5",
-  "bd5_b",
+  "bs5_b",
   "bus0",
   "bus1",
   "en",
   "en5",
+  "en5_b",
   "en_3v3_b",
   "ld",
   "ld5",
-  "ld5_b",
   "lx",
   "lx5",
-  "lx5_b",
   "oa",
+  "oa5_b",
   "rc",
   "rc5",
-  "rc5_b",
   "sb",
   "sb5",
-  "sb5_b",
   "XLBD_in_b",
   "XLE_in_b",
-  "XLLD_in_b",
   "XLLX_in_b",
   "XLO_in_b",
   "XLRC_in_b",
-  "XLSB_in_b",
   "XM_b_b",
   "XM_d3_b",
   "XM_m",
@@ -333,7 +335,6 @@
   "XM_x",
   "XM_x_b",
   "bs5",
-  "bs5_b",
   "d0",
   "d1",
   "d2",
@@ -341,7 +342,6 @@
   "d4",
   "d5",
   "d6",
-  "en5_b",
   "en_3v3",
   "enable",
   "oa5",
@@ -352,8 +352,7 @@
  ],
  "vss_per_strip": [],
  "ports": {
-  "oa5_b": 540.05,
-  "vss": 685.65,
+  "vss": 681.45,
   "vdd3": [
    "right",
    38.15
@@ -361,11 +360,11 @@
   "vdd5": 676.55,
   "outn": [
    "left",
-   45.15
+   47.25
   ],
   "outp": [
    "left",
-   47.25
+   47.95
   ],
   "vinn": [
    "left",
@@ -375,53 +374,54 @@
    "left",
    37.45
   ],
+  "bs5_b": 615.65,
   "bus0": [
    "right",
-   47.25
+   33.25
   ],
   "bus1": [
    "right",
-   39.55
+   47.25
   ],
-  "en5": 350.35,
+  "en5": 365.05,
+  "en5_b": 362.25,
   "en_3v3_b": [
    "left",
    42.35
   ],
+  "oa5_b": 540.05,
   "bs5": 614.95,
-  "bs5_b": 617.05,
   "d0": [
    "right",
-   58.45
+   57.75
   ],
   "d1": [
    "right",
-   59.15
+   48.65
   ],
   "d2": [
    "right",
-   55.65
+   58.45
   ],
   "d3": [
    "right",
-   47.95
+   45.85
   ],
   "d4": [
    "right",
-   46.55
+   59.15
   ],
   "d5": [
    "right",
-   56.35
+   59.85
   ],
   "d6": [
    "right",
-   59.85
+   45.15
   ],
-  "en5_b": 397.25,
   "en_3v3": [
    "left",
-   43.75
+   45.15
   ],
   "enable": [
    "right",
@@ -430,16 +430,16 @@
   "oa5": 540.75,
   "vcm_pad": [
    "left",
-   34.65
+   33.95
   ],
   "vcm_rb": 240.45,
   "vref_pad": [
    "left",
-   33.95
+   33.25
   ],
   "vref_rb": 241.15
  },
- "time_s": 207.0,
+ "time_s": 174.2,
  "instances": {
   "XH1": {
    "cell": "hv_inv_1",
@@ -502,7 +502,7 @@
    "y": 40.0
   },
   "XLLD_XL": {
-   "cell": "ls_up_fs",
+   "cell": "level_shift_5v",
    "x": 225.0,
    "y": 6.0
   },
@@ -511,8 +511,13 @@
    "x": 218.0,
    "y": 12.0
   },
+  "XLLD_XO": {
+   "cell": "hv_inv_1",
+   "x": 237.75,
+   "y": 10.0
+  },
   "XLLX_XL": {
-   "cell": "ls_up_fs",
+   "cell": "level_shift_5v",
    "x": 350.0,
    "y": 6.0
   },
@@ -521,8 +526,13 @@
    "x": 343.0,
    "y": 12.0
   },
+  "XLLX_XO": {
+   "cell": "hv_inv_1",
+   "x": 362.75,
+   "y": 10.0
+  },
   "XLSB_XL": {
-   "cell": "ls_up_fs",
+   "cell": "level_shift_5v",
    "x": 475.0,
    "y": 6.0
   },
@@ -531,8 +541,13 @@
    "x": 468.0,
    "y": 12.0
   },
+  "XLSB_XO": {
+   "cell": "hv_inv_1",
+   "x": 487.75,
+   "y": 10.0
+  },
   "XLBD_XL": {
-   "cell": "ls_up_fs",
+   "cell": "level_shift_5v",
    "x": 600.0,
    "y": 6.0
   },
@@ -541,8 +556,13 @@
    "x": 593.0,
    "y": 12.0
   },
+  "XLBD_XO": {
+   "cell": "hv_inv_1",
+   "x": 612.75,
+   "y": 10.0
+  },
   "XLRC_XL": {
-   "cell": "ls_up_fs",
+   "cell": "level_shift_5v",
    "x": 225.0,
    "y": 50.0
   },
@@ -551,8 +571,13 @@
    "x": 218.0,
    "y": 56.0
   },
+  "XLRC_XO": {
+   "cell": "hv_inv_1",
+   "x": 237.75,
+   "y": 54.0
+  },
   "XLE_XL": {
-   "cell": "ls_up_fs",
+   "cell": "level_shift_5v",
    "x": 350.0,
    "y": 50.0
   },
@@ -561,8 +586,13 @@
    "x": 343.0,
    "y": 56.0
   },
+  "XLE_XO": {
+   "cell": "hv_inv_1",
+   "x": 362.75,
+   "y": 54.0
+  },
   "XLO_XL": {
-   "cell": "ls_up_fs",
+   "cell": "level_shift_5v",
    "x": 475.0,
    "y": 50.0
   },
@@ -571,8 +601,13 @@
    "x": 468.0,
    "y": 56.0
   },
+  "XLO_XO": {
+   "cell": "hv_inv_1",
+   "x": 487.75,
+   "y": 54.0
+  },
   "XLS_XL": {
-   "cell": "ls_up_fs",
+   "cell": "level_shift_5v",
    "x": 600.0,
    "y": 50.0
   },
@@ -580,6 +615,11 @@
    "cell": "std_inv_2",
    "x": 593.0,
    "y": 56.0
+  },
+  "XLS_XO": {
+   "cell": "hv_inv_1",
+   "x": 612.75,
+   "y": 54.0
   },
   "XM_XI3": {
    "cell": "std_inv_2",

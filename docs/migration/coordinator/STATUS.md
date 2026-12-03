@@ -244,3 +244,22 @@ Waiting for the owner: (1) go-ahead stock pads + compact re-layout, (2) CDM up-d
 | s16_bg | owner request in progress (l2-slot, l1-pmos-arrays, l1-nmos-arrays): common-gate transistors side by side with abutted gates |
 | Harness run 7 | aborted (wide-pad flow abandoned) |
 | Owner decisions open | pad strategy; level shifter; vcm; replica Ib; control currents; output offset sigma; disabled-pad overstress |
+
+**2026-12-02 19:15 UTC.** Owner: readable xschem sheets for the slot (g2-slot), input pad (g2-input-pad), output pad
+(g2-output-pad), plus the project top schematic `schematic/xschem/gf180_cm_ip__single2diff2single.sch` and
+testbenches in `testbenches/xschem/` (g2-slot, after its block sheets). Top-cell name conflict (CLAUDE.md section 1:
+`gf180_cm_ip__single2diff2single` vs harness `slot_16`): resolved by the owner by copying to the hand-over repository.
+l2-slot and l1-pmos-arrays on hold for the owner's review of the l1 arrays.
+
+**2026-12-02 23:20 UTC.** Harness run 8 (h-harness): fork `absorb-fill10-example` (cd187f2 = Tim's 1 Dec main +
+`absorb=`), real pads and slot 16 (migration 457c21d), up to gds-final; drc-final and lvs-top not run.
+
+| Result | State |
+| --- | --- |
+| gds-prefill, gds-final | rc 0; slot_16 and both pads flattened XOR 0 vs package |
+| Pad core pins to slot_16 | **all 13 open**: Tim's `gen_padframe.tcl` labels only the bond pad of a custom pad (run 7: all 13 connected) |
+| `setup_custom.sh` | drops LEF ORIGIN (pads 40 um off); rerun without pad LEFs is the result, pass 1 archived |
+| Fork branches (pushed from bundles, no force) | `chipalooza_artifacts_run8` 817b700, `custom_padframe_run8_tree` 7d1b48a, `chipalooza_logs` adffb42..cadc70d |
+| Tag | owner: `chipalooza_logs_run8_final_20261202T2310` on cadc70d |
+
+Full table: `sudelbuecher/logs/migration/h-harness/outputs/RUN8_RESULTS.md` on `sudel_buecher`.

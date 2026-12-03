@@ -1,13 +1,5 @@
 reference: macros/s16_ctrl/netlist/lvs/s16_ctrl.cdl
-source: macros/s16_ctrl/netlist/source/s16_ctrl.spice, macros/glue/std_inv_2/netlist/schematic/std_inv_2_klayout.cdl, macros/glue/std_nand2_2/netlist/schematic/std_nand2_2_klayout.cdl, macros/glue/std_nor2_2/netlist/schematic/std_nor2_2_klayout.cdl, macros/glue/ls_up_fs/netlist/schematic/ls_up_fs_klayout.cdl, macros/glue/xgate/netlist/schematic/xgate_klayout.cdl, macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_klayout.cdl at origin/migration (8334122)
-ref: dummy pfet_06v0 MXLE_XL_CX (vdd5 XLE_XL/x vdd5 vdd5)
-ref: dummy pfet_06v0 MXLO_XL_CX (vdd5 XLO_XL/x vdd5 vdd5)
-ref: dummy pfet_06v0 MXLS_XL_CX (vdd5 XLS_XL/x vdd5 vdd5)
-ref: dummy pfet_06v0 MXLLD_XL_CX (vdd5 XLLD_XL/x vdd5 vdd5)
-ref: dummy pfet_06v0 MXLLX_XL_CX (vdd5 XLLX_XL/x vdd5 vdd5)
-ref: dummy pfet_06v0 MXLSB_XL_CX (vdd5 XLSB_XL/x vdd5 vdd5)
-ref: dummy pfet_06v0 MXLBD_XL_CX (vdd5 XLBD_XL/x vdd5 vdd5)
-ref: dummy pfet_06v0 MXLRC_XL_CX (vdd5 XLRC_XL/x vdd5 vdd5)
+source: macros/s16_ctrl/netlist/source/s16_ctrl.spice, macros/glue/std_inv_2/netlist/schematic/std_inv_2_klayout.cdl, macros/glue/std_nand2_2/netlist/schematic/std_nand2_2_klayout.cdl, macros/glue/std_nor2_2/netlist/schematic/std_nor2_2_klayout.cdl, macros/glue/ls_up_fs/netlist/schematic/ls_up_fs_klayout.cdl, macros/glue/level_shift_5v/netlist/schematic/level_shift_5v_klayout.cdl, macros/glue/xgate/netlist/schematic/xgate_klayout.cdl, macros/glue/hv_inv_1/netlist/schematic/hv_inv_1_klayout.cdl at origin/migration (2475ada6)
 ref: merged 2 parallel pfet_03v3 (vdd3 d3 XM_d3_b vdd3)
 ref: merged 2 parallel nfet_03v3 (XM_d3_b d3 vss vss)
 ref: merged 2 parallel pfet_03v3 (vdd3 enable XM_en_b vdd3)
@@ -98,17 +90,9 @@ ref: merged 2 parallel pfet_03v3 (vdd3 bd XLBD_in_b vdd3)
 ref: merged 2 parallel nfet_03v3 (XLBD_in_b bd vss vss)
 ref: merged 2 parallel pfet_03v3 (vdd3 rc XLRC_in_b vdd3)
 ref: merged 2 parallel nfet_03v3 (XLRC_in_b rc vss vss)
-ref: 364 devices flat, 266 after reduction, 29 ports; by type {'pfet_03v3': 45, 'nfet_03v3': 45, 'nfet_06v0': 40, 'pfet_06v0': 112, 'pfet_05v0': 12, 'nfet_05v0': 12}
+ref: 284 devices flat, 194 after reduction, 29 ports; by type {'pfet_03v3': 45, 'nfet_03v3': 45, 'nfet_05v0': 52, 'pfet_05v0': 52}
 src: 0 V join Vbg5: en5 = bg5
 src: 0 V join Vbg5b: en5_b = bg5_b
-src: dummy pfet_06v0 XLE/XL/MCX (vdd5 XLE/XL/x vdd5 vdd5)
-src: dummy pfet_06v0 XLO/XL/MCX (vdd5 XLO/XL/x vdd5 vdd5)
-src: dummy pfet_06v0 XLS/XL/MCX (vdd5 XLS/XL/x vdd5 vdd5)
-src: dummy pfet_06v0 XLLD/XL/MCX (vdd5 XLLD/XL/x vdd5 vdd5)
-src: dummy pfet_06v0 XLLX/XL/MCX (vdd5 XLLX/XL/x vdd5 vdd5)
-src: dummy pfet_06v0 XLSB/XL/MCX (vdd5 XLSB/XL/x vdd5 vdd5)
-src: dummy pfet_06v0 XLBD/XL/MCX (vdd5 XLBD/XL/x vdd5 vdd5)
-src: dummy pfet_06v0 XLRC/XL/MCX (vdd5 XLRC/XL/x vdd5 vdd5)
 src: merged 2 parallel pfet_03v3 (vdd3 d3 XM/d3_b vdd3)
 src: merged 2 parallel nfet_03v3 (XM/d3_b d3 vss vss)
 src: merged 2 parallel pfet_03v3 (vdd3 enable XM/en_b vdd3)
@@ -199,6 +183,6 @@ src: merged 2 parallel pfet_03v3 (vdd3 bd XLBD/in_b vdd3)
 src: merged 2 parallel nfet_03v3 (XLBD/in_b bd vss vss)
 src: merged 2 parallel pfet_03v3 (vdd3 rc XLRC/in_b vdd3)
 src: merged 2 parallel nfet_03v3 (XLRC/in_b rc vss vss)
-src: 364 devices flat, 266 after reduction, 29 ports; by type {'pfet_03v3': 45, 'nfet_03v3': 45, 'nfet_06v0': 40, 'pfet_06v0': 112, 'pfet_05v0': 12, 'nfet_05v0': 12}
+src: 284 devices flat, 194 after reduction, 29 ports; by type {'pfet_03v3': 45, 'nfet_03v3': 45, 'nfet_05v0': 52, 'pfet_05v0': 52}
 netgen: Final result: Circuits match uniquely.
 EQUIV: MATCH

@@ -5,9 +5,9 @@ import os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(__file__))
 from gen_slot16_sheet import ROOT, read_lines, instances
 NET = f"{ROOT}/macros/s16_ctrl/netlist/source/s16_ctrl.spice"
-d = f"{ROOT}/macros/slot_16/schematic/xschem"; out = tempfile.mkdtemp()
+d = f"{ROOT}/macros/s16_ctrl/schematic/xschem"; out = tempfile.mkdtemp()
 env = dict(os.environ, PDK_ROOT=os.environ.get("PDK_ROOT", "/foss/pdks"), PDK="gf180mcuD")
-r = subprocess.run(["xschem", "-n", "-s", "-q", "-x", "--rcfile", f"{d}/xschemrc", "-o", out, f"{d}/s16_ctrl.sch"],
+r = subprocess.run(["xschem", "-n", "-s", "-q", "-x", "--rcfile", f"{ROOT}/macros/slot_16/schematic/xschem/xschemrc", "-o", out, f"{d}/s16_ctrl.sch"],
                    cwd=d, env=env, capture_output=True, text=True, timeout=120)
 lines = read_lines(f"{out}/s16_ctrl.spice")
 blocks, cur = {"s16_ctrl": {}}, "s16_ctrl"

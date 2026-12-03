@@ -1,0 +1,54 @@
+# l2-slot: s16_core re-partition and layout from the drawn schematics
+
+Owner, 2026-12-03: the `s16_core` layout is a mess. First partition it and correlate it to the existing schematic
+macros, then lay it out. Schematic is master (COMMON_RULES section 2).
+
+## State found by the coordinator
+
+`macros/s16_core/layout/klayout/s16_core.gds` is one flat cell built by `scripts/l2_slot/s16_core.py` from
+`macros/s16_core/netlist/source/s16_core.spice`, a flat netlist older than the drawn sheets.
+
+| Drawn macro (sheet) | Devices in s16_core | Only in the sheet |
+| --- | --- | --- |
+| `oa_core_pd` | all 17 | none |
+| `bias_dist_pd` | PO0..2, POC0..2, PS0..2, SPU, TSN, TSP | PB0..2, PBC0..2, PBV, PBCV; sheet has en0_b, en1_b, en2_b, layout one en5_b |
+| `pad_ref_rb` (bias_tree_rb, vcm_rb, vref_s2d_rb, bypass_rb) | BA BB BD BM BNC BP BT CB NBP NI PBNC SF TDN TGN TGP F | CBM CBR MDM MDPBN MDT MDTN6 MDTN7 SPD |
+| none of the three | DFLD DNBD DNPR DNRB DOAE DOAP0 DTL DTRI SPDC SPDR SPG (SPG is in `bg_core_pd`) | |
+
+## Phase 1: partition (report, no layout)
+
+1. One table per drawn macro: sheet instance, its device in s16_core (or "missing"), W/L/nf in both, nets in both.
+2. List every s16_core device not in a sheet (dummies, renamed switches) and every port difference.
+3. Proposed cell hierarchy: one layout cell per drawn macro (sub-sheets of `pad_ref_rb` as cells where useful),
+   placement inside the current s16_core footprint under the art (FLOORPLAN.md section 2).
+4. MOSFET primitive inventory (owner, 2026-12-03: the blocks are re-laid out starting from the MOSFET primitives):
+   per drawn macro, the matched groups (mirrors, pairs, cascodes, switches, dummies) with W, L, nf, m and the
+   matching or abutment each needs; for each group the existing cell in `macros/nmos_primitives` or
+   `macros/l1_pmos_primitives` that fits, or "new cell needed" with its parameters.
+5. Primitive-to-schematic map (owner, 2026-12-03), human readable, for every sheet under `slot_16.sch`
+   (oa_core_pd, bg_core_pd, bias_dist_pd, pad_ref_rb and its sub-sheets, s16_ctrl, s16_ls5, s16_mode):
+   - table per primitive cell: cell name, library folder, sheet file, instance names, xschem position (x, y of
+     each instance), finger/row index inside the primitive;
+   - one image per sheet (`render/<sheet>_prims.svg` and `.png`, from xschem's own export) with every MOSFET
+     instance boxed and labelled with its primitive cell; primitive devices with no instance on the sheet
+     (dummies) listed under the image;
+   - netlist the sheets once more and state 0 mismatches, so the map refers to the sheets as they are on
+     `migration` (owner hand edits included).
+6. Push `docs/migration/l2-slot/S16_CORE_PARTITION.md` on `claude/l2-slot`, report to the coordinator.
+
+Dummies or devices the layout needs that are not in a sheet: list them for the owner; do not edit the sheets.
+
+## Phase 2: MOSFET primitives (after the coordinator accepts phase 1)
+
+New or changed primitive cells from the phase 1 inventory: NMOS by l1-nmos-arrays, PMOS by l1-pmos-arrays (on hold
+until the owner lifts it). Each primitive: KLayout DRC 0, LVS match against its own netlist, Magic DRC 0.
+
+## Phase 3: blocks from the primitives (l2-slot)
+
+1. One cell per drawn macro, built only from phase 2 primitives plus routing (no flat generator); reference netlist exported from its xschem sheet; KLayout DRC 0, LVS match, Magic DRC
+   0, netgen match, negative test (one device changed must fail).
+2. Assemble them as the s16_core block in `slot_16`; slot-level LVS against the slot_16 sheet's netlist; box check.
+3. The old flat cell stays in git history; replace it on the branch, do not delete the builder outputs others use
+   until the new block is accepted.
+
+s16_bg stays on hold (owner's l1 array review). No harness changes.

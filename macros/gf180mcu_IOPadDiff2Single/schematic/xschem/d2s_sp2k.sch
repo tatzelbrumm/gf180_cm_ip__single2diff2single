@@ -4,25 +4,23 @@ K {}
 V {}
 S {}
 E {}
-C {devices/opin.sym} 0 -300 0 0 {name=p0 lab=core}
-C {devices/iopin.sym} 0 -270 0 0 {name=p1 lab=vdd}
-C {devices/iopin.sym} 0 -240 0 0 {name=p2 lab=vss}
-C {devices/iopin.sym} 0 -210 0 0 {name=p3 lab=pad}
-C {symbols/ppolyf_u_1k_6p0.sym} 300 -240 0 0 {name=R0 W=2u L=4u model=ppolyf_u_1k_6p0 spiceprefix=X m=1}
-N 300 -210 340 -210 {lab=pad}
-C {devices/lab_pin.sym} 340 -210 0 1 {name=l12 sig_type=std_logic lab=pad}
-N 300 -270 340 -270 {lab=core}
-C {devices/lab_pin.sym} 340 -270 0 1 {name=l14 sig_type=std_logic lab=core}
-N 280 -240 240 -240 {lab=vss}
-C {devices/lab_pin.sym} 240 -240 0 0 {name=l16 sig_type=std_logic lab=vss}
-C {symbols/diode_nd2ps_06v0.sym} 600 -240 0 0 {name=D1 model=diode_nd2ps_06v0 r_w=1u r_l=2u m=1}
-N 600 -270 640 -270 {lab=vss}
-C {devices/lab_pin.sym} 640 -270 0 1 {name=l19 sig_type=std_logic lab=vss}
-N 600 -210 640 -210 {lab=core}
-C {devices/lab_pin.sym} 640 -210 0 1 {name=l21 sig_type=std_logic lab=core}
-C {symbols/diode_pd2nw_06v0.sym} 900 -240 0 0 {name=D0 model=diode_pd2nw_06v0 r_w=1u r_l=2u m=1}
-N 900 -270 940 -270 {lab=core}
-C {devices/lab_pin.sym} 940 -270 0 1 {name=l24 sig_type=std_logic lab=core}
-N 900 -210 940 -210 {lab=vdd}
-C {devices/lab_pin.sym} 940 -210 0 1 {name=l26 sig_type=std_logic lab=vdd}
-T {d2s_sp2k (gf180mcuD, 6 V devices): drawn from netlist/source/gf180mcu_IOPadDiff2Single.spice by scripts/gen_sheets.py, DRAFT style (labels on every terminal); connectivity checked by scripts/check_sheets.py} 0 -420 0 0 0.35 0.35 {}
+T {d2s_sp2k: 2 kOhm protection stage in front of CMA / CMB (2 instances)} 0 -475 0 0 0.45 0.45 {}
+T {XR0 ppolyf_u_1k_6p0 2u x 4u (body on vss = DVSS: the p-substrate, layout back-annotation item 2);} 0 -430 0 0 0.25 0.25 {}
+T {D0 diode_pd2nw_06v0 core -> vdd, D1 diode_nd2ps_06v0 vss -> core (2 um x 1 um each).} 0 -405 0 0 0.25 0.25 {}
+T {Netlist reference: ../../netlist/source/gf180mcu_IOPadDiff2Single.spice (.subckt d2s_sp2k); placement after the IHP sheet of the same cell.} 0 -380 0 0 0.25 0.25 {}
+C {devices/iopin.sym} 560 -100 0 0 {name=p1 lab=core}
+C {devices/iopin.sym} 60 -300 0 1 {name=p2 lab=vdd}
+C {devices/iopin.sym} 60 100 0 1 {name=p3 lab=vss}
+C {devices/iopin.sym} 60 -100 0 1 {name=p4 lab=pad}
+N 60 -300 360 -300 {lab=vdd}
+N 60 100 360 100 {lab=vss}
+C {symbols/ppolyf_u_1k_6p0.sym} 220 -100 1 1 {name=R0 W=2u L=4u model=ppolyf_u_1k_6p0 spiceprefix=X m=1}
+N 60 -100 190 -100 {lab=pad}
+N 250 -100 560 -100 {lab=core}
+N 220 -80 220 100 {lab=vss}
+C {symbols/diode_pd2nw_06v0.sym} 360 -200 2 0 {name=D0 model=diode_pd2nw_06v0 r_w=1u r_l=2u m=1}
+N 360 -230 360 -300 {lab=vdd}
+N 360 -170 360 -100 {lab=core}
+C {symbols/diode_nd2ps_06v0.sym} 360 0 2 0 {name=D1 model=diode_nd2ps_06v0 r_w=1u r_l=2u m=1}
+N 360 -30 360 -100 {lab=core}
+N 360 30 360 100 {lab=vss}

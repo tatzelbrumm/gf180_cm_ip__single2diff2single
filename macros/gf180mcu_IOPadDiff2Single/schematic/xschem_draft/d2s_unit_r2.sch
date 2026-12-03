@@ -75,4 +75,4 @@ N 920 -70 960 -70 {lab=sb}
 C {devices/lab_pin.sym} 960 -70 0 1 {name=l74 sig_type=std_logic lab=sb}
 N 920 -40 960 -40 {lab=sb}
 C {devices/lab_pin.sym} 960 -40 0 1 {name=l76 sig_type=std_logic lab=sb}
-T {unit_r2 (gf180mcuD, 6 V devices): drawn from netlist/source/units.spice by scripts/gen_sheets.py, DRAFT style (labels on every terminal); connectivity checked by scripts/check_sheets.py} 0 -420 0 0 0.35 0.35 {}
+T {d2s_unit_r2 (gf180mcuD, 6 V devices): drawn from netlist/source/units.spice by scripts/gen_sheets.py, DRAFT style (labels on every terminal); connectivity checked by scripts/check_sheets.py} 0 -420 0 0 0.35 0.35 {}
