@@ -426,9 +426,9 @@ MXT10_3 vref_rb rc5 vref_pad vss nfet_05v0 L=0.60u W=2.0u nf=1
 MXT10_4 vref_rb rc5_b vref_pad vdd5 pfet_05v0 L=0.50u W=2.0u nf=1
 .ends s16_ctrl
 
-* slot_16: slot-level LVS reference from g2-slot's sheet (macros/slot_16/netlist/source/slot_16.spice at 6d458b1e), written by scripts/l2_slot/p3slotroute.py; joined nets: {'en_3v3': 's16_an_1_en_3v3', 'en_3v3_b': 's16_an_1_en_3v3_b', 'vcm': 's16_an_0_vcm', 's16_an_1_vref': 's16_an_0_vcm', 'vref': 's16_an_0_vref', 'bg5': 'en5', 'bg5_b': 'en5_b', 'vss_3v3': 'vss_5v0'}
-.subckt slot_16 vdd_3v3 vss_5v0 vdd_5v0 enable dig_in0 dig_in1 dig_in2 dig_in3 dig_in4 dig_in5 dig_in6 analog_bus0 analog_bus1 analog_bus2 analog_bus3 s16_an_0_outp s16_an_0_outn s16_an_0_vcm s16_an_0_vref s16_an_0_vbp s16_an_0_x s16_an_0_y s16_an_1_vinp s16_an_1_vinn s16_an_1_iref s16_an_1_en_3v3 s16_an_1_en_3v3_b dig_out0 dig_out1 dig_out2 dig_out3 dig_out4 dig_out5 dig_out6 dig_out7 dig_out8 dig_out9 dig_out10 dig_out11
-XC vdd_3v3 vdd_5v0 vss_5v0 enable dig_in0 dig_in1 dig_in2 dig_in3 dig_in4 dig_in5 dig_in6 s16_an_1_en_3v3 s16_an_1_en_3v3_b en5 en5_b oa5 oa5_b bs5 bs5_b s16_an_0_outp s16_an_0_outn s16_an_1_vinp s16_an_1_vinn bus0_i bus1_i vcm_rb vref_rb s16_an_0_vcm s16_an_0_vref s16_ctrl
+* slot_16: slot-level LVS reference from g2-slot's sheet (macros/slot_16/netlist/source/slot_16.spice at 6d458b1e), written by scripts/l2_slot/p3slotroute.py; joined nets: {'en_3v3': 's16_an_1_en_3v3', 'en_3v3_b': 's16_an_1_en_3v3_b', 'vcm': 's16_an_0_vcm', 's16_an_1_vref': 's16_an_0_vcm', 'vref': 's16_an_0_vref', 'bg5': 'en5', 'bg5_b': 'en5_b', 'vss_3v3': 'vss_5v0', 'dig_out0': 'dig_out[0]', 'dig_out1': 'dig_out[1]', 'dig_out2': 'dig_out[2]', 'dig_out3': 'dig_out[3]', 'dig_out4': 'dig_out[4]', 'dig_out5': 'dig_out[5]', 'dig_out6': 'dig_out[6]', 'dig_out7': 'dig_out[7]', 'dig_out8': 'dig_out[8]', 'dig_out9': 'dig_out[9]', 'dig_out10': 'dig_out[10]', 'dig_out11': 'dig_out[11]', 'dig_in0': 'dig_in[0]', 'dig_in1': 'dig_in[1]', 'dig_in2': 'dig_in[2]', 'dig_in3': 'dig_in[3]', 'dig_in4': 'dig_in[4]', 'dig_in5': 'dig_in[5]', 'dig_in6': 'dig_in[6]'}
+.subckt slot_16 vdd_3v3 vss_5v0 vdd_5v0 enable dig_in[0] dig_in[1] dig_in[2] dig_in[3] dig_in[4] dig_in[5] dig_in[6] analog_bus0 analog_bus1 analog_bus2 analog_bus3 s16_an_0_outp s16_an_0_outn s16_an_0_vcm s16_an_0_vref s16_an_0_vbp s16_an_0_x s16_an_0_y s16_an_1_vinp s16_an_1_vinn s16_an_1_iref s16_an_1_en_3v3 s16_an_1_en_3v3_b dig_out[0] dig_out[1] dig_out[2] dig_out[3] dig_out[4] dig_out[5] dig_out[6] dig_out[7] dig_out[8] dig_out[9] dig_out[10] dig_out[11]
+XC vdd_3v3 vdd_5v0 vss_5v0 enable dig_in[0] dig_in[1] dig_in[2] dig_in[3] dig_in[4] dig_in[5] dig_in[6] s16_an_1_en_3v3 s16_an_1_en_3v3_b en5 en5_b oa5 oa5_b bs5 bs5_b s16_an_0_outp s16_an_0_outn s16_an_1_vinp s16_an_1_vinn bus0_i bus1_i vcm_rb vref_rb s16_an_0_vcm s16_an_0_vref s16_ctrl
 XOA vdd_5v0 vss_5v0 vpg_oa vpc_oa oa5 oa5_b oa_core_pd
 XBG vdd_5v0 vss_5v0 vpg_bg vpc_bg en5 en5_b bg_core_pd
 XD vdd_5v0 vss_5v0 vpg_oa vpc_oa vpg_bg vpc_bg irb s2d_iref s16_an_1_iref ivcm en5_b en5_b en5_b bs5 bs5_b bias_dist_pd
@@ -444,18 +444,18 @@ RRR0 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=50u
 RRR1 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=50u
 RRR6 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=50u
 RRR7 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 W=1u L=50u
-MDO0 dig_out0 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
-MDO1 dig_out1 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
-MDO2 dig_out2 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
-MDO3 dig_out3 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
-MDO4 dig_out4 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
-MDO5 dig_out5 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
-MDO6 dig_out6 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
-MDO7 dig_out7 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
-MDO8 dig_out8 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
-MDO9 dig_out9 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
-MDO10 dig_out10 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
-MDO11 dig_out11 vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO0 dig_out[0] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO1 dig_out[1] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO2 dig_out[2] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO3 dig_out[3] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO4 dig_out[4] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO5 dig_out[5] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO6 dig_out[6] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO7 dig_out[7] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO8 dig_out[8] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO9 dig_out[9] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO10 dig_out[10] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
+MDO11 dig_out[11] vdd_3v3 vss_5v0 vss_5v0 nfet_06v0 W=1u L=0.7u nf=1
 .ends slot_16
 
 * LVS reference of the wide input pad layout (build_pad_wide.py), session l2-input-pad.

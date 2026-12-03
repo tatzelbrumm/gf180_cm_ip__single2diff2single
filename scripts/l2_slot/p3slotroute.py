@@ -366,7 +366,9 @@ def check_pad_stubs(final):
 # LVS names: each joined group of the sheet is one net in the layout, named by its slot port where it has one; vss_3v3
 # and vss_5v0 meet in the substrate (the harness joins them outside the slot too)
 RN = {"en_3v3": "s16_an_1_en_3v3", "en_3v3_b": "s16_an_1_en_3v3_b", "vcm": "s16_an_0_vcm", "s16_an_1_vref": "s16_an_0_vcm",
-      "vref": "s16_an_0_vref", "bg5": "en5", "bg5_b": "en5_b", "vss_3v3": "vss_5v0"}
+      "vref": "s16_an_0_vref", "bg5": "en5", "bg5_b": "en5_b", "vss_3v3": "vss_5v0",
+      # the harness pins' names in the wrapper (dig_out[k], dig_in[k]); the sheet writes dig_outk, dig_ink
+      **{f"dig_out{k}": f"dig_out[{k}]" for k in range(12)}, **{f"dig_in{k}": f"dig_in[{k}]" for k in range(7)}}
 BLOCK_CELLS = ["s16_ctrl", "pad_ref_rb", "bias_dist_pd", "oa_core_pd", "bg_core_pd"]
 
 
@@ -445,6 +447,21 @@ def refs(sheets, d):
     return out
 
 
+def port_check(lvsdb):
+    """every top-level port of the reference names a net of the layout's top cell (its labels; case-insensitive); a
+    net may carry several names joined by commas (two labels on one net). Without the deck's port check the layout's
+    top circuit has no pins, so the labelled nets are used"""
+    l = db.LayoutVsSchematic()
+    l.read(lvsdb)
+    rt = l.reference.circuit_by_name("SLOT_16")
+    lt = l.netlist().circuit_by_name("slot_16")
+    lay = [n.name for n in lt.each_net() if n.name]
+    names = {n.lower() for p in lay for n in p.split(",")}
+    missing = [p.name() for p in rt.each_pin() if p.name().lower() not in names]
+    return dict(ok=not missing, missing=missing, reference=rt.pin_count(), layout_named_nets=len(lay),
+                joined=[p for p in lay if "," in p])
+
+
 def check(sheets):
     import shutil
     import subprocess
@@ -457,9 +474,15 @@ def check(sheets):
     shutil.rmtree(vd, ignore_errors=True)
     n, per, rep = l1_checks.drc(gds, "slot_16", os.path.join(vd, "drc"))
     print(f"slot_16: KLayout DRC {n} {per or ''}", flush=True)
-    ok, log = l1_checks.lvs(gds, "slot_16", r["cdl"], os.path.join(vd, "lvs"))
-    print(f"slot_16: KLayout LVS {'match' if ok else 'MISMATCH'}", flush=True)
-    nok, nlog = l1_checks.lvs(gds, "slot_16", r["neg"], os.path.join(vd, "lvs_negative"))
+    # the deck's own port check (flag_missing_ports) compares names one to one; a layout net that carries two
+    # wrapper labels (the sheet's joins: s16_an_0_vcm + s16_an_1_vref, vss_3v3 + vss_5v0) is named "a,b" and fails
+    # it although the compare matches. So: the compare without it, then the ports checked here (each reference port
+    # is a layout pin name, or one of the names of a joined pin)
+    ok, log = l1_checks.lvs(gds, "slot_16", r["cdl"], os.path.join(vd, "lvs"), check_ports=False)
+    ports = port_check(os.path.join(vd, "lvs", "slot_16.lvsdb"))
+    print(f"slot_16: KLayout LVS {'match' if ok else 'MISMATCH'}; ports {ports['ok']} (joined: {ports['joined']})",
+          flush=True)
+    nok, nlog = l1_checks.lvs(gds, "slot_16", r["neg"], os.path.join(vd, "lvs_negative"), check_ports=False)
     mn, mok, mrpt, mout = l1_checks.magic_netgen(gds, "slot_16", r["spice"], os.path.join(vd, "magic"))
     lu = subprocess.run([sys.executable, os.path.join(HERE, "lu_check.py"), "--per-well", gds], capture_output=True,
                         text=True).stdout.strip()
@@ -471,6 +494,7 @@ def check(sheets):
     res = dict(block="slot_16", sheets_commit=r["rev"], drc=n, drc_per=per, drc_report=rel(rep), lvs=ok,
                lvs_log=rel(log), negative=dict(changed=r["neg_dev"], fails=not nok, log=rel(nlog)), magic_drc=mn,
                netgen=mok, magic_report=rel(mrpt), netgen_report=rel(mout), lu_check=lu, pad_stubs=check_pad_stubs(gds),
+               ports=ports,
                primitives=json.load(open(os.path.join(P.CACHE, "provenance.json"))))
     with open(os.path.join(vd, "RESULTS.json"), "w") as f:
         json.dump(res, f, indent=1)
@@ -481,9 +505,110 @@ def check(sheets):
     return res
 
 
+def free_area(gds):
+    """free area of the slot: every shape on every layer (not the PR boundary, not labels), grown by 1 um"""
+    import free_area as FA
+    ly = db.Layout()
+    ly.read(gds)
+    t = ly.cell("slot_16")
+    occ = db.Region()
+    for li in ly.layer_indexes():
+        inf = ly.get_info(li)
+        if (inf.layer, inf.datatype) == (0, 0) or inf.datatype == 10:
+            continue
+        occ += db.Region(t.begin_shapes_rec(li))
+    grown = occ.merged().sized(um(1.0)).merged() & db.Region(db.Box(0, 0, um(W), um(H)))
+    used = grown.area() * 1e-6
+    rs = FA.rects(~FA.raster(grown, W, H), int(2000 / FA.G ** 2))
+    return used, rs
+
+
+def report():
+    base = os.path.join(ROOT, "macros", "slot_16")
+    r = json.load(open(os.path.join(base, "verification", "layout", "RESULTS.json")))
+    rt = json.load(open(os.path.join(OUT, "slot_16_route.json")))
+    mu = rt["metal_um2"]
+    tot = {Lr: sum(v.get(Lr, 0) for v in mu.values()) for Lr in ("M1", "M2", "M3")}
+    used, rs = free_area(os.path.join(OUT, "slot_16.gds"))
+    rows = "\n".join(f"| {n} | `{c}` | {x:g}, {y:g} | {o or 'R0'} |" for n, c, x, y, o in
+                     SL.PLACE + [("XS2D", "s2d_slot", SL.S2D[0], SL.S2D[1], None)])
+    frs = "\n".join(f"| {k + 1} | {x0:.1f}, {y0:.1f} to {x1:.1f}, {y1:.1f} | {x1 - x0:.1f} x {y1 - y0:.1f} | "
+                    f"{(x1 - x0) * (y1 - y0):.0f} |" for k, (x0, y0, x1, y1) in enumerate(rs[:6]))
+    md = f"""# slot_16, phase 3 (session l2-slot): assembled, routed, checked
+
+Layout `macros/slot_16/layout/slot_16.gds` (1274.27 x 412.71 um, top cell `slot_16`), built by
+`scripts/l2_slot/p3slotroute.py` from the phase 3 blocks (`BLOCKS.md`), s2d_slot (l2-input-pad d062c2ed) and the slot
+cells (`l2s_pd`, `l2s_do`, `l2s_rbus`, b7ad4fa8), against g2-slot's slot_16 sheet at {r['sheets_commit']} (XS2D, the
+input pad split; the l2s_rbus dummies on the sheet). Floorplan and its reasons: `SLOT_PLAN.md`, `p3slot.py`.
+
+| inst | cell | lower left (um) | orientation |
+| --- | --- | --- | --- |
+{rows}
+
+## Routing
+
+Router of the blocks (`s16_core.py` glue mode, Metal1 to Metal3, 0.7 um grid) over the whole slot, A* limit raised to
+{MAX_EXP} expansions (the harness pins' nets detour through the bottom corridor). A keep-out over x 380 .. 1190 above
+y 14 keeps the routing in a corridor along the bottom edge. Wrapper pins: Metal2 stubs over the input pad's seven
+core-edge pins (x 0 .. 4.2, abutting s2d_slot's west pins; vref 0 .. 2.8 into the lane), the output pad's Metal3 pins
+reached directly, the east harness pins (0.58 um apart) through a staggered fan-in (`p3_fane`). Routing metal: Metal1
+{tot['M1']:.0f} um2, Metal2 {tot['M2']:.0f} um2, Metal3 {tot['M3']:.0f} um2.
+
+Supplies: every supply port of a block is routed (as its own net, e.g. `vdd_5v0~XR`) to a tap beside it (Metal3 pad,
+four Via3, Metal4 pad); Metal4 drops (1 um) join the taps to Metal5 trunks along the top edge (vss_5v0 y 391 .. 399,
+vdd_5v0 y 379 .. 387 with a riser to its pin) and the bottom edge (vdd_3v3 y 9 .. 17), and vss_3v3 (XDO's source)
+by a short trunk to its pin (y 116 .. 124); Via4 columns where a drop meets its trunk. Different supplies' Metal4 stay
+at least 0.3 um apart (checked when drawn). The owner allows supply routing above Metal3; the blocks use Metal1 to
+Metal3 only.
+
+## Checks
+
+| check | result |
+| --- | --- |
+| KLayout DRC (PDK deck, 743 rules) | {r['drc']} |
+| KLayout LVS (compare) | {'match' if r['lvs'] else 'MISMATCH'} |
+| ports (each reference port a layout pin) | {'ok' if r['ports']['ok'] else 'MISSING ' + str(r['ports']['missing'])} ({r['ports']['reference']} ports; joined pins {', '.join(r['ports']['joined'])}) |
+| negative LVS ({r['negative']['changed']} W doubled in the reference) | {'fails as expected' if r['negative']['fails'] else 'DID NOT FAIL'} |
+| Magic DRC / netgen | {r['magic_drc']} / {'match' if r['netgen'] else 'MISMATCH'} |
+| input pad stubs over the pad pins (x 0 .. 0.24, whole height) | {', '.join(k.replace('s16_an_0_', '') + (' ok' if v else ' MISSING') for k, v in r['pad_stubs'].items())} |
+
+The deck's own port check (`flag_missing_ports`) compares names one to one; the two joined pins (the sheet's 0 V
+joins s16_an_0_vcm = s16_an_1_vref, and vss_3v3 = vss_5v0 through the substrate) carry both wrapper labels, so the
+extracted net is named "a,b" and that check fails although the compare matches. The LVS above runs the deck without it
+and checks the ports here instead.
+
+Latch-up (`lu_check.py --per-well`, whole slot):
+
+{r['lu_check']}
+
+## Free area
+
+Every shape on every layer grown by 1 um: {used:.0f} um2 used, {W * H - used:.0f} um2 free
+({100 * (W * H - used) / (W * H):.1f} %). Largest free rectangles (disjoint):
+
+| # | from, to (um) | size (um) | area (um2) |
+| --- | --- | --- | --- |
+{frs}
+
+Rectangle 1 is free on every layer, Metal4 and Metal5 included (room for the art with its Metal4 shield).
+
+## Rerun
+
+    python3 scripts/l2_slot/p3prims.py fetch
+    python3 scripts/l2_slot/p3slotroute.py <checkout of claude/g2-slot {r['sheets_commit']}> route
+    python3 scripts/l2_slot/p3slotroute.py <same> supplies
+    python3 scripts/l2_slot/p3slotroute.py <same> check
+    python3 scripts/l2_slot/p3slotroute.py <same> report
+"""
+    open(os.path.join(ROOT, "docs", "migration", "l2-slot", "SLOT_16.md"), "w").write(md)
+    print("written docs/migration/l2-slot/SLOT_16.md")
+
+
 if __name__ == "__main__":
     sheets = sys.argv[1]
     what = sys.argv[2] if len(sys.argv) > 2 else "route"
+    if what == "report":
+        report()
     if what == "refs":
         print(refs(sheets, os.path.join(ROOT, "macros", "slot_16", "netlist", "lvs")))
     if what in ("check",):
