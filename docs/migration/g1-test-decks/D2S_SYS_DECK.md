@@ -1,5 +1,9 @@
 # Output-pad deck on d2s_sys (split option c, XPDH at L 30)
 
+> **Rerun 2026-12-03 15:00 UTC with XPS 40u / 0.7u nf 5** (g2-output-pad 87f2970d, migration 94c63917 / a315b53d): see
+> "Rerun with XPS 40u" at the end. Result: 98 / 1 / 0 (+15 skip), the same counts as unsplit. The Zout_1k Fail described
+> below (XPS 8u) is gone.
+
 Coordinator's GO, 2026-12-03 14:14 UTC. Merged migration a2b0a011 (3165a258 as 446c6090).
 
 ## Runs
@@ -222,4 +226,179 @@ differing by more than 0.1 % or in status: 55; largest relative change of the re
 #111 [track_ref_5v0] Ring current, slot reference, 5.0 / 5.5 V (rel 2.32%, ref unsplit)
    ref: any | 247.116 uA | any | 337.294 uA | any | 478.913 uA | Pass ✅
    new: any | 252.850 uA | any | 342.633 uA | any | 482.854 uA | Pass ✅
+```
+
+## Rerun with XPS 40u / 0.7u nf 5 (2026-12-03, started 15:00:26 UTC)
+
+Merged migration a315b53d (XPS 40u nf 5, 94c63917). The pin-order and probe checks passed, and the netlist has `XPS a en_bdp
+ag DVDD pfet_06v0 L=0.7u W=40u nf=5`. Same command, same 19 groups, `--tag d2ssys` (overwrites the XPS 8u run, which
+stays in git at 9a1f520c).
+
+| Run | Pass | Fail | Error | Skip |
+| --- | ---: | ---: | ---: | ---: |
+| unsplit | 98 | 1 | 0 | 15 |
+| d2s_sys, XPS 8u (9a1f520c) | 97 | 2 | 0 | 15 |
+| **d2s_sys, XPS 40u nf 5** | **98** | **1** | **0** | 15 |
+
+**Status:**
+- **Zout_1k:** Pass again, max 9.514 Ohm (unsplit 9.419; XPS 8u 10.305). This matches g2-output-pad's own sweep, 9.514 Ohm.
+- **Offset under mismatch:** the only Fail, in both runs (known deviation): max 21.148 mV, min -24.222 mV.
+
+**Rows that differ from unsplit by more than 0.1 % (43), the larger ones:**
+- **Ring current:** +0.9 to +2.9 % (XPDH).
+- **Systematic offset max:** 1.314 -> 1.378 mV (3.3 V), 1.272 -> 1.345 mV (3.0 V), 1.776 -> 1.820 mV (5 V); limit 5 mV.
+  - These are much closer to unsplit than with XPS 8u (1.68 / 1.70 / 2.02 mV).
+- **CMRR 1 kHz min:** 88.9 -> 87.6 dB (XPS 8u: 83.1).
+- **PSRR DVDD 100 kHz min:** 29.35 -> 28.69 dB (limit 25). PSRR DVDD 1 kHz min: 65.83 -> 65.50 dB.
+- **Output impedance:**
+  - Zout_1MHz max: 201.8 -> 210.7 Ohm (limit 300).
+  - Zout_1k typ: 0.178 -> 0.183 Ohm.
+- **Peaking:**
+  - Peaking (10 ... 300 pF) max: 2.885 -> 3.039 dB (limit 4).
+  - Peaking (1 nF, report): 6.615 -> 6.766 dB.
+- **Bandwidth:**
+  - Closed-loop BW: down 0.7 to 0.8 %.
+  - Bandwidth (10 ... 300 pF, 1 nF): down 1.7 to 2.0 %.
+- **Phase margins:** down 0.2 to 0.8 degrees.
+- **Ring current off:** typ about doubles, to 0.70 / 1.15 nA (limits 1000 / 1515 nA).
+- **Noise, INL, drive:** within 0.15 to 1.1 %.
+
+The bandwidth, Zout_1MHz and peaking changes are larger than with XPS 8u. That is plausibly the 5x larger XPS adding
+capacitance at the output-stage gates ag (an inference, not simulated separately).
+
+Full comparison: `python3 macros/gf180mcu_IOPadDiff2Single/verification/acceptance/compare_rows.py design_d2ssys unsplit`
+
+```
+new (rows, pass, fail, error, skip): (114, 98, 1, 0, 15)
+compared 99: identical 16, differing 83, skipped 15
+differing by more than 0.1 % or in status: 43; largest relative change of the rest: 8.53e-04
+#1 [dc_3v3] Output offset (systematic) (rel 4.87%, ref unsplit)
+   ref: -5 mV | 0.018 mV | any | 0.039 mV | 5 mV | 1.314 mV | Pass ✅
+   new: -5 mV | 0.018 mV | any | 0.040 mV | 5 mV | 1.378 mV | Pass ✅
+#2 [dc_3v3] Integral nonlinearity (rel 1.10%, ref unsplit)
+   ref: any | 0.147 mV | any | 0.370 mV | 10 mV | 2.556 mV | Pass ✅
+   new: any | 0.147 mV | any | 0.370 mV | 10 mV | 2.584 mV | Pass ✅
+#3 [dc_3v3] Ring current (rel 1.16%, ref unsplit)
+   ref: any | 293.837 uA | any | 300.761 uA | 400 uA | 311.030 uA | Pass ✅
+   new: any | 295.024 uA | any | 303.723 uA | 400 uA | 314.634 uA | Pass ✅
+#9 [dc_3v0] Output offset (systematic) (rel 5.74%, ref unsplit)
+   ref: -5 mV | 0.018 mV | any | 0.039 mV | 5 mV | 1.272 mV | Pass ✅
+   new: -5 mV | 0.019 mV | any | 0.041 mV | 5 mV | 1.345 mV | Pass ✅
+#10 [dc_3v0] Integral nonlinearity (report at 3.0 V, as IHP) (rel 0.40%, ref unsplit)
+   ref: any | 0.251 mV | any | 0.843 mV | any | 7.474 mV | Pass ✅
+   new: any | 0.252 mV | any | 0.843 mV | any | 7.474 mV | Pass ✅
+#11 [dc_3v0] Ring current (report at 3.0 V, as IHP) (rel 0.90%, ref unsplit)
+   ref: any | 285.112 uA | any | 292.613 uA | 400 uA | 301.835 uA | Pass ✅
+   new: any | 286.815 uA | any | 294.445 uA | 400 uA | 304.546 uA | Pass ✅
+#17 [dc_5v0] Output offset (systematic) (rel 2.48%, ref unsplit)
+   ref: -5 mV | 0.019 mV | any | 0.044 mV | 5 mV | 1.776 mV | Pass ✅
+   new: -5 mV | 0.019 mV | any | 0.045 mV | 5 mV | 1.820 mV | Pass ✅
+#18 [dc_5v0] Integral nonlinearity (PROPOSED: 400 uA x 5.0/3.3; INL over the IHP +-1 V) (rel 0.67%, ref unsplit)
+   ref: any | 0.109 mV | any | 0.174 mV | 10 mV | 2.396 mV | Pass ✅
+   new: any | 0.109 mV | any | 0.174 mV | 10 mV | 2.412 mV | Pass ✅
+#19 [dc_5v0] Ring current (PROPOSED: 400 uA x 5.0/3.3; INL over the IHP +-1 V) (rel 2.91%, ref unsplit)
+   ref: any | 317.216 uA | any | 334.188 uA | 606 uA | 353.226 uA | Pass ✅
+   new: any | 321.229 uA | any | 339.879 uA | 606 uA | 363.489 uA | Pass ✅
+#27 [dc_iref] Ring current vs iref (rel 1.40%, ref unsplit)
+   ref: any | 211.072 uA | any | 319.679 uA | any | 440.527 uA | Pass ✅
+   new: any | 212.697 uA | any | 323.075 uA | any | 446.685 uA | Pass ✅
+#29 [range] Offset vs vref (rel 10.00%, ref unsplit)
+   ref: any | -2.762 mV | any | 0.010 mV | any | 0.735 mV | Pass ✅
+   new: any | -2.751 mV | any | 0.011 mV | any | 0.766 mV | Pass ✅
+#30 [range] INL vs vref (report) (rel 10.00%, ref unsplit)
+   ref: any | 0.050 mV | any | 4.671 mV | any | 1043.500 mV | Pass ✅
+   new: any | 0.045 mV | any | 4.669 mV | any | 1044.150 mV | Pass ✅
+#33 [ac] Closed-loop -3 dB bandwidth (rel 0.78%, ref unsplit)
+   ref: 1 MHz | 1.503 MHz | any | 1.913 MHz | any | 2.530 MHz | Pass ✅
+   new: 1 MHz | 1.493 MHz | any | 1.898 MHz | any | 2.517 MHz | Pass ✅
+#35 [ac] Phase margin (equivalent), 1 kOhm and 100 pF (rel 0.33%, ref unsplit)
+   ref: 60 ° | 70.605 ° | any | 76.175 ° | any | 80.888 ° | Pass ✅
+   new: 60 ° | 70.374 ° | any | 75.960 ° | any | 80.694 ° | Pass ✅
+#36 [ac] PSRR DVDD at 1 kHz (-20 log (rel 0.90%, ref unsplit)
+   ref: ngspice | PSRR_1k | 60 dB | 65.832 dB | any | 71.034 dB | any | 73.003 dB | Pass ✅
+   new: ngspice | PSRR_1k | 60 dB | 65.495 dB | any | 70.406 dB | any | 72.343 dB | Pass ✅
+#37 [ac] PSRR DVDD at 100 kHz (rel 2.25%, ref unsplit)
+   ref: 25 dB | 29.345 dB | any | 31.194 dB | any | 33.007 dB | Pass ✅
+   new: 25 dB | 28.685 dB | any | 30.545 dB | any | 32.374 dB | Pass ✅
+#38 [ac] CMRR at 1 kHz (Acl - Acm) (rel 1.44%, ref unsplit)
+   ref: 70 dB | 88.863 dB | any | 114.180 dB | any | 123.407 dB | Pass ✅
+   new: 70 dB | 87.586 dB | any | 113.941 dB | any | 123.182 dB | Pass ✅
+#39 [ac] Output impedance at 1 kHz, closed loop, load included (rel 2.88%, ref unsplit)
+   ref: any | 0.104 Ω | any | 0.178 Ω | 10 Ω | 9.419 Ω | Pass ✅
+   new: any | 0.107 Ω | any | 0.183 Ω | 10 Ω | 9.514 Ω | Pass ✅
+#40 [ac] Output impedance at 1 MHz (rel 4.60%, ref unsplit)
+   ref: any | 82.669 Ω | any | 131.857 Ω | 300 Ω | 201.790 Ω | Pass ✅
+   new: any | 86.298 Ω | any | 137.919 Ω | 300 Ω | 210.744 Ω | Pass ✅
+#41 [ac_load] Bandwidth, 10 ... 300 pF (rel 1.68%, ref unsplit)
+   ref: 1 MHz | 1.503 MHz | any | 2.082 MHz | any | 2.877 MHz | Pass ✅
+   new: 1 MHz | 1.483 MHz | any | 2.047 MHz | any | 2.869 MHz | Pass ✅
+#42 [ac_load] Peaking, 10 ... 300 pF (rel 5.34%, ref unsplit)
+   ref: any | -0.000 dB | any | 0.000 dB | 4 dB | 2.885 dB | Pass ✅
+   new: any | -0.000 dB | any | 0.000 dB | 4 dB | 3.039 dB | Pass ✅
+#43 [ac_load] Phase margin (equivalent), 10 ... 300 pF (stated) (rel 1.81%, ref unsplit)
+   ref: any | 42.030 ° | any | 74.019 ° | any | 87.145 ° | Pass ✅
+   new: any | 41.269 ° | any | 73.648 ° | any | 87.127 ° | Pass ✅
+#44 [ac_1nF] Bandwidth, 1 nF (report) (rel 2.04%, ref unsplit)
+   ref: any | 1.380 MHz | any | 1.516 MHz | any | 1.664 MHz | Pass ✅
+   new: any | 1.352 MHz | any | 1.485 MHz | any | 1.632 MHz | Pass ✅
+#45 [ac_1nF] Peaking, 1 nF (report) (rel 2.55%, ref unsplit)
+   ref: any | 3.574 dB | any | 4.768 dB | any | 6.615 dB | Pass ✅
+   new: any | 3.665 dB | any | 4.879 dB | any | 6.766 dB | Pass ✅
+#46 [ac_1nF] Phase margin (equivalent), 1 nF (stated) (rel 1.91%, ref unsplit)
+   ref: any | 26.980 ° | any | 33.606 ° | any | 38.688 ° | Pass ✅
+   new: any | 26.465 ° | any | 33.153 ° | any | 38.270 ° | Pass ✅
+#56 [noise] Output noise, 10 Hz - 10 MHz (rel 0.45%, ref unsplit)
+   ref: any | 226.313 uV | any | 229.059 uV | 300 uV | 233.402 uV | Pass ✅
+   new: any | 227.332 uV | any | 230.033 uV | 300 uV | 234.278 uV | Pass ✅
+#58 [drive_3v3] Output low, vd = -vdbig, 1 kOhm to vterm (rel 0.15%, ref unsplit)
+   ref: any | 0.654 V | any | 0.727 V | 0.9 V | 0.783 V | Pass ✅
+   new: any | 0.655 V | any | 0.727 V | 0.9 V | 0.783 V | Pass ✅
+#65 [pd_3v3] Ring current, off (rel 104.48%, ref unsplit)
+   ref: any | 0.223 nA | any | 0.432 nA | 1000 nA | 4.078 nA | Pass ✅
+   new: any | 0.456 nA | any | 0.700 nA | 1000 nA | 4.514 nA | Pass ✅
+#68 [pd_5v0] Ring current, off (PROPOSED 1 uA x 5.0/3.3) (rel 105.43%, ref unsplit)
+   ref: any | 0.387 nA | any | 0.701 nA | 1515 nA | 5.971 nA | Pass ✅
+   new: any | 0.795 nA | any | 1.153 nA | 1515 nA | 6.698 nA | Pass ✅
+#79 [mm] Output offset, mismatch (rel 1475.00%, ref unsplit)
+   ref: -20 mV | -12.987 mV | any | -0.236 mV | 20 mV | 21.264 mV | Fail ❌
+   new: -20 mV | -24.222 mV | any | 3.245 mV | 20 mV | 21.148 mV | Fail ❌
+#81 [mm] IqP, mismatch (rel 3.67%, ref unsplit)
+   ref: 100 uA | 181.894 uA | any | 204.070 uA | 400 uA | 229.211 uA | Pass ✅
+   new: 100 uA | 175.215 uA | any | 208.127 uA | 400 uA | 233.354 uA | Pass ✅
+#87 [track_ideal_3v3] Bandwidth, ideal 5 uA, 3.0 / 3.3 V (rel 0.74%, ref unsplit)
+   ref: any | 1.506 MHz | any | 1.903 MHz | any | 2.496 MHz | Pass ✅
+   new: any | 1.497 MHz | any | 1.889 MHz | any | 2.478 MHz | Pass ✅
+#89 [track_ideal_3v3] Phase margin (equivalent), ideal 5 uA, 3.0 / 3.3 V (rel 0.33%, ref unsplit)
+   ref: any | 70.605 ° | any | 75.857 ° | any | 80.254 ° | Pass ✅
+   new: any | 70.374 ° | any | 75.636 ° | any | 80.060 ° | Pass ✅
+#90 [track_ideal_3v3] Ring current, ideal 5 uA, 3.0 / 3.3 V (rel 1.16%, ref unsplit)
+   ref: any | 285.112 uA | any | 296.752 uA | any | 311.030 uA | Pass ✅
+   new: any | 286.815 uA | any | 298.238 uA | any | 314.634 uA | Pass ✅
+#94 [track_ref_3v3] Bandwidth, slot reference, 3.0 / 3.3 V (rel 1.09%, ref unsplit)
+   ref: any | 1.428 MHz | any | 1.926 MHz | any | 2.639 MHz | Pass ✅
+   new: any | 1.417 MHz | any | 1.905 MHz | any | 2.613 MHz | Pass ✅
+#96 [track_ref_3v3] Phase margin (equivalent), slot reference, 3.0 / 3.3 V (rel 0.39%, ref unsplit)
+   ref: any | 71.684 ° | any | 75.859 ° | any | 79.164 ° | Pass ✅
+   new: any | 71.402 ° | any | 75.655 ° | any | 78.975 ° | Pass ✅
+#97 [track_ref_3v3] Ring current, slot reference, 3.0 / 3.3 V (rel 0.80%, ref unsplit)
+   ref: any | 211.985 uA | any | 299.008 uA | any | 433.449 uA | Pass ✅
+   new: any | 213.685 uA | any | 301.059 uA | any | 435.479 uA | Pass ✅
+#101 [track_ideal_5v0] Bandwidth, ideal 5 uA, 5.0 / 5.5 V (rel 0.73%, ref unsplit)
+   ref: any | 1.511 MHz | any | 1.924 MHz | any | 2.535 MHz | Pass ✅
+   new: any | 1.503 MHz | any | 1.910 MHz | any | 2.522 MHz | Pass ✅
+#103 [track_ideal_5v0] Phase margin (equivalent), ideal 5 uA, 5.0 / 5.5 V (rel 0.32%, ref unsplit)
+   ref: any | 71.403 ° | any | 76.673 ° | any | 80.888 ° | Pass ✅
+   new: any | 71.178 ° | any | 76.440 ° | any | 80.694 ° | Pass ✅
+#104 [track_ideal_5v0] Ring current, ideal 5 uA, 5.0 / 5.5 V (rel 2.91%, ref unsplit)
+   ref: any | 317.216 uA | any | 334.188 uA | any | 353.226 uA | Pass ✅
+   new: any | 321.229 uA | any | 339.879 uA | any | 363.489 uA | Pass ✅
+#108 [track_ref_5v0] Bandwidth, slot reference, 5.0 / 5.5 V (rel 0.87%, ref unsplit)
+   ref: any | 1.444 MHz | any | 1.948 MHz | any | 2.671 MHz | Pass ✅
+   new: any | 1.434 MHz | any | 1.931 MHz | any | 2.653 MHz | Pass ✅
+#110 [track_ref_5v0] Phase margin (equivalent), slot reference, 5.0 / 5.5 V (rel 0.37%, ref unsplit)
+   ref: any | 72.615 ° | any | 76.711 ° | any | 79.826 ° | Pass ✅
+   new: any | 72.345 ° | any | 76.481 ° | any | 79.637 ° | Pass ✅
+#111 [track_ref_5v0] Ring current, slot reference, 5.0 / 5.5 V (rel 2.32%, ref unsplit)
+   ref: any | 247.116 uA | any | 337.294 uA | any | 478.913 uA | Pass ✅
+   new: any | 252.850 uA | any | 342.632 uA | any | 482.633 uA | Pass ✅
 ```
