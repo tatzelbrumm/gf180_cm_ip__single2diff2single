@@ -1,6 +1,6 @@
 {
  "cell": "pmos_bg_mirror",
- "kind": "mirror_array",
+ "kind": "rot_mirror",
  "devices_spec": [
   [
    "PA",
@@ -11,140 +11,63 @@
    "PB",
    "cb",
    4
-  ],
-  [
-   "PBV",
-   "cbv",
-   4
-  ],
-  [
-   "PB0",
-   "cb0",
-   4
-  ],
-  [
-   "PB1",
-   "cb1",
-   4
-  ],
-  [
-   "PB2",
-   "cb2",
-   4
   ]
  ],
- "rows": 2,
- "cols": 6,
  "w": 6.0,
  "l": 4.0,
+ "ncols": 2,
  "placement": [
   [
-   "PB1",
-   "PBV",
    "PA",
-   "PB",
-   "PB0",
-   "PB2"
+   "PB"
   ],
   [
-   "PB2",
-   "PB0",
    "PB",
-   "PA",
-   "PBV",
-   "PB1"
+   "PA"
   ]
  ],
  "bbox": [
   0.0,
   0.0,
-  73.24,
-  27.84
+  24.96,
+  23.84
  ],
  "size": [
-  73.24,
-  27.84
+  24.96,
+  23.84
  ],
  "pins": [
   {
    "name": "vpg_bg",
    "layer": "m2",
-   "x": 2.05,
-   "y": 27.23,
+   "x": 1.95,
+   "y": 23.5,
    "edge": "N"
   },
   {
    "name": "ca",
    "layer": "m2",
-   "x": 67.69,
-   "y": 27.23,
+   "x": 22.27,
+   "y": 23.5,
    "edge": "N"
   },
   {
    "name": "cb",
    "layer": "m2",
-   "x": 68.39,
-   "y": 27.23,
-   "edge": "N"
-  },
-  {
-   "name": "cbv",
-   "layer": "m2",
-   "x": 69.09,
-   "y": 27.23,
-   "edge": "N"
-  },
-  {
-   "name": "cb0",
-   "layer": "m2",
-   "x": 69.79,
-   "y": 27.23,
-   "edge": "N"
-  },
-  {
-   "name": "cb1",
-   "layer": "m2",
-   "x": 70.49,
-   "y": 27.23,
-   "edge": "N"
-  },
-  {
-   "name": "cb2",
-   "layer": "m2",
-   "x": 71.19,
-   "y": 27.23,
+   "x": 22.97,
+   "y": 23.5,
    "edge": "N"
   },
   {
    "name": "vdd",
    "layer": "m1",
-   "x": 36.62,
+   "x": 12.48,
    "y": 1.19
   }
  ],
  "devices": [
   [
-   "PB1_r0c0",
-   "cb1",
-   "vpg_bg",
-   "vdd",
-   "vdd",
-   12.0,
-   4.0,
-   2
-  ],
-  [
-   "PBV_r0c1",
-   "cbv",
-   "vpg_bg",
-   "vdd",
-   "vdd",
-   12.0,
-   4.0,
-   2
-  ],
-  [
-   "PA_r0c2",
+   "PA_r0c0",
    "ca",
    "vpg_bg",
    "vdd",
@@ -154,7 +77,7 @@
    2
   ],
   [
-   "PB_r0c3",
+   "PB_r1c0",
    "cb",
    "vpg_bg",
    "vdd",
@@ -164,67 +87,7 @@
    2
   ],
   [
-   "PB0_r0c4",
-   "cb0",
-   "vpg_bg",
-   "vdd",
-   "vdd",
-   12.0,
-   4.0,
-   2
-  ],
-  [
-   "PB2_r0c5",
-   "cb2",
-   "vpg_bg",
-   "vdd",
-   "vdd",
-   12.0,
-   4.0,
-   2
-  ],
-  [
-   "DE0_r0",
-   "vdd",
-   "vdd",
-   "vdd",
-   "vdd",
-   6.0,
-   4.0,
-   1
-  ],
-  [
-   "DE13_r0",
-   "vdd",
-   "vdd",
-   "vdd",
-   "vdd",
-   6.0,
-   4.0,
-   1
-  ],
-  [
-   "PB2_r1c0",
-   "cb2",
-   "vpg_bg",
-   "vdd",
-   "vdd",
-   12.0,
-   4.0,
-   2
-  ],
-  [
-   "PB0_r1c1",
-   "cb0",
-   "vpg_bg",
-   "vdd",
-   "vdd",
-   12.0,
-   4.0,
-   2
-  ],
-  [
-   "PB_r1c2",
+   "PB_r0c1",
    "cb",
    "vpg_bg",
    "vdd",
@@ -234,7 +97,7 @@
    2
   ],
   [
-   "PA_r1c3",
+   "PA_r1c1",
    "ca",
    "vpg_bg",
    "vdd",
@@ -244,51 +107,31 @@
    2
   ],
   [
-   "PBV_r1c4",
-   "cbv",
+   "DEL",
+   "vdd",
    "vpg_bg",
    "vdd",
    "vdd",
-   12.0,
    4.0,
-   2
+   4.0,
+   4
   ],
   [
-   "PB1_r1c5",
-   "cb1",
+   "DER",
+   "vdd",
    "vpg_bg",
    "vdd",
    "vdd",
-   12.0,
    4.0,
-   2
-  ],
-  [
-   "DE0_r1",
-   "vdd",
-   "vdd",
-   "vdd",
-   "vdd",
-   6.0,
    4.0,
-   1
-  ],
-  [
-   "DE13_r1",
-   "vdd",
-   "vdd",
-   "vdd",
-   "vdd",
-   6.0,
-   4.0,
-   1
+   4
   ]
  ],
  "detail": [
-  0.35,
-  0.35,
-  40.35,
-  27.93
+  0.85,
+  0.85,
+  20.16,
+  23.7
  ],
  "outline": "PR_bndry 0/0 = Dualgate box, origin lower left, n-wells >= 0.85 um inside"
 }

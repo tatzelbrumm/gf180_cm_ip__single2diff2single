@@ -1,0 +1,54 @@
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Subcircuit summary:
+Circuit 1: pmos_slot_switches              |Circuit 2: pmos_slot_switches              
+-------------------------------------------|-------------------------------------------
+pfet_06v0 (7)                              |pfet_06v0 (7)                              
+Number of devices: 7                       |Number of devices: 7                       
+Number of nets: 18                         |Number of nets: 18                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: pmos_slot_switches              |Circuit 2: pmos_slot_switches              
+-------------------------------------------|-------------------------------------------
+vpcl                                       |vpcl                                       
+vdd                                        |vdd                                        
+en2_b                                      |en2_b                                      
+en1_b                                      |en1_b                                      
+en0_b                                      |en0_b                                      
+d2                                         |d2                                         
+iout2                                      |iout2                                      
+d1                                         |d1                                         
+iout1                                      |iout1                                      
+d0                                         |d0                                         
+iout0                                      |iout0                                      
+vpg                                        |vpg                                        
+vpg_bg                                     |vpg_bg                                     
+en                                         |en                                         
+en_bg                                      |en_bg                                      
+selbg_b                                    |selbg_b                                    
+vpc_bg                                     |vpc_bg                                     
+selbg                                      |selbg                                      
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pmos_slot_switches and pmos_slot_switches are equivalent.
+
+Final result: Circuits match uniquely.
+.
