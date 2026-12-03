@@ -24,6 +24,8 @@ NOTES = {
                     "TGN, TDN, TGP abutted in a row on top.",
     "vref_s2d_rb": "F (nfold_rb_slot, no end dummies: DFLD removed by the owner) in a row; SF (l2s_n_w2l6nf2) and "
                    "SPD (l2s_n_w1l1) above it. At slot level SF sits next to NI (decision 3).",
+    "bypass_rb": "CBR (capb_vref, 36 x 36 um gate) and CBM (capb_vcm, 24 x 24) side by side, mirrored so that "
+                 "their top plates face the ports on the bottom edge.",
 }
 
 

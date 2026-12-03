@@ -1,0 +1,6 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 02:30
+
+.SUBCKT bypass_rb vcm vref vss
+C$1 vcm vss 1.3248e-12 cap_nmos_06v0_b A=576P P=96U
+C$2 vref vss 2.9808e-12 cap_nmos_06v0_b A=1296P P=144U
+.ENDS bypass_rb

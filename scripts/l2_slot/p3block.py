@@ -139,6 +139,16 @@ block("vref_s2d_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_r
 }, detail=(0.0, 0.0, 25.0, 18.92))
 
 
+# bypass_rb (pad_ref_rb sub-sheet): CBR (capb_vref) and CBM (capb_vcm) side by side, mirrored (MX) so that their top
+# plate pins face the ports on the bottom edge.
+block("bypass_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/bypass_rb",
+      round(_G + 42.44 + _G + 30.44 + _G, 2), round(_Y + 41.77 + 1.0, 2), [
+    ("CBR", "capb_vref", _G, _Y, "MX", dict(vref="vref", vss="vss")),
+    ("CBM", "capb_vcm", _G + 42.44 + _G, _Y, "MX", dict(vcm="vcm", vss="vss")),
+], {"vref": ("bottom", 2, 45), "vss": ("bottom", 2, 77), "vcm": ("bottom", 45, 77)},
+    detail=(30.0, 0.0, 60.0, 15.0))
+
+
 # ---- reference netlists from the sheet ------------------------------------------------------------------------------
 def sheet_subckt(sheets, blk):
     sys.path.insert(0, os.path.join(sheets, "scripts", "g2slot"))
@@ -189,7 +199,8 @@ def write_refs(sheets, blk, d):
     # negative: the first MOS device's W doubled must make LVS fail
     neg = os.path.join(d, f"{name}_negative.cdl")
     txt = open(out["cdl"]).read()
-    m = re.search(r"^([MX]\S+ .*fet\S* .*?W=)([0-9.e+-]+)(u|e-6)", txt, re.M | re.I)
+    m = (re.search(r"^([MX]\S+ .*fet\S* .*?W=)([0-9.e+-]+)(u|e-6)", txt, re.M | re.I)      # first MOS, else
+         or re.search(r"^([A-Z]\S+ .*?\bW=)([0-9.e+-]+)(u|e-6)", txt, re.M | re.I))       # first device with a W
     with open(neg, "w") as fh:
         fh.write(txt[:m.start(2)] + f"{float(m.group(2)) * 2:g}" + txt[m.end(2):])
     out["neg"], out["neg_dev"] = neg, m.group(1).split()[0]

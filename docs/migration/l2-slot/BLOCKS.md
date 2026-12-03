@@ -140,3 +140,27 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 | region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
 | --- | --- | --- | --- |
 | substrate | LU.3 | 1.97 (ok) | 12.4 % (ok) |
+
+## bypass_rb
+
+| item | value |
+| --- | --- |
+| cell | `macros/pad_ref_rb/bypass_rb/layout/bypass_rb.gds`, 79.18 x 46.27 um (3664 um2) |
+| LVS reference | `macros/pad_ref_rb/bypass_rb/netlist/lvs/bypass_rb.spice` (sheet at 11839d6e), KLayout dialect `bypass_rb.cdl` (PDK converter) |
+| KLayout DRC (PDK deck) | 0 |
+| KLayout LVS | match |
+| negative LVS (CCBR W doubled in the reference) | fails as expected |
+| Magic DRC / netgen | 0 / match |
+| primitives | `capb_vcm` (a242703), `capb_vref` (a242703) |
+| routing metal | Metal1 0 um2, Metal2 27 um2, Metal3 3 um2 |
+| renders | `macros/pad_ref_rb/bypass_rb/layout/render/bypass_rb.png` (whole, block ports labelled), `bypass_rb_detail.png` |
+
+CBR (capb_vref, 36 x 36 um gate) and CBM (capb_vcm, 24 x 24) side by side, mirrored so that their top plates face the ports on the bottom edge.
+
+Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
+vref 1.1, vcm 1.09, vss 0.62.
+
+Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
+
+| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
+| --- | --- | --- | --- |
