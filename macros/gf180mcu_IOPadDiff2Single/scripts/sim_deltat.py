@@ -20,7 +20,7 @@ part only (pad - slot = -20, +10, +20, +40 K, slot at 27 C), at DVDD 3.0 / 5.5 V
     python3 scripts/sim_deltat.py [-j 8]   -> verification/sim/results/deltat_split.md
 """
 import argparse, math, os, re, shutil, subprocess, sys, tempfile
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 import numpy as np
 
@@ -341,8 +341,9 @@ def main():
             jobs.append((f'uniform {dt:+d} K, TRUE (.temp {T0 + dt})', v, folder(devs, None, 0, {}), T0 + dt))
             jobs.append((f'uniform {dt:+d} K, equivalent (method)', v, folder(devs, 'all', dt, fv), T0))
             jobs.append((f'pad part {dt:+d} K vs slot (slot {T0} C)', v, folder(devs, 'pad', dt, fv), T0))
-    with ThreadPoolExecutor(a.j) as ex:
-        res = list(ex.map(lambda jb: metrics(jb[2], jb[1], jb[3], opf), jobs))
+    # separate processes: d2s_sim reads its netlist folder from a module global (S.SRC); threads would mix the folders
+    with ProcessPoolExecutor(a.j) as ex:
+        res = list(ex.map(metrics, [jb[2] for jb in jobs], [jb[1] for jb in jobs], [jb[3] for jb in jobs], [opf] * len(jobs)))
     for v in VDDS:
         L += ['', f'## DVDD {v} V: validation (uniform dT, true vs equivalent) and pad part vs slot', ''] + HDR
         for jb, r in zip(jobs, res):
