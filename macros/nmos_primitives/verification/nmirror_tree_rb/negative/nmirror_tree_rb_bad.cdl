@@ -1,0 +1,6 @@
+* reference netlist of nmirror_tree_rb for KLayout LVS (gf180prim)
+.SUBCKT nmirror_tree_rb ni vbp vss
+M0 ni ni vss vss nfet_06v0 W=4.5u L=6u
+M1 vbp ni vss vss nfet_06v0 W=2.4u L=6u
+M2 vss ni vss vss nfet_06v0 W=4.4u L=6u
+.ENDS nmirror_tree_rb

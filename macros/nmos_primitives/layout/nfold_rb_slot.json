@@ -7,17 +7,35 @@
    "side": "W",
    "row": 0,
    "x": 0.14,
-   "y": 3.89,
-   "width": 0.5
+   "y": 4.91,
+   "width": 0.38
   },
   {
    "net": "vdd",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 36.8,
-   "y": 3.89,
-   "width": 0.5
+   "x": 44.82,
+   "y": 4.91,
+   "width": 0.38
+  },
+  {
+   "net": "vbnc",
+   "layer": "Metal2",
+   "side": "W",
+   "row": 0,
+   "x": 0.14,
+   "y": 5.57,
+   "width": 0.38
+  },
+  {
+   "net": "vbnc",
+   "layer": "Metal2",
+   "side": "E",
+   "row": 0,
+   "x": 44.82,
+   "y": 5.57,
+   "width": 0.38
   },
   {
    "net": "vref",
@@ -25,187 +43,130 @@
    "side": "W",
    "row": 0,
    "x": 0.14,
-   "y": 2.99,
-   "width": 0.5
+   "y": 1.27,
+   "width": 0.38
   },
   {
    "net": "vref",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 36.8,
-   "y": 2.99,
-   "width": 0.5
-  },
-  {
-   "net": "vbnc",
-   "layer": "Metal2",
-   "side": "W",
-   "row": 0,
-   "x": 0.14,
-   "y": 2.09,
-   "width": 0.5
-  },
-  {
-   "net": "vbnc",
-   "layer": "Metal2",
-   "side": "E",
-   "row": 0,
-   "x": 36.8,
-   "y": 2.09,
-   "width": 0.5
-  },
-  {
-   "net": "vbnc",
-   "layer": "Metal2",
-   "side": "W",
-   "row": 0,
-   "x": 0.14,
-   "y": 15.34,
-   "width": 0.5
-  },
-  {
-   "net": "vbnc",
-   "layer": "Metal2",
-   "side": "E",
-   "row": 0,
-   "x": 36.8,
-   "y": 15.34,
-   "width": 0.5
+   "x": 44.82,
+   "y": 1.27,
+   "width": 0.38
   },
   {
    "net": "vss",
    "layer": "Metal1 ring",
    "side": "S",
-   "x": 18.47,
-   "y": 0.82,
-   "width": 0.84
+   "x": 22.48,
+   "y": 0.59,
+   "width": 0.38
   },
   {
    "net": "vss",
    "layer": "Metal1 ring",
    "side": "N",
-   "x": 18.47,
-   "y": 16.61,
-   "width": 0.84
+   "x": 22.48,
+   "y": 6.25,
+   "width": 0.38
   },
   {
    "net": "vss",
    "layer": "Metal1 ring",
    "side": "W",
-   "x": 0.82,
-   "y": 8.715,
-   "width": 0.84
+   "x": 0.59,
+   "y": 3.42,
+   "width": 0.38
   },
   {
    "net": "vss",
    "layer": "Metal1 ring",
    "side": "E",
-   "x": 36.12,
-   "y": 8.715,
-   "width": 0.84
+   "x": 44.37,
+   "y": 3.42,
+   "width": 0.38
   }
  ],
  "fingers": [
   {
    "row": 0,
    "g": "vbnc",
-   "a": "vdd",
+   "a": "vref",
    "b": "vdd",
-   "x": 3.32,
+   "x": 6.94,
+   "y": 3.09,
    "w": 10.0,
-   "l": 2.0
-  },
-  {
-   "row": 0,
-   "g": "vbnc",
-   "a": "vdd",
-   "b": "vref",
-   "x": 5.92,
-   "w": 10.0,
-   "l": 2.0
+   "l": 2.0,
+   "dev": "F"
   },
   {
    "row": 0,
    "g": "vbnc",
    "a": "vref",
    "b": "vdd",
-   "x": 8.52,
+   "x": 17.3,
+   "y": 3.09,
    "w": 10.0,
-   "l": 2.0
-  },
-  {
-   "row": 0,
-   "g": "vbnc",
-   "a": "vdd",
-   "b": "vref",
-   "x": 11.12,
-   "w": 10.0,
-   "l": 2.0
+   "l": 2.0,
+   "dev": "F"
   },
   {
    "row": 0,
    "g": "vbnc",
    "a": "vref",
    "b": "vdd",
-   "x": 13.72,
+   "x": 27.66,
+   "y": 3.09,
    "w": 10.0,
-   "l": 2.0
+   "l": 2.0,
+   "dev": "F"
   },
   {
    "row": 0,
    "g": "vbnc",
-   "a": "vdd",
+   "a": "vref",
    "b": "vdd",
-   "x": 16.32,
+   "x": 38.02,
+   "y": 3.09,
    "w": 10.0,
-   "l": 2.0
-  },
-  {
-   "row": 0,
-   "g": "vbnc",
-   "a": "vss",
-   "b": "vbnc",
-   "x": 26.14,
-   "w": 1.0,
-   "l": 15.0
+   "l": 2.0,
+   "dev": "F"
   }
  ],
  "rows": [
   {
    "row": 0,
-   "orient": "up",
+   "orient": "up, gate vbnc",
    "comp_y": [
-    4.76,
-    14.76
+    1.61,
+    4.57
+   ],
+   "comp_x": [
+    1.94,
+    43.02
    ],
    "sd_buses": {
-    "vdd": 3.89,
-    "vref": 2.99,
-    "vbnc": 2.09
+    "vref": 1.27,
+    "vdd": 4.91
    },
    "gate_buses": {
-    "vbnc": 15.34
+    "vbnc": 5.57
    },
-   "length": 32.28,
-   "comp_x": [
-    1.84,
-    34.12
-   ]
+   "length": 42.6
   }
  ],
+ "stubs_moved": 0,
  "outline": [
-  0.0,
-  0.0,
-  36.94,
-  17.43
+  0,
+  0,
+  44.96,
+  6.84
  ],
- "width": 36.94,
- "height": 17.43,
- "area": 643.86,
- "straps": [
-  "vbnc"
- ],
+ "width": 44.96,
+ "height": 6.84,
+ "area": 307.53,
+ "straps": [],
  "w": 10.0,
  "l": 2.0,
  "model": "nfet_06v0",
@@ -216,40 +177,27 @@
   "E": true,
   "W": true
  },
+ "shared_gaps": {},
+ "abutment": [
+  {
+   "line": 0,
+   "gate": "vbnc",
+   "l": 2.0,
+   "islands": 4
+  }
+ ],
  "meta": {
-  "kind": "finger_row",
+  "kind": "gate lines",
   "pattern": [
-   "FFFF + BNC"
-  ],
-  "legend": {
-   "F": "F",
-   "BNC": "strip"
-  },
-  "devices": {
-   "F": {
-    "s": "vref",
-    "d": "vdd",
-    "g": "vbnc"
-   }
-  },
-  "dummy_gate": "vbnc",
-  "end_dummies": 1
+   "F F F F"
+  ]
  },
  "centroids": {
-  "vdd vbnc vdd": {
-   "fingers": 2,
-   "dx_um": -2.331,
-   "drow": 0.0
-  },
-  "vdd vbnc vref": {
+  "F": {
    "fingers": 4,
-   "dx_um": -2.331,
-   "drow": 0.0
-  },
-  "vbnc vbnc vss": {
-   "fingers": 1,
-   "dx_um": 13.989,
-   "drow": 0.0
+   "dx_um": 0.0,
+   "dy_um": 0.0,
+   "drow": 0
   }
  }
 }

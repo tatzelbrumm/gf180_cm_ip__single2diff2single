@@ -14,11 +14,11 @@ Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0
 Cell pin lists are equivalent.
 Device classes nfet_06v0 and nfet_06v0 are equivalent.
 
-Class bg_npair_slot (0):  Merged 9 parallel devices.
+Class bg_npair_slot (0):  Merged 3 parallel devices.
 Subcircuit summary:
 Circuit 1: bg_npair_slot                   |Circuit 2: bg_npair_slot                   
 -------------------------------------------|-------------------------------------------
-nfet_06v0 (12->3)                          |nfet_06v0 (3)                              
+nfet_06v0 (6->3)                           |nfet_06v0 (3)                              
 Number of devices: 3                       |Number of devices: 3                       
 Number of nets: 5                          |Number of nets: 5                          
 ---------------------------------------------------------------------------------------
