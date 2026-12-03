@@ -301,3 +301,11 @@ pin nets, all in l2-slot's cells `slot_16` / `p3_pinw1`. Fix in the slot only (t
 in the strips plus spacing, pad nets in on Metal2. l2-slot fixes and adds the check; h-harness reruns the test build;
 the d2s_slot pins follow the same rule. Evidence: `sudel_buecher`,
 `sudelbuecher/logs/migration/h-harness/outputs/testbuild_912d235b/`.
+
+**2026-12-03 13:15 UTC. Output pad split option: working assumption (c).** The owner was asked at about 12:20 to
+choose between cut G7 (7 nets, no added devices; fail-safe only with the rule "slot vdd_5v0 on whenever the ring is
+up") and option (c) G+AB + pass switch XPS (7 nets, 5 added devices XPIP XPIN XPDH1 XPDH2 XPS; fail-safe without a
+rule; pull-down 1.0 / 3.7 uA while enabled). No answer yet; per COORDINATOR_TASK section 3 work continues on the
+coordinator's recommendation (c), reversible: if the owner chooses G7, the five devices come out of the pad part and
+en_bd replaces vcn2 / vabp / vabn on the crossing (proposal `docs/migration/l2-output-pad/PARTITION_75UM.md` @ 6596c001).
+Pins at pad x 26..56 (slot y 136.355..106.355), d2s_slot box 155 x 135 at slot (4.2, 2), nothing in the slot moves.
