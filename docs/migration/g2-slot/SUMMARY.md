@@ -285,6 +285,8 @@ does not cover the bits' order at chip reset (harness document) or a software fa
 
 **Decided (owner, 2026-12-03 11:35 UTC): no keepers on `s16_ls5`. The operating rule is the protection.** The keeper item
 is closed.
+- **The rule is required, not optional:** l1-logic-macros (merged into `migration` at 0678f878) found that `level_shift_5v`
+  alone powers up **high in 30 / 30** runs with the slot's 3.3 V off.
 - **Switch on:** `enable` = 0; slot `vdd_3v3` on (register 0x51 bit 2) **before** slot `vdd_5v0` (bit 1); then `enable` = 1.
 - **Switch off:** `enable` = 0 first; then `vdd_5v0` off **before** `vdd_3v3`.
 - **Limits (not covered by the rule):** the order of bits 1 / 2 at chip reset (harness) and software faults that switch
