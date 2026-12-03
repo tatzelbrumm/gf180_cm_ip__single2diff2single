@@ -84,3 +84,8 @@ Design branch: `claude/l1-pmos-arrays` of `tatzelbrumm/gf180_cm_ip__single2diff2
   drain with the gate. Then all eight: DRC 0, LVS match, negative fails, Magic DRC 0, netgen match, single rings;
   LU.7 2.2 % / 2.9 % in the two distribution mirrors. Retired `pmos_oa_mirror` regenerates XOR-identical.
   Pushed c33b0ab6, reported. s16_bg hold lifted by this repartition.
+- 02:10 Coordinator (its 01:49 message reached me only at 01:57): PBCV a single transistor of l2-slot, so
+  `pmos_dist_bgv_cascode` retired; build `pmos_tree_mirror` (BP, PBNC, MDPBN) and `pmos_vcm_tail` (MDT0, BT, MDT1) to
+  sit side by side, retire `pmos_rb_tails`. Both as `tail_row`, gap 1.0, end dummies = the sheets' dummies. First
+  build: heights 22.52 / 21.98 (only the tree mirror has the diode jumper below the ring); `tail_row` now reserves
+  that level in the outline (`outline_min`), both 22.52 with gate bars at the same y. All checks pass. f1a75251.
