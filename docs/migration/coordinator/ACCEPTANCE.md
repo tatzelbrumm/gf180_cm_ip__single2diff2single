@@ -657,3 +657,22 @@ small"). **ACCEPTED**; e6ac9bcf joins the held merge.
 every sheet's xschem netlist identical before / after the frames; the rerun leaves every .sch unchanged (only renders
 rewritten); instance counts per sheet unchanged against 0c4561a9; `check_sheets.py` TOTAL MISMATCHES 0.
 **ACCEPTED**; joins the held merge (g2-input-pad split, s2d_slot in slot_16).
+
+## l2-slot: pad_ref_rb, s16_mode, s16_ctrl (all blocks of the slot sheet), 2026-12-03 05:30 UTC
+
+`claude/l2-slot` @ 1e76e21b, sheets `claude/g2-slot` @ fd5d2c48. Rerun in a clean worktree, `p3prims.py fetch;
+p3block.py <g2-slot checkout> <block> all` for all 11 blocks: each KLayout DRC 0, LVS match, negative test fails, Magic
+DRC 0, netgen match, no LU violation, XOR 0 against the commit.
+
+| Block | W x H um | Metal3 shapes |
+| --- | --- | --- |
+| pad_ref_rb (bias_tree_rb, vcm_rb, vref_s2d_rb, bypass_rb) | 136.44 x 98.79 | 31 |
+| s16_mode (22 std cells) | 29.4 x 20.58 | 87 |
+| s16_ctrl (s16_mode, 8 x s16_ls5, 10 xgate, 2 hv_inv_1) | 157.5 x 62.1 | 153 |
+| s16_ls5 (moved to macros/s16_ctrl/s16_ls5/) | 27.13 x 23.3 | 19 |
+| bias_dist_pd, vcm_rb, oa_core_pd, bg_core_pd, bias_tree_rb, vref_s2d_rb, bypass_rb | unchanged | unchanged |
+
+**ACCEPTED**. Open: keeper room in s16_ls5 (owner decision asked by l2-slot); slot_16 floorplan (placement only) not
+yet accepted, routing waits for the s2d_slot box confirmation. Also in this commit: lu_check leaves Latchup_MK
+diffusion out of LU.3/LU.4/LU.7 (reported separately, IO rules), router Metal2 width patch (no change to earlier
+blocks: all XOR 0 above).
