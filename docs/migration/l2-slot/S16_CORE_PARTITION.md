@@ -467,7 +467,7 @@ extents plus 14 units.
 | slot_16 | `l2s_pd` | PDV, PDR |  | 1997.5 -582.5 2082.5 -357.5 | yes | existing, l2-slot |
 | slot_16 | `l2s_do` | DO0, DO1, DO2, DO3, DO4, DO5, DO6, DO7, DO8, DO9, DO10, DO11 |  | 3117.5 -802.5 3202.5 622.5 | yes | existing, l2-slot |
 | slot_16 | `l2s_rbus` | RB0, RB1, RB2, RB3 |  | 2557.5 7.5 2627.5 472.5 | yes | existing, l2-slot (resistors) |
-| oa_core_pd | `pmos_oa_core_mirror` | P0, P2, P8 | row-end dummies 4/4 on vdd; P0's partner finger (off, vpg - vdd) | 437.5 -972.5 802.5 -867.5 | yes | new, l1-pmos-arrays |
+| oa_core_pd | `pmos_oa_core_mirror` | P0, P8, P2 | row-end dummies 4/4 on vdd; P0's partner finger (off, vpg - vdd) | 437.5 -972.5 802.5 -867.5 | yes | new, l1-pmos-arrays |
 | oa_core_pd | `l2s_p_w8l1nf2` | P8C |  | 557.5 -852.5 642.5 -747.5 | yes | single transistor, l2-slot (stretto stage; decision 2, coordinator 717ddc1a) |
 | oa_core_pd | `l2s_p_w1l1` | P0C |  | 437.5 -852.5 522.5 -747.5 | yes | single transistor, l2-slot (stretto stage) |
 | oa_core_pd | `l2s_p_w2l1` | P2C |  | 717.5 -852.5 802.5 -747.5 | yes | single transistor, l2-slot (stretto stage) |
@@ -479,7 +479,8 @@ extents plus 14 units.
 | oa_core_pd | `l2s_n_w10l1` | MS2 |  | 197.5 -252.5 282.5 -147.5 | yes | single transistor, l2-slot (stretto stage) |
 | oa_core_pd | `l2s_n_w1l1` | SKS |  | 117.5 -452.5 202.5 -347.5 | yes | single transistor, l2-slot (stretto stage) |
 | oa_core_pd | `l2s_n_w0p5l2` | MS3 |  | 237.5 -612.5 322.5 -507.5 | yes | single transistor, l2-slot (stretto stage) |
-| bg_core_pd | `pmos_bg_mirror` | PA, PB | row-end dummies on vdd | 437.5 -972.5 1032.5 -867.5 | **no**: the rectangle also holds SPG | existing name, l1-pmos-arrays: PA / PB only after decision 1 a |
+| bg_core_pd | `pmos_bg_mirror (1/2)` | PB | row-end dummies on vdd | 437.5 -972.5 522.5 -867.5 | split, frame 1 of 2 | existing name, l1-pmos-arrays: PA / PB only after decision 1 a |
+| bg_core_pd | `pmos_bg_mirror (2/2)` | PA |  | 947.5 -972.5 1032.5 -867.5 | split, frame 2 of 2 | existing name, l1-pmos-arrays: PA / PB only after decision 1 a |
 | bg_core_pd | `pmos_bg_cascodes` | PBC, PAC |  | 437.5 -852.5 1032.5 -747.5 | yes | existing name, l1-pmos-arrays: without PBCV after decision 1 a |
 | bg_core_pd | `bg_npair_slot` | NA, NB | dummy columns, all vss | 437.5 -492.5 1032.5 -387.5 | yes | existing, nmos_primitives (stacked 69808bb, on hold) |
 | bg_core_pd | `l2s_n_w10l1` | MS2 |  | 237.5 -492.5 322.5 -387.5 | yes | single transistor, l2-slot (stretto stage) |
@@ -488,11 +489,20 @@ extents plus 14 units.
 | bg_core_pd | `l2s_su_bg` | MS1A, MS1B |  | 1617.5 -1012.5 1702.5 -827.5 | yes | existing, l2-slot (s16_bg) |
 | bg_core_pd | `l2s_p_w1l1` | SPG |  | 767.5 -972.5 852.5 -867.5 | yes | single transistor, l2-slot (stretto stage) |
 | bg_core_pd | `pnp8` | Q1, Q2 |  | 727.5 -252.5 992.5 -147.5 | yes | existing, passives (PNP, not a MOSFET) |
-| bg_core_pd | `bg_res` | RC[0:8], R1A[0:31], R1B[0:28], R0[0:2] | end stripes on vss | 552.5 -912.5 1432.5 -267.5 | **no**: the rectangle also holds NA, PA, PAC, SPG | existing, passives (resistors) |
-| bias_dist_pd | `pmos_dist_oa_mirror` | PO0, PO1, PO2 | row-end dummies 4/4 on vdd | 357.5 -932.5 1402.5 -827.5 | **no**: the rectangle also holds PB0, PB1 | new, l1-pmos-arrays |
-| bias_dist_pd | `pmos_oa_cascodes` | POC0, POC1, POC2 |  | 357.5 -812.5 1402.5 -707.5 | **no**: the rectangle also holds PBC0, PBC1 | l1-pmos-arrays, POC0..2 only (P8C out, decision 2; coordinator 717ddc1a) |
-| bias_dist_pd | `pmos_dist_bg_mirror` | PB0, PB1, PB2, PBV | row-end dummies on vdd | 557.5 -932.5 1882.5 -827.5 | **no**: the rectangle also holds PO1, PO2 | new, l1-pmos-arrays (decision 1 a) |
-| bias_dist_pd | `pmos_dist_bg_cascodes` | PBC0, PBC1, PBC2 |  | 557.5 -812.5 1602.5 -707.5 | **no**: the rectangle also holds POC1, POC2 | new, l1-pmos-arrays (PBC0..2, gate vpcl) |
+| bg_core_pd | `bg_res (1/2)` | R1A[0:31], R1B[0:28], R0[0:2] | end stripes on vss | 552.5 -372.5 1212.5 -267.5 | split, frame 1 of 2 | existing, passives (resistors) |
+| bg_core_pd | `bg_res (2/2)` | RC[0:8] |  | 1362.5 -912.5 1432.5 -807.5 | split, frame 2 of 2 | existing, passives (resistors) |
+| bias_dist_pd | `pmos_dist_oa_mirror (1/3)` | PO0 | row-end dummies 4/4 on vdd | 357.5 -932.5 442.5 -827.5 | split, frame 1 of 3 | new, l1-pmos-arrays |
+| bias_dist_pd | `pmos_dist_oa_mirror (2/3)` | PO1 |  | 837.5 -932.5 922.5 -827.5 | split, frame 2 of 3 | new, l1-pmos-arrays |
+| bias_dist_pd | `pmos_dist_oa_mirror (3/3)` | PO2 |  | 1317.5 -932.5 1402.5 -827.5 | split, frame 3 of 3 | new, l1-pmos-arrays |
+| bias_dist_pd | `pmos_oa_cascodes (1/3)` | POC0 |  | 357.5 -812.5 442.5 -707.5 | split, frame 1 of 3 | l1-pmos-arrays, POC0..2 only (P8C out, decision 2; coordinator 717ddc1a) |
+| bias_dist_pd | `pmos_oa_cascodes (2/3)` | POC1 |  | 837.5 -812.5 922.5 -707.5 | split, frame 2 of 3 | l1-pmos-arrays, POC0..2 only (P8C out, decision 2; coordinator 717ddc1a) |
+| bias_dist_pd | `pmos_oa_cascodes (3/3)` | POC2 |  | 1317.5 -812.5 1402.5 -707.5 | split, frame 3 of 3 | l1-pmos-arrays, POC0..2 only (P8C out, decision 2; coordinator 717ddc1a) |
+| bias_dist_pd | `pmos_dist_bg_mirror (1/3)` | PB0 | row-end dummies on vdd | 557.5 -932.5 642.5 -827.5 | split, frame 1 of 3 | new, l1-pmos-arrays (decision 1 a) |
+| bias_dist_pd | `pmos_dist_bg_mirror (2/3)` | PB1 |  | 1037.5 -932.5 1122.5 -827.5 | split, frame 2 of 3 | new, l1-pmos-arrays (decision 1 a) |
+| bias_dist_pd | `pmos_dist_bg_mirror (3/3)` | PB2, PBV |  | 1517.5 -932.5 1882.5 -827.5 | split, frame 3 of 3 | new, l1-pmos-arrays (decision 1 a) |
+| bias_dist_pd | `pmos_dist_bg_cascodes (1/3)` | PBC0 |  | 557.5 -812.5 642.5 -707.5 | split, frame 1 of 3 | new, l1-pmos-arrays (PBC0..2, gate vpcl) |
+| bias_dist_pd | `pmos_dist_bg_cascodes (2/3)` | PBC1 |  | 1037.5 -812.5 1122.5 -707.5 | split, frame 2 of 3 | new, l1-pmos-arrays (PBC0..2, gate vpcl) |
+| bias_dist_pd | `pmos_dist_bg_cascodes (3/3)` | PBC2 |  | 1517.5 -812.5 1602.5 -707.5 | split, frame 3 of 3 | new, l1-pmos-arrays (PBC0..2, gate vpcl) |
 | bias_dist_pd | `l2s_p_w12l1nf2` | PBCV |  | 1797.5 -812.5 1882.5 -707.5 | yes | single transistor, l2-slot (stretto stage; coordinator 01:48) |
 | bias_dist_pd | `l2s_p_w4l1` | PS0 |  | 357.5 -692.5 442.5 -587.5 | yes | single transistor, l2-slot (stretto stage) |
 | bias_dist_pd | `l2s_p_w4l1` | PS1 |  | 837.5 -692.5 922.5 -587.5 | yes | single transistor, l2-slot (stretto stage) |
@@ -500,14 +510,16 @@ extents plus 14 units.
 | bias_dist_pd | `l2s_p_w1l1` | TSP |  | 157.5 -232.5 242.5 -127.5 | yes | single transistor, l2-slot (stretto stage) |
 | bias_dist_pd | `l2s_p_w1l1` | SPU |  | 317.5 -232.5 402.5 -127.5 | yes | single transistor, l2-slot (stretto stage) |
 | bias_dist_pd | `l2s_tsn` | TSN |  | 157.5 -352.5 242.5 -247.5 | yes | existing, l2-slot (relaid as a simple transistor) |
-| bias_tree_rb | `nmirror_tree_rb` | NI, NBP, MDTN6, MDTN7 |  | 397.5 -452.5 1282.5 -167.5 | **no**: the rectangle also holds BNC | new, l1-nmos-arrays |
+| bias_tree_rb | `nmirror_tree_rb (1/2)` | NI, NBP |  | 397.5 -272.5 602.5 -167.5 | split, frame 1 of 2 | new, l1-nmos-arrays |
+| bias_tree_rb | `nmirror_tree_rb (2/2)` | MDTN6, MDTN7 |  | 1057.5 -452.5 1282.5 -347.5 | split, frame 2 of 2 | new, l1-nmos-arrays |
 | bias_tree_rb | `pmos_tree_mirror` | BP, PBNC, MDPBN |  | 397.5 -952.5 802.5 -847.5 | yes | new, l1-pmos-arrays |
 | bias_tree_rb | `nsw_tree_rb` | TGN, TDN |  | 157.5 -572.5 242.5 -167.5 | yes | new, l1-nmos-arrays (BNC taken out, owner via migration 67245e31) |
 | bias_tree_rb | `l2s_n_w1l15` | BNC |  | 757.5 -272.5 842.5 -167.5 | yes | single transistor, l2-slot (stretto stage) |
 | bias_tree_rb | `l2s_tgp` | TGP |  | 277.5 -692.5 362.5 -587.5 | yes | existing, l2-slot |
 | vcm_rb | `pmos_vcm_tail` | MDT[1:0], BT |  | 1167.5 -1192.5 1842.5 -1007.5 | yes | new, l1-pmos-arrays |
 | vcm_rb | `pmos_rb_tubs` | BA, BB |  | 1067.5 -742.5 1392.5 -637.5 | yes | existing, l1_pmos_primitives |
-| vcm_rb | `nmirror_bd_slot` | BD, BM, MDM[1:0] |  | 1107.5 -532.5 1842.5 -147.5 | **no**: the rectangle also holds CB | existing, regenerated with MDM as 2 x W 2 (l1-nmos-arrays) |
+| vcm_rb | `nmirror_bd_slot (1/2)` | BD, BM |  | 1107.5 -252.5 1352.5 -147.5 | split, frame 1 of 2 | existing, regenerated with MDM as 2 x W 2 (l1-nmos-arrays) |
+| vcm_rb | `nmirror_bd_slot (2/2)` | MDM[1:0] |  | 1757.5 -532.5 1842.5 -427.5 | split, frame 2 of 2 | existing, regenerated with MDM as 2 x W 2 (l1-nmos-arrays) |
 | vcm_rb | `nsw_vcm_rb` | SPD |  | 877.5 -252.5 962.5 -147.5 | yes | new, l1-nmos-arrays |
 | vcm_rb | `capb_cb` | CB |  | 1435 -222.5 1505 -117.5 | yes | existing, passives (MOS capacitor) |
 | vcm_rb | `l2s_rvcm` | RVCM_0, RVCM_1, RVCM_2, RVCM_3, RVCM_4, RVCM_5, RVCM_6, RVCM_7, RVCM_8, RVCM_9, RVCM_10, RVCM_11, RVCM_12, RVCM_13, RVCM_14, RVCM_15, RVCM_16, RVCM_17, RVCM_18, RVCM_19, RVCM_20, RVCM_21, RVCM_22, RVCM_23, RVCM_24, RVCM_25 | end stripes on vss | 272.5 -912.5 662.5 -167.5 | yes | existing, l2-slot (resistor) |
@@ -515,19 +527,18 @@ extents plus 14 units.
 | bypass_rb | `capb_vcm` | CBM |  | 265 -272.5 335 -167.5 | yes | existing, passives (MOS capacitor) |
 | bypass_rb | `capb_vref` | CBR |  | 465 -272.5 535 -167.5 | yes | existing, passives (MOS capacitor) |
 
-**Not adjacent (8 of 50 frames): one rectangle would also hold another primitive's instances.** The devices are not
-moved without the owner. Options per case: (a) split the frame into two or more dashed rectangles with the same
-label (`[P] cell (1/2)`, `(2/2)`); (b) the owner moves the instances together; (c) another grouping into primitives.
-Each single-transistor frame (updates of 2026-12-03, below) is adjacent. BNC as a single transistor (owner, migration
-67245e31) made `nsw_tree_rb` (TGN, TDN) adjacent.
+**Scattered cells: several small frames with the same label (the owner, 2026-12-03, question 6).** Where one
+rectangle around all of a cell's instances would also enclose other instances, the frame is split: `frame_list.py`
+merges the instances into the fewest groups whose rectangles hold no other instance, and labels them `[P] cell (k/n)`.
+The 50 frames become 62 rectangles, and none of them encloses another cell's instance. Eight cells are split:
+`pmos_dist_oa_mirror`, `pmos_oa_cascodes`, `pmos_dist_bg_mirror` and `pmos_dist_bg_cascodes` into three each
+(`bias_dist_pd` is drawn leg by leg); `pmos_bg_mirror` (SPG between PA and PB), `bg_res` (RC apart from the R1 / R0
+strings), `nmirror_tree_rb` (MDTN6 / MDTN7 apart from NI / NBP) and `nmirror_bd_slot` (MDM apart from BD / BM) into
+two each. The sheets are not redrawn.
 
-| sheet | frame | why | proposal |
-| --- | --- | --- | --- |
-| bias_dist_pd | `pmos_dist_oa_mirror`, `pmos_dist_bg_mirror`, `pmos_oa_cascodes` (POC0..2), `pmos_dist_bg_cascodes` | the sheet is drawn leg by leg: PO0 PB0 PO1 PB1 PO2 PB2 PBV in one row, the cascodes below, so the OA and BG frames interleave | (b): two groups on the sheet, OA columns and BG columns, the `d_k` nets wired across; else (a) one small frame per column |
-| bg_core_pd | `pmos_bg_mirror` | PB and PA at the two sides of the core, SPG between them | (a), or the owner moves SPG out of the row |
-| bg_core_pd | `bg_res` | resistor strings spread over the core | (a), one frame per string |
-| bias_tree_rb | `nmirror_tree_rb` | NI / NBP and the dummies MDTN6 / MDTN7 apart, BNC between | (a) |
-| vcm_rb | `nmirror_bd_slot` | BD / BM and the dummies MDM, with CB between | (a) |
+**Drawing them on the sheets:** after g2-slot has added the dummies (question 4), because those dummies become
+instances inside the frames. Then `frame_list.py` is rerun against the updated sheets, and the frames are added as
+graphics only, with each sheet netlisted before and after; the two netlists must be identical.
 
 **Update 2026-12-03 01:25 (coordinator, owner: "need to be rearranged by the stretto stage", rule 0):** l2-slot
 places the devices of `pmos_slot_switches`, `oa_nsmall_slot` and `bg_nsmall_slot`, and P0C / P2C, as single transistors

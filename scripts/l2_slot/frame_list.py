@@ -116,23 +116,49 @@ def main():
             if not got:
                 L.append(f"| {sheet} | `{cell}` | {', '.join(insts)} (not found: {', '.join(missing)}) | {dummies} | - | - | {lib} |")
                 continue
-            x1 = min(b[0] for _, b in got) - MARGIN
-            y1 = min(b[1] for _, b in got) - MARGIN
-            x2 = max(b[2] for _, b in got) + MARGIN
-            y2 = max(b[3] for _, b in got) + MARGIN
             mine = {n for n, _ in got}
-            foreign = []
-            for base, lst in boxes.items():
-                for n, b in lst:
-                    if n in mine:
-                        continue
-                    if b[0] < x2 and b[2] > x1 and b[1] < y2 and b[3] > y1:
-                        foreign.append(n)
-            adj = "yes" if not foreign else "**no**: the rectangle also holds " + ", ".join(sorted(foreign))
-            names = ", ".join(n for n, _ in got) + (f" (not on the sheet: {', '.join(missing)})" if missing else "")
-            L.append(f"| {sheet} | `{cell}` | {names} | {dummies} | {x1:g} {y1:g} {x2:g} {y2:g} | {adj} | {lib} |")
-            extra.append(f"P 10 5 {x1:g} {y1:g} {x2:g} {y1:g} {x2:g} {y2:g} {x1:g} {y2:g} {x1:g} {y1:g} {{dash=6}}")
-            extra.append(f"T {{[P] {cell}}} {x1 + 5:g} {y1 - 22:g} 0 0 0.25 0.25 {{layer=10}}")
+            others = [(n, bx) for lst in boxes.values() for (n, bx) in lst if n not in mine]
+
+            def rect(cl):
+                return (min(bx[0] for _, bx in cl) - MARGIN, min(bx[1] for _, bx in cl) - MARGIN,
+                        max(bx[2] for _, bx in cl) + MARGIN, max(bx[3] for _, bx in cl) + MARGIN)
+
+            def foreign(r):
+                return sorted(n for n, bx in others if bx[0] < r[2] and bx[2] > r[0] and bx[1] < r[3] and bx[3] > r[1])
+
+            # owner 2026-12-03 (question 6): a cell whose instances are scattered gets several small frames with the
+            # same label. Greedy: merge the two clusters whose joint rectangle is smallest and holds no other
+            # instance, until no such pair is left.
+            cls = [[g] for g in got]
+            while True:
+                best = None
+                for i in range(len(cls)):
+                    for j in range(i + 1, len(cls)):
+                        r = rect(cls[i] + cls[j])
+                        if not foreign(r):
+                            area = (r[2] - r[0]) * (r[3] - r[1])
+                            if best is None or area < best[0]:
+                                best = (area, i, j)
+                if best is None:
+                    break
+                _, i, j = best
+                cls[i] = cls[i] + cls[j]
+                del cls[j]
+            cls.sort(key=lambda c: (rect(c)[0], rect(c)[1]))
+            nfr = len(cls)
+            for k, cl in enumerate(cls, 1):
+                x1, y1, x2, y2 = rect(cl)
+                fo = foreign((x1, y1, x2, y2))
+                tag = cell if nfr == 1 else f"{cell} ({k}/{nfr})"
+                adj = ("yes" if nfr == 1 else f"split, frame {k} of {nfr}") if not fo else \
+                    "**no**: the rectangle also holds " + ", ".join(fo)
+                names = ", ".join(n for n, _ in cl)
+                if k == 1 and missing:
+                    names += f" (not on the sheet: {', '.join(missing)})"
+                L.append(f"| {sheet} | `{tag}` | {names} | {dummies if k == 1 else ''} | {x1:g} {y1:g} {x2:g} {y2:g} | "
+                         f"{adj} | {lib} |")
+                extra.append(f"P 10 5 {x1:g} {y1:g} {x2:g} {y1:g} {x2:g} {y2:g} {x1:g} {y2:g} {x1:g} {y1:g} {{dash=6}}")
+                extra.append(f"T {{[P] {tag}}} {x1 + 5:g} {y1 - 22:g} 0 0 0.25 0.25 {{layer=10}}")
         if outdir and extra:
             os.makedirs(outdir, exist_ok=True)
             PM.render(xs, mig, sch, extra, os.path.join(outdir, f"{sheet}_frames.svg"),

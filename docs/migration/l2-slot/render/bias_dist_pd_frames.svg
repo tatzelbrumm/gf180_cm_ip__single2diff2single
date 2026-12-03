@@ -506,10 +506,18 @@ text {font-family: Sans-Serif;}
 <path class="l6" d="M27.892 664.837L59.9692 664.837"/>
 <path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M185.81 171.342L1014.88 171.342L1014.88 393.415L185.81 393.415L185.81 171.342"/>
 <path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M87.1114 487.179L254.9 487.179L254.9 630.293L87.1114 630.293L87.1114 487.179"/>
-<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M204.317 224.393L720.019 224.393L720.019 276.21L204.317 276.21L204.317 224.393"/>
-<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M204.317 283.612L720.019 283.612L720.019 335.429L204.317 335.429L204.317 283.612"/>
-<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M303.016 224.393L956.897 224.393L956.897 276.21L303.016 276.21L303.016 224.393"/>
-<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M303.016 283.612L818.718 283.612L818.718 335.429L303.016 335.429L303.016 283.612"/>
+<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M204.317 224.393L246.264 224.393L246.264 276.21L204.317 276.21L204.317 224.393"/>
+<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M441.194 224.393L483.141 224.393L483.141 276.21L441.194 276.21L441.194 224.393"/>
+<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M678.072 224.393L720.019 224.393L720.019 276.21L678.072 276.21L678.072 224.393"/>
+<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M204.317 283.612L246.264 283.612L246.264 335.429L204.317 335.429L204.317 283.612"/>
+<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M441.194 283.612L483.141 283.612L483.141 335.429L441.194 335.429L441.194 283.612"/>
+<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M678.072 283.612L720.019 283.612L720.019 335.429L678.072 335.429L678.072 283.612"/>
+<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M303.016 224.393L344.963 224.393L344.963 276.21L303.016 276.21L303.016 224.393"/>
+<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M539.893 224.393L581.84 224.393L581.84 276.21L539.893 276.21L539.893 224.393"/>
+<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M776.771 224.393L956.897 224.393L956.897 276.21L776.771 276.21L776.771 224.393"/>
+<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M303.016 283.612L344.963 283.612L344.963 335.429L303.016 335.429L303.016 283.612"/>
+<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M539.893 283.612L581.84 283.612L581.84 335.429L539.893 335.429L539.893 283.612"/>
+<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M776.771 283.612L818.718 283.612L818.718 335.429L776.771 335.429L776.771 283.612"/>
 <path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M914.95 283.612L956.897 283.612L956.897 335.429L914.95 335.429L914.95 283.612"/>
 <path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M204.317 342.832L246.264 342.832L246.264 394.649L204.317 394.649L204.317 342.832"/>
 <path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M441.194 342.832L483.141 342.832L483.141 394.649L441.194 394.649L441.194 342.832"/>
@@ -702,7 +710,7 @@ text {font-family: Sans-Serif;}
 <text fill="#0099cc"  xml:space="preserve" font-size="8.46838" transform="translate(155.239, 283.591)" >vpcl</text>
 <text fill="#222222"  xml:space="preserve" font-size="10.2647" transform="translate(222.823, 676.625)" >         bias_dist_pd_frames_preview.sch</text>
 <text fill="#222222"  xml:space="preserve" font-size="10.2647" transform="translate(222.823, 661.82)" >C. Maier (IHP) / g2-slot</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.2647" transform="translate(504.216, 661.82)" >2026-12-03  01:49:36</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.2647" transform="translate(506.216, 661.82)" >2026-12-03  01:51:43</text>
 <text fill="#222222"  xml:space="preserve" font-size="25.6617" transform="translate(109.319, 675.801)" >SCHEM</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="8.46838" transform="translate(140.162, 515.533)" >vpc_bg</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="8.46838" transform="translate(81.15, 540.208)" >selbg</text>
@@ -868,10 +876,18 @@ text {font-family: Sans-Serif;}
 <text fill="#222222"  xml:space="preserve" font-size="7.69852" transform="translate(57.5017, 95.4251)" >vdd, so only the selected column conducts. PS_k (gate en_k_b) connects the leg to iout_k. The bandgap cascode gate</text>
 <text fill="#222222"  xml:space="preserve" font-size="7.69852" transform="translate(57.5017, 108.256)" >vpcl is vpc_bg (selbg high) or vdd (SPU). PBV / PBCV: the vcm leg, always from the bandgap core.</text>
 <text fill="#222222"  xml:space="preserve" font-size="7.69852" transform="translate(57.5017, 121.087)" >Drawn after the style of the IHP sheets (no IHP counterpart: IHP's bias_dist_pd is a different circuit).</text>
-<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(206.784, 219.361)" >[P] pmos_dist_oa_mirror</text>
-<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(206.784, 278.581)" >[P] pmos_oa_cascodes</text>
-<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(305.483, 219.361)" >[P] pmos_dist_bg_mirror</text>
-<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(305.483, 278.581)" >[P] pmos_dist_bg_cascodes</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(206.784, 219.361)" >[P] pmos_dist_oa_mirror (1/3)</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(443.662, 219.361)" >[P] pmos_dist_oa_mirror (2/3)</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(680.539, 219.361)" >[P] pmos_dist_oa_mirror (3/3)</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(206.784, 278.581)" >[P] pmos_oa_cascodes (1/3)</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(443.662, 278.581)" >[P] pmos_oa_cascodes (2/3)</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(680.539, 278.581)" >[P] pmos_oa_cascodes (3/3)</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(305.483, 219.361)" >[P] pmos_dist_bg_mirror (1/3)</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(542.361, 219.361)" >[P] pmos_dist_bg_mirror (2/3)</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(779.238, 219.361)" >[P] pmos_dist_bg_mirror (3/3)</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(305.483, 278.581)" >[P] pmos_dist_bg_cascodes (1/3)</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(542.361, 278.581)" >[P] pmos_dist_bg_cascodes (2/3)</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(779.238, 278.581)" >[P] pmos_dist_bg_cascodes (3/3)</text>
 <text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(917.417, 278.581)" >[P] l2s_p_w12l1nf2</text>
 <text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(206.784, 337.8)" >[P] l2s_p_w4l1</text>
 <text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(443.662, 337.8)" >[P] l2s_p_w4l1</text>

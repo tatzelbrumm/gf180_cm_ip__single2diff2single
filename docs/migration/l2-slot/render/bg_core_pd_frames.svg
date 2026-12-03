@@ -447,7 +447,8 @@ text {font-family: Sans-Serif;}
 <path class="l10" stroke-dasharray="2.61007,2.61007" style="fill:none;" d="M106.386 546.018L155.325 546.018L155.325 611.269L106.386 611.269L106.386 546.018"/>
 <path class="l10" stroke-dasharray="2.61007,2.61007" style="fill:none;" d="M440.801 159.945L481.04 159.945L481.04 208.884L440.801 208.884L440.801 159.945"/>
 <path class="l10" stroke-dasharray="2.61007,2.61007" style="fill:none;" d="M864.937 102.85L979.128 102.85L979.128 271.417L864.937 271.417L864.937 102.85"/>
-<path class="l10" stroke-dasharray="2.61007,2.61007" style="fill:none;" d="M254.562 155.867L578.101 155.867L578.101 212.962L254.562 212.962L254.562 155.867"/>
+<path class="l10" stroke-dasharray="2.61007,2.61007" style="fill:none;" d="M254.562 155.867L300.782 155.867L300.782 212.962L254.562 212.962L254.562 155.867"/>
+<path class="l10" stroke-dasharray="2.61007,2.61007" style="fill:none;" d="M531.882 155.867L578.101 155.867L578.101 212.962L531.882 212.962L531.882 155.867"/>
 <path class="l10" stroke-dasharray="2.61007,2.61007" style="fill:none;" d="M254.562 221.119L578.101 221.119L578.101 278.214L254.562 278.214L254.562 221.119"/>
 <path class="l10" stroke-dasharray="2.61007,2.61007" style="fill:none;" d="M254.562 416.874L578.101 416.874L578.101 473.969L254.562 473.969L254.562 416.874"/>
 <path class="l10" stroke-dasharray="2.61007,2.61007" style="fill:none;" d="M145.809 416.874L192.029 416.874L192.029 473.969L145.809 473.969L145.809 416.874"/>
@@ -456,7 +457,8 @@ text {font-family: Sans-Serif;}
 <path class="l10" stroke-dasharray="2.61007,2.61007" style="fill:none;" d="M896.203 134.116L942.423 134.116L942.423 234.713L896.203 234.713L896.203 134.116"/>
 <path class="l10" stroke-dasharray="2.61007,2.61007" style="fill:none;" d="M434.004 155.867L480.224 155.867L480.224 212.962L434.004 212.962L434.004 155.867"/>
 <path class="l10" stroke-dasharray="2.61007,2.61007" style="fill:none;" d="M412.253 547.377L556.351 547.377L556.351 604.472L412.253 604.472L412.253 547.377"/>
-<path class="l10" stroke-dasharray="2.61007,2.61007" style="fill:none;" d="M317.095 188.493L795.607 188.493L795.607 539.221L317.095 539.221L317.095 188.493"/>
+<path class="l10" stroke-dasharray="2.61007,2.61007" style="fill:none;" d="M317.095 482.125L675.979 482.125L675.979 539.221L317.095 539.221L317.095 482.125"/>
+<path class="l10" stroke-dasharray="2.61007,2.61007" style="fill:none;" d="M757.544 188.493L795.607 188.493L795.607 245.588L757.544 245.588L757.544 188.493"/>
 <text fill="#0099cc"  xml:space="preserve" font-size="9.33099" transform="translate(43.2511, 144.288)" >vdd</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="9.33099" transform="translate(45.2511, 633.676)" >vss</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="9.33099" transform="translate(826.874, 329.508)" >vpg</text>
@@ -557,7 +559,7 @@ text {font-family: Sans-Serif;}
 <text fill="#222222"  xml:space="preserve" font-size="5.65515" transform="translate(443.833, 173.236)" >XSPG</text>
 <text fill="#222222"  xml:space="preserve" font-size="11.3103" transform="translate(231.452, 675.916)" >         bg_core_pd_frames_preview.sch</text>
 <text fill="#222222"  xml:space="preserve" font-size="11.3103" transform="translate(231.452, 659.603)" >C. Maier (IHP) / g2-slot</text>
-<text fill="#222222"  xml:space="preserve" font-size="11.3103" transform="translate(542.307, 659.603)" >2026-12-03  01:49:36</text>
+<text fill="#222222"  xml:space="preserve" font-size="11.3103" transform="translate(544.307, 659.603)" >2026-12-03  01:51:43</text>
 <text fill="#222222"  xml:space="preserve" font-size="28.2757" transform="translate(106.386, 675.007)" >SCHEM</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="7.63445" transform="translate(256.437, 475.543)" >eb</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="7.63445" transform="translate(148.684, 345.039)" >ks</text>
@@ -812,7 +814,8 @@ text {font-family: Sans-Serif;}
 <text fill="#222222"  xml:space="preserve" font-size="8.48272" transform="translate(49.2908, 46.388)" >self-biased cascode. vpg / vpc out to bias_dist_pd (the IHP output leg PO / POC moved there). en / en_b from s16_ctrl;</text>
 <text fill="#222222"  xml:space="preserve" font-size="8.48272" transform="translate(49.2908, 60.5259)" >start-up MS1 = 2 x pfet_06v0 0.36 / 30 um in series (MS1A / MS1B). Ported from the hand-drawn IHP sheet (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, claude/c4-replica-bias)</text>
 <text fill="#222222"  xml:space="preserve" font-size="8.48272" transform="translate(49.2908, 74.6638)" >by scripts/g2slot/port_sheets.py: same placement and wiring, gf180 devices and sizes from macros/bg_core_pd/netlist/source/bg_core_pd.spice.</text>
-<text fill="#880088"  xml:space="preserve" font-size="7.06893" transform="translate(257.281, 150.323)" >[P] pmos_bg_mirror</text>
+<text fill="#880088"  xml:space="preserve" font-size="7.06893" transform="translate(257.281, 150.323)" >[P] pmos_bg_mirror (1/2)</text>
+<text fill="#880088"  xml:space="preserve" font-size="7.06893" transform="translate(534.6, 150.323)" >[P] pmos_bg_mirror (2/2)</text>
 <text fill="#880088"  xml:space="preserve" font-size="7.06893" transform="translate(257.281, 215.574)" >[P] pmos_bg_cascodes</text>
 <text fill="#880088"  xml:space="preserve" font-size="7.06893" transform="translate(257.281, 411.329)" >[P] bg_npair_slot</text>
 <text fill="#880088"  xml:space="preserve" font-size="7.06893" transform="translate(148.528, 411.329)" >[P] l2s_n_w10l1</text>
@@ -821,5 +824,6 @@ text {font-family: Sans-Serif;}
 <text fill="#880088"  xml:space="preserve" font-size="7.06893" transform="translate(898.922, 128.572)" >[P] l2s_su_bg</text>
 <text fill="#880088"  xml:space="preserve" font-size="7.06893" transform="translate(436.723, 150.323)" >[P] l2s_p_w1l1</text>
 <text fill="#880088"  xml:space="preserve" font-size="7.06893" transform="translate(414.972, 541.833)" >[P] pnp8</text>
-<text fill="#880088"  xml:space="preserve" font-size="7.06893" transform="translate(319.814, 182.949)" >[P] bg_res</text>
+<text fill="#880088"  xml:space="preserve" font-size="7.06893" transform="translate(319.814, 476.581)" >[P] bg_res (1/2)</text>
+<text fill="#880088"  xml:space="preserve" font-size="7.06893" transform="translate(760.262, 182.949)" >[P] bg_res (2/2)</text>
 </svg>
