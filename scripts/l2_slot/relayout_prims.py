@@ -581,6 +581,26 @@ def capb_cb_variant(w, l):
                     os.path.join(OUT, "netlist", "source", name + ".spice"), vd], cwd=ROOT, env=env, check=True,
                    stdout=subprocess.DEVNULL)
     s = json.load(open(os.path.join(vd, "summary.json")))
+    if (w, l) != CAPB_CB[0]:     # negative: this layout against the unchanged 12 x 12 netlist must fail on W / L
+        import tempfile
+        w0, l0 = CAPB_CB[0]
+        ref = f"capb_cb_w{w0}l{l0}"
+        with tempfile.TemporaryDirectory() as td:
+            rsp = os.path.join(td, "ref.spice")
+            with open(os.path.join(OUT, "netlist", "source", ref + ".spice")) as f:
+                open(rsp, "w").write(f.read().replace(ref, name))
+            subprocess.run([sys.executable, "-m", "passives.checks", gds, name, rsp, os.path.join(td, "out")],
+                           cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            ns = json.load(open(os.path.join(td, "out", "summary.json")))
+        neg = dict(test=f"layout {name} against the unchanged {w0} x {l0} reference ({ref}.spice, renamed)",
+                   expect="fail", klayout_lvs=ns.get("klayout_lvs_result"), klayout_lvs_pass=ns.get("klayout_lvs_pass"),
+                   netgen=ns["lvs_final"], netgen_property_errors=ns.get("lvs_property_errors"),
+                   netgen_pass=ns["lvs_pass"],
+                   verdict="fails as expected" if not ns.get("klayout_lvs_pass") and not ns["lvs_pass"]
+                   else "DID NOT FAIL")
+        with open(os.path.join(vd, "negative.json"), "w") as f:
+            json.dump(neg, f, indent=1)
+        print(f"{name}: negative (against {ref}) {neg['verdict']}", flush=True)
     info = json.load(open(os.path.join(OUT, "layout", "gds", name + ".json")))
     img = os.path.join(OUT, "render")
     draw(gds, os.path.join(img, name + ".png"))
