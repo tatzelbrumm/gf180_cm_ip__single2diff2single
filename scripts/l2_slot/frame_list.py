@@ -11,7 +11,7 @@ the devices are not moved without the owner). Writes Markdown to stdout and, wit
 each sheet with the frames drawn in the IHP style (P layer 10, dash=6, label above the top-left corner), exported by
 xschem from a temporary copy (the sheets are not changed).
 
-    python3 scripts/l2_slot/frame_list.py <migration checkout> [<preview dir>] > frames.md
+    python3 scripts/l2_slot/frame_list.py <sheets checkout> [<preview dir> [<rectangle list dir>]] > frames.md
 """
 import os
 import re
@@ -27,23 +27,23 @@ FRAMES = {
     # pmos_slot_switches, oa_nsmall_slot, bg_nsmall_slot and P0C / P2C as single transistors at the stretto stage;
     # the planned l1-pmos-arrays cells pmos_dist_switches, pmos_oa_core_misc and pmos_bg_startup are dropped.
     "oa_core_pd": [
-        ("pmos_oa_core_mirror", ["P0", "P2", "P8"], "row-end dummies 4/4 on vdd; P0's partner finger (off, vpg - vdd)", "new, l1-pmos-arrays"),
+        ("pmos_oa_core_mirror", ["P0", "P2", "P8", "DMPL", "DMPR", "DP0"], "DMPL, DMPR (ends), DP0 (P0's partner)", "accepted, l1-pmos-arrays c33b0ab6"),
         ("l2s_p_w8l1nf2", ["P8C"], "", "single transistor, l2-slot (stretto stage; decision 2, coordinator 717ddc1a)"),
         ("l2s_p_w1l1", ["P0C"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_p_w2l1", ["P2C"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_su_oa", ["MS1A", "MS1B"], "", "existing, l2-slot (relaid: side by side, gates abutted)"),
         ("l2s_p_w1l1", ["SVPG"], "", "single transistor, l2-slot (stretto stage)"),
-        ("oa_npair_slot", ["M10", "M11"], "row-end dummies on vres, gate vnc", "existing, nmos_primitives"),
-        ("oa_triode_slot", ["MCS", "MCL"], "row-end dummies on vbr", "existing, nmos_primitives"),
+        ("oa_npair_slot", ["M10", "M11", "DN0", "DN1"], "DN0, DN1", "existing, nmos_primitives"),
+        ("oa_triode_slot", ["MCS", "MCL", "DT0", "DT1"], "DT0, DT1", "existing, nmos_primitives"),
         ("l2s_n_w10l1", ["MC10"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_n_w10l1", ["MS2"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_n_w1l1", ["SKS"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_n_w0p5l2", ["MS3"], "", "single transistor, l2-slot (stretto stage)")],
     "bias_dist_pd": [
-        ("pmos_dist_oa_mirror", ["PO0", "PO1", "PO2"], "row-end dummies 4/4 on vdd", "new, l1-pmos-arrays"),
-        ("pmos_oa_cascodes", ["POC0", "POC1", "POC2"], "", "l1-pmos-arrays, POC0..2 only (P8C out, decision 2; coordinator 717ddc1a)"),
-        ("pmos_dist_bg_mirror", ["PB0", "PB1", "PB2", "PBV"], "row-end dummies on vdd", "new, l1-pmos-arrays (decision 1 a)"),
-        ("pmos_dist_bg_cascodes", ["PBC0", "PBC1", "PBC2"], "", "new, l1-pmos-arrays (PBC0..2, gate vpcl)"),
+        ("pmos_dist_oa_mirror", ["PO0", "PO1", "PO2", "DPOL", "DPOR"], "DPOL, DPOR", "accepted, l1-pmos-arrays c33b0ab6"),
+        ("pmos_oa_cascodes", ["POC0", "POC1", "POC2"], "", "accepted, l1-pmos-arrays c33b0ab6 (POC0..2; P8C out, decision 2)"),
+        ("pmos_dist_bg_mirror", ["PB0", "PB1", "PB2", "PBV", "DPBL", "DPBR"], "DPBL, DPBR", "accepted, l1-pmos-arrays c33b0ab6 (decision 1 a)"),
+        ("pmos_dist_bg_cascodes", ["PBC0", "PBC1", "PBC2"], "", "accepted, l1-pmos-arrays c33b0ab6 (PBC0..2, gate vpcl)"),
         ("l2s_p_w12l1nf2", ["PBCV"], "", "single transistor, l2-slot (stretto stage; coordinator 01:48)"),
         ("l2s_p_w4l1", ["PS0"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_p_w4l1", ["PS1"], "", "single transistor, l2-slot (stretto stage)"),
@@ -52,31 +52,31 @@ FRAMES = {
         ("l2s_p_w1l1", ["SPU"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_tsn", ["TSN"], "", "existing, l2-slot (relaid as a simple transistor)")],
     "bg_core_pd": [
-        ("pmos_bg_mirror", ["PA", "PB"], "row-end dummies on vdd", "existing name, l1-pmos-arrays: PA / PB only after decision 1 a"),
-        ("pmos_bg_cascodes", ["PBC", "PAC"], "", "existing name, l1-pmos-arrays: without PBCV after decision 1 a"),
-        ("bg_npair_slot", ["NA", "NB"], "dummy columns, all vss", "existing, nmos_primitives (stacked 69808bb, on hold)"),
+        ("pmos_bg_mirror", ["PA", "PB", "DPL", "DPR"], "DPL, DPR", "accepted, l1-pmos-arrays c33b0ab6 (PA / PB, decision 1 a)"),
+        ("pmos_bg_cascodes", ["PBC", "PAC"], "", "accepted, l1-pmos-arrays c33b0ab6 (PBC / PAC, decision 1 a)"),
+        ("bg_npair_slot", ["NA", "NB", "DNP0", "DNP1"], "DNP0, DNP1", "existing, nmos_primitives"),
         ("l2s_n_w10l1", ["MS2"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_n_w1l1", ["SKS"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_n_w0p5l2", ["MS3"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_su_bg", ["MS1A", "MS1B"], "", "existing, l2-slot (s16_bg)"),
         ("l2s_p_w1l1", ["SPG"], "", "single transistor, l2-slot (stretto stage)"),
         ("pnp8", ["Q1", "Q2"], "", "existing, passives (PNP, not a MOSFET)"),
-        ("bg_res", ["RC", "R1A", "R1B", "R0"], "end stripes on vss", "existing, passives (resistors)")],
+        ("bg_res", ["RC", "R1A", "R1B", "R0", "DR0", "DR1", "DR2", "DR3"], "DR0..DR3", "existing, passives (resistors)")],
     "bias_tree_rb": [
-        ("nmirror_tree_rb", ["NI", "NBP", "MDTN6", "MDTN7"], "", "new, l1-nmos-arrays"),
-        ("pmos_tree_mirror", ["BP", "PBNC", "MDPBN"], "", "new, l1-pmos-arrays"),
+        ("nmirror_tree_rb", ["NI", "NBP", "MDTN6", "MDTN7"], "MDTN6, MDTN7", "new, l1-nmos-arrays"),
+        ("pmos_tree_mirror", ["BP", "PBNC", "MDPBN"], "MDPBN", "l1-pmos-arrays, being built under this name (decision 3)"),
         ("nsw_tree_rb", ["TGN", "TDN"], "", "new, l1-nmos-arrays (BNC taken out, owner via migration 67245e31)"),
         ("l2s_n_w1l15", ["BNC"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_tgp", ["TGP"], "", "existing, l2-slot")],
     "vcm_rb": [
-        ("pmos_vcm_tail", ["MDT", "BT"], "", "new, l1-pmos-arrays"),
+        ("pmos_vcm_tail", ["MDT", "BT"], "MDT[1:0]", "l1-pmos-arrays, being built under this name (decision 3)"),
         ("pmos_rb_tubs", ["BA", "BB"], "", "existing, l1_pmos_primitives"),
-        ("nmirror_bd_slot", ["BD", "BM", "MDM"], "", "existing, regenerated with MDM as 2 x W 2 (l1-nmos-arrays)"),
+        ("nmirror_bd_slot", ["BD", "BM", "MDM"], "MDM[1:0]", "existing, regenerated with MDM as 2 x W 2 (l1-nmos-arrays)"),
         ("nsw_vcm_rb", ["SPD"], "", "new, l1-nmos-arrays"),
         ("capb_cb", ["CB"], "", "existing, passives (MOS capacitor)"),
-        ("l2s_rvcm", [f"RVCM_{k}" for k in range(26)], "end stripes on vss", "existing, l2-slot (resistor)")],
+        ("l2s_rvcm", [f"RVCM_{k}" for k in range(26)] + ["DRV0", "DRV1", "DRV2", "DRV3"], "DRV0..DRV3", "existing, l2-slot (resistor)")],
     "vref_s2d_rb": [
-        ("nfold_vref_rb", ["F", "SF", "SPD"], "F row-end dummies on vdd, gate vbnc", "new, l1-nmos-arrays")],
+        ("nfold_vref_rb", ["F", "SF", "SPD"], "", "new, l1-nmos-arrays (no F end dummies: DFLD removed by the owner)")],
     "bypass_rb": [
         ("capb_vcm", ["CBM"], "", "existing, passives (MOS capacitor)"),
         ("capb_vref", ["CBR"], "", "existing, passives (MOS capacitor)")],
@@ -92,11 +92,13 @@ MARGIN = 14
 def main():
     mig = sys.argv[1]
     outdir = sys.argv[2] if len(sys.argv) > 2 else None
+    fdir = sys.argv[3] if len(sys.argv) > 3 else None     # rectangle list: <sheet>.frames (xschem lines) + frames.json
+    allf = []
     sys.path.insert(0, os.path.join(mig, "scripts", "g2slot"))
     import xs
     xs.ROOT = mig
     xs.RC = f"{mig}/macros/slot_16/schematic/xschem/xschemrc"
-    L = ["| sheet | frame (primitive cell) | instances | layout dummies inside (no sheet instance) | rectangle x1 y1 x2 y2 | "
+    L = ["| sheet | frame (primitive cell) | instances | sheet dummies among them | rectangle x1 y1 x2 y2 | "
          "adjacent? | cell |", "| --- | --- | --- | --- | --- | --- | --- |"]
     for sheet, rel in PM.SHEETS:
         if sheet not in FRAMES:
@@ -159,11 +161,25 @@ def main():
                          f"{adj} | {lib} |")
                 extra.append(f"P 10 5 {x1:g} {y1:g} {x2:g} {y1:g} {x2:g} {y2:g} {x1:g} {y2:g} {x1:g} {y1:g} {{dash=6}}")
                 extra.append(f"T {{[P] {tag}}} {x1 + 5:g} {y1 - 22:g} 0 0 0.25 0.25 {{layer=10}}")
+        if fdir and extra:
+            os.makedirs(fdir, exist_ok=True)
+            with open(os.path.join(fdir, f"{sheet}.frames"), "w") as f:
+                f.write(f"* frames for {rel} (owner: IHP style, layer 10, dash=6, '[P] cell (k/n)'); append to the sheet\n")
+                f.write("\n".join(extra) + "\n")
+            allf.extend(dict(sheet=sheet, file=rel, label=extra[i + 1].split("{")[1].split("}")[0],
+                             polygon=extra[i], text=extra[i + 1]) for i in range(0, len(extra), 2))
         if outdir and extra:
             os.makedirs(outdir, exist_ok=True)
             PM.render(xs, mig, sch, extra, os.path.join(outdir, f"{sheet}_frames.svg"),
                       os.path.join(outdir, f"{sheet}_frames.png"), suffix="_frames_preview")
     print("\n".join(L))
+    if fdir:
+        import json
+        with open(os.path.join(fdir, "frames.json"), "w") as f:
+            import subprocess
+            rev = subprocess.run(["git", "-C", mig, "rev-parse", "--short=8", "HEAD"], capture_output=True,
+                                 text=True).stdout.strip()
+            json.dump(dict(sheets_commit=rev, frames=allf), f, indent=1)
 
 
 if __name__ == "__main__":
