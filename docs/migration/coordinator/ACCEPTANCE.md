@@ -396,3 +396,28 @@ not in this task.
 
 Correction to the 01:30 entry: the back-annotation "P8C 2 x 4 um -> 5 x 1.6 um" is void. P8C is now the single
 transistor l2s_p_w8l1nf2 (W 8, L 1, nf 2, fingers 4 um), as on the sheet; the sheet does not change.
+
+## Repartition, l1-pmos-arrays: per-sheet PMOS cells, 2026-12-03 02:10 UTC
+
+`claude/l1-pmos-arrays` @ c33b0ab6 (owner decisions 1 and 2, migration 717ddc1a).
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Rebuild | `export USER=root; C="pmos_oa_core_mirror pmos_dist_oa_mirror pmos_oa_cascodes pmos_dist_bg_mirror pmos_dist_bg_cascodes pmos_dist_bgv_cascode pmos_bg_mirror pmos_bg_cascodes"; python3 -I scripts/primitives/pmos_build.py $C; python3 -I scripts/primitives/pmos_build.py --magic $C; python3 -I scripts/primitives/ring_check.py $C` | rc 0; all 8: KLayout DRC clean, LVS match, negative test fails as expected, Magic DRC 0, netgen match; one n+ ring, COMP 0.36 um, one contact row |
+| XOR | KLayout per layer, rebuilt vs committed | 0 for all 8 |
+| Latch-up | `lu_check.py` (claude/l2-slot bf1f9e2e) | LU.4 <= 9.80 um everywhere; LU.7 below 3 % in pmos_dist_oa_mirror (2.2 %) and pmos_dist_bg_mirror (2.9 %): block-level check decides (7d7948c7 item 3) |
+
+| Cell | Sheet | W x H um | LU.7 |
+| --- | --- | --- | --- |
+| pmos_oa_core_mirror | oa_core_pd | 26.56 x 24.46 | 4.0 % |
+| pmos_dist_oa_mirror | bias_dist_pd | 94.46 x 24.46 | 2.2 % |
+| pmos_oa_cascodes | bias_dist_pd | 11.50 x 19.10 | 8.2 % |
+| pmos_dist_bg_mirror | bias_dist_pd | 41.56 x 25.08 | 2.9 % |
+| pmos_dist_bg_cascodes | bias_dist_pd | 6.94 x 25.10 | 14.5 % |
+| pmos_bg_mirror | bg_core_pd | 24.96 x 23.84 | 3.8 % |
+| pmos_bg_cascodes | bg_core_pd | 6.94 x 18.20 | 16.1 % |
+
+**ACCEPTED**: the 7 cells above. `pmos_dist_bgv_cascode` passes too but is not used (PBCV is l2-slot's single
+transistor l2s_p_w12l1nf2); to be marked retired. Retired: pmos_oa_mirror, pmos_bg_leg_cascodes. Not yet built:
+pmos_tree_mirror, pmos_vcm_tail (requested). The sheets' PMOS end dummies must be copied from these cells' reference
+netlists (2 x W 4 L 4 nf 4 per mirror); sent to g2-slot.
