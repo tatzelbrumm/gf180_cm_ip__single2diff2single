@@ -8,7 +8,7 @@ Session `session_01XU3KH93H4vzCmnYLeojCq2`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 15:33; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 00:10; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:32
 
@@ -7262,7 +7262,7 @@ find / -name export_chatlog.py -not -path '*/proc/*' 2>/dev/null | head -3; ls s
 
 </details>
 
-*[Export and redact the chat log (in the cloud container).]*
+*[Export and redact the chat log (in the cloud container; 8 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -7276,6 +7276,1026 @@ n=s.count(frag); s=s.replace(frag,'[redacted]'); s,m=re.subn(r'[A-Za-z0-9._%+-]+
 open(p,'w').write(s); print('redacted',n,m)
 EOF
 grep -c "$(python3 -c 'print("".join(map(chr,[99,109,46,104,97,114,100,119,97,114,101])))')" $O; wc -c $O
+```
+
+</details>
+
+I exported and redacted the chat log; next I'm checking its title, then pushing the notes branch.
+
+*[Compare the header of the new and previous chat log export (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher/chatlog; sed -n '1,12p' 2026-12-01_opus_migration_h-harness.md; git -C /home/user/sudel log -1 --format=%H -- sudelbuecher/chatlog/2026-12-01_opus_migration_h-harness.md | xargs -I{} git -C /home/user/sudel show {}:sudelbuecher/chatlog/2026-12-01_opus_migration_h-harness.md | sed -n '1,12p'
+```
+
+</details>
+
+*[Fix chat log title, commit and push the notes branch (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && sed -i '5s/^# $/# Migration session h-harness: harness views, slot layout, test build, hand-off package/' sudelbuecher/chatlog/2026-12-01_opus_migration_h-harness.md && sed -n 5p sudelbuecher/chatlog/2026-12-01_opus_migration_h-harness.md && grep -ciE '[A-Za-z0-9._%+-]+@gmail\.com' sudelbuecher/chatlog/2026-12-01_opus_migration_h-harness.md; git add -A sudelbuecher/logs/migration/h-harness sudelbuecher/chatlog/2026-12-01_opus_migration_h-harness.md && git status --short | head && git commit -qm "h-harness: run 7 aborted (wide-pad flow abandoned): stage2-aborted bundles (no tag), RUN7_RESULTS, RUNLOG; chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH93H4vzCmnYLeojCq2" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher 2>&1 | tail -2; git log --oneline -2
+```
+
+</details>
+
+*[Confirm the notes push landed (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git rev-parse --short FETCH_HEAD HEAD
+```
+
+</details>
+
+*[Confirm the notes push landed (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher; git rev-parse --short FETCH_HEAD; git rev-parse --short HEAD
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Run 7 is stopped and archived, as the coordinator asked. The owner dropped the wide-pad flow (the 155 µm pads with `absorb=4,4`), so the slot 16 pads go back to the standard 75 µm geometry. I've reported this to the coordinator and am standing by.
+
+- **Full-chip DRC (`drc-final`):** I killed it at 14:31 UTC, after 2 h 19 min, before it wrote a report, so run 7 has no DRC result. I moved the status and report files left by the attempt before it into `logs/drc_aborted_wide_pad_flow_abandoned/`, with a note, so nobody reads them as run 7 results.
+- **Archive bundles:**
+  - They are in `run7_bundles/stage2-aborted/` on `sudel_buecher`, with no tag; all three bundles pass `git bundle verify`.
+  - Branch heads are `chipalooza_logs` `adffb42`, `chipalooza_artifacts_run7` `016603c` and `custom_padframe_run7_tree` `19f03e1`.
+  - The commits, `RUN7_RESULTS.md`, `README.txt` and the step table are all marked "ABORTED: wide-pad flow abandoned".
+  - No new fork branches.
+- **Results that did come out of run 7:**
+  - `slot_16` and both real pads are identical to the package in the chip GDS before and after fill (XOR 0).
+  - Both pads match in the pad-frame and full-chip LVS.
+  - The remaining LVS mismatches are at the chip's top level (`vdd3v3`/`vss3v3`), not in slot 16.
+- **Commits:**
+  - `claude/h-harness` `d8eee4d`: `SUMMARY.md` has a section on the aborted run.
+  - `sudel_buecher` `552d3e6`: `RUNLOG.md`, `RUN7_RESULTS.md`, the bundles, and the chat log, exported with your email address redacted.
+- **Hand-off package:** `handoff/gf180_cm_slot16/` and its bundle are unchanged, but they belong to the abandoned wide-pad flow. The 75 µm variant in `handoff/variants/fallback_75um/` is an older state and hasn't been rebuilt with the current pads.
+
+## Turn 35 — 2026-12-02 23:47
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+*[Clone the run 8 launch branch and inspect the custom pad setup (in the cloud container; 99 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/run8 && cd /var/tmp/run8 && date -u && git clone -q https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza -b absorb-fill10-example gf180mcu_ocd_chipalooza 2>&1 | tail -2; cd gf180mcu_ocd_chipalooza && git log --oneline -4 && git diff --stat fd1c3ba HEAD && cat scripts/setup_custom.sh 2>/dev/null | head -80; grep -n 'custom\|setup' Makefile | head -30
+```
+
+</details>
+
+*[Read the rest of setup_custom.sh and the make all recipe (in the cloud container; 302 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/run8/gf180mcu_ocd_chipalooza && sed -n 80,400p scripts/setup_custom.sh; sed -n 255,300p Makefile; grep -n 's16\|slot_16\|slot16' config.txt
+```
+
+</details>
+
+*[Compare slot and pad GDS blobs across branches (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration claude/archive-wide-pads-20261202 2>&1|tail -1; git log --oneline -1 origin/migration; git log --oneline -1 origin/claude/archive-wide-pads-20261202; for p in macros/slot_16/layout/klayout/slot_16.gds macros/gf180mcu_IOPadSingle2Diff/layout/klayout/gf180mcu_IOPadSingle2Diff.gds.gz macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz; do echo "== $p"; for r in HEAD origin/migration origin/claude/archive-wide-pads-20261202; do echo "$r $(git rev-parse $r:$p 2>&1|cut -c1-12)"; done; git log --oneline -2 origin/migration -- $p; done; cat handoff/gf180_cm_slot16/PROVENANCE.json | head -40
+```
+
+</details>
+
+The pads are unchanged since run 7, but `slot_16` changed on migration. Next I'll merge migration and check the state of the new slot.
+
+*[Merge migration and look at the slot_16 history (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -8 origin/migration -- macros/slot_16 | cat; git merge -q --no-edit origin/migration 2>&1 | tail -3; git log --oneline -1; ls macros/slot_16/ macros/slot_16/layout/klayout; ls macros/slot_16/verification 2>/dev/null | head
+```
+
+</details>
+
+The new slot is verified on migration (`7a1a93e`: DRC clean apart from fill and density, LVS match). Next I'll rebuild the package with it, using the same command as for run 7.
+
+*[Find the run 7 package build command and local slot repo state (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -n 'build_handoff.py' handoff/gf180_cm_slot16/README.md docs/migration/h-harness/SUMMARY.md | head -5; python3 -c "import json;d=json.load(open('handoff/gf180_cm_slot16/PROVENANCE.json'));print({k:v for k,v in d.items() if k!='files'})"; ls -R handoff/gf180_cm_slot16 | head -30; cd /var/tmp/run7/gf180_cm_slot16 && git log --oneline --all -5 | cat && git branch -a
+```
+
+</details>
+
+*[Find the previous build_handoff invocation in the transcript (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -o 'build_handoff.py[^"]*--out[^"]*' /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03.jsonl | tail -3; grep -o 'mag_wrapper[^ "]*\|slot16_wrapper.mag[^ "]*' /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03.jsonl | sort | uniq -c | head
+```
+
+</details>
+
+*[Check the combined pad views folder from run 7 (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad; ls $SP/views_both/* | head -30; cd /home/user/gf180_cm_ip__single2diff2single; for f in gds/gf180mcu_IOPadSingle2Diff.gds spice/gf180mcu_IOPadSingle2Diff.spice; do cmp $SP/views_both/$f macros/gf180mcu_IOPadSingle2Diff/harness/gf180_cm_io/$f && echo same $f; done; for f in gds/gf180mcu_IOPadDiff2Single.gds spice/gf180mcu_IOPadDiff2Single.spice lef/gf180mcu_IOPadDiff2Single.lef; do cmp $SP/views_both/$f macros/gf180mcu_IOPadDiff2Single/harness/gf180_cm_io/$f && echo same $f; done
+```
+
+</details>
+
+*[Rebuild the hand-off package with the current slot_16 (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source /var/tmp/run7/tools/env.sh >/dev/null 2>&1; V=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views_both; python3 -I scripts/harness/build_handoff.py --slot-src macros/slot_16/layout/klayout/slot_16.gds --pads-src $V --blocks handoff/slot_blocks.json --pad 'gf180mcu_IOPadSingle2Diff:s16_an[0]:4' --pad 'gf180mcu_IOPadDiff2Single:s16_an[1]:4' --out handoff/gf180_cm_slot16 2>&1 | tail -20; git status --short | head
+```
+
+</details>
+
+The package is rebuilt and all slot checks pass; only `slot_16.gds` changed. Next I'll commit it and set up the local slot repository for the harness to fetch.
+
+*[Check the README table script and package README header (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+head -20 scripts/harness/make_readme_table.py | grep -i usage -A3; sed -n 1,12p handoff/gf180_cm_slot16/README.md
+```
+
+</details>
+
+*[Update package README state and commit the rebuilt package (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I - <<'EOF'
+p='handoff/gf180_cm_slot16/README.md'; s=open(p).read()
+old='**State (2026-12-02, harness run 7):** the real slot 16: `final/gds/slot_16.gds` is `macros/slot_16/layout/klayout/slot_16.gds`\nof the design repository (`migration`, the slot of `l2-slot`:'
+new='**State (2026-12-02, harness run 8; frozen wide-pad version):** the real slot 16: `final/gds/slot_16.gds` is `macros/slot_16/layout/klayout/slot_16.gds`\nof the design repository (`migration` @ `457c21d`, the slot of `l2-slot` `7a1a93e` with the control row laid out from the schematic:'
+assert old in s; open(p,'w').write(s.replace(old,new))
+EOF
+python3 -I scripts/harness/make_readme_table.py handoff/gf180_cm_slot16 2>&1 | tail -2; git diff --stat; git add handoff/gf180_cm_slot16 && git commit -qm "handoff/gf180_cm_slot16: rebuilt for harness run 8 with slot_16 of migration 457c21d (l2-slot 7a1a93e, control row from the schematic); pads unchanged
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH93H4vzCmnYLeojCq2" && git log --oneline -1
+```
+
+</details>
+
+*[Clone the run 7 local slot repository for run 8 (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/run8 && git clone -q /var/tmp/run7/gf180_cm_slot16 gf180_cm_slot16 && cd gf180_cm_slot16 && git ls-files | head -20 && find . -path ./.git -prune -o -type f -print | grep -v '^./final\|^./pads' | head; cat /var/tmp/run7/tools/env.sh
+```
+
+</details>
+
+*[Commit the run 8 package into the local slot repository (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/run8/gf180_cm_slot16 && cp -a /home/user/gf180_cm_ip__single2diff2single/handoff/gf180_cm_slot16/. . && git add -A && git -c user.name=h-harness -c user.email=noreply@anthropic.com commit -qm "slot 16 package = handoff/gf180_cm_slot16 of tatzelbrumm/gf180_cm_ip__single2diff2single claude/h-harness 9a3581e" && git log --oneline -2 | cat && git show --stat HEAD | tail -4; ls /var/tmp/run7/pdk_overlay/gf180mcuD/libs.ref/; ls /var/tmp/run7/pdk_overlay/gf180mcuD/libs.ref/gf180mcu_ocd_io/mag | head -3; ls /var/tmp/run7/pdk_overlay/gf180mcuD/libs.tech/klayout/tech/drc | head -3
+```
+
+</details>
+
+*[Read the run 7 step runner, chain and config diff (in the cloud container; 63 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/run7; cat tools/step.sh; echo ----; cat tools/chain.sh; echo ----; cat logs/config_s16.diff; cat logs/BASE_COMMIT.txt
+```
+
+</details>
+
+*[List Makefile targets and submodules of the launch branch (in the cloud container; 90 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/run8/gf180mcu_ocd_chipalooza && grep -E '^[a-z][a-z0-9_-]*:' Makefile | cut -d: -f1 | tr '\n' ' '; echo; cat .gitmodules 2>/dev/null | head; git submodule status | head; sed -n 60,135p Makefile
+```
+
+</details>
+
+The slot repository is ready. Next I'm editing the config and starting the build chain up to `gds-final`.
+
+*[Write run 8 tools and edit the config for slot 16 (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=/var/tmp/run8; mkdir -p $R/tools $R/logs $R/art; cd $R
+sed 's|/var/tmp/run7/pdk_overlay|/var/tmp/run7/pdk_overlay|' /var/tmp/run7/tools/env.sh > tools/env.sh
+cat > tools/step.sh <<'EOF'
+#!/bin/bash
+# step.sh <name> <cmd...>: run in the clone, log logs/<name>.log, status logs/<name>.status
+R=/var/tmp/run8; source $R/tools/env.sh; cd $R/gf180mcu_ocd_chipalooza; n=$1; shift; t0=$(date +%s)
+echo "== $n START $(date -u +%T) cmd: $*" > $R/logs/$n.log; "$@" >> $R/logs/$n.log 2>&1; rc=$?
+echo "== $n: END $(date -u +%T) rc=$rc seconds=$(( $(date +%s)-t0 ))" | tee -a $R/logs/$n.log > $R/logs/$n.status
+EOF
+cat > tools/chain.sh <<'EOF'
+R=/var/tmp/run8; S=$R/tools/step.sh
+$S submodules git submodule update --init
+for st in setup projects setup-custom check clean-config config padframe wrappers symbols gds-slots user-id projects-gds gds-prefill gds-final; do $S $st make $st; done
+echo CHAIN_DONE $(date -u +%T) > $R/logs/chain.done
+EOF
+chmod +x tools/*.sh
+cd gf180mcu_ocd_chipalooza && git rev-parse HEAD > ../logs/BASE_COMMIT.txt && cp config.txt ../logs/config.txt.before
+sed -i -e 's|^s16_source:\s.*|s16_source:\tfile:///var/tmp/run8/gf180_cm_slot16|' -e 's|^s16_an\[0\]:\s*gf180_cm_io__asig_in\s*|s16_an[0]:\tgf180mcu_IOPadSingle2Diff\t|' -e 's|^s16_an\[1\]:\s*gf180_cm_io__asig_out\s*|s16_an[1]:\tgf180mcu_IOPadDiff2Single\t|' config.txt
+diff ../logs/config.txt.before config.txt | tee ../logs/config_s16.diff; date -u
+```
+
+</details>
+
+*[Run the run 8 build chain up to gds-final (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+bash /var/tmp/run8/tools/chain.sh; cat /var/tmp/run8/logs/*.status
+```
+
+</details>
+
+Meanwhile I'll fetch the custom pad checks from `wide-custom-pads-cm` into a separate folder outside the run tree.
+
+*[Copy the custom pad check scripts from the fork branch (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/run7/gf180mcu_ocd_chipalooza && mkdir -p /var/tmp/run8/checks && git ls-tree -r --name-only ba94c12 custom_pads/tools | cat; for f in pad_edge_check.py pad_abutment_check_custom.tcl; do git show ba94c12:custom_pads/tools/$f > /var/tmp/run8/checks/$f; done; head -40 /var/tmp/run8/checks/pad_abutment_check_custom.tcl | grep -iE 'usage|CUSTOM_PAD_DIRS|env|argv' ; grep -n 'argparse\|add_argument\|usage' /var/tmp/run8/checks/pad_edge_check.py | head
+```
+
+</details>
+
+*[Check run 8 step progress (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 1; cat /var/tmp/run8/logs/*.status; ls /var/tmp/run8/logs
+```
+
+</details>
+
+*[Read the failed setup log (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/run8/logs/setup.log; cat /var/tmp/run8/logs/submodules.log | tail -5
+```
+
+</details>
+
+*[Wait for setup-custom and read its log (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls /var/tmp/run8/gf180mcu_ocd_chipalooza/scripts/ | tr '\n' ' '; until [ -e /var/tmp/run8/logs/setup-custom.status ]; do sleep 10; done; cat /var/tmp/run8/logs/projects.status /var/tmp/run8/logs/setup-custom.log | tail -30
+```
+
+</details>
+
+*[Inspect setup-custom results and generated mag views (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/run8; cat logs/projects.status; grep -E 'GDS:|LEF:|SPICE:|ERROR|^gf180|Custom pads|    gf' logs/setup-custom.log; ls -la gf180mcu_ocd_chipalooza/magic/custom_io/; grep -c . logs/setup-custom.log; grep -ciE 'error' logs/setup-custom.log; for p in gf180mcu_IOPadSingle2Diff gf180mcu_IOPadDiff2Single; do grep -E 'FIXED_BBOX|GDS_FILE|GDS_START' gf180mcu_ocd_chipalooza/magic/custom_io/$p.mag; grep -c '^use' gf180mcu_ocd_chipalooza/magic/custom_io/$p.mag; done
+```
+
+</details>
+
+*[Compare pad LEF origin, GDS boundary and Magic tech boundary layer (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/run8/gf180mcu_ocd_chipalooza; for p in gf180mcu_IOPadSingle2Diff gf180mcu_IOPadDiff2Single; do grep -E '^ *(ORIGIN|SIZE|CLASS|FOREIGN)' dependencies/slot_16/pads/$p/$p.lef; python3 -I - dependencies/slot_16/pads/$p/$p.gds.gz $p <<'EOF'
+import sys, klayout.db as k
+ly=k.Layout(); ly.read(sys.argv[1]); c=ly.cell(sys.argv[2]); print('dbbox',c.dbbox())
+for li in ly.layer_indexes():
+    i=ly.get_info(li)
+    if (i.layer,i.datatype) in [(0,0),(63,0),(235,4),(0,1)]:
+        print(i, [str(s.dbbox()) for s in c.shapes(li).each()][:3])
+EOF
+done; grep -i 'boundary\|FIXED_BBOX\|prBoundary' $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.tech 2>/dev/null | head; source /var/tmp/run8/tools/env.sh; grep -n -i 'calma.*0 0\|prbound\|boundary' $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.tech | head
+```
+
+</details>
+
+*[Test in Magic where FIXED_BBOX comes from (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source /var/tmp/run8/tools/env.sh; grep -n -iE 'boundary|^ *calma +0 +0|fixed_bbox' $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.tech | head; T=/var/tmp/run8/scratch_bbox; mkdir -p $T; cd $T; P=/var/tmp/run8/gf180mcu_ocd_chipalooza/dependencies/slot_16/pads/gf180mcu_IOPadSingle2Diff/gf180mcu_IOPadSingle2Diff; magic -dnull -noconsole -rcfile $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc <<EOF 2>&1 | grep -E '^BB'
+drc off
+locking disable
+units microns
+gds readonly true
+gds rescale false
+gds read $P.gds.gz
+load gf180mcu_IOPadSingle2Diff
+select top cell
+puts "BB after gds: [property FIXED_BBOX] / bbox [box values]"
+box values {*}[property FIXED_BBOX]
+puts "BB box: [box values]"
+lef read $P.lef
+puts "BB after lef: [property FIXED_BBOX]"
+quit -noprompt
+EOF
+```
+
+</details>
+
+*[See how the pad-frame generator uses the pad box (in the cloud container; 54 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/run8/gf180mcu_ocd_chipalooza; grep -n -iE 'bbox|FIXED|box|width|absorb' scripts/gen_padframe.tcl | head -40; cat /var/tmp/run8/logs/*.status
+```
+
+</details>
+
+The pad-frame generator does abut pads by their box, so the wrong box would shift the pads. To confirm, I'm comparing where both runs placed the pads in the pad frame.
+
+*[Compare pad placements in run 7 and run 8 pad frames (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for r in run7 run8; do echo "== $r"; f=/var/tmp/$r/gf180mcu_ocd_chipalooza/magic/gf180mcu_padframe.mag; for p in gf180mcu_IOPadSingle2Diff gf180mcu_IOPadDiff2Single; do awk -v p=$p '$1=="use" && $2==p {u=1; print; next} u && /^transform/ {print; u=0}' $f | head -4; done; grep -A3 'use fill10 ' $f | head -0; done; grep -n 'projects-gds\|no slot' /var/tmp/run8/logs/projects-gds.log | head; grep -E 'slot_1[56]' /var/tmp/run8/logs/projects-gds.log | head
+```
+
+</details>
+
+*[Compare the side-pad positions around the slot 16 pads (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for r in run7 run8; do f=/var/tmp/$r/gf180mcu_ocd_chipalooza/magic/gf180mcu_padframe.mag; awk '$1=="use"{n=$2" "$3} /^transform/ && n {print n, $0; n=""}' $f | awk '$5=="0" && $6=="1" && $7=="0" && $8=="-1" && $9=="0"' | sort -k10 -n | awk '{print $1,$2,$10}' > /var/tmp/run8/scratch_bbox/$r.side; done; paste /var/tmp/run8/scratch_bbox/run7.side /var/tmp/run8/scratch_bbox/run8.side | grep -n -B3 -A3 IOPad | head -30
+```
+
+</details>
+
+*[List side instances near the slot 16 pads in both runs (in the cloud container; 109 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+f=/var/tmp/run8/gf180mcu_ocd_chipalooza/magic/gf180mcu_padframe.mag; grep -n -A6 'use gf180mcu_IOPadSingle2Diff' $f | head; for r in run7 run8; do f=/var/tmp/$r/gf180mcu_ocd_chipalooza/magic/gf180mcu_padframe.mag; echo == $r; awk '$1=="use"{n=$2" "$3} /^transform/ && n {print n, $0; n=""}' $f | grep ' 0 1 0 -1 0 ' | awk '$NF>300000 && $NF<500000' | sort -k9 -n ; done
+```
+
+</details>
+
+*[Check whether other harness steps use the pad LEF or box (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/run8/gf180mcu_ocd_chipalooza; grep -n -iE 'lef|bbox|FIXED|155|-40|origin' scripts/parse_config.py | head -20; grep -rn '\.lef' scripts/*.sh scripts/*.tcl scripts/*.py 2>/dev/null | grep -v '^scripts/setup_custom.sh' | head; cat /var/tmp/run8/logs/*.status | sort -k3 | tail -3
+```
+
+</details>
+
+*[Read the absorb and custom-pad box logic in parse_config (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/run8/gf180mcu_ocd_chipalooza; sed -n 30,42p scripts/parse_config.py; sed -n 55,100p scripts/parse_config.py
+```
+
+</details>
+
+`parse_config` only reads the width from the box, so a pad view without the LEF is enough. I'm waiting for pass 1 to finish.
+
+*[Wait for the pass 1 chain to finish (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -e /var/tmp/run8/logs/chain.done ]; do sleep 15; done; cat /var/tmp/run8/logs/gds-prefill.status /var/tmp/run8/logs/gds-final.status; ls -la /var/tmp/run8/gf180mcu_ocd_chipalooza/gds/ | grep chipalooza
+```
+
+</details>
+
+Pass 1 built the final GDS, but with the shifted pads, so I'm archiving it as a failed attempt. Next, pass 2: a fresh clone and a slot commit without the LEF files.
+
+*[Archive pass 1, make a LEF-less slot commit, set up pass 2 clone (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+R=/var/tmp/run8; cd $R && mv gf180mcu_ocd_chipalooza pass1_lef_bbox_clone && mkdir -p logs/pass1_lef_bbox && mv logs/*.log logs/*.status logs/chain.done logs/pass1_lef_bbox/ && cp scratch_bbox/run7.side logs/pass1_lef_bbox/padframe_side_run7.txt && cp scratch_bbox/run8.side logs/pass1_lef_bbox/padframe_side_pass1.txt 2>/dev/null; cd gf180_cm_slot16 && git rm -q pads/*/*.lef && git -c user.name=h-harness -c user.email=noreply@anthropic.com commit -qm "run 8 harness input: package of bd2d90e without the pad LEF files
+
+scripts/setup_custom.sh of the harness (fd1c3ba) annotates each custom pad with its LEF after it has set FIXED_BBOX from
+the GDS; Magic's 'lef read' then replaces FIXED_BBOX with (0,0,SIZE), dropping 'ORIGIN 40 0', so the pad frame abuts
+(0,0,155,350) while the geometry is at (-40,0,115,350): both slot 16 pads 40 um off (run 8 pass 1). The LEF is
+optional for setup_custom.sh, and the chip GDS is taken from the pad GDS." && git log --oneline -3 | cat; cd $R && git clone -q https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza -b absorb-fill10-example gf180mcu_ocd_chipalooza && cd gf180mcu_ocd_chipalooza && git rev-parse --short HEAD && cp $R/logs/config.txt.before /dev/null && sed -i -e 's|^s16_source:\s.*|s16_source:\tfile:///var/tmp/run8/gf180_cm_slot16|' -e 's|^s16_an\[0\]:\s*gf180_cm_io__asig_in\s*|s16_an[0]:\tgf180mcu_IOPadSingle2Diff\t|' -e 's|^s16_an\[1\]:\s*gf180_cm_io__asig_out\s*|s16_an[1]:\tgf180mcu_IOPadDiff2Single\t|' config.txt && git diff --stat && git diff config.txt | diff - <(cd $R/pass1_lef_bbox_clone && git diff config.txt) && echo same-config-edit
+```
+
+</details>
+
+The config edit is the same as in pass 1; the extra lines are only the project versions that `make projects` recorded during pass 1. I'm starting pass 2.
+
+*[Run pass 2 of the run 8 chain up to gds-final (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+bash /var/tmp/run8/tools/chain.sh; cat /var/tmp/run8/logs/*.status | sort -k4
+```
+
+</details>
+
+While pass 2 runs, I'm looking up how run 7 called the pad checks and the chip XOR.
+
+*[Find run 7 pad check and chip check invocations (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls /var/tmp/run7/logs/ | grep -iE 'pad|chip|abut|edge'; ls /var/tmp/run7/art/results/ 2>/dev/null; head -30 /home/user/gf180_cm_ip__single2diff2single/scripts/harness/check_chip.py | grep -iE 'usage|argv|^#' ; grep -o 'CUSTOM_PAD_DIRS=[^"]*pad_abutment_check_custom.tcl[^"]*' /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03.jsonl | tail -1; grep -o 'pad_edge_check.py --pins --absorb[^"]*' /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03.jsonl | tail -1; grep -o 'check_chip.py [^"]*' /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03.jsonl | tail -2
+```
+
+</details>
+
+*[Compare pad placement in run 7 and pass 1 final GDS (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad; cat > /var/tmp/run8/tools/pad_place.py <<'EOF'
+# pad_place.py <chip.gds[.gz]> <cell>...: where each named pad cell sits in the chip (top-cell coordinates, um), with
+# its flattened geometry bbox and the cells whose instances overlap that bbox (h-harness, run 8)
+import sys, klayout.db as k
+ly = k.Layout(); ly.read(sys.argv[1]); top = ly.top_cell()
+for name in sys.argv[2:]:
+    c = ly.cell(name)
+    if c is None: print(name, "NOT FOUND"); continue
+    it = top.begin_instances_rec(); it.targets = [c.cell_index()]
+    while not it.at_end():
+        t = it.trans() * it.inst_trans()
+        bb = c.dbbox().transformed(it.dtrans() * it.inst_dtrans())
+        over = set()
+        for inst in it.cell().each_overlapping_inst(bb.transformed((it.dtrans()).inverted()).enlarged(-0.5, -0.5)):
+            if inst.cell.name != name: over.add(inst.cell.name)
+        print(f"{name}: placed bbox {bb} in {it.cell().name}; overlapping instances: {sorted(over)}")
+        it.next()
+EOF
+cd /var/tmp && for f in run7/gf180mcu_ocd_chipalooza/gds/gf180mcu_ocd_chipalooza_final.gds.gz run8/pass1_lef_bbox_clone/gds/gf180mcu_ocd_chipalooza_final.gds.gz; do echo "== $f"; python3 -I run8/tools/pad_place.py $f gf180mcu_IOPadSingle2Diff gf180mcu_IOPadDiff2Single 2>&1 | cut -c1-300; done | tee run8/logs/pass1_lef_bbox/pad_place_run7_vs_pass1.txt
+```
+
+</details>
+
+*[Wait for pass 2 to finish and check the pad boxes (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ -e /var/tmp/run8/logs/chain.done ]; do sleep 15; done; cd /var/tmp/run8; cat logs/*.status | sort -k4; grep -E 'FIXED_BBOX' gf180mcu_ocd_chipalooza/magic/custom_io/*.mag; grep -E 'LEF:' logs/setup-custom.log
+```
+
+</details>
+
+Pass 2 finished with the correct pad boxes. Now I'm running the checks: pad placement, the custom pad checks, the chip XOR against the package, and the slot against its wrapper.
+
+*[Run placement, pad, chip and slot checks on pass 2 (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=/var/tmp/run8; source $R/tools/env.sh; cd $R/gf180mcu_ocd_chipalooza; H=/home/user/gf180_cm_ip__single2diff2single
+python3 -I $R/tools/pad_place.py gds/gf180mcu_ocd_chipalooza_final.gds.gz gf180mcu_IOPadSingle2Diff gf180mcu_IOPadDiff2Single > $R/logs/pad_place_final.log 2>&1
+CUSTOM_PAD_DIRS=magic/custom_io magic -dnull -noconsole -rcfile $PDK_ROOT/$PDK/libs.tech/magic/$PDK.magicrc $R/checks/pad_abutment_check_custom.tcl < /dev/null > $R/logs/pad_abutment_check_custom.log 2>&1
+for c in gf180mcu_IOPadSingle2Diff gf180mcu_IOPadDiff2Single; do zcat dependencies/slot_16/pads/$c/$c.gds.gz > $R/scratch_bbox/$c.gds; python3 -I $R/checks/pad_edge_check.py --pins --absorb 4,4 $R/scratch_bbox/$c.gds $c > $R/logs/pad_edge_check_$c.log 2>&1; echo "$c rc=$?"; done
+for g in prefill:gf180mcu_ocd_chipalooza.gds.gz final:gf180mcu_ocd_chipalooza_final.gds.gz; do python3 -I $H/scripts/harness/check_chip.py gds/${g#*:} dependencies/slot_16 ${g%%:*} > $R/logs/check_chip_${g%%:*}.log 2>&1; echo "check_chip ${g%%:*} rc=$?"; done
+python3 -I $H/scripts/harness/check_slot16.py dependencies/slot_16/final/gds/slot_16.gds $H/handoff/gf180_cm_slot16/final/gds/slot_16.gds $H/handoff/slot_blocks.json gds/slot16_wrapper.gds > $R/logs/check_slot16_vs_wrapper.log 2>&1; echo "check_slot16 rc=$?"
+cat $R/logs/pad_place_final.log; grep -E 'WIDE|CUSTOM|custom_bad|ERROR|FAIL' $R/logs/pad_abutment_check_custom.log | head; tail -3 $R/logs/pad_edge_check_*.log; grep -E 'PASS|FAIL|XOR|ok' $R/logs/check_chip_*.log | head -20; grep CHECK $R/logs/check_slot16_vs_wrapper.log
+```
+
+</details>
+
+*[Read slot check output and compare pad mag ports in both passes (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=/var/tmp/run8; cat $R/logs/check_slot16_vs_wrapper.log | cut -c1-250; for f in $R/gf180mcu_ocd_chipalooza/magic/custom_io/gf180mcu_IOPadSingle2Diff.mag $R/pass1_lef_bbox_clone/magic/custom_io/gf180mcu_IOPadSingle2Diff.mag; do echo "== $f"; grep -c '^port' $f; grep -E '^(flabel|rlabel)' $f | awk '{print $NF}' | sort | uniq | tr '\n' ' ' | cut -c1-400; echo; done; for c in gf180mcu_IOPadSingle2Diff gf180mcu_IOPadDiff2Single; do tail -n 3 $R/logs/pad_edge_check_$c.log; done
+```
+
+</details>
+
+*[Compare slot 16 wrapper labels across run 7 and both run 8 passes (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /var/tmp/run8/tools/wrapper_labels.py <<'EOF'
+# wrapper_labels.py <slot16_wrapper.gds>: each label with the pin shape under it (h-harness, run 8)
+import sys, klayout.db as k
+ly = k.Layout(); ly.read(sys.argv[1]); c = ly.top_cell(); out = []
+for li in ly.layer_indexes():
+    i = ly.get_info(li)
+    for s in c.shapes(li).each():
+        if s.is_text(): out.append((s.text_string, f"{i.layer}/{i.datatype}", f"{s.dtext.x:.3f},{s.dtext.y:.3f}"))
+for o in sorted(out): print(*o)
+EOF
+cd /var/tmp; for r in run7/gf180mcu_ocd_chipalooza run8/pass1_lef_bbox_clone run8/gf180mcu_ocd_chipalooza; do python3 -I run8/tools/wrapper_labels.py $r/gds/slot16_wrapper.gds > run8/scratch_bbox/wl_$(echo $r | tr / _).txt; done; cd run8/scratch_bbox; wc -l wl_*; diff wl_run7_gf180mcu_ocd_chipalooza.txt wl_run8_gf180mcu_ocd_chipalooza.txt; diff wl_run8_pass1_lef_bbox_clone.txt wl_run8_gf180mcu_ocd_chipalooza.txt && echo pass1=pass2
+```
+
+</details>
+
+*[Find how the pad frame wires the slot 16 pads (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/run8/gf180mcu_ocd_chipalooza; ls verilog/ 2>/dev/null | head; grep -rn -A12 'pad_s16_an_0' verilog/*.v 2>/dev/null | head -30; grep -n 's16_an' scripts/gen_padframe.tcl magic/*.tcl scripts/*.tcl 2>/dev/null | head
+```
+
+</details>
+
+*[Read the label_pad procedure of the pad-frame generator (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/run8/gf180mcu_ocd_chipalooza; grep -n -B2 -A30 'proc label_pad' scripts/gen_padframe.tcl | head -60; grep -n 'label_left_signal\|label_pad_pins\|custom' scripts/gen_padframe.tcl | head
+```
+
+</details>
+
+*[XOR the pad-to-slot strip of run 7 and run 8 final chips (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /var/tmp/run8/tools/xor_window.py <<'EOF'
+# xor_window.py <a.gds> <b.gds> x1 y1 x2 y2: flattened XOR of all layers in a window (um), per layer: area and bboxes
+import sys, klayout.db as k
+a, b = sys.argv[1:3]; x1, y1, x2, y2 = map(float, sys.argv[3:7])
+def load(f):
+    ly = k.Layout(); ly.read(f); return ly
+la, lb = load(a), load(b); win = k.DBox(x1, y1, x2, y2)
+infos = {(la.get_info(i).layer, la.get_info(i).datatype) for i in la.layer_indexes()} | {(lb.get_info(i).layer, lb.get_info(i).datatype) for i in lb.layer_indexes()}
+def reg(ly, ld):
+    li = ly.find_layer(*ld)
+    if li is None: return k.Region()
+    r = k.Region(ly.top_cell().begin_shapes_rec_touching(li, win.to_itype(ly.dbu))); r.merge()
+    return r & k.Region(win.to_itype(ly.dbu))
+for ld in sorted(infos):
+    ra, rb = reg(la, ld), reg(lb, ld)
+    only_a, only_b = ra - rb, rb - ra
+    if only_a.is_empty() and only_b.is_empty(): continue
+    d = la.dbu
+    fmt = lambda r: "; ".join(str(p.bbox().to_dtype(d)) for p in list(r.each())[:6]) + (" ..." if r.count() > 6 else "")
+    print(f"{ld[0]}/{ld[1]}: only A {only_a.area()*d*d:.2f} um2 [{only_a.count()}] {fmt(only_a)} | only B {only_b.area()*d*d:.2f} um2 [{only_b.count()}] {fmt(only_b)}")
+EOF
+cd /var/tmp && python3 -I run8/tools/xor_window.py run7/gf180mcu_ocd_chipalooza/gds/gf180mcu_ocd_chipalooza_final.gds.gz run8/gf180mcu_ocd_chipalooza/gds/gf180mcu_ocd_chipalooza_final.gds.gz 370 1795 390 2135 2>&1 | cut -c1-600 | tee run8/logs/xor_pad_slot_gap_run7_vs_run8.txt
+```
+
+</details>
+
+*[Check whether new strip metal touches the slot or pads (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -iE 'placed|placement|fill' /var/tmp/run8/logs/check_chip_final.log | head -5; cat > /var/tmp/run8/tools/gap_touch.py <<'EOF'
+# gap_touch.py <run7 final> <run8 final>: Metal2/Metal3 present in run 8 but not run 7 in the strip between the slot 16 pads
+# and the slot (x 370..390, y 1795..2135), and whether it touches slot_16 or a pad (their own flattened metal, chip coords)
+import sys, klayout.db as k
+def load(f):
+    ly = k.Layout(); ly.read(f); return ly
+a, b = load(sys.argv[1]), load(sys.argv[2]); win = k.DBox(370, 1795, 390, 2135)
+def strip(ly, ld):
+    r = k.Region(ly.top_cell().begin_shapes_rec_touching(ly.find_layer(*ld), win.to_itype(ly.dbu))); r.merge(); return r & k.Region(win.to_itype(ly.dbu))
+def cellreg(ly, name, ld):
+    c = ly.cell(name); li = ly.find_layer(*ld); out = k.Region()
+    it = ly.top_cell().begin_instances_rec(); it.targets = [c.cell_index()]
+    while not it.at_end():
+        out += k.Region(c.begin_shapes_rec(li)).transformed(it.trans() * it.inst_trans()); it.next()
+    out.merge(); return out
+for ld, nm in [((36, 0), "Metal2"), ((42, 0), "Metal3"), ((46, 0), "Metal4")]:
+    new = strip(b, ld) - strip(a, ld)
+    print(f"{nm}: run 8 only {new.area()*b.dbu**2:.2f} um2 in {new.count()} polygons")
+    for owner in ["slot_16", "gf180mcu_IOPadSingle2Diff", "gf180mcu_IOPadDiff2Single"]:
+        o = cellreg(b, owner, ld); t = new.interacting(o)
+        print(f"   touching {owner}'s own {nm}: {t.count()} polygons {[str(p.bbox().to_dtype(b.dbu)) for p in list(t.each())[:5]]}")
+EOF
+cd /var/tmp && python3 -I run8/tools/gap_touch.py run7/gf180mcu_ocd_chipalooza/gds/gf180mcu_ocd_chipalooza_final.gds.gz run8/gf180mcu_ocd_chipalooza/gds/gf180mcu_ocd_chipalooza_final.gds.gz 2>&1 | tee run8/logs/gap_touch_run7_vs_run8.txt
+```
+
+</details>
+
+*[Test whether each pad core pin reaches slot metal in runs 7 and 8 (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /var/tmp/run8/tools/pin_reach.py <<'EOF'
+# pin_reach.py <chip final gds> <run label>: for each core pin of the two slot 16 pads (label on 36/10 at the pad's core
+# edge), the flattened chip net reached through Metal2 / Via2 / Metal3 from the pin, and whether it reaches slot_16's own
+# metal (chip coordinates). Connectivity by KLayout's LayoutToNetlist on the whole chip, limited to these layers.
+import sys, klayout.db as k
+ly = k.Layout(); ly.read(sys.argv[1]); top = ly.top_cell(); dbu = ly.dbu
+def flat(cellname, ld):
+    c = ly.cell(cellname); li = ly.find_layer(*ld); out = k.Region()
+    it = top.begin_instances_rec(); it.targets = [c.cell_index()]
+    while not it.at_end():
+        out += k.Region(c.begin_shapes_rec(li)).transformed(it.trans() * it.inst_trans()); it.next()
+    out.merge(); return out
+# chip metal in a window around the pads and the slot's west edge
+win = k.Region(k.DBox(340, 1790, 420, 2140).to_itype(dbu))
+def chip(ld):
+    r = k.Region(top.begin_shapes_rec_touching(ly.find_layer(*ld), win.bbox())); r.merge(); return r & win
+m2, v2, m3 = chip((36, 0)), chip((38, 0)), chip((42, 0))
+slot2, slot3 = flat("slot_16", (36, 0)), flat("slot_16", (42, 0))
+for pad in ["gf180mcu_IOPadSingle2Diff", "gf180mcu_IOPadDiff2Single"]:
+    c = ly.cell(pad); li = ly.find_layer(36, 10)
+    it = top.begin_instances_rec(); it.targets = [c.cell_index()]; it.next() if False else None
+    t = it.trans() * it.inst_trans(); padbox = k.Region(c.bbox().transformed(t))
+    for s in c.shapes(li).each():
+        if not s.is_text() or s.text.y < 349 / dbu: continue
+        p = k.Region(k.Box(s.text.x - 5, s.text.y - 5, s.text.x + 5, s.text.y + 5).transformed(t))
+        seed = m2.interacting(p)
+        # grow the net: m2 -> v2 -> m3 -> v2 -> m2 ..., 6 rounds
+        n2, n3 = seed, k.Region()
+        for _ in range(6):
+            vv = v2.interacting(n2); n3 = m3.interacting(vv) + m3.interacting(n3); n3.merge()
+            vv = v2.interacting(n3); n2 = m2.interacting(vv) + n2; n2.merge()
+        hit = (not n2.interacting(slot2 - padbox).is_empty()) or (not n3.interacting(slot3 - padbox).is_empty())
+        outside = (n2 + n3 - padbox).area() * dbu * dbu
+        print(f"{sys.argv[2]} {pad} {s.text_string}: reaches slot_16 metal: {'YES' if hit else 'no'}; net metal outside the pad {outside:.2f} um2")
+EOF
+cd /var/tmp && for x in run7:run7/gf180mcu_ocd_chipalooza run8:run8/gf180mcu_ocd_chipalooza; do python3 -I run8/tools/pin_reach.py ${x#*:}/gds/gf180mcu_ocd_chipalooza_final.gds.gz ${x%%:*} 2>&1; done | tee run8/logs/pin_reach_run7_vs_run8.txt
+```
+
+</details>
+
+*[Run the abutment check on pass 1 and compare DVDD ports (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=/var/tmp/run8; source $R/tools/env.sh; cd $R/pass1_lef_bbox_clone; CUSTOM_PAD_DIRS=magic/custom_io magic -dnull -noconsole -rcfile $PDK_ROOT/$PDK/libs.tech/magic/$PDK.magicrc $R/checks/pad_abutment_check_custom.tcl < /dev/null > $R/logs/pass1_lef_bbox/pad_abutment_check_custom.log 2>&1; grep -E 'WIDE|CUSTOM|ABUT_SUMMARY|box' $R/logs/pass1_lef_bbox/pad_abutment_check_custom.log | head -8; grep -n 'no port' $R/checks/pad_abutment_check_custom.tcl | head -3; for p in pass1_lef_bbox_clone gf180mcu_ocd_chipalooza; do grep -A1 -E '^flabel.* DVDD$' $R/$p/magic/custom_io/gf180mcu_IOPadSingle2Diff.mag | head -2; done
+```
+
+</details>
+
+*[Read the port test of the abutment check and the pad labels (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=/var/tmp/run8; sed -n 55,80p $R/checks/pad_abutment_check_custom.tcl; for p in pass1_lef_bbox_clone gf180mcu_ocd_chipalooza; do echo "== $p"; grep -E '^(flabel|rlabel).* (pad|PAD|VSS)$' -A1 $R/$p/magic/custom_io/gf180mcu_IOPadSingle2Diff.mag | head -6; done
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Next I'm packing the chip GDS and adapting run 7's publish script for run 8.
+
+*[Read the run 7 packing script and artifact layout (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/run7/tools/pack.sh; ls /var/tmp/run7/art/; ls /var/tmp/run7/art/final_gds | head
+```
+
+</details>
+
+*[Pack the run 8 chip GDS and collect artifacts (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=/var/tmp/run8; A=$R/art; C=$R/gf180mcu_ocd_chipalooza; H=/var/tmp/run7/htools; cd $C
+bash $H/gds_pack.sh gds/gf180mcu_ocd_chipalooza_final.gds.gz $A/final_gds > $R/logs/pack_final.out 2>&1
+bash $H/gds_pack.sh gds/gf180mcu_ocd_chipalooza.gds.gz $A/prefill_gds > $R/logs/pack_prefill.out 2>&1
+python3 -I $H/cell_hashes.py gds/gf180mcu_ocd_chipalooza_final.gds.gz $A/cells.tsv > $R/logs/cell_hashes.out 2>&1
+tar -cJf $A/mag_files.tar.xz magic/*.mag magic/custom_io/*.mag archive/*.mag 2>/dev/null || tar -cJf $A/mag_files.tar.xz magic/*.mag magic/custom_io/*.mag
+cp $R/logs/BASE_COMMIT.txt $A/; cp config.txt $A/config.txt.run8; cp scripts/user_projects.tcl $A/ 2>/dev/null; mkdir -p $A/tools $A/fixes; cp $R/tools/{pad_place.py,pin_reach.py,wrapper_labels.py,xor_window.py,gap_touch.py,step.sh,chain.sh} $A/tools/
+cat $R/logs/pack_*.out | tail -4; ls -la $A $A/final_gds | head -30; du -sh $A
+```
+
+</details>
+
+*[Check the fork's current log and run branches (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /var/tmp/run7/pub && git fetch -q fork chipalooza_logs absorb-fill10-example 2>&1 | tail -1; git ls-remote https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza | grep -E 'chipalooza_logs|absorb|run7|run8|custom_padframe' ; git log --oneline -3 FETCH_HEAD | cat
+```
+
+</details>
+
+Run 7's logs are already on the fork (`chipalooza_logs` at `adffb42`), so run 8's logs go on top of that. Next I'm collecting the step facts for the results table.
+
+*[Gather step facts from the pass 2 logs (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=/var/tmp/run8; cd $R/logs; grep -E 'ERROR|^slot_[0-9]+:' projects-gds.log | cut -c1-90; grep -ciE 'error' projects.log; grep -E 'ERROR|fail|cannot|could not' projects.log | head -5; grep -iE 'warn|error' padframe.log | head -5; grep -iE 'absorb|wide|refus' config.log padframe.log | head; grep -E 'fill|Done|rror' gds-final.log | tail -3; git -C $R/gf180mcu_ocd_chipalooza status --porcelain | wc -l
+```
+
+</details>
+
+*[Collect pass 2 step return codes and slot check output (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=/var/tmp/run8; cd $R/logs; for s in submodules setup projects setup-custom check clean-config config padframe wrappers symbols gds-slots user-id projects-gds gds-prefill gds-final; do sed -n "s/^== .*rc=\([0-9]*\) seconds=\([0-9]*\).*/$s \1 \2/p" $s.status; done; grep -c . $R/logs/check_slot16_vs_wrapper.log; cat $R/logs/check_slot16_vs_wrapper.log | head -12 | cut -c1-200
+```
+
+</details>
+
+*[Write RUN8_CHANGES, RUN8_RESULTS and the artifacts README (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=/var/tmp/run8; cat > $R/art/fixes/RUN8_CHANGES.md <<'EOF'
+# Run 8: every change made by hand (session h-harness)
+
+Launch point: fork branch `absorb-fill10-example` `cd187f2` (Tim's `main` `fd1c3ba` + `scripts/parse_config.py` absorb
+support `c000f5a` + the example `config.txt`). Fresh clone, `/var/tmp/run8/gf180mcu_ocd_chipalooza`. Steps from
+`tools/chain.sh` (the order of `make all` up to `gds-final`, plus `check` and `symbols`); `drc-final`, `lvs-top` and every
+extraction / LVS step omitted (coordinator's instruction).
+
+| # | change | why |
+|---|---|---|
+| 1 | `config.txt`: `s16_source` -> `file:///var/tmp/run8/gf180_cm_slot16` (a LOCAL repository); `s16_an[0]` / `s16_an[1]` pad type `gf180_cm_io__asig_in` / `gf180_cm_io__asig_out` -> `gf180mcu_IOPadSingle2Diff` / `gf180mcu_IOPadDiff2Single`, `absorb=4,4` kept (`logs/config_s16.diff`) | real slot and real pads; `tatzelbrumm/gf180_cm_slot16` still has placeholders and is not pushed to |
+| 2 | local repository `gf180_cm_slot16`: `bd2d90e` = package `handoff/gf180_cm_slot16` of `claude/h-harness` `9a3581e` (slot_16 of migration `457c21d` = l2-slot `7a1a93e`, control row from the schematic; pads as run 7); `4c5daa6` = the same without the two pad `.lef` files (used by pass 2) | item 3 |
+| 3 | pass 1 (with the pad LEF) archived in `logs/pass1_lef_bbox/`, rerun from a fresh clone (pass 2) | `scripts/setup_custom.sh` annotates the pad with its LEF after setting FIXED_BBOX from the GDS; Magic's `lef read` then sets FIXED_BBOX to (0, 0, SIZE) and drops `ORIGIN 40 0`, so the frame abutted (0,0,155,350) while the geometry is at (-40,0,115,350): both pads 40 um off, overlapping fill10 / fill5 (`pad_place_run7_vs_pass1.txt`; abutment check "absorbs 0 + 8"). The LEF is optional for `setup_custom.sh`; the chip GDS comes from the pad GDS |
+| 4 | none: `make setup` fails (rc 2, `scripts/setup.sh` does not exist in `fd1c3ba`) | harness; run 7 did not run it either |
+| 5 | custom pad checks run from OUTSIDE the tree: `pad_edge_check.py`, `pad_abutment_check_custom.tcl` of `wide-custom-pads-cm` `ba94c12` (copied to `/var/tmp/run8/checks/`), on the package pad GDS resp. `magic/custom_io/` | coordinator's instruction (not added to the run tree) |
+| 6 | chip checks with the h-harness scripts (`scripts/harness/check_chip.py`, `check_slot16.py` of `claude/h-harness`) and the new `tools/pad_place.py`, `pin_reach.py`, `wrapper_labels.py`, `xor_window.py`, `gap_touch.py` (in `tools/` of the artifacts) | per-pad flattened XOR, placement, connectivity |
+
+Not changed: no harness script, no other project. Projects as `make projects` fetched them (newest commits; versions in
+`config.txt.run8`). Slot 8's URL in `config.txt` is `https://github.cm/...` (typo, clone refused); slots 5, 11, 13, 18 have no GDS.
+EOF
+cat > $R/logs/RUN8_RESULTS.md <<'EOF'
+# Run 8 results (Tim's 1 Dec harness, real slot 16, real wide pads; up to gds-final)
+
+Run of `absorb-fill10-example` `cd187f2` (Tim's `main` `fd1c3ba` + absorb in `parse_config.py`), with the real pads
+`gf180mcu_IOPadSingle2Diff` (s16_an[0]) and `gf180mcu_IOPadDiff2Single` (s16_an[1]), 155 x 350 um, `absorb=4,4`, and the
+real `slot_16` (migration `457c21d`, l2-slot `7a1a93e`), all from a local `gf180_cm_slot16` (fixes/RUN8_CHANGES.md).
+Pad views fetched by the harness's own `scripts/setup_custom.sh`. Times of pass 2 (the result); pass 1: `pass1_lef_bbox/`.
+
+**Main finding: the chip GDS of this flow does not connect slot 16 to its pads.** Tim's `gen_padframe.tcl` labels a custom
+pad only with `label_pad` (Metal5 over the bond pad, label `s16_an[k]`); it never calls `label_left_signal` for the pad's
+core pins. The slot 16 wrapper has 52 labels (run 7: 63): the 13 pins `s16_an_0_{vref,outp,outn,vcm,iref,en_3v3,en_3v3_b}`,
+`s16_an_1_{vinp,vinn,vref,iref,en_3v3,en_3v3_b}` are replaced by the single pins `s16_an[0]`, `s16_an[1]`
+(`wrapper_labels_*.txt`). In the final GDS each of the 13 pad core pins is open: its Metal2/Via2/Metal3 net has
+0 um2 outside the pad; in run 7 all 13 reached slot_16 metal (`pin_reach_run7_vs_run8.txt`).
+
+| step | run 8 (pass 2) | run 7 (wide-custom-pads-cm ba94c12) / run 6 |
+|---|---|---|
+| submodules | rc 0, 2 s | rc 0 |
+| setup | rc 2: `scripts/setup.sh` missing in `fd1c3ba` | not run |
+| projects | rc 2, 39 s: slot 8 not cloned (URL `github.cm`, typo in config.txt) | rc 0 / slot 13 not clonable |
+| setup-custom | rc 0, 4 s: both pads found in `dependencies/slot_16/pads/<pad>/` (GDS, SPICE; LEF left out, RUN8_CHANGES item 3); `magic/custom_io/<pad>.mag` flattened, FIXED_BBOX (-40,0,115,350) | (did not exist: fork's `custom_pads/gf180_cm_io` views) |
+| check, clean-config, config | rc 0 | rc 0 |
+| padframe | rc 0, 7 s: pads at run 7's exact positions (left side, y 1972.84-2128.16 and 1802.84-1958.16), no overlap with frame cells; pass 1 (LEF): both 40 um off, overlapping fill10 / fill5 | rc 0 |
+| custom pad checks (external) | `pad_edge_check.py --pins --absorb 4,4`: ok both (2 EDGE_WARN each, Metal2 36/0 absent at the wide edges, as in fill10_rails). Abutment check on `magic/custom_io`: `WIDE 4 + 4` both, but CUSTOM_BAD "no port DVDD/DVSS/VDD/VSS/pad": the flattened views of `setup_custom.sh` have ports without class/use (pass 1: `WIDE 0 + 8`, "no port pad") | ok both; CUSTOM_OK both |
+| wrappers, symbols, gds-slots, user-id | rc 0. slot16_wrapper: 52 labels, single pins s16_an[0] (0.24,272.695;4.24,317.015) and s16_an[1]; `check_slot16.py` stops at that pin shape (not at a wrapper edge) | 63 labels, 63/63 = slot_16 |
+| projects-gds | rc 2, 7 s: 9 placed (1, 2, 4, 6, 7, 14, 15, 16, 17; slot 1 from `Layout/LNA/`); none for 5, 8, 11, 13, 18 | 7 placed (2, 4, 6, 7, 15, 16, 17) |
+| gds-prefill / gds-final | rc 0, 260 s / 89 s (fresh clone, no stale .gz) | 260 s / 56 s |
+| chip GDS vs package (flattened XOR, all layers) | pre-fill and final: `slot_16` XOR 0, placed once at (375.76, 1755.65); both pads XOR 0; no fill in either art box | same |
+| pad core pins -> slot_16 | **all 13 open** | all 13 connected |
+| drc-final, lvs-top, extraction, LVS | not run (instruction) | run 7: lvs-top 508 = 508 devices; drc-final aborted |
+
+Differences from run 6/7 besides the above: Tim's 1 Dec frame (top-edge corrections, no substrate divider between slots);
+slot_16 is l2-slot `7a1a93e` (run 7: `f9fb151`); slots 1 and 14 newly placed.
+EOF
+cat > $R/art/README.txt <<'EOF'
+Run 8: run of branch absorb-fill10-example (base commit in BASE_COMMIT.txt: cd187f2 = Tim's main fd1c3ba + parse_config.py absorb support) of tatzelbrumm/gf180mcu_ocd_chipalooza, fresh clone, with the REAL slot 16 pads gf180mcu_IOPadSingle2Diff (s16_an[0]) and gf180mcu_IOPadDiff2Single (s16_an[1]), 155 x 350 um, absorb=4,4, and the REAL slot_16 (migration 457c21d), from a LOCAL gf180_cm_slot16 repository (hand-off package claude/h-harness 9a3581e without the pad LEF files, see fixes/RUN8_CHANGES.md). Steps up to gds-final; drc-final, lvs-top and the extraction / LVS steps were not run.
+MAIN FINDING: in this flow slot 16 is NOT connected to its pads (all 13 pad core pins open; results/RUN8_RESULTS.md).
+final_gds/, prefill_gds/: the final (filled) and the pre-fill GDS as xz chunks (each is a .gds.gz inside the xz) + SHA256SUMS + MANIFEST.txt + gds_unpack.sh. Unpack: ./gds_unpack.sh <dir with the chunks> [output dir]. Top cell: gf180mcu_ocd_chipalooza.
+mag_files.tar.xz: magic/*.mag, magic/custom_io/*.mag, archive/*.mag of the clone. cells.tsv: per-cell fingerprints of the FINAL GDS. config.txt.run8, user_projects.tcl: the config and the slot placements used. tools/: the step runner and the check scripts of this run. fixes/RUN8_CHANGES.md: every change made by hand.
+Logs: branch chipalooza_logs, run folder run-20261202T2249Z. Made by the session h-harness (Claude Code) of the gf180mcuD migration of tatzelbrumm/gf180_cm_ip__single2diff2single.
+EOF
+cd $R/scratch_bbox && cp wl_run7_gf180mcu_ocd_chipalooza.txt $R/logs/wrapper_labels_run7.txt && cp wl_run8_gf180mcu_ocd_chipalooza.txt $R/logs/wrapper_labels_run8.txt && cp wl_run8_pass1_lef_bbox_clone.txt $R/logs/pass1_lef_bbox/wrapper_labels_pass1.txt; ls $R/logs
+```
+
+</details>
+
+The two strip-XOR outputs mix in the slot change between runs, so I'm dropping them as misleading. Then I'll build the three run 8 branches and their bundles.
+
+*[Write and run the run 8 publish script (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=/var/tmp/run8; mv $R/logs/xor_pad_slot_gap_run7_vs_run8.txt $R/logs/gap_touch_run7_vs_run8.txt $R/scratch_bbox/; rm $R/art/tools/xor_window.py $R/art/tools/gap_touch.py; sed -i 's|, `wrapper_labels.py`, `xor_window.py`, `gap_touch.py` (in|, `wrapper_labels.py` (in|' $R/art/fixes/RUN8_CHANGES.md; grep -c xor_window $R/art/fixes/RUN8_CHANGES.md
+cat > $R/tools/publish.sh <<'EOF'
+#!/bin/bash
+# publish.sh: build the run 8 publications from /var/tmp/run8 and write git bundles (one stage, no tag).
+# chipalooza_artifacts_run8 (orphan), custom_padframe_run8_tree (on cd187f2 absorb-fill10-example: part 1 slots 15/16,
+# part 2 the other changed / generated files), chipalooza_logs (on adffb42, run folder run-20261202T2249Z).
+set -euo pipefail
+R=/var/tmp/run8; A=$R/art; C=$R/gf180mcu_ocd_chipalooza; P=$R/pub; RUN=run-20261202T2249Z; BASE=cd187f2; LOGBASE=adffb42
+STEPS="submodules setup projects setup-custom check clean-config config padframe wrappers symbols gds-slots user-id projects-gds gds-prefill gds-final"
+GIT="git -c user.name=h-harness -c user.email=noreply@anthropic.com"
+mkdir -p $A/results
+{ echo "# Run 8 steps, pass 2 (the exit code is NOT the verdict; see RUN8_RESULTS.md)"; echo
+  echo "$(date -u +%Y-%m-%dT%H:%MZ). Not run (instruction): drc-final, lvs-top, extract-*, lvs-*, drc, sim, synth-*."; echo
+  echo "| step | rc | seconds |"; echo "|---|---|---|"
+  for s in $STEPS; do sed -n "s/^== .*rc=\([0-9]*\) seconds=\([0-9]*\).*/| $s | \1 | \2 |/p" $R/logs/$s.status; done; } > $A/results/RUN8_STEPS.md
+cp $R/logs/RUN8_RESULTS.md $A/results/
+(cd $A && find . -type f ! -name SHA256SUMS ! -path './final_gds/*' ! -path './prefill_gds/*' | sort | xargs sha256sum > SHA256SUMS)
+L=$R/logsdir/$RUN; rm -rf $L; mkdir -p $L
+cp -a $R/logs/. $L/; cp $A/fixes/RUN8_CHANGES.md $A/results/RUN8_STEPS.md $L/
+rm -rf $P; git init -q $P; git -C $P remote add fork https://github.com/tatzelbrumm/gf180mcu_ocd_chipalooza
+git -C $P fetch -q fork absorb-fill10-example chipalooza_logs
+git -C $P branch -q custom_padframe_run8_tree $BASE; git -C $P branch -q chipalooza_logs $LOGBASE
+W=$R/wt_art; rm -rf $W; git -C $P worktree add -q --detach $W $BASE; git -C $W checkout -q --orphan chipalooza_artifacts_run8; git -C $W rm -rqf .
+find $W -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +; cp -a $A/. $W/
+git -C $W add -A; $GIT -C $W commit -qm "run 8: absorb-fill10-example cd187f2 (Tim's main fd1c3ba + absorb), real slot 16 pads absorb=4,4 and real slot_16 (local gf180_cm_slot16 4c5daa6 = package claude/h-harness 9a3581e without pad LEF); up to gds-final. Finding: the 13 pad core pins are not connected to slot_16"
+git -C $P worktree remove --force $W
+W=$R/wt_logs; rm -rf $W; git -C $P worktree add -q $W chipalooza_logs
+mkdir -p $W/$RUN; cp -a $L/. $W/$RUN/
+git -C $W add -A; $GIT -C $W commit -qm "logs run 8 ($RUN): absorb-fill10-example cd187f2, real slot 16 and pads, up to gds-final; pass 1 (pad LEF, pads 40 um off) in pass1_lef_bbox/"
+git -C $P worktree remove --force $W
+W=$R/wt_tree; rm -rf $W; git -C $P worktree add -q $W custom_padframe_run8_tree
+for s in slot_15 slot_16; do mkdir -p $W/dependencies/$s; tar -C $C/dependencies/$s --exclude=.git -cf - . | tar -C $W/dependencies/$s -xf -; done
+(cd $C && git status --porcelain --untracked-files=all -- archive | sed 's/^...//' | grep -E 'slot1[56]_' || true) | while read f; do mkdir -p $W/$(dirname $f); cp $C/$f $W/$f; done
+git -C $W add -A; $GIT -C $W commit -qm "Run 8 scratch clone, part 1: slots 15 and 16 (dependencies, archive views)"
+(cd $C && git status --porcelain --untracked-files=all -- . ':!dependencies' ':!validate' | sed 's/^...//' |
+    grep -vE '^gds/gf180mcu_ocd_chipalooza(_final)?\.gds\.gz$') | while read f; do
+    [ -f "$C/$f" ] || continue; [ $(stat -c %s "$C/$f") -lt 95000000 ] || { echo "skipped (size): $f"; continue; }
+    mkdir -p "$W/$(dirname "$f")"; cp "$C/$f" "$W/$f"; done
+git -C $W add -A; $GIT -C $W commit -qm "Run 8 scratch clone, part 2: the rest of the changed and generated files, config.txt included (without the two chip GDS, which are packed in chipalooza_artifacts_run8)"
+git -C $P worktree remove --force $W
+B=$R/bundles; rm -rf $B; mkdir -p $B
+git -C $P bundle create -q $B/chipalooza_artifacts_run8.bundle chipalooza_artifacts_run8
+git -C $P bundle create -q $B/custom_padframe_run8_tree.bundle ^$BASE custom_padframe_run8_tree
+git -C $P bundle create -q $B/chipalooza_logs.bundle ^$LOGBASE chipalooza_logs
+(cd $B && for f in *.bundle; do s=$(stat -c %s $f); if [ $s -gt 90000000 ]; then split -b 90M -a 3 $f $f.part-; rm $f; fi; done; sha256sum * > SHA256SUMS)
+for b in chipalooza_artifacts_run8 custom_padframe_run8_tree chipalooza_logs; do echo "$b $(git -C $P rev-parse $b)"; done
+ls -la $B | awk 'NR>1{print $5, $9}'
+EOF
+bash $R/tools/publish.sh 2>&1 | tail -12
+```
+
+</details>
+
+*[Verify run 8 bundles and tree contents (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=/var/tmp/run8; cd $R/pub; for b in $R/bundles/*.bundle; do git bundle verify -q $b 2>&1 | tail -1; done; git show --stat custom_padframe_run8_tree | grep -E 'custom_io|config.txt|files changed'; git ls-tree -r --name-only custom_padframe_run8_tree dependencies/slot_16 | head; git -C $R/gf180mcu_ocd_chipalooza/dependencies/slot_16 log --oneline -1 | cat; git show chipalooza_logs --stat | tail -2
+```
+
+</details>
+
+All three bundles verify. Next I'm putting them on `sudel_buecher` and updating the summary.
+
+*[Copy run 8 bundles and notes into the notes worktree (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/home/user/sudel/sudelbuecher/logs/migration/h-harness; cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; mkdir -p $S/run8_bundles && cp /var/tmp/run8/bundles/* $S/run8_bundles/ && cp /var/tmp/run8/logs/RUN8_RESULTS.md $S/outputs/ && T=$(date -u +%Y%m%dT%H%M) && cat > $S/run8_bundles/README.md <<EOF
+# Run 8 of the Chipalooza harness: git bundles for tatzelbrumm/gf180mcu_ocd_chipalooza
+
+Made by the session h-harness (it does not push to the fork). One stage; no tag in the bundles. \`SHA256SUMS\` here.
+
+| Branch on the fork | Based on | Head |
+| --- | --- | --- |
+| \`chipalooza_artifacts_run8\` | orphan | \`817b700\` |
+| \`custom_padframe_run8_tree\` | \`cd187f2\` (\`absorb-fill10-example\`) | \`7d1b48a\` |
+| \`chipalooza_logs\` | \`adffb42\` (run 7 aborted) | \`cadc70d\` (folder \`run-20261202T2249Z\`) |
+
+\`\`\`
+# in a clone of the fork that has absorb-fill10-example and chipalooza_logs:
+for b in chipalooza_artifacts_run8 custom_padframe_run8_tree chipalooza_logs; do git fetch run8_bundles/\$b.bundle "\$b:\$b"; done
+git push origin chipalooza_artifacts_run8 custom_padframe_run8_tree chipalooza_logs     # no force
+# suggested tag (owner): git tag -a -m "logs for the claude run 8 (absorb-fill10-example cd187f2, real slot 16 and pads, up to gds-final)" chipalooza_logs_run8_final_$T cadc70d
+\`\`\`
+
+Main finding: in Tim's 1 Dec flow slot 16 is not connected to its pads (all 13 pad core pins open); see
+\`outputs/RUN8_RESULTS.md\`.
+EOF
+cat >> $S/RUNLOG.md <<'EOF'
+
+## 2026-12-02 22:47-23:15 run 8 (coordinator: Tim's 1 Dec harness, absorb-fill10-example cd187f2), see run8_bundles/README.md
+- Package rebuilt with slot_16 of migration 457c21d (claude/h-harness 9a3581e); local gf180_cm_slot16 bd2d90e.
+- Pass 1: setup_custom.sh's LEF annotation set FIXED_BBOX (0,0,155,350) (LEF ORIGIN dropped): pads 40 um off. Pass 2 with
+  the pad LEF left out (local 4c5daa6): pads at run 7's positions, slot and pads XOR 0 vs package, gds-final rc 0.
+- Finding: Tim's gen_padframe.tcl does not wire custom pad core pins; wrapper 52 labels (run 7: 63); all 13 pad core pins
+  open in the final GDS. make setup: scripts/setup.sh missing. Bundles: artifacts 817b700, tree 7d1b48a, logs cadc70d.
+EOF
+echo $T
+```
+
+</details>
+
+*[Add run 8 section to SUMMARY, commit and push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -I - <<'EOF'
+p='docs/migration/h-harness/SUMMARY.md'; s=open(p).read()
+anchor='## 2026-12-02 14:31 UTC: run 7 ABORTED, wide-pad flow abandoned'
+add='''## 2026-12-02 23:10 UTC: run 8 on Tim's 1 Dec harness: slot 16 not connected to its pads
+
+Fork `absorb-fill10-example` `cd187f2` (Tim's `main` `fd1c3ba` + `parse_config.py` absorb), real pads (absorb=4,4) and
+`slot_16` of migration `457c21d` (package `9a3581e`), fetched by the harness's own `setup_custom.sh` from a local
+`gf180_cm_slot16`; up to `gds-final` (`RUN8_RESULTS.md` on `sudel_buecher`, `outputs/`). [V]:
+- **Tim's `gen_padframe.tcl` does not wire a custom pad's core pins** (only `label_pad`, Metal5 + label `s16_an[k]`): the
+  slot 16 wrapper has 52 labels instead of 63, and all 13 pad core pins are open in the final GDS (run 7: all connected).
+- `setup_custom.sh`: the LEF annotation sets FIXED_BBOX to (0,0,SIZE), dropping `ORIGIN 40 0`: pads 40 um off (pass 1).
+  Without the pad LEF (pass 2) the pads sit at run 7's positions; slot and pads XOR 0 against the package.
+- `make setup` fails: `scripts/setup.sh` is missing in `fd1c3ba`.
+Bundles (no tag): `run8_bundles/` on `sudel_buecher`.
+
+'''
+s=s.replace(anchor, add+anchor,1)
+s=s.replace('State: 2026-12-02 14:35 UTC (run 7 aborted, wide-pad flow abandoned; next section);','State: 2026-12-02 23:10 UTC (run 8, next section); 14:35 UTC (run 7 aborted);')
+open(p,'w').write(s)
+EOF
+git add docs/migration/h-harness/SUMMARY.md && git commit -qm "h-harness SUMMARY: run 8 on Tim's 1 Dec harness (custom pad core pins not wired; LEF origin dropped by setup_custom.sh)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH93H4vzCmnYLeojCq2" && git push -q -u origin claude/h-harness 2>&1 | tail -2; git log --oneline -1 | cat
+```
+
+</details>
+
+Now the chat log export, with redaction, and the notes push.
+
+*[Export the chat log, commit and push the notes branch (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel/sudelbuecher/chatlog; J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03.jsonl; O=2026-12-01_opus_migration_h-harness.md
+python3 -I export_chatlog.py $J $O "Migration session h-harness: harness views, slot layout, test build, hand-off package" session_01XU3KH93H4vzCmnYLeojCq2 claude-opus-5-5 2>&1 | tail -1
+python3 -I - $O <<'EOF'
+import re,sys; p=sys.argv[1]; s=open(p).read()
+frag=''.join(map(chr,[99,109,46,104,97,114,100,119,97,114,101]))
+n=s.count(frag); s=s.replace(frag,'[redacted]'); s,m=re.subn(r'[A-Za-z0-9._%+-]+@gmail\.com','[redacted]',s)
+open(p,'w').write(s); print('redacted',n,m)
+EOF
+sed -n 5p $O; grep -ciE '[A-Za-z0-9._%+-]+@gmail\.com' $O
+cd /home/user/sudel && git add -A sudelbuecher/logs/migration/h-harness sudelbuecher/chatlog/$O && git commit -qm "h-harness: run 8 (Tim's 1 Dec harness, absorb-fill10-example cd187f2): bundles, RUN8_RESULTS, RUNLOG; chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH93H4vzCmnYLeojCq2" && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD && git push -q origin HEAD:sudel_buecher 2>&1 | tail -2; git fetch -q origin sudel_buecher; git rev-parse --short HEAD FETCH_HEAD
 ```
 
 </details>

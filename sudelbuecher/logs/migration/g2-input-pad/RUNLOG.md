@@ -110,3 +110,11 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
 - Coordinator: vref range for INL <= 2 mV over +-0.35 V at vcm 1.12 V (replica-bias limit proposal). vrefscan_inl.py
   (bbcf390), 669 s, vref_inl/. Ranges: lower edge < 0.10 V at -40 C, 0.12 .. 0.13 V at 27 C, 0.35 .. 0.37 V at 125 C;
   upper 1.15 / 1.20 / 1.28 V at 3.0 V, 1.43 .. 1.58 V at 3.3 V, > 1.60 V at 5 V. Slot bands: worst INL 0.87 mV.
+- Owner (via coordinator): drawn xschem sheets. Skill xschem-analog-schematic loaded. IHP templates from
+  sg13cmos5l_cm_ip__single2diff2single claude/c5-slot7-schematics 2c1903e (identical on c3/slot7-stage-a), rendered
+  with gf180 stand-in symbols (same FET pin geometry). s2d_mpdda / s2d_mpdda_pd ported (port_ihp_sheet.py), other six
+  drawn (draw_xschem.py). Fixes on the way: sa/sb need lab_wire; cap gates and vbn-to-dummy route; IHP dummy block and
+  stubs removed; TPN/TNN D/S swapped in the IHP sheet (mirrored rot 2 flip 1). Round trip 8/8 (xschem_drawn/
+  check_xschem.log), negative test n1 -> n9 fails with 2 differences. PNGs xschem_drawn/*.png. Committed d2d92dc.
+  Not touched: testbenches/xschem/*_tb_dc.sch and verification/cace/templates/*_tb_input.sch (stale October files,
+  already listed in SUMMARY open problem 6) place the top symbol, whose pins changed.

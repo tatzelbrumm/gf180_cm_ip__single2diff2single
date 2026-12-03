@@ -225,3 +225,60 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
 - As drawn: only the input amplifier fits near the west side (O1); compact re-layout: both fit by their pins (O5/O16;
   below aloisius_art after s16_ctrl compaction, O9). 28 mA path: no EM data in the PDK install, assumption stated.
   PADS_INTO_SLOT.md pushed 4ea00165; reported.
+
+## 2026-12-02 17:59 to 18:15 owner: s16_bg transistors "side by side, with abutted gates"
+
+- Request via the helper session (owner's own words checked in its transcript), then the owner in this session: hand
+  it down to the agents that drew the cells. Passed to l1-pmos-arrays (pmos_bg_mirror, pmos_bg_cascodes,
+  pmos_bg_leg_cascodes, start-up MS1A/MS1B) and l1-nmos-arrays (bg_npair_slot, bg_nsmall_slot), with my reading:
+  common-gate devices of one type and L stacked along their width on shared poly fingers.
+- l1-nmos-arrays delivered bg_npair_slot @ 69808bb (NA NB NB NA on one L 10 finger, 39.04 x 33.31 um, DRC/LVS clean).
+  Committed as WIP 54c47b31 (prims.py pin, s16_bg.py dummy W 40), not rebuilt. On hold since ~18:14 (owner reviewing
+  the L1 arrays); l1-pmos-arrays on hold at 3225e7f6 (cells not built).
+
+## 2026-12-02 19:09 to 19:40 control row from migration 2475ada6 (schematic is master)
+
+- s16_ls5 = std_inv_2 + level_shift_5v (wired inverted) + hv_inv_1; 58 glue cells (macros/glue @ 2475ada6, identical
+  to be8e28c). Keeper room per shifter: 58 x 8 um east of the output inverter, router Metal1 / Metal2 blocked there
+  (new KEEPOUT in s16_core.py). s16_ctrl routed in 3 attempts (3 min each): DRC 743 rules 0, Magic DRC 0, LVS match,
+  reference = migration's netlist (EQUIV MATCH).
+- slot_16 routed in 7 attempts (2 min each; west nets oscillated between outp / en_3v3_b and outn / en_3v3, the new
+  block put outn / outp on adjacent tracks); a fixed-port fallback build (CTRL_LEFT_FIXED) was started and stopped,
+  not needed. DRC 743 rules 0; full deck fill / density only (DCF.1a 36, was 18); box PASS; LVS comparison MATCH;
+  s16_analog match; lvs_equiv_all slot / ctrl MATCH, N1..N5 MISMATCH; pad pins PASS. SUMMARY row 18.
+- Intermediate routing states were committed because a stop hook asks for a clean tree at every turn end; each says
+  "not verified". Final: claude/l2-slot 8ad7645a.
+
+- 19:35 coordinator: accepted by rerun and merged into migration; s16_bg stays on hold; standing by.
+
+## 2026-12-03 00:10 to 00:15 s16_core repartition, phase 1 (owner via coordinator; task migration 847e50f6)
+
+- Sheets netlisted with g2-slot's xs.py from a migration worktree (oa_core_pd, bias_dist_pd, bg_core_pd, pad_ref_rb +
+  4 sub-sheets, slot_16); compared device by device with s16_core_ref.py and the primitives' netlists
+  (scripts/l2_slot/s16_core_partition.py).
+- Result: 48 sheet devices in s16_core, all with the sheet's size and nets; 7 of 16 primitives mix sheets (the
+  "mess"); bias_dist_pd's 8 BG-leg devices and RVCM sit in s16_bg, bypass caps at slot level; 2 sheet dummies not
+  drawn, 3 drawn otherwise; 8 layout-only dummy groups + SPG listed.
+- Proposal: one cell per sheet (pad_ref_rb as its 4 sub-sheet cells, bypass_rb outside the box); BG legs and RVCM
+  into the box (~75 % of the box); two owner decisions (BG legs leave PA/PB's array; OA mirror split, abutted).
+  docs/migration/l2-slot/S16_CORE_PARTITION.md, claude/l2-slot f92fa16a. Reported; phase 2 waits for acceptance.
+
+## 2026-12-03 00:17 to 00:25 phase 1 amendments (owner): primitive-to-schematic map, MOSFET primitive inventory
+
+- Map (task item 5): prim_sheet_map.py; 11 annotated sheet exports (xschem, boxes + labels per primitive) and tables
+  with xschem positions and finger / row / slot indices from the primitives' JSON; sheets on migration eec51b5e
+  re-netlisted: check_sheets.py 13 sheets, 0 mismatches. PRIM_SHEET_MAP.md, 95f2e4e9; sent to the coordinator.
+- Inventory (task item 4): S16_CORE_PARTITION.md section 7: per sheet the matched groups; 15 new primitive cells
+  (10 PMOS, 5 NMOS), the fitting cells, the 8 mixed cells to retire; decision 3 (BT / BP and SF / NI cross-sheet
+  copies). d4fb62f9. (The earlier entry's end time corrected: phase 1 items 1 to 3 took 00:10 to 00:15.)
+
+## 2026-12-03 00:25 to 00:32 primitive frames: IHP style and per-sheet frame list (owner via coordinator)
+
+- Phase 1 accepted (coordinator ACCEPTANCE, migration 2d6e775c). New: primitives as dashed frames on the sheets (IHP
+  style), drawn after decisions 1 / 2; now only the frame list.
+- IHP style read from tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single (public, read-only clone; claude/c4-replica-bias
+  oa_core_pd.sch etc.): `P 10 5 ... {dash=6}` + `T {[X] ...} ... 0.3 0.3 {layer=10}`; frames there are function groups
+  and, once, a layout cell ([S] input slices (bdp_slice)).
+- frame_list.py: 35 frames for the recommended options; 13 not adjacent on the sheets (bias_dist_pd drawn leg by leg,
+  OA and BG columns interleaved; split frames or owner moves devices); previews render/<sheet>_frames.png (temporary
+  copies). S16_CORE_PARTITION.md section 8, b4401cec / 0f4de7b4.
