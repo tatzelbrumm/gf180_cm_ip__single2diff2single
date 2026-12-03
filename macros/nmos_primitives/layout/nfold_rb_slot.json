@@ -7,17 +7,17 @@
    "side": "W",
    "row": 0,
    "x": 0.14,
-   "y": 6.35,
-   "width": 0.5
+   "y": 5.37,
+   "width": 0.38
   },
   {
    "net": "vdd",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 47.24,
-   "y": 6.35,
-   "width": 0.5
+   "x": 45.74,
+   "y": 5.37,
+   "width": 0.38
   },
   {
    "net": "vbnc",
@@ -25,17 +25,17 @@
    "side": "W",
    "row": 0,
    "x": 0.14,
-   "y": 7.25,
-   "width": 0.5
+   "y": 6.03,
+   "width": 0.38
   },
   {
    "net": "vbnc",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 47.24,
-   "y": 7.25,
-   "width": 0.5
+   "x": 45.74,
+   "y": 6.03,
+   "width": 0.38
   },
   {
    "net": "vref",
@@ -43,41 +43,23 @@
    "side": "W",
    "row": 0,
    "x": 0.14,
-   "y": 2.09,
-   "width": 0.5
+   "y": 1.73,
+   "width": 0.38
   },
   {
    "net": "vref",
    "layer": "Metal2",
    "side": "E",
    "row": 0,
-   "x": 47.24,
-   "y": 2.09,
-   "width": 0.5
-  },
-  {
-   "net": "vbnc",
-   "layer": "Metal2",
-   "side": "W",
-   "row": 1,
-   "x": 0.14,
-   "y": 8.35,
-   "width": 0.5
-  },
-  {
-   "net": "vbnc",
-   "layer": "Metal2",
-   "side": "E",
-   "row": 1,
-   "x": 47.24,
-   "y": 8.35,
-   "width": 0.5
+   "x": 45.74,
+   "y": 1.73,
+   "width": 0.38
   },
   {
    "net": "vss",
    "layer": "Metal1 ring",
    "side": "S",
-   "x": 23.69,
+   "x": 22.94,
    "y": 0.82,
    "width": 0.84
   },
@@ -85,8 +67,8 @@
    "net": "vss",
    "layer": "Metal1 ring",
    "side": "N",
-   "x": 23.69,
-   "y": 26.2,
+   "x": 22.94,
+   "y": 9.09,
    "width": 0.84
   },
   {
@@ -94,15 +76,15 @@
    "layer": "Metal1 ring",
    "side": "W",
    "x": 0.82,
-   "y": 13.51,
+   "y": 4.955,
    "width": 0.84
   },
   {
    "net": "vss",
    "layer": "Metal1 ring",
    "side": "E",
-   "x": 46.56,
-   "y": 13.51,
+   "x": 45.06,
+   "y": 4.955,
    "width": 0.84
   }
  ],
@@ -110,57 +92,58 @@
   {
    "row": 0,
    "g": "vbnc",
-   "a": "vref",
-   "b": "vdd",
-   "x": 7.6,
-   "y": 4.22,
-   "w": 10.0,
-   "l": 2.0,
-   "dev": "F"
-  },
-  {
-   "row": 0,
-   "g": "vbnc",
-   "a": "vref",
-   "b": "vdd",
-   "x": 18.0,
-   "y": 4.22,
-   "w": 10.0,
-   "l": 2.0,
-   "dev": "F"
-  },
-  {
-   "row": 0,
-   "g": "vbnc",
-   "a": "vref",
-   "b": "vdd",
-   "x": 28.4,
-   "y": 4.22,
-   "w": 10.0,
-   "l": 2.0,
-   "dev": "F"
-  },
-  {
-   "row": 0,
-   "g": "vbnc",
-   "a": "vref",
-   "b": "vdd",
-   "x": 38.8,
-   "y": 4.22,
-   "w": 10.0,
-   "l": 2.0,
-   "dev": "F"
-  },
-  {
-   "row": 1,
-   "g": "vbnc",
    "a": "vss",
    "b": "vbnc",
-   "x": 23.2,
-   "y": 16.98,
+   "x": 22.94,
+   "y": 7.65,
    "w": 1.0,
    "l": 15.0,
-   "dev": "BNC"
+   "dev": "BNC",
+   "lying": true
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "vref",
+   "b": "vdd",
+   "x": 7.4,
+   "y": 3.55,
+   "w": 10.0,
+   "l": 2.0,
+   "dev": "F"
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "vref",
+   "b": "vdd",
+   "x": 17.76,
+   "y": 3.55,
+   "w": 10.0,
+   "l": 2.0,
+   "dev": "F"
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "vref",
+   "b": "vdd",
+   "x": 28.12,
+   "y": 3.55,
+   "w": 10.0,
+   "l": 2.0,
+   "dev": "F"
+  },
+  {
+   "row": 0,
+   "g": "vbnc",
+   "a": "vref",
+   "b": "vdd",
+   "x": 38.48,
+   "y": 3.55,
+   "w": 10.0,
+   "l": 2.0,
+   "dev": "F"
   }
  ],
  "rows": [
@@ -168,52 +151,34 @@
    "row": 0,
    "orient": "up, gate vbnc",
    "comp_y": [
-    0.9,
-    3.86
+    2.07,
+    5.03
    ],
    "comp_x": [
-    0.76,
-    41.96
+    2.4,
+    43.48
    ],
    "sd_buses": {
-    "vref": 0.25,
-    "vdd": 4.51
+    "vref": 1.73,
+    "vdd": 5.37
    },
    "gate_buses": {
-    "vbnc": 5.41
+    "vbnc": 6.03
    },
-   "length": 42.72
-  },
-  {
-   "row": 1,
-   "orient": "down, gate vbnc",
-   "comp_y": [
-    7.16,
-    23.12
-   ],
-   "comp_x": [
-    20.86,
-    21.86
-   ],
-   "sd_buses": {},
-   "gate_buses": {
-    "vbnc": 6.51
-   },
-   "length": 2.52
+   "length": 42.6
   }
  ],
+ "stubs_moved": 0,
  "outline": [
   0,
   0,
-  47.38,
-  27.02
+  45.88,
+  9.91
  ],
- "width": 47.38,
- "height": 27.02,
- "area": 1280.21,
- "straps": [
-  "vbnc"
- ],
+ "width": 45.88,
+ "height": 9.91,
+ "area": 454.67,
+ "straps": [],
  "w": 10.0,
  "l": 2.0,
  "model": "nfet_06v0",
@@ -224,25 +189,20 @@
   "E": true,
   "W": true
  },
+ "shared_gaps": {},
  "abutment": [
   {
    "line": 0,
    "gate": "vbnc",
    "l": 2.0,
    "islands": 4
-  },
-  {
-   "line": 1,
-   "gate": "vbnc",
-   "l": 15.0,
-   "islands": 1
   }
  ],
  "meta": {
   "kind": "gate lines",
   "pattern": [
-   "FFFF",
-   "BNC"
+   "F F F F",
+   "BNC lying"
   ]
  },
  "centroids": {

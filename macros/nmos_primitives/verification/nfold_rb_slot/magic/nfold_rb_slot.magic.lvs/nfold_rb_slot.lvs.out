@@ -29,10 +29,10 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: nfold_rb_slot                   |Circuit 2: nfold_rb_slot                   
 -------------------------------------------|-------------------------------------------
-vbnc                                       |vbnc                                       
-vss                                        |vss                                        
 vref                                       |vref                                       
 vdd                                        |vdd                                        
+vbnc                                       |vbnc                                       
+vss                                        |vss                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nfold_rb_slot and nfold_rb_slot are equivalent.

@@ -1,4 +1,0 @@
-drc        PASS  743 rules, violations none
-lvs        PASS  match
-magic_drc  PASS  COUNT 0
-magic_lvs  PASS  verification/ncasc_s2d_pad_c/magic/ncasc_s2d_pad_c.magic_lvs.out

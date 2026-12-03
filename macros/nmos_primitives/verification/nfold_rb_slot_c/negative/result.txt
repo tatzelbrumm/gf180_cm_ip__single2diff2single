@@ -1,1 +1,0 @@
-reference with the first device's W x 0.75 (nfold_rb_slot_c_bad.cdl): PDK KLayout LVS does not match -> PASS

@@ -22,15 +22,21 @@ again at 160eb85). Running log: branch `sudel_buecher`, `sudelbuecher/logs/migra
      cell fits the input pad's 37 um strip.
 
    Details are in `PRIMITIVES.md`, "Sizes and where they come from". The schematic sessions should back-annotate.
-3. **Gate lines** (owner re-layout task, `docs/launch/PRIMITIVE_RELAYOUT_TASK.md`, 2026-12-03). Nine cells are
-   now built by `scripts/primitives/nmos/line_array.py`: devices that share a gate net sit on one poly line through
-   their COMP islands. Devices, W, L and total nf are unchanged, with two departures:
-   - **End dummies:** a dummy on a gate line takes that line's gate net (D = S = `vss`), so in seven cells its gate
-     is no longer `vss` or the old bias net, and its W follows the island width. Before / after per cell:
-     `macros/nmos_primitives/verification/RELAYOUT.md`. I offered the coordinator dummies on their own poly
-     segment (G = `vss`) if that is wanted.
-   - **`nfold_rb_slot`:** rearranged as asked ("where is this in the schematics?"): F on one line, BNC on a second
-     line, and the end dummies DFLD (on no sheet) removed.
+3. **Gate lines** (owner re-layout task, `docs/launch/PRIMITIVE_RELAYOUT_TASK.md`, 2026-12-03).
+   - Nine cells are now built by `scripts/primitives/nmos/line_array.py`: devices that share a gate net sit on one
+     poly line through their COMP islands.
+   - Five cells that grew in the first re-layout take the **compact form**: one set of centre buses between facing
+     lines (owner: "unnecessary duplication of center routes"), narrower buses, and BNC lying above the F line.
+     Those five are `oa_npair_slot`, `nfold_rb_slot`, `ncasc_d2s_pad`, `ncasc_s2d_pad` and `nab_d2s_pad`.
+
+   Devices, W, L and total nf are unchanged, apart from two owner decisions (2026-12-03, relayed by the coordinator):
+   - **End dummies:** a dummy on a gate line takes that line's gate net, D = S on a quiet net, "whatever is more
+     compact", for all cells.
+   - **DFLD removed:** the end dummies DFLD of `nfold_rb_slot` were on no sheet, so `nfold_rb_slot` is F on one
+     line plus BNC lying.
+
+   Before / after per cell: `macros/nmos_primitives/verification/RELAYOUT.md`; the compact alternatives as
+   proposed: `COMPACT.md`.
 4. **Tools.** Until 17:10 UTC the container could not run the PDK decks, because its setup had lost its apt step.
    The checks of that period are Python ports, kept in `scripts/primitives/nmos/ports/`. Since
    `scripts/env/repair_setup.sh` (from `migration`) ran, every primitive is checked with the PDK decks and with
@@ -47,23 +53,23 @@ Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_pri
 | --- | --- | --- | --- | --- | --- | --- |
 | `nmirror_tree_slot` | 164.92 x 11.63 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_tree_pad` | 60.16 x 29.18 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `oa_npair_slot` (gate lines) | 66.74 x 25.46 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `oa_npair_slot` (gate lines, compact) | 59.17 x 17.02 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `oa_triode_slot` (gate lines) | 13.20 x 24.16 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_d2s_pad` | 59.38 x 27.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `ncasc_d2s_pad` (gate lines) | 56.30 x 23.00 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `ncasc_d2s_pad` (gate lines, compact) | 45.76 x 16.04 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_rb_slot` (gate lines) | 22.00 x 13.56 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_bd_slot` (gate lines) | 23.80 x 12.66 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nfold_rb_slot` (gate lines) | 47.38 x 27.02 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nfold_rb_slot` (gate lines, compact) | 45.88 x 9.91 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `oa_nsmall_slot` | 14.58 x 19.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsw_rb_slot` | 11.16 x 10.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_s2d_pad` | 63.10 x 39.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_s2d_narrow` | 42.58 x 65.18 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_s2d_el` | 34.78 x 93.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `ncasc_s2d_pad` (gate lines) | 47.38 x 21.00 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `ncasc_s2d_pad` (gate lines, compact) | 35.88 x 15.36 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_tree_s2d_pad` | 32.20 x 26.63 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsw_s2d_pad` | 29.18 x 13.93 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nen_s2d_pad` | 32.18 x 16.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nab_d2s_pad` (gate lines) | 35.86 x 19.90 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nab_d2s_pad` (gate lines, compact) | 33.46 x 13.36 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmisc_d2s_pad` | 60.30 x 26.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `bg_npair_slot` (gate lines) | 37.20 x 18.24 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `bg_nsmall_slot` | 12.26 x 18.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
@@ -94,8 +100,8 @@ schematic sessions. What the layout contributes:
   sides brings it to 40.1 um.
 - **Replica bias at `g2-slot` `DEVICES.md` v3** (c3268af): `nmirror_rb_slot` (NI, NBP, SF) and `nfold_rb_slot`
   (F, BNC) are redrawn (and again as gate lines, 2026-12-03); the switches and SKS are at L 1 um. The OTA mirror `nmirror_bd_slot` is unchanged in v3.
-- **Slot height.** All slot primitives are at most 27.0 um high (`nfold_rb_slot`), inside the 33 um target. The
-  longest is `nmirror_tree_slot` (164.9 um); the gate-line cells are 13 to 67 um long.
+- **Slot height.** All slot primitives are at most 24.2 um high (`oa_triode_slot`), inside the 33 um target. The
+  longest is `nmirror_tree_slot` (164.9 um); the gate-line cells are 13 to 60 um long.
 - **Not yet drawn:**
   - SB of the output pad: its bulk is `vsso`, so it belongs with the pad's output block, not in a `vss` ring;
 - **Input pad sinks.** In `nsink_s2d_pad` all five devices have odd finger counts, so no symmetric pattern centres

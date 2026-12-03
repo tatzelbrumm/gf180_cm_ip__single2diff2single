@@ -2,5 +2,5 @@
 .subckt ncasc_d2s_pad vss l1 b vbnc x y
 XM0 b vbnc y vss nfet_06v0 L=3u W=30u nf=4 m=1
 XM1 l1 vbnc x vss nfet_06v0 L=3u W=30u nf=4 m=1
-XM2 vss vbnc vss vss nfet_06v0 L=3u W=30u nf=4 m=1
+XM2 vss vbnc vss vss nfet_06v0 L=3u W=15u nf=4 m=1
 .ends

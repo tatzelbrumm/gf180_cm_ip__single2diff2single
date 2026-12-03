@@ -29,10 +29,10 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: oa_npair_slot                   |Circuit 2: oa_npair_slot                   
 -------------------------------------------|-------------------------------------------
-d10                                        |d10                                        
-vres                                       |vres                                       
 vss                                        |vss                                        
 vnc                                        |vnc                                        
+d10                                        |d10                                        
+vres                                       |vres                                       
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes oa_npair_slot and oa_npair_slot are equivalent.

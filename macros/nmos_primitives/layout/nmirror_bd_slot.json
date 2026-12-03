@@ -187,22 +187,23 @@
    "row": 0,
    "orient": "up, gate bd",
    "comp_y": [
-    0.22,
-    7.18
+    2.06,
+    9.02
    ],
    "comp_x": [
-    0.76,
-    19.36
+    2.6,
+    21.2
    ],
    "sd_buses": {
-    "vcm": 8.73
+    "vcm": 10.57
    },
    "gate_buses": {
-    "bd": 7.83
+    "bd": 9.67
    },
    "length": 20.12
   }
  ],
+ "stubs_moved": 0,
  "outline": [
   0,
   0,
@@ -223,6 +224,7 @@
   "E": true,
   "W": true
  },
+ "shared_gaps": {},
  "abutment": [
   {
    "line": 0,

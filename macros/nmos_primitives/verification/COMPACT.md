@@ -1,4 +1,10 @@
-# Compact alternatives to five re-laid-out cells (coordinator / owner, 2026-12-03)
+# Compact form of five re-laid-out cells (coordinator / owner, 2026-12-03)
+
+**Adopted.** Owner decisions, relayed by the coordinator: the compact forms are the cells, under their original names
+(same ports); the `_c` / `_c0` names and the first re-layout of these five are retired. DFLD is removed (the `_c0`
+form of `nfold_rb_slot`). Dummies on a gate line take the line's gate net, whichever is more compact, so
+`oa_npair_slot` has D = S = `vss` (one bus fewer than `vres`): **59.17 x 17.02 um, 1007 um2**. Final sizes and
+checks: `RELAYOUT.md`, `summary.txt`. The table below is the record of the alternatives as proposed.
 
 The coordinator did not accept `nfold_rb_slot`, `ncasc_d2s_pad`, `ncasc_s2d_pad`, `nab_d2s_pad` and `oa_npair_slot`
 as pushed: their area grew. The owner: "ncasc_s2d_pad ncasc_d2s_pad: unnecessary duplication of center routes".
