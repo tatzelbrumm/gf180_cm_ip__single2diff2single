@@ -1,0 +1,51 @@
+** sch_path: /home/user/gf180_cm_ip__single2diff2single/macros/pad_ref_rb/schematic/xschem/vcm_rb.sch
+.subckt vcm_rb vdd vss vbp ivcm vcm en_b
+*.PININFO vdd:B vss:B vbp:I ivcm:I vcm:O en_b:I
+XBT bt vbp vdd vdd pfet_06v0 L=4u W=20u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XBA bd ivcm bt bt pfet_06v0 L=1u W=20u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XBB vcm vcm bt bt pfet_06v0 L=1u W=20u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XBD bd bd vss vss nfet_06v0 L=6u W=6u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XBM vcm bd vss vss nfet_06v0 L=6u W=6u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XSPD vcm en_b vss vss nfet_06v0 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XMDT[1] vdd vbp vdd vdd pfet_06v0 L=4u W=10u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XMDT[0] vdd vbp vdd vdd pfet_06v0 L=4u W=10u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XMDM[1] vss bd vss vss nfet_06v0 L=6u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XMDM[0] vss bd vss vss nfet_06v0 L=6u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1 par=1
+XCB vcm vss cap_nmos_06v0_b c_width=12e-6 c_length=12e-6
+XRVCM_0 ivcm net1 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_1 net1 net2 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_2 net2 net3 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_3 net3 net4 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_4 net4 net5 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_5 net5 net6 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_6 net6 net7 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_7 net7 net8 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_8 net8 rvcm_9 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_9 rvcm_9 net9 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_10 net9 net10 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_11 net10 net11 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_12 net11 net12 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_13 net12 net13 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_14 net13 net14 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_15 net14 net15 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_16 net15 net16 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_17 net16 gh vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_18 gh net17 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_19 net17 net18 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_20 net18 net19 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_21 net19 net20 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_22 net20 net21 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_23 net21 net22 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_24 net22 net23 vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+XRVCM_25 net23 vss vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+.ends
