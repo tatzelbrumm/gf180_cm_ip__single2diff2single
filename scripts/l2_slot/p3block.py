@@ -215,7 +215,7 @@ block("pad_ref_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_re
 # ---- control (macros/s16_ctrl/, sheets s16_ls5, s16_mode, s16_ctrl): glue cells of migration 2475ada6 ----------
 _CTRL = "macros/s16_ctrl/netlist/source/s16_ctrl.spice"
 # s16_ls5: input inverter (std_inv_2, vdd3), level_shift_5v, output inverter (hv_inv_1, vdd5), as in the flat
-# s16_ctrl before; no keeper room (open owner decision; compactness first). Nets from the sheet.
+# s16_ctrl before; no keepers (owner, 3 Dec 11:35). Nets from the sheet.
 block("s16_ls5", _CTRL, "s16_ctrl/s16_ls5", 27.13, 23.3, [
     ("XI", "std_inv_2", 2.1, 9.5, None, None),
     ("XL", "level_shift_5v", 9.1, 3.5, None, None),
@@ -263,7 +263,7 @@ block("s16_mode", _CTRL, "s16_ctrl/s16_mode", round(_G + 25.2 + _G, 2), round(_M
 # T9 / T10 (rc5, the rb and pad nets); the en_3v3 drivers XH1 / XH2 below the two short columns. The
 # xgates' Metal2 bars stand 0.35 to 0.51 um outside their outline: 2.1 um between xgates in a column (one Metal2 track
 # between the bars), 4.2 um between columns (six Metal3 tracks). bg5 = en5, bg5_b = en5_b (the sheet's 0 V joins).
-# s16_ls5 is placed as built: no keeper room (owner's open decision). Ports (slot floorplan, p3slot.py): the pad nets
+# s16_ls5 is placed as built: no keepers (owner, 3 Dec 11:35). Ports (slot floorplan, p3slot.py): the pad nets
 # on the west edge (the pads' pins and s2d_slot), everything else on the east edge (pad_ref_rb, the cores, the
 # harness pins and the bus resistors).
 _CCH = 14.0                      # channel height (20 tracks)

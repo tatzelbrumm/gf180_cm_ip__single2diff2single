@@ -35,7 +35,7 @@ NOTES = {
                   "Sub-blocks are the committed, checked GDS of each; the three copies of l2s_n_w1l1 (one per "
                   "sub-block) are merged into one cell after routing (identical geometry).",
     "s16_ls5": "Input inverter (std_inv_2, vdd3), level_shift_5v, output inverter (hv_inv_1, vdd5), as in the flat "
-               "s16_ctrl before. No keeper room (owner's open decision; compactness first). Moved to "
+               "s16_ctrl before. No keepers (owner, 3 Dec 11:35). Moved to "
                "macros/s16_ctrl/s16_ls5/ on 2026-12-03 (s16_mode and s16_ctrl have their own directories); "
                "re-checked against fd5d2c48.",
     "s16_mode": "The decoder's 22 standard cells in four abutted rows, alternately mirrored (MX) so that neighbouring "
@@ -48,7 +48,7 @@ NOTES = {
                 "shared nets; XH1 / XH2 under the short columns), then XLRC, XLE, XLO, XLS mirrored. Every sub-block "
                 "on the 0.7 um grid (off-grid placement left s16_ls5's adjacent out / out_b / vdd5 stubs "
                 "unreachable). bg5 = en5, bg5_b = en5_b (the sheet's 0 V joins). Ports: pad nets on the west edge, "
-                "the rest on the east edge (slot floorplan, SLOT_PLAN.md). No keeper room (owner's open decision). "
+                "the rest on the east edge (slot floorplan, SLOT_PLAN.md). No keepers (owner, 3 Dec 11:35). "
                 "Routed on the eighth attempt.",
     "oa_core_pd": "Bottom row the NMOS pair (oa_npair_slot) with the start-up (l2s_su_oa) above it; upper row the "
                   "PMOS mirror, a column of PMOS single transistors (P8C, P2C, P0C, SVPG), two columns of NMOS ones "

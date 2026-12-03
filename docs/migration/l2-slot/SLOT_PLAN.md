@@ -50,8 +50,8 @@ Largest free rectangles (disjoint, largest first, from 2000 um2):
    branches of outp / outn / vcm down to s16_ctrl (Metal3), iref / en_3v3 / en_3v3_b / vdd / vss on its south edge.
    l2-input-pad confirmed the box and the pins (`p3slot.S2D_PINS`); en_3v3_b is a lone stub inside s2d_slot (fail-safe
    enable), routed to for LVS.
-2. s16_ctrl has no room for the level shifters' keepers (owner's open decision). With them, each s16_ls5 grows by
-   about 2 x 52 um (a 0.5 / 50 um x 4 PMOS stack), about 900 um2 for the eight.
+2. Keepers on the level shifters: none (owner, 3 Dec 11:35). s16_ls5 and s16_ctrl stay as built (they never had
+   keeper room).
 3. The slot-level devices l2s_pd (XPDV / XPDR), l2s_do (XDO0..11) and l2s_rbus (RB0..3) stay as accepted with
    slot_16 on 2 Dec (coordinator); checked like the other cells by `scripts/l2_slot/p3slotcells.py` (all pass;
    l2s_rbus has four dummy stripes RR0 / RR1 / RR6 / RR7 that the sheet does not list, added to its reference).

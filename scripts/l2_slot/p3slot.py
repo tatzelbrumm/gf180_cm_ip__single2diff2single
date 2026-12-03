@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """slot_16 floorplan, phase 3 (session l2-slot): the instances of g2-slot's slot_16 sheet (fd5d2c48) as the checked
 phase 3 blocks, the slot-level devices, and the room reserved for s2d_slot (built by l2-input-pad), in the slot frame
-of tatzelbrumm/gf180_cm_slot16 @ 0033b25 (1274.27 x 412.71 um; its wrapper pins kept except the input pad's old
+of tatzelbrumm/gf180_cm_slot16 @ 0033b25 (1274.27 x 412.71 um, path in slot_frame.py; its wrapper pins kept except the input pad's old
 ones, which become Metal2 stubs over the pad's core-edge pins; the art cells left out: owner, 2026-12-03, "ignore the art and its
 shield for now. I'll add them back in the end if there is space").
 
@@ -27,7 +27,7 @@ import klayout.db as db
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import p3block as PB  # noqa: E402
-import slot16_top as T  # noqa: E402
+import slot_frame as F  # noqa: E402
 
 ROOT = PB.ROOT
 W, H = 1274.27, 412.71
@@ -101,7 +101,7 @@ def plan():
     ly = db.Layout()
     ly.dbu = 0.001
     base = db.Layout()
-    base.read(T.SLOT16)
+    base.read(F.SLOT16)
     top = ly.create_cell("slot_16")
     bt = base.top_cell()
     for li in base.layer_indexes():          # the wrapper's own shapes (pins, PR boundary), not the art instances
@@ -206,8 +206,8 @@ Largest free rectangles (disjoint, largest first, from 2000 um2):
    branches of outp / outn / vcm down to s16_ctrl (Metal3), iref / en_3v3 / en_3v3_b / vdd / vss on its south edge.
    l2-input-pad confirmed the box and the pins (`p3slot.S2D_PINS`); en_3v3_b is a lone stub inside s2d_slot (fail-safe
    enable), routed to for LVS.
-2. s16_ctrl has no room for the level shifters' keepers (owner's open decision). With them, each s16_ls5 grows by
-   about 2 x 52 um (a 0.5 / 50 um x 4 PMOS stack), about 900 um2 for the eight.
+2. Keepers on the level shifters: none (owner, 3 Dec 11:35). s16_ls5 and s16_ctrl stay as built (they never had
+   keeper room).
 3. The slot-level devices l2s_pd (XPDV / XPDR), l2s_do (XDO0..11) and l2s_rbus (RB0..3) stay as accepted with
    slot_16 on 2 Dec (coordinator); checked like the other cells by `scripts/l2_slot/p3slotcells.py` (all pass;
    l2s_rbus has four dummy stripes RR0 / RR1 / RR6 / RR7 that the sheet does not list, added to its reference).
