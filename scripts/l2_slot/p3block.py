@@ -125,6 +125,20 @@ block("bias_tree_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_
 }, detail=(15.0, 10.0, 40.3, 29.52))
 
 
+# vref_s2d_rb (pad_ref_rb sub-sheet): F (nfold_rb_slot) in a row, SF (next to NI at slot level, decision 3) and SPD
+# above it. Ports on the bottom edge.
+_vy = _Y + 6.84 + 1.4
+block("vref_s2d_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/vref_s2d_rb",
+      round(_G + 44.96 + _G, 2), round(_vy + 3.68 + 3.5, 2), [
+    ("F", "nfold_rb_slot", _G, _Y, None, dict(vdd="vdd", vbnc="vbnc", vref="vref", vss="vss")),
+    ("SF", "l2s_n_w2l6nf2", _G, _vy, None, dict(d="vref", g="ni", vss="vss")),
+    ("SPD", "l2s_n_w1l1", _G + 15.02 + _G, _vy, None, dict(d="vref", g="en_b", s="vss", vss="vss")),
+], {
+    "vdd": ("bottom", 2, 25), "vbnc": ("bottom", 2, 25), "vref": ("bottom", 20, 47), "vss": ("bottom", 20, 47),
+    "ni": ("bottom", 2, 47), "en_b": ("bottom", 20, 47),
+}, detail=(0.0, 0.0, 25.0, 18.92))
+
+
 # ---- reference netlists from the sheet ------------------------------------------------------------------------------
 def sheet_subckt(sheets, blk):
     sys.path.insert(0, os.path.join(sheets, "scripts", "g2slot"))

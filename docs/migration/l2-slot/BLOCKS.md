@@ -115,3 +115,28 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 | n-well 1 (25.8, 21.4; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |
 | n-well 2 (3.0, 4.9; 12.0 x 20.3 um) | LU.4 | 4.99 (ok) | 6.2 % (ok) |
 | substrate | LU.3 | 1.97 (ok) | 8.2 % (ok) |
+
+## vref_s2d_rb
+
+| item | value |
+| --- | --- |
+| cell | `macros/pad_ref_rb/vref_s2d_rb/layout/vref_s2d_rb.gds`, 49.16 x 18.92 um (930 um2) |
+| LVS reference | `macros/pad_ref_rb/vref_s2d_rb/netlist/lvs/vref_s2d_rb.spice` (sheet at 11839d6e), KLayout dialect `vref_s2d_rb.cdl` (PDK converter) |
+| KLayout DRC (PDK deck) | 0 |
+| KLayout LVS | match |
+| negative LVS (MF W doubled in the reference) | fails as expected |
+| Magic DRC / netgen | 0 / match |
+| primitives | `l2s_n_w1l1` (b7ad4fa8), `l2s_n_w2l6nf2` (75230c7b), `nfold_rb_slot` (89ed17e7) |
+| routing metal | Metal1 0 um2, Metal2 24 um2, Metal3 19 um2 |
+| renders | `macros/pad_ref_rb/vref_s2d_rb/layout/render/vref_s2d_rb.png` (whole, block ports labelled), `vref_s2d_rb_detail.png` |
+
+F (nfold_rb_slot, no end dummies: DFLD removed by the owner) in a row; SF (l2s_n_w2l6nf2) and SPD (l2s_n_w1l1) above it. At slot level SF sits next to NI (decision 3).
+
+Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
+vref 4.66, en_b 4.2, vss 3.62, vdd 3.32, vbnc 2.31, ni 0.69.
+
+Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
+
+| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
+| --- | --- | --- | --- |
+| substrate | LU.3 | 1.97 (ok) | 12.4 % (ok) |
