@@ -316,3 +316,9 @@ no added devices, strict 1:1 equivalence with the unsplit pad; only `d2s_psw3` i
 output stage (OP ON RP1 RN1), CMA/CMB with the 2 kOhm stages, SA, SB. New operating rule (LIMIT_CHANGES): slot 16's
 `vdd_5v0` is on whenever the pad ring is up. Option (c) (accepted 3a9bd7de, merged 7b459279) is superseded and stays in
 the history for a later switch.
+
+**2026-12-03 14:05 UTC. Consequence of the rule (g2-slot).** With `vdd_5v0` on whenever the ring is up, `vdd_3v3` must
+stay on too: `vdd_3v3` off with `vdd_5v0` on leaves the `level_shift_5v` latches floating (up to 4.1 mA at -40 C,
+l1-logic-macros). So "slot 16 off" = `enable` 0 with both slot supplies on. Uncovered: the window at chip power-up between
+`vdd_5v0` and `vdd_3v3`. Open [O], for h-harness to check against the harness files: 0x51 bit 2 on at reset no later than
+bit 1; `enable` 0 at reset; firmware never turns bit 2 off while bit 1 is on.
