@@ -92,8 +92,14 @@ SHIELD = ((0.0, 18.375), (18.975, BOX_H))      # Metal4 shield strips (y), gap 0
 # right. Nets whose name starts with "_" are not routed (e.g. supply pins joined by abutted rails).
 GLUE = False
 GLUE_COST = {0: (3.0, 3.0), 1: (1.0, 1.8), 2: (1.8, 1.0)}    # (horizontal, vertical) per layer: M2 x, M3 y preferred
-ORIENT = {"R0": 0, "R180": 2, "MX": 4, "MY": 6}   # KLayout fixpoint codes: M0 = mirror at the x axis, M90 = at y
+# (rotation in 90 degree steps, mirror at the x axis first): MX = M0 (y -> -y), MY = M90 (x -> -x). Until 2026-12-03
+# this table held fixpoint codes passed as the rotation argument, so "MX" gave R0 and "MY" gave R180 (blocks built
+# before then are labelled with the orientation they got).
+ORIENT = {"R0": (0, False), "R180": (2, False), "MX": (0, True), "MY": (2, True)}
 KEEPOUT = []      # (layer 0..2, x1, y1, x2, y2) in the box frame: grid nodes blocked for every net (room kept free)
+WIDTH_FIX = False    # per-net Euclidean width patch (PDK deck M1.1 / M2.1 / M3.1); phase 3 blocks set it
+MIN_W = {0: 0.23, 1: 0.28, 2: 0.28}
+M2_PIN_JOG = False   # glue mode: also offer a Metal2 pin an access on Metal2 (no Via2 / Metal3); phase 3 blocks set it
 
 
 def outline(cell):
@@ -119,7 +125,7 @@ def build(out_gds, report, first=()):
             cells[c] = nc
         tr = db.Trans(um(ins["x"]), um(ins["y"]))
         if GLUE:
-            tro = db.Trans(ORIENT[ins.get("orient") or "R0"], False, 0, 0)
+            tro = db.Trans(*ORIENT[ins.get("orient") or "R0"], 0, 0)
             bb = outline(cells[c]).transformed(tro)
             tr = db.Trans(db.Vector(um(ins["x"]) - bb.left, um(ins["y"]) - bb.bottom)) * tro
         top.insert(db.CellInstArray(cells[c].cell_index(), tr))
@@ -416,6 +422,26 @@ def build(out_gds, report, first=()):
                     no("cell M3")
                     continue
                 cand(x, y, i, j, m3)
+            if lay == (36, 0) and M2_PIN_JOG:   # a Metal2 pin can stay on Metal2: an L-shaped Metal2 jog, no via
+                for di, dj in JOGS:
+                    i, j = i0 + di, j0 + dj
+                    if not (0 <= i < nx and 0 <= j < ny) or g.node[1, i, j] not in (0, k):
+                        no("node2")
+                        continue
+                    gx, gy = g.x(i), g.y(j)
+                    m2 = db.Region(db.Box(um(min(x, gx) - hp), um(y - hp), um(max(x, gx) + hp), um(y + hp)))
+                    m2 += db.Region(db.Box(um(gx - hp), um(min(y, gy) - hp), um(gx + hp), um(max(y, gy) + hp)))
+                    m2.merge()
+                    if not (other2.sized(um(0.28)) & m2).is_empty():
+                        no("cell M2")
+                        continue
+                    nb = [(a, b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= i + a < nx and 0 <= j + b < ny
+                          and g.node[1, i + a, j + b] in (0, k)]
+                    if not nb and g.node[2, i, j] not in (0, k):
+                        no("walled")
+                        continue
+                    out.append(dict(x=x, y=y, node=(1, i, j), m3=None, m2=m2, vias=[],
+                                    jog=abs(gx - x) + abs(gy - y) - 0.01))
             if lay == (34, 0):         # a Metal1 pin can also end on Metal2: Via1 and an L-shaped Metal2 jog
                 for di, dj in JOGS:
                     i, j = i0 + di, j0 + dj
@@ -632,6 +658,24 @@ def build(out_gds, report, first=()):
         out = db.Region()
         for n, reg in g.shapes[Lr].items():
             c = reg.merged().sized(um(0.15)).sized(-um(0.15))
+            if WIDTH_FIX:
+                # a via pad overlapping a wire end at one corner leaves an S-step whose two concave corners are
+                # closer than the width rule (Euclidean, as the PDK deck measures; the closing above keeps concave
+                # corners): put a square of the minimum width, on the 5 nm grid, on the centre of each pair
+                cn = (c | reg).merged()
+                h = um(MIN_W[Lr]) // 2
+                for _ in range(3):
+                    ep = cn.width_check(um(MIN_W[Lr]), False, db.Region.Euclidian)
+                    if ep.is_empty():
+                        break
+                    patch = db.Region()
+                    for e in ep.each():
+                        ce = e.bbox().center()
+                        x, y = round(ce.x / 5) * 5, round(ce.y / 5) * 5
+                        patch.insert(db.Box(x - h, y - h, x + h, y + h))
+                    cn = (cn + patch).merged()
+                out += cn
+                continue
             out += c | reg
         top.shapes(L[nm]).insert(out.merged())
     if GLUE:
@@ -669,6 +713,10 @@ def build(out_gds, report, first=()):
     os.makedirs(os.path.dirname(out_gds), exist_ok=True)
     ly.write(out_gds)
     rep["ports"] = port_at
+    inv = {v: k for k, v in nid.items()}
+    rep["metal_um2"] = {inv.get(n, str(n)): {R.LAYER_NAMES[Lr]: round(g.shapes[Lr][n].area() * DBU * DBU, 2)
+                                             for Lr in (0, 1, 2) if n in g.shapes[Lr]}
+                         for n in sorted({n for Lr in (0, 1, 2) for n in g.shapes[Lr]})}
     rep["time_s"] = round(time.time() - t0, 1)
     rep["instances"] = {n: dict(cell=v["cell"], x=v["x"], y=v["y"], **({"orient": v["orient"]} if v.get("orient") else {}))
                         for n, v in I.items()}

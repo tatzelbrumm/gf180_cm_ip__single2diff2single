@@ -13,7 +13,12 @@ Per cell: the largest distance from a point on the boundary of an NMOS (PMOS) di
 (n-well) tap of the same cell, and the tap contact area over the gate area. A cell without a tap of one kind gets its
 tie-down from the block (the stretto stage), and its row says so; the block is then checked as a whole.
 
-    python3 scripts/l2_slot/lu_check.py <gds> [...] > table.md
+Diffusion under Latchup_MK (137/5: pad output devices, ESD diodes) falls under the I/O latch-up rules IO.1-IO.4,
+not LU.3 / LU.4 (coordinator, 2026-12-03): it is left out of the LU.3 / LU.4 / LU.7 figures and reported in a row of
+its own (area per region; IO.1-IO.4 are not checked here). --with-latchup-mk keeps the earlier behaviour (counted).
+
+    python3 scripts/l2_slot/lu_check.py [--with-latchup-mk] <gds> [...] > table.md
+    python3 scripts/l2_slot/lu_check.py [--with-latchup-mk] --per-well <gds>     # per n-well and the substrate
 """
 import math
 import os
@@ -22,6 +27,8 @@ import sys
 import klayout.db as kdb
 
 COMP, NWELL, POLY2, PPLUS, NPLUS, CONT, DNWELL = (22, 0), (21, 0), (30, 0), (31, 0), (32, 0), (33, 0), (12, 0)
+LATCHUP_MK = (137, 5)
+WITH_MK = False      # --with-latchup-mk: count Latchup_MK diffusion under LU.3 / LU.4 (the earlier behaviour)
 LIMIT_MV = 15.0
 STEP = 0.25
 
@@ -68,6 +75,8 @@ def check(gds):
     dbu = ly.dbu
     comp, nw, poly = region(ly, top, COMP), region(ly, top, NWELL), region(ly, top, POLY2)
     pp, npl, cont, dnw = region(ly, top, PPLUS), region(ly, top, NPLUS), region(ly, top, CONT), region(ly, top, DNWELL)
+    if not WITH_MK:
+        comp = comp - region(ly, top, LATCHUP_MK)
     diff = comp - poly
     gate = comp & poly
     ncomp_out = ((comp & npl) - nw - dnw)            # NMOS diffusions in the substrate
@@ -85,7 +94,46 @@ def check(gds):
     return top.name, lu3, lu4, lu7n, lu7p
 
 
+def per_well(gds):
+    """LU.4 / LU.7 per n-well (merged NWELL polygon): the largest PMOS-diffusion-to-n-tap distance inside it and its
+    tap contact area over its PMOS gate area; and LU.3 / LU.7 for the substrate (outside every n-well)."""
+    ly = kdb.Layout()
+    ly.read(gds)
+    top = ly.top_cell()
+    dbu = ly.dbu
+    comp, nw, poly = region(ly, top, COMP), region(ly, top, NWELL), region(ly, top, POLY2)
+    pp, npl, cont, dnw = region(ly, top, PPLUS), region(ly, top, NPLUS), region(ly, top, CONT), region(ly, top, DNWELL)
+    mk = comp & region(ly, top, LATCHUP_MK)
+    if not WITH_MK:
+        comp = comp - mk
+    diff, gate = comp - poly, comp & poly
+    a = lambda r: r.area() * dbu * dbu  # noqa: E731
+    rows = []
+    for k, w in enumerate(nw.each()):
+        wr = kdb.Region(w)
+        pc = ((comp & pp) & wr) - gate
+        tap = ((diff & npl) & wr).interacting(cont)
+        g = (gate & pp) & wr
+        d = max_dist(pc, tap, dbu)
+        r7 = (100 * a(cont & tap) / a(g)) if a(g) and not tap.is_empty() else None
+        bb = w.bbox()
+        rows.append((f"n-well {k + 1} ({bb.left * dbu:.1f}, {bb.bottom * dbu:.1f}; {bb.width() * dbu:.1f} x "
+                     f"{bb.height() * dbu:.1f} um)", "LU.4", d, r7))
+    nc = ((comp & npl) - nw - dnw) - gate
+    ptap = ((diff & pp) - nw - dnw).interacting(cont)
+    g = (gate & npl) - nw
+    rows.append(("substrate", "LU.3", max_dist(nc, ptap, dbu),
+                 (100 * a(cont & ptap) / a(g)) if a(g) and not ptap.is_empty() else None))
+    if not mk.is_empty():
+        rows.append((f"Latchup_MK diffusion: {a(mk & nw):.1f} um2 in n-wells, {a(mk - nw):.1f} um2 in the substrate"
+                     + (" (counted above: --with-latchup-mk)" if WITH_MK else " (left out above)"),
+                     "IO.1-IO.4", "not checked", None))
+    return rows
+
+
 def fmt_d(d):
+    if d == "not checked":
+        return d
     if d == "n/a":
         return "-"
     if d is None:
@@ -98,6 +146,18 @@ def fmt_r(r, dflt="-"):
 
 
 def main():
+    global WITH_MK
+    if "--with-latchup-mk" in sys.argv:
+        WITH_MK = True
+        sys.argv.remove("--with-latchup-mk")
+    if sys.argv[1] == "--per-well":
+        print("| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |")
+        print("| --- | --- | --- | --- |")
+        for name, rule, d, r7 in per_well(sys.argv[2]):
+            if d == "n/a" and r7 is None:
+                continue
+            print(f"| {name} | {rule} | {fmt_d(d)} | {fmt_r(r7)} |", flush=True)
+        return
     print("| cell | LU.3: NMOS diffusion to substrate tap, max (um; MV <= 15) | LU.4: PMOS diffusion to n-well tap, max "
           "(um; MV <= 15) | LU.7 NMOS: tap contacts / gate area (>= 3 %) | LU.7 PMOS |")
     print("| --- | --- | --- | --- | --- |")

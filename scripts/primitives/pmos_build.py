@@ -36,6 +36,12 @@ PRIMITIVES = {
                                                       cell_name="pmos_unit_array6"), ("u0_gp", "u0_gn")),
     "pmos_unit_array4": (pmos_arrays.unit_array, dict(n_units=4, l_tail=4.0, sub_ring=False,
                                                       cell_name="pmos_unit_array4"), ("u1_x", "u1_y")),
+    # input pad, l2-input-pad's integration form (its gen_prims.py, pinned 616fa52a: 53 um resistor channel for
+    # deg_r4_ab), built here with two contact rows on the tail wells' rings (owner, migration 1e1e840c: LU.7 of the
+    # two tail wells was 2.9 % < 3 %); the tub rings keep one row
+    "pmos_unit_array4_g53": (pmos_arrays.unit_array, dict(n_units=4, l_tail=4.0, r_gap=53.0, sub_ring=False,
+                                                          tail_ring_rows=2, cell_name="pmos_unit_array4_g53"),
+                             ("u1_x", "u1_y")),
     # compact unit arrays: no channel, tails of both halves in one 8-finger stack, all pins on the outer edges,
     # a unit's a and b in the same half (one-sided resistor arrays above and below)
     "pmos_unit_stack6": (pmos_arrays.unit_stack, dict(n_units=6, cell_name="pmos_unit_stack6"), ("u0_gp", "u0_gn")),

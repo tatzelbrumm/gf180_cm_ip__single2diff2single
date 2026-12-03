@@ -1,0 +1,27 @@
+* bias_dist_pd: block reference from its sheet (macros/bias_dist_pd/netlist/source/bias_dist_pd.spice at fd5d2c48), written by scripts/l2_slot/p3block.py
+.subckt bias_dist_pd vdd vss vpg_oa vpc_oa vpg_bg vpc_bg iout0 iout1 iout2 ivcm en0_b en1_b en2_b selbg selbg_b
+MPO0 co0 vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
+MPOC0 d0 vpc_oa co0 vdd pfet_06v0 W=20u L=1u nf=5
+MPB0 cb0 vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
+MPBC0 d0 vpcl cb0 vdd pfet_06v0 W=12u L=1u nf=2
+MPS0 iout0 en0_b d0 vdd pfet_06v0 W=4u L=1u nf=1
+MPO1 co1 vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
+MPOC1 d1 vpc_oa co1 vdd pfet_06v0 W=20u L=1u nf=5
+MPB1 cb1 vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
+MPBC1 d1 vpcl cb1 vdd pfet_06v0 W=12u L=1u nf=2
+MPS1 iout1 en1_b d1 vdd pfet_06v0 W=4u L=1u nf=1
+MPO2 co2 vpg_oa vdd vdd pfet_06v0 W=80u L=4u nf=20
+MPOC2 d2 vpc_oa co2 vdd pfet_06v0 W=20u L=1u nf=5
+MPB2 cb2 vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
+MPBC2 d2 vpcl cb2 vdd pfet_06v0 W=12u L=1u nf=2
+MPS2 iout2 en2_b d2 vdd pfet_06v0 W=4u L=1u nf=1
+MTSN vpc_bg selbg vpcl vss nfet_06v0 W=1u L=1u nf=1
+MTSP vpc_bg selbg_b vpcl vdd pfet_06v0 W=1u L=1u nf=1
+MSPU vpcl selbg vdd vdd pfet_06v0 W=1u L=1u nf=1
+MPBV cbv vpg_bg vdd vdd pfet_06v0 W=24u L=4u nf=4
+MPBCV ivcm vpc_bg cbv vdd pfet_06v0 W=12u L=1u nf=2
+MDPOL vdd vpg_oa vdd vdd pfet_06v0 W=4u L=4u nf=4
+MDPOR vdd vpg_oa vdd vdd pfet_06v0 W=4u L=4u nf=4
+MDPBL vdd vpg_bg vdd vdd pfet_06v0 W=4u L=4u nf=4
+MDPBR vdd vpg_bg vdd vdd pfet_06v0 W=4u L=4u nf=4
+.ends bias_dist_pd
