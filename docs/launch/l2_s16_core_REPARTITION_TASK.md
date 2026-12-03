@@ -104,3 +104,22 @@ Still open: question 6 (drawing the 8 non-adjacent frames), being explained to t
 3. Pad sink cells (l1-nmos-arrays) `nsink_s2d_pad` (LU.3 18.47 um), `nsink_s2d_narrow` (19.82 um), `nsink_s2d_el`
    (15.00 um), `nsink_d2s_pad`: "tap strip". A P+ substrate tap strip inside each cell, between the grid rows, so that
    LU.3 <= 15 um with margin and LU.7 >= 3 % with the single ring. l1-nmos-arrays; the pad sessions re-place them.
+
+## Owner, 2026-12-03 ~02:10 UTC: layout hierarchy follows the schematic hierarchy
+
+"s16_core, s16_bg, slot_16 must be consolidated with the macro hierarchy in single2diff2single." Asked how, the
+owner chose: **layout follows sheets**.
+
+1. `s16_core`, `s16_bg` and `s16_analog` are retired as layout cells (they have no sheet). Their folders stay until the
+   new `slot_16` is accepted, marked retired.
+2. Every layout cell above the primitives has a sheet of the same name, and its layout lives in that macro's folder:
+   `macros/<block>/layout/` for `oa_core_pd`, `bias_dist_pd`, `bg_core_pd`, `pad_ref_rb` (its sub-sheets
+   `bias_tree_rb`, `vcm_rb`, `vref_s2d_rb`, `bypass_rb` under `macros/pad_ref_rb/`), `s16_ctrl` (`s16_mode`, `s16_ls5`).
+3. The `slot_16` layout instantiates exactly the instances of `slot_16.sch`: the blocks above plus the sheet's own
+   loose devices (dig_out hold-low NMOS, bus resistors; as primitives or single transistors). Art: `papst_text` with
+   its Metal4 shield; `aloisius_art` may go.
+4. LVS at every level against that level's sheet (each block against its own sheet, `slot_16` against `slot_16.sch`
+   with the blocks as black boxes or flattened, both reported). The top `gf180_cm_ip__single2diff2single` follows
+   `schematic/xschem/gf180_cm_ip__single2diff2single.sch` the same way.
+5. Consumers of the old cells (h-harness slot checks, pad sessions' references to `s16_core` / `s16_analog`) are
+   updated when the new `slot_16` is accepted.
