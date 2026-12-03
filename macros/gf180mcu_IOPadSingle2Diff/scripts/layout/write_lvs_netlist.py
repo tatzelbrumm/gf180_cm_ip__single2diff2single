@@ -12,6 +12,10 @@ splits; KP as two series devices (nen_s2d_pad); the gate ties' resistor bodies o
 their own taps (ISOSUB regions); the unused port en_3v3_b.
 
 usage: write_lvs_netlist.py [out.spice]   (default macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice)
+       write_lvs_netlist.py --pad-part [out.spice]
+       (the pad part of the split, build_pad75.py: pad, rtie_pair, the 4-unit array with deg_r4_ab; ports
+       DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y, SPLIT_PROPOSAL.md; default
+       macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice)
 The output is self-contained (the primitive netlists are copied in).
 """
 import os
@@ -75,17 +79,27 @@ def inst(name, cell, conn, blocks):
     return f"X{name} " + " ".join(conn[q] for q in p) + f" {cell}"
 
 
+PAD_PART = ("gf180_cm_io__asig_in", "rtie_pair", "pmos_unit_array4_g53", "deg_r4_ab")
+PAD_PART_PORTS = "DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y"
+
+
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-        M, "gf180mcu_IOPadSingle2Diff/netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice")
-    blocks = {k: subckt_text(v, k) for k, v in SRC.items()}
+    args = sys.argv[1:]
+    pad_part = "--pad-part" in args
+    args = [a for a in args if a != "--pad-part"]
+    out = args[0] if args else os.path.join(
+        M, "gf180mcu_IOPadSingle2Diff/netlist/lvs/gf180mcu_IOPadSingle2Diff" + ("_pad75" if pad_part else "") +
+        "_lvs.spice")
+    blocks = {k: subckt_text(v, k) for k, v in SRC.items() if not pad_part or k in PAD_PART}
     L = []
     pad = {"PAD": "pad", "ana": "ana", "DVDD": "DVDD", "DVSS": "DVSS", "VDD": "VDD", "VSS": "VSS"}
     pad.update({f"ng{k}": "ng" for k in range(8)})
     pad.update({f"pg{k}": "pg" for k in range(8)})
     L.append(inst("pad", "gf180_cm_io__asig_in", pad, blocks))
     L.append(inst("tie", "rtie_pair", dict(ng="ng", dvss="DVSS", pg="pg", dvdd="DVDD", vss="VSS"), blocks))
-    for cell, units, tag in (("pmos_unit_array4_g53", UNIT4, "a4"), ("pmos_unit_array2_g50", UNIT2, "a2")):
+    arrays = (("pmos_unit_array4_g53", UNIT4, "a4"),) if pad_part else \
+        (("pmos_unit_array4_g53", UNIT4, "a4"), ("pmos_unit_array2_g50", UNIT2, "a2"))
+    for cell, units, tag in arrays:
         c = {"vdd": "DVDD", "vbp": "vbp"}
         for u, (gp, gn, xn, yn) in units.items():
             c.update({f"{u}_gp": gp, f"{u}_gn": gn, f"{u}_x": xn, f"{u}_y": yn,
@@ -97,6 +111,8 @@ def main():
             rc[f"a{u[1]}"] = f"{tag}_{u}_sa"
             rc[f"b{u[1]}"] = f"{tag}_{u}_sb"
         L.append(inst("r" + tag, rcell, rc, blocks))
+    if pad_part:
+        return finish(L, blocks, out, PAD_PART_PORTS, "pad part of the split (build_pad75.py)")
     L.append(inst("sink", "nsink_s2d_el", dict(y="y", x="x", vbn="vbn", vss="DVSS", xc="xc", yc="yc"), blocks))
     L.append(inst("capl", "capl_pair", dict(voutp="outp", voutn="outn", vss="DVSS"), blocks))
     nets = {"voutp": "outp", "voutn": "outn"}
@@ -113,6 +129,10 @@ def main():
     L.append(inst("pdsw", "pmos_s2d_pd_switches", dict(en_3v3="en_3v3", voutp="outp", voutn="outn", vbpc="vbpc",
                                                        vcm="vcm", vdd="DVDD"), blocks))
     L.append(inst("ip", "pmos_s2d_ip", dict(vss="DVSS", en_b="en_b", vdd="DVDD"), blocks))
+    return finish(L, blocks, out, "DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b", None)
+
+
+def finish(L, blocks, out, port_list, note):
     body = "\n".join(L)
     # the unit gates named voutp / voutn above are the outputs outp / outn
     body = re.sub(r"\bvoutp\b", "outp", body)
@@ -120,11 +140,14 @@ def main():
     hdr = __doc__.split("usage:")[0].strip().replace("\n", "\n* ")
     with open(out, "w") as f:
         f.write("* " + hdr + "\n\n")
+        if note:
+            f.write(f"* this file: {note}\n\n")
         for k, v in blocks.items():
             f.write(f"* --- {k}: {os.path.relpath(SRC[k], ROOT)}\n{v}\n\n")
-        f.write(".subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b\n")
+        f.write(f".subckt gf180mcu_IOPadSingle2Diff {port_list}\n")
         f.write(body + "\n.ends gf180mcu_IOPadSingle2Diff\n")
     print("wrote", out)
+    return 0
 
 
 if __name__ == "__main__":
