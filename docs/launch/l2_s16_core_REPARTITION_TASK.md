@@ -123,3 +123,14 @@ owner chose: **layout follows sheets**.
    `schematic/xschem/gf180_cm_ip__single2diff2single.sch` the same way.
 5. Consumers of the old cells (h-harness slot checks, pad sessions' references to `s16_core` / `s16_analog`) are
    updated when the new `slot_16` is accepted.
+
+## Coordinator, 2026-12-03 ~02:15 UTC: cell vs sheet differences (l2-slot CELL_VS_SHEET.md)
+
+| Item | Decision | Who |
+| --- | --- | --- |
+| Dummies of oa_npair_slot, oa_triode_slot, nmirror_bd_slot differ from the sheets | The sheets change: sheet dummies are copied from the accepted cells' reference netlists (l1-nmos-arrays 89ed17e7), as for the PMOS mirrors | g2-slot |
+| bias_tree_rb mirror: no cell (nmirror_rb_slot holds NI, NBP, MDTN7 and SF, no MDTN6) | New cell nmirror_tree_rb (NI, NBP, MDTN6, MDTN7); nmirror_rb_slot retired after acceptance. SF: single transistor l2s_n_w2l6nf2 next to NI | l1-nmos-arrays; l2-slot |
+| nsw_tree_rb, nsw_vcm_rb, nfold_vref_rb never built | Not built. TGN, TDN, SPD = l2s_n_w1l1; F = nfold_rb_slot | l2-slot |
+| Frames | New rectangle list after the sheet changes; supersedes l2-slot 56ed83e6 | l2-slot, then g2-slot |
+
+Block order: bias_dist_pd, bg_core_pd (no differences), then vcm_rb, oa_core_pd, bias_tree_rb, vref_s2d_rb.
