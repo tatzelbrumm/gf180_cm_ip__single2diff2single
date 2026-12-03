@@ -925,3 +925,16 @@ committed one as data: KLayout DRC 0, LVS match, Magic DRC 0, netgen match, LU o
 Independent coordinator check on the rebuilt GDS: wrapper Metal3 strips touch 0 slot Metal3 polygons; Metal3 and Via2
 within strip + 0.28 um: 0. **ACCEPTED**, merged a519931d. The hand-off copy in `handoff/gf180_cm_slot16/` is
 h-harness's to regenerate.
+
+## h-harness 1c4eea28 (package with strip-fixed slot_16, test build rerun, OPERATING_LIMITS), 2026-12-03 12:25 UTC
+
+Rerun in a clean worktree @ 1c4eea28 (`hh4_rerun.sh`: make_pad_views for both pads, build_handoff with
+`macros/slot_16/layout/slot_16.gds`): BUILD_HANDOFF ok, CHECK top / pins (63 labels) / source PASS, art SKIP (absent).
+Flat XOR 0: package slot_16 vs committed and vs `macros/slot_16/layout/slot_16.gds`; both package pad GDS vs committed;
+output pad view GDS vs committed. PROVENANCE differs only in build paths, gzip hashes and the commit field. Test build
+(scratch clone of harness absorb-fill10-example cd187f2, nothing pushed) not rerun by the coordinator: h-harness's
+RESULTS on sudel_buecher f34af63 (`sudelbuecher/logs/migration/h-harness/outputs/testbuild_ec6bbe15/RESULTS.md`): 13/13
+pad pins reach slot metal, no shared nets, strips touch 0 slot Metal3. OPERATING_LIMITS.md (8cfe993 / 3e6ad8f /
+1c4eea28) read: written for migration ffecbeec; still to add today's owner decisions (offsets tolerated, input range
+known limit +-0.35 V, output pad split). **ACCEPTED**, merged 085c9753. Fallback variant `handoff/variants/fallback_75um/`
+kept frozen (option a).
