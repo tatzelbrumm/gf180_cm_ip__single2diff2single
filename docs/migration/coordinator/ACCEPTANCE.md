@@ -566,3 +566,12 @@ kOhm; LS-P1 0.2 .. 0.8: 0.283 .. 0.483; PRB-R1 9.6 .. 12.7 uA: 10.68 .. 11.56 uA
 match; `--unsplit` 1 of 1. Negative test (XTPN drain and source swapped in `s2d_slot.spice`): mismatches reported.
 **ACCEPTED**. Not merged yet: the acceptance deck's `--model design` still netlists `gf180mcu_IOPadSingle2Diff.sch`,
 now the pad part alone; merge after g1-test-decks switches that DUT to `s2d_sys`.
+
+## h-harness: absent art reported "absent, not checked" (owner: art out for now), 2026-12-03 04:25 UTC
+
+`claude/h-harness` @ f113a30. Rerun `python3 -I scripts/harness/check_slot16.py macros/slot_16/layout/klayout/slot_16.gds
+handoff/gf180_cm_slot16/final/gds/slot_16.gds handoff/slot_blocks.json`: art present: CHECK_SLOT16 ok, new line
+"shield PASS 16730.44 um2". papst_text and aloisius_art pruned from both files: CHECK_SLOT16 ok with SKIP lines for art,
+shield, papst_m45, papst_m3, aloisius. Pruned slot against the source with art: CHECK_SLOT16 FAIL (art, source), as it
+must. `check_chip.py` not rerun here (the run 8 chip GDS is not in this container). **ACCEPTED** (check scripts only;
+the branch's other commits are not part of this acceptance and are not merged).
