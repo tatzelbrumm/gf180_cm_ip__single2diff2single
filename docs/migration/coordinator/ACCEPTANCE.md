@@ -618,3 +618,15 @@ renamed pad vs the 0615202e variant: 0 for both pads. Default pad and _cdmr pad 
 written out again: XOR 0 against its own file, both pads (no cell merged across the two forms). Magic/netgen LVS and
 KLayout DRC as reported by g1-pad-devices (not rerun: XOR 0 to the checked 0615202e variant). **ACCEPTED**.
 l2-input-pad drops its own rename and uses these files.
+
+## l2-input-pad: pad part of the split input pad (75 um, cdm_right _cdmr, two-row array), 2026-12-03 05:05 UTC
+
+`claude/l2-input-pad` @ a3bb07f8, in `macros/gf180mcu_IOPadSingle2Diff/`. Rerun in a clean worktree:
+`scripts/layout/build_pad75.py <out>` regenerates the committed GDS (flat XOR 0); `scripts/layout/run_checks.sh`:
+KLayout DRC 743 rules 0 items (all decks: PL.8 1, DCF.1a 2, die-level fill), Magic/netgen match uniquely;
+`lvs_equiv.py --rev origin/claude/g2-input-pad` (98cbd21c pad-part sheet): MATCH, negative (F1/F2 gates swapped):
+MISMATCH; `check_pad_contacts.py` against the _cdmr pad: PASS; `check_pdk_cells.py`: SAME, 16 cells equal to
+gf180mcu_ocd_io.gds; lu_check --per-well: tail wells LU.4 9.53 um / LU.7 6.0 %, tubs 15.5 %; the pad's own clamp well
+and substrate (22.66 / 21.02 um) are pad devices under Latchup_MK (IO.1-IO.4, LATCHUP_PADS.md). Cell 75 x 350 um;
+core-edge pins outn 20.0, outp 25.0, vref 30.0, vbp 36.97, vcm 39.8, x 45.0, y 50.0 (pad-local x, Metal2 to y 350).
+**ACCEPTED**. Merge into migration together with g2-input-pad's split (held for the deck's DUT switch).
