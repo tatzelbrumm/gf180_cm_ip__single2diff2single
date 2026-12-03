@@ -135,16 +135,18 @@ B.PLACE = [
     ("Xlsn", "d2s_lsn", 77.6, 329.0, 0, dict(net1="ls_net1", in_p="ls_inn", s1n="ls_s1n", in_n="ls_inp",
                                               s2n="ls_s2n", out="en_b", vss=DS)),
     ("Xlsp", "d2s_lsp", 93.8, 331.0, 0, dict(net1="ls_net1", s1n="ls_s1n", s2n="ls_s2n", out="en_b", vdd=DV)),
-    ("Xiep", "d2s_iep", 85.2, 254.5, 0, dict(en_hv="en_hv", en_b="en_b", vdd=DV)),
+    ("Xiep", "d2s_iep", 87.81, 254.5, 0, dict(en_hv="en_hv", en_b="en_b", vdd=DV)),
     ("Xinv1", "std_inv_2", 109.8, 339.9, 0, dict(A="en_3v3", Y="ls_inn", VDD="VDD", VSS=DS)),
     ("Xinv2", "std_inv_2", 109.8, 334.6, 0, dict(A="ls_inn", Y="ls_inp", VDD="VDD", VSS=DS)),
 ]
 B.PIN_VIAS = {"Xinv1", "Xinv2"}          # cells whose small Metal1 signal pins get a Via1 + Metal2 pad (router access from above)
 # Metal3 crossings (COMMON_RULES "Metal3 crossings in wide pads"): bias lines and enables only; the EH tap sits in the
-# lane right of the EH cells, next to the cells that use the net. vbnc's crossing (gap y 325.5) is drawn by
+# lane right of the EH cells, next to the cells that use the net. en_b (since ae7d3e20 the shifter's output, at the
+# top of EH) crosses at y 293.5 to en_delay (d2s_edn3 / d2s_edp); en_hv no longer crosses (all its loads are in EH). vbnc's crossing (gap y 325.5) is drawn by
 # prewire_ncasc below.
 B.BRIDGES = [("vbp", 285.5, [-1.5, 111.0]), ("vbn", 197.5, [-1.5, 109.5]),
              ("iref", 333.5, [53.0, 111.9]), ("vabp", 245.5, [40.0, 108.2]),
+             ("en_b", 293.5, [69.5, 110.0]),
              ("vabn", 253.5, [1.3, 108.2]), ("vcn2", 261.5, [30.0, 108.2])]
 
 # --- hand-drawn escapes of the fold cascodes (d2s_ncasc2 at (NC_X0, NC_Y0), above). The cell's Metal2 buses run its full width
