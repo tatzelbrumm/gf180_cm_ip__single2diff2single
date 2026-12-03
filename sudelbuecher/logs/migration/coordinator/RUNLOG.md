@@ -295,3 +295,11 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - h-harness: go-ahead for "absent, not checked" art checks.
 - Reruns started: l1-nmos 20604d0c (one channel for facing rows), l2-slot 0b14d29f (bias_tree_rb, vref_s2d_rb, PBCV).
 - Owner sent renders: 3 PMOS mirrors, bg_core_pd.
+
+### 2026-12-03 02:46 - 04:15 UTC
+- Accepted (migration 92b96a13): l2-slot PBCV two-row (LU.7 5.6 %), bias_tree_rb, vref_s2d_rb, bypass_rb (b8d0bd3d). Metal3 noted per net.
+- Usage limit 02:33 - 04:00 UTC stopped the child sessions mid-turn (and the owner's session).
+- Accepted (migration 8b4bccb6): l1-nmos 20604d0c (shared S/D channels, 8 cells smaller, LU ok); g2-slot fd5d2c48 (sheet dummies; 11 block testbenches --corners all, no FAIL; pad_ref_rb deck 49/0); g2-input-pad 98cbd21c (split, 0 mismatches, negative test reported).
+- Merged into migration (6b5bf901): l1-nmos-arrays, l1-pmos-arrays, g2-slot. Held: g2-input-pad (deck --model design would netlist the pad part; g1-test-decks asked to switch DUT to s2d_sys); l2-slot (bias_dist_pd not accepted).
+- h-harness f113a30: art checks report absent art (not yet rerun by me).
+- Told: l2-input-pad, l2-output-pad (new NMOS sizes/pins), l2-slot (fd5d2c48 is the sheet reference), g2-input-pad, g1-test-decks.
