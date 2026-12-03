@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import slot_modes
 from simlib import header, run_deck
 
-NETS = ["outp", "outn", "vcm_s", "vref_s", "ir0", "en0", "en0b", "vinp", "vinn", "ir1", "en1", "en1b", "bus0", "bus1", "vcm_n", "vref_n"]
+NETS = ["outp", "outn", "vcm_s", "vref_s", "vbp0", "x0", "y0", "vinp", "vinn", "ir1", "en1", "en1b", "bus0", "bus1", "vcm_n", "vref_n"]
 
 def deck(net, vforce, powered, tstop=60e-6):
     d = slot_modes.deck("default" if powered else "both_off", 5.0, "typical", 27, tstop)

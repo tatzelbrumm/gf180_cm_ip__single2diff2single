@@ -8,6 +8,8 @@ ROOT = slot_modes.ROOT
 FILES = [f"{ROOT}/macros/{m}/netlist/source/{m}.spice" for m in
          ["oa_core_pd", "bg_core_pd", "bias_dist_pd", "pad_ref_rb", "s16_ctrl", "slot_16"]]
 FILES.append(f"{ROOT}/macros/slot_16/netlist/standins/glue_cells.spice")
+# slot_16's s2d_slot (input pad split, 2026-12-03)
+FILES += [f"{ROOT}/macros/gf180mcu_IOPadSingle2Diff/netlist/source/{f}.spice" for f in ("s2d_units", "s2d_pd", "s2d_slot")]
 
 def parse():
     subs = {}
@@ -53,7 +55,7 @@ def run(case, ring, corner, temp):
     raw = os.path.join(tmp, "o.raw")
     d = d.replace(".control\n", f".control\nset filetype=ascii\n", 1).replace(".endc", f"linearize\nwrite {raw}\n.endc", 1)
     p = os.path.join(tmp, "d.spice"); open(p, "w").write(d)
-    subprocess.run(["ngspice", "-b", p], capture_output=True, text=True, cwd=tmp, timeout=900)
+    subprocess.run(["ngspice", "-b", p], capture_output=True, text=True, cwd=tmp, timeout=int(os.environ.get("G2_TIMEOUT", "3000")))
     txt = open(raw).read()
     names = re.findall(r"^\s*\d+\s+(\S+)\s+\S+$", txt.split("Values:")[0], re.M)
     vals = txt.split("Values:")[-1].split()
@@ -75,7 +77,7 @@ if __name__ == "__main__":
     cases = sys.argv[4].split(",")
     subs = parse()
     ports = subs["slot_16"]["ports"]
-    conns = ("v3 0 v5 0 enable d0 d1 d2 d3 d4 d5 d6 bus0 bus1 vcm_n vref_n outp outn vcm_s vref_s ir0 en0 en0b vinp "
+    conns = ("v3 0 v5 0 enable d0 d1 d2 d3 d4 d5 d6 bus0 bus1 vcm_n vref_n outp outn vcm_s vref_s vbp0 x0 y0 vinp "
              "vinn vref1 ir1 en1 en1b " + " ".join(f"do{k}" for k in range(12))).split()
     devs = []
     flatten(subs, "slot_16", "xs.", dict(zip(ports, conns)), devs)
