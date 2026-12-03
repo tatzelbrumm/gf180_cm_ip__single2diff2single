@@ -1,0 +1,61 @@
+
+Circuit 1 cell pfet_06v0 and Circuit 2 cell pfet_06v0 are black boxes.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_06v0 and pfet_06v0 are equivalent.
+
+Circuit 1 cell nfet_06v0 and Circuit 2 cell nfet_06v0 are black boxes.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_06v0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_06v0                       |Circuit 2: nfet_06v0                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_06v0 and nfet_06v0 are equivalent.
+
+Subcircuit summary:
+Circuit 1: lvlshift_up                     |Circuit 2: lvlshift_up                     
+-------------------------------------------|-------------------------------------------
+pfet_06v0 (2)                              |pfet_06v0 (2)                              
+nfet_06v0 (2)                              |nfet_06v0 (2)                              
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Netlists match uniquely with port and property errors.
+  Parallelized instances disagree on pin connections.
+    Circuit1 instance nfet_06v0:2 pin a_18479_54386# connections are no connects (1)
+    Circuit2 instance nfet_06v0:MM1 pin IN connections are tied together (0)
+
+Subcircuit pins:
+Circuit 1: lvlshift_up                     |Circuit 2: lvlshift_up                     
+-------------------------------------------|-------------------------------------------
+(no pins)                                  |INB **Mismatch**                           
+(no pin, node is w_18130_54691#)           |DVDD                                       
+(no pin, node is a_18216_53410#)           |DVSS                                       
+(no pin, node is a_18479_54386#)           |IN                                         
+(no pin, node is a_18491_55181#)           |OUT                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for lvlshift_up and lvlshift_up altered to match.
+Device classes lvlshift_up and lvlshift_up are equivalent.
+
+Final result: Top level cell failed pin matching.
+
+The following cells had property errors:
+ lvlshift_up
