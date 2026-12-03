@@ -31,8 +31,8 @@ Circuit 1: oa_npair_slot                   |Circuit 2: oa_npair_slot
 -------------------------------------------|-------------------------------------------
 vss                                        |vss                                        
 vnc                                        |vnc                                        
-d10                                        |d10                                        
 vres                                       |vres                                       
+d10                                        |d10                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes oa_npair_slot and oa_npair_slot are equivalent.

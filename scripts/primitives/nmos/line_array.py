@@ -376,12 +376,21 @@ class LineArray(MosArray):
                 self.box("pplus", ox0, oy0, x1 + iq, oy1)
             else:
                 self.box("pplus", x0 - iq, oy0, ox1, oy1)
+            two = RWd >= 2 * (co + e) + R["co_sp"]                # two contact rows fit (0.84 um ring)
             if side in "SN":
-                for yc in (y0 + e + co // 2, y1 - e - co // 2):
+                for yc in ((y0 + e + co // 2, y1 - e - co // 2) if two else ((y0 + y1) // 2,)):
                     self.contacts_x(x0 + e, x1 - e, yc)
             else:
-                for xc in (x0 + e + co // 2, x1 - e - co // 2):
-                    self.contacts_y(xc, y0 + RWd + 350, y1 - RWd - 350)
+                cols = (x0 + e + co // 2, x1 - e - co // 2) if two else ((x0 + x1) // 2,)
+                segs = [(y0 + RWd + 350, y1 - RWd - 350)]
+                if not two:                                      # no contact under the vias of the ring-net buses
+                    for gy, _ in sorted(buses.get(ring_net, [])):
+                        sa, sb = segs.pop()
+                        segs += [(sa, gy - 400), (gy + 400, sb)]
+                for xc in cols:
+                    for ya, yb in segs:
+                        if yb - ya >= co:
+                            self.contacts_y(xc, ya, yb)
             self.text("m1_lbl", ring_net, (x0 + x1) // 2, (y0 + y1) // 2)
             self.info["pins"].append(dict(net=ring_net, layer="Metal1 ring", side=side,
                                           x=(x0 + x1) / 2000, y=(y0 + y1) / 2000, width=s.ring_w))

@@ -1,7 +1,7 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 01:29
+* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 01:35
 
 .SUBCKT nmirror_bd_slot bd vcm vss
 M$1 vss bd vss vss nfet_06v0 L=6U W=3U AS=1.44P AD=1.44P PS=7.92U PD=7.92U
 M$2 bd bd vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=15.84U PD=15.84U
-M$4 vcm bd vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=15.84U PD=15.84U
+M$3 vcm bd vss vss nfet_06v0 L=6U W=6U AS=2.88P AD=2.88P PS=15.84U PD=15.84U
 .ENDS nmirror_bd_slot

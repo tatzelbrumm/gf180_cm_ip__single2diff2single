@@ -18,8 +18,8 @@ Class nfold_rb_slot (0):  Merged 3 parallel devices.
 Subcircuit summary:
 Circuit 1: nfold_rb_slot                   |Circuit 2: nfold_rb_slot                   
 -------------------------------------------|-------------------------------------------
-nfet_06v0 (5->2)                           |nfet_06v0 (2)                              
-Number of devices: 2                       |Number of devices: 2                       
+nfet_06v0 (4->1)                           |nfet_06v0 (1)                              
+Number of devices: 1                       |Number of devices: 1                       
 Number of nets: 4                          |Number of nets: 4                          
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
@@ -29,9 +29,9 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: nfold_rb_slot                   |Circuit 2: nfold_rb_slot                   
 -------------------------------------------|-------------------------------------------
+vbnc                                       |vbnc                                       
 vref                                       |vref                                       
 vdd                                        |vdd                                        
-vbnc                                       |vbnc                                       
 vss                                        |vss                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.

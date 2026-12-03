@@ -29,11 +29,11 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: bg_npair_slot                   |Circuit 2: bg_npair_slot                   
 -------------------------------------------|-------------------------------------------
-vss                                        |vss                                        
 ea                                         |ea                                         
 eb                                         |eb                                         
 vpc                                        |vpc                                        
 g                                          |g                                          
+vss                                        |vss                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes bg_npair_slot and bg_npair_slot are equivalent.

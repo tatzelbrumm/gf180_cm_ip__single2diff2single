@@ -672,7 +672,10 @@ if __name__ == "__main__":
 # (line_array.py). Device content as before (devices, W, L, total nf, nets); dummies are islands at the line ends,
 # D = S = vss, gate = the line's gate.
 def _line_spec(name, lines, w, l, opts=None, meta=None, **k):
+    """Gate-line cell. Guard ring: ONE contact row, 0.38 um (owner, 2026-12-03: "DOUBLE GUARD RING MAY BE
+    EXCESSIVE"); LU.3 (MV): every NCOMP edge point within 15 um of a Psub tap, checked per cell."""
     from line_array import LineSpec
+    k = dict(dict(ring_w=0.38), **k)
     spec = LineSpec(name=name, rows=[], w=w, l=l, polarity="n", ring_net="vss", **k)
     spec.lines = lines
     spec.line_opts = opts or {}
@@ -750,16 +753,15 @@ def oa_npair_slot_line(**k):
 
 
 def nfold_rb_slot_line(**k):
-    """Rearranged (owner: "where is this in the schematics? Needs to be completely rearranged"). Two devices, two
-    sheets: F of `vref_s2d_rb` (s `vref`, d `vdd`, g `vbnc`, 40 / 2 um nf 4) as one gate line of four 10 um
-    islands, and BNC of `bias_tree_rb` (the `vbnc` diode, 1 / 15 um) LYING above the line's buses (gate length
-    along the line, W across): its source straight into the ring, gate and drain on the `vbnc` bus. The dummies
-    DFLD (on no sheet) are removed (owner decision)."""
+    """Rearranged (owner: "where is this in the schematics? Needs to be completely rearranged"; "maybe the long
+    narrow transistor on top should be taken out of the array structure"). F of `vref_s2d_rb` (s `vref`, d `vdd`,
+    g `vbnc`, 40 / 2 um nf 4) as one gate line of four 10 um islands. BNC (the `vbnc` diode of `bias_tree_rb`,
+    1 / 15 um) is no longer in this cell: l2-slot places it as a single transistor. The dummies DFLD (on no sheet)
+    are removed (owner decision), so the line has no end dummies."""
     F = _isl("F", 10.0, "vref", "vdd")
-    lines = [dict(gate="vbnc", l=2.0, islands=[dict(F) for _ in range(4)],
-                  lying=[dict(dev="BNC", w=1.0, l=15.0, s="vss", d="vbnc", g="vbnc", side="d")])]
+    lines = [dict(gate="vbnc", l=2.0, islands=[dict(F) for _ in range(4)])]
     return _line_spec("nfold_rb_slot", lines, 10.0, 2.0, opts=dict(COMPACT),
-                      meta=dict(pattern=["F F F F", "BNC lying"]), **{**CKW, **k})
+                      meta=dict(pattern=["F F F F"]), **{**CKW, **k})
 
 
 def ncasc_d2s_pad_line(**k):

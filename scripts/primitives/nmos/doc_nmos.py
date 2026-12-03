@@ -90,7 +90,7 @@ n-well to the p+ ring 0.85 + 0.40 = 1.25 um apart (DF.16_MV / DF.17_MV hold).
 
 | `nmirror_rb_slot` | `claude/g2-slot` c3268af (`DEVICES.md` v3), `macros/pad_ref_rb/netlist/source/pad_ref_rb.spice`: NI 6/6, NBP 2.4/6, SF 2/6 | ONE `ni` line, L 6: islands of 1.2 um NI 5, NBP 2 as `IIPIPII` (both centred), then SF 2 x 1.0 um |
 | `nmirror_bd_slot` | the same, BD / BM 6/6 (`vcm_rb` OTA mirror) | ONE `bd` line, L 6: four 1.5 um islands each, `* BD BD BM BM BM BM BD BD *` |
-| `nfold_rb_slot` | the same (v3: CY dropped), F 40/2 nf 4, BNC 1/15 | **rearranged** (owner): F as four 10 / 2 um islands on one `vbnc` line; BNC 1 / 15 **lying** above the line's buses; the end dummies DFLD (on no sheet) removed (owner decision) |
+| `nfold_rb_slot` | the same (v3: CY dropped), F 40/2 nf 4, BNC 1/15 | **rearranged** (owner): F as four 10 / 2 um islands on one `vbnc` line; BNC 1 / 15 **taken out** (owner: l2-slot places it as a single transistor); the end dummies DFLD (on no sheet) removed (owner decision) |
 | `oa_nsmall_slot` | `macros/oa_core_pd/netlist/source/oa_core_pd.spice` (v3): MC10 10/1, MS2 10/1, MS3 0.5/2, SKS 1/1 | one strip each, as in the schematic |
 | `nsw_rb_slot` | `pad_ref_rb.spice` (v3): TGN, TDN, SPD (vcm), SPD (vref), 1/1 each | two strips |
 
@@ -127,8 +127,14 @@ decisions 2026-12-03):
 - Facing lines share ONE set of centre buses; the owner: "unnecessary duplication of center routes".
 - Metal2 buses 0.38 um wide at 0.28 um space; COMP to the first bus 0.15 um; islands 0.36 um apart; outermost bus
   0.30 um from the ring.
-- BNC of `nfold_rb_slot` lies above the F line.
+- BNC is no longer in `nfold_rb_slot` (owner: "maybe the long narrow transistor on top should be taken out of the
+  array structure"); l2-slot places it as a single transistor.
 Sizes before / after: `macros/nmos_primitives/verification/RELAYOUT.md`; the alternatives as proposed: `COMPACT.md`.
+
+**Guard ring of the gate-line cells: one contact row**, 0.38 um, instead of 0.84 um with two rows (owner: "DOUBLE
+GUARD RING MAY BE EXCESSIVE"). Latch-up rule LU.3 of the design manual (MV: every NCOMP edge point within 15 um
+of a Psub tap; not in the KLayout deck) is checked per cell; the worst case is 7.83 um. The other cells still
+have the double ring. Table and the area a single ring would save: `macros/nmos_primitives/verification/RING.md`.
 
 Finger counts that differ from the schematics are layout decisions (common rules: "Layout decides"); the total
 W and L are those of the schematics.
