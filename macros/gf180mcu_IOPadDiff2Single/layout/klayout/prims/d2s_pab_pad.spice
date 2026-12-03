@@ -1,0 +1,5 @@
+* d2s_pab_pad: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt d2s_pab_pad ABP_g ABP_d ABP_s RP2_d RP2_s
+XABP ABP_d ABP_g ABP_s ABP_s pfet_06v0 W=8u L=1u nf=1
+XRP2 RP2_d RP2_d RP2_s RP2_s pfet_06v0 W=6.5u L=1u nf=1
+.ends

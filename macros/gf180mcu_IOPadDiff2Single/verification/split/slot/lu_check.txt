@@ -1,0 +1,3 @@
+| cell | LU.3: NMOS diffusion to substrate tap, max (um; MV <= 15) | LU.4: PMOS diffusion to n-well tap, max (um; MV <= 15) | LU.7 NMOS: tap contacts / gate area (>= 3 %) | LU.7 PMOS |
+| --- | --- | --- | --- | --- |
+| `d2s_slot` | 12.78 (ok) | 9.53 (ok) | 7.1 % (ok) | 5.2 % (ok) |

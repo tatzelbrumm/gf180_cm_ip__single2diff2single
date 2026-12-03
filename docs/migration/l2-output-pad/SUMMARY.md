@@ -1,4 +1,4 @@
-# l2-output-pad: summary (output pad `gf180mcu_IOPadDiff2Single` on the wide pad)
+# l2-output-pad: summary (output pad `gf180mcu_IOPadDiff2Single`: wide pad, then the split of option (c))
 
 Session `l2-output-pad`, branch `claude/l2-output-pad`, 2026-12-02. Task: `docs/launch/L2_integration_TASK.md` (branch
 `migration`), common rules `docs/launch/COMMON_RULES.md`. Layout:
@@ -11,6 +11,20 @@ reference vs `migration`'s schematic match; latch-up of the amplifier part withi
 `macros/gf180mcu_IOPadDiff2Single/render/`.** Extraction and the decks on the extracted netlist rerun on the rebuild
 (dd26b72b, 2026-12-03): fail-safe, typical, stress and I_Q give the 2026-12-02 values (section "three first criteria"
 and the PEX rows below hold for both builds; differences listed in the rebuild section).
+
+**Split layout, option (c) (2026-12-03, about 15:10 UTC): `FLOORPLAN_SPLIT.md`.** The owner chose option (c)
+(G+AB + XPS, about 14:10). Both parts are laid out, routed and checked; the 155 um layout described below is replaced
+in `layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz` and stays in the history (`cfefa3e2`, `migration` 5b46acea).
+- Pad part `gf180mcu_IOPadDiff2Single` on the standard 75 um `gf180_cm_io__asig_out`
+  (`build_split_pad.py`); `d2s_slot`, 155 x 135 um (`build_d2s_slot.py`, `layout/klayout/d2s_slot.gds.gz`): 155 x 135
+  closes, fill 64.4 % by outlines.
+- Checks (`check_split.sh`, `verification/split/check_split.txt`): KLayout DRC only the die-coverage / fill rules,
+  antenna 0; Magic DRC only the pre-existing CO.4 (PDK diode PCell) / CO.1 (`pmos_d2s_loads`); LVS against the
+  structural references and against g2-output-pad's netlists for the pad part, `d2s_slot` and `d2s_sys`: match; LU
+  ok; l2-slot's `p3d2s.py` (28626503): PASS.
+- XPS is its own cell `d2s_pps`, with room for up to 64 um without moving other cells (checked at 8-64 um); it is
+  40u nf 5 per the sheet (`migration` a315b53d), and all checks above are rerun on that build.
+- Pins `en_hvd vfb vabp a vcn2 b vabn` at pad x 26..56 (Metal2, core edge).
 
 **Split proposal (2026-12-03, owner: "for now, split the output pad"):** `PARTITION_75UM.md`, revision 2.
 - Proposed per the coordinator's rulings: cut G7. The pad part is the output stage, the Miller capacitors with their
