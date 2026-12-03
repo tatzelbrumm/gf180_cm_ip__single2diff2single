@@ -1103,3 +1103,18 @@ frame strips clear (no Metal3 / Via2 within 0.28 um); strip probe LVS match, pad
 Magic DRC 0, netgen match; LU 103 n-wells + substrate ok. Rebuilt slot_16.gds XOR 0 against the committed file (bytes
 differ: GDS timestamps); RESULTS.json identical except key order.
 **ACCEPTED**, merged cefd497e. Next: h-harness package with the 75 um output pad views (c8ec260) and the harness run.
+
+## g2-slot 6553b4a1 (slot benches with the real output pad part, option (c)), 2026-12-03 16:50 UTC
+
+Includes eb371418 (docs, bench scripts). Clean worktree @ 6553b4a1 merged with migration 952ac95c (merge-tree clean; the
+migration side changes only `macros/slot_16/netlist/lvs/`, no sheet).
+- `check_slot_split_d2s.py` (before-split netlists in `results/split_d2s/`): PASS 466 devices, 331 nets, 0 mismatches,
+  declared 5 added devices, 2 identifications, the supply move of XS.XD2S.
+- `check_d2s_sheet.py`: PASS (5 subcircuits, 3 contexts).
+- `slot_modes.py 3.3 typical` (no KLU): 14 / 14, identical to `slot_modes_3v3_d2s.txt`.
+- `crit3_par.py` (76 decks): identical to `crit3_d2s.txt`. `devv.py 5.5 ff -40 default`: identical (644 devices, worst 5.50 V).
+- `tb_sheets.py tran mode powerup`: 0 mismatches in 3 sheets; RESULT values within 4 uV and 0.03 % of `tb_sheets.txt`
+  (gain 0.997011 vs 0.997001, offset -0.357 vs -0.353 mV, peak I(vdd_5v0) with vdd_3v3 off 8.592 vs 8.590 uA): solver level.
+Known (owner report): after a vdd_3v3 drop with vdd_5v0 on, d2s_slot's latch holds the output pad on (I5 124.8 uA);
+excluded by the sequencing rule. devv uses rshunt 1e9 because s2d_en's keeper midpoint kpm has no junction areas.
+**ACCEPTED**, merged 64d82d26.
