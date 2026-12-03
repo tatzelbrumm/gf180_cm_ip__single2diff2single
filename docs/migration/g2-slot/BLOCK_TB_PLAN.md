@@ -111,3 +111,31 @@ same testbench must run later on the block's extracted layout netlist. **Status:
    expose as a pin.
 3. `pad_ref_rb`'s Ib 25 uA row fails today (32.0 uA at 3.0 / 3.3 V): keep the deck's limit and report it as a known
    fail, or use the coordinator's figure if one exists.
+
+## Changes while building (after the coordinator's approval, 7352f3dc)
+
+Built: all 11 testbenches, joint-corner results in `results/block_tb_summary.md`. Departures from the plan, each
+visible in the results' source column:
+
+1. **vcm_rb load:** +-10 uA of the plan saturates the follower (it sources at most its 5 uA tail; output resistance about
+   27 kOhm). vcm drives gates only, so the check is +-0.1 uA (an upper bound of the switch and pad leakage) <= 5 mV, plus
+   an information row with the output resistance.
+2. **bias_tree_rb disabled:** the plan's rail checks on vbp / vbnc (10 mV) are dropped: the tree has no pull on them
+   (0.09 .. 0.72 V below vdd / 0.10 .. 0.63 V). Harmless: vcm and vref have their own pull-downs (VCM-S2, VRF-S3 pass)
+   and the block draws <= 0.1 nA. Reported as an information row. ni and the supply current are checked.
+3. **bg_core_pd temperature window:** the plan's 1.5 % came from the typical corner only; the source run's own corner
+   data give -1.56 .. +0.82 %, so the regression window is -2.0 .. +1.5 %.
+4. **ivcm stand-in:** the plan's 0.788 V was the bandgap's older tuning; today's typical I x R_unit is 0.7644 V at
+   3.0 V + 11.16 mV/V (bg_core_pd_tb, tracking.txt @ cd9e1fb1). With 0.788 V, vcm crossed 1.15 V by 0.44 mV at ff
+   -40 C 3.0 V (the slot run with the real bandgap gives 1.104 V there).
+5. **s16_mode static current:** read from a DC sweep (the inputs as behavioural sources decoding 0..255): the
+   transient's supply current at the sample points is integration noise (+-2.6 uA), the true static current 0.24 nA.
+6. **s16_ctrl switch states:** black-box per mode: the conductances of the switches the mode table closes are solved
+   from the net currents (they form a tree in every mode), and the unexplained current must stay below 100 nA (an
+   unexpectedly closed switch leaves microamps); leakage from a separate disabled case with >= 1 V across every switch.
+
+Open for the coordinator (proposed limits that fail at a corner, not changed here):
+- LS-P1, s16_ls5 input threshold / vdd3 >= 0.3: 0.283 at fs 125 C. The shifter's input comes from s16_mode's
+  CMOS outputs (level error <= 8 mV, MOD-S2), so a threshold of 0.2 .. 0.8 x vdd3 is enough; proposal: 0.2 .. 0.8.
+- CT-P1, s16_ctrl on-resistance <= 5 kOhm: 5.98 kOhm at sf 125 C with vdd_5v0 = 3.0 V. Its loads are gates (the
+  D2S inputs, vcm / vref) and the 50 kOhm bus resistors: 6 kOhm x 1 pF = 6 ns. Proposal: 10 kOhm.
