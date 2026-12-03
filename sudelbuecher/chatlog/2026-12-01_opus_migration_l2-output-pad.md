@@ -8,7 +8,7 @@ Session `session_01XU3KH8goWzmPrLvQxZr794`, Claude (configured model `not stated
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 07:22; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 12:50; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -15566,7 +15566,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for 
 
 </details>
 
-*[Write RUNLOG, export chat log and push notes (in the cloud container).]*
+*[Write RUNLOG, export chat log and push notes (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -15592,3 +15592,1552 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i 
 ```
 
 </details>
+
+## Turn 58 — 2026-12-03 07:24
+
+**Assistant:**
+
+*[The context was compacted automatically at 07:24. The record of this turn up to that point was replaced by a summary, which is not exported; the turn continues below.]*
+
+*[Check design branch state and remote head (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head; git log --oneline -3; git fetch -q origin claude/l2-output-pad && git rev-parse --short origin/claude/l2-output-pad
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called ToolSearch (0 lines of output).  
+Set task 14 to completed.]*
+
+I rebuilt the output pad on the regenerated pad cell, and all checks pass except the expected coverage rules. It's on `claude/l2-output-pad` at **cfefa3e2**, and I sent the report to the coordinator.
+
+- **Merge:** `migration` fast-forwarded to f98ce6c5. That brings in the cleanup that removed the 8 leftover boxes on layer 36/10 from `_w4_4`.
+- **Pad cell:** I regenerated `gf180_cm_io__asig_out_wr4_4` with `make_pad_wr.py 4 4` (b7266033). Against the old pad it differs only in those 8 boxes on 36/10, and the labels are identical. I made no hand edits.
+- **Full check run on the rebuilt pad:**
+  - **Layout comparison against dd26b72b** (35 layers): the only difference is the same 8 boxes on 36/10. Labels are identical and the routing came out the same.
+  - **DRC:** only the die-coverage rules fail (DCF.1a, PL.8, M1.4, M2.4), as allowed. No antenna violations.
+  - **Connectivity:** no opens or shorts.
+  - **LVS:**
+    - Magic/netgen matches.
+    - The comparison against `migration`'s schematic matches uniquely (97 devices, 55 nets).
+  - **Latch-up:** worst tap distances are 12.78 µm (LU.3) and 9.53 µm (LU.4), under the 15 µm limit.
+  - **ESD contacts:** unchanged; the check passes.
+  - **PDK cells and edge checks:** pass.
+- **Extraction and simulation:** no floating nodes are left, so the 1 TΩ ties in `wrap_pex` stay in but no longer do anything.
+  - The fail-safe result in case C is unchanged at 0.2999 V / 534.63 µA.
+  - The earlier 462.8 µA value came from the floating nodes and no longer appears.
+- **Merging back:** the branch merges into `migration` with no conflicts.
+
+The run log, check outputs and chat log export are on `sudel_buecher` at 5d844e34. I'm standing by for the next instruction.
+
+## Turn 59 — 2026-12-03 07:26
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator accepted cfefa3e2 and merged it into `migration` (5b46acea), so the output-pad milestone is done.
+
+They reran it independently and got the same results:
+- Regenerating the pad cell and rerunning the full checks reproduced my layout file exactly.
+- Against `migration`, the only difference is the 8 boxes on layer 36/10.
+- DRC fails only the die-coverage rules, connectivity is clean, and LVS matches.
+
+The harness session will take the pad view from `migration` when it updates the harness. I'm standing by.
+
+## Turn 60 — 2026-12-03 12:18
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (23 lines of output).]*
+
+*[Merge latest migration into the branch (in the cloud container; 34 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -5; git fetch -q origin migration && git log --oneline -1 origin/migration && git log --oneline HEAD..origin/migration | head -30; git merge --no-edit origin/migration 2>&1 | tail -2; git log --oneline -1
+```
+
+</details>
+
+*[List the split proposal and partition docs (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls docs/migration/l2-input-pad/ docs/migration/l2-output-pad/; wc -l docs/migration/l2-input-pad/SPLIT_PROPOSAL.md docs/migration/l2-output-pad/PARTITION_75UM.md; git log --oneline -3 -- docs/migration/l2-input-pad/SPLIT_PROPOSAL.md
+```
+
+</details>
+
+*[Read the input-pad split proposal and my partition doc (in the cloud container; 236 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat docs/migration/l2-input-pad/SPLIT_PROPOSAL.md; echo ======; cat docs/migration/l2-output-pad/PARTITION_75UM.md
+```
+
+</details>
+
+*[Survey launch docs, sheets and pad library (in the cloud container; 64 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls docs/launch/; ls STATUS* docs/STATUS* 2>/dev/null; git show --stat HEAD~0 | head -5; ls macros/gf180mcu_IOPadDiff2Single/schematic/xschem/ | head -80; ls macros/gf180_cm_io/ macros/gf180_cm_io/docs macros/gf180_cm_io/layout* 2>/dev/null | head -60
+```
+
+</details>
+
+The coordinator relayed the owner's decision to split the output pad. I'm now revising the partition proposal to match the current design, due 13:30 UTC.
+
+*[Read status file and repartition task end (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls STATUS*; find . -maxdepth 2 -name 'STATUS*' | head; tail -60 docs/launch/l2_s16_core_REPARTITION_TASK.md
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).  
+Created task "Output pad split proposal (cut G, today's state) by 13:30 UTC".]*
+
+*[Read the coordinator's status commit (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show ffecbeec --stat | head; git show ffecbeec | head -150
+```
+
+</details>
+
+*[Survey output pad macro and its sheet instances (in the cloud container; 56 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single && ls; ls netlist* layout layout/* verification 2>/dev/null | head -50; grep -n "^C {" schematic/xschem/gf180mcu_IOPadDiff2Single.sch | sed 's/ \(x\|y\)=.*//' | awk '{print $2}' | sort | uniq -c
+```
+
+</details>
+
+*[List netlists and l2_output_pad scripts (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls netlist/source netlist/split netlist/layout; ls ../../scripts/l2_output_pad/ | head -50
+```
+
+</details>
+
+*[Inspect split netlist history and source netlist (in the cloud container; 93 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -3 -- netlist/split ../../scripts/l2_output_pad/sim_split.py; head -30 netlist/split/gf180mcu_IOPadDiff2Single_split.spice; cat netlist/source/gf180mcu_IOPadDiff2Single.spice | head -120
+```
+
+</details>
+
+I'm going through the current output-pad netlist to work out which devices stay in the pad and which nets would cross to the slot.
+
+*[Read the amplifier and bias tree netlists (in the cloud container; 73 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat netlist/source/d2s_mpdda_pd.spice; grep -v '^\*' netlist/source/bias_tree_pd.spice | head -60
+```
+
+</details>
+
+*[Find the 10 mA pad limit and list macros (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && grep -n -i "10 mA\|10mA" docs/OPERATING_LIMITS.md docs/launch/*.md docs/migration/coordinator/*.md macros/gf180_cm_io/docs/*.md 2>/dev/null | head -20; ls macros/ | head -40
+```
+
+</details>
+
+*[Read STATUS context around the 10 mA limit (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 215,262p docs/migration/coordinator/STATUS.md
+```
+
+</details>
+
+*[List results and search short-circuit numbers (in the cloud container; 47 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/l2-output-pad && ls results/; grep -n -i "short\|10 mA\|isc\|mA" SUMMARY.md | head -40
+```
+
+</details>
+
+*[Set task 16 to in_progress.]*
+
+*[Read stress and I_Q results (in the cloud container; 46 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat results/sim_stress_tt.txt | head -80; cat results/iq_trace_tt.txt | head -40
+```
+
+</details>
+
+*[Check time and find slot floorplan docs (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && date -u +%H:%M; ls docs/migration/l2-slot/ docs/migration/h-harness/ 2>/dev/null; grep -rn -i "s2d_slot" docs/migration/l2-slot/*.md 2>/dev/null | grep -i "place\|at (\|x \|origin" | head -15
+```
+
+</details>
+
+I'm now checking where the output pad lands in the slot floorplan, so I can give line lengths.
+
+*[Read slot plan and slot_16 docs (in the cloud container; 125 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,80p docs/migration/l2-slot/SLOT_PLAN.md; sed -n 1,60p docs/migration/l2-slot/SLOT_16.md
+```
+
+</details>
+
+*[Find output pad pin positions in slot scripts (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "s16_an_1\|AN1\|an_1" scripts/l2_slot/p3slot.py scripts/l2_slot/p3slotroute.py | head -30
+```
+
+</details>
+
+*[Read slot placement reasons and output pad pin handling (in the cloud container; 106 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,60p scripts/l2_slot/p3slot.py; sed -n 115,140p scripts/l2_slot/p3slotroute.py; sed -n 230,250p scripts/l2_slot/p3slotroute.py
+```
+
+</details>
+
+*[Check slot power gating in the interface doc (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls docs/migration/g2-slot/ 2>/dev/null | head; grep -n -i "gate\|0x51\|power" docs/migration/g2-slot/INTERFACE.md 2>/dev/null | head -20
+```
+
+</details>
+
+*[Read the line-stability script from the stopped proposal (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date -u +%H:%M; wc -l scripts/l2_output_pad/sim_partition_lines.py scripts/l2_output_pad/sim_split.py macros/gf180mcu_IOPadDiff2Single/scripts/d2s_sim.py; sed -n 1,200p scripts/l2_output_pad/sim_partition_lines.py
+```
+
+</details>
+
+*[Start line-stability sims; read the sim harness (in the cloud container; 80 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split && (time python3 scripts/l2_output_pad/sim_partition_lines.py) > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/lines.txt 2>&1 &
+sed -n 1,80p macros/gf180mcu_IOPadDiff2Single/scripts/d2s_sim.py
+```
+
+</details>
+
+*[Read the rest of the sim harness (in the cloud container; 194 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 80,273p macros/gf180mcu_IOPadDiff2Single/scripts/d2s_sim.py
+```
+
+</details>
+
+*[Check line sim progress and helper formats (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/lines.txt; grep -n "subckt\|^\.ends" /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_inv_2/netlist/schematic/std_inv_2_magic.spice | head -3; sed -n 1,30p /home/user/gf180_cm_ip__single2diff2single/scripts/l2_output_pad/sim_failsafe.py
+```
+
+</details>
+
+*[Wrote sim_split_cut.py (in the cloud container; 1 lines of output).]*
+
+*[Patch gain measurement and inspect generated GAB netlist (in the cloud container; 107 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/sim_split_cut.py'
+t=open(p).read()
+t=t.replace('''def short_circuit(vdd):''','''def gain(vdd):
+    """closed-loop gain and offset: vd swept -1 ... +1 V, pad - vref fitted (the deck of d2s_sim.dc without its probes)"""
+    deck = S.head("typical", "typical", 27) + S.bench(vdd, 1.0, "ideal") + """
+RL pad vref 1k
+.control
+dc VD -1 1 0.02
+let vo = v(pad)-v(vref)
+wrdata g.txt vo
+.endc
+.end
+"""
+    d, out = S.run(deck, "gain")
+    try:
+        a = np.loadtxt(os.path.join(d, "g.txt"))
+        k, c = np.polyfit(a[:, 0], a[:, 1], 1)
+        return {"gain": k, "offset": c}
+    except Exception as e:  # noqa: BLE001
+        return {"error": str(e) + out[-600:]}
+
+
+def short_circuit(vdd):''')
+t=t.replace("            r = S.dc(vdd=v)\n            pfx","            r = gain(v)\n            pfx")
+t=t.replace("                r = S.dc(vdd=v)\n","                r = gain(v)\n")
+t=t.replace('''print(f"| {v} | {-i0 * 1e3:.2f} | {i1 * 1e3:.2f} | {imax * 1e3:.2f} |", flush=True)''','''print(f"| {v} | {i0 * 1e3:.2f} | {-i1 * 1e3:.2f} | {imax * 1e3:.2f} |", flush=True)''')
+open(p,'w').write(t)
+EOF
+grep -n "S.dc\|gain(v)" scripts/l2_output_pad/sim_split_cut.py; python3 - <<'EOF'
+import sys,os
+sys.argv=['x']
+sys.path.insert(0,'scripts/l2_output_pad')
+import sim_split_cut as C
+d=C.make('GAB',100,50e-15,10e-15)
+t=open(os.path.join(d,'gf180mcu_IOPadDiff2Single.spice')).read()
+i=t.index('.subckt d2s_slot'); print(t[i:])
+EOF
+```
+
+</details>
+
+*[Fix subckt names and smoke-test the split variants (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/sim_split_cut.py'
+t=open(p).read()
+t=t.replace('''("vfb" if (loopfix and n == "ana") else sn(n)) for n in x),''','''("vfb" if (loopfix and n == "ana") else sn(n)) for n in x) + " d2s_slot",''')
+t=t.replace('''"Xp DVDD DVSS VDD VSS pad " + " ".join(x)]''','''"Xp DVDD DVSS VDD VSS pad " + " ".join(x) + " d2s_padpart"]''')
+open(p,'w').write(t)
+EOF
+python3 - <<'EOF'
+import sys,os,time
+sys.path.insert(0,'scripts/l2_output_pad')
+import sim_split_cut as C
+S=C.S
+for cut in ('G','GAB'):
+    S.SRC=C.make(cut); S.fixture_loop=lambda: ""
+    t=time.time(); r=C.gain(3.3); o=C.measure(cut,3.3,'on'); r.update(S.loop(vdd=3.3)); r.update(S.acl(vdd=3.3))
+    print(cut, {k:v for k,v in r.items() if k!='log'}, o, round(time.time()-t))
+S.SRC=C.SRC0; S.fixture_loop=C._fixture0
+print('src', C.gain(3.3), C.measure('source',3.3,'on'))
+print(C.measure('GAB',5.5,'dead',vpad=1.0) if False else '')
+EOF
+```
+
+</details>
+
+*[Start the split simulations in the background (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+date -u +%H:%M; (python3 scripts/l2_output_pad/sim_split_cut.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/split_cut.txt 2>&1 &) ; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/lines.txt
+```
+
+</details>
+
+The split simulation is running. I'm adding the quiescent-current shift with line resistance to it, because the first run showed I_Q moving by up to 3 % in cut G.
+
+*[Add I_Q to the line table and restart the sims (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f sim_split_cut.py; sleep 1; python3 - <<'EOF'
+p='scripts/l2_output_pad/sim_split_cut.py'
+t=open(p).read()
+t=t.replace('''    print("| cut | line | DVDD (V) | gain | T0 (dB) | fc (MHz) | PM (deg) | BW (MHz) | peaking (dB) |")
+    print("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")''','''    print("| cut | line | DVDD (V) | gain | I_Q out (uA) | T0 (dB) | fc (MHz) | PM (deg) | BW (MHz) | peaking (dB) |")
+    print("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")''')
+t=t.replace('''                r = gain(v)
+                r.update(S.loop(vdd=v))
+                r.update(S.acl(vdd=v))
+                print(f"| {c} | {lab} | {v} | {r.get('gain', float('nan')):.4f} | {r.get('T0_db', float('nan')):.1f}"''','''                r = gain(v)
+                o = measure(c, v, "on")
+                r.update(S.loop(vdd=v))
+                r.update(S.acl(vdd=v))
+                print(f"| {c} | {lab} | {v} | {r.get('gain', float('nan')):.4f} | {o.get('iqp', float('nan')) * 1e6:.1f}"
+                      f" | {r.get('T0_db', float('nan')):.1f}"''')
+open(p,'w').write(t)
+EOF
+python3 -c "import ast;ast.parse(open('scripts/l2_output_pad/sim_split_cut.py').read())" && (python3 scripts/l2_output_pad/sim_split_cut.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/split_cut.txt 2>&1 &); date -u +%H:%M
+```
+
+</details>
+
+*[List the placed cells in the wide build (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^PLACE\|^    (\"X\|^    \[\"X\|^    (\'X" scripts/l2_output_pad/build_wide.py | head -60
+```
+
+</details>
+
+*[List cell bounding boxes in today's output pad layout (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as kdb, re
+ly=kdb.Layout(); ly.read('macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz')
+top=ly.cell('gf180mcu_IOPadDiff2Single')
+seen={}
+for i in top.each_inst():
+    n=i.cell.name
+    b=i.bbox().to_dtype(ly.dbu)
+    seen.setdefault(n,[]).append((round(b.left,2),round(b.bottom,2),round(b.width(),2),round(b.height(),2)))
+tot=0
+for n,v in sorted(seen.items()):
+    for b in v:
+        a=b[2]*b[3]
+        print(f"{n:32s} {b} {a:8.0f}")
+EOF
+```
+
+</details>
+
+*[List primitive cells inside the block (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as kdb
+ly=kdb.Layout(); ly.read('macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz')
+c=ly.cell('gf180mcu_IOPadDiff2Single_isosub')
+rows=[]
+for i in c.each_inst():
+    b=i.bbox().to_dtype(ly.dbu)
+    rows.append((i.cell.name,round(b.left,2),round(b.bottom,2),round(b.width(),2),round(b.height(),2),round(b.width()*b.height())))
+for r in sorted(rows): print(*r)
+print(len(rows))
+EOF
+```
+
+</details>
+
+*[Locate primitive GDS files (in the cloud container; 51 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/ | head -40; grep -n "LIB\|\.gds" scripts/l2_output_pad/build_wide.py | head -20
+```
+
+</details>
+
+*[Read the cell map of the wide build (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 20,50p scripts/l2_output_pad/build_wide.py; python3 - <<'EOF'
+import sys,os
+sys.argv=['x']
+sys.path.insert(0,'scripts/l2_output_pad')
+import importlib
+import klayout.db as kdb
+src=open('scripts/l2_output_pad/build_wide.py').read()
+# get CELLS map without running the build
+ns={}
+import build_pad as B
+EOF
+```
+
+</details>
+
+*[Compute drawn cell areas of the placed primitives (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF' 2>&1 | tail -40
+import sys,os,re
+sys.argv=['build_wide.py']
+sys.path.insert(0,'scripts/l2_output_pad')
+src=open('scripts/l2_output_pad/build_wide.py').read()
+# execute only the module-level definitions up to PLACE (no build): exec until 'def main' or '__main__'
+cut=src.index("if __name__")
+ns={'__name__':'bw','__file__':os.path.abspath('scripts/l2_output_pad/build_wide.py')}
+exec(compile(src[:cut],'bw','exec'),ns)
+B=ns['B']; R=ns['R']
+import klayout.db as db
+def bb(cell):
+    ly=db.Layout(); ly.read(os.path.join(R,B.CELLS[cell])); t=ly.top_cell() if ly.cell(cell) is None else ly.cell(cell)
+    b=t.dbbox(); return b.width(),b.height()
+tot=0
+for p in ns['PLACE']:
+    w,h=bb(p[1]); a=w*h; tot+=a
+    print(f"{p[0]:9s} {p[1]:26s} {w:7.2f} x {h:7.2f} = {a:7.0f}")
+print('total',round(tot))
+EOF
+date -u +%H:%M
+```
+
+</details>
+
+I'm adding up the drawn cell areas from today's layout so I can split them between the pad part and the slot part.
+
+*[Find the placement list name (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 86,94p scripts/l2_output_pad/build_wide.py; sed -n 112,116p scripts/l2_output_pad/build_wide.py; sed -n 122,128p scripts/l2_output_pad/build_wide.py
+```
+
+</details>
+
+*[Compute drawn cell areas of the placed primitives (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF' 2>&1 | tail -40
+import sys,os
+sys.argv=['build_wide.py']
+sys.path.insert(0,'scripts/l2_output_pad')
+src=open('scripts/l2_output_pad/build_wide.py').read()
+cut=src.index("if __name__")
+ns={'__name__':'bw','__file__':os.path.abspath('scripts/l2_output_pad/build_wide.py')}
+exec(compile(src[:cut],'bw','exec'),ns)
+B=ns['B']; R=ns['R']
+import klayout.db as db
+def bb(cell):
+    ly=db.Layout(); ly.read(os.path.join(R,B.CELLS[cell])); t=ly.cell(cell) or ly.top_cell()
+    b=t.dbbox(); return b.width(),b.height()
+tot=0
+for p in B.PLACE:
+    w,h=bb(p[1]); a=w*h; tot+=a
+    print(f"{p[0]:9s} {p[1]:26s} {w:7.2f} x {h:7.2f} = {a:7.0f}")
+print('total',round(tot))
+EOF
+```
+
+</details>
+
+*[Read wiring capacitances and sim progress (in the cloud container; 18 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/docs/migration/l2-output-pad && head -5 results/pex_netcap.txt; grep -E "^\| (a|b|dabp|dabn|ana|en_hvd|vabp|vabn|vcn2|en_bd) " results/pex_netcap.txt; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/split_cut.txt
+```
+
+</details>
+
+*[Find doc history and the enable interface rules (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git log --oneline -2 -- docs/migration/l2-output-pad/PARTITION_75UM.md; grep -n "vdd_3v3\|en_3v3" docs/migration/g2-slot/INTERFACE.md | sed -n 1,12p; sed -n 70,86p docs/migration/g2-slot/INTERFACE.md
+```
+
+</details>
+
+*[Check split simulation progress (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+sleep 60; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/split_cut.txt | tail -8; date -u +%H:%M
+```
+
+</details>
+
+*[Check split simulation progress (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+tail -8 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/split_cut.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+Normal operation matches the unsplit netlist so far. I'm drafting the proposal while the remaining cases run.
+
+*[Check progress; read level shifter power-up notes (in the cloud container; 37 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+tail -6 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/split_cut.txt; date -u +%H:%M:%S; cd /home/user/gf180_cm_ip__single2diff2single && cat macros/gf180mcu_IOPadDiff2Single/verification/sim/results/POWERUP_LS.md 2>/dev/null | head -30
+```
+
+</details>
+
+*[Check progress and the standard pad's core-edge strip (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+tail -4 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/split_cut.txt; cd /home/user/gf180_cm_ip__single2diff2single && grep -n "gf180_cm_io__asig_out\b\|asig_out " macros/gf180_cm_io/README.md | head -8; ls macros/gf180_cm_io/harness/ | head; grep -rn "15.34\|59.66\|71.8" docs/migration/l2-input-pad/*.md | head -5
+```
+
+</details>
+
+*[Check split simulation progress (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+tail -5 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/split_cut.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Run the dead-slot and short-circuit sections in parallel (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+nproc; cd /home/user/gf180_cm_ip__single2diff2single && cat > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/run34.py <<'EOF'
+import sys, io, contextlib
+sys.path.insert(0, '/home/user/gf180_cm_ip__single2diff2single/scripts/l2_output_pad')
+import sim_split_cut as C
+S = C.S
+src = open(C.__file__).read()
+# run only sections 3 and 4 of main(): rebuild variants and execute the tail of main
+variants = [("source", None)] + [(c, C.make(c)) for c in C.CUTS]
+body = src[src.index('    print("\\n## 3.'):src.index('_fixture0 = S.fixture_loop')]
+import textwrap
+ns = dict(C.__dict__); ns['variants'] = variants
+exec(textwrap.dedent(body), ns)
+EOF
+(python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/run34.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/s34.txt 2>&1 &); echo started
+```
+
+</details>
+
+*[Check dead-slot simulation output (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/s34.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Check both simulation outputs (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/s34.txt | tail -n +12; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/split_cut.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Check the 7-pin dead-slot results (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+tail -n +28 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/s34.txt; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/split_cut.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Add the pass-switch variant and inspect its pad part (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/sim_split_cut.py'
+t=open(p).read()
+t=t.replace('''    "GAB": ["en_hvd", "ana", "vabp", "a", "vcn2", "b", "vabn"],
+}''','''    "GAB": ["en_hvd", "ana", "vabp", "a", "vcn2", "b", "vabn"],
+    # GAB with a PMOS pass switch XPS in the pad between the crossing net a and the output gates ag (open when
+    # disabled): the slot's PMOS drain on a (XPCR) can no longer pull the clamped gates down when the slot is unpowered
+    "GABS": ["en_hvd", "ana", "vabp", "a", "vcn2", "b", "vabn"],
+}''')
+t=t.replace('''PAD_EXTRA = {"G": [], "GAB": [''','''PAD_EXTRA = {"G": [], "GABS": ["XABP", "XNCA", "XABN", "XRP2", "XRN2", "XSABP", "XSABN"], "GAB": [''')
+t=t.replace('''    gab = cut == "GAB"''','''    gab = cut in ("GAB", "GABS")''')
+t=t.replace('''    pad.append(".ends d2s_padpart")''','''    if cut == "GABS":
+        hdr, rest = pad[0], pad[1:]
+        rest = [re.sub(r"(?<=\\s)a(?=\\s)", "ag", ln + " ").rstrip() for ln in rest]
+        pad = [hdr] + rest + ["XPS a en_bdp ag DVDD pfet_06v0 w=8u l=0.7u nf=1"]
+    pad.append(".ends d2s_padpart")''')
+open(p,'w').write(t)
+EOF
+python3 - <<'EOF'
+import sys,os
+sys.path.insert(0,'scripts/l2_output_pad')
+import sim_split_cut as C
+d=C.make('GABS'); t=open(os.path.join(d,'gf180mcu_IOPadDiff2Single.spice')).read()
+i=t.index('.subckt d2s_padpart'); print(t[i:t.index('.ends d2s_padpart')])
+EOF
+```
+
+</details>
+
+*[Add headroom check and run the pass-switch variant (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/sim_split_cut.py'
+t=open(p).read()
+t=t.replace('''def short_circuit(vdd):''','''def headroom(vdd=3.0):
+    """vd swept -2.5 ... +2.5 V, load 1 kOhm to vref = 1.0 V: pad range and the vd range where the slope stays within
+    10 % of 0.5"""
+    deck = S.head("typical", "typical", 27) + S.bench(vdd, 1.0, "ideal") + """
+RL pad vref 1k
+.control
+dc VD -2.5 2.5 0.01
+wrdata h.txt v(pad)
+.endc
+.end
+"""
+    d, out = S.run(deck, "head")
+    a = np.loadtxt(os.path.join(d, "h.txt"))
+    vd, vp = a[:, 0], a[:, 1]
+    sl = np.gradient(vp, vd)
+    ok = np.where(np.abs(sl - 0.5) < 0.05)[0]
+    return float(vd[ok[0]]), float(vd[ok[-1]]), float(vp.min()), float(vp.max())
+
+
+def short_circuit(vdd):''')
+t=t.replace('''    S.SRC = SRC0
+    print("\\n## 4.''','''    print("\\n## 5. Headroom at DVDD = 3.0 V (vd -2.5 ... +2.5 V, load 1 kOhm to vref = 1.0 V)\\n")
+    print("| netlist | linear vd range (V, slope 0.5 +- 10 %) | pad range (V) |")
+    print("| --- | --- | --- |")
+    for tag, src in variants:
+        S.SRC = src or SRC0
+        a, b, lo, hi = headroom(3.0)
+        print(f"| {tag} | {a:+.2f} .. {b:+.2f} | {lo:.3f} .. {hi:.3f} |", flush=True)
+    S.SRC = SRC0
+    print("\\n## 4.''')
+open(p,'w').write(t)
+EOF
+cat > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/run_gabs.py <<'EOF'
+import sys
+sys.path.insert(0, '/home/user/gf180_cm_ip__single2diff2single/scripts/l2_output_pad')
+import sim_split_cut as C
+S = C.S
+d = C.make('GABS')
+S.SRC = d; S.fixture_loop = lambda: ""
+print("| netlist | DVDD (V) | gain | offset (mV) | I_Q out (uA) | I(DVDD) (uA) | T0 (dB) | fc (MHz) | PM (deg) | BW (MHz) |")
+for v in (3.0, 5.5):
+    r = C.gain(v); o = C.measure('GABS', v, 'on'); r.update(S.loop(vdd=v)); r.update(S.acl(vdd=v))
+    print(f"| GABS | {v} | {r['gain']:.4f} | {r['offset']*1e3:.2f} | {o['iqp']*1e6:.1f} | {-o['i(vdvdd)']*1e6:.1f} | {r['T0_db']:.1f} | {r['fc']/1e6:.2f} | {r['pm']:.1f} | {r['bw']/1e6:.2f} |", flush=True)
+for rload in ("1e12", "10k", "1k"):
+    for v in (3.0, 5.5):
+        for vp in (0.0, 1.0, v):
+            o = C.measure('GABS', v, 'dead', vpad=vp, rload=rload)
+            print(f"| GABS | {rload} | {v} | {vp:.1f} | {-o['ipad']*1e6:.2f} | {o['v(x1.a)']:.3f} | {o['v(x1.b)']:.3f} | {o['v(x1.en_hvd)']:.3f} | {o['v(x1.vdd_s)']:.3f} | {-o['i(vdvdd)']*1e6:.2f} | {o['iqp']*1e6:.3f} |", flush=True)
+for c in ('GAB',):
+    for rload in ("1k",):
+        for v in (3.0, 5.5):
+            for vp in (0.0, 1.0, v):
+                o = C.measure(c, v, 'dead', vpad=vp, rload=rload)
+                print(f"| {c} | {rload} | {v} | {vp:.1f} | {-o['ipad']*1e6:.2f} | {o['v(x1.a)']:.3f} | {o['v(x1.b)']:.3f} | {o['v(x1.en_hvd)']:.3f} | {o['v(x1.vdd_s)']:.3f} | {-o['i(vdvdd)']*1e6:.2f} | {o['iqp']*1e6:.3f} |", flush=True)
+variants = [("source", None), ("G", C.make('G')), ("GAB", C.make('GAB')), ("GABS", d)]
+for tag, src in variants:
+    S.SRC = src or C.SRC0
+    a, b, lo, hi = C.headroom(3.0)
+    print(f"| {tag} | {a:+.2f} .. {b:+.2f} | {lo:.3f} .. {hi:.3f} |", flush=True)
+EOF
+(python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/run_gabs.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/gabs.txt 2>&1 &); date -u +%H:%M:%S
+```
+
+</details>
+
+*[Get DC levels of the crossing nets (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import sys
+sys.path.insert(0,'macros/gf180mcu_IOPadDiff2Single/scripts')
+import d2s_sim as S, os, re
+for v in (3.0, 5.5):
+    deck = S.head('typical','typical',27) + S.bench(v,1.0,'ideal') + """
+RL pad vref 1k
+.control
+op
+print v(x1.a) v(x1.b) v(x1.vabp) v(x1.vabn) v(x1.vcn2) v(x1.dabp) v(x1.dabn) v(x1.ana) v(x1.en_hvd) v(x1.vbp) @m.x1.xd.xrp2.m0[id] @m.x1.xd.xrn2.m0[id] @m.x1.xt.xnabp.m0[id] @m.x1.xt.xpabn.m0[id] @m.x1.xt.xpcn2.m0[id] > o.txt
+.endc
+.end
+"""
+    d,out=S.run(deck,'dcv')
+    print(v, open(os.path.join(d,'o.txt')).read().replace('\n',' | '))
+EOF
+```
+
+</details>
+
+*[Check all three simulation outputs (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split; tail -4 $D/s34.txt; echo; tail -6 $D/split_cut.txt; echo; cat $D/gabs.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+The 7-pin cut with a pass switch on the output PMOS gate line performs the same as today when enabled. I'm writing the proposal now while the last cases finish.
+
+*[Look up the CDM resistor values on ana (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "comp018green_esd_cdm\|R0\|ppolyf\|ohm\|Ohm" macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice | head -12; grep -n "ana" macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice | head -8
+```
+
+</details>
+
+*[Check pass-switch variant progress (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split; cat $D/gabs.txt; tail -3 $D/split_cut.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Wrote PARTITION_75UM.md (in the cloud container; 1 lines of output).]*
+
+*[Check remaining simulation results (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split; cat $D/gabs.txt; tail -8 $D/split_cut.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Rerun the 1 kOhm dead-slot case with the correct netlists (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/run_gab1k.py <<'EOF'
+import sys
+sys.path.insert(0, '/home/user/gf180_cm_ip__single2diff2single/scripts/l2_output_pad')
+import sim_split_cut as C
+S = C.S
+for c in ('G', 'GAB', 'GABS'):
+    S.SRC = C.make(c)
+    for rload in ("1k",) if c != 'GABS' else ("10k", "1k"):
+        for v in (3.0, 5.5):
+            for vp in (0.0, 1.0, v):
+                o = C.measure(c, v, 'dead', vpad=vp, rload=rload)
+                print(f"| {c} | {rload} | {v} | {vp:.1f} | {-o['ipad']*1e6:.2f} | {o['v(x1.a)']:.3f} | {o['v(x1.b)']:.3f} | {o['v(x1.en_hvd)']:.3f} | {o['v(x1.vdd_s)']:.3f} | {-o['i(vdvdd)']*1e6:.2f} | {o['iqp']*1e6:.3f} |", flush=True)
+EOF
+cd /home/user/gf180_cm_ip__single2diff2single && (python3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/run_gab1k.py > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/gab1k.txt 2>&1 &); echo ok
+```
+
+</details>
+
+*[Rework section 3 output and show main() (in the cloud container; 83 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/sim_split_cut.py'
+t=open(p).read()
+# probe the OP gate node for GABS
+t=t.replace('''    probes = "v(pad) v(x1.a) v(x1.b)" + ("" if cut == "source" else " v(x1.vdd_s) v(x1.en_hvd) i(VDVDD)")''','''    probes = "v(pad) v(x1.a) v(x1.b)" + ("" if cut == "source" else " v(x1.vdd_s) v(x1.en_hvd) i(VDVDD)")
+    if cut == "GABS":
+        probes += " v(x1.xp.ag)"''')
+t=t.replace('''    except Exception as e:  # noqa: BLE001
+        r["error"] = str(e) + out[-600:]
+    return r
+
+
+def op_deck''','''    except Exception as e:  # noqa: BLE001
+        r["error"] = str(e) + out[-600:]
+    return r
+
+
+def op_deck''')
+t=t.replace('''            if mm:
+                r[mm.group(1)] = float(mm.group(2))
+    except Exception as e:  # noqa: BLE001
+        r["error"] = str(e) + out[-600:]
+    return r''','''            if mm:
+                r[mm.group(1)] = float(mm.group(2))
+        r["vg"] = r.get("v(x1.xp.ag)", r.get("v(x1.a)"))      # the OP gates (behind XPS in GABS)
+    except Exception as e:  # noqa: BLE001
+        r["error"] = str(e) + out[-600:]
+    return r''')
+# section 3 rewrite
+i=t.index('    print("\\n## 3.'); j=t.index('    print("\\n## 5.')
+sec3='''    if 3 in SEC:
+        print("\\n## 3. Slot part unpowered (slot vdd_5v0 and vdd_3v3 gated off, ring up, VDD 3.3 V), pad forced through 1 kOhm\\n")
+        print("The slot's dead vdd_5v0 is loaded by rload to ground (10 kOhm / 1 kOhm: the rest of the slot's analog as a "
+              "resistor; its real load is not known). source = today's pad with en_3v3 = 0, vinp = vinn = vref = 0, "
+              "iref = 0. V(OP gates) = a (GABS: ag, behind the pass switch). Back-power = current from the pad nets into "
+              "the dead vdd_5v0 = V(slot vdd_5v0) / rload. (With nothing on the dead node, 1 TOhm, it floats and the "
+              "operating point is not unique: not tabulated.)\\n")
+        print("| netlist | rload | DVDD (V) | V source (V) | I into pad (uA) | V(OP gates) | V(b) | V(en_hvd) | V(slot vdd_5v0) | back-power (uA) | I(DVDD) (uA) | I_Q out (uA) |")
+        print("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+        for tag, src in variants:
+            if CUT and tag not in CUT:
+                continue
+            S.SRC = src or SRC0
+            for rload in (("10k", "1k") if src else ("-",)):
+                for v in (3.0, 5.5):
+                    for vp in (0.0, 1.0, v):
+                        o = measure(tag, v, "dead", vpad=vp, rload=rload if src else "1e12")
+                        if "error" in o:
+                            print(f"| {tag} | {rload} | {v} | {vp} | ERROR {o['error'][:200]} |")
+                            continue
+                        vs = o.get("v(x1.vdd_s)")
+                        bp = "-" if vs is None else f"{vs / (1e4 if rload == '10k' else 1e3) * 1e6:.1f}"
+                        print(f"| {tag} | {rload} | {v} | {vp:.1f} | {-o['ipad'] * 1e6:.2f} | {o['vg']:.3f} | {o['v(x1.b)']:.3f}"
+                              f" | {o['v(x1.en_hvd)']:.3f} | {'-' if vs is None else f'{vs:.3f}'} | {bp} | {-o['i(vdvdd)'] * 1e6:.2f}"
+                              f" | {o['iqp'] * 1e6:.3f} |", flush=True)
+'''
+t=t[:i]+sec3+t[j:]
+open(p,'w').write(t)
+EOF
+sed -n '/^def main/,$p' scripts/l2_output_pad/sim_split_cut.py
+```
+
+</details>
+
+*[Restructure main() with section and cut filters (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/sim_split_cut.py'
+t=open(p).read()
+i=t.index('def main():'); j=t.index('_fixture0 = S.fixture_loop')
+old=t[i:j]
+# build new main from pieces of old
+s1=old[old.index('    variants = ['):old.index('    print("\\n## 2.')]
+new='''SEC = {1, 2, 3, 4, 5}
+CUT = set()
+ROWS = False
+
+
+def hdr(*lines):
+    if not ROWS:
+        for ln in lines:
+            print(ln)
+
+
+def main():
+    global SEC, CUT, ROWS
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sec", default="1,2,3,4,5", help="sections to run, e.g. 2")
+    ap.add_argument("--cut", default="", help="only these netlists (source,G,GAB,GABS) in sections 1-3, 5")
+    ap.add_argument("--rows", action="store_true", help="table rows only (to join parallel runs)")
+    a = ap.parse_args()
+    SEC = {int(s) for s in a.sec.split(",")}
+    CUT = set(a.cut.split(",")) - {""}
+    ROWS = a.rows
+    hdr("# Output pad split: cuts G, G+AB (GAB) and G+AB with the pass switch (GABS) on the source netlist (typical, 27 C)",
+        "", "Made by `python3 scripts/l2_output_pad/sim_split_cut.py` (docs/migration/l2-output-pad/PARTITION_75UM.md).")
+    variants = [("source", None)] + [(c, make(c)) for c in CUTS]
+    variants = [v for v in variants if not CUT or v[0] in CUT]
+    if 1 in SEC:
+        hdr("", "## 1. Equivalence, slot powered and enabled (vd = 0, load 1 kOhm to vref = 1.0 V)", "",
+            "| netlist | DVDD (V) | gain | offset (mV) | I_Q out (uA) | I(DVDD) (uA) | T0 (dB) | fc (MHz) | PM (deg) | BW (MHz) |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+        for tag, src in variants:
+            S.SRC = src or SRC0
+            S.fixture_loop = (lambda: "") if src else _fixture0
+            for v in (3.0, 5.5):
+                r = gain(v)
+                o = measure(tag, v, "on")
+                r.update(S.loop(vdd=v))
+                r.update(S.acl(vdd=v))
+                print(f"| {tag} | {v} | {r.get('gain', float('nan')):.4f} | {r.get('offset', float('nan')) * 1e3:.2f}"
+                      f" | {o.get('iqp', float('nan')) * 1e6:.1f} | {-o.get('i(vdvdd)', float('nan')) * 1e6:.1f}"
+                      f" | {r.get('T0_db', float('nan')):.1f} | {r.get('fc', float('nan')) / 1e6:.2f}"
+                      f" | {r.get('pm', float('nan')):.1f} | {r.get('bw', float('nan')) / 1e6:.2f} |", flush=True)
+    if 2 in SEC:
+        hdr("", "## 2. Lines between slot part and pad part (pi line per crossing net: series R, C/2 to DVSS at each end; "
+            "coupling C between neighbours in the pin order)", "",
+            "| cut | line | DVDD (V) | gain | I_Q out (uA) | T0 (dB) | fc (MHz) | PM (deg) | BW (MHz) | peaking (dB) |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+        for c in CUTS:
+            if CUT and c not in CUT:
+                continue
+            for lab, rl, cl, cc in (("250 um: 100 Ohm, 50 fF, 10 fF", 100, 50e-15, 10e-15),
+                                    ("1 mm: 400 Ohm, 200 fF, 40 fF", 400, 200e-15, 40e-15),
+                                    ("2 mm: 800 Ohm, 400 fF, 80 fF", 800, 400e-15, 80e-15)):
+                S.SRC = make(c, rl, cl, cc)
+                S.fixture_loop = lambda: ""
+                for v in (3.0, 5.5):
+                    r = gain(v)
+                    o = measure(c, v, "on")
+                    r.update(S.loop(vdd=v))
+                    r.update(S.acl(vdd=v))
+                    print(f"| {c} | {lab} | {v} | {r.get('gain', float('nan')):.4f} | {o.get('iqp', float('nan')) * 1e6:.1f}"
+                          f" | {r.get('T0_db', float('nan')):.1f} | {r.get('fc', float('nan')) / 1e6:.2f}"
+                          f" | {r.get('pm', float('nan')):.1f} | {r.get('bw', float('nan')) / 1e6:.2f}"
+                          f" | {r.get('peak_db', float('nan')):.2f} |", flush=True)
+'''
+s3=old[old.index('    if 3 in SEC:'):old.index('    print("\\n## 5.')]
+s3=s3.replace('''        print("\\n## 3. Slot part unpowered (slot vdd_5v0 and vdd_3v3 gated off, ring up, VDD 3.3 V), pad forced through 1 kOhm\\n")
+        print(''','''        hdr("", "## 3. Slot part unpowered (slot vdd_5v0 and vdd_3v3 gated off, ring up, VDD 3.3 V), pad forced through 1 kOhm", "",
+            ''').replace('''"operating point is not unique: not tabulated.)\\n")
+        print("| netlist''','''"operating point is not unique: not tabulated.)", "",
+            "| netlist''').replace('''I_Q out (uA) |")
+        print("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")''','''I_Q out (uA) |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")''')
+s3=s3.replace("            if CUT and tag not in CUT:\n                continue\n","")
+new+=s3
+new+='''    if 4 in SEC:
+        S.SRC = SRC0
+        hdr("", "## 4. Output current into a shorted pad (source netlist = every cut: the output stage and its gate drive "
+            "are the same; enabled, vd = 0, pad forced by an ideal source from 0 to DVDD)", "",
+            "| DVDD (V) | sourced at pad = 0 V (mA) | sunk at pad = DVDD (mA) | largest abs(I) (mA) |", "| --- | --- | --- | --- |")
+        for v in (3.0, 3.3, 5.5):
+            i0, i1, imax = short_circuit(v)
+            print(f"| {v} | {i0 * 1e3:.2f} | {-i1 * 1e3:.2f} | {imax * 1e3:.2f} |", flush=True)
+    if 5 in SEC:
+        hdr("", "## 5. Headroom at DVDD = 3.0 V (vd -2.5 ... +2.5 V, load 1 kOhm to vref = 1.0 V)", "",
+            "| netlist | linear vd range (V, slope 0.5 +- 10 %) | pad range (V) |", "| --- | --- | --- |")
+        for tag, src in variants:
+            S.SRC = src or SRC0
+            a, b, lo, hi = headroom(3.0)
+            print(f"| {tag} | {a:+.2f} .. {b:+.2f} | {lo:.3f} .. {hi:.3f} |", flush=True)
+    S.SRC = SRC0
+
+
+'''
+t=t[:i]+new+t[j:]
+open(p,'w').write(t)
+EOF
+python3 -c "import ast;ast.parse(open('scripts/l2_output_pad/sim_split_cut.py').read())" && echo ok; grep -n "SEC\b\|ROWS" scripts/l2_output_pad/sim_split_cut.py | head
+```
+
+</details>
+
+I'm starting the final simulation run, split into parallel parts, so the results file comes straight from the committed script.
+
+*[Start the final simulation runs in parallel (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+pkill -f sim_split_cut.py; pkill -f run_gabs.py; pkill -f run_gab1k.py; pkill -f run34.py; sleep 1; pkill ngspice; D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split; cat $D/gab1k.txt; cd /home/user/gf180_cm_ip__single2diff2single; S=scripts/l2_output_pad/sim_split_cut.py
+(python3 $S --sec 1 > $D/A.txt 2>&1 &)
+(python3 $S --sec 2 --cut G > $D/B.txt 2>&1 &)
+(python3 $S --sec 2 --cut GAB --rows > $D/C.txt 2>&1 &)
+(python3 $S --sec 2 --cut GABS --rows > $D/Dd.txt 2>&1 &)
+(python3 $S --sec 3,4,5 > $D/E.txt 2>&1 &)
+date -u +%H:%M:%S
+```
+
+</details>
+
+*[Edited PARTITION_75UM.md (in the cloud container; 1 lines of output).]*
+
+Now the risk 4 table with these numbers.
+
+*[Edited PARTITION_75UM.md (in the cloud container; 1 lines of output).  
+Edited PARTITION_75UM.md (in the cloud container; 1 lines of output).]*
+
+*[Check the final parallel runs (in the cloud container; 51 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split; for f in A B C Dd E; do echo "== $f"; tail -n +1 $D/$f.txt | grep "^|" | grep -v "^| ---\|^| netlist\|^| cut\|^| DVDD (V) |"; done; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Edited PARTITION_75UM.md (in the cloud container; 1 lines of output).  
+Edited PARTITION_75UM.md (in the cloud container; 1 lines of output).]*
+
+Filling in the XPS gate voltages in the risk 4 table:
+
+*[Fill gate voltages and check run progress (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/| G+AB + XPS | 10 kOhm | 0.00 uA, GABS_VG3 V, 0 | 0.00 uA, GABS_VG5 V, 0 |/| G+AB + XPS | 10 kOhm | 0.00 uA, 3.000 V, 0 | 0.00 uA, 5.500 V, 0 |/; s/| G+AB + XPS | 1 kOhm | 0.00 uA, GABS_VG3K V, 0 | 0.00 uA, GABS_VG5K V, 0 |/| G+AB + XPS | 1 kOhm | 0.00 uA, 3.000 V, 0 | 0.00 uA, 5.500 V, 0 |/' docs/migration/l2-output-pad/PARTITION_75UM.md; grep -n "GABS_\|PM_250\|IQ_GAB" docs/migration/l2-output-pad/PARTITION_75UM.md; D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split; for f in A B C Dd; do echo "== $f"; grep "^| [sGc]" $D/$f.txt | grep -v "cut |\|netlist |"; done; tail -8 $D/E.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Called ToolSearch (0 lines of output).]*
+
+*[Wait until all split simulations finish (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until ! pgrep -f sim_split_cut.py >/dev/null; do sleep 5; done; date -u +%H:%M:%S; grep -l -i "traceback\|error" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/{A,B,C,Dd,E}.txt || echo "no errors"
+```
+
+</details>
+
+*[Read PARTITION_75UM.md (in the cloud container; 60 lines of output).]*
+
+*[Fix wording and review the next part of the doc (in the cloud container; 69 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-output-pad/PARTITION_75UM.md'
+t=open(p).read()
+t=t.replace('''slot block. "For now" means the split stays reversible: the whole amplifier netlist does not change.''','''slot block. "For now" means the split stays reversible: every device and connection of the amplifier stays, plus the
+five devices this proposal adds (below).''')
+t=t.replace('''Simulated, with the dead domain as a resistor and the pad forced to 0 V through 1 kOhm:
+
+| Variant | dead domain 10 kOhm, DVDD 5.5 V | dead domain 1 kOhm, DVDD 5.5 V | dead domain 1 kOhm, DVDD 3.0 V |
+| --- | --- | --- | --- |
+| G | 0.72 mA sourced into the pad | 5.1 mA | 0.12 mA |''','''Simulated, with the dead domain as a resistor. The table gives the current the disabled pad sources into 0 V through
+1 kOhm:
+
+| Variant | dead domain 10 kOhm, DVDD 5.5 V | dead domain 1 kOhm, DVDD 5.5 V | dead domain 1 kOhm, DVDD 3.0 V |
+| --- | --- | --- | --- |
+| G | 0.72 mA | 5.1 mA | 0.12 mA |''')
+open(p,'w').write(t)
+EOF
+sed -n 60,130p docs/migration/l2-output-pad/PARTITION_75UM.md
+```
+
+</details>
+
+*[Fix the prewire wording and review the middle of the doc (in the cloud container; 83 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-output-pad/PARTITION_75UM.md'
+t=open(p).read()
+t=t.replace("- The hand prewires to the `nab` bus ends and the stub connections (a, b, dabp, dabn) are reused.",
+"- The stub connections (a, b, dabp, dabn) and the hand prewires to the `nab` bus ends are a starting point; they\n  change with the divided cells.")
+open(p,'w').write(t)
+EOF
+sed -n 131,215p docs/migration/l2-output-pad/PARTITION_75UM.md
+```
+
+</details>
+
+The proposal text is in place. I'm waiting for the last simulation runs to fill in the line-stability and headroom numbers.
+
+*[Small doc fixes; check run progress (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-output-pad/PARTITION_75UM.md'
+t=open(p).read()
+t=t.replace("- **Against:** risk 4 (dead slot) and risk 3 (I_Q depends on the line resistance on `dabp` / `dabn`), section 5.",
+"- **Against:** risk 4 (dead slot) and risk 3 (I_Q depends on the line resistance on `dabp` / `dabn`), under \"Risks\n  with numbers\".")
+t=t.replace("| 2.04 / 4.54 V; about 0.5 V .. DVDD in large signal |","| 2.04 / 4.54 V; about 0.5 V .. DVDD in large signal [I] |")
+t=t.replace("| 0.81 / 0.82 V; 0 .. about DVDD - 1 V |","| 0.81 / 0.82 V; 0 .. about DVDD - 1 V [I] |")
+open(p,'w').write(t)
+EOF
+D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split; for f in A B C Dd; do grep "^| [sGc]" $D/$f.txt | grep -v "cut |\|netlist |"; done; tail -6 $D/E.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Read the top of SUMMARY.md (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,16p docs/migration/l2-output-pad/SUMMARY.md
+```
+
+</details>
+
+*[Edited SUMMARY.md (in the cloud container; 1 lines of output).]*
+
+*[Review the risks section (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n '/^## Risks with numbers/,$p' docs/migration/l2-output-pad/PARTITION_75UM.md | sed -n 1,60p
+```
+
+</details>
+
+*[Fix table header; check run progress (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-output-pad/PARTITION_75UM.md'
+t=open(p).read()
+t=t.replace("   | cut | rload | DVDD 3.0 V: into pad, V(OP gates), back-power | DVDD 5.5 V: into pad, V(OP gates), back-power |",
+            "   | cut | rload | DVDD 3.0 V: sourced by the pad, V(OP gates), back-power | DVDD 5.5 V: sourced by the pad, V(OP gates), back-power |")
+open(p,'w').write(t)
+EOF
+D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split; for f in A B C Dd; do grep -c "^| [sGc]" $D/$f.txt; done; tail -5 $D/E.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Wait for the headroom section to finish (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ $(grep -c "^| [sGc]" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/E.txt) -ge 46 ] || ! pgrep -f "sec 3,4,5" >/dev/null; do sleep 5; done; tail -7 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/E.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+The headroom sweep timed out at the harness's 3-minute limit. I'm coarsening its step and giving it a longer limit, then rerunning just that section.
+
+*[Coarsen headroom sweep, raise timeout, rerun section 5 (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/sim_split_cut.py'
+t=open(p).read()
+t=t.replace('''dc VD -2.5 2.5 0.01
+wrdata h.txt v(pad)''','''dc VD -2.5 2.5 0.05
+wrdata h.txt v(pad)''')
+t=t.replace('''import numpy as np  # noqa: E402
+''','''import numpy as np  # noqa: E402
+import subprocess  # noqa: E402
+
+_run0 = subprocess.run
+
+
+def _run_long(*a, **k):
+    """d2s_sim.run allows ngspice 180 s; the saturating headroom sweep of the split netlists needs longer"""
+    if k.get("timeout"):
+        k["timeout"] = 1800
+    return _run0(*a, **k)
+
+
+subprocess.run = _run_long
+''')
+open(p,'w').write(t)
+EOF
+D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split; (python3 scripts/l2_output_pad/sim_split_cut.py --sec 5 --rows > $D/F.txt 2>&1 &); grep -c "^| [sGc]" $D/A.txt $D/B.txt $D/C.txt $D/Dd.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Read the equivalence and line results (in the cloud container; 36 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split; cat $D/A.txt; grep "^| " $D/B.txt $D/C.txt $D/Dd.txt | cut -d: -f2-; grep -i "error\|traceback" $D/A.txt $D/B.txt $D/C.txt $D/Dd.txt
+```
+
+</details>
+
+All line results are in. Phase margin stays at 74 degrees or more out to 2 mm lines, and I_Q in the 7-pin cut doesn't move with line resistance. Filling these into the proposal:
+
+*[Fill line-stability and I_Q numbers; check headroom run (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-output-pad/PARTITION_75UM.md'
+t=open(p).read()
+old='''   - G+AB with the lines: PM_250 / PM_1mm / PM_2mm (results section 2).
+   - The Miller capacitors close their loops inside the pad; the line adds at most a few hundred fF to the
+     1-2 pF on `a` / `b`.
+   - The pass switch XPS (R_on about 0.6-2 kOhm [I]) puts a pole at tens of MHz. Measured with XPS: PM 76.1 deg,
+     crossover 1.44 MHz at 3.0 V, unchanged.'''
+new='''   - G+AB with XPS, through the lines:
+
+     | line | PM at 3.0 / 5.5 V (deg) | crossover at 3.0 V (MHz) | bandwidth at 3.0 V (MHz) |
+     | --- | --- | --- | --- |
+     | 250 um | 75.8 / 76.8 | 1.42 | 2.00 |
+     | 1 mm | 74.9 / 76.0 | 1.37 | 2.00 |
+     | 2 mm | 74.0 / 75.1 | 1.31 | 1.88 |
+
+     There is no closed-loop peaking in any case. The bandwidth is read on a 40-points-per-decade grid: 1.88 and 2.00
+     are neighbouring points.
+   - G+AB without XPS gives the same to within 0.5 deg. G gives 76.0 / 75.5 / 75.0 deg at 3.0 V.
+   - The Miller capacitors close their loops inside the pad, and the line adds at most a few hundred fF to the 1-2 pF
+     on `a` / `b`.
+   - The pass switch XPS (R_on about 0.6-2 kOhm [I]) costs 0.1-0.5 deg.'''
+assert old in t; t=t.replace(old,new)
+old='''     except the 10 uA feeds on `vabp` / `vabn`, which set voltages at the pad end, so I_Q does not move with the line:
+     IQ_GAB (results section 2).'''
+new='''     except the 10 uA feeds on `vabp` / `vabn`, which set voltages at the pad end, so I_Q does not move with the line.
+     I_Q is 198.4 / 198.3 / 198.3 uA for 250 um / 1 mm / 2 mm at 3.0 V and 235.9 uA at 5.5 V, against 198.4 / 236.0
+     uA unsplit.'''
+assert old in t; t=t.replace(old,new)
+old='''   - Cut G: the replica currents flow through the `dabp` / `dabn` lines, so the line resistance enters the loop. I_Q
+     198.4 → 201.1 uA (+1.4 %) at 250 um and 209.4 uA (+5.5 %) at 1 mm, at 3.0 V; 236.0 → 239.2 / 249.1 uA at 5.5 V.'''
+new='''   - Cut G: the replica currents flow through the `dabp` / `dabn` lines, so the line resistance enters the loop. At
+     3.0 V, I_Q goes from 198.4 uA to 201.1 uA (+1.4 %) at 250 um, 209.4 uA (+5.5 %) at 1 mm and 220.9 uA (+11 %) at
+     2 mm. At 5.5 V: 236.0 → 239.2 / 249.1 / 262.8 uA.'''
+assert old in t; t=t.replace(old,new)
+open(p,'w').write(t)
+EOF
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/F.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Inspect structure of partial outputs (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split; head -8 $D/B.txt; echo ====; head -12 $D/E.txt; grep -n "^## \|Traceback" $D/E.txt
+```
+
+</details>
+
+*[Check git status and headroom progress (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/F.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Wait for the headroom rows (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ $(grep -c "^| " /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/F.txt) -ge 4 ] || ! pgrep -f "sec 5" >/dev/null; do sleep 3; done; cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/F.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+The headroom is identical across the unsplit netlist and all three cuts. Assembling the results file and adding this to the proposal:
+
+*[Assemble results file and add headroom to the doc (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split; O=docs/migration/l2-output-pad/results/split_cut_tt.txt
+{ cat $D/A.txt; echo; tail -n +5 $D/B.txt; grep "^| " $D/C.txt; grep "^| " $D/Dd.txt; echo; sed -n '5,61p' $D/E.txt; echo "## 5. Headroom at DVDD = 3.0 V (vd -2.5 ... +2.5 V in 0.05 V steps, load 1 kOhm to vref = 1.0 V)"; echo; echo "| netlist | linear vd range (V, slope 0.5 +- 10 %) | pad range (V) |"; echo "| --- | --- | --- |"; cat $D/F.txt; echo; echo "(Run 2026-12-03 as five parallel parts: --sec 1; --sec 2 --cut G / GAB / GABS; --sec 3,4; --sec 5.)"; } > $O
+grep -c "^| " $O; grep -n "^## " $O
+python3 - <<'EOF'
+p='docs/migration/l2-output-pad/PARTITION_75UM.md'
+t=open(p).read()
+old='''   - The pass switch XPS (R_on about 0.6-2 kOhm [I]) costs 0.1-0.5 deg.'''
+new='''   - The pass switch XPS (R_on about 0.6-2 kOhm [I]) costs 0.1-0.5 deg.
+   - Headroom at 3.0 V (results section 5) is the same for the unsplit netlist, G, G+AB and G+AB with XPS: linear for
+     vd -1.85 .. +1.80 V, pad 0.020 .. 2.944 V. The switch does not limit the swing.'''
+assert old in t; t=t.replace(old,new)
+t=t.replace("1. equivalence;\n2. lines;\n3. dead slot;\n4. short circuit;\n5. headroom at 3.0 V.",
+"1. equivalence;\n2. lines;\n3. dead slot;\n4. short circuit;\n5. headroom at 3.0 V.\n\nThe results file was assembled from five parallel runs of the same script (`--sec`, `--cut`, `--rows`).")
+open(p,'w').write(t)
+EOF
+grep -n "PM_\|IQ_GAB\|GABS_\|GAB1K\|BACKPOWER" docs/migration/l2-output-pad/PARTITION_75UM.md || echo "no placeholders"
+```
+
+</details>
+
+*[Correct the I(DVDD) spread statement (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-output-pad/PARTITION_75UM.md'
+t=open(p).read()
+old='''     In the dead-slot rows of G and G+AB, I(DVDD) differs between the three pad sources by up to 140 uA at the same
+     node voltages: the floating slot domain settles in different internal states. Only the pad current, the node
+     voltages and the back-power are quoted.'''
+new='''     In the dead-slot rows of G+AB, I(DVDD) differs between the three pad sources by up to 233 uA at the same node
+     voltages: the floating slot domain settles in different internal states. Only the pad current, the node
+     voltages and the back-power are quoted.'''
+assert old in t; t=t.replace(old,new)
+open(p,'w').write(t)
+EOF
+sed -n '/^## Risks/,/^1\./p' docs/migration/l2-output-pad/PARTITION_75UM.md | head -3; git diff --stat
+```
+
+</details>
+
+*[Update script docstring; review risks 5-8 and Next (in the cloud container; 52 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/sim_split_cut.py'
+t=open(p).read()
+old='''  GAB  as G plus the class-AB control ABP NCA ABN, the replica halves RP2 RN2 and their clamps SABP SABN;
+       crossing: a b vabp vabn vcn2 vfb(ana) en_hvd (7)
+'''
+new='''  GAB  as G plus the class-AB control ABP NCA ABN, the replica halves RP2 RN2 and their clamps SABP SABN;
+       crossing: a b vabp vabn vcn2 vfb(ana) en_hvd (7)
+  GABS as GAB plus a PMOS pass switch XPS (8 / 0.7 um, gate en_bdp) between the crossing net a and the OP gates ag
+'''
+assert old in t; t=t.replace(old,new)
+old='''  python3 scripts/l2_output_pad/sim_split_cut.py  ->  stdout (docs/migration/l2-output-pad/results/split_cut_tt.txt)'''
+new='''Sections: 1 equivalence (enabled), 2 lines, 3 slot unpowered, 4 short-circuit current, 5 headroom.
+
+  python3 scripts/l2_output_pad/sim_split_cut.py [--sec 1,2,3,4,5] [--cut source,G,GAB,GABS] [--rows]
+      ->  stdout (docs/migration/l2-output-pad/results/split_cut_tt.txt)'''
+assert old in t; t=t.replace(old,new)
+open(p,'w').write(t)
+EOF
+python3 -c "import ast;ast.parse(open('scripts/l2_output_pad/sim_split_cut.py').read())" && python3 -m pyflakes scripts/l2_output_pad/sim_split_cut.py 2>/dev/null | head; sed -n '/^5\. \*\*The 10 mA/,/^## Simulation/p' docs/migration/l2-output-pad/PARTITION_75UM.md
+```
+
+</details>
+
+*[Commit and push the split proposal (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-output-pad/PARTITION_75UM.md'
+t=open(p).read()
+old="   - the choice between G+AB and G+AB + XPS (the XPS size)."
+new="   - XPS and its size: 8 / 0.7 um proposed. Without it, G+AB still lets the disabled pad source 64 uA at 3.0 V with\n     a 1 kOhm dead domain."
+assert old in t; t=t.replace(old,new)
+t=t.replace("   | DVDD | sourced into 0 V | sunk from DVDD |","   | DVDD | sourced (pad forced to 0 V) | sunk (pad forced to DVDD) |")
+open(p,'w').write(t)
+EOF
+git add docs/migration/l2-output-pad/PARTITION_75UM.md docs/migration/l2-output-pad/SUMMARY.md docs/migration/l2-output-pad/results/split_cut_tt.txt scripts/l2_output_pad/sim_split_cut.py && git commit -q -m "l2-output-pad: output pad split proposal (PARTITION_75UM.md, today's state on migration ffecbeec)
+
+Pad part gf180mcu_IOPadDiff2Single on the standard 75 um gf180_cm_io__asig_out, slot part d2s_slot, wrapper
+d2s_sys. Proposed: cut G+AB with a PMOS pass switch on the OP gates (7 core-edge pins: en_hvd vfb vabp a vcn2 b
+vabn). Cut G (6 pins, as asked) shown for comparison: with the slot's 5 V gated off its disabled pad drives
+(0.72 mA at 10 kOhm dead-domain load, 5.5 V) through XPCR's drain junction; G+AB + XPS keeps it off and
+back-powers nothing. Equivalence, line stability, I_Q vs line R, dead-slot, short-circuit and headroom simulated
+on the source netlist by scripts/l2_output_pad/sim_split_cut.py (results/split_cut_tt.txt). No layout.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q -u origin claude/l2-output-pad 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l2-output-pad; git log --oneline -1; git rev-parse --short origin/claude/l2-output-pad; git merge-tree --write-tree origin/migration HEAD >/dev/null && echo "merges cleanly into migration"; date -u +%H:%M:%S
+```
+
+</details>
+
+Pushed as 21abc351. Reporting to the coordinator:
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Write RUNLOG, export chat log, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; L=sudelbuecher/logs/migration/l2-output-pad; R=/home/user/gf180_cm_ip__single2diff2single; cp $R/docs/migration/l2-output-pad/results/split_cut_tt.txt $L/; cat >> $L/RUNLOG.md <<'EOF'
+
+## 2026-12-03 11:18-11:52: output pad split proposal (owner: "for now, split the output pad")
+
+- Coordinator: cfefa3e2 accepted (migration 5b46acea); then the owner's decision: pad part on the standard 75 um
+  `gf180_cm_io__asig_out`, the rest a compact slot block; proposal first, no layout.
+- Merged migration ffecbeec. Rewrote `docs/migration/l2-output-pad/PARTITION_75UM.md` in the form of l2-input-pad's
+  SPLIT_PROPOSAL: pad part `gf180mcu_IOPadDiff2Single`, slot part `d2s_slot`, wrapper `d2s_sys`.
+- New `scripts/l2_output_pad/sim_split_cut.py`: the source netlist regrouped into the cuts G (6 pins), G+AB (7), and
+  G+AB with a pass switch XPS on the OP gates, the slot on its own gated supply nodes. Sections:
+  - equivalence: identical;
+  - pi lines 250 um / 1 mm / 2 mm: PM >= 74.0 deg;
+  - dead slot (5 V gated off, ring up, dead domain as 10k / 1k): G's disabled pad drives, 0.72 mA / 5.1 mA at
+    5.5 V, through XPCR's drain junction; G+AB 64 uA worst; G+AB + XPS 0, no back-power;
+  - short circuit: 34-117 mA, unchanged by the split;
+  - headroom: identical.
+- Proposed: G+AB + XPS, 7 pins: en_hvd vfb vabp a vcn2 b vabn at pad x 20..50.
+- Design branch 21abc351, reported to the coordinator. Results file copied here: `split_cut_tt.txt`.
+- The headroom sweep (0.01 V steps) timed out at d2s_sim's 180 s; rerun at 0.05 V steps with the timeout raised.
+EOF
+J=$(ls -t /root/.claude/projects/*/*.jsonl | head -1); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG (output pad split proposal), split_cut results, chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push -q origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; git merge-base --is-ancestor HEAD origin/sudel_buecher && echo "notes pushed $(git rev-parse --short HEAD)"
+```
+
+</details>
+
+*[Set task 16 to completed.]*

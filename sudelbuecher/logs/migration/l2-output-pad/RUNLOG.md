@@ -213,3 +213,21 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   - DRC coverage only, antenna 0, conn clean, Magic/netgen LVS match;
   - lvs_equiv match (97 devices, 55 nets); lu_block 12.78 / 9.53 um; ESD contacts pass; PDK cells same; edge ok.
 - PEX: 0 FLOATING nodes. Fail-safe unchanged (534.63 uA in C), no ties used. Design branch cfefa3e2.
+
+## 2026-12-03 11:18-11:52: output pad split proposal (owner: "for now, split the output pad")
+
+- Coordinator: cfefa3e2 accepted (migration 5b46acea); then the owner's decision: pad part on the standard 75 um
+  `gf180_cm_io__asig_out`, the rest a compact slot block; proposal first, no layout.
+- Merged migration ffecbeec. Rewrote `docs/migration/l2-output-pad/PARTITION_75UM.md` in the form of l2-input-pad's
+  SPLIT_PROPOSAL: pad part `gf180mcu_IOPadDiff2Single`, slot part `d2s_slot`, wrapper `d2s_sys`.
+- New `scripts/l2_output_pad/sim_split_cut.py`: the source netlist regrouped into the cuts G (6 pins), G+AB (7), and
+  G+AB with a pass switch XPS on the OP gates, the slot on its own gated supply nodes. Sections:
+  - equivalence: identical;
+  - pi lines 250 um / 1 mm / 2 mm: PM >= 74.0 deg;
+  - dead slot (5 V gated off, ring up, dead domain as 10k / 1k): G's disabled pad drives, 0.72 mA / 5.1 mA at
+    5.5 V, through XPCR's drain junction; G+AB 64 uA worst; G+AB + XPS 0, no back-power;
+  - short circuit: 34-117 mA, unchanged by the split;
+  - headroom: identical.
+- Proposed: G+AB + XPS, 7 pins: en_hvd vfb vabp a vcn2 b vabn at pad x 20..50.
+- Design branch 21abc351, reported to the coordinator. Results file copied here: `split_cut_tt.txt`.
+- The headroom sweep (0.01 V steps) timed out at d2s_sim's 180 s; rerun at 0.05 V steps with the timeout raised.
