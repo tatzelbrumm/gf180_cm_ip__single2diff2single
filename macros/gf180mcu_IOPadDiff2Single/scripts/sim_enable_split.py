@@ -19,7 +19,10 @@ for the split, the slot node a: before the edge and their minimum in the 2 us af
     python3 scripts/sim_enable_split.py [-j 8]   -> verification/sim/results/enable_split.md
 """
 import argparse, json, os, re, shutil, subprocess, sys, tempfile
+import threading
 from concurrent.futures import ThreadPoolExecutor
+
+LOCK = threading.Lock()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAC = os.path.dirname(HERE)
@@ -59,8 +62,9 @@ def folders():
 
 
 def deck(src, mos, temp, vdd, up, split):
-    S.SRC = src   # head() reads S.SRC when it writes the includes
-    h = S.head(mos, 'typical', temp)
+    with LOCK:   # head() reads the module global S.SRC when it writes the includes; runs are threads
+        S.SRC = src
+        h = S.head(mos, 'typical', temp)
     v0, v1 = (0, 3.3) if up else (3.3, 0)
     b = S.bench(vdd, 1.0, 'ideal')
     b = re.sub(r'^VEN en 0 .*$', f'VEN en 0 pulse({v0} {v1} 1u 5n 5n 1 2)', b, flags=re.M)

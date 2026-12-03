@@ -20,7 +20,10 @@
 *                enabled it draws 1.67 / 6.13 uA from the slot's en_hvd driver at 3.0 / 5.5 V (tt 27 C), 0.95 .. 10.4 uA over
 *                corners and -40 .. 125 C (verification/sim/results/pdh_l30.md, scripts/sim_pdh.py)
 *   XPS  PMOS pass switch a -> ag, gate en_bdp, n-well DVDD: opens with the clamps, so the slot's PMOS drain on a (XPCR,
-*        in the gated n-well) cannot pull the clamped OP gates down
+*        in the gated n-well) cannot pull the clamped OP gates down. 40u / 0.7u as 5 x 8u (was 8u): its on-resistance in
+*        the OP-gate path raised the closed-loop output impedance at 1 kHz to 10.305 Ohm (limit 10; unsplit 9.313) at
+*        ff / ss R / 125 C / 3.0 V (g1-test-decks 9a1f520c); 40u keeps every ac corner within unsplit + 0.2 Ohm
+*        (scripts/sim_zout_split.py, verification/sim/results/zout_xps.md). Own layout cell d2s_pps (l2-output-pad).
 * Includes: units.spice ../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice
 .subckt d2s_sp2k core vdd vss pad
 XR0 pad core vss ppolyf_u_1k_6p0 r_width=2u r_length=4u
@@ -65,5 +68,5 @@ XPIP en_bdp en_hvd DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
 XPIN en_bdp en_hvd DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
 XPDH1 en_hvd en_hvd pdh DVSS nfet_06v0 w=0.5u l=30u nf=1
 XPDH2 pdh en_hvd DVSS DVSS nfet_06v0 w=0.5u l=30u nf=1
-XPS a en_bdp ag DVDD pfet_06v0 w=8u l=0.7u nf=1
+XPS a en_bdp ag DVDD pfet_06v0 w=40u l=0.7u nf=5
 .ends gf180mcu_IOPadDiff2Single
