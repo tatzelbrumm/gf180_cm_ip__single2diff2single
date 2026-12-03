@@ -28,4 +28,4 @@ Owner, 2026-12-03 ~01:35 UTC (migration 67245e31):
 - All nine cells have a single-contact-row guard ring (0.38 um); see `RING.md`, LU.3 checked.
 - New cell `nmirror_tree_rb` (owner decision 3: SF separate from NI; coordinator 2026-12-03): the `bias_tree_rb` tree
   of g2-slot 11839d6e without SF; l2-slot places SF as a single transistor. `nmirror_rb_slot` is retired once
-  `nmirror_tree_rb` is accepted.
+  `nmirror_tree_rb` is accepted. Accepted at 6a567e6a; `nmirror_rb_slot` retired (`../RETIRED.md`).

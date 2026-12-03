@@ -427,6 +427,8 @@
   "E": true,
   "W": true
  },
+ "tap_strips": [],
+ "merged_channels": {},
  "meta": {
   "kind": "nmirror",
   "legs": {

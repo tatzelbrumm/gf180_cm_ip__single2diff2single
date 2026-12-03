@@ -29,12 +29,12 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: nsink_s2d_pad                   |Circuit 2: nsink_s2d_pad                   
 -------------------------------------------|-------------------------------------------
-vss                                        |vss                                        
-vbn                                        |vbn                                        
 x                                          |x                                          
 y                                          |y                                          
 xc                                         |xc                                         
 yc                                         |yc                                         
+vbn                                        |vbn                                        
+vss                                        |vss                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nsink_s2d_pad and nsink_s2d_pad are equivalent.

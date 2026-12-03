@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 01:49
+* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 02:22
 
 .SUBCKT nfold_rb_slot vbnc vdd vref vss
 M$1 vdd vbnc vref vss nfet_06v0 L=2U W=40U AS=19.2P AD=19.2P PS=83.84U PD=83.84U

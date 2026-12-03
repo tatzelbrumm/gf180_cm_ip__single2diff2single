@@ -199,6 +199,8 @@
   "E": true,
   "W": true
  },
+ "tap_strips": [],
+ "merged_channels": {},
  "meta": {
   "kind": "strips",
   "pattern": [

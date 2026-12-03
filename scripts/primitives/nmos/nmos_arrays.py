@@ -306,7 +306,7 @@ def nsink_d2s_pad(**k):
     4 legs each, on a 3 x 3 grid of legs (one dummy leg in the centre) placed by search: SX and SY both
     centred. Width under 70 um."""
     args = dict(legs=dict(SX=4, SY=4), drains=dict(SX="x", SY="y"), gate="vbn", w=4.5, l=6.0, grid=(3, 3),
-                taps_after=[0])     # P+ tap strip after row 0: LU.3 / LU.7 with the one-row ring (owner, 2026-12-03)
+                taps_after=[1])     # P+ tap strip as the vss track of the merged channel of rows 1 / 2 (LU.3 / LU.7)
     args.update(k)
     return nmirror(name="nsink_d2s_pad", rows=3, **args)
 
@@ -435,8 +435,9 @@ def nsink_s2d_pad(rows=3, cols=6, name="nsink_s2d_pad", **k):
                    pairs=[("X", "Y", 40.0), ("P", "Q", 4.0)])
     rws = [finger_row(q, devs, dummy_gate="vbn") for q in grid]          # grid rows are physical (west to east)
     # P+ substrate tap strips between rows (owner, 2026-12-03, "tap strip"): LU.3 (MV 15 um) with margin and the
-    # LU.7 guideline (tap contacts / gate area > 3 %) with the one-row ring; placed symmetrically about the centre
-    k.setdefault("taps_after", {3: [0, 1], 6: [0, 1, 3, 4], 9: [0, 1, 3, 4, 6, 7]}.get(rows, []))
+    # LU.7 guideline (tap contacts / gate area > 3 %) with the one-row ring. After an odd row the strip is the vss
+    # track of the merged S/D channel (no extra height); after an even row it sits between the gate heads.
+    k.setdefault("taps_after", {3: [0, 1], 6: [0, 1, 2, 3, 4], 9: [0, 1, 3, 4, 5, 6, 7]}.get(rows, []))
     spec = ArraySpec(name=name, rows=rws, w=6.0, l=6.0, polarity="n", ring_net="vss", **k)
     spec.meta = dict(kind="cc_grid", pattern=["".join(q) for q in grid],
                      legend=dict(SX="X", SY="Y", SXC="P", SYC="Q", BN="B"),
@@ -826,7 +827,6 @@ RELAYOUT = {
     "oa_npair_slot": oa_npair_slot_line,
     "oa_triode_slot": oa_triode_slot_line,
     "nmirror_bd_slot": nmirror_bd_slot_line,
-    "nmirror_rb_slot": nmirror_rb_slot_line,
     "nfold_rb_slot": nfold_rb_slot_line,
     "ncasc_d2s_pad": ncasc_d2s_pad_line,
     "ncasc_s2d_pad": ncasc_s2d_pad_line,
@@ -835,3 +835,6 @@ RELAYOUT = {
 }
 PRIMITIVES.update(RELAYOUT)
 PRIMITIVES.pop("bg_npair_slot_r90", None)
+# Retired (coordinator, 2026-12-03: nmirror_tree_rb accepted, 6a567e6a): nmirror_rb_slot (NI, NBP and SF on one line).
+# Its generator functions stay above; its files stay in macros/nmos_primitives, marked in RETIRED.md.
+PRIMITIVES.pop("nmirror_rb_slot", None)
