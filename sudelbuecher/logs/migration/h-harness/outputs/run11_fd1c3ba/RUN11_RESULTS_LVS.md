@@ -33,3 +33,25 @@ without `DVDD` (`netlist/layout/gf180mcu_ocd_chipalooza.spice:1611, 1730`) [O, n
 
 Same result and the same counts at every level as A (top 720 / 1892 vs 663 / 1987, padframe 244 / 284 vs 187 / 250):
 reading the pads' spice adds definitions that no reference instance uses (defect 6). **Not comparable either.**
+
+## The missing DVDD port of our extracted pads (coordinator's question, 30 min time box)
+
+1. Ports. Extracted chip netlist (`netlist/layout/gf180mcu_ocd_chipalooza.spice`): `gf180mcu_ocd_io__asig_5p0 DVSS DVDD
+   ASIG5V VDD VSS` (line 320); ours `gf180mcu_IOPadSingle2Diff DVSS VDD VSS pad outn outp vref vbp vcm x y` (1611),
+   `gf180mcu_IOPadDiff2Single DVSS VDD VSS pad en_hvd vfb vabp a vcn2 b vabn` (1730): no DVDD. Inside them the PMOS
+   n-wells and the output PMOS sources sit on the net named `VSS` (input pad: 60 of 76 PMOS bulks), i.e. in this
+   extraction DVDD and VSS are one net.
+2. Chip top. Every pad rail, ours and the PDK pads' alike, is extracted as `VSUBS` at the padframe level (e.g. line 1935
+   `Xpad_s15_an_1 VSUBS VSUBS s15_an[1] VSUBS VSUBS`), so names cannot separate the rails there. Geometry instead
+   (`rail_abutment_probe.txt`, final chip GDS): every rail label of both pads (DVDD 12, DVSS 10, VDD 2, VSS 2) sits on
+   Metal5 that is one polygon with the Metal5 just outside both pad edges (pad-local x -1 and 76), i.e. continuous into
+   the neighbouring cells; and DVDD, DVSS, VDD, VSS are four separate Metal5 polygons. **DVDD is not floating and not
+   merged with a neighbour or VSS in the layout.**
+3. Where the merge comes from: the flattened views `magic/custom_io/<pad>.mag` that the harness's `setup_custom.sh`
+   writes (flatten + `lef read` + `readspice`). Extracted on their own they already lack DVDD (`dvdd_probe/flat_*.spice`),
+   while the hierarchical view GDS of the same pad extracts with all four (`... VDD VSS DVSS DVDD`, view LVS). The
+   flattened views carry the LEF pins as labels; some are 72 um wide Metal5 strips (e.g. `VSS` at y 321.265..321.695,
+   x 0..72.085, from our LEF), which can attach a rail name to the wrong net [I: the exact label not isolated in the time
+   box]. Not a layout fault; it affects only extraction / LVS in this flow.
+4. Bond pads: the extracted pad nets are `s16_an[0]` at `pad_s16_an_0` and `s16_an[1]` at `pad_s16_an_1` (lines 2536,
+   2567): the layout is right; only the reference verilog's `.PAD()` is shifted (defect 6).

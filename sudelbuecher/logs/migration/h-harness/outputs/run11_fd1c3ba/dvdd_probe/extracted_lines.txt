@@ -1,0 +1,10 @@
+.subckt gf180mcu_ocd_io__asig_5p0 DVSS DVDD ASIG5V VDD VSS
+.subckt gf180mcu_IOPadSingle2Diff DVSS VDD VSS pad outn outp vref vbp vcm x y
+.subckt gf180mcu_IOPadDiff2Single DVSS VDD VSS pad en_hvd vfb vabp a vcn2 b vabn
+Xpad_s15_an_1 VSUBS VSUBS s15_an[1] VSUBS VSUBS gf180mcu_ocd_io__asig_5p0
+Xpad_vdd5v0_2 VSUBS VSUBS VSUBS VSUBS VSUBS gf180mcu_ocd_io__dvdd
+Xpad_s17_an_0 VSUBS VSUBS s17_an[0] VSUBS VSUBS gf180mcu_ocd_io__asig_5p0
+Xpad_s16_an_0 VSUBS VSUBS VSUBS s16_an[0] pad_s16_an_0/outn pad_s16_an_0/outp pad_s16_an_0/vref
++ pad_s16_an_0/vbp pad_s16_an_0/vcm pad_s16_an_0/x pad_s16_an_0/y gf180mcu_IOPadSingle2Diff
+Xpad_s16_an_1 VSUBS VSUBS VSUBS s16_an[1] pad_s16_an_1/en_hvd pad_s16_an_1/vfb pad_s16_an_1/vabp
++ pad_s16_an_1/a pad_s16_an_1/vcn2 pad_s16_an_1/b pad_s16_an_1/vabn gf180mcu_IOPadDiff2Single
