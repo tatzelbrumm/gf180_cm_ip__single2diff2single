@@ -98,6 +98,8 @@ GLUE_COST = {0: (3.0, 3.0), 1: (1.0, 1.8), 2: (1.8, 1.0)}    # (horizontal, vert
 ORIENT = {"R0": (0, False), "R90": (1, False), "R180": (2, False), "R270": (3, False), "MX": (0, True),
           "MY": (2, True)}
 KEEPOUT = []      # (layer 0..2, x1, y1, x2, y2) in the box frame: grid nodes blocked for every net (room kept free)
+FIXED_M3 = []     # glue mode: (x1, y1, x2, y2) in the box frame, foreign Metal3 (e.g. the harness wrapper's strips over
+#                   the slot): an obstacle like a cell's Metal3 (grid nodes and every pin access keep the Metal3 space)
 WIDTH_FIX = False    # per-net Euclidean width patch (PDK deck M1.1 / M2.1 / M3.1); phase 3 blocks set it
 MIN_W = {0: 0.23, 1: 0.28, 2: 0.28}
 M2_PIN_JOG = False   # glue mode: also offer a Metal2 pin an access on Metal2 (no Via2 / Metal3); phase 3 blocks set it
@@ -216,7 +218,10 @@ def build(out_gds, report, first=()):
                 for lay, poly in lst:
                     if lay == (42, 0):
                         pin3.insert(poly)
-        fixed[2] = db.Region(top.begin_shapes_rec(L["M3"])).merged()
+        fixed[2] = db.Region(top.begin_shapes_rec(L["M3"]))
+        for x1, y1, x2, y2 in FIXED_M3:
+            fixed[2].insert(db.Box(um(x1), um(y1), um(x2), um(y2)))
+        fixed[2].merge()
         fixed_v2 = db.Region(top.begin_shapes_rec(L["V2"]))
         fv2s = fixed_v2.sized(um(0.26))
         g.block_region(2, fixed[2] - pin3, -1)

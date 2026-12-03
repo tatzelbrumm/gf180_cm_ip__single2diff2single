@@ -1,13 +1,13 @@
 * NGSPICE file created from slot_16.ext - technology: gf180mcuD
 
-.subckt slot_16 s16_an_0_outn s16_an_0_outp s16_an_0_vref s16_an_0_vbp s16_an_0_vcm
-+ s16_an_0_x s16_an_0_y s16_an_1_vinp s16_an_1_vinn s16_an_1_iref s16_an_1_en_3v3
-+ s16_an_1_en_3v3_b analog_bus3 analog_bus2 analog_bus1 analog_bus0 vbias ibias0 ibias1
-+ dig_out[0] dig_out[1] dig_out[2] dig_out[3] dig_out[4] dig_out[5] dig_out[6] dig_out[7]
-+ dig_out[8] dig_out[9] dig_out[10] dig_out[11] dig_in[0] dig_in[1] dig_in[2] dig_in[3]
-+ dig_in[4] dig_in[5] dig_in[6] dig_in[7] dig_in[8] dig_in[9] dig_in[10] dig_in[11]
-+ dig_in[12] dig_in[13] dig_in[14] dig_in[15] dig_in[16] dig_in[17] dig_in[18] dig_in[19]
-+ dig_in[20] dig_in[21] dig_in[22] dig_in[23] reset enable clk vdd_3v3 vss_5v0 vdd_5v0
+.subckt slot_16 s16_an_1_vinp s16_an_1_vinn s16_an_1_iref s16_an_1_en_3v3 s16_an_1_en_3v3_b
++ s16_an_0_outn s16_an_0_outp s16_an_0_vref s16_an_0_vbp s16_an_0_vcm s16_an_0_x s16_an_0_y
++ analog_bus3 analog_bus2 analog_bus1 analog_bus0 vbias ibias0 ibias1 dig_out[0] dig_out[1]
++ dig_out[2] dig_out[3] dig_out[4] dig_out[5] dig_out[6] dig_out[7] dig_out[8] dig_out[9]
++ dig_out[10] dig_out[11] dig_in[0] dig_in[1] dig_in[2] dig_in[3] dig_in[4] dig_in[5]
++ dig_in[6] dig_in[7] dig_in[8] dig_in[9] dig_in[10] dig_in[11] dig_in[12] dig_in[13]
++ dig_in[14] dig_in[15] dig_in[16] dig_in[17] dig_in[18] dig_in[19] dig_in[20] dig_in[21]
++ dig_in[22] dig_in[23] reset enable clk vdd_3v3 vss_5v0 vdd_5v0
 X0 s16_an_0_vbp a_2012_47080# vss_5v0 vss_5v0 nfet_06v0 ad=0.45p pd=2.1u as=0.45p ps=2.1u w=1.5u l=6u
 X1 vss_5v0 s16_ctrl_0.s16_mode_0.std_nor2_2_0.A s16_ctrl_0.s16_mode_0.bd vss_5v0 nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
 X2 vdd_5v0 bias_dist_pd_0.vpg_oa bias_dist_pd_0.pmos_dist_oa_mirror_0.co1 vdd_5v0 pfet_06v0 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u

@@ -22,9 +22,9 @@ input pad split; the l2s_rbus dummies on the sheet). Floorplan and its reasons: 
 Router of the blocks (`s16_core.py` glue mode, Metal1 to Metal3, 0.7 um grid) over the whole slot, A* limit raised to
 4000000 expansions (the harness pins' nets detour through the bottom corridor). A keep-out over x 380 .. 1190 above
 y 14 keeps the routing in a corridor along the bottom edge. Wrapper pins: Metal2 stubs over the input pad's seven
-core-edge pins (x 0 .. 4.2, abutting s2d_slot's west pins; vref 0 .. 2.8 into the lane), the output pad's Metal3 pins
-reached directly, the east harness pins (0.58 um apart) through a staggered fan-in (`p3_fane`). Routing metal: Metal1
-143 um2, Metal2 6604 um2, Metal3 207 um2.
+core-edge pins (x 0 .. 4.2, abutting s2d_slot's west pins; vref 0 .. 2.8 into the lane), the output pad's pins
+(Metal2, the wrapper's pin boxes) reached directly, the east harness pins (0.58 um apart) through a staggered fan-in
+(`p3_fane`). Routing metal: Metal1 150 um2, Metal2 6608 um2, Metal3 187 um2.
 
 Supplies: every supply port of a block is routed (as its own net, e.g. `vdd_5v0~XR`) to a tap beside it (Metal3 pad,
 four Via3, Metal4 pad); Metal4 drops (1 um) join the taps to Metal5 trunks along the top edge (vss_5v0 y 391 .. 399,
@@ -32,6 +32,23 @@ vdd_5v0 y 379 .. 387 with a riser to its pin) and the bottom edge (vdd_3v3 y 9 .
 by a short trunk to its pin (y 116 .. 124); Via4 columns where a drop meets its trunk. Different supplies' Metal4 stay
 at least 0.3 um apart (checked when drawn). The owner allows supply routing above Metal3; the blocks use Metal1 to
 Metal3 only.
+
+### The harness strips over the west edge
+
+The harness wrapper (`slot16_wrapper`, `chipalooza_frame`) draws one Metal3 strip per analog pin inside the slot's
+west edge, each one net in the chip: `s16_an[0]` x 0.24 .. 4.24, y 272.695 .. 317.015 and `s16_an[1]` x 0.24 .. 4.24,
+y 102.695 .. 147.015 (slot frame). Until 3 Dec the slot had Metal3 and Via2 there (router accesses to the input pad
+stubs, the output pad's six pins on Metal3), so in the chip all seven input pad nets were one net, and all six output
+pad nets another (found by h-harness's test build of 912d235b). Now the router treats both strips, from x 0 and
+0.02 um larger each way, as fixed Metal3 (`s16_core.FIXED_M3`): grid nodes and every pin access keep the
+Metal3 space to them, so the pad nets stay on Metal1 / Metal2 there and go up to Metal3 only east of x
+4.52. The output pad pins are Metal2 (also the rule for d2s_slot's pins after the split).
+
+Checked on every run (`strip_check`, `strip_probe`; `macros/slot_16/verification/layout/strip_probe/`):
+
+- slot Metal3 and Via2 (flat) AND the strips grown by 0.28 um, and by 0.30 um: empty
+- chip-level probe, the strips inserted into a copy of slot_16: KLayout LVS match; the labels' metal nets
+  unchanged; the strips' nets carry no slot label; input pad: 7 labels on 7 nets; output pad: 6 labels on 6 nets
 
 ## Checks
 
@@ -42,6 +59,7 @@ Metal3 only.
 | ports (each reference port a layout pin) | ok (39 ports; joined pins s16_an_0_vcm,s16_an_1_vref, vss_3v3,vss_5v0) |
 | negative LVS (MPDV W doubled in the reference) | fails as expected |
 | Magic DRC / netgen | 0 / match |
+| harness strips: slot Metal3 / Via2 within 0.28 um; probe with the strips inserted | none; ok |
 | input pad stubs over the pad pins (x 0 .. 0.24, whole height) | outn ok, outp ok, vref ok, vbp ok, vcm ok, x ok, y ok |
 
 ### Joined nets
@@ -157,14 +175,14 @@ Latch-up (`lu_check.py --per-well`, whole slot):
 
 ## Free area
 
-Every shape on every layer grown by 1 um: 107768 um2 used, 418136 um2 free
+Every shape on every layer grown by 1 um: 107932 um2 used, 417972 um2 free
 (79.5 %). Largest free rectangles (disjoint):
 
 | # | from, to (um) | size (um) | area (um2) |
 | --- | --- | --- | --- |
 | 1 | 380.5, 18.0 to 1189.5, 378.0 | 809.0 x 360.0 | 291240 |
 | 2 | 0.0, 400.0 to 1274.5, 412.5 | 1274.5 x 12.5 | 15931 |
-| 3 | 0.0, 0.0 to 132.0, 115.0 | 132.0 x 115.0 | 15180 |
+| 3 | 0.0, 0.0 to 119.5, 115.5 | 119.5 x 115.5 | 13802 |
 | 4 | 1193.0, 208.5 to 1258.0, 378.0 | 65.0 x 169.5 | 11018 |
 | 5 | 291.0, 220.5 to 351.0, 378.0 | 60.0 x 157.5 | 9450 |
 | 6 | 219.5, 246.5 to 270.5, 378.0 | 51.0 x 131.5 | 6706 |

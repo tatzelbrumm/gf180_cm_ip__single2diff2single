@@ -292,3 +292,12 @@ partition proposal (`PARTITION_75UM.md`, due 13:30) and l2-slot reports the slot
 coordinator's acceptance g2-output-pad draws the sheets (equivalence to the unsplit pad), then l2-output-pad lays out
 pad part and `d2s_slot`, l2-slot places and routes, g1-test-decks runs the `d2s_sys` deck, h-harness regenerates views.
 Deadline for the layout: 4 Dec 12:00 UTC.
+
+**2026-12-03 11:50 UTC. Blocking finding (h-harness test build, confirmed by the coordinator).** Tim's frame and
+`slot16_wrapper.gds` (harness `main`) carry one Metal3 strip per analog pin inside the slot's west edge: slot x 0.24 to
+4.24, y 272.695 to 317.015 (`s16_an[0]`) and y 102.695 to 147.015 (`s16_an[1]`). In the chip each strip shorts the
+slot Metal3 it touches: today 7 shapes on the 7 input-pad nets (all become one net) and 12 shapes on the output pad
+pin nets, all in l2-slot's cells `slot_16` / `p3_pinw1`. Fix in the slot only (the frame is Tim's): no Metal3 / Via2
+in the strips plus spacing, pad nets in on Metal2. l2-slot fixes and adds the check; h-harness reruns the test build;
+the d2s_slot pins follow the same rule. Evidence: `sudel_buecher`,
+`sudelbuecher/logs/migration/h-harness/outputs/testbuild_912d235b/`.
