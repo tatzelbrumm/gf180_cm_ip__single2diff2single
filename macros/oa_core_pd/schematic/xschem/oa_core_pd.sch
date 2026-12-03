@@ -7,21 +7,18 @@ F {}
 E {}
 P 10 5 100 -1070 350 -1070 350 -115 100 -115 100 -1070 {dash=6}
 P 10 5 370 -1070 860 -1070 860 -115 370 -115 370 -1070 {dash=6}
-P 10 5 125 -465 215 -465 215 -355 125 -355 125 -465 {dash=6}
-P 10 5 260 -965 344 -965 344 -875 260 -875 260 -965 {dash=6}
-P 10 5 160 -800 270 -800 270 -640 160 -640 160 -800 {dash=6}
 T {[S] start-up} 125 -1090 0 0 0.3 0.3 {layer=10}
 T {[C] Oguey-Aebischer core} 375 -1090 0 0 0.3 0.3 {layer=10}
-T {[E] enable} 125 -490 0 0 0.3 0.3 {layer=10}
-T {[E] enable} 265 -990 0 0 0.3 0.3 {layer=10}
+T {[E] enable} 125 -500 0 0 0.3 0.3 {layer=10}
+T {[E] enable} 265 -1025 0 0 0.3 0.3 {layer=10}
 T {oa_core_pd (gf180mcuD, 6 V devices): Oguey-Aebischer reference core, about 5 uA; vpg / vpc are the gate lines of its} 60 -1220 0 0 0.3 0.3 {}
 T {PMOS mirror and cascode, which bias_dist_pd copies into the reference legs (the IHP output leg PO / POC moved there).} 60 -1194 0 0 0.3 0.3 {}
 T {en / en_b: enable from s16_ctrl (vdd_5v0 levels). Disabled: MS1A / MS1B off, SKS pulls ks to vss, SVPG pulls vpg to vdd: core off.} 60 -1168 0 0 0.3 0.3 {}
 T {Ported from the hand-drawn IHP sheet (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, claude/c4-replica-bias)} 60 -1142 0 0 0.3 0.3 {}
 T {by scripts/g2slot/port_sheets.py: same placement and wiring, gf180 devices and sizes from macros/oa_core_pd/netlist/source/oa_core_pd.spice. Layout dummies: frame [D].} 60 -1116 0 0 0.3 0.3 {}
-T {MS1 = 2 x 0.5 / 50 um in series [S1]} 126 -870 0 0 0.2 0.2 {}
-T {[S1] start-up MS1 (MS1A, MS1B)} 145 -850 0 0 0.3 0.3 {layer=10}
-T {2 x pfet_06v0 0.5 / 50 um, vdd to ks, gates en_b} 145 -828 0 0 0.2 0.2 {layer=10}
+T {MS1 = 2 x 0.5 / 50 um in series [S1]} -54 -895 0 0 0.2 0.2 {}
+T {[S1] start-up MS1 (MS1A, MS1B)} -35 -875 0 0 0.3 0.3 {layer=10}
+T {2 x pfet_06v0 0.5 / 50 um, vdd to ks, gates en_b} -35 -853 0 0 0.2 0.2 {layer=10}
 N 220 -100 300 -100 {lab=vss}
 N 220 -560 220 -450 {lab=ks}
 N 220 -450 220 -230 {lab=ks}
