@@ -8,7 +8,7 @@ Session `session_01XU3KH8goWzmPrLvQxZr794`, Claude (configured model `not stated
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 12:50; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 12:58; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -17141,3 +17141,311 @@ Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i 
 </details>
 
 *[Set task 16 to completed.]*
+
+I've written the split proposal for the output pad and sent it to the coordinator well before the 13:30 UTC deadline. It's on `claude/l2-output-pad` at 21abc351 and merges into `migration` without conflicts. No layout has been made; that waits for the coordinator's go.
+
+The coordinator asked for cut G, which crosses 6 nets. I'm proposing a 7-net version instead. Cut G fails when the slot's 5 V supply is switched off while the pad ring stays up: on the slot side, the line to the output PMOS gates is a PMOS drain whose well sits on the switched-off supply. That pulls the gates down, and the disabled pad drives its pin.
+
+All numbers come from a new script that regroups the existing schematic netlist into the two parts. They are typical corner at 27 °C only: no corners, no extraction, and no temperature difference between pad and slot yet.
+
+**Disabled pad with the slot's 5 V off** (the unpowered slot modelled as a resistor; current the pad sources into 0 V through 1 kΩ):
+
+| Cut | 10 kΩ load, 5.5 V | 1 kΩ load, 5.5 V | 1 kΩ load, 3.0 V |
+| --- | --- | --- | --- |
+| G (6 nets) | 0.72 mA | 5.1 mA | 0.12 mA |
+| G + class-AB control in the pad (7 nets) | 0.02 µA | 2.5 µA | 64 µA |
+| same, plus a pass switch on the gate line (proposed) | 0 | 0 | 0 |
+
+The slot's real load when its supply is off is unknown; l2-slot or g2-slot needs to give a number.
+
+**What the proposal contains:**
+- **Pad part** (`gf180mcu_IOPadDiff2Single`, about 2230 µm² on the standard 75 µm pad), with the ESD/resistor block in its standard position:
+  - the output stage and the Miller capacitors;
+  - the output-gate clamps;
+  - the class-AB control and its replica halves;
+  - five new devices: a local enable inverter, a pull-down on the enable line, and an 8/0.7 µm pass switch on the output PMOS gate line.
+- **Slot part** (`d2s_slot`, about 14900 µm² of cells, roughly 20000–26000 µm² routed). I suggested a box behind the output pad; l2-slot has to confirm it.
+- **Wrapper** `d2s_sys` for the decks, with today's 11 pins.
+- **The 7 crossing nets**, in pad order x 20 to 50: `en_hvd vfb vabp a vcn2 b vabn`. The two high-impedance gate lines `a` and `b` each sit between quiet DC lines, and the only switching line is at the far end.
+
+**Enabled behaviour:**
+- **Equivalence:** gain, phase margin and bandwidth match the unsplit netlist in every cut.
+- **Pass switch cost:** 0.1–0.5° of phase margin, and no loss of output swing.
+- **Line length:** with 250 µm to 2 mm lines between the parts, phase margin stays at 74° or more with no peaking.
+- **Quiescent current:** in the 7-net cut it doesn't move with line resistance. In cut G it rises 1.4 % at 250 µm, 5.5 % at 1 mm and 11 % at 2 mm.
+
+**Costs and open risks:**
+- **Short-circuit current:** 34–117 mA against the pad's 10 mA rating. This is unchanged by the split and already open for the owner; the normal 1 kΩ load stays at or below 4.5 mA.
+- **Divided cells:** four existing cells must be split between pad and slot (`classab_tubs`, `nab_d2s_pad`, `psw3`, `nmisc3`).
+- **Enable shifter on gated supplies:** it moves onto the slot's switched supplies. If the slot's 3.3 V drops while enabled, it latches "enabled"; the owner's existing power-sequencing rule covers this case.
+
+The run log, results and chat log export are on `sudel_buecher` (2f6b5498).
+
+Files are in `docs/migration/l2-output-pad/`:
+- PARTITION_75UM.md
+- results/split_cut_tt.txt
+
+Script: `scripts/l2_output_pad/sim_split_cut.py`
+
+## Turn 61 — 2026-12-03 12:50
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>3 unread notifications (message from another Claude session: 3)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (35 lines of output).]*
+
+*[Add the no-added-devices G7 variant to the script (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/sim_split_cut.py'
+t=open(p).read()
+old='''    "GABS": ["en_hvd", "ana", "vabp", "a", "vcn2", "b", "vabn"],
+}'''
+new='''    "GABS": ["en_hvd", "ana", "vabp", "a", "vcn2", "b", "vabn"],
+    # cut G with en_bd crossing instead of the local inverter and pull-down: no added devices
+    "G7": ["en_hvd", "en_bd", "ana", "dabp", "a", "dabn", "b"],
+}'''
+assert old in t; t=t.replace(old,new)
+t=t.replace('''PAD_EXTRA = {"G": [], ''','''PAD_EXTRA = {"G": [], "G7": [], ''')
+old='''        "XED en_b vbp %s en_bd vdd vss en_delay" % sn("en_hvd"),
+        "Xd vdd vss vinp vinn vref %s %s %s %s %s vbp vbn vbpc vbnc %s %s %s en_hv en_b %s en_bd d2s_amp_slot" % (
+            sn("ana"), sn("a"), sn("b"), sn("dabp"), sn("dabn"), sn("vabp"), sn("vabn"), sn("vcn2"), sn("en_hvd")),'''
+new='''        "XED en_b vbp %s %s vdd vss en_delay" % (sn("en_hvd"), sn("en_bd")),
+        "Xd vdd vss vinp vinn vref %s %s %s %s %s vbp vbn vbpc vbnc %s %s %s en_hv en_b %s %s d2s_amp_slot" % (
+            sn("ana"), sn("a"), sn("b"), sn("dabp"), sn("dabn"), sn("vabp"), sn("vabn"), sn("vcn2"), sn("en_hvd"),
+            sn("en_bd")),'''
+assert old in t; t=t.replace(old,new)
+old='''           "XSA a en_hvd DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1", "XSB b en_bdp DVSS DVSS nfet_06v0 w=2u l=0.7u nf=1",
+           "* local inverter (en_bdp = not en_hvd) and weak pull-down on en_hvd (as XPDE1 / XPDE2): slot dead = clamped",
+           "XPIP en_bdp en_hvd DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1",
+           "XPIN en_bdp en_hvd DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1",
+           "XPDH1 en_hvd en_hvd pdh DVSS nfet_06v0 w=0.5u l=50u nf=1",
+           "XPDH2 pdh en_hvd DVSS DVSS nfet_06v0 w=0.5u l=50u nf=1"]'''
+new='''           "XSA a en_hvd DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1"]
+    if cut == "G7":
+        pad += ["XSB b en_bd DVSS DVSS nfet_06v0 w=2u l=0.7u nf=1"]
+    else:
+        pad += ["XSB b en_bdp DVSS DVSS nfet_06v0 w=2u l=0.7u nf=1",
+                "* local inverter (en_bdp = not en_hvd) and weak pull-down on en_hvd (as XPDE1 / XPDE2): slot dead = clamped",
+                "XPIP en_bdp en_hvd DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1",
+                "XPIN en_bdp en_hvd DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1",
+                "XPDH1 en_hvd en_hvd pdh DVSS nfet_06v0 w=0.5u l=50u nf=1",
+                "XPDH2 pdh en_hvd DVSS DVSS nfet_06v0 w=0.5u l=50u nf=1"]'''
+assert old in t; t=t.replace(old,new)
+t=t.replace('''  GABS as GAB plus a PMOS pass switch XPS (8 / 0.7 um, gate en_bdp) between the crossing net a and the OP gates ag
+''','''  GABS as GAB plus a PMOS pass switch XPS (8 / 0.7 um, gate en_bdp) between the crossing net a and the OP gates ag
+  G7   cut G without added devices: en_bd crosses instead of the local inverter, no pull-down on en_hvd;
+       crossing: en_hvd en_bd vfb(ana) dabp a dabn b (7)
+''')
+open(p,'w').write(t)
+EOF
+python3 - <<'EOF'
+import sys,os
+sys.path.insert(0,'scripts/l2_output_pad')
+import sim_split_cut as C
+d=C.make('G7'); t=open(os.path.join(d,'gf180mcu_IOPadDiff2Single.spice')).read()
+i=t.index('.subckt d2s_slot'); print(t[i:t.index('.subckt gf180mcu_IOPadDiff2Single',i)][-1500:])
+for c in ('G','GAB','GABS'):
+    C.make(c)
+print('ok')
+EOF
+```
+
+</details>
+
+*[Run G7 simulations; check migration for new commits (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split; S=scripts/l2_output_pad/sim_split_cut.py
+(python3 $S --sec 1 --cut G7 --rows > $D/G7_1.txt 2>&1 &)
+(python3 $S --sec 2 --cut G7 --rows > $D/G7_2.txt 2>&1 &)
+(python3 $S --sec 3 --cut G7 --rows > $D/G7_3.txt 2>&1 &)
+(python3 $S --sec 5 --cut G7 --rows > $D/G7_5.txt 2>&1 &)
+date -u +%H:%M:%S; sed -n 1,40p docs/migration/l2-input-pad/SPLIT_PROPOSAL.md | grep -n "Metal3\|4.24" ; git fetch -q origin migration; git log --oneline HEAD..origin/migration | head
+```
+
+</details>
+
+*[Read the Metal3 strip finding on migration (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show 8d3b59bf -- docs/migration/coordinator/STATUS.md | sed -n 1,60p | grep "^+" | head -30
+```
+
+</details>
+
+*[Check G7 results so far (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split; cat $D/G7_1.txt $D/G7_3.txt $D/G7_2.txt $D/G7_5.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Wait for G7 line results (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+until [ $(grep -c "^| G7" /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split/G7_2.txt) -ge 6 ] || ! pgrep -f "sec 2 --cut G7" >/dev/null; do sleep 5; done; D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split; cat $D/G7_1.txt $D/G7_2.txt; date -u +%H:%M:%S
+```
+
+</details>
+
+All G7 results are in. Rewriting the proposal per the rulings:
+
+*[Wrote PARTITION_75UM.md (in the cloud container; error).]*
+
+*[Check whether the doc changed since commit (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short && git diff --stat
+```
+
+</details>
+
+*[Read PARTITION_75UM.md (in the cloud container; 3 lines of output).  
+Wrote PARTITION_75UM.md (in the cloud container; 1 lines of output).]*
+
+*[Fix PM statement; rebuild results file with G7 rows (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-output-pad/PARTITION_75UM.md'
+t=open(p).read()
+old="back-powers the slot, for both loads and both supplies. In the normal case it is the same as G7 to within 0.3 deg of\n  phase margin."
+new="back-powers the slot, for both loads and both supplies. In the normal case its phase margin is within 0.1 deg of G7's\n  without lines, and 0.2-1.0 deg lower with lines of 250 um to 2 mm."
+assert old in t; t=t.replace(old,new)
+open(p,'w').write(t)
+EOF
+D=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/split; O=docs/migration/l2-output-pad/results/split_cut_tt.txt
+{ sed 's/^# Output pad split: cuts G, G+AB (GAB) and G+AB with the pass switch (GABS)/# Output pad split: cuts G7 (proposed), G, G+AB (GAB) and G+AB with the pass switch (GABS)/' $D/A.txt; cat $D/G7_1.txt; echo; tail -n +5 $D/B.txt; grep "^| " $D/C.txt; grep "^| " $D/Dd.txt; cat $D/G7_2.txt; echo; sed -n '5,53p' $D/E.txt; cat $D/G7_3.txt; echo; sed -n '54,61p' $D/E.txt; echo "## 5. Headroom at DVDD = 3.0 V (vd -2.5 ... +2.5 V in 0.05 V steps, load 1 kOhm to vref = 1.0 V)"; echo; echo "| netlist | linear vd range (V, slope 0.5 +- 10 %) | pad range (V) |"; echo "| --- | --- | --- |"; cat $D/F.txt $D/G7_5.txt; echo; echo "(Run 2026-12-03 as parallel parts of the same script: --sec 1; --sec 2 --cut G / GAB / GABS; --sec 3,4; --sec 5; G7 added afterwards with --cut G7 for sections 1, 2, 3, 5.)"; } > $O
+grep -n "^## \|^| G7" $O | head -40; grep -c "^| " $O
+```
+
+</details>
+
+*[Check table continuity in results file (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 92,99p docs/migration/l2-output-pad/results/split_cut_tt.txt | cut -c1-60; sed -n 14,20p docs/migration/l2-output-pad/results/split_cut_tt.txt | cut -c1-60
+```
+
+</details>
+
+*[Join the G7 rows into the dead-slot table (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-output-pad/results/split_cut_tt.txt'
+L=open(p).read().split('\n')
+out=[]
+for i,l in enumerate(L):
+    if l=='' and i+1<len(L) and L[i+1].startswith('| G7 |') and i>0 and L[i-1].startswith('| '):
+        continue
+    out.append(l)
+open(p,'w').write('\n'.join(out))
+EOF
+sed -n 94,99p docs/migration/l2-output-pad/results/split_cut_tt.txt | cut -c1-40; git add -A docs/migration/l2-output-pad scripts/l2_output_pad/sim_split_cut.py && git status --short
+```
+
+</details>
+
+I'm committing revision 2 of the proposal, then I'll report it to the coordinator.
+
+*[Commit and push revision 2 (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-output-pad/SUMMARY.md'
+t=open(p).read()
+i=t.index('**Split proposal (2026-12-03'); j=t.index('No layout yet: it waits for the coordinator\'s go.')+len("No layout yet: it waits for the coordinator's go.")
+new='''**Split proposal (2026-12-03, owner: "for now, split the output pad"):** `PARTITION_75UM.md`, revision 2.
+- Proposed per the coordinator's rulings: cut G7. The pad part is the output stage, the Miller capacitors with their
+  2 kOhm stages, and SA / SB, on the standard 75 um `gf180_cm_io__asig_out`. No added devices.
+- 7 crossing nets: `en_hvd en_bd vfb dabp a dabn b`.
+- `d2s_slot` (about 15260 um2 of cells) in a 155 x 135 um box at slot (4.2, 2).
+- Fail-safe with the slot's 5 V off holds only under the rule "slot 5 V on whenever the ring is up". Simulated without
+  it, the disabled pad passes up to 5.4 mA. Option (c), G+AB with 5 added devices, holds without the rule.
+- Simulated by `scripts/l2_output_pad/sim_split_cut.py` → `results/split_cut_tt.txt`.
+- No layout yet: it waits for the coordinator's go.'''
+t=t[:i]+new+t[j:]
+open(p,'w').write(t)
+EOF
+git add docs/migration/l2-output-pad/SUMMARY.md && git commit -q -m "l2-output-pad: split proposal revision 2 (coordinator rulings 11:20-11:41): cut G7, no added devices
+
+Proposed per the rulings: cut G7. Pad part = output stage, Miller capacitors with their 2 kOhm stages, SA / SB; no
+added devices; 7 crossing nets en_hvd en_bd vfb dabp a dabn b at pad x 20..50 (slot y = 162.355 - pad x).
+d2s_slot 155 x 135 at slot (4.2, 2) (155 x 145 with l2s_pd moved); output stage stays in the pad; Tim's Metal3
+strip (slot x 0.24-4.24, y 102.7-147.0): Metal2 only there. Simulated (G7 added to sim_split_cut.py): exact in the
+normal case; with the slot's 5 V off the disabled pad passes up to 5.4 mA (b floats up with en_bd undriven,
+a sags through XPCR's junction), so G7 needs option (a) (rule) ; options (b) and (c) (revision 1's G+AB + XPS,
+5 added devices, 0 in all dead-slot cases) listed for the owner.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794" && for i in 1 2 3 4; do git push -q -u origin claude/l2-output-pad 2>&1 | tail -2 && break; sleep $((2**i)); done; git fetch -q origin claude/l2-output-pad migration; git log --oneline -1; git rev-parse --short origin/claude/l2-output-pad; git merge-tree --write-tree origin/migration HEAD >/dev/null && echo "merges cleanly into migration @ $(git rev-parse --short origin/migration)"; date -u +%H:%M:%S
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Log revision 2 and push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; L=sudelbuecher/logs/migration/l2-output-pad; R=/home/user/gf180_cm_ip__single2diff2single; cp $R/docs/migration/l2-output-pad/results/split_cut_tt.txt $L/; cat >> $L/RUNLOG.md <<'EOF'
+
+## 2026-12-03 11:50-11:58: split proposal revision 2 (coordinator inputs read late)
+
+- Three coordinator messages (11:20 l2-slot box; 11:20 rulings: up to 7 nets, prefer no added devices, en_bd crosses
+  if needed, no keepers, risk 4 with options (a) rule / (b) weak pull-up; 11:41 Tim's Metal3 strip at the slot's west
+  edge) were read only after 21abc351 had been reported.
+- Added cut G7 to `sim_split_cut.py`: cut G with en_bd crossing, no added devices. Results:
+  - normal case exact;
+  - lines: PM 76.0 / 75.5 / 75.0 deg;
+  - dead slot: the disabled pad passes 2.9 mA sunk at 3.0 V, and 0.72 mA sourced / 5.43 mA sunk at 5.5 V. `b`
+    floats up with en_bd undriven, and `a` sags through XPCR's junction.
+- PARTITION_75UM.md revision 2:
+  - G7 proposed per the rulings, valid under (a);
+  - options (b) and (c) (= revision 1's G+AB + XPS) listed for the owner;
+  - d2s_slot 155 x 135 at (4.2, 2), else 155 x 145;
+  - pins at slot y = 162.355 - pad x;
+  - Metal3 strip rule; the output stage stays in the pad.
+- Design branch f256b36f, reported to the coordinator.
+EOF
+J=$(ls -t /root/.claude/projects/*/*.jsonl | head -1); python3 -I sudelbuecher/chatlog/export_chatlog.py "$J" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -m "l2-output-pad: RUNLOG (split proposal revision 2, cut G7), results, chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794"; for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; git push -q origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((2**i)); done; git fetch -q origin sudel_buecher; git merge-base --is-ancestor HEAD origin/sudel_buecher && echo "notes pushed $(git rev-parse --short HEAD)"
+```
+
+</details>

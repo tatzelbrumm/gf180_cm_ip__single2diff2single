@@ -231,3 +231,21 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
 - Proposed: G+AB + XPS, 7 pins: en_hvd vfb vabp a vcn2 b vabn at pad x 20..50.
 - Design branch 21abc351, reported to the coordinator. Results file copied here: `split_cut_tt.txt`.
 - The headroom sweep (0.01 V steps) timed out at d2s_sim's 180 s; rerun at 0.05 V steps with the timeout raised.
+
+## 2026-12-03 11:50-11:58: split proposal revision 2 (coordinator inputs read late)
+
+- Three coordinator messages (11:20 l2-slot box; 11:20 rulings: up to 7 nets, prefer no added devices, en_bd crosses
+  if needed, no keepers, risk 4 with options (a) rule / (b) weak pull-up; 11:41 Tim's Metal3 strip at the slot's west
+  edge) were read only after 21abc351 had been reported.
+- Added cut G7 to `sim_split_cut.py`: cut G with en_bd crossing, no added devices. Results:
+  - normal case exact;
+  - lines: PM 76.0 / 75.5 / 75.0 deg;
+  - dead slot: the disabled pad passes 2.9 mA sunk at 3.0 V, and 0.72 mA sourced / 5.43 mA sunk at 5.5 V. `b`
+    floats up with en_bd undriven, and `a` sags through XPCR's junction.
+- PARTITION_75UM.md revision 2:
+  - G7 proposed per the rulings, valid under (a);
+  - options (b) and (c) (= revision 1's G+AB + XPS) listed for the owner;
+  - d2s_slot 155 x 135 at (4.2, 2), else 155 x 145;
+  - pins at slot y = 162.355 - pad x;
+  - Metal3 strip rule; the output stage stays in the pad.
+- Design branch f256b36f, reported to the coordinator.
