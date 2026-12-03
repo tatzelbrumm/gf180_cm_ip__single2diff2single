@@ -302,3 +302,24 @@ Compact settings:
 All six pass PDK KLayout DRC, PDK KLayout LVS, Magic DRC and netgen, and every negative test fails to match, as it
 should (83c92c8b). Table: `macros/nmos_primitives/verification/COMPACT.md`. Reported to the coordinator; renders
 sent to the owner.
+
+## 2026-12-03, about 01:27 to 01:45: compact forms adopted under the original names
+
+Owner decisions, relayed by the coordinator at 01:26:
+- **Dummies:** a dummy on a gate line takes the line's gate net, whichever is more compact, for all cells.
+- **DFLD removed:** `nfold_rb_slot` takes the `_c0` form.
+- **Compact forms:** they become `oa_npair_slot`, `nfold_rb_slot`, `ncasc_d2s_pad`, `ncasc_s2d_pad` and
+  `nab_d2s_pad`, with the same ports. The `_c` / `_c0` names and the first re-layout of these five are retired.
+
+Gate-net dummies made only `oa_npair_slot` smaller: with D = S = `vss` instead of `vres` the outer drain side needs
+no bus, which takes it to 59.17 x 17.02 um (1007 um2).
+
+Ports were compared with the pushed versions and with the netlists before the re-layout (b8700b04): the same nets.
+
+All nine gate-line cells were rerun: PDK KLayout DRC, PDK KLayout LVS, Magic DRC, netgen and the negative test
+pass, all read from the logs. XOR against the previous commit:
+- 0 for the four unchanged cells;
+- 0 for nfold / ncasc_d2s / ncasc_s2d / nab against their `_c` / `_c0` forms;
+- `oa_npair_slot` differs from `oa_npair_slot_c` in the dummy nets only.
+
+Pushed as 1a0459ac. The coordinator has the commit and the rerun command, and will accept by rerun and XOR.
