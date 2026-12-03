@@ -1077,3 +1077,17 @@ Largest moves vs unsplit, all Pass: peaking 10..300 pF max 2.885 -> 3.039 dB (li
 353.2 -> 363.5 uA. Clean worktree @ d5973f80, `run_deck.py ...IOPadDiff2Single.yaml --model design --tag cocheck -j 4
 -p ac_params ac_load_params`: all 13 rows identical to the committed results/design_d2ssys/summary.md.
 Closes the Zout_1k Fail of 9a1f520c. **ACCEPTED**, merged 22400431.
+
+## l2-output-pad 087b23cf (output pad split option (c): 75 um pad part + d2s_slot layouts), 2026-12-03 16:30 UTC
+
+Layouts in `macros/gf180mcu_IOPadDiff2Single/layout/klayout/`: `gf180mcu_IOPadDiff2Single.gds.gz` (pad part on the 75 um
+asig_out, XPS in d2s_pps 5 x 8 um, pins en_hvd vfb vabp a vcn2 b vabn at pad x 26..56) and `d2s_slot.gds.gz` (155 x 135,
+flat, Metal1-3; same file since 61ae4656). The 155 um layout stays in history (cfefa3e2).
+- Clean worktree @ 61ae4656, `L2SLOT=<l2-slot 28626503> bash scripts/l2_output_pad/check_split.sh` (with rebuild): all
+  checks as below; rebuilt GDS vs committed: XOR 0 for both (bytes differ only in the GDS / gzip timestamps).
+- Clean worktree @ 087b23cf, same command with `--no-build` (40u sheet): KLayout DRC pad DCF.1a / PL.8 only, d2s_slot fill /
+  density only (DCF.1a/b, M1.4, M2.4, M4.4, M5.4, MT.3); antenna 0 / 0; Magic DRC only the pre-existing CO.4 x16 (PDK diode
+  PCell in d2s_dio) and CO.1 x15 (l1 cell pmos_d2s_loads), both also in the accepted 155 um layout; LVS structural MATCH;
+  LVS vs g2-output-pad's netlists pad / slot / d2s_sys "Circuits match uniquely"; LU pad LU.3 7.16 / LU.4 3.68 um, slot
+  12.78 / 9.53 um, LU.7 ok; p3d2s PASS. Working tree after the run: only absolute paths in two magic_drc.tcl and p3d2s.json.
+**ACCEPTED**, merged 4d4a3708. Next: l2-slot places d2s_slot and reroutes slot_16; h-harness views (c8ec260) and package.
