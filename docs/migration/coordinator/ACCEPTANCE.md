@@ -676,3 +676,14 @@ DRC 0, netgen match, no LU violation, XOR 0 against the commit.
 yet accepted, routing waits for the s2d_slot box confirmation. Also in this commit: lu_check leaves Latchup_MK
 diffusion out of LU.3/LU.4/LU.7 (reported separately, IO rules), router Metal2 width patch (no change to earlier
 blocks: all XOR 0 above).
+
+## l2-slot 4daea819 (bypass_rb true MX, pad_ref_rb, slot cells, frame list 0ac80fac) and g2-slot b3769791 (RR dummies, frames), 2026-12-03 05:40 UTC
+
+l2-slot, clean worktree: `p3block.py <g2-slot fd5d2c48> bypass_rb all` and `pad_ref_rb all`: all checks pass, sizes
+unchanged (79.18 x 46.27, 136.44 x 98.79 um), XOR 0 against the commit. `p3slotcells.py <g2-slot 6d458b1e checkout>`:
+l2s_pd 7.24 x 7.53, l2s_do 14.26 x 19.18, l2s_rbus 15.4 x 55.4 um (b7ad4fa8): KLayout DRC 0, LVS match, negative fails,
+Magic DRC 0, netgen match, no dummy missing from the sheet (references differ from the committed ones in the header
+comment only, sheet commit fd5d2c48 vs 6d458b1e). `frame_list.py <g2-slot 6d458b1e>` reproduces frames/ exactly.
+g2-slot, clean worktree: `check_sheets.py` 0 mismatches; `draw_frames.py` (list 0ac80fac) 74 frames 0 errors, sheets
+unchanged; `check_slot_split.py` PASS 362 / 274 / 0 with XRR0/1/6/7 declared as later dummies; `tb_sheets.py tran mode`
+identical to 0c4561a9. **ACCEPTED** both. l2-slot merged now; g2-slot b3769791 joins the held merge.
