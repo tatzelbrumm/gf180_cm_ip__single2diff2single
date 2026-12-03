@@ -1091,3 +1091,15 @@ flat, Metal1-3; same file since 61ae4656). The 155 um layout stays in history (c
   LVS vs g2-output-pad's netlists pad / slot / d2s_sys "Circuits match uniquely"; LU pad LU.3 7.16 / LU.4 3.68 um, slot
   12.78 / 9.53 um, LU.7 ok; p3d2s PASS. Working tree after the run: only absolute paths in two magic_drc.tcl and p3d2s.json.
 **ACCEPTED**, merged 4d4a3708. Next: l2-slot places d2s_slot and reroutes slot_16; h-harness views (c8ec260) and package.
+
+## l2-slot 5140a7ee / 0759671b (d2s_slot placed, slot_16 rerouted, output pad split option (c)), 2026-12-03 16:45 UTC
+
+Inputs: sheets migration a315b53d (= 5a268019 for slot_16 / s2d_slot / d2s_slot spice), d2s_slot LOCK 16c69ca0 (GDS = the
+accepted 087b23cf file), slot frame gf180_cm_slot16 @ 0033b25. 0759671b = migration 5a268019 merged + final check record;
+slot_16.gds unchanged since 5140a7ee (md5 e6867f65).
+Clean worktree @ 5140a7ee, sheets worktree @ a315b53d, `p3prims.py fetch`, `p3d2s.py` (PASS), `p3slotroute.py <mig> all`
+(rebuild) and `check`: KLayout DRC 0; LVS match, 41 ports (joined only vss_3v3 / vss_5v0); negative LVS fails as expected;
+frame strips clear (no Metal3 / Via2 within 0.28 um); strip probe LVS match, pads 7 labels on 7 nets each, no shared nets;
+Magic DRC 0, netgen match; LU 103 n-wells + substrate ok. Rebuilt slot_16.gds XOR 0 against the committed file (bytes
+differ: GDS timestamps); RESULTS.json identical except key order.
+**ACCEPTED**, merged cefd497e. Next: h-harness package with the 75 um output pad views (c8ec260) and the harness run.
