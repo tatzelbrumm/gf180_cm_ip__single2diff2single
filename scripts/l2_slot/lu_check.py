@@ -14,6 +14,7 @@ Per cell: the largest distance from a point on the boundary of an NMOS (PMOS) di
 tie-down from the block (the stretto stage), and its row says so; the block is then checked as a whole.
 
     python3 scripts/l2_slot/lu_check.py <gds> [...] > table.md
+    python3 scripts/l2_slot/lu_check.py --per-well <gds>     # per n-well and the substrate
 """
 import math
 import os
@@ -85,6 +86,36 @@ def check(gds):
     return top.name, lu3, lu4, lu7n, lu7p
 
 
+def per_well(gds):
+    """LU.4 / LU.7 per n-well (merged NWELL polygon): the largest PMOS-diffusion-to-n-tap distance inside it and its
+    tap contact area over its PMOS gate area; and LU.3 / LU.7 for the substrate (outside every n-well)."""
+    ly = kdb.Layout()
+    ly.read(gds)
+    top = ly.top_cell()
+    dbu = ly.dbu
+    comp, nw, poly = region(ly, top, COMP), region(ly, top, NWELL), region(ly, top, POLY2)
+    pp, npl, cont, dnw = region(ly, top, PPLUS), region(ly, top, NPLUS), region(ly, top, CONT), region(ly, top, DNWELL)
+    diff, gate = comp - poly, comp & poly
+    a = lambda r: r.area() * dbu * dbu  # noqa: E731
+    rows = []
+    for k, w in enumerate(nw.each()):
+        wr = kdb.Region(w)
+        pc = ((comp & pp) & wr) - gate
+        tap = ((diff & npl) & wr).interacting(cont)
+        g = (gate & pp) & wr
+        d = max_dist(pc, tap, dbu)
+        r7 = (100 * a(cont & tap) / a(g)) if a(g) and not tap.is_empty() else None
+        bb = w.bbox()
+        rows.append((f"n-well {k + 1} ({bb.left * dbu:.1f}, {bb.bottom * dbu:.1f}; {bb.width() * dbu:.1f} x "
+                     f"{bb.height() * dbu:.1f} um)", "LU.4", d, r7))
+    nc = ((comp & npl) - nw - dnw) - gate
+    ptap = ((diff & pp) - nw - dnw).interacting(cont)
+    g = (gate & npl) - nw
+    rows.append(("substrate", "LU.3", max_dist(nc, ptap, dbu),
+                 (100 * a(cont & ptap) / a(g)) if a(g) and not ptap.is_empty() else None))
+    return rows
+
+
 def fmt_d(d):
     if d == "n/a":
         return "-"
@@ -98,6 +129,14 @@ def fmt_r(r, dflt="-"):
 
 
 def main():
+    if sys.argv[1] == "--per-well":
+        print("| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |")
+        print("| --- | --- | --- | --- |")
+        for name, rule, d, r7 in per_well(sys.argv[2]):
+            if d == "n/a" and r7 is None:
+                continue
+            print(f"| {name} | {rule} | {fmt_d(d)} | {fmt_r(r7)} |", flush=True)
+        return
     print("| cell | LU.3: NMOS diffusion to substrate tap, max (um; MV <= 15) | LU.4: PMOS diffusion to n-well tap, max "
           "(um; MV <= 15) | LU.7 NMOS: tap contacts / gate area (>= 3 %) | LU.7 PMOS |")
     print("| --- | --- | --- | --- | --- |")

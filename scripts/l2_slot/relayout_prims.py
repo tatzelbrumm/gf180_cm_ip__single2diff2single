@@ -49,10 +49,11 @@ def libs():
 PALETTE = [((21, 0), "#4060ff", 1, True), ((0, 0), "#808080", 1, True), ((22, 0), "#00a000", 5, False),
            ((30, 0), "#ff6060", 0, False), ((34, 0), "#2050ff", 9, False), ((36, 0), "#c000c0", 13, False),
            ((35, 0), "#202020", 0, False), ((33, 0), "#000000", 0, False), ((34, 10), "#0000a0", 0, False),
-           ((36, 10), "#800080", 0, False), ((63, 63), "#000000", 0, False)]
+           ((36, 10), "#800080", 0, False), ((63, 63), "#000000", 0, False),
+           ((42, 0), "#e07000", 3, False), ((38, 0), "#303030", 0, False), ((42, 10), "#a04000", 0, False)]
 
 
-def draw(gds, png, box=None, width=1800):
+def draw(gds, png, box=None, width=1800, top_labels_only=False):
     """PNG of a cell with PALETTE (no implants, no Dualgate); box = zoom window in um. The image is cropped to the
     cell's bounding box (+3 %) or to the zoom window, its longer side `width` pixels, and carries the cell size (outline
     on 0/0, else the bounding box) or the zoom window in a band above it (coordinator 2026-12-03). Text labels are drawn
@@ -110,6 +111,8 @@ def draw(gds, png, box=None, width=1800):
         info = ly.get_info(li)
         col = colours.get((info.layer, info.datatype), "#000000")
         it = top.begin_shapes_rec(li)
+        if top_labels_only:
+            it.max_depth = 0
         while not it.at_end():
             sh = it.shape()
             if sh.is_text():
