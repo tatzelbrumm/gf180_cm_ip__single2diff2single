@@ -215,7 +215,7 @@ let i5_ua = -1e6*i(V5)
 let i3_ua = -1e6*i(V3)
 let vout = v(s16_an_1)
 let vcm_s = v(x1.s16_an_0_vcm)
-let en3 = v(x1.s16_an_0_en_3v3)
+let en3 = v(x1.s16_an_1_en_3v3)
 meas tran w0q0 avg i5_ua from=30u to=39u
 meas tran w0q1 avg i3_ua from=30u to=39u
 meas tran w0q2 avg vout from=30u to=39u

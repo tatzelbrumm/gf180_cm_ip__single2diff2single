@@ -353,3 +353,33 @@ l1-pmos-arrays' committed netlists (c33b0ab6): each mirror has exactly two end d
 Testbenches after the change: round trip gain 0.997; mode and power-up windows within 0.5 mV / 0.01 uA of before.
 P8C is unchanged: the coordinator withdrew the 5 x 1.6 um remark; P8C is l2-slot's single transistor `l2s_p_w8l1nf2`
 (W 8 L 1 nf 2), as on the sheet.
+
+## 12. s2d_slot in slot_16: the input pad split (coordinator 2026-12-03, "go for s2d_slot in slot_16")
+
+- **Merge:** `claude/g2-input-pad` @ 98cbd21c (merge commit 9755f0bf). None of g2-input-pad's files were edited.
+- **Net plan (coordinator):** `XS2D` (`s2d_slot`) in `slot_16` on `vdd_5v0` / `vss_5v0`; `iref` = the `bias_dist_pd` leg `iout1`
+  that fed the pad (internal net `s2d_iref`, no new leg); `en_3v3` / `en_3v3_b` / `vcm` = the slot's nets; `outp` / `outn` =
+  `s16_an_0_outp` / `_outn` (`s16_ctrl` keeps them); new slot pins `s16_an_0_vbp`, `s16_an_0_x`, `s16_an_0_y`. The input pad's
+  7 pins are now `outn outp vref vbp vcm x y`; `s16_an_0_iref`, `s16_an_0_en_3v3`, `s16_an_0_en_3v3_b` are gone (with the joins
+  `Vse0` / `Vseb0`). D2S pins and `vref_s2d_rb` / `pad_ref_rb` are unchanged. Interface: `INTERFACE.md` section 2.
+- **Changed:** `macros/slot_16/netlist/source/slot_16.spice`, `netlist/source/gf180_cm_ip__single2diff2single.spice`,
+  `slot_16.sym` (`make_syms.py`), the `slot_16` and top sheets (`draw_logic.py`; on the top sheet the pad part's core-edge nets
+  are on labels, because its pins are on the right of its symbol), `macros/slot_16/schematic/xschem/xschemrc` (adds the input
+  pad's sheet directory; no symbol name clashes), probe names in `tb_sheets.py` (`en_3v3` is read on `s16_an_1_en_3v3`).
+- **Identity proof** (`scripts/g2slot/check_slot_split.py`, the method of g2-input-pad's `check_split.py`, imported, not
+  edited): old top + old `slot_16` + unsplit pad (`netlist/source/unsplit/`) against new top + new `slot_16` + pad part +
+  `s2d_slot`, both flattened to primitives, devices mapped by `check_split.ref_path`, 0 V joins merged.
+  `python3 -I scripts/g2slot/check_slot_split.py docs/migration/g2-slot/results/split/gf180_cm_ip__single2diff2single_before_split.spice docs/migration/g2-slot/results/split/slot_16_before_split.spice`
+  -> **PASS: 362 devices, 274 nets, 0 mismatches**; the one declared difference, the supply move (`s2d_slot` on `vdd_5v0` /
+  `vss_5v0` instead of the ring), is applied to and counted on 49 devices. Negative test (x / y swapped at `XS2D`): FAIL, 8
+  mismatches, exit 1. Logs: `results/split/`. The drawn sheets follow from their sources: `check_sheets.py` (0 mismatches, all
+  sheets incl. `slot_16` and the top) and g2-input-pad's `check_split.py --sheet` (s2d_sys sheet: 89 devices, 0 mismatches). The
+  top sheet netlists with 33 subckts, no duplicates, nothing missing.
+- **Testbenches with the new top** (`python3 scripts/g2slot/tb_sheets.py tran mode powerup`, `results/testbenches.txt`): every
+  signal number as before (gain 0.997, offset -0.36 mV, mode windows within 0.3 mV); `I(vdd_5v0)` 43.75 -> 98.2 uA because the
+  S2D core now draws from the slot's 5 V. **Total slot 5 V + ring current unchanged: 434.021 uA vs 434.022 uA before**
+  (`results/split/ring_check.txt`, old tree = fd5d2c48).
+- **New state to note (INTERFACE N6):** with the slot's 5 V off and the ring up, `vbp` is undriven (0 V), so the pad part's
+  tails are on; `x` / `y` see only NMOS in the slot and rise to the ring: 1.8 nA ring current (2.1 nA before), no device above 5.5 V.
+- **Not updated (not requested):** the behavioural-pad slot decks (`slot_modes.py`, `pads_behavioural` `s2d_beh`) still model
+  the old pad pins.
