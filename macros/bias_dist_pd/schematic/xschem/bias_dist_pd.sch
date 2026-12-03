@@ -459,7 +459,6 @@ sig_type=std_logic
 lab=vpcl}
 C {devices/title.sym} 160 -40 0 0 {name=l0
 author="C. Maier (IHP) / g2-slot"}
-P 10 5 320 -1040 2000 -1040 2000 -590 320 -590 320 -1040 {dash=6}
 T {[L] legs 0..2: OA mirror PO / POC (gates vpg_oa / vpc_oa) or bandgap PB / PBC (vpg_bg / vpcl), merged at d_k, switch PS_k} 325 -1063.5 0 0 0.3 0.3 {layer=10}
 T {[V] vcm leg PBV / PBCV (bandgap only)} 1600 -1100 0 0 0.3 0.3 {layer=10}
 P 10 5 120 -400 460 -400 460 -110 120 -110 120 -400 {dash=6}

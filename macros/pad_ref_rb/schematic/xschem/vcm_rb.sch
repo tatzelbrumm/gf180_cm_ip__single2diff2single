@@ -17,9 +17,8 @@ V {}
 S {}
 F {}
 E {}
-P 10 5 1060 -1190 1405 -1190 1405 -120 1060 -120 1060 -1190 {dash=6}
 P 10 5 865 -395 1035 -395 1035 -120 865 -120 865 -395 {dash=6}
-T {[4] unity-gain buffer} 1255 -1213.5 0 0 0.35 0.35 {layer=10}
+T {[4] unity-gain buffer} 1285 -1213.5 0 0 0.35 0.35 {layer=10}
 T {[5] disable} 885 -389 0 0 0.35 0.35 {layer=10}
 N 580 -910 580 -880 {lab=gh}
 N 320 -320 320 -200 {lab=ni}
@@ -194,7 +193,6 @@ sig_type=std_logic
 lab=bd}
 C {devices/title.sym} 160 -40 0 0 {name=l0
 author="C. Maier (IHP) / g2-slot"}
-P 10 5 1680 -1190 2000 -1190 2000 -380 1680 -380 1680 -1190 {dash=6}
 T {[DM] layout dummies} 1685 -1213.5 0 0 0.35 0.35 {layer=10}
 C {symbols/pfet_06v0.sym} 1800 -1060 0 0 {name=MDT[1:0]
 L=4u
