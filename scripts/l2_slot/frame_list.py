@@ -23,26 +23,42 @@ import prim_sheet_map as PM  # noqa: E402
 
 # sheet -> [(primitive cell, [instance base names], layout dummies text, library / status)]
 FRAMES = {
+    # coordinator 2026-12-03 01:25 (owner: rearranged by the stretto stage; rule 0): l2-slot places the devices of
+    # pmos_slot_switches, oa_nsmall_slot, bg_nsmall_slot and P0C / P2C as single transistors at the stretto stage;
+    # the planned l1-pmos-arrays cells pmos_dist_switches, pmos_oa_core_misc and pmos_bg_startup are dropped.
     "oa_core_pd": [
         ("pmos_oa_core_mirror", ["P0", "P2", "P8"], "row-end dummies 4/4 on vdd; P0's partner finger (off, vpg - vdd)", "new, l1-pmos-arrays"),
-        ("pmos_oa_core_cascodes", ["P0C", "P8C", "P2C"], "", "new, l1-pmos-arrays"),
-        ("pmos_oa_core_misc", ["MS1A", "MS1B", "SVPG"], "", "new, l1-pmos-arrays (replaces l2s_su_oa)"),
+        ("pmos_oa_cascodes", ["P8C"], "", "l1-pmos-arrays 5f96ffe0: P8C with POC0..2 of bias_dist_pd on one gate bar (spans two sheets, for the coordinator)"),
+        ("l2s_p_w1l1", ["P0C"], "", "single transistor, l2-slot (stretto stage)"),
+        ("l2s_p_w2l1", ["P2C"], "", "single transistor, l2-slot (stretto stage)"),
+        ("l2s_su_oa", ["MS1A", "MS1B"], "", "existing, l2-slot (relaid: side by side, gates abutted)"),
+        ("l2s_p_w1l1", ["SVPG"], "", "single transistor, l2-slot (stretto stage)"),
         ("oa_npair_slot", ["M10", "M11"], "row-end dummies on vres, gate vnc", "existing, nmos_primitives"),
         ("oa_triode_slot", ["MCS", "MCL"], "row-end dummies on vbr", "existing, nmos_primitives"),
-        ("oa_nsmall_slot", ["MC10", "MS2", "SKS", "MS3"], "", "existing, nmos_primitives")],
+        ("l2s_n_w10l1", ["MC10"], "", "single transistor, l2-slot (stretto stage)"),
+        ("l2s_n_w10l1", ["MS2"], "", "single transistor, l2-slot (stretto stage)"),
+        ("l2s_n_w1l1", ["SKS"], "", "single transistor, l2-slot (stretto stage)"),
+        ("l2s_n_w0p5l2", ["MS3"], "", "single transistor, l2-slot (stretto stage)")],
     "bias_dist_pd": [
         ("pmos_dist_oa_mirror", ["PO0", "PO1", "PO2"], "row-end dummies 4/4 on vdd", "new, l1-pmos-arrays"),
-        ("pmos_dist_oa_cascodes", ["POC0", "POC1", "POC2"], "", "new, l1-pmos-arrays"),
+        ("pmos_oa_cascodes", ["POC0", "POC1", "POC2"], "", "l1-pmos-arrays 5f96ffe0 (with P8C of oa_core_pd; was planned as pmos_dist_oa_cascodes)"),
         ("pmos_dist_bg_mirror", ["PB0", "PB1", "PB2", "PBV"], "row-end dummies on vdd", "new, l1-pmos-arrays (decision 1 a)"),
         ("pmos_dist_bg_cascodes", ["PBC0", "PBC1", "PBC2", "PBCV"], "", "new, l1-pmos-arrays (PBC0..2 + PBCV; two gate nets)"),
-        ("pmos_dist_switches", ["PS0", "PS1", "PS2", "TSP", "SPU"], "", "new, l1-pmos-arrays"),
-        ("l2s_tsn", ["TSN"], "", "existing, l2-slot")],
+        ("l2s_p_w4l1", ["PS0"], "", "single transistor, l2-slot (stretto stage)"),
+        ("l2s_p_w4l1", ["PS1"], "", "single transistor, l2-slot (stretto stage)"),
+        ("l2s_p_w4l1", ["PS2"], "", "single transistor, l2-slot (stretto stage)"),
+        ("l2s_p_w1l1", ["TSP"], "", "single transistor, l2-slot (stretto stage)"),
+        ("l2s_p_w1l1", ["SPU"], "", "single transistor, l2-slot (stretto stage)"),
+        ("l2s_tsn", ["TSN"], "", "existing, l2-slot (relaid as a simple transistor)")],
     "bg_core_pd": [
         ("pmos_bg_mirror", ["PA", "PB"], "row-end dummies on vdd", "existing name, l1-pmos-arrays: PA / PB only after decision 1 a"),
         ("pmos_bg_cascodes", ["PBC", "PAC"], "", "existing name, l1-pmos-arrays: without PBCV after decision 1 a"),
         ("bg_npair_slot", ["NA", "NB"], "dummy columns, all vss", "existing, nmos_primitives (stacked 69808bb, on hold)"),
-        ("bg_nsmall_slot", ["MS2", "SKS", "MS3"], "", "existing, nmos_primitives"),
-        ("pmos_bg_startup", ["MS1A", "MS1B", "SPG"], "", "l1-pmos-arrays WIP name (MS1A / MS1B); SPG added (now in s16_core)"),
+        ("l2s_n_w10l1", ["MS2"], "", "single transistor, l2-slot (stretto stage)"),
+        ("l2s_n_w1l1", ["SKS"], "", "single transistor, l2-slot (stretto stage)"),
+        ("l2s_n_w0p5l2", ["MS3"], "", "single transistor, l2-slot (stretto stage)"),
+        ("l2s_su_bg", ["MS1A", "MS1B"], "", "existing, l2-slot (s16_bg)"),
+        ("l2s_p_w1l1", ["SPG"], "", "single transistor, l2-slot (stretto stage)"),
         ("pnp8", ["Q1", "Q2"], "", "existing, passives (PNP, not a MOSFET)"),
         ("bg_res", ["RC", "R1A", "R1B", "R0"], "end stripes on vss", "existing, passives (resistors)")],
     "bias_tree_rb": [

@@ -510,7 +510,11 @@ text {font-family: Sans-Serif;}
 <path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M204.317 283.612L720.019 283.612L720.019 335.429L204.317 335.429L204.317 283.612"/>
 <path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M303.016 224.393L956.897 224.393L956.897 276.21L303.016 276.21L303.016 224.393"/>
 <path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M303.016 283.612L956.897 283.612L956.897 335.429L303.016 335.429L303.016 283.612"/>
-<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M105.617 342.832L720.019 342.832L720.019 621.656L105.617 621.656L105.617 342.832"/>
+<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M204.317 342.832L246.264 342.832L246.264 394.649L204.317 394.649L204.317 342.832"/>
+<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M441.194 342.832L483.141 342.832L483.141 394.649L441.194 394.649L441.194 342.832"/>
+<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M678.072 342.832L720.019 342.832L720.019 394.649L678.072 394.649L678.072 342.832"/>
+<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M105.617 569.839L147.565 569.839L147.565 621.656L105.617 621.656L105.617 569.839"/>
+<path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M184.577 569.839L226.524 569.839L226.524 621.656L184.577 621.656L184.577 569.839"/>
 <path class="l10" stroke-dasharray="2.36878,2.36878" style="fill:none;" d="M105.617 510.62L147.565 510.62L147.565 562.437L105.617 562.437L105.617 510.62"/>
 <text fill="#0099cc"  xml:space="preserve" font-size="8.46838" transform="translate(32.7089, 194.145)" >vdd</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="8.46838" transform="translate(32.7089, 638.29)" >vss</text>
@@ -697,7 +701,7 @@ text {font-family: Sans-Serif;}
 <text fill="#0099cc"  xml:space="preserve" font-size="8.46838" transform="translate(155.239, 283.591)" >vpcl</text>
 <text fill="#222222"  xml:space="preserve" font-size="10.2647" transform="translate(222.823, 676.625)" >         bias_dist_pd_frames_preview.sch</text>
 <text fill="#222222"  xml:space="preserve" font-size="10.2647" transform="translate(222.823, 661.82)" >C. Maier (IHP) / g2-slot</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.2647" transform="translate(501.216, 661.82)" >2026-12-03  00:27:05</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.2647" transform="translate(505.216, 661.82)" >2026-12-03  01:27:55</text>
 <text fill="#222222"  xml:space="preserve" font-size="25.6617" transform="translate(109.319, 675.801)" >SCHEM</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="8.46838" transform="translate(140.162, 515.533)" >vpc_bg</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="8.46838" transform="translate(81.15, 540.208)" >selbg</text>
@@ -864,9 +868,13 @@ text {font-family: Sans-Serif;}
 <text fill="#222222"  xml:space="preserve" font-size="7.69852" transform="translate(57.5017, 108.256)" >vpcl is vpc_bg (selbg high) or vdd (SPU). PBV / PBCV: the vcm leg, always from the bandgap core.</text>
 <text fill="#222222"  xml:space="preserve" font-size="7.69852" transform="translate(57.5017, 121.087)" >Drawn after the style of the IHP sheets (no IHP counterpart: IHP's bias_dist_pd is a different circuit).</text>
 <text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(206.784, 219.361)" >[P] pmos_dist_oa_mirror</text>
-<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(206.784, 278.581)" >[P] pmos_dist_oa_cascodes</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(206.784, 278.581)" >[P] pmos_oa_cascodes</text>
 <text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(305.483, 219.361)" >[P] pmos_dist_bg_mirror</text>
 <text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(305.483, 278.581)" >[P] pmos_dist_bg_cascodes</text>
-<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(108.085, 337.8)" >[P] pmos_dist_switches</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(206.784, 337.8)" >[P] l2s_p_w4l1</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(443.662, 337.8)" >[P] l2s_p_w4l1</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(680.539, 337.8)" >[P] l2s_p_w4l1</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(108.085, 564.808)" >[P] l2s_p_w1l1</text>
+<text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(187.044, 564.808)" >[P] l2s_p_w1l1</text>
 <text fill="#880088"  xml:space="preserve" font-size="6.41544" transform="translate(108.085, 505.588)" >[P] l2s_tsn</text>
 </svg>
