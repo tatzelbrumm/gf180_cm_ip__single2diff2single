@@ -687,3 +687,26 @@ comment only, sheet commit fd5d2c48 vs 6d458b1e). `frame_list.py <g2-slot 6d458b
 g2-slot, clean worktree: `check_sheets.py` 0 mismatches; `draw_frames.py` (list 0ac80fac) 74 frames 0 errors, sheets
 unchanged; `check_slot_split.py` PASS 362 / 274 / 0 with XRR0/1/6/7 declared as later dummies; `tb_sheets.py tran mode`
 identical to 0c4561a9. **ACCEPTED** both. l2-slot merged now; g2-slot b3769791 joins the held merge.
+
+## l2-output-pad dd26b72b (output pad rebuilt: accepted NMOS cells, level-shifter polarity ae7d3e20), 2026-12-03 05:50 UTC
+
+Clean worktree of `claude/l2-output-pad` @ dd26b72b, `bash scripts/l2_output_pad/check_all.sh` (rebuild from scratch):
+
+| Check | Result |
+| --- | --- |
+| Routing | 49 nets, pass 0 after rip-up, none failed |
+| XOR rebuilt vs committed GDS | 0 |
+| KLayout DRC (all but antenna, deep) | only DCF.1a 5, PL.8 1, M1.4 1, M2.4 1 (coverage / fill) |
+| KLayout DRC antenna deck | 0 |
+| conn_check | 49 nets, 333 terminals, no open, no short |
+| Magic + netgen LVS vs structural reference | MATCH |
+| `lvs_equiv.py` (structural reference vs schematic, same as migration) | Circuits match uniquely |
+| `lu_block.py` amplifier part | LU.3 12.78, LU.4 9.53 um, LU.7 9.1 % / 5.9 % |
+| `lu_block.py` block maxima | LU.3 20.55, LU.4 28.09 um, both inside the pad cell's output driver (x 21 ... 54) |
+| `esd_contacts.py` | 16500 before / after, XOR 0, PASS |
+| `pdk_cells_check.py` | PDK_CELLS SAME |
+
+**ACCEPTED** (layout). **Merge held:** `scripts/l2_slot/lu_check.py` (l2-slot's file) was copied onto the branch at
+bf1f9e2e's content by 2784e7d0; `git merge-tree` gives an add/add conflict with migration's 1e76e21b copy. l2-output-pad
+told to merge migration taking migration's copy unchanged, rerun `lu_block.py` (the block maxima above are pad-driver
+diffusion, expected to drop out as Latchup_MK under the 1e76e21b rules), then the merge follows.
