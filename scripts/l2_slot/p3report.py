@@ -24,10 +24,9 @@ NOTES = {
                     "TGN, TDN, TGP abutted in a row on top.",
     "vref_s2d_rb": "F (nfold_rb_slot, no end dummies: DFLD removed by the owner) in a row; SF (l2s_n_w2l6nf2) and "
                    "SPD (l2s_n_w1l1) above it. At slot level SF sits next to NI (decision 3).",
-    "bypass_rb": "CBR (capb_vref, 36 x 36 um gate) and CBM (capb_vcm, 24 x 24) side by side, as drawn (R0). "
-                 "The MX asked for at build time was a no-op (orientation bug in s16_core.ORIENT, fixed on "
-                 "2026-12-03); the router reaches the top plates around the cells. The corrected script rebuilds "
-                 "the committed GDS bit for bit.",
+    "bypass_rb": "CBR (capb_vref, 36 x 36 um gate) and CBM (capb_vcm, 24 x 24) side by side, mirrored (MX) so "
+                 "that their top plates face the ports on the bottom edge. Rebuilt on 2026-12-03 with the true MX "
+                 "(coordinator); the first build had the capacitors R0 (orientation bug in s16_core.ORIENT).",
     "vcm_rb": "Bottom row RVCM (l2s_rvcm with its four end stripes), BD / BM / MDM (nmirror_bd_slot), SPD; second "
               "row the tail (pmos_vcm_tail), the pair (pmos_rb_tubs, n-well on bt) and CB (capb_cb, 12 x 12).",
     "pad_ref_rb": "Parent of the four sub-blocks, 2 x 2 around one 5.6 um channel: bias_tree_rb and vcm_rb on top "
@@ -123,7 +122,7 @@ blocks built before (all nine rebuild with an empty flat XOR against their commi
 
 Orientation (fixed 2026-12-03): `s16_core.ORIENT` passed KLayout fixpoint codes as a rotation, so "MX" placed a cell
 R0 and "MY" placed it R180. Blocks built before the fix are labelled with the orientation they got (bias_dist_pd's
-BG mirror R180, bypass_rb's capacitors R0) and rebuild bit for bit; pad_ref_rb is the first block with a true MX.
+BG mirror R180, kept) and rebuild bit for bit; bypass_rb was rebuilt with the true MX (coordinator), pad_ref_rb on it.
 
 """
     out = head + "\n".join(section(n) for n in PB.BLOCKS)

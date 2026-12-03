@@ -1,0 +1,46 @@
+
+Circuit 1 cell ppolyf_u_1k_6p0 and Circuit 2 cell ppolyf_u_1k_6p0 are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k_6p0 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k_6p0                 |Circuit 2: ppolyf_u_1k_6p0                 
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k_6p0 and ppolyf_u_1k_6p0 are equivalent.
+
+Class l2s_rbus (0):  Merged 3 parallel devices.
+Class l2s_rbus (1):  Merged 3 parallel devices.
+Subcircuit summary:
+Circuit 1: l2s_rbus                        |Circuit 2: l2s_rbus                        
+-------------------------------------------|-------------------------------------------
+ppolyf_u_1k_6p0 (8->5)                     |ppolyf_u_1k_6p0 (8->5)                     
+Number of devices: 5                       |Number of devices: 5                       
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: l2s_rbus                        |Circuit 2: l2s_rbus                        
+-------------------------------------------|-------------------------------------------
+bus0_i                                     |bus0_i                                     
+analog_bus0                                |analog_bus0                                
+vcm                                        |vcm                                        
+analog_bus2                                |analog_bus2                                
+bus1_i                                     |bus1_i                                     
+analog_bus1                                |analog_bus1                                
+vref                                       |vref                                       
+analog_bus3                                |analog_bus3                                
+sub                                        |sub                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes l2s_rbus and l2s_rbus are equivalent.
+
+Final result: Circuits match uniquely.
+.

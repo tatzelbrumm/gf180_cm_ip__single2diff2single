@@ -140,12 +140,13 @@ block("vref_s2d_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_r
 }, detail=(0.0, 0.0, 25.0, 18.92))
 
 
-# bypass_rb (pad_ref_rb sub-sheet): CBR (capb_vref) and CBM (capb_vcm) side by side, as drawn (R0: the MX asked for
-# at build time was a no-op, see s16_core.ORIENT; the router reaches the top plates around the cells).
+# bypass_rb (pad_ref_rb sub-sheet): CBR (capb_vref) and CBM (capb_vcm) side by side, mirrored (MX) so that their top
+# plate pins face the ports on the bottom edge (rebuilt 2026-12-03 with the true MX; the first build had R0, see
+# s16_core.ORIENT).
 block("bypass_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/bypass_rb",
       round(_G + 42.44 + _G + 30.44 + _G, 2), round(_Y + 41.77 + 1.0, 2), [
-    ("CBR", "capb_vref", _G, _Y, None, dict(vref="vref", vss="vss")),
-    ("CBM", "capb_vcm", _G + 42.44 + _G, _Y, None, dict(vcm="vcm", vss="vss")),
+    ("CBR", "capb_vref", _G, _Y, "MX", dict(vref="vref", vss="vss")),
+    ("CBM", "capb_vcm", _G + 42.44 + _G, _Y, "MX", dict(vcm="vcm", vss="vss")),
 ], {"vref": ("bottom", 2, 45), "vss": ("bottom", 2, 77), "vcm": ("bottom", 45, 77)},
     detail=(30.0, 0.0, 60.0, 15.0))
 

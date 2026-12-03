@@ -47,19 +47,19 @@ X42 a_14632_13394# a_14352_11686# vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 X43 vdd vcm_rb_0.vbp vdd vdd pfet_06v0 ad=1.1p pd=5.88u as=0 ps=0 w=2.5u l=4u
 X44 vcm vcm_rb_0.nmirror_bd_slot_0.bd vss vss nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
 X45 vcm_rb_0.vbp vref_s2d_rb_0.ni vss vss nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
-X46 vref vss cap_nmos_06v0_b c_width=36u c_length=36u
-X47 vdd vcm_rb_0.vbp vdd vdd pfet_06v0 ad=1.1p pd=5.88u as=0 ps=0 w=2.5u l=4u
-X48 vcm_rb_0.pmos_vcm_tail_0.bt vcm_rb_0.vbp vdd vdd pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
-X49 vref_s2d_rb_0.ni vref_s2d_rb_0.ni vss vss nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
-X50 vdd vcm_rb_0.vbp vdd vdd pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
-X51 a_12392_13394# a_12672_11686# vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X52 vcm_rb_0.nmirror_bd_slot_0.bd ivcm vcm_rb_0.pmos_vcm_tail_0.bt vcm_rb_0.pmos_vcm_tail_0.bt pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
-X53 vcm_rb_0.nmirror_bd_slot_0.bd vcm_rb_0.nmirror_bd_slot_0.bd vss vss nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
-X54 iref en vref_s2d_rb_0.ni vss nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
-X55 vcm en_b vss vss nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
-X56 a_17432_13394# a_17152_11686# vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X57 vref_s2d_rb_0.vbnc vref_s2d_rb_0.vbnc vss vss nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=15u
-X58 vcm vcm_rb_0.nmirror_bd_slot_0.bd vss vss nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X46 vdd vcm_rb_0.vbp vdd vdd pfet_06v0 ad=1.1p pd=5.88u as=0 ps=0 w=2.5u l=4u
+X47 vcm_rb_0.pmos_vcm_tail_0.bt vcm_rb_0.vbp vdd vdd pfet_06v0 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=4u
+X48 vref_s2d_rb_0.ni vref_s2d_rb_0.ni vss vss nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
+X49 vdd vcm_rb_0.vbp vdd vdd pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
+X50 a_12392_13394# a_12672_11686# vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X51 vcm_rb_0.nmirror_bd_slot_0.bd ivcm vcm_rb_0.pmos_vcm_tail_0.bt vcm_rb_0.pmos_vcm_tail_0.bt pfet_06v0 ad=2.6p pd=10.52u as=4.4p ps=20.88u w=10u l=1u
+X52 vcm_rb_0.nmirror_bd_slot_0.bd vcm_rb_0.nmirror_bd_slot_0.bd vss vss nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X53 iref en vref_s2d_rb_0.ni vss nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
+X54 vcm en_b vss vss nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
+X55 a_17432_13394# a_17152_11686# vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X56 vref_s2d_rb_0.vbnc vref_s2d_rb_0.vbnc vss vss nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=15u
+X57 vcm vcm_rb_0.nmirror_bd_slot_0.bd vss vss nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
+X58 vref vss cap_nmos_06v0_b c_width=36u c_length=36u
 X59 vref_s2d_rb_0.vbnc vcm_rb_0.vbp vdd vdd pfet_06v0 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=4u
 X60 a_15192_13394# a_15472_11686# vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 X61 vdd vcm_rb_0.vbp vdd vdd pfet_06v0 ad=0.26p pd=1.52u as=0 ps=0 w=1u l=4u
@@ -80,19 +80,19 @@ X75 a_17992_13394# a_18272_11686# vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 X76 a_17432_13394# a_17712_11686# vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 X77 vcm vcm_rb_0.nmirror_bd_slot_0.bd vss vss nfet_06v0 ad=0.72p pd=3.96u as=0.72p ps=3.96u w=1.5u l=6u
 X78 vdd vcm_rb_0.vbp vdd vdd pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
-X79 vss vcm_rb_0.nmirror_bd_slot_0.bd vss vss nfet_06v0 ad=0.72p pd=3.96u as=0 ps=0 w=1.5u l=6u
-X80 a_12952_13394# a_13232_11686# vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X81 a_15752_13394# a_15472_11686# vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X82 vref en_b vss vss nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
-X83 vdd vcm_rb_0.vbp vdd vdd pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
+X79 vcm vss cap_nmos_06v0_b c_width=24u c_length=24u
+X80 vss vcm_rb_0.nmirror_bd_slot_0.bd vss vss nfet_06v0 ad=0.72p pd=3.96u as=0 ps=0 w=1.5u l=6u
+X81 a_12952_13394# a_13232_11686# vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X82 a_15752_13394# a_15472_11686# vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X83 vref en_b vss vss nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
 X84 vdd vcm_rb_0.vbp vdd vdd pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
-X85 vdd vcm_rb_0.vbp vcm_rb_0.vbp vdd pfet_06v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=4u
-X86 vref_s2d_rb_0.ni vref_s2d_rb_0.ni vss vss nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
-X87 vref_s2d_rb_0.ni en_b vss vss nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
-X88 a_13512_13394# a_13792_11686# vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X89 vdd vcm_rb_0.vbp vdd vdd pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
-X90 a_15752_13394# a_16032_11686# vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
-X91 vcm vss cap_nmos_06v0_b c_width=24u c_length=24u
+X85 vdd vcm_rb_0.vbp vdd vdd pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
+X86 vdd vcm_rb_0.vbp vcm_rb_0.vbp vdd pfet_06v0 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=4u
+X87 vref_s2d_rb_0.ni vref_s2d_rb_0.ni vss vss nfet_06v0 ad=0.576p pd=3.36u as=0.576p ps=3.36u w=1.2u l=6u
+X88 vref_s2d_rb_0.ni en_b vss vss nfet_06v0 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
+X89 a_13512_13394# a_13792_11686# vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
+X90 vdd vcm_rb_0.vbp vdd vdd pfet_06v0 ad=0.65p pd=3.02u as=0 ps=0 w=2.5u l=4u
+X91 a_15752_13394# a_16032_11686# vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 X92 a_18552_13394# a_18272_11686# vss ppolyf_u_1k_6p0 r_width=1u r_length=7.9u
 X93 vref vref_s2d_rb_0.ni vss vss nfet_06v0 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=6u
 X94 vref vref_s2d_rb_0.vbnc vdd vss nfet_06v0 ad=4.8p pd=20.96u as=4.8p ps=20.96u w=10u l=2u

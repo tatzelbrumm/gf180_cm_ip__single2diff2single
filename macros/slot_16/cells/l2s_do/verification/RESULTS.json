@@ -1,0 +1,25 @@
+{
+ "cell": "l2s_do",
+ "source": "b7ad4fa8",
+ "sheets_commit": "fd5d2c48",
+ "size": [
+  14.26,
+  19.18
+ ],
+ "drc": 0,
+ "drc_per": {},
+ "drc_report": "macros/slot_16/cells/l2s_do/verification/drc/l2s_do.klayout.drc/l2s_do.lyrdb",
+ "lvs": true,
+ "lvs_log": "macros/slot_16/cells/l2s_do/verification/lvs/l2s_do.lvs.log",
+ "negative": {
+  "changed": "MDO0",
+  "fails": true,
+  "log": "macros/slot_16/cells/l2s_do/verification/lvs_negative/l2s_do.lvs.log"
+ },
+ "magic_drc": 0,
+ "netgen": true,
+ "magic_report": "macros/slot_16/cells/l2s_do/verification/magic/l2s_do.magic.drc/l2s_do.magic.drc.rpt",
+ "netgen_report": "macros/slot_16/cells/l2s_do/verification/magic/l2s_do.magic.lvs/l2s_do.lvs.out",
+ "lu_check": "| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |\n| --- | --- | --- | --- |\n| substrate | LU.3 | 5.70 (ok) | 142.9 % (ok) |",
+ "dummies_not_on_sheet": []
+}

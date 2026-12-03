@@ -1,4 +1,4 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 04:21
+* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 05:05
 
 .SUBCKT pad_ref_rb en en_b iref ivcm vcm vdd vref vss
 X$1 vdd \$11 \$5 en_b en iref \$1 vss bias_tree_rb
@@ -8,8 +8,8 @@ X$4 vcm vref vss bypass_rb
 .ENDS pad_ref_rb
 
 .SUBCKT bypass_rb vcm vref vss
-C$1 vref vss 2.9808e-12 cap_nmos_06v0_b A=1296P P=144U
-C$2 vcm vss 1.3248e-12 cap_nmos_06v0_b A=576P P=96U
+C$1 vcm vss 1.3248e-12 cap_nmos_06v0_b A=576P P=96U
+C$2 vref vss 2.9808e-12 cap_nmos_06v0_b A=1296P P=144U
 .ENDS bypass_rb
 
 .SUBCKT vref_s2d_rb en_b vbnc vdd vref ni vss

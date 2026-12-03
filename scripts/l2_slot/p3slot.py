@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """slot_16 floorplan, phase 3 (session l2-slot): the instances of g2-slot's slot_16 sheet (fd5d2c48) as the checked
 phase 3 blocks, the slot-level devices, and the room reserved for s2d_slot (built by l2-input-pad), in the slot frame
-of tatzelbrumm/gf180_cm_slot16 @ 0033b25 (1274.27 x 412.71 um; its 63 wrapper pins kept, the input pad's pins moved
-to their real positions as in slot16_top.py; the art cells left out: owner, 2026-12-03, "ignore the art and its
+of tatzelbrumm/gf180_cm_slot16 @ 0033b25 (1274.27 x 412.71 um; its wrapper pins kept except the input pad's old
+ones, which become Metal2 stubs over the pad's core-edge pins; the art cells left out: owner, 2026-12-03, "ignore the art and its
 shield for now. I'll add them back in the end if there is space").
 
 Placement only (routing is the next step): writes macros/slot_16/layout/plan/slot_16_plan.gds, a render and the free
@@ -35,9 +35,10 @@ OUT = os.path.join(ROOT, "macros", "slot_16", "layout", "plan")
 DOC = os.path.join(ROOT, "docs", "migration", "l2-slot")
 OLD = os.path.join(ROOT, "macros", "s16_core", "layout", "klayout", "prims")   # l2s_pd / l2s_do / l2s_rbus @ b7ad4fa8
 
-# room for s2d_slot (l2-input-pad: about 11000 um2 of outlines, about 20000 um2 routed; ports vdd vss iref en_3v3
-# en_3v3_b vcm vbp x y outp outn): against the west edge, over the input pad's pins (y 251.2 .. 335.5)
-S2D = (0.0, 225.0, 150.0, 365.0)
+# s2d_slot (l2-input-pad builds it; ports vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn): the box sent to
+# l2-input-pad (2026-12-03): 150 x 140, its west edge 4.2 um from the slot's (a lane for vref, outp / outn / vcm), its
+# pad-side pins on the west edge at the pad pins' y (slot y = 332.355 - pad x: outn 312.355 .. y 282.355)
+S2D = (4.2, 225.4, 154.2, 365.4)
 # (instance, cell, x, y, orient): lower left of the outline after orient, slot frame; on the 0.7 um grid
 PLACE = [
     ("XC", "s16_ctrl", 8.4, 150.5, None),           # ports left (pad nets) and right (to the blocks, from the east)
@@ -50,6 +51,30 @@ PLACE = [
     ("XRB", "l2s_rbus", 1199.6, 192.0, "R270"),     # RB0..3 next to the analog_bus pins (as slot16_top.py: y 192 .. 207.4)
 ]
 HALO = 5.0      # routing room counted around every block for the free area
+# the input pad's core-edge pins (Metal2, 0.38 um, reaching the pad's core edge; l2-input-pad 09789c70), slot y =
+# 332.355 - pad x; slot_16 connects by overlapping them with its own Metal2 at the slot's west edge (h-harness run 8:
+# the frame does not strap custom pad pins)
+PAD0 = {"s16_an_0_outn": 312.355, "s16_an_0_outp": 307.355, "s16_an_0_vref": 302.355, "s16_an_0_vbp": 295.385,
+        "s16_an_0_vcm": 292.555, "s16_an_0_x": 287.355, "s16_an_0_y": 282.355}
+
+
+def pad_stubs(ly, top):
+    """drop the wrapper's old s16_an_0 pins (dummy positions, old names); draw slot_16's Metal2 stubs over the input
+    pad's core-edge pins: x 0 .. 4.2 (to s2d_slot's west edge), vref 0 .. 2.8 (it turns into the lane)"""
+    m3, lab3 = ly.layer(42, 0), ly.layer(42, 10)
+    m2, lab2 = ly.layer(36, 0), ly.layer(36, 10)
+    for sh in list(top.shapes(lab3).each()):
+        if sh.text_string.startswith("s16_an_0_"):
+            y = sh.text.y
+            for b in list(top.shapes(m3).each()):
+                bb = b.bbox()
+                if bb.left == 0 and bb.bottom <= y <= bb.top:
+                    top.shapes(m3).erase(b)
+            top.shapes(lab3).erase(sh)
+    for n, y in PAD0.items():
+        x1 = 2.8 if n.endswith("vref") else S2D[0]
+        top.shapes(m2).insert(db.Box(0, int(round((y - 0.19) * 1000)), int(x1 * 1000), int(round((y + 0.19) * 1000))))
+        top.shapes(lab2).insert(db.Text(n, db.Trans(120, int(round(y * 1000)))))
 
 
 def gds_of(cell):
@@ -76,7 +101,7 @@ def plan():
     for li in base.layer_indexes():          # the wrapper's own shapes (pins, PR boundary), not the art instances
         info = base.get_info(li)
         top.shapes(ly.layer(info)).insert(bt.shapes(li))
-    T.repin(ly, top)
+    pad_stubs(ly, top)
     boxes = {}
     cells = {}
     for name, cell, x, y, orient in PLACE:
@@ -142,9 +167,9 @@ def main():
               open(os.path.join(OUT, "slot_16_plan.json"), "w"), indent=1)
     md = f"""# slot_16 floorplan, phase 3 (session l2-slot): placement, before routing
 
-Slot frame 1274.27 x 412.71 um = {W * H:.0f} um2 (`gf180_cm_slot16` @ 0033b25, wrapper pins kept, input pad pins at
-their real positions, art left out). Blocks: the checked phase 3 blocks (`BLOCKS.md`); s2d_slot: room reserved for
-l2-input-pad's block. Script: `python3 scripts/l2_slot/p3slot.py plan` (`scripts/l2_slot/p3slot.py` holds the
+Slot frame 1274.27 x 412.71 um = {W * H:.0f} um2 (`gf180_cm_slot16` @ 0033b25, wrapper pins kept except the input
+pad's old ones; Metal2 stubs over the input pad's seven core-edge pins instead; art left out). Blocks: the checked
+phase 3 blocks (`BLOCKS.md`); s2d_slot: the box agreed with l2-input-pad (empty here). Script: `python3 scripts/l2_slot/p3slot.py plan` (`scripts/l2_slot/p3slot.py` holds the
 placement and the reasons). Render: `render/slot_16_plan.png`; GDS `macros/slot_16/layout/plan/slot_16_plan.gds`.
 
 | inst | cell | lower left (um) | size (um) | area (um2) |
@@ -165,14 +190,17 @@ Largest free rectangles (disjoint, largest first, from 2000 um2):
 
 ## Open before routing
 
-1. The s2d_slot room covers the input pad's pins (y 251.2 .. 335.5 on the west edge). With s2d_slot inside the slot,
-   the pad-to-slot interface changes: the pad feeds s2d_slot's x / y, and outp / outn come from s2d_slot instead of
-   the pad. slot_16's sheet (g2-slot fd5d2c48) still has the pad's outp / outn / iref / vcm / vref / en_3v3 pins and no
-   s2d_slot instance. The slot routing waits for the new pin list and the s2d_slot outline and port positions.
+1. s2d_slot: g2-slot's sheet with XS2D is accepted (claude/g2-slot 0c4561a9). The input pad's core-edge pins are
+   Metal2 at slot y 312.355 (outn), 307.355 (outp), 302.355 (vref), 295.385 (vbp), 292.555 (vcm), 287.355 (x),
+   282.355 (y). Box sent to l2-input-pad: 150 x 140 at (4.2, 225.4); its outn / outp / vbp / vcm / x / y on its west
+   edge at those y (straight 4.2 um Metal2 stubs from the pad pins), the lane x 0 .. 4.2 for vref and for the
+   branches of outp / outn / vcm down to s16_ctrl (Metal3), iref / en_3v3 / en_3v3_b / vdd / vss on its south edge.
+   Waiting for l2-input-pad's confirmation.
 2. s16_ctrl has no room for the level shifters' keepers (owner's open decision). With them, each s16_ls5 grows by
    about 2 x 52 um (a 0.5 / 50 um x 4 PMOS stack), about 900 um2 for the eight.
-3. The slot-level devices l2s_pd (XPDV / XPDR), l2s_do (XDO0..11) and l2s_rbus (RB0..3) are l2-slot's cells of the
-   earlier slot builds (b7ad4fa8), not yet accepted as phase 3 primitives.
+3. The slot-level devices l2s_pd (XPDV / XPDR), l2s_do (XDO0..11) and l2s_rbus (RB0..3) stay as accepted with
+   slot_16 on 2 Dec (coordinator); checked like the other cells by `scripts/l2_slot/p3slotcells.py` (all pass;
+   l2s_rbus has four dummy stripes RR0 / RR1 / RR6 / RR7 that the sheet does not list, added to its reference).
 
 ## Routing (next step, planned)
 

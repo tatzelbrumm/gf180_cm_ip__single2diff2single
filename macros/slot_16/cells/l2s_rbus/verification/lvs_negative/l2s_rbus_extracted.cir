@@ -1,0 +1,10 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 05:07
+
+.SUBCKT l2s_rbus analog_bus0 analog_bus1 analog_bus2 analog_bus3 bus0_i bus1_i
++ sub vcm vref
+R$1 sub sub sub 12500 ppolyf_u_1k_6p0 L=50U W=4U
+R$2 vref analog_bus3 sub 50000 ppolyf_u_1k_6p0 L=50U W=1U
+R$3 vcm analog_bus2 sub 50000 ppolyf_u_1k_6p0 L=50U W=1U
+R$5 bus0_i analog_bus0 sub 50000 ppolyf_u_1k_6p0 L=50U W=1U
+R$7 bus1_i analog_bus1 sub 50000 ppolyf_u_1k_6p0 L=50U W=1U
+.ENDS l2s_rbus

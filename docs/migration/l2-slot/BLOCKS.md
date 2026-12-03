@@ -23,7 +23,7 @@ blocks built before (all nine rebuild with an empty flat XOR against their commi
 
 Orientation (fixed 2026-12-03): `s16_core.ORIENT` passed KLayout fixpoint codes as a rotation, so "MX" placed a cell
 R0 and "MY" placed it R180. Blocks built before the fix are labelled with the orientation they got (bias_dist_pd's
-BG mirror R180, bypass_rb's capacitors R0) and rebuild bit for bit; pad_ref_rb is the first block with a true MX.
+BG mirror R180, kept) and rebuild bit for bit; bypass_rb was rebuilt with the true MX (coordinator), pad_ref_rb on it.
 
 ## bias_dist_pd
 
@@ -161,13 +161,13 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 | negative LVS (CCBR W doubled in the reference) | fails as expected |
 | Magic DRC / netgen | 0 / match |
 | primitives | `capb_vcm` (a242703), `capb_vref` (a242703) |
-| routing metal | Metal1 0 um2, Metal2 27 um2, Metal3 3 um2 |
+| routing metal | Metal1 0 um2, Metal2 9 um2, Metal3 2 um2 |
 | renders | `macros/pad_ref_rb/bypass_rb/layout/render/bypass_rb.png` (whole, block ports labelled), `bypass_rb_detail.png` |
 
-CBR (capb_vref, 36 x 36 um gate) and CBM (capb_vcm, 24 x 24) side by side, as drawn (R0). The MX asked for at build time was a no-op (orientation bug in s16_core.ORIENT, fixed on 2026-12-03); the router reaches the top plates around the cells. The corrected script rebuilds the committed GDS bit for bit.
+CBR (capb_vref, 36 x 36 um gate) and CBM (capb_vcm, 24 x 24) side by side, mirrored (MX) so that their top plates face the ports on the bottom edge. Rebuilt on 2026-12-03 with the true MX (coordinator); the first build had the capacitors R0 (orientation bug in s16_core.ORIENT).
 
 Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
-vref 1.1, vcm 1.09, vss 0.62.
+vref 0.9, vcm 0.67, vss 0.62.
 
 Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 
