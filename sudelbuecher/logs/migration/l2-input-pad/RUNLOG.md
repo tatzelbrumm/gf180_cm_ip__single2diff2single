@@ -170,3 +170,23 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
 - lu_check (claude/l2-slot bf1f9e2e) baseline: the gutted pad itself (75 um and wr4_4) LU.3 21.02 / LU.4 22.66 um
   (the PDK pad's own clamps); the 155 um amplifier without the pad cell: LU.3 15.00 (old sink), LU.4 9.64,
   LU.7 8.8 % / 5.5 %.
+
+## 2026-12-03 02:18-04:12 UTC: split approved; pad part built and checked (worker restart in between)
+
+- 02:18 owner (via coordinator): option B; 02:19 coordinator approved SPLIT_PROPOSAL.md (d5a19fc7): start the pad part.
+- build_pad75.py (new): cdm_right pad, rtie_pair at (59.5, 214) right of the PAD riser (pg bar lengthened to 65.29),
+  pmos_unit_array4_g53 at (2.5, 215.5) with deg_r4_ab; south nets up a Metal1 lane right of the array, ana into the
+  block's stub from both channels; core pins outn 20 outp 25 vref 30 vbp 36.97 vcm 39.8 x 45 y 50.
+  build_pad_in.build() takes rtie_at (default unchanged). Four cdm_right cells share default-pad names with other
+  content -> renamed *_cdmr in this GDS.
+- First build: DRC 743 rules 0 items, LVS match on the first run (scratchpad pad75_v1). Extraction showed one-sided
+  fold-node coupling (x -> vref 17.3 fF, vcm 11.8 / 16.3, y -> ana 5.8). Rebuilt: vref on a left lane (x 2.0),
+  x / vcm / y right at 0.9 pitch with vcm in the middle, empty south track beside ana, ana riser 41.75:
+  vref sees no fold node, vcm 11.6 / 10.3, y -> ana 3.4 fF. Checks on the final layout: DRC 0; LVS match (48 dev,
+  22 nets); lvs_equiv MATCH vs claude/g2-input-pad 98cbd21c (negative MISMATCH); contacts PASS; edge check ok
+  (harness clone fast-forwarded to ba94c12, read only); lu_check: LU.4 ok, LU.7 2.9 % in the two tail wells.
+- Mistake caught: merged origin/claude/g2-input-pad into my branch (to get the split sheets); undone locally before
+  any push (git reset --keep to the migration merge). Others' work comes in only through migration; their netlists
+  are read with git show (lvs_equiv --rev).
+- Merged migration 6b5bf901 (l1-nmos-arrays 20604d0c merged channels, l1-pmos-arrays fddad169, g2-slot) as 260834b9.
+- Pushed 09789c70. Docs: PAD_PART.md. Open: tail-well LU.7 (unit_array has no ring_rows option; asked).
