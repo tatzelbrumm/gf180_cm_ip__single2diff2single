@@ -1,0 +1,2 @@
+PASS source netlists: 89 devices, 59 nets, 0 mismatch(es) against the unsplit amplifier
+PASS sheet schematic/xschem/s2d_sys.sch (xschem status 10; /var/tmp/check_split_4bygdk2l/s2d_sys.spice): 89 devices, 59 nets, 0 mismatch(es) against the unsplit amplifier

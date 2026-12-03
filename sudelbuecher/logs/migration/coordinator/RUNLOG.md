@@ -284,3 +284,14 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
   project top sheet + testbenches tran / mode / powerup (rerun from the sheets: gain 0.997, modes as reported).
 - All sessions idle or on hold (l1-pmos-arrays, s16_bg restack). Waiting for the owner: keeper, pad strategy,
   bandgap restack after the l1 review, limit items.
+- 23:20 Run 8 done (h-harness). Bundles verified (SHA256SUMS, git bundle verify), pushed to the fork without force:
+  chipalooza_artifacts_run8 817b700 (new), custom_padframe_run8_tree 7d1b48a (new, on cd187f2), chipalooza_logs
+  adffb42..cadc70d (fast-forward). Tag for the owner: chipalooza_logs_run8_final_20261202T2310 on cadc70d.
+
+### 2026-12-03 02:36 UTC
+- Accepted (migration cdbd086a): l1-pmos fddad169 second contact row (LU.7 8.1 / 4.5 / 5.8 %); l2-slot bg_core_pd 6b3e9b1b.
+- Not accepted: bias_dist_pd (LU.7 2.2 / 2.9 / 2.8 % in three wells); l2-slot to rebuild with fddad169 mirrors + PBCV second row.
+- g2-slot block testbenches 454f3bd9 --corners all: 9 rc 0; s16_ctrl (CT-P1 <= 5 kOhm, 49 of 2400 fail) and s16_ls5 (LS-P1 0.3..0.7, 2 of 75 fail) fail against the OLD limits; waiting for g2-slot's commit with the new limits. The pad_ref_rb "fail" string is a note on PRB-S4 (passes).
+- h-harness: go-ahead for "absent, not checked" art checks.
+- Reruns started: l1-nmos 20604d0c (one channel for facing rows), l2-slot 0b14d29f (bias_tree_rb, vref_s2d_rb, PBCV).
+- Owner sent renders: 3 PMOS mirrors, bg_core_pd.

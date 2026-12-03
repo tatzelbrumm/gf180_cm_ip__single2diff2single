@@ -250,3 +250,69 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
   "not verified". Final: claude/l2-slot 8ad7645a.
 
 - 19:35 coordinator: accepted by rerun and merged into migration; s16_bg stays on hold; standing by.
+
+## 2026-12-03 00:10 to 00:15 s16_core repartition, phase 1 (owner via coordinator; task migration 847e50f6)
+
+- Sheets netlisted with g2-slot's xs.py from a migration worktree (oa_core_pd, bias_dist_pd, bg_core_pd, pad_ref_rb +
+  4 sub-sheets, slot_16); compared device by device with s16_core_ref.py and the primitives' netlists
+  (scripts/l2_slot/s16_core_partition.py).
+- Result: 48 sheet devices in s16_core, all with the sheet's size and nets; 7 of 16 primitives mix sheets (the
+  "mess"); bias_dist_pd's 8 BG-leg devices and RVCM sit in s16_bg, bypass caps at slot level; 2 sheet dummies not
+  drawn, 3 drawn otherwise; 8 layout-only dummy groups + SPG listed.
+- Proposal: one cell per sheet (pad_ref_rb as its 4 sub-sheet cells, bypass_rb outside the box); BG legs and RVCM
+  into the box (~75 % of the box); two owner decisions (BG legs leave PA/PB's array; OA mirror split, abutted).
+  docs/migration/l2-slot/S16_CORE_PARTITION.md, claude/l2-slot f92fa16a. Reported; phase 2 waits for acceptance.
+
+## 2026-12-03 00:17 to 00:25 phase 1 amendments (owner): primitive-to-schematic map, MOSFET primitive inventory
+
+- Map (task item 5): prim_sheet_map.py; 11 annotated sheet exports (xschem, boxes + labels per primitive) and tables
+  with xschem positions and finger / row / slot indices from the primitives' JSON; sheets on migration eec51b5e
+  re-netlisted: check_sheets.py 13 sheets, 0 mismatches. PRIM_SHEET_MAP.md, 95f2e4e9; sent to the coordinator.
+- Inventory (task item 4): S16_CORE_PARTITION.md section 7: per sheet the matched groups; 15 new primitive cells
+  (10 PMOS, 5 NMOS), the fitting cells, the 8 mixed cells to retire; decision 3 (BT / BP and SF / NI cross-sheet
+  copies). d4fb62f9. (The earlier entry's end time corrected: phase 1 items 1 to 3 took 00:10 to 00:15.)
+
+## 2026-12-03 00:25 to 00:32 primitive frames: IHP style and per-sheet frame list (owner via coordinator)
+
+- Phase 1 accepted (coordinator ACCEPTANCE, migration 2d6e775c). New: primitives as dashed frames on the sheets (IHP
+  style), drawn after decisions 1 / 2; now only the frame list.
+- IHP style read from tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single (public, read-only clone; claude/c4-replica-bias
+  oa_core_pd.sch etc.): `P 10 5 ... {dash=6}` + `T {[X] ...} ... 0.3 0.3 {layer=10}`; frames there are function groups
+  and, once, a layout cell ([S] input slices (bdp_slice)).
+- frame_list.py: 35 frames for the recommended options; 13 not adjacent on the sheets (bias_dist_pd drawn leg by leg,
+  OA and BG columns interleaved; split frames or owner moves devices); previews render/<sheet>_frames.png (temporary
+  copies). S16_CORE_PARTITION.md section 8, b4401cec / 0f4de7b4.
+
+## 2026-12-03 00:52 to 01:14 primitive re-layout of the l2-slot cells (owner's remarks, migration 46ba5808)
+
+- Task: docs/launch/PRIMITIVE_RELAYOUT_TASK.md. Same devices / W / L / nf / nets, cell names and ports kept; per cell
+  KLayout DRC + LVS, negative test, Magic DRC, netgen; renders whole + zoom; no s16_core / s16_bg rebuild until the
+  coordinator accepts the L1 cells. Generator scripts/l2_slot/relayout_prims.py, outputs macros/l2_slot_primitives/.
+- Drawn again, all checks pass: l2s_su_oa 107.30 x 6.72 -> 54.42 x 7.20 (1e83197d; the user: "much better now"),
+  nsw_rb_slot 11.16 x 10.23 -> 6.54 x 5.28 without a guard ring (e9d61b47; negative pair en / en_b, as vcm / vref
+  is interchangeable), l2s_tgp 6.22 x 5.94 -> 4.78 x 4.48 and l2s_tsn 5.64 x 7.53 -> 3.50 x 3.68 as simple
+  transistors (7143a0ec), bg_nsmall_slot 12.26 x 18.33 -> 8.44 x 12.68 by stretto (c0ccb995).
+- Broken up (bebbf7d5): oa_nsmall_slot and pmos_slot_switches into five generic simple transistors (l2s_n_w10l1,
+  l2s_n_w1l1, l2s_n_w0p5l2, l2s_p_w4l1, l2s_p_w1l1; all checks pass) and group previews with a joined tap strip
+  (KLayout DRC 0): 15.00 x 12.68 (was 14.58 x 19.23) and 33.46 x 7.48 (was 24.70 x 9.32, +9 % area in one row).
+  The NMOS preview's joined strip sat 0.16 um low (implant offset), corrected before the commit.
+- capb_cb (833c8481): PDK model area-only (sm141064.spice:39070), so W x L = 144 um2 keeps C; variants from the
+  passives generator 12x12 (reproduces the cell), 8x18 (24.44 x 13.77, +3 %), 6x24 (30.44 x 11.77, +9 %), all
+  checks pass, variants fail against the 12x12 netlist (negative). Recommendation: keep 12 x 12 until the s16_core
+  rebuild; a ring-less moscap would save ~25 % [I] (l1-passives' generator, not asked).
+- docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md, SUMMARY row 19; each step reported to the coordinator.
+
+## 2026-12-03 01:14 to 01:40 renders, stretto stage, single transistors, latch-up, Metal1-Metal3
+
+- Coordinator rule 0 (only my rows) acknowledged; render format (cropped, size band, PIL labels): whole batch rerun,
+  all checks pass, geometry XOR 0 against 833c8481 (7965e7e3 .. cb69fc23); coordinator accepted 833c8481 / 826d5eb6.
+- Owner: bg_nsmall_slot, oa_nsmall_slot, pmos_slot_switches go to the stretto stage (8fb9d470); then
+  "pmos_slot_switches need to be broken up": groups by destination ps_out_switches (PS0..2), ps_select_switches
+  (TSP, SPU), SVPG / SPG single (d789706e). Coordinator 01:25: l2-slot places them, l1 cells pmos_dist_switches,
+  pmos_oa_core_misc, pmos_bg_startup dropped; frame list one frame per single transistor (d18964fd; l2s_p_w2l1).
+- Owner via coordinator: CB aspect ratio at the stretto stage; end dummies take the gate net; P8C flag = decision 2
+  (6a1f397a). BNC as l2s_n_w1l15; guard rings: one contact row, shared strips, block tie-down; design manual 14.3.1
+  LU.3 / LU.4 (MV 15 um), LU.7, LU.8 quoted (readthedocs drm_14_3_1); lu_check.py: all cells pass LU.3 / LU.4
+  (max 10.52 um), l2s_n_w10l1 alone 1.9 % < LU.7 3 % (bf1f9e2e).
+- Owner (f381e89e): rebuild ignores the art, Metal1-Metal3 only. Inventory of Via3+ today; conflict: the wrapper's
+  four supply pins are on Metal5; proposal one via stack per supply pin, exempt (4167df23). Reported.

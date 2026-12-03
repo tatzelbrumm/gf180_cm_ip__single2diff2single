@@ -1,0 +1,80 @@
+## gf180_cm_io__asig_in
+- pad_net: True
+- nc_area: 1289.44
+- pc_area: 1532.8
+- nc_mk_area: 1448.56
+- pc_mk_area: 1800.0
+- nc_pad_unmarked: 40.0
+- pc_pad_unmarked: 40.0
+- IO.1:
+  - a1: 6/6 pieces enclosed, 3 ring(s)/hole(s), max gap 3.94 um, ring width >= 1.0 um, PCOMP-in-Nwell inside 0.0 um2
+  - a2: 6/6 pieces enclosed, 2 ring(s)/hole(s), max gap 6.49 um (<= 15: True), ring width >= 1.5 um (>= 2: False)
+  - b: 0.84 um (<= 2.0: True)
+  - pieces: 6
+  - bbox: (15670,75540;59110,304405)
+- IO.3:
+  - a1: 8/8 pieces enclosed, 3 ring(s)/hole(s), max gap 3.49 um, ring width >= 1.0 um
+  - a2: 8/8 pieces enclosed, 2 ring(s)/hole(s), max gap 14.54 um (<= 15: True), ring width >= 1.5 um (>= 2: False)
+  - b: none in zone
+  - pieces: 8
+  - bbox: (12295,145920;62715,288220)
+## gf180_cm_io__asig_out
+- pad_net: True
+- nc_area: 952.42
+- pc_area: 1906.0
+- nc_mk_area: 1410.44
+- pc_mk_area: 2700.0
+- nc_pad_unmarked: 40.0
+- pc_pad_unmarked: 40.0
+- IO.1:
+  - a1: 5/5 pieces enclosed, 3 ring(s)/hole(s), max gap 4.90 um, ring width >= 0.5 um, PCOMP-in-Nwell inside 0.0 um2
+  - a2: 5/5 pieces enclosed, 2 ring(s)/hole(s), max gap 9.02 um (<= 15: True), ring width >= 1.5 um (>= 2: False)
+  - b: 0.84 um (<= 2.0: True)
+  - pieces: 5
+  - bbox: (16680,73450;58020,304315)
+- IO.3:
+  - a1: 7/7 pieces enclosed, 3 ring(s)/hole(s), max gap 3.63 um, ring width >= 1.0 um
+  - a2: 7/7 pieces enclosed, 2 ring(s)/hole(s), max gap 10.03 um (<= 15: True), ring width >= 1.5 um (>= 2: False)
+  - b: none in zone
+  - pieces: 7
+  - bbox: (12305,133450;62725,288130)
+## gf180mcu_ocd_io__in_c
+- pad_net: True
+- nc_area: 1290.1
+- pc_area: 1534.12
+- nc_mk_area: 1448.56
+- pc_mk_area: 1800.0
+- nc_pad_unmarked: 40.66
+- pc_pad_unmarked: 41.32
+- IO.1:
+  - a1: 7/7 pieces enclosed, 4 ring(s)/hole(s), max gap 239.63 um, ring width >= 0.0 um, PCOMP-in-Nwell inside 2336.1 um2
+  - a2: 6/7 pieces enclosed, 2 ring(s)/hole(s), max gap 6.49 um (<= 15: True), ring width >= 1.5 um (>= 2: False)
+  - b: 3.84 um (<= 2.0: False)
+  - pieces: 7
+  - bbox: (15670,75540;59110,307565)
+- IO.3:
+  - a1: 8/9 pieces enclosed, 3 ring(s)/hole(s), max gap 3.49 um, ring width >= 1.0 um
+  - a2: 9/9 pieces enclosed, 3 ring(s)/hole(s), max gap 231.93 um (<= 15: False), ring width >= 0.0 um (>= 2: False)
+  - b: 1.34 um (<= 5.0: True)
+  - pieces: 9
+  - bbox: (12295,145920;62715,301365)
+## gf180mcu_ocd_io__bi_24t
+- pad_net: True
+- nc_area: 1257.22
+- pc_area: 2280.52
+- nc_mk_area: 1410.44
+- pc_mk_area: 2700.0
+- nc_pad_unmarked: 40.66
+- pc_pad_unmarked: 41.32
+- IO.1:
+  - a1: 7/7 pieces enclosed, 4 ring(s)/hole(s), max gap 239.54 um, ring width >= 0.0 um, PCOMP-in-Nwell inside 3236.1 um2
+  - a2: 6/7 pieces enclosed, 2 ring(s)/hole(s), max gap 9.02 um (<= 15: True), ring width >= 1.5 um (>= 2: False)
+  - b: 3.84 um (<= 2.0: False)
+  - pieces: 7
+  - bbox: (16680,73450;58020,307475)
+- IO.3:
+  - a1: 8/9 pieces enclosed, 3 ring(s)/hole(s), max gap 3.63 um, ring width >= 1.0 um
+  - a2: 9/9 pieces enclosed, 3 ring(s)/hole(s), max gap 231.84 um (<= 15: False), ring width >= 0.0 um (>= 2: False)
+  - b: 1.34 um (<= 5.0: True)
+  - pieces: 9
+  - bbox: (12305,133450;62725,301275)

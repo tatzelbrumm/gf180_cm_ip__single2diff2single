@@ -8,7 +8,7 @@ Session `session_01XU3KH9tDeSTYVyEJmYgyyg`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-02 20:09; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 03:32; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:03
 
@@ -7894,7 +7894,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg" && git 
 
 Pushed `d2d92dc`. Notes, RUNLOG and chat log next:
 
-*[RUNLOG, chat log export, push notes (in the cloud container).]*
+*[RUNLOG, chat log export, push notes (in the cloud container; 4 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -7910,6 +7910,961 @@ cd /home/user/sudel; cat >> sudelbuecher/logs/migration/g2-input-pad/RUNLOG.md <
   already listed in SUMMARY open problem 6) place the top symbol, whose pins changed.
 E
 T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg claude-opus-5-5 | tail -1; sed -i 's/cm\.hardware/<email-local-part>/g' $T; grep -c "cm\.hardware\|@gmail\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: drawn xschem sheets (PNGs, round-trip log), RUNLOG; chatlog export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Set task 6 to completed.]*
+
+All eight input-pad schematics are now drawn with real wires and pushed to `claude/g2-input-pad` (`d2d92dc`). Each one netlists back to my source netlist with 0 mismatches, device by device (8 of 8). As a check on the checker, a deliberately renamed net fails with 2 differences.
+
+They follow the IHP input pad sheets (branch `claude/c5-slot7-schematics`):
+
+| Sheet | Round trip | How it was made |
+| --- | --- | --- |
+| `unit_r2` | PASS, 8 devices | Drawn after the IHP `unit_r2`; the four poly resistors are a chain between the two sources |
+| `s2d_bias_diodes` | PASS, 4 devices | Drawn new (no IHP counterpart) |
+| `s2d_en` | PASS, 4 devices | Drawn new |
+| `s2d_pad_in` | PASS, 3 devices | Same arrangement as IHP `s2d_pad_esd` |
+| `s2d_bias_tree` | PASS, 8 devices | Drawn new |
+| `s2d_mpdda` | PASS, 24 devices | IHP sheet carried over (same placement and wires, gf180 devices, `cap_nmos_06v0` loads); IHP-only dummies removed, my two sink dummies added at the right |
+| `s2d_mpdda_pd` | PASS, 5 devices | IHP sheet carried over; IHP's dummy block removed |
+| top `gf180mcu_IOPadSingle2Diff` | PASS, 5 devices | Arranged like the IHP top sheet (pad top left, buffer right, bias below), plus the enable cell |
+
+Labels are used only where a wire would have to cross a whole bundle of signal lines: the block supplies and `en_b` on the top sheet, the resistor bodies in `s2d_pad_in`, and two in the bias tree.
+
+Things you may want to touch up by hand:
+- **`s2d_mpdda_pd`:** the IHP sheet had drain and source of TPN/TNN swapped relative to its own netlist, so I mirrored those two vertically. Their size text now overlaps TPP/TNP's.
+- **Bias tree and top sheet:** there are several crossings without dots where bias lines meet.
+- **`unit_r2`:** you said it needs manual edits. Once you've edited a sheet, it becomes the source; don't rerun the generators over it, and I can check your version by topology.
+
+Two old testbenches from October (`testbenches/xschem/..._tb_dc.sch` and `verification/cace/templates/..._tb_input.sch`) place the top symbol, whose pins have changed. I left them alone: they were already out of date and listed as stale in SUMMARY.md, and the acceptance deck doesn't use them.
+
+The generators are kept:
+- `scripts/draw_xschem.py` draws six of the sheets.
+- `scripts/port_ihp_sheet.py` carried the other two over from IHP.
+- The old label-only draft generator now writes to `schematic/xschem_draft/` instead of overwriting.
+
+SUMMARY.md section 6 and the macro README describe this. The PNGs of all eight sheets and the check log are on `sudel_buecher` under `logs/migration/g2-input-pad/xschem_drawn/`; the RUNLOG entry and re-exported chat log are pushed there too. The coordinator has the sheet list, PNG paths and check result.
+
+## Turn 35 — 2026-12-03 03:20
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+A new task from the coordinator: split my input pad sheets per l2-input-pad's `SPLIT_PROPOSAL.md`. Merging `migration` first, then reading the proposal:
+
+*[Merge migration; read split proposal (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git status --short | head -5; git fetch -q origin migration && git merge --no-edit FETCH_HEAD 2>&1 | tail -2; git log --oneline -3 | cat; git fetch -q origin claude/l2-input-pad && git show d5a19fc7:docs/migration/l2-input-pad/SPLIT_PROPOSAL.md 2>&1 | head -150
+```
+
+</details>
+
+*[Find wires crossing x=1400 in s2d_mpdda (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/schematic/xschem; git log --oneline -2 -- . | cat; awk '$1=="N"{x1=$2;x2=$4; if (x1<x2){a=x1;b=x2}else{a=x2;b=x1}; if (a<1400 && b>1400) print}' s2d_mpdda.sch; echo ---; grep -E "^C \{(devices/(i|o|io)pin|unit_r2)" s2d_mpdda.sch | cut -c1-90
+```
+
+</details>
+
+*[See owner's hand edits; rerun round trip (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git show --stat --format='%h %an %cs %s' e218eb73 | grep -E "IOPadSingle2Diff|^e218" | head -30; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I macros/gf180mcu_IOPadSingle2Diff/scripts/check_xschem.py 2>&1 | tail -12
+```
+
+</details>
+
+Your edit is to the top sheet only, and all eight still match the netlists. Rendering your version to see the style changes you made:
+
+*[Render owner's edited top sheet (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; export PDK_ROOT=/foss/pdks PDK=gf180mcuD; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/gf180mcu_IOPadSingle2Diff.sch $S/png/top_owner.png 1800
+```
+
+</details>
+
+*[Read top_owner.png (in the cloud container; image shown to the assistant).]*
+
+*[Check how the deck locates the DUT netlist (in the cloud container; 45 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; sed -n 1,60p macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml | grep -nE "path|netlist|schem|name|spice|dut|DUT" ; grep -n "model\b\|design\|netlist" scripts/acceptance/run_deck.py | head -20; ls macros/gf180mcu_IOPadSingle2Diff/netlist/*
+```
+
+</details>
+
+*[Find consumers of the top netlist (in the cloud container; 33 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; grep -rln "gf180mcu_IOPadSingle2Diff.spice\|gf180mcu_IOPadSingle2Diff\b" --include=*.py --include=*.spice --include=*.yaml --include=*.sh --include=Makefile macros/gf180mcu_IOPadSingle2Diff scripts 2>/dev/null | grep -v "results/\|_work/" | head -30; grep -n "INC\|gf180mcu_IOPadSingle2Diff" macros/gf180mcu_IOPadSingle2Diff/scripts/sim/tb.py | head
+```
+
+</details>
+
+*[List wires per net in s2d_mpdda sheet (in the cloud container; 60 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/schematic/xschem; for n in x y vin vref vfbp vfbn voutp voutn vcm vbp vbn vbpc vbnc vdd vss; do echo "== $n: $(grep -c "lab=$n}" s2d_mpdda.sch) items"; grep -E "^N .*\{lab=$n\}" s2d_mpdda.sch | awk '{print $2,$3,$4,$5}' | tr '\n' ';' | cut -c1-600; echo; grep -E "^C \{devices/(lab_pin|lab_wire|ipin|opin|iopin).*lab=$n\}" s2d_mpdda.sch | awk '{print $2,$3,$4,$5,$6}' | tr '\n' ';'; echo; done 2>/dev/null | head -80
+```
+
+</details>
+
+*[Read check_xschem comparison code (in the cloud container; 109 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; sed -n 30,140p scripts/check_xschem.py
+```
+
+</details>
+
+Writing the netlists first (source of truth), moving today's top netlist to `unsplit/`:
+
+*[Move unsplit top netlist; read it (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/netlist/source; mkdir -p unsplit; git mv gf180mcu_IOPadSingle2Diff.spice unsplit/gf180mcu_IOPadSingle2Diff.spice; cat unsplit/gf180mcu_IOPadSingle2Diff.spice | grep -v "^\*\*\*" | head -40
+```
+
+</details>
+
+*[Write split source netlists (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/netlist/source; cat > gf180mcu_IOPadSingle2Diff.spice <<'E'
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* gf180mcu_IOPadSingle2Diff: PAD PART of the split input pad (owner 2026-12-03, option B: input pair in the 75 um pad;
+* l2-input-pad docs/migration/l2-input-pad/SPLIT_PROPOSAL.md). The cell the pad frame places: the gutted pad with its
+* clamp tie-offs (Xp) and the four signal units of the DDA (A1 A2 on ana / vref, F1 F2 on vcm / outp and outn / vcm),
+* taken out of s2d_mpdda. Everything else is in s2d_slot (s2d_slot.spice); s2d_sys (s2d_sys.spice) joins both with
+* today's 12 deck pins. Before the split this file held the whole amplifier: unsplit/gf180mcu_IOPadSingle2Diff.spice
+* (reverting = that file back here and s2d_slot's devices back into the pad sheet).
+* Pad pins DVDD DVSS VDD VSS pad; core-edge pins (to the slot) outn outp vref vbp vcm x y.
+* Rsub (VSS to DVSS through the p-substrate, 1 Ohm, lvs_ignore) stays here: the pad part is the only part with both.
+* Includes: s2d_units.spice s2d_pad_in.spice ../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice
+.subckt gf180mcu_IOPadSingle2Diff DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y
+Xp DVDD DVSS VDD VSS pad ana s2d_pad_in
+XA1 x y ana vref DVDD DVSS vbp unit_r2
+XA2 x y ana vref DVDD DVSS vbp unit_r2
+XF1 x y vcm outp DVDD DVSS vbp unit_r2
+XF2 x y outn vcm DVDD DVSS vbp unit_r2
+Rsub DVSS VSS 1
+.ends gf180mcu_IOPadSingle2Diff
+E
+cat > s2d_slot.spice <<'E'
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* s2d_slot: SLOT PART of the split input pad (SPLIT_PROPOSAL.md, l2-input-pad): the rest of s2d_mpdda (CMFB units M1 M2,
+* folded cascode, loads, CMFB diode, load capacitors, sink dummies), the four power-down switches of s2d_mpdda_pd,
+* the enable s2d_en and the bias tree s2d_bias_tree. Supplies vdd / vss = the pad ring DVDD / DVSS (s2d_sys).
+* Devices and sizes as in s2d_mpdda.spice / s2d_pd.spice (same names); nets renamed: voutp = vfbp = outp,
+* voutn = vfbn = outn. en_3v3_b: port kept, NOT USED (fail-safe enable makes en_b on the ring, as before).
+* Includes: s2d_units.spice s2d_pd.spice
+.subckt s2d_slot vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn
+* --- CMFB units (same polarity), sinks, cascodes, loads, CMFB diode (s2d_mpdda)
+XM1 xc yc outp vcm vdd vss vbp unit_r2
+XM2 xc yc outn vcm vdd vss vbp unit_r2
+XSX x vbn vss vss nfet_06v0 W=30u L=6u nf=5
+XSY y vbn vss vss nfet_06v0 W=30u L=6u nf=5
+XCX outp vbnc x vss nfet_06v0 W=10u L=2u nf=1
+XCY outn vbnc y vss nfet_06v0 W=10u L=2u nf=1
+XLP lp vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=4
+XLN ln vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=4
+XLPC outp vbpc lp vdd pfet_06v0 W=10u L=2u nf=1
+XLNC outn vbpc ln vdd pfet_06v0 W=10u L=2u nf=1
+XSXC xc vbn vss vss nfet_06v0 W=18u L=6u nf=3
+XSYC yc vbn vss vss nfet_06v0 W=18u L=6u nf=3
+XCXC vcmfb vbnc xc vss nfet_06v0 W=10u L=2u nf=1
+XCYC vdd vbnc yc vss nfet_06v0 W=10u L=2u nf=1
+XD dd vcmfb vdd vdd pfet_06v0 W=24u L=4u nf=4
+XDC vcmfb vbpc dd vdd pfet_06v0 W=10u L=2u nf=1
+XCLP outp vss cap_nmos_06v0 c_width=10u c_length=10u
+XCLN outn vss cap_nmos_06v0 c_width=10u c_length=10u
+XMDS1 vss vbn vss vss nfet_06v0 W=60u L=6u nf=10
+XMDS2 vss vbn vss vss nfet_06v0 W=54u L=6u nf=9
+* --- power-down switches (s2d_mpdda_pd): disabled, outp and outn are tied to vcm
+XTPN outp en_b vcm vss nfet_06v0 W=1u L=1u nf=1
+XTPP outp en_3v3 vcm vdd pfet_06v0 W=1u L=1u nf=1
+XTNN outn en_b vcm vss nfet_06v0 W=1u L=1u nf=1
+XTNP outn en_3v3 vcm vdd pfet_06v0 W=1u L=1u nf=1
+* --- enable and bias
+Xe vdd vss en_3v3 en_b s2d_en
+Xt vdd vss iref vbp vbn vbpc vbnc en_3v3 en_b s2d_bias_tree
+.ends s2d_slot
+E
+cat > s2d_sys.spice <<'E'
+* SPDX-FileCopyrightText: 2026 Christoph Maier
+* SPDX-License-Identifier: Apache-2.0
+* s2d_sys: simulation wrapper of the split input pad (no layout cell): pad part + slot part with the 12 deck pins of the
+* unsplit gf180mcu_IOPadSingle2Diff. vdd = DVDD, vss = DVSS. Flattened, it equals unsplit/gf180mcu_IOPadSingle2Diff.spice
+* device by device (scripts/check_split.py).
+* Includes: gf180mcu_IOPadSingle2Diff.spice s2d_slot.spice (and theirs)
+.subckt s2d_sys DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b
+Xpad DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y gf180mcu_IOPadSingle2Diff
+Xslot DVDD DVSS iref en_3v3 en_3v3_b vcm vbp x y outp outn s2d_slot
+.ends s2d_sys
+E
+grep -c "" gf180mcu_IOPadSingle2Diff.spice s2d_slot.spice s2d_sys.spice; diff <(grep -E "^X(S|C|L|D|M)" s2d_mpdda.spice | sed 's/voutp/outp/;s/voutn/outn/;s/vfbp/outp/;s/vfbn/outn/' | sort) <(grep -E "^X(S|C|L|D|M)" s2d_slot.spice | sort)
+```
+
+</details>
+
+*[Wrote check_split.py (in the cloud container; 1 lines of output).]*
+
+*[Run identity check on source netlists + negative test (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 -I scripts/check_split.py; echo "exit $?"; python3 - <<'E'
+import sys; sys.path.insert(0,'scripts')
+import check_split as S, gen_xschem as G
+subs=G.parse(S.COMMON+['gf180mcu_IOPadSingle2Diff.spice','s2d_slot.spice','s2d_sys.spice'],G.SRC)
+r=S.flatten(G.parse(S.COMMON+['unsplit/gf180mcu_IOPadSingle2Diff.spice'],G.SRC),'gf180mcu_IOPadSingle2Diff')
+c=S.flatten(subs,'s2d_sys')
+# negative test: swap two nets of one device in the candidate
+c2=[(p,m,(n[::-1] if p=='Xslot.XSX' else n),q) for p,m,n,q in c]
+e,_,_=S.compare(r,c2,subs['s2d_sys']['pins']); print('negative test (XSX nets reversed):', len(e), 'mismatches;', e[:2])
+E
+```
+
+</details>
+
+*[Move unsplit top sheet to xschem_unsplit (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/schematic; mkdir -p xschem_unsplit; git mv xschem/gf180mcu_IOPadSingle2Diff.sch xschem_unsplit/; git mv xschem/gf180mcu_IOPadSingle2Diff.sym xschem_unsplit/; sed 's|^append_xschem_library_path_unique \[file dirname \[info script\]\]$|append_xschem_library_path_unique [file dirname [info script]]\n# the unsplit top sheet (before the 2026-12-03 split) uses the sub-sheets of ../xschem\nappend_xschem_library_path_unique [file join [file dirname [info script]] ../xschem]|' xschem/xschemrc > xschem_unsplit/xschemrc; grep -n "append_xschem_library_path_unique \[file" xschem_unsplit/xschemrc; cat > xschem_unsplit/README.md <<'E'
+# Unsplit input pad (before 2026-12-03)
+
+`gf180mcu_IOPadSingle2Diff.sch` / `.sym` here: the whole amplifier as one pad cell (pad, enable, bias tree,
+`s2d_mpdda_pd`), as hand-edited by the owner (e218eb73). Netlist: `../../netlist/source/unsplit/gf180mcu_IOPadSingle2Diff.spice`.
+Its sub-sheets (`s2d_mpdda_pd`, `s2d_mpdda`, `s2d_en`, `s2d_bias_tree`, `s2d_pad_in`, `unit_r2`) stay in `../xschem`.
+Since the split (owner, option B: input pair in the 75 um pad; l2-input-pad SPLIT_PROPOSAL.md) the cell
+`gf180mcu_IOPadSingle2Diff` in `../xschem` is the pad part; `s2d_slot` is the slot part and `s2d_sys` joins them
+(same 12 pins as this sheet). `scripts/check_split.py --sheet` shows that flattened `s2d_sys` equals this amplifier.
+Reverting the split: these two files back to `../xschem` and the netlist back to `netlist/source/`.
+E
+ls xschem_unsplit
+```
+
+</details>
+
+*[Read checker main and generator tables (in the cloud container; 41 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; sed -n 138,190p scripts/check_xschem.py; grep -n "SYM_SIDES\|'gf180mcu_IOPadSingle2Diff':" scripts/gen_xschem.py | head
+```
+
+</details>
+
+*[Created task "Split input pad sheets (pad part / s2d_slot / s2d_sys)".]*
+
+*[Update generator/checker; check unsplit sheet and drafts (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/gen_xschem.py'
+s=open(p).read()
+s=s.replace("FILES = ['s2d_units.spice', 's2d_mpdda.spice', 's2d_pd.spice', 's2d_pad_in.spice', 'gf180mcu_IOPadSingle2Diff.spice']",
+"FILES = ['s2d_units.spice', 's2d_mpdda.spice', 's2d_pd.spice', 's2d_pad_in.spice', 'gf180mcu_IOPadSingle2Diff.spice',\n         's2d_slot.spice', 's2d_sys.spice']")
+s=s.replace("""CELLS = ['unit_r2', 's2d_mpdda', 's2d_mpdda_pd', 's2d_bias_diodes', 's2d_bias_tree', 's2d_en', 's2d_pad_in',
+         'gf180mcu_IOPadSingle2Diff']""","""CELLS = ['unit_r2', 's2d_mpdda', 's2d_mpdda_pd', 's2d_bias_diodes', 's2d_bias_tree', 's2d_en', 's2d_pad_in',
+         'gf180mcu_IOPadSingle2Diff', 's2d_slot', 's2d_sys']
+# since the split (2026-12-03) gf180mcu_IOPadSingle2Diff is the pad part; the unsplit amplifier is
+# netlist/source/unsplit/gf180mcu_IOPadSingle2Diff.spice with its sheet in schematic/xschem_unsplit/""")
+s=s.replace("""    'gf180mcu_IOPadSingle2Diff': ['DVDD', 'DVSS', 'VDD', 'VSS', 'pad', 'vcm', 'vref', 'iref', 'en_3v3', 'en_3v3_b'],""",
+"""    'gf180mcu_IOPadSingle2Diff': ['DVDD', 'DVSS', 'VDD', 'VSS', 'pad'],
+    's2d_slot': ['vdd', 'vss', 'iref', 'en_3v3', 'en_3v3_b'],
+    's2d_sys': ['DVDD', 'DVSS', 'VDD', 'VSS', 'pad', 'vcm', 'vref', 'iref', 'en_3v3', 'en_3v3_b'],""")
+s=s.replace("""    'gf180mcu_IOPadSingle2Diff': [['Xp', 'Xe'], ['Xt', 'Xa'], ['Rsub']],""",
+"""    'gf180mcu_IOPadSingle2Diff': [['Xp'], ['XA1', 'XA2', 'XF1', 'XF2'], ['Rsub']],
+    's2d_slot': [['LP', '!LN', 'D'], ['LPC', '!LNC', 'DC'], ['XM1', 'XM2'], ['CX', '!CY', 'CXC', 'CYC'],
+                 ['SX', '!SY', 'SXC', '!SYC'], ['CLP', 'CLN', 'MDS1', 'MDS2'], ['TPP', 'TNP', 'TPN', 'TNN'], ['Xe', 'Xt']],
+    's2d_sys': [['Xpad', 'Xslot']],""")
+open(p,'w').write(s)
+p='scripts/check_xschem.py'
+s=open(p).read()
+s=s.replace("""    cells = args or G.CELLS
+    subs = G.parse()""","""    if '--unsplit' in args:   # the unsplit amplifier (schematic/xschem_unsplit, netlist/source/unsplit)
+        args.remove('--unsplit')
+        if '--sheets' not in sys.argv:
+            sheet_dir = os.path.join(G.MACRO, 'schematic', 'xschem_unsplit')
+        subs = G.parse(G.FILES[:4] + ['unsplit/gf180mcu_IOPadSingle2Diff.spice'])
+        cells = args or ['gf180mcu_IOPadSingle2Diff']
+    else:
+        subs = G.parse()
+        cells = args or G.CELLS""")
+s=s.replace("""    python3 -I scripts/check_xschem.py [--sheets DIR] [--log FILE] [cell ...]""","""    python3 -I scripts/check_xschem.py [--sheets DIR] [--log FILE] [--unsplit] [cell ...]
+
+--unsplit: check the unsplit amplifier sheet (schematic/xschem_unsplit) against netlist/source/unsplit/.""")
+open(p,'w').write(s)
+E
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/check_xschem.py --unsplit 2>&1 | tail -3; python3 -I scripts/gen_xschem.py > /dev/null && python3 -I scripts/check_xschem.py --sheets schematic/xschem_draft 2>&1 | tail -3
+```
+
+</details>
+
+*[Draw pad part and s2d_sys; check (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/draw_xschem.py'
+s=open(p).read()
+a=s.index('def top(subs):'); b=s.index('CELLS = {')
+new='''def top(subs):
+    """pad part of the split input pad (since 2026-12-03; the unsplit sheet is in schematic/xschem_unsplit/)"""
+    cell = 'gf180mcu_IOPadSingle2Diff'
+    # symbol: pad pins left / top / bottom, the seven core-edge pins on the right in the order of the pad's core edge
+    write_sym(cell, (-160, -160, 160, 160),
+              [('DVDD', 40, -180, 'inout'), ('DVSS', 40, 180, 'inout'), ('VDD', -40, -180, 'inout'),
+               ('VSS', -40, 180, 'inout'), ('pad', -180, 0, 'inout'), ('outn', 180, -120, 'in'),
+               ('outp', 180, -80, 'in'), ('vref', 180, -40, 'in'), ('vbp', 180, 0, 'in'), ('vcm', 180, 40, 'in'),
+               ('x', 180, 80, 'out'), ('y', 180, 120, 'out')],
+              [('@symname', -150, -130, 0.25), ('@name', -150, 110, 0.3), ('pad part: Xp + A1 A2 F1 F2', -150, -30, 0.2)])
+    s = Sheet(cell, subs)
+    s.top = -1260
+    for n, y in [('DVDD', -1240), ('VDD', -1220), ('pad', -620), ('VSS', -280), ('DVSS', -200)]:
+        s.port('iopin', n, 60, y)
+    for n, y in [('vbp', -1160), ('vref', -880), ('vcm', -860), ('outp', -840), ('outn', -820), ('x', -460),
+                 ('y', -440)]:
+        s.port('iopin', n, 1800, y, flip=0)
+    # [P] the gutted pad with its clamp tie-offs; ana = the protected node
+    s.dev('Xp', 260, -620)
+    s.w('VDD', (60, -1220), (220, -1220), 'Xp.VDD'); s.w('DVDD', 'Xp.DVDD', (300, -1240))
+    s.w('pad', (60, -620), 'Xp.PAD')
+    s.w('VSS', (60, -280), (220, -280), 'Xp.VSS'); s.w('DVSS', 'Xp.DVSS', (300, -200))
+    s.dev('Rsub', 180, -250, 2, 0); s.w('DVSS', 'Rsub.P', (180, -200))
+    # [A] the four signal units of the DDA: A1 = A2 (ana, vref), F1 (vcm, outp), F2 (outn, vcm)
+    s.w('DVDD', (60, -1240), (1460, -1240)); s.w('DVSS', (60, -200), (1540, -200))
+    s.w('vbp', (640, -1160), (1800, -1160))
+    gp_bus = {'XA1': -900, 'XA2': -900, 'XF1': -860, 'XF2': -820}
+    gn_bus = {'XA1': -880, 'XA2': -880, 'XF1': -840, 'XF2': -860}
+    for u, x in [('XA1', 600), ('XA2', 900), ('XF1', 1200), ('XF2', 1500)]:
+        s.dev(u, x, -1060)
+        nets = s.pins[(u, '_nets')]          # x y gp gn vdd vss vbp
+        s.w('DVDD', u + '.vdd', (x - 40, -1240)); s.w('vbp', u + '.vbp', (x + 40, -1160))
+        s.w(nets[2], u + '.gp', (x - 140, -1080), (x - 140, gp_bus[u]))
+        s.w(nets[3], u + '.gn', (x - 120, -1040), (x - 120, gn_bus[u]))
+        s.w('x', u + '.x', (x - 40, -460)); s.w('y', u + '.y', (x, -440)); s.w('DVSS', u + '.vss', (x + 40, -200))
+    s.w('ana', 'Xp.ana', (400, -620), (400, -900), (760, -900)); s.label(560, -900, 'ana', wire=True)
+    s.w('vref', (480, -880), (1800, -880)); s.w('vcm', (1060, -860), (1800, -860))
+    s.w('outp', (1080, -840), (1800, -840)); s.w('outn', (1360, -820), (1800, -820))
+    s.w('x', (560, -460), (1800, -460)); s.w('y', (600, -440), (1800, -440))
+    s.write('gf180mcu_IOPadSingle2Diff: PAD PART of the split input pad (input pair in the 75 um pad, owner 2026-12-03)',
+            ['the gutted pad Xp (clamp tie-offs) and the four signal units A1 A2 F1 F2 of the DDA; the rest is s2d_slot, '
+             's2d_sys joins both (l2-input-pad SPLIT_PROPOSAL.md)',
+             'core-edge pins on the right: outn outp vref vbp vcm x y; Rsub: VSS to DVSS through the p-substrate '
+             '(1 Ohm, LVS: open). Unsplit sheet: ../xschem_unsplit/',
+             'netlist: ../../netlist/source/gf180mcu_IOPadSingle2Diff.spice'])
+
+
+def s2d_slot_sym():
+    # left side faces the pad part (same order and spacing as its core edge, without vref); iref / enables at the bottom
+    write_sym('s2d_slot', (-160, -160, 160, 160),
+              [('vdd', 0, -180, 'inout'), ('vss', 60, 180, 'inout'), ('iref', -100, 180, 'in'),
+               ('en_3v3', -60, 180, 'in'), ('en_3v3_b', -20, 180, 'in'), ('vcm', -180, 40, 'in'),
+               ('vbp', -180, 0, 'out'), ('x', -180, 80, 'in'), ('y', -180, 120, 'in'), ('outp', -180, -80, 'out'),
+               ('outn', -180, -120, 'out')],
+              [('@symname', -150, -150, 0.25), ('@name', -150, 0, 0.3)])
+
+
+def s2d_sys(subs):
+    s2d_slot_sym()
+    s = Sheet('s2d_sys', subs)
+    s.top = -1020
+    for n, y in [('DVDD', -1000), ('VDD', -960), ('vref', -860), ('pad', -500), ('vcm', -280), ('iref', -240),
+                 ('en_3v3', -200), ('en_3v3_b', -160), ('VSS', -80), ('DVSS', -40)]:
+        s.port('ipin' if n in ('vref', 'vcm', 'en_3v3', 'en_3v3_b') else 'iopin', n, 60, y)
+    s.port('opin', 'outp', 1600, -840); s.port('opin', 'outn', 1600, -820)
+    s.dev('Xpad', 500, -500); s.dev('Xslot', 1100, -500)
+    s.w('DVDD', (60, -1000), (1100, -1000)); s.w('VDD', (60, -960), (460, -960))
+    s.w('VDD', 'Xpad.VDD', (460, -960)); s.w('DVDD', 'Xpad.DVDD', (540, -1000)); s.w('DVDD', 'Xslot.vdd', (1100, -1000))
+    s.w('VSS', (60, -80), (460, -80), 'Xpad.VSS'); s.w('DVSS', (60, -40), (1160, -40))
+    s.w('DVSS', 'Xpad.DVSS', (540, -40)); s.w('DVSS', 'Xslot.vss', (1160, -40))
+    s.w('pad', (60, -500), 'Xpad.pad')
+    for n in ['outn', 'outp', 'vbp', 'vcm', 'x', 'y']:       # the core edge: straight across
+        s.w(n, 'Xpad.' + n, 'Xslot.' + n)
+    s.w('outp', (740, -580), (740, -840), (1600, -840)); s.w('outn', (760, -620), (760, -820), (1600, -820))
+    s.w('vref', (60, -860), (700, -860), (700, -540), 'Xpad.vref')
+    s.w('vcm', (60, -280), (780, -280), (780, -460))
+    for n, y, x in [('iref', -240, 1000), ('en_3v3', -200, 1040), ('en_3v3_b', -160, 1080)]:
+        s.w(n, (60, y), (x, y), 'Xslot.' + n)
+    for n, x in [('vbp', 820), ('x', 820), ('y', 820)]:
+        _, py = s.P('Xpad.' + n); s.label(x, py, n, wire=True)
+    s.write('s2d_sys: the split input pad for simulation (pad part + slot part), the 12 pins of the unsplit pad',
+            ['Xpad = gf180mcu_IOPadSingle2Diff (pad part, in the pad frame), Xslot = s2d_slot (slot part); '
+             'vdd = DVDD, vss = DVSS. No layout cell (sheet only).',
+             'the seven core-edge signals run straight across; flattened, this equals the unsplit amplifier device by '
+             'device (scripts/check_split.py --sheet)'])
+
+
+'''
+s=s[:a]+new+s[b:]
+s=s.replace("""         's2d_bias_tree': s2d_bias_tree, 'gf180mcu_IOPadSingle2Diff': top}""","""         's2d_bias_tree': s2d_bias_tree, 'gf180mcu_IOPadSingle2Diff': top, 's2d_sys': s2d_sys}""")
+open(p,'w').write(s)
+E
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/draw_xschem.py gf180mcu_IOPadSingle2Diff s2d_sys && python3 -I scripts/check_xschem.py gf180mcu_IOPadSingle2Diff s2d_sys 2>&1 | tail -8
+```
+
+</details>
+
+Both pass on the first try. Rendering them:
+
+*[Render pad part and s2d_sys (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; export PDK_ROOT=/foss/pdks PDK=gf180mcuD; for c in gf180mcu_IOPadSingle2Diff s2d_sys; do $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/$c.sch $S/png/split_$c.png 1800; done
+```
+
+</details>
+
+*[Read split_gf180mcu_IOPadSingle2Diff.png (in the cloud container; image shown to the assistant).]*
+
+Clean. The `ana` label sits on A1's `x` line; I'll move it left. Now `s2d_sys`:
+
+*[Read split_s2d_sys.png (in the cloud container; image shown to the assistant).  
+Wrote split_sheets.py (in the cloud container; 1 lines of output).]*
+
+*[Generate s2d_slot sheet and check (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/draw_xschem.py'
+s=open(p).read()
+s=s.replace("[('@symname', -150, -150, 0.25), ('@name', -150, 0, 0.3)])","[('@symname', -150, -150, 0.25), ('@name', 20, -20, 0.3)])")
+s=s.replace("s.label(560, -900, 'ana', wire=True)","s.label(420, -900, 'ana', wire=True)")
+open(p,'w').write(s)
+E
+grep -n "PDKSYM" scripts/draw_xschem.py | head -2; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/draw_xschem.py gf180mcu_IOPadSingle2Diff s2d_sys && python3 -I scripts/split_sheets.py && python3 -I scripts/check_xschem.py s2d_slot gf180mcu_IOPadSingle2Diff s2d_sys 2>&1 | tail -20
+```
+
+</details>
+
+Generic xschem symbols (ports) aren't in the PDK folder. A port holds a wire at its own point, so I treat that point as its pin:
+
+*[Fix port handling; regenerate slot; check (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/split_sheets.py'
+s=open(p).read()
+s=s.replace("""            if not sym.startswith('devices/lab_'):
+                # remaining instance: its pins hold wires
+                spath = sym if sym.startswith('/') else None
+                pl = (""","""            if sym.startswith('devices/') and not sym.startswith('devices/lab_'):
+                pins.add(pt(x, y))            # a port holds the wire at its own point
+            elif not sym.startswith('devices/'):
+                # remaining instance: its pins hold wires
+                pl = (""")
+open(p,'w').write(s)
+E
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/split_sheets.py && python3 -I scripts/check_xschem.py s2d_slot 2>&1 | tail -20
+```
+
+</details>
+
+Another symbol outside both folders (`title.sym`). Making the lookup robust: try the sheet folder, the PDK library and xschem's own library, and give pin-less symbols no pins:
+
+*[Robust symbol lookup; regenerate slot; check (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; grep -n "title" schematic/xschem/s2d_mpdda.sch | head -3; ls -d /usr/local/share/xschem/xschem_library/devices 2>/dev/null; python3 - <<'E'
+p='scripts/split_sheets.py'
+s=open(p).read()
+old=s[s.index("                pl = ("):s.index("                for _, dx, dy in pl:")]
+s=s.replace(old,"""                pl = []
+                for d in (D.OUT, D.PDKSYM, '/usr/local/share/xschem/xschem_library',
+                          '/usr/local/share/xschem/xschem_library/devices'):
+                    if os.path.exists(os.path.join(d, sym)):
+                        pl = G.read_sym_pins(os.path.join(d, sym))
+                        break
+""")
+open(p,'w').write(s)
+E
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/split_sheets.py && python3 -I scripts/check_xschem.py s2d_slot 2>&1 | tail -20
+```
+
+</details>
+
+Only the five new ports were found; the ports kept from `s2d_mpdda` are missing. Debugging:
+
+*[Inspect port lines and element split (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; grep -n "pin.sym" schematic/xschem/s2d_mpdda.sch | head -5 | cat -A | cut -c1-120; python3 -c "
+import sys; sys.path.insert(0,'scripts')
+from port_ihp_sheet import elements
+els=elements(open('schematic/xschem/s2d_mpdda.sch').read())
+print(len(els)); print([e[:60] for e in els[:8]])"
+```
+
+</details>
+
+*[Read first loop of split_sheets.py (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; sed -n 40,60p scripts/split_sheets.py
+```
+
+</details>
+
+*[Read trim and label passes (in the cloud container; 51 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; sed -n 60,110p scripts/split_sheets.py
+```
+
+</details>
+
+The splitting and trimming look right, so I'm checking whether the port lines got merged into a neighbouring element:
+
+*[Find how port elements were split (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 -c "
+import sys,re; sys.path.insert(0,'scripts')
+from port_ihp_sheet import elements
+els=elements(open('schematic/xschem/s2d_mpdda.sch').read())
+for e in els:
+    if 'pin.sym} 60 ' in e or 'opin' in e: print(repr(e[:150]))
+" | head
+```
+
+</details>
+
+*[Read output assembly part (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; sed -n 110,130p scripts/split_sheets.py; sed -n 155,168p scripts/split_sheets.py
+```
+
+</details>
+
+*[Debug where ports are lost (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 - <<'E'
+import sys,re; sys.path.insert(0,'scripts')
+src=open('scripts/split_sheets.py').read()
+src=src.replace("    order = subs['s2d_slot']['pins']","    print('body ports', [e[:50] for e in body if 'pin.sym}' in e and 'lab_' not in e]); print('keep n', len(keep), 'out n', len(out))\n    order = subs['s2d_slot']['pins']")
+src=src.replace("if __name__ == '__main__':\n    main()","")
+exec(compile(src,'x','exec'))
+try: main()
+except AssertionError as e: print('assert')
+E
+```
+
+</details>
+
+*[Show exact indentation of output loop (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; sed -n 96,114p scripts/split_sheets.py | cat -A | cut -c1-110
+```
+
+</details>
+
+*[Debug output loop (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; export PDK_ROOT=/foss/pdks PDK=gf180mcuD; python3 - <<'E'
+import sys,re; sys.path.insert(0,'scripts')
+src=open('scripts/split_sheets.py').read()
+src=src.replace("    # output ports further right","    print('after loop', len(out), [e[:40] for e in keep[:3]], [e[:40] for e in out]); return\n    # output ports further right")
+src=src.replace("if __name__ == '__main__':\n    main()","")
+exec(compile(src,'x','exec')); main()
+E
+```
+
+</details>
+
+Found it: the switch loop's variable `out` overwrites the element list of the same name. Renaming it:
+
+*[Fix shadowed variable; regenerate; check (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/split_sheets.py'
+s=open(p).read()
+s=s.replace("""    for nm, x, rot, flip, out in [('XTPP', 3000, 0, 0, 'outp'), ('XTPN', 3120, 2, 1, 'outp'),
+                                  ('XTNP', 3240, 0, 0, 'outn'), ('XTNN', 3360, 2, 1, 'outn')]:
+        s.dev(nm, x, -900, rot, flip)
+        s.w(out, nm + '.D', (x + 20, -820 if out == 'outp' else -800))""","""    for nm, x, rot, flip, onet in [('XTPP', 3000, 0, 0, 'outp'), ('XTPN', 3120, 2, 1, 'outp'),
+                                   ('XTNP', 3240, 0, 0, 'outn'), ('XTNN', 3360, 2, 1, 'outn')]:
+        s.dev(nm, x, -900, rot, flip)
+        s.w(onet, nm + '.D', (x + 20, -820 if onet == 'outp' else -800))""")
+open(p,'w').write(s)
+E
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/split_sheets.py && python3 -I scripts/check_xschem.py s2d_slot 2>&1 | tail -20
+```
+
+</details>
+
+*[Keep buses; regenerate slot; check (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/split_sheets.py'
+s=open(p).read()
+s=s.replace("""    # trim dangling wires (iteratively)""","""    # buses that stay: bias buses start where the bias tree's risers land, x / y run on to their new left ports,
+    # the M1 / M2 feedback buses (vfbp / vfbn) are held at their right ends and joined to outp / outn below
+    MOVE = {'N 60 -340 1960 -340 ': 'N 700 -340 1960 -340 ', 'N 60 -600 1960 -600 ': 'N 680 -600 1960 -600 ',
+            'N 60 -920 2260 -920 ': 'N 660 -920 2260 -920 ', 'N 200 -460 500 -460 ': 'N 60 -460 500 -460 ',
+            'N 240 -440 540 -440 ': 'N 60 -440 540 -440 '}
+    keep = [next((e.replace(a, b) for a, b in MOVE.items() if e.startswith(a)), e) for e in keep]
+    keep = [e for e in keep if not re.match(r'C \\{devices/lab_pin\\.sym\\} (200 -460|240 -440) ', e)]
+    pins |= {pt(700, -340), pt(680, -600), pt(660, -920), pt(60, -460), pt(60, -440), pt(1960, -820), pt(1960, -800)}
+    # trim dangling wires (iteratively)""")
+s=s.replace("""    s.w('x', (60, -460), (2360, -460)); s.w('y', (60, -440), (2540, -440))
+""","""    s.w('outp', (1960, -820), (2360, -820)); s.w('outn', (1960, -800), (2540, -800))
+""")
+s=s.replace("""    s.w('vbpc', 'Xt.vbpc', (660, -980), (660, -920), (2260, -920))
+    s.w('vbnc', 'Xt.vbnc', (680, -940), (680, -600), (1960, -600))
+    s.w('vbn', 'Xt.vbn', (700, -900), (700, -340), (1960, -340))""","""    s.w('vbpc', 'Xt.vbpc', (660, -980), (660, -920))
+    s.w('vbnc', 'Xt.vbnc', (680, -940), (680, -600))
+    s.w('vbn', 'Xt.vbn', (700, -900), (700, -340))""")
+open(p,'w').write(s)
+E
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/split_sheets.py && python3 -I scripts/check_xschem.py s2d_slot 2>&1 | tail -10
+```
+
+</details>
+
+*[Merge bus pieces; regenerate; check (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/split_sheets.py'
+s=open(p).read()
+s=s.replace("""            'N 60 -920 2260 -920 ': 'N 660 -920 2260 -920 ', 'N 200 -460 500 -460 ': 'N 60 -460 500 -460 ',
+            'N 240 -440 540 -440 ': 'N 60 -440 540 -440 '}
+    keep = [next((e.replace(a, b) for a, b in MOVE.items() if e.startswith(a)), e) for e in keep]""","""            'N 60 -920 2260 -920 ': 'N 660 -920 2260 -920 '}
+    keep = [next((e.replace(a, b) for a, b in MOVE.items() if e.startswith(a)), e) for e in keep]
+    # x, y and vcm buses as one wire each (a bus piece ending where a new riser crosses would join them)
+    MERGE = {-460: ('x', 60, 2360), -440: ('y', 60, 2540), -760: ('vcm', 60, 1380)}
+    def piece(e):
+        w = re.match(r'N (\\S+) (\\S+) (\\S+) (\\S+) ', e)
+        return w and w.group(2) == w.group(4) and int(float(w.group(2))) in MERGE and \\
+            max(float(w.group(1)), float(w.group(3))) <= MERGE[int(float(w.group(2)))][2]
+    keep = [e for e in keep if not piece(e)]
+    keep += [f'N {x1} {y} {x2} {y} {{lab={n}}}\\n' for y, (n, x1, x2) in MERGE.items()]""")
+open(p,'w').write(s)
+E
+export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/split_sheets.py && python3 -I scripts/check_xschem.py s2d_slot 2>&1 | tail -6
+```
+
+</details>
+
+`s2d_slot` passes (26 devices, 11 ports). The identity check on the drawn `s2d_sys` sheet, flattened through all sub-sheets as xschem netlists them:
+
+*[Identity check on the drawn s2d_sys sheet (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/check_split.py --sheet; echo "exit $?"
+```
+
+</details>
+
+Identity holds at both levels: 89 devices, 59 nets, 0 mismatches against the unsplit amplifier, for the source netlists and for the drawn sheets. Rendering `s2d_slot`:
+
+*[Render s2d_slot (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; export PDK_ROOT=/foss/pdks PDK=gf180mcuD; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/s2d_slot.sch $S/png/split_s2d_slot.png 2600
+```
+
+</details>
+
+*[Read split_s2d_slot.png (in the cloud container; image shown to the assistant).]*
+
+Correct, but the four switches are crowded and their labels overlap the device text. Spacing them 200 apart (output ports to x = 3800):
+
+*[Space out pd switches; recheck; rerender (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; python3 - <<'E'
+p='scripts/split_sheets.py'
+s=open(p).read()
+s=s.replace("r'C {devices/opin.sym} 3500 \\1 '","r'C {devices/opin.sym} 3800 \\1 '")
+s=s.replace("s.w('outp', (2860, -820), (3500, -820)); s.w('outn', (2860, -800), (3500, -800))","s.w('outp', (2860, -820), (3800, -820)); s.w('outn', (2860, -800), (3800, -800))")
+s=s.replace("""[('XTPP', 3000, 0, 0, 'outp'), ('XTPN', 3120, 2, 1, 'outp'),
+                                   ('XTNP', 3240, 0, 0, 'outn'), ('XTNN', 3360, 2, 1, 'outn')]""","""[('XTPP', 3000, 0, 0, 'outp'), ('XTPN', 3200, 2, 1, 'outp'),
+                                   ('XTNP', 3400, 0, 0, 'outn'), ('XTNN', 3600, 2, 1, 'outn')]""")
+s=s.replace("s.w('vcm', (3020, -960), (3380, -960)); s.label(3380, -960, 'vcm', right=True)","s.w('vcm', (3020, -960), (3620, -960)); s.label(3620, -960, 'vcm', right=True)")
+s=s.replace("gx, gy = s.P(nm + '.G'); s.w(gate, (gx, gy), (gx - 20, gy)); s.label(gx - 20, gy, gate)","gx, gy = s.P(nm + '.G'); s.w(gate, (gx, gy), (gx - 40, gy)); s.label(gx - 40, gy, gate)")
+s=s.replace("bx, by = s.P(nm + '.B'); s.w('vdd' if nm.endswith('P') else 'vss', (bx, by), (bx + 20, by))\n        s.label(bx + 20, by,","bx, by = s.P(nm + '.B'); s.w('vdd' if nm.endswith('P') else 'vss', (bx, by), (bx + 20, by), (bx + 20, by - 40))\n        s.label(bx + 20, by - 40,")
+open(p,'w').write(s)
+E
+grep -n "3800\|3600\|by - 40" scripts/split_sheets.py | head; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/split_sheets.py && python3 -I scripts/check_xschem.py s2d_slot 2>&1 | tail -1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/s2d_slot.sch $S/png/split_s2d_slot.png 2600
+```
+
+</details>
+
+Still passes. Running the full checks and writing the final renders of the three new sheets into the notes:
+
+*[Full checks, identity log, final renders (in the cloud container; 22 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad; N=/home/user/sudel/sudelbuecher/logs/migration/g2-input-pad/xschem_split; mkdir -p "$N"; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; python3 -I scripts/check_xschem.py --log "$N/check_xschem.log" > /dev/null 2>&1; tail -11 "$N/check_xschem.log"; python3 -I scripts/check_xschem.py --unsplit --log "$N/check_xschem_unsplit.log" >/dev/null 2>&1; cat "$N/check_xschem_unsplit.log"; python3 -I scripts/check_split.py --sheet > "$N/check_split.log" 2>&1; echo "check_split exit $?"; cat "$N/check_split.log"; for c in gf180mcu_IOPadSingle2Diff s2d_slot s2d_sys; do w=1800; [ $c = s2d_slot ] && w=2800; $S/render.sh $PWD/schematic/xschem/xschemrc schematic/xschem/$c.sch "$N/$c.png" $w; rm -f "${N:?}/${c:?}.svg"; done; ls "$N"
+```
+
+</details>
+
+*[Read s2d_slot.png (in the cloud container; image shown to the assistant).]*
+
+The slot sheet is readable as a starting point; the switches are clear now. Here are the three new sheets:
+
+*[Called SendUserFile (4 lines of output).]*
+
+*[Find sim scripts referring to the top cell (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff; grep -n "gf180mcu_IOPadSingle2Diff" scripts/sim/stress.py scripts/sim/devtable.py scripts/sim/tb.py Makefile | head -20
+```
+
+</details>
+
+*[Find internal node references in sim scripts (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/sim; grep -n "x1\.\|X1\.\|xa\.\|Xa\." *.py | head -20; grep -ln "gf180mcu_IOPadSingle2Diff\|tb import\|from tb" *.py
+```
+
+</details>
+
+*[Find netlist file references (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/sim; grep -n "gf180mcu_IOPadSingle2Diff.spice" *.py ../*.py ../../Makefile 2>/dev/null
+```
+
+</details>
+
+*[Point sims at unsplit netlist; verify DC reproduces (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/sim; sed -i "s|'../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice','gf180mcu_IOPadSingle2Diff.spice'\]|'../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice','unsplit/gf180mcu_IOPadSingle2Diff.spice']|" tb.py devtable.py; grep -n "unsplit" tb.py devtable.py; sed -i '5i # the unsplit amplifier (identical to s2d_sys flattened, scripts/check_split.py); since the 2026-12-03 split the cell\n# gf180mcu_IOPadSingle2Diff in netlist/source is the pad part only' tb.py; sed -n 1,8p tb.py; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; timeout 300 python3 dc.py 3.3 typical 27 1.12 0.65 2>&1 | tail -1 | cut -c1-160
+```
+
+</details>
+
+The DC check reproduces the earlier numbers exactly (gain 1.9965, INL 0.544 mV). As a simulation cross-check of the split, the same DC bench with `s2d_sys` as the device under test:
+
+*[DC sim with s2d_sys as DUT (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/sim; export PDK_ROOT=/foss/pdks PDK=gf180mcuD USER=root; timeout 300 python3 - <<'E' 2>&1 | tail -2 | cut -c1-200
+import tb, dc
+tb.INC = tb.INC.replace('unsplit/gf180mcu_IOPadSingle2Diff.spice', 'gf180mcu_IOPadSingle2Diff.spice') + \
+    ''.join(f'.include {tb.SRC}/{f}\n' for f in ['s2d_slot.spice', 's2d_sys.spice'])
+b0 = tb.bench
+def bench(*a, **k):
+    return b0(*a, **k).replace(' gf180mcu_IOPadSingle2Diff\n', ' s2d_sys\n')
+tb.bench = bench; dc.bench = bench
+assert 's2d_sys' in bench(3.3, 1.12, 0.65)
+print('s2d_sys', dc.dc(3.3, 1.12, 0.65, 'typical', 27))
+E
+```
+
+</details>
+
+*[Update SUMMARY and README for the split (in the cloud container; 23 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; python3 - <<'E'
+p='docs/migration/g2-input-pad/SUMMARY.md'
+s=open(p).read()
+b=s.index('## 7. Open problems')
+add='''### Split into pad part and slot part (owner 2026-12-03, option B: input pair in the 75 um pad)
+
+After l2-input-pad's `docs/migration/l2-input-pad/SPLIT_PROPOSAL.md` (claude/l2-input-pad d5a19fc7), merged `migration`
+e14b7995 first:
+
+| Cell = sheet | Content | Ports | Netlist / sheet |
+| --- | --- | --- | --- |
+| `gf180mcu_IOPadSingle2Diff` (pad part) | `Xp` (s2d_pad_in), the four signal units `XA1 XA2 XF1 XF2`, `Rsub` | `DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y` | `netlist/source/gf180mcu_IOPadSingle2Diff.spice`; drawn by `scripts/draw_xschem.py` |
+| `s2d_slot` (new) | rest of `s2d_mpdda` (M1 M2, sinks, cascodes, loads, CMFB diode, CLP CLN, MDS1 MDS2), the switches TPN TPP TNN TNP, `Xe` (s2d_en), `Xt` (s2d_bias_tree) | `vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn` | `s2d_slot.spice`; sheet derived from the drawn `s2d_mpdda` by `scripts/split_sheets.py` |
+| `s2d_sys` (sheet only) | `Xpad` + `Xslot`, vdd = DVDD, vss = DVSS | today's 12 deck pins | `s2d_sys.spice`; drawn by `scripts/draw_xschem.py` |
+
+`Rsub` (VSS to DVSS) is not in the proposal's lists; it stays in the pad part, the only part with both rails.
+`s2d_mpdda` / `s2d_mpdda_pd` (sheets and netlists) are unchanged and used only by the unsplit cell.
+**Reversible:** the unsplit amplifier is `netlist/source/unsplit/gf180mcu_IOPadSingle2Diff.spice` and its sheet (the
+owner's hand-edited top, e218eb73) `schematic/xschem_unsplit/` (README there: how to revert).
+**Checks** (logs in the notes, `xschem_split/`): `python3 -I scripts/check_xschem.py`: 10 of 10 sheets equal to their
+netlists (the three new ones included); `--unsplit`: the unsplit sheet equals its moved netlist;
+`python3 -I scripts/check_split.py --sheet`: flattened `s2d_sys` equals the unsplit amplifier device by device, 89
+devices, 59 nets, 0 mismatches, both from the source netlists and from xschem's netlist of the drawn `s2d_sys` sheet
+(negative test: one device's nets reversed gives 8 mismatches). Simulation: `dc.py` at 3.3 V, typical, vcm 1.12,
+vref 0.65 gives gain 1.99653, INL 0.5444 mV, CM error 2.529 mV for both `s2d_sys` and the unsplit amplifier.
+**Consequences:** the simulation scripts (`scripts/sim/tb.py`, `devtable.py`) now include the unsplit netlist (same
+numbers as before). The acceptance deck's `--model design` netlists `schematic/xschem/gf180mcu_IOPadSingle2Diff.sch`,
+which is now the pad part: until g1-test-decks switches the DUT to `s2d_sys` (as the proposal says), do not run
+`--model design`; the behavioural and extracted models (`models/`) are unaffected.
+
+'''
+s=s[:b]+add+s[b:]
+open(p,'w').write(s)
+p='macros/gf180mcu_IOPadSingle2Diff/README.md'
+s=open(p).read()
+s=s.replace("""  `scripts/check_xschem.py`, SUMMARY.md section 6). Label-only drafts: `scripts/gen_xschem.py` -> `schematic/xschem_draft/`.""",
+"""  `scripts/check_xschem.py`, SUMMARY.md section 6). Label-only drafts: `scripts/gen_xschem.py` -> `schematic/xschem_draft/`.
+- Split (2026-12-03, input pair in the 75 um pad): `gf180mcu_IOPadSingle2Diff` is the pad part, `s2d_slot` the slot part,
+  `s2d_sys` joins both (12 pins of the unsplit pad); unsplit cell: `netlist/source/unsplit/`, `schematic/xschem_unsplit/`;
+  identity check `scripts/check_split.py --sheet` (SUMMARY.md section 6).""")
+open(p,'w').write(s)
+E
+grep -n "Split (2026" macros/gf180mcu_IOPadSingle2Diff/README.md; git status --short | head -30
+```
+
+</details>
+
+Committing and pushing (checking the remote branch first):
+
+*[Commit and push the split (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single; git fetch -q origin claude/g2-input-pad && git log --oneline HEAD..origin/claude/g2-input-pad | cat; M=macros/gf180mcu_IOPadSingle2Diff; git add $M/netlist/source $M/schematic/xschem $M/schematic/xschem_unsplit $M/scripts/check_split.py $M/scripts/split_sheets.py $M/scripts/check_xschem.py $M/scripts/draw_xschem.py $M/scripts/gen_xschem.py $M/scripts/sim/tb.py $M/scripts/sim/devtable.py $M/README.md docs/migration/g2-input-pad/SUMMARY.md; git status --short | grep -v "^[MARD] " | head; git commit -q -m "g2-input-pad: split into pad part and slot part (owner: input pair in the 75 um pad, option B)
+
+After l2-input-pad SPLIT_PROPOSAL.md (d5a19fc7): gf180mcu_IOPadSingle2Diff is
+now the pad part (Xp + XA1 XA2 XF1 XF2 + Rsub; ports DVDD DVSS VDD VSS pad
+outn outp vref vbp vcm x y), s2d_slot the slot part (rest of s2d_mpdda, pd
+switches, s2d_en, s2d_bias_tree), s2d_sys joins both with the 12 deck pins.
+Netlists and drawn sheets for all three; the unsplit cell is kept in
+netlist/source/unsplit/ and schematic/xschem_unsplit/ (owner's hand-edited
+sheet). Checks: 10 of 10 sheets equal their netlists, the unsplit sheet equals
+its netlist, check_split.py --sheet: flattened s2d_sys = the unsplit amplifier,
+89 devices, 0 mismatches (source and sheet). Sim scripts use the unsplit
+netlist (identical numbers); the deck's --model design needs the DUT switch to
+s2d_sys (g1-test-decks).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg" && git push origin claude/g2-input-pad 2>&1 | tail -1; git log --oneline -1 | cat
+```
+
+</details>
+
+Pushed `98cbd21c`. Notes, RUNLOG and chat log next:
+
+*[RUNLOG, chat log export, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel; cat >> sudelbuecher/logs/migration/g2-input-pad/RUNLOG.md <<'E'
+
+## 2026-12-03
+
+- Coordinator (owner, migration e14b7995): split the input pad per l2-input-pad SPLIT_PROPOSAL.md (d5a19fc7). Merged
+  migration (incl. the owner's hand edit e218eb73 of the top sheet; round trip still 8/8). Netlists: pad part
+  gf180mcu_IOPadSingle2Diff.spice (Xp, XA1 XA2 XF1 XF2, Rsub: not in the proposal, kept in the pad part), s2d_slot.spice,
+  s2d_sys.spice; unsplit moved to netlist/source/unsplit/. Sheets: pad part and s2d_sys drawn (draw_xschem.py),
+  s2d_slot derived from the drawn s2d_mpdda (split_sheets.py; bugs on the way: a loop variable shadowing the element
+  list; label-ended buses trimmed away; a bus piece ending on the new vss riser shorted x to vss -> buses merged).
+  Owner's top sheet kept in schematic/xschem_unsplit/. Checks (xschem_split/): 10/10 sheets, unsplit 1/1,
+  check_split.py --sheet: 89 devices, 59 nets, 0 mismatches (source and sheet); negative test 8 mismatches.
+  dc.py with s2d_sys as DUT = unsplit (gain 1.99653, INL 0.5444 mV). Sim scripts now include the unsplit netlist.
+  Deck --model design needs the DUT switch to s2d_sys (g1-test-decks). Committed 98cbd21c.
+E
+T=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905/scratchpad/chat.md; python3 sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/ab7220a5-0449-5d7c-bcd9-bef882d41905.jsonl $T "Migration session g2-input-pad: input pad in 6 V devices" session_01XU3KH9tDeSTYVyEJmYgyyg claude-opus-5-5 | tail -1; sed -i 's/cm\.hardware/<email-local-part>/g' $T; grep -c "cm\.hardware\|@gmail\.com" $T; cp $T sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git add sudelbuecher/logs/migration/g2-input-pad sudelbuecher/chatlog/2026-12-01_opus_migration_g2-input-pad.md; git commit -q -m "logs/migration/g2-input-pad: split into pad part / s2d_slot / s2d_sys (checks, renders), RUNLOG; chatlog export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9tDeSTYVyEJmYgyyg"; git fetch -q origin sudel_buecher && git merge --no-edit -q FETCH_HEAD; git push origin HEAD:sudel_buecher 2>&1 | tail -1
