@@ -301,3 +301,18 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
   checks pass, variants fail against the 12x12 netlist (negative). Recommendation: keep 12 x 12 until the s16_core
   rebuild; a ring-less moscap would save ~25 % [I] (l1-passives' generator, not asked).
 - docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md, SUMMARY row 19; each step reported to the coordinator.
+
+## 2026-12-03 01:14 to 01:40 renders, stretto stage, single transistors, latch-up, Metal1-Metal3
+
+- Coordinator rule 0 (only my rows) acknowledged; render format (cropped, size band, PIL labels): whole batch rerun,
+  all checks pass, geometry XOR 0 against 833c8481 (7965e7e3 .. cb69fc23); coordinator accepted 833c8481 / 826d5eb6.
+- Owner: bg_nsmall_slot, oa_nsmall_slot, pmos_slot_switches go to the stretto stage (8fb9d470); then
+  "pmos_slot_switches need to be broken up": groups by destination ps_out_switches (PS0..2), ps_select_switches
+  (TSP, SPU), SVPG / SPG single (d789706e). Coordinator 01:25: l2-slot places them, l1 cells pmos_dist_switches,
+  pmos_oa_core_misc, pmos_bg_startup dropped; frame list one frame per single transistor (d18964fd; l2s_p_w2l1).
+- Owner via coordinator: CB aspect ratio at the stretto stage; end dummies take the gate net; P8C flag = decision 2
+  (6a1f397a). BNC as l2s_n_w1l15; guard rings: one contact row, shared strips, block tie-down; design manual 14.3.1
+  LU.3 / LU.4 (MV 15 um), LU.7, LU.8 quoted (readthedocs drm_14_3_1); lu_check.py: all cells pass LU.3 / LU.4
+  (max 10.52 um), l2s_n_w10l1 alone 1.9 % < LU.7 3 % (bf1f9e2e).
+- Owner (f381e89e): rebuild ignores the art, Metal1-Metal3 only. Inventory of Via3+ today; conflict: the wrapper's
+  four supply pins are on Metal5; proposal one via stack per supply pin, exempt (4167df23). Reported.

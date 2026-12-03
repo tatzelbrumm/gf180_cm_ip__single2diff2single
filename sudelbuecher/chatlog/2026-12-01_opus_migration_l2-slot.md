@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (configured model `not record
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included. Model identifiers inside quoted commands are replaced by `<model id omitted>`.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 02:15; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 02:35; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -13739,7 +13739,7 @@ cd /home/user/sudel && sed -n 1,12p sudelbuecher/logs/migration/l2-slot/RUNLOG.m
 
 </details>
 
-*[Append RUNLOG entry and export chat log (in the cloud container).]*
+*[Append RUNLOG entry and export chat log (in the cloud container; 16 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -13766,6 +13766,1774 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
 - docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md, SUMMARY row 19; each step reported to the coordinator.
 EOF
 J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 "not recorded here" 2>&1 | tail -1; sed -n 7,10p sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; grep -n "claude-opus\|claude-fable\|claude-sonnet\|opus-5\|opus-4" sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md | cut -c1-200 | head
+```
+
+</details>
+
+The exported body also quotes earlier export commands that carry the model ID as an argument. Redacting those occurrences.
+
+*[Redact model identifiers in the chat log export (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; grep -o "claude-[a-z]*-[0-9][-0-9a-z\[\]]*" $F | sort | uniq -c; sed -i -E 's/claude-(opus|sonnet|haiku|fable)-[0-9]+(-[0-9]+)*(\[1m\])?/<model id omitted>/g' $F; grep -c "<model id omitted>" $F; grep -o "claude-[a-z]*-[0-9][-0-9a-z]*" $F | sort | uniq -c; grep -n "omitted" $F | head -2 | cut -c1-160
+```
+
+</details>
+
+*[Commit and push RUNLOG and chat log (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; sed -i '0,/^The internal reasoning trace is not included\.$/s//The internal reasoning trace is not included. Model identifiers inside quoted commands are replaced by `<model id omitted>`./' $F && sed -n 10p $F && git add sudelbuecher/logs/migration/l2-slot sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: RUNLOG (primitive re-layout), chat log export (model identifiers omitted)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break || (sleep $((2**i)); git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD); done; git log --oneline -1
+```
+
+</details>
+
+*[Set task 14 to completed.]*
+
+*[Confirm clean tree and pushed head (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -5; git log origin/claude/l2-slot --oneline -1
+```
+
+</details>
+
+All of the primitive re-layout work assigned to me is finished. Every cell passes its checks, it is pushed (`claude/l2-slot` at 833c8481), and the coordinator has the paths.
+
+**Cells drawn again** (same devices and nets, names and ports kept):
+
+| Cell | Before (µm) | After (µm) | Area |
+| --- | --- | --- | --- |
+| `l2s_su_oa` | 107.30 × 6.72 | 54.42 × 7.20 | −46 % |
+| `nsw_rb_slot` | 11.16 × 10.23 | 6.54 × 5.28 | −70 % |
+| `l2s_tgp` | 6.22 × 5.94 | 4.78 × 4.48 | −42 % |
+| `l2s_tsn` | 5.64 × 7.53 | 3.50 × 3.68 | −70 % |
+| `bg_nsmall_slot` | 12.26 × 18.33 | 8.44 × 12.68 | −52 % |
+
+Each one gets 0 errors in KLayout DRC and Magic DRC, matches in KLayout LVS and netgen, and fails the negative test as it should.
+
+**Broken up into simple transistors:**
+- `oa_nsmall_slot` and `pmos_slot_switches` are now five generic one-transistor cells, one per device size, and each passes the same checks.
+- I also drew a preview of each group side by side with a shared tap strip. Both pass KLayout DRC, which is the only check run on them.
+  - `oa_nsmall_slot`: 15.00 × 12.68, 32 % smaller than before.
+  - `pmos_slot_switches`: 33.46 × 7.48, 9 % larger as a single row. The block can fold it into two rows, and the repartition splits that group up anyway.
+- The first NMOS preview had its shared tap strip 0.16 µm too low; I fixed that before committing.
+
+**`capb_cb`, a proposal only; the schematic is unchanged:**
+- The PDK's model for this capacitor depends only on gate area. Any 144 µm² gate keeps CB's value; only the W/L on the `vcm_rb` schematic would change.
+- I generated three versions with the unchanged passives generator: 12×12 (identical to today's cell), 8×18 (24.44 × 13.77, +3 % area) and 6×24 (30.44 × 11.77, +9 %). All pass. Checked against the current 12×12 netlist, the other two fail on W/L, so choosing one would mean changing the schematic.
+- **My recommendation is to keep 12×12.** The guard ring around it is a fixed overhead, so a flatter shape only costs area. 8×18 is worth it only if the rebuilt `s16_core` puts CB in a row about 14 µm high. A real saving, which I estimate at about 25 %, would need a version without the ring. That means changing the passives session's generator, which your remark didn't ask for.
+
+**Notes and logs:**
+- `docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md` has every cell's before/after size, its checks and its render paths. I added a SUMMARY row for it.
+- The RUNLOG entry and the chat log export are on `sudel_buecher` (49636c90). Model IDs aren't allowed in pushed files, so the export header now reads "not recorded here" and the 20 IDs inside quoted commands are replaced by `<model id omitted>`. Earlier exports from this session did carry the ID.
+
+**Still waiting:**
+- `s16_core` and `s16_bg` won't be rebuilt with these cells until the coordinator accepts the cells from the other layout sessions. `s16_bg` stays on hold.
+- The primitive frames on the schematics wait for your decisions 1 and 2.
+
+## Turn 46 — 2026-12-03 02:15
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>3 unread notifications (message from another Claude session: 3)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (32 lines of output).]*
+
+The coordinator asks for whole-cell renders cropped to the cell's bounding box, with the size in µm in a corner. Let me look at `draw()`.
+
+*[Read relayout_prims.py (in the cloud container; 118 lines of output).]*
+
+*[Check PIL font support and LayoutView methods (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "import PIL, PIL.ImageFont as F; print(PIL.__version__); f=F.load_default(size=28); print(f)"; python3 -c "import klayout.lay as l; v=l.LayoutView(); print([m for m in dir(v) if 'save_image' in m or m=='resize'])"
+```
+
+</details>
+
+I'll change `draw()`: crop to the cell's bounding box plus a 3 % margin, put the longer side at 1800 px, and write the outline size (or the zoom window) in the top-left corner.
+
+*[Edited relayout_prims.py (in the cloud container; 1 lines of output).  
+Edited relayout_prims.py (in the cloud container; 1 lines of output).]*
+
+Quick test of the new renderer on three existing layouts before re-running everything:
+
+*[Test the cropped renderer on three cells (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rtest; mkdir -p $S; python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot'); import relayout_prims as R
+R.draw('macros/l2_slot_primitives/layout/l2s_su_oa.gds', '$S/su.png')
+R.draw('macros/l2_slot_primitives/layout/oa_nsmall_slot_preview.gds', '$S/oa.png')
+R.draw('macros/l2_slot_primitives/layout/gds/capb_cb_w8l18.gds', '$S/cb.png')
+R.draw('macros/l2_slot_primitives/layout/l2s_su_oa.gds', '$S/su_zoom.png', [0,0,9,7.2])
+"; python3 -c "
+from PIL import Image; import glob
+for f in sorted(glob.glob('$S/*.png')): print(f.split('/')[-1], Image.open(f).size)"
+```
+
+</details>
+
+*[Read su.png (in the cloud container; image shown to the assistant).  
+Read oa.png (in the cloud container; image shown to the assistant).]*
+
+The cell names above the tall devices (MC10, MS2) end up under the size label. I'll put the label in its own white band above the drawing instead.
+
+*[Edited relayout_prims.py (in the cloud container; 1 lines of output).]*
+
+*[Re-test renderer with label band (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rtest; python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot'); import relayout_prims as R
+R.draw('macros/l2_slot_primitives/layout/oa_nsmall_slot_preview.gds', '$S/oa.png')
+R.draw('macros/l2_slot_primitives/layout/l2s_n_w10l1.gds', '$S/n10.png')
+"
+```
+
+</details>
+
+*[Read oa.png (in the cloud container; image shown to the assistant).  
+Read n10.png (in the cloud container; image shown to the assistant).]*
+
+Pin labels d / s / g don't show in the generic cell, only "vss". Checking which text layers it carries:
+
+*[List text labels in two cells (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import klayout.db as k
+for c in ['l2s_n_w10l1','l2s_su_oa']:
+    ly=k.Layout(); ly.read('macros/l2_slot_primitives/layout/'+c+'.gds'); t=ly.top_cell()
+    for li in ly.layer_indexes():
+        info=ly.get_info(li)
+        for s in t.each_shape(li):
+            if s.is_text(): print(c, info, s.text_string, s.dtext.trans.disp, s.text_size)
+"
+```
+
+</details>
+
+*[Inspect KLayout text rendering config (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import klayout.lay as l; v=l.LayoutView(); print(v.get_config('text-font'), v.get_config('default-text-size')); print([n for n in v.get_config_names() if 'text' in n])"
+```
+
+</details>
+
+KLayout's text font 0 is a fixed-size bitmap font, so it ignores the text size I set. Trying a scalable font:
+
+*[Switch to scalable text font and re-render (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/    v.set_config("text-visible", "true")\n    v.load_layout/&/' scripts/l2_slot/relayout_prims.py && python3 - <<'EOF'
+p = "scripts/l2_slot/relayout_prims.py"
+s = open(p).read()
+old = '    v.set_config("text-visible", "true")\n    v.load_layout(gds, True)\n    ly = v.active_cellview()'
+new = '    v.set_config("text-visible", "true")\n    v.set_config("text-font", "1")          # scalable font: default-text-size applies (font 0 is fixed bitmap)\n    v.load_layout(gds, True)\n    ly = v.active_cellview()'
+assert s.count(old) == 1
+open(p, "w").write(s.replace(old, new))
+EOF
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rtest; python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot'); import relayout_prims as R
+R.draw('macros/l2_slot_primitives/layout/l2s_n_w10l1.gds', '$S/n10.png')
+R.draw('macros/l2_slot_primitives/layout/l2s_su_oa.gds', '$S/su.png')
+R.draw('macros/l2_slot_primitives/layout/oa_nsmall_slot_preview.gds', '$S/oa.png')
+"
+```
+
+</details>
+
+*[Read n10.png (in the cloud container; image shown to the assistant).  
+Read su.png (in the cloud container; image shown to the assistant).]*
+
+*[Show current draw function (in the cloud container; 75 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def draw" -A 62 scripts/l2_slot/relayout_prims.py | head -75
+```
+
+</details>
+
+*[Render labels with PIL and re-test (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/relayout_prims.py"
+s = open(p).read()
+a = s.index("def draw(gds, png, box=None, width=1800):")
+b = s.index("def check_and_render(")
+new = '''def draw(gds, png, box=None, width=1800):
+    """PNG of a cell with PALETTE (no implants, no Dualgate); box = zoom window in um. The image is cropped to the
+    cell's bounding box (+3 %) or to the zoom window, its longer side `width` pixels, and carries the cell size (outline
+    on 0/0, else the bounding box) or the zoom window in a band above it (coordinator 2026-12-03). Text labels are drawn
+    by PIL in a sans font with a white outline, in their layer's colour (KLayout's own fonts are a fixed bitmap or an
+    outlined gothic, neither legible at this scale)."""
+    import klayout.db as kdb
+    import klayout.lay as klay
+    from PIL import Image, ImageDraw, ImageFont
+    v = klay.LayoutView()
+    v.set_config("background-color", "#ffffff")
+    v.set_config("grid-visible", "false")
+    v.set_config("text-visible", "false")
+    v.load_layout(gds, True)
+    ly = v.active_cellview().layout()
+    top = ly.top_cell()
+    full = top.dbbox()
+    if box:
+        tb = kdb.DBox(*box)
+        label = f"{top.name}, zoom window {tb.width():.2f} x {tb.height():.2f} um"
+    else:
+        m = 0.03 * max(full.width(), full.height())
+        tb = full.enlarged(kdb.DVector(m, m))
+        li = ly.find_layer(0, 0)
+        ob = top.dbbox_per_layer(li) if li is not None else full
+        ob = ob if not ob.empty() else full
+        label = f"{top.name}  {ob.width():.2f} x {ob.height():.2f} um"
+    if tb.width() >= tb.height():
+        wpx, hpx = width, max(160, round(width * tb.height() / tb.width()))
+    else:
+        wpx, hpx = max(160, round(width * tb.width() / tb.height())), width
+    v.max_hier()
+    v.clear_layers()
+    colours = {}
+    for (ln, dt), col, dith, frame in PALETTE:
+        lp = klay.LayerProperties()
+        lp.source = f"{ln}/{dt}@1"
+        c = int(col[1:], 16)
+        lp.fill_color, lp.frame_color = c, c
+        lp.dither_pattern = 1 if frame else dith
+        lp.width = 2 if frame else 1
+        lp.transparent = True
+        v.insert_layer(v.end_layers(), lp)
+        colours[(ln, dt)] = col
+    v.save_image_with_options(png, wpx, hpx, 0, 0, 0, tb, False)
+    lay_im = Image.open(png).convert("RGB")
+    font = ImageFont.load_default(size=max(18, min(36, round(min(wpx, hpx) * 0.06))))
+    band = font.getbbox(label)[3] + 16                 # label band above the drawing: never covers the layout
+    im = Image.new("RGB", (lay_im.width, lay_im.height + band), "white")
+    im.paste(lay_im, (0, band))
+    d = ImageDraw.Draw(im)
+    d.text((10, 8), label, fill="black", font=font)
+    d.line([0, band - 1, im.width, band - 1], fill="#c0c0c0")
+    tfont = ImageFont.load_default(size=max(14, min(30, round(max(wpx, hpx) * 0.014))))
+    for li in ly.layer_indexes():
+        info = ly.get_info(li)
+        col = colours.get((info.layer, info.datatype), "#000000")
+        it = top.begin_shapes_rec(li)
+        while not it.at_end():
+            sh = it.shape()
+            if sh.is_text():
+                t = it.dtrans() * sh.dtext
+                x, y = t.trans.disp.x, t.trans.disp.y
+                if tb.left <= x <= tb.right and tb.bottom <= y <= tb.top:
+                    px = (x - tb.left) / tb.width() * wpx
+                    py = band + (tb.top - y) / tb.height() * hpx
+                    w = d.textbbox((0, 0), t.string, font=tfont)[2]
+                    px = min(max(2, px + 4), im.width - w - 4)
+                    d.text((px, py - 4), t.string, fill=col, font=tfont, anchor="ls", stroke_width=3,
+                           stroke_fill="white")
+            it.next()
+    im.save(png)
+
+
+'''
+s = s[:a] + new + s[b:]
+open(p, "w").write(s)
+EOF
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rtest; python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_slot'); import relayout_prims as R
+R.draw('macros/l2_slot_primitives/layout/l2s_n_w10l1.gds', '$S/n10.png')
+R.draw('macros/l2_slot_primitives/layout/l2s_su_oa.gds', '$S/su.png')
+R.draw('macros/l2_slot_primitives/layout/gds/capb_cb_w8l18.gds', '$S/cb.png')
+R.draw('macros/l2_slot_primitives/layout/l2s_su_oa.gds', '$S/su_zoom.png', [0,0,9,7.2])
+"
+```
+
+</details>
+
+*[Read su.png (in the cloud container; image shown to the assistant).  
+Read n10.png (in the cloud container; image shown to the assistant).]*
+
+Labels are legible now. Small tweak: a larger minimum font for the size band. Then I'll re-run the whole batch (checks and renders) in the background, since acceptance will be by rerun.
+
+*[Raise size-label font minimum (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/    font = ImageFont.load_default(size=max(18, min(36, round(min(wpx, hpx) \* 0.06))))/    font = ImageFont.load_default(size=max(24, min(36, round(min(wpx, hpx) * 0.06))))/' scripts/l2_slot/relayout_prims.py && grep -n "size=max(24" scripts/l2_slot/relayout_prims.py && grep -n "^CELLS\|^    for name in args" -A1 scripts/l2_slot/relayout_prims.py | head
+```
+
+</details>
+
+*[Re-run all relaid cells with the new renders (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; (cd macros/l2_slot_primitives && find layout -name "*.gds" | sort | xargs md5sum) > $S/gds_before.md5; source .designinit >/dev/null 2>&1; python3 scripts/l2_slot/relayout_prims.py > $S/rerun_all.log 2>&1; echo EXIT $? >> $S/rerun_all.log
+```
+
+</details>
+
+While that runs, I'll reply to the coordinator: rule 0 is acknowledged, the render format is being applied to all cells, and P0C / P2C are noted for the rebuild.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Called ToolSearch (0 lines of output).  
+Called Monitor (1 lines of output).]*
+
+The batch re-run is going (all 15 cells: checks plus renders in the new format). I'll commit when it finishes and compare the GDS against the previous run to confirm the layouts are unchanged.
+
+The batch re-run is still writing outputs, so I'll commit only the renderer change now and the regenerated files once the run finishes.
+
+*[Commit and push the renderer change only (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add scripts/l2_slot/relayout_prims.py && git commit -q -m "l2-slot: relayout renders cropped to the cell, size in a band above, legible labels
+
+Coordinator 2026-12-03: whole-cell images cropped to the cell's bounding box
+(+3 %, longer side 1800 px) with '<cell>  W x H um' (outline on 0/0) in a band
+above the drawing; zooms carry their window size. Text labels drawn by PIL in
+a sans font with a white outline (KLayout's fonts: fixed bitmap or outlined
+gothic). The re-rendered batch follows in the next commit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break; sleep $((2**i)); done; git log --oneline -1; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rerun_all.log
+```
+
+</details>
+
+I pushed the renderer change (7965e7e3). The batch re-run is still going: `l2s_su_oa` is done and passes every check again. I'll commit the regenerated cells and renders once the remaining 14 finish.
+
+## Turn 47 — 2026-12-03 02:18
+
+**User:**
+
+<task-notification>
+<task-id>bsldsenqu</task-id>
+<summary>Monitor event: "relayout batch rerun: per-cell results and failures"</summary>
+<event>nsw_rb_slot: KLayout DRC 0 ; LVS match; negative fails as expected; Magic DRC 0; netgen match</event>
+</task-notification>
+
+**Assistant:**
+
+`nsw_rb_slot` passes everything again; 13 cells to go.
+
+The hook fires at every turn end while the batch runs. I'll commit the cells that have finished (`l2s_su_oa`, `nsw_rb_slot`), each a complete set of files, and leave the running cell alone.
+
+*[Stage outputs of finished cells only (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rerun_all.log; cat $L | grep -E "KLayout DRC|EXIT"; done_cells=$(grep -oE "^[a-z0-9_]+(_preview)?:" $L | tr -d ':' ); echo "done: $done_cells"; for c in $done_cells; do git add -A macros/l2_slot_primitives/layout/$c.* macros/l2_slot_primitives/layout/gds/$c.* macros/l2_slot_primitives/netlist/$c.* macros/l2_slot_primitives/netlist/source/$c.* macros/l2_slot_primitives/render/$c.png macros/l2_slot_primitives/render/${c}_zoom.png macros/l2_slot_primitives/verification/$c 2>/dev/null; done; git diff --cached --stat | tail -3
+```
+
+</details>
+
+Nothing got staged: one pathspec that matched no file made the whole `git add` fail. Staging per existing path instead:
+
+*[Stage finished cells' existing files (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in l2s_su_oa nsw_rb_slot; do for p in macros/l2_slot_primitives/layout/$c.gds macros/l2_slot_primitives/layout/$c.json macros/l2_slot_primitives/netlist/$c.cdl macros/l2_slot_primitives/netlist/$c.spice macros/l2_slot_primitives/render/$c.png macros/l2_slot_primitives/render/${c}_zoom.png macros/l2_slot_primitives/verification/$c; do [ -e $p ] && git add -A $p; done; done; git diff --cached --stat | tail -4; git status --short | head
+```
+
+</details>
+
+*[Commit and push the two re-run cells (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git commit -q -m "l2-slot: rerun l2s_su_oa, nsw_rb_slot with the new renders (checks unchanged: all pass)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+**User (sent at 02:18 while the assistant was working):**
+
+bg_nsmall_slot probably needs to be relaid out by the stretto stage.
+pmos_slot_switches, oa_nsmall_slot need to be rearranged by the stretto stage.
+
+*[Edited PRIMITIVE_RELAYOUT.md (in the cloud container; 1 lines of output).  
+Edited PRIMITIVE_RELAYOUT.md (in the cloud container; 1 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Committing the doc note and the two cells that have just finished (`l2s_tgp`, `l2s_tsn`):
+
+*[Commit doc note and two re-run cells (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for c in l2s_tgp l2s_tsn; do for p in macros/l2_slot_primitives/layout/$c.gds macros/l2_slot_primitives/layout/$c.json macros/l2_slot_primitives/netlist/$c.cdl macros/l2_slot_primitives/netlist/$c.spice macros/l2_slot_primitives/render/$c.png macros/l2_slot_primitives/render/${c}_zoom.png macros/l2_slot_primitives/verification/$c; do [ -e $p ] && git add -A $p; done; done; git add docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md && git commit -q -m "l2-slot: bg_nsmall_slot, oa_nsmall_slot, pmos_slot_switches go to the stretto stage (owner); rerun l2s_tgp, l2s_tsn
+
+Owner 2026-12-03: bg_nsmall_slot probably needs to be relaid out by the stretto
+stage; pmos_slot_switches and oa_nsmall_slot need to be rearranged by the
+stretto stage. PRIMITIVE_RELAYOUT.md: the cell, generic simple transistors and
+previews are the starting point, the final arrangement is made with the
+neighbours at block assembly (section 4). l2s_tgp / l2s_tsn re-run with the
+new renders, all checks pass.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+Noted. The final arrangement of `bg_nsmall_slot`, `oa_nsmall_slot` and `pmos_slot_switches` is now left to the stretto stage, when the block is assembled with their neighbours. What I drew for them (the `bg_nsmall_slot` cell, the simple-transistor devices and the two previews) is recorded as the starting point, not the final layout. The P0C and P2C devices that the PMOS-array session split out go the same way.
+
+- **Recorded in:** `docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md`, a lead note plus section 4 listing what the stretto stage has to do for each group. Pushed in 8fb9d470.
+- **Coordinator:** informed, with your remark quoted. The stretto stage is part of the block rebuild, which still waits for the coordinator to accept the other layout sessions' cells, so I am not starting it now.
+- **Re-run in the new render format** (cropped image, size in µm above it, readable labels): 4 of the 15 cells are done, all with DRC, LVS, negative test, Magic DRC and netgen passing: `l2s_su_oa`, `nsw_rb_slot`, `l2s_tgp` and `l2s_tsn`. I'm committing cells as they finish. When the batch completes I'll check that the layouts are geometrically unchanged and send the coordinator the commit.
+
+## Turn 48 — 2026-12-03 02:19
+
+**User:**
+
+<task-notification>
+<task-id>bsldsenqu</task-id>
+<summary>Monitor event: "relayout batch rerun: per-cell results and failures"</summary>
+<event>bg_nsmall_slot: KLayout DRC 0 ; LVS match; negative fails as expected; Magic DRC 0; netgen match</event>
+</task-notification>
+
+**Assistant:**
+
+`bg_nsmall_slot` passes all checks again. Next are the three `capb_cb` versions, which run the passives checks and take a few minutes each.
+
+*[Commit and push re-run bg_nsmall_slot (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+c=bg_nsmall_slot; for p in macros/l2_slot_primitives/layout/$c.gds macros/l2_slot_primitives/layout/$c.json macros/l2_slot_primitives/netlist/$c.cdl macros/l2_slot_primitives/netlist/$c.spice macros/l2_slot_primitives/render/$c.png macros/l2_slot_primitives/render/${c}_zoom.png macros/l2_slot_primitives/verification/$c; do [ -e $p ] && git add -A $p; done; git commit -q -m "l2-slot: rerun bg_nsmall_slot with the new renders (all checks pass)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break; sleep $((2**i)); done; git log --oneline -1; git status --short | head -5
+```
+
+</details>
+
+*[Edited relayout_prims.py (in the cloud container; 1 lines of output).]*
+
+*[Commit the negative-test change to the script (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "import ast;ast.parse(open('scripts/l2_slot/relayout_prims.py').read())" && git add scripts/l2_slot/relayout_prims.py && git commit -q -m "l2-slot: capb_cb variants carry their negative test (against the 12 x 12 netlist) in the generator
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+I've committed the negative-test change in the script (26e4110d). The running batch still uses the old code, so once it finishes I'll re-run the two non-square `capb_cb` variants to regenerate their `negative.json`. `capb_cb_w12l12` has just passed again (18.44 × 17.77 µm).
+
+## Turn 49 — 2026-12-03 02:20
+
+**User:**
+
+<task-notification>
+<task-id>bsldsenqu</task-id>
+<summary>Monitor event: "relayout batch rerun: per-cell results and failures"</summary>
+<event>capb_cb_w8l18: KLayout DRC 0 (density rules of a lone cell only) ; KLayout LVS Netlists match ; Magic DRC 0 ; netgen Circuits match uniquely. ; 24.44 x 13.77 um = 336.5 um2</event>
+</task-notification>
+
+**Assistant:**
+
+`capb_cb_w8l18` passes again (24.44 × 13.77 µm). Remaining: `capb_cb_w6l24`, the five generic transistors and the two previews.
+
+Committing the two finished `capb_cb` versions. For `w8l18` the old batch code deleted `negative.json`. I'll restore it from the last commit, but only after an XOR confirms the regenerated layout is geometrically identical.
+
+*[XOR re-run capb_cb GDS against committed versions (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/xor; mkdir -p $S; for c in capb_cb_w12l12 capb_cb_w8l18; do git show HEAD:macros/l2_slot_primitives/layout/gds/$c.gds > $S/$c.old.gds; python3 -c "
+import klayout.db as k
+a=k.Layout();a.read('$S/$c.old.gds');b=k.Layout();b.read('macros/l2_slot_primitives/layout/gds/$c.gds')
+n=0
+for li in a.layer_indexes():
+    info=a.get_info(li); lb=b.find_layer(info)
+    ra=k.Region(a.top_cell().begin_shapes_rec(li)); rb=k.Region(b.top_cell().begin_shapes_rec(lb)) if lb is not None else k.Region()
+    n+=(ra^rb).count()
+print('$c XOR differences:', n, '; layers', len(a.layer_indexes()), len(b.layer_indexes()))"; done
+```
+
+</details>
+
+*[Commit the two re-run capb_cb variants (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git checkout HEAD -- macros/l2_slot_primitives/verification/capb_cb_w8l18/negative.json && for c in capb_cb_w12l12 capb_cb_w8l18; do for p in macros/l2_slot_primitives/layout/gds/$c.gds macros/l2_slot_primitives/layout/gds/$c.json macros/l2_slot_primitives/netlist/source/$c.spice macros/l2_slot_primitives/render/$c.png macros/l2_slot_primitives/render/${c}_zoom.png macros/l2_slot_primitives/verification/$c; do [ -e $p ] && git add -A $p; done; done; git commit -q -m "l2-slot: rerun capb_cb_w12l12 / w8l18 with the new renders (all checks pass, geometry XOR 0)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+I committed the two re-run `capb_cb` versions (c9841cf4). An XOR against the previous commit shows 0 geometry differences for both, so `negative.json` for `w8l18` is restored from the last commit and still holds. The batch is still running with `capb_cb_w6l24`, then the generic transistors and previews.
+
+## Turn 50 — 2026-12-03 02:20
+
+**User:**
+
+<task-notification>
+<task-id>bsldsenqu</task-id>
+<summary>Monitor event: "relayout batch rerun: per-cell results and failures"</summary>
+<event>capb_cb_w6l24: KLayout DRC 0 (density rules of a lone cell only) ; KLayout LVS Netlists match ; Magic DRC 0 ; netgen Circuits match uniquely. ; 30.44 x 11.77 um = 358.3 um2</event>
+</task-notification>
+
+**Assistant:**
+
+`capb_cb_w6l24` passes again (30.44 × 11.77 µm). The five generic transistors and the two previews are next.
+
+*[XOR-check, commit and push capb_cb_w6l24 (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+c=capb_cb_w6l24; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/xor; git show HEAD:macros/l2_slot_primitives/layout/gds/$c.gds > $S/$c.old.gds; python3 -c "
+import klayout.db as k
+a=k.Layout();a.read('$S/$c.old.gds');b=k.Layout();b.read('macros/l2_slot_primitives/layout/gds/$c.gds')
+n=sum((k.Region(a.top_cell().begin_shapes_rec(li))^k.Region(b.top_cell().begin_shapes_rec(b.find_layer(a.get_info(li))))).count() for li in a.layer_indexes())
+print('$c XOR', n)"; git checkout HEAD -- macros/l2_slot_primitives/verification/$c/negative.json; for p in macros/l2_slot_primitives/layout/gds/$c.gds macros/l2_slot_primitives/layout/gds/$c.json macros/l2_slot_primitives/netlist/source/$c.spice macros/l2_slot_primitives/render/$c.png macros/l2_slot_primitives/render/${c}_zoom.png macros/l2_slot_primitives/verification/$c; do [ -e $p ] && git add -A $p; done; git commit -q -m "l2-slot: rerun capb_cb_w6l24 with the new renders (all checks pass, geometry XOR 0)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+I committed and pushed `capb_cb_w6l24` (117c9093). Its geometry is unchanged (XOR 0), so its `negative.json` from the last commit still holds. The batch is now on the five generic transistors and the two previews.
+
+## Turn 51 — 2026-12-03 02:21
+
+**User:**
+
+<task-notification>
+<task-id>bsldsenqu</task-id>
+<summary>Monitor event: "relayout batch rerun: per-cell results and failures"</summary>
+<event>l2s_n_w10l1: KLayout DRC 0 ; LVS match; negative fails as expected; Magic DRC 0; netgen match</event>
+</task-notification>
+
+**Assistant:**
+
+`l2s_n_w10l1` passes again; four generic transistors and the two previews are left.
+
+The hook keeps firing while the batch runs. Rather than committing cell by cell, I'll wait for the batch to finish in the foreground, up to 10 minutes, and then commit everything at once.
+
+*[Wait for the batch rerun to finish (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+L=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/rerun_all.log; timeout 580 bash -c "until grep -q '^EXIT' $L; do sleep 5; done"; grep -E "KLayout DRC|EXIT|Error|Traceback" $L | tail -8
+```
+
+</details>
+
+The batch finished with every cell passing. Next: an XOR of every GDS against the commit before the re-run (833c8481), then a look at a few renders.
+
+*[XOR all re-run GDS against pre-rerun baseline (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/xor; for f in $(cd macros/l2_slot_primitives && find layout -name "*.gds" | sort); do git show 833c8481:macros/l2_slot_primitives/$f > $S/old.gds 2>/dev/null || { echo "$f: not in baseline"; continue; }; python3 -c "
+import klayout.db as k
+a=k.Layout();a.read('$S/old.gds');b=k.Layout();b.read('macros/l2_slot_primitives/$f')
+la={(a.get_info(i).layer,a.get_info(i).datatype):i for i in a.layer_indexes()}; lb={(b.get_info(i).layer,b.get_info(i).datatype):i for i in b.layer_indexes()}
+n=0
+for key in set(la)|set(lb):
+    ra=k.Region(a.top_cell().begin_shapes_rec(la[key])) if key in la else k.Region()
+    rb=k.Region(b.top_cell().begin_shapes_rec(lb[key])) if key in lb else k.Region()
+    n+=(ra^rb).count()
+print('$f', 'XOR', n, a.top_cell().name==b.top_cell().name)"; done
+```
+
+</details>
+
+All 15 layouts are geometrically identical to the previous run (XOR 0, same top cells), so only the renders changed. Checking two of the new renders:
+
+*[Read pmos_slot_switches_preview.png (in the cloud container; image shown to the assistant).  
+Read nsw_rb_slot_zoom.png (in the cloud container; image shown to the assistant).]*
+
+Renders look right. Committing the rest of the batch: the generic transistors and the previews.
+
+*[Commit remaining re-run outputs and push (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A macros/l2_slot_primitives && git status --short | head -3; git commit -q -m "l2-slot: rerun generic simple transistors and group previews with the new renders
+
+Batch rerun complete (relayout_prims.py, all cells): every cell KLayout DRC 0,
+LVS match, negative fails, Magic DRC 0, netgen match; previews KLayout DRC 0;
+capb_cb variants pass the passives checks. Geometry XOR against 833c8481 is 0
+for all 15 layouts: only the renders changed (cropped, size band, labels).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break; sleep $((2**i)); done; git log --oneline -1; git status --short | wc -l
+```
+
+</details>
+
+Clean tree; pushed as cb69fc23. Last step: re-run one `capb_cb` variant so the new negative-test code in the script is actually exercised, not just the hand-made result.
+
+*[Re-run w8l18 to test the scripted negative test (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; timeout 590 python3 scripts/l2_slot/relayout_prims.py capb_cb_w8l18 2>&1 | tail -3; grep verdict macros/l2_slot_primitives/verification/capb_cb_w8l18/negative.json; git status --short | head -5
+```
+
+</details>
+
+*[Commit scripted negative result and push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff macros/l2_slot_primitives/verification/capb_cb_w8l18/negative.json | head -20; git add -A macros/l2_slot_primitives && git commit -q -m "l2-slot: capb_cb_w8l18 rerun with the scripted negative test (fails as expected, as before)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+The scripted negative test gives the same result as the hand-made one (`negative.json` unchanged). Sending the coordinator the commit for the re-rendered batch:
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+All 15 cells are re-run with renders in the coordinator's new format, and every check passes again (pushed as 826d5eb6).
+
+- **Renders:** each whole-cell image is cropped to the cell. A band above the drawing gives the cell name and its size in µm. Zoom images give the window size. Pin and net labels are now drawn in a readable font, because KLayout's built-in fonts were too small or hard to read.
+- **Checks:** every MOS cell gets DRC 0 and an LVS match in both KLayout and Magic/netgen, and its negative test fails as it should. Both previews are DRC clean, and the three `capb_cb` versions pass the passives checks.
+- **Layouts unchanged:** an XOR of all 15 layouts against the previous run shows no differences, so only the images changed.
+- **Script fix:** the negative test for the two non-square `capb_cb` versions used to be done by hand. The script now runs it itself, and the re-run gives the same result.
+- **Your note on the stretto stage:** `bg_nsmall_slot`, `oa_nsmall_slot` and `pmos_slot_switches` are recorded as starting points for that stage in `docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md`, and the coordinator has your remark.
+- **Coordinator:** has the commit and the command to rerun everything for acceptance.
+- **Coordinator rule:** the coordinator also restated that I work only on my own cells, which matches what I did.
+
+Waiting on the coordinator's acceptance before the block rebuild, which includes the stretto stage.
+
+## Turn 52 — 2026-12-03 02:24
+
+**User:**
+
+pmos_slot_switches need to be broken up it seems.
+
+**Assistant:**
+
+You're right that one row of all seven switches still reads like a cell. The devices already exist as single transistors (`l2s_p_w4l1`, `l2s_p_w1l1`), but the preview keeps them together, and they belong to different sheets. First I'll check from the partition which sheet each switch belongs to.
+
+*[Find sheet assignment of the seven PMOS switches (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "pmos_slot_switches" docs/migration/l2-slot/S16_CORE_PARTITION.md | cut -c1-260 | head -20; grep -n -E "^\| (XPS[0-9]|XSVPG|XSPG|XTSP|XSPU) " docs/migration/l2-slot/S16_CORE_PARTITION.md | cut -c1-220
+```
+
+</details>
+
+*[Show GROUPS definition and before usage (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^GROUPS" -A8 scripts/l2_slot/relayout_prims.py; grep -n "before" scripts/l2_slot/relayout_prims.py | sed -n 1,20p
+```
+
+</details>
+
+*[Split the PMOS switch group by destination and render (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/relayout_prims.py"
+s = open(p).read()
+old = s[s.index("GROUPS = {"):s.index("}\n", s.index("GROUPS = {")) + 2]
+new = '''# break-up groups: (polarity, [(sheet device, generic cell)], what they replace). The owner (2026-12-03):
+# pmos_slot_switches is broken up; its seven devices sit on three sheets, so they are grouped by destination
+# (bias_dist_pd output switches, bias_dist_pd select), and SVPG (oa_core_pd, beside l2s_su_oa) and SPG (bg_core_pd /
+# s16_bg, beside the bandgap start-up) are single simple transistors (l2s_p_w1l1) with no group. Final arrangement
+# with the neighbours at the stretto stage.
+GROUPS = {
+    "oa_nsmall_slot": ("n", [("MC10", "l2s_n_w10l1"), ("MS2", "l2s_n_w10l1"), ("SKS", "l2s_n_w1l1"),
+                             ("MS3", "l2s_n_w0p5l2")], "oa_nsmall_slot 14.58 x 19.23"),
+    "ps_out_switches": ("p", [("PS0", "l2s_p_w4l1"), ("PS1", "l2s_p_w4l1"), ("PS2", "l2s_p_w4l1")],
+                        "3 of the 7 devices of pmos_slot_switches 24.70 x 9.32 (bias_dist_pd, gate en5_b)"),
+    "ps_select_switches": ("p", [("TSP", "l2s_p_w1l1"), ("SPU", "l2s_p_w1l1")],
+                           "2 of the 7 devices of pmos_slot_switches 24.70 x 9.32 (bias_dist_pd, vpcl select)"),
+}
+'''
+s = s.replace(old, new)
+s = s.replace('print(f"{group}_preview: KLayout DRC {n} {per or \'\'}; {w_all} x {h_all} um (cell was {before})", flush=True)',
+              'print(f"{group}_preview: KLayout DRC {n} {per or \'\'}; {w_all} x {h_all} um (replaces {before})", flush=True)')
+open(p, "w").write(s)
+EOF
+grep -n "replaces {before}" scripts/l2_slot/relayout_prims.py; git rm -q macros/l2_slot_primitives/layout/pmos_slot_switches_preview.gds macros/l2_slot_primitives/render/pmos_slot_switches_preview.png macros/l2_slot_primitives/render/pmos_slot_switches_preview_zoom.png && git rm -rq macros/l2_slot_primitives/verification/pmos_slot_switches_preview && source .designinit >/dev/null 2>&1; python3 scripts/l2_slot/relayout_prims.py ps_out_switches_preview ps_select_switches_preview oa_nsmall_slot_preview 2>&1 | tail -4
+```
+
+</details>
+
+*[Read ps_out_switches_preview.png (in the cloud container; image shown to the assistant).  
+Read ps_select_switches_preview.png (in the cloud container; image shown to the assistant).]*
+
+Both new groups are DRC clean. Updating the relayout doc to match:
+
+*[Edited PRIMITIVE_RELAYOUT.md (in the cloud container; 1 lines of output).  
+Edited PRIMITIVE_RELAYOUT.md (in the cloud container; 1 lines of output).]*
+
+*[Find remaining mentions to update (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "pmos_slot_switches" docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md docs/migration/l2-slot/SUMMARY.md | cut -c1-200
+```
+
+</details>
+
+*[Update lead note, commit and push the break-up (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i '14s/`pmos_slot_switches` and `oa_nsmall_slot` need to be rearranged by the stretto stage./`pmos_slot_switches` and `oa_nsmall_slot` need to be rearranged by the stretto stage; later: `pmos_slot_switches` needs to be broken up (section 2)./' docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md && sed -n 13,16p docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md && git add -A scripts/l2_slot/relayout_prims.py docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md macros/l2_slot_primitives && git status --short | head -20 && git commit -q -m "l2-slot: pmos_slot_switches broken up by destination (owner)
+
+The seven devices sit on three sheets, so the one-row preview of all seven
+(33.46 x 7.48, read as a cell) is retired. Groups by destination instead:
+ps_out_switches_preview PS0..PS2 (bias_dist_pd, gate en5_b) 14.34 x 7.48,
+ps_select_switches_preview TSP / SPU (bias_dist_pd, vpcl select, beside
+l2s_tsn) 9.56 x 4.48, both KLayout DRC 0; SVPG (oa_core_pd, in l2s_su_oa's
+well) and SPG (s16_bg, beside the bandgap start-up) as single l2s_p_w1l1.
+PRIMITIVE_RELAYOUT.md section 2 / 4.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+Pushed (d789706e). Letting the coordinator know, including the open point on which session owns these devices:
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Done. `pmos_slot_switches` is broken up and nothing keeps its seven devices together any more. The old one-row preview read like a cell and is deleted. The switches are now grouped by the sheet they belong to:
+
+| Devices | Sheet | Now | Size (µm) |
+| --- | --- | --- | --- |
+| PS0, PS1, PS2 (W 4 L 1, common gate `en5_b`) | `bias_dist_pd` | group `ps_out_switches_preview` | 14.34 × 7.48 |
+| TSP, SPU (W 1 L 1, the `vpcl` select) | `bias_dist_pd` | group `ps_select_switches_preview`, to sit beside `l2s_tsn` (TSN, the NMOS half of the select) | 9.56 × 4.48 |
+| SVPG (W 1 L 1) | `oa_core_pd` | single transistor, in the same `vdd` well as `l2s_su_oa` | 4.78 × 4.48 |
+| SPG (W 1 L 1) | `bg_core_pd` (`s16_bg`) | single transistor, beside the bandgap start-up | 4.78 × 4.48 |
+
+- **Checks:** both new groups are DRC clean. Every device is one of the two single-transistor cells (`l2s_p_w4l1`, `l2s_p_w1l1`), which already pass all checks.
+- **Renders:** `macros/l2_slot_primitives/render/ps_out_switches_preview.png` and `ps_select_switches_preview.png`, each with a `_zoom` version.
+- **Stretto stage:** the final placement next to their neighbours happens there. PS0..PS2 could then share one gate finger, since they share `en5_b`.
+- **Doc:** `docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md` sections 2 and 4; pushed as d789706e.
+
+**Decision needed:** who places these devices. My frame list (`docs/migration/l2-slot/S16_CORE_PARTITION.md`, section 8) assigned them to new cells of the PMOS-array session. The coordinator's latest rule gives `pmos_slot_switches` to me at block level. I've asked the coordinator to settle it.
+
+## Turn 53 — 2026-12-03 02:25
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Check l1-pmos-arrays break-out and device sizes (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l1-pmos-arrays 2>&1 | tail -1; git log -1 --format='%h %s%n%b' 5f96ffe0 2>/dev/null | head -20; grep -n -E "^\| X(MS1A|MS1B|MS2|SKS|MS3|MC10|P0C|P2C|P8C|SPG|SVPG) " docs/migration/l2-slot/S16_CORE_PARTITION.md | cut -c1-200
+```
+
+</details>
+
+*[Get bg_core_pd device sizes and doc section layout (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import json;d=json.load(open('macros/l2_slot_primitives/layout/bg_nsmall_slot.json'));print(d.get('devices'))"; M=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/mig; git -C $M log --oneline -1; ls $M/macros/*/netlist/source/ 2>/dev/null | head -0; f=$(find $M/macros -name "bg_core_pd*.spice" | head -3); echo $f; grep -iE "^X(MS1A|MS1B|MS2|SKS|MS3|SPG|PA|PB) " $f | head -12; sed -n 1,12p docs/migration/l2-slot/S16_CORE_PARTITION.md | head -0; grep -n "^## \|^### " docs/migration/l2-slot/S16_CORE_PARTITION.md
+```
+
+</details>
+
+*[Read S16_CORE_PARTITION.md (in the cloud container; 160 lines of output).]*
+
+*[Locate l2s_su_bg and GENERIC definition (in the cloud container; 21 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+find macros -name "l2s_su_bg*" | head; grep -rn "l2s_su_bg" scripts/l2_slot/*.py | head -5; grep -n '"l2s_p_w1l1"' scripts/l2_slot/relayout_prims.py | head -3; grep -n "^GENERIC" -A3 scripts/l2_slot/relayout_prims.py
+```
+
+</details>
+
+`l2s_su_bg` already holds the bandgap MS1A / MS1B, so it frames them. Adding the generic `l2s_p_w2l1` for P2C and verifying it:
+
+*[Add and verify generic l2s_p_w2l1 for P2C (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/           "l2s_p_w4l1": ("p", 4.0, 1.0), "l2s_p_w1l1": ("p", 1.0, 1.0)}/           "l2s_p_w4l1": ("p", 4.0, 1.0), "l2s_p_w1l1": ("p", 1.0, 1.0),\n           "l2s_p_w2l1": ("p", 2.0, 1.0)}   # P2C (oa_core_pd), broken out of pmos_oa_cascodes by l1-pmos-arrays/' scripts/l2_slot/relayout_prims.py && sed -n 484,487p scripts/l2_slot/relayout_prims.py && source .designinit >/dev/null 2>&1; timeout 590 python3 scripts/l2_slot/relayout_prims.py l2s_p_w2l1 2>&1 | tail -2; python3 -c "import json;print(json.load(open('macros/l2_slot_primitives/layout/l2s_p_w2l1.json')).get('size'))"
+```
+
+</details>
+
+`l2s_p_w2l1` (4.78 × 5.48 µm) passes all checks. Next, the frame list. First, checking whether the sheets on `migration` changed since the frame list was made at eec51b5e:
+
+*[Check for sheet changes on migration (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git log --oneline eec51b5e..origin/migration | head -20; git diff --stat eec51b5e origin/migration -- 'macros/*/schematic/xschem/*.sch' | tail -5
+```
+
+</details>
+
+The sheets are unchanged since eec51b5e. The coordinator has also already accepted my re-layout by rerun and XOR (a751d4d6 / 42cb6ed3). Now updating the frame definitions:
+
+*[Update frame definitions for single transistors (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/frame_list.py"
+s = open(p).read()
+a = s.index('    "oa_core_pd": [')
+b = s.index('    "bias_tree_rb": [')
+ST = "single transistor, l2-slot (stretto stage)"
+new = f'''    # coordinator 2026-12-03 01:25 (owner: rearranged by the stretto stage; rule 0): l2-slot places the devices of
+    # pmos_slot_switches, oa_nsmall_slot, bg_nsmall_slot and P0C / P2C as single transistors at the stretto stage;
+    # the planned l1-pmos-arrays cells pmos_dist_switches, pmos_oa_core_misc and pmos_bg_startup are dropped.
+    "oa_core_pd": [
+        ("pmos_oa_core_mirror", ["P0", "P2", "P8"], "row-end dummies 4/4 on vdd; P0's partner finger (off, vpg - vdd)", "new, l1-pmos-arrays"),
+        ("pmos_oa_cascodes", ["P8C"], "", "l1-pmos-arrays 5f96ffe0: P8C with POC0..2 of bias_dist_pd on one gate bar (spans two sheets, for the coordinator)"),
+        ("l2s_p_w1l1", ["P0C"], "", "{ST}"),
+        ("l2s_p_w2l1", ["P2C"], "", "{ST}"),
+        ("l2s_su_oa", ["MS1A", "MS1B"], "", "existing, l2-slot (relaid: side by side, gates abutted)"),
+        ("l2s_p_w1l1", ["SVPG"], "", "{ST}"),
+        ("oa_npair_slot", ["M10", "M11"], "row-end dummies on vres, gate vnc", "existing, nmos_primitives"),
+        ("oa_triode_slot", ["MCS", "MCL"], "row-end dummies on vbr", "existing, nmos_primitives"),
+        ("l2s_n_w10l1", ["MC10"], "", "{ST}"),
+        ("l2s_n_w10l1", ["MS2"], "", "{ST}"),
+        ("l2s_n_w1l1", ["SKS"], "", "{ST}"),
+        ("l2s_n_w0p5l2", ["MS3"], "", "{ST}")],
+    "bias_dist_pd": [
+        ("pmos_dist_oa_mirror", ["PO0", "PO1", "PO2"], "row-end dummies 4/4 on vdd", "new, l1-pmos-arrays"),
+        ("pmos_oa_cascodes", ["POC0", "POC1", "POC2"], "", "l1-pmos-arrays 5f96ffe0 (with P8C of oa_core_pd; was planned as pmos_dist_oa_cascodes)"),
+        ("pmos_dist_bg_mirror", ["PB0", "PB1", "PB2", "PBV"], "row-end dummies on vdd", "new, l1-pmos-arrays (decision 1 a)"),
+        ("pmos_dist_bg_cascodes", ["PBC0", "PBC1", "PBC2", "PBCV"], "", "new, l1-pmos-arrays (PBC0..2 + PBCV; two gate nets)"),
+        ("l2s_p_w4l1", ["PS0"], "", "{ST}"),
+        ("l2s_p_w4l1", ["PS1"], "", "{ST}"),
+        ("l2s_p_w4l1", ["PS2"], "", "{ST}"),
+        ("l2s_p_w1l1", ["TSP"], "", "{ST}"),
+        ("l2s_p_w1l1", ["SPU"], "", "{ST}"),
+        ("l2s_tsn", ["TSN"], "", "existing, l2-slot (relaid as a simple transistor)")],
+    "bg_core_pd": [
+        ("pmos_bg_mirror", ["PA", "PB"], "row-end dummies on vdd", "existing name, l1-pmos-arrays: PA / PB only after decision 1 a"),
+        ("pmos_bg_cascodes", ["PBC", "PAC"], "", "existing name, l1-pmos-arrays: without PBCV after decision 1 a"),
+        ("bg_npair_slot", ["NA", "NB"], "dummy columns, all vss", "existing, nmos_primitives (stacked 69808bb, on hold)"),
+        ("l2s_n_w10l1", ["MS2"], "", "{ST}"),
+        ("l2s_n_w1l1", ["SKS"], "", "{ST}"),
+        ("l2s_n_w0p5l2", ["MS3"], "", "{ST}"),
+        ("l2s_su_bg", ["MS1A", "MS1B"], "", "existing, l2-slot (s16_bg)"),
+        ("l2s_p_w1l1", ["SPG"], "", "{ST}"),
+        ("pnp8", ["Q1", "Q2"], "", "existing, passives (PNP, not a MOSFET)"),
+        ("bg_res", ["RC", "R1A", "R1B", "R0"], "end stripes on vss", "existing, passives (resistors)")],
+'''
+s = s[:a] + new + s[b:]
+open(p, "w").write(s)
+EOF
+python3 -c "import ast;ast.parse(open('scripts/l2_slot/frame_list.py').read())" && sed -n 1,6p docs/migration/l2-slot/render/../S16_CORE_PARTITION.md >/dev/null; ls docs/migration/l2-slot/render/ | grep frames | head
+```
+
+</details>
+
+*[Regenerate the frame list and sheet previews (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; M=$S/mig; git -C $M status --short | head -3; timeout 500 python3 scripts/l2_slot/frame_list.py $M docs/migration/l2-slot/render > $S/frames2.md 2> $S/frames2.err; echo exit $?; tail -3 $S/frames2.err; grep -c "^| " $S/frames2.md; grep -E "\*\*no\*\*" $S/frames2.md | cut -c1-220
+```
+
+</details>
+
+With single-transistor frames, 48 frames come out, and the non-adjacent ones drop from 13 to 9; every single-transistor frame is clean. Checking the `oa_core_pd` preview:
+
+*[Read oa_core_pd_frames.png (in the cloud container; image shown to the assistant).]*
+
+The preview reads fine. A few `[P]` labels overlap the function-frame labels (`[E] enable`), which is acceptable for a draft. Now updating sections 7 and 8 of `S16_CORE_PARTITION.md`:
+
+*[Replace section 8 frame tables and add update note (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "docs/migration/l2-slot/S16_CORE_PARTITION.md"
+s = open(p).read()
+S = "/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/frames2.md"
+tab = open(S).read().strip()
+# section 8 frame table
+a = s.index("| sheet | frame (primitive cell) | instances | layout dummies inside")
+b = s.index("\n\n**Not adjacent (13 of 35 frames)")
+s = s[:a] + tab + s[b:]
+# not-adjacent table
+a = s.index("**Not adjacent (13 of 35 frames)")
+b = s.index("| vcm_rb | `nmirror_bd_slot` | BD / BM and the dummies MDM, with CB between | (a) |")
+b = b + len("| vcm_rb | `nmirror_bd_slot` | BD / BM and the dummies MDM, with CB between | (a) |")
+new = """**Not adjacent (9 of 48 frames): one rectangle would also hold another primitive's instances.** The devices are not
+moved without the owner. Options per case: (a) split the frame into two or more dashed rectangles with the same
+label (`[P] cell (1/2)`, `(2/2)`); (b) the owner moves the instances together; (c) another grouping into primitives.
+Each single-transistor frame (update of 2026-12-03, below) is adjacent.
+
+| sheet | frame | why | proposal |
+| --- | --- | --- | --- |
+| bias_dist_pd | `pmos_dist_oa_mirror`, `pmos_dist_bg_mirror`, `pmos_oa_cascodes` (POC0..2), `pmos_dist_bg_cascodes` | the sheet is drawn leg by leg: PO0 PB0 PO1 PB1 PO2 PB2 PBV in one row, the cascodes below, so the OA and BG frames interleave | (b): two groups on the sheet, OA columns and BG columns, the `d_k` nets wired across; else (a) one small frame per column |
+| bg_core_pd | `pmos_bg_mirror` | PB and PA at the two sides of the core, SPG between them | (a), or the owner moves SPG out of the row |
+| bg_core_pd | `bg_res` | resistor strings spread over the core | (a), one frame per string |
+| bias_tree_rb | `nmirror_tree_rb` | NI / NBP and the dummies MDTN6 / MDTN7 apart, BNC between | (a) |
+| bias_tree_rb | `nsw_tree_rb` | TGN / TDN on the left, BNC in the middle (around NI / NBP) | (a), or BNC with `nmirror_tree_rb` |
+| vcm_rb | `nmirror_bd_slot` | BD / BM and the dummies MDM, with CB between | (a) |
+
+**Update 2026-12-03 01:25 (coordinator, owner: "need to be rearranged by the stretto stage", rule 0):** l2-slot
+places the devices of `pmos_slot_switches`, `oa_nsmall_slot` and `bg_nsmall_slot`, and P0C / P2C, as single transistors
+at the stretto stage. Each is framed alone, labelled with its generic cell (`l2s_n_w10l1`, `l2s_n_w1l1`,
+`l2s_n_w0p5l2`, `l2s_p_w4l1`, `l2s_p_w2l1`, `l2s_p_w1l1`; `macros/l2_slot_primitives`, docs `PRIMITIVE_RELAYOUT.md`).
+The planned l1-pmos-arrays cells `pmos_dist_switches`, `pmos_oa_core_misc` and `pmos_bg_startup` are dropped:
+MS1A / MS1B stay in `l2s_su_oa` (`oa_core_pd`) and `l2s_su_bg` (`bg_core_pd`), and SVPG / SPG are single transistors.
+This removes four of the old non-adjacent cases (`pmos_dist_switches`, `pmos_oa_core_misc`, `oa_nsmall_slot`,
+`pmos_bg_startup`).
+
+**For the coordinator: `pmos_oa_cascodes` spans two sheets.** l1-pmos-arrays' 5f96ffe0 put P8C (`oa_core_pd`) on one
+gate bar with POC0..2 (`bias_dist_pd`), which section 7.4 had planned as `pmos_oa_core_cascodes` and
+`pmos_dist_oa_cascodes`. The frames show the cell as drawn, so its frame appears on both sheets. That goes against "no
+primitive holds devices of two sheets": either P8C also becomes a single transistor (W 8 L 1 nf 2), or the owner
+accepts the shared gate bar (`vpc_oa` is the gate of all four)."""
+s = s[:a] + new + s[b:]
+open(p, "w").write(s)
+EOF
+grep -n "Not adjacent (9 of 48\|spans two sheets\|^| oa_core_pd | \`l2s_p_w2l1\`" docs/migration/l2-slot/S16_CORE_PARTITION.md | cut -c1-120
+```
+
+</details>
+
+Now section 7: the inventory rows and the list of new cells.
+
+*[Update section 7 inventory for single transistors (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "docs/migration/l2-slot/S16_CORE_PARTITION.md"
+s = open(p).read()
+R = [
+ ("| `pmos_oa_cascodes` holds them with POC0..2 | **new cell**: `device_row` P0C, P8C, P2C |",
+  "| `pmos_oa_cascodes` holds them with POC0..2 | ~~new cell `device_row` P0C, P8C, P2C~~ (update 01:25): P0C, P2C single transistors (`l2s_p_w1l1`, `l2s_p_w2l1`, l2-slot, stretto stage); P8C in l1-pmos-arrays' `pmos_oa_cascodes` (5f96ffe0, with POC0..2: two sheets, section 8) |"),
+ ("| MC10 / MS2 (`vbr`) | `oa_nsmall_slot` | **fits** |",
+  "| MC10 / MS2 (`vbr`) | `oa_nsmall_slot` | ~~fits~~ (update 01:25): broken up, four single transistors (`l2s_n_w10l1` x 2, `l2s_n_w1l1`, `l2s_n_w0p5l2`), l2-slot, stretto stage |"),
+ ("| `l2s_su_oa` (MS1A / MS1B), SVPG in `pmos_slot_switches` (three sheets) | **new cell**: `switch_row` MS1A, MS1B, SVPG (replaces `l2s_su_oa`) |",
+  "| `l2s_su_oa` (MS1A / MS1B), SVPG in `pmos_slot_switches` (three sheets) | ~~new cell `switch_row` MS1A, MS1B, SVPG~~ (update 01:25): MS1A / MS1B stay `l2s_su_oa` (relaid, gates abutted); SVPG a single transistor (`l2s_p_w1l1`), l2-slot |"),
+ ("| no (three gate pins, one net at the block level) | `pmos_slot_switches` (three sheets) | **new cell**: `switch_row` PS0..2, TSP, SPU |",
+  "| no (three gate pins, one net at the block level) | `pmos_slot_switches` (three sheets) | ~~new cell `switch_row` PS0..2, TSP, SPU~~ (update 01:25): three single transistors (`l2s_p_w4l1`), l2-slot, stretto stage |"),
+ ("| TSN **fits**; TSP, SPU go in the new switch row above |",
+  "| TSN **fits** (`l2s_tsn`, relaid); TSP, SPU single transistors (`l2s_p_w1l1`), l2-slot, stretto stage |"),
+ ("| l1-pmos-arrays | `pmos_oa_core_cascodes` | oa_core_pd | P0C, P8C, P2C | `device_row` |\n| l1-pmos-arrays | `pmos_oa_core_misc` | oa_core_pd | MS1A, MS1B (0.5/50), SVPG | `switch_row` |\n",
+  "| l1-pmos-arrays | ~~`pmos_oa_core_cascodes`~~ | oa_core_pd | ~~P0C, P8C, P2C~~: P8C went into `pmos_oa_cascodes` (5f96ffe0) with POC0..2; P0C, P2C single transistors (l2-slot) | `rot_row` |\n| l1-pmos-arrays | ~~`pmos_oa_core_misc`~~ (dropped) | oa_core_pd | MS1A / MS1B stay `l2s_su_oa`; SVPG single transistor (l2-slot) | - |\n"),
+ ("| l1-pmos-arrays | `pmos_dist_oa_cascodes` | bias_dist_pd | POC0..2 | `device_row` |",
+  "| l1-pmos-arrays | `pmos_dist_oa_cascodes`, drawn as `pmos_oa_cascodes` (5f96ffe0, with P8C) | bias_dist_pd | POC0..2 | `rot_row` |"),
+ ("| l1-pmos-arrays | `pmos_dist_switches` | bias_dist_pd | PS0..2, TSP, SPU | `switch_row` |\n",
+  "| l1-pmos-arrays | ~~`pmos_dist_switches`~~ (dropped) | bias_dist_pd | PS0..2, TSP, SPU: single transistors (l2-slot, stretto stage) | - |\n"),
+ ("Unchanged and reused as they are: `oa_npair_slot`, `oa_triode_slot`, `oa_nsmall_slot`, `l2s_tsn`, `l2s_tgp`, `pmos_rb_tubs`,",
+  "Single transistors placed by l2-slot at the stretto stage (update 2026-12-03 01:25, coordinator; owner): the devices of\n`pmos_slot_switches`, `oa_nsmall_slot`, `bg_nsmall_slot` (`s16_bg`), and P0C / P2C, from the generic cells\n`l2s_n_w10l1`, `l2s_n_w1l1`, `l2s_n_w0p5l2`, `l2s_p_w4l1`, `l2s_p_w2l1`, `l2s_p_w1l1`. The l1-pmos-arrays rows\n`pmos_oa_core_misc`, `pmos_dist_switches` (above) and `pmos_bg_startup` (`s16_bg`) are dropped. So 12 new cells remain\n(7 PMOS, 5 NMOS), against 15.\n\nUnchanged and reused as they are: `oa_npair_slot`, `oa_triode_slot`, `l2s_su_oa`, `l2s_su_bg`, `l2s_tsn`, `l2s_tgp`, `pmos_rb_tubs`,"),
+ ("`nmirror_rb_slot`, `nfold_rb_slot`, `nsw_rb_slot`, `l2s_su_oa` (all mix sheets).",
+  "`nmirror_rb_slot`, `nfold_rb_slot`, `nsw_rb_slot` (all mix sheets), and `oa_nsmall_slot`, `bg_nsmall_slot` (broken up)."),
+]
+for o, n in R:
+    assert s.count(o) == 1, o[:80]
+    s = s.replace(o, n)
+open(p, "w").write(s)
+EOF
+grep -c "update 01:25" docs/migration/l2-slot/S16_CORE_PARTITION.md
+```
+
+</details>
+
+*[Find stale counts in the docs (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "15 new\|35 frames\|13 of 35\|13 not adjacent" docs/migration/l2-slot/*.md | cut -c1-160
+```
+
+</details>
+
+*[Commit and push frame list and inventory update (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add -A scripts/l2_slot/frame_list.py scripts/l2_slot/relayout_prims.py docs/migration/l2-slot macros/l2_slot_primitives && git status --short | cut -c1-100 | head -30 && git commit -q -m "l2-slot: frame list and inventory with single transistors (coordinator 01:25)
+
+l2-slot places the devices of pmos_slot_switches, oa_nsmall_slot,
+bg_nsmall_slot and P0C / P2C as single transistors at the stretto stage; the
+planned l1-pmos-arrays cells pmos_dist_switches, pmos_oa_core_misc and
+pmos_bg_startup are dropped (MS1A / MS1B stay l2s_su_oa / l2s_su_bg).
+frame_list.py: one frame per single transistor, labelled with its generic
+cell; 48 frames, 9 not adjacent (was 35 / 13); sheet previews regenerated
+(sheets unchanged since eec51b5e). New generic l2s_p_w2l1 for P2C (4.78 x
+5.48, KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match).
+S16_CORE_PARTITION.md sections 7 and 8: 12 new cells (7 PMOS, 5 NMOS) against
+15; flagged: pmos_oa_cascodes (l1-pmos-arrays 5f96ffe0) holds P8C with
+POC0..2, two sheets.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Confirm scripts are in the commit (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show --stat HEAD | grep -E "scripts|PRIMITIVE" ; git status --short | wc -l
+```
+
+</details>
+
+Everything is committed (d18964fd). Reporting to the coordinator:
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I updated the frame list and inventory to the coordinator's decision: I place these devices myself at the stretto stage, as single transistors. Pushed as d18964fd.
+
+**Frame list** (`scripts/l2_slot/frame_list.py`, `S16_CORE_PARTITION.md` section 8):
+- The devices of `pmos_slot_switches`, `oa_nsmall_slot`, `bg_nsmall_slot` and P0C / P2C each get their own frame, labelled with their generic single-transistor cell.
+- There are now 48 frames, and 9 still enclose another primitive's devices (down from 13 of 35). All single-transistor frames are clean.
+- The sheet previews in `docs/migration/l2-slot/render/<sheet>_frames.png` are regenerated. Some `[P]` labels overlap the `[E] enable` labels; that's acceptable for a draft. The sheets themselves are untouched.
+
+**Inventory** (section 7):
+- The three cells the PMOS-array session had planned for these devices are dropped. The start-up pairs MS1A / MS1B stay in my `l2s_su_oa` and `l2s_su_bg`.
+- 12 new cells are planned instead of 15.
+
+**New cell:** `l2s_p_w2l1` for P2C, 4.78 × 5.48 µm. It passes DRC, LVS (KLayout and Magic/netgen) and the negative test.
+
+**Decision needed:** the PMOS-array session put P8C (on `oa_core_pd`) on one gate bar with POC0..2 (on `bias_dist_pd`). That makes `pmos_oa_cascodes` span two sheets, which your rule excludes. Either P8C also becomes a single transistor at my stretto stage, or you accept the shared `vpc_oa` gate bar. I've flagged it in the doc and asked the coordinator.
+
+The coordinator had already accepted my earlier re-layout by rerun and XOR (a751d4d6 / 42cb6ed3).
+
+## Turn 54 — 2026-12-03 02:29
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).]*
+
+*[Record owner rules on CB aspect and dummies (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "docs/migration/l2-slot/S16_CORE_PARTITION.md"
+s = open(p).read()
+o = s[s.index("**For the coordinator: `pmos_oa_cascodes` spans two sheets.**"):]
+o = o[:o.index("(`vpc_oa` is the gate of all four).") + len("(`vpc_oa` is the gate of all four).")]
+n = """**`pmos_oa_cascodes` spans two sheets (flag, no change).** l1-pmos-arrays' 5f96ffe0 put P8C (`oa_core_pd`) on one
+gate bar with POC0..2 (`bias_dist_pd`); section 7.4 had planned them as `pmos_oa_core_cascodes` and
+`pmos_dist_oa_cascodes`. The frames show the cell as drawn, so its frame appears on both sheets. The coordinator
+(01:29): this is the same question as `pmos_oa_mirror` (P0 / P2 / P8 with PO0..2), i.e. decision 2 (OA mirror and
+cascodes split per sheet or shared), which is still with the owner. "One primitive per sheet" was the coordinator's
+frame constraint, not an owner rule. Nothing changes until the owner decides.
+
+**Owner (via the coordinator, 01:26): end dummies on gate lines take the gate net (compactness first).** The dummy
+entries above that say "on vdd" / "on vss" for a gate line (mirror rows, `oa_npair_slot`, `oa_triode_slot`, F) follow
+this rule when the cells are drawn: the gate poly runs on through the dummy, with drain and source on the rail."""
+s = s.replace(o, n)
+open(p, "w").write(s)
+
+p = "docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md"
+s = open(p).read()
+o = "- `s16_core` / `s16_bg` are not rebuilt with these cells; that waits for the coordinator's acceptance of the L1 cells."
+n = """  - `capb_cb`: the owner (via the coordinator, 01:26): "stretto may change aspect ratio". CB's W x L (144 um2) is
+    chosen at this stage to fit its row: 12 x 12, 8 x 18, 6 x 24 (section 3) or another. If it changes, the
+    `vcm_rb` sheet's W / L for XCB goes on the back-annotation list (`BACKANNOTATION.md`).
+  - Dummies: end dummies on gate lines take the gate net (owner, compactness first).
+""" + o
+assert s.count(o) == 1
+s = s.replace(o, n)
+open(p, "w").write(s)
+EOF
+grep -n "stretto may change\|compactness first" docs/migration/l2-slot/*.md | cut -c1-120
+```
+
+</details>
+
+*[Commit and push the recorded rules (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+git add docs/migration/l2-slot/S16_CORE_PARTITION.md docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md && git commit -q -m "l2-slot: CB aspect ratio at the stretto stage, end dummies take the gate net (owner); P8C flag reworded
+
+Owner via the coordinator (01:26): 'stretto may change aspect ratio' for
+capb_cb (W x L 144 um2 chosen at the block stage; sheet W/L to back-annotation
+if it changes); end dummies on gate lines take the gate net (compactness
+first). Coordinator (01:29): P8C in pmos_oa_cascodes belongs to decision 2,
+'one primitive per sheet' was a frame constraint, not an owner rule: flag
+kept, no change.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I've recorded the coordinator's two new rules and corrected how I described P8C; pushed as 6a1f397a.
+
+- **`capb_cb` shape:** you said "stretto may change aspect ratio", so I'll choose CB's shape when the block is assembled. The gate area stays 144 µm², from the three checked versions or another. If W/L changes, the `vcm_rb` schematic goes on the back-annotation list.
+- **End dummies:** dummies at the ends of gate lines take the gate net, compactness first. This is now a rule for my stretto stage and a note on the dummy entries in `S16_CORE_PARTITION.md`.
+- **P8C:** the coordinator says this is the same question as your decision 2 (OA mirror and cascodes split per sheet or shared). "One primitive per sheet" was the coordinator's constraint, not your rule. I've reworded the flag and changed nothing until you decide.
+
+The block rebuild, including the stretto stage, still waits for the coordinator to accept the other layout sessions' cells.
+
+## Turn 55 — 2026-12-03 02:30
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Search the PDK DRC deck for latch-up rules (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; D=$PDK_ROOT/$PDK/libs.tech/klayout; grep -rn -i "latch\|\bLU\.[0-9]" $D/drc/ 2>/dev/null | grep -v "^Binary" | cut -c1-220 | head -30
+```
+
+</details>
+
+*[Find any latch-up rule text in PDK or repo (in the cloud container; 27 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source /home/user/gf180_cm_ip__single2diff2single/.designinit >/dev/null 2>&1; ls $PDK_ROOT/$PDK/libs.tech/klayout/ $PDK_ROOT/$PDK/libs.tech/klayout/drc 2>/dev/null | head -30; grep -rln -i "latch" $PDK_ROOT/$PDK/libs.tech/ 2>/dev/null | head; cd /home/user/gf180_cm_ip__single2diff2single && grep -rn -i "latch-up\|latchup\|LU\.1\|LU rule" docs scripts --include=*.md --include=*.py 2>/dev/null | cut -c1-200 | head -15
+```
+
+</details>
+
+The repo's notes point to the design manual's chapter 14.3 latch-up rules (table 55, core latch-up). Looking for a local copy to quote verbatim:
+
+*[Locate a local copy of the latch-up rule table (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user && grep -rn "drm_14_3\|55_Latch\|Latch-up_15\|tables_clear" gf180_cm_ip__single2diff2single/docs 2>/dev/null | cut -c1-220 | head -10; find / -iname "*latch*up*" -not -path "/proc/*" 2>/dev/null | grep -v -E "\.lyp$|klayout" | head -10; find / -iname "drm_14*" -not -path "/proc/*" 2>/dev/null | head
+```
+
+</details>
+
+*[Find where the design manual clone comes from (in the cloud container; 54 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 105,145p /home/user/gf180_cm_ip__single2diff2single/docs/PROPOSALS_FOR_CLAUDE_CLOUD_CONFIG.md | cut -c1-240; ls /home/user/sudel/sudelbuecher/logs/migration/g1-devices/probes/ | head -30
+```
+
+</details>
+
+The design manual isn't installed with the PDK; its source is the public gf180mcu-pdk documentation. Trying the rendered page on readthedocs:
+
+*[Fetch the latch-up chapter of the design manual (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/drm; mkdir -p $S; for u in physical_verification/design_manual/drm_14_3.html physical_verification/design_manual/drm_14_3_1.html; do curl -s -o $S/$(basename $u) -w "%{http_code} $u\n" "https://gf180mcu-pdk.readthedocs.io/en/latest/$u"; done; ls -la $S
+```
+
+</details>
+
+*[Extract the latch-up rule text from the pages (in the cloud container; 235 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/drm; for f in drm_14_3.html drm_14_3_1.html; do echo "== $f"; python3 -I -c "
+import sys,re,html
+t=open(sys.argv[1]).read()
+m=re.search(r'<main.*?</main>|<div itemprop=\"articleBody\">.*?<footer', t, re.S)
+t=m.group(0) if m else t
+t=re.sub(r'<(script|style).*?</\1>','',t,flags=re.S)
+t=re.sub(r'</(td|th)>',' | ',t); t=re.sub(r'</tr>|<br\s*/?>|</p>|</h\d>|</li>','\n',t)
+t=html.unescape(re.sub(r'<[^>]+>','',t))
+print('\n'.join(l.strip() for l in t.splitlines() if l.strip())[:3500])" $S/$f; done
+```
+
+</details>
+
+*[Print the remaining latch-up rules from LU.4 (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad/drm; python3 -I -c "
+import sys,re,html
+t=open(sys.argv[1]).read()
+t=re.sub(r'<(script|style).*?</\1>','',t,flags=re.S)
+t=re.sub(r'</(td|th)>',' |',t); t=re.sub(r'</tr>','\n',t); t=re.sub(r'<br\s*/?>|</p>|</h\d>|</li>',' ',t)
+t=html.unescape(re.sub(r'<[^>]+>','',t))
+t=re.sub(r'[ \t]*\n[ \t]*(?=[^\n])', lambda m: '\n', t)
+i=t.find('LU.4'); print(re.sub(r'\s+',' ',t[i:i+4000]).replace(' LU.','\nLU.').replace(' a) ','\n  a) ').replace(' b) ','\n  b) ').replace(' c) ','\n  c) '))" $S/drm_14_3_1.html
+```
+
+</details>
+
+*[Add and verify generic l2s_n_w1l15 for BNC (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/           "l2s_p_w2l1": ("p", 2.0, 1.0)}   # P2C (oa_core_pd), broken out of pmos_oa_cascodes by l1-pmos-arrays/           "l2s_p_w2l1": ("p", 2.0, 1.0),   # P2C (oa_core_pd), broken out of pmos_oa_cascodes by l1-pmos-arrays\n           "l2s_n_w1l15": ("n", 1.0, 15.0)}   # BNC (bias_tree_rb), taken out of nfold_rb_slot by l1-nmos-arrays/' scripts/l2_slot/relayout_prims.py && grep -n '"l2s_n_w1l15"' scripts/l2_slot/relayout_prims.py && source .designinit >/dev/null 2>&1; timeout 590 python3 scripts/l2_slot/relayout_prims.py l2s_n_w1l15 2>&1 | tail -2; python3 -c "import json;print(json.load(open('macros/l2_slot_primitives/layout/l2s_n_w1l15.json')).get('size'))"
+```
+
+</details>
+
+`l2s_n_w1l15` for BNC: 17.5 × 3.68 µm, all checks pass. Updating the frame list for BNC:
+
+*[Frame BNC as a single transistor and regenerate (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "scripts/l2_slot/frame_list.py"
+s = open(p).read()
+o = '        ("nsw_tree_rb", ["TGN", "TDN", "BNC"], "", "new, l1-nmos-arrays"),\n'
+n = ('        ("nsw_tree_rb", ["TGN", "TDN"], "", "new, l1-nmos-arrays (BNC taken out, owner via migration 67245e31)"),\n'
+     '        ("l2s_n_w1l15", ["BNC"], "", "single transistor, l2-slot (stretto stage)"),\n')
+assert s.count(o) == 1
+open(p, "w").write(s.replace(o, n))
+EOF
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; timeout 500 python3 scripts/l2_slot/frame_list.py $S/mig docs/migration/l2-slot/render > $S/frames3.md 2> $S/frames3.err; echo exit $?; grep -c "^| " $S/frames3.md; grep "bias_tree_rb" $S/frames3.md | cut -c1-200
+```
+
+</details>
+
+BNC is now a single transistor, and `nsw_tree_rb` (TGN, TDN) becomes adjacent: 49 frames, 8 not adjacent. Next, the latch-up check script for LU.3, LU.4 and LU.7, since the deck doesn't check them:
+
+*[Wrote lu_check.py (in the cloud container; 1 lines of output).]*
+
+*[Run the latch-up check on my cells (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; L=macros/l2_slot_primitives/layout; timeout 500 python3 scripts/l2_slot/lu_check.py $L/l2s_su_oa.gds $L/nsw_rb_slot.gds $L/l2s_tgp.gds $L/l2s_tsn.gds $L/bg_nsmall_slot.gds $L/l2s_n_w10l1.gds $L/l2s_n_w1l1.gds $L/l2s_n_w0p5l2.gds $L/l2s_n_w1l15.gds $L/l2s_p_w4l1.gds $L/l2s_p_w2l1.gds $L/l2s_p_w1l1.gds $L/oa_nsmall_slot_preview.gds $L/ps_out_switches_preview.gds $L/ps_select_switches_preview.gds $L/gds/capb_cb_w12l12.gds macros/s16_core/layout/klayout/prims/l2s_su_bg.gds 2>&1 | tee $S/lu.md
+```
+
+</details>
+
+*[Add latch-up section and BNC to the relayout doc (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+S = "/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad"
+lu = open(f"{S}/lu.md").read().strip()
+p = "docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md"
+s = open(p).read()
+sec = f"""
+
+## 5. Guard rings and latch-up (the owner: "DOUBLE GUARD RING MAY BE EXCESSIVE")
+
+The owner (via the coordinator, migration 67245e31), for the l2-slot cells and the stretto stage:
+- one contact row by default (tap strip or ring `ring_w` 0.36 um, one row of contacts);
+- cells that sit together share one ring or tap strip;
+- the block supplies the tie-down;
+- wherever a ring is dropped, the PDK latch-up rule is quoted.
+
+**The rule** (GF180MCU design manual, 14.3.1 "Core Latch-up Rules and Guidelines", gf180mcu-pdk.readthedocs.io,
+`physical_verification/design_manual/drm_14_3_1`; read 2026-12-03) [V]. For MV devices (5 / 6 V, all of ours) outside
+DNWELL:
+
+- **LU.3**: "Max. LVPWELL (Psub) tap outside DNWELL space to every point on the boundary of NCOMP outside
+  NWELL/DNWELL". The limit is 15 um for MV whatever the NWELL-to-NCOMP space y; LV gets 50 / 30 / 15 um.
+- **LU.4**: "Max. Nwell tap space to every point on the boundary of PCOMP inside Nwell". The limit is 15 um for MV.
+- **LU.7\\*** (guideline, not coded): "Maximize the number of contacts in the substrate and well taps. Total equivalent
+  contact area to the channel area generating substrate current (Poly2 intersecting COMP) should be more than 3%."
+- **LU.8\\*** (guideline): "Butted substrate contact to source is always the best for latch-up immunity wherever
+  possible."
+- LU.1 / LU.2 apply inside DNWELL (the `s16_bg` deep-n-well variant): 15 um for MV. LU.5 applies to native NMOS,
+  which none of these cells has.
+
+The KLayout deck codes none of these rules: its rule decks have no LU or latch-up rule [V, grep]. So
+`scripts/l2_slot/lu_check.py` checks LU.3, LU.4 and LU.7 on the flattened cell. For each cell it takes the largest
+distance from a point on the boundary of an NMOS (PMOS) source / drain diffusion to the nearest substrate (n-well) tap
+with contacts in the same cell, and the ratio of tap contact area to gate area:
+
+{lu}
+
+All cells meet LU.3 / LU.4, with a largest distance of 10.52 um against 15. `l2s_n_w10l1` alone is under the LU.7
+guideline (1.9 %: four tap contacts under a 10 um gate). In its group (`oa_nsmall_slot_preview`, one shared strip) the
+figure is 4.0 %, and at the stretto stage the shared strip runs the length of the row with contacts on the 0.5 um
+pitch. `capb_cb` has neither NMOS diffusion in the substrate nor PCOMP in an n-well: LU.3 / LU.4 do not apply. Its
+p+ ring is the substrate tie only, so the stretto stage can share it with the neighbours' strips.
+
+**Stretto-stage rules (recorded, applied at the block rebuild after acceptance):**
+1. One contact row per ring / strip. No double rings: a cell placed against another of the same bulk shares its
+   strip (outlines abut on the strip, as in the group previews).
+2. The tie-down is the block's: every NMOS diffusion within 15 um of a substrate tap, and every PMOS diffusion within
+   15 um of an n-well tap, of the same well (LU.3 / LU.4, MV). `lu_check.py` is run on the assembled block, not only
+   on the cells.
+3. Tap contacts on the full strip length at the contact pitch, aiming at LU.7's 3 %. Where a source is on the bulk
+   rail, its contact is butted to the tap (LU.8).
+4. End dummies on gate lines take the gate net (section 4).
+"""
+anchor = "\n## 4. Not yet done"
+i = s.index(anchor)
+j = s.find("\n## ", i + 5)
+s = (s + sec) if j < 0 else (s[:j] + sec + s[j:])
+s = s.replace("  - P0C and P2C, broken out of `pmos_oa_cascodes` by l1-pmos-arrays (5f96ffe0): placed as simple transistors in the\n    same way.",
+              "  - P0C and P2C, broken out of `pmos_oa_cascodes` by l1-pmos-arrays (5f96ffe0): placed as simple transistors in the\n    same way (`l2s_p_w1l1`, `l2s_p_w2l1`).\n  - BNC (W 1 L 15, `bias_tree_rb`), taken out of `nfold_rb_slot` by l1-nmos-arrays (owner, migration 67245e31): a single\n    transistor `l2s_n_w1l15` (17.50 x 3.68 um; KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen\n    match).\n  - Guard rings and latch-up: section 5.")
+open(p, "w").write(s)
+EOF
+grep -n "^## \|l2s_n_w1l15" docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md | cut -c1-120
+```
+
+</details>
+
+Adding the two new generic cells to section 2's table, then updating `S16_CORE_PARTITION.md` for BNC:
+
+*[Update partition doc for BNC, commit and push (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md"
+s = open(p).read()
+o = "| `l2s_p_w1l1` | pfet_06v0 W 1 L 1 | SVPG, SPG, TSP, SPU (`pmos_slot_switches`) | 4.78 x 4.48 | g / d |\n"
+n = o + ("| `l2s_p_w2l1` | pfet_06v0 W 2 L 1 | P2C (`oa_core_pd`, out of `pmos_oa_cascodes`) | 4.78 x 5.48 | g / d |\n"
+         "| `l2s_n_w1l15` | nfet_06v0 W 1 L 15 | BNC (`bias_tree_rb`, out of `nfold_rb_slot`) | 17.50 x 3.68 | g / d |\n")
+assert s.count(o) == 1
+s = s.replace(o, n)
+s = s.replace("| `l2s_p_w1l1` | pfet_06v0 W 1 L 1 | SVPG, SPG, TSP, SPU (`pmos_slot_switches`) |", "| `l2s_p_w1l1` | pfet_06v0 W 1 L 1 | SVPG, SPG, TSP, SPU (`pmos_slot_switches`), P0C |")
+open(p, "w").write(s)
+
+S = "/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad"
+p = "docs/migration/l2-slot/S16_CORE_PARTITION.md"
+s = open(p).read()
+a = s.index("| sheet | frame (primitive cell) | instances | layout dummies inside")
+b = s.index("\n\n**Not adjacent (9 of 48 frames)")
+s = s[:a] + open(f"{S}/frames3.md").read().strip() + s[b:]
+R = [("**Not adjacent (9 of 48 frames)", "**Not adjacent (8 of 49 frames)"),
+     ("| bias_tree_rb | `nmirror_tree_rb` | NI / NBP and the dummies MDTN6 / MDTN7 apart, BNC between | (a) |\n| bias_tree_rb | `nsw_tree_rb` | TGN / TDN on the left, BNC in the middle (around NI / NBP) | (a), or BNC with `nmirror_tree_rb` |\n",
+      "| bias_tree_rb | `nmirror_tree_rb` | NI / NBP and the dummies MDTN6 / MDTN7 apart, BNC between | (a) |\n"),
+     ("| none | - | in `nfold_rb_slot` (with F of `vref_s2d_rb`) | **new cell**: one strip (with TGN / TDN below) |",
+      "| none | - | in `nfold_rb_slot` (with F of `vref_s2d_rb`) | ~~new cell, one strip with TGN / TDN~~ (owner, migration 67245e31): single transistor `l2s_n_w1l15`, l2-slot, stretto stage |"),
+     ("| l1-nmos-arrays | `nsw_tree_rb` | bias_tree_rb | TGN, TDN, BNC (strips) | strips |",
+      "| l1-nmos-arrays | `nsw_tree_rb` | bias_tree_rb | TGN, TDN (strips); BNC single transistor (l2-slot, `l2s_n_w1l15`) | strips |"),
+     ("`pmos_slot_switches`, `oa_nsmall_slot`, `bg_nsmall_slot` (`s16_bg`), and P0C / P2C, from the generic cells\n`l2s_n_w10l1`, `l2s_n_w1l1`, `l2s_n_w0p5l2`, `l2s_p_w4l1`, `l2s_p_w2l1`, `l2s_p_w1l1`.",
+      "`pmos_slot_switches`, `oa_nsmall_slot`, `bg_nsmall_slot` (`s16_bg`), P0C / P2C and BNC, from the generic cells\n`l2s_n_w10l1`, `l2s_n_w1l1`, `l2s_n_w0p5l2`, `l2s_n_w1l15`, `l2s_p_w4l1`, `l2s_p_w2l1`, `l2s_p_w1l1`."),
+     ("Each single-transistor frame (update of 2026-12-03, below) is adjacent.",
+      "Each single-transistor frame (updates of 2026-12-03, below) is adjacent. BNC as a single transistor (owner, migration\n67245e31) made `nsw_tree_rb` (TGN, TDN) adjacent.")]
+for o, n in R:
+    assert s.count(o) == 1, o[:70]
+    s = s.replace(o, n)
+open(p, "w").write(s)
+EOF
+git add -A scripts/l2_slot docs/migration/l2-slot macros/l2_slot_primitives && git commit -q -m "l2-slot: BNC as single transistor l2s_n_w1l15; guard rings and latch-up (owner, migration 67245e31)
+
+BNC (W 1 L 15, bias_tree_rb), taken out of nfold_rb_slot by l1-nmos-arrays:
+generic l2s_n_w1l15, 17.50 x 3.68 um, KLayout DRC 0, LVS match, negative
+fails, Magic DRC 0, netgen match; frame list 49 frames, 8 not adjacent
+(nsw_tree_rb now adjacent); S16_CORE_PARTITION.md sections 7 and 8.
+
+'Double guard ring may be excessive': one contact row, shared strips, the
+block supplies the tie-down, the PDK rule quoted where a ring is dropped.
+PRIMITIVE_RELAYOUT.md section 5 quotes design manual 14.3.1 LU.3 / LU.4 (MV
+15 um), LU.7 (3 % guideline), LU.8; none is coded in the KLayout deck, so
+lu_check.py checks them: all my cells meet LU.3 / LU.4 (max 10.52 um);
+l2s_n_w10l1 alone 1.9 % < LU.7's 3 % (4.0 % with its group's shared strip).
+Stretto-stage rules recorded; no rebuild before acceptance.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break; sleep $((2**i)); done; git log --oneline -1; git status --short | wc -l
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I handled both new remarks; everything is pushed (bf1f9e2e) and the coordinator has the details.
+
+**BNC:** it's now a single transistor of mine, `l2s_n_w1l15` (17.50 × 3.68 µm), and it passes every check. The frame list follows: the NMOS switch cell keeps only TGN and TDN, which makes its frame clean. That leaves 49 frames, 8 of which still enclose another primitive's devices.
+
+**Guard rings:** your "double guard ring may be excessive" is now written down as rules for the stretto stage, in `docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md` section 5:
+- one contact row per ring or tap strip;
+- cells with the same bulk that sit together share one strip;
+- the block supplies the tie-down.
+
+The PDK latch-up rules are quoted from the GF180 design manual, §14.3.1:
+
+| Rule | What it requires | Limit for our 6 V devices |
+| --- | --- | --- |
+| LU.3 | every point of an NMOS diffusion within reach of a substrate tap | 15 µm |
+| LU.4 | every point of a PMOS diffusion within reach of an n-well tap | 15 µm |
+| LU.7 (guideline) | tap contact area ≥ 3 % of gate area | — |
+| LU.8 (guideline) | source contact butted to the tap where possible | — |
+
+The KLayout DRC deck checks none of these, so I wrote `scripts/l2_slot/lu_check.py` to check LU.3, LU.4 and LU.7:
+- **LU.3 / LU.4:** all my cells pass. The worst case is 10.52 µm against the 15 µm limit.
+- **LU.7:** one shortfall. The 10 µm-wide NMOS cell on its own has 1.9 % contact area. With the strip it shares in its group it reaches 4.0 %.
+- **At the stretto stage:** I'll run the check on the assembled block, not just on the cells.
+
+Nothing gets rebuilt until the coordinator accepts the other layout sessions' cells.
+
+## Turn 56 — 2026-12-03 02:33
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator relays new owner constraints for the rebuild. I'll read the owner's words in the task file first rather than rely on the paraphrase.
+
+*[Read the owner's rebuild constraints on migration (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git log --oneline -3 origin/migration; f=$(git ls-tree -r --name-only origin/migration | grep -i "l2_s16_core_REPARTITION_TASK.md"); echo $f; git show origin/migration:$f | tail -25
+```
+
+</details>
+
+*[Inventory Via3+ usage in cells and current blocks (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import glob, os, klayout.db as k
+HI = {(40,0):"Via3",(46,0):"Metal4",(41,0):"Via4",(81,0):"Metal5",(53,0):"MetalTop"}
+def scan(path):
+    ly = k.Layout(); ly.read(path); t = ly.top_cell()
+    out = {}
+    for li in ly.layer_indexes():
+        inf = ly.get_info(li); key = (inf.layer, inf.datatype)
+        if key in HI:
+            n = sum(1 for _ in t.begin_shapes_rec(li).each()) if False else 0
+            it = t.begin_shapes_rec(li); c = 0
+            while not it.at_end(): c += 1; it.next()
+            if c: out[HI[key]] = c
+    return t.name, out
+files = sorted(glob.glob("macros/l2_slot_primitives/layout/*.gds") + glob.glob("macros/l2_slot_primitives/layout/gds/*.gds"))
+bad = [(scan(f)) for f in files]
+print("my primitives with Via3 or above:", [b for b in bad if b[1]] or "none", "of", len(files))
+for f in ["macros/s16_core/layout/gds/s16_core.gds", "macros/s16_bg/layout/gds/s16_bg.gds", "macros/s16_ctrl/layout/gds/s16_ctrl.gds", "macros/slot_16/layout/gds/slot_16.gds"]:
+    if os.path.exists(f): print(f, scan(f))
+    else: print(f, "missing")
+EOF
+```
+
+</details>
+
+*[Locate the current block GDS files (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+ls macros/s16_core/layout/* macros/slot_16/layout/* macros/s16_ctrl/layout/* macros/s16_bg/layout/* 2>/dev/null | grep -E "\.gds$" | head -20
+```
+
+</details>
+
+*[Count Via3+ shapes in the current blocks (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+find macros/s16_core macros/s16_bg macros/s16_ctrl macros/slot_16 -maxdepth 3 -name "*.gds" | head; python3 - <<'EOF'
+import glob, klayout.db as k
+HI = {(40,0):"Via3",(46,0):"Metal4",(41,0):"Via4",(81,0):"Metal5",(53,0):"MetalTop"}
+for f in sorted(set(glob.glob("macros/s16_*/layout/*/*.gds") + glob.glob("macros/slot_16/layout/*/*.gds"))):
+    ly = k.Layout(); ly.read(f); t = ly.top_cell(); out = {}
+    for li in ly.layer_indexes():
+        inf = ly.get_info(li); key = (inf.layer, inf.datatype)
+        if key in HI:
+            it = t.begin_shapes_rec(li); c = 0
+            while not it.at_end(): c += 1; it.next()
+            if c: out[HI[key]] = c
+    print(f, t.name, out)
+EOF
+```
+
+</details>
+
+Today `s16_bg`, `s16_ctrl` and all my primitives stay within Metal1–Metal3. `s16_core` (the Metal4 shield) and the `slot_16` top level do not. Breaking down where in `slot_16` those shapes sit:
+
+*[Attribute Via3+ shapes in slot_16 to cells (in the cloud container; 14 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as k
+from collections import Counter
+HI = {(40,0):"Via3",(46,0):"Metal4",(41,0):"Via4",(81,0):"Metal5",(53,0):"MetalTop",(46,10):"Metal4 label",(81,10):"Metal5 label"}
+ly = k.Layout(); ly.read("macros/slot_16/layout/klayout/slot_16.gds"); t = ly.top_cell()
+c = Counter()
+for li in ly.layer_indexes():
+    inf = ly.get_info(li); key = (inf.layer, inf.datatype)
+    if key not in HI: continue
+    it = t.begin_shapes_rec(li)
+    while not it.at_end():
+        c[(HI[key], it.cell().name)] += 1; it.next()
+for (l, cell), n in sorted(c.items()): print(f"{l:12s} {cell:28s} {n}")
+EOF
+```
+
+</details>
+
+Some of the top-level Metal4 / Metal5 shapes may be slot pins defined by the harness. If supply pins sit on Metal5, reaching them from Metal3 needs Via3 and above. Checking the labels:
+
+*[List top-level pin labels and Metal5 shapes (in the cloud container; 76 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import klayout.db as k
+ly = k.Layout(); ly.read("macros/slot_16/layout/klayout/slot_16.gds"); t = ly.top_cell()
+for li in ly.layer_indexes():
+    inf = ly.get_info(li)
+    if inf.layer in (34,36,42,46,81,53) :
+        for s in t.shapes(li).each():
+            if s.is_text(): print(inf, s.text_string, s.dtext.trans.disp)
+m5 = ly.find_layer(81,0)
+print("Metal5 boxes at top:", [ (round(s.dbbox().left,2), round(s.dbbox().bottom,2), round(s.dbbox().width(),2), round(s.dbbox().height(),2)) for s in t.shapes(m5).each()][:12])
+EOF
+grep -n -i "metal5\|Metal4\|vdd_3v3\|vdd_5v0" docs/migration/l2-slot/SUMMARY.md | cut -c1-200 | head -12
+```
+
+</details>
+
+*[Record rebuild constraints and pin conflict, push (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "docs/migration/l2-slot/S16_CORE_PARTITION.md"
+s = open(p).read()
+anchor = "## 6. Primitive-to-schematic map (task item 5)"
+sec = """### 5.1 Owner, 2026-12-03 ~01:45 UTC: the rebuild ignores the art (migration f381e89e)
+
+"For the rebuild, do not take the art into account. Do not go above metal 3, but Aloisius can be removed entirely if
+necessary and so can WIR SIND PAPST. They completely got in the way for the first premature layout."
+(`docs/launch/l2_s16_core_REPARTITION_TASK.md`, last section) [V].
+
+- The floorplan is made for the circuit. The art box (455.25 x 37.35 um) and its frame no longer bound `s16_core`,
+  so sections 3.2 (placement in the box) and 8's "under the box" area figures no longer constrain anything.
+- The circuit uses Metal1 to Metal3 only: no Metal4 shield, no Via3 or above. The art (`aloisius_art`,
+  `papst_text`) is removed if it is in the way; otherwise it goes where the circuit leaves room, without a DRC
+  conflict.
+- The box check becomes: no circuit shape on Via3, Metal4, Via4 or Metal5; slot boundary and pins as before.
+
+**What uses Via3 and above today** (the current, pre-rebuild layout, shapes counted through the hierarchy) [V]:
+
+| cell | Via3 | Metal4 | Via4 | Metal5 | what |
+| --- | --- | --- | --- | --- | --- |
+| all `macros/l2_slot_primitives` cells (18) | - | - | - | - | Metal1 / Metal2 only |
+| `s16_bg`, `s16_ctrl` | - | - | - | - | Metal1 to Metal3 |
+| `s16_core` | 47 | 2 | - | - | the Metal4 shield and its Via3 stacks to the substrate rings |
+| `s16_analog` | 2 | 2 | 1 | - | channel wiring between the blocks |
+| `slot_16` (top) | 17 | 13 | 17 | 11 | supply straps from the wrapper's Metal5 pins, the control row's Metal4 `vss` strip |
+| `aloisius_art`, `papst_text` | - | 10 | - | 106 | the art |
+
+**Conflict, for the owner (via the coordinator):** the wrapper's four supply pins `vdd_3v3`, `vss_3v3`, `vdd_5v0`
+and `vss_5v0` are on **Metal5** at the east edge (labels 81/10 at x 1273.095). All the other slot pins are on
+Metal3 (42/10). The harness wrapper defines these pins; they were checked against it in SUMMARY row 17. With
+nothing of the circuit on Via3 to Metal5, the circuit cannot reach its supplies. Proposal: one via stack (Metal3 -
+Via3 - Metal4 - Via4 - Metal5) under each of the four supply pins, inside the pin area at the east edge and nowhere
+else, exempt from the rule. The box check would then allow Via3 to Metal5 only inside those four pin rectangles.
+
+"""
+assert s.count(anchor) == 1
+s = s.replace(anchor, sec + anchor)
+open(p, "w").write(s)
+EOF
+git add docs/migration/l2-slot/S16_CORE_PARTITION.md && git commit -q -m "l2-slot: rebuild ignores the art, Metal1-Metal3 only (owner, migration f381e89e); supply pins on Metal5 flagged
+
+S16_CORE_PARTITION.md 5.1: the owner's words; floorplan for the circuit, no
+Metal4 shield, nothing on Via3 and above, art removable. Inventory of Via3+
+use today: none in the primitives, s16_bg, s16_ctrl; s16_core (shield, 47
+Via3), s16_analog, slot_16 straps, the art. Conflict: the wrapper's four
+supply pins are on Metal5 (all other pins Metal3); proposal: one via stack per
+supply pin inside its pin area, exempt.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break; sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Adding the metal limit to the stretto-stage rules, and bringing the RUNLOG and chat-log export up to date:
+
+*[Add stretto rule, RUNLOG entry, chat log export (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p = "docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md"
+s = open(p).read()
+o = "4. End dummies on gate lines take the gate net (section 4).\n"
+n = o + ("5. Metal1 to Metal3 only, no Metal4 shield; the art is no constraint (owner, migration f381e89e;\n"
+         "   `S16_CORE_PARTITION.md` 5.1, with the open question of the wrapper's Metal5 supply pins).\n")
+assert s.count(o) == 1
+open(p, "w").write(s.replace(o, n))
+EOF
+git add docs/migration/l2-slot/PRIMITIVE_RELAYOUT.md && git commit -q -m "l2-slot: stretto rule 5, Metal1-Metal3 only (owner)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q -u origin claude/l2-slot && break; sleep $((2**i)); done; git log --oneline -1
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-03 01:14 to 01:40 renders, stretto stage, single transistors, latch-up, Metal1-Metal3
+
+- Coordinator rule 0 (only my rows) acknowledged; render format (cropped, size band, PIL labels): whole batch rerun,
+  all checks pass, geometry XOR 0 against 833c8481 (7965e7e3 .. cb69fc23); coordinator accepted 833c8481 / 826d5eb6.
+- Owner: bg_nsmall_slot, oa_nsmall_slot, pmos_slot_switches go to the stretto stage (8fb9d470); then
+  "pmos_slot_switches need to be broken up": groups by destination ps_out_switches (PS0..2), ps_select_switches
+  (TSP, SPU), SVPG / SPG single (d789706e). Coordinator 01:25: l2-slot places them, l1 cells pmos_dist_switches,
+  pmos_oa_core_misc, pmos_bg_startup dropped; frame list one frame per single transistor (d18964fd; l2s_p_w2l1).
+- Owner via coordinator: CB aspect ratio at the stretto stage; end dummies take the gate net; P8C flag = decision 2
+  (6a1f397a). BNC as l2s_n_w1l15; guard rings: one contact row, shared strips, block tie-down; design manual 14.3.1
+  LU.3 / LU.4 (MV 15 um), LU.7, LU.8 quoted (readthedocs drm_14_3_1); lu_check.py: all cells pass LU.3 / LU.4
+  (max 10.52 um), l2s_n_w10l1 alone 1.9 % < LU.7 3 % (bf1f9e2e).
+- Owner (f381e89e): rebuild ignores the art, Metal1-Metal3 only. Inventory of Via3+ today; conflict: the wrapper's
+  four supply pins are on Metal5; proposal one via stack per supply pin, exempt (4167df23). Reported.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; F=sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md; python3 -I sudelbuecher/chatlog/export_chatlog.py $J $F "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 "not recorded here" 2>&1 | tail -1; sed -i -E 's/claude-(opus|sonnet|haiku|fable)-[0-9]+(-[0-9]+)*(\[1m\])?/<model id omitted>/g' $F; sed -i '0,/^The internal reasoning trace is not included\.$/s//The internal reasoning trace is not included. Model identifiers inside quoted commands are replaced by `<model id omitted>`./' $F; grep -c "<model id omitted>" $F; git add sudelbuecher/logs/migration/l2-slot sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: RUNLOG (stretto stage, single transistors, latch-up, Metal1-Metal3), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break || (sleep $((2**i)); git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD); done; git log --oneline -1
 ```
 
 </details>
