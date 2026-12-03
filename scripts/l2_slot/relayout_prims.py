@@ -483,12 +483,18 @@ def bg_nsmall_slot():
 # transistors", pmos_slot_switches "break up at stretto level"); pins d (E), s (W), g (N), bulk on the tap strip
 GENERIC = {"l2s_n_w10l1": ("n", 10.0, 1.0), "l2s_n_w1l1": ("n", 1.0, 1.0), "l2s_n_w0p5l2": ("n", 0.5, 2.0),
            "l2s_p_w4l1": ("p", 4.0, 1.0), "l2s_p_w1l1": ("p", 1.0, 1.0)}
+# break-up groups: (polarity, [(sheet device, generic cell)], what they replace). The owner (2026-12-03):
+# pmos_slot_switches is broken up; its seven devices sit on three sheets, so they are grouped by destination
+# (bias_dist_pd output switches, bias_dist_pd select), and SVPG (oa_core_pd, beside l2s_su_oa) and SPG (bg_core_pd /
+# s16_bg, beside the bandgap start-up) are single simple transistors (l2s_p_w1l1) with no group. Final arrangement
+# with the neighbours at the stretto stage.
 GROUPS = {
     "oa_nsmall_slot": ("n", [("MC10", "l2s_n_w10l1"), ("MS2", "l2s_n_w10l1"), ("SKS", "l2s_n_w1l1"),
-                             ("MS3", "l2s_n_w0p5l2")], [14.58, 19.23]),
-    "pmos_slot_switches": ("p", [("PS0", "l2s_p_w4l1"), ("PS1", "l2s_p_w4l1"), ("PS2", "l2s_p_w4l1"),
-                                 ("SVPG", "l2s_p_w1l1"), ("SPG", "l2s_p_w1l1"), ("TSP", "l2s_p_w1l1"),
-                                 ("SPU", "l2s_p_w1l1")], [24.70, 9.32]),
+                             ("MS3", "l2s_n_w0p5l2")], "oa_nsmall_slot 14.58 x 19.23"),
+    "ps_out_switches": ("p", [("PS0", "l2s_p_w4l1"), ("PS1", "l2s_p_w4l1"), ("PS2", "l2s_p_w4l1")],
+                        "3 of the 7 devices of pmos_slot_switches 24.70 x 9.32 (bias_dist_pd, gate en5_b)"),
+    "ps_select_switches": ("p", [("TSP", "l2s_p_w1l1"), ("SPU", "l2s_p_w1l1")],
+                           "2 of the 7 devices of pmos_slot_switches 24.70 x 9.32 (bias_dist_pd, vpcl select)"),
 }
 
 
@@ -557,7 +563,7 @@ def group_preview(group):
     os.makedirs(vd, exist_ok=True)
     with open(os.path.join(vd, "RESULTS.json"), "w") as f:
         json.dump(res, f, indent=1)
-    print(f"{group}_preview: KLayout DRC {n} {per or ''}; {w_all} x {h_all} um (cell was {before})", flush=True)
+    print(f"{group}_preview: KLayout DRC {n} {per or ''}; {w_all} x {h_all} um (replaces {before})", flush=True)
     return res
 
 

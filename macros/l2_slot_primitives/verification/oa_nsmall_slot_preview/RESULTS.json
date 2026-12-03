@@ -7,10 +7,7 @@
   15.0,
   12.68
  ],
- "before": [
-  14.58,
-  19.23
- ],
+ "before": "oa_nsmall_slot 14.58 x 19.23",
  "devices": [
   [
    "MC10",

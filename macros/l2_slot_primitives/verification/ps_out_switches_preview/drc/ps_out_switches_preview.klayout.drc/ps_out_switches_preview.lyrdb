@@ -3,7 +3,7 @@
  <description/>
  <original-file/>
  <generator>drc: script='/foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc'</generator>
- <top-cell>pmos_slot_switches_preview</top-cell>
+ <top-cell>ps_out_switches_preview</top-cell>
  <tags>
  </tags>
  <categories>
@@ -4560,7 +4560,7 @@
  </categories>
  <cells>
   <cell>
-   <name>pmos_slot_switches_preview</name>
+   <name>ps_out_switches_preview</name>
    <variant/>
    <layout-name/>
    <references>

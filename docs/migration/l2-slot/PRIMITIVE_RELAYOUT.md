@@ -11,7 +11,7 @@ Checks per cell: KLayout DRC (PDK deck, 743 rules), KLayout LVS, a negative LVS 
 must fail), Magic DRC and Magic + netgen LVS.
 
 **The owner, 2026-12-03:** `bg_nsmall_slot` probably needs to be laid out again by the stretto stage, and
-`pmos_slot_switches` and `oa_nsmall_slot` need to be rearranged by the stretto stage. Their final arrangement is
+`pmos_slot_switches` and `oa_nsmall_slot` need to be rearranged by the stretto stage; later: `pmos_slot_switches` needs to be broken up (section 2). Their final arrangement is
 therefore made when the block is assembled, together with their neighbours: taps, wells and diffusions are shared
 across cell boundaries there. What sections 1 and 2 show for these three is the starting point for that stage: the
 `bg_nsmall_slot` cell (section 1), the generic simple transistors and the group previews (section 2). It is not their
@@ -54,12 +54,23 @@ KLayout DRC only.
 | Preview | Before (cell) | Preview | Area | KLayout DRC | Renders |
 | --- | --- | --- | --- | --- | --- |
 | `oa_nsmall_slot_preview` | 14.58 x 19.23 | 15.00 x 12.68 | 190 vs 280 um2 (-32 %) | 0 | `oa_nsmall_slot_preview.png`, `_zoom` |
-| `pmos_slot_switches_preview` | 24.70 x 9.32 | 33.46 x 7.48 | 250 vs 230 um2 (+9 %) | 0 | `pmos_slot_switches_preview.png`, `_zoom` |
+| `ps_out_switches_preview` | PS0..PS2 of `pmos_slot_switches` (24.70 x 9.32, 7 devices) | 14.34 x 7.48 | 107 um2 | 0 | `ps_out_switches_preview.png`, `_zoom` |
+| `ps_select_switches_preview` | TSP, SPU of `pmos_slot_switches` | 9.56 x 4.48 | 43 um2 | 0 | `ps_select_switches_preview.png`, `_zoom` |
 
-`pmos_slot_switches` in one row is 9 % larger than the old cell. The block can fold it into two rows. Under the
-repartition (`S16_CORE_PARTITION.md`, frame list) the group is split up anyway: PS0..2, TSP and SPU go to
-`pmos_dist_switches`, SVPG to `pmos_oa_core_misc` and SPG to `pmos_bg_startup` (all l1-pmos-arrays). Until those cells
-exist, the generic `l2s_p_*` cells are the reference.
+**`pmos_slot_switches` is broken up** (the owner, 2026-12-03). Its seven devices sit on three sheets, so it keeps
+no group of its own. The first preview put all seven in one row (33.46 x 7.48), which still read as a cell; it is
+retired. The devices are grouped by destination instead:
+
+| Devices | Sheet | Function, nets | Placed (stretto stage) |
+| --- | --- | --- | --- |
+| PS0, PS1, PS2 (`l2s_p_w4l1`) | `bias_dist_pd` | output switches, common gate `en5_b`, `d0..2` - `iout0..2` | together (`ps_out_switches_preview`); the stretto stage may abut their gates (one `en5_b` finger) |
+| TSP, SPU (`l2s_p_w1l1`) | `bias_dist_pd` | `vpcl` select: TSP `vpc_bg` - `vpcl` (gate `selbg_b`), SPU `vpcl` - `vdd` (gate `selbg`) | together (`ps_select_switches_preview`), beside `l2s_tsn` (TSN, the NMOS half of the select) |
+| SVPG (`l2s_p_w1l1`) | `oa_core_pd` | OA enable, `vpg_oa` - `vdd`, gate `oa5` | alone, in the `vdd` well of `l2s_su_oa` (MS1A / MS1B) |
+| SPG (`l2s_p_w1l1`) | `bg_core_pd` (`s16_bg`) | bandgap enable, `vpg_bg` - `vdd`, gate `bg5` | alone, beside the bandgap start-up (`pmos_bg_startup`) |
+
+The frame list (`S16_CORE_PARTITION.md` section 8) named l1-pmos-arrays cells for these devices
+(`pmos_dist_switches`, `pmos_oa_core_misc`, `pmos_bg_startup`). The coordinator's rule 0 gives
+`pmos_slot_switches` at block level to l2-slot, so the coordinator settles which of the two holds.
 
 ## 3. `capb_cb`: aspect ratio (proposal, the sheet is not changed)
 
@@ -98,9 +109,8 @@ change to `moscap.py`, the l1-passives generator, which the owner's remark did n
     the cells next to it.
   - `oa_nsmall_slot` (MC10, MS2, SKS, MS3 of `oa_core_pd`): rearranged as simple transistors next to
     `oa_npair_slot` / `oa_triode_slot`, sharing their `vss` tap strips.
-  - `pmos_slot_switches` (PS0..PS2, SVPG, SPG, TSP, SPU): rearranged as simple transistors in the wells of the PMOS
-    cells beside them. Under the repartition these devices sit on three sheets (`bias_dist_pd`, `oa_core_pd`,
-    `bg_core_pd`); where each group ends up follows the frame list once the owner has made decisions 1 and 2.
+  - `pmos_slot_switches` (broken up, section 2): PS0..PS2 and TSP / SPU in `bias_dist_pd`, SVPG in `oa_core_pd`
+    and SPG in `s16_bg`, each as simple transistors sharing the `vdd` well and tap of their neighbours.
   - P0C and P2C, broken out of `pmos_oa_cascodes` by l1-pmos-arrays (5f96ffe0): placed as simple transistors in the
     same way.
 - `s16_core` / `s16_bg` are not rebuilt with these cells; that waits for the coordinator's acceptance of the L1 cells.
