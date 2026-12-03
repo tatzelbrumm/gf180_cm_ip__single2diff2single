@@ -9,6 +9,7 @@ gf180mcu_IOPadDiff2Single placed and routed in the strips EL / EH and the pad pa
     python3 scripts/l2_output_pad/cells.py
     python3 scripts/l2_output_pad/build_wide.py [--place-only]
 """
+import json
 import os
 import sys
 
@@ -70,10 +71,27 @@ for k, u in enumerate(("u2", "u0", "u1", "u3")):
     dmap[f"a{k}"] = f"rt_{u}"
     dmap[f"b{k}"] = f"rb_{u}"
 
+# fold cascodes d2s_ncasc2: geometry from the generator's JSON (single contact-row ring since l1-nmos-arrays b38a9b66).
+# The cell is placed so that its Metal2 buses keep the absolute y of the double-ring cell (b bottom bus centre at
+# 315.29), so the hand escapes below line up with the router grid as before; NC_R follows the cell's right bus end.
+_NCJ = json.load(open(os.path.join(R, CELLDIR, "d2s_ncasc2.json")))
+NC_W, NC_H = _NCJ["width"], _NCJ["height"]
+_NCW = {}
+for _p in _NCJ["pins"]:
+    if _p["side"] == "W" and _p["layer"] == "Metal2":
+        _NCW.setdefault(_p["net"], []).append(_p["y"])
+NC_X0 = 8.0
+NC_Y0 = round(313.2 + 2.09 - min(_NCW["b"]), 3)
+NC_BUS = dict(bot={n: min(_NCW[n]) - 0.25 for n in ("b", "y", "l1", "x")},
+              mid=dict(vbnc=tuple(sorted(v - 0.25 for v in _NCW["vbnc"]))),
+              top={n: max(_NCW[n]) - 0.25 for n in ("y", "b", "x", "l1")})
+NC_L = NC_X0 + 0.14
+NC_R = NC_X0 + max(_p["x"] for _p in _NCJ["pins"] if _p["side"] == "E" and _p["net"] == "b")   # bus ends
+
 B.PLACE = [
     # --- EL: front end (units with their resistors, fold cascodes above, fold sinks below); talks to the pad part
     #     through the left crossing window (y 325-348: Metal2 over the pad's VSS ring)
-    ("Xncasc", "d2s_ncasc2", 8.0, 313.2, 0, dict(x="x", y="y", vbnc="vbnc", l1="l1", b="b", vss=DS)),
+    ("Xncasc", "d2s_ncasc2", NC_X0, NC_Y0, 0, dict(x="x", y="y", vbnc="vbnc", l1="l1", b="b", vss=DS)),
     ("Xunits", "d2s_units4", UX, UY, 0, umap),
     ("Xdeg", "deg_r4_ab", DEG_X, DEG_Y, 0, dmap),
     ("Xsink", "nsink_d2s_pad", -37.0, 158.0, 90, dict(x="x", y="y", vbn="vbn", vss=DS)),
@@ -126,16 +144,12 @@ B.BRIDGES = [("vbp", 285.5, [-1.5, 111.0]), ("vbn", 197.5, [-1.5, 109.5]),
              ("iref", 333.5, [53.0, 111.9]), ("en_hv", 229.5, [58.5, 108.2]), ("vabp", 245.5, [40.0, 108.2]),
              ("vabn", 253.5, [1.3, 108.2]), ("vcn2", 261.5, [30.0, 108.2])]
 
-# --- hand-drawn escapes of the fold cascodes (d2s_ncasc2 at (8.0, 313.2)). The cell's Metal2 buses run its full width
+# --- hand-drawn escapes of the fold cascodes (d2s_ncasc2 at (NC_X0, NC_Y0), above). The cell's Metal2 buses run its full width
 # in two stacks of four (bottom row: b y l1 x, top row: y b x l1) plus vbnc/vss in the middle, reachable only at the
 # ends; right of the cell is a pocket closed by the pad's DVSS Metal2 strip (x 45.6-47.6, y 286-333) and the CDM block
 # below. Each net's two buses are joined by a Metal1 strap at one end: x, y on the left (then Metal2 through the left
 # crossing window into EL), b, l1 on the right (then Metal1 under the DVSS strip into the open channel x 52-72), vbnc
 # on the right (Metal2 to a Metal3 crossing in the gap y 325.5 to EH).
-NC_X0, NC_Y0 = 8.0, 313.2
-NC_BUS = dict(bot=dict(b=1.84, y=2.74, l1=3.64, x=4.54), mid=dict(vbnc=(14.39, 15.49)),
-              top=dict(y=25.34, b=26.24, x=27.14, l1=28.04))
-NC_L, NC_R = NC_X0 + 0.14, NC_X0 + 31.76          # bus ends
 
 
 def _box(b, lay, x1, y1, x2, y2):
@@ -152,7 +166,7 @@ def _via1(b, x, y):
 
 def prewire_ncasc(b):
     bus = lambda row, n: NC_Y0 + NC_BUS[row][n] + 0.25          # bus centre line
-    ncbox = db.Box(B.um(NC_X0), B.um(NC_Y0), B.um(NC_X0 + 31.9), B.um(NC_Y0 + 30.38))
+    ncbox = db.Box(B.um(NC_X0), B.um(NC_Y0), B.um(NC_X0 + NC_W), B.um(NC_Y0 + NC_H))
     for net in ("x", "y", "b", "l1", "vbnc"):                      # the cell's bus terminals are replaced below
         b.terms[net] = [t for t in b.terms.get(net, []) if not (t[0] == "m2" and (t[1].bbox() & ncbox) == t[1].bbox())]
     # left: straps x 2.6 (y), 3.6 (x); bottom buses extended left to the straps; top buses on to x -2.5 (EL)
