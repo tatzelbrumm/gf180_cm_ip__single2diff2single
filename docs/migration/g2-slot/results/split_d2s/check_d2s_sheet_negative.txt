@@ -1,0 +1,6 @@
+FAIL (negative test: glue before the pad folder): 5 subcircuits of d2s_slot compared (bias_tree_pd, d2s_amp_slot, d2s_slot, d2s_unit_r2, en_delay), 1 differ
+    d2s_slot: differs (18 / 18 lines)
+      pad: XI1 vdd3 vss en_3v3 ls_inn std_inv_2
+      slot: XI1 net1 net2 net3 net4 std_inv_2
+      pad: XI2 vdd3 vss ls_inn ls_inp std_inv_2
+      slot: XI2 net5 net6 net7 net8 std_inv_2
