@@ -1,0 +1,4 @@
+* l2s_p_w2l1: reference netlist written by scripts/l2_slot/relayout_prims.py
+.subckt l2s_p_w2l1 d g s vdd
+MM0 d g s vdd pfet_06v0 W=2u L=1u nf=1
+.ends

@@ -1,0 +1,55 @@
+{
+ "cell": "l2s_tsn",
+ "size": [
+  3.5,
+  3.68
+ ],
+ "pins": [
+  {
+   "name": "vpcl",
+   "layer": "m2",
+   "x": 0.99,
+   "y": 1.99,
+   "edge": "W"
+  },
+  {
+   "name": "vpc_bg",
+   "layer": "m2",
+   "x": 2.51,
+   "y": 1.99,
+   "edge": "E"
+  },
+  {
+   "name": "selbg",
+   "layer": "m2",
+   "x": 1.75,
+   "y": 2.99,
+   "edge": "N"
+  },
+  {
+   "name": "vss",
+   "layer": "m1",
+   "x": 1.75,
+   "y": 0.79,
+   "edge": "-"
+  }
+ ],
+ "devices": [
+  [
+   "TSN",
+   "vpc_bg",
+   "selbg",
+   "vpcl",
+   "vss",
+   "nfet_06v0",
+   1.0,
+   1.0,
+   1
+  ]
+ ],
+ "before": [
+  5.64,
+  7.53
+ ],
+ "kind": "simple transistor"
+}

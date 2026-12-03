@@ -1,4 +1,0 @@
-312c312
-< Xnsw iref ni outp vcm outn vbnc en_3v3 en_b DVSS nsw_s2d_pad
----
-> Xnsw iref ni outp vcm outn vbnc en_3v3 en_3v3 DVSS nsw_s2d_pad

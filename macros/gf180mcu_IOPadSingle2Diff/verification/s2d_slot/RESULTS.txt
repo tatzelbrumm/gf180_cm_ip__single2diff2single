@@ -1,0 +1,24 @@
+s2d_slot, SLOT PART of the split (sheet s2d_slot of g2-input-pad, claude/g2-input-pad 98cbd21c), built by
+scripts/layout/build_slot.py; session l2-input-pad, 2026-12-03. Box 150 x 140 um (PR boundary 0 0 150 140), R0 at
+slot_16 (4.2, 225.4) (l2-slot's spec, 05:04). Routing: l2-slot's glue-mode router (scripts/l2_slot/s16_core.py,
+router.py at eea9710f, read only), Metal1 / Metal2; one Metal3 strap (the 2-unit array's resistor tie).
+
+scripts/layout/run_checks.sh layout/klayout/s2d_slot.gds.gz s2d_slot netlist/lvs/s2d_slot_lvs.spice verification/s2d_slot
+drc (all but density/antenna): rules 743, items 0 {}
+drc (all decks): items 9 {'DCF.1a': 2, 'DCF.1b': 1, 'M1.4': 1, 'M2.4': 1, 'M3.4': 1, 'M4.4': 1, 'M5.4': 1, 'MT.3': 1}  (density / dummy fill, chip level)
+magic+netgen: LVS s2d_slot vs s2d_slot: MATCH (magic_lvs/s2d_slot.lvs.out; 51 devices)
+negative test (unit u0 of the 2-unit array with its drains xc / yc swapped, negative/s2d_slot_wrong_u0_xy.spice):
+  macros/gf180_cm_io/scripts/lvs_magic.sh ... -> MISMATCH (negative/magic_lvs/)
+
+scripts/layout/lvs_equiv.py --top s2d_slot --rev origin/claude/g2-input-pad --ref netlist/lvs/s2d_slot_lvs.spice --out verification/s2d_slot/lvs_equiv
+EQUIV: MATCH (the LVS reference = g2-input-pad's s2d_slot sheet netlist at 98cbd21c; 45 devices each side after reduction)
+
+lu_check.py --per-well (scripts/l2_slot/lu_check.py, 1e76e21b; same as with eea9710f): 11 n-wells LU.4 <= 9.64 um, LU.7 >= 3.2 %; substrate
+LU.3 10.43 um, LU.7 6.0 % (lu_check_per_well.md): all ok
+
+scripts/layout/pex_magic.sh layout/klayout/s2d_slot.gds.gz s2d_slot verification/s2d_slot/pex "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn"
+252 capacitors, no floating node; wiring C per port net: pex/net_caps.md (outp 71.8, outn 85.6, x 46.5, y 46.8, vcm 59.0 fF)
+
+Pins (box frame): west Metal2 x 0..1.2, 0.38 high: outn 86.955, outp 81.955, vbp 69.985, vcm 67.155, x 61.955, y 56.955;
+south Metal2 y 0..1.2: iref x 15.05, en_3v3 25.55, en_3v3_b 50.75 (0.38 wide; en_3v3_b connects to nothing inside),
+vdd x 119.05..121.05, vss 134.05..136.05 (2.0 wide). Metal3: one strap x 74.41..79.11, y 74.20..74.58.
