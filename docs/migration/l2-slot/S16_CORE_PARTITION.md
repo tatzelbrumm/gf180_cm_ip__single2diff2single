@@ -491,11 +491,16 @@ MS1A / MS1B stay in `l2s_su_oa` (`oa_core_pd`) and `l2s_su_bg` (`bg_core_pd`), a
 This removes four of the old non-adjacent cases (`pmos_dist_switches`, `pmos_oa_core_misc`, `oa_nsmall_slot`,
 `pmos_bg_startup`).
 
-**For the coordinator: `pmos_oa_cascodes` spans two sheets.** l1-pmos-arrays' 5f96ffe0 put P8C (`oa_core_pd`) on one
-gate bar with POC0..2 (`bias_dist_pd`), which section 7.4 had planned as `pmos_oa_core_cascodes` and
-`pmos_dist_oa_cascodes`. The frames show the cell as drawn, so its frame appears on both sheets. That goes against "no
-primitive holds devices of two sheets": either P8C also becomes a single transistor (W 8 L 1 nf 2), or the owner
-accepts the shared gate bar (`vpc_oa` is the gate of all four).
+**`pmos_oa_cascodes` spans two sheets (flag, no change).** l1-pmos-arrays' 5f96ffe0 put P8C (`oa_core_pd`) on one
+gate bar with POC0..2 (`bias_dist_pd`); section 7.4 had planned them as `pmos_oa_core_cascodes` and
+`pmos_dist_oa_cascodes`. The frames show the cell as drawn, so its frame appears on both sheets. The coordinator
+(01:29): this is the same question as `pmos_oa_mirror` (P0 / P2 / P8 with PO0..2), i.e. decision 2 (OA mirror and
+cascodes split per sheet or shared), which is still with the owner. "One primitive per sheet" was the coordinator's
+frame constraint, not an owner rule. Nothing changes until the owner decides.
+
+**Owner (via the coordinator, 01:26): end dummies on gate lines take the gate net (compactness first).** The dummy
+entries above that say "on vdd" / "on vss" for a gate line (mirror rows, `oa_npair_slot`, `oa_triode_slot`, F) follow
+this rule when the cells are drawn: the gate poly runs on through the dummy, with drain and source on the rail.
 
 Adjacent as drawn: 22 frames, including all of `vref_s2d_rb`, `bypass_rb`, `slot_16`, `pmos_vcm_tail`,
 `pmos_rb_tubs`, `pmos_tree_mirror`, `oa_npair_slot`, `oa_triode_slot` and `pmos_oa_core_mirror` / `_cascodes`.

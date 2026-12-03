@@ -113,6 +113,10 @@ change to `moscap.py`, the l1-passives generator, which the owner's remark did n
     and SPG in `s16_bg`, each as simple transistors sharing the `vdd` well and tap of their neighbours.
   - P0C and P2C, broken out of `pmos_oa_cascodes` by l1-pmos-arrays (5f96ffe0): placed as simple transistors in the
     same way.
+  - `capb_cb`: the owner (via the coordinator, 01:26): "stretto may change aspect ratio". CB's W x L (144 um2) is
+    chosen at this stage to fit its row: 12 x 12, 8 x 18, 6 x 24 (section 3) or another. If it changes, the
+    `vcm_rb` sheet's W / L for XCB goes on the back-annotation list (`BACKANNOTATION.md`).
+  - Dummies: end dummies on gate lines take the gate net (owner, compactness first).
 - `s16_core` / `s16_bg` are not rebuilt with these cells; that waits for the coordinator's acceptance of the L1 cells.
   `s16_bg` stays on hold (WIP 54c47b31).
 - The primitive frames on the sheets wait for the owner's decisions 1 and 2 (`S16_CORE_PARTITION.md` section 4).
