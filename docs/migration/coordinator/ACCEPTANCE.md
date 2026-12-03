@@ -827,3 +827,22 @@ g2-slot, clean worktree @ 2289080c, `cd scripts/g2slot; G2_TIMEOUT=3000 G2_JOBS=
 
 l2-slot 3f5dbfdc (accepted 09:10, held for g2-slot): `git merge-tree` clean, **merged** (df8a385c).
 slot_16 on migration: `macros/slot_16/layout/slot_16.gds`, top cell slot_16.
+
+## h-harness d20c6d6 (harness update on migration 912d235b), 2026-12-03 10:05 UTC
+
+Clean worktree @ d20c6d6, rerun of steps 1-4 (`make_pad_views.py` for both pads with the commands of the report,
+`build_handoff.py ... --out <scratch>`):
+
+| Check | Result |
+| --- | --- |
+| Input pad views (75 x 350, cdmr) | rebuilt gds vs committed: flat XOR 0; other view files identical |
+| Output pad views (155 um, cfefa3e2) | rebuilt gds vs committed: flat XOR 0; other view files identical |
+| Package `handoff/gf180_cm_slot16` | BUILD_HANDOFF ok; CHECK top / pins (63 = 63) / source XOR 0 / upper PASS; art checks SKIP (absent); pad gds.gz XOR 0; PROVENANCE differs only in commit ids and the sha256 of the regenerated (time-stamped) pad GDS; slot_16 sha256 same |
+
+Not rerun: view LVS, pin-name comparison (step 5), no harness test build. **ACCEPTED (package).** Merge held:
+1. `macros/gf180_cm_io/scripts/make_harness_views.py` is g1-pad-devices' file (70fe67a3); h-harness added `--pins`
+   (c4f70cc8, rule 0). To be moved into h-harness's own script, the file restored to migration's content.
+2. `docs/OPERATING_LIMITS.md` on the branch is the 1 Dec text ("slot circuits exist as schematics, not as layout"); to be
+   brought to the state of migration 912d235b or left out of the merge.
+Open (owner): the output pad is still 155 um (absorb 4); the 15:30 rule of 2 Dec (standard 75 um pads, no harness
+changes) means the harness cannot take it as is.
