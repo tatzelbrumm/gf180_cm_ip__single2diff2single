@@ -253,3 +253,9 @@ draw_frames.py: per frame the enclosed instance set on fd5d2c48 must equal the s
 l2s_rbus move with their instances (s2d_slot column), the other 7 sheets take l2-slot's lines verbatim. 74 frames, 0 errors;
 netlists before / after identical (8 of 8); check_sheets 0. Edge crossings and title overlaps sent to l2-slot (cc
 coordinator). claude/g2-slot 9e23fa0c. SUMMARY: behavioural slot decks listed as out of date (g1-test-decks).
+
+### 2026-12-03 ~05:10 — l2s_rbus dummies (coordinator 05:45, owner decision 4)
+XRR0 / 1 / 6 / 7 (ppolyf_u_1k_6p0 1 x 50 um, all on vss_5v0, from l2-slot a6b25a33 l2s_rbus.spice) in slot_16 source and sheet,
+stripe order around XRB0..3. check_sheets 0, tran / mode identical, split proof PASS with the four declared as later additions,
+frames 74 / 0. l2s_rbus frame (7c94103e) holds RB only: new rectangle x 3117.5..3187.5, y -202.5..742.5 requested from
+l2-slot. claude/g2-slot 6d458b1e.
