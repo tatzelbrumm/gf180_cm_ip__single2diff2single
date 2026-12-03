@@ -161,9 +161,9 @@ Cell gf180mcu_IOPadDiff2Single (0) disconnected node: VSS
 Cell gf180mcu_IOPadDiff2Single (0) disconnected node: en_3v3_b
 Cell gf180mcu_IOPadDiff2Single (1) disconnected node: en_3v3_b
 Cell gf180mcu_IOPadDiff2Single (1) disconnected node: VSS
-Class gf180mcu_IOPadDiff2Single (0):  Merged 176 parallel devices.
+Class gf180mcu_IOPadDiff2Single (0):  Merged 174 parallel devices.
 Class gf180mcu_IOPadDiff2Single (0):  Merged 12 series devices.
-Class gf180mcu_IOPadDiff2Single (1):  Merged 25 parallel devices.
+Class gf180mcu_IOPadDiff2Single (1):  Merged 24 parallel devices.
 Class gf180mcu_IOPadDiff2Single (1):  Merged 12 series devices.
 Cell gf180mcu_IOPadDiff2Single (0) disconnected node: VSS
 Cell gf180mcu_IOPadDiff2Single (0) disconnected node: en_3v3_b
@@ -173,17 +173,17 @@ Subcircuit summary:
 Circuit 1: gf180mcu_IOPadDiff2Single       |Circuit 2: gf180mcu_IOPadDiff2Single       
 -------------------------------------------|-------------------------------------------
 pfet_06v0 (137->42)                        |pfet_06v0 (54->42)                         
-nfet_06v0 (106->37)                        |nfet_06v0 (38->37)                         
 ppolyf_u_1k_6p0 (22->7)                    |ppolyf_u_1k_6p0 (22->7)                    
 ppolyf_u (4->1)                            |ppolyf_u (4->1)                            
 diode_pd2nw_06v0 (4->3)                    |diode_pd2nw_06v0 (4->3)                    
+nfet_06v0 (106->39)                        |nfet_06v0 (39)                             
 pfet_06v0_dss (12)                         |pfet_06v0_dss (12)                         
 nfet_03v3 (4->2)                           |nfet_03v3 (4->2)                           
 pfet_03v3 (4->2)                           |pfet_03v3 (4->2)                           
 nfet_06v0_dss (8)                          |nfet_06v0_dss (8)                          
 cap_nmos_06v0_b (2)                        |cap_nmos_06v0_b (2)                        
 diode_nd2ps_06v0 (4->3)                    |diode_nd2ps_06v0 (4->3)                    
-Number of devices: 119                     |Number of devices: 119                     
+Number of devices: 121                     |Number of devices: 121                     
 Number of nets: 54                         |Number of nets: 54                         
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
@@ -197,10 +197,10 @@ Circuit 1: gf180mcu_IOPadDiff2Single       |Circuit 2: gf180mcu_IOPadDiff2Single
 vinn                                       |vinn                                       
 vinp                                       |vinp                                       
 iref                                       |iref                                       
-PAD                                        |PAD                                        
-en_3v3                                     |en_3v3                                     
 VDD                                        |VDD                                        
 vref                                       |vref                                       
+PAD                                        |PAD                                        
+en_3v3                                     |en_3v3                                     
 DVSS                                       |DVSS                                       
 DVDD                                       |DVDD                                       
 VSS                                        |VSS                                        
