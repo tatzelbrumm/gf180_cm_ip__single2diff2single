@@ -282,7 +282,7 @@ reports the consequences again; no fallback is called for it.
 Owner decisions this morning: R1..R4 bodies to DVDD (fixed by the owner, deck rerun on the drawn sheets, body-tie
 models removed); **no keepers** on the s16_ls5 level shifters (11:35): the power sequencing rule (enable 0, slot
 vdd_3v3 before vdd_5v0 on; enable 0, vdd_5v0 before vdd_3v3 off) is an operating limit for the harness owner.
-Open for the owner: frame crossings on the slot sheets (cosmetic), input offset limit (+-20 mV vs sd about 7 mV),
+Open for the owner: frame crossings on the slot sheets (cosmetic; decided later: the [P] frames win), input offset limit (+-20 mV vs sd about 7 mV; decided ~11:40 UTC: tolerated for now, known deviation),
 output pad width. l1-logic-macros' lvlshift_up characterization (2 Dec 13:15) was never accepted: rerun running.
 
 **2026-12-03 11:45 UTC. Owner: "for now, split the output pad".** Same scheme as the input pad: pad part on the
