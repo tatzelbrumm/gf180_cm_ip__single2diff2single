@@ -2,7 +2,7 @@
 * list the deck assumes. refsel drives dig_in6 with the mode key held valid (dig_in3 = vdd3, dig_in4 = 0), so it acts
 * directly; sel_bg = bs5 (the 5 V-level bandgap select); the switch-matrix and other mode outputs end on dummy nodes.
 * en_3v3 is made from the 5 V domain (hv_inv_1 on vdd3), so it is low whenever vdd_3v3 or vdd_5v0 is down.
-* Parts: s16_ctrl at gate level (2026-12-02): glue std_inv_2 / std_nand2_2 / std_nor2_2, ls_up_fs, xgate, hv_inv_1.
+* Parts: s16_ctrl at gate level (2026-12-02): glue std_inv_2 / std_nand2_2 / std_nor2_2, level_shift_5v (wired inverted), xgate, hv_inv_1 (since 2026-12-02 14:00, owner decision).
 .include /foss/pdks/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/spice/gf180mcu_as_sc_mcu7t3v3.spice
 *@include macros/slot_16/netlist/standins/glue_cells.spice
 *@include macros/s16_ctrl/netlist/source/s16_ctrl.spice

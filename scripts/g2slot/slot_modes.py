@@ -35,6 +35,9 @@ CASES = {
     "v3_off_en1":     (1, {}, 0, 1, 0),
     "v5_off_en1":     (1, {}, 1, 0, 0),
     "both_off":       (0, {}, 0, 0, 0),
+    # vdd_3v3 removed at 60 us while the slot runs (v3 = "drop"): a latching shifter keeps its last state
+    "v3_drop_def":    (1, {}, "drop", 1, 0),
+    "v3_drop_mon":    (1, {3: 1, 1: 1}, "drop", 1, 0),
 }
 
 def _inc():
@@ -51,7 +54,8 @@ def deck(case, ring=3.3, corner="typical", temp=27, tstop=120e-6):
     d = [bits.get(k, 0) for k in range(7)]
     L = [header(corner, temp=temp), _inc()]
     L.append(f"Vring ring 0 {ring}\nVddd vddd 0 3.3\n")
-    L.append(f"V3 v3 0 PWL(0 0 5u {3.3*v3})\nV5 v5 0 PWL(0 0 5u {ring*v5})\n")
+    v3pwl = "PWL(0 0 5u 3.3 60u 3.3 62u 0)" if v3 == "drop" else f"PWL(0 0 5u {3.3*v3})"
+    L.append(f"V3 v3 0 {v3pwl}\nV5 v5 0 PWL(0 0 5u {ring*v5})\n")
     L.append(f"Ven enable 0 PWL(0 0 5u 0 10u {3.3*en})\n" + "".join(f"Vd{k} d{k} 0 {3.3*d[k]}\n" for k in range(7)))
     # input pad signal: pad = vref + 0.1 V (follows the slot's vref; ideal source in the testbench)
     L.append("Bpad padin 0 V = { v(vref_s) + 0.1 }\n")
@@ -80,8 +84,12 @@ if __name__ == "__main__":
     ring = float(sys.argv[1]) if len(sys.argv) > 1 else 3.3
     corner = sys.argv[2] if len(sys.argv) > 2 else "typical"
     rows = []
-    for case in CASES:
-        vals, out = run_deck(deck(case, ring, corner))
+    only = [c for c in os.environ.get("G2_CASES", "").split(",") if c]
+    cases = [c for c in CASES if not only or c in only]
+    from concurrent.futures import ThreadPoolExecutor   # G2_JOBS: decks in parallel (default 1)
+    with ThreadPoolExecutor(int(os.environ.get("G2_JOBS", "1"))) as ex:
+        results = list(ex.map(lambda c: run_deck(deck(c, ring, corner)), cases))
+    for case, (vals, out) in zip(cases, results):
         if "en3" not in vals:
             print(case, "FAILED", out[-1500:]); continue
         r = dict(case=case, ring=ring, corner=corner, **vals)

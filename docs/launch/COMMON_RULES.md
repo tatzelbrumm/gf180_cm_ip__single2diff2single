@@ -127,6 +127,22 @@ read only: `https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single`
   layout per macro (`schematic/xschem`, `layout`, `netlist`, `testbenches`, `verification`, `final`), file names, and
   the Makefile targets `klayout-drc`, `klayout-lvs`, `klayout-pex`, `magic-drc`, `magic-lvs`, `magic-pex`.
 
+- **Level shifters (owner, 2 Dec 12:30 UTC):** the digital glue logic does not use IHP-style emergency level
+  shifters (`ls_up_fs`). It uses the infrastructure's level shifters (Tim's `level_shift_5v`, the PDK's
+  `gf180mcu_ocd_io` `lvlshift_up`), characterized in `macros/glue/`. The coordinator's exception of 1 Dec for
+  `ls_up_fs` is withdrawn.
+
+- **Change of course (owner, 2 Dec 15:30 UTC): standard pad geometry, no harness changes.** The wide pads
+  (absorb=4,4, 155 um) and every change to Tim's harness (`parse_config.py`, extraction scripts) are abandoned;
+  the state is saved on branch `claude/archive-wide-pads-20261202` (and the session branches). The pads keep
+  the standard 75 x 350 um geometry: the gutted pads `gf180_cm_io__asig_in` / `_out` (protection structures
+  removed). Put into each pad what fits; move the rest into the slot. No new branches or changes on the
+  harness fork.
+
+- **Drawn schematics are the source (owner, 2 Dec 19:30 UTC).** The drawn xschem sheets of the slot and the pads
+  (merged on migration) may be hand-edited by the owner; no session reruns a sheet generator over them. For the
+  slot the schematic is master: the layout follows it.
+
 ## 3. Working rules
 
 - **Branches:** start from `migration`. Push only to the branch named in your task file and to your notes folder

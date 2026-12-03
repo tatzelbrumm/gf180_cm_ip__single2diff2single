@@ -58,7 +58,7 @@ MOS = [  # name, d, g, s, b, model, W, L, nf   (g2-slot v4: bg_core_pd without S
     ("PBV", "cbv", "vpg_bg", "vdd", "vdd", P, 24, 4, 4), ("PBCV", "ivcm", "vpc_bg", "cbv", "vdd", P, 12, 1, 2),
     # dummies as drawn
     ("DBGE", "vdd", "vdd", "vdd", "vdd", P, 24, 4, 4),     # pmos_bg_mirror row ends (4 x 6/4)
-    ("DNBG", "vss", "vss", "vss", "vss", N, 10, 10, 2),    # bg_npair_slot ends
+    ("DNBG", "vss", "vss", "vss", "vss", N, 40, 10, 8),    # bg_npair_slot (69808bb): two dummy columns, 4 x 5/10 each
 ]
 # resistors: name, a, b, unit stripes (7.90 um each, W 1 um), as the v4 chains; dummy stripes on vss
 RES = [("RC", "vpg_bg", "vpc_bg", 9), ("R1A", "ea", "vss", 32), ("R0", "eb", "e2", 3), ("R1B", "eb", "vss", 29),
