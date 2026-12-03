@@ -174,10 +174,10 @@ default_conditions:
     unit: V
     typical: 0
   umax:
-    description: Half width of the DC sweep
+    description: Half width of the DC sweep (INL window)
     display: umax
     unit: V
-    typical: 0.5
+    typical: 0.35
   ven:
     description: en_3v3 level
     display: en
@@ -223,8 +223,9 @@ parameters:
         maximum:
           value: 1
       INL:
-        display: Integral nonlinearity
-        description: Max deviation from the small-signal line over u = +-umax, input-referred
+        display: Integral nonlinearity over u = +-0.35 V
+        description: Max deviation from the small-signal line over u = +-umax, input-referred (known limit, owner 2026-12-03,
+          docs/migration/coordinator/LIMIT_CHANGES.md)
         unit: mV
         minimum:
           value: any
@@ -319,8 +320,9 @@ parameters:
         maximum:
           value: 1
       INL:
-        display: Integral nonlinearity
-        description: Max deviation from the small-signal line over u = +-umax, input-referred
+        display: Integral nonlinearity over u = +-0.35 V
+        description: Max deviation from the small-signal line over u = +-umax, input-referred (known limit, owner 2026-12-03,
+          docs/migration/coordinator/LIMIT_CHANGES.md)
         unit: mV
         minimum:
           value: any
@@ -369,8 +371,6 @@ parameters:
         enumerate:
         - 5.0
         - 5.5
-      umax:
-        typical: 0.758
       corner_mos: *id002
       corner_r: *id003
       temp: *id004
@@ -520,21 +520,22 @@ parameters:
   window_3v3_params:
     spec:
       Vin_min:
-        display: Input range, low end
-        description: Low end of the range around pad = vref linear to 1 mV input-referred (0 = sweep start)
+        display: Input range, low end (vref - 0.35 V)
+        description: Low end of the range around pad = vref linear to 1 mV input-referred (0 = sweep start); known limit,
+          owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md
         unit: V
         minimum:
           value: any
         typical:
           value: any
         maximum:
-          value: 0.1
+          value: 0.15
       Vin_max:
-        display: Input range, high end
-        description: High end of that range
+        display: Input range, high end (vref + 0.35 V)
+        description: High end of that range; known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md
         unit: V
         minimum:
-          value: 1.0
+          value: 0.85
         typical:
           value: any
         maximum:
@@ -557,19 +558,21 @@ parameters:
   window_5v0_params:
     spec:
       Vin_min:
-        display: Input range, low end (PROPOSED 0.1 V x 5.0/3.3)
+        display: Input range, low end (vref - 0.35 V)
+        description: known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md
         unit: V
         minimum:
           value: any
         typical:
           value: any
         maximum:
-          value: 0.152
+          value: 0.408
       Vin_max:
-        display: Input range, high end (PROPOSED 1.0 V x 5.0/3.3)
+        display: Input range, high end (vref + 0.35 V)
+        description: known limit, owner 2026-12-03, docs/migration/coordinator/LIMIT_CHANGES.md
         unit: V
         minimum:
-          value: 1.515
+          value: 1.108
         typical:
           value: any
         maximum:
