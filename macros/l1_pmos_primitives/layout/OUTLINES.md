@@ -326,6 +326,22 @@ Free resistor channel: x 2.42 to 34.0, y 35.39 to 81.89.
 | `vbp` | m2 | N | 1.95 | 22.07 |
 | `vdd` | m1 | - | 11.74 | 21.33 |
 
+## `pmos_tree_mirror`: 13.72 x 22.52 um, 309 um2
+
+| Pin | Layer | Edge | x | y |
+| --- | --- | --- | --- | --- |
+| `vbnc` | m2 | S | 9.86 | 0.99 |
+| `vbp` | m2 | N | 1.95 | 22.07 |
+| `vdd` | m1 | - | 6.86 | 21.33 |
+
+## `pmos_vcm_tail`: 16.72 x 22.52 um, 377 um2
+
+| Pin | Layer | Edge | x | y |
+| --- | --- | --- | --- | --- |
+| `bt` | m2 | S | 11.36 | 0.99 |
+| `vbp` | m2 | N | 1.95 | 22.07 |
+| `vdd` | m1 | - | 8.36 | 21.33 |
+
 ## `pmos_rb_tubs`: 13.88 x 14.26 um, 198 um2
 
 | Pin | Layer | Edge | x | y |

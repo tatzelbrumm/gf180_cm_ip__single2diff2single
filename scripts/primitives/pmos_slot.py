@@ -340,7 +340,8 @@ def device_row(devices, gate="vpc", bulk="vdd", l=1.0, gap=1.20, cell_name="pmos
     return ly, top, info, ports
 
 
-def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94, cell_name="pmos_tail_row"):
+def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94, cell_name="pmos_tail_row",
+             dummy_names=("TD0", "TD1")):
     """A row of PMOS current sources drawn exactly like the tails of the unit array (pmos_arrays.unit_array):
     horizontal gates, nf fingers stacked in y, one continuous poly bar per finger across the row (= gate net),
     the source strips as Metal1 buses to the n+ ring (= source net = bulk), a narrow dummy at both ends.
@@ -349,6 +350,8 @@ def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94
     (same name), they are joined. Each position's drain strips go right into the gap to a Metal2 line that runs to
     the bottom edge (pin). A drain that is the gate net (a diode) is joined to the gate line below the ring.
     Put diodes first (leftmost): their jumper below the ring crosses no other drain line.
+    dummy_names: names of the left / right end dummies (nf fingers of w_dum each, drain = source = src): the sheet's
+    dummies where it has them (2026-12-03 repartition: MDPBN as two halves, MDT0 / MDT1).
     """
     ly = new_layout()
     top = ly.create_cell(cell_name)
@@ -437,13 +440,16 @@ def tail_row(positions_, l=4.0, nf=4, gate="vbp", src="vdd", w_dum=1.0, gap=1.94
     for (name, wf, dn) in positions_:
         devs.append((f"{name}_{len(devs)}", dn, gate, src, src, wf * nf, l, nf))
     for i in range(2):
-        devs.append((f"TD{i}", src, gate, src, src, w_dum * nf, l, nf))
+        devs.append((dummy_names[i], src, gate, src, src, w_dum * nf, l, nf))
     pin("m2", gate, vg[0], ytop - 0.2)
     pin("m1", src, (ring[0] + ring[2]) / 2, ring[3] - rw / 2)
     g.box("dualgate", ring[0] - ne - 0.5, yj - 0.69, ring[2] + ne + 0.5, ytop + 0.5)
     ports = list(dict.fromkeys(p["name"] for p in pins))
     bb = top.dbbox()
+    # the outline always reaches the diode jumper level, so that tail rows with and without a diode have the same
+    # height and their gate bars at the same y (pmos_tree_mirror next to pmos_vcm_tail)
     info = dict(cell=cell_name, kind="tail_row", positions=positions_, l=l, nf=nf,
+                outline_min=[round(ring[0], 3), round(yj - 0.19, 3), round(ring[2], 3), round(ring[3], 3)],
                 bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
                 size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
                 detail=[round(bb.left, 3), round(bb.bottom, 3), round(bb.left + 25.0, 3), round(bb.top, 3)])

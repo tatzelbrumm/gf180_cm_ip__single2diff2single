@@ -73,6 +73,7 @@ PRIMITIVES = {
     "pmos_dist_bg_cascodes": (functools.partial(pmos_slot.gate_stack, [
         ("PBC0", 6.0, "cb0", "d0"), ("PBC1", 6.0, "cb1", "d1"), ("PBC2", 6.0, "cb2", "d2")]),
         dict(nf=2, l=1.0, gate="vpcl", cell_name="pmos_dist_bg_cascodes"), ("d0", "vpcl")),
+    # RETIRED (coordinator, 2026-12-03): PBCV is a single transistor of l2-slot (l2s_p_w12l1nf2); kept buildable.
     # bias_dist_pd: PBCV (12/1/2) alone, gate vpc_bg (no gate shared with PBC0..2)
     "pmos_dist_bgv_cascode": (functools.partial(pmos_slot.gate_stack, [("PBCV", 6.0, "cbv", "ivcm")]),
                               dict(nf=2, l=1.0, gate="vpc_bg", cell_name="pmos_dist_bgv_cascode"), ("ivcm", "vpc_bg")),
@@ -99,11 +100,26 @@ PRIMITIVES = {
     "pmos_d2s_bias_tails": (functools.partial(pmos_slot.tail_row, [("BP", 5.0, "vbp"), ("PBN", 5.0, "vbn"),
                                                                    ("PBNC", 2.0, "vbnc")]),
                             dict(l=4.0, nf=4, cell_name="pmos_d2s_bias_tails"), ("vbn", "vbnc")),
+    # RETIRED by the repartition (2026-12-03, owner decision 3 "separate cells side by side"): replaced by
+    # pmos_tree_mirror (bias_tree_rb) + pmos_vcm_tail (vcm_rb); kept buildable until l2-slot's blocks are accepted.
     # slot, replica bias (g2-slot DEVICES.md v3, pad_ref_rb.spice): BP, PBNC (W 8) and the replica tail BT (W 20, the
     # pad's unit tail); TR dropped in v3
     "pmos_rb_tails": (functools.partial(pmos_slot.tail_row, [("BP", 2.0, "vbp"), ("BT", 5.0, "bt"),
                                                              ("PBNC", 2.0, "vbnc")]),
                       dict(l=4.0, nf=4, cell_name="pmos_rb_tails"), ("bt", "vbnc")),
+    # repartition 2026-12-03: the two halves of pmos_rb_tails, drawn to sit side by side (same height, gate bars at
+    # the same y). tail_row (horizontal gates, 4 fingers stacked in y, one poly bar per finger across the row, outer
+    # sources on the ring), column gap 1.0. The end dummies are the sheets' dummies.
+    # bias_tree_rb: BP (diode) and PBNC, W 8 L 4 as 4 x 2 um; MDPBN (W 8 L 4, D = S = vdd) = the two end dummies of
+    # 4 x 1 um
+    "pmos_tree_mirror": (functools.partial(pmos_slot.tail_row, [("BP", 2.0, "vbp"), ("PBNC", 2.0, "vbnc")]),
+                         dict(l=4.0, nf=4, gap=1.0, w_dum=1.0, dummy_names=("MDPBN_0", "MDPBN_1"),
+                              cell_name="pmos_tree_mirror"), ("vbnc", "vbp")),
+    # vcm_rb: BT W 20 L 4 as 4 x 5 um (the fingers of the pads' unit tails); MDT0 / MDT1 (W 10 L 4 each) = the end
+    # dummies, 4 x 2.5 um
+    "pmos_vcm_tail": (functools.partial(pmos_slot.tail_row, [("BT", 5.0, "bt")]),
+                      dict(l=4.0, nf=4, gap=1.0, w_dum=2.5, dummy_names=("MDT0", "MDT1"), cell_name="pmos_vcm_tail"),
+                      ("bt", "vbp")),
     # slot, replica OTA pair BA, BB (v3; the unit's input device), each in its own n-well
     "pmos_rb_tubs": (functools.partial(pmos_slot.tub_row, pmos_slot.RB_TUBS), dict(cell_name="pmos_rb_tubs"),
                      ("BA_g", "BB_d")),
@@ -169,6 +185,8 @@ def finalize(ly, top, info, margin=0.85, pin_in=0.14):
     nw = kdb.Region(top.begin_shapes_rec(ly.layer(21, 0)))
     wb = nw.bbox().to_dtype(ly.dbu).enlarged(margin, margin)
     ob = top.dbbox() + wb
+    if "outline_min" in info:                     # room a generator reserves (tail_row: the diode jumper level)
+        ob = ob + kdb.DBox(*info["outline_min"])
     ob = kdb.DBox(round(ob.left - 0.0, 3), round(ob.bottom, 3), round(ob.right, 3), round(ob.top, 3))
     m2 = ly.layer(36, 0)
     for p in info["pins"]:

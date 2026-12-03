@@ -108,7 +108,9 @@ These are properties of the circuits; a layout primitive does not change them ex
   `pmos_oa_mirror`, `pmos_bg_leg_cascodes` (files kept until the blocks are accepted); `pmos_bg_startup` dropped.
   PRIMITIVES.md section 9. For `g2-slot`'s sheets: P0's partner finger is D = G = S = `vpg_oa`, B = `vdd`; mirror
   end dummies D = S = B = `vdd`, G = the gate net. LU.7 below 3 % in `pmos_dist_oa_mirror` (2.2 %) and
-  `pmos_dist_bg_mirror` (2.9 %), left to the block-level check. The s16_bg hold is lifted; the unfinished abutted
+  `pmos_dist_bg_mirror` (2.9 %), left to the block-level check. Then (coordinator): `pmos_dist_bgv_cascode` retired
+  (PBCV a single transistor of `l2-slot`), `pmos_tree_mirror` + `pmos_vcm_tail` built (split of `pmos_rb_tails`, now
+  retired; side by side, gate bars aligned). The s16_bg hold is lifted; the unfinished abutted
   `mirror_array` / `gate_stack` work of 2026-12-02 is superseded by these cells.
 - MS1 (BG start-up) drawn W 0.36 L 60 instead of W 0.3 L 50 (same W/L; a 0.3 um COMP takes no contact without a
   dogbone): to be back-annotated by `g2-slot`.
