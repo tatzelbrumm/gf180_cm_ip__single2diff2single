@@ -1,0 +1,2 @@
+python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml --model pexsplit --tag typ -p ac_params
+started 2026-12-03T05:59:47+00:00, CACE exit code 0
