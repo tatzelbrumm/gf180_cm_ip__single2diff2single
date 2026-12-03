@@ -44,7 +44,8 @@ from l2route import Inst, Router, PITCH, HW  # noqa: E402
 
 ROOT = L.ROOT
 PS = os.path.join(ROOT, "macros/passives/layout/gds")
-OWN = os.path.join(ROOT, "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims")
+# the 4-unit array of l1-pmos-arrays (af5c76d1, two contact rows on the tail-well rings: LU.7 >= 3 %)
+ARR4 = os.path.join(ROOT, "macros/l1_pmos_primitives/layout/pmos_unit_array4_g53")
 PAD = os.path.join(ROOT, "macros/gf180_cm_io/layout/variants/cdm_right/gf180_cm_io__asig_in.gds.gz")
 PAD_CELL = "gf180_cm_io__asig_in"
 RENAME = ("gf180_cm_io__asig_in", "gf180_cm_io__asig_in_base", "comp018green_esd_cdm",
@@ -53,10 +54,10 @@ TAG = "_cdmr"
 ABUT = (0.0, 0.0, 75.0, 350.0)
 TOP = "gf180mcu_IOPadSingle2Diff"
 
-X0, Y0 = 2.5, 215.5                 # array lower left: D0' left edge; south channel below it
+X0, Y0 = 2.0, 215.5                 # array lower left (its COMP from x 3.01, inside D0'); south channel below it
 RTIE_AT = (59.5, 214.0)             # right of the PAD riser (Metal2 x 56.1..58.1)
 TS = [round(213.3 + PITCH * k, 3) for k in range(5)]        # south tracks (Metal1), above the ng bar (y 212.8)
-TN = [round(338.75 + PITCH * k, 3) for k in range(6)]       # north tracks (Metal1), below the tap ring (y 348.945)
+TN = [round(340.75 + PITCH * k, 3) for k in range(6)]       # north tracks (Metal1), below the tap ring (y 348.945)
 Y_SW = 335.0                        # lane: Metal1 below, Metal2 above
 X_ANA_S = 41.75                     # ana riser (Metal2) from the south channel into the block's ana stub
 X_LANE_W = 2.0                      # vref's lane left of the array (Metal1; pad ring Metal1 to x 0.41, array's 3.51)
@@ -96,8 +97,8 @@ class Pad75:
         for c in b.layout.each_cell():
             if c.name in RENAME:
                 c.name = c.name + TAG
-        self.i["arr4"] = arr4 = Inst(b, "arr4", os.path.join(OWN, "pmos_unit_array4_g53.gds"), X0, Y0)
-        a4 = json.load(open(os.path.join(OWN, "pmos_unit_array4_g53.json")))
+        self.i["arr4"] = arr4 = Inst(b, "arr4", ARR4 + ".gds", X0, Y0)
+        a4 = json.load(open(ARR4 + ".json"))
         ch = a4["channel"]
         rj4 = json.load(open(os.path.join(PS, "deg_r4_ab.json")))
         rw, rh = rj4["size_um"]

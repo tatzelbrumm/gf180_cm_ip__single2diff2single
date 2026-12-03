@@ -33,7 +33,7 @@ OWN = os.path.join(M, "gf180mcu_IOPadSingle2Diff/layout/klayout/prims")
 SRC = {
     "gf180_cm_io__asig_in": f"{M}/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice",
     "rtie_pair": f"{M}/passives/netlist/source/rtie_pair.spice",
-    "pmos_unit_array4_g53": f"{OWN}/pmos_unit_array4_g53.spice",
+    "pmos_unit_array4_g53": f"{M}/l1_pmos_primitives/netlist/schematic/pmos_unit_array4_g53.spice",
     "pmos_unit_array2_g50": f"{OWN}/pmos_unit_array2_g50.spice",
     "deg_r4_ab": f"{M}/passives/netlist/source/deg_r4_ab.spice",
     "deg_r2_ab": f"{OWN}/passives/netlist/source/deg_r2_ab.spice",

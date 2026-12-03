@@ -131,7 +131,7 @@ XR2 pg dvdd vss ppolyf_u_1k_6p0 r_width=1.000u r_length=5.000u
 XR3 vss vss vss ppolyf_u_1k_6p0 r_width=1.000u r_length=5.000u
 .ends rtie_pair
 
-* --- pmos_unit_array4_g53: macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims/pmos_unit_array4_g53.spice
+* --- pmos_unit_array4_g53: macros/l1_pmos_primitives/netlist/schematic/pmos_unit_array4_g53.spice
 .subckt pmos_unit_array4_g53 u2_gp u2_y u2_sa u2_gn u2_x u2_sb u0_gp u0_y u0_sa u0_gn u0_x u0_sb u1_gn u1_x u1_sb u1_gp u1_y u1_sa u3_gn u3_x u3_sb u3_gp u3_y u3_sa vdd vbp
 XMa_u2 u2_y u2_gp u2_sa u2_sa pfet_06v0 W=20u L=1u nf=2
 XTa_u2 u2_sa vbp vdd vdd pfet_06v0 W=20u L=4u nf=4
