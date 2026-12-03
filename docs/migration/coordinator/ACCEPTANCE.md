@@ -326,3 +326,18 @@ generated table lines appear verbatim in `S16_CORE_PARTITION.md`. Primitive-to-s
 `PRIM_SHEET_MAP.md`, `render/*_prims.png`, 95f2e4e9): sheets re-netlisted, 13 sheets, 0 mismatches (l2-slot's run;
 images inspected by the coordinator). Section 7 (primitive inventory: 15 new cells, 8 retired) is a proposal, not
 generated. **ACCEPTED** as the phase 1 report. Phase 2 waits for the owner's decisions 1 to 4 (section 4).
+
+## Primitive re-layout (PRIMITIVE_RELAYOUT_TASK.md), l2-slot and l1-pmos-arrays cells, 2026-12-03 01:30 UTC
+
+Reruns (USER=root, PDK=gf180mcuD, PDK_ROOT=/foss/pdks), each in a clean worktree of the branch head:
+
+| Branch @ commit | Command | Result |
+| --- | --- | --- |
+| `claude/l2-slot` @ 833c8481 | `python3 scripts/l2_slot/relayout_prims.py fetch; python3 scripts/l2_slot/relayout_prims.py l2s_su_oa nsw_rb_slot l2s_tgp l2s_tsn bg_nsmall_slot l2s_n_w10l1 l2s_n_w1l1 l2s_n_w0p5l2 l2s_p_w4l1 l2s_p_w1l1 capb_cb_w12l12 capb_cb_w8l18 capb_cb_w6l24` | rc 0; every cell KLayout DRC 0 (capb_cb_*: lone-cell density rules only), KLayout LVS match, Magic DRC 0, netgen match; negative test fails as expected (capb_cb_w8l18 / w6l24 fail against the 12 x 12 netlist, as reported) |
+| `claude/l1-pmos-arrays` @ 6b6bf081 | `python3 -I scripts/primitives/pmos_build.py pmos_oa_mirror pmos_oa_cascodes; ... --magic ...` | rc 0; both DRC clean, LVS match, negative test fails, Magic DRC 0, netgen match |
+
+Rebuilt GDS vs committed GDS, KLayout XOR per layer: 0 for all 15 cells (l2s_su_oa, nsw_rb_slot, l2s_tgp, l2s_tsn,
+bg_nsmall_slot, 5 generic l2s_n/p cells, 3 capb_cb variants, pmos_oa_mirror, pmos_oa_cascodes).
+**ACCEPTED** as layouts. Owner decisions still open: capb_cb variant (l2-slot recommends 12 x 12). Back-annotation
+for g2-slot: P8C 2 x 4 um -> 5 x 1.6 um (W 8 unchanged); P0C, P2C leave pmos_oa_cascodes. l1-nmos-arrays' 9 cells:
+not yet accepted (owner: dummy gate net in 7 cells, DFLD removed in nfold_rb_slot, five cells larger than before).
