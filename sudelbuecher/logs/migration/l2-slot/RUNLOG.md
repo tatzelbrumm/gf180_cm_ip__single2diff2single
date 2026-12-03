@@ -251,7 +251,7 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
 
 - 19:35 coordinator: accepted by rerun and merged into migration; s16_bg stays on hold; standing by.
 
-## 2026-12-03 00:10 to 01:00 s16_core repartition, phase 1 (owner via coordinator; task migration 847e50f6)
+## 2026-12-03 00:10 to 00:15 s16_core repartition, phase 1 (owner via coordinator; task migration 847e50f6)
 
 - Sheets netlisted with g2-slot's xs.py from a migration worktree (oa_core_pd, bias_dist_pd, bg_core_pd, pad_ref_rb +
   4 sub-sheets, slot_16); compared device by device with s16_core_ref.py and the primitives' netlists
@@ -262,3 +262,12 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
 - Proposal: one cell per sheet (pad_ref_rb as its 4 sub-sheet cells, bypass_rb outside the box); BG legs and RVCM
   into the box (~75 % of the box); two owner decisions (BG legs leave PA/PB's array; OA mirror split, abutted).
   docs/migration/l2-slot/S16_CORE_PARTITION.md, claude/l2-slot f92fa16a. Reported; phase 2 waits for acceptance.
+
+## 2026-12-03 00:17 to 00:25 phase 1 amendments (owner): primitive-to-schematic map, MOSFET primitive inventory
+
+- Map (task item 5): prim_sheet_map.py; 11 annotated sheet exports (xschem, boxes + labels per primitive) and tables
+  with xschem positions and finger / row / slot indices from the primitives' JSON; sheets on migration eec51b5e
+  re-netlisted: check_sheets.py 13 sheets, 0 mismatches. PRIM_SHEET_MAP.md, 95f2e4e9; sent to the coordinator.
+- Inventory (task item 4): S16_CORE_PARTITION.md section 7: per sheet the matched groups; 15 new primitive cells
+  (10 PMOS, 5 NMOS), the fitting cells, the 8 mixed cells to retire; decision 3 (BT / BP and SF / NI cross-sheet
+  copies). d4fb62f9. (The earlier entry's end time corrected: phase 1 items 1 to 3 took 00:10 to 00:15.)
