@@ -1,0 +1,3 @@
+gf180mcu_IOPadDiff2Single round-trip XOR (flattened, all layers): 0
+gf180mcu_IOPadDiff2Single 36/10 non-text shapes in the view GDS (all cells): 0
+gf180mcu_IOPadDiff2Single view vs source pad GDS (l2-output-pad 16c69ca0), flattened XOR: 0

@@ -1,0 +1,3 @@
+Number of devices: 24                      |Number of devices: 24                      
+Number of nets: 20                         |Number of nets: 20                         
+Final result: Circuits match uniquely.
