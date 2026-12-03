@@ -21,6 +21,7 @@ NMOS = ("89ed17e7", "macros/nmos_primitives/layout/gds/{c}.gds",
 PASS = ("a242703", "macros/passives/layout/gds/{c}.gds", "macros/passives/netlist/source/{c}.spice")
 MINE = ("b7ad4fa8", "macros/l2_slot_primitives/layout/{c}.gds", "macros/l2_slot_primitives/netlist/{c}.cdl")
 MINE_SF = ("75230c7b", MINE[1], MINE[2])
+NMOS_TREE = ("6a567e6a", NMOS[1], NMOS[2])      # nmirror_tree_rb (NI, NBP, MDTN6, MDTN7), accepted 02:17
 OLDMINE = ("b7ad4fa8", "macros/s16_core/layout/klayout/prims/{c}.gds", "macros/s16_core/layout/klayout/prims/{c}.cdl")
 
 LOCK = {
@@ -30,7 +31,7 @@ LOCK = {
     "pmos_vcm_tail": PMOS, "pmos_rb_tubs": PMOS,
     # NMOS
     "oa_npair_slot": NMOS, "oa_triode_slot": NMOS, "bg_npair_slot": NMOS, "nmirror_bd_slot": NMOS,
-    "nfold_rb_slot": NMOS,
+    "nfold_rb_slot": NMOS, "nmirror_tree_rb": NMOS_TREE,
     # passives
     "capb_cb": PASS, "capb_vcm": PASS, "capb_vref": PASS, "pnp8": PASS, "bg_res": PASS,
     # l2-slot: single transistors and own cells

@@ -237,15 +237,18 @@ def write_n(ly, top, cell, ports, devices, pins, size, extra=None):
     return info
 
 
-def tap_bar(g, x1, y1, x2, pol="n"):
-    """substrate tap strip (for NMOS: p+ in the substrate) along x, COMP ring_w high from y1, contacts, Metal1"""
+def tap_bar(g, x1, y1, x2, pol="n", rows=1):
+    """substrate tap strip (for NMOS: p+ in the substrate) along x, COMP ring_w high from y1 (plus one contact pitch
+    per further contact row: the owner's "second contact row" for LU.7, 2026-12-03), contacts, Metal1"""
     D = draw_lib()
     R = D.R
-    w = R["ring_w"]
+    w = round(R["ring_w"] + (rows - 1) * R["co_pitch"], 3)
     g.box("comp", x1, y1, x2, y1 + w)
     g.box("m1", x1, y1, x2, y1 + w)
-    for xx in D.positions(x1, x2, R["co"], R["co_pitch"], R["co_enc"]):
-        g.box("contact", xx, y1 + (w - R["co"]) / 2, xx + R["co"], y1 + (w + R["co"]) / 2)
+    for r in range(rows):
+        yc = y1 + R["ring_w"] / 2 + r * R["co_pitch"]
+        for xx in D.positions(x1, x2, R["co"], R["co_pitch"], R["co_enc"]):
+            g.box("contact", xx, yc - R["co"] / 2, xx + R["co"], yc + R["co"] / 2)
     ie = R["imp_enc"]
     g.box("pplus" if pol == "n" else "nplus", x1 - ie, y1 - ie, x2 + ie, y1 + w + ie)
     return (x1, y1, x2, y1 + w)
@@ -326,7 +329,7 @@ def nsw_rb_slot():
     return check_and_render("nsw_rb_slot", ("en", "en_b"), zoom=[0.0, 0.0, size[0], size[1]])
 
 
-def simple_mos(cell, pol, w, l, d, gnet, snet, bulk, nf=1, name="M0"):
+def simple_mos(cell, pol, w, l, d, gnet, snet, bulk, nf=1, name="M0", tap_rows=1):
     """One transistor ("simple transistor", owner 2026-12-03): fingers with S/D contacts and Metal1, a poly head with
     one contact above, the bulk tap as one strip below (p+ in the substrate for NMOS; n+ in the n-well for PMOS, the
     well over device and strip), no closed ring. Pins on Metal2: source W, drain E, gate N; bulk on the strip's
@@ -345,9 +348,10 @@ def simple_mos(cell, pol, w, l, d, gnet, snet, bulk, nf=1, name="M0"):
     xg = round((ga + gb) / 2, 3)
     g.box("contact", xg - 0.11, (ph1 + ph2) / 2 - 0.11, xg + 0.11, (ph1 + ph2) / 2 + 0.11)
     g.box("m1", xg - 0.19, ph1 - 0.04, xg + 0.19, ph2 + 0.04)
-    ytap = round(-R["endcap"] - R["poly_comp"] - R["ring_w"], 3)
+    ytap = round(-R["endcap"] - R["poly_comp"] - R["ring_w"] - (tap_rows - 1) * R["co_pitch"], 3)
+    tw = round(R["ring_w"] + (tap_rows - 1) * R["co_pitch"], 3)
     xl, xr = round(-0.20, 3), round(f["lu"] + 0.20, 3)
-    tap_bar(g, xl, ytap, xr, "n" if pol == "n" else "p")
+    tap_bar(g, xl, ytap, xr, "n" if pol == "n" else "p", rows=tap_rows)
     if pol == "p":
         ep, en = R["nw_enc_p"], R["nw_enc_n"]
         g.box("nwell", min(-ep, xl - en), ytap - en, max(f["lu"] + ep, xr + en), w + ep)
@@ -380,14 +384,14 @@ def simple_mos(cell, pol, w, l, d, gnet, snet, bulk, nf=1, name="M0"):
         else:
             g.box("m2", x - 0.19, y - 0.19, x + 0.19, bbx.top)
         g.label("m2_label", net, x, y)
-    g.label("m1_label", bulk, (xl + xr) / 2, ytap + R["ring_w"] / 2)
-    pins.append((bulk, "m1", (xl + xr) / 2, ytap + R["ring_w"] / 2, "-"))
+    g.label("m1_label", bulk, (xl + xr) / 2, ytap + tw / 2)
+    pins.append((bulk, "m1", (xl + xr) / 2, ytap + tw / 2, "-"))
     model = "nfet_06v0" if pol == "n" else "pfet_06v0"
     return ly, top, pins, (name, d, gnet, snet, bulk, model, w * nf, l, nf)
 
 
-def build_simple(cell, pol, w, l, d, gnet, snet, bulk, ports, neg, before, nf=1, name="M0"):
-    ly, top, pins, dev = simple_mos(cell, pol, w, l, d, gnet, snet, bulk, nf, name)
+def build_simple(cell, pol, w, l, d, gnet, snet, bulk, ports, neg, before, nf=1, name="M0", tap_rows=1):
+    ly, top, pins, dev = simple_mos(cell, pol, w, l, d, gnet, snet, bulk, nf, name, tap_rows)
     size, pins = finalize_n(ly, top, pins, margin=0.85 if pol == "p" else 0.45)
     write_n(ly, top, cell, ports, [dev], pins, size, dict(before=before, kind="simple transistor"))
     return check_and_render(cell, neg, zoom=None)
@@ -494,10 +498,11 @@ GENERIC = {"l2s_n_w10l1": ("n", 10.0, 1.0), "l2s_n_w1l1": ("n", 1.0, 1.0), "l2s_
            "l2s_p_w2l1": ("p", 2.0, 1.0),   # P2C (oa_core_pd), broken out of pmos_oa_cascodes by l1-pmos-arrays
            "l2s_n_w1l15": ("n", 1.0, 15.0),   # BNC (bias_tree_rb), taken out of nfold_rb_slot by l1-nmos-arrays
            "l2s_p_w8l1nf2": ("p", 8.0, 1.0, 2),    # P8C (oa_core_pd), out of pmos_oa_cascodes (decision 2; 717ddc1a)
-           "l2s_p_w12l1nf2": ("p", 12.0, 1.0, 2),  # PBCV (bias_dist_pd, gate vpc_bg; coordinator 2026-12-03 01:48)
+           "l2s_p_w12l1nf2": ("p", 12.0, 1.0, 2, "tap2"),  # PBCV (bias_dist_pd, gate vpc_bg; coordinator 01:48);
+           # second tap contact row: LU.7 2.8 % < 3 % in bias_dist_pd (owner: "Second contact row", 02:21)
            "l2s_n_w2l6nf2": ("n", 2.0, 6.0, 2, "s=bulk")}  # SF (vref_s2d_rb, source on vss; coordinator 02:09)
-# Entries: (polarity, total W as on the sheet, L[, nf[, "s=bulk"]]); each finger is W / nf wide; "s=bulk": the
-# source is the bulk net (ports d g <bulk>), its fingers go down to the tap strip.
+# Entries: (polarity, total W as on the sheet, L[, nf[, flags]]); each finger is W / nf wide; "s=bulk": the
+# source is the bulk net (ports d g <bulk>), its fingers go down to the tap strip; "tap2": two tap contact rows.
 # break-up groups: (polarity, [(sheet device, generic cell)], what they replace). The owner (2026-12-03):
 # pmos_slot_switches is broken up; its seven devices sit on three sheets, so they are grouped by destination
 # (bias_dist_pd output switches, bias_dist_pd select), and SVPG (oa_core_pd, beside l2s_su_oa) and SPG (bg_core_pd /
@@ -521,7 +526,7 @@ def generic(cell):
     snet = bulk if sb else "s"
     ports = ["d", "g", bulk] if sb else ["d", "g", "s", bulk]
     return build_simple(cell, pol, round(w / nf, 3), l, "d", "g", snet, bulk, ports, ("g", "d"), None, nf=nf,
-                        name="M0")
+                        name="M0", tap_rows=2 if "tap2" in rest[1:] else 1)
 
 
 def group_preview(group):

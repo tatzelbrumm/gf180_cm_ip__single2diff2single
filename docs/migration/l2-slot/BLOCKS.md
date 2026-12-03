@@ -88,3 +88,30 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 | n-well 12 (22.3, 43.9; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
 | n-well 13 (34.9, 50.5; 65.6 x 3.6 um) | LU.4 | 1.28 (ok) | 60.1 % (ok) |
 | substrate | LU.3 | 6.05 (ok) | 24.2 % (ok) |
+
+## bias_tree_rb
+
+| item | value |
+| --- | --- |
+| cell | `macros/pad_ref_rb/bias_tree_rb/layout/bias_tree_rb.gds`, 40.3 x 29.52 um (1190 um2) |
+| LVS reference | `macros/pad_ref_rb/bias_tree_rb/netlist/lvs/bias_tree_rb.spice` (sheet at 11839d6e), KLayout dialect `bias_tree_rb.cdl` (PDK converter) |
+| KLayout DRC (PDK deck) | 0 |
+| KLayout LVS | match |
+| negative LVS (MTGN W doubled in the reference) | fails as expected |
+| Magic DRC / netgen | 0 / match |
+| primitives | `l2s_n_w1l1` (b7ad4fa8), `l2s_n_w1l15` (b7ad4fa8), `l2s_tgp` (b7ad4fa8), `nmirror_tree_rb` (6a567e6a), `pmos_tree_mirror` (f1a75251) |
+| routing metal | Metal1 5 um2, Metal2 74 um2, Metal3 24 um2 |
+| renders | `macros/pad_ref_rb/bias_tree_rb/layout/render/bias_tree_rb.png` (whole, block ports labelled), `bias_tree_rb_detail.png` |
+
+PMOS mirror (pmos_tree_mirror) on the left; right column nmirror_tree_rb, BNC above it, then TGN, TDN, TGP abutted in a row on top.
+
+Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
+ni 5.07, vss 3.99, vbp 3.76, iref 2.7, vbnc 2.42, en 2.29, vdd 2.27, en_b 1.59.
+
+Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
+
+| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
+| --- | --- | --- | --- |
+| n-well 1 (25.8, 21.4; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |
+| n-well 2 (3.0, 4.9; 12.0 x 20.3 um) | LU.4 | 4.99 (ok) | 6.2 % (ok) |
+| substrate | LU.3 | 1.97 (ok) | 8.2 % (ok) |

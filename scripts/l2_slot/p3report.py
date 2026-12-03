@@ -20,6 +20,8 @@ NOTES = {
     "bg_core_pd": "Bottom row bg_res (its vpg / eb pins on the bottom edge, the others facing up); second row pnp8, "
                   "bg_npair_slot, pmos_bg_mirror, pmos_bg_cascodes and a column MS2 / SKS / MS3 / SPG; l2s_su_bg in a "
                   "third row. Nets cross bg_res on Metal2 (the resistor uses Metal1 only).",
+    "bias_tree_rb": "PMOS mirror (pmos_tree_mirror) on the left; right column nmirror_tree_rb, BNC above it, then "
+                    "TGN, TDN, TGP abutted in a row on top.",
 }
 
 

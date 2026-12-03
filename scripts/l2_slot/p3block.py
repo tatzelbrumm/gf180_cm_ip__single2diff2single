@@ -106,6 +106,25 @@ block("bg_core_pd", "macros/bg_core_pd/netlist/source/bg_core_pd.spice", "bg_cor
 }, detail=(70.0, 20.0, 116.2, 59.7))
 
 
+# bias_tree_rb (pad_ref_rb sub-sheet): PMOS mirror on the left; right column: nmirror_tree_rb, BNC above it, then
+# TGN, TDN, TGP abutted in a row on top. Ports on the bottom edge.
+_tx = _G + 13.72 + _G
+_ty1 = _Y + 10.53 + 1.4
+_ty2 = _ty1 + 3.68 + 1.4
+block("bias_tree_rb", "macros/pad_ref_rb/netlist/source/pad_ref_rb.spice", "pad_ref_rb/bias_tree_rb",
+      round(_tx + 20.28 + _G, 2), round(_Y + 22.52 + 3.5, 2), [
+    ("P", "pmos_tree_mirror", _G, _Y, None, dict(vbp="vbp", vbnc="vbnc", vdd="vdd")),
+    ("N", "nmirror_tree_rb", _tx, _Y, None, dict(ni="ni", vbp="vbp", vss="vss")),
+    ("BNC", "l2s_n_w1l15", _tx, _ty1, None, dict(d="vbnc", g="vbnc", s="vss", vss="vss")),
+    ("TGN", "l2s_n_w1l1", _tx, _ty2, None, dict(d="iref", g="en", s="ni", vss="vss")),
+    ("TDN", "l2s_n_w1l1", _tx + 3.5, _ty2, None, dict(d="ni", g="en_b", s="vss", vss="vss")),
+    ("TGP", "l2s_tgp", _tx + 7.0, _ty2, None, dict(en_b="en_b", ni="ni", iref="iref", vdd="vdd")),
+], {
+    "vdd": ("bottom", 2, 16), "vbp": ("bottom", 2, 20), "vbnc": ("bottom", 10, 25), "vss": ("bottom", 18, 40),
+    "ni": ("bottom", 18, 40), "iref": ("bottom", 18, 40), "en": ("bottom", 18, 40), "en_b": ("bottom", 18, 40),
+}, detail=(15.0, 10.0, 40.3, 29.52))
+
+
 # ---- reference netlists from the sheet ------------------------------------------------------------------------------
 def sheet_subckt(sheets, blk):
     sys.path.insert(0, os.path.join(sheets, "scripts", "g2slot"))
