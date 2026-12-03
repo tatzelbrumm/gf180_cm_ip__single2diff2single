@@ -776,3 +776,17 @@ vdd_5v0 / vss_5v0 / vdd_3v3, short vss_3v3. 10a65e41 / b97ef54d: docs and docstr
 klayout/slot_16.gds removed (one slot_16.gds outside handoff/). **ACCEPTED as baseline.** Contains s2d_slot 150 x 140
 (l2-input-pad d062c2ed); re-route follows the compacted s2d_slot (112 x 133, confirmed by l2-slot). Merge held with
 the s2d group (g2-input-pad, g2-slot, l2-input-pad).
+
+## g1-test-decks f719affa (input-pad deck on s2d_sys) and the held s2d merges, 2026-12-03 07:35 UTC
+
+`--model design` hangs: the R1..R4 bodies of `gf180_cm_io__asig_in.sch` float since the owner's hand edit e218eb73
+(confirmed by xschem netlist: `XR1 ana PAD net1 ...`; layout LVS reference has DVDD). Owner asked. Workaround models
+with only that tie: presplitbodytie 72 / 6 / 5 error, sysbodytie 72 / 6 / 5 (pre-split b3fa81da: 77 / 6 / 0). Split
+alone: 86 of 92 rows identical to the printed digit, the other 6 are mismatch Monte Carlo (sampling, all pass); the 5
+errors (pd_3v3, 2 of 96 operating points) occur identically unsplit and split. Rerun in a clean worktree @ f719affa:
+`run_deck.py ... --model sysbodytie -p dc_3v3_params pd_3v3_params ac_params -j 4`: dc_3v3 and ac parameter files
+identical to the commit, pd_3v3 errors reproduced. **ACCEPTED**; the split changes no deterministic result.
+
+Merged in order: g2-input-pad 98cbd21c (4594f724), l2-input-pad 76aaa1ec (ca85fc73, pad part + s2d_slot 150 x 140),
+g1-test-decks f719affa (ca2fadce). g2-slot held until it applies the slot_modes patch (3802dea2). Open: R1..R4 body
+fix (owner), then `--model design` rerun and removal of the *bodytie models; tb_pd op aid (g1-test-decks 60aa58e0).
