@@ -252,9 +252,9 @@ from the control row: one more net there).
 | question | answer | consequence |
 | --- | --- | --- |
 | 1, bandgap legs | "(a) move the legs" | PB0..2 / PBV go in the `bias_dist_pd` cell (own array, end dummies); `s16_bg`'s `pmos_bg_mirror` holds PA / PB only, `pmos_bg_cascodes` PBC / PAC only; `pmos_bg_leg_cascodes` goes away; five nets between `s16_core` and `s16_bg` disappear |
-| 2, OA mirror | "split with the two arrays abutted" | `pmos_oa_core_mirror` (P0, P2, P8) and `pmos_dist_oa_mirror` (PO0..2) as two arrays, abutted; the cascodes split as well, so P8C leaves the row with POC0..2 (l1-pmos-arrays' `pmos_oa_cascodes`, 5f96ffe0); proposal: P8C a single transistor like P0C / P2C (l2-slot) |
+| 2, OA mirror | "split with the two arrays abutted" | `pmos_oa_core_mirror` (P0, P2, P8) and `pmos_dist_oa_mirror` (PO0..2) as two arrays, abutted; the cascodes split as well: P8C a single transistor `l2s_p_w8l1nf2` (l2-slot), `pmos_oa_cascodes` POC0..2 only (coordinator 717ddc1a) |
 | 3, cross-sheet copies | "separate cells side by side" | BT (`vcm_rb`) next to BP (`bias_tree_rb`), SF (`vref_s2d_rb`) next to NI (`bias_tree_rb`), separate cells |
-| 4, dummies | "go on the sheets" | the dummies listed below are added to the sheets (g2-slot's sheets), with the connections in the table, gate-line end dummies on the gate net (owner, 01:26); then each cell's LVS reference is the sheet alone |
+| 4, dummies | "go on the sheets" | the dummies listed below are added to the sheets (g2-slot's sheets), with the connections in the table, gate-line end dummies on the gate net (owner, 01:26), except the F row ends (DFLD, removed by the owner); then each cell's LVS reference is the sheet alone |
 | 5, supply pins on Metal5 | "the blocks should not go above metal 3, but supply routing can, just as long as there's space for WIR SIND PAPST with metal 4 shield underneath somewhere" | blocks: Metal1 to Metal3; slot-level supply routing may use Via3 to Metal5; `papst_text` keeps a place in the slot with a Metal4 shield under it (`aloisius_art` may still go) |
 
 The recommended options are those the frame list (section 8) already assumed, so the frames stay as they are,
@@ -289,7 +289,7 @@ sheets; until then each cell's LVS reference is "sheet + this list"):
 | `oa_core_pd` | M10 / M11 row ends (W 5, L 2) | D = S = `vres`, G = `vnc` | as now (DNPR) |
 | `oa_core_pd` | MCS / MCL row ends (W 1, L 17.5) | D = G = S = `vbr` | as now (DTRI) |
 | `bias_dist_pd` | PO and PB array row ends (4 / 4 um) | D = G = S = B = `vdd` | edge fingers |
-| `vref_s2d_rb` | F row ends (W 10, L 2) | D = S = `vdd`, G = `vbnc` | as now (DFLD) |
+| ~~`vref_s2d_rb`~~ | ~~F row ends (W 10, L 2)~~ | ~~D = S = `vdd`, G = `vbnc`~~ | removed: the owner dropped DFLD from `nfold_rb_slot` (coordinator ACCEPTANCE, migration acd6d4d5); not added to the sheet |
 
 **Sheet dummies drawn differently today** (phase 2 draws the sheet's): MDTN6 (W 2 L 6, gate `ni`) and MDT[0:1]
 (2 x W 10 L 4, gate `vbp`) are missing; MDTN7 = DNRB (same); MDPBN (W 8 L 4) is drawn as 2 x W 4; MDM[0:1]
@@ -425,8 +425,8 @@ unfinished PMOS counterpart in `3225e7f6`).
 | l1-nmos-arrays | `nfold_vref_rb` | vref_s2d_rb | F (finger row, end dummies), SF, SPD (strips) | finger row + strips |
 
 Single transistors placed by l2-slot at the stretto stage (update 2026-12-03 01:25, coordinator; owner): the devices of
-`pmos_slot_switches`, `oa_nsmall_slot`, `bg_nsmall_slot` (`s16_bg`), P0C / P2C and BNC, from the generic cells
-`l2s_n_w10l1`, `l2s_n_w1l1`, `l2s_n_w0p5l2`, `l2s_n_w1l15`, `l2s_p_w4l1`, `l2s_p_w2l1`, `l2s_p_w1l1`. The l1-pmos-arrays rows
+`pmos_slot_switches`, `oa_nsmall_slot`, `bg_nsmall_slot` (`s16_bg`), P0C / P2C / P8C and BNC, from the generic cells
+`l2s_n_w10l1`, `l2s_n_w1l1`, `l2s_n_w0p5l2`, `l2s_n_w1l15`, `l2s_p_w4l1`, `l2s_p_w8l1nf2`, `l2s_p_w2l1`, `l2s_p_w1l1`. The l1-pmos-arrays rows
 `pmos_oa_core_misc`, `pmos_dist_switches` (above) and `pmos_bg_startup` (`s16_bg`) are dropped. So 12 new cells remain
 (7 PMOS, 5 NMOS), against 15.
 
@@ -467,7 +467,7 @@ extents plus 14 units.
 | slot_16 | `l2s_do` | DO0, DO1, DO2, DO3, DO4, DO5, DO6, DO7, DO8, DO9, DO10, DO11 |  | 3117.5 -802.5 3202.5 622.5 | yes | existing, l2-slot |
 | slot_16 | `l2s_rbus` | RB0, RB1, RB2, RB3 |  | 2557.5 7.5 2627.5 472.5 | yes | existing, l2-slot (resistors) |
 | oa_core_pd | `pmos_oa_core_mirror` | P0, P2, P8 | row-end dummies 4/4 on vdd; P0's partner finger (off, vpg - vdd) | 437.5 -972.5 802.5 -867.5 | yes | new, l1-pmos-arrays |
-| oa_core_pd | `pmos_oa_cascodes` | P8C |  | 557.5 -852.5 642.5 -747.5 | yes | l1-pmos-arrays 5f96ffe0: P8C with POC0..2 of bias_dist_pd on one gate bar (spans two sheets, for the coordinator) |
+| oa_core_pd | `l2s_p_w8l1nf2` | P8C |  | 557.5 -852.5 642.5 -747.5 | yes | single transistor, l2-slot (stretto stage; decision 2, coordinator 717ddc1a) |
 | oa_core_pd | `l2s_p_w1l1` | P0C |  | 437.5 -852.5 522.5 -747.5 | yes | single transistor, l2-slot (stretto stage) |
 | oa_core_pd | `l2s_p_w2l1` | P2C |  | 717.5 -852.5 802.5 -747.5 | yes | single transistor, l2-slot (stretto stage) |
 | oa_core_pd | `l2s_su_oa` | MS1A, MS1B |  | 1097.5 -1012.5 1182.5 -827.5 | yes | existing, l2-slot (relaid: side by side, gates abutted) |
@@ -489,7 +489,7 @@ extents plus 14 units.
 | bg_core_pd | `pnp8` | Q1, Q2 |  | 727.5 -252.5 992.5 -147.5 | yes | existing, passives (PNP, not a MOSFET) |
 | bg_core_pd | `bg_res` | RC[0:8], R1A[0:31], R1B[0:28], R0[0:2] | end stripes on vss | 552.5 -912.5 1432.5 -267.5 | **no**: the rectangle also holds NA, PA, PAC, SPG | existing, passives (resistors) |
 | bias_dist_pd | `pmos_dist_oa_mirror` | PO0, PO1, PO2 | row-end dummies 4/4 on vdd | 357.5 -932.5 1402.5 -827.5 | **no**: the rectangle also holds PB0, PB1 | new, l1-pmos-arrays |
-| bias_dist_pd | `pmos_oa_cascodes` | POC0, POC1, POC2 |  | 357.5 -812.5 1402.5 -707.5 | **no**: the rectangle also holds PBC0, PBC1 | l1-pmos-arrays 5f96ffe0 (with P8C of oa_core_pd; was planned as pmos_dist_oa_cascodes) |
+| bias_dist_pd | `pmos_oa_cascodes` | POC0, POC1, POC2 |  | 357.5 -812.5 1402.5 -707.5 | **no**: the rectangle also holds PBC0, PBC1 | l1-pmos-arrays, POC0..2 only (P8C out, decision 2; coordinator 717ddc1a) |
 | bias_dist_pd | `pmos_dist_bg_mirror` | PB0, PB1, PB2, PBV | row-end dummies on vdd | 557.5 -932.5 1882.5 -827.5 | **no**: the rectangle also holds PO1, PO2 | new, l1-pmos-arrays (decision 1 a) |
 | bias_dist_pd | `pmos_dist_bg_cascodes` | PBC0, PBC1, PBC2, PBCV |  | 557.5 -812.5 1882.5 -707.5 | **no**: the rectangle also holds POC1, POC2 | new, l1-pmos-arrays (PBC0..2 + PBCV; two gate nets) |
 | bias_dist_pd | `l2s_p_w4l1` | PS0 |  | 357.5 -692.5 442.5 -587.5 | yes | single transistor, l2-slot (stretto stage) |
@@ -536,12 +536,9 @@ MS1A / MS1B stay in `l2s_su_oa` (`oa_core_pd`) and `l2s_su_bg` (`bg_core_pd`), a
 This removes four of the old non-adjacent cases (`pmos_dist_switches`, `pmos_oa_core_misc`, `oa_nsmall_slot`,
 `pmos_bg_startup`).
 
-**`pmos_oa_cascodes` spans two sheets (flag, no change).** l1-pmos-arrays' 5f96ffe0 put P8C (`oa_core_pd`) on one
-gate bar with POC0..2 (`bias_dist_pd`); section 7.4 had planned them as `pmos_oa_core_cascodes` and
-`pmos_dist_oa_cascodes`. The frames show the cell as drawn, so its frame appears on both sheets. The coordinator
-(01:29): this is the same question as `pmos_oa_mirror` (P0 / P2 / P8 with PO0..2), i.e. decision 2 (OA mirror and
-cascodes split per sheet or shared), which is still with the owner. "One primitive per sheet" was the coordinator's
-frame constraint, not an owner rule. Nothing changes until the owner decides.
+**`pmos_oa_cascodes`, resolved.** The owner chose decision 2 (split). The coordinator (migration 717ddc1a) accepted
+l2-slot's proposal: P8C (W 8 L 1 nf 2) becomes a single transistor `l2s_p_w8l1nf2` placed by l2-slot at the stretto
+stage, and `pmos_oa_cascodes` keeps POC0..2 (l1-pmos-arrays).
 
 **Owner (via the coordinator, 01:26): end dummies on gate lines take the gate net (compactness first).** The dummy
 entries above that say "on vdd" / "on vss" for a gate line (mirror rows, `oa_npair_slot`, `oa_triode_slot`, F) follow

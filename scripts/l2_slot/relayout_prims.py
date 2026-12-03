@@ -351,12 +351,17 @@ def simple_mos(cell, pol, w, l, d, gnet, snet, bulk, nf=1, name="M0"):
     sc = [c for c, k in zip(f["sd_c"], f["kind"]) if k == "s"]
     dc = [c for c, k in zip(f["sd_c"], f["kind"]) if k == "d"]
     pins = []
+    # one Metal2 bar per net at mid-width; with more than one finger a net's bar spans the other net's column, so the
+    # source bar runs 0.4 um below and the drain bar 0.4 um above the middle (single-finger cells keep y = w / 2)
+    multi = len(sc) > 1 or len(dc) > 1
+    if multi and w < 1.2:
+        raise ValueError(f"{cell}: finger width {w} too narrow for separate source / drain bars")
     for (net, cols, edge) in ((snet, sc, "W"), (d, dc, "E")):
         if net == bulk:                     # a source on the bulk net goes down to the tap strip
             for c in cols:
                 g.box("m1", c - 0.19, ytap, c + 0.19, 0.0)
             continue
-        y = round(w / 2, 3)
+        y = round(w / 2 + ((-0.4 if edge == "W" else 0.4) if multi else 0.0), 3)
         for c in cols:
             g.via_at(c, y, m1=False, m2=False)
         g.box("m2", min(cols) - 0.19, y - 0.19, max(cols) + 0.19, y + 0.19)
@@ -484,7 +489,9 @@ def bg_nsmall_slot():
 GENERIC = {"l2s_n_w10l1": ("n", 10.0, 1.0), "l2s_n_w1l1": ("n", 1.0, 1.0), "l2s_n_w0p5l2": ("n", 0.5, 2.0),
            "l2s_p_w4l1": ("p", 4.0, 1.0), "l2s_p_w1l1": ("p", 1.0, 1.0),
            "l2s_p_w2l1": ("p", 2.0, 1.0),   # P2C (oa_core_pd), broken out of pmos_oa_cascodes by l1-pmos-arrays
-           "l2s_n_w1l15": ("n", 1.0, 15.0)}   # BNC (bias_tree_rb), taken out of nfold_rb_slot by l1-nmos-arrays
+           "l2s_n_w1l15": ("n", 1.0, 15.0),   # BNC (bias_tree_rb), taken out of nfold_rb_slot by l1-nmos-arrays
+           "l2s_p_w8l1nf2": ("p", 8.0, 1.0, 2)}   # P8C (oa_core_pd): out of pmos_oa_cascodes (decision 2, coordinator
+# 717ddc1a). Entries: (polarity, total W as on the sheet, L[, nf]); each finger is W / nf wide.
 # break-up groups: (polarity, [(sheet device, generic cell)], what they replace). The owner (2026-12-03):
 # pmos_slot_switches is broken up; its seven devices sit on three sheets, so they are grouped by destination
 # (bias_dist_pd output switches, bias_dist_pd select), and SVPG (oa_core_pd, beside l2s_su_oa) and SPG (bg_core_pd /
@@ -501,9 +508,11 @@ GROUPS = {
 
 
 def generic(cell):
-    pol, w, l = GENERIC[cell]
+    pol, w, l, *rest = GENERIC[cell]
+    nf = rest[0] if rest else 1
     bulk = "vss" if pol == "n" else "vdd"
-    return build_simple(cell, pol, w, l, "d", "g", "s", bulk, ["d", "g", "s", bulk], ("g", "d"), None, name="M0")
+    return build_simple(cell, pol, round(w / nf, 3), l, "d", "g", "s", bulk, ["d", "g", "s", bulk], ("g", "d"), None,
+                        nf=nf, name="M0")
 
 
 def group_preview(group):

@@ -28,7 +28,7 @@ FRAMES = {
     # the planned l1-pmos-arrays cells pmos_dist_switches, pmos_oa_core_misc and pmos_bg_startup are dropped.
     "oa_core_pd": [
         ("pmos_oa_core_mirror", ["P0", "P2", "P8"], "row-end dummies 4/4 on vdd; P0's partner finger (off, vpg - vdd)", "new, l1-pmos-arrays"),
-        ("pmos_oa_cascodes", ["P8C"], "", "l1-pmos-arrays 5f96ffe0: P8C with POC0..2 of bias_dist_pd on one gate bar (spans two sheets, for the coordinator)"),
+        ("l2s_p_w8l1nf2", ["P8C"], "", "single transistor, l2-slot (stretto stage; decision 2, coordinator 717ddc1a)"),
         ("l2s_p_w1l1", ["P0C"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_p_w2l1", ["P2C"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_su_oa", ["MS1A", "MS1B"], "", "existing, l2-slot (relaid: side by side, gates abutted)"),
@@ -41,7 +41,7 @@ FRAMES = {
         ("l2s_n_w0p5l2", ["MS3"], "", "single transistor, l2-slot (stretto stage)")],
     "bias_dist_pd": [
         ("pmos_dist_oa_mirror", ["PO0", "PO1", "PO2"], "row-end dummies 4/4 on vdd", "new, l1-pmos-arrays"),
-        ("pmos_oa_cascodes", ["POC0", "POC1", "POC2"], "", "l1-pmos-arrays 5f96ffe0 (with P8C of oa_core_pd; was planned as pmos_dist_oa_cascodes)"),
+        ("pmos_oa_cascodes", ["POC0", "POC1", "POC2"], "", "l1-pmos-arrays, POC0..2 only (P8C out, decision 2; coordinator 717ddc1a)"),
         ("pmos_dist_bg_mirror", ["PB0", "PB1", "PB2", "PBV"], "row-end dummies on vdd", "new, l1-pmos-arrays (decision 1 a)"),
         ("pmos_dist_bg_cascodes", ["PBC0", "PBC1", "PBC2", "PBCV"], "", "new, l1-pmos-arrays (PBC0..2 + PBCV; two gate nets)"),
         ("l2s_p_w4l1", ["PS0"], "", "single transistor, l2-slot (stretto stage)"),
