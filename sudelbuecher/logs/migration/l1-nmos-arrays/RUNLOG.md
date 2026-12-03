@@ -205,3 +205,60 @@ islands.
   pass (69808bb).
 
 `l2-slot` and the coordinator told; the dummies are now W 40 in total, all `vss`.
+
+## 2026-12-02 18:21 to 2026-12-03 01:10: transistors rotated, gates connected by abutment (nine cells)
+
+Owner, 18:21: "rotate the transistors to allow abutment of the gates. use bg_npair_slot.gds as example", then
+"rotate bg_npair_slot.gds and show me the results before you work on other blocks."
+- 18:23: `bg_npair_slot_r90`, the vertical stack turned by 90 degrees, shown next to the stack.
+- Owner's question, answered: abutted gates (one poly line through several COMP islands, islands at least 0.36 um
+  apart, `DF.3a_MV`) are legal in gf180mcuD.
+
+Coordinator, 00:52: `docs/launch/PRIMITIVE_RELAYOUT_TASK.md` (migration 46ba5808, owner remarks per cell). This
+session re-lays out nine cells. Device content stays (devices, W, L, total nf, nets); each cell must pass the four
+checks and one negative test (the reference with one device W x 0.75 must not match). Per cell: size before and
+after, a picture. Rule 0 (c9dde1c4): only these nine cells; `bg_nsmall_slot`, `nsw_rb_slot`, `oa_nsmall_slot` go
+to `l2-slot`.
+
+New builder `scripts/primitives/nmos/line_array.py`:
+- Devices that share a gate net sit on ONE horizontal poly line through their COMP islands, 0.40 um apart.
+- Gate contacts at both ends of the line.
+- Sources below and drains above go to Metal2 buses; alternate lines are flipped.
+- `vss` ring and east straps as before.
+`run_nmos.py` additions:
+- the negative test;
+- legible renders: few layers, Poly2 red, COMP green, Metal1 blue, Metal2 pink, contacts white, vias yellow;
+  the whole cell plus a zoom on the first gate abutment.
+The `r90` trial is removed.
+
+| Cell | Before (um) | After (um) | Commit |
+| --- | --- | --- | --- |
+| `bg_npair_slot` | 39.04 x 33.31 | 37.20 x 18.24 | 878fa926 |
+| `oa_triode_slot` | 113.62 x 7.53 | 13.20 x 24.16 | 49df2047 |
+| `oa_npair_slot` | 93.38 x 12.43 | 66.74 x 25.46 | 6d6f83b7 |
+| `nmirror_rb_slot` | 79.78 x 8.63 | 22.00 x 13.56 | 3356ac1e |
+| `nmirror_bd_slot` | 71.02 x 8.03 | 23.80 x 12.66 | e7527dc5 |
+| `nfold_rb_slot` | 36.94 x 17.43 | 47.38 x 27.02 | 034c28db |
+| `ncasc_d2s_pad` | 42.92 x 16.73 | 56.30 x 23.00 | bdacf5f1 |
+| `ncasc_s2d_pad` | 23.24 x 22.83 | 47.38 x 21.00 | 687f73b0 |
+| `nab_d2s_pad` | 25.46 x 23.18 | 35.86 x 19.90 | 8d0785d9 |
+
+All nine pass. Read from the logs:
+- PDK KLayout DRC: `DRC RESULT: SUCCESS (0 violations)`, 743 rules.
+- PDK KLayout LVS: `Congratulations! Netlists match.`
+- Magic DRC: `COUNT: 0`.
+- netgen: `Circuits match uniquely.`
+- Every negative test fails to match, as it should.
+
+Departures, reported to the coordinator:
+- **End dummies:** a dummy on a gate line takes the line's gate net (D = S = `vss`), so in seven cells its gate is
+  no longer `vss` (or `vres` / `vbr`), and its W follows the island width. The alternative, a dummy on its own
+  poly segment with G = `vss`, is offered.
+- **`nfold_rb_slot`, rearranged** as the owner asked:
+  - F (40/2, nf 4) as four 10 um islands on one `vbnc` line;
+  - BNC (1/15) on a second `vbnc` line;
+  - the end dummies DFLD (on no sheet) removed.
+
+Owner, 01:00, after the `bg_npair_slot` picture: "Much better."
+Docs: PRIMITIVES.md regenerated, SUMMARY.md and `macros/nmos_primitives/verification/RELAYOUT.md` updated (389ce580).
+The pad blocks (`l2-input-pad`, `l2-output-pad`) rebuild once the coordinator accepts.
