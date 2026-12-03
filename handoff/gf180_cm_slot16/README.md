@@ -54,7 +54,18 @@ written by `scripts/harness/make_readme_table.py`.
 `LICENSE` is not made here; the delivery repository keeps its own (identical to `LICENSE` of the design repository,
 `cmp`, 2026-12-01).
 
-## What is verified (harness run 7, 2026-12-02; logs on the fork's `chipalooza_logs`, folder `run-20261202T1054Z`)
+## What is verified for this package (2026-12-03, no harness run yet)
+
+| Check | Result |
+| --- | --- |
+| slot (`check_slot16.py`, run by `build_handoff.py`) | top cell `slot_16`, 1274.27 x 412.71 um; 63 labels = source; XOR 0 against the source slot; art and shield "absent, not checked" |
+| pad views | Magic round trip XOR 0; no 36/10 boxes; Magic/netgen LVS of each view against its spice: Circuits match uniquely (output pad with the PDK standard-cell netlist) |
+| pin names | all 7 input-pad pins and 6 output-pad pins have their `s16_an_<k>_<pin>` label in the slot; the 50 frame pins shared with Tim's 1 Dec wrapper have slot metal under the wrapper's label |
+
+Not yet: a harness build with this package (pad placement, the input pad's pins reached by the slot's Metal2 in the
+chip GDS, extraction).
+
+## What was verified with the earlier wide-pad package (harness run 7, 2026-12-02; logs on the fork's `chipalooza_logs`, folder `run-20261202T1054Z`)
 
 | Check | Result |
 | --- | --- |
@@ -76,6 +87,10 @@ written by `scripts/harness/make_readme_table.py`.
 
 See `docs/OPERATING_LIMITS.md` of the design repository (same branch); the summary:
 
+- **Power sequencing, a hard limit** (owner 2026-12-03: no keepers on the slot's 5 V level shifters): switch on with
+  `enable` = 0, slot `vdd_3v3` before `vdd_5v0`; switch off with `enable` = 0 first, then `vdd_5v0` before `vdd_3v3`.
+  `vdd_3v3` off with `vdd_5v0` on can draw up to 4.1 mA (-40 C), and the slot may come up on
+  (`docs/migration/g2-slot/SUMMARY.md` section 8).
 - Pad ring `DVDD`/`DVSS`: 3.0 to 5.5 V (nominal 5.0 V, may be run at 3.3 V). Pad `VDD`/`VSS`: 3.3 V. Slot: `vdd_5v0`
   (the ring behind the slot's power gate) for all analog, `vdd_3v3` for logic; digital levels 3.3 V.
 - Pad pins `s16_an[0]`, `s16_an[1]`: keep them within the ring (DVSS - 0.3 V to DVDD + 0.3 V). Driven 0.5 V outside,
