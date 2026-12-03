@@ -1,2 +1,2 @@
 python3 scripts/acceptance/run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml --model ideal
-started 2026-12-02T08:59:54+00:00, CACE exit code 0
+started 2026-12-03T12:19:20+00:00, CACE exit code 0

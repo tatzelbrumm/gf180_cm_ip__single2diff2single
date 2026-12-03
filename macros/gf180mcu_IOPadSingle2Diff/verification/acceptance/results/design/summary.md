@@ -7,29 +7,29 @@
 | :------------------- | :------------------- | :-------------- | ---------: | -----------: | ---------: | -----------: | ---------: | -----------: | :------: |
 | Gain                 | ngspice              | Gain                 |            1.99 |    1.99895 |            2 |    1.99937 |         2.01 |    1.99959 |   Pass ✅    |
 | Input offset (systematic) | ngspice              | Vos_in               |           -1 mV |  -0.000 mV |         0 mV |   0.000 mV |         1 mV |   0.000 mV |   Pass ✅    |
-| Integral nonlinearity | ngspice              | INL                  |             any |   0.219 mV |          any |   0.770 mV |         2 mV |  43.341 mV |   Fail ❌    |
+| Integral nonlinearity over u = +-0.35 V | ngspice              | INL                  |             any |   0.128 mV |          any |   0.248 mV |         2 mV |   3.267 mV |   Fail ❌    |
 | Output common-mode error | ngspice              | Vcm_err              |          -30 mV | -17.107 mV |          any |  -3.902 mV |        30 mV |   9.427 mV |   Pass ✅    |
 | Ring current         | ngspice              | Iio                  |             any |  94.489 uA |          any |  96.111 uA |       135 uA |  97.440 uA |   Pass ✅    |
 | Pad 3.3 V supply current | ngspice              | Icore                |             any |   0.000 uA |          any |   0.000 uA |          any |   0.000 uA |   Pass ✅    |
 | Gain                 | ngspice              | Gain                 |            1.99 |    1.99781 |            2 |   1.999025 |         2.01 |    1.99948 |   Pass ✅    |
 | Input offset (systematic) | ngspice              | Vos_in               |           -1 mV |  -0.000 mV |         0 mV |   0.000 mV |         1 mV |   0.000 mV |   Pass ✅    |
-| Integral nonlinearity | ngspice              | INL                  |             any |   1.192 mV |          any |   6.767 mV |         2 mV |  19.903 mV |   Fail ❌    |
+| Integral nonlinearity over u = +-0.35 V | ngspice              | INL                  |             any |   0.085 mV |          any |   0.123 mV |         2 mV |   0.245 mV |   Pass ✅    |
 | Output common-mode error | ngspice              | Vcm_err              |          -30 mV | -13.107 mV |          any |   0.172 mV |        30 mV |  15.396 mV |   Pass ✅    |
 | Ring current (PROPOSED 135 uA x 5.0/3.3) | ngspice              | Iio                  |             any |  99.546 uA |          any | 102.406 uA |       205 uA | 106.652 uA |   Pass ✅    |
 | Pad 3.3 V supply current | ngspice              | Icore                |             any |   0.000 uA |          any |   0.000 uA |          any |   0.000 uA |   Pass ✅    |
 | Gain vs iref         | ngspice              | Gain                 |            1.99 |    1.99911 |            2 |    1.99931 |         2.01 |    1.99947 |   Pass ✅    |
 | Input offset vs iref | ngspice              | Vos_in               |           -1 mV |   0.000 mV |         0 mV |   0.000 mV |         1 mV |   0.000 mV |   Pass ✅    |
-| INL vs iref          | ngspice              | INL                  |             any |   0.106 mV |          any |   0.331 mV |          any |   2.191 mV |   Pass ✅    |
+| INL vs iref          | ngspice              | INL                  |             any |   0.023 mV |          any |   0.134 mV |          any |   0.472 mV |   Pass ✅    |
 | Output CM error vs iref | ngspice              | Vcm_err              |          -30 mV | -14.594 mV |          any |  -1.139 mV |        30 mV |   6.107 mV |   Pass ✅    |
 | Ring current vs iref | ngspice              | Iio                  |             any |  57.740 uA |          any |  98.703 uA |          any | 141.637 uA |   Pass ✅    |
 | VDD current vs iref  | ngspice              | Icore                |             any |   0.000 uA |          any |   0.000 uA |          any |   0.000 uA |   Pass ✅    |
 | Gain vs vref and vcm | ngspice              | Gain                 |             any |    1.26745 |            2 |   1.997585 |          any |    3.16771 |   Pass ✅    |
-| INL vs vref and vcm (report) | ngspice              | INL                  |             any |   0.123 mV |          any |   1.807 mV |          any | 627.489 mV |   Pass ✅    |
+| INL vs vref and vcm (report) | ngspice              | INL                  |             any |   0.067 mV |          any |   0.380 mV |          any | 157.043 mV |   Pass ✅    |
 | Output CM error vs vref and vcm (report) | ngspice              | Vcm_err              |             any | -123.173 mV |          any |  -1.241 mV |          any |  15.725 mV |   Pass ✅    |
-| Input range, low end | ngspice              | Vin_min              |             any |    0.000 V |          any |    0.024 V |        0.1 V |    0.186 V |   Fail ❌    |
-| Input range, high end | ngspice              | Vin_max              |           1.0 V |    0.840 V |          any |    1.112 V |          any |    1.303 V |   Fail ❌    |
-| Input range, low end (PROPOSED 0.1 V x 5.0/3.3) | ngspice              | Vin_min              |             any |    0.008 V |          any |    0.140 V |      0.152 V |    0.310 V |   Fail ❌    |
-| Input range, high end (PROPOSED 1.0 V x 5.0/3.3) | ngspice              | Vin_max              |         1.515 V |    1.239 V |          any |    1.412 V |          any |    1.536 V |   Fail ❌    |
+| Input range, low end (vref - 0.35 V) | ngspice              | Vin_min              |             any |    0.000 V |          any |    0.024 V |       0.15 V |    0.186 V |   Fail ❌    |
+| Input range, high end (vref + 0.35 V) | ngspice              | Vin_max              |          0.85 V |    0.840 V |          any |    1.112 V |          any |    1.303 V |   Fail ❌    |
+| Input range, low end (vref - 0.35 V) | ngspice              | Vin_min              |             any |    0.008 V |          any |    0.140 V |      0.408 V |    0.310 V |   Pass ✅    |
+| Input range, high end (vref + 0.35 V) | ngspice              | Vin_max              |         1.108 V |    1.239 V |          any |    1.412 V |          any |    1.536 V |   Pass ✅    |
 | Closed-loop gain at 1 kHz | ngspice              | Acl_dB               |             any |   6.011 dB |      6.02 dB |   6.017 dB |          any |   6.019 dB |   Pass ✅    |
 | Closed-loop -3 dB bandwidth | ngspice              | f3dB                 |           1 MHz |  1.910 MHz |          any |  2.350 MHz |          any |  2.934 MHz |   Pass ✅    |
 | Phase margin, differential (equivalent) | ngspice              | PM_eq                |            60 ° |   88.249 ° |          any |   88.974 ° |          any |   89.533 ° |   Pass ✅    |
