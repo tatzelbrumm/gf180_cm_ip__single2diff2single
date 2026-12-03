@@ -322,3 +322,8 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 
 - ec2bfa47: migration merged in (b91ae85e), lu_check.py identical to migration, GDS unchanged. My lu_block rerun reproduces lu_block.txt: block LU.3 12.78 / LU.4 9.53 um, 4851 um2 under Latchup_MK (IO rules).
 - Merged into migration 6bc0bb6a, acceptance 5a6ae56f. Open: typical / stress / I_Q decks on the extracted pad; DVSS-vs-VSS difference between the 2 Dec and 3 Dec extractions to be explained.
+
+### 2026-12-03 06:15 UTC — floating 36/10 boxes in the pad cells
+
+- l2-output-pad: fail-safe bd14eb6c came from a singular OP (8 floating Metal2 islands); fix d709fde2 ties them via 1 TOhm in the wrapper; case C I(DVDD) 534.63 uA = 2 Dec. bd14eb6c marked superseded (migration a67090a5). Decks rerunning.
+- g1-pad-devices: the boxes are orphan 36/10 digital-pin boxes left by gut_pad.py (bi_24t: 8, in_c: 3), in all pad forms and in the harness view. Told to prepare removal in make_pad_layouts.py with XOR proof (only 36/10 differs); merge held for a quiet point (l2-input-pad building, l2-output-pad decks, h-harness owns the harness view).
