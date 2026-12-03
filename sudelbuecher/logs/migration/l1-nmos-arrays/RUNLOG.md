@@ -399,3 +399,32 @@ Latch-up (`lu_check.py`, on the double-ring and on the single-ring GDS files):
   two.
 
 Pushed 89ed17e7; table in `macros/nmos_primitives/verification/RING.md`. Reported to the coordinator.
+
+## 2026-12-03, about 01:57 to 02:20: P+ tap strips in the four sink cells
+
+Owner decision "tap strip", relayed by the coordinator: add a P+ substrate tap strip inside `nsink_d2s_pad`,
+`nsink_s2d_pad`, `nsink_s2d_narrow` and `nsink_s2d_el`, between the grid rows. Targets: LU.3 within 15 um with
+margin and LU.7 >= 3 % with the single ring.
+
+New `mos_array.py` option `taps_after`:
+- a 0.38 um P+ strip with one contact row, 0.6 um from the rows on both sides, so 0.98 um of height per strip;
+- joined to the west ring; the east end stops 0.26 um short of the Metal1 straps;
+- the strip contacts start 0.3 um inside the strip, clear of the ring's contact column.
+
+I evaluated the options with `lu_check.py` as a library and chose symmetric placements with the fewest strips that
+give LU.7 >= 3.25 %. LU.3 and LU.7, before -> after:
+
+| Cell | Strips after rows | Size (um) | LU.3 (um) | LU.7 |
+| --- | --- | --- | --- | --- |
+| `nsink_d2s_pad` | 0 | 58.46 x 27.89 | 12.63 -> 5.93 | 2.6 -> 3.4 % |
+| `nsink_s2d_pad` | 0, 1 | 62.18 x 40.57 | 18.47 -> 6.32 | 2.3 -> 3.7 % |
+| `nsink_s2d_narrow` | 0, 1, 3, 4 | 41.66 x 68.18 | 19.82 -> 9.52 | 1.9 -> 3.3 % |
+| `nsink_s2d_el` | 0, 1, 3, 4, 6, 7 | 33.86 x 98.49 | 15.00 -> 9.52 | 1.8 -> 3.3 % |
+
+All four pass the four checks and the negative test (b38a9b66). Pin shifts (W pins in x unchanged, E pins -0.92 um
+against the double ring; y +0.98 um per strip below a row) are in `RING.md`, and were sent to the coordinator for
+l2-input-pad and l2-output-pad.
+
+Slip: one edit script ran in an unquoted heredoc, so the shell tried to run the backtick-quoted names as commands
+(all failed with "not found"). I checked the diffs: the documents were right, and the one missed edit (doc
+generator) was redone with a quoted heredoc.
