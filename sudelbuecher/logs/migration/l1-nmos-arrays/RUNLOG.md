@@ -446,3 +446,40 @@ Layout:
 
 All checks and the negative test pass (6a567e6a); lu_check LU.3 1.97 um, LU.7 7.4 %. MDTN6 and MDTN7 merge in
 LVS (same terminals). `nmirror_rb_slot` is retired once the coordinator accepts.
+
+## 2026-12-03, about 02:13 to 02:45: one S/D channel for facing rows; nmirror_rb_slot retired
+
+Coordinator, owner remark on `nsink_s2d_pad`: "the wires between the top rows look redundant". Rows 1 and 2 had a
+5-track channel each, with the same nets, back to back. Task: one channel for facing rows, in the four sink cells
+and in every other cell with back-to-back channels of the same nets; LU.3 / LU.7 must still pass.
+
+`mos_array.py` `share_sd` (default on):
+- **Track order:** where a terminal of the lower row and one of the upper row are closer in x than a via land plus
+  the Metal1 space, the lower row's net goes below the upper row's. The shortest-stub valid order is used.
+- **Split ring net:** where no order exists (`nsink_s2d_pad`), the ring net gets a bottom and a top track.
+- **Tap strip:** a strip in a merged channel is the `vss` track. P+ COMP continuous, Metal1 broken at crossing
+  stubs, no contact under a via, a via from each Metal1 piece to the `vss` bus.
+- **Strip placement:** chosen again for the lowest height with LU.7 of about 3.25 %.
+- **Regression:** with sharing off, all 23 cells are XOR 0 against HEAD.
+
+The eight cells with facing channels get lower:
+
+| Cell | Height (um) | LU.3 (um) | LU.7 |
+| --- | --- | --- | --- |
+| `nsink_d2s_pad` | 27.89 -> 24.91 | 7.12 | 3.2 % |
+| `nsink_s2d_pad` | 40.57 -> 35.79 | 6.32 | 3.4 % |
+| `nsink_s2d_narrow` | 68.18 -> 64.10 | 5.43 | 3.5 % |
+| `nsink_s2d_el` | 98.49 -> 88.45 | 8.48 | 3.2 % |
+| `nmirror_tree_pad` | 28.26 -> 27.16 | | |
+| `nmirror_tree_s2d_pad` | 25.71 -> 22.61 | | |
+| `nen_s2d_pad` | 15.61 -> 14.51 | | |
+| `nmisc_d2s_pad` | 25.41 -> 24.31 | | |
+
+The last three are also 0.78 um narrower, because fewer nets need straps. All 23 cells pass the four checks and
+the negative test; the other 15 are XOR 0. Pins: `macros/nmos_primitives/verification/MERGED_PINS.txt`.
+
+The coordinator accepted `nmirror_tree_rb` (6a567e6a). `nmirror_rb_slot` is out of the generator; its files are
+kept, with a note in `macros/nmos_primitives/RETIRED.md`. Pushed 20604d0c.
+
+The hook asked twice to commit while `run_nmos.py all` was rewriting the files. I waited for the run to finish (a
+Monitor on its result file) and committed after all checks.

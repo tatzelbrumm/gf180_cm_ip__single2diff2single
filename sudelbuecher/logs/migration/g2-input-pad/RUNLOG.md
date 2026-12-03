@@ -118,3 +118,16 @@ Design branch: `claude/g2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   check_xschem.log), negative test n1 -> n9 fails with 2 differences. PNGs xschem_drawn/*.png. Committed d2d92dc.
   Not touched: testbenches/xschem/*_tb_dc.sch and verification/cace/templates/*_tb_input.sch (stale October files,
   already listed in SUMMARY open problem 6) place the top symbol, whose pins changed.
+
+## 2026-12-03
+
+- Coordinator (owner, migration e14b7995): split the input pad per l2-input-pad SPLIT_PROPOSAL.md (d5a19fc7). Merged
+  migration (incl. the owner's hand edit e218eb73 of the top sheet; round trip still 8/8). Netlists: pad part
+  gf180mcu_IOPadSingle2Diff.spice (Xp, XA1 XA2 XF1 XF2, Rsub: not in the proposal, kept in the pad part), s2d_slot.spice,
+  s2d_sys.spice; unsplit moved to netlist/source/unsplit/. Sheets: pad part and s2d_sys drawn (draw_xschem.py),
+  s2d_slot derived from the drawn s2d_mpdda (split_sheets.py; bugs on the way: a loop variable shadowing the element
+  list; label-ended buses trimmed away; a bus piece ending on the new vss riser shorted x to vss -> buses merged).
+  Owner's top sheet kept in schematic/xschem_unsplit/. Checks (xschem_split/): 10/10 sheets, unsplit 1/1,
+  check_split.py --sheet: 89 devices, 59 nets, 0 mismatches (source and sheet); negative test 8 mismatches.
+  dc.py with s2d_sys as DUT = unsplit (gain 1.99653, INL 0.5444 mV). Sim scripts now include the unsplit netlist.
+  Deck --model design needs the DUT switch to s2d_sys (g1-test-decks). Committed 98cbd21c.

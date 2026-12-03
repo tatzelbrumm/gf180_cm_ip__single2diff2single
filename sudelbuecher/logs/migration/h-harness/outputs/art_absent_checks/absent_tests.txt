@@ -1,0 +1,61 @@
+== A: slot and source both 'noart'
+CHECK top        PASS  top cells ['slot_16'], bbox (0,0;1274.27,412.71)
+CHECK pins       PASS  63 labels in slot_16, 63 in source, missing [], extra []
+CHECK art        SKIP  papst_text: absent, not checked; aloisius_art: absent, not checked
+CHECK shield     SKIP  papst_text absent: shield not checked
+CHECK source     PASS  slot without the 0 block instance(s) [] vs source: XOR 0
+CHECK inside     PASS  no blocks
+CHECK papst_m45  SKIP  no blocks; art absent, not checked
+CHECK papst_m3   SKIP  no blocks; art absent, not checked
+CHECK aloisius   SKIP  no blocks; art absent, not checked
+CHECK upper      PASS  no blocks
+CHECK_SLOT16 ok
+rc=0
+== A: slot and source both 'nopapst'
+CHECK top        PASS  top cells ['slot_16'], bbox (0,0;1274.27,412.71)
+CHECK pins       PASS  63 labels in slot_16, 63 in source, missing [], extra []
+CHECK art        PASS  papst_text: absent, not checked; aloisius_art at 70,103.2: XOR 0, texts same
+CHECK shield     SKIP  papst_text absent: shield not checked
+CHECK source     PASS  slot without the 0 block instance(s) [] vs source: XOR 0
+CHECK inside     PASS  no blocks
+CHECK papst_m45  SKIP  no blocks; art absent, not checked
+CHECK papst_m3   SKIP  no blocks; art absent, not checked
+CHECK aloisius   PASS  no blocks
+CHECK upper      PASS  no blocks
+CHECK_SLOT16 ok
+rc=0
+== A: slot and source both 'noalois'
+CHECK top        PASS  top cells ['slot_16'], bbox (0,0;1274.27,412.71)
+CHECK pins       PASS  63 labels in slot_16, 63 in source, missing [], extra []
+CHECK art        PASS  papst_text at 232,187.7: XOR 0, texts same; aloisius_art: absent, not checked
+CHECK shield     PASS  Metal4 of slot_16 in the papst_text box: 16730.44 um2
+CHECK source     PASS  slot without the 0 block instance(s) [] vs source: XOR 0
+CHECK inside     PASS  no blocks
+CHECK papst_m45  PASS  no blocks
+CHECK papst_m3   PASS  no blocks
+CHECK aloisius   SKIP  no blocks; art absent, not checked
+CHECK upper      PASS  no blocks
+CHECK_SLOT16 ok
+rc=0
+== A: slot and source both 'noshield'
+CHECK top        PASS  top cells ['slot_16'], bbox (0,0;1274.27,412.71)
+CHECK pins       PASS  63 labels in slot_16, 63 in source, missing [], extra []
+CHECK art        PASS  papst_text at 232,187.7: XOR 0, texts same; aloisius_art at 70,103.2: XOR 0, texts same
+CHECK shield     SKIP  Metal4 of slot_16 in the papst_text box: 0.00 um2 (shield absent, not checked)
+CHECK source     PASS  slot without the 0 block instance(s) [] vs source: XOR 0
+CHECK inside     PASS  no blocks
+CHECK papst_m45  PASS  no blocks
+CHECK papst_m3   PASS  no blocks
+CHECK aloisius   PASS  no blocks
+CHECK upper      PASS  no blocks
+CHECK_SLOT16 ok
+rc=0
+== B: slot 'noart' vs source with art
+CHECK art        FAIL  papst_text: instances [] vs source [r0 *1 232,187.7]; aloisius_art: instances [] vs source [r0 *1 70,103.2]
+CHECK papst_m45  SKIP  no blocks; art absent, not checked
+CHECK papst_m3   SKIP  no blocks; art absent, not checked
+CHECK aloisius   SKIP  no blocks; art absent, not checked
+CHECK_SLOT16 FAIL
+== C: check_chip (run 8 final chip) against a package whose slot_16 has no art
+final papst_text absent from the package's slot_16: fill in its box not checked
+final aloisius_art absent from the package's slot_16: fill in its box not checked
