@@ -53,18 +53,39 @@ PALETTE = [((21, 0), "#4060ff", 1, True), ((0, 0), "#808080", 1, True), ((22, 0)
 
 
 def draw(gds, png, box=None, width=1800):
-    """PNG of a cell with PALETTE (no implants, no Dualgate), text labels on; box = zoom window in um"""
+    """PNG of a cell with PALETTE (no implants, no Dualgate); box = zoom window in um. The image is cropped to the
+    cell's bounding box (+3 %) or to the zoom window, its longer side `width` pixels, and carries the cell size (outline
+    on 0/0, else the bounding box) or the zoom window in a band above it (coordinator 2026-12-03). Text labels are drawn
+    by PIL in a sans font with a white outline, in their layer's colour (KLayout's own fonts are a fixed bitmap or an
+    outlined gothic, neither legible at this scale)."""
     import klayout.db as kdb
     import klayout.lay as klay
+    from PIL import Image, ImageDraw, ImageFont
     v = klay.LayoutView()
     v.set_config("background-color", "#ffffff")
     v.set_config("grid-visible", "false")
-    v.set_config("text-visible", "true")
+    v.set_config("text-visible", "false")
     v.load_layout(gds, True)
-    lb = (kdb.DBox(*box) if box else v.active_cellview().layout().top_cell().dbbox())
-    v.set_config("default-text-size", f"{max(0.3, max(lb.width(), lb.height()) / 30):.2f}")
+    ly = v.active_cellview().layout()
+    top = ly.top_cell()
+    full = top.dbbox()
+    if box:
+        tb = kdb.DBox(*box)
+        label = f"{top.name}, zoom window {tb.width():.2f} x {tb.height():.2f} um"
+    else:
+        m = 0.03 * max(full.width(), full.height())
+        tb = full.enlarged(kdb.DVector(m, m))
+        li = ly.find_layer(0, 0)
+        ob = top.dbbox_per_layer(li) if li is not None else full
+        ob = ob if not ob.empty() else full
+        label = f"{top.name}  {ob.width():.2f} x {ob.height():.2f} um"
+    if tb.width() >= tb.height():
+        wpx, hpx = width, max(160, round(width * tb.height() / tb.width()))
+    else:
+        wpx, hpx = max(160, round(width * tb.width() / tb.height())), width
     v.max_hier()
     v.clear_layers()
+    colours = {}
     for (ln, dt), col, dith, frame in PALETTE:
         lp = klay.LayerProperties()
         lp.source = f"{ln}/{dt}@1"
@@ -74,12 +95,35 @@ def draw(gds, png, box=None, width=1800):
         lp.width = 2 if frame else 1
         lp.transparent = True
         v.insert_layer(v.end_layers(), lp)
-    if box:
-        v.zoom_box(kdb.DBox(*box))
-    else:
-        v.zoom_fit()
-    bb = v.box()
-    v.save_image(png, width, max(200, int(width * bb.height() / max(bb.width(), 1e-9))))
+        colours[(ln, dt)] = col
+    v.save_image_with_options(png, wpx, hpx, 0, 0, 0, tb, False)
+    lay_im = Image.open(png).convert("RGB")
+    font = ImageFont.load_default(size=max(24, min(36, round(min(wpx, hpx) * 0.06))))
+    band = font.getbbox(label)[3] + 16                 # label band above the drawing: never covers the layout
+    im = Image.new("RGB", (lay_im.width, lay_im.height + band), "white")
+    im.paste(lay_im, (0, band))
+    d = ImageDraw.Draw(im)
+    d.text((10, 8), label, fill="black", font=font)
+    d.line([0, band - 1, im.width, band - 1], fill="#c0c0c0")
+    tfont = ImageFont.load_default(size=max(14, min(30, round(max(wpx, hpx) * 0.014))))
+    for li in ly.layer_indexes():
+        info = ly.get_info(li)
+        col = colours.get((info.layer, info.datatype), "#000000")
+        it = top.begin_shapes_rec(li)
+        while not it.at_end():
+            sh = it.shape()
+            if sh.is_text():
+                t = it.dtrans() * sh.dtext
+                x, y = t.trans.disp.x, t.trans.disp.y
+                if tb.left <= x <= tb.right and tb.bottom <= y <= tb.top:
+                    px = (x - tb.left) / tb.width() * wpx
+                    py = band + (tb.top - y) / tb.height() * hpx
+                    w = d.textbbox((0, 0), t.string, font=tfont)[2]
+                    px = min(max(2, px + 4), im.width - w - 4)
+                    d.text((px, py - 4), t.string, fill=col, font=tfont, anchor="ls", stroke_width=3,
+                           stroke_fill="white")
+            it.next()
+    im.save(png)
 
 
 def check_and_render(cell, neg_pair, zoom=None):
