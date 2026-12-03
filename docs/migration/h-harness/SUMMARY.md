@@ -175,11 +175,13 @@ This session adds no devices. The numbers are those of the sessions that own the
 
 ## Open problems
 
-- **`docs/OPERATING_LIMITS.md` is not updated [O].** Left at `migration`'s content (coordinator, 2026-12-03; my 1 Dec
-  rewrite is in `b288e392`). An update to `migration` `912d235b` needs: the slot and pads as layouts (rebuilt `slot_16`
-  of l2-slot `3f5dbfdc`, no art), the input pad split (75 um pad part `gf180mcu_IOPadSingle2Diff` + `s2d_slot`), the
-  output pad still 155 um (`absorb=4`, which Tim's harness does not take: owner's decision pending), the merged
-  test-deck results, and the open items with their status marks.
+- **Frame strips shorted the slot's pad nets: fixed [V].** Tim's frame has a 4 x 44.32 um Metal3 strip per analog pin
+  inside the slot's west edge (slot x 0.24 to 4.24 um). With slot_16 of `912d235b` they shorted the 7 input-pad and 6
+  output-pad nets (`outputs/testbuild_912d235b/`); l2-slot `775ceee1` keeps Metal3 / Via2 off them, and the rerun with
+  `ec6bbe15` shows all 13 pins reaching slot metal, no shared nets, strips clear (`outputs/testbuild_ec6bbe15/RESULTS.md`).
+- **`docs/OPERATING_LIMITS.md`:** rewritten 2026-12-03 for `migration` `ffecbeec` (power sequencing as a hard limit,
+  owner 11:35; layouts; input pad split; numbers marked [R] / [P] with their sources). Open there: the output pad split
+  and a harness build with the current package.
 - **`macros/gf180_cm_io/harness/gf180_cm_io/` (g1-pad-devices' views) is stale [V]:** regenerated with its own script on
   `912d235b` it differs only on 36/10 (the orphan boxes removed at the source in `36276de7`; XOR 1.31 um2 per input pad,
   2.93 um2 per output pad, labels identical). Not mine to change (`outputs/pins_wrapper_912d235b/`).

@@ -4,9 +4,9 @@ Built in `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/h-harness
 by `scripts/harness/build_handoff.py` (session `h-harness` of the gf180mcuD migration). It has the layout of the
 delivery repository `tatzelbrumm/gf180_cm_slot16` and replaces its content there (the owner pushes).
 
-**State (2026-12-03, harness update on `migration` @ `912d235b`; no harness run yet):** the rebuilt slot 16:
-`final/gds/slot_16.gds` is `macros/slot_16/layout/slot_16.gds` of the design repository (l2-slot `3f5dbfdc`, merged
-`df8a385c`: re-routed on the compacted `s2d_slot`, hierarchy after the sheets; no `papst_text` / `aloisius_art` art and no
+**State (2026-12-03, `migration` @ `ec6bbe15`):** the rebuilt slot 16:
+`final/gds/slot_16.gds` is `macros/slot_16/layout/slot_16.gds` of the design repository (l2-slot `775ceee1`, merged
+`a519931d`: re-routed on the compacted `s2d_slot`, Metal3 / Via2 kept off the frame's analog-pin strips, hierarchy after the sheets; no `papst_text` / `aloisius_art` art and no
 Metal4 shield, owner 2026-12-03), byte for byte. Pads: `gf180mcu_IOPadSingle2Diff` (input, `s16_an[0]`) is the 75 x 350 um
 pad part of the split (l2-input-pad `76aaa1ec`, `absorb=0`), seven core-edge pins `outn outp vref vbp vcm x y`; the slot
 labels them on Metal2 at slot x 0.12 um, inside the 0.24 um overlap with the pad (Tim's pad frame does not strap custom
@@ -41,7 +41,7 @@ written by `scripts/harness/make_readme_table.py`.
 <!-- PROVENANCE BEGIN -->
 | file here | sha256 (of the file here) | made from (repository @ commit, path) | how |
 |---|---|---|---|
-| `final/gds/slot_16.gds` | `0de89eba53b48a37058cab15c66b00197e9ef6100bf0c385f5bf2d37c191e54f` | `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `0c69f53`, `macros/slot_16/layout/slot_16.gds` | byte copy |
+| `final/gds/slot_16.gds` | `61886f87a6a01705762d2a4ac928b52822eb2ab4597d11ddcd920d403c8123ce` | `tatzelbrumm/gf180_cm_ip__single2diff2single` @ `bf99ede`, `macros/slot_16/layout/slot_16.gds` | byte copy |
 | `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.gds.gz` | `08e398f21c7dcb3f585c0db3f8d155d492bf23b4497a8ef09b7c7b451473b141` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views9/views_both/gds/gf180mcu_IOPadDiff2Single.gds` | gzip -9, mtime 0, no name |
 | `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.lef` | `089b4dc042aaf8b98bfd417da3684458d5bb6fb34ed30e19c8cc9cfe8a7d61e3` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views9/views_both/lef/gf180mcu_IOPadDiff2Single.lef` | byte copy |
 | `pads/gf180mcu_IOPadDiff2Single/gf180mcu_IOPadDiff2Single.spice` | `4c3952fe5e5dbbd47de615a8e4ae797211afbf54493289d91d4b2f4a81e6e5ca` | `(no git)` @ ``, `/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/9375162e-822e-5066-9d01-e88999f3cd03/scratchpad/views9/views_both/spice/gf180mcu_IOPadDiff2Single.spice` | header comment lines + .subckt gf180mcu_IOPadDiff2Single block |
@@ -54,7 +54,20 @@ written by `scripts/harness/make_readme_table.py`.
 `LICENSE` is not made here; the delivery repository keeps its own (identical to `LICENSE` of the design repository,
 `cmp`, 2026-12-01).
 
-## What is verified (harness run 7, 2026-12-02; logs on the fork's `chipalooza_logs`, folder `run-20261202T1054Z`)
+## What is verified for this package (2026-12-03, no harness run yet)
+
+| Check | Result |
+| --- | --- |
+| slot (`check_slot16.py`, run by `build_handoff.py`) | top cell `slot_16`, 1274.27 x 412.71 um; 63 labels = source; XOR 0 against the source slot; art and shield "absent, not checked" |
+| pad views | Magic round trip XOR 0; no 36/10 boxes; Magic/netgen LVS of each view against its spice: Circuits match uniquely (output pad with the PDK standard-cell netlist) |
+| pin names | all 7 input-pad pins and 6 output-pad pins have their `s16_an_<k>_<pin>` label in the slot; the 50 frame pins shared with Tim's 1 Dec wrapper have slot metal under the wrapper's label |
+
+Quick harness test build (2026-12-03, Tim's 1 Dec harness, up to `gds-prefill`; `outputs/testbuild_ec6bbe15/RESULTS.md`
+on `sudel_buecher`): pads placed without overlap; slot and pads XOR 0 in the chip; all 13 pad core pins reach slot metal;
+no two pins' nets share metal; the frame's analog-pin Metal3 strips touch no slot Metal3 (the short found with the
+previous slot, `testbuild_912d235b`, is gone). Extraction, LVS and DRC of the chip not run.
+
+## What was verified with the earlier wide-pad package (harness run 7, 2026-12-02; logs on the fork's `chipalooza_logs`, folder `run-20261202T1054Z`)
 
 | Check | Result |
 | --- | --- |
@@ -76,6 +89,10 @@ written by `scripts/harness/make_readme_table.py`.
 
 See `docs/OPERATING_LIMITS.md` of the design repository (same branch); the summary:
 
+- **Power sequencing, a hard limit** (owner 2026-12-03: no keepers on the slot's 5 V level shifters): switch on with
+  `enable` = 0, slot `vdd_3v3` before `vdd_5v0`; switch off with `enable` = 0 first, then `vdd_5v0` before `vdd_3v3`.
+  `vdd_3v3` off with `vdd_5v0` on can draw up to 4.1 mA (-40 C), and the slot may come up on
+  (decided text: g2-slot `2ef727b4`, `docs/migration/g2-slot/SUMMARY.md` section 8 and `INTERFACE.md` section 3).
 - Pad ring `DVDD`/`DVSS`: 3.0 to 5.5 V (nominal 5.0 V, may be run at 3.3 V). Pad `VDD`/`VSS`: 3.3 V. Slot: `vdd_5v0`
   (the ring behind the slot's power gate) for all analog, `vdd_3v3` for logic; digital levels 3.3 V.
 - Pad pins `s16_an[0]`, `s16_an[1]`: keep them within the ring (DVSS - 0.3 V to DVDD + 0.3 V). Driven 0.5 V outside,
