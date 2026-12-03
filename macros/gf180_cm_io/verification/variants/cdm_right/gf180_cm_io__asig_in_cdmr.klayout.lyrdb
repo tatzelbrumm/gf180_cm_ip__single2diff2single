@@ -3,7 +3,7 @@
  <description/>
  <original-file/>
  <generator>drc: script='/foss/pdks/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc'</generator>
- <top-cell>gf180_cm_io__asig_in</top-cell>
+ <top-cell>gf180_cm_io__asig_in_cdmr</top-cell>
  <tags>
  </tags>
  <categories>
@@ -4717,7 +4717,7 @@
  </categories>
  <cells>
   <cell>
-   <name>gf180_cm_io__asig_in</name>
+   <name>gf180_cm_io__asig_in_cdmr</name>
    <variant/>
    <layout-name/>
    <references>
@@ -4728,7 +4728,7 @@
   <item>
    <tags/>
    <category>'DCF.1a'</category>
-   <cell>gf180_cm_io__asig_in</cell>
+   <cell>gf180_cm_io__asig_in_cdmr</cell>
    <visited>false</visited>
    <multiplicity>1</multiplicity>
    <comment/>
@@ -4740,7 +4740,7 @@
   <item>
    <tags/>
    <category>'PL.8'</category>
-   <cell>gf180_cm_io__asig_in</cell>
+   <cell>gf180_cm_io__asig_in_cdmr</cell>
    <visited>false</visited>
    <multiplicity>1</multiplicity>
    <comment/>

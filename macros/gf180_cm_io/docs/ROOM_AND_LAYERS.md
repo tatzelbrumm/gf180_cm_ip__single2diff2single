@@ -116,8 +116,9 @@ the PMOS row, all ending at the same height. Everything above the stub tops is f
 ## 6. Variant: resistor-and-diode block moved to the right edge (2026-12-01, not the default)
 
 Asked for by the coordinator because the first pad-circuit arrays (`pmos_unit_array6` 52.3 x 116.8 um,
-`pmos_unit_array4` 38.4 x 132.8 um) do not fit D0-D3. Layouts `layout/variants/cdm_right/<cell>.gds.gz`, made by
-`scripts/move_cdm.py layout/<cell>.gds.gz <cell> layout/variants/cdm_right/<cell>.gds.gz 19.6`.
+`pmos_unit_array4` 38.4 x 132.8 um) do not fit D0-D3. Layouts `layout/variants/cdm_right/<cell>_cdmr.gds.gz`, made by
+`scripts/move_cdm.py layout/<cell>.gds.gz <cell> <scratch>/<cell>.gds.gz 19.6`, then
+`scripts/rename_variant_cells.py layout/<cell>.gds.gz <scratch>/<cell>.gds.gz layout/variants/cdm_right` (below).
 
 - **Only a horizontal move keeps the block on its rails.** Its five supply parts reach the Metal3 rails through its
   own Via2/Metal3 and through base-cell Via2 (one DVSS part rises on Metal2 to the DVSS rail 326-333). The rails run
@@ -150,6 +151,18 @@ net before and after, the moved ones shifted back): identical for DVDD, DVSS, PA
 (`<cell>.move_cdm.txt`). A first run without the base-cell Via2 left 30 Via2 uncovered (`V2.3b`); LVS had still
 matched because that DVSS tap is redundant. Free zone: `docs/variants/cdm_right/free_zone_<pad>.{md,png}`.
 
+**Cell names (2026-12-03, coordinator's request).** A chip GDS that holds both pad forms merges cells of the same
+name. `scripts/rename_variant_cells.py` compares every cell of the variant with the default pad's cell of that name
+(shapes and texts per layer, instances by child name, transformation and array), bottom-up, and gives each cell that
+differs the suffix `_cdmr`; the file is named after the new top cell. Renamed, in both pads: the top cell
+(`gf180_cm_io__asig_in` / `_out` -> `..._cdmr`; it carries the moved `ana` label) and the base cell
+(`gf180_cm_io__asig_in_base` / `gf180_cm_io__asig_out_base` -> `..._cdmr`; moved Metal1/Via1/Metal2/Via2, PAD strap).
+Every other cell, `comp018green_esd_cdm` and `comp018green_out_paddrv_4T_PMOS_GROUP` included, is identical to the
+default pad's and to the PDK library's (`gf180mcu_ocd_io.gds`) and keeps its name. Checks [V]: flat XOR of the renamed
+against the previous variant identical (30 layers, texts); the four pads read into one layout and written out, each top
+cell XOR-identical to its own file (with the previous names the default `asig_in` picked up the variant's `ana` label);
+LVS and DRC of the renamed files as above (`verification/variants/cdm_right/<cell>_cdmr.*`).
+
 ## 7. Rail straps (2026-12-01, in the default layouts and the variant)
 
 The harness's pad-frame LVS found that inside the gutted pads the supply bands of one net were no longer joined
@@ -181,7 +194,9 @@ coordinates (bond pad centred, at its chip position; stubs, replica legs, resist
 core-side pins); abutment box (-10n, 0, 75+10n, 350), cell `<pad>_w<n>_<n>`: the construction and names of
 `custom_pads/tools/make_wide_pad.py` in the harness patch (`docs/migration/padframe-fillers/fork_patches/0001`). The
 rails continue by abutment into the remaining fillers. **n = 4 for both slot 16 pads: 155 x 350 um**
-(`layout/<pad>_w4_4.gds.gz`); n stays a parameter.
+(`layout/<pad>_w4_4.gds.gz`); n stays a parameter (`--wide lo,hi` for different counts per side). The one-sided build
+of commit `d1c6569` (stripes at x > 75 only, cell `<pad>_w`) stays available as `--wide-onesided n10[,n5]` (owner's
+request); it reproduces that commit's layouts exactly [V, flat XOR], but the pads in use are the symmetric ones.
 
 Free rectangles of the 155 um pads, pad-local coordinates (`docs/wide/free_zone_<pad>_w4_4.{md,png}`; rules of section 1
 plus 2 um for devices and 0.5 um for metal from the cell's side edges, the neighbouring fillers not being in the layout):
