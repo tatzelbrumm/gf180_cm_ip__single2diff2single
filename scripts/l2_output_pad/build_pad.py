@@ -206,11 +206,15 @@ class Build:
         li3 = self.ly.layer(42, 0)
         for net, y, xs in BRIDGES:
             self.top.shapes(li3).insert(db.Box(um(min(xs) - 0.19), um(y - 0.19), um(max(xs) + 0.19), um(y + 0.19)))
+            taps = db.Region()
             for x in xs:
                 pad = db.Box(um(x - 0.19), um(y - 0.19), um(x + 0.19), um(y + 0.19))
                 self.top.shapes(self.li["via2"]).insert(db.Box(um(x - 0.13), um(y - 0.13), um(x + 0.13), um(y + 0.13)))
                 self.top.shapes(self.li["m2"]).insert(pad)
-                self.add_term(net, "m2", db.Region(pad))
+                taps.insert(pad)
+            # one terminal for all taps: they are joined by the Metal3 track, so the router must not join them again
+            # on Metal1 / Metal2 through the crossing windows (it did so up to 2026-12-03: redundant same-net wires)
+            self.add_term(net, "m2", taps)
             print(f"bridge {net}: Metal3 at y {y}, taps {xs}")
 
     def rail_labels(self):
