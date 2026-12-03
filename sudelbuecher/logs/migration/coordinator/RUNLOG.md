@@ -341,3 +341,9 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 ### 2026-12-03 07:05 UTC — l2-output-pad cfefa3e2 merged
 
 - Pad regenerated on the cleaned asig_out_w4_4; rerun: rebuild XOR none, vs migration 36/10 only (8 boxes); DRC / conn / LVS as before. Merged 5b46acea, acceptance 9951d5d0. Output pad milestone complete.
+
+### 2026-12-03 07:20 UTC — slot_16 baseline, R1..R4 body finding
+
+- l2-slot slot_16 5657c983: rerun (SLOT16_GDS = gf180_cm_slot16 0033b25 clone) reproduces the GDS (XOR none); DRC 0, LVS match, 39 ports, negative fails, Magic/netgen ok, LU ok. Accepted as baseline (aef98f84); merge held with the s2d group; re-route after s2d_slot compaction (112 x 133 confirmed). Render sent (renders_0720).
+- g1-test-decks: s2d_sys design deck singular because owner hand edit e218eb73 left R1..R4 (ppolyf_u ana-PAD) bodies on net1..net4 in gf180_cm_io__asig_in.sch. Confirmed by xschem netlist; layout LVS reference has DVDD. Asked the owner; g1-test-decks runs a body-tie workaround model meanwhile.
+- g2-slot: g1-test-decks' slot_modes patch (3802dea2) handed over; applies on b3769791.
