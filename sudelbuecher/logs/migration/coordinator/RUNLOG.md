@@ -378,3 +378,10 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - l2-slot 3f5dbfdc merged (df8a385c). Acceptance 912d235b (also corrects the 4e2b7315 entry time from 09:40 to 09:20).
 - h-harness: go sent (base migration 912d235b; steps 1-5: input pad views 75 um, output pad views, hand-off package, slot checks, pin names).
 - Running: g2-slot crit3 / ramp_glitch / devv. Open for the owner: R1..R4 body, s16_ls5 keepers, frame crossings, input offset limit.
+
+### 2026-12-03 10:05 UTC — h-harness d20c6d6
+
+- Harness update on migration 912d235b: input pad views (75 um, orphan boxes gone), output pad views (155 um), package, slot checks, pin names.
+- My rerun: pad views and package rebuild flat XOR 0; CHECK_SLOT16 ok (art SKIP). Package accepted (migration a3105a64).
+- Merge held: h-harness edited g1-pad-devices' make_harness_views.py (rule 0); docs/OPERATING_LIMITS.md is the 1 Dec text. h-harness told to fix both.
+- New owner question: the output pad is still 155 um (absorb 4), which the 2 Dec 15:30 rule (standard 75 um pads, no harness changes) excludes.
