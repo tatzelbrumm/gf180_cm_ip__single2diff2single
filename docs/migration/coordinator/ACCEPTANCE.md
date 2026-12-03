@@ -643,3 +643,10 @@ disabled I(vdd_5v0) 0.25 uA. I(vdd_5v0) 98.2 uA (was 43.75 uA: the S2D core move
 g2-slot's slot + ring total 434.021 vs 434.022 uA). Pad pins of slot_16 for the input pad: outn outp vref vbp vcm x y.
 powerup testbench: not yet reported. **ACCEPTED** (powerup to follow). Merge into migration together with the
 g2-input-pad split (held for g1-test-decks' DUT switch).
+
+Addendum 05:25 UTC, `claude/g2-slot` @ e6ac9bcf: `python3 scripts/g2slot/tb_sheets.py powerup` (21 instances, 0
+mismatches) reproduces g2-slot's numbers: vdd_5v0 on / vdd_3v3 off 0.033 uA (before the split 0.014 uA); all on
+98.20 uA, vcm 1.1037 V, s16_an_1 1.20317 V; after the vdd_3v3 drop 38.89 uA (38.87); peak I(vdd_5v0) while vdd_3v3
+is off 8.48 uA (0.91 uA), the charging of s2d_slot's capacitors (now on vdd_5v0) during the 5 V ramp. The powerup
+deck now runs without KLU (`.option method=gear`, same tolerances): with KLU it stopped at 6.6 us ("timestep too
+small"). **ACCEPTED**; e6ac9bcf joins the held merge.
