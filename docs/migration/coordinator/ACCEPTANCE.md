@@ -650,3 +650,10 @@ mismatches) reproduces g2-slot's numbers: vdd_5v0 on / vdd_3v3 off 0.033 uA (bef
 is off 8.48 uA (0.91 uA), the charging of s2d_slot's capacitors (now on vdd_5v0) during the 5 V ramp. The powerup
 deck now runs without KLU (`.option method=gear`, same tolerances): with KLU it stopped at 6.6 us ("timestep too
 small"). **ACCEPTED**; e6ac9bcf joins the held merge.
+
+## g2-slot: primitive frames drawn on the sheets (l2-slot's list 7c94103e), 2026-12-03 05:40 UTC
+
+`claude/g2-slot` @ 9e23fa0c. Rerun `python3 scripts/g2slot/draw_frames.py` in a clean worktree: 74 frames, 0 errors;
+every sheet's xschem netlist identical before / after the frames; the rerun leaves every .sch unchanged (only renders
+rewritten); instance counts per sheet unchanged against 0c4561a9; `check_sheets.py` TOTAL MISMATCHES 0.
+**ACCEPTED**; joins the held merge (g2-input-pad split, s2d_slot in slot_16).
