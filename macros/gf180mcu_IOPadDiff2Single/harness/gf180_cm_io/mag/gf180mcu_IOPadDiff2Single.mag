@@ -4303,17 +4303,17 @@ rlabel metal2 5676 43192 5676 43192 4 en_bdp
 rlabel metal2 2112 42526 2112 42526 4 ag
 rlabel metal2 s 7500 46020 7500 46020 4 pad
 port 1 nsew signal bidirectional
-rlabel metal2 s 5150 69702 5250 70000 0 en_hvd
+rlabel metal2 s 5150 69680 5250 70000 0 en_hvd
 port 2 nsew signal input
-rlabel metal2 s 6150 69752 6250 70000 0 vfb
+rlabel metal2 s 6150 69680 6250 70000 0 vfb
 port 3 nsew signal output
 rlabel metal2 s 7150 69680 7250 70000 0 vabp
 port 4 nsew signal input
 rlabel metal2 s 8150 69680 8250 70000 0 a
 port 5 nsew signal input
-rlabel metal2 s 9150 69690 9250 70000 0 vcn2
+rlabel metal2 s 9150 69680 9250 70000 0 vcn2
 port 6 nsew signal input
-rlabel metal2 s 10150 69866 10260 69926 0 b
+rlabel metal2 s 10150 69680 10250 70000 0 b
 port 7 nsew signal input
 rlabel metal2 s 11150 69680 11250 70000 0 vabn
 port 8 nsew signal input
