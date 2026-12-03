@@ -437,11 +437,15 @@ class Build:
             for _l, _r in _t:
                 if _l == "m2" and _n not in SUPPLIES:
                     m2 += _r
+        m3 = db.Region(self.top.begin_shapes_rec(self.ly.layer(42, 0))).merged()
         x0, y0, x1, y1 = bx.left, bx.bottom, bx.right, bx.top
         step = um(0.5)
         for yy in range(y0 + um(0.25), y1 - um(0.25), step):
             for xx in range(x0 + um(0.25), x1 - um(0.25), step):
                 pad = db.Box(xx - um(0.19), yy - um(0.19), xx + um(0.19), yy + um(0.19))
+                # the rail must cover the cut with V2.4a's enclosure (pad rails have notches)
+                if not (db.Region(db.Box(xx - um(0.2), yy - um(0.2), xx + um(0.2), yy + um(0.2))) - m3).is_empty():
+                    continue
                 if lay == "m1":
                     if not (m2 & db.Region(pad.enlarged(um(0.29), um(0.29)))).is_empty():
                         continue
@@ -567,6 +571,41 @@ def fill_same_net_notches(ly, top, rules=(((34, 0), 0.23), ((36, 0), 0.28))):
             n_fill += fills.merged().count()
     if n_fill:
         print(f"fill_same_net_notches: {n_fill} same-net gap(s) closer than the spacing rule filled")
+    fix_same_net_necks(ly, top, l2n, R)
+
+
+def fix_same_net_necks(ly, top, l2n, R, rules=(("m1", (34, 0), 0.23, 0.23), ("m2", (36, 0), 0.28, 0.28))):
+    """Width violations inside one net's metal (a router wire meeting a pin pad that is offset by less than the wire
+    width: the union has a diagonal neck between two concave corners, M1.1 / M2.1): add the free area within half the
+    rule width around the neck where no other net's metal comes within the spacing rule. Manhattan fills on the 5 nm
+    grid only."""
+    dbu = ly.dbu
+    circ = l2n.netlist().circuit_by_name(top.name)
+    n_fix = 0
+    for key, lay, w, sp in rules:
+        allm = db.Region(top.begin_shapes_rec(ly.layer(*lay))).merged()
+        w_i, sp_i, g = int(round(w / dbu)), int(round(sp / dbu)), 5
+        fills = db.Region()
+        for net in circ.each_net():
+            own = l2n.shapes_of_net(net, R[key], True).merged()
+            if own.count() == 0:
+                continue
+            for ep in own.width_check(w_i).each():
+                b = ep.bbox()
+                b = db.Box(b.left // g * g, b.bottom // g * g, -(-b.right // g) * g, -(-b.top // g) * g)
+                f = (db.Region(b.enlarged(w_i // 2, w_i // 2)) - own).merged()
+                f = f.interacting(db.Region(b.enlarged(g, g)))
+                if f.is_empty() or f.area() > int(0.5 / dbu / dbu):
+                    continue
+                if any(e.dx() != 0 and e.dy() != 0 for poly in f.each() for e in poly.each_edge()):
+                    continue
+                if (f.sized(sp_i) & (allm - own)).is_empty():
+                    fills += f
+        if not fills.is_empty():
+            top.shapes(ly.layer(*lay)).insert(fills.merged())
+            n_fix += fills.merged().count()
+    if n_fix:
+        print(f"fix_same_net_necks: {n_fix} same-net neck(s) narrower than the width rule filled")
 
 
 def finalize_hierarchy(ly, top, pad):

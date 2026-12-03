@@ -1,0 +1,4 @@
+* d2s_pab_slot: reference netlist written by scripts/primitives/pmos_arrays.py
+.subckt d2s_pab_slot FPL_g FPL_d FPL_s
+MFPL FPL_d FPL_g FPL_s FPL_s pfet_06v0 W=8u L=1u nf=1
+.ends
