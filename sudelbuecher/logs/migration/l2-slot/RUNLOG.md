@@ -358,3 +358,33 @@ dropped the slot-side pad blocks (wide pads, 22:20), so no room is reserved for 
   rectangle 809 x 360 um free on every layer.
 - Open: keeper room (owner; my dialog was cut off twice by worker restarts), the retired klayout/slot_16.gds
   alongside the new one, wrapper names of the input pad pins (h-harness).
+
+## 2026-12-03 07:55 to 17:25 (Europe/Berlin) slot16_top retired, harness strips, d2s_slot placed
+
+Times in coordinator messages below are UTC (Berlin = UTC + 1).
+
+- slot16_top.py retired (build() and __main__ exit with a pointer to the phase 3 flow); the slot frame constant moved
+  to scripts/l2_slot/slot_frame.py, which p3slot / p3slotroute import (618f9d01; with 1da17851 merged as 7370af22).
+- Harness Metal3 strips (h-harness test build 912d235b): the wrapper's s16_an[0] / s16_an[1] strips over the slot's
+  west edge (x 0.24..4.24) shorted 7 input pad nets and 6 output pad nets in the chip. Router: the strips as fixed
+  Metal3 (s16_core.FIXED_M3), output pad pins on Metal2; check(): strip_check (Metal3 / Via2 AND strips + 0.28) and
+  strip_probe (strips inserted, LVS, label nets). Both reproduced the short on the old layout; after the reroute
+  clean (775ceee1, merged a519931d).
+- d2s_slot room: box 155 x 135 at slot (4.2, 2) free of cells and supplies (three nets reroute); the top two
+  proposed pins were above it, so l2-output-pad moved the pins to pad x 26..56 (slot y 136.355..106.355); l2s_pd
+  stays. Supply-tracking vcm (l2s_rvcm 44 units) estimated (2.5 h), then dropped by the owner.
+- Preparation without reroute (b4e1a753 .. ebbf4951): D2S / PAD1 in p3slot, everything gated on XD2S in the sheet
+  (references and placements byte-identical without it), p3_pad1 stubs named from d2s_slot's west pins, taps,
+  155 x 145 fallback (D2S_BOX=145, l2s_pd above s16_ctrl), p3d2s.py pre-check (+ --selftest, --plan). Cell
+  comparison fixed: flattened per-layer regions and texts (LayoutDiff failed on layer tables only). Pin names
+  followed the owner: option (c), then cut G7 (13:42 UTC), then option (c) again (about 14:10 UTC: the harness turns
+  slot 16's supplies off after every reset).
+- Migration merged (2fd01e4b, XD2S accepted); plan check with stand-ins PASS (8d74f25c); RN restricted to the sheet's
+  own joins (rn_for). Hold from the owner 15:2x .. 17:07 (office hours).
+- GO: d2s_slot final at l2-output-pad 16c69ca0. p3d2s PASS; LOCK; its LVS netlist flattened for the slot reference
+  (flat GDS; std_inv_2 / inv_2 / tap_2 are layout cells in s16_ctrl too). Rerouted (attempt 1, 80 nets), full check:
+  KLayout DRC 0, LVS match (41 ports, joined vss_3v3,vss_5v0), negative fails, strips clean, probe ok (7 / 7 pad
+  nets each), Magic DRC 0, netgen match, LU ok (5140a7ee). Migration 5a268019 merged (878773ad), final check on it
+  (0759671b): accepted and merged as cefd497e (the coordinator's rebuild XOR 0, checks identical).
+- Open: the LOCK md5 of d2s_slot.gds.gz changes with l2-output-pad's 7d37b47f (deterministic timestamps, XOR 0)
+  after the owner's review (update without reroute, on the coordinator's word); fixes from h-harness's harness run.

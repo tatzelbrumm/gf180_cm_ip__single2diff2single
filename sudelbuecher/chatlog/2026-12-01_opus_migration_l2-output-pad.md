@@ -8,7 +8,7 @@ Session `session_01XU3KH8goWzmPrLvQxZr794`, Claude (configured model `not stated
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 15:59; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 17:14; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -22089,7 +22089,7 @@ ls ~/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/*.jsonl | head;
 
 </details>
 
-*[Export chat log, commit and push sudel_buecher (in the cloud container).]*
+*[Export chat log, commit and push sudel_buecher (in the cloud container; 9 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -22101,6 +22101,634 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
 EOF
 git log --oneline -1; for i in 1 2 3 4; do git push origin sudel_buecher && break || sleep $((2**i)); done 2>&1 | tail -2
+```
+
+</details>
+
+The notes push was rejected because the remote branch has newer commits. Merging, not rebasing:
+
+*[Merge remote sudel_buecher and push (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge --no-edit FETCH_HEAD 2>&1 | tail -2 && git log --oneline -3 && for i in 1 2 3 4; do git push origin sudel_buecher && break || sleep $((2**i)); done 2>&1 | tail -1
+```
+
+</details>
+
+*[Read g2-output-pad's XPS note (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && grep -n -i "xps" sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md | tail -8
+```
+
+</details>
+
+*[Read the XPS 40u context (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && sed -n 200,215p sudelbuecher/logs/migration/g2-output-pad/RUNLOG.md
+```
+
+</details>
+
+*[Build the XPS 40 um variant (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/xps && w=40 && mkdir -p $S/w$w && cp macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims/*.* $S/w$w/ && XPS_W=$w SPLIT_PRIMS=$S/w$w python3 scripts/l2_output_pad/split_cells.py 2>&1 | tail -1 && grep -A1 "subckt d2s_pps" $S/w$w/d2s_pps.spice && SPLIT_PRIMS=$S/w$w python3 -u scripts/l2_output_pad/build_split_pad.py --out $S/pad$w.gds.gz > $S/build$w.log 2>&1; grep -E "Xpps|after rip-up|wrote" $S/build$w.log; SPLIT_PRIMS=$S/w$w python3 scripts/l2_output_pad/lvs_ref_split.py pad >/dev/null && cp macros/gf180mcu_IOPadDiff2Single/netlist/layout/gf180mcu_IOPadDiff2Single_struct.spice $S/struct$w.spice; python3 scripts/l2_output_pad/lvs_ref_split.py pad >/dev/null; git status --short
+```
+
+</details>
+
+*[Run pad part checks for XPS 40 um (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/xps; bash $S/check_variant.sh 40 > $S/chk_40.out 2>&1; cat $S/chk_40.out
+```
+
+</details>
+
+*[Check whether the sheets moved XPS to 40u (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git log --oneline -5 FETCH_HEAD && git show FETCH_HEAD:macros/gf180mcu_IOPadDiff2Single/netlist/source/gf180mcu_IOPadDiff2Single.spice | grep -n "^XPS"; for b in claude/g2-output-pad; do git fetch -q origin $b 2>/dev/null && echo "$b: $(git log --oneline -1 FETCH_HEAD)" && git show FETCH_HEAD:macros/gf180mcu_IOPadDiff2Single/netlist/source/gf180mcu_IOPadDiff2Single.spice | grep -n "^XPS"; done
+```
+
+</details>
+
+*[Merge migration with the XPS 40u sheet (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin migration && git merge --no-edit FETCH_HEAD 2>&1 | tail -3; git log --oneline -2; grep -n "^XPS" macros/gf180mcu_IOPadDiff2Single/netlist/source/gf180mcu_IOPadDiff2Single.spice; git diff HEAD~1 --stat | tail -3
+```
+
+</details>
+
+*[See what the merge changed in my areas (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff --stat HEAD~1 HEAD -- scripts/l2_output_pad macros/gf180mcu_IOPadDiff2Single/layout macros/gf180mcu_IOPadDiff2Single/netlist docs/migration/l2-output-pad | tail -8
+```
+
+</details>
+
+*[Default XPS to 40 um and regenerate the cell (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='scripts/l2_output_pad/split_cells.py'
+t=open(p).read()
+old='''XPS_W = float(os.environ.get("XPS_W", "8"))     # the sheet's 8u / 0.7u; g2-output-pad may widen it (16..32 um)'''
+new='''XPS_W = float(os.environ.get("XPS_W", "40"))    # the sheet: 40u / 0.7u nf 5 (g2-output-pad 1ec72d79, migration a315b53d)'''
+assert old in t; t=t.replace(old,new)
+t=t.replace('''d2s_pps (multi-finger, width XPS_W, default 8 um = the sheet), so that it can grow without moving other cells''','''d2s_pps (multi-finger, width XPS_W, default 40 um = 5 x 8 um, the sheet since 1ec72d79), so that its width can change
+      without moving other cells''')
+open(p,'w').write(t)
+p='scripts/l2_output_pad/build_split_pad.py'
+t=open(p).read()
+old='''        # 8 um (2 x 4 um) = 5.72 x 9.61; from 16 um on 8 um fingers, 13.61 high, 3.12 + 1.30 nf wide: up to 64 um
+        # (8 x 8 um, 13.52 x 13.61, x 58.0..71.52, y 222.4..236.01) without moving other cells (coordinator 3 Dec 14:32)'''
+new='''        # 40 um (the sheet, 5 x 8 um) = 9.62 x 13.61; from 16 um on 8 um fingers, 13.61 high, 3.12 + 1.30 nf wide: up
+        # to 64 um (8 x 8 um, 13.52 x 13.61, x 58.0..71.52, y 222.4..236.01) without moving other cells (coordinator
+        # 3 Dec 14:32); 8 um (2 x 4 um) = 5.72 x 9.61'''
+assert old in t; t=t.replace(old,new)
+open(p,'w').write(t)
+EOF
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/l2_output_pad/split_cells.py 2>&1 | grep -E "pps|psw_pad"; P=macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims; git checkout -- $(git status --short $P | grep "^ M" | awk '{print $2}' | grep -v "d2s_pps") 2>/dev/null; git status --short $P; cat $P/d2s_pps.spice
+```
+
+</details>
+
+HOLD received. The only command running is the XPS 40 µm pad-part check (DRC, antenna, Magic, struct LVS, LU). I'll let it finish, push the 40 µm pad part if it passes, and start nothing else.
+
+*[Wait for the running XPS 40 um check to finish (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/xps; until grep -q "^DONE" $S/chk_40.out; do sleep 10; done; cat $S/chk_40.out
+```
+
+</details>
+
+*[Install the checked XPS 40 um pad part by copy (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/xps && P=macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims && diff $S/w40/d2s_pps.spice $P/d2s_pps.spice && python3 -c "
+import klayout.db as db
+a=db.Layout(); a.read('$S/w40/d2s_pps.gds'); b=db.Layout(); b.read('$P/d2s_pps.gds')
+ta,tb=a.top_cell(),b.top_cell(); d=0
+for li in a.layer_indexes():
+    lb=b.find_layer(a.get_info(li)); ra=db.Region(ta.begin_shapes_rec(li)); rb=db.Region(tb.begin_shapes_rec(lb)) if lb is not None else db.Region()
+    d+= not (ra^rb).is_empty()
+print('d2s_pps scratch vs repo: layers differing', d)"
+K=macros/gf180mcu_IOPadDiff2Single/layout/klayout; V=macros/gf180mcu_IOPadDiff2Single/verification/split/pad
+cp $S/pad40.gds.gz $K/gf180mcu_IOPadDiff2Single.gds.gz; cp $S/pad40.terms.json $K/gf180mcu_IOPadDiff2Single.terms.json
+cp $S/struct40.spice macros/gf180mcu_IOPadDiff2Single/netlist/layout/gf180mcu_IOPadDiff2Single_struct.spice
+cp $S/chk40/gf180mcu_IOPadDiff2Single.klayout.lyrdb $S/chk40/gf180mcu_IOPadDiff2Single.antenna.lyrdb $S/chk40/magic_drc.txt $S/chk40/lu_block.txt $V/
+cp $S/chk40/lvs_struct/gf180mcu_IOPadDiff2Single.lvs.out $S/chk40/lvs_struct/gf180mcu_IOPadDiff2Single.ext.spc $V/lvs_struct/
+git status --short
+```
+
+</details>
+
+*[Note hold status, commit and push the 40 um pad part (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+V=macros/gf180mcu_IOPadDiff2Single/verification/split && python3 - <<'EOF'
+V='macros/gf180mcu_IOPadDiff2Single/verification/split/check_split.txt'
+t=open(V).read()
+note=('# 2026-12-03 ~15:30, HOLD (coordinator): the pad part is now XPS 40u / 0.7u nf 5 (the sheet since migration a315b53d).\n'
+      '# For it: KLayout DRC {DCF.1a: 1, PL.8: 1}, antenna 0, Magic CO.4 x16 (d2s_dio) only, Magic/netgen LVS vs the structural\n'
+      '# reference MATCH, LU.3 7.16 / LU.4 3.68 um (pad/ updated). NOT yet rerun for 40 um: LVS against the 40u sheet (pad/lvs_src)\n'
+      '# and d2s_sys (sys/); the lines below for those are from the 8 um build against the 8u sheet. d2s_slot is unchanged.\n')
+open(V,'w').write(note+t)
+p='docs/migration/l2-output-pad/FLOORPLAN_SPLIT.md'
+t=open(p).read()
+old='''| Xpps | `d2s_pps` | 58.00 .. 63.72 | 222.40 .. 232.01 | 5.72 x 9.61 | XPS 8 / 0.7 um (2 x 4 um) between a and the OP gates ag, with room to grow (below) |'''
+new='''| Xpps | `d2s_pps` | 58.00 .. 67.62 | 222.40 .. 236.01 | 9.62 x 13.61 | XPS 40 / 0.7 um (5 x 8 um, the sheet since `migration` a315b53d) between a and the OP gates ag, with room to grow (below) |'''
+assert old in t; t=t.replace(old,new)
+old='''Results: section 3.'''
+new='''Results: section 3. **Hold (coordinator, about 15:30):** the pad part now carries XPS 40u / 0.7u nf 5, the sheet
+accepted on `migration` (a315b53d). For it, KLayout DRC, antenna, Magic DRC, structural LVS and LU are done (as in
+section 3, LU.4 3.68 um); LVS against the 40u sheet and `d2s_sys` are not rerun yet (the section 3 rows for them are
+from the 8 um build against the 8u sheet).'''
+assert old in t; t=t.replace(old,new,1)
+open(p,'w').write(t)
+p='docs/migration/l2-output-pad/SUMMARY.md'
+t=open(p).read()
+old='''- XPS is its own cell `d2s_pps`, with room for up to 64 um without moving other cells (checked at 8-64 um).'''
+new='''- XPS is its own cell `d2s_pps`, with room for up to 64 um without moving other cells (checked at 8-64 um); now
+  40u nf 5 per the sheet (`migration` a315b53d). On hold: LVS against the 40u sheet and `d2s_sys` not yet rerun.'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+head -5 $V/check_split.txt; git add -A macros/gf180mcu_IOPadDiff2Single scripts/l2_output_pad docs/migration/l2-output-pad && git commit -q -F - <<'EOF'
+l2-output-pad: pad part with XPS 40u / 0.7u nf 5 (the sheet, migration a315b53d merged); on hold
+
+- XPS_W default 40 (d2s_pps 5 x 8 um, 9.62 x 13.61 at (58.0, 222.4)); nothing else moved.
+- Checked for 40 um: KLayout DRC only DCF.1a / PL.8 (die coverage), antenna 0, Magic CO.4 (d2s_dio) only,
+  Magic/netgen LVS vs the structural reference match, LU.3 7.16 / LU.4 3.68 um.
+- Not yet rerun (coordinator HOLD): LVS against the 40u sheet and d2s_sys; noted in check_split.txt and the docs.
+  d2s_slot unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
+EOF
+git log --oneline -3; for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Confirm clean tree and nothing running (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -3; ps -eo pid,args | grep -E "build_|klayout|magic|netgen" | grep -v grep | head
+```
+
+</details>
+
+The option (c) layouts of both parts are on `claude/l2-output-pad`. The pad part is now pushed with XPS at 40 µm, and work is stopped at the coordinator's HOLD. The working tree is clean and nothing is running.
+
+**Not yet checked:** LVS of the 40 µm pad part against the 40u sheet, and LVS of `d2s_sys`, did not run because of the hold. The LVS-against-sheet and `d2s_sys` results in the repo are still from the 8 µm build. `check_split.txt` and `FLOORPLAN_SPLIT.md` say so. About 10 min after the go:
+```
+L2SLOT=<checkout of claude/l2-slot 28626503> bash scripts/l2_output_pad/check_split.sh --no-build
+```
+
+**Commits**
+- **61ae4656:** both layouts, all checks run.
+  - Pad part `gf180mcu_IOPadDiff2Single` on the standard 75 µm pad.
+  - `d2s_slot`, which fits in 155 × 135 µm with every net routed, so the 155 × 145 fallback is not needed. Cell outlines fill 64.4 % of the box.
+- **16c69ca0:** the pad part with XPS 40u / 0.7u nf 5. The coordinator accepted that width on `migration` (a315b53d), and I merged it into the branch first. Nothing else in the pad part moved, and `d2s_slot` is unchanged.
+
+**Check results** (`check_split.sh`):
+
+| Check | Pad part | `d2s_slot` |
+|---|---|---|
+| KLayout DRC | only die-coverage / fill rules | only die-coverage / fill rules |
+| Antenna | 0 | 0 |
+| Magic DRC | only CO.4, inside the PDK diode cell (same as the 155 µm layout) | only CO.1, at the corners of `pmos_d2s_loads` (same as the 155 µm layout) |
+| LVS vs structural reference | match (40 µm build) | match |
+| LVS vs g2-output-pad's netlists | match (8 µm build) | match |
+| Latch-up | OK (40 µm build) | OK |
+| l2-slot's `p3d2s.py` (28626503) | n/a | PASS |
+
+`d2s_sys` (both parts joined) matched for the 8 µm build.
+
+**What changed to get there**
+- **XPS cell:** XPS has its own cell, which can grow to 64 µm without moving anything else; I built and checked it at 8, 16, 32, 40, 48 and 64 µm. The width is set with `XPS_W` in `split_cells.py`.
+- **Routing:** `d2s_slot` closed only after the router reserved a short lane in front of each long pin rail of the slot's cells. Before that, other nets' wires ran along the cell edge and shut 2–3 nets out.
+- **Script fixes:**
+  - `lvs_split.py` now evaluates parameter expressions such as FNL's `w={3*wab_n}`, which netgen had reported as property errors.
+  - The flow's relative paths are fixed.
+  - The slot's edge labels moved, because `p3d2s` had counted `en_hvd` as a north pin.
+
+I told the coordinator that the four divided cells from l1-pmos-arrays and l1-nmos-arrays need nothing from their owners. The notes branch (RUNLOG, chat log) is pushed up to 61ae4656. Recording the 40 µm step and the hold waits for the go.
+
+## Turn 71 — 2026-12-03 16:02
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>4 unread notifications (message from another Claude session: 4)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (50 lines of output).  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+I'm still holding and nothing is running; I've told the coordinator what I have and haven't done.
+
+Four coordinator messages from 14:40–14:59 only reached me after the HOLD. Here is where each of their requests stands:
+
+- **XPS at 40 µm (5 fingers × 8 µm) in the pad part:** done and pushed as 16c69ca0. It fits with no other cell moved. DRC, antenna, Magic DRC, structural LVS and latch-up all pass.
+- **LVS against the 40u sheet, and the joined-system (`d2s_sys`) LVS:** not run, because of the hold. Once the coordinator gives the go, this takes about 10 minutes:
+  ```
+  L2SLOT=<checkout of claude/l2-slot 28626503> bash scripts/l2_output_pad/check_split.sh --no-build
+  ```
+- **`d2s_slot` north/east port positions to l2-slot:** not sent yet. I've asked the coordinator whether to send them now or with the next commit. The positions are in `docs/migration/l2-output-pad/FLOORPLAN_SPLIT.md` (section 2) and in my earlier message to the coordinator.
+- **XPS fit question for g2-output-pad:** the coordinator settled it from my earlier answer, so I sent nothing separately.
+
+## Turn 72 — 2026-12-03 17:07
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (20 lines of output).]*
+
+GO received. Starting the check run first, then sending the ports to l2-slot.
+
+*[Run the full split checks on 16c69ca0 (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head; git log --oneline -1; L2SLOT=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/l2slot_wt bash scripts/l2_output_pad/check_split.sh --no-build > /dev/null 2>&1; cat macros/gf180mcu_IOPadDiff2Single/verification/split/check_split.txt
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Ports sent to l2-slot. While the checks run, I'm looking into the byte-identity question with scratch rebuilds:
+
+*[Rebuild pad part twice and compare bytes (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/bytes && mkdir -p $S && python3 scripts/l2_output_pad/build_split_pad.py --out $S/pad_a.gds.gz > $S/a.log 2>&1 && sleep 2 && python3 scripts/l2_output_pad/build_split_pad.py --out $S/pad_b.gds.gz > $S/b.log 2>&1; K=macros/gf180mcu_IOPadDiff2Single/layout/klayout; cmp $S/pad_a.gds.gz $S/pad_b.gds.gz | head -2; gunzip -c $S/pad_a.gds.gz > $S/a.gds; gunzip -c $S/pad_b.gds.gz > $S/b.gds; gunzip -c $K/gf180mcu_IOPadDiff2Single.gds.gz > $S/repo.gds; cmp -l $S/a.gds $S/b.gds | wc -l; cmp -l $S/a.gds $S/repo.gds | wc -l; ls -la $S/*.gds; python3 - $S/a.gds $S/repo.gds <<'EOF'
+import sys, struct
+def recs(p):
+    d=open(p,'rb').read(); i=0; out=[]
+    while i < len(d):
+        n,=struct.unpack('>H',d[i:i+2])
+        if n==0: break
+        out.append((i, d[i+2], d[i:i+n])); i+=n
+    return out
+a,b=recs(sys.argv[1]),recs(sys.argv[2])
+print('records', len(a), len(b))
+names={0x01:'BGNLIB',0x05:'BGNSTR',0x02:'LIBNAME',0x06:'STRNAME'}
+diff=[(x[1],x[0]) for x,y in zip(a,b) if x[2]!=y[2]]
+from collections import Counter
+print('differing record types:', Counter(names.get(t,hex(t)) for t,_ in diff))
+EOF
+```
+
+</details>
+
+*[Check KLayout deterministic-write support and write sites (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -c "
+import klayout.db as db
+o=db.SaveLayoutOptions(); print(hasattr(o,'gds2_write_timestamps'), hasattr(db.Layout,'write_bytes'), db.__version__ if hasattr(db,'__version__') else '')
+ly=db.Layout(); c=ly.create_cell('T'); o.gds2_write_timestamps=False; o.format='GDS2'
+b=ly.write_bytes(o); import struct; print(len(b), b[4:4+28].hex())
+"; cd /home/user/gf180_cm_ip__single2diff2single && grep -n "\.write(" scripts/l2_output_pad/build_pad.py scripts/l2_output_pad/build_d2s_slot.py scripts/l2_output_pad/cells.py scripts/l2_output_pad/build_split_pad.py | head; grep -rn "def write\b\|\.write(base\|ly.write(" scripts/primitives/pmos*/*.py scripts/l2_output_pad/pmos_slot.py 2>/dev/null | head -5
+```
+
+</details>
+
+KLayout 0.30.12 has both options. Adding a small deterministic writer and using it at every GDS write site in the build scripts:
+
+*[Read the GDS write sites (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 160,170p scripts/l2_output_pad/cells.py; sed -n 1,25p scripts/l2_output_pad/cells.py | grep -n "import"; sed -n 470,481p scripts/l2_output_pad/build_pad.py
+```
+
+</details>
+
+*[Read the check results on 16c69ca0 (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/tasks/b9ggobnj1.output; cd /home/user/gf180_cm_ip__single2diff2single && grep -n "^XPS\|Final result\|property" macros/gf180mcu_IOPadDiff2Single/verification/split/pad/lvs_src/*.lvs.out | head; grep -n "^XPS" macros/gf180mcu_IOPadDiff2Single/verification/split/pad/lvs_src/gf180mcu_IOPadDiff2Single_sch_lvs.spice; git status --short
+```
+
+</details>
+
+All checks pass with the 40u sheet; the schematic side now carries XPS w=40u nf=5. Updating the hold notes in the docs and pushing the summary:
+
+*[Commit and push the 40u check results (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-output-pad/FLOORPLAN_SPLIT.md'
+t=open(p).read()
+old='''Results: section 3. **Hold (coordinator, about 15:30):** the pad part now carries XPS 40u / 0.7u nf 5, the sheet
+accepted on `migration` (a315b53d). For it, KLayout DRC, antenna, Magic DRC, structural LVS and LU are done (as in
+section 3, LU.4 3.68 um); LVS against the 40u sheet and `d2s_sys` are not rerun yet (the section 3 rows for them are
+from the 8 um build against the 8u sheet).'''
+new='''Results: section 3. The pad part carries XPS 40u / 0.7u nf 5, the sheet accepted on `migration` (a315b53d); all
+checks of section 3 are rerun on it (16:10 UTC): unchanged except LU.4 of the pad part, 3.68 um (was 2.10 um at 8 um).'''
+assert old in t; t=t.replace(old,new)
+t=t.replace('''| latch-up | `lu_block.py`: LU.3 7.16 um, LU.4 2.10 um, LU.7 ok |''','''| latch-up | `lu_block.py`: LU.3 7.16 um, LU.4 3.68 um, LU.7 ok |''')
+open(p,'w').write(t)
+p='docs/migration/l2-output-pad/SUMMARY.md'
+t=open(p).read()
+old='''- XPS is its own cell `d2s_pps`, with room for up to 64 um without moving other cells (checked at 8-64 um); now
+  40u nf 5 per the sheet (`migration` a315b53d). On hold: LVS against the 40u sheet and `d2s_sys` not yet rerun.'''
+new='''- XPS is its own cell `d2s_pps`, with room for up to 64 um without moving other cells (checked at 8-64 um); it is
+  40u nf 5 per the sheet (`migration` a315b53d), and all checks above are rerun on that build.'''
+assert old in t; t=t.replace(old,new); open(p,'w').write(t)
+EOF
+grep -n "LU.4" docs/migration/l2-output-pad/FLOORPLAN_SPLIT.md | head -4; git add -A macros/gf180mcu_IOPadDiff2Single/verification/split docs/migration/l2-output-pad && git commit -q -F - <<'EOF'
+l2-output-pad: checks of the split on the XPS 40u sheet (after the hold): all pass
+
+check_split.sh --no-build on 16c69ca0 (L2SLOT = claude/l2-slot 28626503), schematic side with XPS w=40u nf=5:
+- pad part: KLayout DRC only DCF.1a / PL.8 (die coverage), antenna 0, Magic CO.4 (d2s_dio, PDK PCell) only,
+  LVS vs structural reference match, LVS vs gf180mcu_IOPadDiff2Single (40u) match uniquely, LU.3 7.16 / LU.4 3.68 um
+- d2s_slot: KLayout DRC only fill / density rules, antenna 0, Magic CO.1 (pmos_d2s_loads corners) only, LVS vs
+  structural reference match, LVS vs d2s_slot match uniquely, LU.3 12.78 / LU.4 9.53 um, p3d2s PASS
+- d2s_sys from both extractions: match uniquely
+d2s_slot ports (box; slot = box + (4.2, 2)): north vinp x 122, vinn 127, vref 132, en_3v3 52.5, en_3v3_b 57,
+vdd x 136.5..142.5, vss x 145.5..151.5; east iref y 132.5, vdd3 y 8; west en_hvd vfb vabp a vcn2 b vabn at
+y 134.355 .. 104.355.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1
+```
+
+</details>
+
+Pushed 087b23cf. Reporting to the coordinator now; the deterministic-writer fix follows separately.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).  
+Wrote gdsio.py (in the cloud container; 1 lines of output).]*
+
+*[Check how cells.py objects write GDS (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "def write" -A3 scripts/primitives/pmos*/pmos_slot.py scripts/l2_output_pad/pmos_slot.py 2>/dev/null | head; grep -n "^class\|def write\|self.ly\b" scripts/l2_output_pad/cells.py | head; python3 -c "
+import sys; sys.path.insert(0,'scripts/l2_output_pad'); import cells; print(cells.__file__)"; grep -n "^import\|^from\|sys.path" scripts/l2_output_pad/cells.py | head
+```
+
+</details>
+
+*[Read the remaining write sites in cells.py (in the cloud container; 26 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 76,90p scripts/l2_output_pad/cells.py; sed -n 148,158p scripts/l2_output_pad/cells.py; grep -rn "def write" scripts/primitives/passives/*.py | head -3
+```
+
+</details>
+
+*[Switch cells.py and build_pad.py to the deterministic writer (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import re
+def sub(p, old, new, count=1):
+    t=open(p).read(); assert t.count(old)>=1, (p, old); t=t.replace(old,new,count); open(p,'w').write(t)
+p='scripts/l2_output_pad/cells.py'
+sub(p, '''import pmos_slot
+''', '''import pmos_slot
+from gdsio import write_gds  # deterministic GDS (no timestamps): a rebuild gives the committed bytes
+''')
+sub(p, '''    ly.write(base + ".gds"); write_netlists(info, ports, base)
+    json.dump(info, open(base + ".json", "w"), indent=1)''', '''    write_gds(ly, base + ".gds"); write_netlists(info, ports, base)
+    json.dump(info, open(base + ".json", "w"), indent=1)''')
+sub(p, '''    arr.ly.write(base + ".gds")''', '''    write_gds(arr.ly, base + ".gds")''')
+sub(p, '''    ly.write(base + ".gds"); write_netlists(info, ports, base); json.dump(info, open(base + ".json", "w"), indent=1)''',
+       '''    write_gds(ly, base + ".gds"); write_netlists(info, ports, base); json.dump(info, open(base + ".json", "w"), indent=1)''')
+p='scripts/l2_output_pad/build_pad.py'
+sub(p, '''        finalize_hierarchy(self.ly, self.top, self.pad)
+        self.ly.write(path)''', '''        finalize_hierarchy(self.ly, self.top, self.pad)
+        write_gds(self.ly, path)''')
+t=open(p).read()
+m=re.search(r'^import router as RT.*$', t, re.M)
+print('router import line:', m.group(0) if m else None)
+EOF
+grep -n "^import\|^from" scripts/l2_output_pad/build_pad.py | head; grep -n "self.ly.write(path)" scripts/l2_output_pad/build_d2s_slot.py
+```
+
+</details>
+
+*[Rebuild both parts twice with the new writer (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+def sub(p, old, new):
+    t=open(p).read(); assert t.count(old)==1, (p, old); open(p,'w').write(t.replace(old,new))
+sub('scripts/l2_output_pad/build_pad.py', 'import router as RT\n', 'import router as RT\nfrom gdsio import write_gds  # noqa: E402  (no timestamps: a rebuild gives the committed bytes)\n')
+sub('scripts/l2_output_pad/build_d2s_slot.py', '        self.ly.write(path)\n', '        B.write_gds(self.ly, path)\n')
+EOF
+sed -n 26,32p scripts/l2_output_pad/build_pad.py; export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/bytes; for n in 1 2; do python3 scripts/l2_output_pad/build_split_pad.py --out $S/pad_d$n.gds.gz > $S/pd$n.log 2>&1; python3 scripts/l2_output_pad/build_d2s_slot.py --out $S/slot_d$n.gds.gz > $S/sd$n.log 2>&1; sleep 1; done; cmp $S/pad_d1.gds.gz $S/pad_d2.gds.gz && echo pad-bytes-identical; cmp $S/slot_d1.gds.gz $S/slot_d2.gds.gz && echo slot-bytes-identical; grep -E "after rip|wrote" $S/sd1.log | tail -2
+```
+
+</details>
+
+Both parts now rebuild byte-identical. Next: regenerate the split cells with the new writer, rebuild both layouts into the repo, and confirm geometry is unchanged by XOR against the committed files.
+
+*[Regenerate cells and layouts in the repo; XOR vs committed (in the cloud container; error).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/bytes && mkdir -p $S/old && git show HEAD:macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz > $S/old/pad.gds.gz && git show HEAD:macros/gf180mcu_IOPadDiff2Single/layout/klayout/d2s_slot.gds.gz > $S/old/slot.gds.gz && python3 scripts/l2_output_pad/split_cells.py > $S/cells.log 2>&1 && python3 scripts/l2_output_pad/build_split_pad.py > $S/pad_repo.log 2>&1 && python3 scripts/l2_output_pad/build_d2s_slot.py > $S/slot_repo.log 2>&1; grep -E "after rip|wrote" $S/pad_repo.log $S/slot_repo.log | tail -4; git status --short; cat > $S/xor.py <<'EOF'
+import sys, klayout.db as db
+def cmp(a_path, b_path):
+    a=db.Layout(); a.read(a_path); b=db.Layout(); b.read(b_path)
+    ta,tb=a.top_cell(),b.top_cell(); d=[]
+    infos={a.get_info(li).to_s() for li in a.layer_indexes()} | {b.get_info(li).to_s() for li in b.layer_indexes()}
+    for s in sorted(infos):
+        info=db.LayerInfo.from_string(s)
+        la,lb=a.find_layer(info),b.find_layer(info)
+        ra=db.Region(ta.begin_shapes_rec(la)) if la is not None else db.Region()
+        rb=db.Region(tb.begin_shapes_rec(lb)) if lb is not None else db.Region()
+        if not (ra^rb).is_empty(): d.append(s)
+        ta_t=sorted((t.text.string,t.text.x,t.text.y) for t in ta.begin_shapes_rec(la) if t.shape().is_text()) if la is not None else []
+        tb_t=sorted((t.text.string,t.text.x,t.text.y) for t in tb.begin_shapes_rec(lb) if t.shape().is_text()) if lb is not None else []
+        if ta_t!=tb_t: d.append(s+' texts')
+    return ta.name==tb.name, d
+for a_path,b_path in zip(sys.argv[1::2], sys.argv[2::2]):
+    same_name, d = cmp(a_path,b_path)
+    print(a_path.split('/')[-1], 'vs', b_path.split('/')[-1], 'top cell same:', same_name, 'differing layers:', d or 0)
+EOF
+K=macros/gf180mcu_IOPadDiff2Single/layout/klayout; python3 $S/xor.py $S/old/pad.gds.gz $K/gf180mcu_IOPadDiff2Single.gds.gz $S/old/slot.gds.gz $K/d2s_slot.gds.gz
+```
+
+</details>
+
+*[XOR new cells and layouts against the committed ones (in the cloud container; 12 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/bytes && python3 - <<'EOF'
+p='/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/bytes/xor.py'
+t=open(p).read()
+t=t.replace('''        ta_t=sorted((t.text.string,t.text.x,t.text.y) for t in ta.begin_shapes_rec(la) if t.shape().is_text()) if la is not None else []
+        tb_t=sorted((t.text.string,t.text.x,t.text.y) for t in tb.begin_shapes_rec(lb) if t.shape().is_text()) if lb is not None else []''','''        tx=lambda c, l: sorted((t.string, t.x, t.y) for t in db.Texts(c.begin_shapes_rec(l)).each()) if l is not None else []
+        ta_t, tb_t = tx(ta, la), tx(tb, lb)''')
+open(p,'w').write(t)
+EOF
+K=macros/gf180mcu_IOPadDiff2Single/layout/klayout; python3 $S/xor.py $S/old/pad.gds.gz $K/gf180mcu_IOPadDiff2Single.gds.gz $S/old/slot.gds.gz $K/d2s_slot.gds.gz; for c in d2s_nab_pad d2s_nab_slot d2s_nmisc4 d2s_npdh30 d2s_nsw_pad d2s_pab_pad d2s_pab_slot d2s_pbpc d2s_pps d2s_psw_pad; do git show HEAD:$K/prims/$c.gds > $S/old/$c.gds; echo "$S/old/$c.gds $K/prims/$c.gds"; done | xargs python3 $S/xor.py; git status --short $K/prims | grep -v "\.gds$"
+```
+
+</details>
+
+*[Second clean rebuild; byte-compare every output (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && K=macros/gf180mcu_IOPadDiff2Single/layout/klayout && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c/scratchpad/bytes && mkdir -p $S/snap && cp $K/*.gds.gz $S/snap/ && cp $K/prims/*.gds $S/snap/ && python3 scripts/l2_output_pad/split_cells.py > /dev/null 2>&1 && python3 scripts/l2_output_pad/build_split_pad.py > /dev/null 2>&1 && python3 scripts/l2_output_pad/build_d2s_slot.py > /dev/null 2>&1; n=0; for f in $K/*.gds.gz $K/prims/*.gds; do cmp -s $f $S/snap/$(basename $f) || { echo "DIFFERS $f"; n=$((n+1)); }; done; echo "files differing after a second clean rebuild: $n"; sha256sum $K/gf180mcu_IOPadDiff2Single.gds.gz $K/d2s_slot.gds.gz
+```
+
+</details>
+
+A second clean rebuild now reproduces every file byte for byte. Updating the doc's reproducibility line (and fixing the merged paragraph), then committing:
+
+*[Commit and push the deterministic writer (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p='docs/migration/l2-output-pad/FLOORPLAN_SPLIT.md'
+t=open(p).read()
+old='''checks of section 3 are rerun on it (16:10 UTC): unchanged except LU.4 of the pad part, 3.68 um (was 2.10 um at 8 um). Cut G7 is kept as a configuration only'''
+new='''checks of section 3 are rerun on it (16:10 UTC): unchanged except LU.4 of the pad part, 3.68 um (was 2.10 um at 8 um).
+
+Cut G7 is kept as a configuration only'''
+assert old in t; t=t.replace(old,new)
+old='''`check_split.sh` without `--no-build` rebuilds the cells and both parts first. Both builds are deterministic (rebuilt
+and compared by XOR: no difference).'''
+new='''`check_split.sh` without `--no-build` rebuilds the cells and both parts first. **The rebuilds are byte-identical** to the
+committed files (since 3 Dec about 16:30): GDS is written by `scripts/l2_output_pad/gdsio.py` without the write date in
+BGNLIB / BGNSTR and gzipped with mtime 0 and no file name. Before that, a rebuild differed only in those timestamps;
+the geometry was the same (XOR and labels: no difference, layouts and the ten split cells).'''
+assert old in t; t=t.replace(old,new)
+open(p,'w').write(t)
+EOF
+git add -A scripts/l2_output_pad macros/gf180mcu_IOPadDiff2Single/layout docs/migration/l2-output-pad && git status --short | head -20 && git commit -q -F - <<'EOF'
+l2-output-pad: deterministic GDS writing: clean rebuilds give the committed bytes
+
+- gdsio.write_gds: KLayout gds2_write_timestamps off (no date in BGNLIB / BGNSTR), .gz with mtime 0 and no file
+  name. Used by build_pad.py (pad part), build_d2s_slot.py and cells.py (split_cells.py / plan cells).
+- Rewritten once with it: the pad part, d2s_slot and the ten split cells (d2s_nab_pad, d2s_nab_slot, d2s_nmisc4,
+  d2s_npdh30, d2s_nsw_pad, d2s_pab_pad, d2s_pab_slot, d2s_pbpc, d2s_pps, d2s_psw_pad). Geometry and labels identical
+  to 087b23cf (XOR per layer and text lists: no difference); only the timestamp bytes change.
+- A second clean rebuild (split_cells.py, build_split_pad.py, build_d2s_slot.py) reproduces every file byte for byte.
+  Before this, rebuilds differed only in the BGNLIB / BGNSTR dates and the gzip header.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push origin claude/l2-output-pad && break || sleep $((2**i)); done 2>&1 | tail -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Last step: the notes branch (RUNLOG for the hold, the 40 µm build, the checks and the byte identity) and the chat log export.
+
+*[Update RUNLOG and chat log on sudel_buecher, push (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; L=sudelbuecher/logs/migration/l2-output-pad; R=/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/verification/split; cp $R/check_split.txt $L/split_check_c.txt; cp $R/slot/p3d2s.json $L/p3d2s_slot_c.json; cat >> $L/RUNLOG.md <<'EOF'
+
+## 2026-12-03 15:00-16:40: XPS 40u, hold, checks on the 40u sheet, byte-identical rebuilds
+
+- g2-output-pad: XPS 40u nf 5 x 8u (the d2s_pps arrangement) fixes the d2s_sys Zout_1k fail; accepted on migration
+  a315b53d. Merged it (8e5ebf3e); XPS_W default 40 (d2s_pps 9.62 x 13.61, nothing else moved). The 40 um variant
+  checked: DRC die coverage only, antenna 0, Magic CO.4 only, struct LVS match, LU.4 3.68 um.
+- Coordinator HOLD (owner at Chipalooza office hours): finished the running 40 um check, installed that GDS by copy,
+  pushed 16c69ca0 with the 40u sheet LVS and d2s_sys marked "not yet rerun". Four earlier coordinator messages
+  (14:40-14:59) arrived only after the hold; answered where they stood.
+- GO 16:07 (design review in about 27 h). check_split.sh --no-build on 16c69ca0: all pass, LVS pad / slot / sys
+  against the 40u sheet match uniquely (087b23cf). d2s_slot north / east ports sent to l2-slot.
+- Byte identity (coordinator: rebuilt .gds/.gz differed from the committed ones): only the BGNLIB / BGNSTR dates and
+  the gzip header differed; XOR + labels identical. gdsio.write_gds (no GDS timestamps, gzip mtime 0, no name) in
+  build_pad / build_d2s_slot / cells; layouts and ten split cells rewritten once (geometry identical); a second clean
+  rebuild reproduces every file byte for byte. 7d37b47f.
+EOF
+python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/2264e4ce-7da7-51a2-a6a1-213b521e926c.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md "gf180mcuD migration: l2-output-pad (output pad layout integration)" session_01XU3KH8goWzmPrLvQxZr794 "not stated" 2>&1 | tail -1; git add $L sudelbuecher/chatlog/2026-12-01_opus_migration_l2-output-pad.md && git commit -q -F - <<'EOF'
+l2-output-pad: RUNLOG (XPS 40u, hold, checks on the 40u sheet, byte-identical rebuilds; design 7d37b47f), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH8goWzmPrLvQxZr794
+EOF
+git log --oneline -1; for i in 1 2 3 4; do git push origin sudel_buecher && break || { git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); }; done 2>&1 | tail -1
 ```
 
 </details>

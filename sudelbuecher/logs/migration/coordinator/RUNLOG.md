@@ -436,3 +436,15 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - l2-output-pad: option (c) layouts 61ae4656 (d2s_slot 155 x 135 closes, 64 % fill, no fallback), pad part with XPS 40u 16c69ca0. My check_split.sh rerun of 61ae4656 (rebuild): all checks as reported (DRC fill / coverage only, LVS match uniquely pad / slot / sys, LU ok, p3d2s PASS), but the rebuilt GDS files are not byte-identical to the committed ones: XOR pending.
 - Messages to sessions in long turns arrived up to 22 min late (default priority waits for the turn end); this is how g2-output-pad and l2-output-pad kept working on G7 after the reversal. Time-critical messages now go with priority next / now.
 - ~15:00 owner: HOLD (Chipalooza office hours, plan may change). All sessions told; acknowledged. Still running to completion: g1-test-decks d2s_sys rerun (XPS 40u), g2-slot slot_modes 3.3 V typical (with XPS 8u). No merges during the hold.
+
+### 2026-12-03 15:16 - 16:45 UTC
+
+- Owner released the hold ("then continue"). Owner asked for the state of a reviewable GDS for the design review (about 4 Dec 18:20 UTC).
+- Accepted and merged:
+  - g1-test-decks d5973f80 (d2s_sys deck with XPS 40u nf 5: 98 / 1 / 0, Zout_1k Fail closed): 22400431, record c2192bf9.
+  - l2-output-pad 087b23cf (75 um pad part, d2s_slot 155 x 135): 4d4a3708, record 5a268019.
+  - l2-slot 0759671b (d2s_slot placed in slot_16, slot rerouted): cefd497e, record 08b060a8. slot_16.gds md5 e6867f65.
+- Owner ~16:30: "In case of doubt, slot_16.gds in tatzelbrumm/gf180_cm_slot16 is mandatory. Resolve the name discrepancy as you see fit." Resolved in CLAUDE.md section 1 (952ac95c): slot_16 = tapeout deliverable; gf180_cm_ip__single2diff2single = repository and schematic top.
+- h-harness run 11 (Tim's main fd1c3ba, no absorb): both pads at standard 75 um positions (pitch 170 um); gds-prefill rc 0; chip XOR 0 for slot and both pads; pin_reach 14 / 14; no shared nets; frame strips clear. Step 3 (gds-final, extract-top, lvs-top, padframe LVS) running.
+- h-harness package eddfd8e0: acceptance ON HOLD. My clean-worktree LVS of the output pad view: match uniquely, but property error: the view spice has XPS w=8u nf=1, the layout has 40u (5 x 8u). Stale since h-harness c8ec2601. Sent back ~16:40 (fix the view, rebuild the package, make the view check fail on property errors). Everything else passes (slot md5 = migration, check_slot16 ok, pads XOR 0, LEF = spice pins).
+- g2-slot 6553b4a1 (slot benches with the real output pad part): rerun in acc_dv on the merge with migration. check_slot_split_d2s PASS 466 / 331 / 0; check_d2s_sheet PASS; slot_modes 3.3 V identical; tb_sheets within 4 uV / 0.03 % (solver level); crit3 and devv running.

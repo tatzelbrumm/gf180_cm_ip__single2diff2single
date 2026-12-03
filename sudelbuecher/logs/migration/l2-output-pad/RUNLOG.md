@@ -319,3 +319,18 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
   die-coverage / fill; antenna 0; Magic CO.4 (d2s_dio) / CO.1 (pmos_d2s_loads corners, located at x 7.1-39.2,
   y 9.3-29.8) only, both pre-existing; LVS struct, vs sheets (pad, d2s_slot) and d2s_sys: match; LU ok; p3d2s PASS.
 - Design branch 61ae4656 pushed, reported with the check commands. The divided cells need nothing from their owners.
+
+## 2026-12-03 15:00-16:40: XPS 40u, hold, checks on the 40u sheet, byte-identical rebuilds
+
+- g2-output-pad: XPS 40u nf 5 x 8u (the d2s_pps arrangement) fixes the d2s_sys Zout_1k fail; accepted on migration
+  a315b53d. Merged it (8e5ebf3e); XPS_W default 40 (d2s_pps 9.62 x 13.61, nothing else moved). The 40 um variant
+  checked: DRC die coverage only, antenna 0, Magic CO.4 only, struct LVS match, LU.4 3.68 um.
+- Coordinator HOLD (owner at Chipalooza office hours): finished the running 40 um check, installed that GDS by copy,
+  pushed 16c69ca0 with the 40u sheet LVS and d2s_sys marked "not yet rerun". Four earlier coordinator messages
+  (14:40-14:59) arrived only after the hold; answered where they stood.
+- GO 16:07 (design review in about 27 h). check_split.sh --no-build on 16c69ca0: all pass, LVS pad / slot / sys
+  against the 40u sheet match uniquely (087b23cf). d2s_slot north / east ports sent to l2-slot.
+- Byte identity (coordinator: rebuilt .gds/.gz differed from the committed ones): only the BGNLIB / BGNSTR dates and
+  the gzip header differed; XOR + labels identical. gdsio.write_gds (no GDS timestamps, gzip mtime 0, no name) in
+  build_pad / build_d2s_slot / cells; layouts and ten split cells rewritten once (geometry identical); a second clean
+  rebuild reproduces every file byte for byte. 7d37b47f.

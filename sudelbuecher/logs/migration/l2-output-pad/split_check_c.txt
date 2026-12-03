@@ -10,8 +10,8 @@ LVS pad: Circuits match uniquely. MATCH -> macros/gf180mcu_IOPadDiff2Single/veri
 LVS slot: Circuits match uniquely. MATCH -> macros/gf180mcu_IOPadDiff2Single/verification/split/slot/lvs_src/d2s_slot.lvs.out
 LVS sys: Circuits match uniquely. MATCH -> macros/gf180mcu_IOPadDiff2Single/verification/split/sys/d2s_sys.lvs.out
 LU pad | view | LU.3 max (um) | LU.4 max (um) | LU.7 NMOS | LU.7 PMOS | COMP under Latchup_MK (um2) |
-LU pad | block | 7.16 (ok) | 2.10 (ok) | 777.7 % (ok) | 1424.9 % (ok) | 4851 |
+LU pad | block | 7.16 (ok) | 3.68 (ok) | 777.7 % (ok) | 734.6 % (ok) | 4851 |
 LU pad | pad | 0.84 (ok) | 0.84 (ok) | - | - | 4851 |
-LU pad | amplifier | 7.16 (ok) | 2.10 (ok) | 73.6 % (ok) | 77.1 % (ok) | 0 |
+LU pad | amplifier | 7.16 (ok) | 3.68 (ok) | 73.6 % (ok) | 43.1 % (ok) | 0 |
 LU slot | `d2s_slot` | 12.78 (ok) | 9.53 (ok) | 7.1 % (ok) | 5.2 % (ok) |
 d2s_slot precheck: PASS
