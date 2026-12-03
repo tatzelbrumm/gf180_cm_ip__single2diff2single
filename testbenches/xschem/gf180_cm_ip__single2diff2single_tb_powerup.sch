@@ -208,14 +208,16 @@ value="
 .param vring=3.3 vddd=3.3 v3=3.3 v5=3.3 vin=0.691 vterm=1.1
 .temp 27
 * relaxed tolerances: at the default ones the enable after the vdd_3v3 ramp crawls (48-60 us: 7.5 min; whole run > 25 min)
-.option klu method=gear rshunt=1e12 reltol=3e-3 abstol=1e-10 vntol=1e-5
+* no KLU: since the input pad split (s2d_slot on vdd_5v0) KLU stops at 6.6 us in the vdd_5v0 ramp (timestep too small);
+* the default sparse solver runs the whole deck in seconds
+.option method=gear rshunt=1e12 reltol=3e-3 abstol=1e-10 vntol=1e-5
 .control
 tran 0.1u 140u 0 0.2u
 let i5_ua = -1e6*i(V5)
 let i3_ua = -1e6*i(V3)
 let vout = v(s16_an_1)
 let vcm_s = v(x1.s16_an_0_vcm)
-let en3 = v(x1.s16_an_0_en_3v3)
+let en3 = v(x1.s16_an_1_en_3v3)
 meas tran w0q0 avg i5_ua from=30u to=39u
 meas tran w0q1 avg i3_ua from=30u to=39u
 meas tran w0q2 avg vout from=30u to=39u

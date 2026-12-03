@@ -5,13 +5,15 @@ import sys, os, json
 sys.path.insert(0, os.path.dirname(__file__))
 import slot_modes
 from simlib import run_deck
+# en0 / en0b: the S2D enables, slot-internal since the input pad split (2026-12-03): read as xs.en_3v3 / xs.en_3v3_b
 NETS = ["bus0", "bus1", "vcm_n", "vref_n", "vcm_s", "vref_s", "en0", "en0b", "outp", "outn", "vinp", "vinn"]
+NODE = {"en0": "xs.en_3v3", "en0b": "xs.en_3v3_b"}
 
 def deck(v, tramp, corner, temp=27):
     d = slot_modes.deck("v3_off_en1", v, corner, temp, tstop=tramp + 40e-6)
     d = d.replace(f"V5 v5 0 PWL(0 0 5u {v})", f"V5 v5 0 PWL(0 0 {tramp} {v})")
     d = d.replace("Ven enable 0 PWL(0 0 5u 0 10u 3.3)", "Ven enable 0 3.3")
-    meas = "".join(f"meas tran pk_{n} max v({n})\necho MEAS pk_{n} $&pk_{n}\n" for n in NETS)
+    meas = "".join(f"meas tran pk_{n} max v({NODE.get(n, n)})\necho MEAS pk_{n} $&pk_{n}\n" for n in NETS)
     meas += "meas tran pk_i5 min i(v5)\necho MEAS pk_i5 $&pk_i5\n"
     return d.replace(".control\n", ".control\n", 1).replace("meas tran en3 avg", meas + "meas tran en3 avg", 1)
 

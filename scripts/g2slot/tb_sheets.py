@@ -44,11 +44,11 @@ C1 1 2 \{2.1e-3*c_length*c_width\}
 
 MODE_WIN = [("default", 20, [("out_minus_vcm", "v(s16_an_1)-v(x1.s16_an_0_vcm)"),
              ("d2s_in", "v(x1.s16_an_1_vinp)-v(x1.s16_an_1_vinn)"), ("vbus0", "v(analog_bus0)"),
-             ("vbus1", "v(analog_bus1)"), ("en3", "v(x1.s16_an_0_en_3v3)"), ("i5_ua", "-1e6*i(V5)")])]
+             ("vbus1", "v(analog_bus1)"), ("en3", "v(x1.s16_an_1_en_3v3)"), ("i5_ua", "-1e6*i(V5)")])]
 MODE_WIN = [(n, t, MODE_WIN[0][2]) for n, t in (("default", 20), ("mon", 40), ("swap", 60), ("bg_select", 80),
                                                   ("disabled", 100))]
 PUP_WIN = [(n, t, [("i5_ua", "-1e6*i(V5)"), ("i3_ua", "-1e6*i(V3)"), ("vout", "v(s16_an_1)"),
-                   ("vcm_s", "v(x1.s16_an_0_vcm)"), ("en3", "v(x1.s16_an_0_en_3v3)")])
+                   ("vcm_s", "v(x1.s16_an_0_vcm)"), ("en3", "v(x1.s16_an_1_en_3v3)")])
            for n, t in (("v5_on_v3_off", 30), ("all_on_enabled", 85), ("after_v3_drop", 125))]
 
 def _windows(wins, span=9):
@@ -131,7 +131,9 @@ tran 0.1u 110u 0 0.2u
 .param vring=3.3 vddd=3.3 v3=3.3 v5=3.3 vin=0.691 vterm=1.1
 .temp 27
 * relaxed tolerances: at the default ones the enable after the vdd_3v3 ramp crawls (48-60 us: 7.5 min; whole run > 25 min)
-.option klu method=gear rshunt=1e12 reltol=3e-3 abstol=1e-10 vntol=1e-5
+* no KLU: since the input pad split (s2d_slot on vdd_5v0) KLU stops at 6.6 us in the vdd_5v0 ramp (timestep too small);
+* the default sparse solver runs the whole deck in seconds
+.option method=gear rshunt=1e12 reltol=3e-3 abstol=1e-10 vntol=1e-5
 .control
 tran 0.1u 140u 0 0.2u
 """ + _windows(PUP_WIN) + r"""meas tran i5pk min i(V5) from=5u to=40u

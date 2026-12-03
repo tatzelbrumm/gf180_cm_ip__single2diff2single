@@ -22,3 +22,5 @@ if {![llength [info commands append_xschem_library_path_unique]]} {
 source [file dirname [info script]]/../../../glue/xschemrc_glue.tcl
 # full-path symbol references below macros/ (glue/<cell>/schematic/xschem/<cell>.sym)
 append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../..]
+# the slot part of the split input pad (s2d_slot and its sub-cells; g2-input-pad's folder, 2026-12-03)
+append XSCHEM_LIBRARY_PATH :[file normalize [file dirname [info script]]/../../../gf180mcu_IOPadSingle2Diff/schematic/xschem]
