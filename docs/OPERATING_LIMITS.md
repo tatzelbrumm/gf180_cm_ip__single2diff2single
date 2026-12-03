@@ -13,7 +13,7 @@ LIMIT_CHANGES.md`, which also records the owner's decisions quoted below as "dec
 | Part | Layout | Note |
 | --- | --- | --- |
 | Input pad `gf180mcu_IOPadSingle2Diff`, 75 x 350 um pad part (resistor-and-diode block, CDM, input pair, outputs `x`, `y`) | DRC 0 (density / fill only), LVS match [R] | the amplifier is split: `s2d_slot` (112 x 133 um) sits in the slot behind the pad |
-| Output pad `gf180mcu_IOPadDiff2Single` | **155 x 350 um** (`absorb=4`), DRC coverage only, LVS match [R] | owner 2026-12-03 11:45: split like the input pad (75 um pad part + slot block) decided; which split is still open; **not done yet [O]** |
+| Output pad `gf180mcu_IOPadDiff2Single` | **155 x 350 um** (`absorb=4`), DRC coverage only, LVS match [R] | owner 2026-12-03 11:45: split like the input pad (75 um pad part + slot block); option (c), fail-safe on its own (owner ~14:10); **not done yet [O]** |
 | `slot_16`, 1274.27 x 412.71 um | re-routed on `s2d_slot`, DRC 0, LVS match (39 ports) [R] | no art and no Metal4 shield (owner, 2026-12-03) |
 | Hand-off package `handoff/gf180_cm_slot16/` | slot and both pad views | views: Magic round trip XOR 0, view LVS "Circuits match uniquely" [V] (`outputs/harness_update_912d235b/` on `sudel_buecher`) |
 
@@ -44,6 +44,38 @@ otherwise [R] (same section 8; decks on the slot schematic):
 
 The rule does not cover the order of the register bits at chip reset (the harness's document) or a software fault [O].
 The power-up order itself was not simulated [R, same section].
+
+### 1.1 What the harness does with the slot's supplies, and what the firmware must do
+
+History: on 2026-12-03 at 13:42 UTC the owner chose a rule "slot 16's `vdd_5v0` on whenever the pad ring is up", because
+the split output pad then under discussion was not fail-safe with the slot unpowered. The harness RTL below showed that
+the rule cannot be met (the slot is unpowered after reset and whenever another project is selected), and at about
+14:10 UTC the owner dropped it and returned the output pad split to option (c), which is fail-safe without such a rule.
+
+The harness's register logic [V, read only; Tim's `main` `fd1c3ba` as in fork branch `absorb-fill10-example` `cd187f2`],
+as context for the sequencing rule of section 1:
+
+- Register 0x51 (`verilog/rtl/housekeeping.v:79`, "user project configuration"); lines 608 to 613 write bit 0
+  `proj_ena` (the slot's `enable`), bit 1 `proj_5v0_ena`, bit 2 `proj_3v3_ena`, bit 3 `proj_dig_ena`, bits 7:4
+  `analog_bus_ena`.
+- On power-on reset (`porb` low, `housekeeping.v:377` to `395`) all of them are 0: `proj_sel <= 5'h00` ("Diagnostic
+  project selected"), `proj_ena <= 1'b0` (392), `proj_5v0_ena <= 1'b0` (394), `proj_3v3_ena <= 1'b0` (395). After reset
+  slot 16 is unpowered and disabled.
+- The bits reach **only the slot selected in register 0x50** (`verilog/rtl/user_project_control_base.v`: `select =
+  (proj_sel == proj_addr)` (93); `proj_ena = select & enable` (129); `proj_5v0_ena = select & power_5v0_ena` (134);
+  `proj_3v3_ena = select & power_3v3_ena` (135)). Changing 0x50 away from slot 16 drops its `enable` and both supplies
+  on the same edge.
+- One SPI write sets all bits of 0x51 on the same clock edge (`housekeeping.v:608` to `613`): the logic defines no order
+  between bits 1 and 2.
+- The harness repository has no firmware (no `.c`, `.h`, `.s` or `.hex` file); the only code that writes 0x51 is the
+  test driver's encoder `verilog/dv/harness.py:296` to `300` (`proj_config()`), which sets no order.
+
+So the sequencing rule of section 1 is up to the firmware. Requirements on it **[O]** (for the owner / Tim):
+
+| # | Requirement |
+| --- | --- |
+| 1 | With 0x50 = slot 16 and bit 0 (`enable`) = 0, power slot 16 up with **two writes** to 0x51: first bit 2 (`vdd_3v3`) alone, then bits 2 and 1 (`vdd_5v0`); then set bit 0. Not one write with both bits. |
+| 2 | Before changing 0x50 away from slot 16: clear bit 0 (`enable`), then bit 1 (`vdd_5v0`), then bit 2 (`vdd_3v3`), each as its own write, because changing the selection drops `enable` and both supplies at once. |
 
 ## 2. Supplies
 
@@ -114,7 +146,7 @@ extracted by h-harness.
 
 | Item | Status |
 | --- | --- |
-| Output pad split into a 75 um pad part + slot block, re-routed `slot_16`, new views and package | [O] split decided (owner 11:45), the split option still open, not done |
+| Output pad split into a 75 um pad part + slot block, re-routed `slot_16`, new views and package | [O] split decided (owner 11:45), option (c) (owner ~14:10), not done |
 | Harness build with the current package | quick build to `gds-prefill` [V] (`outputs/testbuild_ec6bbe15/` on `sudel_buecher`): placement and XOR ok, all 13 pad pins reach slot metal, no shared nets, frame strips clear; gds-final, extraction, LVS, DRC not run [O] |
 | Owner decisions in `LIMIT_CHANGES.md` still marked [P] above (output `vref` window, `vdd_3v3` static current, disabled-pad overvoltage) | [P] |
-| Order of the slot power bits at chip reset (harness document) | [O] |
+| Order of the slot power bits at chip reset | answered in section 1.1: all 0x51 bits reset to 0, so the order is the firmware's; firmware requirements 1 / 2 of section 1.1 [O] |

@@ -16,6 +16,9 @@
 * ADDED for the split (fail-safe with the slot's 5 V gated off; owner may choose cut G7 instead, then these go):
 *   XPIP XPIN  inverter en_bdp = not en_hvd: SB and SABN clamp without the slot (today their gate en_bd came from en_delay)
 *   XPDH1 XPDH2  weak pull-down on en_hvd (as XPDE1 / XPDE2): an undriven en_hvd reads "disabled"
+*                L 30 um (not 50 as XPDE): the L 50 cell does not fit the 75 um pad part (l2-output-pad FLOORPLAN_SPLIT.md);
+*                enabled it draws 1.67 / 6.13 uA from the slot's en_hvd driver at 3.0 / 5.5 V (tt 27 C), 0.95 .. 10.4 uA over
+*                corners and -40 .. 125 C (verification/sim/results/pdh_l30.md, scripts/sim_pdh.py)
 *   XPS  PMOS pass switch a -> ag, gate en_bdp, n-well DVDD: opens with the clamps, so the slot's PMOS drain on a (XPCR,
 *        in the gated n-well) cannot pull the clamped OP gates down
 * Includes: units.spice ../../../gf180_cm_io/netlist/schematic/gf180_cm_io__asig_out.spice
@@ -60,7 +63,7 @@ XSABN vabn en_bdp DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
 * ADDED (5): local inverter, weak pull-down on en_hvd, pass switch
 XPIP en_bdp en_hvd DVDD DVDD pfet_06v0 w=2u l=0.7u nf=1
 XPIN en_bdp en_hvd DVSS DVSS nfet_06v0 w=1u l=0.7u nf=1
-XPDH1 en_hvd en_hvd pdh DVSS nfet_06v0 w=0.5u l=50u nf=1
-XPDH2 pdh en_hvd DVSS DVSS nfet_06v0 w=0.5u l=50u nf=1
+XPDH1 en_hvd en_hvd pdh DVSS nfet_06v0 w=0.5u l=30u nf=1
+XPDH2 pdh en_hvd DVSS DVSS nfet_06v0 w=0.5u l=30u nf=1
 XPS a en_bdp ag DVDD pfet_06v0 w=8u l=0.7u nf=1
 .ends gf180mcu_IOPadDiff2Single
