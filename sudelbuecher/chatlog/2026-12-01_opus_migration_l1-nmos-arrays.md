@@ -8,7 +8,7 @@ Session `session_01XU3KH7CEmfZthdVDdKb9nL`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 02:41; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 02:55; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -8573,7 +8573,7 @@ git fetch -q origin migration && git log --oneline -3 origin/migration && git sh
 
 </details>
 
-*[Log the acceptance on sudel_buecher (in the cloud container).]*
+*[Log the acceptance on sudel_buecher (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -8591,6 +8591,401 @@ The coordinator accepted the nine gate-line cells at 6e33ad80 (migration acd6d4d
 cells: no action until the owner decides. The pad blocks can now rebuild on the new cells.
 EOF
 CHATLOG_COMPACT_INLINE=1 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl $S/chat.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL claude-opus-5-5 && cp $S/chat.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git add sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (nine cells accepted); chat log updated
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q origin sudel_buecher 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -1 /var/tmp/claude-0/push.err; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done
+```
+
+</details>
+
+The coordinator has accepted all nine re-laid-out cells; the acceptance record is on `migration` (acd6d4d5). Its own rerun passed every check, and the regenerated layouts are identical to mine. The latch-up checker gave the same values I reported.
+
+- **`nfold_rb_slot`:** the coordinator confirmed that the cell correctly has no end dummies, since you removed DFLD.
+- **Next step:** the pad blocks can now rebuild with the new cells: `ncasc_s2d_pad` in the input pad, `nab_d2s_pad` and `ncasc_d2s_pad` in the output pad.
+- **Open decision for you:** whether my other 13 cells also move to a single-contact-row guard ring. They are untouched until you decide. The estimated saving is in `macros/nmos_primitives/verification/RING.md`.
+
+I've added the acceptance to the run log and updated the chat log.
+
+## Turn 22 — 2026-12-03 02:45
+
+**User:**
+
+Open decision for you: whether my other 13 cells also move to a single-contact-row guard ring : Yes.
+
+**Assistant:**
+
+You've decided the other 13 cells also get the single-contact-row ring. Three of them (`bg_nsmall_slot`, `nsw_rb_slot`, `oa_nsmall_slot`) are cells l2-slot breaks up in its block, so I'll tell the coordinator they changed too. First I'm reading the original row builder's ring code.
+
+*[Find the ring code in the row builder (in the cloud container; 54 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "ring\|RWd\|RW\b" scripts/primitives/nmos/mos_array.py | head -80
+```
+
+</details>
+
+*[Read the ring drawing code and ring_w uses (in the cloud container; 76 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 336,392p scripts/primitives/nmos/mos_array.py; grep -n "ring_w\|ArraySpec(\|MosArray(" scripts/primitives/nmos/nmos_arrays.py scripts/primitives/nmos/stack_array.py | head -20
+```
+
+</details>
+
+*[Single-row ring default in the row builder (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && mkdir -p $S/ring13/old && cp macros/nmos_primitives/layout/gds/*.gds $S/ring13/old/ && cp macros/nmos_primitives/layout/*.json $S/ring13/old/ && python3 - <<'EOF'
+p='scripts/primitives/nmos/mos_array.py'
+s=open(p).read()
+rep=[('''    ring_w: float = 0.84           # ring COMP width; 0.84 um holds two contact rows''',
+'''    ring_w: float = 0.38           # ring COMP width: one contact row (owner, 2026-12-03: "DOUBLE GUARD RING MAY BE
+    #                                EXCESSIVE"); 0.84 um holds two rows'''),
+('''            if side in "SN":
+                for yc in (y0 + e + co // 2, y1 - e - co // 2):
+                    self.contacts_x(x0 + e, x1 - e, yc)
+            else:
+                ya = (y0 + RWd + 350) if ring["S"] else (y0 + e)
+                yb_ = (y1 - RWd - 350) if ring["N"] else (y1 - e)
+                for xc in (x0 + e + co // 2, x1 - e - co // 2):
+                    self.contacts_y(xc, ya, yb_)''',
+'''            two = RWd >= 2 * (co + e) + R["co_sp"]                # two contact rows fit (0.84 um ring)
+            if side in "SN":
+                for yc in ((y0 + e + co // 2, y1 - e - co // 2) if two else ((y0 + y1) // 2,)):
+                    self.contacts_x(x0 + e, x1 - e, yc)
+            else:
+                ya = (y0 + RWd + 350) if ring["S"] else (y0 + e)
+                yb_ = (y1 - RWd - 350) if ring["N"] else (y1 - e)
+                segs = [(ya, yb_)]
+                if not two:                                      # no contact under the vias of the ring-net buses
+                    for gy in sorted(buses.get(s.ring_net, [])):
+                        sa, sb = segs.pop()
+                        segs += [(sa, gy - 400), (gy + 400, sb)]
+                for xc in ((x0 + e + co // 2, x1 - e - co // 2) if two else ((x0 + x1) // 2,)):
+                    for sa, sb in segs:
+                        if sb - sa >= co:
+                            self.contacts_y(xc, sa, sb)'''),
+('''Guard ring: substrate tap (P+ COMP, n-polarity) or n-well tap (N+ COMP in n-well, p-polarity), two
+contact rows,''','''Guard ring: substrate tap (P+ COMP, n-polarity) or n-well tap (N+ COMP in n-well, p-polarity), one
+contact row (0.38 um; 0.84 um gives two rows),''')]
+for a,b in rep:
+    assert s.count(a)==1, a[:50]
+    s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+grep -n "buses\[" scripts/primitives/nmos/mos_array.py | head -5; grep -n "buses = \|buses.setdefault" scripts/primitives/nmos/mos_array.py | head
+```
+
+</details>
+
+*[Rebuild all 22 in memory, compare to before (in the cloud container; 31 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 244,252p scripts/primitives/nmos/mos_array.py && cd scripts/primitives/nmos && python3 -c "
+import sys, json; sys.path.insert(0,'..')
+import nmos_arrays, klayout.db as db
+from line_array import LineArray
+from mos_array import MosArray
+S='/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/ring13/old'
+for n in nmos_arrays.PRIMITIVES:
+    spec=nmos_arrays.PRIMITIVES[n]()
+    a=LineArray(spec) if getattr(spec,'lines',None) else MosArray(spec)
+    b=db.Layout(); b.read(f'{S}/{n}.gds')
+    tot=sum((db.Region(a.cell.begin_shapes_rec(li))^db.Region(b.top_cell().begin_shapes_rec(b.find_layer(a.ly.get_info(li))))).count() for li in a.ly.layer_indexes() if b.find_layer(a.ly.get_info(li)) is not None)
+    o=json.load(open(f'{S}/{n}.json'))
+    pn=lambda i: sorted(set(p['net'] for p in i['pins']))
+    print(f'{n:22s} {o[\"width\"]:6.2f} x {o[\"height\"]:6.2f} = {o[\"area\"]:7.1f} -> {a.info[\"width\"]:6.2f} x {a.info[\"height\"]:6.2f} = {a.info[\"area\"]:7.1f}  xor {tot:5d}  ports {pn(a.info)==pn(o)}')
+"
+```
+
+</details>
+
+*[Run all checks on the 22 primitives (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD && python3 scripts/primitives/nmos/run_nmos.py all > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/ring13/run_all.txt 2>&1; echo rc=$? >> /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/ring13/run_all.txt
+```
+
+</details>
+
+*[Created task "Single-row ring on the other 13 NMOS cells".  
+Set task 8 to in_progress.]*
+
+The checks on all 22 cells are running in the background, which takes about ten minutes. After they finish, I'll run the latch-up check on the 13 cells, update the records and docs, push, and tell the coordinator.
+
+The uncommitted changes are files the background check run is still writing; committing now would capture half-rebuilt cells. Checking how far the run is:
+
+*[Check background run progress (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/ring13/run_all.txt | tail -5; ls -t /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives/verification/ | head -3; cd /home/user/gf180_cm_ip__single2diff2single && git status --short | wc -l
+```
+
+</details>
+
+*[Show what is uncommitted (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short; ls -lt macros/nmos_primitives/layout/gds | head -4; date -u
+```
+
+</details>
+
+The run is only on the first of 22 cells, which leaves the repository half-regenerated. I'll wait for the run to finish instead of committing that state. Loading the wait tool:
+
+*[Called ToolSearch (0 lines of output).]*
+
+The background run will notify me when it finishes, so no extra wait is needed. I'll commit and push the complete set once all 22 cells are rebuilt and checked; committing now would capture half-rebuilt cells.
+
+## Turn 23 — 2026-12-03 02:53
+
+**User:**
+
+<task-notification>
+<task-id>bfsir7wbx</task-id>
+<tool-use-id>toolu_01AoPEmhZGsysetbnMC1VubE</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/tasks/bfsir7wbx.output</output-file>
+<status>completed</status>
+<summary>Background command "Run all checks on the 22 primitives" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Read the check results of all 22 cells (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad/ring13/run_all.txt | tail -26
+```
+
+</details>
+
+All 22 cells pass every check, including the negative tests. Next: confirm the 13 from their raw logs, check that the nine accepted cells are still identical, and run both latch-up checks on the 13.
+
+*[Verify logs, XOR the nine, latch-up on the 13 (in the cloud container; 29 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/nmos_primitives && T13="nmirror_tree_slot nmirror_tree_pad nsink_d2s_pad oa_nsmall_slot nsw_rb_slot nsink_s2d_pad nsink_s2d_narrow nsink_s2d_el nmirror_tree_s2d_pad nsw_s2d_pad nen_s2d_pad nmisc_d2s_pad bg_nsmall_slot"; for c in $T13; do printf "%-21s drc:%s lvs:%s magic:%s netgen:%s neg:%s\n" $c "$(grep -rhc 'DRC RESULT: SUCCESS (0 violations)' verification/$c/drc/*.log)" "$(grep -c 'Congratulations! Netlists match' verification/$c/lvs/$c.lvs.log)" "$(grep -rh 'COUNT' verification/$c/magic/ | sort -u | tr -d '\n')" "$(grep -c 'Circuits match uniquely' verification/$c/magic/$c.magic.lvs/$c.lvs.out)" "$(grep -c 'does not match -> PASS' verification/$c/negative/result.txt)"; done; cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+import klayout.db as db, subprocess, tempfile, os
+for n in ["bg_npair_slot","oa_npair_slot","oa_triode_slot","nmirror_rb_slot","nmirror_bd_slot","nfold_rb_slot","ncasc_d2s_pad","ncasc_s2d_pad","nab_d2s_pad"]:
+    f=os.path.join(tempfile.mkdtemp(),"r.gds"); open(f,"wb").write(subprocess.run(["git","show",f"HEAD:macros/nmos_primitives/layout/gds/{n}.gds"],capture_output=True).stdout)
+    a=db.Layout(); a.read(f); b=db.Layout(); b.read(f"macros/nmos_primitives/layout/gds/{n}.gds")
+    print(n, sum((db.Region(a.top_cell().begin_shapes_rec(li))^db.Region(b.top_cell().begin_shapes_rec(b.find_layer(a.get_info(li))))).count() for li in a.layer_indexes()), end="; ")
+print()
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; python3 -I $S/lu/lu_check.py $(for c in nmirror_tree_slot nmirror_tree_pad nsink_d2s_pad oa_nsmall_slot nsw_rb_slot nsink_s2d_pad nsink_s2d_narrow nsink_s2d_el nmirror_tree_s2d_pad nsw_s2d_pad nen_s2d_pad nmisc_d2s_pad bg_nsmall_slot; do echo macros/nmos_primitives/layout/gds/$c.gds; done) | tee $S/ring13/lu13.md
+```
+
+</details>
+
+*[Latch-up check on the double-ring versions (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad; python3 -I $S/lu/lu_check.py $(for c in nmirror_tree_slot nmirror_tree_pad nsink_d2s_pad oa_nsmall_slot nsw_rb_slot nsink_s2d_pad nsink_s2d_narrow nsink_s2d_el nmirror_tree_s2d_pad nsw_s2d_pad nen_s2d_pad nmisc_d2s_pad bg_nsmall_slot; do echo $S/ring13/old/$c.gds; done) | tee $S/ring13/lu13_old.md
+```
+
+</details>
+
+*[Rewrite the 13-cell section of RING.md (in the cloud container; 24 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && python3 - <<EOF
+import json, re
+M="macros/nmos_primitives"; S="$S/ring13"
+p=f"{M}/verification/RING.md"; s=open(p).read()
+i=s.index("**My other cells, still with the double ring")
+j=s.index("At the stretto stage the owner's rule")
+def parse(f):
+    d={}
+    for l in open(f):
+        m=re.match(r"\| \`(\w+)\` \| ([0-9.]+) \((ok|\*\*> 15\*\*)\) \| - \| ([0-9.]+) %", l)
+        if m: d[m.group(1)]=(float(m.group(2)), float(m.group(4)))
+    return d
+new, old = parse(f"{S}/lu13.md"), parse(f"{S}/lu13_old.md")
+L=["**The other 13 cells, now also with one contact row** (owner, 2026-12-03: \"Yes\"; row builder",
+"\`scripts/primitives/nmos/mos_array.py\`, default ring 0.38 um). All 22 cells were rerun with",
+"\`python3 scripts/primitives/nmos/run_nmos.py all\`: PDK KLayout DRC, PDK KLayout LVS, Magic DRC, netgen and the",
+"negative test pass for every cell (\`summary.txt\`). The nine gate-line cells above are unchanged (XOR 0). Latch-up was",
+"checked with l2-slot's \`lu_check.py\`, on the double-ring and on the single-ring GDS files:","",
+"| Cell | Before (um, um2) | After (um, um2) | Saved (um2) | LU.3, max (um; MV 15) | LU.7 before | LU.7 after (guideline 3 %) |",
+"| --- | --- | --- | --- | --- | --- | --- |"]
+for n in new:
+    o=json.load(open(f"{S}/old/{n}.json")); a=json.load(open(f"{M}/layout/{n}.json"))
+    d,r7=new[n]; _,r7o=old[n]
+    lu3=f"{d:.2f}" + (" **> 15**" if d>15 else (" (at the limit)" if abs(d-15)<0.01 else ""))
+    L.append(f"| \`{n}\` | {o['width']:.2f} x {o['height']:.2f}, {o['area']:.0f} | {a['width']:.2f} x {a['height']:.2f}, {a['area']:.0f} | {o['area']-a['area']:.0f} | {lu3} | {r7o:.1f} % | {r7:.1f} %{' **< 3 %**' if r7<3 else ''} |")
+L+=["","Findings:","",
+"- **LU.3, rule: \`nsink_s2d_pad\` (18.47 um) and \`nsink_s2d_narrow\` (19.82 um) exceed 15 um.** Both already did",
+"  with the double ring: narrowing the ring does not move its inner edge, so LU.3 is unchanged. The diffusions",
+"  in the middle of these grids are too far from every ring side. Block taps outside the cell cannot fix that; it",
+"  needs a P+ tap strip inside the cell, for example between the grid rows. \`nsink_s2d_el\` is at exactly 15.00 um.",
+"  Not changed yet: the owner decides, and the input pad (l2-input-pad) places these cells.",
+"- **LU.7, guideline:** one contact row halves the tap contact area. The four sink cells \`nsink_d2s_pad\`,",
+"  \`nsink_s2d_pad\`, \`nsink_s2d_narrow\` and \`nsink_s2d_el\` drop below 3 % (1.8 to 2.6 %; 3.9 to 5.3 % with two",
+"  rows). Remedies: the double ring back on these four, or a tap strip inside, which would also fix LU.3.",
+"- \`bg_nsmall_slot\`, \`nsw_rb_slot\` and \`oa_nsmall_slot\` are broken up by l2-slot in the block (rule 0). Their",
+"  generator output changes with the ring like the others.",""]
+s=s[:i]+"\n".join(L)+"\n"+s[j:]
+s=s.replace("Checks of all nine after the change:","Checks of the nine gate-line cells after the change:")
+open(p,"w").write(s)
+EOF
+grep -n "LU.3, rule" macros/nmos_primitives/verification/RING.md; sed -n '/The other 13 cells/,/^Findings/p' macros/nmos_primitives/verification/RING.md | head -24
+```
+
+</details>
+
+Now `SUMMARY.md` (sizes of the 13, ring note, open problems) and the generator preamble.
+
+*[Update SUMMARY.md and doc generator for all 22 rings (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import json, re
+M="macros/nmos_primitives"
+T13="nmirror_tree_slot nmirror_tree_pad nsink_d2s_pad oa_nsmall_slot nsw_rb_slot nsink_s2d_pad nsink_s2d_narrow nsink_s2d_el nmirror_tree_s2d_pad nsw_s2d_pad nen_s2d_pad nmisc_d2s_pad bg_nsmall_slot".split()
+p='docs/migration/l1-nmos-arrays/SUMMARY.md'; s=open(p).read()
+for n in T13:
+    i=json.load(open(f"{M}/layout/{n}.json"))
+    s,k=re.subn(rf"^\| `{n}` \| [0-9.]+ x [0-9.]+ \|", f"| `{n}` | {i['width']:.2f} x {i['height']:.2f} |", s, flags=re.M)
+    assert k==1, n
+old='''   - **One contact row in the guard ring** (owner: "DOUBLE GUARD RING MAY BE EXCESSIVE"): 0.38 um instead of
+     0.84 um on all nine cells. Latch-up LU.3 (design manual 14.3.1, MV: NCOMP within 15 um of a Psub tap; not in
+     the KLayout deck) is met in each cell, worst case 7.83 um. The other 13 cells keep the double ring; the area
+     a single ring would save is listed in `macros/nmos_primitives/verification/RING.md`.'''
+new='''   - **One contact row in the guard ring** (owner: "DOUBLE GUARD RING MAY BE EXCESSIVE"; for the other 13
+     cells: "Yes"): 0.38 um instead of 0.84 um on all 22 cells. Latch-up rules of the design manual 14.3.1 (not in
+     the KLayout deck) are checked per cell in `macros/nmos_primitives/verification/RING.md`. LU.3 (MV: NCOMP
+     within 15 um of a Psub tap) holds in 20 cells; for the two input-pad sinks, see "Open problems". LU.7 (tap
+     contacts / gate area > 3 %, guideline) holds in all but the four sink cells.'''
+assert s.count(old)==1; s=s.replace(old,new)
+rep=[("`nsink_s2d_pad` (63.1 x 39.5 um) fits D0","`nsink_s2d_pad` (62.2 x 38.6 um) fits D0"),
+("`nsink_s2d_el` (34.78 x 93.5 um, nine rows of two fingers)","`nsink_s2d_el` (33.86 x 92.6 um, nine rows of two fingers)"),
+("The narrow form `nsink_s2d_narrow` (42.6 x 64.3 um) is still wider","The narrow form `nsink_s2d_narrow` (41.7 x 64.3 um) is still wider")]
+for a,b in rep:
+    if s.count(a)!=1: print("MISSING", a); continue
+    s=s.replace(a,b)
+old='''- **Antenna and density** rule decks are excluded, as in `FLOW.md`.'''
+new='''- **Latch-up LU.3 in the input-pad sinks:** in `nsink_s2d_pad` (18.47 um) and `nsink_s2d_narrow` (19.82 um) the
+  diffusions in the middle of the grid are more than 15 um from every ring side; `nsink_s2d_el` is at 15.00 um.
+  This was so with the double ring too. It needs a P+ tap strip inside the cell, which block taps cannot replace;
+  that is an owner decision, and l2-input-pad places these cells. The same four sink cells fall below the LU.7
+  guideline (3 %) with one contact row (`RING.md`).
+- **Antenna and density** rule decks are excluded, as in `FLOW.md`.'''
+assert s.count(old)==1; s=s.replace(old,new)
+open(p,'w').write(s)
+p='scripts/primitives/nmos/doc_nmos.py'; s=open(p).read()
+old='''of a Psub tap; not in the KLayout deck) is checked per cell; the worst case is 7.83 um. The other cells still
+have the double ring. Table and the area a single ring would save: `macros/nmos_primitives/verification/RING.md`.'''
+new='''of a Psub tap; not in the KLayout deck) is checked per cell; the worst case is 7.83 um. Since the owner's "Yes"
+(2026-12-03) the other 13 cells have the single ring too (row builder default 0.38 um). LU.3 and LU.7 of all 22
+cells, with two findings on the input-pad sinks: `macros/nmos_primitives/verification/RING.md`.'''
+assert s.count(old)==1; s=s.replace(old,new)
+old='''**Guard ring of the gate-line cells: one contact row**'''
+new='''**Guard ring: one contact row**'''
+assert s.count(old)==1; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+grep -n "nsink_s2d" docs/migration/l1-nmos-arrays/SUMMARY.md | head; python3 scripts/primitives/nmos/doc_nmos.py
+```
+
+</details>
+
+*[Recompute the open-sides width of nsink_s2d_narrow (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 100,108p docs/migration/l1-nmos-arrays/SUMMARY.md; cd scripts/primitives/nmos && python3 -c "
+import sys; sys.path.insert(0,'..')
+import nmos_arrays
+from mos_array import MosArray
+spec=nmos_arrays.PRIMITIVES['nsink_s2d_narrow'](ring=dict(N=True,S=True,E=False,W=False))
+a=MosArray(spec); print('W/E open:', a.info['width'], a.info['height'])
+"
+```
+
+</details>
+
+The 40.1 µm open-sides figure still holds (40.13 µm), so that line stays. Committing and pushing:
+
+*[Commit and push the 13-cell ring change (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add -A macros/nmos_primitives scripts/primitives/nmos docs/migration/l1-nmos-arrays && git status --short | grep -v "^[MADR] " | head -5; git diff --cached --stat | tail -1; git commit -q -m "l1-nmos-arrays: one-row guard ring on the other 13 NMOS cells (owner: yes)
+
+mos_array.py default ring 0.38 um, one contact row (no contact under the
+ring-net vias). run_nmos.py all: all 22 cells pass PDK KLayout DRC/LVS, Magic
+DRC, netgen and the negative test; the nine accepted gate-line cells are
+unchanged (XOR 0). Each of the 13 is 0.92 um smaller in W and H.
+Latch-up (lu_check.py, design manual 14.3.1): LU.3 > 15 um in nsink_s2d_pad
+(18.47) and nsink_s2d_narrow (19.82), the same with the double ring (needs a
+tap inside the cell; owner decision); LU.7 guideline < 3 % in the four sink
+cells with one contact row. Details: verification/RING.md.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q -u origin claude/l1-nmos-arrays 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -2 /var/tmp/claude-0/push.err; sleep $((2**i)); done; git status --short | wc -l
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Set task 8 to completed.]*
+
+*[Log the 13-cell change on sudel_buecher (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && cat >> sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-03, about 01:45 to 02:05: one-row guard ring on the other 13 cells
+
+Owner, in this session, to "whether my other 13 cells also move to a single-contact-row guard ring": "Yes."
+
+`mos_array.py` default ring: 0.38 um, one contact row, and no contact under the vias of the ring-net buses.
+`run_nmos.py all`:
+- All 22 cells pass the four checks and the negative test, read from the logs.
+- The nine accepted gate-line cells are unchanged (XOR 0).
+- The 13 are each 0.92 um smaller in W and H (19 to 162 um2).
+- Three of them (`bg_nsmall_slot`, `nsw_rb_slot`, `oa_nsmall_slot`) are l2-slot's to break up; the coordinator was
+  told.
+
+Latch-up (`lu_check.py`, on the double-ring and on the single-ring GDS files):
+- **LU.3 > 15 um in `nsink_s2d_pad` (18.47) and `nsink_s2d_narrow` (19.82); `nsink_s2d_el` at 15.00.**
+  - The numbers are the same with the double ring: the violation predates this change.
+  - The middle of the grid is too far from every ring side, so it needs a tap strip inside the cell.
+  - Left for the owner.
+- LU.7 (guideline, 3 %): the four sink cells drop to 1.8 to 2.6 % with one contact row; they had 3.9 to 5.3 % with
+  two.
+
+Pushed 89ed17e7; table in `macros/nmos_primitives/verification/RING.md`. Reported to the coordinator.
+EOF
+CHATLOG_COMPACT_INLINE=1 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl $S/chat.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL claude-opus-5-5 && cp $S/chat.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git add sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (one-row ring on the other 13 cells, latch-up findings); chat log updated
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q origin sudel_buecher 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -1 /var/tmp/claude-0/push.err; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done

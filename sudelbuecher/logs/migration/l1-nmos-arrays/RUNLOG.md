@@ -377,3 +377,25 @@ The coordinator accepted the nine gate-line cells at 6e33ad80 (migration acd6d4d
 
 `nfold_rb_slot` without end dummies is confirmed as correct, since the owner removed DFLD. The other 13 double-ring
 cells: no action until the owner decides. The pad blocks can now rebuild on the new cells.
+
+## 2026-12-03, about 01:45 to 02:05: one-row guard ring on the other 13 cells
+
+Owner, in this session, to "whether my other 13 cells also move to a single-contact-row guard ring": "Yes."
+
+`mos_array.py` default ring: 0.38 um, one contact row, and no contact under the vias of the ring-net buses.
+`run_nmos.py all`:
+- All 22 cells pass the four checks and the negative test, read from the logs.
+- The nine accepted gate-line cells are unchanged (XOR 0).
+- The 13 are each 0.92 um smaller in W and H (19 to 162 um2).
+- Three of them (`bg_nsmall_slot`, `nsw_rb_slot`, `oa_nsmall_slot`) are l2-slot's to break up; the coordinator was
+  told.
+
+Latch-up (`lu_check.py`, on the double-ring and on the single-ring GDS files):
+- **LU.3 > 15 um in `nsink_s2d_pad` (18.47) and `nsink_s2d_narrow` (19.82); `nsink_s2d_el` at 15.00.**
+  - The numbers are the same with the double ring: the violation predates this change.
+  - The middle of the grid is too far from every ring side, so it needs a tap strip inside the cell.
+  - Left for the owner.
+- LU.7 (guideline, 3 %): the four sink cells drop to 1.8 to 2.6 % with one contact row; they had 3.9 to 5.3 % with
+  two.
+
+Pushed 89ed17e7; table in `macros/nmos_primitives/verification/RING.md`. Reported to the coordinator.
