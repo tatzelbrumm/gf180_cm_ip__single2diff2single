@@ -282,5 +282,22 @@ reports the consequences again; no fallback is called for it.
 Owner decisions this morning: R1..R4 bodies to DVDD (fixed by the owner, deck rerun on the drawn sheets, body-tie
 models removed); **no keepers** on the s16_ls5 level shifters (11:35): the power sequencing rule (enable 0, slot
 vdd_3v3 before vdd_5v0 on; enable 0, vdd_5v0 before vdd_3v3 off) is an operating limit for the harness owner.
-Open for the owner: frame crossings on the slot sheets (cosmetic), input offset limit (+-20 mV vs sd about 7 mV),
+Open for the owner: frame crossings on the slot sheets (cosmetic; decided later: the [P] frames win), input offset limit (+-20 mV vs sd about 7 mV; decided ~11:40 UTC: tolerated for now, known deviation),
 output pad width. l1-logic-macros' lvlshift_up characterization (2 Dec 13:15) was never accepted: rerun running.
+
+**2026-12-03 11:45 UTC. Owner: "for now, split the output pad".** Same scheme as the input pad: pad part on the
+standard 75 x 350 um gutted `asig_out` (name `gf180mcu_IOPadDiff2Single` kept), the rest a slot block `d2s_slot`,
+wrapper `d2s_sys` for the decks; the 155 um layout stays until the split is merged. Order: l2-output-pad updates its
+partition proposal (`PARTITION_75UM.md`, due 13:30) and l2-slot reports the slot position (due 13:30); after the
+coordinator's acceptance g2-output-pad draws the sheets (equivalence to the unsplit pad), then l2-output-pad lays out
+pad part and `d2s_slot`, l2-slot places and routes, g1-test-decks runs the `d2s_sys` deck, h-harness regenerates views.
+Deadline for the layout: 4 Dec 12:00 UTC.
+
+**2026-12-03 11:50 UTC. Blocking finding (h-harness test build, confirmed by the coordinator).** Tim's frame and
+`slot16_wrapper.gds` (harness `main`) carry one Metal3 strip per analog pin inside the slot's west edge: slot x 0.24 to
+4.24, y 272.695 to 317.015 (`s16_an[0]`) and y 102.695 to 147.015 (`s16_an[1]`). In the chip each strip shorts the
+slot Metal3 it touches: today 7 shapes on the 7 input-pad nets (all become one net) and 12 shapes on the output pad
+pin nets, all in l2-slot's cells `slot_16` / `p3_pinw1`. Fix in the slot only (the frame is Tim's): no Metal3 / Via2
+in the strips plus spacing, pad nets in on Metal2. l2-slot fixes and adds the check; h-harness reruns the test build;
+the d2s_slot pins follow the same rule. Evidence: `sudel_buecher`,
+`sudelbuecher/logs/migration/h-harness/outputs/testbuild_912d235b/`.

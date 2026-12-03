@@ -277,7 +277,7 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 | routing metal | Metal1 0 um2, Metal2 39 um2, Metal3 12 um2 |
 | renders | `macros/s16_ctrl/s16_ls5/layout/render/s16_ls5.png` (whole, block ports labelled), `s16_ls5_detail.png` |
 
-Input inverter (std_inv_2, vdd3), level_shift_5v, output inverter (hv_inv_1, vdd5), as in the flat s16_ctrl before. No keeper room (owner's open decision; compactness first). Moved to macros/s16_ctrl/s16_ls5/ on 2026-12-03 (s16_mode and s16_ctrl have their own directories); re-checked against fd5d2c48.
+Input inverter (std_inv_2, vdd3), level_shift_5v, output inverter (hv_inv_1, vdd5), as in the flat s16_ctrl before. No keepers (owner, 3 Dec 11:35). Moved to macros/s16_ctrl/s16_ls5/ on 2026-12-03 (s16_mode and s16_ctrl have their own directories); re-checked against fd5d2c48.
 
 Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
 in 3.54, out_b 2.43, in_b 2.08, vdd5 1.35, vss 1.22, out 0.46, vdd3 0.46.
@@ -332,7 +332,7 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 | routing metal | Metal1 115 um2, Metal2 964 um2, Metal3 174 um2 |
 | renders | `macros/s16_ctrl/layout/render/s16_ctrl.png` (whole, block ports labelled), `s16_ctrl_detail.png` |
 
-Parent of s16_mode and the eight s16_ls5, plus the switch matrix (ten xgate) and the en_3v3 drivers (two hv_inv_1); two rows around one 14 um channel. Top row: XLLD, XLLX, XLSB, XLBD and s16_mode (east end); bottom row: the xgate cluster (west end, four columns at most three high, grouped by shared nets; XH1 / XH2 under the short columns), then XLRC, XLE, XLO, XLS mirrored. Every sub-block on the 0.7 um grid (off-grid placement left s16_ls5's adjacent out / out_b / vdd5 stubs unreachable). bg5 = en5, bg5_b = en5_b (the sheet's 0 V joins). Ports: pad nets on the west edge, the rest on the east edge (slot floorplan, SLOT_PLAN.md). No keeper room (owner's open decision). Routed on the eighth attempt.
+Parent of s16_mode and the eight s16_ls5, plus the switch matrix (ten xgate) and the en_3v3 drivers (two hv_inv_1); two rows around one 14 um channel. Top row: XLLD, XLLX, XLSB, XLBD and s16_mode (east end); bottom row: the xgate cluster (west end, four columns at most three high, grouped by shared nets; XH1 / XH2 under the short columns), then XLRC, XLE, XLO, XLS mirrored. Every sub-block on the 0.7 um grid (off-grid placement left s16_ls5's adjacent out / out_b / vdd5 stubs unreachable). bg5 = en5, bg5_b = en5_b (the sheet's 0 V joins). Ports: pad nets on the west edge, the rest on the east edge (slot floorplan, SLOT_PLAN.md). No keepers (owner, 3 Dec 11:35). Routed on the eighth attempt.
 
 Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
 vss 29.22, vdd5 23.73, vdd3 8.77, outn 8.74, outp 8.13, vinp 7.12, lx5 5.91, bd5_b 5.52, bd5 3.7, vinn 3.69, rc5 3.58, bus1 3.55, en5 2.99, sb5_b 2.91, ld5_b 2.88, vcm_pad 2.87, oa 2.83, rc5_b 2.67, bus0 2.61, lx5_b 2.5, en_3v3 2.33, oa5_b 2.33, en 1.99, vcm_rb 1.98, bs 1.9, ld5 1.81, sb5 1.79, en5_b 1.78, rc 1.78, vref_rb 1.72, bs5_b 1.7, en_3v3_b 1.59, d0 1.53, d5 1.49, enable 1.49, bs5 1.36, oa5 1.36, d4 1.28, vref_pad 1.26, d2 1.15, d6 1.15, ld 1.1, lx 0.94, sb 0.94, bd 0.9, d3 0.85, d1 0.69.

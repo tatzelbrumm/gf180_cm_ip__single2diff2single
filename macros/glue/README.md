@@ -9,7 +9,8 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`, branch `claude/l1-logi
 **taken unchanged**; nothing here is a new design. One macro per cell, in the folder form of the GF180 project
 template (`Makefile`, `schematic/xschem`, `layout`, `netlist`, `testbenches`, `verification`), with a
 `PROVENANCE.md` (repository, commit, path, licence, sha256 of every source file). **One exception, designed here:**
-`ls_up_fs`, the fail-safe level shifter for the slot's control (section 3), a port of the IHP cell of that name.
+`ls_up_fs`, a fail-safe level shifter (section 3), a port of the IHP cell of that name; **not used** by the owner's
+decision of 2026-12-02 (the glue logic uses the infrastructure's level shifters), kept for reference.
 
 Sources (Apache-2.0, `LICENSES/Apache-2.0.txt`; copyright Open Circuit Design, LLC):
 `RTimothyEdwards/gf180mcu_ocd_ip__biasgen` at `96a93f8`, `RTimothyEdwards/gf180mcu_ocd_ip__analog_switches` at
@@ -29,7 +30,8 @@ Supplies: `3.3 V` = slot `vdd_3v3` or the pads' always-on `VDD`; `5 V` = slot `v
 | `analog_pswitch_small` | PMOS-only switch (4 x 6 um), same enable path | as above; conducts only for signals above about 1 V | 31.14 x 14.30, M1 M2 M3 | `dvdd dvss avdd in avss enable out` | `avdd` off: 3.1 mA at 3.3 V (typ) [V] | Ron at `avdd` 252 .. 408 Ohm (typ); open below ~1 V; leakage <= 285 pA |
 | `level_shift_5v` | differential-input latch level shifter, 3.3 V -> `vdd` | `vdd` 3.0 .. 5.5 V only, inputs `in_p`/`in_n` complementary 3.3 V levels | 9.75 x 16.30, M1 M2 M3 | `in_n in_p out vdd vss` | `vdd` off: unpowered, about 0 V [I]; input drivers off: **holds its last state** (latch) [V] | input threshold (through two Avalon inverters) 1.17 .. 1.57 V; flips at `in_p` >= 1.45 V; delay <= 1.12 ns (20 fF); static <= 8.6 nA |
 | `sw_lvl_shift` | the analog switches' level shifter, outputs `out` and `outn` | `avdd` only, inputs as above | 10.77 x 13.02, M1 M2 M3 | `in_p in_n out outn avdd avss` (layout labels `vdd` / `vss`, section 5) | as `level_shift_5v` [V] | threshold 1.17 .. 1.57 V; flips at `in_p` >= 1.43 V; delay <= 1.87 ns; static <= 3.1 nA |
-| `ls_up_fs` | **fail-safe** 3.3 V -> `vddh` level shifter, needs no 3.3 V supply (designed here, port of IHP `ls_up_fs`) | `vddh` = slot `vdd_5v0`, 3.0 .. 5.5 V; inputs `in`, `in_b` complementary 3.3 V levels | 108.41 x 29.32, M1 M2 | `vddh vss in in_b out out_b` | inputs unpowered (slot 3.3 V off): `out` = 0 V, `out_b` = `vddh` in every case; `vddh` power-up peak <= 0.28 V [V] | threshold 1.58 .. 2.02 V; enable <= 7.6 ns, disable <= 4.1 ns (50 fF); `vddh` current enabled <= 581 nA at 5.5 V (143 nA at 3.0 V), disabled <= 0.12 nA |
+| `lvlshift_up` | level shifter latch of the PDK pad library (`gf180mcu_ocd_io`, core of `io_lvlshft`), unchanged; `lvlshift_up_glue` = the same with pin labels | `DVDD` 3.0 .. 5.5 V; inputs `IN`, `INB` complementary 3.3 V levels | 5.54 x 12.91, M1 | `DVDD DVSS IN INB OUT` | 3.3 V inputs unpowered: powers up low (<= 0.77 V, floating), but **holds a high state** when the 3.3 V goes off [V] | threshold 1.17 .. 1.57 V; latch flips at `IN` >= 2.38 V; delay <= 1.59 ns; static <= 0.35 nA |
+| `ls_up_fs` | **not used** (owner, 2026-12-02; kept for reference): fail-safe 3.3 V -> `vddh` level shifter, needs no 3.3 V supply (designed here, port of IHP `ls_up_fs`) | `vddh` = slot `vdd_5v0`, 3.0 .. 5.5 V; inputs `in`, `in_b` complementary 3.3 V levels | 108.41 x 29.32, M1 M2 | `vddh vss in in_b out out_b` | inputs unpowered (slot 3.3 V off): `out` = 0 V, `out_b` = `vddh` in every case; `vddh` power-up peak <= 0.28 V [V] | threshold 1.58 .. 2.02 V; enable <= 7.6 ns, disable <= 4.1 ns (50 fF); `vddh` current enabled <= 581 nA at 5.5 V (143 nA at 3.0 V), disabled <= 0.12 nA |
 | `hv_inv_1` | 5 V inverter pfet_05v0 2/0.5, nfet_05v0 1/0.6 | `vdd` 3.0 .. 5.5 V | 3.18 x 7.09, M1 | `vdd A X vss` | about 0 V [I] | threshold 1.15 .. 2.84 V (3.0 .. 5.5 V); delay <= 375 ps |
 | `gate_drive_3v3` | strong 3.3 V **inverting** driver (out = NOT in) | `dvdd` 3.0 .. 3.6 V | 44.70 x 5.11, M1 M2 | `dvdd dvss out in` | about 0 V [I] | delay <= 587 ps into 1 pF; static <= 77 nA |
 | `std_inv_2` | Avalon inv_2 + tap_2 | 3.0 .. 3.6 V | 4.22 x 4.78, M1 | `VDD VSS A Y` | rests <= 0.31 V when its supply is switched off (as the slot's `en_3v3` driver) [V] | threshold 1.15 .. 1.55 V; delay <= 124 ps (20 fF) |
@@ -63,10 +65,12 @@ except `analog_switch_med` (Metal4, 77.8 um high). Metal1 / Metal2 only: `ls_up_
   (its drain / source diodes go to the substrate), but no source cell is one; `analog_pswitch_small` is the opposite
   (PMOS only).
 - **Slot control from the slot's switched 3.3 V into its `vdd_5v0` domain** (reference select and power-down, bus
-  switch enables, the master enable): `ls_up_fs`, one per bit, `in` and `in_b` from the 3.3 V decoder, `vddh` =
-  `vdd_5v0`; `out` / `out_b` drive the 5 V side (e.g. `xgate` `ena` / `ena_b`). With the slot's 3.3 V off the outputs
-  are `out` = 0, `out_b` = `vddh`. The harness shifters (`level_shift_5v`, `sw_lvl_shift`, also the one inside
-  `analog_switch_small`) latch in that state and must not be used for this.
+  switch enables, the master enable): by the owner's decision of 2026-12-02, the infrastructure's level shifters:
+  `lvlshift_up` (PDK pad library; `IN` and `INB` from the 3.3 V decoder, e.g. `INB` from `std_inv_2`; `DVDD` =
+  `vdd_5v0`) or `level_shift_5v`. **Neither is fail-safe** (section 3): with the slot's 3.3 V switched off while a bit
+  is high, both keep it high. `lvlshift_up` at least powers up low with the 3.3 V off; `level_shift_5v` powers up
+  **high**. `lvlshift_up`'s `OUT` is an unbuffered latch node (follow it with `hv_inv_1` for a driven output); its
+  latch flips only from 2.38 V on `IN` at vddh 5.5 V (0.6 V margin to a 3.0 V logic high). `ls_up_fs` is not used.
 - **3.3 V to the ring for `en_3v3` / `en_3v3_b`:** in the scheme of `docs/migration/g2-slot/INTERFACE.md`
   (branch `claude/g2-slot`) the pad makes it: `en_3v3` (weak pull-down) -> `std_inv_2` -> `in_n` -> `std_inv_2` ->
   `in_p`, both inverters on the pads' **always-on** 3.3 V `VDD`, then `level_shift_5v` on `DVDD`. Simulated
@@ -84,7 +88,7 @@ With the slot's supplies off and the pad ring up, what does the level shifter's 
 
 | how the shifter is driven | slot 3.3 V switched off while enabled | ring powered up while the slot is off | file |
 | --- | --- | --- | --- |
-| inverters on the **slot's** 3.3 V (as inside `analog_switch_small`) | out **stays high** (15 of 15) | out came up **high** (15 of 15) | `level_shift_5v/.../level_shift_5v_failsafe.md`, `sw_lvl_shift/.../sw_lvl_shift_failsafe.md` |
+| inverters on the **slot's** 3.3 V (as inside `analog_switch_small`) | out **stays high** (`level_shift_5v`: 30 of 30 at vddh 3.0 and 5.5 V; `sw_lvl_shift`: 15 of 15 at 5 V, earlier bench) | out came up **high** (same counts; 1 us and 100 us ramps for `level_shift_5v`, 10 us for `sw_lvl_shift`) | `level_shift_5v/.../level_shift_5v_failsafe.md`, `sw_lvl_shift/.../sw_lvl_shift_failsafe.md` |
 | inverters on the pads' **always-on** `VDD`, `en_3v3` from the slot's driver (g2-slot's scheme) | out = 0.000 V (30 of 30, with and without a 0.5/10 um pull-down on `en_3v3`) | out = 0.000 V (30 of 30) | `level_shift_5v/.../level_shift_5v_failsafe_padscheme.md` |
 
 So no source cell is fail-safe on its own. For the pads, `level_shift_5v` with two `std_inv_2` on their always-on
@@ -92,7 +96,31 @@ So no source cell is fail-safe on its own. For the pads, `level_shift_5v` with t
 shifter latching there with `vdd_3v3` off (reference cores on, bus switches closed). For the slot the IHP fail-safe
 shifter was therefore ported as `ls_up_fs`, the one authorized exception to "do not design".
 
-### `ls_up_fs`
+### The three 3.3 V -> 5 V level shifters compared (owner's question of 2026-12-02)
+
+All [V]: `testbenches/spice/run_levelshift.py` (`level_shift_5v`, `lvlshift_up`) and `run_lsfs.py` (`ls_up_fs`), 5
+corners x -40 / 27 / 125 C; inputs from Avalon `inv_2` on the slot's 3.3 V; `vddh` 3.0 .. 5.5 V.
+
+| | `level_shift_5v` (harness, biasgen) | `lvlshift_up` (PDK pad library) | `ls_up_fs` (designed here; **not used**) |
+| --- | --- | --- | --- |
+| size (um), metals | 9.75 x 16.30, M1 M2 M3 | 5.54 x 12.91, M1 (no pin labels as delivered; wrapper `lvlshift_up_glue` adds them) | 108.41 x 29.32, M1 M2 |
+| pins | `in_n in_p out vdd vss` | `DVDD DVSS IN INB OUT` | `vddh vss in in_b out out_b` |
+| inputs | complementary 3.3 V | complementary 3.3 V | complementary 3.3 V |
+| output | buffered (two inverters) | latch node, not buffered | buffered, `out` and `out_b` |
+| input threshold (a, through the drivers) | 1.17 .. 1.57 V | 1.17 .. 1.57 V | 1.58 .. 2.02 V |
+| latch flips from `in_p` / `IN` alone at | <= 1.45 V | <= 2.38 V (vddh 5.5 V) | (no latch to flip) |
+| delay | <= 1.12 ns (20 fF) | <= 1.59 ns (20 fF) | enable <= 7.6 ns, disable <= 4.1 ns (50 fF) |
+| static `vddh` current | <= 8.6 nA | <= 0.35 nA | <= 581 nA enabled (5.5 V), <= 0.12 nA disabled |
+| slot 3.3 V off, `vddh` powers up (1 us / 100 us) | out comes up **high** (full `vddh`), 30 of 30 | out comes up **low**: peak <= 0.77 V, ends 0.36 .. 0.77 V (floating latch node), 0 of 30 high | out low: peak <= 0.28 V, ends <= 41 nV |
+| slot 3.3 V switched off while out high | **latches high**, 30 of 30 | **latches high**, 30 of 30 | goes low (<= 1.7 us) |
+| slot 3.3 V switched off while out low | stays low | stays low | stays low |
+| result files | `level_shift_5v/.../level_shift_5v_levelshift.md`, `_failsafe.md` | `lvlshift_up/.../lvlshift_up_levelshift.md`, `_failsafe.md` | `ls_up_fs/.../ls_up_fs.md` |
+
+(30 = 15 corner x temperature cases at each of `vddh` 3.0 and 5.5 V.) So with the infrastructure's shifters the slot's
+control is not fail-safe against its 3.3 V being switched off while a bit is high; `lvlshift_up` is the better of
+the two at power-up.
+
+### `ls_up_fs` (not used: owner's decision of 2026-12-02; kept for reference)
 
 - **Principle (IHP):** `XN1` (gate `in`) pulls node `x` low; a weak leaker (10 x `pfet_06v0` 0.5/20 um in series)
   always pulls `x` high; `XPF` (gate `y`) latches `x` high once disabled; `y` = NOT `x`, then two inverters to `out`
@@ -130,6 +158,8 @@ rules); in a container set up on 2026-12-01 first `bash scripts/env/repair_setup
 
 | cell | Magic DRC | KLayout DRC | netgen LVS | KLayout LVS | testbench results |
 | --- | --- | --- | --- | --- | --- |
+| `lvlshift_up` (as delivered) | COUNT 0 | 0 violations | topology match, **no pins** (the cell has no labels) | fails, no pins | |
+| `lvlshift_up_glue` | COUNT 0 | 0 violations | match | match | `results/lvlshift_up_levelshift.md`, `_failsafe.md` |
 | `ls_up_fs` | COUNT 0 | 0 violations | match | match | `results/ls_up_fs.md` (and the `ls_up_fs_ingated*` comparisons) |
 | `xgate` | COUNT 0 | 0 violations | match | match | `results/xgate_switch.md`, `xgate_unpowered.md` |
 | `level_shift_5v` | COUNT 0 | 0 violations | match | match | `results/level_shift_5v_levelshift.md`, `_failsafe.md`, `_failsafe_padscheme.md` |
