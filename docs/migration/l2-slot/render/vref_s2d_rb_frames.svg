@@ -223,7 +223,9 @@ text {font-family: Sans-Serif;}
 <path class="l10" stroke-dasharray="3.5372,3.5372" style="fill:none;" d="M211.948 246.598L735.159 246.598L735.159 368.189L211.948 368.189L211.948 246.598"/>
 <path class="l10" stroke-dasharray="3.5372,3.5372" style="fill:none;" d="M348.278 486.096L436.708 486.096L436.708 581.895L348.278 581.895L348.278 486.096"/>
 <path class="l10" stroke-dasharray="3.5372,3.5372" style="fill:none;" d="M138.256 486.096L340.909 486.096L340.909 581.895L138.256 581.895L138.256 486.096"/>
-<path class="l10" stroke-dasharray="3.5372,3.5372" style="fill:none;" d="M265.375 263.179L416.443 263.179L416.443 561.63L265.375 561.63L265.375 263.179"/>
+<path class="l10" stroke-dasharray="3.5372,3.5372" style="fill:none;" d="M265.375 263.179L328.012 263.179L328.012 340.555L265.375 340.555L265.375 263.179"/>
+<path class="l10" stroke-dasharray="3.5372,3.5372" style="fill:none;" d="M353.805 484.254L416.443 484.254L416.443 561.63L353.805 561.63L353.805 484.254"/>
+<path class="l10" stroke-dasharray="3.5372,3.5372" style="fill:none;" d="M265.375 484.254L328.012 484.254L328.012 561.63L265.375 561.63L265.375 484.254"/>
 <text fill="#0099cc"  xml:space="preserve" font-size="12.6455" transform="translate(52.7335, 159.057)" >vdd</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="12.6455" transform="translate(54.7335, 615.946)" >vss</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="12.6455" transform="translate(65.5395, 469.023)" >ni</text>
@@ -258,7 +260,7 @@ text {font-family: Sans-Serif;}
 <text fill="#0099cc"  xml:space="preserve" font-size="10.3463" transform="translate(304.328, 342.688)" >vref</text>
 <text fill="#222222"  xml:space="preserve" font-size="15.3279" transform="translate(307.747, 673.189)" >         vref_s2d_rb_frames_preview.sch</text>
 <text fill="#222222"  xml:space="preserve" font-size="15.3279" transform="translate(307.747, 651.082)" >C. Maier (IHP) / g2-slot</text>
-<text fill="#222222"  xml:space="preserve" font-size="15.3279" transform="translate(726.227, 651.082)" >2026-12-03  02:03:13</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.3279" transform="translate(725.227, 651.082)" >2026-12-03  04:13:44</text>
 <text fill="#222222"  xml:space="preserve" font-size="38.3197" transform="translate(138.256, 671.959)" >SCHEM</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="10.3463" transform="translate(608.041, 217.412)" >vbnc</text>
 <path class="l1" d="M399.862 346.082L399.862 500.835"/>
@@ -324,5 +326,7 @@ text {font-family: Sans-Serif;}
 <text fill="#222222"  xml:space="preserve" font-size="11.4959" transform="translate(60.88, 80.9133)" >loaded by SF (gate ni, a copy of the tree's NMOS current); SPD pulls vref to vss when disabled (en_b high).</text>
 <text fill="#222222"  xml:space="preserve" font-size="11.4959" transform="translate(60.88, 100.073)" >Ported from the hand-drawn IHP sheet (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, claude/c4-replica-bias)</text>
 <text fill="#222222"  xml:space="preserve" font-size="11.4959" transform="translate(60.88, 119.233)" >by scripts/g2slot/port_sheets.py: same placement and wiring, gf180 devices and sizes from macros/pad_ref_rb/netlist/source/pad_ref_rb.spice. F drawn once (IHP: 4 x F1..F4), no dummies.</text>
-<text fill="#880088"  xml:space="preserve" font-size="9.57992" transform="translate(269.059, 255.665)" >[P] nfold_vref_rb</text>
+<text fill="#880088"  xml:space="preserve" font-size="9.57992" transform="translate(269.059, 255.665)" >[P] nfold_rb_slot</text>
+<text fill="#880088"  xml:space="preserve" font-size="9.57992" transform="translate(357.489, 476.74)" >[P] l2s_n_w2l6nf2</text>
+<text fill="#880088"  xml:space="preserve" font-size="9.57992" transform="translate(269.059, 476.74)" >[P] l2s_n_w1l1</text>
 </svg>

@@ -794,7 +794,7 @@ text {font-family: Sans-Serif;}
 <text fill="#0099cc"  xml:space="preserve" font-size="5.40375" transform="translate(452.544, 528.634)" >bd</text>
 <text fill="#222222"  xml:space="preserve" font-size="8.00555" transform="translate(168.693, 678.158)" >         vcm_rb_frames_preview.sch</text>
 <text fill="#222222"  xml:space="preserve" font-size="8.00555" transform="translate(168.693, 666.611)" >C. Maier (IHP) / g2-slot</text>
-<text fill="#222222"  xml:space="preserve" font-size="8.00555" transform="translate(388.826, 666.611)" >2026-12-03  02:03:12</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.00555" transform="translate(388.826, 666.611)" >2026-12-03  04:13:43</text>
 <text fill="#222222"  xml:space="preserve" font-size="20.0139" transform="translate(80.1706, 677.515)" >SCHEM</text>
 <text fill="#ff0000"  xml:space="preserve" font-size="3.00208" transform="translate(718.113, 285.846)" >D</text>
 <text fill="#ff0000"  xml:space="preserve" font-size="3.00208" transform="translate(718.113, 268.932)" >S</text>
@@ -811,9 +811,9 @@ text {font-family: Sans-Serif;}
 <text fill="#ff0000"  xml:space="preserve" font-size="3.00208" transform="translate(717.15, 498.493)" >B</text>
 <text fill="#ff0000"  xml:space="preserve" font-size="3.00208" transform="translate(702.604, 498.493)" >G</text>
 <text fill="#222222"  xml:space="preserve" font-size="4.00277" transform="translate(720.999, 495.292)" >nfet_06v0</text>
-<text fill="#666600"  xml:space="preserve" font-size="4.00277" transform="translate(721.48, 508.543)" >1 x 2u / 6u</text>
-<text fill="#666600"  xml:space="preserve" font-size="4.00277" transform="translate(721.48, 503.732)" >nf=1</text>
-<text fill="#222222"  xml:space="preserve" font-size="4.00277" transform="translate(688.377, 491.704)" >XMDM[1:0]</text>
+<text fill="#666600"  xml:space="preserve" font-size="4.00277" transform="translate(721.48, 508.543)" >1 x 3u / 6u</text>
+<text fill="#666600"  xml:space="preserve" font-size="4.00277" transform="translate(721.48, 503.732)" >nf=2</text>
+<text fill="#222222"  xml:space="preserve" font-size="4.00277" transform="translate(697.377, 491.704)" >XMDM</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="6.60458" transform="translate(727.735, 525.579)" >vss</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="6.60458" transform="translate(675.473, 502.486)" >bd</text>
 <text fill="#666600"  xml:space="preserve" font-size="4.00277" transform="translate(590.139, 624.97)" >1 * 12e-6 / 12e-6</text>
@@ -1158,7 +1158,7 @@ text {font-family: Sans-Serif;}
 <text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(429.451, 394.661)" >[P] pmos_rb_tubs</text>
 <text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(444.846, 583.253)" >[P] nmirror_bd_slot (1/2)</text>
 <text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(695.02, 475.486)" >[P] nmirror_bd_slot (2/2)</text>
-<text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(356.323, 583.253)" >[P] nsw_vcm_rb</text>
+<text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(356.323, 583.253)" >[P] l2s_n_w1l1</text>
 <text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(570.895, 594.799)" >[P] capb_cb</text>
 <text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(123.47, 329.231)" >[P] l2s_rvcm (1/2)</text>
 <text fill="#880088"  xml:space="preserve" font-size="5.00347" transform="translate(879.763, 283.045)" >[P] l2s_rvcm (2/2)</text>

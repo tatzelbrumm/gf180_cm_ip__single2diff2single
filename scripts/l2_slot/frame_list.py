@@ -27,23 +27,23 @@ FRAMES = {
     # pmos_slot_switches, oa_nsmall_slot, bg_nsmall_slot and P0C / P2C as single transistors at the stretto stage;
     # the planned l1-pmos-arrays cells pmos_dist_switches, pmos_oa_core_misc and pmos_bg_startup are dropped.
     "oa_core_pd": [
-        ("pmos_oa_core_mirror", ["P0", "P2", "P8", "DMPL", "DMPR", "DP0"], "DMPL, DMPR (ends), DP0 (P0's partner)", "accepted, l1-pmos-arrays c33b0ab6"),
+        ("pmos_oa_core_mirror", ["P0", "P2", "P8", "DMPL", "DMPR", "DP0"], "DMPL, DMPR (ends), DP0 (P0's partner)", "accepted, l1-pmos-arrays (second contact row)"),
         ("l2s_p_w8l1nf2", ["P8C"], "", "single transistor, l2-slot (stretto stage; decision 2, coordinator 717ddc1a)"),
         ("l2s_p_w1l1", ["P0C"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_p_w2l1", ["P2C"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_su_oa", ["MS1A", "MS1B"], "", "existing, l2-slot (relaid: side by side, gates abutted)"),
         ("l2s_p_w1l1", ["SVPG"], "", "single transistor, l2-slot (stretto stage)"),
-        ("oa_npair_slot", ["M10", "M11", "DN0", "DN1"], "DN0, DN1", "existing, nmos_primitives"),
-        ("oa_triode_slot", ["MCS", "MCL", "DT0", "DT1"], "DT0, DT1", "existing, nmos_primitives"),
+        ("oa_npair_slot", ["M10", "M11", "DN"], "DN", "accepted, l1-nmos-arrays"),
+        ("oa_triode_slot", ["MCS", "MCL", "DT"], "DT", "accepted, l1-nmos-arrays"),
         ("l2s_n_w10l1", ["MC10"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_n_w10l1", ["MS2"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_n_w1l1", ["SKS"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_n_w0p5l2", ["MS3"], "", "single transistor, l2-slot (stretto stage)")],
     "bias_dist_pd": [
-        ("pmos_dist_oa_mirror", ["PO0", "PO1", "PO2", "DPOL", "DPOR"], "DPOL, DPOR", "accepted, l1-pmos-arrays c33b0ab6"),
-        ("pmos_oa_cascodes", ["POC0", "POC1", "POC2"], "", "accepted, l1-pmos-arrays c33b0ab6 (POC0..2; P8C out, decision 2)"),
-        ("pmos_dist_bg_mirror", ["PB0", "PB1", "PB2", "PBV", "DPBL", "DPBR"], "DPBL, DPBR", "accepted, l1-pmos-arrays c33b0ab6 (decision 1 a)"),
-        ("pmos_dist_bg_cascodes", ["PBC0", "PBC1", "PBC2"], "", "accepted, l1-pmos-arrays c33b0ab6 (PBC0..2, gate vpcl)"),
+        ("pmos_dist_oa_mirror", ["PO0", "PO1", "PO2", "DPOL", "DPOR"], "DPOL, DPOR", "accepted, l1-pmos-arrays (second contact row)"),
+        ("pmos_oa_cascodes", ["POC0", "POC1", "POC2"], "", "accepted, l1-pmos-arrays (POC0..2; P8C out, decision 2)"),
+        ("pmos_dist_bg_mirror", ["PB0", "PB1", "PB2", "PBV", "DPBL", "DPBR"], "DPBL, DPBR", "accepted, l1-pmos-arrays (second contact row) (decision 1 a)"),
+        ("pmos_dist_bg_cascodes", ["PBC0", "PBC1", "PBC2"], "", "accepted, l1-pmos-arrays (PBC0..2, gate vpcl)"),
         ("l2s_p_w12l1nf2", ["PBCV"], "", "single transistor, l2-slot (stretto stage; coordinator 01:48)"),
         ("l2s_p_w4l1", ["PS0"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_p_w4l1", ["PS1"], "", "single transistor, l2-slot (stretto stage)"),
@@ -52,9 +52,9 @@ FRAMES = {
         ("l2s_p_w1l1", ["SPU"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_tsn", ["TSN"], "", "existing, l2-slot (relaid as a simple transistor)")],
     "bg_core_pd": [
-        ("pmos_bg_mirror", ["PA", "PB", "DPL", "DPR"], "DPL, DPR", "accepted, l1-pmos-arrays c33b0ab6 (PA / PB, decision 1 a)"),
-        ("pmos_bg_cascodes", ["PBC", "PAC"], "", "accepted, l1-pmos-arrays c33b0ab6 (PBC / PAC, decision 1 a)"),
-        ("bg_npair_slot", ["NA", "NB", "DNP0", "DNP1"], "DNP0, DNP1", "existing, nmos_primitives"),
+        ("pmos_bg_mirror", ["PA", "PB", "DPL", "DPR"], "DPL, DPR", "accepted, l1-pmos-arrays (PA / PB, decision 1 a)"),
+        ("pmos_bg_cascodes", ["PBC", "PAC"], "", "accepted, l1-pmos-arrays (PBC / PAC, decision 1 a)"),
+        ("bg_npair_slot", ["NA", "NB", "DNP"], "DNP", "accepted, l1-nmos-arrays"),
         ("l2s_n_w10l1", ["MS2"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_n_w1l1", ["SKS"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_n_w0p5l2", ["MS3"], "", "single transistor, l2-slot (stretto stage)"),
@@ -63,21 +63,21 @@ FRAMES = {
         ("pnp8", ["Q1", "Q2"], "", "existing, passives (PNP, not a MOSFET)"),
         ("bg_res", ["RC", "R1A", "R1B", "R0", "DR0", "DR1", "DR2", "DR3"], "DR0..DR3", "existing, passives (resistors)")],
     "bias_tree_rb": [
-        ("nmirror_tree_rb", ["NI", "NBP", "MDTN6", "MDTN7"], "MDTN6, MDTN7", "l1-nmos-arrays, being built (coordinator 02:09); nmirror_rb_slot retired"),
-        ("pmos_tree_mirror", ["BP", "PBNC", "MDPBN"], "MDPBN", "l1-pmos-arrays, being built under this name (decision 3)"),
+        ("nmirror_tree_rb", ["NI", "NBP", "MDTN6", "MDTN7"], "MDTN6, MDTN7", "accepted, l1-nmos-arrays; nmirror_rb_slot retired"),
+        ("pmos_tree_mirror", ["BP", "PBNC", "MDPBN"], "MDPBN", "accepted, l1-pmos-arrays (decision 3)"),
         ("l2s_n_w1l1", ["TGN"], "", "single transistor, l2-slot (stretto stage); nsw_tree_rb not built (coordinator 02:09)"),
         ("l2s_n_w1l1", ["TDN"], "", "single transistor, l2-slot (stretto stage); nsw_tree_rb not built (coordinator 02:09)"),
         ("l2s_n_w1l15", ["BNC"], "", "single transistor, l2-slot (stretto stage)"),
         ("l2s_tgp", ["TGP"], "", "existing, l2-slot")],
     "vcm_rb": [
-        ("pmos_vcm_tail", ["MDT", "BT"], "MDT[1:0]", "l1-pmos-arrays, being built under this name (decision 3)"),
-        ("pmos_rb_tubs", ["BA", "BB"], "", "existing, l1_pmos_primitives"),
-        ("nmirror_bd_slot", ["BD", "BM", "MDM"], "MDM[1:0]", "existing, regenerated with MDM as 2 x W 2 (l1-nmos-arrays)"),
+        ("pmos_vcm_tail", ["MDT", "BT"], "MDT[1:0]", "accepted, l1-pmos-arrays (decision 3)"),
+        ("pmos_rb_tubs", ["BA", "BB"], "", "accepted, l1-pmos-arrays"),
+        ("nmirror_bd_slot", ["BD", "BM", "MDM"], "MDM[1:0]", "accepted, l1-nmos-arrays (MDM one device W 3 nf 2, as the sheet since fd5d2c48)"),
         ("l2s_n_w1l1", ["SPD"], "", "single transistor, l2-slot (stretto stage); nsw_vcm_rb not built (coordinator 02:09)"),
         ("capb_cb", ["CB"], "", "existing, passives (MOS capacitor)"),
         ("l2s_rvcm", [f"RVCM_{k}" for k in range(26)] + ["DRV0", "DRV1", "DRV2", "DRV3"], "DRV0..DRV3", "existing, l2-slot (resistor)")],
     "vref_s2d_rb": [
-        ("nfold_rb_slot", ["F"], "", "accepted, l1-nmos-arrays 89ed17e7 (F only; no DFLD, no BNC)"),
+        ("nfold_rb_slot", ["F"], "", "accepted, l1-nmos-arrays (F only; no DFLD, no BNC)"),
         ("l2s_n_w2l6nf2", ["SF"], "", "single transistor, l2-slot, next to NI (decision 3; coordinator 02:09)"),
         ("l2s_n_w1l1", ["SPD"], "", "single transistor, l2-slot (stretto stage); nfold_vref_rb not built (coordinator 02:09)")],
     "bypass_rb": [
@@ -91,6 +91,24 @@ FRAMES = {
 SKIP_SYM = re.compile(r"(lab_pin|lab_wire|ipin|opin|iopin|title|noconn|launcher|code|devices/.*pin)")
 MARGIN = 14
 
+
+
+def is_dummy(name, text):
+    """Is sheet instance `name` one of the dummies named in a FRAMES entry's text ("DN", "DR0..DR3", "MDT[1:0]")?"""
+    base = re.sub(r"\[.*\]$", "", name)
+    if base in re.findall(r"[A-Za-z_][A-Za-z0-9_]*", re.sub(r"\[.*?\]|\(.*?\)", "", text)):
+        return True
+    for pre, a, b in re.findall(r"([A-Z]+)(\d+)\.\.[A-Z]+(\d+)", text):
+        m = re.fullmatch(rf"{pre}(\d+)", base)
+        if m and int(a) <= int(m.group(1)) <= int(b):
+            return True
+    return False
+
+
+def pinned(cell):
+    """The commit the phase 3 blocks pin the cell to (p3prims.LOCK), for the cell column."""
+    import p3prims
+    return f"; blocks pin {p3prims.LOCK[cell][0]}" if cell in p3prims.LOCK else ""
 
 def main():
     mig = sys.argv[1]
@@ -158,10 +176,11 @@ def main():
                 adj = ("yes" if nfr == 1 else f"split, frame {k} of {nfr}") if not fo else \
                     "**no**: the rectangle also holds " + ", ".join(fo)
                 names = ", ".join(n for n, _ in cl)
+                dm = ", ".join(n for n, _ in cl if is_dummy(n, dummies))
                 if k == 1 and missing:
                     names += f" (not on the sheet: {', '.join(missing)})"
-                L.append(f"| {sheet} | `{tag}` | {names} | {dummies if k == 1 else ''} | {x1:g} {y1:g} {x2:g} {y2:g} | "
-                         f"{adj} | {lib} |")
+                L.append(f"| {sheet} | `{tag}` | {names} | {dm} | {x1:g} {y1:g} {x2:g} {y2:g} | "
+                         f"{adj} | {lib}{pinned(cell)} |")
                 extra.append(f"P 10 5 {x1:g} {y1:g} {x2:g} {y1:g} {x2:g} {y2:g} {x1:g} {y2:g} {x1:g} {y1:g} {{dash=6}}")
                 extra.append(f"T {{[P] {tag}}} {x1 + 5:g} {y1 - 22:g} 0 0 0.25 0.25 {{layer=10}}")
         if fdir and extra:

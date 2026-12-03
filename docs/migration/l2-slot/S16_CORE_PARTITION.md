@@ -467,74 +467,77 @@ extents plus 14 units.
 | slot_16 | `l2s_pd` | PDV, PDR |  | 1997.5 -582.5 2082.5 -357.5 | yes | existing, l2-slot |
 | slot_16 | `l2s_do` | DO0, DO1, DO2, DO3, DO4, DO5, DO6, DO7, DO8, DO9, DO10, DO11 |  | 3117.5 -802.5 3202.5 622.5 | yes | existing, l2-slot |
 | slot_16 | `l2s_rbus` | RB0, RB1, RB2, RB3 |  | 2557.5 7.5 2627.5 472.5 | yes | existing, l2-slot (resistors) |
-| oa_core_pd | `pmos_oa_core_mirror (1/2)` | P0, P8, P2 | DMPL, DMPR (ends), DP0 (P0's partner) | 437.5 -972.5 802.5 -867.5 | split, frame 1 of 2 | accepted, l1-pmos-arrays c33b0ab6 |
-| oa_core_pd | `pmos_oa_core_mirror (2/2)` | DMPL, DMPR, DP0 |  | 1017.5 -382.5 1662.5 -277.5 | split, frame 2 of 2 | accepted, l1-pmos-arrays c33b0ab6 |
-| oa_core_pd | `l2s_p_w8l1nf2` | P8C |  | 557.5 -852.5 642.5 -747.5 | yes | single transistor, l2-slot (stretto stage; decision 2, coordinator 717ddc1a) |
-| oa_core_pd | `l2s_p_w1l1` | P0C |  | 437.5 -852.5 522.5 -747.5 | yes | single transistor, l2-slot (stretto stage) |
-| oa_core_pd | `l2s_p_w2l1` | P2C |  | 717.5 -852.5 802.5 -747.5 | yes | single transistor, l2-slot (stretto stage) |
-| oa_core_pd | `l2s_su_oa` | MS1A, MS1B |  | 1097.5 -1012.5 1182.5 -827.5 | yes | existing, l2-slot (relaid: side by side, gates abutted) |
-| oa_core_pd | `l2s_p_w1l1` | SVPG |  | 257.5 -972.5 342.5 -867.5 | yes | single transistor, l2-slot (stretto stage) |
-| oa_core_pd | `oa_npair_slot (1/2)` | M10, M11 | DN0, DN1 | 437.5 -372.5 642.5 -267.5 | split, frame 1 of 2 | existing, nmos_primitives |
-| oa_core_pd | `oa_npair_slot (2/2)` | DN0, DN1 |  | 1037.5 -222.5 1322.5 -117.5 | split, frame 2 of 2 | existing, nmos_primitives |
-| oa_core_pd | `oa_triode_slot (1/2)` | MCS, MCL | DT0, DT1 | 437.5 -252.5 802.5 -147.5 | split, frame 1 of 2 | existing, nmos_primitives |
-| oa_core_pd | `oa_triode_slot (2/2)` | DT0, DT1 |  | 1437.5 -222.5 1722.5 -117.5 | split, frame 2 of 2 | existing, nmos_primitives |
-| oa_core_pd | `l2s_n_w10l1` | MC10 |  | 437.5 -612.5 522.5 -507.5 | yes | single transistor, l2-slot (stretto stage) |
-| oa_core_pd | `l2s_n_w10l1` | MS2 |  | 197.5 -252.5 282.5 -147.5 | yes | single transistor, l2-slot (stretto stage) |
-| oa_core_pd | `l2s_n_w1l1` | SKS |  | 117.5 -452.5 202.5 -347.5 | yes | single transistor, l2-slot (stretto stage) |
-| oa_core_pd | `l2s_n_w0p5l2` | MS3 |  | 237.5 -612.5 322.5 -507.5 | yes | single transistor, l2-slot (stretto stage) |
-| bg_core_pd | `pmos_bg_mirror (1/3)` | PB | DPL, DPR | 437.5 -972.5 522.5 -867.5 | split, frame 1 of 3 | accepted, l1-pmos-arrays c33b0ab6 (PA / PB, decision 1 a) |
-| bg_core_pd | `pmos_bg_mirror (2/3)` | PA |  | 947.5 -972.5 1032.5 -867.5 | split, frame 2 of 3 | accepted, l1-pmos-arrays c33b0ab6 (PA / PB, decision 1 a) |
-| bg_core_pd | `pmos_bg_mirror (3/3)` | DPL, DPR |  | 2007.5 -862.5 2212.5 -757.5 | split, frame 3 of 3 | accepted, l1-pmos-arrays c33b0ab6 (PA / PB, decision 1 a) |
-| bg_core_pd | `pmos_bg_cascodes` | PBC, PAC |  | 437.5 -852.5 1032.5 -747.5 | yes | accepted, l1-pmos-arrays c33b0ab6 (PBC / PAC, decision 1 a) |
-| bg_core_pd | `bg_npair_slot (1/2)` | NA, NB | DNP0, DNP1 | 437.5 -492.5 1032.5 -387.5 | split, frame 1 of 2 | existing, nmos_primitives |
-| bg_core_pd | `bg_npair_slot (2/2)` | DNP0, DNP1 |  | 2007.5 -662.5 2212.5 -557.5 | split, frame 2 of 2 | existing, nmos_primitives |
-| bg_core_pd | `l2s_n_w10l1` | MS2 |  | 237.5 -492.5 322.5 -387.5 | yes | single transistor, l2-slot (stretto stage) |
-| bg_core_pd | `l2s_n_w1l1` | SKS |  | 157.5 -252.5 242.5 -147.5 | yes | single transistor, l2-slot (stretto stage) |
-| bg_core_pd | `l2s_n_w0p5l2` | MS3 |  | 277.5 -612.5 362.5 -507.5 | yes | single transistor, l2-slot (stretto stage) |
-| bg_core_pd | `l2s_su_bg` | MS1A, MS1B |  | 1617.5 -1012.5 1702.5 -827.5 | yes | existing, l2-slot (s16_bg) |
-| bg_core_pd | `l2s_p_w1l1` | SPG |  | 767.5 -972.5 852.5 -867.5 | yes | single transistor, l2-slot (stretto stage) |
-| bg_core_pd | `pnp8` | Q1, Q2 |  | 727.5 -252.5 992.5 -147.5 | yes | existing, passives (PNP, not a MOSFET) |
-| bg_core_pd | `bg_res (1/3)` | R1A[0:31], R1B[0:28], R0[0:2] | DR0..DR3 | 552.5 -372.5 1212.5 -267.5 | split, frame 1 of 3 | existing, passives (resistors) |
-| bg_core_pd | `bg_res (2/3)` | RC[0:8] |  | 1362.5 -912.5 1432.5 -807.5 | split, frame 2 of 3 | existing, passives (resistors) |
-| bg_core_pd | `bg_res (3/3)` | DR0, DR1, DR2, DR3 |  | 2007.5 -462.5 2437.5 -357.5 | split, frame 3 of 3 | existing, passives (resistors) |
-| bias_dist_pd | `pmos_dist_oa_mirror (1/4)` | PO0 | DPOL, DPOR | 357.5 -932.5 442.5 -827.5 | split, frame 1 of 4 | accepted, l1-pmos-arrays c33b0ab6 |
-| bias_dist_pd | `pmos_dist_oa_mirror (2/4)` | PO1 |  | 837.5 -932.5 922.5 -827.5 | split, frame 2 of 4 | accepted, l1-pmos-arrays c33b0ab6 |
-| bias_dist_pd | `pmos_dist_oa_mirror (3/4)` | PO2 |  | 1317.5 -932.5 1402.5 -827.5 | split, frame 3 of 4 | accepted, l1-pmos-arrays c33b0ab6 |
-| bias_dist_pd | `pmos_dist_oa_mirror (4/4)` | DPOL, DPOR |  | 2337.5 -832.5 2542.5 -727.5 | split, frame 4 of 4 | accepted, l1-pmos-arrays c33b0ab6 |
-| bias_dist_pd | `pmos_oa_cascodes (1/3)` | POC0 |  | 357.5 -812.5 442.5 -707.5 | split, frame 1 of 3 | accepted, l1-pmos-arrays c33b0ab6 (POC0..2; P8C out, decision 2) |
-| bias_dist_pd | `pmos_oa_cascodes (2/3)` | POC1 |  | 837.5 -812.5 922.5 -707.5 | split, frame 2 of 3 | accepted, l1-pmos-arrays c33b0ab6 (POC0..2; P8C out, decision 2) |
-| bias_dist_pd | `pmos_oa_cascodes (3/3)` | POC2 |  | 1317.5 -812.5 1402.5 -707.5 | split, frame 3 of 3 | accepted, l1-pmos-arrays c33b0ab6 (POC0..2; P8C out, decision 2) |
-| bias_dist_pd | `pmos_dist_bg_mirror (1/4)` | PB0 | DPBL, DPBR | 557.5 -932.5 642.5 -827.5 | split, frame 1 of 4 | accepted, l1-pmos-arrays c33b0ab6 (decision 1 a) |
-| bias_dist_pd | `pmos_dist_bg_mirror (2/4)` | PB1 |  | 1037.5 -932.5 1122.5 -827.5 | split, frame 2 of 4 | accepted, l1-pmos-arrays c33b0ab6 (decision 1 a) |
-| bias_dist_pd | `pmos_dist_bg_mirror (3/4)` | PB2, PBV |  | 1517.5 -932.5 1882.5 -827.5 | split, frame 3 of 4 | accepted, l1-pmos-arrays c33b0ab6 (decision 1 a) |
-| bias_dist_pd | `pmos_dist_bg_mirror (4/4)` | DPBL, DPBR |  | 2337.5 -632.5 2542.5 -527.5 | split, frame 4 of 4 | accepted, l1-pmos-arrays c33b0ab6 (decision 1 a) |
-| bias_dist_pd | `pmos_dist_bg_cascodes (1/3)` | PBC0 |  | 557.5 -812.5 642.5 -707.5 | split, frame 1 of 3 | accepted, l1-pmos-arrays c33b0ab6 (PBC0..2, gate vpcl) |
-| bias_dist_pd | `pmos_dist_bg_cascodes (2/3)` | PBC1 |  | 1037.5 -812.5 1122.5 -707.5 | split, frame 2 of 3 | accepted, l1-pmos-arrays c33b0ab6 (PBC0..2, gate vpcl) |
-| bias_dist_pd | `pmos_dist_bg_cascodes (3/3)` | PBC2 |  | 1517.5 -812.5 1602.5 -707.5 | split, frame 3 of 3 | accepted, l1-pmos-arrays c33b0ab6 (PBC0..2, gate vpcl) |
-| bias_dist_pd | `l2s_p_w12l1nf2` | PBCV |  | 1797.5 -812.5 1882.5 -707.5 | yes | single transistor, l2-slot (stretto stage; coordinator 01:48) |
-| bias_dist_pd | `l2s_p_w4l1` | PS0 |  | 357.5 -692.5 442.5 -587.5 | yes | single transistor, l2-slot (stretto stage) |
-| bias_dist_pd | `l2s_p_w4l1` | PS1 |  | 837.5 -692.5 922.5 -587.5 | yes | single transistor, l2-slot (stretto stage) |
-| bias_dist_pd | `l2s_p_w4l1` | PS2 |  | 1317.5 -692.5 1402.5 -587.5 | yes | single transistor, l2-slot (stretto stage) |
-| bias_dist_pd | `l2s_p_w1l1` | TSP |  | 157.5 -232.5 242.5 -127.5 | yes | single transistor, l2-slot (stretto stage) |
-| bias_dist_pd | `l2s_p_w1l1` | SPU |  | 317.5 -232.5 402.5 -127.5 | yes | single transistor, l2-slot (stretto stage) |
-| bias_dist_pd | `l2s_tsn` | TSN |  | 157.5 -352.5 242.5 -247.5 | yes | existing, l2-slot (relaid as a simple transistor) |
-| bias_tree_rb | `nmirror_tree_rb (1/2)` | NI, NBP | MDTN6, MDTN7 | 397.5 -272.5 602.5 -167.5 | split, frame 1 of 2 | new, l1-nmos-arrays |
-| bias_tree_rb | `nmirror_tree_rb (2/2)` | MDTN6, MDTN7 |  | 1057.5 -452.5 1282.5 -347.5 | split, frame 2 of 2 | new, l1-nmos-arrays |
-| bias_tree_rb | `pmos_tree_mirror` | BP, PBNC, MDPBN | MDPBN | 397.5 -952.5 802.5 -847.5 | yes | l1-pmos-arrays, being built under this name (decision 3) |
-| bias_tree_rb | `nsw_tree_rb` | TGN, TDN |  | 157.5 -572.5 242.5 -167.5 | yes | new, l1-nmos-arrays (BNC taken out, owner via migration 67245e31) |
-| bias_tree_rb | `l2s_n_w1l15` | BNC |  | 757.5 -272.5 842.5 -167.5 | yes | single transistor, l2-slot (stretto stage) |
-| bias_tree_rb | `l2s_tgp` | TGP |  | 277.5 -692.5 362.5 -587.5 | yes | existing, l2-slot |
-| vcm_rb | `pmos_vcm_tail` | MDT[1:0], BT | MDT[1:0] | 1167.5 -1192.5 1842.5 -1007.5 | yes | l1-pmos-arrays, being built under this name (decision 3) |
-| vcm_rb | `pmos_rb_tubs` | BA, BB |  | 1067.5 -742.5 1392.5 -637.5 | yes | existing, l1_pmos_primitives |
-| vcm_rb | `nmirror_bd_slot (1/2)` | BD, BM | MDM[1:0] | 1107.5 -252.5 1352.5 -147.5 | split, frame 1 of 2 | existing, regenerated with MDM as 2 x W 2 (l1-nmos-arrays) |
-| vcm_rb | `nmirror_bd_slot (2/2)` | MDM[1:0] |  | 1757.5 -532.5 1842.5 -427.5 | split, frame 2 of 2 | existing, regenerated with MDM as 2 x W 2 (l1-nmos-arrays) |
-| vcm_rb | `nsw_vcm_rb` | SPD |  | 877.5 -252.5 962.5 -147.5 | yes | new, l1-nmos-arrays |
-| vcm_rb | `capb_cb` | CB |  | 1435 -222.5 1505 -117.5 | yes | existing, passives (MOS capacitor) |
-| vcm_rb | `l2s_rvcm (1/2)` | RVCM_0, RVCM_1, RVCM_2, RVCM_3, RVCM_4, RVCM_5, RVCM_6, RVCM_7, RVCM_8, RVCM_9, RVCM_10, RVCM_11, RVCM_12, RVCM_13, RVCM_14, RVCM_15, RVCM_16, RVCM_17, RVCM_18, RVCM_19, RVCM_20, RVCM_21, RVCM_22, RVCM_23, RVCM_24, RVCM_25 | DRV0..DRV3 | 272.5 -912.5 662.5 -167.5 | split, frame 1 of 2 | existing, l2-slot (resistor) |
-| vcm_rb | `l2s_rvcm (2/2)` | DRV0, DRV1, DRV2, DRV3 |  | 2237.5 -1032.5 2667.5 -927.5 | split, frame 2 of 2 | existing, l2-slot (resistor) |
-| vref_s2d_rb | `nfold_vref_rb` | F, SF, SPD |  | 337.5 -572.5 542.5 -167.5 | yes | new, l1-nmos-arrays (no F end dummies: DFLD removed by the owner) |
-| bypass_rb | `capb_vcm` | CBM |  | 265 -272.5 335 -167.5 | yes | existing, passives (MOS capacitor) |
-| bypass_rb | `capb_vref` | CBR |  | 465 -272.5 535 -167.5 | yes | existing, passives (MOS capacitor) |
+| oa_core_pd | `pmos_oa_core_mirror (1/2)` | P0, P8, P2 |  | 437.5 -972.5 802.5 -867.5 | split, frame 1 of 2 | accepted, l1-pmos-arrays (second contact row); blocks pin fddad169 |
+| oa_core_pd | `pmos_oa_core_mirror (2/2)` | DMPL, DMPR, DP0 | DMPL, DMPR, DP0 | 1017.5 -382.5 1662.5 -277.5 | split, frame 2 of 2 | accepted, l1-pmos-arrays (second contact row); blocks pin fddad169 |
+| oa_core_pd | `l2s_p_w8l1nf2` | P8C |  | 557.5 -852.5 642.5 -747.5 | yes | single transistor, l2-slot (stretto stage; decision 2, coordinator 717ddc1a); blocks pin b7ad4fa8 |
+| oa_core_pd | `l2s_p_w1l1` | P0C |  | 437.5 -852.5 522.5 -747.5 | yes | single transistor, l2-slot (stretto stage); blocks pin b7ad4fa8 |
+| oa_core_pd | `l2s_p_w2l1` | P2C |  | 717.5 -852.5 802.5 -747.5 | yes | single transistor, l2-slot (stretto stage); blocks pin b7ad4fa8 |
+| oa_core_pd | `l2s_su_oa` | MS1A, MS1B |  | 1097.5 -1012.5 1182.5 -827.5 | yes | existing, l2-slot (relaid: side by side, gates abutted); blocks pin b7ad4fa8 |
+| oa_core_pd | `l2s_p_w1l1` | SVPG |  | 257.5 -972.5 342.5 -867.5 | yes | single transistor, l2-slot (stretto stage); blocks pin b7ad4fa8 |
+| oa_core_pd | `oa_npair_slot (1/2)` | M10, M11 |  | 437.5 -372.5 642.5 -267.5 | split, frame 1 of 2 | accepted, l1-nmos-arrays; blocks pin 89ed17e7 |
+| oa_core_pd | `oa_npair_slot (2/2)` | DN | DN | 1037.5 -222.5 1122.5 -117.5 | split, frame 2 of 2 | accepted, l1-nmos-arrays; blocks pin 89ed17e7 |
+| oa_core_pd | `oa_triode_slot (1/2)` | MCS, MCL |  | 437.5 -252.5 802.5 -147.5 | split, frame 1 of 2 | accepted, l1-nmos-arrays; blocks pin 89ed17e7 |
+| oa_core_pd | `oa_triode_slot (2/2)` | DT | DT | 1237.5 -222.5 1322.5 -117.5 | split, frame 2 of 2 | accepted, l1-nmos-arrays; blocks pin 89ed17e7 |
+| oa_core_pd | `l2s_n_w10l1` | MC10 |  | 437.5 -612.5 522.5 -507.5 | yes | single transistor, l2-slot (stretto stage); blocks pin b7ad4fa8 |
+| oa_core_pd | `l2s_n_w10l1` | MS2 |  | 197.5 -252.5 282.5 -147.5 | yes | single transistor, l2-slot (stretto stage); blocks pin b7ad4fa8 |
+| oa_core_pd | `l2s_n_w1l1` | SKS |  | 117.5 -452.5 202.5 -347.5 | yes | single transistor, l2-slot (stretto stage); blocks pin b7ad4fa8 |
+| oa_core_pd | `l2s_n_w0p5l2` | MS3 |  | 237.5 -612.5 322.5 -507.5 | yes | single transistor, l2-slot (stretto stage); blocks pin b7ad4fa8 |
+| bg_core_pd | `pmos_bg_mirror (1/3)` | PB |  | 437.5 -972.5 522.5 -867.5 | split, frame 1 of 3 | accepted, l1-pmos-arrays (PA / PB, decision 1 a); blocks pin f1a75251 |
+| bg_core_pd | `pmos_bg_mirror (2/3)` | PA |  | 947.5 -972.5 1032.5 -867.5 | split, frame 2 of 3 | accepted, l1-pmos-arrays (PA / PB, decision 1 a); blocks pin f1a75251 |
+| bg_core_pd | `pmos_bg_mirror (3/3)` | DPL, DPR | DPL, DPR | 2007.5 -862.5 2212.5 -757.5 | split, frame 3 of 3 | accepted, l1-pmos-arrays (PA / PB, decision 1 a); blocks pin f1a75251 |
+| bg_core_pd | `pmos_bg_cascodes` | PBC, PAC |  | 437.5 -852.5 1032.5 -747.5 | yes | accepted, l1-pmos-arrays (PBC / PAC, decision 1 a); blocks pin f1a75251 |
+| bg_core_pd | `bg_npair_slot (1/2)` | NA, NB |  | 437.5 -492.5 1032.5 -387.5 | split, frame 1 of 2 | accepted, l1-nmos-arrays; blocks pin 89ed17e7 |
+| bg_core_pd | `bg_npair_slot (2/2)` | DNP | DNP | 2007.5 -662.5 2092.5 -557.5 | split, frame 2 of 2 | accepted, l1-nmos-arrays; blocks pin 89ed17e7 |
+| bg_core_pd | `l2s_n_w10l1` | MS2 |  | 237.5 -492.5 322.5 -387.5 | yes | single transistor, l2-slot (stretto stage); blocks pin b7ad4fa8 |
+| bg_core_pd | `l2s_n_w1l1` | SKS |  | 157.5 -252.5 242.5 -147.5 | yes | single transistor, l2-slot (stretto stage); blocks pin b7ad4fa8 |
+| bg_core_pd | `l2s_n_w0p5l2` | MS3 |  | 277.5 -612.5 362.5 -507.5 | yes | single transistor, l2-slot (stretto stage); blocks pin b7ad4fa8 |
+| bg_core_pd | `l2s_su_bg` | MS1A, MS1B |  | 1617.5 -1012.5 1702.5 -827.5 | yes | existing, l2-slot (s16_bg); blocks pin b7ad4fa8 |
+| bg_core_pd | `l2s_p_w1l1` | SPG |  | 767.5 -972.5 852.5 -867.5 | yes | single transistor, l2-slot (stretto stage); blocks pin b7ad4fa8 |
+| bg_core_pd | `pnp8` | Q1, Q2 |  | 727.5 -252.5 992.5 -147.5 | yes | existing, passives (PNP, not a MOSFET); blocks pin a242703 |
+| bg_core_pd | `bg_res (1/3)` | R1A[0:31], R1B[0:28], R0[0:2] |  | 552.5 -372.5 1212.5 -267.5 | split, frame 1 of 3 | existing, passives (resistors); blocks pin a242703 |
+| bg_core_pd | `bg_res (2/3)` | RC[0:8] |  | 1362.5 -912.5 1432.5 -807.5 | split, frame 2 of 3 | existing, passives (resistors); blocks pin a242703 |
+| bg_core_pd | `bg_res (3/3)` | DR0, DR1, DR2, DR3 | DR0, DR1, DR2, DR3 | 2007.5 -462.5 2437.5 -357.5 | split, frame 3 of 3 | existing, passives (resistors); blocks pin a242703 |
+| bias_dist_pd | `pmos_dist_oa_mirror (1/4)` | PO0 |  | 357.5 -932.5 442.5 -827.5 | split, frame 1 of 4 | accepted, l1-pmos-arrays (second contact row); blocks pin fddad169 |
+| bias_dist_pd | `pmos_dist_oa_mirror (2/4)` | PO1 |  | 837.5 -932.5 922.5 -827.5 | split, frame 2 of 4 | accepted, l1-pmos-arrays (second contact row); blocks pin fddad169 |
+| bias_dist_pd | `pmos_dist_oa_mirror (3/4)` | PO2 |  | 1317.5 -932.5 1402.5 -827.5 | split, frame 3 of 4 | accepted, l1-pmos-arrays (second contact row); blocks pin fddad169 |
+| bias_dist_pd | `pmos_dist_oa_mirror (4/4)` | DPOL, DPOR | DPOL, DPOR | 2337.5 -832.5 2542.5 -727.5 | split, frame 4 of 4 | accepted, l1-pmos-arrays (second contact row); blocks pin fddad169 |
+| bias_dist_pd | `pmos_oa_cascodes (1/3)` | POC0 |  | 357.5 -812.5 442.5 -707.5 | split, frame 1 of 3 | accepted, l1-pmos-arrays (POC0..2; P8C out, decision 2); blocks pin f1a75251 |
+| bias_dist_pd | `pmos_oa_cascodes (2/3)` | POC1 |  | 837.5 -812.5 922.5 -707.5 | split, frame 2 of 3 | accepted, l1-pmos-arrays (POC0..2; P8C out, decision 2); blocks pin f1a75251 |
+| bias_dist_pd | `pmos_oa_cascodes (3/3)` | POC2 |  | 1317.5 -812.5 1402.5 -707.5 | split, frame 3 of 3 | accepted, l1-pmos-arrays (POC0..2; P8C out, decision 2); blocks pin f1a75251 |
+| bias_dist_pd | `pmos_dist_bg_mirror (1/4)` | PB0 |  | 557.5 -932.5 642.5 -827.5 | split, frame 1 of 4 | accepted, l1-pmos-arrays (second contact row) (decision 1 a); blocks pin fddad169 |
+| bias_dist_pd | `pmos_dist_bg_mirror (2/4)` | PB1 |  | 1037.5 -932.5 1122.5 -827.5 | split, frame 2 of 4 | accepted, l1-pmos-arrays (second contact row) (decision 1 a); blocks pin fddad169 |
+| bias_dist_pd | `pmos_dist_bg_mirror (3/4)` | PB2, PBV |  | 1517.5 -932.5 1882.5 -827.5 | split, frame 3 of 4 | accepted, l1-pmos-arrays (second contact row) (decision 1 a); blocks pin fddad169 |
+| bias_dist_pd | `pmos_dist_bg_mirror (4/4)` | DPBL, DPBR | DPBL, DPBR | 2337.5 -632.5 2542.5 -527.5 | split, frame 4 of 4 | accepted, l1-pmos-arrays (second contact row) (decision 1 a); blocks pin fddad169 |
+| bias_dist_pd | `pmos_dist_bg_cascodes (1/3)` | PBC0 |  | 557.5 -812.5 642.5 -707.5 | split, frame 1 of 3 | accepted, l1-pmos-arrays (PBC0..2, gate vpcl); blocks pin f1a75251 |
+| bias_dist_pd | `pmos_dist_bg_cascodes (2/3)` | PBC1 |  | 1037.5 -812.5 1122.5 -707.5 | split, frame 2 of 3 | accepted, l1-pmos-arrays (PBC0..2, gate vpcl); blocks pin f1a75251 |
+| bias_dist_pd | `pmos_dist_bg_cascodes (3/3)` | PBC2 |  | 1517.5 -812.5 1602.5 -707.5 | split, frame 3 of 3 | accepted, l1-pmos-arrays (PBC0..2, gate vpcl); blocks pin f1a75251 |
+| bias_dist_pd | `l2s_p_w12l1nf2` | PBCV |  | 1797.5 -812.5 1882.5 -707.5 | yes | single transistor, l2-slot (stretto stage; coordinator 01:48); blocks pin 797633ce |
+| bias_dist_pd | `l2s_p_w4l1` | PS0 |  | 357.5 -692.5 442.5 -587.5 | yes | single transistor, l2-slot (stretto stage); blocks pin b7ad4fa8 |
+| bias_dist_pd | `l2s_p_w4l1` | PS1 |  | 837.5 -692.5 922.5 -587.5 | yes | single transistor, l2-slot (stretto stage); blocks pin b7ad4fa8 |
+| bias_dist_pd | `l2s_p_w4l1` | PS2 |  | 1317.5 -692.5 1402.5 -587.5 | yes | single transistor, l2-slot (stretto stage); blocks pin b7ad4fa8 |
+| bias_dist_pd | `l2s_p_w1l1` | TSP |  | 157.5 -232.5 242.5 -127.5 | yes | single transistor, l2-slot (stretto stage); blocks pin b7ad4fa8 |
+| bias_dist_pd | `l2s_p_w1l1` | SPU |  | 317.5 -232.5 402.5 -127.5 | yes | single transistor, l2-slot (stretto stage); blocks pin b7ad4fa8 |
+| bias_dist_pd | `l2s_tsn` | TSN |  | 157.5 -352.5 242.5 -247.5 | yes | existing, l2-slot (relaid as a simple transistor); blocks pin b7ad4fa8 |
+| bias_tree_rb | `nmirror_tree_rb (1/2)` | NI, NBP |  | 397.5 -272.5 602.5 -167.5 | split, frame 1 of 2 | accepted, l1-nmos-arrays; nmirror_rb_slot retired; blocks pin 6a567e6a |
+| bias_tree_rb | `nmirror_tree_rb (2/2)` | MDTN6, MDTN7 | MDTN6, MDTN7 | 1057.5 -452.5 1282.5 -347.5 | split, frame 2 of 2 | accepted, l1-nmos-arrays; nmirror_rb_slot retired; blocks pin 6a567e6a |
+| bias_tree_rb | `pmos_tree_mirror` | BP, PBNC, MDPBN | MDPBN | 397.5 -952.5 802.5 -847.5 | yes | accepted, l1-pmos-arrays (decision 3); blocks pin f1a75251 |
+| bias_tree_rb | `l2s_n_w1l1` | TGN |  | 157.5 -572.5 242.5 -467.5 | yes | single transistor, l2-slot (stretto stage); nsw_tree_rb not built (coordinator 02:09); blocks pin b7ad4fa8 |
+| bias_tree_rb | `l2s_n_w1l1` | TDN |  | 157.5 -272.5 242.5 -167.5 | yes | single transistor, l2-slot (stretto stage); nsw_tree_rb not built (coordinator 02:09); blocks pin b7ad4fa8 |
+| bias_tree_rb | `l2s_n_w1l15` | BNC |  | 757.5 -272.5 842.5 -167.5 | yes | single transistor, l2-slot (stretto stage); blocks pin b7ad4fa8 |
+| bias_tree_rb | `l2s_tgp` | TGP |  | 277.5 -692.5 362.5 -587.5 | yes | existing, l2-slot; blocks pin b7ad4fa8 |
+| vcm_rb | `pmos_vcm_tail` | MDT[1:0], BT | MDT[1:0] | 1167.5 -1192.5 1842.5 -1007.5 | yes | accepted, l1-pmos-arrays (decision 3); blocks pin f1a75251 |
+| vcm_rb | `pmos_rb_tubs` | BA, BB |  | 1067.5 -742.5 1392.5 -637.5 | yes | accepted, l1-pmos-arrays; blocks pin f1a75251 |
+| vcm_rb | `nmirror_bd_slot (1/2)` | BD, BM |  | 1107.5 -252.5 1352.5 -147.5 | split, frame 1 of 2 | accepted, l1-nmos-arrays (MDM one device W 3 nf 2, as the sheet since fd5d2c48); blocks pin 89ed17e7 |
+| vcm_rb | `nmirror_bd_slot (2/2)` | MDM | MDM | 1757.5 -532.5 1842.5 -427.5 | split, frame 2 of 2 | accepted, l1-nmos-arrays (MDM one device W 3 nf 2, as the sheet since fd5d2c48); blocks pin 89ed17e7 |
+| vcm_rb | `l2s_n_w1l1` | SPD |  | 877.5 -252.5 962.5 -147.5 | yes | single transistor, l2-slot (stretto stage); nsw_vcm_rb not built (coordinator 02:09); blocks pin b7ad4fa8 |
+| vcm_rb | `capb_cb` | CB |  | 1435 -222.5 1505 -117.5 | yes | existing, passives (MOS capacitor); blocks pin a242703 |
+| vcm_rb | `l2s_rvcm (1/2)` | RVCM_0, RVCM_1, RVCM_2, RVCM_3, RVCM_4, RVCM_5, RVCM_6, RVCM_7, RVCM_8, RVCM_9, RVCM_10, RVCM_11, RVCM_12, RVCM_13, RVCM_14, RVCM_15, RVCM_16, RVCM_17, RVCM_18, RVCM_19, RVCM_20, RVCM_21, RVCM_22, RVCM_23, RVCM_24, RVCM_25 |  | 272.5 -912.5 662.5 -167.5 | split, frame 1 of 2 | existing, l2-slot (resistor); blocks pin b7ad4fa8 |
+| vcm_rb | `l2s_rvcm (2/2)` | DRV0, DRV1, DRV2, DRV3 | DRV0, DRV1, DRV2, DRV3 | 2237.5 -1032.5 2667.5 -927.5 | split, frame 2 of 2 | existing, l2-slot (resistor); blocks pin b7ad4fa8 |
+| vref_s2d_rb | `nfold_rb_slot` | F |  | 337.5 -572.5 422.5 -467.5 | yes | accepted, l1-nmos-arrays (F only; no DFLD, no BNC); blocks pin 89ed17e7 |
+| vref_s2d_rb | `l2s_n_w2l6nf2` | SF |  | 457.5 -272.5 542.5 -167.5 | yes | single transistor, l2-slot, next to NI (decision 3; coordinator 02:09); blocks pin 75230c7b |
+| vref_s2d_rb | `l2s_n_w1l1` | SPD |  | 337.5 -272.5 422.5 -167.5 | yes | single transistor, l2-slot (stretto stage); nfold_vref_rb not built (coordinator 02:09); blocks pin b7ad4fa8 |
+| bypass_rb | `capb_vcm` | CBM |  | 265 -272.5 335 -167.5 | yes | existing, passives (MOS capacitor); blocks pin a242703 |
+| bypass_rb | `capb_vref` | CBR |  | 465 -272.5 535 -167.5 | yes | existing, passives (MOS capacitor); blocks pin a242703 |
 
 **Scattered cells: several small frames with the same label (the owner, 2026-12-03, question 6).** Where one
 rectangle around all of a cell's instances would also enclose other instances, the frame is split: `frame_list.py`
@@ -545,15 +548,21 @@ The 50 frames become 62 rectangles, and none of them encloses another cell's ins
 strings), `nmirror_tree_rb` (MDTN6 / MDTN7 apart from NI / NBP) and `nmirror_bd_slot` (MDM apart from BD / BM) into
 two each. The sheets are not redrawn.
 
-**Drawing them on the sheets (coordinator 01:52, 02:01):** g2-slot draws them; the sheets are its files. Its dummies
-are final at `claude/g2-slot` 11839d6e (accepted). The table above is `frame_list.py` run against those sheets, with
-each dummy in its cell's frame: DMPL / DMPR / DP0 in `pmos_oa_core_mirror`, DN0 / DN1 in `oa_npair_slot`, DT0 / DT1 in
-`oa_triode_slot`, DPOL / DPOR in `pmos_dist_oa_mirror`, DPBL / DPBR in `pmos_dist_bg_mirror`, DPL / DPR in
-`pmos_bg_mirror`, DNP0 / DNP1 in `bg_npair_slot`, DR0..DR3 in `bg_res`, DRV0..DRV3 in `l2s_rvcm`. Cell names are those
-accepted from l1-pmos-arrays (c33b0ab6); `pmos_tree_mirror` and `pmos_vcm_tail` are being built under those names.
+**Drawing them on the sheets (coordinator 01:52, 02:01):** g2-slot draws them; the sheets are its files. The table
+above is `frame_list.py` run against the accepted sheets at `claude/g2-slot` fd5d2c48 (it supersedes the list at
+11839d6e, sent as 56ed83e6). Since fd5d2c48 each NMOS cell has the dummies its accepted layout draws: one DN in
+`oa_npair_slot`, one DT in `oa_triode_slot`, one DNP in `bg_npair_slot`, MDM as one device (W 3, nf 2) in
+`nmirror_bd_slot`. The other dummies are unchanged: DMPL / DMPR / DP0 in `pmos_oa_core_mirror`, DPOL / DPOR in
+`pmos_dist_oa_mirror`, DPBL / DPBR in `pmos_dist_bg_mirror`, DPL / DPR in `pmos_bg_mirror`, DR0..DR3 in `bg_res`,
+DRV0..DRV3 in `l2s_rvcm`, MDTN6 / MDTN7 in `nmirror_tree_rb`, MDPBN in `pmos_tree_mirror`, MDT[1:0] in
+`pmos_vcm_tail`. The column "sheet dummies among them" lists the dummies inside each rectangle. The cell column
+names the commit the phase 3 blocks pin each cell to (`p3prims.py`, `BLOCKS.md`).
 
-There are 71 rectangles, and none encloses another cell's instance. g2-slot keeps the dummies in a `[D]` area of each
-sheet, so a cell with dummies gets one more frame there, as with any scattered cell.
+There are 74 rectangles, and none encloses another cell's instance. g2-slot keeps the dummies in a `[D]` area of each
+sheet, so a cell with dummies gets one more frame there, as with any scattered cell. Thirteen cells are split:
+`pmos_dist_oa_mirror` and `pmos_dist_bg_mirror` into four frames each, `pmos_oa_cascodes`, `pmos_dist_bg_cascodes`,
+`pmos_bg_mirror` and `bg_res` into three, and `pmos_oa_core_mirror`, `oa_npair_slot`, `oa_triode_slot`,
+`bg_npair_slot`, `nmirror_tree_rb`, `nmirror_bd_slot` and `l2s_rvcm` into two.
 
 The rectangle list for g2-slot is `docs/migration/l2-slot/frames/<sheet>.frames`: the xschem `P` (polygon, layer 10,
 `dash=6`) and `T` (label `[P] cell (k/n)`) lines, ready to append to the sheet. All of them are also in
@@ -577,6 +586,6 @@ stage, and `pmos_oa_cascodes` keeps POC0..2 (l1-pmos-arrays).
 entries above that say "on vdd" / "on vss" for a gate line (mirror rows, `oa_npair_slot`, `oa_triode_slot`, F) follow
 this rule when the cells are drawn: the gate poly runs on through the dummy, with drain and source on the rail.
 
-Adjacent as drawn: 22 frames, including all of `vref_s2d_rb`, `bypass_rb`, `slot_16`, `pmos_vcm_tail`,
-`pmos_rb_tubs`, `pmos_tree_mirror`, `oa_npair_slot`, `oa_triode_slot` and `pmos_oa_core_mirror` / `_cascodes`.
+One frame per cell (adjacent as drawn) at fd5d2c48: 40 of the 74 rectangles, among them all of `vref_s2d_rb`,
+`bypass_rb` and `slot_16`, `pmos_vcm_tail`, `pmos_rb_tubs`, `pmos_tree_mirror` and every single transistor.
 `s16_ctrl`, `s16_mode`, `s16_ls5` get no frames: each glue symbol is one layout cell.
