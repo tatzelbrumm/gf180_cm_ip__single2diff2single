@@ -56,7 +56,7 @@ D2S_BOX = os.environ.get("D2S_BOX", "135")
 D2S = D2S_BOXES[D2S_BOX]
 XPD_AT = {"135": (128.8, 140.0), "145": (128.8, 214.9)}[D2S_BOX]   # 145: between s16_ctrl (top 212.6) and s2d_slot's y
 PAD1_Y = [136.355, 131.355, 126.355, 121.355, 116.355, 111.355, 106.355]     # top to bottom
-# the crossing nets in that order (top to bottom); the owner chose cut G7 (3 Dec, about 13:50 UTC; coordinator 13:43)
+# the crossing nets in that order (top to bottom); the owner chose cut G7 (3 Dec 13:42 UTC, migration 98b32e74)
 PAD1_NETS = {"G7": ["en_hvd", "en_bd", "vfb", "dabp", "a", "dabn", "b"],
              "c": ["en_hvd", "vfb", "vabp", "a", "vcn2", "b", "vabn"]}             # option (c), not chosen
 PAD1_CUT = "G7"
