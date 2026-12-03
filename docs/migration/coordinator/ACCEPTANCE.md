@@ -946,7 +946,8 @@ kept frozen (option a).
   output identical to `docs/migration/g2-slot/results/slot_modes_split/devv_5v5_ff_m40_split.txt` (diff: SAME).
   555 devices, 0 without node data, worst 5.50 V = the ring. devv.py unchanged up to 281261bb.
 - devv ss 125 C (281261bb): same script, other corner; not rerun at merge time; spot rerun of the `default` case
-  started 12:20 UTC, result appended below.
+  started 12:19 UTC: `G2_TIMEOUT=3000 python3 devv.py 5.5 ss 125 default` @ 281261bb, output identical to the `default` section
+  of `devv_5v5_ss_125_split.txt` (555 devices, 0 without node data, same 12 lines). bg_select / disabled not rerun.
 - Frame crossings (1f80aa66, owner: the [P] frames win): checked earlier in a clean worktree @ 1f80aa66: 0 crossings left,
   drop_crossing_frames.py idempotent, check_sheets 0 mismatches. Later commits: docs and results only.
 - Sequencing rule (2ef727b4, 6fe2325d): documentation of the owner's decision; matches OPERATING_LIMITS (h-harness).
