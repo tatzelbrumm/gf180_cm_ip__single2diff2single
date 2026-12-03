@@ -56,16 +56,35 @@ Its `iref` is the `bias_dist_pd` leg `iout1` that fed the pad (net `s2d_iref`, 5
 `en_3v3` / `en_3v3_b` positions (292.165 / 287.165 / 282.165) are free. Proof that the split changes no device and no connection (other than the supply move):
 `docs/migration/g2-slot/results/split/check_slot_split.txt`.
 
-### Output pad `gf180_cm_io__asig_out` at `s16_an[1]`
+### Output pad `gf180_cm_io__asig_out` at `s16_an[1]` (split, option (c), since 2026-12-03)
 
-| Slot pin (y in slot) | Pad pin | Dir. (slot) | Level | Source in the slot | Pad's load (expected) | Slot supplies off, ring up |
+The output pad is split like the input pad (owner 2026-12-03 14:10, option (c) = cut G+AB with the pass switch XPS;
+`docs/migration/l2-output-pad/PARTITION_75UM.md`; g2-output-pad). Its slot part `d2s_slot` is `XD2S` in `slot_16`
+(`macros/gf180mcu_IOPadDiff2Single/netlist/source/d2s_slot.spice`) on `vdd_5v0` / `vss_5v0` and `vdd_3v3` (the level
+shifter's input inverters, on the pad's always-on `VDD` before the split). Its inputs are slot-internal now:
+`d2s_vinp` / `d2s_vinn` (the switch matrix: `outp` / `outn` direct or swapped, or `analog_bus0` / `1` in feed), `vref` =
+`vcm`, `iref` = `d2s_iref` (distribution leg `iout2`, 5 uA), `en_3v3` / `en_3v3_b`. The pad part
+(`gf180mcu_IOPadDiff2Single`: the gutted pad cell with the output stage, Miller caps, class-AB control, replica halves,
+clamps, and the five devices added for the split) keeps `DVDD DVSS VDD VSS pad` and 7 core-edge nets, in this order at
+pad x 26 .. 56 um. Slot pin names as l2-slot expects (`scripts/l2_slot/p3slot.py` `PAD1_NETS` c); positions at the slot
+edge are l2-slot's. Levels: default mode (output = `vcm` + 0.1 V into 1 kOhm), typical, 27 C, slot supplies = ring, at
+3.0 / 3.3 / 5.0 / 5.5 V (`results/split_d2s/d2s_edge_levels.txt`).
+
+| Slot pin | Pad pin | Dir. (slot) | Level | Slot side | Pad side | Slot supplies off, ring up |
 | --- | --- | --- | --- | --- | --- | --- |
-| `s16_an_1_vinp` (142.165) | `vinp` | out | analog, around `vcm`, +-1 V differential | switch matrix: `s16_an_0_outp` (direct) or `outn` (swapped), or `analog_bus0` (feed) | gates of the D2S input pair (+ any input network the pad adds); **no DC current** [A] | open (switches off); the pad sees a floating node through off switches: see N1 |
-| `s16_an_1_vinn` (137.165) | `vinn` | out | as `vinp` | `outn` (direct), `outp` (swapped), or `analog_bus1` (feed) | as `vinp` | as `vinp` |
-| `s16_an_1_vref` (132.165) | `vref` | out | DC, **same net as `s16_an_0_vcm`** (the D2S output reference = the S2D output common mode, as in IHP) | replica bias `vcm` | gates only | 0 V |
-| `s16_an_1_iref` (127.165) | `iref` | out (sources) | 5 uA, separate leg of the distribution (the input pad's former `iref` leg now feeds `s2d_slot` inside the slot) | distribution leg | NMOS diode to `DVSS` | 0 A |
-| `s16_an_1_en_3v3` (122.165) | `en_3v3` | out | logic, 0 / `vdd_3v3`, active high; **same net** as `s2d_slot`'s `en_3v3` inside the slot | mode block (section 4), CMOS driver on `vdd_3v3` | gate input of the pad's level shifter / enable inverter on its `VDD` (`vddd`) | low: see the rule below |
-| `s16_an_1_en_3v3_b` (117.165) | `en_3v3_b` | out | logic, complement of `en_3v3` | same driver | gate input | low as well (no supply): see the rule below |
+| `s16_an_1_en_hvd` | `en_hvd` | out | logic on the ring level: 2.99 / 3.29 / 4.98 / 5.47 V enabled, 0 V disabled; the only switching line | `en_delay` (delayed enable) | clamps `XSA` / `XSABP`, local inverter `XPIP` / `XPIN` (makes `en_bdp`), weak pull-down `XPDH` | undriven, the pad's pull-down reads it as disabled |
+| `s16_an_1_vfb` | `vfb` | in | 1.20 / 1.20 / 1.23 / 1.24 V (= the pad voltage, through the CDM block) | gates of the amplifier's feedback pair | the pad cell's protected node `ana` | follows the pad |
+| `s16_an_1_vabp` | `vabp` | out (bias, with current) | 0.91 / 1.21 / 2.91 / 3.40 V | bias tree (`XNABP` sink) | replica half `XRP2` (diode), class-AB `XABP` gate, clamp `XSABP` | clamped to `DVDD` by `XSABP` when disabled |
+| `s16_an_1_a` | `a` | out | 1.84 / 2.14 / 3.84 / 4.34 V; high impedance (dominant-pole node, folded-cascode output) | `XPCR` drain | through the pass switch `XPS` (w 40 u, nf 5) to the OP gates `ag` and `CMA` | `XPS` opens with the clamps (`en_bdp`), so the slot's PMOS drain on `a` cannot pull the clamped OP gates |
+| `s16_an_1_vcn2` | `vcn2` | out (bias gate) | 2.99 / 3.27 / 3.72 / 3.73 V (three stacked NMOS diodes: near the supply at 3.0 / 3.3 V, g2-output-pad's design) | bias tree (`XPCN2` source into three NMOS diodes) | class-AB cascode `XNCA` gate | undriven (gate line only) |
+| `s16_an_1_b` | `b` | out | 0.72 / 0.73 / 0.73 / 0.74 V; high impedance (ON gates and `CMB`) | `XCY` drain | ON gates (6 stubs), `CMB`, `XABN`, clamp `XSB` | clamped by `XSB` |
+| `s16_an_1_vabn` | `vabn` | out (bias, with current) | 1.92 / 1.92 / 1.93 / 1.94 V | bias tree | replica half `XRN2` (diode), class-AB `XABN` gate, clamp `XSABN` | clamped by `XSABN` |
+
+Proof that the split changes nothing but the declared devices and the supply move: `results/split_d2s/` (`check_slot_split_d2s.py`,
+`check_d2s_sheet.py`). **Consequence for the enable rule below:** `d2s_slot`'s level shifter now takes `en_3v3` through
+inverters on the slot's `vdd_3v3`; if `vdd_3v3` is lost while enabled, that latch holds 'on' and the output pad keeps
+driving `s16_an_1` at about `vcm` (`slot_modes` `v3_drop_*`, `tb_sheets` power-up; excluded by the sequencing rule in
+section 3).
 
 ### The enable rule (what the pads must do) [A]
 
