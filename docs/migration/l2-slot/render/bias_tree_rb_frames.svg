@@ -350,6 +350,13 @@ text {font-family: Sans-Serif;}
 <path class="l10" stroke-dasharray="2.79038,2.79038" style="fill:none;" d="M108.224 526.34L157.637 526.34L157.637 587.38L108.224 587.38L108.224 526.34"/>
 <path class="l10" stroke-dasharray="2.79038,2.79038" style="fill:none;" d="M457.022 526.34L506.435 526.34L506.435 587.38L457.022 587.38L457.022 526.34"/>
 <path class="l10" stroke-dasharray="2.79038,2.79038" style="fill:none;" d="M177.984 282.182L227.397 282.182L227.397 343.221L177.984 343.221L177.984 282.182"/>
+<path class="l10" stroke-dasharray="2.79038,2.79038" style="fill:none;" d="M247.744 526.34L366.916 526.34L366.916 587.38L247.744 587.38L247.744 526.34"/>
+<path class="l10" stroke-dasharray="2.79038,2.79038" style="fill:none;" d="M631.421 421.701L762.221 421.701L762.221 482.741L631.421 482.741L631.421 421.701"/>
+<path class="l10" stroke-dasharray="2.79038,2.79038" style="fill:none;" d="M247.744 131.036L483.182 131.036L483.182 192.076L247.744 192.076L247.744 131.036"/>
+<path class="l10" stroke-dasharray="2.79038,2.79038" style="fill:none;" d="M108.224 351.941L157.637 351.941L157.637 412.981L108.224 412.981L108.224 351.941"/>
+<path class="l10" stroke-dasharray="2.79038,2.79038" style="fill:none;" d="M108.224 526.34L157.637 526.34L157.637 587.38L108.224 587.38L108.224 526.34"/>
+<path class="l10" stroke-dasharray="2.79038,2.79038" style="fill:none;" d="M457.022 526.34L506.435 526.34L506.435 587.38L457.022 587.38L457.022 526.34"/>
+<path class="l10" stroke-dasharray="2.79038,2.79038" style="fill:none;" d="M177.984 282.182L227.397 282.182L227.397 343.221L177.984 343.221L177.984 282.182"/>
 <text fill="#0099cc"  xml:space="preserve" font-size="9.97562" transform="translate(45.2622, 107.031)" >vdd</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="9.97562" transform="translate(47.2622, 630.228)" >vss</text>
 <text fill="#0099cc"  xml:space="preserve" font-size="9.97562" transform="translate(46.8981, 270.166)" >iref</text>
@@ -380,7 +387,7 @@ text {font-family: Sans-Serif;}
 <text fill="#0099cc"  xml:space="preserve" font-size="9.97562" transform="translate(700.901, 456.555)" >ni</text>
 <text fill="#222222"  xml:space="preserve" font-size="12.0917" transform="translate(246.29, 675.385)" >         bias_tree_rb_frames_preview.sch</text>
 <text fill="#222222"  xml:space="preserve" font-size="12.0917" transform="translate(246.29, 657.945)" >C. Maier (IHP) / g2-slot</text>
-<text fill="#222222"  xml:space="preserve" font-size="12.0917" transform="translate(573.634, 657.945)" >2026-12-03  04:13:43</text>
+<text fill="#222222"  xml:space="preserve" font-size="12.0917" transform="translate(574.634, 657.945)" >2026-12-03  05:22:45</text>
 <text fill="#222222"  xml:space="preserve" font-size="30.2292" transform="translate(112.584, 674.414)" >SCHEM</text>
 <text fill="#ff0000"  xml:space="preserve" font-size="4.53437" transform="translate(146.011, 396.752)" >S</text>
 <text fill="#ff0000"  xml:space="preserve" font-size="4.53437" transform="translate(146.011, 371.204)" >D</text>
@@ -643,6 +650,13 @@ text {font-family: Sans-Serif;}
 <text fill="#222222"  xml:space="preserve" font-size="9.06875" transform="translate(51.5448, 48.8736)" >TDN pulls ni to vss. MDPBN, MDTN6 / MDTN7: layout dummies of the netlist (D = S = rail).</text>
 <text fill="#222222"  xml:space="preserve" font-size="9.06875" transform="translate(51.5448, 63.9882)" >Ported from the hand-drawn IHP sheet (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, claude/c4-replica-bias)</text>
 <text fill="#222222"  xml:space="preserve" font-size="9.06875" transform="translate(51.5448, 79.1027)" >by scripts/g2slot/port_sheets.py: same placement and wiring, gf180 devices and sizes from macros/pad_ref_rb/netlist/source/pad_ref_rb.spice.</text>
+<text fill="#880088"  xml:space="preserve" font-size="7.55729" transform="translate(250.65, 520.413)" >[P] nmirror_tree_rb (1/2)</text>
+<text fill="#880088"  xml:space="preserve" font-size="7.55729" transform="translate(634.328, 415.774)" >[P] nmirror_tree_rb (2/2)</text>
+<text fill="#880088"  xml:space="preserve" font-size="7.55729" transform="translate(250.65, 125.109)" >[P] pmos_tree_mirror</text>
+<text fill="#880088"  xml:space="preserve" font-size="7.55729" transform="translate(111.131, 346.014)" >[P] l2s_n_w1l1</text>
+<text fill="#880088"  xml:space="preserve" font-size="7.55729" transform="translate(111.131, 520.413)" >[P] l2s_n_w1l1</text>
+<text fill="#880088"  xml:space="preserve" font-size="7.55729" transform="translate(459.929, 520.413)" >[P] l2s_n_w1l15</text>
+<text fill="#880088"  xml:space="preserve" font-size="7.55729" transform="translate(180.891, 276.254)" >[P] l2s_tgp</text>
 <text fill="#880088"  xml:space="preserve" font-size="7.55729" transform="translate(250.65, 520.413)" >[P] nmirror_tree_rb (1/2)</text>
 <text fill="#880088"  xml:space="preserve" font-size="7.55729" transform="translate(634.328, 415.774)" >[P] nmirror_tree_rb (2/2)</text>
 <text fill="#880088"  xml:space="preserve" font-size="7.55729" transform="translate(250.65, 125.109)" >[P] pmos_tree_mirror</text>

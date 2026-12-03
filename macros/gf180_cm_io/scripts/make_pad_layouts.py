@@ -8,6 +8,11 @@
      same positions, renamed where a stub carries a replica terminal (ng2, ng3 -> nrep; pg3 -> prep), so that they
      are top-level pins for extraction and for the harness;
   3. the cells that gutting left unreferenced (extra top cells, and the replaced PDK block's tree) are deleted;
+     orphaned pin boxes (added 2026-12-03, coordinator, from l2-output-pad's floating-Metal2 finding): the top cell
+     keeps the 36/10 boxes of the digital pins of the stock pad (in_c: PU PD Y; bi_24t: CS PU PD IE SL A OE Y) at the
+     core edge, while gutting removed the Metal2 36/0 stubs under them and their texts; Magic reads each as a floating
+     Metal2 island. Every top-cell 36/10 box or polygon with no 36/0 under it (flat, all cells) is deleted; texts and
+     every other shape stay;
   4. rail straps (added 2026-12-01 after the harness's pad-frame LVS): gutting removed what joined the supply bands
      of one net inside the pad, so DVDD fell into 4 groups, DVSS 3 and VDD 2 (scripts/rail_groups.py). Three vertical
      Metal2 straps in the pad's top cell, each with Via2 under every Metal3 band of its net only, join them again:
@@ -67,6 +72,20 @@ def add_rail_straps(ly, top):
                         nv += 1
                 y += V2PITCH
         print(f"rail strap {net}: Metal2 x {x0}-{x1}, y {y0}-{y1}, {nv} Via2 under {len(bands)} bands")
+
+
+def drop_orphan_pin_boxes(ly, top):
+    """delete the top cell's 36/10 boxes/polygons that have no Metal2 36/0 under them (step 3); returns their boxes"""
+    li = ly.layer(*TXT)
+    m2 = kdb.Region(top.begin_shapes_rec(ly.layer(36, 0))).merged()
+    dropped = []
+    for sh in list(top.shapes(li).each()):
+        if sh.is_text() or not (sh.is_box() or sh.is_polygon() or sh.is_path()):
+            continue
+        if (m2 & kdb.Region(sh.polygon)).is_empty():
+            dropped.append(sh.dbox)
+            top.shapes(li).erase(sh)
+    return dropped
 
 
 def replica_names(nrep, prep):
@@ -189,6 +208,8 @@ def main():
             base.shapes(li).erase(sh)
     for m in sorted(moved):
         print("label", *m)
+    for b in sorted(drop_orphan_pin_boxes(ly, top), key=lambda b: (b.left, b.bottom)):
+        print(f"orphan pin box 36/10 deleted: x {b.left:.3f}-{b.right:.3f} y {b.bottom:.3f}-{b.top:.3f}")
     if straps:
         add_rail_straps(ly, top)
     if wide:

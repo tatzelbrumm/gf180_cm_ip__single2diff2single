@@ -1,5 +1,5 @@
 {
- "sheets_commit": "fd5d2c48",
+ "sheets_commit": "6d458b1e",
  "frames": [
   {
    "sheet": "slot_16",
@@ -12,15 +12,15 @@
    "sheet": "slot_16",
    "file": "macros/slot_16/schematic/xschem/slot_16.sch",
    "label": "[P] l2s_do",
-   "polygon": "P 10 5 3117.5 -802.5 3202.5 -802.5 3202.5 622.5 3117.5 622.5 3117.5 -802.5 {dash=6}",
-   "text": "T {[P] l2s_do} 3122.5 -824.5 0 0 0.25 0.25 {layer=10}"
+   "polygon": "P 10 5 3677.5 -772.5 3762.5 -772.5 3762.5 652.5 3677.5 652.5 3677.5 -772.5 {dash=6}",
+   "text": "T {[P] l2s_do} 3682.5 -794.5 0 0 0.25 0.25 {layer=10}"
   },
   {
    "sheet": "slot_16",
    "file": "macros/slot_16/schematic/xschem/slot_16.sch",
    "label": "[P] l2s_rbus",
-   "polygon": "P 10 5 2557.5 7.5 2627.5 7.5 2627.5 472.5 2557.5 472.5 2557.5 7.5 {dash=6}",
-   "text": "T {[P] l2s_rbus} 2562.5 -14.5 0 0 0.25 0.25 {layer=10}"
+   "polygon": "P 10 5 3117.5 -202.5 3187.5 -202.5 3187.5 742.5 3117.5 742.5 3117.5 -202.5 {dash=6}",
+   "text": "T {[P] l2s_rbus} 3122.5 -224.5 0 0 0.25 0.25 {layer=10}"
   },
   {
    "sheet": "oa_core_pd",

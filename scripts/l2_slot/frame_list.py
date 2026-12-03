@@ -86,7 +86,7 @@ FRAMES = {
     "slot_16": [
         ("l2s_pd", ["PDV", "PDR"], "", "existing, l2-slot"),
         ("l2s_do", [f"DO{k}" for k in range(12)], "", "existing, l2-slot"),
-        ("l2s_rbus", ["RB0", "RB1", "RB2", "RB3"], "", "existing, l2-slot (resistors)")],
+        ("l2s_rbus", ["RR0", "RR1", "RB0", "RB1", "RB2", "RB3", "RR6", "RR7"], "RR0, RR1, RR6, RR7", "existing, l2-slot (resistors; dummies on the sheet since g2-slot 6d458b1e)")],
 }
 SKIP_SYM = re.compile(r"(lab_pin|lab_wire|ipin|opin|iopin|title|noconn|launcher|code|devices/.*pin)")
 MARGIN = 14

@@ -206,11 +206,15 @@ class Build:
         li3 = self.ly.layer(42, 0)
         for net, y, xs in BRIDGES:
             self.top.shapes(li3).insert(db.Box(um(min(xs) - 0.19), um(y - 0.19), um(max(xs) + 0.19), um(y + 0.19)))
+            taps = db.Region()
             for x in xs:
                 pad = db.Box(um(x - 0.19), um(y - 0.19), um(x + 0.19), um(y + 0.19))
                 self.top.shapes(self.li["via2"]).insert(db.Box(um(x - 0.13), um(y - 0.13), um(x + 0.13), um(y + 0.13)))
                 self.top.shapes(self.li["m2"]).insert(pad)
-                self.add_term(net, "m2", db.Region(pad))
+                taps.insert(pad)
+            # one terminal for all taps: they are joined by the Metal3 track, so the router must not join them again
+            # on Metal1 / Metal2 through the crossing windows (it did so up to 2026-12-03: redundant same-net wires)
+            self.add_term(net, "m2", taps)
             print(f"bridge {net}: Metal3 at y {y}, taps {xs}")
 
     def rail_labels(self):
@@ -410,7 +414,18 @@ class Build:
             end = paths[-1][-1] if paths[-1][-1] in tg else paths[-1][0]
             x, y = rt.g.xy(end[1], end[2])
             via2.append(db.Box(um(x - 0.13), um(y - 0.13), um(x + 0.13), um(y + 0.13)))
-            pad = db.Box(um(x - 0.19), um(y - 0.19), um(x + 0.19), um(y + 0.19))
+            # the landing pad keeps the wire's width (0.28 um) across the wire and 0.06 um end-of-line enclosure along
+            # it: the router cleared the node for a wire, not for a 0.38 um square (M2.2a next to foreign Metal2)
+            p = paths[-1]
+            nb = (p[-2] if end == p[-1] else p[1]) if len(p) > 1 else None
+            hx = hy = 0.19
+            if nb is not None and nb[0] == end[0]:
+                xn, yn = rt.g.xy(nb[1], nb[2])
+                if abs(xn - x) < 1e-6:
+                    hx = 0.14
+                elif abs(yn - y) < 1e-6:
+                    hy = 0.14
+            pad = db.Box(um(x - hx), um(y - hy), um(x + hx), um(y + hy))
             rt.wires["m2"].insert(pad)
             rt.netshapes.setdefault(net, {"m1": db.Region(), "m2": db.Region(), "via1": db.Region()})["m2"].insert(pad)
         return via2
@@ -453,8 +468,105 @@ class Build:
                     break
 
     def write(self, path):
+        drop_close_vias(self.ly, self.top)
+        fill_same_net_notches(self.ly, self.top)
         finalize_hierarchy(self.ly, self.top, self.pad)
         self.ly.write(path)
+
+
+def drop_close_vias(ly, top, cuts=(((35, 0), (34, 0), (36, 0), 0.26), ((38, 0), (36, 0), (42, 0), 0.26))):
+    """The grid router can put two vias of one net on neighbouring grid points (0.29 um: closer than the via spacing
+    V1.2a / V2.2 of 0.26 um between the cuts, diagonal or straight). Where both cuts of such a pair sit in one merged
+    polygon of the metal below and one of the metal above, the second cut is redundant: it is removed (connectivity
+    unchanged). Top-level cuts only (the router's and the prewires'); the cells' own vias are left alone."""
+    dbu = ly.dbu
+    removed = 0
+    for cut, lo, hi, space in cuts:
+        li = ly.find_layer(*cut)
+        if li is None:
+            continue
+        rlo = db.Region(top.begin_shapes_rec(ly.find_layer(*lo))).merged()
+        rhi = db.Region(top.begin_shapes_rec(ly.find_layer(*hi))).merged()
+        lo_polys, hi_polys = list(rlo.each()), list(rhi.each())
+
+        def owner(polys, box):
+            c = box.center()
+            for i, p in enumerate(polys):
+                if p.bbox().contains(c) and p.inside(c):
+                    return i
+            return None
+        shapes = [s for s in top.shapes(li).each() if s.is_box()]
+        gone = set()
+        lim = int(round(space / dbu))
+        for i, a in enumerate(shapes):
+            if i in gone:
+                continue
+            ba = a.box
+            for j in range(i + 1, len(shapes)):
+                if j in gone:
+                    continue
+                bb = shapes[j].box
+                dx = max(0, max(ba.left, bb.left) - min(ba.right, bb.right))
+                dy = max(0, max(ba.bottom, bb.bottom) - min(ba.top, bb.top))
+                if (dx * dx + dy * dy) >= lim * lim or ba == bb:
+                    continue
+                if owner(lo_polys, ba) is not None and owner(lo_polys, ba) == owner(lo_polys, bb) and \
+                        owner(hi_polys, ba) is not None and owner(hi_polys, ba) == owner(hi_polys, bb):
+                    gone.add(j)
+        for j in sorted(gone, reverse=True):
+            top.shapes(li).erase(shapes[j])
+        removed += len(gone)
+    if removed:
+        print(f"drop_close_vias: {removed} redundant cut(s) closer than the via spacing removed")
+
+
+def fill_same_net_notches(ly, top, rules=(((34, 0), 0.23), ((36, 0), 0.28))):
+    """Spacing violations inside one net (a router wire meeting a cell pin a few nm off, a notch between a wire and its
+    own via pad, two corners of the same net): extract Metal1 / Via1 / Metal2 / Via2 / Metal3 connectivity, run the
+    spacing check on each net's own metal, and fill each violating gap with its bounding box where no other net's metal
+    comes within the spacing rule of the fill. Top-level fills only."""
+    dbu = ly.dbu
+    l2n = db.LayoutToNetlist(db.RecursiveShapeIterator(ly, top, []))
+    names = [("m1", (34, 0)), ("v1", (35, 0)), ("m2", (36, 0)), ("v2", (38, 0)), ("m3", (42, 0))]
+    R = {n: l2n.make_polygon_layer(ly.layer(*ld), n) for n, ld in names}
+    for n, _ in names:
+        l2n.connect(R[n])
+    for a, b in zip([n for n, _ in names], [n for n, _ in names][1:]):
+        l2n.connect(R[a], R[b])
+    l2n.extract_netlist()
+    nl = l2n.netlist()
+    circ = nl.circuit_by_name(top.name)
+    n_fill = 0
+    for (lay, sp) in rules:
+        key = "m1" if lay == (34, 0) else "m2"
+        allm = db.Region(top.begin_shapes_rec(ly.layer(*lay))).merged()
+        sp_i = int(round(sp / dbu))
+        fills = db.Region()
+        g = 5                                                   # 5 nm grid
+        for net in circ.each_net():
+            own = l2n.shapes_of_net(net, R[key], True).merged()
+            if own.count() == 0:
+                continue
+            for ep in own.space_check(sp_i).each():
+                b = ep.bbox()
+                b = db.Box(b.left // g * g, b.bottom // g * g, -(-b.right // g) * g, -(-b.top // g) * g)
+                if b.width() == 0 or b.height() == 0:
+                    b = b.enlarged(g if b.width() == 0 else 0, g if b.height() == 0 else 0)
+                # the free area around the violation that touches it: the pocket between the two edges, closed
+                # out to the rule distance
+                free = db.Region(b.enlarged(sp_i, sp_i)) - own
+                f = free.interacting(db.Region(b)).merged()
+                if f.is_empty() or f.area() > int(1.0 / dbu / dbu):
+                    continue
+                if any(e.dx() != 0 and e.dy() != 0 for poly in f.each() for e in poly.each_edge()):
+                    continue
+                if (f.sized(sp_i) & (allm - own)).is_empty():
+                    fills += f
+        if not fills.is_empty():
+            top.shapes(ly.layer(*lay)).insert(fills.merged())
+            n_fill += fills.merged().count()
+    if n_fill:
+        print(f"fill_same_net_notches: {n_fill} same-net gap(s) closer than the spacing rule filled")
 
 
 def finalize_hierarchy(ly, top, pad):
