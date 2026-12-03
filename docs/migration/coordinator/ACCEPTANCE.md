@@ -710,3 +710,11 @@ Clean worktree of `claude/l2-output-pad` @ dd26b72b, `bash scripts/l2_output_pad
 bf1f9e2e's content by 2784e7d0; `git merge-tree` gives an add/add conflict with migration's 1e76e21b copy. l2-output-pad
 told to merge migration taking migration's copy unchanged, rerun `lu_block.py` (the block maxima above are pad-driver
 diffusion, expected to drop out as Latchup_MK under the 1e76e21b rules), then the merge follows.
+
+### l2-output-pad ec2bfa47 (merge of migration, lu_check.py fix), 2026-12-03 06:00 UTC
+
+`scripts/l2_slot/lu_check.py` on ec2bfa47 is identical to migration's (diff empty); GDS blob unchanged since dd26b72b;
+`git merge-tree origin/migration ec2bfa47`: no conflict. Rerun `lu_block.py` at ec2bfa47 reproduces the committed
+`lu_block.txt` exactly: block LU.3 12.78, LU.4 9.53 um, LU.7 40.6 % / 23.3 %; pad cell 0.84 / 0.84 um; 4851 um2 COMP
+under Latchup_MK (pad driver, IO.1-IO.4, not checked by lu_check). **ACCEPTED, merged.** PEX (05143835) and fail-safe
+deck (bd14eb6c) come along as results files; their acceptance follows with the typical / stress report.
