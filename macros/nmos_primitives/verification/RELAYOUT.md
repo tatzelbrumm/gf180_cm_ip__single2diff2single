@@ -16,3 +16,4 @@ Metal1 blue, Via1 yellow, Metal2 pink, PR_bndry white.
 | `nfold_rb_slot` | 36.94 x 17.43 | 47.38 x 27.02 | 2 lines `vbnc`: F F F F (L 2, 10 um islands) / BNC (L 15) | DFLD vdd/vbnc/vdd W 20 (on no sheet) -> none | 4 / 4 PASS | PASS |
 | `ncasc_d2s_pad` | 42.92 x 16.73 | 56.30 x 23.00 | 2 lines `vbnc`, L 3: * CX CY CY CX * each, up/down | vss/vss/vss W 15 -> D = S = vss, G = vbnc, W 30 | 4 / 4 PASS | PASS |
 | `ncasc_s2d_pad` | 23.24 x 22.83 | 47.38 x 21.00 | 2 lines `vbnc`, L 2: * CX CY * / * CXC CYC * | vss/vss/vss W 20 -> D = S = vss, G = vbnc, W 40 | 4 / 4 PASS | PASS |
+| `nab_d2s_pad` | 25.46 x 23.18 | 35.86 x 19.90 | 2 lines, L 1: `vcn2` * NCL NCL NCA NCA NCA NCA NCL NCL * / `vabn` * FNL FNL FNL ABN RN2 * | vss/vss/vss W 11.25 -> D = S = vss, G = vcn2 (W 4) and vabn (W 7.25) | 4 / 4 PASS | PASS |
