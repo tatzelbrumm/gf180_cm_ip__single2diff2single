@@ -1,0 +1,56 @@
+# pad placement excerpt (magic/gf180mcu_padframe.mag, left side, transform '0 1 0 -1 0 y', units 0.005 um)
+gf180mcu_ocd_io__vss pad_vss3v3_5 transform 0 1 0 -1 0 344400
+gf180mcu_ocd_io__fill10 spacer_75a transform 0 1 0 -1 0 346400
+gf180mcu_ocd_io__fill10 spacer_75b transform 0 1 0 -1 0 348400
+gf180mcu_ocd_io__fill10 spacer_75c transform 0 1 0 -1 0 350400
+gf180mcu_ocd_io__fill10 spacer_75d transform 0 1 0 -1 0 352400
+gf180mcu_ocd_io__fill10 spacer_75e transform 0 1 0 -1 0 354400
+gf180mcu_ocd_io__fill10 spacer_75f transform 0 1 0 -1 0 356400
+gf180mcu_ocd_io__fill10 spacer_75g transform 0 1 0 -1 0 358400
+gf180mcu_ocd_io__fill10 spacer_75h transform 0 1 0 -1 0 360400
+gf180mcu_ocd_io__fill10 spacer_75i transform 0 1 0 -1 0 362400
+gf180mcu_ocd_io__fill5 spacer_75j transform 0 1 0 -1 0 363400
+gf180mcu_IOPadDiff2Single pad_s16_an_1 transform 0 1 0 -1 0 378400
+gf180mcu_ocd_io__fill10 spacer_74a transform 0 1 0 -1 0 380400
+gf180mcu_ocd_io__fill10 spacer_74b transform 0 1 0 -1 0 382400
+gf180mcu_ocd_io__fill10 spacer_74c transform 0 1 0 -1 0 384400
+gf180mcu_ocd_io__fill10 spacer_74d transform 0 1 0 -1 0 386400
+gf180mcu_ocd_io__fill10 spacer_74e transform 0 1 0 -1 0 388400
+gf180mcu_ocd_io__fill10 spacer_74f transform 0 1 0 -1 0 390400
+gf180mcu_ocd_io__fill10 spacer_74g transform 0 1 0 -1 0 392400
+gf180mcu_ocd_io__fill10 spacer_74h transform 0 1 0 -1 0 394400
+gf180mcu_ocd_io__fill10 spacer_74i transform 0 1 0 -1 0 396400
+gf180mcu_ocd_io__fill5 spacer_74j transform 0 1 0 -1 0 397400
+gf180mcu_IOPadSingle2Diff pad_s16_an_0 transform 0 1 0 -1 0 412400
+gf180mcu_ocd_io__fill10 spacer_73a transform 0 1 0 -1 0 414400
+gf180mcu_ocd_io__fill10 spacer_73b transform 0 1 0 -1 0 416400
+gf180mcu_ocd_io__fill10 spacer_73c transform 0 1 0 -1 0 418400
+gf180mcu_ocd_io__fill10 spacer_73d transform 0 1 0 -1 0 420400
+gf180mcu_ocd_io__fill10 spacer_73e transform 0 1 0 -1 0 422400
+gf180mcu_ocd_io__fill10 spacer_73f transform 0 1 0 -1 0 424400
+gf180mcu_ocd_io__fill10 spacer_73g transform 0 1 0 -1 0 426400
+gf180mcu_ocd_io__fill10 spacer_73h transform 0 1 0 -1 0 428400
+gf180mcu_ocd_io__fill10 spacer_73i transform 0 1 0 -1 0 430400
+gf180mcu_ocd_io__fill5 spacer_73j transform 0 1 0 -1 0 431400
+gf180mcu_ocd_io__asig_5p0 pad_s15_an_1 transform 0 1 0 -1 0 446400
+gf180mcu_ocd_io__fill10 spacer_72a transform 0 1 0 -1 0 448400
+
+# scripts/gen_padframe.tcl
+544:place_pad_left	 pad_s17_an_0	gf180mcu_ocd_io__asig_5p0	 	 pad_73
+547:place_spacers_left 75
+548:place_pad_left	 pad_s16_an_1	gf180mcu_IOPadDiff2Single		 pad_71
+549:place_spacers_left 74
+550:place_pad_left	 pad_s16_an_0	gf180mcu_IOPadSingle2Diff	 	 pad_70
+551:place_spacers_left 73
+552:place_pad_left	 pad_s15_an_1	gf180mcu_ocd_io__asig_5p0	 	 pad_69
+698:label_pad pad_s15_an_1 s15_an\[1\]
+699:label_pad pad_s16_an_0 s16_an\[0\]
+700:label_pad pad_s16_an_1 s16_an\[1\]
+702:label_pad pad_s17_an_0 s17_an\[0\]
+887:label_left_analog pad_s15_an_1  pad s15_an\[1\]
+888:label_left_analog pad_s15_an_1  pad s15_an\[1\]
+889:label_left_analog pad_s15_an_1  pad s15_an\[1\]
+890:label_left_analog pad_s17_an_0  pad s17_an\[0\]
+
+gf180mcu_IOPadSingle2Diff: placed bbox (26,2012.84;376,2088.16) in gf180mcu_padframe; overlapping instances: []
+gf180mcu_IOPadDiff2Single: placed bbox (26,1842.84;376,1918.16) in gf180mcu_padframe; overlapping instances: []
