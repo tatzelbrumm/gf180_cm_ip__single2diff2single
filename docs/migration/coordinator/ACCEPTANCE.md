@@ -309,3 +309,12 @@ the sheets' own netlists (21/21 instances, 0 mismatches each): round-trip gain 0
 I(vdd_5v0) 43.75 uA; modes out-vcm default +0.0991, mon +0.0994 (bus 1.204 / 1.006 V), swap -0.0994, bg_select
 +0.0856, disabled en_3v3 0, 0.197 uA. Not rerun: powerup (85 s; session: 3.3 V off 0.014 uA, after 3.3 V drop
 38.87 uA held on: keeper open). Also fixed: slot xschemrc PDK defaults (as_sc symbols found).
+
+## l2-slot: s16_core repartition, phase 1 (claude/l2-slot f92fa16a), 2026-12-03 00:40 UTC
+
+Rerun: `python3 scripts/l2_slot/prims.py fetch; python3 scripts/l2_slot/s16_core_partition.py <migration 847e50f6 worktree>`
+(PDK=gf180mcuD, PDK_ROOT=/foss/pdks), rc 0. All 152 generated lines appear verbatim in section 2 of
+`docs/migration/l2-slot/S16_CORE_PARTITION.md`; only the headings differ (the document numbers them 2.1 to 2.9).
+48 sheet devices in s16_core, all with the sheet's model, W/L/nf and nets. **ACCEPTED** (report; no layout changed).
+Phase 2 waits for the owner: decision 1 (bandgap legs), decision 2 (OA mirror split), dummies; and the owner's request
+of 00:35: primitives annotated by dashed frames on the transistor-level sheets, as in the IHP project.
