@@ -46,7 +46,9 @@ def default_order(n):
 
 
 def unit_array(n_units=6, w_pair=20.0, l_pair=1.0, nf_pair=2, w_tail=20.0, l_tail=4.0, nf_tail=4, w_dum=1.0,
-               r_gap=46.5, sub_ring=True, order=None, names=None, cell_name=None):
+               r_gap=46.5, sub_ring=True, order=None, names=None, cell_name=None, tail_ring_rows=1):
+    """tail_ring_rows: contact rows of the tail wells' n+ rings (owner, 2026-12-03: a second row where LU.7 stays
+    below 3 %; pmos_unit_array4_g53's tail wells were at 2.9 %). The tub rings keep one row. Default 1 (unchanged)."""
     order = order or default_order(n_units)
     names = names or [f"u{i}" for i in range(n_units)]
     assert nf_pair == 2, "tub device: 2 fingers (S D S) supported"
@@ -61,6 +63,7 @@ def unit_array(n_units=6, w_pair=20.0, l_pair=1.0, nf_pair=2, w_tail=20.0, l_tai
     # ---- tub geometry (local: COMP lower left at 0, 0)
     lx = 2 * R["sd_end"] + nf_pair * l_pair + (nf_pair - 1) * R["sd_mid"]
     rg, rw = R["ring_gap"], R["ring_w"]
+    rw_t = R["ring_w"] + (tail_ring_rows - 1) * R["co_pitch"]   # tail ring width (one or two contact rows)
     tub_ring_in = (-rg, -R["endcap"] - R["poly_comp"], lx + rg, wf_p + 0.70 + R["poly_comp"])
     ne = R["nw_enc_n"]
     tub_well = (tub_ring_in[0] - rw - ne, tub_ring_in[1] - rw - ne, tub_ring_in[2] + rw + ne, tub_ring_in[3] + rw + ne)
@@ -72,10 +75,10 @@ def unit_array(n_units=6, w_pair=20.0, l_pair=1.0, nf_pair=2, w_tail=20.0, l_tai
 
     # ---- tail row: y = 0 at the bottom of its n-well (channel edge)
     lu_t = 2 * R["sd_end"] + nf_tail * l_tail + (nf_tail - 1) * R["sd_mid"]
-    t_ring_y1 = ne + rw                                    # ring inner bottom
+    t_ring_y1 = ne + rw_t                                  # ring inner bottom
     t_comp_y = t_ring_y1 + rg
     t_ring_y2 = t_comp_y + lu_t + rg                       # ring inner top
-    t_well_top = t_ring_y2 + rw + ne
+    t_well_top = t_ring_y2 + rw_t + ne
     xc = [pitch * k + pitch / 2 for k in range(n_units)]
     tail_x = [snap(c + x_s - pitch + 0.19 + m) for c in xc]
     gap_t = snap(pitch - wf_t)
@@ -102,7 +105,7 @@ def unit_array(n_units=6, w_pair=20.0, l_pair=1.0, nf_pair=2, w_tail=20.0, l_tai
             g.vias(hx1, ga + 0.22, hx2, gb - 0.22, enc=0.07, enc_y=0.06, max_x=1, max_y=None)
     # vbp lines over the heads, vdd lines over the ring sides (Metal2, from the channel edge to the ring top)
     vbp_x = (snap(xdl - 0.41), snap(xdr2 + 0.41))
-    vdd_x = (snap(t_ring_x1 - rw / 2), snap(t_ring_x2 + rw / 2))
+    vdd_x = (snap(t_ring_x1 - rw_t / 2), snap(t_ring_x2 + rw_t / 2))
     for x in vbp_x + vdd_x:
         g.box("m2", x - 0.19, 0, x + 0.19, t_well_top)
     # S strips: buses across the row (Metal1) to the ring sides; outer ones also bridged to the ring top / bottom
@@ -131,7 +134,7 @@ def unit_array(n_units=6, w_pair=20.0, l_pair=1.0, nf_pair=2, w_tail=20.0, l_tai
                 g.box("m2", xm - 0.19, min(c, cs) - 0.19, xm + 0.19, max(c, cs) + 0.19)
     # implant, ring, well, ring to vdd lines
     g.box("pplus", t_ring_x1 + 0.20, t_ring_y1 + 0.20, t_ring_x2 - 0.20, t_ring_y2 - 0.20)
-    tap_ring(g, t_ring_x1, t_ring_y1, t_ring_x2, t_ring_y2, "p")
+    tap_ring(g, t_ring_x1, t_ring_y1, t_ring_x2, t_ring_y2, "p", rows=tail_ring_rows)
     for x in vdd_x:
         g.vias(x - 0.18, t_ring_y1, x + 0.18, t_ring_y2, enc=0.05, enc_y=0.0, max_x=1, max_y=None)
 
@@ -182,8 +185,8 @@ def unit_array(n_units=6, w_pair=20.0, l_pair=1.0, nf_pair=2, w_tail=20.0, l_tai
     for x in vbp_x + vdd_x:
         gt.box("m2", x - 0.19, -yh, x + 0.19, yh)
     ytop = yh + half_top
-    xmin = min(vdd_x[0] - 0.19, t_ring_x1 - rw - ne, tub_well[0] + xc[0] - lx / 2)
-    xmax = max(vdd_x[1] + 0.19, t_ring_x2 + rw + ne, tub_well[2] + xc[-1] - lx / 2)
+    xmin = min(vdd_x[0] - 0.19, t_ring_x1 - rw_t - ne, tub_well[0] + xc[0] - lx / 2)
+    xmax = max(vdd_x[1] + 0.19, t_ring_x2 + rw_t + ne, tub_well[2] + xc[-1] - lx / 2)
     edge = 1.0                                              # well edge to substrate ring
     sub = None
     if sub_ring:
@@ -235,7 +238,8 @@ def unit_array(n_units=6, w_pair=20.0, l_pair=1.0, nf_pair=2, w_tail=20.0, l_tai
     bbox = top.dbbox()
     info = dict(cell=cell_name, n_units=n_units, order=order, names=names,
                 params=dict(w_pair=w_pair, l_pair=l_pair, nf_pair=nf_pair, w_tail=w_tail, l_tail=l_tail,
-                            nf_tail=nf_tail, w_dum=w_dum, r_gap=r_gap, sub_ring=sub_ring),
+                            nf_tail=nf_tail, w_dum=w_dum, r_gap=r_gap, sub_ring=sub_ring,
+                            **({"tail_ring_rows": tail_ring_rows} if tail_ring_rows != 1 else {})),
                 pitch=pitch, bbox=[round(bbox.left, 3), round(bbox.bottom, 3), round(bbox.right, 3), round(bbox.top, 3)],
                 size=[round(bbox.width(), 3), round(bbox.height(), 3)],
                 channel=[round(min(vbp_x) + 0.19 + 0.28, 3), -yh, round(max(vbp_x) - 0.19 - 0.28, 3), yh],
