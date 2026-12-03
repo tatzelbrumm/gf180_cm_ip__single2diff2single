@@ -53,13 +53,14 @@ XM0 vss vbn vss vss nfet_06v0 L=6u W=36u nf=8 m=1
 XM1 vss vbn x vss nfet_06v0 L=6u W=36u nf=8 m=1
 XM2 vss vbn y vss nfet_06v0 L=6u W=36u nf=8 m=1
 .ends nsink_d2s_pad
-.subckt nab_d2s_pad ndl l2 nda a vss vcn2 l1 b dabn vabn
+.subckt nab_d2s_pad l2 a vcn2 vss ndl nda vabn l1 b dabn
 XM0 a vcn2 nda vss nfet_06v0 L=1u W=8u nf=4 m=1
 XM1 b vabn nda vss nfet_06v0 L=1u W=4u nf=1 m=1
 XM2 dabn vabn vabn vss nfet_06v0 L=1u W=3.25u nf=1 m=1
 XM3 l1 vabn ndl vss nfet_06v0 L=1u W=12u nf=3 m=1
 XM4 l2 vcn2 ndl vss nfet_06v0 L=1u W=8u nf=4 m=1
-XM5 vss vss vss vss nfet_06v0 L=1u W=11.25u nf=4 m=1
+XM5 vss vabn vss vss nfet_06v0 L=1u W=7.25u nf=2 m=1
+XM6 vss vcn2 vss vss nfet_06v0 L=1u W=4u nf=2 m=1
 .ends nab_d2s_pad
 .subckt d2s_cma a pa vss
 XC0 a pa cap_nmos_06v0_b c_width=20.000u c_length=20.000u
@@ -2522,7 +2523,7 @@ Xncasc x l1 y b DVSS vbnc d2s_ncasc2
 Xunits vref y rt_u2 vfb x rb_u2 vinp y rt_u0 vref x rb_u0 vinn x rt_u1 vref y rb_u1 vfb x rt_u3 vref y rb_u3 DVDD vbp d2s_units4
 Xdeg rt_u2 rb_u2 rt_u0 rb_u0 rt_u1 rb_u1 rt_u3 rb_u3 DVSS deg_r4_ab
 Xsink x y vbn DVSS nsink_d2s_pad
-Xnab Xnab_ndl l2 Xnab_nda a DVSS vcn2 l1 b dabn vabn nab_d2s_pad
+Xnab l2 a vcn2 DVSS Xnab_ndl Xnab_nda vabn l1 b dabn nab_d2s_pad
 Xcma a pa DVSS d2s_cma
 Xrsa pa PAD DVSS d2s_rsa
 Xdio pa pb DVDD DVSS d2s_dio
