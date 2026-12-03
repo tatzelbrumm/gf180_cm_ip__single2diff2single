@@ -1,0 +1,8 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 00:59
+
+.SUBCKT nsw_rb_slot en en_b iref ni vcm vref vss
+M$1 ni en_b iref vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.26P PS=2.88U PD=1.52U
+M$2 vss en ni vss nfet_06v0 L=1U W=1U AS=0.26P AD=0.26P PS=1.52U PD=1.52U
+M$3 vcm en vss vss nfet_06v0 L=1U W=1U AS=0.26P AD=0.44P PS=1.52U PD=2.88U
+M$4 vref en vss vss nfet_06v0 L=1U W=1U AS=0.44P AD=0.44P PS=2.88U PD=2.88U
+.ENDS nsw_rb_slot

@@ -60,8 +60,9 @@ def draw(gds, png, box=None, width=1800):
     v.set_config("background-color", "#ffffff")
     v.set_config("grid-visible", "false")
     v.set_config("text-visible", "true")
-    v.set_config("default-text-size", "0.5")
     v.load_layout(gds, True)
+    lb = (kdb.DBox(*box) if box else v.active_cellview().layout().top_cell().dbbox())
+    v.set_config("default-text-size", f"{max(0.3, max(lb.width(), lb.height()) / 30):.2f}")
     v.max_hier()
     v.clear_layers()
     for (ln, dt), col, dith, frame in PALETTE:
@@ -137,7 +138,148 @@ def l2s_su_oa():
     return check_and_render("l2s_su_oa", ("ks", "ms1"), zoom=[0.0, 0.0, 9.0, h])
 
 
-CELLS = {"l2s_su_oa": l2s_su_oa}
+def draw_lib():
+    libs()
+    import pmos_draw
+    return pmos_draw
+
+
+def finalize_n(ly, top, pins, margin=0.45, pin_in=0.14):
+    """NMOS cells without a closed ring: outline = bounding box of all shapes + margin (>= Dualgate's 0.4 over poly),
+    PR boundary and Dualgate = outline, origin at its lower left; Metal2 pin lines that end within 0.5 um of the
+    bounding box are carried to `pin_in` inside the outline. pins: [(name, layer, x, y, edge)]"""
+    import klayout.db as kdb
+    bb = top.dbbox()
+    ob = kdb.DBox(round(bb.left - margin, 3), round(bb.bottom - margin, 3), round(bb.right + margin, 3),
+                  round(bb.top + margin, 3))
+    m2 = ly.layer(36, 0)
+    for (_, lay, x, y, edge) in pins:
+        if lay != "m2":
+            continue
+        if edge == "W":
+            top.shapes(m2).insert(kdb.DBox(ob.left + pin_in, y - 0.19, bb.left + 0.38, y + 0.19))
+        elif edge == "E":
+            top.shapes(m2).insert(kdb.DBox(bb.right - 0.38, y - 0.19, ob.right - pin_in, y + 0.19))
+        elif edge == "N":
+            top.shapes(m2).insert(kdb.DBox(x - 0.19, bb.top - 0.38, x + 0.19, ob.top - pin_in))
+        elif edge == "S":
+            top.shapes(m2).insert(kdb.DBox(x - 0.19, ob.bottom + pin_in, x + 0.19, bb.bottom + 0.38))
+    top.shapes(ly.layer(55, 0)).insert(ob)
+    top.shapes(ly.layer(0, 0)).insert(ob)
+    top.transform(kdb.DTrans(-ob.left, -ob.bottom))
+    return [round(ob.width(), 3), round(ob.height(), 3)], [(n, l, round(x - ob.left, 3), round(y - ob.bottom, 3), e)
+                                                          for (n, l, x, y, e) in pins]
+
+
+def write_n(ly, top, cell, ports, devices, pins, size, extra=None):
+    """devices: [(name, d, g, s, b, model, W, L, nf)]"""
+    for d in ("layout", "netlist"):
+        os.makedirs(os.path.join(OUT, d), exist_ok=True)
+    ly.write(os.path.join(OUT, "layout", cell + ".gds"))
+    for ext, card in (("cdl", "M"), ("spice", "X")):
+        with open(os.path.join(OUT, "netlist", f"{cell}.{ext}"), "w") as f:
+            f.write(f"* {cell}: reference netlist written by scripts/l2_slot/relayout_prims.py\n")
+            f.write(f".subckt {cell} {' '.join(ports)}\n")
+            for (n, d, g, s, b, m, w, l, nf) in devices:
+                f.write(f"{card}{n} {d} {g} {s} {b} {m} W={w:g}u L={l:g}u nf={nf}\n")
+            f.write(".ends\n")
+    info = dict(cell=cell, size=size, pins=[dict(name=n, layer=l, x=x, y=y, edge=e) for (n, l, x, y, e) in pins],
+                devices=devices, **(extra or {}))
+    with open(os.path.join(OUT, "layout", cell + ".json"), "w") as f:
+        json.dump(info, f, indent=1)
+    return info
+
+
+def tap_bar(g, x1, y1, x2, pol="n"):
+    """substrate tap strip (for NMOS: p+ in the substrate) along x, COMP ring_w high from y1, contacts, Metal1"""
+    D = draw_lib()
+    R = D.R
+    w = R["ring_w"]
+    g.box("comp", x1, y1, x2, y1 + w)
+    g.box("m1", x1, y1, x2, y1 + w)
+    for xx in D.positions(x1, x2, R["co"], R["co_pitch"], R["co_enc"]):
+        g.box("contact", xx, y1 + (w - R["co"]) / 2, xx + R["co"], y1 + (w + R["co"]) / 2)
+    ie = R["imp_enc"]
+    g.box("pplus" if pol == "n" else "nplus", x1 - ie, y1 - ie, x2 + ie, y1 + w + ie)
+    return (x1, y1, x2, y1 + w)
+
+
+def nsw_rb_slot():
+    """Replica-bias switches TGN (iref - ni, gate en), TDN (ni - vss), SPDC (vcm - vss), SPDR (vref - vss), all
+    nfet_06v0 W 1 L 1, gates of TDN / SPDC / SPDR on en_b. Owner: no guard structures, abut gates and sources where
+    possible. One diffusion  iref | TGN | ni | TDN | vss | SPDC | vcm  (TGN / TDN share ni, TDN / SPDC share the vss
+    source); SPDR below SPDC on the same poly finger (gate abutted), its vss joined to the row's vss in Metal1; the
+    en_b fingers joined by a poly head above the row, en's head below TGN. No closed ring: one p+ substrate tap strip
+    under the devices (vss), for the bulk; at stretto the block shares it with its neighbours."""
+    D = draw_lib()
+    R = D.R
+    ly = D.new_layout()
+    top = ly.create_cell("nsw_rb_slot")
+    g = D.Geo(ly, top)
+    W, L = 1.0, 1.0
+    yA, gap = 0.0, 0.60
+    yB = round(yA - gap - W, 3)
+    fA = D.fingers(g, 0.0, yA, W, L, 3, "n", "v", implant=True)
+    xg2 = fA["gates"][2]
+    fB = D.fingers(g, round(xg2[0] - R["sd_end"], 3), yB, W, L, 1, "n", "v", implant=True)
+    # SPDC's finger continues down through the gap into SPDR (one poly gate); one n+ implant over the gap (NP.2)
+    g.box("poly", xg2[0], yB + W, xg2[1], yA)
+    x0B = round(xg2[0] - R["sd_end"], 3)
+    g.box("nplus", x0B - R["imp_enc"], yB + W, x0B + fB["lu"] + R["imp_enc"], yA)
+    # en_b head above the row over TDN and SPDC; en head below TGN
+    ph1, ph2 = round(yA + W + R["poly_comp"], 3), round(yA + W + R["poly_comp"] + 0.40, 3)
+    g1, g2 = fA["gates"][1], fA["gates"][2]
+    for (a, b) in (g1, g2):
+        g.box("poly", a, yA + W, b, ph2)
+    g.box("poly", g1[0], ph1, g2[1], ph2)
+    xb = round((g1[1] + g2[0]) / 2, 3)        # over the vss column between the two fingers
+    g.box("contact", xb - 0.11, (ph1 + ph2) / 2 - 0.11, xb + 0.11, (ph1 + ph2) / 2 + 0.11)
+    g.box("m1", xb - 0.19, ph1 - 0.04, xb + 0.19, ph2 + 0.04)
+    g0 = fA["gates"][0]
+    pl1, pl2 = round(yA - R["poly_comp"] - 0.40, 3), round(yA - R["poly_comp"], 3)
+    g.box("poly", g0[0], pl1, g0[1], yA)
+    xa = round((g0[0] + g0[1]) / 2, 3)
+    g.box("contact", xa - 0.11, (pl1 + pl2) / 2 - 0.11, xa + 0.11, (pl1 + pl2) / 2 + 0.11)
+    g.box("m1", xa - 0.19, pl1 - 0.04, xa + 0.19, pl2 + 0.04)
+    cA, cB = fA["sd_c"], fB["sd_c"]
+    # vss: row A column 2 and row B column 0 (same x) joined across the gap; tap strip below row B
+    g.box("m1", cA[2] - 0.19, yB + W, cA[2] + 0.19, yA)
+    ytap = round(yB - R["endcap"] - R["poly_comp"] - R["ring_w"], 3)
+    xl, xr = round(-0.20, 3), round(fA["lu"] + 0.20, 3)
+    tap_bar(g, xl, ytap, xr, "n")
+    g.box("m1", cB[0] - 0.19, ytap, cB[0] + 0.19, yB)
+    pins = []
+    # Metal2 pins: iref, en to the west; vcm, vref to the east; ni, en_b to the north
+    for (net, x, y, edge) in (("iref", cA[0], yA + W / 2, "W"), ("en", xa, (pl1 + pl2) / 2, "W"),
+                              ("vcm", cA[3], yA + W / 2, "E"), ("vref", cB[1], yB + W / 2, "E"),
+                              ("ni", cA[1], yA + W / 2, "N"), ("en_b", xb, (ph1 + ph2) / 2, "N")):
+        g.via_at(x, y, m1=False, m2=False)
+        g.box("m2", x - 0.19, y - 0.19, x + 0.19, y + 0.19)
+        pins.append((net, "m2", x, y, edge))
+    # M2 from each via to its edge, drawn by finalize_n from the bbox edge; bridge via -> bbox edge here
+    bbx = top.dbbox()
+    for (net, _, x, y, edge) in pins:
+        if edge == "W":
+            g.box("m2", bbx.left, y - 0.19, x + 0.19, y + 0.19)
+        elif edge == "E":
+            g.box("m2", x - 0.19, y - 0.19, bbx.right, y + 0.19)
+        elif edge == "N":
+            g.box("m2", x - 0.19, y - 0.19, x + 0.19, bbx.top)
+    for (net, _, x, y, edge) in pins:
+        g.label("m2_label", net, x, y)
+    g.label("m1_label", "vss", (xl + xr) / 2, ytap + R["ring_w"] / 2)
+    pins.append(("vss", "m1", (xl + xr) / 2, ytap + R["ring_w"] / 2, "-"))
+    size, pins = finalize_n(ly, top, pins)
+    N = "nfet_06v0"
+    devs = [("TGN", "iref", "en", "ni", "vss", N, 1, 1, 1), ("TDN", "ni", "en_b", "vss", "vss", N, 1, 1, 1),
+            ("SPDC", "vcm", "en_b", "vss", "vss", N, 1, 1, 1), ("SPDR", "vref", "en_b", "vss", "vss", N, 1, 1, 1)]
+    write_n(ly, top, "nsw_rb_slot", ["iref", "ni", "vcm", "vref", "en", "en_b", "vss"], devs, pins, size,
+            dict(before=[11.16, 10.23]))
+    # negative test: en <-> en_b (vcm <-> vref would be the same circuit: SPDC and SPDR are interchangeable)
+    return check_and_render("nsw_rb_slot", ("en", "en_b"), zoom=[0.0, 0.0, size[0], size[1]])
+
+
+CELLS = {"l2s_su_oa": l2s_su_oa, "nsw_rb_slot": nsw_rb_slot}
 
 if __name__ == "__main__":
     args = sys.argv[1:]
