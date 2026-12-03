@@ -37,7 +37,7 @@ import p3prims as P  # noqa: E402
 import p3slot as SL  # noqa: E402
 import router as R  # noqa: E402
 import s16_core as B  # noqa: E402
-import slot16_top as T  # noqa: E402
+import slot_frame as F  # noqa: E402
 
 ROOT = PB.ROOT
 W, H = SL.W, SL.H
@@ -80,7 +80,7 @@ def um(v):
 
 def wrapper():
     base = db.Layout()
-    base.read(T.SLOT16)
+    base.read(F.SLOT16)
     t = base.top_cell()
     pins = {}
     for s in t.shapes(base.layer(42, 10)).each():
@@ -612,7 +612,7 @@ Rectangle 1 is free on every layer, Metal4 and Metal5 included (room for the art
 ## Rerun
 
 The slot frame (wrapper pins) is read from tatzelbrumm/gf180_cm_slot16 @ 0033b25: set `SLOT16_GDS` to its
-`final/gds/slot_16.gds` (default `/home/user/ext/gf180_cm_slot16/final/gds/slot_16.gds`, `slot16_top.SLOT16`).
+`final/gds/slot_16.gds` (default `/home/user/ext/gf180_cm_slot16/final/gds/slot_16.gds`, `slot_frame.SLOT16`).
 
     export SLOT16_GDS=<checkout of tatzelbrumm/gf180_cm_slot16 @ 0033b25>/final/gds/slot_16.gds
     python3 scripts/l2_slot/p3prims.py fetch

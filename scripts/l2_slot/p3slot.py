@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """slot_16 floorplan, phase 3 (session l2-slot): the instances of g2-slot's slot_16 sheet (fd5d2c48) as the checked
 phase 3 blocks, the slot-level devices, and the room reserved for s2d_slot (built by l2-input-pad), in the slot frame
-of tatzelbrumm/gf180_cm_slot16 @ 0033b25 (1274.27 x 412.71 um; its wrapper pins kept except the input pad's old
+of tatzelbrumm/gf180_cm_slot16 @ 0033b25 (1274.27 x 412.71 um, path in slot_frame.py; its wrapper pins kept except the input pad's old
 ones, which become Metal2 stubs over the pad's core-edge pins; the art cells left out: owner, 2026-12-03, "ignore the art and its
 shield for now. I'll add them back in the end if there is space").
 
@@ -27,7 +27,7 @@ import klayout.db as db
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import p3block as PB  # noqa: E402
-import slot16_top as T  # noqa: E402
+import slot_frame as F  # noqa: E402
 
 ROOT = PB.ROOT
 W, H = 1274.27, 412.71
@@ -101,7 +101,7 @@ def plan():
     ly = db.Layout()
     ly.dbu = 0.001
     base = db.Layout()
-    base.read(T.SLOT16)
+    base.read(F.SLOT16)
     top = ly.create_cell("slot_16")
     bt = base.top_cell()
     for li in base.layer_indexes():          # the wrapper's own shapes (pins, PR boundary), not the art instances
