@@ -79,12 +79,11 @@ XFPL FPL_d FPL_g FPL_s FPL_s pfet_06v0 W=8u L=1u nf=1
 XABP ABP_d ABP_g ABP_s ABP_s pfet_06v0 W=8u L=1u nf=1
 XRP2 RP2_d RP2_d RP2_s RP2_s pfet_06v0 W=6.5u L=1u nf=1
 .ends pmos_d2s_classab_tubs
-.subckt d2s_psw2 en_hv en_b en_hvd a vabp vbpc vdd
-XXIEP en_b en_hv vdd vdd pfet_06v0 W=2u L=0.7u nf=1
+.subckt d2s_psw3 en_hvd a vabp vbpc vdd
 XXSA a en_hvd vdd vdd pfet_06v0 W=2u L=0.7u nf=1
 XXSABP vabp en_hvd vdd vdd pfet_06v0 W=1u L=0.7u nf=1
 XXBPC vbpc vbpc vdd vdd pfet_06v0 W=1u L=4u nf=1
-.ends d2s_psw2
+.ends d2s_psw3
 .subckt d2s_nsb b en_b vss
 X0 b en_b vss vss nfet_06v0 L=0.7u W=2u nf=1
 .ends d2s_nsb
@@ -129,19 +128,19 @@ XPCN2_1 vcn2 vbp vdd vdd pfet_06v0 W=8u L=4u nf=4
 XTD0 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
 XTD1 vdd vbp vdd vdd pfet_06v0 W=4u L=4u nf=4
 .ends d2s_ptails2
-.subckt d2s_nmisc2 iref ni vabn en_b vbnc dc1 dc2 vcn2 en_hv en_bd pde en_3v3 vss
+.subckt d2s_nmisc3 iref ni vabn en_hv vbnc dc1 dc2 vcn2 en_b en_bd pde en_3v3 vss
 X0 dc1 dc1 vss vss nfet_06v0 L=2u W=2u nf=1
 X1 dc1 dc2 dc2 vss nfet_06v0 L=2u W=2u nf=1
 X2 dc2 vcn2 vcn2 vss nfet_06v0 L=2u W=2u nf=1
 X3 en_3v3 en_3v3 pde vss nfet_06v0 L=50u W=0.5u nf=1
-X4 en_b en_hv vss vss nfet_06v0 L=0.7u W=1u nf=1
+X4 en_hv en_b vss vss nfet_06v0 L=0.7u W=4u nf=4
 X5 iref en_b vss vss nfet_06v0 L=0.7u W=1u nf=1
 X6 iref en_hv ni vss nfet_06v0 L=0.7u W=2u nf=1
 X7 ni en_b vss vss nfet_06v0 L=0.7u W=1u nf=1
 X8 pde en_3v3 vss vss nfet_06v0 L=50u W=0.5u nf=1
 X9 vabn en_bd vss vss nfet_06v0 L=0.7u W=1u nf=1
 X10 vbnc vbnc vss vss nfet_06v0 L=12u W=1u nf=1
-.ends d2s_nmisc2
+.ends d2s_nmisc3
 .subckt d2s_edc x vss
 X0 vss x vss vss nfet_06v0 L=10u W=10u nf=1
 .ends d2s_edc
@@ -162,12 +161,13 @@ X1 out s2n vss vss nfet_06v0 L=0.7u W=4u nf=4
 X2 s1n in_n vss vss nfet_06v0 L=0.7u W=8u nf=2
 X3 s2n s1n vss vss nfet_06v0 L=0.7u W=2u nf=2
 .ends d2s_lsn
-.subckt d2s_lsp net1 s1n s2n out vdd
-X0 net1 s1n vdd vdd pfet_06v0 L=0.55u W=2u nf=2
-X1 out s2n vdd vdd pfet_06v0 L=0.55u W=8u nf=4
-X2 s1n net1 vdd vdd pfet_06v0 L=0.55u W=2u nf=2
-X3 s2n s1n vdd vdd pfet_06v0 L=0.55u W=4u nf=2
-.ends d2s_lsp
+.subckt d2s_lsp2 net1 s1n s2n vdd out hv
+X0 hv out vdd vdd pfet_06v0 L=0.55u W=8u nf=4
+X1 net1 s1n vdd vdd pfet_06v0 L=0.55u W=2u nf=2
+X2 out s2n vdd vdd pfet_06v0 L=0.55u W=8u nf=4
+X3 s1n net1 vdd vdd pfet_06v0 L=0.55u W=2u nf=2
+X4 s2n s1n vdd vdd pfet_06v0 L=0.55u W=4u nf=2
+.ends d2s_lsp2
 ** sch_path: /home/user/gf180_cm_ip__single2diff2single/macros/glue/std_inv_2/schematic/xschem/std_inv_2.sch
 .subckt std_inv_2 VDD VSS A Y
 *.PININFO VDD:B VSS:B A:I Y:O
@@ -2528,7 +2528,7 @@ Xcma a pa DVSS d2s_cma
 Xrsa pa PAD DVSS d2s_rsa
 Xdio pa pb DVDD DVSS d2s_dio
 Xtubs vabp l1 l2 vabp b a vabp dabp pmos_d2s_classab_tubs
-Xpsw en_hv en_b en_hvd a vabp vbpc DVDD d2s_psw2
+Xpsw en_hvd a vabp vbpc DVDD d2s_psw3
 Xnsb b en_bd DVSS d2s_nsb
 Xrsb pb PAD DVSS d2s_rsb
 Xcmb pb b DVSS d2s_cmb
@@ -2537,12 +2537,12 @@ Xptails vbn vbnc vbp DVDD pmos_d2s_bias_tails
 Xlcasc l2 pl a pr vbpc DVDD pmos_d2s_load_cascodes
 Xloads l2 pl pr DVDD pmos_d2s_loads
 Xptails2 vabn vcn2 vbp DVDD d2s_ptails2
-Xnmisc iref ni vabn en_b vbnc Xnmisc_dc1 Xnmisc_dc2 vcn2 en_hv en_bd Xnmisc_pde en_3v3 DVSS d2s_nmisc2
+Xnmisc iref ni vabn en_hv vbnc Xnmisc_dc1 Xnmisc_dc2 vcn2 en_b en_bd Xnmisc_pde en_3v3 DVSS d2s_nmisc3
 Xedc ed_x DVSS d2s_edc
 Xedn ed_x en_bd en_hvd en_b DVSS d2s_edn3
 Xedp Xedp_xs ed_x vbp en_b en_bd en_hvd DVDD d2s_edp
-Xlsn ls_net1 ls_s1n ls_inp ls_inn ls_s2n en_hv DVSS d2s_lsn
-Xlsp ls_net1 ls_s1n ls_s2n en_hv DVDD d2s_lsp
+Xlsn ls_net1 ls_s1n ls_inn ls_inp ls_s2n en_b DVSS d2s_lsn
+Xlsp ls_net1 ls_s1n ls_s2n DVDD en_b en_hv d2s_lsp2
 Xinv1 VDD DVSS en_3v3 ls_inn std_inv_2
 Xinv2 VDD DVSS ls_inn ls_inp std_inv_2
 .ends gf180mcu_IOPadDiff2Single
