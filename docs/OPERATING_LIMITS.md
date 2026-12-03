@@ -5,7 +5,7 @@ of `tatzelbrumm/gf180_cm_ip__single2diff2single` (replaces the 1 Dec text, which
 
 Status marks: **[V]** verified by h-harness with the named output; **[R]** reported by the named session's output on
 `migration` (not rerun by h-harness); **[P]** proposed or pending, waiting for the owner (`docs/migration/coordinator/
-LIMIT_CHANGES.md`); **[O]** open; **[I]** inferred.
+LIMIT_CHANGES.md`, which also records the owner's decisions quoted below as "decided"); **[O]** open; **[I]** inferred.
 
 **State of the design behind these numbers** (coordinator's decision-point table, `docs/migration/coordinator/STATUS.md`,
 "Decision point 3 Dec 12:00"):
@@ -13,7 +13,7 @@ LIMIT_CHANGES.md`); **[O]** open; **[I]** inferred.
 | Part | Layout | Note |
 | --- | --- | --- |
 | Input pad `gf180mcu_IOPadSingle2Diff`, 75 x 350 um pad part (resistor-and-diode block, CDM, input pair, outputs `x`, `y`) | DRC 0 (density / fill only), LVS match [R] | the amplifier is split: `s2d_slot` (112 x 133 um) sits in the slot behind the pad |
-| Output pad `gf180mcu_IOPadDiff2Single` | **155 x 350 um** (`absorb=4`), DRC coverage only, LVS match [R] | owner 2026-12-03 11:45: split like the input pad (75 um pad part + slot block); **not done yet [O]** |
+| Output pad `gf180mcu_IOPadDiff2Single` | **155 x 350 um** (`absorb=4`), DRC coverage only, LVS match [R] | owner 2026-12-03 11:45: split like the input pad (75 um pad part + slot block) decided; which split is still open; **not done yet [O]** |
 | `slot_16`, 1274.27 x 412.71 um | re-routed on `s2d_slot`, DRC 0, LVS match (39 ports) [R] | no art and no Metal4 shield (owner, 2026-12-03) |
 | Hand-off package `handoff/gf180_cm_slot16/` | slot and both pad views | views: Magic round trip XOR 0, view LVS "Circuits match uniquely" [V] (`outputs/harness_update_912d235b/` on `sudel_buecher`) |
 
@@ -33,7 +33,7 @@ So the harness owner must follow this order:
 | **Switch off** | `enable` = 0 **first**; then `vdd_5v0` **before** `vdd_3v3` |
 
 Decided text: g2-slot `2ef727b4` (`docs/migration/g2-slot/SUMMARY.md` section 8 and `INTERFACE.md` section 3, on
-`claude/g2-slot`; not yet on `migration` when this was written). With `enable` = 0 every latch holds 'off'. What happens
+`claude/g2-slot`; it reaches `migration` with the coordinator's next g2-slot merge). With `enable` = 0 every latch holds 'off'. What happens
 otherwise [R] (same section 8; decks on the slot schematic):
 
 | Violation | Result |
@@ -80,13 +80,13 @@ Signal windows (`LIMIT_CHANGES.md`):
 
 | Pad | Quantity | Value | Status |
 | --- | --- | --- | --- |
-| input | input window around `vref` (single-ended to differential, gain 2) | `u` = +-0.35 V at every supply while `vcm` is constant 1.12 V; at 3.0 V INL <= 2 mV over +-0.35 V, pad 0.13 to 0.85 V at `vref` 0.48 V | [P] (owner: constant `vcm`, or `vcm` rising to about 1.6 V at 5 V) |
+| input | input window around `vref` (single-ended to differential, gain 2) | **known limit for this tape-out: INL <= 2 mV over `u` = +-0.35 V at every supply** (measured worst case >= -0.37 to +0.40 V; `vcm` fixed at about 1.12 V); 3.3 V about -0.40 to +0.46 V; at 5 V the pad range is about **0.05 to 0.92 V cold, 0.36 to 1.26 V hot**. The IHP 3.3 V window (-0.4 to +0.5 V) and the scaled 5 V window (+-0.758 V) are **not met** | decided: owner 2026-12-03 ~12:15 UTC, "keep today's design" (supply-tracking `vcm` / `vref` options declined) |
 | input | `vref` from the slot | -40 C 0.47 to 0.55 V, 27 C 0.56 to 0.66 V, 125 C 0.69 to 0.81 V; inside the pad's working range (-40 C 0.10 to 1.15 V, 27 C 0.13 to 1.20 V, 125 C 0.37 to 1.28 V) | [R] interface value set by the coordinator |
-| input | input offset under mismatch | MC -20.54 mV on the extracted pad + `s2d_slot` against +-20 mV (sigma about 7 mV) | [P] open for the owner |
+| input | input offset under mismatch | one draw -20.54 mV (3.1 sd) on the extracted pad + `s2d_slot`; sd 6.54 mV extracted, 7.3 mV schematic | **known deviation**: owner 2026-12-03 ~11:40 UTC, "tolerate the offset for now"; the limit stays +-20 mV and the deck row may fail |
 | output | `vref` (= `vcm`) window, INL <= 10 mV over +-1 V | 3.0 V: 0.6 to 1.1 V; 3.3 V: 0.6 to 1.4 V; 5.0 V: 0.7 to 3.0 V; 5.5 V: 0.7 to 3.5 V | [P] |
 | output | load | 100 pF (phase margin about 76 deg typical) | [R] coordinator's status, extracted pad |
 | output | quiescent current, 3.3 V, 45 joint corners, slot's reference | I_Q 169 to 252 uA, ring 252 to 367 uA (limits 150 to 300 / 400 uA) | [R] no change needed |
-| output | offset under mismatch | sigma 8.2 mV (extremes -21.1 / +24.2 mV in 120 runs) | [P] (state as 3 sigma <= 25 mV, or a known deviation) |
+| output | offset under mismatch | sigma 8.2 mV (extremes -21.1 / +24.2 mV in 120 runs) | **known deviation**: owner 2026-12-03 ~11:45 UTC ("tolerate the offset" covers the output pad too); limit stays +-20 mV, the deck row may fail |
 | both | `vcm` (input pad output = output pad input common mode) | 1.03 to 1.15 V at 3.0 V, 1.03 to 1.25 V at 3.3 to 5.5 V; slot delivers 1.082 to 1.102 V at 3.0 V | [R] interface value set by the coordinator |
 
 ## 4. Slot 16 pins
@@ -114,7 +114,7 @@ extracted by h-harness.
 
 | Item | Status |
 | --- | --- |
-| Output pad split into a 75 um pad part + slot block, re-routed `slot_16`, new views and package | [O] owner decision 11:45, in progress elsewhere |
+| Output pad split into a 75 um pad part + slot block, re-routed `slot_16`, new views and package | [O] split decided (owner 11:45), the split option still open, not done |
 | Harness build with the current package | quick build to `gds-prefill` [V] (`outputs/testbuild_ec6bbe15/` on `sudel_buecher`): placement and XOR ok, all 13 pad pins reach slot metal, no shared nets, frame strips clear; gds-final, extraction, LVS, DRC not run [O] |
-| Owner decisions in `LIMIT_CHANGES.md` marked [P] above | [P] |
+| Owner decisions in `LIMIT_CHANGES.md` still marked [P] above (output `vref` window, `vdd_3v3` static current, disabled-pad overvoltage) | [P] |
 | Order of the slot power bits at chip reset (harness document) | [O] |
