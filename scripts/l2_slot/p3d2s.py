@@ -8,7 +8,8 @@ harness Metal3 strip s16_an[1] over x 0.24 .. 4.24, y 102.695 .. 147.015 (p3slot
 
 Checks:
   outline     top cell d2s_slot; outline (PR boundary 0/0, else the bounding box) 155 x 135; nothing outside it
-  west pins   Metal2 labels on the west edge: seven, at slot y PAD1_Y; each on Metal2 reaching x 0, at least 0.38 high
+  west pins   Metal2 labels on the west edge: seven, at slot y PAD1_Y, named top to bottom as PAD1_NETS[PAD1_CUT] (cut
+              G7: en_hvd en_bd vfb dabp a dabn b); each on Metal2 reaching x 0, at least 0.38 high
   strip       no Metal3 and no Via2 at slot x < 4.24 + 0.28 in the strip's y range grown by 0.28 (cell frame:
               x < 0.32, y > 100.415)
   layers      metal / via layers used (Metal4 / Metal5 decide where supply drops and trunks may cross the cell)
@@ -141,8 +142,10 @@ def precheck(gds, net=None, slot_gds=None):
             high = round(((edge & db.Region(hit[0])).bbox().height()) * u, 3)
         wp.append(dict(name=lab["name"], slot_y=lab["slot"][1], reaches_x0=reach, height_at_edge=high))
     ys = sorted(p["slot_y"] for p in wp)
-    res["west_pins"] = dict(pins=wp, ok=ys == sorted(SL.PAD1_Y) and all(p["reaches_x0"] and p["height_at_edge"] >= 0.38
-                                                                         for p in wp))
+    order = [p["name"] for p in sorted(wp, key=lambda p: -p["slot_y"])]          # top to bottom
+    res["west_pins"] = dict(pins=wp, order=order, expected=SL.PAD1_NETS[SL.PAD1_CUT],
+                            ok=ys == sorted(SL.PAD1_Y) and order == SL.PAD1_NETS[SL.PAD1_CUT]
+                            and all(p["reaches_x0"] and p["height_at_edge"] >= 0.38 for p in wp))
     # the harness strip
     sx0, sy0, sx1, sy1 = PR.STRIPS["s16_an[1]"]
     g = PR.M3_SPACE
@@ -203,12 +206,12 @@ def selftest():
     s16 = db.Layout()
     s16.read(os.path.join(PR.OUT, "slot_16.gds"))
 
-    def mock(name, pin_shift=0.0, strip=False, borrow=False, alter_inv=False):
+    def mock(name, pin_shift=0.0, strip=False, borrow=False, alter_inv=False, cut=None):
         ly = db.Layout()
         ly.dbu = 0.001
         t = ly.create_cell("d2s_slot")
         t.shapes(ly.layer(0, 0)).insert(db.Box(0, 0, um(155), um(135)))
-        for k, (n, y) in enumerate(zip(SL.PAD1_NETS["c"], SL.PAD1_Y)):
+        for k, (n, y) in enumerate(zip(SL.PAD1_NETS[cut or SL.PAD1_CUT], SL.PAD1_Y)):
             yc = y - SL.D2S[1] + (pin_shift if k == 3 else 0.0)
             t.shapes(ly.layer(36, 0)).insert(db.Box(0, um(yc - 0.19), um(1.2), um(yc + 0.19)))
             t.shapes(ly.layer(36, 10)).insert(db.Text(n, db.Trans(um(0.3), um(yc))))
@@ -229,7 +232,7 @@ def selftest():
         return p
     s2d = subckts(open(P.path("s2d_slot", "net")).read())
     body = "\n".join(s2d["deg_r2_ab"][1])
-    ports = " ".join(SL.PAD1_NETS["c"])
+    ports = " ".join(SL.PAD1_NETS[SL.PAD1_CUT])
     net_ok = os.path.join(d, "ok.spice")
     open(net_ok, "w").write(f".subckt d2s_slot {ports}\n.ends d2s_slot\n.subckt deg_r2_ab {' '.join(s2d['deg_r2_ab'][0])}"
                             f"\n{body}\n.ends\n")
@@ -237,6 +240,8 @@ def selftest():
     open(net_bad, "w").write(f".subckt d2s_slot {ports}\n.ends d2s_slot\n.subckt deg_r2_ab a b\nR1 a b 1k\n.ends\n")
     cases = [("good", precheck(mock("good"), net_ok), lambda r: r["ok"] and "std_inv_2" in r["cells_shared"]["same"]),
              ("pin shifted 0.7 um", precheck(mock("shift", pin_shift=0.7)), lambda r: not r["west_pins"]["ok"]),
+             ("pins named for option (c), not G7", precheck(mock("cutc", cut="c")),
+              lambda r: not r["west_pins"]["ok"] and r["west_pins"]["order"] == SL.PAD1_NETS["c"]),
              ("Metal3 / Via2 in the strip zone", precheck(mock("strip", strip=True)),
               lambda r: set(r["strip"]["hits"]) == {"Metal3", "Via2"}),
              ("borrowed name s16_ctrl, other body", precheck(mock("borrow", borrow=True)),

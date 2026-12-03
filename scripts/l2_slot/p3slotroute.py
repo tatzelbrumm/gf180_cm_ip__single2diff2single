@@ -76,7 +76,7 @@ TAPS = {
     ("XOA", "vdd"): (206.5, 86.8), ("XOA", "vss"): (217.0, 86.8),
     ("XBG", "vss"): (282.1, 86.8), ("XBG", "vdd"): (359.8, 86.8),
     ("XS2D", "vdd"): (78.05, 220.5), ("XS2D", "vss"): (85.05, 220.5),     # under s2d_slot's supply pins (e28c3c62)
-    ("XPD", "vss"): (138.6, 140.7),
+    ("XPD", "vss"): (round(SL.XPD_AT[0] + 9.8, 3), round(SL.XPD_AT[1] + 0.7, 3)),   # (138.6, 140.7); 145: above s16_ctrl
     ("XRB", "sub"): (1190.8, 196.0),
     ("XDO", "g"): (1220.1, 128.1), ("XDO", "vss"): (1242.5, 125.3),
 }
@@ -85,7 +85,8 @@ TAP_NET = {("XDO", "g"): "vdd_3v3", ("XDO", "vss"): "vss_3v3"}
 # vss north x 149.7 .. 155.7, vdd3 east y 9 .. 11); recheck against the accepted GDS (p3d2s.py "supplies"). vdd / vss
 # in the 3 um band between the box top (137) and l2s_pd (140), east of l2s_pd and its Metal4 drop (x 138.8 .. 139.8),
 # drops straight up (s16_ctrl, s2d_slot: no Metal4); vdd3 east of the box under the vdd_3v3 trunk's west end (x 160)
-D2S_TAPS = {("XD2S", "vdd"): (143.15, 137.55), ("XD2S", "vss"): (152.05, 137.55), ("XD2S", "vdd3"): (159.85, 9.3)}
+D2S_TAPS = {("XD2S", "vdd"): (143.15, SL.D2S[3] + 0.55), ("XD2S", "vss"): (152.05, SL.D2S[3] + 0.55),
+            ("XD2S", "vdd3"): (159.85, 9.3)}          # 145 box: vdd / vss taps in the band 147 .. 150.5 under s16_ctrl
 
 
 def taps(pad1=None):
