@@ -58,6 +58,27 @@ def dummies(top):
     return out
 
 
+_SI = {"f": 1e-15, "p": 1e-12, "n": 1e-9, "u": 1e-6, "m": 1e-3, "k": 1e3, "meg": 1e6, "g": 1e9}
+
+
+def _eval_braces(text):
+    """{expr} with numbers (SI suffixes) and + - * / ( ), as left after the defaults are substituted (e.g. FNL's
+    w={3*wab_n} -> {3*4u}): evaluated, since netgen does not; anything else is left as it is."""
+    def num(m):
+        v, s = m.group(1), (m.group(2) or "").lower()
+        return repr(float(v) * _SI.get(s, 1.0))
+
+    def ev(m):
+        e = re.sub(r"(?<![\w.])(\d+\.?\d*(?:e[-+]?\d+)?)(meg|[fpnumkg])?(?![\w.])", num, m.group(1), flags=re.I)
+        if not re.fullmatch(r"[\d.eE+\-*/() ]+", e):
+            return m.group(0)
+        try:
+            return "%g" % eval(e, {"__builtins__": {}}, {})
+        except Exception:
+            return m.group(0)
+    return re.sub(r"\{([^{}]*)\}", ev, text)
+
+
 def source():
     """{subckt name: text} of the design netlists (+ pad device netlist, std_inv_2), defaults substituted"""
     files = sorted(glob.glob(os.path.join(SRC, "*.spice")))
@@ -78,9 +99,13 @@ def source():
             defaults = dict(kv.split("=", 1) for kv in re.findall(r"(\w+=[^\s]+)", head))
             for k, v in defaults.items():
                 body = body.replace("{%s}" % k, v)
+            # names inside expressions ({3*wab_n}): their defaults, in parentheses
+            body = re.sub(r"\{([^{}]*)\}", lambda m: "{" + re.sub(
+                r"(?<![\w.])[A-Za-z_]\w*", lambda n: "(%s)" % defaults[n.group(0)] if n.group(0) in defaults
+                else n.group(0), m.group(1)) + "}", body)
             newhead = " ".join(x for x in head.replace("\n+", " ").split() if "=" not in x)
             body = body.replace(head, newhead, 1)
-            out[name] = body
+            out[name] = _eval_braces(body)
     # bias_tree_pd: ni as a port (dummy gate of the mirror on it); its instance in d2s_slot passes ni
     if "bias_tree_pd" in out:
         out["bias_tree_pd"] = re.sub(r"^(\.subckt bias_tree_pd .*?en_b)\b", r"\1 ni", out["bias_tree_pd"], count=1,
@@ -102,7 +127,8 @@ def ext_ports(path, top):
 
 
 def main():
-    part, pad_ext, slot_ext, out = sys.argv[1:5]
+    part = sys.argv[1]
+    pad_ext, slot_ext, out = map(os.path.abspath, sys.argv[2:5])   # netgen runs in out
     os.makedirs(out, exist_ok=True)
     src = source()
     for p in (("pad", "slot") if part == "sys" else (part,)):

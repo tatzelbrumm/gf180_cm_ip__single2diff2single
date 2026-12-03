@@ -244,6 +244,7 @@ class Build:
         best = None
         for it in range(passes):
             rt = RT.Router(g, self.obstacles())
+            rt.reserve = getattr(self, "reserve", {})
             via2 = self.supplies_routed(rt, failed_rings)
             ok, bad = [], []
             for net in order:

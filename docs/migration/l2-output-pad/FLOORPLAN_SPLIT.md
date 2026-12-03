@@ -1,185 +1,183 @@
-# Output pad split, option (c): floorplans (session l2-output-pad, 2026-12-03, plan)
+# Output pad split, option (c): layout (session l2-output-pad, 2026-12-03)
 
-**Option (c) is the working assumption.** The coordinator set it at 13:15 UTC (`docs/migration/coordinator/STATUS.md`,
-`migration` bb445f6a) because the owner has not yet answered. Option (c) is G+AB with the pass switch XPS:
+**Option (c), G+AB + XPS** (owner, 3 Dec about 14:10, via the coordinator; g2-output-pad's sheets 7b459279 / 3165a258):
 - 7 crossing nets `en_hvd vfb vabp a vcn2 b vabn` at pad x 26..56;
 - 5 added devices: XPIP, XPIN, XPDH1, XPDH2, XPS;
 - the proposal is `PARTITION_75UM.md`.
 
-It is reversible to G7. The five devices would come out of the pad part, and `en_bd` would replace `vcn2`, `vabp`
-and `vabn` on the crossing.
+**Both parts are laid out, routed and checked** (2026-12-03, about 15:10 UTC):
+- the pad part `gf180mcu_IOPadDiff2Single` on the standard 75 x 350 um `gf180_cm_io__asig_out`:
+  `macros/gf180mcu_IOPadDiff2Single/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz`. It replaces the 155 um layout
+  in that file; the 155 um layout stays in the history (`cfefa3e2`, `migration` 5b46acea) and is rebuilt by
+  `build_wide.py`, which writes the same file name;
+- `d2s_slot`, 155 x 135 um, for slot (4.2, 2): `macros/gf180mcu_IOPadDiff2Single/layout/klayout/d2s_slot.gds.gz`.
 
-**This is a plan only:** placement and checks. There is no routing and no final layout before g2-output-pad's three
-sheets are accepted.
+Results: section 3. Cut G7 is kept as a configuration only (`SPLIT_CUT=g7` in the scripts); its pad part is not
+built or pushed.
 
 | What | Command | Output |
 | --- | --- | --- |
-| plan cells (the divided cells re-made with the l1 generators, true sizes) | `python3 scripts/l2_output_pad/plan_split_cells.py` | `macros/gf180mcu_IOPadDiff2Single/layout/plan/prims/` |
-| placement, checks, renders | `python3 scripts/l2_output_pad/plan_split.py` | `layout/plan/gf180mcu_IOPadDiff2Single_plan.gds.gz`, `layout/plan/d2s_slot_plan.gds.gz`, `render/plan_pad_part.png`, `render/plan_d2s_slot.png` |
+| cells (the divided cells, made with the l1 generators; XPS as `d2s_pps`) | `python3 scripts/l2_output_pad/split_cells.py` | `layout/klayout/prims/` |
+| pad part | `python3 scripts/l2_output_pad/build_split_pad.py` (about 20 s) | `layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz` |
+| `d2s_slot` | `python3 scripts/l2_output_pad/build_d2s_slot.py` (about 25 s) | `layout/klayout/d2s_slot.gds.gz` |
+| all checks, both parts | `L2SLOT=<checkout of claude/l2-slot> bash scripts/l2_output_pad/check_split.sh [--no-build]` | `verification/split/{pad,slot,sys}/` |
 
-Both commands need `export PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD` (and `USER=root` for the cells).
-
-**Checks run by `plan_split.py`:**
-- every cell lies inside its zone (pad: D0-D3 of `macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md`) or inside the box;
-- the cell outlines are at least 1 um apart, except the pairs taken over from the DRC-clean 155 um layout;
-- the Metal1 / Metal2 of the placed cells keep the spacing rule to the pad's own Metal1 / Metal2;
-- there is no Metal3 or Via2 in the frame-strip keep-out.
-
-**All checks pass.** The pad part has no Metal1 or Metal2 closer than the rule to the pad's own metal.
+All commands run from the repository root and need `export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD`.
+`check_split.sh` without `--no-build` rebuilds the cells and both parts first. Both builds are deterministic (rebuilt
+and compared by XOR: no difference).
 
 ## 1. Pad part on the standard 75 um `gf180_cm_io__asig_out`
 
 Pad coordinates in um, with the core edge at y = 350. Base cell: `macros/gf180_cm_io/layout/gf180_cm_io__asig_out.gds.gz`
-(CDM block in place).
+(CDM block in place). One top cell `gf180mcu_IOPadDiff2Single`, PR boundary 0/0 = the pad's 75 x 350 um.
 
-| instance | cell | x0 .. x1 | y0 .. y1 | size | why here |
+| instance | cell | x0 .. x1 | y0 .. y1 | size | devices, why here |
 | --- | --- | --- | --- | --- | --- |
 | Xnab | `d2s_nab_pad` | 2.60 .. 18.52 | 211.00 .. 229.66 | 15.92 x 18.66 | NCA ABN RN2: over the nrep stubs ng2 / ng3 (dabn) and ng0 / ng1 (b) |
-| Xpsw | `d2s_psw_pad` | 19.60 .. 33.16 | 211.00 .. 225.81 | 13.56 x 14.81 | XSA XSABP XPIP XPS: XPS between a and the OP gates ag, beside the PMOS stubs |
+| Xpsw | `d2s_psw_pad` | 19.60 .. 30.38 | 211.00 .. 218.47 | 10.78 x 7.47 | XSA XSABP XPIP: beside the PMOS gate stubs |
+| Xpps | `d2s_pps` | 58.00 .. 63.72 | 222.40 .. 232.01 | 5.72 x 9.61 | XPS 8 / 0.7 um (2 x 4 um) between a and the OP gates ag, with room to grow (below) |
 | Xpab | `d2s_pab_pad` | 46.00 .. 56.14 | 211.00 .. 223.76 | 10.14 x 12.76 | ABP RP2: right of the PAD strap, ABP between ag and b |
 | Xnsw | `d2s_nsw_pad` | 60.00 .. 69.44 | 211.00 .. 220.41 | 9.44 x 9.41 | XSB XSABN XPIN: over the ON stubs ng4..ng7 (b) |
 | Xdio | `d2s_dio` | 31.60 .. 34.80 | 228.00 .. 243.68 | 3.20 x 15.68 | as in the 155 um layout |
 | Xcma | `d2s_cma` | 2.60 .. 29.04 | 237.80 .. 264.17 | 26.44 x 26.37 | as in the 155 um layout |
 | Xrsa | `d2s_rsa` | 29.65 .. 36.25 | 250.00 .. 259.40 | 6.60 x 9.40 | as in the 155 um layout |
 | Xrsb | `d2s_rsb` | 39.00 .. 45.60 | 250.00 .. 259.40 | 6.60 x 9.40 | as in the 155 um layout |
-| Xcmb | `d2s_cmb` | 46.20 .. 72.64 | 237.80 .. 264.17 | 26.44 x 26.37 | as in the 155 um layout (right edge 72.64: 0.14 um into D0's 2 um margin to the side tap ring; DRC to confirm) |
-| Xpdh | `d2s_npdh30` | 3.00 .. 12.16 | 271.00 .. 306.48 | 9.16 x 35.48 | XPDH1 / XPDH2 (L 30) in D2, beside the left lane |
+| Xcmb | `d2s_cmb` | 46.20 .. 72.64 | 237.80 .. 264.17 | 26.44 x 26.37 | as in the 155 um layout; DRC clean at x 72.64 |
+| Xpdh | `d2s_npdh30` | 3.00 .. 12.16 | 271.00 .. 306.48 | 9.16 x 35.48 | XPDH1 / XPDH2 (L 30, the sheet since 3165a258) in D2, turned |
 
+![pad part](../../../macros/gf180mcu_IOPadDiff2Single/render/split_pad_part.png)
 
-![pad part](../../../macros/gf180mcu_IOPadDiff2Single/render/plan_pad_part.png)
+- **Metal:** everything is Metal1 / Metal2 (router of `build_pad.py`); Metal3-5 are the pad's rails. DVDD / DVSS:
+  5 rings tapped in place with Via1 + Via2 stacks under the rails, 8 routed to rail windows.
+- **XPS has its own cell `d2s_pps`, with room to grow** (coordinator, 3 Dec 14:32: "Leave room next to XPS in the pad
+  part if you can, and tell me how wide XPS can get without moving other cells").
+  - The switch row `d2s_psw_pad` keeps XSA, XSABP and XPIP; XPS's 8 um had set that row's height.
+  - `d2s_pps` is a multi-finger PMOS with its own n-well and n+ ring on DVDD, source / drain alternating ag / a (ag
+    outside), gate en_bdp. It sits in the largest free rectangle of D0: x 58..72.5, y 222.4..236.8.
+  - Its width is a parameter: `XPS_W=<um> python3 scripts/l2_output_pad/split_cells.py`. At 8 um it is 2 x 4 um.
+    From 16 um on it uses 8 um fingers: 13.61 um high, 3.12 + 1.30 nf um wide.
+  - Built and checked with nothing else moved, at 8, 16, 32, 48 and 64 um (64 um = 8 x 8 um, 13.52 x 13.61): routing
+    closes; KLayout DRC has only the die-coverage rules; antenna 0; Magic only the pre-existing CO.4; structural LVS
+    matches; LU.4 max goes from 2.10 um (8 um) to 5.68 um (64 um). Above 64 um the cell leaves D0 or meets Xcmb.
+  - At 32 um, 8 x 4 um fingers left ag unrouted, while 4 x 8 um routes: hence the 8 um fingers from 16 um on.
+- **XPDH1 / XPDH2 at L 30 um** (g2-output-pad's sheet since 3165a258). The L 50 cell (55.5 x 9.2 um) carries Metal2
+  buses over its whole width and fits no free rectangle without crossing the CDM block's Metal2 or a lane; at L 30,
+  turned, it fits D2.
 
-- **Area:** about 2610 um2 of cells in the 7960 um2 free zone. Everything uses Metal1 / Metal2 only; Metal3-5 are the
-  pad's rails.
-- **D0 keeps the 155 um layout's arrangement** (the same pad base coordinates). `nab`, `tubs` and `psw3` are replaced
-  by their pad halves `d2s_nab_pad` and `d2s_pab_pad`, and by `d2s_psw_pad` (which takes XPIP and XPS). `d2s_nsw_pad`
-  replaces `d2s_nsb` and takes XSABN and XPIN.
-- **XPDH1 / XPDH2 at L 30 um, not 50 (for g2-output-pad).**
-  - The L 50 cell (`d2s_npdh`, 55.5 x 9.2 um) carries Metal2 buses over its whole width. It fits no free rectangle
-    without crossing the CDM block's Metal2 (x 45-50, y 312-333) or a lane.
-  - At L 30 (`d2s_npdh30`, 35.5 x 9.2 um), turned, it fits D2 beside the left lane, as XPDE1 / XPDE2 were drawn in
-    the 155 um layout (BACKANNOTATION).
-  - [I] The pull-down then draws about 1.7 / 6.2 uA from the slot's `en_hvd` driver at 3.0 / 5.5 V, instead of
-    1.0 / 3.7 uA.
-- **Xcmb:** its right edge (72.64) is 0.14 um into D0's conservative 2 um margin to the side tap ring, as in the
-  155 um layout. DRC at build time decides; the fallback is Xcmb 0.2 um left with Xrsb 0.2 um left.
-
-**Core-edge pins:** Metal2, 0.38 um wide, y 348.4-350, labels on 36/10:
+**Core-edge pins:** Metal2, 0.5 um wide, y 348.4-350, labels on 36/10 at y 349.6:
 
 | pin | `en_hvd` | `vfb` | `vabp` | `a` | `vcn2` | `b` | `vabn` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | pad x | 26 | 31 | 36 | 41 | 46 | 51 | 56 |
 | slot y (162.355 - x) | 136.355 | 131.355 | 126.355 | 121.355 | 116.355 | 111.355 | 106.355 |
 
-**Routing lanes** (marked on layer 255/0 in the plan GDS):
-
-| lane | x | y | use |
-| --- | --- | --- | --- |
-| band | 0.5 .. 74.5 | 333.3 .. 348.4 | Metal1 jogs from the pins to the lanes (Metal2 is free over the whole width; the VSS tap ring's Metal1 starts at 348.8) |
-| left | 12.5 .. 19.25 | 264.5 .. 333.3 | Metal2 down to D0: `en_hvd` (→ Xpsw, Xnsw, Xpdh), `a` (→ XPS in Xpsw), `vcn2` (→ XNCA in Xnab) |
-| right | 52.5 .. 74.25 | 264.25 .. 333.3 | Metal2 down to D0: `vabp` (→ Xpab, XSABP in Xpsw), `b` (→ Xnsw, Xpab, Xcmb, the ON stubs), `vabn` (→ Xnab, Xnsw) |
-| vfb | x 31 | 309.7 .. 350 | `vfb` straight down onto the `ana` stub (Metal2 free x 19.25-45.25, y 312-350) |
-
-**Internal nets of the pad part** (Metal1 / Metal2 in D0):
+**Internal nets of the pad part:**
 
 | net | joins |
 | --- | --- |
-| `ag` | the 7 OP-gate stubs `pg0 pg1 pg2 pg4 pg5 pg6 pg7` (x 11.5-63.5, top y 209.6) with a Metal1 bar over the stub tops; Xcma; XSA, XPS (Xpsw); XABP (Xpab); XNCA (Xnab) |
-| `b` | the ON stubs `ng0 ng1` (x 4.9-6.3) and `ng4..ng7` (x 66.9-70.1); Xcmb, XSB (Xnsw), XABP drain (Xpab), XABN source (Xnab) |
-| `dabp` | stub `pg3` (`prep`, x 29.2-36.9), RP2 (Xpab) |
-| `dabn` | stubs `ng2 ng3` (`nrep`, x 6.7-8.1), RN2 (Xnab) |
-| `en_bdp` | XPIP (Xpsw) and XPIN (Xnsw) to XSB, XSABN (Xnsw) and XPS (Xpsw) |
+| `ag` | the 7 OP-gate stubs `pg0 pg1 pg2 pg4 pg5 pg6 pg7` with a Metal1 bar over the stub tops; Xcma; XSA (Xpsw); XPS (Xpps); ABP source (Xpab); NCA (Xnab) |
+| `b` | the ON stubs `ng0 ng1` and `ng4..ng7`; Xcmb, XSB (Xnsw), ABP drain (Xpab), ABN (Xnab) |
+| `dabp` | stub `pg3` (`prep`), RP2 (Xpab) |
+| `dabn` | stubs `ng2 ng3` (`nrep`), RN2 (Xnab) |
+| `en_bdp` | XPIP (Xpsw) and XPIN (Xnsw) to XSB, XSABN (Xnsw) and XPS (Xpps) |
 | `pa`, `pb`, `PAD` | as in the 155 um layout: Xrsa / Xrsb to the PAD strap, Xdio, Xcma / Xcmb |
-| DVDD / DVSS | Via2 taps to the rails over D0 (windows in ROOM_AND_LAYERS.md section 3), as in the 155 um layout |
 
-## 2. `d2s_slot` in 155 x 135 um at slot (4.2, 2)
+## 2. `d2s_slot`, 155 x 135 um at slot (4.2, 2)
 
-Box coordinates in um; slot coordinates are box coordinates plus (4.2, 2).
+Box coordinates in um; slot coordinates are box coordinates plus (4.2, 2). One top cell `d2s_slot` (flat), PR boundary
+0/0 = the box, no ISOSUB (the slot's vss is the substrate). Plan "east" (`SLOT_PLAN=east`, the default):
 
-| instance | cell | x0 .. x1 | y0 .. y1 | size | why here |
+| instance | cell | x0 .. x1 | y0 .. y1 | size | devices |
 | --- | --- | --- | --- | --- | --- |
-| Xlcasc | `pmos_d2s_load_cascodes` | 6.00 .. 26.34 | 113.50 .. 134.12 | 20.34 x 20.62 | PCR drives a (pin y 119.4) |
-| Xpabs | `d2s_pab_slot` | 27.50 .. 32.22 | 113.50 .. 126.26 | 4.72 x 12.76 | FPL (l1 / l2) next to PCL |
-| Xbpc | `d2s_pbpc` | 27.50 .. 36.02 | 127.50 .. 133.97 | 8.52 x 6.47 | BPC (vbpc) next to the cascodes |
-| Xedp | `d2s_edp` | 37.50 .. 49.00 | 112.00 .. 126.86 | 11.50 x 14.86 | XD3 drives en_hvd (pin y 134.4) |
-| Xloads | `pmos_d2s_loads` | 6.00 .. 40.28 | 83.00 .. 105.88 | 34.28 x 22.88 | PL PR under their cascodes |
-| Xedn | `d2s_edn3` | 41.30 .. 50.80 | 96.00 .. 105.31 | 9.50 x 9.31 | en_delay NMOS |
-| Xpt2 | `d2s_ptails2` | 6.00 .. 29.84 | 52.00 .. 75.27 | 23.84 x 23.27 | PABN / PCN2 drive vabn / vcn2 (pins y 104.4 / 114.4) |
-| Xnabs | `d2s_nab_slot` | 32.00 .. 47.14 | 56.00 .. 72.86 | 15.14 x 16.86 | NCL FNL (l1 / l2 / ndl) |
-| Xptails | `pmos_d2s_bias_tails` | 6.00 .. 32.48 | 20.00 .. 42.52 | 26.48 x 22.52 | BP PBN PBNC |
-| Xedc | `d2s_edc` | 34.00 .. 47.72 | 25.00 .. 38.81 | 13.72 x 13.81 | en_delay gate capacitor |
-| Xunits | `d2s_units4` | 52.50 .. 88.22 | 5.00 .. 129.08 | 35.72 x 124.08 | A B C1 C2 (vinp vinn vref from the north edge, vfb from the west) |
-| Xdeg | `deg_r4_ab` | 54.86 .. 85.86 | 44.99 .. 89.09 | 31.00 x 44.09 | in the units' channel, as in the 155 um layout |
-| Xnmisc | `d2s_nmisc4` | 91.50 .. 150.10 | 1.50 .. 24.91 | 58.60 x 23.41 | TGN TDN TDI IEN BNC DC1-3 PDE1-2 (DC3 on vcn2) |
-| Xtree | `nmirror_tree_pad` | 91.50 .. 150.74 | 30.50 .. 57.66 | 59.24 x 27.16 | NI NBP NABP NBPC BN (NABP drives vabp) |
-| Xsink | `nsink_d2s_pad` | 91.50 .. 149.96 | 63.50 .. 88.41 | 58.46 x 24.91 | SX SY (x / y) |
-| Xncasc | `d2s_ncasc2` | 91.50 .. 122.48 | 94.50 .. 123.96 | 30.98 x 29.46 | CX CY (x / y, l1, b) |
-| Xinv1 | `std_inv_2` | 124.50 .. 128.72 | 101.50 .. 106.28 | 4.22 x 4.78 | en_3v3 -> ls_inn (slot vdd_3v3), en_3v3 from the north edge |
-| Xinv2 | `std_inv_2` | 130.50 .. 134.72 | 101.50 .. 106.28 | 4.22 x 4.78 | ls_inn -> ls_inp |
-| Xlsn | `d2s_lsn` | 124.50 .. 137.90 | 110.00 .. 125.86 | 13.40 x 15.86 | level shifter NMOS |
-| Xlsp | `d2s_lsp2` | 139.50 .. 153.56 | 108.50 .. 127.61 | 14.06 x 19.11 | level shifter PMOS + XIEP |
+| Xedp | `d2s_edp` | 6.00 .. 17.50 | 119.00 .. 133.86 | 11.50 x 14.86 | en_delay PMOS, XD3 drives en_hvd |
+| Xedn | `d2s_edn3` | 18.50 .. 28.00 | 124.00 .. 133.31 | 9.50 x 9.31 | en_delay NMOS |
+| Xedc | `d2s_edc` | 29.00 .. 42.72 | 120.00 .. 133.81 | 13.72 x 13.81 | en_delay gate capacitor |
+| Xlcasc | `pmos_d2s_load_cascodes` | 6.00 .. 26.34 | 94.50 .. 115.12 | 20.34 x 20.62 | PCL PCR (PCR drives a) |
+| Xpabs | `d2s_pab_slot` | 27.50 .. 32.22 | 101.50 .. 114.26 | 4.72 x 12.76 | FPL |
+| Xbpc | `d2s_pbpc` | 34.00 .. 42.52 | 104.00 .. 110.47 | 8.52 x 6.47 | BPC |
+| Xnabs | `d2s_nab_slot` | 6.00 .. 21.14 | 74.00 .. 90.86 | 15.14 x 16.86 | NCL FNL |
+| Xncasc | `d2s_ncasc2` | 6.00 .. 36.98 | 41.00 .. 70.46 | 30.98 x 29.46 | CX CY (fold cascodes; drive b) |
+| Xloads | `pmos_d2s_loads` | 6.00 .. 40.28 | 8.00 .. 30.88 | 34.28 x 22.88 | PL PR |
+| Xnmisc | `d2s_nmisc4` | 50.50 .. 109.10 | 1.50 .. 24.91 | 58.60 x 23.41 | TGN TDN TDI IEN BNC DC1-3 PDE1-2 |
+| Xtree | `nmirror_tree_pad` | 50.50 .. 109.74 | 30.00 .. 57.16 | 59.24 x 27.16 | bias tree (NABP drives vabp) |
+| Xsink | `nsink_d2s_pad` | 50.50 .. 108.96 | 60.50 .. 85.41 | 58.46 x 24.91 | SX SY |
+| Xptails | `pmos_d2s_bias_tails` | 50.50 .. 76.98 | 89.00 .. 111.52 | 26.48 x 22.52 | BP PBN PBNC |
+| Xptails2 | `d2s_ptails2` | 78.50 .. 102.34 | 89.00 .. 112.27 | 23.84 x 23.27 | PABN PCN2 (drive vabn / vcn2) |
+| Xinv1, Xinv2 | `std_inv_2` | 50.50 .. 60.22 | 115.50 .. 120.28 | 4.22 x 4.78 each | en_3v3 -> ls_inn -> ls_inp (vdd3) |
+| Xlsn | `d2s_lsn` | 62.00 .. 75.40 | 115.50 .. 131.36 | 13.40 x 15.86 | level shifter NMOS |
+| Xlsp | `d2s_lsp2` | 76.50 .. 90.56 | 115.00 .. 134.11 | 14.06 x 19.11 | level shifter PMOS + XIEP |
+| Xunits | `d2s_units4` | 117.50 .. 153.22 | 5.00 .. 129.08 | 35.72 x 124.08 | A B C1 C2 |
+| Xdeg | `deg_r4_ab` | 119.86 .. 150.86 | 44.99 .. 89.09 | 31.00 x 44.09 | in the units' channel, as in the 155 um layout |
 
+![d2s_slot](../../../macros/gf180mcu_IOPadDiff2Single/render/split_d2s_slot.png)
 
-![d2s_slot](../../../macros/gf180mcu_IOPadDiff2Single/render/plan_d2s_slot.png)
+- **Fill:** cell outlines cover 13478 of 20925 um2 (64.4 %; 70.9 % counting deg_r4_ab over the units' channel).
+  Metal: Metal1 2567, Via1 103, Metal2 2784, Metal3 7645 (the supply comb), Via2 8 um2; no Metal4 / Metal5.
+- **155 x 135 closes; the 155 x 145 fallback is not needed.** All 41 signal nets route in the first pass.
+- **Why the east plan.** The units sit at the east edge, so nothing has to cross their 124 um tall array. The first
+  plan (units in the middle, `SLOT_PLAN=middle`) left 8 nets open: they all crossed it.
+- **Access lanes** (`SLOT_LANE`, default 0.9 um). The sink, tree, fold-cascode and nmisc cells bring their nets out on
+  long Metal2 rails, reachable only at the rail ends. Without lanes 2-3 nets stayed open (x, y, vbn, vbnc), because a
+  wire of another net ran along the cell edge right in front of the rail ends. `build_d2s_slot.py` now reserves a
+  0.9 um lane in front of each rail end for the rail's own net (`router.Router.reserve`, empty by default, so the pad
+  part builds as before). With lanes of 0.9 or 0.6 um every net routes in pass 0. The order (`SLOT_ORDER=local`:
+  local many-terminal nets first) and `SLOT_SEED` / `SLOT_PASSES` / `SLOT_ROUNDS` stay as knobs.
+- **Supplies:** a Metal3 comb, 24 stripes of 2 um every 5.5 um (vdd at k even, vss at k odd), vss spine x 1-3 (west),
+  vdd spine x 152-154 (east). The rings tap the stripes with Via1 + Via2 stacks: 13 rings in place (63 stacks), 5
+  routed; 18 Via2 under the vdd strap. Above the units, vdd has a Metal3 bar y 131.5-133.5 joined to the east spine.
+- **Ports** (Metal2 stubs at the edges, label 0.25 um inside the edge; l2-slot, coordinator 13:22, b4e1a753):
 
-- **Fill:** cell outlines take 13478 um2 of 20925 um2 (64.4 %). `deg_r4_ab` sits in the units' channel, as in the
-  155 um layout.
-- **Column W (x 5.5-50.8)** holds the drivers of the crossing nets next to the west pins:
-  - PCR for `a` (Xlcasc);
-  - XD3 for `en_hvd` (Xedp);
-  - PABN / PCN2 for `vabn` / `vcn2` (Xpt2);
-  - the class-AB copy branch (Xpabs, Xnabs), the loads and the bias tails.
-- **Column M** holds the front end; `vinp`, `vinn` and `vref` arrive from the north.
-- **Column E (x 91.5-154.5)** holds the fold cascodes and sinks, the bias tree (NABP for `vabp`), `nmisc4` and the
-  level shifter (`en_3v3` from the north).
-- **Channels:**
-  - between the rows of column W: 7.6 / 7.7 / 9.5 um;
-  - between column W and M: 1.7-3.5 um;
-  - between column M and E: 3.3 um;
-  - between the rows of column E: 5.6-6.1 um.
-  - Spare: column W below y 20 (44 x 18 um), and column E right of Xncasc below the shifter.
-- **West pins (Metal2 stubs, x 0-1.2):** en_hvd 134.355, vfb 129.355, vabp 124.355, a 119.355, vcn2 114.355,
-  b 109.355, vabn 104.355 (box y = slot y - 2). They enter the channel between Xlcasc / Xedp and Xloads / Xedn
-  (y 105.9-112) or run in the west strip x 1.2-5.5.
-- **Frame-strip keep-out:** no Metal3 or Via2 at slot x 0-4.52, y 102.4-147.3 (box x < 0.32, y 100.4-145.3, checked
-  with 0.3 um added). Inside the box, everything west of x 5.5 is Metal1 / Metal2 only.
-- **North and east ports**, as l2-slot asked (coordinator 13:22; claude/l2-slot b4e1a753). Each is a Metal2 stub at
-  the edge with a label on 36/10:
-
-  | port | edge | box | slot | why |
+  | port | edge | box | slot | note |
   | --- | --- | --- | --- | --- |
-  | `vinp`, `vinn`, `vref` | north | x 62 / 68 / 74 | x 66.2 / 72.2 / 78.2 | above the units; from `s16_ctrl` / `pad_ref_rb` |
-  | `en_3v3`, `en_3v3_b` | north | x 126.6 / 131 | x 130.8 / 135.2 | above the shifter; `en_3v3_b` is a lone stub |
-  | `vdd`, `vss` | north | x 136.5-142.5 / 145.5-151.5 | x 140.7-146.7 / 149.7-155.7 | east of `l2s_pd` (x 128.8-136.04) and its Metal4 drop (x 138.8-139.8) |
-  | `iref` | east | y 112 | y 114 | toward `bias_dist_pd` (slot x 179.2, y 101.5-134.6) |
-  | `vdd3` | east | y 7-9 | y 9-11 | beside the west end of the `vdd_3v3` Metal5 trunk (y 9-17 from x 160) |
+  | `en_hvd vfb vabp a vcn2 b vabn` | west | y 134.355 .. 104.355 (5 um steps) | y 136.355 .. 106.355 | the pad part's pins; stubs x 0-2, 0.5 um high |
+  | `vinp`, `vinn`, `vref` | north | x 122 / 127 / 132 | x 126.2 / 131.2 / 136.2 | above the units |
+  | `en_3v3`, `en_3v3_b` | north | x 52.5 / 57 | x 56.7 / 61.2 | above the shifter; `en_3v3_b` is a lone stub |
+  | `vdd`, `vss` | north | x 136.5-142.5 / 145.5-151.5 | x 140.7-146.7 / 149.7-155.7 | Metal2 straps with Via2 onto the comb |
+  | `iref` | east | y 132.5 | y 134.5 | above the units, toward `bias_dist_pd` |
+  | `vdd3` | east | y 8 | y 10 | beside the `vdd_3v3` Metal5 trunk |
 
-  - The cell uses Metal1, Via1 and Metal2 only (pre-check below). Supply drops and trunk extensions on Metal4 /
-    Metal5 can cross it.
-- **l2-slot's pre-check `p3d2s.py`** (claude/l2-slot b4e1a753, run in a detached worktree on
-  `layout/plan/d2s_slot_plan.gds.gz`; output `results/p3d2s_plan.json`):
-  - **outline: pass.** Top cell `d2s_slot`, 155 x 135, with nothing outside it. The plan's annotation layer was
-    dropped for this.
-  - **west pins: pass.** Seven Metal2 pins at slot y 136.355 .. 106.355, each reaching x 0 and 0.38 um high.
-  - **strip: pass.** No Metal3 or Via2 in x < 0.32, y 100.415-145.295.
-  - **layers:** Metal1 2135, Via1 87, Metal2 2031 um2; no Metal4 / Metal5.
-  - **cell names: three reported clashes**: `std_inv_2`, `gf180mcu_as_sc_mcu7t3v3__inv_2` and
-    `gf180mcu_as_sc_mcu7t3v3__tap_2`.
-    - These are a false positive of the check. Compared layer by layer, their shapes and texts are identical to
-      `slot_16`'s; both come from `macros/glue/std_inv_2/layout/std_inv_2.gds`.
-    - `p3d2s.py` compares the copies with `LayoutDiff`, which also reports layers that exist in only one file's layer
-      table. The plan file lacks 23/5, 30/10, 38/0, 40/0, 41/0, 42/0, 42/10, 46/0, 81/0, which `slot_16.gds` uses
-      elsewhere.
-    - Any `d2s_slot` GDS with a different layer set fails the same way. Reported to the coordinator for l2-slot.
-- **Fallback:** 155 x 145 um (with `l2s_pd` moved) adds 10 um of height for channels if routing does not close.
+  - The north / east positions differ from the plan GDS (units in the middle there): `vinp vinn vref` were at x
+    62 / 68 / 74, `en_3v3` at 93.5, `iref` at y 112.
+- **Frame-strip keep-out:** no Metal3 or Via2 west of box x 0.6 (the vss spine starts at x 1.0); p3d2s confirms.
 
-## 3. Open before the layout proper
+## 3. Checks (`check_split.sh`, outputs in `macros/gf180mcu_IOPadDiff2Single/verification/split/`)
 
-1. g2-output-pad's sheets for option (c) are accepted: `gf180mcu_IOPadDiff2Single`, `d2s_slot`, `d2s_sys`. The
-   placement then follows the sheets' instance names. XPDH1 / XPDH2 at L 30 (section 1) is to be settled there.
-2. The divided cells. The plan cells are made with the owners' generators and parameters, only the device lists
-   divided. The final cells come from their owners:
-   - l1-pmos-arrays: `pmos_d2s_classab_tubs` → ABP + RP2 and FPL;
-   - l1-nmos-arrays: `nab_d2s_pad` → NCA ABN RN2 and NCL FNL;
-   - this session: `d2s_psw_pad`, `d2s_nsw_pad`, `d2s_npdh30`, `d2s_pbpc`, `d2s_nmisc4`.
-3. Router set-up for the two new regions: the pad part on the standard pad, and `d2s_slot` as a block of its own with
-   pins on its edges. Then DRC, LVS against each sheet, lu_check and renders per part (PARTITION_75UM.md, "Next").
+Summary: `verification/split/check_split.txt`.
+
+| check | pad part | `d2s_slot` |
+| --- | --- | --- |
+| KLayout DRC (PDK deck, all but antenna) | only DCF.1a (1) and PL.8 (1): die coverage / dummy fill | only DCF.1a (2), DCF.1b, M1.4, M2.4, M4.4, M5.4, MT.3: dummy COMP fill and metal density over the box; chip-level fill |
+| antenna | 0 | 0 |
+| Magic DRC (`drc(full)`) | 16 boxes CO.4 (8 errors), all in `d2s_dio`: the PDK diode PCell, unchanged; the same boxes as in the accepted 155 um layout | 15 boxes CO.1 ("MV Diffusion contact width"), at the corners of `pmos_d2s_loads` (l1 cell, unchanged); the same as in the 155 um layout |
+| Magic + netgen LVS vs the structural reference (`lvs_ref_split.py`) | match | match |
+| netgen LVS vs g2-output-pad's netlists (`lvs_split.py`) | `gf180mcu_IOPadDiff2Single`: match uniquely | `d2s_slot`: match uniquely |
+| both parts joined vs `d2s_sys` (slot vdd = DVDD, vss = DVSS, vdd3 = VDD) | match uniquely | (same run) |
+| latch-up | `lu_block.py`: LU.3 7.16 um, LU.4 2.10 um, LU.7 ok | `lu_check.py`: LU.3 12.78 um, LU.4 9.53 um (MV <= 15), LU.7 7.1 % / 5.2 % |
+| l2-slot's pre-check `p3d2s.py` (claude/l2-slot 28626503) | - | PASS: outline 155 x 135, seven west pins reaching x 0, strip clean, no cell-name clashes |
+
+- `lvs_split.py` now evaluates expressions in the design netlists' parameters (FNL `w={3*wab_n}`), which netgen
+  leaves unresolved (it reported them as property errors).
+- p3d2s files each label under its nearest edge. `en_hvd`'s stub is 0.645 um below the north edge, so the stub labels
+  now sit 0.25 um inside their edge (they were at the stub centres, and `en_hvd` was counted as a north pin).
+
+## 4. The divided cells and their owners
+
+The pad part and `d2s_slot` use the cells of `plan_split_cells.py` / `split_cells.py`. They are made with the owners'
+generators and parameters (not modified, only called); only the device lists are divided:
+
+| cell | from (owner) | generator | devices |
+| --- | --- | --- | --- |
+| `d2s_pab_pad`, `d2s_pab_slot` | `pmos_d2s_classab_tubs` (l1-pmos-arrays) | `pmos_slot.tub_row` | ABP + RP2; FPL |
+| `d2s_nab_pad`, `d2s_nab_slot` | `nab_d2s_pad` (l1-nmos-arrays) | `mos_array` / `finger_row` | NCA ABN RN2; NCL FNL |
+| `d2s_psw_pad`, `d2s_pps`, `d2s_nsw_pad`, `d2s_npdh30`, `d2s_pbpc`, `d2s_nmisc4` | this session | `switch_row`, `mos_array` | as above |
+
+Nothing in them needs a change for the layout: DRC, LVS and LU pass in both parts. l1-pmos-arrays and l1-nmos-arrays
+may want to review or adopt the four divided cells as theirs; the layout does not wait for it.
+
+## 5. Plan stage (history)
+
+`plan_split_cells.py` and `plan_split.py` made the floorplan of 13:16-13:40 (`layout/plan/`, `render/plan_*.png`,
+`results/p3d2s_plan.json`): units in the middle of the slot, plan cells only, no routing. The layout above supersedes
+it; the plan files stay as the record. p3d2s at b4e1a753 reported three cell-name clashes on the plan GDS
+(`std_inv_2` and its standard cells): a false positive of its layer-table comparison, fixed by l2-slot in 28626503
+(per-layer regions and texts); the layout has no clashes.

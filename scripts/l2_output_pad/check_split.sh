@@ -7,14 +7,16 @@
 #   (netlist/source/, lvs_split.py) and of both parts joined against d2s_sys, latch-up (lu_block.py for the pad part,
 #   l2-slot's lu_check.py for d2s_slot), and l2-slot's d2s_slot pre-check p3d2s.py when L2SLOT points at a checkout of
 #   claude/l2-slot (e.g. a detached worktree).
-#     bash scripts/l2_output_pad/check_split.sh [--no-build]     (repository root; outputs in
-#     macros/gf180mcu_IOPadDiff2Single/verification/split/{pad,slot,sys}/)
+#     [L2SLOT=<checkout of claude/l2-slot>] bash scripts/l2_output_pad/check_split.sh [--no-build]
+#     (repository root; outputs in macros/gf180mcu_IOPadDiff2Single/verification/split/{pad,slot,sys}/, the summary
+#     in verification/split/check_split.txt)
 set -u
 export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD PDK_ROOT=/foss/pdks
-M=macros/gf180mcu_IOPadDiff2Single; V=$M/verification/split; K=$PDKPATH/libs.tech/klayout/tech
+M=macros/gf180mcu_IOPadDiff2Single; V=$PWD/$M/verification/split; K=$PDKPATH/libs.tech/klayout/tech
 declare -A G=( [pad]=$M/layout/klayout/gf180mcu_IOPadDiff2Single.gds.gz [slot]=$M/layout/klayout/d2s_slot.gds.gz )
 declare -A T=( [pad]=gf180mcu_IOPadDiff2Single [slot]=d2s_slot )
 mkdir -p $V/pad $V/slot $V/sys
+exec > >(sed -u "s|$PWD/||g" | tee "$V/check_split.txt")   # the summary lines, also kept next to the reports
 if [ "${1:-}" != "--no-build" ]; then
   python3 scripts/l2_output_pad/split_cells.py > $V/cells.log 2>&1 || { echo "cells failed"; exit 2; }
   python3 scripts/l2_output_pad/build_split_pad.py > $V/pad/build.log 2>&1 || { echo "pad build failed"; exit 2; }

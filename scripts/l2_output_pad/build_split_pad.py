@@ -8,7 +8,7 @@ SPLIT_CUT=c (default; option (c) G+AB + XPS, owner 3 Dec ~14:10, g2-output-pad's
 own output stage OP / ON with the replica legs RP1 (prep) / RN1 (nrep); the Miller capacitors CMA / CMB with their
 2 kOhm stages; the clamps SA / SB; the class-AB control ABP NCA ABN with the replica halves RP2 RN2 and their clamps
 SABP SABN; the inverter XPIP / XPIN (en_bdp), the pull-down XPDH1 / XPDH2 (0.5 / 30, turned, in D2) and the pass switch
-XPS between the crossing net a and the OP gates ag. Core-edge pins at pad x 26..56: en_hvd vfb vabp a vcn2 b vabn.
+XPS between the crossing net a and the OP gates ag (its own cell d2s_pps, with room to grow: split_cells.py XPS_W). Core-edge pins at pad x 26..56: en_hvd vfb vabp a vcn2 b vabn.
 SPLIT_CUT=g7 (kept; not in use since the owner's reversal): output stage, CMA / CMB with the 2 kOhm stages, SA, SB;
 pins en_hvd en_bd vfb dabp a dabn b.
 The cells sit in the free zone D0 / D2 at the positions of the 155 um layout where they were there (cfefa3e2, same pad
@@ -34,10 +34,10 @@ B.PAD_PROBE = (37.4, 230.0)              # the PAD strap x 36.5..38.5 (Metal2) i
 B.GRID = (0.7, 209.7, 74.3, 350.0)
 B.SUPPLIES = ("DVDD", "DVSS")
 B.BRIDGES = []
-CELLDIR = "macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims"
+CELLDIR = os.environ.get("SPLIT_PRIMS") or "macros/gf180mcu_IOPadDiff2Single/layout/klayout/prims"
 CUT = os.environ.get("SPLIT_CUT", "c")
 for c in ("d2s_cma", "d2s_cmb", "d2s_rsa", "d2s_rsb", "d2s_dio", "d2s_psa", "d2s_nsb", "d2s_nab_pad", "d2s_psw_pad",
-          "d2s_pab_pad", "d2s_nsw_pad", "d2s_npdh30"):
+          "d2s_pab_pad", "d2s_nsw_pad", "d2s_npdh30", "d2s_pps"):
     B.CELLS[c] = f"{CELLDIR}/{c}.gds"
 DV, DS = "DVDD", "DVSS"
 # Miller capacitors and the 2 kOhm stages: as in the 155 um layout (G = the net on the OP gates)
@@ -54,9 +54,12 @@ if CUT == "c":
         # NCA ABN RN2 over the nrep stubs ng2 / ng3 (dabn) and ng0 / ng1 (b)
         ("Xnab", "d2s_nab_pad", 2.6, 211.0, 0, dict(a="ag", nda=None, vcn2="vcn2", b="b", vabn="vabn", dabn="dabn",
                                                      vss=DS)),
-        # XSA XSABP XPIP XPS beside the PMOS gate stubs
-        ("Xpsw", "d2s_psw_pad", 19.6, 211.0, 0, dict(vdd=DV, ag="ag", en_hvd="en_hvd", vabp="vabp", en_bdp="en_bdp",
-                                                      a="a")),
+        # XSA XSABP XPIP beside the PMOS gate stubs
+        ("Xpsw", "d2s_psw_pad", 19.6, 211.0, 0, dict(vdd=DV, ag="ag", en_hvd="en_hvd", vabp="vabp", en_bdp="en_bdp")),
+        # XPS (d2s_pps) in the largest free rectangle of D0, x 57.1..72.5, y 221.4..236.8, from its lower left corner:
+        # 8 um (2 x 4 um) = 5.72 x 9.61; from 16 um on 8 um fingers, 13.61 high, 3.12 + 1.30 nf wide: up to 64 um
+        # (8 x 8 um, 13.52 x 13.61, x 58.0..71.52, y 222.4..236.01) without moving other cells (coordinator 3 Dec 14:32)
+        ("Xpps", "d2s_pps", 58.0, 222.4, 0, dict(vdd=DV, ag="ag", a="a", en_bdp="en_bdp")),
         # ABP RP2 right of the PAD strap
         ("Xpab", "d2s_pab_pad", 46.0, 211.0, 0, dict(ABP_g="vabp", ABP_d="b", ABP_s="ag", RP2_d="vabp", RP2_s="dabp")),
         # XSB XSABN XPIN over the ON stubs ng4..ng7

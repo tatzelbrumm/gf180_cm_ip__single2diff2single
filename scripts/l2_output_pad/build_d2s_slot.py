@@ -23,7 +23,8 @@ Metal3 / Via2 west of box x 0.6 (the spine starts at x 1.0). Signals on Metal1 /
 
     export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD
     python3 scripts/l2_output_pad/split_cells.py
-    python3 scripts/l2_output_pad/build_d2s_slot.py [--place-only] [--out <gds>]
+    [SLOT_PLAN=east|middle] [SLOT_ORDER=local|pad] [SLOT_SEED=<n>] [SLOT_PASSES=3] [SLOT_ROUNDS=6] [SLOT_LANE=0.9] \
+        python3 scripts/l2_output_pad/build_d2s_slot.py [--place-only] [--out <gds>]
 """
 import argparse
 import json
@@ -176,9 +177,85 @@ B.ROUTE_ORDER = (["a", "b", "vabp", "vabn", "vcn2"] if CUT == "c" else ["dabn", 
                  "ls_net1", "ls_s1n", "ls_s2n", "en_3v3", "iref", "vdd3", "vinp", "vinn", "vref",
                  "rt_u0", "rb_u0", "rt_u1", "rb_u1", "rt_u2", "rb_u2", "rt_u3", "rb_u3"]
 B.ROUTE_ORDER = list(dict.fromkeys(B.ROUTE_ORDER))
+if os.environ.get("SLOT_ORDER", "local") == "local":
+    # the local nets with many terminals first (each routes alone; in the pad-nets-first order they were blocked),
+    # then the pad nets and the long bias / input nets, which can detour
+    _first = ["ni", "vbn", "vbnc", "ed_x", "en_b", "en_bd", "ls_s2n", "ls_net1", "ls_s1n", "ls_inn", "ls_inp", "en_hv",
+              "y", "x", "l1", "l2", "pl", "pr", "rt_u0", "rb_u0", "rt_u1", "rb_u1", "rt_u2", "rb_u2", "rt_u3", "rb_u3"]
+    B.ROUTE_ORDER = [n for n in _first if n in B.ROUTE_ORDER] + [n for n in B.ROUTE_ORDER if n not in _first]
+if os.environ.get("SLOT_SEED"):
+    # another order of the same nets (the router is sequential: which net goes first decides who gets the rail ends
+    # of the sink / tree); the local group stays ahead of the long nets, each group shuffled
+    import random
+    _rng = random.Random(int(os.environ["SLOT_SEED"]))
+    _n = len([n for n in B.ROUTE_ORDER if n in _first]) if os.environ.get("SLOT_ORDER", "local") == "local" else 0
+    _a, _b = B.ROUTE_ORDER[:_n], B.ROUTE_ORDER[_n:]
+    _rng.shuffle(_a)
+    _rng.shuffle(_b)
+    B.ROUTE_ORDER = _a + _b
+PASSES = int(os.environ.get("SLOT_PASSES", "3"))
+ROUNDS = int(os.environ.get("SLOT_ROUNDS", "6"))
+LANE = float(os.environ.get("SLOT_LANE", "0.9"))      # access lanes in front of rail ends (SlotBuild.access_lanes)
 
 
 class SlotBuild(B.Build):
+    def route(self, nets=None, passes=None):
+        return super().route(nets, passes=passes or PASSES)
+
+    def ripup_reroute(self, rt, bad, rounds=None):
+        return super().ripup_reroute(rt, bad, rounds=rounds or ROUNDS)
+
+    def place(self):
+        super().place()
+        self.reserve = self.access_lanes(LANE) if LANE > 0 else {}
+
+    def access_lanes(self, r, rail=5.0, thin=1.0, near=0.8):
+        """Access lanes in front of the ends of the cells' long pin rails (Metal1 / Metal2 terminals at least `rail` um
+        long and at most `thin` um wide, ending within `near` um of their cell's edge: the buses of the sink, tree,
+        fold cascodes and nmisc, reachable only at their ends). A lane is r um long, as wide as the rail, and counts as
+        foreign metal for every other net (router.Router.reserve): wires of other nets keep out of it and cannot shut
+        a rail end off by running along the cell edge in front of it, as they did in the first runs. Other nets'
+        terminals (with 0.5 um) are cut out of the lanes."""
+        ibs = [i.bbox() for i in self.top.each_inst()]
+        lanes = {}
+        for net, ts in self.terms.items():
+            if net in B.SUPPLIES or net is None:
+                continue
+            for lay, reg in ts:
+                for poly in reg.each_merged():
+                    bb = poly.bbox()
+                    if min(bb.width(), bb.height()) > um(thin):
+                        continue
+                    ib = next((b for b in ibs if b.contains(bb.center())), None)
+                    if ib is None:
+                        continue
+                    out = []
+                    if bb.width() >= um(rail):
+                        if bb.left - ib.left <= um(near):
+                            out.append(db.Box(bb.left - um(r), bb.bottom, bb.left, bb.top))
+                        if ib.right - bb.right <= um(near):
+                            out.append(db.Box(bb.right, bb.bottom, bb.right + um(r), bb.top))
+                    if bb.height() >= um(rail):
+                        if bb.bottom - ib.bottom <= um(near):
+                            out.append(db.Box(bb.left, bb.bottom - um(r), bb.right, bb.bottom))
+                        if ib.top - bb.top <= um(near):
+                            out.append(db.Box(bb.left, bb.top, bb.right, bb.top + um(r)))
+                    for b in out:
+                        lanes.setdefault(net, {}).setdefault(lay, db.Region()).insert(b)
+        n = 0
+        for net, rs in lanes.items():
+            for lay in list(rs):
+                others = db.Region()
+                for n2, ts in self.terms.items():
+                    if n2 != net:
+                        for l2, reg in ts:
+                            if l2 == lay:
+                                others += reg
+                rs[lay] = (rs[lay] - others.sized(um(0.5))).merged()
+                n += rs[lay].count()
+        print(f"access lanes: {n} ({r} um) on {len(lanes)} nets: {sorted(lanes)}")
+        return lanes
+
     def __init__(self):
         self.ly = db.Layout()
         self.ly.dbu = 0.001
@@ -284,17 +361,18 @@ class SlotBuild(B.Build):
         pass
 
     def ports(self):
-        def stub(net, box):
+        """Metal2 stubs at the edges, the label 0.25 um inside the edge it serves (p3d2s.py files a label under the
+        nearest edge: en_hvd's stub is 0.645 um below the north edge, so its label must be nearer the west edge)."""
+        def stub(net, box, lx, ly_):
             self.top.shapes(self.li["m2"]).insert(box)
-            c = box.center()
-            self.top.shapes(self.li["m2_lbl"]).insert(db.Text(net, db.Trans(c.x, c.y)))
+            self.top.shapes(self.li["m2_lbl"]).insert(db.Text(net, db.Trans(um(lx), um(ly_))))
             self.add_term(net, "m2", db.Region(box))
         for net, y in WEST:
-            stub(net, db.Box(0, um(y - 0.25), um(2.0), um(y + 0.25)))
+            stub(net, db.Box(0, um(y - 0.25), um(2.0), um(y + 0.25)), 0.25, y)
         for net, x in NORTH:
-            stub(net, db.Box(um(x - 0.25), um(BOX[1] - 1.6), um(x + 0.25), um(BOX[1])))
+            stub(net, db.Box(um(x - 0.25), um(BOX[1] - 1.6), um(x + 0.25), um(BOX[1])), x, BOX[1] - 0.25)
         for net, y in EAST:
-            stub(net, db.Box(um(BOX[0] - 1.6), um(y - 0.25), um(BOX[0]), um(y + 0.25)))
+            stub(net, db.Box(um(BOX[0] - 1.6), um(y - 0.25), um(BOX[0]), um(y + 0.25)), BOX[0] - 0.25, y)
 
     def write(self, path):
         B.drop_close_vias(self.ly, self.top)
