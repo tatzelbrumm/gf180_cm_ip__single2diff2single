@@ -8,7 +8,7 @@ Session `session_01XU3KH7nU4Eg7tuD35SU8t5`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 01:24; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 01:28; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 19:01
 
@@ -12101,7 +12101,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for 
 
 </details>
 
-*[Update RUNLOG, export chat log, push notes (in the cloud container).]*
+*[Update RUNLOG, export chat log, push notes (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -12118,6 +12118,267 @@ cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-ed
   copies). d4fb62f9. (The earlier entry's end time corrected: phase 1 items 1 to 3 took 00:10 to 00:15.)
 EOF
 J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-slot sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: RUNLOG (phase 1 map and inventory), chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break || (sleep $((2**i)); git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD); done; git log --oneline -1
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Set task 12 to None.]*
+
+Phase 1 is complete, including your two additions, and the coordinator has the report. No layout changed. Everything is on `claude/l2-slot` @ `d4fb62f9`.
+
+**Primitive-to-schematic map** (`docs/migration/l2-slot/PRIM_SHEET_MAP.md`, sent to the coordinator first, at `95f2e4e9`):
+- **Sheets checked first:** I took the sheets from migration, including your hand edits, and ran g2-slot's sheet checker on them. All 13 sheets match their netlists with 0 mismatches.
+- **Tables:** one per layout primitive, giving the sheet file, instance name, its x/y on the sheet, and where it sits inside the primitive (array slot, row position or finger number).
+- **Images:** one annotated image for each of the 11 sheets with transistors, in `docs/migration/l2-slot/render/`. They are xschem's own export, with every transistor boxed and labelled with its primitive, one colour per primitive. The primitives' dummies that have no sheet instance are listed under each image. The sheets themselves are untouched.
+
+**Primitive inventory** (section 7 of `S16_CORE_PARTITION.md`): each sheet's matched groups, with sizes, what matching each needs, and whether an existing cell fits.
+- **Usable as they are:** 11 existing cells, including the OA pair, triode and small-switch rows, the replica's PMOS pair, and the capacitors.
+- **Fits except its dummies:** `nmirror_bd_slot` needs regenerating with the sheet's two dummies.
+- **New cells needed:** 15, 10 PMOS (l1-pmos-arrays) and 5 NMOS (l1-nmos-arrays). Each replaces a cell that today mixes devices from more than one sheet.
+- **Retired:** 8 cells that mix sheets, once the blocks are rebuilt.
+
+**Decisions for you** (section 4):
+1. **Bandgap legs:** move them into `bias_dist_pd` under the art, out of the array they share with PA/PB. I recommend this. It also changes what l1-pmos-arrays is redrawing for `s16_bg`.
+2. **OA mirror:** split it into one array per sheet, with the two arrays placed side by side. I recommend this.
+3. **Replica bias copies:** BT copies BP and SF copies NI, each pair sharing one array today but split across two sheets. I recommend separating each pair per sheet, placed next to each other.
+4. **Dummies:** whether to add to the sheets the dummy groups the layout needs. They're listed with their connections.
+
+PBCV's gate is the bandgap's `vpc_bg`, not the legs' `vpcl`. So if you want shared-gate stacks, PBCV belongs with the bandgap's cascodes, not with the other legs.
+
+Next, the two primitive sessions build the new cells (phase 2), then I build the blocks from them (phase 3), once the coordinator accepts phase 1. `s16_bg` stays on hold. The run log and chat log are on `sudel_buecher` (`c3a68a3a`).
+
+## Turn 43 — 2026-12-03 01:24
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (24 lines of output).  
+Called mcp__claude-code-remote__add_repo (1 lines of output).]*
+
+*[Clone the IHP project read-only (in the cloud container; 32 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+mkdir -p /home/user/tatzelbrumm && cd /home/user/tatzelbrumm && find . -maxdepth 1 -name '*:*'; ls -A /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single 2>/dev/null | head -3; [ -d /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single ] || GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 --no-single-branch https://github.com/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single 2>&1 | tail -2; cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && git config --get remote.origin.url && git branch -r | head -30
+```
+
+</details>
+
+*[Find IHP sheets with dashed frames (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && git log --oneline -1 && grep -rl "dash=" --include=*.sch . | head -20; for f in $(grep -rl "dash=" --include=*.sch . | head -8); do echo "== $f"; grep -n "^B [0-9]* .*dash\|^T {" $f | head -12; done 2>/dev/null | cut -c1-200
+```
+
+</details>
+
+*[List IHP sheets on main (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && find . -name "*.sch" | head -20; find . -name "*.sch" | wc -l; grep -rl "dash" --include=*.sch . | head
+```
+
+</details>
+
+*[Search IHP branches for sheets with dashed frames (in the cloud container; 58 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && for b in claude/c4-replica-bias claude/c5-slot7-schematics claude/c5-tree-layout claude/slot7-stage-a; do git fetch -q --depth 1 origin $b 2>&1 | tail -1; echo "== $b"; git ls-tree -r --name-only FETCH_HEAD | grep "\.sch$" | while read f; do if git show FETCH_HEAD:$f | grep -q "dash="; then echo "  $f $(git show FETCH_HEAD:$f | grep -c '^B .*dash=')"; fi; done; done 2>&1 | head -60
+```
+
+</details>
+
+*[Show how the IHP oa_core_pd sheet draws dashed frames (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && git fetch -q --depth 1 origin claude/c4-replica-bias && git show FETCH_HEAD:macros/oa_core_pd/schematic/xschem/oa_core_pd.sch | grep -n "dash=\|^T {" | head -40
+```
+
+</details>
+
+Status: the IHP sheets draw a frame as a dashed polygon (layer 10, `dash=6`) with a `[X] name` label above it. Checking whether any IHP sheet labels its frames with layout cell names.
+
+*[List all IHP frame labels across branches (in the cloud container; 61 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single && for b in claude/c5-tree-layout claude/c4-replica-bias; do git fetch -q --depth 1 origin $b; for f in $(git ls-tree -r --name-only FETCH_HEAD | grep "schematic/xschem/.*\.sch$"); do git show FETCH_HEAD:$f | grep "^T {\[" | sed "s|^|$b $(basename $f): |" | cut -c1-160; done; done | sort -u | head -60
+```
+
+</details>
+
+*[Wrote frame_list.py (in the cloud container; 1 lines of output).]*
+
+*[Run the frame list with previews (in the cloud container; 38 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="scripts/l2_slot/prim_sheet_map.py"; s=open(p).read()
+old='''def render(xs, mig, sch, extra, out_svg, out_png):
+    d = os.path.dirname(sch)
+    tmp = os.path.join(d, os.path.basename(sch)[:-4] + "_prims.sch")      # the name in the title block'''
+new='''def render(xs, mig, sch, extra, out_svg, out_png, suffix="_prims"):
+    d = os.path.dirname(sch)
+    tmp = os.path.join(d, os.path.basename(sch)[:-4] + suffix + ".sch")      # the name in the title block'''
+assert old in s; s=s.replace(old,new); open(p,"w").write(s)
+p="scripts/l2_slot/frame_list.py"; s=open(p).read()
+s=s.replace('''os.path.join(outdir, f"{sheet}_frames.png"))''','''os.path.join(outdir, f"{sheet}_frames.png"), suffix="_frames_preview")''')
+open(p,"w").write(s)
+EOF
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; mkdir -p $S/frames && timeout 1500 python3 scripts/l2_slot/frame_list.py $S/mig $S/frames > $S/frames.md 2> $S/frames.err; echo "exit $?"; tail -3 $S/frames.err; cut -c1-330 $S/frames.md; (cd $S/mig && git status --short | head -3)
+```
+
+</details>
+
+*[Fix the resistor instance names and rerun (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/        ("l2s_rvcm", \["RVCM"\], "end stripes on vss", "existing, l2-slot (resistor)")\],/        ("l2s_rvcm", [f"RVCM_{k}" for k in range(26)], "end stripes on vss", "existing, l2-slot (resistor)")],/' scripts/l2_slot/frame_list.py && grep -n 'RVCM_{k}' scripts/l2_slot/frame_list.py && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad && timeout 1500 python3 scripts/l2_slot/frame_list.py $S/mig $S/frames > $S/frames.md 2> $S/frames.err; echo "exit $?"; grep "rvcm" $S/frames.md | cut -c1-300
+```
+
+</details>
+
+*[Read bias_dist_pd_frames.png (in the cloud container; image shown to the assistant).]*
+
+*[Copy frame previews and count non-adjacent frames (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad && cp $S/frames/*_frames.png $S/frames/*_frames.svg docs/migration/l2-slot/render/ && ls docs/migration/l2-slot/render/*_frames.png | xargs -n1 basename | tr '\n' ' '; echo; grep -c "\*\*no\*\*" $S/frames.md
+```
+
+</details>
+
+*[Write frame list section, commit and push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad && { cat <<'EOF'
+
+## 8. Primitive frames on the sheets (draft; drawn after decisions 1 and 2)
+
+Owner, 2026-12-03 (coordinator 00:18 / 00:22): the primitives are annotated on the transistor-level sheets as
+dashed frames in the IHP style, one frame around all instances of one primitive, labelled with its cell name. This
+replaces the boxed images of section 6 (they stay as the map of the cells as built now). Graphics only: each sheet is
+netlisted before and after drawing, and the two netlists must be identical. Frames show the phase 2 primitives
+(section 7.4, recommended options: decision 1 a, decisions 2 and 3 split), so no primitive spans two sheets. Nothing
+is drawn on the sheets yet; this section is the frame list and a preview.
+
+**IHP style** (tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single, `claude/c4-replica-bias`, e.g.
+`macros/oa_core_pd/schematic/xschem/oa_core_pd.sch`) [V]: a closed polygon on layer 10 with `dash=6`
+(`P 10 5 x1 y1 x2 y1 x2 y2 x1 y2 x1 y1 {dash=6}`), its label above the top-left corner (`T {[X] text} x1+5 y1-20 0 0
+0.3 0.3 {layer=10}`, details in a second line at 0.2). The IHP frames mark function groups (`[S] start-up`, `[C]
+core`, `[E] enable`, `[R] output`, `[D] / [DM] layout dummies`) and, on `bias_dist_pd`, layout cells: `[S] input
+slices (bdp_slice)`. The gf180 sheets already carry the function frames, ported. Proposal: primitive frames in the
+same style with the tag `[P]` and the cell name (`[P] pmos_oa_core_mirror`). They can sit inside the function frames.
+Layout dummies without a sheet instance go in the label's second line.
+
+**Previews** (`render/<sheet>_frames.svg` / `.png` next to this file): each is an xschem export of a temporary copy
+of the sheet with the frames below drawn in that style. These are not the sheets. Rectangle = the instances' symbol
+extents plus 14 units.
+
+EOF
+cat $S/frames.md; cat <<'EOF'
+
+**Not adjacent (13 of 36 frames): one rectangle would also hold another primitive's instances.** The devices are not
+moved without the owner. Options per case: (a) split the frame into two or more dashed rectangles with the same
+label (`[P] cell (1/2)`, `(2/2)`); (b) the owner moves the instances together; (c) another grouping into primitives.
+
+| sheet | frame | why | proposal |
+| --- | --- | --- | --- |
+| bias_dist_pd | `pmos_dist_oa_mirror`, `pmos_dist_bg_mirror`, `pmos_dist_oa_cascodes`, `pmos_dist_bg_cascodes` | the sheet is drawn leg by leg: PO0 PB0 PO1 PB1 PO2 PB2 PBV in one row, the cascodes below, so the OA and BG frames interleave | (b): two groups on the sheet, OA columns and BG columns, the `d_k` nets wired across; else (a) one small frame per column |
+| bias_dist_pd | `pmos_dist_switches` | PS0..2 under the legs, TSP / SPU in the select frame bottom left, with TSN between them | (a): `(1/2)` around PS0..2, `(2/2)` around TSP, SPU |
+| oa_core_pd | `pmos_oa_core_misc` | MS1A / MS1B in the `[S1]` frame on the right, SVPG in `[E] enable` on the left | (a), or SVPG gets its own cell |
+| oa_core_pd | `oa_nsmall_slot` | MC10 in the core column, MS2 / SKS / MS3 in the start-up and enable frames | (a): `(1/2)` MC10, `(2/2)` MS2, SKS, MS3 |
+| bg_core_pd | `pmos_bg_mirror` | PB and PA at the two sides of the core, SPG between them | (a), or the owner moves SPG out of the row |
+| bg_core_pd | `pmos_bg_startup` | MS1A / MS1B on the right, SPG in the middle | (a), or SPG gets its own cell |
+| bg_core_pd | `bg_res` | resistor strings spread over the core | (a), one frame per string |
+| bias_tree_rb | `nmirror_tree_rb` | NI / NBP and the dummies MDTN6 / MDTN7 apart, BNC between | (a) |
+| bias_tree_rb | `nsw_tree_rb` | TGN / TDN on the left, BNC in the middle (around NI / NBP) | (a), or BNC with `nmirror_tree_rb` |
+| vcm_rb | `nmirror_bd_slot` | BD / BM and the dummies MDM, with CB between | (a) |
+
+Adjacent as drawn: 23 frames, including all of `vref_s2d_rb`, `bypass_rb`, `slot_16`, `pmos_vcm_tail`,
+`pmos_rb_tubs`, `pmos_tree_mirror`, `oa_npair_slot`, `oa_triode_slot` and `pmos_oa_core_mirror` / `_cascodes`.
+`s16_ctrl`, `s16_mode`, `s16_ls5` get no frames: each glue symbol is one layout cell.
+EOF
+} >> docs/migration/l2-slot/S16_CORE_PARTITION.md && git add scripts/l2_slot/frame_list.py scripts/l2_slot/prim_sheet_map.py docs/migration/l2-slot/S16_CORE_PARTITION.md docs/migration/l2-slot/render/ && git commit -q -m "l2-slot: S16_CORE_PARTITION.md section 8, primitive frame list per sheet for the recommended decisions (IHP style: dashed layer-10 polygon + [P] cell label), adjacency check (13 of 36 frames not adjacent, options per case), previews render/<sheet>_frames.svg|png (temporary copies, sheets unchanged); frame_list.py
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Verify the frame counts in the summary (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3/scratchpad; grep -c "^| [a-z]" $S/frames.md; grep "^| [a-z]" $S/frames.md | grep -v "\*\*no\*\*" | awk -F'|' '{print $2 $3}' | tr -s ' ' | tr '\n' ';'
+```
+
+</details>
+
+*[Correct the frame counts and push (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's/^\*\*Not adjacent (13 of 36 frames)/**Not adjacent (13 of 35 frames)/; s/^Adjacent as drawn: 23 frames, including/Adjacent as drawn: 22 frames, including/' docs/migration/l2-slot/S16_CORE_PARTITION.md && grep -n "13 of 35\|22 frames" docs/migration/l2-slot/S16_CORE_PARTITION.md && git add docs/migration/l2-slot/S16_CORE_PARTITION.md && git commit -q -m "l2-slot: S16_CORE_PARTITION.md section 8 counts corrected: 35 frames, 13 not adjacent, 22 adjacent (the previous commit message said 36)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin claude/l2-slot && break || sleep $((2**i)); done; git log --oneline -1
+```
+
+</details>
+
+*[Log the frame work, export chat log, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; cat >> sudelbuecher/logs/migration/l2-slot/RUNLOG.md <<'EOF'
+
+## 2026-12-03 00:25 to 00:32 primitive frames: IHP style and per-sheet frame list (owner via coordinator)
+
+- Phase 1 accepted (coordinator ACCEPTANCE, migration 2d6e775c). New: primitives as dashed frames on the sheets (IHP
+  style), drawn after decisions 1 / 2; now only the frame list.
+- IHP style read from tatzelbrumm/sg13cmos5l_cm_ip__single2diff2single (public, read-only clone; claude/c4-replica-bias
+  oa_core_pd.sch etc.): `P 10 5 ... {dash=6}` + `T {[X] ...} ... 0.3 0.3 {layer=10}`; frames there are function groups
+  and, once, a layout cell ([S] input slices (bdp_slice)).
+- frame_list.py: 35 frames for the recommended options; 13 not adjacent on the sheets (bias_dist_pd drawn leg by leg,
+  OA and BG columns interleaved; split frames or owner moves devices); previews render/<sheet>_frames.png (temporary
+  copies). S16_CORE_PARTITION.md section 8, b4401cec / 0f4de7b4.
+EOF
+J=/root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/198d6e3a-ca9c-5cbd-98df-76eca62c4ae3.jsonl; python3 -I sudelbuecher/chatlog/export_chatlog.py $J sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md "Migration session l2-slot (slot integration under papst_text)" session_01XU3KH7nU4Eg7tuD35SU8t5 claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-slot sudelbuecher/chatlog/2026-12-01_opus_migration_l2-slot.md && git commit -q -m "l2-slot: RUNLOG (primitive frame list), chat log export
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH7nU4Eg7tuD35SU8t5" && for i in 1 2 3 4; do git push -q origin HEAD:sudel_buecher && break || (sleep $((2**i)); git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD); done; git log --oneline -1
