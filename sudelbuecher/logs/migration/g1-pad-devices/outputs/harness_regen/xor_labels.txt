@@ -1,0 +1,22 @@
+== flat per-layer XOR old vs new (texts as sets)
+gf180_cm_io__asig_in: layers 30, differing 1
+    36/10: 3 XOR pieces (3 only old, 0 only new), texts old-only 0 new-only 0; boxes x 5.965-6.345 y 348.705-349.850, x 10.330-10.710 y 348.705-349.850, x 70.860-71.240 y 348.705-349.850
+    36/10 area removed 1.305 um2, added 0.000 um2
+    labels (all layers, flat): old 142, new 142, identical True
+gf180_cm_io__asig_in_w4_4: layers 30, differing 1
+    36/10: 3 XOR pieces (3 only old, 0 only new), texts old-only 0 new-only 0; boxes x 5.965-6.345 y 348.705-349.850, x 10.330-10.710 y 348.705-349.850, x 70.860-71.240 y 348.705-349.850
+    36/10 area removed 1.305 um2, added 0.000 um2
+    labels (all layers, flat): old 142, new 142, identical True
+gf180_cm_io__asig_out: layers 30, differing 1
+    36/10: 8 XOR pieces (8 only old, 0 only new), texts old-only 0 new-only 0; boxes x 3.360-3.740 y 348.795-349.760, x 5.965-6.345 y 348.795-349.760, x 10.330-10.710 y 348.795-349.760, x 11.385-11.765 y 348.795-349.760, x 68.670-69.050 y 348.795-349.760, x 69.400-69.780 y 348.795-349.760, x 70.130-70.510 y 348.795-349.760, x 70.860-71.240 y 348.795-349.760
+    36/10 area removed 2.934 um2, added 0.000 um2
+    labels (all layers, flat): old 141, new 141, identical True
+gf180_cm_io__asig_out_w4_4: layers 30, differing 1
+    36/10: 8 XOR pieces (8 only old, 0 only new), texts old-only 0 new-only 0; boxes x 3.360-3.740 y 348.795-349.760, x 5.965-6.345 y 348.795-349.760, x 10.330-10.710 y 348.795-349.760, x 11.385-11.765 y 348.795-349.760, x 68.670-69.050 y 348.795-349.760, x 69.400-69.780 y 348.795-349.760, x 70.130-70.510 y 348.795-349.760, x 70.860-71.240 y 348.795-349.760
+    36/10 area removed 2.934 um2, added 0.000 um2
+    labels (all layers, flat): old 141, new 141, identical True
+== round trip: Magic writes GDS from the saved .mag views, XOR against gds/
+gf180_cm_io__asig_in: IDENTICAL
+gf180_cm_io__asig_in_w4_4: IDENTICAL
+gf180_cm_io__asig_out: IDENTICAL
+gf180_cm_io__asig_out_w4_4: IDENTICAL

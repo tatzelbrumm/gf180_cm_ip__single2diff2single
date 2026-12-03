@@ -385,3 +385,30 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - My rerun: pad views and package rebuild flat XOR 0; CHECK_SLOT16 ok (art SKIP). Package accepted (migration a3105a64).
 - Merge held: h-harness edited g1-pad-devices' make_harness_views.py (rule 0); docs/OPERATING_LIMITS.md is the 1 Dec text. h-harness told to fix both.
 - New owner question: the output pad is still 155 um (absorb 4), which the 2 Dec 15:30 rule (standard 75 um pads, no harness changes) excludes.
+
+### 2026-12-03 10:15 - 11:05 UTC
+
+- h-harness 541b1ee (rule 0 file and OPERATING_LIMITS back to migration's content) merged 24c0d14b, record a1e5727e.
+- g1-pad-devices aaab30c9 (gutted-pad harness views regenerated, orphan 36/10 boxes gone): rerun XOR 0, merged 4fab7e04, record 7d6f4632.
+- g2-slot crit3 4ddc8bfa / b05fcece: my rerun identical (72/72, 31.5 min; the first attempt hit the 30 min background limit). Merged c32b4f8a, record f2c3cf41.
+- g2-slot ramp_glitch d38f5862: rerun identical (20/20 end off). Merged fdc8552d, record d6938eca. New s2d_slot coupling during 1 us ramps (en_3v3 to 0.33 V, outp to 0.63 V) for the owner report.
+- g2-slot devv: blind spot found (meas names shadowed node vectors; devices on outp / outn / buses partly unchecked, also in the earlier devv_5v5_ff_m40.txt). Fix b9433f86, rerun running.
+- Owner back 10:30; the five open questions explained (R1..R4 body, s16_ls5 keepers, frame crossings, input offset limit, output pad width).
+
+### 2026-12-03 11:05 - 11:50 UTC — owner decisions
+
+- R1..R4 bodies to DVDD: owner fixed the sheet (5d7b49dd); his merge c82b18e0 lost his oa_core_pd.sch edits (ca61c82d), worked in by dba1ba5d (three-way merge, netlist identical to migration, render sent).
+- g1-test-decks 0fd0d8cb: deck on the drawn sheets 77/6/0; my rerun identical (17 tables). Merged a3508bbd, record 9582a0be. Body-tie models removed; l2-input-pad to update its rerun commands.
+- No keepers on s16_ls5 (11:35): sequencing rule becomes an operating limit (g2-slot documents it, h-harness carries it to OPERATING_LIMITS). l2-slot asked what removing the keeper strips gains.
+- STATUS decision point 12:00 written (ffecbeec): both pads DRC/LVS clean, no gutted fallback.
+- Split the output pad "for now" (11:45): l2-output-pad proposal and l2-slot position due 13:30; g2-output-pad, g1-test-decks, h-harness told.
+- Found: l1-logic-macros' lvlshift_up characterization of 2 Dec 13:15 never accepted; rerun running.
+
+### 2026-12-03 11:20 - 11:35 UTC (by commit times; the owner times quoted above are as given in chat)
+
+- l2-slot 618f9d01 (slot_16 re-routed): rerun clean, merged 7370af22, record a143794d.
+- l1-logic-macros e67fee05 (lvlshift_up characterization, unreviewed since 2 Dec): rerun identical, merged 0678f878, record c5d5048e. Apology sent to the session.
+- Frame crossings: owner "in case of conflict, replace existing frames with yours". g2-slot 1f80aa66: my check 0 crossings, idempotent, check_sheets 0.
+- g2-slot devv with the fixed devv.py: ff -40 (my rerun started 11:31 in acc_dv) and ss 125 (281261bb, 555 devices, none above its supply). Old devv files marked SUPERSEDED. SUMMARY line on the sequencing rule (6fe2325d).
+- Merge of g2-slot (frames + devv) held until my ff -40 rerun matches.
+- Next: 13:30 output pad split proposal (l2-output-pad), l2-slot position.

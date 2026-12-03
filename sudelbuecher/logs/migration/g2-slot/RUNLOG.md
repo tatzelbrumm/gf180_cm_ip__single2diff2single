@@ -261,3 +261,17 @@ frames 74 / 0. l2s_rbus frame (7c94103e) holds RB only: new rectangle x 3117.5..
 l2-slot. claude/g2-slot 6d458b1e.
 **~05:25** l2-slot reran its frame list on 6d458b1e (0ac80fac): l2s_rbus now around RR0..RR7. draw_frames reads 0ac80fac:
 74 / 0, nothing moved, netlists identical, check_sheets 0. claude/g2-slot b3769791. Standing by for the held merge.
+
+### 2026-12-03 ~06:45-11:30 — slot benches after the split, devv blind spots, keeper decided
+- g1-test-decks' patch (3802dea2) applied: 1e44b227. migration merged: 809e28ac, later 6a434ff7 (owner's oa_core_pd edit).
+- slot_modes 3.3 typical: 14 / 14, identical to g1-test-decks' slot_modes_3v3_split.txt (2289080c; coordinator merged it).
+- crit3 (72 decks, 41 min, crit3_par.py b05fcece): new pins x / y / vbp ~0 mA unpowered; vbp forced to -0.5 V powered draws
+  2.9 mA (fault only, recorded). ramp_glitch: lsv latch-ups gone (not a fix), new s2d_slot coupling en_3v3 0.33 V / outp
+  0.63 V on 1 us ramps. Both into the owner report.
+- devv: three pre-existing blind spots found and fixed (meas names = node names; quoted parameter expressions hid the
+  glue cells; standard cells not opened): 555 devices instead of 271 (96 / 103 in the old files). Worst 5.50 V = ring,
+  3.3 V cells 3.30 V. SUMMARY criterion 2 corrected; ss 125 not rerun.
+- Container restart mid-run: the bench chain restarted by itself; the usage-limit pause stopped nothing.
+- Owner: no keepers; the power-sequencing rule is the protection (SUMMARY 8, INTERFACE 3), 2ef727b4.
+- Heads-up: output pad split (owner 11:45); d2s_slot into slot_16 after g2-output-pad's sheets are accepted.
+Lesson: a checker that reports a count must also say what it could not read; max() over NaN hid two of the three gaps.
