@@ -6,7 +6,7 @@ your assumptions against this file; where you need something different, say so (
 note in your SUMMARY) and this file is changed, not your pad silently.
 
 Labels: **[V]** verified in the named file, **[I]** inferred, **[A]** assumption of this session (decision that keeps
-work moving; may change), **[O]** open: a property this file depends on that another session must confirm.
+work moving; may change).
 
 ## 1. Supplies: who sits on what
 
@@ -98,11 +98,8 @@ Pads enabled while the slot is off cannot happen by this rule (`en_3v3` is low).
 - switch on: `enable` = 0; slot `vdd_3v3` (register 0x51 bit 2) on **before** slot `vdd_5v0` (bit 1); then `enable` = 1;
 - switch off: `enable` = 0 first; then `vdd_5v0` off **before** `vdd_3v3`.
 
-Harness facts (h-harness, from the RTL): 0x51's power bits act only on the slot selected in 0x50 and reset to off.
-**[O] firmware requirements** that follow:
-1. write 0x51 in two steps, bit 2 (`vdd_3v3`) first, then bit 1 (`vdd_5v0`), not in one write;
-2. switch the bits off in the reverse order (`enable` = 0, bit 1, bit 2) before changing the selection in 0x50, because a
-   change of selection drops both supplies at once.
+Harness facts (0x51's power bits act only on the slot selected in 0x50 and reset to off) and the firmware requirements
+that follow from them: `docs/OPERATING_LIMITS.md` section 1.1 on `migration` (h-harness 019060b5, merged).
 
 The rows "slot 3.3 V off (5 V on)" above hold only when that state is reached by this rule. Not covered: a reset or
 software fault that turns `vdd_3v3` off while `vdd_5v0` stays on. Then the latches keep their last state or drift (held by

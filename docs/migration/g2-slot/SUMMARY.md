@@ -296,12 +296,10 @@ in the RTL that register 0x51's power bits reach only the slot selected in 0x50 
   `macros/glue/level_shift_5v/testbenches/spice/results/level_shift_5v_failsafe.md`, merged at 0678f878) powers up **high
   in 30 / 30** runs with the slot's 3.3 V off; in `s16_ls5` the shifter is wired inverted (latch `out` = NOT bit), so 'high'
   is the **'bit off'** state: favourable, and not by itself the reason for the rule.
-- **Harness facts (h-harness, from the RTL):** the power bits of 0x51 act only on the slot selected in 0x50, and they reset to
-  off (so at chip power-up slot 16 is unpowered until firmware selects it and sets the bits).
-- **[O] firmware requirements** (they follow from the facts; to be confirmed with h-harness / the firmware):
-  1. write 0x51 in **two steps**: first bit 2 (`vdd_3v3`), then bit 1 (`vdd_5v0`); never both in one write;
-  2. switch off in the reverse order (`enable` = 0, then bit 1, then bit 2) **before changing the selection in 0x50**: a
-     change of selection drops both of slot 16's supplies at once, in no defined order.
+- **Harness facts and firmware requirements:** see `docs/OPERATING_LIMITS.md` section 1.1 on `migration` (h-harness,
+  019060b5, merged; RTL line references there). In short: 0x51's power bits act only on the slot selected in 0x50 and
+  reset to off; firmware powers slot 16 up in two writes (bit 2, then bit 1) and powers it down in the reverse order
+  before changing 0x50. They are not restated here.
 - **Not covered:** a reset or software fault that drops `vdd_3v3` while `vdd_5v0` stays on; then the states above apply.
 - The sheet notes on `s16_ls5` / `s16_ctrl` that call the keeper an open decision are left as they are (no sheet change,
   coordinator); this section is the decided state.
@@ -445,3 +443,30 @@ each sheet, nothing else changed. Log: `results/frames.txt`.
 - **Frame list 0ac80fac** (l2-slot's rerun of 7c94103e on 6d458b1e): `[P] l2s_rbus` now encloses RR0 RR1 RB0..3 RR6 RR7
   (x 3117.5 .. 3187.5, y -202.5 .. 742.5); the other frames are unchanged. `draw_frames.py` now reads 0ac80fac: 74 frames, 0 errors,
   netlists identical, nothing moved; `check_sheets` 0 mismatches.
+
+## 14. d2s_slot in slot_16: the output pad split, option (c) (coordinator's go 2026-12-03 14:10)
+
+- **What:** `XD2S` (`d2s_slot`, g2-output-pad; `migration` 7b459279, `XPDH` at L 30 since 446c6090) in `slot_16` on
+  `vdd_5v0` / `vss_5v0` / `vdd_3v3`. Inputs: `d2s_vinp` / `d2s_vinn` (switch-matrix outputs, before the split the pad
+  pins `s16_an_1_vinp` / `_vinn`), `vref` = `vcm`, `iref` = `d2s_iref` (`bias_dist_pd` leg `iout2`), `en_3v3` /
+  `en_3v3_b`. Slot pins `s16_an_1_{en_hvd,vfb,vabp,a,vcn2,b,vabn}` (l2-slot `p3slot.py` `PAD1_NETS` c) replace
+  `s16_an_1_{vinp,vinn,vref,iref,en_3v3,en_3v3_b}`; the joins `Vse1` / `Vseb1` / `Vsv1` are gone. Project top: `XP1` is the
+  12-pin pad part. `slot_16`'s xschemrc puts the output pad's sheet folder before the glue paths (two `std_inv_2.sym`
+  with different pin positions).
+- **Identity proof** (`scripts/g2slot/check_slot_split_d2s.py`, imports g2-output-pad's `check_split.py` read / flatten /
+  MAP / ADDED / IDENT, unedited): **PASS 466 devices, 331 nets, 0 mismatches**; declared: its five ADDED pad-part devices,
+  its two identifications (`ag` = `a`, `en_bdp` = `en_bd`), the supply move of `d2s_slot` (`vdd_5v0`->`vdd5v0` 51,
+  `vss_5v0`->`vss5v0` 69, `vdd_3v3`->`vddd` 2). Negative test (`a` / `b` swapped at `XD2S`): FAIL 4.
+- **Sheet-level check** (`scripts/g2slot/check_d2s_sheet.py`): `d2s_slot`'s five subcircuits netlist identically from the
+  `slot_16` sheet, the project top and the top testbench as from the pad's own sheet; with the glue folder first (negative
+  test) `XI1` / `XI2` lose all connections (`net1` .. `net8`): FAIL.
+- `check_sheets.py` 0 mismatches; frames 74 / 0 errors (`l2s_rbus` moved with its 8 instances); crossings 0; the input-split
+  proof still PASS (362 / 274 / 0) against the state before this split (`check_slot_split.py`, arguments 3-4).
+- **Top testbenches** (`tb_sheets.py tran mode powerup`, `results/split_d2s/tb_sheets.txt`, on the merged tree): every
+  signal number as before (gain 0.997001, offset -0.353 mV; mode windows within 0.05 mV); `I(vdd_5v0)` 98.2 -> 184.1 uA
+  (`d2s_slot` now draws from the slot's 5 V; +0.82 uA of that from `XPDH` at L 30). Power-up: 0.033 uA with `vdd_3v3` off,
+  peak 8.59 uA. **New: after the `vdd_3v3` drop `I(vdd_5v0)` is 124.8 uA (38.9 before) and the output pad stays enabled,
+  driving `s16_an_1` to 1.103 V (= `vcm`)**: `d2s_slot`'s own level shifter now has its input inverters `XI1` / `XI2` on the
+  slot's `vdd_3v3` (before: the pad's always-on `VDD`), so its latch holds 'on' like `s16_ls5`. The sequencing rule
+  (section 8) excludes that state; the coordinator takes it into the owner report.
+- Slot benches (`slot_modes.py` with the real pad part instead of `d2s_beh`, `crit3`, `devv`): running.
