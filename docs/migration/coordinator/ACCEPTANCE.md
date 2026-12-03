@@ -763,3 +763,16 @@ Clean worktree @ cfefa3e2: `make_pad_wr.py 4 4` = committed asig_out_wr4_4 (XOR 
 boxes (x 3.360 ... 70.860, y 348.795). `check_all.sh` rebuild: block = committed (XOR none); vs migration 36/10 only,
 the same 8 boxes; DRC coverage only (DCF.1a 5, PL.8, M1.4, M2.4); conn 49 / 333 no open, no short; Magic/netgen MATCH.
 Everything else as accepted for dd26b72b (only unconnected pin-datatype boxes removed). **ACCEPTED, merged.**
+
+## l2-slot slot_16 5657c983 (assembled, routed; docs b97ef54d), 2026-12-03 07:20 UTC
+
+Clean worktree @ 5657c983, `SLOT16_GDS=<gf180_cm_slot16 0033b25>/final/gds/slot_16.gds`, `p3prims.py fetch;
+p3slotroute.py <g2-slot 6d458b1e> route / supplies / check / report`: routing succeeds on attempt 1; rebuilt
+`macros/slot_16/layout/slot_16.gds` = committed (flat per-layer XOR none). KLayout DRC 0; KLayout LVS match, 39 ports
+(joined: s16_an_0_vcm = s16_an_1_vref by the sheet's 0 V source, vss_3v3 = vss_5v0 by the substrate; deck run with
+check_ports=false plus port_check, documented in SLOT_16.md); negative fails; Magic DRC 0; netgen match; lu_check
+--per-well ok in every well, substrate LU.3 10.52 um; the seven Metal2 stubs overlap the input pad pins; Metal5 trunks
+vdd_5v0 / vss_5v0 / vdd_3v3, short vss_3v3. 10a65e41 / b97ef54d: docs and docstrings only; retired
+klayout/slot_16.gds removed (one slot_16.gds outside handoff/). **ACCEPTED as baseline.** Contains s2d_slot 150 x 140
+(l2-input-pad d062c2ed); re-route follows the compacted s2d_slot (112 x 133, confirmed by l2-slot). Merge held with
+the s2d group (g2-input-pad, g2-slot, l2-input-pad).
