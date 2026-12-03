@@ -22,14 +22,24 @@ again at 160eb85). Running log: branch `sudel_buecher`, `sudelbuecher/logs/migra
      cell fits the input pad's 37 um strip.
 
    Details are in `PRIMITIVES.md`, "Sizes and where they come from". The schematic sessions should back-annotate.
-3. **Tools.** Until 17:10 UTC the container could not run the PDK decks, because its setup had lost its apt step.
+3. **Gate lines** (owner re-layout task, `docs/launch/PRIMITIVE_RELAYOUT_TASK.md`, 2026-12-03). Nine cells are
+   now built by `scripts/primitives/nmos/line_array.py`: devices that share a gate net sit on one poly line through
+   their COMP islands. Devices, W, L and total nf are unchanged, with two departures:
+   - **End dummies:** a dummy on a gate line takes that line's gate net (D = S = `vss`), so in seven cells its gate
+     is no longer `vss` or the old bias net, and its W follows the island width. Before / after per cell:
+     `macros/nmos_primitives/verification/RELAYOUT.md`. I offered the coordinator dummies on their own poly
+     segment (G = `vss`) if that is wanted.
+   - **`nfold_rb_slot`:** rearranged as asked ("where is this in the schematics?"): F on one line, BNC on a second
+     line, and the end dummies DFLD (on no sheet) removed.
+4. **Tools.** Until 17:10 UTC the container could not run the PDK decks, because its setup had lost its apt step.
    The checks of that period are Python ports, kept in `scripts/primitives/nmos/ports/`. Since
    `scripts/env/repair_setup.sh` (from `migration`) ran, every primitive is checked with the PDK decks and with
    Magic and netgen.
 
 ## Acceptance checks (task file `docs/launch/L1_primitives_TASK.md`)
 
-One command for all of it:
+One command for all of it (the negative LVS test per cell, `verification/<name>/negative/result.txt`, is part of
+it since the re-layout):
 `export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; python3 scripts/primitives/nmos/run_nmos.py all`.
 Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_primitives/verification/<name>/`.
 
@@ -37,29 +47,30 @@ Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_pri
 | --- | --- | --- | --- | --- | --- | --- |
 | `nmirror_tree_slot` | 164.92 x 11.63 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_tree_pad` | 60.16 x 29.18 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `oa_npair_slot` | 93.38 x 12.43 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `oa_triode_slot` | 113.62 x 7.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `oa_npair_slot` (gate lines) | 66.74 x 25.46 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `oa_triode_slot` (gate lines) | 13.20 x 24.16 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_d2s_pad` | 59.38 x 27.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `ncasc_d2s_pad` | 42.92 x 16.73 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nmirror_rb_slot` | 79.78 x 8.63 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nmirror_bd_slot` | 71.02 x 8.03 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nfold_rb_slot` | 36.94 x 17.43 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `ncasc_d2s_pad` (gate lines) | 56.30 x 23.00 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_rb_slot` (gate lines) | 22.00 x 13.56 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_bd_slot` (gate lines) | 23.80 x 12.66 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nfold_rb_slot` (gate lines) | 47.38 x 27.02 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `oa_nsmall_slot` | 14.58 x 19.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsw_rb_slot` | 11.16 x 10.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_s2d_pad` | 63.10 x 39.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_s2d_narrow` | 42.58 x 65.18 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsink_s2d_el` | 34.78 x 93.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `ncasc_s2d_pad` | 23.24 x 22.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `ncasc_s2d_pad` (gate lines) | 47.38 x 21.00 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_tree_s2d_pad` | 32.20 x 26.63 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nsw_s2d_pad` | 29.18 x 13.93 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nen_s2d_pad` | 32.18 x 16.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nab_d2s_pad` | 25.46 x 23.18 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nab_d2s_pad` (gate lines) | 35.86 x 19.90 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmisc_d2s_pad` | 60.30 x 26.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `bg_npair_slot` | 39.04 x 33.31 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `bg_npair_slot` (gate lines) | 37.20 x 18.24 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `bg_nsmall_slot` | 12.26 x 18.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 
 All of these are verified: they are read from the logs (`DRC RESULT: SUCCESS (0 violations)`,
-`Congratulations! Netlists match.`, `COUNT: 0`, `Circuits match uniquely`), not from exit codes. The LVS deck
+`Congratulations! Netlists match.`, `COUNT: 0`, and `Circuits match uniquely` in
+`verification/<name>/magic/<name>.magic.lvs/<name>.lvs.out`), not from exit codes. The LVS deck
 also rejects broken versions of `oa_npair_slot`: a Metal2 short, a cut gate and a missing via
 (`macros/nmos_primitives/verification/negative_pdk_lvs.txt`).
 
@@ -82,9 +93,9 @@ schematic sessions. What the layout contributes:
   variant: 17 fingers of 6 / 6 um with end dummies do not fit there at L 6 um. Opening the west and east ring
   sides brings it to 40.1 um.
 - **Replica bias at `g2-slot` `DEVICES.md` v3** (c3268af): `nmirror_rb_slot` (NI, NBP, SF) and `nfold_rb_slot`
-  (F, BNC) are redrawn; the switches and SKS are at L 1 um. The OTA mirror `nmirror_bd_slot` is unchanged.
-- **Slot height.** All slot primitives are 7.5 to 19.3 um high, inside the 33 um target. The two longest are
-  `nmirror_rb_slot` (139 um) and `nmirror_tree_slot` (138 um).
+  (F, BNC) are redrawn (and again as gate lines, 2026-12-03); the switches and SKS are at L 1 um. The OTA mirror `nmirror_bd_slot` is unchanged in v3.
+- **Slot height.** All slot primitives are at most 27.0 um high (`nfold_rb_slot`), inside the 33 um target. The
+  longest is `nmirror_tree_slot` (164.9 um); the gate-line cells are 13 to 67 um long.
 - **Not yet drawn:**
   - SB of the output pad: its bulk is `vsso`, so it belongs with the pad's output block, not in a `vss` ring;
 - **Input pad sinks.** In `nsink_s2d_pad` all five devices have odd finger counts, so no symmetric pattern centres
