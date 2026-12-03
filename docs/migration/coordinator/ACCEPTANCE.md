@@ -516,3 +516,18 @@ It is rebuilt with the fddad169 mirrors and the second-row PBCV cell (l2s_p_w12l
 
 Rerun note: in a clean worktree `p3block.py` fails with `ModuleNotFoundError: l1_checks` unless
 `relayout_prims.py fetch` runs first.
+
+## l2-slot: PBCV second contact row and blocks bias_tree_rb, vref_s2d_rb, bypass_rb, 2026-12-03 02:45 UTC
+
+`claude/l2-slot` @ 797633ce / 0b14d29f / b8d0bd3d, sheets from `claude/g2-slot` @ 11839d6e. Rerun in a clean
+worktree: `relayout_prims.py fetch; relayout_prims.py l2s_p_w12l1nf2; p3prims.py fetch; p3block.py <g2-slot checkout> <block> all`.
+Every row: KLayout DRC 0, LVS match, negative test fails, Magic DRC 0, netgen match, XOR 0 against the commit.
+
+| Cell / block | W x H um | Latch-up (lu_check) | Metal3 (owner: Metal1/2, Metal3 only where needed) |
+| --- | --- | --- | --- |
+| l2s_p_w12l1nf2 (PBCV, two tap contact rows) | 6.30 x 9.98 | LU.4 6.52 um, LU.7 5.6 % (was 2.8 %) | none |
+| bias_tree_rb | 40.3 x 29.52 | n-wells 19.4 % / 6.2 %, substrate 8.2 % | 24 um2 vs Metal2 74 um2: port stubs, crossings, pin jogs (per net in BLOCKS.md) |
+| vref_s2d_rb | 49.16 x 18.92 | substrate LU.3 1.97 um, LU.7 12.4 % | 19 um2 vs Metal2 24 um2: same reasons |
+| bypass_rb (capb_vref + capb_vcm, a242703) | 79.18 x 46.27 | no MOS, nothing to check | 7 shapes |
+
+**ACCEPTED**. bias_dist_pd is rebuilt next with the fddad169 mirrors and this PBCV.
