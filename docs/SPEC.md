@@ -29,23 +29,23 @@ Deck `macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSin
 
 | Parameter group | Quantity | Unit | Min | Typ | Max | Conditions (beyond the defaults) |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| dc_3v3_params | Gain |  | 1.99 | 2 | 2.01 | vdd 3.0,3.3; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
-| dc_3v3_params | Input offset (systematic) | mV | -1 | 0 | 1 | vdd 3.0,3.3; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
-| dc_3v3_params | Integral nonlinearity over u = +-0.35 V | mV |  |  | 2 | vdd 3.0,3.3; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
-| dc_3v3_params | Output common-mode error | mV | -30 |  | 30 | vdd 3.0,3.3; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
-| dc_3v3_params | Ring current | uA |  |  | 135 | vdd 3.0,3.3; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
-| dc_5v0_params | Gain |  | 1.99 | 2 | 2.01 | vdd 5.0,5.5; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
-| dc_5v0_params | Input offset (systematic) | mV | -1 | 0 | 1 | vdd 5.0,5.5; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
-| dc_5v0_params | Integral nonlinearity over u = +-0.35 V | mV |  |  | 2 | vdd 5.0,5.5; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
-| dc_5v0_params | Output common-mode error | mV | -30 |  | 30 | vdd 5.0,5.5; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
-| dc_5v0_params | Ring current (PROPOSED 135 uA x 5.0/3.3) | uA |  |  | 205 | vdd 5.0,5.5; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
-| dc_iref_params | Gain vs iref |  | 1.99 | 2 | 2.01 | i_ref 3e-06,4e-06,5e-06,6e-06,7e-06; vdd 3.3,5.0; corner_mos ss,typical,ff |
-| dc_iref_params | Input offset vs iref | mV | -1 | 0 | 1 | i_ref 3e-06,4e-06,5e-06,6e-06,7e-06; vdd 3.3,5.0; corner_mos ss,typical,ff |
-| dc_iref_params | Output CM error vs iref | mV | -30 |  | 30 | i_ref 3e-06,4e-06,5e-06,6e-06,7e-06; vdd 3.3,5.0; corner_mos ss,typical,ff |
-| window_3v3_params | Input range, low end (vref - 0.35 V) | V |  |  | 0.15 | v_ref 0.5; vdd 3.0,3.3; corner_mos ss,typical,ff; temp -40,27,125 |
-| window_3v3_params | Input range, high end (vref + 0.35 V) | V | 0.85 |  |  | v_ref 0.5; vdd 3.0,3.3; corner_mos ss,typical,ff; temp -40,27,125 |
-| window_5v0_params | Input range, low end (vref - 0.35 V) | V |  |  | 0.408 | v_ref 0.758; vdd 5.0,5.5; corner_mos ss,typical,ff; temp -40,27,125 |
-| window_5v0_params | Input range, high end (vref + 0.35 V) | V | 1.108 |  |  | v_ref 0.758; vdd 5.0,5.5; corner_mos ss,typical,ff; temp -40,27,125 |
+| dc_3v3_params | Gain |  | 1.99 | 2 | 2.01 | vdd 3.0,3.3; v_cm 1.12; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
+| dc_3v3_params | Input offset (systematic) | mV | -1 | 0 | 1 | vdd 3.0,3.3; v_cm 1.12; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
+| dc_3v3_params | Integral nonlinearity over u = +-0.35 V | mV |  |  | 2 | vdd 3.0,3.3; v_cm 1.12; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
+| dc_3v3_params | Output common-mode error | mV | -30 |  | 30 | vdd 3.0,3.3; v_cm 1.12; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
+| dc_3v3_params | Ring current | uA |  |  | 135 | vdd 3.0,3.3; v_cm 1.12; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
+| dc_5v0_params | Gain |  | 1.99 | 2 | 2.01 | vdd 5.0,5.5; v_cm 1.12; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
+| dc_5v0_params | Input offset (systematic) | mV | -1 | 0 | 1 | vdd 5.0,5.5; v_cm 1.12; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
+| dc_5v0_params | Integral nonlinearity over u = +-0.35 V | mV |  |  | 2 | vdd 5.0,5.5; v_cm 1.12; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
+| dc_5v0_params | Output common-mode error | mV | -30 |  | 30 | vdd 5.0,5.5; v_cm 1.12; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
+| dc_5v0_params | Ring current (PROPOSED 135 uA x 5.0/3.3) | uA |  |  | 205 | vdd 5.0,5.5; v_cm 1.12; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
+| dc_iref_params | Gain vs iref |  | 1.99 | 2 | 2.01 | i_ref 3e-06,4e-06,5e-06,6e-06,7e-06; vdd 3.3,5.0; v_cm 1.12; corner_mos ss,typical,ff |
+| dc_iref_params | Input offset vs iref | mV | -1 | 0 | 1 | i_ref 3e-06,4e-06,5e-06,6e-06,7e-06; vdd 3.3,5.0; v_cm 1.12; corner_mos ss,typical,ff |
+| dc_iref_params | Output CM error vs iref | mV | -30 |  | 30 | i_ref 3e-06,4e-06,5e-06,6e-06,7e-06; vdd 3.3,5.0; v_cm 1.12; corner_mos ss,typical,ff |
+| window_3v3_params | Input range, low end (vref - 0.35 V) | V |  |  | 0.15 | v_ref 0.5; v_cm 1.12; vdd 3.0,3.3; corner_mos ss,typical,ff; temp -40,27,125 |
+| window_3v3_params | Input range, high end (vref + 0.35 V) | V | 0.85 |  |  | v_ref 0.5; v_cm 1.12; vdd 3.0,3.3; corner_mos ss,typical,ff; temp -40,27,125 |
+| window_5v0_params | Input range, low end (vref - 0.35 V) | V |  |  | 0.408 | v_ref 0.758; v_cm 1.12; vdd 5.0,5.5; corner_mos ss,typical,ff; temp -40,27,125 |
+| window_5v0_params | Input range, high end (vref + 0.35 V) | V | 1.108 |  |  | v_ref 0.758; v_cm 1.12; vdd 5.0,5.5; corner_mos ss,typical,ff; temp -40,27,125 |
 | ac_params | Closed-loop -3 dB bandwidth | MHz | 1 |  |  | vdd 3.0,3.3,5.0,5.5; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
 | ac_params | Phase margin, differential (equivalent) | ° | 60 |  |  | vdd 3.0,3.3,5.0,5.5; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |
 | ac_params | Phase margin, common mode (equivalent) | ° | 55 |  |  | vdd 3.0,3.3,5.0,5.5; corner_mos typical,ff,ss,sf,fs; corner_r typical,ff,ss; temp -40,27,125 |

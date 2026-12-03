@@ -280,6 +280,8 @@ parameters:
         enumerate:
         - 3.0
         - 3.3
+      v_cm:
+        typical: 1.12
       corner_mos: &id002
         enumerate:
         - typical
@@ -371,6 +373,8 @@ parameters:
         enumerate:
         - 5.0
         - 5.5
+      v_cm:
+        typical: 1.12
       corner_mos: *id002
       corner_r: *id003
       temp: *id004
@@ -448,6 +452,8 @@ parameters:
         enumerate:
         - 3.3
         - 5.0
+      v_cm:
+        typical: 1.12
       corner_mos: &id005
         enumerate:
         - ss
@@ -551,6 +557,8 @@ parameters:
     conditions:
       v_ref:
         typical: 0.5
+      v_cm:
+        typical: 1.12
       vdd: *id006
       corner_mos: *id005
       temp: *id004
@@ -588,6 +596,8 @@ parameters:
     conditions:
       v_ref:
         typical: 0.758
+      v_cm:
+        typical: 1.12
       vdd: *id007
       corner_mos: *id005
       temp: *id004
