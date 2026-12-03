@@ -2,37 +2,38 @@
 
 The owner (2026-12-03): every layout cell above the primitives has a sheet of the same name and lives in
 `macros/<block>/layout/`. Blocks are built only from accepted primitives plus routing, by
-`scripts/l2_slot/p3block.py` with the router of `s16_core.py` (Metal1 to Metal3, 0.70 um grid). Rules:
-`PRIMITIVE_RELAYOUT.md` section 5 (stretto rules 1-9). The LVS reference is the block's sheet netlist at claude/g2-slot
-11839d6e, accepted with the dummies, written to `macros/<block>/netlist/lvs/<block>.cdl` / `.spice`.
+`scripts/l2_slot/p3block.py` with the router of `s16_core.py` (Metal1 to Metal3, 0.70 um grid; Metal2 preferred
+over Metal3 by cost, Metal2 pins reached on Metal2 where the cells' Metal2 leaves room). Rules: `PRIMITIVE_RELAYOUT.md`
+section 5. LVS reference: the block's sheet netlist at claude/g2-slot 11839d6e (accepted, with the dummies).
 
 Rerun (repository root, IIC-OSIC-TOOLS, `source .designinit`):
 
     python3 scripts/l2_slot/p3prims.py fetch                  # primitives at their accepted commits
     python3 scripts/l2_slot/p3block.py <checkout of claude/g2-slot 11839d6e> <block> all
+    python3 scripts/l2_slot/p3report.py                       # this file
+
+LU.7 (guideline, not coded) below 3 % appears in the large mirror wells, which have their cells' single-row rings
+(owner: "double guard ring may be excessive"); reaching 3 % there needs a second contact row or tap strips inside the
+arrays, not added. LU.3 / LU.4 (rules) hold in every block.
 
 ## bias_dist_pd
 
 | item | value |
 | --- | --- |
 | cell | `macros/bias_dist_pd/layout/bias_dist_pd.gds`, 180.24 x 32.1 um (5786 um2) |
-| LVS reference | `macros/bias_dist_pd/netlist/lvs/bias_dist_pd.cdl` (sheet at 11839d6e: 20 devices + DPOL / DPOR / DPBL / DPBR) |
+| LVS reference | `macros/bias_dist_pd/netlist/lvs/bias_dist_pd.spice` (sheet at 11839d6e), KLayout dialect `bias_dist_pd.cdl` (PDK converter) |
 | KLayout DRC (PDK deck) | 0 |
 | KLayout LVS | match |
 | negative LVS (MPO0 W doubled in the reference) | fails as expected |
 | Magic DRC / netgen | 0 / match |
 | primitives | `l2s_p_w12l1nf2` (b7ad4fa8), `l2s_p_w1l1` (b7ad4fa8), `l2s_p_w4l1` (b7ad4fa8), `l2s_tsn` (b7ad4fa8), `pmos_dist_bg_cascodes` (f1a75251), `pmos_dist_bg_mirror` (f1a75251), `pmos_dist_oa_mirror` (f1a75251), `pmos_oa_cascodes` (f1a75251) |
 | routing metal | Metal1 29 um2, Metal2 227 um2, Metal3 53 um2 |
-| renders | `macros/bias_dist_pd/layout/render/bias_dist_pd.png` (whole, block ports labelled), `bias_dist_pd_detail.png` (switches and select, 140..180 um) |
+| renders | `macros/bias_dist_pd/layout/render/bias_dist_pd.png` (whole, block ports labelled), `bias_dist_pd_detail.png` |
 
-Floorplan: one row of 25.1 um cells: OA mirror, OA cascodes, BG cascodes, BG mirror (mirrored so that its cb pins
-face the cascodes), then the single transistors in two abutted columns (PBCV, PS0, PS1 | PS2, TSP, SPU, TSN). The
-cells are 2.1 um (three tracks) apart, with 3.5 um margins; the ports are on the bottom edge.
+One row of 25.1 um cells: OA mirror, OA cascodes, BG cascodes, BG mirror (mirrored so that its cb pins face the cascodes), then the single transistors in two abutted columns (PBCV, PS0, PS1 | PS2, TSP, SPU, TSN).
 
-Metal3 (owner: bias routing in Metal1 / Metal2, Metal3 only where needed). The router prefers Metal2 (cost 1 / 1.6)
-over Metal3 (4 / 4); Metal2 pins are reached on Metal2 where the cells' own Metal2 leaves room. Metal3 is used for
-the port stubs on the bottom edge (one per port, 15) and for short crossings and pin jogs where a cell's Metal2
-blocks the pin. Per net, in um2: vpcl 4.67, d1 3.93, d2 3.28, cbv 3.25, selbg 3.24, d0 3.04, cb1 2.96, vdd 2.85, cb2 2.76, vpc_bg 2.34, co1 2.24, ivcm 1.91, cb0 1.85, iout0 1.83, co2 1.65, en1_b 1.59, en2_b 1.59, selbg_b 1.38, co0 1.26, vpg_bg 1.15, en0_b 0.75, iout1 0.71, vpg_oa 0.71, vpc_oa 0.69, iout2 0.65, vss 0.41.
+Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
+vpcl 4.67, d1 3.93, d2 3.28, cbv 3.25, selbg 3.24, d0 3.04, cb1 2.96, vdd 2.85, cb2 2.76, vpc_bg 2.34, co1 2.24, ivcm 1.91, cb0 1.85, iout0 1.83, co2 1.65, en1_b 1.59, en2_b 1.59, selbg_b 1.38, co0 1.26, vpg_bg 1.15, en0_b 0.75, iout1 0.71, vpg_oa 0.71, vpc_oa 0.69, iout2 0.65, vss 0.41.
 
 Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 
@@ -50,7 +51,40 @@ Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
 | n-well 10 (113.1, 4.4; 5.2 x 23.4 um) | LU.4 | 2.01 (ok) | 14.5 % (ok) |
 | substrate | LU.3 | 1.52 (ok) | 19.4 % (ok) |
 
-LU.3 / LU.4 hold everywhere. LU.7 (guideline, not coded) is under 3 % in the two mirror wells (OA 2.2 %, BG 2.9 %)
-and PBCV's well (2.8 %). Each of these wells has its cell's single-row ring (owner: "double guard ring may be
-excessive"). Reaching 3 % would need a second contact row or extra tap strips inside the arrays; I have not added
-them. For the coordinator / owner.
+## bg_core_pd
+
+| item | value |
+| --- | --- |
+| cell | `macros/bg_core_pd/layout/bg_core_pd.gds`, 116.2 x 59.7 um (6937 um2) |
+| LVS reference | `macros/bg_core_pd/netlist/lvs/bg_core_pd.spice` (sheet at 11839d6e), KLayout dialect `bg_core_pd.cdl` (PDK converter) |
+| KLayout DRC (PDK deck) | 0 |
+| KLayout LVS | match |
+| negative LVS (MPB W doubled in the reference) | fails as expected |
+| Magic DRC / netgen | 0 / match |
+| primitives | `bg_npair_slot` (89ed17e7), `bg_res` (a242703), `l2s_n_w0p5l2` (b7ad4fa8), `l2s_n_w10l1` (b7ad4fa8), `l2s_n_w1l1` (b7ad4fa8), `l2s_p_w1l1` (b7ad4fa8), `l2s_su_bg` (b7ad4fa8), `pmos_bg_cascodes` (f1a75251), `pmos_bg_mirror` (f1a75251), `pnp8` (a242703) |
+| routing metal | Metal1 5 um2, Metal2 251 um2, Metal3 41 um2 |
+| renders | `macros/bg_core_pd/layout/render/bg_core_pd.png` (whole, block ports labelled), `bg_core_pd_detail.png` |
+
+Bottom row bg_res (its vpg / eb pins on the bottom edge, the others facing up); second row pnp8, bg_npair_slot, pmos_bg_mirror, pmos_bg_cascodes and a column MS2 / SKS / MS3 / SPG; l2s_su_bg in a third row. Nets cross bg_res on Metal2 (the resistor uses Metal1 only).
+
+Metal3 per net (um2; port stubs on the bottom edge, crossings, pin jogs where a cell's Metal2 blocks the pin):
+vpg 7.43, vss 5.36, g 5.35, ea 4.04, eb 3.4, vpc 2.81, ks 2.76, cb 2.05, ca 1.98, vdd 1.78, e2 1.69, en 1.32, en_b 1.12, ms1m 0.18.
+
+Latch-up (`lu_check.py --per-well`, design manual 14.3.1, MV limits):
+
+| region | rule | max distance to its tap (um; MV <= 15) | LU.7 tap contacts / gate area (>= 3 %) |
+| --- | --- | --- | --- |
+| n-well 1 (4.9, 26.5; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| n-well 2 (13.6, 26.5; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| n-well 3 (22.3, 26.5; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| n-well 4 (100.3, 24.5; 5.2 x 16.5 um) | LU.4 | 2.01 (ok) | 16.1 % (ok) |
+| n-well 5 (4.9, 35.2; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| n-well 6 (13.6, 35.2; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| n-well 7 (22.3, 35.2; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| n-well 8 (73.3, 24.5; 23.3 x 22.1 um) | LU.4 | 9.80 (ok) | 3.8 % (ok) |
+| n-well 9 (109.4, 44.1; 3.1 x 2.6 um) | LU.4 | 1.52 (ok) | 19.4 % (ok) |
+| n-well 10 (4.9, 43.9; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| n-well 11 (13.6, 43.9; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| n-well 12 (22.3, 43.9; 6.8 x 6.8 um) | LU.4 | 0.32 (ok) | - |
+| n-well 13 (34.9, 50.5; 65.6 x 3.6 um) | LU.4 | 1.28 (ok) | 60.1 % (ok) |
+| substrate | LU.3 | 6.05 (ok) | 24.2 % (ok) |

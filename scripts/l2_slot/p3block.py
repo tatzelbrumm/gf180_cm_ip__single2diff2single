@@ -78,6 +78,34 @@ block("bias_dist_pd", "macros/bias_dist_pd/netlist/source/bias_dist_pd.spice", "
 }, detail=(140.0, 0.0, 180.24, 32.1))
 
 
+# bg_core_pd: the bandgap core (s16_bg retired; the sheet's own cell). Bottom row: bg_res (its vpg / eb pins on the
+# bottom edge, the others facing up). Second row: pnp8, bg_npair_slot (l2s_su_bg above it), pmos_bg_mirror,
+# pmos_bg_cascodes, a column of MS2 / SKS / MS3 / SPG; l2s_su_bg (67.3 um) in a third row above them. 2.1 um between cells, 3.5 um margins, ports on the bottom edge.
+_ya = 3.5
+_yb = _ya + 18.08 + _G
+_xp = _G
+_xn = _xp + 29.84 + _G
+_xm = _xn + 36.28 + _G
+_xk = _xm + 24.96 + _G
+_xs = _xk + 6.94 + _G
+block("bg_core_pd", "macros/bg_core_pd/netlist/source/bg_core_pd.spice", "bg_core_pd",
+      round(_G + 112.0 + _G, 2), round(_yb + 23.84 + _G + 6.58 + 3.5, 2), [
+    ("R", "bg_res", _G, _ya, None, dict(ea="ea", eb="eb", e2="e2", vpc="vpc", vpg="vpg", vssr="vss", sub="vss")),
+    ("Q", "pnp8", _xp, _yb, None, dict(ea="ea", e2="e2", vss="vss")),
+    ("N", "bg_npair_slot", _xn, _yb, None, dict(g="g", vpc="vpc", ea="ea", eb="eb", vss="vss")),
+    ("S1", "l2s_su_bg", _xn, _yb + 23.84 + _G, None, dict(en_b="en_b", ms1m="ms1m", ks="ks", vdd="vdd")),
+    ("M", "pmos_bg_mirror", _xm, _yb, None, dict(vpg_bg="vpg", ca="ca", cb="cb", vdd="vdd")),
+    ("K", "pmos_bg_cascodes", _xk, _yb, None, dict(cb="cb", ca="ca", vpg_bg="vpg", g="g", vpc_bg="vpc", vdd="vdd")),
+    ("MS2", "l2s_n_w10l1", _xs, _yb, None, dict(d="ks", g="g", s="vss", vss="vss")),
+    ("SKS", "l2s_n_w1l1", _xs, _yb + 12.68, None, dict(d="ks", g="en_b", s="vss", vss="vss")),
+    ("MS3", "l2s_n_w0p5l2", _xs, _yb + 12.68 + 3.68, None, dict(d="vpg", g="ks", s="vss", vss="vss")),
+    ("SPG", "l2s_p_w1l1", _xs, _yb + 12.68 + 3.68 + 3.18, None, dict(d="vpg", g="en", s="vdd", vdd="vdd")),
+], {
+    "vss": ("bottom", 2, 50), "vpc": ("bottom", 10, 50), "vpg": ("bottom", 50, 70), "en_b": ("bottom", 60, 116),
+    "en": ("bottom", 90, 116), "vdd": ("bottom", 70, 116),
+}, detail=(70.0, 20.0, 116.2, 59.7))
+
+
 # ---- reference netlists from the sheet ------------------------------------------------------------------------------
 def sheet_subckt(sheets, blk):
     sys.path.insert(0, os.path.join(sheets, "scripts", "g2slot"))
@@ -106,7 +134,7 @@ def write_refs(sheets, blk, d):
         elif "cap" in model:
             kv = f"c_width={fmt_um(p['c_width'])} c_length={fmt_um(p['c_length'])}"
         else:
-            kv = " ".join(f"{k}={v}" for k, v in p.items())
+            kv = " ".join(f"{k}={int(v) if isinstance(v, float) and v.is_integer() else v}" for k, v in p.items())
         cards.append((base, nodes, model, kv))
     hdr = f"* {name}: block reference from its sheet ({blk['netlist']} at {rev}), written by scripts/l2_slot/p3block.py"
     os.makedirs(d, exist_ok=True)
@@ -116,14 +144,19 @@ def write_refs(sheets, blk, d):
         with open(f, "w") as fh:
             fh.write(f"{hdr}\n.subckt {name} {' '.join(sub['ports'])}\n")
             for base, nodes, model, kv in cards:
-                c = (pre if "fet" in model else ("R" if "ppolyf" in model and kind == "cdl" else "X")) + base
+                c = (pre if "fet" in model else "X") + base     # resistors, capacitors, PNPs as X cards (as passives)
                 fh.write(f"{c} {' '.join(nodes)} {model} {kv}\n")
             fh.write(".ends\n")
         out[kind] = f
+    # KLayout's reference: the SPICE (X cards, xschem dialect) through the PDK's converter, as passives' checks do
+    # (resistors and PNPs are only read as devices in KLayout's dialect)
+    conv = os.path.join(os.environ.get("PDK_ROOT", "/foss/pdks"), os.environ.get("PDK", "gf180mcuD"), "libs.tech",
+                        "klayout", "tech", "lvs", "gf180_xschem_klayout_spice_convert.py")
+    subprocess.run([sys.executable, conv, "-o", out["cdl"], out["spice"]], check=True, capture_output=True)
     # negative: the first MOS device's W doubled must make LVS fail
     neg = os.path.join(d, f"{name}_negative.cdl")
     txt = open(out["cdl"]).read()
-    m = re.search(r"^(M\S+ .* W=)([0-9.e+-]+)u", txt, re.M)
+    m = re.search(r"^([MX]\S+ .*fet\S* .*?W=)([0-9.e+-]+)(u|e-6)", txt, re.M | re.I)
     with open(neg, "w") as fh:
         fh.write(txt[:m.start(2)] + f"{float(m.group(2)) * 2:g}" + txt[m.end(2):])
     out["neg"], out["neg_dev"] = neg, m.group(1).split()[0]
