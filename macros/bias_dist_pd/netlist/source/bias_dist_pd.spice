@@ -42,8 +42,6 @@ XDPO0 vdd vpg_oa vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
 XDPO1 vdd vpg_oa vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
 XDPO2 vdd vpg_oa vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
 XDPO3 vdd vpg_oa vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
-XDPO4 vdd vpg_oa vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
-XDPO5 vdd vpg_oa vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
 XDPB0 vdd vpg_bg vdd vdd pfet_06v0 W={wbo/4} L={lbo} nf=1
 XDPB1 vdd vpg_bg vdd vdd pfet_06v0 W={wbo/4} L={lbo} nf=1
 XDPB2 vdd vpg_bg vdd vdd pfet_06v0 W={wbo/4} L={lbo} nf=1

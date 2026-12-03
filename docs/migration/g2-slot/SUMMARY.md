@@ -326,21 +326,28 @@ IHP style (outline, pin stubs; `make_syms.py`). These are starting points for ma
 
 ## 11. Layout dummies on the sheets (owner decision 4, 2026-12-03)
 
-List: `S16_CORE_PARTITION.md` section 4 (`claude/l2-slot` @ e8299413). Gate-line end dummies take the gate net (owner).
-Added by `scripts/g2slot/add_dummies.py` to the sheet as it was (a dashed frame "[D] layout dummies" in free space,
-nothing else redrawn) and to the source netlist. Sheet vs source: 0 mismatches each; xschem netlist before / after in
-`results/dummies/` (`netlist_diff.txt`: added lines only).
+Lists: `S16_CORE_PARTITION.md` section 4 (`claude/l2-slot` @ e8299413) and, as the coordinator added, l2-slot's
+`BACKANNOTATION.md` (resistor stripes) and l1-nmos-arrays' rebuilt `bg_npair_slot`. Goal: each cell's LVS reference
+is the sheet alone. Gate-line end dummies take the gate net (owner); PMOS rules from l1-pmos-arrays via the
+coordinator (continuous gate bar). Added by `scripts/g2slot/add_dummies.py` to each sheet as it was (a dashed frame
+"[D] layout dummies" in free space, nothing else redrawn) and to the source netlist. Sheet vs source 0 mismatches
+each; xschem netlists before / after in `results/dummies/` (`netlist_diff.txt`: 27 added lines, none removed).
 
-| sheet | dummies | connection |
-| --- | --- | --- |
-| `oa_core_pd` | DMP0..3 pfet 4/4 (P0 / P2 / P8 mirror row ends, 2 rows x 2) | D = S = B = vdd, G = vpg |
-| `oa_core_pd` | DP0 pfet 4/4 (P0's partner finger; continuous gate bar, l1-pmos-arrays via the coordinator) | D = G = S = vpg, B = vdd |
-| `oa_core_pd` | DN0, DN1 nfet W 5 L 2 (M10 / M11 row ends) | D = S = vres, G = vnc, B = vss |
-| `oa_core_pd` | DT0, DT1 nfet W 1 L 17.5 (MCS / MCL row ends) | D = G = S = vbr, B = vss |
-| `bias_dist_pd` | DPO0..5 pfet 4/4 (PO0..2 array, 3 rows x 2) | D = S = B = vdd, G = vpg_oa |
-| `bias_dist_pd` | DPB0..3 pfet 6/4 (PB0..2 / PBV array, 2 rows x 2; the PB finger is 6 um) | D = S = B = vdd, G = vpg_bg |
+| sheet | dummies | connection | source of the count |
+| --- | --- | --- | --- |
+| `oa_core_pd` | DMP0..3 pfet 4/4 (P0 / P2 / P8 mirror row ends) | D = S = B = vdd, G = vpg | `pmos_oa_core_mirror`, 2 rows (plan) |
+| `oa_core_pd` | DP0 pfet 4/4 (P0's partner finger) | D = G = S = vpg, B = vdd | continuous gate bar |
+| `oa_core_pd` | DN0, DN1 nfet W 5 L 2 (M10 / M11 row ends) | D = S = vres, G = vnc, B = vss | `oa_npair_slot` |
+| `oa_core_pd` | DT0, DT1 nfet W 1 L 17.5 (MCS / MCL row ends) | D = G = S = vbr, B = vss | `oa_triode_slot` |
+| `bias_dist_pd` | DPO0..3 pfet 4/4 (PO0..2 array ends) | D = S = B = vdd, G = vpg_oa | `pmos_dist_oa_mirror`, 15 columns x 2 rows (plan) |
+| `bias_dist_pd` | DPB0..3 pfet 6/4 (PB0..2 / PBV array ends; 6 um fingers) | D = S = B = vdd, G = vpg_bg | `pmos_dist_bg_mirror`, 4 columns x 2 rows (plan) |
+| `bg_core_pd` | DNP0, DNP1 nfet W 5 L 10 (NA / NB pair end fingers) | D = S = B = vss, G = g | `bg_npair_slot` (claude/l1-nmos-arrays 2b1982e1: W 10 in all) |
+| `bg_core_pd` | DR0..3 ppolyf_u_1k_6p0 1 x 7.90 um (bg_res dummy stripes) | all terminals vss | `bg_res` (4 stripes on sub) |
+| `vcm_rb` | DRV0..3 ppolyf_u_1k_6p0 1 x 7.90 um (l2s_rvcm dummy stripes) | all terminals vss | `l2s_rvcm` (4 stripes on sub) |
 
-Not added: the F row ends of `vref_s2d_rb` (DFLD; the owner removed them). Assumptions to confirm when the arrays
-are drawn: the row counts (2 / 3 / 2, from section 7's proposals) and the PB dummies' W 6 (the table says 4 / 4).
-Testbenches after the change: round trip gain 0.997; mode windows within 0.5 mV of before.
-P8C is unchanged: the coordinator withdrew the 5 x 1.6 um remark; P8C is a single transistor W 8 L 1 nf 2, as on the sheet.
+Not added: the F row ends of `vref_s2d_rb` (DFLD; removed by the owner). Pending: the PA / PB end dummies on
+`bg_core_pd`, from l1-pmos-arrays' new `pmos_bg_mirror` (not committed yet); the PMOS counts above are l1-pmos-arrays'
+plan and are checked against its netlists when its cells are committed.
+Testbenches after the change: round trip gain 0.997; mode and power-up windows within 0.5 mV / 0.01 uA of before.
+P8C is unchanged: the coordinator withdrew the 5 x 1.6 um remark; P8C is l2-slot's single transistor `l2s_p_w8l1nf2`
+(W 8 L 1 nf 2), as on the sheet.

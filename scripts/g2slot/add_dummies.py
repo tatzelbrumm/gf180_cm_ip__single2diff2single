@@ -52,12 +52,29 @@ SPEC = {
         sch="macros/bias_dist_pd/schematic/xschem/bias_dist_pd.sch",
         src="macros/bias_dist_pd/netlist/source/bias_dist_pd.spice",
         frame=None, title="[D] layout dummies (owner 2026-12-03, S16_CORE_PARTITION section 4)",
-        sub=["DPO0..5: PO0..2 array row ends (3 rows, 2 per row), 4 / 4 um, gate on vpg_oa",
-             "DPB0..3: PB0..2 / PBV array row ends (2 rows, 2 per row), 6 / 4 um (the PB finger), gate on vpg_bg"],
+        sub=["DPO0..3: PO0..2 array row ends (pmos_dist_oa_mirror, 15 columns x 2 rows), 4 / 4 um, gate on vpg_oa",
+             "DPB0..3: PB0..2 / PBV array row ends (pmos_dist_bg_mirror, 4 columns x 2 rows), 6 / 4 um (the PB finger), gate on vpg_bg"],
         rows=[("pmos_rail", None, None, 120, [
-                  (f"DPO{i}", "4u", "4u", 1, "vdd", "vpg_oa", "vdd", "vdd", "{wpu}", "{lpm}") for i in range(6)]),
+                  (f"DPO{i}", "4u", "4u", 1, "vdd", "vpg_oa", "vdd", "vdd", "{wpu}", "{lpm}") for i in range(4)]),
               ("pmos_rail", None, None, 120, [
                   (f"DPB{i}", "6u", "4u", 1, "vdd", "vpg_bg", "vdd", "vdd", "{wbo/4}", "{lbo}") for i in range(4)])]),
+    "bg_core_pd": dict(
+        sch="macros/bg_core_pd/schematic/xschem/bg_core_pd.sch",
+        src="macros/bg_core_pd/netlist/source/bg_core_pd.spice",
+        frame=None, title="[D] layout dummies (owner 2026-12-03; l2-slot BACKANNOTATION.md, l1-nmos-arrays bg_npair_slot)",
+        sub=["DNP0, DNP1: NA / NB pair end fingers (bg_npair_slot), W 5 L 10, gate on g, D = S = B = vss",
+             "DR0..3: bg_res dummy stripes, ppolyf_u_1k_6p0 1 x 7.90 um, all terminals on vss. PA / PB end dummies: when pmos_bg_mirror is redrawn"],
+        rows=[("nmos_rail", None, None, 120, [
+                  (f"DNP{i}", "5u", "10u", 1, "vss", "g", "vss", "vss", "{wn/2}", "{lnp}") for i in range(2)]),
+              ("res_rail", None, None, 120, [
+                  (f"DR{i}", "1e-6", "7.9e-6", 1, "vss", None, "vss", "vss", "{rw}", "7.9u") for i in range(4)])]),
+    "vcm_rb": dict(
+        sch="macros/pad_ref_rb/schematic/xschem/vcm_rb.sch",
+        src="macros/pad_ref_rb/netlist/source/pad_ref_rb.spice",
+        frame=None, title="[D] layout dummies (owner 2026-12-03; l2-slot BACKANNOTATION.md)",
+        sub=["DRV0..3: l2s_rvcm dummy stripes, ppolyf_u_1k_6p0 1 x 7.90 um, all terminals on vss"],
+        rows=[("res_rail", None, None, 120, [
+                  (f"DRV{i}", "1e-6", "7.9e-6", 1, "vss", None, "vss", "vss", "1u", "7.9u") for i in range(4)])]),
 }
 
 
@@ -66,6 +83,9 @@ def _extent(path):
     for l in open(path):
         if l.startswith("N "):
             a = l.split(); xs_ += [float(a[1]), float(a[3])]; ys_ += [float(a[2]), float(a[4])]
+        elif l.startswith("P "):        # frames drawn on the sheet
+            v = [float(t) for t in l.split("{")[0].split()[3:]]
+            xs_ += v[0::2]; ys_ += v[1::2]
         elif l.startswith("C {") and "title.sym" not in l:
             m = re.match(r"C \{[^}]*\} ([-\d.]+) ([-\d.]+)", l)
             xs_.append(float(m.group(1))); ys_.append(float(m.group(2)))
@@ -82,6 +102,10 @@ class Out:
     def lab(self, x, y, net, flip):
         self.n += 1
         self.L.append(f"C {{devices/lab_pin.sym}} {x:g} {y:g} 0 {flip} {{name=ld{self.n}\nsig_type=std_logic\nlab={net}}}")
+
+    def res(self, d, x, y):
+        self.L.append(f"C {{symbols/ppolyf_u_1k_6p0.sym}} {x:g} {y:g} 0 0 {{name={d[0]}\nW={d[1]}\nL={d[2]}\n"
+                      "model=ppolyf_u_1k_6p0\nspiceprefix=X\nm=1}")
 
     def mos(self, d, x, y):
         name, W, L, nf, D, G, S, B = d[:8]
@@ -103,6 +127,29 @@ def draw_rows(o, rows):
             o.w(xs_[0] - 40, y + 60, xs_[-1] - 20, y + 60, gate)   # gate bus
             o.lab(xs_[0] - 20, y - 60, rail, 0)
             o.lab(xs_[0] - 40, y + 60, gate, 0)
+        elif kind == "nmos_rail":        # D = S = B = rail, G = gate net; nfet: D (20,-30) top, B (20,0), S (20,30)
+            rail, gate = devs[0][4], devs[0][5]
+            xs_ = [x0 + pitch * i for i in range(len(devs))]
+            for d, x in zip(devs, xs_):
+                o.mos(d, x, y)
+                o.w(x + 20, y - 30, x + 20, y + 60, rail)          # rail stub through D, B and S
+                o.w(x - 20, y, x - 20, y - 60, gate)               # gate stub up to the gate bus
+            o.w(xs_[0] - 20, y + 60, xs_[-1] + 20, y + 60, rail)
+            o.w(xs_[0] - 40, y - 60, xs_[-1] - 20, y - 60, gate)
+            o.lab(xs_[0] - 20, y + 60, rail, 0)
+            o.lab(xs_[0] - 40, y - 60, gate, 0)
+        elif kind == "res_rail":         # all three terminals on one net; ppolyf: P (0,-30), M (0,30), B (-20,0)
+            net = devs[0][4]
+            xs_ = [x0 + pitch * i for i in range(len(devs))]
+            for d, x in zip(devs, xs_):
+                o.res(d, x, y)
+                o.w(x, y - 30, x, y - 60, net)
+                o.w(x, y + 30, x, y + 60, net)
+                o.w(x - 20, y, x - 20, y + 60, net)
+            o.w(xs_[0] - 20, y + 60, xs_[-1] + 40, y + 60, net)
+            o.w(xs_[0], y - 60, xs_[-1] + 40, y - 60, net)
+            o.w(xs_[-1] + 40, y - 60, xs_[-1] + 40, y + 60, net)
+            o.lab(xs_[0] - 20, y + 60, net, 0)
         elif kind == "pmos_off":         # P0's partner: G = S = B = vdd, D = vpg
             d = devs[0]; x = x0
             o.mos(d, x, y)
@@ -155,6 +202,9 @@ def add(cell):
     lines = ["* layout dummies (owner decision 4, 2026-12-03; S16_CORE_PARTITION.md section 4): gate-line end dummies on the gate net"]
     for kind, _, _, _, devs in rows:
         for name, W, L, nf, D, G, S, B, we, le in devs:
+            if kind == "res_rail":
+                lines.append(f"X{name} {D} {S} {B} ppolyf_u_1k_6p0 r_width={we} r_length={le}")
+                continue
             model = "pfet_06v0" if B == "vdd" else "nfet_06v0"
             lines.append(f"X{name} {D} {G} {S} {B} {model} W={we} L={le} nf={nf}")
     s = re.sub(rf"^\.ends {cell}\b", "\n".join(lines) + f"\n.ends {cell}", s, count=1, flags=re.M)

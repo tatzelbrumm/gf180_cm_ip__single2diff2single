@@ -13,9 +13,19 @@
 > XDPO1 vdd vpg_oa vdd vdd pfet_06v0 L=4u W=4u nf=1
 > XDPO2 vdd vpg_oa vdd vdd pfet_06v0 L=4u W=4u nf=1
 > XDPO3 vdd vpg_oa vdd vdd pfet_06v0 L=4u W=4u nf=1
-> XDPO4 vdd vpg_oa vdd vdd pfet_06v0 L=4u W=4u nf=1
-> XDPO5 vdd vpg_oa vdd vdd pfet_06v0 L=4u W=4u nf=1
 > XDPB0 vdd vpg_bg vdd vdd pfet_06v0 L=4u W=6u nf=1
 > XDPB1 vdd vpg_bg vdd vdd pfet_06v0 L=4u W=6u nf=1
 > XDPB2 vdd vpg_bg vdd vdd pfet_06v0 L=4u W=6u nf=1
 > XDPB3 vdd vpg_bg vdd vdd pfet_06v0 L=4u W=6u nf=1
+== bg_core_pd
+> XDNP0 vss g vss vss nfet_06v0 L=10u W=5u nf=1
+> XDNP1 vss g vss vss nfet_06v0 L=10u W=5u nf=1
+> XDR0 vss vss vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+> XDR1 vss vss vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+> XDR2 vss vss vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+> XDR3 vss vss vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+== vcm_rb
+> XDRV0 vss vss vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+> XDRV1 vss vss vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+> XDRV2 vss vss vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
+> XDRV3 vss vss vss ppolyf_u_1k_6p0 r_width=1e-6 r_length=7.9e-6
