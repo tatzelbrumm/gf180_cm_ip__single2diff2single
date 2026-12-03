@@ -10,6 +10,13 @@ Generator: `scripts/l2_slot/relayout_prims.py` (`fetch` first, then `<cell> ...`
 Checks per cell: KLayout DRC (PDK deck, 743 rules), KLayout LVS, a negative LVS test (two pin labels swapped, which
 must fail), Magic DRC and Magic + netgen LVS.
 
+**The owner, 2026-12-03:** `bg_nsmall_slot` probably needs to be laid out again by the stretto stage, and
+`pmos_slot_switches` and `oa_nsmall_slot` need to be rearranged by the stretto stage. Their final arrangement is
+therefore made when the block is assembled, together with their neighbours: taps, wells and diffusions are shared
+across cell boundaries there. What sections 1 and 2 show for these three is the starting point for that stage: the
+`bg_nsmall_slot` cell (section 1), the generic simple transistors and the group previews (section 2). It is not their
+final layout. See section 4.
+
 ## 1. Cells drawn again
 
 | Cell | Owner's remark | Before (um) | After (um) | Area | Ports | Negative test (swapped) | Renders |
@@ -85,6 +92,17 @@ change to `moscap.py`, the l1-passives generator, which the owner's remark did n
 
 ## 4. Not yet done
 
+- **Stretto stage** (block assembly, after the coordinator has accepted the L1 cells):
+  - `bg_nsmall_slot` (MS2, SKS, MS3 of `bg_core_pd`, in `s16_bg`): laid out again with its neighbours, from the
+    section 1 cell or from simple transistors. Its gate and source nets (`en_b`, `vss`) and its tap are shared with
+    the cells next to it.
+  - `oa_nsmall_slot` (MC10, MS2, SKS, MS3 of `oa_core_pd`): rearranged as simple transistors next to
+    `oa_npair_slot` / `oa_triode_slot`, sharing their `vss` tap strips.
+  - `pmos_slot_switches` (PS0..PS2, SVPG, SPG, TSP, SPU): rearranged as simple transistors in the wells of the PMOS
+    cells beside them. Under the repartition these devices sit on three sheets (`bias_dist_pd`, `oa_core_pd`,
+    `bg_core_pd`); where each group ends up follows the frame list once the owner has made decisions 1 and 2.
+  - P0C and P2C, broken out of `pmos_oa_cascodes` by l1-pmos-arrays (5f96ffe0): placed as simple transistors in the
+    same way.
 - `s16_core` / `s16_bg` are not rebuilt with these cells; that waits for the coordinator's acceptance of the L1 cells.
   `s16_bg` stays on hold (WIP 54c47b31).
 - The primitive frames on the sheets wait for the owner's decisions 1 and 2 (`S16_CORE_PARTITION.md` section 4).
