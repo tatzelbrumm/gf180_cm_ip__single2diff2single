@@ -809,7 +809,7 @@ supplies / check / report`: routed on attempt 1; rebuild = commit (XOR none); KL
 (joined pins as documented); negative fails; Magic DRC 0; netgen match; LU ok in every well (substrate LU.3 10.52 um);
 the seven pad stubs overlap the pad pins. **ACCEPTED.** Merge after g2-slot (its sheets 6d458b1e are the LVS reference).
 
-## l2-input-pad 4e2b7315 (deck on the split extracted model), 2026-12-03 09:40 UTC
+## l2-input-pad 4e2b7315 (deck on the split extracted model), 2026-12-03 09:20 UTC
 
 Model pexsplit = extracted pad part 76aaa1ec + extracted s2d_slot e28c3c62 as s2d_sys, plus 20 fF per output [I].
 Reported: full deck 76 pass / 7 fail / 0 error (sysbodytie 72 / 6 / 5). Differences: pd_3v3 rows Pass (converge in
@@ -818,3 +818,12 @@ on sysbodytie, limit about 3 sd); bandwidth -12.6..-12.9 % (min 1.665 MHz, limit
 Rerun in a clean worktree @ 4e2b7315: `split_pex_model.py 20 1` regenerates the committed model unchanged;
 `run_deck.py ... --model pexsplit -p ac_params pd_3v3_params -j 3`: both parameter files identical. **ACCEPTED, merged.**
 Open: input offset limit vs mismatch spread (owner question 4).
+
+## g2-slot 2289080c (slot benches on the split input pad), l2-slot 3f5dbfdc merged, 2026-12-03 09:35 UTC
+
+g2-slot, clean worktree @ 2289080c, `cd scripts/g2slot; G2_TIMEOUT=3000 G2_JOBS=4 python3 slot_modes.py 3.3 typical`
+(29 min): output identical to `docs/migration/g2-slot/results/slot_modes_split/slot_modes_3v3_split.txt` (14 / 14).
+**ACCEPTED, merged** (4a5fdd84). Not covered: crit3, ramp_glitch, devv (separate g2-slot report, accepted separately).
+
+l2-slot 3f5dbfdc (accepted 09:10, held for g2-slot): `git merge-tree` clean, **merged** (df8a385c).
+slot_16 on migration: `macros/slot_16/layout/slot_16.gds`, top cell slot_16.
