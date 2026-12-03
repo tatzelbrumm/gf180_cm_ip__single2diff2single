@@ -187,3 +187,24 @@ Session `g2-output-pad` of the gf180mcuD migration. Design branch `claude/g2-out
   xschemrc lacked the gf180_cm_io path (IS MISSING since the pad symbol moved), fixed; tb_dc on the drawn d2s_sys: pad
   1.000038 V, k 0.49997. 3a9bd7de. Reported to the coordinator with the XD2S port order and the downstream list
   (deck design_top, g2-slot top sheet, l2_output_pad scripts).
+- XPDH at L 30 (l2-output-pad floorplan): enabled pull-down 1.67 / 6.13 uA at 3.0 / 5.5 V tt, 0.95 .. 10.4 uA over
+  corners (sim_pdh.py); sim_split: only I(DVDD) moves, dead rows identical. d1f5c540, 3165a258 (accepted, migration 446c6090).
+- Owner 13:42 UTC: G7 ("Rule, for now."). Redid the split for G7 (26c2adcb): pad part Xpad XSPA XSPB XCMA XCMB XSA XSB,
+  check_split strictly 1:1. sim_split reproduced every G7 row only with sim_split_cut's 1 mOhm slot / pad links; as one
+  net the dead-slot 1k / 5.5 V operating point jumps from 78 uA to 7.0 mA (en_hvd / en_bd undriven in G7: two
+  solutions). G7 enable transient (43122820): split = unsplit within 0.1 mV as one net; the links moved the glitch 53 mV.
+- Owner ~14:10 UTC: back to option (c) (the harness turns slot 16's supplies off after reset / slot change, so the G7
+  rule cannot be met). One revert commit of the three G7 commits (4c951041); git diff 3165a258 -- macro: empty.
+- Enable transient on option (c) (f4c3f46e, accepted): within the deck limits, XPS removes the positive overshoot
+  (+1.8 vs +150.8 mV); a / ag both at DVDD before the edge, no charge-sharing step. One disable run stalled at the XPDH
+  mid node pdh: only cshunt 1 fF per node helped (trap, rshunt, abstol, cshunt 10 aF did not).
+- Delta-T (d628e643): ngspice 47 BSIM4 ignores instance dtemp (also at version 4.8), no instance temp. Method: flat
+  d2s_sys, per-MOS delvto / mulu0 fitted against the PDK device at .temp T + dT at its own bias (off / switch devices at
+  a standard bias), R / D / C exact dtemp; validated on uniform dT (I_Q within +3.1 uA, PM 0.1 deg). Pad vs slot -20 ..
+  +40 K: no effect beyond the method's I_Q uncertainty. My first run used threads with d2s_sim's global S.SRC (mixed
+  netlists): fixed with processes (340dc9ac); sim_enable_split got a lock (its committed results were clean).
+- g1-test-decks d2s_sys deck: new Fail Zout_1k 10.305 Ohm (ff / ss / 125 / 3.0). Reproduced exactly with the deck's ac
+  bench (sim_zout_split.py); XPS as 1 Ohm 9.314, XPDH no effect. XPS 40u nf 5 x 8u (l2-output-pad's d2s_pps): all 180
+  conditions within unsplit + 0.180 Ohm, max 9.514, CMRR min 87.6 dB; dead rows identical; enable +1.6 / -203.5 mV.
+  1ec72d79, d47d3fab. Reported.
+
