@@ -37,4 +37,15 @@ XTSP vpc_bg selbg_b vpcl vdd pfet_06v0 W=1u L=1u nf=1
 XSPU vpcl selbg vdd vdd pfet_06v0 W=1u L=1u nf=1
 XPBV cbv vpg_bg vdd vdd pfet_06v0 W={wbo} L={lbo} nf=4
 XPBCV ivcm vpc_bg cbv vdd pfet_06v0 W={wbc} L={lbc} nf=2
+* layout dummies (owner decision 4, 2026-12-03; S16_CORE_PARTITION.md section 4): gate-line end dummies on the gate net
+XDPO0 vdd vpg_oa vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
+XDPO1 vdd vpg_oa vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
+XDPO2 vdd vpg_oa vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
+XDPO3 vdd vpg_oa vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
+XDPO4 vdd vpg_oa vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
+XDPO5 vdd vpg_oa vdd vdd pfet_06v0 W={wpu} L={lpm} nf=1
+XDPB0 vdd vpg_bg vdd vdd pfet_06v0 W={wbo/4} L={lbo} nf=1
+XDPB1 vdd vpg_bg vdd vdd pfet_06v0 W={wbo/4} L={lbo} nf=1
+XDPB2 vdd vpg_bg vdd vdd pfet_06v0 W={wbo/4} L={lbo} nf=1
+XDPB3 vdd vpg_bg vdd vdd pfet_06v0 W={wbo/4} L={lbo} nf=1
 .ends bias_dist_pd
