@@ -144,3 +144,108 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
 - 14:41 coordinator: the plan changed again (circuits may move into the slot whole); proposal stopped. The
   line-parasitics stability run (`scripts/l2_output_pad/sim_partition_lines.py`) was killed before it gave results. The
   file is marked "stopped unfinished" (design branch `4ebc534`).
+
+## 2026-12-03 02:10-06:05: rebuild with the single-ring NMOS primitives and the new level-shifter polarity
+
+- 02:10 coordinator: NMOS primitives accepted (l1-nmos-arrays b38a9b66), rebuild open. Took them and `lu_check.py`
+  (l2-slot bf1f9e2e). 04:12 coordinator: migration 6b5bf901 holds the accepted 20604d0c. Merged migration (9ab83cb0);
+  NMOS primitives and generator taken exactly as on migration; derived cells regenerated (only `d2s_nmisc2` changed).
+- `nab_d2s_pad` single row (32.54 x 12.44, bus pitch 0.66 um): the router could not reach its bus ends (pass 0
+  failed l1 / l2 / a / vabn). Hand escapes at the east end under the PAD strap; Xtubs / Xpsw / Xnsb moved right
+  by whole grid steps; b and dabn hand-wired to the gate / replica stubs.
+- DRC on the first complete route: V1.2a (router vias on neighbouring grid points: redundant cuts removed), M2.1
+  slivers (escape pads off the router grid: put on it), M2.2a (supply drop landing pad 0.38 next to the pad's Metal2:
+  pad at wire width).
+- migration also brought g2-output-pad ae7d3e20 (level shifter polarity: output en_b, en_hv by XIEP / XIEN 8 / 4 um
+  nf 4). Implemented: shifter inputs swapped; XIEP as the third row of `d2s_lsp2`; XIEN as 4 x 1 um in `d2s_nmisc3`;
+  `d2s_psw3` without IEP.
+- Routing of the new polarity did not converge at first. The following did not help:
+  - XIEP as its own cell (`d2s_iep`) in EH: it sat on the bus ends of nmisc / tree, then in the EH right lane;
+  - a crossing for en_b at 293.5;
+  - the separate-terminal bridge taps.
+  Found and fixed on the way:
+  - a crossing's two taps had been separate router terminals; they are now one terminal (no redundant M1/M2 path
+    through the crossing windows);
+  - vabn: Metal3 crossing at y 229.5 straight from its nab stub;
+  - en_b: crossing at y 309.5 (317.5 is narrowed to 0.875 um by a base-cell Metal3 piece at x 74.6: M3.2a);
+  - ed_x, vbpc, vabp routed before en_b.
+  What made it converge: EH reordered, with nmisc3 above the tree, right under the shifter.
+- Same-net Metal2 pocket at Xtubs' vabp pin (corner-to-corner 0.10 x 0.24 um): post-route fill of the free pocket on
+  the 5 nm grid (a first version using the edge-pair box was off-grid and left slivers).
+- Final (design branch dd26b72b): DRC only DCF.1a 5, PL.8, M1.4, M2.4; antenna 0; conn 49 nets / 333 terminals clean;
+  Magic/netgen LVS match; lvs_equiv match (97 devices, 55 nets, no property errors); lu_block amplifier LU.3 12.78 /
+  LU.4 9.53 um, LU.7 9.1 / 5.9 %; pad cell's own driver 20.55 / 28.09 um (unchanged PDK structure); ESD contacts pass;
+  PDK cells same; edge check ok. Renders in macros/gf180mcu_IOPadDiff2Single/render/. PEX and the extracted decks
+  not rerun.
+
+## 2026-12-03 05:30-06:05: lu_check from migration, PEX decks on the rebuild
+
+- Coordinator: merge blocker. `scripts/l2_slot/lu_check.py` here was l2-slot bf1f9e2e; migration has 1e76e21b
+  (Latchup_MK diffusion falls under IO.1-IO.4).
+  - Merged migration 59960f6f (b91ae85e) and took migration's copy, unedited.
+  - lu_block.py leaves Latchup_MK out in its "where" list too and reports the area under it.
+  - Block LU.3 12.78 / LU.4 9.53 um; 4851 um2 of COMP under Latchup_MK (ec2bfa47).
+  - The coordinator merged into migration (6bc0bb6a); the layout dd26b72b was accepted.
+- PEX of dd26b72b: 277 MOS devices, DVSS and VSS separate pins.
+- First fail-safe run: case C I(DVDD) 462.8 uA against 534.6 on 2 Dec.
+  - Cause: 8 FLOATING Metal2 nodes, from the pad cell's 36/10 pin boxes at the core edge, made the operating point
+    singular; dynamic gmin, true gmin and source stepping all failed, and KCL at DVDD was off by 71.8 uA.
+  - Ruled out: node voltages equal to the schematic within 6 mV; per-device currents identical to the 2 Dec
+    extraction; DVSS / VSS are both grounded in the bench, so the split cannot change I(DVDD).
+  - The 2 Dec extraction predated the ring-widened pad and the ISOSUB separation.
+  - Fix: wrap_pex ties FLOATING nodes to ground through 1 TOhm (d709fde2). Case C: 534.63 uA, schematic 534.04.
+  - g1-pad-devices has since removed the boxes (36276de7, migration 60643a0c): regenerate wr4_4 at the next build.
+- Reruns with the fix:
+  - fail-safe: A, B inactive, C active, values of 2 Dec (B en_3v3 0.478 V, was 0.377);
+  - typical: as 2 Dec (BW 1.78 MHz at 5.5 V, was 1.88);
+  - stress: identical;
+  - I_Q: identical.
+  Design branch 82d06f94.
+
+## 2026-12-03 06:10-06:25: pad cell regenerated from the cleaned _w4_4
+
+- Coordinator: 82d06f94 accepted (migration 529e2f98). Merged migration (fast-forward to f98ce6c5, includes
+  g1-pad-devices 36276de7: the 8 orphan 36/10 boxes deleted from `_w4_4`).
+- `make_pad_wr.py 4 4`: new `gf180_cm_io__asig_out_wr4_4`; XOR against the previous pad 36/10 only (8 boxes), texts
+  identical (b7266033).
+- `check_all.sh`:
+  - rebuilt block XOR against dd26b72b over 35 layers: 36/10 only (8), texts identical, routing reproduced;
+  - DRC coverage only, antenna 0, conn clean, Magic/netgen LVS match;
+  - lvs_equiv match (97 devices, 55 nets); lu_block 12.78 / 9.53 um; ESD contacts pass; PDK cells same; edge ok.
+- PEX: 0 FLOATING nodes. Fail-safe unchanged (534.63 uA in C), no ties used. Design branch cfefa3e2.
+
+## 2026-12-03 11:18-11:52: output pad split proposal (owner: "for now, split the output pad")
+
+- Coordinator: cfefa3e2 accepted (migration 5b46acea); then the owner's decision: pad part on the standard 75 um
+  `gf180_cm_io__asig_out`, the rest a compact slot block; proposal first, no layout.
+- Merged migration ffecbeec. Rewrote `docs/migration/l2-output-pad/PARTITION_75UM.md` in the form of l2-input-pad's
+  SPLIT_PROPOSAL: pad part `gf180mcu_IOPadDiff2Single`, slot part `d2s_slot`, wrapper `d2s_sys`.
+- New `scripts/l2_output_pad/sim_split_cut.py`: the source netlist regrouped into the cuts G (6 pins), G+AB (7), and
+  G+AB with a pass switch XPS on the OP gates, the slot on its own gated supply nodes. Sections:
+  - equivalence: identical;
+  - pi lines 250 um / 1 mm / 2 mm: PM >= 74.0 deg;
+  - dead slot (5 V gated off, ring up, dead domain as 10k / 1k): G's disabled pad drives, 0.72 mA / 5.1 mA at
+    5.5 V, through XPCR's drain junction; G+AB 64 uA worst; G+AB + XPS 0, no back-power;
+  - short circuit: 34-117 mA, unchanged by the split;
+  - headroom: identical.
+- Proposed: G+AB + XPS, 7 pins: en_hvd vfb vabp a vcn2 b vabn at pad x 20..50.
+- Design branch 21abc351, reported to the coordinator. Results file copied here: `split_cut_tt.txt`.
+- The headroom sweep (0.01 V steps) timed out at d2s_sim's 180 s; rerun at 0.05 V steps with the timeout raised.
+
+## 2026-12-03 11:50-11:58: split proposal revision 2 (coordinator inputs read late)
+
+- Three coordinator messages (11:20 l2-slot box; 11:20 rulings: up to 7 nets, prefer no added devices, en_bd crosses
+  if needed, no keepers, risk 4 with options (a) rule / (b) weak pull-up; 11:41 Tim's Metal3 strip at the slot's west
+  edge) were read only after 21abc351 had been reported.
+- Added cut G7 to `sim_split_cut.py`: cut G with en_bd crossing, no added devices. Results:
+  - normal case exact;
+  - lines: PM 76.0 / 75.5 / 75.0 deg;
+  - dead slot: the disabled pad passes 2.9 mA sunk at 3.0 V, and 0.72 mA sourced / 5.43 mA sunk at 5.5 V. `b`
+    floats up with en_bd undriven, and `a` sags through XPCR's junction.
+- PARTITION_75UM.md revision 2:
+  - G7 proposed per the rulings, valid under (a);
+  - options (b) and (c) (= revision 1's G+AB + XPS) listed for the owner;
+  - d2s_slot 155 x 135 at (4.2, 2), else 155 x 145;
+  - pins at slot y = 162.355 - pad x;
+  - Metal3 strip rule; the output stage stays in the pad.
+- Design branch f256b36f, reported to the coordinator.

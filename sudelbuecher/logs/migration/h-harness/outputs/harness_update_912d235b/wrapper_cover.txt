@@ -1,0 +1,2 @@
+wrapper labels also in slot_16: 50; slot metal (same layer, datatype 0) under the wrapper's label point: 50/50
+without slot metal there: []

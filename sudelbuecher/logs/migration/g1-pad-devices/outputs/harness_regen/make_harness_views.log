@@ -1,0 +1,6 @@
+gds /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/harness/gf180_cm_io/gds/gf180_cm_io__asig_in.gds
+gds /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/harness/gf180_cm_io/gds/gf180_cm_io__asig_out.gds
+gds /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/harness/gf180_cm_io/gds/gf180_cm_io__asig_in_w4_4.gds
+gds /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/harness/gf180_cm_io/gds/gf180_cm_io__asig_out_w4_4.gds
+magic exit 0 ; error lines: []
+views in /home/user/gf180_cm_ip__single2diff2single/macros/gf180_cm_io/harness/gf180_cm_io ['gds', 'lef', 'mag', 'spice', 'verilog']

@@ -1,0 +1,30 @@
+label ana ana 37.475 309.605
+label ng0 ng0 5.125 209.515
+label ng1 ng1 6.025 209.515
+label ng2 ng2 6.925 209.515
+label ng3 ng3 7.845 209.515
+label ng4 ng4 67.165 209.515
+label ng5 ng5 68.085 209.515
+label ng6 ng6 68.985 209.515
+label ng7 ng7 69.885 209.515
+label pg0 pg0 17.77 209.515
+label pg1 pg1 20.805 209.515
+label pg2 pg2 24.83 209.515
+label pg3 pg3 29.6 209.515
+label pg4 pg4 45.4 209.515
+label pg5 pg5 50.17 209.515
+label pg6 pg6 54.195 209.515
+label pg7 pg7 57.24 209.515
+orphan pin box 36/10 deleted: x 5.965-6.345 y 348.705-349.850
+orphan pin box 36/10 deleted: x 10.330-10.710 y 348.705-349.850
+orphan pin box 36/10 deleted: x 70.860-71.240 y 348.705-349.850
+rail strap VDD: Metal2 x 0.75-1.95, y 254.0-317.0, 36 Via2 under 2 bands
+rail strap DVDD: Metal2 x 72.1-72.9, y 210.1-341.0, 70 Via2 under 4 bands
+rail strap DVSS: Metal2 x 73.3-74.1, y 230.0-348.39, 55 Via2 under 5 bands
+pruned unreferenced cell tree tie_poly_res
+pruned unreferenced cell tree comp018green_sigbuf_1
+pruned unreferenced cell tree comp018green_out_sigbuf_oe
+pruned unreferenced cell tree comp018green_out_sigbuf_a
+pruned unreferenced cell tree comp018green_out_predrv
+pruned unreferenced cell tree comp018green_inpath_cms_smt
+wrote /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/b976c713-34ee-5223-9687-be563f32c101/scratchpad/orphan/new/gf180_cm_io__asig_in.gds.gz top cells: ['gf180_cm_io__asig_in']

@@ -149,3 +149,40 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   gutted pads meet IO.1/IO.3 and IO.2/IO.4 for the output blocks; CDM block diode rings 1.95 um (IO.2/IO.4 recommend
   2 um). First version required one ring around all pieces and missed the per-stripe holes of asig_5p0; fixed.
   Note `docs/migration/g1-pad-devices/LATCHUP_PADS.md`, pushed `2dcde13`, reported.
+- 3 Dec 04:13 Coordinator: rename every cdm_right cell whose content differs from the default pad to `<name>_cdmr`
+  (l2-input-pad had listed four: top, base, comp018green_esd_cdm, comp018green_out_paddrv_4T_PMOS_GROUP). New
+  `scripts/rename_variant_cells.py` (bottom-up, own shapes/texts per layer + instances). First run flagged eight cells
+  because `str(CellInstArray)` carries the cell index ("#n"), which differs between files; compared transformation and
+  array instead. Then only top and base cell differ per pad; all PDK-named cells equal the default's and the PDK
+  library's. l2-input-pad's GDS: its `_cdmr` copies of the two PDK cells equal the PDK cells; its
+  `comp018green_out_paddrv_16T` keeps the PDK name but places `PMOS_GROUP_cdmr` (a collision). Renamed files
+  `layout/variants/cdm_right/<cell>_cdmr.gds.gz` (`outputs/cdmr_rename_*.txt`); flat XOR vs previous identical; four pads
+  in one layout each XOR-identical to their file, old names corrupt the default (`outputs/cdmr_combined_check.txt`); LVS
+  MATCH both modes, DRC PL.8 + DCF.1a (`outputs/cdmr_lvs_drc.txt`). A DRC temp-file `rm` with unguarded variables was
+  blocked by the safety check; temp GDS went to the scratchpad instead. Pushed `31a2a1c5`, reported.
+- 3 Dec 04:24 Coordinator: `31a2a1c5` accepted (migration `8e6ad16d`; its rerun: flat XOR 0 vs `0615202e`, combined-layout round trip XOR 0); l2-input-pad finding passed on. Standing by.
+- 3 Dec 05:45 Coordinator (information request, answer only): l2-output-pad's 8 floating Metal2 islands in
+  `gf180_cm_io__asig_out_wr4_4` (36/10 boxes, y 348.795-349.76). They are the digital-pin boxes of the stock source
+  pads (bi_24t: CS PU PD IE SL A OE Y; in_c: PU PD Y), in the top cell; gut_pad.py removed the 36/0 stubs and the pin
+  texts but left the boxes (0 % 36/0 under them, no text; 100 % with text in the stock cells). Present in every form of
+  both pads (default, w4_4, cdmr, wr4_4, harness views). Not from asig_5p0 (its own 8 boxes are elsewhere).
+  `outputs/orphan_m2pin_boxes.txt`. Replied with cell names and coordinates; offered a prune step, no change made.
+- 3 Dec 05:47 Coordinator: prepare the fix. `make_pad_layouts.py` step 3 `drop_orphan_pin_boxes()` (top-cell 36/10
+  boxes with no 36/0 under them). Baseline first: unchanged script rebuilt all six committed forms XOR-identical
+  (`outputs/orphan_fix/build_all.sh`); l2's `make_pad_lohi.py` / `make_pad_wr.py` (archive branch, unchanged, in a
+  scratch mirror of the tree) rebuilt the archived `_wr4_4` XOR-identical. After the change: per-layer XOR old vs new for
+  all eight forms, only 36/10, 3 boxes per input form and 8 per output form, all removed (`xor_table.txt`); 16 LVS runs
+  MATCH, tracked reports byte-identical (`lvs_all.txt`). Harness views (h-harness) and l2's `_wr4_4` not touched.
+  Pushed `36276de7`, reported.
+- 3 Dec 05:51 Coordinator: `36276de7` accepted and merged (migration `60643a0c`); its rerun XOR 0 against the commit, only the 3 / 8 boxes against migration. No further action.
+- 3 Dec 09:49 Coordinator: harness views (`harness/gf180_cm_io`, my `make_harness_views.py`) still carried the orphan
+  boxes (h-harness's finding). Fast-forwarded my branch to migration `a1e5727e`, regenerated. XOR old vs new per cell:
+  only 36/10, 3 boxes (1.305 um2) per input pad, 8 (2.934 um2) per output pad, removed; labels identical; LEF Metal2 OBS
+  strips at the core edge now end at 348.39; mag: box rects gone, core-pin port indices shifted (count unchanged);
+  base cells, replica block, spice, verilog byte-identical; round trip identical; harness LVS (plain) MATCH, reports
+  unchanged (`outputs/harness_regen/`). Pushed `aaab30c9`, reported.
+- 3 Dec 09:53 Coordinator: `aaab30c9` accepted and merged (migration `4fab7e04`, record `7d6f4632`); its rerun: lef/mag/spice/verilog identical, gds XOR 0 against the commit. Standing by.
+- 3 Dec 10:53 Coordinator (owner decision): label the body pins of R1..R4 in `gf180_cm_io__asig_in.sch` DVDD (the owner's
+  hand edit `e218eb73` had dropped labels l83 l86 l89 l92). Fast-forwarded locally to migration `d6938eca`, located the
+  resistors (2600, -540..-360, rot 3 flip 1) and the symbol's body pin B (-20, 0). Then the coordinator CANCELLED the task
+  (the owner fixes the sheet himself). Nothing edited, committed or pushed; remote branch stays `aaab30c9`. Standing by.
