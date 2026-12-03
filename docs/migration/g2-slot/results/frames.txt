@@ -1,6 +1,6 @@
 slot_16: 3 frames, 0 error(s)
     [P] l2s_do moved by (560, 30) with its instances ['DO0', 'DO1', 'DO10', 'DO11', 'DO2', 'DO3', 'DO4', 'DO5', 'DO6', 'DO7', 'DO8', 'DO9']
-    [P] l2s_rbus moved by (560, -210) with its instances ['RB0', 'RB1', 'RB2', 'RB3']
+    [P] l2s_rbus moved by (560, 30) with its instances ['RB0', 'RB1', 'RB2', 'RB3']
     netlist before / after the frames: IDENTICAL
 oa_core_pd: 15 frames, 0 error(s)
     [P] l2s_p_w1l1 (257.5, -972.5, 342.5, -867.5) crosses the existing frame [E] enable (260.0, -965.0, 344.0, -875.0)

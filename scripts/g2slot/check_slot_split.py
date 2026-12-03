@@ -14,6 +14,8 @@ net map that must be a bijection with the top's ports mapped to themselves.
 ONE DECLARED DIFFERENCE (the coordinator's net plan): s2d_slot runs on the slot's vdd_5v0 / vss_5v0; before the split
 these devices sat in the pad on the ring DVDD / DVSS (vdd5v0 / vss5v0 at the top). For the devices under XS.XS2D the
 check maps vdd_5v0 -> vdd5v0 and vss_5v0 -> vss5v0 and counts them (reported, not hidden).
+LATER ADDITIONS (not part of the split): l2s_rbus's dummy stripes XRR0 / 1 / 6 / 7 in slot_16 (2026-12-03 05:45); they are
+listed, checked to have every terminal on vss_5v0, and not compared.
 The sheets follow from their sources: scripts/g2slot/check_sheets.py (slot_16, the top) and g2-input-pad's
 check_split.py --sheet (s2d_sys.sch with s2d_slot and the pad part).
 Usage: python3 scripts/g2slot/check_slot_split.py <old_top.spice> <old_slot_16.spice>"""
@@ -30,6 +32,9 @@ TOP = "gf180_cm_ip__single2diff2single"
 BLOCKS = [f"{ROOT}/macros/{m}/netlist/source/{m}.spice" for m in ("oa_core_pd", "bg_core_pd", "bias_dist_pd", "pad_ref_rb", "s16_ctrl")]
 PAD_SRC = f"{PADS}/netlist/source"
 SUPPLY_MOVE = {"vdd_5v0": "vdd5v0", "vss_5v0": "vss5v0"}
+# devices added to slot_16 after the split, not part of it (reported and counted, not compared): l2s_rbus's layout dummy
+# stripes (owner decision 4, coordinator 2026-12-03 05:45), every terminal on vss_5v0
+ADDED_AFTER = {f"XS.XRR{i}" for i in (0, 1, 6, 7)}
 
 
 def parse(files):
@@ -104,10 +109,14 @@ def main(old_top, old_slot):
         R[k] = d
     for k in sorted(set(R) - set(cand) - {None}):
         errs.append(f"{R[k][0]} -> {k}: missing after the split")
-    for k in sorted(set(cand) - set(R)):
+    added = sorted(set(cand) & ADDED_AFTER)
+    for k in added:
+        if set(n for n in cand[k][2]) != {"vss_5v0"}:
+            errs.append(f"{k}: declared dummy, but not every terminal on vss_5v0: {cand[k][2]}")
+    for k in sorted(set(cand) - set(R) - ADDED_AFTER):
         errs.append(f"{k}: only after the split")
     nmap, back = {}, {}
-    for k in sorted(set(R) & set(cand)):
+    for k in sorted(set(R) & set(cand) - ADDED_AFTER):
         r, c = R[k], cand[k]
         if str(r[1]).lower() != str(c[1]).lower():
             errs.append(f"{k}: model {r[1]} / {c[1]}")
@@ -131,7 +140,8 @@ def main(old_top, old_slot):
             errs.append(f"port {p} maps to {nmap[p]}")
     renamed = sorted((a, b) for a, b in nmap.items() if a != b)
     print(f"{'PASS' if not errs else 'FAIL'}: {len(R)} devices, {len(nmap)} nets, {len(errs)} mismatch(es); "
-          f"declared supply move applied to {moved} devices of XS.XS2D (vdd_5v0 / vss_5v0 -> ring vdd5v0 / vss5v0)")
+          f"declared supply move applied to {moved} devices of XS.XS2D (vdd_5v0 / vss_5v0 -> ring vdd5v0 / vss5v0); "
+          f"declared later additions (dummies, not compared): {added or 'none'}")
     print(f"internal nets renamed by the split (old -> new): {renamed}")
     for e in errs[:40]:
         print("    " + e)

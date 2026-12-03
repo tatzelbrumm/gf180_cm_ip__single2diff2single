@@ -408,3 +408,10 @@ each sheet, nothing else changed. Log: `results/frames.txt`.
   (`pmos_vcm_tail` over `[DM] layout dummies`), vref_s2d_rb (`[1]`, `[2] disable`). Text: on oa_core_pd the `[P]` titles of XSVPG
   and XSKS overlap the `[E] enable` titles, and the cascode row's `[P]` titles sit on the lower edge of
   `pmos_oa_core_mirror (1/2)`.
+- **l2s_rbus dummies (coordinator 05:45, owner decision 4):** `XRR0`, `XRR1`, `XRR6`, `XRR7` added to `slot_16` (source netlist and
+  sheet, in stripe order RR0 RR1 | RB0..3 | RR6 RR7 in the RB column), `ppolyf_u_1k_6p0` W 1 L 50 um, every terminal on
+  `vss_5v0` (= `sub` of l2-slot's reference `claude/l2-slot` a6b25a33 `macros/slot_16/cells/l2s_rbus/netlist/l2s_rbus.spice`).
+  `check_sheets` 0 mismatches; tran / mode results identical to the last digit; `check_slot_split.py` PASS (362 / 274 / 0) with
+  the four listed as later additions (checked: all terminals on `vss_5v0`; not compared). The `[P] l2s_rbus` frame of
+  7c94103e still holds RB0..3 only (moved with them by (560, 30)); **l2-slot asked for a new rectangle** enclosing RR0..RR7:
+  x 3117.5 .. 3187.5, y -202.5 .. 742.5 on the current sheet (`Vsr0` at y -270 stays outside).

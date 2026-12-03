@@ -188,7 +188,7 @@ LAYOUT = {
                                  KEEPER], y=-1160)),
     "slot_16": dict(src=S_SLOT, out=f"{OUT}/slot_16.sch", xpitch=560, ypitch=None,
                     cols=[["XC"], ["XOA", ("XBG", 140)], ["XD"], ["XR", ("XPDV", 80), "XPDR"], ["XS2D"],
-                          ["Vse1", "Vseb1", "Vsv0", "Vsv1", "Vsr0", "XRB0", "XRB1", "XRB2", "XRB3"],
+                          ["Vse1", "Vseb1", "Vsv0", "Vsv1", "Vsr0", "XRR0", "XRR1", "XRB0", "XRB1", "XRB2", "XRB3", "XRR6", "XRR7"],
                           [f"XDO{i}" for i in range(12)]],
                     left=["vdd_3v3", "vss_3v3", "vdd_5v0", "vss_5v0", "enable"] + [f"dig_in{i}" for i in range(7)]
                          + [f"analog_bus{i}" for i in range(4)],
@@ -203,7 +203,8 @@ LAYOUT = {
                                 "Pads (s16_an_0: S2D, s16_an_1: D2S) sit outside the slot; the 0 V sources join slot nets to the pad pin names.",
                                 "s2d_slot (XS2D): the slot part of the split input pad (amplifier core, bias tree, enable; g2-input-pad), on vdd_5v0;",
                                 "its iref is the bias_dist_pd leg that fed the pad (s2d_iref); vbp / x / y and outp / outn are core-edge nets to the pad part.",
-                                "RB0..3: 50 kOhm (ppolyf_u_1k_6p0 1 / 50 um) between the shared analog buses and the slot. dig_out0..11 held low (XDO).",
+                                "RB0..3: 50 kOhm (ppolyf_u_1k_6p0 1 / 50 um) between the shared analog buses and the slot; RR0 RR1 RR6 RR7: l2s_rbus's layout",
+                                "dummy stripes (same W / L, every terminal on vss_5v0; owner decision 4). dig_out0..11 held low (XDO).",
                                 "Same block structure as the IHP slot_7 sheet (s7_ctrl, cores, bias_dist_pd, pad_ref_rb, dig_out hold-low)."], y=-1160)),
     "gf180_cm_ip__single2diff2single": dict(
         src=S_TOP, out=f"{xs.ROOT}/schematic/xschem/gf180_cm_ip__single2diff2single.sch", xpitch=900,

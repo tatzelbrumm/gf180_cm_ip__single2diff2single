@@ -48,6 +48,12 @@ XRB0 analog_bus0 bus0_i vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
 XRB1 analog_bus1 bus1_i vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
 XRB2 analog_bus2 vcm vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
 XRB3 analog_bus3 vref vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
+* layout dummies of the bus resistor cell l2s_rbus (owner decision 4; claude/l2-slot a6b25a33, macros/slot_16/cells/l2s_rbus):
+* stripes RR0 RR1 | RB0..3 | RR6 RR7, every terminal on sub = vss_5v0, same W / L as the RB stripes
+XRR0 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
+XRR1 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
+XRR6 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
+XRR7 vss_5v0 vss_5v0 vss_5v0 ppolyf_u_1k_6p0 r_width=1u r_length=50u
 * unused digital outputs held low
 XDO0 dig_out0 vdd_3v3 vss_3v3 vss_3v3 nfet_06v0 W=1u L=0.7u nf=1
 XDO1 dig_out1 vdd_3v3 vss_3v3 vss_3v3 nfet_06v0 W=1u L=0.7u nf=1
