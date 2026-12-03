@@ -977,3 +977,19 @@ res ss 2.23 mV (independent resistor corners; g2-input-pad's ">= -0.37..+0.40 V"
 resistor tied to the MOS corner). Left failing; recorded with the known limit (LIMIT_CHANGES). 2a1a92c3 (run_deck
 pre-run check, output-pad deck prepared for d2s_sys) merged with it; its output-pad part is verified with the d2s_sys run.
 **ACCEPTED**, merged eb286d50.
+
+## g2-output-pad 3a9bd7de (output pad split sheets, option (c)), 2026-12-03 13:45 UTC
+
+Clean worktree @ 3a9bd7de, in `macros/gf180mcu_IOPadDiff2Single`:
+- `cd scripts; python3 check_sheets.py`: 9 cells ok, MISMATCHES 0; `--unsplit`: 22 devices ok, MISMATCHES 0.
+- `python3 -I scripts/check_split.py --sheet`: source and drawn d2s_sys (xschem netlist) vs the unsplit pad: 101
+  devices mapped 1:1 + 5 ADDED (Xpad.XPDH1 XPDH2 XPIN XPIP XPS), 68 nets mapped, TOTAL MISMATCHES 0.
+- `python3 scripts/sim_split.py` (70 s): `verification/sim/results/split_gabs.md` identical to the committed file;
+  values equal the GABS rows of l2-output-pad's split_cut_tt.txt (enabled gain 0.5000, PM 76.1 / 77.1 deg, BW 2.00 MHz;
+  dead slot: 0 pad current, 0 back-power in all 12 rows).
+- Reference: `netlist/source/unsplit/gf180mcu_IOPadDiff2Single.spice` = migration's pre-split pad netlist (diff: two
+  comment lines only).
+**ACCEPTED**, merged 7b459279. Open: XPDH1 / XPDH2 drawn 0.5 / 50 um; l2-output-pad's floorplan fits only L 30 (enabled
+pull-down about 1.7 / 6.2 uA instead of 1.0 / 3.7, inferred): g2-output-pad settles it in the pad part sheet.
+Downstream: g2-slot redraws the project top (XP1 is now the 12-pin pad part) and places XD2S; l2-output-pad repoints
+scripts/l2_output_pad to netlist/source/unsplit/; g1-test-decks writes design_top = d2s_sys.
