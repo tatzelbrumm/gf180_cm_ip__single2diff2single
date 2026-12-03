@@ -42,13 +42,16 @@ PRIMITIVES = {
     "pmos_unit_stack4": (pmos_arrays.unit_stack, dict(n_units=4, cell_name="pmos_unit_stack4"), ("u0_gp", "u0_gn")),
     "pmos_unit_stack2": (pmos_arrays.unit_stack, dict(n_units=2, cell_name="pmos_unit_stack2"), ("u1_x", "u1_y")),
     # slot, under papst_text: Oguey-Aebischer PMOS mirror P0 / P2 / P8 and the three distribution legs PO0..PO2
-    # re-layout 2026-12-03 (owner: "rotate transistors so gates are connected by abutment"): rot_mirror, 19 columns
-    # of 4 horizontal gate fingers, each finger one poly bar through all columns; was mirror_array(rows=3)
+    # re-layout 2026-12-03 (owner: "rotate transistors so gates are connected by abutment", then "source contacts
+    # on the outside, if connected to well tap, and wiring in the middle of the array"): rot_mirror, 19 columns,
+    # two rows of 2 horizontal gate fingers, each finger one poly bar through all columns, outer sources on the
+    # ring, one drain channel between the rows; was mirror_array(rows=3), then 4 fingers with channels outside
     "pmos_oa_mirror": (pmos_slot.oa_mirror_rot, dict(cell_name="pmos_oa_mirror"), ("c2", "c8")),
     # slot: the cascodes of that mirror, gate vpc (P0C diode), one row
-    # re-layout 2026-12-03 (owner: "abut gates, maybe rotate transistors, break out small transistors"): rot_row,
-    # POC0..2 and P8C rotated on one gate bar; P0C and P2C broken out (they leave the cell); was device_row
-    "pmos_oa_cascodes": (pmos_slot.oa_cascodes_rot, dict(cell_name="pmos_oa_cascodes"), ("d0", "vnc")),
+    # re-layout 2026-12-03 (owner: "abut gates, maybe rotate transistors, break out small transistors", then
+    # "rotated back 90 degrees for better aspect ratio"): gate_stack, POC0..2 and P8C as rows on 5 common vertical
+    # gate fingers; P0C and P2C broken out (they leave the cell); was device_row, then rot_row (one gate bar)
+    "pmos_oa_cascodes": (pmos_slot.oa_cascodes_stack, dict(cell_name="pmos_oa_cascodes"), ("d0", "vnc")),
     # input pad (g2-input-pad DEVICES.md v1): loads LP, LN and the CMFB diode D, W 24 L 4 as 4 fingers of 6 um,
     # gate vcmfb, 2 x 3 slots, D in the middle pair, LP / LN on the diagonals
     "pmos_s2d_loads": (functools.partial(pmos_slot.mirror_array, [("D", "dd", 4), ("LP", "lp", 4), ("LN", "ln", 4)]),

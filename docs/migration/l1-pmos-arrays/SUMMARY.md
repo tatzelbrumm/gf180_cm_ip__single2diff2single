@@ -84,6 +84,11 @@ These are properties of the circuits; a layout primitive does not change them ex
 
 - Input pad area: `pmos_unit_stack4` (A1, A2, F1, F2) fits the pad's 37.25 um strip; the CMFB units (stack2,
   22.54 x 68.58) and the resistor blocks do not fit with it; placement is the integration's / coordinator's call.
+- Owner's re-layout remarks of 2026-12-03 (`PRIMITIVE_RELAYOUT_TASK.md` and two later remarks), done: `pmos_oa_mirror`
+  (gates abutted, outer sources on the well tap, one drain channel in the middle: 125.06 x 26.32 um) and
+  `pmos_oa_cascodes` (four rows on 5 common vertical gate fingers: 11.50 x 21.60 um), PRIMITIVES.md sections 2 and 3.
+  To be back-annotated by `g2-slot`: P8C is now 5 fingers of 1.6 um (W 8, was 2 of 4 um); P0C and P2C left the
+  cascode cell (ports `vpg`, `c2`, `vbr`) and must be placed as single transistors by the integration.
 - MS1 (BG start-up) drawn W 0.36 L 60 instead of W 0.3 L 50 (same W/L; a 0.3 um COMP takes no contact without a
   dogbone): to be back-annotated by `g2-slot`.
 - Slot cells follow `g2-slot` DEVICES.md v3 (c3268af); regenerate on the next change.

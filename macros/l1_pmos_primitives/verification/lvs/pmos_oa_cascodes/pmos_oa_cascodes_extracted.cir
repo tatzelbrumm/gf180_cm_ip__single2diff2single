@@ -1,8 +1,8 @@
-* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 01:01
+* Extracted by KLayout with GF180MCU LVS runset on : 03/12/2026 01:09
 
 .SUBCKT pmos_oa_cascodes c8 co0 co1 co2 d0 d1 d2 vdd vnc vpc
-M$1 d2 vpc co2 vdd pfet_06v0 L=1U W=20U AS=8.8P AD=8.8P PS=44.4U PD=44.4U
-M$2 d1 vpc co1 vdd pfet_06v0 L=1U W=20U AS=8.8P AD=8.8P PS=44.4U PD=44.4U
-M$4 d0 vpc co0 vdd pfet_06v0 L=1U W=20U AS=8.8P AD=8.8P PS=44.4U PD=44.4U
-M$12 vnc vpc c8 vdd pfet_06v0 L=1U W=8U AS=3.52P AD=3.52P PS=17.76U PD=17.76U
+M$1 d2 vpc co2 vdd pfet_06v0 L=1U W=20U AS=5.92P AD=5.92P PS=26.96U PD=26.96U
+M$6 vnc vpc c8 vdd pfet_06v0 L=1U W=8U AS=2.368P AD=2.368P PS=12.56U PD=12.56U
+M$11 d1 vpc co1 vdd pfet_06v0 L=1U W=20U AS=5.92P AD=5.92P PS=26.96U PD=26.96U
+M$16 d0 vpc co0 vdd pfet_06v0 L=1U W=20U AS=5.92P AD=5.92P PS=26.96U PD=26.96U
 .ENDS pmos_oa_cascodes

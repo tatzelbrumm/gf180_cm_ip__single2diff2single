@@ -30,13 +30,13 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: pmos_oa_mirror                  |Circuit 2: pmos_oa_mirror                  
 -------------------------------------------|-------------------------------------------
-vdd                                        |vdd                                        
-vpg                                        |vpg                                        
 co2                                        |co2                                        
 co0                                        |co0                                        
 co1                                        |co1                                        
 c8                                         |c8                                         
 c2                                         |c2                                         
+vpg                                        |vpg                                        
+vdd                                        |vdd                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pmos_oa_mirror and pmos_oa_mirror are equivalent.

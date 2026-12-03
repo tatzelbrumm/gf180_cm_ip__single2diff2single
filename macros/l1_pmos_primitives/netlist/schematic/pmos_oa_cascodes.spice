@@ -1,7 +1,7 @@
 * pmos_oa_cascodes: reference netlist written by scripts/primitives/pmos_arrays.py
-.subckt pmos_oa_cascodes d0 co0 d1 co1 vnc c8 d2 co2 vpc vdd
+.subckt pmos_oa_cascodes co0 co1 c8 co2 d0 d1 vnc d2 vpc vdd
 XPOC0 d0 vpc co0 vdd pfet_06v0 W=20u L=1u nf=5
 XPOC1 d1 vpc co1 vdd pfet_06v0 W=20u L=1u nf=5
-XP8C vnc vpc c8 vdd pfet_06v0 W=8u L=1u nf=2
+XP8C vnc vpc c8 vdd pfet_06v0 W=8u L=1u nf=5
 XPOC2 d2 vpc co2 vdd pfet_06v0 W=20u L=1u nf=5
 .ends

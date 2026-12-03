@@ -14,11 +14,11 @@ Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0
 Cell pin lists are equivalent.
 Device classes pfet_06v0 and pfet_06v0 are equivalent.
 
-Class pmos_oa_cascodes (0):  Merged 13 parallel devices.
+Class pmos_oa_cascodes (0):  Merged 16 parallel devices.
 Subcircuit summary:
 Circuit 1: pmos_oa_cascodes                |Circuit 2: pmos_oa_cascodes                
 -------------------------------------------|-------------------------------------------
-pfet_06v0 (17->4)                          |pfet_06v0 (4)                              
+pfet_06v0 (20->4)                          |pfet_06v0 (4)                              
 Number of devices: 4                       |Number of devices: 4                       
 Number of nets: 10                         |Number of nets: 10                         
 ---------------------------------------------------------------------------------------
