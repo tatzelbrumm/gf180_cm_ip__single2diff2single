@@ -869,3 +869,12 @@ Clean worktree @ 4ddc8bfa, my own parallel driver over `crit3.deck()` / `simlib.
 vbp0 / x0 / y0 draw about 0 mA with the slot unpowered (old pins 0.4-4.6 mA); vbp0 forced to -0.5 V with the slot
 powered pulls 2.9 mA from vdd_5v0 (fault case only, no change proposed); worst case unchanged, about 4.6 mA (slot
 unpowered, pad net at 5.5 V). **ACCEPTED, merged** (c32b4f8a). ramp_glitch d38f5862 and devv b9433f86 pending.
+
+## g2-slot d38f5862 (ramp_glitch after the input pad split), 2026-12-03 11:05 UTC
+
+Clean worktree @ d38f5862, `cd scripts/g2slot; G2_TIMEOUT=3000 G2_JOBS=4 python3 ramp_glitch.py <json>` (12 s; no
+cache in the script, 20 fresh decks; the 9 min per case of the lsv run came from latch chatter): text and json identical
+to `results/slot_modes_split/ramp_glitch_split.txt` / `.json`. All 20 end off (vcm 0.000 V, I5 <= 146 nA); the two lsv
+latch-ups are gone, not counted as a fix (only the en_3v3 load changed; keeper question open). New coupling during the
+1 us ramp from s2d_slot's PMOS capacitances: en_3v3 0.24-0.33 V, vcm 0.13-0.32 V, outp up to 0.63 V, peak I5 39-87 uA.
+**ACCEPTED, merged** (fdc8552d). devv b9433f86 (blind spot fix) pending its rerun.
