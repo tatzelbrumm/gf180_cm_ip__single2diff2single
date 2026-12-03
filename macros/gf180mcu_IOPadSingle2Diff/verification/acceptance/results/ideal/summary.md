@@ -27,9 +27,9 @@
 | INL vs vref and vcm (report) | ngspice              | INL                  |             any |   0.000 mV |          any |   0.000 mV |          any |   0.000 mV |   Pass ✅    |
 | Output CM error vs vref and vcm (report) | ngspice              | Vcm_err              |             any |   3.000 mV |          any |   4.000 mV |          any |   5.000 mV |   Pass ✅    |
 | Input range, low end (vref - 0.35 V) | ngspice              | Vin_min              |             any |    0.000 V |          any |    0.000 V |       0.15 V |    0.000 V |   Pass ✅    |
-| Input range, high end (vref + 0.35 V) | ngspice              | Vin_max              |          0.85 V |    1.503 V |          any |    1.503 V |          any |    1.503 V |   Pass ✅    |
+| Input range, high end (vref + 0.35 V) | ngspice              | Vin_max              |          0.85 V |    1.423 V |          any |    1.423 V |          any |    1.423 V |   Pass ✅    |
 | Input range, low end (vref - 0.35 V) | ngspice              | Vin_min              |             any |    0.000 V |          any |    0.000 V |      0.408 V |    0.000 V |   Pass ✅    |
-| Input range, high end (vref + 0.35 V) | ngspice              | Vin_max              |         1.108 V |    1.763 V |          any |    1.763 V |          any |    1.763 V |   Pass ✅    |
+| Input range, high end (vref + 0.35 V) | ngspice              | Vin_max              |         1.108 V |    1.683 V |          any |    1.683 V |          any |    1.683 V |   Pass ✅    |
 | Closed-loop gain at 1 kHz | ngspice              | Acl_dB               |             any |   6.021 dB |      6.02 dB |   6.021 dB |          any |   6.021 dB |   Pass ✅    |
 | Closed-loop -3 dB bandwidth | ngspice              | f3dB                 |           1 MHz |  4.243 MHz |          any |  4.243 MHz |          any |  4.243 MHz |   Pass ✅    |
 | Phase margin, differential (equivalent) | ngspice              | PM_eq                |            60 ° |   65.517 ° |          any |   65.517 ° |          any |   65.517 ° |   Pass ✅    |
