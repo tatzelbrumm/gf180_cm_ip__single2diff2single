@@ -11,6 +11,7 @@
 | 5 | the scripts end with `exit 0` | both LVS scripts | `make lvs-top` returns rc 0 although netgen failed (3 times in this run) |
 | 6 | custom pads in the generated padframe verilog: the core-signal placeholders `PAD_16_0_SIGNALS` / `PAD_16_1_SIGNALS` are left unexpanded, and `.PAD(...)` is shifted by one (`pad_s16_an_0` gets `s15_an_1`, `pad_s16_an_1` gets `s16_an_0`) | `verilog/gl/gf180mcu_padframe.v:1024-1043`, from `scripts/parse_config.py` | netgen ignores the placeholders; the reference has no usable instance of either custom pad (netgen: "Flattening unmatched subcell gf180mcu_IOPadSingle2Diff in circuit gf180mcu_padframe (0)" = layout side only) |
 | 7 | `gf180mcu_ocd_Split200 splitter[1:0]` (IHP) in the padframe verilog; no such cell in GF | `verilog/gl/gf180mcu_padframe.v:180` | 2 reference-only placeholder instances |
+| 8 | `drc-final` asks KLayout for top cell `${PROJECT}` = `gf180mcu_ocd_chipalooza_final`, but the fill step (`scripts/run_gen_filled_final_gds.sh`, `fill_all.rb`) keeps the top cell `gf180mcu_ocd_chipalooza` | `validate/run_klayout_drc_final.sh` (the klayout line: `-rd topcell=${PROJECT}`; `PROJECT` defaults to `gf180mcu_ocd_chipalooza_final`) | KLayout stops after 5 s ("Cell name gf180mcu_ocd_chipalooza_final not found in input layout"), the script still exits 0 |
 
 ## Option A ("fork LVS fixes, scratch only"): `comp_gf180mcu_ocd_chipalooza.A.out`, `lvs-top.A.log`
 
@@ -34,24 +35,12 @@ without `DVDD` (`netlist/layout/gf180mcu_ocd_chipalooza.spice:1611, 1730`) [O, n
 Same result and the same counts at every level as A (top 720 / 1892 vs 663 / 1987, padframe 244 / 284 vs 187 / 250):
 reading the pads' spice adds definitions that no reference instance uses (defect 6). **Not comparable either.**
 
-## The missing DVDD port of our extracted pads (coordinator's question, 30 min time box)
+## lvs-padframe (option A, "fork LVS fixes, scratch only"): `comp_gf180mcu_padframe.A.out.xz`, `lvs-padframe.log`
 
-1. Ports. Extracted chip netlist (`netlist/layout/gf180mcu_ocd_chipalooza.spice`): `gf180mcu_ocd_io__asig_5p0 DVSS DVDD
-   ASIG5V VDD VSS` (line 320); ours `gf180mcu_IOPadSingle2Diff DVSS VDD VSS pad outn outp vref vbp vcm x y` (1611),
-   `gf180mcu_IOPadDiff2Single DVSS VDD VSS pad en_hvd vfb vabp a vcn2 b vabn` (1730): no DVDD. Inside them the PMOS
-   n-wells and the output PMOS sources sit on the net named `VSS` (input pad: 60 of 76 PMOS bulks), i.e. in this
-   extraction DVDD and VSS are one net.
-2. Chip top. Every pad rail, ours and the PDK pads' alike, is extracted as `VSUBS` at the padframe level (e.g. line 1935
-   `Xpad_s15_an_1 VSUBS VSUBS s15_an[1] VSUBS VSUBS`), so names cannot separate the rails there. Geometry instead
-   (`rail_abutment_probe.txt`, final chip GDS): every rail label of both pads (DVDD 12, DVSS 10, VDD 2, VSS 2) sits on
-   Metal5 that is one polygon with the Metal5 just outside both pad edges (pad-local x -1 and 76), i.e. continuous into
-   the neighbouring cells; and DVDD, DVSS, VDD, VSS are four separate Metal5 polygons. **DVDD is not floating and not
-   merged with a neighbour or VSS in the layout.**
-3. Where the merge comes from: the flattened views `magic/custom_io/<pad>.mag` that the harness's `setup_custom.sh`
-   writes (flatten + `lef read` + `readspice`). Extracted on their own they already lack DVDD (`dvdd_probe/flat_*.spice`),
-   while the hierarchical view GDS of the same pad extracts with all four (`... VDD VSS DVSS DVDD`, view LVS). The
-   flattened views carry the LEF pins as labels; some are 72 um wide Metal5 strips (e.g. `VSS` at y 321.265..321.695,
-   x 0..72.085, from our LEF), which can attach a rail name to the wrong net [I: the exact label not isolated in the time
-   box]. Not a layout fault; it affects only extraction / LVS in this flow.
-4. Bond pads: the extracted pad nets are `s16_an[0]` at `pad_s16_an_0` and `s16_an[1]` at `pad_s16_an_1` (lines 2536,
-   2567): the layout is right; only the reference verilog's `.PAD()` is shifted (defect 6).
+extract-padframe rc 0, 868 s; lvs-padframe rc 0, 13 s: **Netlists do not match**, 244 devices / 284 nets (layout) vs
+187 / 250 (reference): the padframe level of lvs-top again. Our two pads exist on the layout side only (defect 6),
+`gf180mcu_ocd_Split200` x 2 on the reference side only (defect 7); the PDK pad cells' `DVDD_uq*` / `DVSS_uq*` pins find
+no partner while netgen flattens their subcells (`GF_NI_DVSS_BASE`, `comp018green_esd_clamp_v5p0_DVSS`, ...), consistent
+with the PDK netlist standing in for Tim's missing custom one (defect 1).
+
+## drc-final: "scratch only, top-cell name corrected" (RUN11_CHANGES item 9), running since 17:22 UTC (about 4.5 h)
