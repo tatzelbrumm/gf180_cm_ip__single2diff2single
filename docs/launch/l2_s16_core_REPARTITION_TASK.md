@@ -101,3 +101,6 @@ Still open: question 6 (drawing the 8 non-adjacent frames), being explained to t
    Each testbench instantiates the block's symbol alone, with ideal sources and loads standing in for its
    neighbours, and checks the block's own job against written limits (pass / fail). The same testbench must run
    later on the block's extracted layout netlist.
+3. Pad sink cells (l1-nmos-arrays) `nsink_s2d_pad` (LU.3 18.47 um), `nsink_s2d_narrow` (19.82 um), `nsink_s2d_el`
+   (15.00 um), `nsink_d2s_pad`: "tap strip". A P+ substrate tap strip inside each cell, between the grid rows, so that
+   LU.3 <= 15 um with margin and LU.7 >= 3 % with the single ring. l1-nmos-arrays; the pad sessions re-place them.
