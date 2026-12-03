@@ -160,3 +160,4 @@ Session `g1-pad-devices` of the gf180mcuD migration. Design branch `claude/g1-pa
   in one layout each XOR-identical to their file, old names corrupt the default (`outputs/cdmr_combined_check.txt`); LVS
   MATCH both modes, DRC PL.8 + DCF.1a (`outputs/cdmr_lvs_drc.txt`). A DRC temp-file `rm` with unguarded variables was
   blocked by the safety check; temp GDS went to the scratchpad instead. Pushed `31a2a1c5`, reported.
+- 3 Dec 04:24 Coordinator: `31a2a1c5` accepted (migration `8e6ad16d`; its rerun: flat XOR 0 vs `0615202e`, combined-layout round trip XOR 0); l2-input-pad finding passed on. Standing by.
