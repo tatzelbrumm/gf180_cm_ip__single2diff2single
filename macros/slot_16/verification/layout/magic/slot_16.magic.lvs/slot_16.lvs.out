@@ -230,10 +230,10 @@ Cell slot_16 (0) disconnected node: clk
 Subcircuit summary:
 Circuit 1: slot_16                         |Circuit 2: slot_16                         
 -------------------------------------------|-------------------------------------------
+nfet_06v0 (157->67)                        |nfet_06v0 (68->67)                         
 nfet_03v3 (90->45)                         |nfet_03v3 (90->45)                         
 pfet_06v0 (286->68)                        |pfet_06v0 (87->68)                         
 nfet_05v0 (100->52)                        |nfet_05v0 (100->52)                        
-nfet_06v0 (157->67)                        |nfet_06v0 (68->67)                         
 pfet_03v3 (90->45)                         |pfet_03v3 (90->45)                         
 pfet_05v0 (100->52)                        |pfet_05v0 (100->52)                        
 ppolyf_u_1k_6p0 (125->12)                  |ppolyf_u_1k_6p0 (125->12)                  
@@ -269,12 +269,9 @@ dig_out[4]                                 |dig_out[4]
 dig_out[9]                                 |dig_out[9]                                 
 s16_an_0_outp                              |s16_an_0_outp                              
 s16_an_0_outn                              |s16_an_0_outn                              
-s16_an_1_en_3v3                            |s16_an_1_en_3v3                            
 vdd_3v3                                    |vdd_3v3                                    
 s16_an_1_en_3v3_b                          |s16_an_1_en_3v3_b                          
 s16_an_0_vref                              |s16_an_0_vref                              
-s16_an_0_vcm                               |s16_an_0_vcm                               
-s16_an_0_vbp                               |s16_an_0_vbp                               
 enable                                     |enable                                     
 dig_in[0]                                  |dig_in[0]                                  
 dig_in[2]                                  |dig_in[2]                                  
@@ -283,12 +280,15 @@ dig_in[4]                                  |dig_in[4]
 dig_in[1]                                  |dig_in[1]                                  
 dig_in[5]                                  |dig_in[5]                                  
 dig_in[6]                                  |dig_in[6]                                  
-s16_an_0_y                                 |s16_an_0_y                                 
 s16_an_0_x                                 |s16_an_0_x                                 
+s16_an_0_y                                 |s16_an_0_y                                 
 vdd_5v0                                    |vdd_5v0                                    
 s16_an_1_vinn                              |s16_an_1_vinn                              
 s16_an_1_vinp                              |s16_an_1_vinp                              
 vss_5v0                                    |vss_5v0                                    
+s16_an_1_en_3v3                            |s16_an_1_en_3v3                            
+s16_an_0_vcm                               |s16_an_0_vcm                               
+s16_an_0_vbp                               |s16_an_0_vbp                               
 vbias                                      |(no matching pin)                          
 ibias0                                     |(no matching pin)                          
 ibias1                                     |(no matching pin)                          

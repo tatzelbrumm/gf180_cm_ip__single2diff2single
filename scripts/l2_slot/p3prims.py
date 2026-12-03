@@ -27,9 +27,10 @@ NMOS_TREE = ("6a567e6a", NMOS[1], NMOS[2])      # nmirror_tree_rb (NI, NBP, MDTN
 # glue cells (l1-logic-macros / harness / PDK cells) of migration @ 2475ada6, as accepted for s16_ctrl (2 Dec)
 GLUE = ("2475ada6", "macros/glue/{c}/layout/{c}.gds", "macros/glue/{c}/netlist/schematic/{c}_klayout.cdl")
 MAGIC = {"glue": "macros/glue/{c}/netlist/schematic/{c}_magic.spice"}   # netgen references of the glue cells
-# s2d_slot: l2-input-pad's slot part of the split input pad (claude/l2-input-pad d062c2ed, DRC 0, LVS match), placed
-# by l2-slot in slot_16; its LVS reference is l2-input-pad's s2d_slot_lvs.spice (= g2's sheet by lvs_equiv)
-S2D = ("d062c2ed", "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/{c}.gds.gz",
+# s2d_slot: l2-input-pad's slot part of the split input pad, compacted to 112 x 133 (claude/l2-input-pad e28c3c62,
+# DRC 0, LVS match; the first build, 150 x 140, was d062c2ed), placed by l2-slot in slot_16; its LVS reference is
+# l2-input-pad's s2d_slot_lvs.spice (= g2's sheet by lvs_equiv)
+S2D = ("e28c3c62", "macros/gf180mcu_IOPadSingle2Diff/layout/klayout/{c}.gds.gz",
        "macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/{c}_lvs.spice")
 OLDMINE = ("b7ad4fa8", "macros/s16_core/layout/klayout/prims/{c}.gds", "macros/s16_core/layout/klayout/prims/{c}.cdl")
 

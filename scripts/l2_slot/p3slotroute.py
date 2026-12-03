@@ -4,7 +4,7 @@ slot_16 sheet (macros/slot_16/netlist/source/slot_16.spice at the checkout given
 pad split); router of the blocks (s16_core.py glue mode, Metal1 to Metal3, 0.7 um grid) over the whole slot frame.
 
 Terminals the router sees (all as labelled pins of cells it places):
-  blocks         the phase 3 blocks and s2d_slot (l2-input-pad d062c2ed): their port stubs
+  blocks         the phase 3 blocks and s2d_slot (l2-input-pad e28c3c62): their port stubs
   slot cells     l2s_pd, l2s_do, l2s_rbus (b7ad4fa8)
   p3_pad0        Metal2 stubs over the input pad's seven core-edge pins (x 0 .. 4.2: they abut s2d_slot's west pins;
                  vref 0 .. 2.8, into the lane); the overlap with the pad pins is checked (check_pad_stubs)
@@ -58,7 +58,7 @@ TAPS = {
     ("XD", "vdd"): (271.6, 93.8), ("XD", "vss"): (352.1, 93.8),
     ("XOA", "vdd"): (206.5, 86.8), ("XOA", "vss"): (217.0, 86.8),
     ("XBG", "vss"): (282.1, 86.8), ("XBG", "vdd"): (359.8, 86.8),
-    ("XS2D", "vdd"): (123.2, 220.5), ("XS2D", "vss"): (138.6, 220.5),
+    ("XS2D", "vdd"): (78.05, 220.5), ("XS2D", "vss"): (85.05, 220.5),     # under s2d_slot's supply pins (e28c3c62)
     ("XPD", "vss"): (138.6, 140.7),
     ("XRB", "sub"): (1190.8, 196.0),
     ("XDO", "g"): (1220.1, 128.1), ("XDO", "vss"): (1242.5, 125.3),
@@ -537,7 +537,7 @@ def report():
     md = f"""# slot_16, phase 3 (session l2-slot): assembled, routed, checked
 
 Layout `macros/slot_16/layout/slot_16.gds` (1274.27 x 412.71 um, top cell `slot_16`), built by
-`scripts/l2_slot/p3slotroute.py` from the phase 3 blocks (`BLOCKS.md`), s2d_slot (l2-input-pad d062c2ed) and the slot
+`scripts/l2_slot/p3slotroute.py` from the phase 3 blocks (`BLOCKS.md`), s2d_slot (l2-input-pad e28c3c62) and the slot
 cells (`l2s_pd`, `l2s_do`, `l2s_rbus`, b7ad4fa8), against g2-slot's slot_16 sheet at {r['sheets_commit']} (XS2D, the
 input pad split; the l2s_rbus dummies on the sheet). Floorplan and its reasons: `SLOT_PLAN.md`, `p3slot.py`.
 

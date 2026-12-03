@@ -1,7 +1,7 @@
 # slot_16, phase 3 (session l2-slot): assembled, routed, checked
 
 Layout `macros/slot_16/layout/slot_16.gds` (1274.27 x 412.71 um, top cell `slot_16`), built by
-`scripts/l2_slot/p3slotroute.py` from the phase 3 blocks (`BLOCKS.md`), s2d_slot (l2-input-pad d062c2ed) and the slot
+`scripts/l2_slot/p3slotroute.py` from the phase 3 blocks (`BLOCKS.md`), s2d_slot (l2-input-pad e28c3c62) and the slot
 cells (`l2s_pd`, `l2s_do`, `l2s_rbus`, b7ad4fa8), against g2-slot's slot_16 sheet at 6d458b1e (XS2D, the
 input pad split; the l2s_rbus dummies on the sheet). Floorplan and its reasons: `SLOT_PLAN.md`, `p3slot.py`.
 
@@ -24,7 +24,7 @@ Router of the blocks (`s16_core.py` glue mode, Metal1 to Metal3, 0.7 um grid) ov
 y 14 keeps the routing in a corridor along the bottom edge. Wrapper pins: Metal2 stubs over the input pad's seven
 core-edge pins (x 0 .. 4.2, abutting s2d_slot's west pins; vref 0 .. 2.8 into the lane), the output pad's Metal3 pins
 reached directly, the east harness pins (0.58 um apart) through a staggered fan-in (`p3_fane`). Routing metal: Metal1
-138 um2, Metal2 6591 um2, Metal3 209 um2.
+143 um2, Metal2 6604 um2, Metal3 207 um2.
 
 Supplies: every supply port of a block is routed (as its own net, e.g. `vdd_5v0~XR`) to a tap beside it (Metal3 pad,
 four Via3, Metal4 pad); Metal4 drops (1 um) join the taps to Metal5 trunks along the top edge (vss_5v0 y 391 .. 399,
@@ -142,23 +142,23 @@ Latch-up (`lu_check.py --per-well`, whole slot):
 | n-well 72 (254.3, 223.8; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
 | n-well 73 (261.3, 223.8; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
 | n-well 75 (235.5, 224.4; 15.0 x 20.3 um) | LU.4 | 6.99 (ok) | 4.1 % (ok) |
-| n-well 76 (86.2, 240.2; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
-| n-well 77 (93.1, 240.2; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
-| n-well 78 (80.7, 254.5; 20.8 x 20.3 um) | LU.4 | 8.93 (ok) | 4.0 % (ok) |
-| n-well 79 (109.0, 284.8; 24.8 x 20.3 um) | LU.4 | 9.53 (ok) | 3.8 % (ok) |
-| n-well 80 (131.1, 318.6; 15.7 x 5.2 um) | LU.4 | 2.10 (ok) | 27.0 % (ok) |
-| n-well 81 (109.0, 316.2; 13.7 x 13.9 um) | LU.4 | 5.32 (ok) | 8.4 % (ok) |
-| n-well 82 (80.7, 324.8; 20.8 x 20.3 um) | LU.4 | 8.93 (ok) | 4.0 % (ok) |
-| n-well 83 (86.2, 346.8; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
-| n-well 84 (93.1, 346.8; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
-| n-well 85 (107.0, 338.2; 42.3 x 22.4 um) | LU.4 | 9.64 (ok) | 3.2 % (ok) |
-| n-well 86 (11.1, 357.2; 53.5 x 4.2 um) | LU.4 | 1.24 (ok) | 21.7 % (ok) |
+| n-well 76 (97.7, 232.2; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 77 (104.6, 232.2; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 78 (92.2, 246.5; 20.8 x 20.3 um) | LU.4 | 8.93 (ok) | 4.0 % (ok) |
+| n-well 79 (52.1, 283.8; 24.8 x 20.3 um) | LU.4 | 9.53 (ok) | 3.8 % (ok) |
+| n-well 80 (57.1, 311.6; 15.7 x 5.2 um) | LU.4 | 2.10 (ok) | 27.0 % (ok) |
+| n-well 81 (38.1, 308.8; 13.7 x 13.9 um) | LU.4 | 5.32 (ok) | 8.4 % (ok) |
+| n-well 82 (92.2, 316.8; 20.8 x 20.3 um) | LU.4 | 8.93 (ok) | 4.0 % (ok) |
+| n-well 83 (9.1, 325.8; 42.3 x 22.4 um) | LU.4 | 9.64 (ok) | 3.2 % (ok) |
+| n-well 84 (97.7, 338.8; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 85 (104.6, 338.8; 5.2 x 12.6 um) | LU.4 | 1.84 (ok) | 15.5 % (ok) |
+| n-well 86 (9.1, 352.2; 53.5 x 4.2 um) | LU.4 | 1.24 (ok) | 21.7 % (ok) |
 | substrate | LU.3 | 10.52 (ok) | 12.5 % (ok) |
 
 ## Free area
 
-Every shape on every layer grown by 1 um: 108803 um2 used, 417101 um2 free
-(79.3 %). Largest free rectangles (disjoint):
+Every shape on every layer grown by 1 um: 107768 um2 used, 418136 um2 free
+(79.5 %). Largest free rectangles (disjoint):
 
 | # | from, to (um) | size (um) | area (um2) |
 | --- | --- | --- | --- |
