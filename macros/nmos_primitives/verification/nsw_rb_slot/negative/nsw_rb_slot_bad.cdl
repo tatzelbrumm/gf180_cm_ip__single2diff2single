@@ -1,0 +1,7 @@
+* reference netlist of nsw_rb_slot for KLayout LVS (gf180prim)
+.SUBCKT nsw_rb_slot iref ni vcm vref en en_b vss
+M0 iref en ni vss nfet_06v0 W=0.75u L=1u
+M1 ni en_b vss vss nfet_06v0 W=1u L=1u
+M2 vcm en_b vss vss nfet_06v0 W=1u L=1u
+M3 vref en_b vss vss nfet_06v0 W=1u L=1u
+.ENDS nsw_rb_slot
