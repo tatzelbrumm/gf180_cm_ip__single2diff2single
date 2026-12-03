@@ -239,3 +239,16 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   the coordinator and l2-slot (pins, the Metal3 strap box).
 - Orphan 36/10 boxes: I first thought cdm_right still had them; my branch had not merged 60643a0c yet. Merged; pad
   part rebuilt: XOR = the 3 boxes; all checks rerun, no floating node any more. Pushed 76aaa1ec.
+
+## 2026-12-03 06:00-07:20 UTC: s2d_slot compacted (112 x 133), confirmed by l2-slot, built and checked
+
+- Coordinator: both parts accepted on rerun (migration 65722061: pad part 76aaa1ec, s2d_slot ee02c918 as fallback);
+  compaction now, l2-slot to confirm the box first.
+- build_slot.py --variant compact: the 2-unit array upright at the east side, the outputs' cells at its mid-height by
+  the pad pins. Study (scratch): routed on attempt 3, DRC 0, LVS match, LU ok, f3dB 2.061 MHz. Proposed 112 x 133
+  (same lower-left, west pins fixed; vdd / vss moved to x 74.55 / 81.55); l2-slot confirmed (06:55); final build =
+  the study (XOR 0). Width and height are set by the top row and the west column; the outputs' floor is the 2-unit
+  array (outp / outn gate pins 121 um apart).
+- Before -> after: area 21000 -> 14896 um2; outp / outn routed about 352 / 426 -> 303 / 355 um; layout C 71.8 / 85.6 ->
+  64.3 / 72.9 fF; coupling 21.2 -> 9.5 fF; f3dB 2.008 -> 2.061 MHz (both parts extracted, 20 fF per output).
+- Pushed e28c3c62; reported to the coordinator and l2-slot.

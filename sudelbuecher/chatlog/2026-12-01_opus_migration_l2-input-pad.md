@@ -8,7 +8,7 @@ Session `session_01XU3KH9Y3CqVN3kg7ddedhE`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 07:04; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 08:09; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -11826,4 +11826,715 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for 
 </details>
 
 *[Set task 14 to completed.  
+Called mcp__claude-code-remote__send_message.]*
+
+*[RUNLOG entry, chat log export, push notes (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>/dev/null; cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+
+## 2026-12-03 05:00-06:10 UTC: s2d_slot built and checked; bandwidth with both parts; pad part on the cleaned pad
+
+- Box from l2-slot (05:04): 150 x 140 at slot (4.2, 225.4); west pins at the pad pins' y (box y = 106.955 - pad x);
+  south iref / en_3v3 / en_3v3_b on l2-slot's grid, vdd / vss 2 um at x >= 110; vref is l2-slot's lane, outside.
+- build_slot.py: placement mine; routing by l2-slot's glue-mode router (s16_core.py / router.py / prims.py at
+  eea9710f, git show into a git-ignored cache, not edited), Metal1 / Metal2 only (Metal3 kept out). Prefabs:
+  s2d_m12 (arr2 + deg_r2_ab + jogs, resistor tie out on one Metal3 strap), s2d_cas (ncasc buses at 0.66 um pitch:
+  the router's 0.40 um jogs leave 0.27 < 0.28; every other bus extended 2 um), s2d_ld (loads' lp stub +1.5 um: 0.70
+  um pitch, 0.12 um off grid). Runs: ~170 s per attempt; all nets on attempt 2.
+- One M2.2a notch (0.13 um, router pad beside a pin stub of the same net): notch fill in finish() (closing below
+  0.27 um, a piece kept only if it touches one polygon). DRC 0, LVS match (51 devices). My first negative LVS
+  (outp/outn swapped on the CMFB units) matched: the two units are identical, the swap tests nothing; replaced by
+  u0's xc/yc swapped: MISMATCH. lu_check ok. Extraction: outp 71.8, outn 85.6, x 46.5, y 46.8 fF.
+- split_pex_model.py: deck model pexsplit (both parts extracted, joined as s2d_sys, 20 fF per output for l2-slot's
+  wiring): f3dB 2.008 MHz, PM 89.1 / 75.0 deg; 100 fF per output: 1.837 MHz. Pushed d062c2ed / ee02c918; reported to
+  the coordinator and l2-slot (pins, the Metal3 strap box).
+- Orphan 36/10 boxes: I first thought cdm_right still had them; my branch had not merged 60643a0c yet. Merged; pad
+  part rebuilt: XOR = the 3 boxes; all checks rerun, no floating node any more. Pushed 76aaa1ec.
+EOF
+python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md && git commit -q -m "l2-input-pad RUNLOG: s2d_slot built and checked, bandwidth with both parts, pad part on the cleaned pad; chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((i*4)); git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher; done
+```
+
+</details>
+
+Both parts of the split input pad are built and pass their checks, and the amplifier meets the 1 MHz bandwidth requirement with both parts' extracted wiring. Everything is pushed: `claude/l2-input-pad` at 76aaa1ec, notes and chat log on `sudel_buecher` at a551e2aa.
+
+**Pad part** (`gf180mcu_IOPadSingle2Diff`, 75 × 350 µm): rebuilt on g1-pad-devices' cleaned moved-block pad, which drops three stray label boxes. The only difference from the version the coordinator accepted (a3bb07f8) is those three boxes. All checks reran with the same results:
+- DRC 0 and LVS match, and the layout's LVS reference is equivalent to g2-input-pad's split sheet.
+- The pad's contact check passes, and its 16 PDK-named cells are identical to the PDK library's.
+- Latch-up rules pass; the array's tail wells now have 6.0 % tap contacts after l1-pmos-arrays added a second contact row.
+- The extraction no longer has floating nodes; the three removed boxes were those floating nodes.
+
+**Slot part** (`s2d_slot`, 150 × 140 µm) sits in l2-slot's box with the pins exactly where they recorded them:
+- **Checks:** DRC 0 and LVS match with 51 devices. A deliberately broken reference fails, as it should. Latch-up passes, and the LVS reference is equivalent to g2's `s2d_slot` sheet.
+- **Routing:** I placed the cells; l2-slot's router, pinned at a fixed commit and not edited, routes on Metal1 and Metal2 only. Three cells needed a small wrapper so the router could reach their pins, because their pins sit too close together.
+- **Metal3:** a single strap (x 74.41–79.11, y 74.20–74.58), the resistor tie inside the 2-unit array. l2-slot has it as an obstacle.
+
+**Bandwidth and phase margin**, both parts extracted, typical corner. l2-slot hasn't drawn the wiring between the parts yet, so I estimated it at 20 fF per output.
+
+| Wiring estimate per output | Bandwidth (≥ 1 MHz) | Phase margin, differential (≥ 60°) | Phase margin, common mode (≥ 55°) |
+| --- | --- | --- | --- |
+| 20 fF | 2.008 MHz | 89.1° | 75.0° |
+| 100 fF | 1.837 MHz | 89.2° | 76.2° |
+
+The old 155 µm layout gave 1.82 MHz. Even at 100 fF per output there is plenty of margin, so l2-slot's roughly 100 µm branch of the outputs down to the control block doesn't matter.
+
+**Decision for the coordinator:** the slot part's cells fill only about half of its box, and the router takes detours. A denser placement could shrink it to roughly 110 × 120 µm (my estimate) and shorten the output wiring. I've asked whether to compact it now or keep the 150 × 140 box l2-slot has already placed.
+
+Details: `docs/migration/l2-input-pad/PAD_PART.md` and `SLOT_PART.md`.
+
+## Turn 35 — 2026-12-03 07:04
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>2 unread notifications (message from another Claude session: 2)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (31 lines of output).]*
+
+*[Record routed wire lengths of the 150x140 build (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && cp .cache/s2d_slot_route.json .cache/s2d_slot_route_150x140.json && python3 - <<'EOF'
+import json
+r=json.load(open(".cache/s2d_slot_route_150x140.json"))
+m=r["metal_um2"]
+for n in ("outp","outn","x","y","xc","yc","vcm","vbp","vss","vdd"):
+    d=m.get(n,{}); a=sum(d.values())
+    print(f"{n:5s} routed metal {a:7.1f} um2 -> about {a/0.30:6.1f} um of 0.30 um wire  {d}")
+EOF
+```
+
+</details>
+
+*[Locate placement constants in the builder (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+grep -n "^BOX\|^SOUTH\|^PLACE\|^    (\"" build_slot.py | head -30
+```
+
+</details>
+
+I'll keep the 150 × 140 configuration as a named variant, so the delivered layout stays reproducible, and add the compact one beside it, selected by `--variant`.
+
+*[Add a compact placement variant to the builder (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="build_slot.py"; s=open(p).read()
+i=s.index("]\n\n\ndef load_router")
+compact='''
+
+# compact variant (coordinator, 2026-12-03 06:02: compaction now): the 2-unit array upright at the east side, the
+# outputs' cells (cascodes, load capacitors, load cascodes, pd switches) at its mid-height next to the pad pins,
+# the sink below them, the enable / switch cells along the south edge, loads / tree / IP at the top.
+BOX_C = (112.0, 133.0)
+SOUTH_C = {"iref": (round(0.35 + 0.7 * 21, 3), 0.38), "en_3v3": (round(0.35 + 0.7 * 36, 3), 0.38),
+           "en_3v3_b": (round(0.35 + 0.7 * 72, 3), 0.38), "vdd": (round(0.35 + 0.7 * 106, 3), 2.0),
+           "vss": (round(0.35 + 0.7 * 116, 3), 2.0)}
+PLACE_C = [
+    ("SW", "nsw_s2d_pad", 3.0, 3.0, None, dict(iref="iref", ni="ni", voutp="outp", vcm="vcm", voutn="outn",
+                                               vbnc="vbnc", en_3v3="en_3v3", en_3v3_b="en_b", vss="vss")),
+    ("EN", "nen_s2d_pad", 34.0, 3.0, None, dict(en_b="en_b", en_3v3="en_3v3", kpm="_kpm", vss="vss")),
+    ("SNK", "nsink_s2d_pad", 4.0, 20.5, None, dict(x="x", y="y", xc="xc", yc="yc", vbn="vbn", vss="vss")),
+    ("CAS", "s2d_cas", 4.0, 59.5, None, dict(xc="xc", vcmfb="vcmfb", x="x", voutp="outp", voutn="outn",
+                                              y="y", yc="yc", vdd="vdd", vss="vss", vbnc="vbnc")),
+    ("TL", "pmos_s2d_bias_tails", 47.0, 57.0, None, dict(vbn="vbn", vbnc="vbnc", vbp="vbp", vdd="vdd")),
+    ("CL", "capl_pair", 4.0, 78.5, None, dict(voutp="outp", voutn="outn", vss="vss")),
+    ("LC", "pmos_s2d_load_cascodes", 33.0, 82.5, None, dict(voutp="outp", lp="lp", vcmfb="vcmfb", dd="dd",
+                                                              voutn="outn", ln="ln", vbpc="vbpc", vdd="vdd")),
+    ("PD", "pmos_s2d_pd_switches", 52.0, 85.0, None, dict(en_3v3="en_3v3", voutp="outp", voutn="outn",
+                                                           vbpc="vbpc", vcm="vcm", vdd="vdd")),
+    ("LD", "s2d_ld", 4.0, 99.5, None, dict(vcmfb="vcmfb", dd="dd", lp="lp", ln="ln", vdd="vdd")),
+    ("TR", "nmirror_tree_s2d_pad", 51.5, 100.5, None, dict(ni="ni", vbp="vbp", vbpc="vbpc", vss="vss")),
+    ("IP", "pmos_s2d_ip", 4.0, 126.0, None, dict(vss="vss", en_b="en_b", vdd="vdd")),
+    ("M12", "s2d_m12", 85.5, 6.0, None, dict(u0_gp="outp", u0_gn="vcm", u0_x="xc", u0_y="yc", u1_gp="outn",
+                                              u1_gn="vcm", u1_x="xc", u1_y="yc", vdd="vdd", vbp="vbp", vss="vss")),
+]
+VARIANTS = {"150x140": (BOX, PLACE, SOUTH), "compact": (BOX_C, PLACE_C, SOUTH_C)}
+'''
+s=s[:i+1]+compact+s[i+1:]
+rep=[
+('''    args = sys.argv[1:]
+    place_only = "--place-only" in args
+    args = [a for a in args if not a.startswith("--")]
+    out = args[0] if args else os.path.join(MAC, "layout/klayout/s2d_slot.gds.gz")''',
+'''    global BOX
+    args = sys.argv[1:]
+    place_only = "--place-only" in args
+    variant = "150x140"
+    if "--variant" in args:
+        k = args.index("--variant")
+        variant = args[k + 1]
+        del args[k:k + 2]
+    BOX, place0, south = VARIANTS[variant]
+    args = [a for a in args if not a.startswith("--")]
+    out = args[0] if args else os.path.join(MAC, "layout/klayout/s2d_slot.gds.gz")'''),
+('''    place = list(PLACE)''','''    place = list(place0)'''),
+('''    for net, (x, w) in SOUTH.items():''','''    for net, (x, w) in south.items():'''),
+('''    finish(raw, out, r)''','''    finish(raw, out, r, south)'''),
+('''def finish(raw, out, r):''','''def finish(raw, out, r, south=None):'''),
+('''          f"south pins {SOUTH}")''','''          f"south pins {south or SOUTH}; box {BOX}")'''),
+('''usage: build_slot.py [out.gds.gz] [--place-only]''','''usage: build_slot.py [out.gds.gz] [--place-only] [--variant 150x140 | compact]'''),
+]
+for a,b in rep:
+    assert a in s, a[:60]; s=s.replace(a,b)
+open(p,"w").write(s)
+EOF
+grep -n "raw = \|route.json\|s2d_slot_routed" build_slot.py | head
+```
+
+</details>
+
+*[Make cache files variant-specific (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -i 's|    raw = os.path.join(CACHE, "s2d_slot_routed.gds")|    raw = os.path.join(CACHE, f"s2d_slot_routed_{variant}.gds")|; s|        r = B.build(raw, os.path.join(CACHE, "s2d_slot_route.json"), first)|        r = B.build(raw, os.path.join(CACHE, f"s2d_slot_route_{variant}.json"), first)|' build_slot.py && grep -n "variant}" build_slot.py && python3 -c "import ast,sys; ast.parse(open('build_slot.py').read())" && echo ok
+```
+
+</details>
+
+*[Routing study of the compact variant (background) (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -u build_slot.py /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/s2d_slot_compact.gds.gz --variant compact > .cache/build_slot_compact.log 2>&1
+```
+
+</details>
+
+*[Created task "Compact s2d_slot (study, l2-slot confirmation, build, checks, f3dB/PM)".]*
+
+While the study routes, committing the variant support; the default stays the delivered 150 × 140 variant.
+
+*[Commit the variant support (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_slot.py && git commit -q -m "l2-input-pad: build_slot.py --variant (150x140 = the delivered layout; compact = study for the coordinator's compaction)
+
+Compact placement: the 2-unit array upright at the east side, the outputs' cells at its mid-height
+next to the pad pins, box 112 x 133 anchored at the same lower left. Routing study in progress; the
+box goes to l2-slot for confirmation before the build. Cache files per variant.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((i*4)); done; git status --short | wc -l
+```
+
+</details>
+
+I'm compacting the slot part (`s2d_slot`) as the coordinator asked. A first routing trial with a smaller box is running in the background; nothing goes to l2-slot until it routes.
+
+The trial box is 112 × 133 µm instead of 150 × 140, about 29 % less area. It keeps the same lower-left corner at slot (4.2, 225.4), so the six pins facing the pad stay at the same height. The 2-unit array now stands upright at the east side. The cells that load the outputs sit at its mid-height, right next to the pad pins.
+
+If it routes cleanly, I'll send l2-slot the new box and south-edge pin positions. I build the real layout only after they confirm, then report:
+- the new size;
+- the output wire lengths before and after (about 352 µm for `outp` and 426 µm for `outn` now);
+- the usual checks;
+- bandwidth and phase margin with both parts extracted.
+
+One limit on how short the outputs can get: in the 2-unit array, `outp` and `outn` connect at opposite ends, about 121 µm apart.
+
+The builder now builds either the current 150 × 140 layout or the compact trial and defaults to the current one. That change is pushed (`claude/l2-input-pad` at 69deacef). The working tree is clean.
+
+## Turn 36 — 2026-12-03 07:09
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (23 lines of output).]*
+
+The coordinator reran both parts and accepted them (recorded on `migration` at 65722061). The merge onto `migration` stays held together with g2-input-pad's split.
+- **Pad part (76aaa1ec):** accepted. Its only difference from the earlier accepted version is the three stray label boxes removed.
+- **Slot part (ee02c918, 150 × 140 µm):** accepted as the fallback.
+
+The compaction routing trial (112 × 133 µm box) is still running in the background. When it finishes, I'll send l2-slot the new box and south-pin positions and build only after they confirm.
+
+## Turn 37 — 2026-12-03 07:17
+
+**User:**
+
+<task-notification>
+<task-id>bj8dndm1w</task-id>
+<tool-use-id>toolu_01A3Q5VxgEkeYt5xxv6EFxNx</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/bj8dndm1w.output</output-file>
+<status>completed</status>
+<summary>Background command "Routing study of the compact variant (background)" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Read compact study result and compare wire lengths (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && cut -c1-300 .cache/build_slot_compact.log; python3 - <<'EOF'
+import json
+for v in ("150x140","compact"):
+    f=f".cache/s2d_slot_route_{v}.json" if v=="compact" else ".cache/s2d_slot_route_150x140.json"
+    r=json.load(open(f)); m=r["metal_um2"]
+    print(v, {n: round(sum(m.get(n,{}).values())/0.30,1) for n in ("outp","outn","x","y","xc","yc","vcm","vbp")}, "total um2", round(sum(sum(d.values()) for d in m.values()),1))
+EOF
+```
+
+</details>
+
+*[DRC, LVS and lu_check on the compact study (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; bash scripts/layout/run_checks.sh $SP/s2d_slot_compact.gds.gz s2d_slot netlist/lvs/s2d_slot_lvs.spice $SP/compact_checks 2>&1 | tail -3; python3 -I ../../scripts/l2_slot/lu_check.py --per-well $SP/s2d_slot_compact.gds.gz | grep -c "ok"; python3 -I ../../scripts/l2_slot/lu_check.py --per-well $SP/s2d_slot_compact.gds.gz | grep -v "(ok)" | tail -3
+```
+
+</details>
+
+The compact trial is clean: DRC 0, LVS match, all 11 wells and the substrate pass latch-up. Rendering it to see whether there's still slack for a smaller box.
+
+*[Render the compact study (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; python3 -I scripts/primitives/render.py $SP/s2d_slot_compact.gds.gz $SP/s2d_slot_compact.png 1100 >/dev/null 2>&1; ls -la $SP/s2d_slot_compact.png
+```
+
+</details>
+
+*[Read s2d_slot_compact.png (in the cloud container; image shown to the assistant).  
 Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Extract the compact study and sum net caps (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && python3 - <<'EOF'
+p="scripts/sim_l2/split_pex_model.py"; s=open(p).read()
+rep=[('''usage: split_pex_model.py [cw_out_fF] [cw_stub_fF]   (default 20 1)''','''usage: split_pex_model.py [cw_out_fF] [cw_stub_fF] [--slot <slot pex.spice>] [--out <model.spice>]   (default 20 1)'''),
+('''def main():
+    cw_out = float(sys.argv[1]) if len(sys.argv) > 1 else 20.0
+    cw_stub = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0''','''def main():
+    global SLOT, OUT
+    args = sys.argv[1:]
+    for opt in ("--slot", "--out"):
+        if opt in args:
+            k = args.index(opt)
+            v = os.path.abspath(args[k + 1])
+            del args[k:k + 2]
+            if opt == "--slot":
+                SLOT = v
+            else:
+                OUT = v
+    cw_out = float(args[0]) if len(args) > 0 else 20.0
+    cw_stub = float(args[1]) if len(args) > 1 else 1.0''')]
+for a,b in rep:
+    assert a in s; s=s.replace(a,b)
+open(p,"w").write(s)
+EOF
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; bash scripts/layout/pex_magic.sh $SP/s2d_slot_compact.gds.gz s2d_slot $SP/compact_pex "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn" 2>&1 | tail -1; python3 scripts/sim_l2/net_caps.py $SP/compact_pex/s2d_slot.pex.spc outp outn x y vcm vbp | cut -c1-110
+```
+
+</details>
+
+*[AC deck on the compact study (scratch), then clean up (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; M=macros/gf180mcu_IOPadSingle2Diff; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; python3 $M/scripts/sim_l2/split_pex_model.py 20 1 --slot $SP/compact_pex/s2d_slot_pex.spice --out $M/verification/acceptance/models/gf180mcu_IOPadSingle2Diff_pexsplitc.spice >/dev/null && python3 scripts/acceptance/run_deck.py $M/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml --model pexsplitc --tag study -p ac_params -j 6 2>&1 | grep -i "Closed-loop -3\|Phase margin, diff\|Phase margin, common"; mkdir -p $SP/compact_ac && cp -r $M/verification/acceptance/results/pexsplitc_study $SP/compact_ac/ && rm -rf "$M/verification/acceptance/results/pexsplitc_study" && rm -f $M/verification/acceptance/models/gf180mcu_IOPadSingle2Diff_pexsplitc.spice; git status --short | head
+```
+
+</details>
+
+The compact trial gives f3dB 2.061 MHz (was 2.008), PM 89.1° / 75.5°. Committing the small `split_pex_model.py` option, then waiting for l2-slot.
+
+*[Commit the model generator option (in the cloud container; 2 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add macros/gf180mcu_IOPadSingle2Diff/scripts/sim_l2/split_pex_model.py && git commit -q -m "l2-input-pad: split_pex_model.py --slot / --out (models of other slot-part extractions, e.g. the compaction study)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((i*4)); done; git status --short | wc -l
+```
+
+</details>
+
+The compacted slot part routes and passes its checks in a scratch build, so I've proposed the new box to l2-slot and am waiting for their confirmation before building it for real.
+
+The trial build is 112 × 133 µm instead of 150 × 140, 29 % less area, with the same lower-left corner in the slot. DRC is clean (743 rules, 0 items), LVS matches and the latch-up check passes on every well.
+
+| | 150 × 140 (accepted fallback) | 112 × 133 (trial) |
+| --- | --- | --- |
+| `outp` routed wire / layout capacitance | ~352 µm / 71.8 fF | ~303 µm / 64.3 fF |
+| `outn` routed wire / layout capacitance | ~426 µm / 85.6 fF | ~355 µm / 72.9 fF |
+| `outp`–`outn` coupling | 21.2 fF | 9.5 fF |
+| Bandwidth, both parts extracted (≥ 1 MHz required) | 2.008 MHz | 2.061 MHz |
+| Phase margin, differential / common mode | 89.1° / 75.0° | 89.1° / 75.5° |
+
+The bandwidth figures include my estimate of 20 fF per output for l2-slot's wiring between the two parts.
+
+The outputs couldn't shrink much further: in the 2-unit array, `outp` and `outn` connect at opposite ends, about 121 µm apart. The box is also close to its limit: the top row of cells fixes the width and the stack along the west edge fixes the height.
+
+What changes for l2-slot:
+- **West pins:** unchanged, since the pad fixes their positions.
+- **South pins:** iref, en_3v3 and en_3v3_b stay put. vdd and vss move to x 74.55 and 81.55, just west of the array.
+- **Metal3:** still a single strap, which moves with the array to x 85.91–90.61, y 66.20–66.58.
+
+After l2-slot confirms, I build the compact variant into the real layout path, rerun all checks, and report to the coordinator. The builder changes and the model-generator option are pushed (`claude/l2-input-pad` at c5b2f1f1); the trial layout is not committed.
+
+## Turn 38 — 2026-12-03 07:55
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (21 lines of output).]*
+
+l2-slot confirmed the 112 × 133 box. Making `compact` the builder's default variant and building into the real layout path, in the background.
+
+*[Make the compact variant the default (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | head -3; cd macros/gf180mcu_IOPadSingle2Diff/scripts/layout && grep -n 'variant = "150x140"' build_slot.py && sed -i 's/    variant = "150x140"/    variant = "compact"/' build_slot.py && sed -i 's/usage: build_slot.py \[out.gds.gz\] \[--place-only\] \[--variant 150x140 | compact\]/usage: build_slot.py [out.gds.gz] [--place-only] [--variant compact (default, 112 x 133, confirmed by l2-slot 2026-12-03) | 150x140]/' build_slot.py && grep -n "variant = \|usage:" build_slot.py
+```
+
+</details>
+
+*[Update the builder docstring for the compact box (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="build_slot.py"; s=open(p).read()
+a='''Box 150 x 140 um, R0, lower left at slot_16 (4.2, 225.4) (l2-slot's message of 2026-12-03 05:04 and
+docs/migration/l2-slot/SLOT_PLAN.md); its west edge faces the input pad's core edge across l2-slot's 4.2 um lane.'''
+b='''Box 112 x 133 um (variant compact, the default: coordinator 06:02 "compaction now", confirmed by l2-slot 06:55;
+the first box was 150 x 140, variant 150x140), R0, lower left at slot_16 (4.2, 225.4) (l2-slot's message of
+2026-12-03 05:04 and docs/migration/l2-slot/SLOT_PLAN.md); its west edge faces the input pad's core edge across
+l2-slot's 4.2 um lane.'''
+assert a in s; s=s.replace(a,b)
+a='''    10..60; vdd vss 2 um wide at x >= 110. Metal3 is free over the whole box.'''
+b='''    10..60; vdd vss 2 um wide (compact: x 74.55 / 81.55, west of the 2-unit array; 150x140: x 120.05 / 135.05).
+    Metal3 is free over the whole box except the strap of s2d_m12.'''
+assert a in s; s=s.replace(a,b)
+open(p,"w").write(s)
+EOF
+python3 -c "import ast; ast.parse(open('build_slot.py').read())" && echo ok
+```
+
+</details>
+
+*[Final build of the compact s2d_slot (background) (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 -u build_slot.py > .cache/build_slot_final.log 2>&1
+```
+
+</details>
+
+*[Set task 15 to in_progress.]*
+
+*[Commit the default-variant change (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git add macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_slot.py && git commit -q -m "l2-input-pad: build_slot.py: compact variant (112 x 133) is the default (l2-slot confirmed the box, 06:55)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((i*4)); done
+```
+
+</details>
+
+l2-slot confirmed the 112 × 133 box, and the compact `s2d_slot` is now building into the real layout path in the background, about 12 minutes judging by the trial.
+
+The builder now defaults to the compact box, with the 150 × 140 layout still available as a variant. That change is pushed (`claude/l2-input-pad` at 04518d81).
+
+When the build finishes I'll rerun DRC, LVS, the negative LVS test, the latch-up check and extraction. Then the amplifier's bandwidth and phase margin with both parts extracted. I'll commit everything and send the commit to the coordinator and to l2-slot, who will re-route slot_16 on it.
+
+## Turn 39 — 2026-12-03 08:07
+
+**User:**
+
+<task-notification>
+<task-id>blpweok3s</task-id>
+<tool-use-id>toolu_01RPTkuMRz5cSAnj6CDehomY</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/blpweok3s.output</output-file>
+<status>completed</status>
+<summary>Background command "Final build of the compact s2d_slot (background)" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Final build log and XOR vs the study (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && cut -c1-200 scripts/layout/.cache/build_slot_final.log; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; python3 - <<EOF
+import klayout.db as k
+a=k.Layout(); a.read("$SP/s2d_slot_compact.gds.gz"); b=k.Layout(); b.read("layout/klayout/s2d_slot.gds.gz")
+ta=a.cell("s2d_slot"); tb=b.cell("s2d_slot"); n=0
+for l in a.layer_indexes():
+    info=a.get_info(l); lb=b.find_layer(info)
+    x=k.Region(ta.begin_shapes_rec(l))^(k.Region(tb.begin_shapes_rec(lb)) if lb is not None else k.Region())
+    if not x.is_empty(): n+=1; print("XOR", info, x.count())
+print("layers differing vs the study:", n, "bbox", tb.dbbox())
+EOF
+```
+
+</details>
+
+The final build reproduces the trial exactly (flat XOR 0 on every layer) in a 112 × 133 box. Running the full check set into `verification/s2d_slot/`.
+
+*[Checks, negative LVS, equiv, lu, pex on the compact slot (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+V=verification/s2d_slot; G=layout/klayout/s2d_slot.gds.gz; bash scripts/layout/run_checks.sh $G s2d_slot netlist/lvs/s2d_slot_lvs.spice $V 2>&1 | tail -3; grep -E "Number of devices|Final" $V/magic_lvs/s2d_slot.lvs.out; rm -rf "${V:?}/negative/magic_lvs"; bash ../gf180_cm_io/scripts/lvs_magic.sh $G s2d_slot $V/negative/s2d_slot_wrong_u0_xy.spice s2d_slot $V/negative/magic_lvs 2>&1 | tail -1; python3 scripts/layout/lvs_equiv.py --top s2d_slot --rev origin/claude/g2-input-pad --ref netlist/lvs/s2d_slot_lvs.spice --out $V/lvs_equiv 2>&1 | tail -1; LU=../../scripts/l2_slot/lu_check.py; (echo "# python3 -I scripts/l2_slot/lu_check.py --per-well <gds>  ($(git log -1 --format=%h -- $LU))"; python3 -I $LU --per-well $G) > $V/lu_check_per_well.md 2>&1; grep -c "(ok)" $V/lu_check_per_well.md; grep -v "(ok)" $V/lu_check_per_well.md | tail -2; rm -rf "${V:?}/pex"; bash scripts/layout/pex_magic.sh $G s2d_slot $V/pex "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn" 2>&1 | tail -1; python3 scripts/sim_l2/net_caps.py $V/pex/s2d_slot.pex.spc outp outn x y vcm vbp > $V/pex/net_caps.md; cut -c1-100 $V/pex/net_caps.md
+```
+
+</details>
+
+*[Renders and AC deck on the compact split model (in the cloud container; 25 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; M=macros/gf180mcu_IOPadSingle2Diff; V=$M/verification/s2d_slot; G=$M/layout/klayout/s2d_slot.gds.gz; rm -f $V/render/*.png; python3 -I scripts/primitives/render.py $G $V/render/s2d_slot.png 1400 >/dev/null 2>&1 || echo f1; python3 -I scripts/primitives/render.py $G $V/render/s2d_slot_west.png 1400 --box=0,40,50,100 >/dev/null 2>&1 || echo f2; python3 $M/scripts/sim_l2/split_pex_model.py 100 1 >/dev/null && python3 scripts/acceptance/run_deck.py $M/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml --model pexsplit --tag typ_cw100 -p ac_params -j 6 2>&1 | grep -i "Closed-loop -3\|Phase margin, diff\|Phase margin, common"; python3 $M/scripts/sim_l2/split_pex_model.py 20 1 >/dev/null && python3 scripts/acceptance/run_deck.py $M/verification/acceptance/gf180mcu_IOPadSingle2Diff_typ.yaml --model pexsplit --tag typ -p ac_params -j 6 2>&1 | grep -i "Closed-loop -3\|Phase margin, diff\|Phase margin, common"; git status --short | head -20
+```
+
+</details>
+
+*[Update RESULTS.txt and SLOT_PART.md for the compact build (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff && cat > verification/s2d_slot/RESULTS.txt <<'EOF'
+s2d_slot, SLOT PART of the split (sheet s2d_slot of g2-input-pad, claude/g2-input-pad 98cbd21c), built by
+scripts/layout/build_slot.py (variant compact, the default); session l2-input-pad, 2026-12-03. Box 112 x 133 um (PR
+boundary 0 0 112 133), R0 at slot_16 (4.2, 225.4): coordinator 06:02 "compaction now", confirmed by l2-slot 06:55. The
+first box (150 x 140, variant 150x140, commit d062c2ed / ee02c918) is the coordinator's accepted fallback. Routing:
+l2-slot's glue-mode router (scripts/l2_slot/s16_core.py, router.py at eea9710f, read only), Metal1 / Metal2; one Metal3
+strap (the 2-unit array's resistor tie). The build reproduces the compaction study exactly (flat XOR 0).
+
+scripts/layout/run_checks.sh layout/klayout/s2d_slot.gds.gz s2d_slot netlist/lvs/s2d_slot_lvs.spice verification/s2d_slot
+drc (all but density/antenna): rules 743, items 0 {}
+drc (all decks): items 7 {'DCF.1b': 1, 'M1.4': 1, 'M2.4': 1, 'M3.4': 1, 'M4.4': 1, 'M5.4': 1, 'MT.3': 1}  (density / dummy fill, chip level)
+magic+netgen: LVS s2d_slot vs s2d_slot: MATCH (magic_lvs/s2d_slot.lvs.out; 51 devices)
+negative test (unit u0 of the 2-unit array with its drains xc / yc swapped, negative/s2d_slot_wrong_u0_xy.spice):
+  macros/gf180_cm_io/scripts/lvs_magic.sh ... -> MISMATCH (negative/magic_lvs/)
+
+scripts/layout/lvs_equiv.py --top s2d_slot --rev origin/claude/g2-input-pad --ref netlist/lvs/s2d_slot_lvs.spice --out verification/s2d_slot/lvs_equiv
+EQUIV: MATCH (the LVS reference = g2-input-pad's s2d_slot sheet netlist at 98cbd21c; 45 devices each side after reduction)
+
+lu_check.py --per-well (scripts/l2_slot/lu_check.py, 1e76e21b): 11 n-wells and the substrate all ok (lu_check_per_well.md)
+
+scripts/layout/pex_magic.sh layout/klayout/s2d_slot.gds.gz s2d_slot verification/s2d_slot/pex "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn"
+242 capacitors, no floating node; wiring C per port net: pex/net_caps.md (outp 64.3, outn 72.9, x 49.5, y 47.5, vcm 63.2 fF)
+
+Pins (box frame): west Metal2 x 0..1.2, 0.38 high: outn 86.955, outp 81.955, vbp 69.985, vcm 67.155, x 61.955, y 56.955;
+south Metal2 y 0..1.2: iref x 15.05, en_3v3 25.55, en_3v3_b 50.75 (0.38 wide; en_3v3_b connects to nothing inside),
+vdd x 73.55..75.55, vss 80.55..82.55 (2.0 wide). Metal3: one strap x 85.91..90.61, y 66.20..66.58.
+
+Amplifier with both parts extracted (scripts/sim_l2/split_pex_model.py, typical deck, ac_params; l2-slot's wiring
+estimated 20 fF per output): f3dB 2.053 .. 2.072 MHz (>= 1 MHz), PM_eq 89.1 deg, PMcm_eq 75.5 deg
+(verification/acceptance/results/pexsplit_typ/); 100 fF per output: 1.881 MHz (pexsplit_typ_cw100/).
+EOF
+python3 - <<'EOF'
+p="/home/user/gf180_cm_ip__single2diff2single/docs/migration/l2-input-pad/SLOT_PART.md"; s=open(p).read()
+rep=[
+("""- Layout: `macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_slot.gds.gz`, cell `s2d_slot`, 150 x 140 um, PR boundary
+  0 0 150 140, placed R0 at slot_16 (4.2, 225.4).""",
+"""- Layout: `macros/gf180mcu_IOPadSingle2Diff/layout/klayout/s2d_slot.gds.gz`, cell `s2d_slot`, **112 x 133 um** (compacted,
+  section 5), PR boundary 0 0 112 133, placed R0 at slot_16 (4.2, 225.4). The first build, 150 x 140 um (`d062c2ed`,
+  docs `ee02c918`), is the coordinator's accepted fallback; `build_slot.py --variant 150x140` rebuilds it."""),
+("""- **Metal3 (where / why):** one strap, box x 74.41 .. 79.11, y 74.20 .. 74.58.""",
+ """- **Metal3 (where / why):** one strap, box x 85.91 .. 90.61, y 66.20 .. 66.58 (150 x 140: x 74.41 .. 79.11,
+  y 74.20 .. 74.58)."""),
+("""| South (y 0) | `vdd` / `vss` | x 119.05 .. 121.05 / 134.05 .. 136.05 | Metal2 y 0 .. 1.2, 2.0 wide |""",
+ """| South (y 0) | `vdd` / `vss` | x 73.55 .. 75.55 / 80.55 .. 82.55 (150 x 140: 119.05 .. 121.05 / 134.05 .. 136.05) | Metal2 y 0 .. 1.2, 2.0 wide |"""),
+("""| KLayout DRC, all decks | same | `s2d_slot.drc_all.lyrdb` | density and fill rules only (M1.4 .. M5.4, MT.3, DCF.1a/b): chip level |""",
+ """| KLayout DRC, all decks | same | `s2d_slot.drc_all.lyrdb` | density and fill rules only (M1.4 .. M5.4, MT.3, DCF.1b): chip level |"""),
+("""| Latch-up | `scripts/l2_slot/lu_check.py --per-well` (`eea9710f`) | `lu_check_per_well.md` | 11 n-wells: LU.4 <= 9.64 um, LU.7 >= 3.2 %; substrate LU.3 10.43 um, LU.7 6.0 %: all ok |""",
+ """| Latch-up | `scripts/l2_slot/lu_check.py --per-well` (`1e76e21b`) | `lu_check_per_well.md` | 11 n-wells and the substrate: all ok |"""),
+("""| Extraction | `scripts/layout/pex_magic.sh ... verification/s2d_slot/pex "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn"` | `pex/net_caps.md` | 252 capacitors. Layout C: outp 71.8 (outn 21.2 of it), outn 85.6, x 46.5 (y 13.1 of it), y 46.8, vcm 59.0, vbp 149.9 fF |""",
+ """| Extraction | `scripts/layout/pex_magic.sh ... verification/s2d_slot/pex "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn"` | `pex/net_caps.md` | 242 capacitors, no floating node. Layout C: outp 64.3 (outn 9.5 of it), outn 72.9, x 49.5 (y 16.4 of it), y 47.5, vcm 63.2, vbp 143.7 fF |"""),
+]
+for a,b in rep:
+    assert a in s, a[:70]; s=s.replace(a,b)
+i=s.index("## 3. Bandwidth"); j=s.index("## 4. Open")
+s=s[:i]+"""## 3. Bandwidth and phase margin with both parts' wiring [V]
+
+Model: `verification/acceptance/models/gf180mcu_IOPadSingle2Diff_pexsplit.spice`, written by
+`scripts/sim_l2/split_pex_model.py`. It holds the extracted pad part and the extracted slot part, joined as g2's
+`s2d_sys` (vdd = DVDD, vss = DVSS), so the deck's 12-pin DUT is unchanged. The wiring between the parts is l2-slot's
+and not drawn yet, so it is estimated [I]: 20 fF on each output (the ~100 um branch down l2-slot's lane to s16_ctrl,
+the stubs, the switches) and 1 fF on x, y, vbp, vcm. Deck: the typical-corner copy (`deck_typ.py`),
+`run_deck.py ... --model pexsplit --tag typ -p ac_params`.
+
+| Quantity | Compact 112 x 133, 20 fF / output | Compact, 100 fF / output | 150 x 140, 20 fF / output | 155 um layout (`pex_typ`) | Limit |
+| --- | --- | --- | --- | --- | --- |
+| Closed-loop -3 dB bandwidth | **2.053 .. 2.072 MHz** | 1.874 .. 1.891 MHz | 2.000 .. 2.018 MHz | 1.816 .. 1.832 MHz | >= 1 MHz |
+| Phase margin, differential (equivalent) | 89.1 deg | 89.2 deg | 89.1 deg | 88.2 deg | >= 60 deg |
+| Phase margin, common mode (equivalent) | 75.5 deg | 76.7 deg | 75.0 deg | 75.0 deg | >= 55 deg |
+
+Files: `verification/acceptance/results/pexsplit_typ/` and `.../pexsplit_typ_cw100/` (the compact layout). Going from
+20 to 100 fF per output costs about 9 % of bandwidth. By linear extrapolation [I], several hundred fF more per output
+would still meet 1 MHz, so l2-slot's branch to the switches is not critical. PSRR, CMRR and the closed-loop gain pass
+in the same run (`summary.md`).
+
+"""+s[j:]
+i=s.index("## 4. Open"); 
+s=s[:i]+"""## 4. Compaction (coordinator 06:02; box confirmed by l2-slot 06:55) [V]
+
+Compact placement (`build_slot.py`, variant `compact`, the default): the 2-unit array upright at the east side; the
+outputs' cells (cascodes, load capacitors, load cascodes, pd switches) at its mid-height next to the pad pins; the sink
+below them; the enable / switch cells along the south edge; loads, tree and IP at the top. The width is set by the top
+row (loads 44, tree 30.5, array 24.1 um and gaps), the height by the west column. Same lower-left corner in the slot,
+same west pins; south pins vdd / vss moved west of the array; l2-slot confirmed before the build. Routed on attempt 3;
+the build reproduces the study exactly (flat XOR 0).
+
+| | 150 x 140 (`d062c2ed`) | 112 x 133 (this) |
+| --- | --- | --- |
+| Box area | 21000 um2 | 14896 um2 (-29 %) |
+| outp routed wire (router metal / 0.30 um, pads included, `.cache/s2d_slot_route_<variant>.json`) | about 352 um | about 303 um |
+| outn routed wire | about 426 um | about 355 um |
+| outp / outn layout C (extraction) | 71.8 / 85.6 fF | 64.3 / 72.9 fF |
+| outp-outn coupling | 21.2 fF | 9.5 fF |
+| all routed metal | 1321 um2 | 1127 um2 |
+| f3dB, both parts extracted, 20 fF / output | 2.008 MHz | 2.061 MHz |
+
+The outputs cannot get much shorter in this cell set: the 2-unit array has `outp`'s gate pin at one end and `outn`'s at
+the other, about 121 um apart.
+
+## 5. Open
+
+- The pad part and s2d_slot wait (with g2-input-pad's split) for g1-test-decks' s2d_sys deck; then the full typical
+  deck on the split model.
+"""
+open(p,"w").write(s)
+EOF
+grep -n "^## " /home/user/gf180_cm_ip__single2diff2single/docs/migration/l2-input-pad/SLOT_PART.md
+```
+
+</details>
+
+Section 1 still quotes the 150 × 140 routing numbers. Patching them with the compact build's figures, then committing.
+
+*[Patch doc numbers, commit and push compact build (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 - <<'EOF'
+import json
+r=json.load(open("macros/gf180mcu_IOPadSingle2Diff/scripts/layout/.cache/s2d_slot_route_compact.json"))
+tot={}
+for d in r["metal_um2"].values():
+    for k,v in d.items(): tot[k]=tot.get(k,0)+v
+print({k: round(v) for k,v in tot.items()})
+p="docs/migration/l2-input-pad/SLOT_PART.md"; s=open(p).read()
+import re
+m=re.search(r"It routed every net on attempt 2 \(failed nets first\), with\s+about 110 um2 of Metal1 and 1210 um2 of Metal2\.", s)
+print(bool(m))
+if m:
+    s=s[:m.start()]+f"The compact layout routed every net on attempt 3 (failed nets first), with about {round(tot['M1'])} um2 of\n  Metal1 and {round(tot['M2'])} um2 of Metal2 (150 x 140: attempt 2, 111 / 1210 um2)."+s[m.end():]
+    open(p,"w").write(s)
+EOF
+grep -n "attempt 3" docs/migration/l2-input-pad/SLOT_PART.md | head -3; git add -A macros/gf180mcu_IOPadSingle2Diff docs/migration/l2-input-pad && git commit -q -m "l2-input-pad: s2d_slot compacted to 112 x 133 um (-29 %), l2-slot's confirmed box; checks and bandwidth
+
+Variant compact of build_slot.py (default): the 2-unit array upright at the east side, the outputs'
+cells at its mid-height next to the pad pins. Same lower-left corner and west pins; south vdd / vss
+at x 74.55 / 81.55; Metal3 strap at x 85.91..90.61, y 66.20..66.58. Rebuild = the study (XOR 0).
+KLayout DRC 743 rules 0 items; Magic/netgen LVS match (51 devices); negative MISMATCH; lvs_equiv
+MATCH vs 98cbd21c; lu_check all ok; extraction 242 C: outp 64.3 / outn 72.9 fF (was 71.8 / 85.6),
+outp-outn coupling 9.5 fF (was 21.2); routed outp / outn about 303 / 355 um (was 352 / 426).
+Both parts extracted, 20 fF per output: f3dB 2.061 MHz, PM 89.1 / 75.5 deg (100 fF: 1.881 MHz).
+The 150 x 140 build (d062c2ed / ee02c918) stays as the accepted fallback (--variant 150x140).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((i*4)); done; git log --oneline -1 | cat; git status --short | wc -l
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).  
+Set task 15 to completed.]*
+
+*[RUNLOG, chat log export, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>/dev/null; cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+
+## 2026-12-03 06:00-07:20 UTC: s2d_slot compacted (112 x 133), confirmed by l2-slot, built and checked
+
+- Coordinator: both parts accepted on rerun (migration 65722061: pad part 76aaa1ec, s2d_slot ee02c918 as fallback);
+  compaction now, l2-slot to confirm the box first.
+- build_slot.py --variant compact: the 2-unit array upright at the east side, the outputs' cells at its mid-height by
+  the pad pins. Study (scratch): routed on attempt 3, DRC 0, LVS match, LU ok, f3dB 2.061 MHz. Proposed 112 x 133
+  (same lower-left, west pins fixed; vdd / vss moved to x 74.55 / 81.55); l2-slot confirmed (06:55); final build =
+  the study (XOR 0). Width and height are set by the top row and the west column; the outputs' floor is the 2-unit
+  array (outp / outn gate pins 121 um apart).
+- Before -> after: area 21000 -> 14896 um2; outp / outn routed about 352 / 426 -> 303 / 355 um; layout C 71.8 / 85.6 ->
+  64.3 / 72.9 fF; coupling 21.2 -> 9.5 fF; f3dB 2.008 -> 2.061 MHz (both parts extracted, 20 fF per output).
+- Pushed e28c3c62; reported to the coordinator and l2-slot.
+EOF
+python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -1; git add sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md && git commit -q -m "l2-input-pad RUNLOG: s2d_slot compacted to 112 x 133; chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin HEAD:sudel_buecher 2>&1 | tail -1 && break; sleep $((i*4)); git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher; done
+```
+
+</details>
