@@ -118,3 +118,10 @@ Session `h-harness`, branch `claude/h-harness` of `tatzelbrumm/gf180_cm_ip__sing
   stale final .gz (gzip -n does not overwrite) found and fixed by hand. Stage 1 (GDS + all LVS) 12:40.
 - 14:31 drc-final killed on the coordinator's order (owner abandoned the wide-pad flow; pads back to 75 um).
   Archived as it was: stage2-aborted bundles, no tag. Logs commit adffb42, artifacts 016603c, tree 19f03e1.
+
+## 2026-12-02 22:47-23:15 run 8 (coordinator: Tim's 1 Dec harness, absorb-fill10-example cd187f2), see run8_bundles/README.md
+- Package rebuilt with slot_16 of migration 457c21d (claude/h-harness 9a3581e); local gf180_cm_slot16 bd2d90e.
+- Pass 1: setup_custom.sh's LEF annotation set FIXED_BBOX (0,0,155,350) (LEF ORIGIN dropped): pads 40 um off. Pass 2 with
+  the pad LEF left out (local 4c5daa6): pads at run 7's positions, slot and pads XOR 0 vs package, gds-final rc 0.
+- Finding: Tim's gen_padframe.tcl does not wire custom pad core pins; wrapper 52 labels (run 7: 63); all 13 pad core pins
+  open in the final GDS. make setup: scripts/setup.sh missing. Bundles: artifacts 817b700, tree 7d1b48a, logs cadc70d.

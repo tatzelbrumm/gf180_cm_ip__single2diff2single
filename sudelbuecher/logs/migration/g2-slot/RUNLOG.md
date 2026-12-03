@@ -187,3 +187,44 @@ Pitfalls found: trimming every dangling wire cuts rails (now only from deleted p
 (labels silently missing); another macro's std_inv_2.sym shadowed the glue one in my lookup (now in rc order); leftover IHP wires
 under new devices (vcm_rb chain shorted to vss) - all caught by the compare. Result: 12 sheets, 0 mismatches (check_sheets.py),
 renders in render/; symbols in IHP style (outline, no filled box, owner's remark). Owner: "reasonable starting point".
+
+### 2026-12-02 ~19:15-20:00 — project top sheet and testbenches (coordinator)
+Top sheet gf180_cm_ip__single2diff2single (slot_16 + both pads) drawn with draw_logic.py from a new source netlist
+(netlist/source/), 0 mismatches at top level; slot_16.sym at 40-unit pin pitch. Testbenches tb_tran / tb_mode / tb_powerup drawn
+by tb_sheets.py (sources in one bottom row, staircase wires, rails across the top, load right, code bottom left), each checked
+instance by instance (0 mismatches, mutation-tested) and simulated from the xschem netlist.
+Findings:
+- The sm141064 moscap (voltage-dependent C) stops the transient at t=0: linear stand-ins 2.1 fF/um2, as in the slot decks.
+- The pad symbol name clashes unit_r2 / gf180_cm_io__asig_out break the D2S pad in the combined hierarchy. Each pad's own
+  checks miss it. Reported to the coordinator; scratch --padfix gives the round trip gain 0.997.
+- With the D2S pad correct, enable edges give "timestep too small" in the D2S pad cell, so the round trip holds enable DC on.
+Results: docs/migration/g2-slot/results/testbenches.txt (claude/g2-slot c0fe0141).
+
+### 2026-12-02 ~20:40-21:40 — testbenches on the fixed pads (coordinator)
+Merged migration (g2-output-pad: d2s_unit_r2, pad-cell symbol from macros/gf180_cm_io). The top now netlists with 34 subckts,
+no duplicates, nothing missing, and both pads are identical to each pad netlisted alone. The merged S2D symbol moved its pins
+(same order), so the top sheet was redrawn (0 mismatches).
+slot_16 xschemrc: env(PDK)/PDK_ROOT defaults, and the caller's path proc is no longer overridden (the glue rc's $env(PDK)
+failed when the rc was used alone, which was the source of the IS MISSING tap_2 / nand2_2 / nor2_2 reports).
+Reruns from the sheet netlists, without patching:
+- tran: gain 0.997, offset -0.35 mV.
+- mode: +0.099 / +0.099 / -0.099 / +0.086 V; disabled 0.20 uA. It needed 1 us bit edges: with 1 ns edges the transient stops
+  in the S2D ESD diode.
+- powerup: off 0.014 uA, on 43.75 uA, latches hold 38.87 uA. At the default tolerances the enable after the 3.3 V ramp crawls
+  (> 25 min), so reltol 3e-3 is used (85 s).
+The output pad's Miller caps were already linear in these decks (2.1 fF/um2 stand-ins), so they do not explain the crawl.
+--padfix removed. claude/g2-slot 3ce54ec3.
+
+**~22:10** Power-up cross-check at default tolerances (60 min) agrees with the relaxed run to 4 digits (claude/g2-slot 6cdfdc7d).
+Coordinator merged claude/g2-slot into migration. Standing by.
+
+### 2026-12-03 ~01:45-03:00 — layout dummies on the sheets, per-block testbenches (coordinator, owner decisions)
+Dummies (owner decision 4): added as a [D] frame to oa_core_pd, bias_dist_pd, bg_core_pd, vcm_rb and to their source
+netlists (add_dummies.py). PMOS mirror ends copied from l1-pmos-arrays' committed cells (c33b0ab6: two W 4 L 4 nf 4 per
+mirror, gate on the gate net; P0's partner D = G = S = vpg); NMOS pair / triode ends; resistor dummy stripes. 23 lines
+added, none changed; 13 sheets 0 mismatches; testbenches unchanged (b62b57d9, c628af29, dab9aed8, 11839d6e).
+Per-block testbenches (plan 7352f3dc approved): 11 sheets + run scripts + results + renders (454f3bd9). Lessons: a
+regression window must come from the source run's full corner set (the bandgap's temperature window did not); a stand-in
+must match today's neighbour (the 0.788 V bandgap value was stale); supply current in a transient is not static current
+(DC sweep instead); a least-squares switch solve over loops mixes operating points (black-box residual instead).
+Two proposed limits fail at one corner (LS-P1, CT-P1): kept, proposals sent.
