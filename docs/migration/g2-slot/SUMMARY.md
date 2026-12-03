@@ -48,7 +48,7 @@ layout. Two of the four `g1-test-decks` decks run on the design (section 2, item
 
 **Correction 2026-12-03:** these two files did NOT cover every device: devv skipped the glue cells (level shifters, `hv_inv_1`,
 switches: 136 transistors) and the standard cells. With the fixed `devv.py`, ff -40 C after the input pad split: 555
-devices, none above its supply (`results/slot_modes_split/devv_README.txt`); ss 125 C not rerun yet.
+devices, none above its supply, ff -40 C and ss 125 C (`results/slot_modes_split/devv_README.txt`); the two files below are superseded.
 
 **(2) Device voltages at 5.5 V** (`devv_5v5_ff_m40.txt`, `devv_5v5_ss_125.txt`: every device of `slot_16`, all terminal
 pairs, OA selected, BG selected, disabled, slot 3.3 V off)

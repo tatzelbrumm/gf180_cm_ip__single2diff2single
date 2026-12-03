@@ -20,4 +20,8 @@ Three pre-existing blind spots of devv, fixed 2026-12-03 (b9433f86, 4e994ed0):
     inv_4 x20, tap / diode / fillcap.
  Before: 271 devices (first run of this rerun), 96 (02a1852d: ../devv_5v5_ff_m40.txt) / 103 (../devv_5v5_ss_125.txt).
  Both earlier files therefore left the glue and standard cells unchecked; their claim "every device of slot_16"
- (SUMMARY.md criterion 2) did not hold. The ss 125 C corner has not been rerun with the fixed devv.py.
+ (SUMMARY.md criterion 2) did not hold.
+ss 125 C (same command with "5.5 ss 125", three parallel processes, final devv.py): devv_5v5_ss_125_split.txt and
+_by_model.txt. 555 devices, 0 without node data in all three cases; worst 5.500 V (the ring) on 5 V / 6 V devices, 3.300 V on
+the 3.3 V standard cells, MOS capacitors <= 1.22 V, resistors <= 0.043 V. ../devv_5v5_ff_m40.txt and ../devv_5v5_ss_125.txt
+are marked superseded (first line).
