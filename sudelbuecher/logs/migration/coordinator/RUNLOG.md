@@ -311,3 +311,9 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - Coordinator error: asked g1-test-decks to edit g2-slot's slot test scripts (rule 0); corrected 05:20 (patch for g2-slot).
 - Open owner decisions: s16_ls5 keepers (l2-slot AskUserQuestion pending); frame crossings cosmetic.
 - l2-output-pad re-routing for g2-output-pad ae7d3e20 (polarity swap).
+
+### 2026-12-03 05:50 UTC — l2-output-pad dd26b72b accepted, merge held
+
+- Rerun in `$S/acc_op` (clean worktree @ dd26b72b): `check_all.sh` rebuild, XOR 0 vs commit; DRC coverage only (DCF.1a 5, PL.8, M1.4, M2.4); antenna 0; conn 49/333 clean; Magic/netgen MATCH; lvs_equiv match; LU amplifier 12.78 / 9.53 um, 9.1 / 5.9 %; ESD contacts XOR 0; PDK cells same.
+- Recorded in ACCEPTANCE.md (migration 951fba64). Renders sent to the owner (renders_0550).
+- Merge held: branch carries l2-slot's `scripts/l2_slot/lu_check.py` at bf1f9e2e content (copied by 2784e7d0); add/add conflict with migration. l2-output-pad told to merge migration, take migration's copy, rerun lu_block.
