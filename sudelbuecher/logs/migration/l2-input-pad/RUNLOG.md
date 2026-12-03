@@ -252,3 +252,15 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
 - Before -> after: area 21000 -> 14896 um2; outp / outn routed about 352 / 426 -> 303 / 355 um; layout C 71.8 / 85.6 ->
   64.3 / 72.9 fF; coupling 21.2 -> 9.5 fF; f3dB 2.008 -> 2.061 MHz (both parts extracted, 20 fF per output).
 - Pushed e28c3c62; reported to the coordinator and l2-slot.
+
+## 2026-12-03 07:15-09:20 UTC: deck on the split extracted model (coordinator 07:15)
+
+- Merged migration 51f1a34e (g1-test-decks f719affa: s2d_sys deck, sysbodytie model; my parts merged on migration).
+- pexsplit = extracted pad part 76aaa1ec + extracted compacted s2d_slot e28c3c62 + 20 fF per output.
+- Typical copy, 15 non-MC parameters: split 75 / 2 / 0, sysbodytie (same conditions) 70 / 2 / 5. MC (full yaml):
+  split 5 / 1 (offset min -20.54 mV), sysbodytie 6 / 0; per-iteration data: offset sd 6.54 vs 7.45 mV (same spread,
+  other draws). Full deck, g1's 17 parameters: split 76 / 7 / 0 vs sysbodytie 72 / 6 / 5; status differences: pd_3v3
+  rows 46-50 (Error only in the schematic), row 61 MC offset (Fail only in split, sampling). Bandwidth -12.6 %
+  (min 1.665 MHz), PSRR DVSS -5..-8 dB.
+- The full run's start was delayed until 09:04 (usage-limit pause); it took 10 min. Pushed 4e2b7315, reported.
+- compare_rows.py: row-by-row tables. SPLIT_DECK.md: the report.

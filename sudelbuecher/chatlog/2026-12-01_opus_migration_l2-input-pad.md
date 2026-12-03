@@ -8,7 +8,7 @@ Session `session_01XU3KH9Y3CqVN3kg7ddedhE`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 08:09; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 10:16; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -12511,7 +12511,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for 
 Called mcp__claude-code-remote__send_message (1 lines of output).  
 Set task 15 to completed.]*
 
-*[RUNLOG, chat log export, push notes (in the cloud container).]*
+*[RUNLOG, chat log export, push notes (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -12538,3 +12538,555 @@ Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for 
 ```
 
 </details>
+
+The slot part (`s2d_slot`) is now compacted to 112 × 133 µm, in the box l2-slot confirmed, and passes all checks. The final build is identical to the trial I proposed the box from.
+
+| | 150 × 140 (accepted fallback) | 112 × 133 (now) |
+| --- | --- | --- |
+| Box area | 21 000 µm² | 14 896 µm² (−29 %) |
+| `outp` / `outn` routed wire | ~352 / 426 µm | ~303 / 355 µm |
+| `outp` / `outn` layout capacitance | 71.8 / 85.6 fF | 64.3 / 72.9 fF |
+| `outp`–`outn` coupling | 21.2 fF | 9.5 fF |
+| Bandwidth, both parts extracted (limit ≥ 1 MHz) | 2.008 MHz | 2.061 MHz |
+| Phase margin, differential / common mode | 89.1° / 75.0° | 89.1° / 75.5° |
+
+The bandwidth figures assume 20 fF per output for l2-slot's wiring between the two parts, which isn't drawn yet. At 100 fF per output the bandwidth is still 1.881 MHz.
+
+- **Pins:**
+  - West edge: unchanged, since the pad fixes them.
+  - South edge: `iref`, `en_3v3` and `en_3v3_b` unchanged; `vdd` and `vss` moved west of the 2-unit array, as l2-slot confirmed.
+  - Metal3: the one strap remains, now at x 85.91–90.61, y 66.20–66.58.
+- **Checks:**
+  - DRC: 0 items. The all-decks run flags only chip-level density and fill rules.
+  - LVS: matches with 51 devices, and the deliberately broken reference fails as it should.
+  - The LVS reference is equivalent to g2's `s2d_slot` sheet.
+  - All 11 wells and the substrate pass the latch-up check.
+- **Limit on further shortening:** the outputs can't get much shorter with these cells. In the 2-unit array, `outp` and `outn` connect at opposite ends, about 121 µm apart.
+
+The builder now makes the compact box by default; `--variant 150x140` rebuilds the accepted fallback. Both the coordinator and l2-slot have the commit, and l2-slot will re-route slot_16 on it. The remaining step, the full typical deck on the split model, waits for g1-test-decks' `s2d_sys` deck.
+
+Everything is pushed: `claude/l2-input-pad` at e28c3c62, notes and chat log on `sudel_buecher` at 8aaa95e6. Details are in `docs/migration/l2-input-pad/SLOT_PART.md` and `macros/gf180mcu_IOPadSingle2Diff/verification/s2d_slot/RESULTS.txt`.
+
+## Turn 40 — 2026-12-03 08:09
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The full compaction report already went out; our messages crossed. I'll point the coordinator to it and merge `migration` into my branch now, as asked.
+
+*[Merge migration into the branch and push (in the cloud container; 8 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | wc -l; git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -2; git log --oneline -1 | cat; git diff --stat HEAD~1 HEAD -- macros/gf180mcu_IOPadSingle2Diff | tail -3; for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((i*4)); done
+```
+
+</details>
+
+*[Check what the merge changed in my macro (in the cloud container; 48 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git diff --stat HEAD~1 HEAD -- macros/gf180mcu_IOPadSingle2Diff | grep -v "results/" | cat; git diff --stat HEAD~1 HEAD -- macros/gf180mcu_IOPadSingle2Diff/layout macros/gf180mcu_IOPadSingle2Diff/scripts/layout | cat
+```
+
+</details>
+
+The merge brought in g2's split sheets and netlists and some acceptance results; none of my layout files or layout scripts changed. Replying to the coordinator.
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+The coordinator has merged the pad part (76aaa1ec) and g2-input-pad's split sheets into `migration`.
+
+They asked for the compaction report again because our messages crossed. I re-sent it in short form, with the commands, so they can rerun the checks on the compacted slot part (e28c3c62).
+
+I merged `migration` into `claude/l2-input-pad` and pushed it (bc87c28a). The merge brought in g2's split sheets and netlists. None of my layouts or layout scripts changed.
+
+The only remaining step is the full typical-corner deck on the split model. It waits for g1-test-decks' deck for the joined amplifier (`s2d_sys`).
+
+## Turn 41 — 2026-12-03 08:10
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+l2-slot has locked its build to my compacted slot part (`e28c3c62`) and is re-routing slot_16 on it. Their supply taps sit right under my new vdd and vss pins, and they'll send results with their commit. Nothing on my side needs changing.
+
+The coordinator is rerunning the checks on the compacted slot part. After that, the only step left is the full typical-corner test deck on the joined amplifier, which waits for g1-test-decks' deck.
+
+## Turn 42 — 2026-12-03 08:15
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (23 lines of output).]*
+
+*[Merge migration and find the s2d_sys deck doc (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | wc -l; git fetch -q origin migration && git merge --no-edit origin/migration 2>&1 | tail -1; find . -name "S2D_SYS_DECK.md" -not -path "./.git/*" | head;
+```
+
+</details>
+
+*[Read the s2d_sys deck description (in the cloud container; 84 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git log --oneline -1 origin/migration | cat; git merge-base --is-ancestor origin/migration HEAD && echo "migration in branch"; cat docs/migration/g1-test-decks/S2D_SYS_DECK.md
+```
+
+</details>
+
+*[Regenerate typ deck; list parameters; inspect sysbodytie (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+M=macros/gf180mcu_IOPadSingle2Diff; python3 $M/scripts/layout/deck_typ.py && python3 - <<'EOF'
+import yaml
+for f in ("gf180mcu_IOPadSingle2Diff.yaml","gf180mcu_IOPadSingle2Diff_typ.yaml"):
+    d=yaml.safe_load(open("macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/"+f))
+    print(f, list(d["parameters"]))
+EOF
+ls $M/verification/acceptance/models/ | grep -i bodytie; head -5 $M/verification/acceptance/results/sysbodytie/summary.md; grep -c "Pass\|Fail\|Error" $M/verification/acceptance/results/sysbodytie/summary.md
+```
+
+</details>
+
+*[Check machine resources and MC settings (in the cloud container; 10 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+nproc; free -g | head -2; cd /home/user/gf180_cm_ip__single2diff2single && grep -n "mm_params:" -A30 macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml | grep -n "mismatch\|iterations\|corner\|temp" | head -10
+```
+
+</details>
+
+Four cores, so I'll run the three jobs one after another in a single background script: split model at typical, `sysbodytie` at typical, then the Monte Carlo sets on the split model.
+
+*[Write the sequential deck-run script (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; cat > $SP/run_split_deck.sh <<'EOF'
+#!/bin/bash
+# split-model deck runs for the coordinator's comparison (session l2-input-pad)
+cd /home/user/gf180_cm_ip__single2diff2single
+source .designinit >/dev/null 2>&1
+M=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance
+P15="dc_3v3_params dc_5v0_params dc_iref_params range_params window_3v3_params window_5v0_params ac_params noise_params pd_3v3_params pd_5v0_params fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params"
+python3 macros/gf180mcu_IOPadSingle2Diff/scripts/sim_l2/split_pex_model.py 20 1
+date -u +"A start %H:%M:%S"; python3 scripts/acceptance/run_deck.py $M/gf180mcu_IOPadSingle2Diff_typ.yaml --model pexsplit --tag typ17 -p $P15 -j 4 > /tmp/../var/tmp/split_A.log 2>&1; date -u +"A end %H:%M:%S"
+date -u +"B start %H:%M:%S"; python3 scripts/acceptance/run_deck.py $M/gf180mcu_IOPadSingle2Diff_typ.yaml --model sysbodytie --tag typ17 -p $P15 -j 4 > /tmp/../var/tmp/split_B.log 2>&1; date -u +"B end %H:%M:%S"
+date -u +"C start %H:%M:%S"; python3 scripts/acceptance/run_deck.py $M/gf180mcu_IOPadSingle2Diff.yaml --model pexsplit --tag mc -p ac_mm_params mm_params -j 4 > /tmp/../var/tmp/split_C.log 2>&1; date -u +"C end %H:%M:%S"
+EOF
+sed -i "s#/tmp/../var/tmp/#$SP/#g" $SP/run_split_deck.sh; chmod +x $SP/run_split_deck.sh; grep -n "log" $SP/run_split_deck.sh | head -3
+```
+
+</details>
+
+*[Run the split-model deck runs (background) (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+bash /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/run_split_deck.sh
+```
+
+</details>
+
+The runs have started (split model at typical first). I'm telling the coordinator how I set up the comparison, since it isn't literally the full-corner deck.
+
+*[Called mcp__claude-code-remote__send_message.]*
+
+*[Read the existing deck comparison script (in the cloud container; 40 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+sed -n 1,40p macros/gf180mcu_IOPadSingle2Diff/scripts/sim_l2/compare_decks.py
+```
+
+</details>
+
+You've hit your 5-hour limit · resets 9am (UTC) · out of usage credits
+
+## Turn 43 — 2026-12-03 08:19
+
+**User:**
+
+<task-notification>
+<task-id>bpkvt7ccy</task-id>
+<tool-use-id>toolu_01PdA2UN74RQdkbeLxDSEmDX</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/bpkvt7ccy.output</output-file>
+<status>completed</status>
+<summary>Background command "Run the split-model deck runs (background)" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+You've hit your 5-hour limit · resets 9am (UTC) · out of usage credits
+
+The three deck runs have finished. Reading their timings and the summaries.
+
+*[Check deck run logs and pass/fail counts (in the cloud container; 28 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/bpkvt7ccy.output; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; for x in A B C; do echo "== $x"; tail -3 $SP/split_$x.log; done; R=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results; ls $R | grep -i "typ17\|_mc"; for d in pexsplit_typ17 sysbodytie_typ17 pexsplit_mc sysbodytie; do f=$R/$d/summary.md; [ -f $f ] && echo "$d: pass $(grep -c 'Pass ✅' $f) fail $(grep -c 'Fail ❌' $f) error $(grep -ci 'Error' $f) skip $(grep -c 'Skip' $f)"; done
+```
+
+</details>
+
+The runs finished very fast (A 40 s, B 94 s, C 20 s), and the counts show errors, so I need to look at the rows before trusting anything. Listing every non-pass, non-skip row.
+
+*[List failing and error rows of the three runs (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results; for d in pexsplit_typ17 sysbodytie_typ17 pexsplit_mc; do echo "== $d"; grep "^| " $R/$d/summary.md | grep -v "Pass ✅\|Skip\|Parameter\|:---" | cut -c1-230; done
+```
+
+</details>
+
+*[Compare MC rows and inspect per-run data (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results; grep "^| " $R/pexsplit_mc/summary.md | grep -v "Skip\|Parameter\|:---" | cut -c1-200; echo; grep -i "mismatch" $R/sysbodytie/summary.md | cut -c1-200; ls $R/pexsplit_mc/parameters/; head -30 $R/pexsplit_mc/parameters/mm_params.md
+```
+
+</details>
+
+The summary truncates the per-iteration values. Finding the raw Monte Carlo data for both runs, to compare the offset spread rather than just the extremes.
+
+*[Locate raw MC data files (in the cloud container; 30 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance && ls _work 2>/dev/null | head; find . -path "*mm_params*" -newer results/pexsplit_typ17/summary.md -type f 2>/dev/null | head -10; find . -path "*mm_params*" -name "*.data" 2>/dev/null | head -5; find / -path /proc -prune -o -name "*.data" -newer results/pexsplit_typ17/summary.md -print 2>/dev/null | grep -i mm | head -5
+```
+
+</details>
+
+*[Run MC on sysbodytie and locate both CSVs (in the cloud container; 20 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && source .designinit >/dev/null 2>&1; M=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; python3 scripts/acceptance/run_deck.py $M/gf180mcu_IOPadSingle2Diff.yaml --model sysbodytie --tag mc -p ac_mm_params mm_params -j 4 2>&1 | grep -i "mismatch" | cut -c1-200; cd $M/_work && ls; python3 - <<'EOF'
+import csv, glob, statistics as st
+for tag in ("pexsplit_mc","sysbodytie_mc"):
+    fs=sorted(glob.glob(f"{tag}/runs/*/parameters/mm_params/simulation_summary.csv"))
+    if not fs: print(tag,"no csv"); continue
+    rows=list(csv.DictReader(open(fs[-1])))
+    print(tag, "columns", list(rows[0].keys())[:10], "n", len(rows))
+EOF
+```
+
+</details>
+
+*[Compare MC distributions split vs schematic (in the cloud container; 13 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import csv, glob, statistics as st, ast, re
+def load(tag, par):
+    f=sorted(glob.glob(f"{tag}/runs/*/parameters/{par}/simulation_summary.csv"))[-1]
+    rows=list(csv.DictReader(open(f)))
+    out={}
+    for k,v in rows[0].items():
+        if k in ("run",): continue
+        try: out[k]=[float(x) for x in re.findall(r"[-+]?\d+\.?\d*(?:[eE][-+]?\d+)?", v)]
+        except Exception: pass
+    return out
+for par, cols in (("mm_params", ("Vos_in","Vcm_err","Gain")), ("ac_mm_params", None)):
+    a=load("pexsplit_mc", par); b=load("sysbodytie_mc", par)
+    cols = cols or [c for c in a if c!="iterations"]
+    for c in cols:
+        x,y=a[c],b[c]
+        sc = 1e3 if c in ("Vos_in","Vcm_err") else 1
+        print(f"{par:12s} {c:9s} n={len(x):3d}/{len(y):3d}  split: mean {st.mean(x)*sc:9.4f} sd {st.stdev(x)*sc:8.4f} min {min(x)*sc:9.4f} max {max(x)*sc:9.4f} | sch: mean {st.mean(y)*sc:9.4f} sd {st.stdev(y)*sc:8.4f} min {min(y)*sc:9.4f} max {max(y)*sc:9.4f}")
+EOF
+```
+
+</details>
+
+The CSV is truncated too (only 3 values parsed). The full Monte Carlo data is in one `tb_dc_0.data` file per iteration; checking the format.
+
+*[Inspect MC per-iteration data layout (in the cloud container; 19 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+d=$(ls -d pexsplit_mc/runs/*/parameters/mm_params | tail -1); ls $d; ls $d/run_0 | head; ls $d/run_0 | wc -l; cat $d/run_0/run_14/tb_dc_0.data | head -5; grep -n "mismatch\|iteration\|seed" $d/run_0/run_14/conditions.yaml | head
+```
+
+</details>
+
+*[MC statistics from all iterations, split vs schematic (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+import glob, statistics as st, os
+def load(tag, par, ncol):
+    d=sorted(glob.glob(f"{tag}/runs/*/parameters/{par}"))[-1]
+    vals=[]
+    for f in sorted(glob.glob(f"{d}/run_*/run_*/*.data")):
+        v=open(f).read().split()
+        if len(v)>=ncol: vals.append([float(x) for x in v[:ncol]])
+    return vals
+hdr={"mm_params":["Gain","Vos_in","INL","Vcm_err","Iio","Icore"]}
+a=load("pexsplit_mc","mm_params",6); b=load("sysbodytie_mc","mm_params",6)
+print("n", len(a), len(b))
+for k,c in enumerate(hdr["mm_params"][:4]):
+    x=[r[k] for r in a]; y=[r[k] for r in b]; sc=1e3 if c in("Vos_in","Vcm_err","INL") else 1
+    print(f"{c:8s} split: mean {st.mean(x)*sc:8.3f} sd {st.stdev(x)*sc:7.3f} min {min(x)*sc:8.3f} max {max(x)*sc:8.3f} | schematic: mean {st.mean(y)*sc:8.3f} sd {st.stdev(y)*sc:7.3f} min {min(y)*sc:8.3f} max {max(y)*sc:8.3f}")
+# F-test-ish ratio
+x=[r[1] for r in a]; y=[r[1] for r in b]
+print("sd ratio Vos split/schematic", round(st.stdev(x)/st.stdev(y),3))
+EOF
+```
+
+</details>
+
+*[Row-by-row comparison split vs schematic (typical) (in the cloud container; 65 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && R=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results; python3 - <<'EOF'
+import re
+R="macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results"
+def rows(path):
+    out=[]
+    for line in open(path):
+        if line.startswith("| ") and not line.startswith("| :") and "Parameter" not in line:
+            c=[x.strip() for x in line.strip().strip("|").split("|")]
+            if len(c)>=10: out.append(dict(name=c[0],res=c[2],minl=c[3],minv=c[4],typv=c[6],maxl=c[7],maxv=c[8],st=c[9]))
+    return out
+a=rows(f"{R}/pexsplit_typ17/summary.md"); b=rows(f"{R}/sysbodytie_typ17/summary.md")
+print(len(a),len(b))
+def num(s):
+    m=re.match(r"^([-+0-9.eE]+)",s.replace("​","").strip()); return float(m.group(1)) if m else None
+diff=[]
+for i,(x,y) in enumerate(zip(a,b),1):
+    assert x["name"]==y["name"]
+    if "Skip" in x["st"] and "Skip" in y["st"]: continue
+    same = (x["minv"],x["typv"],x["maxv"],x["st"])==(y["minv"],y["typv"],y["maxv"],y["st"])
+    if not same:
+        rel=[]
+        for k in ("minv","typv","maxv"):
+            p,q=num(x[k]),num(y[k])
+            rel.append(None if p is None or q is None or q==0 else (p-q)/abs(q))
+        diff.append((i,x,y,rel))
+print("rows compared (not skipped in both):", sum(1 for x,y in zip(a,b) if not("Skip" in x["st"] and "Skip" in y["st"])))
+print("rows differing:", len(diff))
+for i,x,y,rel in diff:
+    r=max((abs(v) for v in rel if v is not None), default=None)
+    print(f"{i:3d} {x['name'][:58]:58s} split {x['minv']}/{x['typv']}/{x['maxv']} {x['st'][:5]} | sch {y['minv']}/{y['typv']}/{y['maxv']} {y['st'][:5]} | max rel {r if r is None else round(r,4)}")
+EOF
+```
+
+</details>
+
+*[Full-corner deck on the split model, g1's 17 params (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+source .designinit >/dev/null 2>&1; M=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance; date -u +"start %H:%M:%S"; python3 scripts/acceptance/run_deck.py $M/gf180mcu_IOPadSingle2Diff.yaml --model pexsplit -p dc_3v3_params dc_5v0_params dc_iref_params range_params window_3v3_params window_5v0_params ac_params ac_mm_params noise_params pd_3v3_params pd_5v0_params mm_params fault_params track_ideal_3v3_params track_ref_3v3_params track_ideal_5v0_params track_ref_5v0_params -j 4 > /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/split_full.log 2>&1; date -u +"end %H:%M:%S"
+```
+
+</details>
+
+While the full-corner deck runs, I'm writing a reusable row-by-row comparison script for the report tables.
+
+*[Wrote compare_rows.py (in the cloud container; 1 lines of output).]*
+
+*[Write typ and MC comparison tables (in the cloud container; 15 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+R=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results; python3 macros/gf180mcu_IOPadSingle2Diff/scripts/sim_l2/compare_rows.py $R/pexsplit_typ17/summary.md $R/sysbodytie_typ17/summary.md split schematic docs/migration/l2-input-pad/split_deck_typ17_vs_sysbodytie.md | head -4; python3 macros/gf180mcu_IOPadSingle2Diff/scripts/sim_l2/compare_rows.py $R/pexsplit_mc/summary.md $R/sysbodytie_mc/summary.md split schematic docs/migration/l2-input-pad/split_deck_mc_vs_sysbodytie.md | head -12
+```
+
+</details>
+
+Both comparison tables are written. Committing them with the deck results and the script while the full-corner run continues.
+
+*[See what is untracked or modified (in the cloud container; 7 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | grep -v "_work" | head -20
+```
+
+</details>
+
+*[Commit typ and MC comparison results (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git add docs/migration/l2-input-pad/split_deck_mc_vs_sysbodytie.md docs/migration/l2-input-pad/split_deck_typ17_vs_sysbodytie.md macros/gf180mcu_IOPadSingle2Diff/scripts/sim_l2/compare_rows.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pexsplit_mc macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pexsplit_typ17 macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/sysbodytie_mc macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/sysbodytie_typ17 && git commit -q -m "l2-input-pad: split model (both parts extracted) on the deck: typical 15 parameters and the two MC sets, vs sysbodytie
+
+pexsplit = pad part 76aaa1ec + compacted s2d_slot e28c3c62 extractions + 20 fF per output.
+Typical copy, 15 parameters: split 75 pass / 2 fail / 0 error; sysbodytie (same conditions)
+70 / 2 / 5 (the pd_3v3 operating points that do not converge in the schematic converge here).
+Same two Fail rows (INL, proposed 5 V input range). MC (full yaml, ac_mm + mm, 30 draws):
+split 5 pass / 1 fail (input offset min -20.54 mV, limit 20 mV); sysbodytie 6 / 0. Offset sigma
+6.5 mV (split) vs 7.5 mV (schematic): the same distribution, other draws (instance names / order).
+compare_rows.py writes the tables (docs/migration/l2-input-pad/split_deck_*). Full-corner run of
+g1's 17-parameter command on pexsplit in progress.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((i*4)); done
+```
+
+</details>
+
+The comparison of my split model against g1's schematic model is half done, and the full-corner run is still going in the background.
+
+My split model is the extracted pad part plus the compacted slot part, with my 20 fF-per-output estimate for l2-slot's wiring. g1's `sysbodytie` is the schematic with the resistor-body workaround.
+
+| Run | Split model (pass / fail / error) | Schematic, `sysbodytie` (pass / fail / error) |
+| --- | --- | --- |
+| Typical corner, 15 parameters | 75 / 2 / 0 | 70 / 2 / 5 |
+| Monte Carlo, 2 parameters, 30 draws | 5 / 1 / 0 | 6 / 0 / 0 |
+
+**Typical corner:**
+- Both models fail the same two rows, which already failed before the split: INL, and the proposed 5 V input-range limit.
+- The schematic's 5 errors are g1's known `pd_3v3` operating points that don't converge. They converge and pass on the split model.
+- Every other difference comes from the extracted parasitics, and no status changes:
+  - Bandwidth: 2.06 vs 2.35 MHz.
+  - Supply rejection (PSRR) and common-mode rejection (CMRR): 2–5 dB lower.
+  - Output noise: about 5 % lower, following the lower bandwidth.
+  - Output common-mode error: shifted by about 1.7 mV against a ±30 mV limit.
+  - Leakage when switched off: about 13 % higher.
+
+**Monte Carlo:** the split model's one fail is input offset at −20.54 mV against a ±20 mV limit. The spread is no worse than the schematic's: σ = 6.5 mV on the split model, 7.5 mV on the schematic. The difference is in the random draws, because the extracted netlist names and orders its devices differently. The limit is only about 2.8σ, so a 30-draw sample crosses it roughly one time in seven on either netlist. That is a question about the limit, not the layout.
+
+The typical and Monte Carlo results, comparison tables and script are pushed (`claude/l2-input-pad` at b23cdf8f). Once the full-corner run with g1's exact 17-parameter command finishes, I'll compare it row by row with g1's full-corner result (72 pass / 6 fail / 5 error) and report all of it to the coordinator.
+
+## Turn 44 — 2026-12-03 10:05
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+The coordinator's rerun of e28c3c62 passed and they're merging bc87c28a. Checking whether my full-corner run survived the pause.
+
+*[Check the full-corner run status (in the cloud container; 3 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/behhycb1f.output 2>/dev/null; ps aux | grep "run_deck.py" | grep -v grep | wc -l; tail -3 /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad/split_full.log; ls /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/ | grep -x pexsplit
+```
+
+</details>
+
+The full-corner run is going: its log shows it started at 09:04 by this machine's clock, after the usage-limit pause, and two `run_deck` processes are active. I'll compare it with g1's full-corner `sysbodytie` result (72 pass / 6 fail / 5 error) when it finishes.
+
+## Turn 45 — 2026-12-03 10:15
+
+**User:**
+
+<task-notification>
+<task-id>behhycb1f</task-id>
+<tool-use-id>toolu_01RueJixHpMWWBNtbFWihxYk</tool-use-id>
+<output-file>/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/behhycb1f.output</output-file>
+<status>completed</status>
+<summary>Background command "Full-corner deck on the split model, g1's 17 params" completed (exit code 0)</summary>
+</task-notification>
+
+**Assistant:**
+
+*[Compare the full-corner split run with sysbodytie (in the cloud container; 79 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat /var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/tasks/behhycb1f.output; R=macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results; python3 macros/gf180mcu_IOPadSingle2Diff/scripts/sim_l2/compare_rows.py $R/pexsplit/summary.md $R/sysbodytie/summary.md split sysbodytie docs/migration/l2-input-pad/split_deck_full_vs_sysbodytie.md | cut -c1-330
+```
+
+</details>
+
+*[Wrote SPLIT_DECK.md (in the cloud container; 1 lines of output).]*
+
+*[Commit the full-deck comparison and report doc (in the cloud container; 5 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git status --short | grep -v _work | head; git add docs/migration/l2-input-pad/SPLIT_DECK.md docs/migration/l2-input-pad/split_deck_full_vs_sysbodytie.md macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/results/pexsplit && git commit -q -m "l2-input-pad: full deck (g1's 17 parameters) on the split extracted model: 76 pass / 7 fail / 0 error vs sysbodytie 72 / 6 / 5
+
+pexsplit (pad part 76aaa1ec + compacted s2d_slot e28c3c62, extracted, 20 fF per output) with the
+command of S2D_SYS_DECK.md. Status differences: the five pd_3v3 rows Pass (Error in sysbodytie:
+non-converging operating points there); input offset under mismatch Fail (-20.54 mV, limit 20 mV)
+from Monte Carlo draws (offset sd 6.5 vs 7.5 mV, the same spread). The other six Fail rows are the
+same as before the split. Parasitic changes: bandwidth -12.6..-12.9 % (min 1.665 MHz, limit 1 MHz),
+PSRR DVSS -5..-8 dB, CMRR -3 dB, output noise -4.6 %. SPLIT_DECK.md has every row and its cause.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((i*4)); done; git status --short | grep -v _work | wc -l
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
