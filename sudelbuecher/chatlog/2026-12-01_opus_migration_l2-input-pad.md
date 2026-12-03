@@ -8,7 +8,7 @@ Session `session_01XU3KH9Y3CqVN3kg7ddedhE`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 05:12; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 05:17; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 18:48
 
@@ -9609,7 +9609,7 @@ cd /home/user/sudel && git pull -q --ff-only origin sudel_buecher 2>&1 | tail -1
 
 </details>
 
-*[Update RUNLOG, export chat log, push notes (in the cloud container).]*
+*[Update RUNLOG, export chat log, push notes (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -9640,6 +9640,332 @@ python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-u
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git push origin sudel_buecher 2>&1 | tail -1 && break; sleep $((i*4)); done
+```
+
+</details>
+
+*[See why the notes push failed (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git push origin sudel_buecher 2>&1 | tail -5; git status -sb | head -2
+```
+
+</details>
+
+*[Push notes to sudel_buecher (in the cloud container; 4 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && for i in 1 2 3 4; do git push origin HEAD:sudel_buecher 2>&1 | tail -1 && git status -sb | head -1 | grep -q "ahead" || break; sleep $((i*4)); git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher; done; git status -sb | head -1; git log --oneline -1 | cat
+```
+
+</details>
+
+Notes pushed (254d38cf). Now reporting to the coordinator and sending the fixed pin positions to h-harness.
+
+*[Called ToolSearch (0 lines of output).  
+Called mcp__claude-code-remote__send_message.  
+Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+Pad part done; one item (tail-well LU.7) waits on the coordinator's answer. Updating the task list and moving on to the slot part: the merged-channel NMOS cells are now on migration.
+
+*[Set task 9 to completed.  
+Created task "Tail-well LU.7 2.9 %: second contact row in pmos_unit_array4_g53 (awaiting coordinator)".  
+Set task 10 to in_progress.]*
+
+*[Read the merged NMOS cells' pins (in the cloud container; 64 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cat macros/nmos_primitives/verification/MERGED_PINS.txt 2>/dev/null | head -80; ls macros/nmos_primitives/layout/gds/ | grep -i s2d
+```
+
+</details>
+
+*[Survey slot-part primitives: sizes and pin edges (in the cloud container; 16 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && python3 - <<'EOF'
+import os, sys
+sys.path.insert(0,".")
+import l2route as R
+ROOT="/home/user/gf180_cm_ip__single2diff2single"
+N=f"{ROOT}/macros/nmos_primitives/layout/gds"; P=f"{ROOT}/macros/l1_pmos_primitives/layout"; PS=f"{ROOT}/macros/passives/layout/gds"; OWN=f"{ROOT}/macros/gf180mcu_IOPadSingle2Diff/layout/klayout/prims"
+cells=[(N,"nsink_s2d_pad"),(N,"nsink_s2d_narrow"),(N,"nsink_s2d_el"),(N,"ncasc_s2d_pad"),(N,"nmirror_tree_s2d_pad"),(N,"nsw_s2d_pad"),(N,"nen_s2d_pad"),
+ (P,"pmos_s2d_loads"),(P,"pmos_s2d_load_cascodes"),(P,"pmos_s2d_bias_tails"),(P,"pmos_s2d_pd_switches"),(OWN,"pmos_s2d_ip"),(OWN,"pmos_unit_array2_g50"),(OWN+"/passives/layout/gds","deg_r2_ab"),(PS,"capl_pair")]
+tot=0
+for d,c in cells:
+    g=os.path.join(d,c+".gds")
+    if not os.path.exists(g): print("MISSING",g); continue
+    pins,(w,h),name=R.read_pins(g)
+    tot+=w*h if c not in("nsink_s2d_pad","nsink_s2d_narrow","deg_r2_ab") else 0
+    def edge(x,y):
+        dd={"N":h-y,"S":y,"W":x,"E":w-x}; e=min(dd,key=dd.get); return e if dd[e]<2 else "in"
+    summ={}
+    for n,v in pins.items():
+        es=sorted(set(edge(x,y)+("1" if l==34 else "2" if l==36 else str(l)) for l,x,y in v))
+        summ[n]=",".join(es)
+    print(f"{c:24s} {w:6.2f} x {h:6.2f} = {w*h:7.0f}  " + " ".join(f"{n}[{e}]" for n,e in sorted(summ.items())))
+print("sum (one sink form, no deg_r2 since inside array):", round(tot))
+EOF
+```
+
+</details>
+
+*[Search for a room reservation for s2d_slot (in the cloud container; 17 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && git fetch -q origin claude/l2-slot 2>&1|tail -1; git grep -n -i "s2d_slot" origin/migration -- docs | head -10; git grep -n -i "s2d_slot\|input pad\|IOPadSingle2Diff" origin/claude/l2-slot -- docs/migration/l2-slot | head -15
+```
+
+</details>
+
+*[Read l2-slot's free-area plan near the input pad (in the cloud container; 66 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git show origin/claude/l2-slot:docs/migration/l2-slot/SUMMARY.md | sed -n 25,40p; git show origin/claude/l2-slot:docs/migration/l2-slot/FREE_AREA.md | sed -n 1,50p
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+While that's pending, reading how the 155 µm builder wired these same cells (route_eh), since the slot part reuses them.
+
+*[Read the EH routing of the 155 um builder (in the cloud container; 191 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && sed -n 420,610p build_pad_wide.py
+```
+
+</details>
+
+*[Find NMOS netlists and g2's s2d_pd subcircuits (in the cloud container; 39 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && ls macros/nmos_primitives/netlist/schematic/ | grep -i "s2d"; grep -n "kpm" macros/gf180mcu_IOPadSingle2Diff/scripts/layout/build_pad_wide.py | head -3; git show origin/claude/g2-input-pad:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_slot.spice | sed -n 45,60p; git show origin/claude/g2-input-pad:macros/gf180mcu_IOPadSingle2Diff/netlist/source/s2d_pd.spice | grep -n "subckt\|^X" | head -30
+```
+
+</details>
+
+*[Read the current main of the netlist writer (in the cloud container; 55 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadSingle2Diff/scripts/layout && sed -n 85,140p write_lvs_netlist.py
+```
+
+</details>
+
+*[Add slot-part mode; check other modes unchanged (in the cloud container; 35 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="write_lvs_netlist.py"; s=open(p).read()
+rep=[
+('''       macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice)
+The output''','''       macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice)
+       write_lvs_netlist.py --slot-part [--sink <nsink cell>] [out.spice]
+       (the slot part s2d_slot: everything but the pad part; supplies vdd / vss; ports vdd vss iref en_3v3 en_3v3_b
+       vcm vbp x y outp outn, g2-input-pad's s2d_slot.spice; sink form default nsink_s2d_pad; default
+       macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/s2d_slot_lvs.spice)
+The output'''),
+('''    "nsink_s2d_el": f"{M}/nmos_primitives/netlist/schematic/nsink_s2d_el_magic.spice",''',
+'''    "nsink_s2d_el": f"{M}/nmos_primitives/netlist/schematic/nsink_s2d_el_magic.spice",
+    "nsink_s2d_pad": f"{M}/nmos_primitives/netlist/schematic/nsink_s2d_pad_magic.spice",
+    "nsink_s2d_narrow": f"{M}/nmos_primitives/netlist/schematic/nsink_s2d_narrow_magic.spice",'''),
+('''PAD_PART_PORTS = "DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y"
+''','''PAD_PART_PORTS = "DVDD DVSS VDD VSS pad outn outp vref vbp vcm x y"
+SLOT_PART_PORTS = "vdd vss iref en_3v3 en_3v3_b vcm vbp x y outp outn"
+SINKS = ("nsink_s2d_el", "nsink_s2d_pad", "nsink_s2d_narrow")
+'''),
+('''    args = sys.argv[1:]
+    pad_part = "--pad-part" in args
+    args = [a for a in args if a != "--pad-part"]
+    out = args[0] if args else os.path.join(
+        M, "gf180mcu_IOPadSingle2Diff/netlist/lvs/gf180mcu_IOPadSingle2Diff" + ("_pad75" if pad_part else "") +
+        "_lvs.spice")
+    blocks = {k: subckt_text(v, k) for k, v in SRC.items() if not pad_part or k in PAD_PART}
+    L = []''','''    args = sys.argv[1:]
+    pad_part = "--pad-part" in args
+    slot_part = "--slot-part" in args
+    sink = "nsink_s2d_pad" if slot_part else "nsink_s2d_el"
+    if "--sink" in args:
+        k = args.index("--sink")
+        sink = args[k + 1]
+        del args[k:k + 2]
+    assert sink in SINKS, sink
+    args = [a for a in args if a not in ("--pad-part", "--slot-part")]
+    name = "s2d_slot" if slot_part else "gf180mcu_IOPadSingle2Diff" + ("_pad75" if pad_part else "")
+    out = args[0] if args else os.path.join(M, f"gf180mcu_IOPadSingle2Diff/netlist/lvs/{name}_lvs.spice")
+    keep = PAD_PART if pad_part else None
+    blocks = {k: subckt_text(v, k) for k, v in SRC.items()
+              if (keep is None or k in keep) and (k not in SINKS or k == sink)
+              and not (slot_part and k in ("gf180_cm_io__asig_in", "rtie_pair", "pmos_unit_array4_g53", "deg_r4_ab"))}
+    L = []
+    if slot_part:
+        return slot(L, blocks, out, sink)'''),
+('''    if pad_part:
+        return finish(L, blocks, out, PAD_PART_PORTS, "pad part of the split (build_pad75.py)")
+    L.append(inst("sink", "nsink_s2d_el", dict(y="y", x="x", vbn="vbn", vss="DVSS", xc="xc", yc="yc"), blocks))''',
+'''    if pad_part:
+        return finish(L, blocks, out, PAD_PART_PORTS, "pad part of the split (build_pad75.py)")
+    amp_rest(L, blocks, sink)
+    return finish(L, blocks, out, "DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b", None)
+
+
+def slot(L, blocks, out, sink):
+    """s2d_slot: the 2-unit array with deg_r2_ab and the rest of the amplifier; supplies vdd / vss."""
+    c = {"vdd": "DVDD", "vbp": "vbp"}
+    for u, (gp, gn, xn, yn) in UNIT2.items():
+        c.update({f"{u}_gp": gp, f"{u}_gn": gn, f"{u}_x": xn, f"{u}_y": yn,
+                  f"{u}_sa": f"a2_{u}_sa", f"{u}_sb": f"a2_{u}_sb"})
+    L.append(inst("a2", "pmos_unit_array2_g50", c, blocks))
+    rc = {"vss": "DVSS"}
+    for u in UNIT2:
+        rc[f"a{u[1]}"] = f"a2_{u}_sa"
+        rc[f"b{u[1]}"] = f"a2_{u}_sb"
+    L.append(inst("ra2", "deg_r2_ab", rc, blocks))
+    amp_rest(L, blocks, sink)
+    L = [re.sub(r"\\bDVSS\\b", "vss", re.sub(r"\\bDVDD\\b", "vdd", l)) for l in L]
+    return finish(L, blocks, out, SLOT_PART_PORTS, f"slot part s2d_slot of the split (sink form {sink})",
+                  top="s2d_slot")
+
+
+def amp_rest(L, blocks, sink):
+    """Everything of the amplifier outside the pad and the unit arrays."""
+    L.append(inst("sink", sink, dict(y="y", x="x", vbn="vbn", vss="DVSS", xc="xc", yc="yc"), blocks))'''),
+('''    L.append(inst("ip", "pmos_s2d_ip", dict(vss="DVSS", en_b="en_b", vdd="DVDD"), blocks))
+    return finish(L, blocks, out, "DVDD DVSS VDD VSS pad outp outn vcm vref iref en_3v3 en_3v3_b", None)
+
+
+def finish(L, blocks, out, port_list, note):''','''    L.append(inst("ip", "pmos_s2d_ip", dict(vss="DVSS", en_b="en_b", vdd="DVDD"), blocks))
+
+
+def finish(L, blocks, out, port_list, note, top="gf180mcu_IOPadSingle2Diff"):'''),
+('''        f.write(f".subckt gf180mcu_IOPadSingle2Diff {port_list}\\n")
+        f.write(body + "\\n.ends gf180mcu_IOPadSingle2Diff\\n")''','''        f.write(f".subckt {top} {port_list}\\n")
+        f.write(body + f"\\n.ends {top}\\n")'''),
+]
+for a,b in rep:
+    assert a in s, a[:70]
+    s=s.replace(a,b)
+open(p,"w").write(s)
+EOF
+grep -n "nets = {" write_lvs_netlist.py; SP=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451/scratchpad; python3 write_lvs_netlist.py $SP/full2.spice && diff <(grep -v '^\*' ../../netlist/lvs/gf180mcu_IOPadSingle2Diff_lvs.spice) <(grep -v '^\*' $SP/full2.spice) && echo full-unchanged; python3 write_lvs_netlist.py --pad-part $SP/pad2.spice && diff <(grep -v '^\*' ../../netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice) <(grep -v '^\*' $SP/pad2.spice) && echo pad-unchanged; python3 write_lvs_netlist.py --slot-part && tail -18 ../../netlist/lvs/s2d_slot_lvs.spice
+```
+
+</details>
+
+*[Equivalence check of s2d_slot reference vs g2 sheet (in the cloud container; 9 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+python3 - <<'EOF'
+p="lvs_equiv.py"; s=open(p).read()
+rep=[
+('''       lvs_equiv.py --rev <r> --ref <wrong.spice> --out <dir>   (negative test with a deliberately wrong reference)''',
+'''       lvs_equiv.py --rev <r> --ref <wrong.spice> --out <dir>   (negative test with a deliberately wrong reference)
+       lvs_equiv.py --top s2d_slot --rev <r> --ref netlist/lvs/s2d_slot_lvs.spice --out <dir>   (slot part of the split)'''),
+('''SRC_FILES = [f"{MAC}/netlist/source/{f}.spice" for f in
+             ("gf180mcu_IOPadSingle2Diff", "s2d_units", "s2d_mpdda", "s2d_pd", "s2d_pad_in")] + \\
+            ["macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice"]''',
+'''SRC_FILES = [f"{MAC}/netlist/source/{f}.spice" for f in
+             ("gf180mcu_IOPadSingle2Diff", "s2d_units", "s2d_mpdda", "s2d_pd", "s2d_pad_in")] + \\
+            ["macros/gf180_cm_io/netlist/schematic/gf180_cm_io__asig_in.spice"]
+SLOT_FILES = [f"{MAC}/netlist/source/{f}.spice" for f in ("s2d_slot", "s2d_units", "s2d_pd")]'''),
+('''    args = sys.argv[1:]
+    global REF, OUT''','''    args = sys.argv[1:]
+    global REF, OUT, TOP, SRC_FILES
+    if "--top" in args:
+        TOP = args[args.index("--top") + 1]
+        if TOP == "s2d_slot":
+            SRC_FILES = SLOT_FILES'''),
+('''    m = re.search(rf"^\\.subckt\\s+{PAD}\\b.*?^\\.ends.*?$", open(REF).read(), re.S | re.M | re.I)
+    pad_txt = m.group(0) + "\\n\\n"''','''    m = re.search(rf"^\\.subckt\\s+{PAD}\\b.*?^\\.ends.*?$", open(REF).read(), re.S | re.M | re.I)
+    pad_txt = m.group(0) + "\\n\\n" if m else ""'''),
+]
+for a,b in rep:
+    assert a in s, a[:70]
+    s=s.replace(a,b)
+open(p,"w").write(s)
+EOF
+cd ../.. && python3 scripts/layout/lvs_equiv.py --top s2d_slot --rev origin/claude/g2-input-pad --ref netlist/lvs/s2d_slot_lvs.spice --out verification/s2d_slot/lvs_equiv 2>&1 | grep -v "dummy" | tail -30
+```
+
+</details>
+
+*[Called ReadNotifications (51 lines of output).]*
+
+*[Recheck pad equivalence and commit slot reference (in the cloud container; 6 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/gf180_cm_ip__single2diff2single && python3 macros/gf180mcu_IOPadSingle2Diff/scripts/layout/lvs_equiv.py --rev origin/claude/g2-input-pad --ref macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/gf180mcu_IOPadSingle2Diff_pad75_lvs.spice --out macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/lvs_equiv_pad75 2>&1 | tail -1; git status --short | head; git add macros/gf180mcu_IOPadSingle2Diff/scripts/layout/write_lvs_netlist.py macros/gf180mcu_IOPadSingle2Diff/scripts/layout/lvs_equiv.py macros/gf180mcu_IOPadSingle2Diff/netlist/lvs/s2d_slot_lvs.spice macros/gf180mcu_IOPadSingle2Diff/verification/s2d_slot macros/gf180mcu_IOPadSingle2Diff/verification/gf180mcu_IOPadSingle2Diff/lvs_equiv_pad75 && git commit -q -m "l2-input-pad: s2d_slot LVS reference (primitive level, nsink_s2d_pad), equivalent to g2's s2d_slot sheet
+
+write_lvs_netlist.py --slot-part [--sink <form>]: the 2-unit array with deg_r2_ab and the rest of
+the amplifier, supplies vdd / vss, ports as g2-input-pad's s2d_slot.spice. lvs_equiv.py --top s2d_slot
+against origin/claude/g2-input-pad 98cbd21c (read only): MATCH, 45 devices each side after the
+listed reductions (verification/s2d_slot/lvs_equiv/). The pad-part check reruns unchanged (MATCH).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && git log --oneline -1 | cat
+```
+
+</details>
+
+*[Push the slot reference commit (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+for i in 1 2 3 4; do git push origin claude/l2-input-pad 2>&1 | tail -1 && break; sleep $((i*4)); done
+```
+
+</details>
+
+*[RUNLOG entry, chat log export, push notes (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && cat >> sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md <<'EOF'
+
+## 2026-12-03 04:15-04:35 UTC: answers; s2d_slot reference; waiting for l2-slot's box
+
+- Coordinator: unit_array belongs to l1-pmos-arrays (rule 0); it adds the ring-rows option and rebuilds
+  pmos_unit_array4_g53 with a second tail-ring row; I place it when accepted (then the pad part is accepted).
+  g1-pad-devices renames the cdm_right cells itself (*_cdmr); my rename goes then. h-harness: _cdmr names fine;
+  Tim's frame does not strap custom pad pins (l2-slot owns the overlapping stubs).
+- s2d_slot: write_lvs_netlist.py --slot-part (sink form nsink_s2d_pad), lvs_equiv.py --top s2d_slot against
+  claude/g2-input-pad 98cbd21c: MATCH, 45 devices each side after reduction. Pushed cfa921fa.
+- Box for s2d_slot: proposed about 190 x 95 um in l2-slot's O5 (x 10..232, y 312..412, slot coordinates); pad pins
+  land at slot y 332.355 - pad x (outn 312.36 .. y 282.36). l2-slot answers with the box (size, origin, pin edge).
+  Pins in the order outn outp vbp vcm x y on one edge; vref's lane stays free; pad-side routes on Metal2.
+EOF
+python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/dfab4d19-506a-5e6f-9da6-b460f6dcc451.jsonl sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md "Migration session l2-input-pad" session_01XU3KH9Y3CqVN3kg7ddedhE claude-opus-5-5 2>&1 | tail -1; git add -A sudelbuecher/logs/migration/l2-input-pad/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l2-input-pad.md && git commit -q -m "l2-input-pad RUNLOG: s2d_slot reference, waiting for l2-slot's box; chat log export
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH9Y3CqVN3kg7ddedhE" && for i in 1 2 3 4; do git fetch -q origin sudel_buecher && git merge -q --no-edit origin/sudel_buecher 2>/dev/null; git push origin HEAD:sudel_buecher 2>&1 | tail -1 && git status -sb | head -1 | grep -qv ahead && break; sleep $((i*4)); done; git log --oneline -1 | cat
 ```
 
 </details>

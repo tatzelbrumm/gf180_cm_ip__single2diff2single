@@ -190,3 +190,15 @@ Branch `claude/l2-input-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2single`, s
   are read with git show (lvs_equiv --rev).
 - Merged migration 6b5bf901 (l1-nmos-arrays 20604d0c merged channels, l1-pmos-arrays fddad169, g2-slot) as 260834b9.
 - Pushed 09789c70. Docs: PAD_PART.md. Open: tail-well LU.7 (unit_array has no ring_rows option; asked).
+
+## 2026-12-03 04:15-04:35 UTC: answers; s2d_slot reference; waiting for l2-slot's box
+
+- Coordinator: unit_array belongs to l1-pmos-arrays (rule 0); it adds the ring-rows option and rebuilds
+  pmos_unit_array4_g53 with a second tail-ring row; I place it when accepted (then the pad part is accepted).
+  g1-pad-devices renames the cdm_right cells itself (*_cdmr); my rename goes then. h-harness: _cdmr names fine;
+  Tim's frame does not strap custom pad pins (l2-slot owns the overlapping stubs).
+- s2d_slot: write_lvs_netlist.py --slot-part (sink form nsink_s2d_pad), lvs_equiv.py --top s2d_slot against
+  claude/g2-input-pad 98cbd21c: MATCH, 45 devices each side after reduction. Pushed cfa921fa.
+- Box for s2d_slot: proposed about 190 x 95 um in l2-slot's O5 (x 10..232, y 312..412, slot coordinates); pad pins
+  land at slot y 332.355 - pad x (outn 312.36 .. y 282.36). l2-slot answers with the box (size, origin, pin edge).
+  Pins in the order outn outp vbp vcm x y on one edge; vref's lane stays free; pad-side routes on Metal2.
