@@ -365,3 +365,16 @@ Repository `tatzelbrumm/gf180_cm_ip__single2diff2single`; task `docs/launch/COOR
 - No blocked session; l2-slot's turn had failed at the usage limit (07:18), told its state, stands by.
 - g2-slot 2289080c (patch applied, slot_modes 14/14 identical to g1-test-decks): my slot_modes rerun running; merge on match, then l2-slot 3f5dbfdc, then h-harness go. crit3 / ramp_glitch / devv follow separately (2.5-4 h).
 - l2-input-pad: split-model deck comparison running.
+
+### 2026-12-03 09:20 UTC — l2-input-pad 4e2b7315
+
+- Deck on the split extracted pads (model pexsplit): 76 pass / 7 fail / 0 error. My rerun: model regenerates unchanged; ac and pd_3v3 parameter files identical. Accepted, merged (89e0df5c); acceptance ac4464f4.
+- New Fail: input offset under mismatch, min -20.539 mV vs +-20 mV (sd about 7 mV). Owner question 4.
+- Input pad complete on migration. l2-input-pad stands by.
+
+### 2026-12-03 09:35 UTC — g2-slot and l2-slot merged
+
+- g2-slot 2289080c: my slot_modes 3.3 V typical rerun (29 min) identical to its committed result, 14/14. Accepted, merged (4a5fdd84).
+- l2-slot 3f5dbfdc merged (df8a385c). Acceptance 912d235b (also corrects the 4e2b7315 entry time from 09:40 to 09:20).
+- h-harness: go sent (base migration 912d235b; steps 1-5: input pad views 75 um, output pad views, hand-off package, slot checks, pin names).
+- Running: g2-slot crit3 / ramp_glitch / devv. Open for the owner: R1..R4 body, s16_ls5 keepers, frame crossings, input offset limit.
