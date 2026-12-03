@@ -300,3 +300,192 @@ Schematic master (owner): s16_ctrl with level_shift_5v x8 (inverted inputs) + hv
 reserved per shifter). Coordinator rerun on the committed GDS: s16_ctrl DRC 743 rules {} and "Netlists match";
 slot_16 DRC 743 rules {}; check_box PASS; lvs_compare MATCH; lvs_equiv_all slot/ctrl MATCH, N1..N5 MISMATCH;
 check_pad_pins PASS. slot_16 layout now matches migration's schematic. s16_bg unchanged (hold).
+
+## 2026-12-02 20:45 UTC: project top sheet and testbenches (`claude/g2-slot`, 2 Dec 20:29) — ACCEPTED, merged
+
+`schematic/xschem/gf180_cm_ip__single2diff2single.sch` (slot_16 + both pads) and `testbenches/xschem/` (_tb_tran,
+_tb_mode, _tb_powerup). Coordinator rerun: check_sheets 13 sheets TOTAL MISMATCHES 0; `tb_sheets.py tran mode` from
+the sheets' own netlists (21/21 instances, 0 mismatches each): round-trip gain 0.997011, offset to vcm -0.345 mV,
+I(vdd_5v0) 43.75 uA; modes out-vcm default +0.0991, mon +0.0994 (bus 1.204 / 1.006 V), swap -0.0994, bg_select
++0.0856, disabled en_3v3 0, 0.197 uA. Not rerun: powerup (85 s; session: 3.3 V off 0.014 uA, after 3.3 V drop
+38.87 uA held on: keeper open). Also fixed: slot xschemrc PDK defaults (as_sc symbols found).
+
+## l2-slot: s16_core repartition, phase 1 (claude/l2-slot f92fa16a), 2026-12-03 00:40 UTC
+
+Rerun: `python3 scripts/l2_slot/prims.py fetch; python3 scripts/l2_slot/s16_core_partition.py <migration 847e50f6 worktree>`
+(PDK=gf180mcuD, PDK_ROOT=/foss/pdks), rc 0. All 152 generated lines appear verbatim in section 2 of
+`docs/migration/l2-slot/S16_CORE_PARTITION.md`; only the headings differ (the document numbers them 2.1 to 2.9).
+48 sheet devices in s16_core, all with the sheet's model, W/L/nf and nets. **ACCEPTED** (report; no layout changed).
+Phase 2 waits for the owner: decision 1 (bandgap legs), decision 2 (OA mirror split), dummies; and the owner's request
+of 00:35: primitives annotated by dashed frames on the transistor-level sheets, as in the IHP project.
+
+## l2-slot: s16_core repartition, phase 1 complete (claude/l2-slot d4fb62f9), 2026-12-03 00:30 UTC
+
+Rerun of `s16_core_partition.py` against migration eec51b5e (with the owner's hand edits e218eb73): rc 0, all 117
+generated table lines appear verbatim in `S16_CORE_PARTITION.md`. Primitive-to-schematic map (section 6,
+`PRIM_SHEET_MAP.md`, `render/*_prims.png`, 95f2e4e9): sheets re-netlisted, 13 sheets, 0 mismatches (l2-slot's run;
+images inspected by the coordinator). Section 7 (primitive inventory: 15 new cells, 8 retired) is a proposal, not
+generated. **ACCEPTED** as the phase 1 report. Phase 2 waits for the owner's decisions 1 to 4 (section 4).
+
+## Primitive re-layout (PRIMITIVE_RELAYOUT_TASK.md), l2-slot and l1-pmos-arrays cells, 2026-12-03 01:30 UTC
+
+Reruns (USER=root, PDK=gf180mcuD, PDK_ROOT=/foss/pdks), each in a clean worktree of the branch head:
+
+| Branch @ commit | Command | Result |
+| --- | --- | --- |
+| `claude/l2-slot` @ 833c8481 | `python3 scripts/l2_slot/relayout_prims.py fetch; python3 scripts/l2_slot/relayout_prims.py l2s_su_oa nsw_rb_slot l2s_tgp l2s_tsn bg_nsmall_slot l2s_n_w10l1 l2s_n_w1l1 l2s_n_w0p5l2 l2s_p_w4l1 l2s_p_w1l1 capb_cb_w12l12 capb_cb_w8l18 capb_cb_w6l24` | rc 0; every cell KLayout DRC 0 (capb_cb_*: lone-cell density rules only), KLayout LVS match, Magic DRC 0, netgen match; negative test fails as expected (capb_cb_w8l18 / w6l24 fail against the 12 x 12 netlist, as reported) |
+| `claude/l1-pmos-arrays` @ 6b6bf081 | `python3 -I scripts/primitives/pmos_build.py pmos_oa_mirror pmos_oa_cascodes; ... --magic ...` | rc 0; both DRC clean, LVS match, negative test fails, Magic DRC 0, netgen match |
+
+Rebuilt GDS vs committed GDS, KLayout XOR per layer: 0 for all 15 cells (l2s_su_oa, nsw_rb_slot, l2s_tgp, l2s_tsn,
+bg_nsmall_slot, 5 generic l2s_n/p cells, 3 capb_cb variants, pmos_oa_mirror, pmos_oa_cascodes).
+**ACCEPTED** as layouts. Owner decisions still open: capb_cb variant (l2-slot recommends 12 x 12). Back-annotation
+for g2-slot: P8C 2 x 4 um -> 5 x 1.6 um (W 8 unchanged); P0C, P2C leave pmos_oa_cascodes. l1-nmos-arrays' 9 cells:
+not yet accepted (owner: dummy gate net in 7 cells, DFLD removed in nfold_rb_slot, five cells larger than before).
+
+Addendum 01:35 UTC: `claude/l2-slot` @ 826d5eb6 (renders redone, cropped, sizes in the image). KLayout XOR of all
+15 changed GDS files against 833c8481 (the accepted state): 0 each. Acceptance carries over; only renders and docs
+changed. Owner (in l2-slot's session): bg_nsmall_slot, oa_nsmall_slot, pmos_slot_switches (and P0C / P2C) are the
+starting point for the block (stretto) stage, not final.
+
+## Primitive re-layout, l1-nmos-arrays: nine gate-line cells, 2026-12-03 01:50 UTC
+
+Branch `claude/l1-nmos-arrays` @ 6e33ad80 (BNC out of nfold_rb_slot; one-row guard ring on all nine cells). The next
+commit 2b1982e1 changes only `macros/nmos_primitives/verification/RING.md` (latch-up table).
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Rebuild | `export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; python3 scripts/primitives/nmos/run_nmos.py bg_npair_slot oa_npair_slot oa_triode_slot nmirror_rb_slot nmirror_bd_slot nfold_rb_slot ncasc_d2s_pad ncasc_s2d_pad nab_d2s_pad --out <tmp>` | rc 0; all nine: KLayout DRC, KLayout LVS, Magic DRC, netgen PASS; negative LVS test does not match (PASS) |
+| XOR | KLayout per-layer XOR, rebuilt vs `macros/nmos_primitives/layout/gds/<cell>.gds` | 0 for all nine |
+| Latch-up | `scripts/l2_slot/lu_check.py` (claude/l2-slot bf1f9e2e) on the rebuilt GDS | all ok; values below, identical to RING.md |
+
+| Cell | W x H um | Area um2 (before) | LU.3 um (<= 15) | LU.7 (>= 3 %) |
+| --- | --- | --- | --- | --- |
+| bg_npair_slot | 36.28 x 17.32 | 628 (679) | 2.88 | 3.5 % |
+| oa_npair_slot | 58.25 x 16.10 | 938 (1007) | 6.27 | 4.9 % |
+| oa_triode_slot | 12.28 x 23.24 | 285 (319) | 2.88 | 6.4 % |
+| nmirror_rb_slot | 21.08 x 12.64 | 266 (298) | 3.78 | 8.2 % |
+| nmirror_bd_slot | 22.88 x 11.74 | 269 (301) | 2.88 | 7.2 % |
+| nfold_rb_slot | 44.96 x 6.84 | 308 (455) | 1.97 | 12.6 % |
+| ncasc_d2s_pad | 44.84 x 15.12 | 678 (734) | 5.45 | 5.1 % |
+| ncasc_s2d_pad | 34.96 x 14.44 | 505 (551) | 4.45 | 7.7 % |
+| nab_d2s_pad | 32.54 x 12.44 | 405 (447) | 4.11 | 18.1 % |
+
+**ACCEPTED** as layouts. nfold_rb_slot has no end dummies (DFLD removed by the owner); BNC is now a single transistor
+placed by l2-slot at the block stage. The 13 other l1-nmos cells keep the double ring (RING.md lists the saving);
+not in this task.
+
+## Primitive re-layout, l2-slot: four single-transistor cells, 2026-12-03 02:00 UTC
+
+`claude/l2-slot` @ 411fee12 (l2s_p_w2l1, l2s_n_w1l15, l2s_p_w8l1nf2; generic cells take nf) and @ b7ad4fa8
+(l2s_p_w12l1nf2; the script change is one table entry).
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Rebuild, new cells plus the 10 accepted l2-slot cells built by the same code (nf change) | `python3 scripts/l2_slot/relayout_prims.py fetch; python3 scripts/l2_slot/relayout_prims.py l2s_p_w2l1 l2s_n_w1l15 l2s_p_w8l1nf2 l2s_su_oa nsw_rb_slot l2s_tgp l2s_tsn bg_nsmall_slot l2s_n_w10l1 l2s_n_w1l1 l2s_n_w0p5l2 l2s_p_w4l1 l2s_p_w1l1`; at b7ad4fa8 `... l2s_p_w12l1nf2` | rc 0; all 14: KLayout DRC 0, LVS match, negative test fails as expected, Magic DRC 0, netgen match |
+| XOR, rebuilt vs committed | KLayout per layer | 0 for all 14 (so the nf change leaves the 10 accepted cells unchanged) |
+| Latch-up | `lu_check.py` (bf1f9e2e) | see table |
+
+| Cell | Device | W x H um | LU.3 / LU.4 um | LU.7 |
+| --- | --- | --- | --- | --- |
+| l2s_p_w2l1 | P2C | 4.78 x 5.48 | 2.52 | 9.7 % |
+| l2s_n_w1l15 | BNC | 17.50 x 3.68 | 1.52 | 10.3 % |
+| l2s_p_w8l1nf2 | P8C | 6.30 x 7.48 | 4.52 | 4.2 % |
+| l2s_p_w12l1nf2 | PBCV | 6.30 x 9.48 | 6.52 | 2.8 % (< 3 %; block-level check decides, 7d7948c7 item 3) |
+
+**ACCEPTED** as layouts.
+
+Correction to the 01:30 entry: the back-annotation "P8C 2 x 4 um -> 5 x 1.6 um" is void. P8C is now the single
+transistor l2s_p_w8l1nf2 (W 8, L 1, nf 2, fingers 4 um), as on the sheet; the sheet does not change.
+
+## Repartition, l1-pmos-arrays: per-sheet PMOS cells, 2026-12-03 02:10 UTC
+
+`claude/l1-pmos-arrays` @ c33b0ab6 (owner decisions 1 and 2, migration 717ddc1a).
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Rebuild | `export USER=root; C="pmos_oa_core_mirror pmos_dist_oa_mirror pmos_oa_cascodes pmos_dist_bg_mirror pmos_dist_bg_cascodes pmos_dist_bgv_cascode pmos_bg_mirror pmos_bg_cascodes"; python3 -I scripts/primitives/pmos_build.py $C; python3 -I scripts/primitives/pmos_build.py --magic $C; python3 -I scripts/primitives/ring_check.py $C` | rc 0; all 8: KLayout DRC clean, LVS match, negative test fails as expected, Magic DRC 0, netgen match; one n+ ring, COMP 0.36 um, one contact row |
+| XOR | KLayout per layer, rebuilt vs committed | 0 for all 8 |
+| Latch-up | `lu_check.py` (claude/l2-slot bf1f9e2e) | LU.4 <= 9.80 um everywhere; LU.7 below 3 % in pmos_dist_oa_mirror (2.2 %) and pmos_dist_bg_mirror (2.9 %): block-level check decides (7d7948c7 item 3) |
+
+| Cell | Sheet | W x H um | LU.7 |
+| --- | --- | --- | --- |
+| pmos_oa_core_mirror | oa_core_pd | 26.56 x 24.46 | 4.0 % |
+| pmos_dist_oa_mirror | bias_dist_pd | 94.46 x 24.46 | 2.2 % |
+| pmos_oa_cascodes | bias_dist_pd | 11.50 x 19.10 | 8.2 % |
+| pmos_dist_bg_mirror | bias_dist_pd | 41.56 x 25.08 | 2.9 % |
+| pmos_dist_bg_cascodes | bias_dist_pd | 6.94 x 25.10 | 14.5 % |
+| pmos_bg_mirror | bg_core_pd | 24.96 x 23.84 | 3.8 % |
+| pmos_bg_cascodes | bg_core_pd | 6.94 x 18.20 | 16.1 % |
+
+**ACCEPTED**: the 7 cells above. `pmos_dist_bgv_cascode` passes too but is not used (PBCV is l2-slot's single
+transistor l2s_p_w12l1nf2); to be marked retired. Retired: pmos_oa_mirror, pmos_bg_leg_cascodes. Not yet built:
+pmos_tree_mirror, pmos_vcm_tail (requested). The sheets' PMOS end dummies must be copied from these cells' reference
+netlists (2 x W 4 L 4 nf 4 per mirror); sent to g2-slot.
+
+## l1-nmos-arrays: single-contact-row ring on the other 13 cells, 2026-12-03 02:15 UTC
+
+`claude/l1-nmos-arrays` @ 89ed17e7 (owner: "yes").
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Rebuild | `export USER=root PDK=gf180mcuD PDKPATH=/foss/pdks/gf180mcuD; python3 scripts/primitives/nmos/run_nmos.py all --out <tmp>` | rc 0; all 22 cells: KLayout DRC, KLayout LVS, Magic DRC, netgen PASS; negative LVS test PASS |
+| XOR | rebuilt vs `macros/nmos_primitives/layout/gds/<cell>.gds` | 0 for all 22 (so the nine cells accepted at 6e33ad80 are unchanged) |
+| Latch-up | `lu_check.py` (bf1f9e2e) | all ok except the four sink cells below |
+
+| Cell | LU.3 um (<= 15) | LU.7 (>= 3 %) |
+| --- | --- | --- |
+| nsink_s2d_pad | **18.47** | 2.3 % |
+| nsink_s2d_narrow | **19.82** | 1.9 % |
+| nsink_s2d_el | 15.00 | 1.8 % |
+| nsink_d2s_pad | 12.63 | 2.6 % |
+
+**ACCEPTED**: the other 18 cells, i.e. the nine accepted at 6e33ad80 plus nmirror_tree_slot, nmirror_tree_pad,
+nmirror_tree_s2d_pad, nmisc_d2s_pad, nen_s2d_pad, nsw_s2d_pad, oa_nsmall_slot, nsw_rb_slot, bg_nsmall_slot (the last
+three are not used in the rebuild; l2-slot has its own versions). **NOT ACCEPTED**: the four sink cells,
+until the internal tap strip (owner "tap strip", migration cbca8372) is in.
+
+## g2-slot: layout dummies on the sheets (owner decision 4), 2026-12-03 02:20 UTC
+
+`claude/g2-slot` @ 11839d6e (b62b57d9, c628af29, dab9aed8, 11839d6e). Rerun in a clean worktree:
+`python3 scripts/g2slot/check_sheets.py` gives 13 sheets plus the top, TOTAL MISMATCHES 0. The added source lines
+(`docs/migration/g2-slot/results/dummies/*_after.spice`) were read: the PMOS end dummies are 2 x W 4 L 4 nf 4 per
+mirror with G on the gate net, D = S = B = vdd, as in l1-pmos-arrays' reference netlists (c33b0ab6, accepted);
+DP0 = vpg vpg vpg vdd; DN0/1, DT0/1, DNP0/1 and the resistor stripes DR0..3 / DRV0..3 as listed in g2-slot's SUMMARY
+section 11. No DFLD. **ACCEPTED**. Next: l2-slot reruns `frame_list.py` on this commit; g2-slot draws the frames.
+
+## l1-pmos-arrays: pmos_tree_mirror, pmos_vcm_tail (owner decision 3), 2026-12-03 02:25 UTC
+
+`claude/l1-pmos-arrays` @ f1a75251. Rerun of the 9-cell set (`pmos_build.py`, `--magic`, `ring_check.py`): rc 0;
+pmos_tree_mirror (bias_tree_rb: BP, PBNC, MDPBN; 13.72 x 22.52 um) and pmos_vcm_tail (vcm_rb: BT, MDT0, MDT1;
+16.72 x 22.52 um): KLayout DRC clean, LVS match, negative test fails, Magic DRC 0, netgen match, one ring, one contact
+row. XOR 0 for all 9 against the commit, and the 7 cells accepted at c33b0ab6 are XOR 0 against that commit.
+lu_check: LU.4 4.99 / 6.99 um, LU.7 6.2 % / 4.1 %. **ACCEPTED**. Retired (files kept): pmos_rb_tails,
+pmos_dist_bgv_cascode, pmos_oa_mirror, pmos_bg_leg_cascodes. Side by side the pair is 686 um2 against 529 um2 for
+pmos_rb_tails (second ring); merging the facing ring sides is a block-stage step (stretto rule: shared rings).
+
+## l1-nmos-arrays: tap strips in the four pad sink cells (owner "tap strip"), 2026-12-03 02:20 UTC
+
+`claude/l1-nmos-arrays` @ b38a9b66. Rerun `python3 scripts/primitives/nmos/run_nmos.py all --out <tmp>` (USER=root,
+PDK=gf180mcuD): rc 0, all 22 cells PASS (KLayout DRC, KLayout LVS, Magic DRC, netgen, negative test). XOR against the
+commit: 0 for all 22; against the 89ed17e7 rebuild: 0 for the 18 other cells, so only the four sink cells changed.
+
+| Cell | W x H um | LU.3 um (<= 15) | LU.7 (>= 3 %) |
+| --- | --- | --- | --- |
+| nsink_d2s_pad | 58.46 x 27.89 | 5.93 | 3.4 % |
+| nsink_s2d_pad | 62.18 x 40.57 | 6.32 | 3.7 % |
+| nsink_s2d_narrow | 41.66 x 68.18 | 9.52 | 3.3 % |
+| nsink_s2d_el | 33.86 x 98.49 | 9.52 | 3.3 % |
+
+**ACCEPTED**. All 22 l1-nmos-arrays cells are now accepted at b38a9b66. Pins moved (port names unchanged); the pad
+sessions re-place the sink cells (pin coordinates in `macros/nmos_primitives/layout/<cell>.json`).
+
+## nmirror_tree_rb (l1-nmos-arrays 6a567e6a) and SF single transistor (l2-slot 75230c7b), 2026-12-03 02:30 UTC
+
+| Cell | Command | Result |
+| --- | --- | --- |
+| nmirror_tree_rb (bias_tree_rb: NI, NBP, MDTN6, MDTN7; 20.28 x 10.53 um) | `run_nmos.py nmirror_tree_rb --out <tmp>` | all PASS (KLayout DRC / LVS, Magic DRC, netgen, negative test); XOR 0 vs commit; LU.3 1.97 um, LU.7 7.4 % |
+| l2s_n_w2l6nf2 (SF, W 2 L 6 nf 2, source = bulk; 15.02 x 3.68 um) | `relayout_prims.py fetch; relayout_prims.py l2s_n_w2l6nf2 ...` | KLayout DRC 0, LVS match, negative fails, Magic DRC 0, netgen match; XOR 0 vs commit; LU.3 1.52 um, LU.7 10.9 % |
+| l2-slot's 14 accepted cells, rebuilt with the s=bulk code change | same, 14 cells | all pass; XOR 0 vs 75230c7b and vs the accepted state (411fee12 / b7ad4fa8) |
+
+**ACCEPTED**: nmirror_tree_rb, l2s_n_w2l6nf2. nmirror_rb_slot is retired (l1-nmos-arrays removes it from the generator).
+Back-annotation for g2-slot: MDTN6 and MDTN7 are drawn as nf 2 each (LVS merges them; sheet W unchanged).

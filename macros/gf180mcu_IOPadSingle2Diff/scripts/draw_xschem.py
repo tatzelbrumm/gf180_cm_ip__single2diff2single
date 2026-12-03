@@ -305,62 +305,94 @@ def s2d_bias_tree(subs):
 
 
 def top(subs):
+    """pad part of the split input pad (since 2026-12-03; the unsplit sheet is in schematic/xschem_unsplit/)"""
     cell = 'gf180mcu_IOPadSingle2Diff'
-    # symbol: geometry of the IHP sg13cmos5l_IOPadSingle2Diff.sym, pins renamed (iovdd / iovss / vdd / vss -> DVDD / DVSS / VDD / VSS)
-    write_sym(cell, (-200, -160, 200, 160),
-              [('DVDD', -40, -180, 'inout'), ('DVSS', -40, 180, 'inout'), ('VDD', 40, -180, 'inout'),
-               ('VSS', 40, 180, 'inout'), ('pad', -220, -120, 'inout'), ('outp', 220, -40, 'out'),
-               ('outn', 220, 0, 'out'), ('vcm', 220, 40, 'in'), ('vref', -220, -80, 'in'), ('iref', -220, -40, 'inout'),
-               ('en_3v3', -220, 0, 'in'), ('en_3v3_b', -220, 20, 'in')],
-              [('@symname', -190, -150, 0.3), ('@name', -190, 120, 0.3),
-               ('outp - outn = 2 (pad - vref), CM = vcm', -150, 60, 0.2)])
+    # symbol: pad pins left / top / bottom, the seven core-edge pins on the right in the order of the pad's core edge
+    write_sym(cell, (-160, -160, 160, 160),
+              [('DVDD', 40, -180, 'inout'), ('DVSS', 40, 180, 'inout'), ('VDD', -40, -180, 'inout'),
+               ('VSS', -40, 180, 'inout'), ('pad', -180, 0, 'inout'), ('outn', 180, -120, 'in'),
+               ('outp', 180, -80, 'in'), ('vref', 180, -40, 'in'), ('vbp', 180, 0, 'in'), ('vcm', 180, 40, 'in'),
+               ('x', 180, 80, 'out'), ('y', 180, 120, 'out')],
+              [('@symname', -150, -130, 0.25), ('@name', -150, 110, 0.3), ('pad part: Xp + A1 A2 F1 F2', -150, -30, 0.2)])
     s = Sheet(cell, subs)
-    s.top = -960
-    for n, y in [('DVDD', -940), ('VDD', -900), ('pad', -720), ('vcm', -480), ('vref', -400), ('en_3v3', -360),
-                 ('en_3v3_b', -320), ('iref', -240), ('VSS', 80), ('DVSS', 160)]:
-        s.port('ipin' if n in ('vcm', 'vref', 'en_3v3', 'en_3v3_b') else 'iopin', n, 100, y)
-    s.port('opin', 'outp', 1900, -440); s.port('opin', 'outn', 1900, -400)
-    s.w('DVDD', (100, -940), (1540, -940)); s.w('VDD', (100, -900), (520, -900)); s.w('DVSS', (100, 160), (1300, 160))
-    # [P] pad cell with the clamp tie-offs; ana is the protected node
-    s.dev('Xp', 560, -720)
-    s.w('VDD', 'Xp.VDD', (520, -900)); s.w('DVDD', 'Xp.DVDD', (600, -940)); s.w('pad', (100, -720), 'Xp.PAD')
-    s.w('VSS', 'Xp.VSS', (520, -600)); s.label(520, -600, 'VSS', right=True)
-    s.w('DVSS', 'Xp.DVSS', (600, -600)); s.label(600, -600, 'DVSS', right=True)
-    # [A] input buffer: vin = ana, vfbp / vfbn tied to outp / outn
-    s.dev('Xa', 1600, -420)
-    s.w('ana', 'Xp.ana', (1400, -720), (1400, -440), 'Xa.vin'); s.label(900, -720, 'ana', wire=True)
-    s.w('vcm', (100, -480), 'Xa.vcm'); s.w('vref', (100, -400), 'Xa.vref'); s.w('en_3v3', (100, -360), 'Xa.en_3v3')
-    s.w('DVDD', 'Xa.vdd', (1540, -940)); s.w('DVSS', 'Xa.vss', (1520, -280)); s.label(1520, -280, 'DVSS', right=True)
-    s.w('en_b', 'Xa.en_3v3_b', (1420, -340)); s.label(1420, -340, 'en_b')
-    s.w('outp', 'Xa.vfbp', (1780, -460), (1780, -440)); s.w('outp', 'Xa.voutp', (1900, -440))
-    s.w('outn', 'Xa.vfbn', (1780, -380), (1780, -400)); s.w('outn', 'Xa.voutn', (1900, -400))
-    s.w('en_3v3_b', (100, -320), (180, -320))
-    s.text('en_3v3_b: not connected (the fail-safe enable makes en_b on the ring, s2d_en)', 200, -330, 0.2)
-    # [E] enable and [B] bias, below the buffer
-    s.dev('Xe', 900, -40); s.dev('Xt', 1300, -40)
-    s.w('en_3v3', (700, -360), (700, -40), 'Xe.en_3v3'); s.w('en_3v3', (700, -160), (1140, -160), (1140, 0), 'Xt.en_3v3')
-    s.w('en_b', 'Xe.en_b', (1100, -40), (1100, 40), 'Xt.en_3v3_b'); s.label(1040, -40, 'en_b', wire=True)
-    s.w('iref', (100, -240), (1160, -240), (1160, -120), 'Xt.iref')
-    s.w('DVDD', 'Xe.vdd', (900, -140)); s.label(900, -140, 'DVDD', right=True)
-    s.w('DVDD', 'Xt.vdd', (1300, -200)); s.label(1300, -200, 'DVDD', right=True)
-    s.w('DVSS', 'Xe.vss', (900, 160)); s.w('DVSS', 'Xt.vss', (1300, 160))
-    for n, x in [('vbp', 1580), ('vbpc', 1600), ('vbnc', 1640), ('vbn', 1660)]:
-        px, py = s.P('Xt.' + n)
-        s.w(n, (px, py), (x, py), 'Xa.' + n); s.label(px + 60, py, n, wire=True)
-    # substrate: VSS joins DVSS through the p-substrate
-    s.dev('Rsub', 300, 110, 2, 0)
-    s.w('VSS', (100, 80), 'Rsub.M'); s.w('DVSS', 'Rsub.P', (300, 160))
-    s.write('gf180mcu_IOPadSingle2Diff: single-ended pad in, differential out, outp - outn = 2 (pad - vref), CM = vcm',
-            ['Pad-frame cell on the ring rails DVDD / DVSS (5 V class); VDD only feeds the pad cell; VSS joins DVSS '
-             'through the p-substrate (Rsub, 1 Ohm, LVS: open)',
-             'Xp = s2d_pad_in (gutted analog pad, clamp tie-offs), Xa = s2d_mpdda_pd (matched-pair DDA, gain 2), '
-             'Xt = s2d_bias_tree (from iref), Xe = s2d_en (fail-safe enable on the ring)',
-             'drawn after the IHP sheet sg13cmos5l_IOPadSingle2Diff.sch (same arrangement: pad top left, buffer right, '
-             'bias below); netlist: ../../netlist/source/gf180mcu_IOPadSingle2Diff.spice'])
+    s.top = -1260
+    for n, y in [('DVDD', -1240), ('VDD', -1220), ('pad', -620), ('VSS', -280), ('DVSS', -200)]:
+        s.port('iopin', n, 60, y)
+    for n, y in [('vbp', -1160), ('vref', -880), ('vcm', -860), ('outp', -840), ('outn', -820), ('x', -460),
+                 ('y', -440)]:
+        s.port('iopin', n, 1800, y, flip=0)
+    # [P] the gutted pad with its clamp tie-offs; ana = the protected node
+    s.dev('Xp', 260, -620)
+    s.w('VDD', (60, -1220), (220, -1220), 'Xp.VDD'); s.w('DVDD', 'Xp.DVDD', (300, -1240))
+    s.w('pad', (60, -620), 'Xp.PAD')
+    s.w('VSS', (60, -280), (220, -280), 'Xp.VSS'); s.w('DVSS', 'Xp.DVSS', (300, -200))
+    s.dev('Rsub', 180, -250, 2, 0); s.w('DVSS', 'Rsub.P', (180, -200))
+    # [A] the four signal units of the DDA: A1 = A2 (ana, vref), F1 (vcm, outp), F2 (outn, vcm)
+    s.w('DVDD', (60, -1240), (1460, -1240)); s.w('DVSS', (60, -200), (1540, -200))
+    s.w('vbp', (640, -1160), (1800, -1160))
+    gp_bus = {'XA1': -900, 'XA2': -900, 'XF1': -860, 'XF2': -820}
+    gn_bus = {'XA1': -880, 'XA2': -880, 'XF1': -840, 'XF2': -860}
+    for u, x in [('XA1', 600), ('XA2', 900), ('XF1', 1200), ('XF2', 1500)]:
+        s.dev(u, x, -1060)
+        nets = s.pins[(u, '_nets')]          # x y gp gn vdd vss vbp
+        s.w('DVDD', u + '.vdd', (x - 40, -1240)); s.w('vbp', u + '.vbp', (x + 40, -1160))
+        s.w(nets[2], u + '.gp', (x - 140, -1080), (x - 140, gp_bus[u]))
+        s.w(nets[3], u + '.gn', (x - 120, -1040), (x - 120, gn_bus[u]))
+        s.w('x', u + '.x', (x - 40, -460)); s.w('y', u + '.y', (x, -440)); s.w('DVSS', u + '.vss', (x + 40, -200))
+    s.w('ana', 'Xp.ana', (400, -620), (400, -900), (760, -900)); s.label(420, -900, 'ana', wire=True)
+    s.w('vref', (480, -880), (1800, -880)); s.w('vcm', (1060, -860), (1800, -860))
+    s.w('outp', (1080, -840), (1800, -840)); s.w('outn', (1360, -820), (1800, -820))
+    s.w('x', (560, -460), (1800, -460)); s.w('y', (600, -440), (1800, -440))
+    s.write('gf180mcu_IOPadSingle2Diff: PAD PART of the split input pad (input pair in the 75 um pad, owner 2026-12-03)',
+            ['the gutted pad Xp (clamp tie-offs) and the four signal units A1 A2 F1 F2 of the DDA; the rest is s2d_slot, '
+             's2d_sys joins both (l2-input-pad SPLIT_PROPOSAL.md)',
+             'core-edge pins on the right: outn outp vref vbp vcm x y; Rsub: VSS to DVSS through the p-substrate '
+             '(1 Ohm, LVS: open). Unsplit sheet: ../xschem_unsplit/',
+             'netlist: ../../netlist/source/gf180mcu_IOPadSingle2Diff.spice'])
+
+
+def s2d_slot_sym():
+    # left side faces the pad part (same order and spacing as its core edge, without vref); iref / enables at the bottom
+    write_sym('s2d_slot', (-160, -160, 160, 160),
+              [('vdd', 0, -180, 'inout'), ('vss', 60, 180, 'inout'), ('iref', -100, 180, 'in'),
+               ('en_3v3', -60, 180, 'in'), ('en_3v3_b', -20, 180, 'in'), ('vcm', -180, 40, 'in'),
+               ('vbp', -180, 0, 'out'), ('x', -180, 80, 'in'), ('y', -180, 120, 'in'), ('outp', -180, -80, 'out'),
+               ('outn', -180, -120, 'out')],
+              [('@symname', -150, -150, 0.25), ('@name', 20, -20, 0.3)])
+
+
+def s2d_sys(subs):
+    s2d_slot_sym()
+    s = Sheet('s2d_sys', subs)
+    s.top = -1020
+    for n, y in [('DVDD', -1000), ('VDD', -960), ('vref', -860), ('pad', -500), ('vcm', -280), ('iref', -240),
+                 ('en_3v3', -200), ('en_3v3_b', -160), ('VSS', -80), ('DVSS', -40)]:
+        s.port('ipin' if n in ('vref', 'vcm', 'en_3v3', 'en_3v3_b') else 'iopin', n, 60, y)
+    s.port('opin', 'outp', 1600, -840); s.port('opin', 'outn', 1600, -820)
+    s.dev('Xpad', 500, -500); s.dev('Xslot', 1100, -500)
+    s.w('DVDD', (60, -1000), (1100, -1000)); s.w('VDD', (60, -960), (460, -960))
+    s.w('VDD', 'Xpad.VDD', (460, -960)); s.w('DVDD', 'Xpad.DVDD', (540, -1000)); s.w('DVDD', 'Xslot.vdd', (1100, -1000))
+    s.w('VSS', (60, -80), (460, -80), 'Xpad.VSS'); s.w('DVSS', (60, -40), (1160, -40))
+    s.w('DVSS', 'Xpad.DVSS', (540, -40)); s.w('DVSS', 'Xslot.vss', (1160, -40))
+    s.w('pad', (60, -500), 'Xpad.pad')
+    for n in ['outn', 'outp', 'vbp', 'vcm', 'x', 'y']:       # the core edge: straight across
+        s.w(n, 'Xpad.' + n, 'Xslot.' + n)
+    s.w('outp', (740, -580), (740, -840), (1600, -840)); s.w('outn', (760, -620), (760, -820), (1600, -820))
+    s.w('vref', (60, -860), (700, -860), (700, -540), 'Xpad.vref')
+    s.w('vcm', (60, -280), (780, -280), (780, -460))
+    for n, y, x in [('iref', -240, 1000), ('en_3v3', -200, 1040), ('en_3v3_b', -160, 1080)]:
+        s.w(n, (60, y), (x, y), 'Xslot.' + n)
+    for n, x in [('vbp', 820), ('x', 820), ('y', 820)]:
+        _, py = s.P('Xpad.' + n); s.label(x, py, n, wire=True)
+    s.write('s2d_sys: the split input pad for simulation (pad part + slot part), the 12 pins of the unsplit pad',
+            ['Xpad = gf180mcu_IOPadSingle2Diff (pad part, in the pad frame), Xslot = s2d_slot (slot part); '
+             'vdd = DVDD, vss = DVSS. No layout cell (sheet only).',
+             'the seven core-edge signals run straight across; flattened, this equals the unsplit amplifier device by '
+             'device (scripts/check_split.py --sheet)'])
 
 
 CELLS = {'unit_r2': unit_r2, 's2d_bias_diodes': s2d_bias_diodes, 's2d_en': s2d_en, 's2d_pad_in': s2d_pad_in,
-         's2d_bias_tree': s2d_bias_tree, 'gf180mcu_IOPadSingle2Diff': top}
+         's2d_bias_tree': s2d_bias_tree, 'gf180mcu_IOPadSingle2Diff': top, 's2d_sys': s2d_sys}
 
 if __name__ == '__main__':
     subs = G.parse()
