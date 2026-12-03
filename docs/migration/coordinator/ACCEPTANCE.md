@@ -609,3 +609,12 @@ XOR 0 for all 31 GDS in `macros/l1_pmos_primitives/layout/` against the commit. 
 (was 36.42 x 123.78); lu_check --per-well: tail wells LU.4 9.53 um, LU.7 6.0 % (was 2.9 %); 8 tub wells 15.5 %.
 New generator option `tail_ring_rows` (default 1). Pins +0.50 x; top-edge pins +2.00 y, channel-edge and vbp +1.00 y
 (OUTLINES.md, pmos_unit_array4_g53.json). **ACCEPTED**. l2-input-pad places it in the pad part.
+
+## g1-pad-devices: cdm_right variant cells renamed *_cdmr (name clash with the default pad), 2026-12-03 04:50 UTC
+
+`claude/g1-pad-devices` @ 31a2a1c5. Renamed: gf180_cm_io__asig_{in,out} and gf180_cm_io__asig_{in,out}_base -> *_cdmr;
+PDK cells (comp018green_*) keep their names, their content equals the PDK cells. My rerun (KLayout, flat per-layer XOR):
+renamed pad vs the 0615202e variant: 0 for both pads. Default pad and _cdmr pad read into one layout and each top
+written out again: XOR 0 against its own file, both pads (no cell merged across the two forms). Magic/netgen LVS and
+KLayout DRC as reported by g1-pad-devices (not rerun: XOR 0 to the checked 0615202e variant). **ACCEPTED**.
+l2-input-pad drops its own rename and uses these files.
