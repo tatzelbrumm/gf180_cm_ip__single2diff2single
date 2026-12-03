@@ -23,8 +23,8 @@ in several rows, or a gate net that is also a diffusion net: diode connection) g
 Metal1 strap in the east side gap with a Via1 on each of its buses. No metal is routed over a
 channel; the only layers over channels are the fingers' own poly.
 
-Guard ring: substrate tap (P+ COMP, n-polarity) or n-well tap (N+ COMP in n-well, p-polarity), two
-contact rows, Metal1 on it; every side can be left off for sharing with a neighbour: the bars of
+Guard ring: substrate tap (P+ COMP, n-polarity) or n-well tap (N+ COMP in n-well, p-polarity), one
+contact row (0.38 um; 0.84 um gives two rows), Metal1 on it; every side can be left off for sharing with a neighbour: the bars of
 the adjacent sides then run to the outline, so that they join the neighbour's on abutment.
 Dualgate covers the whole outline; PR_bndry (0/0) marks it.
 
@@ -95,7 +95,8 @@ class ArraySpec:
     polarity: str = "n"            # "n": nfet_06v0, "p": pfet_06v0
     ring_net: str = "vss"          # net of the guard ring (bulk of every device)
     ring: dict = field(default_factory=lambda: dict(N=True, S=True, E=True, W=True))
-    ring_w: float = 0.84           # ring COMP width; 0.84 um holds two contact rows
+    ring_w: float = 0.38           # ring COMP width: one contact row (owner, 2026-12-03: "DOUBLE GUARD RING MAY BE
+    #                                EXCESSIVE"); 0.84 um holds two rows
     sd: float = 0.60               # inner S/D length (contact plus 2 x 0.19 um to poly)
     bus_w: float = 0.50            # Metal2 bus width
     bus_sp: float = 0.40           # Metal2 bus space
@@ -373,14 +374,22 @@ class MosArray:
                 self.box(imp_tap, ox0, oy0 if ring["S"] else y0, x1 + ie, oy1 if ring["N"] else y1)
             else:
                 self.box(imp_tap, x0 - ie, oy0 if ring["S"] else y0, ox1, oy1 if ring["N"] else y1)
+            two = RWd >= 2 * (co + e) + R["co_sp"]                # two contact rows fit (0.84 um ring)
             if side in "SN":
-                for yc in (y0 + e + co // 2, y1 - e - co // 2):
+                for yc in ((y0 + e + co // 2, y1 - e - co // 2) if two else ((y0 + y1) // 2,)):
                     self.contacts_x(x0 + e, x1 - e, yc)
             else:
                 ya = (y0 + RWd + 350) if ring["S"] else (y0 + e)
                 yb_ = (y1 - RWd - 350) if ring["N"] else (y1 - e)
-                for xc in (x0 + e + co // 2, x1 - e - co // 2):
-                    self.contacts_y(xc, ya, yb_)
+                segs = [(ya, yb_)]
+                if not two:                                      # no contact under the vias of the ring-net buses
+                    for gy in sorted(buses.get(s.ring_net, [])):
+                        sa, sb = segs.pop()
+                        segs += [(sa, gy - 400), (gy + 400, sb)]
+                for xc in ((x0 + e + co // 2, x1 - e - co // 2) if two else ((x0 + x1) // 2,)):
+                    for sa, sb in segs:
+                        if sb - sa >= co:
+                            self.contacts_y(xc, sa, sb)
             self.text("m1_lbl", s.ring_net, (x0 + x1) // 2, (y0 + y1) // 2)
             self.info["pins"].append(dict(net=s.ring_net, layer="Metal1 ring", side=side,
                                           x=(x0 + x1) / 2000, y=(y0 + y1) / 2000, width=s.ring_w))

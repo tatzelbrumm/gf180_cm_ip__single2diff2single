@@ -43,29 +43,43 @@ and is not used here.
 | `ncasc_s2d_pad` | 4.45 (ok) | - | 7.7 % (ok) | - |
 | `nab_d2s_pad` | 4.11 (ok) | - | 18.1 % (ok) | - |
 
-Checks of all nine after the change: PDK KLayout DRC, PDK KLayout LVS, Magic DRC, netgen and the negative test
+Checks of the nine gate-line cells after the change: PDK KLayout DRC, PDK KLayout LVS, Magic DRC, netgen and the negative test
 pass (`verification/<cell>/`).
 
-**My other cells, still with the double ring (0.84 um, two contact rows), not rebuilt.** Rule 0 keeps them out
-of this task: `bg_nsmall_slot`, `nsw_rb_slot` and `oa_nsmall_slot` go to l2-slot, and the pad cells are
-in the pad blocks. The area a single ring would save is an estimate: 0.46 um less per ring side, the rest
-unchanged.
+**The other 13 cells, now also with one contact row** (owner, 2026-12-03: "Yes"; row builder
+`scripts/primitives/nmos/mos_array.py`, default ring 0.38 um). All 22 cells were rerun with
+`python3 scripts/primitives/nmos/run_nmos.py all`: PDK KLayout DRC, PDK KLayout LVS, Magic DRC, netgen and the
+negative test pass for every cell (`summary.txt`). The nine gate-line cells above are unchanged (XOR 0). Latch-up was
+checked with l2-slot's `lu_check.py`, on the double-ring and on the single-ring GDS files:
 
-| Cell | W x H (um) | Area (um2) | Ring sides | Single ring, estimate (um) | Area (um2) | Saved (um2) |
+| Cell | Before (um, um2) | After (um, um2) | Saved (um2) | LU.3, max (um; MV 15) | LU.7 before | LU.7 after (guideline 3 %) |
 | --- | --- | --- | --- | --- | --- | --- |
-| `nmirror_tree_slot` | 164.92 x 11.63 | 1918 | NSEW | 164.00 x 10.71 | 1756 | 162 (8 %) |
-| `nmirror_tree_pad` | 60.16 x 29.18 | 1755 | NSEW | 59.24 x 28.26 | 1674 | 81 (5 %) |
-| `nsink_d2s_pad` | 59.38 x 27.83 | 1653 | NSEW | 58.46 x 26.91 | 1573 | 79 (5 %) |
-| `oa_nsmall_slot` | 14.58 x 19.23 | 280 | NSEW | 13.66 x 18.31 | 250 | 30 (11 %) |
-| `nsw_rb_slot` | 11.16 x 10.23 | 114 | NSEW | 10.24 x 9.31 | 95 | 19 (16 %) |
-| `nsink_s2d_pad` | 63.10 x 39.53 | 2494 | NSEW | 62.18 x 38.61 | 2401 | 94 (4 %) |
-| `nsink_s2d_narrow` | 42.58 x 65.18 | 2775 | NSEW | 41.66 x 64.26 | 2677 | 98 (4 %) |
-| `nsink_s2d_el` | 34.78 x 93.53 | 3253 | NSEW | 33.86 x 92.61 | 3136 | 117 (4 %) |
-| `nmirror_tree_s2d_pad` | 32.20 x 26.63 | 857 | NSEW | 31.28 x 25.71 | 804 | 53 (6 %) |
-| `nsw_s2d_pad` | 29.18 x 13.93 | 406 | NSEW | 28.26 x 13.01 | 368 | 39 (10 %) |
-| `nen_s2d_pad` | 32.18 x 16.53 | 532 | NSEW | 31.26 x 15.61 | 488 | 44 (8 %) |
-| `nmisc_d2s_pad` | 60.30 x 26.33 | 1588 | NSEW | 59.38 x 25.41 | 1509 | 79 (5 %) |
-| `bg_nsmall_slot` | 12.26 x 18.33 | 225 | NSEW | 11.34 x 17.41 | 197 | 27 (12 %) |
+| `nmirror_tree_slot` | 164.92 x 11.63, 1918 | 164.00 x 10.71, 1756 | 162 | 3.83 | 33.5 % | 16.6 % |
+| `nmirror_tree_pad` | 60.16 x 29.18, 1755 | 59.24 x 28.26, 1674 | 81 | 13.28 | 13.2 % | 6.4 % |
+| `nsink_d2s_pad` | 59.38 x 27.83, 1653 | 58.46 x 26.91, 1573 | 79 | 12.63 | 5.3 % | 2.6 % **< 3 %** |
+| `oa_nsmall_slot` | 14.58 x 19.23, 280 | 13.66 x 18.31, 250 | 30 | 4.88 | 55.4 % | 26.8 % |
+| `nsw_rb_slot` | 11.16 x 10.23, 114 | 10.24 x 9.31, 95 | 19 | 3.33 | 179.1 % | 84.7 % |
+| `nsink_s2d_pad` | 63.10 x 39.53, 2494 | 62.18 x 38.61, 2401 | 94 | 18.47 **> 15** | 4.7 % | 2.3 % **< 3 %** |
+| `nsink_s2d_narrow` | 42.58 x 65.18, 2775 | 41.66 x 64.26, 2677 | 98 | 19.82 **> 15** | 4.0 % | 1.9 % **< 3 %** |
+| `nsink_s2d_el` | 34.78 x 93.53, 3253 | 33.86 x 92.61, 3136 | 117 | 15.00 (at the limit) | 3.9 % | 1.8 % **< 3 %** |
+| `nmirror_tree_s2d_pad` | 32.20 x 26.63, 857 | 31.28 x 25.71, 804 | 53 | 12.03 | 14.3 % | 6.7 % |
+| `nsw_s2d_pad` | 29.18 x 13.93, 406 | 28.26 x 13.01, 368 | 39 | 5.23 | 80.3 % | 39.2 % |
+| `nen_s2d_pad` | 32.18 x 16.53, 532 | 31.26 x 15.61, 488 | 44 | 3.62 | 35.4 % | 16.9 % |
+| `nmisc_d2s_pad` | 60.30 x 26.33, 1588 | 59.38 x 25.41, 1509 | 79 | 10.02 | 42.9 % | 21.0 % |
+| `bg_nsmall_slot` | 12.26 x 18.33, 225 | 11.34 x 17.41, 197 | 27 | 3.62 | 90.3 % | 43.6 % |
+
+Findings:
+
+- **LU.3, rule: `nsink_s2d_pad` (18.47 um) and `nsink_s2d_narrow` (19.82 um) exceed 15 um.** Both already did
+  with the double ring: narrowing the ring does not move its inner edge, so LU.3 is unchanged. The diffusions
+  in the middle of these grids are too far from every ring side. Block taps outside the cell cannot fix that; it
+  needs a P+ tap strip inside the cell, for example between the grid rows. `nsink_s2d_el` is at exactly 15.00 um.
+  Not changed yet: the owner decides, and the input pad (l2-input-pad) places these cells.
+- **LU.7, guideline:** one contact row halves the tap contact area. The four sink cells `nsink_d2s_pad`,
+  `nsink_s2d_pad`, `nsink_s2d_narrow` and `nsink_s2d_el` drop below 3 % (1.8 to 2.6 %; 3.9 to 5.3 % with two
+  rows). Remedies: the double ring back on these four, or a tap strip inside, which would also fix LU.3.
+- `bg_nsmall_slot`, `nsw_rb_slot` and `oa_nsmall_slot` are broken up by l2-slot in the block (rule 0). Their
+  generator output changes with the ring like the others.
 
 At the stretto stage the owner's rule is that cells sitting together share one ring or tap strip and the block
 supplies the tie-down. LU.3 (15 um, MV) then applies to the block's taps.

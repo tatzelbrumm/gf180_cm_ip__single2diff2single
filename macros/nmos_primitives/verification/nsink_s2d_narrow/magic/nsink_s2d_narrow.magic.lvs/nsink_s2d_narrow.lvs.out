@@ -33,8 +33,8 @@ x                                          |x
 y                                          |y                                          
 xc                                         |xc                                         
 yc                                         |yc                                         
-vbn                                        |vbn                                        
 vss                                        |vss                                        
+vbn                                        |vbn                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes nsink_s2d_narrow and nsink_s2d_narrow are equivalent.

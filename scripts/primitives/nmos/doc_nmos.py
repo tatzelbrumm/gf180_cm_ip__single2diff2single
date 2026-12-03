@@ -131,10 +131,11 @@ decisions 2026-12-03):
   array structure"); l2-slot places it as a single transistor.
 Sizes before / after: `macros/nmos_primitives/verification/RELAYOUT.md`; the alternatives as proposed: `COMPACT.md`.
 
-**Guard ring of the gate-line cells: one contact row**, 0.38 um, instead of 0.84 um with two rows (owner: "DOUBLE
+**Guard ring: one contact row**, 0.38 um, instead of 0.84 um with two rows (owner: "DOUBLE
 GUARD RING MAY BE EXCESSIVE"). Latch-up rule LU.3 of the design manual (MV: every NCOMP edge point within 15 um
-of a Psub tap; not in the KLayout deck) is checked per cell; the worst case is 7.83 um. The other cells still
-have the double ring. Table and the area a single ring would save: `macros/nmos_primitives/verification/RING.md`.
+of a Psub tap; not in the KLayout deck) is checked per cell; the worst case is 7.83 um. Since the owner's "Yes"
+(2026-12-03) the other 13 cells have the single ring too (row builder default 0.38 um). LU.3 and LU.7 of all 22
+cells, with two findings on the input-pad sinks: `macros/nmos_primitives/verification/RING.md`.
 
 Finger counts that differ from the schematics are layout decisions (common rules: "Layout decides"); the total
 W and L are those of the schematics.

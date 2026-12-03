@@ -36,10 +36,11 @@ again at 160eb85). Running log: branch `sudel_buecher`, `sudelbuecher/logs/migra
    - **BNC out of `nfold_rb_slot`** (owner: "maybe the long narrow transistor on top should be taken out of the
      array structure"): the cell is F on one gate line; l2-slot places BNC as a single transistor. The port names
      stay (`vbnc` is F's gate, `vss` the ring).
-   - **One contact row in the guard ring** (owner: "DOUBLE GUARD RING MAY BE EXCESSIVE"): 0.38 um instead of
-     0.84 um on all nine cells. Latch-up LU.3 (design manual 14.3.1, MV: NCOMP within 15 um of a Psub tap; not in
-     the KLayout deck) is met in each cell, worst case 7.83 um. The other 13 cells keep the double ring; the area
-     a single ring would save is listed in `macros/nmos_primitives/verification/RING.md`.
+   - **One contact row in the guard ring** (owner: "DOUBLE GUARD RING MAY BE EXCESSIVE"; for the other 13
+     cells: "Yes"): 0.38 um instead of 0.84 um on all 22 cells. Latch-up rules of the design manual 14.3.1 (not in
+     the KLayout deck) are checked per cell in `macros/nmos_primitives/verification/RING.md`. LU.3 (MV: NCOMP
+     within 15 um of a Psub tap) holds in 20 cells; for the two input-pad sinks, see "Open problems". LU.7 (tap
+     contacts / gate area > 3 %, guideline) holds in all but the four sink cells.
 
    Before / after per cell: `macros/nmos_primitives/verification/RELAYOUT.md`; the compact alternatives as
    proposed: `COMPACT.md`.
@@ -57,28 +58,28 @@ Table: `macros/nmos_primitives/verification/summary.txt`; logs: `macros/nmos_pri
 
 | Primitive | W x H (um) | PDK KLayout DRC | PDK KLayout LVS | Magic DRC | Magic + netgen | Doc + picture |
 | --- | --- | --- | --- | --- | --- | --- |
-| `nmirror_tree_slot` | 164.92 x 11.63 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nmirror_tree_pad` | 60.16 x 29.18 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_tree_slot` | 164.00 x 10.71 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_tree_pad` | 59.24 x 28.26 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `oa_npair_slot` (gate lines, compact) | 58.25 x 16.10 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `oa_triode_slot` (gate lines) | 12.28 x 23.24 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nsink_d2s_pad` | 59.38 x 27.83 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsink_d2s_pad` | 58.46 x 26.91 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `ncasc_d2s_pad` (gate lines, compact) | 44.84 x 15.12 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_rb_slot` (gate lines) | 21.08 x 12.64 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nmirror_bd_slot` (gate lines) | 22.88 x 11.74 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nfold_rb_slot` (gate lines, compact) | 44.96 x 6.84 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `oa_nsmall_slot` | 14.58 x 19.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nsw_rb_slot` | 11.16 x 10.23 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nsink_s2d_pad` | 63.10 x 39.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nsink_s2d_narrow` | 42.58 x 65.18 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nsink_s2d_el` | 34.78 x 93.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `oa_nsmall_slot` | 13.66 x 18.31 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsw_rb_slot` | 10.24 x 9.31 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsink_s2d_pad` | 62.18 x 38.61 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsink_s2d_narrow` | 41.66 x 64.26 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsink_s2d_el` | 33.86 x 92.61 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `ncasc_s2d_pad` (gate lines, compact) | 34.96 x 14.44 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nmirror_tree_s2d_pad` | 32.20 x 26.63 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nsw_s2d_pad` | 29.18 x 13.93 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nen_s2d_pad` | 32.18 x 16.53 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmirror_tree_s2d_pad` | 31.28 x 25.71 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nsw_s2d_pad` | 28.26 x 13.01 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nen_s2d_pad` | 31.26 x 15.61 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `nab_d2s_pad` (gate lines, compact) | 32.54 x 12.44 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `nmisc_d2s_pad` | 60.30 x 26.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `nmisc_d2s_pad` | 59.38 x 25.41 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 | `bg_npair_slot` (gate lines) | 36.28 x 17.32 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
-| `bg_nsmall_slot` | 12.26 x 18.33 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
+| `bg_nsmall_slot` | 11.34 x 17.41 | 743 rules, 0 violations | match | COUNT 0 | match uniquely | yes |
 
 All of these are verified: they are read from the logs (`DRC RESULT: SUCCESS (0 violations)`,
 `Congratulations! Netlists match.`, `COUNT: 0`, and `Circuits match uniquely` in
@@ -98,10 +99,10 @@ schematic sessions. What the layout contributes:
 ## Open problems
 
 - **Pad zones** (`macros/gf180_cm_io/docs/ROOM_AND_LAYERS.md`: D0 70 x 54.75, D1 70 x 35, D2 / D3 17.75 x 47.25 um).
-  Every output-pad primitive is narrower than 70 um. For the input pad, `nsink_s2d_pad` (63.1 x 39.5 um) fits D0,
-  and `nsink_s2d_el` (34.78 x 93.5 um, nine rows of two fingers) fits the 35 um side strip EL of the wide input
+  Every output-pad primitive is narrower than 70 um. For the input pad, `nsink_s2d_pad` (62.2 x 38.6 um) fits D0,
+  and `nsink_s2d_el` (33.86 x 92.6 um, nine rows of two fingers) fits the 35 um side strip EL of the wide input
   pad (request of `l2-input-pad`).
-  The narrow form `nsink_s2d_narrow` (42.6 x 64.3 um) is still wider than the 37 um strip of the moved-block
+  The narrow form `nsink_s2d_narrow` (41.7 x 64.3 um) is still wider than the 37 um strip of the moved-block
   variant: 17 fingers of 6 / 6 um with end dummies do not fit there at L 6 um. Opening the west and east ring
   sides brings it to 40.1 um.
 - **Replica bias at `g2-slot` `DEVICES.md` v3** (c3268af): `nmirror_rb_slot` (NI, NBP, SF) and `nfold_rb_slot`
@@ -112,6 +113,11 @@ schematic sessions. What the layout contributes:
   - SB of the output pad: its bulk is `vsso`, so it belongs with the pad's output block, not in a `vss` ring;
 - **Input pad sinks.** In `nsink_s2d_pad` all five devices have odd finger counts, so no symmetric pattern centres
   them. A grid search does (`cc_grid`). The centroid offsets of SX and SY are listed in `PRIMITIVES.md`.
+- **Latch-up LU.3 in the input-pad sinks:** in `nsink_s2d_pad` (18.47 um) and `nsink_s2d_narrow` (19.82 um) the
+  diffusions in the middle of the grid are more than 15 um from every ring side; `nsink_s2d_el` is at 15.00 um.
+  This was so with the double ring too. It needs a P+ tap strip inside the cell, which block taps cannot replace;
+  that is an owner decision, and l2-input-pad places these cells. The same four sink cells fall below the LU.7
+  guideline (3 %) with one contact row (`RING.md`).
 - **Antenna and density** rule decks are excluded, as in `FLOW.md`.
 
 ## Rerun
