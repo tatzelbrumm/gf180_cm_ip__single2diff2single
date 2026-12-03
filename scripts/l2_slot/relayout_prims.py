@@ -279,7 +279,83 @@ def nsw_rb_slot():
     return check_and_render("nsw_rb_slot", ("en", "en_b"), zoom=[0.0, 0.0, size[0], size[1]])
 
 
-CELLS = {"l2s_su_oa": l2s_su_oa, "nsw_rb_slot": nsw_rb_slot}
+def simple_mos(cell, pol, w, l, d, gnet, snet, bulk, nf=1, name="M0"):
+    """One transistor ("simple transistor", owner 2026-12-03): fingers with S/D contacts and Metal1, a poly head with
+    one contact above, the bulk tap as one strip below (p+ in the substrate for NMOS; n+ in the n-well for PMOS, the
+    well over device and strip), no closed ring. Pins on Metal2: source W, drain E, gate N; bulk on the strip's
+    Metal1. Returns (layout, cell, pins, device)."""
+    D = draw_lib()
+    R = D.R
+    ly = D.new_layout()
+    top = ly.create_cell(cell)
+    g = D.Geo(ly, top)
+    f = D.fingers(g, 0.0, 0.0, w, l, nf, pol, "v", implant=True)
+    ga, gb = f["gates"][0][0], f["gates"][-1][1]
+    ph1, ph2 = round(w + R["poly_comp"], 3), round(w + R["poly_comp"] + 0.40, 3)
+    for (a, b) in f["gates"]:
+        g.box("poly", a, w, b, ph2)
+    g.box("poly", ga, ph1, gb, ph2)
+    xg = round((ga + gb) / 2, 3)
+    g.box("contact", xg - 0.11, (ph1 + ph2) / 2 - 0.11, xg + 0.11, (ph1 + ph2) / 2 + 0.11)
+    g.box("m1", xg - 0.19, ph1 - 0.04, xg + 0.19, ph2 + 0.04)
+    ytap = round(-R["endcap"] - R["poly_comp"] - R["ring_w"], 3)
+    xl, xr = round(-0.20, 3), round(f["lu"] + 0.20, 3)
+    tap_bar(g, xl, ytap, xr, "n" if pol == "n" else "p")
+    if pol == "p":
+        ep, en = R["nw_enc_p"], R["nw_enc_n"]
+        g.box("nwell", min(-ep, xl - en), ytap - en, max(f["lu"] + ep, xr + en), w + ep)
+    sc = [c for c, k in zip(f["sd_c"], f["kind"]) if k == "s"]
+    dc = [c for c, k in zip(f["sd_c"], f["kind"]) if k == "d"]
+    pins = []
+    for (net, cols, edge) in ((snet, sc, "W"), (d, dc, "E")):
+        if net == bulk:                     # a source on the bulk net goes down to the tap strip
+            for c in cols:
+                g.box("m1", c - 0.19, ytap, c + 0.19, 0.0)
+            continue
+        y = round(w / 2, 3)
+        for c in cols:
+            g.via_at(c, y, m1=False, m2=False)
+        g.box("m2", min(cols) - 0.19, y - 0.19, max(cols) + 0.19, y + 0.19)
+        pins.append((net, "m2", cols[0] if edge == "W" else cols[-1], y, edge))
+    g.via_at(xg, (ph1 + ph2) / 2, m1=False, m2=False)
+    pins.append((gnet, "m2", xg, round((ph1 + ph2) / 2, 3), "N"))
+    bbx = top.dbbox()
+    for (net, _, x, y, edge) in pins:
+        if edge == "W":
+            g.box("m2", bbx.left, y - 0.19, x + 0.19, y + 0.19)
+        elif edge == "E":
+            g.box("m2", x - 0.19, y - 0.19, bbx.right, y + 0.19)
+        else:
+            g.box("m2", x - 0.19, y - 0.19, x + 0.19, bbx.top)
+        g.label("m2_label", net, x, y)
+    g.label("m1_label", bulk, (xl + xr) / 2, ytap + R["ring_w"] / 2)
+    pins.append((bulk, "m1", (xl + xr) / 2, ytap + R["ring_w"] / 2, "-"))
+    model = "nfet_06v0" if pol == "n" else "pfet_06v0"
+    return ly, top, pins, (name, d, gnet, snet, bulk, model, w * nf, l, nf)
+
+
+def build_simple(cell, pol, w, l, d, gnet, snet, bulk, ports, neg, before, nf=1, name="M0"):
+    ly, top, pins, dev = simple_mos(cell, pol, w, l, d, gnet, snet, bulk, nf, name)
+    size, pins = finalize_n(ly, top, pins, margin=0.85 if pol == "p" else 0.45)
+    write_n(ly, top, cell, ports, [dev], pins, size, dict(before=before, kind="simple transistor"))
+    return check_and_render(cell, neg, zoom=None)
+
+
+def l2s_tgp():
+    """replica-bias TGP (pfet_06v0 W 1 L 1, iref - ni, gate en_b), as a simple transistor (owner: route as simple
+    transistor); was a switch_row cell with a closed n+ ring"""
+    return build_simple("l2s_tgp", "p", 1.0, 1.0, "ni", "en_b", "iref", "vdd", ["en_b", "ni", "iref", "vdd"],
+                        ("en_b", "ni"), [6.22, 5.94], name="TGP")
+
+
+def l2s_tsn():
+    """distribution TSN (nfet_06v0 W 1 L 1, vpc_bg - vpcl, gate selbg), as a simple transistor; was a strips cell with
+    a closed p+ ring"""
+    return build_simple("l2s_tsn", "n", 1.0, 1.0, "vpc_bg", "selbg", "vpcl", "vss", ["vpc_bg", "vpcl", "selbg", "vss"],
+                        ("selbg", "vpcl"), [5.64, 7.53], name="TSN")
+
+
+CELLS = {"l2s_su_oa": l2s_su_oa, "nsw_rb_slot": nsw_rb_slot, "l2s_tgp": l2s_tgp, "l2s_tsn": l2s_tsn}
 
 if __name__ == "__main__":
     args = sys.argv[1:]
