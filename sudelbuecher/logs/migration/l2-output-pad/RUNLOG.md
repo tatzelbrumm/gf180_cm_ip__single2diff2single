@@ -144,3 +144,36 @@ Design branch `claude/l2-output-pad` of `tatzelbrumm/gf180_cm_ip__single2diff2si
 - 14:41 coordinator: the plan changed again (circuits may move into the slot whole); proposal stopped. The
   line-parasitics stability run (`scripts/l2_output_pad/sim_partition_lines.py`) was killed before it gave results. The
   file is marked "stopped unfinished" (design branch `4ebc534`).
+
+## 2026-12-03 02:10-06:05: rebuild with the single-ring NMOS primitives and the new level-shifter polarity
+
+- 02:10 coordinator: NMOS primitives accepted (l1-nmos-arrays b38a9b66), rebuild open. Took them and `lu_check.py`
+  (l2-slot bf1f9e2e). 04:12 coordinator: migration 6b5bf901 holds the accepted 20604d0c. Merged migration (9ab83cb0);
+  NMOS primitives and generator taken exactly as on migration; derived cells regenerated (only `d2s_nmisc2` changed).
+- `nab_d2s_pad` single row (32.54 x 12.44, bus pitch 0.66 um): the router could not reach its bus ends (pass 0
+  failed l1 / l2 / a / vabn). Hand escapes at the east end under the PAD strap; Xtubs / Xpsw / Xnsb moved right
+  by whole grid steps; b and dabn hand-wired to the gate / replica stubs.
+- DRC on the first complete route: V1.2a (router vias on neighbouring grid points: redundant cuts removed), M2.1
+  slivers (escape pads off the router grid: put on it), M2.2a (supply drop landing pad 0.38 next to the pad's Metal2:
+  pad at wire width).
+- migration also brought g2-output-pad ae7d3e20 (level shifter polarity: output en_b, en_hv by XIEP / XIEN 8 / 4 um
+  nf 4). Implemented: shifter inputs swapped; XIEP as the third row of `d2s_lsp2`; XIEN as 4 x 1 um in `d2s_nmisc3`;
+  `d2s_psw3` without IEP.
+- Routing of the new polarity did not converge at first. The following did not help:
+  - XIEP as its own cell (`d2s_iep`) in EH: it sat on the bus ends of nmisc / tree, then in the EH right lane;
+  - a crossing for en_b at 293.5;
+  - the separate-terminal bridge taps.
+  Found and fixed on the way:
+  - a crossing's two taps had been separate router terminals; they are now one terminal (no redundant M1/M2 path
+    through the crossing windows);
+  - vabn: Metal3 crossing at y 229.5 straight from its nab stub;
+  - en_b: crossing at y 309.5 (317.5 is narrowed to 0.875 um by a base-cell Metal3 piece at x 74.6: M3.2a);
+  - ed_x, vbpc, vabp routed before en_b.
+  What made it converge: EH reordered, with nmisc3 above the tree, right under the shifter.
+- Same-net Metal2 pocket at Xtubs' vabp pin (corner-to-corner 0.10 x 0.24 um): post-route fill of the free pocket on
+  the 5 nm grid (a first version using the edge-pair box was off-grid and left slivers).
+- Final (design branch dd26b72b): DRC only DCF.1a 5, PL.8, M1.4, M2.4; antenna 0; conn 49 nets / 333 terminals clean;
+  Magic/netgen LVS match; lvs_equiv match (97 devices, 55 nets, no property errors); lu_block amplifier LU.3 12.78 /
+  LU.4 9.53 um, LU.7 9.1 / 5.9 %; pad cell's own driver 20.55 / 28.09 um (unchanged PDK structure); ESD contacts pass;
+  PDK cells same; edge check ok. Renders in macros/gf180mcu_IOPadDiff2Single/render/. PEX and the extracted decks
+  not rerun.
