@@ -10,8 +10,10 @@ report the pass / fail / error counts and every row that differs, with its cause
   g2's `s2d_sys`;
 - l2-slot's wiring between them estimated [I]: 20 fF on each output, 1 fF on x, y, vbp, vcm.
 
-**Reference `sysbodytie`:** g1-test-decks' model, the `s2d_sys` sheet with the pad resistors' bodies tied to DVDD (the
-owner's sheet fix is pending). Numbers: [V], from the `summary.md` named. Tables: `scripts/sim_l2/compare_rows.py`.
+**Reference `sysbodytie`:** g1-test-decks' model, the `s2d_sys` sheet with the pad resistors' bodies tied to DVDD. The
+owner has since fixed the sheet and the model is deleted; its netlist is identical to `--model design`'s
+(g1-test-decks `0fd0d8cb`), so the reference runs are now rerun with `--model design` (the result folders keep their
+`sysbodytie*` names). Numbers: [V], from the `summary.md` named. Tables: `scripts/sim_l2/compare_rows.py`.
 
 ## 1. Full deck, g1's 17-parameter command (the comparison asked for) [V]
 
@@ -54,8 +56,9 @@ the two PROPOSED 5 V range limits (24, 25).
 ## 2. Typical corner, the same conditions for both [V]
 
 To separate parasitics from corners: the deck's typical copy (`scripts/layout/deck_typ.py`, regenerated from the
-current yaml), the 15 non-Monte-Carlo parameters of the command, on both models. `results/pexsplit_typ17/`,
-`results/sysbodytie_typ17/`; table `split_deck_typ17_vs_sysbodytie.md`.
+current yaml), the 15 non-Monte-Carlo parameters of the command, on both models (`--model pexsplit` and, for the
+reference, now `--model design`: same netlist as `sysbodytie`, g1-test-decks `0fd0d8cb`). `results/pexsplit_typ17/`,
+`results/sysbodytie_typ17/` (`COMMAND.txt` in each); table `split_deck_typ17_vs_sysbodytie.md`.
 
 | | Pass | Fail | Error | Skip |
 | --- | ---: | ---: | ---: | ---: |
@@ -67,9 +70,9 @@ in `sysbodytie`. Bandwidth 2.061 vs 2.350 MHz (-12.3 %), PSRR DVSS -5.2 dB, CMRR
 
 ## 3. Monte Carlo: the offset row [V]
 
-`run_deck.py .../gf180mcu_IOPadSingle2Diff.yaml --model <m> --tag mc -p ac_mm_params mm_params`, for `pexsplit` and
-`sysbodytie`; `results/pexsplit_mc/`, `results/sysbodytie_mc/` (the latter reproduces g1's numbers exactly, seed
-12345); table `split_deck_mc_vs_sysbodytie.md`. All 30 draws per model, from the per-iteration data:
+`run_deck.py .../gf180mcu_IOPadSingle2Diff.yaml --model <m> --tag mc -p ac_mm_params mm_params`, for `pexsplit` and the
+reference (run as `sysbodytie`, rerun now as `--model design`: same netlist, g1-test-decks `0fd0d8cb`);
+`results/pexsplit_mc/`, `results/sysbodytie_mc/` (the latter reproduces g1's numbers exactly, seed 12345); table `split_deck_mc_vs_sysbodytie.md`. All 30 draws per model, from the per-iteration data:
 
 | mm_params, 30 draws | split: mean / sd / min / max | sysbodytie: mean / sd / min / max |
 | --- | --- | --- |
