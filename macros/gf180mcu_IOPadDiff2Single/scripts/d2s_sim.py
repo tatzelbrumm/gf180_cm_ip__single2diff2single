@@ -23,9 +23,12 @@ set num_threads=1
 """
 # glue std_inv_2 (the level shifter's input inverters, Avalon standard cell, 3.3 V devices)
 STDINV = os.path.join(MAC, '..', 'glue', 'std_inv_2', 'netlist', 'schematic', 'std_inv_2_magic.spice')
+# the unsplit pad (netlist/source/unsplit/): today's deck DUT until the deck switches to d2s_sys; the main
+# gf180mcu_IOPadDiff2Single.spice is now the split's pad part (scripts/check_split.py)
+TOPFILE = 'unsplit/gf180mcu_IOPadDiff2Single.spice'
 DUT_FILES = ['units.spice', 'bias_tree_pd.spice', 'd2s_mpdda_pd.spice', STDINV,
              os.path.join(MAC, '..', 'gf180_cm_io', 'netlist', 'schematic', 'gf180_cm_io__asig_out.spice'),
-             'gf180mcu_IOPadDiff2Single.spice']
+             TOPFILE]
 PFING = ['xmp0', 'xmp1', 'xmp2', 'xmp3', 'xmp6', 'xmp7', 'xmp8', 'xmp9', 'xmp10', 'xmp11']
 NFING = ['xmn0', 'xmn1', 'xmn4', 'xmn5', 'xmn6', 'xmn7']
 def isum(x, fings, prefix='x1'):
@@ -216,7 +219,7 @@ wrdata loop.txt db(T) 180*cph(T)/pi
 
 def fixture_loop():
     """Copy of the top cell with vfb as a pin (the loop break), built from the top-cell source text."""
-    t = open(os.path.join(SRC, 'gf180mcu_IOPadDiff2Single.spice')).read()
+    t = open(os.path.join(SRC, TOPFILE)).read()
     m = re.search(r'\.subckt gf180mcu_IOPadDiff2Single (.*?)\.ends gf180mcu_IOPadDiff2Single', t, re.S)
     body = m.group(1)
     body = body.replace('DVDD DVSS VDD VSS pad vinp', 'DVDD DVSS VDD VSS pad vfb vinp', 1)

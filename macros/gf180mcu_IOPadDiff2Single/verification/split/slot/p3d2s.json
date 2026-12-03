@@ -1,0 +1,336 @@
+{
+ "gds": "/home/user/gf180_cm_ip__single2diff2single/macros/gf180mcu_IOPadDiff2Single/layout/klayout/d2s_slot.gds.gz",
+ "top_cell": "d2s_slot",
+ "outline": {
+  "box": [
+   0.0,
+   0.0,
+   155.0,
+   135.0
+  ],
+  "size": [
+   155.0,
+   135.0
+  ],
+  "shapes_bbox": "(0,0;155,135)",
+  "all_inside": true,
+  "ok": true
+ },
+ "labels": [
+  {
+   "name": "vdd",
+   "layer": "Metal2",
+   "cell": [
+    139.5,
+    134.7
+   ],
+   "slot": [
+    143.7,
+    136.7
+   ],
+   "edge": "north"
+  },
+  {
+   "name": "vss",
+   "layer": "Metal2",
+   "cell": [
+    148.5,
+    134.7
+   ],
+   "slot": [
+    152.7,
+    136.7
+   ],
+   "edge": "north"
+  },
+  {
+   "name": "en_hvd",
+   "layer": "Metal2",
+   "cell": [
+    0.25,
+    134.355
+   ],
+   "slot": [
+    4.45,
+    136.355
+   ],
+   "edge": "west"
+  },
+  {
+   "name": "vfb",
+   "layer": "Metal2",
+   "cell": [
+    0.25,
+    129.355
+   ],
+   "slot": [
+    4.45,
+    131.355
+   ],
+   "edge": "west"
+  },
+  {
+   "name": "vabp",
+   "layer": "Metal2",
+   "cell": [
+    0.25,
+    124.355
+   ],
+   "slot": [
+    4.45,
+    126.355
+   ],
+   "edge": "west"
+  },
+  {
+   "name": "a",
+   "layer": "Metal2",
+   "cell": [
+    0.25,
+    119.355
+   ],
+   "slot": [
+    4.45,
+    121.355
+   ],
+   "edge": "west"
+  },
+  {
+   "name": "vcn2",
+   "layer": "Metal2",
+   "cell": [
+    0.25,
+    114.355
+   ],
+   "slot": [
+    4.45,
+    116.355
+   ],
+   "edge": "west"
+  },
+  {
+   "name": "b",
+   "layer": "Metal2",
+   "cell": [
+    0.25,
+    109.355
+   ],
+   "slot": [
+    4.45,
+    111.355
+   ],
+   "edge": "west"
+  },
+  {
+   "name": "vabn",
+   "layer": "Metal2",
+   "cell": [
+    0.25,
+    104.355
+   ],
+   "slot": [
+    4.45,
+    106.355
+   ],
+   "edge": "west"
+  },
+  {
+   "name": "vinp",
+   "layer": "Metal2",
+   "cell": [
+    122.0,
+    134.75
+   ],
+   "slot": [
+    126.2,
+    136.75
+   ],
+   "edge": "north"
+  },
+  {
+   "name": "vinn",
+   "layer": "Metal2",
+   "cell": [
+    127.0,
+    134.75
+   ],
+   "slot": [
+    131.2,
+    136.75
+   ],
+   "edge": "north"
+  },
+  {
+   "name": "vref",
+   "layer": "Metal2",
+   "cell": [
+    132.0,
+    134.75
+   ],
+   "slot": [
+    136.2,
+    136.75
+   ],
+   "edge": "north"
+  },
+  {
+   "name": "en_3v3",
+   "layer": "Metal2",
+   "cell": [
+    52.5,
+    134.75
+   ],
+   "slot": [
+    56.7,
+    136.75
+   ],
+   "edge": "north"
+  },
+  {
+   "name": "en_3v3_b",
+   "layer": "Metal2",
+   "cell": [
+    57.0,
+    134.75
+   ],
+   "slot": [
+    61.2,
+    136.75
+   ],
+   "edge": "north"
+  },
+  {
+   "name": "iref",
+   "layer": "Metal2",
+   "cell": [
+    154.75,
+    132.5
+   ],
+   "slot": [
+    158.95,
+    134.5
+   ],
+   "edge": "east"
+  },
+  {
+   "name": "vdd3",
+   "layer": "Metal2",
+   "cell": [
+    154.75,
+    8.0
+   ],
+   "slot": [
+    158.95,
+    10.0
+   ],
+   "edge": "east"
+  }
+ ],
+ "west_pins": {
+  "pins": [
+   {
+    "name": "en_hvd",
+    "slot_y": 136.355,
+    "reaches_x0": true,
+    "height_at_edge": 0.5
+   },
+   {
+    "name": "vfb",
+    "slot_y": 131.355,
+    "reaches_x0": true,
+    "height_at_edge": 0.5
+   },
+   {
+    "name": "vabp",
+    "slot_y": 126.355,
+    "reaches_x0": true,
+    "height_at_edge": 0.5
+   },
+   {
+    "name": "a",
+    "slot_y": 121.355,
+    "reaches_x0": true,
+    "height_at_edge": 0.5
+   },
+   {
+    "name": "vcn2",
+    "slot_y": 116.355,
+    "reaches_x0": true,
+    "height_at_edge": 0.5
+   },
+   {
+    "name": "b",
+    "slot_y": 111.355,
+    "reaches_x0": true,
+    "height_at_edge": 0.5
+   },
+   {
+    "name": "vabn",
+    "slot_y": 106.355,
+    "reaches_x0": true,
+    "height_at_edge": 0.5
+   }
+  ],
+  "ok": true
+ },
+ "strip": {
+  "zone_cell": "(-1,100.415;0.32,145.295)",
+  "hits": {},
+  "ok": true
+ },
+ "layers_um2": {
+  "Metal1": 2566.8,
+  "Via1": 103.4,
+  "Metal2": 2784.0,
+  "Via2": 8.2,
+  "Metal3": 7645.0
+ },
+ "supplies": [
+  {
+   "name": "vdd",
+   "layer": "Metal2",
+   "cell": [
+    139.5,
+    134.7
+   ],
+   "slot": [
+    143.7,
+    136.7
+   ],
+   "edge": "north"
+  },
+  {
+   "name": "vss",
+   "layer": "Metal2",
+   "cell": [
+    148.5,
+    134.7
+   ],
+   "slot": [
+    152.7,
+    136.7
+   ],
+   "edge": "north"
+  },
+  {
+   "name": "vdd3",
+   "layer": "Metal2",
+   "cell": [
+    154.75,
+    8.0
+   ],
+   "slot": [
+    158.95,
+    10.0
+   ],
+   "edge": "east"
+  }
+ ],
+ "cells_shared": {
+  "same": [],
+  "clash": []
+ },
+ "cell_name_clashes": [],
+ "ok": true
+}
+d2s_slot precheck: PASS

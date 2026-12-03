@@ -46,6 +46,10 @@ layout. Two of the four `g1-test-decks` decks run on the design (section 2, item
 | vref replica | all | 0.475 .. 0.792 V at 3.0 V |
 | slot, behavioural pads | ss, 27 C, 3.0 V ring | every mode correct |
 
+**Correction 2026-12-03:** these two files did NOT cover every device: devv skipped the glue cells (level shifters, `hv_inv_1`,
+switches: 136 transistors) and the standard cells. With the fixed `devv.py`, ff -40 C after the input pad split: 555
+devices, none above its supply, ff -40 C and ss 125 C (`results/slot_modes_split/devv_README.txt`); the two files below are superseded.
+
 **(2) Device voltages at 5.5 V** (`devv_5v5_ff_m40.txt`, `devv_5v5_ss_125.txt`: every device of `slot_16`, all terminal
 pairs, OA selected, BG selected, disabled, slot 3.3 V off)
 
@@ -278,6 +282,29 @@ With enable high 4 of the 8 bits are on (en, oa or bs, ld or lx, rc; 5 in mon), 
 enable = 0, slot vdd_3v3 (register 0x51 bit 2) before vdd_5v0 (bit 1), so the latch inputs are defined when vdd_5v0
 rises; switch off: enable = 0 first, then vdd_5v0 before vdd_3v3**. With enable = 0 every latch holds 'off'. The rule
 does not cover the bits' order at chip reset (harness document) or a software fault; the keeper does.
+
+**Decided (owner, 2026-12-03 11:35 UTC): no keepers on `s16_ls5`. The operating rule is the protection.** The keeper item
+is closed. (A "vdd_5v0 on whenever the ring is up" rule, owner 13:42, was dropped again at about 14:10 UTC: h-harness found
+in the RTL that register 0x51's power bits reach only the slot selected in 0x50 and reset to off, so it cannot be met.)
+- **Switch on:** `enable` = 0; slot `vdd_3v3` on (register 0x51 bit 2) **before** slot `vdd_5v0` (bit 1); then `enable` = 1.
+- **Switch off:** `enable` = 0 first; then `vdd_5v0` off **before** `vdd_3v3`.
+- **Why it is required:** with `vdd_3v3` off and `vdd_5v0` on the `level_shift_5v` latches have no driven input. After a
+  `vdd_3v3` loss while enabled they hold 'on' (`v3_drop_def` / `v3_drop_mon`: slot stays on, 34 uA, `vcm` / `vref` driven
+  onto the pads' nets, in `mon` also `analog_bus0` / `1` at about 1.1 V); held by leakage only they drift to
+  cross-conduction, **up to 4.1 mA from `vdd_5v0` at -40 C** (`en_ctrl` case 4: 63 uA .. 4.1 mA over the corners at -40 C,
+  165 uA sf 125 C); and 2 of 20 in-slot `vdd_5v0` ramps came up wrong (`ramp_glitch_lsv`). The cell alone (l1-logic-macros,
+  `macros/glue/level_shift_5v/testbenches/spice/results/level_shift_5v_failsafe.md`, merged at 0678f878) powers up **high
+  in 30 / 30** runs with the slot's 3.3 V off; in `s16_ls5` the shifter is wired inverted (latch `out` = NOT bit), so 'high'
+  is the **'bit off'** state: favourable, and not by itself the reason for the rule.
+- **Harness facts (h-harness, from the RTL):** the power bits of 0x51 act only on the slot selected in 0x50, and they reset to
+  off (so at chip power-up slot 16 is unpowered until firmware selects it and sets the bits).
+- **[O] firmware requirements** (they follow from the facts; to be confirmed with h-harness / the firmware):
+  1. write 0x51 in **two steps**: first bit 2 (`vdd_3v3`), then bit 1 (`vdd_5v0`); never both in one write;
+  2. switch off in the reverse order (`enable` = 0, then bit 1, then bit 2) **before changing the selection in 0x50**: a
+     change of selection drops both of slot 16's supplies at once, in no defined order.
+- **Not covered:** a reset or software fault that drops `vdd_3v3` while `vdd_5v0` stays on; then the states above apply.
+- The sheet notes on `s16_ls5` / `s16_ctrl` that call the keeper an open decision are left as they are (no sheet change,
+  coordinator); this section is the decided state.
 Simulation note: inside the slot each deck now needs about 37 Newton iterations per time point (chatter on the latch's
 internal node), 9 min per case instead of seconds; the cell alone converges normally.
 
@@ -295,7 +322,7 @@ IHP style (outline, pin stubs; `make_syms.py`). These are starting points for ma
 | `macros/bg_core_pd/schematic/xschem/bg_core_pd.sch` | IHP sheet ported | resistor strings as vector instances with bus labels (as IHP); PB / PBC rewired as self-biased cascode with RC[0:8] |
 | `macros/bias_dist_pd/schematic/xschem/bias_dist_pd.sch` | new, IHP style | IHP's bias_dist_pd is another circuit |
 | `macros/pad_ref_rb/schematic/xschem/{pad_ref_rb,bias_tree_rb,vcm_rb,vref_s2d_rb,bypass_rb}.sch` | IHP sheets ported (bypass_rb redrawn) | vcm_rb: IHP OTA kept, RVCM serpentine in place of the IHP replica stage |
-| `macros/s16_ctrl/schematic/xschem/{s16_ls5,s16_mode,s16_ctrl}.sch` | `draw_logic.py` (columns, neighbour nets wired, long nets labelled) | keeper noted on s16_ls5 / s16_ctrl as an open owner decision |
+| `macros/s16_ctrl/schematic/xschem/{s16_ls5,s16_mode,s16_ctrl}.sch` | `draw_logic.py` (columns, neighbour nets wired, long nets labelled) | keeper noted on s16_ls5 / s16_ctrl as an open owner decision (decided 2026-12-03: no keeper, operating rule; section 8) |
 | `macros/slot_16/schematic/xschem/slot_16.sch` | `draw_logic.py` | block structure as IHP slot_7 |
 
 ## 10. Project top sheet and testbenches (coordinator 2026-12-02 ~19:15)

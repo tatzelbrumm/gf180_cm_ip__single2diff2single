@@ -1,5 +1,10 @@
 # Enable level shifter: power sequencing (g2-output-pad, 2026-12-02)
 
+**Owner decision (3 Dec, 11:35 UTC, via the coordinator): no keeper.** The operating limit is the power sequencing
+rule: with enable 0, the slot's vdd_3v3 comes up before vdd_5v0; with enable 0, vdd_5v0 goes off before vdd_3v3. That
+rule covers the case of the shifter's 3.3 V inputs being unpowered while its 5 V side is up (the cases below). The
+keeper results stay here as the record of the alternative.
+
 ## Now: polarity swapped (coordinator decision `swap`, keeper held)
 
 The design has the shifter's inputs swapped (XM8 gate ls_inn, XM1 gate ls_inp): its output is en_b, and XIEP / XIEN

@@ -910,7 +910,7 @@ paths / net numbering. Reported: lvlshift_up powers up low with slot 3.3 V off, 
 (30/30); level_shift_5v powers up high (30/30). Not used in slot_16 (s16_ls5 uses level_shift_5v; no keepers, owner 3 Dec).
 Changes only in macros/glue and docs/migration/l1-logic-macros. **ACCEPTED, merged** (0678f878).
 
-## l2-slot 775ceee1 (slot_16 off the harness analog-pin strips), 2026-12-03 12:10 UTC
+## l2-slot 775ceee1 (slot_16 off the harness analog-pin strips), 2026-12-03 12:05 UTC
 
 Finding: h-harness test build (sudel_buecher `sudelbuecher/logs/migration/h-harness/outputs/testbuild_912d235b/`):
 Tim's `slot16_wrapper.gds` (harness `main`) has Metal3 strips at slot x 0.24..4.24, y 272.695..317.015 (`s16_an[0]`)
@@ -925,3 +925,181 @@ committed one as data: KLayout DRC 0, LVS match, Magic DRC 0, netgen match, LU o
 Independent coordinator check on the rebuilt GDS: wrapper Metal3 strips touch 0 slot Metal3 polygons; Metal3 and Via2
 within strip + 0.28 um: 0. **ACCEPTED**, merged a519931d. The hand-off copy in `handoff/gf180_cm_slot16/` is
 h-harness's to regenerate.
+
+## h-harness 1c4eea28 (package with strip-fixed slot_16, test build rerun, OPERATING_LIMITS), 2026-12-03 12:15 UTC
+
+Rerun in a clean worktree @ 1c4eea28 (`hh4_rerun.sh`: make_pad_views for both pads, build_handoff with
+`macros/slot_16/layout/slot_16.gds`): BUILD_HANDOFF ok, CHECK top / pins (63 labels) / source PASS, art SKIP (absent).
+Flat XOR 0: package slot_16 vs committed and vs `macros/slot_16/layout/slot_16.gds`; both package pad GDS vs committed;
+output pad view GDS vs committed. PROVENANCE differs only in build paths, gzip hashes and the commit field. Test build
+(scratch clone of harness absorb-fill10-example cd187f2, nothing pushed) not rerun by the coordinator: h-harness's
+RESULTS on sudel_buecher f34af63 (`sudelbuecher/logs/migration/h-harness/outputs/testbuild_ec6bbe15/RESULTS.md`): 13/13
+pad pins reach slot metal, no shared nets, strips touch 0 slot Metal3. OPERATING_LIMITS.md (8cfe993 / 3e6ad8f /
+1c4eea28) read: written for migration ffecbeec; still to add today's owner decisions (offsets tolerated, input range
+known limit +-0.35 V, output pad split). **ACCEPTED**, merged 085c9753. Fallback variant `handoff/variants/fallback_75um/`
+kept frozen (option a).
+
+## g2-slot 281261bb (devv fix and rerun, sequencing rule, frame crossings), 2026-12-03 12:20 UTC
+
+- devv (b9433f86 / 4e994ed0 fix: every node and every cell read): clean worktree @ 0f11a3da,
+  `cd scripts/g2slot; G2_TIMEOUT=3000 python3 devv.py 5.5 ff -40 default,bg_select,disabled` (47 min):
+  output identical to `docs/migration/g2-slot/results/slot_modes_split/devv_5v5_ff_m40_split.txt` (diff: SAME).
+  555 devices, 0 without node data, worst 5.50 V = the ring. devv.py unchanged up to 281261bb.
+- devv ss 125 C (281261bb): same script, other corner; not rerun at merge time; spot rerun of the `default` case
+  started 12:19 UTC: `G2_TIMEOUT=3000 python3 devv.py 5.5 ss 125 default` @ 281261bb, output identical to the `default` section
+  of `devv_5v5_ss_125_split.txt` (555 devices, 0 without node data, same 12 lines). bg_select / disabled not rerun.
+- Frame crossings (1f80aa66, owner: the [P] frames win): checked earlier in a clean worktree @ 1f80aa66: 0 crossings left,
+  drop_crossing_frames.py idempotent, check_sheets 0 mismatches. Later commits: docs and results only.
+- Sequencing rule (2ef727b4, 6fe2325d): documentation of the owner's decision; matches OPERATING_LIMITS (h-harness).
+**ACCEPTED**, merged 140ff016.
+
+## l2-output-pad f256b36f (output pad split proposal, revision 2), 2026-12-03 12:21 UTC
+
+Clean worktree @ f256b36f, `python3 scripts/l2_output_pad/sim_split_cut.py` (one sequential run, 20 min): every table
+row identical to `docs/migration/l2-output-pad/results/split_cut_tt.txt` (all sections, cuts source / G7 / G / GAB /
+GABS). Differences only in text: the title line (the script still prints "cuts G, G+AB ..." without G7), section 5's
+title ("in 0.05 V steps") and the committed file's closing note on the parallel parts. Simulation **reproduced**.
+Proposal (PARTITION_75UM.md) read: default cut G7 (7 nets, no added devices) is fail-safe only with the rule "slot
+vdd_5v0 on whenever the ring is up"; option (c) G+AB + pass switch XPS (5 added devices) is fail-safe without it.
+**Option is the owner's; go pending.** Pin box: l2-slot's room check (12:10) needs the pins 6 um lower (pad x 26..56)
+to fit 155 x 135 at slot (4.2, 2) without moving l2s_pd.
+
+## g1-test-decks eec84be4 (input-pad deck at the known limit and v_cm 1.12 V), 2026-12-03 12:35 UTC
+
+Clean worktree @ eec84be4, `run_deck.py macros/gf180mcu_IOPadSingle2Diff/verification/acceptance/gf180mcu_IOPadSingle2Diff.yaml
+--model design --tag cocheck -j 4 -p dc_3v3_params dc_5v0_params dc_iref_params window_3v3_params window_5v0_params`:
+the INL and input-range rows in `results/design_cocheck/summary.md` are identical to the committed `results/design/`.
+Changed rows (412fea35, 427359e4): INL <= 2 mV over u = +-0.35 V (3.3 V and 5 V groups); window limits vref -+ 0.35 V;
+v_cm = 1.12 V in dc / window rows (interface value). Result on the design: 82 pass / 1 fail / 0 error (committed
+eec84be4; ideal 92 / 0, wrong 89 / 3 gain rows only, not rerun). **Remaining fail:** INL over +-0.35 V, 3.3 V group,
+max 4.313 mV, 4 of 90 runs, all 3.0 V / -40 C: ss MOS with res ss 4.31, res typical 3.20, res ff 2.12 mV; fs MOS with
+res ss 2.23 mV (independent resistor corners; g2-input-pad's ">= -0.37..+0.40 V" was over 15 joint corners with the
+resistor tied to the MOS corner). Left failing; recorded with the known limit (LIMIT_CHANGES). 2a1a92c3 (run_deck
+pre-run check, output-pad deck prepared for d2s_sys) merged with it; its output-pad part is verified with the d2s_sys run.
+**ACCEPTED**, merged eb286d50.
+
+## g2-output-pad 3a9bd7de (output pad split sheets, option (c)), 2026-12-03 13:45 UTC
+
+Clean worktree @ 3a9bd7de, in `macros/gf180mcu_IOPadDiff2Single`:
+- `cd scripts; python3 check_sheets.py`: 9 cells ok, MISMATCHES 0; `--unsplit`: 22 devices ok, MISMATCHES 0.
+- `python3 -I scripts/check_split.py --sheet`: source and drawn d2s_sys (xschem netlist) vs the unsplit pad: 101
+  devices mapped 1:1 + 5 ADDED (Xpad.XPDH1 XPDH2 XPIN XPIP XPS), 68 nets mapped, TOTAL MISMATCHES 0.
+- `python3 scripts/sim_split.py` (70 s): `verification/sim/results/split_gabs.md` identical to the committed file;
+  values equal the GABS rows of l2-output-pad's split_cut_tt.txt (enabled gain 0.5000, PM 76.1 / 77.1 deg, BW 2.00 MHz;
+  dead slot: 0 pad current, 0 back-power in all 12 rows).
+- Reference: `netlist/source/unsplit/gf180mcu_IOPadDiff2Single.spice` = migration's pre-split pad netlist (diff: two
+  comment lines only).
+**ACCEPTED**, merged 7b459279. Open: XPDH1 / XPDH2 drawn 0.5 / 50 um; l2-output-pad's floorplan fits only L 30 (enabled
+pull-down about 1.7 / 6.2 uA instead of 1.0 / 3.7, inferred): g2-output-pad settles it in the pad part sheet.
+Downstream: g2-slot redraws the project top (XP1 is now the 12-pin pad part) and places XD2S; l2-output-pad repoints
+scripts/l2_output_pad to netlist/source/unsplit/; g1-test-decks writes design_top = d2s_sys.
+
+## g2-output-pad 3165a258 (option (c), XPDH1 / XPDH2 at L 30 um), 2026-12-03 14:20 UTC
+
+Context: the owner chose cut G7 at 13:42 and returned to option (c) at about 14:10 (STATUS 1b8f9b01, harness RTL).
+3165a258 is the last option (c) commit on claude/g2-output-pad; the later G7 commits 26c2adcb / d4d46a8d are not merged
+and are being reverted on the branch.
+Clean worktree @ 3165a258, in `macros/gf180mcu_IOPadDiff2Single`:
+- Change against the accepted 3a9bd7de: XPDH1 / XPDH2 `l=50u` -> `l=30u` (netlist, sheet, draw_sheets), new
+  `scripts/sim_pdh.py` and `verification/sim/results/pdh_l30.md`, split_gabs.md enabled I(DVDD) +0.7 / +2.4 uA.
+- `cd scripts; python3 check_sheets.py`: MISMATCHES 0; `--unsplit`: MISMATCHES 0.
+- `python3 -I scripts/check_split.py --sheet`: 101 mapped 1:1 + 5 ADDED (Xpad.XPDH1 XPDH2 XPIN XPIP XPS), 68 nets,
+  TOTAL MISMATCHES 0.
+- `python3 scripts/sim_split.py` and `python3 scripts/sim_pdh.py`: split_gabs.md and pdh_l30.md byte-identical to the
+  committed files. Dead slot: 0 pad current, 0 back-power in all 12 rows (en_hvd reads disabled).
+- Enabled pull-down at L 30: 1.67 / 6.13 uA at 3.0 / 5.5 V (tt 27 C); 0.95 .. 10.36 uA over tt/ff/ss/fs/sf x
+  -40/27/125 C; en_hvd at most 36.3 mV below DVDD; gain, PM, BW unchanged.
+**ACCEPTED**, merged 446c6090.
+
+## g2-slot eeca35f8 (XD2S = d2s_slot in slot_16, output pad split option (c)), 2026-12-03 14:45 UTC
+
+Clean worktree @ eeca35f8 and @ eeca35f8 merged with migration 578b493d (XPDH at L 30):
+- `python3 -I scripts/g2slot/check_slot_split_d2s.py <before top> <before slot_16>` (files in
+  `docs/migration/g2-slot/results/split_d2s/`): PASS 466 devices, 331 nets, 0 mismatches; declared ADDED XP1.{XPDH1,
+  XPDH2,XPIN,XPIP,XPS}, identifications xp1.ag = s16_an_1_a, xp1.en_bdp = xs.xd2s.en_bd, supply move on XS.XD2S. The
+  two "before" netlists are byte-identical to migration's at 7b459279 and 446c6090.
+- `python3 scripts/g2slot/check_d2s_sheet.py`: PASS (5 subcircuits in 3 contexts); `--negative`: XI1 / XI2 lose
+  their nets (std_inv_2 hazard caught).
+- `check_sheets.py` TOTAL MISMATCHES 0; `draw_frames.py` 74 frames, 0 errors, netlist identical, tree unchanged;
+  `drop_crossing_frames.py --check` 0 crossings; input-split `check_slot_split.py` (4 args) PASS 362 / 274 / 0.
+- `tb_sheets.py tran mode powerup`: on eeca35f8 tran identical (gain 0.997001, I_vdd_5v0 183.298 uA). Merged with
+  migration: all instances 0 mismatches, every voltage row identical, I(vdd_5v0) +0.82 uA in every enabled row
+  (183.298 -> 184.12 uA, after_v3_drop 123.978 -> 124.8 uA) = the XPDH L 50 -> 30 change (3165a258).
+  results/split_d2s/tb_sheets.txt still carries the L 50 currents; g2-slot refreshes it.
+- Noted for the owner: after a vdd_3v3 drop with vdd_5v0 on, d2s_slot's latch holds the output pad enabled
+  (vout 1.103 V = vcm, I(vdd_5v0) 124 uA); the sequencing rule excludes this state.
+**ACCEPTED**, merged 0d3c2188.
+
+## g2-output-pad f4c3f46e (enable / disable transients, option (c)), 2026-12-03 14:55 UTC
+
+Branch since 3165a258: G7 commits 26c2adcb / d4d46a8d / 43122820 (pushed 14:09-14:20, before the owner's reversal
+reached the session), reverted in 4c951041; `git diff 3165a258 4c951041 -- macros/gf180mcu_IOPadDiff2Single` empty.
+Net change against migration: `scripts/sim_enable_split.py` and `verification/sim/results/enable_split.md` only.
+Clean worktree @ f4c3f46e: `python3 scripts/sim_enable_split.py -j 4` -> enable_split.md byte-identical, 72 runs,
+0 without result. Split (one net per core-edge signal) vs unsplit, tt/ff/ss x -40/27/125 C x 3.0/5.5 V:
+enable t_settle <= 1.36 / 1.40 us (limit 5), pad - vref +1.8 / -201.1 vs +150.8 / -253.6 mV (limit +-400; XPS removes the
+positive overshoot); disable t_settle <= 0.19 us, +3.2 / -2.9 mV. XPS charge sharing: a and ag both at DVDD before the
+edge, no step. Solver: retries with itl1 = itl2 = 500, and one run (split, ff 125 C 5.5 V, disable) with 1 fF per node
+(floating XPDH mid node pdh), marked in the table.
+**ACCEPTED**, merged 6325b3d8.
+
+## g1-test-decks 9a1f520c (output-pad deck on d2s_sys, option (c), vs unsplit), 2026-12-03 15:00 UTC
+
+Report `docs/migration/g1-test-decks/D2S_SYS_DECK.md`. 19 groups (not tran / thd / enable_*, run on linc by g2-output-pad):
+d2s_sys 97 pass / 2 fail / 0 error / 15 skip; unsplit reference 98 / 1 / 0 / 15. Clean worktree @ 9a1f520c,
+`run_deck.py ...IOPadDiff2Single.yaml --model design --tag cocheck -j 4 -p ac_params`: all 10 ac rows identical to the
+committed `results/design_d2ssys/summary.md`, including the **new Fail** Zout_1k 10.305 Ohm (limit 10; unsplit 9.313) at
+ff MOS / ss R / 125 C / 3.0 V. Other Fail: mm offset (known deviation, both models). Accepted as a correct run of the
+deck; the Zout_1k Fail is **open**: g2-output-pad proves the cause (XPS / XPDH) and sizes XPS; no limit change.
+**ACCEPTED (deck and results)**, merged df6c8650.
+
+## g2-output-pad 87f2970d (XPS 40u / 0.7u nf 5; Zout investigation; delta-T), 2026-12-03 15:25 UTC
+
+Cause of g1-test-decks' Zout_1k Fail (10.305 Ohm at ff / ss R / 125 C / 3.0 V): XPS on-resistance (XPS -> 1 Ohm gives
+9.314 = unsplit 9.313; XPDH removed: no effect). XPS widened to 40u nf 5 (smallest width within unsplit + 0.2 Ohm at all
+180 ac conditions: max 9.514, worst +0.180 Ohm vs unsplit; l2-output-pad: fits in d2s_pps up to 64 um, nothing moved).
+Clean worktree @ d47d3fab / 87f2970d, in `macros/gf180mcu_IOPadDiff2Single`:
+- `check_sheets.py` 0 / `--unsplit` 0; `check_split.py --sheet` 101 1:1 + 5 ADDED, TOTAL MISMATCHES 0.
+- `sim_split.py`, `sim_enable_split.py -j 4` (72 runs, 0 without result) and `sim_deltat.py -j 4`: split_gabs.md,
+  enable_split.md and deltat_split.md byte-identical to the committed files.
+- `sim_zout_split.py run131 unsplit split xps_r1`: 9.313 / 9.493 / 9.314 Ohm, rows identical to zout_xps.md. The 180-
+  condition sweep was not rerun here; g1-test-decks' d2s_sys deck rerun is the independent check.
+- Delta-T (pad - slot -20 .. +40 K, 3.0 / 5.5 V): gain unchanged, offset within 0.02 mV of isothermal, PM -0.4 .. +0.2 deg,
+  BW 2.00 MHz, I_Q shifts within the method's uncertainty.
+**ACCEPTED**, merged 94c63917.
+
+## g1-test-decks d5973f80 (d2s_sys deck rerun with XPS 40u nf 5), 2026-12-03 16:25 UTC
+
+Same 19 groups as 9a1f520c, netlist with XPS w=40u nf=5: d2s_sys 98 pass / 1 fail / 0 error / 15 skip = unsplit's counts.
+Zout_1k Pass, max 9.514 Ohm (unsplit 9.419; XPS 8u 10.305). Only Fail: mm offset (known deviation), -24.222 / +21.148 mV.
+Largest moves vs unsplit, all Pass: peaking 10..300 pF max 2.885 -> 3.039 dB (limit 4), Zout_1M max 201.8 -> 210.7 Ohm
+(limit 300), PSRR 100 kHz min 29.35 -> 28.69 dB (limit 25), CMRR 1 kHz min 88.86 -> 87.59 dB, ring current 5 V max
+353.2 -> 363.5 uA. Clean worktree @ d5973f80, `run_deck.py ...IOPadDiff2Single.yaml --model design --tag cocheck -j 4
+-p ac_params ac_load_params`: all 13 rows identical to the committed results/design_d2ssys/summary.md.
+Closes the Zout_1k Fail of 9a1f520c. **ACCEPTED**, merged 22400431.
+
+## l2-output-pad 087b23cf (output pad split option (c): 75 um pad part + d2s_slot layouts), 2026-12-03 16:30 UTC
+
+Layouts in `macros/gf180mcu_IOPadDiff2Single/layout/klayout/`: `gf180mcu_IOPadDiff2Single.gds.gz` (pad part on the 75 um
+asig_out, XPS in d2s_pps 5 x 8 um, pins en_hvd vfb vabp a vcn2 b vabn at pad x 26..56) and `d2s_slot.gds.gz` (155 x 135,
+flat, Metal1-3; same file since 61ae4656). The 155 um layout stays in history (cfefa3e2).
+- Clean worktree @ 61ae4656, `L2SLOT=<l2-slot 28626503> bash scripts/l2_output_pad/check_split.sh` (with rebuild): all
+  checks as below; rebuilt GDS vs committed: XOR 0 for both (bytes differ only in the GDS / gzip timestamps).
+- Clean worktree @ 087b23cf, same command with `--no-build` (40u sheet): KLayout DRC pad DCF.1a / PL.8 only, d2s_slot fill /
+  density only (DCF.1a/b, M1.4, M2.4, M4.4, M5.4, MT.3); antenna 0 / 0; Magic DRC only the pre-existing CO.4 x16 (PDK diode
+  PCell in d2s_dio) and CO.1 x15 (l1 cell pmos_d2s_loads), both also in the accepted 155 um layout; LVS structural MATCH;
+  LVS vs g2-output-pad's netlists pad / slot / d2s_sys "Circuits match uniquely"; LU pad LU.3 7.16 / LU.4 3.68 um, slot
+  12.78 / 9.53 um, LU.7 ok; p3d2s PASS. Working tree after the run: only absolute paths in two magic_drc.tcl and p3d2s.json.
+**ACCEPTED**, merged 4d4a3708. Next: l2-slot places d2s_slot and reroutes slot_16; h-harness views (c8ec260) and package.
+
+## l2-slot 5140a7ee / 0759671b (d2s_slot placed, slot_16 rerouted, output pad split option (c)), 2026-12-03 16:45 UTC
+
+Inputs: sheets migration a315b53d (= 5a268019 for slot_16 / s2d_slot / d2s_slot spice), d2s_slot LOCK 16c69ca0 (GDS = the
+accepted 087b23cf file), slot frame gf180_cm_slot16 @ 0033b25. 0759671b = migration 5a268019 merged + final check record;
+slot_16.gds unchanged since 5140a7ee (md5 e6867f65).
+Clean worktree @ 5140a7ee, sheets worktree @ a315b53d, `p3prims.py fetch`, `p3d2s.py` (PASS), `p3slotroute.py <mig> all`
+(rebuild) and `check`: KLayout DRC 0; LVS match, 41 ports (joined only vss_3v3 / vss_5v0); negative LVS fails as expected;
+frame strips clear (no Metal3 / Via2 within 0.28 um); strip probe LVS match, pads 7 labels on 7 nets each, no shared nets;
+Magic DRC 0, netgen match; LU 103 n-wells + substrate ok. Rebuilt slot_16.gds XOR 0 against the committed file (bytes
+differ: GDS timestamps); RESULTS.json identical except key order.
+**ACCEPTED**, merged cefd497e. Next: h-harness package with the 75 um output pad views (c8ec260) and the harness run.

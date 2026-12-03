@@ -15,13 +15,14 @@ SHEETS = [  # (sheet, source netlist, subckt)
     ("macros/slot_16/schematic/xschem/slot_16.sch", "macros/slot_16/netlist/source/slot_16.spice", "slot_16"),
     ("schematic/xschem/gf180_cm_ip__single2diff2single.sch", "netlist/source/gf180_cm_ip__single2diff2single.spice",
      "gf180_cm_ip__single2diff2single")]
-tot = 0
-for sch, src, cell in SHEETS:
-    bad = xs.compare(f"{R}/{sch}", f"{R}/{src}", cell)
-    n = sum(1 for _ in xs.read_spice(f"{R}/{src}")[cell]["insts"])
-    print(f"{cell:14s} {n:3d} devices  MISMATCHES {len(bad)}  {sch}")
-    for b in bad[:10]:
-        print("   ", b)
-    tot += len(bad)
-print("TOTAL MISMATCHES", tot)
-sys.exit(1 if tot else 0)
+if __name__ == "__main__":
+    tot = 0
+    for sch, src, cell in SHEETS:
+        bad = xs.compare(f"{R}/{sch}", f"{R}/{src}", cell)
+        n = sum(1 for _ in xs.read_spice(f"{R}/{src}")[cell]["insts"])
+        print(f"{cell:14s} {n:3d} devices  MISMATCHES {len(bad)}  {sch}")
+        for b in bad[:10]:
+            print("   ", b)
+        tot += len(bad)
+    print("TOTAL MISMATCHES", tot)
+    sys.exit(1 if tot else 0)

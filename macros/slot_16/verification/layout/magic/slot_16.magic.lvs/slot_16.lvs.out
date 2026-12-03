@@ -178,6 +178,7 @@ Flattening unmatched subcell pmos_s2d_load_cascodes in circuit slot_16 (1)(1 ins
 Flattening unmatched subcell pmos_s2d_bias_tails in circuit slot_16 (1)(1 instance)
 Flattening unmatched subcell pmos_s2d_pd_switches in circuit slot_16 (1)(1 instance)
 Flattening unmatched subcell pmos_s2d_ip in circuit slot_16 (1)(1 instance)
+Flattening unmatched subcell d2s_slot in circuit slot_16 (1)(1 instance)
 
 Cell slot_16 (0) disconnected node: vbias
 Cell slot_16 (0) disconnected node: ibias0
@@ -201,10 +202,10 @@ Cell slot_16 (0) disconnected node: dig_in[22]
 Cell slot_16 (0) disconnected node: dig_in[23]
 Cell slot_16 (0) disconnected node: reset
 Cell slot_16 (0) disconnected node: clk
-Class slot_16 (0):  Merged 515 parallel devices.
-Class slot_16 (0):  Merged 100 series devices.
-Class slot_16 (1):  Merged 124 parallel devices.
-Class slot_16 (1):  Merged 100 series devices.
+Class slot_16 (0):  Merged 691 parallel devices.
+Class slot_16 (0):  Merged 112 series devices.
+Class slot_16 (1):  Merged 144 parallel devices.
+Class slot_16 (1):  Merged 112 series devices.
 Cell slot_16 (0) disconnected node: vbias
 Cell slot_16 (0) disconnected node: ibias0
 Cell slot_16 (0) disconnected node: ibias1
@@ -230,27 +231,29 @@ Cell slot_16 (0) disconnected node: clk
 Subcircuit summary:
 Circuit 1: slot_16                         |Circuit 2: slot_16                         
 -------------------------------------------|-------------------------------------------
-nfet_06v0 (157->67)                        |nfet_06v0 (68->67)                         
-nfet_03v3 (90->45)                         |nfet_03v3 (90->45)                         
-pfet_06v0 (286->68)                        |pfet_06v0 (87->68)                         
+nfet_06v0 (258->99)                        |nfet_06v0 (101->99)                        
+nfet_03v3 (94->47)                         |nfet_03v3 (94->47)                         
+pfet_06v0 (422->105)                       |pfet_06v0 (135->105)                       
+pfet_03v3 (94->47)                         |pfet_03v3 (94->47)                         
 nfet_05v0 (100->52)                        |nfet_05v0 (100->52)                        
-pfet_03v3 (90->45)                         |pfet_03v3 (90->45)                         
 pfet_05v0 (100->52)                        |pfet_05v0 (100->52)                        
-ppolyf_u_1k_6p0 (125->12)                  |ppolyf_u_1k_6p0 (125->12)                  
+ppolyf_u_1k_6p0 (145->16)                  |ppolyf_u_1k_6p0 (145->16)                  
 cap_nmos_06v0_b (3->2)                     |cap_nmos_06v0_b (3->2)                     
 pnp_05p00x05p00 (9->2)                     |pnp_05p00x05p00 (9->2)                     
 cap_nmos_06v0 (2)                          |cap_nmos_06v0 (2)                          
-Number of devices: 347                     |Number of devices: 347                     
-Number of nets: 183                        |Number of nets: 183                        
+Number of devices: 424                     |Number of devices: 424                     
+Number of nets: 223                        |Number of nets: 223                        
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Resolving symmetries by pin name.
-Netlists match uniquely with port errors.
+Resolving symmetries by net name.
+Netlists match with 7 symmetries.
 
 Subcircuit pins:
 Circuit 1: slot_16                         |Circuit 2: slot_16                         
 -------------------------------------------|-------------------------------------------
-s16_an_1_iref                              |s16_an_1_iref                              
+s16_an_1_a                                 |s16_an_1_a                                 
+s16_an_1_b                                 |s16_an_1_b                                 
 analog_bus1                                |analog_bus1                                
 analog_bus0                                |analog_bus0                                
 analog_bus2                                |analog_bus2                                
@@ -267,11 +270,12 @@ dig_out[1]                                 |dig_out[1]
 dig_out[10]                                |dig_out[10]                                
 dig_out[4]                                 |dig_out[4]                                 
 dig_out[9]                                 |dig_out[9]                                 
+s16_an_0_vcm                               |s16_an_0_vcm                               
+s16_an_0_vref                              |s16_an_0_vref                              
+s16_an_1_vcn2                              |s16_an_1_vcn2                              
+vdd_3v3                                    |vdd_3v3                                    
 s16_an_0_outp                              |s16_an_0_outp                              
 s16_an_0_outn                              |s16_an_0_outn                              
-vdd_3v3                                    |vdd_3v3                                    
-s16_an_1_en_3v3_b                          |s16_an_1_en_3v3_b                          
-s16_an_0_vref                              |s16_an_0_vref                              
 enable                                     |enable                                     
 dig_in[0]                                  |dig_in[0]                                  
 dig_in[2]                                  |dig_in[2]                                  
@@ -282,12 +286,12 @@ dig_in[5]                                  |dig_in[5]
 dig_in[6]                                  |dig_in[6]                                  
 s16_an_0_x                                 |s16_an_0_x                                 
 s16_an_0_y                                 |s16_an_0_y                                 
+s16_an_1_en_hvd                            |s16_an_1_en_hvd                            
+s16_an_1_vfb                               |s16_an_1_vfb                               
+s16_an_1_vabp                              |s16_an_1_vabp                              
+s16_an_1_vabn                              |s16_an_1_vabn                              
 vdd_5v0                                    |vdd_5v0                                    
-s16_an_1_vinn                              |s16_an_1_vinn                              
-s16_an_1_vinp                              |s16_an_1_vinp                              
 vss_5v0                                    |vss_5v0                                    
-s16_an_1_en_3v3                            |s16_an_1_en_3v3                            
-s16_an_0_vcm                               |s16_an_0_vcm                               
 s16_an_0_vbp                               |s16_an_0_vbp                               
 vbias                                      |(no matching pin)                          
 ibias0                                     |(no matching pin)                          
