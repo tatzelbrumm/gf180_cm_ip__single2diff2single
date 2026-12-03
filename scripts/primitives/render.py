@@ -30,12 +30,15 @@ def render(gds, png, width=1600, only=None, box=None):
             lp = it.current()
             lp.visible = (lp.source_layer, lp.source_datatype) in keep
             it.next()
-    if box:
-        view.zoom_box(kdb.DBox(*box))
-    else:
-        view.zoom_fit()
-    bb = view.box()
-    height = int(width * bb.height() / max(bb.width(), 1e-9))
+    if not box:                                   # the whole cell with a 2 % margin, image in the cell's aspect
+        ly = view.cellview(0).layout()
+        cb = ly.top_cell().dbbox()
+        m = 0.02 * max(cb.width(), cb.height())
+        box = [cb.left - m, cb.bottom - m, cb.right + m, cb.top + m]
+    bb = kdb.DBox(*box)
+    height = max(200, int(width * bb.height() / max(bb.width(), 1e-9)))
+    view.resize(width, height)
+    view.zoom_box(bb)
     view.save_image(png, width, height)
 
 

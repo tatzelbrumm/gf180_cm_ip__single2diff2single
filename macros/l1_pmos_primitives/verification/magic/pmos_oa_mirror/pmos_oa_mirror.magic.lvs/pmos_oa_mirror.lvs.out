@@ -14,12 +14,12 @@ Circuit 1: pfet_06v0                       |Circuit 2: pfet_06v0
 Cell pin lists are equivalent.
 Device classes pfet_06v0 and pfet_06v0 are equivalent.
 
-Class pmos_oa_mirror (0):  Merged 70 parallel devices.
-Class pmos_oa_mirror (1):  Merged 35 parallel devices.
+Class pmos_oa_mirror (0):  Merged 76 parallel devices.
+Class pmos_oa_mirror (1):  Merged 33 parallel devices.
 Subcircuit summary:
 Circuit 1: pmos_oa_mirror                  |Circuit 2: pmos_oa_mirror                  
 -------------------------------------------|-------------------------------------------
-pfet_06v0 (78->8)                          |pfet_06v0 (43->8)                          
+pfet_06v0 (84->8)                          |pfet_06v0 (41->8)                          
 Number of devices: 8                       |Number of devices: 8                       
 Number of nets: 7                          |Number of nets: 7                          
 ---------------------------------------------------------------------------------------
@@ -30,13 +30,13 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: pmos_oa_mirror                  |Circuit 2: pmos_oa_mirror                  
 -------------------------------------------|-------------------------------------------
-c8                                         |c8                                         
-co1                                        |co1                                        
+vdd                                        |vdd                                        
+vpg                                        |vpg                                        
 co2                                        |co2                                        
 co0                                        |co0                                        
+co1                                        |co1                                        
+c8                                         |c8                                         
 c2                                         |c2                                         
-vpg                                        |vpg                                        
-vdd                                        |vdd                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes pmos_oa_mirror and pmos_oa_mirror are equivalent.

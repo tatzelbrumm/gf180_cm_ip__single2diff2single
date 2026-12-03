@@ -735,12 +735,212 @@ def oa_cascodes(**kw):
     return device_row(OA_CASCODES, gate="vpc", **kw)
 
 
+def _sym_assign(rows, cols, need, pre=None):
+    """Point-symmetric dealing as cc_assign, with pre-assigned positions {pos: device} (pairs given by the caller)."""
+    pre = dict(pre or {})
+    cr, cc = (rows - 1) / 2, (cols - 1) / 2
+    pairs, seen = [], set(pre)
+    for r in range(rows):
+        for c in range(cols):
+            p, q = (r, c), (rows - 1 - r, cols - 1 - c)
+            if p in seen:
+                continue
+            seen.update({p, q})
+            pairs.append((math.hypot((r - cr) * 1.6, c - cc), p, q))
+    pairs.sort()
+    tot = {d: v // 2 for d, v in need.items() if v}
+    assert all(v % 2 == 0 for v in need.values()) and sum(tot.values()) == len(pairs), (need, len(pairs))
+    got = {d: 0 for d in tot}
+    out = dict(pre)
+    for i, (_, p, q) in enumerate(pairs):
+        dev = max(tot, key=lambda d: (tot[d] * (i + 1) / len(pairs) - got[d], tot[d]))
+        out[p] = out[q] = dev
+        got[dev] += 1
+    return out
+
+
+def rot_mirror(devices, w=4.0, l=4.0, gate="vpg", src="vdd", w_dum=1.0, gap=1.94, ncols=19,
+               cell_name="pmos_oa_mirror"):
+    """PMOS mirror with the transistors rotated so that their gates connect by abutment (owner, 2026-12-03).
+
+    Columns of 4 horizontal gate fingers (each W w, L l): S G D G S G D G S, a lower slot (2 fingers around drain D1)
+    and an upper slot (D3). Each of the 4 gate fingers is ONE poly bar through all columns and the end dummies,
+    contacted only at the two row ends (gate net). Sources (S0, S2, S4) are Metal1 buses to the n+ ring (src = bulk);
+    drains go right into the gap, on Metal2 down (lower slots) or up (upper slots) to one Metal1 track per net in a
+    channel below / above the row; net lines at the right end join the two channels and carry the pins.
+    devices: (name, drain net, units). The device whose drain is the gate net (the diode, odd units: 1) and one
+    other 2-unit device go into the centre column: lower slot the 2-unit device, upper slot the diode on the third
+    finger, the fourth finger a dummy with all terminals on the gate net (its top source strip is cut from the bus).
+    All other devices in 2-unit slots, point-symmetric about the centre; one dummy slot pair (drain on src) at the
+    outermost positions fills the grid.
+    """
+    diode = [d for d in devices if d[1] == gate]
+    assert len(diode) == 1 and diode[0][2] == 1, "one diode device of 1 unit (P0)"
+    rest = [d for d in devices if d[1] != gate]
+    two = [d for d in rest if d[2] == 2]
+    assert two, "one 2-unit device for the centre column (P2)"
+    centre_lo = two[0]
+    others = [d for d in rest if d is not centre_lo]
+    need = {n: u // 2 for (n, _, u) in others}
+    nslots = sum(need.values())
+    ncn = ncols - 1                                          # normal columns
+    ndum = 2 * ncn - nslots
+    assert ndum >= 0 and ndum % 2 == 0, (nslots, ncols)
+    pre = {}
+    for i in range(ndum // 2):                               # dummy pairs on the outermost columns
+        pre[(0, i)] = pre[(1, ncn - 1 - i)] = "DUM"
+    place = _sym_assign(2, ncn, need, pre)
+    col_of = lambda c: c if c < ncn // 2 else c + 1          # noqa: E731  normal column -> physical column
+    cc = ncn // 2                                            # physical centre column
+    drain_of = {n: d for (n, d, _) in devices}
+    drain_of["DUM"] = src
+
+    ly = new_layout()
+    top = ly.create_cell(cell_name)
+    g = Geo(ly, top)
+    ne, rw, rg = R["nw_enc_n"], R["ring_w"], R["ring_gap"]
+    nf = 4
+    lu = 2 * R["sd_end"] + nf * l + (nf - 1) * R["sd_mid"]
+    lo_nets = list(dict.fromkeys([centre_lo[1]] + [drain_of[place[(0, c)]] for c in range(ncn)
+                                                   if place[(0, c)] != "DUM"]))
+    up_nets = list(dict.fromkeys([gate] + [drain_of[place[(1, c)]] for c in range(ncn) if place[(1, c)] != "DUM"]))
+    all_nets = list(dict.fromkeys([n for n in lo_nets + up_nets if n != gate]))
+    n_lo, n_up = len(lo_nets), len(up_nets)
+    y_lo = [round(0.40 + i * TRACK_P, 3) for i in range(n_lo)]
+    cy = round(y_lo[-1] + TRACK_W + 0.40, 3)                 # COMP bottom
+    ctop = round(cy + lu, 3)
+    y_up = [round(ctop + 0.40 + i * TRACK_P, 3) for i in range(n_up)]
+    ry2 = round(y_up[-1] + TRACK_W + 0.40, 3)
+    xs = [round(k * (w + gap), 3) for k in range(ncols)]
+    xl = [round(x + w + gap / 2, 3) for x in xs]             # drain line of each column (in the gap to its right)
+    xdl = round(-gap - w_dum, 3)
+    xdr = round(xs[-1] + w + gap, 3)
+    xdr2 = round(xdr + w_dum, 3)
+    bar1, bar2 = round(xdl - 0.59, 3), round(xdr2 + 0.59, 3)
+    vg = (round(xdl - 0.41, 3), round(xdr2 + 0.41, 3))       # gate lines over the heads
+    x_net = [round(xdr2 + 0.41 + 0.70 * (i + 1), 3) for i in range(len(all_nets))]
+    rx1, rx2 = round(bar1 - 0.40, 3), round(x_net[-1] + 0.19 + 0.23 + 0.20, 3)
+    rin = (rx1, 0.0, rx2, ry2)
+    fs = [fingers(g, xs[k], cy, w, l, nf, "p", "h", implant=False) for k in range(ncols)]
+    dl = fingers(g, xdl, cy, w_dum, l, nf, "p", "h", implant=False)
+    dr = fingers(g, xdr, cy, w_dum, l, nf, "p", "h", implant=False)
+    f0 = fs[0]
+    sd, gates = f0["sd_c"], f0["gates"]                      # y of the S/D strips (0..4) and gate bars
+    # gate bars through everything, heads with contacts at both ends, gate lines (Metal2) over the heads
+    for (ga, gb) in gates:
+        g.box("poly", bar1, ga, bar2, gb)
+        for (h1, h2) in ((xdl - 0.61, xdl - 0.21), (xdr2 + 0.21, xdr2 + 0.61)):
+            g.box("m1", h1, ga + 0.22, h2, gb - 0.22)
+            cxx = snap((h1 + h2) / 2 - R["co"] / 2)
+            for yy in positions(ga + 0.22, gb - 0.22, R["co"], R["co_pitch"], 0.06):
+                g.box("contact", cxx, yy, cxx + R["co"], yy + R["co"])
+            g.vias(h1, ga + 0.22, h2, gb - 0.22, enc=0.07, enc_y=0.06, max_x=1, max_y=None)
+    for xv in vg:
+        g.box("m2", xv - 0.19, gates[0][0] + 0.22, xv + 0.19, gates[-1][1] - 0.22)
+    # source buses S0, S2 (whole row) and S4 (cut at the centre column, whose S4 is the gate net)
+    for i in (0, 2, 4):
+        c = sd[i]
+        if i == 4:
+            g.box("m1", rx1, c - 0.19, xs[cc] - 0.40, c + 0.19)
+            g.box("m1", xl[cc] + 0.19 + 0.40, c - 0.19, rx2, c + 0.19)
+        else:
+            g.box("m1", rx1, c - 0.19, rx2, c + 0.19)
+    pins, devs = [], []
+
+    def track_y(net, upper):
+        lst, ys_ = (up_nets, y_up) if upper else (lo_nets, y_lo)
+        return ys_[lst.index(net)] + TRACK_W / 2
+
+    def drain_to(k, i, net, upper):
+        """drain strip i of column k: Metal1 into the gap, Via1, Metal2 to the net's track."""
+        c = sd[i]
+        g.box("m1", xs[k] + w - 0.1, c - 0.19, xl[k] + 0.19, c + 0.19)
+        g.via_at(xl[k], c, m1=False, m2=False)
+        ty = track_y(net, upper)
+        g.via_at(xl[k], ty, m1=False, m2=False)
+        g.box("m2", xl[k] - 0.19, min(c, ty) - 0.19, xl[k] + 0.19, max(c, ty) + 0.19)
+
+    def jumper(x1, i_d, i_s):
+        """dummy slot: drain strip i_d tied to source strip i_s by Metal2 inside the column."""
+        xm = snap(x1 + 0.5 * (w if x1 not in (xdl, xdr) else w_dum))
+        g.via_at(xm, sd[i_d], m1=False, m2=False)
+        g.via_at(xm, sd[i_s], m1=False, m2=False)
+        g.box("m2", xm - 0.19, min(sd[i_d], sd[i_s]) - 0.19, xm + 0.19, max(sd[i_d], sd[i_s]) + 0.19)
+
+    grid = [["" for _ in range(ncols)] for _ in range(2)]
+    for cn in range(ncn):
+        k = col_of(cn)
+        for r, (i_d, upper) in enumerate(((1, False), (3, True))):
+            dev = place[(r, cn)]
+            grid[r][k] = dev
+            if dev == "DUM":
+                jumper(xs[k], i_d, 2)
+                devs.append((f"DUM_r{r}c{k}", src, gate, src, src, 2 * w, l, 2))
+            else:
+                drain_to(k, i_d, drain_of[dev], upper)
+                devs.append((f"{dev}_r{r}c{k}", drain_of[dev], gate, src, src, 2 * w, l, 2))
+    # centre column: lower slot the 2-unit device, upper: the diode (finger 3) and a dummy on the gate net (finger 4)
+    k = cc
+    drain_to(k, 1, centre_lo[1], False)
+    devs.append((f"{centre_lo[0]}_c{k}", centre_lo[1], gate, src, src, 2 * w, l, 2))
+    drain_to(k, 3, gate, True)
+    c4 = sd[4]
+    g.box("m1", xs[k] + w - 0.1, c4 - 0.19, xl[k] + 0.19, c4 + 0.19)      # S4 of this column onto the gate line
+    g.via_at(xl[k], c4, m1=False, m2=False)
+    g.box("m2", xl[k] - 0.19, sd[3] - 0.19, xl[k] + 0.19, c4 + 0.19)
+    devs.append((f"{diode[0][0]}_c{k}", gate, gate, src, src, w, l, 1))
+    devs.append((f"D{diode[0][0]}_c{k}", gate, gate, gate, src, w, l, 1))
+    grid[0][k], grid[1][k] = centre_lo[0], diode[0][0] + "+d"
+    # end dummies: all strips on src
+    for side, x1 in (("L", xdl), ("R", xdr)):
+        jumper(x1, 1, 2)
+        jumper(x1, 3, 2)
+        devs.append((f"DE{side}", src, gate, src, src, nf * w_dum, l, nf))
+    # tracks and the net lines at the right end
+    for nets_, ys_, upper in ((lo_nets, y_lo, False), (up_nets, y_up, True)):
+        for net, ty in zip(nets_, ys_):
+            if net == gate:
+                g.box("m1", vg[0] - 0.19, ty, xl[-1] + 0.25, ty + TRACK_W)
+                g.via_at(vg[0], ty + TRACK_W / 2, m1=False, m2=False)
+            else:
+                xn = x_net[all_nets.index(net)]
+                g.box("m1", xl[0] - 0.25, ty, xn + 0.19, ty + TRACK_W)
+                g.via_at(xn, ty + TRACK_W / 2, m1=False, m2=False)
+    g.box("pplus", rx1 + 0.20, 0.20, rx2 - 0.20, ry2 - 0.20)
+    ring = tap_ring(g, *rin, "p")
+    y_pin = round(ring[3] + ne + 0.85 - 0.14, 3)
+    g.box("m2", vg[0] - 0.19, gates[0][0] + 0.22, vg[0] + 0.19, y_pin)       # heads, vpg track, pin: one line
+    for net, xn in zip(all_nets, x_net):
+        ylo = track_y(net, False) if net in lo_nets else track_y(net, True)
+        g.box("m2", xn - 0.19, ylo - 0.19, xn + 0.19, y_pin)
+
+    def pin(lay, name, xx, yy):
+        g.label(lay + "_label", name, xx, yy)
+        pins.append(dict(name=name, layer=lay, x=round(xx, 3), y=round(yy, 3)))
+
+    pin("m2", gate, vg[0], y_pin - 0.2)
+    for net, xn in zip(all_nets, x_net):
+        pin("m2", net, xn, y_pin - 0.2)
+    pin("m1", src, (ring[0] + ring[2]) / 2, ring[1] + rw / 2)
+    ports = list(dict.fromkeys(p["name"] for p in pins))
+    bb = top.dbbox()
+    info = dict(cell=cell_name, kind="rot_mirror", devices_spec=devices, w=w, l=l, ncols=ncols, placement=grid,
+                bbox=[round(bb.left, 3), round(bb.bottom, 3), round(bb.right, 3), round(bb.top, 3)],
+                size=[round(bb.width(), 3), round(bb.height(), 3)], pins=pins, devices=devs,
+                detail=[round(bb.left, 3), round(bb.bottom, 3), round(xs[2] + w + gap, 3), round(bb.top, 3)])
+    return ly, top, info, ports
+
+
 OA_DEVICES = [("P0", "vpg", 1), ("P2", "c2", 2), ("P8", "c8", 8), ("PO0", "co0", 20), ("PO1", "co1", 20),
               ("PO2", "co2", 20)]
 
 
 def oa_mirror(**kw):
     return mirror_array(OA_DEVICES, **kw)
+
+
+def oa_mirror_rot(**kw):
+    return rot_mirror(OA_DEVICES, **kw)
 
 
 def main(argv=None):

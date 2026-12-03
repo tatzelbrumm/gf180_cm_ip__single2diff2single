@@ -42,7 +42,7 @@ below are rounded from it). Check results: `macros/l1_pmos_primitives/verificati
 | `pmos_unit_stack6` | 6 units, compact (no channel) | 50.30 x 68.58 | 1b |
 | `pmos_unit_stack4` | 4 units, compact | 36.42 x 68.58 | 1b |
 | `pmos_unit_stack2` | 2 units, compact | 22.54 x 68.58 | 1b |
-| `pmos_oa_mirror` | slot: OA mirror + distribution legs | 126.78 x 29.00 | 2 |
+| `pmos_oa_mirror` | slot: OA mirror + distribution legs (rotated, abutted gates) | 125.06 x 28.50 | 2 |
 | `pmos_oa_cascodes` | slot: OA cascodes | 41.38 x 9.62 | 3 |
 | `pmos_s2d_loads` | input pad: LP, D, LN | 44.02 x 24.12 | 4 |
 | `pmos_s2d_load_cascodes` | input pad: LPC, DC, LNC | 15.38 x 15.62 | 4 |
@@ -136,24 +136,43 @@ does not fit below it with routing room, nor in the 32.75 x 54.75 / 32.75 x 35 b
 
 ## 2. `pmos_oa_mirror`: Oguey-Aebischer mirror with the distribution legs (slot)
 
-`mirror_array` (devices sharing one gate and one source net). Sizes `claude/g2-slot` DEVICES.md v1: unit W 4 L 4,
-1 finger; gate `vpg`, source = bulk `vdd`. P0 1 unit (diode, drain `vpg`; one dummy finger with gate `vdd` beside
-it), P2 2 (`c2`), P8 8 (`c8`), PO0, PO1, PO2 20 each (`co0..2`).
+**Re-laid out 2026-12-03** (owner: "rotate transistors so gates are connected by abutment",
+`docs/launch/PRIMITIVE_RELAYOUT_TASK.md`). Generator `rot_mirror` in `pmos_slot.py`. Same devices, nets, cell name
+and ports as before. Sizes `claude/g2-slot` DEVICES.md v1: unit W 4 L 4, 1 finger; gate `vpg`, source = bulk `vdd`.
+P0 1 unit (diode, drain `vpg`), P2 2 (`c2`), P8 8 (`c8`), PO0, PO1, PO2 20 each (`co0..2`).
 
-3 rows of 12 finger-pair slots (S G D G S, drain column shared by the two fingers of one device), a dummy finger at
-each row end; rows 0/1 share the source bus, rows 1/2 the drain-track channel (Metal1, one track per net); drains
-to their track on Metal2 with a 0.35 um jog in the gate-strap zone; gates joined per slot (poly strap) and per row
-(Metal1 strap). Point-symmetric placement (row 2 on top):
+The transistors are rotated: gates horizontal. 19 columns of 4 fingers (COMP 4 um wide, S G D G S G D G S stacked
+in y: a lower slot of 2 fingers around drain D1, an upper slot around D3), and **each of the 4 gate fingers is one
+poly bar through all 19 columns and the two end dummies**, contacted only at the two row ends (no gate metal between
+the transistors). Sources (S0, S2, S4) are Metal1 buses to the n+ ring; each drain goes right into the gap between
+columns and on Metal2 down (lower slots) or up (upper slots) to its net's Metal1 track in the channel below / above
+the row; net lines at the right end join the two channels.
+
+Placement (upper slots on top; point-symmetric about the centre column):
 
 ```
- PO2  PO2   P8  PO0  PO0  PO2  PO1   P8  PO2  PO2  PO1  PO1
- PO0  PO0  PO1  PO1  PO0   P0   P2  PO0  PO1  PO1  PO0  PO0
- PO1  PO1  PO2  PO2   P8  PO1  PO2  PO0  PO0   P8  PO2  PO2
+  PO2   PO1   PO2   PO0   PO2   PO0   PO1    P8   PO1  P0+d   PO0   PO2   PO0   PO2   PO1    P8   PO1   PO0   DUM
+  DUM   PO0   PO1    P8   PO1   PO2   PO0   PO2   PO0    P2   PO1    P8   PO1   PO0   PO2   PO0   PO2   PO1   PO2
 ```
+
+Centre column: lower slot P2, upper slot P0 on its third finger; its fourth finger is a dummy with drain, gate and
+source on `vpg` (its top source strip is cut from the `vdd` bus) because the gate bar is continuous; before, P0's
+dummy finger had its gate on `vdd`. `DUM`: one dummy slot pair (drain tied to `vdd`) at the outermost positions,
+filling the 2 x 18 grid. End dummies 1 um wide at both row ends, as in the tail rows.
+
+| | Before (3 rows of vertical fingers, gates joined per row in Metal1) | After |
+| --- | --- | --- |
+| Size | 126.78 x 29.00 um (3677 um2) | **125.06 x 28.50 um (3564 um2)** |
+
+Pins N: `vpg` at the left end (x 1.95), `c2`, `co0`, `co1`, `c8`, `co2` at the right end (x 120.27 to 123.07, pitch
+0.70); `vdd` on the ring. Checks: KLayout DRC 0, KLayout LVS match, negative test (`c2` / `c8` swapped) fails, Magic
+DRC 0, netgen "Circuits match uniquely".
 
 ![pmos_oa_mirror](../../../macros/l1_pmos_primitives/render/img/pmos_oa_mirror.png)
 
-Pins N: `vpg` at the left end, `c2`, `c8`, `co0..2` at the right end.
+Zoom on the left end (the four gate bars running through the columns, heads with contacts at the end):
+
+![pmos_oa_mirror detail](../../../macros/l1_pmos_primitives/render/img/pmos_oa_mirror_detail.png)
 
 ## 3. `pmos_oa_cascodes` (slot)
 

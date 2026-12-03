@@ -42,7 +42,9 @@ PRIMITIVES = {
     "pmos_unit_stack4": (pmos_arrays.unit_stack, dict(n_units=4, cell_name="pmos_unit_stack4"), ("u0_gp", "u0_gn")),
     "pmos_unit_stack2": (pmos_arrays.unit_stack, dict(n_units=2, cell_name="pmos_unit_stack2"), ("u1_x", "u1_y")),
     # slot, under papst_text: Oguey-Aebischer PMOS mirror P0 / P2 / P8 and the three distribution legs PO0..PO2
-    "pmos_oa_mirror": (pmos_slot.oa_mirror, dict(rows=3, cell_name="pmos_oa_mirror"), ("c2", "c8")),
+    # re-layout 2026-12-03 (owner: "rotate transistors so gates are connected by abutment"): rot_mirror, 19 columns
+    # of 4 horizontal gate fingers, each finger one poly bar through all columns; was mirror_array(rows=3)
+    "pmos_oa_mirror": (pmos_slot.oa_mirror_rot, dict(cell_name="pmos_oa_mirror"), ("c2", "c8")),
     # slot: the cascodes of that mirror, gate vpc (P0C diode), one row
     "pmos_oa_cascodes": (pmos_slot.oa_cascodes, dict(cell_name="pmos_oa_cascodes"), ("d0", "vnc")),
     # input pad (g2-input-pad DEVICES.md v1): loads LP, LN and the CMFB diode D, W 24 L 4 as 4 fingers of 6 um,
@@ -214,9 +216,9 @@ def build(name):
     neg_ok, nlog = l1_checks.lvs_negative(gds, cell, os.path.join(net, cell + ".cdl"), vn, *neg)
     os.remove(os.path.join(vn, cell + ".gds"))           # the deliberately wrong copy is not kept
     lays = VIEW_LAYERS.split("=", 1)[1].split(",")
-    render.render(gds, os.path.join(img, cell + ".png"), 1000, lays)
-    if "detail" in info:                                  # close-up of the lower left corner of the upper half
-        render.render(gds, os.path.join(img, cell + "_detail.png"), 1000, lays, info["detail"])
+    render.render(gds, os.path.join(img, cell + ".png"), 1600, lays)
+    if "detail" in info:                                  # close-up (for the abutted gates: the left end)
+        render.render(gds, os.path.join(img, cell + "_detail.png"), 1200, lays, info["detail"])
     line = l1_checks.summary_line(cell, n, per, ok, neg_ok)
     print(line, flush=True)
     rel = lambda p: os.path.relpath(p, ROOT)  # noqa: E731
@@ -291,10 +293,21 @@ def magic_all(names):
         good &= (n == 0 and ok)
         rows.append(f"| `{name}` | {n} (`{rel(rpt)}`) | {'Circuits match uniquely' if ok else 'MISMATCH'} (`{rel(out)}`) |")
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    with open(os.path.join(OUT, "verification", "RESULTS_MAGIC.md"), "w") as f:
-        f.write(f"# Magic DRC and Magic + netgen LVS of the PMOS primitives ({stamp}; pmos_build.py --magic)\n\n")
-        f.write("| Cell | Magic DRC count (sak-drc.sh -m) | netgen (sak-lvs.sh) |\n| --- | --- | --- |\n")
-        f.write("\n".join(rows) + "\n")
+    path = os.path.join(OUT, "verification", "RESULTS_MAGIC.md")
+    old = {}
+    if os.path.exists(path):                       # keep the rows of cells not rerun now
+        for ln in open(path):
+            if ln.startswith("| `"):
+                old[ln.split("`")[1]] = ln.rstrip("\n")
+    for r in rows:
+        old[r.split("`")[1]] = r + f" {stamp} |"
+    with open(path, "w") as f:
+        f.write("# Magic DRC and Magic + netgen LVS of the PMOS primitives (pmos_build.py --magic)\n\n")
+        f.write("| Cell | Magic DRC count (sak-drc.sh -m) | netgen (sak-lvs.sh) | Run |\n| --- | --- | --- | --- |\n")
+        for k in PRIMITIVES:
+            if k in old:
+                ln = old[k]
+                f.write((ln if ln.count("|") >= 5 else ln + " (before 2026-12-03) |") + "\n")
     return good
 
 
