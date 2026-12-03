@@ -357,3 +357,13 @@ Area in um2, before -> after:
 All nine pass the four checks and the negative test (6e33ad80). The other 13 cells keep the double ring; their
 estimated saving (19 to 162 um2) is listed in `macros/nmos_primitives/verification/RING.md`. The coordinator has the
 commit and the rerun command.
+
+## 2026-12-03, about 01:39 to 01:45: latch-up table with l2-slot's checker
+
+The coordinator pointed to l2-slot's `scripts/l2_slot/lu_check.py` (`claude/l2-slot` bf1f9e2e), which checks LU.3,
+LU.4 and the LU.7 guideline. Run unchanged on the nine cells:
+- LU.3 (MV 15 um, source / drain diffusion only): 1.97 to 6.27 um.
+- LU.7 (tap contacts / gate area >= 3 %): 3.5 % (`bg_npair_slot`, L 10 gates) to 18.1 %.
+- Everything ok; LU.4 does not apply (no PMOS).
+
+Added to `macros/nmos_primitives/verification/RING.md` (2b1982e1) and sent to the coordinator.

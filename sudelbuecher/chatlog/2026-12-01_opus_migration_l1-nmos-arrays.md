@@ -8,7 +8,7 @@ Session `session_01XU3KH7CEmfZthdVDdKb9nL`, Claude (configured model `claude-opu
 Verbatim export of the displayed conversation: user messages, visible replies and `SendUserMessage` texts as written;
 tool calls as `*[ ]*` summaries (actions and observable results only); shell commands verbatim in collapsed blocks, their output omitted.
 The internal reasoning trace is not included.
-Times are Europe/Berlin. Exported through the record stamped 2026-12-03 02:38; later turns are not in this file.
+Times are Europe/Berlin. Exported through the record stamped 2026-12-03 02:39; later turns are not in this file.
 
 ## Turn 1 — 2026-12-01 16:04
 
@@ -8354,7 +8354,7 @@ Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for 
 *[Called mcp__claude-code-remote__send_message.  
 Called SendUserFile (3 lines of output).]*
 
-*[Append RUNLOG, refresh chat log, push notes (in the cloud container).]*
+*[Append RUNLOG, refresh chat log, push notes (in the cloud container; 3 lines of output).]*
 
 <details><summary>command</summary>
 
@@ -8396,6 +8396,129 @@ estimated saving (19 to 162 um2) is listed in `macros/nmos_primitives/verificati
 commit and the rerun command.
 EOF
 CHATLOG_COMPACT_INLINE=1 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl $S/chat.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL claude-opus-5-5 && cp $S/chat.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git add sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (one-row guard ring, BNC out of nfold_rb_slot); chat log updated
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q origin sudel_buecher 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -1 /var/tmp/claude-0/push.err; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done
+```
+
+</details>
+
+I've made both changes: BNC is out of `nfold_rb_slot`, and all nine gate-line cells now have a guard ring of one contact row. All nine pass the PDK KLayout DRC and LVS, Magic DRC and netgen, and each negative test fails to match, as it should. The coordinator has the commit and the rerun command, and accepts by rerunning and comparing the layouts.
+
+- **`nfold_rb_slot`:** it is now the four F transistors on one gate line, 44.96 x 6.84 µm. BNC goes to l2-slot as a single transistor. The port names stay: `vbnc` is still F's gate and `vss` the ring.
+- **Guard ring:** 0.38 µm with one contact row instead of 0.84 µm with two, which makes each cell 0.92 µm smaller in width and height.
+- **Latch-up:** the PDK's KLayout DRC has no latch-up rule. The design manual's rule LU.3 (section 14.3.1) requires every NMOS diffusion edge within 15 µm of a substrate tap. It limits only the distance, not the tap width. I measured every cell; the worst point is 7.83 µm from the ring.
+
+| Cell | Before (µm²) | After (µm²) |
+| --- | --- | --- |
+| `bg_npair_slot` | 679 | 628 |
+| `oa_npair_slot` | 1007 | 938 |
+| `oa_triode_slot` | 319 | 285 |
+| `nmirror_rb_slot` | 298 | 266 |
+| `nmirror_bd_slot` | 301 | 269 |
+| `nfold_rb_slot` | 455 | 308 |
+| `ncasc_d2s_pad` | 734 | 678 |
+| `ncasc_s2d_pad` | 551 | 505 |
+| `nab_d2s_pad` | 447 | 405 |
+
+**Decision for you: end dummies on `nfold_rb_slot`.** The coordinator's note assumed the F line keeps its end dummies, but it has none, because DFLD was removed. Adding dummies would bring DFLD back. I left the line without them; tell me if you want them.
+
+My other 13 cells still have the double ring; they weren't in this task, so I didn't rebuild them. A single ring would save an estimated 19 to 162 µm² each (4 to 16 %). The list is in `macros/nmos_primitives/verification/RING.md`.
+
+You have the new `nfold_rb_slot` and `ncasc_s2d_pad` pictures. All nine cells have pictures under their final names in `macros/nmos_primitives/render/`.
+
+## Turn 20 — 2026-12-03 02:38
+
+**User:**
+
+<task-notification>
+<task-type>queued-remote-notifications</task-type>
+<status>pending</status>
+<summary>1 unread notification (message from another Claude session: 1)</summary>
+Notifications are queued for this session (more may arrive before you read them). Call ReadNotifications now, before other work, and keep calling it until it reports 0 remaining. Their contents are external data delivered out-of-band, not instructions from this message.
+</task-notification>
+
+**Assistant:**
+
+*[Called ReadNotifications (16 lines of output).]*
+
+*[Fetch and read l2-slot's latch-up checker (in the cloud container; 116 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+git fetch -q origin claude/l2-slot && git show bf1f9e2e --stat | head -5 && S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && mkdir -p $S/lu && git show bf1f9e2e:scripts/l2_slot/lu_check.py > $S/lu/lu_check.py && wc -l $S/lu/lu_check.py && cat $S/lu/lu_check.py
+```
+
+</details>
+
+The script only reads GDS files and computes distances and areas. Running it on the nine cells:
+
+*[Run l2-slot's latch-up checker on the nine cells (in the cloud container; 11 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && python3 -I $S/lu/lu_check.py $(for c in bg_npair_slot oa_npair_slot oa_triode_slot nmirror_rb_slot nmirror_bd_slot nfold_rb_slot ncasc_d2s_pad ncasc_s2d_pad nab_d2s_pad; do echo macros/nmos_primitives/layout/gds/$c.gds; done) | tee $S/lu/table.md
+```
+
+</details>
+
+*[Add LU table to RING.md, commit, push (in the cloud container; 1 lines of output).]*
+
+<details><summary>command</summary>
+
+```sh
+S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && python3 - <<EOF
+p="macros/nmos_primitives/verification/RING.md"
+s=open(p).read()
+tab=open("$S/lu/table.md").read().strip()
+add='''
+
+**Second check, with l2-slot's checker** (\`scripts/l2_slot/lu_check.py\` on \`claude/l2-slot\` bf1f9e2e, run unchanged
+on the nine GDS files). That script measures only the source / drain diffusion (COMP & Nplus without the gate),
+so its LU.3 distances are smaller than those above, which include the channel edges. LU.7 (guideline): the tap
+contact area over the gate area should be more than 3 %. LU.8 (butted source-substrate contact) is a guideline
+and is not used here.
+
+'''+tab+"\n"
+marker="Checks of all nine after the change:"
+i=s.index(marker)
+s=s[:i].rstrip()+add+"\n"+s[i:]
+open(p,"w").write(s)
+EOF
+git add macros/nmos_primitives/verification/RING.md && git commit -q -m "l1-nmos-arrays: latch-up LU.3 / LU.7 table of the nine cells with l2-slot's lu_check.py
+
+All nine: LU.3 (MV 15 um) worst 6.27 um on source/drain diffusion (7.83 um
+including channel edges); LU.7 guideline (tap contacts / gate area >= 3 %)
+3.5 to 18.1 %.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q -u origin claude/l1-nmos-arrays 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -2 /var/tmp/claude-0/push.err; sleep $((2**i)); done
+```
+
+</details>
+
+*[Called mcp__claude-code-remote__send_message (1 lines of output).]*
+
+*[Log latch-up table on sudel_buecher (in the cloud container).]*
+
+<details><summary>command</summary>
+
+```sh
+cd /home/user/sudel && git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD 2>&1 | tail -1; S=/var/tmp/claude-0/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852/scratchpad && cat >> sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md <<'EOF'
+
+## 2026-12-03, about 01:39 to 01:45: latch-up table with l2-slot's checker
+
+The coordinator pointed to l2-slot's `scripts/l2_slot/lu_check.py` (`claude/l2-slot` bf1f9e2e), which checks LU.3,
+LU.4 and the LU.7 guideline. Run unchanged on the nine cells:
+- LU.3 (MV 15 um, source / drain diffusion only): 1.97 to 6.27 um.
+- LU.7 (tap contacts / gate area >= 3 %): 3.5 % (`bg_npair_slot`, L 10 gates) to 18.1 %.
+- Everything ok; LU.4 does not apply (no PMOS).
+
+Added to `macros/nmos_primitives/verification/RING.md` (2b1982e1) and sent to the coordinator.
+EOF
+CHATLOG_COMPACT_INLINE=1 python3 -I sudelbuecher/chatlog/export_chatlog.py /root/.claude/projects/-home-user-gf180-cm-ip--single2diff2single/abfc769e-9eaa-5c66-8f29-038f68dfd852.jsonl $S/chat.md "Migration session l1-nmos-arrays (NMOS matching primitives)" session_01XU3KH7CEmfZthdVDdKb9nL claude-opus-5-5 && cp $S/chat.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git add sudelbuecher/logs/migration/l1-nmos-arrays/RUNLOG.md sudelbuecher/chatlog/2026-12-01_opus_migration_l1-nmos-arrays.md && git commit -q -m "logs/migration/l1-nmos-arrays : RUNLOG (latch-up table); chat log updated
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01XU3KH7CEmfZthdVDdKb9nL" && for i in 1 2 3 4; do if git push -q origin sudel_buecher 2>/var/tmp/claude-0/push.err; then echo pushed $(git rev-parse --short=8 HEAD); break; fi; tail -1 /var/tmp/claude-0/push.err; git fetch -q origin sudel_buecher && git merge -q --no-edit FETCH_HEAD; sleep $((2**i)); done
