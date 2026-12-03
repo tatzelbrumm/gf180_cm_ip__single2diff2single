@@ -462,3 +462,19 @@ row. XOR 0 for all 9 against the commit, and the 7 cells accepted at c33b0ab6 ar
 lu_check: LU.4 4.99 / 6.99 um, LU.7 6.2 % / 4.1 %. **ACCEPTED**. Retired (files kept): pmos_rb_tails,
 pmos_dist_bgv_cascode, pmos_oa_mirror, pmos_bg_leg_cascodes. Side by side the pair is 686 um2 against 529 um2 for
 pmos_rb_tails (second ring); merging the facing ring sides is a block-stage step (stretto rule: shared rings).
+
+## l1-nmos-arrays: tap strips in the four pad sink cells (owner "tap strip"), 2026-12-03 02:20 UTC
+
+`claude/l1-nmos-arrays` @ b38a9b66. Rerun `python3 scripts/primitives/nmos/run_nmos.py all --out <tmp>` (USER=root,
+PDK=gf180mcuD): rc 0, all 22 cells PASS (KLayout DRC, KLayout LVS, Magic DRC, netgen, negative test). XOR against the
+commit: 0 for all 22; against the 89ed17e7 rebuild: 0 for the 18 other cells, so only the four sink cells changed.
+
+| Cell | W x H um | LU.3 um (<= 15) | LU.7 (>= 3 %) |
+| --- | --- | --- | --- |
+| nsink_d2s_pad | 58.46 x 27.89 | 5.93 | 3.4 % |
+| nsink_s2d_pad | 62.18 x 40.57 | 6.32 | 3.7 % |
+| nsink_s2d_narrow | 41.66 x 68.18 | 9.52 | 3.3 % |
+| nsink_s2d_el | 33.86 x 98.49 | 9.52 | 3.3 % |
+
+**ACCEPTED**. All 22 l1-nmos-arrays cells are now accepted at b38a9b66. Pins moved (port names unchanged); the pad
+sessions re-place the sink cells (pin coordinates in `macros/nmos_primitives/layout/<cell>.json`).
