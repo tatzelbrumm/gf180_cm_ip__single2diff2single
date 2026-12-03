@@ -993,3 +993,20 @@ Clean worktree @ 3a9bd7de, in `macros/gf180mcu_IOPadDiff2Single`:
 pull-down about 1.7 / 6.2 uA instead of 1.0 / 3.7, inferred): g2-output-pad settles it in the pad part sheet.
 Downstream: g2-slot redraws the project top (XP1 is now the 12-pin pad part) and places XD2S; l2-output-pad repoints
 scripts/l2_output_pad to netlist/source/unsplit/; g1-test-decks writes design_top = d2s_sys.
+
+## g2-output-pad 3165a258 (option (c), XPDH1 / XPDH2 at L 30 um), 2026-12-03 14:20 UTC
+
+Context: the owner chose cut G7 at 13:42 and returned to option (c) at about 14:10 (STATUS 1b8f9b01, harness RTL).
+3165a258 is the last option (c) commit on claude/g2-output-pad; the later G7 commits 26c2adcb / d4d46a8d are not merged
+and are being reverted on the branch.
+Clean worktree @ 3165a258, in `macros/gf180mcu_IOPadDiff2Single`:
+- Change against the accepted 3a9bd7de: XPDH1 / XPDH2 `l=50u` -> `l=30u` (netlist, sheet, draw_sheets), new
+  `scripts/sim_pdh.py` and `verification/sim/results/pdh_l30.md`, split_gabs.md enabled I(DVDD) +0.7 / +2.4 uA.
+- `cd scripts; python3 check_sheets.py`: MISMATCHES 0; `--unsplit`: MISMATCHES 0.
+- `python3 -I scripts/check_split.py --sheet`: 101 mapped 1:1 + 5 ADDED (Xpad.XPDH1 XPDH2 XPIN XPIP XPS), 68 nets,
+  TOTAL MISMATCHES 0.
+- `python3 scripts/sim_split.py` and `python3 scripts/sim_pdh.py`: split_gabs.md and pdh_l30.md byte-identical to the
+  committed files. Dead slot: 0 pad current, 0 back-power in all 12 rows (en_hvd reads disabled).
+- Enabled pull-down at L 30: 1.67 / 6.13 uA at 3.0 / 5.5 V (tt 27 C); 0.95 .. 10.36 uA over tt/ff/ss/fs/sf x
+  -40/27/125 C; en_hvd at most 36.3 mV below DVDD; gain, PM, BW unchanged.
+**ACCEPTED**, merged 446c6090.
