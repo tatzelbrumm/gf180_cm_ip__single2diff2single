@@ -732,3 +732,19 @@ _cdmr 3 boxes at x 5.965, 10.330, 70.860, y 348.705; asig_out, _w4_4, _cdmr 8 bo
 68.670, 69.400, 70.130, 70.860, y 348.795. All other layers 0. Its LVS (16 runs) reported MATCH with byte-identical
 outputs (not rerun: only unconnected pin-datatype boxes removed). **ACCEPTED, merged.** Consumers rebuild at their next
 build: `*_wr4_4` (l2-input-pad `make_pad_lohi.py`, l2-output-pad `make_pad_wr.py`), harness view (h-harness).
+
+## l2-input-pad: s2d_slot ee02c918 (layout d062c2ed) and pad part 76aaa1ec, 2026-12-03 06:45 UTC
+
+s2d_slot, clean worktree @ ee02c918, in `macros/gf180mcu_IOPadSingle2Diff/`: `scripts/layout/build_slot.py` rebuilds
+the committed GDS (flat per-layer XOR: none); `run_checks.sh ... s2d_slot netlist/lvs/s2d_slot_lvs.spice`: DRC 743 rules
+0 items (all decks: density / fill only), Magic/netgen MATCH; negative (`s2d_slot_wrong_u0_xy.spice`): MISMATCH;
+`lvs_equiv.py --top s2d_slot --rev 98cbd21c`: EQUIV MATCH; `lu_check.py --per-well` (1e76e21b): 11 n-wells LU.4 <= 9.64
+um, LU.7 >= 3.2 %, substrate LU.3 10.43 um, 6.0 %. Box 150 x 140, pins as l2-slot 0ac80fac. **ACCEPTED as fallback**;
+compaction (about 110 x 120) requested (owner: compactness first), new box to be confirmed by l2-slot first.
+
+Pad part, clean worktree @ 76aaa1ec: `build_pad75.py <out>` = committed GDS (XOR none); vs a3bb07f8 only 36/10, 3
+boxes (orphan pins removed, g1-pad-devices 36276de7). `run_checks.sh`: DRC 0 (all decks PL.8 1, DCF.1a 2), Magic/netgen
+MATCH; `lvs_equiv.py --rev origin/claude/g2-input-pad` (98cbd21c): MATCH; contacts vs cleaned asig_in_cdmr: PASS;
+PDK cells SAME (16); lu_check --per-well: amplifier wells ok (LU.4 <= 9.53 um, LU.7 6.0 % / 15.5 %), substrate LU.3
+0.84 um, Latchup_MK diffusion reported separately (IO.1-IO.4). **ACCEPTED**. Merge held with g2-input-pad (g1-test-decks
+s2d_sys deck).
