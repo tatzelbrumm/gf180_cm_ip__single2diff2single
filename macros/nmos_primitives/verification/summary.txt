@@ -13,7 +13,7 @@ nsw_rb_slot              11.16 x  10.23     114.2  PASS         PASS         PAS
 nsink_s2d_pad            63.10 x  39.53    2494.3  PASS         PASS         PASS       PASS
 nsink_s2d_narrow         42.58 x  65.18    2775.4  PASS         PASS         PASS       PASS
 nsink_s2d_el             34.78 x  93.53    3253.0  PASS         PASS         PASS       PASS
-ncasc_s2d_pad            23.24 x  22.83     530.6  PASS         PASS         PASS       PASS
+ncasc_s2d_pad            47.38 x  21.00     995.0  PASS         PASS         PASS       PASS
 nmirror_tree_s2d_pad     32.20 x  26.63     857.5  PASS         PASS         PASS       PASS
 nsw_s2d_pad              29.18 x  13.93     406.5  PASS         PASS         PASS       PASS
 nen_s2d_pad              32.18 x  16.53     531.9  PASS         PASS         PASS       PASS
